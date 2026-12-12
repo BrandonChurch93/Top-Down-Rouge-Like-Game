@@ -51,16 +51,14 @@
 //      a straight line of the volume on the audio context's own time, from wherever the music stands, as a loop's
 //      ramp does (src/sound/engine.ts, `end`). To undo: `take` of MusicDrop.
 //   5. "FURTHER UNDER THE CHEST" has no number in the plan and none in the data: the budget has a place for one
-//      (`musicChestDropDb`) that no name of the data fills; until one does the chest drops as the hand does. To
-//      undo: the line of `chest` in `decibelsOf`.
+//      (`musicChestDropDb`) that the data owes a number (BUDGET_OWED); until it holds one the chest drops as the
+//      hand does. To undo: the line of `chest` in `decibelsOf`.
 //   6. NO VOLUME IS ADDED: the drop is a share of the music's one volume beside the setting's share. To undo:
 //      `music` of the engine.
 //
-// NOT HELD, each said: a Pause the app opens with no press (the window turned, the page left: src/app/core.ts
-// l.2347 sends `pause` to the rules and no move to the count) drops nothing: the app's to tell, asked of the lead;
-// "Code lowers and dulls the music on Pause" (l.188): the dulling is NOT BUILT, the plan gives it no number; "the
-// lord's own entrance sound alone, with no music under it" (l.186): NOT BUILT here; what a real browser sounds
-// like (no file exists; ElevenLabs is 0).
+// NOT HELD HERE, each said: a Pause the app opens with no press and the dulling on Pause (l.188) are held in
+// tests/sound/pause.test.ts; "the lord's own entrance sound alone, with no music under it" (l.186): NOT BUILT; what
+// a real browser sounds like (no file exists; ElevenLabs is 0).
 //
 // No number of the game is typed here: each is asked of the data by its name or read from the plan's own line.
 import { readFileSync } from 'node:fs';
@@ -260,7 +258,7 @@ describe('the plan\'s words of the music\'s drop, and the numbers under their na
     // None of the three waits any longer, and the chest has no number of the plan (pick 5).
     for (const name of Object.values({ a: 'sound_music_drop_dB', b: 'sound_music_drop_recover_s', c: 'sound_music_pause_drop_dB' })) expect(BUDGET_WAITS, name).not.toContain(name);
     expect(Object.keys(BUDGET_NAMES)).not.toContain('musicChestDropDb');
-    expect(planBudget().musicChestDropDb).toBeUndefined();
+    // The chest's own number is the data's the day the data holds it (tests/sound/pause.test.ts, (A)); the plan gives none today.
     console.log(`the music's drop of the plan: ${DROP_DB} dB (a share of ${under(DROP_DB).toFixed(3)}) under a warning and the hand, ${PAUSE_DB} dB on the Pause, ${RECOVER_S} s to recover; the music's volume of the settings ${LEVEL}`);
   });
 });

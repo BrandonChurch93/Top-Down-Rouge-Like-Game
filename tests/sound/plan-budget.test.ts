@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, views } from '../../src/data/index';
 import type { ProseValueName } from '../../src/data/index';
-import { BUDGET_NAMES, BUDGET_WAITS, CUE_IDS, CUT_CUES, LOOP_CUES, SoundEngine, factsOf, isLoop, planBudget } from '../../src/sound/index';
+import { BUDGET_NAMES, BUDGET_OWED, BUDGET_WAITS, CUE_IDS, CUT_CUES, LOOP_CUES, SoundEngine, factsOf, isLoop, planBudget } from '../../src/sound/index';
 import type { ContextLike, GainLike, SourceLike } from '../../src/sound/index';
 import { SOUND_TEST_LIMIT_MS } from './limits';
 
@@ -25,12 +25,14 @@ const NO_UNIT = '';
 const NAME_OF_SECONDS = /_s$/;
 /** The names of the plan's values for the sound all begin so (pipeline/views.where.tsv, the rows of the sound file). */
 const SOUND_NAME = /^sound_/;
+/** One place: a count of a test, not a number of the game. */
+const ONE_PLACE = 1;
 /** A made reading of the audio context's own time, in seconds, and a made step of it longer than every time of the plan's budget. */
 const NOW_S = 12;
 const LONG_S = 5;
 
 const prose = views.prose as unknown as Record<string, { unit: string; value?: number } | undefined>;
-/** The things of the budget the data names: all but the chest's own drop of the music, to which the plan gives no number (src/sound/budget.ts, UnnamedBudget). */
+/** The things of the budget the data names: all but those the plan gives no number yet, which the data owes (src/sound/budget.ts, BUDGET_OWED). */
 type Named = keyof typeof BUDGET_NAMES;
 const fields = Object.keys(BUDGET_NAMES) as Named[];
 /** The number of the plan a thing of the budget is read from, in seconds where it is a time. */
@@ -88,7 +90,9 @@ const once = CUE_IDS.filter((cue) => !isLoop(cue) && !CUT_CUES.includes(cue));
 describe('the plan\'s budget of the sounds, read by name', () => {
   it('holds every thing of the budget, each the number of the plan under its name, a time in seconds', () => {
     const budget = planBudget();
-    expect(Object.keys(budget).sort()).toEqual([...fields].sort());
+    // A thing the data owes stands in the budget from the day the data holds its name, and not before.
+    const owed = Object.entries(BUDGET_OWED).filter(([, name]) => prose[name]?.value !== undefined).map(([field]) => field);
+    expect(Object.keys(budget).sort()).toEqual([...fields, ...owed].sort());
     for (const field of fields) expect(budget[field], `${field}: ${BUDGET_NAMES[field]}`).toBe(planned(field));
     console.log(`sound budget of the plan: ${fields.map((field) => `${field} ${budget[field]} (${BUDGET_NAMES[field]})`).join('; ')}`);
   });
@@ -105,12 +109,13 @@ describe('the plan\'s budget of the sounds, read by name', () => {
     }
   });
 
-  it('every value of the plan for the sound is read by the budget or named as one that waits, and none is both', () => {
+  it('every value of the plan for the sound is read by the budget, named as one that waits or owed by the data, and none is two of them', () => {
     const read = Object.values(BUDGET_NAMES) as ProseValueName[];
     const ofTheSound = Object.keys(prose).filter((name) => SOUND_NAME.test(name));
     expect(ofTheSound.length).toBeGreaterThan(0);
     expect(new Set(read).size).toBe(read.length);
-    for (const name of ofTheSound) expect(read.includes(name as ProseValueName) !== BUDGET_WAITS.includes(name as ProseValueName), name).toBe(true);
+    const owed = Object.values(BUDGET_OWED);
+    for (const name of ofTheSound) expect([read.includes(name as ProseValueName), BUDGET_WAITS.includes(name as ProseValueName), owed.includes(name)].filter(Boolean).length, name).toBe(ONE_PLACE);
     for (const name of [...read, ...BUDGET_WAITS]) expect(ofTheSound, name).toContain(name);
     console.log(`sound budget of the plan: ${read.length} values read, ${BUDGET_WAITS.length} waiting (${BUDGET_WAITS.join(', ')})`);
   });
