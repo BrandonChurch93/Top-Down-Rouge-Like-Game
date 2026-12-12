@@ -1637,3 +1637,57 @@ describe('row 18 of the sweep of hole.ts: the met slices of a round piece, cut a
     expect(Math.cos(sector.rot)).toBeCloseTo(-1, 9);
   });
 });
+
+describe('row 19 of the sweep of hole.ts: the pieces of a cut laid over their neighbours', () => {
+  const X = 3;
+  const Y = -2;
+  const beyondX = (c: number): Cutter => lessOf([[-1, 0, -(X + c)]]);
+
+  it('a straight piece of a cut is laid out by the lap on every side; a true sector is laid as with no lap', () => {
+    // A level box four long and two high, less its right quarter: one box three long.
+    const plain = cutParts(beyondX(1), 0.01, 'box', X, Y, 4, 2, 0)!;
+    const over = cutParts(beyondX(1), 0.01, 'box', X, Y, 4, 2, 0, 0, 0, 0.1, 4)!;
+    expect(plain.map((q) => q.shape)).toEqual(['box']);
+    expect(over.map((q) => q.shape)).toEqual(['box']);
+    expect([plain[0]!.x, plain[0]!.y]).toEqual([X - 0.5, Y]);
+    expect([Math.abs(plain[0]!.sx), Math.abs(plain[0]!.sy)].sort()).toEqual([2, 3]);
+    expect(over[0]!.x).toBeCloseTo(X - 0.5, 12);
+    expect(over[0]!.y).toBeCloseTo(Y, 12);
+    const sides = [Math.abs(over[0]!.sx), Math.abs(over[0]!.sy)].sort();
+    expect(sides[0]).toBeCloseTo(2.2, 12);
+    expect(sides[1]).toBeCloseTo(3.2, 12);
+    expect(over[0]!.rot).toBe(plain[0]!.rot);
+
+    const round = cutParts(beyondX(1), 0.01, 'disc', X, Y, 2, 2, 0)!;
+    const roundOver = cutParts(beyondX(1), 0.01, 'disc', X, Y, 2, 2, 0, 0, 0, 0.1, 4)!;
+    expect(round.filter((q) => q.shape === 'sector')).toHaveLength(1);
+    expect(roundOver.filter((q) => q.shape === 'sector')).toEqual(round.filter((q) => q.shape === 'sector'));
+    // Its straight pieces hold more ground than with no lap.
+    const ground = (list: typeof round): number => list.reduce((sum, q) => sum + (q.shape === 'sector' ? 0 : Math.abs(q.sx * q.sy) * (q.shape === 'tri' ? 0.5 : 1)), 0);
+    expect(ground(roundOver)).toBeGreaterThan(ground(round));
+  });
+
+  it('a lap of nothing or less is no lap, whatever the most and the bar said with it', () => {
+    for (const shape of ['box', 'tri', 'disc'] as const) {
+      const plain = cutParts(beyondX(1), 0.01, shape, X, Y, 4, 2, 0.3)!;
+      expect(plain.length).toBeGreaterThan(0);
+      for (const lap of [0, -0.1]) {
+        expect(cutParts(beyondX(1), 0.01, shape, X, Y, 4, 2, 0.3, 0, 0, lap, 4), `${shape} ${lap}`).toEqual(plain);
+        expect(cutParts(beyondX(1), 0.01, shape, X, Y, 4, 2, 0.3, 0, 0, lap, 4, 10), `${shape} ${lap} bar`).toEqual(plain);
+      }
+    }
+  });
+
+  it('a bar is a box alone: a triangle as thin, and a box wider than the bar said, are cut and laid as with no bar said', () => {
+    // A thin level triangle and a thin level box, each cut near its right end.
+    const thin = (shape: 'box' | 'tri', bar: number): ReturnType<typeof cutParts> => cutParts(beyondX(1), 0.01, shape, X, Y, 4, 0.5, 0, 0, 0, 0.02, 4, bar);
+    expect(thin('tri', 1)).toEqual(thin('tri', 0));
+    expect(thin('box', 0.4)).toEqual(thin('box', 0));
+    expect(thin('box', -1)).toEqual(thin('box', 0));
+    // The box no wider than the bar said is a bar: its long sides are not laid out over the box's own.
+    const bar = thin('box', 1)!;
+    expect(bar).not.toEqual(thin('box', 0));
+    for (const q of bar) for (const [, cy] of cornersOf(q.shape as 'box' | 'tri', q.x, q.y, q.sx, q.sy, q.rot)) expect(Math.abs(cy - Y)).toBeLessThanOrEqual(0.25 + 1e-9);
+    expect(Math.max(...thin('box', 0)!.flatMap((q) => cornersOf(q.shape as 'box' | 'tri', q.x, q.y, q.sx, q.sy, q.rot).map(([, cy]) => Math.abs(cy - Y))))).toBeCloseTo(0.27, 9);
+  });
+});
