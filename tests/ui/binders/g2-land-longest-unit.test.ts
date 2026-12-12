@@ -26,8 +26,8 @@ import { clockText } from '../../../src/ui/bind';
 import { RIDE } from '../../../src/ui/binders/title';
 import { words } from '../../../src/ui/words';
 import { composed, handLimit, SEED, toDefeat, windowOf } from '../../app/helpers';
+import { WINDOWS } from '../../app/hand-head';
 import { RIDES_LOOP_MS } from '../fit/patience';
-import { WINDOWS } from './screens3_helpers';
 
 const LONGEST = 'menu.land.longest';
 const TO_MAIN = 'run.result.main_menu';
