@@ -683,6 +683,40 @@
 // Recovery that is not over on the tick it begins: no Recovery is of no tick ("the forty-eighth sweep") and
 // the Rush's standalone Recovery outlasts its pivot ("the fifth sweep"). Probed: of the 4,804 ends of a
 // Recovery on this folder's tests, none on a tick a branch before it had run.
+// THE SIXTY-SIXTH SWEEP (seed 66): eight stood of 36; six are held, at the foot of this file.
+// `beginAct`, "bag.later.push(" with "unshift(": the marks an act lays later waited in the other order and
+// were laid in it (the folder's tests reach an act with two such marks or more 952 times, all due on one
+// tick, and none read the order). Held: they wait in the act's order, and each mark on the ground bears the
+// way of its own place (72 of the probe's 576 plays differ: the Sun-Priestess's and the Jarl's cards).
+// `siteFree`, "} else if (h.own['stays'] === true" with "} if (": the module's mark of a site at rest says
+// `stays` too, and would be asked by its own shape of no size as well as by the footprint it carries. The
+// module lays that mark at a point of its footprint (../../../../src/sim/enemies/lands/shared.ts
+// `restSite`), so no ride of the game parts the two (25 reaches on this folder's tests, the point alone
+// touching on none); held on a mark made by hand, its point on the crossing and its footprint clear of it,
+// as the fifty-ninth held its row of `ruleSiteFree` on marks made by hand.
+// `seedRidge`, "bag.sites.push(" with "unshift(", and the hand's `tick`, "bag.landed.push(stoppedKey(" with
+// "unshift(": the order of a list of the bag that no rule reads and the state's hash does (PICK of the
+// tests, as the sixty-fourth's: the order they came in). Held: the Scarab-Guard's Charge and then his
+// Fissure with the Charge's site at rest still (17 plays differ); the veteran's two acts, each
+// stopped at a wall (no play of the probe differs, its wall stops bodies and no shot; the folder's tests
+// reach the line 65 times, each with nothing in the list before).
+// `playOn`, the Strike's end "e.vel = { x: 0, y: 0 };" dropped: a body whose rush goes on to a pivot or to
+// a linked card kept its last pace through it (80 plays differ; the folder's tests end a rush with a
+// pace into a pivot or a beat 1,173 times and none read the pace). Held: he stands on every such tick.
+// The hand's `leave`, "bag.later = [];" dropped: a mark that waited was laid after its body had left, on
+// its first thought once the host let it start again (of the 358 leavings of this folder's tests 3
+// had a mark waiting, and none stepped on). Held: none waits after he left, and none is laid.
+// Beside them three made by hand, each run against the folder as it stood (green) and against the tests
+// at the foot (red): `tend`, "bag.landed.push(" with "unshift("; `layPools`, "bag.sites.push(" with
+// "unshift(" (19 plays differ); and `seedPatch`, "bag.sites.push(" with "unshift(", which the sixtieth
+// called a change of nothing by the list's readers. No play of the probe differs: by the card's own times
+// the Witch's cooldown ends after her glyph's site has rested (a fact held at the foot), so she holds one
+// site at a time; the order is held all the same, with her cooldown made nought by hand.
+// Two change nothing, each STATED by reading and by the probe (the same 576 hashes with each as without).
+// `strikeBegins`, the rally's "lookAt(state, host, e, bag, -1)" with "1": `fresh` is read by one card's
+// When alone and the rally asks none (`.regulars`), as the fifty-eighth, the fifty-ninth and the
+// sixty-fourth read of the same word (probed: 557 reaches on this folder's tests).
+// `keepOf`, "keeps.set(e.body, keep);" dropped: a memo; the answer is made anew each time (344 reaches).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
@@ -7181,5 +7215,319 @@ describe('the sixty-fifth sweep: a fact a line that changes nothing leans on (pl
       }
     }
     expect([...planters]).toEqual(['Chime Caller']);
+  }, LIMIT_MS);
+});
+
+// THE SIXTY-SIXTH SWEEP (seed 66).
+
+describe('the sixty-sixth sweep: the marks an act lays later wait in the card\'s own order and are laid in it (ENEMIES-elites.md l.287, "splits into 2 perpendicular rays"; l.310, the Cleave\'s splinters; play.ts `beginAct`, "bag.later.push(": the bag\'s list is in the state, and `tend` lays what is due in the list\'s order)', () => {
+  type Way = { ux: number; uy: number };
+  it('each act that lays two marks or more later, plain and veteran: they wait by their place in the act, and each mark on the ground bears the way of its own place', () => {
+    const asked: string[] = [];
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        const at = start(bed, play.heading);
+        const card = bed.cards[at]!;
+        const late = (a: number): number[] => card.acts[a]!.marks.map((m, i) => ((m.from === 'strike' ? card.acts[a]!.tell : 0) + m.lay > 0 ? i : -1)).filter((i) => i >= 0);
+        if (!card.acts.some((_, a) => late(a).length > 1)) continue;
+        const said = `${play.heading}${veteran ? ', veteran' : ''}`;
+        let waited = 0;
+        let laid = 0;
+        let known = new Set(bed.state.hazards.map((h) => h.id));
+        let before = bed.bag().later.map((l) => ({ ...l }));
+        const read = (): void => {
+          const bag = bed.bag();
+          const tick = bed.state.clock.tick;
+          // What waits of the act under way: every mark it lays later that is not yet due, by its place.
+          const waits = bag.later.filter((l) => l.card === at && l.act === bag.act && l.cast === bag.cast);
+          if (waits.length > 1) {
+            waited += 1;
+            expect(waits.map((l) => l.mark), `${said}, tick ${tick}: what waits, in the act's order`).toEqual(late(bag.act).filter((i) => waits.some((l) => l.mark === i)));
+          }
+          // What was due on this tick and is on the ground: one new mark each, in the act's order whatever the list's was, each with the way its own place makes of the lock it waited with.
+          const due = before.filter((l) => !bag.later.some((o) => o.card === l.card && o.act === l.act && o.mark === l.mark && o.cast === l.cast)).sort((x, y) => x.act - y.act || x.mark - y.mark);
+          const fresh = bed.state.hazards.filter((h) => !known.has(h.id) && h.ownerId === bed.e.id && h.own['elite'] === true);
+          if (due.length > 1 && fresh.length === due.length) {
+            const made = due.map((l) => bed.cards[l.card]!.acts[l.act]!.marks[l.mark]!.make(l.lock).motion as unknown as Way);
+            const ways = fresh.map((h) => h.own['m'] as unknown as Way);
+            // The ways of the marks differ, so the order shows.
+            expect(new Set(made.map((m) => `${m.ux.toFixed(NEAR)} ${m.uy.toFixed(NEAR)}`)).size, `${said}: each mark its own way`).toBe(made.length);
+            laid += 1;
+            ways.forEach((w, i) => {
+              expect(w.ux, `${said}, tick ${tick}: mark ${due[i]!.mark} on the ground, its way x`).toBeCloseTo(made[i]!.ux, NEAR);
+              expect(w.uy, `${said}, tick ${tick}: mark ${due[i]!.mark} on the ground, its way y`).toBeCloseTo(made[i]!.uy, NEAR);
+            });
+          }
+          known = new Set(bed.state.hazards.map((h) => h.id));
+          before = bag.later.map((l) => ({ ...l }));
+        };
+        read();
+        runOut(bed, at, read);
+        expect(waited, `${said}: two marks or more waited`).toBeGreaterThan(0);
+        expect(laid, `${said}: and were laid on one tick`).toBeGreaterThan(0);
+        asked.push(said);
+      }
+    }
+    expect(asked, 'the acts that lay two marks or more later').toEqual([
+      'Sunburst Split-Orb, Sun-Priestess', 'Glacial Cleave, Frost Giant Jarl',
+      'Sunburst Split-Orb, Sun-Priestess, veteran', 'Glacial Cleave, Frost Giant Jarl, veteran',
+    ]);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-sixth sweep: a site at rest is read by the footprint it carries alone (play.ts `siteFree`, "the module\'s mark of a site at rest ... is read by the footprint it carries (`own.site`), not by its own shape of no size"; the line\'s "} else if (h.own[\'stays\'] === true"). The module lays its mark of a rest at a point of the footprint (../../../../src/sim/enemies/lands/shared.ts `restSite`), so no ride of the game parts the two; held on a mark made by hand, its point on the crossing and its footprint clear of it', () => {
+  const heading = 'Crossed Hex-Wands, Elder Briar Witch';
+  const n = num(heading);
+  const rider: Vec = { x: half(n('rangeFrom_L') + n('range_L')), y: 0 };
+  const r0 = half(n('glyphAcross_L'));
+  /** A rest as the module words it (`own.rest`, `own.stays`, `own.site`), of a body that is not hers: its own point at `point`, the footprint it carries a disc as wide as the glyph about `site`. */
+  const rest = (bed: EliteBed, point: Vec, site: Vec): Hazard => addHazard(bed.state, {
+    ownerId: NEVER, owner: 'enemies', attack: '', class: 'Graze', phase: 'tell', shape: { kind: 'circle', x: point.x, y: point.y, r: 0 }, liveAt: NEVER, endAt: NEVER, once: true, raw: 0, effect: 'none',
+    own: { rest: true, stays: true, effect: 'none', site: { kind: 'circle', x: site.x, y: site.y, r: r0 } as unknown as Hazard['own'] },
+  });
+  const glyphs = (veteran: boolean, lay: ((bed: EliteBed) => void) | null): number => {
+    const bed = makeEliteBed(eliteOf(heading), false, veteran);
+    bed.rider(rider.x, rider.y);
+    const card = start(bed, heading);
+    lay?.(bed);
+    const seen = new Set<number>();
+    runOut(bed, card, () => { for (const h of bed.hazards()) if (h.own['form'] === 'patch') seen.add(h.id); });
+    return seen.size;
+  };
+
+  it.each([false, true])('a veteran %s: a rest whose footprint lies on the crossing refuses the glyph; one whose footprint is clear of it does not, its own point on the crossing or off it', (veteran) => {
+    // Clear of the crossing: two glyphs' width off it, across the wands' line.
+    const clear: Vec = { x: rider.x, y: rider.y + r0 + r0 + r0 + r0 };
+    const open = glyphs(veteran, null);
+    expect(open, 'on open floor').toBeGreaterThan(0);
+    expect(glyphs(veteran, (bed) => rest(bed, clear, rider)), 'the footprint on the crossing, the point clear').toBe(0);
+    expect(glyphs(veteran, (bed) => rest(bed, clear, clear)), 'both clear').toBe(open);
+    expect(glyphs(veteran, (bed) => rest(bed, rider, clear)), 'the footprint clear, the point on the crossing').toBe(open);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-sixth sweep: the sites at rest in the bag stand in the order they were laid (play.ts `EliteBag.sites`; `seedRidge`, "bag.sites.push(", and `layPools` and `seedPatch` the same; no rule of the hand reads the order, the state does: ../../../../src/sim/contract/hash.ts `walk`)', () => {
+  type Site = { x: number; y: number; r: number; until: number; of?: number };
+  /** Each tick: the sites kept from the tick before lead the list in their order; the new ones follow, in the order of the things on the ground they are of. Returns the most sites the list held, and the most that joined on one tick. */
+  const ride = (bed: EliteBed, going: () => boolean, said: string): { most: number; joined: number } => {
+    let before: Site[] = (bed.bag().sites ?? []).map((s) => ({ ...s }));
+    let known = new Set(bed.state.hazards.map((h) => h.id));
+    let most = before.length;
+    let joined = 0;
+    const same = (a: Site, b: Site): boolean => a.x === b.x && a.y === b.y && a.r === b.r && a.until === b.until && a.of === b.of;
+    stepWhile(bed, going, () => {
+      bed.step();
+      const now: Site[] = bed.bag().sites ?? [];
+      const tick = bed.state.clock.tick;
+      const kept = before.filter((s) => now.some((o) => same(o, s)));
+      expect(now.slice(0, kept.length), `${said}, tick ${tick}: the sites kept lead the list, in their order`).toEqual(kept);
+      const fresh = now.slice(kept.length);
+      const things = bed.state.hazards.filter((h) => !known.has(h.id) && h.ownerId === bed.e.id && h.own['stays'] === true && h.own['rest'] !== true);
+      if (fresh.length > 0) {
+        expect(fresh.length, `${said}, tick ${tick}: a site for each thing laid`).toBe(things.length);
+        fresh.forEach((s, i) => {
+          const h = things[i]!;
+          if (s.of !== undefined) expect(s.of, `${said}, tick ${tick}: site ${i} is of thing ${i}`).toBe(h.id);
+          else if (h.shape.kind === 'circle') expect([s.x, s.y], `${said}, tick ${tick}: site ${i} lies where thing ${i} does`).toEqual([h.shape.x, h.shape.y]);
+          else throw new Error(`${said}: a site with no thing named and a thing that is no circle`);
+        });
+      }
+      most = Math.max(most, now.length);
+      joined = Math.max(joined, fresh.length);
+      before = now.map((s) => ({ ...s }));
+      known = new Set(bed.state.hazards.map((h) => h.id));
+    }, said);
+    return { most, joined };
+  };
+
+  it.each([false, true])('a veteran %s, the Scarab-Guard\'s Charge and then his Fissure with the Charge\'s ridge at rest still: the Charge\'s site first', (veteran) => {
+    const heading = 'Obsidian Lance-Charge, Obsidian Scarab-Guard';
+    const play = PLAYS.find((p) => p.heading === heading)!;
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading), false, veteran);
+    const spot = play.rider(n);
+    bed.rider(spot.x, spot.y);
+    play.setup?.(bed, n);
+    const at = start(bed, heading);
+    const said = `${heading}${veteran ? ', veteran' : ''}`;
+    const ridges = (): Hazard[] => bed.hazards().filter((h) => h.own['form'] === 'ridge');
+    const first = ride(bed, () => bed.bag().card === at, said);
+    expect(first.most, 'the Charge left a site').toBe(1);
+    expect(ridges().length, 'and its ridge').toBe(1);
+    // The ridge stands its time and is gone; its site rests on (l.243, "obeying `LandRule.SiteRest`"). His
+    // other card then, from where he stands: the land's cap of ridges (ENEMIES-behaviours.md l.523) is free
+    // again, and the card's tell and Strike are over before the rest is.
+    ride(bed, () => ridges().length > 0, said);
+    expect((bed.bag().sites ?? []).length, 'the site rests on').toBe(1);
+    const other = bed.cards.findIndex((c, i) => i !== at && c.ridge);
+    expect(other, 'his other card leaves a ridge too').toBeGreaterThanOrEqual(0);
+    bed.bag().cds = bed.bag().cds.map((_, i) => (i === other ? 0 : NEVER));
+    const second = ride(bed, () => (bed.bag().sites ?? []).length < first.most + 1, said);
+    expect(second.most, 'two sites at rest at once').toBe(first.most + 1);
+  }, LIMIT_MS);
+
+  it.each([false, true])('a veteran %s, the Witch\'s glyph and then her next on other ground with the first\'s site at rest still: the first glyph\'s site first', (veteran) => {
+    const heading = 'Crossed Hex-Wands, Elder Briar Witch';
+    const play = PLAYS.find((p) => p.heading === heading)!;
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading), false, veteran);
+    const spot = play.rider(n);
+    bed.rider(spot.x, spot.y);
+    play.setup?.(bed, n);
+    const at = start(bed, heading);
+    const said = `${heading}${veteran ? ', veteran' : ''}`;
+    const glyphs = (): Hazard[] => bed.hazards().filter((h) => h.own['form'] === 'patch');
+    const first = ride(bed, () => bed.bag().card === at, said);
+    expect(first.most, 'the Wands left a site').toBe(1);
+    // The glyph stands its time and is gone; its site rests on (l.143, "obeying `LandRule.SiteRest`"). The
+    // knight on other ground then, as far on her other side, and the same card again.
+    ride(bed, () => glyphs().length > 0, said);
+    expect((bed.bag().sites ?? []).length, 'the site rests on').toBe(1);
+    // A fact of the card's own times: her cooldown ends after the rest of the site does, so by them no Witch
+    // holds two sites at once (the sixtieth sweep's \"changes nothing\" of `seedPatch` rests on it). The order is
+    // held all the same, with her cooldown made nought by hand.
+    expect(bed.bag().cds[at]!, 'her next Wands, by its cooldown, begins after the rest is over').toBeGreaterThan(bed.bag().sites![0]!.until);
+    bed.rider(bed.e.pos.x + bed.e.pos.x - bed.state.rider.pos.x, bed.e.pos.y + bed.e.pos.y - bed.state.rider.pos.y);
+    bed.bag().cds = bed.bag().cds.map((_, i) => (i === at ? 0 : NEVER));
+    const second = ride(bed, () => (bed.bag().sites ?? []).length < first.most + 1, said);
+    expect(second.most, 'two sites at rest at once').toBe(first.most + 1);
+  }, LIMIT_MS);
+
+  it.each([false, true])('a veteran %s, the Troll\'s pools of one Stampede: their sites in the order of the pools', (veteran) => {
+    const heading = 'Acid Stampede, Bile-Belly Troll';
+    const play = PLAYS.find((p) => p.heading === heading)!;
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading), false, veteran);
+    const spot = play.rider(n);
+    bed.rider(spot.x, spot.y);
+    play.setup?.(bed, n);
+    const at = start(bed, heading);
+    const got = ride(bed, () => bed.bag().card === at, `${heading}${veteran ? ', veteran' : ''}`);
+    // The veteran leaves two pools or more, so the order shows.
+    expect(got.most, 'a site for each pool').toBeGreaterThan(veteran ? 1 : 0);
+    expect(got.joined, 'laid on one tick').toBe(got.most);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-sixth sweep: a strike that ends leaves the body no pace: he stands through the pivot before his next act and through the beat before a linked card (ENEMIES-elites.md l.112, "brief pivot settle between lunges"; l.376, "0.25 s pivot beat if linking straight into X-Cleave Finish"; play.ts `playOn`, the Strike\'s end, "e.vel = { x: 0, y: 0 };")', () => {
+  it('each card whose rush goes on to another act or links to a card, plain and veteran: a pace on the rush\'s last tick, none on any tick of the pivot or the beat after it', () => {
+    const owed: string[] = [];
+    const seen: string[] = [];
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        const at = start(bed, play.heading);
+        const card = bed.cards[at]!;
+        const said = `${play.heading}${veteran ? ', veteran' : ''}`;
+        // A rush with something after it: an act of the card, or the card it links to.
+        if (card.acts.some((a, i) => a.rush > 0 && (i + 1 < card.acts.length || card.chain))) owed.push(said);
+        let pace = false;
+        let after = 0;
+        const read = (): void => {
+          const bag = bed.bag();
+          const moving = bed.e.vel.x !== 0 || bed.e.vel.y !== 0;
+          if (bag.card === at && (bag.st === 'pivot' || bag.st === 'chain')) {
+            if (pace) after += 1;
+            expect(bed.e.vel, `${said}, tick ${bed.state.clock.tick}, ${bag.st}: he stands`).toEqual({ x: 0, y: 0 });
+          } else if (bag.card === at && bag.st === 'strike') pace = moving;
+          else pace = false;
+        };
+        read();
+        stepWhile(bed, () => bed.bag().card === at, () => { bed.step(); read(); }, said);
+        if (after > 0) seen.push(said);
+      }
+    }
+    expect(owed.length, 'cards whose rush goes on').toBeGreaterThan(0);
+    expect(seen, 'each of them stood after a rush with a pace').toEqual(owed);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-sixth sweep: the groups of a cast that landed or that a wall stopped are kept in the order they came (play.ts `EliteBag.landed`; `tick`, "bag.landed.push(stoppedKey(", and `tend` the same; no rule of the hand reads the order, the state does: ../../../../src/sim/contract/hash.ts `walk`)', () => {
+  type Line = { x: number; y: number; ux: number; uy: number; len: number; r: number };
+  const laid = (heading: string, takes: boolean): EliteBed => {
+    const play = PLAYS.find((p) => p.heading === heading)!;
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading), takes, true);
+    const spot = play.rider(n);
+    bed.rider(spot.x, spot.y);
+    play.setup?.(bed, n);
+    start(bed, heading);
+    return bed;
+  };
+  const going = (bed: EliteBed): boolean => bed.bag().card >= 0 || bed.hazards().length > 0;
+
+  it.each([
+    ['Crossed Hex-Wands, Elder Briar Witch', false], ['Crossed Hex-Wands, Elder Briar Witch', true],
+    ['Crystal Hail Fan, Blizzard Caller', false], ['Crystal Hail Fan, Blizzard Caller', true],
+  ] as const)('the veteran\'s %s, the knight taking his hits %s, a wall on the line of every shot of both acts: the first act\'s group stands before the second\'s', (heading, takes) => {
+    // The lines of every shot of the card on open ground.
+    const open = laid(heading, takes);
+    const lines = new Map<number, Line>();
+    stepWhile(open, () => going(open), () => {
+      for (const h of open.hazards()) if (h.own['form'] === 'shot' && !lines.has(h.id)) lines.set(h.id, { ...(h.own['m'] as unknown as Line) });
+      open.step();
+    }, heading);
+    expect(lines.size, 'shots of two acts').toBeGreaterThan(1);
+    // The same play with a wall as wide as the shot across each line, past its middle.
+    const bed = laid(heading, takes);
+    bed.state.field.solids = [...lines.values()].map((m, i): Solid => ({ id: i, class: 'wall', shape: { kind: 'circle', x: m.x + m.ux * (m.len - m.r), y: m.y + m.uy * (m.len - m.r), r: m.r } }));
+    let before = [...bed.bag().landed];
+    let most: string[] = [];
+    stepWhile(bed, () => going(bed), () => {
+      bed.step();
+      const now = bed.bag().landed;
+      const kept = before.filter((key) => now.includes(key));
+      expect(now.slice(0, kept.length), `tick ${bed.state.clock.tick}: the groups kept lead the list, in their order`).toEqual(kept);
+      if (now.length > most.length) most = [...now];
+      before = [...now];
+    }, heading);
+    expect(most.length, 'the groups of both acts stood in the list at once').toBe(1 + 1);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-sixth sweep: a body that leaves takes the marks that waited with it (ENEMIES-elites.md l.19, "cancels any in-progress attack tell"; l.20, a stagger "cancels the attack"; play.ts `leave`, "bag.later = [];")', () => {
+  it('each card that lays a mark later, plain and veteran, left while a mark of it waits: none waits after, and none is laid on any tick up to the last it was due', () => {
+    const asked: string[] = [];
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        const at = start(bed, play.heading);
+        const card = bed.cards[at]!;
+        if (!card.acts.some((a) => a.marks.some((m) => (m.from === 'strike' ? a.tell : 0) + m.lay > 0))) continue;
+        const said = `${play.heading}${veteran ? ', veteran' : ''}`;
+        stepWhile(bed, () => bed.bag().later.length === 0 && bed.bag().card === at, () => bed.step(), said);
+        expect(bed.bag().later.length, `${said}: a mark of it waits`).toBeGreaterThan(0);
+        const last = Math.max(...bed.bag().later.map((l) => l.at));
+        expect(last, `${said}: due on a tick to come`).toBeGreaterThan(bed.state.clock.tick);
+        // His cards' cooldowns far off when he leaves, so that he begins none when he is back: the host lets him
+        // start at once (a body the host holds back is not tended at all, `playOn`), and all he could lay is
+        // what waited.
+        bed.bag().cds = bed.bag().cds.map(() => NEVER);
+        bed.leave();
+        expect(bed.bag().later, `${said}: none waits after he left`).toEqual([]);
+        expect(bed.may, 'the host lets him start').toBe(true);
+        const known = new Set(bed.state.hazards.map((h) => h.id));
+        stepWhile(bed, () => bed.state.clock.tick <= last, () => {
+          bed.step();
+          expect(bed.bag().card, `${said}: no card`).toBe(-1);
+          expect(bed.state.hazards.filter((h) => !known.has(h.id) && h.ownerId === bed.e.id).map((h) => h.own['form']), `${said}, tick ${bed.state.clock.tick}: a mark laid after he left`).toEqual([]);
+        }, said);
+        asked.push(said);
+      }
+    }
+    expect(asked.length, 'cards that lay a mark later').toBeGreaterThan(1 + 1);
   }, LIMIT_MS);
 });
