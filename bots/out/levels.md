@@ -1,6 +1,6 @@
 # Dusk Knight, the ride of the levels: 80 levels, 4 windows
 
-One ride a level, window and seed (seed 0), each to its end or to its throw, by the TEST RIDER `kept-alive`: no rider of the plan and never a rider of M5's table (bots/command.ts refuses his name). He starts and thinks as the rider `all` of game-plan/BALANCE.md, section 1, and his start says `keptAlive` (the contract's RunStart.keptAlive: the rider module lets no hit take his health under its floor), so that a level is ridden to its own end. Data facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b, build e078f4bfe. The tree holds main 7e5612b0; the last commit of each module: rider 93f199cce, field 511738627, weapons e81fef0d8, enemies bb856f022, director bb856f022, boss 7b64d89ea, cards 019ad5ff6, chests a8da4efba.
+One ride a level, window and seed (seed 0), each to its end or to its throw, by the TEST RIDER `kept-alive`: no rider of the plan and never a rider of M5's table (bots/command.ts refuses his name). He starts and thinks as the rider `all` of game-plan/BALANCE.md, section 1, and his start says `keptAlive` (the contract's RunStart.keptAlive: the rider module lets no hit take his health under its floor), so that a level is ridden to its own end. Data bfd6a73f2a82a5a624b765465db4d13acfcf172e4d946427bf8ec866d407f4d6, build 5403845b1. The tree holds main e6621f0fdf6f2c4562263d43346b18fddb1ead77; the last commit of each module: rider 17e3cf94f, field b3b035041, weapons 86793c97a, enemies 1696afdd6, director 3dca15555, boss ce20b778b, cards 00c227ce4, chests 00c227ce4.
 
 80 of 80 levels reach their own end (clear) in every ride; 0 do not. Of 320 rides, 320 reach the level's own end, 0 end another way, 0 throw.
 
@@ -12,86 +12,86 @@ A level's line is its ride in the first window (wide) on the first seed; its oth
 
 | Level | Seed | The end | Ticks | Waves met | Elites met | Giants | Boss | Lord | Fights won | Throws | What throws (its file and line), and whose it is | Sound events fired | Most alive | The other windows |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| LA1.1 | 0 | the level's own: clear at 10:00 | 38395 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 130 cues, 46086 times | 126 | the same end |
-| LA1.2 | 0 | the level's own: clear at 10:00 | 38306 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 132 cues, 46813 times | 148 | the same end |
-| LA1.3 | 0 | the level's own: clear at 10:00 | 40438 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 168 cues, 54680 times | 131 | the same end |
-| LA1.4 | 0 | the level's own: clear at 10:00 | 40327 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 153 cues, 45938 times | 153 | the same end |
-| LA1.5 | 0 | the level's own: clear at 10:00 | 40823 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 174 cues, 49150 times | 156 | the same end |
-| LA1.6 | 0 | the level's own: clear at 10:00 | 41460 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 172 cues, 52216 times | 166 | the same end |
-| LA1.7 | 0 | the level's own: clear at 10:00 | 42739 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 185 cues, 50026 times | 158 | the same end |
-| LA1.8 | 0 | the level's own: clear at 10:00 | 42308 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 176 cues, 58465 times | 150 | the same end |
-| LA1.9 | 0 | the level's own: clear at 10:00 | 43337 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 177 cues, 61639 times | 162 | the same end |
-| LA1.10 | 0 | the level's own: clear at 15:00 | 64626 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 183 cues, 92539 times | 162 | the same end |
-| LA2.1 | 0 | the level's own: clear at 10:00 | 38628 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 120 cues, 45855 times | 138 | the same end |
-| LA2.2 | 0 | the level's own: clear at 10:00 | 38816 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 143 cues, 51184 times | 150 | the same end |
-| LA2.3 | 0 | the level's own: clear at 10:00 | 40792 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 162 cues, 50435 times | 136 | the same end |
-| LA2.4 | 0 | the level's own: clear at 10:00 | 40313 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 160 cues, 51581 times | 146 | the same end |
-| LA2.5 | 0 | the level's own: clear at 10:00 | 42829 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 177 cues, 56435 times | 156 | the same end |
-| LA2.6 | 0 | the level's own: clear at 10:00 | 42913 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 166 cues, 58390 times | 159 | the same end |
-| LA2.7 | 0 | the level's own: clear at 10:00 | 42384 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 178 cues, 53350 times | 161 | the same end |
-| LA2.8 | 0 | the level's own: clear at 10:00 | 45051 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 162 cues, 52267 times | 164 | the same end |
-| LA2.9 | 0 | the level's own: clear at 10:00 | 45928 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 173 cues, 48581 times | 161 | the same end |
-| LA2.10 | 0 | the level's own: clear at 15:00 | 67164 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 187 cues, 111862 times | 144 | the same end |
-| LA3.1 | 0 | the level's own: clear at 10:00 | 39349 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 121 cues, 46493 times | 127 | the same end |
-| LA3.2 | 0 | the level's own: clear at 10:00 | 39083 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 140 cues, 47787 times | 152 | the same end |
-| LA3.3 | 0 | the level's own: clear at 10:00 | 41289 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 164 cues, 57878 times | 138 | the same end |
-| LA3.4 | 0 | the level's own: clear at 10:00 | 40393 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 155 cues, 53313 times | 169 | the same end |
-| LA3.5 | 0 | the level's own: clear at 10:00 | 41919 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 177 cues, 58942 times | 146 | the same end |
-| LA3.6 | 0 | the level's own: clear at 10:00 | 43761 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 162 cues, 51679 times | 175 | the same end |
-| LA3.7 | 0 | the level's own: clear at 10:00 | 43962 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 174 cues, 55123 times | 183 | the same end |
-| LA3.8 | 0 | the level's own: clear at 10:00 | 46985 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 162 cues, 51444 times | 168 | the same end |
-| LA3.9 | 0 | the level's own: clear at 10:00 | 44576 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 171 cues, 54492 times | 172 | the same end |
-| LA3.10 | 0 | the level's own: clear at 15:00 | 66633 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 186 cues, 115382 times | 150 | the same end |
-| LA4.1 | 0 | the level's own: clear at 10:00 | 38907 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 129 cues, 49090 times | 145 | the same end |
-| LA4.2 | 0 | the level's own: clear at 10:00 | 39421 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 147 cues, 53309 times | 173 | the same end |
-| LA4.3 | 0 | the level's own: clear at 10:00 | 41313 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 168 cues, 64118 times | 150 | the same end |
-| LA4.4 | 0 | the level's own: clear at 10:00 | 40852 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 163 cues, 53651 times | 171 | the same end |
-| LA4.5 | 0 | the level's own: clear at 10:00 | 41881 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 182 cues, 55067 times | 189 | the same end |
-| LA4.6 | 0 | the level's own: clear at 10:00 | 43029 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 175 cues, 61436 times | 172 | the same end |
-| LA4.7 | 0 | the level's own: clear at 10:00 | 47020 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 187 cues, 48901 times | 199 | the same end |
-| LA4.8 | 0 | the level's own: clear at 10:00 | 46024 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 164 cues, 53199 times | 190 | the same end |
-| LA4.9 | 0 | the level's own: clear at 10:00 | 50501 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 175 cues, 49124 times | 208 | the same end |
-| LA4.10 | 0 | the level's own: clear at 15:00 | 66792 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 198 cues, 114044 times | 175 | the same end |
-| LA5.1 | 0 | the level's own: clear at 10:00 | 39664 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 123 cues, 54694 times | 147 | the same end |
-| LA5.2 | 0 | the level's own: clear at 10:00 | 39016 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 135 cues, 52347 times | 180 | the same end |
-| LA5.3 | 0 | the level's own: clear at 10:00 | 41741 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 161 cues, 54409 times | 165 | the same end |
-| LA5.4 | 0 | the level's own: clear at 10:00 | 41849 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 155 cues, 53886 times | 190 | the same end |
-| LA5.5 | 0 | the level's own: clear at 10:00 | 44209 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 166 cues, 56483 times | 179 | the same end |
-| LA5.6 | 0 | the level's own: clear at 10:00 | 43521 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 178 cues, 60596 times | 190 | the same end |
-| LA5.7 | 0 | the level's own: clear at 10:00 | 48811 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 159 cues, 41241 times | 216 | the same end |
-| LA5.8 | 0 | the level's own: clear at 10:00 | 48817 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 166 cues, 44269 times | 212 | the same end |
-| LA5.9 | 0 | the level's own: clear at 10:00 | 51372 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 160 cues, 48478 times | 220 | the same end |
-| LA5.10 | 0 | the level's own: clear at 15:00 | 70210 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 197 cues, 134834 times | 163 | the same end |
-| LA6.1 | 0 | the level's own: clear at 10:00 | 38952 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 128 cues, 55345 times | 151 | the same end |
-| LA6.2 | 0 | the level's own: clear at 10:00 | 39669 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 138 cues, 52278 times | 170 | the same end |
-| LA6.3 | 0 | the level's own: clear at 10:00 | 43298 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 164 cues, 56460 times | 169 | the same end |
-| LA6.4 | 0 | the level's own: clear at 10:00 | 42228 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 156 cues, 44439 times | 191 | the same end |
-| LA6.5 | 0 | the level's own: clear at 10:00 | 46326 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 153 cues, 40873 times | 201 | the same end |
-| LA6.6 | 0 | the level's own: clear at 10:00 | 44570 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 174 cues, 57215 times | 195 | the same end |
-| LA6.7 | 0 | the level's own: clear at 10:00 | 44563 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 164 cues, 40523 times | 269 | the same end |
-| LA6.8 | 0 | the level's own: clear at 10:00 | 54867 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 163 cues, 43458 times | 239 | the same end |
-| LA6.9 | 0 | the level's own: clear at 10:00 | 47475 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 167 cues, 48057 times | 220 | the same end |
-| LA6.10 | 0 | the level's own: clear at 15:00 | 72076 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 197 cues, 120960 times | 177 | the same end |
-| LA7.1 | 0 | the level's own: clear at 10:00 | 39510 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 131 cues, 57817 times | 155 | the same end |
-| LA7.2 | 0 | the level's own: clear at 10:00 | 39713 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 135 cues, 52736 times | 187 | the same end |
-| LA7.3 | 0 | the level's own: clear at 10:00 | 42369 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 177 cues, 58602 times | 179 | the same end |
-| LA7.4 | 0 | the level's own: clear at 10:00 | 42467 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 159 cues, 61561 times | 193 | the same end |
-| LA7.5 | 0 | the level's own: clear at 10:00 | 45475 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 177 cues, 51654 times | 189 | the same end |
-| LA7.6 | 0 | the level's own: clear at 10:00 | 49020 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 174 cues, 49903 times | 201 | the same end |
-| LA7.7 | 0 | the level's own: clear at 10:00 | 51088 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 181 cues, 42969 times | 242 | the same end |
-| LA7.8 | 0 | the level's own: clear at 10:00 | 51232 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 179 cues, 51971 times | 223 | the same end |
-| LA7.9 | 0 | the level's own: clear at 10:00 | 53946 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 189 cues, 58174 times | 218 | the same end |
-| LA7.10 | 0 | the level's own: clear at 15:00 | 78758 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 195 cues, 124210 times | 172 | the same end |
-| LA8.1 | 0 | the level's own: clear at 10:00 | 40032 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 123 cues, 60598 times | 171 | the same end |
-| LA8.2 | 0 | the level's own: clear at 10:00 | 39702 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 131 cues, 53809 times | 204 | the same end |
-| LA8.3 | 0 | the level's own: clear at 10:00 | 42754 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 178 cues, 64756 times | 194 | the same end |
-| LA8.4 | 0 | the level's own: clear at 10:00 | 44833 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 154 cues, 46158 times | 202 | the same end |
-| LA8.5 | 0 | the level's own: clear at 10:00 | 45489 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 176 cues, 45691 times | 230 | the same end |
-| LA8.6 | 0 | the level's own: clear at 10:00 | 46531 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 177 cues, 65580 times | 207 | the same end |
-| LA8.7 | 0 | the level's own: clear at 10:00 | 52741 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 171 cues, 40121 times | 240 | the same end |
-| LA8.8 | 0 | the level's own: clear at 10:00 | 51295 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 170 cues, 40243 times | 273 | the same end |
-| LA8.9 | 0 | the level's own: clear at 10:00 | 53434 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 175 cues, 49662 times | 253 | the same end |
-| LA8.10 | 0 | the level's own: clear at 15:00 | 73426 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 201 cues, 126931 times | 196 | the same end |
+| LA1.1 | 0 | the level's own: clear at 10:00 | 38283 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 128 cues, 46186 times | 122 | the same end |
+| LA1.2 | 0 | the level's own: clear at 10:00 | 38236 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 132 cues, 45193 times | 143 | the same end |
+| LA1.3 | 0 | the level's own: clear at 10:00 | 40219 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 169 cues, 50915 times | 142 | the same end |
+| LA1.4 | 0 | the level's own: clear at 10:00 | 40481 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 154 cues, 41430 times | 152 | the same end |
+| LA1.5 | 0 | the level's own: clear at 10:00 | 41060 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 171 cues, 54185 times | 142 | the same end |
+| LA1.6 | 0 | the level's own: clear at 10:00 | 41289 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 173 cues, 51795 times | 167 | the same end |
+| LA1.7 | 0 | the level's own: clear at 10:00 | 44196 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 189 cues, 46756 times | 171 | the same end |
+| LA1.8 | 0 | the level's own: clear at 10:00 | 45153 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 179 cues, 53541 times | 160 | the same end |
+| LA1.9 | 0 | the level's own: clear at 10:00 | 43413 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 176 cues, 52367 times | 157 | the same end |
+| LA1.10 | 0 | the level's own: clear at 15:00 | 63882 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 190 cues, 92512 times | 168 | the same end |
+| LA2.1 | 0 | the level's own: clear at 10:00 | 38862 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 114 cues, 43627 times | 131 | the same end |
+| LA2.2 | 0 | the level's own: clear at 10:00 | 38821 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 142 cues, 52226 times | 137 | the same end |
+| LA2.3 | 0 | the level's own: clear at 10:00 | 41689 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 156 cues, 45963 times | 132 | the same end |
+| LA2.4 | 0 | the level's own: clear at 10:00 | 40270 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 161 cues, 55046 times | 152 | the same end |
+| LA2.5 | 0 | the level's own: clear at 10:00 | 42278 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 171 cues, 54594 times | 148 | the same end |
+| LA2.6 | 0 | the level's own: clear at 10:00 | 44124 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 165 cues, 49982 times | 168 | the same end |
+| LA2.7 | 0 | the level's own: clear at 10:00 | 42935 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 176 cues, 54534 times | 173 | the same end |
+| LA2.8 | 0 | the level's own: clear at 10:00 | 44036 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 162 cues, 56933 times | 165 | the same end |
+| LA2.9 | 0 | the level's own: clear at 10:00 | 43574 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 173 cues, 58151 times | 151 | the same end |
+| LA2.10 | 0 | the level's own: clear at 15:00 | 64760 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 187 cues, 109456 times | 163 | the same end |
+| LA3.1 | 0 | the level's own: clear at 10:00 | 38547 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 125 cues, 48506 times | 129 | the same end |
+| LA3.2 | 0 | the level's own: clear at 10:00 | 39103 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 139 cues, 54432 times | 152 | the same end |
+| LA3.3 | 0 | the level's own: clear at 10:00 | 43259 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 163 cues, 81030 times | 131 | the same end |
+| LA3.4 | 0 | the level's own: clear at 10:00 | 40604 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 155 cues, 53429 times | 158 | the same end |
+| LA3.5 | 0 | the level's own: clear at 10:00 | 42120 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 175 cues, 60407 times | 137 | the same end |
+| LA3.6 | 0 | the level's own: clear at 10:00 | 44256 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 167 cues, 49509 times | 160 | the same end |
+| LA3.7 | 0 | the level's own: clear at 10:00 | 44177 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 173 cues, 52307 times | 182 | the same end |
+| LA3.8 | 0 | the level's own: clear at 10:00 | 47673 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 164 cues, 50112 times | 159 | the same end |
+| LA3.9 | 0 | the level's own: clear at 10:00 | 44813 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 171 cues, 52489 times | 183 | the same end |
+| LA3.10 | 0 | the level's own: clear at 15:00 | 65647 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 190 cues, 123728 times | 151 | the same end |
+| LA4.1 | 0 | the level's own: clear at 10:00 | 39309 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 128 cues, 51403 times | 141 | the same end |
+| LA4.2 | 0 | the level's own: clear at 10:00 | 40636 | 10 of 10 | 5 of 5 | met | met | none in the level | 1 of 2 | 0 | - | 141 cues, 38605 times | 195 | the same end |
+| LA4.3 | 0 | the level's own: clear at 10:00 | 47593 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 168 cues, 55161 times | 167 | the same end |
+| LA4.4 | 0 | the level's own: clear at 10:00 | 41095 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 167 cues, 46763 times | 158 | the same end |
+| LA4.5 | 0 | the level's own: clear at 10:00 | 42210 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 181 cues, 52357 times | 168 | the same end |
+| LA4.6 | 0 | the level's own: clear at 10:00 | 44013 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 171 cues, 52536 times | 173 | the same end |
+| LA4.7 | 0 | the level's own: clear at 10:00 | 48494 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 180 cues, 42629 times | 214 | the same end |
+| LA4.8 | 0 | the level's own: clear at 10:00 | 45928 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 165 cues, 57689 times | 195 | the same end |
+| LA4.9 | 0 | the level's own: clear at 10:00 | 50021 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 176 cues, 54037 times | 207 | the same end |
+| LA4.10 | 0 | the level's own: clear at 15:00 | 66816 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 196 cues, 119749 times | 169 | the same end |
+| LA5.1 | 0 | the level's own: clear at 10:00 | 39628 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 124 cues, 53098 times | 138 | the same end |
+| LA5.2 | 0 | the level's own: clear at 10:00 | 39451 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 137 cues, 49619 times | 180 | the same end |
+| LA5.3 | 0 | the level's own: clear at 10:00 | 43355 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 169 cues, 57923 times | 184 | the same end |
+| LA5.4 | 0 | the level's own: clear at 10:00 | 41653 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 150 cues, 52085 times | 188 | the same end |
+| LA5.5 | 0 | the level's own: clear at 10:00 | 46660 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 162 cues, 43508 times | 191 | the same end |
+| LA5.6 | 0 | the level's own: clear at 10:00 | 44683 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 174 cues, 56146 times | 180 | the same end |
+| LA5.7 | 0 | the level's own: clear at 10:00 | 49044 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 159 cues, 42097 times | 228 | the same end |
+| LA5.8 | 0 | the level's own: clear at 10:00 | 48025 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 170 cues, 47111 times | 198 | the same end |
+| LA5.9 | 0 | the level's own: clear at 10:00 | 53133 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 161 cues, 46835 times | 220 | the same end |
+| LA5.10 | 0 | the level's own: clear at 15:00 | 69372 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 199 cues, 132834 times | 179 | the same end |
+| LA6.1 | 0 | the level's own: clear at 10:00 | 39121 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 127 cues, 54196 times | 147 | the same end |
+| LA6.2 | 0 | the level's own: clear at 10:00 | 39354 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 133 cues, 50140 times | 184 | the same end |
+| LA6.3 | 0 | the level's own: clear at 10:00 | 42624 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 161 cues, 68959 times | 151 | the same end |
+| LA6.4 | 0 | the level's own: clear at 10:00 | 41543 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 159 cues, 50907 times | 199 | the same end |
+| LA6.5 | 0 | the level's own: clear at 10:00 | 45463 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 159 cues, 47414 times | 193 | the same end |
+| LA6.6 | 0 | the level's own: clear at 10:00 | 45480 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 171 cues, 50819 times | 210 | the same end |
+| LA6.7 | 0 | the level's own: clear at 10:00 | 44906 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 166 cues, 38471 times | 223 | the same end |
+| LA6.8 | 0 | the level's own: clear at 10:00 | 55267 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 166 cues, 46476 times | 219 | the same end |
+| LA6.9 | 0 | the level's own: clear at 10:00 | 47969 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 164 cues, 49307 times | 196 | the same end |
+| LA6.10 | 0 | the level's own: clear at 15:00 | 72324 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 198 cues, 114471 times | 214 | the same end |
+| LA7.1 | 0 | the level's own: clear at 10:00 | 39432 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 130 cues, 59655 times | 151 | the same end |
+| LA7.2 | 0 | the level's own: clear at 10:00 | 39964 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 136 cues, 53336 times | 190 | the same end |
+| LA7.3 | 0 | the level's own: clear at 10:00 | 42378 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 183 cues, 69862 times | 159 | the same end |
+| LA7.4 | 0 | the level's own: clear at 10:00 | 44167 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 159 cues, 51018 times | 192 | the same end |
+| LA7.5 | 0 | the level's own: clear at 10:00 | 45499 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 178 cues, 57712 times | 184 | the same end |
+| LA7.6 | 0 | the level's own: clear at 10:00 | 48007 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 178 cues, 53332 times | 203 | the same end |
+| LA7.7 | 0 | the level's own: clear at 10:00 | 49137 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 186 cues, 44210 times | 217 | the same end |
+| LA7.8 | 0 | the level's own: clear at 10:00 | 51120 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 176 cues, 45925 times | 216 | the same end |
+| LA7.9 | 0 | the level's own: clear at 10:00 | 50972 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 188 cues, 61851 times | 207 | the same end |
+| LA7.10 | 0 | the level's own: clear at 15:00 | 80135 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 190 cues, 87952 times | 208 | the same end |
+| LA8.1 | 0 | the level's own: clear at 10:00 | 39509 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 122 cues, 57024 times | 157 | the same end |
+| LA8.2 | 0 | the level's own: clear at 10:00 | 39802 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 140 cues, 61015 times | 202 | the same end |
+| LA8.3 | 0 | the level's own: clear at 10:00 | 43023 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 180 cues, 67092 times | 203 | the same end |
+| LA8.4 | 0 | the level's own: clear at 10:00 | 43108 | 10 of 10 | 5 of 5 | met | met, 2 of 2 | none in the level | 3 of 3 | 0 | - | 151 cues, 53265 times | 197 | the same end |
+| LA8.5 | 0 | the level's own: clear at 10:00 | 45622 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 176 cues, 51232 times | 198 | the same end |
+| LA8.6 | 0 | the level's own: clear at 10:00 | 46589 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 176 cues, 50232 times | 213 | the same end |
+| LA8.7 | 0 | the level's own: clear at 10:00 | 51509 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 171 cues, 40172 times | 288 | the same end |
+| LA8.8 | 0 | the level's own: clear at 10:00 | 51886 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 165 cues, 44946 times | 225 | the same end |
+| LA8.9 | 0 | the level's own: clear at 10:00 | 53455 | 10 of 10 | 5 of 5 | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 175 cues, 51235 times | 221 | the same end |
+| LA8.10 | 0 | the level's own: clear at 15:00 | 72857 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | met | 3 of 3 | 0 | - | 200 cues, 126039 times | 227 | the same end |
 
 ## What each `not built` waits on: the throws, by their file and line
 
@@ -108,20 +108,20 @@ The plan samples the shares of its land rules in "full portrait runs on levels 4
 | LA1.10 in phoneUpright | 0 | clear at 15:00 | yes | 15 of 15 | never |
 | LA2.4 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 56.8 s, in the minute 0:00 to 1:00 |
 | LA2.7 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 13.3 s, in the minute 0:00 to 1:00 |
-| LA2.10 in phoneUpright | 0 | clear at 15:00 | yes | 15 of 15 | 183.0 s, in the minute 3:00 to 4:00 |
-| LA3.4 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 124.3 s, in the minute 2:00 to 3:00 |
+| LA2.10 in phoneUpright | 0 | clear at 15:00 | yes | 15 of 15 | 184.4 s, in the minute 3:00 to 4:00 |
+| LA3.4 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 127.4 s, in the minute 2:00 to 3:00 |
 | LA3.7 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 63.7 s, in the minute 1:00 to 2:00 |
 | LA3.10 in phoneUpright | 0 | clear at 15:00 | yes | 15 of 15 | 63.9 s, in the minute 1:00 to 2:00 |
-| LA4.4 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 137.6 s, in the minute 2:00 to 3:00 |
+| LA4.4 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 133.8 s, in the minute 2:00 to 3:00 |
 | LA4.7 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 62.7 s, in the minute 1:00 to 2:00 |
 | LA4.10 in phoneUpright | 0 | clear at 15:00 | yes | 15 of 15 | 63.8 s, in the minute 1:00 to 2:00 |
-| LA5.4 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 124.6 s, in the minute 2:00 to 3:00 |
+| LA5.4 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 134.1 s, in the minute 2:00 to 3:00 |
 | LA5.7 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 63.1 s, in the minute 1:00 to 2:00 |
 | LA5.10 in phoneUpright | 0 | clear at 15:00 | yes | 15 of 15 | 62.6 s, in the minute 1:00 to 2:00 |
-| LA6.4 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 123.3 s, in the minute 2:00 to 3:00 |
+| LA6.4 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 127.8 s, in the minute 2:00 to 3:00 |
 | LA6.7 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 65.3 s, in the minute 1:00 to 2:00 |
 | LA6.10 in phoneUpright | 0 | clear at 15:00 | yes | 15 of 15 | 68.0 s, in the minute 1:00 to 2:00 |
-| LA7.4 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 121.2 s, in the minute 2:00 to 3:00 |
+| LA7.4 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 121.6 s, in the minute 2:00 to 3:00 |
 | LA7.7 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 60.5 s, in the minute 1:00 to 2:00 |
 | LA7.10 in phoneUpright | 0 | clear at 15:00 | yes | 15 of 15 | 61.1 s, in the minute 1:00 to 2:00 |
 | LA8.4 in phoneUpright | 0 | clear at 10:00 | yes | 10 of 10 | 1.4 s, in the minute 0:00 to 1:00 |
@@ -132,27 +132,27 @@ The plan samples the shares of its land rules in "full portrait runs on levels 4
 
 | Window | Cap row | Cap, ordinary | Cap, event | Most alive in any ride (every body) | Of them of owner boss | The director's count, most in any ride | On level, at | Most on screen in any ride | Rides | The director's count beside the caps |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| wide | computer (cap_computer, cap_event_computer) | 300 | 450 | 273 | 0 | 273 | LA8.8, 9:27 | 252 | 80 | within the ordinary cap |
-| ipad | ipad (cap_ipad, cap_event_ipad) | 220 | 300 | 229 | 0 | 229 | LA8.9, 9:22 | 220 | 80 | over the ordinary cap, within the event cap |
-| phoneUpright | phone (cap_phone, cap_event_phone) | 150 | 220 | 195 | 0 | 195 | LA8.9, 6:32 | 163 | 80 | over the ordinary cap, within the event cap |
-| phoneSideways | phone (cap_phone, cap_event_phone) | 150 | 220 | 197 | 0 | 197 | LA8.9, 9:02 | 174 | 80 | over the ordinary cap, within the event cap |
+| wide | computer (cap_computer, cap_event_computer) | 300 | 450 | 288 | 0 | 288 | LA8.7, 9:52 | 265 | 80 | within the ordinary cap |
+| ipad | ipad (cap_ipad, cap_event_ipad) | 220 | 300 | 235 | 0 | 234 | LA8.7, 9:02 | 220 | 80 | over the ordinary cap, within the event cap |
+| phoneUpright | phone (cap_phone, cap_event_phone) | 150 | 220 | 196 | 0 | 196 | LA6.9, 6:32 | 183 | 80 | over the ordinary cap, within the event cap |
+| phoneSideways | phone (cap_phone, cap_event_phone) | 150 | 220 | 197 | 0 | 197 | LA8.5, 9:02 | 177 | 80 | over the ordinary cap, within the event cap |
 
 By cap row, each cap beside the two highest counts under it (ordinary: at a step with no body of an event alive; event: at a step with one alive). Every body alive is the kit's letter (kit/07-QUALITY-BAR.md, M6); the director's count is the bodies of owner `enemies` that are no part, the count the director stops its arrivals by. The director's count is the one judged (the manager's BUILD-41B, 2 (b)): within its cap it holds, over it is a FAIL; every body alive is printed beside it and judged by no line:
 
 | Cap row | Cap | Its number | Every body alive, highest | On level, window | Of them of owner boss | The director's count, highest | On level, window | Holds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| phone | cap_phone | 150 | 151 | LA8.5, phoneUpright | 0 | 150 | LA4.2, phoneUpright | yes |
-| phone | cap_event_phone | 220 | 197 | LA8.9, phoneSideways | 0 | 197 | LA8.9, phoneSideways | yes |
-| ipad | cap_ipad | 220 | 210 | LA8.8, ipad | 0 | 210 | LA8.8, ipad | yes |
-| ipad | cap_event_ipad | 300 | 229 | LA8.9, ipad | 0 | 229 | LA8.9, ipad | yes |
-| computer | cap_computer | 300 | 228 | LA8.7, wide | 0 | 228 | LA8.7, wide | yes |
-| computer | cap_event_computer | 450 | 273 | LA8.8, wide | 0 | 273 | LA8.8, wide | yes |
+| phone | cap_phone | 150 | 182 | LA8.10, phoneUpright | 0 | 182 | LA8.10, phoneUpright | FAIL |
+| phone | cap_event_phone | 220 | 197 | LA8.5, phoneSideways | 0 | 197 | LA8.5, phoneSideways | yes |
+| ipad | cap_ipad | 220 | 220 | LA8.7, ipad | 0 | 220 | LA8.7, ipad | yes |
+| ipad | cap_event_ipad | 300 | 235 | LA8.7, ipad | 0 | 234 | LA8.7, ipad | yes |
+| computer | cap_computer | 300 | 243 | LA8.7, wide | 0 | 243 | LA8.7, wide | yes |
+| computer | cap_event_computer | 450 | 288 | LA8.7, wide | 0 | 288 | LA8.7, wide | yes |
 
 A ride that throws counts to its throw: a level that throws before its densest minute has not shown its highest count.
 
 ## The sound events fired (M10)
 
-The map: src/sound/count.ts, SoundCounter and reachOf (last commit 6171e2238), with CUES_OF_TODAY of src/sound/pairing.ts; the list is cueOrder of src/data/sound.json. 1140 cues fired in 320 rides, of 1275 the rules of today can fire, of 1356 in the sound list.
+The map: src/sound/count.ts, SoundCounter and reachOf (last commit d807d662f), with CUES_OF_TODAY of src/sound/pairing.ts; the list is cueOrder of src/data/sound.json. 1173 cues fired in 320 rides, of 1275 the rules of today can fire, of 1356 in the sound list.
 
 | Cue | Fired, all rides | Rides it fired in |
 | --- | --- | --- |
@@ -166,87 +166,85 @@ The map: src/sound/count.ts, SoundCounter and reachOf (last commit 6171e2238), w
 | A008 | 40 | 40 |
 | A029 | 112 | 40 |
 | A030 | 112 | 40 |
-| A032 | 108 | 40 |
+| A032 | 106 | 40 |
 | A033 | 112 | 40 |
-| A035 | 106 | 40 |
+| A035 | 105 | 40 |
 | A036 | 112 | 40 |
-| A037 | 1 | 1 |
-| A038 | 108 | 40 |
+| A038 | 104 | 40 |
 | A039 | 112 | 40 |
-| A041 | 104 | 40 |
+| A041 | 103 | 40 |
 | A042 | 112 | 40 |
-| A043 | 1 | 1 |
-| A044 | 108 | 40 |
+| A044 | 104 | 40 |
 | A045 | 112 | 40 |
-| A047 | 103 | 40 |
+| A046 | 1 | 1 |
+| A047 | 101 | 40 |
 | A048 | 112 | 40 |
 | A050 | 104 | 40 |
 | A051 | 112 | 40 |
-| A052 | 2 | 2 |
-| A053 | 104 | 40 |
+| A053 | 103 | 40 |
 | A054 | 112 | 40 |
-| A055 | 187 | 38 |
-| A058 | 353 | 40 |
-| A062 | 15726 | 40 |
+| A055 | 217 | 38 |
+| A058 | 430 | 40 |
+| A062 | 13530 | 40 |
 | B001 | 544 | 272 |
-| B002 | 6279 | 297 |
-| B003 | 98855 | 256 |
-| B004 | 963 | 256 |
-| B005 | 813 | 320 |
+| B002 | 6307 | 296 |
+| B003 | 102674 | 256 |
+| B004 | 947 | 243 |
+| B005 | 798 | 320 |
 | B006 | 384 | 172 |
-| B007 | 415 | 90 |
-| B008 | 369 | 96 |
-| B009 | 45 | 45 |
-| B010 | 734 | 63 |
-| B011 | 40 | 20 |
-| B012 | 40 | 20 |
-| B013 | 26 | 17 |
-| B014 | 26 | 17 |
-| B015 | 95 | 20 |
-| B016 | 192 | 20 |
-| B017 | 26 | 19 |
+| B007 | 423 | 89 |
+| B008 | 390 | 96 |
+| B009 | 30 | 30 |
+| B010 | 756 | 64 |
+| B011 | 44 | 20 |
+| B012 | 44 | 20 |
+| B013 | 29 | 17 |
+| B014 | 29 | 17 |
+| B015 | 91 | 20 |
+| B016 | 257 | 20 |
+| B017 | 25 | 19 |
 | B018 | 20 | 20 |
-| B019 | 14 | 12 |
-| B020 | 142 | 16 |
-| B021 | 175 | 15 |
-| B022 | 100 | 14 |
-| B023 | 34 | 15 |
-| B024 | 6 | 5 |
-| B025 | 38 | 16 |
+| B019 | 18 | 12 |
+| B020 | 139 | 16 |
+| B021 | 230 | 16 |
+| B022 | 104 | 13 |
+| B023 | 42 | 16 |
+| B024 | 17 | 12 |
+| B025 | 50 | 16 |
 | B026 | 16 | 16 |
-| B027 | 110 | 8 |
-| B028 | 102 | 16 |
-| B029 | 98 | 16 |
-| B030 | 100 | 16 |
-| B031 | 22 | 14 |
-| B032 | 32 | 15 |
+| B027 | 140 | 8 |
+| B028 | 107 | 16 |
+| B029 | 101 | 16 |
+| B030 | 112 | 16 |
+| B031 | 24 | 16 |
+| B032 | 27 | 16 |
 | B035 | 16 | 16 |
-| B036 | 12 | 8 |
-| B037 | 12 | 8 |
+| B036 | 13 | 8 |
+| B037 | 13 | 8 |
 | B038 | 16 | 16 |
 | B039 | 53 | 16 |
-| B040 | 52 | 16 |
+| B040 | 53 | 16 |
 | B041 | 31 | 16 |
-| B042 | 24 | 16 |
-| B043 | 17 | 12 |
+| B042 | 26 | 16 |
+| B043 | 18 | 12 |
 | B044 | 16 | 16 |
 | B045 | 8 | 8 |
-| B046 | 79 | 16 |
-| B047 | 79 | 16 |
-| B048 | 41 | 16 |
-| B049 | 6 | 6 |
-| B050 | 6 | 6 |
-| B051 | 45 | 16 |
-| B052 | 45 | 16 |
+| B046 | 97 | 16 |
+| B047 | 97 | 16 |
+| B048 | 58 | 16 |
+| B049 | 17 | 8 |
+| B050 | 17 | 8 |
+| B051 | 49 | 16 |
+| B052 | 49 | 16 |
 | B053 | 16 | 16 |
-| B054 | 32 | 8 |
-| B055 | 96 | 12 |
-| B056 | 29 | 12 |
-| B057 | 29 | 12 |
-| B058 | 163 | 12 |
-| B059 | 29 | 12 |
-| B060 | 4 | 4 |
-| B061 | 8 | 8 |
+| B054 | 34 | 8 |
+| B055 | 99 | 12 |
+| B056 | 28 | 12 |
+| B057 | 28 | 12 |
+| B058 | 146 | 12 |
+| B059 | 28 | 12 |
+| B060 | 6 | 6 |
+| B061 | 6 | 6 |
 | B062 | 8 | 4 |
 | B063 | 8 | 4 |
 | B064 | 4 | 4 |
@@ -257,354 +255,350 @@ The map: src/sound/count.ts, SoundCounter and reachOf (last commit 6171e2238), w
 | B072 | 4 | 4 |
 | B078 | 4 | 4 |
 | B079 | 4 | 4 |
-| B080 | 52 | 20 |
-| B081 | 52 | 20 |
-| B082 | 37 | 18 |
-| B083 | 32 | 19 |
-| B084 | 101 | 20 |
-| B085 | 210 | 16 |
-| B086 | 22 | 16 |
-| B087 | 10 | 9 |
-| B088 | 200 | 8 |
-| B089 | 104 | 16 |
-| B090 | 104 | 16 |
-| B091 | 62 | 16 |
-| B092 | 95 | 16 |
-| B093 | 27 | 16 |
-| B094 | 6 | 6 |
-| B095 | 45 | 16 |
+| B080 | 43 | 20 |
+| B081 | 43 | 20 |
+| B082 | 44 | 20 |
+| B083 | 33 | 18 |
+| B084 | 91 | 20 |
+| B085 | 225 | 16 |
+| B086 | 26 | 16 |
+| B087 | 10 | 10 |
+| B088 | 220 | 8 |
+| B089 | 105 | 16 |
+| B090 | 105 | 16 |
+| B091 | 70 | 16 |
+| B092 | 99 | 16 |
+| B093 | 26 | 15 |
+| B094 | 9 | 8 |
+| B095 | 47 | 16 |
 | B096 | 27 | 16 |
-| B097 | 20 | 16 |
-| B098 | 120 | 16 |
-| B099 | 71 | 16 |
-| B100 | 7 | 4 |
-| B101 | 58 | 16 |
-| B102 | 94 | 16 |
-| B103 | 22 | 10 |
-| B104 | 52 | 8 |
-| B105 | 95 | 10 |
+| B097 | 23 | 16 |
+| B098 | 126 | 16 |
+| B099 | 74 | 16 |
+| B101 | 55 | 16 |
+| B102 | 84 | 16 |
+| B103 | 23 | 8 |
+| B104 | 40 | 8 |
+| B105 | 114 | 11 |
 | B106 | 102 | 12 |
-| B107 | 30 | 12 |
-| B108 | 8 | 4 |
-| B109 | 6 | 6 |
+| B107 | 31 | 12 |
+| B108 | 9 | 4 |
+| B109 | 5 | 5 |
 | B110 | 12 | 12 |
-| B111 | 8 | 4 |
-| B112 | 8 | 4 |
+| B111 | 7 | 4 |
+| B112 | 7 | 4 |
 | B113 | 4 | 4 |
 | B117 | 16 | 4 |
-| B118 | 7 | 4 |
-| B119 | 7 | 4 |
-| B120 | 17 | 4 |
-| B121 | 7 | 4 |
+| B118 | 5 | 4 |
+| B119 | 5 | 4 |
+| B120 | 21 | 4 |
+| B121 | 5 | 4 |
 | B122 | 57 | 20 |
-| B123 | 47 | 20 |
-| B124 | 132 | 20 |
-| B125 | 47 | 20 |
-| B126 | 44 | 20 |
-| B127 | 827 | 16 |
-| B128 | 812 | 16 |
-| B129 | 196 | 16 |
-| B131 | 210 | 8 |
-| B132 | 275 | 16 |
-| B133 | 45 | 15 |
-| B134 | 47 | 16 |
-| B135 | 45 | 15 |
-| B136 | 17 | 8 |
+| B123 | 52 | 20 |
+| B124 | 114 | 20 |
+| B125 | 46 | 20 |
+| B126 | 50 | 20 |
+| B127 | 959 | 16 |
+| B128 | 938 | 16 |
+| B129 | 228 | 16 |
+| B131 | 230 | 8 |
+| B132 | 287 | 16 |
+| B133 | 51 | 15 |
+| B134 | 45 | 16 |
+| B135 | 51 | 15 |
+| B136 | 19 | 8 |
 | B137 | 98 | 16 |
-| B138 | 59 | 16 |
-| B139 | 29 | 16 |
-| B140 | 29 | 16 |
-| B141 | 15 | 11 |
-| B142 | 29 | 16 |
-| B143 | 32 | 16 |
-| B144 | 86 | 16 |
-| B145 | 35 | 9 |
+| B138 | 58 | 16 |
+| B139 | 30 | 16 |
+| B140 | 30 | 16 |
+| B141 | 24 | 14 |
+| B142 | 31 | 16 |
+| B143 | 34 | 16 |
+| B144 | 83 | 16 |
+| B145 | 40 | 10 |
 | B146 | 1 | 1 |
-| B147 | 5 | 4 |
-| B148 | 27 | 8 |
-| B149 | 140 | 12 |
-| B150 | 89 | 12 |
-| B151 | 24 | 12 |
-| B152 | 24 | 12 |
+| B147 | 10 | 9 |
+| B148 | 24 | 8 |
+| B149 | 126 | 12 |
+| B150 | 90 | 12 |
+| B151 | 27 | 12 |
+| B152 | 25 | 12 |
 | B153 | 8 | 4 |
-| B154 | 10 | 4 |
-| B155 | 9 | 4 |
-| B156 | 9 | 4 |
+| B154 | 8 | 4 |
+| B155 | 8 | 4 |
+| B156 | 8 | 4 |
 | B157 | 24 | 4 |
 | B158 | 24 | 4 |
-| B160 | 20 | 4 |
-| B161 | 9 | 4 |
-| B162 | 9 | 4 |
+| B160 | 25 | 4 |
+| B161 | 8 | 4 |
+| B162 | 8 | 4 |
 | B163 | 78 | 20 |
 | B164 | 41 | 20 |
 | B165 | 328 | 20 |
-| B166 | 38 | 19 |
+| B166 | 39 | 20 |
 | B167 | 20 | 20 |
-| B168 | 39 | 20 |
-| B169 | 350 | 16 |
-| B170 | 79 | 16 |
-| B171 | 79 | 16 |
-| B172 | 1 | 1 |
-| B173 | 4474 | 16 |
+| B168 | 40 | 20 |
+| B169 | 480 | 16 |
+| B170 | 131 | 16 |
+| B171 | 131 | 16 |
+| B173 | 5105 | 16 |
 | B174 | 16 | 16 |
-| B175 | 145 | 16 |
-| B176 | 130 | 16 |
+| B175 | 165 | 16 |
+| B176 | 152 | 16 |
+| B177 | 2 | 2 |
 | B178 | 16 | 16 |
 | B179 | 16 | 16 |
 | B180 | 16 | 16 |
-| B181 | 94 | 16 |
-| B182 | 44 | 16 |
-| B183 | 41 | 16 |
-| B184 | 17 | 8 |
-| B185 | 42 | 16 |
-| B186 | 3287 | 16 |
+| B181 | 98 | 16 |
+| B182 | 49 | 16 |
+| B183 | 45 | 16 |
+| B184 | 19 | 9 |
+| B185 | 47 | 16 |
+| B186 | 3407 | 16 |
 | B187 | 16 | 16 |
 | B188 | 16 | 16 |
-| B189 | 89 | 16 |
-| B190 | 134 | 16 |
+| B189 | 82 | 16 |
+| B190 | 138 | 16 |
 | B191 | 46 | 16 |
-| B192 | 4 | 4 |
+| B192 | 7 | 5 |
 | B193 | 56 | 8 |
-| B194 | 4538 | 16 |
+| B194 | 4696 | 16 |
 | B195 | 16 | 16 |
 | B196 | 44 | 12 |
-| B197 | 33 | 12 |
-| B199 | 32 | 12 |
-| B200 | 8 | 4 |
-| B201 | 8 | 8 |
-| B202 | 4 | 4 |
-| B203 | 13 | 4 |
+| B197 | 32 | 12 |
+| B199 | 31 | 12 |
+| B200 | 9 | 4 |
+| B201 | 9 | 9 |
+| B202 | 3 | 3 |
+| B203 | 15 | 4 |
 | B204 | 6 | 4 |
-| B205 | 4 | 4 |
+| B205 | 6 | 4 |
 | B206 | 4 | 4 |
 | B207 | 4 | 4 |
-| B208 | 26 | 4 |
-| B210 | 26 | 4 |
-| B211 | 328 | 4 |
+| B208 | 27 | 4 |
+| B210 | 25 | 4 |
+| B211 | 323 | 4 |
 | B212 | 4 | 4 |
-| B213 | 59 | 4 |
-| B214 | 9 | 4 |
-| B215 | 9 | 4 |
-| B216 | 21 | 4 |
+| B213 | 66 | 4 |
+| B214 | 11 | 4 |
+| B215 | 10 | 4 |
+| B216 | 12 | 4 |
 | B217 | 4 | 4 |
-| B218 | 30 | 4 |
-| B219 | 44 | 20 |
-| B220 | 140 | 20 |
-| B221 | 73 | 20 |
-| B222 | 1018 | 16 |
-| B223 | 1232 | 16 |
-| B224 | 609 | 16 |
-| B226 | 143 | 16 |
-| B227 | 143 | 16 |
-| B228 | 381 | 16 |
-| B229 | 80 | 16 |
+| B218 | 26 | 4 |
+| B219 | 58 | 20 |
+| B220 | 152 | 20 |
+| B221 | 102 | 20 |
+| B222 | 1041 | 16 |
+| B223 | 1204 | 16 |
+| B224 | 588 | 16 |
+| B226 | 158 | 16 |
+| B227 | 158 | 16 |
+| B228 | 397 | 16 |
+| B229 | 65 | 16 |
 | B230 | 42 | 16 |
-| B231 | 36 | 14 |
-| B232 | 21 | 14 |
-| B233 | 138 | 16 |
+| B231 | 33 | 13 |
+| B232 | 24 | 15 |
+| B233 | 134 | 16 |
 | B234 | 16 | 16 |
 | B235 | 16 | 16 |
-| B236 | 170 | 16 |
-| B237 | 45 | 16 |
+| B236 | 173 | 16 |
+| B237 | 39 | 16 |
 | B238 | 12 | 12 |
-| B239 | 8 | 8 |
-| B240 | 40 | 12 |
-| B241 | 20 | 4 |
-| B242 | 9 | 4 |
+| B239 | 6 | 6 |
+| B240 | 35 | 12 |
+| B241 | 26 | 4 |
+| B242 | 11 | 4 |
 | B243 | 4 | 4 |
 | B244 | 4 | 4 |
-| B245 | 22 | 4 |
-| B248 | 40 | 4 |
-| B249 | 38 | 4 |
-| B251 | 81 | 20 |
-| B252 | 35 | 16 |
-| B253 | 370 | 16 |
-| B254 | 2 | 2 |
-| B255 | 83 | 16 |
-| B256 | 86 | 16 |
-| B257 | 49 | 16 |
-| B258 | 96 | 16 |
-| B259 | 44 | 15 |
-| B260 | 59 | 16 |
-| B261 | 48 | 16 |
-| B262 | 124 | 16 |
-| B263 | 122 | 16 |
-| B264 | 51 | 16 |
+| B245 | 27 | 4 |
+| B248 | 36 | 4 |
+| B249 | 33 | 4 |
+| B251 | 87 | 20 |
+| B252 | 37 | 17 |
+| B253 | 365 | 16 |
+| B254 | 5 | 5 |
+| B255 | 85 | 16 |
+| B256 | 77 | 16 |
+| B257 | 46 | 16 |
+| B258 | 92 | 16 |
+| B259 | 40 | 14 |
+| B260 | 57 | 16 |
+| B261 | 47 | 16 |
+| B262 | 115 | 16 |
+| B263 | 114 | 16 |
+| B264 | 60 | 16 |
 | B265 | 12 | 12 |
-| B266 | 162 | 12 |
-| B267 | 34 | 12 |
-| B268 | 15 | 11 |
+| B266 | 159 | 12 |
+| B267 | 35 | 12 |
+| B268 | 14 | 10 |
 | B269 | 9 | 4 |
 | B270 | 4 | 4 |
 | B271 | 4 | 4 |
-| B272 | 38 | 4 |
-| B273 | 37 | 4 |
-| B274 | 12 | 4 |
-| B276 | 46 | 4 |
-| B277 | 45 | 4 |
-| B279 | 96 | 20 |
-| B280 | 96 | 20 |
-| B281 | 139 | 20 |
-| B282 | 94 | 20 |
-| B283 | 89 | 20 |
-| B284 | 85 | 20 |
-| B286 | 244 | 20 |
+| B272 | 35 | 4 |
+| B273 | 35 | 4 |
+| B274 | 11 | 4 |
+| B276 | 43 | 4 |
+| B277 | 42 | 4 |
+| B279 | 87 | 20 |
+| B280 | 87 | 20 |
+| B281 | 130 | 20 |
+| B282 | 85 | 20 |
+| B283 | 82 | 20 |
+| B284 | 82 | 20 |
+| B285 | 33 | 20 |
+| B286 | 219 | 20 |
 | B287 | 20 | 20 |
 | B288 | 43 | 11 |
-| B289 | 475 | 16 |
-| B290 | 101 | 16 |
-| B291 | 366 | 16 |
-| B292 | 67 | 16 |
-| B293 | 260 | 16 |
-| B294 | 62 | 16 |
-| B295 | 1 | 1 |
-| B296 | 1 | 1 |
+| B289 | 455 | 16 |
+| B290 | 102 | 16 |
+| B291 | 365 | 16 |
+| B292 | 62 | 16 |
+| B293 | 248 | 16 |
+| B294 | 61 | 16 |
 | B297 | 16 | 16 |
-| B298 | 35 | 8 |
-| B299 | 171 | 16 |
-| B300 | 171 | 16 |
-| B301 | 162 | 16 |
-| B302 | 156 | 16 |
-| B303 | 43 | 14 |
-| B304 | 216 | 16 |
-| B305 | 7 | 7 |
-| B306 | 50 | 16 |
+| B298 | 37 | 8 |
+| B299 | 173 | 16 |
+| B300 | 173 | 16 |
+| B301 | 157 | 16 |
+| B302 | 149 | 16 |
+| B303 | 51 | 14 |
+| B304 | 204 | 16 |
+| B305 | 11 | 9 |
+| B306 | 49 | 16 |
 | B307 | 16 | 16 |
-| B308 | 31 | 8 |
-| B309 | 30 | 8 |
+| B308 | 29 | 8 |
+| B309 | 27 | 8 |
 | B310 | 16 | 16 |
-| B311 | 165 | 16 |
-| B312 | 55 | 16 |
-| B313 | 55 | 16 |
-| B314 | 55 | 16 |
+| B311 | 157 | 16 |
+| B312 | 52 | 16 |
+| B313 | 52 | 16 |
+| B314 | 52 | 16 |
 | B315 | 44 | 16 |
-| B316 | 37 | 16 |
-| B317 | 34 | 16 |
+| B316 | 36 | 16 |
+| B317 | 33 | 16 |
 | B318 | 16 | 16 |
-| B319 | 108 | 8 |
-| B320 | 200 | 16 |
-| B321 | 122 | 16 |
+| B319 | 103 | 8 |
+| B320 | 207 | 16 |
+| B321 | 123 | 16 |
 | B322 | 16 | 16 |
-| B323 | 202 | 16 |
-| B324 | 200 | 16 |
+| B323 | 209 | 16 |
+| B324 | 207 | 16 |
 | B327 | 16 | 16 |
-| B328 | 136 | 8 |
+| B328 | 146 | 8 |
 | B329 | 78 | 12 |
-| B330 | 24 | 12 |
+| B330 | 23 | 12 |
 | B331 | 12 | 12 |
-| B332 | 24 | 12 |
-| B333 | 25 | 12 |
-| B334 | 4 | 3 |
-| B335 | 2120 | 12 |
+| B332 | 22 | 12 |
+| B333 | 24 | 12 |
+| B334 | 2 | 2 |
+| B335 | 1925 | 12 |
 | B336 | 8 | 8 |
 | B337 | 4 | 4 |
 | B338 | 8 | 4 |
-| B339 | 13 | 4 |
+| B339 | 11 | 4 |
 | B340 | 4 | 4 |
-| B341 | 13 | 4 |
-| B342 | 13 | 4 |
+| B341 | 12 | 4 |
+| B342 | 11 | 4 |
 | B343 | 4 | 4 |
 | B348 | 4 | 4 |
 | B349 | 14 | 4 |
-| B350 | 14 | 4 |
+| B350 | 12 | 4 |
 | B351 | 4 | 4 |
 | B352 | 4 | 4 |
 | B353 | 20 | 20 |
 | B354 | 20 | 20 |
-| B355 | 83 | 20 |
-| B356 | 83 | 20 |
-| B357 | 80 | 20 |
-| B358 | 7 | 5 |
-| B359 | 1 | 1 |
-| B360 | 226 | 20 |
+| B355 | 90 | 20 |
+| B356 | 90 | 20 |
+| B357 | 84 | 20 |
+| B358 | 7 | 7 |
+| B359 | 2 | 2 |
+| B360 | 190 | 20 |
 | B361 | 20 | 20 |
-| B362 | 46 | 12 |
-| B363 | 260 | 16 |
-| B364 | 260 | 16 |
-| B365 | 260 | 16 |
-| B366 | 130 | 16 |
-| B367 | 164 | 15 |
-| B368 | 41 | 15 |
-| B369 | 98 | 16 |
-| B370 | 58 | 15 |
+| B362 | 57 | 12 |
+| B363 | 245 | 15 |
+| B364 | 245 | 15 |
+| B365 | 245 | 15 |
+| B366 | 151 | 16 |
+| B367 | 220 | 16 |
+| B368 | 55 | 16 |
+| B369 | 111 | 16 |
+| B370 | 45 | 16 |
 | B371 | 16 | 16 |
-| B372 | 260 | 8 |
-| B373 | 229 | 16 |
+| B372 | 320 | 8 |
+| B373 | 231 | 16 |
 | B374 | 210 | 16 |
-| B375 | 140 | 16 |
-| B376 | 69 | 16 |
-| B377 | 5 | 5 |
-| B378 | 5 | 5 |
+| B375 | 142 | 16 |
+| B376 | 71 | 16 |
+| B377 | 7 | 6 |
+| B378 | 7 | 6 |
 | B379 | 272 | 16 |
-| B380 | 114 | 16 |
+| B380 | 84 | 16 |
 | B381 | 16 | 16 |
-| B382 | 33 | 8 |
-| B383 | 32 | 8 |
+| B382 | 36 | 8 |
+| B383 | 35 | 8 |
 | B384 | 16 | 16 |
-| B385 | 108 | 16 |
-| B386 | 145 | 16 |
-| B387 | 53 | 16 |
-| B388 | 62 | 16 |
-| B389 | 37 | 16 |
+| B385 | 121 | 16 |
+| B386 | 153 | 16 |
+| B387 | 59 | 16 |
+| B388 | 65 | 16 |
+| B389 | 33 | 15 |
 | B390 | 16 | 16 |
 | B391 | 8 | 8 |
-| B392 | 121 | 16 |
-| B393 | 214 | 16 |
-| B394 | 202 | 16 |
-| B395 | 114 | 15 |
-| B396 | 76 | 16 |
-| B398 | 66 | 16 |
+| B392 | 114 | 16 |
+| B393 | 212 | 16 |
+| B394 | 200 | 16 |
+| B395 | 112 | 16 |
+| B396 | 74 | 16 |
+| B398 | 65 | 16 |
 | B399 | 16 | 16 |
 | B400 | 96 | 8 |
 | B401 | 12 | 12 |
-| B402 | 33 | 12 |
+| B402 | 35 | 12 |
 | B403 | 12 | 12 |
-| B404 | 474 | 12 |
-| B405 | 33 | 12 |
-| B406 | 19 | 12 |
-| B407 | 8 | 8 |
-| B408 | 4 | 4 |
-| B409 | 8 | 4 |
+| B404 | 101 | 12 |
+| B405 | 35 | 12 |
+| B406 | 20 | 10 |
+| B407 | 9 | 9 |
+| B408 | 3 | 3 |
+| B409 | 9 | 4 |
 | B410 | 23 | 4 |
 | B411 | 23 | 4 |
-| B412 | 21 | 4 |
+| B412 | 23 | 4 |
 | B413 | 4 | 4 |
-| B414 | 3 | 1 |
 | B415 | 4 | 4 |
-| B416 | 3 | 1 |
-| B417 | 3 | 1 |
 | B418 | 13 | 4 |
 | B419 | 4 | 4 |
 | B421 | 29 | 4 |
 | B424 | 8 | 4 |
 | B425 | 4 | 4 |
-| B426 | 92 | 32 |
-| B427 | 1915 | 95 |
-| B428 | 322 | 91 |
-| B429 | 348 | 40 |
-| B430 | 316 | 96 |
-| B431 | 550 | 31 |
-| B432 | 576 | 112 |
-| B433 | 59 | 16 |
-| B434 | 32456 | 128 |
-| B435 | 63390 | 140 |
-| B437 | 449 | 64 |
-| B438 | 643 | 32 |
-| B439 | 70 | 70 |
-| B440 | 147 | 40 |
-| B443 | 236 | 48 |
-| B444 | 143 | 40 |
-| B445 | 71 | 36 |
-| B446 | 375 | 48 |
+| B426 | 93 | 32 |
+| B427 | 2050 | 96 |
+| B428 | 341 | 92 |
+| B429 | 352 | 40 |
+| B430 | 292 | 96 |
+| B431 | 600 | 32 |
+| B432 | 595 | 112 |
+| B433 | 57 | 16 |
+| B434 | 32440 | 128 |
+| B435 | 64630 | 140 |
+| B437 | 462 | 64 |
+| B438 | 718 | 32 |
+| B439 | 77 | 77 |
+| B440 | 154 | 40 |
+| B442 | 6 | 1 |
+| B443 | 253 | 48 |
+| B444 | 153 | 40 |
+| B445 | 87 | 37 |
+| B446 | 381 | 48 |
 | B447 | 52 | 28 |
 | B448 | 88 | 40 |
 | B449 | 40 | 28 |
 | B450 | 72 | 40 |
-| B451 | 168 | 42 |
-| B452 | 31 | 8 |
-| B453 | 501 | 60 |
-| B454 | 41 | 20 |
-| B455 | 91 | 32 |
+| B451 | 172 | 45 |
+| B452 | 37 | 8 |
+| B453 | 504 | 60 |
+| B454 | 39 | 20 |
+| B455 | 89 | 32 |
 | B456 | 20 | 20 |
 | B457 | 16 | 16 |
 | B458 | 16 | 16 |
@@ -618,7 +612,7 @@ The map: src/sound/count.ts, SoundCounter and reachOf (last commit 6171e2238), w
 | B466 | 16 | 16 |
 | B467 | 16 | 16 |
 | B468 | 16 | 16 |
-| B469 | 8 | 8 |
+| B469 | 4 | 4 |
 | B470 | 4 | 4 |
 | B471 | 4 | 4 |
 | B472 | 4 | 4 |
@@ -627,7 +621,7 @@ The map: src/sound/count.ts, SoundCounter and reachOf (last commit 6171e2238), w
 | B475 | 16 | 16 |
 | B476 | 16 | 16 |
 | B477 | 16 | 16 |
-| B478 | 8 | 8 |
+| B478 | 4 | 4 |
 | B479 | 4 | 4 |
 | B480 | 4 | 4 |
 | B481 | 20 | 20 |
@@ -635,275 +629,274 @@ The map: src/sound/count.ts, SoundCounter and reachOf (last commit 6171e2238), w
 | B483 | 16 | 16 |
 | B484 | 16 | 16 |
 | B485 | 16 | 16 |
-| B486 | 3 | 3 |
+| B486 | 1 | 1 |
 | B487 | 4 | 4 |
 | B488 | 4 | 4 |
 | B489 | 20 | 16 |
 | B490 | 896 | 320 |
-| B494 | 83 | 16 |
-| B495 | 29 | 12 |
+| B494 | 84 | 16 |
+| B495 | 27 | 12 |
 | B496 | 4 | 4 |
-| B497 | 4 | 4 |
+| B497 | 5 | 4 |
 | B498 | 60 | 16 |
-| B499 | 55 | 16 |
-| B500 | 33 | 12 |
+| B499 | 47 | 16 |
+| B500 | 29 | 12 |
 | B501 | 4 | 4 |
-| B502 | 15 | 4 |
-| B503 | 23 | 20 |
-| B504 | 65 | 16 |
-| B505 | 53 | 16 |
-| B506 | 41 | 16 |
-| B507 | 26 | 20 |
-| B508 | 9 | 4 |
+| B502 | 8 | 4 |
+| B503 | 31 | 20 |
+| B504 | 80 | 16 |
+| B505 | 42 | 16 |
+| B506 | 39 | 16 |
+| B507 | 28 | 16 |
+| B508 | 8 | 4 |
 | B509 | 8 | 4 |
-| B510 | 16 | 4 |
-| B511 | 116 | 20 |
-| B512 | 75 | 16 |
-| B513 | 58 | 16 |
-| B514 | 162 | 16 |
-| B515 | 104 | 16 |
-| B516 | 32 | 12 |
-| B517 | 4 | 4 |
+| B510 | 8 | 4 |
+| B511 | 91 | 20 |
+| B512 | 105 | 16 |
+| B513 | 54 | 16 |
+| B514 | 171 | 16 |
+| B515 | 86 | 16 |
+| B516 | 28 | 12 |
+| B517 | 6 | 4 |
 | B518 | 6 | 4 |
-| B519 | 159 | 16 |
-| B520 | 110 | 16 |
-| B521 | 54 | 20 |
-| B522 | 9 | 4 |
-| B523 | 12 | 4 |
-| B524 | 189 | 20 |
-| B525 | 21 | 20 |
-| B526 | 231 | 16 |
-| B527 | 130 | 16 |
-| B528 | 44 | 12 |
+| B519 | 167 | 16 |
+| B520 | 100 | 16 |
+| B521 | 61 | 20 |
+| B522 | 11 | 4 |
+| B523 | 10 | 4 |
+| B524 | 173 | 20 |
+| B525 | 30 | 20 |
+| B526 | 226 | 16 |
+| B527 | 138 | 16 |
+| B528 | 37 | 12 |
 | B529 | 9 | 4 |
-| B530 | 14 | 4 |
-| B531 | 13 | 4 |
-| B532 | 12 | 4 |
-| B533 | 30 | 4 |
-| B534 | 136 | 16 |
-| B535 | 240 | 16 |
+| B530 | 13 | 4 |
+| B531 | 11 | 4 |
+| B532 | 11 | 4 |
+| B533 | 16 | 4 |
+| B534 | 124 | 16 |
+| B535 | 243 | 16 |
 | B536 | 52 | 12 |
 | B537 | 22 | 4 |
-| B538 | 108 | 14 |
-| B539 | 135 | 16 |
-| B542 | 92 | 15 |
+| B538 | 104 | 13 |
+| B539 | 134 | 16 |
+| B542 | 96 | 16 |
 | B543 | 30 | 16 |
-| B544 | 30 | 16 |
+| B544 | 28 | 16 |
 | B547 | 8 | 4 |
 | B548 | 12 | 12 |
-| B552 | 47 | 20 |
-| B553 | 47 | 20 |
-| B554 | 223 | 16 |
-| B555 | 76 | 16 |
-| B556 | 61 | 16 |
-| B557 | 49 | 16 |
-| B558 | 5 | 4 |
-| B559 | 53 | 12 |
-| B560 | 24 | 12 |
-| B561 | 84 | 12 |
-| B563 | 16 | 4 |
-| B565 | 70 | 20 |
-| B566 | 20 | 15 |
-| B567 | 26 | 8 |
-| B568 | 313 | 16 |
-| B569 | 8 | 5 |
+| B552 | 46 | 20 |
+| B553 | 44 | 18 |
+| B554 | 236 | 16 |
+| B555 | 78 | 16 |
+| B556 | 57 | 16 |
+| B557 | 50 | 16 |
+| B558 | 8 | 8 |
+| B559 | 52 | 12 |
+| B560 | 27 | 12 |
+| B561 | 87 | 12 |
+| B563 | 14 | 4 |
+| B565 | 92 | 20 |
+| B566 | 30 | 19 |
+| B567 | 25 | 8 |
+| B568 | 316 | 16 |
+| B569 | 13 | 8 |
 | B570 | 47 | 16 |
-| B571 | 21 | 7 |
-| B572 | 7 | 5 |
-| B573 | 76 | 16 |
-| B574 | 7 | 5 |
-| B575 | 84 | 8 |
-| B576 | 29 | 12 |
-| B577 | 8 | 4 |
-| B578 | 9 | 4 |
+| B571 | 16 | 7 |
+| B572 | 17 | 12 |
+| B573 | 79 | 16 |
+| B574 | 17 | 12 |
+| B575 | 86 | 8 |
+| B576 | 30 | 12 |
+| B577 | 9 | 4 |
+| B578 | 12 | 4 |
 | B579 | 4 | 4 |
-| B580 | 22 | 4 |
-| B581 | 122 | 20 |
-| B582 | 64 | 20 |
-| B583 | 72 | 20 |
-| B584 | 49 | 16 |
-| B585 | 128 | 16 |
-| B586 | 52 | 16 |
-| B587 | 92 | 15 |
-| B588 | 15 | 8 |
+| B580 | 27 | 4 |
+| B581 | 128 | 20 |
+| B582 | 70 | 20 |
+| B583 | 71 | 20 |
+| B584 | 46 | 16 |
+| B585 | 119 | 16 |
+| B586 | 50 | 16 |
+| B587 | 84 | 14 |
+| B588 | 14 | 8 |
 | B589 | 53 | 16 |
-| B590 | 59 | 16 |
-| B591 | 148 | 16 |
-| B592 | 90 | 16 |
-| B593 | 24 | 9 |
-| B594 | 98 | 8 |
+| B590 | 56 | 16 |
+| B591 | 150 | 16 |
+| B592 | 87 | 16 |
+| B593 | 22 | 10 |
+| B594 | 92 | 8 |
 | B595 | 12 | 12 |
-| B596 | 29 | 12 |
-| B597 | 7 | 4 |
-| B598 | 162 | 12 |
+| B596 | 28 | 12 |
+| B597 | 8 | 4 |
+| B598 | 159 | 12 |
 | B599 | 9 | 4 |
-| B600 | 18 | 4 |
-| B601 | 88 | 20 |
-| B602 | 91 | 20 |
-| B603 | 109 | 16 |
-| B604 | 112 | 16 |
-| B605 | 309 | 16 |
-| B606 | 46 | 16 |
-| B607 | 326 | 16 |
-| B608 | 42 | 11 |
-| B609 | 125 | 12 |
+| B600 | 20 | 4 |
+| B601 | 83 | 20 |
+| B602 | 83 | 20 |
+| B603 | 106 | 16 |
+| B604 | 110 | 16 |
+| B605 | 302 | 16 |
+| B606 | 45 | 16 |
+| B607 | 335 | 16 |
+| B608 | 40 | 10 |
+| B609 | 113 | 12 |
 | B610 | 24 | 4 |
 | B612 | 4 | 4 |
-| B614 | 51 | 20 |
-| B615 | 100 | 16 |
-| B616 | 138 | 16 |
-| B617 | 159 | 12 |
+| B614 | 58 | 20 |
+| B615 | 108 | 16 |
+| B616 | 134 | 16 |
+| B617 | 178 | 12 |
 | B618 | 60 | 60 |
-| B619 | 2730 | 16 |
-| B620 | 243 | 4 |
-| B621 | 556 | 4 |
-| B622 | 4277 | 16 |
-| B623 | 464 | 4 |
-| B624 | 5939 | 20 |
-| B625 | 6512 | 20 |
-| B626 | 4215 | 16 |
-| B627 | 412 | 4 |
-| B628 | 1934 | 12 |
-| B629 | 36 | 20 |
-| B630 | 69 | 20 |
-| B631 | 33 | 20 |
-| B632 | 24 | 17 |
-| B634 | 202 | 16 |
-| B635 | 140 | 16 |
+| B619 | 2818 | 16 |
+| B620 | 246 | 4 |
+| B621 | 546 | 4 |
+| B622 | 4554 | 16 |
+| B623 | 440 | 4 |
+| B624 | 6240 | 20 |
+| B625 | 6641 | 20 |
+| B626 | 4557 | 16 |
+| B627 | 420 | 4 |
+| B628 | 1636 | 12 |
+| B629 | 39 | 20 |
+| B630 | 61 | 20 |
+| B631 | 36 | 20 |
+| B632 | 33 | 20 |
+| B634 | 196 | 16 |
+| B635 | 144 | 16 |
 | B636 | 104 | 16 |
-| B637 | 96 | 16 |
+| B637 | 100 | 16 |
 | B638 | 12 | 8 |
-| B639 | 11 | 8 |
+| B639 | 12 | 8 |
 | B640 | 16 | 16 |
-| B641 | 27 | 16 |
+| B641 | 30 | 16 |
 | B642 | 27 | 16 |
-| B643 | 16 | 11 |
-| B644 | 8 | 7 |
-| B645 | 8 | 4 |
-| B646 | 8 | 4 |
+| B643 | 14 | 11 |
+| B644 | 4 | 4 |
+| B645 | 9 | 4 |
+| B646 | 7 | 4 |
 | B648 | 42 | 20 |
-| B649 | 39 | 20 |
-| B650 | 24 | 15 |
-| B651 | 12 | 8 |
-| B652 | 12 | 8 |
-| B653 | 141 | 16 |
-| B654 | 89 | 16 |
+| B649 | 43 | 20 |
+| B650 | 24 | 14 |
+| B651 | 18 | 8 |
+| B652 | 16 | 6 |
+| B653 | 146 | 16 |
+| B654 | 98 | 16 |
 | B655 | 12 | 12 |
-| B656 | 32 | 12 |
-| B657 | 32 | 12 |
-| B658 | 32 | 12 |
-| B659 | 8 | 4 |
-| B660 | 46 | 12 |
-| B661 | 14 | 4 |
+| B656 | 31 | 12 |
+| B657 | 31 | 12 |
+| B658 | 31 | 12 |
+| B659 | 9 | 4 |
+| B660 | 44 | 12 |
+| B661 | 15 | 4 |
 | B662 | 4 | 4 |
-| B663 | 28 | 4 |
-| B664 | 80 | 20 |
-| B665 | 76 | 20 |
-| B666 | 6 | 5 |
-| B667 | 164 | 15 |
+| B663 | 26 | 4 |
+| B664 | 85 | 20 |
+| B665 | 85 | 20 |
+| B666 | 5 | 5 |
+| B667 | 224 | 16 |
 | B669 | 228 | 16 |
-| B670 | 140 | 16 |
-| B671 | 142 | 16 |
-| B672 | 54 | 16 |
-| B673 | 78 | 16 |
-| B674 | 25 | 12 |
-| B675 | 208 | 12 |
-| B676 | 48 | 4 |
-| B677 | 41 | 18 |
-| B678 | 84 | 23 |
-| B679 | 839 | 48 |
-| B680 | 432 | 32 |
-| B681 | 900 | 24 |
-| B682 | 272 | 32 |
+| B670 | 142 | 16 |
+| B671 | 146 | 16 |
+| B672 | 60 | 16 |
+| B673 | 75 | 16 |
+| B674 | 31 | 11 |
+| B675 | 195 | 12 |
+| B676 | 38 | 4 |
+| B677 | 44 | 20 |
+| B678 | 88 | 24 |
+| B679 | 845 | 48 |
+| B680 | 520 | 32 |
+| B681 | 960 | 24 |
+| B682 | 286 | 32 |
 | B683 | 124 | 16 |
-| B684 | 36 | 16 |
-| B685 | 64 | 16 |
+| B684 | 41 | 16 |
+| B685 | 67 | 16 |
 | B686 | 42 | 16 |
-| B687 | 206 | 16 |
-| B688 | 238 | 24 |
-| B689 | 339 | 24 |
-| B690 | 114 | 12 |
+| B687 | 204 | 16 |
+| B688 | 228 | 24 |
+| B689 | 318 | 24 |
+| B690 | 108 | 12 |
 | B691 | 8 | 4 |
-| B692 | 45 | 4 |
-| B693 | 36 | 4 |
+| B692 | 32 | 4 |
+| B693 | 39 | 4 |
 | B694 | 40 | 32 |
 | B695 | 20 | 20 |
 | B696 | 4 | 4 |
-| B697 | 467 | 132 |
-| B698 | 147 | 40 |
-| B699 | 3570 | 64 |
-| B700 | 484 | 47 |
-| B701 | 1206 | 101 |
-| B702 | 1717 | 64 |
-| B703 | 73 | 27 |
-| B704 | 409 | 80 |
-| B705 | 159 | 48 |
-| B706 | 47 | 16 |
+| B697 | 492 | 132 |
+| B698 | 154 | 40 |
+| B699 | 4022 | 64 |
+| B700 | 636 | 48 |
+| B701 | 1347 | 103 |
+| B702 | 1778 | 64 |
+| B703 | 72 | 26 |
+| B704 | 416 | 80 |
+| B705 | 176 | 48 |
+| B706 | 48 | 16 |
 | D001 | 64 | 32 |
-| D002 | 5196 | 320 |
-| D003 | 21073 | 16 |
-| D004 | 10642 | 8 |
-| D005 | 13500 | 8 |
-| D006 | 3 | 2 |
+| D002 | 4977 | 320 |
+| D003 | 22626 | 16 |
+| D004 | 12934 | 8 |
+| D005 | 14504 | 8 |
 | D007 | 32 | 32 |
 | D008 | 4 | 4 |
-| D009 | 54 | 4 |
-| D010 | 4040 | 4 |
+| D009 | 52 | 4 |
+| D010 | 4112 | 4 |
 | D011 | 4 | 4 |
 | D012 | 4 | 4 |
-| D013 | 18 | 4 |
-| D014 | 17 | 4 |
-| D015 | 28 | 4 |
-| D016 | 26 | 4 |
-| D017 | 20 | 4 |
-| D018 | 20 | 4 |
-| D019 | 10 | 4 |
+| D013 | 20 | 4 |
+| D014 | 19 | 4 |
+| D015 | 29 | 4 |
+| D016 | 28 | 4 |
+| D017 | 24 | 4 |
+| D018 | 24 | 4 |
+| D019 | 12 | 4 |
 | D020 | 8 | 4 |
 | D021 | 8 | 4 |
 | D022 | 12 | 4 |
-| D023 | 9 | 4 |
+| D023 | 10 | 4 |
 | D024 | 4 | 4 |
 | D025 | 4 | 4 |
-| D026 | 43 | 4 |
-| D027 | 4775 | 4 |
+| D026 | 35 | 4 |
+| D027 | 4443 | 4 |
 | D028 | 4 | 4 |
 | D029 | 4 | 4 |
-| D030 | 78 | 4 |
-| D031 | 78 | 4 |
-| D032 | 21 | 4 |
+| D030 | 75 | 4 |
+| D031 | 70 | 4 |
+| D032 | 23 | 4 |
 | D033 | 20 | 4 |
 | D034 | 12 | 4 |
 | D035 | 12 | 4 |
-| D036 | 13 | 4 |
+| D036 | 11 | 4 |
 | D037 | 22 | 4 |
-| D038 | 22 | 4 |
-| D039 | 36 | 4 |
-| D040 | 36 | 4 |
+| D038 | 20 | 4 |
+| D039 | 27 | 4 |
+| D040 | 24 | 4 |
 | D041 | 4 | 4 |
 | D042 | 4 | 4 |
-| D043 | 26 | 4 |
-| D044 | 4941 | 4 |
+| D043 | 27 | 4 |
+| D044 | 4842 | 4 |
 | D045 | 4 | 4 |
 | D046 | 4 | 4 |
-| D047 | 21 | 4 |
-| D048 | 19 | 4 |
-| D049 | 12 | 4 |
-| D050 | 11 | 4 |
-| D051 | 78 | 4 |
-| D052 | 78 | 4 |
+| D047 | 20 | 4 |
+| D048 | 18 | 4 |
+| D049 | 10 | 4 |
+| D050 | 8 | 4 |
+| D051 | 79 | 4 |
+| D052 | 76 | 4 |
 | D053 | 192 | 4 |
 | D054 | 192 | 4 |
-| D055 | 11 | 4 |
-| D056 | 20 | 4 |
+| D055 | 10 | 4 |
+| D056 | 16 | 4 |
 | D057 | 36 | 4 |
 | D058 | 36 | 4 |
 | D059 | 4 | 4 |
 | D060 | 4 | 4 |
 | D061 | 12 | 4 |
-| D062 | 5617 | 4 |
+| D062 | 5334 | 4 |
 | D063 | 4 | 4 |
 | D064 | 4 | 4 |
-| D065 | 54 | 4 |
+| D065 | 50 | 4 |
 | D066 | 50 | 4 |
 | D067 | 14 | 4 |
 | D068 | 14 | 4 |
@@ -912,321 +905,322 @@ The map: src/sound/count.ts, SoundCounter and reachOf (last commit 6171e2238), w
 | D071 | 39 | 4 |
 | D072 | 39 | 4 |
 | D073 | 24 | 4 |
-| D074 | 44 | 4 |
-| D075 | 40 | 4 |
-| D076 | 36 | 4 |
+| D074 | 42 | 4 |
+| D075 | 38 | 4 |
+| D076 | 32 | 4 |
 | D077 | 30 | 4 |
 | D078 | 8 | 4 |
 | D079 | 4 | 4 |
 | D080 | 4 | 4 |
 | D081 | 12 | 4 |
-| D082 | 6027 | 4 |
+| D082 | 6352 | 4 |
 | D083 | 4 | 4 |
 | D084 | 4 | 4 |
-| D085 | 20 | 4 |
-| D086 | 19 | 4 |
-| D087 | 128 | 4 |
-| D088 | 125 | 4 |
+| D085 | 18 | 4 |
+| D086 | 18 | 4 |
+| D087 | 134 | 4 |
+| D088 | 131 | 4 |
 | D089 | 4 | 4 |
 | D090 | 4 | 4 |
-| D091 | 88 | 4 |
-| D092 | 88 | 4 |
+| D091 | 92 | 4 |
+| D092 | 90 | 4 |
 | D093 | 28 | 4 |
-| D094 | 24 | 4 |
-| D095 | 28 | 4 |
-| D096 | 28 | 4 |
-| D097 | 24 | 4 |
-| D098 | 24 | 4 |
+| D094 | 28 | 4 |
+| D095 | 26 | 4 |
+| D096 | 26 | 4 |
+| D097 | 22 | 4 |
+| D098 | 20 | 4 |
 | D099 | 4 | 4 |
 | D100 | 4 | 4 |
 | D101 | 4 | 4 |
-| D102 | 17 | 4 |
-| D103 | 6065 | 4 |
+| D102 | 16 | 4 |
+| D103 | 7320 | 4 |
 | D104 | 4 | 4 |
 | D105 | 4 | 4 |
-| D106 | 44 | 4 |
-| D107 | 42 | 4 |
-| D108 | 33 | 4 |
-| D109 | 32 | 4 |
-| D110 | 26 | 4 |
-| D111 | 24 | 4 |
-| D112 | 48 | 4 |
-| D113 | 47 | 4 |
-| D114 | 54 | 4 |
-| D115 | 48 | 4 |
-| D116 | 56 | 4 |
-| D117 | 56 | 4 |
+| D106 | 48 | 4 |
+| D107 | 44 | 4 |
+| D108 | 37 | 4 |
+| D109 | 35 | 4 |
+| D110 | 28 | 4 |
+| D111 | 26 | 4 |
+| D112 | 50 | 4 |
+| D113 | 49 | 4 |
+| D114 | 56 | 4 |
+| D115 | 56 | 4 |
+| D116 | 60 | 4 |
+| D117 | 58 | 4 |
 | D118 | 24 | 4 |
 | D119 | 24 | 4 |
 | D120 | 4 | 4 |
 | D121 | 4 | 4 |
-| D122 | 37 | 4 |
-| D123 | 5867 | 4 |
+| D122 | 31 | 4 |
+| D123 | 8491 | 4 |
 | D124 | 4 | 4 |
 | D125 | 4 | 4 |
-| D126 | 45 | 4 |
-| D127 | 44 | 4 |
-| D128 | 32 | 4 |
-| D129 | 32 | 4 |
+| D126 | 61 | 4 |
+| D127 | 60 | 4 |
+| D128 | 41 | 4 |
+| D129 | 40 | 4 |
 | D130 | 24 | 4 |
 | D131 | 24 | 4 |
 | D132 | 4 | 4 |
-| D133 | 16 | 4 |
-| D134 | 16 | 4 |
-| D135 | 18 | 4 |
-| D136 | 17 | 4 |
-| D137 | 14 | 4 |
-| D138 | 12 | 4 |
-| D139 | 24 | 4 |
-| D140 | 23 | 4 |
+| D133 | 17 | 4 |
+| D134 | 17 | 4 |
+| D135 | 21 | 4 |
+| D136 | 20 | 4 |
+| D137 | 17 | 4 |
+| D138 | 17 | 4 |
+| D139 | 30 | 4 |
+| D140 | 26 | 4 |
 | D141 | 4 | 4 |
 | D142 | 4 | 4 |
 | D143 | 12 | 4 |
-| D144 | 7883 | 4 |
+| D144 | 9170 | 4 |
 | D145 | 4 | 4 |
 | D146 | 4 | 4 |
-| D147 | 22 | 4 |
-| D148 | 21 | 4 |
-| D149 | 144 | 4 |
-| D150 | 144 | 4 |
-| D151 | 68 | 4 |
-| D152 | 68 | 4 |
-| D153 | 80 | 4 |
-| D154 | 72 | 4 |
-| D155 | 48 | 4 |
-| D156 | 58 | 4 |
-| D157 | 52 | 4 |
-| D158 | 54 | 4 |
-| D159 | 54 | 4 |
-| D160 | 32 | 4 |
-| D161 | 32 | 4 |
+| D147 | 24 | 4 |
+| D148 | 23 | 4 |
+| D149 | 160 | 4 |
+| D150 | 156 | 4 |
+| D151 | 82 | 4 |
+| D152 | 82 | 4 |
+| D153 | 84 | 4 |
+| D154 | 74 | 4 |
+| D155 | 57 | 4 |
+| D156 | 56 | 4 |
+| D157 | 56 | 4 |
+| D158 | 61 | 4 |
+| D159 | 61 | 4 |
+| D160 | 40 | 4 |
+| D161 | 40 | 4 |
 | D162 | 4 | 4 |
-| D163 | 83 | 4 |
-| D164 | 168 | 4 |
-| D165 | 356 | 4 |
-| D166 | 209 | 4 |
-| D167 | 308 | 4 |
-| D168 | 273 | 4 |
-| D169 | 168 | 4 |
-| D170 | 491 | 4 |
-| E001 | 905340 | 268 |
-| E002 | 472531 | 263 |
-| E003 | 291839 | 156 |
-| E004 | 39720 | 153 |
-| E005 | 490799 | 208 |
-| E006 | 143717 | 208 |
-| E007 | 659417 | 116 |
-| E008 | 203202 | 115 |
-| E009 | 307606 | 64 |
-| E010 | 175133 | 64 |
-| E011 | 354039 | 40 |
-| E012 | 193647 | 40 |
-| E013 | 387243 | 114 |
-| E014 | 179067 | 114 |
-| E015 | 339637 | 40 |
-| E016 | 149804 | 40 |
-| E017 | 47347 | 28 |
-| E018 | 8426 | 28 |
-| E019 | 115031 | 60 |
-| E020 | 22676 | 60 |
-| E021 | 707133 | 320 |
-| E022 | 81859 | 71 |
-| E023 | 445548 | 320 |
-| E025 | 131221 | 320 |
-| E026 | 177869 | 320 |
-| E027 | 1729516 | 320 |
-| E028 | 46247 | 292 |
-| E029 | 42689 | 122 |
-| E030 | 39456 | 64 |
-| E031 | 6033 | 16 |
-| E032 | 1003 | 4 |
+| D163 | 91 | 4 |
+| D164 | 146 | 4 |
+| D165 | 346 | 4 |
+| D166 | 207 | 4 |
+| D167 | 313 | 4 |
+| D168 | 292 | 4 |
+| D169 | 204 | 4 |
+| D170 | 548 | 4 |
+| E001 | 863453 | 268 |
+| E002 | 450716 | 261 |
+| E003 | 284960 | 156 |
+| E004 | 38466 | 154 |
+| E005 | 483315 | 208 |
+| E006 | 138480 | 208 |
+| E007 | 620887 | 116 |
+| E008 | 195312 | 115 |
+| E009 | 302316 | 64 |
+| E010 | 170241 | 64 |
+| E011 | 419402 | 40 |
+| E012 | 194999 | 40 |
+| E013 | 363668 | 115 |
+| E014 | 167024 | 115 |
+| E015 | 345840 | 40 |
+| E016 | 153942 | 40 |
+| E017 | 44433 | 28 |
+| E018 | 7620 | 28 |
+| E019 | 109682 | 60 |
+| E020 | 21397 | 60 |
+| E021 | 700068 | 320 |
+| E022 | 100030 | 77 |
+| E023 | 376372 | 298 |
+| E024 | 7103 | 8 |
+| E025 | 140950 | 320 |
+| E026 | 169942 | 318 |
+| E027 | 1683702 | 320 |
+| E028 | 45099 | 292 |
+| E029 | 39958 | 123 |
+| E030 | 35010 | 64 |
+| E031 | 5987 | 16 |
+| E032 | 1006 | 4 |
 | E033 | 176 | 80 |
-| E034 | 97 | 51 |
-| E035 | 8969 | 240 |
-| E036 | 1784 | 80 |
-| E037 | 2491 | 236 |
-| E038 | 445 | 77 |
-| E039 | 2236 | 24 |
-| E040 | 2178 | 24 |
-| E041 | 44377 | 240 |
-| E042 | 5231 | 40 |
-| E043 | 10288 | 40 |
-| E044 | 21363 | 280 |
-| E045 | 3311 | 180 |
-| E046 | 1128 | 72 |
-| E047 | 664 | 36 |
-| E048 | 2899 | 180 |
-| E049 | 1511 | 108 |
-| E050 | 116856 | 184 |
-| E051 | 70770 | 108 |
-| E052 | 9965 | 96 |
-| E053 | 4852 | 64 |
-| E054 | 10203 | 160 |
-| E055 | 20412 | 108 |
-| E056 | 15791 | 108 |
-| E057 | 8285 | 36 |
-| E058 | 7034 | 36 |
-| E059 | 10253 | 36 |
-| E060 | 8987 | 36 |
-| E061 | 10421 | 36 |
-| E062 | 9171 | 36 |
-| E063 | 17632 | 72 |
-| E064 | 4136 | 36 |
-| E065 | 3249 | 36 |
-| E066 | 52452 | 288 |
-| E067 | 2684 | 96 |
-| E068 | 1895 | 72 |
-| E069 | 612 | 24 |
-| E070 | 1114 | 82 |
-| E071 | 653 | 61 |
-| E072 | 242 | 21 |
-| E073 | 33104 | 192 |
-| E074 | 883 | 148 |
-| E075 | 301 | 106 |
-| E076 | 5554 | 160 |
-| E077 | 1500 | 32 |
-| E078 | 2856 | 32 |
-| E079 | 2856 | 32 |
-| E080 | 2114 | 32 |
-| E081 | 679 | 8 |
-| E082 | 2917 | 28 |
-| E083 | 1709 | 16 |
-| E084 | 2608 | 16 |
-| E085 | 1207 | 8 |
-| E086 | 9453 | 172 |
-| E087 | 18761 | 160 |
-| E088 | 27729 | 185 |
-| E089 | 5965 | 131 |
+| E034 | 166 | 80 |
+| E035 | 9671 | 240 |
+| E036 | 1970 | 80 |
+| E037 | 2760 | 234 |
+| E038 | 571 | 78 |
+| E039 | 2238 | 24 |
+| E040 | 2129 | 24 |
+| E041 | 45120 | 240 |
+| E042 | 5344 | 40 |
+| E043 | 10118 | 40 |
+| E044 | 21955 | 280 |
+| E045 | 3336 | 180 |
+| E046 | 1191 | 72 |
+| E047 | 578 | 36 |
+| E048 | 2962 | 180 |
+| E049 | 1474 | 108 |
+| E050 | 113681 | 184 |
+| E051 | 69401 | 108 |
+| E052 | 10608 | 96 |
+| E053 | 4499 | 64 |
+| E054 | 10438 | 160 |
+| E055 | 20663 | 108 |
+| E056 | 16279 | 108 |
+| E057 | 8080 | 36 |
+| E058 | 6991 | 36 |
+| E059 | 10235 | 36 |
+| E060 | 8807 | 36 |
+| E061 | 10519 | 36 |
+| E062 | 9001 | 36 |
+| E063 | 17757 | 72 |
+| E064 | 4156 | 36 |
+| E065 | 3274 | 36 |
+| E066 | 53366 | 288 |
+| E067 | 2664 | 96 |
+| E068 | 1926 | 72 |
+| E069 | 663 | 24 |
+| E070 | 1195 | 87 |
+| E071 | 736 | 65 |
+| E072 | 259 | 21 |
+| E073 | 32378 | 192 |
+| E074 | 900 | 158 |
+| E075 | 341 | 108 |
+| E076 | 5362 | 160 |
+| E077 | 1599 | 32 |
+| E078 | 2690 | 32 |
+| E079 | 2690 | 32 |
+| E080 | 1983 | 32 |
+| E081 | 572 | 7 |
+| E082 | 3290 | 28 |
+| E083 | 1424 | 16 |
+| E084 | 2554 | 16 |
+| E085 | 1056 | 8 |
+| E086 | 9549 | 172 |
+| E087 | 17019 | 164 |
+| E088 | 26609 | 182 |
+| E089 | 6972 | 132 |
 | E090 | 92 | 4 |
-| E091 | 60 | 4 |
-| E096 | 4102 | 40 |
-| E097 | 1247 | 4 |
-| E098 | 1796 | 4 |
-| E099 | 1919 | 4 |
-| E100 | 92 | 4 |
-| E101 | 92 | 4 |
+| E091 | 83 | 4 |
+| E096 | 4167 | 40 |
+| E097 | 1307 | 4 |
+| E098 | 1674 | 4 |
+| E099 | 1942 | 4 |
+| E100 | 84 | 4 |
+| E101 | 93 | 4 |
 | E102 | 88 | 4 |
-| E103 | 59 | 4 |
-| E104 | 88 | 4 |
+| E103 | 79 | 4 |
+| E104 | 80 | 4 |
 | E105 | 89 | 4 |
-| L003 | 2250 | 320 |
-| L004 | 801 | 282 |
-| L005 | 75462 | 320 |
-| L006 | 1405 | 320 |
-| L007 | 4572 | 231 |
-| L008 | 317 | 40 |
-| L009 | 314 | 40 |
-| L010 | 231 | 39 |
-| L011 | 221 | 39 |
-| L012 | 615 | 36 |
-| L013 | 215 | 36 |
-| L014 | 276 | 36 |
-| L015 | 271 | 36 |
-| L016 | 353 | 40 |
-| L017 | 345 | 40 |
-| L018 | 225 | 40 |
-| L019 | 221 | 40 |
-| L020 | 708 | 36 |
-| L021 | 694 | 36 |
-| L022 | 457 | 36 |
-| L023 | 156 | 35 |
-| L024 | 336 | 40 |
-| L025 | 326 | 40 |
-| L026 | 84 | 35 |
-| L027 | 83 | 35 |
-| L028 | 792 | 36 |
-| L029 | 201 | 36 |
-| L030 | 501 | 36 |
-| L031 | 469 | 36 |
-| L032 | 445 | 40 |
-| L033 | 439 | 40 |
-| L034 | 203 | 40 |
-| L035 | 198 | 40 |
-| L036 | 330 | 36 |
-| L037 | 324 | 36 |
-| L038 | 1221 | 36 |
-| L039 | 1198 | 36 |
-| L040 | 1090 | 40 |
-| L041 | 1075 | 40 |
-| L042 | 99 | 35 |
-| L043 | 97 | 35 |
-| L044 | 1054 | 35 |
-| L045 | 1049 | 35 |
-| L046 | 1297 | 36 |
-| L047 | 461 | 36 |
-| L048 | 529 | 40 |
-| L049 | 519 | 40 |
-| L050 | 598 | 40 |
-| L051 | 580 | 40 |
-| L052 | 816 | 36 |
-| L053 | 805 | 36 |
-| L054 | 998 | 36 |
-| L055 | 351 | 36 |
-| L056 | 530 | 40 |
-| L057 | 526 | 40 |
-| L058 | 302 | 40 |
-| L059 | 294 | 40 |
-| L060 | 2254 | 36 |
-| L061 | 750 | 36 |
-| L062 | 2508 | 36 |
-| L063 | 2500 | 36 |
-| L064 | 577 | 40 |
-| L065 | 572 | 40 |
-| L066 | 1060 | 38 |
-| L067 | 1020 | 38 |
-| L068 | 626 | 36 |
-| L069 | 507 | 35 |
-| L070 | 811 | 36 |
-| L071 | 804 | 36 |
+| L003 | 2264 | 320 |
+| L004 | 828 | 279 |
+| L005 | 76948 | 320 |
+| L006 | 1393 | 320 |
+| L007 | 4600 | 232 |
+| L008 | 384 | 40 |
+| L009 | 373 | 40 |
+| L010 | 253 | 40 |
+| L011 | 247 | 40 |
+| L012 | 627 | 36 |
+| L013 | 223 | 36 |
+| L014 | 292 | 36 |
+| L015 | 283 | 36 |
+| L016 | 385 | 40 |
+| L017 | 376 | 40 |
+| L018 | 253 | 40 |
+| L019 | 249 | 40 |
+| L020 | 900 | 36 |
+| L021 | 864 | 36 |
+| L022 | 527 | 36 |
+| L023 | 186 | 36 |
+| L024 | 335 | 40 |
+| L025 | 327 | 40 |
+| L026 | 111 | 40 |
+| L027 | 105 | 39 |
+| L028 | 833 | 36 |
+| L029 | 216 | 36 |
+| L030 | 582 | 36 |
+| L031 | 548 | 36 |
+| L032 | 532 | 40 |
+| L033 | 521 | 40 |
+| L034 | 251 | 40 |
+| L035 | 243 | 40 |
+| L036 | 380 | 36 |
+| L037 | 373 | 36 |
+| L038 | 1306 | 36 |
+| L039 | 1291 | 36 |
+| L040 | 1095 | 39 |
+| L041 | 1085 | 39 |
+| L042 | 158 | 36 |
+| L043 | 157 | 36 |
+| L044 | 1312 | 33 |
+| L045 | 1297 | 33 |
+| L046 | 1410 | 36 |
+| L047 | 525 | 36 |
+| L048 | 537 | 40 |
+| L049 | 527 | 40 |
+| L050 | 710 | 40 |
+| L051 | 702 | 40 |
+| L052 | 774 | 36 |
+| L053 | 763 | 36 |
+| L054 | 1003 | 36 |
+| L055 | 360 | 36 |
+| L056 | 552 | 40 |
+| L057 | 546 | 40 |
+| L058 | 366 | 39 |
+| L059 | 360 | 39 |
+| L060 | 2285 | 36 |
+| L061 | 773 | 36 |
+| L062 | 2532 | 36 |
+| L063 | 2516 | 36 |
+| L064 | 514 | 40 |
+| L065 | 504 | 40 |
+| L066 | 1464 | 40 |
+| L067 | 1444 | 40 |
+| L068 | 585 | 36 |
+| L069 | 486 | 32 |
+| L070 | 815 | 36 |
+| L071 | 809 | 36 |
 | L072 | 36 | 36 |
 | L073 | 40 | 40 |
 | L074 | 36 | 36 |
-| L075 | 221 | 36 |
-| L076 | 187 | 38 |
-| L077 | 38 | 38 |
-| L078 | 590 | 36 |
-| L079 | 115 | 33 |
-| L080 | 737 | 36 |
+| L075 | 258 | 36 |
+| L076 | 217 | 38 |
+| L077 | 35 | 35 |
+| L078 | 617 | 36 |
+| L079 | 94 | 33 |
+| L080 | 733 | 36 |
 | L081 | 320 | 160 |
-| M001 | 60287 | 320 |
-| M004 | 60287 | 320 |
-| M005 | 59997 | 320 |
-| M006 | 486010 | 320 |
-| M007 | 59997 | 320 |
-| M008 | 6953 | 320 |
-| M009 | 1371 | 281 |
+| M001 | 59372 | 320 |
+| M004 | 59372 | 320 |
+| M005 | 59086 | 320 |
+| M006 | 482807 | 320 |
+| M007 | 59086 | 320 |
+| M008 | 7309 | 318 |
+| M009 | 1510 | 287 |
 | M010 | 320 | 320 |
-| M011 | 8259 | 320 |
-| M012 | 453 | 203 |
-| P001 | 1598228 | 320 |
-| P002 | 2939 | 320 |
-| P003 | 2121 | 320 |
-| P004 | 46392 | 320 |
-| P005 | 1778 | 320 |
-| P006 | 845 | 320 |
-| P007 | 1634 | 315 |
-| P008 | 988 | 319 |
-| P009 | 993 | 305 |
-| P010 | 1134 | 315 |
-| P011 | 1108 | 315 |
-| P012 | 1974 | 320 |
-| P013 | 6896 | 320 |
-| P014 | 5723 | 320 |
-| R002 | 391 | 272 |
-| R007 | 9811 | 320 |
-| R008 | 9811 | 320 |
-| R013 | 1943 | 320 |
-| R022 | 1943 | 320 |
-| R023 | 1190 | 310 |
+| M011 | 8830 | 320 |
+| M012 | 474 | 223 |
+| P001 | 1566453 | 320 |
+| P002 | 15297 | 320 |
+| P003 | 2099 | 320 |
+| P004 | 45263 | 320 |
+| P005 | 1722 | 320 |
+| P006 | 830 | 320 |
+| P007 | 745 | 265 |
+| P008 | 981 | 315 |
+| P009 | 987 | 311 |
+| P010 | 1109 | 311 |
+| P011 | 1090 | 311 |
+| P012 | 1903 | 320 |
+| P013 | 6596 | 320 |
+| P014 | 5145 | 320 |
+| R002 | 379 | 273 |
+| R007 | 9679 | 320 |
+| R008 | 9679 | 320 |
+| R013 | 1868 | 320 |
+| R022 | 1868 | 320 |
+| R023 | 1114 | 304 |
 | R029 | 320 | 320 |
-| S001 | 108 | 40 |
-| S002 | 106 | 40 |
-| S003 | 108 | 40 |
-| S004 | 104 | 40 |
-| S005 | 108 | 40 |
-| S006 | 103 | 40 |
+| S001 | 106 | 40 |
+| S002 | 105 | 40 |
+| S003 | 104 | 40 |
+| S004 | 103 | 40 |
+| S005 | 104 | 40 |
+| S006 | 101 | 40 |
 | S007 | 104 | 40 |
-| S008 | 104 | 40 |
+| S008 | 103 | 40 |
 | S009 | 112 | 40 |
 | S010 | 112 | 40 |
 | S011 | 112 | 40 |
@@ -1237,67 +1231,106 @@ The map: src/sound/count.ts, SoundCounter and reachOf (last commit 6171e2238), w
 | S016 | 112 | 40 |
 | S017 | 896 | 320 |
 | S018 | 864 | 320 |
-| S019 | 813 | 320 |
+| S019 | 798 | 320 |
 | S020 | 32 | 32 |
 | S022 | 32 | 32 |
 | S023 | 320 | 320 |
-| U004 | 70 | 70 |
-| U005 | 51 | 51 |
+| U004 | 77 | 77 |
+| U005 | 66 | 66 |
 | U007 | 320 | 320 |
-| W001 | 139504 | 320 |
-| W002 | 126541 | 310 |
-| W003 | 103113 | 320 |
-| W004 | 54978 | 320 |
-| W005 | 6783 | 320 |
-| W006 | 8503 | 290 |
-| W007 | 77573 | 320 |
-| W008 | 390 | 320 |
-| W009 | 23133 | 70 |
-| W010 | 328765 | 320 |
-| W011 | 43511 | 187 |
-| W012 | 22216 | 71 |
-| W013 | 18129 | 71 |
-| W014 | 4070 | 23 |
-| W019 | 1660 | 7 |
-| W020 | 70 | 1 |
-| W047 | 595 | 320 |
-| W048 | 229777 | 320 |
-| W049 | 3160 | 227 |
-| W054 | 63753 | 242 |
-| W055 | 233507 | 242 |
-| W056 | 11345 | 34 |
-| W061 | 1533071 | 320 |
-| W062 | 1039476 | 320 |
-| W063 | 384422 | 320 |
-| W064 | 217006 | 320 |
-| W065 | 580164 | 320 |
-| W066 | 121602 | 71 |
-| W067 | 267261 | 320 |
-| W068 | 198202 | 320 |
-| W070 | 46970 | 320 |
-| W071 | 349349 | 320 |
-| X001 | 161 | 71 |
-| X003 | 950 | 320 |
-| X004 | 736 | 320 |
-| X005 | 827 | 320 |
-| X006 | 930 | 320 |
-| X007 | 44618 | 71 |
-| X008 | 48460 | 67 |
-| X009 | 18361 | 23 |
-| X013 | 877 | 224 |
-| X014 | 8566 | 320 |
-| X015 | 8275 | 309 |
-| X016 | 1309 | 230 |
-| X017 | 3730 | 303 |
-| X018 | 11860 | 98 |
-| X019 | 14537 | 320 |
-| X020 | 38002 | 320 |
-| X021 | 7808 | 187 |
-| X022 | 57723 | 320 |
-| X023 | 16630 | 320 |
-| X024 | 24615 | 290 |
+| W001 | 152121 | 320 |
+| W002 | 118881 | 304 |
+| W003 | 107731 | 320 |
+| W004 | 54858 | 320 |
+| W005 | 7283 | 320 |
+| W006 | 8094 | 285 |
+| W007 | 76107 | 310 |
+| W008 | 366 | 310 |
+| W009 | 18446 | 56 |
+| W010 | 318832 | 294 |
+| W011 | 26068 | 138 |
+| W012 | 19921 | 69 |
+| W013 | 15900 | 69 |
+| W014 | 3995 | 22 |
+| W015 | 3907 | 4 |
+| W016 | 3093 | 4 |
+| W017 | 515 | 4 |
+| W018 | 669 | 4 |
+| W019 | 950 | 4 |
+| W020 | 72 | 1 |
+| W021 | 1370 | 4 |
+| W022 | 2129 | 4 |
+| W023 | 2876 | 4 |
+| W024 | 759 | 4 |
+| W025 | 628 | 5 |
+| W026 | 22 | 5 |
+| W027 | 22 | 5 |
+| W028 | 70 | 2 |
+| W029 | 1181 | 4 |
+| W030 | 1233 | 4 |
+| W031 | 607 | 4 |
+| W032 | 703 | 4 |
+| W033 | 2109 | 4 |
+| W034 | 211 | 1 |
+| W035 | 209 | 1 |
+| W038 | 2052 | 4 |
+| W039 | 15692 | 4 |
+| W040 | 3984 | 4 |
+| W042 | 20 | 4 |
+| W043 | 7 | 4 |
+| W044 | 5196 | 4 |
+| W045 | 2957 | 4 |
+| W046 | 2233 | 3 |
+| W047 | 587 | 320 |
+| W048 | 233042 | 320 |
+| W049 | 3070 | 234 |
+| W050 | 1216 | 4 |
+| W051 | 1216 | 4 |
+| W052 | 1212 | 4 |
+| W054 | 65164 | 244 |
+| W055 | 237312 | 244 |
+| W056 | 9222 | 18 |
+| W057 | 924 | 4 |
+| W058 | 1086 | 4 |
+| W059 | 2617 | 4 |
+| W060 | 162 | 2 |
+| W061 | 1522520 | 320 |
+| W062 | 873483 | 320 |
+| W063 | 358367 | 310 |
+| W064 | 213731 | 320 |
+| W065 | 569254 | 320 |
+| W066 | 130855 | 77 |
+| W067 | 260879 | 298 |
+| W068 | 142830 | 319 |
+| W069 | 13151 | 8 |
+| W070 | 47429 | 320 |
+| W071 | 345652 | 318 |
+| X001 | 181 | 77 |
+| X002 | 19 | 8 |
+| X003 | 944 | 320 |
+| X004 | 701 | 318 |
+| X005 | 738 | 298 |
+| X006 | 925 | 320 |
+| X007 | 47216 | 77 |
+| X008 | 48501 | 74 |
+| X009 | 27647 | 30 |
+| X010 | 2188 | 8 |
+| X011 | 2719 | 8 |
+| X012 | 478 | 3 |
+| X013 | 896 | 239 |
+| X014 | 9368 | 320 |
+| X015 | 8153 | 303 |
+| X016 | 1321 | 246 |
+| X017 | 4168 | 306 |
+| X018 | 10153 | 68 |
+| X019 | 13767 | 298 |
+| X020 | 37456 | 298 |
+| X021 | 4931 | 142 |
+| X022 | 57416 | 320 |
+| X023 | 17632 | 320 |
+| X024 | 23570 | 285 |
 
-Of the cues the rules of today can fire, not reached by any ride (135): A031 A034 A040 A046 A049 A056 A057 A059 A060 A061 B033 B034 B069 B070 B071 B073 B074 B075 B076 B077 B114 B115 B116 B130 B159 B177 B198 B209 B225 B246 B247 B250 B275 B278 B285 B325 B326 B344 B345 B346 B347 B397 B420 B422 B423 B436 B441 B442 B540 B564 B611 B613 B633 B647 B668 E024 E092 E093 E094 E095 L001 L002 M002 M003 M013 M014 M015 M016 M017 M018 M019 M020 M021 M022 R009 R010 R011 R012 R026 R027 R028 S021 S025 U006 W015 W016 W017 W018 W021 W022 W023 W024 W025 W026 W027 W028 W029 W030 W031 W032 W033 W034 W035 W036 W037 W038 W039 W040 W041 W042 W043 W044 W045 W046 W050 W051 W052 W053 W057 W058 W059 W060 W069 W072 W073 W074 W075 W076 W077 W078 W079 X002 X010 X011 X012.
+Of the cues the rules of today can fire, not reached by any ride (102): A031 A034 A037 A040 A043 A049 A052 A056 A057 A059 A060 A061 B033 B034 B069 B070 B071 B073 B074 B075 B076 B077 B100 B114 B115 B116 B130 B159 B172 B198 B209 B225 B246 B247 B250 B275 B278 B295 B296 B325 B326 B344 B345 B346 B347 B397 B414 B416 B417 B420 B422 B423 B436 B441 B540 B564 B611 B613 B633 B647 B668 D006 E092 E093 E094 E095 L001 L002 M002 M003 M013 M014 M015 M016 M017 M018 M019 M020 M021 M022 R009 R010 R011 R012 R026 R027 R028 S021 S025 U006 W036 W037 W041 W053 W072 W073 W074 W075 W076 W077 W078 W079.
 
 Fired and not named by the list (0; there must be none): none.
 
@@ -1305,58 +1338,59 @@ Fired and not named by the list (0; there must be none): none.
 
 | Event | Fired, all rides | Rides it fired in |
 | --- | --- | --- |
-| enemySpawned | 1817427 | 320 |
-| enemyHit | 10187086 | 320 |
-| enemyKilled | 1588768 | 320 |
-| riderHit | 8259 | 320 |
-| riderHealed | 61371 | 320 |
-| pickupCollected | 1654931 | 320 |
-| xpGained | 1602012 | 320 |
-| levelEarned | 10411 | 320 |
-| handOpened | 9811 | 320 |
+| enemySpawned | 1771725 | 320 |
+| enemyHit | 10121135 | 320 |
+| enemyKilled | 1539027 | 320 |
+| riderHit | 8830 | 320 |
+| riderHealed | 61231 | 320 |
+| pickupCollected | 1633387 | 320 |
+| xpGained | 1582070 | 320 |
+| levelEarned | 10291 | 320 |
+| handOpened | 9679 | 320 |
 | toolUsed | 0 | 0 |
-| handPicked | 9811 | 320 |
+| handPicked | 9679 | 320 |
 | handSkipped | 0 | 0 |
-| chestDropped | 1974 | 320 |
-| chestOpened | 1943 | 320 |
-| chestChoice | 1190 | 310 |
+| chestDropped | 1903 | 320 |
+| chestOpened | 1868 | 320 |
+| chestChoice | 1114 | 304 |
 | chestRedrawn | 0 | 0 |
-| chestCollected | 1943 | 320 |
-| evolved | 1190 | 310 |
+| chestCollected | 1868 | 320 |
+| evolved | 1114 | 304 |
 | fused | 0 | 0 |
-| mutationStage | 3604 | 320 |
+| mutationStage | 3508 | 320 |
 | eliteArrived | 1600 | 320 |
-| eliteWithdrawn | 801 | 282 |
-| eliteReturned | 650 | 281 |
-| eventStarted | 3949 | 320 |
+| eliteWithdrawn | 828 | 279 |
+| eliteReturned | 664 | 278 |
+| eventStarted | 3951 | 320 |
 | bossWarning | 896 | 320 |
 | fieldCleared | 896 | 320 |
 | ringLocked | 896 | 320 |
-| bossOpen | 10392 | 320 |
-| bossKilled | 845 | 320 |
+| bossOpen | 9954 | 320 |
+| bossKilled | 830 | 320 |
 | quarterReached | 960 | 320 |
-| checkpoint | 46109 | 320 |
+| checkpoint | 45792 | 320 |
 | revivePrompt | 0 | 0 |
 | revived | 0 | 0 |
 | runEnded | 320 | 320 |
-| attackBeat | 597629 | 320 |
-| enemyBeat | 35035 | 296 |
-| hazardEnded | 76829 | 320 |
-| bossBeat | 10115 | 311 |
+| attackBeat | 607913 | 320 |
+| enemyBeat | 35249 | 295 |
+| hazardEnded | 79045 | 320 |
+| bossBeat | 10406 | 314 |
 | lordPhase | 64 | 32 |
 | lordKilled | 32 | 32 |
-| bossEscaped | 51 | 51 |
+| bossEscaped | 66 | 66 |
 | ringChanged | 4 | 4 |
 | ringFell | 896 | 320 |
-| weaponFired | 1833519 | 320 |
-| statusLaid | 1516578 | 320 |
-| riderMoved | 120284 | 320 |
-| riderTurned | 486010 | 320 |
-| riderBumped | 9291 | 320 |
-| propBroken | 6896 | 320 |
-| itemDropped | 5723 | 320 |
-| freezeEnded | 1108 | 315 |
+| weaponFired | 1878740 | 320 |
+| statusLaid | 1465508 | 320 |
+| riderMoved | 118458 | 320 |
+| riderTurned | 482807 | 320 |
+| riderBumped | 9767 | 320 |
+| propBroken | 6596 | 320 |
+| itemDropped | 5145 | 320 |
+| freezeEnded | 1090 | 311 |
 | auraEnded | 0 | 0 |
 | landRuleMet | 280 | 280 |
-| eventNotHeld | 3 | 2 |
-| barrierEnded | 2249 | 206 |
+| eventNotHeld | 1 | 1 |
+| barrierEnded | 2326 | 207 |
+| holdReleased | 0 | 0 |
