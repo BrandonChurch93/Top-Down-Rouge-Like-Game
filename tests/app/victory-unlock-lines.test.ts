@@ -54,6 +54,7 @@ const MOVED = 'run.result.achievement_moved';
 const VICTORY = 'victory';
 const RETRY = 'run.result.retry';
 const NONE = 0;
+const ONE = 1;
 
 /** The first land and its last level, its lord's. */
 const LAND = LANDS[NONE]!;
@@ -62,7 +63,7 @@ const LEVEL = levelId({ land: LAND.number, level: LAST });
 
 type Counts = Record<string, number>;
 /** What a Victory showed, and what the save held beside it. */
-interface Seen { texts: string[]; counts: Counts; looks: string[]; receipts: { mount_awarded_id: string; route: string }[]; owed: string[] }
+interface Seen { texts: string[]; everyStop: string[]; counts: Counts; looks: string[]; receipts: { mount_awarded_id: string; route: string }[]; owed: string[] }
 
 const settled = (saves: Saves): Promise<unknown> => saves.retry();
 /** The ride that stands, ridden to its Clear with the land's lord fallen; the Victory stands, settled. */
@@ -79,6 +80,8 @@ async function fall(saves: Saves, core: Core): Promise<void> {
 }
 const seen = (saves: Saves, core: Core): Seen => ({
   texts: composed(core).items.flatMap((item) => (item.kind === 'text' ? [item.text] : [])),
+  // The words at rest and at every stop of each list that scrolls (l.822: the deeds' lines stand "after the gold lines, in the rows that scroll").
+  everyStop: [composed(core), ...composed(core).scrolls.flatMap((list) => Array.from({ length: Math.ceil(list.over / list.rect.height) + ONE }, (_, i) => composed(core, { [list.name]: Math.min(list.over, i * list.rect.height) })))].flatMap((seen) => seen.items).flatMap((item) => (item.kind === 'text' ? [item.text] : [])),
   counts: { ...saves.account().records.achievements },
   looks: [...saves.account().unlocks.cosmetics],
   receipts: Object.values(saves.account().receipts).map((r) => ({ mount_awarded_id: r.mount_awarded_id, route: r.route })),
@@ -148,14 +151,14 @@ describe.each(WINDOWS)('%s: the Victory of a lord\'s first fall says what was wo
   it('"`{achievement}: {done} of {count}`", "a line on Results when it moves": each deed whose count moved under its target', () => {
     const { under } = moved();
     expect(under).not.toHaveLength(NONE);
-    for (const deed of under) expect(first!.texts, deed).toContain(words(MOVED, { achievement: nameOf(deed), done: first!.counts[deed]!, count: deedTarget(deed)! }));
+    for (const deed of under) expect(first!.everyStop, deed).toContain(words(MOVED, { achievement: nameOf(deed), done: first!.counts[deed]!, count: deedTarget(deed)! }));
   });
 
   it('the level won again (a guard): no mount, no land and no look is said a second time', () => {
     expect(again!.receipts.map((r) => r.mount_awarded_id), 'the replay awards none').toEqual([mount, '']);
     expect(again!.looks, 'and grants no look').toEqual(first!.looks);
-    expect(again!.texts).not.toContain(words(MOUNT_WON, { mount: nameOf(mount) }));
-    expect(again!.texts).not.toContain(words(LAND_OPEN, { land: opens }));
-    for (const look of first!.looks) expect(again!.texts, look).not.toContain(words(LOOK_WON, { look: nameOf(look) }));
+    expect(again!.everyStop).not.toContain(words(MOUNT_WON, { mount: nameOf(mount) }));
+    expect(again!.everyStop).not.toContain(words(LAND_OPEN, { land: opens }));
+    for (const look of first!.looks) expect(again!.everyStop, look).not.toContain(words(LOOK_WON, { look: nameOf(look) }));
   });
 });
