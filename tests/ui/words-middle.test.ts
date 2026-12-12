@@ -801,6 +801,66 @@ describe('the verdict of a word beside a picture over a word', () => {
   }, LIMIT_MS);
 });
 
+// A NAME OVER A PICTURE, A WORD BESIDE THE PICTURE (row O3288; floor reader 9's measure of Dec 11, 2026, 11:06 PM MT on the built page of main e6621f0f: the
+// bound Pause's Build on the upright phone at Text 100, the stored ride of seed 20261202 at step 44530). A row of the Build lays its name over its pips and a
+// word beside the pips on the pips' own rows. The pips stand under the name, so the name was "a word with a picture" and the word beside the pips one with none;
+// where the name was short enough to end left of that word ("Censer") the rule of row O2142 above called the word a word BESIDE the name and its pips, counted
+// ONE line and read each for itself (13.3 px and 29 px low), while the row of a longer name ("Greatsword"), the same form with the same readings apart, was read
+// as two lines together, at 0. A picture that shares its rows with the bare word as the words of one row do stands on THAT word's row and is no picture of the
+// word over or under it: the two are lines of the plate whatever the name's length.
+describe('the verdict of a name over a picture with a word beside the picture on its rows', () => {
+  const tall = { ...BOX, height: 120 };
+  const middle = tall.y + tall.height / 2;
+  /** Half the air between the two lines. */
+  const AIR = 4;
+  const onTall = (made: ReturnType<typeof word>) => ({ item: made.item, ink: { ...made.ink, face: [tall.x, tall.y, tall.x + tall.width - 1, tall.y + tall.height - 1] } });
+  /** Where the word beside the picture begins across, and the rooms' own inset of a made word's ink (`word`). */
+  const BESIDE_AT = 240;
+  const INSET = 20;
+  const SHORT = 100;
+  const LONG = 220;
+  /** The name: the first line, its ink from 130; `wide` is its room. */
+  const name = (wide: number, by = 0): ReturnType<typeof onTall> => onTall(word('ABC', middle - AIR - BODY - by, middle - AIR - by, 0, 110, wide));
+  /** The word beside the picture: the second line. */
+  const second = (by = 0): ReturnType<typeof onTall> => onTall(word('DEF', middle + AIR - by, middle + AIR + BODY - by, 0, BESIDE_AT, 140));
+  /** The picture: under the name at the plate's left, on the rows of the second line. */
+  const pips = (by = 0): typeof BOX => ({ x: 130, y: middle + AIR + 1 - by, width: 60, height: BODY - 2 });
+  const judgedOf = (things: Parameters<typeof look>[0]) => rowsOf(things).rows.filter((r) => r.judged).map((r) => [r.text, r.block, r.off, r.down]);
+
+  it('as made here the short name ends left of the word beside the picture and the long name laps it across', () => {
+    expect(name(SHORT).ink.ink[2]).toBeLessThanOrEqual(second().ink.ink[0]);
+    expect(name(LONG).ink.ink[2]).toBeGreaterThan(second().ink.ink[0]);
+    expect(pips().x + pips().width).toBeLessThanOrEqual(BESIDE_AT + INSET);
+  }, LIMIT_MS);
+
+  it('a long name and the word beside the picture are two lines of the plate, read together, as before', () => {
+    expect(judgedOf([piece(PLATE, tall), piece(PICTURE, pips()), name(LONG), second()])).toEqual([['ABC / DEF', true, false, 0]]);
+  }, LIMIT_MS);
+
+  it('a short name and the word beside the picture are two lines of the plate too, read together', () => {
+    expect(judgedOf([piece(PLATE, tall), piece(PICTURE, pips()), name(SHORT), second()])).toEqual([['ABC / DEF', true, false, 0]]);
+  }, LIMIT_MS);
+
+  it('the two lines that stand more than the rule allows over the middle of the face are off together, by the same figure under a short name as under a long one', () => {
+    const by = OFF + 1;
+    const off = (wide: number) => judgedOf([piece(PLATE, tall), piece(PICTURE, pips(by)), name(wide, by), second(by)]);
+    expect(off(SHORT)).toEqual([['ABC / DEF', true, true, -by]]);
+    expect(off(SHORT)).toEqual(off(LONG));
+  }, LIMIT_MS);
+
+  it('a picture over a word that shares under half its rows with the word beside is that word\'s own still: each is read for itself, as before', () => {
+    // The form of row O2142 (the pips over a price at the right, the name beside the two on the middle of the plate), with the picture let down until it shares
+    // rows with the name, but under half of its own.
+    const picture = { x: 380, y: middle - BODY / 2 - 12 + 5, width: 60, height: 12 };
+    const room = (picture.y + picture.height + tall.y + tall.height) / 2;
+    const left = onTall(word('ABC', middle - BODY / 2, middle + BODY / 2, 0, 110, 140));
+    const right = onTall(word('DEF', room - BODY / 2, room + BODY / 2, 0, 340, 140));
+    expect(Math.min(picture.y + picture.height, left.ink.ink[3]) - Math.max(picture.y, left.ink.ink[1])).toBeLessThan(picture.height / 2);
+    const rows = rowsOf([piece(PLATE, tall), piece(PICTURE, picture), left, right]).rows;
+    expect(rows.filter((r) => r.judged).map((r) => [r.text, r.block, r.stacked])).toEqual([['ABC', false, false], ['DEF', false, true]]);
+  }, LIMIT_MS);
+});
+
 describe('the verdict of a word on its container, across', () => {
   const CENTRE = BOX.x + BOX.width / 2;
   const TOP = MIDDLE - BODY / 2;
