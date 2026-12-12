@@ -3,6 +3,112 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CD, Dec 12, 2026: the makes for the ninth (lead rb35 (3), rb38, rb39, rb40), IN agent/riders-haunch = 35c1fbed03aa02d103a072154c17961d0c152420 (1:24 PM MT)
+
+### (0) What became of the makes: the join, the control, the one commit (all MEASURED unless marked)
+
+THE EIGHTH BECAME MAIN at 10:08 AM MT: refs/heads/main = 02dfdff035c829feb1a1b9021385ca3a125d15e6 (the prober's line of 10:22 AM).
+
+THE JOIN, 47e0590ec6b2f76b221091845e4f20c762a14b26: main 02dfdff0 merged into the mend's head 5403845b10b1a04e760aa3bb43589e58f073572e (`git merge --no-ff --no-stat --no-commit`, merge.renames=false; one base, 13e37adf6c3c4b579e45169c0d83296da99a8092; no knot), tree acd9e8c4ac24de0e50b6f1bfcaaea9a0ded81416, `tsc --noEmit` exit 0 (11:01 AM), committed 11:05 AM and pushed 11:07 AM on the prober's lines. `git diff-tree -r --no-renames 13e37adf 02dfdff0`: 100 paths (17 new, 69 turned, 14 gone), none under bots/, src/sim/ or src/data/. Two are loaded by a maker: config/showcase.json (114 leaves differ, all under `units`; `windows`, the one part read, bots/command.ts l.380 and bots/levels-ride.ts l.289, is equal) and src/ui/layout-names.json (one name added). That the other 98 are not loaded: STATED from the imports.
+
+THE LEAD'S WORD rb39 (11:38 AM): the tables stand on three terms (a control of LA1.1.md on the join; each table says the tree it was made on and why it stands; they are a record of main with the mend, ruled anew after the ninth).
+
+THE CONTROL: `nice node bots/run.mjs --level LA1.1 --seeds 20 --out out/work/bots/control-LA1.1.md` on 47e0590e with bots/policy.ts as the join holds it (the turned copy set aside, hash ee86bba9, laid back after and read equal), alone, 11:43:22 AM to 12:17:58 PM, exit 0, 60 of 60, 2,072.6 s, lowest free disk 1,847 MB. The control is blob 307129860d7fb04d0ecff0b673ead2fddf58e28b (30,441 B); the made table 9163ccf978d7e6bd7bcdd38e54625f17263c97ca (30,650 B). THREE lines of 288 differ and no other byte: l.3 "build 5403845b1" against "build 47e0590ec"; l.5 the clause of the note (209 B); l.13 "The tree holds main e6621f0f..." against "...02dfdff0...". So byte equality could not hold and I said so before the run (11:39 AM); the lead took it as EQUAL (rb40, 12:41 PM: "two blobs, three head lines apart, no line of a ride"). The gate's mask (bots/command.ts l.205 to 207, `comparable`) turns l.3 and l.13 equal; after it l.5 alone differs, and the clause in the commit closes it (MEASURED with the same expression in a read; the gate's own check, 60 rides, NOT RUN).
+
+THE STANDING LINES (rb39 (2)) could not be written by hand into the tables: the gate compares the made table to the committed one line by line, and a line no maker prints parts every line after it. PICK, with the lead's yes (rb40 (1)): the tables go in as made, and the lines stand in bots/README.md ("The tables of Dec 12, 2026") and in the commit's message.
+
+THE FLAGS. O1370 (tests/bots/table-data.test.ts, one it.fails, written by the contract builder at 60936f20): mark and row out, the file back to the cut's blob b44f9392. O3326 stands as four it.fails in three files that are not mine: the sample mapper's one (tests/lands/look/weapon-shapes-under-the-knight-in-ten-minutes.test.ts), out with its row by his yes of 12:42 PM and the lead's rb40 (2), the file back to the cut's blob 8ec114c5; the lords' builder's three (tests/lands/la5/boss-cards-ride-1.test.ts one, boss-cards-ride-2.test.ts two) I did not touch: they go out in his head 3dc88ecf (rb40 (2)).
+
+THE RIDES on the join's tree with the turned paths, each alone, niced, a watcher on the disk, `node_modules/.bin/vitest run --fsModuleCache=false PATH`:
+
+| What | When (MT) | Result |
+| --- | --- | --- |
+| weapon-shapes, the mark still in | 12:49:31 to 12:53:20 PM | exit 1: 1 failed, 19 passed (20): "Expect test to fail", row O2636, the Cathedral of Dawn is met: the flag turned red by itself |
+| weapon-shapes, the mark out | 12:54:01 to 12:57:37 PM | exit 0: 20 of 20 |
+| tests/lands/la5/boss-cards-ride-1.test.ts | 12:57:48 to 12:59:06 PM | exit 1: 1 failed, 60 passed (61): the O3326 flag, "Expect test to fail" |
+| tests/lands/la5/boss-cards-ride-2.test.ts | 12:59:13 to 1:01:10 PM | exit 1: 2 failed, 67 passed (69): both O3326 flags |
+| tests/bots (44 files) | 1:01:21 to 1:06:34 PM | exit 1: 500 passed, 1 failed (501): courtier-ride, the stored kind (replays/la7-5-all-seed-0.json is the eighth's; this rider parts from it at input no. 3,484) |
+| tests/tools/skips.test.ts with tests/lands/la6 | 1:06:48 to 1:08:08 PM | exit 0: 37 of 37 |
+| `node tools/skips.mjs --check` | 1:08 PM | exit 0: 182 places, 182 rows |
+| `node_modules/.bin/tsc --noEmit` | 1:08:26 to 1:08:52 PM | exit 0 |
+
+Free disk 1,847 MB at every start and end, lowest 1,813 (tests/bots). bots/README.md's 11 lines were added after the rides; no file ridden reads it. tests/bots/table-data.test.ts is green in the 500: the table names the tree's data.
+
+THE ONE COMMIT, 35c1fbed03aa02d103a072154c17961d0c152420 over 47e0590e, tree b369d28baa46ae0e071f51bdc3831db3f609ccf1, nine paths (in/out): bots/README.md 11/0; bots/out/LA1.1.md 131/129; bots/out/held.md 162/162; bots/out/levels.md 1026/992; bots/policy.ts 1/1 (the clause; no code; RIDES_WITH empty); bots/records/campaign-la1-bfd6a73f-2026-12-12.json 17032/0 (289,763 B, sha256 61d067ff09b811497df1fdf73fe84ea9182985319a90de7220675607b67205fa); tests/bots/table-data.test.ts 1/11; tests/lands/look/weapon-shapes-under-the-knight-in-ten-minutes.test.ts 2/22; tests/tools/skips.list.ts 16/11. Made 1:20:32 PM on the prober's yes, no hook spoke; pushed plain 1:24:44 PM on his GO (ls-remote before 47e0590e, after 35c1fbed). Handed in to the lead and named to the landing builder at 1:24 PM; land 1's turn to the keeper beside the row of the 18 levels, cause UNKNOWN.
+
+RED ON THE HEAD, named in the hand-in: the two files of Land 5 by their flags (the lords' builder's to lift) and tests/bots/courtier-ride.test.ts (the stored rides are made anew at the landing, rb38 (1)). NOT RUN: the whole npm test, the gate's check of the tables, tools/picks.mjs, any folder not named above.
+
+A FAULT OF MY HAND: at 12:49 PM I typed `rm -f /dev/null` in a read step by error; it was refused (Permission denied), nothing was removed; said to the prober at once.
+
+PICKS OF THIS RECORD: (a) the standing lines in bots/README.md and the message, not in the tables (rb39 (2); the lead's yes rb40 (1)); (b) both lifted test files laid back to the cut's bytes, not edited by hand (easiest to undo: one blob each).
+
+What follows is the record of the makes as written while they were made, on 5403845b with the clause uncommitted.
+
+
+Where: /tmp/t85/cut, branch riders-haunch at 5403845b10b1a04e760aa3bb43589e58f073572e (the cut 13e37adf and the two commits of row O3326; data bfd6a73f2a82a5a624b765465db4d13acfcf172e4d946427bf8ec866d407f4d6), with ONE uncommitted line beside the makes: the clause of RIDER_NOTE (bots/policy.ts l.32) that says the ruled rule of rb33 in plain words, "By the mend of Dec 12, 2026 (row O3326): a food is his goal only while he misses health; a food that the rules leave lying for a knight who misses none he rides past, and it is his goal again when he is hurt." It was written BEFORE the first table, because every table prints the note; tsc --noEmit exit 0 on it, alone, 4:05 AM (MEASURED).
+
+THE ORDER (my pick, the tables first as the prober asked, each alone, niced, a watcher on the disk beside it that kills under 1,700 MB, each asked of the prober before it began): (1) bots/out/LA1.1.md; (2) bots/out/levels.md; (3) bots/out/held.md; (4) the stored rides and their two checks; (5) the campaign.
+
+What each table prints of the tree it was made on and what will be stale at the ninth (STATED, read in the tables): "build 5403845b1" (the head; the uncommitted line of the note is not in that sha) and "The tree holds main e6621f0f..." (the seventh; at the ninth the tree holds the eighth). By rb35 (3) they stand as made if no file their makers and rides load differs at the merge; these two words of each table are then of the tree it was made on, and I say so here and not in the table.
+
+WHAT THE OLD TABLES ARE: the committed ones of the cut: bots/out/LA1.1.md made on data c21d8cf6 and main 567ee9a4; bots/out/levels.md and bots/out/held.md made on data facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b (commit 031308003 of Dec 8), older still. So a turn below is the turn of the cut's rules and data (1,112 commits) AND of the mend together: no table here parts the two (UNKNOWN which of them moved a figure, but for the control named with it).
+
+### (1) bots/out/LA1.1.md, MEASURED
+`nice node bots/run.mjs --level LA1.1 --seeds 20 --out bots/out/LA1.1.md`, alone, 4:07:54 to 4:42:51 AM MT, exit 0, 60 of 60 rides to an end, 2,093.4 s; free disk 1,858 MB before, lowest and after.
+What turned against the old one, in one line: NO clear rate moved (none 85%, expected 85%, all 100%, as before), and the rider heals less: riderHealed over the 20 rides of none 2,571 to 2,133 (median a run 110.5 to 73.5), of all 180 to 171.
+The rest, plainly:
+- Two readings of the expected rider turned, AGAINST EACH OTHER, and neither by its median: health lost per minute 5.0% to 4.8% reads "at the edge" where it read "not met" (the top of its interval went 12.7 to 17.5, into the band 15 to 30%); worst single minute 20% to 19.1% reads "not met" where it read "at the edge" (the top of its interval went 50 to 45, out of the band 50 to 100%). Both are the width of 20 seeds, not a move of the rider: I would not read either as news.
+- Gold banked on a clear (median): none and expected 1,204 to 1,172; all 1,440 to 1,433.5. On a defeat 63, unchanged.
+- riderHit: none 263 to 249, all 48 to 50. The worst single minute of none: most 60 to 90.9 (one run).
+- XP gathered rises for none (share of the kills' XP, last column 75.9% to 80.5%). My reading, not measured: he rides for gems where he rode for a food he could not take.
+
+### (2) bots/out/levels.md, MEASURED
+`nice node bots/levels.mjs`, alone, 4:43:56 to 7:18:23 AM MT, exit 0, 9,264.7 s; free disk 1,858 MB before, 1,857 lowest, 1,858 after. 80 of 80 levels reach their own end in every ride, 320 of 320 rides, 0 throw, 0 sound cues the list does not name: as the old one.
+What turned against the old one, in one line: every level still clears, but MORE RUNNERS GET AWAY: bossEscaped 51 to 66 over the 320 rides, bossKilled 845 to 830, and the levels with a fight not won are 18 where they were 13.
+The turn that surprises me, said and not smoothed: I expected a rider who no longer stands by a food to catch MORE, not fewer. Fights won fell in six levels (LA1.7, LA2.7, LA3.3, LA5.5, LA6.3 each 3 of 3 to 2 of 3; LA4.2 2 of 2 to 1 of 2) and rose in one (LA8.3, 2 of 3 to 3 of 3). THE CONTROL I HOLD: the table of the seventh main e6621f0f (data c21d8cf6, the old rider; /tmp/t88, never committed) reads 56 escapes and 15 such levels, and parts from the committed one in four levels itself (LA2.5, LA2.7, LA5.3 down; LA8.3 up). So the count flips with the rules alone, by 5 between two mains; the mend and the cut's rules together add 10 to the seventh's. Which of the two did it is UNKNOWN: no table of the cut 13e37adf without the mend exists (2 h 35 min; not ridden, not asked).
+The rest:
+- riderHit 8,259 to 8,830 (the seventh: 8,716); riderHealed 61,371 to 61,231 (62,324); riderBumped 9,291 to 9,767 (9,652).
+- enemyKilled 1,588,768 to 1,539,027 (1,560,568); xpGained 1,602,012 to 1,582,070 (1,591,711); levelEarned 10,411 to 10,291 (10,349); evolved 1,190 to 1,114 (1,148).
+- itemDropped 5,723 to 5,145 (the seventh 5,752): a tenth fewer, and here the seventh stands with the old one, so this turn is the cut's or the mend's and not the drift between mains. My reading, not measured: foods he leaves lying. UNKNOWN.
+- chestDropped 1,974 to 1,903 (1,896); chestOpened 1,943 to 1,868 (1,861).
+- Ticks: all 80 levels moved (31 shorter, 49 longer; sum 3,708,316 to 3,721,101). The event holdReleased is a new row (0 fired).
+The test rider `kept-alive` of this table is no rider of the plan (bots/levels-ride.ts l.53 to 66): a hit lands on him and he is kept from dying, so he misses health and seeks food as the others do.
+
+### (3) bots/out/held.md, MEASURED
+`nice node bots/levels.mjs --holds status`, alone, 7:20:56 to 7:51:33 AM MT, exit 0, 1,833.6 s; free disk 1,858 MB before, 1,857 lowest and after. 64 of 64 rides hold their weapon and reach the level's own end, as the old one.
+What turned against the old one, in one line: nothing of what the table words (64 of 64 both times); two rides end with the weapon at rank 5 in its base form where it ended evolved (longbow on LA7.6, rime_glaive on LA6.6), and every ride's ticks and laid counts moved.
+
+### (4) The stored rides, a READING by the lead's pr153 (15), MEASURED; the sheet whole at /tmp/t90/sheet-replays.md (md5 1f50562b1941c6ce767133604c302fa4)
+`nice node bots/run.mjs --record replays`, alone, 7:52:10 to 8:02:14 AM MT, exit 0, 6 of 6. THE COMMAND RECORDS SIX, NOT ONE: every stored ride was of data c21d8cf6 and the tools refuse a ride of another data set by name, so all six and the README move (md5 before and after in the sheet).
+- The first unequal checkpoint is no. 1 (tick 0, rideStart) in all six: the data's move, not the rider's. The starts are equal.
+- la1-1-death and la1-1-death-revive (none, seed 1) are the same ride input for input and to the same end.
+- Four are another ride: la7-5-all-seed-0 from tick 4,608, la1-1-none-seed-0 from 6,159, la1-1-all-seed-0 from 8,728, la1-5-all-seed-0 from 9,018; each still ends in clear, as its line says.
+- The two plays agree for all six: the recorder's own; `nice node tools/replay.mjs --all-rates` (8:02:56 to 8:21:59 AM; each PASS, one end hash at 30, 60, 120); `nice node tools/determinism.mjs --replays-only` (8:22:34 to 8:32:46 AM; each PASS). Both tools exit 1 for the 17 rides of judged/ (REFUSED, data c21d8cf6 against bfd6a73f): the capture builder's, of the stored kind, untouched.
+- NOT RUN: any of the 75 test files that name replays/ on the new six. Which turn is UNKNOWN.
+
+### (4b) My six against the six of the eighth (lead rb38 (2)), MEASURED; the sheet whole at /tmp/t90/sheet-eighth.md (md5 db908ea3549ce0168a7ee67885cc4094)
+replays/ at 955c029849de90dbad18fc4d772598aed80ee689 (7 blobs, one fetch on the prober's line at 8:45 AM, 162,926 B, each hash equal to its id). The eighth's six name THE SAME data as mine (bfd6a73f) and build 13e37adf6c; start, seed and cap row equal in all six. THE MEND PARTS FOUR, THE DATA NONE:
+- la1-1-death, la1-1-death-revive: no unequal input (1,922 and 1,929), the same end.
+- la1-1-none-seed-0 parts at input no. 778 (tick 6,159); la1-1-all-seed-0 at no. 1,313 (eighth tick 8,749, mine 8,728); la1-5-all-seed-0 at no. 1,304 (9,018, 9,024); la7-5-all-seed-0 at no. 583 (4,614, 4,608).
+- Not smoothed: these are the very input numbers at which my six parted from the old six of data c21d8cf6, and the eighth's input there is the old one. The data's move had not moved the rider's hand before the mend did; I had read the first sheet's partings as the data's as likely as the mend's, and that was wrong for all four.
+- The first unequal checkpoint is no. 1 at tick 0 even in the two equal rides: the hash takes in state.meta, which holds buildCommit (src/sim/contract/state.ts l.356; hash.ts l.169 leaves out only log, empty options, empty shapes): STATED from the code. So what (4) says of checkpoint no. 1 ("the data's move") is too narrow: the build's name alone moves it.
+- By rb38 (1) the six go into no round from my seat; they are made anew at the landing of the round that holds the mend. By rb38 (3) held.md and levels.md are a record of this tree and no table of main: PICK, kept uncommitted.
+- By rb38 (4) the 18 levels named to the keeper at 8:42 AM for one row of balance, cause UNKNOWN. bots/out/ at 955c0298 holds the same three blobs as my HEAD and main e6621f0f (read by the prober): no levels table without the mend on bfd6a73f lies anywhere. Parting them: 2 h 35 min of my seat alone (or about 14 min, RECKONED, for the seven levels that turned), not ordered.
+
+### (5) The campaign, land by land, each asked of the prober
+LAND 1, MEASURED: `nice node bots/campaign.mjs --land 1 --seeds 8 --jobs 4 --keep 2026-12-12 --out out/work/bots/campaign/own-la1.md`, alone, 8:36:15 to 10:27:28 AM MT, exit 0, 6,670.5 s; free disk 1,854 MB before, 1,852 lowest and after. Record bots/records/campaign-la1-bfd6a73f-2026-12-12.json (289,763 B, md5 87e17bdb1a88649c7f189428600e86d3); the table is out/work (ignored), a copy at /tmp/t90/own-la1.md (md5 f14c5a82a1f27b6a95d693d1acc7d742).
+What turned against the old working table (data d04f2961, build 57ac3ff09, main 567ee9a4, Dec 11), in one line: the first attempts of levels 5 to 9 clear 67.5% (27 of 40) where they cleared 55.0% (22 of 40), both "met" in the plan's 55 to 85%, and the land banks LESS gold: 13,882.1 against 14,327.3 (the model's corrected row 15,584).
+The rest, plainly:
+- First attempts by level, old to new: LA1.1 75 to 75%; LA1.2 100 to 100; LA1.3 75 to 87.5; LA1.4 100 to 100; LA1.5 75 to 87.5; LA1.6 62.5 to 87.5; LA1.7 87.5 to 75; LA1.8 37.5 to 37.5 (8 attempts both times, the cap of the share rule not reached); LA1.9 12.5 to 50; LA1.10 62.5 to 50 (met, 25 to 50%).
+- The turn that surprises me, not smoothed: he clears more and banks less. Gold on arrival is lower at every level from LA1.2 on (LA1.10: 11,877.1 against 12,392.7) and he comes to LA1.10 with 12 ranks where he came with 13. The attempts ridden are all but equal (31 against 32 summed over the land), so it is less gold a ride, not fewer rides. UNKNOWN whether the mend (a rider who rides past a food he cannot take gathers otherwise) or the data (d04f2961 to bfd6a73f) made it: this table does not part the two.
+- Eight rides an attempt: LA1.9's 12.5 to 50% is 1 of 8 against 4 of 8, intervals 2.2 to 47.1 and 21.5 to 78.5, which overlap.
+- The table's words "The tree holds main e6621f0f" are of the tree it was made on.
+The old working tables stand beside (/tmp/t83), not replaced.
+LANDS 2 AND 3: not ridden yet. Each is asked of the prober alone, after the commit above; land 2 comes after land 1's record by `--after`.
+
+#### Why lands 1 and 2 are ridden anew
+On this head the command refuses the kept records of lands 1 and 2 (bots/campaign-ride.ts l.197: they are of data d04f2961, the head is data bfd6a73f). So land 3 on this head needs lands 1 and 2 ridden anew first: 2 h 34 min and 5 h 02 min the last time (MEASURED Dec 11 on base 567ee9a4), then land 3, never yet ridden to its end. PICK (rb31 says one base for all eight lands, 567ee9a4; rb35 (3) says "on your head as it stands"; I take rb35 as the later word, and the working tables of lands 1 and 2 on the old base stand beside the new ones, not replaced).
+
 ## RIDERS-CC: ROW O94, THE FIGURES UNDER SIX_RIDES=1 (addendum 007, rule 9), ON THE CUT'S RULES (Dec 12, 2026, 3:51 AM MT)
 
 The keeper's O94 of 12:24 AM MT Dec 12: "FREE NOW: the figures under SIX_RIDES=1, a command you can run. FREED
