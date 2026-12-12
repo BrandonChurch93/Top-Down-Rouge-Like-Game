@@ -25,7 +25,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { LAID_BY_CODE, LAYOUTS, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
+import { LAID_BY_CODE, LAYOUTS, NOT_DRAWN_YET, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
 import { CHEVRON_SOURCE, bossMarkerForm } from '../../../src/ui/edge-marker';
 import { LIVE_SCREENS } from '../../../src/ui/flow';
 import type { LayoutFile } from '../../../src/ui/layouts';
@@ -94,7 +94,7 @@ function fit(): { times: number; margin: number } {
 }
 
 describe('the attack-entry chevrons\' row, the kit\'s double chevron in the danger colour', { timeout: READS_MS }, () => {
-  it('builds with no fault; the row is a piece of its own, not inked, a working picture the screens of live play wait for, let go until a painter lays it', () => {
+  it('builds with no fault; the row is a piece of its own, not inked, a working picture the screens of live play wait for, held for a run as they hold it', () => {
     expect(made.faults).toEqual([]);
     const row = parts[ROW]!;
     expect(row, ROW).toBeDefined();
@@ -107,8 +107,13 @@ describe('the attack-entry chevrons\' row, the kit\'s double chevron in the dang
     expect([...laid.screens].sort()).toEqual([...LIVE_SCREENS].sort());
     expect(row.asked_by ?? []).toEqual([]);
     expect([...(row.awaited_by ?? [])].sort()).toEqual([...LIVE_SCREENS].sort());
-    // KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT, way A): no code of the game draws it yet, so it is let go at a land's load (pipeline/art/ui_kit.mjs NOT_DRAWN_YET; tests/world/kit/ui_kit.let_go.test.ts) until a painter lays it.
-    expect(row.hold).toBe('menus');
+    // KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT, way A) let it go at a land's load while no code of the game drew it (pipeline/art/ui_kit.mjs NOT_DRAWN_YET).
+    // KIT 169: it is off that list BEFORE the painter's piece joins (the scene builder's ask of Dec 11, 2026, 6:56 PM MT, row O1371: his cure lays the lane's entry
+    // chevron from this row; the lead's precedent, "YES, the child first"; tests/world/kit/ui_kit.let_go.test.ts). So it is held as its waiters hold it, for a run,
+    // and a picture of a ride's base ships as the PNG.
+    expect(row.hold).toBe('run');
+    expect(row.file).toBe('kit/icon.chevrons.danger.png');
+    expect(Object.keys(NOT_DRAWN_YET as Record<string, unknown>)).not.toContain(ROW);
     expect(typeof row.bound).toBe('string');
     // Its take is the kit's own picture of the double chevron, the file the row `icon.chevrons` ships.
     expect(`${SRC}/${row.take}`).toBe((parts[OF] as Row & { from?: string }).from);
