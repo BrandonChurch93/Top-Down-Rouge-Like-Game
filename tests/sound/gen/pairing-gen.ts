@@ -388,6 +388,8 @@ const BY_HAND: Record<string, Pair[]> = {
   B414: [pair('attackBeat', key('enemy_la8_giant_brazen_eye_wheel', 'Pounce Chain', 'tell')), pair('bossBeat', key('enemy_la8_giant_brazen_eye_wheel', 'B414'))],
   // The Giant Brazen Eye-Wheel's rim sparks: the strike of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
   B417: [pair('attackBeat', key('enemy_la8_giant_brazen_eye_wheel', 'Pounce Chain', 'strike')), pair('bossBeat', key('enemy_la8_giant_brazen_eye_wheel', 'B417'))],
+  // The Giant Dawn Lancer's stamp: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B420: [pair('attackBeat', key('enemy_la8_giant_dawn_lancer', 'Wall Breaker', 'tell')), pair('bossBeat', key('enemy_la8_giant_dawn_lancer', 'B420'))],
   B441: [
     pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B441')),
     pair('bossBeat', key('enemy_la2_giant_dire_wolf', 'B441')),

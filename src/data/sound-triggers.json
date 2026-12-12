@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 165,
+      "bossBeat": 166,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2199,
+    "lines": 2200,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -3469,6 +3469,10 @@
       {
         "key": "enemy_la8_giant_dawn_lancer|Wall Breaker|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_giant_dawn_lancer|B420",
+        "trigger": "bossBeat"
       }
     ],
     "B421": [

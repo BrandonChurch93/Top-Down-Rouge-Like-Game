@@ -7610,8 +7610,8 @@
   },
   "cueNumbers": {
     "counts": {
-      "cues": 30,
-      "numbers": 31
+      "cues": 31,
+      "numbers": 32
     },
     "cues": {
       "B007": {
@@ -8085,6 +8085,26 @@
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
               "line": 32
+            }
+          }
+        }
+      },
+      "B420": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 732,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\blancer_stamp at entry key (\\d+)/",
+            "line": 1681,
+            "lines": [
+              1681
+            ],
+            "read": "entry_map/\\blancer_stamp at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 33
             }
           }
         }

@@ -30,3 +30,4 @@ B613	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
 B353	entryKey	entry_map/\btitan_grind_step at entry key (\d+)/
 B414	entryKey	entry_map/\beyewheel_spin_up at entry key (\d+)/
 B417	entryKey	entry_map/\brim_sparks at entry key (\d+)/
+B420	entryKey	entry_map/\blancer_stamp at entry key (\d+)/

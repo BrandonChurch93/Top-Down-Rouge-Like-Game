@@ -215,6 +215,8 @@ hand	B414	Giant Brazen Eye-Wheel (LA8): eyewheel_spin_up	attackBeat	enemy_la8_gi
 hand	B414	Giant Brazen Eye-Wheel (LA8): eyewheel_spin_up	bossBeat	enemy_la8_giant_brazen_eye_wheel|B414
 hand	B417	Giant Brazen Eye-Wheel (LA8): rim_sparks	attackBeat	enemy_la8_giant_brazen_eye_wheel|Pounce Chain|strike
 hand	B417	Giant Brazen Eye-Wheel (LA8): rim_sparks	bossBeat	enemy_la8_giant_brazen_eye_wheel|B417
+hand	B420	Giant Dawn Lancer (LA8): lancer_stamp	attackBeat	enemy_la8_giant_dawn_lancer|Wall Breaker|tell
+hand	B420	Giant Dawn Lancer (LA8): lancer_stamp	bossBeat	enemy_la8_giant_dawn_lancer|B420
 hand	B430	family coin_spill: the Runner spills coins at each fifth of health	bossBeat	*|coins
 hand	B430	family coin_spill: the Runner spills coins at each fifth of health	bossBeat	enemy_la7_hob_horse_thief|B430
 hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la1_giant_gargoyle_hound|B441

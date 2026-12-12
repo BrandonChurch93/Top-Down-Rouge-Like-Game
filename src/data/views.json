@@ -5131,6 +5131,14 @@
           "entryKey": 2
         }
       },
+      "B420": {
+        "cue": "B420",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Dawn Lancer (LA8): lancer_stamp",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B430": {
         "cue": "B430",
         "file": "game-plan/sound/cues.tsv",
@@ -5207,7 +5215,8 @@
       "B613",
       "B353",
       "B414",
-      "B417"
+      "B417",
+      "B420"
     ]
   },
   "dropChances": {
