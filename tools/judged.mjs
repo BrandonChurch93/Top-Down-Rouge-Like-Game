@@ -28,6 +28,15 @@
 //                                                      chest, as the judged rider does.
 //                                                      Nothing of the judged list is read or written: no view
 //                                                      is set, no seed is passed over, a ride is kept as it ends
+//   node tools/judged.mjs --names                     no ride: every text file git holds is read for the name
+//                                                      of a stored ride the tree does not hold, and what is
+//                                                      found is held against tests/capture/removed-rides.list.json
+//                                                      (tools/lib/judged-names.mjs); exit 1 names each file the
+//                                                      list lacks and each row that stands no longer. A file a
+//                                                      narrowed tree does not lay is read from git's own store,
+//                                                      nothing fetched; one the store lacks is said NOT READ
+//   node tools/judged.mjs --names --write             the same reading, and the list written by it: after a set
+//                                                      that stores rides under other names, and after a cure
 //   --seed N        the first seed tried (default: `seed` of the config); with --ride, the one seed ridden
 //   --tries N       how many seeds are tried before the command gives up (default below); a view whose line of
 //                   the plan holds a count of its own (`apart`, `tries`) is tried that many seeds, whatever N
@@ -57,6 +66,7 @@ import { CLIP_ROUTES, CONFIG, configWindows, kindOf, roadLacks, ROUTE_LEVEL_SECO
 import { ROUTE_PAGE_NEEDS, routeWalk, writeWindow } from './views.mjs';
 import { JUDGED_DIR, REPLAY_DIRS, checkFile, differenceWords, knownWords, openRules } from './lib/replay-run.mjs';
 import { refuseDataOnDisk } from './lib/judged-data.mjs';
+import { NAMES_LIST, NAMES_WRITE, namesOf, namesWords } from './lib/judged-names.mjs';
 import { findMoment } from './lib/judged-find.mjs';
 import { childHand, jobsOf, ridePool } from './lib/judged-jobs.mjs';
 import { BOTS, chestShowOf, dropMeasures, endScreen, fallMeasures, firstChestFault, firstMomentOf, flashMeasures, momentsOf, keptAlive, pictureMeasures, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
@@ -1716,7 +1726,34 @@ async function rideLevels(a) {
   }
 }
 
-export const WORDS = { set: 'value', trial: 'value', seed: 'value', tries: 'value', jobs: 'value', check: 'alone', ride: 'value', rider: 'value', window: 'value', out: 'value', 'ride-hand': 'alone' };
+/**
+ * `--names`: the files that name a stored ride the tree does not hold, read against their list; with `--write`
+ * the list is written by the reading (the lead's word of Dec 12, 2026, 7:38 AM MT: "one list of every file
+ * that still names a removed ride, and a test that holds it"). It rides nothing and reads no data of the game.
+ * @param {boolean} write
+ * @returns {number} the exit code
+ */
+export function names(write) {
+  const read = namesOf(at('.'));
+  if (read === null) throw new Error('git does not answer for the files of the repo: the names are NOT READ, and nothing is said of the list.');
+  const said = namesWords(read);
+  if (write) {
+    writeFileSync(at(NAMES_LIST), read.written);
+    console.log(`judged: PASS  ${NAMES_LIST} is written: ${said}; read it, then commit it`);
+    return 0;
+  }
+  for (const fault of read.faults) console.log(`judged: FAIL  ${fault}`);
+  if (read.faults.length) {
+    console.log(`judged: FAIL  ${read.faults.length} fault${read.faults.length === 1 ? '' : 's'} between the tree and ${NAMES_LIST}: ${said}`);
+    return 1;
+  }
+  console.log(`judged: PASS  ${NAMES_LIST} holds them: ${said}`);
+  return 0;
+}
+
+export const WORDS = { set: 'value', trial: 'value', seed: 'value', tries: 'value', jobs: 'value', check: 'alone', ride: 'value', rider: 'value', window: 'value', out: 'value', 'ride-hand': 'alone', names: 'alone', write: 'alone' };
+/** The words that go with `--names`: it, and `--write`. */
+const NAMES_WORDS = ['names', 'write'];
 /** The words that go with `--ride`: the rider, the windows, the seed and the folder. */
 const RIDE_WORDS = ['ride', 'rider', 'window', 'seed', 'out'];
 /** The words that go with `--check`: it alone (a check reads the repo's own config and replays, no trial's). */
@@ -1727,6 +1764,13 @@ export async function main(a = args()) {
   // Before anything is ridden, read or written: a word that is not the command's is refused (tools/lib/
   // replay-run.mjs, knownWords). A mistyped `--trial` was once nothing said, and the set went into the repo.
   knownWords(a, WORDS, { tool: 'node tools/judged.mjs', head: 'tools/judged.mjs' });
+  // The names of removed rides are read from the repo's text and no data of the game: before the data's check.
+  if (a.names !== undefined) {
+    const more = Object.keys(a).filter((word) => word !== '_' && !NAMES_WORDS.includes(word));
+    if (more.length) throw new Error(`--names goes with --write alone, and --${more.join(', --')} was given: it reads the repo's text files and the list, and rides nothing.`);
+    return names(a.write !== undefined);
+  }
+  if (a.write !== undefined) throw new Error(`--write goes with --names alone (\`${NAMES_WRITE}\`): a set writes by itself.`);
   // Then, before a ride is played, drawn or stored: the data on disk is the data set the MANIFEST names, or
   // the command ends here with NOT JUDGED (row O2013; tools/lib/judged-data.mjs).
   refuseDataOnDisk();
@@ -1753,7 +1797,7 @@ export async function main(a = args()) {
     jobsOf(a.jobs);
     return set(a);
   }
-  throw new Error(`Usage: node tools/judged.mjs --set <unit>[,<unit>]|all [--trial <dir>] [--seed N] [--tries N] [--jobs N] | --check | --ride <level>[,<level>] --rider <name> [--window <w>[,<w>]] [--seed N] [--out <dir>]   (units with a plan: ${Object.keys(PLAN).join(', ')})`);
+  throw new Error(`Usage: node tools/judged.mjs --set <unit>[,<unit>]|all [--trial <dir>] [--seed N] [--tries N] [--jobs N] | --check | --names [--write] | --ride <level>[,<level>] --rider <name> [--window <w>[,<w>]] [--seed N] [--out <dir>]   (units with a plan: ${Object.keys(PLAN).join(', ')})`);
 }
 
 if (process.argv[1] && at(process.argv[1]) === at('tools/judged.mjs')) {

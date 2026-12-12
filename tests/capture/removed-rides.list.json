@@ -1,0 +1,1051 @@
+{
+  "what": "Every file of the repo that names a stored ride the tree does not hold, with the rides it names; `storedNow` says, for each such ride, the rides the tree holds of the same level, rider and window on another seed. Written by `node tools/judged.mjs --names --write`, never by hand; held by tests/capture/removed-rides.test.ts. A file leaves the list when it names no such ride any more: the seat that cures it runs the command and commits this file with the cure (the capture builder's leave, given here in writing, for this one file).",
+  "notWalked": {
+    "work/": "the build's records: each says what was so when it was written, and a ride it names was stored then",
+    "research/": "the planning's: no seat of the build writes there, so a name there can be cured by none",
+    "references/": "the planning's: no seat of the build writes there, so a name there can be cured by none",
+    "prompts/": "the planning's: no seat of the build writes there, so a name there can be cured by none"
+  },
+  "storedNow": {
+    "judged/la1-1-none-seed-20261202-ipad.json": [
+      "judged/la1-1-none-seed-20261203-ipad.json"
+    ],
+    "judged/la1-1-none-seed-20261202-phone-sideways.json": [
+      "judged/la1-1-none-seed-20261203-phone-sideways.json"
+    ],
+    "judged/la1-1-none-seed-20261202-phone-upright.json": [
+      "judged/la1-1-none-seed-20261203-phone-upright.json",
+      "judged/la1-1-none-seed-20261206-phone-upright.json"
+    ],
+    "judged/la1-1-none-seed-20261202-wide.json": [
+      "judged/la1-1-none-seed-20261203-wide.json",
+      "judged/la1-1-none-seed-20261205-wide.json"
+    ],
+    "judged/la1-10-all-seed-20261203-ipad.json": [
+      "judged/la1-10-all-seed-20261204-ipad.json"
+    ],
+    "judged/la1-5-none-seed-20261202-ipad.json": [
+      "judged/la1-5-none-seed-20261204-ipad.json"
+    ],
+    "judged/la1-5-none-seed-20261202-phone-sideways.json": [
+      "judged/la1-5-none-seed-20261205-phone-sideways.json"
+    ],
+    "judged/la1-5-none-seed-20261202-phone-upright.json": [
+      "judged/la1-5-none-seed-20261203-phone-upright.json",
+      "judged/la1-5-none-seed-20261205-phone-upright.json"
+    ],
+    "judged/la1-5-none-seed-20261202-wide.json": [
+      "judged/la1-5-none-seed-20261203-wide.json",
+      "judged/la1-5-none-seed-20261205-wide.json"
+    ],
+    "judged/la1-5-none-seed-20261203-ipad.json": [
+      "judged/la1-5-none-seed-20261204-ipad.json"
+    ],
+    "judged/la1-5-none-seed-20261203-phone-sideways.json": [
+      "judged/la1-5-none-seed-20261205-phone-sideways.json"
+    ],
+    "judged/la1-5-none-seed-20261206-phone-upright.json": [
+      "judged/la1-5-none-seed-20261203-phone-upright.json",
+      "judged/la1-5-none-seed-20261205-phone-upright.json"
+    ],
+    "judged/la1-8-none-seed-20261203-ipad.json": [
+      "judged/la1-8-none-seed-20261205-ipad.json"
+    ],
+    "judged/la1-8-none-seed-20261203-phone-upright.json": [
+      "judged/la1-8-none-seed-20261206-phone-upright.json"
+    ],
+    "judged/la1-8-none-seed-20261203-wide.json": [
+      "judged/la1-8-none-seed-20261204-wide.json"
+    ],
+    "judged/la1-8-none-seed-20261204-phone-sideways.json": [
+      "judged/la1-8-none-seed-20261205-phone-sideways.json"
+    ],
+    "judged/la1-8-none-seed-20261207-ipad.json": [
+      "judged/la1-8-none-seed-20261205-ipad.json"
+    ],
+    "replays/la1-1-none-seed-1.json": [
+      "replays/la1-1-none-seed-0.json"
+    ],
+    "replays/la1-1-none-seed-3.json": [
+      "replays/la1-1-none-seed-0.json"
+    ]
+  },
+  "rows": [
+    {
+      "file": "assets-src/body-common/proof/boss-flash.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-common/proof/crowd-edge.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-ice/phial-heaviest.json",
+      "kind": "data",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-sideways.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-ice/proof/come-measures.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-phone-upright.json",
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-ice/proof/half-measures.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-ice/proof/phial-measures.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-ice/proof/thaw-ride-measures.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-10-all-seed-20261203-ipad.json",
+        "judged/la1-5-none-seed-20261202-phone-upright.json",
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-ice/proof/thaw-time-measures.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-ice/proof/turn-measures.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json",
+        "judged/la1-10-all-seed-20261203-ipad.json",
+        "judged/la1-5-none-seed-20261202-phone-upright.json",
+        "judged/la1-5-none-seed-20261202-wide.json",
+        "judged/la1-5-none-seed-20261203-ipad.json",
+        "judged/la1-5-none-seed-20261203-phone-sideways.json",
+        "judged/la1-5-none-seed-20261206-phone-upright.json",
+        "judged/la1-8-none-seed-20261203-ipad.json",
+        "judged/la1-8-none-seed-20261203-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-la1-brigand-crossbowman-tougher/RECIPE.md",
+      "kind": "record",
+      "rides": [
+        "judged/la1-10-all-seed-20261203-ipad.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-la1-brigand-crossbowman-tougher/proof/tell-after.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-10-all-seed-20261203-ipad.json",
+        "judged/la1-8-none-seed-20261203-ipad.json",
+        "judged/la1-8-none-seed-20261203-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-la1-brigand-crossbowman-tougher/tell-now.json",
+      "kind": "data",
+      "rides": [
+        "judged/la1-10-all-seed-20261203-ipad.json",
+        "judged/la1-8-none-seed-20261203-ipad.json",
+        "judged/la1-8-none-seed-20261203-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-la1-brigand-quarrelmaster/RECIPE.md",
+      "kind": "record",
+      "rides": [
+        "judged/la1-10-all-seed-20261203-ipad.json",
+        "judged/la1-5-none-seed-20261202-ipad.json",
+        "judged/la1-5-none-seed-20261202-phone-sideways.json",
+        "judged/la1-5-none-seed-20261202-phone-upright.json",
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-la1-brigand-quarrelmaster/proof/FLINCH-RIDES.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-10-all-seed-20261203-ipad.json",
+        "judged/la1-5-none-seed-20261202-ipad.json",
+        "judged/la1-5-none-seed-20261202-phone-sideways.json",
+        "judged/la1-5-none-seed-20261202-phone-upright.json",
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-la1-powder-badger/RECIPE.md",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-ipad.json",
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-la1-powder-badger/proof/AT-PLAY-bd.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-ipad.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-la1-powder-badger/proof/AT-PLAY-kg.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-ipad.json"
+      ]
+    },
+    {
+      "file": "assets-src/body-la1-powder-badger/proof/AT-PLAY-kw-kx.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-banner/RECIPE.md",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-banner/pennant_scan.mjs",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-banner/proof/cloth-built-measured.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-banner/proof/cloth-measured.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-banner/proof/knot-flag-measured.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-banner/proof/knot-pennon-measured.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-banner/proof/pennant-in-game.measures.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json",
+        "judged/la1-5-none-seed-20261202-phone-upright.json",
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-censer/mark_phones_proof.py",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-censer/proof/calm-measured.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-curse/rot_burst_proof.py",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-25a475e6-main-57b00891-la1-1-seed-20261202-ipad-by-riderHit.busiest.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-25a475e6-main-57b00891-la1-1-seed-20261202-ipad-by-riderHit.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-25a475e6-main-57b00891-la1-1-seed-20261202-phoneSideways-by-riderHit.busiest.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-sideways.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-25a475e6-main-57b00891-la1-1-seed-20261202-phoneSideways-by-riderHit.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-sideways.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-25a475e6-main-57b00891-la1-1-seed-20261202-phoneUpright-by-riderHit.busiest.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-25a475e6-main-57b00891-la1-1-seed-20261202-phoneUpright-by-riderHit.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-25a475e6-main-57b00891-la1-1-seed-20261202-wide-by-riderHit-scene-reduce-motion.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-25a475e6-main-57b00891-la1-1-seed-20261202-wide-by-riderHit.busiest.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-25a475e6-main-57b00891-la1-1-seed-20261202-wide-by-riderHit.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-307fd253-main-57b00891-la1-5-seed-20261202-wide-by-riderHit-added-light-not-laid.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-307fd253-main-57b00891-la1-5-seed-20261202-wide-by-riderHit-scene-reduce-motion.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-307fd253-main-57b00891-la1-5-seed-20261202-wide-by-riderHit.busiest.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-307fd253-main-57b00891-la1-5-seed-20261202-wide-by-riderHit.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-8bceeb8e-main-57b00891-la1-1-seed-20261202-ipad-the-bodies-builders-seat.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-8bceeb8e-main-57b00891-la1-1-seed-20261202-phoneSideways-the-bodies-builders-seat.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-sideways.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-8bceeb8e-main-57b00891-la1-1-seed-20261202-phoneUpright.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-8bceeb8e-main-57b00891-la1-1-seed-20261202-wide-on-the-bodies-builders-seat.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-8bceeb8e-main-57b00891-la1-1-seed-20261202-wide.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-8bceeb8e-main-57b00891-la1-5-seed-20261202-phoneUpright.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-8bceeb8e-main-57b00891-la1-5-seed-20261202-wide.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-bc93e05a-main-57b00891-la1-5-seed-20261202-phoneUpright-at-the-computers-moment-of-the-level.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-bc93e05a-main-57b00891-la1-5-seed-20261202-phoneUpright-by-riderHit.busiest.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-bc93e05a-main-57b00891-la1-5-seed-20261202-phoneUpright-by-riderHit.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-eab751ef-main-567ee9a4-la1-5-seed-20261202-wide-the-judged-ride-stored-anew-by-every-event.busiest.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-eab751ef-main-567ee9a4-la1-5-seed-20261202-wide-the-judged-ride-stored-anew-by-every-event.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-eab751ef-main-567ee9a4-la1-5-seed-20261202-wide-the-judged-ride-stored-anew-by-riderHit.busiest.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-eab751ef-main-567ee9a4-la1-5-seed-20261202-wide-the-judged-ride-stored-anew-by-riderHit.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-eab751ef-main-567ee9a4-la1-5-seed-20261203-ipad-by-every-event.busiest.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261203-ipad.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-eab751ef-main-567ee9a4-la1-5-seed-20261203-ipad-by-every-event.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261203-ipad.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-eab751ef-main-567ee9a4-la1-5-seed-20261203-ipad-by-riderHit.busiest.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261203-ipad.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-eab751ef-main-567ee9a4-la1-5-seed-20261203-ipad-by-riderHit.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261203-ipad.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-eab751ef-main-567ee9a4-la1-5-seed-20261203-phoneSideways-by-every-event.busiest.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261203-phone-sideways.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-eab751ef-main-567ee9a4-la1-5-seed-20261203-phoneSideways-by-every-event.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261203-phone-sideways.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-eab751ef-main-567ee9a4-la1-5-seed-20261203-phoneSideways-by-riderHit.busiest.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261203-phone-sideways.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-eab751ef-main-567ee9a4-la1-5-seed-20261203-phoneSideways-by-riderHit.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261203-phone-sideways.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-flare/proof/flash-guide-f001a552-main-567ee9a4-la1-1-seed-20261202-wide-three-shares.record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-frost/RECIPE.md",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-maelstrom/proof/stored-shatters.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json",
+        "judged/la1-10-all-seed-20261203-ipad.json",
+        "judged/la1-5-none-seed-20261202-phone-upright.json",
+        "judged/la1-5-none-seed-20261202-wide.json",
+        "judged/la1-5-none-seed-20261203-ipad.json",
+        "judged/la1-5-none-seed-20261203-phone-sideways.json",
+        "judged/la1-5-none-seed-20261206-phone-upright.json",
+        "judged/la1-8-none-seed-20261203-ipad.json",
+        "judged/la1-8-none-seed-20261203-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-ogre/proof/trip-built-film-measures.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-ogre/proof/trip-film-measures.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-rings/glints_proof.py",
+      "kind": "tool",
+      "rides": [
+        "replays/la1-1-none-seed-3.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-rings/smite_built_proof.py",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-rings/smite_mend_proof.py",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-rings/smite_settings_windows_proof.py",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-rot/RECIPE.md",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-trail/RECIPE.md",
+      "kind": "record",
+      "rides": [
+        "replays/la1-1-none-seed-3.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-trail/weak_proof.py",
+      "kind": "tool",
+      "rides": [
+        "replays/la1-1-none-seed-3.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-unbroken/proof/edge-measured.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-unbroken/proof/edge-out-1.5-measured.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/marks/proof/MADE.txt",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/rider/RECIPE.md",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/rider/hit-main.py",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/rider/proof/hit-flashing-record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/rider/proof/hit-main-record.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "assets-src/walls-la1/proof/mark-at-a-wall-other-windows.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-phone-upright.json",
+        "judged/la1-5-none-seed-20261203-ipad.json",
+        "judged/la1-5-none-seed-20261203-phone-sideways.json"
+      ]
+    },
+    {
+      "file": "config/showcase.json",
+      "kind": "data",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json",
+        "judged/la1-10-all-seed-20261203-ipad.json",
+        "judged/la1-5-none-seed-20261202-phone-upright.json",
+        "judged/la1-5-none-seed-20261202-wide.json",
+        "judged/la1-5-none-seed-20261203-ipad.json",
+        "judged/la1-5-none-seed-20261203-phone-sideways.json",
+        "judged/la1-5-none-seed-20261206-phone-upright.json",
+        "judged/la1-8-none-seed-20261203-ipad.json",
+        "judged/la1-8-none-seed-20261203-phone-upright.json"
+      ]
+    },
+    {
+      "file": "kit/PROGRESS.md",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json",
+        "judged/la1-10-all-seed-20261203-ipad.json",
+        "judged/la1-5-none-seed-20261202-ipad.json",
+        "judged/la1-5-none-seed-20261202-phone-sideways.json",
+        "judged/la1-5-none-seed-20261202-phone-upright.json",
+        "judged/la1-5-none-seed-20261202-wide.json",
+        "replays/la1-1-none-seed-1.json",
+        "replays/la1-1-none-seed-3.json"
+      ]
+    },
+    {
+      "file": "pipeline/art/flash-measure.mjs",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "pipeline/art/proof/acts-on-the-committed-rides.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json",
+        "replays/la1-1-none-seed-3.json"
+      ]
+    },
+    {
+      "file": "pipeline/art/proof/boar-raider-elite-tell.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "pipeline/art/proof/boar-raider-tell.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "pipeline/art/proof/flash-from-the-key.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "pipeline/art/proof/gargoyle-hound-elite-tell.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "pipeline/art/proof/gargoyle-hound-tell.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "pipeline/art/proof/ironclad-captain-rally-tell.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "pipeline/art/proof/ironclad-captain-tell.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "pipeline/art/proof/siege-breaker-ogre-tell.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "src/ui/small-bar-part.ts",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "src/world/bodies/big/dev/elite-held-count.mjs",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "src/world/bodies/big/dev/flinch-count.mjs",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "src/world/bodies/dev/boss-flash.mjs",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "src/world/bodies/dev/crowd-edge.mjs",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "src/world/bodies/dev/ice-half-still.mjs",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "src/world/bodies/dev/ice-phial.mjs",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json",
+        "judged/la1-5-none-seed-20261203-phone-sideways.json"
+      ]
+    },
+    {
+      "file": "src/world/bodies/dev/ice-thaw-time.mjs",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "src/world/effects/dev/still.mjs",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "src/world/sheets/dev/strip.mjs",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "src/world/sheets/dev/tells.mjs",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json",
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "tests/app/hand-chain-counter-stored-ride.test.ts",
+      "kind": "test",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "tests/sim/boss/lords/pikes-what.test.ts",
+      "kind": "test",
+      "rides": [
+        "judged/la1-10-all-seed-20261203-ipad.json"
+      ]
+    },
+    {
+      "file": "tests/world/effects/measure.test.ts",
+      "kind": "test",
+      "rides": [
+        "replays/la1-1-none-seed-3.json"
+      ]
+    },
+    {
+      "file": "tests/world/floors/chest-seen-while-it-lies.test.ts",
+      "kind": "test",
+      "rides": [
+        "judged/la1-10-all-seed-20261203-ipad.json"
+      ]
+    },
+    {
+      "file": "tests/world/floors/land1-late-rides-painted.test.ts",
+      "kind": "test",
+      "rides": [
+        "judged/la1-10-all-seed-20261203-ipad.json"
+      ]
+    },
+    {
+      "file": "tests/world/light/light-ride.test.ts",
+      "kind": "test",
+      "rides": [
+        "judged/la1-10-all-seed-20261203-ipad.json",
+        "judged/la1-5-none-seed-20261202-phone-upright.json"
+      ]
+    },
+    {
+      "file": "tests/world/light/proof/compare-leaf.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-10-all-seed-20261203-ipad.json",
+        "judged/la1-5-none-seed-20261202-phone-upright.json",
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "tests/world/light/proof/fallback-places-leaf.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-5-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "tests/world/light/proof/film-leaf, on the iPad.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json"
+      ]
+    },
+    {
+      "file": "tests/world/light/proof/film-leaf, on the sideways phone.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-sideways.json"
+      ]
+    },
+    {
+      "file": "tests/world/light/proof/flash-where, on the sideways phone.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-sideways.json"
+      ]
+    },
+    {
+      "file": "tests/world/light/the-offer.json",
+      "kind": "data",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "tests/world/marks/boss-row-rides.json",
+      "kind": "data",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json",
+        "judged/la1-10-all-seed-20261203-ipad.json",
+        "judged/la1-5-none-seed-20261202-ipad.json",
+        "judged/la1-5-none-seed-20261202-phone-sideways.json",
+        "judged/la1-5-none-seed-20261202-phone-upright.json",
+        "judged/la1-5-none-seed-20261202-wide.json",
+        "judged/la1-8-none-seed-20261203-wide.json",
+        "judged/la1-8-none-seed-20261204-phone-sideways.json",
+        "judged/la1-8-none-seed-20261207-ipad.json"
+      ]
+    },
+    {
+      "file": "tests/world/sheets/dev/staged-probe.mjs",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json",
+        "judged/la1-1-none-seed-20261202-phone-sideways.json",
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "tests/world/sheets/tools.test.ts",
+      "kind": "test",
+      "rides": [
+        "replays/la1-1-none-seed-3.json"
+      ]
+    }
+  ]
+}
