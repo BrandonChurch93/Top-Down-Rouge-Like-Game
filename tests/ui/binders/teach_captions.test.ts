@@ -5,6 +5,7 @@ import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { planTable, settingNumber } from '../../../src/data/index';
 import type { State } from '../../../src/sim/contract/types';
+import { NO_TICK } from '../../../src/sim/contract/state';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { healthVars, named } from '../../../src/ui/bind';
 import { BINDERS } from '../../../src/ui/bound';
@@ -118,6 +119,24 @@ describe('the ride\'s lesson', () => {
     }
     expect(faults).toEqual([]);
   }, CARRIED_FILES_LIMIT_MS);
+  // ROWS O84 AND O1436 OF THE KEEPER'S LIST: the contract holds the tick of the first steer that moved the knight
+  // (src/sim/contract/types.ts `Stats.firstSteerTick`, written by the rider at the end of its step), and the
+  // lesson reads it; the binder's own guess from the rider's steer, speed and place of one step goes.
+  it('goes at the first steer the contract tells, once the knight rides, and does not come back when he stands again inside its time', () => {
+    const state = fresh();
+    expect(state.stats.firstSteerTick).toBe(NO_TICK);
+    expect(lessonNow(state, facts())).not.toBeNull();
+    // A steer that has not yet moved the knight leaves the lesson standing (game-plan/SCREENS-run.md l.905:
+    // "immediately steers the knight and clears `Hold to ride` once the knight rides").
+    state.rider.steer = { x: FIRST, y: 0 };
+    expect(lessonNow(state, facts()), 'steered, not yet moved').not.toBeNull();
+    state.stats.firstSteerTick = state.clock.tick;
+    expect(lessonNow(state, facts()), 'the first steer told').toBeNull();
+    // He stands again, the lesson's time not yet run: one step's rest is no new ride.
+    state.rider.steer = { x: 0, y: 0 };
+    expect(state.clock.tick).toBeLessThan(ticksOf(rideCaptionSeconds()));
+    expect(lessonNow(state, facts()), 'at rest after the first steer').toBeNull();
+  });
   it('goes as soon as the rider steers', () => {
     const state = fresh();
     expect(hasSteered(state)).toBe(false);
