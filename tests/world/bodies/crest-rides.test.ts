@@ -92,21 +92,24 @@ describe(`${PART}: what rides with the head though it stands outside the oval`, 
             const a = (y * head.width + x) * 4 + 3;
             if (body.rgba[a]! > 0) inBody++;
             if (bodyFlash.rgba[a]! > 0) inFlash++;
-            // what the key painted solid there goes solid with the head
-            if (painted.rgba[a]! === 255) {
+            // what the key painted there goes with the head: the head holds no less of it than the key. The keys' paint
+            // stands a little under whole after the cut (MEASURED on windup-1 by this clause's first ride: no pixel
+            // of the place at 255), so the measure is the key's own
+            const k = painted.rgba[a]!;
+            if (k > 0) {
               solid++;
-              if (head.rgba[a]! < 255) lost++;
-              if (headFlash.rgba[a]! < 255) lostOfFlash++;
+              if (head.rgba[a]! < k) lost++;
+              if (headFlash.rgba[a]! < k) lostOfFlash++;
             }
           }
         }
       }
       expect(looked, `${key}: pixels looked at`).toBeGreaterThan(0);
-      expect(solid, `${key}: solid pixels of the key in the place`).toBeGreaterThan(0);
+      expect(solid, `${key}: pixels the key painted in the place`).toBeGreaterThan(0);
       expect(inBody, `${key}: pixels of the place in the body's layer`).toBe(0);
       expect(inFlash, `${key}: pixels of the place in the body's white shape`).toBe(0);
-      expect(lost, `${key}: solid pixels of the key the head lost in the place`).toBe(0);
-      expect(lostOfFlash, `${key}: solid pixels of the key the head's white shape lost in the place`).toBe(0);
+      expect(lost, `${key}: pixels of the place where the head holds less than the key painted`).toBe(0);
+      expect(lostOfFlash, `${key}: pixels of the place where the head's white shape holds less than the key painted`).toBe(0);
     }
   });
 });

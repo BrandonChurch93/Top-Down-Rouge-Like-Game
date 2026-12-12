@@ -29,6 +29,13 @@ names that place of the key as polygons ([[x, y], ...] on the key's canvas): not
 head, and the body keeps it as the key painted it (the rim between them feathered as the oval's is).
 A key of crest.json's `still` is one the head never travels from (the last key of a clip that ends by a cut or
 by the body's going: clip.ts): it gets its head alone, which says where the head of the key before travels to.
+Where a piece of the head stands outside the oval (a helm's spike beside the face: the oval would cut it in two,
+half of it would stay on the body and the body would be filled behind the other half), crest.json's `rides`
+names that place of the key as polygons: the whole of a place goes with the head, sharp at its rim, and the
+body holds nothing there, for under it lies the ground (the fill meets ground at the place and closes before
+it). The outline pair is the whole key's: in a place the body's rim is made anew from what the body holds, by
+the plan's own widths (`edge_dark_L`, `edge_dark_inside_L`, `edge_contour_alpha_pct`, `edge_dark_rgb`), and the
+head keeps of the key's pair only what runs along the head's own paint (row O3349 of work/OWED.md).
 It ends by adding its frames to part.json (each with the key's own `from`) and its files to marks.json.
 """
 import hashlib, json, os, shutil
@@ -68,6 +75,13 @@ def place(shape, corners, feather):
     inner = np.array(mask) > 0
     signed = ndimage.distance_transform_edt(inner) - ndimage.distance_transform_edt(~inner)
     return np.clip(0.5 + signed / feather, 0, 1)
+
+
+def dark_rim(paint, outside, inside):
+    """The share of each pixel in the plan's dark edge round `paint` (as derive.py's band: `outside` pixels
+    beyond the contour, `inside` pixels within it, soft over one pixel)."""
+    s = np.where(paint, ndimage.distance_transform_edt(paint) - 0.5, -(ndimage.distance_transform_edt(~paint) - 0.5))
+    return np.clip(s + outside + 0.5, 0, 1) * np.clip(inside - s + 0.5, 0, 1)
 
 
 def whole_pieces(m, solid, feather):
@@ -144,6 +158,14 @@ def main():
     stays = spec.get('stays', {})
     if set(stays) - set(index) or set(stays) & set(spec['still']):
         raise SystemExit(f'crest.json: `stays` names {sorted((set(stays) - set(index)) | (set(stays) & set(spec["still"])))}, which are no keys the head travels from')
+    rides = spec.get('rides', {})
+    if set(rides) - set(index) or set(rides) & set(spec['still']):
+        raise SystemExit(f'crest.json: `rides` names {sorted((set(rides) - set(index)) | (set(rides) & set(spec["still"])))}, which are no keys the head travels from')
+    px_per_l = part['size']['px'] / part['size']['L']
+    inside = lines['edge_dark_inside_L']['value'] * px_per_l
+    outside = (lines['edge_dark_L']['value'] - lines['edge_dark_inside_L']['value']) * px_per_l
+    level = lines['edge_contour_alpha_pct']['value'] / 100 * 255
+    dark = [int(lines['edge_dark_rgb']['value'][i:i + 2], 16) for i in (1, 3, 5)]
     if still - set(index):
         raise SystemExit(f'crest.json: `still` names {sorted(still - set(index))}, which are no keys')
     shutil.rmtree(os.path.join(HERE, 'crest'), ignore_errors=True)
@@ -157,6 +179,12 @@ def main():
         # after the crumbs are mended, so that no mending hands a piece of it back to the head
         for corners in stays.get(key, ()):
             m = m * (1 - place(im.shape, corners, feather))
+        # what rides with the head though it stands outside the oval (a helm's spike beside the face): the
+        # whole of its place joins the head, after the stays, sharp at its rim
+        ride = np.zeros(m.shape, bool)
+        for corners in rides.get(key, ()):
+            ride |= place(im.shape, corners, feather) > 0.5
+        m = np.maximum(m, ride)
         core = m >= 1
         if core[0].any() or core[-1].any() or core[:, 0].any() or core[:, -1].any():
             raise SystemExit(f'{key}: the oval of crest.json leaves the canvas')
@@ -164,15 +192,24 @@ def main():
         head[..., 3] *= m
         pre = im.copy()
         pre[..., :3] *= im[..., 3:4] / 255
-        filled = fill(pre, core)
+        # under what rides lies the ground: the fill meets ground there, and the place itself is not filled
+        pre[ride] = 0
+        filled = fill(pre, core & ~ride)
         body = filled.copy()
         al = np.maximum(filled[..., 3:4], 1e-6)
         body[..., :3] = np.where(filled[..., 3:4] > 0.5, filled[..., :3] * 255 / al, 0)
         body[..., 3] = 255 * np.clip((filled[..., 3] / 255 - CLOSE_FROM) / (CLOSE_TO - CLOSE_FROM), 0, 1)
         body[~core] = im[~core]
+        body[ride] = 0
         e_head, e_body = edge.copy(), edge.copy()
         e_head[..., 3] *= m
         e_body[..., 3] *= 1 - m
+        if ride.any():
+            # the body's rim in the place, made anew from what the body holds; the head keeps of the key's
+            # pair what runs along its own paint (the rest is the rim of what stays under it)
+            e_body[ride, :3] = dark
+            e_body[ride, 3] = 255 * dark_rim(body[..., 3] >= level, outside, inside)[ride]
+            e_head[ride, 3] = np.minimum(e_head[ride, 3], 255 * dark_rim((im[..., 3] >= level) & (m >= 0.5), outside, inside)[ride])
         flash, f_body = np.zeros_like(im), np.zeros_like(im)
         flash[..., :3] = f_body[..., :3] = 255
         flash[..., 3] = head[..., 3]
