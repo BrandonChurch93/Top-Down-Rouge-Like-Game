@@ -1,5 +1,53 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## ROW O3300 HANDED IN (febaa71c on agent/tools-o3300-memory): the approved pictures are not read again at every start; THE GUARD'S HEAD IS NOW 34bb51c1 (a load red of its own test, found and mended); six of the twelve mends green under the guard. Dec 11, 2026, 11:37 PM to Dec 12, 12:04 AM MT
+
+A CORRECTION OF THE ENTRY BELOW, FIRST. I wrote there that the 23 seconds were "the hash, not the disk", on a `cat` of the folder to nowhere that took 70 ms. UNTRUE. MEASURED at 11:41 PM by `node /tmp/g/o3282/time-hash.mjs`, twice in a row: 184 files, 429 MB; the READ 19,729 ms and 19,466 ms, the sha256 348 ms and 343 ms. One file by `dd`: 319 ms the first time, 8 ms the second. So my seat's cache keeps one file and not the folder from one walk to the next. My reading of why, STATED: the machine's file cache stands at 2.1 GB, 0.35 GB of it the part new reads pass through, less than the folder. The scaffold's builder's seat keeps it (his measure, STATED, his: loadConfig 1,390 / 1,115 / 1,084 ms; approvedCheck 774 / 658 / 734 ms; the read 157 / 117 / 117 ms, the hash 334 / 334 / 332 ms; file cache about 7,200 MB of 8,148). The words "calls of git" in the head of tests/tools/modules-watch/cases.config.ts were wrong too, and are put right in 34bb51c1.
+
+WHOSE ROW. The lead's tl22 (11:36 PM) took the finding as "a row for the owner of that file through the keeper; a cure keeps what the config reads the same". The keeper dealt it to the scaffold's builder (the file came with his first commit) as O3300 at 11:39 PM; tools/ is my folder by my standing rules and I had begun. My pick, said to him at 11:42 PM: I build, he measures. His answer, 11:43 PM: "YOUR PICK: YES. You finish the cure and hand it in; I build nothing of it and measure it on my seat".
+
+THE HEAD. febaa71c01b8ec43d8100b038d41b25d291883db on agent/tools-o3300-memory, two commits over main e6621f0fdf6f2c4562263d43346b18fddb1ead77: 3b0ebe3bfa454796bf0e36eed3b0350d589348f0 (the test alone: 12 failed of 13, the one green being the reading of the gate's and check-config's bare call), then the cure (13 of 13). Files: tools/config-env.mjs, tests/tools/approved-memory.test.ts. Made by trees of their own without a checkout (`git write-tree --missing-ok`); trailer once each.
+
+WHAT IT DOES. `rememberedHashes(file, clock)` is a memory of hashes; `approvedCheck(cfg, memory)` asks it for each picture the manifest names. A hash is taken from the memory only where the picture's stamp is the one remembered (device, number on the disk, size, time of the last change of content, time of the last change of any kind, which no program can set) and both times are older than SETTLE_MS (2,000: a number of the tool, for coarse file clocks); every other picture is read whole, the stamp taken BEFORE the bytes. The manifest is read and compared at every call. The memory is written whole by a rename, only when something was read, and a memory that cannot be read or written costs a whole read and nothing else. `loadConfig({ memory: true })` keeps it at node_modules/.cache/dusk-knight/approved-sha256.json (about 50 KB), under a folder .gitignore leaves out. The bare `loadConfig()`, the call of tools/gate.mjs and tools/check-config.mjs, reads every picture as before.
+
+PICKS (rule 5), each the reading easiest to undo:
+1. PICK: no caller asks for the memory in this head; the default is not moved. The one line that would ask is vite.config.ts l.16, the lead's to lend: asked in the hand-in.
+2. PICK: the memory is believed for a picture only after it has stood SETTLE_MS; a picture just written is read again at the next start.
+3. PICK: size and the content's time stay in the stamp though no test can tell them from the time of any change, which moves with both (two of the nine changes by hand below stay green for that reason).
+4. NOT HELD, said in the test's head: a memory file changed by hand to a false hash under a true stamp is believed; the gate's own check never reads it.
+
+MEASURED on my seat, on my list of 22 lines (md5 d44cde70):
+
+| what | command | result |
+|---|---|---|
+| the cure on the real folder | `node /tmp/g/am/time-memory.mjs memory` three times, then `whole` | loadConfig 20,028 ms, 454 ms, 433 ms; whole 19,472 ms; the same answer each time: 172 named, 172 checked, 0 differ, 0 missing, 11 not named, "all 172 hashes equal" |
+| a one-file ride with l.16 laid, not committed | `npx vitest run tests/tools/approved-memory.test.ts` | 26 s before, 6 s after |
+| the test, red then green | `npx vitest run --config /tmp/g/am/fast.config.mjs` (a scratch config outside the clone, one file, no plugin) | without the cure exit 1, 12 failed, 1 passed; with it exit 0, 13 passed |
+| nine changes of the cure by hand (/tmp/g/am/mut.sh) | the same | red: no time of any change in the stamp (2 tests), no settle (1), any text for a hash (1), no save (8), any kind of memory (1), the env drops the memory (1); green and so not held: no size, no content time (PICK 3); one change of mine was no change and is not counted |
+| types | `npx tsc --noEmit` | exit 0, 26 s |
+| the whole of tests/tools, alone, tree 34bb51c1 with the cure laid | `npx vitest run tests/tools` | exit 0, 177 s, 55 files, 1,065 passed, 7 expected fail |
+
+TWO RIDES THROWN AWAY, both named. 11:48 PM, 235 s: exit 1, tests/tools/pre-push.test.ts 1 failed of 31 (the first folder's line missing in the ride of two folders, one red); alone at 11:52 PM: 31 passed, 41 s (24.6 s the file against 88.3 s in the folder). I read three files beside that ride. 11:53 PM, 184 s, nothing beside it: exit 1, tests/tools/modules-watch.test.ts 2 failed of 27, by the fault below.
+
+THE GUARD'S OWN TEST, A FAULT OF MY HAND-IN 6cf4a0cb. The case "INSIDE loads the rules in its body" ended with "Test timed out in 5000ms": the cases' settings named no limit, against the lead's rule (1). Mended on 34bb51c15e581652a0ac317aef76e91de652d392 (agent/tools-o3282-guard, one commit over 6cf4a0cb; tests/tools/modules-watch/cases.config.ts +14 −5, tests/tools/modules-watch.test.ts +10): CASE_LIMIT_MS 60,000 for a test and a hook of a case, held by a test. Red first: `npx vitest run tests/tools/modules-watch.test.ts`: exit 1, 1 failed, 27 passed; after, with skips.test.ts: exit 0, 42 passed (28 and 14); `node tools/skips.mjs --check`: PASS. The guard file itself is not moved (blob 107e0e0a), so the proofs the owners made under it stand.
+
+THE MENDS UNDER THE GUARD, each laid over my tree by the API's raw read and proven by `git hash-object` (/tmp/g/o3282/ride-mend.sh), ridden alone, HEAD's file laid back, status 0:
+
+| owner | head | file | under the guard |
+|---|---|---|---|
+| mine, by the keeper's lot OY | 49f84273, 560c5a7b | tests/lands/la4/giants-ridges, ridge-refusals | 6 passed of 6 |
+| enemies | 637c51a8dcff492aecc783a3ce6f2576761af65c | elite-return-gap, formation.giant.loop | 8 passed of 8 |
+| elites | 5c3916a45a87cc88cdb241b43eb19e57bd0d2977 (one over e6621f0f, +8 −2) | tests/sim/enemies/elites/ridge-way-out.test.ts (blob ee5c20aa) | 12 passed of 12, 13 s |
+| bosses | 6513ac11ad4de6b8bf47a3816c63fe91d70deaed (one over 2e6ba7ae, NOT over main; it also holds his report) | tests/sim/boss/escape-gems-ride.test.ts (blob 02f60ce7; the file under it is main's 3549fe93) | 7 passed of 7, 16 s |
+
+Six of the twelve stand green. Six wait: the lords' shove, gate-dots and way-out; the rider's walls-clip; the boss roles' two runner files. The prober rides the two of la4 as a second seat (his mail of 11:44 PM) and withdrew his own name for their mend.
+
+THE SKIPS LIST, yeses given this hour with the usual terms: the app's builder (8fcf9460: the row of export-notice-list-moved out; said again to him, the landing builder and the lead); the knight's painter (d0dd16bd40daa8e80d0801b3452bf1b4e210ac04: his three rows of double-turn and hurt out; 167 rows on his tree, --check PASS, skips.test.ts 14 of 14: STATED, his; his tree holds main c8fa7029).
+
+NEW ROW: O3294 (the keeper, 11:39 PM): vitest 5.1.2 asks node ^22.12.0, ^24 or 26 and later; the seats run v20.20.2 and package.json asks 20.19.0 or newer; which gives way is mine to propose to the lead. Next.
+
+NOT RUN in this stretch: the whole npm test, a build, page-opens, the gate.
+
 ## LOT OY OF ROW O3282 HANDED IN: the two files of tests/lands/la4 take their wrap off (49f84273, 560c5a7b); the enemies' builder's mend 637c51a8 ridden under the guard, green. Dec 11, 2026, 11:30 PM to 11:36 PM MT
 
 THE ORDER. The keeper, 11:30 PM: "CURE LOT OY, tests alone, on MY PICK (the owner of tests/lands is UNKNOWN ... pick: lent to you; if he rules otherwise I tell you at once and the heads stand unlanded): the two files of tests/lands/la4 among your twelve that leave a watch on, giants-ridges and ridge-refusals ... One head over main e6621f0f a file, inside that file alone; your guard's red on the file is the failing test (name the count before and after); no clause of the file loosened, no line of src; hand each in by its full sha to me and say the path to the lead in your hand-in line."
