@@ -135,7 +135,7 @@ def pick(a):
     # a tick the gate held (a hand open) has more than one step: such a tick is not shown
     plain = {t: v[0] for t, v in steps.items() if len(v) == 1 and v[0]['overlay'] is None and v[0]['phase'] == 'live'}
     shapes = [(t, sh, plain[t]) for t in sorted(plain) for sh in plain[t]['shapes']]
-    counts = {'shapes': len(shapes), 'ofAnotherStage': 0, 'aHandOpenOnATickOfTheStrip': 0, 'nearTheEdge': 0, 'underADangerMark': 0, 'noBodyWithinItsReach': 0, 'anotherShapeOfTheLineOnTheStrip': 0}
+    counts = {'shapes': sum(1 for _, o, _ in shapes if o['kind'] == line['kind']), 'ofAnotherStage': 0, 'aHandOpenOnATickOfTheStrip': 0, 'nearTheEdge': 0, 'underADangerMark': 0, 'noBodyWithinItsReach': 0, 'anotherShapeOfTheLineOnTheStrip': 0}
     found = []
     for t, sh, ln in shapes:
         if sh['kind'] != line['kind']:
@@ -147,7 +147,9 @@ def pick(a):
         if any(q not in plain for q in ticks + [t - BEFORE - 1]):
             counts['aHandOpenOnATickOfTheStrip'] += 1
             continue
-        if any(o['id'] != sh['id'] for q in ticks for o in plain[q]['shapes']):
+        # the pulse's own streaks are of its strip: the rules list one capsule a pushed body on the pulse's tick (src/sim/weapons/mutation.ts, R114)
+        own = {o['id'] for o in ln['shapes'] if o['kind'] == 'capsule' and o['from'] == sh['from']} if line['kind'] == 'circle' else set()
+        if any(o['id'] != sh['id'] and o['id'] not in own for q in ticks for o in plain[q]['shapes']):
             counts['anotherShapeOfTheLineOnTheStrip'] += 1
             continue
         reach = sh['r'] + C.EDGE
@@ -162,15 +164,15 @@ def pick(a):
         if not any(g <= sh['r'] for g in sh['gaps']):
             counts['noBodyWithinItsReach'] += 1
             continue
-        found.append((t, sh, ticks, marked))
+        found.append((t, sh, ticks, marked, len(own)))
     if not found:
         S.die(f'{a.scan}: none taken: {counts}')
-    t, sh, ticks, marked = found[0]
+    t, sh, ticks, marked, thrown = found[0]
     moments = []
     for q in ticks:
         ln, pl = plain[q], plain[q - 1]
         moments.append({'line': a.line, 'look': line['look'], 'stage': a.stage, 'starter': s['weapon'], 'level': s['level'], 'window': s['window'], 'seed': s['seed'], 'scan': str(a.scan), 'replay': str(a.scan).replace('.scan.json', '.json'),
-                        'tick': q, 'step': ln['step'], 'listed': q == t, 'underADangerMark': marked, 'shape': {k: sh[k] for k in ('id', 'kind', 'x', 'y', 'r', 'dir', 'halfAngle', 'from', 'until') if k in sh}, 'bodiesWithinItsReach': sum(1 for g in sh['gaps'] if g <= sh['r']),
+                        'tick': q, 'step': ln['step'], 'listed': q == t, 'underADangerMark': marked, 'bodiesThrown': thrown, 'shape': {k: sh[k] for k in ('id', 'kind', 'x', 'y', 'r', 'dir', 'halfAngle', 'from', 'until') if k in sh}, 'bodiesWithinItsReach': sum(1 for g in sh['gaps'] if g <= sh['r']),
                         'view': ln['view'], 'knight': {'x': ln['x'], 'y': ln['y']}, 'cameraStepL': [ln['view']['x'] - pl['view']['x'], ln['view']['y'] - pl['view']['y']], 'knightStepL': [ln['x'] - pl['x'], ln['y'] - pl['y']]})
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps({'counts': counts, 'fit': len(found), 'keptTicks': kept, 'keptBy': kept_by, 'moments': moments}, indent=1) + '\n')
@@ -333,7 +335,7 @@ def sheet(a):
         rows.append((f'THE SAME, WITHOUT (the dev page paints the shapes of the look `{line["look"]}` by nothing)' + (', at HALF the size' if lesser else '') + f'.{of}', [(f'tick {t}', close(t, 1, lesser or times)) for t in band]))
         rows.append((f'WHERE THE TWO DIFFER: white = changed by more than {C.SEEN} of 255 inside the shape the rules state; pale grey = so changed outside it; dark grey = changed by less; the thin line = the edge of the stated shape; black = equal' + (' (at HALF the size)' if lesser else '') + f'.{of}',
                      [(f'tick {t}; {by[t]["pxThatDifferAtAll"]} px differ' if lesser else f'tick {t}; {by[t]["pxThatDifferAtAll"]} px differ at all', close(t, 2, lesser or times)) for t in band]))
-    shape_word = (f'a sector at the knight, {sh["r"]:.2f} L long, {math.degrees(2 * sh["halfAngle"]):.0f} degrees wide' if sh['kind'] == 'sector' else f'a circle at the knight, {sh["r"]:.2f} L in radius')
+    shape_word = (f'a sector at the knight, {sh["r"]:.2f} L long, {math.degrees(2 * sh["halfAngle"]):.0f} degrees wide' if sh['kind'] == 'sector' else f'a circle at the knight, {sh["r"]:.2f} L in radius' + (f', and one capsule a body it throws, {m0["bodiesThrown"]} here: the streaks' if m0.get('bodiesThrown') else ', no body thrown by this one'))
     ints = lambda key: ', '.join(str(c[key]) for c in differs_on)   # noqa: E731
     head = [
         f'WHAT IT IS: a line of the mount\'s mutations, the look `{line["look"]}`, at the stage {m0["stage"]} of the mount. The rules lay its shape for ONE tick ({shape_word}, by the scan of the ride: the rules\' own) and the scene lists it on '
