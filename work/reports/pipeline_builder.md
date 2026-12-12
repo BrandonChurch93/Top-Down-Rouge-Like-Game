@@ -2,6 +2,123 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3351, the data's half AT ORIGIN: how this head rides (Dec 12, 2026, 7:22 AM MT, clock read)
+
+By the prober's word of 7:21 AM MT, in plain words. `agent/pipeline_builder-o3351-entry-keys` stands at origin as 2be0e080 (pushed 7:22 AM MT on his GO; twelve commits over 41f2e014).
+
+THIS HEAD IS RED BY ITS OWN TEN LINES: `tests/sound/owed.test.ts` l.344 holds 33 lines on it, 23 on 41f2e014. The ten new are the bossBeat lines of B563, B122, B696, B219, B246, B275, B353, B414, B417 and B420, which no sender says yet. IT RIDES IN NO ROUND AND NO JOIN BY ITSELF; it lands only with the bosses' builder's senders beside it, and on the lead's word.
+
+Said in the sections below and gathered here: the commit of B613 (88ba4f02) mends its own failing test (`tests/data/sound-triggers.test.ts` wanted a hand row where none is laid); the two paragraphs of `pipeline/README.md` were laid AFTER the whole check, and after them only `--check` (0) and node --test pipeline/tests/ (501 of 501) were run again, not tsc and not the whole lists; the 501 is counted with my own uncommitted `pipeline/tests/soundtriggers.test.mjs` in the worktree, which is in no commit; `tests/sound/pairing.test.ts` is red 2 of 9 on B283, the same as on 41f2e014. NOT RUN: tests/lands, tests/sim, tests/app, tests/ui, tests/world; the kit's checks. NOT MEASURED: whether a line of the 11 stored rides of tests/lands/la2 to la8 that name the eleven cues moves; it stays so until a list of them is named to the prober.
+
+This commit: this section alone.
+
+## O3351, row 11 of 11: B420, Giant Dawn Lancer (LA8) (Dec 12, 2026, 7:20 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. One line of the cue's own, a moment told by the cue for its body (bossBeat `<body>|B420`), BESIDE the line it had (Wall Breaker, tell), which stays: two hand rows of `pipeline/sound-triggers.where.tsv`. One row of BY_HAND in `tests/sound/gen/pairing-gen.ts` (the core math's builder's yes of 6:15 and 6:22 AM MT). The entry key: one row of `pipeline/cue-numbers.where.tsv`, read from the plan's map (`game-plan/sound/coverage.tsv`). The new line has no sender until the bosses' builder lays his over this head: SILENT until then; the line that stays is heard as before. No file of `pipeline/lib` opened; no number typed. `pipeline/README.md`: two paragraphs for the eleven (the lines; the keys).
+
+MEASURED on the worktree before the commit, each alone: `node pipeline/data.mjs` exit 0, data set sha256 begins 66622fdc; `--check` 0; four files alone: `tests/data/sound-triggers.test.ts` 0 failed of 41 (the cues of this row not yet cured), `tests/data/cue-entry-keys.test.ts` 0 failed of 4, `tests/sound/pairing.test.ts` 2 failed of 9 (B283 at l.27 and l.37, as on 41f2e014), `tests/sound/owed.test.ts` 1 failed of 133 at l.344 with 33 lines (23 on 41f2e014).
+
+THE WHOLE CHECK OF THE ELEVEN, on the worktree with this last row laid and uncommitted, each alone: `node pipeline/data.mjs --check` 0; node --test pipeline/tests/ 501 of 501 (with my own uncommitted `pipeline/tests/soundtriggers.test.mjs` in the worktree, in no commit); tsc 0; tests/data and tests/sound whole: 175 files, 1,418 tests, 3 failed in 2 files (on 41f2e014: 175 files, 1,407 tests, 3 failed in the same 2): `tests/sound/pairing.test.ts` 2 of 9 at l.27 and l.37, on B283, the SAME as on 41f2e014 (its owner's to write); `tests/sound/owed.test.ts` 1 of 133 at l.344, A RED THAT GREW, said to the prober before the push: 33 lines, 23 on 41f2e014; the ten new are the bossBeat lines of B563, B122, B696, B219, B246, B275, B353, B414, B417 and B420, whose sender is the bosses' builder's, over this head. After the two paragraphs of `pipeline/README.md` were laid: --check 0 and node 501 of 501 again; tsc and the whole lists not run again after the paragraphs. NOT RUN: tests/lands, tests/sim, tests/app, tests/ui, tests/world; the kit's checks. NOT MEASURED: 11 stored rides (tests/lands/la2 to la8) name each of the eleven cues once, in the line of the cues the rules of today can fire that no ride reached; whether that line moves under this head is not run on this seat. `src/sound/pairing-ahead.json` is not remade and does not move.
+
+UNDO: `git revert` of this commit alone takes the row out with its made data; then `node pipeline/data.mjs --check` reads 0.
+
+## O3351, row 10 of 11: B417, Giant Brazen Eye-Wheel (LA8) (Dec 12, 2026, 7:06 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. One line of the cue's own, a moment told by the cue for its body (bossBeat `<body>|B417`), BESIDE the line it had (Pounce Chain, strike), which stays: two hand rows of `pipeline/sound-triggers.where.tsv`. One row of BY_HAND in `tests/sound/gen/pairing-gen.ts` (the core math's builder's yes of 6:15 and 6:22 AM MT). The entry key: one row of `pipeline/cue-numbers.where.tsv`, read from the plan's map (`game-plan/sound/coverage.tsv`). The new line has no sender until the bosses' builder lays his over this head: SILENT until then; the line that stays is heard as before. No file of `pipeline/lib` opened; no number typed.
+
+MEASURED on the worktree before the commit, each alone: `node pipeline/data.mjs` exit 0, data set sha256 begins 5a920fb6; `--check` 0; four files alone: `tests/data/sound-triggers.test.ts` 1 failed of 41 (the cues of this row not yet cured), `tests/data/cue-entry-keys.test.ts` 2 failed of 4, `tests/sound/pairing.test.ts` 2 failed of 9 (B283 at l.27 and l.37, as on 41f2e014), `tests/sound/owed.test.ts` 1 failed of 133 at l.344 with 32 lines (23 on 41f2e014). NOT RUN in this commit: node --test pipeline/tests/, tsc, the whole lists (once, at the last row).
+
+UNDO: `git revert` of this commit alone takes the row out with its made data; then `node pipeline/data.mjs --check` reads 0.
+
+## O3351, row 9 of 11: B414, Giant Brazen Eye-Wheel (LA8) (Dec 12, 2026, 7:05 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. One line of the cue's own, a moment told by the cue for its body (bossBeat `<body>|B414`), BESIDE the line it had (Pounce Chain, tell), which stays: two hand rows of `pipeline/sound-triggers.where.tsv`. One row of BY_HAND in `tests/sound/gen/pairing-gen.ts` (the core math's builder's yes of 6:15 and 6:22 AM MT). The entry key: one row of `pipeline/cue-numbers.where.tsv`, read from the plan's map (`game-plan/sound/coverage.tsv`). The new line has no sender until the bosses' builder lays his over this head: SILENT until then; the line that stays is heard as before. No file of `pipeline/lib` opened; no number typed.
+
+MEASURED on the worktree before the commit, each alone: `node pipeline/data.mjs` exit 0, data set sha256 begins a4942300; `--check` 0; four files alone: `tests/data/sound-triggers.test.ts` 2 failed of 41 (the cues of this row not yet cured), `tests/data/cue-entry-keys.test.ts` 2 failed of 4, `tests/sound/pairing.test.ts` 2 failed of 9 (B283 at l.27 and l.37, as on 41f2e014), `tests/sound/owed.test.ts` 1 failed of 133 at l.344 with 31 lines (23 on 41f2e014). NOT RUN in this commit: node --test pipeline/tests/, tsc, the whole lists (once, at the last row).
+
+UNDO: `git revert` of this commit alone takes the row out with its made data; then `node pipeline/data.mjs --check` reads 0.
+
+## O3351, row 8 of 11: B353, Gold-Seam Titan (LA8) (Dec 12, 2026, 7:03 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. One line of the cue's own, a moment told by the cue for its body (bossBeat `<body>|B353`), IN THE PLACE of the line it had (the body's setting down), a key early: one hand row of `pipeline/sound-triggers.where.tsv`. One row of BY_HAND in `tests/sound/gen/pairing-gen.ts` (the core math's builder's yes of 6:15 and 6:22 AM MT). The entry key: one row of `pipeline/cue-numbers.where.tsv`, read from the plan's map (`game-plan/sound/coverage.tsv`). The new line has no sender until the bosses' builder lays his over this head: SILENT until then, and the line that went is not heard either. No file of `pipeline/lib` opened; no number typed.
+
+MEASURED on the worktree before the commit, each alone: `node pipeline/data.mjs` exit 0, data set sha256 begins 717370a7; `--check` 0; four files alone: `tests/data/sound-triggers.test.ts` 3 failed of 41 (the cues of this row not yet cured), `tests/data/cue-entry-keys.test.ts` 2 failed of 4, `tests/sound/pairing.test.ts` 2 failed of 9 (B283 at l.27 and l.37, as on 41f2e014), `tests/sound/owed.test.ts` 1 failed of 133 at l.344 with 30 lines (23 on 41f2e014). NOT RUN in this commit: node --test pipeline/tests/, tsc, the whole lists (once, at the last row).
+
+UNDO: `git revert` of this commit alone takes the row out with its made data; then `node pipeline/data.mjs --check` reads 0.
+
+## O3351, row 7 of 11: B613, Giant Blackthorn Knight (LA7) (Dec 12, 2026, 7:02 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. Its line stands already; the key alone is laid. The lead's WORKING PICK, marked, for the first listening stop: on the first step of the entry key its own row names; the plan's file is not touched. The entry key: one row of `pipeline/cue-numbers.where.tsv`, read from the cue's own row of the sound list ("It moves only at Entry key ..."). No file of `pipeline/lib` opened; no number typed. A TEST OF MINE MENDED in this commit: the failing test of this row (b1332c16) wanted one hand row under B613 as under the two cues whose line is laid by hand, but the line of B613 stood before the pick, read from the row's own words by the reader's rule; `tests/data/sound-triggers.test.ts` now wants no hand row under the pick.
+
+MEASURED on the worktree before the commit, each alone: `node pipeline/data.mjs` exit 0, data set sha256 begins b3bf1679; `--check` 0; four files alone: `tests/data/sound-triggers.test.ts` 4 failed of 41 (the cues of this row not yet cured), `tests/data/cue-entry-keys.test.ts` 2 failed of 4, `tests/sound/pairing.test.ts` 2 failed of 9 (B283 at l.27 and l.37, as on 41f2e014), `tests/sound/owed.test.ts` 1 failed of 133 at l.344 with 29 lines (23 on 41f2e014). NOT RUN in this commit: node --test pipeline/tests/, tsc, the whole lists (once, at the last row).
+
+UNDO: `git revert` of this commit alone takes the row out with its made data; then `node pipeline/data.mjs --check` reads 0.
+
+## O3351, row 6 of 11: B275, Giant Iron Juggernaut (LA6) (Dec 12, 2026, 6:59 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. One line of the cue's own, a moment told by the cue for its body (bossBeat `<body>|B275`), BESIDE the line it had (Wall Breaker, tell), which stays: two hand rows of `pipeline/sound-triggers.where.tsv`. One row of BY_HAND in `tests/sound/gen/pairing-gen.ts` (the core math's builder's yes of 6:15 and 6:22 AM MT). The entry key: one row of `pipeline/cue-numbers.where.tsv`, read from the plan's map (`game-plan/sound/coverage.tsv`). The new line has no sender until the bosses' builder lays his over this head: SILENT until then; the line that stays is heard as before. No file of `pipeline/lib` opened; no number typed.
+
+MEASURED on the worktree before the commit, each alone: `node pipeline/data.mjs` exit 0, data set sha256 begins 87454ad8; `--check` 0; four files alone: `tests/data/sound-triggers.test.ts` 5 failed of 41 (the cues of this row not yet cured), `tests/data/cue-entry-keys.test.ts` 2 failed of 4, `tests/sound/pairing.test.ts` 2 failed of 9 (B283 at l.27 and l.37, as on 41f2e014), `tests/sound/owed.test.ts` 1 failed of 133 at l.344 with 29 lines (23 on 41f2e014). NOT RUN in this commit: node --test pipeline/tests/, tsc, the whole lists (once, at the last row).
+
+UNDO: `git revert` of this commit alone takes the row out with its made data; then `node pipeline/data.mjs --check` reads 0.
+
+## O3351, row 5 of 11: B246, Giant Glacial Ram (LA5) (Dec 12, 2026, 6:58 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. One line of the cue's own, a moment told by the cue for its body (bossBeat `<body>|B246`), BESIDE the line it had (Wall Breaker, tell), which stays: two hand rows of `pipeline/sound-triggers.where.tsv`. One row of BY_HAND in `tests/sound/gen/pairing-gen.ts` (the core math's builder's yes of 6:15 and 6:22 AM MT). The entry key: one row of `pipeline/cue-numbers.where.tsv`, read from the plan's map (`game-plan/sound/coverage.tsv`). The new line has no sender until the bosses' builder lays his over this head: SILENT until then; the line that stays is heard as before. No file of `pipeline/lib` opened; no number typed.
+
+MEASURED on the worktree before the commit, each alone: `node pipeline/data.mjs` exit 0, data set sha256 begins ef30cb14; `--check` 0; four files alone: `tests/data/sound-triggers.test.ts` 6 failed of 41 (the cues of this row not yet cured), `tests/data/cue-entry-keys.test.ts` 2 failed of 4, `tests/sound/pairing.test.ts` 2 failed of 9 (B283 at l.27 and l.37, as on 41f2e014), `tests/sound/owed.test.ts` 1 failed of 133 at l.344 with 28 lines (23 on 41f2e014). NOT RUN in this commit: node --test pipeline/tests/, tsc, the whole lists (once, at the last row).
+
+UNDO: `git revert` of this commit alone takes the row out with its made data; then `node pipeline/data.mjs --check` reads 0.
+
+## O3351, row 4 of 11: B219, Avalanche Ettin (LA5) (Dec 12, 2026, 6:57 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. One line of the cue's own, a moment told by the cue for its body (bossBeat `<body>|B219`), BESIDE the line it had (Quake Stomp, tell), which stays: two hand rows of `pipeline/sound-triggers.where.tsv`. One row of BY_HAND in `tests/sound/gen/pairing-gen.ts` (the core math's builder's yes of 6:15 and 6:22 AM MT). The entry key stands in the view already, read from the cue's own row. The new line has no sender until the bosses' builder lays his over this head: SILENT until then; the line that stays is heard as before. No file of `pipeline/lib` opened; no number typed.
+
+MEASURED on the worktree before the commit, each alone: `node pipeline/data.mjs` exit 0, data set sha256 begins d79e3e22; `--check` 0; four files alone: `tests/data/sound-triggers.test.ts` 7 failed of 41 (the cues of this row not yet cured), `tests/data/cue-entry-keys.test.ts` 2 failed of 4, `tests/sound/pairing.test.ts` 2 failed of 9 (B283 at l.27 and l.37, as on 41f2e014), `tests/sound/owed.test.ts` 1 failed of 133 at l.344 with 27 lines (23 on 41f2e014). NOT RUN in this commit: node --test pipeline/tests/, tsc, the whole lists (once, at the last row).
+
+UNDO: `git revert` of this commit alone takes the row out with its made data; then `node pipeline/data.mjs --check` reads 0.
+
+## O3351, row 3 of 11: B696, Giant Snow Stalker (LA5) (Dec 12, 2026, 6:55 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. One line of the cue's own, a moment told by the cue for its body (bossBeat `<body>|B696`), IN THE PLACE of the line it had (the ring's locking), a key early: one hand row of `pipeline/sound-triggers.where.tsv`. One row of BY_HAND in `tests/sound/gen/pairing-gen.ts` (the core math's builder's yes of 6:15 and 6:22 AM MT). The entry key stands in the view already, read from the cue's own row. The new line has no sender until the bosses' builder lays his over this head: SILENT until then, and the line that went is not heard either. No file of `pipeline/lib` opened; no number typed.
+
+MEASURED on the worktree before the commit, each alone: `node pipeline/data.mjs` exit 0, data set sha256 begins f23a2d4a; `--check` 0; four files alone: `tests/data/sound-triggers.test.ts` 8 failed of 41 (the cues of this row not yet cured), `tests/data/cue-entry-keys.test.ts` 2 failed of 4, `tests/sound/pairing.test.ts` 2 failed of 9 (B283 at l.27 and l.37, as on 41f2e014), `tests/sound/owed.test.ts` 1 failed of 133 at l.344 with 26 lines (23 on 41f2e014). NOT RUN in this commit: node --test pipeline/tests/, tsc, the whole lists (once, at the last row).
+
+UNDO: `git revert` of this commit alone takes the row out with its made data; then `node pipeline/data.mjs --check` reads 0.
+
+## O3351, row 2 of 11: B122, Drowned Colossus (LA3) (Dec 12, 2026, 6:54 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. One line of the cue's own, a moment told by the cue for its body (bossBeat `<body>|B122`), BESIDE the line it had (Breaker Charge, tell), which stays: two hand rows of `pipeline/sound-triggers.where.tsv`. One row of BY_HAND in `tests/sound/gen/pairing-gen.ts` (the core math's builder's yes of 6:15 and 6:22 AM MT). The entry key: one row of `pipeline/cue-numbers.where.tsv`, read from the plan's map (`game-plan/sound/coverage.tsv`). The new line has no sender until the bosses' builder lays his over this head: SILENT until then; the line that stays is heard as before. No file of `pipeline/lib` opened; no number typed.
+
+MEASURED on the worktree before the commit, each alone: `node pipeline/data.mjs` exit 0, data set sha256 begins ed9e43f5; `--check` 0; four files alone: `tests/data/sound-triggers.test.ts` 9 failed of 41 (the cues of this row not yet cured), `tests/data/cue-entry-keys.test.ts` 2 failed of 4, `tests/sound/pairing.test.ts` 2 failed of 9 (B283 at l.27 and l.37, as on 41f2e014), `tests/sound/owed.test.ts` 1 failed of 133 at l.344 with 25 lines (23 on 41f2e014). NOT RUN in this commit: node --test pipeline/tests/, tsc, the whole lists (once, at the last row).
+
+UNDO: `git revert` of this commit alone takes the row out with its made data; then `node pipeline/data.mjs --check` reads 0.
+
+## O3351, row 1 of 11: B563, Giant Bog Drowned (LA3) (Dec 12, 2026, 6:53 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. One line of the cue's own, a moment told by the cue for its body (bossBeat `<body>|B563`), BESIDE the line it had (Giant Hook, tell), which stays: two hand rows of `pipeline/sound-triggers.where.tsv`. One row of BY_HAND in `tests/sound/gen/pairing-gen.ts` (the core math's builder's yes of 6:15 and 6:22 AM MT). The entry key: one row of `pipeline/cue-numbers.where.tsv`, read from the plan's map (`game-plan/sound/coverage.tsv`). The new line has no sender until the bosses' builder lays his over this head: SILENT until then; the line that stays is heard as before. No file of `pipeline/lib` opened; no number typed.
+
+MEASURED on the worktree before the commit, each alone: `node pipeline/data.mjs` exit 0, data set sha256 begins 5d922930; `--check` 0; four files alone: `tests/data/sound-triggers.test.ts` 10 failed of 41 (the cues of this row not yet cured), `tests/data/cue-entry-keys.test.ts` 2 failed of 4, `tests/sound/pairing.test.ts` 2 failed of 9 (B283 at l.27 and l.37, as on 41f2e014), `tests/sound/owed.test.ts` 1 failed of 133 at l.344 with 24 lines (23 on 41f2e014). NOT RUN in this commit: node --test pipeline/tests/, tsc, the whole lists (once, at the last row).
+
+UNDO: `git revert` of this commit alone takes the row out with its made data; then `node pipeline/data.mjs --check` reads 0.
+
+## RED O3351: eleven entry-key sounds of the bosses and giants of Lands 3, 5, 6, 7 and 8 (Dec 12, 2026, 6:50 AM MT, clock read)
+
+The keeper's row O3351 (owners: the bosses' builder and I; kin of O3332). The lead's bb97 (c) and bb98 to the bosses' builder (6:11 and 6:20 AM MT), which reached me through his mails of 6:14, 6:15 and 6:21 AM MT only: "each row is held to its own words in the plan. Where the plans row names a key of the entry, the sound is heard on the first step of that key and the DATA is cured"; and for the seven whose row names a tell or a strike: "cured like B219: the key added, the tells pairing kept". My half: the data's line and the key under the cue; his half: the sender (`sayEntryKeys`), over this head.
+
+Branch `agent/pipeline_builder-o3351-entry-keys`, over 41f2e014 (O3332). This commit: the failing tests alone, in two files of mine, and this section.
+
+THE ELEVEN, Land by Land:
+- IN THE PLACE of the line the data had (a key early): B696 (Giant Snow Stalker, LA5; its row names entry key 2; the line at the ring's locking goes), B353 (Gold-Seam Titan, LA8; the map names its key; the line at the body's setting down goes).
+- BESIDE the line the data had, which stays: B219 (Avalanche Ettin, LA5; its own row names the entry pose), and seven whose key the map names: B563, B122 (LA3), B246 (LA5), B275 (LA6), B414, B417, B420 (LA8).
+- THE KEY ALONE: B613 (Giant Blackthorn Knight, LA7): the lead's WORKING PICK, marked, for the first listening stop; its line stands already, the key is read from its own row's words; the plan's file is not touched.
+
+MEASURED on the worktree, each alone: tsc 0; the two files alone: 45 tests, 13 failed. `tests/data/sound-triggers.test.ts` 11 failed of 41, one a cue: the seven of the map at l.422 (no entry key in the view), B219 at l.435 (one line, not two), B696 at l.504 (its line is the ring's locking), B353 and B613 at l.488 (no entry key in the view). `tests/data/cue-entry-keys.test.ts` 2 failed of 4, at l.54 and l.63 (the eight of the map are not in the view); its two others pass: the map names every one of the eight, on one key. NOT RUN: anything else.
+
+ALSO, by the prober's word of 6:36 AM MT: on `agent/pipeline_builder-sound-gate-fade` (18dc5821, O3354, another line of mine, not under this one) `tests/sound/plan-budget.test.ts` is red, 1 of 7 at l.104: the two new names of that row are neither read by the budget nor named as waiting until the core math's builder lays his two rows over it; that head rides in no round and no join by itself until then. The whole of tests/data and tests/sound on it, run after the push: 178 files, 1,398 tests, that 1 failed.
+
+UNDO: `git revert` of this commit; nothing else reads the new rows of the two tests.
+
 ## O3332 and pb85 (2), the data's half BUILT: five giants' cues at their own entry key (Dec 12, 2026, 3:56 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-o3332-giant-entry`, over 38b6dba3: the RED 0ce5908f, then this cure. NOT pushed at this writing: the reads go to the prober first. No file of `pipeline/lib` was opened or changed: the cure is rows of the two where files, which the readers as they stand already take.

@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 156,
+      "bossBeat": 166,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -62,7 +62,7 @@
       "enemyKilled.body": 12,
       "enemyKilled.form": 1,
       "enemyKilled.weapon": 6,
-      "enemySpawned.body": 33,
+      "enemySpawned.body": 32,
       "enemySpawned.form": 2,
       "evolved": 1,
       "fieldCleared": 1,
@@ -90,7 +90,7 @@
       "riderMoved": 3,
       "riderMoved.mount": 3,
       "riderTurned": 1,
-      "ringLocked": 12,
+      "ringLocked": 11,
       "ringLocked.land": 10,
       "ringLocked.lord": 2,
       "runBegins": 1,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2192,
+    "lines": 2200,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -1553,6 +1553,10 @@
       {
         "key": "enemy_la3_drowned_colossus|Breaker Charge|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la3_drowned_colossus|B122",
+        "trigger": "bossBeat"
       }
     ],
     "B123": [
@@ -2171,6 +2175,10 @@
       {
         "key": "enemy_la5_avalanche_ettin|Quake Stomp|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la5_avalanche_ettin|B219",
+        "trigger": "bossBeat"
       }
     ],
     "B220": [
@@ -2345,6 +2353,10 @@
       {
         "key": "enemy_la5_giant_glacial_ram|Wall Breaker|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la5_giant_glacial_ram|B246",
+        "trigger": "bossBeat"
       }
     ],
     "B247": [
@@ -2535,6 +2547,10 @@
       {
         "key": "enemy_la6_giant_iron_juggernaut|Wall Breaker|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la6_giant_iron_juggernaut|B275",
+        "trigger": "bossBeat"
       }
     ],
     "B276": [
@@ -3041,8 +3057,8 @@
     ],
     "B353": [
       {
-        "key": "enemy_la8_gold_seam_titan",
-        "trigger": "enemySpawned.body"
+        "key": "enemy_la8_gold_seam_titan|B353",
+        "trigger": "bossBeat"
       }
     ],
     "B354": [
@@ -3409,6 +3425,10 @@
       {
         "key": "enemy_la8_giant_brazen_eye_wheel|Pounce Chain|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_giant_brazen_eye_wheel|B414",
+        "trigger": "bossBeat"
       }
     ],
     "B415": [
@@ -3427,6 +3447,10 @@
       {
         "key": "enemy_la8_giant_brazen_eye_wheel|Pounce Chain|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_giant_brazen_eye_wheel|B417",
+        "trigger": "bossBeat"
       }
     ],
     "B418": [
@@ -3445,6 +3469,10 @@
       {
         "key": "enemy_la8_giant_dawn_lancer|Wall Breaker|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_giant_dawn_lancer|B420",
+        "trigger": "bossBeat"
       }
     ],
     "B421": [
@@ -4699,6 +4727,10 @@
       {
         "key": "enemy_la3_giant_bog_drowned|Giant Hook|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la3_giant_bog_drowned|B563",
+        "trigger": "bossBeat"
       }
     ],
     "B564": [
@@ -5619,8 +5651,8 @@
     ],
     "B696": [
       {
-        "key": "Giant Snow Stalker",
-        "trigger": "ringLocked"
+        "key": "enemy_la5_giant_snow_stalker|B696",
+        "trigger": "bossBeat"
       }
     ],
     "B697": [
