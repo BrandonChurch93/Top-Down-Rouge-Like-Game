@@ -33,9 +33,9 @@
       "app.stablePick": 9,
       "app.taskDone": 1,
       "app.weaponRevealed": 1,
-      "attackBeat": 611,
+      "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 145,
+      "bossBeat": 146,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -2967,8 +2967,8 @@
     ],
     "B346": [
       {
-        "key": "enemy_la7_giant_gloam_hound|Pounce Chain|strike",
-        "trigger": "attackBeat"
+        "key": "enemy_la7_giant_gloam_hound|B346",
+        "trigger": "bossBeat"
       }
     ],
     "B347": [

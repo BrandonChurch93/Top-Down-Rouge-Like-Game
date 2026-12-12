@@ -2,6 +2,30 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3298 BUILT: the Giant Gloam Hound's landing, at the end of a lunge (Dec 12, 2026, 1:24 AM MT, clock read)
+
+Same branch `agent/pipeline_builder-b069-chain` (NOT pushed at this writing; the reads go to the prober first), over the cure of B069 (093728a2): the RED bed521c1, then this cure. Asked by the bosses' builder (1:04 AM and 1:12 AM: both lines in ONE head), who took the road the core math's builder's stand-in took.
+
+THE RULING, as the core math's builder's red test of Land 7 writes it (tests/lands/la7/pounce-lunge-sounds.test.ts, f1cff548; read here from the store, the one blob fetched by its id): the lead, Dec 11, 2026, 11:36 PM MT, cm224 (5): "the landing sound belongs at the end of the lunge, where the body lands; the bound at the release." The ruling did not come to this seat by a mail of the lead; it is quoted from that file and from the bosses' builder's mail.
+
+THE RED (bed521c1): tests/data/sound-triggers.test.ts, a table AT_A_LUNGES_END with the row O3298: B346 ("landing or hit of G2") holds one line `bossBeat <its body>|B346` and one hand row; the bound B345 ("release or travel of G2") stays `attackBeat <its body>|Pounce Chain|strike`. 1 failed of 19 before the cure.
+
+THE CURE:
+- `pipeline/sound-triggers.where.tsv`, one hand row after B344's: `hand	B346	Giant Gloam Hound (LA7): gloamhound_land	bossBeat	enemy_la7_giant_gloam_hound|B346`. The derived line `attackBeat enemy_la7_giant_gloam_hound|Pounce Chain|strike` of B346 is gone; B345's stands.
+- `tests/sound/gen/pairing-gen.ts`: one comment and the one row of B346 in BY_HAND after B069's, on the YES of its owner (the core math's builder, 1:09 AM). tests/sound/pairing.json did NOT move.
+- the data made anew: src/data/sound-triggers.json, src/data/provenance/sound-triggers.json, src/data/MANIFEST.json. Data set sha256 begins d70ff627.
+- `pipeline/README.md`: one paragraph, THE LANDING OF A LUNGE.
+
+MEASURED on this tree (one seat, sparse, no pictures): `node pipeline/data.mjs --check` exit 0; node tests 501 of 501 on the worktree (491 on the committed tree); tsc --noEmit exit 0; vitest tests/data tests/sound: 175 files, 1,396 tests, 3 failed, known and none of this piece: tests/sound/pairing.test.ts 2 of 9 (B283 alone) and tests/sound/owed.test.ts 1 of 133, which names 12 lines without a sender on this head, B069's and B346's among them (the senders are the bosses' builder's). tests/data/sound-triggers.test.ts 19 of 19.
+
+NOT RUN: the whole list; tests/lands (not on this seat: the bosses' builder measured floor reader 5's file 6 of 6 and Land 7's 4 of 4 with these two lines and his own, on his seat); the kit's checks. The stored rides are not answered here: the MANIFEST is made anew at the landing.
+
+WHAT A PLAYER HEARS with this head alone: no snarl of the Giant Gargoyle Hound at its Chain and no landing of the Giant Gloam Hound, until the bosses' builder's senders stand; so it lands with his head or after it.
+
+NOT RULED, NOT TOUCHED: the landing sounds of the other giants of a Pounce Chain.
+
+UNDO: drop the one row of the where file and the row of BY_HAND, run `node pipeline/data.mjs`; or revert this commit and its red.
+
 ## B069 BUILT: the Giant Gargoyle Hound's snarl, once a Chain (Dec 12, 2026, 1:12 AM MT, clock read)
 
 Branch `agent/pipeline_builder-b069-chain` (the name was said to the lead by the prober at 1:01 AM; NOT pushed at this writing: the reads go to the prober first, the push on his line). Over ff727233 (O3296): the RED 012611c3, then this cure.

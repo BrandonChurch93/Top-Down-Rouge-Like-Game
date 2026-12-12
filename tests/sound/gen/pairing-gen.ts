@@ -353,6 +353,8 @@ const BY_HAND: Record<string, Pair[]> = {
   B344: [pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B344'))],
   // The Giant Gargoyle Hound's snarl of the same Tell: RULED once a Chain (the lead, pb83 (4); the data's hand row).
   B069: [pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B069'))],
+  // The Giant Gloam Hound's landing: RULED at the end of a lunge, where the body lands (the lead, cm224 (5); O3298; the data's hand row).
+  B346: [pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B346'))],
   B441: [
     pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B441')),
     pair('bossBeat', key('enemy_la2_giant_dire_wolf', 'B441')),
