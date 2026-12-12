@@ -64,6 +64,7 @@ import { FROZEN_ITEM, GLASS, HOLD_END, ICE, THAW, THAWED_ITEM, frozenMark, froze
 import { sightOf } from '../sight';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
 import { wholeSink } from './whole-sink';
+import { wordOfItem } from './words';
 import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture, takeCluster } from './ice-painted';
 import { BODIES as GIANT_LINES } from '../big/index';
 import { BATTLEMENT, battlementPainter } from '../battlement';
@@ -1436,6 +1437,8 @@ type WordNote = { draws: number; pictures: Record<string, number>; parts: Record
 type PartsNote = { first: string; further: string; picture: number; plain: WordNote; tougher: WordNote; disagree: number; noBody: number };
 let partsWas: { look: string; form: string; was: WorldPainter }[] = [];
 let partsNote: Record<string, PartsNote> = {};
+/** The word each regular of a noted look carried on the last tick it lived, by its id (./words.ts). Begun anew by partsOf(). */
+const partsWords = new Map<number, boolean>();
 /** The first tick a ride of rideToWords saw a living body carry the word, and the living regulars without it then; null: none yet. Begun anew by partsOf(). */
 let wordHeld: { tick: number; waveS: number; plainHeld: number } | null = null;
 function partsOf(): { look: string; form: string; first: string; further: string }[] {
@@ -1453,9 +1456,8 @@ function partsOf(): { look: string; form: string; first: string; further: string
     // the painter keeps the words it carries for the scene
     register('enemy', f.id, f.form, Object.assign(((it, sink) => {
       if (measuresTop(sink)) { was(it, sink); return; }
-      const body = need().state.enemies.find((e) => e.id === it.id && e.body === f.id);
-      if (!body) { note.noBody++; was(it, sink); return; }
-      const word = body.tougher === true;
+      const word = wordOfItem(need().state.enemies, f.id, it.id, partsWords);
+      if (word === undefined) { note.noBody++; was(it, sink); return; }
       const of = word ? note.tougher : note.plain;
       of.draws++;
       if (it.picture !== (word ? f.picture : undefined)) note.disagree++;
