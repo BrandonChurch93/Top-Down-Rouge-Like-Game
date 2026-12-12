@@ -133,6 +133,29 @@ export const reachOf = (c: Capsule): number => Math.hypot(c.x1 - c.x0, c.y1 - c.
 /** A line of a card as it was laid: where it begins, the way it runs (in degrees, and as a unit), how long and how wide it is. */
 export interface Line { from: Vec; u: Vec; bearing: number; long: number; wide: number }
 /**
+ * A lane read ALONG ITS AIM, however short: the contract's box runs the way of its half vector from its near
+ * end to its far end, `w` half its width (src/sim/contract/state.ts, shapeBox: "a lane from where it starts
+ * to where it ends"); a capsule runs from its first end to its second, its round ends counted in. A lane a
+ * solid cut shorter than it is wide is a lane all the same (tests/sim/boss/charge-short-lane.test.ts: a lane
+ * of the front that hurts and more "is told with its clipped length"), which `laneLine` above lays across.
+ * Null for a shape that has no way: no box and no capsule, or one of no length.
+ */
+export function laneRun(shape: HazardShape): Line | null {
+  if (shape.kind === 'box') {
+    const half = Math.hypot(shape.hx, shape.hy);
+    if (!(half > 0)) return null;
+    const u = { x: shape.hx / half, y: shape.hy / half };
+    return { from: { x: shape.x - shape.hx, y: shape.y - shape.hy }, u, bearing: deg(Math.atan2(u.y, u.x)), long: 2 * half, wide: 2 * shape.w };
+  }
+  if (shape.kind === 'capsule') {
+    const reach = Math.hypot(shape.x1 - shape.x0, shape.y1 - shape.y0);
+    if (!(reach > 0)) return null;
+    const u = { x: (shape.x1 - shape.x0) / reach, y: (shape.y1 - shape.y0) / reach };
+    return { from: { x: shape.x0 - u.x * shape.r, y: shape.y0 - u.y * shape.r }, u, bearing: deg(Math.atan2(u.y, u.x)), long: reach + 2 * shape.r, wide: 2 * shape.r };
+  }
+  return null;
+}
+/**
  * The line a mark stands in for, read back from its capsule by the stand-in's own rule (src/sim/boss/role.ts,
  * bandOn): a line at least as long as it is wide lies along its capsule, the capsule's rims on its two ends;
  * a line the wall cut SHORTER than its width lies ACROSS its capsule, half its length the capsule's radius.
