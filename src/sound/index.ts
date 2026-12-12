@@ -10,6 +10,7 @@ export * from './cuts';
 export * from './lines';
 export * from './signals';
 export * from './tracks';
+export * from './gate';
 export * from './count';
 export * from './session';
 export * from './loops';

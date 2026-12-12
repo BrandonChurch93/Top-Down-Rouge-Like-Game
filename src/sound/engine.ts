@@ -20,6 +20,7 @@ import type { Drop } from './drop';
 import { ELITE_RATE } from './elite';
 import { Loops, isLoop } from './loops';
 import type { Stoppable } from './loops';
+import { waitsForGate } from './gate';
 import { isTrack } from './tracks';
 import { Varier } from './vary';
 
@@ -183,6 +184,11 @@ export class SoundEngine {
   private dulled = false;
   /** The voice of a track played once that sounds, with its cue (`only`); none while no such track sounds. */
   private once: { cue: string; source: SourceLike } | null = null;
+  /**
+   * The cues that wait for the gate (src/sound/gate.ts), each with the audio context's time at its last asking
+   * (none where the context tells none) and whether it was asked low.
+   */
+  private readonly waiting = new Map<string, { at: number | undefined; low: boolean }>();
   private levels: SoundLevels;
 
   constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels(), readonly budget: SoundBudget = planBudget()) {
@@ -358,7 +364,32 @@ export class SoundEngine {
   uncover(why: string = COVER.fullScreen): void {
     this.covers.delete(why);
     this.set();
-    if (!this.covered) this.wake();
+    if (this.covered) return;
+    this.wake();
+    this.lift();
+  }
+
+  /**
+   * No cover is left: what waited for the gate sounds ("The rise sound after an ad waits for the gate, 0.3 s at
+   * most", game-plan/SOUND.md l.218; src/sound/gate.ts), each cue once, as a firing of this moment. Where the
+   * budget hands the longest wait, a cue that has waited longer by the audio context's own time is let go.
+   */
+  // PICK (l.218 says not what waits when the rise is asked for twice under one cover): one voice, and its time
+  // counts from the last asking, a rise in its own right. To undo: keep the first asking in `fire`.
+  // PICK ("0.3 s at most" may bound the wait of the rise or the time the gate takes to be back; the engine holds
+  // the first, on the one clock it reads, and the second is the app's): a rise that waited longer is let go, as
+  // every cue played once under a cover is; a context put to sleep tells no later time, and so lets none go.
+  // With no time handed (the data holds no name today) it waits for as long as the cover lies. To undo: the
+  // line of `gateWaitS` here.
+  private lift(): void {
+    const held = [...this.waiting];
+    this.waiting.clear();
+    const most = this.budget.gateWaitS;
+    const now = this.now();
+    for (const [cue, { at, low }] of held) {
+      if (most !== undefined && now !== undefined && at !== undefined && now - at > most) continue;
+      this.fire(cue, low);
+    }
   }
 
   /** A decoded buffer for a cue. No file of the game holds one today. */
@@ -634,6 +665,9 @@ export class SoundEngine {
       this.loops.ask(cue);
       return this.fill().includes(cue);
     }
+    // PICK (l.218 names the ad; the engine is told a cover, not what covers): the rise waits under any cover,
+    // the page in the background too; before the tap nothing waits. To undo: a test of the cover's name here.
+    if (this.covered && this.buses && waitsForGate(cue)) this.waiting.set(cue, { at: this.now(), low });
     if (this.covered || !this.buses || !this.buffers.has(cue)) return false;
     // A cue the budget hands times beats: its voices start at those times after this moment, none at once.
     const times = this.budget.beatsAtS?.[cue];

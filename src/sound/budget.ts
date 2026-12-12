@@ -83,6 +83,12 @@ export interface SoundBudget {
    * and the data none yet (BUDGET_FADES); with none a track ends as a loop does, by `rampS`.
    */
   musicFadeOutS?: number;
+  /**
+   * "The rise sound after an ad waits for the gate, 0.3 s at most" (l.218): the longest a cue that waits for the
+   * gate (src/sound/gate.ts) waits under a cover, in seconds of the audio context's own time. The data holds no
+   * name for it (GateBudget); with none it waits for as long as the cover lies (src/sound/engine.ts, `lift`).
+   */
+  gateWaitS?: number;
 }
 
 /** The things of the budget the plan gives no number yet: the data owes each, under a name its builder has given. */
@@ -93,6 +99,13 @@ export type BeatBudget = 'beatsAtS';
 export type ToComeBudget = 'masterPeakDb';
 /** The two fades of a change of track, which the plan gives no number: its builder has named each for the data. */
 export type FadeBudget = 'musicFadeInS' | 'musicFadeOutS';
+/**
+ * The thing of the budget the plan gives a number and the data no name, its builder none yet (his mail of Dec 12,
+ * 2026, 5:03 AM MT: "OWED, not given"): no table holds it and the plan's budget hands none, until he names it.
+ */
+// PICK (game-plan/SOUND.md l.218; no name stands, and none is made up here): the thing is a field of the budget
+// that only a budget made by hand fills. To undo, the day the name stands: its row in a table as BUDGET_FADES'.
+export type GateBudget = 'gateWaitS';
 
 /**
  * The name of the plan's value each thing of the budget is read by: the values of the plan's prose the data holds
@@ -118,7 +131,7 @@ export const BUDGET_NAMES = {
   musicDropDb: 'sound_music_drop_dB',
   musicRecoverS: 'sound_music_drop_recover_s',
   musicPauseDropDb: 'sound_music_pause_drop_dB',
-} as const satisfies Record<Exclude<keyof SoundBudget, OwedBudget | BeatBudget | ToComeBudget | FadeBudget>, ProseValueName>;
+} as const satisfies Record<Exclude<keyof SoundBudget, OwedBudget | BeatBudget | ToComeBudget | FadeBudget | GateBudget>, ProseValueName>;
 
 /**
  * The values of the plan for the sound that no rule of the sound reads yet: the fade of the sounds of skipped
