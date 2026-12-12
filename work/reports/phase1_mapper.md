@@ -1,5 +1,17 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 8:03 AM MT, Dec 12: seven lots back, picks 1225 to 1230; the page of rev 310 next
+
+- THE PAGE OF REV 310 IS STILL NOT WRITTEN (the store stands made since 7:16 AM MT). No test, tsc or build run by me. This entry is the record of the half hour, not a rev.
+- PICK 1225 (7:56 AM): LOT ZN to the capture's builder V1, his seven rows that wait on nothing (O3302, O3304, O3130, O2942, O3034, O2517, O3134). Reason: CURE LOT XK is in (O3195 on 8a3a20bd, O3070 on 7b5815de, neither main; O3288 not lent), and RULE 24 (6).
+- PICK 1226 (7:57 AM): LOT ZO to the enemies' builder, rides on main of the two files rows O963 and O636 wait on. BACK at 8:01 AM, STATED by him: teach_captions.test.ts 32 passed, heal-reads.test.ts 7 passed, 0 failed, at both views, on e6621f0f. Both rows are the lead's to close.
+- PICK 1227 (7:59 AM): LOT ZP to floor reader 5: rides on main of the 28 test files that floor reader 7's sheet of LOT ZH names and no ride sheet I hold shows run on e6621f0f. Reason: pm273, no close on a line NOT RUN.
+- PICK 1228 (7:59 AM): LOT ZQ to floor reader 7, a reading: seven closed rows whose close a reader doubts (O407, O2800, O2684, O2788; O69, O1681, O1545) and the 21 open rows ruled by a proposal that still stand under the lead, the column anew.
+- PICK 1229 (8:01 AM): to floor reader 3: no new red for O2914 and O3172 (a failing test of floor reader 7 stands for each already, on heads that are not main); yes to a failing test for the tools' words at Text 100 on the upright phone (rows O2673, O2747); then LOT ZR, the fifteen rows the lead's pm311 marks, seen live on main's built page.
+- PICK 1230 (8:02 AM): the enemies' builder's next is his own 27 rows on nothing, my order: the rulings with a red standing first.
+- LOTS BACK, saved whole, STATED by their senders, to be laid at rev 311: XT (floor reader 3: 16 live rides on the built page of main; O2914, O3005, O3172, O3238 seen still, O3249 seen, O2909 not seen by his own pixel count); ZL (floor reader 5: 8 rides, 95 of 95 on main); ZH first half (floor reader 7: 45 lines, 22 for the lead, 7 of 44 files run); ZC (the marks' painter: O2483 and O2545 built under main by his word, three rows with only a look left); XK (V1); the enemies' builder's ride of O827 (131 passed on main); the knight's painter's flag for row O3359, f23b79ec over d44ce056, NOT RUN.
+- NOT DONE, mine: the page of rev 310 and its hand-in; the low one-liners to owners; the marks' painter and floor reader 4 hold no lot from me (the lead's pm196 on the first).
+
 ## 7:54 AM MT, Dec 12: the sheet of pm311 (4) sent; twelve more lots back; picks 1217 to 1224
 
 - THE PAGE OF REV 310 IS STILL NOT WRITTEN (the store stands made since 7:16 AM MT); its script is being written now. No test, tsc or build run. This entry is the record of the half hour, not a rev.
