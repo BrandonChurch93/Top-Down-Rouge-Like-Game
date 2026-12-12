@@ -54,6 +54,7 @@ S, R = C.S, C.R
 BEFORE = 1      # PICK, ticks shown before the shape's one tick
 AFTER = 3       # PICK, ticks shown after the last tick the scene keeps it (the strip must hold its end)
 PAD = 1.5       # PICK, lengths: the cut is the box about the stated shape, this much wider each way (the mount's picture stands about his ground point and is to be whole in it)
+ROUND = 0.5     # PICK, lengths: the same for a circle at the knight (he stands at its middle: his picture is whole inside the circle itself)
 TIMES = 2       # a cell is drawn that many times the window's size, not smoothed, where the cut is no wider than SMALL; a wider cut is set at the window's own size alone
 SMALL = 300     # PICK, px: see TIMES (a leaf holds to its cap of bytes)
 PER = 11        # PICK: at most this many ticks in one band of the leaf; a longer strip is set in bands, one under the other
@@ -251,7 +252,7 @@ def sheet(a):
         # the cut: the box about the stated shape on the rules' own tick, PAD wider, set on every tick by the stated place as drawn (one size for the strip)
         if m['listed']:
             ys, xs = np.nonzero(inside)
-            pad = round(PAD * k)
+            pad = round((PAD if sh['kind'] == 'sector' else ROUND) * k)
             reach_box = (round(xs.min() - gx) - pad, round(ys.min() - gy) - pad, round(xs.max() + 1 - gx) + pad, round(ys.max() + 1 - gy) + pad)
         cut = (round(gx) + reach_box[0], round(gy) + reach_box[1], round(gx) + reach_box[2], round(gy) + reach_box[3])
         if cut[0] < 0 or cut[1] < 0 or cut[2] > w or cut[3] > h:
@@ -261,8 +262,6 @@ def sheet(a):
         d = np.abs(wi - wo).max(axis=2)
         if (d[~in_cut] > 0).any():
             S.die(f'tick {m["tick"]}: {int((d[~in_cut] > 0).sum())} px differ outside the cut: the leaf would not show the whole of the look')
-        if m['listed'] and not (d > 0).any():
-            S.die(f'tick {m["tick"]}: the rules list the shape and the still equals its twin pixel for pixel')
         seen = d > C.SEEN
         c = {'tick': m['tick'], 'listedByTheRules': m['listed'], 'shareOfTheTickDrawnAt': 0, 'statedPlaceDrawnAtPx': [round(gx, 1), round(gy, 1)], 'pxPerL': k, 'statedReachPx': round(sh['r'] * k, 1),
              'pxThatDifferAtAll': int((d > 0).sum()), 'pxSeen': int(seen.sum()), 'pxSeenInsideTheStatedShape': int((seen & inside).sum()), 'sumOfChange': int(d[seen].sum()), 'greatestChangeOf255': int(d.max()),
@@ -287,6 +286,9 @@ def sheet(a):
 
     def close(tick, i, times):
         c = shown[tick][i]
+        if times == 0.5:
+            # a twin or a difference of a split strip: at half the size (a picture is drawn smaller than its file, never larger)
+            return np.asarray(Image.fromarray(c).resize((c.shape[1] // 2, c.shape[0] // 2), Image.LANCZOS))
         return c if times == 1 else np.repeat(np.repeat(c, times, axis=0), times, axis=1)
 
     cells.sort(key=lambda c: c['tick'])
@@ -312,6 +314,13 @@ def sheet(a):
     note = lambda c: (f'{c["pxSeen"]} px seen, {c["shareOfTheStrongestTick"] * 100:.0f} of 100 of the strongest tick, the greatest change {c["greatestChangeOf255"]} of 255'   # noqa: E731
                       + (f'; reach {c["farthestSeenPxAsAShareOfTheStatedReach"] * 100:.0f} of 100 of the stated; {c["shareOfTheSeenPxInsideTheStatedShape"] * 100:.0f} of 100 inside the stated shape' if c['pxSeen'] else ''))
     bands = [ticks[i:i + PER] for i in range(0, len(ticks), PER)]
+    part = ''
+    if a.of:
+        # a strip too long for one leaf under the cap of bytes: --of N leaves, this one the --leaf K; the measures are of the WHOLE strip on every leaf
+        n = -(-len(ticks) // a.of)
+        bands = [ticks[(a.leaf - 1) * n:a.leaf * n]]
+        part = f', leaf {a.leaf} of {a.of}, ticks {bands[0][0]} to {bands[0][-1]}'
+    lesser = 0.5 if a.of else None
     cw, ch = shown[ticks[0]][0].shape[1], shown[ticks[0]][0].shape[0]
     times = TIMES if max(cw, ch) <= SMALL else 1
     size_word = 'the window\'s own size (100 percent)' if times == 1 else f'{times} times the window\'s size, NOT smoothed'
@@ -321,9 +330,9 @@ def sheet(a):
     for band in bands:
         of = '' if len(bands) == 1 else f' Ticks {band[0]} to {band[-1]}.'
         rows.append((f'WHAT A PLAYER SEES, {size_word}, {cw}x{ch} px about the shape the rules state for {line["it"]}, every tick. WITH the look: THE GAME AS IT IS.{of}', [(word(by[t]) + '; ' + note(by[t]), close(t, 0, times)) for t in band]))
-        rows.append((f'THE SAME, WITHOUT (the dev page paints the shapes of the look `{line["look"]}` by nothing).{of}', [(f'tick {t}', close(t, 1, times)) for t in band]))
-        rows.append((f'WHERE THE TWO DIFFER: white = changed by more than {C.SEEN} of 255 inside the shape the rules state; pale grey = so changed outside it; dark grey = changed by less; the thin line = the edge of the stated shape; black = equal.{of}',
-                     [(f'tick {t}; {by[t]["pxThatDifferAtAll"]} px differ at all', close(t, 2, times)) for t in band]))
+        rows.append((f'THE SAME, WITHOUT (the dev page paints the shapes of the look `{line["look"]}` by nothing)' + (', at HALF the size' if lesser else '') + f'.{of}', [(f'tick {t}', close(t, 1, lesser or times)) for t in band]))
+        rows.append((f'WHERE THE TWO DIFFER: white = changed by more than {C.SEEN} of 255 inside the shape the rules state; pale grey = so changed outside it; dark grey = changed by less; the thin line = the edge of the stated shape; black = equal' + (' (at HALF the size)' if lesser else '') + f'.{of}',
+                     [(f'tick {t}; {by[t]["pxThatDifferAtAll"]} px differ' if lesser else f'tick {t}; {by[t]["pxThatDifferAtAll"]} px differ at all', close(t, 2, lesser or times)) for t in band]))
     shape_word = (f'a sector at the knight, {sh["r"]:.2f} L long, {math.degrees(2 * sh["halfAngle"]):.0f} degrees wide' if sh['kind'] == 'sector' else f'a circle at the knight, {sh["r"]:.2f} L in radius')
     ints = lambda key: ', '.join(str(c[key]) for c in differs_on)   # noqa: E731
     head = [
@@ -335,7 +344,7 @@ def sheet(a):
         'A STILL OF THIS PAGE IS DRAWN AT THE TICK\'S START (the share 0 of the tick, by the stills\' own facts): what moves, the knight and the camera too, stands where it stood a step before; a place the rules state is taken through the view of the step before. '
         f'On the rules\' tick the knight\'s ground point so drawn stands {by[first]["theKnightsGroundPointFromTheStatedPlacePx"][0]:+.1f}, {by[first]["theKnightsGroundPointFromTheStatedPlacePx"][1]:+.1f} px from the stated place (his step of that tick; in the game at most that, for the frames of one tick).',
         f'MEASURED on the stills themselves (read back from the drawn picture, not from the state). A pixel is SEEN where the still differs from its twin by more than {C.SEEN} of 255. The two differ on {len(differs_on)} ticks ({run[0]} to {run[-1]}'
-        f'{", ONE RUN" if one_run else ", NOT one run"}) and are equal pixel for pixel on the others; no pixel differs outside the cut on any tick. Tick by tick over that run: seen pixels ' + ints('pxSeen')
+        f'{", ONE RUN" if one_run else ", NOT one run"}) and are equal pixel for pixel on the others' + ('' if by[first]['pxThatDifferAtAll'] else f" (THE RULES' OWN TICK, {first}, AMONG THEM: at its start nothing of the look is drawn yet)") + f'; no pixel differs outside the cut on any tick. Tick by tick over that run: seen pixels ' + ints('pxSeen')
         + '; THE STRENGTH (their sum of change as a share of the strongest tick): ' + ', '.join(f'{c["shareOfTheStrongestTick"] * 100:.0f}' for c in differs_on) + ' of 100; the greatest change of 255: ' + ints('greatestChangeOf255')
         + f'. THE REACH (the farthest seen pixel from the stated place, as a share of the stated reach, {by[first]["statedReachPx"]:g} px): ' + ', '.join(f'{c["farthestSeenPxAsAShareOfTheStatedReach"] * 100:.0f}' for c in seen_on)
         + ' of 100. THE NEAR END (the gap from the stated place under which a twentieth of the seen pixels lie, as a share of the stated reach; 0 = at the knight\'s ground point): ' + ', '.join(f'{c["nearEndOfItsBodyAsAShareOfTheStatedReach"] * 100:.0f}' for c in seen_on)
@@ -344,18 +353,18 @@ def sheet(a):
         + '; the knight\'s drawn ground point from it: ' + '; '.join(f'{c["theKnightsGroundPointFromTheStatedPlacePx"][0]:+.1f}, {c["theKnightsGroundPointFromTheStatedPlacePx"][1]:+.1f}' for c in seen_on) + '. '
         + (f'No two cuts with the look are equal (the least pair by {least} px).' if least is not None else ''),
         S.LINE, R.GUARD]
-    title = f'DUSK KNIGHT. {line["what"]}, EVERY TICK OF ONE. a working look, the game as it is (O1147)'
+    title = f'DUSK KNIGHT. {line["what"]}, EVERY TICK OF ONE{part.upper()}. a working look, the game as it is (O1147)'
     if ImageDraw.Draw(Image.new('RGB', (8, 8))).textlength(title, font=S.label_font(21, True)) > C.im_width(rows) - 44:
         S.die('the title runs past the leaf')
     im = S.build_sheet(title, head, rows, ['WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number): ' + a.faults])
     S.OUT = folder / 'leaves' if a.look else ROOT / 'assets-src' / line['part'] / 'proof'
     S.OUT.mkdir(parents=True, exist_ok=True)
-    name, size = S.save(im, f'Dusk Knight - {line["name"]} at stage {m0["stage"]}, every tick of one from {ticks[0]}, with and without, {LEVELS.get(m0["level"], m0["level"]).split(" (")[0]}, {C.WINDOWS[win]}, the page of {head_sha[:8]} - main {a.main[:8]}')
-    out = {'main': a.main, 'page': head_sha, 'made': made, 'picks': {'BEFORE': BEFORE, 'AFTER': AFTER, 'PAD': PAD, 'TIMES': TIMES, 'SMALL': SMALL, 'PER': PER, 'ROOM': ROOM, 'KNIGHT': KNIGHT, 'POINTS': POINTS, 'SEEN': C.SEEN, 'EDGE': C.EDGE},
+    name, size = S.save(im, f'Dusk Knight - {line["name"]} at stage {m0["stage"]}, every tick of one from {ticks[0]}, with and without, {LEVELS.get(m0["level"], m0["level"]).split(" (")[0]}, {C.WINDOWS[win]}{part}, the page of {head_sha[:8]} - main {a.main[:8]}')
+    out = {'main': a.main, 'page': head_sha, 'made': made, 'picks': {'BEFORE': BEFORE, 'AFTER': AFTER, 'PAD': PAD, 'ROUND': ROUND, 'TIMES': TIMES, 'SMALL': SMALL, 'PER': PER, 'ROOM': ROOM, 'KNIGHT': KNIGHT, 'POINTS': POINTS, 'SEEN': C.SEEN, 'EDGE': C.EDGE},
            'ride': {k: book[k] for k in ('counts', 'fit', 'keptTicks', 'keptBy')}, 'moments': moments, 'cells': cells, 'theTwoDifferOnTicks': run, 'oneRun': one_run, 'leastPxBetweenTwoCutsWith': least,
            'leaf': {'file': name, 'bytes': size}, 'faults': a.faults}
     if not a.look:
-        path = S.OUT / f'{line["id"]}-strip-stage-{m0["stage"]}-{win}-{head_sha[:8]}.measures.json'
+        path = S.OUT / (f'{line["id"]}-strip-stage-{m0["stage"]}-{win}-{head_sha[:8]}' + (f'-leaf-{a.leaf}-of-{a.of}' if a.of else '') + '.measures.json')
         if path.exists():
             S.die(f'{path} stands: a record of a leaf is not written over')
         path.write_text(json.dumps(out, indent=1) + '\n')
@@ -377,6 +386,8 @@ def main():
     s.add_argument('--dir', required=True)
     s.add_argument('--main', required=True)
     s.add_argument('--look', action='store_true')
+    s.add_argument('--of', type=int, default=0)
+    s.add_argument('--leaf', type=int, default=1)
     s.add_argument('--faults', default='NOT YET LOOKED AT.')
     a = ap.parse_args()
     if a.cmd == 'pick':
