@@ -242,10 +242,23 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     const picturesOf = ([k, , shaded]) => picturesOver(j, shaded >= 0 ? shaded : items.length, k.ink[0], k.ink[2], k.ink[1], k.ink[3], cr, true);
     const laid = groups.map((g) => {
       const over = g.words.flatMap(picturesOf);
-      return { bare: over.length === 0, control: over.some((p) => kindOf(p) === 'plate'), x0: Math.min(...g.words.map(([k]) => k.ink[0])), x1: Math.max(...g.words.map(([k]) => k.ink[2])),
-        y0: Math.min(g.y0, ...over.map((p) => p.rect.y)), y1: Math.max(g.y1, ...over.map((p) => p.rect.y + p.rect.height)) };
+      return { bare: over.length === 0, control: over.some((p) => kindOf(p) === 'plate'), x0: Math.min(...g.words.map(([k]) => k.ink[0])), x1: Math.max(...g.words.map(([k]) => k.ink[2])), over, g };
     });
-    const beside = (a, b) => a.bare && !b.bare && !b.control && (a.x1 <= b.x0 || b.x1 <= a.x0) && Math.min(groups[laid.indexOf(a)].y1, b.y1) - Math.max(groups[laid.indexOf(a)].y0, b.y0) > ONE_ROW_SHARE * (groups[laid.indexOf(a)].y1 - groups[laid.indexOf(a)].y0);
+    // A PICTURE ON THE BARE WORD'S OWN ROW (row O3288: the Pause's Build, a name over its pips, the rank's word beside the pips; MEASURED by floor reader 9 on the
+    // built page of main e6621f0f, Dec 11, 2026, the upright phone at Text 100: the short name "Censer" ends left of the word beside the pips and was read alone,
+    // 13.3 px low, its row's other words alone 29 px low, where the row of "Greatsword", the same form with the same readings apart, was read together at 0). A
+    // picture that shares its rows with the bare word as the words of one row do (`ONE_ROW_SHARE` of the lower of the two) stands ON THAT WORD'S ROW: it is no
+    // picture of the word over or under it, which is then a line over or under that row, and the two are lines of the plate, as they are where the name is longer.
+    // What is left to the other word is its own: a picture clear over or under it that shares no row so with the bare word (the pips over a price) is one thing
+    // with it standing up, and the bare word stands beside the two as before.
+    const onRowOf = (p, g) => Math.min(p.rect.y + p.rect.height, g.y1) - Math.max(p.rect.y, g.y0) > ONE_ROW_SHARE * Math.min(p.rect.height, g.y1 - g.y0);
+    const beside = (a, b) => {
+      if (!a.bare || b.bare || b.control || !(a.x1 <= b.x0 || b.x1 <= a.x0)) return false;
+      const own = b.over.filter((p) => !onRowOf(p, a.g));
+      if (own.length === 0) return false;
+      const y0 = Math.min(b.g.y0, ...own.map((p) => p.rect.y)); const y1 = Math.max(b.g.y1, ...own.map((p) => p.rect.y + p.rect.height));
+      return Math.min(a.g.y1, y1) - Math.max(a.g.y0, y0) > ONE_ROW_SHARE * (a.g.y1 - a.g.y0);
+    };
     // The lines of the container: its rows, less each row that stands beside another (counted once, with the row it stands beside).
     const lines = groups.length - laid.filter((a) => laid.some((b) => b !== a && beside(a, b))).length;
     for (let g = groups.length - 1; g >= 0; g -= 1) {
