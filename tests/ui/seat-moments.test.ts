@@ -28,7 +28,8 @@ import { compose, type Composed, type Item } from '../../src/ui/compose';
 import { addressOf, COMMITTED, lay, readRegister, wellOf, type KitRegister, type Piece, type SeatWord } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import type { Kit } from '../../src/ui/paint';
-import { growOf, HAIR_PX, seatIn, seatOf, wordFrom, type SeatOf } from '../../src/ui/seat';
+import { GAP_YIELDS, growOf, HAIR_PX, seatIn, seatOf, wordFrom, type SeatOf } from '../../src/ui/seat';
+import { tallOn } from './seat-tall';
 import { capsOf, faceEnds, paintedClear, wordInk } from '../../src/ui/strip-words';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family, Rect } from '../../src/ui/window-rule';
@@ -212,12 +213,17 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
     const of = seatOf(register)!;
     const RULE = `${of.part}:rule`;
     const faults: string[] = [];
-    const count = { files: 0, plates: 0, lines: 0, moved: 0, smaller: 0, smallerToday: 0, under: 0, led: 0, parted: 0, edges: 0, grown: 0, pushed: 0, held: 0, heldLines: 0, onRivet: 0, byRivet: 0, fittedLines: 0 };
+    const count = { files: 0, plates: 0, lines: 0, moved: 0, smaller: 0, smallerToday: 0, under: 0, led: 0, parted: 0, edges: 0, grown: 0, pushed: 0, held: 0, heldLines: 0, onRivet: 0, byRivet: 0, fittedLines: 0, ownRoomLines: 0, yielded: 0, byRows: 0 };
     /** THE ROOM AFTER THE RULE: the pushed words the room to the face's end does not hold at their size (laid as before), by window and word; how far the held ones stand from where the room to their box's end laid them, how far their ink's middle (and their lines') stands from the room's, and the least ground between an ink's end and what is painted on the face at its capitals' rows (a rivet), all in px of the family's own window. */
     const notHeld = new Map<string, number>();
     const cases = new Map<string, number>();
     const byRivet = new Map<string, number>();
     const fitted = new Map<string, number>();
+    /** The lines at their size that their own room holds back from the middle of their word's room, by what is said of them. */
+    const ownRoom = new Map<string, number>();
+    /** The words the gap after the rule yields to, and those whose own rows end their room, by what is said of them. */
+    const yieldedAt = new Map<string, number>();
+    const byRows = new Map<string, number>();
     const roomFaults: string[] = [];
     /** THE LINE THE RULE PUSHES UNDER A WORD IT DOES NOT: those judged, by window and plate, and their faults. */
     const pushedLines = new Map<string, number>();
@@ -274,9 +280,11 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
       for (const { item, plate } of wanted) {
         count.plates += 1;
         const on = plate.rect;
-        const laid = seatIn(on, of, HAIR_PX);
+        // The seat's lengths along the plate are reckoned from the plate without what a second line under its word adds (row O3220; tests/ui/seat-tall.ts).
+        const tall = tallOn(items, plate, of);
+        const laid = seatIn(on, of, HAIR_PX, tall);
         const who = `${name}: "${item.text}"`;
-        if (growOf(of.seat, on) > 1) count.grown += 1;
+        if (growOf(of.seat, { ...on, height: tall }) > 1) count.grown += 1;
         if (!within(laid.seat, on)) faults.push(`${who}: the socket ${JSON.stringify(laid.seat)} is not inside its plate ${JSON.stringify(on)}`);
         if (!within(laid.rule, on)) faults.push(`${who}: the rule is not inside its plate`);
         if (laid.rule.x < right(laid.seat) - FINE) faults.push(`${who}: the rule stands on the socket`);
@@ -295,12 +303,11 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
         const icon = drawn[at + 1];
         if (icon === undefined || icon.label === RULE || isA(icon, pixi.Text)) faults.push(`${who}: no icon drawn after the socket`);
         else if (isA(icon, pixi.Sprite) && !within({ x: icon.x, y: icon.y, width: icon.width, height: icon.height }, laid.seat, WHOLE_PX)) faults.push(`${who}: the icon is not inside the socket`);
-        if (icon !== undefined && item.icon !== undefined) sizes.set(`${held.file.shape}, ${item.icon.piece.part} on ${(plate.kind !== 'text' ? plate.piece?.part : undefined) ?? ''} ${on.height.toFixed(1)} px high`, `grown ${growOf(of.seat, on).toFixed(2)}, socket ${laid.seat.width.toFixed(1)} px, its left edge ${(laid.seat.x - on.x).toFixed(1)} px from the plate's, icon ${Math.max(icon.width, icon.height).toFixed(1)} px in it, ${item.icon.h.toFixed(1)} px as laid today`);
+        if (icon !== undefined && item.icon !== undefined) sizes.set(`${held.file.shape}, ${item.icon.piece.part} on ${(plate.kind !== 'text' ? plate.piece?.part : undefined) ?? ''} ${on.height.toFixed(1)} px high`, `grown ${growOf(of.seat, { ...on, height: tall }).toFixed(2)}, socket ${laid.seat.width.toFixed(1)} px, its left edge ${(laid.seat.x - on.x).toFixed(1)} px from the plate's, icon ${Math.max(icon.width, icon.height).toFixed(1)} px in it, ${item.icon.h.toFixed(1)} px as laid today`);
         const text = drawn.find((node, i) => i > at && node.label === `word:${item.text}`);
         if (text === undefined) { faults.push(`${who}: no word drawn after the socket`); continue; }
         const box: Rect = { x: text.x, y: text.y, width: text.width, height: text.height };
         if (box.x < right(laid.rule)) faults.push(`${who}: the word starts at ${box.x}, on the rule that ends at ${right(laid.rule)}`);
-        if (box.x < laid.from - WHOLE_PX) faults.push(`${who}: the word starts at ${box.x}, nearer the rule than its gap (${laid.from})`);
         if (right(box) > right(on) + WHOLE_PX) faults.push(`${who}: the word ends at ${right(box)}, outside its plate (${right(on)})`);
         if (box.y < on.y - WHOLE_PX || bottom(box) > bottom(on) + WHOLE_PX) faults.push(`${who}: the word stands over or under its plate`);
         const fit = fitOf.get(item.text) ?? 1;
@@ -334,6 +341,22 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
         };
         /** The rows the body of a drawn word's capitals stands in, about the middle of its box (as the pushed word's are read below). */
         const capRows = (node: { y: number; height: number }, size: number, weight: number): [number, number] => { const caps = capsOf(size, weight) ?? node.height; const middle = node.y + node.height / 2; return [middle - caps / 2, middle + caps / 2]; };
+        /** Where the face itself ends in every row from `top` to `foot`: its own shape (a cut corner) and what is painted on it alike. */
+        const faceIn = (top: number, foot: number): number => {
+          const clear = laidPlate !== null ? paintedClear(laidPlate, on, { kind: 'plate', left: 0, right: 0 }) : null;
+          if (clear === null || clear.kind !== 'plate' || clear.faceAt === undefined) return Number.POSITIVE_INFINITY;
+          let end = Number.POSITIVE_INFINITY;
+          for (let row = Math.max(Math.floor(on.y), Math.floor(top)); row < foot && row < on.y + on.height; row += 1) end = Math.min(end, right(on) - clear.faceAt(row - on.y, row + 1 - on.y).right);
+          return end;
+        };
+        // THE GAP YIELDS TO THE PLATE'S WORD (src/ui/paint.ts `wordRoom`, row O3220): a word at its size that the room between the gap and the face's end in its own
+        // capitals' rows does not hold starts nearer the rule by what lacks, no more than `GAP_YIELDS` of the gap, and ends where the face is clear. Any other word that
+        // starts nearer the rule than its gap is a fault.
+        const gap = laid.from - right(laid.rule);
+        const rowsEnd = faceIn(...capRows(box, item.sizePx * fit, item.weight));
+        const yielded = box.x < laid.from - WHOLE_PX && fit >= 1 - FINE && box.x >= laid.from - gap * GAP_YIELDS - WHOLE_PX && Math.abs(right(box) - rowsEnd) <= WHOLE_PX;
+        if (box.x < laid.from - WHOLE_PX && !yielded) faults.push(`${who}: the word starts at ${box.x}, nearer the rule than its gap (${laid.from})`);
+        if (yielded) { count.yielded += 1; yieldedAt.set(`${held.file.shape}, "${item.text}" on ${(plate.kind !== 'text' ? plate.piece?.part : undefined) ?? ''}: ${box.width.toFixed(1)} px wide, the room to the face's end in its rows ${(rowsEnd - laid.from).toFixed(1)} px, the gap ${gap.toFixed(1)} px yields ${(laid.from - box.x).toFixed(1)}`, (yieldedAt.get(`${held.file.shape}, "${item.text}" on ${(plate.kind !== 'text' ? plate.piece?.part : undefined) ?? ''}: ${box.width.toFixed(1)} px wide, the room to the face's end in its rows ${(rowsEnd - laid.from).toFixed(1)} px, the gap ${gap.toFixed(1)} px yields ${(laid.from - box.x).toFixed(1)}`) ?? 0) + 1); }
         const pushed = item.align === 'center' && own < laid.from - FINE;
         let wordMid: number | null = null;
         let wordEnd: number | null = null;
@@ -380,13 +403,22 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
             const inked = ink === null ? box.width : box.width - ink.left - ink.right;
             // THE RIVET ENDS THE ROOM AT EVERY TEXT SIZE (the lead's ruling of Dec 8, 2026, 1:54 AM MT, (b): "on a plate whose face bears a picture in the rows of the word ... one rule and no case by size"), where that room holds the word at its size; one it does not hold is counted and named, not moved.
             const rivet = stud < to! && box.width <= stud - laid.from + FINE;
-            const roomEnd = rivet ? stud : to!;
+            let roomEnd = rivet ? stud : to!;
+            let roomFrom = laid.from;
+            // THE WORD'S OWN ROWS END THE ROOM (src/ui/paint.ts `wordRoom`, row O3220): where its ink, set in the middle of that room, would end past the face's end in the rows
+            // of its capitals (`end`: a cut corner, a rivet), the room ends there where that holds the word at its size; where it does not and the gap yields, the word fills
+            // the room from where it starts to that end.
+            if (end < roomEnd && Math.max(laid.from, (laid.from + roomEnd - box.width) / 2 - lean) + box.width - (ink?.right ?? 0) > end + FINE) {
+              if (box.width <= end - laid.from + FINE) { roomEnd = end; count.byRows += 1; byRows.set(here, (byRows.get(here) ?? 0) + 1); }
+              else if (yielded) [roomFrom, roomEnd] = [end - box.width, end];
+            }
             if (rivet) { count.byRivet += 1; byRivet.set(here, (byRivet.get(here) ?? 0) + 1); rivetIn.set(name, (rivetIn.get(name) ?? 0) + 1); after.rivetGround = Math.min(after.rivetGround, stud - (box.x + box.width - (ink?.right ?? 0))); }
-            else if (stud < to!) pastRivet.set(`${here}: ${box.width.toFixed(1)} px wide, the room to the rivet ${(stud - laid.from).toFixed(1)} px`, (pastRivet.get(`${here}: ${box.width.toFixed(1)} px wide, the room to the rivet ${(stud - laid.from).toFixed(1)} px`) ?? 0) + 1);
-            const off = box.x + box.width / 2 + lean - (laid.from + roomEnd) / 2;
+            else if (stud < to! && !yielded) pastRivet.set(`${here}: ${box.width.toFixed(1)} px wide, the room to the rivet ${(stud - laid.from).toFixed(1)} px`, (pastRivet.get(`${here}: ${box.width.toFixed(1)} px wide, the room to the rivet ${(stud - laid.from).toFixed(1)} px`) ?? 0) + 1);
+            // (A word the gap yields to fills its room: its box is the room, and is held so above.)
+            const off = yielded ? 0 : box.x + box.width / 2 + lean - (roomFrom + roomEnd) / 2;
             after.off = Math.max(after.off, Math.abs(off));
             if (Math.abs(off) > WHOLE_PX) roomFaults.push(`${who}: pushed by the rule, the middle of its ink stands ${off.toFixed(2)} px from the middle of the room between the rule's gap (${laid.from.toFixed(1)}) and the end of its plate's face (${to!.toFixed(1)}${rivet ? `; a rivet in its rows, the face clear to ${stud.toFixed(1)}` : ''}); it starts at ${box.x.toFixed(1)}, ${box.width.toFixed(1)} px wide, its ink ${inked.toFixed(1)}, the face clear in its capitals' rows to ${end.toFixed(1)}`);
-            wordMid = laid.from + (roomEnd - laid.from) / 2;
+            wordMid = roomFrom + (roomEnd - roomFrom) / 2;
             wordEnd = roomEnd;
           }
         }
@@ -409,6 +441,12 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
               count.fittedLines += 1;
               const what = `${here}, the line "${other.text}": made ${(lineFit * 100).toFixed(1)} percent of its size by its own room after the rule (${laid.from.toFixed(1)} to ${right(other.rect).toFixed(1)}), which it fills; its middle ${(line.x + line.width / 2 - wordMid).toFixed(1)} px from its word's room's`;
               fitted.set(what, (fitted.get(what) ?? 0) + 1);
+            } else if (line.x + line.width / 2 < wordMid && Math.abs(line.x + line.width - right(other.rect)) <= WHOLE_PX) {
+              // A LINE ITS OWN ROOM HOLDS BACK (row O3220, the plates grown for a second line): at its size, it ends at its own room's end and so stands left of the room's
+              // middle; no line ends past the room the planning gives it. Counted and named, not judged by its ink; the clause after this one holds that it went as far as its room lets it.
+              count.ownRoomLines += 1;
+              const what = `${here}, the line "${other.text}": at its size, it ends at its own room's end (${right(other.rect).toFixed(1)}); its middle ${(line.x + line.width / 2 - wordMid).toFixed(1)} px from its word's room's`;
+              ownRoom.set(what, (ownRoom.get(what) ?? 0) + 1);
             } else {
               count.heldLines += 1;
               byInk = true;
@@ -425,6 +463,8 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
           const pushedAlone = !pushed && faceEnd !== null && item.align === 'center' && other.align === 'center' && Math.abs(mid(other.rect).x - mid(item.rect).x) < WHOLE_PX
             && other.rect.x + (other.rect.width - line.width) / 2 < laid.from - FINE && (fitOf.get(other.text) ?? 1) >= 1 - FINE && line.width <= Math.min(right(other.rect), faceEnd) - laid.from + FINE;
           if (pushedAlone) {
+            // Judged here by their ink on one middle, the two are not judged again by their boxes as laid (the planning's rooms of a grown plate stand half a point apart; row O3220).
+            byInk = true;
             const where = `${held.screen}, ${here}`;
             pushedLines.set(where, (pushedLines.get(where) ?? 0) + 1);
             const stud = Math.min(studIn(...capRows(box, item.sizePx * fit, item.weight)), studIn(...capRows(line, other.sizePx, other.weight)));
@@ -451,7 +491,10 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
             const [less, room] = line.x - lineOwn < box.x - own ? [{ x: line.x, width: line.width }, other.rect] : [box, item.rect];
             // It went as far as the room after the rule lets it: to the end of the plate's face where that room holds it, else to its own room's end.
             const ends = [right(room), ...(holdsIt(less.width) ? [Math.min(right(room), to!)] : []), ...(wordEnd !== null && less === box ? [wordEnd] : [])];
-            if (ends.some((one) => Math.abs(less.x + less.width - one) <= WHOLE_PX)) count.parted += 1;
+            // A line its own room after the rule makes smaller fills that room, from the rule's gap to its end, whatever room its word stands in the middle of (row O3220: on a
+            // plate grown for a second line the word's rows end its room before the line's own ends).
+            const fills = (fitOf.get(other.text) ?? 1) < 1 - FINE && Math.abs(line.x - laid.from) <= WHOLE_PX && Math.abs(line.x + line.width - right(other.rect)) <= WHOLE_PX;
+            if (fills || ends.some((one) => Math.abs(less.x + less.width - one) <= WHOLE_PX)) count.parted += 1;
             else faults.push(`${who}: the line "${other.text}" stands ${apart.toFixed(1)} px from its word's middle, ${apartToday.toFixed(1)} as laid, and the one moved less has room left`);
           }
         });
@@ -472,6 +515,9 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
     console.log(`the seat's room: the least clear ground is ${after.ground.toFixed(1)} px, in ${after.groundAt}; in a room a rivet ends, ${Number.isFinite(after.rivetGround) ? after.rivetGround.toFixed(1) : 'none'}`);
     for (const [where, n] of [...pastRivet].sort()) console.log(`the seat's room: NOT HELD BEFORE THE RIVET ${where}: ${n} files`);
     for (const [where, n] of [...fitted].sort()) console.log(`the seat's room: LINE FITTED ${where}: ${n} files`);
+    for (const [where, n] of [...yieldedAt].sort()) console.log(`the seat's room: THE GAP YIELDS (${count.yielded} in all) ${where}: ${n} files`);
+    for (const [where, n] of [...byRows].sort()) console.log(`the seat's room: BY ITS OWN ROWS (${count.byRows} in all) ${where}: ${n} files`);
+    for (const [where, n] of [...ownRoom].sort()) console.log(`the seat's room: LINE HELD BACK BY ITS OWN ROOM (${count.ownRoomLines} in all) ${where}: ${n} files`);
     for (const [where, n] of [...cases].sort()) console.log(`the seat's room: PUSHED ${where}: ${n} files`);
     for (const [where, n] of [...notHeld].sort()) console.log(`the seat's room: NOT HELD ${where}: ${n} files`);
     for (const [where, size] of [...sizes].sort()) console.log(`the seat: SIZE ${where}: ${size}`);
