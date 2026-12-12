@@ -22,7 +22,7 @@ import { ELITE_RATE } from './elite';
 import { Loops, isLoop } from './loops';
 import type { Stoppable } from './loops';
 import { waitsForGate } from './gate';
-import { isTrack } from './tracks';
+import { afterStinger, isStinger, isTrack } from './tracks';
 import { Varier, oneAThing } from './vary';
 
 /** The faces of Web Audio the engine uses. An AudioContext, a GainNode and an AudioBufferSourceNode fit them. */
@@ -158,6 +158,7 @@ const BUFFER_BEGINS_S = 0;
 
 /** No takes, the place of the first take among those handed, and the step to the take after one: counts, not numbers of the game. */
 const NO_TAKES = 0;
+const NO_STINGS = 0;
 const FIRST_TAKE = 0;
 const NEXT_TAKE = 1;
 
@@ -233,6 +234,8 @@ export class SoundEngine {
   private dulled = false;
   /** The voice of a track played once that sounds, with its cue (`only`); none while no such track sounds. */
   private once: { cue: string; source: SourceLike } | null = null;
+  /** The voices of the music list's stingers that sound (`sting`). */
+  private readonly stings = new Set<SourceLike>();
   /**
    * The cues that wait for the gate (src/sound/gate.ts), each with the audio context's time at its last asking
    * (none where the context tells none) and whether it was asked low.
@@ -625,6 +628,9 @@ export class SoundEngine {
   // the audio context's own time, read when the end comes. A browser whose volume knows no ramp, or whose
   // context tells no time, ends the loop at once, as before. To undo: `end` below.
   private loopVoice(cue: string): Stoppable | null {
+    // "After the stinger the screen's own piece plays" (l.189): a track the list puts after a stinger gets no
+    // voice while a stinger sounds. It stays asked for, and `sting` gives it its voice.
+    if (this.stings.size > NO_STINGS && afterStinger(cue)) return null;
     const source = this.voice(cue, true);
     if (source === null) return null;
     return { stop: () => this.end(source, cue) };
@@ -678,6 +684,27 @@ export class SoundEngine {
     this.once = { cue, source };
     source.onended = (event: never) => {
       if (this.once?.source === source) this.once = null;
+      return before?.(event);
+    };
+  }
+
+  /**
+   * A stinger of the music list has its voice: "After the stinger the screen's own piece plays and keeps playing
+   * while the screen is up" (game-plan/SOUND.md l.189). While it sounds a track the list puts after a stinger is
+   * given no voice (`loopVoice`); when the browser says the stinger's voice is over, and no other stinger sounds,
+   * the track that was asked for gets its voice.
+   */
+  // PICK (the list calls them "the clear stinger" and "the defeat stinger", names and not ids, and two rows are
+  // stingers of a clear): the track waits for any stinger of the music list that sounds. To undo: a table of the
+  // names, asked here.
+  // PICK (the plan says "after" and no time): a stinger is over when the browser says its voice is, as `sole` and
+  // `keep` know of theirs; no clock is read and no length of a file. A track that waits is asked for as a loop
+  // before its file is: what ends it meanwhile ends the asking. To undo: this method and its line in `fire`.
+  private sting(source: SourceLike): void {
+    const before = source.onended;
+    this.stings.add(source);
+    source.onended = (event: never) => {
+      if (this.stings.delete(source)) this.fill();
       return before?.(event);
     };
   }
@@ -849,6 +876,7 @@ export class SoundEngine {
     if (voice === null) return false;
     this.keep(cue, voice, facts);
     if (isTrack(cue)) this.sole(cue, voice);
+    if (isStinger(cue)) this.sting(voice);
     return true;
   }
 

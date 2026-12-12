@@ -39,3 +39,22 @@ export function oneTrack(cues: readonly string[], supplied: ReadonlySet<string> 
   }
   return out;
 }
+
+/** The music list by cue, as the data reads it. */
+const rows = musicList as Record<string, Record<string, string | number | null>>;
+
+/** True for a stinger of the music list (game-plan/SOUND.md section 7): a row of it that is no track. */
+export const isStinger = (cue: string): boolean => Object.hasOwn(rows, cue) && !isTrack(cue);
+
+/** The words of the music list's column `where` for a track that plays after a stinger ("after the clear stinger"). */
+const AFTER_A_STINGER = /\bafter the [a-z]+ stinger\b/;
+
+/**
+ * True for a track the music list puts after a stinger: "After the stinger the screen's own piece plays and keeps
+ * playing while the screen is up" (game-plan/SOUND.md l.189). The engine gives such a track no voice while a
+ * stinger sounds (src/sound/engine.ts, `sting`).
+ */
+// PICK (l.189 names the two tracks of today by id; the list says it of each in its own row, "While the Victory
+// screen is up, after the clear stinger"): the row's words are read and no id is typed, so a track the list puts
+// after a stinger tomorrow waits too. To undo: this reader, and its line in the engine's `loopVoice`.
+export const afterStinger = (cue: string): boolean => isTrack(cue) && AFTER_A_STINGER.test(String(rows[cue]?.['where']));
