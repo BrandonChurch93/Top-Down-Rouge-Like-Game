@@ -89,6 +89,13 @@ export interface SoundBudget {
    * name for it (GateBudget); with none it waits for as long as the cover lies (src/sound/engine.ts, `lift`).
    */
   gateWaitS?: number;
+  /**
+   * "The game's sound fades ... before the ad shows, and resumes when it closes", "they fade out in about 0.2
+   * seconds and come back the same way" (l.218): the time, in seconds of the audio context's own time, in which
+   * the master volume runs to nothing under a cover and back to the setting's share after it. The data holds no
+   * name for it (GateBudget); with none the cover cuts at once and is back at once (src/sound/engine.ts, `turn`).
+   */
+  coverFadeS?: number;
 }
 
 /** The things of the budget the plan gives no number yet: the data owes each, under a name its builder has given. */
@@ -100,12 +107,13 @@ export type ToComeBudget = 'masterPeakDb';
 /** The two fades of a change of track, which the plan gives no number: its builder has named each for the data. */
 export type FadeBudget = 'musicFadeInS' | 'musicFadeOutS';
 /**
- * The thing of the budget the plan gives a number and the data no name, its builder none yet (his mail of Dec 12,
- * 2026, 5:03 AM MT: "OWED, not given"): no table holds it and the plan's budget hands none, until he names it.
+ * The things of the gate the data holds no name for, its builder none yet (his mail of Dec 12, 2026, 5:03 AM MT,
+ * of the wait: "OWED, not given"; the fade asked of him at 5:21 AM MT): no table holds them and the plan's
+ * budget hands none, until he names each.
  */
 // PICK (game-plan/SOUND.md l.218; no name stands, and none is made up here): the thing is a field of the budget
 // that only a budget made by hand fills. To undo, the day the name stands: its row in a table as BUDGET_FADES'.
-export type GateBudget = 'gateWaitS';
+export type GateBudget = 'gateWaitS' | 'coverFadeS';
 
 /**
  * The name of the plan's value each thing of the budget is read by: the values of the plan's prose the data holds

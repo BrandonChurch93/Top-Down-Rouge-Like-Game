@@ -189,6 +189,8 @@ export class SoundEngine {
    * (none where the context tells none) and whether it was asked low.
    */
   private readonly waiting = new Map<string, { at: number | undefined; low: boolean }>();
+  /** True while the master volume goes a way it was told as a line (`turn`): out under a cover, or back after it. */
+  private lined = false;
   private levels: SoundLevels;
 
   constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels(), readonly budget: SoundBudget = planBudget()) {
@@ -248,11 +250,57 @@ export class SoundEngine {
     if (context && context.state !== RUNNING) context.resume().catch(() => undefined);
   }
 
-  private set(): void {
+  /**
+   * The volumes are written. The master: on its way where the covers turned (`turned`: the first cover laid, the
+   * last one lifted); left alone where a cover or a lift changed nothing (`same`) and it goes a way told as a
+   * line; else written at once, to nothing under a cover and to the setting's share with none.
+   */
+  private set(how: 'turned' | 'same' | 'written' = 'written'): void {
     if (!this.buses) return;
-    this.buses.master.gain.value = this.covered ? SILENT : this.levels.masterPct / PERCENT;
+    if (how === 'turned') this.turn();
+    else if (!this.lined || (how === 'written' && !this.covered)) this.master();
     this.buses.sfx.gain.value = this.levels.sfxPct / PERCENT;
     this.music();
+  }
+
+  /** The master volume is written at once: nothing under a cover, the setting's share with none. No line goes on. */
+  private master(): void {
+    if (!this.buses) return;
+    const gain = this.buses.master.gain;
+    const now = this.now();
+    if (this.lined && now !== undefined) gain.cancelScheduledValues?.(now);
+    this.lined = false;
+    gain.value = this.covered ? SILENT : this.levels.masterPct / PERCENT;
+  }
+
+  /**
+   * The covers turned: "The game's sound fades ... before the ad shows, and resumes when it closes", "fade out
+   * ... and come back the same way" (game-plan/SOUND.md l.218). Where the budget hands the time of the fade the
+   * master volume runs from where it stands, in a straight line on the audio context's own time, to nothing under
+   * the cover and to the setting's share after it. With no time handed, a context that tells no time or a volume
+   * that knows no line, it is written at once.
+   */
+  // PICK (l.218 says "fades" and "come back the same way", and no shape): a straight line, from where the volume
+  // stands, so that a turn in the middle is no jump; one whole time for each way, and one time for both ways and
+  // for every cover. To undo: this method writes at once.
+  // PICK (l.218, "the engine is suspended before the ad shows"): nothing is awaited here. The engine tells the
+  // browser the line and returns; that the ad shows when the way out is done is the app's.
+  // PICK (the plan says not what a volume moved under a cover does to the fade): it does not stop the way out and
+  // is where the sound comes back to; moved on the way back it is written at once, as every move is (`set`).
+  private turn(): void {
+    if (!this.buses) return;
+    const gain = this.buses.master.gain;
+    const now = this.now();
+    const fadeS = this.budget.coverFadeS;
+    if (fadeS === undefined || now === undefined || !gain.setValueAtTime || !gain.linearRampToValueAtTime) {
+      this.master();
+      return;
+    }
+    const from = gain.value;
+    gain.cancelScheduledValues?.(now);
+    gain.setValueAtTime(from, now);
+    gain.linearRampToValueAtTime(this.covered ? SILENT : this.levels.masterPct / PERCENT, now + fadeS);
+    this.lined = true;
   }
 
   /**
@@ -355,15 +403,17 @@ export class SoundEngine {
 
   /** Something covers the whole screen: the game's sound is silent until every cover is off again. */
   cover(why: string = COVER.fullScreen): void {
+    const was = this.covered;
     this.covers.add(why);
     this.go();
-    this.set();
+    this.set(was ? 'same' : 'turned');
   }
 
   /** The cover is off: with no other cover left the sound is back as it was, and a sleeping context is woken. */
   uncover(why: string = COVER.fullScreen): void {
+    const was = this.covered;
     this.covers.delete(why);
-    this.set();
+    this.set(was && !this.covered ? 'turned' : 'same');
     if (this.covered) return;
     this.wake();
     this.lift();
