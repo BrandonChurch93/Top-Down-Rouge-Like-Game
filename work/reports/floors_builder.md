@@ -2,6 +2,21 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 7:05 PM MT: LOT IL DONE: 125 FILES RUN ALONE ON c8fa7029 (3,416 PASSED, 0 FAILED, 48 SKIPPED), 45 ROWS JUDGED, ONE FILE SENT TO THE KEEPER; THE PROBER'S LOOK: MY CLONE IS SHALLOW; THE REPORT ALONE MOVES
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- MEASURED: 125 files of 125, each alone, niced, one after another, 5:40 PM to 7:03 PM MT, nothing heavy beside them: 3,416 passed, 0 failed, 48 skipped (todo within; an `it.fails` counts as passed), exit 0 each. NOT RUN FOR THE TREE: none. A red on main that a row does not say: none. The longest: tests/sim/weapons/steel_pulse_loop.test.ts 912 s.
+- THE FILE: /tmp/LOT-IL-floors_builder-45-rows.txt (56 lines, 31,826 bytes, md5 edfc4ab5cb23cbc82da48f22a1fad054), sent HIGH to the keeper at 7:05 PM MT. 45 rows, a line a row: the counts of each file, whether the test HOLDS what the row says is left, what is left and whose, and the close. CLOSE YES 3: O31 (for the build), O444 (its owner's YES), O2712. CLOSE NO 42, the two marked rows (O969, O2253) among them by rule. I cured nothing and closed nothing.
+- ONE READING DIFFERS, row O2712: main's tests/sim/boss/breaker-la7.test.ts hands a count of digits on the nine lines (`CLOSE`, l.21) and no line hands NEAR (MEASURED by rg); 40 passed of 40. Floor reader 3's 6d49d1f2, listed to ride alone, is not under main (one compare at GitHub, 5:51 PM MT): by my reading it would lay the mend twice; the lead's to strike.
+- TWO LINES TIGHTENED: O1575 (my own YES for the build of 3:18 PM MT is NO in this lot: a picture's row, the look under the guard) and O2175 (floor reader 8's YES, my NO: the fault stands as built and the row keeps its cure).
+- ROW O3's FIGURE: the row says 28 skipped by design; the nine files skip 37 today, 36 of the row's kind in nine suites (run-clear and run-held are two suites more) and 1 that is row O4's: the keeper's to move.
+- THE PROBER'S LINE OF 6:47 PM MT (the lead's pr119 (6): no fetch with a depth; look once): `git rev-parse --is-shallow-repository` prints true on my seat, the shallow file holds 9 lines; said to him at 6:48 PM MT. Nothing changed in the clone. NO JOIN is made on this seat until his cure; a reading NOT UNDER, a count or a merge base read in my store is UNKNOWN until read at GitHub. The eight readings UNDER of LOT IB (row O2585) stand by his rule.
+- THE KEEPER'S LINE OF 6:54 PM MT (the lead's pm288 (8)): a new test file set in another owner's folder is said to that owner in one line at the push, with the path. Read; no such file is in hand.
+- NOT RUN: no whole npm test, no tsc (no .ts of mine moves), no build. NOT DONE: the ride of rule 28, f and h anew waits on the effects' painter's cure under main (fb57, fb65), and now on the prober's cure of the shallow clone before any join.
+- MANIFEST: src/data/MANIFEST.json does not move. No stored ride moves. No file of src or tests moves.
+- DISK: 2,135 MB free before the lot, 2087 MB free at 7:05 PM MT.
+
 ## Dec 11, 2026, 6:41 PM MT: LOT IL GOES ON: 92 OF 125 FILES RUN ALONE ON c8fa7029, NO RED SO FAR; THE REPORT ALONE MOVES
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
