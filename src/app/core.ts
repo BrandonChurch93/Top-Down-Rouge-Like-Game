@@ -288,8 +288,19 @@ export interface Core {
    * for the next step where the player's own switch is on, and nothing where it is off.
    */
   focusLost(): void;
-  /** The steering of the devices, on the grid of the contract; sent when it changes. */
+  /**
+   * The steering of the devices, on the grid of the contract; sent when it changes. After Controller lost is
+   * put away no steer is taken until one at rest was told (`steerWaits`).
+   */
   steer(x: number, y: number): void;
+  /**
+   * True from the clearing of Controller lost until a steer at rest is told (game-plan/GAME-PLAN-exact-rules.md
+   * l.193, I5: "Consume that action, flush steering and require neutral then a fresh movement when live"; the
+   * lead's ruling fr7r5 (2), row O3221: every steering device "steer[s] only after that device has been at rest
+   * once since the clearing and moves anew"). While it is true `steer` takes nothing but a rest. The page tells
+   * the rest of devices that are at rest and not the last used (src/app/steer-rest.ts).
+   */
+  steerWaits(): boolean;
   /**
    * The facing side the devices tell (R101, the input `face`: 1 right, -1 left; none takes it away); sent when
    * it changes. Which side is the page's (src/app/inputs/face.ts).
@@ -774,6 +785,8 @@ export function createCore(options: CoreOptions): Core {
   let lessonBefore: LessonNow | null = null;
   let steering = { x: 0, y: 0 };
   let steerSent = { x: 0, y: 0 };
+  /** Controller lost was put away and no steer at rest has been told since (`Core.steerWaits`; row O3221). */
+  let restOwed = false;
   /** The facing side told by the devices and the one the ride was last sent (R101); none: no side. */
   let facing: 1 | -1 | undefined;
   let faceSent: 1 | -1 | undefined;
@@ -1314,6 +1327,8 @@ export function createCore(options: CoreOptions): Core {
     endPacksRun();
     // A ride begun stands: no land is waited for any more and no plate stands (a tool's door may begin one over either).
     wanted = null; landAsked = false; plate = false;
+    // A ride begun waits for no rest of a ride before it (`Core.steerWaits`).
+    restOwed = false;
     sinceEnd = null;
     cutOff = false;
     returned = false;
@@ -2331,7 +2346,9 @@ export function createCore(options: CoreOptions): Core {
       // `B`, Back arrow, Android Back) clears the interruption cleanly and returns to the underlying screen
       // without leaking a second Back action into Pause or menus"). The keys' taker sends Escape, the
       // controller's Start and its B here as BACK (src/app/inputs/intents.ts `takeIntent`).
-      if (control === 'run.ctrl.lost_resume' || control === BACK) { ui.controllerLost = false; steering = { x: 0, y: 0 }; facing = undefined; return 'screen'; }
+      // "REQUIRE NEUTRAL THEN A FRESH MOVEMENT WHEN LIVE" (I5; the lead's ruling fr7r5 (2), row O3221): from here
+      // no steer is taken until one at rest was told (`steer`, `steerWaits`), whichever device tells it.
+      if (control === 'run.ctrl.lost_resume' || control === BACK) { ui.controllerLost = false; steering = { x: 0, y: 0 }; facing = undefined; restOwed = true; return 'screen'; }
       return 'none';
     }
     if (run.pause !== null) {
@@ -2873,6 +2890,13 @@ export function createCore(options: CoreOptions): Core {
     queued = later;
     // A replay plays its own inputs and no other: what the page gathered is dropped.
     if (playback) { held = []; steering = { ...steerSent }; facing = faceSent; }
+    // THE PAUSE'S CLOSE CLEARS OLD INPUT (game-plan/GAME-PLAN-exact-rules.md l.167, the Back table: "Pause | Same
+    // live ride | Resumes; clears old input"; l.147, I4: Escape, the controller's B, the Back arrow and Android
+    // Back "use the same route"): at the step that carries the Pause's resume to the rules, by whichever road
+    // it was asked (RESUME, the Pause's word, Back: each sends the one input), what was steered and faced
+    // before it is laid at rest, and goes to the rules BEFORE the resume, so the world's first step after the
+    // Pause moves by nothing told before it. What a device holds then, it tells anew at the next picture.
+    else if (state.run.pause !== null && !rideHeld() && held.some((body) => body.type === 'resume')) { steering = { x: 0, y: 0 }; facing = undefined; }
     if ((steering.x !== steerSent.x || steering.y !== steerSent.y) && state.run.end === null) {
       bodies.push({ type: 'steer', x: steering.x, y: steering.y });
       steerSent = { ...steering };
@@ -3602,7 +3626,12 @@ export function createCore(options: CoreOptions): Core {
     },
     holding: () => waits,
     focusLost,
-    steer(x, y) { steering = { x, y }; },
+    steer(x, y) {
+      // After Controller lost is put away: nothing but a rest is taken, and the rest ends the wait (row O3221).
+      if (restOwed) { if (x !== 0 || y !== 0) return; restOwed = false; }
+      steering = { x, y };
+    },
+    steerWaits: () => restOwed,
     face(side) { facing = side; },
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),

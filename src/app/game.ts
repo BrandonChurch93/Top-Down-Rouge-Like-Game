@@ -87,6 +87,7 @@ import { RUMBLE_SETTING, rumbler } from './inputs/rumble';
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
 import { playerStick, STICK_MODE, stickZoneTop } from './inputs/touch';
+import { SteerRest } from './steer-rest';
 import { stickDrawn, stickRest } from './stick-look';
 import { handShowFrame } from './hand-show';
 import { levelUpShow, levelUpShown } from './level-up-show';
@@ -591,6 +592,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const mouse: { at: { x: number; y: number } | null; held: boolean; out: boolean } = { at: null, held: false, out: false };
   /** The controller's right stick after its dead zone at the last read (null: no controller), and the facing side told last (R101). */
   let padAim: { x: number; y: number } | null = null;
+  /** The lean of the controller's stick or D-pad as last read; null: no controller is there (src/app/steer-rest.ts `Held.lean`). */
+  let padLean: { x: number; y: number } | null = null;
+  /** The steer the page's devices told last, and the rest owed for it (src/app/steer-rest.ts). */
+  const steerRest = new SteerRest();
+  /** A device of the page tells the core its steer: every telling of the page goes by here, so the rest owed is known. */
+  function steerTo(x: number, y: number): void {
+    steerRest.told(x, y);
+    core.steer(x, y);
+  }
   let faceWas: Side | undefined;
   let padSteered = false;
   /** A controller is attached, as last read; a key of a keyboard has been pressed on this page. */
@@ -1661,17 +1671,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     if (!found) {
       padAim = null;
+      padLean = null;
       // The controller went: no button of it lifts any more, so no press of it waits (row O2642; `PAD_SOURCES`).
       for (const source of PAD_SOURCES) lifts.drop(source);
-      if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') core.steer(0, 0); }
+      if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') steerTo(0, 0); }
       return;
     }
     const riding = ground() === 'ride';
     // The shoulders are the tabs' on every screen that holds tabs (src/app/inputs/intents.ts `tabbed`: GAME-PLAN-settings.md l.288, l.294, l.296, l.297).
     const read = pad.read(found, riding, tabbed(core.screen().id), core.bindings(), ground() === 'listen');
     padAim = read.aim;
+    padLean = read.steer;
     if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
-    if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
+    if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); steerTo(s.x, s.y); }
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
     if (read.intents.length > 0 && core.pressed()) for (const [n, i] of read.intents.entries()) {
       // A button's press on a card of the open hand (Confirm; a quick pick set on a button) waits for the lift
@@ -1687,7 +1699,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function steerFromKeys(): void {
     if (lastDevice !== 'keys') return;
     const s = steerOn(ground(), keys.steer());
-    core.steer(s.x, s.y);
+    steerTo(s.x, s.y);
   }
 
   /** The finger on the stick: its steer on the ride, none off it, as the keys and the controller. */
@@ -1700,7 +1712,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     if (lastDevice !== 'pointer' || stick.pointer === null) return;
     const s = steerOn(ground(), stick.steer());
-    core.steer(s.x, s.y);
+    steerTo(s.x, s.y);
   }
 
   /** Whether the mouse steers by the player's setting, and whether its left button must be held for it (GAME-PLAN-settings.md l.49, l.50). */
@@ -1714,15 +1726,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * steers (game-plan/SCREENS-run.md l.889: "pressing a movement key turns it to the caps and a mouse press
    * turns it back"); a finger on the stick is the touch's.
    */
-  function steerFromMouse(): void {
-    if (lastDevice !== 'pointer' || stick.pointer !== null || mouse.at === null || !mouseSteers()) return;
+  function steerFromMouse(): boolean {
+    if (lastDevice !== 'pointer' || stick.pointer !== null || mouse.at === null || !mouseSteers()) return false;
     const hold = mouseHolds();
     // The ride's lesson draws the mouse's own icon, by the way it steers (the device told: src/app/core.ts, deviceNow).
     core.setRideDevice(hold ? 'mouse_hold' : 'mouse_point');
     const state = core.state();
     const riding = state !== null && ground() === 'ride' && (!hold || mouse.held);
     const s = riding ? mouseSteer(groundOf(mouse.at, canvas, state.view), state.rider.pos, mouseRamp(core.data)) : { x: 0, y: 0 };
-    core.steer(s.x, s.y);
+    steerTo(s.x, s.y);
+    return s.x !== 0 || s.y !== 0;
   }
 
   /**
@@ -1747,7 +1760,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     pollPad();
     steerFromKeys();
     steerFromTouch();
-    steerFromMouse();
+    const mouseLeads = steerFromMouse();
+    // NO STEER STANDS THAT NO DEVICE HOLDS (exact-rules l.195, I6: "always clear stale input"; src/app/
+    // steer-rest.ts): each device above tells its steer only while it is the one used last, so a Move key lifted
+    // after a mouse's press was told to no one and the knight rode on. Where every device is at rest and a
+    // steer of the page still stands, or the core waits for a rest after Controller lost (row O3221), the rest
+    // is told here.
+    if (steerRest.owed({ keys: keys.steer(), thumb: stick.pointer !== null, lean: padLean, mouse: mouseLeads }, core.steerWaits())) steerTo(0, 0);
     tellFace();
   }
 
@@ -2051,7 +2070,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // The size is the one that stands as the finger lands: a row of Controls set since the window was last fitted counts.
       stick.fit(core.layout().scale * win.deviceScale);
       stick.begin(e.pointerId, p.x, p.y, stickRest(core.window(), core.layout()));
-      core.steer(0, 0);
+      steerTo(0, 0);
     }
   });
   /**
@@ -2200,7 +2219,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A finger that waited for the ride and lifted waits no more (row O1929).
     if (stick.pointer !== e.pointerId) { stick.lifted(e.pointerId); return; }
     stick.end();
-    core.steer(0, 0);
+    steerTo(0, 0);
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
@@ -2216,7 +2235,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (rest !== null) { rest = null; core.handLift(); }
     mouse.held = false;
     plinth.letGo();
-    core.steer(0, 0);
+    steerTo(0, 0);
   };
   /**
    * The window lost the focus while the page is still seen: the held input goes, and the rules are told a
