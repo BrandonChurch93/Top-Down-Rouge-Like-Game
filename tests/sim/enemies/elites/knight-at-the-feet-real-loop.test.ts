@@ -40,6 +40,26 @@
 // SAID IN THE LOG, held by no expect (the lead, Dec 9, 2026, 10:52 PM MT: "No cure: the game does what the
 // plans lines say"; a count held here would hold a thing the play review may change): each card he began,
 // the askings the rider stood at his feet, and those of them on which he played no card.
+//
+// THE ALPHA DIRE WOLF, THE KEEPER'S ROW O2499 (the third describe; the lead, Dec 9, 2026, 8:59 PM MT: "a knight
+// inside the Lunge's least range (1.10 L, l.108) meets no card; no cure now; a row to the keeper with your
+// measure ... for a play review"; his word on the Pack Snarl, Dec 9: "the Pack Snarl stays as built"). That
+// measure was of the bed of one elite, where the knight stands at his feet before any first card. On the real
+// loop a probe of the elites' builder showed otherwise (work/reports/elites_builder.md, ELITES 59, third:
+// "after his Lunge he plays Pack Snarl to a knight at 0.05 L"), held by no test, STATED. This describe holds
+// it: the Wolf as the three above (the first level of the data that sends him, the real modules, kept alive,
+// the bed's first seed, a view of 1 BY NAME, THE KNIGHT AT THE FEET alone, to the tick he is gone or WATCH_S
+// after he came).
+// HELD, as of the three: he comes; the knight does come nearer than every least range of his cards; no card
+// that names a least range begins with the rider nearer than it. HELD OF HIM ALONE: he is not silent to that
+// knight: after a card of his that names a least range (Triple Briar Lunge, game-plan/ENEMIES-elites.md
+// l.108, "Rider within 1.10 to 3.00 L") he begins a card that names none (Pack Snarl, l.119: its When asks a
+// regular inside its ring and the Lunge on cooldown, and no range to the rider), with the rider nearer than
+// every least range of his cards. The cards are found by what they name, not by a typed heading.
+// A PIN OF A SEEDED RIDE: Pack Snarl asks a walking or running Weald regular inside its ring (l.119), and
+// which stand there is the seed's and the weapons'. If a change of the weapons, the director or the level
+// moves the ride so that no such regular stands by him in the watch, this clause goes red with nothing wrong
+// in the elites: read the log's line of his cards first, then ride another of BED_SEEDS before any cure.
 import { describe, expect, it } from 'vitest';
 import { STEER_GRID, ZOOM_NONE, buildModules, createSim, levelId, ticksOf } from '../../../../src/sim/index';
 import type { InputBody, LevelData, RunStart, State } from '../../../../src/sim/index';
@@ -61,12 +81,16 @@ const SEED = BED_SEEDS[NONE];
 /** The first and the second of a pair (a steer's x and y) and the first of a list. Places, no number of the game. */
 const FIRST = 0;
 const SECOND = 1;
+/** The place after one of a list. A place, no number of the game. */
+const NEXT = 1;
 /** The seconds of a minute, to say a tick as a clock. */
 const MINUTE_S = 60;
 /** The elite of this file's first describe. */
 const HOUNDMASTER = 'Houndmaster';
 /** The three others of the row O2550, by the names the plan gives them (game-plan/ENEMIES-elites.md, their headings). */
 const THREE = ['Elder Briar Witch', 'Obsidian Scarab-Guard', 'Armillary Countess'] as const;
+/** The elite of the row O2499, by the name the plan gives him (game-plan/ENEMIES-elites.md l.98, his heading). */
+const WOLF = 'Alpha Dire Wolf';
 /** How long one of the three is watched from the tick he came, in seconds: a length of the test's own, no number of the game. */
 const WATCH_S = MINUTE_S;
 
@@ -218,4 +242,49 @@ describe('the three others of the row O2550: a knight at the feet of the Elder B
       expect(his.reduce((sum, s) => sum + s.atFeet, NONE), `askings with the rider nearer than ${feetOf(elite)} L of the ${elite}`).toBeGreaterThan(NONE);
     }, LIMIT_MS);
   }
+});
+
+describe(`the row O2499: a knight at the feet of the ${WOLF} on the real loop, on the level he first comes on, is not met by silence (ENEMIES-elites.md l.108, l.119)`, () => {
+  it(`MEASURE, the knight at the feet of the ${WOLF}: he comes; the knight comes nearer than every least range of his cards; no card that names a least range begins with the rider nearer than it; after a card of his that names a least range he begins one that names none, with the rider at his feet; what he played is said in the log`, () => {
+    const level = levelOf(WOLF);
+    const begin: RunStart = { ...start, level: level.id, firstRun: false, keptAlive: true, fieldZoomStart: ZOOM_NONE, loan: loanAt(level.id, start.poolUnlocks) };
+    // The loop's bound, as the bed's own cap: so many of the level's lengths, in steps.
+    const cap = CAP_LENGTHS * ticksOf(level.lengthS);
+    const watch = ticksOf(WATCH_S);
+    const watcher = new Watcher('the knight at the feet');
+    const sim = createSim(begin, SEED, 'computer', buildModules());
+    const state = sim.state;
+    const hisOf = (): Seen[] => [...watcher.seen.values()].filter((s) => s.elite === WOLF);
+    const onField = (): boolean => state.enemies.some((e) => e.form === 'namedElite' && !e.gone && BODY_NAMES.get(e.body as string) === WOLF);
+    let steps = NONE;
+    let why = 'the cap';
+    while (steps < cap) {
+      if (state.run.end !== null) { why = `the ride's end (${state.run.end.route})`; break; }
+      sim.step(watcher.inputs(state));
+      steps += 1;
+      const his = hisOf();
+      if (his.length === NONE) continue;
+      if (!onField()) { why = 'he is gone'; break; }
+      if (state.clock.tick - Math.min(...his.map((s) => s.from)) >= watch) { why = `${WATCH_S} s after he came`; break; }
+    }
+    const his = hisOf();
+    const all = [...watcher.seen.values()];
+    console.log(`MEASURE O2499, the knight at the feet on ${level.id}, seed ${SEED}, a view of 1: ${steps} steps of a cap of ${cap}, to tick ${state.clock.tick} (${clockOf(state.clock.tick)}), stopped by ${why}; ${all.length} named elites:\n  ${all.map(sayOf).join('\n  ')}`);
+    expect(his.length, `${WOLF}s on ${level.id}`).toBeGreaterThan(NONE);
+    const stride = data.number('knight_ride_speed_L_s') / data.stepHz;
+    for (const s of all) {
+      for (const c of s.casts) {
+        if (least(c.card) > NONE) expect(c.away, `${c.card} begun on tick ${c.since}, seen on ${c.seen}: the rider no nearer than its least range`).toBeGreaterThanOrEqual(least(c.card) - stride * (c.seen - c.since + 1));
+      }
+    }
+    const feet = feetOf(WOLF);
+    expect(feet, `the least of the least ranges the ${WOLF}'s cards name`).toBeGreaterThan(NONE);
+    expect(his.reduce((sum, s) => sum + s.atFeet, NONE), `askings with the rider nearer than ${feet} L of the ${WOLF}`).toBeGreaterThan(NONE);
+    // Of each Wolf of the ride: his cards that name no least range, begun after a card of his that names one, with the rider nearer than every least range of his cards.
+    const answers = his.flatMap((s) => {
+      const ranged = s.casts.findIndex((c) => least(c.card) > NONE);
+      return ranged < NONE ? [] : s.casts.slice(ranged + NEXT).filter((c) => least(c.card) === NONE && c.away < feet);
+    });
+    expect(answers.map((c) => nameOf(c.card)), `the ${WOLF}'s cards that name no least range, begun after one of his that names one, with the rider nearer than ${feet} L of him; his cards: ${his.map((s) => s.casts.map((c) => `${nameOf(c.card)} on tick ${c.since} at ${c.away.toFixed(2)} L`).join(', ')).join('; ')}`).not.toEqual([]);
+  }, LIMIT_MS);
 });
