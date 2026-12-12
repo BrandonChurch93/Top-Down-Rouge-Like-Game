@@ -12,6 +12,11 @@
 // Dec 12, 2026, 2:08 AM MT: "on a part that can hurt the knight"; the knight's rig and his mount are not measured,
 // l.126, point (e)). Every part of any owner that says the word is held here; the parts of this folder's builder that
 // can hurt the knight must say it.
+// A PART PASSED BY WHOLE (pipeline/art/held.json, "passed"; pipeline/art/pack.mjs l.195, passedOf) is in no pack of
+// the game, so there is no cut of it to measure: it is left out here by that list alone, no part's name is written
+// in this file for it; a clause holds that no pack carries a frame of it and that none of this builder's parts stands
+// on that list, and a clause on made rows that nothing else is left out (the sheets builder's find of Dec 12, 2026,
+// 7:09 AM MT: the giants of Lands 2 and 3 say the word and no pack of la2 or la3 is laid; the lead's bod217 (4)).
 // THE CURE IS THE PACKER'S (pipeline/art/pack.mjs, the sheets builder's, his mail of the same minute): the recolour
 // at the cut. A recolour in a source of 768 px does not hold at the cut (l.124).
 // PICKS: (1) a frame is measured as a cut-out of its own, a layer of an elite's body too (`head-`, `nohead-`): it is
@@ -94,21 +99,27 @@ const PARTS = readdirSync(resolve('assets-src')).filter((d) => existsSync(resolv
   return { part: d, pack: String(j['pack']), says: j[WORD] === true, boxed };
 });
 
+/** The parts passed by whole (pipeline/art/held.json, "passed"): no pack holds a frame of them. */
+const PASSED: readonly string[] = ((JSON.parse(readFileSync(resolve('pipeline/art/held.json'), 'utf8')) as { passed?: { part: string }[] }).passed ?? []).map((r) => r.part);
+/** The parts that are measured: one that says the word or is this builder's, unless it is passed by whole. */
+const heldOf = <P extends { part: string; says: boolean }>(parts: readonly P[], passed: readonly string[]): P[] => parts.filter((p) => (p.says || MINE.includes(p.part)) && !passed.includes(p.part));
+/** This builder's parts that do not say the word. */
+const silentOf = (parts: readonly { part: string; says: boolean }[]): string[] => MINE.filter((m) => parts.find((p) => p.part === m)?.says !== true);
+
 describe('the body test at the final cut size (GAME-PLAN-settings.md l.121 to l.124)', () => {
   it('reads the window, the line and the body\'s alpha out of the plan\'s own sentence', () => {
     expect(SENTENCE).not.toBeNull();
   });
 
   it('every part of this builder\'s that can hurt the knight says the word in its part.json', () => {
-    const silent = MINE.filter((m) => PARTS.find((p) => p.part === m)?.says !== true);
-    expect(silent.join(', ')).toBe('');
+    expect(silentOf(PARTS).join(', ')).toBe('');
   });
 
   it('every frame the pack holds of a part of this builder\'s, and of every part that says the word, is at or under the line', () => {
     const [, alphaOver, window, stroke, fill, line] = SENTENCE!;
     const over = Number(alphaOver), within = Number(window), most = Number(line);
     const danger = [hexLab(stroke!), hexLab(fill!)];
-    const held = PARTS.filter((p) => p.says || MINE.includes(p.part));
+    const held = heldOf(PARTS, PASSED);
     expect(held.length).toBeGreaterThanOrEqual(MINE.length);
     const faults: string[] = [];
     for (const p of held) {
@@ -135,6 +146,22 @@ describe('the body test at the final cut size (GAME-PLAN-settings.md l.121 to l.
       if (bad > 0) faults.push(`${p.part}: ${bad} of ${frames.length} frames over ${most} percent, the worst ${worst.toFixed(3)} (${worstKey})`);
     }
     expect(faults.join('\n')).toBe('');
+  });
+
+  it('a part passed by whole is not measured because no pack holds a frame of it, and none of this builder\'s is passed', () => {
+    expect(MINE.filter((m) => PASSED.includes(m)).join(', ')).toBe('');
+    const inPack = PARTS.filter((p) => PASSED.includes(p.part) && existsSync(resolve(`public/assets/${p.pack}/pack.json`))
+      && Object.keys(packOf(p.pack).frames).some((n) => n.startsWith(`${p.part}/`))).map((p) => p.part);
+    expect(inPack.join(', ')).toBe('');
+  });
+
+  it('nothing but the passed list leaves a part out: on made rows a part that is not passed is still measured, and one of this builder\'s that lacks the word still fails', () => {
+    const mine = MINE[0]!;
+    const made = [{ part: 'a made part that says the word', says: true }, { part: 'a made part passed by', says: true }, { part: 'a made part that says nothing', says: false }, { part: mine, says: false }];
+    expect(heldOf(made, ['a made part passed by']).map((p) => p.part)).toEqual(['a made part that says the word', mine]);
+    expect(heldOf(made, []).map((p) => p.part)).toEqual(['a made part that says the word', 'a made part passed by', mine]);
+    expect(silentOf(made)).toContain(mine);
+    expect(silentOf([{ part: mine, says: true }])).not.toContain(mine);
   });
 
   it('the part that holds a danger source names its box, and the pack carries a box only where a part.json names one', () => {
