@@ -26,7 +26,11 @@
  * knight who stands or fights falls before the elite's slot: floor reader 10's word on O2916).
  * THE VIEWS: each ride is ridden twice, at the data's own start of the field's view (the setting
  * `field_zoom_start`, read by fieldZoomStart of a start that carries no row) and at the view of 1 BY NAME
- * (./driver VIEW_OF_ONE); every clause below is held at both.
+ * (./driver VIEW_OF_ONE); every clause below is held at both. THAT THE TWO ARE TWO is asked only where the
+ * data's start is not the view of one: `field_zoom_start` is the plan's to turn among the rows of its own
+ * list, and where it stands on the view of one the clause cannot hold and is not asked (the same view is
+ * then ridden twice, and every other clause is held as before). PICK (the lead's yes, sm77, on the enemies'
+ * builder's measure at that row; addendum 052 rule 1: a pick inside my own piece).
  * THE THREE RIDERS, each of the integration bed's own (tests/sim/integration/bed.ts), read and not changed:
  * - `steers`: EveryTickRider, the kiter, who turns away from the bodies that come near;
  * - `fights`: FightRider, who steers at the nearest body at full tilt: a knight who steers and is caught;
@@ -88,6 +92,8 @@ const data = buildData();
 /** The data's own start of the field's view: what a start that carries no row stands on. */
 const VIEW_OF_THE_DATA = fieldZoomStart(firstRideStart(data), data);
 const VIEWS: readonly (readonly [string, number])[] = [['the data\'s view', VIEW_OF_THE_DATA], ['the view of one', VIEW_OF_ONE]];
+/** Whether the data's own start is another view than the view of one: where it is not, the two views are one. */
+const TWO_VIEWS = VIEW_OF_THE_DATA !== VIEW_OF_ONE;
 const RIDERS: readonly (readonly [string, (seed: number) => BedRider])[] = [
   ['steers', (seed) => new EveryTickRider(seed)],
   ['fights', () => new FightRider()],
@@ -251,7 +257,7 @@ const wentLive = (c: Count<CutRead>): number => sum(c) - c.felled - c.rideEnded 
 const missed = (c: Count<CutRead>): number => c.left + c.wide + c.safeOwn + c.safeOther + c.unread;
 
 describe('LOT LB, a measure: the elite Boar Raider\'s tells, strikes and touches on the first Ride\'s level, each miss read to its cause', () => {
-  it('the two views are two: the data\'s own start of the field\'s view is closer than the view of one', () => {
+  it.runIf(TWO_VIEWS)('the two views are two: the data\'s own start of the field\'s view is closer than the view of one (asked only where the data\'s start is not the view of one)', () => {
     expect(VIEW_OF_THE_DATA).toBeLessThan(VIEW_OF_ONE);
   });
 

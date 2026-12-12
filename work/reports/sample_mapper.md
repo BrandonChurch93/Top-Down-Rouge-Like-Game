@@ -69,6 +69,40 @@ knot the join. It is the newest entry of this file on this head.
 - BLOBS, by the prober's road alone (ids on stdin of the fetch, the flag exported): 95 held, 0 missing, pack
   `pack-51883c22821515975c1aba71bd61db8f4fa6217e` with its .promisor. Nothing written into the store by hand.
 
+### THE MEND OF THE FILE'S FIRST CLAUSE (l.255), a fault of my own test and none of the game (Dec 11, 2026, 10:39 PM MT, clock read now)
+
+- THE FINDING, the enemies' builder's (10:06 PM), on his joined head `92312eb6f8992ebed5fcc2d7c93b5d5c5fdd9b97`:
+  the file holds 13 of 13 at the data's start 0.75 and 12 of 13 at the row 1.00 of the data's own list
+  `field_zoom_start_choices`; the red is my clause "the two views are two" (`expected 1 to be less than 1`):
+  it asks the data's start to be closer than the view of one, which cannot hold where the start IS the view
+  of one. STATED by him; MEASURED again by me below.
+- PICK (the lead's yes, sm77, 10:24 PM; addendum 052 rule 1, a pick inside my own piece): THE CLAUSE IS
+  ASKED ONLY WHERE THE DATA'S START IS NOT THE VIEW OF ONE (`it.runIf(TWO_VIEWS)`, `TWO_VIEWS` being
+  `VIEW_OF_THE_DATA !== VIEW_OF_ONE`, both read by name; no number typed). Where the start is the view of one
+  the clause is SKIPPED and shows so in the count; the twelve rides stand as before (the same view is then
+  ridden twice). Nothing else of the file is changed: no rider, no seed, no read, no other clause.
+- WHERE IT STANDS: on `5849fd7336e6f86c1e4d74135ba9bac71ec37626` and my one commit over it, branch
+  `agent/sample-mapper-lb-elite-touch`, ON MY LIST OF 13 LINES, md5 `ae2aea16938565e39e6cd4ba14efba34`. It
+  says nothing for main or for a join by itself.
+- MEASURED, the one file alone and niced, each run alone:
+  - BEFORE, the file as pushed, at the row 1.00: 13 tests, 1 FAILED (the clause), 12 passed (196 s).
+  - AFTER, at the data's own start (0.75, the repo's config, nothing laid): 13 passed of 13 (180 s); its
+    twelve printed lines `LOT LB MEASURE` are line for line those of the run at the push (md5 of the twelve
+    `15faa00f96668327b1ac8e506deb23ce`, both).
+  - AFTER, at the row 1.00: 12 passed, 1 skipped of 13 (183 s); all twelve rides print `view 1`; the six of
+    "the data's view" are line for line the six of "the view of one".
+  - `tsc --noEmit -p .`: exit 0, no line.
+- HOW THE ROW 1.00 WAS RIDDEN: the row was LAID IN MEMORY over `src/data/settings.json` by a scratch config
+  outside the repo (a transform of the module as it is read; `field_zoom_start` takes the last row of the
+  data's own list by its place; `fsModuleCache: false`); the file on disk was not touched. Both runs at 1.00
+  carry the line `ROW LAID  field_zoom_start 0.75 -> 1` in their logs (the prober's rule of 8:21 PM); a run
+  without it would be VOID.
+- TURNED UP, not mine to cure: on this seat's node (v20.20.2) the reporter of vitest 5.1.2 falls with
+  `Map.groupBy is not a function` while it prints a FAILED test, so a red run ends without its `Tests` line;
+  the count above is read from the file's own line (`13 tests | 1 failed`) and its marks.
+- NOT RUN: the whole `npm test`; any other test file; any build; the browser; the file on main or on the
+  enemies' builder's join (his measure stands for that head); the rows 0.67 and 0.83.
+
 ## THE KNOT WITH THE LORDS' BUILDER'S O397, MENDED IN MY TEST: the by-name test holds the four hands' own and leaves the frame free; two heads move, each by a test alone (Dec 10, 2026, 7:54 AM MT, clock read)
 
 - THE KNOT, STATED by the pipeline builder (7:46 AM) and then MEASURED by me: over the lords' builder's `agent/lords-nine` `5acc37a85a9dd0f1d921f25cf3ced0c214b22c39` (O397), which turns the frame to the name too (`cards.ts` `timesOf` asks `open_s` by name and reads no raw words of a Recovery; `numbers.ts` `lordKit` asks the five numbers of the two shared cards by name), `tests/sim/boss/lords/late-lords-by-name.test.ts` was red: as pushed on `76e2b79d`, 2 failed of 6 ("expected [ ...(160) ] to deeply equal [ ...(143) ]"; "expected [] to deeply equal [ 'Recovery' ]"); as on my LISTED head `ad939708`, 1 failed of 3 (the first of the two). The fault was my test's: it held what the frame does, and the frame is not these hands'.
