@@ -4,6 +4,7 @@
 // Pure: no Pixi, no page; the riders and the capture call it under Node with a window of config/showcase.json.
 // The contract carries it as RunStart.view.hudTop (L at 1.00x) and on the input `view` (thousandths of L).
 // Beside it, the HUD's parts that lie over the field under the strip (R82, ViewSize.hudOver): hudOverPx, windowView.
+import { cos, sin } from '../core/math';
 import type { WindowSpec } from '../core/window';
 import { bossCards } from '../data/boss-cards';
 import { sharesOneBar } from '../data/views';
@@ -454,17 +455,60 @@ export function blockAsShown(block: readonly HudRect[], view: { w: number; h: nu
   return block.map((p) => ({ part: p.part, x: mid + (p.x - mid) * across, y: mid + (p.y - mid) * down, w: p.w * across, h: p.h * down }));
 }
 
+/** The pieces of the block as rectangles on the ground the view shows now, each share handed in a share of the view. */
+function blockOnGround(state: State, block: readonly HudRect[]): HudRect[] {
+  const v = state.view;
+  const viewLeft = v.x - v.w / HALF_OF, viewTop = v.y - v.h / HALF_OF;
+  return block.map((p) => ({ part: p.part, x: viewLeft + p.x * v.w, y: viewTop + p.y * v.h, w: p.w * v.w, h: p.h * v.h }));
+}
+
 /**
  * The pieces of the block (blockShares) that a big body stands under now, in the order of their names: the
  * same bodies and the same box as partsUnderBody reads for the rows of slots, no other list. The pieces are
  * laid on the ground the view shows now, each share handed in a share of the view (blockAsShown gives them
- * from the window's).
+ * from the window's). The body alone: what the app thins is blockUnderBody.
+ */
+export function blockUnderBigBody(state: State, block: readonly HudRect[]): string[] {
+  if (block.length === 0) return [];
+  return underBigBody(state, blockOnGround(state, block));
+}
+
+/**
+ * THE BOSS'S BLOCK OVER THE OPEN GATE OF A RING (the keeper's row O2652: "the Runner and the open opening of
+ * his ring stand under the boss bar"; game-plan/SCREENS-run.md l.993: the bar never covers the arena floor;
+ * game-plan/BALANCE-feel.md l.176: a Runner's ring does not fit the HUD-clear rectangle and the camera follows
+ * the knight, so the gate he rides for can lie on the ground the block is drawn over).
+ * The pieces of the block that the point of an OPEN gate of the locked ring lies under now, in the order of
+ * their names. A gate's point is the point of the wall at its bearing (the contract's `ring.gates`, as
+ * src/ui/gate-marks.ts `gatesToMark` places its mark); a barred gate thins nothing.
+ * PICK (no line of the plan says what the bar does where the camera's rule lays the open gate under it; the
+ * lead's cure of R48 for a body there: "the plates of the bar drawn at UNDER_BODY_SHARE over a big body ... a
+ * drawing alone, no rule, no camera, no stored ride"): the pieces over the open gate's point are thinned as
+ * the pieces over a big body are, by the same share and the same ease, so the opening reads through the bar
+ * while the Runner rides for it. The gate is read as its point, not as a width of wall. To undo: the call of
+ * this in blockUnderBody.
+ */
+export function blockUnderGate(state: State, block: readonly HudRect[]): string[] {
+  const ring = state.boss === null ? null : state.boss.ring;
+  if (block.length === 0 || ring === null || !ring.locked || ring.gates === undefined) return [];
+  const rects = blockOnGround(state, block);
+  const met = new Set<string>();
+  for (const gate of ring.gates) {
+    if (!gate.open) continue;
+    const x = ring.x + cos(gate.dir) * ring.r, y = ring.y + sin(gate.dir) * ring.r;
+    for (const r of rects) if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) met.add(r.part);
+  }
+  return [...met].sort();
+}
+
+/**
+ * The pieces of the block the app draws thinned now (src/ui/slots-thin.ts, src/app/slots-under.ts), in the
+ * order of their names: those a big body stands under (blockUnderBigBody, R48) and those the open gate of the
+ * ring lies under (blockUnderGate, row O2652).
  */
 export function blockUnderBody(state: State, block: readonly HudRect[]): string[] {
   if (block.length === 0) return [];
-  const v = state.view;
-  const viewLeft = v.x - v.w / HALF_OF, viewTop = v.y - v.h / HALF_OF;
-  return underBigBody(state, block.map((p) => ({ part: p.part, x: viewLeft + p.x * v.w, y: viewTop + p.y * v.h, w: p.w * v.w, h: p.h * v.h })));
+  return [...new Set([...blockUnderBigBody(state, block), ...blockUnderGate(state, block)])].sort();
 }
 
 /** The same in L at 1.00x on a view of that window: each side as its share of the window, laid on the view's. */

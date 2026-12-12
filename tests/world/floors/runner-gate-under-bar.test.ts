@@ -21,7 +21,7 @@
 // WHAT IS MEASURED, each tick from the one a gate unbars to the last the Runner stands on the field, WITH THE
 // APP'S OWN WORDS (nothing of the bar is reckoned here): the bar's moment that stands (src/ui/flow.ts,
 // runScreen), its carried file (hud-top.ts, topFileOf), the pieces of the boss's block as the scene shows
-// them (blockShares, blockAsShown), the pieces the Runner's body stands under (blockUnderBody: the ones the
+// them (blockShares, blockAsShown), the pieces the Runner's body stands under (blockUnderBigBody: the ones the
 // app draws thinner over a big body, R48, src/app/slots-under.ts) and the rows of slots he stands under
 // (partsUnderBody); and, this file's own reading with the same rectangles, the pieces and the rows the open
 // gate's POINT lies under (a gate is no body; since the working pick of Dec 12, 2026, the app thins the block's pieces over it too), the ticks that point lies past
@@ -44,7 +44,7 @@ import { STEER_GRID, fieldZoomChoices, hudOverGround } from '../../../src/sim/co
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { CapRowName, InputBody, LevelId, State, ViewSize } from '../../../src/sim/index';
 import { freshRunUi, runScreen } from '../../../src/ui/flow';
-import { barKindAhead, blockAsShown, blockShares, blockUnderBody, partsUnderBody, topFileOf, windowView } from '../../../src/ui/hud-top';
+import { barKindAhead, blockAsShown, blockShares, blockUnderBigBody, blockUnderBody, partsUnderBody, topFileOf, windowView } from '../../../src/ui/hud-top';
 import type { BarKind } from '../../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../src/ui/window-rule';
 import type { WindowLayout } from '../../../src/ui/window-rule';
@@ -149,7 +149,7 @@ function ride(level: Level, win: Win, seed: number, hand: Hand, start: number): 
     const v = state.view;
     const top = v.y - v.h / HALF, bottom = v.y + v.h / HALF, left = v.x - v.w / HALF, right = v.x + v.w / HALF;
     for (const r of hudOverGround(state)) hudRows.add(r.part);
-    const bodyUnder = [...blockUnderBody(state, block), ...partsUnderBody(state)];
+    const bodyUnder = [...blockUnderBigBody(state, block), ...partsUnderBody(state)];
     const onGround = [...block.map((p) => ({ part: p.part, x: left + p.x * v.w, y: top + p.y * v.h, w: p.w * v.w, h: p.h * v.h })), ...hudOverGround(state)];
     const gateUnder = onGround.filter((r) => gate.x >= r.x && gate.x <= r.x + r.w && gate.y >= r.y && gate.y <= r.y + r.h).map((r) => r.part).sort();
     // What the app draws thinned at this state (hud-top.ts, blockUnderBody), and the pieces of the block over his body or over the gate's point that it does not.
