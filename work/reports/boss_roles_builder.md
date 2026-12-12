@@ -101,6 +101,101 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 17: 40 CHANGES, 37 CAUGHT, 3 STOOD: 1 HELD NOW BY A TEST (THE COUNT OF THE LAST RESORT IS KEPT WHILE THE LANE IS STILL CUT), 1 A TIE, 1 WITH THE LEE'S TEST OWED; THE JOIN PUSHED (the lead's br192, br184 and br206, Dec 11, 2026; written 12:08 AM MT, Dec 12, 2026)
+
+THE JOIN IS PUSHED: on the prober's GO of 12:02 AM MT, Dec 12, ls-remote read main e6621f0f and the
+branch c06b6c30; the plain push of 6d48c6fd580ee21f708025c70030795377c06d2c at 12:03:02 AM MT, a fast
+forward, exit 0; read back by ls-remote (the branch 6d48c6fd, main unmoved); the sha handed to the lead
+and named to the landing builder. This head stands over it: one new test file and this record.
+SET RIGHT, of the join's record (below): "told ... to the lead at 11:35 PM MT" was no clock read of
+mine; it is the stamp the prober's mail carried. The line to the lead was sent after that mail and
+before the measures began (11:33:47 PM MT by the type check's own stamp, which stands before it:
+the hour of that line is UNKNOWN to the minute).
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 106 files in this
+sweep; list 2, 262 files. NOT RUN under a change: the slowest files of the folder and every test outside
+`tests/sim/boss`.
+
+SWEEP 17, MEASURED, 11:04:34 to 11:30:10 PM MT, Dec 11, on the tree of c06b6c30 (BEFORE the join; the
+line numbers of the rows are that tree's): 40 changes drawn by seed 17 (index.ts 39, beats.ts 1), each
+a sign not laid before of a line drawn in the first pass; BY THE TOOL: CAUGHT 37 (list 1: 35; list 2:
+2, index.ts l.2410, l.3044); STOOD 3, all of index.ts; none hung. After every change the file was put
+back and compared with the kept copy (cmp); at the end the three files the same bytes.
+BESIDE THE RUN, said as the rule asks (by my notes of the hour: STATED): no test, no type check, no
+build, no git of the join (the prober's word of 11:06 PM MT: the join from status 0 after the sweep
+ends). Mails read: the prober's two (11:05 and 11:06 PM MT); one line sent to him.
+
+EACH ROW READ AT ITS COLUMN BY A SCRIPT before a verdict was written. The three laid again exactly as
+the tool laid them against the twenty-one sweep files (`recheck17.py`, scratch), MEASURED alone,
+11:30:31 to 11:30:56 PM MT: 3 green; the files back by cmp.
+
+THE THREE THAT STOOD (lines of `src/sim/boss/index.ts`, the boss builder's file, from 1; the first
+number is the swept tree's, the second this head's, after main's lines came under it):
+1. l.3827 (now l.3910), the giant's try that is not taken, `if (own.held !== undefined &&
+   !lungeCutHere(state, kit, own, boss)) delete own.held;`, `&&` to `||`: A REAL CHANGE THAT NO TEST
+   HELD. The module's words (giveGround): "The count is spent when a lunge is told (startLunges) and
+   when it walks at him with its lane not so cut." `giant-last-resort.test.ts` holds the one half (the
+   count is spent where it walks at a knight who has ridden off, its lane no longer cut). The other
+   half, that the count STANDS where it walks at him and the lane at him is STILL cut, no test held:
+   under the change the count was spent there too, so a knight who steps out of the lunge's range along
+   the line and back again would set the giant's whole rest to nothing each time (the knight who is
+   never attacked, the lead's ruling of Dec 7, 2026, 1:23 AM MT). HELD NOW:
+   `tests/sim/boss/giant-sweep-held-kept.test.ts`, 4 tests (the giant of the Pack Flanker and of the
+   Charger of Land 1, the prop on either side): the scene of giant-last-resort (the ring wall at its
+   back, a Medium prop that cuts the lane under the mark's width); in the rest in which it is held, the
+   count not yet full, the knight rides off ALONG THE SAME LINE beyond the far end of the inherited
+   lunge's range (read by name: the data's view of the plan's words) and stands; asked: on the first
+   tick the giant walks at him the count stands as it stood, and the lane at him is still cut under
+   every lunge's width by the test's own look along the line.
+   RED PROOF, MEASURED alone, 12:06:29 to 12:06:32 AM MT, Dec 12, the change laid on this head's tree:
+   the new file 4 of 4 red ("expected undefined to be" the count); `giant-last-resort.test.ts` 42 of 42
+   green under it; src back by cmp. Without the change the file is green (below).
+   NO FAULT OF THE GAME: the game does what the ruling says; the test holds what none held.
+2. l.2615 (now l.2599), onShield, `return dx * cos(own.aim) + dy * sin(own.aim) >= -EDGE *
+   hypot(dx, dy);`, `*` to `/`: A TIE WITHIN THE ARITHMETIC'S SLACK, by reading. EDGE is the module's
+   slack of the arithmetic (one over two to the thirtieth, "no number of the game"). With h the hit's
+   distance from the giant's middle, the line asks the cosine of the hit's bearing against the aim to
+   be no less than minus EDGE; the change asks minus EDGE over h times h. The two differ only for a hit
+   whose bearing lies in a band about straight abeam as wide as EDGE times the difference of one and
+   one over h times h: for a hit from a body's width off or more, a share of a turn no test and no
+   player can lay. A hit ON the middle (h nothing) is in front by both. The test of the place straight
+   abeam (`giant-heavy.test.ts`, "A place straight abeam ... is in front") and
+   `giant-sweep-shield-half.test.ts` stand green under it, as the lists ran them. No test laid.
+3. l.1491 (now l.1482), the ride to a place, the ring wall's hold of a stride along y, `next.y =
+   ring.y + ((next.y - ring.y) / out) * most;`, `*` to `/`: STOOD, NOT PROBED, THE LEE'S TEST OWED.
+   Both lists ran green under it, and list 2 holds `standing-stone-can-do.test.ts`, the one file that
+   catches the same line's `-` to `+` (sweep 16's measure): so the one seeded ride of LA7.9 that holds
+   y's hold by its sign does not hold it by its size. WHY that ride does not differ: not read through,
+   UNKNOWN. It is the third sign of the two lines of the hold (l.1490, l.1491) that the fixture scene
+   of the Standing Stone's lee, owed since sweep 16, must turn red under. OWED, NOT BUILT in this head.
+
+THE TOOL AFTER THE JOIN (scratch, committed nowhere; counted by a script, no test holds it: STATED):
+its memory of the rows laid is carried to this tree by the text of each line: 672 of 686 rows kept, 14
+lost where main changed their line (those lines may be drawn again); the lines of index.ts that the
+Giant's set reaches, 1,505 before, 1,493 carried; main's 144 new lines of index.ts are outside the set
+until a reach is made anew. The keep copies are this tree's; list 1 holds the new file (107 files).
+
+MEASURED on this head's tree, alone, Dec 12: `tsc --noEmit` exit 0, no line (12:06:07 to 12:06:21 AM
+MT); the twenty-two sweep files with `giant.test.ts`, `breaker.test.ts`, `land-rule-ask.test.ts`,
+`kept-turn.test.ts`, `shared-part.test.ts`, `over.test.ts`, `role-hit-word.test.ts` and
+`giant-last-resort.test.ts`, 30 files, 277 tests, 275 passed, 0 failed, 0 skipped, 2 todo (12:06:32 to
+12:06:50 AM MT); `node tools/skips.mjs --check` exit 0 (169 rows). NOT RUN on this head: the whole of
+`tests/sim/boss` (measured whole on the join bfe5a6db, below; this head differs from the join's head
+6d48c6fd by one new test file and this record: no merge, no line of src), the whole `npm test`,
+`npm run build`. `src/data/MANIFEST.json` not moved; no stored ride moved; no line of `src/`.
+Free disk: 2,572 MB.
+
+WHAT A PLAYER SEES: nothing new; tests alone.
+
+THE SEVENTEEN SWEEPS TOGETHER: 686 changes; by the tool 593 caught (1 more hung, sweep 5) and 92 stood;
+of the 92: 38 held by tests, 5 by a fact a test holds, 31 equalities and ties, 14 change nothing by
+reading, 2 no line of the first land's bosses, 2 with the lee's test owed (l.1490, probed; l.1491's
+size, not probed).
+
+NEXT: the prober's guard road for row O3282 on two files of mine once the keeper names them; the scene
+of the Standing Stone's lee; sweep 18 on this tree (a reach made anew first, for main's new lines); the
+one test of the pose words (O3162) once fe68830f stands in main and the lead names the merge (br205).
+
 ## J2: MAIN e6621f0f LAID UNDER agent/boss-2-rows BY A MERGE (THE LEAD'S br206; THE PROBER'S ROAD AND WORD): ONE CLASH, tests/tools/skips.list.ts; THE WHOLE OF tests/sim/boss GREEN ON THE JOIN (written 12:01 AM MT, Dec 12, 2026)
 
 WHY: the lead's br206: my heads over 55a33c3a (O3173, O2379, O3263's reading, the sweeps 9 to 16) are
