@@ -13,7 +13,7 @@ const VIRTUAL = 'virtual:showcase-config';
 // The config is validated when Vite starts (build, dev server and tests alike), and the page gets
 // only the part of it that it needs. A fault stops the start with every fault listed.
 function showcaseConfig(): Plugin {
-  const { cfg, result } = loadConfig();
+  const { cfg, result } = loadConfig({ memory: 'test-run' });
   const sha = (rel: string) => createHash('sha256').update(readFileSync(at(rel))).digest('hex');
   const lock = JSON.parse(readFileSync(at('package-lock.json'), 'utf8')) as { packages: Record<string, { version?: string }> };
   const version = (name: string) => lock.packages[`node_modules/${name}`]?.version ?? null;
