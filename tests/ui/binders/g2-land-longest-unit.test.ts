@@ -14,7 +14,7 @@
 //
 // HELD HERE, on the real core in every window: a first ride of the real field lost after its first kill and left
 // by the Defeat's MAIN MENU; then LEVEL SELECT, the map's ENTER; the Land view's panel says `menu.land.longest`
-// with the save's own record on the clock's face. A CONTROL: the record is a second or more, so the two readings
+// with the save's own record on the clock's face, in sight or a scroll of its list away. A CONTROL: the record is a second or more, so the two readings
 // of it differ. No number and no name of the game is typed here.
 import '../fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -58,7 +58,10 @@ describe.each(WINDOWS)('%s: the Land view says the longest ride of its open leve
     const said = clockText(Math.round(seconds * core.data.stepHz));
     expect(said).not.toBe(clockText(seconds));
     for (const [press, screen] of DOWN) { expect(core.act(press), press).not.toBe('none'); core.step(); expect(core.screen().id).toBe(screen); }
-    const texts = composed(core).items.flatMap((item) => (item.kind === 'text' ? [item.text] : []));
+    // What the panel says, as it stands and with each list that scrolls moved to its end (on the sideways phone the row waits under the fold).
+    const first = composed(core);
+    const pages = [first, ...first.scrolls.filter((list) => list.over > NONE).map((list) => composed(core, { [list.name]: list.over }))];
+    const texts = pages.flatMap((page) => page.items.flatMap((item) => (item.kind === 'text' ? [item.text] : [])));
     expect(texts).toContain(words(LONGEST, { clock: said }));
   }, RIDES_LOOP_MS);
 });

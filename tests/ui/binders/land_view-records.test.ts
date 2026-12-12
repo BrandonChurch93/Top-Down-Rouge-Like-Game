@@ -7,8 +7,8 @@
 // `Cleared`"; l.18, LR68: "the best lord bar" of a lord's level.
 // THE FAULT (a new player meets it after his first ride that is not won: the land's screen says nothing of how
 // long he stood): the Land view's binder reads no record of the account and no carried file holds either word.
-// WHAT IS READ: the account as the save keeps it (`records.longest` by the level's id, in the wave clock's own
-// ticks; `records.lord_best` by the land's code, the share of the lord's health left), through the road's own
+// WHAT IS READ: the account as the save keeps it (`records.longest` by the level's id, in seconds, as
+// src/app/settle.ts lays it; `records.lord_best` by the land's code, the share of the lord's health left), through the road's own
 // `viewOf`; every carried file of the moment `momentOf` gives the view; every land and level of the data.
 // No level, land, clock or word is typed here.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -49,8 +49,8 @@ const HOLDS = new Set<string>(REVEAL_SCHEDULE.map((r) => r.level));
 type Boxed = LayoutElement & { box: number[] };
 type Pane = Boxed & { content_h?: number };
 const levelOf = (land: string, level: number): LevelData => buildData().level(levelName(land, level) as LevelData['id']);
-/** A record of a ride that ended before the level's end: half of its length, in the wave clock's ticks. */
-const stood = (land: string, level: number): number => Math.floor((levelOf(land, level).lengthS * stepHz()) / (ONE + ONE));
+/** A record of a ride that ended before the level's end: half of its length, in seconds as the save keeps it (src/app/settle.ts). */
+const stood = (land: string, level: number): number => levelOf(land, level).lengthS / (ONE + ONE);
 /** A share of a lord's health left: a third of it. */
 const LEFT = ONE / (ONE + ONE + ONE);
 
@@ -119,7 +119,7 @@ describe('the records of a level on the land\'s screen (O2012, the binder\'s hal
     for (const x of rode) {
       const lines = saysKey(x.elements, LONGEST);
       expect(lines.length, x.what).toBe(ONE);
-      expect(said(lines[NONE]!), x.what).toBe(words(LONGEST, { clock: clockText(stood(x.land, x.level)) }));
+      expect(said(lines[NONE]!), x.what).toBe(words(LONGEST, { clock: clockText(Math.round(stood(x.land, x.level) * stepHz())) }));
       const pane = paneOf(x.elements);
       const [length, longest, reward] = [rowOf(pane, LENGTH), rowOf(pane, LONGEST), rowOf(pane, FIRST_CLEAR)];
       expect(length !== undefined && longest !== undefined && reward !== undefined, x.what).toBe(true);

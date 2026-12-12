@@ -419,7 +419,7 @@ export interface LandView {
   /**
    * THE RECORDS OF THE LAND (row O2012, the binder's half; the app's half, the records written at a ride's end,
    * is src/app/settle.ts): `longest`, the longest a ride of each level stood, by the level's number, in the wave
-   * clock's own ticks (the save's `records.longest`, by the level's id); `lordBest`, the share of the lord's
+   * clock's own ticks (the save's `records.longest`, by the level's id, keeps it in seconds: `viewOf` turns it); `lordBest`, the share of the lord's
    * health left at the knight's best fall in his ring (the save's `records.lord_best`, by the land's code).
    * PICK (as `revealed`): a key stands only where the save keeps a record of the land; a view of an account
    * with none is so the view it was. Undone by naming the keys always.
@@ -701,7 +701,10 @@ export function viewOf(account: Kept, was?: Partial<LandView>): LandView {
   // The reveal flags are the account's as it stands now: a view that was hands on its land and its pick, never its flags.
   const revealed = account.revealed ?? [];
   // The records are the account's as it stands now too (row O2012): the longest ride of each level of the land, the lord's best.
-  const longest = Object.fromEntries(all.flatMap((n) => { const ticks = account.records.longest?.[levelName(land, n)]; return ticks === undefined ? [] : [[n, ticks]]; }));
+  // The save keeps the longest ride in SECONDS (src/app/settle.ts: the wave clock over the step rate); the view holds it in
+  // the clock's ticks, which `clockText` reads (tests/ui/binders/g2-land-longest-unit.test.ts: read unturned, the panel said
+  // a ride shorter than it stood by the step rate).
+  const longest = Object.fromEntries(all.flatMap((n) => { const seconds = account.records.longest?.[levelName(land, n)]; return seconds === undefined ? [] : [[n, Math.round(seconds * stepHz())]]; }));
   const lordBest = account.records.lord_best?.[land];
   const made: LandView = {
     gold: account.gold, land, cleared, level: Math.min(frontierOf({ land, cleared }), all[all.length - 1]!),
