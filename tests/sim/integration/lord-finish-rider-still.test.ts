@@ -17,15 +17,15 @@
 // ticks), what the camera does, the knight's picture.
 //
 // No number of the game is typed: the death's length is read by name.
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import { LANDS, lordRide } from '../boss/lords/union-ride';
 import type { LordRide } from '../boss/lords/union-ride';
+import { rideLimit } from './limits';
 
-/** The file's own time limit, the machine's clock alone: a test that rides the real loop (the lead's rule of Dec 4, 2026, 1:22 AM MT). */
-const FILE_LIMIT_MS = 240_000;
-vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+// The file's one limit (the folder's term, limits.ts): it rides the real loop.
+rideLimit();
 
 const PER_CENT = 100;
 /** What a place may stand off itself by the arithmetic alone, in L: no number of the game. */
