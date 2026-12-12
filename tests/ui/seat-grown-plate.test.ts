@@ -17,10 +17,11 @@
 import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { compose, type Composed, type Item } from '../../src/ui/compose';
-import { COMMITTED, wellOf, type KitRegister, type Piece } from '../../src/ui/kit-register';
+import { COMMITTED, lay, wellOf, type KitRegister, type Piece } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import type { Kit } from '../../src/ui/paint';
 import { seatOf } from '../../src/ui/seat';
+import { capsOf, paintedClear, wordInk } from '../../src/ui/strip-words';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family, Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
@@ -49,11 +50,12 @@ function plateOf(file: LayoutFile): { plate: LayoutElement; word: LayoutElement;
   }
   return null;
 }
-/** The first file with ONE line on such a plate, of each window and Text size. */
+/** The first file with ONE line on such a plate, of each window, Text size and plate of the kit (the gold plate bears rivets, the others cut corners). */
+const partOf = (held: Held): string => (plateOf(held.file)!.plate as unknown as { part?: string }).part ?? '';
 const cases: Held[] = [];
 for (const held of layoutsOf(SCREEN)) {
   if (plateOf(held.file)?.lines.length !== 1) continue;
-  if (!cases.some((had) => had.file.shape === held.file.shape && had.file.text_scale === held.file.text_scale)) cases.push(held);
+  if (!cases.some((had) => had.file.shape === held.file.shape && had.file.text_scale === held.file.text_scale && partOf(had) === partOf(held))) cases.push(held);
 }
 /** The same file with the plate grown by its line's room and a copy of the line laid under the line. */
 function grown(held: Held): Held {
@@ -124,7 +126,7 @@ describe('the seat on a plate grown for a second line under its word (O3220)', (
     });
   }
   /** The seat of a file's plate as painted: the socket, the rule, the word (its place and how it is fitted), the plate's box. */
-  function seatOn(held: Held): { socket: Node; rule: Node; word: Node; plate: Rect } {
+  function seatOn(held: Held): { socket: Node; rule: Node; word: Node; plate: Rect; ground: number } {
     const of = seatOf(COMMITTED)!;
     const made = composed(held);
     const { plate, word } = plateOf(held.file)!;
@@ -132,10 +134,11 @@ describe('the seat on a plate grown for a second line under its word (O3220)', (
     const at = made.items.findIndex((item) => item.kind === 'text' && item.text === said && item.icon !== undefined);
     const item = made.items[at]!;
     let on: Rect | null = null;
+    let piece: Piece | undefined;
     for (let i = at - 1; i >= 0 && on === null; i -= 1) {
       const one = made.items[i]!;
       const [x, y] = [item.rect.x + item.rect.width / 2, item.rect.y + item.rect.height / 2];
-      if (one.kind !== 'text' && x >= one.rect.x && x <= one.rect.x + one.rect.width && y >= one.rect.y && y <= one.rect.y + one.rect.height) on = one.rect;
+      if (one.kind !== 'text' && x >= one.rect.x && x <= one.rect.x + one.rect.width && y >= one.rect.y && y <= one.rect.y + one.rect.height) [on, piece] = [one.rect, one.piece];
     }
     expect(plate.box).toBeDefined();
     const painter = new Painter(kitOf(COMMITTED));
@@ -145,7 +148,17 @@ describe('the seat on a plate grown for a second line under its word (O3220)', (
     const socket = drawn.find((node) => node.label === of.part && inPlate(node))!;
     const rule = drawn.find((node) => node.label === `${of.part}:rule` && inPlate(node))!;
     const text = drawn.find((node, i) => i > drawn.indexOf(socket) && node.label === `word:${said}`)!;
-    const out = { socket: { label: socket.label, x: socket.x, y: socket.y, width: socket.width, height: socket.height, scale: { x: 1, y: 1 } }, rule: { label: rule.label, x: rule.x, y: rule.y, width: rule.width, height: rule.height, scale: { x: 1, y: 1 } }, word: { label: text.label, x: text.x, y: text.y, width: text.width, height: text.height, scale: { x: text.scale.x, y: text.scale.y } }, plate: on! };
+    // The ground between the word's ink and the face's end in the rows of its capitals (its own shape, a cut corner, and what is painted on it, a rivet, alike): under nothing, the ink ends on the plate's rim or its rivet.
+    let ground = Number.POSITIVE_INFINITY;
+    const worded = item as Item & { kind: 'text' };
+    const face = piece !== undefined ? paintedClear(lay(COMMITTED, piece, on!), on!, { kind: 'plate', left: 0, right: 0 }) : null;
+    const caps = capsOf(worded.sizePx * text.scale.y, worded.weight);
+    const ink = wordInk(worded.text, worded.sizePx * text.scale.y, worded.weight);
+    if (face !== null && face.kind === 'plate' && face.faceAt !== undefined && caps !== null && ink !== null) {
+      const middle = text.y + text.height / 2;
+      for (let row = Math.floor(middle - caps / 2); row < middle + caps / 2; row += 1) ground = Math.min(ground, on!.x + on!.width - face.faceAt(row - on!.y, row + 1 - on!.y).right - (text.x + text.width - ink.right));
+    }
+    const out = { socket: { label: socket.label, x: socket.x, y: socket.y, width: socket.width, height: socket.height, scale: { x: 1, y: 1 } }, rule: { label: rule.label, x: rule.x, y: rule.y, width: rule.width, height: rule.height, scale: { x: 1, y: 1 } }, word: { label: text.label, x: text.x, y: text.y, width: text.width, height: text.height, scale: { x: text.scale.x, y: text.scale.y } }, plate: on!, ground };
     painter.destroy();
     return out;
   }
@@ -156,7 +169,9 @@ describe('the seat on a plate grown for a second line under its word (O3220)', (
     const seats = layoutsOf(SCREEN).filter((held) => plateOf(held.file) !== null);
     const pairOf = (held: Held): string => `${held.file.shape} ${held.file.text_scale}`;
     expect(cases.length).toBeGreaterThan(0);
-    expect(cases.map(pairOf).sort()).toEqual([...new Set(seats.map(pairOf))].sort());
+    expect([...new Set(cases.map(pairOf))].sort()).toEqual([...new Set(seats.map(pairOf))].sort());
+    // More than one plate of the kit among them: one that bears rivets, one whose corners are cut.
+    expect(new Set(cases.map(partOf)).size).toBeGreaterThan(1);
   }, READS_FILES_MS);
 
   it('the socket is no larger and stands no further in on the grown plate: its width, its height and its place across are those of the plate without the line', () => {
@@ -178,13 +193,33 @@ describe('the seat on a plate grown for a second line under its word (O3220)', (
     expect(faults).toEqual([]);
   }, READS_FILES_MS);
 
-  it('the word keeps its place across and is fitted no smaller', () => {
+  // The word's PLACE is not held here: a plate's picture is laid by its height, so the grown plate's ends, and the
+  // rivets on its face, stand further in (MEASURED on the second helper's twins, sideways phone, the gold plate:
+  // the face clear to 1044.0 px on the plate without the line, to 1031.7 with it) and the room after the rule
+  // ends sooner by the kit's own law. What the seat owes the word is its size.
+  it('the word is fitted no smaller on the grown plate', () => {
     const faults: string[] = [];
     for (const held of cases) {
       const [was, now] = [seatOn(held), seatOn(grown(held))];
-      if (Math.abs(now.word.x - was.word.x) > FINE) faults.push(`${who(held)}: the word starts at ${was.word.x.toFixed(2)}, on the grown plate at ${now.word.x.toFixed(2)}`);
       if (now.word.scale.x < was.word.scale.x - FINE) faults.push(`${who(held)}: the word is fitted at ${was.word.scale.x.toFixed(3)}, on the grown plate at ${now.word.scale.x.toFixed(3)}`);
     }
+    expect(faults).toEqual([]);
+  }, READS_FILES_MS);
+
+  // On the grown plate the word stands in the upper rows, where the face narrows to its cut corner or bears the upper rivet, and the plate's picture, laid by its height,
+  // stands further in (src/ui/paint.ts `wordRoom`): its room ends where the face ends in the rows of its own capitals, and where that room does not hold it at its size the
+  // gap after the rule yields what lacks. BEFORE THE CURE (MEASURED on the second helper's twins of 645d1f08, the sideways phone at Text 150): 24.8 px of the word's ink on
+  // the gold plate's rivet, 5.5 on the second plate's rim and 6.1 on the dead plate's.
+  it('on the grown plate, as on the carried one, the word\'s ink ends before the face ends in the rows of its capitals: on no rivet and on no rim', () => {
+    const faults: string[] = [];
+    let read = 0;
+    for (const held of cases) {
+      const [was, now] = [seatOn(held), seatOn(grown(held))];
+      if (Number.isFinite(now.ground)) read += 1;
+      if (was.ground < 0) faults.push(`${who(held)}: as carried, the word's ink ends ${(-was.ground).toFixed(1)} px past the face's end in its rows`);
+      if (now.ground < 0) faults.push(`${who(held)}: on the grown plate the word's ink ends ${(-now.ground).toFixed(1)} px past the face's end in its rows`);
+    }
+    expect(read).toBeGreaterThan(0);
     expect(faults).toEqual([]);
   }, READS_FILES_MS);
 
