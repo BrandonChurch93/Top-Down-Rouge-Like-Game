@@ -38,6 +38,7 @@ WHAT A FRESH EYE WOULD FAULT ON IT, by the kinds of kit/FAULTS.md, said and not 
 - a thing not seen on its ground: the gold on the pale sand is carried by its dark edge more than by the gold; the late shards of the snap are all but gone before they end;
 - too small to read: the pennant at the plan's own size is a small dark-edged wedge; on the upright phone it is the least thing on the field;
 - one thing reads as another: the ribbon ends on a bare upright line over the Khan, since no standard is drawn; half way, the shards may still read as a broken dashed mark;
+- parts pass through each other: the ribbon ties at the middle of the pennant's bar, so its last piece lies across the bar's half toward the standard and its corner pokes over the bar (seen at the true size of the upright phone, after the entry was first written);
 - does not match the plan's words: l.161's dip of the standard is not there; the snap begins on the straight line even where the ribbon hung slack the tick before.
 Faults found on the first two forms and cured before this one, each with a failing test first: the cloth flew level in the ribbon's line and the two read as one arrow from the Khan; the shards all turned alike and read as a hatched mark; the staff stood loose over the body; the staff's bar was heavier than the cloth and read as a T.
 
