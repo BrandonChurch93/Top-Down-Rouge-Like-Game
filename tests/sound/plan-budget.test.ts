@@ -10,7 +10,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, views } from '../../src/data/index';
 import type { ProseValueName } from '../../src/data/index';
 import { BUDGET_NAMES, BUDGET_WAITS, CUE_IDS, CUT_CUES, LOOP_CUES, SoundEngine, factsOf, isLoop, planBudget } from '../../src/sound/index';
-import type { ContextLike, GainLike, SoundBudget, SourceLike } from '../../src/sound/index';
+import type { ContextLike, GainLike, SourceLike } from '../../src/sound/index';
 import { SOUND_TEST_LIMIT_MS } from './limits';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
@@ -20,6 +20,9 @@ const MS_OF_A_SECOND = 1000;
 /** The words the data writes a unit of time in (src/data/views.json, the column `unit` of a value of the prose). */
 const UNIT_MS = 'ms';
 const UNIT_S = 's';
+/** No unit, and the end of a name of the data that says seconds. */
+const NO_UNIT = '';
+const NAME_OF_SECONDS = /_s$/;
 /** The names of the plan's values for the sound all begin so (pipeline/views.where.tsv, the rows of the sound file). */
 const SOUND_NAME = /^sound_/;
 /** A made reading of the audio context's own time, in seconds, and a made step of it longer than every time of the plan's budget. */
@@ -27,9 +30,11 @@ const NOW_S = 12;
 const LONG_S = 5;
 
 const prose = views.prose as unknown as Record<string, { unit: string; value?: number } | undefined>;
-const fields = Object.keys(BUDGET_NAMES) as (keyof SoundBudget)[];
+/** The things of the budget the data names: all but the chest's own drop of the music, to which the plan gives no number (src/sound/budget.ts, UnnamedBudget). */
+type Named = keyof typeof BUDGET_NAMES;
+const fields = Object.keys(BUDGET_NAMES) as Named[];
 /** The number of the plan a thing of the budget is read from, in seconds where it is a time. */
-const planned = (field: keyof SoundBudget): number => {
+const planned = (field: Named): number => {
   const name = BUDGET_NAMES[field];
   const value = proseNumber(name);
   return prose[name]!.unit === UNIT_MS ? value / MS_OF_A_SECOND : value;
@@ -91,8 +96,12 @@ describe('the plan\'s budget of the sounds, read by name', () => {
   it('a thing of the budget that is a time is read from a value the data writes in a unit of time, and no other is', () => {
     for (const field of fields) {
       const unit = prose[BUDGET_NAMES[field]]!.unit;
+      // A number the plan writes in words has no unit in the data, and its name's end says seconds (the data's
+      // builder's mail of Dec 12, 2026, 2:27 AM MT, of sound_music_drop_recover_s: "the plan writes the number in
+      // words ... YOUR READING ON YOUR SIDE STANDS (the name's end)").
+      const time = [UNIT_MS, UNIT_S].includes(unit) || (unit === NO_UNIT && NAME_OF_SECONDS.test(BUDGET_NAMES[field]));
       // The name of a thing that is a time ends with S, for seconds: the engine counts the audio context's seconds.
-      expect([UNIT_MS, UNIT_S].includes(unit), `${field}: the unit "${unit}" of ${BUDGET_NAMES[field]}`).toBe(field.endsWith('S') && !field.endsWith('PerS'));
+      expect(time, `${field}: the unit "${unit}" of ${BUDGET_NAMES[field]}`).toBe(field.endsWith('S') && !field.endsWith('PerS'));
     }
   });
 
