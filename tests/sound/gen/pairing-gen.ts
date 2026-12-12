@@ -334,6 +334,11 @@ const BY_HAND: Record<string, Pair[]> = {
   // The Runner's moments are moments of `bossBeat` (work/CONTRACT-3-ASKS.md rev 18, V4 folded into V3: `coins`, `gate`,
   // `lastSeconds`, `sprint`), of whichever body the Runner is.
   B007: [pair('bossBeat', key(ANY, 'lastSeconds'))], B008: [pair('bossBeat', key(ANY, 'sprint'))],
+  // The thud of the Briar Boggart's stone (the row's moment: "landing of B2 Overhead Smash ... (also at the end of the
+  // second Charge lane when the rider is out of reach, line 48 Overrides)"): two lines, the Smash's strike and a moment
+  // of the Boggart's own, said where the second Charge drives the stone in (src/sim/boss/breaker-la7.ts). The lead's
+  // word (cm223, Dec 11, 2026, 10:05 PM MT): "YES, by the plans rows as you quote them".
+  B283: [pair('attackBeat', key('enemy_la7_briar_boggart', 'Overhead Smash', 'strike')), pair('bossBeat', key('enemy_la7_briar_boggart', 'B283'))],
   // Lords (6.7), the rows of every lord
   D001: [pair('lordPhase', key(ANY, ANY))], D002: [pair('bossOpen', ANY)], D006: [pair('enemyBeat', key(ANY, 'helperRemoved'))], D007: [pair('lordKilled', ANY)],
   // Pickups (6.8)

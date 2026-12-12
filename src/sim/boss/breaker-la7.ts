@@ -304,7 +304,13 @@ export function standingStone(): BreakerSignature {
         // stone bounces back off the wall"; l.48 names no second Charge that ends in the ring wall): a second
         // Charge that ends in a Wall Stun plants no stone, which bounced back off the wall, and no stone
         // stands in that loop. To undo: the condition on `into`.
-        if (into === 'recovery') plant(state, ctx, fight, boss);
+        if (into === 'recovery') {
+          plant(state, ctx, fight, boss);
+          // "also at the end of the second Charge lane when the rider is out of reach" (the cue B283,
+          // game-plan/sound/cues.tsv, the thud of the stone): the Smash's own thud rides its strike; this
+          // stone is driven in under no Smash, so the thud is said here, on the tick it comes to stand.
+          sayMoment(ctx, boss, 'B283');
+        }
         own.armed = false;
       },
       // "flies into a tantrum: it beats the moss with both fists, not looking at the rider, for
