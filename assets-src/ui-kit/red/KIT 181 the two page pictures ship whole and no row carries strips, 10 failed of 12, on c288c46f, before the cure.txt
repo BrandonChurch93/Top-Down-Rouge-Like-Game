@@ -1,0 +1,132 @@
+BEGIN 6:39:00 AM
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.page_strips.test.ts (12 tests | 10 failed) 42ms
+   ❯ the two page pictures ship as the strips of their band (KIT 181; R210 line 1, the kit's half) (6)
+     ✓ builds with no fault 6ms
+     × the script names the two, each with why, and the index of the made packs 14ms
+     × each of the two rows carries `strips`, four whole lengths, and keeps every number of the whole picture; a row the register's reader would leave out is none of them 2ms
+     × the file that ships is the pack, a lossless WebP of the size the register's reader lays by; unpacked it is the whole picture as the kit cuts it, px for px; the strips are the largest clear middle the whole has 1ms
+     × the index names each pack with the whole picture it was made of, as the kit ships it whole today, and with the bytes that ship; the pack's row of pack.json is the pack's 2ms
+     × a reader of px that asks the kit for a picture as cut reads the whole (the trim, the tables, the faces): a PNG of the row's size 1ms
+   ❯ the two page pictures drawn from their packs against the same drawn whole, in the four judged windows (the lead's term (a), kt90) (6)
+     ✓ the lead's figure stands for each of the four judged windows, and the page frame is laid in two of them 1ms
+     × the stills are drawn: the kit as it ships, the two rows answered whole from the kit's own whole pictures, and the page frame left out 1ms
+     × wide: no px drawn from the packs differs from the same drawn whole by more than 5 of 255, and none outside the band of the page picture 1ms
+     × ipad: no px drawn from the packs differs from the same drawn whole by more than 1 of 255, and none outside the band of the page picture 0ms
+     × phoneUpright: no px drawn from the packs differs from the same drawn whole by more than 0 of 255, and none outside the band of the page picture 0ms
+     × phoneSideways: no px drawn from the packs differs from the same drawn whole by more than 0 of 255, and none outside the band of the page picture 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.page_strips.test.ts > the two page pictures ship as the strips of their band (KIT 181; R210 line 1, the kit's half) > the script names the two, each with why, and the index of the made packs
+AssertionError: expected [] to deeply equal [ 'frame.page.corners.t2', …(1) ]
+
+- Expected
++ Received
+
+- [
+-   "frame.page.corners.t2",
+-   "frame.page.rails.t1",
+- ]
++ []
+
+ ❯ tests/world/kit/ui_kit.page_strips.test.ts:106:51
+    104|
+    105|   it('the script names the two, each with why, and the index of the ma…
+    106|     expect(Object.keys(WRITTEN_AS_STRIPS).sort()).toEqual([...TWO].sor…
+       |                                                   ^
+    107|     for (const why of Object.values(WRITTEN_AS_STRIPS)) expect(why.len…
+    108|     expect(typeof STRIPS).toBe('string');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.page_strips.test.ts > the two page pictures ship as the strips of their band (KIT 181; R210 line 1, the kit's half) > each of the two rows carries `strips`, four whole lengths, and keeps every number of the whole picture; a row the register's reader would leave out is none of them
+AssertionError: frame.page.corners.t2: the row carries no `strips` of four whole lengths: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/world/kit/ui_kit.page_strips.test.ts:116:99
+    114|       const row = rowOf(name);
+    115|       expect(row, name).toBeDefined();
+    116|       expect(isSides(row.strips), `${name}: the row carries no \`strip…
+       |                                                                                                   ^
+    117|       const cut = sizeOf(cutOf(made, row.file), row.file) as [number, …
+    118|       expect(row.size, name).toEqual(cut);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.page_strips.test.ts > the two page pictures ship as the strips of their band (KIT 181; R210 line 1, the kit's half) > the file that ships is the pack, a lossless WebP of the size the register's reader lays by; unpacked it is the whole picture as the kit cuts it, px for px; the strips are the largest clear middle the whole has
+AssertionError: frame.page.corners.t2: the row carries no `strips`: its file is no pack: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/world/kit/ui_kit.page_strips.test.ts:133:128
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.page_strips.test.ts > the two page pictures ship as the strips of their band (KIT 181; R210 line 1, the kit's half) > the index names each pack with the whole picture it was made of, as the kit ships it whole today, and with the bytes that ship; the pack's row of pack.json is the pack's
+AssertionError: expected 'undefined' to be 'string' // Object.is equality
+
+Expected: "string"
+Received: "undefined"
+
+ ❯ tests/world/kit/ui_kit.page_strips.test.ts:151:27
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.page_strips.test.ts > the two page pictures ship as the strips of their band (KIT 181; R210 line 1, the kit's half) > a reader of px that asks the kit for a picture as cut reads the whole (the trim, the tables, the faces): a PNG of the row's size
+AssertionError: frame.page.corners.t2: the row carries no `strips`: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/world/kit/ui_kit.page_strips.test.ts:181:77
+    179|     for (const name of TWO) {
+    180|       const row = rowOf(name);
+    181|       expect(isSides(row.strips), `${name}: the row carries no \`strip…
+       |                                                                             ^
+    182|       const cut = decodePng(Buffer.from(cutOf(made, row.file)), row.fi…
+    183|       expect([cut.width, cut.height], name).toEqual(row.size);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.page_strips.test.ts > the two page pictures drawn from their packs against the same drawn whole, in the four judged windows (the lead's term (a), kt90) > the stills are drawn: the kit as it ships, the two rows answered whole from the kit's own whole pictures, and the page frame left out
+ FAIL  tests/world/kit/ui_kit.page_strips.test.ts > the two page pictures drawn from their packs against the same drawn whole, in the four judged windows (the lead's term (a), kt90) > wide: no px drawn from the packs differs from the same drawn whole by more than 5 of 255, and none outside the band of the page picture
+ FAIL  tests/world/kit/ui_kit.page_strips.test.ts > the two page pictures drawn from their packs against the same drawn whole, in the four judged windows (the lead's term (a), kt90) > ipad: no px drawn from the packs differs from the same drawn whole by more than 1 of 255, and none outside the band of the page picture
+ FAIL  tests/world/kit/ui_kit.page_strips.test.ts > the two page pictures drawn from their packs against the same drawn whole, in the four judged windows (the lead's term (a), kt90) > phoneUpright: no px drawn from the packs differs from the same drawn whole by more than 0 of 255, and none outside the band of the page picture
+ FAIL  tests/world/kit/ui_kit.page_strips.test.ts > the two page pictures drawn from their packs against the same drawn whole, in the four judged windows (the lead's term (a), kt90) > phoneSideways: no px drawn from the packs differs from the same drawn whole by more than 0 of 255, and none outside the band of the page picture
+Error: frame.page.corners.t2: the row carries no `strips`: the kit ships the picture whole, and there is nothing to hold against it
+ ❯ tests/world/kit/ui_kit.page_strips.test.ts:216:72
+    214|     if (!browser) return;
+    215|     try {
+    216|       for (const name of TWO) if (!isSides(rowOf(name)?.strips)) throw…
+       |                                                                        ^
+    217|       rmSync(DIR, { recursive: true, force: true });
+    218|       mkdirSync(DIR, { recursive: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 2 passed (12)
+   Start at  13:39:04
+   Duration  18.02s (import 97%, transform 2%, setup 1%)
+
+EXIT 1
+END 6:39:22 AM
+/dev/root          25189 19840      5079  80% /
