@@ -1,5 +1,62 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## PICK 1333: THE KEPT LIST OF SKIPS HELD TO THE LIST OF ROWS; THE CHECKER MISSED ONE SKIP AND SEES IT NOW. HEAD da0b93a56170dc13d73a9892f79140280e5f4ad1 on agent/tools-o1333-skips-rows, 2 over main 02dfdff035c829feb1a1b9021385ca3a125d15e6. Dec 12, 2026, 10:30 AM to 11:44 AM MT.
+
+On my list of 22 lines (md5 d44cde70). Every hour read by `TZ=America/Boise date`. The rows are those of work/OWED.md at rev 311 (62ec0e2a48df95c853b67e2dead46acf15a900b7 on agent/phase2-map, one call of the API, /tmp/g/p1333/owed-311.md): 3,361 rows, 1,317 open, 2,044 closed. A row's words here are STATED (read, not run).
+
+### 1. The pick (the keeper, 10:30 AM) and the base
+- (a) the two entries "not yet numbered"; (b) the grown pill; (c) the 114 UNKNOWN; (d) whether every flagged place has an entry; a failing test first.
+- MEASURED. Base 02dfdff0 and not e6621f0f: the list is 170 rows at e6621f0f and 184 at 02dfdff0 (blob d956d7e9); 2 of the 12 rows of this pick read otherwise there, 9 rows are gone, 23 new. K1's lines: one fetch of 02dfdff0 (pack-f4065c03… 2,140,916 B, packs 96 to 97, 11:07:37 to 11:07:39 AM), one fetch of ONE lacking id, work/PICKS.md's blob 08ad372b, 1,879,476 B (pack-521959a7… 604,200 B, packs 97 to 98, 11:13:03 to 11:13:05 AM), the lay by `git switch --detach` (write-tree 96936bf2063fac71f997e80711d4142ae7f3422b, status 0), the local name.
+
+### 2. (d) THE CHECKER AGAINST THE TESTS
+- MEASURED. tools/skips.mjs of each tree over that tree's tests/ read from the store: e6621f0f 3,759 files of code, 170 places in 115 files, 170 rows, PASS; 02dfdff0's tests (the tree of 955c0298, which differs from it in work/PICKS.md alone) 4,061 files, 184 places in 124 files, 184 rows, PASS.
+- MEASURED. THE MISS: tests/capture/not-judged.setup.ts l.103, `now.ctx.skip(why);`, a skip called on a name reached through another. The second search of skipsIn refused a name after a dot. It is the one such call on both trees (a search of the code with comments and strings blanked for every `.skip(`, `.todo(`, `.fails(`, `.skipIf(`, `.runIf(` the tool did not name); no `?.skip`, no skip taken out of a context by its name alone.
+- MEASURED. No test file under tests/ stands outside the runner's `include` (tests/**/*.test.ts) by its name; two files that make a test and are named by no other (tests/world/floors/dev/mark-on-floor.ts, wall-reach.ts) are tools with a config of their own, by their heads.
+- THE CURE (C2): the name may be a chain, `?.` too; a chain that begins with a runner's own name stays the first search's. With it: 185 places, 185 rows.
+- NOT DONE: a skip called on what is no name (`f().skip(`, `a[0].skip(`): none stands under tests/, and the tool does not see one.
+
+### 3. (a), (b), (c): THE 12 ROWS, EACH WITH WHAT ITS ROW HELD AT REV 311 (the lead's term, tl25)
+| the entry (file, line of the place at 02dfdff0) | `lifts` was | `lifts` names now | the row at rev 311: state, waits on |
+|---|---|---|---|
+| tests/sim/integration/freeze-hold-ride.test.ts l.897, clause (a) | "the keeper's row of the lead's ruling ct65 ... not yet numbered" | O2778 | open; a frozen body is parted by the crowd; waits on another owner, the enemies' builder, who joins the cure to his one head, then the lead's taking and the landing |
+| the same file l.905, the body of an event | "... ct69 ... not yet numbered" | O2816 | open; `holdGap` carries a held, frozen body of an event; ruled a fault by the lead; waits on the enemies' builder as above |
+| tests/ui/binders/wallet-room-others.test.ts l.212 | UNKNOWN (the two places ...) | O3360 | open; the grown pill of the wallet, one row of its own since O69 (closed) is not sound as worded; waits on the lead, his ruling whether ruling 62 is drawn or struck |
+| tests/ui/binders/wallet-room.test.ts l.209 | UNKNOWN | O3360 | the same row; it names this file as `tests/ui/wallet-room.test.ts`, without binders/: said to the keeper |
+| tests/ui/binders/words-with-gold.test.ts l.93 | UNKNOWN | O2284 | open; a figure of gold as long as the most a wallet keeps; waits on nothing, its owner's one line (the second screens' helper: to lift the expected fail or keep it) |
+| tests/sim/boss/giant-last-resort.test.ts l.238 | UNKNOWN | O1980 | open, "not owed" for Land 1 by the lead's ruling of Dec 8; waits on his addendum 049 |
+| tests/sim/boss/runner.test.ts l.1551 | UNKNOWN | O1441 | open; of its two todos the first is met and gone, the second, the escape bar's ticks, stands; waits on Brandon, a rate, a number of the plan |
+| tests/sim/boss/skylord-la7.test.ts l.359 | UNKNOWN | O338 | open; a mark inside the cloud drawn on top of the haze; waits on the scene's builder (the order of the picture) |
+| tests/sim/boss/warlord.test.ts l.766 | UNKNOWN | O113 | open; a hasted guard moves one speed step faster; waits on the enemies' builder (`Enemy.rallyUntil`); the row names the todo at l.758 of an older main |
+| tests/sim/rider/way-out-door.test.ts l.143 | UNKNOWN | O447 | open; the limits of the rider's way out; the door's limit MEASURED by its owner and ruled no cure by the lead (half a step); waits on Brandon, the third limit |
+| tests/ui/binders/hud-figures.test.ts l.127 | UNKNOWN | O2283 | open; a figure of the HUD one digit longer than the carried files hold; waits on nothing, its owner's own by rule 24. The list's owner of the entry is screens_app_builder, the row stands under the second screens' helper: NOT MOVED by me, said to the keeper |
+| tests/ui/binders/results-figures.test.ts l.215 | UNKNOWN | O1688 | open; a count of kills of many digits; waits on the lead's one line that routes it, then Brandon (a wider plate) |
+- O2791, the third row of ct65 and ct69 (a frozen body lands a Shield Shove), is clause (b) of freeze-hold-ride.test.ts at l.901, a plain test: no entry.
+- No test runs anew by these: the words of `lifts` alone are turned; no mark is taken out.
+
+### 4. WHAT STAYS UNKNOWN: 103 of 185 (it was 113 of 184)
+- The list with each entry's line in the file of da0b93a5, its place, how, owner and why: /tmp/g/p1333/p1333-unknown.txt (103 lines), mailed to the keeper.
+- 15 that are no condition: 5 todo (stage.test.ts l.451; lands-moments l.410; runner-la6 l.347; signs-b-helpers.ts l.61; still-knight l.602, RULED), 2 RULED or a control with no row (results-short-total l.249; mutations l.264), 2 "until Brandon picks a start under field_zoom_start" with no row that asks him (glaive l.183, hatchets l.198), 2 whose row is CLOSED while the expected fail stands marked (great-order l.92, O1545; strays-order l.82, O1681), 3 of ui_kit.lay.test.ts (several rows, not one), 1 control of ui_kit.test.ts l.896.
+- 88 conditional (skipIf, runIf, ctx.skip, a chosen skip): a host's bound (Pillow, a browser, a pack on disk), a measure ridden when asked, a row of the data that has not the thing, a stored ride of another data set. None has one open row as its cause.
+
+### 5. ENTRIES AT A CLOSED ROW (for the keeper)
+- tests/bots/table-data.test.ts l.29, `it.fails`, names O1370 in title and `lifts` (the lead's ct118 of Dec 12): O1370 is CLOSED at rev 311. The entry is new with the eighth; whether the row opens again is the keeper's.
+- great-order.test.ts l.92 (O1545 closed, "MET ... great-order.test.ts l.97") and strays-order.test.ts l.82 (O1681 closed, "Nothing left"): each still marked `it.fails`.
+- Floor reader 4's O1101 (world/bodies/big/top.test.ts l.464, `skipIf(!packed)`) and O1512 (sim/boss/land-rule-stored.test.ts l.351, `skipIf(!ofThisDataSet)`): conditions of the disk, lifted by no row.
+- SHOULD LIFT: none MEASURED by me. I rode none of these files: whether a marked test would pass plain is UNKNOWN on my seat.
+
+### 6. THE HEAD AND ITS RIDES
+- C1 28b7a9b6ad8c4c5f6c227ed044382a44febe089f (parent 02dfdff0): tests/tools/skips.test.ts +18, the red alone. C2 da0b93a56170dc13d73a9892f79140280e5f4ad1: tools/skips.mjs +7 -4, tests/tools/skips.list.ts +32 -12 (one row, one note of 18 lines, 12 `lifts`). Trailer once and last on each. Commits on the lead's tl25 of 11:38 AM; pushed on K1's GO of 11:43 AM (11:43:18 to 11:43:23 AM), read back by ls-remote.
+- MEASURED, each alone, niced, `--fsModuleCache=false`, on the three files as committed: R1 (the test alone turned) `npx vitest run tests/tools/skips.test.ts`: exit 1, 1 failed, 16 passed (17), the new test at l.100. R2 `node tools/skips.mjs --check`: exit 0, 185 places in 124 files of 4,061, 185 rows, UNKNOWN in `lifts` 103, PASS; the test file: exit 0, 17 passed (17). R3 `npx vitest run tests/tools`: exit 0, 84 s, 53 files passed, 1,027 passed, 7 expected fail (1,034). R4 `npx tsc --noEmit`: exit 0, 63 s.
+- NOT RUN: `npm test` whole, `npm run build`, the gate. PICKS: none new (no number of the game is typed; the tool's reading of a chain as one name sits under the PICK of tools/skips.mjs l.31).
+- The list in C2: blob cb76183bacf1ce1c3c69e47bad466b86cc408f46, 959 lines, 185 rows.
+
+### 7. THE LIST AT OTHERS' JOINS, AND THE HAND-INS
+- J2 (the boss roles' builder), 11:38 AM: his join 3182a8bf72d2ccdb008deab41bf6e30627f35034 on agent/boss-2-rows (MEASURED by ls-remote, 11:39 AM); the list in it as I gave it, blob 7d1715e7f1e5916cf65ed1ecaae1a1c6f2b4bdeb, 951 lines, 184 rows; the check PASS and skips.test.ts 16 passed (16) are HIS figures, STATED.
+- G2 (the second screens' helper), 11:25 to 11:28 AM: his answer for his join with 02dfdff0 read; one note stood twice, taken out; answer3 (md5 7a582a24fdb3efa4301e24790c059b19, blob c7dda60181a9be00235d017b4cd7dd089e2a8e04, 961 lines, 182 rows) sent and taken. My word again at 11:44 AM, after the cure: it stands; MEASURED by `git merge-file` on the three blobs (base d956d7e9, mine cb76183b, his c7dda601): exit 0, 0 knots, 981 lines, 183 rows. NOT RUN: the checker on that join.
+- Mailed 11:44 AM: the hand-in by full sha to the lead and to the keeper (the keeper's with the 103 lines); the push's reads to K1.
+- The lead's (2) answered: on 4ae86f32 the write of node_modules/.cache/dusk-knight/approved-sha256.json is MEANT: for each approved picture unchanged for SETTLE_MS, its path, its stamp (device, number on the disk, size, two times) and its sha256; only a test run's own start writes it (vite.config.ts l.16, `memory: 'test-run'`), by a rename, only where a picture was read. STATED from the code of the head.
+- OWED BY OTHERS: the lead's compare for the ninth (34bb51c1, 4ae86f32, e9727e84, da0b93a5); the prober's seat for clauses 6a to 6c of tests/tools/approved-memory-starts.test.ts; his patch of the knight painter's clause of O3359; V1's head of O2941 (my one line to the landing builder then).
+
 ## THE PROGRAMS PAGE CHECK ON THE EIGHTH'S HEAD 955c0298: PASS (build exit 0, check exit 0, 10 PASS, 0 FAIL); THE ORDER OF tests/tools/skips.list.ts FOR J2'S JOIN WITH THE NEW MAIN; THREE ANSWERS. Dec 12, 2026, 7:41 AM to 10:28 AM MT. No head, no file of the repo but this record
 
 On my list of 22 lines (md5 d44cde70). Every hour read by `TZ=America/Boise date`.
