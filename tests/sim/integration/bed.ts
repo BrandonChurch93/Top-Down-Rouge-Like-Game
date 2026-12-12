@@ -1065,7 +1065,9 @@ export class TapRider implements BedRider {
  * off his last steer at the body, until the hand opens: a turn in the last steps before it. `seen`, where
  * it is given, is handed the state at every asking, before anything is answered. `over` is the reward he
  * waits for: the run's first hand, or its first chest (a reward of the other kind that opens before it he
- * answers, and the ride goes on); he seeks no chest: he meets one that drops in his touch.
+ * answers, and the ride goes on); he seeks no chest: he meets one that drops in his touch. Or the Revive
+ * prompt (revive-lift-ride.test.ts): a knight who is not kept alive and falls with a charge left; he seeks
+ * no death: the bodies he rides at give it, or do not.
  */
 export class HandRider implements BedRider {
   private readonly answers = new Answers();
@@ -1082,7 +1084,7 @@ export class HandRider implements BedRider {
     private readonly held: boolean,
     private readonly turnAt: number = LIFT_NOT_YET,
     private readonly seen: ((state: State) => void) | null = null,
-    private readonly over: 'hand' | 'chest' = 'hand',
+    private readonly over: 'hand' | 'chest' | 'revive' = 'hand',
   ) {}
 
   inputs(state: State): InputBody[] {
