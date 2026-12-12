@@ -168,17 +168,36 @@ export const saidBy = (el: LayoutElement): string =>
 
 export interface Need { lines: number; height: number }
 
+/** What tells the lines the page draws an element's words in; null where it tells none. */
+type Teller = (el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string) => readonly string[] | null;
+let teller: Teller | null = null;
 /**
- * The lines an element's own words take in its box's width at the file's Text size, and the height of a box of
- * those lines: the lines' height (the size times the element's line height, the lint's 1.2 where it names
- * none), up to the next half unit, as the composed boxes stand. Null where the element has no box, no size, or
- * a style the table of widths does not hold.
+ * THE GROWER COUNTS THE LINES THE COMPOSER TELLS (the keeper's row O3253). The composer's teller
+ * (src/ui/line-break.ts `linesTold`) names itself here as its module loads: that module reads this one, so this
+ * one cannot read it back. Every page loads it (src/ui/compose.ts draws by it).
+ */
+export function linesBy(tell: Teller): void { teller = tell; }
+
+/**
+ * The lines an element's own words take in its box at the file's Text size, and the height of a box of those
+ * lines: the lines' height (the size times the element's line height, the lint's 1.2 where it names none), up
+ * to the next half unit, as the composed boxes stand. Null where the element has no box, no size, or a style
+ * the table of widths does not hold.
+ * THE LINES ARE THE COMPOSER'S WHERE IT TELLS THEM (`linesBy`), so a row is as high as the words drawn in it:
+ * the record's rules on top of the breaker, in the box less its pad. PICK (O3253; the lead's rule of the words
+ * of Dec 7, 2026, 1:00 PM MT: "every word judged on a container stands with the middle of its capitals body
+ * within 2 px of the middle of the painted face of its container", which a row higher than its words breaks):
+ * the carry decides, not taste: on every carried file, wherever the breaker alone and the composer part, the
+ * carried box holds the composer's lines (tests/ui/need-told.test.ts). Where the composer tells nothing (words on one line by the file, an icon beside
+ * the words whose room is not told) the breaker alone counts, in the box's whole width, as before. To undo:
+ * take `teller` out of the line below.
  */
 export function needOf(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string = saidBy(el)): Need | null {
   if (el.box === undefined || el.size === undefined) return null;
   const size = sizeAt(el, file);
-  const lines = lineCount(said, el.style, size, el.box[W]!);
-  if (lines === null) return null;
+  const alone = lineCount(said, el.style, size, el.box[W]!);
+  if (alone === null) return null;
+  const lines = teller?.(el, file, said)?.length ?? alone;
   const tall = lines * size * (el.line_height ?? LINE_HEIGHT);
   return { lines, height: Math.ceil(tall * HALF - HAIR) / HALF };
 }

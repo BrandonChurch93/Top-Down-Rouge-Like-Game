@@ -17,7 +17,7 @@ import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import type { LayoutElement, LayoutFile } from './layouts';
 import namePlateRooms from './name-plates.json';
-import { LINE_HEIGHT, NBSP, WJ, breaks, clean, lineMeasure, over } from './own-words';
+import { LINE_HEIGHT, NBSP, WJ, breaks, clean, lineMeasure, linesBy, over } from './own-words';
 import { sizeAt } from './text-size';
 
 /** A line and its width, in the layout's units. */
@@ -625,6 +625,9 @@ export function linesTold(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 't
   if (plated !== undefined && plated.join(' ') === said) return [...plated];
   return told(el, file, said, false, taken);
 }
+
+// The grower of a row counts these lines (src/ui/own-words.ts `needOf`; the keeper's row O3253).
+linesBy(linesTold);
 
 /** The breaker alone, with none of the record's rules on top (dk/measure.py `wrap`): what a browser makes of the words in the same room. For a proof's control. */
 export function linesFallen(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string): string[] | null {
