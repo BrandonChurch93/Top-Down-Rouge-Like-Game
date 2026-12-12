@@ -4,8 +4,8 @@
 // is its pick of the stakes' place (STAKE_CENTRE_IN), which the test of the centre names.
 //
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Huntmistress's
-// loop run through the role's maker itself (`marksman(frame, [thornStakes()])`: roles.ts does not hand it
-// yet), to prove the sprouts, the stakes, the cut and the opening are played.
+// loop run through the role's maker itself (`marksman(frame, [thornStakes()])`: alone, not the list of
+// roles.ts), to prove the sprouts, the stakes, the cut and the opening are played.
 import { describe, expect, it, vi } from 'vitest';
 import { kitCard, kitCardDurationS } from '../../../src/data/index';
 import type { Barrier, Shape, Vec } from '../../../src/sim/contract/index';

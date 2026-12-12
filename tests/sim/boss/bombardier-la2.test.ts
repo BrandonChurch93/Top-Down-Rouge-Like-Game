@@ -3,8 +3,8 @@
 // expected number is read from the data by its name, never from the signature's file.
 //
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Sporemother's
-// loop run through the role's maker itself (`bombardier(frame, [backdraftBloom()])`: roles.ts does not hand
-// it yet), to prove the rim, the cloud and the opening are played.
+// loop run through the role's maker itself (`bombardier(frame, [backdraftBloom()])`: alone, not the list of
+// roles.ts), to prove the rim, the cloud and the opening are played.
 import { describe, expect, it, vi } from 'vitest';
 import { kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import { addHazard } from '../../../src/sim/contract/index';

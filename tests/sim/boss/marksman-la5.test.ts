@@ -3,8 +3,8 @@
 // expected number is read from the data by its name, never from the signature's file.
 //
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Draugr's loop
-// run through the role's maker itself (`marksman(frame, [wallShatterRicochet()])`: roles.ts does not hand it
-// yet), to prove his arrows leave the shards and a shard that reaches him staggers him.
+// run through the role's maker itself (`marksman(frame, [wallShatterRicochet()])`: alone, not the list of
+// roles.ts), to prove his arrows leave the shards and a shard that reaches him staggers him.
 import { describe, expect, it, vi } from 'vitest';
 import { addHazard } from '../../../src/sim/contract/index';
 import type { AnyShape, Hazard, Shape, Vec } from '../../../src/sim/contract/index';

@@ -3,8 +3,8 @@
 // expected number is read from the data by its name, never from the signature's file.
 //
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Dung-Roller's
-// loop run through the role's maker itself (`bombardier(frame, [chainBlast()])`: roles.ts does not hand it
-// yet), to prove a blast of his takes a Skitterer for a husk, the husk's ring is laid, and its burst flips
+// loop run through the role's maker itself (`bombardier(frame, [chainBlast()])`: alone, not the list of
+// roles.ts), to prove a blast of his takes a Skitterer for a husk, the husk's ring is laid, and its burst flips
 // him.
 import { describe, expect, it, vi } from 'vitest';
 import { addHazard } from '../../../src/sim/contract/index';
