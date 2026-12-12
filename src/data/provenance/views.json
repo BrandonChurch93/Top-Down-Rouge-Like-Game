@@ -7611,7 +7611,7 @@
   "cueNumbers": {
     "counts": {
       "cues": 32,
-      "numbers": 33
+      "numbers": 34
     },
     "cues": {
       "B007": {
@@ -7643,7 +7643,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 8
+              "line": 9
             }
           }
         }
@@ -7663,7 +7663,7 @@
             "read": "entry_map/\\bcleaver_on_shield at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 24
+              "line": 25
             }
           }
         }
@@ -7683,7 +7683,7 @@
             "read": "entry_map/\\bhound_land at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 25
+              "line": 26
             }
           }
         }
@@ -7703,7 +7703,7 @@
             "read": "entry_map/\\bbell lip rasp at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 27
+              "line": 28
             }
           }
         }
@@ -7737,7 +7737,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 9
+              "line": 10
             }
           }
         }
@@ -7757,7 +7757,7 @@
             "read": "entry_map/\\bHeavy cloven-hoof stomp at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 28
+              "line": 29
             }
           }
         }
@@ -7774,7 +7774,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 10
+              "line": 11
             }
           }
         }
@@ -7794,7 +7794,7 @@
             "read": "entry_map/\\bHeavy iron-greave stomp at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 29
+              "line": 30
             }
           }
         }
@@ -7814,7 +7814,7 @@
             "read": "entry_map/\\bvine_arch_grow at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 18
+              "line": 19
             }
           }
         }
@@ -7834,7 +7834,7 @@
             "read": "entry_map/\\bvine_arch_step at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 19
+              "line": 20
             }
           }
         }
@@ -7851,7 +7851,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 11
+              "line": 12
             }
           }
         }
@@ -7868,7 +7868,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 12
+              "line": 13
             }
           }
         }
@@ -7933,7 +7933,7 @@
             "read": "entry_map/\\bherald_stilt_step at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 20
+              "line": 21
             }
           }
         }
@@ -7950,7 +7950,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 13
+              "line": 14
             }
           }
         }
@@ -7967,7 +7967,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 14
+              "line": 15
             }
           }
         }
@@ -7987,7 +7987,7 @@
             "read": "entry_map/\\bgloamhound_bound at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 21
+              "line": 22
             }
           }
         }
@@ -8007,7 +8007,7 @@
             "read": "entry_map/\\bgloamhound_land at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 22
+              "line": 23
             }
           }
         }
@@ -8027,7 +8027,7 @@
             "read": "entry_map/\\btitan_grind_step at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 31
+              "line": 32
             }
           }
         }
@@ -8044,7 +8044,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 15
+              "line": 16
             }
           }
         }
@@ -8064,7 +8064,7 @@
             "read": "entry_map/\\beyewheel_spin_up at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 32
+              "line": 33
             }
           }
         }
@@ -8084,7 +8084,7 @@
             "read": "entry_map/\\brim_sparks at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 33
+              "line": 34
             }
           }
         }
@@ -8104,7 +8104,7 @@
             "read": "entry_map/\\blancer_stamp at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 34
+              "line": 35
             }
           }
         }
@@ -8126,6 +8126,20 @@
               "file": "pipeline/cue-numbers.where.tsv",
               "line": 7
             }
+          },
+          "collarChainsEntryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\bclinking collar chains at entry key (\\d+)/",
+            "line": 1697,
+            "lines": [
+              1697
+            ],
+            "read": "entry_map/\\bclinking collar chains at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 8
+            }
           }
         }
       },
@@ -8145,7 +8159,7 @@
             "read": "entry_map/\\bcoin_spill at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 23
+              "line": 24
             }
           }
         }
@@ -8165,7 +8179,7 @@
             "read": "entry_map/\\bwet hook rasp at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 26
+              "line": 27
             }
           }
         }
@@ -8182,7 +8196,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 16
+              "line": 17
             }
           }
         }
@@ -8199,7 +8213,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 30
+              "line": 31
             }
           }
         }
@@ -8216,7 +8230,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 17
+              "line": 18
             }
           }
         }

@@ -3,6 +3,28 @@
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
 
+## O3364, the Ember Wyrm's collar chains at their entry key: THE FAMILY'S SECOND KEY, BUILT (Dec 12, 2026, 10:09 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3364-wyrm-chain`, over 102b0eca (the head of O3344): the RED 82308d39, then this cure. NOT pushed at this writing: the two go up in one push on the prober's GO. No file of `pipeline/lib` was opened and no file of `src` was typed by hand; no file of another owner moves.
+
+THE ROW (STATED: the keeper's pick 1314, 9:47 AM MT: "the Ember Wyrm's collar chains, a second name under B429 ... in O3344's form: the failing test first in tests/data, then the cure over your 102b0eca; whether it is a could or a must you write in the test's words from the map").
+
+WHAT IT HOLDS. `pipeline/cue-numbers.where.tsv`, 1 row at l.8, after the Hound's: B429, the name `collarChainsEntryKey`, read from the map's words "clinking collar chains at entry key" (`game-plan/sound/coverage.tsv` l.1697, the one line that holds them, in the row of B461, the Wyrm's flight sound; 1 today). The family still holds NO plain `entryKey`. The moment stood already in the data (`bossBeat enemy_la6_ember_wyrm|B429`); nothing of the pairing moves. COULD OR MUST, from the map: B429 is a could, B461 a should; the test reads both tiers from the map and says so, and nothing here makes the cue owed. `pipeline/README.md`: one paragraph at l.511, apart from the others. `tests/data/wyrm-chain-entry-key.test.ts` (the red commit): 6 tests.
+
+THE MADE DATA, MEASURED by a script against 82308d39. `node pipeline/data.mjs` (9:55:02 to 9:55:05 AM MT, exit 0) moved four paths, each by its maker: `src/data/MANIFEST.json` 5/5, `src/data/provenance/views.json` 42/28, `src/data/views.json` 3/1, `src/data/views.ts` 1/0. `src/data/views.json`: the view of the cues' numbers alone differs: one number more under B429 (`collarChainsEntryKey` 1), one name more in the list of names (4 to 5). `src/data/provenance/views.json`: 8 leaves more (the new record: file, field, line 1697, the where file's l.8), 28 changed (the count of numbers 33 to 34, and 27 line numbers of the where file, each one more), none gone. MANIFEST sha256 8f8c27e39946399b7208c258729831eeb2b15c51cdcf2b233c3402024df384b9 before, ec16f7f973a64d04b9e3ff51c30cbab0a58281d101977baef6ee01d35e8249d4 after; data set sha256 bfe72343de1a0833c5c2ae6e4392eded95c7e7c7f67d8310290db1500f1d4c32.
+
+NOT BUILT: the sender. STATED by the bosses' builder (9:51 AM MT): the Wyrm is a roled body, so the line of the simulation that says the moment at this key is the boss roles' builder's. Not measured by me: I opened no file of `src/sim`.
+
+CHECKS. This row rode NO BEFORE of its own on the whole. What stands in its place, in the prober's words: the whole AFTER of O3344, MEASURED 9:31 to 9:41 AM on the tree of 102b0eca less the 24 lines of work/reports/pipeline_builder.md (176 files, list md5 5f1bc922853d5a371d10ee2922978986): 1,424 tests, 1,421 passed, 3 failed in 2 files, 0 skipped. Beside it the new test alone on the tree of 82308d39 (9:51:28 to 9:51:32 AM MT): 3 of 6 red (l.68, l.78, l.83). By rg, 0 files under tests/ and pipeline/tests/ read this record's file.
+- AFTER on 82308d39 with this cure in the worktree (9:57:30 to 10:07:29 AM MT), 177 files (the 176 and the new test; list md5 911b7fa2a94d3a7471bcf461316ad651), three rides: 175 files together, `tests/data/limits.test.ts` alone, `tests/data/mutation-pictures.test.ts` alone: 1,430 tests, 1,427 passed, 3 failed in 2 files, 0 skipped.
+- `tests/data/wyrm-chain-entry-key.test.ts`: 6 of 6 green (alone 9:55:51 to 9:55:55 AM MT, and in the whole).
+- `tests/sound/owed.test.ts`: 1 of 133 red at l.344, the SAME 33 lines as on O3344's AFTER (compared line for line), none of this row. Alone again (ended 10:08:56 AM MT): the same 33.
+- `tests/sound/pairing.test.ts`: 2 of 9 red at l.27 and l.37, B283 alone (row O3277), as on O3344. Alone again (ended 10:09:02 AM MT): the same.
+- `node pipeline/data.mjs --check` exit 0 (99 files). `npx tsc --noEmit` exit 0, 0 lines. `node --test pipeline/tests/`: 501 of 501 ON MY WORKTREE (with my uncommitted file `pipeline/tests/soundtriggers.test.mjs`, which is not of this commit).
+- NOT RUN: the whole list beyond these 177; tests/world, tests/ui, tests/sim, tests/lands; the stored rides. The checks rode before this section was written into the record; the record is read by no test.
+
+To undo: take the row out of `pipeline/cue-numbers.where.tsv` and run `node pipeline/data.mjs`.
+
 ## O3344, the Giant Gargoyle Hound's chain at its entry key: A KEY A BODY, BUILT (Dec 12, 2026, 9:43 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-o3344-hound-chain`, over a8b88a02 (the head of O3351, which the bosses' builder's line holds joined, so he lays this row without a knot): the RED 48f1c771, then this cure. NOT pushed at this writing: the two go up in one push on the prober's GO. No file of `pipeline/lib` was opened or changed; no file of another owner was turned. This head does NOT hold O3345 (4dd8f2e1 on `agent/pipeline_builder-o3345-entry-once`), which goes its own road under the boss roles' builder's ONE head.

@@ -5144,7 +5144,8 @@
         "file": "game-plan/sound/cues.tsv",
         "name": "family chain_body: loose chain worn on a body",
         "numbers": {
-          "chainClatterEntryKey": 2
+          "chainClatterEntryKey": 2,
+          "collarChainsEntryKey": 1
         }
       },
       "B430": {
@@ -5190,6 +5191,7 @@
     },
     "names": [
       "chainClatterEntryKey",
+      "collarChainsEntryKey",
       "entryKey",
       "lastSeconds",
       "lostInTheDustKey"

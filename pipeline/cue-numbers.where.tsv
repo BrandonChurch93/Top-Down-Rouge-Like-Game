@@ -5,6 +5,7 @@ B319	entryKey	plays_when/\(Entry key (\d+),/
 B319	lostInTheDustKey	plays_when/Lost in the Dust key (\d+)\)/
 B317	lostInTheDustKey	plays_when/Lost in the Dust window \(key (\d+)\)/
 B429	chainClatterEntryKey	entry_map/\bchain_clatter at entry key (\d+)/
+B429	collarChainsEntryKey	entry_map/\bclinking collar chains at entry key (\d+)/
 B064	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
 B219	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
 B262	entryKey	plays_when/[Ee]ntry \w+ (\d+)/

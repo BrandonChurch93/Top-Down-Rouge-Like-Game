@@ -840,6 +840,7 @@ export type CueNumberCue =
 /** The keys of the cues' numbers: lastSeconds a count of seconds, entryKey and lostInTheDustKey the place of a key pose from one. */
 export type CueNumberName =
   | "chainClatterEntryKey"
+  | "collarChainsEntryKey"
   | "entryKey"
   | "lastSeconds"
   | "lostInTheDustKey";
