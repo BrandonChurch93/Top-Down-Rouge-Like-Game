@@ -226,6 +226,18 @@ describe('the Unbroken Charge\'s shield: the flash on a block (O2951)', () => {
     for (const t of SAID) for (const e of edgeOf(flash({ t }))) expect(e.sx).toBeCloseTo(at(t), 12);
   });
 
+  it('the dark edge leaves with the crescent: where all its copies lie one over another they are together never darker than the crescent\'s own share (seen on the strip of Dec 12, 2026: a grey shape stood where the pale one had gone)', () => {
+    for (const word of ['on', 'reduced', 'off'] as const) {
+      for (const t of SAID) {
+        const l = flash({ t }, word), paint = paintOf(l)!.alpha;
+        const through = edgeOf(l).reduce((left, c) => left * (1 - c.alpha), 1);
+        expect(1 - through).toBeLessThanOrEqual(paint + 1e-9);
+      }
+      // on the block's tick the edge is whole, as the waiting crescent's is on the sheet
+      expect(edgeOf(flash({ t: 0 }, word)).every((c) => c.alpha === CHARGE_SHIELD.edgeAlpha)).toBe(true);
+    }
+  });
+
   it('the dark edge is the bodies\' own, pushed out evenly round a turn', () => {
     const e = edgeAndShadow(), push = (e.darkInsideL + e.darkOutsideL) * CHARGE_SHIELD.edgeOut;
     const l = flash({ t: 0 }), p = paintOf(l)!;
