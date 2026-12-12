@@ -348,7 +348,7 @@ const tailRoom = (word) => (dir, cell, text) => {
   return { off: Math.min(over, under) - TAIL_CLEAR, least: true, says: `letters y${ink[1]}..${ink[3]}, the lit flat face y${top}..${foot} (${foot - top + 1} rows): ${over < 0 ? `${-over} rows of the letters over the face's top` : `${over} rows clear over the capital`}, ${under < 0 ? `${-under} rows of a tail under the face's foot` : `${under} rows clear under the tail`}, ${TAIL_CLEAR} asked of each` };
 };
 /**
- * (u), (v), (w): A PLATE IS HIGH ENOUGH FOR ITS WORD (the lead's rows of Dec 6, 2026, 8:38 and 8:40 AM MT, on the
+ * (u), (v), (w), (x): A PLATE IS HIGH ENOUGH FOR ITS WORD (the lead's rows of Dec 6, 2026, 8:38 and 8:40 AM MT, on the
  * readers' tables: "ten plates in all ... too short for their words ... the face grows, the word does not shrink").
  * What a plate must hold is the lead's rule of 6:41 AM MT, ONE PLATE, ONE LINE: "(iii) a word with no tail stands on
  * the same line as a word with one", with 2 clear rows of the lit flat face under the tail and, by 7:21 AM MT, over
@@ -364,7 +364,7 @@ const tailRoom = (word) => (dir, cell, text) => {
  * degrees is one face: the letters' row is on it where the last row so read leads to it with no step of light. The figure is the lesser of the
  * rows clear over the capital and under the tail's room, each less TAIL_CLEAR, and holds at 0 or more.
  *
- * `byMiddle` (row (w); KIT 97): A NAME WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead's ruling of Dec 6, 2026,
+ * `byMiddle` (row (w), KIT 97; row (x), KIT 168): A NAME WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead's ruling of Dec 6, 2026,
  * 9:11 AM MT, over (iii) of 6:41 AM, as the composer's code says it, src/ui/strip-words.ts: "line (ii) binds a
  * plate only where the word carries a letter with a tail; capitals with no tail are held by the middle alone";
  * his order of 10:06 AM MT on "Greatsword" on the one large strip: "the lift comes only for a word that has a

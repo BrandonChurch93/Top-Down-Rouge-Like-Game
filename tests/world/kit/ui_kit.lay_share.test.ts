@@ -1,7 +1,7 @@
-// A TAIL'S ROOM IS THE DEEPEST TAIL OF THE CELL'S OWN WINDOW: THE MEASURE OF ROWS (u), (v) AND (x) DOES NOT HANG ON
+// A TAIL'S ROOM IS THE DEEPEST TAIL OF THE CELL'S OWN WINDOW: THE MEASURE OF ROWS (u) AND (v) DOES NOT HANG ON
 // WHAT ELSE LIES IN THE FOLDER OF THE STILLS (KIT 158).
 //
-// Rows (u), (v) and (x) of tests/world/kit/ui_kit.lay.test.ts give a word with no tail THE ROOM OF A TAIL (the
+// Rows (u) and (v) of tests/world/kit/ui_kit.lay.test.ts give a word with no tail THE ROOM OF A TAIL (the
 // lead's rule of Dec 6, 2026, 6:41 AM MT, ONE PLATE, ONE LINE: "(iii) a word with no tail stands on the same line
 // as a word with one"). How deep that room is, is never typed: it is the greatest share a tail takes of its
 // capital among the row's cells (lay_measure.mjs, `plateHolds`, `tails`), read on the stills.
@@ -24,6 +24,10 @@
 // between two rims, a name a block of ink as high as a capital, a tail a narrow piece under it; two windows, the
 // computer's with a shallow tail and the iPad's with a deeper one. Every size below is of these made stills, none
 // is the game's.
+//
+// ROW (x) WAS THE THIRD UNTIL KIT 168 (Dec 11, 2026): since then it is read as row (w) is, a word with no tail held by
+// its middle alone (the lead's ruling of Dec 6, 2026, 9:11 AM MT), and a tail's room there is the ink of the still
+// itself, so no share of a window is asked of it. The last test of this file says which rows are of which kind.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -90,7 +94,7 @@ const lay = (windows: string[]): void => {
 };
 const room = (rows: number): string => `a tail's room of ${rows};`;
 
-describe('rows (u), (v), (x): a tail\'s room is the deepest tail of the cell\'s own window, on made stills (KIT 158)', { timeout: READS_MS }, () => {
+describe('rows (u), (v): a tail\'s room is the deepest tail of the cell\'s own window, on made stills (KIT 158)', { timeout: READS_MS }, () => {
   /** A measure of its own for each test: what one test read is not kept for the next. */
   let holds: Holds;
   const said = (window: string): Said => holds(DIR, plain(window), '');
@@ -143,9 +147,17 @@ describe('rows (u), (v), (x): a tail\'s room is the deepest tail of the cell\'s 
     }
   });
 
-  it('the rows of the table that give a tail\'s room say in their rule whose tail it is', () => {
-    const rows = (measure.ROWS as { row: string; rule: string }[]).filter((r) => ['u', 'v', 'x'].includes(r.row));
-    expect(rows.map((r) => r.row)).toEqual(['u', 'v', 'x']);
+  it('the rows of the table that give a word with no tail a tail\'s room say in their rule whose tail it is; rows (w) and (x) give it none and say so', () => {
+    const table = measure.ROWS as { row: string; rule: string }[];
+    const rows = table.filter((r) => ['u', 'v'].includes(r.row));
+    expect(rows.map((r) => r.row)).toEqual(['u', 'v']);
     for (const r of rows) expect(r.rule, r.row).toContain('the deepest tail of the cell\'s own window');
+    // KIT 168: (x) is of (w)'s kind. Such a row names no window's tail, and says the word is held by its middle.
+    const middle = table.filter((r) => ['w', 'x'].includes(r.row));
+    expect(middle.map((r) => r.row)).toEqual(['w', 'x']);
+    for (const r of middle) {
+      expect(r.rule, r.row).toContain('with no tail by its middle');
+      expect(r.rule, r.row).not.toContain('the deepest tail of the cell\'s own window');
+    }
   });
 });
