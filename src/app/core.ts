@@ -1915,6 +1915,8 @@ export function createCore(options: CoreOptions): Core {
       const view = seen(to.at.id, road, to.view);
       if (!stand(to.at.id, road, view, to.at.moment)) menuView = view;
     }
+    // O3254: the stop kept the moment of the family the window had when the screen was left.
+    menuFits(true);
     return 'screen';
   }
   /**
@@ -2277,6 +2279,66 @@ export function createCore(options: CoreOptions): Core {
     const kind = (end: string): string | undefined => kinds.find((m) => m === `${group}${end}`) ?? kinds.find((m) => m === `${group}${end}${BUILT}`);
     const asked = !win.touch ? [KIND.keys] : attached.controller ? [KIND.touchRemap, KIND.touch] : attached.keyboard ? [KIND.keys, KIND.touch] : [KIND.touch];
     return held.find((m) => m === group) ?? asked.map(kind).find((m) => m !== undefined) ?? kinds[0] ?? null;
+  }
+
+  /**
+   * The group of the Settings whose form stands, by the form's own name: a group's moment is `group_<name>`, or
+   * that with the end of a kind of device and, where the build laid the form itself, the build's mark (`KIND`,
+   * `settingsMoment`); every other form of the screen is one of the Save group (over a paused ride, with a dead
+   * row's reason, for how the save stands, for where it is kept: `settingsMoment`, `askReason`, `saveForm`,
+   * `scopeForm`). No name of a group is typed here.
+   */
+  function groupStanding(moment: string): string {
+    if (!moment.startsWith(GROUP)) return SETTINGS_SAVE;
+    const end = Object.values(KIND).flatMap((kind) => [`${kind}${BUILT}`, kind]).find((kind) => moment.endsWith(kind));
+    return end === undefined ? moment : moment.slice(0, -end.length);
+  }
+  /**
+   * THE MENU THAT STANDS IS NAMED AGAIN BY THE FAMILY THE WINDOW HAS NOW (the keeper's row O3254, floor reader
+   * 7's finds; the lead's sa111 (1): "no turn of the phone on any screen or state may end in a throw").
+   * game-plan/rulings/LR515.md l.21 (h): "an open page is laid again in the new family at the same moment and
+   * focus." A menu's moment was chosen among the moments of the family the window had when the screen was stood
+   * on, and a window changed to another family holds no layout of some of them: the Resume panel with a tile's
+   * name open (composed for the sideways phone alone), the Outfitter with a look under a lord picked (one file
+   * on the upright phone, another on every other shape), Remap keys' list, the Settings' Controls group with a
+   * keyboard, and the reason of a dead row over a paused ride. The page then asked the new family for a layout
+   * it has not, and threw (src/app/game.ts `refresh`).
+   * Called where the window is laid (`applyWindow`) and where the way back opens a screen as it was left
+   * (`back`: the stop keeps the moment of the family of its day; `stoodNow`, the view was made and stood on
+   * this very call, and is not made twice).
+   * - A screen of the road: its view is made again and stood on (`stand`), so its own binder names the moment
+   *   among those this family holds, as at every press. Nothing of the view is lost.
+   * - The Settings: a form this family holds stays (the "copied" line, a reason where it is composed); the form
+   *   of a group this family names otherwise is asked again of `settingsMoment`, for the group that stands
+   *   (`groupStanding`). A reason's form this family has not gives way to the paused group, which draws the
+   *   reason in its rows there (LR508.md l.23 (h)).
+   * - THE NET, a PICK (no line of the plan says what stands where a family holds no layout of a moment and the
+   *   screen's binder names no other): the moment the screen opens on, or the first this family holds of the
+   *   screen; for the Settings the first group of the rail. Reached by no walk of today's screens (floor reader
+   *   7's walk 336); it stands so that a moment carried for one family alone tomorrow cannot throw. To undo:
+   *   take the last lines of each leg out.
+   * The focus is the page's (src/app/game.ts: the ring is kept by the control's name where the new form holds it).
+   */
+  function menuFits(stoodNow = false): void {
+    if (menu.moment === null || (sim !== null && !aside)) return;
+    if (menu.id === SETTINGS) {
+      const held = settingsHeld();
+      const group = groupStanding(menu.moment);
+      const now = !menu.moment.startsWith(GROUP) && held.includes(menu.moment) ? menu.moment : settingsMoment(group) ?? (held.includes(menu.moment) ? menu.moment : settingsMoment(SETTINGS_FIRST));
+      if (now !== null && now !== menu.moment) menu = at(SETTINGS, now);
+      return;
+    }
+    const road = roads[menu.id];
+    if (road === undefined) return;
+    if (!stoodNow) {
+      const view = seen(menu.id, road, menuView);
+      if (stand(menu.id, road, view, menu.moment)) return;
+      menuView = view;
+    }
+    const here = where(menu.id).moments;
+    if (here.includes(menu.moment)) return;
+    const net = road.opensOn !== undefined && here.includes(road.opensOn) ? road.opensOn : here[0];
+    if (net !== undefined) menu = at(menu.id, net);
   }
 
   function send(body: InputBody): Taken { held.push(body); return 'input'; }
@@ -2774,6 +2836,8 @@ export function createCore(options: CoreOptions): Core {
     const before = lay;
     win = spec;
     lay = keep === undefined ? layoutWindow(win) : layoutWindowAs(win, keep);
+    // O3254: the menu that stands, off a ride or over a paused one, is named again by the family the window has now.
+    if (lay.family !== before.family) menuFits();
     if (sim === null || sim.state.run.end !== null) return;
     held.push(viewInput());
     held.push({ type: 'thaw' });
