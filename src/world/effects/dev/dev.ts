@@ -40,7 +40,7 @@ import type { WorldDoor } from '../../index';
 import { PAINTED, bodyLines } from '../../bodies/index';
 import { momentOf, regularBody, regularPainter } from '../../bodies/regular';
 import { bodyBoxOf, deathClipShare, deathPainter, greatFacts, kegFacts, pennantFacts, pulseRadiusL } from '../index';
-import { HEXBOLT, QUARREL as GAME_QUARREL, SPIT, THORN, THROWN } from '../shots';
+import { CHIME, CINDER, HEXBOLT, JAVELIN, QUARREL as GAME_QUARREL, SPIT, THORN, THROWN, WISPBOLT } from '../shots';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects, censerTurnTicks, CENSER_MOST_SETTING } from '../index';
 import { guardSpark, hitSpark, steelDeath, BIG, BIG_FORMS } from '../steel';
 import type { BigWords } from '../steel';
@@ -3372,7 +3372,8 @@ const effectsDev = {
    * of the rules. The thorn's by the Skirmisher's Single Bolt (the Thorn Archer is a Skirmisher); the hex bolt's by
    * the Elder Briar Witch's own card; the spit's disk by the Toad's own card and its step the Single Bolt's (the
    * Toad's card is "the Bolt's band, aim, cooldown and cap": src/sim/enemies/skirmisher.ts l.2 to l.3; A STAND-IN
-   * where the rules fly it otherwise). The knife's are not said here (its own sheet: assets-src/fx-knife).
+   * where the rules fly it otherwise). The javelin's, the cinder's, the lantern bolt's and the Cantor's bolt's by the
+   * Single Bolt as the thorn's (each a Skirmisher). The knife's are not said here (its own sheet: assets-src/fx-knife).
    */
   thrownFacts(): { by: string; frame: string; held: boolean; frameL: [number, number] | null; rL: number; stepL: number }[] {
     const bolt = { rL: behaviourAttackNumber(BOLT_CARD, 'shotDiameter_L') / 2, stepL: behaviourAttackNumber(BOLT_CARD, 'shotReach_L') / ticksOf(behaviourAttackNumber(BOLT_CARD, 'shotTravel_s')) };
@@ -3380,6 +3381,8 @@ const effectsDev = {
       [THORN]: bolt,
       [HEXBOLT]: { rL: eliteAttackNumber(HEX_CARD, 'shot_L') / 2, stepL: eliteAttackNumber(HEX_CARD, 'travel_L') / ticksOf(eliteAttackNumber(HEX_CARD, 'travel_s')) },
       [SPIT]: { rL: enemyCardNumber(ACID_CARD, 'Strike', 'wide_L') / 2, stepL: bolt.stepL },
+      // the four of fx146: each a regular Skirmisher (game-plan/ENEMIES-behaviours.md l.692 to l.695), so the Single Bolt's disk and step
+      [JAVELIN]: bolt, [CINDER]: bolt, [WISPBOLT]: bolt, [CHIME]: bolt,
     };
     return Object.entries(THROWN).filter(([, frame]) => of[frame]).map(([by, frame]) => {
       const f = frameInfo(frame);
