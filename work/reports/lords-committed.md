@@ -634,3 +634,11 @@ Next lot: late.ts and by-name.ts.
   - Lot 15, MEASURED (results file): through Q138, 99 caught, 39 live; batch 3 runs.
   - The enemies' builder at 8:13 PM, STATED by him as MEASURED: the six files of 752eeb1b over the src of his 60c9dc4c: 3 files, 90 passed, 0 failed at 0.75 and at 1.00. So the UNKNOWN of the entry before is closed by his word.
   - Free disk 4768 MB.
+
+- JOURNAL, Dec 11, 2026, 9:30 PM MT.
+  - Lot 15 (queen.ts), MEASURED (results file): 224 of 233 rows read (the last read is Q233, the last of the list is Q242), 152 caught, 72 live; batch 4, the last, runs.
+  - FIX of the journal of 80ff7908: it says the sweep ran again since 6:43 PM; the process list read its start as 6:38:30 PM.
+  - The landing builder at 8:54 PM: the seventh is main e6621f0fdf6f2c4562263d43346b18fddb1ead77; he asked for my heads for the eighth. Answered: one head, 752eeb1b584d03b0587be0263505d063bd8d3e36. MY FAULT: a count of paths typed and not read; set right in one line to him.
+  - Lot 16 (frame.ts) laid in scratch, NOT RUN: 686 one-line changes by rule in four parts (132, 128, 115, 311); each row checked to lie once in its function. It starts when lot 15 ends; one job at a time.
+  - The clauses of lot 15 wait, by the lead's word of 8:23 PM; no turn ended since.
+  - Free disk 4754 MB.
