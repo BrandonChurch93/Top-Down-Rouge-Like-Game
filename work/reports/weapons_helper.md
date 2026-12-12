@@ -2,6 +2,187 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## LOT QZ, TWO FILES, to the keeper (clock read 12:44 AM MT, Dec 12)
+
+Nothing run, none closed, none moved, nothing fetched. File (1), the sheet for Brandon's play review of O2381, O2383, O2394, O2399: quotes held by script against the rows as rev 248 holds them, 0 faults. File (2), the look sample's list, 67 rows: quotes held by script against LOT QO, LOT QG1, rev 248 and the index of rev 307, 0 faults; sums by `mk_qz2.py`. The whole npm test: NOT RUN.
+
+## Four questions for the play review: O2381, O2383, O2394, O2399
+
+For Brandon, to answer after playing; nothing is tuned before he plays (the lead, 12:33 AM MT, Dec 12). Words in “ ” are the finders' own, letter for letter. All four rows are open and wait on the lead.
+
+### 1. O2381: Land 7, Gloaming Glade, the hounds' copies
+
+- THE QUESTION: when a Gloam Hound leaves a copy of itself and you leave that copy alone, does the hound ever come at you from where the copy stood?
+- THE FINDER (the Land 7 team): “in ten kept-alive rides 2,555 Gloam Hound copies were popped and no hound ever stepped through one (the wisps stepped 124 times, the Huntsman once, the changelings never): the weapons pop the copies before the Cut-in comes due.”
+- THE MEASURE: ten kept-alive rides, the counts as quoted: MEASURED by the finder. The seeds: UNKNOWN.
+- THE PLAN: `game-plan/boss-cards/LA7-gloaming-glade.md` l.271 and `game-plan/ENEMIES-behaviours.md` l.600.
+- IN PLAY: a level of Land 7 where Gloam Hounds come (which, the row does not say: UNKNOWN). Leave a copy alone on purpose: do not strike it or ride through it. Watch whether the hound then strikes from the copy's place, or whether your weapons had destroyed the copy before you could choose.
+
+### 2. O2383: Land 7, Gloaming Glade, the giant hound's chain of pounces
+
+- THE QUESTION: does the Giant Gloam Hound ever make its chain of pounces at you while you ride as you naturally would?
+- THE FINDER (the Land 7 team): the Pounce Chain “was not met in the kept-alive ride of LA7.2, seed 0: 6 Giant Cut-ins, 0 Pounce Chains in 3 loops”. “The test rider stood outside its When of 2 to 6 L each time the slot came due.” And later: “the card is told to a knight who keeps the When's 2 to 6 L: 12 Chains, 25 lanes in 4 rides. The stored rides' rider rides nearer than 2 L, so the giant plays its Cut-in.”
+- THE MEASURE: one kept-alive ride of LA7.2, seed 0; later four rides, their seeds UNKNOWN. MEASURED by the finder. That no rule differs from the plan is his word: STATED.
+- THE PLAN: `game-plan/boss-cards/LA7-gloaming-glade.md` l.204 to l.243.
+- IN PLAY: Land 7, the level the finder writes LA7.2, at its giant. Ride as you would and note whether the chain of pounces ever comes. Then hold a middle distance from the giant, see whether it comes, and say whether a player would keep that distance unprompted.
+
+### 3. O2394: Land 5, Frostpeak Pass, the ice shards
+
+- THE QUESTION: do the shards of ice that fly out where an enemy's attack ends come so often that the ground is too busy to read?
+- THE FINDER (the Land 5 team): “ENEMIES-behaviours.md l.535 calls them play-review targets, not measured frequencies. MY PICK: a line of the report for the play review, no red test.” The row's own head: the casts “RUN FAR OVER THE ROW OF STARTS A MINUTE OF THE LAND RULE'S TABLE, WHILE THE SHARE OF CARRIER ATTACKS SITS NEAR THE ROW'S”.
+- THE MEASURE: one ride a level, no test: STATED. His figures stand in `work/reports/land-5.md` at 4a41cdb6, not on the row: none is typed here. The seeds: UNKNOWN.
+- THE PLAN: `game-plan/ENEMIES-behaviours.md` l.523, l.530, l.535, l.572, l.573, l.575.
+- IN PLAY: a level of Land 5 (which, the row does not say: UNKNOWN). Ride through an ordinary crowd for a few minutes. Watch how often shards fly, and say whether you could always see them coming and get clear.
+
+### 4. O2399: Land 2, Blackwood Weald, the snags
+
+- THE QUESTION: do the snags on the ground come about as often as feels right, or too often when you keep your distance and fight from afar?
+- THE FINDER (the Land 2 team, the row's owner): “Snag share and count a minute against the play-review bands (l.527): not read.” And later, read: “the close fighter's LA2.4 to LA2.10 inside both bands of ENEMIES-behaviours.md l.527; the kiter's share over the band on LA2.7. For the play review”.
+- THE MEASURE: “my probe, one ride a level a rider”: STATED, no test. His figures stand in `work/reports/land-2.md`, not on the row: none is typed here. The seeds: UNKNOWN.
+- THE PLAN: `game-plan/ENEMIES-behaviours.md` l.527.
+- IN PLAY: Land 2, the level the finder writes LA2.7, played once keeping away from the enemies and once fighting close. Watch how many enemy attacks leave a snag on the ground, and say whether it wears on you.
+
+Read, not run: no ride ridden, no test run. The finders' words are read at rev 248 of the list, the newest whole copy on this seat; what revs 249 to 307 laid on the four rows is not read. The lands' names are the plan's file names.
+
+## LOT QZ (2): THE LOOK SAMPLE'S LIST, ONE AND WHOLE, to the keeper (clock read 12:43 AM MT, Dec 12)
+
+Every open row that waits on the look sample, once, from the sources you named. A row a line. None closed, none moved, nothing run, nothing fetched.
+
+### HOW READ
+
+- The rows' ids are taken by script from your mail and from the two files attached: the knight's painter's LOT QG1 (its 22 lines marked LOOK SAMPLE) and his LOT QO (61 lines, with the sheet of 24).
+- OWNER and OPEN are the index of rev 307 as I hold it (the first 110 characters of each row). All of the rows below are OPEN in it.
+- WHAT THE EYE IS ASKED is my clause, from the row's head in that index and from LOT QO's (a): STATED.
+- THE STILL OR THE RIDE is the line of the knight's painter's sheet on which the row stands, with his word for it (A STILL SERVES, A RIDE IS NEEDED, NOT A LOOK); the 24 lines are copied at the foot, letter for letter by script. NONE NAMED where the row is not in LOT QO.
+- ONLY A LOOK is MY READING, with the words it rests on in « »: each « » stands letter for letter in that row's line of LOT QO or LOT QG1, or in the row as my tree holds it at rev 248 (`work/OWED.md` under my head, written 9:19 AM MT, Dec 10), or in the index. Held by script: 0 faults. Where the words are of rev 248, revs 249 to 307 may have moved them: said in the last column.
+- MARKED: rev 307's list of the first ten minutes is NOT in my hands (the list is too large to pull at this disk, by the prober's rule). The column gives rev 248's list (section 1.1, 61 open rows, read by script) and the five marks LOT QO names from your cut of rev 307. A row laid after rev 248 that LOT QO does not name is UNKNOWN. Your script fills this column truly in one pass.
+
+### THE SUMS (by script, `mk_qz2.py`)
+
+- Rows, each once: 67. By source (a row may stand in several): the knight's painter's LOT QG1 22; his LOT QO 61; the fifteen of rev 307 15; the effects' painter's eight 8; the giants' 3; O2482 by name 1; the lead's SEE FIRST 2; the lead's yes of 12:33 AM 7.
+- ONLY A LOOK: YES 33; NO 31; UNKNOWN 3. Sum 67.
+- By owner (rows; of them ONLY A LOOK): Q knight_painter 15, 11; Q effects_painter 14, 6; F scene_builder 7, 1; Q floors_builder 6, 4; Q bodies_builder 4, 4; Q giants_painter 4, 0; no owner named 4, 0; the lead 4, 2; Q marks_painter 3, 1; G screens_app_builder 2, 1; G3 screens_helper_3 2, 2; G2 screens_helper_2 1, 0; L1 lords_builder 1, 1. Sum 67, 33.
+- The still or the ride: A STILL SERVES 53; A RIDE IS NEEDED 2; NOT A LOOK 6; NONE NAMED 6. Sum 67.
+- Rows named by two sources or more: 49: O400, O617, O690, O945, O1021, O1232, O1285, O1292, O1382, O1412, O1484, O1537, O1571, O1583, O1648, O1649, O1650, O1653, O1670, O1683, O1690, O1691, O1702, O1703, O1704, O1795, O1842, O1913, O1925, O1930, O1956, O2145, O2164, O2174, O2234, O2238, O2482, O2607, O2649, O2703, O2735, O2740, O2741, O2744, O2863, O2864, O2889, O2950, O3069.
+- Of those, leaving aside that LOT QG1's 22 all stand in LOT QO (his own rows, twice by one hand): 28: O400, O617, O690, O945, O1021, O1232, O1285, O1292, O1484, O1583, O1683, O1795, O1842, O1925, O1930, O2145, O2164, O2174, O2234, O2238, O2482, O2607, O2703, O2735, O2740, O2741, O2950, O3069.
+- Rows named by three sources: O2145, O2164, O2741.
+- Rows of the rev 307 fifteen that no other source names: 0 (each of the fifteen stands in LOT QO as well). The fifteen found: 15 of 15.
+- Rows that the lead's yes of 12:33 AM alone brings (in no file of the knight's painter, so no still named): 6: O1568, O1569, O1727, O1744, O2146, O2163.
+- MARKED for the first ten minutes, as far as I hold it: 5: O1795, O1842, O2703, O2735, O2740. Not at rev 248: 53. UNKNOWN: 9. Sum 67.
+
+### THREE THINGS FIRST
+
+- O2163 beside O2164: O2163 still waits on the lead's naming of the painter of the fusions' looks, with no owner; O2164's wait at rev 248 says the effects' painter was «named by the lead in the lead's mail of 3:57 AM MT, Dec 9 the painter of the fusions' looks». If that stands, O2163's naming is met and the row is his. STATED, rev 248; none moved by me.
+- Six rows come by the lead's yes alone and stand on no line of the sheet: O1568 and O1569 (the plinth) want Brandon's eye on a first look before any take; O1727 and O1744 are pictures not painted, so there is nothing yet for an eye; O2146 lies on the sideways phone's sheet of the Phial's Freeze, the same sheets as O2145 (sheet line 19); O2163 is a stand-in.
+- O1737, O1741, O1742, O2234, O2678, O2865 are NOT A LOOK by the knight's painter: they stand in the list because LOT QO holds them, and each is a NO below.
+
+### THE LIST
+
+Sources: G1 LOT QG1; QO LOT QO; 15 the fifteen of rev 307; FX the effects' painter's eight; GI the giants'; 82 O2482 by name; SF the lead's SEE FIRST; LY the lead's yes of 12:33 AM.
+
+| Row | Owner | What the eye is asked | The still or the ride | Only a look | Marked, first ten minutes | Sources; words of |
+|---|---|---|---|---|---|---|
+| O400 | Q effects_painter | whether each weapon's own pieces read at play as the starter on Level 1, in the three windows not yet shown | sheet line 2: A STILL SERVES | NO: the other three windows' leaves are not made; and beside the look the row names «`effect_in_mark_alpha` (O399), the status marks (O401), a test not run» | not at rev 248 | QO FX; QO |
+| O617 | the lead | whether an event's ring with its looks and the entry mark's neutral cue reads on the built page | sheet line 11: A STILL SERVES | NO: the still itself is owed and not made: «a still of main's built page is what is left» | not at rev 248 | QO 15; QO |
+| O690 | Q effects_painter | whether a Smite's short burst of rays on an elite still reads at high, medium and low quality | sheet line 10: A STILL SERVES | NO: «a stored ride comes first», and the strip at the three qualities is not made | not at rev 248 | QO FX; QO |
+| O945 | the lead | whether the first chest's ring lives long enough to be seen | sheet line 9: A RIDE IS NEEDED | NO: «how long a ring lasts is not seen in one still»; the row asks a longer life, a ruling, and the number is the scene's | not at rev 248 | QO 15; QO |
+| O1021 | Q bodies_builder | whether an elite's rim as built reads beside the two other rims, on the palest and the darkest floor | sheet line 10: A STILL SERVES | YES: «the lead's look at the two pictures, then Brandon» | not at rev 248 | QO 15; QO |
+| O1139 | Q floors_builder | whether the Bridge's deck reads with bodies on it at the closer start | sheet line 16: A STILL SERVES | NO: «what is left beside the look is a take, and a take is under the guard» | not at rev 248 | QO; QO |
+| O1232 | the lead | the lead's own list of sheets received and not looked at whole | sheet line 24: A STILL SERVES | YES: «nothing to make; the row is a list and comes onto the sheet through the rows of its parts» | not at rev 248 | QO 15; QO |
+| O1285 | the lead | the lead's second list of pictures received and not looked at whole | sheet line 24: A STILL SERVES | YES: «but for the Censer's two clips, which are motion» | not at rev 248 | QO 15; QO |
+| O1292 | Q giants_painter | whether land 4's three giants read at play on land 4's own floor | sheet line 23: A STILL SERVES | NO: «land 3's two faults are retakes, not looks, and under the guard» | not at rev 248 | QO GI; QO |
+| O1377 | Q floors_builder | whether a side gate of land 1 reads as bars standing | sheet line 16: A STILL SERVES | YES: «no third take; one sheet of land 1's gates with O2634 and O2667, as the row says» | not at rev 248 | QO; QO |
+| O1382 | Q knight_painter | whether a named elite's figure and bar over the risen knight read as his | sheet line 14: A STILL SERVES | UNKNOWN: «whether the finding still holds on main: UNKNOWN (LOT OC)»; if it holds, the cure is the scene's, not its painter's | not at rev 248 | G1 QO; QO |
+| O1412 | Q knight_painter | whether the hurt outline reads at a hit, and whether the knight goes white again under a pack of hits | sheet line 6: A STILL SERVES | NO: «the second half wants a stored ride with a pack at the knight, and which ride holds one is UNKNOWN» | not at rev 248 | G1 QO; QO |
+| O1484 | Q marks_painter | whether the Great Barrel's three fuse marks read on land 1's floor, and the fuse as it burns | sheet line 12: A STILL SERVES | NO: one part «wants a ride; and the row waits on a landing» | not at rev 248 | QO 15; QO |
+| O1485 | F scene_builder | whether the hard edge where the dim ends inside a danger mark is a fault, beside its two cures | sheet line 11: A STILL SERVES | NO: «after the cures are built, which is a build and not a look» | not at rev 248 | QO; QO |
+| O1537 | Q giants_painter | whether the Brigand Quarrelmaster's raised bow with no arm under it is seen at his steepest aim | sheet line 17: A STILL SERVES | NO: the look comes first, but no still is named yet: «no step until the ride is stored» | not at rev 248 | G1 QO; QG1 |
+| O1568 | Q knight_painter | whether a plinth that shows two of its eight stops will do on a first look | NONE NAMED | NO: beside Brandon's eye the row waits on «its word for a take», the lead's | not at rev 248 | LY; rev 248 |
+| O1569 | Q knight_painter | whether the rider on the plinth may hold the lance whatever weapon is chosen | NONE NAMED | NO: beside Brandon's eye the row waits on «its word for a take», the lead's | not at rev 248 | LY; rev 248 |
+| O1571 | Q knight_painter | whether the tougher Crossbowman and the tougher Herald read apart from the plain forms | sheet line 18: A STILL SERVES | YES: «nothing left to build without an eye's word» | not at rev 248 | G1 QO; QG1 |
+| O1583 | G3 screens_helper_3 | whether the seat on the Title's plates reads, six faults named by its builder | sheet line 15: A STILL SERVES | YES: «the lead's look at the sheet» | not at rev 248 | QO 15; QO |
+| O1648 | Q knight_painter | Castellan Vane, Phase III, the rest key as retaken: hair, collar, face | sheet line 21: A STILL SERVES | YES: «(1) to (3) left, seen at 300 percent alone; a take only if an eye asks» | not at rev 248 | G1 QO; QG1 |
+| O1649 | Q knight_painter | Castellan Vane, Phase III, the two keys of the thrust's tell as retaken | sheet line 21: A STILL SERVES | YES: «(2) cured by the cut, under main, the pack names the key (LOT NO); (1), (3) left» | not at rev 248 | G1 QO; QG1 |
+| O1650 | Q knight_painter | Castellan Vane, Phase III, whether the head pops in the open recovery as the clip plays | sheet line 21: A STILL SERVES | YES: «whether (1) wants a new take is mine to pick after the sample» | not at rev 248 | G1 QO; QG1 |
+| O1653 | Q knight_painter | Castellan Vane, Phase II, the Banner's clip key by key after three heads retaken | sheet line 21: A STILL SERVES | YES: «(1), (2) painted anew; (4) most cured by the singles' cut; (3) left» | not at rev 248 | G1 QO; QG1 |
+| O1670 | Q knight_painter | Castellan Vane, Phase II, the two keys once mirrored by code: his face and the light | sheet line 21: A STILL SERVES | YES: «Cured by paint and by the cut, under main (LOT NO)»; a double of O1653 | not at rev 248 | G1 QO; QG1 |
+| O1683 | Q effects_painter | whether the Rally pennant's cloth reads pale bone where the plan says bone-gold | sheet line 20: A STILL SERVES | NO: «the lead's taking, then a landing» | not at rev 248 | QO 15; QO |
+| O1690 | Q knight_painter | Castellan Vane, Phase I, the halberd's length through the first sweep's tell | sheet line 21: A STILL SERVES | YES: «what is left is the look at those three» | not at rev 248 | G1 QO; QG1 |
+| O1691 | Q knight_painter | Castellan Vane, Phase I, the near boot at one key of the first sweep's tell | sheet line 21: A STILL SERVES | YES: «Left by my pick, `a take or none; none now`» | not at rev 248 | G1 QO; QG1 |
+| O1702 | Q knight_painter | Castellan Vane, Phase II, the helm at two keys of the Banner | sheet line 21: A STILL SERVES | YES: «Cured by the same paint as O1670 and by cure 2's cut, under main (LOT NO)»; a double of O1653 | not at rev 248 | G1 QO; QG1 |
+| O1703 | Q knight_painter | Castellan Vane, Phase I, the helm in profile at the deep lunge | sheet line 21: A STILL SERVES | YES: «its painter's pick: left as it is» | not at rev 248 | G1 QO; QO |
+| O1704 | Q knight_painter | Castellan Vane, Phase I, the size at two keys of a recovery | sheet line 21: A STILL SERVES | YES: «`a cure, if Brandon's eye faults the size, by code`» | not at rev 248 | G1 QO; QG1 |
+| O1727 | no owner named | the empty areas where a picture is owed: the Ending's painting, the forge art, the won mount's stage, the credits' well | NONE NAMED | NO: no picture is painted: the row waits on «its naming of the painters», the lead's | not at rev 248 | LY; rev 248 |
+| O1737 | F scene_builder | whether Land 2 wants its dusk, beside the approved picture | sheet line 22: NOT A LOOK | NO: «what is left is a build, and land 2 is Phase 4's by the row» | not at rev 248 | QO; QO |
+| O1741 | F scene_builder | whether Land 2 wants its mist, beside the approved picture | sheet line 22: NOT A LOOK | NO: «what is left is a build, and land 2 is Phase 4's by the row» | not at rev 248 | QO; QO |
+| O1742 | F scene_builder | whether Land 2 wants its pale shafts of light, beside the approved picture | sheet line 22: NOT A LOOK | NO: «what is left is a build, and land 2 is Phase 4's by the row» | not at rev 248 | QO; QO |
+| O1744 | no owner named | the purple boxes where a layout names a picture as owed: the menu landscape, the Stable's stall, the storm layers | NONE NAMED | NO: no picture is painted: the row waits on «its naming of the painters», the lead's | not at rev 248 | LY; rev 248 |
+| O1795 | G screens_app_builder | whether the hand's entrance at the first Level Up reads, from its first picture to rest | sheet line 8: A RIDE IS NEEDED | NO: «an entrance is motion; and by the lead's rule nothing new is built on today's Level Up layout» | YES (rev 248's list) | QO 15; QO |
+| O1842 | Q floors_builder | whether the worn earth reads soft beside the grass at the closer start of Level 1 | sheet line 1: A STILL SERVES | YES: the mild step is taken and packed; «left: the earth still softer than the grass» | YES (rev 248's list); YES (LOT QO, of rev 307's cut) | QO SF; rev 248 |
+| O1913 | Q bodies_builder | whether the tougher Herald's star, trim and surcoat read at true size in the real level | sheet line 18: A STILL SERVES | YES: «left: the bodies' builder's free look at it, then Brandon's approval»; who mends it if faulted: UNKNOWN | not at rev 248 | G1 QO; QG1 |
+| O1925 | L1 lords_builder | the lords' builder's six sheets of Dec 6 | sheet line 24: A STILL SERVES | YES: «nothing to make; the lead's look» | not at rev 248 | QO 15; QO |
+| O1930 | G screens_app_builder | whether the still under Defeat and Victory reads on the way back, before beside after | sheet line 14: A STILL SERVES | YES: «nothing to make; the lead's look» | not at rev 248 | QO 15; QO |
+| O1956 | Q bodies_builder | whether the pale wash on a boss under hits, and a body in the Phial's ice, would be faulted by a fresh eye | sheet line 19: A STILL SERVES | YES: «no cure is named in the words I hold» | not at rev 248 | G1 QO; QG1 |
+| O2145 | Q bodies_builder | whether an elite's gold rim that stays warm in the ice is a fault or as the plan has it | sheet line 19: A STILL SERVES | YES: «the lead's look at the two phones' sheets, then his word: a fault or as the plan has it» | not at rev 248 | QO 15 LY; QO |
+| O2146 | no owner named | whether the game's floating number reads as one long figure on the sideways phone's darkest cut | NONE NAMED | NO: after the look, «whose it is and what is drawn» is UNKNOWN and no owner is named | not at rev 248 | LY; rev 248 |
+| O2150 | F scene_builder | whether the hard cut where the Censer's smoke crosses an event's lane is a fault | sheet line 11: A STILL SERVES | YES: «one with O1485, as the row says: one still of the dim's edge may answer both» | not at rev 248 | QO; QO |
+| O2163 | no owner named | whether the Cathedral of Dawn's beams, white bars across the whole window, hide the bodies under them | NONE NAMED | NO: «a stand-in, not judged in the piece»: a look to be painted, and the lead's line of `kit/REQUESTS.md` is not written | not at rev 248 | LY; rev 248 |
+| O2164 | Q effects_painter | whether the Cathedral of Dawn's circle is lost on the palest paving where its rim crosses a pale slab | sheet line 20: A STILL SERVES | NO: «its cure is paint, a stand-in today, in his order after the four weapons and under the guard» | not at rev 248 | QO 15 FX; QO |
+| O2174 | G3 screens_helper_3 | whether the row of status marks under a boss's bar reads, Chill at its stacks, in the four windows | sheet line 19: A STILL SERVES | YES: «the lead's look; the row says no sideways ride holds one» | not at rev 248 | QO 15; QO |
+| O2234 | Q effects_painter | the looks of the weapons that have no painter's line, a sheet a weapon | sheet line 20: NOT A LOOK | NO: «what is left is paint, a failing test first, one weapon a sha, under the guard; a sheet follows each» | not at rev 248 | QO FX; QO |
+| O2238 | Q marks_painter | the sheet of MARKS 207 | sheet line 24: A STILL SERVES | NO: «the count is not a look», and by rev 248 a landing stands behind the look | not at rev 248 | QO 15; QO |
+| O2482 | F scene_builder | whether a body's thaw out of a Phial's hold reads, with motion and under Reduce Motion | sheet line 19: A STILL SERVES | NO: «two tests are named for a close and `the look on a page is seen by no reader`» | not at rev 248 | QO 82; QO |
+| O2607 | Q giants_painter | whether the Fox Plunder-Rider's last key of death matches its card: a short spray and a ring of coins | sheet line 17: A STILL SERVES | NO: «whose the spray is, UNKNOWN by the row» | not at rev 248 | QO GI; QO |
+| O2634 | Q floors_builder | whether the unbarred posts' hinges of a ring's gate reach into the clear way | sheet line 11: A STILL SERVES | YES: «one sheet of land 1's gates with O1377 and O2667» | not at rev 248 | QO; QO |
+| O2649 | Q marks_painter | whether the brightening toward the head of a cone's growing fill stops too soon | sheet line 12: A STILL SERVES | YES: «no cure named» | not at rev 248 | G1 QO; QG1 |
+| O2667 | Q floors_builder | whether the two gates of LA1.3 read as one picture | sheet line 16: A STILL SERVES | YES: «the row: `it is Brandon's eye at the sample`» | not at rev 248 | QO; QO |
+| O2678 | Q floors_builder | whether the three Walled Courtyards of land 1 read alike past their walls | sheet line 16: NOT A LOOK | NO: «the row: `a change to build after the sample`, one line for kit/REQUESTS.md» | not at rev 248 | QO; QO |
+| O2703 | Q effects_painter | whether the Giant Boar Raider's death spray hides the wreck and reads before the blood | sheet line 13: A STILL SERVES | NO: «a strip of the spray's ticks on the landed page» is still to make | YES (rev 248's list); YES (LOT QO, of rev 307's cut) | QO FX; QO |
+| O2735 | Q effects_painter | whether the heal's green and yellow motes over the knight's head read as a poison | sheet line 7: A STILL SERVES | YES: «the row: nothing left but the lead's word» | YES (LOT QO, of rev 307's cut) | QO FX; QO |
+| O2740 | Q effects_painter | whether the mount's fire trail shows flat brown patches with hard edges at its ends and turns | sheet line 3: A STILL SERVES | UNKNOWN: «open for after the look sample by the row»; what follows the look I do not hold | YES (LOT QO, of rev 307's cut) | QO FX; QO |
+| O2741 | Q effects_painter | whether the dead foes' bursts are brighter than the weapon and hide it, the eighteen starters on Level 1 | sheet line 2: A STILL SERVES | YES: «its owner weighed it at rev 262 `for the look sample itself`, not after it» | UNKNOWN (laid after rev 248) | G1 QO SF; QG1 |
+| O2744 | Q effects_painter | whether the Saint's Ray's bright bar reads too narrow for the rules' box | sheet line 2: A STILL SERVES | YES: «no cure of his; left is a look at the leaf (ARSENAL)» | UNKNOWN (laid after rev 248) | G1 QO; QG1 |
+| O2863 | Q effects_painter | whether the Rune Stone itself reads, a small round blue thing no larger than a gem | sheet line 4: A STILL SERVES | YES: «a judging by eye of a thing built, its pictures named (STONE); no cure named» | UNKNOWN (laid after rev 248) | G1 QO; QG1 |
+| O2864 | Q effects_painter | whether the dashes of the Rune Stone's trace read as an aiming line | sheet line 4: A STILL SERVES | YES: «a doubt and no fault stated» | UNKNOWN (laid after rev 248) | G1 QO; QG1 |
+| O2865 | F scene_builder | whether the Rune Stone's trace may cross the tip of the knight's bar | sheet line 4: NOT A LOOK | NO: «the row: `it is code, no take`; a still before and after proves the cure» | UNKNOWN (laid after rev 248) | QO; QO |
+| O2889 | Q effects_painter | whether the blue tick ahead of a turned Rune Stone reads as its tail | sheet line 4: A STILL SERVES | YES: «a doubt and no fault stated» | UNKNOWN (laid after rev 248) | G1 QO; QG1 |
+| O2893 | G2 screens_helper_2 | whether the head rule's diamond touches the capitals where a prompt's head is one line | sheet line 15: A STILL SERVES | UNKNOWN: «whose the rule's place is in the planning's windows: UNKNOWN by the row» | UNKNOWN (laid after rev 248) | QO; QO |
+| O2950 | Q effects_painter | whether Wildfire Volley's burst paints past the circle that hurts | sheet line 5: A STILL SERVES | NO: «one cure is asked first (the reach), which is code; then the strip again» | UNKNOWN (laid after rev 248) | QO FX; QO |
+| O3069 | Q giants_painter | whether the tougher Battering Rammer reads apart from the plain one at a player's size | sheet line 18: A STILL SERVES | NO: «working pictures; built on his head, not on main, by the row» | UNKNOWN (laid after rev 248) | QO GI; QO |
+
+### THE KNIGHT'S PAINTER'S SHEET OF 24 LINES (copied by script from his LOT QO, written 12:32 AM MT, Dec 12)
+
+1. Level 1 of Borderland Keep at the closer start, the ground under the knight (the earth beside the grass): O1842
+2. the eighteen weapons as starters on Level 1, the arsenal's two leaves, the computer; the same in the other three windows when made: O400, O2741, O2744
+3. the mount's fire trail on Level 1, the close leaf and its ends and turns: O2740
+4. a Rune Stone on Level 1: the stone beside the knight, the trace on six ticks, the turn, the trace at the bar's tip: O2863, O2864, O2865, O2889
+5. Wildfire Volley's burst on Level 1, every tick: O2950
+6. the knight at a hit on Level 1, the hurt outline through the safety: O1412
+7. a heal on the knight on Level 1, before and after: O2735
+8. the first Level Up, the hand's entrance (A RIDE): O1795
+9. the first chest dropped, its ring to its last tick (A RIDE): O945
+10. an elite on Level 1: its rim in the four windows; a Smite's rays on it at the three qualities: O690, O1021
+11. an event's ring on Level 1: its looks and entry mark, its two gates barred and unbarred, a danger mark with the dim in it, the Censer's smoke across a lane: O617, O1485, O2150, O2634
+12. a danger mark's cone at one tick of its growing fill; the Great Barrel's fuse marks: O1484, O2649
+13. the Giant Boar Raider's death on Level 1, the spray over its last key: O2703
+14. the knight fallen and risen under the Revive prompt with an elite over him; then Defeat and the way back: O1382, O1930
+15. the Title's menu with the seat on its plates, and a prompt with a one-line head (met before Level 1 and after it; set here by the keeper's `Level 1 first`): O1583, O2893
+16. land 1's gates on one sheet (LA1.3: the side gate, the two gates on the built site), the Bridge's deck, the three Walled Courtyards: O1139, O1377, O2667, O2678
+17. the Brigand Quarrelmaster at his steepest aim up; the Fox Plunder-Rider's death step by step: O1537, O2607
+18. the tougher tier: the Crossbowman, the Herald and the Battering Rammer beside the plain forms and in the real level: O1571, O1913, O3069
+19. a Stillwater Phial's Freeze in the real level: an elite's rim in the ice, a held body, the thaw tick by tick; a boss under hits and the row under a boss's bar with Chill's pips: O1956, O2145, O2174, O2482
+20. weapons met by a player's picks: a Rally pennant's cloth, Cathedral of Dawn's circle on the palest paving, the weapons with no painter's line a sheet each: O1683, O2164, O2234
+21. Castellan Vane, the lord of land 1: every key the game lays in one fight, the game's own stills, six sheets (the computer and the upright phone), then the close sheets a row: O1648, O1649, O1650, O1653, O1670, O1690, O1691, O1702, O1703, O1704
+22. Land 2, Blackwood Weald, its ground beside the approved picture (no dusk, no mist, no shafts): O1737, O1741, O1742
+23. Land 4's three giants at play: O1292
+24. no place in a player's order: the lead's two lists, the lords' six sheets, the sheet of MARKS 207: O1232, O1285, O1925, O2238
+
+### NOT DONE AND UNKNOWN
+
+- Rev 307 is not read whole: for 11 rows laid after rev 248 (O2735, O2740, O2741, O2744, O2863, O2864, O2865, O2889, O2893, O2950, O3069) I hold the head in the index and the knight's painter's lines alone.
+- No picture opened: what a still shows is the knight's painter's reading of its name, STATED twice over.
+- Whether a row named here was closed or moved after rev 307: UNKNOWN.
+
 ## LOT QN, PART (2) MADE READY TO LAY, to the keeper (clock read 12:32 AM MT, Dec 12)
 
 One file: (a) a draft a row for the 32 rows where a row is owed, (b) the 14 words owed, a line each, (c) O121 beside O1525. None closed, none moved, none laid by me.
