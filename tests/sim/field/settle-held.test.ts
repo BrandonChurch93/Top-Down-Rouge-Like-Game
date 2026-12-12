@@ -23,7 +23,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
-import { buildData, levelId, ticksOf } from '../../../src/sim/contract/index';
+import { buildData, fieldZoomChoices, levelId, ticksOf } from '../../../src/sim/contract/index';
 import type { EndRoute, State } from '../../../src/sim/contract/index';
 import { LINE, field, landGoldFactor, receiptOf } from '../../../src/sim/field/index';
 import { ROOT, body } from '../rider/helpers';
@@ -237,19 +237,21 @@ describe('the receipt and the run\'s end carry the run as it stood (exact-rules 
 
 describe('at Clear (exact-rules F4, F5)', () => {
   // The changes: the coin's pickupCollected not sent; sent with the raw gold in place of the gold credited.
-  it('a coin on the ground is told once, where it lay, on its own line, with the gold credited for it', () => {
-    const { f, factor } = earned();
-    const at = { x: -f.state.view.w, y: f.state.view.h };
-    field.place(f.state, f.ctx, { kind: 'coin', pos: { ...at }, gold: settingNumber('coin'), line: LINE.coin });
-    f.ctx.takeEvents();
-    field.beginClear(f.state, f.ctx);
-    const told = f.ctx.takeEvents().filter((e) => e.type === 'pickupCollected');
-    const credited = settingNumber('coin') * factor * GAIN;
-    expect(credited).not.toBe(settingNumber('coin'));
-    expect(told.length).toBe(1);
-    expect(told[0]).toMatchObject({ type: 'pickupCollected', kind: LINE.coin, amount: credited, pos: at });
-    expect(f.state.gold.lines[LINE.coin]).toBe(credited);
-  });
+  for (const row of fieldZoomChoices(buildData())) {
+    it(`a coin on the ground is told once, where it lay, on its own line, with the gold credited for it (the view's row ${row})`, () => {
+      const { f, factor } = earned({ fieldZoomStart: row });
+      const at = { x: -f.state.view.w, y: f.state.view.h };
+      field.place(f.state, f.ctx, { kind: 'coin', pos: { ...at }, gold: settingNumber('coin'), line: LINE.coin });
+      f.ctx.takeEvents();
+      field.beginClear(f.state, f.ctx);
+      const told = f.ctx.takeEvents().filter((e) => e.type === 'pickupCollected');
+      const credited = settingNumber('coin') * factor * GAIN;
+      expect(credited).not.toBe(settingNumber('coin'));
+      expect(told.length).toBe(1);
+      expect(told[0]).toMatchObject({ type: 'pickupCollected', kind: LINE.coin, amount: credited, pos: at });
+      expect(f.state.gold.lines[LINE.coin]).toBe(credited);
+    });
+  }
 
   // The change: the fly-in's step up the screen taken toward the rider's x.
   it('the fly-in goes to where the rider stands, nearer on each axis every tick, and is with him as it ends', () => {
