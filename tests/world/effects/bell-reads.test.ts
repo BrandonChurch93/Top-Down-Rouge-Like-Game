@@ -80,3 +80,28 @@ describe("the Thunder Bell's bolt, for as long as it can hit", () => {
     expect(laid(1)).toEqual([]);
   });
 });
+
+// THE BOLT DOES NOT GO FROM A PART OF ITS WEIGHT TO NOTHING IN ONE TICK MORE THAN IT MUST (the keeper's row O2879, Dec 12,
+// 2026: "the Thunder Bell's bolt that goes from a part of its weight to nothing in one tick: no test of main holds it",
+// floor reader 8; kit/FAULTS.md, "flicker or pop"). AS IT WAS: whole on the first four ticks of the six, 0.43 of its
+// weight on the fifth, nothing on the sixth: over a half lost on one tick and the rest on the next. HELD HERE: after the
+// first half of the span (through which it stands whole, above) the bolt leaves in EVEN steps, one a tick, the last tick
+// (on which nothing is laid) one of them: no tick takes more of it than another, so what goes to nothing on the last
+// tick is the least a span of this many ticks allows. Nothing typed: the ticks are the data's span, by name.
+describe("the Thunder Bell's bolt, as it leaves", () => {
+  /** The last tick of the first half of the span: through it the bolt stands whole. */
+  const HALF = SHARES.filter((s) => s <= 0.5).length - 1;
+  /** What the bolt loses from each tick to the next, from that tick to the last of the span. */
+  const leaving = (): number[] => SHARES.slice(HALF + 1).map((t, k) => bolt(SHARES[HALF + k]!) - bolt(t));
+
+  it('has more than one tick to leave in', () => {
+    expect(leaving().length).toBeGreaterThan(1);
+  });
+  it('leaves in even steps, one a tick: no tick takes more of it than another', () => {
+    const steps = leaving(), even = bolt(0) / steps.length;
+    steps.forEach((step, k) => expect(step, `the step to the share ${SHARES[HALF + 1 + k]}`).toBeCloseTo(even, 9));
+  });
+  it('on the tick before its last it holds one such step of its weight and no more', () => {
+    expect(bolt(SHARES[SHARES.length - 2]!)).toBeCloseTo(bolt(0) / leaving().length, 9);
+  });
+});
