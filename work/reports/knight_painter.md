@@ -8,6 +8,23 @@
 - NOT A FAULT, RULED R51 at 4:16 PM MT: the gold ring stands where the plan puts it (GAME-PLAN-systems.md l.347), in front of the rider, not over the helm.
 - A WORKING PICK FOR HIS EYE (added Dec 9, 2026, 10:20 PM MT, kp9, row O1889): HIS FLASH AT A HIT IS LAID IN THE DATA'S `HitFlash_rgb`, the warm white of every foe's pulse (addendum 047), no longer pure white. Brandon's to refuse: one word of `src/world/rider/index.ts` (`riderPlan`, `flashRgb`) sets it back. The sheet: `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, computer and upright phone - 1910x1814.jpg`. Two sheets more (kp12, Dec 9, 2026, 11:10 PM MT): `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, iPad and sideways phone - 1910x1938.jpg` and `assets-src/rider/proof/Dusk Knight - the knight at a hit with Flashing off, the four windows, the same before and after the colour of the data - 2213x1956.jpg`. NAMED WITH THEM: with Flashing on the outline round the shape stays pale white beside the warm fill (does not match: two whites on one figure); with Flashing reduced the two trees are hard to tell apart at the game's size.
 
+## Dec 12, 2026, 2:16 AM MT (clock read in the call that wrote this): THE TAKES CASTELLAN VANE OWES FOR HIS KEYS, COUNTED AND NOT MADE (rows O1565 (2) and (5))
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE TREE: branch agent/fx-outrider over 1bfcc0758bfc1b7a645e57b672ce719ee604ff0f. It is NOT main: every count below is STATED for this tree and closes no row.
+
+- WHY: a ruling on the two rows needs the count of takes, and my record held none a test stood behind.
+- THE TEST: `tests/world/rider/vane-keys-owed.test.ts`, now ten clauses (two more). A set owes a take where it is short of its card's count or is a tell of more than one sheet; one take a set is the least (PICK, the test l.22 to 26).
+- THE RECORD, made again by the write mode: `assets-src/body-la1-castellan-vane/keys-owed.json` (`takes`).
+- THE READING OF TODAY, MEASURED by the test on this tree: 23 sets of the 28 owe a take: 8 tells, 3 strikes, 8 plain recoveries, 4 open recoveries. So 23 takes at the least. Of his 54 takes so far 14 were thrown away (this recipe's own count), so more than 23 is what to expect; how many more is UNKNOWN.
+- A THING THE COUNT SHOWED: of his 37 kept sheets 35 hold four figures and 2 hold five (the passed-in figure counted). The three tells whose card names the most keys (Phase I's sweep, Phase II's pike wall, Phase III's last) would each want six figures on one sheet. No sheet of six was ever asked of the tool for him. So the row's own cure, `a retake of each tell as one sheet`, is NOT KNOWN TO HOLD for those three.
+- MY PICK (rule 24), no take now: when takes are allowed, the first take is one of those three as one sheet, judged at the size of the game beside the keys it replaces. If the figures come too small or drift, those three stay two sheets with the join's key passed in to both, and the wanted clause for the tells is narrowed to what one sheet can hold.
+- NOT IN THE COUNT: the takes of row O1565 (3) (four by my word of Dec 5, STATED) and of the pikes (6), (8).
+- MEASURED, each alone, nice 15, df 1,853 before and after each, list 459 lines md5 e1f7d046961a84902fe62bbb16b2476a: the file on the test's own commit da896defa3cd7f0745bb9aaee4a87b8fad88c50f (the record of the commit before): exit 1, 1 failed, 7 passed, 2 expected fail; on 6bb7ac8e26a0fc25376ec30ee783c3b08bcc9c24: exit 0, 8 passed, 2 expected fail. `npx tsc --noEmit` exit 0, no error line. The kept list is not touched; `skips.mjs --check` and `tests/tools/skips.test.ts` NOT RUN for this change.
+- NOT RUN: the whole npm test, a build, a ride. TAKES: none made, none kept. No picture, no look called finished.
+- RECEIVED, NOT ACTED ON YET: the bodies' builder's line of 2:13 AM MT (his probe, STATED: the Crossbowman and his tougher form read over the body test's line at the game's cut size in most frames; the cure is the sheets' builder's recolour at the cut; a part is measured where its `part.json` says `dangerTest`). The word in my parts is my next piece.
+
 ## Dec 12, 2026, 2:09 AM MT (clock read in the call that wrote this): WHICH OF CASTELLAN VANE'S TELLS ARE OF MORE THAN ONE SHEET, COUNTED BY A TEST (row O1565 (5), my next row by RULE 24)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
