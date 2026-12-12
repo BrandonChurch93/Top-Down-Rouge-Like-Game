@@ -329,3 +329,94 @@ describe('row 4 of the sweep of hole.ts: how a triangle is laid', () => {
     expect(laidFor(p, 0.1, 0.1).length).toBeGreaterThan(1);
   });
 });
+
+/** Corners set down turned by `turn` about 0, 0 and then moved by `dx`, `dy`. */
+const placed = (flat: [number, number][], turn: number, dx: number, dy: number): [number, number][] =>
+  flat.map(([u, v]): [number, number] => [dx + u * Math.cos(turn) - v * Math.sin(turn), dy + u * Math.sin(turn) + v * Math.cos(turn)]);
+/** The corners of a shape as one list, from its corner `first`, the way round they came or the other. */
+const listed = (t: [number, number][], first: number, back: boolean): Poly => {
+  const round = back ? [...t].reverse() : t;
+  const p: Poly = [];
+  for (let i = 0; i < round.length; i++) p.push(...round[(first + i) % round.length]!);
+  return p;
+};
+
+describe('row 5 of the sweep of hole.ts: rows 3 and 4 asked off the middle of the ground, askew, and at their edges', () => {
+  it('a rectangle is one box with the rectangle\'s own corners, from each corner and either way round', () => {
+    const r = placed([[0, 0], [3, 0], [3, 1.4], [0, 1.4]], 0.9, 3, -4);
+    for (const back of [false, true]) for (let first = 0; first < 4; first++) {
+      const p = listed(r, first, back);
+      const got = laidFor(p);
+      holds(p, got, 1);
+      expect(got[0]!.shape).toBe('box');
+      for (const [x, y] of r) expect(Math.min(...got[0]!.corners.map(([qx, qy]) => Math.hypot(qx - x, qy - y)))).toBeLessThan(1e-9);
+    }
+  });
+
+  it('a sliver with two equal sides, askew and off the middle: nothing at half of nothing, one piece a little above nothing', () => {
+    // The base from 3, 2 to 4, 3; the point off its middle by `e` each way: the area is `e` (nothing is 1e-12).
+    const sliver = (e: number): Poly => [3, 2, 4, 3, 3.5 - e, 2.5 + e];
+    expect(laidFor(sliver(5e-13))).toEqual([]);
+    expect(laidFor(sliver(1.25e-12))).toHaveLength(1);
+  });
+
+  it('a thin triangle askew and off the middle, laid over its neighbours: the sharp corner first, to the shorter side there', () => {
+    const LAP = 1e-9;
+    for (const scale of [1, 0.05]) {
+      const [v, q, r] = placed([[0, 0], [10 * scale, 0], [9 * scale, 1 * scale]], 0.9, 3, -4) as [[number, number], [number, number], [number, number]];
+      const short = Math.hypot(9, 1) * scale;
+      for (const back of [false, true]) for (let first = 0; first < 3; first++) {
+        const p = listed([v, q, r], first, back);
+        const got = laidFor(p, LAP, LAP);
+        expect(got).toHaveLength(5);
+        expect(got.reduce((s, x) => s + x.area, 0)).toBeCloseTo(area(p), 6);
+        const [point, one, other] = got[0]!.corners as [[number, number], [number, number], [number, number]];
+        expect(Math.hypot(point[0] - v[0], point[1] - v[1])).toBeLessThan(1e-6);
+        // The two ends of its base: as far from the corner as the shorter side is long, one on each side from it.
+        const off = (end: [number, number], to: [number, number]): number =>
+          Math.abs((end[0] - v[0]) * (to[1] - v[1]) - (end[1] - v[1]) * (to[0] - v[0])) / Math.hypot(to[0] - v[0], to[1] - v[1]);
+        for (const end of [one, other]) {
+          expect(Math.hypot(end[0] - v[0], end[1] - v[1])).toBeCloseTo(short, 6);
+          expect(Math.min(off(end, q), off(end, r))).toBeLessThan(1e-6);
+        }
+        expect(off(one, q) + off(other, q)).toBeGreaterThan(1e-3 * scale);
+      }
+    }
+  });
+
+  it('a corner of 28 degrees is sharp and one of 32 is not (the sharpest corner of each, laid over its neighbours)', () => {
+    const LAP = 1e-9;
+    const corner = (deg: number): [number, number][] => placed([[0, 0], [10, 0], [6 * Math.cos((deg * Math.PI) / 180), 6 * Math.sin((deg * Math.PI) / 180)]], 0.9, 3, -4);
+    const sharp = laidFor(listed(corner(28), 0, false), LAP, LAP);
+    expect(sharp).toHaveLength(5);
+    const v = corner(28)[0]!;
+    expect(Math.hypot(sharp[0]!.corners[0]![0] - v[0], sharp[0]!.corners[0]![1] - v[1])).toBeLessThan(1e-6);
+    expect(Math.hypot(sharp[0]!.corners[1]![0] - v[0], sharp[0]!.corners[1]![1] - v[1])).toBeCloseTo(6, 6);
+    expect(laidFor(listed(corner(32), 0, false), LAP, LAP)).toHaveLength(4);
+  });
+
+  it('what is left beyond the sharp corner, askew and off the middle: laid a hair above half the lap, not a hair under it', () => {
+    const flat: [number, number][] = [[0, 0], [10, 0], [9.9, 0.5]];
+    // By the test's own road: the base of the sharp piece runs from `e` on the longer side to the end of the shorter; the longer side's end stands `high` over it.
+    const far = Math.hypot(9.9, 0.5);
+    const e: [number, number] = [far, 0];
+    const high = Math.abs((9.9 - e[0]) * (0 - e[1]) - (0.5 - e[1]) * (10 - e[0])) / Math.hypot(9.9 - e[0], 0.5 - e[1]);
+    expect(high).toBeGreaterThan(0.08);
+    const p = listed(placed(flat, 0.9, 3, -4), 0, false);
+    expect(laidFor(p, 2 * high * (1 + 1e-6), 1)).toHaveLength(1);
+    expect(laidFor(p, 2 * high * (1 - 1e-6), 1).length).toBeGreaterThan(1);
+  });
+
+  it('a slice turned an eighth of a turn is five pieces to the area; a slice so small that its triangles are nothing is its box alone', () => {
+    const slice: [number, number][] = [[0, 0], [4, 0], [3, 1], [1, 1]];
+    for (let first = 0; first < 4; first++) {
+      const p = listed(placed(slice, Math.PI / 4, 5, -3), first, false);
+      holds(p, laidFor(p), 5);
+    }
+    // The same slice a millionth as large about the middle of the ground: the box is 2e-12 of area, each triangle beside it 5e-13 (nothing is 1e-12).
+    const small = listed(placed(slice.map(([u, v]): [number, number] => [u * 1e-6, v * 1e-6]), 0.4, 0, 0), 0, false);
+    const got = laidFor(small);
+    expect(got.map((q) => q.shape)).toEqual(['box']);
+    expect(got[0]!.area).toBeCloseTo(2e-12, 20);
+  });
+});
