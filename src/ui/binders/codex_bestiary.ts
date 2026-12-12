@@ -897,8 +897,10 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room,
   if ((entry !== sample || locked) && look !== null) {
     const to = tilesOf(elements).find((t) => t.id === entry)?.tile as Loose | undefined;
     if (to !== undefined) {
-      // A body not met keeps the silhouette's tile; the glow of the chosen is drawn on it as on any tile (LR487 point 30, read with LR514).
-      if (!locked) to.part = look.part;
+      // A body not met stays a silhouette under its padlock (the loop above) and wears the well of the chosen as
+      // any tile does: its rim says which body the page beside shows (rulings/LR487.md point 30 read with LR514's
+      // note; the Armoury's twin is row O3267). A layout's `effect` alone is painted by no code.
+      to.part = look.part;
       if (look.effect !== undefined) to['effect'] = look.effect; else delete to['effect'];
       const name = nameIn(to);
       if (name !== undefined && look.style !== undefined) name.style = look.style;
