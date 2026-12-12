@@ -128,7 +128,9 @@ const STARTERS = TOOLS.filter((t) => code(t.source).includes('startRun'));
  * fails"; his bod215 of 6:11 AM MT): with no such tool read, that clause passed having looked at 0 tools.
  */
 function othersOf<T>(tools: readonly T[], starters: readonly T[]): T[] {
-  return tools.filter((t) => !starters.includes(t));
+  const others = tools.filter((t) => !starters.includes(t));
+  if (others.length === 0) throw new Error(`NOT RUN FOR THE TREE: no tool of ${DIR} that starts no run is read`);
+  return others;
 }
 
 describe('every tool of the bodies\' dev page starts its run in the cap row of its window (row O789)', () => {

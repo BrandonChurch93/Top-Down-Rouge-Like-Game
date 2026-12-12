@@ -184,7 +184,8 @@ const framesOfPart = (name: string): number => (JSON.parse(readFileSync(resolve(
  * fails"; his bod215 of 6:11 AM MT): on a tree that lays no part.json those clauses passed having asked 0 parts.
  */
 function ruledLaid(src: string, ruled: readonly string[]): string[] {
-  return ruled.filter((d) => existsSync(join(src, d, 'part.json')));
+  for (const d of ruled) if (!existsSync(join(src, d, 'part.json'))) throw new Error(`NOT RUN FOR THE TREE: ${join(src, d, 'part.json')} is not laid`);
+  return [...ruled];
 }
 
 describe('the ruled parts a tree lays for the clauses of the baked sources to look at (row O3353)', () => {
@@ -242,7 +243,7 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     expect(Object.keys(OWED).filter((d) => !RULED.includes(d))).toEqual([]);
     for (const why of Object.values(OWED)) expect(why).toMatch(/^[A-Z][a-z]{2} \d{1,2}, \d{4}, \d{1,2}:\d{2} [AP]M MT, \S/);
     const said = new Set(withWordOf.map((p) => p.dir));
-    // a part of another owner is in a whole tree and may be outside a sparse one: only a folder that is here is asked
+    // every ruled part is asked: a tree that does not lay one of them stops here and says so (ruledLaid, row O3353)
     const here = ruledLaid(SRC, RULED);
     expect(here.filter((d) => !said.has(d) && OWED[d] === undefined), 'ruled, here, and not baked: python3 assets-src/body-common/bake.py --again <folder>').toEqual([]);
     expect(here.filter((d) => said.has(d) && OWED[d] !== undefined), 'baked and still on OWED').toEqual([]);

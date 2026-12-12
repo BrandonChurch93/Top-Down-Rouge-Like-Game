@@ -61,8 +61,26 @@ const dirs = (path: string): string[] => (existsSync(path) ? readdirSync(path, {
  * their clauses passed.
  */
 function toLookAt(root: string): { packs: string[]; parts: string[] } {
-  const packs = dirs(join(root, 'public/assets')).filter((pack) => existsSync(join(root, 'public/assets', pack, 'pack.json')));
-  const parts = dirs(join(root, 'assets-src')).filter((dir) => existsSync(join(root, 'assets-src', dir, 'part.json')));
+  const laid = (path: string): string => {
+    if (!existsSync(path)) throw new Error(`NOT RUN FOR THE TREE: ${path} is not laid`);
+    return path;
+  };
+  // the packs of the game by the list the packer keeps (src/world/sheets/packs.json), each with its pack.json laid
+  const list = join(root, 'src/world/sheets/packs.json');
+  const packs = (JSON.parse(readFileSync(laid(list), 'utf8')) as { packs: string[] }).packs;
+  if (packs.length === 0) throw new Error(`NOT RUN FOR THE TREE: ${list} names no pack`);
+  // the parts the source lays, by the name each part.json says (or its folder's), as walkSource reads them
+  const source = new Set(dirs(join(root, 'assets-src')).filter((dir) => existsSync(join(root, 'assets-src', dir, 'part.json')))
+    .map((dir) => (JSON.parse(readFileSync(join(root, 'assets-src', dir, 'part.json'), 'utf8')) as { part?: string }).part ?? dir));
+  const parts: string[] = [];
+  for (const pack of packs) {
+    const said = JSON.parse(readFileSync(laid(join(root, 'public/assets', pack, 'pack.json')), 'utf8')) as { parts?: Record<string, unknown> };
+    for (const part of Object.keys(said.parts ?? {}).sort()) {
+      if (!source.has(part)) throw new Error(`NOT RUN FOR THE TREE: no part.json under ${join(root, 'assets-src')} is laid for the part ${part} of the pack ${pack}`);
+      parts.push(part);
+    }
+  }
+  if (parts.length === 0) throw new Error(`NOT RUN FOR THE TREE: the packs of ${list} name no part`);
   return { packs, parts };
 }
 
