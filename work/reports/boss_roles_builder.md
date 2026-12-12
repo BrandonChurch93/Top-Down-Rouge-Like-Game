@@ -101,6 +101,210 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3345, THREE SOUNDS OF A ROLE'S ENTRY ARE SAID ONCE, ON THEIR KEY (THE HERALD'S STILT STEP B322, THE BELL-CAPTAIN'S BOOT SUCTION B447, THE CHARIOT'S RAIL CLANK B403), OVER THE JOIN OF MAIN 02dfdff0 AND OF THE DATA'S HEAD 4dd8f2e1 UNDER IT. THE MANIFEST MOVES BY THE DATA'S COMMITS. A FAILING TEST FIRST. (1:41 PM MT, Dec 12, 2026, clock read)
+
+THE ORDERS: the lead's br210 (8:20 AM MT, Dec 12: "ONCE, ON ITS KEY" for B322, B384, B447 and B403; "the
+datas lines first, you lay his head under yours and add the senders, ONE sha"), br212 (the knot of the
+join with main mine to untie once for the ninth), br213 (8:40 AM: the data's cure of O3345 "comes only
+under your ONE head"; the MANIFEST made anew by its maker once on the joined tree; the seven stored rides
+ridden there as a reading), br214 (11:38 AM: the push of the joined head; the lords' builder builds over
+it). Every step on the seat on the prober's lines (K1), each named to him first.
+
+THE LINE, four commits over 8c61eee362dd791f7a695fa25b718c5ae14a4413 (the record of O3357):
+  3182a8bf72d2ccdb008deab41bf6e30627f35034  the join of main 02dfdff035c829feb1a1b9021385ca3a125d15e6 (the
+    eighth). PUSHED 11:38:28 AM on the prober's GO, read back by ls-remote. Three knots, each untied by
+    its owner's word: tests/tools/skips.list.ts (the tools' builder: 184 rows, git hash-object 7d1715e7…),
+    work/reports/pipeline_builder.md (the data's builder: every line of both sides), src/data/MANIFEST.json
+    (by no hand: made anew by `node pipeline/data.mjs`, then --check exit 0, "src/data/ equals a fresh
+    build, 99 files"; data set 900c82a1041f0ec8557c77c48d82658450e6d9bdd46b5ecb76198d300a33ecea). The
+    seat's sparse lines were widened from 6 to 12 on the prober's line (five files of
+    research/round7/compose and references/kit/kit_parts.json: what the maker reads, STATED from my notes).
+  9d712eb3679550ab5a4cf7780ac211d8494ca125  the join of the data's head
+    4dd8f2e16d65e230d3226d93bdd50930261f02dc (four commits of the data's builder, 14 paths, all of his
+    folders). One knot, src/data/MANIFEST.json, made anew by its maker (exit 0; --check exit 0). THE DATA
+    SET MOVES: a03ed804db06d6c06024e72fd25c8e3b39c9719c9cef5dd8b3b24b310179f1c7. On this commit alone the
+    three sounds are SILENT (their lines of the data name a moment no file sends yet).
+  ea63bd2f6e2664fab4db7fc5996610cc98511113  THE FAILING TEST, its own commit: three names out of the list
+    OWED of tests/sim/boss/entry-key-sounds-ride.test.ts (5 lines in, 6 out). On it the file: exit 1, 3
+    failed (B447 at LA3.4 and LA3.8, B322 at LA7.4 and LA7.8, B403 at LA8.3 and LA8.7: "asked on [] of the
+    entry"), 14 passed, 12 expected fail.
+  b24eafbf2dd600ed3f98d2e4fd52b2d16a7a804a  THE CURE: three files of src/sim/boss, 31 lines in, 11 out.
+
+WHAT IS BUILT (no number of the game typed: each key is read from the data by the cue's name, role.ts
+entryKeyBegins; each moment is sent by beats.ts, sayMoment, for the body the data keys the cue to):
+  src/sim/boss/warlord-la7.ts, Between the Stilts, the seam `entry`: the stilt step on the first tick of
+    its key (entry key 2), beside the standard's crack of key 3 that stood there.
+  src/sim/boss/warlord.ts, the role's `entry`: the boot suction on the first tick of its key (entry key
+    2), then the land's signature as before.
+  src/sim/boss/runner.ts, the role's `entry`: the rail clank on the first tick of its key (entry key 4),
+    then the land's signature as before.
+THE PLAN: game-plan/SOUND.md l.150 ("A prop that a card's Entry line draws sounds at entry, with its key
+pose"); game-plan/ENEMIES-bosses.md l.227 (`boss_entry_key_s`); game-plan/sound/coverage.tsv, the map of
+the shared entry sound ("herald_stilt_step at entry key 2", "boot suction at entry key 2", "rail_clank at
+entry key 4").
+
+PICKS (rule 24, each mine, each inside my files):
+  1. The boot suction and the rail clank are sent from the ROLE's own file (warlord.ts, runner.ts), as
+     skylord.ts sends the Great Roc's scream, not from the land's signature file: warlord-la3.ts is the
+     signs' builder's and needs no line of mine; the data keys each cue to its one body, so no other land
+     hears it (held by the test: every other card's entry asks it on no tick).
+  2. The stilt step is sent from warlord-la7.ts, where the standard's crack of the same entry stood: one
+     place for the two sounds of that entry.
+  3. The row of tests/tools/skips.list.ts for the file's EXPECTED FAIL is left as it stands (it says "the
+     15 sounds"; 12 stand now): the file is the tools' builder's; one line to him, no change by me.
+
+WHAT A PLAYER HEARS (nothing is seen differently: no look owed). The levels named first are the fights the
+test rides (a card's two forms); the rides of the lands below met the same sound in more levels:
+  The Hollow Herald (LA7.4, LA7.8; in the land's ride also LA7.6 and LA7.10): the stilts' knock on the
+    second pose of its entry, once, and no longer on the tick the body is set down.
+  The Drowned Bell-Captain (LA3.4, LA3.8): the sucking step on the second pose of its entry, once. The
+    Drowned Colossus keeps the sound at its birth (the data's second card of B447, untouched).
+  The Treasury Chariot (LA8.3, LA8.7; in the land's ride also LA8.5): the wheel's clank on the fourth pose
+    of its entry, once, and no longer as the ring locks.
+  The cure's commit message names the test's levels alone (LA7.4, LA7.8; LA8.3, LA8.7): this entry is the
+    fuller word; the message is not amended.
+
+MEASURED, each alone on the seat (no other vitest, tsc or ride alive: counted 0 before each), niced 15,
+vitest with --fsModuleCache=false under a watcher that ends the run under 2,289 MiB free. Free space in
+MiB (df -BM).
+ ON 3182a8bf (the join of main):
+  tsc --noEmit: exit 0.
+  node tools/skips.mjs --check: exit 0, 184 rows, "skips: PASS: the kept list holds every one, and every
+    row of it stands in the code". tests/tools/skips.test.ts: 16 of 16.
+  tests/sim/boss WHOLE: exit 0, 10:54:05 to 11:16:30 AM: 482 files passed, 5 skipped (487); 8,240 passed,
+    15 expected fail, 157 skipped, 7 todo (8,419).
+  tests/data: exit 1, 11:19:34 to 11:25:08 AM: 150 of 152 files, 957 of 964 tests. The reds are THE
+    SEAT'S, not the tree's: tests/data/mutation-pictures.test.ts 6 of 16 (the planning's pictures are not
+    laid on my lines) and tests/data/weapon-mark-colour-in-play.test.ts 1 of 2 (ENOENT
+    assets-src/fx-bell/pieces/bolt.png, not laid).
+  tests/sound: exit 1, 11:28:20 to 11:33:40 AM: 25 of 27 files, 486 of 489 tests: owed.test.ts l.344 (13
+    lines) and pairing.test.ts l.27 and l.37 (B283).
+  node --test pipeline/tests/: 495 tests, 493 pass, 2 fail: pipeline/tests/m3.test.mjs l.17
+    (check_settings.py and check_feel.py). By the lead's br214 these two are written here as NOT RUN FOR
+    THE TREE: the pictures they read (references/drafts, research/motion-test) are not laid on my seat.
+ ON 9d712eb3 and ea63bd2f:
+  tsc --noEmit: exit 0 before each commit (12:03:19 to 12:03:46 PM; 12:11:17 to 12:11:41 PM).
+  The file tests/sim/boss/entry-key-sounds-ride.test.ts: as it stood on 9d712eb3 exit 0, 14 passed, 15
+    expected fail; with the three names out (ea63bd2f) exit 1, 3 failed, 14 passed, 12 expected fail.
+ ON b24eafbf (THE HEAD'S CODE; the record's commit over it changes this file alone):
+  tsc --noEmit: exit 0, no line, 12:13:50 to 12:14:23 PM.
+  The file alone: exit 0, 17 passed, 12 expected fail of 29, 12:13:30 to 12:13:42 PM.
+  node tools/skips.mjs --check: exit 0, 12:17:21 to 12:17:28 PM, 184 places, 184 rows (boss_roles_builder
+    10), "skips: PASS: the kept list holds every one, and every row of it stands in the code".
+  tests/tools/skips.test.ts, picks.test.ts, picks-unnamed.test.ts (one call): exit 0, 3 files, 64 of 64,
+    12:17:32 to 12:17:50 PM.
+  tests/sim/boss WHOLE (my own rule br193): exit 0, 12:17:54 to 12:39:59 PM: 482 files passed, 5 skipped
+    (487); 8,249 passed, 12 expected fail, 157 skipped, 7 todo (8,425). Against 3182a8bf: the three
+    expected fails pass, and 6 tests more in tests/sim/boss/entry-key-moments.test.ts (28 to 34: a test a
+    line of the data with an entry key). Lowest free in the run 2,296 MiB, 7 over the prober's line.
+  tests/data: exit 1, 12:40:27 to 12:45:54 PM: 150 of 153 files, 965 of 973 tests. Red: the seat's two as
+    above (6 of 16; 1 of 2), and tests/data/once-on-entry-key.test.ts l.79, 1 of 4 ("starts B384 at a
+    moment told by the cue for each card the map gives a key, and no longer at enemySpawned.body":
+    "TypeError: Cannot read properties of undefined (reading 'numbers')", src/data/views.ts l.1555): the
+    data's builder's own test of his head, red by his word: B384 is HELD with the lead (br210). Not mine.
+  tests/sound: exit 1, 12:46:06 to 12:51:26 PM: 25 of 27 files, 486 of 489 tests. My three cues stand in
+    no red line. Red, none mine:
+    tests/sound/owed.test.ts l.344, "no line outside the owed list is silent: no sender was dropped", 18
+    lines, word for word:
+      LA1 Giant Boar Raider: B064 bossBeat enemy_la1_giant_boar_raider|B064
+      LA1 Giant Boar Raider: B065 bossBeat enemy_la1_giant_boar_raider|B065
+      LA1 Siege-Breaker Ogre: B019 bossBeat enemy_la1_siege_breaker_ogre|B019
+      LA1 Giant Gargoyle Hound: B069 bossBeat enemy_la1_giant_gargoyle_hound|B069
+      LA1 Giant Gargoyle Hound: B071 bossBeat enemy_la1_giant_gargoyle_hound|B071
+      LA1 Giant Gargoyle Hound: B441 bossBeat enemy_la1_giant_gargoyle_hound|B441
+      LA2 Giant Dire Wolf: B441 bossBeat enemy_la2_giant_dire_wolf|B441
+      LA4 Giant Jackal Raider: B441 bossBeat enemy_la4_giant_jackal_raider|B441
+      LA5 Giant Snow Stalker: B441 bossBeat enemy_la5_giant_snow_stalker|B441
+      LA7 Giant Redcap Cutthroat: B340 bossBeat enemy_la7_giant_redcap_cutthroat|B340
+      LA7 Giant Gloam Hound: B344 bossBeat enemy_la7_giant_gloam_hound|B344
+      LA7 Giant Gloam Hound: B345 bossBeat enemy_la7_giant_gloam_hound|B345
+      LA7 Giant Gloam Hound: B346 bossBeat enemy_la7_giant_gloam_hound|B346
+      LA7 Giant Gloam Hound: B441 bossBeat enemy_la7_giant_gloam_hound|B441
+      LA7 Briar Boggart: B281 bossBeat enemy_la7_briar_boggart|B281
+      LA7 Briar Boggart: B283 bossBeat enemy_la7_briar_boggart|B283
+      LA7 Briar Boggart: B288 bossBeat enemy_la7_briar_boggart|B288
+      LA7 Giant Blackthorn Knight: B612 bossBeat enemy_la7_giant_blackthorn_knight|B612
+    Thirteen stood on 3182a8bf; the five new (B064, B065, B071, B340, B612) are lines the data's head
+    moved from the body's birth to `bossBeat <body>|<cue>` at an entry key, with no sender yet. OWNERS
+    (STATED, by the lead's br210 "the other 14 by the order of O3318" and my record of 3182a8bf): the
+    giants' and the Boggart's lines the bosses' builder's (J), B283 the core math's.
+    tests/sound/pairing.test.ts l.27 ("B283: expected undefined to deeply equal [...]") and l.37
+    ("expected [] to deeply equal [ 'B283' ]"): as on 3182a8bf.
+ NOT RUN on this head: `npm test` whole and `npm run build` (the lead's T51); node --test pipeline/tests/
+  (no line of pipeline/ moves after the maker's check; its two m3 are the seat's, above); tests/ui/carry*
+  (the prober's pr145); every folder not named above.
+ THROWN AWAY, said plainly: the first tests/sound run on 3182a8bf, 11:25:45 to 11:27:26 AM, died with exit
+  143 (a TERM from outside the run; cause UNKNOWN); run again alone, above.
+
+THE SEVEN STORED RIDES OF THE LEAD'S br213:
+They are TABLES of bots/levels.mjs, not replays: tests/lands/la3/rides/levels-all.md, levels-kept-alive.md,
+levels-kept-alive-windows.md; tests/lands/la7/rides/LA7-rider-all.md, LA7-rider-none.md, LA7-kept-alive.md;
+tests/lands/la8/rides/levels-kept-alive.md. Each is a table of main 988badfc and the data set 0147251e…
+(Dec 9 and 10); each holds COUNTS a cue (times, rides) and no step; no file of tests/, tools/, bots/ or
+src/ reads them. THREE were ridden anew on b24eafbf, the kept-alive test rider, seed 0, the wide window
+(the prober's line of 12:57 PM); THE OTHER FOUR (the riders `all` and `none` of 5 seeds, and land 3's other
+windows; about 2 hours, STATED) WAIT FOR THE LEAD'S PICK and are NOT RIDDEN. None is stored anew: the new
+tables lie outside the tree (/tmp/la3/join9/rides/), and no stored file is touched.
+Each ride alone, niced 15, --jobs 2, the no-fetch flag exported, under a watcher of 2,289 MiB; each exit 0,
+"levels: PASS  10 of 10 levels reached their own end in every ride; 0 of 10 rides threw; 0 sound cues
+fired that the list does not name"; head of each new table "Data a03ed804…, build b24eafbf2d. The tree
+holds main 02dfdff035c829feb1a1b9021385ca3a125d15e6".
+  `node bots/levels.mjs --land 3 --windows wide --jobs 2`, 12:58:05 to 1:06:09 PM (478.4 s), lowest 2,357
+    MiB. Against tests/lands/la3/rides/levels-kept-alive.md: after the head 238 lines of the old and 252
+    of the new are unequal; THE FIRST UNEQUAL LINE is l.12, the row of LA3.1 (ticks 39349, "121 cues,
+    46493 times", most alive 120; now 39058, "126 cues, 45260 times", 131). The row of the id: B447 old
+    "| B447 | 13 | 7 |", new "| B447 | 9 | 7 |"; by the record a level LA3.3 1, LA3.4 1, LA3.5 1, LA3.6 1,
+    LA3.7 1, LA3.8 2, LA3.10 2.
+  `--land 7 --windows wide --jobs 2`, 1:09:36 to 1:20:45 PM (664.2 s), lowest 2,357 MiB. Against
+    tests/lands/la7/rides/LA7-kept-alive.md: 265 old and 273 new lines unequal; THE FIRST UNEQUAL LINE is
+    l.12, the row of LA7.1 (ticks 39510, "131 cues, 57817 times", 155; now 39512, "127 cues, 57444 times",
+    146). The rows of the ids: B322 old "| B322 | 4 | 4 |", new "| B322 | 4 | 4 |", EQUAL (once each in
+    LA7.4, LA7.6, LA7.8, LA7.10). B340 old "| B340 | 1 | 1 |", new NO ROW; B612 old "| B612 | 1 | 1 |",
+    new NO ROW (below). B281 old 37 in 5, new 24 in 5; B283 old 22 in 5, new 19 in 5; B288 old 12 in 3,
+    new no row: the Briar Boggart's, red already on 3182a8bf, not of this head.
+  `--land 8 --windows wide --jobs 2`, 1:21:34 to 1:33:05 PM (686.8 s), lowest 2,357 MiB. Against
+    tests/lands/la8/rides/levels-kept-alive.md (its head says "The tree holds main 7e5612b0"): 257 old and
+    260 new lines unequal; THE FIRST UNEQUAL LINE is l.12, the row of LA8.1 (ticks 40032, "123 cues, 60598
+    times", 141; now 39770, "125 cues, 57458 times", 152). The rows of the ids: B403 old "| B403 | 3 | 3
+    |", new "| B403 | 3 | 3 |", EQUAL (once each in LA8.3, LA8.5, LA8.7); B384 old "| B384 | 4 | 4 |", new
+    "| B384 | 4 | 4 |", EQUAL (LA8.3, LA8.5, LA8.7, LA8.9; its line of the data is untouched).
+WHAT THIS READING SAYS AND DOES NOT: every one of the three is unequal to its stored table from the first
+level's row on, in a level that holds none of the ids: the stored tables are two days of landings old, and
+what THIS head moves cannot be read from them (UNKNOWN without a ride of the same words on 3182a8bf, not
+made). The counts of my three cues do not fall where they can be compared (B322 4 and 4, B403 3 and 3);
+their TICK moves, which no table holds and the test of the file does (once, on the first tick of the key).
+
+TWO SOUNDS A PLAYER HAD ARE SILENT ON THIS HEAD, MEASURED, NOT MINE TO CURE: B340 (the Giant Redcap
+Cutthroat) and B612 (the Giant Blackthorn Knight), land 7. On 3182a8bf src/data/sound-triggers.json pairs
+each with `ringLocked` and its giant's name; on this head (the data's 4dd8f2e1) with `bossBeat
+enemy_la7_giant_redcap_cutthroat|B340` and `bossBeat enemy_la7_giant_blackthorn_knight|B612`, a moment no
+file sends: the table of land 7 holds no row of either (1 in 1 each on 988badfc). They are two of the five
+new lines of tests/sound/owed.test.ts l.344. The other three new (B064, B065, B071, land 1) keep their
+attackBeat lines of 3182a8bf and gain an entry line no file sends: no sound a player had is lost there
+(read from the two trees' data, not ridden). The giants' files are the bosses' builder's: one line to him
+(1:21 PM) and to the lead. Not of the first ten minutes.
+
+THE DATA SET AND THE STORED RIDES: the MANIFEST MOVES (by the data's builder's commits, made anew by the
+maker on the joined tree: a03ed804…); no stored ride is recorded or stored anew by me (br208 (e), br213).
+
+NOT BUILT, said:
+  The other 12 names of the test's list OWED (the Quarrelmaster's click, the Warchief's stamp, the Fox
+    Plunder-Rider's coin spill and hoof skid, the Reliquary Hart's shrine straps, the Marsh-Gas Ferryman's
+    jar tick, the Icebound Mortarman's thump, the Marshal of Ruin's banner slam, the Ember Wyrm's collar
+    chains (B429), the Smoke-Chain Bearer's censer whoosh, the Arbiter's halo click, the Seraph's
+    wingbeat turn): each waits for its line of the data with its key. B384 is held with the lead.
+  The rail clank's SECOND moment in the plan's words (game-plan/sound/cues.tsv, rail_clank: "each time it
+    rolls back onto a rail after Leap the Rail") is sent by no file: one line to the keeper for a row.
+
+MY SLIPS, said plainly: (1) on 3182a8bf I went on to tests/sound after the reds of tests/data before the
+prober's line said so (my own rule: after a red, stop); said to him then. (2) the first call of the
+second fetch step was refused by my own check that nothing was alive; run again on his line. (3) the
+first table's `--out /tmp/...` was joined by the tool under the clone's root (bots/levels.mjs l.128): the
+table was laid as an untracked file under dk-seam/tmp/ in my tree; I had not read how the tool joins the
+word. Said to the prober at once; it stands in no commit; its removal is the lead's word, through him.
+
+Free at this writing: 2,357 MiB.
+
 ## J2: O3357, THE OWED TEST IS LAID: THE BOMBARDIER WALKS IN TO ITS BAND AFTER A FLIGHT THE WALL TURNED ABOUT AT A PROP; 0 HELD OF 156,288 RIDES ON ITS OWN MOVE; NO FAULT FOUND, NO CURE. THE LEAD'S RULINGS br210 TO br213. (9:36 AM MT, Dec 12, 2026)
 
 THE ROW: the keeper's O3357 (6:50 AM MT, Dec 12): "the Marksman and the Bombardier ride with own.round
