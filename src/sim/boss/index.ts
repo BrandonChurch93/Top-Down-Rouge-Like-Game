@@ -3173,6 +3173,10 @@ function afterAttack(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, skip
  * answers no freePlace, or a land whose regular has no radius by the data, has no solid to answer for: the
  * marks stand on their points. The rider's clearance is asked at the birth as before (entryOf), not here.
  * To undo: lay every mark on its point again.
+ * PICK (which of the two sides is tried first at a step; no word of the plan or of this module named it,
+ * found by the roles' builder's sweep of Dec 12, 2026, 3:10 AM MT, who measured every test of the folder
+ * green with the other side first; the lead's bb95 (4): "name it in a comment"): the side the angle grows
+ * to, then the other (`[m, -m]` below). To undo: `[-m, m]`.
  */
 function callMarks(state: State, ctx: Ctx, fight: BossFight, kit: Kit, aim: number): Vec[] {
   const ring = fight.ring!;
