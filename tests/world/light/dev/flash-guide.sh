@@ -40,7 +40,9 @@ for pair in $([ "$THE_THREE" = no ] || echo $PAIRS); do
   rm -rf "out/work/light/png-$NAME"
   df -Pm / | tail -1
 done
-[ "$THE_THREE" = no ] || python3 "$GUIDE" measure --folder "guide-$NAME" --window "$W" --words "$WORDS" --record "guide-$NAME/record-$W.json" $BESIDE
+# MEASURE=no: the ways named are drawn and reduced and no record is made here (ride-the-offer.mjs --fallback
+# measures them itself, in a record of its own: the tool writes over no record)
+[ "$THE_THREE" = no ] || [ "$MEASURE" = no ] || python3 "$GUIDE" measure --folder "guide-$NAME" --window "$W" --words "$WORDS" --record "guide-$NAME/record-$W.json" $BESIDE
 # AN OFFER BESIDE THEM (a look's lines laid over the land's own, light-film.mjs --offers; of this seat, in no
 # land's look): OFFER=<file.json> WORD=<its name in the record> adds one way more, in a record of its own
 # beside the first (record-<window>-and-<word>.json: the tool writes over no record).

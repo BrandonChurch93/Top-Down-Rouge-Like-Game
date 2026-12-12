@@ -68,10 +68,12 @@ export interface WorldFlags {
   /**
    * A named elite in veteran trim (kit/REQUESTS.md R46; game-plan/ENEMIES-elites.md l.24, "Starting on Level 6
    * of each land, named elites appear in veteran trim"; ENEMIES-animation.md l.32, the veteran ring): on a
-   * body's item, living, going off or dead. Optional only until `FLAG` of src/world/index.ts carries the
-   * value too (that file is not the scene's): the scene sets the bit from this rev on.
+   * body's item, living, going off or dead. The scene sets the bit. Owed of every list typed by this
+   * (the keeper's row O408, Dec 11, 2026): `FLAG` of src/world/index.ts carries the value, and the scene's
+   * own list too (src/scenes/level/kinds.ts), so the word that was optional while one of them lacked it is
+   * so no more.
    */
-  readonly veteran?: 2048;
+  readonly veteran: 2048;
   /**
    * Reduce Motion is on (kit/REQUESTS.md R63; kit/addenda/012-sizes-and-lengths.md rule 7, "With Reduce Motion
    * on it holds one strength from its start to its end"; game-plan/GAME-PLAN-settings.md l.97): in every

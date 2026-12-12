@@ -101,6 +101,519 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 8, THE LINES BOTH BOSSES RUN: 39 CHANGES, 38 CAUGHT, 1 STOOD, HELD NOW BY A TEST: THE WALL SHUTS A SOLID'S SIDE ON THE LEVEL LINE TOO (the lead's br192, br196 and br199, Dec 11, 2026; written 1:05 PM MT, Dec 11, clock read)
+
+THE ROW OF THE HEAD BEFORE: the cure of the tests' reader of a box of no length (8999b048, below) is the
+keeper's row O3160 (his word of 12:57 PM MT, rev 301).
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files; list 2,
+262 files. NOT RUN under a change: the 47 slowest files of the folder and every test outside
+`tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept. The verdict is an exit code.
+
+SWEEP 8, MEASURED, alone on my machine, 12:44:01 to 1:00:41 PM MT, on the tree of 8999b048: 39 changes
+drawn by seed 8 (the draw of 40 lines gave 39 changes) from the 277 lines the seven sweeps left (index.ts
+37, kit.ts 1, beats.ts 1); CAUGHT 38 (list 1: 36; list 2: 2, index.ts l.1589 and l.2663); STOOD 1; none
+hung. After every change the file was put back and compared with the kept copy (cmp); at the end the three
+files the same bytes, `git status` empty.
+
+THE ONE THAT STOOD, HELD NOW BY A TEST:
+1. `index.ts` l.3280, walk, `const walled = boss.pos.x !== to.x || boss.pos.y !== to.y` to `&&`: the wall
+   counted as holding him only where it moved BOTH coordinates of his place. The wall draws a body back
+   along the line from the ring's middle; on a line level with an axis it moves one and not the other. It
+   stood because the scenes of `solids.test.ts` meet the wall off the axes. With the change, a boss that
+   walks round a solid by the side the wall shuts, and meets the wall on the level line through the ring's
+   middle, never turned to the other side: he stood at the wall walking into it. HELD: new
+   `tests/sim/boss/giant-sweep-wall-turn.test.ts` (2 tests, the wall on either side of x): a long solid of
+   the test's own lies level just above that line from inside the ring to the wall; the Giant under it,
+   the knight straight beyond; he walks to the wall, is held by one coordinate alone (the test says so of
+   its own scene, to the bit: his place across is the line's, along it the wall's), turns once, walks back
+   round the open end and comes to the knight. RED with the change, both tests ("expected +0 to be 1": no
+   turn); green without. The solid's half length is a whole power of two so that the way along its edge
+   is level to the last bit: a size of the test's own.
+
+MEASURED on this head's tree, alone, 1:03:58 to 1:04:18 PM MT: `tsc --noEmit` 0; the seven sweep files,
+`solids.test.ts` and `kept-turn.test.ts`, 9 files, 46 passed, 0 failed, 0 skipped; `node tools/skips.mjs
+--check` exit 0. NOT RUN on this head: the whole of `tests/sim/boss` (no merge and no line of src; the head
+differs from 8999b048 by one new test file and this record), the whole `npm test`, `npm run build`.
+`src/data/MANIFEST.json` not moved; no stored ride moved; no line of `src/`. Free disk: 3,233 MB.
+
+WHAT A PLAYER SEES: nothing new; no line of the game is changed.
+
+THE EIGHT SWEEPS TOGETHER: 328 changes; 287 caught, 1 hung, 40 stood; of the 40, 19 held now by tests, 4 by
+the fact they lean on, 15 equalities or ties read or probed, 2 no line of the first land's bosses.
+WHAT IS LEFT: of the lines both bosses run, by the Giant's set, 238 of 480 (index.ts 221, kit.ts 8,
+beats.ts 9).
+NEXT: sweep 9.
+
+## J2: THE TESTS' READER OF A BOX OF NO LENGTH READS IT AS THE RULES DO: ITS MIDDLE POINT ALONE (the boss's builder's finding of 10:44 AM MT in `tests/sim/boss/role-helpers.ts`; the lead's br199; written 12:44 PM MT, Dec 11, 2026, clock read)
+
+THE FINDING (the boss's builder, not touched by him): `awayFrom` of `tests/sim/boss/role-helpers.ts` read a
+box of no length (hx and hy nothing) as a round of its half width, `Math.hypot(...) - s.w`. The rules read
+it as its middle point alone, with no width (src/sim/rider/geometry.ts, boxTouchesRider's pick and
+shapeAway; src/sim/boss/lords/geometry.ts, inShape). `inside` and `wayOutByTrying` of the same file read a
+box through `awayFrom`, so all three were wrong together: a place up to the half width from the middle
+was called hurt that the game calls clear.
+
+THE COUNT FIRST, MEASURED by a probe (one line on that branch that wrote the test's name to a file; never
+committed; the helper put back and proved by cmp), alone on my machine, 12:18:52 to 12:41:23 PM MT, over
+the whole of `tests/sim/boss` (403 files) and the 10 files outside it that take one of the three names from
+the helper: NO TEST REACHES THAT BRANCH but the new file below. So no clause of any test leaned on the
+fault, and none is turned by the cure.
+
+THE FAILING TEST FIRST: new `tests/sim/boss/role-helpers-box.test.ts` (4 tests): a box of no length made by
+the contract's shapeBox of two equal ends: `awayFrom` is the distance to the middle and what the rules'
+shapeAway says; `inside` holds at the middle and nowhere else, as boxTouchesRider touches a rider of no
+radius; and for boxes with a length (shorter than wide, square, longer; six turns) the helper agrees with
+the rules' two readers at 42 places each. MEASURED before the cure, 12:18 PM MT: 2 failed ("expected -1 to
+be +0"; "way 0, 0.25 of the half width: expected true to be false"), 2 passed.
+THE CURE, one line of the helper: `if (half === 0) return Math.hypot(p.x - s.x, p.y - s.y);`.
+
+MEASURED after the cure:
+- on the tree with the probe's line, the run of the count: 413 files; 7,009 tests: 6,868 passed, 1 failed,
+  131 skipped, 9 todo. The one: `tests/scenes/level/muster-march.test.ts` (the scene builder's), "the ride
+  saw the band: expected 0 to be greater than 0": the red this line has carried since O2045 (below), cured
+  by his b3c4ac56 of the same round; it reaches no box of no length (the probe's file names it not).
+- on this head's own tree, alone, 12:42:06 to 12:42:53 PM MT: `tsc --noEmit` 0; `node tools/skips.mjs
+  --check` exit 0; the 26 files of `tests/sim/boss` that call one of the three names, the new one among
+  them: 750 tests, 741 passed, 0 failed, 6 skipped, 3 todo.
+NOT RUN on this head's own tree: the whole of `tests/sim/boss` (run with the probe's line in, as above; the
+two trees differ by that line and its import), the whole `npm test`, `npm run build`.
+`src/data/MANIFEST.json` not moved; no stored ride moved; no line of `src/`. Free disk: 3,257 MB.
+
+WHAT A PLAYER SEES: nothing; a reader of the tests alone.
+
+## J2: O3041, SWEEP 7, THE LINES BOTH BOSSES RUN: 40 CHANGES, 33 CAUGHT, 7 STOOD; FOUR HELD NOW BY TESTS, ONE BY THE FACT IT LEANS ON (the lead's br192, br196 and br199, Dec 11, 2026; written 12:16 PM MT, Dec 11, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files; list 2,
+262 files. NOT RUN under a change: the 47 slowest files of the folder and every test outside
+`tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept. The verdict is an exit code.
+
+SWEEP 7, MEASURED, alone on my machine, 11:20:36 AM to 12:07:03 PM MT, on the tree of 3a5058e5: 40 changes
+drawn by seed 7 from the 317 lines of the Giant's set that the six sweeps left (index.ts 37, kit.ts 1,
+beats.ts 2); CAUGHT 33 (list 1: 30; list 2: 3, index.ts l.1491 and l.2368, beats.ts l.119); STOOD 7, all of
+index.ts; none hung. After every change the file was put back and compared with the kept copy (cmp); at the
+end the three files the same bytes, `git status` empty.
+
+THE SEVEN THAT STOOD.
+FOUR HELD NOW BY TESTS (each RED with its change, green without; my red tool, src back by cmp each time):
+1. `index.ts` l.1207, wayOutOf, the shove's way out of the boss's body, `for (let i = 1; i <= shoved; i++)`
+   to `<`: THE LAST TICK OF THE WAY, the one his circle comes to the way's end on, was left unread: a blow
+   that hurts there on that one tick refused nothing. HELD: a fifth scene in test 1 of
+   `tests/sim/boss/giant-sweep-way-out.test.ts` ("on the one tick he comes": a blow at the way's end that
+   hurts from that tick and is over on the next; no way). RED: "turn 0.333...: expected true to be false".
+2. `index.ts` l.3675, the end of a recovery, `if (fight.open && !opensNext(own)) shuts(state, fight)` to
+   `||`: the boss was "closed" at the end of EVERY recovery not followed by the loop's opening, open or not.
+   No event is sent and `open` stays false, so no rule and no stored ride of the fixture's saw it; but
+   `openUntil`, "the tick the opening ends" (types.ts), moved to the end of a recovery in which nothing had
+   opened. HELD: test 1 of the new `tests/sim/boss/giant-sweep-open-word.test.ts` (the Giant through two
+   openings of his loop: on every tick he stands shut `openUntil` is what it was when he shut; the ride met
+   recoveries that were not open). RED: "tick 409: shut, phase rest hook: expected 409 to be +0".
+   STATED, by reading: `openUntil` is read by no rule while the boss is shut (rg over src); the fault is
+   one a reader of the state would meet (a bar that counts an opening down), no player today.
+3. `index.ts` l.3988, tellOpen, `told === undefined || told.length !== ids.length || told.some(...)`, the
+   second `||` to `&&`: a list of open bodies that GREW at its end by a body of a later id stayed the
+   shorter one: one open body of two was named. It needs two second bodies open beside the first; the
+   lists' scenes open two on one tick. HELD: test 2 of the same new file (two second bodies beside a
+   Bombardier, as `open-ids.test.ts` lays them: the earlier opens, a tick, the later opens; both named;
+   the earlier closes and opens again; both named, in id order). RED: "expected [ 2 ] to deeply equal
+   [ 2, 3 ]". No boss of the first land has a second body: a line of later lands, held all the same.
+4. `index.ts` l.1025, grownEdges, `if (!(half > 0)) return edges` to `>=`: a capsule solid as long as it is
+   deep (a spine of no length, which the contract's solidCapsule makes) went on to its two sides, lines of
+   no place. In the way-out check such places are dropped (not on the floor: by reading); WHERE THE RING
+   LOCKS (ringSpot) a spot of no place was TAKEN where no spot in reach was free of a pocket: the ring
+   locked at (NaN, NaN). HELD: the new `tests/sim/boss/giant-sweep-round-capsule.test.ts` (2 tests: a solid
+   given as a circle and as the capsule of no length, in five turns of its spine; the ring's spot is a
+   place and the same for both; first a solid as wide as the ring round the knight, then a prop of the
+   game's own width the ring slides off). RED: test 1, "turn 0: (NaN, NaN): expected false to be true";
+   test 2 passes with the change (a free spot is found before the lines are weighed). STATED, by reading
+   src/sim/field/solids.ts: no prop of the game is such a capsule today (the Long prop's two sizes are the
+   plan's, a wall's is a map's side long).
+ONE HELD BY THE FACT IT LEANS ON:
+5. `index.ts` l.1249, the stand at a ride's end read up to the strike, `strike: now + ctx.ticks(tellS)` to
+   `-` (no tick of the stand is read): CHANGES NOTHING BY THE WIDTHS OF TODAY, by reading: every blow that
+   hurts on a tick after he sets out is in `later` and forbids its ground grown by boss_safe_gap_L / 2
+   (placeOf's `counts`); he stands with his pivot within way_out_clear_L / 2 of a place that counts
+   (ridesTo's `near`); and way_out_clear_L / 2 with his hurt radius is less than boss_safe_gap_L / 2, so no
+   such blow touches his stand; a blow that ended by the tick he set out hurts on no tick of it (hurtsAt).
+   HELD AS A FACT: test 4 of `giant-sweep-way-out.test.ts` holds that sum by the settings' names; should a
+   width move, it turns red and the stand's ticks are owed a scene. It is green with the change, as it
+   must be (MEASURED: 4 passed).
+TWO WITH NO TEST, by reading:
+6. `index.ts` l.722, hazardOf, `own.hazard < 0 ?` to `<=`: `own.hazard` is -1 or an id, and ids begin at 1
+   (src/sim/contract/state.ts, `nextId`): 0 is never there.
+7. `index.ts` l.3079, the stronger giant's step, `if (step > LAST_STEP)` to `>=`: the line above returns at
+   `step === LAST_STEP`.
+
+MEASURED on this head's tree, alone, 12:13 to 12:15 PM MT: `tsc --noEmit` 0; the six sweep files and
+`open-ids.test.ts`, 7 files, 28 passed, 0 failed, 0 skipped; `node tools/skips.mjs --check` exit 0. NOT
+RUN on this head: the whole of `tests/sim/boss` (no merge and no line of src in this head; it differs from
+3a5058e5 by two new test files, one test file grown and this record), the whole `npm test`, `npm run
+build`. `src/data/MANIFEST.json` not moved; no stored ride moved; no line of `src/`. Free disk: 3,262 MB.
+
+WHAT A PLAYER SEES: nothing new; no line of the game is changed.
+
+THE SEVEN SWEEPS TOGETHER: 289 changes; 249 caught, 1 hung, 39 stood; of the 39, 18 held now by tests, 4 by
+the fact they lean on, 15 equalities or ties read or probed, 2 no line of the first land's bosses.
+WHAT IS LEFT: of the lines both bosses run, by the Giant's set, 277 of 480 (index.ts 258, kit.ts 9,
+beats.ts 10).
+NEXT, by the lead's br199: the finding in `tests/sim/boss/role-helpers.ts` (awayFrom and a box of no
+length), then sweep 8.
+
+## J2: O1558, A MOVER BY ITS KIND: THE POWDER-BADGER'S STUN OF ITS OWN BLAST SAYS ITS OWN WORD, `blasted` (the keeper's row O1558; the lead's br196 "O1558 as you say" and br198 "NEXT as you name it"; written 11:17 AM MT, Dec 11, 2026, clock read)
+
+**The row**: the giants' painter painted the stun of the Bombardier's own blast in four keys (`blast`) and
+found no state of the game that shows them (his line in `src/world/bodies/big/badger.ts`: "A `beat` of his
+is the singed paw of Hold Still OR the stun of a blast of his own ... play under a word of their own
+(`blasted` ...), which no item says today"). The contract builder (7:30 AM MT): the door stands
+(`BossFight.pose`, written by the frame from the role's `LoopOwn.pose`, role.ts), the Bombardier writes no
+pose, "the word is yours to write".
+
+### 0. What a player sees (one sheet)
+
+- BEFORE: a keg of its own that bursts on the Powder-Badger takes its share of health and stuns it, open
+  (ENEMIES-bosses.md l.362); through that stun the fight said `beat`, and the body's painter showed the
+  singed paw of Hold Still: the same picture for a blast in its face as for a burnt paw.
+- NOW, by the rules: on every tick of that stun the fight says `blasted`; the painter's own table plays
+  the four `blast` keys under that word (`clips.own.blasted`, badger.ts l.232; the scene hands
+  `fight.pose` to the body's item, body-box.ts l.142). Nothing else moves: the stun's seconds, the open
+  flag, the share of health, every mark, every other phase's word, Hold Still's singed paw (`beat`).
+- NOT SEEN BY ME: I painted nothing and rendered nothing. A LOOK IS OWED before the row is called
+  finished, and it is the giants' painter's and the scene's: the Badger blasted by its own keg on the
+  dev page or in a ride. Two things for the painter's eye, UNKNOWN to me: (a) a signature's blast inside
+  the stun may lengthen the stand (`staggersInStand`), so the clip may be asked past its kit's seconds;
+  (b) in a fight of two bodies (the signature's twin) the scene hands the fight's word to both bodies, as
+  it does for every phase word today.
+
+### 1. The count first, by a script (a probe test, never committed; STATED)
+
+Of this tree's 23 stored rides, 8 are of a level with a Bombardier's fight (LA1.5, LA7.5); 4 hold stuns
+of its own blast: `judged/la1-5-none-seed-20261202-phone-upright` 2 stuns / 180 steps,
+`...20261202-wide` 3 / 270, `...20261203-ipad` 1 / 90, `...20261205-wide` 2 / 180: 8 stuns, 720 steps,
+and `fight.pose` read `beat` on every one of the 720. So a player met it: in 4 of the 5 judged rides
+of LA1.5 that reached the fight.
+
+### 2. The failing tests first (MEASURED RED on the tree before the cure, 10:26:55 AM MT)
+
+`tests/sim/boss/bombardier.test.ts` (a new describe of six, "the word of the stun of its own blast") and
+the new `tests/sim/boss/bombardier-blasted-pose.test.ts` (the real loop): 5 failed, 71 passed. The two of
+the six that passed before the cure hold "no word" (a blast that stuns not; a signature's stagger). The
+real loop's first words: "tick 349: the fight's pose is "beat" and the role's phase "beat", in the stand
+of its own blast: "blasted" is owed".
+
+- The role alone: the word on every tick of the stun and no key after it, by the kit's seconds and by a
+  signature's (`blasted` seam); a kit with no stun says none; a whole loop and its opening with a rider
+  who rides at it before every attack (word exactly on the stun's ticks, `said = stands x ticks of the
+  stun`); a signature's stagger with a blast's share and without says none; a Rise again inside the stun
+  ends the word with the stand (l.196).
+- The real loop (`fightOf('Bombardier', false)`: LA1.3, fight 2; every real module; named limit 300,000
+  ms): a rider who rides round it against its body until three stuns were seen, then stands still until
+  Hold Still stood once. MEASURED with the cure: 1,555 ticks of the fight, 3 stuns, 270 ticks of the
+  word; 90 ticks of Hold Still's stand, which say `beat`; wrong 0.
+
+### 3. The cure (src/sim/boss/bombardier.ts alone; 33 lines in, 2 out)
+
+`sayPose(own)` (l.749) keeps one rule: the bag says `pose: 'blasted'` exactly while `phase === 'beat'`
+and the stand under way is the one `selfBlast` laid (`inter.next === 'blasted'`), and holds no key `pose`
+on any other tick. It is called where that stand begins or may have ended: after `selfBlast` lays it
+(l.730), at the end of every tick of `move` (l.1672, a held tick too), after `rest` (Rise again, l.1707)
+and after `hit` (l.1729). The word is one constant (`BLASTED`, l.51), used by the stand, by `go` and by
+the pose. No rule reads a pose; `phase`, `from`, `until`, `open` and `Enemy.act` are as they were.
+
+PICK (l.362 "stunned for 1.5 s, open" names the stun of its OWN blast; the painter's line names that
+stand alone): the stagger of a land's signature (the seam `staggers`, with a blast's share or without)
+and every beat say no word; the phase is the pose there as before. To undo: say the word in `move` where
+`stagger.blast === true`.
+
+### 4. MEASURED on this tree (alone each; clock read at each end)
+
+- `tsc --noEmit` 0. `node tools/skips.mjs --check` exit 0.
+- THE WHOLE of `tests/sim/boss`, 10:27:51 to 10:49:03 AM MT, alone, niced: 400 files passed, 0 failed;
+  6,969 tests: 6,829 passed, 0 failed, 131 skipped, 9 todo (the skipped and todo are the files' own
+  marks, as on 822b148c: 6,962 tests then, 7 more now).
+- OUTSIDE, 106 files (every test file outside tests/sim/boss that names the Bombardier or the Badger,
+  47, and every one of tests/scenes, tests/world/bodies, tests/capture, tests/app that names a pose),
+  10:49:43 to 10:55:53 AM MT: 81 files passed, 25 not; 2,061 tests: 1,790 passed, 209 failed, 62
+  skipped. THE 25 ARE A CLONE'S, NOT THE CURE'S: every one is a file this thin clone does not hold
+  (`research/round8/...`, `assets-src/body-la1-*`, `assets-src/fx-hoof`), and the same 25 files run on
+  the tree before the cure (bombardier.ts put back, then restored and proved by cmp, 10:56 AM MT) fail
+  the same 217 (209 tests, 8 files not loaded): 0 more, 0 fewer. `tests/world/bodies/big/badger.test.ts`
+  and `badger-stronger.test.ts` passed.
+
+### 5. The stored rides: A MOVER BY ITS KIND; on this tree's set one checkpoint of one ride
+
+The bag holds one key more on the ticks of the stun and `fight.pose` another word; after the stun the
+state is what it was. So a stored ride moves only where a checkpoint (or the end) falls on a tick of
+such a stun.
+
+- MEASURED by `node tools/replay.mjs` on the 8 rides of a Bombardier's level, with the cure, 11:03 to
+  11:09 AM MT: 1 equal (`judged/la1-5-none-seed-20261203-phone-sideways`), 7 not, each at the same
+  checkpoint with the same played hash as before the cure (the record of O2045 below: this line's set is
+  round D's and was unequal before; not main's).
+- STATED by a probe of my own (the tool's `playFile`, every played checkpoint written; never committed),
+  the 8 rides played with the cure and without it (bombardier.ts put back, restored, cmp): 782 played
+  checkpoints, 781 the same and all 8 ends the same; ONE moves: the 42nd of 49 of
+  `judged/la1-5-none-seed-20261203-ipad.json` (tick 13,800), which falls inside its one stun. The other
+  15 rides hold no Bombardier (src/data/levels.json), so `sayPose` never runs in them.
+- MAIN'S SET IS NOT MEASURED (this line stands 823 commits behind main 567ee9a4 and its 23 rides are
+  other blobs than main's). It rides the movers' round; the stored rides are made anew on the lead's
+  join. `src/data/MANIFEST.json` not moved; no data moved.
+
+### 6. NOT RUN, and what is not mine
+
+- NOT RUN: the whole `npm test`, `npm run build`, the page check; no file outside the 106 and
+  tests/sim/boss; nothing on main's tree.
+- The picture is the giants' painter's; `lost` (Hold Still's sniff, the keeper's row O1779) is another
+  row and untouched.
+- Free disk 3,288 MB at 11:16 AM MT.
+
+
+## J2: O2045, A MOVER OF THE REAL LOOP: THE MUSTER LINE'S ROW IS LAID AS A BOX FROM THE AISLE'S EDGE TO THE WALL; THE ROW HURTS INTO ITS CORNERS (the lead's order br196 of 7:54 AM MT and his term br197 of 9:12 AM MT, Dec 11, 2026; written 10:08 AM MT, Dec 11, clock read)
+
+**The order** (br196): "ENEMIES-bosses.md l.524: the row hurts along its whole length, between the guards as
+well as on them; the gap does not. ... today the round ends spare the row's corners at the aisle's edge and
+at the wall. ORDERED: the Muster row is laid as a box from the aisle's edge to the wall. A failing test
+first; tests/world/effects/muster-dev-row.test.ts and the one stored ride that meets the row move with it.
+IT IS A MOVER". **The term** (br197): this head "rides only TOGETHER with
+tests/world/effects/muster-dev-row.test.ts and src/world/effects/dev/muster-row.ts ... in one round, the
+round of the movers".
+
+### 0. What a player sees (one sheet)
+
+- BEFORE: each side of the marching row hurt as a rod with round ends. A knight in a corner of the row,
+  at the aisle's edge or at the round wall, near the row's front or back, stood in the row unhurt; a
+  short side by the wall hurt as a disc; a side with floor only on the row's line nearest the ring's
+  middle did not hurt at all.
+- NOW, by the rules: every place of the row's strip inside the ring hurts, from the aisle's edge to the
+  round wall and from the row's back to its front. The gap hurts nowhere, as before. The guards, the
+  tell's lanes, the printed mark of the tell and every figure of the card are unchanged.
+- NOT YET SEEN: the band is drawn by the scene (`src/scenes/level/muster-band.ts`, `musterRowOf`), which
+  today takes a capsule alone and gives nothing for a box: OVER THIS HEAD ALONE THE BAND OF THE ROW IS
+  NOT DRAWN. That is the scene builder's file and his cure; this head must not land without it (below,
+  3). A LOOK IS OWED and is the scene's, once his band draws the box; I painted nothing.
+
+### 1. The count first, by scripts (the probes were never committed)
+
+- THE ROW BEFORE THE CURE, MEASURED by the failing test (8:34 AM MT, on 390bddbf with the new clause
+  alone): 2 of 2 tests failed. The fixture's sweep: 43,944 of 226,097 asked places of the row's strip
+  inside the ring were not in the band, and on 142 steps the band was awry (a disc or none). The ride of
+  the real loop (the stronger Warlord of LA1.9, seed 20261202): 18,138 of 92,967 places spared; the first
+  named: "a place of the row -0.300 L along the march from its middle line, 0.037 L out from the aisle's
+  edge ... is not in the band".
+- THE STORED RIDES, all 23 (replays/ 6, judged/ 17), played by `node tools/replay.mjs` on the cured tree,
+  alone, 8:50:20 to 9:09:30 AM MT: 14 equal at every checkpoint and at the end, 9 not. The same 9 on the
+  tree BEFORE the cure (warlord.ts as 390bddbf holds it, put back and proved by cmp), 9:09 to 9:16:43 AM
+  MT: 0 of 9 equal, each at the same checkpoint with the same played hash as with the cure.
+  - Equal with the cure (MEASURED): the six of LA1.1, `judged/la1-10-all-seed-20261203-ipad.json` (a
+    stronger Warlord fought and the level cleared), two of LA1.8 (`...20261203-ipad`,
+    `...20261203-phone-upright`), `judged/la1-5-none-seed-20261203-phone-sideways.json`, the four
+    `replays/la1-1-*`.
+  - The two of LA1.8 that were unequal before the cure (`judged/la1-8-none-seed-20261204-wide.json`,
+    `judged/la1-8-none-seed-20261205-phone-sideways.json`): STATED by a probe of my own that plays a file
+    with the tool's own `playFile` and writes every played checkpoint: all 37 played checkpoints and the
+    end are the same with the cure as without it.
+  - The other seven (five `judged/la1-5-*`, `replays/la1-5-all-seed-0.json`,
+    `replays/la7-5-all-seed-0.json`): their levels hold no fight of the Warlord (src/data/levels.json,
+    read by a script), so `rowOf` is never run in them.
+  - SO: THE CURE MOVES NO STORED RIDE OF MY TREE'S SET (0 of 23). It moves the real loop where a body stands in a corner
+    of the row: my own ride of LA1.9 shows 4,384 guards on its marching steps where it showed 4,380.
+  - THE WEAK SIDE OF THIS COUNT, found between 10:07 and 10:08 AM MT by reading GitHub (no fetch): THE STORED RIDES OF MY
+    TREE ARE NOT MAIN'S. My head stands 823 commits behind main 567ee9a4 (GitHub's compare; merge-base
+    b147e9bb) and holds the rides of round D (883a71d3, a257ba64; data set 5193a76820d3); main holds the
+    set stored anew on the join of the fifth round (6b3b0834; data set d04f2961e7e4): all 23 files are
+    other blobs. So (i) the 9 that are unequal on 390bddbf before the cure are my LINE'S, not main's: my
+    head holds movers that landed since round D (9e1e3621, ea3ee94d, 1a490624, b5dfa70a, 213b2123) over
+    rides older than they; which of them moves which ride I did not read (UNKNOWN). (ii) WHICH OF MAIN'S
+    23 RIDES THIS CURE MOVES IS NOT MEASURED: my tree cannot play main's set (another data set, which
+    the loop refuses), and a merge of main under my head waits on the lead's word. The files this piece
+    touches are the same blobs on main 567ee9a4 as on 390bddbf (MEASURED by gh api: `warlord.ts`, the
+    three tests, the scene's `muster-band.ts` and `muster-march.test.ts`, the effects' two files), so the
+    cure lies on main as it lies here.
+
+### 2. The failing test first, then the cure
+
+- `tests/sim/boss/warlord-muster-row.test.ts`: clause 6 is new, "THE ROW HURTS ALONG ITS WHOLE LENGTH":
+  on every marching step, places on lines along the march a hair inside and outside the row's back and
+  front and between them, and across it a hair either side of the aisle's edge, a hair inside the round
+  wall and between the two (`ASKED`, the test's own reckoning, no number of the game); a place of the
+  strip inside the ring must be in the band (`seen.spared`), a place inside the ring and outside the
+  strip must not (`seen.outside`, clause 4, asked now of the same places). The band is read as a box or,
+  as the stand-in was, a capsule. RED before the cure as above; GREEN with it: spared 0, awry 0.
+- `src/sim/boss/warlord.ts`, `rowOf` alone: a box by the contract's `shapeBox`, its middle line the row's,
+  its half width half the row's depth, its first end on the aisle's edge (no nearer than the other wall),
+  its second on the wall. `sideMark`, `sidesOf`, `rowReach` and the figures are untouched. No number of
+  the game is typed; no new key of the bag; no door.
+- PICK 1 (l.522, l.524 and the order name no end of a box at a ROUND wall): the far end lies on the wall
+  on the row's line nearest the ring's middle, where its floor is longest: the shortest box that holds
+  the row's whole floor. One far corner lies on the round wall and the rest of that end beyond it, where
+  no body stands; the cut at the wall is the picture's (l.154). To undo: the far end the ring's radius
+  out, as the printed mark's box. WHY NOT THE RADIUS: with it the box would reach farther beyond the wall
+  than any check of mine could bound; with this end the old check "no farther than the wall" stays as
+  tight as a box allows.
+- PICK 2 (l.522, l.524 name no shape of a side with no floor): where the aisle's edge lies at or beyond
+  the wall on every line of the row, the side is, as before, a point without size on that edge, which is
+  no floor. To undo: a box of no length there (the contract's box has then no way across).
+
+### 3. What turned in tests, and what is red in other owners' files
+
+NO CHECK TAKEN AWAY; three of mine TURNED with the order as their cause:
+- `warlord-muster-row.test.ts` clause 3: the far end "on the wall on the row's middle line" is now "on
+  the wall on the middle line or beyond it, and no farther than the wall on the row's longest line".
+- `lane-ends.test.ts`, the W4 test: "on its middle line and no farther" is now "on its longest line and
+  no farther, nothing in the aisle"; it holds the box's four corners (none in the aisle, the deepest on
+  the wall).
+- `warlord.test.ts` (the test of the row's reach): the wall is read on the row's longest line.
+
+RED OVER THIS HEAD IN FILES THAT ARE NOT MINE (MEASURED, 9:42:53 to 10:06:50 AM MT, alone, 116 files: every test file outside tests/sim/boss that names the Warlord, the Muster or a level of the first land that holds one, and tests/capture whole):
+- `tests/scenes/level/muster-march.test.ts` (the scene builder's), 1 failed: "the ride saw the band:
+  expected 0 to be greater than 0". `musterRowOf` (`src/scenes/level/muster-band.ts`) gives null for a
+  shape that is no capsule, so the scene's bands (`model.ts`, musterBands) hold no row: THE BAND IS NOT
+  DRAWN. The cure is his: read the box (middle (x, y), half-length vector (hx, hy) from the aisle's edge
+  outward, half width `w`); a side with no floor stays a capsule of radius 0.
+- `tests/world/effects/muster-dev-row.test.ts` (the effects' painter's), 1 failed: its line-for-line copy
+  check of `rowOf` ("the rules' line that begins \"let r =\": expected undefined to be defined"). His
+  dev copy `src/world/effects/dev/muster-row.ts` moves after the new `rowOf`; by br197 this head rides
+  only together with his two files.
+- `tests/capture/players-ride.test.ts`, 9 failed: the nine stored rides of my line named in 1 (i), unequal
+  before the cure as well (by `tools/replay.mjs`); my line's, not main's, not this cure's.
+- A CLONE'S, NOT THE TREE'S (files my sparse clone does not hold, ENOENT): `tests/bots/policy.test.ts`,
+  five files of `tests/lands/la7` (whole files, `research/round8/model/...`),
+  `tests/capture/judged-rider.test.ts` 5 (the same file), `tests/world/bodies/big/carried.test.ts` 2 and
+  `warchief-stronger.test.ts` 1 (`assets-src/body-la1-*`).
+
+### 4. MEASURED on this head's tree
+
+- tsc --noEmit: exit 0 (9:20 AM MT).
+- THE WHOLE of `tests/sim/boss`, alone, niced, 9:20:42 to 9:42:09 AM MT: 399 files; 6,962 tests: 6,822
+  passed, 0 failed, 131 skipped, 9 todo.
+- The 116 files outside `tests/sim/boss` named in 3: 1,754 tests: 1,735 passed, 19 failed (2 by this cure in two owners' files, 9 my line's stored rides, 8 a clone's), and 6 files not loaded (a clone's).
+- `node tools/skips.mjs --check`: exit 0 (154 rows; no mark laid or taken).
+- NOT RUN: the whole `npm test`, `npm run build`, the page check, tests/sim outside the lists named
+  here, any picture. The data set (MANIFEST) is not moved; no stored ride is written.
+- Free disk 3300 MB.
+
+## J2: O3041, SWEEP 6, THE LINES BOTH BOSSES RUN: 40 CHANGES, 37 CAUGHT, 3 STOOD; TWO HELD NOW BY TESTS, THE PLACES OF THE CRY'S MARKS AMONG THEM (the lead's br192, br195 and br196, Dec 11, 2026; written 8:30 AM MT, Dec 11, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files; list 2,
+262 files. NOT RUN under a change: the 47 slowest files of the folder and every test outside
+`tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept.
+
+SWEEP 6, MEASURED, alone on my machine, 7:50:29 to 8:23:43 AM MT: 40 changes drawn by seed 6 from the 357
+lines of the Giant's set that the first three sweeps left, the lines the Ogre runs too (index.ts 37,
+kit.ts 1, beats.ts 2); CAUGHT 37 (list 1: 32; list 2: 5, index.ts l.1495, l.2361, l.2661, l.3908 and
+beats.ts l.257); STOOD 3. After every change the file was put back and compared with the kept copy (cmp);
+at the end the three files the same bytes, `git status` empty.
+
+THE THREE THAT STOOD.
+TWO HELD NOW, by a new file `tests/sim/boss/giant-sweep-cry-marks.test.ts` (3 tests):
+1. `index.ts` l.2743, the Warcry's tell, `own.marks.push({ x: ring.x + cos(a) * ring.r, ...` to `-`: THE
+   PLACES WHERE THE CRY'S HELPERS ARE TOLD, every mark laid on the other side of the ring's middle, east
+   for west. It stood because the marks were still on the wall, as many and evenly, and the scenes that
+   read the marks (`giant.test.ts`) have the rider due west of the giant, where the six points are the
+   same six in another order. PROBED:
+   all 24 rides of the Giant hash otherwise with the change. HELD: test 1 (the rider off the axes and off
+   every twelfth of a turn; each mark at its own point of the wall, the first half a step round from the
+   line to him, the others at even steps on; none on a point's twin across the middle). RED with the
+   change ("mark 0, east and west: expected 4.139... to be close to -4.139..."), green without.
+   SEEN IN THE MAKING, its cause NOT READ: with the rider across the giant from where the older scenes
+   have him (a turn of 2/7 of a radian from east), the fixture's giant never came to the tell of his cry
+   ("never reached: warcry tell"). UNKNOWN whether that is the way-out check refusing the cry there, as
+   l.2734 has it, or another thing; a fixture's scene, no ride of the game.
+2. `index.ts` l.4645, `damage`, `if (enemy.gone || enemy.hp <= 0 || hit.amount <= 0) return` to `&&` of
+   the last two: a hit of less than nothing went on and ADDED to the giant's health; a hit on a body with
+   no health left and not yet gone went on to his death a second time. PROBED: the same hash on the 24
+   rides of the Giant and on the 24 of the Ogre (no weapon sends either there). HELD: tests 2 and 3 (a hit
+   of nothing and of less than nothing on the living giant: nothing dealt, his health as it was, nothing
+   said; a hit on a giant whose health the test's own hand set to nothing: nothing dealt, nobody killed,
+   nothing said, the fight still on). RED with the change (2: "a hit of -10: expected { dealt: -10 ...";
+   3: "expected { dealt: +0, killed: true }"), green without.
+ONE WITH NO TEST:
+3. `index.ts` l.1715, the mark of a contract's shape, `return shape.rInner > 0 ? pieceMark(shape) :
+   fanMark(shape)` to `>=`: CHANGES NOTHING, by reading: a piece whose inner edge is its point keeps the
+   very ground a fan keeps (`counts` of the two, line for line, with the inner edge nothing) and lays the
+   fan's edges, the round at the point twice. PROBED: the same hash on the 24 rides of the Giant and on the
+   24 of the Ogre; the three scenes of `giant-sweep-way-out.test.ts`, the fan's far corner among them, pass
+   with the change.
+
+MEASURED with my red tool (the file run, src back by cmp each time): the true tree 3 passed; l.2743
+changed, test 1 failed alone; l.4645 changed, tests 2 and 3 failed, test 1 passed.
+
+MEASURED on this head's tree, alone, 8:29:05 to 8:29:26 AM MT: `tsc --noEmit` 0; the four sweep files, 14
+passed, 0 failed, 0 skipped; `node tools/skips.mjs --check` exit 0 (154 rows). NOT RUN on this head: the
+whole of `tests/sim/boss` (no merge in this head; it differs from b41159f5 by one new test file and this
+record), the whole `npm test`, `npm run build`. `src/data/MANIFEST.json` not moved; no stored ride moved;
+no line of `src/`. Free disk: 3,312 MB.
+
+WHAT A PLAYER SEES: nothing new; no line of the game is changed. Held now, as he sees it: the six marks of
+the Giant's cry stand where the card counts them from the line to him.
+
+THE SIX SWEEPS TOGETHER: 249 changes; 216 caught, 1 hung, 32 stood; of the 32, 14 held now by tests, 3 by
+the fact they lean on, 13 equalities or ties probed, 2 no line of the first land's bosses.
+WHAT IS LEFT: of the Ogre's own lines none; of the lines both bosses run, by the Giant's set, 317 of 480
+(index.ts 295, kit.ts 10, beats.ts 12).
+NEXT, by the lead's br196: row O2045 (the Muster row laid as a box, a mover) before sweep 7.
+
+## J2: O3041, SWEEP 5, THE OGRE'S OWN LINES TO THEIR END: 46 CHANGES, 38 CAUGHT, 1 HUNG, 7 STOOD; THREE MORE HELD BY TESTS, THE OGRE'S FACING AMONG THEM (the lead's br192 and br195, Dec 11, 2026; written 7:49 AM MT, Dec 11, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files (sweep 4's
+new file rode in it); list 2, 262 files. NOT RUN under a change: the 47 slowest files of the folder and
+every test outside `tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept.
+
+SWEEP 5, MEASURED, alone on my machine, 6:50:58 to 7:43:31 AM MT: 46 changes on the 46 lines of the
+Ogre's own set that sweep 4 left (index.ts 40, breaker-la1.ts 6); CAUGHT 38 (list 1: 36; list 2: 2,
+l.900 and l.3880); HUNG 1; STOOD 7. After every change the file was put back and compared with the kept
+copy (cmp); at the end the three files the same bytes, `git status` empty. EVERY ONE OF THE 86 LINES OF
+THE OGRE'S OWN SET HAS NOW BEEN CHANGED ONCE (76 second changes of lines already changed are not drawn).
+
+THE ONE THAT HUNG: `index.ts` l.1764, quakeGap, `if (off <= 0) return null` to `<`: list 1 was killed at
+its 300 seconds. By reading, an endless loop: `off` is never under nothing, so where no place of the gap
+gives a way out the search never ends. Counted beside the caught (the list did not pass), named apart.
+
+THE SEVEN THAT STOOD.
+THREE HELD NOW, by three tests more in `tests/sim/boss/ogre-sweep-wrong-foot.test.ts` (now 6 tests):
+1. `index.ts` l.3406, `earns`, `atan2(rider.y - boss.pos.y, ...)` to `+`: THE OGRE'S FACING in a rest or a
+   recovery. With the change it faced a place as far to the other side of the ring's middle line as it
+   stood from that line. It stood because every fixture's Ogre stands on that line, where both are the
+   same, and no ride of the lists reads which way it is shown facing. PROBED: all 24 rides hash otherwise
+   with the change. HELD: test 4 (the Charge ended off both middle lines; in its recovery the rider rides
+   round it and on every tick `act.dir`, what the Ogre is shown facing, points at him). RED with the
+   change, green without.
+2. `breaker-la1.ts` l.123, `if (Math.abs(turned) <= limit) return null` to `<`: a trip at the limit itself,
+   where the card says "more than". HELD: test 5 (the watch begun straight east of it; a place whose
+   bearing by the game's own atan2 is the limit to the last bit: no trip; a small turn more: the trip).
+   RED with the change ("expected 'earned' to be 'rest'"), green without. PROBED: the same hash on the 24.
+3. `breaker-la1.ts` l.112, `while (Math.abs(own.stepped) >= stride)` to `>`: no shuffle step at the stride
+   itself. HELD: test 6 (as 5 with the stride: one step said on that tick, nothing left over). RED with
+   the change, green without. PROBED: the same hash on the 24.
+FOUR WITH NO TEST, each with its fact (all PROBED: the same hash on the 24 rides):
+4. `index.ts` l.3522, `recovers`, `if (more <= 0) return` to `<`: CHANGES NOTHING, by reading: where `more`
+   is nothing the two lines under it add nothing. And no line of this Ogre: the function returns above it
+   where the signature names no longer recovery (Wrong Foot names none).
+5. `index.ts` l.206 and 6. `breaker-la1.ts` l.54, the two `wrap`s' other edge: A TIE'S SIDE, a half turn to
+   the last bit named by its other sign, as l.205 and l.55 of sweep 4. My file is green with l.54 changed.
+7. `index.ts` l.757, leadingEdge, `if (ran < kit.leadingEdgeL)` to `<=`: A TIE'S SIDE: on a tick the front
+   has run the band's depth to the last bit, whether the lane so long or the band is laid. STATED: the tie
+   was not met on the 24 rides. NOT DONE: a test of it (the run would have to be reckoned to a meeting of
+   two sums of floats).
+
+MEASURED with my red tool (the file run, src back by cmp each time): the true tree 6 passed; each of
+l.3406, l.123, l.112 changed, its own test failed alone; sweep 4's l.117 and l.3411 failed their tests
+alone as before; sweep 4's l.89 fails its own test and tests 5 and 6 too (their watch begins straight east).
+
+MEASURED on this head's tree, alone, 7:48:46 to 7:49:08 AM MT: `tsc --noEmit` 0; the three sweep files, 11
+passed, 0 failed, 0 skipped; `node tools/skips.mjs --check` exit 0 (154 rows). NOT RUN on this head: the
+whole of `tests/sim/boss` (no merge in this head; it differs from 85b449fc by one test file and this
+record), the whole `npm test`, `npm run build`. `src/data/MANIFEST.json` not moved; no stored ride moved;
+no line of `src/`. Free disk: 3,347 MB.
+
+WHAT A PLAYER SEES: nothing new; no line of the game is changed. Held now, as he sees it: the Ogre turns
+to face him wherever in the ring it stands.
+
+THE FIVE SWEEPS TOGETHER: 209 changes; 179 caught, 1 hung, 29 stood; of the 29, 12 held now by tests, 3
+by the fact they lean on, 12 equalities or ties probed, 2 no line of the first land's bosses.
+WHAT IS LEFT: of the Ogre's own lines none; of the lines both bosses run, by the Giant's set, 357 of 480
+(index.ts 332, kit.ts 11, beats.ts 14).
+MY PICK for what comes next: those 357, in sweeps of 40, the same lists.
+
 ## J2: O3041, SWEEP 4, THE OGRE OF LEVEL 1, ITS OWN LINES: 40 CHANGES, 31 CAUGHT, 9 STOOD; THREE HELD NOW BY TESTS OF WRONG FOOT (the lead's br192 and br195, Dec 11, 2026; written 6:50 AM MT, Dec 11, clock read)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below), unchanged but for the lists:

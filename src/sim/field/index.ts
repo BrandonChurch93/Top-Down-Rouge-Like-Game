@@ -195,9 +195,10 @@ function nearest<T extends { id: number; pos: Vec }>(list: readonly T[], from: V
  * Put a gem on the ground. At the cap of gem_merge_over the new raw XP joins the nearest large gem (tie:
  * older, then id), or promotes the nearest gem if none is large; the source's place is the origin of the
  * distance and nothing moves (BALANCE-build.md l.134; BALANCE.md l.353). No XP is lost.
+ * Given back: the id of the gem laid or joined; null where the XP is not above nothing and no gem is laid.
  */
-function placeGem(state: State, ctx: Ctx, pos: Vec, xp: number): void {
-  if (!(xp > 0)) return;
+function placeGem(state: State, ctx: Ctx, pos: Vec, xp: number): number | null {
+  if (!(xp > 0)) return null;
   const gems = state.field.gems;
   if (gems.length >= ctx.data.number('gem_merge_over')) {
     const large = ctx.data.numbers('gem_tier_breaks').length;
@@ -205,10 +206,37 @@ function placeGem(state: State, ctx: Ctx, pos: Vec, xp: number): void {
     if (into) {
       into.xp += xp;
       into.tier = large;
-      return;
+      return into.id;
     }
   }
-  gems.push({ id: takeId(state, 'gem'), pos: freePlace(state, ctx, pos, 0), xp, tier: gemTier(ctx, xp) });
+  const id = takeId(state, 'gem');
+  gems.push({ id, pos: freePlace(state, ctx, pos, 0), xp, tier: gemTier(ctx, xp) });
+  return id;
+}
+
+/**
+ * A gem laid with the contract's word `flies` (GroundThing, src/sim/contract/modules.ts; R235 of
+ * kit/REQUESTS.md, the lead's rf64 of Dec 11, 2026, 12:27 AM MT; BALANCE.md l.369, a middle boss pays "one
+ * shower of gems that all fly to him"): it is pulled to the rider from the tick it is laid, wherever it lies,
+ * in view or out of it, and is credited on arrival as any gem (exact-rules B1, "Apply XP when collected").
+ * The pull is the Horn's own lines (usePickup): the id stands in flyGems, the ids sorted and the ages read
+ * anew; an id that flies already keeps its age. So it flies as every pulled gem flies, at pullSpeed
+ * (BALANCE-feel.md l.194, l.486), and step 9 is its one reader: nothing flies while the knight is down or the
+ * run is not live, a gem in flight at the Clear is settled with every dropped gem (beginClear, F4), and one
+ * in flight at any other end is not credited (settleRun, G3). These lines were first written by the bosses'
+ * builder (his mail of Dec 11, 2026, 12:31 AM MT) and are taken as mine.
+ * PICK (BALANCE-build.md l.134, "merge new raw XP into the nearest large gem ... No XP is lost", says nothing
+ * of a share that flies and joins a gem at the cap of gem_merge_over): THE GEM JOINED FLIES, with all the XP
+ * it held before, from wherever it lies (BALANCE.md l.369: "gems that all fly to him"). A player sees it: a
+ * large gem far off comes to him with the shower. To undo: `place` pulls the id only where the gem is new.
+ */
+function pullGem(state: State, id: number): void {
+  const own = ownOf(state);
+  const fly = agesOf(own.flyGems, own.flyGemAge);
+  if (fly.has(id)) return;
+  fly.set(id, 0);
+  own.flyGems = [...fly.keys()].sort((a, b) => a - b);
+  own.flyGemAge = own.flyGems.map((flying) => fly.get(flying)!);
 }
 
 /**
@@ -1111,8 +1139,10 @@ export const field: BuiltField = {
 
   /** For any module: put one thing on the ground. A coin's gold is raw land-1 gold. */
   place(state, ctx, thing: GroundThing) {
-    if (thing.kind === 'gem') placeGem(state, ctx, thing.pos, thing.xp);
-    else if (thing.kind === 'coin') placeCoin(state, ctx, thing.pos, thing.gold, thing.line);
+    if (thing.kind === 'gem') {
+      const id = placeGem(state, ctx, thing.pos, thing.xp);
+      if (id !== null && thing.flies === true) pullGem(state, id);
+    } else if (thing.kind === 'coin') placeCoin(state, ctx, thing.pos, thing.gold, thing.line);
     else placePickup(state, ctx, thing.pos, pickupKind(thing.pickup), thing.amount);
   },
 
