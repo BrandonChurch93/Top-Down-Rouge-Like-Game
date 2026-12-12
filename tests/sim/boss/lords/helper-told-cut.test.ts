@@ -11,8 +11,16 @@
  * its strike was laid, live, while the lord approached for his next tell. The contract says such a blow
  * before it is laid (EnemiesModule.toldBlows: "A blow that is told and not yet laid").
  *
- * The rides are the real loop's (union-ride.ts), a lord a ride, the three phases through: nothing is laid
- * by the test but the knight's steer and the hit that takes the lord to his next gate.
+ * The rides are the real loop's (union-ride.ts), each lord ridden once at each of the knight's turns, the
+ * three phases through: nothing is laid by the test but the knight's steer and the hit that takes the lord to
+ * his next gate.
+ *
+ * WHY MORE TURNS THAN ONE (the enemies builder's finding of Dec 11, 2026, 1:52 PM MT, STATED by him, his
+ * measure on his movers' head): the case is met only where a helper's tell of a card that lays no mark
+ * straddles a shut of the window, and whether a ride meets it hangs on how the helpers walk. When the Dire
+ * Wolf's walk was moved, the ride at the one turn this file rode met it no more, and a ride at another turn
+ * did; on the walk before, it was the other way about. So the case is asked of the rides together, and what
+ * must hold of every ride is asked of each.
  *
  * And what the lord's own way-out check stands on (frame.ts, `answerable`: it asks a way out of his own marks
  * and reads no mark of another owner): on these rides no hazard but his own stands unspent on a tick he
@@ -28,8 +36,11 @@ vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
 /** The ticks ridden in a phase before the lord is taken to his next gate. A test's own number. */
 const PHASE_TICKS = 7200;
-/** The knight rides in for this many ticks, then stands for as many, over and over. A test's own number. */
-const TURN_TICKS = 300;
+/**
+ * The knight rides in for so many ticks, then stands for as many, over and over: each lord is ridden once at
+ * each of these. The test's own numbers.
+ */
+const TURNS = [300, 240];
 
 interface Stopped {
   tick: number;
@@ -42,6 +53,8 @@ interface Stopped {
 
 interface Seen {
   land: number;
+  /** The knight's turn on this ride, in ticks. */
+  turn: number;
   helper: string;
   /** The times the helpers' window shut. */
   shuts: number;
@@ -55,6 +68,8 @@ interface Seen {
 
 interface Alone {
   land: number;
+  /** The knight's turn on this ride, in ticks. */
+  turn: number;
   /** The ticks the lord told or struck. */
   ticks: number;
   /** Each such tick a hazard of another owner than the boss stood unspent: the first few, in words. */
@@ -65,64 +80,66 @@ const seen: Seen[] = [];
 const alone: Alone[] = [];
 
 beforeAll(() => {
-  for (const land of LANDS) {
-    const r = lordRide(land, 1);
-    const helpers = lordOf(r.ctx, land).helpers;
-    const s: Seen = { land, helper: helpers?.name ?? '', shuts: 0, told: [], outside: [], outsideTicks: 0 };
-    const a: Alone = { land, ticks: 0, others: [] };
-    let was = false;
-    for (let phase = 1; phase <= r.phases && r.state.boss !== null; phase += 1) {
-      for (let i = 0; i < PHASE_TICKS; i += 1) {
-        r.step(i % (TURN_TICKS * 2) < TURN_TICKS ? 'in' : 'still');
-        if (r.state.boss === null) break;
-        const own = r.own();
-        const tick = r.state.clock.tick;
-        const ids = new Set(own.helpers.map((h) => h.id));
-        if (own.step === 'tell' || own.step === 'strike') {
-          a.ticks += 1;
-          const others = r.state.hazards.filter((h) => h.owner !== 'boss' && h.phase !== 'spent');
-          if (others.length > 0 && a.others.length < 4) a.others.push(`tick ${tick}, his ${own.step} of ${own.card}: ${others.map((m) => `${m.attack} of ${m.owner} ${m.ownerId}, ${m.phase}`).join(', ')}`);
-        }
-        if (was && !own.window) {
-          s.shuts += 1;
-          for (const blow of r.ctx.modules.enemies.toldBlows?.(r.state, r.ctx) ?? []) {
-            if (!ids.has(blow.ownerId)) continue;
-            const e = r.state.enemies.find((x) => x.id === blow.ownerId)!;
-            s.told.push({ tick, helper: e.id, liveAt: blow.liveAt, stunUntil: e.stunUntil, holdAttackUntil: e.holdAttackUntil ?? 0 });
+  for (const turn of TURNS) {
+    for (const land of LANDS) {
+      const r = lordRide(land, 1);
+      const helpers = lordOf(r.ctx, land).helpers;
+      const s: Seen = { land, turn, helper: helpers?.name ?? '', shuts: 0, told: [], outside: [], outsideTicks: 0 };
+      const a: Alone = { land, turn, ticks: 0, others: [] };
+      let was = false;
+      for (let phase = 1; phase <= r.phases && r.state.boss !== null; phase += 1) {
+        for (let i = 0; i < PHASE_TICKS; i += 1) {
+          r.step(i % (turn * 2) < turn ? 'in' : 'still');
+          if (r.state.boss === null) break;
+          const own = r.own();
+          const tick = r.state.clock.tick;
+          const ids = new Set(own.helpers.map((h) => h.id));
+          if (own.step === 'tell' || own.step === 'strike') {
+            a.ticks += 1;
+            const others = r.state.hazards.filter((h) => h.owner !== 'boss' && h.phase !== 'spent');
+            if (others.length > 0 && a.others.length < 4) a.others.push(`tick ${tick}, his ${own.step} of ${own.card}: ${others.map((m) => `${m.attack} of ${m.owner} ${m.ownerId}, ${m.phase}`).join(', ')}`);
           }
+          if (was && !own.window) {
+            s.shuts += 1;
+            for (const blow of r.ctx.modules.enemies.toldBlows?.(r.state, r.ctx) ?? []) {
+              if (!ids.has(blow.ownerId)) continue;
+              const e = r.state.enemies.find((x) => x.id === blow.ownerId)!;
+              s.told.push({ tick, helper: e.id, liveAt: blow.liveAt, stunUntil: e.stunUntil, holdAttackUntil: e.holdAttackUntil ?? 0 });
+            }
+          }
+          was = own.window;
+          if (own.window) continue;
+          const marks = r.state.hazards.filter((h) => ids.has(h.ownerId) && h.phase !== 'spent');
+          if (marks.length === 0) continue;
+          s.outsideTicks += 1;
+          if (s.outside.length < 4) s.outside.push(`tick ${tick}, the lord in his ${own.step} of ${own.card}: ${marks.map((m) => `${m.attack} ${m.phase} ${m.liveAt} to ${m.endAt}`).join(', ')}`);
         }
-        was = own.window;
-        if (own.window) continue;
-        const marks = r.state.hazards.filter((h) => ids.has(h.ownerId) && h.phase !== 'spent');
-        if (marks.length === 0) continue;
-        s.outsideTicks += 1;
-        if (s.outside.length < 4) s.outside.push(`tick ${tick}, the lord in his ${own.step} of ${own.card}: ${marks.map((m) => `${m.attack} ${m.phase} ${m.liveAt} to ${m.endAt}`).join(', ')}`);
+        if (r.state.boss === null) break;
+        if (phase < r.phases) {
+          r.strike();
+          r.until(() => r.own().step !== 'break', 'the end of the break');
+        }
       }
-      if (r.state.boss === null) break;
-      if (phase < r.phases) {
-        r.strike();
-        r.until(() => r.own().step !== 'break', 'the end of the break');
-      }
+      alone.push(a);
+      if (helpers !== null) seen.push(s);
     }
-    alone.push(a);
-    if (helpers !== null) seen.push(s);
   }
 });
 
 describe('a helper\'s told blow at the shut of the helpers\' window (ENEMIES-lords.md l.41)', () => {
-  it('the lords who call helpers are ridden, more than one, and each ride sees the window shut', () => {
-    expect(seen.length).toBeGreaterThan(1);
-    for (const s of seen) expect(s.shuts, `land ${s.land}`).toBeGreaterThan(0);
+  it('the lords who call helpers are ridden, more than one, at each turn, and each ride sees the window shut', () => {
+    for (const turn of TURNS) expect(seen.filter((s) => s.turn === turn).length, `turn ${turn}`).toBeGreaterThan(1);
+    for (const s of seen) expect(s.shuts, `land ${s.land}, turn ${s.turn}`).toBeGreaterThan(0);
   });
 
   it('a ride sees the case: a helper in the tell of a card that lays no mark on the tick the window shuts', () => {
-    expect(seen.flatMap((s) => s.told).length).toBeGreaterThan(0);
+    expect(seen.flatMap((s) => s.told).length, `the rides at the turns ${TURNS.join(', ')} together`).toBeGreaterThan(0);
   });
 
   it('"no reservation crosses the next lord tell": that helper is stopped to the end of its hold, before its blow is laid', () => {
     for (const s of seen) {
       for (const t of s.told) {
-        const where = `land ${s.land}, the ${s.helper} ${t.helper} at tick ${t.tick}`;
+        const where = `land ${s.land}, turn ${s.turn}, the ${s.helper} ${t.helper} at tick ${t.tick}`;
         expect(t.stunUntil, `${where}: stopped to the end of its hold`).toBeGreaterThanOrEqual(t.holdAttackUntil);
         expect(t.holdAttackUntil, `${where}: the hold stands past the shut`).toBeGreaterThan(t.tick);
         expect(t.liveAt, `${where}: the blow is said for no tick before the hold ends`).toBeGreaterThanOrEqual(t.holdAttackUntil);
@@ -131,17 +148,17 @@ describe('a helper\'s told blow at the shut of the helpers\' window (ENEMIES-lor
   });
 
   it('"Outside that window helpers never attack": on no tick the window is shut does a helper\'s hazard stand unspent', () => {
-    for (const s of seen) expect(s.outside, `land ${s.land}, the ${s.helper}: ${s.outsideTicks} ticks`).toEqual([]);
+    for (const s of seen) expect(s.outside, `land ${s.land}, turn ${s.turn}, the ${s.helper}: ${s.outsideTicks} ticks`).toEqual([]);
   });
 });
 
 describe('what a lord\'s way-out check stands on: his tells and strikes are alone on the field', () => {
-  it('every lord is ridden, and tells and strikes on his ride', () => {
-    expect(alone.map((a) => a.land)).toEqual(LANDS);
-    for (const a of alone) expect(a.ticks, `land ${a.land}`).toBeGreaterThan(0);
+  it('every lord is ridden at each turn, and tells and strikes on his ride', () => {
+    for (const turn of TURNS) expect(alone.filter((a) => a.turn === turn).map((a) => a.land), `turn ${turn}`).toEqual(LANDS);
+    for (const a of alone) expect(a.ticks, `land ${a.land}, turn ${a.turn}`).toBeGreaterThan(0);
   });
 
   it('on no tick a lord tells or strikes does a hazard of another owner than the boss stand unspent', () => {
-    for (const a of alone) expect(a.others, `land ${a.land}`).toEqual([]);
+    for (const a of alone) expect(a.others, `land ${a.land}, turn ${a.turn}`).toEqual([]);
   });
 });

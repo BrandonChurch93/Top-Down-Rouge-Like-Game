@@ -21,6 +21,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { ROOT, args, at, config } from '../../../../tools/lib.mjs';
+import { lineWord } from './still-asks.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
 
 // The kind of the pictures (the script reads no picture file). A word of its own: tests/scenes/level/standins.test.ts
@@ -54,6 +55,8 @@ const OUT = 'out/work/scene/ash';
 const PAGE = '/src/scenes/level/dev/index.html';
 const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim().slice(0, 8);
 const branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+// The line's name as a word of a file's name (still-asks.mjs, lineWord).
+const line = lineWord(branch);
 const frames = `${OUT}/frames-${windowName}`;
 
 const server = await createServer({
@@ -114,7 +117,7 @@ try {
       facts.frames.push({ n, tick: now.tick, ashes: now.ashes, enemies: now.enemies, differ: got.proof.differ, stage: now.stage });
       if (got.url !== '') {
         const bytes = pngBytes(got.url);
-        const still = `${OUT}/Dusk Knight - the cleared crowd's ash at a boss's warning - ${found.level} tick ${now.tick} (${now.tick - at0} of the ash) ${windowName} - main ${main} ${branch} ${head} - ${width}x${height}.${FRAME_KIND}`;
+        const still = `${OUT}/Dusk Knight - the cleared crowd's ash at a boss's warning - ${found.level} tick ${now.tick} (${now.tick - at0} of the ash) ${windowName} - main ${main} ${line} ${head} - ${width}x${height}.${FRAME_KIND}`;
         writeFileSync(at(still), bytes);
         facts.stills.push({ file: still, tick: now.tick, ashes: now.ashes, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length });
       }
@@ -143,7 +146,7 @@ try {
       // The order is a list for the encoder (its concat reader): each picture and how long it stands; no picture is copied.
       const list = `${frames}/order.txt`;
       writeFileSync(at(list), order.map((from) => `file 'f-${String(from).padStart(5, '0')}.${FILM_KIND}'\nduration ${1 / RATE}\n`).join(''));
-      facts.clip = `${OUT}/Dusk Knight - the cleared crowd's ash at a boss's warning - ${found.level} tick ${at0} ${windowName} - main ${main} ${branch} ${head} - ${width}x${height}.mp4`;
+      facts.clip = `${OUT}/Dusk Knight - the cleared crowd's ash at a boss's warning - ${found.level} tick ${at0} ${windowName} - main ${main} ${line} ${head} - ${width}x${height}.mp4`;
       let done = null;
       for (const q of QUALITIES) {
         const run = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', at(list), '-vf', `fps=${RATE}`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', String(q), '-movflags', '+faststart', at(facts.clip)], { encoding: 'utf8' });

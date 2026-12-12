@@ -6,6 +6,9 @@
 //
 //   node tests/world/floors/dev/wear-parts.mjs <a folder of stills under out/> [<a folder> ...]
 //
+// Its Vite takes no socket of hot reloads (`ws: false`): the tool uses none, and with one it wrote "Port ... is already
+// in use" on stderr beside another such Vite (tests/world/floors/wear-parts-twice.test.ts; the cause of row O3107).
+//
 // It writes <folder>/WEAR.json: for each window of the folder's FACTS, the view and the parts (frame, x, y, sx, sy, rot, alpha).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
@@ -13,7 +16,7 @@ import { at, ROOT } from '../../../../tools/lib.mjs';
 
 const folders = process.argv.slice(2);
 if (folders.length === 0 || folders.some((f) => !f.startsWith('out/') || !existsSync(at(`${f}/FACTS.json`)))) { console.error('wear parts: name folders under out/ that hold a FACTS.json'); process.exit(1); }
-const server = await createServer({ configFile: false, root: ROOT, logLevel: 'error', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
+const server = await createServer({ configFile: false, root: ROOT, logLevel: 'error', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
 try {
   const { floor } = await server.ssrLoadModule('/src/world/floors/layout.ts');
   const { settingWord } = await server.ssrLoadModule('/src/data/settings.ts');
