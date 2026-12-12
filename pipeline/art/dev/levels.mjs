@@ -117,6 +117,16 @@ export function stagesTableOf(packs, levels, groupsOf, stagesOf, shown = null) {
   return { text: out.join('\n') + '\n', rows };
 }
 
+/**
+ * The heaviest of a land's rows of the levels' table (`bytes`, the second cell); of levels as heavy as each
+ * other the FIRST stands. Null where the land has no row.
+ * @param {string[][]} rows
+ * @returns {string[] | null}
+ */
+export function heaviestOf(rows) {
+  return rows.length ? rows.reduce((a, b) => (Number(b[1]) > Number(a[1]) ? b : a)) : null;
+}
+
 async function main() {
   const list = JSON.parse(readFileSync(at('src/world/sheets/packs.json'), 'utf8')).packs;
   const packs = list.map((name) => at('public/assets', name, 'pack.json')).filter((f) => existsSync(f)).map((f) => JSON.parse(readFileSync(f, 'utf8')));
@@ -129,8 +139,8 @@ async function main() {
     process.stdout.write(text);
     const rows = text.split('\n').filter((l) => /^LA\d/.test(l)).map((l) => l.split('\t'));
     for (const json of packs.filter((p) => p.groups)) {
-      const mine = rows.filter((r) => r[0].startsWith(`${json.pack.toUpperCase()}.`));
-      const most = mine.reduce((a, b) => (Number(b[1]) > Number(a[1]) ? b : a));
+      const most = heaviestOf(rows.filter((r) => r[0].startsWith(`${json.pack.toUpperCase()}.`)));
+      if (most === null) continue; // the shared pack has groups (the weapons') and no level of its own
       console.log(`levels: ${json.pack}: the heaviest level is ${most[0]} with ${most[1]} bytes (${(Number(most[1]) / 1e6).toFixed(1)} MB) of the land's ${json.memoryBytes} whole (${(json.memoryBytes / 1e6).toFixed(1)} MB)`);
     }
     const stages = stagesTableOf(packs, levels, groupsOf, stagesOf, shown);

@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { LAYERS, MAX_SIDE, PAD, PLAN_SIDE, ROOT, setOf } from '../../../pipeline/art/pack.mjs';
-import { LAYS, LEAST_WIDTH, WIDTH_STEP, layBy, tightest, together } from '../../../pipeline/art/lib/image.mjs';
+import { LAYS, LEAST_WIDTH, SHAKE_SEED, SHAKE_STARTS, SHAKE_WORK, WIDTH_STEP, layBy, shaken, tightest, together } from '../../../pipeline/art/lib/image.mjs';
 import { settingNumber } from '../../../src/data/index';
 import { PACKS } from '../../../src/world/sheets/load';
 import { groupOfPart, overSide, type PackJson } from '../../../src/world/sheets/pack';
@@ -226,15 +226,54 @@ describe('the tighter lay: a sheet is laid by every way of LAYS and the fewest p
     expect(finer).toBeGreaterThan(0);
   }, LAY_LIMIT_MS);
 
-  it('is what `together` lays: each of its sheets is the tightest lay of the frames it holds', () => {
+  it('is what `together` lays: each of its sheets is the shaken lay of the frames it holds, never more pixels than the tightest of the ways', () => {
     const items = made(260, 20261202);
     const size = new Map(items.map((it) => [it.key, it]));
     const sheets = together(items, PAD, 512) as Laid[];
     expect(sheets.length).toBeGreaterThan(1);
     for (const s of sheets) {
-      const best = tightest([...s.at.keys()].map((key) => size.get(key)!), PAD, 512) as Laid;
+      const mine = [...s.at.keys()].map((key) => size.get(key)!);
+      const best = shaken(mine, PAD, 512) as Laid;
       expect([s.width, s.height]).toEqual([best.width, best.height]);
       expect([...s.at].sort()).toEqual([...best.at].sort());
+      expect(pixels(s)).toBeLessThanOrEqual(pixels(tightest(mine, PAD, 512) as Laid));
+    }
+  }, LAY_LIMIT_MS);
+
+  // THE SHAKEN LAY (Dec 10, 2026; `shaken` of lib/image.mjs): from the best lays of the ways the order is shaken
+  // by a seeded row of numbers and the fewest pixels are kept. No frame changes its size; only its place.
+  it('shakes the order of the best ways by a seeded row: never more pixels than the tightest way, fewer on these lists, every frame placed whole, and the same lay whatever order the frames come in', () => {
+    expect(Number.isInteger(SHAKE_SEED) && Number.isInteger(SHAKE_STARTS) && SHAKE_STARTS > 0 && Number.isInteger(SHAKE_WORK) && SHAKE_WORK > 0).toBe(true);
+    let fewer = 0;
+    for (const seed of [20261202, 20261203, 20261204]) {
+      const items = made(COUNT, seed);
+      const tight = tightest(items, PAD, SIDE) as Laid;
+      const best = shaken(items, PAD, SIDE) as Laid;
+      expect(pixels(best), `seed ${seed}`).toBeLessThanOrEqual(pixels(tight));
+      if (pixels(best) < pixels(tight)) { fewer += 1; expect(best.by).toMatch(/\+shaken$/); }
+      else expect([...best.at].sort()).toEqual([...tight.at].sort());
+      const size = new Map(items.map((it) => [it.key, it]));
+      expect(best.at.size).toBe(items.length);
+      const boxes = [...best.at].map(([key, [x, y]]) => ({ key, x: x - PAD, y: y - PAD, w: size.get(key)!.w + 2 * PAD, h: size.get(key)!.h + 2 * PAD }));
+      for (const b of boxes) expect(b.x >= 0 && b.y >= 0 && b.x + b.w <= best.width && b.y + b.h <= best.height, b.key).toBe(true);
+      for (let a = 0; a < boxes.length; a++) for (let b = a + 1; b < boxes.length; b++) {
+        const p = boxes[a]!, q = boxes[b]!;
+        expect(p.x < q.x + q.w && q.x < p.x + p.w && p.y < q.y + q.h && q.y < p.y + p.h, `${p.key} over ${q.key}`).toBe(false);
+      }
+      // no clock and no chance in it: the same frames in another order, and once more, land in the same places
+      for (const again of [shaken([...items].reverse(), PAD, SIDE) as Laid, shaken(items, PAD, SIDE) as Laid]) {
+        expect([again.width, again.height]).toEqual([best.width, best.height]);
+        expect([...again.at].sort()).toEqual([...best.at].sort());
+      }
+    }
+    expect(fewer).toBeGreaterThan(0);
+  }, LAY_LIMIT_MS);
+
+  it('leaves a sheet of one or two frames as the tightest way lays it', () => {
+    for (const count of [1, 2]) {
+      const items = made(count, 20261202);
+      const tight = tightest(items, PAD, SIDE) as Laid, best = shaken(items, PAD, SIDE) as Laid;
+      expect([best.width, best.height, [...best.at].sort()]).toEqual([tight.width, tight.height, [...tight.at].sort()]);
     }
   });
 
@@ -266,6 +305,24 @@ describe('the tighter lay: a sheet is laid by every way of LAYS and the fewest p
   it('finds sheets of more than one frame in the game\'s packs to hold the lay on', () => {
     expect(laidSheets.length).toBeGreaterThan(0);
   });
+  /**
+   * Up to how many frames a sheet of the packed files is laid again by the SHAKEN lay in a test (a sheet of more
+   * frames is held by the ways alone, below: its shaking is the packer's minutes, not a test's). MEASURED Dec 10,
+   * 2026: the game's sheets hold 31 frames or fewer, or 52 and more. A number of this test.
+   */
+  const SHAKEN_HELD_FRAMES = 31;
+  const shakenSheets = laidSheets.filter((one) => one.items.length >= 3 && one.items.length <= SHAKEN_HELD_FRAMES);
+  it('finds sheets of the game\'s packs small enough to lay again by the shaken lay', () => {
+    expect(shakenSheets.length).toBeGreaterThan(0);
+  });
+  it.each(shakenSheets.map((one) => [`${one.pack}-${one.i}`, one] as const))('holds on the packed files: %s lies as the shaken lay lays its frames, each in its place', (_name, one) => {
+    const best = shaken(one.items, PAD, MAX_SIDE) as Laid;
+    let height = best.height;
+    while (ofOther(one.pack, best.width, height) && height < MAX_SIDE) height += 1;
+    expect([one.s.width, one.s.height], `${one.pack}-${one.i}: ${best.by} lays it ${best.width}x${height}`).toEqual([best.width, height]);
+    const frames = packs.find((p) => p.pack === one.pack)!.frames;
+    expect(one.items.map((it) => [it.key, frames[it.key]!.x, frames[it.key]!.y]).sort()).toEqual([...best.at].map(([key, [x, y]]) => [key, x, y]).sort());
+  }, LAY_LIMIT_MS);
   it.each(laidSheets.map((one) => [`${one.pack}-${one.i}`, one] as const))('holds on the packed files: %s can be laid in no fewer pixels by any way of LAYS at any width of the step', (_name, one) => {
     const best = tightest(one.items, PAD, MAX_SIDE) as Laid;
     // TOLD BY ITS SIZE (`told` of pack.mjs): a sheet may stand a clear row taller for each size another pack holds

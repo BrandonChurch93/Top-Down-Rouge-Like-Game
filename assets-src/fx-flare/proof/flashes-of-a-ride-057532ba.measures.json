@@ -1,0 +1,321 @@
+{
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "commit": "057532baf18ab0379430325e93a139c86b45e64b",
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "method": {
+  "blockPx": 60,
+  "turnOfRelativeLuminance": 0.1,
+  "aFlashIsTwoTurns": true,
+  "stepsInASecond_byName_sim_step_hz": 60,
+  "overSoManyInASecond_theWebGuides": 3,
+  "theWebGuidesAreaPxAt1024x768_notScaled": 21824,
+  "reachPxOfAnItemAboutABlocksMiddle": 45,
+  "as": "the floors' builder's way (FB40), written anew; whatFlashed is by geometry on the scene's own list, not by a twin"
+ },
+ "words": {
+  "on": {
+   "replay": "replays/la1-5-all-seed-0.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "window": [
+    1920,
+    1080
+   ],
+   "steps": [
+    41230,
+    41409
+   ],
+   "ticks": [
+    40116,
+    40295
+   ],
+   "pictures": 180,
+   "flashing": "on",
+   "sceneReduce": false,
+   "pxPerL": 64,
+   "mostFlashesOfABlockInAnyOneSecond": 5,
+   "pxOfBlocksWithThreeOrMoreInAnySecond": 147600,
+   "pxOfBlocksWithMoreThanThreeInAnySecond": 32400,
+   "mostPxWithMoreThanThreeInOneAndTheSameSecond": 14400,
+   "thatSecondBeginsAtStep": 41243,
+   "mostPxWithThreeOrMoreInOneAndTheSameSecond": 57600,
+   "shareOfTheWindow_moreThanThreeInAnySecond": 0.0156,
+   "theBlocksOverTheCount_rowAndColumn": [
+    [
+     5,
+     13,
+     4
+    ],
+    [
+     7,
+     13,
+     4
+    ],
+    [
+     7,
+     14,
+     4
+    ],
+    [
+     7,
+     15,
+     4
+    ],
+    [
+     8,
+     14,
+     4
+    ],
+    [
+     10,
+     18,
+     5
+    ],
+    [
+     11,
+     18,
+     4
+    ],
+    [
+     11,
+     19,
+     5
+    ],
+    [
+     12,
+     18,
+     4
+    ]
+   ],
+   "turnsOfTheBlocksOverTheCount": 82,
+   "atThoseTurns_itemsThatCameOrWent": {
+    "shape pyre_nova (circle)": 6,
+    "trace 0": 4,
+    "shape mutation_fire (capsule)": 4,
+    "warning facing": 3,
+    "rider": 3,
+    "shape mutation_holy (box)": 3,
+    "shape censer (circle)": 2,
+    "shape knight_lance (capsule)": 1,
+    "shape blight_curse (capsule)": 1,
+    "trace 5": 1,
+    "shape spiked_flail (circle)": 1,
+    "shape greatsword (sector)": 1,
+    "health mount": 1
+   },
+   "atThoseTurns_weaponsShapesThatStoodThrough": {
+    "shape greatsword (sector)": 72,
+    "shape pyre_nova (ring)": 69,
+    "shape censer (circle)": 67,
+    "shape mutation_fire (capsule)": 39,
+    "shape pyre_nova (circle)": 27,
+    "shape knight_lance (capsule)": 14,
+    "shape spiked_flail (circle)": 12,
+    "shape mutation_holy (box)": 4,
+    "shape blight_curse (capsule)": 1
+   },
+   "atThoseTurns_nothingListedCameWentOrStood": 0,
+   "effectsListedInTheStretch_picturesTimesItems": {
+    "shape mutation_fire (capsule)": 2232,
+    "shape greatsword (sector)": 438,
+    "spark": 273,
+    "shape censer (circle)": 180,
+    "shape spiked_flail (circle)": 180,
+    "shape knight_lance (capsule)": 173,
+    "shape pyre_nova (ring)": 158,
+    "shape blight_curse (capsule)": 106,
+    "trace 5": 90,
+    "spark smite": 66,
+    "shape mutation_holy (box)": 64,
+    "shape pyre_nova (circle)": 63,
+    "trace 2": 45,
+    "trace 0": 42,
+    "ring shuffleDust": 28,
+    "ring gem": 25,
+    "trace 1": 24,
+    "trace 4": 24,
+    "shape knight_lance (circle)": 7
+   },
+   "meanRelativeLuminanceOfThePicture_leastAndMost": [
+    0.2712,
+    0.2859
+   ],
+   "largestMoveOfThePicturesMeanInOneStep": 0.0061
+  },
+  "reduced": {
+   "replay": "replays/la1-5-all-seed-0.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "window": [
+    1920,
+    1080
+   ],
+   "steps": [
+    41230,
+    41409
+   ],
+   "ticks": [
+    40116,
+    40295
+   ],
+   "pictures": 180,
+   "flashing": "reduced",
+   "sceneReduce": false,
+   "pxPerL": 64,
+   "mostFlashesOfABlockInAnyOneSecond": 4,
+   "pxOfBlocksWithThreeOrMoreInAnySecond": 46800,
+   "pxOfBlocksWithMoreThanThreeInAnySecond": 7200,
+   "mostPxWithMoreThanThreeInOneAndTheSameSecond": 3600,
+   "thatSecondBeginsAtStep": 41240,
+   "mostPxWithThreeOrMoreInOneAndTheSameSecond": 21600,
+   "shareOfTheWindow_moreThanThreeInAnySecond": 0.0035,
+   "theBlocksOverTheCount_rowAndColumn": [
+    [
+     7,
+     15,
+     4
+    ],
+    [
+     8,
+     16,
+     4
+    ]
+   ],
+   "turnsOfTheBlocksOverTheCount": 25,
+   "atThoseTurns_itemsThatCameOrWent": {
+    "spark smite": 4,
+    "shape pyre_nova (circle)": 3,
+    "shape blight_curse (capsule)": 3,
+    "trace 0": 2,
+    "trace 5": 1,
+    "spark": 1,
+    "number": 1
+   },
+   "atThoseTurns_weaponsShapesThatStoodThrough": {
+    "shape greatsword (sector)": 25,
+    "shape censer (circle)": 18,
+    "shape pyre_nova (ring)": 18,
+    "shape pyre_nova (circle)": 9,
+    "shape spiked_flail (circle)": 4,
+    "shape knight_lance (capsule)": 4,
+    "shape mutation_fire (capsule)": 3,
+    "shape blight_curse (capsule)": 1
+   },
+   "atThoseTurns_nothingListedCameWentOrStood": 0,
+   "effectsListedInTheStretch_picturesTimesItems": {
+    "shape mutation_fire (capsule)": 2232,
+    "shape greatsword (sector)": 438,
+    "spark": 273,
+    "shape censer (circle)": 180,
+    "shape spiked_flail (circle)": 180,
+    "shape knight_lance (capsule)": 173,
+    "shape pyre_nova (ring)": 158,
+    "shape blight_curse (capsule)": 106,
+    "trace 5": 90,
+    "spark smite": 66,
+    "shape pyre_nova (circle)": 63,
+    "trace 2": 45,
+    "trace 0": 42,
+    "ring shuffleDust": 28,
+    "ring gem": 25,
+    "trace 1": 24,
+    "trace 4": 24,
+    "shape mutation_holy (box)": 14,
+    "shape knight_lance (circle)": 7
+   },
+   "meanRelativeLuminanceOfThePicture_leastAndMost": [
+    0.2707,
+    0.2815
+   ],
+   "largestMoveOfThePicturesMeanInOneStep": 0.0056,
+   "againstOn": {
+    "picturesEqualPixelForPixel": 0,
+    "picturesThatDiffer": 180,
+    "largestMoveOfABlocksValue": 0.2704,
+    "blocksTimesPicturesMovedATenthOrMore": 678
+   }
+  },
+  "off": {
+   "replay": "replays/la1-5-all-seed-0.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "window": [
+    1920,
+    1080
+   ],
+   "steps": [
+    41230,
+    41409
+   ],
+   "ticks": [
+    40116,
+    40295
+   ],
+   "pictures": 180,
+   "flashing": "off",
+   "sceneReduce": false,
+   "pxPerL": 64,
+   "mostFlashesOfABlockInAnyOneSecond": 4,
+   "pxOfBlocksWithThreeOrMoreInAnySecond": 46800,
+   "pxOfBlocksWithMoreThanThreeInAnySecond": 3600,
+   "mostPxWithMoreThanThreeInOneAndTheSameSecond": 3600,
+   "thatSecondBeginsAtStep": 41335,
+   "mostPxWithThreeOrMoreInOneAndTheSameSecond": 18000,
+   "shareOfTheWindow_moreThanThreeInAnySecond": 0.0017,
+   "theBlocksOverTheCount_rowAndColumn": [
+    [
+     7,
+     15,
+     4
+    ]
+   ],
+   "turnsOfTheBlocksOverTheCount": 8,
+   "atThoseTurns_itemsThatCameOrWent": {
+    "shape pyre_nova (circle)": 2,
+    "trace 0": 2,
+    "shape blight_curse (capsule)": 1,
+    "trace 5": 1
+   },
+   "atThoseTurns_weaponsShapesThatStoodThrough": {
+    "shape greatsword (sector)": 8,
+    "shape censer (circle)": 8,
+    "shape pyre_nova (ring)": 6,
+    "shape pyre_nova (circle)": 4,
+    "shape knight_lance (capsule)": 4,
+    "shape mutation_fire (capsule)": 3,
+    "shape spiked_flail (circle)": 2,
+    "shape blight_curse (capsule)": 1
+   },
+   "atThoseTurns_nothingListedCameWentOrStood": 0,
+   "effectsListedInTheStretch_picturesTimesItems": {
+    "shape mutation_fire (capsule)": 2232,
+    "shape greatsword (sector)": 438,
+    "spark": 273,
+    "shape censer (circle)": 180,
+    "shape spiked_flail (circle)": 180,
+    "shape knight_lance (capsule)": 173,
+    "shape pyre_nova (ring)": 158,
+    "shape blight_curse (capsule)": 106,
+    "trace 5": 90,
+    "spark smite": 66,
+    "shape pyre_nova (circle)": 63,
+    "trace 2": 45,
+    "trace 0": 42,
+    "ring shuffleDust": 28,
+    "ring gem": 25,
+    "trace 1": 24,
+    "trace 4": 24,
+    "shape mutation_holy (box)": 14,
+    "shape knight_lance (circle)": 7
+   },
+   "meanRelativeLuminanceOfThePicture_leastAndMost": [
+    0.2707,
+    0.2815
+   ],
+   "largestMoveOfThePicturesMeanInOneStep": 0.0056,
+   "againstOn": {
+    "picturesEqualPixelForPixel": 0,
+    "picturesThatDiffer": 180,
+    "largestMoveOfABlocksValue": 0.2704,
+    "blocksTimesPicturesMovedATenthOrMore": 675
+   }
+  }
+ }
+}

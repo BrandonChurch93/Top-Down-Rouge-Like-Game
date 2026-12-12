@@ -14,6 +14,7 @@ import { layPointedRules } from '../pointed-rule';
 import { hasWords, nameOf } from '../words';
 import { chestOf, itemName } from './chest';
 import { badgeFit } from './g2/badge-plate';
+import { growRun } from './g2/card-run';
 
 export const screens = ['evolve_fuse_choice'] as const;
 
@@ -94,6 +95,15 @@ const isCard = (el: LayoutElement): boolean => el.name.startsWith('card ');
 /** How the files name the cue of the mount's stage on a card. */
 const CUE = 'mount cue';
 const put = (el: LayoutElement, line: Line): void => { el.text_key = line.key; el.vars = { ...line.vars }; };
+const KEY_BADGE = 'run.chest.choice_badge_';
+const KEY_USES = 'run.chest.choice_uses_';
+/** The card of a file that a card laid past the file's own is a copy of: the last of the change's kind that is laid as the last card is (with its lines, or closed), else the last. */
+function likeCard(cards: readonly LayoutElement[], change: Change | null): LayoutElement {
+  const last = cards[cards.length - 1]!;
+  const keyed = (card: LayoutElement, key: string): string | undefined => [...each([card])].find((el) => el.text_key?.startsWith(key) === true)?.text_key;
+  const open = (card: LayoutElement): boolean => keyed(card, KEY_USES) !== undefined;
+  return [...cards].reverse().find((card) => open(card) === open(last) && change !== null && keyed(card, KEY_BADGE) === `${KEY_BADGE}${change.kind}`) ?? last;
+}
 
 /** One card, or the part of a card a narrow file sets apart: every element it has is bound by what it is. */
 export function bindChange(card: LayoutElement, change: Change, state: State, choices: readonly DataId[]): void {
@@ -157,6 +167,9 @@ export const bind: Binder = (elements, { state }) => {
   const known = changes.filter((c): c is Change => c !== null);
   for (const el of each(elements)) if (el.text_key?.startsWith(KEY_TITLE) === true) el.text_key = titleKey(known);
   const fitBadges = badgeFit(elements);
+  // More changes than the file has cards (LR360: "every ready change ..., with no cap"): the run is grown by a
+  // card a change, a copy of the file's card of that kind, and scrolls where it no longer fits (src/ui/binders/g2/card-run.ts).
+  growRun(elements, changes.length, isCard, (cards, place) => likeCard(cards, changes[place] ?? null));
 
   // The cards of the file, in its order. A file too narrow for whole cards names a card twice: once in the row
   // of cards, once as the words set apart; the second is the same choice's, and a press on it is the same press.

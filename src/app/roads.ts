@@ -148,12 +148,19 @@ export const ROADS: Readonly<Record<string, RoadScreen>> = {
     press: (view, control) => (view === null ? null : abandon.press(view as AbandonAsked, control)),
     moment: (view) => (view === null ? null : abandon.abandonMoment((view as AbandonAsked).road)),
   },
-  // The Codex (G3): its views are the lists' fixture until the save keeps what they read (the PICK is each file's own).
+  // The Codex (G3; OWED O2688): each tab reads the player's own account (`viewOf(account, was)` of its file: the
+  // purse, the weapons revealed and bought, the Bestiary's tallies, the deeds' progress), and keeps of the view
+  // it was left with what was chosen or opened there. What a tab reads that the save does not keep yet is said
+  // in its file (the Armoury's forms made: none).
   // PICK (game-plan/SCREENS-menus.md l.586 names no entry the Armoury opens on; every composed file of it holds
   // a detail beside or under its list): with no entry chosen the Armoury stands on its first composed moment.
-  codex_armoury: held(() => armoury.shownView(), (view, control) => armoury.press(view, control), (view) => (view.chosen === undefined ? armoury.SHAPES.evolve : armoury.armouryMoment(view.chosen))),
-  codex_bestiary: held(() => bestiary.shownView(), (view, control, where) => bestiary.press(view, control, !bestiary.pagedIn(where.family), where.moments), (view, where) => bestiary.viewMoment(view, !bestiary.pagedIn(where.family), where.moments)),
-  codex_achievements: held(() => achievements.shownView(), (view, control) => achievements.press(view, control), (view) => achievements.achievementsMoment(view)),
+  codex_armoury: row(armoury, (view) => (view.chosen === undefined ? armoury.SHAPES.evolve : armoury.armouryMoment(view.chosen))),
+  codex_bestiary: {
+    view: (account, was) => bestiary.viewOf(account, was as bestiary.BestiaryView | undefined),
+    press: (view, control, where) => bestiary.press(view as bestiary.BestiaryView, control, !bestiary.pagedIn(where.family), where.moments),
+    moment: (view, where) => bestiary.viewMoment(view as bestiary.BestiaryView, !bestiary.pagedIn(where.family), where.moments),
+  },
+  codex_achievements: row(achievements, (view) => achievements.achievementsMoment(view)),
   // What the Settings open (l.577: "Delete Save has two steps"; l.547; l.588).
   delete_save: held((): erase.DeleteView => ({ step: erase.STEPS[0] }), (view, control) => erase.press(view, control), (view) => erase.deleteMoment(view.step)),
   import_save: held((): bring.ImportView => ({ pasted: '', refusal: null, facts: null }), (view, control) => bring.press(view, control), (view) => bring.importMoment(view)),

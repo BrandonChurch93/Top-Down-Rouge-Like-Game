@@ -39,6 +39,23 @@
 // PICK (no line of the plan says where the patch stands when the pivot is off the ground's box, and the rider
 // is in the view while he rides): a middle before the box's corner is held at the corner, since the composer
 // reads no length under nought (./compose.ts `OWN_ELLIPSE`). To undo: `plain` below.
+//
+// THE DIM BEHIND THE PANEL IS HELD OFF HIM TOO (the keeper's row O2728; the lead's ruling as the screens and app
+// builder quotes it, Dec 10, 2026, 10:47 AM MT: "nothing is tinted within 4 L of the ground pivot of the rider,
+// and a dim of the prompt is a tint: within that reach the ground and the rider are drawn as they are"; his
+// cure, the same mail: "the prompt's dim is held off by the clear stop of the patch (the dim is not drawn within
+// the patch's clear reach about the pivot); the carried piece's own reach is NOT shortened"). MEASURED before
+// it, at rest on LA1.3: the carried "local dim" darkened 0.84 to 1.00 of the pixels within 1 L of his pivot in
+// the four windows. WHICH GROUND: as the patch is found, by what it is: a top element that bleeds, a plain box
+// whose fill is ONE radial gradient that is NOT clear at its middle. Its box, its gradient and its stops stay
+// the file's; it is given the word `hold` (./layouts.ts; the composer and the painter read it): the patch's own
+// middle, and the radii of the patch as far as the stop where its tint begins, in the dim's own units. A list
+// with no patch holds nothing off. To undo the whole of it: `held` below out of `revivePatch`.
+// PICK (SCREENS-run.md l.1129 and the ruling say where no tint stands, and nothing of how the dim comes in past
+// that reach): the dim is whole again at the patch's rim (its last stop, where the edge's own tint is whole)
+// and comes in evenly between the clear stop and the rim, as the edge's tint does: no hard line is cut through
+// the dim where it is still strong. Cost: between the clear stop and the rim the dim is weaker than the file
+// draws it. To undo: write `clear` for `whole` in `held` (the dim then ends hard at the clear stop).
 // No number of the game is typed here.
 import type { State } from '../sim/contract/index';
 import { radialOf } from './compose';
@@ -73,6 +90,36 @@ function patchOf(el: LayoutElement): Radial | null {
   return own !== null && own.stops[0]!.paint.alpha === CLEAR ? own : null;
 }
 
+/** The gradient of a ground that bleeds and is NOT clear at its middle (the dim behind the panel), as `patchOf` reads the patch; null for every other element. */
+function dimOf(el: LayoutElement): Radial | null {
+  if (el.bleed !== true || el.hidden === true || el.fill === undefined || el.box === undefined) return null;
+  if (el.part !== undefined || el.picture !== undefined || el.shape !== undefined) return null;
+  const [, , width, height] = el.box as [number, number, number, number];
+  const own = radialOf(el.fill, { x: 0, y: 0, width, height }, { width, height });
+  return own !== null && own.stops[0]!.paint.alpha !== CLEAR ? own : null;
+}
+
+/** Where a patch's tint begins, as a share of its radius: the place of the last stop of the clear run from the middle. */
+function clearTo(patch: { stops: Radial['stops'] }): number {
+  let at = patch.stops[0]!.at;
+  for (const stop of patch.stops) {
+    if (stop.paint.alpha !== CLEAR) break;
+    at = stop.at;
+  }
+  return at;
+}
+
+/** A patch as it is laid: its middle in the units of the grounds that bleed, from the reference's corner, and its radii in them. */
+interface LaidPatch { x: number; y: number; rx: number; ry: number; stops: Radial['stops'] }
+
+/** A dim with the oval it is held off (THE DIM BEHIND THE PANEL and its PICK, above): the patch's middle from the dim's own corner, the patch's clear radii, and its radii at the rim. */
+function held(el: LayoutElement, patch: LaidPatch): LayoutElement {
+  const [bx, by] = el.box as [number, number, number, number];
+  const clear = clearTo(patch);
+  const whole = patch.stops[patch.stops.length - 1]!.at;
+  return { ...el, hold: [patch.x - bx, patch.y - by, patch.rx * clear, patch.ry * clear, patch.rx * whole, patch.ry * whole] };
+}
+
 /**
  * The elements of the FALLEN prompt with the middle of the clear patch on the rider's ground pivot as the view
  * shows it in the window, and its radii those of the carried oval on the ground the view shows. `pivot` is
@@ -86,7 +133,8 @@ export function revivePatch(elements: readonly LayoutElement[], pivot: { x: numb
   // Ground to window: the view's rectangle fills the window (./edge-marker.ts `place`).
   const px = ((pivot.x - (view.x - view.w / HALF)) / view.w) * lay.widthPx;
   const py = ((pivot.y - (view.y - view.h / HALF)) / view.h) * lay.heightPx;
-  return elements.map((el) => {
+  let patch: LaidPatch | null = null;
+  const moved = elements.map((el) => {
     const own = patchOf(el);
     if (own === null) return el;
     const [bx, by] = el.box as [number, number, number, number];
@@ -99,6 +147,10 @@ export function revivePatch(elements: readonly LayoutElement[], pivot: { x: numb
     const rx = own.radii.x * (view.base.w / view.w);
     const ry = own.radii.y * (view.base.h / view.h);
     const fill = `radial-gradient(ellipse ${plain(rx)}px ${plain(ry)}px at ${plain((px - left) / cover)}px ${plain((py - top) / cover)}px, ${colours})`;
+    // The patch as it is written, for the dim (the first such ground's: the carried prompt holds one).
+    patch ??= { x: bx + Number(plain((px - left) / cover)), y: by + Number(plain((py - top) / cover)), rx: Number(plain(rx)), ry: Number(plain(ry)), stops: own.stops };
     return { ...el, fill };
   });
+  const about = patch;
+  return about === null ? moved : moved.map((el) => (dimOf(el) === null ? el : held(el, about)));
 }

@@ -1,0 +1,124 @@
+{
+ "film": "Dusk Knight - Work In Progress - Giant Iron Juggernaut, recovery into opening, before beside after - 1122x664.mp4",
+ "bytes": 1896916,
+ "sha256": "900a2082d9f04aa4019b7f44cd8b54c2548eceb765673348657639cce4e7108a",
+ "width": 1122,
+ "height": 664,
+ "frames": 240,
+ "perSecond": 60,
+ "coding": "H.264, yuv420p, crf 14",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c, merged under this line",
+ "ride": {
+  "file": "out/work/giants/rides/la6-4-all-keeps-seed-20261202-wide.json",
+  "level": "LA6.4",
+  "seed": 20261202,
+  "buildCommit": "af1ed6d94c60400e1567290b5572b05f468ea756",
+  "steps": 16619,
+  "said": "a ride of my own under out/ (not committed), of this branch's rules"
+ },
+ "pack": "out/work/giants/la6/pack",
+ "fromStep": 13530,
+ "box": {
+  "w": 560,
+  "h": 400,
+  "left": 280,
+  "above": 290
+ },
+ "phases": [
+  {
+   "frame": 0,
+   "now": "strike wallbreaker"
+  },
+  {
+   "frame": 20,
+   "now": "slam wallbreaker"
+  },
+  {
+   "frame": 29,
+   "now": "recovery wallbreaker"
+  },
+  {
+   "frame": 101,
+   "now": "opening wallbreaker"
+  },
+  {
+   "frame": 221,
+   "now": "approach ram"
+  }
+ ],
+ "before": {
+  "tree": "the same tree, no count named: dev.ts, before",
+  "clip": "out/work/giants/into-ij-before",
+  "calm": {
+   "reduceMotion": false,
+   "flashing": "on"
+  },
+  "framesByTheKeyNamed": {
+   "breaker-recovery-1": 23,
+   "breaker-recovery-2": 24,
+   "breaker-recovery-3": 25,
+   "breaker-strike-1": 20,
+   "breaker-strike-2": 9,
+   "move-1": 5,
+   "move-2": 6,
+   "move-3": 8,
+   "open-1": 60,
+   "open-2": 60
+  }
+ },
+ "after": {
+  "tree": "the tree as it is",
+  "clip": "out/work/giants/into-ij-after",
+  "calm": {
+   "reduceMotion": false,
+   "flashing": "on"
+  },
+  "framesByTheKeyNamed": {
+   "breaker-recovery-1": 72,
+   "breaker-recovery-2": 24,
+   "breaker-recovery-3": 25,
+   "breaker-strike-1": 20,
+   "breaker-strike-2": 9,
+   "move-1": 5,
+   "move-2": 6,
+   "move-3": 8,
+   "open-1": 31,
+   "open-2": 40
+  }
+ },
+ "framesInWhichTheTwoNameAnotherKey": {
+  "count": 98,
+  "first": 52,
+  "last": 220
+ },
+ "framesByTheSideDrawn": {
+  "before": {
+   "left": 211,
+   "right": 29
+  },
+  "after": {
+   "left": 211,
+   "right": 29
+  }
+ },
+ "framesInWhichTheTwoAreDrawnToAnotherSide": {
+  "count": 0,
+  "first": null,
+  "last": null
+ },
+ "sheet": {
+  "file": "Dusk Knight - Work In Progress - Giant Iron Juggernaut, recovery into opening, frames before above after - 3932x1132.jpg",
+  "bytes": 728532,
+  "sha256": "5650cdac57db3c4f67e8398983de032bda0938e3850220015324552c6ddbf5c7",
+  "frames": [
+   60,
+   90,
+   110,
+   150,
+   180,
+   200,
+   215
+  ]
+ },
+ "treeOfTheFilm": "af1ed6d94c60400e1567290b5572b05f468ea756, 0 uncommitted file(s) of src/ or assets-src/"
+}

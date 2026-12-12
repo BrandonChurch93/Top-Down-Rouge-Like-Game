@@ -51,3 +51,38 @@ test('land factors: a sentence or a row that no longer reads so stops the read b
     fails({ [line]: lines[line - 1].replace(`(land ${land}:`, `(land ${lands}:`) }, /which is not one of lands/);
   }
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('land factors: the run of the first lands at its two ends, a sentence no table follows, a table that holds no setting, a row that is no row of columns or holds a column that is no number of a land, an exception at the last early land, one written twice, and a column for an early land, each by its own name', () => {
+  const sentence = lines[prov.line - 1], { from, to } = view.earlyLands;
+  const said = (a, b) => ({ [prov.line]: sentence.replace(/Lands (\d+) to (\d+) are/, () => `Lands ${a} to ${b} are`) });
+  // the ends of the run: one land alone is a run (the fault is then the row's), no land or every land is none
+  fails(said(from, from), from === to ? /^$/ : /has no column for land/);
+  fails(said(from, from - 1), /is not a run of the first lands/);
+  fails(said(from, lands), /is not a run of the first lands/);
+  // the sentence as the last line of its file, and a heading between the sentence and its table
+  const read = (ls, s = settings, sp = settingsProv) => readLandMults(new Map([[prov.file, { lines: ls }]]), s, sp, lands);
+  const stops = (fn, words) => assert.throws(fn, (e) => e instanceof LandMultError && words.test(e.message), String(words));
+  stops(() => read(lines.slice(0, prov.line)), /no table follows the sentence$/);
+  const headed = [...lines.slice(0, prov.line), `${'#'} a heading`, ...lines.slice(prov.line)];
+  stops(() => read(headed), /no table follows the sentence$/);
+  stops(() => read(lines, settings, {}), /the table after the sentence holds no setting$/);
+  // one row of the table, changed
+  const name = view.order[0], column = Object.keys(settings[name].value)[0];
+  const withRow = (change) => { const s = clone(settings); change(s[name]); return s; };
+  stops(() => read(lines, withRow((r) => { r.kind = `not ${r.kind}`; })), new RegExp(`: ${name} is no row of columns$`));
+  stops(() => read(lines, withRow((r) => { r.value[`x ${column}`] = r.value[column]; })), /is no number of a land$/);
+  stops(() => read(lines, withRow((r) => { r.value[column] = String(r.value[column]); })), /is no number of a land$/);
+  const early = column.replace(/\d+/, () => String(from)), stated = Object.keys(settings[name].value).length;
+  assert.ok(!Object.hasOwn(settings[name].value, early), 'no early land has a column');
+  stops(() => read(lines, withRow((r) => { r.value[early] = r.value[column]; })), new RegExp(`: ${name} has ${stated + 1} columns of lands and the sentence gives ${to - from + 1}; the plan has ${lands} lands$`));
+  // the row's own exception
+  const withOwn = view.order.find((n) => Object.keys(view.mults[n].excepted).length > 0);
+  assert.ok(withOwn, 'a row with its own exception');
+  const line = settingsProv[withOwn].line, land = Object.keys(view.mults[withOwn].excepted)[0], own = view.mults[withOwn].excepted[land];
+  const words = /\(land \d+: [^)]*\)/.exec(lines[line - 1])[0];
+  fails({ [line]: lines[line - 1].replace(words, () => `${words} ${words}`) }, new RegExp(`excepts land ${land} twice$`));
+  const last = run({ [line]: lines[line - 1].replace(`(land ${land}:`, () => `(land ${to}:`) }).value.mults[withOwn];
+  assert.deepEqual(clone(last.excepted), { [to]: own });
+  assert.equal(last.byLand[to - 1], own);
+});

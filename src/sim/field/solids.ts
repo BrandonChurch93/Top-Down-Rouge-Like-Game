@@ -6,7 +6,7 @@
 //
 // The shapes, the list's one reader and the geometry are CONTRACT 2's (src/sim/contract/solids.ts, state.ts,
 // types.ts); the three calls of the field module are its FieldModule's (solidsWindow, solidsNear, freePlace).
-import { GATE_PASSER, planPoint, PROP_CLASSES, pushOut, solidCapsule, solidCircle, solidGap } from '../contract/index';
+import { GATE_PASSER, liesInSolid, planPoint, PROP_CLASSES, pushOut, solidCapsule, solidCircle, solidGap } from '../contract/index';
 import type { Ctx, FieldGate, Solid, SolidClass, SolidShape, State, Vec } from '../contract/index';
 import { hypot, PI } from '../../core/math';
 import { hashString, hashUnit } from '../../core/rng';
@@ -598,15 +598,16 @@ export function wayClear(ctx: Ctx): number {
 /**
  * The place nearest to `pos` where a thing of that radius is free of every solid: its edge stands off the
  * solid's edge by wayClear, so the knight can ride to it and round it. A place that is free already comes
- * back as it is. Two solids are prop_min_gap_L apart, more than twice the radius and the clear of the widest
- * thing there is to place (a lord's body), so the way out of one never ends in another; the loop below holds
- * it all the same.
+ * back as it is. Two solids of a level are prop_min_gap_L apart, more than twice the radius and the clear of
+ * the widest thing there is to place (a lord's body), so the way out of one never ends in another; the loop
+ * below holds it all the same, and reads the solids anew about each place it moves the thing to, for a solid
+ * laid for a time (./barriers.ts) may stand nearer.
  * On a walled map the thing is first held whole inside the walls (./maps.ts; BALANCE-build.md l.132,
  * "Breakables exist only while legal on playable floor"; BALANCE-feel.md l.398, "strictly inside the map
  * walls"): its edge at the wall's face at the nearest, with no clear of the wall, for a wall has no far
- * side to ride round to and the knight reaches a thing that lies against it. A solid is prop_min_gap_L
- * from a wall as from another solid (l.324), so the ground between the two holds the thing; the loop holds
- * that too.
+ * side to ride round to and the knight reaches a thing that lies against it. A solid of a level is
+ * prop_min_gap_L from a wall as from another solid (l.324), so the ground between the two holds the thing;
+ * where it does not, the thing goes round (wayRound).
  */
 export function freePlace(state: State, ctx: Ctx, pos: Vec, radius: number): Vec {
   const clear = wayClear(ctx);
@@ -614,8 +615,10 @@ export function freePlace(state: State, ctx: Ctx, pos: Vec, radius: number): Vec
   const held = heldIn(walls, pos.x, pos.y, radius);
   const out = { x: held.x, y: held.y };
   // The map's walls are left to heldIn, above and below: a thing lies against a wall's face with no clear.
-  const near = solidsNear(state, ctx, out, radius + clear).filter((s) => !ofMapEdge(s));
-  for (let pass = 0; pass <= near.length; pass++) {
+  let near = solidsNear(state, ctx, out, radius + clear).filter((s) => !ofMapEdge(s));
+  // A pass for each solid read and one more, as many as the most that were read about one place.
+  let passes = near.length;
+  for (let pass = 0; pass <= passes; pass++) {
     let moved = false;
     for (const s of near) {
       if (!(solidGap(s.shape, out.x, out.y, radius) < clear)) continue;
@@ -624,12 +627,55 @@ export function freePlace(state: State, ctx: Ctx, pos: Vec, radius: number): Vec
       out.y = to.y;
       moved = true;
     }
-    if (!moved) break;
+    if (!moved) return out;
     const back = heldIn(walls, out.x, out.y, radius);
     out.x = back.x;
     out.y = back.y;
+    // The solids about where it stands now: the way out of one may end in the pad of one not read before.
+    near = solidsNear(state, ctx, out, radius + clear).filter((s) => !ofMapEdge(s));
+    passes = Math.max(passes, near.length);
   }
-  return out;
+  // The passes ran out: the nearest way out of one solid ends at a wall or in the next solid, and back.
+  return wayRound(state, ctx, pos, out, radius);
+}
+
+/** The four ways square to the walls (./maps.ts: each wall is straight, along x or along y). */
+const SQUARE_WAYS: readonly (readonly [number, number])[] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+/**
+ * Where the nearest way out of a solid does not end free, the ground between the solid and a wall, or
+ * between two solids, being narrower than the thing (a solid laid for a time may stand nearer a wall or a
+ * solid than prop_min_gap_L: ENEMIES-behaviours.md l.561 asks of a Sand Ridge "at least one route around a
+ * tip" and names no width at a wall; OWED O2267): the place free of every solid and whole inside the walls
+ * that is nearest to where the thing lay, of those reached from `held`, where the passes left it, along a
+ * wall either way or straight off it (freePlaceAlong, which goes on past every solid on its way). A way
+ * that ends through a wall gives no place. Where none of the four gives one the thing stays as held: whole
+ * inside the walls, on the solid. A thing the passes left on the pad's edge but for the rounding of a sum
+ * is free and stays where it is.
+ * PICK (BALANCE-feel.md l.326 and l.398 and BALANCE-build.md l.132 ask a thing on playable floor, off the
+ * solids and inside the walls, and do not say where it goes when the nearest way out of a solid is shut):
+ * the nearest of the four ways along the walls and off them. To undo: give `held` back.
+ */
+function wayRound(state: State, ctx: Ctx, pos: Vec, held: Vec, radius: number): Vec {
+  const clear = wayClear(ctx);
+  const walls = wallsOf(state, ctx);
+  // On a solid: in its pad by more than the rounding of the sums that put a thing on the pad's edge (the
+  // contract's own measure, liesInSolid).
+  const on = (p: Vec): boolean => solidsNear(state, ctx, p, radius + clear).some((s) => !ofMapEdge(s) && liesInSolid(s.shape, p.x, p.y, radius + clear));
+  if (!on(held)) return held;
+  let best: Vec | null = null;
+  let least = Infinity;
+  for (const [wx, wy] of SQUARE_WAYS) {
+    const to = freePlaceAlong(state, ctx, held, radius, wx, wy);
+    const kept = heldIn(walls, to.x, to.y, radius);
+    if (kept.nx !== 0 || kept.ny !== 0 || on(to)) continue;
+    const far = (to.x - pos.x) * (to.x - pos.x) + (to.y - pos.y) * (to.y - pos.y);
+    if (far < least) {
+      least = far;
+      best = to;
+    }
+  }
+  return best ?? held;
 }
 
 /** How far along a unit way from (px, py) the disc of radius `rho` about (qx, qy) ends; null where the way misses it. */

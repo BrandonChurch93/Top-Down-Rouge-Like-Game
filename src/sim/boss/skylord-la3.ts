@@ -1,5 +1,5 @@
 // Feeding Reach: the signature of the Blood-Drinker Queen, the Skylord of the Blighted Mire (land 3).
-// Its card: game-plan/boss-cards/LA3-blighted-mire.md l.111 to l.117, and its loop's line, l.110.
+// Its card: game-plan/boss-cards/LA3-blighted-mire.md l.111 to l.117, and its loop's line, l.116.
 //
 //   Sees    (l.112) "After S3 recovery, the Queen hovers in place and primes her needle with her stored blood.
 //                    A `queen.meal.cone_L` = 2.4 L, `queen.meal.cone_deg` = 70-degree Cone locks from her
@@ -21,7 +21,7 @@
 //                    Ignore the mud mound for this signature".
 //   The stronger form (l.117): "S4 above follows second S1 perch. The deflated abdomen still drops in the
 //                    feeding opening; double wings carry no new damage."
-//   The loop (l.110): "Insert Feeding Reach after S3 recovery and before the next S1; no Plague Mosquito
+//   The loop (l.116): "Insert Feeding Reach after S3 recovery and before the next S1; no Plague Mosquito
 //                    attack tells or other attacks may overlap it. If the outward route fails the check, omit
 //                    the signature and run the next regular kit slot."
 //
@@ -33,9 +33,10 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
-// WAITS:
-// - "no Plague Mosquito attack tells ... may overlap it" (l.110; l.96 "may not attack during it"): the role's
-//   hold of its helpers (`Enemy.holdAttackUntil`, skylord.ts, WAITS FOR CONTRACT 3).
+// The helpers (l.96 "They never take part in the Feeding Reach beat and may not attack during it"; l.116 "no
+// Plague Mosquito attack tells or other attacks may overlap it"): the signature says when the role holds its
+// helpers back (`quiet`, below; skylord.ts, SkylordSeams.quiet and `hush`; the keeper's row O2447). Nothing
+// of this card waits.
 //
 // The needle's point (l.112 "from her needle") is the plan's own rule, no choice of this file and nothing owed
 // (the lead's ruling of Dec 4, 2026, 9:22 PM MT; the mapper's row O1305): `game-plan/ENEMIES-bosses.md` l.153,
@@ -82,15 +83,15 @@ export function feedingReach(): Signature<SkylordSeams> {
       },
 
       /**
-       * Sees (l.112), Happens (l.113), the loop (l.110): once after each Swarm Whine, before what follows it.
-       * PICK (l.110 "after S3 recovery and before the next S1" names no place beside the role's rest): at
+       * Sees (l.112), Happens (l.113), the loop (l.116): once after each Swarm Whine, before what follows it.
+       * PICK (l.116 "after S3 recovery and before the next S1" names no place beside the role's rest): at
        * the first joint after the Swarm Whine, before the rest, "in place" (l.112) where the Whine left her.
        * The cone's point (l.112 "from her needle"; `game-plan/ENEMIES-bosses.md` l.153: "a lane, cone or line
        * starts at the front edge of the boss's body", and the weapon point of a body card is for a shot): on
        * her body's edge toward the rider, as the Owl's quills leave its body's edge.
        * The rim is about her middle. "the rider can reach clear floor beyond the rim during the tell"
        * (l.115): the way-out check runs on the rim and the cone together; with no way out the role plays no
-       * beat and goes on (l.110 "omit the signature and run the next regular kit slot").
+       * beat and goes on (l.116 "omit the signature and run the next regular kit slot").
        */
       beat(state, ctx, fight, body, joint) {
         if (joint.last !== 'call' || joint.next !== 'rest') return null;
@@ -153,6 +154,27 @@ export function feedingReach(): Signature<SkylordSeams> {
         // "the earned opening of Feeding Reach only ...: start of the 2.0 s open hold" (cues.tsv, B141).
         sayMoment(ctx, body, 'B141');
         return { openS: ctx.data.number('queen.meal.open_s'), coins: 0, skip: 0, slowTo: null };
+      },
+
+      /**
+       * The helpers (l.96 "may not attack during it"; l.116 "no Plague Mosquito attack tells or other attacks
+       * may overlap it"): the role holds every living helper back while this answers true.
+       * PICK (l.116 says what may not overlap the beat and names no moment the hold begins; the contract
+       * holds a body back from a new card only, "a card under way goes on", types.ts, Enemy.holdAttackUntil):
+       * from the first tick of the Swarm Whine that the beat follows, through its tell, its strike and its
+       * recovery, and then through the beat. A Dive told on the tick before the Whine is over before the cone
+       * is told, since the Whine's three parts last no less than a Dive's mark stands (held by the data's
+       * names in tests/sim/boss/skylord-quiet.test.ts, hold 7); a hold begun at the beat's own first tick
+       * would leave a Dive told just before it standing in the cone's tell. Where the way-out check then
+       * leaves the beat out (l.116), the helpers were held through the Whine alone.
+       * PICK (l.114 "She holds low and open for `queen.meal.open_s` ... instead of the normal recovery"; l.96
+       * "during it" names no part of the beat): the feeding opening is the beat's other end, and the helpers
+       * are held through it as through the plain recovery.
+       */
+      quiet(_state, _ctx, fight) {
+        const own = skylordOwn(fight);
+        if (own.attack === 'call') return true;
+        return own.phase === 'beat' && own.inter !== null && own.inter.name === FEEDING_REACH;
       },
     },
   };

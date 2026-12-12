@@ -1,0 +1,51 @@
+{
+ "note": "Row O1534, (d) of the lead's rulings of Dec 5, 2026, 5:32 AM MT: `the mean colour of the armour in EN1-3, EN11-1 and the built walk key`, a measure and no cure. PICK (rule 24 (1)), Dec 10, 2026: the armour is measured on the two plates of the near shoulder (the largest plates of the body, the same two in all three pictures), each as a box [left, top, right, bottom] laid by eye inside the plate, clear of its trim, in pixels of the picture cut to its paint; the box's layout is the measure's own and no number of the game. STATED, not measured: a box's mean moves with its place inside the plate; the three pictures are compared on boxes laid alike, not on the same pixels.",
+ "plates": [
+  "the shoulder's upper plate",
+  "the shoulder's lower plate"
+ ],
+ "boxes": {
+  "EN1-3": [
+   [
+    130,
+    60,
+    165,
+    95
+   ],
+   [
+    92,
+    96,
+    114,
+    114
+   ]
+  ],
+  "EN11-1": [
+   [
+    135,
+    70,
+    170,
+    98
+   ],
+   [
+    95,
+    108,
+    120,
+    124
+   ]
+  ],
+  "built": [
+   [
+    158,
+    82,
+    190,
+    110
+   ],
+   [
+    100,
+    100,
+    130,
+    120
+   ]
+  ]
+ }
+}

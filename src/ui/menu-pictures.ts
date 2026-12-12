@@ -9,13 +9,16 @@
 //     stands where an element lays the body whole (no `crop`)", l.367: "`portrait.<id>` where an element lays it
 //     with a `crop`").
 // The id is the layout's own (the name of its picture's file); the row is looked for by its name in the pack and
-// then in the register; no id is typed here and no address is made up: a row that neither holds has none.
+// then in the register (the ground of Mount won: in the pack alone, `isWonGround`); no id is typed here and no
+// address is made up: a row that neither holds has none.
 //
 // WHERE: a body laid whole is drawn at the places named below alone, by the names the carried layouts give them.
 // The same picture is named at other places that are none of the menus' (the composed files lay the ride's own
 // figure as `rider on the Destrier` on the screens over a ride, with the mount's picture): those stay as they
-// are, for over a ride no painting of the menus is laid and none is loaded (the kit's ruling; pipeline/art/
+// are, for over a ride no body of the menus is laid and none is loaded (the kit's ruling; pipeline/art/
 // ui_kit.mjs l.370: "THE BODY IS OFFERED FOR THE STABLE ALONE ... Mount won is a screen over the ride").
+// ONE PAINTING OF THE MENUS IS LAID OVER A RIDE: the land's, as the ground of Mount won, on whichever road the
+// screen is opened (`WON_GROUND`, `wonGround`; the lead's ruling of Dec 10, 2026, 10:44 AM MT, O2591).
 // The Stable's large well names its figure `mount art <id>`, as the screen of the mount won names its own; the two
 // are told apart by the screen the file says it is of (`screen_id`), which the composer hands on.
 //
@@ -75,12 +78,22 @@ const TILE = 'tile ';
  * `screen_id`): the Land view's ground (O1503: every carried file of the Land view "names as its first thing
  * `backdrop (painted art)`"; game-plan/SCREENS-menus.md l.186: "Sunlit stream, bridge, old arches, grass and
  * flower banks"), and the Stable's large well (pipeline/art/ui_kit.mjs `STALL`: "the large well `mount art
- * ...`"; l.370: "THE BODY IS OFFERED FOR THE STABLE ALONE"). The screen of the mount won lays both names over
- * its own stand-ins (its files' notes: "STAND-IN: the land's painting, until the reveal painting of this mount
- * lands") and is told neither.
+ * ...`"; l.370: "THE BODY IS OFFERED FOR THE STABLE ALONE"). The screen of the mount won names its figure as
+ * the Stable's well does and is told none for it (the mount's half of O2591: no cut body there; it waits on the
+ * reveal painting of the mount, O2616). Its ground, `scene: land painting <land>`, IS told the land's picture
+ * where a pack holds the land's row (O2591, the land's half; the lead's ruling of Dec 10, 2026, 10:44 AM MT:
+ * "the note of its own files names the painting of the land as the stand-in there, so that half holds: Mount
+ * won draws the picture of the land where the site holds one (LA1 today) ...; where the site holds none, or it
+ * has not come, the stand-in stays"; the files' note: "STAND-IN: the land's painting, until the reveal painting
+ * of this mount lands").
+ * ON THE ROAD OF THE FIRST REVEAL the ride is still on hand, and the composer leaves out a ground that bleeds
+ * and holds a picture over a ride (src/ui/compose.ts, `overScene`): this one ground it lays there too
+ * (`wonGround` below; tests/ui/mount-won-land-picture.test.ts, 2b), for the ruling names the screen and not
+ * the road it is opened by.
  */
 const GROUND = { screen: 'land_view', name: 'backdrop (painted art)' } as const;
 const WELL = { screen: 'UI76', head: 'mount art ' } as const;
+const WON_GROUND = { screen: 'UI81', head: 'scene: land painting ' } as const;
 /**
  * The saved run's land on the Resume card and on the panel of the saved run (O1598; src/ui/binders/
  * resume_panel.ts `LAND_PICTURE` puts the saved run's own land in the picture's name): by the names the carried
@@ -89,15 +102,32 @@ const WELL = { screen: 'UI76', head: 'mount art ' } as const;
 const CARD = /^(?:saved run|Resume card) picture, /;
 const laidWhole = (name: string, screen: string | undefined): boolean =>
   name === PLINTH || name.startsWith(MARKER) || name.startsWith(TILE) || CARD.test(name)
-  || (screen === GROUND.screen && name === GROUND.name) || (screen === WELL.screen && name.startsWith(WELL.head));
+  || (screen === GROUND.screen && name === GROUND.name) || (screen === WELL.screen && name.startsWith(WELL.head))
+  || (screen === WON_GROUND.screen && name.startsWith(WON_GROUND.head));
 
-/** The address of a row's file by the row's name: the menus' pack first, then the kit; null where neither holds it. */
-function rowAddress(row: string, register: KitRegister, sheets: readonly MenuSheet[]): string | null {
+/**
+ * The address of a row's file by the row's name: the menus' pack first, then the kit; null where neither holds it.
+ * With no register given the pack alone is read (`WON_GROUND` below).
+ */
+function rowAddress(row: string, register: KitRegister | null, sheets: readonly MenuSheet[]): string | null {
   const sheet = sheets.find((one) => one.name === row);
   if (sheet !== undefined) return PICTURES_AT + sheet.file;
-  const part = Object.hasOwn(register.parts, row) ? register.parts[row] : undefined;
+  const part = register !== null && Object.hasOwn(register.parts, row) ? register.parts[row] : undefined;
   return part === undefined ? null : addressOf(part.file);
 }
+/**
+ * THE GROUND OF MOUNT WON READS THE MENUS' PACK ALONE (the lead's ruling pr60 of Dec 10, 2026, 9:10 PM MT: "the
+ * ground of Mount won reads the menus pack alone"; his ruling of 10:44 AM MT stands: "where the site holds none,
+ * or it has not come, the stand-in stays"). Since KIT 134 the kit holds `picture.LA2` to `picture.LA8`, "THE
+ * SAVED RUN'S LAND ON ITS CARD" (the rows' own `bound`), made at the card's size and awaited by the screens of
+ * the card alone (the rows' `awaited_by`); told to this ground, which fills the whole window, the card's small
+ * picture would be laid over all of it. So a land the pack does not hold keeps the stand-in here.
+ * NOT BUILT: the wider rule, that the kit answers a place only on a screen its row's `awaited_by` names. The
+ * rows name a screen by its folder and the composer hands on the file's `screen_id`, which is not always that
+ * name and is one for several folders; tests/ui/menu-pictures-fill.test.ts holds the wider rule on every
+ * carried file.
+ */
+const isWonGround = (name: string, screen: string | undefined): boolean => screen === WON_GROUND.screen && name.startsWith(WON_GROUND.head);
 
 /** A place of the menus' pictures: the name of the row it reads, and the address of that row's file, or null where no pack holds the row. */
 export interface MenuPicture { row: string; address: string | null }
@@ -110,7 +140,7 @@ export interface MenuPicture { row: string; address: string | null }
  * is shown whole and the crop is not applied, as a mutation's cue is: src/ui/item-art.ts); such a place is
  * known by its row alone (pipeline/art/ui_kit.mjs `placedAt`: by the picture and its `crop`, not by a name), so
  * a cut picture with no such row is no place of these. `screen` is the `screen_id` of the element's file, by
- * which two places are known (`GROUND`, `WELL`); with none given they are no places.
+ * which three places are known (`GROUND`, `WELL`, `WON_GROUND`); with none given they are no places.
  */
 export function menuPicture(el: { name?: string; picture?: string; crop?: unknown }, register: KitRegister = COMMITTED, sheets: readonly MenuSheet[] = MENU_SHEETS, screen?: string): MenuPicture | null {
   if (el.picture === undefined || !el.picture.startsWith(COMPOSED_AT) || !el.picture.endsWith(KIND)) return null;
@@ -120,7 +150,7 @@ export function menuPicture(el: { name?: string; picture?: string; crop?: unknow
     return address === null ? null : { row: CUT_ROW + id, address };
   }
   if (el.name === undefined || !laidWhole(el.name, screen)) return null;
-  return { row: WHOLE_ROW + id, address: rowAddress(WHOLE_ROW + id, register, sheets) };
+  return { row: WHOLE_ROW + id, address: rowAddress(WHOLE_ROW + id, isWonGround(el.name, screen) ? null : register, sheets) };
 }
 
 /** The two fits a picture of these is laid by (research/round7/compose/SCHEMA.md l.95): whole in its box, or filling it. */
@@ -141,4 +171,15 @@ export function fitOf(el: { fit?: string }): PictureFit | null {
  */
 export function menuFilling(el: { name?: string; picture?: string; crop?: unknown; fit?: string }, screen?: string, register: KitRegister = COMMITTED, sheets: readonly MenuSheet[] = MENU_SHEETS): string | null {
   return fitOf(el) === FIT_FILLS ? menuPicture(el, register, sheets, screen)?.address ?? null : null;
+}
+
+/**
+ * True where the element is the ground of Mount won and the site holds its land's picture: the one ground that
+ * bleeds and holds a picture which the composer lays OVER A RIDE as well (src/ui/compose.ts, `overScene`), so
+ * that the land is drawn on the road of the first reveal as it is from Main. Where no pack holds the land's
+ * row the answer is false and the ground is left out over a ride as every other is: what stood there stays.
+ * `screen` is the `screen_id` of the element's file.
+ */
+export function wonGround(el: { name?: string; picture?: string; crop?: unknown; fit?: string }, screen?: string, register: KitRegister = COMMITTED, sheets: readonly MenuSheet[] = MENU_SHEETS): boolean {
+  return el.name !== undefined && isWonGround(el.name, screen) && menuFilling(el, screen, register, sheets) !== null;
 }

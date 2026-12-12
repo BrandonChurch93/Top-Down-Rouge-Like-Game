@@ -52,6 +52,10 @@
 //   the farthest unbars and the ride ends on the nearest free place to it (role.ts, freeSpot). The gates
 //   stay at the top and the bottom of the ring (LR277); the question once put to the manager here, whether a
 //   Bridge's gates go left and right, is not open under that ruling.
+//   A gate that opens onto a wall (the lead's br168 of Dec 10, 2026): a ring at rule 5's limit beside a wall
+//   of its map leaves the band's width behind that gate; such a gate, with no room for the Runner's whole
+//   body beyond the band, is blind and gives way to a gate that is neither shut nor blind
+//   (`runnerGateBlind`, `toGate`); a shut gate stays the worst of the three.
 // WAITS:
 // - The weapon point of the body card (l.153): the data names none; the knives leave the edge of its body
 //   (`startFlick`) and the cart is hitched at its back edge (`startCart`).
@@ -59,12 +63,12 @@ import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, runnerLand, runnerStrongerSpill } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { addHazard } from '../contract/index';
-import type { AnyShape, BarrierWhat, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { sayMoment } from './beats';
 import { rad } from './kit';
-import { angleTo, boltMark, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, boltMark, boltTold, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -109,6 +113,8 @@ interface Line {
 
 export interface RunnerKit extends RoleKit {
   ringR: number;
+  /** The width of a ring's band outside its wall (`boss_arena_band_L`; kit/addenda/007, rule 5): the ground a ring locked beside a wall of its map leaves behind a gate. */
+  bandL: number;
   /** The land's rest between two attacks and the opening after the Wheel and Gore. */
   restS: number;
   openingS: number;
@@ -249,8 +255,8 @@ const POUCHES = 'B559';
 const PURSE = 'B660';
 /** The Gold-Thief passes the gate (LA4). */
 const THROUGH = 'B201';
-/** The seconds of the bar's end in which it ticks: the count word of the cue's own name ("last five seconds"), read from the data. */
-const LAST_SECONDS = /* @__PURE__ */ (() => momentCount(LAST, /last (\w+) seconds/))();
+/** The seconds of the bar's end in which it ticks ("last five seconds"): the number the data names in the cue's row (views.cueNumbers). */
+const LAST_SECONDS = /* @__PURE__ */ (() => momentCount(LAST, 'lastSeconds'))();
 
 /**
  * The two gates' points on the ring's wall (l.540): the top of the screen is where y is least. These are
@@ -299,6 +305,41 @@ export function runnerLeaves(g: Footing, ring: Ring, r: number, gate: Vec, from?
  */
 export function runnerGateShut(g: Footing, ring: Ring, r: number, gate: Vec): boolean {
   return !samePlace(runnerLeaves(g, ring, r, gate), gateStand(ring, r, gate));
+}
+
+/**
+ * Is a gate of a Runner's ring blind to a body of radius `r`: true where the ground behind the gate holds
+ * no room for that whole body beyond the ring's band (`bandL`, the band's width outside the ring's wall).
+ * Asked from the gate's point on, where the body's middle crosses the wall's line: the body rides straight
+ * out from there, along the line from the ring's middle through the gate's point, as far as takes its whole
+ * body beyond the band, and the gate is blind where a wall of the map or a solid stops it sooner (role.ts,
+ * toSolid: its front edge and its body's own circle). The ring's own wall stops nothing here: the gate is
+ * its gap. The ground inside the wall is not asked here: it is the stand's, which `runnerGateShut` asks.
+ * PICK (ENEMIES-bosses.md l.543 "it rides through the gate and is gone" and l.540 "drawn as barred gaps in
+ * the wall" name no room behind a gate; kit/addenda/007, rule 5, locks a ring "whole inside the map's walls,
+ * measured at the outer edge of its band", which leaves the band's width behind a gate beside a wall, and
+ * rule 8 does not rule a gate that faces a wall; BALANCE-feel.md l.132 has the band as the ring's "outer
+ * stake/wall band", so the gap of a gate is as deep as the band): "through the gate" is read as its whole
+ * body beyond that band, so the room is the band and the body's own width, the least in which nothing of
+ * the body lies in the ring's wall when it is gone. The scene carries the fading body on through the gap
+ * (the scene's builder's O2632, "gone one radius past the line"); with less room than its own width that
+ * draws it into the stone, and with less than this it fades inside the wall's band.
+ * To undo: `toGate`'s one word `blind(gate)`.
+ * PICK (the same lines; the floors' builder's count of Dec 10, 2026, 6:21 AM MT with this rule laid over
+ * his lattice: the lock slides a ring until the Runner's stand at a gate is free by a hair, index.ts
+ * ringSpot, so a prop often touches the stand from beside; a body ridden out from the stand grazed such a
+ * prop by a hundredth of an L and 161 gates of his Bridges read blind with 3.60 L of clear ground behind
+ * them): the way is asked from the gate's point and not from the stand, so a solid that touches the stand
+ * from beside is none in its way out; one that the body with its middle on the gate's point lies over is.
+ * To undo: start the way at `gateStand` with its own radius more of length.
+ */
+export function runnerGateBlind(g: Footing, ring: Ring, r: number, bandL: number, gate: Vec): boolean {
+  const ux = (gate.x - ring.x) / ring.r;
+  const uy = (gate.y - ring.y) / ring.r;
+  // From its middle on the wall's line to its whole body beyond the band: its own radius and the band.
+  const whole = r + bandL;
+  const goes = toSolid(g, gate, ux, uy, r, r, whole);
+  return !samePlace({ x: gate.x + ux * goes, y: gate.y + uy * goes }, { x: gate.x + ux * whole, y: gate.y + uy * whole });
 }
 
 /**
@@ -361,6 +402,7 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
     hurtR: data.number('enemy_boss_hurt_radius_L'),
     openBonus: data.number('open_bonus_boss'),
     ringR: data.number('boss_arena_radius_runner_L'),
+    bandL: proseNumber('boss_arena_band_L'),
     restS: rest,
     openingS: data.number('runner.opening_s'),
     runLs: data.number('speed_run') * ride,
@@ -773,11 +815,11 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       const length = toFirstWall(state.field.bounds ?? null, ring, from, a);
       knives.push({ x0: from.x + 0, y0: from.y + 0, x1: from.x + d.x * length + 0, y1: from.y + d.y * length + 0, length });
     }
-    // A knife's line as it is told and checked: as wide as the card, past neither of its ends (BUILD-36; the
-    // STAND-IN of role.ts, bandOn). No box in a mark: a Bolt's track is painted with round ends (LR490 l.45).
+    // A knife's line as it is told and checked: as wide as the card, past neither of its ends (BUILD-36;
+    // role.ts, boltOn). No box, told or in a mark: a Bolt's track is painted with round ends (LR490 l.45).
     // Each knife says its line as its printed footprint, a Bolt line ("three Bolt lines in a fan", l.568; the
     // keeper's row O2442; role.ts, boltMark, has the why): a thing of the mark's own, from this tick.
-    const marks: Shape[] = knives.map((l) => laneTold(l, k2.wideL));
+    const marks: Shape[] = knives.map((l) => boltTold(l, k2.wideL));
     const tellS = tellSeconds(ctx.data, own, k2.tellS);
     // The knives lock together and are checked as one mark: "the gaps between them are too tight to count as
     // a way out" (l.572; LR471 (3) point 2).
@@ -900,10 +942,9 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
    * Card R3, Wheel and Gore (l.575 to l.583): it plants its feet and wheels round; a Charge lane of the
    * card's width and length from the front edge of its body toward the rider, drawn only up to the ring wall
    * (l.153, l.154).
-   * PICK (l.578 "Charge lane 1.4 L wide and 5 L long" names no shape of its ends): a capsule whose round
-   * ends lie inside the lane's length, so that the mark is no longer than the card's lane. It is the
-   * STAND-IN of role.ts (bandOn, laneTold) until every reader takes a box; the card's rectangle rides in
-   * the hazard's mark as a box for the paint (laneBox; BUILD-36 1 (e)).
+   * What is told and checked is the card's rectangle, square at its ends and no longer than the card's lane
+   * (l.578 "Charge lane 1.4 L wide and 5 L long"; role.ts, laneTold: the contract's box, the keeper's row
+   * O783); the same rectangle rides in the hazard's mark for the paint (laneBox; BUILD-36 1 (e)).
    */
   function startGore(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const kit = kitFor(state, ctx);
@@ -917,8 +958,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     // The lane is drawn up to the ring wall or a solid block, and the boar stops there (l.154).
     const length = toSolid(footingOf(state), body.pos, u.x, u.y, body.hurtRadius, body.radius, Math.min(g.longL, toRingWall(ring, from, aim)));
     const lane: Line = { x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, length };
-    // The lane as it is told and checked: the STAND-IN of role.ts (bandOn), past neither end of the card.
-    const mark: Shape = laneTold(lane, g.wideL);
+    // The lane as it is told and checked: the card's rectangle (role.ts, laneTold), past neither end of the card.
+    const mark: BoxShape = laneTold(lane, g.wideL);
     const tellS = tellSeconds(ctx.data, own, g.tellS);
     if (!frame.wayOut(state, ctx, fight, rider, tellS, [mark])) return plainInstead(state, ctx, fight, body);
     // The land's signature may lay a ring at the lane's end (RunnerSeams.landing): lane and ring are one
@@ -1090,6 +1131,18 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
    * (`runnerGateShut`) and the other is not, the other unbars; `ring.gates` says the one that did
    * (`sayFight`). Where both are shut the farthest unbars, as l.542 has it, and the ride ends on the nearest
    * free place to it. To undo: the one line that takes `other`.
+   * PICK (the same ruling's reason, "a body gone at a wall where no gap is drawn reads as a fault of the
+   * game, and that weighs more than the longest last chance", names a gate beyond a wall and not one that
+   * opens onto a wall; the lead's br168 of Dec 10, 2026, 5:43 AM MT: on LA1.6 the ring stood against the
+   * level's lower wall, its lower gate unbarred and the Runner rode out at the stone; "a cure that keeps the
+   * words of the plan and of the addendum is yours to build"): a gate with no room behind it for the
+   * Runner's whole body beyond the ring's band (`runnerGateBlind`, a blind gate) gives way as a shut one
+   * does: the other unbars where the farthest is blind and the other is neither shut nor blind. A shut gate
+   * stays the worst, as the ruling weighs it: where the farthest is shut and the other is blind the other
+   * unbars as before, and where the farthest is blind and the other is shut the farthest unbars. Where the
+   * two are alike (both shut, both blind, both neither) the farthest unbars, as l.542 has it.
+   * Where a ring locks is not moved by it (the lock's own count of shut gates, index.ts shutGates, is the
+   * boss' builder's). To undo: the word `blind(gate)` in `worse`, read as false.
    */
   function toGate(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const own = runnerOwn(fight);
@@ -1104,7 +1157,11 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const other = farthest === bottom ? top : bottom;
     const footing = footingOf(state);
     const r = kitFor(state, ctx).bodyR;
-    own.gate = runnerGateShut(footing, ring, r, farthest) && !runnerGateShut(footing, ring, r, other) ? other : farthest;
+    const band = kitFor(state, ctx).bandL;
+    const blind = (gate: Vec): boolean => runnerGateBlind(footing, ring, r, band, gate);
+    // How bad a gate is to leave by: a shut one the worst, then a blind one, then one that is neither.
+    const worse = (gate: Vec): number => (runnerGateShut(footing, ring, r, gate) ? 2 : blind(gate) ? 1 : 0);
+    own.gate = worse(other) < worse(farthest) ? other : farthest;
     if (fight.open) setOpen(state, ctx, fight, false, tick);
     own.attack = '';
     own.phase = 'gate';

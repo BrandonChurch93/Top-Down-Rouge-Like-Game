@@ -53,6 +53,8 @@ const NEAR = 6;
 const GROUND = 'backdrop (painted art)';
 const CARD = /^(?:saved run|Resume card) picture, /;
 const WELL = 'mount art ';
+/** The ground of Mount won, by its screen's folder and the head of the name its carried files give it. */
+const WON = { screen: 'mount_won', ground: 'scene: land painting ' };
 const FIRST = (name: string): boolean => name === 'preview rider, mount and weapon' || name.startsWith('knight marker') || name.startsWith('tile ');
 
 interface Sheet { file: string; name: string; width: number; height: number }
@@ -204,7 +206,8 @@ describe('the one answer the composer asks for a picture of the menus that fills
         } else {
           // A picture that fills its box is one of the menus', at one of the places.
           expect(row, `${who} ${el.name}: ${laid.address} is no picture of the menus`).toBeDefined();
-          expect(el.crop !== undefined || CARD.test(el.name) || FIRST(el.name) || (top && el.name === GROUND), `${who} ${el.name}`).toBe(true);
+          // The ground of Mount won is one of the places too: its land's picture (O2591, the land's half; the lead's ruling of Dec 10, 2026, 10:44 AM MT).
+          expect(el.crop !== undefined || CARD.test(el.name) || FIRST(el.name) || (top && el.name === GROUND) || (top && file.held.screen === WON.screen && el.name.startsWith(WON.ground)), `${who} ${el.name}`).toBe(true);
           fills += 1;
         }
       }

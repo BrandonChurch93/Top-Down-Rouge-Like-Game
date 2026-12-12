@@ -36,7 +36,7 @@ import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTe
 import styles from '../data/ui/styles.json';
 import { artSprite } from './art-fill';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
-import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
+import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type HeldOff, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
 import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellOf, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
@@ -380,7 +380,7 @@ export interface Words { textures: number; bytes: number }
  * screen was shown the page held the lettering of all of them (MEASURED by the prober, the iPad: 52.9 MB in
  * 188 textures). Here the idle textures are counted (`idleWords`, `wordsHeld`), let go all at a turn of the
  * holding (`Kit.hold`, and a painter's first new screen after it), and between two turns once those of words
- * weigh more than `IDLE_WORDS_BYTES` (`spillWords`). A word's texture is made by the library in the frame the
+ * weigh more than `IDLE_WORDS_BYTES` (`spillWords`; the other users' idle textures by `spillOthers`). A word's texture is made by the library in the frame the
  * word is first drawn; none is made ahead but those of a screen the caller has laid ahead (`ScreenPainter.ahead`),
  * which lie in no pool: they are counted with the words held, and are let go on the caller's word alone.
  * The pool as this file reads it: `_buckets`, its idle textures by size, and `_dropTextures`, its own letting
@@ -421,6 +421,48 @@ export function spillWords(most: number): Words {
     POOL._dropTextures(gone, true);
   }
   return idle;
+}
+
+/** A texture the library has not drawn through yet, or has unloaded from the card: its own mark (`TextureSource._gcLastUsed`). */
+const NEVER_DRAWN = -1;
+/**
+ * The picture a texture was last drawn through, READ in pixi.js 8.23.0: the library stamps a texture's source at
+ * each binding with its renderer's stamp of the picture being drawn (GlTextureSystem.bindSource and getGlSource,
+ * GpuTextureSystem), one stamp a picture, each later than the last. Read here for the ORDER alone: which idle
+ * textures the latest picture was drawn through and which an earlier one.
+ */
+const drawnAt = (texture: Texture): number => (texture.source as unknown as { _gcLastUsed?: number })._gcLastUsed ?? NEVER_DRAWN;
+
+/**
+ * THE OTHER USERS' IDLE TEXTURES (a filter's, a soft mask's; the mappers' row "the idle filter textures spilled",
+ * floor reader 8's failing test, tests/ui/paint-idle-others.test.ts). A part in a state of the styles is drawn
+ * through textures of the library's pool (`inState`: a glow's colour and blur, a state's colour matrix; an icon's
+ * ink), each the part's box in the window's pixels with each side rounded up to a power of two; the pool keeps
+ * them when the picture is drawn, for the next. The menus are one holding, so every such part ever shown there
+ * left its textures in the pool until a ride began (MEASURED by floor reader 8 on the fifth round's page: 44.6 to
+ * 94.6 MB in 26 to 33 textures after every moment was shown once).
+ * Here: where they weigh more than `most` bytes together, those the latest picture was NOT drawn through are let
+ * go; those it was drawn through stay, so a screen that changes every picture (a list that scrolls, a count that
+ * runs) keeps its own and makes none anew. Gives what was let go.
+ */
+export function spillOthers(most: number): Words {
+  const idle = idleLists().flat().filter((texture) => !isWords(texture));
+  const bytes = idle.reduce((sum, texture) => sum + pixelBytes(texture), 0);
+  if (bytes <= most || POOL._dropTextures === undefined) return { textures: 0, bytes: 0 };
+  const latest = idle.reduce((at, texture) => Math.max(at, drawnAt(texture)), NEVER_DRAWN);
+  const stale = (texture: Texture): boolean => !isWords(texture) && (drawnAt(texture) === NEVER_DRAWN || drawnAt(texture) < latest);
+  const out: Words = { textures: 0, bytes: 0 };
+  for (const list of idleLists()) {
+    const gone = list.filter(stale);
+    if (gone.length === 0) continue;
+    const stay = list.filter((texture) => !stale(texture));
+    list.length = 0;
+    list.push(...stay);
+    out.textures += gone.length;
+    out.bytes += gone.reduce((sum, texture) => sum + pixelBytes(texture), 0);
+    POOL._dropTextures(gone, true);
+  }
+  return out;
 }
 
 /** Lets every idle texture of the library's pool go, a word's and a filter's: at a turn of the holding, when what is drawn changes whole. */
@@ -466,12 +508,36 @@ const SHADOW_STEPS = 12;
 export type WindowTeller = () => Family | null;
 
 /**
+ * THE ROW'S WORD OF ITS LAND (R225 of kit/REQUESTS.md; the lead's mail g3p24 of Dec 10, 2026, 2:39 PM MT: "a row
+ * bearing the word land is loaded only while that land is the one the standing screen shows, and is let go at a
+ * change of land ... the eight whole land pictures ... cannot stand in the menus all at once"). The teller gives
+ * the `code` of the land the standing screen shows (src/data/levels.json), or null where it shows none. The kit
+ * reads it at boot and at EVERY telling (`Kit.hold`), as the window's family: a row of another land is not asked
+ * of the loader, so it is neither fetched nor decoded; one held from a land the screen has since left is let go
+ * at the next telling; and a row of a land that is not the one told is not taken ahead, not named among what a
+ * screen lacks and not fetched at a screen's asking (`Kit.take`, `Kit.lacks`, `Kit.ask`).
+ * PICKS (the form mailed to the kit builder and the prober, Dec 10, 2026, 3:07 PM MT): a kit given no teller of
+ * the land, and one whose teller names none, fetches NO row with the word: not as the window's word, where no
+ * teller loads all, for the reason of this word is the memory. ONE LAND'S ROWS ALONE STAND AT EVERY INSTANT (the
+ * prober's word of Dec 10, 2026, 3:12 PM MT, whose ledger counts the rows of one land alone: "let the left land
+ * go first (the stand-in ground until the new has come)"): at a telling the rows of a land that is not the one
+ * told go BEFORE the told land's are fetched, not after as a window that turned, and the screen that stands is
+ * drawn again on its stand-in until the new painting has come; a row of a left land still on its way at the
+ * change is not held when it comes. To undo: give the kit no teller and write no row with the word.
+ * NOT DONE HERE: the telling. The app says which land the standing screen shows and tells the kit again when
+ * it changes (src/app, not this file's); until it does a row with the word stays its stand-in.
+ */
+export type LandTeller = () => string | null;
+
+/**
  * The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a
  * register with nothing, and nothing outside a browser unless `io` is given.
  */
-export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND): Kit {
+export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND, lands: LandTeller | null = null): Kit {
   // THE ROW'S WORD OF ITS WINDOW (`WindowTeller`): the family now, read at boot and at every telling; null where none is told.
   const family = (): Family | null => (teller === null ? null : teller());
+  // THE ROW'S WORD OF ITS LAND (`LandTeller`): the land the standing screen shows now; null where none is told or none is shown.
+  const land = (): string | null => (lands === null ? null : lands());
   const textures = new Map<string, Texture>();
   let face = STAND_IN_FACE;
   let stamp = 0;
@@ -479,6 +545,16 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const faults: string[] = [];
   const watchers = new Set<() => void>();
   const own = new Set(addressesOf(register));
+  // THE ROW'S WORD OF ITS LAND: the register's pictures that the land told now leaves the kit (a row without the
+  // word, a row of that land; by address, whatever the window: a picture another row reads too is among them).
+  // Worked out once a land: it is asked at every picture that comes and at every asking of a screen.
+  let landedOf: string | null | undefined;
+  let landedNow = new Set<string>();
+  const landed = (): Set<string> => {
+    const here = land();
+    if (here !== landedOf) { landedOf = here; landedNow = new Set(addressesOf(register, null, here)); }
+    return landedNow;
+  };
   // The pictures on their way, each once: a picture asked again while it comes is that same coming.
   const coming = new Map<string, Promise<void>>();
   const load = (from: KitIo, address: string): Promise<void> => {
@@ -488,6 +564,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       coming.delete(address);
       // A single picture let go while it was on its way (`hold` with a ride's list) is not held when it comes.
       if (!own.has(address) && !wanted.has(address)) { void from.unload(address).catch(() => undefined); return; }
+      // Nor is a row of a land the screen left while it was on its way (`LandTeller`: one land's rows alone).
+      if (own.has(address) && !landed().has(address)) { void from.unload(address).catch(() => undefined); return; }
       textures.set(address, texture);
       stamp += 1;
       const failed = faults.indexOf(address);
@@ -497,7 +575,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     return comes;
   };
   // THE KIT IN TWO PARTS (`Kit.take`): a kit made behind asks for nothing here; its pictures are taken, and the rest told.
-  if (io !== null && !behind) for (const address of addressesOf(register, family())) waits.push(load(io, address));
+  if (io !== null && !behind) for (const address of addressesOf(register, family(), land())) waits.push(load(io, address));
   // THE FACE OF THE WORDS, on its way from here: `faced` when it has come or failed (true where none is asked for).
   let faced = true;
   let faceComes: Promise<void> = Promise.resolve();
@@ -549,10 +627,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   /** The list of the first telling: the rows of a ride first, then every other of the window. */
   const begin = (): void => {
     const mine = family();
-    const first = heldIn(register, RIDE, mine);
+    const here = land();
+    const first = heldIn(register, RIDE, mine, here);
     const seen = new Set(first);
-    rides = new Set(heldIn(register, OVER_RIDE, mine));
-    queue = [...first, ...addressesOf(register, mine).filter((address) => !seen.has(address))];
+    rides = new Set(heldIn(register, OVER_RIDE, mine, here));
+    queue = [...first, ...addressesOf(register, mine, here).filter((address) => !seen.has(address))];
   };
   const rest = (): Promise<void> => {
     if (!behind || io === null) return ready;
@@ -600,13 +679,18 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   };
   const take = (addresses: readonly string[]): Promise<void> => {
     if (io === null) return Promise.resolve();
+    const open = landed();
     // The face is waited for with them: a screen laid on what it took is laid in the face of its words.
-    return Promise.all([faceComes, ...addresses.filter((address) => own.has(address) && !textures.has(address) && !faults.includes(address)).map((address) => load(io, address))]).then(() => undefined);
+    return Promise.all([faceComes, ...addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)).map((address) => load(io, address))]).then(() => undefined);
   };
-  const lacks = (addresses: readonly string[]): string[] => (io === null ? [] : addresses.filter((address) => own.has(address) && !textures.has(address) && !faults.includes(address)));
+  const lacks = (addresses: readonly string[]): string[] => {
+    if (io === null) return [];
+    const open = landed();
+    return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address));
+  };
   const tally = (): { asked: number; come: number } => {
     // While the rest is cut short (`Kit.short`) the rows left are not asked for and are not counted: the count is of what the wait waits for.
-    const all = addressesOf(register, family()).filter((address) => !cut || rides.has(address) || textures.has(address) || faults.includes(address) || coming.has(address));
+    const all = addressesOf(register, family(), land()).filter((address) => !cut || rides.has(address) || textures.has(address) || faults.includes(address) || coming.has(address));
     return { asked: all.length, come: all.filter((address) => textures.has(address) || faults.includes(address)).length };
   };
   let last = ready;
@@ -667,11 +751,15 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     }
   };
   const hold = (word: Hold, asked?: readonly string[]): Promise<void> => {
+    // What the kit has or has on its way at the telling itself, before the page draws on (`quiet`).
+    const had = new Set([...textures.keys(), ...wanted.keys()]);
     // A call that failed (a loader that threw) does not stop the calls after it.
     last = last.catch(() => undefined).then(async () => {
       const turned = word !== at;
       // A RIDE LEFT (`RIDE_LEFT_FREES_SINGLES`): the word turns to the menus' from a ride's time.
       const left = RIDE_LEFT_FREES_SINGLES && turned && word === MENUS && at !== null;
+      // A RIDE BEGUN WHILE ANOTHER TIME'S SCREEN STANDS (`quiet`, below): the word turns to the ride's.
+      const begun = turned && word === RIDE;
       // THE MENUS TOLD AT THE MENUS, or first (a window that turned to another family): what the family left
       // held stays until the new family's has come, so the screen that stands is never drawn without its painting.
       const stays = left || (word === MENUS && (at === null || at === MENUS));
@@ -685,7 +773,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       if (io === null) { if (turned) spillAll(); return; }
       // A ride told with no list keeps the pictures of the time over it (the pick at `Kit.hold`).
       const mine = family();
-      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
+      const here = land();
+      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine, here).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
       // A ride told with its list: the single pictures follow the list, those of it loaded with the rest below.
       if (word === RIDE && asked !== undefined) {
         const list = new Set(asked);
@@ -701,9 +790,21 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         stamp += 1;
         // The screen that is left is drawn again without them; what that drawing asks for is not fetched back.
         leaving = left;
-        try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; }
+        // The screen a ride begins under is drawn again without them too, and asks for none of them back (`quiet`).
+        quiet = begun ? new Set(gone.filter((address) => had.has(address))) : null;
+        try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; quiet = null; }
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
       };
+      // ONE LAND'S ROWS ALONE (`LandTeller`): what a land that is not the one told left held goes before the
+      // told land's is fetched, whatever stays beside it; the screen that stands is drawn again on its stand-in.
+      const open = landed();
+      const leftLand = [...textures.keys()].filter((address) => own.has(address) && !open.has(address));
+      if (leftLand.length > 0) {
+        for (const address of leftLand) textures.delete(address);
+        stamp += 1;
+        for (const redraw of [...watchers]) redraw();
+        await Promise.all(leftLand.map((address) => io.unload(address).catch(() => undefined)));
+      }
       if (!stays) await letGo();
       // The words of the time before go with its pictures, before the pictures of this time are made.
       if (turned) spillAll();
@@ -721,7 +822,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       const list = word === RIDE && asked !== undefined ? new Set(asked) : null;
       listed = list;
       if (word === RIDE) {
-        const rides = new Set(heldIn(register, RIDE, mine));
+        const rides = new Set(heldIn(register, RIDE, mine, here));
         for (const [address, texture] of textures) {
           if (texture.destroyed) continue;
           const single = asked !== undefined && wanted.has(address);
@@ -747,8 +848,30 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const late: string[] = [];
   // True while the painters draw the screen a ride is left from, its single pictures gone (`hold`).
   let leaving = false;
+  /**
+   * A RIDE TOLD WHILE A SCREEN OF THE TIME BEFORE IT STANDS (the lead's order of Dec 11, 2026, 2:36 AM MT, the
+   * red of the fifth round; tests/ui/paint-ride-from-menu.test.ts). The telling lets go what the ride neither
+   * holds nor lists and has every painter draw again; the screen that still stands (the Loadout a ride is begun
+   * from, the screen of a ride's end) then lacks its own single pictures and asked for them, the word held was
+   * the ride's already, and each was counted a late ask, fetched back and held through the ride. So: while the
+   * painters draw again at a telling that TURNS to the ride, an asking for a picture that this telling has just
+   * let go AND that the kit had, or had on its way, when the ride was told (`had`, read in the telling's own
+   * turn) is not heard: it is not counted, not fetched and not held. Every other asking is heard as before,
+   * in that drawing too (a screen of the ride laid after the telling, in the page's same turn, that lacks a
+   * picture: counted and served) and at every drawing after it (the Pause, a Level up, the Treasure show).
+   * A ride LEFT is `leaving`, as it was.
+   * PICK (the order names what must hold and leaves the cure to this file's owner): the pictures go where they
+   * went, before the ride's own are waited for, so no picture of a menu is held beside a ride's any longer than
+   * before (the lead's order of Dec 6, 2026, 5:32 AM MT: "no frame holds both"); the screen under the telling
+   * is drawn without them exactly as it was drawn without its ROWS before this cure (`heldIn`), in the same
+   * drawing. NOT HELD by this rule: a screen of the ride that draws a picture the time BEFORE the telling had
+   * asked for and the list does not name asks for it at its next drawing, not in this one (it is counted then).
+   */
+  let quiet: ReadonlySet<string> | null = null;
   const ask = (address: string): void => {
-    if (io === null || leaving || wanted.has(address)) return;
+    if (io === null || leaving || quiet?.has(address) === true || wanted.has(address)) return;
+    // A row of a land that is not the one told is not fetched at a screen's asking (`LandTeller`).
+    if (own.has(address) && !landed().has(address)) return;
     if (at === RIDE) late.push(address);
     wanted.set(address, load(io, address));
   };
@@ -801,8 +924,8 @@ function browserIo(register: KitRegister): KitIo {
 
 let committed: Kit | null = null;
 /** The kit committed in the tree, loaded on its first use; `teller` (heard at that first use alone) tells the family of the page's window (`WindowTeller`), `behind` (heard then alone as well) makes it in two parts (`Kit.take`), and `atHand` (heard then alone too) is the switch of the item pictures where the page says it (`ITEMS_AT_THE_HAND`; unsaid: the switch's own word). */
-export function committedKit(teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND): Kit {
-  committed ??= kitOf(COMMITTED, undefined, undefined, teller, behind, atHand);
+export function committedKit(teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND, lands: LandTeller | null = null): Kit {
+  committed ??= kitOf(COMMITTED, undefined, undefined, teller, behind, atHand, lands);
   return committed;
 }
 
@@ -1228,7 +1351,9 @@ const CHANNELS = 4;
  * The picture of a ground that fades round a middle (compose.ts `Radial`), over the item's rect: a square of
  * dots, each the gradient's colour at the dot's middle, as a page draws it (the colours are mixed with their
  * strength laid in, so a clear stop pulls no colour of its own into the fade). The bytes carry the strength laid
- * in; made of bytes, so it asks no canvas.
+ * in; made of bytes, so it asks no canvas. A ground that is held off an oval (compose.ts `Radial.hold`) lays
+ * nothing on a dot whose middle is inside the oval's clear radii, is whole at and past its whole radii, and
+ * comes in evenly between the two along the line from the oval's middle.
  */
 export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): Uint8Array {
   const bytes = new Uint8Array(side * side * CHANNELS);
@@ -1245,7 +1370,8 @@ export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): U
       if (t >= last.at) { from = last; to = last; }
       else if (t > first.at) for (let i = 1; i < laid.length; i += 1) if (t <= laid[i]!.at) { from = laid[i - 1]!; to = laid[i]!; break; }
       const share = to.at > from.at ? (t - from.at) / (to.at - from.at) : 0;
-      const mix = (a: number, b: number): number => a + (b - a) * share;
+      const kept = glow.hold === undefined ? 1 : keptBy(glow.hold, rect.x + ((col + 1 / 2) / side) * rect.width, rect.y + ((row + 1 / 2) / side) * rect.height);
+      const mix = (a: number, b: number): number => (a + (b - a) * share) * kept;
       const at = (row * side + col) * CHANNELS;
       bytes[at] = Math.round(mix(from.r, to.r));
       bytes[at + 1] = Math.round(mix(from.g, to.g));
@@ -1254,6 +1380,19 @@ export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): U
     }
   }
   return bytes;
+}
+
+/**
+ * The share of a held ground's strength a point keeps (compose.ts `HeldOff`): nothing inside the clear oval, all of
+ * it at and past the whole one, and between them the share of the way from the one to the other along the line
+ * from the middle (the point is `inner` clear radii and `outer` whole radii out, so the clear oval's edge lies
+ * 1 / inner of the way to the point and the whole one's 1 / outer).
+ */
+function keptBy(hold: HeldOff, x: number, y: number): number {
+  const inner = Math.hypot((x - hold.centre.x) / hold.clear.x, (y - hold.centre.y) / hold.clear.y);
+  if (inner <= 1) return 0;
+  const outer = Math.hypot((x - hold.centre.x) / hold.whole.x, (y - hold.centre.y) / hold.whole.y);
+  return outer >= 1 || outer >= inner ? 1 : (outer * (inner - 1)) / (inner - outer);
 }
 
 type Laid4 = { at: number; a: number; r: number; g: number; b: number };
@@ -1322,7 +1461,8 @@ function inBox(rect: Rect, ground: Radial | Wash): string {
   const DIGITS = 6;
   const near = (n: number): number => Number(n.toFixed(DIGITS));
   const px = (p: { x: number; y: number }) => [near((p.x - rect.x) / rect.width), near((p.y - rect.y) / rect.height)];
-  const one = (layer: Radial | Sweep) => ('radii' in layer ? ['r', px(layer.centre), near(layer.radii.x / rect.width), near(layer.radii.y / rect.height), layer.stops] : ['s', px(layer.from), px(layer.to), layer.stops]);
+  const held = (hold: HeldOff | undefined) => (hold === undefined ? [] : [px(hold.centre), near(hold.clear.x / rect.width), near(hold.clear.y / rect.height), near(hold.whole.x / rect.width), near(hold.whole.y / rect.height)]);
+  const one = (layer: Radial | Sweep) => ('radii' in layer ? ['r', px(layer.centre), near(layer.radii.x / rect.width), near(layer.radii.y / rect.height), layer.stops, ...held(layer.hold)] : ['s', px(layer.from), px(layer.to), layer.stops]);
   return JSON.stringify('layers' in ground ? [ground.layers.map(one), ground.ground] : one(ground));
 }
 
@@ -1664,13 +1804,19 @@ export class ScreenPainter {
   /**
    * The idle textures after a screen was laid: the first new screen after a turn of the holding lets every one
    * go (the words of the screen that stood at the turn lie idle only now); any other lets the words' go once
-   * they weigh more than the cap.
+   * they weigh more than the cap, and a new screen the other users' by the same cap (`spillOthers`: those the
+   * latest picture was not drawn through).
+   * PICK: the others are held to the words' own cap, `IDLE_WORDS_BYTES`, the one figure this file holds for idle
+   * textures (the plan gives the filters no share of its line, game-plan/STORES.md l.175). UNDO: a figure of
+   * their own in the call below.
    */
   private spill(laid: string): void {
     const turn = this.kit.turn?.() ?? this.turn;
     const fresh = laid !== this.laid;
     this.laid = laid;
-    if (turn !== this.turn && fresh) { this.turn = turn; spillAll(); } else spillWords(IDLE_WORDS_BYTES);
+    if (turn !== this.turn && fresh) { this.turn = turn; spillAll(); return; }
+    spillWords(IDLE_WORDS_BYTES);
+    if (fresh) spillOthers(IDLE_WORDS_BYTES);
   }
 
   /** A word that lies idle under a label, taken out of where it lay: one of the screen before, else one made ahead; none where none lies. */

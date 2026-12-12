@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- The bodies' dev page (src/world/bodies/dev/, read and not written) with one hand more: the knight not drawn
+     (./unseen.ts), for a still of the body he hides. The two canvases are that page's own. No part of the built
+     site. Served by assets-src/body-la1-castellan-vane/every-key-stills.mjs with the word norider. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Painted bodies, the knight not drawn</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; }
+  #stage { width: 100vw; height: 100vh; }
+  #strip { position: absolute; left: 0; top: 0; visibility: hidden; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<canvas id="strip"></canvas>
+<script type="module" src="./bodies-unseen.ts"></script>
+</body>
+</html>

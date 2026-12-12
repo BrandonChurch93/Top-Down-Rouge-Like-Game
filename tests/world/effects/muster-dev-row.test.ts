@@ -6,17 +6,27 @@
 // where one can hold it. Until then no new sheet of the band is made from that page without the line on its face
 // that the row ends short of the games."
 //
+// THE BOSS ROLES BUILDER, Dec 11, 2026, 10:10 AM MT, row O2045 (the lead's order br196 and his term br197: "the head
+// of row O2045 rides only TOGETHER with tests/world/effects/muster-dev-row.test.ts and
+// src/world/effects/dev/muster-row.ts ... in one round, the round of the movers"): the rules' rowOf lays each side
+// as the contract's BOX since his head 822b148c, and this check and the copy are moved after it. ON A TREE WHOSE
+// RULES STILL LAY THE CAPSULE (main 567ee9a4) the first two clauses of the row are red: that is the check doing
+// its work, and why the two heads ride one round.
+//
 // WHAT IS HELD: (1) the copy to the rules, line for line: the lines of rowReach and rowOf are read out of
 // src/sim/boss/warlord.ts (they are inner functions of the role's maker, not to be called from outside) and each is
-// held against a line of musterRow, the names turned; the day the rules move this turns red. (2) What the ruling of
-// Dec 8, 2026, 6:12 AM MT says of the capsule, on the copy itself: its far tip lies ON the wall on the row's middle
-// line, on both sides and at every share of the march, and its near tip on the aisle's edge.
+// held against a line of musterRow, the names turned; the day the rules move this turns red. (2) What the order
+// says of the box, on the copy itself: its first end lies on the aisle's edge and its second ON the wall on the
+// row's line nearest the ring's middle, on both sides and at every share of the march, its half width is half the
+// row's depth, it holds the row's whole floor, and a side with no floor is a point without size. (3) The band's
+// capsule on the page is the scene builder's working from that box (his mail of Dec 11, 2026, 10:34 AM MT), on the
+// copy itself: no line of his file is read here.
 // No number of the game is typed: the ring, the row's depth and the aisle are read by name.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { kitCardNumber, settingNumber } from '../../../src/data/index';
-import { musterRow } from '../../../src/world/effects/dev/muster-row';
+import { musterBandCapsule, musterRow } from '../../../src/world/effects/dev/muster-row';
 
 const ROOT = join(__dirname, '..', '..', '..');
 const lines = (file: string): string[] => readFileSync(join(ROOT, file), 'utf8').split('\n');
@@ -58,41 +68,79 @@ describe("the dev page's stand-in row of the Muster Line is laid as the rules la
     expect(expr, 'the rules\' return of rowReach reads as it did').not.toBeNull();
     expect(mine).toContain(turned(`const from = ${expr![1]};`));
   });
-  it('the capsule across the march: the seven lines of rowOf from the radius to the far middle stand in the copy, in the rules\' order, the names turned', () => {
-    const heads = ['let r =', 'const along =', 'const end =', 'const edge =', 'r = Math.max(', 'const near =', 'const far ='];
+  it('the box across the march: the five lines of rowOf from the half width to the wall stand in the copy, in the rules\' order, the names turned, and the rules lay the box from the aisle\'s edge to that wall', () => {
+    const heads = ['const half =', 'const along =', 'const aisle =', 'const inner =', 'const widest =', 'if (half <= 0 ||'];
     const theirs = heads.map((h) => row.find((l) => l.trim().startsWith(h)));
     theirs.forEach((l, i) => expect(l, `the rules' line that begins "${heads[i]}"`).toBeDefined());
     const want = theirs.map((l) => turned(l!));
     const places = want.map((w) => mine.indexOf(w));
     places.forEach((p, i) => expect(p, `the copy's line of "${heads[i]}": ${want[i]}`).toBeGreaterThanOrEqual(0));
     expect([...places].sort((a, b) => a - b)).toEqual(places);
-    // the rules draw the capsule from `near` to `far` on the row's middle line, outward on its side
-    expect(row.some((l) => bare(l).includes('ringPoint(fight,aim,along,side*near)'))).toBe(true);
-    expect(row.some((l) => bare(l).includes('ringPoint(fight,aim,along,side*far)'))).toBe(true);
+    // the rules lay the box from the aisle's edge, no nearer than the other wall, to this wall, on the row's middle line, its half width the row's
+    expect(row.some((l) => bare(l).includes('ringPoint(fight,aim,along,side*Math.max(aisle,-widest))'))).toBe(true);
+    expect(row.some((l) => bare(l).includes('ringPoint(fight,aim,along,side*widest)'))).toBe(true);
+    expect(row.some((l) => bare(l).includes('returnshapeBox(a.x+0,a.y+0,b.x+0,b.y+0,half);'))).toBe(true);
+    // and the copy's two ends are those words
+    expect(mine).toContain('constnear=Math.max(aisle,-widest);');
+    expect(mine).toContain('constfar=widest;');
+    // the capsule's lines are gone from the rules
+    expect(row.some((l) => l.trim().startsWith('let r ='))).toBe(false);
   });
-  it('the far tip of the capsule lies ON the wall on the row\'s middle line, on both sides, at every share of the march and wherever the aisle lies (the ruling of Dec 8, 2026, 6:12 AM MT)', () => {
+  it('the box lies from the aisle\'s edge to the wall on the row\'s line nearest the ring\'s middle, on both sides, at every share of the march and wherever the aisle lies; a side with no floor is a point without size', () => {
+    let seen = 0, none = 0;
+    for (const share of SHARES) for (const gap of GAPS) for (const side of [1, -1]) {
+      const m = musterRow(R, DEEP, AISLE, gap, side, frontAt(share));
+      const at = `share ${share} gap ${gap} side ${side}`;
+      // the line nearest the middle is one of the row's own, and the wall on it is the ring's
+      expect(m.inner, `${at}: the inner line`).toBeGreaterThanOrEqual(Math.min(m.from, m.to) - 1e-12);
+      expect(m.inner, `${at}: the inner line`).toBeLessThanOrEqual(m.to + 1e-12);
+      expect(Math.hypot(m.inner, m.widest), `${at}: the wall on the inner line`).toBeCloseTo(R, CLOSE);
+      if (m.half === 0) {
+        none++;
+        expect(m.far, `${at}: no floor, a point`).toBe(m.near);
+        expect(m.near, `${at}: no floor, on the aisle's edge`).toBe(m.aisle);
+        // no floor on any line of the row: the aisle's edge at or beyond the wall on the longest line, or a row of no depth
+        expect(m.aisle >= m.widest || m.to - m.from <= 0, `${at}: no floor`).toBe(true);
+        continue;
+      }
+      seen++;
+      expect(m.half, `${at}: half the row's depth`).toBeCloseTo((m.to - m.from) / 2, CLOSE);
+      expect(m.along, `${at}: the middle line`).toBeCloseTo((m.to + m.from) / 2, CLOSE);
+      expect(m.far, `${at}: the far end on the wall`).toBeCloseTo(m.widest, CLOSE);
+      expect(m.near, `${at}: the near end on the aisle's edge, no nearer than the other wall`).toBeCloseTo(Math.max(m.aisle, -m.widest), CLOSE);
+      expect(m.far).toBeGreaterThan(m.near);
+      // the box holds the row's whole floor: the wall on every line of the row is no further out than the box's far end
+      for (const line of [m.from, m.along, m.to]) {
+        expect(Math.sqrt(Math.max(0, R * R - line * line)), `${at}: the wall on the line ${line}`).toBeLessThanOrEqual(m.far + 1e-9);
+      }
+    }
+    expect(seen).toBeGreaterThan(SHARES.length);
+    expect(none).toBeGreaterThan(0);
+  });
+  it('the band\'s capsule is the scene builder\'s working from the box (his mail of Dec 11, 2026, 10:34 AM MT): its radius the box\'s half width always, its near tip on the box\'s end at the aisle, its second middle the box\'s far end itself, or the first where the box is shorter than its half width', () => {
     let seen = 0;
     for (const share of SHARES) for (const gap of GAPS) for (const side of [1, -1]) {
       const m = musterRow(R, DEEP, AISLE, gap, side, frontAt(share));
-      const wall = Math.sqrt(Math.max(0, R * R - m.along * m.along));
-      expect(m.end, `share ${share} gap ${gap} side ${side}: the wall on the middle line`).toBeCloseTo(wall, CLOSE);
-      expect(m.r).toBeGreaterThanOrEqual(0);
-      if (m.r === 0) continue;
+      const c = musterBandCapsule(m);
+      const at = `share ${share} gap ${gap} side ${side}`;
+      if (m.half === 0) { expect(c.r, `${at}: no floor, no band`).toBe(0); continue; }
       seen++;
-      expect(m.far + m.r, `share ${share} gap ${gap} side ${side}: the far tip`).toBeCloseTo(wall, CLOSE);
-      expect(m.near - m.r, `share ${share} gap ${gap} side ${side}: the near tip on the aisle's edge`).toBeCloseTo(m.edge, CLOSE);
-      expect(m.far).toBeGreaterThanOrEqual(m.near);
-      // and both tips' middles inside the ring
-      expect(Math.hypot(m.along, m.far)).toBeLessThanOrEqual(R + 1e-9);
+      expect(c.r, `${at}: the radius`).toBe(m.half);
+      expect(c.near - c.r, `${at}: the near tip on the box's end at the aisle`).toBeCloseTo(m.near, CLOSE);
+      if (m.far - m.near < m.half) expect(c.far, `${at}: a disc`).toBe(c.near);
+      else expect(c.far, `${at}: the second middle on the box's far end`).toBe(m.far);
+      expect(c.far).toBeGreaterThanOrEqual(c.near);
+      // the band holds the box whole: its far tip at or beyond the box's far end, on the wall or beyond it
+      expect(c.far + c.r, `${at}: the far tip`).toBeGreaterThanOrEqual(m.far);
     }
     expect(seen).toBeGreaterThan(SHARES.length);
   });
-  it('the row is never nearer the start wall than its own depth, and its depth is the card\'s wherever the floor on the line is as long', () => {
+  it('the row is never nearer the start wall than its own depth, and its depth is the card\'s, the box\'s half width half of it', () => {
     for (const share of SHARES) {
       const m = musterRow(R, DEEP, AISLE, 0, 1, frontAt(share));
       expect(m.to).toBeGreaterThanOrEqual(DEEP - R - 1e-12);
       expect(m.to - m.from).toBeCloseTo(DEEP, CLOSE);
-      if (m.end - m.edge >= DEEP) expect(m.r).toBeCloseTo(DEEP / 2, CLOSE);
+      expect(m.half).toBeCloseTo(DEEP / 2, CLOSE);
     }
   });
   it('the page lays its row by this copy and holds no lines of its own', () => {

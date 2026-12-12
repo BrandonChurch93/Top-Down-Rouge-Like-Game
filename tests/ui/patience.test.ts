@@ -93,25 +93,12 @@ const ask = (): Promise<Held> =>
  * shrinks: a file not named here that holds such a test is red, a named file that holds another count than
  * its line is red, and a named file that holds none any more is red until its line is struck. A count that
  * grows is cured in the test's file, never by a greater number here.
+ * STRUCK (Dec 10, 2026, at the join of the scaffold builder's line, by the rule above: "red until its line is
+ * struck"): sixteen lines, each of a file that holds no such test any more: the fourteen the second screens'
+ * helper cured (62385046) and the two the third cured (8fe45ac6). No count is changed.
  */
 const KEPT: Record<string, number> = {
   'tests/app/tap.test.ts': 5,
-  'tests/ui/binders/boss-warning-pulse.test.ts': 4,
-  'tests/ui/binders/boss_bar.test.ts': 7,
-  'tests/ui/binders/boss_warning.test.ts': 7,
-  'tests/ui/binders/chest.test.ts': 8,
-  'tests/ui/binders/evolution.test.ts': 6,
-  'tests/ui/binders/evolve_fuse_choice.test.ts': 5,
-  'tests/ui/binders/hand-detail.test.ts': 1,
-  'tests/ui/binders/hand-flight.test.ts': 1,
-  'tests/ui/binders/hand-words.test.ts': 2,
-  'tests/ui/binders/item-ink.test.ts': 2,
-  'tests/ui/binders/land_view.test.ts': 6,
-  'tests/ui/binders/loadout.test.ts': 7,
-  'tests/ui/carried-blanks.test.ts': 4,
-  'tests/ui/chest-show-edge.test.ts': 1,
-  'tests/ui/chest-show-look.test.ts': 10,
-  'tests/ui/part-edges-size.test.ts': 1,
 };
 
 /** One asking for every test of this file. */

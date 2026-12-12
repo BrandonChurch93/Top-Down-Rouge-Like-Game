@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { knownWords } from '../../tools/lib/replay-run.mjs';
 import { WORDS as walkWords, main as walk } from '../../tools/walk.mjs';
 import { WORDS as viewsWords, main as views } from '../../tools/views.mjs';

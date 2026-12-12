@@ -56,12 +56,12 @@ interface Seen {
   mark: string;
 }
 
-/** The contract's shapes that a mark of each of the plan's words is laid as (of the test; lane() of the lords' geometry lays a lane as a capsule). */
+/** The contract's shapes that a mark of each of the plan's words is laid as (of the test; laneBox() of the lords' geometry lays a lane as the contract's box: the keeper's row O823). */
 const LAID_AS: Record<AttackMarkShape, readonly AnyShape['kind'][]> = {
-  line: ['capsule'],
-  lane: ['capsule'],
-  strip: ['capsule'],
-  box: ['capsule'],
+  line: ['box'],
+  lane: ['box'],
+  strip: ['box'],
+  box: ['box'],
   // A ring with a wedge left dry is laid as sectors with an inner edge (B2, B5).
   ring: ['circle', 'ring', 'sector'],
   cone: ['sector'],

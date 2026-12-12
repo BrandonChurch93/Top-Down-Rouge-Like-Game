@@ -282,8 +282,8 @@ describe('where there are keys the row REMAP KEYS opens the keyboard\'s list, as
     it(`${window}, a keyboard alone`, () => opened(window, { keyboard: true }, `${window}, a keyboard alone`), ALONE_READ_MS);
     it(`${window}, a keyboard and a controller`, () => opened(window, { keyboard: true, controller: true }, `${window}, a keyboard and a controller`), ALONE_READ_MS);
   }
-  // l.309: "with one of the two the view holds that one list and no tabs, with both the two tabs". The tabs
-  // are the binder's and the carried files' (src/ui/binders/remap_keys.ts; src/ui/layouts/remap_keys), not this
-  // file's writer's: the screens app builder's word of 4:06 AM MT, Dec 10, 2026 ("touch neither").
-  it.todo('with one of the two devices the view bears no tabs, with both the two (l.309): the binder\'s and the carried files\'');
+  // l.309: "with one of the two the view holds that one list and no tabs, with both the two tabs": the tabs by
+  // what is attached are the cases of tests/app/remap-tabs-attached.test.ts (the keeper's O2640), which stood
+  // here as a todo; their cure is the binder's and the carried files' (the screens app builder's word of
+  // 4:06 AM MT, Dec 10, 2026: "touch neither").
 });

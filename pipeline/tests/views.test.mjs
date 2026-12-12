@@ -27,8 +27,8 @@ const planLine = (file, n) => recordText(file).split('\n')[n - 1];
 const readPlan = (dir, byPath) => { for (const f of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) { if (f.isDirectory()) readPlan(`${dir}/${f.name}`, byPath); else if (f.name.endsWith('.md')) byPath.set(`${dir}/${f.name}`, parseMd(fs.readFileSync(path.join(ROOT, dir, f.name), 'utf8'))); } };
 const flat = (rows) => rows.flatMap((r) => r.times_s);
 // The views readViews makes: every view but the ones made over the enemy cards (lib/attacks.mjs), the boss cards,
-// the text file's rows and the type roles (lib/extras.mjs; their tests are in extras.test.mjs) and the defaults of the composed keys (lib/composedefaults.mjs) and the children of the roster bodies (lib/rosterchildren.mjs) and the targets of the land rules (lib/landruletargets.mjs) and the two lists of the line rule (lib/linebreakrules.mjs) and the minute pattern inside a level (lib/minutepattern.mjs) and the fixed place of the touch stick (lib/touchstickplace.mjs; its test is touchstickplace.test.mjs) and the most flashes of a body in a second (lib/hitflashmost.mjs; its test is hitflashmost.test.mjs) and the pose rates of a regular's walk (lib/regularmoveposerate.mjs; its test is regularmoveposerate.test.mjs) and the key of the name of a land's rule (lib/landrulenames.mjs; its test is landrulenames.test.mjs).
-const { enemyAttacks: attacks, eliteAttacks: _eliteAttacks, behaviourAttacks: _behaviourAttacks, inheritedAttacks: _inheritedAttacks, landRuleAttacks: _landRuleAttacks, lordNumbers: _lordNumbers, cueNumbers: _cueNumbers, firstMeetings: _firstMeetings, tougherTierStart: _tougherTierStart, oneBarBosses: _oneBarBosses, relicTagFills: _relicTagFills, eliteSummons: _eliteSummons, bossSignatures: _bossSignatures, cardOverrides: _cardOverrides, roleCaps: _roleCaps, touchStickPlace: _touchStickPlace, hitFlashMostPerS: _hitFlashMostPerS, regularMovePoseRate: _regularMovePoseRate, landRuleNames: _landRuleNames, kitNumbers: _kitNumbers, courtyardPillars: _courtyardPillars, lordFights: _lordFights, eliteBodies: _eliteBodies, landMults: _landMults, lordRules: _lordRules, eliteTrims: _eliteTrims, eliteTrimNumbers: _eliteTrimNumbers, bestiaryWords: _bestiaryWords, bestiaryClasses: _bestiaryClasses, runnerLands: _runnerLands, runnerStrongerSpill: _runnerStrongerSpill, rosterRaises: _rosterRaises, eliteMoveSounds: _eliteMoveSounds, unlocks: _unlocks, picks: _picks, bossHelperCaps: helperCaps, relicCardLines: _cardLines, fieldNumberSizes: _numberSizes, composeDefaults: _composeDefaults, rosterChildren: _rosterChildren, landRuleTargets: _landRuleTargets, lineBreakRules: _lineBreakRules, minutePattern: _minutePattern, ...viewsOfThePlan } = views;
+// the text file's rows and the type roles (lib/extras.mjs; their tests are in extras.test.mjs) and the defaults of the composed keys (lib/composedefaults.mjs) and the children of the roster bodies (lib/rosterchildren.mjs) and the targets of the land rules (lib/landruletargets.mjs) and the two lists of the line rule (lib/linebreakrules.mjs) and the minute pattern inside a level (lib/minutepattern.mjs) and the fixed place of the touch stick (lib/touchstickplace.mjs; its test is touchstickplace.test.mjs) and the most flashes of a body in a second (lib/hitflashmost.mjs; its test is hitflashmost.test.mjs) and the pose rates of a regular's walk (lib/regularmoveposerate.mjs; its test is regularmoveposerate.test.mjs) and the key of the name of a land's rule (lib/landrulenames.mjs; its test is landrulenames.test.mjs) and the words of the land rules' own cards (lib/landrulewords.mjs; its test is landrulewords.test.mjs) and the words of the lords' cards (lib/lordwords.mjs; its test is lordwords.test.mjs) and the lists of bodies of the elites' cards (lib/elitenames.mjs; its test is elitenames.test.mjs) and the bodies and the giants that carry a land's rule (lib/landrulecarriers.mjs; its test is landrulecarriers.test.mjs).
+const { enemyAttacks: attacks, eliteAttacks: _eliteAttacks, behaviourAttacks: _behaviourAttacks, inheritedAttacks: _inheritedAttacks, landRuleAttacks: _landRuleAttacks, landRuleWords: _landRuleWords, lordNumbers: _lordNumbers, lordWords: _lordWords, eliteNames: _eliteNames, elitePlanters: _elitePlanters, cueNumbers: _cueNumbers, firstMeetings: _firstMeetings, tougherTierStart: _tougherTierStart, oneBarBosses: _oneBarBosses, relicTagFills: _relicTagFills, eliteSummons: _eliteSummons, bossSignatures: _bossSignatures, cardOverrides: _cardOverrides, roleCaps: _roleCaps, touchStickPlace: _touchStickPlace, hitFlashMostPerS: _hitFlashMostPerS, regularMovePoseRate: _regularMovePoseRate, landRuleNames: _landRuleNames, kitNumbers: _kitNumbers, courtyardPillars: _courtyardPillars, lordFights: _lordFights, eliteBodies: _eliteBodies, landMults: _landMults, lordRules: _lordRules, eliteTrims: _eliteTrims, eliteTrimNumbers: _eliteTrimNumbers, bestiaryWords: _bestiaryWords, bestiaryClasses: _bestiaryClasses, runnerLands: _runnerLands, runnerStrongerSpill: _runnerStrongerSpill, rosterRaises: _rosterRaises, eliteMoveSounds: _eliteMoveSounds, unlocks: _unlocks, picks: _picks, bossHelperCaps: helperCaps, relicCardLines: _cardLines, fieldNumberSizes: _numberSizes, composeDefaults: _composeDefaults, rosterChildren: _rosterChildren, landRuleTargets: _landRuleTargets, landRuleCarriers: _landRuleCarriers, lineBreakRules: _lineBreakRules, handNames: _handNames, minutePattern: _minutePattern, ...viewsOfThePlan } = views;
 
 test('views: every view has its plan file and line; a view of a setting stands on the setting\'s own line', () => {
   assert.deepEqual(Object.keys(views).sort(), Object.keys(prov).sort());
@@ -603,4 +603,260 @@ test('views: every other place of the plan that says a boss card\'s own length a
     const moved = new Map([...byPath, [pp.file, parseMd(md.lines.map((l, i) => (i === pp.line - 1 ? l.replace(v.raw, changed) : l)).join('\n'))]]);
     assert.throws(() => run(moved), (e) => e instanceof ViewError && e.message.includes(`the setting ${name}`) && e.message.includes('differ in the plan'), view);
   }
+});
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026): the reader run on the
+// plan and the data as they are, with one thing changed at a time. What is put in the plan's place is made here and
+// said so; every other word and number is read from the plan, the where file or the made data.
+const sweepDir = path.dirname(CONFIG.plan.door), sweepPlan = new Map();
+readPlan(sweepDir, sweepPlan);
+const sweepWherePath = 'pipeline/views.where.tsv', sweepWhere = fs.readFileSync(path.join(ROOT, sweepWherePath), 'utf8');
+const whereRows = sweepWhere.split('\n').filter((l) => l !== '');
+const runViews = ({ plan = sweepPlan, s = settings, sp = settingsProv, where = sweepWhere } = {}) => readViews(plan, sweepDir, s, sp, { path: sweepWherePath, text: where });
+const stopsWith = (f, message) => assert.throws(f, (e) => { assert.ok(e instanceof ViewError, String(e.stack)); assert.equal(e.message, message); return true; });
+/** The plan with the lines of one file changed: f(lines) gives the new lines. */
+const planWith = (file, f) => new Map([...sweepPlan, [file, parseMd(f([...sweepPlan.get(file).lines]).join('\n'))]]);
+const planWithLine = (file, n, f) => planWith(file, (ls) => { ls[n - 1] = f(ls[n - 1]); return ls; });
+/** The plan with lines made here after the last line of a file: no line of the plan moves. */
+const planWithTail = (file, lines) => planWith(file, (ls) => [...ls, '', ...lines]);
+const withRaw = (name, raw) => ({ ...settings, [name]: { ...settings[name], raw } });
+const without = (o, name) => { const { [name]: _gone, ...rest } = o; return rest; };
+const whereOf = (name) => `${settingsProv[name].file}:${settingsProv[name].line} (${name})`;
+const groupsIn = (text) => text.split('; ').map((g) => { const m = /^(.*) \(([^()]*)\)$/.exec(g); return { list: m[1], label: m[2], text: g }; });
+const whereWith = (...more) => `${[...whereRows, ...more.map((r) => r.join('\t'))].join('\n')}\n`;
+const whereWithout = (name) => `${whereRows.filter((r) => r.split('\t')[0] !== name).join('\n')}\n`;
+const whereRow = (name) => whereRows.find((r) => r.split('\t')[0] === name).split('\t');
+const lastWhere = `${sweepWherePath} line ${whereRows.length + 1}`;
+const sameValues = (r) => assert.deepEqual(JSON.parse(JSON.stringify(r.values)), viewsOfThePlan);
+
+test('views: the reader run again gives the records of the made data: every file, line, row and word of how each view was read', () => {
+  const again = JSON.parse(JSON.stringify(runViews().provenance));
+  const made = Object.fromEntries(Object.keys(viewsOfThePlan).map((k) => [k, JSON.parse(JSON.stringify(prov[k]))]));
+  // a line of pipeline/OVERRIDES.tsv is written into the record after the reader; it is tested in data.test.mjs
+  for (const p of Object.values(made.prose.values)) delete p.overridden;
+  assert.deepEqual(again, made);
+  // the two lists by the level's length say of themselves which rule read them
+  assert.ok(prov.quarterBonusMarks.how.includes('twice its middle mark') && !prov.goldRunnerTimes.how.includes('twice its middle mark'));
+  // each list of the bosses' times stands beside its row of the table of the clocks: the row's first cell, and its clocks the list's seconds
+  const clockOf = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+  assert.equal(prov.bossTimes.rows.length, views.bossTimes.rows.length);
+  prov.bossTimes.rows.forEach((r, i) => {
+    const cells = planLine(r.file, r.line).split(' | ');
+    assert.equal(cells[0], `| ${r.label}`);
+    for (const t of views.bossTimes.rows[i].times_s) assert.ok(cells[1].includes(clockOf(t)), `${r.file}:${r.line} ${t}`);
+  });
+});
+
+test('views: the times of the bosses: a setting that is gone, has no place or is no text, a time that is none, a row of the clocks that names no levels, a table of the clocks that is gone or stands twice, a list of no row, a mark the row does not give and a level in two lists each stop the build with their own words', () => {
+  const B = 'boss_times_s', E = 'elite_times_s', at = whereOf(B), rows = prov.bossTimes.rows, file = rows[0].file;
+  const table = sweepPlan.get(file).tables.find((t) => t.rows.some((r) => r.line === rows[0].line)), lines = sweepPlan.get(file).lines;
+  const noText = `view: the setting ${B} is not one text of the plan`;
+  stopsWith(() => runViews({ s: without(settings, B) }), noText);
+  stopsWith(() => runViews({ sp: without(settingsProv, B) }), noText);
+  stopsWith(() => runViews({ s: withRaw(B, 0) }), noText);
+  const groups = groupsIn(settings[B].raw), raw = (list) => list.map((g) => g.text ?? g).join('; ');
+  stopsWith(() => runViews({ s: withRaw(B, raw([`made here (${groups[0].label})`, ...groups.slice(1)])) }), `${at}: "made here" is not a time`);
+  stopsWith(() => runViews({ plan: planWithLine(file, rows[0].line, (l) => l.replace(rows[0].label, 'Made here')) }), `${file}:${rows[0].line}: "Made here" names no levels`);
+  // a table made here whose header names one of the two settings is not the table; one that names both makes two
+  sameValues(runViews({ plan: planWithTail(file, [`| Made here (\`${B}\`) | made |`, '| --- | --- |', '| made | made |']) }));
+  stopsWith(() => runViews({ plan: planWithTail(file, [lines[table.line - 1], lines[table.line], `| ${table.header.map(() => 'made').join(' | ')} |`]) }), `view: two tables name ${B} and ${E} in their header (${file}:${table.line}, ${file}:${lines.length + 2})`);
+  stopsWith(() => runViews({ plan: planWithLine(file, table.line, (l) => l.replace(`\`${B}\``, 'made here')) }), `view: no table names ${B} and ${E} in its header`);
+  // the first list with its own first time said once more: no row of the clocks gives it
+  const longer = `${groups[0].list}, ${groups[0].list.split(', ')[0]}`;
+  stopsWith(() => runViews({ s: withRaw(B, raw([`${longer} (${groups[0].label})`, ...groups.slice(1)])) }), `${at}: the list "${longer} (${groups[0].label})" stands on 0 rows of the table at ${file}:${table.line}; one is needed`);
+  // the list with a marked time, its mark left out: the times are the row's, the marks are not
+  const mi = groups.findIndex((g) => /(^|, )[a-z]+ \d/.test(g.list)), bare = groups[mi].list.replace(/[a-z]+ (?=\d)/g, '');
+  assert.notEqual(bare, groups[mi].list);
+  stopsWith(() => runViews({ s: withRaw(B, raw(groups.map((g, i) => (i === mi ? `${bare} (${g.label})` : g)))) }), `${at}: the marked times of "${bare}" differ from ${rows[mi].file}:${rows[mi].line}`);
+  stopsWith(() => runViews({ s: withRaw(B, raw([groups[0], ...groups])) }), `${at}: a level stands in two lists`);
+});
+
+test('views: the lists by the level\'s length: a text that does not open with the rule of the quarters, a marked time, three marks that are not a quarter, a half and three quarters, a label whose minutes are not the marks\', a label of no length and two lists of one length each stop the build with their own words', () => {
+  const Q = 'quarter_bonus_marks', G = 'ev_gold_runner_times_s', q = views.quarterBonusMarks.rows;
+  const head = settings[Q].raw.slice(0, settings[Q].raw.indexOf(': ') + 2), qg = groupsIn(settings[Q].raw.slice(head.length)), gg = groupsIn(settings[G].raw);
+  const [a, b, c] = qg[0].list.split(', ');
+  const first = (list) => withRaw(Q, `${head}${[`${list} (${qg[0].label})`, ...qg.slice(1).map((g) => g.text)].join('; ')}`);
+  stopsWith(() => runViews({ s: withRaw(Q, `Made here: ${settings[Q].raw}`) }), `${whereOf(Q)}: the text does not open with the rule of the quarters`);
+  for (const list of [`${b}, ${b}, ${c}`, `${a}, ${b}, ${b}`, `${a}, ${b}`]) stopsWith(() => runViews({ s: first(list) }), `${whereOf(Q)}: "${list}" is not a quarter, a half and three quarters of one length`);
+  // the lists of the first two labels changed over: the first label names its minutes, and they are not the marks' now
+  assert.ok(/^\d+ minute\b/.test(qg[0].label) && q[0].levelLength_s !== q[1].levelLength_s);
+  stopsWith(() => runViews({ s: withRaw(Q, `${head}${[`${qg[1].list} (${qg[0].label})`, `${qg[0].list} (${qg[1].label})`, ...qg.slice(2).map((g) => g.text)].join('; ')}`) }), `${whereOf(Q)}: "${qg[0].label}" is ${q[0].levelLength_s} s but its marks are of ${q[1].levelLength_s} s`);
+  stopsWith(() => runViews({ s: withRaw(G, `made ${settings[G].raw}`) }), `${whereOf(G)}: a marked time in "made ${gg[0].list}"`);
+  stopsWith(() => runViews({ s: withRaw(G, [`${gg[0].list} (made here)`, ...gg.slice(1).map((g) => g.text)].join('; ')) }), `${whereOf(G)}: the label "made here" names no length`);
+  stopsWith(() => runViews({ s: withRaw(G, [gg[0], ...gg].map((g) => g.text).join('; ')) }), `${whereOf(G)}: two lists of one length`);
+});
+
+test('views: the ladder of the armour sets\' prices: a ladder that runs down, a step that does not divide it, a last price that is not its top and a last count that is no whole number each stop the build; a ladder of one rung is read; the row\'s note, the catalogue\'s table gone or twice and its column of prices gone stop it with their own words', () => {
+  const P = 'price_armour_sets', v = views.armourSetPrices, at = whereOf(P), place = settingsProv[P];
+  const money = (n) => n.toLocaleString('en-US'), word = /, last ([a-z]+) /.exec(v.raw)[1];
+  const ladder = (from, to, by, w, last) => `${money(from)} to ${money(to)} by ${money(by)}, last ${w} ${money(last)}`;
+  assert.equal(ladder(v.from, v.to, v.by, word, v.lastPrice), v.raw);
+  const noEnd = `${at}: the ladder does not end on the price of its last sets`;
+  stopsWith(() => runViews({ s: withRaw(P, ladder(v.to, v.from, v.by, word, v.from)) }), noEnd);
+  stopsWith(() => runViews({ s: withRaw(P, ladder(v.from, v.to, (v.to - v.from) * 2, word, v.to)) }), noEnd);
+  stopsWith(() => runViews({ s: withRaw(P, ladder(v.from, v.to, v.by, word, v.from)) }), noEnd);
+  const part = Object.keys(NUMBER_WORDS).find((w) => !Number.isInteger(NUMBER_WORDS[w]));
+  stopsWith(() => runViews({ s: withRaw(P, ladder(v.from, v.to, v.by, part, v.to)) }), noEnd);
+  // a ladder from its top to its top is a ladder: its one rung holds the last sets, and the note's count stops it then
+  assert.ok(v.lastCount !== v.prices.length);
+  stopsWith(() => runViews({ s: withRaw(P, ladder(v.to, v.to, v.by, word, v.to)) }), `${at}: the cell gives ${v.lastCount} prices and the note says ${v.prices.length} gold sets`);
+  stopsWith(() => runViews({ plan: planWithLine(place.file, place.line, (l) => l.replace('gold sets.', 'made sets.')) }), `${at}: the row's note does not say "<n> gold sets."`);
+  // the catalogue's table of the sets
+  const cat = prov.armourSetPrices.catalogue, md = sweepPlan.get(cat.file), table = md.tables.find((t) => t.line === cat.line);
+  const head = `${P.replace(/^price_/, '').replace(/_sets$/, '')}_`;
+  assert.ok(v.order.every((id) => id.startsWith(head)));
+  const row = (first) => `| ${[first, ...table.header.slice(1).map(() => 'made')].join(' | ')} |`;
+  const copy = [md.lines[cat.line - 1], md.lines[cat.line]];
+  // a table made here where one row alone is a set is not the sets' table; one whose every row is a set makes two
+  sameValues(runViews({ plan: planWithTail(cat.file, [...copy, row(`${head}made_here`), row('made_here')]) }));
+  stopsWith(() => runViews({ plan: planWithTail(cat.file, [...copy, row(`${head}made_here`)]) }), `view: two tables hold the sets ${head}<name> (${cat.file}:${cat.line}, ${cat.file}:${md.lines.length + 2})`);
+  const price = table.header.find((h) => /^Price\b/.test(h));
+  assert.ok(table.header.indexOf(price) > 0);
+  stopsWith(() => runViews({ plan: planWithLine(cat.file, cat.line, (l) => l.replace(`| ${price} |`, '| Made here |')) }), `view: no table of the plan holds the sets ${head}<name> with a column of prices`);
+  // a column of prices that is the table's first is a column of prices: the build stops on the prices it holds (none), not on the column
+  stopsWith(() => runViews({ plan: planWithLine(cat.file, cat.line, (l) => l.replace(`| ${table.header[0]} |`, '| Price made here |')) }), `${at}: the prices of the cell (${v.prices.join(', ')}) are not the prices of the sets of ${cat.file}:${cat.line} ()`);
+});
+
+test('views: the odds of the war chest that do not add up to the whole stop the build; so do the budgets of the weapon kinds when their table is gone or twice, a kind stands twice, a cell is no number or a kind kept as text has no row', () => {
+  const W = 'war_chest_odds';
+  stopsWith(() => runViews({ s: withRaw(W, `${settings[W].raw}, ${settings[W].raw.split(', ')[0]}`) }), `${whereOf(W)}: the odds do not add up to the whole`);
+  const k = prov.weaponKindBudgets, v = views.weaponKindBudgets, md = sweepPlan.get(k.file), table = md.tables.find((t) => t.line === k.line);
+  const head = /`([a-z]+_)<[a-z]+>`/.exec(table.header[0])[1], first = table.rows[0], lastRow = table.rows[table.rows.length - 1];
+  assert.ok(v.order.every((id) => id.startsWith(head)));
+  const copy = [md.lines[k.line - 1], md.lines[k.line], md.lines[first.line - 1]];
+  // a table made here where one row is no such setting is not the table; a copy of its first row alone makes two
+  sameValues(runViews({ plan: planWithTail(k.file, [...copy, md.lines[first.line - 1].replace(`| ${first.cells[0]} |`, '| made here |')]) }));
+  stopsWith(() => runViews({ plan: planWithTail(k.file, copy) }), `view: two tables hold the settings ${head}<kind> kept as text (${k.file}:${k.line}, ${k.file}:${md.lines.length + 2})`);
+  stopsWith(() => runViews({ plan: planWithLine(k.file, k.line, (l) => l.replace('`', '')) }), 'view: no table holds the budgets of the weapon kinds');
+  stopsWith(() => runViews({ plan: planWithLine(k.file, lastRow.line, (l) => l.replace(`| ${lastRow.cells[0]} |`, `| ${first.cells[0]} |`)) }), `${k.file}:${lastRow.line}: ${v.order[0]} stands twice`);
+  const cells = md.lines[first.line - 1].split(' | ');
+  stopsWith(() => runViews({ plan: planWithLine(k.file, first.line, () => [...cells.slice(0, -1), 'made |'].join(' | ')) }), `${k.file}:${first.line}: the cell "made" of ${table.header[table.header.length - 1]} is not a number`);
+  // a setting of that head made here: one that is no text needs no row, one kept as text does
+  sameValues(runViews({ s: { ...settings, [`${head}made_here`]: { kind: 'number', value: 0, raw: '0' } } }));
+  stopsWith(() => runViews({ s: { ...settings, [`${head}made_here`]: { kind: 'text', raw: 'made here' } } }), `${k.file}:${k.line}: no row for ${head}made_here`);
+});
+
+test('views: the where file: another header, a row short of a column, a plan file that is not read, a table no header opens with, words of no place, a list among several names, a row of several names that says agrees_with, a name that stands twice, <items%> with another place beside it and an agrees_with that names no value each stop the build with their own words; words that open with <cells> give the number after them and the line up to them', () => {
+  const stall = whereRow('frameStallPause');
+  stopsWith(() => runViews({ where: sweepWhere.replace(/^view\t/, 'views\t') }), `${sweepWherePath}: the header must be view, plan_file, pattern, agrees_with`);
+  for (const short of [['', stall[1], stall[2], ''], ['madeHere', '', stall[2], ''], ['madeHere', stall[1], '', '']]) stopsWith(() => runViews({ where: whereWith(short) }), `${lastWhere}: three columns are needed`);
+  stopsWith(() => runViews({ where: whereWith(['madeHere', 'MADE-HERE.md', stall[2], '']) }), `${lastWhere}: the plan file ${sweepDir}/MADE-HERE.md is not read`);
+  stopsWith(() => runViews({ where: whereWith(['table:madeHere', stall[1], 'Made here', '']) }), `${lastWhere}: 0 tables of ${sweepDir}/${stall[1]} open their header with "Made here"; one is needed`);
+  stopsWith(() => runViews({ where: whereWith(['madeHere', stall[1], stall[2].replace('<n>', 'made'), '']) }), `${lastWhere}: the words name no place of a number (<n>, <w>, <list> or <items%>)`);
+  // a row of the plan's own words with <cells> before them, under a name made here
+  const got = runViews({ where: whereWith(['madeHere', stall[1], `<cells>${stall[2]}`, '']) });
+  const p = prov.frameStallPause, line = planLine(p.file, p.line), words = stall[2].replace('<n> s', views.frameStallPause.raw);
+  assert.ok(line.includes(words) && !line.startsWith(words));
+  assert.deepEqual(got.values.prose.madeHere, { unit: 's', raw: line.slice(0, line.indexOf(words) + words.length), readFromProse: true, value: views.frameStallPause.value_s });
+  assert.deepEqual(got.provenance.prose.values.madeHere, { file: p.file, line: p.line, how: `the plan's words "<cells>${stall[2]}" (${lastWhere})`, words });
+  // several names: a list is no number of theirs; the names are as many as the numbers; no agrees_with
+  const listRow = whereRows.map((r) => r.split('\t')).find((r) => !r[0].includes(', ') && r[2].includes('<list>') && views.prose[r[0]].values.length > 2);
+  stopsWith(() => runViews({ where: whereWith(['madeA, madeB', listRow[1], listRow[2].replace('<list>', '<n>, <list>'), '']) }), `${lastWhere}: 2 names for 2 numbers of the words (each <n> or <w>)`);
+  stopsWith(() => runViews({ where: whereWith(['madeA, madeB', stall[1], stall[2], '']) }), `${lastWhere}: 2 names for 1 numbers of the words (each <n> or <w>)`);
+  const several = whereRows.map((r) => r.split('\t')).find((r) => r[0].includes(', '));
+  stopsWith(() => runViews({ where: whereWith([several[0].split(', ').map((n) => `made_${n}`).join(', '), several[1], several[2], 'frameStallPause']) }), `${lastWhere}: a row of several names says no agrees_with`);
+  stopsWith(() => runViews({ where: whereWith(several) }), `${lastWhere}: the view ${several[0].split(', ')[0]} stands twice`);
+  stopsWith(() => runViews({ where: whereWith(stall) }), `${lastWhere}: the view ${stall[0]} stands twice`);
+  const roll = whereRow('drop_chances_roll'), rollLine = whereRows.findIndex((r) => r.split('\t')[0] === roll[0]) + 1, item = views.dropChances.items[0];
+  stopsWith(() => runViews({ where: `${whereRows.map((r, i) => (i === rollLine - 1 ? [roll[0], roll[1], roll[2].replace('<items%>', `${item.word} <n>%, <items%>`), ''].join('\t') : r)).join('\n')}\n` }), `${sweepWherePath} line ${rollLine}: <items%> stands alone in its words`);
+  stopsWith(() => runViews({ where: whereWith(['madeHere', stall[1], `<cells>${stall[2]}`, 'noSuchView']) }), `${lastWhere}: noSuchView is no value of this file`);
+  // the views that need their row: the roll, the table of the speeds, the frame stall (and its unit, where the words stop before it)
+  stopsWith(() => runViews({ where: whereWithout(roll[0]) }), `${sweepWherePath}: no row of items for ${roll[0]}`);
+  stopsWith(() => runViews({ where: whereWithout('table:attackSpeeds') }), `${sweepWherePath}: no row table:attackSpeeds`);
+  const noStall = `${sweepWherePath}: no line of seconds for the view ${stall[0]}`;
+  stopsWith(() => runViews({ where: whereWithout(stall[0]) }), noStall);
+  stopsWith(() => runViews({ where: `${whereRows.map((r) => (r.split('\t')[0] === stall[0] ? [stall[0], stall[1], stall[2].slice(0, stall[2].indexOf('<n>') + '<n>'.length), ''].join('\t') : r)).join('\n')}\n` }), noStall);
+  // a setting made here under the name of a value of the prose
+  const name = Object.keys(views.prose)[0];
+  stopsWith(() => runViews({ s: { ...settings, [name]: { kind: 'number', value: 0, raw: '0' } } }), `${sweepWherePath}: ${name} is a setting of the data; a view of the prose may not take its name`);
+});
+
+test('views: the tactical roll: rows of the pickups that name two shares or a share that is a setting, an item with two rows or another percent in its row, a row of no item, a second item of no row and a roll that does not add up to the whole each stop the build with their own words', () => {
+  const v = views.dropChances, p = prov.dropChances, md = sweepPlan.get(p.file), at = `${p.file}:${p.line}`;
+  const [first, second] = v.items, firstLine = p.rows[first.word];
+  const noName = `${p.file}: the rows of the pickups do not name one share in code marks that is no setting`;
+  stopsWith(() => runViews({ plan: planWithLine(p.file, firstLine, (l) => l.replace(`\`${v.name}\``, '`made_here`')) }), noName);
+  stopsWith(() => runViews({ s: { ...settings, [v.name]: { kind: 'text', raw: 'made here' } } }), noName);
+  const differ = `${at}: "${first.word} ${first.percent}%" and the row of the pickups differ`;
+  stopsWith(() => runViews({ plan: planWithLine(p.file, p.rows[second.word], () => md.lines[firstLine - 1]) }), differ);
+  assert.notEqual(v.none.percent, first.percent);
+  stopsWith(() => runViews({ plan: planWithLine(p.file, firstLine, (l) => l.replace(`${first.percent}% of standard props`, `${v.none.percent}% of standard props`)) }), differ);
+  const notSame = `${at}: the roll and the rows of the pickups do not hold the same items, with one item more for no pickup`;
+  // a table made here with the share's cell of the first item in a row of no item
+  const cell = md.tables.flatMap((t) => t.rows).find((r) => r.line === firstLine).cells.find((c) => c.includes(`\`${v.name}\``));
+  stopsWith(() => runViews({ plan: planWithTail(p.file, ['| Made here | made |', '| --- | --- |', `| Made here | ${cell} |`]) }), notSame);
+  // an item made here at the roll's end, of no share: the roll still adds up, and two items have no row
+  const none = `${v.none.words} ${v.none.percent}%`;
+  assert.ok(md.lines[p.line - 1].includes(none));
+  stopsWith(() => runViews({ plan: planWithLine(p.file, p.line, (l) => l.replace(none, `${none}, made here 0%`)) }), notSame);
+  stopsWith(() => runViews({ plan: planWithLine(p.file, p.line, (l) => l.replace(none, `${v.none.words} ${first.percent}%`)) }), `${at}: the roll does not add up to the whole`);
+});
+
+test('views: the touch stick: a setting that is gone or no word, its line gone or of another shape, a size of another shape or said twice, and a line that opens with another word than the setting\'s each stop the build with their own words; so do a second setting of the boss chest\'s level, its line gone and its row that no longer says the level', () => {
+  const T = 'touch_stick_size', p = prov.touchStickSize, at = `${p.file}:${p.line}`, line = planLine(p.file, p.line);
+  stopsWith(() => runViews({ s: without(settings, T) }), `view: the setting ${T} is not a word`);
+  stopsWith(() => runViews({ s: { ...settings, [T]: { ...settings[T], kind: 'number' } } }), `view: the setting ${T} is not a word`);
+  const open = `- \`${T} = `;
+  assert.ok(line.startsWith(open) && line.endsWith('.'));
+  stopsWith(() => runViews({ plan: planWithLine(p.file, p.line, (l) => l.replace(open, '- `made_here = ')) }), `view: 0 lines open with "${open}"; one is needed`);
+  stopsWith(() => runViews({ plan: planWithLine(p.file, p.line, (l) => l.replace(': radius ', ': made here ')) }), `${at}: the line is not "<word>: radius <mm> (<mm> diameter), equal to <pt> (<px>) radius and <pt> (<px>) diameter on <a device>. ..."`);
+  const shape = 'is not "<word> (<n>x) = <mm> radius (<pt> / <px>)"', lastPart = line.replace(/\.$/, '').split('; ').pop();
+  stopsWith(() => runViews({ plan: planWithLine(p.file, p.line, (l) => l.replace(/\.$/, '; made here.')) }), `${at}: "made here" ${shape}`);
+  stopsWith(() => runViews({ plan: planWithLine(p.file, p.line, (l) => l.replace(/\.$/, `; ${lastPart}.`)) }), `${at}: "${lastPart}" ${shape}`);
+  stopsWith(() => runViews({ s: { ...settings, [T]: { ...settings[T], value: 'made' } } }), `${at}: the line opens with ${settings[T].value}; the setting says made`);
+  // the level of the boss chest
+  const c = views.bossChestOddsFromLevel, cp = prov.bossChestOddsFromLevel, name = c.ofSetting, row = settingsProv[name], stem = name.replace(/\d+$/, '');
+  stopsWith(() => runViews({ s: { ...settings, [`${stem}0`]: { kind: 'text', raw: 'made here' } } }), `view: 2 settings are named ${stem}<n>; one is needed`);
+  stopsWith(() => runViews({ plan: planWithLine(cp.file, cp.line, (l) => l.replace('From level', 'Made level')) }), `view: 0 lines of the plan name ${name} and say "From level <n> of a land"; one is needed`);
+  stopsWith(() => runViews({ plan: planWithLine(row.file, row.line, (l) => l.split(`\`${name}\``).map((x) => x.replace(/from level \d+/g, 'made here')).join(`\`${name}\``)) }), `${row.file}:${row.line}: the row of ${name} does not say "from level <n>"`);
+});
+
+test('views: the table of the speeds: a header whose second cell is not in L/s or whose third or fourth is not in s, a row of another shape or twice, speeds, a tell or a time from rest that are no numbers or too many, words and speeds of two counts, several speeds with no words and brackets of another shape each stop the build with their own words', () => {
+  const p = prov.attackSpeeds, v = views.attackSpeeds, md = sweepPlan.get(p.file);
+  const cellAt = (n, i, f) => planWithLine(p.file, n, (l) => { const c = l.split(' | '); c[i] = f(c[i]); return c.join(' | '); });
+  for (const i of [1, 2, 3]) stopsWith(() => runViews({ plan: cellAt(p.line, i, (c) => c.replace(/\((L\/s|s)\)$/, '(made)')) }), `${p.file}:${p.line}: the header's second cell is not in L/s, or its third and fourth are not in s`);
+  const words = v.order.find((n) => v.classes[n].labels), plain = v.order.find((n) => !v.classes[n].labels && v.classes[n].needFromRest_s !== null), bracket = v.order.find((n) => v.classes[n].inBrackets);
+  const at = (n) => `${p.file}:${p.rows[n]}`;
+  const noNumbers = (n) => `${at(n)}: the speeds, the tell or the time from rest are not numbers`;
+  // of the speeds of the row with words, the last made no number
+  stopsWith(() => runViews({ plan: cellAt(p.rows[words], 1, (c) => [...c.split(' / ').slice(0, -1), 'made'].join(' / ')) }), noNumbers(words));
+  stopsWith(() => runViews({ plan: cellAt(p.rows[plain], 1, () => 'made') }), noNumbers(plain));
+  stopsWith(() => runViews({ plan: cellAt(p.rows[plain], 2, () => 'made') }), noNumbers(plain));
+  stopsWith(() => runViews({ plan: cellAt(p.rows[plain], 2, (c) => `${c} / ${c}`) }), noNumbers(plain));
+  stopsWith(() => runViews({ plan: cellAt(p.rows[plain], 3, (c) => `${c} / ${c}`) }), noNumbers(plain));
+  const twice = 'is not "<name>[: <words>] [(<a measure>)]", or stands twice';
+  stopsWith(() => runViews({ plan: cellAt(p.rows[plain], 0, () => '| Made (here') }), `${at(plain)}: "Made (here" ${twice}`);
+  stopsWith(() => runViews({ plan: planWithLine(p.file, p.rows[v.order[1]], () => md.lines[p.rows[v.order[0]] - 1]) }), `${at(v.order[1])}: "${v.classes[v.order[0]].row}" ${twice}`);
+  stopsWith(() => runViews({ plan: cellAt(p.rows[words], 1, (c) => c.split(' / ')[0]) }), `${at(words)}: ${v.classes[words].labels.length} words and 1 speeds`);
+  stopsWith(() => runViews({ plan: cellAt(p.rows[plain], 1, (c) => `${c} / ${c}`) }), `${at(plain)}: several speeds and no words for them`);
+  stopsWith(() => runViews({ plan: cellAt(p.rows[bracket], 0, (c) => c.replace(/\(.*\)$/, '(made here)')) }), `${at(bracket)}: the brackets "made here" are not "<n> <unit> <word>"`);
+});
+
+test('boss helper caps, made-up: the record is the one the line\'s own section names nearest above the line, the file\'s first line among them, never a line under the next heading or over the last; a role twice, a role of no cap and a cap of no boss card each stop the build with their own words', () => {
+  // a plan made here: no file, role, record or number of the game
+  const F = 'made-up/A.md', name = 'boss_helper_cap', S = { [name]: {} };
+  const cards = { L1: [{ name: 'a', role: 'Alpha' }, { name: 'g', giantOf: 'made' }], L2: [{ name: 'b', role: 'Beta' }] };
+  const LINES = ['Decision records: D2.', '', '## Made', '', 'Decision records: D9.', 'Decision records: D1 and D2.', '', `The helpers (\`${name}\`): Alpha 1; Beta 2. A stronger form keeps the same cap.`, '', '| D2 | Helpers by role with caps (1, 2) | made |'];
+  const caps = (lines = LINES, c = cards, s = S) => readBossHelperCaps(new Map([[F, parseMd(lines.join('\n'))]]), s, c);
+  const at = (n, f) => LINES.map((l, i) => (i === n - 1 ? f(l) : l));
+  const value = { ofSetting: name, order: ['Alpha', 'Beta'], caps: { Alpha: 1, Beta: 2 }, strongerFormKeepsCap: true, record: 'D2' };
+  // two lines of the section name records: the nearer one counts
+  assert.deepEqual(caps().value, value);
+  assert.deepEqual({ file: caps().provenance.file, line: caps().provenance.line, agreesWith: caps().provenance.agreesWith }, { file: F, line: 8, agreesWith: { file: F, line: 10, record: 'D2' } });
+  const notNamed = (n) => `${F}:${n}: the section of ${name} does not name the decision record D2 (${F}:${n + 2})`;
+  stopsWith(() => caps(at(6, () => 'Decision records: D9.').map((l, i) => (i === 4 ? 'Decision records: D2.' : l))), notNamed(8));
+  // no line of the section names a record: the line over the heading is another section's
+  stopsWith(() => caps(LINES.map((l, i) => (i === 4 || i === 5 ? '' : l))), notNamed(8));
+  // the line that names the record is the file's first
+  assert.deepEqual(caps(LINES.slice(5)).value, value);
+  // a heading right under the line opens another section, and its records are not the line's
+  assert.deepEqual(caps([...LINES.slice(0, 8), '## Made below', 'Decision records: D9.', ...LINES.slice(9)]).value, value);
+  stopsWith(() => caps(LINES, cards, {}), `view: the data holds no setting ${name}`);
+  stopsWith(() => caps(at(8, (l) => l.replace('Beta 2.', 'Beta 2; Alpha 3.'))), `${F}:8: the role Alpha stands twice in the list of ${name}`);
+  stopsWith(() => caps(LINES, { ...cards, L3: [{ name: 'c', role: 'Gamma' }] }), `${F}:8: the roles of ${name} are not the roles of the boss cards (no cap: Gamma; no boss card: none)`);
+  stopsWith(() => caps(LINES, { L1: cards.L1 }), `${F}:8: the roles of ${name} are not the roles of the boss cards (no cap: none; no boss card: Beta)`);
+  stopsWith(() => caps([...LINES, LINES[9]]), `${F}: 2 rows of a decision record say "Helpers by role with caps (<list>)"; one is needed`);
+  stopsWith(() => caps(at(10, (l) => l.replace('(1, 2)', '(1, 3)'))), `${F}:8 says Alpha 1, Beta 2 and D2 of ${F}:10 says 1, 3: the two lines of ${name} differ`);
+  stopsWith(() => caps(at(8, (l) => l.replace(' A stronger form keeps the same cap.', ''))), `${F}:8: the line of ${name} no longer says "A stronger form keeps the same cap."`);
+  stopsWith(() => caps(at(8, (l) => l.replace(`(\`${name}\`)`, '(made)'))), `view: 0 lines of the plan name ${name} in brackets and list "<Role> <n>; ..."; one is needed`);
 });

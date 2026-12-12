@@ -5,25 +5,25 @@
 // are his alone and are written here.
 // His order (I: W1, W3, W2. II: W4, W2, W5. III: W1, W5, W6), his fallback (W1), his signature (W6), his mount
 // and the land he opens are read from his section of the plan (numbers.ts, lordSection).
-import type { Ctx, DangerMarkKind, Hazard, Shape, Tick, Vec } from '../../contract/index';
+import type { BoxShape, Ctx, DangerMarkKind, Hazard, Tick, Vec } from '../../contract/index';
 import { boltCard, callCard, classOf, fanCard, nameOf, stampCard, timesOf } from './cards';
 import { frontFoot, helperBodies, holdInRing, laid, lay, moment, paceHelper, printLane, runs, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, head, laneBox, rad, toWall, unitOf } from './geometry';
-import { PLACE, lordHelpers, measure, named } from './numbers';
+import { keyed, lordHelpers, named } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const WARDEN_LAND = 2;
 
-/** A stretch of a lane from a point along an aim, its ends square as far as the contract's shapes go (geometry.ts, head). */
-function stretch(from: Vec, aim: number, length: number, wide: number): Shape {
-  return head(from, aim, length, wide, length, length);
+/** A stretch of a lane from a point along an aim, its ends square: the contract's box (geometry.ts, laneBox). */
+function stretch(from: Vec, aim: number, length: number, wide: number): BoxShape {
+  return laneBox(from, aim, length, wide);
 }
 
 /**
  * Lay a stretch as a mark of a card, its rectangle carried in the hazard's mark as a box of the family the
- * card's Tell names (frame.ts, printLane; the STAND-IN of the lead's rule of Dec 3, 2026, 5:27 PM MT: what
- * is told and what hurts is the capsule inside the rectangle, the rectangle is the paint's).
+ * card's Tell names (frame.ts, printLane): what is told and what hurts is that same rectangle (geometry.ts,
+ * laneBox; the keeper's row O823).
  */
 function layStretch(c: CardCtx, card: LordCard, family: DangerMarkKind, from: Vec, aim: number, length: number, wide: number, strikeAt: Tick, of: number): Hazard {
   const h = lay(c, card, stretch(from, aim, length, wide), strikeAt, of);
@@ -38,16 +38,16 @@ function layStretch(c: CardCtx, card: LordCard, family: DangerMarkKind, from: Ve
 function antlerRush(code: string, heading: string): LordCard {
   const far = named(heading, 'When', 'to_L');
   // "Paired fork-shaped chevrons run inside a 1.8 L strip. In the last 1.25 L the strip flares into a fork
-  // 2.4 L across: two 0.45 L tips with a 1.5 L notch between them" (THE SEAM OF THE DATA: the Tell's lengths
-  // have no names; they are read by their place in the plan's words).
-  const wide = measure(heading, 'Tell', 'L', PLACE.FIRST);
-  const forkL = measure(heading, 'Tell', 'L', PLACE.SECOND);
-  const tip = measure(heading, 'Tell', 'L', PLACE.FOURTH);
-  const notch = measure(heading, 'Tell', 'L', PLACE.FIFTH);
+  // 2.4 L across: two 0.45 L tips with a 1.5 L notch between them" (the card's keys `wide_L`,
+  // `fork_L`, `tip_L` and `notch_L`).
+  const wide = keyed(heading, 'wide_L');
+  const forkL = keyed(heading, 'fork_L');
+  const tip = keyed(heading, 'tip_L');
+  const notch = keyed(heading, 'notch_L');
   const depth = named(heading, 'Strike', 'deep_L');
-  // "travels at 4.5 L per 0.65 s": the Strike's second length over its second time (its first length is the
+  // "travels at 4.5 L per 0.65 s": the card's keys `pace_L` and `pace_s` (the Strike's first length is the
   // head's depth and its first time the longest strike).
-  const pace = measure(heading, 'Strike', 'L', PLACE.SECOND) / measure(heading, 'Strike', 's', PLACE.SECOND);
+  const pace = keyed(heading, 'pace_L') / keyed(heading, 'pace_s');
   // "Set the end to 4.5 L or the first rim stop, whichever is nearer": his body stops inside the wall.
   const travelOf = (c: CardCtx): number => {
     const ring = c.fight.ring!;
@@ -137,15 +137,15 @@ function antlerRush(code: string, heading: string): LordCard {
  */
 function crownInTheOak(code: string, heading: string): LordCard {
   // "angle two 0.8 L ground branches 45 degrees apart, each up to 4.8 L. Their shared root knot (radius
-  // 0.65 L) pulses only on launch" (THE SEAM OF THE DATA: the branch's width and the angle have no names).
-  const wide = measure(heading, 'When', 'L', PLACE.FIRST);
-  const apart = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
+  // 0.65 L) pulses only on launch" (the card's keys `wide_L` and `apart_deg`).
+  const wide = keyed(heading, 'wide_L');
+  const apart = rad(keyed(heading, 'apart_deg'));
   const long = named(heading, 'When', 'to_L');
   const knot = named(heading, 'When', 'radius_L');
   const depth = named(heading, 'Strike', 'deep_L');
-  // "launch at 4.8 L per 0.80 s": the Strike's second length over its third time (its first length is the
+  // "launch at 4.8 L per 0.80 s": the card's keys `pace_L` and `pace_s` (the Strike's first length is the
   // fronts' depth; its first time is the longest strike and its second the launch's instant).
-  const pace = measure(heading, 'Strike', 'L', PLACE.SECOND) / measure(heading, 'Strike', 's', PLACE.THIRD);
+  const pace = keyed(heading, 'pace_L') / keyed(heading, 'pace_s');
   const aimOf = (c: CardCtx, side: number): number => c.own.aim + (side * apart) / 2;
   return {
     code,
@@ -233,9 +233,9 @@ export function warden(ctx: Ctx, section: LordSection, kit: LordKit): Lord {
   const trail = boltCard('W5', w5, {
     long: named(w5, 'Tell', 'to_L'),
     wide: named(w5, 'Tell', 'wide_L'),
-    // "runs at a fixed pace of 6.0 L per 0.50 s": the Strike's one length over its second time (THE SEAM OF
-    // THE DATA: neither has a name).
-    pace: measure(w5, 'Strike', 'L', PLACE.FIRST) / measure(w5, 'Strike', 's', PLACE.SECOND),
+    // "runs at a fixed pace of 6.0 L per 0.50 s": the length of the pace over its time (the card's keys
+    // `pace_L` and `pace_s`).
+    pace: keyed(w5, 'pace_L') / keyed(w5, 'pace_s'),
     // The card gives the front no depth of its own: lord_moving_head_depth_L (l.28).
     depth: kit.headDepthL,
   });
@@ -254,11 +254,11 @@ export function warden(ctx: Ctx, section: LordSection, kit: LordKit): Lord {
       // PICK (W2 names no point the fan is drawn from): his front foot, as V1's fan is (l.66), so that the
       // pocket "under the haft" is floor in front of his body and not the body itself.
       W2: fanCard('W2', w2, 1, {
-        // "Within 2.5 L" and "the outer 1.05 L to 2.5 L of a 100-degree sweep" (THE SEAM OF THE DATA: the
-        // range and the near edge have no names).
-        within: measure(w2, 'When', 'L', PLACE.FIRST),
+        // "Within 2.5 L" and "the outer 1.05 L to 2.5 L of a 100-degree sweep" (the card's keys
+        // `within_L` and `inner_L`).
+        within: keyed(w2, 'within_L'),
         full: rad(named(w2, 'Tell', 'angle_deg')),
-        inner: measure(w2, 'Tell', 'L', PLACE.FIRST),
+        inner: keyed(w2, 'inner_L'),
         reach: named(w2, 'Tell', 'to_L'),
         strikeS: named(w2, 'Strike', 'duration_s'),
         // The hooked fan is PRINTED, whole, from the tell's first tick to the hook's last live tick, under the

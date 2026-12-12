@@ -1,0 +1,163 @@
+{
+ "made": "python3 tests/world/light/dev/words-leaf.py out/work/light/wd --see tests/world/light/dev/see-words.txt",
+ "stills": "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-death.json --to 13300 --cost 0 --words brightness-lowest,flashing-reduced,flashing-off,quality-medium,quality-low --out out/work/light/wd",
+ "ride": "replays/la1-1-death.json",
+ "toStep": 13300,
+ "tick": 13060,
+ "window": [
+  1920,
+  1080
+ ],
+ "r2": "the page's stand-in",
+ "drawing": "software (SwiftShader)",
+ "crop": [
+  420,
+  540,
+  1200,
+  980
+ ],
+ "noWord": {
+  "lights": 4,
+  "shadows": 60,
+  "theLightAddsOverTheGame": {
+   "shareOfViewBrighter": 0.185,
+   "shareBrighterBy8OrMore": 0.129,
+   "meanBrighterOf255": 3.28,
+   "mostBrighterOf255": 38
+  }
+ },
+ "ways": [
+  {
+   "name": "brightness-lowest",
+   "words": {
+    "brightnessPct": 25
+   },
+   "sceneTook": [
+    "vfx_brightness_pct",
+    "flashing"
+   ],
+   "lights": 4,
+   "shadows": 60,
+   "sha256": "0cbe762c70be44f42dc7eb679f57ba31fb95fde1e927d2cfc851cc3890236c1b",
+   "theLightAddsOverTheGameUnderTheSameWord": {
+    "shareOfViewBrighter": 0.159,
+    "shareBrighterBy8OrMore": 0.039,
+    "meanBrighterOf255": 0.83,
+    "mostBrighterOf255": 10
+   },
+   "pxOfTheGameAsItIsMovedByTheWordAlone": 0.0195,
+   "sameBytesAsTheLightWithNoWord": false,
+   "sameBytesAsTheNamedFallback": false,
+   "pxThatDifferFromTheNamedFallback": 353857,
+   "meanAddedOfTheMeanWithNoWord": 0.253
+  },
+  {
+   "name": "flashing-reduced",
+   "words": {
+    "flashing": "reduced"
+   },
+   "sceneTook": [
+    "vfx_brightness_pct",
+    "flashing"
+   ],
+   "lights": 4,
+   "shadows": 60,
+   "sha256": "c7ce3042743d6e6da9b763c2d1e072a563e762d7e45e2f3c6ce882f69f44196d",
+   "theLightAddsOverTheGameUnderTheSameWord": {
+    "shareOfViewBrighter": 0.166,
+    "shareBrighterBy8OrMore": 0.074,
+    "meanBrighterOf255": 1.1,
+    "mostBrighterOf255": 13
+   },
+   "pxOfTheGameAsItIsMovedByTheWordAlone": 0.0155,
+   "sameBytesAsTheLightWithNoWord": false,
+   "sameBytesAsTheNamedFallback": false,
+   "pxThatDifferFromTheNamedFallback": 364083,
+   "meanAddedOfTheMeanWithNoWord": 0.335
+  },
+  {
+   "name": "flashing-off",
+   "words": {
+    "flashing": "off"
+   },
+   "sceneTook": [
+    "vfx_brightness_pct",
+    "flashing"
+   ],
+   "lights": 0,
+   "shadows": 60,
+   "sha256": "a1a2f5ec1fe59a930302d59b048ecc2ec344570730e6aace7daccddd9edd4b67",
+   "theLightAddsOverTheGameUnderTheSameWord": {
+    "shareOfViewBrighter": 0.0,
+    "shareBrighterBy8OrMore": 0.0,
+    "meanBrighterOf255": 0.0,
+    "mostBrighterOf255": 4
+   },
+   "pxOfTheGameAsItIsMovedByTheWordAlone": 0.0184,
+   "sameBytesAsTheLightWithNoWord": false,
+   "sameBytesAsTheNamedFallback": false,
+   "pxThatDifferFromTheNamedFallback": 38146,
+   "meanAddedOfTheMeanWithNoWord": 0.0
+  },
+  {
+   "name": "quality-medium",
+   "words": {
+    "quality": "medium"
+   },
+   "sceneTook": [
+    "vfx_brightness_pct",
+    "flashing"
+   ],
+   "lights": 4,
+   "shadows": 60,
+   "sha256": "6128bb071468ae0a376f748564da0d8f02befd2cac327134b0c834d0a5609d30",
+   "theLightAddsOverTheGameUnderTheSameWord": {
+    "shareOfViewBrighter": 0.185,
+    "shareBrighterBy8OrMore": 0.129,
+    "meanBrighterOf255": 3.28,
+    "mostBrighterOf255": 38
+   },
+   "pxOfTheGameAsItIsMovedByTheWordAlone": 0.0,
+   "sameBytesAsTheLightWithNoWord": true,
+   "sameBytesAsTheNamedFallback": false,
+   "pxThatDifferFromTheNamedFallback": 391847,
+   "meanAddedOfTheMeanWithNoWord": 1.0
+  },
+  {
+   "name": "quality-low",
+   "words": {
+    "quality": "low"
+   },
+   "sceneTook": [
+    "vfx_brightness_pct",
+    "flashing"
+   ],
+   "lights": 0,
+   "shadows": 60,
+   "sha256": "e7bc5e53221aa185c56987376d891b4c153b1be939b087f70144babd9d176eba",
+   "theLightAddsOverTheGameUnderTheSameWord": {
+    "shareOfViewBrighter": 0.0,
+    "shareBrighterBy8OrMore": 0.0,
+    "meanBrighterOf255": 0.0,
+    "mostBrighterOf255": 4
+   },
+   "pxOfTheGameAsItIsMovedByTheWordAlone": 0.0,
+   "sameBytesAsTheLightWithNoWord": false,
+   "sameBytesAsTheNamedFallback": true,
+   "pxThatDifferFromTheNamedFallback": 0,
+   "meanAddedOfTheMeanWithNoWord": 0.0
+  }
+ ],
+ "label": "MEASURED on these stills: one state, one window, software drawing. A share is of the whole view.",
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - what the player's settings take away from the light, Effect brightness, Flashing, Graphics quality - 2424x2044.jpg",
+   "bytes": 1839504,
+   "quality": 90,
+   "size": [
+    2424,
+    2044
+   ]
+  }
+ ]
+}

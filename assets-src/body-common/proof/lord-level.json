@@ -8,38 +8,38 @@
  "keptAlive": true,
  "windows": {
   "wide": {
-   "tree": "12710a9d34e672cf899cb530d0d508052677aaef",
-   "main": "988badfc",
+   "tree": "16dba55d0a74fd2d21327e11b56d6aacd44548b9",
+   "main": "caf5e0f3",
    "width": 1920,
    "height": 1080,
    "basePxPerL": 80,
-   "fightFirstTick": 63842,
-   "dyingFromTick": 78549,
-   "steps": 269,
+   "fightFirstTick": 62658,
+   "dyingFromTick": 86250,
+   "steps": 439,
    "stills": [
     {
      "phase": 1,
      "step": "entry",
      "open": false,
-     "tick": 63844,
-     "since": 63842,
+     "tick": 62660,
+     "since": 62658,
      "card": "",
      "key": "entry-1",
      "flash": false,
      "pxPerL": 79.9708,
      "footPx": [
-      954.36,
-      -7.55
+      939.91,
+      10.24
      ],
      "heightPx": 234.87,
-     "topPx": -242.42
+     "topPx": -224.63
     },
     {
      "phase": 1,
      "step": "approach",
      "open": false,
-     "tick": 64024,
-     "since": 64022,
+     "tick": 62840,
+     "since": 62838,
      "card": "",
      "key": "p1-flinch-1",
      "flash": true,
@@ -55,144 +55,144 @@
      "phase": 1,
      "step": "tell",
      "open": false,
-     "tick": 64038,
-     "since": 64036,
+     "tick": 62854,
+     "since": 62852,
      "card": "V1",
      "key": "p1-v1-tell-1",
      "flash": false,
      "pxPerL": 64,
      "footPx": [
       960,
-      316.73
+      319.68
      ],
-     "heightPx": 153.05,
-     "topPx": 163.67
+     "heightPx": 176.4,
+     "topPx": 143.28
     },
     {
      "phase": 1,
      "step": "strike",
      "open": false,
-     "tick": 64125,
-     "since": 64123,
+     "tick": 62941,
+     "since": 62939,
      "card": "V1",
      "key": "p1-v1-strike-1",
      "flash": false,
      "pxPerL": 64,
      "footPx": [
       960,
-      316.73
+      319.68
      ],
      "heightPx": 142.65,
-     "topPx": 174.08
+     "topPx": 177.03
     },
     {
      "phase": 1,
      "step": "recovery",
      "open": false,
-     "tick": 64146,
-     "since": 64144,
+     "tick": 62962,
+     "since": 62960,
      "card": "V1",
      "key": "p1-v1-rec-1",
      "flash": false,
      "pxPerL": 64,
      "footPx": [
       960,
-      316.73
+      319.68
      ],
      "heightPx": 137.33,
-     "topPx": 179.39
+     "topPx": 182.35
     },
     {
      "phase": 1,
      "step": "rest",
      "open": false,
-     "tick": 64205,
-     "since": 64203,
+     "tick": 63021,
+     "since": 63019,
      "card": "",
      "key": "p1-rest-1",
      "flash": false,
      "pxPerL": 64,
      "footPx": [
       960,
-      316.73
+      319.68
      ],
      "heightPx": 171.55,
-     "topPx": 145.18
+     "topPx": 148.13
     },
     {
      "phase": 1,
      "step": "recovery",
      "open": true,
-     "tick": 64543,
-     "since": 64541,
+     "tick": 63381,
+     "since": 63379,
      "card": "V2",
      "key": "p1-v2-recopen-1",
      "flash": false,
      "pxPerL": 64,
      "footPx": [
       960,
-      316.73
+      319.68
      ],
      "heightPx": 144.73,
-     "topPx": 172.0
+     "topPx": 174.95
     },
     {
      "phase": 2,
      "step": "break",
      "open": false,
-     "tick": 68786,
-     "since": 68774,
+     "tick": 70554,
+     "since": 70542,
      "card": "",
      "key": "gate1-1",
      "flash": false,
      "pxPerL": 64,
      "footPx": [
       960,
-      313.69
+      316.35
      ],
      "heightPx": 175.71,
-     "topPx": 137.98
+     "topPx": 140.64
     },
     {
      "phase": 2,
      "step": "break",
      "open": false,
-     "tick": 68834,
-     "since": 68774,
+     "tick": 70602,
+     "since": 70542,
      "card": "",
      "key": "gate1-2",
      "flash": false,
      "pxPerL": 64,
      "footPx": [
       960,
-      301.56
+      303.04
      ],
      "heightPx": 176.4,
-     "topPx": 125.16
+     "topPx": 126.64
     },
     {
      "phase": 2,
      "step": "break",
      "open": false,
-     "tick": 68882,
-     "since": 68774,
+     "tick": 70650,
+     "since": 70542,
      "card": "",
      "key": "gate1-3",
      "flash": false,
      "pxPerL": 64,
      "footPx": [
       960,
-      289.43
+      289.73
      ],
      "heightPx": 184.5,
-     "topPx": 104.94
+     "topPx": 105.23
     },
     {
      "phase": 2,
      "step": "tell",
      "open": false,
-     "tick": 68896,
-     "since": 68894,
+     "tick": 70664,
+     "since": 70662,
      "card": "V3",
      "key": "p2-v3-tell-1",
      "flash": true,
@@ -208,8 +208,8 @@
      "phase": 2,
      "step": "strike",
      "open": false,
-     "tick": 68971,
-     "since": 68969,
+     "tick": 70739,
+     "since": 70737,
      "card": "V3",
      "key": "p2-v3-strike-1",
      "flash": false,
@@ -225,8 +225,8 @@
      "phase": 2,
      "step": "recovery",
      "open": false,
-     "tick": 68992,
-     "since": 68990,
+     "tick": 70760,
+     "since": 70758,
      "card": "V3",
      "key": "p2-v3-rec-1",
      "flash": false,
@@ -242,8 +242,8 @@
      "phase": 2,
      "step": "rest",
      "open": false,
-     "tick": 69050,
-     "since": 69048,
+     "tick": 70818,
+     "since": 70816,
      "card": "",
      "key": "p2-flinch-2",
      "flash": false,
@@ -259,8 +259,8 @@
      "phase": 2,
      "step": "recovery",
      "open": true,
-     "tick": 69492,
-     "since": 69490,
+     "tick": 71239,
+     "since": 71237,
      "card": "V2",
      "key": "p2-v2-recopen-1",
      "flash": false,
@@ -276,8 +276,8 @@
      "phase": 3,
      "step": "break",
      "open": false,
-     "tick": 73716,
-     "since": 73704,
+     "tick": 78444,
+     "since": 78432,
      "card": "",
      "key": "gate2-1",
      "flash": false,
@@ -293,8 +293,8 @@
      "phase": 3,
      "step": "break",
      "open": false,
-     "tick": 73764,
-     "since": 73704,
+     "tick": 78492,
+     "since": 78432,
      "card": "",
      "key": "gate2-2",
      "flash": false,
@@ -310,8 +310,8 @@
      "phase": 3,
      "step": "break",
      "open": false,
-     "tick": 73812,
-     "since": 73704,
+     "tick": 78540,
+     "since": 78432,
      "card": "",
      "key": "gate2-3",
      "flash": false,
@@ -327,8 +327,8 @@
      "phase": 3,
      "step": "tell",
      "open": false,
-     "tick": 73826,
-     "since": 73824,
+     "tick": 78554,
+     "since": 78552,
      "card": "V5",
      "key": "p3-v5-tell-1",
      "flash": true,
@@ -344,8 +344,8 @@
      "phase": 3,
      "step": "strike",
      "open": false,
-     "tick": 73901,
-     "since": 73899,
+     "tick": 78629,
+     "since": 78627,
      "card": "V5",
      "key": "p3-v5-strike-1",
      "flash": false,
@@ -361,8 +361,8 @@
      "phase": 3,
      "step": "recovery",
      "open": false,
-     "tick": 73925,
-     "since": 73923,
+     "tick": 78653,
+     "since": 78651,
      "card": "V5",
      "key": "p3-v5-rec-1",
      "flash": false,
@@ -378,25 +378,25 @@
      "phase": 3,
      "step": "rest",
      "open": false,
-     "tick": 73983,
-     "since": 73981,
+     "tick": 78711,
+     "since": 78709,
      "card": "",
-     "key": "p3-flinch-1",
+     "key": "p3-flinch-2",
      "flash": false,
      "pxPerL": 64,
      "footPx": [
       960,
       286.4
      ],
-     "heightPx": 127.62,
-     "topPx": 158.78
+     "heightPx": 106.81,
+     "topPx": 179.59
     },
     {
      "phase": 3,
      "step": "recovery",
      "open": true,
-     "tick": 74336,
-     "since": 74334,
+     "tick": 79065,
+     "since": 79063,
      "card": "V4",
      "key": "p3-v4-recopen-1",
      "flash": false,
@@ -412,156 +412,156 @@
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 78558,
-     "since": 78549,
+     "tick": 86259,
+     "since": 86250,
      "card": "",
      "key": "death-1",
      "flash": false,
      "pxPerL": 64,
      "footPx": [
       960,
-      606.4
+      286.4
      ],
      "heightPx": 85.08,
-     "topPx": 521.32
+     "topPx": 201.32
     },
     {
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 78594,
-     "since": 78549,
+     "tick": 86295,
+     "since": 86250,
      "card": "",
      "key": "death-2",
      "flash": false,
      "pxPerL": 64,
      "footPx": [
       960,
-      606.4
+      286.4
      ],
      "heightPx": 102.19,
-     "topPx": 504.21
+     "topPx": 184.21
     },
     {
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 78621,
-     "since": 78549,
+     "tick": 86322,
+     "since": 86250,
      "card": "",
      "key": "death-3",
      "flash": false,
      "pxPerL": 64,
      "footPx": [
       960,
-      606.4
+      286.4
      ],
      "heightPx": 85.31,
-     "topPx": 521.09
+     "topPx": 201.09
     },
     {
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 78657,
-     "since": 78549,
+     "tick": 86358,
+     "since": 86250,
      "card": "",
      "key": "death-4",
      "flash": false,
      "pxPerL": 64,
      "footPx": [
       960,
-      606.4
+      286.4
      ],
      "heightPx": 81.84,
-     "topPx": 524.56
+     "topPx": 204.56
     },
     {
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 78684,
-     "since": 78549,
+     "tick": 86385,
+     "since": 86250,
      "card": "",
      "key": "death-5",
      "flash": false,
      "pxPerL": 64,
      "footPx": [
       960,
-      606.4
+      286.4
      ],
      "heightPx": 73.98,
-     "topPx": 532.42
+     "topPx": 212.42
     },
     {
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 78720,
-     "since": 78549,
+     "tick": 86421,
+     "since": 86250,
      "card": "",
      "key": "death-6",
      "flash": false,
      "pxPerL": 64,
      "footPx": [
       960,
-      606.4
+      286.4
      ],
      "heightPx": 35.6,
-     "topPx": 570.8
+     "topPx": 250.8
     }
    ]
   },
   "ipad": {
-   "tree": "12710a9d34e672cf899cb530d0d508052677aaef",
-   "main": "988badfc",
+   "tree": "16dba55d0a74fd2d21327e11b56d6aacd44548b9",
+   "main": "caf5e0f3",
    "width": 2048,
    "height": 1536,
    "basePxPerL": 98.53444594169613,
-   "fightFirstTick": 62805,
-   "dyingFromTick": 86370,
-   "steps": 446,
+   "fightFirstTick": 62613,
+   "dyingFromTick": 86277,
+   "steps": 449,
    "stills": [
     {
      "phase": 1,
      "step": "entry",
      "open": false,
-     "tick": 62807,
-     "since": 62805,
+     "tick": 62615,
+     "since": 62613,
      "card": "",
      "key": "entry-1",
      "flash": false,
      "pxPerL": 98.5174,
      "footPx": [
-      1029.27,
-      101.54
+      1001.61,
+      136.23
      ],
      "heightPx": 289.34,
-     "topPx": -187.8
+     "topPx": -153.11
     },
     {
      "phase": 1,
      "step": "approach",
      "open": false,
-     "tick": 62987,
-     "since": 62985,
+     "tick": 62795,
+     "since": 62793,
      "card": "",
-     "key": "p1-move-1",
+     "key": "p1-move-2",
      "flash": false,
      "pxPerL": 88.0734,
      "footPx": [
       1024,
       447.41
      ],
-     "heightPx": 226.85,
-     "topPx": 220.56
+     "heightPx": 231.62,
+     "topPx": 215.79
     },
     {
      "phase": 1,
      "step": "tell",
      "open": false,
-     "tick": 63001,
-     "since": 62999,
+     "tick": 62809,
+     "since": 62807,
      "card": "V1",
      "key": "p1-v1-tell-1",
      "flash": true,
@@ -570,15 +570,15 @@
       1024,
       489.69
      ],
-     "heightPx": 210.62,
-     "topPx": 279.06
+     "heightPx": 242.76,
+     "topPx": 246.93
     },
     {
      "phase": 1,
      "step": "strike",
      "open": false,
-     "tick": 63088,
-     "since": 63086,
+     "tick": 62896,
+     "since": 62894,
      "card": "V1",
      "key": "p1-v1-strike-1",
      "flash": false,
@@ -594,8 +594,8 @@
      "phase": 1,
      "step": "recovery",
      "open": false,
-     "tick": 63109,
-     "since": 63107,
+     "tick": 62917,
+     "since": 62915,
      "card": "V1",
      "key": "p1-v1-rec-1",
      "flash": false,
@@ -611,8 +611,8 @@
      "phase": 1,
      "step": "rest",
      "open": false,
-     "tick": 63190,
-     "since": 63188,
+     "tick": 62998,
+     "since": 62996,
      "card": "",
      "key": "p1-rest-1",
      "flash": false,
@@ -628,8 +628,8 @@
      "phase": 1,
      "step": "recovery",
      "open": true,
-     "tick": 63550,
-     "since": 63548,
+     "tick": 63358,
+     "since": 63356,
      "card": "V2",
      "key": "p1-v2-recopen-1",
      "flash": false,
@@ -645,8 +645,8 @@
      "phase": 2,
      "step": "break",
      "open": false,
-     "tick": 70787,
-     "since": 70775,
+     "tick": 70545,
+     "since": 70533,
      "card": "",
      "key": "gate1-1",
      "flash": false,
@@ -662,8 +662,8 @@
      "phase": 2,
      "step": "break",
      "open": false,
-     "tick": 70835,
-     "since": 70775,
+     "tick": 70593,
+     "since": 70533,
      "card": "",
      "key": "gate1-2",
      "flash": false,
@@ -679,8 +679,8 @@
      "phase": 2,
      "step": "break",
      "open": false,
-     "tick": 70883,
-     "since": 70775,
+     "tick": 70641,
+     "since": 70533,
      "card": "",
      "key": "gate1-3",
      "flash": false,
@@ -696,8 +696,8 @@
      "phase": 2,
      "step": "tell",
      "open": false,
-     "tick": 70897,
-     "since": 70895,
+     "tick": 70655,
+     "since": 70653,
      "card": "V3",
      "key": "p2-v3-tell-1",
      "flash": true,
@@ -713,8 +713,8 @@
      "phase": 2,
      "step": "strike",
      "open": false,
-     "tick": 70972,
-     "since": 70970,
+     "tick": 70730,
+     "since": 70728,
      "card": "V3",
      "key": "p2-v3-strike-1",
      "flash": false,
@@ -730,8 +730,8 @@
      "phase": 2,
      "step": "recovery",
      "open": false,
-     "tick": 70993,
-     "since": 70991,
+     "tick": 70751,
+     "since": 70749,
      "card": "V3",
      "key": "p2-v3-rec-1",
      "flash": false,
@@ -747,25 +747,25 @@
      "phase": 2,
      "step": "rest",
      "open": false,
-     "tick": 71073,
-     "since": 71071,
+     "tick": 70809,
+     "since": 70807,
      "card": "",
-     "key": "p2-flinch-1",
+     "key": "p2-flinch-2",
      "flash": false,
      "pxPerL": 88.0734,
      "footPx": [
       1024,
       443.89
      ],
-     "heightPx": 207.76,
-     "topPx": 236.13
+     "heightPx": 194.72,
+     "topPx": 249.17
     },
     {
      "phase": 2,
      "step": "recovery",
      "open": true,
-     "tick": 71472,
-     "since": 71470,
+     "tick": 71208,
+     "since": 71206,
      "card": "V2",
      "key": "p2-v2-recopen-1",
      "flash": false,
@@ -781,8 +781,8 @@
      "phase": 3,
      "step": "break",
      "open": false,
-     "tick": 78647,
-     "since": 78635,
+     "tick": 78456,
+     "since": 78444,
      "card": "",
      "key": "gate2-1",
      "flash": false,
@@ -798,8 +798,8 @@
      "phase": 3,
      "step": "break",
      "open": false,
-     "tick": 78695,
-     "since": 78635,
+     "tick": 78504,
+     "since": 78444,
      "card": "",
      "key": "gate2-2",
      "flash": false,
@@ -815,8 +815,8 @@
      "phase": 3,
      "step": "break",
      "open": false,
-     "tick": 78743,
-     "since": 78635,
+     "tick": 78552,
+     "since": 78444,
      "card": "",
      "key": "gate2-3",
      "flash": false,
@@ -832,8 +832,8 @@
      "phase": 3,
      "step": "tell",
      "open": false,
-     "tick": 78757,
-     "since": 78755,
+     "tick": 78566,
+     "since": 78564,
      "card": "V5",
      "key": "p3-v5-tell-1",
      "flash": true,
@@ -849,8 +849,8 @@
      "phase": 3,
      "step": "strike",
      "open": false,
-     "tick": 78832,
-     "since": 78830,
+     "tick": 78641,
+     "since": 78639,
      "card": "V5",
      "key": "p3-v5-strike-1",
      "flash": false,
@@ -866,8 +866,8 @@
      "phase": 3,
      "step": "recovery",
      "open": false,
-     "tick": 78856,
-     "since": 78854,
+     "tick": 78665,
+     "since": 78663,
      "card": "V5",
      "key": "p3-v5-rec-1",
      "flash": false,
@@ -883,11 +883,11 @@
      "phase": 3,
      "step": "rest",
      "open": false,
-     "tick": 78914,
-     "since": 78912,
+     "tick": 78723,
+     "since": 78721,
      "card": "",
      "key": "p3-flinch-1",
-     "flash": true,
+     "flash": false,
      "pxPerL": 88.0734,
      "footPx": [
       1024,
@@ -900,8 +900,8 @@
      "phase": 3,
      "step": "recovery",
      "open": true,
-     "tick": 79258,
-     "since": 79256,
+     "tick": 79045,
+     "since": 79043,
      "card": "V4",
      "key": "p3-v4-recopen-1",
      "flash": false,
@@ -917,8 +917,8 @@
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86379,
-     "since": 86370,
+     "tick": 86286,
+     "since": 86277,
      "card": "",
      "key": "death-1",
      "flash": false,
@@ -934,8 +934,8 @@
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86415,
-     "since": 86370,
+     "tick": 86322,
+     "since": 86277,
      "card": "",
      "key": "death-2",
      "flash": false,
@@ -951,8 +951,8 @@
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86442,
-     "since": 86370,
+     "tick": 86349,
+     "since": 86277,
      "card": "",
      "key": "death-3",
      "flash": false,
@@ -968,8 +968,8 @@
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86478,
-     "since": 86370,
+     "tick": 86385,
+     "since": 86277,
      "card": "",
      "key": "death-4",
      "flash": false,
@@ -985,8 +985,8 @@
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86505,
-     "since": 86370,
+     "tick": 86412,
+     "since": 86277,
      "card": "",
      "key": "death-5",
      "flash": false,
@@ -1002,8 +1002,8 @@
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86541,
-     "since": 86370,
+     "tick": 86448,
+     "since": 86277,
      "card": "",
      "key": "death-6",
      "flash": false,
@@ -1018,208 +1018,208 @@
    ]
   },
   "phoneSideways": {
-   "tree": "12710a9d34e672cf899cb530d0d508052677aaef",
-   "main": "988badfc",
+   "tree": "16dba55d0a74fd2d21327e11b56d6aacd44548b9",
+   "main": "caf5e0f3",
    "width": 2556,
    "height": 1179,
    "basePxPerL": 96.44169222903547,
-   "fightFirstTick": 63014,
-   "dyingFromTick": 86757,
-   "steps": 452,
+   "fightFirstTick": 63401,
+   "dyingFromTick": 82349,
+   "steps": 352,
    "stills": [
     {
      "phase": 1,
      "step": "entry",
      "open": false,
-     "tick": 63016,
-     "since": 63014,
+     "tick": 63403,
+     "since": 63401,
      "card": "",
      "key": "entry-1",
      "flash": false,
      "pxPerL": 96.4065,
      "footPx": [
-      1289.49,
-      -30.69
+      1296.54,
+      -67.83
      ],
      "heightPx": 283.14,
-     "topPx": -313.83
+     "topPx": -350.97
     },
     {
      "phase": 1,
      "step": "approach",
      "open": false,
-     "tick": 63196,
-     "since": 63194,
+     "tick": 63583,
+     "since": 63581,
      "card": "",
-     "key": "p1-move-1",
+     "key": "p1-move-2",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      319.08
+      286.49
      ],
-     "heightPx": 198.72,
-     "topPx": 120.36
+     "heightPx": 202.9,
+     "topPx": 83.58
     },
     {
      "phase": 1,
      "step": "tell",
      "open": false,
-     "tick": 63210,
-     "since": 63208,
+     "tick": 63597,
+     "since": 63595,
      "card": "V1",
      "key": "p1-v1-tell-1",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      402.92
+      367.36
      ],
-     "heightPx": 184.51,
-     "topPx": 218.42
+     "heightPx": 212.66,
+     "topPx": 154.7
     },
     {
      "phase": 1,
      "step": "strike",
      "open": false,
-     "tick": 63297,
-     "since": 63295,
+     "tick": 63684,
+     "since": 63682,
      "card": "V1",
      "key": "p1-v1-strike-1",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      478.33
+      471.76
      ],
      "heightPx": 171.97,
-     "topPx": 306.36
+     "topPx": 299.79
     },
     {
      "phase": 1,
      "step": "recovery",
      "open": false,
-     "tick": 63318,
-     "since": 63316,
+     "tick": 63705,
+     "since": 63703,
      "card": "V1",
      "key": "p1-v1-rec-1",
      "flash": true,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      527.8
+      511.27
      ],
      "heightPx": 165.56,
-     "topPx": 362.24
+     "topPx": 345.71
     },
     {
      "phase": 1,
      "step": "rest",
      "open": false,
-     "tick": 63377,
-     "since": 63375,
+     "tick": 63764,
+     "since": 63762,
      "card": "",
-     "key": "p1-rest-1",
+     "key": "p1-flinch-2",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      476.89
+      475.84
      ],
-     "heightPx": 206.81,
-     "topPx": 270.08
+     "heightPx": 206.53,
+     "topPx": 269.31
     },
     {
      "phase": 1,
      "step": "recovery",
      "open": true,
-     "tick": 63715,
-     "since": 63713,
+     "tick": 64124,
+     "since": 64122,
      "card": "V2",
      "key": "p1-v2-recopen-1",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      524.36
+      506.4
      ],
      "heightPx": 174.48,
-     "topPx": 349.88
+     "topPx": 331.92
     },
     {
      "phase": 2,
      "step": "break",
      "open": false,
-     "tick": 70973,
-     "since": 70961,
+     "tick": 69749,
+     "since": 69737,
      "card": "",
      "key": "gate1-1",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      521.46
+      468.28
      ],
      "heightPx": 211.82,
-     "topPx": 309.64
+     "topPx": 256.45
     },
     {
      "phase": 2,
      "step": "break",
      "open": false,
-     "tick": 71021,
-     "since": 70961,
+     "tick": 69797,
+     "since": 69737,
      "card": "",
      "key": "gate1-2",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      466.32
+      462.39
      ],
      "heightPx": 212.66,
-     "topPx": 253.66
+     "topPx": 249.73
     },
     {
      "phase": 2,
      "step": "break",
      "open": false,
-     "tick": 71069,
-     "since": 70961,
+     "tick": 69845,
+     "since": 69737,
      "card": "",
      "key": "gate1-3",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      459.25
+      457.18
      ],
      "heightPx": 222.41,
-     "topPx": 236.84
+     "topPx": 234.77
     },
     {
      "phase": 2,
      "step": "tell",
      "open": false,
-     "tick": 71083,
-     "since": 71081,
+     "tick": 69859,
+     "since": 69857,
      "card": "V3",
      "key": "p2-v3-tell-1",
      "flash": true,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      457.86
+      456.23
      ],
      "heightPx": 204.58,
-     "topPx": 253.29
+     "topPx": 251.66
     },
     {
      "phase": 2,
      "step": "strike",
      "open": false,
-     "tick": 71158,
-     "since": 71156,
+     "tick": 69934,
+     "since": 69932,
      "card": "V3",
      "key": "p2-v3-strike-1",
      "flash": false,
@@ -1235,11 +1235,11 @@
      "phase": 2,
      "step": "recovery",
      "open": false,
-     "tick": 71179,
-     "since": 71177,
+     "tick": 69955,
+     "since": 69953,
      "card": "V3",
      "key": "p2-v3-rec-1",
-     "flash": true,
+     "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
@@ -1252,309 +1252,309 @@
      "phase": 2,
      "step": "rest",
      "open": false,
-     "tick": 71259,
-     "since": 71257,
+     "tick": 70013,
+     "since": 70011,
      "card": "",
-     "key": "p2-flinch-2",
+     "key": "p2-rest-1",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
       457.98
      ],
-     "heightPx": 170.57,
-     "topPx": 287.4
+     "heightPx": 187.85,
+     "topPx": 270.12
     },
     {
      "phase": 2,
      "step": "recovery",
      "open": true,
-     "tick": 71680,
-     "since": 71678,
+     "tick": 70456,
+     "since": 70454,
      "card": "V2",
      "key": "p2-v2-recopen-1",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      566.22
+      493.39
      ],
      "heightPx": 170.57,
-     "topPx": 395.65
+     "topPx": 322.82
     },
     {
      "phase": 3,
      "step": "break",
      "open": false,
-     "tick": 78914,
-     "since": 78902,
+     "tick": 76199,
+     "since": 76187,
      "card": "",
      "key": "gate2-1",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      566.3
+      457.98
      ],
      "heightPx": 198.17,
-     "topPx": 368.13
+     "topPx": 259.81
     },
     {
      "phase": 3,
      "step": "break",
      "open": false,
-     "tick": 78962,
-     "since": 78902,
+     "tick": 76247,
+     "since": 76187,
      "card": "",
      "key": "gate2-2",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      566.3
+      457.98
      ],
      "heightPx": 197.61,
-     "topPx": 368.69
+     "topPx": 260.37
     },
     {
      "phase": 3,
      "step": "break",
      "open": false,
-     "tick": 79010,
-     "since": 78902,
+     "tick": 76295,
+     "since": 76187,
      "card": "",
      "key": "gate2-3",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      566.3
+      457.98
      ],
      "heightPx": 192.31,
-     "topPx": 373.99
+     "topPx": 265.66
     },
     {
      "phase": 3,
      "step": "tell",
      "open": false,
-     "tick": 79024,
-     "since": 79022,
+     "tick": 76309,
+     "since": 76307,
      "card": "V5",
      "key": "p3-v5-tell-1",
      "flash": true,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      566.3
+      457.98
      ],
      "heightPx": 127.93,
-     "topPx": 438.37
+     "topPx": 330.05
     },
     {
      "phase": 3,
      "step": "strike",
      "open": false,
-     "tick": 79099,
-     "since": 79097,
+     "tick": 76384,
+     "since": 76382,
      "card": "V5",
      "key": "p3-v5-strike-1",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      559.99
+      458.83
      ],
      "heightPx": 117.06,
-     "topPx": 442.93
+     "topPx": 341.77
     },
     {
      "phase": 3,
      "step": "recovery",
      "open": false,
-     "tick": 79123,
-     "since": 79121,
+     "tick": 76408,
+     "since": 76406,
      "card": "V5",
      "key": "p3-v5-rec-1",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      513.43
+      501.72
      ],
      "heightPx": 130.44,
-     "topPx": 382.99
+     "topPx": 371.28
     },
     {
      "phase": 3,
      "step": "rest",
      "open": false,
-     "tick": 79203,
-     "since": 79201,
+     "tick": 76466,
+     "since": 76464,
      "card": "",
-     "key": "p3-flinch-1",
+     "key": "p3-rest-1",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      565.76
+      462.02
      ],
-     "heightPx": 153.85,
-     "topPx": 411.91
+     "heightPx": 168.9,
+     "topPx": 293.12
     },
     {
      "phase": 3,
      "step": "recovery",
      "open": true,
-     "tick": 79525,
-     "since": 79523,
+     "tick": 76798,
+     "since": 76796,
      "card": "V4",
      "key": "p3-v4-recopen-1",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      358.37
+      794.84
      ],
      "heightPx": 114.55,
-     "topPx": 243.82
+     "topPx": 680.28
     },
     {
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86766,
-     "since": 86757,
+     "tick": 82358,
+     "since": 82349,
      "card": "",
      "key": "death-1",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      438.05
+      701.32
      ],
      "heightPx": 102.57,
-     "topPx": 335.48
+     "topPx": 598.75
     },
     {
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86802,
-     "since": 86757,
+     "tick": 82394,
+     "since": 82349,
      "card": "",
      "key": "death-2",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      438.05
+      701.32
      ],
      "heightPx": 123.19,
-     "topPx": 314.86
+     "topPx": 578.13
     },
     {
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86829,
-     "since": 86757,
+     "tick": 82421,
+     "since": 82349,
      "card": "",
      "key": "death-3",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      438.05
+      701.32
      ],
      "heightPx": 102.85,
-     "topPx": 335.2
+     "topPx": 598.47
     },
     {
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86865,
-     "since": 86757,
+     "tick": 82457,
+     "since": 82349,
      "card": "",
      "key": "death-4",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      438.05
+      701.32
      ],
      "heightPx": 98.67,
-     "topPx": 339.38
+     "topPx": 602.65
     },
     {
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86892,
-     "since": 86757,
+     "tick": 82484,
+     "since": 82349,
      "card": "",
      "key": "death-5",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      438.05
+      701.32
      ],
      "heightPx": 89.19,
-     "topPx": 348.86
+     "topPx": 612.13
     },
     {
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86928,
-     "since": 86757,
+     "tick": 82520,
+     "since": 82349,
      "card": "",
      "key": "death-6",
      "flash": false,
      "pxPerL": 77.1534,
      "footPx": [
       1278,
-      438.05
+      701.32
      ],
      "heightPx": 42.92,
-     "topPx": 395.13
+     "topPx": 658.4
     }
    ]
   },
   "phoneUpright": {
-   "tree": "12710a9d34e672cf899cb530d0d508052677aaef",
-   "main": "988badfc",
+   "tree": "16dba55d0a74fd2d21327e11b56d6aacd44548b9",
+   "main": "caf5e0f3",
    "width": 1179,
    "height": 2556,
    "basePxPerL": 96.44169222903548,
-   "fightFirstTick": 63335,
-   "dyingFromTick": 86794,
-   "steps": 444,
+   "fightFirstTick": 63126,
+   "dyingFromTick": 83097,
+   "steps": 372,
    "stills": [
     {
      "phase": 1,
      "step": "entry",
      "open": false,
-     "tick": 63337,
-     "since": 63335,
+     "tick": 63128,
+     "since": 63126,
      "card": "",
      "key": "entry-1",
      "flash": false,
      "pxPerL": 96.4417,
      "footPx": [
-      591.94,
-      488.13
+      571.87,
+      529.12
      ],
      "heightPx": 283.24,
-     "topPx": 204.89
+     "topPx": 245.88
     },
     {
      "phase": 1,
      "step": "approach",
      "open": false,
-     "tick": 63517,
-     "since": 63515,
+     "tick": 63308,
+     "since": 63306,
      "card": "",
      "key": "p1-move-2",
      "flash": false,
@@ -1570,8 +1570,8 @@
      "phase": 1,
      "step": "tell",
      "open": false,
-     "tick": 63531,
-     "since": 63529,
+     "tick": 63322,
+     "since": 63320,
      "card": "V1",
      "key": "p1-v1-tell-1",
      "flash": true,
@@ -1580,15 +1580,15 @@
       589.5,
       998.04
      ],
-     "heightPx": 230.64,
-     "topPx": 767.41
+     "heightPx": 265.82,
+     "topPx": 732.22
     },
     {
      "phase": 1,
      "step": "strike",
      "open": false,
-     "tick": 63618,
-     "since": 63616,
+     "tick": 63409,
+     "since": 63407,
      "card": "V1",
      "key": "p1-v1-strike-1",
      "flash": false,
@@ -1604,8 +1604,8 @@
      "phase": 1,
      "step": "recovery",
      "open": false,
-     "tick": 63639,
-     "since": 63637,
+     "tick": 63430,
+     "since": 63428,
      "card": "V1",
      "key": "p1-v1-rec-1",
      "flash": true,
@@ -1621,25 +1621,25 @@
      "phase": 1,
      "step": "rest",
      "open": false,
-     "tick": 63720,
-     "since": 63718,
+     "tick": 63489,
+     "since": 63487,
      "card": "",
      "key": "p1-flinch-1",
      "flash": false,
      "pxPerL": 96.4417,
      "footPx": [
       589.5,
-      1098.41
+      1106.55
      ],
      "heightPx": 256.77,
-     "topPx": 841.65
+     "topPx": 849.78
     },
     {
      "phase": 1,
      "step": "recovery",
      "open": true,
-     "tick": 64080,
-     "since": 64078,
+     "tick": 63849,
+     "since": 63847,
      "card": "V2",
      "key": "p1-v2-recopen-1",
      "flash": false,
@@ -1655,8 +1655,8 @@
      "phase": 2,
      "step": "break",
      "open": false,
-     "tick": 71148,
-     "since": 71136,
+     "tick": 69822,
+     "since": 69810,
      "card": "",
      "key": "gate1-1",
      "flash": false,
@@ -1672,8 +1672,8 @@
      "phase": 2,
      "step": "break",
      "open": false,
-     "tick": 71196,
-     "since": 71136,
+     "tick": 69870,
+     "since": 69810,
      "card": "",
      "key": "gate1-2",
      "flash": false,
@@ -1689,8 +1689,8 @@
      "phase": 2,
      "step": "break",
      "open": false,
-     "tick": 71244,
-     "since": 71136,
+     "tick": 69918,
+     "since": 69810,
      "card": "",
      "key": "gate1-3",
      "flash": false,
@@ -1706,8 +1706,8 @@
      "phase": 2,
      "step": "tell",
      "open": false,
-     "tick": 71258,
-     "since": 71256,
+     "tick": 69932,
+     "since": 69930,
      "card": "V3",
      "key": "p2-v3-tell-1",
      "flash": true,
@@ -1723,8 +1723,8 @@
      "phase": 2,
      "step": "strike",
      "open": false,
-     "tick": 71333,
-     "since": 71331,
+     "tick": 70007,
+     "since": 70005,
      "card": "V3",
      "key": "p2-v3-strike-1",
      "flash": false,
@@ -1740,8 +1740,8 @@
      "phase": 2,
      "step": "recovery",
      "open": false,
-     "tick": 71354,
-     "since": 71352,
+     "tick": 70028,
+     "since": 70026,
      "card": "V3",
      "key": "p2-v3-rec-1",
      "flash": false,
@@ -1757,8 +1757,8 @@
      "phase": 2,
      "step": "rest",
      "open": false,
-     "tick": 71412,
-     "since": 71410,
+     "tick": 70086,
+     "since": 70084,
      "card": "",
      "key": "p2-flinch-1",
      "flash": false,
@@ -1774,25 +1774,25 @@
      "phase": 2,
      "step": "recovery",
      "open": true,
-     "tick": 71833,
-     "since": 71831,
+     "tick": 70507,
+     "since": 70505,
      "card": "V2",
      "key": "p2-v2-recopen-1",
      "flash": false,
      "pxPerL": 96.4417,
      "footPx": [
       589.5,
-      1304.37
+      1187.31
      ],
      "heightPx": 213.22,
-     "topPx": 1091.15
+     "topPx": 974.09
     },
     {
      "phase": 3,
      "step": "break",
      "open": false,
-     "tick": 79064,
-     "since": 79052,
+     "tick": 76554,
+     "since": 76542,
      "card": "",
      "key": "gate2-1",
      "flash": false,
@@ -1808,8 +1808,8 @@
      "phase": 3,
      "step": "break",
      "open": false,
-     "tick": 79112,
-     "since": 79052,
+     "tick": 76602,
+     "since": 76542,
      "card": "",
      "key": "gate2-2",
      "flash": false,
@@ -1825,8 +1825,8 @@
      "phase": 3,
      "step": "break",
      "open": false,
-     "tick": 79160,
-     "since": 79052,
+     "tick": 76650,
+     "since": 76542,
      "card": "",
      "key": "gate2-3",
      "flash": false,
@@ -1842,8 +1842,8 @@
      "phase": 3,
      "step": "tell",
      "open": false,
-     "tick": 79174,
-     "since": 79172,
+     "tick": 76664,
+     "since": 76662,
      "card": "V5",
      "key": "p3-v5-tell-1",
      "flash": true,
@@ -1859,8 +1859,8 @@
      "phase": 3,
      "step": "strike",
      "open": false,
-     "tick": 79249,
-     "since": 79247,
+     "tick": 76739,
+     "since": 76737,
      "card": "V5",
      "key": "p3-v5-strike-1",
      "flash": false,
@@ -1876,8 +1876,8 @@
      "phase": 3,
      "step": "recovery",
      "open": false,
-     "tick": 79273,
-     "since": 79271,
+     "tick": 76763,
+     "since": 76761,
      "card": "V5",
      "key": "p3-v5-rec-1",
      "flash": false,
@@ -1893,28 +1893,28 @@
      "phase": 3,
      "step": "rest",
      "open": false,
-     "tick": 79331,
-     "since": 79329,
+     "tick": 76821,
+     "since": 76819,
      "card": "",
-     "key": "p3-rest-1",
-     "flash": false,
+     "key": "p3-flinch-1",
+     "flash": true,
      "pxPerL": 96.4417,
      "footPx": [
       589.5,
       1297.66
      ],
-     "heightPx": 211.13,
-     "topPx": 1086.54
+     "heightPx": 192.31,
+     "topPx": 1105.35
     },
     {
      "phase": 3,
      "step": "recovery",
      "open": true,
-     "tick": 79653,
-     "since": 79651,
+     "tick": 77165,
+     "since": 77163,
      "card": "V4",
      "key": "p3-v4-recopen-1",
-     "flash": true,
+     "flash": false,
      "pxPerL": 96.4417,
      "footPx": [
       589.5,
@@ -1927,49 +1927,49 @@
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86803,
-     "since": 86794,
+     "tick": 83106,
+     "since": 83097,
      "card": "",
      "key": "death-1",
      "flash": false,
      "pxPerL": 96.4417,
      "footPx": [
-      680.82,
-      1226.68
+      689.85,
+      1229.17
      ],
      "heightPx": 128.21,
-     "topPx": 1098.47
+     "topPx": 1100.96
     },
     {
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86839,
-     "since": 86794,
+     "tick": 83142,
+     "since": 83097,
      "card": "",
      "key": "death-2",
      "flash": false,
      "pxPerL": 96.4417,
      "footPx": [
-      689.53,
-      1229.08
+      689.86,
+      1229.17
      ],
      "heightPx": 153.99,
-     "topPx": 1075.09
+     "topPx": 1075.18
     },
     {
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86866,
-     "since": 86794,
+     "tick": 83169,
+     "since": 83097,
      "card": "",
      "key": "death-3",
      "flash": false,
      "pxPerL": 96.4417,
      "footPx": [
-      689.84,
-      1229.16
+      689.86,
+      1229.17
      ],
      "heightPx": 128.56,
      "topPx": 1100.61
@@ -1978,8 +1978,8 @@
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86902,
-     "since": 86794,
+     "tick": 83205,
+     "since": 83097,
      "card": "",
      "key": "death-4",
      "flash": false,
@@ -1995,8 +1995,8 @@
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86929,
-     "since": 86794,
+     "tick": 83232,
+     "since": 83097,
      "card": "",
      "key": "death-5",
      "flash": false,
@@ -2012,8 +2012,8 @@
      "phase": 3,
      "step": "dying",
      "open": false,
-     "tick": 86965,
-     "since": 86794,
+     "tick": 83268,
+     "since": 83097,
      "card": "",
      "key": "death-6",
      "flash": false,

@@ -49,7 +49,7 @@
    "of": "the whole tile",
    "long_px": 822,
    "hold": "menus",
-   "how": "the longest side any stage's tile is drawn at, its whole shown, in the 36 places of src/ui/layouts that give a mutation's picture no crop, each box times its window's px_per_pt (src/data/ui/rules.json); never scaled up"
+   "how": "the longest side any stage's tile is drawn at, its whole shown, in the places of src/ui/layouts that give a mutation's picture no crop, each box times its window's px_per_pt (src/data/ui/rules.json); never scaled up"
   },
   "cue": {
    "suffix": "_cue",
@@ -59,7 +59,7 @@
     113
    ],
    "hold": "asked",
-   "how": "the widest and the highest box of the 98 places of src/ui/layouts that give a mutation's picture a crop, each box times its window's px_per_pt; the content box is scaled to fit it, never up"
+   "how": "the widest and the highest box of the places of src/ui/layouts that give a mutation's picture a crop, each box times its window's px_per_pt; the content box is scaled to fit it, never up"
   }
  },
  "stages": [
