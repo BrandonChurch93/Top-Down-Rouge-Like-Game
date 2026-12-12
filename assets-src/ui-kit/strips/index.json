@@ -1,0 +1,64 @@
+{
+  "note": "Written by `node pipeline/art/ui_kit.strips.mjs`; never by hand. The pictures the kit writes as the strips of their band (kit/REQUESTS.md R210, line 1; `WRITTEN_AS_STRIPS` of pipeline/art/ui_kit.mjs), by the file each ships as under assets/ui/: `part` its row of the register, `file` the pack's place under assets-src/ui-kit/, `from` and `from_sha256` the whole picture it was made of as the kit ships it whole (the lossless WebP), `size` the whole's px, `strips` how far its four strips reach in (the largest clear box grown from its middle px is left out), `pack` the pack's px, `sha256` and `bytes` the pack, `loaded_whole` and `loaded` the bytes the whole and the pack cost while loaded (width times height times 4). The pack unpacked is the whole px for px (the script's --check). A working look under the guard: the lead's ruling kt90 of Dec 12, 2026.",
+  "made_by": {
+    "pillow": "13.0.0",
+    "libwebp": "1.6.0",
+    "packer": "tests/ui/kit-register/strips.py",
+    "lossless": true,
+    "exact": true,
+    "method": 6,
+    "quality": 100
+  },
+  "loaded_whole": 9596800,
+  "loaded": 2228232,
+  "files": {
+    "kit/frame.page.corners.t2.webp": {
+      "part": "frame.page.corners.t2",
+      "file": "strips/kit/frame.page.corners.t2.webp",
+      "from": "lossless/kit/frame.page.corners.t2.webp",
+      "from_sha256": "69c3b4f37ee86f5f5431fda928f6bb4d667f32339b880c0d61cdcf4f2673f560",
+      "size": [
+        1500,
+        800
+      ],
+      "strips": {
+        "left": 61,
+        "top": 28,
+        "right": 61,
+        "bottom": 29
+      },
+      "pack": [
+        1502,
+        187
+      ],
+      "sha256": "2a1042eb6432bdb8488537f69e65dc74e4c76f7da8209062efc7896474969b2b",
+      "bytes": 137708,
+      "loaded_whole": 4800000,
+      "loaded": 1123496
+    },
+    "kit/frame.page.rails.t1.webp": {
+      "part": "frame.page.rails.t1",
+      "file": "strips/kit/frame.page.rails.t1.webp",
+      "from": "lossless/kit/frame.page.rails.t1.webp",
+      "from_sha256": "d9dec7ffba407fe91126999bd03ab76e99259c0dd0f2ce4a6d9ad31256bd6925",
+      "size": [
+        1499,
+        800
+      ],
+      "strips": {
+        "left": 55,
+        "top": 32,
+        "right": 56,
+        "bottom": 33
+      },
+      "pack": [
+        1501,
+        184
+      ],
+      "sha256": "dbc988f4c3d2ad50d22994e3285c1cb1d065e8f1b0fce5253dfca40aebafd478",
+      "bytes": 102770,
+      "loaded_whole": 4796800,
+      "loaded": 1104736
+    }
+  }
+}

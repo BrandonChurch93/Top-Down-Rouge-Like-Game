@@ -973,6 +973,41 @@ export const LEFT_AS_PNG = {
 };
 /** The PNG bytes of a picture as the kit cut it, where it ships as a lossless WebP; else the file as it ships. For a reader of pixels that reads PNG alone. */
 export const cutOf = (made, file) => made.asCut?.get(file) ?? made.files.get(file);
+/**
+ * THE PICTURES WRITTEN AS THE STRIPS OF THEIR BAND (KIT 181; kit/REQUESTS.md R210, line 1, the kit's half; the lead's
+ * ruling kt90 of Dec 12, 2026, 6:27 AM MT: "YES TO THE KITS HALF [...] as a working look under the guard: the two page
+ * pictures as packs by R210 line 1"). A picture loaded costs its width times its height, its clear middle as much as
+ * its band. A row that carries `strips` names ONE file, the pack, which holds the band alone as four strips, and
+ * keeps every number of the whole picture; the register's reader lays by it and the painter draws its crops
+ * (src/ui/kit-register.ts `stripBoxes`, src/ui/paint.ts; the third screens' helper's half, on main). This is the
+ * index of the packs under assets-src/ui-kit/, made by pipeline/art/ui_kit.strips.mjs: each with the sha256 of the
+ * whole picture it was made of, as the kit ships it whole (the step before this one), so a picture cut otherwise
+ * since is a fault of the build and never an old pack shipped. The pack unpacked is that whole px for px (the
+ * script's --check; tests/world/kit/ui_kit.page_strips.test.ts). It is the last step of the WHOLE build alone,
+ * after LOSSLESS; `cutOf` gives a reader of pixels the whole as cut, as before, and `made.whole` the file as it
+ * shipped whole.
+ */
+export const STRIPS = 'strips/index.json';
+/** The pictures written so, each with why. What is not named here ships whole. */
+export const WRITTEN_AS_STRIPS = {
+  'frame.page.corners.t2': 'the corners of the riveted frame at the page\'s edge (Mount won, the campaign\'s ending): a picture of the page\'s whole size whose middle is clear; the lead\'s ruling kt90 of Dec 12, 2026, 6:27 AM MT, a working look under the guard',
+  'frame.page.rails.t1': 'the rails of the same frame: a picture of the page\'s whole size whose middle is clear; the same ruling',
+};
+/** The px of the whole picture a strip of a pack carries about it (src/ui/kit-register.ts `STRIP_APRON`; tests/ui/kit-register/strips.py `APRON`): the test of the packs holds the three to each other by the pack's size. */
+export const STRIP_APRON = 1;
+/** The size of the pack of a picture `size` px large whose strips reach `strips` px in, as the register's reader lays by it (`stripBoxes`): the two strips across one under the other, the two side strips lying turned under them, an apron about each. */
+export const packOf = ([w, h], { left, top, right, bottom }) => [Math.max(w, h - top - bottom) + 2 * STRIP_APRON, top + bottom + left + right + 8 * STRIP_APRON];
+/** Why a row cannot be written as strips, as the register's reader says it (`stripsFault`); null where it can. */
+export const stripsFaultOf = (row, strips) => {
+  if (strips === null || typeof strips !== 'object' || !SIDES.every((side) => Number.isInteger(strips[side]) && strips[side] >= 0)) return 'its strips are no four whole lengths';
+  if (SIDES.every((side) => strips[side] === 0)) return 'its strips are of no thickness';
+  if (strips.left + strips.right > row.size[0] || strips.top + strips.bottom > row.size[1]) return 'its strips are wider or higher than its picture';
+  if (row.kind === 'plate') return 'it is a plate (a piece laid whole and a frame are written so)';
+  if (row.turned === true) return 'it is turned';
+  if (row.ink !== undefined) return 'it is drawn in one ink';
+  if (row.kind === 'piece' && row.px_per_pt !== undefined) return 'it is a floor';
+  return null;
+};
 /** The shape of the register. Raised when a reader of an older register would read it wrong. */
 export const VERSION = 1;
 /** The states the kit makes by code from the one painted piece: the rows of `states` of the styles (LR239; styles.json, `states`: a filter, an effect, a label's treatment). */
@@ -2563,7 +2598,7 @@ export function build(root = ROOT, given = {}) {
   // so that two such builds are told apart by what they were given and by nothing else.
   const asCut = new Map();
   const wasOf = new Map();
-  const whole = Object.keys(given).every((word) => word === 'lossless');
+  const whole = Object.keys(given).every((word) => word === 'lossless' || word === 'strips');
   if (given.lossless ?? whole) {
     const index = existsSync(join(root, SRC, LOSSLESS)) ? readJson(join(root, SRC, LOSSLESS)).files ?? {} : {};
     const again = 'run node pipeline/art/ui_kit.lossless.mjs';
@@ -2590,6 +2625,37 @@ export function build(root = ROOT, given = {}) {
     }
     if (whole) for (const was of Object.keys(index)) if (!swapped.has(was)) faults.push(`${was}: ${SRC}/${LOSSLESS} holds a row of it, and the kit ${Object.hasOwn(LEFT_AS_PNG, was) ? 'leaves it as PNG (LEFT_AS_PNG)' : 'lets no such PNG go now'} (${again})`);
     for (const row of Object.values(parts)) for (const word of ['file', 'well_mask', ...RIM_FILES.map(([w]) => w)]) if (swapped.has(row[word])) row[word] = swapped.get(row[word]);
+  }
+  // THE PICTURES WRITTEN AS THE STRIPS OF THEIR BAND (STRIPS): the pack made of the picture as it ships whole, in its
+  // place and under its own name, and `strips` on every row that names it. After LOSSLESS, of the WHOLE build alone.
+  // `given.strips === false` is the making script's and a test's: the kit as it ships whole.
+  const wholeOf = new Map();
+  if (given.strips ?? given.lossless ?? whole) {
+    const index = existsSync(join(root, SRC, STRIPS)) ? readJson(join(root, SRC, STRIPS)).files ?? {} : {};
+    const again = 'run node pipeline/art/ui_kit.strips.mjs';
+    const packed = new Set();
+    for (const name of Object.keys(WRITTEN_AS_STRIPS)) {
+      const row = parts[name];
+      if (!row?.file || !files.has(row.file)) { faults.push(`${name}: written as strips (WRITTEN_AS_STRIPS), and the kit ships no picture of that name`); continue; }
+      const others = Object.entries(parts).filter(([other, r]) => other !== name && r.file === row.file).map(([other]) => other);
+      if (others.length > 0) { faults.push(`${name}: written as strips, and ${others.join(', ')} ${others.length === 1 ? 'names' : 'name'} its file ${row.file} too: a file is a pack for every row that names it or for none, and one row is ruled`); continue; }
+      const told = index[row.file];
+      const shipped = files.get(row.file);
+      if (!told || told.from_sha256 !== sha256(shipped)) { if (whole) faults.push(`${row.file}: written as strips, and ${SRC}/${STRIPS} holds ${told ? 'a pack made of another picture than the kit ships whole now' : 'no row of it'} (${again})`); continue; }
+      const cannot = stripsFaultOf(row, told.strips);
+      if (cannot) { faults.push(`${name}: written as strips, and ${cannot}`); continue; }
+      if (told.size?.join() !== row.size.join()) { faults.push(`${row.file}: its pack was made of a picture of ${told.size?.join(' x ')}, the row tells ${row.size.join(' x ')} (${again})`); continue; }
+      const path = join(root, SRC, String(told.file));
+      if (!existsSync(path)) { faults.push(`${row.file}: its pack ${SRC}/${told.file} is not there (${again})`); continue; }
+      const pack = readFileSync(path);
+      if (sha256(pack) !== told.sha256) { faults.push(`${row.file}: ${SRC}/${told.file} is not the file ${SRC}/${STRIPS} holds (sha256)`); continue; }
+      if (sizeOf(pack, told.file).join() !== packOf(row.size, told.strips).join()) { faults.push(`${row.file}: ${SRC}/${told.file} is ${sizeOf(pack, told.file).join(' x ')}, and the register's reader lays its strips by a pack of ${packOf(row.size, told.strips).join(' x ')} (${again})`); continue; }
+      wholeOf.set(row.file, shipped);
+      files.set(row.file, pack);
+      row.strips = Object.fromEntries(SIDES.map((side) => [side, told.strips[side]]));
+      packed.add(row.file);
+    }
+    if (whole) for (const file of Object.keys(index)) if (!packed.has(file)) faults.push(`${file}: ${SRC}/${STRIPS} holds a row of it, and the kit writes no such picture as strips now (${again})`);
   }
   // A ramp by code gives every number of its gloss: the screens' reader types none.
   faults.push(...rampFaultsOf(byCode));
@@ -2670,7 +2736,8 @@ export function build(root = ROOT, given = {}) {
     const cut = iconFiles.get(was);
     if (cut) { frames[`${path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'))}${path.endsWith('.ico') ? '.ico' : ''}/whole`] = { sheet: at, ...(path.endsWith('.ico') ? {} : { x: 0, y: 0, w: cut.size[0], h: cut.size[1] }), from: cut.from }; continue; }
     const name = rowOfShipped(path.slice('kit/'.length, path.lastIndexOf('.')));
-    const [w, h] = sizeOut(name);
+    // A picture written as strips (STRIPS): its frame on the sheet is the pack's own box; the whole's size is the register's.
+    const [w, h] = wholeOf.has(path) ? sizeOf(bytes, path) : sizeOut(name);
     frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(was, name) ?? [kit.rows[name].take ? takeAt(kit.rows[name].take) : `${SRC}/${kit.rows[name].original}`] };
   }
   const pack = {
@@ -2684,7 +2751,7 @@ export function build(root = ROOT, given = {}) {
   files.set('pack.json', Buffer.from(json(pack)));
   let bytes = 0;
   for (const b of files.values()) bytes += b.length;
-  return { register, files, faults, bytes, sources, asCut, was: wasOf };
+  return { register, files, faults, bytes, sources, asCut, was: wasOf, whole: wholeOf };
 }
 
 const walk = (dir, under = '') => (existsSync(dir) ? readdirSync(dir).sort().flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n), `${under}${n}/`) : [`${under}${n}`])) : []);

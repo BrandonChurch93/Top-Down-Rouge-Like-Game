@@ -23,7 +23,7 @@ const { HOLDS, ROOT, SRC, build } = kitScript;
 /** The new names of the script, read loosely so that this file says what is missing where they are. */
 const LOSSLESS = (kitScript as unknown as { LOSSLESS?: string }).LOSSLESS;
 const LEFT_AS_PNG = (kitScript as unknown as { LEFT_AS_PNG?: Record<string, string> }).LEFT_AS_PNG ?? {};
-type Made = { files: Map<string, Uint8Array>; asCut?: Map<string, Uint8Array>; register: { parts: Record<string, { file?: string; size?: [number, number] }> }; faults: string[] };
+type Made = { files: Map<string, Uint8Array>; asCut?: Map<string, Uint8Array>; whole?: Map<string, Uint8Array>; register: { parts: Record<string, { file?: string; size?: [number, number] }> }; faults: string[] };
 const made = build(ROOT) as unknown as Made;
 const pack = JSON.parse(Buffer.from(made.files.get('pack.json')!).toString('utf8')) as { sheets: { file: string; bytes: number; sha256: string; hold?: string }[] };
 const [, OVER, MENUS] = HOLDS as [string, string, string];
@@ -81,7 +81,10 @@ describe('the pictures the kit lets go ship as lossless WebP (KIT 108)', { timeo
       expect(kitScript.sha256(Buffer.from(cut!)), was).toBe(row.from_sha256);
       expect(cut!.length, was).toBe(row.from_bytes);
       const sheet = pack.sheets.find((s) => s.file === row.ships)!;
-      expect([sheet.sha256, sheet.bytes], was).toEqual([row.sha256, row.bytes]);
+      // KIT 181. A picture written as the strips of its band ships as its pack (the step after this one, STRIPS of
+      // the script): the WebP this index holds is the file as it shipped whole (`made.whole`), of which the pack is made.
+      const packed = made.whole?.get(row.ships);
+      expect(packed === undefined ? [sheet.sha256, sheet.bytes] : [kitScript.sha256(Buffer.from(packed)), packed.length], was).toEqual([row.sha256, row.bytes]);
       expect(row.bytes, was).toBeLessThan(row.from_bytes);
       const png = decodePng(Buffer.from(cut!), was) as { width: number; height: number };
       expect([png.width, png.height], was).toEqual(row.size);
@@ -98,7 +101,13 @@ describe('the pictures the kit lets go ship as lossless WebP (KIT 108)', { timeo
   it('nothing else of the register moves: with the step left out every row is the same but the names of the files', () => {
     const renamed = new Map([...(made.asCut ?? new Map<string, Uint8Array>()).keys()].map((ships) => [ships.replace(/\.webp$/, '.png'), ships]));
     const swap = (v: unknown): unknown => (typeof v === 'string' ? renamed.get(v) ?? v : Array.isArray(v) ? v.map(swap) : v !== null && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, swap(x)])) : v);
-    expect(swap(plain.register.parts)).toEqual(made.register.parts);
+    // KIT 181. But `strips` on the rows whose file ships as a pack (the step after this one; tests/world/kit/ui_kit.page_strips.test.ts holds it).
+    const lessStrips = Object.fromEntries(Object.entries(made.register.parts as Record<string, { file?: string; strips?: unknown }>).map(([name, row]) => {
+      if (!(row.file !== undefined && made.whole?.has(row.file))) return [name, row];
+      const { strips: _strips, ...rest } = row;
+      return [name, rest];
+    }));
+    expect(swap(plain.register.parts)).toEqual(lessStrips);
     expect([...plain.files.keys()].map((f) => renamed.get(f) ?? f).sort()).toEqual([...made.files.keys()].sort());
     for (const [was, ships] of renamed) expect(Buffer.from(plain.files.get(was)!).equals(Buffer.from(made.asCut!.get(ships)!)), was).toBe(true);
   });

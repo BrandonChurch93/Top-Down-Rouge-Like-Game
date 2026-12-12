@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, PLACED, REDRAWN_STATUS, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, cutOf as kitCutOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, takeAt, write } from '../../../pipeline/art/ui_kit.mjs';
+import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, PLACED, REDRAWN_STATUS, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, cutOf as kitCutOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, packOf, sizeOf, takeAt, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 import { licencesBesideFonts } from '../../../tools/lib/outside.mjs';
 
@@ -425,8 +425,16 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
   });
 
   it('gives the size of the picture itself and slices that lie inside it', () => {
+    // KIT 181. A picture written as the strips of its band ships as its pack (pipeline/art/ui_kit.mjs STRIPS): the row
+    // keeps the numbers of the WHOLE picture (`made.whole`, the file as it shipped whole), and the pack is of the
+    // size the register's reader lays its strips by. A row carries `strips` where its file is a pack, and nowhere else.
+    const whole = (made as unknown as { whole: Map<string, Uint8Array> }).whole;
+    expect(whole).toBeInstanceOf(Map);
     for (const [name, row] of Object.entries(register.parts)) {
-      const [w, h] = sizeOf(files.get(row.file)!, row.file);
+      const strips = (row as unknown as { strips?: Sides }).strips;
+      expect(strips !== undefined, `${name}: \`strips\` on the row, and ${row.file} a pack`).toBe(whole.has(row.file));
+      if (strips !== undefined) expect(sizeOf(files.get(row.file)!, row.file), `${name}: the pack`).toEqual(packOf(row.size, strips));
+      const [w, h] = sizeOf(whole.get(row.file) ?? files.get(row.file)!, row.file);
       expect(row.size, name).toEqual([w, h]);
       expect(row.frame, name).toEqual({ x: 0, y: 0, w, h });
       expect(['frame', 'plate', 'piece'], name).toContain(row.kind);
