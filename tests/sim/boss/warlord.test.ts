@@ -450,8 +450,15 @@ describe('card W4, Muster Line (the stronger form; l.519 to l.528)', () => {
     // from it, then marches (before: it grew out of that wall); and it hurts on its middle line wherever
     // that line lies inside the wall (before: the STAND-IN's round end touched the wall from inside and a
     // place was asked only half the band's depth or more inside it). A place at the row's front or back is
-    // still asked to hurt where it stands half the band's depth or more inside the wall (the STAND-IN's
-    // end is round, its two corners short), and a place beyond the wall on the middle line not to hurt.
+    // still asked to hurt where it stands half the band's depth or more inside the wall, and a place beyond
+    // the wall not to hurt.
+    // TURNED by the lead's order br196 of Dec 11, 2026, 7:54 AM MT (the keeper's row O2045): the row is a
+    // box from the aisle's edge to the wall, the STAND-IN capsule gone. A box that holds the row's whole
+    // floor ends on the wall on the row's line nearest the ring's middle, where its floor is longest
+    // (`inner`), so on the middle line it reaches a little beyond the round wall, where no body stands.
+    // What is asked not to hurt is a place of the middle line beyond the wall on THAT line (before: beyond
+    // the wall on the middle line itself); that the row hurts into its corners is held place by place in
+    // tests/sim/boss/warlord-muster-row.test.ts (clause 6).
     let stood = 0;
     let reached = 0;
     for (let k = 1; k <= march; k++) {
@@ -463,7 +470,8 @@ describe('card W4, Muster Line (the stronger form; l.519 to l.528)', () => {
       const half = (front - back) / 2;
       const onFloor = (across: number) => Math.hypot(mid, across) <= ring.r - half;
       const within = (across: number) => Math.hypot(mid, across) <= ring.r - NEAR;
-      const beyond = (across: number) => Math.hypot(mid, across) > ring.r + NEAR;
+      const inner = Math.min(Math.max(0, back), front);
+      const beyond = (across: number) => Math.hypot(inner, across) > ring.r + NEAR;
       // The gap: clear on its middle and just inside its two edges, wherever the row is.
       expect(hurts(hs, place(f, aim, mid, gap))).toBe(false);
       expect(hurts(hs, place(f, aim, mid, gap + gapL() / 2 - NEAR))).toBe(false);

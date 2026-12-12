@@ -2188,13 +2188,15 @@ try {
   //   --replay judged/la1-1-none-seed-20261202-wide.json --busiest 180
   // The stored ride played to its end; <out>/busiest-<window>.json names the first of the 180 steps in a row on which the rules reported the most events
   // (dev.ts, busiest): the stretch is chosen by the ride, by no eye.
+  //   --level 1.5 --busiest 180 --busiestto 30000   the same of the page's own rider (kept alive, NOT a stored ride), played so many steps
   //   --busiestby riderHit   the ONE event counted, by the rules' own name for it (a hit on the knight); left out, every event. Where the ride
   //   reported no such event the job FAILS: no stretch is named for an event that never was.
   if (typeof a.busiest === 'string' || typeof a.busiest === 'number') {
     const span = Number(a.busiest);
     for (const name of names) {
       const w = await open(name);
-      const got = await w.page.evaluate(([s]) => window.effectsDev.rideToStep(s), [replay ? replay.steps : 0]);
+      // --busiestto <steps>: where no stored ride is played (the page's own rider, --level), the steps the rider plays before the stretch is chosen
+      const got = await w.page.evaluate(([s]) => window.effectsDev.rideToStep(s), [replay ? replay.steps : Number(a.busiestto ?? 0)]);
       const by = typeof a.busiestby === 'string' ? a.busiestby : '';
       const found = await w.page.evaluate(([s, b]) => window.effectsDev.busiest(s, b), [span, by]);
       if (by !== '' && found.events <= 0) { failed = true; console.error(`effects still: ${name}: the ride reported no event named ${by} in ${found.played} steps (or fewer steps than the stretch): no stretch is named`); await w.context.close(); continue; }
@@ -2204,7 +2206,7 @@ try {
       await w.context.close();
     }
   }
-  //   --replay <file> --guide <step>:<n> --guideblock <css px> [--flashing reduced|off] [--scenereduce] [--unlit <looks>|all] [--guidecontrol <k>]
+  //   --replay <file> --guide <step>:<n> --guideblock <css px> [--flashing reduced|off] [--scenereduce] [--unlit <looks>|all] [--guidecontrol <k>] [--calm <kind:how,...>] [--guidemute <looks>] [--guidekinds true] [--guideas <name>]
   // --unlit greatsword,pyre_nova or all: those looks painted by the game's own line with their ADDED LIGHT not laid (dev.ts, unlightShapes), all else as it
   // is and the player's Flashing as said: the run beside the run without tells whose light a count was.
   // <n> pictures from that STEP, one a step, each read back in the page and brought to blocks of <css px> times the window's device scale (the plan's:
@@ -2218,6 +2220,11 @@ try {
     const word = typeof a.flashing === 'string' ? a.flashing : 'on';
     const sceneReduce = a.scenereduce === true || a.scenereduce === 'true';
     const every = a.guidecontrol ? Number(a.guidecontrol) : 0;
+    // --guidepics 108:124,138:146: the pictures of those places in the stretch (counted from 0, both ends in) are stored as PNGs too, as --guidecontrol
+    // stores every k-th: a strip of every step of a blow, for a sheet. Never the whole stretch (the disk).
+    const pics = typeof a.guidepics === 'string' ? a.guidepics.split(',').filter(Boolean).map((r) => r.split(':').map(Number)) : [];
+    if (pics.some((r) => r.length !== 2 || !(r[0] >= 0) || !(r[1] >= r[0]))) throw new Error('--guidepics wants ranges as first:last, counted from 0');
+    if (pics.reduce((sum, r) => sum + r[1] - r[0] + 1, 0) > 60) throw new Error('--guidepics: no more than 60 pictures of a run are stored (the disk)');
     const planWindows = JSON.parse(readFileSync(at('src/scenes/test/plan-values.json'), 'utf8')).windows;
     for (const name of names) {
       const scale = planWindows[name]?.deviceScale;
@@ -2228,11 +2235,26 @@ try {
       if (sceneReduce || word !== 'on') await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [sceneReduce, word === 'on' ? null : word]);
       const unlit = typeof a.unlit === 'string' ? a.unlit.split(',').filter(Boolean) : [];
       const unlitLooks = unlit.length ? await w.page.evaluate(([l]) => window.effectsDev.unlightShapes(l), [unlit]) : [];
+      // --calm spark:reduced,number:mute,enemy:noflash: every thing of those KINDS painted by its own painter handed the word `reduced`, by nothing, or (a
+      // body) as if not just hit (dev.ts, calmKinds), all else as it is: the run beside the run without tells whose paint a count was, another owner's too.
+      const calm = typeof a.calm === 'string' ? a.calm.split(',').filter(Boolean) : [];
+      const calmed = calm.length ? await w.page.evaluate(([l]) => window.effectsDev.calmKinds(l), [calm]) : [];
+      // --guidemute censer,greatsword: the weapons' shapes of those looks painted by nothing, paint and light (dev.ts, muteShapes): what a look carries of a count
+      const guideMute = typeof a.guidemute === 'string' ? a.guidemute.split(',').filter(Boolean) : [];
+      const mutedLooks = guideMute.length ? await w.page.evaluate(([l]) => window.effectsDev.muteShapes(l), [guideMute]) : [];
+      // --dim greatsword,pyre_nova or all, --dimshare <0 to 1>, --dimraise <0 to 1>: A TRIAL (dev.ts, dimShapes): those looks' added light laid at that share
+      // of itself and the paint under it raised by that much of what the light gave up. The game lays none of it. Name the run with --guideas.
+      const dim = typeof a.dim === 'string' ? a.dim.split(',').filter(Boolean) : [];
+      const dimmedAs = dim.length ? await w.page.evaluate(([l, s, r]) => window.effectsDev.dimShapes(l, s, r), [dim, Number(a.dimshare), a.dimraise !== undefined ? Number(a.dimraise) : 0]) : null;
+      if (dim.length && typeof a.guideas !== 'string') throw new Error('--dim wants --guideas: a trial is named by its run');
+      // --guidekinds true: the facts say how many things of each kind and look the scene listed over the stretch (dev.ts, allListed)
+      const tally = a.guidekinds === true || a.guidekinds === 'true' || a.guidekinds === 'shapes' ? {} : null;
       // --guideshare <0 to 1>: the share of the tick each picture is drawn at (scene.draw's second word: what moves is eased between its last place and this
       // tick's by it); left out, 0, as every measure before Dec 11, 2026, 5:50 AM MT was drawn. For setting this page beside a page that draws at another share.
       const share = a.guideshare !== undefined ? Number(a.guideshare) : 0;
       if (!(share >= 0 && share <= 1)) throw new Error('--guideshare wants a share of the tick, 0 to 1');
-      const tag = `${word}${sceneReduce ? '-reduce' : ''}${unlit.length ? `-unlit-${unlit.join('+')}` : ''}${share !== 0 ? `-share-${share}` : ''}`;
+      // --guideas <name>: the run's files are named so (a run of a search, written over by the next of that name); left out, by what the run is
+      const tag = typeof a.guideas === 'string' ? a.guideas : `${word}${sceneReduce ? '-reduce' : ''}${unlit.length ? `-unlit-${unlit.join('+')}` : ''}${calm.length ? `-calm-${calm.join('+').replace(/:/g, '.')}` : ''}${guideMute.length ? `-mute-${guideMute.join('+')}` : ''}${share !== 0 ? `-share-${share}` : ''}`;
       const file = `${OUT}/guide-${tag}-${name}.f32`;
       rmSync(at(file), { force: true });
       mkdirSync(at(`${OUT}/guide-control`), { recursive: true });
@@ -2241,18 +2263,24 @@ try {
       for (let i = 0; i < n; i++) {
         const got = await w.page.evaluate(([s]) => window.effectsDev.rideToStep(s), [s0 + i]);
         if (got.end !== 'reached' || got.step !== s0 + i) { failed = true; console.error(`effects still: ${name}: step ${s0 + i} was not reached (${got.end}, step ${got.step}, tick ${got.tick})`); break; }
-        const withPng = every > 0 && i % every === 0;
+        const withPng = (every > 0 && i % every === 0) || pics.some((r) => i >= r[0] && i <= r[1]);
         const g = await w.page.evaluate(([b, p, sh]) => window.effectsDev.guideBlocks(sh, b, p), [blockPx, withPng, share]);
         rows = g.rows; cols = g.cols; pxPerL = got.pxPerL;
         appendFileSync(at(file), Buffer.from(g.b64, 'base64'));
         steps.push(got.step); ticks.push(got.tick);
+        if (tally) {
+          const listed = await w.page.evaluate(() => window.effectsDev.allListed());
+          for (const it of listed) { const k = `${it.kind}/${it.look}`; tally[k] = (tally[k] ?? 0) + 1; }
+          // --guidekinds shapes: every weapon's shape of every picture too, as the scene listed it (what a painter of a blow is handed, tick by tick)
+          if (a.guidekinds === 'shapes') (tally.shapesByPicture ??= []).push(listed.filter((it) => it.kind === 'shape'));
+        }
         if (withPng) {
           const png = `${OUT}/guide-control/${tag}-${name}-${String(i).padStart(4, '0')}.png`;
           writeFileSync(at(png), pngBytes(g.url));
           control.push({ i, file: png });
         }
       }
-      writeFileSync(at(`${OUT}/guide-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, deviceScale: scale, blockCss, blockPx, rows, cols, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, unlit: unlitLooks, shareOfTheTick: share, fromStep: s0, pictures: steps.length, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, pxPerL, steps, ticks, control, blood, brightness, quality }) + '\n');
+      writeFileSync(at(`${OUT}/guide-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, deviceScale: scale, blockCss, blockPx, rows, cols, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, unlit: unlitLooks, calm: calmed, mutedShapes: mutedLooks, ...(dimmedAs ? { trialDimmed: dimmedAs } : {}), ...(tally ? { listedOverTheStretch: tally } : {}), shareOfTheTick: share, fromStep: s0, pictures: steps.length, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, pxPerL, steps, ticks, control, blood, brightness, quality }) + '\n');
       console.log(`effects still: ${file}: ${steps.length} pictures from step ${s0}, ${rows} by ${cols} blocks of ${blockPx} px`);
       if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
       await w.context.close();

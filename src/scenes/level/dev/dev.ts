@@ -5,7 +5,7 @@
 import { Container, Point } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { levels, settingNumber, settingNumbers } from '../../../data/index';
-import { STEER_GRID, addHazard, solidCapsule, solidCircle, wayForward } from '../../../sim/contract/index';
+import { STEER_GRID, addHazard, shapeBox, solidCapsule, solidCircle, wayForward } from '../../../sim/contract/index';
 import type { AnyShape, Enemy, Hazard, InputBody, ReplayFile, Shape, SimEvent, WeaponShape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf, wholeOf } from '../../../sim/index';
 import { HEAD_OFF_KEY, headOff } from '../../../sim/boss/runner-la1';
@@ -25,7 +25,7 @@ import { ANY, install as installWorld, lookFor, register, unregister } from '../
 import type { WorldPainter } from '../../../contracts/world';
 import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, RING_HOOF_DUST, SMOKE_LOOK, SPARKS_LIE, isGroundShape, isSmokeLook, listedInMarkShare, shotLiftL, smokeAlphaMax } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
-import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FORMS_WITH_HEALTH, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
+import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FIREBALL_LOOK, FORMS_WITH_HEALTH, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LIFE_S, LINE_SHARE, RATIO } from '../standin-style';
 import { SceneModel, shownRing } from '../model';
@@ -39,6 +39,8 @@ import type { LaidBox } from '../measure';
 import { rowOf } from '../table';
 import { PHASE_1_BODIES, capScene, demoScene, devMarkTicks, placeBody } from './demo-state';
 import { rideInputs, rideUntil } from './ride';
+import { foxOn, foxPerL, foxRideOf } from './fox-ride';
+import { blastsAtKnight, deathFireRideOf } from './death-fire';
 import { atRing } from './ring-reach';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -1829,28 +1831,21 @@ function foxRide(row: string, seed: number, hudTopShare: number, places: number,
   if (!land || !lv) throw new Error('foxRide: the data holds no fight of the Fox');
   const fightAt = lv.fights.findIndex((f) => f.role === RUNNER_ROLE && !f.strongerForm);
   const level = `LA${land.number}.${lv.level}` as ReturnType<typeof firstRideStart>['level'];
-  replayInputs = null;
-  run = createSim({ ...firstRideStart(), level, firstRun: false, view: viewOf(width / height, undefined, hudTopShare), keptAlive: true }, seed, capRow(row), buildModules());
-  const sim = run;
-  const state = sim.state;
-  state.fightsDone = lv.fights.map((_, i) => i).filter((i) => i < fightAt);
-  state.clock.wave = ticksOf(sim.data.level(level).fights[fightAt]!.atS) - 1;
-  scene.reset();
-  shown = state;
-  const perL = (): number => Math.max(width / state.view.w, height / state.view.h);
-  const on = (x: number, y: number): { x: number; y: number } => ({ x: width / 2 + (x - state.view.x) * perL(), y: height / 2 + (y - state.view.y) * perL() });
-  const inside = (p: { x: number; y: number }, room: number): boolean => p.x >= room && p.x <= width - room && p.y >= room && p.y <= height - room;
-  const until = (): boolean => {
-    const fight = state.boss;
-    const trail = foxTrailOf(fight);
-    if (fight === null || trail === null || trail.length < places) return false;
-    const body = state.enemies.find((e) => e.id === fight.enemyId);
-    if (!body) return false;
-    const room = edge * body.radius * perL();
-    const far = trail[trail.length - 1]!;
-    return inside(on(body.pos.x, body.pos.y), room) && inside(on(far.x, far.y), room);
+  // The page's own sim of the fight, made anew for each ride the rule asks (fox-ride.ts, foxRideOf).
+  const make = (): Sim => {
+    replayInputs = null;
+    run = createSim({ ...firstRideStart(), level, firstRun: false, view: viewOf(width / height, undefined, hudTopShare), keptAlive: true }, seed, capRow(row), buildModules());
+    run.state.fightsDone = lv.fights.map((_, i) => i).filter((i) => i < fightAt);
+    run.state.clock.wave = ticksOf(run.data.level(level).fights[fightAt]!.atS) - 1;
+    scene.reset();
+    shown = run.state;
+    return run;
   };
-  const out = rideUntil(sim, settingNumber('sim_step_hz'), most, until, (st, events) => scene.tick(st, events));
+  const win = { width, height };
+  const out = foxRideOf(make, { ...win, places, edge, most, hz: settingNumber('sim_step_hz') }, (st, events) => scene.tick(st, events));
+  const state = out.sim.state;
+  const perL = (): number => foxPerL(state, win);
+  const on = (x: number, y: number): { x: number; y: number } => foxOn(state, win, x, y);
   const fight = state.boss;
   const trail = foxTrailOf(fight) ?? [];
   const body = fight ? state.enemies.find((e) => e.id === fight.enemyId) : undefined;
@@ -1859,10 +1854,78 @@ function foxRide(row: string, seed: number, hudTopShare: number, places: number,
   const f = on(far.x, far.y);
   const k = on(state.rider.pos.x, state.rider.pos.y);
   return {
-    found: out.end === 'reached', end: out.end, steps: out.steps, level, tick: state.clock.tick, places: trail.length, zoom: state.view.zoom, pxPerL: perL(),
+    found: out.found, whole: out.whole, end: out.end, steps: out.steps, level, tick: state.clock.tick, places: trail.length, zoom: state.view.zoom, pxPerL: perL(),
     runnerX: b.x, runnerY: b.y, runnerR: body ? body.radius : 0, farX: f.x, farY: f.y, knightX: k.x, knightY: k.y,
     stage: fight ? fight.stage : 'none', hazards: state.hazards.length, enemies: state.enemies.length,
   };
+}
+
+/**
+ * THE KNIGHT'S DEATH INSIDE HIS OWN FIREBALL'S BLAST (the mapper's row O1831; death-fire-still.mjs): a run of
+ * the real rules on the first level, on which the knight carries the Fireball beside his starter from the
+ * first tick (laid into his build as aimRide lays a weapon: the slot, then the weapons' rebuild) and is NOT
+ * kept alive. The stick is never touched (death-fire.ts, standInputs). Seed after seed from `seed`, `seeds`
+ * at the most, each for `most` steps: to the first on which he is felled with a blast about his own place.
+ * What it gives: whether one was found, its seed, the step and the tick of the end, the blasts about him,
+ * the weapons he carried, his place on the canvas and the widest such blast in px, and whether a painter of
+ * src/world/ answers the blast. A page's ride for a still: nothing of it is the game's.
+ */
+function deathFireRide(row: string, seed: number, seeds: number, most: number, hudTopShare: number): Record<string, number | string | boolean> {
+  const make = (s: number): Sim => {
+    const modules = buildModules();
+    replayInputs = null;
+    run = createSim({ ...firstRideStart(), view: viewOf(width / height, undefined, hudTopShare), keptAlive: false }, s, capRow(row), modules);
+    const first = run.state.build.weapons[0];
+    if (!first) throw new Error('deathFireRide: the first Ride carries no starter weapon');
+    run.state.build.weapons.push({ item: FIREBALL_LOOK as typeof first.item, rank: first.rank, form: 'base', since: run.state.clock.tick, own: {} });
+    modules.weapons.rebuild(run.state, run.ctx);
+    scene.reset();
+    shown = run.state;
+    return run;
+  };
+  deathFireUnder(true);
+  const out = deathFireRideOf(make, { seed, seeds, most, hz: settingNumber('sim_step_hz') }, (st, events) => scene.tick(st, events));
+  const state = out.sim.state;
+  const v = state.view;
+  const px = Math.max(width / v.w, height / v.h);
+  const me = state.rider.pos;
+  let reach = 0;
+  for (const sh of state.shapes) {
+    if (sh.weapon !== FIREBALL_LOOK || sh.shape.kind !== 'circle') continue;
+    const far = Math.hypot(sh.shape.x - me.x, sh.shape.y - me.y);
+    if (far <= sh.shape.r) reach = Math.max(reach, far + sh.shape.r);
+  }
+  return {
+    found: out.found, seed: out.seed, tried: out.tried, end: out.end, steps: out.steps, tick: state.clock.tick, gateTick: state.run.gateTick, blasts: out.blasts,
+    weapons: state.build.weapons.map((w) => `${w.item} ${w.form} ${w.rank}`).join(', '), level: String(firstRideStart().level),
+    x: width / 2 + (me.x - v.x) * px, y: height / 2 + (me.y - v.y) * px, pxPerL: px, reachPx: reach * px, riderPx: riderRadius() * px,
+    painted: lookFor('shape', FIREBALL_LOOK, 'base') !== null,
+  };
+}
+
+/**
+ * The RED CONTROL of deathFireRide's stills: `under` false takes the Fireball's circle out of the list of the
+ * shapes under the knight on this page alone (kinds.ts, SHAPES_UNDER_THE_KNIGHT; the list's own way back), so
+ * the blast is listed over him as before the row stood there; true gives the list back whole.
+ */
+function deathFireUnder(under: boolean): void {
+  const list = SHAPES_UNDER_THE_KNIGHT as (typeof UNDER_ROWS)[number][];
+  list.length = 0;
+  list.push(...UNDER_ROWS.filter((r) => under || !(r[0] === FIREBALL_LOOK && r[1] === 'circle')));
+}
+
+/**
+ * The pictures after the felling step of deathFireRide: `steps` steps of the run in hand with no input, the
+ * world standing and the gate counting on, as the app takes them through the death moment. Gives the blasts
+ * about the knight that the rules' list still holds.
+ */
+function deathFireOn(steps: number): Record<string, number> {
+  if (!run) throw new Error('deathFireOn: no ride is in hand');
+  for (let i = 0; i < steps; i++) {
+    const report = run.step([]);
+    scene.tick(run.state, report.events);
+  }
+  return { tick: run.state.clock.tick, gateTick: run.state.run.gateTick, blasts: blastsAtKnight(run.state) };
 }
 
 /** The role of the Badger's fight, as the data's rows of a level name it. */
@@ -2030,8 +2093,11 @@ function foxTrailProof(): { differ: number; x0: number; y0: number; x1: number; 
  * way-out lanes, the marks from the start wall); else the strike, the row's front that share of the way
  * across. The aisle's place and breadth and the row's depth are the page's own, in shares of the ring's
  * radius, no number of the game. Gives the two bands' box in px of the canvas.
+ * `asBox` (the mapper's row O2045): the live row is laid as the contract's box, as rowOf lays it on the boss
+ * roles' builder's head 822b148c: its first end on the aisle's edge, its far end on the wall on the row's
+ * line nearest the ring's middle, its half width half the row's depth.
  */
-function loadMuster(row: string, share: number, guards = false): Record<string, number | string> {
+function loadMuster(row: string, share: number, guards = false, asBox = false): Record<string, number | string> {
   load('demo', row, 0);
   const state = need();
   const ring = state.boss?.ring;
@@ -2055,7 +2121,13 @@ function loadMuster(row: string, share: number, guards = false): Record<string, 
     const wide = ring.r - edge;
     const across = side * (ring.r - wide / 2);
     const back = live ? from : -ring.r;
-    const rowShape = { kind: 'capsule' as const, x0: ring.x + along, y0: ring.y + side * (edge + r), x1: ring.x + along, y1: ring.y + side * far, r };
+    const inner = Math.min(Math.max(0, from), to);
+    const widest = Math.sqrt(Math.max(0, ring.r * ring.r - inner * inner));
+    const boxed = asBox && r > 0 && edge < widest;
+    const ends = { x: ring.x + along, y0: ring.y + side * (edge + r), y1: ring.y + side * (boxed ? widest - r : far) };
+    const rowShape = boxed
+      ? shapeBox(ends.x, ring.y + side * edge, ends.x, ring.y + side * widest, r)
+      : { kind: 'capsule' as const, x0: ends.x, y0: ends.y0, x1: ends.x, y1: ends.y1, r };
     const lane = { kind: 'capsule' as const, x0: ring.x - ring.r, y0: ring.y + side * (edge + ring.r), x1: ring.x + ring.r, y1: ring.y + side * (edge + ring.r), r: ring.r };
     // THE GUARDS (`guards`; Hazard.figures; row-figures.ts): three a side, side by side from the aisle's edge to
     // the wall, on the row's middle line; in the tell at the start wall's side, where the row forms. The
@@ -2073,8 +2145,8 @@ function loadMuster(row: string, share: number, guards = false): Record<string, 
       mark: { kind: 'stampede', shape: { kind: 'box', x: ring.x + (back + ring.r) / 2, y: ring.y + across, hx: (ring.r - back) / 2, hy: 0, w: wide / 2 }, from: live ? tick - span * 3 : tick - span },
       ...(figures ? { figures } : {}),
     });
-    box.x0 = Math.min(box.x0, rowShape.x0 - r); box.x1 = Math.max(box.x1, rowShape.x0 + r);
-    box.y0 = Math.min(box.y0, rowShape.y0, rowShape.y1); box.y1 = Math.max(box.y1, rowShape.y0, rowShape.y1);
+    box.x0 = Math.min(box.x0, ends.x - r); box.x1 = Math.max(box.x1, ends.x + r);
+    box.y0 = Math.min(box.y0, ends.y0, ends.y1); box.y1 = Math.max(box.y1, ends.y0, ends.y1);
   }
   state.clock.tick++;
   scene.tick(state, []);
@@ -2811,6 +2883,9 @@ const sceneDev = {
   startReplay,
   aimRide,
   foxRide,
+  deathFireRide,
+  deathFireUnder,
+  deathFireOn,
   foxTrailProof,
   hoofRide,
   hoofStep,
