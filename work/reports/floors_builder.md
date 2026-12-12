@@ -2,6 +2,19 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 5:16 PM MT: LOT HD2 MADE WHOLE: THE FIVE ROWS FROM O3180 UP READ AT REV 304 AND THE ONE FILE SENT ANEW TO THE KEEPER; THE REPORT ALONE MOVES
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- agent/phase2-map moved to 8a54fa1d (rev 304) by `git ls-remote` at 5:14 PM MT. work/OWED.md read there by one call of the API; the two shas the five rows name (170a853e, aa6005c7) asked of GitHub's compare against main, the cut and the slot, the three as the base (6 calls, 5:15 PM MT): both diverged from all three, so under none.
+- THE FIVE: O3182 (the bosses' builder; no word of his, no test) NO; O3187 (the contract's builder; no word of his, no head of the failing test in the row) NO; O3188 (the contract's builder; no word of his; floor reader 7's red 170a853e under none; tests/app/decision-taken-up-has-a-fresh-guard.test.ts no file of c8fa7029) NO; O3193 (the elites' builder, at it by his own red aa6005c7, under none) NO; O3194 (K1's own offer, no head) NO. All five stay under nothing.
+- THE SUMS NOW, 120 rows: CLOSE YES 10, CLOSE NO 110, none unread. Column: the lead 53, stays nothing 52, another owner 15. No word of its owner 42. No owner named 10. Old words 25.
+- THE FILE: /tmp/LOT-HD2-floors_builder-120-rows.txt, 120 lines, 52,895 bytes, md5 fd4d23d58d5909d79b87afdc640bc920, sent to the keeper at 5:16 PM MT in the place of the one of 5:05 PM MT (its 115 lines unchanged).
+- THE API POOL: 7 calls more (140 in all since 5:02 PM MT); the pool stood at 4618 by the free call at 5:16 PM MT.
+- NOT RUN: any test, tsc, build (no file but this report moves).
+- src/data/MANIFEST.json does not move; no stored ride moves; no file of src or tests moves.
+- DISK, MEASURED 5:16 PM MT: 2,105 MB free.
+
 ## Dec 11, 2026, 5:14 PM MT: ROW O1158's RUN MADE BY ITS OWNER ON MAIN's src (3 files, 15 passed): YES TO CLOSE FOR LAND 1; AN OWNER'S LINE ON O1225, O2819, O3127 AND O2869, WITH TWO FAULTS OF MINE IN IT CORRECTED; THE REPORT ALONE MOVES
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
