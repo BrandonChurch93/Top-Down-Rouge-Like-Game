@@ -1,0 +1,239 @@
+{
+ "row": "O1565 (2)",
+ "plan": "game-plan/ENEMIES-lords.md",
+ "part": "assets-src/body-la1-castellan-vane/part.json",
+ "said": "made by tests/world/rider/vane-keys-owed.test.ts from the plan's lines `Keys` and the part's sets; `cardNames` null: the card names no count of that kind; `short`: keys the card names more than the part holds",
+ "sets": [
+  {
+   "set": "p1-v1-tell",
+   "card": "v1",
+   "kind": "tell",
+   "cardNames": 5,
+   "holds": 4,
+   "short": 1
+  },
+  {
+   "set": "p1-v1-strike",
+   "card": "v1",
+   "kind": "strike",
+   "cardNames": null,
+   "holds": 2,
+   "short": 0
+  },
+  {
+   "set": "p1-v1-rec",
+   "card": "v1",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2
+  },
+  {
+   "set": "p1-v2-tell",
+   "card": "v2",
+   "kind": "tell",
+   "cardNames": 4,
+   "holds": 3,
+   "short": 1
+  },
+  {
+   "set": "p1-v2-strike",
+   "card": "v2",
+   "kind": "strike",
+   "cardNames": 4,
+   "holds": 2,
+   "short": 2
+  },
+  {
+   "set": "p1-v2-recopen",
+   "card": "v2",
+   "kind": "recopen",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2
+  },
+  {
+   "set": "p1-v2-rec",
+   "card": "v2",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2
+  },
+  {
+   "set": "p2-v3-tell",
+   "card": "v3",
+   "kind": "tell",
+   "cardNames": 5,
+   "holds": 4,
+   "short": 1
+  },
+  {
+   "set": "p2-v2-tell",
+   "card": "v2",
+   "kind": "tell",
+   "cardNames": 4,
+   "holds": 3,
+   "short": 1
+  },
+  {
+   "set": "p2-v3-strike",
+   "card": "v3",
+   "kind": "strike",
+   "cardNames": null,
+   "holds": 1,
+   "short": 0
+  },
+  {
+   "set": "p2-v3-rec",
+   "card": "v3",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 2,
+   "short": 1
+  },
+  {
+   "set": "p2-v6-rec",
+   "card": "v6",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2
+  },
+  {
+   "set": "p2-v6-tell",
+   "card": "v6",
+   "kind": "tell",
+   "cardNames": 4,
+   "holds": 4,
+   "short": 0
+  },
+  {
+   "set": "p2-v2-strike",
+   "card": "v2",
+   "kind": "strike",
+   "cardNames": 4,
+   "holds": 2,
+   "short": 2
+  },
+  {
+   "set": "p2-v2-rec",
+   "card": "v2",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2
+  },
+  {
+   "set": "p2-v2-recopen",
+   "card": "v2",
+   "kind": "recopen",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2
+  },
+  {
+   "set": "p3-v5-tell",
+   "card": "v5",
+   "kind": "tell",
+   "cardNames": 4,
+   "holds": 4,
+   "short": 0
+  },
+  {
+   "set": "p3-v5-strike",
+   "card": "v5",
+   "kind": "strike",
+   "cardNames": null,
+   "holds": 2,
+   "short": 0
+  },
+  {
+   "set": "p3-v5-rec",
+   "card": "v5",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2
+  },
+  {
+   "set": "p3-v4-tell",
+   "card": "v4",
+   "kind": "tell",
+   "cardNames": 5,
+   "holds": 5,
+   "short": 0
+  },
+  {
+   "set": "p3-v4-strike",
+   "card": "v4",
+   "kind": "strike",
+   "cardNames": null,
+   "holds": 3,
+   "short": 0
+  },
+  {
+   "set": "p3-v4-rec",
+   "card": "v4",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2
+  },
+  {
+   "set": "p3-v4-recopen",
+   "card": "v4",
+   "kind": "recopen",
+   "cardNames": 3,
+   "holds": 2,
+   "short": 1
+  },
+  {
+   "set": "p3-v2-tell",
+   "card": "v2",
+   "kind": "tell",
+   "cardNames": 4,
+   "holds": 3,
+   "short": 1
+  },
+  {
+   "set": "p3-v2-strike",
+   "card": "v2",
+   "kind": "strike",
+   "cardNames": 4,
+   "holds": 2,
+   "short": 2
+  },
+  {
+   "set": "p3-v2-rec",
+   "card": "v2",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2
+  },
+  {
+   "set": "p2-v6-strike",
+   "card": "v6",
+   "kind": "strike",
+   "cardNames": null,
+   "holds": 1,
+   "short": 0
+  },
+  {
+   "set": "p3-v2-recopen",
+   "card": "v2",
+   "kind": "recopen",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2
+  }
+ ],
+ "short": {
+  "tell": 5,
+  "strike": 6,
+  "rec": 15,
+  "recopen": 7
+ },
+ "shortInAll": 33
+}
