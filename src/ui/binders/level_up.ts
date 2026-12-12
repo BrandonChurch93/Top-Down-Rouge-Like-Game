@@ -21,6 +21,7 @@ import { bodyLines, partnerItems, partnerLine } from '../card-lines';
 import { showItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
+import { ITEMS, itemOf, kindOf } from './store';
 import { handDetail, handPane, handStrip } from './hand-detail';
 import { handNames } from './g2/hand-names';
 import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
@@ -1120,9 +1121,30 @@ function dimHand(elements: LayoutElement[], ui: BindContext['ui']): void {
  * of the Banish prompt it is that rule of the hand under the prompt, and the prompt's own rules under `BANISH?`
  * with it (the list's line banish_confirm 78), by the same call.
  */
+/**
+ * THE CARD FRAME THE SAVE WEARS, NAMED ON THE HAND'S CARDS (row O3262; game-plan/GAME-PLAN-exact-rules.md l.29,
+ * B5: "Use the equipped cosmetic Card Frame even in a mixed hand"; game-plan/SCREENS-run.md l.81: "the card
+ * border is the player's equipped Card Frame cosmetic and never carries gameplay meaning (`LR8`). All cards
+ * wear the same frame style"). THE NAME AND NO PICTURE (the keeper's lot of Dec 12, 2026, 6:07 AM MT: "build
+ * ONLY the carry of the equipped frame's name to the hand's cards, no picture"): every element of the hand
+ * that is drawn by the part its cards are drawn by is told the frame's data id (`LayoutElement.wears`), and
+ * the part, its state and its picture stay as they were. The frame every save owns from its start names
+ * nothing: its cards are the file's own. No look told (a test's core without a save, a still's page): nothing.
+ * PICK: the Card Frames' tab is found by its things' ids, as the Stable finds the cloths' (./stable `CLOTH_TAB`).
+ * To undo: the call in `bind`.
+ */
+const FRAME_TAB = ITEMS.find((i) => i.id.startsWith('card_frame'))?.tab;
+function wearFrame(elements: LayoutElement[], look: RunUiFacts['look']): void {
+  const worn = itemOf(look?.[kindOf(FRAME_TAB ?? '') ?? ''] ?? '');
+  const part = [...each(elements)].find(isCard)?.part;
+  if (worn === undefined || worn.tab !== FRAME_TAB || worn.lock.kind === 'start' || part === undefined) return;
+  for (const el of each(elements)) if (el.part === part) el.wears = worn.id;
+}
+
 export const bind: Binder = (elements, ctx) => {
   const { state } = ctx;
   dimHand(elements, ctx.ui);
   if (state !== null) { if (ctx.screen === 'banish_confirm') bindBanish(elements, { ...ctx, state }); else bindHand(elements, { ...ctx, state }); }
   layPointedRules(elements);
+  wearFrame(elements, (ctx.ui as RunUiFacts).look);
 };

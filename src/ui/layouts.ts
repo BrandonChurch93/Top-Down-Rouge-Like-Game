@@ -93,6 +93,14 @@ export interface LayoutElement {
   slice_pt?: number;
   /** What lies behind a frame: a floor's name, or false for a hollow frame. */
   floor?: string | false;
+  /**
+   * THE BOUGHT LOOK A PART WEARS, by the look's data id (row O3262: a card of the hand under the Card Frame the
+   * save wears; game-plan/GAME-PLAN-exact-rules.md l.29, B5: "Use the equipped cosmetic Card Frame even in a
+   * mixed hand"). A NAME AND NO PICTURE: no painter reads it, so the part's own picture is drawn as before (the
+   * kit's `card.frame.cosmetic` is a stand-in with no file, parts/PARTS.json). In no file: a binder's alone
+   * (src/ui/binders/level_up.ts `wearFrame`); told on to the piece by src/ui/compose.ts.
+   */
+  wears?: string;
   icon?: string;
   icon_h?: number;
   /** Where the icon stands by the words: left (the default), right or top (research/round7/compose/SCHEMA.md l.124). */

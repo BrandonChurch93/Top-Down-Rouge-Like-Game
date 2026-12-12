@@ -1633,7 +1633,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
       const pt = scale * unitsPerPt(lay.family);
       const flip = el.flip === 'h' || el.flip === 'v' ? el.flip : null;
       let art: Art | null = null;
-      const piece: Piece | null = part === undefined ? null : { part, ...(state !== undefined ? { state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}) };
+      const piece: Piece | null = part === undefined ? null : { part, ...(state !== undefined ? { state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}), ...(el.wears !== undefined ? { wears: el.wears } : {}) };
       own = piece;
       if (stoodIn !== undefined) {
         // The piece alone, with no stand-in face and no rim under it: a clear face holds its place until the kit
