@@ -793,6 +793,16 @@ export class BodyMoments {
         m.turnedAt = now - this.hold;
         continue;
       }
+      // O3323 (the lead's sc223 (1), Dec 12, 2026, under LR80): "a body held by a Freeze keeps the side it
+      // showed on the step the Freeze took hold, until the step it thaws; a root does not hold the side."
+      // In its ice no rule below runs: neither the turn to the rider nor a wind-up's aim. A plain stun and a
+      // root are not asked here, they turn as before.
+      // PICK (the ruling names the side "it showed on the step the Freeze took hold"): the step the ice
+      // first stands turns nothing either, so the ice's first picture shows the side of the picture before
+      // it. To undo: ask `m.frozenSince !== now` beside `m.frozen`.
+      // PICK: the turn's hold is not begun anew at the thaw; a body freed may turn on that very step (it
+      // may walk on it, see the thaw above). To undo: `m.turnedAt = now` where `thawAt` is set.
+      if (m.frozen) continue;
       // The side is locked through a wind-up and its strike (TURN_LOCKED_STATES). On the wind-up's first
       // step the side is the aim's where the aim leans past the dead share, the hold not waited for
       // (aimSide); where it leans to no side that step is the last the rule below runs.
