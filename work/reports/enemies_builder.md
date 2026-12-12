@@ -1,5 +1,217 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 11, 2026, 5:21 PM MT (clock read). en69: THE ONE HEAD ANEW FOR THE SEVENTH: the pipeline builder's two lent heads laid in (row O2704), two faults of the join cured, the whole measure
+
+THE ORDER (the lead's en67 of 2:14 PM MT, STATED): 6b9cef49 on agent/enemies-filebody stands for the enemies'
+line in the seventh and is not laid before (1) my run of tests/sim/boss whole, tests/sim/contract and
+tests/sim/integration with every red, and the red of breaker-la8-gaps read to its cause; (2) the two reds of
+the boss's folder, ruled (the tests turn: the cards' builder's 83aa0ce2, the lords' builder's f3db28b9;
+"ride it on your head and say the count"); (3) the pipeline builder's two lent heads laid into my one head,
+their two tests run, and the ONE head named anew with all the counts and what was not run.
+
+THE HEAD: agent/enemies-filebody. Over 6b9cef499f1ad82c496a95409a0f500ea34f2a6f, in this order:
+ 1. d51610f8bf: merge of 62a61b75c01b4e8fb7789e858fd35ff95c6e4a52 (agent/pipeline_builder-lent-carriers-rules78:
+    src/sim/enemies/formation.ts, glamour.ts and tests/sim/enemies/carriers-by-name-la7-la8.test.ts). Clean.
+ 2. 2b0e9b8b08: merge of 4e68de2bd7fd0c1e767f37111f860cbb883f033d (agent/pipeline_builder-lent-carriers-lords:
+    src/sim/enemies/ridges.ts, shards.ts and tests/sim/enemies/carriers-by-name-la4-la5.test.ts). Clean.
+    Both by merge, never rebased; fetched by full sha without blobs, their 6 missing blobs by full id; tsc 0
+    after each (MEASURED 2:18 PM, before K1's rule of 3:50 PM asked it).
+ 3. 504a680be6: THE FIRST FAULT OF THE JOIN, cured. src/sim/enemies/shards.ts, the one constant OWN_DEATH, its
+    comment and one import (the lords' builder's file; LENT by his yes of 2:22 PM MT on four terms, below);
+    tests/sim/enemies/own-death-by-data.test.ts, NEW, mine, 1 clause, limit named 60,000 ms.
+ 4. d57f43a158: THE SECOND FAULT OF THE JOIN, cured. tests/sim/director/file-body-name.test.ts (mine): the
+    stand-in word is on only after the modules are laid.
+ 5. This record alone.
+THE CODE SHA OF EVERY MEASURE BELOW: d57f43a1582b8ad8328868b422fdde09a7ce9a54.
+
+THE FIRST FAULT, READ TO ITS CAUSE. On 2b0e9b8b (MEASURED 2:18 PM): carriers-by-name-la4-la5.test.ts 1 of 2
+red, "the carriers of the land rules of Lands 4 and 5 are asked of the data > neither file types the name of
+a body of the rosters or of a giant that carries a rule": expected [ "src/sim/enemies/shards.ts: Shatter
+Wisp" ] to deeply equal []. The pipeline builder's head is cut from an old main; main's shards.ts l.51 had
+since gained `const OWN_DEATH: readonly string[] = ['Shatter Wisp'];` (the lords' builder's cad745de of
+Dec 10, 1:46 PM MT by its stamp), which his test forbids and his head never saw: green on each side, red at the join.
+ASKED FIRST (en58): the lords' builder (the file) and the pipeline builder (the test), 2:20 PM. The lords'
+builder's YES, 2:22 PM, with his terms: (1) the comment keeps its two plan lines and gains a sentence of
+why; (2) my own clause holds the list to the letter, shown red once with the word changed; (3) six files
+run on the join; (4) "no stored ride moves" said only if tests/capture/players-ride.test.ts ran on it. The
+pipeline builder, 4:18 PM: "I do not ask to name the carriers in the data; your pick stands with me."
+MY PICK (RULE 24 (1), inside the lend): OWN_DEATH is the rule's carriers (SHARD_CARRIERS, the data's)
+filtered by the roster's own word of the body's behaviour, `OWN_DEATH_ROLE = 'Sapper'` (the word sapper.ts
+l.15 and banner.ts hold; a behaviour's word, not a body's name: the pipeline builder's clause forbids roster
+body names and giants' names). REASON: no new word of the data, so MANIFEST stands and no round is waited;
+the list is the one it was. TO UNDO: the one constant. l.158 (`stays`) is untouched.
+RED FIRST: the join's red above (without the line); and my own clause with the word changed to another
+behaviour's ('Skirmisher'): "expected [ 'Rime Javelineer' ] to deeply equal [ 'Shatter Wisp' ]"
+(own-death-by-data.test.ts l.38); with a word no body has, shards-death.test.ts 1 of 22 red ("the Shatter
+Wisp's stand"). My clause reads the expected name ANOTHER way than the code (the roster's sentence of the
+body's own attack names the fuse), types no body's name, and holds the place the lords' tests read it by
+(the last of the three).
+
+THE SECOND FAULT, READ TO ITS CAUSE. In the first whole run (on 504a680b) tests/sim/director/
+file-body-name.test.ts was not laid: "Error: the plan names no giant that carries Geometric Formation as the
+body Choir Cantor" (landRuleGiantOf, src/data/views.ts l.1669, from src/sim/enemies/formation.ts l.73). My
+test stands another word of the card in the place of `fileBody` for the whole of src/data/index; the pipeline
+builder's formation.ts now asks the same word at its LAYING (l.52, the carriers; l.73, their giants), and
+a word that is not the data's names a giant the plan does not have. No fault of his file and none of the
+game: my stand-in reached further than the file it holds. CURED in my test alone: a hoisted switch, off while
+the modules are laid and the bed made, on from then; the director's file asks at each call (file.ts l.26),
+so the three clauses hold what they held. 3 of 3 after; the file not laid before.
+
+MEASURE Y2, ALONE on d57f43a1 (one foreground command, 3:11:22 PM to 5:14:42 PM MT, 2.1 h; beside it:
+reads of its own prints, mails written, one `git merge-base --is-ancestor` and one `git log -1`, and six
+small reads of GitHub's API at 4:34 PM, see SLIPS):
+ - plan-values --check 0; tsc 0; skips PASS; build 0 (4:57:41 to 4:58:01 PM).
+ - own (tests/sim/enemies, tests/sim/director), view 0.75 (3:16:52 to 3:38:23): 316 files, 2 failed; 7,192
+   passed, 2 failed, 1 expected fail, 1 skipped, 1 todo. View 1.00 (4:28:43 to 4:51:19): 316 files, 1 failed;
+   7,190 passed, 1 failed, 1 expected fail, 2 skipped, 1 todo. THE REDS, the two known ones that replay a
+   stored ride and no other, word for word:
+   `tests/sim/director/walls-ride.test.ts > the walls' seam: an Open Field does not move > WALLS: the stored
+   ride replays/la1-1-death.json of LA1.1 plays equal at every checkpoint and at its end` (0.75 alone);
+   `tests/sim/enemies/rally-under-strip-count.test.ts > O1035, a measure: the tells of the stored rides begun
+   under the HUD, the Shield-Wall Rally's among them > judged/la1-5-none-seed-20261203-phone-sideways.json:
+   played from its file to its last checkpoint, equal to the file's; its tells are counted and printed`
+   (both views).
+ - THE NAMED TEN (the lords' builder's six, the pipeline builder's three, my one): 10 files, 70 of 70 at
+   0.75 (3:14:53 to 3:16:52) and at 1.00 (4:54:32 to 4:56:57): shards-death 22, shatter-shards-arena 4,
+   rule-carriers-lessons 5, land-rules-ride 24, tests/sim/boss/giant-death-land-rule 2,
+   tests/lands/la5/giant-shards 3, carriers-by-name-la4-la5 2, carriers-by-name-la7-la8 5, carriers-by-name 2,
+   own-death-by-data 1.
+ - fuse-ride, freeze-hold-ride, shield-shove-ride at 1.00 (4:51:19 to 4:54:32): 224 of 224 (at 0.75 they
+   ride in the integration run, green).
+ - tests/sim/integration, 0.75 (3:38:23 to 4:25:21): 128 files, 6 failed; 2,061 passed, 21 failed, 1 expected
+   fail, 37 skipped, 4 todo. THE 21, the same as measure Q of this morning less the Houndmaster's one (cured
+   since), each read to its cause in the sections of 8:35 AM and 4:09 AM below: ram-ride 13, run-clear 3,
+   stub-beside-real 2, chain-collar-lash-ride 1, keg-ride 1, stored-rides 1. Word for word in
+   THE 21 below.
+ - tests/capture/players-ride.test.ts, 0.75 (4:25:21 to 4:28:42): 12 passed, 23 failed: every one of the 23
+   stored rides, "<file> passes the guard, played whole". They move against main by the movers beneath, as
+   before the join.
+ - THE STORED RIDES (tools/replay.mjs, 23 files, 3:11:37 to 3:14:52): 0 of 23 equal to their files (as on
+   6b9cef49); 23 of 23 rows EQUAL to the play of 5cd88457 (measure T, the head before the join; the whole
+   row compared: steps, tick, hash, end, checkpoints). SO THE JOIN (the two lent heads, the lent line, my
+   test) MOVES NO HASH; the rides that must be made anew are the 23, by the movers beneath, as before the join.
+ - the two turned files ridden as copies over this head (committed nowhere, laid back, the tree proved
+   clean): the cards' builder's tests/sim/boss/warlord-la7-ride.test.ts of 83aa0ce2 (blob 39c7442b) and the
+   lords' builder's tests/sim/boss/lords/helper-told-cut.test.ts of f3db28b9 (blob 766b0e3e): 2 files, 22
+   of 22 at 1.00 (4:56:57 to 4:57:19) and at 0.75 (4:57:19 to 4:57:41). On 6b9cef49 before: 16 of 16 and
+   6 of 6 at each view (2:14, 2:15 PM).
+ - tests/sim/boss whole, 0.75 (4:58:02 to 5:14:25): 386 files, 2 failed, 379 passed, 5 skipped; 6,731 passed, 2 failed,
+   131 skipped, 7 todo. The two reds are the
+   two the lead ruled (en67 (2)(a), (b): no fault of the game, the tests turn), word for word:
+   `tests/sim/boss/warlord-la7-ride.test.ts > Between the Stilts in a ridden game of land 7 (l.166, l.167;
+   OWED O263) > the stronger form, seed 20261202: while the stilts are not planted wide its body stands solid
+   against him: with no grace running he rides onto its rim and no step of his goes deeper`;
+   `tests/sim/boss/lords/helper-told-cut.test.ts > a helper's told blow at the shut of the helpers' window
+   (ENEMIES-lords.md l.41) > a ride sees the case: a helper in the tell of a card that lays no mark on the
+   tick the window shuts`.
+   The same two and the same counts on 504a680b (2:52:59 to 3:09:47 PM) and on 6b9cef49 (1:52:03 to 2:12:27).
+ - tests/sim/contract, 0.75 (5:14:25 to 5:14:42): 131 files, 949 of 949.
+ - AFTER IT, ALONE (5:16:11 to 5:20:35 PM): the contract builder's four turned files of 2dbc0ff6 ridden as
+   copies over this head (read by GitHub's raw path; committed nowhere, laid back, the tree proved clean):
+   ram-ride (blob 61a43b9e), chain-collar-lash-ride (49fa67d2), stub-beside-real (33320293), keg-ride
+   (dc9033b2): 4 files, 260 passed, 1 expected fail, 0 failed (stub-beside-real 134, lash 48, ram-ride 60,
+   keg-ride 19). SO 17 OF THE 21 ARE GREEN WITH HIS TURN; the 4 left are run-clear 3 and stored-rides 1.
+THROWN AWAY, both times named: the first whole run on 504a680b (2:26:10 PM; killed 3:10:38 PM for the second
+fault, in its integration, begun 3:10:05); what it had finished alone before that stands as measured on
+504a680b and is told above where it is used (plan, tsc, skips, rides 23 of 23 equal to measure T's, the
+named ten 70 of 70, own at 0.75: 316 files, 3 failed with file-body-name not laid, boss, contract 949).
+The integration run on 6b9cef49 (2:12:45 to 2:14:47 PM, killed to ride the two copies). The tier's run of the
+other folders on 66091cc9 (1:15:02 to 1:44:07 PM, killed for the boss's reds).
+
+THE 21 OF tests/sim/integration, WORD FOR WORD BY FILE (causes: the sections of 8:35 AM and 4:09 AM):
+ - ram-ride.test.ts 13: in each of the four rides ("the Ram of LA1.3 beside a knight who stands, seed
+   20261202", "... seed 20261203", "... who fights as the bed's fighter, seed 20261202", "... seed 20261203")
+   the three clauses `l.206, "a full rectangular fill", l.208, "3.20 L by 0.75 L lane, Heavy": on every step
+   of the tell ...` ("a step of a tell whose lane is not the card's: N found"), `l.208, "Move the front of a
+   0.75 L deep hurtbox along the lane ...": on every step of the strike ...` ("a step of a strike whose front
+   is not the card's"), `l.208, "Only this moving front hurts", "Heavy", "no extra collision hit": every hit
+   of the Ram on the knight ...` ("a hit of the Ram that is not the card's"); and `the four rides together >
+   met what the clauses ask of ...` (expected 0 to be greater than 0). CAUSE: the test reads a lane's hurt as
+   a capsule; on this line a lane hurts by its card's rectangle (O778, O2670). The contract builder's turn,
+   2dbc0ff6.
+ - chain-collar-lash-ride.test.ts 1: `the Chain-Collar Lash on LA1.2 beside a knight who fights as the bed's
+   fighter, seed 20261203 > l.88, "Hit once": a head gone before the strike's end is gone on a step the
+   knight takes a hit` (l.277). CAUSE (the contract builder's reading, STATED by him; row O2717): main's
+   rider, a hit a carried shield turned spends a `once` hazard as a landed hit. His turn, 2dbc0ff6.
+ - keg-ride.test.ts 1: `the Powder Keg on the real loop ... > l.124, "no damage to terrain or friendly
+   units": a touch lowers the knight's health by nothing and takes no prop from the field` ("the stage: the
+   step 12780: 7 props stood before the touch and 6 after", l.562). CAUSE (READ, STATED): the field's own
+   collect breaks a prop his body touches on the step he takes the Keg. The contract builder's clause.
+ - stub-beside-real.test.ts 2: `the doors: the stub beside the real modules > weapons: every door ...`
+   (expected [ 'endDots', 'shapeHits' ] to deeply equal [ 'endDots', 'rot', 'shapeHits' ]) and `> boss: every
+   door ...` (expected [] to deeply equal [ 'committed' ]). CAUSE: the test names doors held by heads that
+   are not under this one. Not mine.
+ - run-clear.test.ts 3: `the integration bed: the gatherer on the wide window with the boss's block as
+   composed, the ride that ends by a Clear, seed 20261237 > THE RIDE ENDS BY A CLEAR` (expected 'death' to be
+   'clear'), `> every boss of the level is killed, each in a fight of its own, the last kill after the last
+   fight began` (expected 1 to be 2), `> the knight is alive at the Clear and no revive was spent on it`
+   (expected 0 to be greater than 0). The awaited kind of a round of movers: a seed found anew (the lead's).
+ - stored-rides.test.ts 1: `the stored rides, with the tray's foot (R96) and the told facing side (R101) in
+   the contract > the shortest stored ride of this tree's data set, played anew, meets every checkpoint of
+   its file with the same hash, and its end ...` (judged/la1-5-none-seed-20261203-phone-sideways.json, 20 of
+   29 checkpoints). Replays a stored ride; turns at the one recording.
+
+THE BOSS'S REDS OF TODAY, READ TO THEIR CAUSE (mailed to the lead in en68, 1:53 PM; ruled by him in en67):
+ - warlord-la7-ride.test.ts l.294 (the cards and chests builder's file; red at both views on 6b9cef49, green
+   on main's src under the same test, 15 of 15). CAUSE, MEASURED by a scratch probe (not committed): a Heavy
+   guard (enemy_la7_blackthorn_knight, id 4) touches him on the Warlord's rim on tick 2032 (riderHit:contact);
+   the grace of that hit carries him in; it ends on tick 2062 with him 0.87 L inside the body, and the rider's
+   shoveOff then takes him out at its soft pace of 0.05 L a tick (src/sim/rider/index.ts l.1183 to l.1220,
+   main's). The ride differs from main's by my movers; the rule he meets is main's. RULED: no fault of the
+   game, the rule stands, the test turns (83aa0ce2); what a player meets there (after a hit beside a lord he
+   can stand inside its body for about 0.3 s) goes on the list for Brandon's play.
+ - lords/helper-told-cut.test.ts l.119 (the lords' builder's): the ride with TURN_TICKS 300 no longer meets
+   the case on my head (240 does; on main's src the reverse). A ride's luck; he turned it to ride both
+   (f3db28b9).
+ - wayout-real-reader.test.ts: 2 of 2 at both views on 6b9cef49 (floor reader 5 had read it over f6d80445).
+ - six-rides.test.ts l.405 ("addendum 007, rule 9 ... to the lock of the giant's ring ...": "rule 2 would
+   have slid this ring: expected 0 to be greater than 0.000001"): green at 0.75; red at 1.00 on my head AND
+   on main's src (MEASURED, w-six-main-100): not of my line. The lead lays its row at the keeper.
+ - breaker-la8-gaps.test.ts (the boss builder's, e3082110), seen red in the tier's thrown run: MEASURED
+   alone on the TIER's head 66091cc9, 2:16 PM: 1 of 17 red, l.269, "ONE RIDE on the real loop, the level
+   whose Titan comes soonest: a Quake is told in its fight, and every Quake told is the cast of four fans
+   with the compass points unfilled": "the ride never came to the fight; it ended {"route":"death","tick":
+   12524,"bankedGold":97,"runLevel":3,"kills":37} at tick 12524". LA8.8, fight 0, the stronger Titan, seed
+   20261202: the bed's rider (every tick, start 'all') dies under the tougher tier before the fight begins.
+   GREEN on this line (in the boss's whole run on 6b9cef49, 504a680b and d57f43a1). A fault of no rule: a
+   ride's seed that the tier's harder levels outlive; it turns where the tier rides (the boss builder's file,
+   told to him), and it is one more ride for the riders' builder's measure of levels 6 to 10.
+
+MANIFEST: src/data/MANIFEST.json NOT MOVED. THE STORED RIDES: no hash moves by the join; the 23 move by the
+movers beneath and are made anew once, at the laying together; none made by me.
+FILES OUTSIDE MY FOLDERS THAT THIS JOIN TOUCHES: src/sim/enemies/formation.ts, glamour.ts, ridges.ts,
+shards.ts and the three carriers' tests, by the pipeline builder's two lent heads as he handed them (not
+changed by me); src/sim/enemies/shards.ts, the one constant, its comment and one import, by the lords'
+builder's named lend of 2:22 PM. Nothing else.
+MUST LAND TOGETHER WITH: the contract builder's 2dbc0ff6 (17 of the 21 of integration), the cards'
+builder's 83aa0ce2 and the lords' builder's f3db28b9 (the two of the boss's folder); the seed of run-clear
+and the stored rides at the laying together.
+NOT RUN on d57f43a1: tests/sim/rider, tests/sim/field, tests/sim/weapons, tests/lands but la5/giant-shards,
+tests/capture but players-ride, tests/data, tests/tools, tests/world, ui, scenes, sound, bots; the whole
+list; tests/sim/boss and tests/sim/contract at 1.00; tests/sim/integration at 1.00 but the three named.
+MAIN: this head stands over main 567ee9a466656a93f6da0c69238ac5473a6f54e5. Main is said to be c8fa7029 since
+(STATED by K1 and the tools' builder, 2:38 and 2:56 PM; not told to me by the lead): NOT MERGED, a merge of
+main under my head stays on K1's go (and his type check after it).
+NO PICK ADDED in the code under the word PICK; one pick of this section (OWN_DEATH by the behaviour's word).
+No skip, todo or expected fail added or taken out.
+
+WHAT A PLAYER SEES: nothing new. The carriers of the land rules of Lands 4, 5, 7 and 8 are the same bodies
+and giants, asked of the data in place of typed; a Shatter Wisp's three shards stand their tell and fly as
+before.
+
+MAILS OF THIS STRETCH THAT ARE NOT THE LEAD'S: the tools' builder (row O1932, 2:38 PM: of his five rows
+mark-none's it.todo is mine; the two of elites/glamour-pair are the elites' builder's; the two of
+integration/events-held are in a file not mine, and what they wait on, the director's eventNotHeld, is on
+main); the keeper (row O2778 (a): 4dd79fda, "enemies: at the thaw a body held inside a ring's open lane
+leaves it at the separation's cap", lies under this head and rides with the enemies' line as a whole for the
+seventh); the pipeline builder's row O3161 (boltSide_L, ramSide_L named in the data, head 8cab9691 over main
+c8fa7029; formation.ts is not my file: taken up with its owner after the seventh, NOT BEGUN) and his word on
+the tier's classes (tougherTierClasses NOT BEGUN; my stand-in tierClassOf stays).
+
+SLIPS OF MINE: (1) my line to the tools' builder was stamped "2:50 PM" without a read of the clock; it went
+between 2:45 and 2:47:41 PM. (2) Six small reads of GitHub's API at 4:34 PM (five files of 2dbc0ff6 and one
+compare) fell inside K1's stop of 4:33 PM, which I had not yet read; none after it until past 5:02 PM.
+
 ## Dec 11, 2026, 10:49 AM MT (clock read). THE DIRECTOR'S FILE ASKS THE DATA FOR ITS BODY BY NAME: the read of the card's When out of src/sim/director/file.ts (owed by me in this record since Dec 10)
 
 THE ROW (mine, by RULE 24 (6); this record's own line "fileBody (file.ts l.31 to l.35, the body's NAME read
