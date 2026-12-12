@@ -6,7 +6,7 @@ import { byKey } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { GO_ON, STEPS, TITLES, bind, deleteMoment, screens, stepAfter, stepBefore } from '../../../src/ui/binders/delete_save';
 import { freshRunUi } from '../../../src/ui/flow';
-import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, wordFaults } from './screens3_helpers';
+import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, ownMomentOf, ownMoments, wordFaults } from './screens3_helpers';
 import * as reducer from '../../../src/ui/binders/delete_save';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
@@ -15,11 +15,13 @@ import { ruled } from './g3-rules';
 const SCREEN = 'delete_save';
 const files = everyFile(SCREEN);
 const CANCEL = 'menu.common.cancel';
+/** The moment a moment of a device stands for (the data's builder's `<moment>_keys_not_approved`, `<moment>_pad_not_approved`); itself where it is no device's. */
+const own = ownMomentOf(SCREEN);
 
 describe('the binder of Delete Save', () => {
   it('is found by its file; each step has its moment, and the folder holds no other', () => {
     for (const id of screens) expect(BINDERS[id]).toBe(bind);
-    expect(STEPS.map(deleteMoment).sort()).toEqual(momentsOf(SCREEN).sort());
+    expect(STEPS.map(deleteMoment).sort()).toEqual(ownMoments(SCREEN).sort());
   });
 
   it('the steps follow one another: on from the first to the second, back from the second to the first, and out at both ends', () => {
@@ -69,7 +71,7 @@ describe('Delete Save\'s reducer', () => {
 
   it('takes every control a composed moment leaves live', () => {
     for (const moment of momentsOf(SCREEN)) {
-      const step = STEPS.find((s) => deleteMoment(s) === moment)!;
+      const step = STEPS.find((s) => deleteMoment(s) === own(moment))!;
       const ids = liveControls(bind, SCREEN, moment);
       expect(ids.sort(), moment).toEqual([CANCEL, GO_ON[step]].sort());
       expect(pressFaults((id) => reducer.press({ step }, id) !== null, ids, DEAD), moment).toEqual([]);

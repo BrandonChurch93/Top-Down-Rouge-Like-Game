@@ -13,7 +13,7 @@ import type { ImportView, Refusal } from '../../../src/ui/binders/import_save';
 import { freshRunUi } from '../../../src/ui/flow';
 import { levels } from '../../../src/data/index';
 import { nameOf, words } from '../../../src/ui/words';
-import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
+import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, ownMomentOf, said, wordFaults } from './screens3_helpers';
 import * as reducer from '../../../src/ui/binders/import_save';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
@@ -25,6 +25,8 @@ import { ruled } from './g3-rules';
 
 const SCREEN = 'import_save';
 const files = everyFile(SCREEN);
+/** The moment a moment of a device stands for (the data's builder's `<moment>_keys_not_approved`, `<moment>_pad_not_approved`); itself where it is no device's. */
+const own = ownMomentOf(SCREEN);
 const CANCEL = 'menu.common.cancel';
 const CONTINUE = 'menu.common.continue';
 const IMPORT = 'menu.save.import_btn';
@@ -57,7 +59,7 @@ describe('the binder of Import Save', () => {
       expect(JSON.parse(JSON.stringify(elements))).toEqual(JSON.parse(JSON.stringify(ruled(asFile))));
       if (view.facts === null) {
         expect(land).toBeNull();
-        expect(importMoment(view)).toBe(moment);
+        expect(importMoment(view)).toBe(own(moment));
         const box = named(elements, BOX_WORDS)!;
         if (view.pasted === '') expect(said(box)).toBe(words(PASTE));
         else expect(said(box)).toBe(view.pasted);
@@ -120,8 +122,9 @@ describe('the binder of Import Save', () => {
     for (const window of WINDOWS) {
       for (const moment of momentsOf(SCREEN)) {
         const made = inWindow(bind, SCREEN, moment, window);
-        expect(made).not.toBeNull();
-        const ids = made!.controls.filter((k) => k.enabled).map((k) => k.id);
+        // A view's own moment is laid for every window; a moment of a device for the windows that take that device alone.
+        if (made === null) { expect(own(moment), `${moment} in ${window}`).not.toBe(moment); continue; }
+        const ids = made.controls.filter((k) => k.enabled).map((k) => k.id);
         const view = viewOf(fileOf(SCREEN, moment).elements, saveBCode());
         expect(ids.filter((id) => id === CANCEL).length).toBe(1);
         expect(ids.includes(IMPORT)).toBe(view.facts !== null);

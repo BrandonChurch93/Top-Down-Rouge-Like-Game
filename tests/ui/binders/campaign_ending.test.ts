@@ -7,7 +7,7 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { CONTINUE, MOMENT, TITLE, bind, screens } from '../../../src/ui/binders/campaign_ending';
 import { freshRunUi } from '../../../src/ui/flow';
 import { words } from '../../../src/ui/words';
-import { FAMILIES, TEXT_SIZES, WINDOWS, boundBy, everyFile, fileOf, inWindow, keysOf, momentsOf, said, wordFaults } from './screens3_helpers';
+import { FAMILIES, TEXT_SIZES, WINDOWS, boundBy, everyFile, fileOf, inWindow, keysOf, momentsOf, ownMoments, said, wordFaults } from './screens3_helpers';
 import * as reducer from '../../../src/ui/binders/campaign_ending';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
@@ -21,8 +21,9 @@ const LEGEND = 'menu.common.back';
 describe('the binder of the campaign\'s ending', () => {
   it('is found by its file; the folder holds its one moment in every family and text size', () => {
     for (const id of screens) expect(BINDERS[id]).toBe(bind);
-    expect(momentsOf(SCREEN)).toEqual([MOMENT]);
-    expect(files.length).toBe(FAMILIES.length * TEXT_SIZES.length);
+    // The moments the data's builder lays beside it for a device are not counted: each is this one moment again, with that device's caps.
+    expect(ownMoments(SCREEN)).toEqual([MOMENT]);
+    expect(files.filter((of) => of.moment === MOMENT).length).toBe(FAMILIES.length * TEXT_SIZES.length);
   });
 
   it('says the title once and CONTINUE, and no prose: no other key stands in any file, and the binder changes nothing', () => {

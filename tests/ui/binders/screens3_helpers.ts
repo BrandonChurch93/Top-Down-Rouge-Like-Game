@@ -1,13 +1,14 @@
 // What the tests of the screens of package G3 share: every carried file of a screen's folder, the binder run
 // over a copy of one, what an element says, and the screen composed in the four judged windows.
 // No number of the game is typed: every expectation is read from the data or from the file as carried.
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import showcase from '../../../config/showcase.json';
 import { each } from '../../../src/ui/bind';
 import type { Binder } from '../../../src/ui/bind';
 import { restCut } from '../../../src/ui/chips-rest';
 import { compose } from '../../../src/ui/compose';
+import { DEVICE_PARTS, deviceMoment } from '../../../src/ui/device-caps';
 import type { Composed } from '../../../src/ui/compose';
 import { freshRunUi } from '../../../src/ui/flow';
 import { titleInRoom } from '../../../src/ui/head-room';
@@ -36,8 +37,33 @@ export function everyFile(screen: string): Carried[] {
   });
 }
 export const momentsOf = (screen: string): string[] => [...new Set(everyFile(screen).map((c) => c.moment))];
-export const fileOf = (screen: string, moment: string, family: string = FAMILIES[0], size = ''): LayoutFile =>
-  JSON.parse(readFileSync(`${folder(screen)}${moment}_${family}${size}.json`, 'utf8')) as LayoutFile;
+const pathOf = (screen: string, moment: string, family: string, size: string): string => `${folder(screen)}${moment}_${family}${size}.json`;
+/**
+ * A carried file of a moment. With no family named: the first family that carries the moment at that Text size
+ * (a moment of a device is laid for the families that take that device alone: the keys' has no file of the
+ * computer, whose own file bears the keys' caps), the first of all where none does, so that the read tells
+ * the file that lacks.
+ */
+export const fileOf = (screen: string, moment: string, family?: string, size = ''): LayoutFile =>
+  JSON.parse(readFileSync(pathOf(screen, moment, family ?? FAMILIES.find((of) => existsSync(pathOf(screen, moment, of, size))) ?? FAMILIES[0], size), 'utf8')) as LayoutFile;
+/**
+ * THE MOMENT A MOMENT OF A DEVICE IS LAID BESIDE. The data's builder lays, beside a moment of a screen, the
+ * whole screen again for the keys and for a controller (`<moment>_keys_not_approved`, `<moment>_pad_not_approved`:
+ * src/ui/device-caps.ts `deviceMoment`, bound whole by `screenElements` where the app said that device). Such
+ * a moment is no road of its own: it shows what its moment shows, with the device's caps. Given the moments of
+ * a folder, the moment each stands for: itself where it is no device's.
+ */
+export function ownMomentOf(screen: string): (moment: string) => string {
+  const all = momentsOf(screen);
+  const by = Object.keys(DEVICE_PARTS) as (keyof typeof DEVICE_PARTS)[];
+  const of = new Map(all.map((moment) => [moment, all.find((own) => own !== moment && by.some((device) => deviceMoment(own, device) === moment)) ?? moment]));
+  return (moment) => of.get(moment) ?? moment;
+}
+/** The moments of a screen's folder that are no device's moment of another: the ones its roads show. */
+export function ownMoments(screen: string): string[] {
+  const own = ownMomentOf(screen);
+  return momentsOf(screen).filter((moment) => own(moment) === moment);
+}
 
 /** A copy of a file's elements with the binder's content. */
 export function boundBy(bind: Binder, screen: string, file: LayoutFile, state: State | null = null): LayoutElement[] {
