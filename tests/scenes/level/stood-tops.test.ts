@@ -146,6 +146,11 @@ describe('the line of a danger mark is cut by the strips of a standing frame, no
             const label = `${name}, ${cls}, ${form}, ${bedOf}`;
             const dev = demoScene(aspectOf(name));
             dev.state.hazards.length = 0;
+            // No living body in the bed either: a solid gives way to a body hidden behind its picture as it does to a
+            // mark under it (src/scenes/level/model.ts, decideGives, (b)), and the demo lays its bodies by shares of the
+            // view. At the narrowest view (the upright phone at the start view 0.67; row O3283) one of them stands
+            // behind the tall picture of this file, and a solid of "the mark aside" is whole no more.
+            dev.state.enemies.length = 0;
             const so = dev.state.field.solids!.find((s) => s.class === cls)!;
             const r = so.shape.r;
             const sx = so.shape.x;

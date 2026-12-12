@@ -31,6 +31,8 @@ const JUDGED = Object.entries(showcase.windows as Record<string, unknown>)
   .map((e) => e[0]);
 /** How near two lengths in L are one (a rounding of the sums, no number of the game). */
 const NEAR = 9;
+/** An area under this is none: what `toBeCloseTo(0, NEAR)` takes for nothing. */
+const NO_AREA = 10 ** -NEAR / 2;
 /** The test's own box, in shares of the window: about its middle, a quarter of its width and an eighth of its height. */
 const BOX = { left: 3 / 8, right: 5 / 8, top: 7 / 16, foot: 9 / 16 } as const;
 /** The test's second count of pixels in a point. */
@@ -170,7 +172,10 @@ describe('what stands at a walled map\'s edge is drawn thin under a box the app 
     expect(out.whole).toBe(0);
     const thin = LAID * solidSeenThroughShare();
     // In the box: the one piece that is the box, at the share a solid is seen through.
-    const inside = out.pieces.filter((p) => shared(p, { x0, y0, x1, y1 }) > 0);
+    // A neighbour that meets the box at a side shares no area with it, as the tiling below counts none (NEAR): the
+    // view counts a piece's sides back from the picture's place, and at the start view 0.67 a neighbour's side
+    // comes back a float's last place inside the box's (2.01 for 2.0100000000000002: an area of 5e-16; row O3283).
+    const inside = out.pieces.filter((p) => shared(p, { x0, y0, x1, y1 }) > NO_AREA);
     expect(inside.length).toBe(1);
     expect(inside[0]!.alpha).toBeCloseTo(thin, NEAR);
     for (const [a, b] of [[inside[0]!.x0, x0], [inside[0]!.y0, y0], [inside[0]!.x1, x1], [inside[0]!.y1, y1]] as const) expect(a).toBeCloseTo(b, NEAR);

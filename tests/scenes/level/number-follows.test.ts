@@ -28,11 +28,17 @@ const hitOn = (state: State, e: Enemy): SimEvent => ({ type: 'enemyHit', tick: s
 const list = (model: SceneModel, state: State, alpha: number): DrawItem[] => copy(model.list(state, alpha));
 const numberOf = (items: readonly DrawItem[]): DrawItem | undefined => items.find((o) => o.kind === 'number');
 
-/** The demo state, one body with a health mark hit once where it stands in the view's middle. */
-function bed(): { state: State; model: SceneModel; body: Enemy } {
+/**
+ * The demo state, one body with a health mark hit once where it stands: in the view's middle, or under it by the
+ * steps of a walk still to come, so that the walk ENDS in the view's middle. A figure whose top would stand over
+ * the top interface's lower edge is held under it (src/scenes/level/model.ts, keepUnder; the mapper's row O893), and
+ * is then not at its body's place: a walk up from the middle goes under that edge where the view is short (the
+ * start view 0.67; row O3283), which is another rule's ground and not this file's.
+ */
+function bed(stepsToCome = 0): { state: State; model: SceneModel; body: Enemy } {
   const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
   const body = state.enemies.find((e) => !e.gone && FORMS_WITH_HEALTH.includes(e.form))!;
-  body.pos = { x: state.view.x, y: state.view.y };
+  body.pos = { x: state.view.x, y: state.view.y + stepsToCome * body.radius * STEP_OF_RADIUS };
   body.prev = { ...body.pos };
   const model = new SceneModel();
   model.tick(state, [hitOn(state, body)]);
@@ -55,9 +61,12 @@ describe('a damage number follows the body it stands over (O1633)', () => {
   }, TEST_MS);
 
   it('THE BODY WALKS UP THE SCREEN: at every picture the number\'s place is the body\'s shown place, so it starts over the health mark\'s top wherever the body is', () => {
-    const { state, model, body } = bed();
     const steps = Math.floor(ticksOf(LIFE_S.number) * HALF);
     expect(steps).toBeGreaterThan(1);
+    const { state, model, body } = bed(steps);
+    const blow = { x: body.pos.x, y: body.pos.y };
+    // The bed is what it says: the blow lands inside the view, the whole body over its lower edge.
+    expect(blow.y + body.radius).toBeLessThan(state.view.y + state.view.h * HALF);
     for (let k = 0; k < steps; k++) {
       walk(state, model, body);
       for (const alpha of [0, HALF, 1]) {
@@ -71,7 +80,9 @@ describe('a damage number follows the body it stands over (O1633)', () => {
       }
     }
     // The body has left the place of the blow by more than its own height: the old place would be on or under its mark.
-    expect(state.view.y - body.pos.y).toBeGreaterThan(body.radius);
+    expect(blow.y - body.pos.y).toBeGreaterThan(body.radius);
+    // And the walk ended where it was to end, in the view's middle.
+    expect(Math.abs(body.pos.y - state.view.y)).toBeLessThan(body.radius * STEP_OF_RADIUS);
   }, TEST_MS);
 
   it('THE BODY GONE: the number stays where the body was last seen, for the rest of its life', () => {

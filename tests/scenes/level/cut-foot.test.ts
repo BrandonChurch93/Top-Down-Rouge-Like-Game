@@ -126,7 +126,11 @@ function expectCut(b: Bed, shown: Sprite[], cut: number): void {
   // Of the frame: every column, and the rows from its top down to the cut; nothing of the sheet beside the frame.
   expect(f.x).toBe(IN_SHEET.x);
   expect(f.width).toBe(IN_SHEET.w);
-  expect(f.y).toBe(IN_SHEET.y);
+  // The frame's top row, NEAR as the height beside it is: the view counts a piece's rows back from the picture's
+  // place on the ground (src/scenes/level/view.ts, piece: py + (y0 - y) / ky), and that place moves with the start
+  // view; at 0.67 a frame mirrored down the screen comes back a float's last place off the sheet's row
+  // (48.00000000000003 for 48; row O3283). The columns stay exact: the cut holds them to the frame's own sides.
+  expect(Math.abs(f.y - IN_SHEET.y)).toBeLessThan(NEAR);
   expect(Math.abs(f.height - IN_SHEET.h * (1 - cut))).toBeLessThan(NEAR);
   // Not moved, not scaled, not stretched: the size of a pixel, the mirror and the turn are the whole frame's ...
   expect(Math.abs(p.scale.x - (WIDE * b.r) / IN_SHEET.w)).toBeLessThan(NEAR);

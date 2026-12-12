@@ -319,10 +319,17 @@ describe('the going of an elite at a boss\'s warning', () => {
                   if (k < taken) { model.tick(state, []); continue; }
                   if (k === taken) {
                     // The edge nearest as the view stands at this tick, of two equal the first in the order of
-                    // EDGES; and where a going to that edge as it stands now would end, a body's width past it.
+                    // EDGES, but for left and right equal: straight above or below the view's middle he goes to
+                    // the side the rider faces (src/scenes/level/model.ts, startGoing: "the body and its cue
+                    // leave by one border"; the tie's own test stands above, "the tie was decided both ways").
+                    // And where a going to that edge as it stands now would end, a body's width past it.
+                    // Row O3283: at the start view 0.67 the upright phone's view is narrow enough that an elite
+                    // put near its top or bottom edge, taken late in a warning whose view went with the rider,
+                    // stands nearer the two sides than either end, and exactly as near to one as the other.
                     const least = inside(state, e.pos.x, e.pos.y);
                     let nearest: Edge = EDGES[0];
                     for (const other of EDGES) if (least[other] < least[nearest]) nearest = other;
+                    if (nearest === 'left' && least.right === least.left && state.rider.facing > 0) nearest = 'right';
                     way = WAY[nearest];
                     oldEnd = { x: e.pos.x + way.dx * (least[nearest] + 2 * radius), y: e.pos.y + way.dy * (least[nearest] + 2 * radius) };
                     model.tick(state, [withdraw(state, e)]);
