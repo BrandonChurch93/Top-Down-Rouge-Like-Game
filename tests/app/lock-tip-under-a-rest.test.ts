@@ -117,6 +117,30 @@ describe('the lock tip of a locked door of Main under the rest of the mouse (LR2
       expect(at.tip(), `${window}: puts the tip away`).toBeNull();
     }, TEST_MS);
 
+    // MEASURED red on the built page (tests/app/notice-tap-check.mjs, the wide window, Dec 11, 2026, 11:45 PM MT) and
+    // here before its cure: the core went on naming a door "opened by a rest alone" after that tip had been put
+    // away, so a tip the player then opened by a click was kept by the next click, which did nothing.
+    it(`${window}, the ${door}: a tip the rest opened and that was put away is forgotten: opened anew by a press alone, the next press on the door puts it away`, () => {
+      const at = onMain(window);
+      at.core.restOn(id, MOUSE);
+      expect(at.core.act(BACK), `${window}: Back`).toBe('screen');
+      expect(at.tip(), `${window}: Back put the tip away`).toBeNull();
+      expect(at.core.act(id), `${window}: a press on the locked ${door}, the mouse not moved`).toBe('screen');
+      expect(at.tip(), `${window}: the press opened the tip`).toBe(door);
+      expect(at.core.act(id), `${window}: the next press on the door`).toBe('screen');
+      expect(at.tip(), `${window}: puts the tip away, as a tip a press opened is`).toBeNull();
+      // The same where Main is shown anew from outside with the rest's tip open (the page checks' road, `openLive`).
+      at.core.restOn(at.other, MOUSE);
+      at.core.restOn(id, MOUSE);
+      expect(at.tip(), `${window}: the rest come anew opens the tip`).toBe(door);
+      at.core.openLive(SCREEN);
+      expect(at.tip(), `${window}: Main shown anew bears no tip`).toBeNull();
+      expect(at.core.act(id), `${window}: a press on the locked ${door} of the Main shown anew`).toBe('screen');
+      expect(at.tip(), `${window}: opens the tip`).toBe(door);
+      expect(at.core.act(id), `${window}: the next press on the door`).toBe('screen');
+      expect(at.tip(), `${window}: puts it away`).toBeNull();
+    }, TEST_MS);
+
     it(`${window}, the ${door}: THE PICK, a tip opened by a press alone stays under a mouse that moves off, and a press elsewhere on Main puts it away`, () => {
       const at = onMain(window);
       expect(at.core.act(id), `${window}: a press on the locked ${door}, no rest told`).toBe('screen');
