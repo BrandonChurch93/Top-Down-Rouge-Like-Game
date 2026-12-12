@@ -15,6 +15,82 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 152: row O3320, the red of the la5 elite cards on the eighth round's cut read as a witness and mended, tests alone (Dec 12, 2026, 2:40 AM MT, clock read)
+
+ROW O3320 (the keeper, 1:47 AM MT; the landing builder asked the same at 2:00 AM MT). Head:
+agent/elites-o3320 4fae53dbbf2e340a395efa21494df6eaca1fec90, ONE commit over the cut
+13e37adf6c3c4b579e45169c0d83296da99a8092 (tree 2ccdd92b), one path, tests/lands/la5/elite-cards.test.ts, +49
+and -5 (blob 0777bf3f to 7fced303); no file of src. The file is the lords' builder's, lent for this red by
+his yes of 1:53 AM MT. Pushed on the sandbox prober's line and read back by git ls-remote. Free disk 5646 MB
+(read).
+
+THE ROAD (the sandbox prober's, each git under GIT_NO_LAZY_FETCH=1, each on his line): the cut fetched by
+its full sha without blobs; of the 9,221 ids of the cut's paths under my second tree's sparse lines 601
+lacked and came by one fetch; the cut laid in the second tree (/home/user/workspace/elites-o3282-tree) by a
+detached checkout, write-tree equal to the cut's tree; that tree's lines widened by /game-plan/ and
+research/round8/model/balance_model_corrected_output.txt, for tests/bots/files.ts reads them at its import
+(the first ride stopped there with no test ridden). NO assets-src JSON IS LAID in that tree (163 ids of the
+cut's lack): MEASURED by a walk of the static imports from the file (308 files, 0 unresolved),
+src/world/bodies/sight.ts and top.ts are not among them and none reads assets-src; an import by a built
+string UNKNOWN.
+
+MEASURED on the cut, the file alone, niced: RED TWICE ALIKE (2:03:39 AM to 2:06:51 AM and 2:07:00 AM to
+2:10:10 AM), each 1 failed, 55 passed of 56, l.430, "expected 2.2689293121090044 to be close to 2.3" (the
+veteran ride); l.637 green both times. AFTER, on the committed bytes with --fsModuleCache=false (2:33:47 AM
+to 2:37:04 AM): 56 passed of 56, 0 failed, 0 skipped (and once before a change of words in its notes,
+2:16:24 AM to 2:19:43 AM: 56 passed).
+
+THE READING, l.430: A WITNESS, no fault of the card. A probe (a copy of the file with two prints, laid for
+one ride, 2:10:27 AM to 2:13:41 AM, the same count, taken out after, in no commit; its figures are STATED
+until a test holds them, and the mended clause holds what they say): the two rides lay 13 splinters in 3
+casts; 11 are splinter_L long, none of them with a wall before its end; 2 are short (2.2689 and 2.0583 L),
+two of the 5 that one Cleave of the veteran Jarl 2381 laid at tick 35959, and each ends where its disk meets
+a solid that stops a shot: the gap of the end's disk to it is under 1e-12 L, and every splinter's length is
+the way its disk has before the first wall to under 1e-12 L. The plan: ENEMIES-elites.md l.20, "danger marks
+and projectiles clip strictly at solid boundary walls ..., never at field pillars"; the manager's BUILD-28,
+2e, "a shot ends where its disk first meets a wall" (play.ts, `shaped`). The clause asked splinter_L of
+every splinter.
+
+l.637 (the Caller's band, red on the rider and field's stack with 41 steps): GREEN on the cut; the probe
+found on the cut 0 steps of hers inside the retreat that did not back off. The 41 of his stack: UNKNOWN, not
+ridden by me; no mend of it.
+
+THE MEND: `Mark` holds two more numbers the watch writes of a line as it is laid: `wall`, the gap between
+the disk at the line's end and the nearest solid that stops a shot (the contract's `solidGap`, `stopsShot`),
+and `met`, how far along the line its disk first meets one (the contract's `firstHit`). The clause: a
+splinter is splinter_L long (toBeCloseTo, 6, as before), or it is shorter and the disk at its end stands at
+a wall; no splinter's end lies in a wall; none has a wall before its end; one of the ride at least is whole.
+A note at the file's head; the test's title names the wall.
+
+NOT LOOSENED, MEASURED by PROOF RIDES WITH A CHANGE BY HAND in play.ts of that tree (each alone, niced,
+--fsModuleCache=false, the one clause of the veteran ride by -t; play.ts put back by git restore, its hash
+the cut's, before the next; in no commit):
+- A, `shaped` never cuts a shot (2:20:12 AM), and A2, `wallsOf` hands a shot no wall (2:22:26 AM): each 1
+  passed, 55 skipped. NO PROOF: the change is in force from the ride's first step and turns the ride; why
+  the clause is green on that ride UNKNOWN, not probed.
+- A3, `wallsOf` hands a shot no wall from tick 35950 on (2:24:32 AM): 1 failed, l.473, "the gap between a
+  wall and the disk at a splinter's end: expected -0.027859751248176107 to be greater than or equal to
+  -0.000001".
+- A3b, A3 with l.473 of the test left out for the ride and put back (cmp equal) (2:26:34 AM): 1 failed,
+  l.474, "how far a splinter's disk goes before it first meets a wall: expected 2.268929312109004 to be
+  greater than or equal to 2.299999".
+- B3, `shaped` cuts by the line's middle from that tick (2:28:42 AM): 1 failed, l.473, the same figure as
+  A3: no new proof.
+- C3, `shaped` lays every line a radius short from that tick (2:30:51 AM): 1 failed, l.468, "the gap between
+  a wall and the end's disk of a splinter 2.178929312109003 L long: expected 0.08069913421718752 to be less
+  than or equal to 0.000001".
+The clause "one whole at least" is proved by no ride.
+
+NOT RUN: the whole npm test, the build, any other file, the joined head 91fe7e86 of the landing builder.
+VOID FOR THE TREE: tsc --noEmit on the second tree's narrow lines gives 33 errors with the mend and the same
+33 with the cut's own file (the two lists equal; none names the file); node tools/skips.mjs --check there
+exits 1 with 0 new without a row and 55 listed and gone (tests/world is not laid).
+
+MAILS: the keeper (the reading at 2:14 AM MT, the head at 2:39 AM MT), the lead (el125), the lords' builder
+(the failing counts before and after), the landing builder, the sandbox prober (each step's figures). The
+second tree stays as it is, detached at this head. The sweep line is where it was, agent/elites-sweep
+32231d8ad573b51296400c7edaf4dfac0bb822ec; sweep 72 follows this record.
+
 ## ELITES 151: the seventy-first sweep, the first of a fourth set of changes: seven of 57 stand, one is held, six change nothing in a run (Dec 12, 2026, 1:54 AM MT, clock read)
 
 THE SEVENTY-FIRST SWEEP. Head: agent/elites-sweep 32231d8ad573b51296400c7edaf4dfac0bb822ec (tree 3782c7b3;
