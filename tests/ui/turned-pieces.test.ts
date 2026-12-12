@@ -42,8 +42,11 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * Counted anew by G2 on Dec 10, 2026 with the build's own 72 files of Main with the NEW badge over STORE (the
  * keeper's row O2418, LEAD-RULINGS.md LR430 (2); `main_menu` in CARRY.json's `build`): they hold 24 more (the
  * pointer of the lock tooltip where it stands turned, as their twins without the badge do), none with children.
+ * Counted anew by the data's builder on Dec 11, 2026 with the build's own 24 files of the Pause's Stats tab under
+ * each device (the keeper's row O3114; `pause` in CARRY.json's `build`): they hold 72 more (36 a device, four
+ * in each of nine files, as the Stats tab's own twelve files do), none with children.
  */
-const TURNED = 4339;
+const TURNED = 4411;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 

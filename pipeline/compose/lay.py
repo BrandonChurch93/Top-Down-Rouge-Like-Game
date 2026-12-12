@@ -116,6 +116,24 @@ def _stage(tool, cache):
     art.path = path
 
 
+def _kit_absent(tool):
+    """The kit's pictures the planning's parts/parts.json names (from KIT_AT) that stand neither there nor in this
+    repo. The composer reads a piece's band on its picture and, where the picture cannot be read, takes the piece's
+    `slice_pt` and says nothing (dk/widgets.py band_pt): every frame then holds its content further in. MEASURED
+    Dec 11, 2026 on a sparse seat with 4 of the 208 pictures: the Stable's own 108 files all differed from main's."""
+    pj = os.path.join(tool, 'parts', 'parts.json')
+    if not os.path.exists(pj): return []
+    named = set()
+    def walk(o):
+        if isinstance(o, dict):
+            for v in o.values(): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+        elif isinstance(o, str) and o.startswith(KIT_AT): named.add(o)
+    walk(json.load(open(pj, encoding='utf-8')))
+    return sorted(f for f in named if not os.path.exists(f) and not os.path.exists(os.path.join(REPO, f[len(KIT_AT):])))
+
+
 def _more(name):
     """(more, build) of moments/<name>.py: the build's moments, and its own build where a moment asks the library
     for what the planning's module does not (build(mod, S, m); absent: the module's own build)."""
@@ -133,6 +151,8 @@ def main(argv=None):
     ap.add_argument('--moment', action='append'); ap.add_argument('--out', default=os.path.join(HERE, 'layouts'))
     ap.add_argument('--render', default=None, help='a folder outside the repo for the pictures; needs --tool outside the repo')
     ap.add_argument('--no-lint', action='store_true')
+    ap.add_argument('--no-kit-check', action='store_true', help="lay though a picture of the kit is absent (the composer's fallbacks; never for a file that is carried)")
+    ap.add_argument('--device-twins', action='store_true', help="lay, in place of the build's moments, the twins of each device of every moment of the screen the game carries (device_twins.py)")
     ap.add_argument('--cache', default=None, help='the folder of the picture cache, outside the repo (default: /tmp/dk-compose-cache/real)')
     a = ap.parse_args(argv)
     tool = os.path.abspath(a.tool); inside = _inside(tool, REPO); name = a.module
@@ -141,12 +161,23 @@ def main(argv=None):
     cache = os.path.abspath(a.cache or os.path.join('/tmp', 'dk-compose-cache', 'real'))
     if _inside(cache, REPO): print('ERROR --cache is a folder outside the repo'); return 2
     if not os.path.exists(os.path.join(tool, 'art', 'artlib.py')): print('ERROR the composer has no art/artlib.py: merge main 5e88c7a7 or later'); return 2
+    gone = _kit_absent(tool)
+    if gone and not a.no_kit_check:
+        print(f'ERROR {len(gone)} picture(s) of the kit that parts/parts.json names stand neither under {KIT_AT} nor in the repo (the first: {gone[0][len(KIT_AT):]}): '
+              'the composer would lay every frame of such a piece with a wider band and say nothing. Write them from the repo\'s objects (README, "How a sparse seat lays"), or say --no-kit-check'); return 2
     _stage(tool, cache)
     from dk import shapes, chrome
     mod = importlib.import_module(f'screens.{name}')
     planning = mod.moments(); ids = {m['id'] for m in planning}
     build = mod.build
     if a.prove: moments = planning
+    elif a.device_twins:
+        device_twins = _load('dk_device_twins', os.path.join(HERE, 'device_twins.py'))
+        more, own = _more(name); want, whole = device_twins.carried(REPO, name)
+        by_id = {m['id']: m for m in planning + (more(mod) if more else [])}
+        for i in [i for i in want if i not in by_id]: print(f'ERROR {name}: the game carries the moment {i!r} and neither the planning nor the build lays it'); return 2
+        moments = device_twins.twins(mod, [by_id[i] for i in want], whole)
+        build = lambda S, m: device_twins.build(mod, S, m, own)
     else:
         more, own = _more(name)
         if own: build = lambda S, m: own(mod, S, m)

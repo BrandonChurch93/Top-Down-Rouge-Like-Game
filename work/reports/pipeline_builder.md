@@ -2,6 +2,62 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 11, 2026, 10:05 PM MT: the Stats tab of the Pause, composed with the caps of each device on every shape and carried (row O3114). 24 files, NOT APPROVED.
+
+**The order.** The keeper, 9:24 PM: "O3114, a hole of the plan by the lead (his pm263 of 6:20 AM MT, Dec 11): the Stats tab of the Pause was composed with caps once, on the computer, and on no touch shape; the composing with caps on every shape is yours, the file made by the pipeline. Your pick how, by the lead's Rule 24 (1)."
+
+**MY PICK (addendum 052 rules 1 and 2; the lead's pb66), inside my folders, with its undo below.** A head of my own over main e6621f0fdf6f2c4562263d43346b18fddb1ead77, apart from my held heads: the two twins of `pause_stats` alone, `pause_stats_keys_not_approved` and `pause_stats_pad_not_approved`, laid WHOLE by the planning's own module for the device used last (LR402; game-plan/GAME-PLAN-settings.md l.254 to l.266) through `pipeline/compose/device_twins.py`, on the four families at the three Text sizes. The same 24 composed files and the same 24 copies stand byte for byte on 013697aa (`agent/pipeline_builder-o3170-caps`, HELD until the two cures the lead ordered stand under it); MEASURED: 0 of 24 and 0 of 24 differ. The Build tab's twins (row O3150) are NOT on this head; they stay on the held head.
+
+**Branch** `agent/pipeline_builder-o3114-stats`, cut at main e6621f0f by the switch road. Two commits:
+
+1. RED (its name begins b1322b54 and ends 9448dc2d8cd): `tests/ui/pause-stats-twins-carried.test.ts`, new, 8 tests (4 clauses a device). On main e6621f0f: 8 failed of 8. Its first import is `./fit/limit-files`; no number of a limit is typed.
+2. THE CURE, this commit.
+
+**Paths of the cure.**
+
+| Path | What |
+| --- | --- |
+| `pipeline/compose/device_twins.py` | new; the bytes of 013697aa's (5,853 B) |
+| `pipeline/compose/lay.py` | 31 lines more, the bytes of 013697aa's: `--device-twins`, `--no-kit-check`, `_kit_absent` |
+| `pipeline/compose/layouts/pause/` | 24 files, new folder: 12 keys, 12 pad |
+| `pipeline/compose/README.md` | 12 lines: the row of `device_twins.py`, its command, the row of `pause`, "How a sparse seat lays" |
+| `src/ui/layouts/CARRY.json` | 4 lines: `build.pause`, the two twins |
+| `src/ui/layouts/pause/` | 24 copies, made by `node src/ui/carry-layouts.mjs` |
+| `src/ui/layouts/MANIFEST.json` | 120 lines, made by the same run (1,248 layouts; 326 the build's own) |
+| `parts/SCREENS.md` | 2 in, 2 out; MADE BY ITS TOOL (`PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts`): 3,663 carried files, pause 48 files, 1,849 of 1,849 pieces painted. The keeper's file |
+| `assets-src/ui-kit/owed/ICONS-OWED.md` | 6 in, 6 out; MADE BY ITS TOOL (`python3 -B assets-src/ui-kit/owed/make.py`; `--check` exit 0): counts of elements alone |
+| `tests/ui/turned-pieces.test.ts` | counted anew: TURNED 4339 to 4411 (72 more: 36 a device, four in each of nine files, as the Stats tab's own twelve files hold), GROUPS 146 as it was; a note of 3 lines |
+| `work/reports/pipeline_builder.md` | this section |
+
+**What a twin holds (MEASURED on the 24 copies).** Four caps a file: the keyboard's `Q`, `E`, `Esc`, `Enter` (parts `key.*`), the controller's `LB`, `RB`, `B`, `A` (parts `cap.*`); none of the other device in any file; the lay named no form `NO CAPS`; lint (`dk.measure --fit-layout`) PASS.
+
+**The gate before the lay.** `lay.py pause --prove --ref HEAD --tool <the composer's copy>`: 53 equal to HEAD, 0 differ, 0 not on HEAD. The composer's copy on this seat lays main's Pause as main holds it.
+
+**Checks on this tree, each alone.**
+
+| Check | Figure |
+| --- | --- |
+| `tests/ui/pause-stats-twins-carried.test.ts` | 8 of 8 (8 failed of 8 before the cure) |
+| `node src/ui/carry-layouts.mjs --check` | exit 0, 0 copies differ |
+| `npx tsc --noEmit` | exit 0 |
+| `node --test pipeline/tests/` | 501 of 501 |
+| `npx vitest run tests/ui tests/tools` | 461 files: 458 passed, 2 failed, 1 skipped; tests 5,137 passed, 24 failed |
+| vitest, one run of the 60 test files outside `tests/ui`, `tests/tools` and `tests/world` that read the carried layouts and name the Pause or walk every screen (`tests/app` 42, `tests/lands` 12, `tests/capture` 3, `tests/data` 1, `tests/packs` 1, `tests/page` 1) | 60 files passed; 740 passed, 18 expected fail, 1 todo |
+| lined wells of the tree (the count `assets-src/ui-kit-hand/well.lined/make.py` holds its record to) | 465, as stored; the 24 twins hold 0 |
+
+**The two red files of that run are not of this head's paths:** `tests/ui/paint-title.test.ts` (24 failed, the first "the kit's script builds its register without a fault") and `tests/ui/binders/codex_bestiary.test.ts` (its `beforeAll`, l.502). The same two files, with the same counts, were red on this seat on plain c8fa7029 before any file of mine (my record of O2919). On plain e6621f0f they were NOT RUN APART by me, so "red on main itself" is likely and not proved.
+
+**NOT RUN FOR THE TREE.** The whole vitest list; `tests/world/` (the kit's checks, `ui_kit.lay.test.ts` among them); the stored rides; the page checks. No file of `src/data/` moves: the data set does not move, `src/data/MANIFEST.json` is not made anew. No stored ride, no pack, nothing under public/ moves.
+
+**What does not stand yet.** Nothing binds a twin on main: no `src/ui/device-caps.ts` there (the third screens helper's binder, on his line). The app shows the Stats tab as before until a binder takes the twins by their names.
+
+**For the join with my held heads (013697aa and the heads under it).** The 48 files and `device_twins.py` and `lay.py` are equal bytes on both sides. Clashes to expect, all settled by a tool or by me: `src/ui/layouts/CARRY.json` (`build.pause`: the held head's four names stand), `src/ui/layouts/MANIFEST.json` (made anew by `node src/ui/carry-layouts.mjs`), `parts/SCREENS.md` and `assets-src/ui-kit/owed/ICONS-OWED.md` (made anew by their tools), `tests/ui/turned-pieces.test.ts` (the number the test itself reads on the joined tree), `pipeline/compose/README.md` (the held head's row of `pause`, 48, takes this one's place), this record.
+
+**Undo.** Revert this commit (the RED then stands red, as it should); or: take the two names out of `build.pause` of CARRY.json, remove `pipeline/compose/layouts/pause/`, run `node src/ui/carry-layouts.mjs`, the two makers, and set TURNED back to 4339.
+
+**One point beyond my piece, held alone for the lead.** Whether this head rides a round before the two cures ordered for my held heads stand (rule C of pb76 (2) names 62eab43d; this head is cut apart from it and holds one screen's two twins, which no binder on main reads). Until his word it is handed in as built and named to no round by me.
+
+
 ## Dec 11, 2026, 3:01 AM MT: the banner's sentence is its first sentence alone (O2851, the lead's pb65). THE DATA SET MOVES: one string shorter, `b72d2bc3a41308c6a3e264a84d745f91f56c107f4e702f40383a4e5f05e9b982` to `c21d8cf6681dd23ba6fe28d3f00c177ba70d020527421c5f3b15d64dc40f7750`.
 
 **Why.** STATED (the lead's pb65 of 2:53 AM MT, Dec 11): "turn the pick of the key menu.save.changed in pipeline/words.picks.tsv to its first sentence alone, Saved progress changed., with its rows of pipeline/words-unread.read.tsv, in ONE commit". "Why: the scaffold builders measure of the banner; the plan (H7, game-plan/GAME-PLAN-exact-rules.md l.131) rules the case and gives no words, so the words stay a pick on row O2851." The measure is the scaffold builder's (his mail of 1:48 AM MT, STATED, not measured by me): "the sentence whole is set smaller by the painter in 110 of the banner's 156 carried files; \"Saved progress changed.\" alone fits as today's".
