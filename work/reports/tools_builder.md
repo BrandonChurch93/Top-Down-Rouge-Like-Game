@@ -1,5 +1,35 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE TWELVE OF ROW O3282 ARE GREEN UNDER THE GUARD 34bb51c1: twelve files of twelve, 193 tests, ridden together; the list of heads for the lead's round. Dec 12, 2026, 1:55 AM to 2:17 AM MT. No head of mine moved
+
+THE LAST SHA. The rider and field's builder, 1:55 AM: tests/sim/rider/walls-clip.test.ts at f5c33f7d5d21449f9921fb928a816daa32a9f804 on agent/rider-o3282-walls-clip, one commit over main e6621f0f, that path alone (his: before 3 failed of 19 under my setup file, mended 19 of 19: STATED, his).
+
+MEASURED, each alone on the seat, on my list of 22 lines (md5 d44cde70), my worktree on the guard 34bb51c15e581652a0ac317aef76e91de652d392 (main e6621f0f under it):
+- 2:12:13 to 2:12:57 AM, walls-clip alone (blob 7e3fb90c, laid and proven by `git hash-object`): exit 0, 19 passed of 19, 44 s.
+- 2:13:55 to 2:15:42 AM, THE TWELVE TOGETHER, each file laid from its owner's head and proven by `git hash-object` against the head's blob id, 12 changed paths in the tree: `npx vitest run <the twelve>`: exit 0, 107 s, 12 files passed of 12, 193 tests passed of 193. All put back by `git restore --source=HEAD`, status 0.
+
+| owner | head | files (tests green) |
+|---|---|---|
+| tools (mine) | 49f84273522f3e92ec674d8bd5833e919b9edae8, agent/tools-o3282-la4-giants-ridges | tests/lands/la4/giants-ridges.test.ts (2) |
+| tools (mine) | 560c5a7b26b1488337736d96f4c921496eeb5029, agent/tools-o3282-la4-ridge-refusals | tests/lands/la4/ridge-refusals.test.ts (4) |
+| enemies | 637c51a8dcff492aecc783a3ce6f2576761af65c, agent/enemies-o3282-watch | tests/sim/director/elite-return-gap.test.ts (4), tests/sim/enemies/formation.giant.loop.test.ts (4) |
+| elites | 5c3916a45a87cc88cdb241b43eb19e57bd0d2977 | tests/sim/enemies/elites/ridge-way-out.test.ts (12) |
+| bosses | 6513ac11ad4de6b8bf47a3816c63fe91d70deaed (NOT over main alone: one over 2e6ba7ae, it also holds his report) | tests/sim/boss/escape-gems-ride.test.ts (7) |
+| lords | 0cfc9a6b98c85309992514aea6b69e87f23c40ff, agent/lords-o3282-watch-off | tests/sim/boss/lords/gate-dots.test.ts (12), shove.test.ts (99), way-out.test.ts (15) |
+| boss roles (J2) | 66df2bb60049c70593936074dce728a9fba87192, agent/boss-2-rows (his mend c06b6c30 inside) | tests/sim/boss/runner-escape-lands-ride.test.ts (10), runner-reach-gold-lands-ride.test.ts (5) |
+| rider and field | f5c33f7d5d21449f9921fb928a816daa32a9f804, agent/rider-o3282-walls-clip | tests/sim/rider/walls-clip.test.ts (19) |
+| tools (mine), LAST | 34bb51c15e581652a0ac317aef76e91de652d392, agent/tools-o3282-guard | the guard: tests/tools/modules-watch.* and one row of tests/tools/skips.list.ts |
+
+WHAT I SAY OF THE ROAD (K1's pr141, read at 2:13 AM, after both rides were begun): (B) "NOTHING is laid by hand from the API": the ten files of other owners were laid by the API (`contents/<path>?ref=<full sha>`, raw), not by a fetch; each is the head's own blob by `git hash-object`, so the bytes are the head's, but the road is not the one pr141 now names. If the round wants them ridden again on a fetch of the six heads, that is K1's and the lead's to say; I ride no further head by the API. (A): of the two traps K1 names, both are laid on my lines: assets-src/body-*/release.json 3 of main's 3, top.json 14 of 14, game-plan/BALANCE.md and research/round8/model/ on disk; game-plan/ is whole on my lines (the boss cards runner-reach-gold reads). NOT TRACED: every other file the twelve read through src/.
+
+NOT RUN: the guard's own test with the twelve heads joined (no join made); the whole npm test; the gate; the twelve on a join of the heads with main after the eighth.
+
+### Also in this stretch
+
+- 1:41 AM, the keeper's two lines: `npx vitest run tests/world/sheets/two-loads.test.ts tests/app/two-rides-one-land.test.ts` exit 0, 49 s, 5 passed of 5 (4 and 1; blobs 59333375, bfe32fcb, main's own); 1b49b243, d3c551bd and dfa39320 each under main e6621f0f by `git merge-base --is-ancestor` (exit 0). The keeper, 1:52 AM: O2789 and O3119 close at rev 309, O2897 in rev 308.
+- THE KEEPER'S LOT SW (1:52 AM), begun 1:54 AM, one tool at a time on main's built page: (1) O1110 `node tests/app/save/old-build-check.mjs`: exit 0, 26 s, ALL PASS (three blobs of the older commit 5a9039bf not held by my clone, src/app/save/claim.ts, saves.ts and tests/app/save/page/entry.ts, were written by the API and `git hash-object -w`, same ids, at 1:53 AM, before pr141). (2) O2663 `node tests/app/codex-chips-page-check.mjs`: STOPPED BY ME at 2:12:06 AM, 17 minutes in, to ride the walls-clip sha: THROWN AWAY (it had told 18 PASS and no FAIL, wide at three Text sizes and ipad at two); to be ridden again whole. Of (4): tests/app/window-throw-check.mjs, turn-twice-check.mjs, tool-door-press-page-check.mjs and plinth-turn-check.mjs are NO FILES of main e6621f0f (`git ls-tree -r --name-only`); tests/app/press-throw-check.mjs is. STILL TO RIDE: (2) again, (3), press-throw, (5), (6).
+- The knight painter's rows in tests/tools/skips.list.ts on agent/fx-outrider (STATED, his): 16608a14 a fifth row (plinth-owed, O1569), 172 rows; 605baeea a sixth (vane-keys-owed, O1565 (2)), 173; 1bfcc075 a seventh (O1565 (5)), 174; each --check PASS and skips.test 14 passed. Within my terms, no answer owed.
+
 ## THE THREE ROWS RIDDEN ON MAIN e6621f0f (the keeper's LOT RM (2)): O2789 SEVEN OF SEVEN IN A REAL BROWSER; O3119 THE PROOF BRINGS THE CUT CARD BY KEYS AND BY FINGER; O2897 THE TEST RED UNDER ITS FAULT. Dec 12, 2026, 1:02 AM to 1:40 AM MT. No head, no file of the repo changed
 
 THE ORDER. The keeper's LOT RM, 1:02 AM: "(1) ride each mend's files under the guard 34bb51c1 as they come, a line a file, and name me the files still red with their owner; when the last is green, the list of heads for the lead's round in one mail, the guard last. (2) Then O2789 (floor reader 6 rode two-loads 4 of 4 and two-rides-one-land 1 of 1 on main at 1:00 AM; left is the ride in a real browser), O3119, O2897."
