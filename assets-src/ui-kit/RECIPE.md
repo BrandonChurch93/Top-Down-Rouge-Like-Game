@@ -2,6 +2,42 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 171, THE TEST OF THE TITLE'S RIDER TELLS COVERED FROM HANGING, AND THE JOIN OF MAIN e6621f0f: NO PICTURE, NO PACK, NO ROW OF THE KIT MOVES (the lead's kt81 and kt82 of Dec 11, 2026; the keeper's row O1615)
+
+WHAT WAS ASKED (kt82, 10:05 PM MT). "Change the rule of your test so that it tells covered from hanging: it must still turn red when he is lifted off his pin (prove it with a stand-in that lifts him, then put back, src diff 0) and must pass where a drawn button covers his feet on his pin. How you read it is your pick." Main holds the pin of the rider to the painting (d550e7fd, floor reader 6, src/app/title-art.ts); the rule of KIT 170 read his lowest paint SEEN, so it called a rider whose last rows lie under a button a hanging one.
+
+THE RED FIRST (`red/KIT 171 O1615 as a plain test with the rule of KIT 170 calls 14 covered cells hanging on ee11b6c2, before the cure.txt`). MEASURED alone, 10:11:47 to 10:20:17 PM MT, the old rule made plain by one uncommitted line: 167 cells, 141 stand, 14 called hanging, 12 unseen; all 14 on the upright phone (12 of main_menu, 2 of resume_panel), his foot seen 3.9, 5.9 or 6.9 px over 1794.9 of 2556. The scaffold builder's 7 px (STATED to me by the lead) are borne out on the kit's own tree: his "paint seen to row 1,788" is this file's "rows .. to 1789".
+
+THE RULE NOW (`tests/world/kit/ui_kit.lot_O1615.test.ts`; my PICK under rule 1, the head of the file says it in full). Three things are read of a cell:
+1. his foot as seen against the place of his hooves (the register's row `art.title.rider`, `on_painting.<family>.hooves`), as before: within WITHIN_PX (lay_measure.mjs) or under it, he STANDS;
+2. where it is seen higher, whether he is ON HIS PIN: his place in a window is the px of his paint on the plain Title of that window at the page's own Text size; no px of his paint may lie farther than WITHIN_PX from it, and the place itself must stand on the hooves;
+3. whether a px of his place under his foot as seen shows the painting bare, just as the Title has it without him.
+Seen higher, on his pin and nothing bare: COVERED, and the cell passes; the table names the controls of the still whose boxes cross his hidden rows (stills.mjs writes them beside each still). Seen higher and off his pin, or bare under him: HANGS, and the test is red. THE CONTROL rides in every run with no file of src touched: the Title's own paint of each window moved up by WITHIN_PX and one px must be called hanging, and unmoved must stand. The Title itself stays held more strictly by its own plain test: there nothing may cover his hooves.
+
+EVERY TEXT SIZE the carried layouts hold for a moment with his layer is read (found in the files' names, none typed), one size after the other, the stills of a size removed before the next: the peak on the disk stays that of one size (MEASURED: low point 3,698 MB free from 5,002).
+
+A FINDING OF THE MEASURE, CURED IN THE TEST (`red/KIT 171 O1615 the changed rule read without a step ... before the cure.txt`; the figures and the stills' names in work/reports/kit_builder.md). Two runs of tests/world/kit/stills.mjs at one time do not paint every px alike: 22 px of the button RIDE in 3 of the 8 Title stills of the upright phone differed by one step of one channel between the run with him and the run without him. Read as his paint, a stray px was his foot. So: a px is his paint where a channel differs by MORE than one step (`STEP`, a number of the measure, named and measured), and the two runs are drawn one after the other (K1's term of 11:06 PM MT). UNKNOWN: whether the stray px come of the two runs at one time or of four windows in one run. The same stills show that leaving his layer out moves the lettering DUSK KNIGHT about 14 px on three cells of the sideways phone; the pin is therefore asked only where his foot is seen higher, and those cells stand by their foot as before.
+
+WHAT THE RULE CANNOT SEE, said and not cured: a px drawn over him that is by chance the very colour of the painting under it reads as bare (none in today's 40 covered cells); a stray px that differs by more than one step under a lifted rider would read as his foot; a rider of whom no px is seen is counted and not judged, as before.
+
+MEASURED alone on 749b00a6 with the changed test (committed as cf420219; main e6621f0f under it), Dec 11, 2026, 11:08:33 to 11:37:10 PM MT: 1 file, 4 passed, 1715.83 s. 487 cells (167 as the page opens, 161 at Text 125, 159 at Text 150): 422 stand, 40 covered, 0 hang, 25 unseen.
+
+| Text | wide | iPad | upright phone | sideways phone |
+|---|---|---|---|---|
+| as the page opens | 39 stand, 3 unseen | 37 stand, 5 unseen | 20 stand, 14 covered, 6 unseen | 43 stand |
+| 125 | 37 stand, 5 unseen | 42 stand | 20 stand, 11 covered, 3 unseen | 43 stand |
+| 150 | 42 stand | 37 stand, 5 covered | 19 stand, 10 covered, 3 unseen | 43 stand |
+
+The 35 covered cells of the upright phone lie under the button `level_select` (its top at row 1788 as the page opens, 1780.5 at Text 125, 1773 at Text 150; his hooves at 1794.9): his foot is seen 6.9 px over the place in ten cells and 5.9 in four as the page opens, 13.9 in eight and 12.9 in three at Text 125, 21.9 in seven and 18.9 in three at Text 150 (read over STEP; the red before the cure, read without it, says 6.9, 5.9 and 3.9 of the same fourteen). The 5 of the iPad at Text 150 are the Resume panel and the Abandon prompt, of which a sliver of him is seen beside the panel. THE LOOK of the button over his hooves is the lead's (kt82: "stays as built, a working pick for the look sample"); that the button climbs over more of him as the Text grows is said here for that look and judged by no line.
+
+THE PROOF THAT IT STILL TURNS RED (`red/KIT 171 O1615 the stand-in that lifts him off his pin beyond the Title, 361 cells hang and none is covered, src put back.txt`). A stand-in of one line in src/app/title-art.ts, never committed, laid him 12 units of the layout higher on every screen but the Title. MEASURED alone on cf420219 with that line, 11:38:11 PM to 12:06:48 AM MT: 1 failed, 3 passed, 1715.11 s; of 487 cells 361 HANG, each off his pin, 96 stand (the Title's own), 0 covered, 30 unseen; the 35 cells of the upright phone that are covered on the tree as it is all hang. The line was put back: `git diff --stat -- src` says nothing. NOT PROVED by a stand-in: a lift of the pin itself on the Title too, and a rider cut off with nothing lifted; the rule has a line for each.
+
+THE LIST OF SKIPS (tests/tools/skips.list.ts, the tools builder's yes of 9:37 PM MT): the `it.fails` row of this file is out with a TAKEN OUT note; the second `it.skip` row bears the test's new name; 180 rows; `node tools/skips.mjs --check` PASS.
+
+THE JOIN (kt81, K1's road of 9:00 PM MT): the line `agent/world-kit-joins`, cut from the handed e1527a2f; ee11b6c2 joins main e6621f0f (four clashes: the list of skips by the tools builder's yes, pack.json, BASE-TABLE.md and ICONS-OWED.md each made anew by its maker and whole by its own check); d0fd67bc adds 11 rows at the end of the table Pictures of ASSETS.md (7 for the faults `npm run marks` named, 4 by my pick that the lead let stand; the tool and model of the track row are the lead's to find, UNKNOWN in the cells). The figures are in the report.
+
+NOT DONE, NAMED: the cure of the stray px in the stills tool itself (UNKNOWN cause); G2's note of 11:32 PM MT that stills.mjs stayed alive after its stills were written, twice on his seat (STATED by him, cause UNKNOWN, not read by me yet).
+
 ## KIT 170, THE TITLE'S RIDER HANGS CLEAR OF THE GROUND ON THE MAIN MENU: MEASURED ON THE PAINTED STILL AND HELD BY A FAILING TEST; NO PICTURE, NO PACK, NO ROW OF THE KIT MOVES (the keeper's row O1615, marked a fault of the first ten minutes; his line of Dec 11, 2026, 8:22 PM MT; written 8:54 PM MT)
 
 WHAT WAS ASKED. "A failing test that holds his foot to the ground is yours to write; whether it is cured is a look after it."
