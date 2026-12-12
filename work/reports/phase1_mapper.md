@@ -1,5 +1,24 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 3:18 PM MT, Dec 12: picks 1456 to 1462; ten lots and hand-ins in since 3:05 PM; the page of rev 314 being written
+
+REV 314, WHERE IT STANDS (MEASURED by the build's own script, the store closed at 3:03 PM MT; NOT pushed): as in the entry below (3,395 rows, 1,316 open, 28 closed, ten opened again, 17 new, eight moved). The page chain is being written from that store. Whole npm test NOT RUN (no whole run for a rev of the list alone). Free disk 10,080 MB (MEASURED, `df -m`, 3:18 PM MT).
+
+PICKS of the keeper since 3:05 PM MT (RULE 24 (1); each by HIGH mail with its file attached):
+- 1456, floor reader 3: LOT AFP, chain 3 of LOT AFH (30 test files that closes rest on, to ride alone on 02dfdff035c829feb1a1b9021385ca3a125d15e6). Plan line: the lead's pm273, "a close that rests on a line NOT RUN stays open until it is run". IN at 3:16 PM MT: 30 lines, no red; one expected fail, which is no green (row O2652, `tests/world/floors/runner-gate-under-bar.test.ts` l.214): STATED by him, his sheet md5 a405b3c6.
+- 1457, the sample mapper: LOT AFQ, to judge floor reader 3's LOT AEV (13 rows) and LOT AFL. Plan line: the lead's pm268 (1). Reason: the rider is not the judge of his own ride. IN at 3:13 PM MT, and in a second writing at 3:14 PM MT (md5 a7e9831a; O2416 STAYS).
+- 1458, floor reader 8: LOT AFR, the 13 closes of LOT AEI that its reader left UNKNOWN and that stay closed in rev 314. Plan line: the lead's kp67, the audit of the closes. Reason: an UNKNOWN is no yes.
+- 1459, floor reader 6: LOT AFS, the test files of floor reader 4's LOT AEY, pile (i), behind his chains 1 and 2 of LOT AFH; HALVED at 3:17 PM MT to its lines 1 to 20.
+- 1460, the rider field's builder: rows O3265, then O1949 (RULE 24 (6): his seat held no lot). ANSWERED at 3:14 PM MT: both are built; O1949 handed as 79e7758982933a4f6d44a47fd44987df8a0bfe1f, under 02dfdff0 by his compare (STATED by him; not read by me); O3265's cure 82d832b41ace4bc3743772f06e1909749a92b6d0 is not under 02dfdff0 and waits on a join that is his after the prober's line.
+- 1461, the sample mapper: LOT AFT, to judge floor reader 4's LOT AEY, piles (ii) (35 rows that a word ends) and (iii) (5 doubles). Plan line: the lead's pm268 (1), "I read three rows of every lot at the source": a second seat reads before the lot is laid.
+- 1462, floor reader 3: LOT AFU, lines 21 to 40 of the files of AEY's pile (i), to ride and to read against each row's clause. Plan line: the lead's pm303, "no seat stands idle while rows stand open". Reason: his seat stood free at 3:16 PM MT and floor reader 6 has two chains before the lot.
+
+IN SINCE 3:05 PM MT (each STATED by its seat until laid; all for rev 315): LOT AFL (floor reader 3), LOT AFN (the sample mapper: floor reader 1's AEQ first part, 39 rows), LOT AFM part 1 (floor reader 5: floor reader 3's AFD, 13 rows; O575 and O3134 met only in part), LOT ADQ's door of a phone turned (floor reader 2, O3254), LOT AEY whole (floor reader 4: 74 rows in three piles and 20 rows of part 2), LOT AFO (floor reader 8: six finds, four numbers asked), LOT AFQ, LOT AFP; the prober's reading of twelve shas against 02dfdff0 (two NOT UNDER: 47d0fbc0 for O575, f28d013f for O3134); the tools' builder's hand-in for row O884 (9ea5f3313ba038f551d92128f14a2dce846e8e67, two commits over 02dfdff0); the cards' and chests' builder's head for rows O65 and O470 (83dc6c90567ca67441a3446b726eb4b466b54ce4). None of these heads is under main: no row closes by them (the lead's kp49).
+
+ASKED OF THE PROBER'S STORE (low, 3:14 PM MT; no call at GitHub by me): eight shas named in LOT AFQ and whether 815ef2e9 lies under the join 9183923522cc3e2d72edd40b9313fdb84f9be831.
+
+NOT DONE: the page of rev 314 and its hand-in; LOT AFK and floor reader 4's file for the lead (they go to him with rev 315).
+
 ## 3:04 PM MT, Dec 12: picks 1447 to 1455; eight lots in; the store of rev 314 closed, its page not yet written
 
 REV 314, WHERE IT STANDS (MEASURED by the build's own script, exit 0, the store closed at 3:03 PM MT; NOT pushed, the page is not written yet): 3,395 rows, 1,316 open (nothing 448, the lead 305, another owner 199, not owed 141, Brandon 125, the phase 98); 28 rows closed, ten opened again by the lead's kp67, 17 new rows (O3381 to O3397), eight rows change their column, six marks of the first ten minutes set by his word. Whole npm test NOT RUN (no whole run for a rev of the list alone).
