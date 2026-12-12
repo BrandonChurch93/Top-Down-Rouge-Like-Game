@@ -21,6 +21,7 @@ import { dangerOnBorder } from '../ui/border-danger';
 import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { MAIN_MENU } from '../ui/binders/abandon_confirm';
 import { SKIP as REVEAL_SKIP } from '../ui/binders/fusion';
+import { screens as BUY_SCREENS } from '../ui/binders/buy_confirm';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import type { MainView } from '../ui/binders/main_menu';
 import { screens as REVIVE_SCREENS } from '../ui/binders/revive_prompt';
@@ -78,6 +79,8 @@ import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
 import { WHEEL_REST_S, alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, pagedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheelReader, wheeled } from './inputs/lists';
 import { reasonPress, tipOverPage } from './paused-reason';
 import type { Intent } from './inputs/intents';
+import { placesAs } from './places-under';
+import type { PlacesUnder } from './places-under';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
 import type { Side } from './inputs/face';
@@ -532,6 +535,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let scrollOf = '';
   /** The screen moment of the composing that stands (`laid`): `scrollOf` as it was when that was composed. While a screen waits for its pictures (`kitHolds`) the one before stands, and this names it. */
   let laidAs = '';
+  /** The places of the moment the Buy prompt stands over, kept until it closes (src/app/places-under.ts; row O3038). */
+  let placesUnder: PlacesUnder | null = null;
   /** A list being moved by a pointer: by the list itself (a finger, a mouse on its rows) or, `bar`, by its scroll bar under a mouse. */
   let drag: { pointer: number; name: string; x: number; y: number; bar: boolean } | null = null;
   /** The slider a finger carries (row O1523; src/app/inputs/lists.ts `slides`): the finger, the slider and the screen it stood on. Its list is not dragged while it stands. */
@@ -1264,8 +1269,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // land into view" (src/ui/layouts/world_map/realm_save_a_upright_phone.json, `proposals`).
       const sameScreen = scrollOf.slice(0, scrollOf.indexOf('/')) === screen.id;
       const places = sameScreen && composed !== null ? composed.scrolls.filter((sc) => sc.place === true && sc.lead === undefined && scrollAt[sc.name] !== undefined).map((sc) => [sc.name, scrollAt[sc.name]!] as const) : [];
+      // The Buy prompt's CANCEL, or its BUY, back to the moment it was opened over: the lists where they stood (src/app/places-under.ts; row O3038).
+      const kept = placesAs(stands, scrollOf, scrollAt, Object.fromEntries(places), placesUnder, (id) => (BUY_SCREENS as readonly string[]).includes(id));
       scrollOf = stands;
-      scrollAt = Object.fromEntries(places);
+      scrollAt = kept.at;
+      placesUnder = kept.under;
       drag = null;
       slide = null;
     }
