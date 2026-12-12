@@ -2,6 +2,25 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 12, 2026, 9:14 AM MT: O3352, THE STILLS OF THE CURE, BEFORE AND AFTER, AT TRUE SIZE: AN OPEN FIELD AND A BRIDGE'S DECK (the lead's fb75 (4)); THE TOOL'S COMMIT acda69f1
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE HEAD: `agent/floors_builder-o3352-cure` = acda69f11fc8d23eec41d7746f237a2b4ae96544 (the stills' tool rides a ground with no wall; over the cure 9d9df878), committed and pushed on the prober's lines, read back at origin 9:06:28 AM MT. tsc --noEmit 0 on it (8:58 to 8:59 AM MT). NOT NAMED to the lead for a round: these stills go to him first, and a reader reads anew (fb74, fb75 (4)).
+- HOW THE STILLS WERE MADE (the sheets' builder, on the prober's line, 9:08 to 9:10 AM MT; STATED by him, the pictures and their FACTS.json came to me as attachments, no git): tests/world/floors/dev/game-still.mjs of acda69f1 (58aa668e…), the page served from the source, no build, `--pack public/assets`, on HIS tree of 9008c6fa (a head not named, red in the judge's record only) with today's pack of land 1 (made 6:33 AM MT over 06a8cd35's pieces). BOTH SIDES ARE THAT TREE AND THAT PACK and differ ONLY in src/world/floors/layout.ts and look.ts: BEFORE 9b62b0c3… and 0d8797fb… (the blobs of 5cc1f1f7, the cure's parent), AFTER 70165fa2… and a836cf72… (the cure's). The calls: `--source --pack public/assets --level LA1.1 --windows ipad --along 6 --in 8 --seconds 2 --interface off` (an Open Field) and the same with `--level LA1.5` (a Bridge); seed 20261202, iPad 2048 by 1536, the field alone. All four exit 0.
+- THE SAME BOX ON BOTH SIDES, MEASURED from the four FACTS.json: LA1.1 tick 120, the knight at 4.720, 6.293 L, the view's middle 4.753, 5.870; LA1.5 tick 99, the knight at 5.784, -2.892, the view's middle 5.834, -3.384; BEFORE and AFTER the same to the last digit.
+- WHAT DIFFERS, MEASURED px by px by my scratch /tmp/ki/cure/sheet.py (md5 b704372841f9d324829ee119342c236d; Pillow, numpy, scipy; it reads the attached pictures alone and writes into /tmp/ki/cure/sheet/ alone; not in the repo):
+  LA1.1, the Open Field: 1,967 px of the 2048 by 1536 (0.00063), ONE place: a clump of yellow flowers that lay on a lot of paving is gone. Nothing else moves by one px. (This place of the field holds about ten lots of paving and that one tuft on them.)
+  LA1.5, the Bridge: 43,435 px (0.0138), 22 places, 19 of them of 40 px or more: the clumps of flowers and of small stones on the deck are gone. In AFTER the deck in the picture holds none: the paving and the worn earth of its courses alone.
+- THE THREE SHEETS, assets-src/floor-la1/proof/, each the same box cut out of BEFORE and of AFTER at true size and laid side by side, nothing scaled (1936 by 776 px: two boxes of 960 by 720 under a strip of words):
+  `Dusk Knight - O3352 Open Field LA1.1 before and after, box 1 - 1936x776.png` (the box 721, 816 to 1681, 1536; md5 23b87318b0a12280297eaa218a2c48da)
+  `Dusk Knight - O3352 Bridge deck LA1.5 before and after, box 1 - 1936x776.png` (248, 231 to 1208, 951; 7 of the 19 places; md5 835804c4d9df4861bafdfd569f5a98bb)
+  `Dusk Knight - O3352 Bridge deck LA1.5 before and after, box 2 - 1936x776.png` (1088, 270 to 2048, 990; 5 of the 19; md5 db8df6531b2becc3cd921e689de87bc0)
+  My own look at them is no reading: a reader is the keeper's to name. No test lists or hashes that folder (read by rg of tests/world/floors and tests/tools before they were laid: none).
+- SEEN BY ME ON THE BRIDGE'S SHEETS, said because the lead ruled it on a count and has not seen it: with the band's rule the deck is bare of every flower and small stone, edge to edge in this picture. That is the ruling (fb75 (1)); whether a deck so bare reads well is his look.
+- MY SLIP: between two runs of the scratch I removed its first two sheets in /tmp/ki/cure/sheet/ by rm -f, each by its whole path, without the prober's line (and needlessly: the second run writes the same names). Said to him at 9:12 AM MT.
+- NOT RUN since the block below: the whole npm test, the build, the packer; no test (this commit moves three pictures of proof and this record alone). NOT DONE: a reader anew; the failing test on pieces.py's cut for O2869's cause; O244; MARK_PX (owed by the lead).
+
 ## Dec 12, 2026, 8:46 AM MT: O3352, THE CURE IS COMMITTED AND PUSHED (9d9df878); ITS TWO REDS RIDDEN ON THE BASE WITHOUT MY TWELVE PATHS: THE SAME THERE
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
