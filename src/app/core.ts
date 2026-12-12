@@ -2817,6 +2817,11 @@ export function createCore(options: CoreOptions): Core {
   }
 
   function actInMenu(control: string, along?: number): Taken {
+    // A press ends what the rests had kept of a tip (src/app/lock-tip.ts): after it no tip of Main stands "by a rest
+    // alone", whether the press kept it (below), put it away or left Main. So a tip the player opens afterwards by
+    // a press is one a press opened, and the next press on its door puts it away.
+    const rested = tipRests;
+    if (tipRests.door !== null) tipRests = { ...tipRests, door: null };
     if (menu.id === SETTINGS) {
       if (control === BACK) return back();
       const group = SETTINGS_TAB.exec(control)?.[1];
@@ -2863,7 +2868,7 @@ export function createCore(options: CoreOptions): Core {
     const view = menuView ?? seen(menu.id, road, undefined);
     // A press on the locked door of Main whose tip stands by a rest alone keeps the tip (src/app/lock-tip.ts, the
     // first PICK): the press is taken, the tip stands as one a press opened, and Main's reducer is not asked.
-    if (menu.id === MAIN && tipHeld(view as MainView, tipRests, control)) { tipRests = { ...tipRests, door: null }; return 'screen'; }
+    if (menu.id === MAIN && tipHeld(view as MainView, rested, control)) return 'screen';
     const step = road.press(view, control, where(menu.id));
     if (step !== null) return take(road, step, view);
     // Back on a prompt is pressed as its CANCEL (`PROMPT_CANCEL`); where the prompt has none standing (the
@@ -3236,10 +3241,14 @@ export function createCore(options: CoreOptions): Core {
     const open = ui.handOpen ?? null;
     return overlay !== null && overlay.kind === 'hand' && open !== null && position >= overlay.cards.length ? open : position;
   }
+  /** Whether a rest is heard: Main stands, and a press on it would reach its road. */
+  const restsHeard = (): boolean => menu.id === MAIN && !(halted || fixed !== null || landAsked || wanted !== null || formless() || (sim !== null && (playback || !aside)));
   /** `Core.restOn`: Main alone answers a rest, by the presses its own reducer takes (src/app/lock-tip.ts). */
   function restOn(control: string | null, by: RestBy): boolean {
     const road = roads[MAIN];
-    if ((sim !== null && !aside) || menu.id !== MAIN || road === undefined) { tipRests = NO_REST; return false; }
+    // Where `act` hands a press to a menu's road, and nowhere else (as `turn`): not under the plate of a loop that
+    // threw, on a page that only shows, in the wait, under a plate, in a ride that is not put aside.
+    if (!restsHeard() || road === undefined) { tipRests = NO_REST; return false; }
     if (tipRests.at === restKey(control, by)) return false;
     sync();
     const view = (menuView ?? seen(MAIN, road, undefined)) as MainView;
@@ -3252,7 +3261,7 @@ export function createCore(options: CoreOptions): Core {
   /** `Core.restForms`: Main's forms with a lock tip open, named as `stand` would name them; it changes nothing. */
   function restForms(): string[] {
     const road = roads[MAIN];
-    if ((sim !== null && !aside) || menu.id !== MAIN || road === undefined) return [];
+    if (!restsHeard() || road === undefined) return [];
     const here = where(MAIN);
     const view = (menuView ?? seen(MAIN, road, undefined)) as MainView;
     const forms = tipViews(view).map((tipped) => road.moment(tipped, here) ?? null);
@@ -3705,6 +3714,8 @@ export function createCore(options: CoreOptions): Core {
       // A view of a save this build cannot read, shown so, stands anew: it has answered nothing (`answered`).
       answered = null;
       fixed = null;
+      // The screen stands anew: no rest has been told on it (src/app/lock-tip.ts).
+      tipRests = NO_REST;
     },
     window: () => win,
     layout: () => lay,

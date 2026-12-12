@@ -36,7 +36,8 @@ function onMain(window: string) {
   expect(core.act(TO_MAIN), `${window}: ${TO_MAIN}`).toBe('screen');
   expect(core.screen().id, `${window}: Main stands`).toBe(SCREEN);
   const words = (): string[] => composed(core).items.filter((i) => i.kind === 'text').map((i) => String((i as { text: unknown }).text));
-  const tip = () => (core.view() as MainView).tip;
+  /** The tip of the view that stands; none where Main was shown anew and no view is made yet. */
+  const tip = () => (core.view() as MainView | undefined)?.tip ?? null;
   /** A control of Main that is no locked door and takes a press: where the mouse rests "elsewhere". */
   const other = composed(core).controls.find((c) => c.enabled && !c.unseen && !EARNED.some((d) => doorKey(d) === c.id))!.id;
   return { core, words, tip, other, offMain };
@@ -139,6 +140,15 @@ describe('the lock tip of a locked door of Main under the rest of the mouse (LR2
       expect(at.tip(), `${window}: opens the tip`).toBe(door);
       expect(at.core.act(id), `${window}: the next press on the door`).toBe('screen');
       expect(at.tip(), `${window}: puts it away`).toBeNull();
+    }, TEST_MS);
+
+    it(`${window}, the ${door}: on a page that only shows (a screen opened from outside, \`openScreen\`) a rest asks nothing of the Main under it`, () => {
+      const at = onMain(window);
+      const shown = at.core.screen().moment;
+      at.core.openScreen(SCREEN, shown ?? undefined);
+      expect(at.core.restOn(id, MOUSE), `${window}: the rest on the locked ${door} of a Main that only shows changes nothing`).toBe(false);
+      expect(at.core.restForms(), `${window}: and no form is named ahead`).toEqual([]);
+      expect(at.core.screen().moment, `${window}: the moment shown stands`).toBe(shown);
     }, TEST_MS);
 
     it(`${window}, the ${door}: THE PICK, a tip opened by a press alone stays under a mouse that moves off, and a press elsewhere on Main puts it away`, () => {
