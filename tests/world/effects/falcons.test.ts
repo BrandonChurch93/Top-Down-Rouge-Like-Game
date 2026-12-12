@@ -32,6 +32,7 @@ import { WAITS_ON_A_LOOK, installEffects, weaponLines } from '../../../src/world
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { planShadow } from '../../../src/world/effects/stones';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
+import { expectPaintStays, lightOver } from './flare-pairs';
 import { dangerPalette } from '../../../src/world/marks/numbers';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
@@ -410,7 +411,8 @@ describe('the strike at the foe', () => {
     for (const flashing of ['reduced', 'off']) {
       const l = lay(strike(), STRIKE_FROM + 1, { flashing });
       expect(l.pics.filter((x) => x.add).length).toBe(0);
-      expect(l.pics.filter((x) => !x.add)).toEqual(on.pics.filter((x) => !x.add));
+      // the paint stays at its strength; with `on` the paint under the light is raised from it by what the light gave up (flare.ts, FLARE)
+      expectPaintStays(on.pics, l.pics, flashing);
     }
   });
 
@@ -499,7 +501,8 @@ describe('the Storm Eagles\' lightning (BALANCE-weapons.md l.770, l.780; SOUND.m
     for (const flashing of ['reduced', 'off']) {
       const l = lay(bolt(gone), endAt + 1, { flashing });
       expect(l.pics.filter((x) => x.add).length).toBe(0);
-      expect(l.pics.filter((x) => !x.add)).toEqual(on.pics.filter((x) => !x.add));
+      // the paint stays at its strength; with `on` the paint under the light is raised from it by what the light gave up (flare.ts, FLARE)
+      expectPaintStays(on.pics, l.pics, flashing);
     }
   });
 
@@ -677,8 +680,16 @@ describe('the rules every look of a weapon holds', () => {
       half.pics.forEach((p, i) => {
         const w = whole.pics[i]!;
         if (BIRDS.includes(p.frame) || RIMS.includes(p.frame)) expect(p.alpha, what).toBe(w.alpha);
+        else if (lightOver(half.pics, i)) return;   // a paint under its light: held below, against the paint alone
         else expect(near(p.alpha, w.alpha / 2, 1e-9), `${what} ${p.frame}`).toBe(true);
       });
+      // the paint under a light is raised by what the light gave up and held at 1 (flare.ts, FLARE): the paint alone (the light not laid) halves, and the paint under the half light is raised from that half
+      const wholeAlone = lay(it, now, { brightnessPct: 100, flashing: 'reduced' }), halfAlone = lay(it, now, { brightnessPct: 50, flashing: 'reduced' });
+      halfAlone.pics.forEach((p, i) => {
+        if (BIRDS.includes(p.frame) || RIMS.includes(p.frame)) expect(p.alpha, what).toBe(wholeAlone.pics[i]!.alpha);
+        else expect(near(p.alpha, wholeAlone.pics[i]!.alpha / 2, 1e-9), `${what} ${p.frame} alone`).toBe(true);
+      });
+      expectPaintStays(half.pics, halfAlone.pics, what);
       half.parts.forEach((p, i) => {
         const w = whole.parts[i]!;
         if (p.shape === 'fade') expect(near(p.alpha, w.alpha / 2, 1e-9), what).toBe(true);
