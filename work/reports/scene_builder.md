@@ -5,6 +5,23 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O534, O2257 BUILT; O2482 MEASURED; THE ANSWERS OF sc75 (written Dec 11, 2026, 5:15 PM MT)
+
+parts/PARTS.json moved, one key, by the keeper's yes of 4:35 PM.
+Stands over f05e24fcf1818d6b5914e54abbea4f809760e0ee; main 567ee9a466656a93f6da0c69238ac5473a6f54e5 lies under, no main laid by me.
+
+- O534. RED 22f5d4802a31a4d373fc2153093ce52f3b4298f9, CURE e05e9f05d20ccbdffa048bdaadac145e7b68bf41. Files: tests/scenes/level/health-fallback.test.ts (new), tests/scenes/level/fallbacks.test.ts, src/scenes/level/standins.ts (l.21, l.95), src/scenes/level/STAND-INS.md (written by standInsMarkdown()), parts/PARTS.json (by `npm run parts -- --state scene_stand_in:level.enemy.health=fallback` alone: the key's state and two tallies).
+  MEASURED: RED 2 files, 3 failed, 4 passed of 7, tsc 0. CURE 15 files (six of the scene on stand-ins and parts, nine of tests/tools/parts*), 15 passed, 96 tests passed; tests/scenes/level/field-standins.test.ts 5 of 5; tsc 0. By state after: built 323, stand-in 1968, fallback 13.
+  PICK: level.enemy.health is kept as a fallback, not a stand-in left, as level.ground (pipeline/parts.mjs l.484). Reason: the mark is drawn where a body has no painted one and stays so after the packs. Undo: the id off the list at standins.ts l.95, the word off its line, the key back by its command. The marks painter was asked at 4:34 PM (no word reads as yes); no word came by 5:15 PM.
+- O2257. RED 1bd394f2f3af3fc13e35a13fd5ec291ea07d7d73, CURE 948d873b8fbd6cccd308d9c9e90d6be61c08874b. Files: tests/scenes/level/part-planters.test.ts (new), src/scenes/level/kinds.ts (l.930).
+  MEASURED: RED 1 file, 2 failed, 1 passed of 3, tsc 0. CURE part-planters 3 of 3; with tests/scenes/level/forms-narrow.test.ts and tests/data/elite-planters.test.ts 3 files, 13 tests passed; level-list, forms-held, seam 3 files, 29 passed; tsc 0.
+  PICK: the list is read once at load from elitePartPlanters() of src/data/index. Reason: the data owns the names. Undo: the names typed again in kinds.ts.
+- O2482, the measure. A probe test made and removed in one command (tests/scenes/level/zz-freeze.probe.test.ts), each ride played whole by tests/scenes/level/stored-ride.ts; ten minutes are 36000 ticks by ticksOf(600). MEASURED, first world tick with a body shown frozen / bodies frozen / body-ticks frozen in the ten minutes: replays/la1-1-all-seed-0.json 8468 / 22 / 2080; replays/la1-1-none-seed-0.json 11114 / 53 / 8306; replays/la1-1-death-revive.json 3252 / 13 / 1350; judged/la1-1-none-seed-20261202-wide.json 12266 / 76 / 8916. So a Freeze falls in the first ten minutes of each of the four. Left of the row: a still of the thaw, a working look (the Partner's guard).
+- THE WHOLE SET on 948d873b: 353 files, 351 passed, 2 skipped, 0 failed; 2480 tests passed, 2 expected fail, 17 skipped. NOT RUN: the whole list, the asset pipeline, the packer, paint (the narrowed seat, sc170).
+- MANIFEST not moved. Stored rides: none moved, none stored. Pictures: none in the tree.
+- THE ANSWERS OF sc75 (given 4:31 PM): the Treasure screen over the dying Giant Boar Raider (O3216) is not a fault by game-plan/GAME-PLAN-exact-rules.md l.47; it follows from pick 1 of O2702 (chestAfterDeath, src/scenes/level/model.ts l.974; deadFightLastKeyTicks, src/scenes/level/bodies.ts l.243). A new row; nothing built (sc76). O2702 closes on my side. O1265, O1266 closed by my word of 10:51 AM; O1282 built, the cost on a real card is what is left; O760 open for a look alone.
+- HELD: the switch LOWERED_IS_SPENT (O3163) is not turned. The lords' half is named at 8436c025 on agent/lords-o3163; that sha is not in my store and not on my main. I turn it red first when his half is under my line by the lead's join.
+
 ## O3080 JOINED AND NAMED; ANSWERS GIVEN ON ROWS (the lead's sc73, sc74; rule 24; written Friday Dec 11, 3:54 PM, 2026 MT)
 
 Main 567ee9a4. The record alone moves, over f05e24fc.
