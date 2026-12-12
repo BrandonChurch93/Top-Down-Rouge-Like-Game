@@ -1947,6 +1947,15 @@ export function createCore(options: CoreOptions): Core {
       void saves.open().then(() => { profileRead(); unreadFound(); });
       return true;
     }
+    if (deed.type === NOTICE_DEED.loadSaved) {
+      // The return to the saved profile, the changed state's alone (l.131, H7; sb47 (3): "The return asks nothing
+      // first"): the store is read again as at a launch, so what this page held in memory alone is dropped, and
+      // its settings and keys are then the store's. A ride on hand is of that memory: left at the next step.
+      if (!changedNow()) return false;
+      returned = sim !== null;
+      void saves.open().then(() => { profileRead(); });
+      return true;
+    }
     if (deed.type === NOTICE_DEED.exportCode) {
       // PICK (l.131, H7: "Settings ... can export the in-memory account snapshot"; l.133, H8, says what the code
       // holds and not how it is handed over): the code is given to the page, which lays it on the clipboard.
