@@ -2,6 +2,67 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## ROW O3303, THE CURE LOT (the keeper's deal of 12:46 AM MT, Dec 12, lent from the weapons' builder): agent/weapons_helper-o3303, TWO COMMITS OVER THE DATA'S 9a5fda18 (clock read 1:18 AM MT, Dec 12)
+
+THE HEAD: 8803845100c5d836a165850aaf15a85f7522dbd7 (the cure), over bd392a26f1c598ff6226b8683cb7c8b2f74ad6ca (the failing
+test alone), over the data builder's 9a5fda185793cefd78f09915a8f3446ac64fe81d (two commits over main e6621f0f). Made on
+my seat plainly (`git add` of the named files, `git commit`), Brandon's name and the noreply address in both places.
+PUSHED on K1's line of 1:17 AM (`git push origin 88038451...:refs/heads/agent/weapons_helper-o3303`, exit 0); read back
+by ls-remote: agent/weapons_helper-o3303 at 88038451, the data's agent/pipeline_builder-o3303-weapon-keys at 9a5fda18.
+K1 rides the whole tsc on his seat on 88038451 (his word); I have not.
+
+WHERE THE CURE STANDS, and why not where the keeper wrote it (frame.ts l.1013, l.1294, index.ts l.43): the owner of the
+files, the weapons' builder, 12:48 AM MT: "read each name at its CALL", "Leave frame.ts as it is" (the defaults
+`stacks = 1` of addBleed and addChill serve other callers; O3162's cure moves frame.ts). So three files, at the calls:
+- src/sim/weapons/iron_bulwark.ts: `addBleed(..., proseNumber('w_bulwark_bleed_stacks_per_hit_evolved'))`.
+- src/sim/weapons/rime_glaive.ts: `addChill(f, e, proseNumber('w_glaive_chill_stacks'))`.
+- src/sim/weapons/index.ts: the starter's slot, `rank: proseNumber('starter_weapon_rank')`.
+frame.ts is not touched. No number of the game is typed. src/data/MANIFEST.json is not moved by me (it moved with the
+data's head under mine).
+
+THE TEST, tests/sim/weapons/named_counts_clauses.test.ts (new, in the weapons' builder's folder, by his word of 12:48 AM
+for this lot), 7 tests: a premise (each name one whole count; one more of each is a thing the game can hold, read from
+status_bleed_max_stacks, status_chill_stacks_to_freeze, rank_cap); then a pair a name: as the data stands the weapon does
+what the name says; with the name moved in memory by one, the weapon moves with it (the value moved inside the one
+test, put back in its `finally`, read back after). The beds: the evolved Iron Bulwark (the check's evolved row) with one
+body where its wave begins (w_bulwark_wave_from_L); the Rime Glaive at its first rank whose row says Chill, one body a
+glaive's radius ahead (w_glaive_radius_L), the stacks held to the hits that landed on that tick; the weapons' own first
+step (`weapons.init`) on a run that carries nothing. Every wait under the helper's bound (runWhile). The file's time
+limit is a named number of its own (FILE_MS). PICKS: none of the game; the three beds are the test's own.
+
+MEASURED (my seat, 9a5fda18 laid detached by K1's road, my sparse lines 10, md5 60554eb03c4250e9159e26975d8aba46):
+- RED on bd392a26's tree: `npx vitest run tests/sim/weapons/named_counts_clauses.test.ts` exit 1, 3 failed | 4 passed (7):
+  the three moved cases, each "expected 1 to be 2".
+- GREEN on 88038451's tree: the same command exit 0, 7 passed (7).
+- The folder's tests that name a changed file (`rg -l "iron_bulwark|rime_glaive|weapons/index" tests/sim/weapons`: 82
+  names, 7 of them helpers), one list, alone, niced: exit 0, 75 files passed (75), 4,699 tests, 925 s. It holds
+  tests/sim/weapons/steel_pulse_loop.test.ts, the .real files of the two weapons and made_7e_grid.test.ts.
+- tsc: `npx tsc --noEmit -p tsconfig.json` exit 1, 112 lines, ALL in 26 files of tests/world, each with a TS2307 for a
+  json of assets-src, a folder off my tree by K1's road; the same 112 lines before the cure and after (the sets
+  equal); 0 lines in src, 0 in tests/sim. By a scratch tsconfig outside the clone (the project's, less tests/world as a
+  root): exit 0, 0 lines.
+- Trailer check 57b00891..HEAD: 0.
+
+NOT RUN, NOT MEASURED: the whole `npm test`; the whole build; tsc on a whole tree; anything of tests/world.
+
+STATED, read and not run:
+- w_glaive_chill_from_rank (the fourth name of the data's head) is read by no file of src/sim/weapons: whether a rank
+  chills is the row's own yes or no (`rowFlag(f, 'chill')`, the setting w_glaive_chill); the data's own test
+  (tests/data/weapon-typed-numbers.test.ts) holds the name to the first yes of that setting.
+- The owner's tests/sim/weapons/iron_bulwark.test.ts l.116 to l.120 still types the count ("lays one Bleed stack a hit",
+  `toBe(bleeds(r) ? 1 : 0)`): his file, one line to him.
+
+THE SEAT (K1's road of 12:52 AM, each step MEASURED and mailed to him): five lines more at the end of
+.git/info/sparse-checkout (!/assets-src/, !/tests/world/light/proof/, !/pipeline/art/proof/, !/public/assets/la1/,
+!/work/; the old five lines kept as /tmp/fs/sparse-checkout.before, md5 ced8af7b3087dbd5fe1e0ac46480f590); 14,168 paths
+left the disk, each blob in my store (0 missing), 0 files of my own there; df 2,000 -> 8,899 MB; 710 lacking blobs of
+9a5fda18 drawn in ONE noop fetch (one pack, 5,758,401 B); the head laid by `git checkout --detach` under the flag,
+status 0, write-tree equal to its tree. The old lines are laid back only on K1's word.
+
+A SLIP OF MINE, owned to K1 at 12:51 AM: one `git cat-file -t 9a5fda18...` typed without the flag and without asking
+him first: it drew by itself the head's commits and trees (one whole pack, 17,973,465 B; no tmp_pack, nothing removed;
+df 2,052 -> 2,031 MB). And one commit made by commit-tree before K1's word "plainly" (2165333f, on no name, never pushed).
+
 ## LOT QZ, TWO FILES, to the keeper (clock read 12:44 AM MT, Dec 12)
 
 Nothing run, none closed, none moved, nothing fetched. File (1), the sheet for Brandon's play review of O2381, O2383, O2394, O2399: quotes held by script against the rows as rev 248 holds them, 0 faults. File (2), the look sample's list, 67 rows: quotes held by script against LOT QO, LOT QG1, rev 248 and the index of rev 307, 0 faults; sums by `mk_qz2.py`. The whole npm test: NOT RUN.
