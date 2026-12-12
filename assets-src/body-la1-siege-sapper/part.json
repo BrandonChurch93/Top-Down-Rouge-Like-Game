@@ -1,6 +1,7 @@
 {
   "part": "body-la1-siege-sapper",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 417,
     "L": 0.7,
