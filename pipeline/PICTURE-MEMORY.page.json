@@ -402,8 +402,8 @@
     },
     "phoneSideways": {
       "family": "sideways_phone",
-      "held": 178293592,
-      "at": "codex_bestiary/focus_cell",
+      "held": 184628196,
+      "at": "settings/save_read_only",
       "moments": 348,
       "made": [
         "assets/mutations/mutation_fire_blazing_hooves.webp",
@@ -515,5 +515,21 @@
         "assets/ui/kit/section.strip.iron.webp": 1501632
       }
     }
+  },
+  "played_on_what": "The tree the page was built from when this record was written, by `node tests/doorways/picture-memory-check.mjs --write` alone: `of`, git's own name of each path the page is built from (index.html, src, public, config, vite.config.ts, package-lock.json, pipeline/art/boot-list.mjs, assets-src/body-*/top.json, assets-src/body-*/release.json) at the commit checked out, a path with a star by one name of the files that fit it; `name`, one name of them all; `uncommitted`, the paths of them that held changes not committed, which the name does not tell, or the one word `(not read: git status said no)` where git could not say them. The ledger's check says a record of another tree in a line of its own and does not judge it.",
+  "played_on": {
+    "name": "ba90e62fc0ec0f3e3a15aee8debd5a35137956fdc90a8f5d5ecfd3e257eafdec",
+    "of": {
+      "index.html": "fe536c1ec9ce78cbe907bd9e86a4027d94d015c0",
+      "src": "83d408e1a9cf87acc1190ca8be9f560131af0182",
+      "public": "53a146983a87bd197519e47d1f04ee5ce73774c1",
+      "config": "e450fad0c5e2e201b4f929ed0f9af79d902fed7f",
+      "vite.config.ts": "0432277f54fa0a681a51202718bd1e3a6a063512",
+      "package-lock.json": "ab2ad570c5fbc92b16f55717108824732b66dad2",
+      "pipeline/art/boot-list.mjs": "7dcc20641d4ab473fabebecc1f30a52178bca6e9",
+      "assets-src/body-*/top.json": "beb935a37ef35b57b42a1d516ca775d9339b10a2536e9b7dfb599cea69990a8f",
+      "assets-src/body-*/release.json": "c8d17abcc0cd48d4c79d7edf6e1d6431090126c9b070df9ceea2dc5e46a0cdb4"
+    },
+    "uncommitted": []
   }
 }

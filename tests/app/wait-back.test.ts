@@ -49,13 +49,28 @@ describe('the wait for a land has a way back', () => {
   }, RIDES_LOOP_MS);
 
   it('Escape, the controller\'s B and the phone\'s Back take that route', () => {
-    for (const kind of ['pause', 'back'] as const) {
+    // Escape and the controller's B say Back; the phone's Back says Back that on a ride opens the Pause
+    // (src/app/inputs/intents.ts, `takeIntent`; the lead's ruling fr7w of Dec 11, 2026, 2:53 AM MT;
+    // tests/app/phone-back-word.test.ts).
+    for (const [name, word] of [['Back', { kind: 'back' }], ['the phone\'s Back', { kind: 'back', pauses: true }]] as const) {
       const { core } = gated();
       core.act(RIDE);
-      expect(takeIntent(core, new Focus(), composed(core).controls, { kind }), kind).toBe('screen');
-      expect(core.asking(), kind).toBe(false);
-      expect(core.state(), kind).toBeNull();
+      expect(takeIntent(core, new Focus(), composed(core).controls, word), name).toBe('screen');
+      expect(core.asking(), name).toBe(false);
+      expect(core.state(), name).toBeNull();
     }
+  }, RIDES_LOOP_MS);
+
+  it('the Pause\'s own word is no way back in the wait: no ride is held yet', () => {
+    // The lead's ruling fr7u of Dec 11, 2026, 12:06 AM MT, OPEN TWO: "P and Menu are no Back on the screens
+    // outside a ride: Back is Esc, B and Circle"; the keeper's row O3027.
+    const { core } = gated();
+    core.act(RIDE);
+    const before = stood(core);
+    expect(takeIntent(core, new Focus(), composed(core).controls, { kind: 'pause' })).toBe('none');
+    expect(core.asking()).toBe(true);
+    expect(core.state()).toBeNull();
+    expect(stood(core)).toBe(before);
   }, RIDES_LOOP_MS);
 
   it('the answer that comes after the way back begins no ride and raises no plate', () => {

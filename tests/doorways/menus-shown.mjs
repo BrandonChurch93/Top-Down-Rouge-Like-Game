@@ -79,6 +79,86 @@ export const LAID_SCRIPT = `(() => {
   }
 })();`;
 
+/**
+ * The canvas library's own door for tools (pixi.js, utils/global/globalHooks.mjs, READ in 8.23.0): as it makes a
+ * renderer it calls `globalThis[LIBRARY_DOOR]?.(renderer, version)`. The game sets nothing there.
+ */
+export const LIBRARY_DOOR = '__PIXI_RENDERER_INIT__';
+
+/** Where the page keeps the hold of FREEING_SCRIPT: window[FREEING_DOOR], with `stop()`, `go()` and `told()`. */
+export const FREEING_DOOR = '__libraryFreeing';
+
+/**
+ * A script for a page, run before the page's own: THE LIBRARY'S FREEING, STOPPED AND GIVEN BACK BY ITS OWN SWITCH.
+ * WHY (MEASURED Dec 10, 2026, 5:09 to 5:54 PM MT; the lead's ruling of 5:43 PM): the canvas library looks every
+ * half minute and frees every picture not drawn for a minute (GCSystem: `gcFrequency`, `gcMaxUnusedTime`), by
+ * the clock; a showing of every moment lasts a minute and a half and more, so what the page held at its
+ * heaviest moment turned with the speed of the machine (the wide window read 162,205,004 or 161,369,420 bytes
+ * as its heaviest moment was drawn a quarter of a second before the third look or after it). A page where the
+ * library frees nothing through the showing holds at each moment the most it can hold there, the same on every
+ * machine.
+ * The script keeps every renderer the library hands to its door (a thing with the switch `gc.enabled`; a door
+ * another script holds is still called). `stop()` turns the switch off on each and keeps how it stood; `go()`
+ * gives each back as it stood and, where it stands on, runs the library's own look once (`gc.run()`): what it
+ * would have freed by now it frees now, so the page goes on as a page whose library was never stopped, or
+ * holding less. `told()` says how many renderers were taken and how many stand off. Each of the three answers
+ * that telling. The game's files are not touched and the play copy frees as it does: the script is laid by the
+ * check on the check's own pages.
+ * MEASURED (5:45 to 5:54 PM): the switch reads every moment of the showing to the byte as a page whose clock
+ * runs 5 times slower than the wall's does, in the four windows; it costs no page and no minute more.
+ */
+export const FREEING_SCRIPT = `(() => {
+  const renderers = [];
+  let stood = null;
+  const before = globalThis[${JSON.stringify(LIBRARY_DOOR)}];
+  globalThis[${JSON.stringify(LIBRARY_DOOR)}] = function (...a) {
+    try { const r = a[0]; if (r !== null && typeof r === 'object' && r.gc !== null && typeof r.gc === 'object' && typeof r.gc.enabled === 'boolean') renderers.push(r); } catch (e) { /* the taking never breaks the page */ }
+    return typeof before === 'function' ? before.apply(this, a) : undefined;
+  };
+  const told = () => ({ renderers: renderers.length, off: renderers.filter((r) => r.gc.enabled === false).length });
+  window[${JSON.stringify(FREEING_DOOR)}] = {
+    told,
+    stop() { if (stood === null) stood = new Map(renderers.map((r) => [r, r.gc.enabled])); for (const r of renderers) r.gc.enabled = false; return told(); },
+    go() {
+      if (stood === null) return told();
+      for (const [r, on] of stood) { r.gc.enabled = on; if (on) r.gc.run(); }
+      stood = null;
+      return told();
+    },
+  };
+})();`;
+
+/**
+ * Was the showing read with the library's freeing stopped? `stopped` is the telling of `stop()` before the
+ * showing, `ended` the telling of `told()` after its last moment and before `go()`. It is, where the library
+ * handed at least one renderer to its door, every one of them stood off at the beginning and stands off at the
+ * end, and none was made meanwhile. Otherwise the row was read on a page that could free by the clock: it is
+ * not read, and why is said (a library that calls no door, or names its switch otherwise, comes here: aloud).
+ */
+export function freeingStopped({ stopped, ended }) {
+  const no = (why) => ({ ok: false, why });
+  const read = (t) => t !== null && t !== undefined && Number.isFinite(t.renderers) && Number.isFinite(t.off);
+  if (!read(stopped)) return no(`the page holds no window.${FREEING_DOOR}: FREEING_SCRIPT did not run on it`);
+  if (stopped.renderers === 0) return no(`the canvas library handed no renderer with its switch to its door (globalThis.${LIBRARY_DOOR}): its freeing could not be stopped`);
+  if (stopped.off !== stopped.renderers) return no(`${stopped.renderers - stopped.off} of ${stopped.renderers} renderers did not take the switch off`);
+  if (!read(ended)) return no('the freeing was not told at the end of the showing');
+  if (ended.renderers !== stopped.renderers) return no(`${ended.renderers - stopped.renderers} renderers were made while the showing went: their freeing was not stopped`);
+  if (ended.off !== ended.renderers) return no(`${ended.renderers - ended.off} of ${ended.renderers} renderers stood on again at the end of the showing`);
+  return { ok: true, why: '' };
+}
+
+/**
+ * Two readings of the row "held at the most": the same to the byte at the same moment, or apart, and by how
+ * many bytes (`now` less `says`). No tenth forgives here: with the library's freeing stopped the row is one
+ * number on every machine, so a machine made slower must read it as the record holds it.
+ */
+export function sameReading(now, says) {
+  if (says === null || says === undefined) throw new Error('No row to hold the reading to (`says`).');
+  for (const r of [now, says]) if (r === null || r === undefined || !Number.isFinite(r.held)) throw new Error('A reading names no bytes held (`held`).');
+  const apart = now.held - says.held;
+  return { same: apart === 0 && now.at === says.at, apart };
+}
+
 const byName = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 /**

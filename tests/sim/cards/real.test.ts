@@ -8,6 +8,7 @@ import { buildModules, checkReplay, createSim, firstRideStart } from '../../../s
 import type { RunStart, SimEvent, State } from '../../../src/sim/index';
 import { run, scripted } from './helpers';
 import type { Script } from './helpers';
+import { XP_PARTS } from '../../../src/sim/cards/index';
 import { xpNeed } from '../../../src/sim/cards/xp';
 import { REAL_RIDE_MS } from './helpers';
 
@@ -46,7 +47,8 @@ describe('the cards beside the real field and rider', () => {
     expect(of(events, 'xpGained')).toEqual([expect.objectContaining({ amount: GEM * MULT, source: 'gem' })]);
     expect(sim.state.xp.level).toBe(level + 1);
     // Multiplied once: what is over the need is the gain's part of the gem, not nothing and not the gain twice.
-    expect(sim.state.xp.current).toBe(GEM * MULT - xpNeed(level));
+    // Summed in whole parts of an XP (OWED O2181): the gain's part to the bit, with no fraction of the machine in it.
+    expect(sim.state.xp.current).toBe(Math.round((GEM * MULT - xpNeed(level)) * XP_PARTS) / XP_PARTS);
     expect(sim.state.xp.current).toBeGreaterThan(0);
     expect(sim.state.xp.current).toBeLessThan(GEM * MULT * MULT - xpNeed(level));
     expect(of(events, 'levelEarned').length).toBe(sim.state.xp.level - level);

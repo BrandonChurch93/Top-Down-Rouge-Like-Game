@@ -22,6 +22,7 @@ import trailPart from '../../../assets-src/fx-trail/part.json';
 import ends from '../../../assets-src/fx-trail/pieces/ends.json';
 import trailPieces from '../../../assets-src/fx-trail/pieces/index.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
+import { expectPaintStays } from './flare-pairs';
 
 // Every test of this file reads a carried file and the packer's own frames: its time limit is a named number of its own (the lead's
 // rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 ms for a test that reads a pack or a carried file; none stands on vitest's own).
@@ -206,7 +207,8 @@ describe('the ends of a run are soft', () => {
     for (const word of ['reduced', 'off']) {
       const laid = picture(cured, three, 100, word);
       expect(laid.some((p) => p.add)).toBe(false);
-      expect(laid).toEqual(on.filter((p) => !p.add));
+      // the paint stays at its strength; with `on` the paint under its light is raised from it by what the light gave up, held at 1 (flare.ts, FLARE)
+      expectPaintStays(on, laid, word);
     }
   });
   it('where the pack holds none of the new frames the trail is laid as before, and with the ends alone a turn is left as it was', () => {

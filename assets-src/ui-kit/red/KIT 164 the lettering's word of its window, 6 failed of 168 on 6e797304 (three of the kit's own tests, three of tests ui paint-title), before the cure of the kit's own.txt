@@ -1,0 +1,271 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ✓ tests/world/kit/ui_kit.let_go.test.ts (10 tests) 7436ms
+   ✓ the pictures a ride's screen waits for and no code draws yet are let go (5)
+     ✓ each is a row a ride's screen waits for, named by no carried layout, and it is held for the menus, the pack's word too 927ms
+     ✓ the working out refuses a list that is no longer true: a name with no row, one nothing waits for, one another row names 5295ms
+   ✓ the kept chest ribbon, which the composer lays as its tall kind, is let go (5)
+     ✓ the kept file is held for the menus by both its rows, the tall one for a run; no screen over a land lays the kept one 903ms
+ ✓ tests/world/kit/ui_kit.hold.test.ts (15 tests) 3527ms
+   ✓ the hold of the kit's pictures (7)
+     ✓ a picture never drawn while a ride goes is not held over a run: what only the screens over a ride that is over or behind Pause name is `over` 1198ms
+     ✓ a picture marked for the menus is named by no screen that stands in a run, and a part built into a control is of a run 993ms
+   ✓ the screens that ask the state `over` (3)
+     ✓ every picture of the word `over` is named or awaited by a screen of that list 1051ms
+ ❯ tests/world/kit/ui_kit.title.test.ts (8 tests | 2 failed) 5246ms
+   ❯ the Title's painting, working pictures, each a row of its window's family (8)
+     ✓ holds one cut a judged window, of the window's shape and no side over the most a side may be 10ms
+     ✓ binds each cut as the row of its window's family, which carries the word of that family and is held with the menus 994ms
+     × gives a window one painting: no other row carries a family's word, and each family reads one of the four 8ms
+     × says the window on the pack's row of a painting too: the picture ledger reads pack.json alone, and counts a window's painting for that window 2ms
+     ✓ holds the rider as one row of every window, held with the menus, the layer's box in every family of the shape of his inner box (KIT 122: the knight painter's picture, ui_kit.rider.test.ts) 72ms
+     ✓ says of the trial's rows what they are now: the working sheets' own, beside the bound rows 1ms
+     ✓ holds in the folder what the scripts write and nothing else 1ms
+     ✓ the kit's own scripts find every cut and every guide what the takes give now, where python3 with Pillow answers 4153ms
+ ❯ tests/world/kit/ui_kit.test.ts (29 tests | 1 failed) 22193ms
+   ❯ the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause (29)
+     ✓ builds with no fault and lays parts 3ms
+     ✓ every part and icon the screens' layouts name has a part, is drawn by code, or is listed as lacking with the screens that ask it 1101ms
+     ✓ lays the names taken ahead of their screens, each with the screens that ask it; the chosen and the locked tile are pictures of their own 1088ms
+     ✓ holds every icon a carried layout of any screen names: a picture, a glyph by code, or listed; none is left to the composer's ring unsaid 548ms
+     ✓ holds the two mouse icons of the lesson of the ride before a carried layout names them: each the record's own picture byte for byte, two pictures and not one, held through a run, awaited by their screen 43ms
+     ✓ holds the seven parts of the boss's bar's kinds before a carried layout names them: each the record's own row, a picture byte for byte or the ramp by code, held through a run, awaited by their screen 131ms
+     ✓ leaves the app icon's own originals where they lie at a take: the folders of original/ that the icon's record names are kept, beside the tool's takes 1ms
+     ✓ reads an icon named by a path into the record's part pictures as the part whose name leads the file's name 2720ms
+     ✓ lays the compose tool's glyphs by code with the record's own numbers: the arrow and the plus 4ms
+     ✓ holds a part in every state a carried layout of any screen names: a picture of its own, or a state the styles make by code 1018ms
+     ✓ writes a row only with its file, a byte copy of the original its `from` names (or a piece made from the take it names) 275ms
+     ✓ gives the size of the picture itself and slices that lie inside it 96ms
+     ✓ says `turned` of the two pictures the record measured lying down, with the file's own upright box 7ms
+     ✓ says of a row whose picture is not a part of the kit (a draft's or a proof's file) the record's own path to it 9ms
+     ✓ ships the face with its licence beside it under a licence's name, the family and the weights read from the file, and no other outside address 6ms
+     ✓ names every shipped file in the row that npm run marks reads, each with its original or as made by code 253ms
+     ✓ gives the same bytes from the same sources 2364ms
+     ✓ keeps every file under the repo's limit of a file 2ms
+     ✓ checks what it wrote as whole, and names a file that moved, one that is missing and one it did not write 344ms
+     ✓ holds what lies in public/assets/ui/, where it lies there, to the sources as they are now 2440ms
+     × lays a piece made from a kept take under the name it is bound to, and traces it to the take, the tool's file as it came 12ms
+     ✓ holds the Defeat art as two cuts of the picture Brandon picked, every colour pixel for pixel, each cut free of its ground by the hand-set outline, the one with his sword, the other the knight alone, registered not approved, asked by the placeholder's name 6455ms
+     ✓ lays the stepper's right arrow as a piece of its own: the left arrow's picture mirrored left to right, pixel for pixel (KIT 12) 12ms
+     ✓ holds the guide arrow's piece to its shape: a square as high as its widest draw asks, pointing up, whole inside, the take's share of its box 106ms
+     ✓ holds the close icon's piece to its shape: a square as high as its widest draw asks, the X in its middle with a clear margin, its line the banish's 8ms
+     ✓ stands, every test of it, under the limit the suite names, but for the control under its own 1ms
+     ✓ every suite of the kit's other test files names the same limit, and no test of them one of its own 35ms
+     ✓ THE CONTROL: a limit is read: the kit built again under a limit of one ms goes red 3069ms
+     ✓ prints the list of parts, of parts by code and of parts lacking 1ms
+ ✓ tests/world/kit/ui_kit.hands.test.ts (8 tests) 26504ms
+   ✓ the four pieces of the hands, each a working picture not approved: the panel's frame in the place of the faulty one, three rows new (KIT 121) (8)
+     ✓ each hand's own script that reads the kit's files alone finds his picture what it makes now, where python3 with Pillow answers 1736ms
+     ✓ each hand's own script that reads an approved picture finds his picture what it makes now, where python3 with Pillow answers and the tree holds that picture 24751ms
+ ❯ tests/ui/paint-title.test.ts (28 tests | 3 failed) 5623ms
+   ❯ the Title's painting: a window fetches, decodes and holds the one of its own family (28)
+     ✓ the rows as the kit gives them (6)
+       ✓ the kit's script builds its register without a fault 2ms
+       ✓ the screens' reader reads it without a fault of a Title row 0ms
+       ✓ every family of the window rule has its row, and the row carries the word of that family alone 0ms
+       ✓ the four paintings are four files 0ms
+       ✓ the rider is a row of every window: it carries no word of a window 3ms
+       ✓ the paintings and the rider are the menus': no ride holds one 5ms
+     ✓ at boot (7)
+       ✓ a window fetches the painting of its own family 45ms
+       ✓ a window fetches none of the other three 76ms
+       ✓ a window decodes the painting of its own family, once 42ms
+       ✓ a window decodes none of the other three 39ms
+       ✓ a window holds the painting of its own family and none of the other three 40ms
+       ✓ a window keeps the file of its own painting alone 57ms
+       ✓ every window fetches, decodes and holds the rider 31ms
+     ✓ a ride and the menus after it (3)
+       ✓ a ride holds no painting: the window's own is let go when the ride is told 41ms
+       ✓ the menus after a ride: the window's own painting is decoded again from its kept file, with no fetch 73ms
+       ✓ over a ride, in a ride and at the menus after it none of the other three is fetched or decoded 151ms
+     ❯ a turn of the window (7)
+       ✓ the telling after a turn lets the old family's painting go 171ms
+       ✓ the telling after a turn fetches, decodes and holds the new family's painting 151ms
+       ✓ after a turn the window holds one painting, and the two it never showed were never fetched or decoded 134ms
+       ✓ a turn keeps the rider: it is neither let go nor fetched or decoded again 121ms
+       × a turn lets go and takes the paintings alone: no other picture of the menus moves 17ms
+       ✓ a turn back takes the first painting again from its kept file: the net is asked for nothing 149ms
+       ✓ a turn inside a ride takes no painting; the menus after the ride take the new family's alone 194ms
+     ❯ the menus' count (5)
+       × the menus of a family hold what a kit told no family holds, less the three paintings of the other families 4ms
+       ✓ the pictures a kit loads at boot are the menus' count of its family, each once 40ms
+       × the pixels the menus of a family hold are every window's less the other three paintings' 2ms
+       ✓ a ride's count is the same in every family: no painting stands beside a land 3ms
+       ✓ every picture of the register is of some family: the families' addresses together are the register's 1ms
+ ✓ tests/ui/paint-window.test.ts (36 tests) 833ms
+ ✓ tests/app/title-art.test.ts (12 tests) 2532ms
+   ✓ the rows of the Title's painting are the kit's own (3)
+     ✓ a file holds the placeholder of its own family alone, at its top, and no element under another bears such a name 1688ms
+   ✓ what the page then draws (1)
+     ✓ composed, the Title tells the painter its family's painting over the whole window, then the rider, both under the lettering and every control; the words of the owed painting are gone and every other word stands 576ms
+ ✓ tests/data/assets-rows.test.ts (3 tests) 15ms
+ ✓ tests/world/kit/ui_kit.rider.test.ts (6 tests) 20ms
+ ✓ tests/world/kit/ui_kit.lands.test.ts (5 tests) 115ms
+ ✓ tests/app/menu-landscape.test.ts (8 tests) 2131ms
+   ✓ outside a ride the landscape is the painting of the file's family (3)
+     ✓ composed, the painting is the first thing drawn and covers the whole window, the file's dim layer comes next over the whole window, and every control and every word stands as composed 808ms
+   ✓ over a ride the screen stands on the stopped run: no painting, and no placeholder of one (2)
+     ✓ the landscape's place is left out and nothing else moves; the file given is not changed; a file that holds no such place comes back as it is 301ms
+     ✓ composed over the scene, the first thing drawn is the file's dim layer: nothing of the placeholder's colour lies under it 689ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/ui/paint-title.test.ts > the Title's painting: a window fetches, decodes and holds the one of its own family > a turn of the window > a turn lets go and takes the paintings alone: no other picture of the menus moves
+AssertionError: computer to ipad: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "assets/ui/kit/art.title.computer.webp",
++   "assets/ui/kit/art.title.lettering.computer.webp",
+  ]
+
+ ❯ tests/ui/paint-title.test.ts:277:46
+    275|         family = to;
+    276|         await kit.hold!(MENUS);
+    277|         expect(of.freed, `${from} to ${to}`).toEqual([painting(from)]);
+       |                                              ^
+    278|         expect(of.decoded.slice(decodedBefore), `${from} to ${to}`).to…
+    279|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/ui/paint-title.test.ts > the Title's painting: a window fetches, decodes and holds the one of its own family > the menus' count > the menus of a family hold what a kit told no family holds, less the three paintings of the other families
+AssertionError: computer: expected [ …(260) ] to deeply equal [ …(263) ]
+
+- Expected
++ Received
+
+@@ -2,13 +2,10 @@
+    "assets/ui/icon/icon-any-512.png",
+    "assets/ui/kit/art.defeat.knight.sword.webp",
+    "assets/ui/kit/art.defeat.knight.webp",
+    "assets/ui/kit/art.title.computer.webp",
+    "assets/ui/kit/art.title.lettering.computer.webp",
+-   "assets/ui/kit/art.title.lettering.ipad.webp",
+-   "assets/ui/kit/art.title.lettering.sideways_phone.webp",
+-   "assets/ui/kit/art.title.lettering.upright_phone.webp",
+    "assets/ui/kit/art.title.rider.webp",
+    "assets/ui/kit/badge.gold.png",
+    "assets/ui/kit/badge.iron.webp",
+    "assets/ui/kit/banner.danger.png",
+    "assets/ui/kit/banner.danger.tall.png",
+
+ ❯ tests/ui/paint-title.test.ts:317:53
+    315|       for (const family of FAMILIES) {
+    316|         const less = new Set(others(family).map(painting));
+    317|         expect(heldIn(REAL, MENUS, family), family).toEqual(heldIn(REA…
+       |                                                     ^
+    318|       }
+    319|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/ui/paint-title.test.ts > the Title's painting: a window fetches, decodes and holds the one of its own family > the menus' count > the pixels the menus of a family hold are every window's less the other three paintings'
+AssertionError: computer: expected 31929946 to be 32529154 // Object.is equality
+
+- Expected
++ Received
+
+- 32529154
++ 31929946
+
+ ❯ tests/ui/paint-title.test.ts:331:61
+    329|     it('the pixels the menus of a family hold are every window\'s less…
+    330|       for (const family of FAMILIES) {
+    331|         expect(pixels(heldIn(REAL, MENUS, family)), family).toBe(pixel…
+       |                                                             ^
+    332|       }
+    333|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.test.ts > the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause > lays a piece made from a kept take under the name it is bound to, and traces it to the take, the tool's file as it came
+AssertionError: expected [ 'art.defeat.knight', …(75) ] to deeply equal [ 'art.defeat.knight', …(71) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,14 @@
+  [
+    "art.defeat.knight",
+    "art.defeat.knight.sword",
+    "art.title.computer",
+    "art.title.ipad",
++   "art.title.lettering.computer",
++   "art.title.lettering.ipad",
++   "art.title.lettering.sideways_phone",
++   "art.title.lettering.upright_phone",
+    "art.title.rider",
+    "art.title.sideways_phone",
+    "art.title.upright_phone",
+    "badge.iron",
+    "banner.danger.tall",
+
+ ❯ tests/world/kit/ui_kit.test.ts:598:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.title.test.ts > the Title's painting, working pictures, each a row of its window's family > gives a window one painting: no other row carries a family's word, and each family reads one of the four
+AssertionError: expected [ 'art.title.computer', …(7) ] to deeply equal [ 'art.title.computer', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "art.title.computer",
+    "art.title.ipad",
++   "art.title.lettering.computer",
++   "art.title.lettering.ipad",
++   "art.title.lettering.sideways_phone",
++   "art.title.lettering.upright_phone",
+    "art.title.sideways_phone",
+    "art.title.upright_phone",
+  ]
+
+ ❯ tests/world/kit/ui_kit.title.test.ts:138:20
+    136|   it('gives a window one painting: no other row carries a family\'s wo…
+    137|     const worded = Object.entries(parts).filter(([, row]) => row.windo…
+    138|     expect(worded).toEqual(FAMILIES.map(rowName).sort());
+       |                    ^
+    139|     for (const family of FAMILIES) {
+    140|       // what a loader told this family reads of the Title's rows: its…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.title.test.ts > the Title's painting, working pictures, each a row of its window's family > says the window on the pack's row of a painting too: the picture ledger reads pack.json alone, and counts a window's painting for that window
+AssertionError: expected [ 'kit/art.title.computer.webp', …(7) ] to deeply equal [ 'kit/art.title.computer.webp', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "kit/art.title.computer.webp",
+    "kit/art.title.ipad.webp",
++   "kit/art.title.lettering.computer.webp",
++   "kit/art.title.lettering.ipad.webp",
++   "kit/art.title.lettering.sideways_phone.webp",
++   "kit/art.title.lettering.upright_phone.webp",
+    "kit/art.title.sideways_phone.webp",
+    "kit/art.title.upright_phone.webp",
+  ]
+
+ ❯ tests/world/kit/ui_kit.title.test.ts:154:46
+    152|     const pack = JSON.parse(Buffer.from(made.files.get('pack.json')!).…
+    153|     const worded = pack.sheets.filter((s) => s.window !== undefined);
+    154|     expect(worded.map((s) => s.file).sort()).toEqual(FAMILIES.map((f) …
+       |                                              ^
+    155|     for (const family of FAMILIES) {
+    156|       const sheet = pack.sheets.find((s) => s.file === parts[rowName(f…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed | 9 passed (12)
+      Tests  6 failed | 161 passed | 1 expected fail (168)
+   Start at  18:14:39
+   Duration  38.43s (tests 71%, import 27%, transform 2%)
+

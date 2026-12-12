@@ -34,6 +34,7 @@ import { CAP_SHOWN } from '../../../scenes/level/ground-step';
 import * as groundStep from '../../../scenes/level/ground-step';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
+import { shapeBox } from '../../../sim/contract/state';
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../../contracts/world';
 import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unregister } from '../../index';
 import type { WorldDoor } from '../../index';
@@ -77,7 +78,7 @@ import { lanceTimes } from '../../../sim/weapons/knight_lance';
 import { GLINT, drawnAt, quarrelPainter, sightGlint } from './quarrel';
 import type { QuarrelFacts, QuarrelLook } from './quarrel';
 import { MUSTER_TRIAL, musterBandTrial } from './muster';
-import { musterRow } from './muster-row';
+import { musterBandCapsule, musterRow } from './muster-row';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK } from '../muster';
 import type { MusterLook } from './muster';
 import { KEG as KEG_LOOK, KEG2 as KEG2_LOOK, KEG_FRAME, kegAt, kegBlast, kegFlight, kegRoll, kegSize, kegView, kegViewAt, rollFrame } from './kegs';
@@ -418,9 +419,9 @@ let quarrelled: Quarrelled | null = null;
  * THE MUSTER LINE'S ROW, A SHEET'S STAND-IN, NOTHING OF IT IN THE GAME (dev/muster.ts; `musterHere`). No main lists the
  * band yet (the scene's row of Dec 6, 2026, 3:24 PM MT), and this page rides a level, not a boss's fight: the two sides
  * of the row are stand-in hazards laid in a copy of the state as the rules lay them on a marching tick (a copy of
- * src/sim/boss/warlord.ts, rowReach and rowOf, AS THEY STAND SINCE de73a091: the capsule's far tip ON the wall on the
- * row's middle line, by the lead's ruling of Dec 8, 2026, 6:12 AM MT; dev/muster-row.ts, moved after the rules by his
- * order of 9:04 AM MT and held to them by a check), read by name from the card W4 and `boss_arena_radius_L`; the ring is the page's own,
+ * src/sim/boss/warlord.ts, rowReach and rowOf, AS THEY STAND SINCE 822b148c: each side the contract's BOX from the
+ * aisle's edge to the wall, by the lead's order br196 of Dec 11, 2026, 7:54 AM MT; dev/muster-row.ts, moved after the
+ * rules and held to them by a check; the band's own capsule is the scene's working from that box, musterBandCapsule there), read by name from the card W4 and `boss_arena_radius_L`; the ring is the page's own,
  * round the knight, and NO WALL is drawn), each with a printed mark of the family `stampede`: the floor still to be
  * struck on its side, from the row's back to the far wall (square at the page's wall, where the game's is cut round).
  * The marks' painter draws them. The band is the item the scene will list (kind `burst`, look 'muster.band', form
@@ -568,6 +569,26 @@ function watchPops(st: State): void {
   for (const h of st.hazards) {
     if (h.own['hand'] !== POP_HAND || h.shape.kind !== 'circle' || popsSeen.has(h.id)) continue;
     popsSeen.set(h.id, { id: h.id, x: h.shape.x, y: h.shape.y, r: h.shape.r, at: h.own['at'] as number, link: h.own['waits'] === true, seen: now, hazard: h, view: { x: st.view.x, y: st.view.y, w: st.view.w, h: st.view.h } });
+  }
+}
+/**
+ * THE MISSILES OF A RIDE BY THEIR SHOOTER (a strip of a shot that is no quarrel; ../shots.ts, THROWN): what the page saw
+ * of the rules' missiles while it rode, read after each step and never written: the tick each hazard the scene lists as
+ * a shot (isShot) first stood live, the body of the data that loosed it (the rules' `ownerId`, the body of that id on that
+ * tick) and its disk's radius. `shotsBegun` hands them to a search of still.mjs (--shotscan).
+ */
+type ShotSeen = { id: number; tick: number; body: string; r: number };
+const shotsSeen = new Map<number, ShotSeen>();
+let shotsWatchedAt = -1;
+function watchShots(st: State): void {
+  const now = st.clock.tick;
+  if (now < shotsWatchedAt) shotsSeen.clear();
+  shotsWatchedAt = now;
+  for (const h of st.hazards) {
+    if (h.phase !== 'live' || shotsSeen.has(h.id) || !isShot(h)) continue;
+    const owner = (h as unknown as { ownerId?: number }).ownerId;
+    const body = owner === undefined ? '' : String(st.enemies.find((e) => e.id === owner)?.body ?? '');
+    shotsSeen.set(h.id, { id: h.id, tick: now, body, r: h.shape.kind === 'capsule' ? h.shape.r : 0 });
   }
 }
 /**
@@ -1258,10 +1279,114 @@ const shapesMuted = new Set<string>();
  * run with the word set beside the run without tells whose light a flash was. The state, the scene's list and the player's setting are not touched.
  */
 const shapesUnlit = new Set<string>();
+/**
+ * ONE copy a sink, kept (the cure of Dec 11, 2026, 11:21 AM MT): the fire trail caps the stamps of one picture as one BY THE SINK it is handed (mutations.ts,
+ * passOf), so a new copy for every item gave every stamp a picture of its own and the trail was laid uncapped. MEASURED by it: a trial's run under Flashing
+ * reduced did not equal the build's own run block for block. A run made with the word before this cure drew the fire trail so; its figure is of that.
+ */
+/**
+ * A painter of a trial SAYS WHAT THE GAME'S PAINTER SAYS (the words a painter carries for the scene, src/contracts/world.ts: `dimInMark`, `wholeOverFoes`),
+ * and a form with a painter of its own is wrapped as its look is (the cure of Dec 11, 2026, 11:27 AM MT). MEASURED before it: a wrapped Censer said no
+ * word, so the scene held its smoke to another cap (weapon_ground_alpha_max, not censer_smoke_alpha_max_outside_mark), and a trial's run under Flashing
+ * reduced did not equal the build's own run block for block round the knight. A run made with `unlightShapes` or `dimShapes` before this cure drew so.
+ */
+function sayingAs(game: WorldPainter, trial: WorldPainter): WorldPainter {
+  return Object.assign(trial, { ...game });
+}
+const unlitOf = new WeakMap<WorldSink, WorldSink>();
 function unlit(sink: WorldSink): WorldSink {
-  const out = Object.create(sink) as WorldSink;
-  Object.defineProperty(out, 'flashing', { value: FLARE_DROPPED[0], enumerable: true });
+  let out = unlitOf.get(sink);
+  if (!out) {
+    out = Object.create(sink) as WorldSink;
+    Object.defineProperty(out, 'flashing', { value: FLARE_DROPPED[0], enumerable: true });
+    unlitOf.set(sink, out);
+  }
   return out;
+}
+/** As `unlit`, the word handed being `off` (calmKinds, how `off`: what a kind's own painter does with that word while all else has the player's own). */
+const saidOffOf = new WeakMap<WorldSink, WorldSink>();
+function saidOff(sink: WorldSink): WorldSink {
+  let out = saidOffOf.get(sink);
+  if (!out) {
+    out = Object.create(sink) as WorldSink;
+    Object.defineProperty(out, 'flashing', { value: FLARE_DROPPED[1], enumerable: true });
+    saidOffOf.set(sink, out);
+  }
+  return out;
+}
+/**
+ * For a trial alone (`dimShapes`; the cure of the flashes of level 5, the lead's fx115 of Dec 11, 2026, 7:27 AM MT, and fx119 of 10:42 AM MT: the weapons'
+ * added light under Flashing on at about a third with the paint raised, THE SHEET FIRST, nothing built into the game before he has seen it): the weapons'
+ * and mutations' shapes of these looks are painted by the game's own line, handed a sink that lays every ADDED picture at `share` of its strength, and the
+ * paint laid just before it (the same frame at the same place: a painter lays a piece as paint and then as light, flare.ts) raised by `raise` of what the
+ * light gave up, held at 1. Nothing else of a call is changed, no call is added, dropped or put in another order. The state, the scene's list and the
+ * player's setting are not touched; no painter's file is. What the trial shows is what a painter WOULD lay: the game lays none of it.
+ */
+const shapesDim = new Set<string>();
+const dimWay = { share: 1, raise: 0 };
+type PictureCall = Parameters<WorldSink['picture']>;
+const ALPHA_AT = 7, ADD_AT = 10;
+const dimmedOf = new WeakMap<WorldSink, { sink: WorldSink; flush: () => void }>();
+/** One copy a sink, kept, as `unlit` keeps its own and for its reason. */
+function dimmed(sink: WorldSink): { sink: WorldSink; flush: () => void } {
+  let made = dimmedOf.get(sink);
+  if (!made) { made = dimmedNew(sink); dimmedOf.set(sink, made); }
+  return made;
+}
+function dimmedNew(sink: WorldSink): { sink: WorldSink; flush: () => void } {
+  let held: PictureCall | null = null;
+  const flush = (): void => { if (held) { const h = held; held = null; sink.picture(...h); } };
+  const picture = (...call: PictureCall): void => {
+    if (call[ADD_AT] !== true) { flush(); held = call; return; }
+    if (held && held[0] === call[0] && held[1] === call[1] && held[2] === call[2]) {
+      const paint = [...held] as PictureCall;
+      paint[ALPHA_AT] = Math.min(1, held[ALPHA_AT] + dimWay.raise * (1 - dimWay.share) * call[ALPHA_AT]);
+      held = null;
+      sink.picture(...paint);
+    } else flush();
+    const light = [...call] as PictureCall;
+    light[ALPHA_AT] = call[ALPHA_AT] * dimWay.share;
+    sink.picture(...light);
+  };
+  const out = new Proxy(sink, {
+    get(target, key): unknown {
+      if (key === 'picture') return picture;
+      const v = Reflect.get(target, key) as unknown;
+      return typeof v === 'function' ? (...args: unknown[]): unknown => { flush(); return (v as (...x: unknown[]) => unknown).apply(target, args); } : v;
+    },
+  });
+  return { sink: out, flush };
+}
+/**
+ * For a measure alone (`calmKinds`; the lead's fx115 of Dec 11, 2026, 7:27 AM MT: "If a light that carries the count lies in a file that is not yours, name
+ * its owner to me"): every thing of the KINDS named that the scene lists is painted by the game's own painter of it, handed a sink whose `flashing` reads
+ * `reduced` (how `reduced`: what that painter itself does with the word, all else at the player's own), or `off` (how `off`: the same of that word; the
+ * search between reduced and off, the lead's (4) of Dec 11, 2026, 1:12 PM MT), or by nothing (how `mute`), or, a body, as if no
+ * hit had just landed on it (how `noflash`: the bits FLAG.flash and FLAG.hitTint taken off a copy of its item). The run with a kind calmed set beside the run
+ * without tells whose paint a count was. The state, the scene's list and the player's setting are not touched; no painter's file is.
+ */
+const kindsCalm = new Map<string, string>();
+const CALM_HOWS: readonly string[] = ['reduced', 'off', 'mute', 'noflash'];
+const calmPainters = new WeakSet<WorldPainter>();
+/** The painters of the things listed for the picture last drawn, of the kinds to calm, wrapped where they are not yet: how many were wrapped now. */
+function calmListed(): number {
+  if (kindsCalm.size === 0) return 0;
+  const out = (scene as unknown as { model: { out: WorldItem[] } }).model.out;
+  let wrapped = 0;
+  for (const it of out) {
+    const how = kindsCalm.get(String(it.kind));
+    if (!how) continue;
+    const game = lookFor(it.kind, it.look, it.form);
+    if (!game || calmPainters.has(game)) continue;
+    const calm: WorldPainter = how === 'mute' ? () => undefined
+      : how === 'noflash' ? sayingAs(game, (item, sink) => game({ ...item, flags: item.flags & ~(FLAG.flash | FLAG.hitTint) }, sink))
+        : how === 'off' ? sayingAs(game, (item, sink) => game(item, saidOff(sink)))
+          : sayingAs(game, (item, sink) => game(item, unlit(sink)));
+    calmPainters.add(calm);
+    register(it.kind, it.look, it.form, calm);
+    wrapped += 1;
+  }
+  return wrapped;
 }
 /**
  * For a sheet alone (`stonesNoCorner`): the Rune Stone is painted as if the scene told no word of its last corner (`arc` below 0 on the item it is handed: "not
@@ -1291,11 +1416,23 @@ function reRing(): void {
     register('shape', STONE_LOOK, ANY, (item, sink) => game({ ...item, arc: NOT_TOLD }, sink));
   }
   if (shapesUnlit.size) {
-    const lines = new Map([...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => [l.look, l.painter]));
+    const lines = new Map([...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => [l.look, l]));
     for (const look of shapesUnlit) {
-      const game = lines.get(look);
-      if (!game) throw new Error(`effects dev: no line of the game paints the look ${look}`);
-      register('shape', look, ANY, (item, sink) => game(item, unlit(sink)));
+      const line = lines.get(look);
+      if (!line) throw new Error(`effects dev: no line of the game paints the look ${look}`);
+      const un = (game: WorldPainter): WorldPainter => sayingAs(game, (item, sink) => game(item, unlit(sink)));
+      register('shape', look, ANY, un(line.painter));
+      for (const [form, painter] of Object.entries(line.forms ?? {})) register('shape', look, form, un(painter));
+    }
+  }
+  if (shapesDim.size) {
+    const lines = new Map([...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => [l.look, l]));
+    for (const look of shapesDim) {
+      const line = lines.get(look);
+      if (!line) throw new Error(`effects dev: no line of the game paints the look ${look}`);
+      const dim = (game: WorldPainter): WorldPainter => sayingAs(game, (item, sink) => { const d = dimmed(sink); game(item, d.sink); d.flush(); });
+      register('shape', look, ANY, dim(line.painter));
+      for (const [form, painter] of Object.entries(line.forms ?? {})) register('shape', look, form, dim(painter));
     }
   }
   for (const look of shapesMuted) register('shape', look, ANY, () => undefined);
@@ -1565,6 +1702,7 @@ const effectsDev = {
       } else eventsOfSteps[played - 1] = undefined;
       watchKegs(sim.state);
       watchPops(sim.state);
+      watchShots(sim.state);
       watchSteps(sim.state, report.events);
       watchCrank(sim.state);
       watchStrides(sim.state);
@@ -3154,21 +3292,26 @@ const effectsDev = {
     const front = -R + (R + R) * opts.share;
     const hazards: unknown[] = [], items: WorldItem[] = [], sides: Record<string, unknown>[] = [];
     [1, -1].forEach((side, n) => {
-      // src/sim/boss/warlord.ts, rowReach and rowOf, line for line as they stand since de73a091 (dev/muster-row.ts; its check holds the copy to the rules)
-      const { from, along, aisle: edge, r, near, far } = musterRow(R, deep, gapL, opts.gap, side, front);
+      // src/sim/boss/warlord.ts, rowReach and rowOf, line for line as they stand since 822b148c (dev/muster-row.ts; its check holds the copy to the rules):
+      // the side's BOX from the aisle's edge to the wall, or a point without size where the side has no floor
+      const row = musterRow(R, deep, gapL, opts.gap, side, front);
+      const { from, along, aisle: edge } = row;
+      const boxA = at(along, side * row.near), boxB = at(along, side * row.far);
+      // the band's capsule, the picture's (dev/muster-row.ts, musterBandCapsule: the scene builder's working for a box, his mail of Dec 11, 2026, 10:34 AM MT)
+      const { r, near, far } = musterBandCapsule(row);
       const a = at(along, side * near), b = at(along, side * far);
       const id = MUSTER_STAND_IN_ID - n;
       const times = { tellAt: now - gone - tellTicks, liveAt: now - gone, endAt: now - gone + marchTicks, once: false, raw: 1, own: {} };
       const who = { ownerId: -1, owner: 'boss', attack: kitCard('W4').name, class: 'Hit', phase: 'live' };
-      const shape = { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
+      const shape = row.half > 0 ? shapeBox(boxA.x, boxA.y, boxB.x, boxB.y, row.half) : { kind: 'capsule', x0: boxA.x, y0: boxA.y, x1: boxA.x, y1: boxA.y, r: 0 };
       // the side's printed mark: the floor still to be struck, from the row's back to the far wall, from the aisle's edge to the page's wall
       const mid = at((from + R) / 2, side * (edge + R) / 2);
       const box = R > edge && R > from ? { kind: 'box', x: mid.x, y: mid.y, hx: (ux * (R - from)) / 2, hy: (uy * (R - from)) / 2, w: (R - edge) / 2 } : null;
       if (box) hazards.push({ id, ...who, shape, ...times, mark: { kind: 'stampede', shape: box, from: times.tellAt } });
-      if (opts.show === 'today' && r > 0) hazards.push({ id: id - 10, ...who, shape, ...times });
+      if (opts.show === 'today' && row.half > 0) hazards.push({ id: id - 10, ...who, shape, ...times });
       if (r > 0) items.push({ kind: 'burst', look: 'muster.band', form: 'live', id, x: a.x, y: a.y, x2: b.x, y2: b.y, size: r, angle: opts.way, t: opts.share, value: side } as unknown as WorldItem);
       const e0 = at(along, side * edge);
-      sides.push({ side, id, r, rPx: Math.round(r * k * 100) / 100, firstPx: px(a.x, a.y), secondPx: px(b.x, b.y), aisleEdgePx: px(e0.x, e0.y), longL: far - near, markBox: box, markBoxMidPx: box ? px(box.x, box.y) : null });
+      sides.push({ side, id, r, rPx: Math.round(r * k * 100) / 100, firstPx: px(a.x, a.y), secondPx: px(b.x, b.y), aisleEdgePx: px(e0.x, e0.y), longL: far - near, rowBox: row.half > 0 ? { half: row.half, halfPx: Math.round(row.half * k * 100) / 100, firstPx: px(boxA.x, boxA.y), secondPx: px(boxB.x, boxB.y), widestL: row.widest } : null, markBox: box, markBoxMidPx: box ? px(box.x, box.y) : null });
     });
     const m: Mustered = { tick: now, hazards, items, show: opts.show, was: [] };
     mustered = m;
@@ -3192,7 +3335,7 @@ const effectsDev = {
       if (band) register(kind, it.look, it.form, (item, sink) => { painter(item, sink); if (item.id === last) for (const b of m.items) band(b, sink); });
     }
     return {
-      by: "the dev page: a stand-in row of the Muster Line on open floor (no ring's wall), the rules' own capsules a side and a printed Stampede box a side; the band is the item the scene will list, handed to a trial of dev/muster.ts",
+      by: "the dev page: a stand-in row of the Muster Line on open floor (no ring's wall), the rules' own box a side (822b148c) and a printed Stampede box a side; the band is an item of the scene's words as the scene works it from that box (its first middle the half width out from the aisle's edge, its second the box's far end; no wall here, nothing cut), handed to a trial of dev/muster.ts",
       pxPerL: k, way: opts.way, gapL: opts.gap, share: opts.share, show: opts.show, frontL: front, ringL: R, deepL: deep, aisleL: gapL, ringPx: px(ring.x, ring.y), marchTicks, tellTicks,
       // what the register answers the scene for a burst (read here, in the page, where the packs are entered): the death's line answers a look no one names, in the
       // form `live` too, so `lookFor` is never null for a burst; the band's own line is a painter other than that one
@@ -3344,6 +3487,24 @@ const effectsDev = {
     const every = looks.includes('all') ? [...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => l.look) : looks;
     for (const l of every) shapesUnlit.add(l);
     installEffects(); reRing(); return [...shapesUnlit];
+  },
+  /** A trial alone (dimmed above): the looks whose added light is laid at `share` of itself (0 to 1) with the paint under it raised by `raise` (0 to 1) of what the light gave up. `all` as in unlightShapes; an empty list: all as the game lays them. */
+  dimShapes(looks: string[], share: number, raise: number): { looks: string[]; share: number; raise: number } {
+    if (!(share >= 0 && share <= 1) || !(raise >= 0 && raise <= 1)) throw new Error('effects dev: dimShapes wants a share and a raise of 0 to 1');
+    shapesDim.clear();
+    const every = looks.includes('all') ? [...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => l.look) : looks;
+    for (const l of every) shapesDim.add(l);
+    dimWay.share = share; dimWay.raise = raise;
+    installEffects(); reRing(); return { looks: [...shapesDim], share, raise };
+  },
+  /** The kinds to calm and how, as `kind:how` (calmListed above; how: reduced, off, mute, noflash). Said once, before the stretch is drawn: a run is of one saying. */
+  calmKinds(list: string[]): string[] {
+    for (const word of list) {
+      const [kind, how] = word.split(':');
+      if (!kind || !how || !CALM_HOWS.includes(how)) throw new Error(`effects dev: calmKinds wants kind:how, how one of ${CALM_HOWS.join(', ')}; got ${word}`);
+      kindsCalm.set(kind, how);
+    }
+    return [...kindsCalm].map(([k, h]) => `${k}:${h}`);
   },
   muteShapes(looks: string[]): string[] { shapesMuted.clear(); for (const l of looks) shapesMuted.add(l); installEffects(); reRing(); return [...shapesMuted]; },
   /** The Rune Stone painted as with no word of its last corner (a control of a measure; `stonesCornerOff` above). */
@@ -3590,6 +3751,8 @@ const effectsDev = {
    */
   guideBlocks(alpha: number, blockPx: number, png = false): { rows: number; cols: number; b64: string; url: string | null } {
     effectsDev.show(alpha);
+    // a kind to calm (calmKinds) whose painter was first listed for this very picture: wrapped now, and the picture drawn once more
+    if (calmListed() > 0) effectsDev.show(alpha);
     if (!guidePad) { guidePad = document.createElement('canvas'); guidePad.width = width; guidePad.height = height; }
     if (!guideLinear) {
       guideLinear = new Float64Array(256);
@@ -3644,7 +3807,7 @@ const effectsDev = {
    * and look, where it stands on the picture (px) and its size in px, a second place where the scene names one. Read only: a script lays what flashed on the
    * drawn picture beside what stood there. The ground's own items are left out (they fill the view and tell nothing).
    */
-  allListed(): { kind: string; look: string; shape: string; px: number; py: number; sizePx: number; p2x: number; p2y: number }[] {
+  allListed(): { kind: string; look: string; shape: string; px: number; py: number; sizePx: number; p2x: number; p2y: number; id: number; t: number; arc: number; angle: number; facing: number }[] {
     const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
     const cam = model.camera;
     const k = Math.max(width / cam.w, height / cam.h);
@@ -3656,7 +3819,7 @@ const effectsDev = {
     };
     return model.out.filter((it) => it.kind !== 'ground').map((it) => {
       const q = place(it.x2, it.y2);
-      return { kind: String(it.kind), look: String(it.look), shape: String(it.shape), ...place(it.x, it.y), sizePx: Math.round(it.size * k), p2x: q.px, p2y: q.py };
+      return { kind: String(it.kind), look: String(it.look), shape: String(it.shape), ...place(it.x, it.y), sizePx: Math.round(it.size * k), p2x: q.px, p2y: q.py, id: it.id, t: it.t, arc: it.arc, angle: it.angle, facing: it.facing };
     });
   },
   /**
@@ -3916,7 +4079,7 @@ const effectsDev = {
    * place of each head and the place it was, in px of the picture, its radius in L and its way. A sheet's script
    * reads the DRAWN shot against these places.
    */
-  shotsListed(): { id: number; groundPx: [number, number]; wasPx: [number, number]; r: number; way: number | null }[] {
+  shotsListed(): { id: number; groundPx: [number, number]; wasPx: [number, number]; r: number; way: number | null; by: string | null; angle: number; flown: number | null }[] {
     const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
     const cam = model.camera;
     const k = Math.max(width / cam.w, height / cam.h);
@@ -3929,7 +4092,13 @@ const effectsDev = {
     return model.out.filter((it) => it.kind === 'shot').map((it) => ({
       id: it.id, groundPx: place(it.x, it.y), wasPx: place(it.x2, it.y2), r: it.size,
       way: it.x !== it.x2 || it.y !== it.y2 ? Math.atan2(it.y - it.y2, it.x - it.x2) + shake.roll : null,
+      // whose missile the scene says it is (WorldItem.by), its way as the scene says it (with the picture's roll) and the way it has flown, in L
+      by: it.by ?? null, angle: it.angle + shake.roll, flown: it.flown ?? null,
     }));
+  },
+  /** The missiles the page saw begin while it rode (watchShots): each one's first live tick, its shooter's body of the data, its disk's radius in L. Read only. */
+  shotsBegun(): { id: number; tick: number; body: string; r: number }[] {
+    return [...shotsSeen.values()];
   },
   listed(kind: string): Record<string, number> {
     const v = need().state.view;

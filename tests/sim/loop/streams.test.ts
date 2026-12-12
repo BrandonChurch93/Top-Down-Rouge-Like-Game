@@ -1,5 +1,8 @@
 // S1 of work/PHASE-1-MAP.md, 3.8: a draw added to one named stream moves no other; a hand or a chest opened,
 // closed and opened again draws nothing new (exact-rules H3).
+// O3188 (Dec 11, 2026; the same line H3, "with fresh input guard"): the decision opened again stands as it
+// stood BUT FOR ITS GUARD, which the loop writes anew at the taking up (tests/sim/loop/guard-anew.test.ts
+// holds that word); the two tests of the opening again ask the state equal but for it.
 import { describe, expect, it } from 'vitest';
 import { Stream } from '../../../src/core/rng';
 import {
@@ -127,6 +130,22 @@ function reopened(state: State, counter: Counter): Sim {
   return resumeSim(structuredClone(state), testModules(counter));
 }
 
+/** The guard, in steps of the rules: the data's card_input_delay_s. */
+const GUARD = ticksOf(data.number('card_input_delay_s'));
+/** A copy of a state as a taking up leaves it: the open decision's guard anew from the last tick of the gate the state has taken (O3188), and no other word moved. */
+function guardedAnew(state: State): State {
+  const copy = structuredClone(state);
+  if (copy.run.overlay !== null) copy.run.overlay.inputFrom = copy.run.gateTick - 1 + GUARD;
+  return copy;
+}
+
+/** A copy of a state without the hashes its log keeps of its checkpoints. */
+function sansHashes(state: State): State {
+  const copy = structuredClone(state);
+  for (const c of copy.log.checkpoints) c.hash = '';
+  return copy;
+}
+
 function play(sim: Sim, inputs: InputBody[][]): void {
   for (const tick of inputs) sim.step(tick);
 }
@@ -142,9 +161,10 @@ describe('a hand or a chest opened, closed and opened again (exact-rules H3)', (
     const again = { made: 0 };
     const back = reopened(sim.state, again);
     expect(again.made).toBe(0);
-    expect(back.state.run.overlay).toEqual(hand);
+    expect(hand).not.toBeNull();
+    expect(back.state.run.overlay).toEqual(guardedAnew(sim.state).run.overlay);
     expect(back.state.draws).toEqual(draws);
-    expect(back.hash()).toBe(sim.hash());
+    expect(back.state).toEqual(guardedAnew(sim.state));
 
     // Shown again from another route: the same draw asked again gives the stored outcome and runs nothing.
     if (hand === null || hand.kind !== 'hand') throw new Error('no hand');
@@ -166,7 +186,11 @@ describe('a hand or a chest opened, closed and opened again (exact-rules H3)', (
     expect(back.state.draws).toEqual(sim.state.draws);
     expect(back.state.draws.levelUp.length).toBe(draws.levelUp.length + 1);
     expect(back.hash()).toBe(sim.hash());
-    expect(back.state).toEqual(sim.state);
+    // O3188: once the hand is closed the two states differ in one word alone: the hash the log keeps of the
+    // checkpoint written at the Reroll, while the hand stood open with its guard anew in the ride taken up.
+    const moved = back.state.log.checkpoints.filter((c, i) => c.hash !== sim.state.log.checkpoints[i]?.hash);
+    expect(moved.map((c) => c.why)).toEqual(['afterTool']);
+    expect(sansHashes(back.state)).toEqual(sansHashes(sim.state));
   });
 
   it('a chest: draws nothing new, stands at its exact summary, and goes on as it would have', () => {
@@ -179,9 +203,11 @@ describe('a hand or a chest opened, closed and opened again (exact-rules H3)', (
     const again = { made: 0 };
     const back = reopened(sim.state, again);
     expect(again.made).toBe(0);
-    expect(back.state.run.overlay).toEqual(chest);
+    expect(chest).not.toBeNull();
+    const anew = guardedAnew(sim.state).run.overlay;
+    expect(back.state.run.overlay).toEqual(anew);
     expect(back.state.draws).toEqual(draws);
-    expect(back.hash()).toBe(sim.hash());
+    expect(back.state).toEqual(guardedAnew(sim.state));
 
     if (chest === null || chest.kind !== 'chest') throw new Error('no chest');
     for (const one of [sim, back]) {
@@ -196,7 +222,7 @@ describe('a hand or a chest opened, closed and opened again (exact-rules H3)', (
     // It never collects by itself: left alone it stays open and nothing is given.
     idle(back, ticksOf(1));
     idle(sim, ticksOf(1));
-    expect(back.state.run.overlay).toEqual(chest);
+    expect(back.state.run.overlay).toEqual(anew);
     expect(back.state.stats.chests).toBe(0);
 
     const inputs: InputBody[][] = [[{ type: 'prompt', prompt: 'chestRedraw' }], [{ type: 'prompt', prompt: 'chestCollect' }], ...Array.from({ length: ticksOf(1) }, () => [])];

@@ -4,10 +4,12 @@
 // row's lines together the words' judge (tests/ui/words-middle.mjs; the lead's order of Dec 9, 2026, 6:47 AM MT)
 // reads the body "from its first capitals to its last line, as read": from the top of the first line's ink, the
 // stems of its small letters (src/ui/face-ink.json `ascent`), to the last line's baseline. So it is read here.
-// THE LAST LINE: of words side by side on the last line at two sizes the judge takes the baseline of those whose
-// INK reaches the foot of all the ink within the rule's measure (a label with a tail under its line, not the
-// larger figure beside it): the foot of a word's ink is told here by the deepest tail of the letters of its last
-// line (src/ui/face-ink.json `tails`, `hangs`).
+// THE LAST LINE: THE LINE OF A ROW IS THE LOWEST LINE OF ALL ITS WORDS, whichever word's ink ends lowest (the
+// judge since row O2349, tests/ui/words-middle.mjs `line`: "a tail or a comma under the line is not counted"). Of
+// words side by side on the last line at two sizes (a label with a tail under its line and the larger figure
+// beside it) the lower baseline is the row's, not that of the word whose ink ends lowest. Before, this reader took
+// the judge's older reading, and a row of the Pause's build at Text 125 stood 3 px low in a ride by the judge and
+// 0.9 by this reader (row O2487, floor reader 9's find; lent by the second screens' helper for that one cure).
 // HOW THE CAPITALS ARE READ (Node has no canvas): as tests/ui/binders/upgrades-stack.test.ts reads them: the
 // composer's own item and the painter's own sums of where a word's canvas is put (src/ui/paint.ts `lineBox`,
 // `wordPlace`; src/ui/strip-words.ts `inkRow` for a word the composer marks for its capitals), the lines the
@@ -94,8 +96,7 @@ export function rowsRead(paint: Paint, items: readonly Item[]): RowRead[] | null
     if (words.length === NONE) continue;
     const bodies = words.map((word) => bodyOf(paint, word));
     const [faceTop, faceFoot] = [plate.rect.y + FACE.top * laid.scale, plate.rect.y + plate.rect.height - FACE.foot * laid.scale];
-    const lowest = Math.max(...bodies.map((body) => body?.foot ?? NONE));
-    const read = bodies.every((body) => body !== null) ? { top: Math.min(...bodies.map((body) => body!.top)), base: Math.max(...bodies.filter((body) => lowest - body!.foot <= RULE_PX).map((body) => body!.base)) } : null;
+    const read = bodies.every((body) => body !== null) ? { top: Math.min(...bodies.map((body) => body!.top)), base: Math.max(...bodies.map((body) => body!.base)) } : null;
     out.push({ texts: words.map((word) => word.text), off: read === null ? null : (read.top + read.base) / HALF - (faceTop + faceFoot) / HALF, out: read === null ? null : Math.max(faceTop - read.top, read.base - faceFoot), rect: plate.rect });
   }
   return out;
@@ -107,7 +108,7 @@ const FLAT = (edges as unknown as { parts: Record<string, { size: [number, numbe
 /**
  * Every plate of the part `part` of a composed screen with the words it carries, TAKEN TOGETHER: what is drawn
  * after the plate and inside it, up to the next plate of the part. `off`: how far the middle of their body (the
- * top of the first ink to the baseline of the words whose ink reaches the foot of all the ink) stands off the
+ * top of the first ink to the lowest line of all the words, see THE LAST LINE) stands off the
  * middle of the plate's lit flat face, as the words' judge reads a plate (tests/ui/words-middle.mjs: the box's
  * middle moved by half of what the face's two rims differ, at the scale the picture is laid at up and down), px;
  * under nought is high; null where a word of it is not read. Null where the table tells no flat face of the part.
@@ -125,8 +126,7 @@ export function platesRead(paint: Paint, items: readonly Item[], part: string): 
     const bodies = words.map((word) => bodyOf(paint, word, true));
     const scale = plate.rect.height / face.size[ONE];
     const [faceTop, faceFoot] = [plate.rect.y + face.flat[NONE] * scale, plate.rect.y + plate.rect.height - face.flat[ONE] * scale];
-    const lowest = Math.max(...bodies.map((body) => body?.foot ?? NONE));
-    const read = bodies.every((body) => body !== null) ? { top: Math.min(...bodies.map((body) => body!.top)), base: Math.max(...bodies.filter((body) => lowest - body!.foot <= RULE_PX).map((body) => body!.base)) } : null;
+    const read = bodies.every((body) => body !== null) ? { top: Math.min(...bodies.map((body) => body!.top)), base: Math.max(...bodies.map((body) => body!.base)) } : null;
     out.push({ texts: words.map((word) => word.text), off: read === null ? null : (read.top + read.base) / HALF - (faceTop + faceFoot) / HALF, out: read === null ? null : Math.max(faceTop - read.top, read.base - faceFoot), rect: plate.rect });
   }
   return out;

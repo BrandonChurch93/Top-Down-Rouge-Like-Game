@@ -46,6 +46,8 @@ import { trueWindow } from './true-window.mjs';
 // The check's own patience, in ms (no number of the game): each wait's far limit, and the rest between two askings.
 const PATIENCE_MS = 240000;
 const REST_MS = 100;
+// How long a press is watched before it is made again, in ms (the check's own patience, no number of the game).
+const AGAIN_MS = 10000;
 const LIVE = liveScreens();
 // The presses that end a ride, as a person makes them (the stand-in check's own road).
 const END = [[LIVE, 'pause'], ['pause', 'run.pause.leave'], ['leave_prompt', 'run.pause.leave_end_btn'], ['end_run_confirm', 'run.pause.leave_end_btn']];
@@ -88,6 +90,8 @@ const { browser, drawing } = await launch({});
 let bad = 0;
 /** The stalls of each window's rides, said before the last line (tests/app/stall-watch.mjs). */
 const stallLines = [];
+// The presses of a road that the page did not take and the check made again (said, not judged: see `walk`).
+const againLines = [];
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`pointer-ride: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
 console.log(`pointer-ride: drawing with ${drawing}`);
 
@@ -146,6 +150,8 @@ try {
     if (up !== true) { say(false, `${name}: the page did not come up: ${up}`); await context.close(); continue; }
 
     const until = (fn, arg) => page.waitForFunction(fn, arg, { timeout: PATIENCE_MS, polling: REST_MS }).then(() => true, () => false);
+    const soon = (fn, arg) => page.waitForFunction(fn, arg, { timeout: AGAIN_MS, polling: REST_MS }).then(() => true, () => false);
+    const again = [];
     /** The pointer on the middle of a control as the page lays it; false where the control is not on the screen laid. */
     const point = async (id) => {
       const where = await page.evaluate((c) => {
@@ -163,7 +169,16 @@ try {
       else await page.mouse.click(where.x, where.y);
       return true;
     };
-    /** A road is walked by the pointer: each press waits for its screen laid with the control on it; a screen further down the road laid already is taken as reached. */
+    /**
+     * A road is walked by the pointer: each press waits for its screen laid with the control on it; a screen further down the road laid already is taken as reached.
+     * A PRESS THE PAGE DID NOT TAKE IS MADE AGAIN, AS A PERSON MAKES IT (the landing builder's measure of Dec 11,
+     * 2026, 7:20 AM MT, on main 567ee9a4 and a slow seat: the page paused itself at the ride's first step, and after
+     * a Pause the player did not ask for it drops the first finger that lands in the stick's zone, src/app/
+     * deaf-moment.ts; on the iPad and the sideways phone the Pause's row of the way out lies there, the check's one
+     * tap was dropped, and the check waited its whole patience out and said the ride was not left). This check
+     * judges the pictures of the way into a ride, not the Pause's taps: each press made again is counted and SAID
+     * with the window's lines, and the way out fails only where the page never takes the press in the check's patience.
+     */
     const walk = async (road) => {
       for (let i = 0; i < road.length; i++) {
         const on = [road[i][0]].flat();
@@ -180,8 +195,14 @@ try {
         if (!there) return `${id} was never to be pressed on ${on.join(' or ')}: ${laid} is laid`;
         if (further.some((f) => laid.startsWith(`${f}/`))) continue;
         if (!(await point(id))) { i -= 1; await page.waitForTimeout(REST_MS); continue; }
-        // The press is taken when the screen laid is another, or the control is gone from it.
-        await until(([was, c]) => { const g = window.game; return String(g.laid ? g.laid() : g.screen().id) !== was || !g.controls().some((b) => b.id === c && b.enabled !== false) || g.state() !== null; }, [laid, id]);
+        // The press is taken when the screen laid is another, or the control is gone from it. Watched for a
+        // while and not taken, it is made again where the control still stands on the screen laid.
+        for (let tries = 1; ; tries++) {
+          if (await soon(([was, c]) => { const g = window.game; return String(g.laid ? g.laid() : g.screen().id) !== was || !g.controls().some((b) => b.id === c && b.enabled !== false); }, [laid, id])) break;
+          if (tries * AGAIN_MS >= PATIENCE_MS) return `${id} was pressed ${tries} times on ${laid} and never taken`;
+          if (!(await point(id))) break;
+          again.push(`${id} on ${laid}`);
+        }
       }
       return null;
     };
@@ -231,6 +252,7 @@ try {
       }
     }
     stallsHeld(say, stallLines, 'pointer-ride', name, await stallsOf(page).catch(() => null));
+    if (again.length > 0) againLines.push(`pointer-ride: PRESSED AGAIN  ${name}: ${again.length} presses of a road were not taken and were made again (said, not judged): ${[...new Set(again)].join('; ')}`);
     const unseen = await page.evaluate(() => window.__pointerRide.faults.slice(0, 3)).catch(() => []);
     say(faults.length === 0 && unseen.length === 0, `${name}: page faults ${faults.length}${faults.length ? `: ${faults.slice(0, 2).join(' | ')}` : ''}; frames not counted ${unseen.length}${unseen.length ? `: ${unseen.join(' | ')}` : ''}`);
     await context.close();
@@ -240,5 +262,6 @@ try {
   await site.close();
 }
 for (const line of stallLines) console.log(line);
+for (const line of againLines) console.log(line);
 console.log(`pointer-ride: ${bad === 0 ? 'PASS' : 'FAIL'}`);
 process.exit(bad === 0 ? 0 : 1);

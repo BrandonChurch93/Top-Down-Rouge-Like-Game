@@ -1,0 +1,24 @@
+KIT 159, A RED OF MY OWN, FOUND BY MY MEASURED RUN ALONE on 75b94d01e7b506f9e083c614f37838f1e99fc132 (5:52:44 to 6:22:50 AM MT, Dec 11, 2026; written here 6:23 AM MT by the machine's clock, before the cure). The list: npx vitest run tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts tests/data/assets-rows.test.ts tests/tools/skips.test.ts. The failure and the run's last lines, colour codes taken out, nothing else changed:
+
+ ✓ tests/world/kit/ui_kit.lay.test.ts (47 tests) 1058249ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.test.ts > the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause > every suite of the kit's other test files names the same limit, and no test of them one of its own
+AssertionError: ui_kit.memory.test.ts: expected 0 to be greater than 0
+ ❯ tests/world/kit/ui_kit.test.ts:887:35
+    885|       expect(text.match(/^const READS_MS = (\d[\d_]*);$/m)?.[1]?.repla…
+    886|       const suites = text.split('\n').filter((l) => /^\s*describe(\.\w…
+    887|       expect(suites.length, name).toBeGreaterThan(0);
+       |                                   ^
+    888|       for (const l of suites) expect(l.endsWith(', { timeout: READS_MS…
+    889|       // a test outside every suite would stand on the runner's limit
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 71 passed (72)
+      Tests  1 failed | 487 passed | 17 expected fail (505)
+   Start at  12:58:21
+   Duration  1059.09s (tests 88%, import 12%)
+

@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 12521187,
-  "bytes": 8923278,
+  "from_bytes": 13902848,
+  "bytes": 10007560,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -35,6 +35,54 @@
         194
       ]
     },
+    "kit/art.title.lettering.computer.png": {
+      "ships": "kit/art.title.lettering.computer.webp",
+      "file": "lossless/kit/art.title.lettering.computer.webp",
+      "from_sha256": "785a13067f095cb0b3b0f229759f816653c5a9011134e123c14b34edca9f8ab2",
+      "from_bytes": 163111,
+      "sha256": "7d193954494df10b48392181f8949ad04bf4fb4bf4f913002fc5b61b2969c8ac",
+      "bytes": 131734,
+      "size": [
+        796,
+        99
+      ]
+    },
+    "kit/art.title.lettering.ipad.png": {
+      "ships": "kit/art.title.lettering.ipad.webp",
+      "file": "lossless/kit/art.title.lettering.ipad.webp",
+      "from_sha256": "0b6c97957d4f2f928d0bdcc54d78e63f2f961fa8c2f0a0b3b690c83c3b27ab5b",
+      "from_bytes": 607182,
+      "sha256": "5a33c1073370e86d71899b25a2c4100852f2aff34cb1a553b3160cb19c798012",
+      "bytes": 483230,
+      "size": [
+        1741,
+        216
+      ]
+    },
+    "kit/art.title.lettering.sideways_phone.png": {
+      "ships": "kit/art.title.lettering.sideways_phone.webp",
+      "file": "lossless/kit/art.title.lettering.sideways_phone.webp",
+      "from_sha256": "5d8b17e2db3fc8e41ac845ccf1298e8ee52fcb7fedda81f64bb42e1c74104cc3",
+      "from_bytes": 201848,
+      "sha256": "bdeb22c61598e1af6868a0468f7d733434cd4dc08a5ce8f87f13471e2a6efa22",
+      "bytes": 161520,
+      "size": [
+        903,
+        112
+      ]
+    },
+    "kit/art.title.lettering.upright_phone.png": {
+      "ships": "kit/art.title.lettering.upright_phone.webp",
+      "file": "lossless/kit/art.title.lettering.upright_phone.webp",
+      "from_sha256": "e51ddb2b1da71999cd35ff7584fc2357fd2d6c6add7515da2765b0cb3fe63040",
+      "from_bytes": 236138,
+      "sha256": "b6843ab9dc7d93f66b06d93ee458952ba77cf00b75988fcbcd1648ff87bfa661",
+      "bytes": 187272,
+      "size": [
+        992,
+        123
+      ]
+    },
     "kit/art.title.rider.png": {
       "ships": "kit/art.title.rider.webp",
       "file": "lossless/kit/art.title.rider.webp",
@@ -57,6 +105,42 @@
       "size": [
         79,
         72
+      ]
+    },
+    "kit/bar.bestlord.track.png": {
+      "ships": "kit/bar.bestlord.track.webp",
+      "file": "lossless/kit/bar.bestlord.track.webp",
+      "from_sha256": "3e98092d189fa18eb4b090bb9dbda079fcac0f2a762c3b819544ec12b58ba21e",
+      "from_bytes": 129493,
+      "sha256": "108ed1c71fa7ed68c8a3e8ade0428ae5c3cfdfe24e50cb0b1db06c7123a8fef0",
+      "bytes": 93184,
+      "size": [
+        2048,
+        95
+      ]
+    },
+    "kit/bar.bestlord.track.rim.png": {
+      "ships": "kit/bar.bestlord.track.rim.webp",
+      "file": "lossless/kit/bar.bestlord.track.rim.webp",
+      "from_sha256": "e1a43fac0d2bb91e50a826db1a555903f3c409ef4d5361bbc74c47f3e83015b4",
+      "from_bytes": 70060,
+      "sha256": "3c87fcf93c67400a7381df8831f0c359acded27b1ec64721000c41ed2361205a",
+      "bytes": 48970,
+      "size": [
+        2048,
+        95
+      ]
+    },
+    "kit/bar.bestlord.track.well.under.png": {
+      "ships": "kit/bar.bestlord.track.well.under.webp",
+      "file": "lossless/kit/bar.bestlord.track.well.under.webp",
+      "from_sha256": "479a0ed51bdc9aeabac99493018aad1369d6e592d8e426448e57b3b3bf1b456e",
+      "from_bytes": 431,
+      "sha256": "229abcd21691d02c254d65ad14f4e5b46d3c5563f9cb99fc8fee0ff0e53d0a38",
+      "bytes": 124,
+      "size": [
+        119,
+        95
       ]
     },
     "kit/base.knight.png": {
@@ -345,18 +429,6 @@
       "size": [
         90,
         78
-      ]
-    },
-    "kit/icon.chevrons.danger.png": {
-      "ships": "kit/icon.chevrons.danger.webp",
-      "file": "lossless/kit/icon.chevrons.danger.webp",
-      "from_sha256": "7a485ce4a2f54037638030e04fc24d7a031953d8dc6bd28848b2432d8a59c0e2",
-      "from_bytes": 11729,
-      "sha256": "eb31768e5cd6496fa56f4acf9bd68702ffb7121333efb4905f9a0ee4e92f00fc",
-      "bytes": 6900,
-      "size": [
-        134,
-        102
       ]
     },
     "kit/icon.crossed_swords.png": {
@@ -842,13 +914,13 @@
     "kit/panel.parchment.ornament.png": {
       "ships": "kit/panel.parchment.ornament.webp",
       "file": "lossless/kit/panel.parchment.ornament.webp",
-      "from_sha256": "4a34752947c9ff217571c6aa8569804b3ea20daff3452297f265b65a80a69a2e",
-      "from_bytes": 30047,
-      "sha256": "99279c1cccdf5bd8269f33032686546bc69260d9c3390d95f8cef2321fcfb333",
-      "bytes": 23242,
+      "from_sha256": "7ea6177d7321f0b6dcef276ec91dda829409038a98c5bdce63c89f84e31d1c15",
+      "from_bytes": 10686,
+      "sha256": "9ee71d95e04e2517475824d2f96dcf6f3355b595e6e7b4fd4126d6d929524bbf",
+      "bytes": 7936,
       "size": [
-        216,
-        162
+        109,
+        82
       ]
     },
     "kit/path.dash.travelled.png": {
@@ -1247,6 +1319,18 @@
         540
       ]
     },
+    "kit/well.art.chosen.well.png": {
+      "ships": "kit/well.art.chosen.well.webp",
+      "file": "lossless/kit/well.art.chosen.well.webp",
+      "from_sha256": "75497e1710e07ad5e68a2d6430f7973e213c13083847f2642ad8c759893c55ac",
+      "from_bytes": 2247,
+      "sha256": "8a3dc11d4a3cdc8a20b6620386fb9fdec39991e7a2bb563118fdabd8528b27ab",
+      "bytes": 226,
+      "size": [
+        564,
+        540
+      ]
+    },
     "kit/well.art.locked.png": {
       "ships": "kit/well.art.locked.webp",
       "file": "lossless/kit/well.art.locked.webp",
@@ -1254,6 +1338,18 @@
       "from_bytes": 231982,
       "sha256": "31b4ce83bc7d048af6d3cb93aec063827882e7393f8f107c9cae442057feb1bf",
       "bytes": 165282,
+      "size": [
+        564,
+        540
+      ]
+    },
+    "kit/well.art.locked.well.png": {
+      "ships": "kit/well.art.locked.well.webp",
+      "file": "lossless/kit/well.art.locked.well.webp",
+      "from_sha256": "b81bef55ecec41fd26ecab9395362563aff1359e851f2ce6125ed3117799bcb7",
+      "from_bytes": 2241,
+      "sha256": "9c72c8501b051a411b676cc427677a7e4692e192175218b6162c0780615a166a",
+      "bytes": 228,
       "size": [
         564,
         540

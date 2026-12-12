@@ -9,7 +9,7 @@
 // a weapon's shape yet (CONTRACT 3's `state.shapes`, granted for SCENE 18): until it does the painters are
 // proved on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import { flareLaid } from './flare';
+import { flareShare, paintUnder } from './flare';
 import type { FrameBook, SettingsOf } from './steel';
 
 /** The parts of assets-src/ and of the pack (each part.json). */
@@ -45,12 +45,14 @@ function thrown(t: number): number {
  * A piece laid twice, as the Greatsword's cut is: as paint at `body` of its alpha, then as light, added, at `glow`.
  * Under the player's `flashing` reduced and off the light is NOT LAID and the paint stays at its strength
  * (game-plan/GAME-PLAN-settings.md l.36; the lead's rulings of Dec 6, 2026, 6:44 and 7:09 PM MT; flare.ts).
+ * With `on` the light is laid at its share and the paint raised by what the light gave up (flare.ts, FLARE).
  */
 export function twice(sink: WorldSink, name: string, f: Frame, x: number, y: number, sx: number, sy: number, rot: number, alpha: number, body: number, glow: number): void {
   if (alpha <= 0) return;
   const a = alpha > 1 ? 1 : alpha;
-  if (body > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, a * body, f.ax, f.ay, false);
-  if (glow > 0 && flareLaid(sink)) sink.picture(name, x, y, sx, sy, rot, WHITE, a * glow, f.ax, f.ay, true);
+  const share = glow > 0 ? flareShare(sink) : 0;
+  if (body > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, paintUnder(a * body, a * glow, share), f.ax, f.ay, false);
+  if (share > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, a * glow * share, f.ax, f.ay, true);
 }
 /** A turn that is the place's own: two blasts side by side do not show one picture the same way up. The numbers are a hash's, not the game's. */
 export function turnOf(x: number, y: number): number {
@@ -66,7 +68,7 @@ export const FIREBALL = {
   fullBy: 0.3,
   /** From this share of the life on the blast thins to nothing at the end. */
   fadeFrom: 0.4,
-  /** The dying ring of flame shows from this share of the life, is strongest at `embersAt` and is at `embersEnd` of that on the last tick; it drifts out by `embersOut` of the radius. */
+  /** The dying ring of flame shows from this share of the life, is strongest at `embersAt` and is at `embersEnd` of that on the last tick; it drifts out by `embersOut` of its size, to its whole size on the last tick. */
   embersFrom: 0.3,
   embersAt: 0.65,
   embersEnd: 0.45,
@@ -81,10 +83,32 @@ export const FIREBALL = {
 } as const;
 
 /**
+ * THE TWO PICTURES' OWN FACTS, MEASURED on the packer's frames (tests/world/effects/hatchet-burst.test.ts holds
+ * them to the frames): the blast, and its ring of embers, each laid whole on the circle it was cut for, show
+ * paint to this many times that circle's radius, where a player still sees paint (the picture's alpha times
+ * the opacity laid, body and glow together, 9 of 255 or more). cut.py measures the flame's painted radius by
+ * its strong paint; the soft light about it is what reaches past. No length of the game: shares of a radius.
+ */
+export const FIREBALL_PAINT_REACH = 1.404;
+export const FIREBALL_RING_REACH = 1.248;
+/**
+ * PICK (a share), the lead's word of Dec 10, 2026, 10:17 PM MT (fx92: "THE FIREBALLS OWN BLAST at 1.40 times
+ * its circle: the same line holds for it as for the burst, within a tenth"): the farthest paint a player sees,
+ * of the flame when it is whole and of the ring on its last tick, is laid to end at this share of the blast's
+ * radius, a twentieth inside the circle the rules hurt in. The reason is the burst's own, MEASURED on its
+ * stills (hatchets.ts, HATCHET_BURST_ENDS_AT): the screen draws a picture smoothed and a few px wider than its
+ * frame, and laid to end ON the circle the paint read 1.09 times it.
+ */
+export const FIREBALL_ENDS_AT = 0.95;
+
+/**
  * The Fireball's blast. It reads: x, y = the blast's middle; size = its radius; t = the share of its life.
- * `radiusL`: the radius the pieces were painted for (the setting part.json names). The blast's flame reaches
- * the circle of the rules when it is whole (cut.py measures the painted radius) and thins from there; the
- * dying ring lies on that circle.
+ * `radiusL`: the radius the pieces were painted for (the setting part.json names). The flame's farthest seen
+ * paint ends at FIREBALL_ENDS_AT of the circle of the rules when it is whole and thins from there; the dying
+ * ring drifts out as before and its farthest seen paint ends at that share on its last tick; on the ticks the
+ * scene keeps the circle after that, the ring stands there and thins to nothing. Nothing is cut:
+ * both pictures are laid whole, smaller. Until the lead's fx92 the flame was laid by its strong paint on the
+ * circle, and its light reached 1.40 times it: fire was seen where nothing was hurt.
  */
 export function fireballBlast(book: FrameBook, settings: SettingsOf, radiusL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
@@ -93,12 +117,17 @@ export function fireballBlast(book: FrameBook, settings: SettingsOf, radiusL: nu
     if (!blast || !embers) return;
     const t = clamp01(item.t);
     const { brightness } = settings(sink);
-    const k = item.size / radiusL;
+    const k = (item.size * FIREBALL_ENDS_AT) / radiusL;
     const rot = turnOf(item.x, item.y);
-    const rise = t < FIREBALL.embersAt ? clamp01((t - FIREBALL.embersFrom) / (FIREBALL.embersAt - FIREBALL.embersFrom)) : 1 - (1 - FIREBALL.embersEnd) * clamp01((t - FIREBALL.embersAt) / (1 - FIREBALL.embersAt));
-    const e = k * (1 + FIREBALL.embersOut * t);
+    // AFTER THE BLAST'S LAST TICK OF THE RULES the scene lists the circle on for a short time of its own (kit/REQUESTS.md R94: `endAt`, `keptUntil`, the share 1):
+    // the ring thins to nothing over those ticks, the most first, so that the step from its last kept tick to nothing is the smallest. The kept ticks are counted
+    // with one more, so that it is still laid on the last of them; the painter knows no length of the scene's. Until Dec 11, 2026 it stood at `embersEnd` on every
+    // kept tick and was gone in one step (MEASURED on a strip of the game's stills; tests/world/effects/fireball-end.test.ts).
+    const left = item.endAt !== undefined && item.keptUntil !== undefined && sink.now !== undefined ? 1 - clamp01((sink.now - item.endAt) / (item.keptUntil - item.endAt + 1)) : 1;
+    const rise = (t < FIREBALL.embersAt ? clamp01((t - FIREBALL.embersFrom) / (FIREBALL.embersAt - FIREBALL.embersFrom)) : 1 - (1 - FIREBALL.embersEnd) * clamp01((t - FIREBALL.embersAt) / (1 - FIREBALL.embersAt))) * left * left;
+    const e = (k / FIREBALL_RING_REACH) * ((1 + FIREBALL.embersOut * t) / (1 + FIREBALL.embersOut));
     twice(sink, `${FIREBALL_PART}/embers`, embers, item.x, item.y, embers.wL * e, embers.hL * e, rot, rise * brightness, FIREBALL.body, FIREBALL.glow);
-    const s = k * (FIREBALL.from + (1 - FIREBALL.from) * thrown(t / FIREBALL.fullBy));
+    const s = (k / FIREBALL_PAINT_REACH) * (FIREBALL.from + (1 - FIREBALL.from) * thrown(t / FIREBALL.fullBy));
     const light = (1 - clamp01((t - FIREBALL.fadeFrom) / (1 - FIREBALL.fadeFrom))) * brightness;
     twice(sink, `${FIREBALL_PART}/blast`, blast, item.x, item.y, blast.wL * s, blast.hL * s, rot, light, FIREBALL.body, FIREBALL.glow);
   };

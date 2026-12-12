@@ -6,7 +6,7 @@ import { settingNumber, settingNumbers } from '../../../src/data/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import {
   BELL, BELL_PART, BELL_PART_SETTING, BULWARK, BULWARK_PART, BULWARK_PART_SETTING, CENSER, CENSER_PART, CENSER_PART_SETTING, CURSE, CURSE_PART, CURSE_PART_SETTING,
-  CENSER_FRAME, FIREBALL, FIREBALL_PART, FIREBALL_PART_SETTING, HORN, HORN_PART, HORN_PART_SETTING, bellBolt, bulwarkWave, censerSmoke, curseVine, fireballBlast, fireballFlight, hornGust,
+  CENSER_FRAME, FIREBALL, FIREBALL_ENDS_AT, FIREBALL_PAINT_REACH, FIREBALL_PART, FIREBALL_PART_SETTING, HORN, HORN_PART, HORN_PART_SETTING, bellBolt, bulwarkWave, censerSmoke, curseVine, fireballBlast, fireballFlight, hornGust,
 } from '../../../src/world/effects/open';
 import { censerTurnTicks, hornAnglesOfTheData, installEffects } from '../../../src/world/effects/index';
 import fireballPart from '../../../assets-src/fx-fireball/part.json';
@@ -21,6 +21,7 @@ import bulwarkPieces from '../../../assets-src/fx-bulwark/pieces/index.json';
 import bellPieces from '../../../assets-src/fx-bell/pieces/index.json';
 import censerPieces from '../../../assets-src/fx-censer/pieces/index.json';
 import cursePieces from '../../../assets-src/fx-curse/pieces/index.json';
+import { raised } from './flare-pairs';
 
 // Every test of this file reads a carried file, the pack's register or the data: its time limit is a named number of its own (the lead's
 // rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 ms for a test that reads a pack or a carried file; none stands on vitest's own).
@@ -40,6 +41,7 @@ function run(painter: (item: WorldItem, sink: WorldSink) => void, item: WorldIte
 const bright = (): EffectSettings => ({ blood: true, brightness: 1 });
 const dim = (): EffectSettings => ({ blood: true, brightness: 0.5 });
 const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'trace', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0, ...over } as WorldItem);
+// (with Flashing on the light is laid at its share and the paint under it raised by what the light gave up, held at 1: flare.ts, FLARE; `raised`, tests/world/effects/flare-pairs.ts)
 const of = (l: Laid[], end: string): Laid[] => l.filter((p) => p.frame.endsWith(end));
 
 const R_FIRE = settingNumber(FIREBALL_PART_SETTING), L_HORN = settingNumber(HORN_PART_SETTING), R_WAVE = settingNumber(BULWARK_PART_SETTING);
@@ -102,7 +104,8 @@ describe("the Fireball's blast and ball", () => {
   it('is on the middle of the circle, sized by the radius over the setting, whole at fullBy and never larger', () => {
     const whole = of(blast({ t: FIREBALL.fullBy }), '/blast')[0]!;
     expect([whole.x, whole.y]).toEqual([5, 6]);
-    expect(whole.sx).toBeCloseTo((R_FIRE * 2.5 * r) / R_FIRE, 12);
+    // whole, the picture is laid so much smaller than it was cut that its farthest seen paint ends at the picked share of the circle (the lead's fx92)
+    expect(whole.sx).toBeCloseTo(((R_FIRE * 2.5 * r) / R_FIRE) * (FIREBALL_ENDS_AT / FIREBALL_PAINT_REACH), 12);
     let before = 0;
     for (let i = 0; i <= 20; i++) {
       const b = of(blast({ t: i / 20 }), '/blast')[0];
@@ -118,8 +121,8 @@ describe("the Fireball's blast and ball", () => {
     const last = blast({ t: 1 });
     expect(of(last, '/blast')).toEqual([]);
     expect(of(last, '/embers').map((p) => p.add)).toEqual([false, true]);
-    expect(of(last, '/embers')[0]!.alpha).toBeCloseTo(FIREBALL.embersEnd * FIREBALL.body, 12);
-    expect(of(blast({ t: FIREBALL.embersAt }), '/embers')[0]!.alpha).toBeCloseTo(FIREBALL.body, 12);
+    expect(of(last, '/embers')[0]!.alpha).toBeCloseTo(raised(FIREBALL.embersEnd * FIREBALL.body, FIREBALL.embersEnd * FIREBALL.glow), 12);
+    expect(of(blast({ t: FIREBALL.embersAt }), '/embers')[0]!.alpha).toBeCloseTo(raised(FIREBALL.body, FIREBALL.glow), 12);
   });
   it('is the same picture for the same item, and dimmer by the setting', () => {
     expect(blast({ t: 0.3 })).toEqual(blast({ t: 0.3 }));
@@ -179,8 +182,8 @@ describe("the Frost Horn's gust", () => {
     expect(gust({ t: HORN.fadeFrom }).filter((p) => p.frame.includes('/after'))).toEqual([]);
     const late = gust({ t: 1 });
     expect(late[0]!.frame.includes('/after')).toBe(true);
-    expect(late[0]!.alpha).toBeCloseTo(HORN.after * HORN.body, 12);
-    expect(late.filter((p) => p.frame.includes('/gust'))[0]!.alpha).toBeCloseTo(HORN.fadeTo * HORN.body, 12);
+    expect(late[0]!.alpha).toBeCloseTo(raised(HORN.after * HORN.body, HORN.after * HORN.glow), 12);
+    expect(late.filter((p) => p.frame.includes('/gust'))[0]!.alpha).toBeCloseTo(raised(HORN.fadeTo * HORN.body, HORN.fadeTo * HORN.glow), 12);
   });
 });
 
@@ -195,8 +198,8 @@ describe("the Iron Bulwark's wave", () => {
     expect(run(paint, item({ size: R_WAVE, t: 0.4 }))[0]!.sx).toBe(run(paint, item({ size: R_WAVE, t: 0.2 }))[0]!.sx);
   });
   it('is whole until fadeFrom and thins to fadeTo; nothing without a front or its frame', () => {
-    expect(run(paint, item({ size: 1, t: BULWARK.fadeFrom }))[0]!.alpha).toBeCloseTo(BULWARK.body, 12);
-    expect(run(paint, item({ size: 1, t: 1 }))[0]!.alpha).toBeCloseTo(BULWARK.fadeTo * BULWARK.body, 12);
+    expect(run(paint, item({ size: 1, t: BULWARK.fadeFrom }))[0]!.alpha).toBeCloseTo(raised(BULWARK.body, BULWARK.glow), 12);
+    expect(run(paint, item({ size: 1, t: 1 }))[0]!.alpha).toBeCloseTo(raised(BULWARK.fadeTo * BULWARK.body, BULWARK.fadeTo * BULWARK.glow), 12);
     expect(run(paint, item({ size: 0 }))).toEqual([]);
     expect(run(bulwarkWave(() => null, bright, R_WAVE), item({ size: 1 }))).toEqual([]);
   });
@@ -305,8 +308,8 @@ describe("the Blight Curse's vine", () => {
   });
   it('grows from the body it leaves: no strike before it arrives; thins to fadeTo at the end', () => {
     expect(of(vine({ t: CURSE.outBy / 4 }), '/strike')).toEqual([]);
-    expect(of(vine({ t: CURSE.outBy / 4 }), '/vine')[0]!.alpha).toBeLessThan(CURSE.body);
-    expect(of(vine({ t: 1 }), '/vine')[0]!.alpha).toBeCloseTo(CURSE.fadeTo * CURSE.body, 12);
+    expect(of(vine({ t: CURSE.outBy / 4 }), '/vine')[0]!.alpha).toBeLessThan(raised(CURSE.body, CURSE.glow));
+    expect(of(vine({ t: 1 }), '/vine')[0]!.alpha).toBeCloseTo(raised(CURSE.fadeTo * CURSE.body, CURSE.fadeTo * CURSE.glow), 12);
   });
   it('lies along any line: straight down it is turned a quarter', () => {
     const down = of(vine({ x2: 1, y2: 1 + RANGE }), '/vine')[0]!;

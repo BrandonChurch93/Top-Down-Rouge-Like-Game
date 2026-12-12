@@ -1,0 +1,133 @@
+{
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "what": "the blocks of the screen over the guide's flashes in a second, with a light and without it, block by block; a probe of the floors' seat around the one method's own functions, STATED until a test holds it; no record of the method",
+ "tool": {
+  "file": "assets-src/fx-flare/flash_guide.py",
+  "rev": "72872316a2fe81924b5ca302bde942a7a2281723",
+  "sha256": "21ac29d4dc658febdd1ac8ab847731f1a999fbdd8da05c8f791927df5d797821"
+ },
+ "folder": "guide-offer-la1-1-wide-11044-be7fc952",
+ "window": "wide",
+ "without": "nolight",
+ "terms": {
+  "flashesInASecondOver": 3,
+  "changeOfRelativeLuminance": 0.1,
+  "theDarkerStateBelow": 0.8,
+  "fieldCssPx": [
+   341,
+   256
+  ],
+  "shareOfTheField": 0.25,
+  "toolsBlockCssPx": 10,
+  "stepsInASecond": 60
+ },
+ "atBlocks": {
+  "60 css px": {
+   "without": {
+    "places": 0,
+    "withinOneField_px": 0,
+    "mostFlashes": 3
+   },
+   "with": {
+    "rule28": {
+     "places": 0,
+     "new": 0,
+     "gone": 0,
+     "mostNewInOneAndTheSameSecond": 0,
+     "withinOneField_px": 0,
+     "mostFlashes": 3,
+     "theNewPlaces": [],
+     "theGonePlaces": []
+    },
+    "uptopainting": {
+     "places": 0,
+     "new": 0,
+     "gone": 0,
+     "mostNewInOneAndTheSameSecond": 0,
+     "withinOneField_px": 0,
+     "mostFlashes": 3,
+     "theNewPlaces": [],
+     "theGonePlaces": []
+    },
+    "darkerfield": {
+     "places": 0,
+     "new": 0,
+     "gone": 0,
+     "mostNewInOneAndTheSameSecond": 0,
+     "withinOneField_px": 0,
+     "mostFlashes": 3,
+     "theNewPlaces": [],
+     "theGonePlaces": []
+    }
+   }
+  },
+  "20 css px": {
+   "without": {
+    "places": 129,
+    "withinOneField_px": 11440,
+    "mostFlashes": 6
+   },
+   "with": {
+    "rule28": {
+     "places": 218,
+     "new": 113,
+     "gone": 24,
+     "mostNewInOneAndTheSameSecond": 45,
+     "withinOneField_px": 20320,
+     "mostFlashes": 7
+    },
+    "uptopainting": {
+     "places": 61,
+     "new": 12,
+     "gone": 80,
+     "mostNewInOneAndTheSameSecond": 10,
+     "withinOneField_px": 9520,
+     "mostFlashes": 6
+    },
+    "darkerfield": {
+     "places": 48,
+     "new": 10,
+     "gone": 91,
+     "mostNewInOneAndTheSameSecond": 7,
+     "withinOneField_px": 8320,
+     "mostFlashes": 6
+    }
+   }
+  },
+  "10 css px": {
+   "without": {
+    "places": 6648,
+    "withinOneField_px": 51750,
+    "mostFlashes": 12
+   },
+   "with": {
+    "rule28": {
+     "places": 7799,
+     "new": 1440,
+     "gone": 289,
+     "mostNewInOneAndTheSameSecond": 998,
+     "withinOneField_px": 67430,
+     "mostFlashes": 11
+    },
+    "uptopainting": {
+     "places": 2117,
+     "new": 59,
+     "gone": 4590,
+     "mostNewInOneAndTheSameSecond": 77,
+     "withinOneField_px": 37690,
+     "mostFlashes": 10
+    },
+    "darkerfield": {
+     "places": 1290,
+     "new": 31,
+     "gone": 5389,
+     "mostNewInOneAndTheSameSecond": 44,
+     "withinOneField_px": 33460,
+     "mostFlashes": 10
+    }
+   }
+  }
+ },
+ "shareOfTheTick": 0.0,
+ "pictures": 180
+}

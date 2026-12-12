@@ -35,6 +35,14 @@ export const RECOVERY_GROUND: Ground = 'title';
  * two-step Delete and asks no deed of its own.
  */
 export const RECOVERY_DEED = { exportCode: 'export', playUnsaved: 'play_unsaved' } as const;
+/**
+ * THE WORDS THE VIEW ANSWERS A PRESS ON ITS EXPORT WITH (the keeper's row O3134; the lead's ruling sb59 (2) of
+ * Dec 11, 2026, 8:00 AM MT: "the press on EXPORT CODE is answered in words on the view (the line of
+ * menu.save.export_done where a code was made, one new sentence where nothing reads ...)"): the keys of the two
+ * answers. `made` is the plan's line after an Export (game-plan/GAME-PLAN-text.md l.383); `none` is a marked
+ * pick of the data (pipeline/words.picks.tsv), working words until approved.
+ */
+export const RECOVERY_ANSWER = { made: 'menu.save.export_done', none: 'menu.save.export_none' } as const;
 
 /** The screens a banner lies on, by the ground the notices name them with. */
 export const GROUND_OF: Readonly<Record<string, Ground>> = { title: 'title', main_menu: 'main' };

@@ -1,0 +1,12 @@
+KIT 165: the kit list run alone on ceac0bbcde24f550bbc80fdcdc10407c5e04f216, 1:26:23 PM to 1:44:26 PM MT, Dec 11, 2026 (/tmp/k165/run1/vitest.txt on the seat), BEFORE the cure of tests/world/kit/ui_kit.no_run.test.ts.
+
+ ❯ tests/world/kit/ui_kit.no_run.test.ts (3 tests | 1 failed) 51310ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/world/kit/ui_kit.no_run.test.ts > a plate of the kit drawn with no run left between its caps > gives the plain dark pills equal caps, the right as short as the left, and says the record's beside them
+AssertionError: pill.dark.plain.h160: expected [ 594, 432 ] to deeply equal [ 847, 160 ]
+- Expected
++ Received
+ ❯ tests/world/kit/ui_kit.no_run.test.ts:51:30
+ Test Files  1 failed | 72 passed (73)
+      Tests  1 failed | 499 passed | 17 expected fail (517)
+   Duration  1080.74s (tests 87%, import 13%)
