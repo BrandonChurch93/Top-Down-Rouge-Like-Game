@@ -101,6 +101,105 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 13, THE LINES BOTH BOSSES RUN: 41 CHANGES, 37 CAUGHT, 4 STOOD: 3 HELD NOW BY TESTS (THE SIDE A BOSS ROUNDS A SOLID THAT STANDS DEAD ON ITS WAY; A BEARING THE LAND'S RULE TURNS IN ONE PART ALONE; THE BODIES OF THE ONE BAR AS THEIR NUMBER GROWS), 1 EQUALITY (the lead's br192 and br184, Dec 11, 2026; written 7:53 PM MT, Dec 11, 2026, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 95 files (the three
+new test files of sweep 12 added); list 2, 262 files. NOT RUN under a change: the slowest files of the
+folder and every test outside `tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept.
+
+SWEEP 13, MEASURED, 7:12:13 to 7:44:53 PM MT, on the tree of 405c11c0: 41 changes drawn by seed 13 from
+the 79 lines the twelve sweeps left (index.ts 37, kit.ts 2, beats.ts 2); CAUGHT 37 (list 1: 35; list 2:
+2, index.ts l.423 and l.4797); STOOD 4, all of index.ts; none hung. One of the 35 was caught by a test of
+sweep 12 (giant-sweep-carry-turn.test.ts, l.2370). After every change the file was put back and compared
+with the kept copy (cmp); at the end the three files the same bytes.
+BESIDE THE RUN, said as the rule asks: no test, no tsc, no build, no git and no edit of the tree; two
+mails sent (the hand-in of sweep 12 to the lead, one line to the boss builder) and one read (his answer).
+
+EACH ROW READ AT ITS COLUMN BY A SCRIPT before a verdict was written (the slip of sweeps 11 and 12): the
+tool's column is the place of the sign with its leading space, counted from nothing; the script prints
+the line with that sign marked. And the four were laid again exactly as the tool laid them against the
+eighteen sweep files (`recheck13.py`, scratch), MEASURED alone, 7:51:11 to 7:51:43 PM MT: 3 RED, each in
+the file named below, 1 green (the equality); the files back by cmp.
+
+THE FOUR THAT STOOD (lines of `src/sim/boss/index.ts`, the boss builder's file, from 1):
+1. l.3366, wayRound, `const side = mid < 0 ? 1 : mid > 0 ? -1 : own.side;`, the FIRST `<` to `<=`: HELD NOW
+   BY A TEST. The plan (ENEMIES-behaviours.md l.25): a ground body "keeps the nearer free side of a solid
+   object until the goal opens. If both sides are equally clear, keep the side picked on arrival". The
+   change gave the tie to one side whatever side the boss entered by: a boss that came in by the left
+   (the rider faced left at the warning) rounded a solid dead on its way by the right. It stood because
+   no scene of the lists stands a solid's middle on the straight way TO THE LAST BIT with a boss that
+   entered by the side -1: kept-turn.test.ts sets the body by an angle's sine, a last bit off the way,
+   and every fixture's rider faces right at the warning. A PLAYER meets the tie only where the body, a
+   prop's middle and he stand on one line to the last bit: seldom in play, but the plan's own rule.
+   HELD: `tests/sim/boss/giant-sweep-arrival-side.test.ts`, 4 tests (both fights of level 1): body,
+   solid and knight on one line by no sine, the way along x and along y both ways, a boss that entered
+   by each side: from the tick the turn is kept it stands beside the way on the side it entered by and
+   farther each tick, and the two entries leave by opposite sides; beside it the rule's other half: a
+   solid whose middle lies off the way by a body is rounded on the other side whichever side it entered
+   by. RED with the change (2 of 4, the two of the tie; kept-turn.test.ts 4 of 4 green beside it); green
+   without.
+2. l.2298, ruledAim, `if (said.x !== bearing.x || said.y !== bearing.y) {`, the SECOND `!==` to `===`:
+   HELD NOW BY A TEST. A LINE OF THE LATER LANDS in this half: in the Keep no rule turns a giant's aim.
+   With the change a bearing of the rule's whose x is the plain one's and whose y is not (the plain
+   bearing mirrored in the line of x) was taken for no turn and the card laid on the plain aim. (Its
+   other effect, a rule with no say: the plain aim taken through the unit bearing and back, the same aim
+   but for the last bits; no test of the lists reads so fine, and none is laid for it.) It stood because
+   the older scene (land-rule-ask.test.ts) turns the aim by an angle, which moves both parts, from a
+   giant and a rider on one line of x. HELD: `tests/sim/boss/giant-sweep-rule-mirror.test.ts`, 12 tests
+   (the four giants, each: the bearing mirrored in the line of x, in the line of y, and a rule with no
+   say), the giant on the ring's middle, the rider in the card's range off both axes, a double of the
+   door of its own. RED with the change (4 of 12, the four of the line of x; land-rule-ask.test.ts 75
+   of 75 green beside it); green without.
+   LAID BESIDE IT, no change of a sweep (the tool draws a line once): the FIRST `!==` turned about,
+   `said.x === bearing.x || ...`. Laid by hand it turns the four of the line of y red and no other
+   (MEASURED), and land-rule-ask.test.ts stays green beside it; the lists were NOT RUN with it, so
+   whether another older test held it is UNKNOWN.
+3. l.3955, shareBar, `if (told === undefined || told.length !== ids.length || told.some(...))`, the
+   `!==` of the lengths to `===`: HELD NOW BY A TEST. NO LINE OF THE FIRST LAND: no fight of the Keep has
+   a part that shares its bar; the line is run by the Bombardier of Crossfire's land alone, with its one
+   Hammer Warden (shared-part.test.ts, (d)). With the change a list that grew at its end, the bodies
+   told before unchanged, was not written anew: the fight went on naming fewer bodies than share its
+   bar (the contract's B10: "every body that shares the fight's one bar"). With one sharing part, as the
+   game is built today, the change shows nothing: the list is written once and taken off. It stood for
+   that. HELD: `tests/sim/boss/giant-sweep-bar-third.test.ts`, 2 tests, with a second sharing part of
+   the test's own: named by the tick's end and by a hit, in id order; one of the three away, two named;
+   the last, the key gone. RED with the change (2 of 2; shared-part.test.ts 9 of 9 green beside it);
+   green without.
+4. l.3332, wayRound, `solidGap(kept.shape, ...) <= kit.feelerAheadL` to `<`: an equality, the clear
+   ground between the body and the kept solid the feelers' length to the last bit (kept-turn.test.ts
+   stands a step of its grid to either side of it). No test laid.
+
+FROM THE BOSS BUILDER, 7:13 PM MT: the five test files of sweeps 11 and 12 stand in his folder on its
+terms (no number of the game typed, a real-loop test sets its own limit, the files mine to mend). AHEAD:
+his row O3219 (a mover, ruled by the lead 6:52 PM, not pushed) begins a giant's lane and its mark at the
+body's front edge; he names to me each file of mine that reads a lunge's lane from the body's feet,
+with its line, before he commits, and waits for my yes. Not read by me yet which of mine those are.
+
+MEASURED on this head's tree, alone: `tsc --noEmit` exit 0 (7:51:54 to 7:52:07 PM MT); the eighteen sweep
+files with `giant.test.ts`, `breaker.test.ts`, `land-rule-ask.test.ts`, `kept-turn.test.ts` and
+`shared-part.test.ts`, 23 files, 188 tests, 188 passed, 0 failed, 0 skipped (7:52:07 to 7:52:22 PM MT);
+`node tools/skips.mjs --check` exit 0 (153 rows). NOT RUN on this head: the whole of `tests/sim/boss`
+(no merge and no line of src; the head differs from 405c11c0 by three new test files and this record),
+the whole `npm test`, `npm run build`. `src/data/MANIFEST.json` not moved; no stored ride moved; no line
+of `src/`. Free disk: 3,073 MB.
+
+WHAT A PLAYER SEES: nothing new; tests alone. What the new tests keep from him: a giant that rounds a
+prop dead on its way by the side it did not come in by; in later lands a giant whose rule-turned aim is
+dropped where the rule turned one part of it alone, and a boss of more bodies than two whose bar's list
+is short of one.
+
+THE THIRTEEN SWEEPS TOGETHER: 528 changes; 455 caught (1 more hung, sweep 5); 72 stood: 31 held now by
+tests, 5 by a fact a test holds, 24 equalities and ties, 10 change nothing by reading, 2 no line of the
+first land's bosses.
+
+WHAT IS LEFT of the lines both bosses run: 38 of 480 lines not yet drawn (index.ts 36, kit.ts 1,
+beats.ts 1), 69 changes: one sweep more ends the first pass. The tool draws a line once: 442 of the 480
+lines are drawn, one change each, of the 1,112 changes the tool counts on them in all; the other signs
+of the lines drawn are a second pass, not begun.
+
+NEXT: sweep 14, the last of the first pass; the one test of the pose words (O3162) once fe68830f stands
+in main and the lead names the merge (br205).
+
 ## J2: O3041, SWEEP 12, THE LINES BOTH BOSSES RUN: 39 CHANGES, 31 CAUGHT, 8 STOOD: 4 HELD NOW BY TESTS (THE SHOWN RING OF A WARNING BEGUN AWAY FROM THE FIELD'S MIDDLE; A SHAPE THAT HURTS ON NO TICK; THE TURN OF A CARRIED GIANT; THE HALF BEHIND THE GIANT HEAVY'S SHIELD), 3 EQUALITIES AND TIES, 1 CHANGES NOTHING BY READING; TWO ROWS OF SWEEP 11 SET RIGHT; ALL 68 THAT STOOD LAID AGAIN (the lead's br192 and br184, Dec 11, 2026; written 7:11 PM MT, Dec 11, 2026, clock read)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 92 files (the two
