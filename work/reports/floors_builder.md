@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 12, 2026, 2:12 AM MT: 284cc0c0 PUSHED (LOT SN); THE NEW TEST OF THE WORDS READS NO STORED RIDE, SO THAT NO ROUND'S RECORD TURNS IT RED
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- PUSHED on the prober's two lines (2:08 and 2:09 AM MT): 284cc0c0f5aa8f32275d86dabc349b07311426dd on agent/floors_builder-o2702-overmain, ONE commit of 8 paths over 085d0639 (the block below and its files); ls-remote before 085d0639, read back 284cc0c0, status 0 lines, 2,669 MB free. Said: FB72 to the lead at 2:10 AM MT (the hour's one mail), the effects' painter, the landing builder (a head for a later landing, not for the eighth), the keeper (LOT SN closed on my side).
+- AN OWN ROW, named here (fb66; no lot is open, the keeper asked for the next): the new tests/world/light/flash-words.test.ts read the stored ride replays/la1-5-all-seed-0.json and held its sha256. That ride is the capture builder's file; a round's record may lay another in its place, and at 12:49 AM MT this night two tests of mine went red on his head for a ride his record took out (cap79). The same would have met this test the day that ride is recorded anew. MENDED, the test alone: it reads no stored ride; it holds that the ride and the sha of the-words.json are those the-offer.json names for the stretch (both files of this seat). The maker (tests/world/light/dev/the-words.py) still refuses a ride that is not the one named. What the test no longer says is said in its head: the figures are of the ride whose sha the file names, of the rules and the painters of that night; when any of the three moves, the three are ridden anew, a row of the keeper's list and not a red. Sibling: flash-offer.test.ts asks that a ride stand only where a light is offered (none is).
+- NOT A WEAKER MEASURE: every figure is still counted anew from the records, the run at On is still held to the offer's record, the finding (Reduced no more than On, Off no more than Reduced, by the moment none over) stands as it was.
+- MEASURED, each alone and niced, 2:11 AM MT: tests/world/light/flash-words.test.ts with tests/world/floors/judged-ride-by-view.test.ts: 2 files, 6 passed, 0 failed, 0 skipped; tsc --noEmit exit 0. No build, no whole run. NOT RIDDEN on the cut; whether the eighth's record moves that ride: UNKNOWN to me (I type no git for the cut, the lead's fb71).
+- PICK: a test of this seat reads no stored ride's bytes unless the ride is its subject (the capture builder's word of 12:49 AM MT: a mend that outlives the next record; no line of the plan or the kit rules it).
+
 ## Dec 12, 2026, 2:03 AM MT: THE KEEPER'S LOT SN: THE BRIDGE AT REDUCED AND AT OFF RIDDEN BY THE ONE METHOD AND HELD BY A TEST (O2983); WHAT IS LEFT OF O1842 HELD BY A TEST; THE LAND VIEW'S GROUND READ LAND BY LAND (O3317)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

@@ -13,8 +13,8 @@
 // WHAT IS HELD:
 //   1. the words of the file are the game's three (src/scenes/level/kinds.ts, FLASHING), each a run of the record;
 //      the record is the method's (its terms name the share of the tick, no run of another share);
-//   2. the ride named stands in the tree as it was ridden; the run at `on` reads at the bar's block what the
-//      offer's record of the same stretch reads (one run, one figure);
+//   2. the stretch is one of the offer's, ride and sha as the-offer.json names them; the run at `on` reads at the
+//      bar's block what the offer's record of the same stretch reads (one run, one figure);
 //   3. what the file says of each word at the bar's block (the lead's fb53: blocks of 60 CSS px) is what the
 //      records say: the px of flashing blocks one field holds in the worst second, its share of the guide's safe
 //      area, the places, and under a word the places gone and new; and at the tool's own block;
@@ -22,18 +22,20 @@
 //      no more than `reduced`; by the moment none is over; and whether each is at most the lead's bar is said in
 //      the file as the records have it.
 // NOT HELD HERE: any other level, window or stretch; the light (none is laid); whether the bar is the right bar
-// (the lead's working pick); and what the eye sees. A red here after the rules, the painters or the ride moved
-// means: ride the three anew. No number of the game is typed: the bar is read from the-offer.json, the words from
-// kinds.ts, every figure from the records.
-import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+// (the lead's working pick); what the eye sees; and WHETHER THE RIDE STILL STANDS AS IT WAS RIDDEN. The ride is
+// the capture builder's file and a round's record may lay another in its place: this test reads no stored ride,
+// so that no record of his turns it red (the lesson of Dec 12, 12:49 AM MT, his cap79); the maker
+// (dev/the-words.py) refuses a ride that is not the one named, and the figures are of the ride whose sha the file
+// names, of the rules and the painters of that night. When any of the three moves the three are ridden anew: that
+// is a row of the keeper's list, not a red. No number of the game is typed: the bar is read from the-offer.json,
+// the words from kinds.ts, every figure from the records.
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FLASHING } from '../../../src/scenes/level/kinds';
 import { READ_MS } from '../floors/limits';
 
 const HERE = import.meta.dirname;
-const ROOT = join(HERE, '..', '..', '..');
 const PROOF = join(HERE, 'proof');
 
 type Read = { inOneFieldCssPx2: number; ofTheGuidesSafeArea: number; atMostTheLeadsBar: boolean; places: number; gone?: number; new?: number; overByTheMoment: boolean };
@@ -45,7 +47,7 @@ type Words = {
   atTheBarsBlock: Record<string, Read>;
   atTheToolsBlock: Record<string, { inOneFieldCssPx2: number; ofTheGuidesSafeArea: number }>;
 };
-type Offer = { bar: { blockCssPx: number; atMostOfTheGuidesBar: number }; without: string; stretches: { level: string; window: string; steps: [number, number]; record: string }[] };
+type Offer = { bar: { blockCssPx: number; atMostOfTheGuidesBar: number }; without: string; stretches: { level: string; ride: string; rideSha256: string; window: string; steps: [number, number]; record: string }[] };
 type Run = { deviceScale: number; pictures: number; byThePlace: { thatWithinOneField_cssPx2: number; shareOfTheSafeArea: number }; byTheMoment: { over: boolean }; atCoarserBlocks: Record<string, { withinOneField_px: number }> };
 type Record_ = { terms: { safeAreaCssPx2: number; shareOfTheTick?: number; stretchSteps: number }; window: string; wordsNotAtTheMethodsShare: string[]; words: Record<string, Run>; notTheMethods?: string };
 type Places = { without: string; atBlocks: Record<string, { without: { places: number }; with: Record<string, { places: number; new: number; gone: number }> }> };
@@ -77,12 +79,10 @@ describe('the Bridge at the player\'s three words of flashing, by the one method
     expect(places.without).toBe(words.runs[ON]);
   });
 
-  it('the ride stands as it was ridden, and the run at the setting\'s start reads what the offer\'s record of the same stretch reads', { timeout: READ_MS }, () => {
-    const file = join(ROOT, words.ride);
-    expect(existsSync(file), `${words.ride} is not in the tree: ride the three anew`).toBe(true);
-    expect(createHash('sha256').update(readFileSync(file)).digest('hex'), 'the ride moved since the three were ridden: ride them anew').toBe(words.rideSha256);
+  it('the stretch is one of the offer\'s, ride and sha as it names them, and the run at the setting\'s start reads what the offer\'s record of the same stretch reads', { timeout: READ_MS }, () => {
     const same = offer.stretches.filter((s) => s.level === words.level && s.window === words.window && s.steps[0] === words.steps[0] && s.steps[1] === words.steps[1]);
     expect(same.length, 'the stretch is one of the offer\'s').toBe(1);
+    expect([words.ride, words.rideSha256]).toEqual([same[0]!.ride, same[0]!.rideSha256]);
     const theOffers = JSON.parse(readFileSync(join(PROOF, same[0]!.record), 'utf8')) as Record_;
     expect(inOneField(record, words.runs[ON]!)).toBe(inOneField(theOffers, offer.without));
     expect(record.terms.safeAreaCssPx2).toBe(theOffers.terms.safeAreaCssPx2);
