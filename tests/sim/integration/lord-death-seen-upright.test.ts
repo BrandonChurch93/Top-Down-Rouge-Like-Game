@@ -27,7 +27,7 @@
 // (the ruling names the upright phone), Reduce motion, the Text sizes after the first.
 //
 // No number of the game is typed: the window is config/showcase.json's, the times are read by name.
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
@@ -38,10 +38,10 @@ import { windowView } from '../../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { LANDS, data, lordRide } from '../boss/lords/union-ride';
 import type { LordRide } from '../boss/lords/union-ride';
+import { rideLimit } from './limits';
 
-/** The file's own time limit, the machine's clock alone: a test that rides the real loop (the lead's rule of Dec 4, 2026, 1:22 AM MT). */
-const FILE_LIMIT_MS = 240_000;
-vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+// The file's one limit (the folder's term, limits.ts): it rides the real loop.
+rideLimit();
 
 /** The key of the upright phone among the judged windows of config/showcase.json. A name, no number. */
 const UPRIGHT = 'phoneUpright';

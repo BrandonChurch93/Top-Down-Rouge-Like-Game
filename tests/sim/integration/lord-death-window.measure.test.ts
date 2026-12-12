@@ -33,7 +33,7 @@
  */
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -46,6 +46,10 @@ import { register, unregister } from '../../../src/world/index';
 import { LORDS, LORD_FORM, lordBody, lordPainter } from '../../../src/world/bodies/lord';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { BED_SEEDS, EveryTickRider } from './bed';
+import { BED_MS, rideLimit } from './limits';
+
+// The file's one limit (the folder's term, limits.ts); a ride of his whole level takes the bed's own, said at each test.
+rideLimit();
 
 const ASKED = (process.env['LORD_DEATH_MEASURE'] ?? '').split(',').map((s) => s.trim()).filter((s) => s !== '');
 const SEEDS = (process.env['LORD_DEATH_SEEDS'] ?? '').split(',').map((s) => s.trim()).filter((s) => s !== '').map(Number);
@@ -79,10 +83,6 @@ function held(r: Ride): void {
   expect(dying.filter((s) => s.rightPx > r.size.width || s.leftPx < 0 || s.bottomPx > r.size.height || s.topPx < 0).map((s) => s.tick), `${r.name}: ticks of his death with his picture past an edge of the window`).toEqual([]);
   expect(dying.filter((s) => s.topPx < s.stripPx || s.under.length > 0).map((s) => s.tick), `${r.name}: ticks of his death with his top above the foot of the boss's block or his box on a part of the HUD over the field`).toEqual([]);
 }
-
-/** A test's own limit, a test's clock: his level ridden whole on the real loop, with the scene's model beside it. */
-const MEASURE_RIDE_MS = 3_600_000;
-vi.setConfig({ testTimeout: MEASURE_RIDE_MS });
 
 const DIR = 'judged';
 const NAMED = /^(.+)-seed-(\d+)-(.+)\.json$/;
@@ -281,7 +281,7 @@ describe.skipIf(ASKED.length === 0)('A MEASURE: the lord of the first land at ev
       expect(r.dyingFrom, `${name}: his death`).toBeGreaterThan(0);
       held(r);
     }
-  });
+  }, BED_MS);
 
   for (const name of ASKED.filter((a) => a !== 'stored')) {
     it(`${name}: his level ridden in memory by the bed's every-tick rider kept alive, to his death`, () => {
@@ -305,6 +305,6 @@ describe.skipIf(ASKED.length === 0)('A MEASURE: the lord of the first land at ev
         if (r.dyingFrom > 0) { reached = true; held(r); break; }
       }
       expect(reached, `${name}: a ride that came to his death`).toBe(true);
-    });
+    }, BED_MS);
   }
 });
