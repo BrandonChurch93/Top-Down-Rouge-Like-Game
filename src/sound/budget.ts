@@ -72,6 +72,17 @@ export interface SoundBudget {
    * holds no name for it yet (BUDGET_TO_COME); with none no limiter is made (src/sound/engine.ts).
    */
   masterPeakDb?: number;
+  /**
+   * "one track plays at a time ... The changes are made in code (a fade out, a fade in)" (l.184); the music list's
+   * "Fades in at level start": the time, in seconds, over which a track of the music begins. The plan gives it no
+   * number and the data none yet (BUDGET_FADES); with none a track begins at its full (src/sound/engine.ts).
+   */
+  musicFadeInS?: number;
+  /**
+   * The time, in seconds, over which a track of the music ends (l.184, "a fade out"). The plan gives it no number
+   * and the data none yet (BUDGET_FADES); with none a track ends as a loop does, by `rampS`.
+   */
+  musicFadeOutS?: number;
 }
 
 /** The things of the budget the plan gives no number yet: the data owes each, under a name its builder has given. */
@@ -80,6 +91,8 @@ export type OwedBudget = 'musicChestDropDb' | 'musicPauseDullHz';
 export type BeatBudget = 'beatsAtS';
 /** The things of the budget the plan gives a number and the data no name yet: its builder has named each. */
 export type ToComeBudget = 'masterPeakDb';
+/** The two fades of a change of track, which the plan gives no number: its builder has named each for the data. */
+export type FadeBudget = 'musicFadeInS' | 'musicFadeOutS';
 
 /**
  * The name of the plan's value each thing of the budget is read by: the values of the plan's prose the data holds
@@ -105,7 +118,7 @@ export const BUDGET_NAMES = {
   musicDropDb: 'sound_music_drop_dB',
   musicRecoverS: 'sound_music_drop_recover_s',
   musicPauseDropDb: 'sound_music_pause_drop_dB',
-} as const satisfies Record<Exclude<keyof SoundBudget, OwedBudget | BeatBudget | ToComeBudget>, ProseValueName>;
+} as const satisfies Record<Exclude<keyof SoundBudget, OwedBudget | BeatBudget | ToComeBudget | FadeBudget>, ProseValueName>;
 
 /**
  * The values of the plan for the sound that no rule of the sound reads yet: the fade of the sounds of skipped
@@ -143,6 +156,21 @@ export const BUDGET_TO_COME: Readonly<Record<ToComeBudget, string>> = {
   masterPeakDb: 'sound_true_peak_max_dB',
 };
 
+/**
+ * The names the data will hold the two fades of a change of track under (the data's builder's mail of Dec 12, 2026,
+ * 4:14 AM MT, working picks of his with no row: sound_music_fade_in_s and sound_music_fade_out_s, apart from
+ * sound_cleared_fade_ms, the name's end the unit).
+ */
+// PICK (the plan writes "a fade out, a fade in", l.184, and no time for either; the lead's mail cm228 of Dec 12,
+// 2026, of a thing the plan gives no number: "the data reads its numbers from the plan alone; where its name holds
+// no number nothing is dulled"): each name is asked of the data as a plain word, and the fade is read the day a
+// number stands under it, with no turn of this file; no number is typed until then, nothing fades in and a track
+// ends as a loop does. To undo: this table.
+export const BUDGET_FADES: Readonly<Record<FadeBudget, string>> = {
+  musicFadeInS: 'sound_music_fade_in_s',
+  musicFadeOutS: 'sound_music_fade_out_s',
+};
+
 /** The milliseconds of a second: a unit, not a number of the game. */
 const MS_PER_S = 1000;
 /** The word the data writes milliseconds in (the column `unit` of a value of the plan's prose). */
@@ -153,7 +181,7 @@ const UNIT_MS = 'ms';
  * handed in seconds, which the audio context counts in: the data turns no unit. A time the plan writes in words
  * has no unit in the data and a name that ends in seconds (sound_music_drop_recover_s; the data's builder's mail
  * of Dec 12, 2026, 2:27 AM MT): it is handed as it stands. A thing the data owes (BUDGET_OWED) or has yet to name
- * (BUDGET_TO_COME) is absent until the data holds its name.
+ * (BUDGET_TO_COME), and a fade of a change of track (BUDGET_FADES), is absent until the data holds its name.
  */
 export function planBudget(): SoundBudget {
   const budget: SoundBudget = {};
@@ -162,7 +190,7 @@ export function planBudget(): SoundBudget {
     budget[field] = (views.prose[name] as { unit: string }).unit === UNIT_MS ? value / MS_PER_S : value;
   }
   const prose = views.prose as unknown as Readonly<Record<string, { value?: number } | undefined>>;
-  for (const [field, name] of Object.entries({ ...BUDGET_OWED, ...BUDGET_TO_COME }) as [OwedBudget | ToComeBudget, string][]) {
+  for (const [field, name] of Object.entries({ ...BUDGET_OWED, ...BUDGET_TO_COME, ...BUDGET_FADES }) as [OwedBudget | ToComeBudget | FadeBudget, string][]) {
     const value = prose[name]?.value;
     if (value !== undefined) budget[field] = value; // PICK
   }

@@ -56,7 +56,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { musicList, proseNumber, soundCues, views } from '../../src/data/index';
-import { BUDGET_NAMES, CUE_IDS, ELITE_RATE, SoundEngine, isLoop, planBudget, planLevels, varies } from '../../src/sound/index';
+import { BUDGET_NAMES, CUE_IDS, ELITE_RATE, SoundEngine, isLoop, isTrack, planBudget, planLevels, varies } from '../../src/sound/index';
 import type { ContextLike, GainLike, SoundBudget, SourceLike } from '../../src/sound/index';
 import { ROOT } from './gen/pairing-gen';
 import { SOUND_TEST_LIMIT_MS } from './limits';
@@ -229,8 +229,10 @@ describe('an engine that is handed no budget varies as the plan says', () => {
     for (const cue of UNCHANGED) {
       const { rate, own, into } = voice(cue);
       expect(rate, cue).toBeNaN();
-      // A loop sounds through a volume of its own, which its ramp runs down (tests/sound/ramp.test.ts): at full.
-      expect(own, cue).toBe(isLoop(cue) ? FULL : undefined);
+      // A loop sounds through a volume of its own, which its ramp runs down (tests/sound/ramp.test.ts): at full. A
+      // track of the music too, the one played once among them: it ends by that ramp where another track begins
+      // (tests/sound/one-track.test.ts).
+      expect(own, cue).toBe(isLoop(cue) || isTrack(cue) ? FULL : undefined);
       expect(into, cue).toBe(cue in musicList ? music : sfx);
     }
   });

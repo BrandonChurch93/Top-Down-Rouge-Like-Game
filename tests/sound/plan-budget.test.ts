@@ -18,7 +18,7 @@ import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { proseNumber, views } from '../../src/data/index';
 import type { ProseValueName } from '../../src/data/index';
-import { BUDGET_NAMES, BUDGET_OWED, BUDGET_TO_COME, BUDGET_WAITS, CUE_IDS, CUT_CUES, LOOP_CUES, SoundEngine, beatNames, factsOf, isLoop, planBudget } from '../../src/sound/index';
+import { BUDGET_FADES, BUDGET_NAMES, BUDGET_OWED, BUDGET_TO_COME, BUDGET_WAITS, CUE_IDS, CUT_CUES, LOOP_CUES, SoundEngine, beatNames, factsOf, isLoop, planBudget } from '../../src/sound/index';
 import type { SoundBudget } from '../../src/sound/index';
 import type { ContextLike, GainLike, SourceLike } from '../../src/sound/index';
 import { SOUND_TEST_LIMIT_MS } from './limits';
@@ -44,9 +44,10 @@ const LONG_S = 5;
 const prose = views.prose as unknown as Record<string, { unit: string; value?: number } | undefined>;
 /**
  * The things of the budget the data names: all but those the plan gives no number yet, which the data owes
- * (src/sound/budget.ts, BUDGET_OWED), and those the data has yet to name (BUDGET_TO_COME).
+ * (src/sound/budget.ts, BUDGET_OWED), those the data has yet to name (BUDGET_TO_COME), and the two fades of a
+ * change of track (BUDGET_FADES).
  */
-const YET: Readonly<Record<string, string>> = { ...BUDGET_OWED, ...BUDGET_TO_COME };
+const YET: Readonly<Record<string, string>> = { ...BUDGET_OWED, ...BUDGET_TO_COME, ...BUDGET_FADES };
 /** True for a name the data holds a value under, as this file's memory of the data stands. */
 const held = (name: string): boolean => prose[name]?.value !== undefined;
 /** Every name the sound waits for: those of YET, and those of the times of the cues that beat. */

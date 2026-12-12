@@ -8,7 +8,17 @@
 // ring the pairing fires his own alone (src/sound/pairing.ts, `cuesOf` and `OWN_TRACKS`: the order of 5:17 AM
 // MT). This file says which of the two then sounds and is counted: his own where its file is supplied, the
 // track that gave way to it where it is not. No cue id is typed here: the two are read from the pairing.
+import { musicList } from '../data/index';
 import { OWN_TRACKS } from './pairing';
+
+/** The word of the music list's column `kind` for a track (game-plan/SOUND.md section 7): a stinger is the other. */
+const TRACK = 'track';
+
+/**
+ * True for a track of the music list, not a stinger and no other cue: "one track plays at a time" (l.184), which
+ * the engine holds as a track gets its voice (src/sound/engine.ts, `only`).
+ */
+export const isTrack = (cue: string): boolean => (musicList as Record<string, Record<string, string | number | null>>)[cue]?.['kind'] === TRACK;
 
 /**
  * The tracks of their own whose file is supplied. None today: the repo holds no file of sound (kit/08: "silent

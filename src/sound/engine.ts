@@ -5,9 +5,10 @@
 // It plays nothing today: it holds no buffer, reads no file and calls no address (kit/08: "every sound event
 // fires in code and is counted, silent until a file exists"; ElevenLabs is 0). A buffer is handed to it
 // decoded, by whoever one day holds a file. It reads no clock of the machine: a cue starts when it is fired.
-// The one time it reads is the audio context's own, which runs with the sound it plays, and the two things it
-// schedules are the end of a ramp by which a loop ends and the way back of the music from a drop. Sound never
-// holds a gate: nothing here is awaited and nothing here throws at the caller.
+// The one time it reads is the audio context's own, which runs with the sound it plays, and the things it
+// schedules are the end of a ramp by which a loop ends, the way back of the music from a drop, the beats of a cue
+// that beats and the fades of a change of track. Sound never holds a gate: nothing here is awaited and nothing
+// here throws at the caller.
 //
 // The engine names no window: the app hands it the maker of the audio context, a test hands it a fake.
 import { musicList, settingNumber } from '../data/index';
@@ -19,6 +20,7 @@ import type { Drop } from './drop';
 import { ELITE_RATE } from './elite';
 import { Loops, isLoop } from './loops';
 import type { Stoppable } from './loops';
+import { isTrack } from './tracks';
 import { Varier } from './vary';
 
 /** The faces of Web Audio the engine uses. An AudioContext, a GainNode and an AudioBufferSourceNode fit them. */
@@ -166,8 +168,9 @@ export class SoundEngine {
   /** The audio context's time at which each cue last started a voice: kept only where the budget holds a time. */
   private readonly last = new Map<string, number>();
   /**
-   * The volume of its own of each voice that has one: a loop's, where the budget hands a ramp, and that of a voice
-   * that varies in loudness (src/sound/vary.ts). It dies with its voice.
+   * The volume of its own of each voice that has one: a loop's, where the budget hands a ramp, a track's, where
+   * the budget hands a ramp or a fade, and that of a voice that varies in loudness (src/sound/vary.ts). It dies
+   * with its voice.
    */
   private readonly owns = new WeakMap<SourceLike, GainLike>();
   /** The draws of the voices that vary (game-plan/SOUND.md l.136; src/sound/vary.ts). */
@@ -178,6 +181,8 @@ export class SoundEngine {
   private beats: Beat[] = [];
   /** True while the music is dulled (src/sound/engine.ts, `dull`). */
   private dulled = false;
+  /** The voice of a track played once that sounds, with its cue (`only`); none while no such track sounds. */
+  private once: { cue: string; source: SourceLike } | null = null;
   private levels: SoundLevels;
 
   constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels(), readonly budget: SoundBudget = planBudget()) {
@@ -379,6 +384,9 @@ export class SoundEngine {
   private voice(cue: string, loop: boolean, low = false, at?: number): SourceLike | null {
     const buses = this.buses;
     if (!buses || !this.buffers.has(cue)) return null;
+    const track = isTrack(cue);
+    // One track plays at a time: the others end as this one gets its voice.
+    if (track) this.only();
     const source = buses.context.createBufferSource();
     source.buffer = this.buffers.get(cue);
     source.loop = loop;
@@ -386,14 +394,19 @@ export class SoundEngine {
     const volume = cue in musicList ? buses.music : buses.sfx;
     const turn = loop ? null : this.varier.next(cue);
     if (!low && turn?.rate !== undefined && source.playbackRate) source.playbackRate.value = turn.rate; // PICK
-    // A loop that ends by a ramp sounds through a volume of its own, which the ramp runs down; a voice that varies
-    // in loudness through one that stands at its draw.
-    const own = (loop && this.budget.rampS !== undefined) || turn?.loudness !== undefined ? buses.context.createGain() : null;
+    // A loop that ends by a ramp sounds through a volume of its own, which the ramp runs down; a track that begins
+    // or ends by a fade, or ends by the ramp, through one too; a voice that varies in loudness through one that
+    // stands at its draw.
+    const { rampS, musicFadeInS, musicFadeOutS } = this.budget;
+    const ramped = loop && rampS !== undefined;
+    const faded = track && (rampS ?? musicFadeInS ?? musicFadeOutS) !== undefined;
+    const own = ramped || faded || turn?.loudness !== undefined ? buses.context.createGain() : null;
     if (own) {
       if (turn?.loudness !== undefined) own.gain.value = turn.loudness;
       source.connect(own);
       own.connect(volume);
       this.owns.set(source, own);
+      if (track) this.rise(own.gain);
     } else source.connect(volume);
     // A voice told no time starts at once; a beat is told the time of the context it starts at.
     if (at === undefined) source.start();
@@ -414,20 +427,76 @@ export class SoundEngine {
   private loopVoice(cue: string): Stoppable | null {
     const source = this.voice(cue, true);
     if (source === null) return null;
-    return { stop: () => this.end(source) };
+    return { stop: () => this.end(source, cue) };
   }
 
-  private end(source: SourceLike): void {
-    const rampS = this.budget.rampS;
+  /**
+   * A voice ends by a ramp: a loop's over the ramp's length, a track's over the fade out (game-plan/SOUND.md l.184:
+   * "The changes are made in code (a fade out, a fade in)"). With no length handed, or in a browser that knows no
+   * ramp or tells no time, it stops at once.
+   */
+  // PICK (l.184 names the fade out and no time for it; the data's builder has named it, src/sound/budget.ts,
+  // BUDGET_FADES): a track ends over the fade out where the budget hands it, and where it hands none as a loop
+  // ends, by the loops' ramp, as it did before; a track played once that gives way ends the same way. A track
+  // ended on its way in runs out from where it stands: what its fade in was still told is forgotten first. To
+  // undo: the line of `outS`.
+  private end(source: SourceLike, cue: string): void {
+    const track = isTrack(cue);
+    const outS = track ? this.budget.musicFadeOutS ?? this.budget.rampS : this.budget.rampS;
     const gain = this.owns.get(source)?.gain;
     const now = this.now();
-    if (rampS === undefined || gain === undefined || now === undefined || !gain.setValueAtTime || !gain.linearRampToValueAtTime) {
+    if (outS === undefined || gain === undefined || now === undefined || !gain.setValueAtTime || !gain.linearRampToValueAtTime) {
       source.stop();
       return;
     }
-    gain.setValueAtTime(gain.value, now);
-    gain.linearRampToValueAtTime(SILENT, now + rampS);
-    source.stop(now + rampS);
+    const from = gain.value;
+    if (track) gain.cancelScheduledValues?.(now);
+    gain.setValueAtTime(from, now);
+    gain.linearRampToValueAtTime(SILENT, now + outS);
+    source.stop(now + outS);
+  }
+
+  /**
+   * "one track plays at a time" (game-plan/SOUND.md l.184): as a track gets its voice every other track that
+   * sounds ends, by its fade: a track that loops is asked for no longer, a track played once loses its voice.
+   */
+  // PICK (l.184: "The changes are made in code"; the data ends a track that loops where another begins,
+  // src/sound/ends.json, and names no end of a track played once, the ending's, which would sound on under the
+  // next): the engine holds the rule itself, for every track of the music list, whatever the pairing and the ends
+  // say; the track that gets its voice last plays. To undo: this method and its line in `voice`.
+  private only(): void {
+    for (const cue of this.loops.cues()) if (isTrack(cue)) this.loops.end(cue);
+    const once = this.once;
+    if (!once) return;
+    this.once = null;
+    this.end(once.source, once.cue);
+  }
+
+  /** A track played once has its voice: it is the one that sounds until the browser says its voice is over, or another track begins. */
+  private sole(cue: string, source: SourceLike): void {
+    const before = source.onended;
+    this.once = { cue, source };
+    source.onended = (event: never) => {
+      if (this.once?.source === source) this.once = null;
+      return before?.(event);
+    };
+  }
+
+  /**
+   * A track begins by a fade in where the budget hands its time (l.184; the music list's "Fades in at level
+   * start"): its own volume starts at nothing and runs in a straight line to where the browser made it, over that
+   * time. With none handed, or in a browser that knows no ramp or tells no time, it begins at its full.
+   */
+  // PICK (the list says "Fades in" of the lands' tracks, l.184 of "the changes"; neither names a curve): every
+  // track of the music list fades in, in a straight line on the audio context's own time, as a loop's ramp runs;
+  // "full" is the volume as the browser made it, no number typed. To undo: this method's line in `voice`.
+  private rise(gain: ParamLike): void {
+    const inS = this.budget.musicFadeInS;
+    const now = this.now();
+    if (inS === undefined || now === undefined || !gain.setValueAtTime || !gain.linearRampToValueAtTime) return;
+    const full = gain.value;
+    gain.setValueAtTime(SILENT, now);
+    gain.linearRampToValueAtTime(full, now + inS);
   }
 
   private fill(): string[] {
@@ -576,6 +645,7 @@ export class SoundEngine {
     const voice = this.voice(cue, false, low);
     if (voice === null) return false;
     this.keep(cue, voice, facts);
+    if (isTrack(cue)) this.sole(cue, voice);
     return true;
   }
 

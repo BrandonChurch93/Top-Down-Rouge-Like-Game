@@ -105,6 +105,8 @@ const horns = where((facts) => facts.group === 'warnings and hurt' && facts.effe
 const effectLoops = LOOP_CUES.filter((cue) => factsOf(cue).effect);
 const beds = LOOP_CUES.filter((cue) => !factsOf(cue).effect && !(cue in musicList));
 const tracks = Object.keys(musicList).filter((cue) => CUE_IDS.includes(cue));
+/** How many tracks of the music sound at once: a count of a test, the plan's "one track plays at a time" (l.184). */
+const ONE_TRACK = 1;
 
 describe('what a cue is to the budget', () => {
   it('every cue of the list has a group of priority, one of the plan\'s seven, and every group of the seven has cues', () => {
@@ -420,10 +422,12 @@ describe('all the effect voices', () => {
   it('the music and an ambience bed are beside them: they take no place and none takes theirs', () => {
     const { later, sound, context } = engine();
     expect(sound.fire(beds[0]!)).toBe(true);
-    for (const cue of tracks.slice(0, 2)) expect(sound.fire(cue)).toBe(true);
+    // One track of the music: a second would end the first (game-plan/SOUND.md l.184, "one track plays at a time";
+    // tests/sound/one-track.test.ts), which is no taking of a place by an effect.
+    for (const cue of tracks.slice(0, ONE_TRACK)) expect(sound.fire(cue)).toBe(true);
     expect(sound.effects).toBe(0);
     fill(later, lords, MADE.effectVoices + 1);
-    const kept = context.sources.filter((source) => [beds[0], ...tracks.slice(0, 2)].includes((source.buffer as { cue: string }).cue));
+    const kept = context.sources.filter((source) => [beds[0], ...tracks.slice(0, ONE_TRACK)].includes((source.buffer as { cue: string }).cue));
     expect(kept.length).toBeGreaterThan(0);
     expect(kept.every((source) => source.stops.length === 0)).toBe(true);
   });
