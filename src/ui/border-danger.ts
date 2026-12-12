@@ -15,7 +15,7 @@ import type { State } from '../sim/contract/index';
 import { borderSpan, bossMarker, bossSafe, entryChevrons, OPPOSITE } from './edge-marker';
 import type { SafeRect, Side } from './edge-marker';
 import { GATE_MARKER, gateMarks } from './gate-marks';
-import { CHEVRON_KIT_ROW, chevronsBeside, chevronsInKitLook } from './lane-entry';
+import { CHEVRON_KIT_ROW, chevronsBeating, chevronsBeside, chevronsInKitLook, chevronStrength } from './lane-entry';
 import { markerAside } from './marker-aside';
 import type { LayoutElement } from './layouts';
 import type { WindowLayout } from './window-rule';
@@ -79,14 +79,18 @@ function besideMarker(gate: LayoutElement, marker: LayoutElement, state: State, 
  * chevrons' row (lane-entry.ts, CHEVRON_KIT_ROW), each chevron is laid as the kit's picture alone
  * (`chevronsInKitLook`: BALANCE-feel.md l.127, "danger-coloured"), in its own room, on the boss's screen and
  * in the field; where none is handed or the row is not among them, the stand-in, as it stood. A WORKING LOOK
- * under the guard (the picture is "not approved" in the register). NOT BUILT, said: THE PULSE of l.127, which
- * has no rate in the plan or the settings. To undo: hand no rows.
+ * under the guard (the picture is "not approved" in the register). To undo: hand no rows.
+ * `flashing`: the player's word of Flashing as the app tells it (src/app/core.ts `flashing()`). THE PULSE of
+ * l.127 (the lead's sc80): where it is handed, the chevrons, in either look, are laid at the strength of the
+ * step of the game's clock (lane-entry.ts, `chevronStrength`, `chevronsBeating`); where none is handed they
+ * stand steady at full, as they stood. To undo: hand no word.
  */
-export function dangerOnBorder(form: LayoutElement, state: State, lay: WindowLayout, barShown: boolean, row: number, settle: (marker: LayoutElement) => LayoutElement = (m) => m, rows?: Readonly<Record<string, { size: readonly [number, number] } | undefined>>): LayoutElement[] {
+export function dangerOnBorder(form: LayoutElement, state: State, lay: WindowLayout, barShown: boolean, row: number, settle: (marker: LayoutElement) => LayoutElement = (m) => m, rows?: Readonly<Record<string, { size: readonly [number, number] } | undefined>>, flashing?: string): LayoutElement[] {
   const share = barShown ? undefined : row;
   const bare = barShown ? bossMarker(form, state, lay) : null;
   const gates = gateMarks(form, state, lay, share);
-  const chevrons = rows === undefined ? entryChevrons(form, state, lay, share) : chevronsInKitLook(entryChevrons(form, state, lay, share), CHEVRON_KIT_ROW, rows[CHEVRON_KIT_ROW]);
+  const look = rows === undefined ? entryChevrons(form, state, lay, share) : chevronsInKitLook(entryChevrons(form, state, lay, share), CHEVRON_KIT_ROW, rows[CHEVRON_KIT_ROW]);
+  const chevrons = chevronsBeating(look, chevronStrength(state.clock.tick, flashing));
   if (bare === null) return [...chevrons, ...gates];
   const safe = bossSafe(state.view, share);
   // O1811: the lord's marker stands aside from the start of his own mark (floor reader 6's src/ui/marker-aside.ts);

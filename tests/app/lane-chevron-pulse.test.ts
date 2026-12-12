@@ -15,15 +15,16 @@
 // the screen, does not pulse; or it pulses at full depth for a player who set Flashing to reduced or off.
 //
 // WHAT IS HELD.
-//   1. src/ui/lane-entry.ts says the beat's length and the strength at its low (`chevronPulse`), and the
-//      strength at a step under a word of Flashing (`chevronStrength`). THE FIGURES ARE READ THERE, none is
-//      typed here; where that reader takes them from is its own to say.
+//   1. src/ui/lane-entry.ts says the beat's length and the strength at its low, with Flashing on and with
+//      Flashing reduced (`chevronPulse`), and the strength at a step under a word of Flashing
+//      (`chevronStrength`). THE FIGURES ARE READ THERE, none is typed here (the lead's sc81 of 8:21 PM MT:
+//      "Three named values in src/ui/lane-entry.ts ...; the test reads them by name").
 //   2. The page's one call hands the player's word of Flashing (src/app/game.ts, read as tests/app/
 //      small-bar-ride.test.ts reads it: the page runs in a browser alone).
 //   3. CONTROL, which holds today: with no word handed the chevrons stand as they stood, at full strength.
 //   4. With the word handed, over one whole beat, step by step, in the kit's look, on the boss's screen and in
 //      the field: with Flashing on the strength is full at the beat's start and again at its end, falls to the
-//      low and rises again with no leap; with Flashing reduced half that depth at every step; with Flashing
+//      low and rises again with no leap; with Flashing reduced the same beat down to its own low; with Flashing
 //      off the list is the steady one. At every step the list with its strength taken off IS the steady list:
 //      no size, no place, no part and no other mark is changed. Every chevron of one step has one strength,
 //      and it is the same from whichever way the lane comes: the step of the game's clock alone says it.
@@ -76,7 +77,7 @@ type Rows = Readonly<Record<string, { size: readonly [number, number] } | undefi
 type Lays = (form: LayoutElement, state: State, lay: WindowLayout, barShown: boolean, row: number, settle?: (marker: LayoutElement) => LayoutElement, rows?: Rows, flashing?: string) => LayoutElement[];
 const lays = dangerOnBorder as unknown as Lays;
 /** The cure's two readers, as src/ui/lane-entry.ts is to say them. */
-const said = laneEntry as unknown as { chevronPulse?: () => { beatS: number; low: number }; chevronStrength?: (tick: number, flashing: string | undefined) => number };
+const said = laneEntry as unknown as { chevronPulse?: () => { beatS: number; low: number; lowReduced: number }; chevronStrength?: (tick: number, flashing: string | undefined) => number };
 
 const isChevron = (el: LayoutElement): boolean => el.name.startsWith(`${CHEVRON}, `);
 const strengthOf = (el: LayoutElement): number => el.opacity ?? FULL;
@@ -112,7 +113,9 @@ describe('the beat of a lane\'s entry chevron (BALANCE-feel.md l.127; GAME-PLAN-
   it('src/ui/lane-entry.ts says the beat\'s length and the strength at its low, and the strength at a step', () => {
     expect(typeof said.chevronPulse, 'src/ui/lane-entry.ts exports chevronPulse').toBe('function');
     expect(typeof said.chevronStrength, 'src/ui/lane-entry.ts exports chevronStrength').toBe('function');
-    const { beatS, low } = said.chevronPulse!();
+    const { beatS, low, lowReduced } = said.chevronPulse!();
+    expect(lowReduced, 'the low with Flashing reduced: under full').toBeLessThan(FULL);
+    expect(lowReduced, 'the low with Flashing reduced: less deep than with Flashing on').toBeGreaterThan(low);
     expect(beatS, 'the beat\'s length').toBeGreaterThan(0);
     expect(ticksOf(beatS), 'the beat in steps of the game: more than one').toBeGreaterThan(1);
     expect(low, 'the strength at the low: under full').toBeLessThan(FULL);
@@ -143,10 +146,10 @@ describe('the beat of a lane\'s entry chevron (BALANCE-feel.md l.127; GAME-PLAN-
         expect(seen, 'the chevrons laid over the bearings').toBeGreaterThanOrEqual(WAYS);
       }, READS_FILES_MS);
 
-      it(`${window}, ${where}: one beat, step by step: full, down to the low and up again with no leap; half the depth with Flashing reduced; steady with Flashing off; no size or place changed`, () => {
+      it(`${window}, ${where}: one beat, step by step: full, down to the low and up again with no leap; the same beat to its own low with Flashing reduced; steady with Flashing off; no size or place changed`, () => {
         expect(typeof said.chevronPulse, 'src/ui/lane-entry.ts exports chevronPulse').toBe('function');
         expect(typeof said.chevronStrength, 'src/ui/lane-entry.ts exports chevronStrength').toBe('function');
-        const { beatS, low } = said.chevronPulse!();
+        const { beatS, low, lowReduced } = said.chevronPulse!();
         const beat = ticksOf(beatS);
         const depth = FULL - low;
         /** The most a smooth beat of this depth changes in one step. */
@@ -174,7 +177,7 @@ describe('the beat of a lane\'s entry chevron (BALANCE-feel.md l.127; GAME-PLAN-
               if (word === OFF) expect(laid, `way ${way}, step ${k}: Flashing off: the steady list`).toEqual(steady);
             }
             on.push(strengths[ON]!);
-            expect(strengths[REDUCED], `way ${way}, step ${k}: Flashing reduced: half the depth`).toBeCloseTo(FULL - (FULL - strengths[ON]!) / HALF);
+            expect(strengths[REDUCED], `way ${way}, step ${k}: Flashing reduced: the same beat, down to its own low`).toBeCloseTo(FULL - ((FULL - strengths[ON]!) * (FULL - lowReduced)) / depth);
             if (k === Math.floor(beat / HALF)) {
               const bare = lays(form, state, lay, barShown, row);
               const standIn = lays(form, state, lay, barShown, row, undefined, undefined, ON);
