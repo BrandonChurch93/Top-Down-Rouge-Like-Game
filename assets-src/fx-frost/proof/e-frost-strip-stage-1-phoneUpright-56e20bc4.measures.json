@@ -1,0 +1,977 @@
+{
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "page": "56e20bc4dfe391ef023e72f70a0c541b898c5167",
+ "made": "Dec 11, 2026, 8:31 PM MT",
+ "picks": {
+  "BEFORE": 1,
+  "AFTER": 3,
+  "PAD": 1.5,
+  "TIMES": 2,
+  "SMALL": 300,
+  "PER": 11,
+  "ROOM": 3,
+  "KNIGHT": 0.1,
+  "POINTS": 24,
+  "SEEN": 12,
+  "EDGE": 1.5
+ },
+ "ride": {
+  "counts": {
+   "shapes": 57,
+   "ofAnotherStage": 52,
+   "aHandOpenOnATickOfTheStrip": 0,
+   "nearTheEdge": 0,
+   "underADangerMark": 0,
+   "noBodyWithinItsReach": 2,
+   "anotherShapeOfTheLineOnTheStrip": 0
+  },
+  "fit": 3,
+  "keptTicks": 6,
+  "keptBy": "kinds.ts SHAPE_KEPT_S 0.1 s at 60 steps a second"
+ },
+ "moments": [
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 480,
+   "step": 480,
+   "listed": false,
+   "shape": {
+    "id": 10,
+    "kind": "sector",
+    "x": -4.247199258651951,
+    "y": -2.40435657041699,
+    "r": 1.590560389592667,
+    "dir": 2.356194490192345,
+    "halfAngle": 0.39269908169872414,
+    "from": 481,
+    "until": 481
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -4.2395309470401985,
+    "y": -1.8175717549476207,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "knight": {
+    "x": -4.200058806572848,
+    "y": -2.4514970224960932
+   },
+   "cameraStepL": [
+    -0.04712208201068879,
+    0.04730119133713839
+   ],
+   "knightStepL": [
+    -0.04714045207910278,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 481,
+   "step": 481,
+   "listed": true,
+   "shape": {
+    "id": 10,
+    "kind": "sector",
+    "x": -4.247199258651951,
+    "y": -2.40435657041699,
+    "r": 1.590560389592667,
+    "dir": 2.356194490192345,
+    "halfAngle": 0.39269908169872414,
+    "from": 481,
+    "until": 481
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -4.286654638099228,
+    "y": -1.7702846428850152,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "knight": {
+    "x": -4.247199258651951,
+    "y": -2.40435657041699
+   },
+   "cameraStepL": [
+    -0.04712369105902958,
+    0.047287112062605496
+   ],
+   "knightStepL": [
+    -0.04714045207910278,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 482,
+   "step": 482,
+   "listed": false,
+   "shape": {
+    "id": 10,
+    "kind": "sector",
+    "x": -4.247199258651951,
+    "y": -2.40435657041699,
+    "r": 1.590560389592667,
+    "dir": 2.356194490192345,
+    "halfAngle": 0.39269908169872414,
+    "from": 481,
+    "until": 481
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -4.333779797268823,
+    "y": -1.7230103768825196,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "knight": {
+    "x": -4.2943397107310535,
+    "y": -2.357216118337887
+   },
+   "cameraStepL": [
+    -0.04712515916959514,
+    0.047274266002495624
+   ],
+   "knightStepL": [
+    -0.04714045207910278,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 483,
+   "step": 483,
+   "listed": false,
+   "shape": {
+    "id": 10,
+    "kind": "sector",
+    "x": -4.247199258651951,
+    "y": -2.40435657041699,
+    "r": 1.590560389592667,
+    "dir": 2.356194490192345,
+    "halfAngle": 0.39269908169872414,
+    "from": 481,
+    "until": 481
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -4.380906295956057,
+    "y": -1.6757478317439052,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "knight": {
+    "x": -4.341480162810156,
+    "y": -2.3100756662587836
+   },
+   "cameraStepL": [
+    -0.047126498687234175,
+    0.04726254513861439
+   ],
+   "knightStepL": [
+    -0.04714045207910278,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 484,
+   "step": 484,
+   "listed": false,
+   "shape": {
+    "id": 10,
+    "kind": "sector",
+    "x": -4.247199258651951,
+    "y": -2.40435657041699,
+    "r": 1.590560389592667,
+    "dir": 2.356194490192345,
+    "halfAngle": 0.39269908169872414,
+    "from": 481,
+    "until": 481
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -4.428034016831555,
+    "y": -1.628495980829741,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "knight": {
+    "x": -4.388620614889259,
+    "y": -2.2629352141796804
+   },
+   "cameraStepL": [
+    -0.04712772087549766,
+    0.04725185091416417
+   ],
+   "knightStepL": [
+    -0.04714045207910278,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 485,
+   "step": 485,
+   "listed": false,
+   "shape": {
+    "id": 10,
+    "kind": "sector",
+    "x": -4.247199258651951,
+    "y": -2.40435657041699,
+    "r": 1.590560389592667,
+    "dir": 2.356194490192345,
+    "halfAngle": 0.39269908169872414,
+    "from": 481,
+    "until": 481
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -4.475162852842913,
+    "y": -1.5812538874247295,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "knight": {
+    "x": -4.435761066968362,
+    "y": -2.215794762100577
+   },
+   "cameraStepL": [
+    -0.047128836011357755,
+    0.04724209340501151
+   ],
+   "knightStepL": [
+    -0.04714045207910278,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 486,
+   "step": 486,
+   "listed": false,
+   "shape": {
+    "id": 10,
+    "kind": "sector",
+    "x": -4.247199258651951,
+    "y": -2.40435657041699,
+    "r": 1.590560389592667,
+    "dir": 2.356194490192345,
+    "halfAngle": 0.39269908169872414,
+    "from": 481,
+    "until": 481
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -4.522292706314527,
+    "y": -1.5340206968611823,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "knight": {
+    "x": -4.482901519047465,
+    "y": -2.168654310021474
+   },
+   "cameraStepL": [
+    -0.04712985347161425,
+    0.047233190563547245
+   ],
+   "knightStepL": [
+    -0.04714045207910278,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 487,
+   "step": 487,
+   "listed": false,
+   "shape": {
+    "id": 10,
+    "kind": "sector",
+    "x": -4.247199258651951,
+    "y": -2.40435657041699,
+    "r": 1.590560389592667,
+    "dir": 2.356194490192345,
+    "halfAngle": 0.39269908169872414,
+    "from": 481,
+    "until": 481
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -4.569423488126277,
+    "y": -1.486795629332407,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "knight": {
+    "x": -4.530041971126567,
+    "y": -2.1215138579423707
+   },
+   "cameraStepL": [
+    -0.04713078181174968,
+    0.04722506752877531
+   ],
+   "knightStepL": [
+    -0.04714045207910278,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 488,
+   "step": 488,
+   "listed": false,
+   "shape": {
+    "id": 10,
+    "kind": "sector",
+    "x": -4.247199258651951,
+    "y": -2.40435657041699,
+    "r": 1.590560389592667,
+    "dir": 2.356194490192345,
+    "halfAngle": 0.39269908169872414,
+    "from": 481,
+    "until": 481
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -4.616555116964139,
+    "y": -1.4395779733355762,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "knight": {
+    "x": -4.57718242320567,
+    "y": -2.0743734058632675
+   },
+   "cameraStepL": [
+    -0.04713162883786204,
+    0.0472176559968307
+   ],
+   "knightStepL": [
+    -0.04714045207910278,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 489,
+   "step": 489,
+   "listed": false,
+   "shape": {
+    "id": 10,
+    "kind": "sector",
+    "x": -4.247199258651951,
+    "y": -2.40435657041699,
+    "r": 1.590560389592667,
+    "dir": 2.356194490192345,
+    "halfAngle": 0.39269908169872414,
+    "from": 481,
+    "until": 481
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -4.663687518636449,
+    "y": -1.3923670796889391,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "knight": {
+    "x": -4.624322875284773,
+    "y": -2.0272329537841642
+   },
+   "cameraStepL": [
+    -0.04713240167231003,
+    0.04721089364663711
+   ],
+   "knightStepL": [
+    -0.04714045207910278,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 490,
+   "step": 490,
+   "listed": false,
+   "shape": {
+    "id": 10,
+    "kind": "sector",
+    "x": -4.247199258651951,
+    "y": -2.40435657041699,
+    "r": 1.590560389592667,
+    "dir": 2.356194490192345,
+    "halfAngle": 0.39269908169872414,
+    "from": 481,
+    "until": 481
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -4.6876301032166365,
+    "y": -1.3296628129987544,
+    "w": 9.168752430225203,
+    "h": 19.877295344915705
+   },
+   "knight": {
+    "x": -4.649850274187659,
+    "y": -1.9656472707913015
+   },
+   "cameraStepL": [
+    -0.02394258458018772,
+    0.0627042666901847
+   ],
+   "knightStepL": [
+    -0.025527398902886134,
+    0.06158568299286271
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "tick": 480,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    582.5,
+    1208.6
+   ],
+   "pxPerL": 128.5889229720473,
+   "statedReachPx": 204.5,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -6.1,
+    6.1
+   ],
+   "knightStepPx": [
+    -6.1,
+    6.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    12.1,
+    -12.1
+   ],
+   "cutPx": [
+    196,
+    1013,
+    778,
+    1594
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 481,
+   "listedByTheRules": true,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    588.5,
+    1202.5
+   ],
+   "pxPerL": 128.5889229720473,
+   "statedReachPx": 204.5,
+   "pxThatDifferAtAll": 3509,
+   "pxSeen": 2726,
+   "pxSeenInsideTheStatedShape": 530,
+   "sumOfChange": 159486,
+   "greatestChangeOf255": 97,
+   "cameraStepPx": [
+    -6.1,
+    6.1
+   ],
+   "knightStepPx": [
+    -6.1,
+    6.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    6.1,
+    -6.1
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.499,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.153,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.2,
+   "shareOfTheSeenPxInsideTheStatedShape": 0.194,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -62.3,
+    8.7
+   ],
+   "cutPx": [
+    203,
+    1007,
+    785,
+    1588
+   ],
+   "shareOfTheStrongestTick": 0.149
+  },
+  {
+   "tick": 482,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    594.6,
+    1196.5
+   ],
+   "pxPerL": 128.5889229720473,
+   "statedReachPx": 204.5,
+   "pxThatDifferAtAll": 16544,
+   "pxSeen": 14942,
+   "pxSeenInsideTheStatedShape": 12741,
+   "sumOfChange": 945462,
+   "greatestChangeOf255": 96,
+   "cameraStepPx": [
+    -6.1,
+    6.1
+   ],
+   "knightStepPx": [
+    -6.1,
+    6.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    0.0,
+    0.0
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.986,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.143,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.266,
+   "shareOfTheSeenPxInsideTheStatedShape": 0.853,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -97.4,
+    86.4
+   ],
+   "cutPx": [
+    209,
+    1000,
+    791,
+    1581
+   ],
+   "shareOfTheStrongestTick": 0.883
+  },
+  {
+   "tick": 483,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    600.6,
+    1190.4
+   ],
+   "pxPerL": 128.5889229720473,
+   "statedReachPx": 204.5,
+   "pxThatDifferAtAll": 16582,
+   "pxSeen": 15060,
+   "pxSeenInsideTheStatedShape": 12862,
+   "sumOfChange": 1070380,
+   "greatestChangeOf255": 108,
+   "cameraStepPx": [
+    -6.1,
+    6.1
+   ],
+   "knightStepPx": [
+    -6.1,
+    6.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -6.1,
+    6.1
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.988,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.157,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.266,
+   "shareOfTheSeenPxInsideTheStatedShape": 0.854,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -98.4,
+    88.5
+   ],
+   "cutPx": [
+    215,
+    994,
+    797,
+    1575
+   ],
+   "shareOfTheStrongestTick": 1.0
+  },
+  {
+   "tick": 484,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    606.7,
+    1184.3
+   ],
+   "pxPerL": 128.5889229720473,
+   "statedReachPx": 204.5,
+   "pxThatDifferAtAll": 16555,
+   "pxSeen": 15051,
+   "pxSeenInsideTheStatedShape": 12857,
+   "sumOfChange": 1064262,
+   "greatestChangeOf255": 107,
+   "cameraStepPx": [
+    -6.1,
+    6.1
+   ],
+   "knightStepPx": [
+    -6.1,
+    6.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -12.1,
+    12.1
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.989,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.155,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.27,
+   "shareOfTheSeenPxInsideTheStatedShape": 0.854,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -98.6,
+    88.7
+   ],
+   "cutPx": [
+    221,
+    988,
+    803,
+    1569
+   ],
+   "shareOfTheStrongestTick": 0.994
+  },
+  {
+   "tick": 485,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    612.8,
+    1178.2
+   ],
+   "pxPerL": 128.5889229720473,
+   "statedReachPx": 204.5,
+   "pxThatDifferAtAll": 16306,
+   "pxSeen": 14503,
+   "pxSeenInsideTheStatedShape": 12672,
+   "sumOfChange": 758384,
+   "greatestChangeOf255": 87,
+   "cameraStepPx": [
+    -6.1,
+    6.1
+   ],
+   "knightStepPx": [
+    -6.1,
+    6.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -18.2,
+    18.2
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.988,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.144,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.299,
+   "shareOfTheSeenPxInsideTheStatedShape": 0.874,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -103.3,
+    95.9
+   ],
+   "cutPx": [
+    227,
+    982,
+    809,
+    1563
+   ],
+   "shareOfTheStrongestTick": 0.709
+  },
+  {
+   "tick": 486,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    618.8,
+    1172.2
+   ],
+   "pxPerL": 128.5889229720473,
+   "statedReachPx": 204.5,
+   "pxThatDifferAtAll": 15402,
+   "pxSeen": 12185,
+   "pxSeenInsideTheStatedShape": 11444,
+   "sumOfChange": 489115,
+   "greatestChangeOf255": 70,
+   "cameraStepPx": [
+    -6.1,
+    6.1
+   ],
+   "knightStepPx": [
+    -6.1,
+    6.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -24.2,
+    24.2
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.983,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.154,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.361,
+   "shareOfTheSeenPxInsideTheStatedShape": 0.939,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -110.0,
+    106.5
+   ],
+   "cutPx": [
+    233,
+    976,
+    815,
+    1557
+   ],
+   "shareOfTheStrongestTick": 0.457
+  },
+  {
+   "tick": 487,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    624.9,
+    1166.1
+   ],
+   "pxPerL": 128.5889229720473,
+   "statedReachPx": 204.5,
+   "pxThatDifferAtAll": 10348,
+   "pxSeen": 8472,
+   "pxSeenInsideTheStatedShape": 8472,
+   "sumOfChange": 310917,
+   "greatestChangeOf255": 52,
+   "cameraStepPx": [
+    -6.1,
+    6.1
+   ],
+   "knightStepPx": [
+    -6.1,
+    6.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -30.3,
+    30.3
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.978,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.622,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.648,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -115.1,
+    113.4
+   ],
+   "cutPx": [
+    239,
+    970,
+    821,
+    1551
+   ],
+   "shareOfTheStrongestTick": 0.29
+  },
+  {
+   "tick": 488,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    630.9,
+    1160.0
+   ],
+   "pxPerL": 128.5889229720473,
+   "statedReachPx": 204.5,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -6.1,
+    6.1
+   ],
+   "knightStepPx": [
+    -6.1,
+    6.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -36.4,
+    36.4
+   ],
+   "cutPx": [
+    245,
+    964,
+    827,
+    1545
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 489,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    637.0,
+    1153.9
+   ],
+   "pxPerL": 128.5889229720473,
+   "statedReachPx": 204.5,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -6.1,
+    6.1
+   ],
+   "knightStepPx": [
+    -6.1,
+    6.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -42.4,
+    42.4
+   ],
+   "cutPx": [
+    251,
+    958,
+    833,
+    1539
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 490,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    643.1,
+    1147.9
+   ],
+   "pxPerL": 128.5889229720473,
+   "statedReachPx": 204.5,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -3.1,
+    8.1
+   ],
+   "knightStepPx": [
+    -3.3,
+    7.9
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -48.5,
+    48.5
+   ],
+   "cutPx": [
+    257,
+    952,
+    839,
+    1533
+   ],
+   "shareOfTheStrongestTick": 0.0
+  }
+ ],
+ "theTwoDifferOnTicks": [
+  481,
+  482,
+  483,
+  484,
+  485,
+  486,
+  487
+ ],
+ "oneRun": true,
+ "leastPxBetweenTwoCutsWith": 270511,
+ "leaf": {
+  "file": "Dusk Knight - The frosts breath at stage 1, every tick of one from 480, with and without, Borderland Keep level 1, the upright phone, the page of 56e20bc4 - main c8fa7029 - 6586x2266.jpg",
+  "bytes": 2790676
+ },
+ "faults": "(1) ONE THING READS AS ANOTHER: the breath reads as a flat patch of pale blue-green laid on the ground, a stain or a wet cloth, not as cold air with ice in it; nothing in it stands up from the ground or moves across the stills. (2) VISIBLE SEAM OR EDGE: the patch is cut straight along the two sides of the rules' cone and along its arc: a wedge with ruled sides. (3) EMPTY OR UNFINISHED AREA: a small puff stands at the mount's muzzle (outside the rules' cone: the pale grey of the last row) and the patch lies apart from it, with bare ground between: two things, not one breath (the manager's BUILD-56, STATED: \"IT IS SEEN TO LEAVE THE MOUNT'S HEAD\"; here he rides down and left and the patch at least lies before his head). (4) FLICKER OR POP: next to nothing on the rules' own tick, whole one tick later, thinner over the last three ticks and gone: on stills it is a patch set down; whether it reads as a gust at the game's pace wants a film, which this leaf is not. NO FAULT FOUND in its reach: the patch ends at the edge of the shape that acts; what lies outside that shape is the puff at the muzzle. A PLAYER MEETS IT IN THE FIRST MINUTE with a weapon of the Frost line (the Longbow, the Frost Horn, the Rime Glaive), every four seconds: said to the lead in one line at once. NOT ON THIS LEAF: a film; the iPad and the sideways phone; the stages 2 and 3; a breath over a crowd or inside a danger mark. MY PICK: nothing cured before the look sample, by the guard; BUILD-56 holds a new take in order for it, which wants a line to the lead first."
+}

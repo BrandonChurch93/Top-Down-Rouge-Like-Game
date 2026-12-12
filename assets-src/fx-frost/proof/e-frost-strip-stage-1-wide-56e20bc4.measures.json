@@ -1,0 +1,977 @@
+{
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "page": "56e20bc4dfe391ef023e72f70a0c541b898c5167",
+ "made": "Dec 11, 2026, 8:31 PM MT",
+ "picks": {
+  "BEFORE": 1,
+  "AFTER": 3,
+  "PAD": 1.5,
+  "TIMES": 2,
+  "SMALL": 300,
+  "PER": 11,
+  "ROOM": 3,
+  "KNIGHT": 0.1,
+  "POINTS": 24,
+  "SEEN": 12,
+  "EDGE": 1.5
+ },
+ "ride": {
+  "counts": {
+   "shapes": 57,
+   "ofAnotherStage": 51,
+   "aHandOpenOnATickOfTheStrip": 0,
+   "nearTheEdge": 0,
+   "underADangerMark": 0,
+   "noBodyWithinItsReach": 3,
+   "anotherShapeOfTheLineOnTheStrip": 0
+  },
+  "fit": 3,
+  "keptTicks": 6,
+  "keptBy": "kinds.ts SHAPE_KEPT_S 0.1 s at 60 steps a second"
+ },
+ "moments": [
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 720,
+   "step": 740,
+   "listed": false,
+   "shape": {
+    "id": 38,
+    "kind": "sector",
+    "x": 1.2861370780237076,
+    "y": 3.0991187349604528,
+    "r": 2,
+    "dir": 1.963741720681664,
+    "halfAngle": 0.39269908169872414,
+    "from": 721,
+    "until": 721
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": 1.3029187656841834,
+    "y": 2.685971225106222,
+    "w": 18,
+    "h": 10.125
+   },
+   "knight": {
+    "x": 1.3116644769265933,
+    "y": 3.03753305196759
+   },
+   "cameraStepL": [
+    0.0008395832770962119,
+    0.06686953697493925
+   ],
+   "knightStepL": [
+    0.0,
+    0.06666666666666687
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 721,
+   "step": 741,
+   "listed": true,
+   "shape": {
+    "id": 38,
+    "kind": "sector",
+    "x": 1.2861370780237076,
+    "y": 3.0991187349604528,
+    "r": 2,
+    "dir": 1.963741720681664,
+    "halfAngle": 0.39269908169872414,
+    "from": 721,
+    "until": 721
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": 1.2762942454254231,
+    "y": 2.747371163757689,
+    "w": 18,
+    "h": 10.125
+   },
+   "knight": {
+    "x": 1.2861370780237076,
+    "y": 3.0991187349604528
+   },
+   "cameraStepL": [
+    -0.026624520258760276,
+    0.06139993865146698
+   ],
+   "knightStepL": [
+    -0.02552739890288569,
+    0.06158568299286271
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 722,
+   "step": 742,
+   "listed": false,
+   "shape": {
+    "id": 38,
+    "kind": "sector",
+    "x": 1.2861370780237076,
+    "y": 3.0991187349604528,
+    "r": 2,
+    "dir": 1.963741720681664,
+    "halfAngle": 0.39269908169872414,
+    "from": 721,
+    "until": 721
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": 1.2497658228652222,
+    "y": 2.8087873718980627,
+    "w": 18,
+    "h": 10.125
+   },
+   "knight": {
+    "x": 1.260609679120822,
+    "y": 3.1607044179533155
+   },
+   "cameraStepL": [
+    -0.026528422560200937,
+    0.06141620814037374
+   ],
+   "knightStepL": [
+    -0.02552739890288569,
+    0.06158568299286271
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 723,
+   "step": 743,
+   "listed": false,
+   "shape": {
+    "id": 38,
+    "kind": "sector",
+    "x": 1.2861370780237076,
+    "y": 3.0991187349604528,
+    "r": 2,
+    "dir": 1.963741720681664,
+    "halfAngle": 0.39269908169872414,
+    "from": 721,
+    "until": 721
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": 1.2233250807326752,
+    "y": 2.8702184244703677,
+    "w": 18,
+    "h": 10.125
+   },
+   "knight": {
+    "x": 1.2350822802179362,
+    "y": 3.222290100946178
+   },
+   "cameraStepL": [
+    -0.02644074213254699,
+    0.06143105257230497
+   ],
+   "knightStepL": [
+    -0.02552739890288569,
+    0.06158568299286271
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 724,
+   "step": 744,
+   "listed": false,
+   "shape": {
+    "id": 38,
+    "kind": "sector",
+    "x": 1.2861370780237076,
+    "y": 3.0991187349604528,
+    "r": 2,
+    "dir": 1.963741720681664,
+    "halfAngle": 0.39269908169872414,
+    "from": 721,
+    "until": 721
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": 1.2749359888546092,
+    "y": 2.916163478165143,
+    "w": 18,
+    "h": 10.125
+   },
+   "knight": {
+    "x": 1.2822227322970394,
+    "y": 3.2694305530252814
+   },
+   "cameraStepL": [
+    0.05161090812193403,
+    0.04594505369477542
+   ],
+   "knightStepL": [
+    0.04714045207910322,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 725,
+   "step": 745,
+   "listed": false,
+   "shape": {
+    "id": 38,
+    "kind": "sector",
+    "x": 1.2861370780237076,
+    "y": 3.0991187349604528,
+    "r": 2,
+    "dir": 1.963741720681664,
+    "halfAngle": 0.39269908169872414,
+    "from": 721,
+    "until": 721
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": 1.3261553263130736,
+    "y": 2.9622132377185553,
+    "w": 18,
+    "h": 10.125
+   },
+   "knight": {
+    "x": 1.3293631843761426,
+    "y": 3.3165710051043846
+   },
+   "cameraStepL": [
+    0.05121933745846441,
+    0.04604975955341217
+   ],
+   "knightStepL": [
+    0.04714045207910322,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 726,
+   "step": 746,
+   "listed": false,
+   "shape": {
+    "id": 38,
+    "kind": "sector",
+    "x": 1.2861370780237076,
+    "y": 3.0991187349604528,
+    "r": 2,
+    "dir": 1.963741720681664,
+    "halfAngle": 0.39269908169872414,
+    "from": 721,
+    "until": 721
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": 1.3770173910819263,
+    "y": 3.008358531864374,
+    "w": 18,
+    "h": 10.125
+   },
+   "knight": {
+    "x": 1.3765036364552459,
+    "y": 3.363711457183488
+   },
+   "cameraStepL": [
+    0.05086206476885269,
+    0.046145294145818916
+   ],
+   "knightStepL": [
+    0.04714045207910322,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 727,
+   "step": 747,
+   "listed": false,
+   "shape": {
+    "id": 38,
+    "kind": "sector",
+    "x": 1.2861370780237076,
+    "y": 3.0991187349604528,
+    "r": 2,
+    "dir": 1.963741720681664,
+    "halfAngle": 0.39269908169872414,
+    "from": 721,
+    "until": 721
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": 1.4275534769492664,
+    "y": 3.0545909926545938,
+    "w": 18,
+    "h": 10.125
+   },
+   "knight": {
+    "x": 1.423644088534349,
+    "y": 3.410851909262591
+   },
+   "cameraStepL": [
+    0.05053608586734004,
+    0.04623246079021959
+   ],
+   "knightStepL": [
+    0.04714045207910322,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 728,
+   "step": 748,
+   "listed": false,
+   "shape": {
+    "id": 38,
+    "kind": "sector",
+    "x": 1.2861370780237076,
+    "y": 3.0991187349604528,
+    "r": 2,
+    "dir": 1.963741720681664,
+    "halfAngle": 0.39269908169872414,
+    "from": 721,
+    "until": 721
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": 1.4777921366563622,
+    "y": 3.1009029850961722,
+    "w": 18,
+    "h": 10.125
+   },
+   "knight": {
+    "x": 1.4707845406134523,
+    "y": 3.4579923613416943
+   },
+   "cameraStepL": [
+    0.050238659707095845,
+    0.046311992441578465
+   ],
+   "knightStepL": [
+    0.04714045207910322,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 729,
+   "step": 749,
+   "listed": false,
+   "shape": {
+    "id": 38,
+    "kind": "sector",
+    "x": 1.2861370780237076,
+    "y": 3.0991187349604528,
+    "r": 2,
+    "dir": 1.963741720681664,
+    "halfAngle": 0.39269908169872414,
+    "from": 721,
+    "until": 721
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": 1.5277594219880395,
+    "y": 3.147287542950947,
+    "w": 18,
+    "h": 10.125
+   },
+   "knight": {
+    "x": 1.5179249926925555,
+    "y": 3.5051328134207975
+   },
+   "cameraStepL": [
+    0.04996728533167727,
+    0.04638455785477458
+   ],
+   "knightStepL": [
+    0.04714045207910322,
+    0.04714045207910322
+   ]
+  },
+  {
+   "line": "frost",
+   "look": "mutation_frost",
+   "stage": 1,
+   "starter": "longbow",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 730,
+   "step": 750,
+   "listed": false,
+   "shape": {
+    "id": 38,
+    "kind": "sector",
+    "x": 1.2861370780237076,
+    "y": 3.0991187349604528,
+    "r": 2,
+    "dir": 1.963741720681664,
+    "halfAngle": 0.39269908169872414,
+    "from": 721,
+    "until": 721
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": 1.5774791028333683,
+    "y": 3.1937383101588828,
+    "w": 18,
+    "h": 10.125
+   },
+   "knight": {
+    "x": 1.5650654447716588,
+    "y": 3.5522732654999007
+   },
+   "cameraStepL": [
+    0.04971968084532885,
+    0.04645076720793595
+   ],
+   "knightStepL": [
+    0.04714045207910322,
+    0.04714045207910322
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "tick": 720,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    958.3,
+    591.2
+   ],
+   "pxPerL": 106.66666666666667,
+   "statedReachPx": 213.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    0.1,
+    7.1
+   ],
+   "knightStepPx": [
+    0.0,
+    7.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    2.7,
+    -13.7
+   ],
+   "cutPx": [
+    643,
+    428,
+    1121,
+    967
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 721,
+   "listedByTheRules": true,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    958.2,
+    584.1
+   ],
+   "pxPerL": 106.66666666666667,
+   "statedReachPx": 213.3,
+   "pxThatDifferAtAll": 974,
+   "pxSeen": 454,
+   "pxSeenInsideTheStatedShape": 308,
+   "sumOfChange": 14977,
+   "greatestChangeOf255": 91,
+   "cameraStepPx": [
+    -2.8,
+    6.5
+   ],
+   "knightStepPx": [
+    -2.7,
+    6.6
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    2.7,
+    -6.6
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.435,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.052,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.074,
+   "shareOfTheSeenPxInsideTheStatedShape": 0.678,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -29.3,
+    41.2
+   ],
+   "cutPx": [
+    643,
+    421,
+    1121,
+    960
+   ],
+   "shareOfTheStrongestTick": 0.015
+  },
+  {
+   "tick": 722,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    961.0,
+    577.5
+   ],
+   "pxPerL": 106.66666666666667,
+   "statedReachPx": 213.3,
+   "pxThatDifferAtAll": 14920,
+   "pxSeen": 13431,
+   "pxSeenInsideTheStatedShape": 13254,
+   "sumOfChange": 842340,
+   "greatestChangeOf255": 98,
+   "cameraStepPx": [
+    -2.8,
+    6.6
+   ],
+   "knightStepPx": [
+    -2.7,
+    6.6
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    0.0,
+    0.0
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.987,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.065,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.437,
+   "shareOfTheSeenPxInsideTheStatedShape": 0.987,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -61.0,
+    136.8
+   ],
+   "cutPx": [
+    646,
+    415,
+    1124,
+    954
+   ],
+   "shareOfTheStrongestTick": 0.85
+  },
+  {
+   "tick": 723,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    963.9,
+    571.0
+   ],
+   "pxPerL": 106.66666666666667,
+   "statedReachPx": 213.3,
+   "pxThatDifferAtAll": 15168,
+   "pxSeen": 13754,
+   "pxSeenInsideTheStatedShape": 13474,
+   "sumOfChange": 986487,
+   "greatestChangeOf255": 106,
+   "cameraStepPx": [
+    -2.8,
+    6.6
+   ],
+   "knightStepPx": [
+    -2.7,
+    6.6
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -2.7,
+    6.6
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.989,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.063,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.426,
+   "shareOfTheSeenPxInsideTheStatedShape": 0.98,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -60.7,
+    136.4
+   ],
+   "cutPx": [
+    649,
+    408,
+    1127,
+    947
+   ],
+   "shareOfTheStrongestTick": 0.996
+  },
+  {
+   "tick": 724,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    966.7,
+    564.4
+   ],
+   "pxPerL": 106.66666666666667,
+   "statedReachPx": 213.3,
+   "pxThatDifferAtAll": 15272,
+   "pxSeen": 13807,
+   "pxSeenInsideTheStatedShape": 13614,
+   "sumOfChange": 990806,
+   "greatestChangeOf255": 107,
+   "cameraStepPx": [
+    5.5,
+    4.9
+   ],
+   "knightStepPx": [
+    5.0,
+    5.0
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -5.4,
+    13.1
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.989,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.061,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.429,
+   "shareOfTheSeenPxInsideTheStatedShape": 0.986,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -60.6,
+    137.1
+   ],
+   "cutPx": [
+    652,
+    401,
+    1130,
+    940
+   ],
+   "shareOfTheStrongestTick": 1.0
+  },
+  {
+   "tick": 725,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    961.2,
+    559.5
+   ],
+   "pxPerL": 106.66666666666667,
+   "statedReachPx": 213.3,
+   "pxThatDifferAtAll": 15100,
+   "pxSeen": 13466,
+   "pxSeenInsideTheStatedShape": 13357,
+   "sumOfChange": 747121,
+   "greatestChangeOf255": 85,
+   "cameraStepPx": [
+    5.5,
+    4.9
+   ],
+   "knightStepPx": [
+    5.0,
+    5.0
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -0.4,
+    18.2
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.988,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.059,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.454,
+   "shareOfTheSeenPxInsideTheStatedShape": 0.992,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -61.8,
+    142.7
+   ],
+   "cutPx": [
+    646,
+    397,
+    1124,
+    936
+   ],
+   "shareOfTheStrongestTick": 0.754
+  },
+  {
+   "tick": 726,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    955.7,
+    554.6
+   ],
+   "pxPerL": 106.66666666666667,
+   "statedReachPx": 213.3,
+   "pxThatDifferAtAll": 14940,
+   "pxSeen": 12691,
+   "pxSeenInsideTheStatedShape": 12620,
+   "sumOfChange": 525872,
+   "greatestChangeOf255": 69,
+   "cameraStepPx": [
+    5.4,
+    4.9
+   ],
+   "knightStepPx": [
+    5.0,
+    5.0
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    4.6,
+    23.2
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.984,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.058,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.483,
+   "shareOfTheSeenPxInsideTheStatedShape": 0.994,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -63.5,
+    148.7
+   ],
+   "cutPx": [
+    641,
+    392,
+    1119,
+    931
+   ],
+   "shareOfTheStrongestTick": 0.531
+  },
+  {
+   "tick": 727,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    950.3,
+    549.7
+   ],
+   "pxPerL": 106.66666666666667,
+   "statedReachPx": 213.3,
+   "pxThatDifferAtAll": 11237,
+   "pxSeen": 9212,
+   "pxSeenInsideTheStatedShape": 9212,
+   "sumOfChange": 341159,
+   "greatestChangeOf255": 52,
+   "cameraStepPx": [
+    5.4,
+    4.9
+   ],
+   "knightStepPx": [
+    5.0,
+    5.0
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    9.6,
+    28.2
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.978,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.621,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.647,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -65.7,
+    154.9
+   ],
+   "cutPx": [
+    635,
+    387,
+    1113,
+    926
+   ],
+   "shareOfTheStrongestTick": 0.344
+  },
+  {
+   "tick": 728,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    944.9,
+    544.7
+   ],
+   "pxPerL": 106.66666666666667,
+   "statedReachPx": 213.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    5.4,
+    4.9
+   ],
+   "knightStepPx": [
+    5.0,
+    5.0
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    14.7,
+    33.3
+   ],
+   "cutPx": [
+    630,
+    382,
+    1108,
+    921
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 729,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    939.6,
+    539.8
+   ],
+   "pxPerL": 106.66666666666667,
+   "statedReachPx": 213.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    5.3,
+    4.9
+   ],
+   "knightStepPx": [
+    5.0,
+    5.0
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    19.7,
+    38.3
+   ],
+   "cutPx": [
+    625,
+    377,
+    1103,
+    916
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 730,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    934.2,
+    534.9
+   ],
+   "pxPerL": 106.66666666666667,
+   "statedReachPx": 213.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    5.3,
+    5.0
+   ],
+   "knightStepPx": [
+    5.0,
+    5.0
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    24.7,
+    43.3
+   ],
+   "cutPx": [
+    619,
+    372,
+    1097,
+    911
+   ],
+   "shareOfTheStrongestTick": 0.0
+  }
+ ],
+ "theTwoDifferOnTicks": [
+  721,
+  722,
+  723,
+  724,
+  725,
+  726,
+  727
+ ],
+ "oneRun": true,
+ "leastPxBetweenTwoCutsWith": 234777,
+ "leaf": {
+  "file": "Dusk Knight - The frosts breath at stage 1, every tick of one from 720, with and without, Borderland Keep level 1, the computer, the page of 56e20bc4 - main c8fa7029 - 5442x2160.jpg",
+  "bytes": 2374090
+ },
+ "faults": "(1) ONE THING READS AS ANOTHER: the breath reads as a flat patch of pale blue-green laid on the ground, a stain or a wet cloth, not as cold air with ice in it; nothing in it stands up from the ground or moves across the stills. (2) VISIBLE SEAM OR EDGE: the patch is cut straight along the two sides of the rules' cone and along its arc: a wedge with ruled sides. (3) EMPTY OR UNFINISHED AREA: the part of the cone nearest the mount is bare (THE NEAR END above) and the puff the painter lays at the mount is hardly found here; the cone starts at the knight's ground point along the way he rides, while the mount's picture faces left or right: here he rides down, and the patch lies a body's length under the mount, not at his head, and does not read as his breath (the manager's BUILD-56, STATED: \"IT IS SEEN TO LEAVE THE MOUNT'S HEAD\"). (4) FLICKER OR POP: next to nothing on the rules' own tick, whole one tick later, thinner over the last three ticks and gone: on stills it is a patch set down; whether it reads as a gust at the game's pace wants a film, which this leaf is not. NO FAULT FOUND in its reach: it ends at the edge of the shape that acts and stays inside it. A PLAYER MEETS IT IN THE FIRST MINUTE with a weapon of the Frost line (the Longbow, the Frost Horn, the Rime Glaive), every four seconds: said to the lead in one line at once. NOT ON THIS LEAF: a film; the iPad and the sideways phone; the stages 2 and 3; a breath over a crowd or inside a danger mark. MY PICK: nothing cured before the look sample, by the guard; BUILD-56 holds a new take in order for it, which wants a line to the lead first."
+}
