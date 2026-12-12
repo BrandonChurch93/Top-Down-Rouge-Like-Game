@@ -40,7 +40,8 @@ const EPS = 1e-6;
 
 const sizes = meta.frames as Record<string, { wL: number; hL: number; px: number[] }>;
 const nameOf = (d: FloorPart): string => d.frame.slice(PART.length + 1);
-const kindOf = (name: string): (typeof DECALS)[number] | undefined => DECALS.find((k) => k.frames.includes(name) || (k.lots === true && k.frames.some((f) => name.startsWith(`${f}_p`))));
+// a lot's pictures are its group's pieces (`<group>_p<n>`) and the joints of two of them (`<group>_j<u>_<v>`: pieces.py, joints_of; row O2869)
+const kindOf = (name: string): (typeof DECALS)[number] | undefined => DECALS.find((k) => k.frames.includes(name) || (k.lots === true && k.frames.some((f) => name.startsWith(`${f}_p`) || name.startsWith(`${f}_j`))));
 /** How many px of the sharpest window one px of the frame as it was cut covers, at a start: over 1 is drawn larger than cut. */
 const over = (d: FloorPart, start: number): number => ((Math.abs(d.sx) / sizes[nameOf(d)]!.wL) * SHARPEST) / meta.pxPerL / start;
 /** The greatest share of its painted sides a kind is laid at (look.ts, `sizes`; none: as painted). */

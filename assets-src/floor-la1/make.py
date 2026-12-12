@@ -303,7 +303,8 @@ def build():
         # (the group as the lay draws it: the box the pack keeps, at its own px; so a piece is drawn at its own px too)
         gb = kept_box(files[name + '.png'], False)
         parted.append(lots_of_pieces.cut(name, np.asarray(out), (gb[2] - gb[0]) / px_per_l, (gb[3] - gb[1]) / px_per_l, px_per_l))
-        for row in parted[-1]['pieces']:
+        # ... and its joints, the dark between two pieces, which a lot lays where it holds both (pieces.py, A SHORT FACE)
+        for row in parted[-1]['pieces'] + parted[-1]['joints']:
             piece = Image.fromarray(row.pop('px'), 'RGBA'); came[row['frame']] = came[name]
             files[row['frame'] + '.png'] = png_bytes(piece); sizes[row['frame']] = [piece.width, piece.height]
     # The lots and their order (pieces.py): the windows' sizes in L with the whole field in view, from the same data as the sharpest window's.
@@ -359,7 +360,9 @@ def build():
         'quiet': {'share': QUIET, 'fine_px': QUIET_FINE_PX, 'suffix': QUIET_SUFFIX, 'body_alpha': QUIET_BODY, 'pieces': quiets},
         # the paving's lots (pieces.py): the picks, each group's pieces (their slabs, which touch), the lots in their row and the row's two steps a cell
         'lots': {'pick': lots_of_pieces.PICK, 'cellL': lots_of_pieces.PICK['cell_l'], 'step': lot_step, 'again_weight': round(lot_weight, 6), 'outline': lot_outline,
-                 'groups': {g['group']: {'slabs': g['slabs'], 'touch': g['touch'], 'pieces': [{'frame': p['frame'], 'slabs': p['slabs'], 'paint_px': p['paint_px']} for p in g['pieces']]} for g in parted},
+                 'groups': {g['group']: {'slabs': g['slabs'], 'touch': g['touch'], 'pieces': [{'frame': p['frame'], 'slabs': p['slabs'], 'paint_px': p['paint_px']} for p in g['pieces']],
+                                           # its joints: the picture of each and the two pieces it lies between (their numbers from 0)
+                                           'joints': [{'frame': j['frame'], 'of': j['of']} for j in g['joints']]} for g in parted},
                  'row': [{'group': l['group'], 'pieces': l['pieces'], 'slabs': l['slabs'], 'paintL2': round(l['paint_l2'], 6), 'wL': round(l['wL'], 6), 'hL': round(l['hL'], 6),
                           'like': lot_like[i], 'parts': [{'frame': q['frame'], 'wL': round(q['wL'], 6), 'hL': round(q['hL'], 6), 'xL': round(q['xL'], 6), 'yL': round(q['yL'], 6)} for q in l['parts']]} for i, l in enumerate(lot_row)]},
         'source_px_per_L': {'flowers': round(flowers_px_per_l, 3), 'stones of sheet 2': round(slab2_px_per_l, 3), 'paving of sheet 6': round(slab6_px_per_l, 3), 'wear (the worn ground at its own pixels)': round(px_per_l, 3)},

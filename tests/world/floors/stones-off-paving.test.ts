@@ -21,8 +21,8 @@ import { SUMS_MS } from './limits';
 
 const short = (frame: string): string => frame.slice(PART.length + 1);
 const STONES = /^stones_[a-z_]+$/;
-/** A picture of paving as the field lays it: a piece of a lot, or a whole group that is a lot by itself. */
-const PIECE = /^paving_[a-z](_p\d+)?$/;
+/** A picture of paving as the field lays it: a piece of a lot, a joint between two pieces of a lot (assets-src/floor-la1/pieces.py, A SHORT FACE; row O2869), or a whole group that is a lot by itself. */
+const PIECE = /^paving_[a-z](_p\d+|_j\d+_\d+)?$/;
 /** A picture's box as laid, in L: its two sides turned by its lean (the lay's own sum for a decal's box, layout.ts spotOf). */
 const box = (p: FloorPart): { x: number; y: number; wide: number; high: number } => {
   const w = Math.abs(p.sx), h = Math.abs(p.sy), cos = Math.abs(Math.cos(p.rot)), sin = Math.abs(Math.sin(p.rot));

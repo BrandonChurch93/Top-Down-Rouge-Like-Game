@@ -12,8 +12,8 @@ import { DECALS, type DecalKind } from '../../../src/world/floors/look';
 
 /** A frame's name without its part. */
 export const short = (frame: string): string => frame.slice(PART.length + 1);
-/** A picture of paving as the field lays it: a piece of a lot, or a whole group that is a lot by itself. */
-export const FIELD_PAVING = /^paving_[a-z](_p\d+)?$/;
+/** A picture of paving as the field lays it: a piece of a lot, a joint between two pieces of a lot (assets-src/floor-la1/pieces.py, A SHORT FACE; row O2869), or a whole group that is a lot by itself. */
+export const FIELD_PAVING = /^paving_[a-z](_p\d+|_j\d+_\d+)?$/;
 /** Any picture of paving: the field's, and a deck's own (look.ts, DECK: the quiet twins). */
 export const PAVING = /^paving_/;
 /** The kinds the lead ruled off the paving, by the row's own names (look.ts, DECALS). */

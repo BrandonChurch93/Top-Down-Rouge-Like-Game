@@ -193,7 +193,8 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
   const LAID = lotsIn(0, 0, BIG, BIG, 'high');
   const AT_LOT = new Set(LAID.map((l) => `${l.x},${l.y}`));
   const nameOf = (d: FloorPart): string => d.frame.slice(PART.length + 1);
-  const kindOf = (name: string): (typeof DECALS)[number] | undefined => DECALS.find((k) => k.frames.includes(name) || (k.lots === true && k.frames.some((f) => name.startsWith(`${f}_p`))));
+  // a lot's pictures are its group's pieces (`<group>_p<n>`) and the joints of two of them (`<group>_j<u>_<v>`: pieces.py, joints_of; row O2869)
+  const kindOf = (name: string): (typeof DECALS)[number] | undefined => DECALS.find((k) => k.frames.includes(name) || (k.lots === true && k.frames.some((f) => name.startsWith(`${f}_p`) || name.startsWith(`${f}_j`))));
   /** A kind's decals: its lots, or its pictures. */
   const laidOf = (kind: (typeof DECALS)[number]): { x: number; y: number; wide: number; high: number }[] =>
     kind.lots ? LAID : all.filter((d) => kind.frames.includes(nameOf(d))).map((d) => ({ x: d.x, y: d.y, wide: Math.abs(d.sx), high: d.sy }));
@@ -452,8 +453,8 @@ describe('a Bridge\'s deck: the paving laid denser between the two walls, by scr
   const deck = { y0: -half, y1: half };
   const LONG = 40 * TILE_L;
   const paving = DECALS.find((k) => k.name === 'paving')!;
-  // the field's row lies as lots of the six groups' pieces (look.ts, `lots`): a piece is paving too
-  const isPaving = (d: FloorPart): boolean => { const f = d.frame.slice(PART.length + 1); return paving.frames.includes(f) || DECK['paving']!.frames.includes(f) || paving.frames.some((g) => f.startsWith(`${g}_p`)); };
+  // the field's row lies as lots of the six groups' pieces (look.ts, `lots`): a piece is paving too, and so is a joint of two pieces (pieces.py, joints_of; row O2869)
+  const isPaving = (d: FloorPart): boolean => { const f = d.frame.slice(PART.length + 1); return paving.frames.includes(f) || DECK['paving']!.frames.includes(f) || paving.frames.some((g) => f.startsWith(`${g}_p`) || f.startsWith(`${g}_j`)); };
   const size = (d: FloorPart): { w: number; h: number } => { const f = (meta.frames as Record<string, { wL: number; hL: number }>)[d.frame.slice(PART.length + 1)]!; return { w: f.wL, h: f.hL }; };
   const onDeck = decals(0, 0, LONG, 4 * half, 1, [], deck);
   const onField = decals(0, 0, LONG, 4 * half, 1);
