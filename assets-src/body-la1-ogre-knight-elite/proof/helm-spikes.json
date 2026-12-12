@@ -1,0 +1,454 @@
+{
+ "made": "assets-src/body-la1-ogre-knight-elite/helm-spikes-proof.py --sheet",
+ "seed": 20261202,
+ "every": 3,
+ "zoom": 4,
+ "source": {
+  "cutOfTheSource": [
+   560,
+   80,
+   738,
+   232
+  ],
+  "layers": [
+   "crest/nohead/windup-1.png",
+   "crest/head/windup-1.png"
+  ],
+  "place": [
+   [
+    [
+     636,
+     118
+    ],
+    [
+     700,
+     118
+    ],
+    [
+     700,
+     175
+    ],
+    [
+     680,
+     181
+    ],
+    [
+     672,
+     185
+    ],
+    [
+     664,
+     189
+    ],
+    [
+     650,
+     191
+    ],
+    [
+     636,
+     194
+    ]
+   ]
+  ]
+ },
+ "stages": {
+  "before": {
+   "stills": "out/work/bodies/windup-height/after",
+   "tree": "TREE: 20814898979e664209151af23a4b0573bd3f18b4, with 13 uncommitted file(s) of src/ or assets-src/",
+   "floors": {
+    "phoneUpright": {
+     "palest": {
+      "atPx": [
+       348,
+       0
+      ],
+      "sidePx": 349,
+      "luminance": 0.24899355126189252
+     },
+     "darkest": {
+      "atPx": [
+       609,
+       1566
+      ],
+      "sidePx": 349,
+      "luminance": 0.2061416306166437
+     }
+    },
+    "wide": {
+     "palest": {
+      "atPx": [
+       1296,
+       216
+      ],
+      "sidePx": 290,
+      "luminance": 0.25254739607208515
+     },
+     "darkest": {
+      "atPx": [
+       144,
+       0
+      ],
+      "sidePx": 290,
+      "luminance": 0.20246123331144827
+     }
+    }
+   }
+  },
+  "after": {
+   "stills": "out/work/bodies/helm-spikes/after",
+   "tree": "TREE: 7d719412d38bcf5bc1fb0a43cc32e7a87ef1a835, with 8 uncommitted file(s) of src/ or assets-src/",
+   "floors": {
+    "phoneUpright": {
+     "palest": {
+      "atPx": [
+       348,
+       0
+      ],
+      "sidePx": 349,
+      "luminance": 0.24899355126189252
+     },
+     "darkest": {
+      "atPx": [
+       609,
+       1566
+      ],
+      "sidePx": 349,
+      "luminance": 0.2061416306166437
+     }
+    },
+    "wide": {
+     "palest": {
+      "atPx": [
+       1296,
+       216
+      ],
+      "sidePx": 290,
+      "luminance": 0.25254739607208515
+     },
+     "darkest": {
+      "atPx": [
+       144,
+       0
+      ],
+      "sidePx": 290,
+      "luminance": 0.20246123331144827
+     }
+    }
+   }
+  }
+ },
+ "windows": {
+  "phoneUpright": {
+   "pxPerL": 128.5889229720473,
+   "zoom": 0.75,
+   "stills": [
+    "idle, key 1",
+    "tell 0, key 1",
+    "tell 3, key 1",
+    "tell 6, key 1",
+    "tell 9, key 1",
+    "tell 12, key 1",
+    "tell 15, key 1",
+    "tell 18, key 2"
+   ],
+   "cutAtTheHead": [
+    157,
+    20,
+    244,
+    92
+   ],
+   "beforeAndAfterDiffer": [
+    {
+     "floor": "palest",
+     "still": "idle, key 1",
+     "cured": false,
+     "differPx": 90,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "palest",
+     "still": "tell 0, key 1",
+     "cured": true,
+     "differPx": 116,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "palest",
+     "still": "tell 3, key 1",
+     "cured": true,
+     "differPx": 1226,
+     "byMoreThanSeenPx": 138,
+     "mostOf255": 109
+    },
+    {
+     "floor": "palest",
+     "still": "tell 6, key 1",
+     "cured": true,
+     "differPx": 1456,
+     "byMoreThanSeenPx": 228,
+     "mostOf255": 208
+    },
+    {
+     "floor": "palest",
+     "still": "tell 9, key 1",
+     "cured": true,
+     "differPx": 1793,
+     "byMoreThanSeenPx": 303,
+     "mostOf255": 197
+    },
+    {
+     "floor": "palest",
+     "still": "tell 12, key 1",
+     "cured": true,
+     "differPx": 2028,
+     "byMoreThanSeenPx": 406,
+     "mostOf255": 188
+    },
+    {
+     "floor": "palest",
+     "still": "tell 15, key 1",
+     "cured": true,
+     "differPx": 2037,
+     "byMoreThanSeenPx": 427,
+     "mostOf255": 178
+    },
+    {
+     "floor": "palest",
+     "still": "tell 18, key 2",
+     "cured": false,
+     "differPx": 148,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "darkest",
+     "still": "idle, key 1",
+     "cured": false,
+     "differPx": 90,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 0, key 1",
+     "cured": true,
+     "differPx": 113,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 3, key 1",
+     "cured": true,
+     "differPx": 1216,
+     "byMoreThanSeenPx": 142,
+     "mostOf255": 109
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 6, key 1",
+     "cured": true,
+     "differPx": 1456,
+     "byMoreThanSeenPx": 230,
+     "mostOf255": 208
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 9, key 1",
+     "cured": true,
+     "differPx": 1801,
+     "byMoreThanSeenPx": 317,
+     "mostOf255": 197
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 12, key 1",
+     "cured": true,
+     "differPx": 2039,
+     "byMoreThanSeenPx": 415,
+     "mostOf255": 188
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 15, key 1",
+     "cured": true,
+     "differPx": 2035,
+     "byMoreThanSeenPx": 439,
+     "mostOf255": 178
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 18, key 2",
+     "cured": false,
+     "differPx": 138,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    }
+   ]
+  },
+  "wide": {
+   "pxPerL": 106.66666666666667,
+   "zoom": 0.75,
+   "stills": [
+    "idle, key 1",
+    "tell 0, key 1",
+    "tell 3, key 1",
+    "tell 6, key 1",
+    "tell 9, key 1",
+    "tell 12, key 1",
+    "tell 15, key 1",
+    "tell 18, key 2"
+   ],
+   "cutAtTheHead": [
+    130,
+    14,
+    203,
+    76
+   ],
+   "beforeAndAfterDiffer": [
+    {
+     "floor": "palest",
+     "still": "idle, key 1",
+     "cured": false,
+     "differPx": 47,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "palest",
+     "still": "tell 0, key 1",
+     "cured": true,
+     "differPx": 70,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "palest",
+     "still": "tell 3, key 1",
+     "cured": true,
+     "differPx": 1083,
+     "byMoreThanSeenPx": 107,
+     "mostOf255": 117
+    },
+    {
+     "floor": "palest",
+     "still": "tell 6, key 1",
+     "cured": true,
+     "differPx": 1115,
+     "byMoreThanSeenPx": 159,
+     "mostOf255": 185
+    },
+    {
+     "floor": "palest",
+     "still": "tell 9, key 1",
+     "cured": true,
+     "differPx": 1338,
+     "byMoreThanSeenPx": 227,
+     "mostOf255": 194
+    },
+    {
+     "floor": "palest",
+     "still": "tell 12, key 1",
+     "cured": true,
+     "differPx": 1403,
+     "byMoreThanSeenPx": 284,
+     "mostOf255": 191
+    },
+    {
+     "floor": "palest",
+     "still": "tell 15, key 1",
+     "cured": true,
+     "differPx": 1459,
+     "byMoreThanSeenPx": 310,
+     "mostOf255": 194
+    },
+    {
+     "floor": "palest",
+     "still": "tell 18, key 2",
+     "cured": false,
+     "differPx": 97,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "darkest",
+     "still": "idle, key 1",
+     "cured": false,
+     "differPx": 47,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 0, key 1",
+     "cured": true,
+     "differPx": 70,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 3, key 1",
+     "cured": true,
+     "differPx": 1071,
+     "byMoreThanSeenPx": 103,
+     "mostOf255": 117
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 6, key 1",
+     "cured": true,
+     "differPx": 1084,
+     "byMoreThanSeenPx": 163,
+     "mostOf255": 185
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 9, key 1",
+     "cured": true,
+     "differPx": 1326,
+     "byMoreThanSeenPx": 230,
+     "mostOf255": 194
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 12, key 1",
+     "cured": true,
+     "differPx": 1388,
+     "byMoreThanSeenPx": 292,
+     "mostOf255": 191
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 15, key 1",
+     "cured": true,
+     "differPx": 1449,
+     "byMoreThanSeenPx": 313,
+     "mostOf255": 185
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 18, key 2",
+     "cured": false,
+     "differPx": 99,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    }
+   ]
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The tougher Ogre-Knight's cheek spikes ride with his head, wind-up key 1, before and after, main e6621f0f - 2140x4966.jpg",
+  "bytes": 2943074
+ },
+ "eye": [
+  "WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (the painter's word after a look at this sheet at its full size, cut in four strips, and at the upright phone's stills of ticks 9 to 15 of the tell on both floors as the sheet enlarges them; Dec 12, 2026, 9:31 AM MT; no measure, no number given: the comparison sets do not exist):",
+  "(1) empty or unfinished area: BEFORE, from tick 9 to tick 15 of the tell a flat brown patch with half a spike's studs stands in the air right of the face, on both floors; AFTER it is gone on both floors and the floor shows there, outside the body's rim. Whether it is closed is a fresh reviewer's word, not the painter's (kit/FAULTS.md, Who closes).",
+  "(2) stretched or smeared surface: under the chin, between the face and the shield's upper edge, a soft dark smear stands where the body was filled behind the head, BEFORE and AFTER alike. Not of this row; it goes into the painter's record.",
+  "(3) visible seam or edge: AFTER the rim runs unbroken round the helm and the snout on both floors; at the helm's top a small dark step shows in the rim at tick 15, BEFORE and AFTER alike.",
+  "(4) flicker or pop: the step from key 1 to key 2 at tick 18 stays as it was (row O3336's sheet); not of this row.",
+  "NOT LOOKED AT enlarged: the iPad and the sideways phone (not on this sheet); the computer's window but at its own size; the strike, the recovery and the death; the flash, the frozen and the dead forms of the key in the game (their layers are made by the same script, their stills are not on the sheet); the tell at speed (no film made)."
+ ]
+}

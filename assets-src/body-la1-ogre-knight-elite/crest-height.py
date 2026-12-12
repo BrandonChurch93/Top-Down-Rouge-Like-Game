@@ -38,8 +38,9 @@ def main():
             at = lambda x, y: [round(now[0] + (x - old[0]) * sx), round(now[1] + (y - old[1]) * sy)]
             cx, cy, rx, ry, *lean = crest['heads'][key]
             crest['heads'][key] = [*at(cx, cy), round(rx * sx), round(ry * sy), *lean]
-            if key in crest.get('stays', {}):
-                crest['stays'][key] = [[at(x, y) for x, y in corners] for corners in crest['stays'][key]]
+            for what in ('stays', 'rides'):
+                if key in crest.get(what, {}):
+                    crest[what][key] = [[at(x, y) for x, y in corners] for corners in crest[what][key]]
             moved += 1
             print(f'crest-height: {key}: box {old} to {now}; oval {[cx, cy, rx, ry, *lean]} to {crest["heads"][key]}')
         on['keys'][key] = now
