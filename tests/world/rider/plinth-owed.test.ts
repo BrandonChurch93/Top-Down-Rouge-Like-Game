@@ -3,6 +3,9 @@
 // register that names what is missing on the plinth (the hooves' picture stands in no pack and is bound nowhere, by
 // your own line), red first, so the paint is one step the hour the sample is back"). The list and the recipe lie in
 // `assets-src/rider/plinth/owed.json`, the words of the one take in `assets-src/rider/prompts/t13_left_side.txt`.
+// ADDED Dec 12, 2026, on the keeper's line of 1:33 AM MT (floor reader 2's measure: the arrows of the Loadout turn
+// nothing): what each stop needs (painted, a script, a take), the words of the one take of a first look in
+// `assets-src/rider/prompts/t14_turn_first_look.txt`, and what the binder says of the turn today.
 // NO TAKE AND NO PICTURE IS MADE HERE: under the guard nothing new is painted before Brandon has approved the look
 // sample. The first group holds the list and the recipe as they are written. The second group is WANTED, NOT SO
 // TODAY: each of its tests is marked to fail and has its row in tests/tools/skips.list.ts; the day a thing stands,
@@ -38,7 +41,12 @@ interface Owed {
     byScript: { take: string; mirrored: string[]; knight: { file: string; sha256: string; marks: string }; lance: { cutFrom: string; sha256: string } };
     byTake: { take: string; prompt: string; tool: string; model: string; background: string; passedIn: Passed[] };
   };
-  stops: { row: string; source: { file: string; reads: string }; lacks: string; list: { stop: string; file: string }[] };
+  stops: {
+    row: string; source: { file: string; reads: string }; lacks: string; list: { stop: string; file: string; by: string; script?: string }[];
+    today: { file: string; says: string; measured: string }; order: string; fit: string; waits: string;
+    firstLook: { take: string; prompt: string; tool: string; model: string; background: string; passedIn: Passed[]; kept: string };
+    takes: { after: string; each: string; words: string; count: string };
+  };
 }
 const owed = json<Owed>(`${AT}/owed.json`);
 const first = json<{ file: string; width: number; height: number; sha256: string; looks: string; keys: Record<string, string> }>(`${AT}/plinth.json`);
@@ -47,6 +55,17 @@ const pack = json<{ pictures: Record<string, string>; sheets: { name: string }[]
 const WHOLE_TURN_DEG = 360;
 /** The model no take may name (the lead's rule of the pictures). */
 const NEVER = 'seedream_5';
+/** The ways a stop's picture is made: it stands painted, a script lays it with no take, or a take of its own paints it. */
+const BY = { painted: 'painted', script: 'script', take: 'take' } as const;
+/** The words of a take name the pictures passed in by their place, `Image 1 ` on: each place is named and none beyond. */
+const countsItsPictures = (words: string, passedIn: Passed[]): void => {
+  for (let n = 1; n <= passedIn.length; n += 1) expect(words, `Image ${n}`).toContain(`Image ${n} `);
+  expect(words).not.toContain(`Image ${passedIn.length + 1} `);
+  for (const p of passedIn) {
+    if (p.sha256 !== undefined) expect(sha(p.file), p.file).toBe(p.sha256);
+    else expect((p.gitBlob ?? p.made ?? '').length, p.file).toBeGreaterThan(0);
+  }
+};
 /** How many stops a whole turn has, by the step the screens' data names for one tap of an arrow. */
 const stopsOfTheTurn = (): number => {
   const step = new RegExp(owed.stops.source.reads).exec(read(owed.stops.source.file).toString('utf8'));
@@ -105,13 +124,40 @@ describe('what the knight on the plinth lacks: the list and the recipe, held as 
 
   it('passes into that take the pictures its words count, and each one that stands today is its file byte for byte', () => {
     const take = owed.secondSide.byTake;
-    const words = read(take.prompt).toString('utf8');
-    for (let n = 1; n <= take.passedIn.length; n += 1) expect(words, `Image ${n}`).toContain(`Image ${n} `);
-    expect(words).not.toContain(`Image ${take.passedIn.length + 1} `);
-    for (const p of take.passedIn) {
-      if (p.sha256 !== undefined) expect(sha(p.file), p.file).toBe(p.sha256);
-      else expect((p.gitBlob ?? p.made ?? '').length, p.file).toBeGreaterThan(0);
-    }
+    countsItsPictures(read(take.prompt).toString('utf8'), take.passedIn);
+  });
+
+  it('says of today what the binder of the Loadout says of itself: the turn is not shown (the keeper\'s line of Dec 12, 2026, 1:33 AM MT, on floor reader 2\'s measure)', () => {
+    expect(read(owed.stops.today.file).toString('utf8')).toContain(owed.stops.today.says);
+    expect(owed.stops.today.measured.length).toBeGreaterThan(0);
+    for (const said of [owed.secondSide.lacks, owed.stops.lacks]) expect(said).not.toContain('by the mirror');
+  });
+
+  it('says of every stop how its picture is made: the first stands painted, his left side is laid by the script of his second side, every other waits on a take of its own after the first look', () => {
+    const list = owed.stops.list;
+    for (const s of list) expect(Object.values(BY) as string[], s.stop).toContain(s.by);
+    expect(list.filter((s) => s.by === BY.painted).map((s) => s.file)).toEqual([first.file]);
+    const scripted = list.filter((s) => s.by === BY.script);
+    expect(scripted.map((s) => s.file)).toEqual([owed.secondSide.file]);
+    expect(scripted[0]!.script).toBe(owed.secondSide.script);
+    expect(list.filter((s) => s.by === BY.take)).toHaveLength(list.length - 1 - scripted.length);
+    for (const said of [owed.stops.order, owed.stops.fit, owed.stops.waits, owed.stops.takes.after, owed.stops.takes.each, owed.stops.takes.words, owed.stops.takes.count]) expect(said.length).toBeGreaterThan(0);
+  });
+
+  it('holds the words of the one take of a first look at the stops no picture holds, a figure a stop that waits on a take, the tool and the model named and never the forbidden one, on a clear ground, kept out of the game', () => {
+    const look = owed.stops.firstLook;
+    expect(look.take).not.toBe(owed.secondSide.byTake.take);
+    expect(has(look.prompt)).toBe(true);
+    expect(look.tool.length).toBeGreaterThan(0);
+    expect(look.model.length).toBeGreaterThan(0);
+    expect(look.model).not.toBe(NEVER);
+    expect(look.background).toBe('transparent');
+    expect(look.kept.length).toBeGreaterThan(0);
+    const words = read(look.prompt).toString('utf8');
+    const figures = words.split('\n').filter((l) => l.startsWith('- '));
+    expect(figures).toHaveLength(owed.stops.list.filter((s) => s.by === BY.take).length);
+    for (const said of ['STANDING STILL', 'RIGHT hand', 'holds the reins', 'transparent background']) expect(words, said).toContain(said);
+    countsItsPictures(words, look.passedIn);
   });
 });
 
