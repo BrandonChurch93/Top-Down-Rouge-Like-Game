@@ -6,7 +6,7 @@
   "rev": "72872316a2fe81924b5ca302bde942a7a2281723",
   "sha256": "21ac29d4dc658febdd1ac8ab847731f1a999fbdd8da05c8f791927df5d797821"
  },
- "folder": "guide-offer-la1-1-wide-11044-be7fc952",
+ "folder": "guide-offer-la1-1-wide-11044-d380f032",
  "window": "wide",
  "without": "nolight",
  "terms": {
@@ -63,21 +63,21 @@
   },
   "20 css px": {
    "without": {
-    "places": 129,
+    "places": 127,
     "withinOneField_px": 11440,
     "mostFlashes": 6
    },
    "with": {
     "rule28": {
-     "places": 218,
-     "new": 113,
-     "gone": 24,
-     "mostNewInOneAndTheSameSecond": 45,
+     "places": 211,
+     "new": 109,
+     "gone": 25,
+     "mostNewInOneAndTheSameSecond": 43,
      "withinOneField_px": 20320,
      "mostFlashes": 7
     },
     "uptopainting": {
-     "places": 61,
+     "places": 59,
      "new": 12,
      "gone": 80,
      "mostNewInOneAndTheSameSecond": 10,
@@ -85,7 +85,7 @@
      "mostFlashes": 6
     },
     "darkerfield": {
-     "places": 48,
+     "places": 46,
      "new": 10,
      "gone": 91,
      "mostNewInOneAndTheSameSecond": 7,
@@ -96,33 +96,33 @@
   },
   "10 css px": {
    "without": {
-    "places": 6648,
+    "places": 6634,
     "withinOneField_px": 51750,
     "mostFlashes": 12
    },
    "with": {
     "rule28": {
-     "places": 7799,
-     "new": 1440,
-     "gone": 289,
-     "mostNewInOneAndTheSameSecond": 998,
-     "withinOneField_px": 67430,
+     "places": 7792,
+     "new": 1443,
+     "gone": 285,
+     "mostNewInOneAndTheSameSecond": 993,
+     "withinOneField_px": 67070,
      "mostFlashes": 11
     },
     "uptopainting": {
-     "places": 2117,
-     "new": 59,
-     "gone": 4590,
-     "mostNewInOneAndTheSameSecond": 77,
+     "places": 2109,
+     "new": 60,
+     "gone": 4585,
+     "mostNewInOneAndTheSameSecond": 76,
      "withinOneField_px": 37690,
      "mostFlashes": 10
     },
     "darkerfield": {
-     "places": 1290,
-     "new": 31,
-     "gone": 5389,
-     "mostNewInOneAndTheSameSecond": 44,
-     "withinOneField_px": 33460,
+     "places": 1278,
+     "new": 32,
+     "gone": 5388,
+     "mostNewInOneAndTheSameSecond": 43,
+     "withinOneField_px": 33660,
      "mostFlashes": 10
     }
    }
