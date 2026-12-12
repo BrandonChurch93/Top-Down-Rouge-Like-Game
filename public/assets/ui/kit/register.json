@@ -2352,6 +2352,7 @@
       },
       "from": "assets-src/ui-kit/original/cap.bumper.cap.webp",
       "asked_by": [
+        "pause",
         "buy_confirm",
         "controller_lost",
         "outfitter",
@@ -2392,6 +2393,7 @@
       },
       "from": "assets-src/ui-kit/original/cap.round.cap.webp",
       "asked_by": [
+        "pause",
         "banish_confirm",
         "buy_confirm",
         "controller_lost",
@@ -9146,7 +9148,8 @@
       "not_a_part": "references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png",
       "from": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png",
       "asked_by": [
-        "level_up"
+        "level_up",
+        "pause"
       ],
       "hold": "run"
     },
