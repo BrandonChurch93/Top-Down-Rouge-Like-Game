@@ -2,6 +2,44 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 11, 2026, 9:21 PM MT: the words of addendum 053 are read (O3218, the lead's pb81). THE DATA SET MOVES: one string more.
+
+**The order.** The lead's pb81 (9:10 PM): his addendum `kit/addenda/053-a-reserve-the-rules-let-go-is-told-in-one-line.md` stands as one commit over main e6621f0fdf6f2c4562263d43346b18fddb1ead77 on `agent/lead-addendum-053`. Mine, on a head of my own cut over his: the row of `pipeline/addenda-words.where.tsv`, the data made anew by the reader (no letter typed), my own checks each alone, the head handed in to him and to the landing builder.
+
+**This head.** Branch `agent/pipeline_builder-o3218-words`, cut at the lead's commit (1 over main e6621f0f). Two commits of mine:
+
+1. RED 05339493a0a2ecf0eeb8691b5a9e2312c584014b: `tests/data/addenda-words.test.ts`, a fourth test ("leaves no table of words of an addendum unread ..."). On the lead's commit alone: 1 failed, 3 passed of 4.
+2. THE CURE, this commit: 7 paths.
+   - `pipeline/addenda-words.where.tsv`: row 4, three columns (the file's name, the heading `## The words`, the why), as the rows of 038 and 040 stand.
+   - Made anew by `node pipeline/data.mjs` (exit 0, "Dusk Knight data: OK"): `src/data/text.json` (+1 line, the key `run.card.hold_released`), `src/data/text.ts` (+1), `src/data/provenance/text.json` (+21: file `kit/addenda/053-a-reserve-the-rules-let-go-is-told-in-one-line.md`, line 13, heading `## The words`, room 340/11/2), `src/data/MANIFEST.json` (15 lines in, 9 out).
+   - `pipeline/README.md`: 2 lines, the paragraph "The fourth: ...".
+   - This record.
+
+**src/data/MANIFEST.json IS MADE ANEW.** strings 818 to 819; stringsFromAddenda 3 to 4; planFilesRead 84 to 85; dataSetHash c21d8cf6681d... to dfd52753dc57793561fbc237f7481c464fb277f50f05c5a3f5d61b7803d99b57. It clashes in that one file with every other head that moves the data set (mine: 8cab9691 of O3161, a46370cf of O35); at a join the MANIFEST is made anew by `node pipeline/data.mjs`, never merged by hand. No stored ride, no pack and nothing under public/ moves on this head. A stored ride that names the data set wants storing anew after the landing; none was stored anew here.
+
+**Why not the plan file.** The cards' builder first set the row in `game-plan/GAME-PLAN-text.md` (ccc2f926725cda1a81bdee1f36a432ed69702982, later 5f6c8e8dee98e1dea0d68b8d0cb6ca1a2ff99af1). On ccc2f926 `node pipeline/data.mjs --check` read exit 1 (my reading of 8:26 PM): the plan files are the files of `plan.commit` (config/showcase.json). New words come by an addendum and a row of the where-file. The lead wrote the addendum; nothing of the plan file is on this head.
+
+**Checks, each alone, on this tree (9:13 to 9:20 PM).**
+
+| Check | Figure |
+| --- | --- |
+| `node pipeline/data.mjs --check` | exit 0 |
+| `node --test pipeline/tests/` | 501 of 501, exit 0 |
+| `npx tsc --noEmit` | exit 0 |
+| `tests/data/addenda-words.test.ts` | 4 of 4 |
+| vitest, one run: `tests/data` whole, `tests/ui/fit.test.ts`, `tests/ui/fit-measure.test.ts`, `tests/doorways/app-wordings.test.ts`, `tests/page/boot-mark.test.ts`, `tests/tools/parts.test.ts`, `tests/ui/binders/results-first-buy.test.ts` | 155 files, 1,044 of 1,044 |
+
+The node run read my worktree's own uncommitted `pipeline/tests/soundtriggers.test.mjs` (never committed, not on this head); the committed copy of that one file was not run apart.
+
+**NOT RUN.** The whole vitest list; `tests/world/kit/ui_kit.lay.test.ts`; any stored ride; the kit's five checks. Nothing binds the key yet: the cards and chests' builder reads it under `run.card.hold_released`.
+
+**The fit.** The reader judges no fit. `pipeline/README.md` carries my measure of 8:26 PM (75 characters with the longest `{item}`, both lines of 340/11/2); it was not measured anew at this commit.
+
+**Undo.** Remove row 4 of `pipeline/addenda-words.where.tsv`, run `node pipeline/data.mjs`; or revert this commit. The RED then stands red again, as it should while the addendum's table is unread.
+
+**Owed, not begun.** `tests/data/seam-names.test.ts` l.173 to 174 (a comment, on 8cab9691, stale once the sample mapper's 2f6dd86c lands). The owed test and cure of pb55 stay owed.
+
+
 ## Dec 11, 2026, 3:01 AM MT: the banner's sentence is its first sentence alone (O2851, the lead's pb65). THE DATA SET MOVES: one string shorter, `b72d2bc3a41308c6a3e264a84d745f91f56c107f4e702f40383a4e5f05e9b982` to `c21d8cf6681dd23ba6fe28d3f00c177ba70d020527421c5f3b15d64dc40f7750`.
 
 **Why.** STATED (the lead's pb65 of 2:53 AM MT, Dec 11): "turn the pick of the key menu.save.changed in pipeline/words.picks.tsv to its first sentence alone, Saved progress changed., with its rows of pipeline/words-unread.read.tsv, in ONE commit". "Why: the scaffold builders measure of the banner; the plan (H7, game-plan/GAME-PLAN-exact-rules.md l.131) rules the case and gives no words, so the words stay a pick on row O2851." The measure is the scaffold builder's (his mail of 1:48 AM MT, STATED, not measured by me): "the sentence whole is set smaller by the painter in 110 of the banner's 156 carried files; \"Saved progress changed.\" alone fits as today's".
