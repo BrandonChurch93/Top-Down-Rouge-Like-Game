@@ -51,8 +51,8 @@ export function shownView(): ArmouryView {
 export function viewOf(account: Kept, was?: ArmouryView): ArmouryView {
   const made = new Set<string>();
   for (const receipt of Object.values(account.receipts)) {
-    for (const weapon of receipt.evidence?.evolved ?? []) if (weapon in weapons) made.add(evolvedOf(weapon));
-    for (const fusion of receipt.evidence?.fused ?? []) if (fusion in fusions) made.add(fusion);
+    for (const weapon of receipt.evidence?.evolved ?? []) if (Object.hasOwn(weapons, weapon)) made.add(evolvedOf(weapon));
+    for (const fusion of receipt.evidence?.fused ?? []) if (Object.hasOwn(fusions, fusion)) made.add(fusion);
   }
   return {
     wallet: account.gold, revealed: [...(account.revealed ?? [])], made: entries().filter((id) => made.has(id)), bought: [...account.unlocks.weapons],
