@@ -1,0 +1,214 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.lot_O1615.test.ts (4 tests | 1 failed) 418607ms
+   ❯ row O1615: the Title's rider stands on the ground of the painting, on the painted still, in the four windows (4)
+     ✓ his row says where his hooves stand in each family's painting, and carried layouts of each family hold his layer on the Title and beyond it 4ms
+     ✓ O1615 is measured in the 131 cells that hold his layer: his paint is found on the Title in each window, and every cell is either read or shows none of it 3ms
+     × O1615 holds: in no cell his foot is seen more than 2 px over the place his row gives his hooves. MET 10ms
+     ✓ O1615, the Title itself: on no moment of the screen `title`, in no window, his foot is seen more than 2 px over the place of his hooves 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lot_O1615.test.ts > row O1615: the Title's rider stands on the ground of the painting, on the painted still, in the four windows > O1615 holds: in no cell his foot is seen more than 2 px over the place his row gives his hooves. MET
+AssertionError: stands abandon_confirm/abandon wide: his paint is seen in rows 939 to 940, columns 1227 to 1770: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands abandon_confirm/focus_cancel wide: his paint is seen in rows 939 to 940, columns 1227 to 1770: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/cannot_save_not_approved wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/cannot_save_saved_not_approved wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/cannot_save_tooltip_codex_not_approved wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/cannot_save_tooltip_not_approved wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/cannot_save_view_victory_not_approved wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/early_locked wide: his paint is seen in rows 271 to 940, columns 938 to 1846: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/locked_row_tooltip_codex wide: his paint is seen in rows 271 to 940, columns 938 to 1846: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/locked_row_tooltip wide: his paint is seen in rows 271 to 940, columns 938 to 1846: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/other_tab_not_approved wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/other_tab_tooltip_codex_not_approved wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/other_tab_tooltip_not_approved wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/other_tab_view_victory_not_approved wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/saved wide: his paint is seen in rows 271 to 940, columns 938 to 1846: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/second_tab wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/view_victory wide: his paint is seen in rows 271 to 940, columns 938 to 1846: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/view_victory_not_approved wide: his paint is seen in rows 271 to 940, columns 938 to 1846: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands resume_panel/discard_prompt wide: his paint is seen in rows 271 to 940, columns 939 to 1846: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands resume_panel/focus_resume wide: his paint is seen in rows 939 to 940, columns 1224 to 1770: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands resume_panel/incompatible wide: his paint is seen in rows 271 to 940, columns 939 to 1846: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands resume_panel/panel wide: his paint is seen in rows 939 to 940, columns 1224 to 1770: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands save_notices/cannot_save_first_launch wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands save_notices/other_tab_read_only wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands title/first_ride_cannot_save wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands title/first_ride wide: his paint is seen in rows 271 to 940, columns 938 to 1846: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands title/first_ride_other_tab_not_approved wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands title/first_ride_starting wide: his paint is seen in rows 271 to 940, columns 938 to 1846: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands title/focus_ride wide: his paint is seen in rows 271 to 940, columns 938 to 1846: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands title/returning_cannot_save_not_approved wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands title/returning_main wide: his paint is seen in rows 271 to 940, columns 938 to 1846: his foot 0.3 px under the place of his hooves (939.7 of 1080)
+stands title/returning_other_tab_not_approved wide: his paint is seen in rows 323 to 993, columns 938 to 1846: his foot 53.3 px under the place of his hooves (939.7 of 1080)
+stands main_menu/cannot_save_not_approved ipad: his paint is seen in rows 726 to 1398, columns 1062 to 1974: his foot 44.4 px under the place of his hooves (1353.6 of 1536)
+stands main_menu/cannot_save_saved_not_approved ipad: his paint is seen in rows 694 to 1366, columns 1062 to 1974: his foot 12.4 px under the place of his hooves (1353.6 of 1536)
+stands main_menu/cannot_save_tooltip_codex_not_approved ipad: his paint is seen in rows 726 to 1398, columns 1062 to 1974: his foot 44.4 px under the place of his hooves (1353.6 of 1536)
+stands main_menu/cannot_save_tooltip_not_approved ipad: his paint is seen in rows 726 to 1398, columns 1062 to 1974: his foot 44.4 px under the place of his hooves (1353.6 of 1536)
+stands main_menu/cannot_save_view_victory_not_approved ipad: his paint is seen in rows 726 to 1398, columns 1062 to 1974: his foot 44.4 px under the place of his hooves (1353.6 of 1536)
+HANGS main_menu/early_locked ipad: his paint is seen in rows 654 to 1326, columns 1062 to 1974: his foot 27.6 px over the place of his hooves (1353.6 of 1536)
+HANGS main_menu/locked_row_tooltip_codex ipad: his paint is seen in rows 654 to 1326, columns 1062 to 1974: his foot 27.6 px over the place of his hooves (1353.6 of 1536)
+HANGS main_menu/locked_row_tooltip ipad: his paint is seen in rows 654 to 1326, columns 1062 to 1974: his foot 27.6 px over the place of his hooves (1353.6 of 1536)
+stands main_menu/other_tab_not_approved ipad: his paint is seen in rows 726 to 1398, columns 1062 to 1974: his foot 44.4 px under the place of his hooves (1353.6 of 1536)
+stands main_menu/other_tab_tooltip_codex_not_approved ipad: his paint is seen in rows 726 to 1398, columns 1062 to 1974: his foot 44.4 px under the place of his hooves (1353.6 of 1536)
+stands main_menu/other_tab_tooltip_not_approved ipad: his paint is seen in rows 726 to 1398, columns 1062 to 1974: his foot 44.4 px under the place of his hooves (1353.6 of 1536)
+stands main_menu/other_tab_view_victory_not_approved ipad: his paint is seen in rows 726 to 1398, columns 1062 to 1974: his foot 44.4 px under the place of his hooves (1353.6 of 1536)
+HANGS main_menu/saved ipad: his paint is seen in rows 546 to 1218, columns 1062 to 1974: his foot 135.6 px over the place of his hooves (1353.6 of 1536)
+stands main_menu/second_tab ipad: his paint is seen in rows 694 to 1366, columns 1062 to 1974: his foot 12.4 px under the place of his hooves (1353.6 of 1536)
+HANGS main_menu/view_victory ipad: his paint is seen in rows 654 to 1326, columns 1062 to 1974: his foot 27.6 px over the place of his hooves (1353.6 of 1536)
+HANGS main_menu/view_victory_not_approved ipad: his paint is seen in rows 654 to 1326, columns 1062 to 1974: his foot 27.6 px over the place of his hooves (1353.6 of 1536)
+HANGS resume_panel/discard_prompt ipad: his paint is seen in rows 669 to 1326, columns 1067 to 1974: his foot 27.6 px over the place of his hooves (1353.6 of 1536)
+HANGS resume_panel/incompatible ipad: his paint is seen in rows 654 to 1326, columns 1067 to 1974: his foot 27.6 px over the place of his hooves (1353.6 of 1536)
+stands save_notices/cannot_save_first_launch ipad: his paint is seen in rows 424 to 1426, columns 458 to 1974: his foot 72.4 px under the place of his hooves (1353.6 of 1536)
+stands save_notices/other_tab_read_only ipad: his paint is seen in rows 694 to 1366, columns 1062 to 1974: his foot 12.4 px under the place of his hooves (1353.6 of 1536)
+stands title/first_ride_cannot_save ipad: his paint is seen in rows 423 to 1426, columns 404 to 1974: his foot 72.4 px under the place of his hooves (1353.6 of 1536)
+stands title/first_ride ipad: his paint is seen in rows 280 to 1354, columns 417 to 1974: his foot 0.4 px under the place of his hooves (1353.6 of 1536)
+stands title/first_ride_other_tab_not_approved ipad: his paint is seen in rows 424 to 1426, columns 417 to 1974: his foot 72.4 px under the place of his hooves (1353.6 of 1536)
+stands title/first_ride_starting ipad: his paint is seen in rows 682 to 1354, columns 1062 to 1974: his foot 0.4 px under the place of his hooves (1353.6 of 1536)
+stands title/focus_ride ipad: his paint is seen in rows 279 to 1354, columns 417 to 1974: his foot 0.4 px under the place of his hooves (1353.6 of 1536)
+stands title/returning_cannot_save_not_approved ipad: his paint is seen in rows 423 to 1426, columns 417 to 1974: his foot 72.4 px under the place of his hooves (1353.6 of 1536)
+stands title/returning_main ipad: his paint is seen in rows 279 to 1354, columns 417 to 1974: his foot 0.4 px under the place of his hooves (1353.6 of 1536)
+stands title/returning_other_tab_not_approved ipad: his paint is seen in rows 423 to 1426, columns 417 to 1974: his foot 72.4 px under the place of his hooves (1353.6 of 1536)
+HANGS main_menu/cannot_save_not_approved phoneUpright: his paint is seen in rows 1104 to 1764, columns 141 to 1036: his foot 30.9 px over the place of his hooves (1794.9 of 2556)
+HANGS main_menu/cannot_save_tooltip_codex_not_approved phoneUpright: his paint is seen in rows 1104 to 1764, columns 141 to 1036: his foot 30.9 px over the place of his hooves (1794.9 of 2556)
+HANGS main_menu/cannot_save_tooltip_not_approved phoneUpright: his paint is seen in rows 1104 to 1764, columns 141 to 1036: his foot 30.9 px over the place of his hooves (1794.9 of 2556)
+HANGS main_menu/cannot_save_view_victory_not_approved phoneUpright: his paint is seen in rows 1007 to 1596, columns 165 to 1015: his foot 198.9 px over the place of his hooves (1794.9 of 2556)
+HANGS main_menu/early_locked phoneUpright: his paint is seen in rows 966 to 1626, columns 141 to 1036: his foot 168.9 px over the place of his hooves (1794.9 of 2556)
+HANGS main_menu/locked_row_tooltip_codex phoneUpright: his paint is seen in rows 966 to 1626, columns 141 to 1036: his foot 168.9 px over the place of his hooves (1794.9 of 2556)
+HANGS main_menu/locked_row_tooltip phoneUpright: his paint is seen in rows 966 to 1626, columns 141 to 1036: his foot 168.9 px over the place of his hooves (1794.9 of 2556)
+stands main_menu/other_tab_not_approved phoneUpright: his paint is seen in rows 1140 to 1800, columns 141 to 1036: his foot 5.1 px under the place of his hooves (1794.9 of 2556)
+stands main_menu/other_tab_tooltip_codex_not_approved phoneUpright: his paint is seen in rows 1140 to 1800, columns 141 to 1036: his foot 5.1 px under the place of his hooves (1794.9 of 2556)
+stands main_menu/other_tab_tooltip_not_approved phoneUpright: his paint is seen in rows 1140 to 1800, columns 141 to 1036: his foot 5.1 px under the place of his hooves (1794.9 of 2556)
+HANGS main_menu/other_tab_view_victory_not_approved phoneUpright: his paint is seen in rows 1077 to 1627, columns 195 to 985: his foot 167.9 px over the place of his hooves (1794.9 of 2556)
+HANGS main_menu/saved phoneUpright: his paint is seen in rows 548 to 1062, columns 222 to 957: his foot 732.9 px over the place of his hooves (1794.9 of 2556)
+HANGS main_menu/view_victory_not_approved phoneUpright: his paint is seen in rows 855 to 1515, columns 141 to 1036: his foot 279.9 px over the place of his hooves (1794.9 of 2556)
+HANGS main_menu/view_victory phoneUpright: his paint is seen in rows 855 to 1515, columns 141 to 1036: his foot 279.9 px over the place of his hooves (1794.9 of 2556)
+HANGS resume_panel/discard_prompt phoneUpright: his paint is seen in rows 752 to 944, columns 190 to 1036: his foot 850.9 px over the place of his hooves (1794.9 of 2556)
+HANGS resume_panel/incompatible phoneUpright: his paint is seen in rows 751 to 944, columns 188 to 1036: his foot 850.9 px over the place of his hooves (1794.9 of 2556)
+stands save_notices/cannot_save_first_launch phoneUpright: his paint is seen in rows 1273 to 1933, columns 141 to 1036: his foot 138.1 px under the place of his hooves (1794.9 of 2556)
+stands title/first_ride_cannot_save phoneUpright: his paint is seen in rows 1273 to 1933, columns 141 to 1036: his foot 138.1 px under the place of his hooves (1794.9 of 2556)
+stands title/first_ride_other_tab_not_approved phoneUpright: his paint is seen in rows 1309 to 1969, columns 141 to 1036: his foot 174.1 px under the place of his hooves (1794.9 of 2556)
+stands title/first_ride_starting phoneUpright: his paint is seen in rows 1135 to 1795, columns 141 to 1036: his foot 0.1 px under the place of his hooves (1794.9 of 2556)
+stands title/first_ride phoneUpright: his paint is seen in rows 1135 to 1796, columns 141 to 1036: his foot 1.1 px under the place of his hooves (1794.9 of 2556)
+stands title/focus_ride phoneUpright: his paint is seen in rows 1135 to 1796, columns 141 to 1036: his foot 1.1 px under the place of his hooves (1794.9 of 2556)
+stands title/returning_cannot_save_not_approved phoneUpright: his paint is seen in rows 1273 to 1933, columns 141 to 1036: his foot 138.1 px under the place of his hooves (1794.9 of 2556)
+stands title/returning_main phoneUpright: his paint is seen in rows 1135 to 1796, columns 141 to 1036: his foot 1.1 px under the place of his hooves (1794.9 of 2556)
+stands title/returning_other_tab_not_approved phoneUpright: his paint is seen in rows 1309 to 1969, columns 141 to 1036: his foot 174.1 px under the place of his hooves (1794.9 of 2556)
+HANGS abandon_confirm/abandon phoneSideways: his paint is seen in rows 234 to 951, columns 2136 to 2346: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+HANGS abandon_confirm/focus_cancel phoneSideways: his paint is seen in rows 234 to 951, columns 2136 to 2346: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/cannot_save_not_approved phoneSideways: his paint is seen in rows 412 to 951, columns 1476 to 2206: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/cannot_save_saved_not_approved phoneSideways: his paint is seen in rows 412 to 951, columns 1476 to 2206: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/cannot_save_tooltip_codex_not_approved phoneSideways: his paint is seen in rows 412 to 951, columns 1476 to 2206: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/cannot_save_tooltip_not_approved phoneSideways: his paint is seen in rows 412 to 951, columns 1476 to 2206: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/cannot_save_view_victory_not_approved phoneSideways: his paint is seen in rows 412 to 951, columns 1476 to 2206: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/early_locked phoneSideways: his paint is seen in rows 226 to 965, columns 1335 to 2346: his foot 171.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/locked_row_tooltip_codex phoneSideways: his paint is seen in rows 226 to 965, columns 1335 to 2346: his foot 171.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/locked_row_tooltip phoneSideways: his paint is seen in rows 226 to 965, columns 1335 to 2346: his foot 171.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/other_tab_not_approved phoneSideways: his paint is seen in rows 412 to 951, columns 1476 to 2206: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/other_tab_tooltip_codex_not_approved phoneSideways: his paint is seen in rows 412 to 951, columns 1476 to 2206: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/other_tab_tooltip_not_approved phoneSideways: his paint is seen in rows 412 to 951, columns 1476 to 2206: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/other_tab_view_victory_not_approved phoneSideways: his paint is seen in rows 412 to 951, columns 1476 to 2206: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/saved phoneSideways: his paint is seen in rows 226 to 965, columns 1335 to 2346: his foot 171.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/second_tab phoneSideways: his paint is seen in rows 412 to 951, columns 1476 to 2206: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/view_victory_not_approved phoneSideways: his paint is seen in rows 226 to 965, columns 1335 to 2346: his foot 171.6 px over the place of his hooves (1136.6 of 1179)
+HANGS main_menu/view_victory phoneSideways: his paint is seen in rows 226 to 965, columns 1335 to 2346: his foot 171.6 px over the place of his hooves (1136.6 of 1179)
+HANGS resume_panel/boss_note phoneSideways: his paint is seen in rows 234 to 951, columns 2136 to 2346: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+HANGS resume_panel/discard_prompt phoneSideways: his paint is seen in rows 226 to 962, columns 1498 to 2346: his foot 174.6 px over the place of his hooves (1136.6 of 1179)
+HANGS resume_panel/focus_resume phoneSideways: his paint is seen in rows 234 to 951, columns 2136 to 2346: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+HANGS resume_panel/incompatible phoneSideways: his paint is seen in rows 226 to 963, columns 1419 to 2346: his foot 173.6 px over the place of his hooves (1136.6 of 1179)
+HANGS resume_panel/panel phoneSideways: his paint is seen in rows 234 to 951, columns 2136 to 2346: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+HANGS resume_panel/tile_name phoneSideways: his paint is seen in rows 234 to 951, columns 2136 to 2346: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+stands save_notices/cannot_save_first_launch phoneSideways: his paint is seen in rows 419 to 1179, columns 1323 to 2359: his foot 42.4 px under the place of his hooves (1136.6 of 1179)
+HANGS save_notices/other_tab_read_only phoneSideways: his paint is seen in rows 412 to 951, columns 1476 to 2206: his foot 185.6 px over the place of his hooves (1136.6 of 1179)
+stands title/first_ride_cannot_save phoneSideways: his paint is seen in rows 419 to 1179, columns 1323 to 2359: his foot 42.4 px under the place of his hooves (1136.6 of 1179)
+stands title/first_ride_other_tab_not_approved phoneSideways: his paint is seen in rows 419 to 1179, columns 1323 to 2359: his foot 42.4 px under the place of his hooves (1136.6 of 1179)
+stands title/first_ride phoneSideways: his paint is seen in rows 231 to 1138, columns 1225 to 2455: his foot 1.4 px under the place of his hooves (1136.6 of 1179)
+stands title/first_ride_starting phoneSideways: his paint is seen in rows 231 to 1137, columns 1225 to 2455: his foot 0.4 px under the place of his hooves (1136.6 of 1179)
+stands title/focus_ride phoneSideways: his paint is seen in rows 231 to 1138, columns 1225 to 2455: his foot 1.4 px under the place of his hooves (1136.6 of 1179)
+stands title/returning_cannot_save_not_approved phoneSideways: his paint is seen in rows 419 to 1179, columns 1323 to 2359: his foot 42.4 px under the place of his hooves (1136.6 of 1179)
+stands title/returning_main phoneSideways: his paint is seen in rows 231 to 1138, columns 1225 to 2455: his foot 1.4 px under the place of his hooves (1136.6 of 1179)
+stands title/returning_other_tab_not_approved phoneSideways: his paint is seen in rows 419 to 1179, columns 1323 to 2359: his foot 42.4 px under the place of his hooves (1136.6 of 1179)
+unseen resume_panel/boss_note wide: no px of his paint is seen
+unseen abandon_confirm/abandon ipad: no px of his paint is seen
+unseen abandon_confirm/focus_cancel ipad: no px of his paint is seen
+unseen resume_panel/boss_note ipad: no px of his paint is seen
+unseen resume_panel/focus_resume ipad: no px of his paint is seen
+unseen resume_panel/panel ipad: no px of his paint is seen
+unseen abandon_confirm/abandon phoneUpright: no px of his paint is seen
+unseen abandon_confirm/focus_cancel phoneUpright: no px of his paint is seen
+unseen resume_panel/boss_note phoneUpright: no px of his paint is seen
+unseen resume_panel/focus_resume phoneUpright: no px of his paint is seen
+unseen resume_panel/over_title phoneUpright: no px of his paint is seen
+unseen resume_panel/panel phoneUpright: no px of his paint is seen: expected [ Array(46) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "main_menu/early_locked ipad",
++   "main_menu/locked_row_tooltip_codex ipad",
++   "main_menu/locked_row_tooltip ipad",
++   "main_menu/saved ipad",
++   "main_menu/view_victory ipad",
++   "main_menu/view_victory_not_approved ipad",
++   "resume_panel/discard_prompt ipad",
++   "resume_panel/incompatible ipad",
++   "main_menu/cannot_save_not_approved phoneUpright",
++   "main_menu/cannot_save_tooltip_codex_not_approved phoneUpright",
++   "main_menu/cannot_save_tooltip_not_approved phoneUpright",
++   "main_menu/cannot_save_view_victory_not_approved phoneUpright",
++   "main_menu/early_locked phoneUpright",
++   "main_menu/locked_row_tooltip_codex phoneUpright",
++   "main_menu/locked_row_tooltip phoneUpright",
++   "main_menu/other_tab_view_victory_not_approved phoneUpright",
++   "main_menu/saved phoneUpright",
++   "main_menu/view_victory_not_approved phoneUpright",
++   "main_menu/view_victory phoneUpright",
++   "resume_panel/discard_prompt phoneUpright",
++   "resume_panel/incompatible phoneUpright",
++   "abandon_confirm/abandon phoneSideways",
++   "abandon_confirm/focus_cancel phoneSideways",
++   "main_menu/cannot_save_not_approved phoneSideways",
++   "main_menu/cannot_save_saved_not_approved phoneSideways",
++   "main_menu/cannot_save_tooltip_codex_not_approved phoneSideways",
++   "main_menu/cannot_save_tooltip_not_approved phoneSideways",
++   "main_menu/cannot_save_view_victory_not_approved phoneSideways",
++   "main_menu/early_locked phoneSideways",
++   "main_menu/locked_row_tooltip_codex phoneSideways",
++   "main_menu/locked_row_tooltip phoneSideways",
++   "main_menu/other_tab_not_approved phoneSideways",
++   "main_menu/other_tab_tooltip_codex_not_approved phoneSideways",
++   "main_menu/other_tab_tooltip_not_approved phoneSideways",
++   "main_menu/other_tab_view_victory_not_approved phoneSideways",
++   "main_menu/saved phoneSideways",
++   "main_menu/second_tab phoneSideways",
++   "main_menu/view_victory_not_approved phoneSideways",
++   "main_menu/view_victory phoneSideways",
++   "resume_panel/boss_note phoneSideways",
++   "resume_panel/discard_prompt phoneSideways",
++   "resume_panel/focus_resume phoneSideways",
++   "resume_panel/incompatible phoneSideways",
++   "resume_panel/panel phoneSideways",
++   "resume_panel/tile_name phoneSideways",
++   "save_notices/other_tab_read_only phoneSideways",
++ ]
+
+ ❯ tests/world/kit/ui_kit.lot_O1615.test.ts:183:62
+    181|     // Nothing here can fail but the rule: the measure is green in the…
+    182|     if (broke) throw broke;
+    183|     expect(cells.filter((c) => c.hangs).map(label), table()).toEqual([…
+       |                                                              ^
+    184|   });
+    185|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  03:41:37
+   Duration  419.68s (tests 100%)
+
