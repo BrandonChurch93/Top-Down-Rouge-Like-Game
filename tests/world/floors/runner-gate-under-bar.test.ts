@@ -7,7 +7,10 @@
 // under the Runner's own kind of bar (src/ui/hud-top.ts, windowView, barKindAhead), from EVERY START of the
 // field's view the data names (the closer view rule: `field_zoom_start_choices`, each carried by name), and holds the plan's
 // line as an EXPECTED FAIL while the fault stands (the app's builder's YES of Dec 10, 2026, 7:20 AM MT: "ONE
-// test in your folder, tests alone").
+// test in your folder, tests alone"). BESIDE IT, as a plain test, what the bar does while that line is not met
+// (the app's builder's word of Dec 12, 2026, 3:29 PM MT, a working pick of src/ui/hud-top.ts after the lead's
+// cure of R48; the plan's clash stays the lead's): a piece of the block over his body or over the open gate's
+// point is one the app draws thinned.
 //
 // THE PLAN: game-plan/SCREENS-run.md l.993, of the boss's bar: "Never covers the knight, lord silhouette or
 // body change, arena floor, any danger mark"; game-plan/BALANCE-feel.md l.176: where the full outer ring does
@@ -21,7 +24,7 @@
 // them (blockShares, blockAsShown), the pieces the Runner's body stands under (blockUnderBody: the ones the
 // app draws thinner over a big body, R48, src/app/slots-under.ts) and the rows of slots he stands under
 // (partsUnderBody); and, this file's own reading with the same rectangles, the pieces and the rows the open
-// gate's POINT lies under (a gate is no body: the app thins nothing for it), the ticks that point lies past
+// gate's POINT lies under (a gate is no body; since the working pick of Dec 12, 2026, the app thins the block's pieces over it too), the ticks that point lies past
 // the window's edge, and the ticks it lies above the foot of the top strip (the view's base.hudTop).
 //
 // WHAT IS THE TEST'S OWN and no rule of the game: the seeds; the two hands (AWAY: the bed's rider who keeps as
@@ -92,6 +95,8 @@ interface Read {
   body: Map<string, number>; bodyTicks: number;
   /** The same for the open gate's point; and the ticks it lay past the window's edge, and above the strip's foot inside the window. */
   gate: Map<string, number>; gateTicks: number; gateOut: number; gateInStrip: number;
+  /** The pieces of the boss's block that lay over his body or over the open gate's point and that the app did NOT draw thinned, each with its ticks. */
+  bare: Map<string, number>;
   /** At his last tick: what his body and the gate's point stood under, how far the gate's point lay above the strip's foot (in L), and the px a L is. */
   bodyLast: string[]; gateLast: string[]; gateOutLast: boolean; gateAboveFootLast: number; pxPerL: number;
 }
@@ -147,14 +152,19 @@ function ride(level: Level, win: Win, seed: number, hand: Hand, start: number): 
     const bodyUnder = [...blockUnderBody(state, block), ...partsUnderBody(state)];
     const onGround = [...block.map((p) => ({ part: p.part, x: left + p.x * v.w, y: top + p.y * v.h, w: p.w * v.w, h: p.h * v.h })), ...hudOverGround(state)];
     const gateUnder = onGround.filter((r) => gate.x >= r.x && gate.x <= r.x + r.w && gate.y >= r.y && gate.y <= r.y + r.h).map((r) => r.part).sort();
+    // What the app draws thinned at this state (hud-top.ts, blockUnderBody), and the pieces of the block over his body or over the gate's point that it does not.
+    const thinned = blockUnderBody(state, block);
+    const pieces = new Set(block.map((p) => p.part));
+    const bare = [...new Set([...bodyUnder, ...gateUnder])].filter((p) => pieces.has(p) && !thinned.includes(p)).sort();
     const out = gate.y < top || gate.y > bottom || gate.x < left || gate.x > right;
     const aboveFoot = top + v.base.hudTop! * v.zoom - gate.y;
-    read ??= { level: level.id, win: win.name, seed, hand, start, side: gate.y < now.ring.y ? 'top' : 'bottom', ticks: 0, moments: new Set(), body: new Map(), bodyTicks: 0, gate: new Map(), gateTicks: 0, gateOut: 0, gateInStrip: 0, bodyLast: [], gateLast: [], gateOutLast: true, gateAboveFootLast: 0, pxPerL: 0 };
+    read ??= { level: level.id, win: win.name, seed, hand, start, side: gate.y < now.ring.y ? 'top' : 'bottom', ticks: 0, moments: new Set(), body: new Map(), bodyTicks: 0, gate: new Map(), bare: new Map(), gateTicks: 0, gateOut: 0, gateInStrip: 0, bodyLast: [], gateLast: [], gateOutLast: true, gateAboveFootLast: 0, pxPerL: 0 };
     read.ticks += 1;
     read.moments.add(String(screen.moment));
     count(read.body, bodyUnder);
     if (bodyUnder.length > 0) read.bodyTicks += 1;
     count(read.gate, gateUnder);
+    count(read.bare, bare);
     if (gateUnder.length > 0) read.gateTicks += 1;
     if (out) read.gateOut += 1; else if (aboveFoot > 0) read.gateInStrip += 1;
     read.bodyLast = bodyUnder;
@@ -216,5 +226,18 @@ describe('the Runner and the open gate of his ring under the boss\'s bar at his 
     const block = (m: Map<string, number>): string[] => [...m.keys()].filter((n) => !hudRows.has(n));
     const under = reads.filter((r) => block(r.body).length > 0 || block(r.gate).length > 0);
     expect(under.map((r) => `${r.level}, ${r.win}, the field's view started at ${f2(r.start)}, seed ${r.seed}, ${r.hand}: his body under ${list(block(r.body))}, the gate's point under ${list(block(r.gate))}`)).toEqual([]);
+  });
+
+  // WHAT THE BAR DOES WHILE THE PLAN'S LINE ABOVE IS NOT MET (row O2652, not closed by this). The camera's rule
+  // lays a Runner's ring where it does not fit the HUD-clear rectangle (BALANCE-feel.md l.176), so a piece of
+  // the boss's block can lie over his body or over the open gate; there the piece is drawn thinned, as the
+  // lead's cure of R48 has it over a big body (src/ui/hud-top.ts), so that the opening reads through the bar.
+  // This strikes nothing of the expected fail above: that one goes on the lead's word alone.
+  it('O2652, while the plan\'s line is not met: on every tick of his ride for the gate a piece of the boss\'s block that lies over the Runner\'s body or over the open gate\'s point is one the app draws thinned, in any window, and on some ride a piece does lie over the gate\'s point', { timeout: RIDE_MS }, () => {
+    expect(reads.length).toBeGreaterThan(0);
+    const block = (m: Map<string, number>): string[] => [...m.keys()].filter((n) => !hudRows.has(n));
+    expect(reads.some((r) => block(r.gate).length > 0), 'a ride with a piece of the block over the open gate\'s point').toBe(true);
+    const bare = reads.filter((r) => r.bare.size > 0);
+    expect(bare.map((r) => `${r.level}, ${r.win}, the field's view started at ${f2(r.start)}, seed ${r.seed}, ${r.hand}: at its whole strength over his body or the gate's point: ${named(r.bare)}`)).toEqual([]);
   });
 });
