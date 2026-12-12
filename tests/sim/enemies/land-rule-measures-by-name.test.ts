@@ -16,9 +16,13 @@
 // card's raw words"): `lessonCap` of the Fae Glamour, `fileMost`, `parallelLancers` and `fileGap_L` of the
 // Geometric Formation. The hands of the two rules read the first three off the card's raw words until the
 // map's row O2597 (three expected fails here through round C); they ask them of the data by name since, and
-// the three are held below as the six of O1882 are. `fileGap_L` is asked by no hand of a land rule (its
-// readers are the director's src/sim/director/file.ts and the fight's src/sim/boss/bombardier-la8.ts, the
-// same row O2597): it is named here as not asked, so that the last test below still counts every name.
+// the three are held below as the six of O1882 are. `fileGap_L` is asked by no exported reading of a land
+// rule: the Geometric Formation asks it, with `fileMost`, where it lays the files a giant calls
+// (src/sim/enemies/formation.ts, `called`), and that is held by the deed in
+// tests/sim/enemies/formation.giant-call-by-name.test.ts; its other readers are the director's
+// src/sim/director/file.ts (tests/sim/director/reads-by-name.test.ts) and the fight's
+// src/sim/boss/bombardier-la8.ts (tests/sim/boss/bombardier-la8-file-names.test.ts), the same row O2597. It is
+// named here as held elsewhere, so that the last test below still counts every name.
 import { describe, expect, it, vi } from 'vitest';
 import { landRuleAttack, landRuleAttackNumber, views } from '../../../src/data/index';
 import type { LandRuleAttackCard, LandRuleAttackMeasure } from '../../../src/data/index';
@@ -62,8 +66,8 @@ const COUNTS: Record<'glamour' | 'formation', readonly LandRuleAttackMeasure[]> 
   glamour: ['lessonCap'],
   formation: ['fileMost', 'parallelLancers'],
 };
-/** The names of the rule's card that no hand of a land rule asks: their readers are other hands' (O2597). */
-const NOT_THE_RULES: Record<'glamour' | 'formation', readonly LandRuleAttackMeasure[]> = {
+/** The names of the rule's card that no test of this file holds: each is held by the deed in a file of its reader (O2597; the head of this file names them). */
+const HELD_ELSEWHERE: Record<'glamour' | 'formation', readonly LandRuleAttackMeasure[]> = {
   glamour: [],
   formation: ['fileGap_L'],
 };
@@ -113,9 +117,9 @@ describe('the land rules\' hands ask the data for their measures by name (the ma
     }
   }, READS_MADE_DATA_MS);
 
-  it('every name the view holds for the two cards is counted here: asked by its hand, or another hand\'s', () => {
+  it('every name the view holds for the two cards is counted here: held by a test of this file, or by the file of its reader', () => {
     for (const [rule, at] of [[GLAMOUR_RULE, 'glamour'], [FORMATION_RULE, 'formation']] as const) {
-      const counted = [...ASKED[at], ...COUNTS[at], ...NOT_THE_RULES[at]];
+      const counted = [...ASKED[at], ...COUNTS[at], ...HELD_ELSEWHERE[at]];
       expect(new Set(counted).size, rule).toBe(counted.length);
       expect([...counted].sort(), rule).toEqual([...keysOf(cardOfRule(rule))].sort());
     }

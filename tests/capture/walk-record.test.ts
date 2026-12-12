@@ -1,6 +1,7 @@
 // The walk's record as the Phase 2 gate reads it (tools/GATE-2.md, WALK): every still as one line of `stills`
 // with its screen, its window and its file. The sum of the built site beside it is tools/lib/dist-sum.mjs's.
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { flatStills } from '../../tools/walk.mjs';
 import { NOT_IN_PLAN, layoutNames } from '../../tools/lib/walk-list.mjs';
 import { windowNames } from '../../tools/lib/game-page.mjs';

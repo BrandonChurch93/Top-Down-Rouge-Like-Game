@@ -225,6 +225,25 @@ export function flinchTicks(): number {
   return ticksOf(settingNumber('boss_flinch_s'));
 }
 
+/**
+ * THE TICKS FROM THE DEATH OF A BODY OF A FIGHT TO THE FIRST TICK ITS LAST DEATH PICTURE IS PALER (the lead's
+ * sc173 of Dec 10, 2026, 8:47 AM MT: "the chest is shown from the fade of the last death picture"): the
+ * hitstop and the fall less one key, and the tick after (at the tick the fade begins the picture is still
+ * whole: src/world/bodies/big/big.ts, deathStrength), by the plan's two lines (game-plan/ENEMIES-bosses.md l.223, "0.12 s of hitstop ...
+ * then the body falls and fades in 1.0 s"; l.231, "after the 0.12 s hitstop the four keys take 0.25 s each
+ * of the 1.0 s fall and fade") and the data's three names, each in whole ticks as the big bodies' painter
+ * counts them (src/world/bodies/big/plan.ts).
+ * PICK (the scene is told no key count of a body, and the painter's own first tick of the fade is not said
+ * to it: src/world/bodies/big/big.ts, deathShares, by a body's own count of death keys): the plan's own
+ * four keys for every body of a fight. It is the painter's tick for a body of three or four keys; for one
+ * of one or two it is later than his (the chest comes while the body pales), for one of five or six
+ * earlier by a part of a key (asked of the giants' painter: a word of the world for a look's own tick).
+ * To undo: the painter's word here, by the look.
+ */
+export function deadFightLastKeyTicks(): number {
+  return ticksOf(settingNumber('boss_death_hitstop_s')) + Math.max(0, ticksOf(settingNumber('boss_death_fall_s')) - ticksOf(settingNumber('boss_death_key_s'))) + 1;
+}
+
 /** The ticks a dead body of the form `form` stays on the scene's list. */
 export function deadBodyListedTicks(form: Enemy['form']): number {
   return FIGHT_FORMS.includes(form) ? deadFightBodyListedTicks(form) : ticksOf(deadBodyListedS());
@@ -291,6 +310,16 @@ interface Memo {
   /** Whether it stood open at the tick it was last seen alive: its fight open on it (State.boss: `open`, and the fight's own body, `enemyId`) and its living item's word of state the opening's (STATE_OPENING). Kept for its death alone. */
   open: boolean;
   /**
+   * What a body of a fight did at that tick, as its living item said it (model.ts, the living bodies): `didIn`
+   * the item's word of state (saidState), for a body of the fight alone (the fight's `enemyId` or one of its
+   * `enemyIds`) and undefined where that item said none; with it the act's `since`, `until` and `card`, each
+   * undefined with no act. Its aim is `aim`, below. Kept for its death alone.
+   */
+  didIn: string | undefined;
+  didSince: number | undefined;
+  didUntil: number | undefined;
+  didCard: string | undefined;
+  /**
    * Where its owner said it is at the tick it was last seen alive (Enemy.pose; undefined on the ground, the
    * word 'ground' and no word being one), and the first tick the scene saw it with that word.
    */
@@ -299,6 +328,12 @@ interface Memo {
   /** The card of its act at the tick it was last seen alive ('' with no act), and the act's aim as an item says it (0 with none). */
   card: string;
   aim: number;
+  /**
+   * The way it moved on the ground at the tick it was last seen alive, as its living item says it (model.ts,
+   * the living bodies: DrawItem.moveAngle, the angle of Enemy.vel); undefined where it stood. Kept for its
+   * death alone.
+   */
+  went: number | undefined;
   /**
    * On a part alone (PART_FORM): how its maker said it stands at the tick it was last seen alive (Enemy.stand,
    * a copy; undefined with no word), and the body that holds it (Enemy.parent, and the fight's body where it
@@ -352,7 +387,8 @@ export const STATE_OPENING = 'opening';
 /**
  * The word of state the living item of the fight's own body says (model.ts, the living bodies: "the fight's
  * pose for a body of the fight, else its own act"): the fight's pose where it says one, else the state of the
- * body's own act, else none. For the body `fight.enemyId` alone; read here for the memory of its death.
+ * body's own act, else none. For a body of the fight alone (`fight.enemyId` or one of `fight.enemyIds`); read
+ * here for the memory of its death.
  */
 export function saidState(e: Enemy, fight: NonNullable<State['boss']>): string | undefined {
   if (fight.pose !== undefined && fight.pose !== '') return fight.pose;
@@ -410,6 +446,32 @@ export interface DeadBody {
    * is the painter's.
    */
   open: boolean;
+  /**
+   * WHAT A FIGHT'S BODY DID AS IT DIED (the lead's ct46 and ct47 of Dec 10, 2026, 2:02 and 2:38 AM MT;
+   * src/contracts/world.ts at the contract builder's 55453da8, l.416 to l.428): on a body of a fight (the
+   * fight's `enemyId` or one of its `enemyIds`), the word of state its living item said at the last tick the
+   * scene saw it alive, and with it the state's first tick, the tick it was to end, the code of its card and
+   * its aim as that item said them, so that its painter goes on from the picture the body showed at the
+   * blow. `diedIn` is undefined where the living item said no state and on every other body; the three are
+   * undefined without it, and each where the living item said none. A body that says `open` says `diedIn`
+   * the word of the opening (STATE_OPENING).
+   * `didAim`, on EVERY dead body (the lead's ct48 of Dec 10, 2026, 2:57 AM MT; src/contracts/world.ts at the
+   * contract builder's 50f11079, l.144 to l.148): the `angle` its living item said at the last tick the
+   * scene saw it alive, 0 where that item said 0 (no act, or an act whose way has no length) and on a body
+   * the scene never saw alive: a body turned to its heading falls the way it flew.
+   */
+  diedIn: string | undefined;
+  didSince: number | undefined;
+  didUntil: number | undefined;
+  didCard: string | undefined;
+  didAim: number;
+  /**
+   * THE WAY IT MOVED ON ITS LAST STEP ALIVE, on EVERY dead body (the lead's sc192 of Dec 10, 2026, 7:20 PM
+   * MT, asked by the giants' painter): the `moveAngle` its living item said at the last tick the scene saw
+   * it alive, undefined where that item said none (it stood) and on a body the scene never saw alive, so
+   * that a body that leaned by its way holds that lean through the freeze of its death.
+   */
+  didWay: number | undefined;
   /** On a part that died with its boss alone (partFell): how it stood at the last tick the scene saw it alive (Enemy.stand); undefined with no word. */
   stand: PartStand | undefined;
 }
@@ -525,6 +587,15 @@ export class BodyMoments {
     return kept;
   }
 
+  /**
+   * The data's id of the body `id` (Enemy.body) as the scene saw it alive at its last tick; undefined for a
+   * body it holds no more (shot-by.ts: whose missile a shot is).
+   */
+  bodyOf(id: number): string | undefined {
+    const m = this.memo.get(id);
+    return m && m.body !== '' ? m.body : undefined;
+  }
+
   /** The radius of the body `id` at the last tick the scene saw it alive; undefined where it never did. */
   radiusOf(id: number): number | undefined {
     const m = this.memo.get(id);
@@ -541,7 +612,7 @@ export class BodyMoments {
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
+      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, didIn: undefined, didSince: undefined, didUntil: undefined, didCard: undefined, pose: undefined, poseSince: tick, card: '', aim: 0, went: undefined, stand: undefined, holder: undefined };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
@@ -572,6 +643,12 @@ export class BodyMoments {
       frozen: m !== undefined && m.frozen,
       air: m !== undefined && m.air,
       open: m !== undefined && m.open,
+      diedIn: m ? m.didIn : undefined,
+      didSince: m ? m.didSince : undefined,
+      didUntil: m ? m.didUntil : undefined,
+      didCard: m ? m.didCard : undefined,
+      didAim: m ? m.aim : 0,
+      didWay: m ? m.went : undefined,
       stand: undefined,
     };
     this.dead.push(dead);
@@ -619,7 +696,7 @@ export class BodyMoments {
       const dead: DeadBody = {
         id: d.enemyId, at: d.tick, until: d.tick + deadBodyListedTicks(by.form), x: d.pos.x, y: d.pos.y,
         radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, flinchAt: m.flinchAt,
-        frozen: m.frozen, air: m.air, open: false, stand: m.stand,
+        frozen: m.frozen, air: m.air, open: false, diedIn: m.didIn, didSince: m.didSince, didUntil: m.didUntil, didCard: m.didCard, didAim: m.aim, didWay: m.went, stand: m.stand,
       };
       let at = this.dead.length;
       for (let k = 0; k < this.dead.length; k++) {
@@ -641,7 +718,7 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, didIn: undefined, didSince: undefined, didUntil: undefined, didCard: undefined, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, went: undefined, stand: undefined, holder: undefined };
         this.memo.set(e.id, m);
       }
       m.seen = now;
@@ -656,6 +733,13 @@ export class BodyMoments {
       // the opening as that item's `state` (saidState), kept for its death.
       const fight = state.boss;
       m.open = fight ? fight.open && fight.enemyId === e.id && saidState(e, fight) === STATE_OPENING : false;
+      // What a body of the fight does, as its living item says it (model.ts: the fight's pose for a body of
+      // the fight, else its own act; the act's two ticks and its card), kept for its death.
+      m.didIn = fight && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id))) ? saidState(e, fight) : undefined;
+      const did = m.didIn !== undefined ? e.act : undefined;
+      m.didSince = did ? did.since : undefined;
+      m.didUntil = did ? did.until : undefined;
+      m.didCard = did ? did.card : undefined;
       // Where it is: a word that changed began on this tick (the ground's too).
       const pose = poseWord(e.pose);
       if (pose !== m.pose) {
@@ -678,6 +762,8 @@ export class BodyMoments {
       }
       m.card = e.act !== undefined ? e.act.card : '';
       m.aim = e.act !== undefined && (e.act.dir.x !== 0 || e.act.dir.y !== 0) ? Math.atan2(e.act.dir.y, e.act.dir.x) : 0;
+      // The way it moves in this step, as its living item says it (model.ts: the same velocity), kept for its death.
+      m.went = e.vel.x !== 0 || e.vel.y !== 0 ? Math.atan2(e.vel.y, e.vel.x) : undefined;
       // A hold begins on the first tick the rules show it and ends on the first tick they do not: a hold
       // laid anew after a thaw has its own first tick.
       // THE THAW (kit/REQUESTS.md R211): it begins on the first tick the word of the ice is gone from a body

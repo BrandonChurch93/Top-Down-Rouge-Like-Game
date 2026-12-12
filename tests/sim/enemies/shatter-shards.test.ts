@@ -242,7 +242,11 @@ describe('Shatter Shards: the cast, from its warning to its end', () => {
     }
   });
 
-  it('the rays outlive their source: a carrier killed or removed in the shards\' tell or flight changes nothing', () => {
+  // The pick this test held to Dec 10, 2026 ("a carrier killed or removed in the shards' tell or flight changes
+  // nothing") is ruled out for the tell by the lead (1:16 PM MT: a carrier that lives when its shards are laid
+  // and dies inside their tell loses them; shards already released fly on). Each clause of the ruling is held
+  // in shards-death.test.ts; here the two halves side by side, for a living carrier.
+  it('the rays outlive their source once released: a carrier killed or removed with them in flight changes nothing; inside their tell it takes them with it', () => {
     for (const leave of ['kill', 'remove'] as const) {
       for (const when of ['tell', 'live'] as const) {
         const bed = makeBed();
@@ -253,8 +257,13 @@ describe('Shatter Shards: the cast, from its warning to its end', () => {
         if (leave === 'kill') bed.ctx.modules.enemies.kill(bed.state, bed.ctx, e.id, null);
         else bed.ctx.modules.enemies.remove(bed.state, bed.ctx, e.id, 'silent');
         expect(e.gone, `${leave} ${when}`).toBe(true);
+        expect(rays.map((h) => h.phase), `${leave} ${when}`).toEqual(when === 'live' ? ['live', 'live', 'live'] : ['spent', 'spent', 'spent']);
         bed.step();
-        expect(rays.map((h) => h.phase), `${leave} ${when}`).toEqual(when === 'live' ? ['live', 'live', 'live'] : ['tell', 'tell', 'tell']);
+        if (when === 'tell') {
+          expect([raysOf(bed).length, ruleInPlay(bed.state, SHARD_RULE)], `${leave} ${when}`).toEqual([0, 0]);
+          continue;
+        }
+        expect(rays.map((h) => h.phase), `${leave} ${when}`).toEqual(['live', 'live', 'live']);
         until(bed, () => raysOf(bed).length === 0);
         expect(bed.state.clock.tick, `${leave} ${when}`).toBe(rays[0]!.endAt);
       }

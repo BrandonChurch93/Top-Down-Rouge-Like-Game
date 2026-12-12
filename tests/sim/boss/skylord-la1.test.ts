@@ -12,7 +12,7 @@ import { kitCardNumber } from '../../../src/data/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Block, SkylordKit } from '../../../src/sim/boss/skylord';
 import { stoneOnStone } from '../../../src/sim/boss/skylord-la1';
-import { NEAR, awayFrom, cardLane, events, hazardById, inside, momentNamed, momentsSince, phaseLog, rideTo, roleFixture, standing, tick, tickSaid, timesSaid, until, untilPhase } from './role-helpers';
+import { NEAR, awayFrom, cardLane, events, hazardById, inside, momentNamed, momentsSince, phaseLog, reachAlong, rideTo, roleFixture, standing, tick, tickSaid, timesSaid, until, untilPhase } from './role-helpers';
 import type { Hazard } from '../../../src/sim/contract/index';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
@@ -28,7 +28,7 @@ const plain = (strong = false): F => roleFixture(skylord, 'Skylord', strong);
 const own = (f: F) => skylordOwn(f.fight);
 const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);
 const far = (a: P, b: P) => Math.hypot(a.x - b.x, a.y - b.y);
-/** The card's lane, end to end (role-helpers.ts, cardLane: the box in the mark; the told shape is the STAND-IN drawn in at both ends). */
+/** The card's lane, end to end (role-helpers.ts, cardLane: the box in the mark; the told shape is the same rectangle, a box). */
 const capsule = (h: Hazard): Capsule => cardLane(h);
 /** Where a lane's mark ends: the card's lane's far end, on its middle line. */
 function endOf(s: Capsule): P {
@@ -63,7 +63,7 @@ function bait(f: F) {
   expect(own(f).phase).toBe('tell');
   expect(own(f).attack).toBe('swoop');
   const h = hazardById(f, own(f).hazard);
-  // `lane` is the card's lane, end to end; `told` is the shape as it locked (the STAND-IN, inside those ends).
+  // `lane` is the card's lane, end to end; `told` is the shape as it locked (the lane's box).
   return { block, h, lane: capsule(h), told: structuredClone(h.shape), rider: { ...f.state.rider.pos }, from: { ...f.body.prev } };
 }
 
@@ -241,9 +241,10 @@ describe('Stone on Stone, Never (LA1 l.124)', () => {
     const f = gargoyle();
     const { h, lane, told } = bait(f);
     const length = onLine(lane, endOf(lane)).along;
-    // The told shape lies inside the card's lane: its far rim is the lane's end, where the dive stops.
-    const shown = told as Capsule;
-    expect(onLine(lane, { x: shown.x1, y: shown.y1 }).along + shown.r).toBeCloseTo(length, 9);
+    // The told shape is the card's lane, a box (role.ts, laneTold): its far edge is the lane's end, where the dive stops.
+    expect(told.kind).toBe('box');
+    expect(reachAlong(lane, told).front).toBeCloseTo(length, 9);
+    expect(reachAlong(lane, told).back).toBeCloseTo(0, 9);
     until(f, () => {
       if (h.phase !== 'tell') return true;
       expect(h.shape).toEqual(told);
@@ -253,12 +254,13 @@ describe('Stone on Stone, Never (LA1 l.124)', () => {
     until(f, () => {
       if (h.phase !== 'live') return true;
       live += 1;
-      const s = h.shape as Capsule;
-      expect(s.kind).toBe('capsule');
-      for (const p of [{ x: s.x0, y: s.y0 }, { x: s.x1, y: s.y1 }]) {
-        expect(onLine(lane, p).along + s.r).toBeLessThanOrEqual(length + NEAR);
-        expect(onLine(lane, p).aside + s.r).toBeLessThanOrEqual(lane.r + NEAR);
-      }
+      // A part of the lane's rectangle (role.ts, leadingBand): no corner of it past the lane's end or its sides.
+      const s = h.shape;
+      expect(s.kind).toBe('box');
+      const reach = reachAlong(lane, s);
+      expect(reach.front).toBeLessThanOrEqual(length + NEAR);
+      expect(reach.back).toBeGreaterThanOrEqual(-NEAR);
+      expect(reach.aside).toBeLessThanOrEqual(lane.r + NEAR);
       return false;
     }, 'the dive ends');
     expect(live).toBe(h.endAt - h.liveAt);

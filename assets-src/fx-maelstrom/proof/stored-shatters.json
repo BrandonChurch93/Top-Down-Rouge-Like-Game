@@ -1,0 +1,452 @@
+{
+ "weapon": "frostfire_maelstrom",
+ "beat": "shatter",
+ "rides": [
+  {
+   "ride": "replays/la1-1-all-seed-0.json",
+   "steps": 39265,
+   "played": 39265,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "clear",
+    "tick": 38356
+   },
+   "weapons": [
+    "greatsword",
+    "longbow",
+    "censer",
+    "knight_lance",
+    "spiked_flail",
+    "fireball"
+   ]
+  },
+  {
+   "ride": "replays/la1-1-death-revive.json",
+   "steps": 15053,
+   "played": 15053,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "death",
+    "tick": 14033
+   },
+   "weapons": [
+    "greatsword",
+    "fireball",
+    "blight_curse"
+   ]
+  },
+  {
+   "ride": "replays/la1-1-death.json",
+   "steps": 13599,
+   "played": 13599,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "death",
+    "tick": 13359
+   },
+   "weapons": [
+    "greatsword",
+    "fireball",
+    "blight_curse"
+   ]
+  },
+  {
+   "ride": "replays/la1-1-none-seed-0.json",
+   "steps": 42325,
+   "played": 42325,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "clear",
+    "tick": 41616
+   },
+   "weapons": [
+    "greatsword",
+    "longbow",
+    "censer",
+    "knight_lance",
+    "blight_curse"
+   ]
+  },
+  {
+   "ride": "replays/la1-5-all-seed-0.json",
+   "steps": 41988,
+   "played": 41988,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "clear",
+    "tick": 40874
+   },
+   "weapons": [
+    "greatsword",
+    "pyre_nova",
+    "censer",
+    "knight_lance",
+    "spiked_flail",
+    "blight_curse"
+   ]
+  },
+  {
+   "ride": "replays/la7-5-all-seed-0.json",
+   "steps": 46315,
+   "played": 46315,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "clear",
+    "tick": 45610
+   },
+   "weapons": [
+    "greatsword",
+    "longbow",
+    "censer",
+    "knight_lance",
+    "frost_horn",
+    "spiked_flail"
+   ]
+  },
+  {
+   "ride": "judged/la1-1-none-seed-20261202-ipad.json",
+   "steps": 48554,
+   "played": 48554,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "clear",
+    "tick": 47770
+   },
+   "weapons": [
+    "greatsword",
+    "knight_lance",
+    "censer",
+    "longbow"
+   ]
+  },
+  {
+   "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+   "steps": 49038,
+   "played": 49038,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "clear",
+    "tick": 48070
+   },
+   "weapons": [
+    "greatsword",
+    "knight_lance",
+    "censer",
+    "blight_curse"
+   ]
+  },
+  {
+   "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "steps": 47487,
+   "played": 47487,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "clear",
+    "tick": 46581
+   },
+   "weapons": [
+    "greatsword",
+    "knight_lance",
+    "censer",
+    "longbow",
+    "thunder_bell"
+   ]
+  },
+  {
+   "ride": "judged/la1-1-none-seed-20261202-wide.json",
+   "steps": 47742,
+   "played": 47742,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "clear",
+    "tick": 46876
+   },
+   "weapons": [
+    "greatsword",
+    "knight_lance",
+    "censer",
+    "longbow",
+    "thunder_bell"
+   ]
+  },
+  {
+   "ride": "judged/la1-1-none-seed-20261203-phone-upright.json",
+   "steps": 38861,
+   "played": 38861,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "clear",
+    "tick": 37923
+   },
+   "weapons": [
+    "greatsword",
+    "comet_flail",
+    "thunder_bell",
+    "knight_lance"
+   ]
+  },
+  {
+   "ride": "judged/la1-1-none-seed-20261203-wide.json",
+   "steps": 39589,
+   "played": 39589,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "clear",
+    "tick": 38440
+   },
+   "weapons": [
+    "greatsword",
+    "comet_flail",
+    "thunder_bell",
+    "knight_lance"
+   ]
+  },
+  {
+   "ride": "judged/la1-10-all-seed-20261203-ipad.json",
+   "steps": 61245,
+   "played": 61245,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "clear",
+    "tick": 59884
+   },
+   "weapons": [
+    "greatsword",
+    "comet_flail",
+    "thunder_bell",
+    "blight_curse",
+    "knight_lance",
+    "longbow"
+   ]
+  },
+  {
+   "ride": "judged/la1-5-none-seed-20261202-phone-upright.json",
+   "steps": 45299,
+   "played": 45299,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "clear",
+    "tick": 44047
+   },
+   "weapons": [
+    "greatsword",
+    "pyre_nova",
+    "censer",
+    "spiked_flail",
+    "thunder_bell",
+    "blight_curse"
+   ]
+  },
+  {
+   "ride": "judged/la1-5-none-seed-20261202-wide.json",
+   "steps": 44514,
+   "played": 44514,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "clear",
+    "tick": 43476
+   },
+   "weapons": [
+    "greatsword",
+    "pyre_nova",
+    "censer",
+    "thunder_bell",
+    "spiked_flail",
+    "blight_curse"
+   ]
+  },
+  {
+   "ride": "judged/la1-5-none-seed-20261203-ipad.json",
+   "steps": 15544,
+   "played": 15544,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "death",
+    "tick": 14882
+   },
+   "weapons": [
+    "greatsword",
+    "pyre_nova",
+    "thunder_bell",
+    "longbow"
+   ]
+  },
+  {
+   "ride": "judged/la1-5-none-seed-20261203-phone-sideways.json",
+   "steps": 8719,
+   "played": 8719,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "death",
+    "tick": 8559
+   },
+   "weapons": [
+    "greatsword",
+    "pyre_nova",
+    "thunder_bell"
+   ]
+  },
+  {
+   "ride": "judged/la1-5-none-seed-20261205-wide.json",
+   "steps": 15643,
+   "played": 15643,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "death",
+    "tick": 15063
+   },
+   "weapons": [
+    "greatsword",
+    "pyre_nova",
+    "spiked_flail"
+   ]
+  },
+  {
+   "ride": "judged/la1-5-none-seed-20261206-phone-upright.json",
+   "steps": 37210,
+   "played": 37210,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "death",
+    "tick": 36140
+   },
+   "weapons": [
+    "greatsword",
+    "pyre_nova",
+    "spiked_flail",
+    "frost_horn",
+    "longbow",
+    "blight_curse"
+   ]
+  },
+  {
+   "ride": "judged/la1-8-none-seed-20261203-ipad.json",
+   "steps": 17870,
+   "played": 17870,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "death",
+    "tick": 17330
+   },
+   "weapons": [
+    "greatsword",
+    "rune_stones",
+    "thunder_bell"
+   ]
+  },
+  {
+   "ride": "judged/la1-8-none-seed-20261203-phone-upright.json",
+   "steps": 13680,
+   "played": 13680,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "death",
+    "tick": 13160
+   },
+   "weapons": [
+    "greatsword",
+    "rune_stones",
+    "thunder_bell"
+   ]
+  },
+  {
+   "ride": "judged/la1-8-none-seed-20261204-wide.json",
+   "steps": 15742,
+   "played": 15742,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "death",
+    "tick": 15642
+   },
+   "weapons": [
+    "greatsword",
+    "rune_stones",
+    "thunder_bell"
+   ]
+  },
+  {
+   "ride": "judged/la1-8-none-seed-20261205-phone-sideways.json",
+   "steps": 14628,
+   "played": 14628,
+   "refused": null,
+   "holdsFrom": null,
+   "shatters": [],
+   "sameEnd": true,
+   "end": {
+    "route": "death",
+    "tick": 14488
+   },
+   "weapons": [
+    "greatsword",
+    "rune_stones",
+    "spiked_flail"
+   ]
+  }
+ ]
+}

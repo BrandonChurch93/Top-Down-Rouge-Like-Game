@@ -529,6 +529,36 @@ describe('the rest of the elite\'s ridge\'s site is the module\'s mark of it (Ho
         expect((bed.bag().sites ?? []).filter((s) => bed.state.clock.tick < s.until)).toEqual([]);
       }
     }, LIMIT_MS);
+
+    // The thirty-second sweep of ./sweep-edges.test.ts. The rest that ends with a crumble is the rest of the
+    // ridge that crumbled, by its name (`own.of`), and no other of the rule's: with "rule === RIDGES && of ===
+    // h.id" as "||" the rest of every ridge's site ended with it, the land's own ridges' among them.
+    it(`${name}: a ridge that crumbles ends the rest of its own site alone: the rest of another ridge's site, the module's mark, lies on and holds its footprint`, () => {
+      const mid = middleOf(heading);
+      const bed = resting(heading);
+      // Another ridge's site at rest, as far behind the elite as his own ridge lies ahead of him.
+      const elsewhere: Hazard['shape'] = { kind: 'circle', x: bed.e.pos.x + bed.e.pos.x - mid.x, y: bed.e.pos.y + bed.e.pos.y - mid.y, r: half(n('ridgeDeep_L')) };
+      let shape: Hazard['shape'] | null = null;
+      let other: Hazard | null = null;
+      const out = ride(bed, heading, {
+        each: (r) => {
+          if (r.seen.length === 0 || shape !== null) return;
+          shape = { ...r.seen[0]!.h.shape };
+          // It rests from the end the elite's ridge would have had: past the crumble by the whole solid and more.
+          other = restSite(bed.state, bed.ctx, { id: NEVER }, RIDGE_RULE, undefined, elsewhere, r.seen[0]!.endAt, NEVER);
+          expect(restsOf(bed).map((h) => h.id), 'both sites rest: the ridge\'s own and the other').toContain(other.id);
+          expect(restsOf(bed).length).toBe(1 + 1);
+          bed.rider(mid.x, mid.y);
+        },
+      });
+      expect(out.seen.length).toBe(1);
+      expect(out.crestTicks, 'the ridge crumbled').toBe(0);
+      expect(other, 'the other rest was laid').not.toBeNull();
+      expect(bed.state.clock.tick, 'the other\'s rest is not over').toBeLessThan(other!.endAt);
+      expect(restsOf(bed).map((h) => h.id), 'the other\'s rest alone is left').toEqual([other!.id]);
+      expect(siteFree(bed.state, shape!), 'the crumbled ridge\'s footprint is free').toBe(true);
+      expect(siteFree(bed.state, elsewhere), 'the other\'s is held').toBe(false);
+    }, LIMIT_MS);
   }
 
   it('a bed with no Host.rest keeps the rest in the hand\'s own list, as before: one site, until the solid\'s end and the rest', () => {

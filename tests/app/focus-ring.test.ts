@@ -1,6 +1,7 @@
 // The ring of the keys' focus (the lead's ruling of Dec 4, 2026, 7:34 PM MT: "the focus ring must part from the
 // button's edge at the game size"; its yes of 7:40 PM MT: "the ring stands the kit's own focus_ring.offset from
 // the control's edge, offset and width in the window's units and not raw pixels").
+import '../ui/fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { ringAt } from '../../src/app/focus-ring';
 import styles from '../../src/data/ui/styles.json';

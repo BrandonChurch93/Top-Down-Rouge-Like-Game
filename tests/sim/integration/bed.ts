@@ -21,6 +21,8 @@ import { knightRoom, newRingFacts, newRingWatch, notePushes, ringLine, watchRing
 import type { RingFacts } from './ring';
 import { newPostFacts, newPostWatch, postFaults, postLine, postsAfter, postsBefore } from './posts';
 import type { PostFacts } from './posts';
+import { newPlaceFacts, notePlace, placeLines } from './place';
+import type { PlaceFacts } from './place';
 import { newSolidFacts, newSolidWatch, solidFaults, solidLine } from './solid-to-be';
 import type { SolidFacts } from './solid-to-be';
 import { newWayFacts, noteWay, wayLine } from './way';
@@ -573,6 +575,8 @@ export interface Facts {
   /** The hazards that will be a solid, and those that stood live with no barrier under them (solid-to-be.ts). */
   solids: SolidFacts;
   posts: PostFacts;
+  /** The fights in which no place passed for the Hierarch's standard (place.ts; addendum 014, rule 4). */
+  place: PlaceFacts;
 }
 
 function newFacts(): Facts {
@@ -595,6 +599,7 @@ function newFacts(): Facts {
     marks: newMarkFacts(),
     solids: newSolidFacts(),
     posts: newPostFacts(),
+    place: newPlaceFacts(),
   };
 }
 
@@ -760,6 +765,8 @@ export function factLines(name: string, real: readonly string[], f: Facts): stri
     markLine(f.marks),
     solidLine(f.solids),
     postLine(f.posts),
+    // Only for a fight with no place: every other ride prints what it printed before (place.ts).
+    ...placeLines(f.place),
   ];
 }
 
@@ -1521,6 +1528,7 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
     fightFacts(facts, report.events, state);
     watchRing(facts.ring, ringWatch, state, report.worldTick);
     noteWay(facts.way, state);
+    notePlace(facts.place, state);
     for (const e of report.events) if (e.type === 'runEnded') ended += 1;
     facts.rider.ridden += hypot(state.rider.pos.x - before.x, state.rider.pos.y - before.y);
     if (state.rider.hp < facts.rider.lowestHp) facts.rider.lowestHp = state.rider.hp;

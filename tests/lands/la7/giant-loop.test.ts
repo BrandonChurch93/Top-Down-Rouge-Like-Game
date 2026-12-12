@@ -48,7 +48,15 @@
 // (tests/sim/boss/giant-heavy-level.test.ts, mark for mark), who holds him on his own bed and, as a reading,
 // on the real loop for the Heavy; here the loop is held against him on this land's three, as against the
 // knight kept far: he cannot stall the loop, each still comes round with its opening.
-// THE THIRD PLACE (kit/addenda/010, rule 4; kit/addenda/011-a-mend-to-010.md, rules 3 and 4), read on both of
+// THE KNIGHT WHO COMES BACK (the fourth way; kit/addenda/011-a-mend-to-010.md, rule 3: the third place of a
+// knight too far "is a slot ... It stays open for as long as the added attack itself lasts", so an added
+// attack whose When comes to hold while the slot stands open is told in it): he only rides away, as the
+// third way's knight, till the tick after the first of the loop's third place, and from then rides to NEAR
+// till the loop's opening is over. The tick is counted as he rides, by the same count the test reads the
+// place by (`thirdOf`). Of him a third place is asked to be MET on whose first tick he was beyond the added
+// attack's far end and in which the added attack was told all the same: on main 567ee9a4 neither of the two
+// ways before him meets one (MEASURED Dec 11, 2026: that half of the test of the third place ran no expect).
+// THE THIRD PLACE (kit/addenda/010, rule 4; kit/addenda/011-a-mend-to-010.md, rules 3 and 4), read on each of
 // these ways in the loops in which the giant stood under no freeze (the first loop begins at the entry's end,
 // LR108; each next at the end of the opening before it): its first tick is
 // counted from the loop's start through the two places before it (a move told while its slot stood open fills
@@ -183,8 +191,8 @@ interface Attack {
 }
 interface Ride {
   kind: string;
-  /** How far of the giant the knight kept; `round`: he only rode away, round the wall. */
-  keptL: number | 'round';
+  /** How far of the giant the knight kept; `round`: he only rode away, round the wall; `back`: so, and back near in each third place. */
+  keptL: number | 'round' | 'back';
   seed: number;
   level: LevelId;
   steps: number;
@@ -229,7 +237,28 @@ function away(state: State, giant: Vec): Vec {
   return unit(out.x - out.y, out.y + out.x);
 }
 
-function ride(g: Giant, where: Where, seed: number, keepL: number | 'round'): Ride {
+/** Addendum 005, rule 1: an inherited slot, "the tell, the strike and the recovery ... at their plain values". */
+const slotOf = (g: Giant): number => whole(g.own);
+/**
+ * The first tick of the third place of a loop begun at a tick, and what was told from it on: an inherited move
+ * told while its slot stood open fills the place to its recovery's end, a slot with none told runs its
+ * length; the land's rest after each (addendum 005, rules 1 to 3). Asked while a move of a place before it is
+ * still under way (its recovery not said), the tick is not known yet: Infinity.
+ */
+function thirdOf(g: Giant, start: number, attacks: readonly Attack[]): { at: number; told: Attack[] } {
+  const left = [...attacks];
+  let at = start;
+  for (let place = 1; place < PLACES; place += 1) {
+    const a = left[0];
+    if (a !== undefined && a.name === g.own.name && a.told < at + slotOf(g)) {
+      left.shift();
+      at = a.rest < 0 ? Infinity : a.rest + ticksOf(g.own.recoveryS) + REST;
+    } else at += slotOf(g) + REST;
+  }
+  return { at, told: left };
+}
+
+function ride(g: Giant, where: Where, seed: number, keepL: number | 'round' | 'back'): Ride {
   const { sim, bed, cap } = begin({ level: where.level, atS: where.atS }, seed);
   const state: State = sim.state;
   const out: Ride = { kind: g.kind, keptL: keepL, seed, level: where.level, steps: 0, fought: -1, attacks: [], open: [], strange: [], other: {}, held: [], froze: [], plain: {}, blows: [], apart: [], said: [], ended: 'cap' };
@@ -238,7 +267,14 @@ function ride(g: Giant, where: Where, seed: number, keepL: number | 'round'): Ri
     hands(state, id);
     const body = id < 0 ? undefined : state.enemies.find((e) => e.id === id && !e.gone);
     let inputs: InputBody[] = bed.inputs(state);
-    if (keepL === 'round') {
+    // The knight who comes back: near from the tick after the first of the loop's third place, till the loop's opening is over.
+    let toL: number | 'round' = keepL === 'back' ? 'round' : keepL;
+    if (keepL === 'back' && out.fought >= 0) {
+      const before = out.open.filter((o) => o.to >= 0);
+      const start = before.length === 0 ? out.fought + ENTRY : before[before.length - 1]!.to;
+      if (state.clock.tick >= thirdOf(g, start, out.attacks.filter((a) => a.told >= start)).at) toL = g.nearL;
+    }
+    if (toL === 'round') {
       if (body !== undefined && state.run.overlay === null) {
         const way = away(state, body.pos);
         inputs = steer(way.x, way.y);
@@ -248,7 +284,7 @@ function ride(g: Giant, where: Where, seed: number, keepL: number | 'round'): Ri
       const d = dist(k, body.pos);
       const ux = d > 0 ? (k.x - body.pos.x) / d : 1;
       const uy = d > 0 ? (k.y - body.pos.y) / d : 0;
-      inputs = rideTo(state, { x: body.pos.x + ux * keepL, y: body.pos.y + uy * keepL }, SLACK_L);
+      inputs = rideTo(state, { x: body.pos.x + ux * toL, y: body.pos.y + uy * toL }, SLACK_L);
     }
     const openWas = id >= 0 && state.boss !== null && state.boss.open === true;
     const events: readonly SimEvent[] = sim.step(inputs).events;
@@ -480,10 +516,11 @@ describe.each(GIANTS.map((g) => ({ g, where: whereOf(g.kind) })).map((x) => ({ .
   },
 );
 
-/** The two ways of a knight who is not where the inherited move reaches (addendum 005). */
+/** The ways of a knight who is not where the inherited move reaches (addendum 005), and of the one who comes back (addendum 011, rule 3). */
 const WAYS = [
   { way: 'far', said: 'the knight kept far (addendum 005)' },
   { way: 'round', said: 'the knight who only rides away, round the wall (addendum 005)' },
+  { way: 'back', said: 'the knight who only rides away and comes back near once the third place has begun (addendum 011 rule 3)' },
 ] as const;
 
 describe.each(WAYS.flatMap((w) => GIANTS.map((g) => ({ ...w, g, where: whereOf(g.kind) })).map((x) => ({ ...x, name: x.where.card, level: x.where.level }))))(
@@ -493,13 +530,12 @@ describe.each(WAYS.flatMap((w) => GIANTS.map((g) => ({ ...w, g, where: whereOf(g
       const k = `${g.kind} ${way} ${seed}`;
       const had = RIDES.get(k);
       if (had !== undefined) return had;
-      const made = ride(g, where, seed, way === 'far' ? g.farL : 'round');
+      const made = ride(g, where, seed, way === 'far' ? g.farL : way);
       RIDES.set(k, made);
       return made;
     };
     const card = (a: Attack): AttackTimes => (a.name === g.own.name ? g.own : g.added);
-    /** Addendum 005, rule 1: an inherited slot, "the tell, the strike and the recovery ... at their plain values". */
-    const SLOT = ticksOf(g.own.tellS) + Math.max(1, ticksOf(g.own.strikeS ?? 0)) + ticksOf(g.own.recoveryS);
+    const SLOT = slotOf(g);
     interface Loop {
       /** The tick the loop began: the entry's end for the first (LR108), else the tick the opening before it ended. */
       start: number;
@@ -521,26 +557,9 @@ describe.each(WAYS.flatMap((w) => GIANTS.map((g) => ({ ...w, g, where: whereOf(g
       }
     };
     const ADDED_SLOT = g.addedSlot;
-    /**
-     * The first tick of a loop's third place, and what was told from it on: an inherited move told while its
-     * slot stood open fills the place to its recovery's end, a slot with none told runs its length; the
-     * land's rest after each (addendum 005, rules 1 to 3).
-     */
-    const thirdOf = (loop: Loop): { at: number; told: Attack[] } => {
-      const left = [...loop.attacks];
-      let at = loop.start;
-      for (let place = 1; place < PLACES; place += 1) {
-        const a = left[0];
-        if (a !== undefined && a.name === g.own.name && a.told < at + SLOT) {
-          left.shift();
-          at = a.rest + ticksOf(g.own.recoveryS) + REST;
-        } else at += SLOT + REST;
-      }
-      return { at, told: left };
-    };
     /** The loops in which the giant stood under no freeze: their places are on their ticks. */
     const plainOf = (r: Ride): { i: number; loop: Loop; at: number; told: Attack[] }[] =>
-      loopsOf(r).flatMap((loop, i) => (r.held.some((t) => t >= loop.start - 1 && t <= loop.open.to) ? [] : [{ i, loop, ...thirdOf(loop) }]));
+      loopsOf(r).flatMap((loop, i) => (r.held.some((t) => t >= loop.start - 1 && t <= loop.open.to) ? [] : [{ i, loop, ...thirdOf(g, loop.start, loop.attacks) }]));
 
     /** True where the knight stood beyond the far end of the added attack's When before and after a tick. */
     const beyond = (r: Ride, tick: number): boolean => g.beyondL !== null && r.apart[tick - 1]! > g.beyondL && r.apart[tick]! > g.beyondL;
@@ -561,6 +580,19 @@ describe.each(WAYS.flatMap((w) => GIANTS.map((g) => ({ ...w, g, where: whereOf(g
         }
       }
     });
+
+    // The knight who comes back is asked to MEET the other half of that test: a third place on whose first tick
+    // he was beyond the added attack's far end, with the added attack told in it all the same. It is asked of
+    // addendum 011's own subject, the Giant Heavy (as the place that tells nothing is, below); of the Giant
+    // Pack Flanker it is counted and, where met, held by the test above, not asked (MEASURED Dec 11, 2026 on
+    // main 567ee9a4: the Heavy 7 such places over the two seeds, the Pack Flanker 1); the Giant Swarmer's added
+    // attack's card says any range, so there is no far end to be beyond.
+    if (way === 'back' && g.added.name === G.bulwark.name) {
+      it('the rides hold such a place: the knight beyond the far end on its first tick, and the added attack told in it', () => {
+        const met = SEEDS.reduce((n, { seed }) => n + plainOf(of(seed)).filter((x) => x.told.length > 0 && beyond(of(seed), x.at)).length, 0);
+        expect(met, 'third places begun with the knight beyond the far end that told the added attack, over the seeds').toBeGreaterThan(0);
+      });
+    }
 
     /**
      * The loops, of those read, whose third place told nothing with the knight beyond the far end on its first
@@ -624,10 +656,14 @@ describe.each(WAYS.flatMap((w) => GIANTS.map((g) => ({ ...w, g, where: whereOf(g
       for (const { i, loop, first } of passedOf(r)) due(r, first.told, loop.start, loop.start + 2 * (SLOT + REST), `loop ${i + 1}, the ${first.name}`);
     });
 
-    it('the rides hold such a loop', () => {
-      const passed = SEEDS.reduce((n, { seed }) => n + passedOf(of(seed)).length, 0);
-      expect(passed, 'loops whose two slots passed, over the seeds').toBeGreaterThan(0);
-    });
+    // Of the knight who comes back such a loop is counted, not asked: he stands near the giant when a loop begins
+    // (he came back for the place and the opening before it), so its first slot is seldom passed.
+    if (way !== 'back') {
+      it('the rides hold such a loop', () => {
+        const passed = SEEDS.reduce((n, { seed }) => n + passedOf(of(seed)).length, 0);
+        expect(passed, 'loops whose two slots passed, over the seeds').toBeGreaterThan(0);
+      });
+    }
 
     it.each(SEEDS)('$name, l.614 "opening" and LR67: the fight says open once a loop for the opening\'s time, after the last move told in it', ({ seed }) => {
       const r = of(seed);

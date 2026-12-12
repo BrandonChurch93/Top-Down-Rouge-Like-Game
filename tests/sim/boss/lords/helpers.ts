@@ -180,9 +180,13 @@ export function toGate(f: LordFixture): EnemyHitResult {
 /** Bring the fight to the first tell of a phase (from 1): through each gate and its break. */
 export function toPhase(f: LordFixture, phase: number): void {
   while (own(f).phase < phase) {
+    const from = own(f).phase;
     if (own(f).step === 'break') until(f, () => own(f).step !== 'break', 'the break ends');
     toGate(f);
     until(f, () => own(f).step !== 'break', 'the break ends');
+    // A pass that brings no gate runs no tick either (the hit dealt nothing, no break began), so the next
+    // would be the same for ever and no time limit ends a loop with no tick in it: said in words instead.
+    if (own(f).phase === from) throw new Error(`no gate reached from phase ${from}: the lord could not be hit (step ${own(f).step})`);
   }
 }
 

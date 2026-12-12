@@ -48,8 +48,30 @@ What it does, and nothing else:
      index says `mirrored` on such a key; its box and its stance are the mirrored ones, its `sheetBox` is the
      figure on the sheet as the tool drew it;
   7. writes keys/<name>.png and keys/index.json (the box of the paint, the factor, the sheet, its sha256, and the
-     yardstick's measure).
-No colour is changed and nothing is painted in.
+     yardstick's measure);
+  8. A KEY keys.json NAMES IN `bootsOf` (a retake that repainted the whole figure with the head; row O1649 of the
+     list) is slid along the foot's line to where the columns of its lowest rows agree best with the columns of the
+     key it was before the retake (boots-before.json, made by boots-before.py from the sha named). The index says
+     how far (`bootsSlide`); its box and its stance are the slid ones. No slide is typed;
+  9. A PLACE keys.json NAMES IN `takenOut` is cleared once the key is laid (row O1650 of the list: the black horn
+     the open recovery's retake left right of his beard). The index says how many pixels went (`takenOutPx`).
+ 10. A SHEET keys.json NAMES `sizeBy: pole` (beside `sizeOf`) is cut by the LENGTH OF THE PLANTED HALBERD of that
+     figure over its length in the figure passed in (rows O1670 and O1702: the Banner's strike asked anew drew his
+     legs taller and his body no broader, so the fit of step 3 finds no one size; cut by the fit his halberd stood a
+     thirtieth longer than it was). The halberd is read at the figure's right: the highest paint in its right POLE
+     share down to its lowest paint. The index writes the fit beside it (`bodyFit`) and both lengths.
+ 11. A KEY keys.json NAMES IN `longer` has its HALBERD MADE LONGER once the key is laid (row O1690 of the list: through
+     the tell of Phase I's sweep the tool drew the wood short, and the cut by the helm made head and wood smaller yet).
+     keys.json names the halberd's two ends and two points on the bare wood by its head, the first the nearer to the
+     head, all by its painter's eye on a grid of the key; and the two ends of the yardstick's halberd (the guard's).
+     HOW FAR IS RECKONED, never typed: the yardstick's length over the factor the key is cut smaller by (`headOver`),
+     less the key's own length. The weapon's head (every pixel that hangs together with the tip once the wood is
+     parted at the first point: blade, collar, pennon) is moved that far along the line of the two points, its pixels
+     untouched; the wood between the two points is drawn out to reach it, each new pixel read between four of the
+     take's own. The cut stops if more than the wood joins the head to the body, or if no wood is found at a point.
+     The index says `longer` (how far, the move, the wood's breadth, the pixels moved, how the box grew); its box is
+     the laid figure's and the moved head's together, its stance is told from the new box.
+No colour is changed, and nothing is painted in but the wood step 11 draws out.
 """
 import hashlib, io, json, os, re, subprocess, sys
 from PIL import Image, ImageOps
@@ -64,6 +86,11 @@ SMALL = 0.08        # a piece under this share of the largest is no figure of it
 FOOT = 0.12         # the stance is read in this lowest share of the body's height
 THIN = 0.05         # a run of columns in that share thinner than this share of the body's height is a pole's butt, no boot
 YARD_LOW, YARD_HIGH, YARD_STEP, YARD_SEEN = 0.90, 1.25, 0.005, 0.6
+POLE = 0.2          # `sizeBy: pole`: the planted halberd is read in the figure's right share of this breadth (tests/world/rider/vane-mirror.test.ts holds the same line)
+LONGER_ACROSS = 14  # `longer`: the wood's breadth is looked for this many px to each side of a named point (PICK: a pole of this part is under 20 px broad)
+LONGER_EDGE = 1     # `longer`: the drawn-out wood is laid this many px broader to each side than the breadth found (its soft edge)
+LONGER_TIP = 12     # `longer`: the head's piece is the paint that hangs together with paint this near the named tip, px
+LONGER_MOST = 0.5   # `longer`: a head's piece over this share of the key's paint is no head: the cut stops
 BODY_FROM = 0.25    # `sizeOf`: the passed-in figure is laid without this upper share of its height (the head that was asked anew, and what stands above it)
 YARD_REDRAWN, YARD_TALL = 0.45, 0.03    # a yardstick keys.json names as redrawn: found down to the first, if its size lies within the second of its box's height
 FAMILY = 'assets-src/body-la1-siege-breaker-ogre/keys.json'     # the giants' painter's boss: the family's px a L
@@ -146,6 +173,78 @@ def yard(passed, got):
     return best[1], best[0], best[1] in (float(sizes[0]), float(sizes[-1]))
 
 
+def pole_length(pic):
+    """The length of the halberd planted upright at a figure's right side: from the highest paint in the figure's right POLE share down to its lowest paint."""
+    a = np.asarray(pic.convert('RGBA'))[..., 3] > ALPHA_MIN
+    rows = np.where(a.any(1))[0]
+    right = np.where(a[:, round(a.shape[1] * (1 - POLE)):].any(1))[0]
+    return int(rows[-1] - right[0] + 1) if len(right) else 0
+
+
+def wood_at(alpha, p, n):
+    """The run of paint across the wood at a named point: its breadth and its middle, or None where the point holds no paint."""
+    on = [alpha[round(p[1] + n[1] * t), round(p[0] + n[0] * t)] > ALPHA_MIN for t in range(-LONGER_ACROSS, LONGER_ACROSS + 1)]
+    if not on[LONGER_ACROSS]:
+        return None
+    lo = hi = LONGER_ACROSS
+    while lo > 0 and on[lo - 1]: lo -= 1
+    while hi < 2 * LONGER_ACROSS and on[hi + 1]: hi += 1
+    return hi - lo + 1, (lo + hi) / 2 - LONGER_ACROSS
+
+
+def longer(px, name, row, by):
+    """Step 11. px: the laid key (RGBA). Returns it with the weapon's head moved `by` px along the line of the wood's two points and the wood drawn out, and what was done."""
+    cut, back = row['wood']
+    w = (cut[0] - back[0], cut[1] - back[1])
+    L = float(np.hypot(*w))
+    u, n = (w[0] / L, w[1] / L), (-w[1] / L, w[0] / L)
+    found = [wood_at(px[..., 3], p, n) for p in (cut, back)]
+    if None in found:
+        stop(f'{name}: a point keys.json names on the wood (`longer`) holds no paint')
+    if max(abs(f[1]) for f in found) > 1:
+        stop(f'{name}: a point keys.json names on the wood (`longer`) is not on the middle of its breadth (off by {found[0][1]} and {found[1][1]} px)')
+    breadth = max(f[0] for f in found)
+    half = breadth / 2 + LONGER_EDGE
+    H, W = px.shape[:2]
+    yy, xx = np.mgrid[0:H, 0:W]
+    s = (xx - cut[0]) * u[0] + (yy - cut[1]) * u[1]
+    t = (xx - cut[0]) * n[0] + (yy - cut[1]) * n[1]
+    paint = px[..., 3] > 0
+    wall = (s >= -1.5) & (s < 0.5) & (np.abs(t) <= half + LONGER_ACROSS / 2)       # the wood parted at the first point
+    pieces, _ = ndimage.label(paint & ~wall, structure=np.ones((3, 3)))
+    near = np.argwhere((pieces > 0) & (np.hypot(xx - row['tip'][0], yy - row['tip'][1]) < LONGER_TIP))
+    if not len(near):
+        stop(f'{name}: no paint at the tip keys.json names (`longer`)')
+    piece = pieces == pieces[near[0][0], near[0][1]]
+    if piece[back[1], back[0]] or piece.sum() > LONGER_MOST * paint.sum():
+        stop(f'{name}: more than the wood joins the head of the halberd to the body: the head is not parted from it at the first point')
+    v = (round(by * u[0]), round(by * u[1]))
+    ys, xs = np.nonzero(piece)
+    if (ys + v[1]).min() < 0 or (xs + v[0]).min() < 0 or (ys + v[1]).max() >= H or (xs + v[0]).max() >= W:
+        stop(f'{name}: the longer halberd leaves the canvas')
+    out = px.copy()
+    out[piece] = 0
+    # the wood between the two points, drawn out to reach the moved head: each new pixel is read between four of the take's own
+    gap = (s >= -L) & (s < by + 1.5) & (np.abs(t) <= half)
+    src = -L + (s[gap] + L) * L / (L + by)
+    fx, fy = cut[0] + src * u[0] + t[gap] * n[0], cut[1] + src * u[1] + t[gap] * n[1]
+    x0, y0 = np.floor(fx).astype(int), np.floor(fy).astype(int)
+    ax, ay = (fx - x0)[:, None], (fy - y0)[:, None]
+    pre = px.astype(float)
+    pre[..., :3] *= pre[..., 3:4] / 255
+    got = pre[y0, x0] * (1 - ax) * (1 - ay) + pre[y0, x0 + 1] * ax * (1 - ay) + pre[y0 + 1, x0] * (1 - ax) * ay + pre[y0 + 1, x0 + 1] * ax * ay
+    al = got[:, 3:4]
+    got[:, :3] = np.where(al > 0, got[:, :3] * 255 / np.maximum(al, 1e-6), 0)
+    out[gap] = got.round().clip(0, 255).astype(np.uint8)
+    # the head, moved, its pixels as they were, over the wood
+    moved = np.zeros_like(px)
+    moved[ys + v[1], xs + v[0]] = px[ys, xs]
+    a = moved[..., 3:4].astype(float) / 255
+    rgb = moved[..., :3] * a + out[..., :3] * (1 - a)
+    res = np.dstack([rgb.round().astype(np.uint8), np.maximum(moved[..., 3], out[..., 3])])
+    return res, {'by': by, 'vector': list(v), 'breadth': breadth, 'movedPx': int(piece.sum())}, (int((xs + v[0]).min()), int((ys + v[1]).min()), int((xs + v[0]).max()) + 1, int((ys + v[1]).max()) + 1)
+
+
 def stance_of(pic):
     """The middle column of the boots: the largest piece of paint, its lowest FOOT share."""
     pa = np.asarray(pic)[..., 3]
@@ -181,6 +280,12 @@ def main():
     os.makedirs(os.path.join(HERE, 'keys'), exist_ok=True)
     index, yards, bad = {}, {}, 0
     mirrored = spec.get('mirrored', {}).get('keys', [])
+    taken = spec.get('takenOut', {}).get('keys', {})
+    long_spec = spec.get('longer', {})
+    overs = {}          # the factor each key is cut smaller by (`headOver`), told to step 11 by the loop below
+    boots = json.load(open(os.path.join(HERE, spec['bootsOf']['record']))) if 'bootsOf' in spec else {'keys': {}}
+    if 'bootsOf' in spec and {n: b['from'] for n, b in boots['keys'].items()} != spec['bootsOf']['keys']:
+        stop(f"{spec['bootsOf']['record']} is not of the keys and shas keys.json names in `bootsOf`: run boots-before.py")
     if mirrored and cv['footX'] * 2 != cv['width']:
         stop('keys.json names mirrored keys, and the foot\'s column is not the canvas\'s middle: a mirror would move his ground point')
 
@@ -198,13 +303,64 @@ def main():
         canvas = Image.new('RGBA', (cv['width'], cv['height']), (0, 0, 0, 0))
         canvas.paste(pic, (ox, oy))
         turned = name in mirrored
+        said = {}
+        if name in boots['keys']:     # 8: slid along the foot's line to the boots it had before its head was retaken
+            if turned or stance:
+                stop(f'{name} is named in `bootsOf` and is mirrored or has a named stance: one rule sets where it stands')
+            was = np.zeros(cv['width'], int)
+            rec = boots['keys'][name]
+            was[rec['first']:rec['first'] + len(rec['columns'])] = rec['columns']
+            now = (np.asarray(canvas)[cv['footY'] - boots['rows']:cv['footY'], :, 3] > ALPHA_MIN).sum(0)
+            best, least = 0, None
+            for dx in range(-boots['reach'], boots['reach'] + 1):
+                moved = np.zeros_like(now)
+                if dx >= 0: moved[dx:] = now[:len(now) - dx]
+                else: moved[:dx] = now[-dx:]
+                cost = int(np.abs(was - moved).sum())
+                if least is None or cost < least or (cost == least and abs(dx) < abs(best)):
+                    best, least = dx, cost
+            if abs(best) == boots['reach']:
+                stop(f"{name}: its boots agree best with the boots it had at the farthest slide asked ({best} px): they are not found")
+            if best:
+                ox, st = ox + best, st - best
+                canvas = Image.new('RGBA', (cv['width'], cv['height']), (0, 0, 0, 0))
+                canvas.paste(pic, (ox, oy))
+            said['bootsSlide'] = best
+        if name in taken:             # 9: a place of the key cleared
+            if turned:
+                stop(f'{name} is named in `takenOut` and is mirrored')
+            px = np.asarray(canvas).copy()
+            place = taken[name]
+            (ax, ay), (bx, by) = place['line']
+            gone = 0
+            for x in range(place['columns'][0], place['columns'][1] + 1):
+                under = round(ay + (x - ax) * (by - ay) / (bx - ax))
+                gone += int((px[place['top']:under, x, 3] > 0).sum())
+                px[place['top']:under, x] = 0
+            if not gone:
+                stop(f'{name}: the place keys.json names in `takenOut` holds no paint')
+            canvas = Image.fromarray(px, 'RGBA')
+            said['takenOutPx'] = gone
+        if name in long_spec.get('keys', {}):      # 11: the halberd made as long as the yardstick's
+            if turned or name in boots['keys'] or name in taken:
+                stop(f'{name} is named in `longer` and is mirrored, slid to old boots or has a place cleared: one rule a key')
+            row, yardstick = long_spec['keys'][name], long_spec['yardstick']
+            by = round(float(np.hypot(yardstick['tip'][0] - yardstick['butt'][0], yardstick['tip'][1] - yardstick['butt'][1])) / overs.get(name, 1.0)
+                       - float(np.hypot(row['tip'][0] - row['butt'][0], row['tip'][1] - row['butt'][1])))
+            if by <= 0:
+                stop(f'{name} is named in `longer`, and its halberd is as long as the yardstick\'s already')
+            px, did, (mx0, my0, mx1, my1) = longer(np.asarray(canvas).copy(), name, row, by)
+            canvas = Image.fromarray(px, 'RGBA')
+            nx0, ny0, nx1, ny1 = min(ox, mx0), min(oy, my0), max(ox + w, mx1), max(oy + h, my1)
+            said['longer'] = {**did, 'grown': [ox - nx0, oy - ny0, nx1 - ox - w, ny1 - oy - h]}
+            st, ox, oy, w, h = st + ox - nx0, nx0, ny0, nx1 - nx0, ny1 - ny0
         if turned:      # left for right about the foot's column, which is the canvas's middle
             canvas = ImageOps.mirror(canvas)
             ox, st = cv['width'] - ox - w, w - st
         canvas.save(os.path.join(HERE, 'keys', name + '.png'), optimize=True)
         index[name] = {**extra, 'factor': round(factor, 5), 'box': [ox, oy, w, h], 'stance': round(float(st), 1),
                        **({'stanceNamed': stance} if stance else {}), **({'groundNamed': ground} if ground is not None else {}),
-                       **({'mirrored': True} if turned else {})}
+                       **({'mirrored': True} if turned else {}), **said}
 
     rows, passed_in = {}, {}
     for sh in spec['sheets'].values():
@@ -270,6 +426,14 @@ def main():
                 continue
             yards[sheet].update({'sizeOf': sh['sizeOf'], 'yardstickSize': size, 'yardstickAgrees': round(agrees, 3), 'size': osize, 'agrees': round(oagrees, 3)})
             size = osize
+            if sh.get('sizeBy') == 'pole':      # 10: the tool drew the body taller and no broader, so no one size fits it: the planted halberd is the measure
+                was, now = pole_length(passed_in[row['file']].crop((ox_, oy_, ox_ + ow, oy_ + oh))), pole_length(figs[at][1])
+                if not was or not now:
+                    stop(f'{sheet}: keys.json names it sized by its pole, and no pole is found at the right of the figure of {sh["sizeOf"]}')
+                size = round(now / was, 4)
+                yards[sheet].update({'sizeBy': 'pole', 'bodyFit': osize, 'polePassedIn': was, 'poleDrawn': now, 'size': size})
+            elif sh.get('sizeBy'):
+                stop(f"{sheet}: keys.json names `sizeBy` {sh['sizeBy']}, and the cut knows `pole` alone")
         over = spec.get('headOver', {}).get(sheet, {}).get('over', 1.0)     # a second measure where the yardstick was redrawn: heads.py
         if over != 1.0:
             yards[sheet]['headOver'] = over
@@ -284,6 +448,7 @@ def main():
         for name, ((x0, y0, x1, y1), pic) in zip(sh['figures'], figs):
             if name in ('yardstick', 'unused'):
                 continue
+            overs[name] = over_of.get(name, over)
             write(name, pic, x0, y0, k / (row['scale'] * own_size.get(name, size) * over_of.get(name, over)), spec['stance'].get(name), spec['ground'].get(name),
                   {'sheet': 'original/' + sheet, 'sheetSha256': hashlib.sha256(raw).hexdigest(), 'sheetBox': [x0, y0, x1, y1],
                    **({'yardstickRedrawn': True} if redrawn else {})})
@@ -292,6 +457,9 @@ def main():
     for sheet, y in yards.items():
         what = f"the body of {y['sizeOf']}" if 'sizeOf' in y else 'yardstick'
         print(f"{sheet:22s} {what} {y['size']:.3f} of the passed-in size (agrees {y['agrees']:.2f}); its box {y['boxTall']:.3f} tall, {y['boxBroad']:.3f} broad")
+    for name in long_spec.get('keys', {}):
+        if name not in index or long_spec['yardstick']['key'] not in index or long_spec['yardstick']['key'] in long_spec['keys']:
+            stop(f'keys.json names {name} in `longer`: it or its yardstick is no key of the cut, or the yardstick is itself made longer')
     for name in mirrored:
         if name not in index:
             stop(f'keys.json names {name} as mirrored, and the cut wrote no such key')

@@ -82,3 +82,15 @@ test('roster raises: a table of other columns, a row twice or missing, a Summone
   changed((r) => { for (const l of r.lands) for (const b of l.bodies) if (behaviour(b) === words.caster) b.fields.Behaviour.raw = 'Other'; }, /the view of the raises would be empty/);
   fails(() => made(rosters, whereText, { ...views.summonerRaiseCount, whereTheRosterNamesIt: views.summonerRaiseCount.count }), /the card allows/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('roster raises: a row the table does not know, a row with no words, a card of one count alone and a body in two lands each stop the reader by their own name', () => {
+  const view = views.rosterRaises;
+  const fails = (run, re) => assert.throws(run, (e) => e instanceof RosterRaiseError && re.test(e.message), String(re));
+  fails(() => made(rosters, whereText + `stranger\t${words.caster}\ta row of no name the reader knows\n`), /"stranger" is no row of this table/);
+  fails(() => made(rosters, whereText.replace(`raised\t${words.raised}\t`, 'raised\t\t')), /the row "raised" gives no words/);
+  fails(() => made(rosters, whereText, { ...views.summonerRaiseCount, whereTheRosterNamesIt: views.summonerRaiseCount.count }), /the card allows one count alone/);
+  const [first, second] = view.order;
+  assert.ok(second, 'the rosters hold two bodies that raise');
+  fails(() => { const r = copy(); find(r, second).name = first; made(r); }, /stands in two lands \(the other: land /);
+});

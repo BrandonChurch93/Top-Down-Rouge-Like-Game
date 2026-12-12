@@ -44,6 +44,7 @@ trigger		runEnded	rules:runEnded	route
 trigger		runEnded.mount	rules:runEnded	route|mount
 trigger		lastGone.body	rules:enemyKilled	body
 trigger		lastGone.form	rules:enemyKilled	form
+trigger		lastUp.body	rules	body
 trigger		weaponLaidDown	rules	weapon
 trigger		runBegins	rules	
 trigger		runBegins.land	rules	land
