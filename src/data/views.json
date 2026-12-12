@@ -4962,6 +4962,14 @@
           "entryKey": 2
         }
       },
+      "B122": {
+        "cue": "B122",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Drowned Colossus (LA3): bell lip rasp",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B179": {
         "cue": "B179",
         "file": "game-plan/sound/cues.tsv",
@@ -5144,7 +5152,8 @@
       "B430",
       "B065",
       "B071",
-      "B563"
+      "B563",
+      "B122"
     ]
   },
   "dropChances": {

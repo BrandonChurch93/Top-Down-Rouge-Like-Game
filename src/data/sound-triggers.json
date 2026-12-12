@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 157,
+      "bossBeat": 158,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2193,
+    "lines": 2194,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -1553,6 +1553,10 @@
       {
         "key": "enemy_la3_drowned_colossus|Breaker Charge|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la3_drowned_colossus|B122",
+        "trigger": "bossBeat"
       }
     ],
     "B123": [

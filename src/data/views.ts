@@ -809,6 +809,7 @@ export type CueNumberCue =
   | "B064"
   | "B065"
   | "B071"
+  | "B122"
   | "B179"
   | "B219"
   | "B262"

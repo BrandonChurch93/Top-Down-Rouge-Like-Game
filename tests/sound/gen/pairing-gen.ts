@@ -372,6 +372,8 @@ const BY_HAND: Record<string, Pair[]> = {
   B612: [pair('bossBeat', key('enemy_la7_giant_blackthorn_knight', 'B612'))],
   // The Giant Bog Drowned's wet hook rasp: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
   B563: [pair('attackBeat', key('enemy_la3_giant_bog_drowned', 'Giant Hook', 'tell')), pair('bossBeat', key('enemy_la3_giant_bog_drowned', 'B563'))],
+  // The Drowned Colossus's bell lip rasp: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B122: [pair('attackBeat', key('enemy_la3_drowned_colossus', 'Breaker Charge', 'tell')), pair('bossBeat', key('enemy_la3_drowned_colossus', 'B122'))],
   B441: [
     pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B441')),
     pair('bossBeat', key('enemy_la2_giant_dire_wolf', 'B441')),
