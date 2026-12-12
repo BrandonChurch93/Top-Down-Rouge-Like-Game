@@ -61,6 +61,13 @@ const LINE_OF = LINE_OF_AT < 0 ? null : process.argv[LINE_OF_AT + 1];
 // bytes of its `from`. Nothing is written under public/ and nothing of src/ is read otherwise than the page does.
 const TRIAL_AT = process.argv.indexOf('--trial');
 const TRIAL = TRIAL_AT < 0 ? null : JSON.parse(readFileSync(at(process.argv[TRIAL_AT + 1]), 'utf8')).parts;
+// `--rows <file>` (KIT 180): rows the register HOLDS are answered in another form for this trial alone, so that the
+// game's own painter draws a row's new form before the kit binds it (a picture written as the strips of its band,
+// kit/REQUESTS.md R210 line 1: the row with `strips`, its `file` answered with the bytes of the pack at `from`). The
+// file gives `parts` as `--trial` does; a name the register does not hold is refused. Served from the source, into
+// out/work/stills/kit-rows/. Nothing is written under public/: the tool's trial, NOT a moment of the game.
+const ROWS_AT = process.argv.indexOf('--rows');
+const ROWS = ROWS_AT < 0 ? null : JSON.parse(readFileSync(at(process.argv[ROWS_AT + 1]), 'utf8')).parts;
 const AS_LINE = { layout: 'src/ui/layouts/teach_captions/teach_first_chest_summary_computer.json', element: 'Greatsword picture tile' };
 const BY_CODE = ['fill', 'stroke', 'stroke_w', 'cut'];
 // `--window <W>x<H>`: the same moments in ONE window more, of that size and of no name: the page is told no window
@@ -111,16 +118,16 @@ const CELLS = CELLS_AT < 0 ? null : JSON.parse(readFileSync(at(process.argv[CELL
 // `--text-only` (with `--text`): the asked Text sizes alone, not the size the page opens at before them.
 const TEXT_ONLY = process.argv.includes('--text-only');
 if (TEXT_ONLY && TEXT.length === 0) throw new Error('--text-only is asked with no --text');
-const FLAGS = ['--source', '--wordless', '--whole', '--without', '--as', '--line-of', '--trial', '--window', '--only-window', '--out', '--text', '--lay', '--windows', '--other', '--cells', '--text-only'];
-const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1) && !(AS !== null && i === AS_AT - 1) && !(LINE_OF !== null && i === LINE_OF_AT - 1) && !(TRIAL !== null && i === TRIAL_AT - 1) && !(WINDOW !== null && i === WINDOW_AT - 1) && !(OUT_ASKED !== null && i === OUT_AT - 1) && !(TEXT_AT >= 0 && i === TEXT_AT - 1) && !(LAY !== null && i === LAY_AT - 1) && !(WINDOWS !== null && i === WINDOWS_AT - 1) && !(OTHER !== null && i === OTHER_AT - 1) && !(CELLS !== null && i === CELLS_AT - 1));
+const FLAGS = ['--source', '--wordless', '--whole', '--without', '--as', '--line-of', '--trial', '--window', '--only-window', '--out', '--text', '--lay', '--windows', '--other', '--cells', '--text-only', '--rows'];
+const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1) && !(AS !== null && i === AS_AT - 1) && !(LINE_OF !== null && i === LINE_OF_AT - 1) && !(TRIAL !== null && i === TRIAL_AT - 1) && !(ROWS !== null && i === ROWS_AT - 1) && !(WINDOW !== null && i === WINDOW_AT - 1) && !(OUT_ASKED !== null && i === OUT_AT - 1) && !(TEXT_AT >= 0 && i === TEXT_AT - 1) && !(LAY !== null && i === LAY_AT - 1) && !(WINDOWS !== null && i === WINDOWS_AT - 1) && !(OTHER !== null && i === OTHER_AT - 1) && !(CELLS !== null && i === CELLS_AT - 1));
 const only = new Map();
 for (const a of asked) { const [screen, moment] = a.split('/'); if (moment !== undefined) only.set(screen, [...(only.get(screen) ?? []), moment]); }
 const screens = asked.length > 0 ? [...new Set(asked.map((a) => a.split('/')[0]))] : SCREENS;
 const judged = ONLY_WINDOW ? {} : windowsOf(config());
 if (WINDOWS !== null) for (const name of WINDOWS) if (judged[name] === undefined) throw new Error(`--windows names ${name}, no judged window of the config`);
 const windows = { ...(WINDOWS === null ? judged : Object.fromEntries(Object.entries(judged).filter(([name]) => WINDOWS.includes(name)))), ...(WINDOW === null ? {} : { [`${WINDOW[0]}x${WINDOW[1]}`]: { width: WINDOW[0], height: WINDOW[1], unnamed: true } }) };
-const OUT = OUT_ASKED !== null ? OUT_ASKED : LAY !== null ? 'out/work/stills/kit-lay' : AS !== null ? (LINE_OF !== null ? 'out/work/stills/kit-as-line' : 'out/work/stills/kit-as') : WITHOUT !== null ? 'out/work/stills/kit-without' : WHOLE !== null ? 'out/work/stills/kit-whole' : WORDLESS ? 'out/work/stills/kit-wordless' : 'out/work/stills/kit';
-const FROM_SOURCE = SOURCE || WHOLE !== null || WITHOUT !== null || AS !== null || LAY !== null || OTHER !== null;
+const OUT = OUT_ASKED !== null ? OUT_ASKED : ROWS !== null ? 'out/work/stills/kit-rows' : LAY !== null ? 'out/work/stills/kit-lay' : AS !== null ? (LINE_OF !== null ? 'out/work/stills/kit-as-line' : 'out/work/stills/kit-as') : WITHOUT !== null ? 'out/work/stills/kit-without' : WHOLE !== null ? 'out/work/stills/kit-whole' : WORDLESS ? 'out/work/stills/kit-wordless' : 'out/work/stills/kit';
+const FROM_SOURCE = SOURCE || WHOLE !== null || WITHOUT !== null || AS !== null || LAY !== null || OTHER !== null || ROWS !== null;
 
 // The kit's files, as the register names them: a still is drawn only after the page has been answered for
 // every one (the painter loads them after its first use, each on its own, and draws a part's stand-in until
@@ -132,7 +139,12 @@ if (TRIAL !== null) for (const [name, row] of Object.entries(TRIAL)) {
   if (!existsSync(at(row.from))) throw new Error(`--trial names ${row.from} for ${name}, no file of the tree`);
   register.parts[name] = row;
 }
-const TRIAL_FILES = new Map(TRIAL === null ? [] : Object.values(TRIAL).map((row) => [`/assets/ui/${row.file}`, row.from]));
+if (ROWS !== null) for (const [name, row] of Object.entries(ROWS)) {
+  if (register.parts[name] === undefined) throw new Error(`--rows names ${name}, no part of the register`);
+  if (!existsSync(at(row.from))) throw new Error(`--rows names ${row.from} for ${name}, no file of the tree`);
+  register.parts[name] = row;
+}
+const TRIAL_FILES = new Map([...Object.values(TRIAL ?? {}), ...Object.values(ROWS ?? {})].map((row) => [`/assets/ui/${row.file}`, row.from]));
 const KINDS = { '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
 const kitFiles = new Set([...Object.values(register.parts), ...Object.values(register.fonts)].map((row) => row.file));
 /** The files a window's family is answered for: a part cut for another family (`window` in its row) is never asked
@@ -208,6 +220,8 @@ function asOf(text) {
   return { text: JSON.stringify(layout), changed };
 }
 let wholeChanged = 0;
+/** (`--trial`, `--rows`) How often the page was answered a row's file from the trial's own bytes. */
+let rowsAnswered = 0;
 /** The game's page from the source, a layout's file answered through `wholeOf`. */
 async function serveWhole() {
   const server = await createServer({
@@ -222,6 +236,7 @@ async function serveWhole() {
         server.middlewares.use((req, res, next) => {
           const from = TRIAL_FILES.get(decodeURIComponent((req.url ?? '').split('?')[0]));
           if (from === undefined) { next(); return; }
+          rowsAnswered += 1;
           res.setHeader('Content-Type', KINDS[from.slice(from.lastIndexOf('.'))] ?? 'application/octet-stream');
           res.end(readFileSync(at(from)));
         });
@@ -251,7 +266,7 @@ async function serveWhole() {
       transform(code, id) {
         const file = id.split('?')[0];
         // (`--trial`: the register the page is built with, with the trial's rows beside its own.)
-        if (TRIAL !== null && file.endsWith(`/${REGISTER}`)) { const own = JSON.parse(code); return { code: JSON.stringify({ ...own, parts: { ...own.parts, ...TRIAL } }), map: null }; }
+        if ((TRIAL !== null || ROWS !== null) && file.endsWith(`/${REGISTER}`)) { const own = JSON.parse(code); return { code: JSON.stringify({ ...own, parts: { ...own.parts, ...(TRIAL ?? {}), ...(ROWS ?? {}) } }), map: null }; }
         if (!file.endsWith('.json') || !file.includes('/src/ui/layouts/')) return null;
         // (`--lay`: the layout's own elements answered as the file's, where it names the layout.)
         const laid = LAY === null ? undefined : LAY[file.slice(file.lastIndexOf('/') + 1, -'.json'.length)];
@@ -385,6 +400,7 @@ if (AS !== null) console.log(`stills: ${wholeChanged} elements drawn as ${AS.map
 else if (LAY !== null) console.log(`stills: ${wholeChanged} elements laid by ${process.argv[LAY_AT + 1]} in the place of the layouts' own (${wholeChanged === 0 ? 'NONE: these stills change nothing' : 'the tool\'s trial, not a moment of the game'})`);
 else if (WITHOUT !== null) console.log(`stills: ${wholeChanged} elements of ${WITHOUT.join(', ')} left out (${wholeChanged === 0 ? 'NONE: these stills leave nothing out' : 'the tool\'s trial, not a moment of the game'})`);
 else if (WHOLE !== null) console.log(`stills: ${wholeChanged} pieces of ${WHOLE} answered at their whole amount (${wholeChanged === 0 ? 'NONE: these are not stills of a whole fill' : 'the tool\'s trial, not a moment of the game'})`);
+if (ROWS !== null) console.log(`stills: ${Object.keys(ROWS).length} rows of the register answered in the form of ${process.argv[ROWS_AT + 1]} (${Object.keys(ROWS).join(', ')}), their files answered ${rowsAnswered} times from the trial's own bytes (${rowsAnswered === 0 ? 'NONE: these stills are the register\'s own' : 'the tool\'s trial, not a moment of the game'})`);
 for (const m of missed) console.log(`stills: ${m}`);
 // THE END (KIT 174): the tool ends by an exit of its own when its last line is said. Until then it ended by
 // letting its loop run empty, so any handle that anything left open (a watcher of files in the server of the

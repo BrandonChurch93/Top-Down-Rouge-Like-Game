@@ -5,6 +5,51 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 180: THE PAGE FRAME WHOLE AND AS STRIPS, THE SHEET THE LEAD ASKED BEFORE HE RULES (kt89); THE RULE STANDS ALREADY (R210 LINE 1), SO KIT 177'S ASK FOR A NEW ONE IS WITHDRAWN; NOTHING OF THE KIT, THE PACK OR THE REGISTER MOVES (written Dec 12, 2026, 6:22 AM MT, clock read)
+
+THE LINE: a NEW NAME of its own, `agent/world-kit-page-strips`, one commit over 6e9057fd (KIT 179), by the lead's kt90 (e) of 6:27 AM MT ("the commit of KIT 180 goes up on a NEW NAME of its own over 6e9057fd, on the probers GO; agent/world-kit-joins stays at 6e9057fd, the head I compared for the ninth, and the kits half is built over the new name"). Main under it: e6621f0f; none joined.
+
+RULED SINCE (the lead's kt90, 6:27 AM MT, written here at 6:32 AM MT): YES to the kit's half, as a working look under the guard, the failing test first, in my folders alone. HIS TERMS: (a) a test holds what was measured, so that a worse draw reads against it: in the wide window no px differs by more than 5 of 255, on the iPad by more than 1, on the two phones none, and none outside the band of the page picture; (b) the cause stays open with the third screens' helper in O2592 and is not called found or closed by this; (c) the picture memory before and after (290.08 and 282.70 MB) goes into this record, with the picture record at the join; (d) his look at the eight sheets is owed and is made before the head is named for a round. NOT BUILT in this commit: it is the next one's.
+
+THE ORDER: the lead's kt89 (6:11 AM MT): "KIT 177 [...] MY LEANING IS YES, NOT RULED: a sheet first: each of the two pictures before and after where the game draws it, in the four windows at true size, with the peak beside it; I rule on the sheet."
+
+MY SLIP IN KIT 177, FOUND WHILE BUILDING THE SHEET: I asked the lead for a NEW line in kit/REQUESTS.md (a row that names its shown regions). NO NEW RULE IS NEEDED. kit/REQUESTS.md R210 line 1 (my own ask of Dec 9 for the prober's W1, the lead's yes kt18) is built and on main: `strips` of `src/ui/kit-register.ts` (the third screens' helper's half: l.182 to l.189, `stripBoxes`, `inPack`) and the painter's crops (`src/ui/paint.ts`); `tests/ui/kit-register/strips.py` writes and reads the pack. I had not read the register's reader before I asked. The ask of KIT 177 is withdrawn; the figure "about 8.4 MB" of KIT 177 was of that new rule and is not this one's.
+
+WHAT THE STANDING RULE GIVES, MEASURED:
+- The packs, made in scratch by `tests/ui/kit-register/strips.py` (`reach`, `pack`; read, not changed): `frame.page.corners.t2` 1500 x 800 px whole, strips left 61, top 28, right 61, bottom 29, its pack 1502 x 187 px; `frame.page.rails.t1` 1499 x 800 px whole, strips 55, 32, 56, 33, its pack 1501 x 184 px. Each pack unpacked is the whole picture px for px (compared).
+- Held once decoded: 9.60 MB whole (4,800,000 + 4,796,800 B), 2.23 MB as packs (1,123,496 + 1,104,736 B): 7.37 MB given back.
+- THE PEAK by `src/app/doorways/picture-memory.mjs` (`measure`): 290.08 MB on the tree's public/ (290,081,521 B, with LA1), 282.70 MB (282,702,287 B) on a copy of public/ in scratch that holds the two packs in the place of the two files; the group `over` 17.46 to 10.09 MB. 425 pictures both times, no fault said.
+
+THE SHEET: eight, `assets-src/ui-kit/proof/Dusk Knight - the page frame whole and as strips, <screen> <moment> at <window>, not approved - WxH.webp`, by `assets-src/ui-kit/proof_page_frame.py` (new): mount_won/gryphon and campaign_ending/ending in the four windows, each still at 100 in 100, BEFORE over AFTER (side by side on the upright phone), 4,397,764 B together, the largest 924,460 B. The script compares every px before it writes, and refuses unless the log of the run after says the page was answered the packs (it was, 8 times).
+- BEFORE: `node tests/world/kit/stills.mjs --source mount_won/gryphon campaign_ending/ending --out out/work/stills/kit-before180`, exit 0, 8 stills, 6:18:08 to 6:18:56 AM.
+- AFTER: the same with `--rows /tmp/k180/rows.json` (into out/work/stills/kit-rows), exit 0, 8 stills, 6:19:05 to 6:19:46 AM. `--rows` is a new word of my tool (tests/world/kit/stills.mjs): rows the register HOLDS are answered to the page in another form, their files with the bytes the rows file names; from the source; nothing under public/ or src/ is written. The game's own composer and painter drew both.
+- WHAT DIFFERS, MEASURED (a px differs where any of its three channels does):
+
+| the still | px that differ | of | by at most, of 255 | how many at each level |
+|---|---|---|---|---|
+| mount_won/gryphon, the wide window | 35,759 | 2,073,600 | 4 | 1: 27,672; 2: 6,814; 3: 1,262; 4: 11 |
+| campaign_ending/ending, the wide window | 36,037 | 2,073,600 | 5 | 1: 27,722; 2: 5,644; 3: 1,432; 4: 1,129; 5: 110 |
+| mount_won/gryphon, the iPad | 9,514 | 3,145,728 | 1 | 1: 9,514 |
+| campaign_ending/ending, the iPad | 9,533 | 3,145,728 | 1 | 1: 9,533 |
+| both screens, the upright and the sideways phone | 0 | 3,013,524 each | 0 | the layouts of the phones name no page frame |
+
+  All of them lie on the frame's band (the third panel of the sheet marks each in white at true size). It is the difference the third screens' helper measured and laid as his row O2592 ("differ by 1 to 5 of 255 on the computer and by 1 on the iPad [...] the cause UNKNOWN"): the figures agree; the cause is not found by me either and the row is his. On the computer the pieces are drawn at 0.7 of their cut (1050 of 1500 px), on the iPad at 1.0.
+- LOOKED AT by me, the wide sheet of Mount won whole and its head at 100 in 100: I see no difference between the two stills by eye.
+
+WHAT A YES WOULD BUILD (NOT BUILT, the lead rules on the sheet): the kit's half alone, in my folders: `pipeline/art/ui_kit.mjs` writes the two files as packs by the reach its own measure proves clear and the two rows carry `strips`; a red first (a test that the two rows are packs, that each pack unpacked is its original px for px, and that the base table and the trim read the whole); the register, the pack, BASE-TABLE.md and the made tables move; the readers of the register (151 files) are ridden; the picture record is made at the join (kt88 (2)). The 1 to 5 of 255 would then be drawn in the game on Mount won and the campaign's ending in the wide window and on the iPad: that is what the lead rules on.
+
+THE KEEPER'S TWO RIDES (his mail of 6:14 AM, by the lead's pm309 (11)), each file alone, niced, once, `--fsModuleCache=false`, K1's yes first, on 6e9057fd (this line, not plain main): `tests/world/kit/ui_kit.dead.test.ts` 5 passed (4.57 s); `tests/world/kit/ui_kit.icon.test.ts` 8 passed (6.41 s); free disk 5,101 MB. The gate's M12.14 line NOT RUN (a whole gate). The set views, a probe of mine by the gate's own `viewStands` (STATED): 80 views, 44 set (38 of a ride, 6 of a screen), 0 in part, 36 not set. Sent to him at 6:21 AM.
+
+FOR THE JOIN, NOT TO BE LOST (the second screens' helper's mail of 5:15 AM): his 81a0b32b on agent/screens-2-o1789 carries the moment `defeat_lord_ring`; `tests/world/kit/ui_kit.defeat_look.test.ts` l.66 gives the rows' form to the boss's ring alone. When his head stands under main and is joined here, the ring is bound by `isRing(moment)` of tests/ui/binders/g2-kit.ts in that file, red first if the lord's ring is then read without its rows' form. Nothing changed now: neither the moment nor `isRing` is on this line.
+
+WHAT I TAKE NEXT (said to the lead at 6:12 AM): O1794, the thirteen expected fails of tests/world/kit/ui_kit.lay.test.ts, sorted by whose cure each is; then O1615.
+
+SCRATCH MADE: /tmp/k180/ (the two packs, rows.json, a copy of public/ by links with the two packs, the logs). out/work/stills/kit-before180 (30,277,065 B) and out/work/stills/kit-rows (30,275,588 B) in the tree's untracked out/. Free disk 5,166 MB before, 5,101 MB after.
+
+MEASURED ON THIS TREE BEFORE THE COMMIT (6e9057fd with the eleven paths of this commit in the worktree; one after another, nothing beside, the disk watched, lowest 5,079 MB; 6:24:38 to 6:31:31 AM MT): `npx vitest run tests/engine-math.test.ts tests/no-clock.test.ts` 2 files, 18 passed, 0 failed, 0 skipped; `tests/world/kit/ui_kit.stills_turn.test.ts` alone 5 passed; `tests/world/kit/ui_kit.stills_end.test.ts` alone 2 passed; `tests/world/kit/ui_kit.stills_alone.test.ts` alone 1 passed; `node pipeline/art/ui_kit.mjs --check` exit 0 ("ui kit: 269 parts on 272 pictures, 7 by code, 0 lacking, 277 files, 29318641 bytes, whole"); `node pipeline/art/ui_kit.trim.mjs --check` exit 0 ("no box moved, whole"); `node pipeline/art/ui_kit.base_table.mjs --check` exit 0 ("base table: 135 files, 57849604 bytes loaded, whole"); `npm run marks` exit 0, its last line: "marks: PASS  1249 pictures read of this tree (1216 named by a row of ASSETS.md, 33 with no row); 1 typeface named by a row; 1 licence text beside a font held by sha256; 1057 with a block, 192 with none, 0 not read; the refused model: `seedream_5` (ByteDance (BytePlus Pte. Ltd.)); 435 files under public/assets/, 0 pictures that ship from elsewhere, 435 traced to marked originals or to code; 0 faults; record: out/work/marks/marks.json"; `npx tsc --noEmit` exit 0, no line said.
+
+NOT RUN: the kit's whole list; the readers of the register; the whole `npm test`; any ride; the build. No test reads `--rows`: it is MEASURED by the run after alone, whose last line says the files were answered 8 times from the trial's bytes. src/data/MANIFEST.json and no ride's hash move (no file a ride reads is in this commit).
+
 ## KIT 179: THE FRAME OF A CARD OF THE HAND STANDS AS DRAWN UNDER THE LEAD'S BAR, AND ITS EXPECTED FAIL IS THE PLAIN TEST (the keeper's row O1401); NO PICTURE, NO PACK, NO ROW OF THE KIT MOVES (written Dec 12, 2026, 5:12 AM MT, clock read)
 
 THE LINE: `agent/world-kit-joins`, one commit over 34234b35 (KIT 178). Main under it: e6621f0f; none joined.
