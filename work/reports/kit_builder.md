@@ -5,6 +5,45 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 173: ONE RUN OF THE STILLS TOOL AT A TIME ON A SEAT (the keeper's row O3308; the lead's pr136, pr137, kt85), AND THE WHOLE RUN ON THE CHILD (written Dec 12, 2026, 1:49 AM MT, clock read)
+
+THE LINE: `agent/world-kit-joins`. Over 5ea1327d (KIT 172, taken by the lead in kt84, 12:29 AM MT): 1f609a98 (the red before the cure, a file alone), c4a9bbf8 (the cure), and this block's commit (my report and my recipe, no code). Main under it: e6621f0f, read at origin by ls-remote at 12:46 AM MT.
+
+WHY. My finding of KIT 171 (the block below): two runs of tests/world/kit/stills.mjs at one time painted 22 px of one button one step of one channel apart in 3 of 8 stills. The lead made it a rule for every seat (pr136, set right in pr137: "no seat starts two runs of the tool by its own commands at one time, and none beside a test that starts it"). On my line the tool took its turn with `TURNS = 2` (KIT 150), and six files of tests/world/kit start it, five of them two at once. kt85 left the pick to me; MY PICK: the tool itself lets one run draw at a time.
+
+THE STOPPED RUN ON 5ea1327d (no result of any drawing file). Begun 12:09:47 AM MT, named to K1 at 12:09 AM; STOPPED FOR THE RULE at 12:41:28 AM by K1's word (SIGTERM to the script and its vitest, no -9; one orphan of the tool ended by itself; 0 alive at 12:42:37 AM; nothing removed; df 4,661 to 4,540). What stands of it, MEASURED on 5ea1327d: tsc exit 0, 0 lines; the join's checks.sh exit 0. NOT RUN on it: marks, build, 58 files of the list. 16 files had ended green; five of them (lot_O1922, lot_O1921, lot_O1794, stills_alone, lay) DREW TWO AT A TIME and give no figure.
+
+A COUNT OF MINE SET RIGHT: I said seven files draw by the tool (to K1 and the lead, 12:38 and 12:43 AM). SIX do: ui_kit.lay, lot_O1615, lot_O1794, lot_O1921, lot_O1922, stills_alone. ui_kit.floors.test.ts names the stills in a comment and starts python.
+
+RED FIRST (`assets-src/ui-kit/red/KIT 173 two draws asked at one time are two alive with TURNS 2, the turn's own test red on 5ea1327d, before the cure.txt`). A test more in tests/world/kit/ui_kit.stills_turn.test.ts, "two draws asked at one time are never two alive: the second goes when the first has ended (O3308)": two draws by `Promise.all`, each taking its turn by the seat's own number, no browser and no picture (a sleep stands in for the drawing). MEASURED alone on 5ea1327d with that one file changed: 1 failed, 4 passed, "expected 2 to be 1".
+
+THE CURE (c4a9bbf8, 8 files, all of tests/world/kit):
+- stills_turn.mjs: `TURNS = 1`. A file that asks two runs at once has the second wait for the first; no file's run draws beside another's. No test file's drawing was rewritten: the wait is in the tool.
+- ui_kit.stills_turn.test.ts: the test above. MEASURED alone after the cure: 5 passed.
+- the named limit of the drawing in the five files that asked two at once (lay, lot_O1794, lot_O1921, lot_O1922 `DRAWS_MS`; stills_alone `RIDES_MS`): 2,400,000 to 7,200,000 ms. A file may now wait behind every run of the five others. The bound was RECKONED before the run (3,809 s; said in each file), and then measured, below. Row O1615's whole limit was 7,200,000 already; its words are set right.
+
+THE WHOLE RUN ON c4a9bbf80a634bb13cc36591e2c1597d3aabe73e, MEASURED, alone on the seat (stills 0, vitest 0, chrome 0 before it), clean tree, 12:47:04 to 1:48:20 AM MT; the script's own file of starts and ends is /tmp/k173/run1/times.txt:
+- tsc --noEmit: exit 0, 0 lines (ended 12:47:18 AM).
+- the join's checks (`bash assets-src/ui-kit/join/checks.sh`): exit 0 (ended 12:52:36 AM); every line 0 but the known one, word for word: "1 picture-memory --check :: picture-ledger: FAIL" (K1's ledger, pipeline/PICTURE-MEMORY.*, owed anew by him over my join: his word of 1:50 AM MT, "it is no fault of your change"; I had called it the keeper's in my mails until then, wrongly).
+- the kit's list, 74 files (the 70 of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts; md5 of the list e2891f8432fadf4887f6bbe5e94f4104): exit 0; 74 files passed; 512 tests passed, 16 expected fail, of 528; 2,808.06 s (ended 1:39:26 AM).
+- the six that draw, each green, the file whole with its waiting: lot_O1794 459.6 s (10 tests); stills_alone 657.8 s (1); lot_O1922 666.9 s (4); lot_O1921 802.1 s (5); lot_O1615 2,547.6 s (4 tests; 487 cells, 40 covered, 0 hang, 25 unseen: the figures of KIT 171's run C and of floor reader 9's ride on main, STATED by K1 at 12:56 AM); lay 2,765.1 s (48 tests). The lay test's time is over the old limit of 2,400 s: the raise was needed. The longest is 0.38 of the new limit.
+- NEVER TWO DRAWING: a watcher wrote every 5 seconds how many browsers and tools were alive and which turns were held (/tmp/k173/run1/alive.txt, 717 reads): browsers 0 in 195 reads, 1 in 522, never 2; the folder turn-1 in none; tools alive at most 5 at one time (one with the turn, the others waiting before they serve or launch).
+- the focus list of 53 files (tests/app, tests/packs, tests/ui; the same as KIT 166's): exit 1; 51 files passed, 1 failed, 1 skipped; 838 passed, 3 failed, 3 skipped; 332.80 s (ended 1:45:01 AM). The red file is tests/ui/paint-title.test.ts, the same three names as in every whole run since KIT 166 (compared): "a turn lets go and takes the paintings alone: no other picture of the menus moves", "the menus of a family hold what a kit told no family holds, less the three paintings of the other families", "the pixels the menus of a family hold are every window's less the other three paintings'". Not of this change: it holds no line outside tests/world/kit.
+- npm run marks: exit 0; its last line: "marks: PASS  1249 pictures read of this tree (1216 named by a row of ASSETS.md, 33 with no row); 1 typeface named by a row; 1 licence text beside a font held by sha256; 1057 with a block, 192 with none, 0 not read; the refused model: `seedream_5` (ByteDance (BytePlus Pte. Ltd.)); 435 files under public/assets/, 0 pictures that ship from elsewhere, 435 traced to marked originals or to code; 0 faults; record: out/work/marks/marks.json".
+- npm run build: exit 0; dist/ 1,047 files, 162,961,881 bytes.
+- df: 4,539 MB at the start, lowest 3,576, 4,955 at the end; the watcher at 2,400 never stopped it. git status --short --no-renames after it: 0 lines.
+
+NOT RUN: the whole npm test (the lead's rule); any test outside the two lists; the stills of any proof sheet; nothing was drawn for a picture.
+
+WHAT DOES NOT MOVE: src, src/data/MANIFEST.json, a ride's hash, public/assets, the pack, kit.json, the register, ASSETS.md, tests/tools/skips.list.ts (`node tools/skips.mjs --check` PASS in the join's checks).
+
+UNKNOWN, and said so: THE CAUSE of the stray px of two runs at one time (row O3308). The cure removes the two runs; it does not explain them. Whether main's ui_kit.lay.test.ts, which draws its pair abreast until this line lands, has ever read such a px is not measured. G2's note of 11:32 PM MT (stills.mjs alive about 30 minutes after its stills were written and its turn given back, an inotify handle open, on his seat, twice): NOT READ YET; my pick, taken by the lead in kt84: next, before O2051. With one turn a tool that stays alive after giving its turn back holds no other run up, but the test that started it waits for its end.
+
+A SLIP OF MINE, said as it was: I pushed c4a9bbf8 and began the run at 12:46 and 12:47 AM without K1's line before the push; he had written "the reads and the push on my line" and I read it as his reading back. From now his line comes before every push.
+
+THE ROWS HEARD AND NOT BUILT HERE: O3313 (the lane's chevron a flat red plate at ebefb26a) is held on this line since KIT 169 (263aafb7, a7dc7a85: the row's hold is "run"; main's says "menus") and closes when this line and ebefb26a stand on one tree; O237 and O402 (the twelve painted stills of Dec 3's kit) after the rows I hold; G2's join of d0fd67bc under his head: my word on the six paths, the made files and the pack's register is in my mails of 12:24 and 12:28 AM to him and K1.
+
+
 ## KIT 171: THE CHANGED RULE OF O1615 (kt82), THE JOIN OF MAIN e6621f0f AND THE ROWS OF ASSETS.md (kt81) (written Dec 12, 2026, 12:08 AM MT, clock read)
 
 THE LINE: `agent/world-kit-joins`, cut from the handed e1527a2f by `git switch -c`; `agent/world-kit-lands` stays at e1527a2f. Its commits, oldest first: ee11b6c2 (THE JOIN of main e6621f0f, parents e1527a2f and e6621f0f), d0fd67bc (ASSETS.md alone), 63cd20a2 (the red before the cure, a file alone), 749b00a6 (the red of the changed rule's first run and the finding below), cf420219 (the changed test and the list of skips), then the commit of this block (the stand-in's red, the recipe, this report).

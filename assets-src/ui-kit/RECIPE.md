@@ -2,6 +2,18 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 173, THE STILLS TOOL DRAWS ONE RUN AT A TIME ON A SEAT: NO PICTURE, NO PACK, NO ROW OF THE KIT MOVES (the keeper's row O3308; the lead's pr136, pr137 and kt85 of Dec 12, 2026)
+
+WHAT IT IS. `tests/world/kit/stills.mjs` takes a turn before it serves the page or opens a browser (`tests/world/kit/stills_turn.mjs`, KIT 150). The number of turns, `TURNS`, is now 1: it was 2. Two runs at one time did not paint every px alike (KIT 171, MEASURED in the stills of row O1615's test: 22 px of one button one step of one channel apart in 3 of 8 stills of one window; the cause is UNKNOWN).
+
+WHAT FOLLOWS FOR WHOEVER DRAWS.
+- A test file may still ask two runs at once (`Promise.all` of two draws, as ui_kit.lay.test.ts does): the second waits for the first. Nothing in a test file has to be written one after the other for the rule's sake.
+- Six files of tests/world/kit start the tool: ui_kit.lay, lot_O1615, lot_O1794, lot_O1921, lot_O1922, stills_alone. In one list each can wait behind every run of the five others, so the named limit of the drawing is 7,200,000 ms in each. MEASURED in the list of 74 on c4a9bbf8, alone: the longest file is the lay test, 2,765.1 s with its waiting; the list whole 2,808.06 s.
+- A run started by hand (a proof sheet's stills, a probe) takes the same turn: begin none while a list rides, it would only wait, and the list's files wait behind it.
+- A turn whose holder is gone is free at the next look (half a second), so a stopped run leaves nothing to clear by hand in out/work/stills-turn.
+
+HELD BY: `tests/world/kit/ui_kit.stills_turn.test.ts`, "two draws asked at one time are never two alive" (red before the cure: `red/KIT 173 two draws asked at one time are two alive with TURNS 2, the turn's own test red on 5ea1327d, before the cure.txt`).
+
 ## KIT 171, THE TEST OF THE TITLE'S RIDER TELLS COVERED FROM HANGING, AND THE JOIN OF MAIN e6621f0f: NO PICTURE, NO PACK, NO ROW OF THE KIT MOVES (the lead's kt81 and kt82 of Dec 11, 2026; the keeper's row O1615)
 
 WHAT WAS ASKED (kt82, 10:05 PM MT). "Change the rule of your test so that it tells covered from hanging: it must still turn red when he is lifted off his pin (prove it with a stand-in that lifts him, then put back, src diff 0) and must pass where a drawn button covers his feet on his pin. How you read it is your pick." Main holds the pin of the rider to the painting (d550e7fd, floor reader 6, src/app/title-art.ts); the rule of KIT 170 read his lowest paint SEEN, so it called a rider whose last rows lie under a button a hanging one.
