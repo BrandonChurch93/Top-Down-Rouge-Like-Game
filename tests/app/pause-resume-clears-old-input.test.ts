@@ -32,6 +32,12 @@
 //     rest stands.
 // One step's travel is allowed so that the cure may lie in the core or in the rules: the count is steps of
 // the core, not seconds.
+//   THE CLAUSE, THE SAME STEER TOLD ANEW (added by the contract builder, Dec 11, 2026, on the app builder's
+//     yes of 10:30 PM MT, row O3187): the steer told before the Pause, the ride taken up, and then the SAME
+//     steer told again by a device: the rider goes by it. Green on main before the cure and a guard of the
+//     cure's place: MEASURED by a probe not kept, a cure laid in the rules alone (src/sim/loop/sim.ts, the
+//     input `resume` putting the stick to rest) left the core's last sent steer standing, so the core, which
+//     sends a steer only where it differs from the last one sent, swallowed the new one: 12 failed of 12.
 // RED AT ITS MAKING on main c8fa7029: a FAILING TEST, tests alone, no file of src.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -144,6 +150,20 @@ describe('a ride taken up from its Pause carries no input told before the Pause 
         const said = `found at ${JSON.stringify(found)}, ${WATCHED_STEPS} steps after Resume at ${JSON.stringify(after)}, ${WATCHED_STEPS} more at ${JSON.stringify(later)}; one step's travel ${one}`;
         expect(far(after, found), `the rider stands within one step's travel of where the Pause found it (${said})`).toBeLessThanOrEqual(one);
         expect(later, `the rider is at rest (${said})`).toEqual(after);
+      }, RIDES_LOOP_MS);
+
+      it(`${window}, ${road.name}: the same steer told ANEW after the ride is taken up moves the rider (the core holds no steer as sent that the rules have let go)`, () => {
+        const core = riding(window);
+        core.steer(STEER.x, STEER.y);
+        steps(core, HELD_STEPS);
+        paused(core);
+        steps(core, WATCHED_STEPS);
+        takenUp(core, road);
+        steps(core, WATCHED_STEPS);
+        const before = place(core);
+        core.steer(STEER.x, STEER.y);
+        steps(core, HELD_STEPS);
+        expect(place(core).x, 'the same steer told anew is taken').toBeGreaterThan(before.x);
       }, RIDES_LOOP_MS);
 
       it(`${window}, ${road.name}: the facing side told before the Pause, and none since: no told side stands (the input \`face\`; a pick to ask it)`, () => {
