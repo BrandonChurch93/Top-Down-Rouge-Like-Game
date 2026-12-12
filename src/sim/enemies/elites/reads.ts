@@ -18,7 +18,7 @@
 // No read by place, none by the card's words and no stand-in is left. The plan line of every card is in
 // ELITE_CARDS of ./cards.ts. (One thing of a card that no view names is no number and is read elsewhere: the
 // FX code of its lane in ./way.ts.)
-import { attackCard, eliteBodyHas, eliteBodyNumber, eliteNameList, eliteNameListHas, eliteSummon, eliteTrimClass, eliteTrimNumber, eliteTrimOfCard, rosters, views } from '../../../data/index';
+import { attackCard, eliteBodyHas, eliteBodyNumber, eliteBodyWord, eliteNameList, eliteNameListHas, eliteSummon, eliteTrimClass, eliteTrimNumber, eliteTrimOfCard, rosters, views } from '../../../data/index';
 import type { EliteNameKey } from '../../../data/index';
 import type { DamageClass } from '../../contract/index';
 
@@ -119,6 +119,23 @@ export function eliteBand(elite: string): EliteBand | null {
   if (!eliteBodyHas(elite, 'bandFrom_L') || !eliteBodyHas(elite, 'bandTo_L')) return null;
   const from = eliteBodyNumber(elite, 'bandFrom_L');
   return { from, to: eliteBodyNumber(elite, 'bandTo_L'), retreat: eliteBodyHas(elite, 'retreatInside_L') ? eliteBodyNumber(elite, 'retreatInside_L') : from };
+}
+
+/** The plan's own word of when an elite keeps his band: the last word of "when both moves are on cooldown" (l.67). */
+const WHEN_ON_COOLDOWN = 'cooldown';
+
+/**
+ * True for an elite whose band is his cooldown's alone, BY NAME, of `views.eliteBodies`: the word `bandWhen`
+ * ("Retreats along `RitualBand` 2.60 to 4.40 L when both moves are on cooldown", l.67), which the data makes
+ * from the plan's line and gives no elite whose band the plan "Holds" (l.133, l.265, l.331, l.465). No name
+ * of an elite is held here: the plan's line decides who. A word of the view this hand does not know is no
+ * band kept at all times: it throws, so that a new when of the plan is built and not passed over.
+ */
+export function eliteBandOnCooldown(elite: string): boolean {
+  const when = eliteBodyWord(elite, 'bandWhen');
+  if (when === null) return false;
+  if (when !== WHEN_ON_COOLDOWN) throw new Error(`The hand knows no band kept when "${when}" (${elite})`);
+  return true;
 }
 
 /**

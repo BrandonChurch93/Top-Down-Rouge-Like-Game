@@ -8,6 +8,9 @@
 // (views.eliteBodies) gives the band's two numbers and no word of when it is kept, so the hand cannot read
 // it by name yet: asked of the data's builder, not waited on. Until then this file holds the typed name to
 // the sentence: tests/sim/enemies/elites/bands.test.ts holds the one elite by a name typed in the test.
+// SINCE THE SWAP (./band-when-by-data.test.ts): the hand types no name; it asks the data's word `bandWhen`
+// (the hand's reads.ts, `eliteBandOnCooldown`). What this file holds stands as it was: the hand acts as the
+// plan's Class words say.
 //
 // WHAT IS HELD, with no elite's name typed here: of every elite the data gives a band, the plan's Class
 // words (the data's enemy card, in the plan's own words) either keep the band on cooldown alone or do not,

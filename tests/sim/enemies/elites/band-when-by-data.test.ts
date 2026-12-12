@@ -21,7 +21,7 @@ vi.mock('../../../../src/data/index', async (original) => {
 });
 
 import { eliteBodyWord, views } from '../../../../src/data/index';
-import { eliteBand } from '../../../../src/sim/enemies/elites/index';
+import { eliteBand, eliteBandOnCooldown } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed } from './bed';
 import type { EliteBed } from './bed';
 
@@ -88,5 +88,21 @@ describe('when a named elite keeps his band is the word of the data\'s view (ENE
       expect(bed.says, `${name}: the band is his at all times with no word`).toBe('busy');
       expect(bed.e.pos, `${name} stands`).toEqual({ x: 0, y: 0 });
     }
+  }, BED_MS);
+
+  // Written with the cure, not red before it: the read it holds was made by the cure.
+  it('a when of the view that the hand does not know is no band kept at all times: the read throws and names the word and the elite', () => {
+    const name = HELD[0]!;
+    const was = turned.words.get(name)!;
+    const unknown = `${WORD}, and not that`;
+    turned.words.set(name, unknown);
+    try {
+      expect(() => eliteBandOnCooldown(name)).toThrow(unknown);
+      expect(() => eliteBandOnCooldown(name)).toThrow(name);
+    } finally {
+      turned.words.set(name, was);
+    }
+    expect(eliteBandOnCooldown(name)).toBe(true);
+    for (const other of TIMED) expect(eliteBandOnCooldown(other), other).toBe(false);
   }, BED_MS);
 });
