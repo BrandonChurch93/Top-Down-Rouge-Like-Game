@@ -1,3 +1,42 @@
+## Dec 12, 2026, 12:52 AM MT. O2949 UNDER THE CONTRACT'S B (O3188): the test waits the fresh guard out (the test alone), on agent/screens-join-8 over 8cbd6044
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ moves.
+
+- THE RED (the landing builder's, on the cut 13e37adf): tests/app/turn-keeps-hand-focus.test.ts 40 failed of 53,
+  all at the fact of the focus, null after Resume.
+- MEASURED by me: on 8cbd6044 (no B) the file as it stood 53 of 53. With src/ of the cut laid over my tree (50
+  files, the cut's blobs; put back after) the file as it stood 40 failed, 13 passed, the same lines; with the
+  cure 53 of 53; the cure on 8cbd6044 again 53 of 53; tsc 0. The contract builder MEASURED the same cause on
+  his seat (his line of the loop turned off: 53 of 53).
+- THE CAUSE: B writes the hand's guard anew where Resume closes a Pause (exact rules l.123, H3, "with fresh
+  input guard"). The fact of the focus stands only while the hand takes a press (src/app/core.ts `restable`, my
+  PICK at `handFocus`); the test read it three pictures after Resume, inside the guard.
+- THE CURE: `resume` of the test steps pictures until the hand takes a press again, asks that it does, and one
+  picture more for the page's telling. No clause is taken away; the focus itself is asked as before.
+- PICK, kept and named again: after Resume the strip of the focused card is away for the guard's time
+  (card_input_delay_s) and comes back with the gate, as at the hand's opening. Easiest to undo: one line of
+  `handFocus`. Not judged by me whether a player should see the strip through the guard.
+- NOT RUN: tests/app/turn-focus-page-check.mjs on the cut (it needs the cut built); my other files under B (the
+  landing builder's rehearsal named no other of mine red); the whole npm test, the quick list, the build.
+
+## Dec 12, 2026, 12:45 AM MT. O2690: THE MARK LIFTED, on agent/screens-join-8 over 8fcf9460 (tests alone)
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ moves.
+
+- THE FAULT (mine): the cure of O2690, c9024708 (src/app/core.ts), landed beside its `it.fails` and its row of
+  tests/tools/skips.list.ts; the mark should have gone in the sha of the cure. MEASURED before on 9865c834:
+  tests/world/floors/playback-weapon-revealed.test.ts 1 failed of 2, l.119, "Expect test to fail". The landing
+  builder MEASURED the same on the cut 13e37adf.
+- THE CURE: the clause is a plain `it`; its row is out of the kept list, with a LIFTED paragraph before the
+  array. The test is the floors' builder's file and the list the tools builder's: named to both.
+- MEASURED after: that file 2 of 2; tests/tools/skips.test.ts 14 of 14; `node tools/skips.mjs --check` PASS,
+  166 rows; tsc 0. Every other `it.fails` file of the list under tests/app, tests/ui, tests/world, tests/scenes
+  and tests/sim/integration (24 files) ridden once together: 81 expected fail, no "Expect test to fail".
+  In that ride 4 files are red by this seat and not by the head: three of tests/world/effects (no
+  assets-src/fx-*/pieces on a sparse seat) and tests/world/kit/ui_kit.test.ts (public/assets/ui of the seat
+  is not the sources'); none holds a row of mine.
+- NOT RUN: the whole npm test, the quick list, the build, the page checks (no file of src/ moves).
+
 ## TWO RED FILES OF MAIN ON THE JOINED HEAD 5ba1fedb, CURED IN THEIR RIG (tests alone). Dec 11, 2026, 11:28 PM MT (clock read)
 
 Line agent/screens-join-8, ONE commit over 5ba1fedba3566325b667c8ec322bcccfddd82134 (the block under this one, handed in at 9:48 PM and taken for the eighth). No line of src/. src/data/MANIFEST.json and the stored rides: NOT MOVED.
