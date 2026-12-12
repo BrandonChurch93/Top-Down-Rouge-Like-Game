@@ -204,3 +204,21 @@ A working look under the guard: no painted look is called finished or judged bef
 - MEASURED on the stills by the script. A LEVEL: with and without differ on the steps 0 to 18 of the stand, ONE RUN of 19, and are equal pixel for pixel on the steps 19 to 22; every step of the light lies at the world's tick 1018, inside the stand; the light is 178 to 5,976 px, 5,643 on its first step; 68 to 99 percent of it over his collar's line. ON THE GAME'S OWN PAGE the hand of cards stands at rest from the stand's first step (the tool's still); against the stand's last still, step 0 and step 4 of the stand differ in 0 px, step 8 in 433 px by 35 of 765 at the most, step 12 in 193 px by 7 of 765, step 19 in 0 px. A REVIVE: with and without differ on ticks 13381 to 13400, ONE RUN of 20, equal before and after; 409 to 15,097 px, 13,344 on its first tick; it hid 4,088 px on its first tick and less each tick after, none on the last four; 23 to 49 percent of it over his collar's line.
 - NOT SEEN, and why: how the hand of cards COMES IN over the level's light. A still and a clip of tools/view.mjs both show the hand at rest from its first picture (a clip of half a second from step 1016 was made with its pictures kept, looked at and removed: no film is kept); the app's own schedule of that moment (src/app/hand-moment) is drawn by neither.
 - WHAT A FRESH EYE WOULD FAULT: on the leaves, whole. Nothing cured now: for after the look sample.
+
+## THE LOOK SAMPLE'S LIST, THE PICTURE e-smite: THE CROSS AS BUILT AND UNDER REDUCE MOTION WITH FLASHING OFF, EVERY TICK (Dec 11, 2026, 6:43 PM MT; no take, nothing of the game moved)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+The leaf `Dusk Knight - The Smite cross as built and under Reduce Motion with Flashing off, every tick, with it and without, the giant of Borderland Keep level 1 from tick 18318, a stored ride, the computer, the page of 5e2a8102 - main c8fa7029 - 3165x3072.jpg` and `proof/smite-states-wide-5e2a8102.measures.json` are made by `smite_states_sheet.py` (its head says the proof it makes before it writes) from four sets of stills of ONE stored ride as recorded, each on a clean tree of 5e2a8102 with the pack of main c8fa7029:
+
+```
+B="node src/world/effects/dev/still.mjs --windows wide --packed public/assets --replay replays/la1-1-all-seed-0.json --tick 18316 --more 18317,18318,...,18331"
+$B --out out/work/smite/asis
+$B --out out/work/smite/asis-none --norays
+$B --out out/work/smite/calm --scenereduce --flashing off
+$B --out out/work/smite/calm-none --scenereduce --flashing off --norays
+python3 assets-src/fx-rings/smite_states_sheet.py --dir smite --main c8fa7029d88c70e47457b27133c6221084672c38 --faults "..."
+```
+
+(each set with a HEAD.json beside it: the commit, trackedOrNewFilesChanged 0, when made). The Smite's tick was found by `--replay replays/la1-1-all-seed-0.json --find 600,20000`. The script refuses a name that stands.

@@ -1,5 +1,31 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 6:43 PM MT: THE LOOK SAMPLE'S LIST, e-smite: THE SMITE'S CROSS ON TODAY'S MAIN, AS BUILT AND UNDER REDUCE MOTION WITH FLASHING OFF, EVERY TICK, WITH AND WITHOUT, one leaf. No take, nothing of the game moved
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+WHAT IS MADE (assets-src/fx-rings/smite_states_sheet.py; RECIPE.md of fx-rings, its last section; proof/smite-states-wide-5e2a8102.measures.json):
+- the leaf: `assets-src/fx-rings/proof/Dusk Knight - The Smite cross as built and under Reduce Motion with Flashing off, every tick, with it and without, the giant of Borderland Keep level 1 from tick 18318, a stored ride, the computer, the page of 5e2a8102 - main c8fa7029 - 3165x3072.jpg` (2,670,118 B). Row O871: the two states the row names, both at effect brightness 100.
+- THE RIDE: the stored ride replays/la1-1-all-seed-0.json as recorded, the computer's window; the first Smite of the rules in the view, world tick 18318, on the giant of level 1 in his ring (found by `--find 600,20000`: ten Smites in the view from 18318, 42 ticks apart). replays/la1-1-none-seed-0.json holds NO Smite in the view to tick 20000 on today's main (the sheets of Dec 4 used its tick 17951: that ride has been stored anew since); judged/la1-1-none-seed-20261202-wide.json holds its first at 18355.
+- four sets of stills, ticks 18316 to 18331: as built; as built with the rays painted by nothing (`--norays`); `--scenereduce --flashing off`; the same with `--norays`.
+
+MEASURED on the stills (the script stops unless the four sets are one ride of one clean commit, every still the file its facts name, each state's facts naming its setting):
+- AS BUILT the cross is drawn on ticks 18318 to 18326, one run of 9; its box tip to tip 41, 61, 75, 85, 91 px and then 91; its weight 84.5, 174.2, 286.1, 449.3, 477.3, 391.9, 364.8, 320.8, 241.8, and nothing on tick 18327.
+- UNDER REDUCE MOTION WITH FLASHING OFF it is drawn on ticks 18319 to 18326, one run of 8: whole (91x91 px) from its first tick; its weight 48.2, 263.2, 483.8, 565.7, 486.8, 448.0, 388.8, 275.2.
+- THE HIT AS THE PLAYER SEES IT (the bright pixels of the cut of 271x271 px, over 230 of 255): on all 8 ticks both states lay a cross, the hit under Reduce Motion with Flashing off holds no more bright pixels than as built (275, 254, 519, 730, 611, 536, 425, 251 against 2,720, 1,024, 685, 795, 986, 714, 597, 384); on 6 of the 8 the cross weighs MORE against its own twin than as built.
+- the body's white flash, not mine: the bright pixels of the cut without the cross on ticks 18317 and 18318 are 6,000 and 3,774 as built, 934 and 439 with Flashing off.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number), as written on the leaf: (1) one thing reads as another: a gold glint over his shield and haft, a flash off metal, not a blow of another kind; a small gold star inside the body's white flash on its first two ticks; (2) pop: gone on one tick at half its most; under Reduce Motion late, after the blow; (3) the row's question: four thin even rays and a round heart, a lens glint, slight on a giant: a fresh eye would not name it a holy blow; (4) under Reduce Motion with Flashing off the cross itself is not dimmer (the setting takes the body's flash; the rays stay by the ruling at smite.ts l.77).
+
+MY PICKS (rule 24 (1)): the giant's Smite and not a crowd's, because it is the first Smite of the rules a stored ride of level 1 holds; one window; nothing cured before the look sample. FOR AFTER IT, on my list: a ray frame of its own for the Smite (my answer to the row's question is YES; a take, only on a line to the lead); a fade-out in place of the last tick's cut. The late cross under Reduce Motion is the mend as ordered (BUILD-55, 1) and stays.
+
+SEEN BESIDE IT, for the weapons' builder's question of 5:19 PM (row O3162, the slowed ring under a giant): in these stills the giant stands slowed and the pale blue ring shows as an arc at his feet, most of it under his body. Its own sheet is my next but two.
+
+NOT DONE: the other three windows; a Smite on a regular or an elite in a crowd on today's main; effect brightness 50 and 25 (the sheets of Dec 4 in this folder hold them on older mains); a film.
+
+THE DISK: 2,226 MB free after the stills (least 2,133 while they were made); held now `out/work/trail` (668 MB), `out/work/smite` (372 MB), `glint`, `slowring/scan`.
+
 ## Dec 11, 2026, 6:33 PM MT: THE LOOK SAMPLE'S LIST, TRAIL: THE MOUNT'S FIRE TRAIL, EVERY TICK OF ITS FADE AND ITS TURN, WITH AND WITHOUT, one leaf. No take, nothing of the game moved
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
