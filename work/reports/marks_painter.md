@@ -48,6 +48,8 @@ The keeper's order, STATED: (1) the seven on nothing first, each DONE (head by f
 
 - 8:13 PM: the lot named to the lead (one line, low). The prober asked for one fetch of main's sha without blobs and told my count of calls at GitHub (45 at the most); my store does not hold c8fa7029 (MEASURED). I wait for his yes before the fetch.
 
+- 8:17 PM: the fetch done on the prober's yes (is-shallow false; df 5,392 to 5,381 MB; cat-file reads commit; no name moved, nothing laid). PART (1), the seven on nothing, written in out/work/marks/a43/LOT-LE-answer.md (not in the repo, goes to the keeper by mail). READ in my store under the flag: MARKS 208 0907ccde, 211 b5100b44, 212 c9935ee1 and the data's 439165c1 are UNDER main c8fa7029; main's src/world/marks differs from mine in edge-ends.ts alone. O2483 and O2545 DONE (a close proposed on own-words.test.ts, 7, and slabs-names.test.ts, 4; green on my head, NOT RUN on main); O2552 open for Brandon's eye; O2560 waits on the lead; O2573 half done (notch-fill.test.ts, 26), the drop on O2565; O2686 and O2699 open, mine. NEXT for another seat if I fall: part (2), the 24 rows on another owner or the lead.
+
 ## MARKS 252, 6:57 PM MT, Dec 11: QUICK TESTS FOR WHAT ONLY SLOW TESTS REACH OF edge-fade.ts (the sweep with changed copies, O2699), ROW BY ROW, EACH PUSHED (mp202, mp203, mp206). On `agent/world-marks-kinks`, tests alone.
 
 Why: of the 2,209 changed copies of edge-fade.ts, 328 stand at places that only slow tests reach (MEASURED from the sweep's own list of what each test reaches): the quick pass cannot kill them. New file `tests/world/marks/edge-fade-many.test.ts`, scenes of the test's own. One line a row, newest last; another seat can take the rest from the last line. Whole build and whole list NOT RUN.
