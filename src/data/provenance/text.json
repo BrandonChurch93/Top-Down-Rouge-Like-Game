@@ -10795,6 +10795,27 @@
       "line": 2
     }
   },
+  "run.card.hold_released": {
+    "file": "kit/addenda/053-a-reserve-the-rules-let-go-is-told-in-one-line.md",
+    "fills": "The reason shown on the Level up hand that opens after the rules let go a reserve of Hold that was no longer legal (exact rules C3). `{item}` is the item let go, by the name its card bears. Longest: `{item}` `Black and white dye, quartered`. Two sentences, each with its full stop, as the text file's other prompt bodies have it",
+    "heading": "## The words",
+    "line": 13,
+    "room": {
+      "lines": 2,
+      "sizePt": 11,
+      "widthPt": 340
+    },
+    "section": [
+      "Addendum 053: a reserve the rules let go is told in one line",
+      "The words"
+    ],
+    "source": "addendum",
+    "status": "PROPOSAL (the lead's ruling of Dec 11, 2026, 7:44 PM MT; addendum 053, rule 2)",
+    "where": {
+      "file": "pipeline/addenda-words.where.tsv",
+      "line": 4
+    }
+  },
   "run.card.mutation_line": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "Stage this card's pick would show (section 14)",
