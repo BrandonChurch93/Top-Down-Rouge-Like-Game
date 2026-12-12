@@ -1,5 +1,38 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 11:46 PM MT: THE SHEET OF EIGHT TAKES for four enemy missiles (the javelin, the cinder, the lantern bolt, the Cantor's bolt), on the lead's GO of 11:36 PM (fx144). NONE KEPT, NONE CUT, NONE BUILT: the sheet goes to the lead first. No code of the game moved.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+READ: the lead's fx144, 11:36 PM: 7221ed49 taken as working looks for the round after the eighth; the thorn stays as it is (a stouter thorn is a new take after the look sample, on a line to him first); the arrow's head not done; "GO for ONE sheet of eight takes, two a missile ... each model named, the sheet shown to me before any take is kept, cut or built; working looks under the guard; no take beyond the eight without a new word"; the scratch folder YES. The floors builder, 11:29 PM: his ride of the Bridge on e6621f0f gives the On figure alone (steps 37876 to 38055, the computer, 60 px blocks), not begun (it waits on the lead's word for his disk); Reduced and Off want main under my own seat, on the prober's word.
+
+THE SCRATCH: `/home/user/workspace/dusk-knight/out/work/thrown-dark` removed at 11:37 PM on the lead's yes; free 2,341 MB before, 2,720 MB after; said to the prober.
+
+THE EIGHT TAKES, made 11:39 PM, the eight calls side by side (tool `generate_image`, 16:9, a transparent ground; take 1 of each by `gpt_image_2_6_flare`, take 2 by `gpt_image_2_6_sunburst`, each named in its call):
+- `assets-src/fx-javelin/original/t1_javelin_hunter.png`, `t2_javelin_icicle.png`: the Rime Javelineer's javelin (Frostpeak Pass, Land 5; game-plan/ENEMIES-rosters.md l.515, l.516).
+- `assets-src/fx-cinder/original/t1_cinder_coal.png`, `t2_cinder_teardrop.png`: the Cinder Acolyte's cinder (Ashen Citadel, Land 6; l.627, l.628).
+- `assets-src/fx-wispbolt/original/t1_wispbolt_flame.png`, `t2_wispbolt_spike.png`: the Will-o'-Wisp's lantern bolt (Gloaming Glade, Land 7; l.741, l.742).
+- `assets-src/fx-chime/original/t1_chime_needle.png`, `t2_chime_beam.png`: the Choir Cantor's bolt (Highdawn Terrace, Land 8; l.855, l.856).
+ONE CALL REFUSED, said plainly: the first call for `t1_wispbolt_flame` was refused by the tool and made no picture; I made that one call again at 11:40 PM with the prompt worded anew. Eight pictures made, eight on the sheet; no ninth. Both prompts stand in `assets-src/fx-wispbolt/original/prompts.json`.
+PASSED IN: image 1 an approved picture for the painted style (EN18 for the javelin, EN20 for the cinder; for Lands 7 and 8, whose Skirmishers are "to be drawn", the land's approved picture LA7 and LA8, for the style and the ground alone); image 2 my kept take of the quarrel, for the layout alone. The four approved pictures were read by the API (4 calls), into scratch outside the repo.
+
+PICKS, each with its reason (rule 24 (1); inside my piece):
+- TK1. The four folder names `fx-javelin`, `fx-cinder`, `fx-wispbolt`, `fx-chime`: named for the thing thrown, as fx-quarrel, fx-knife, fx-thorn are. Plan: ENEMIES-rosters.md l.515, l.627, l.741, l.855.
+- TK2. No take holds the danger colour, though the plan paints each head or bolt in it: the code lays the danger lines round the painted missile (LR474 (8); game-plan/BALANCE-feel.md l.203) and the lead's rule keeps the colour off every weapon in a picture. So the javelin's crystal is ice-pale, the cinder amber.
+- TK3. For the two bodies not drawn yet (the Wisp, the Cantor) the take is drawn from the plan's words of the body (iron, indigo tatters, pale gold; midnight blue, bronze) and the land's approved picture. If the body, once drawn, wears other colours, the missile is taken anew on a line to the lead.
+- TK4. The sheet's two grounds are the flat tones of the thorn's sheet, said on it as sheet tones and no floor: the pack of this tree holds Land 1 alone.
+- TK5. No row of ASSETS.md for a take not kept: as at the six takes of b778ac61, the row comes with the keeping, written by the keeper of the take in that commit.
+
+THE SHEET: `assets-src/fx-javelin/proof/Dusk Knight - Eight takes for four enemy missiles, the javelin, the cinder, the lantern bolt, the Cantors bolt, none kept - main c8fa7029 - 1998x3308.png`, 1,482,664 B, by `assets-src/fx-javelin/takes_sheet.py` (it calls the readers and checks of `assets-src/fx-thorn/takes_sheet.py`), with `takes-sheet.measures.json`. MEASURED by the script, which stops otherwise: each file is the one its prompts.json holds by sha256 and no two are the same file; each is RGBA with a transparent ground and its paint clear of the edge; the danger colour 0 px in the window on all eight (`research/round6/tools/danger_check.py`); every small drawing as long on its tile as the sheet says. The model named in the call against the file's own block: the flare files say `gpt-image-2.6-flare`; the sunburst files say the family alone (`gpt-image`), so for those four the model is STATED by the call, not read from the file. `node tools/marks.mjs`: exit 0 (MEASURED, 11:45 PM).
+
+WHAT A FRESH EYE WOULD FAULT is on the sheet and in `assets-src/fx-javelin/takes_faults.txt`. In short: at the size drawn every one is a silhouette and two or three tones; the javelin can be no longer than the quarrel (the plan's cap), so take 1 reads as a thin arrow; the cinder's take 2 reads as the knight's own Fireball; the lantern bolt's take 2 loses its iron on a dark ground; the Cantor's take 1 reads as an arrow. UNKNOWN: how any reads on a floor of its own land.
+MY PICKS for the lead's word: the javelin take 2, the cinder take 1, the lantern bolt take 1, the Cantor's bolt take 2.
+
+NOT DONE: nothing kept, cut, packed or built; no floor of Lands 5 to 8 under them; no still of the game; O2983's measure of the Bridge with the cure (Reduced and Off want main e6621f0f under my seat: my pick is to ask the prober after this sheet is mailed).
+
+DISK: 2691 MB free. TAKES: 8 new, 0 of them kept; 44 kept in all since Dec 3, 2026, 2:32 AM MT. Working minutes: 12,644.
+
 ## Dec 11, 2026, 11:28 PM MT: THE KEEPER'S ELEVEN ROWS ANSWERED (rev 307), one line a row; my next by rule 24 (6) is O2983's measure of the Bridge with the cure. No take, no code moved.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

@@ -1,0 +1,48 @@
+{
+ "t1_cinder_coal.png": {
+  "model": "gpt_image_2_6_flare",
+  "tool": "generate_image",
+  "aspect_ratio": "16:9",
+  "background": "transparent",
+  "passedIn": [
+   {
+    "image": 1,
+    "path": "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png",
+    "gitBlob": "99c6ddbf63b3335c93700f6fc96878caed60d940",
+    "for": "the painted style and the materials of its one creature (the hooded cultist); nothing drawn from it"
+   },
+   {
+    "image": 2,
+    "path": "assets-src/fx-quarrel/original/t1_quarrel.png",
+    "for": "the layout alone (one object, level, point to the right, seen from above, transparent)"
+   }
+  ],
+  "made": "Dec 11, 2026, 11:39 PM MT (the eight calls side by side)",
+  "sha256": "d113e865b33e544f036d2a67d0fc428f459acdc1bd80d438c095cdf2691199dd",
+  "kept": "no word yet: shown to the lead on one sheet before any is kept, cut or built (his fx144 of Dec 11, 2026, 11:36 PM MT)",
+  "prompt": "Image 1 is an approved painting of five creatures of a burnt citadel from a hand-painted medieval fantasy top-down game. Use image 1 only for its painted style (dark painted outlines, visible brush strokes, rich but muted colours) and for the materials of the hooded cultist at the lower left (ash-grey cloth, blackened iron, a caged ember that glows amber-orange). Ignore the pink and crimson orb in his hand in image 1 completely: that colour is not wanted. Do not draw any creature or staff from image 1.\nImage 2 shows the layout wanted: one small object alone, lying perfectly level, pointing to the right, seen flat from directly above, on a transparent background. Use image 2 only for that layout and view; do not draw a crossbow bolt.\n\nDraw exactly one object, alone: a single hurled cinder, a burning lump of coal with its own short tongue of flame behind it, lying perfectly level with its point to the right and its tail to the left, seen flat from directly above with no perspective and no tilt, centred, filling about three quarters of the picture's width, on a fully transparent background. The picture is a wide landscape. Nothing else is in it: no hand, no arm, no creature, no staff, no cage, no smoke cloud, no ground, no shadow, no halo of light around it, no motion streak, no sparks flying off, no text, no letters, no numbers, no runes, no musical notes, no symbols, no frame.\n\nThe cinder, with its tail on the left and its head on the right:\n- at the right its head is one jagged lump of black cinder, roughly round with a blunt broken point to the right, crusted with pale ash-grey along its upper side and split by four or five cracks that glow amber-orange with yellow-white at their hearts;\n- behind it, to the left, one tapering tongue of flame as part of the same object: amber-orange with a yellow core where it leaves the coal, darkening to soot-brown at its ragged end, with a few dark ash flakes painted inside its edge; it is about as long as the coal and narrows to a point at the far left.\nThe whole object is about two and a half times as long as it is broad at its widest, and symmetrical about its long axis.\n\nPainted in the style of image 1: painterly brush strokes, rich but muted colour, crisp readable shapes, a thin dark brown-black painted outline round the whole object, lit softly and evenly from above. Its colours are black cinder, ash grey, soot brown, amber-orange and yellow-white only. No red, no crimson, no magenta, no pink and no purple anywhere, and no glow of any colour outside the object's own outline."
+ },
+ "t2_cinder_teardrop.png": {
+  "model": "gpt_image_2_6_sunburst",
+  "tool": "generate_image",
+  "aspect_ratio": "16:9",
+  "background": "transparent",
+  "passedIn": [
+   {
+    "image": 1,
+    "path": "references/approved/Dusk Knight - Approved - EN20 - Ashen Citadel regular enemies 1 to 5 - 1672x941.png",
+    "gitBlob": "99c6ddbf63b3335c93700f6fc96878caed60d940",
+    "for": "the painted style and the materials of its one creature (the hooded cultist); nothing drawn from it"
+   },
+   {
+    "image": 2,
+    "path": "assets-src/fx-quarrel/original/t1_quarrel.png",
+    "for": "the layout alone (one object, level, point to the right, seen from above, transparent)"
+   }
+  ],
+  "made": "Dec 11, 2026, 11:39 PM MT (the eight calls side by side)",
+  "sha256": "b93b1d57c950f67b88c0e48c457406e4b5937d767f13fef048810b710e316cb1",
+  "kept": "no word yet: shown to the lead on one sheet before any is kept, cut or built (his fx144 of Dec 11, 2026, 11:36 PM MT)",
+  "prompt": "Image 1 is an approved painting of five creatures of a burnt citadel from a hand-painted medieval fantasy top-down game. Use image 1 only for its painted style (dark painted outlines, visible brush strokes, rich but muted colours) and for the materials of the hooded cultist at the lower left (ash-grey cloth, blackened iron, a caged ember that glows amber-orange). Ignore the pink and crimson orb in his hand in image 1 completely: that colour is not wanted. Do not draw any creature or staff from image 1.\nImage 2 shows the layout wanted: one small object alone, lying perfectly level, pointing to the right, seen flat from directly above, on a transparent background. Use image 2 only for that layout and view; do not draw a crossbow bolt.\n\nDraw exactly one object, alone: a single bolt of fire shaped like a teardrop that flies blunt end first, lying perfectly level with its point to the right and its tail to the left, seen flat from directly above with no perspective and no tilt, centred, filling about three quarters of the picture's width, on a fully transparent background. The picture is a wide landscape. Nothing else is in it: no hand, no arm, no creature, no staff, no cage, no coal, no smoke cloud, no ground, no shadow, no halo of light around it, no motion streak, no sparks flying off, no text, no letters, no numbers, no runes, no musical notes, no symbols, no frame.\n\nThe fire bolt, with its tail on the left and its head on the right:\n- at the right its head is round and full: a yellow-white hot heart inside a thick amber-orange body, ringed by a hard rind of dark soot-brown and charcoal flame, painted in clear bands like a cut gem rather than a soft glow;\n- to the left the body draws out evenly into one long pointed tail of the same bands, amber-orange inside and dark soot-brown at the edge, with three small licks of flame along each side, the same above and below, raked back.\nThe whole object is about three times as long as it is broad at its widest, and symmetrical about its long axis.\n\nPainted in the style of image 1: painterly brush strokes, rich but muted colour, crisp readable shapes, a thin dark brown-black painted outline round the whole object, lit softly and evenly from above. Its colours are yellow-white, amber-orange, dark soot brown and charcoal only. No red, no crimson, no magenta, no pink and no purple anywhere, and no glow of any colour outside the object's own outline."
+ }
+}
