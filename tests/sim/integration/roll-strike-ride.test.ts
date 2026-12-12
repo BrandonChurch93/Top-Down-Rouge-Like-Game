@@ -55,7 +55,8 @@
 //   and the bed's guards on every such ride.
 // THE RED CONTROL of the third block is in its first clause, as in the first block, and in the last
 // clause's turned twin.
-// NOT HELD HERE: a weapon other than these two; a roll that is kept; a real thumb.
+// NOT HELD HERE: a weapon other than these two (the Rune Stones: stone-roll-ride.test.ts); a roll that is
+// kept; a real thumb.
 // No number of the game is typed: the times are settings, the ways are sums of the steer's own grid, the
 // seed is the bed's first, the tick of the tell is the scout's own, and every count is of what the rides met.
 import { describe, expect, it } from 'vitest';

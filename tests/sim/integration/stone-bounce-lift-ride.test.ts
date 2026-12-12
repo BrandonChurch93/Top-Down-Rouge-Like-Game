@@ -42,8 +42,9 @@
 //     stone one way;
 //   and the bed's guards on every such ride.
 // THE VIEWS (the lead's rule of Dec 5, 2026, 7:56 PM MT): the data's own start and a view of 1 BY NAME.
+// HELD IN A FILE OF ITS OWN: a stone thrown inside the roll (stone-roll-ride.test.ts).
 // NOT HELD HERE: a stone's way after a turn at a foe (no way of the knight's); a stone thrown while he
-// glides; a stone thrown inside the roll; the window's edge or a wall's nearer than the box's (the rides
+// glides; the window's edge or a wall's nearer than the box's (the rides
 // stand where the window holds the whole box; tests/sim/weapons/rune_stones_box.test.ts holds those edges
 // for the weapon alone); the least roll (one step: forward-lift-ride.test.ts rides it for the throw); a
 // real thumb.
