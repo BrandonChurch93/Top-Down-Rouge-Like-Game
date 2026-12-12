@@ -1,0 +1,447 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The regular Battering Rammer THAWING OUT OF HIS RUN on the sideways phone, his Ram at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2522x3218.jpg",
+ "bytes": 2715029,
+ "sha256": "8e34640480ff0791e6253244a3468f4efa1d3ce0a95d7e61c028d1266effce4f",
+ "main": "main caf5e0f3",
+ "tree": "384c7d81e8ae6eec4f28ba1034c2d0414947d38f",
+ "notTheBuild": true,
+ "ride": "the sixth level of the first land, rider all, seed 20261202, the sideways phone's window, recorded by this seat on Dec 11",
+ "replay": {
+  "file": "out/work/giants/part/la1-6-all-seed-20261202-phone-sideways.json",
+  "sha256": "6a9a25432c63c8d62dedbc6c1a0e82c7eef0cb45a2071ba8e847d5618c5331ec",
+  "steps": 43007,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "phoneSideways",
+  "width": 2556,
+  "height": 1179
+ },
+ "look": "enemy_la1_battering_rammer",
+ "play": {
+  "nth": 37,
+  "of": 66,
+  "enemy": 4010,
+  "form": "regular",
+  "tougher": false,
+  "card": "Ram, Telegraphed Charger",
+  "spans": "tell 39236 to 39289 (54), strike 39290 to 39366 (77), recover 39367 to 39410 (44)",
+  "shownFrozen": [
+   39302,
+   39303,
+   39304,
+   39305,
+   39306,
+   39307,
+   39308,
+   39309,
+   39310,
+   39311,
+   39312,
+   39313,
+   39314,
+   39315,
+   39316,
+   39317,
+   39318,
+   39319,
+   39320,
+   39321,
+   39322,
+   39323,
+   39324,
+   39325,
+   39326,
+   39327,
+   39328,
+   39329,
+   39330,
+   39331,
+   39332,
+   39333,
+   39334,
+   39335,
+   39336,
+   39337,
+   39338,
+   39339,
+   39340,
+   39341,
+   39342,
+   39343,
+   39344,
+   39345,
+   39346
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-sideways.json --window phoneSideways --look enemy_la1_battering_rammer --nth 37 --every 1 --lead 6 --tail 6 --follow 360x300:180:210 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/thaw",
+ "every": {
+  "walk": 6,
+  "tell": 9,
+  "strike": 3,
+  "recover": 6
+ },
+ "close": [
+  "strike",
+  4
+ ],
+ "cutPx": [
+  100,
+  100,
+  130,
+  40
+ ],
+ "rows": [
+  {
+   "state": "walk in",
+   "steps": 6,
+   "every": 6,
+   "cells": [
+    {
+     "step": 39230,
+     "sha256": "457fb291c9be3cb2281ebdb351de19e7f422ce654d111d1f9c3f6726784efa3e"
+    }
+   ]
+  },
+  {
+   "state": "tell",
+   "steps": 54,
+   "every": 9,
+   "cells": [
+    {
+     "step": 39236,
+     "sha256": "059ce522c9a1251596e10945f0d4e1b85e9593656b1bf1017d61eee3d308bf9c",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39245,
+     "sha256": "77cfdf07c324cb3a22d84ae656c7d6114baf27513c82c9d6d5957096407cb836",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39254,
+     "sha256": "4100422ac572262937a59110e0d403fee49de05ff1cc6ebfbd15d1cf0cbb9a1e",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39263,
+     "sha256": "caea24b27aee3aabb25b80bfbc197bd89ed69cd62a5c380c7ac00ca4fbf9d622",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39272,
+     "sha256": "af29fecdca208293c2e572730672f9f63d7f94f97915a2f024a5d2c7739dcd49",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39281,
+     "sha256": "01a7f567c71572d4d4df7d0f3c68dcf28cb84537bad22a20a16da5f4087c9d4c",
+     "shown": [
+      "bleed"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 77,
+   "every": 3,
+   "cells": [
+    {
+     "step": 39290,
+     "sha256": "01b6061fe5e90fc41cea20d336e9096aa35395ce00b527bf2422889b14246325",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39293,
+     "sha256": "02e9a62ff116e742aabcc1ba9ec653c73a3c04fed21b5b45b245bf117df92a86",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39296,
+     "sha256": "e8f752a39519b93147a8565a2946c41d26da2e7dbc1ec031745370ea6ecabd06",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39299,
+     "sha256": "0f6012b1a89d92241e61205a42666b99b9c967744b8cbee8caceb43b3bcd084a",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39302,
+     "sha256": "d443f57d1c7fe3dc67419cf0fd2ae6ec2d9465d8141ce1d3457971746f71fa53",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 39305,
+     "sha256": "8f5c63669ce3633415e7d6aa21dbae1acc0a802f8de053dc201de98abeff2960",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 39308,
+     "sha256": "a11baedfa55f158fba208fc85e9550d487ebc57032c0f31e5f7052e564670e7c",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 39311,
+     "sha256": "0b7e62dfdccc8aead114bbafdde6a2fb3e54773d2937e0f2a81e23afa68c3a58",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 39314,
+     "sha256": "28c8799acb91556a068e0680c4a6bfd0b9f999c13c2fa61a68dade271284607f",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 39317,
+     "sha256": "79723e7fc95228161c35ba707130deca869ef684d8331d9a3ee84d8a4380c80c",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 39320,
+     "sha256": "f1eac242ed71129fd882e051009ab00eeb1a41dd2e48249f88298ca03656d38f",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 39323,
+     "sha256": "a79ff421c107acff8faf49fcdf48e17803a1259498cd54140a6e32306dd1bc32",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 39326,
+     "sha256": "e2f2ebc79e87d81b587749d907ba44512f0741e40c5529cdee4b0a9b64fed771",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 39329,
+     "sha256": "d3037af689d5bb962fe9a4b6d78825b5f6d70ca2dd4265aa3f65de4973d90b89",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 39332,
+     "sha256": "0414d1ee758127a148259e69d094ada893c251577606ead37baf47897cf55776",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 39335,
+     "sha256": "2d1ad62395b28cc9eb6a3409ab8d5f8ba407e4fdd84ca73e1650aa255a12107d",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 39338,
+     "sha256": "c33e96376025bb144741445bd7e72fc1d4e9b9a332a8ae0dcab6f67376e6df08",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 39341,
+     "sha256": "fbbd2f728eef088ee853eaf3cb995277ba333107a95178c0d494ec049967d47e",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 39344,
+     "sha256": "fe54f6ab17c2f92d5d4cda8d1f76987ac8de3dd688256664fbcc92d5bf0709b0",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 39347,
+     "sha256": "7b0f3bd1bbaca73b4c04d87c402449127e83cfd7696eb21e69c0db8ac861f9b3",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39350,
+     "sha256": "1fe528c095a2cb4f0150bedaf1996a976cb7310907a407f2bff989cea7c80dfa",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39353,
+     "sha256": "d3f3284fa04cd7af9003d0e560b3ce9322dbdd74f22482c1858cd38ca6c84d13",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39356,
+     "sha256": "9a56ee89ce94058e2e4bf6ed6e096e22d9a82f177ccc7e529d2d051eadfcffd4",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39359,
+     "sha256": "9f47974b6b36e4368483ee4b9370ed14e0f7b35816c8a872efd3705220f711cd",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39362,
+     "sha256": "517cc54ecc75e26d67183a23df8bef29b422bfd5f7901ff450417d979d9732a1",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39365,
+     "sha256": "34a682ad4e471eb7f322e4f51fe48af014b424ec2c8b010cb58b960c9c9ba168",
+     "shown": [
+      "bleed"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "recover",
+   "steps": 44,
+   "every": 6,
+   "cells": [
+    {
+     "step": 39367,
+     "sha256": "2a3dc74ab88bbf2216d080431745d2d40fa3801ba87782aca5c7333c52284260",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39373,
+     "sha256": "30f69e4e0aa1618ea4361d4ef1a6188792397a694d0ff915e13bec602c66c454",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39379,
+     "sha256": "7aa1506852eead12a135d4102dd2c45d391db78fc809f8a66929b3054fe79e68",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39385,
+     "sha256": "a9e6308a61247d85de009636207ac02072237323017c8e6d8d1687df2027bf1f",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39391,
+     "sha256": "7fbfd88945bf1c8518dadea7f4ebf5cce81b77db57f1252b9a8a9992adfa47c8",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39397,
+     "sha256": "7b56cf9fcd6f16cb0091e1f413f6fcf83d31c3a43d68a61f1dbe0ecc4018e3dd",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39403,
+     "sha256": "e5e4baae6fa89322fe4835dc5d4f57f8ba4472e1be7929a4753e206f6994a1c5",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 39409,
+     "sha256": "e8c833a48cdb1927f99621ec420a9fc5f36124c400b7957b1d1c4154d98867d4",
+     "shown": [
+      "bleed"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "walk out",
+   "steps": 6,
+   "every": 6,
+   "cells": [
+    {
+     "step": 39411,
+     "sha256": "e0d3322126b8e3581d521bb16eb3aad3cf9c36364539c5ec65278dbb7284c8cb",
+     "shown": [
+      "bleed"
+     ]
+    }
+   ]
+  }
+ ],
+ "seen": "he tells and runs in the thick of a pack of his own kind, pressed so close that until the ice he is hard to tell from his neighbours, the hits' numbers and sparks over them all. Caught by ice early in his run he stops where the hit found him: helm, arms and legs washed pale blue, pale shards about him, the game's mark of his bleeding over his head; several of the pack round him are washed blue at the same steps. When the ice ends he is brown again at the next cells and runs on in the low pose of his run, the same way as before, out of the pack and alone along the lane, the last shards thinning where he stood; then he comes upright into his recovery. By the rules (read again by this seat's scratch) he stands on one spot at every step shown frozen and his run is not shortened by the ice: its end is put off by as many steps as he was held. In the recovery the window's upper edge comes down over him, the game's bar across the top of the window drawn over his head and then his body, as the knight walks away; he is outside the window at the recovery's last steps. The ice and the held pose are not this seat's; his keys under them are"
+}

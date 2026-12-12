@@ -96,7 +96,7 @@ def main():
     changed = sorted(l[3:] for l in git('status', '--porcelain', '--', 'src/world/bodies/big').splitlines())
     head = [
         f"NOT AT PLAY. The game's own two painters (his, and his standard's own line laid first as the scene lists it) on the dev page's flat ground: no scene, no rules, no camera, no floor.",
-        f"A row a key of the Rallying Roar ({facts['card']}) that is painted with the standard in his fist. The dead part's item still says 'held', his own says no state, as the scene lays them.",
+        f"A row a key of the Rallying Roar ({facts['card']}) that is painted with the standard in his fist. The dead part's item still says 'held'; his own says no state and " + ("NO word of his last state, as a scene before the head 441f48b3 lays it." if facts.get('word') == 'none' else "the word of his last state (diedIn, with its card and ticks), as the scene's head 441f48b3 lays it."),
         f"{round(px, 2)} px a L: the {facts['window']} window's while he fights (the facts of a ride of part-ride.mjs). The hitstop: {facts['hitstop']} ticks. Made from {main_words}, the tree {tree[:8]} with this commit's own dev files.",
         f"SEEN (STATED): {seen}",
     ]

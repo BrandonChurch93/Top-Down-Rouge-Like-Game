@@ -36,14 +36,17 @@ const FILES_MS = 180_000;
 const ROOT = resolve('.');
 const KEYS = (JSON.parse(readFileSync(join(ROOT, 'src/world/bodies/big/keys.json'), 'utf8')) as { parts: Record<string, unknown> }).parts;
 const PARTS = Object.keys(KEYS);
-interface Part { frames: { name: string; file: string }[]; looks: { sets: Record<string, string[]> }[] }
+interface Part { frames: { name: string; file: string; of?: string[] }[]; looks: { sets: Record<string, string[]> }[] }
 const partOf = (part: string): Part => wholePart(part, ROOT) as Part;
 /** The keys of a part: the frames its one look names, clip by clip. */
 const keysOf = (part: Part): string[] => Object.values(part.looks[0]!.sets).flat();
 /** The folder of a part that holds each key's shape in white. */
 const SHAPES = 'flash';
 /** The file of a key, as the part names it: a key of a body painted in layers may stand in a folder of its own. */
-const fileOf = (part: Part, key: string): string => part.frames.find((f) => f.name === key)!.file;
+// A KEY WITH ITS DARK EDGE BAKED IN (assets-src/body-common/bake.py: the frame names baked/<key>.png and, in `of`, the two
+// files it is made of, the key first) keeps its PLAIN key beside it, and the stored shape is that plain key's: the part's
+// derive script makes it of keys/<key>.png. (At the draw the shape is made of the pack's own frame: shape.ts.)
+const fileOf = (part: Part, key: string): string => { const f = part.frames.find((x) => x.name === key)!; return f.of?.[0] ?? f.file; };
 const CHANNELS = 4, FULL = 0xff;
 
 /** How many bytes of a stored shape are not the rule's: white, as clear as the key's own pixel, a clear pixel nothing. */

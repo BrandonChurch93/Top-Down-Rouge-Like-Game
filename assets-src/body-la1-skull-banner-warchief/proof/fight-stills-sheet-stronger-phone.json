@@ -1,0 +1,257 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The stronger Warchief on the upright phone, the edge, his Muster Line, his death, his fight read on an own ride, still by still, the dev page's own stills, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2240x3160.jpg",
+ "bytes": 2329373,
+ "sha256": "1aa507755ecc1dd16258a373088301a1ecbd52922f35ab45e4f3bebfc1c02b9e",
+ "main": "main caf5e0f3",
+ "tree": "dacb7d5ca9b2dab2868f5c5fd683997fb9286581",
+ "dirty": false,
+ "madeWith": {},
+ "notTheBuild": true,
+ "ride": "an own ride of part-ride.mjs in the upright phone's window, his stronger form's level, every weapon, the build's seed",
+ "replay": "out/work/giants/part/la1-10-all-seed-20261202-phone-upright.json",
+ "replaySha256": "abfdf373ad5da553bb5d78781af2da63b44ee1ee8707e8c0ebcfe14ebf168764",
+ "window": "phoneUpright",
+ "pxPerL": [
+  96.44
+ ],
+ "fight": 0,
+ "pack": "out/work/giants/la6/pack",
+ "browser": "159.0.8154.6",
+ "cutPx": {
+  "left": 390,
+  "right": 150,
+  "up": 360,
+  "down": 90
+ },
+ "rows": [
+  {
+   "words": "HE COMES OVER THE STAKES AT THE WINDOW'S RIGHT EDGE: the entry's first step, whole; and 51 steps on, his feet 26 px inside the window, his blade arm and cloak cut by its edge (both cells end at the window's own right edge)",
+   "cells": [
+    {
+     "name": "enter@0",
+     "step": 18500,
+     "tick": 18180,
+     "word": "entry",
+     "pxPerL": 96.44169222903548,
+     "sha256": "0055d91c05808534cfd8236c664c819c1e22d4af8f2d3b9af14590424e317fd4",
+     "box": [
+      639,
+      877,
+      540,
+      450
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-phone-upright.json --fight 0 --moment \"entry::0\" --nth 0 --pack kept --after 0 --windows phoneUpright"
+    },
+    {
+     "name": "enter@51",
+     "step": 18551,
+     "tick": 18231,
+     "word": "entry",
+     "pxPerL": 96.44169222903548,
+     "sha256": "d7b960006198ddc9c45810f02a796e6e6948b6bfa382a90e80950716d824c6f0",
+     "box": [
+      639,
+      895,
+      540,
+      450
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-phone-upright.json --fight 0 --moment \"entry::0\" --nth 0 --pack kept --after 51 --windows phoneUpright"
+    }
+   ]
+  },
+  {
+   "words": "THE MUSTER LINE (W4), the standard in his fist, the shield line called: tell; strike at its first step and 110 steps on, held overhead; recovery, slammed down",
+   "cells": [
+    {
+     "name": "tellW4",
+     "step": 18976,
+     "tick": 18656,
+     "word": "tell W4",
+     "pxPerL": 96.44169222903548,
+     "sha256": "0f566de6424289a851feafbd198130f49732b6c5d5f7f1780a373b995b13f8a1",
+     "box": [
+      542,
+      845,
+      540,
+      450
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-phone-upright.json --fight 0 --moment \"tell:W4:0.6\" --nth 0 --pack kept --windows phoneUpright"
+    },
+    {
+     "name": "strikeW4@0",
+     "step": 19010,
+     "tick": 18690,
+     "word": "strike W4",
+     "pxPerL": 96.44169222903548,
+     "sha256": "73b1442db8a2805f8df7736e77bb0ec5f89ce0fe4118c0f9b41fd78e9d6e2584",
+     "box": [
+      443,
+      830,
+      540,
+      450
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-phone-upright.json --fight 0 --moment \"strike:W4:0\" --nth 0 --pack kept --after 0 --windows phoneUpright"
+    },
+    {
+     "name": "strikeW4@110",
+     "step": 19120,
+     "tick": 18800,
+     "word": "strike W4",
+     "pxPerL": 96.44169222903548,
+     "sha256": "ced0af5d2b75d607feb8345cf88172016bf27d3c7f643c7bd26283ba622bff2d",
+     "box": [
+      547,
+      833,
+      540,
+      450
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-phone-upright.json --fight 0 --moment \"strike:W4:0\" --nth 0 --pack kept --after 110 --windows phoneUpright"
+    },
+    {
+     "name": "recW4",
+     "step": 19249,
+     "tick": 18929,
+     "word": "recovery W4",
+     "pxPerL": 96.44169222903548,
+     "sha256": "2fa43f93a2f1266d143bc4ac0c2328bc895cbe7b9285b68c84290c5d7ba510c7",
+     "box": [
+      528,
+      831,
+      540,
+      450
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-phone-upright.json --fight 0 --moment \"recovery:W4:0.3\" --nth 0 --pack kept --windows phoneUpright"
+    }
+   ]
+  },
+  {
+   "words": "THE STANDARD STRUCK DOWN: the run to it (the one key of the lunge); heaving it up",
+   "cells": [
+    {
+     "name": "banner@42",
+     "step": 19895,
+     "tick": 19575,
+     "word": "toBanner",
+     "pxPerL": 96.44169222903548,
+     "sha256": "6bb25721386cd0b0144219d9c2aecfe3a8eb35d0288975fb03060ebc293495ba",
+     "box": [
+      388,
+      770,
+      540,
+      450
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-phone-upright.json --fight 0 --moment \"rest::0\" --nth 4 --pack kept --after 42 --windows phoneUpright"
+    },
+    {
+     "name": "banner@110",
+     "step": 19963,
+     "tick": 19643,
+     "word": "raise",
+     "pxPerL": 96.44169222903548,
+     "sha256": "82f18f5454b9cfe89380ccd59ca4b6d4098db77ed4df7e671db9fa26272b3925",
+     "box": [
+      463,
+      967,
+      540,
+      450
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-phone-upright.json --fight 0 --moment \"rest::0\" --nth 4 --pack kept --after 110 --windows phoneUpright"
+    }
+   ]
+  },
+  {
+   "words": "KILLED IN A STRIKE OF THE MUSTER LINE: the last tick his fight stands in the rules; three ticks on, reeling, the standard planted behind him; bowed; down, the standard down with him",
+   "cells": [
+    {
+     "name": "death@14",
+     "step": 25195,
+     "tick": 24875,
+     "word": "strike W4",
+     "pxPerL": 96.44169222903548,
+     "sha256": "0cb255348b5b46b92a959c04dce3cc72d417ba3225f0c277d8a13973cf396f8a",
+     "box": [
+      278,
+      727,
+      540,
+      450
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-phone-upright.json --fight 0 --moment \"strike:W4:0\" --nth 6 --pack kept --after 14 --windows phoneUpright"
+    },
+    {
+     "name": "death@17",
+     "step": 25218,
+     "tick": 24878,
+     "word": "no fight stands, the dead item says no diedIn",
+     "pxPerL": 96.44169222903548,
+     "sha256": "50179787a78fb40656294c0920593c73e3f5bd124a67385a462660ecfea5700d",
+     "box": [
+      279,
+      727,
+      540,
+      450
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-phone-upright.json --fight 0 --moment \"strike:W4:0\" --nth 6 --pack kept --after 17 --past-end on --windows phoneUpright",
+     "handed": {
+      "id": 992,
+      "now": 24879,
+      "deadAt": 24877,
+      "diedIn": null,
+      "stand": null,
+      "flags": 0
+     }
+    },
+    {
+     "name": "death@35",
+     "step": 25236,
+     "tick": 24896,
+     "word": "no fight stands, the dead item says no diedIn",
+     "pxPerL": 96.44169222903548,
+     "sha256": "eba953af29a9b84e0e80313bc134512a3cca29558638ed40c9a29fd01bbb0133",
+     "box": [
+      246,
+      871,
+      540,
+      450
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-phone-upright.json --fight 0 --moment \"strike:W4:0\" --nth 6 --pack kept --after 35 --past-end on --windows phoneUpright",
+     "handed": {
+      "id": 992,
+      "now": 24897,
+      "deadAt": 24877,
+      "diedIn": null,
+      "stand": null,
+      "flags": 0
+     }
+    },
+    {
+     "name": "death@60",
+     "step": 25323,
+     "tick": 24921,
+     "word": "no fight stands, the dead item says no diedIn",
+     "pxPerL": 96.44169222903548,
+     "sha256": "5cc400426244f49ed69c19009ef2bd4dbee38e6d43e8b647a7fc75a9a3da4772",
+     "box": [
+      115,
+      911,
+      540,
+      450
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-phone-upright.json --fight 0 --moment \"strike:W4:0\" --nth 6 --pack kept --after 60 --past-end on --windows phoneUpright",
+     "handed": {
+      "id": 992,
+      "now": 24922,
+      "deadAt": 24877,
+      "diedIn": null,
+      "stand": null,
+      "flags": 0
+     }
+    }
+   ]
+  }
+ ],
+ "close": [
+  "enter@51",
+  "death@17"
+ ],
+ "seen": "No fault of the painted body: one standard in every cell. His feet stay inside the window through the whole fight, but at his entry he stands so near its right edge that it cuts his blade arm and cloak. Killed in the Muster Line's strike he reels with the standard planted behind him, bows and goes down with it."
+}

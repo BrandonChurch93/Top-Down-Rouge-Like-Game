@@ -118,7 +118,7 @@
   "body-la1-ironclad-captain": {
    "look": "enemy_la1_ironclad_captain",
    "form": "namedElite",
-   "frames": 126,
+   "frames": 84,
    "topPx": 514,
    "topFrame": "rim-rally-strike-3",
    "sidePx": 233,
@@ -169,7 +169,7 @@
     "death-3": [[0.924064, 0.624465]],
     "death-4": [[0.462032, 0.826604]]
    },
-   "framesSha256": "1c3b970ac0dcb40f66e2cbd05734770f6eff52e6f99dfa6439cbe23c74f1ccd6"
+   "framesSha256": "163b5897a59a6ecb7d04701b21c6279d93dd73fcacfc16c3c0032758a0bf7f97"
   },
   "body-la1-giant-gargoyle-hound": {
    "look": "enemy_la1_giant_gargoyle_hound",
