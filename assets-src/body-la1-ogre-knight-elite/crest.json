@@ -291,20 +291,20 @@
   "windup-1": [
    [
     [
-     566,
-     241
+     587,
+     210
     ],
     [
-     726,
-     194
+     761,
+     159
     ],
     [
-     746,
-     429
+     783,
+     414
     ],
     [
-     599,
-     442
+     623,
+     428
     ]
    ]
   ],
@@ -563,10 +563,10 @@
    0
   ],
   "windup-1": [
-   574,
-   216,
-   50,
-   64,
+   596,
+   183,
+   54,
+   70,
    0
   ],
   "windup-2": [
@@ -667,5 +667,16 @@
    64,
    0
   ]
+ },
+ "setOn": {
+  "note": "The box of keys/index.json on which the oval (heads) and the polygons (stays) of a key stand, for each key that keys.json names under toHeightOf (such a key is scaled once more at the cut; crest-height.py moves its oval and polygons with it and writes the box here).",
+  "keys": {
+   "windup-1": [
+    318,
+    112,
+    489,
+    488
+   ]
+  }
  }
 }

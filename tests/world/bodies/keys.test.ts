@@ -79,9 +79,15 @@ interface Part {
 }
 interface Index {
   canvas: { width: number; height: number; footX: number; footY: number };
-  keys: Record<string, { sheet: string; sheetSha256: string; box: [number, number, number, number]; factor: number }>;
+  /** `toHeightOf`: the key this one was brought to the height of at the cut (cut-keys.py), where keys.json names one. */
+  keys: Record<string, { sheet: string; sheetSha256: string; box: [number, number, number, number]; factor: number; toHeightOf?: string }>;
 }
-interface Spec { reference: { key: string; heightPx?: number; lengthPx?: number }; sheets: Record<string, string[]> }
+interface Spec {
+  reference: { key: string; heightPx?: number; lengthPx?: number };
+  sheets: Record<string, string[]>;
+  /** A KEY CUT TO ANOTHER'S HEIGHT (the lead's ruling of Dec 6, 2026, 7:09 PM and 7:19 PM MT: key 1 of the Ogre-Knight's wind-up at the idle's height). */
+  toHeightOf?: { keys: Record<string, string> };
+}
 
 
 /** The first number of a cell of the plan's table of clips: "4 frames: near step ..." gives 4. */
@@ -230,6 +236,41 @@ describe(`the ${B.name}'s keys`, () => {
       expect(sha, `${name} of ${key.sheet}`).toBe(key.sheetSha256);
     }
     expect([...seen.keys()].sort()).toEqual(Object.keys(spec.sheets).map((s) => `original/${s}`).sort());
+  });
+
+  it('cuts a key that keys.json names under toHeightOf to the height of the key it names, and an elite names what its regular names (ROW O3336)', () => {
+    // THE FAULT OF ROW O3336 (the lead's bod213 of Dec 12, 2026, 3:37 AM MT: "the tougher forms key 1 at the idles
+    // height, as the regulars"): the regular Ogre-Knight's keys.json names key 1 of his wind-up under `toHeightOf`
+    // (the lead's ruling of Dec 6, 2026, 7:09 PM and 7:19 PM MT: no step up at the first still of the tell). The
+    // elite's keys.json is made of the regular's (assets-src/<part>/make.py), so the elite names the same keys and
+    // its cut brings each to the height of the key named. A folder cut before the regular's word came is red here.
+    const named = (s: Spec): Record<string, string> => s.toHeightOf?.keys ?? {};
+    const want = B.of === '' ? named(spec) : named(JSON.parse(readFileSync(join('assets-src', B.of, 'keys.json'), 'utf8')) as Spec);
+    for (const [k, like] of Object.entries(want)) {
+      expect(index.keys[k]?.box[3], `${B.part}/keys/index.json: the height of ${k} beside the height of ${like}`).toBe(index.keys[like]?.box[3]);
+      expect(index.keys[k]?.toHeightOf, `${B.part}/keys/index.json, ${k}: the key it was brought to the height of`).toBe(like);
+    }
+    expect(named(spec), `${B.part}/keys.json names under toHeightOf what its regular's keys.json names`).toEqual(want);
+    // and the index says it of no key that keys.json does not name
+    const said = Object.entries(index.keys).filter(([, v]) => v.toHeightOf !== undefined).map(([k, v]) => [k, v.toHeightOf]);
+    expect(said.sort()).toEqual(Object.entries(want).sort());
+  });
+
+  it.skipIf(B.of === '' || HEAD_OWED[B.part] !== undefined)('sets the head\'s oval of a key cut to another\'s height on the box that key is cut to (crest.json, setOn; ROW O3336)', () => {
+    // THE SECOND FAULT OF ROW O3336 (seen Dec 12, 2026, 4:50 AM MT, on the stills of the makers' cure): crest.json
+    // names a key's head as an oval, and what stays with the body as polygons, in pixels of the canvas AS THE KEY
+    // WAS CUT when they were set. A key under `toHeightOf` is scaled once more at the cut and stands in another
+    // box: by the oval set before, the head's layer of the elite Ogre-Knight's windup-1 took the pauldron and left
+    // the iron cap on the body. So crest.json says, for each such key, the box its oval and polygons stand on
+    // (`setOn`, written by assets-src/<part>/crest-height.py, which moves them with the key), and that box is the
+    // index's. A key cut anew to another box is red here until the step is run again.
+    const regular = JSON.parse(readFileSync(join('assets-src', B.of, 'keys.json'), 'utf8')) as Spec;
+    const want = Object.keys(regular.toHeightOf?.keys ?? {}).sort();
+    const crest = read<{ setOn?: { keys: Record<string, [number, number, number, number]> } }>('crest.json');
+    for (const k of want) {
+      expect(crest.setOn?.keys[k], `${B.part}/crest.json, setOn: the box the head's oval of ${k} stands on, beside the box of keys/index.json`).toEqual(index.keys[k]?.box);
+    }
+    expect(Object.keys(crest.setOn?.keys ?? {}).sort(), `${B.part}/crest.json, setOn names the keys under toHeightOf and no other`).toEqual(want);
   });
 
   it('has the count of keys the plan gives a regular for each clip, and an elite for a clip of its own', () => {
