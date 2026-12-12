@@ -255,4 +255,29 @@ describe('the sound triggers', () => {
       expect(prov.cues[id]!.how, id).toMatch(/only when a signature/);
     }
   }, READS_MADE_DATA_MS);
+
+  // A boss cue whose row names, beside the beat of a card, a SECOND MOMENT that is no beat of any card (the words
+  // "also ..." in its brackets): the simulation tells that moment by the cue (`bossBeat <body>|<cue>`), and the
+  // card's own beat stays. The lead's YES of Dec 11, 2026 on the pairing by the plan's rows (his cm223 to the core
+  // math's builder); the lines are hand rows of pipeline/sound-triggers.where.tsv. The cues are named here by the
+  // keeper's rows; every key is read from the plan's row and the made data.
+  const ALSO_AT_A_MOMENT_OF_ITS_OWN: readonly { row: string; id: string; beat: string }[] = [
+    { row: 'O3277', id: 'B283', beat: 'strike' },
+  ];
+  it.each(ALSO_AT_A_MOMENT_OF_ITS_OWN)('starts the boss cue $id at the $beat of the card its row names first and, beside it, at a moment of its own told by the cue (row $row)', ({ id, beat }) => {
+    const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
+    const bosses = (views as unknown as { bossSignatures: { bosses: Record<string, { shown: string }> } }).bossSignatures.bosses;
+    // The body: the boss the cue's name opens with, by its shown name.
+    const bodies = Object.keys(bosses).filter((body) => cue[id]!.name.startsWith(`${bosses[body]!.shown} (`));
+    expect(bodies.length, `${id}: the boss of the cue's name`).toBe(1);
+    // The card: the words after the kit card's letter and number, up to the first comma, colon or bracket.
+    const named = /^(?:the )?(?:tell|strike|landing) of (?:B|M|Bo|S|W|R|G)\d ([^,(:]+)/i.exec(cue[id]!.plays_when);
+    expect(named, `${id}: the card its row names first`).not.toBeNull();
+    expect(cue[id]!.plays_when, `${id}: the second moment in its brackets`).toMatch(/\(also /);
+    const lines = soundTriggerLines(id);
+    expect(lines.map((l) => l.trigger), id).toEqual(['attackBeat', 'bossBeat']);
+    expect(lines[0]!.key, id).toBe([bodies[0]!, named![1]!.trim(), beat].join(SOUND_KEY_JOIN));
+    expect(lines[1]!.key, id).toBe([bodies[0]!, id].join(SOUND_KEY_JOIN));
+    expect(prov.cues[id]!.whereLines?.length, `${id}: its hand rows`).toBe(lines.length);
+  }, READS_MADE_DATA_MS);
 });
