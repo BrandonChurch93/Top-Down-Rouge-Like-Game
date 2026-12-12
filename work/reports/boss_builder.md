@@ -1,5 +1,75 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 181: A MOVER (BY BOTH SIDES UNDER IT; THE MERGE ITSELF CHANGES NO LINE OF THE GAME). THE ONE HEAD OF THE LEAD'S bb100. EVERY RED ON IT BY FILE AND LINE, EACH WITH ITS OWNER AND ITS CURE. AND THE WORD OF J 179 SET RIGHT
+
+WRITTEN 12:02 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-one`. THE MERGE: 3ffd464d, of
+9183923522cc (`agent/boss_builder-o3143-enemies`, J 179: O3143's head with the enemies' builder's f80c9c4a)
+with 400f863a (`agent/boss_builder-entry-keys-all`, J 180: the data's a8b88a02 and my eleven senders of
+O3351). A merge on my seat, never a rebase, never forced. Over main e6621f0f; not joined with the eighth
+main 02dfdff0. The lead's bb100: "ONE head of yours ... by a merge on your seat".
+
+THE KNOT, ONE: this file. Mended by hand: J 180, J 179, J 178 and on, newest on top; both sides whole, no
+line taken. No other file knotted. `src/sim/boss/index.ts` was joined by git into a third blob (both sides'
+lines, no clash). The eight made data files and six more are 400f863a's blobs whole. tsc after the merge:
+0 lines.
+
+FILES OF ANOTHER HAND: none new by the merge. Under it, as J 179 and J 180 name them, each with its owner's
+yes: `tests/tools/skips.list.ts` (the tools builder's) and `tests/sound/owed.json` (the sounds', seat the
+core maths builder). HIS TERM for owed.json: at the join that holds every sender the file is made anew by
+its own road (`SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`) and must come out the same.
+
+THE RIDES ON 3ffd464d, each alone, niced:
+- (a) `tests/sim/boss` whole, 460 files: 455 passed, 5 skipped, 0 failed; 7,740 tests passed. Exit 0.
+- (b) `tests/sim/enemies` and `tests/sim/director` whole, 324 files: 324 passed; 7,688 tests passed. Exit 0.
+- (c) `tests/sim/integration` whole, 131 files: 127 passed, 4 failed; 19 tests red. Exit 1.
+- (d) `tests/lands` whole, 123 files: 119 passed, 4 failed; 11 tests red. Exit 1.
+- (e) `tests/sound/owed.test.ts`, `tests/data/sound-triggers.test.ts`, `tests/data/cue-entry-keys.test.ts`:
+  2 passed, 1 failed; 1 test red. Exit 1. `node tools/skips.mjs --check`: PASS.
+Lowest free disk in the rides: 2,236 MB.
+
+EVERY RED, 31 tests in 9 files. None is new by this merge and none comes from my senders or my O3143:
+1. `tests/sim/integration/ram-ride.test.ts`, 13 (l.478 four times, l.518 four times, l.537 four times,
+   l.598 once). The enemies' line. CURE: the contract builder's 2dbc0ff6 (STATED by him and by the enemies'
+   builder).
+2. `tests/sim/integration/stub-beside-real.test.ts` l.1573, 2: the doors `rot` (weapons, 0fb756f0) and
+   `committed` (boss, 04b2966a) are not named in the test's list. The enemies' line. CURE: 2dbc0ff6 (STATED).
+3. `tests/sim/integration/chain-collar-lash-ride.test.ts` l.277, 1. The enemies' line. CURE: 2dbc0ff6
+   (STATED).
+4. `tests/sim/integration/run-clear.test.ts` l.78, l.91, l.99, 3: the ride of seed 20261237 ends by death.
+   The enemies' line. CURE: none in hand; the lead's bb103: a seed found anew on the cut of the ninth, by
+   the contract builder.
+5. `tests/lands/la5/twin-second-lane.test.ts` l.218 and l.255 (thrown at `tests/lands/la5/boss-cards.ts`
+   l.1243), 2. The enemies' line. CAUSE as the enemies' builder measured it: his movers turn the steered
+   ride, a pillar cuts the second lane, and the file's `laneLine` reads a box shorter than wide as running
+   across; no fault of the game read. CURE: maybe the lords' builder's 2bb03f85; UNKNOWN whether it holds
+   this file.
+6. `tests/lands/la5/giants-added-move.test.ts` l.97, 1: the file's kiter dies before the fight. The
+   enemies' line. CURE: the lords' builder's 752eeb1b (STATED by the enemies' builder).
+7. `tests/lands/la7/huntsman-snap.test.ts` l.412, 1. The enemies' line. CURE: floor reader 5's a396b1f9
+   with the enemies' builder's 42a8b133 atop (STATED by him).
+8. `tests/lands/la7/entry-key-sounds.test.ts` l.259, 7: B292, B293, B294, B315, B322, B323, B430. The
+   roles' builder's seven. B340 and B612, mine, are green here.
+9. `tests/sound/owed.test.ts` l.344, 1, by six lines: B283, B292, B293, B315, B323, B430. Not mine: B283
+   is Land 7's (179d7086), the five others the roles' builder's.
+
+HOW THEY WERE PLACED. Reds 1 to 4: by the enemies' builder's record (red with the same lines on d57f43a1,
+an ancestor of f80c9c4a, Dec 11) and the contract builder's; STATED, not ridden by me on a parent. Reds 5
+to 7: BY MEASURE. The three files alone on 815ef2e9 (O3143 without the enemies' line): 3 of 3 files, 56 of
+56 tests, green. The same on 91839235: 4 red, the same lines and the same figures to the last digit as on
+this head. They were green on 400f863a this morning (J 180). Reds 8 and 9: as on 400f863a (J 180).
+
+THE WORD OF J 179 SET RIGHT. J 179 says of 91839235 that 22 tests are red and none is new. That spoke of a
+list of 94 files I rode there, not of whole folders. `tests/sim/integration` whole and `tests/lands` whole
+were not ridden on it. Reds 2 to 7 above (10 tests in 6 files) stand on 91839235 too (5 to 7 by measure, 2
+to 4 by the owners' records) and were not said. My fault, named to the lead at 10:58 AM and 11:54 AM.
+
+NOT RUN on this head: the whole `npm test`; `tests/world`, `tests/app`, `tests/ui`, `tests/scenes`,
+`tests/tools`, `tests/sim/contract`, the rest of `tests/data` and `tests/sound`; the stored rides are not
+made anew; no build, no page. One view alone (the tree's own); no row turned on disk.
+
+THE LEAD'S RULE FOR IT (bb99, bb103): this head comes into a round only with its reds cured in the same
+round. THE UNDO: the head is one merge; its two parents stand at origin under their own names.
+
 ## J 180: A MOVER (BY THE DATA UNDER IT AND BY MY ELEVEN SENDERS). THE KEEPER'S ROW O3351: THE ENTRY SOUNDS OF THE FRAME'S BODIES OF EVERY LAND ARE SAID ON THEIR KEYS. AND ONE LINE OF J 179 SET RIGHT
 
 WRITTEN 9:15 AM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-entry-keys-all`, over 18dd98e9
