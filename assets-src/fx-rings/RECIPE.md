@@ -222,3 +222,18 @@ python3 assets-src/fx-rings/smite_states_sheet.py --dir smite --main c8fa7029d88
 ```
 
 (each set with a HEAD.json beside it: the commit, trackedOrNewFilesChanged 0, when made). The Smite's tick was found by `--replay replays/la1-1-all-seed-0.json --find 600,20000`. The script refuses a name that stands.
+
+## THE SLOWED MARK UNDER THE GIANT OF LEVEL 1, ACT BY ACT (row O3162's question; Dec 11, 2026, 6:49 PM MT; no take, nothing of the game moved)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+The leaf `Dusk Knight - The slowed mark under the giant as he moves, tells, strikes and recovers, with it and without, a stand-in on the dev page, Borderland Keep level 1, the computer, the page of 4ee45425 - main c8fa7029 - 2292x2235.png` and `proof/slowed-giant-wide-4ee45425.measures.json` are made by `slowed_giant_sheet.py` (its head says the proof it makes before it writes) from the stills of one ride of the dev page on a clean tree of 4ee45425 with the pack of main c8fa7029:
+
+```
+node src/world/effects/dev/still.mjs --windows wide --packed public/assets --out out/work/slowring/scan --level 1.1 --slowed scan:600,30000,30
+node src/world/effects/dev/still.mjs --windows wide --packed public/assets --out out/work/slowring/stills --level 1.1 --slowed 18480,18510,18540,18570,18600
+python3 assets-src/fx-rings/slowed_giant_sheet.py --dir slowring/stills --main c8fa7029d88c70e47457b27133c6221084672c38 --faults "..."
+```
+
+(a HEAD.json beside the stills: the commit, trackedOrNewFilesChanged 0, when made). The mark is a STAND-IN of the dev page (dev.ts, slowHere: the giant shown as slowed in a copy of the state), painted by the game's own painter; the script reads it back from the drawn picture. It refuses a name that stands.

@@ -1,5 +1,28 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 6:49 PM MT: THE SLOWED MARK UNDER THE GIANT OF LEVEL 1 AS HE MOVES, TELLS, STRIKES AND RECOVERS (the weapons' builder's question on row O3162): IT SHOWS; what it reads as is the fault. One leaf, a stand-in on the dev page. No take, nothing of the game moved
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+WHY NOW (rule 24 (6), my own rank): the weapons' builder asked at 5:19 PM whether the slowed ring reads under so large a body (his O3162, head fe68830f, not landed: a Freeze on a giant, a boss or a lord that tells or strikes becomes a slow, and the ring is its only sign). The giant of level 1 is a body of the look sample's own level, and the Smite's stills of 6:43 PM showed him with the ring at his feet: one job more.
+
+WHAT IS MADE (assets-src/fx-rings/slowed_giant_sheet.py; RECIPE.md of fx-rings, its last section; proof/slowed-giant-wide-4ee45425.measures.json):
+- the leaf: `assets-src/fx-rings/proof/Dusk Knight - The slowed mark under the giant as he moves, tells, strikes and recovers, with it and without, a stand-in on the dev page, Borderland Keep level 1, the computer, the page of 4ee45425 - main c8fa7029 - 2292x2235.png` (2,416,775 B).
+- THE STILLS: `still.mjs --level 1.1 --slowed 18480,18510,18540,18570,18600` on a clean tree of 4ee45425, the computer's window, 80 px a L: the dev page's own rider in the fight with the Giant Boar Raider; at each tick `bare` (the ride as it is) and `built`: the giant SHOWN AS SLOWED IN A COPY OF THE STATE (dev.ts, slowHere), the game's own painter laying the mark. A STAND-IN: no Freeze was cast, the rules were not asked. His acts at those ticks by the scan of 6:19 PM (`--slowed scan:600,30000,30`): move, tell (0.14 of it), tell (0.59), strike, recover.
+
+MEASURED on the stills, the mark being the pixels in which `built` differs from `bare` (read back from the drawn picture):
+- move: 1,142 px in a box of 58x59, in 33 of 36 slices of its round, weight 234.5; tell: 1,195 px, 58x57, 36 of 36, 233.4; tell: 1,215 px, 58x57, 36 of 36, 229.8; strike: 1,233 px, 58x59, 36 of 36, 269.2; recover: 1,133 px, 56x58, 33 of 36, 221.9.
+- its width 0.58 to 0.60 of his circle's (his radius 48 px, STATED by the page); THE OFFSET of its middle from his ground point (STATED by the page; 0 wanted): within 0.3 px on four ticks, -1.9 px across and -1.4 px down on the fifth, where his boots cut the box.
+
+THE ANSWER, and what a fresh eye would fault (kit/FAULTS.md; no number), as written on the leaf: YES, IT SHOWS: whole or nearly whole before his boots in every act. The fault is what it reads as: (1) a thin pale ring ON THE GROUND, not on him: a ring of water or a pickup's glint on grass; inside his own red mark the bull of a target, a part of the mark; nothing on the giant says HE is slowed; (2) a hairline that goes grey-white over the red and loses its cold; (3) NOT SEEN: in motion, in a crowd, on a boss or a lord.
+
+MY PICKS (rule 24): nothing cured before the look sample. FOR AFTER IT: a slow on a big body wants a sign that reads as his; a cold rim or tint on the body is the bodies' painter's, so it goes to the lead as a question with this leaf in my next finished mail (rule 24 (2)), not built by me. One low line to the weapons' builder with the leaf and the answer.
+
+THE DISK (the lead's fx119 Q1): removed by my hand `out/work/trail` at 6:45 PM (its leaf is committed; made anew by its script): 2,208 MB free before, 2,876 after. Held now: `out/work/smite` (372 MB), `out/work/slowring` (267 MB), `glint`. Least free while these stills were made: 2,521 MB.
+
+THE PROBER'S LOOK of 6:47 PM (no fetch with a depth; look once): `git rev-parse --is-shallow-repository` under the flag prints false and no shallow file stands: nothing to do, no answer owed.
+
 ## Dec 11, 2026, 6:43 PM MT: THE LOOK SAMPLE'S LIST, e-smite: THE SMITE'S CROSS ON TODAY'S MAIN, AS BUILT AND UNDER REDUCE MOTION WITH FLASHING OFF, EVERY TICK, WITH AND WITHOUT, one leaf. No take, nothing of the game moved
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
