@@ -555,3 +555,23 @@ describe('row 8 of the sweep of hole.ts: several that cut, as one', () => {
     expect(allOf([greedy, strip]).slices).toBeDefined();
   });
 });
+
+describe('row 9 of the sweep of hole.ts: a triangle with two sharp corners is cut at a sharp corner six times and no more', () => {
+  it('ten pieces: six sharp corners, each smaller than the one before, and what is left parted by its height into two pairs', () => {
+    const deg = Math.PI / 180;
+    // The test's own triangle: a base of 10 with corners of 10 and of 14 degrees on it.
+    const ac = (10 * Math.sin(14 * deg)) / Math.sin(24 * deg);
+    const t = placed([[0, 0], [10, 0], [ac * Math.cos(10 * deg), ac * Math.sin(10 * deg)]], 0.9, 3, -4);
+    for (const back of [false, true]) for (let first = 0; first < 3; first++) {
+      const p = listed(t, first, back);
+      const got = laidFor(p, 1e-9, 1e-9);
+      expect(got.map((g) => g.shape)).toEqual(new Array(10).fill('tri'));
+      expect(got.reduce((sum, g) => sum + g.area, 0)).toBeCloseTo(area(p), 6);
+      for (let i = 1; i < 6; i++) expect(got[i]!.area, `piece ${i}`).toBeLessThan(got[i - 1]!.area);
+      expect(got[7]!.area).toBeCloseTo(got[6]!.area, 12);
+      expect(got[9]!.area).toBeCloseTo(got[8]!.area, 12);
+      // The four of the height hold what the six corners left: more than the sixth corner's piece would leave to a seventh.
+      expect(got[6]!.area + got[7]!.area + got[8]!.area + got[9]!.area).toBeGreaterThan(1e-7);
+    }
+  });
+});
