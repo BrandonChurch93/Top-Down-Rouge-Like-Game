@@ -2,6 +2,28 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3303: three numbers of the weapons the plan writes only in its words (Dec 12, 2026, 12:36 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3303-weapon-keys`, over main e6621f0f, laid by the switch road (6 blobs proven, no fetch, no merge). The keeper's row of 11:56 PM.
+
+THE READING. None of the three stood in the made data under another name. Settings: `w_bulwark_bleed_evolved` (yes) and `w_bulwark_bleed` (five no) hold no count; `w_glaive_chill` (no, no, yes, yes, yes) and `w_glaive_chill_evolved` (yes) hold no count; the starter has `price_starter_weapon` alone. Views held `w_bulwark_wave_*` and `mutation_ranked_stage_rank`, none of the three. Each is a number of the game, not a unit: the plan writes it (BALANCE-weapons.md l.575, l.528; GAME-PLAN-systems.md l.66), a hand at the plan could write another, and the neighbours hold the same kind as a setting (`w_greatsword_bleed_stacks_per_hit`, `w_snares_bleed_stacks_per_hit`, `w_horn_chill_stacks`, `w_longbow_chill_stacks`); a rank the plan names is held the same way already (`mutation_ranked_stage_rank`).
+
+THE KEYS (three rows of `pipeline/views.where.tsv`, l.151 to l.153; read by `proseNumber(name)`):
+- `w_bulwark_bleed_stacks_per_hit_evolved` = 1, BALANCE-weapons.md l.575, "Evolved Bleed: <n> stack per wave hit."
+- `w_glaive_chill_from_rank` = 3 and `w_glaive_chill_stacks` = 1, BALANCE-weapons.md l.528, "Chill from rank <n>: <n> stack per hit." The first is the second place of what `w_glaive_chill` holds (a row may type no number); the test holds it to the first yes of the setting.
+- `starter_weapon_rank` = 1, GAME-PLAN-systems.md l.66, "with the starter weapon at rank <n>."
+The unit of each is empty (the words give "stack", which the reader of units does not take). No file of pipeline/lib was opened.
+
+WHERE THE CODE TYPES THEM (main; the weapons' builder's files, not touched): src/sim/weapons/frame.ts l.1013 (`addBleed`, stacks = 1), l.1221 (`addChill`, stacks = 1; the keeper's l.1294 is `push` on main), src/sim/weapons/index.ts l.43 (rank: 1).
+
+RED FIRST: a46ce895, `tests/data/weapon-typed-numbers.test.ts`, 4 failed of 4 on main. GREEN: 4 of 4.
+
+FILES: pipeline/views.where.tsv (3 rows), pipeline/README.md (one section), src/data/views.json, src/data/views.ts, src/data/provenance/views.json, src/data/MANIFEST.json (made anew by `node pipeline/data.mjs`; views.prose 202 to 206 names; data set sha256 begins e9b1796b), tests/data/weapon-typed-numbers.test.ts, this record. The data set moves: stored rides are refused on this head and answered at the landing, with the MANIFEST made anew by the landing builder.
+
+CHECKS on this tree: `node pipeline/data.mjs --check` exit 0; `node --test pipeline/tests/` 0 failed (491 for the committed tree; my worktree reads 501 by the uncommitted file); `tsc --noEmit` exit 0, alone; vitest `tests/data tests/sound`: 175 files, 1,387 tests, 0 failed. NOT RUN: whole list, tests/sim, tests/world, tests/ui, no build. Free 2949 MB.
+
+OWED AFTER: the weapons' builder reads the three by name. Not begun: O3296 (the lead's yes of pb83 (3)), B069 (pb83 (4)), the core math builder's Q7, O1254.
+
 ## Dec 11, 2026, 3:01 AM MT: the banner's sentence is its first sentence alone (O2851, the lead's pb65). THE DATA SET MOVES: one string shorter, `b72d2bc3a41308c6a3e264a84d745f91f56c107f4e702f40383a4e5f05e9b982` to `c21d8cf6681dd23ba6fe28d3f00c177ba70d020527421c5f3b15d64dc40f7750`.
 
 **Why.** STATED (the lead's pb65 of 2:53 AM MT, Dec 11): "turn the pick of the key menu.save.changed in pipeline/words.picks.tsv to its first sentence alone, Saved progress changed., with its rows of pipeline/words-unread.read.tsv, in ONE commit". "Why: the scaffold builders measure of the banner; the plan (H7, game-plan/GAME-PLAN-exact-rules.md l.131) rules the case and gives no words, so the words stay a pick on row O2851." The measure is the scaffold builder's (his mail of 1:48 AM MT, STATED, not measured by me): "the sentence whole is set smaller by the painter in 110 of the banner's 156 carried files; \"Saved progress changed.\" alone fits as today's".

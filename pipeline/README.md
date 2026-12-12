@@ -483,3 +483,17 @@ The lead's yes of Dec 9, 2026, 11:04 PM MT, on the data builder's own pick: "a n
 **Seven settings under the plan's own names.** Where the plan gives a name in code marks beside its number in the prose, the name is a setting by a row at the end of `pipeline/settings.prose.tsv`: `crow_sweep_limit_per_block`, `rally_duration_s`, `dive_lead_s`, `dive_lead_cap_L`, `split_child_offset_L`, `burrower_dig_cooldown_s`, `regular_mark_min_travel_L`. A name no line of the plan gives stays out of the settings.
 
 Tests: `pipeline/tests/cuenumbers.test.mjs`, `pipeline/tests/lordnumbers.test.mjs` (the word a pattern finds is held beside the number), `tests/data/seam-names.test.ts` (red first, Dec 9, 2026, 11:11 PM MT: 4 failed of 4), `tests/data/lord-numbers.test.ts`.
+
+## Three numbers of the weapons the plan writes only in its words (O3303)
+
+Three numbers stood typed in `src/sim/weapons` because the data held no name for them. Each is a number of the game by the test of this file (the plan writes it, and a hand at the plan could write another), and the settings hold none of them: for the Rime Glaive they hold only the yes or no of each rank (`w_glaive_chill`, whose table head writes "Chill 1 stack per hit (yes/no)"), for the evolved Iron Bulwark only the yes or no (`w_bulwark_bleed_evolved`), and for the starter only its price. Their neighbours hold the same kind of count as a setting (`w_greatsword_bleed_stacks_per_hit`, `w_snares_bleed_stacks_per_hit`, `w_horn_chill_stacks`, `w_longbow_chill_stacks`), and the names follow those. Three rows of `pipeline/views.where.tsv` read them from the plan's own words, each by `proseNumber(name)`:
+
+| Name | The plan's words | Where |
+|---|---|---|
+| `w_bulwark_bleed_stacks_per_hit_evolved` | "Evolved Bleed: <n> stack per wave hit." | `BALANCE-weapons.md`, the notes under the Iron Bulwark's ranks |
+| `w_glaive_chill_from_rank`, `w_glaive_chill_stacks` | "Chill from rank <n>: <n> stack per hit." | `BALANCE-weapons.md`, the notes under the Rime Glaive's ranks |
+| `starter_weapon_rank` | "with the starter weapon at rank <n>." | `GAME-PLAN-systems.md`, the run's steps |
+
+`w_glaive_chill_from_rank` is the second place of a fact the settings already hold: read `w_glaive_chill` for whether a rank chills; the name is there because a row may type no number, and the test holds it to the first yes of the setting, so the build's tests stop when one place of the plan moves alone. The unit of the three counts is empty: the words give "stack", which the reader of units does not take. The build stops by name when any of the three lines moves or stands twice.
+
+Test: `tests/data/weapon-typed-numbers.test.ts` (red first: 4 failed of 4 on main). The weapons' builder reads the names in `src/sim/weapons/frame.ts` and `src/sim/weapons/index.ts`; this head changes no file of `src` outside `src/data`.

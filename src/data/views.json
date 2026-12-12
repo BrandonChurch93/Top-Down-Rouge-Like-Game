@@ -14450,6 +14450,12 @@
       "unit": "L",
       "value": 2
     },
+    "starter_weapon_rank": {
+      "raw": "with the starter weapon at rank 1.",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
+    },
     "status_icon_L": {
       "raw": "| Overhead enemy status icon | 0.40 L (min",
       "readFromProse": true,
@@ -14669,6 +14675,12 @@
       "unit": "s",
       "value": 0.08
     },
+    "w_bulwark_bleed_stacks_per_hit_evolved": {
+      "raw": "Evolved Bleed: 1 stack per wave hit.",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
+    },
     "w_bulwark_wave_from_L": {
       "raw": "| bulwark | 0.1 | 0.3 | 0.4 | The wave grows from 0.3 L to its radius between 0.10 and 0.40 s;",
       "readFromProse": true,
@@ -14686,6 +14698,18 @@
       "readFromProse": true,
       "unit": "s",
       "value": 0.4
+    },
+    "w_glaive_chill_from_rank": {
+      "raw": "Chill from rank 3: 1 stack per hit.",
+      "readFromProse": true,
+      "unit": "",
+      "value": 3
+    },
+    "w_glaive_chill_stacks": {
+      "raw": "Chill from rank 3: 1 stack per hit.",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
     },
     "w_greatsword_cut1_arc_minus_deg": {
       "raw": "| greatsword | 0.12 | 0.15 | 0.65 | Cut 1 (left side) sweeps from (arc minus 10) deg left of facing to 10 deg right",

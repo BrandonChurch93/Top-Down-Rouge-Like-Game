@@ -19705,6 +19705,12 @@
         "line": 325,
         "words": "Fodder or Light, lane 2 L wide"
       },
+      "starter_weapon_rank": {
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "how": "the plan's words \"with the starter weapon at rank <n>.\" (pipeline/views.where.tsv line 153)",
+        "line": 66,
+        "words": "with the starter weapon at rank 1."
+      },
       "status_icon_L": {
         "file": "game-plan/BALANCE-feel.md",
         "how": "the plan's words \"| Overhead enemy status icon | <n> L (min\" (pipeline/views.where.tsv line 114)",
@@ -19928,6 +19934,12 @@
         "line": 135,
         "words": "Evolved chain jumps land 0.08 s later."
       },
+      "w_bulwark_bleed_stacks_per_hit_evolved": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "the plan's words \"Evolved Bleed: <n> stack per wave hit.\" (pipeline/views.where.tsv line 151)",
+        "line": 575,
+        "words": "Evolved Bleed: 1 stack per wave hit."
+      },
       "w_bulwark_wave_from_L": {
         "file": "game-plan/BALANCE-weapons.md",
         "how": "number 1 of 3 of the plan's words \"| bulwark |<cells>The wave grows from <n> L to its radius between <n> and <n> s;\" (pipeline/views.where.tsv line 46)",
@@ -19945,6 +19957,18 @@
         "how": "number 3 of 3 of the plan's words \"| bulwark |<cells>The wave grows from <n> L to its radius between <n> and <n> s;\" (pipeline/views.where.tsv line 46)",
         "line": 133,
         "words": "The wave grows from 0.3 L to its radius between 0.10 and 0.40 s;"
+      },
+      "w_glaive_chill_from_rank": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 1 of 2 of the plan's words \"Chill from rank <n>: <n> stack per hit.\" (pipeline/views.where.tsv line 152)",
+        "line": 528,
+        "words": "Chill from rank 3: 1 stack per hit."
+      },
+      "w_glaive_chill_stacks": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "number 2 of 2 of the plan's words \"Chill from rank <n>: <n> stack per hit.\" (pipeline/views.where.tsv line 152)",
+        "line": 528,
+        "words": "Chill from rank 3: 1 stack per hit."
       },
       "w_greatsword_cut1_arc_minus_deg": {
         "file": "game-plan/BALANCE-weapons.md",
