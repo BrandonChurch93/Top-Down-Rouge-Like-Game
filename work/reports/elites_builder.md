@@ -15,6 +15,128 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 146: the sixty-sixth sweep: 8 of 36 stand, six held, two change nothing; three made by hand held beside them (Dec 11, 2026, 10:48 PM MT, clock read)
+
+THE SIXTY-SIXTH SWEEP. Head: agent/elites-sweep 96e5746110026897b7c5ad5c528d16bab1c0942c (tree 8071f238; one
+commit over cb216a4b, the head of the sixty-fifth; one file of tests/sim/enemies/elites: sweep-edges.test.ts
++348 and -0; no file of src; the cure is not on this line, its head unchanged, agent/elites-snap-not-his-red
+9f5c899de4d21fc7280a34de56499da49663997f). Pushed and read back by git ls-remote. Free disk 6117 MB (read).
+
+MEASURED on that head (10:43:43 PM to 10:44:34 PM): the fast folder with tests/engine-math.test.ts
+(real-loop and soak files left out) 67 files, 3402 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node
+tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak
+files, the whole npm test, npm run build, tests/lands, anything on the new main (not fetched here).
+
+THE SWEEP. Seed 66, the third set, 9:56:37 PM to 10:14:14 PM, alone: 36 changes (36 of play.ts); 28 caught
+and 8 stood, none without an end. No row called caught took more than twice the folder's time (the longest
+42 s), so none was owed a run alone. Caught, by operator: the statement after an "if (...)" dropped 4 of 4;
+a whole statement dropped 20 of 23; ".push(" to ".unshift(" 0 of 3; a minus dropped 1 of 2; "return;" to ";"
+2 of 2; "else if (" to "if (" 0 of 1; "[0]" to "[1]" 1 of 1.
+
+THE PROBE (576 plays, the plays and the hash of the sixty-fifth sweep's probe): the same hashes with four of
+the eight changes as without (l.941, l.1272, l.1804, l.2351); 72 plays differ with l.773, 17 with l.1482, 80
+with l.2050; with l.2466 the bed itself threw after 143 plays ("a mark that hurts lies and the place is
+held"). The probe's wall stops bodies and no shot, and it lays no mark by hand, so it is blind to l.2351 and
+l.1272; the marks and the reading below are what class them.
+
+HELD, six (each red with its change alone and for its own reason, MEASURED 10:41:11 PM to 10:41:41 PM on the
+head's tests, the 15 tests of this sweep run with each change: 1, 2, 2, 1, 3 and 1 failed, in the order
+below, the rest green; all 15 green without):
+- play.ts l.773, `beginAct`, "bag.later.push(" with "unshift(". The marks an act lays later waited in the
+  other order and were laid in it. The folder's tests reach an act with two such marks or more 952 times
+  (the Sunburst Split-Orb's rays and the Glacial Cleave's splinters, plain and veteran, all due on one tick)
+  and none read the order. Held two ways in one test: they wait in the act's order ("Sunburst Split-Orb,
+  Sun-Priestess, tick 1: what waits, in the act's order: expected [ 2, 1 ] to deeply equal [ 1, 2 ]"), and
+  each mark on the ground bears the way of its own place. The second clause was run alone in a scratch copy,
+  the first taken out: as first written it was green with the change (it read what was due in the list's own
+  order, so it held `tend` to the list and not to the act; said here because it was so); mended to read the
+  act's order, it is green without the change and 1 failed with it ("Sunburst Split-Orb, Sun-Priestess, tick
+  93: mark 1 on the ground, its way y"); the copy is removed.
+- play.ts l.1272, `siteFree`, "} else if (h.own['stays'] === true" with "} if (". The module's mark of a
+  site at rest says `stays` too, and would be asked by its own shape of no size as well as by the footprint
+  it carries. The module lays that mark at a point of its footprint (src/sim/enemies/lands/shared.ts
+  `restSite`, read), so no ride of the game parts the two (25 reaches on the folder's tests, the point alone
+  touching on none). Held on a mark made by hand, as the fifty-ninth held its row of `ruleSiteFree`: the
+  Witch's glyph, plain and veteran, is refused by a rest whose footprint lies on the crossing and not by one
+  whose footprint is clear and whose point is on it.
+- play.ts l.1482, `seedRidge`, "bag.sites.push(" with "unshift(". The order of a list of the bag that no
+  rule reads and the state's hash does (17 plays differ, the Scarab-Guard's). Held: his Charge, its ridge
+  gone and its site at rest still, then his Fissure: the Charge's site first, plain and veteran.
+- play.ts l.2050, `playOn`, the Strike's end "e.vel = { x: 0, y: 0 };" dropped. A body whose rush goes on to
+  a pivot or to a linked card kept its last pace through it (80 plays differ: the Alpha Dire Wolf, the Dread
+  Champion and the veteran Scarab-Guard). The folder's tests end a rush with a pace into a pivot or a beat
+  1,173 times and none read the pace; a Recovery lays it to nought itself. Held: each card whose rush goes
+  on to another act or links to a card, plain and veteran, stands on every tick of the pivot or the beat
+  ("Triple Briar Lunge, Alpha Dire Wolf, tick 69, pivot: he stands" with a pace left).
+- play.ts l.2351, `tick` (the hand's), "bag.landed.push(stoppedKey(" with "unshift(". The order of the bag's
+  list of what landed or was stopped; no play of the probe differs, and the folder's tests reach the line 65
+  times, each with nothing in the list before. Held: the veteran's Crossed Hex-Wands and Crystal Hail Fan
+  with a wall on the line of every shot of both acts, the knight spared and taking: the first act's group
+  stands before the second's, two in the list at once.
+- play.ts l.2466, `leave` (the hand's), "bag.later = [];" dropped. A mark that waited was laid after its
+  body had left: on the tick it fell due, if the host let the body start again by then. Of the 358 leavings
+  of the folder's tests 3 had a mark waiting, and none stepped on. Held two ways in one test: none waits
+  after he left, and none is laid on any tick up to the last it was due. The second clause alone, in the
+  scratch copy: as first written it was green with the change, for it held the host's leave back and a body
+  the host holds back is not tended at all (`playOn` returns before `tend`); mended (the host lets him
+  start, his cooldowns laid far off before he leaves), it is green without the change and 1 failed with it,
+  by the bed's own word ("a mark that hurts lies and the place is held"). src is right as it stands; no
+  fault of the game.
+
+BESIDE THEM, three made by hand (not of the tool's draw), each MEASURED against the folder without this
+sweep's tests (67 files, 3387 passed with each: not caught) and against this sweep's tests (1, 1 and 2
+failed):
+- play.ts l.694, `tend`, "bag.landed.push(" with "unshift(": the twin of l.2351 for a group that landed.
+  Held by one of the same four cases, the Wands with the knight taking his hits, where a group lands and is
+  kept.
+- play.ts l.1349, `layPools`, "bag.sites.push(" with "unshift(": the twin of l.1482 for pools (19 plays of
+  the probe differ, the Troll's). Held: the veteran Troll's pools of one Stampede, their sites in the order
+  of the pools.
+- play.ts l.1633, `seedPatch`, "bag.sites.push(" with "unshift(": the sixtieth sweep called it a change of
+  nothing, by the list's readers (`some` and `filter`). The sixty-fourth found that the state's hash reads a
+  list's order, so the row was probed again: no play of the probe differs, and on the bed the Witch's
+  cooldown ends after her glyph's site has rested (STATED from one scratch run: the cooldown's end at tick
+  309 plain and 369 veteran, the site's rest over at 301), so by the card's own times she holds one site at
+  a time and the sixtieth's word stands in the game. The fact is now held (her next Wands, by its cooldown,
+  begins after the rest is over: red if the plan's times move, and the order then matters), and the order is
+  held with her cooldown made nought by hand. In the tally the row moves from "change nothing" to "held".
+
+CHANGE NOTHING, two, each STATED by reading and by the probe:
+- play.ts l.941, `strikeBegins`, the rally's "lookAt(state, host, e, bag, -1)" with "1": the last word is
+  `fresh`, read by one card's When alone, and the rally asks none (`.regulars`), as the fifty-eighth, the
+  fifty-ninth and the sixty-fourth read of the same word (557 reaches).
+- play.ts l.1804, `keepOf`, "keeps.set(e.body, keep);" dropped: a memo; the answer is made anew each time
+  (344 reaches).
+
+PICK of the tests (the lead's el32, tests alone; as the sixty-fourth's): a list of the bag that no rule
+reads and the state's hash does stands in the order its entries came (l.1482, l.2351, l.694, l.1349, l.1633
+above; ENEMIES-elites.md names no order of them). To undo: the tests of "the sites at rest in the bag stand
+in the order they were laid" and of "the groups of a cast that landed or that a wall stopped are kept in the
+order they came".
+
+ANSWER to my own UNKNOWN of ELITES 145 (whether an earlier "changes nothing" rests on the bed's order): one
+did, the sixtieth's `seedPatch` row, as above. The other rows of that class were not read again tonight:
+UNKNOWN still for them.
+
+The marks of the probes (console.log lines in play.ts for one run of the fast folder, 67 files passed with
+them) were put back by the kept copy, equal by cmp; the probe's files and the scratch copies were removed
+from the folder; nothing of them is committed.
+
+THE LANDING BUILDER: one line at 10:46 PM, the sweep line's new head for his list as his cut falls.
+MEASURED, this head's tree with the cure's two files laid over it in my checkout for one run and put back
+clean (play.ts equal by cmp, status 0 lines), 10:45:14 PM to 10:46:04 PM: 68 files, 3410 passed, 0 failed, 1
+skipped. Both stand over main caf5e0f39584da7758476ae93e2bed3e05424660 still.
+
+TALLY, sweeps 8 to 66 (ELITES 145's figures and this sweep's; one row of the sixtieth moved from change
+nothing to held): 1,673 changes, 1,352 caught, 2 did not end, 319 stood: 126 held, 185 change nothing, 8
+named and not held; beside them 4 made by hand, held. 1,929 rows.
+
+THE TOOL'S COUNT at seed 67, read on agent/elites-sweep: play.ts 68 changes on 60 lines; none of cards.ts,
+reads.ts, way.ts: every line of those three is drawn for this set.
+
+MAILS: el117 (9:56 PM) to the lead; one to the landing builder (10:46 PM). No call of the API by me since
+5:14 PM. Every git of this head and of this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 145: the sixty-fifth sweep: 9 of 36 stand, six held, three change nothing (Dec 11, 2026, 9:56 PM MT, clock read)
 
 THE SIXTY-FIFTH SWEEP. Head: agent/elites-sweep cb216a4b939d2b3540a8d328c3aa0fb5eaf1e4de (tree bb4b4b71; one
