@@ -1,5 +1,69 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 11, 2026, 11:22 PM MT (clock read 11:22:29). D en79: THE RIDERS' BUILDER'S READING OF THE KITER IN LAND 2 STANDS HERE (the lead's en75 (3)); tests/lands on the joined head at both views, each red read to its cause; the flash bound (the scene builder's lend)
+
+### A. THE RIDERS' BUILDER'S READING (his mail of 10:24 PM; all MEASURED BY HIM, STATED here; his tables: work/reports/riders_builder.md, section RIDERS-CA, agent/riders-t62 at 1a2675737e6c4efc0682c90a665cc6e97c4004f5)
+320 rides of the kiter through Land 2: 10 levels, 8 seeds (the bed's first and 0 to 6), 2 views, 2 srcs ((a) my
+60c9dc4c, (b) main 567ee9a4), 8:27:32 to 10:21:23 PM, 0 threw.
+1. THE KITER DOES NOT TELL MY MOVERS FROM CHANCE. View of 1, the same 80 pairs: Clear on (a) 9 of 80, on (b) 13 of 80;
+   (b) Clear where (a) is not in 6 pairs, the other way in 2 (sign test, two sides, 0.289); (a) kills more in 37
+   pairs, (b) in 36. View 0.75: 10 against 12; 4 pairs against 2 (0.688); kills 40 against 33.
+2. THE WHOLE GAP OF MY ONE RIDE A LEVEL IS THE BED'S SEED. View of 1, seed 20261202: (a) 4 of 10 levels Clear, (b) 7
+   of 10. Seeds 0 to 6: (a) 5 of 70, (b) 6 of 70; kills summed 49,098 on (a), 44,073 on (b).
+3. MY FOURTEEN FIGURES OF en74 come out to the digit on his seat on both srcs AT A VIEW OF 1 (tests/lands/la2/ride.ts
+   rides ZOOM_NONE by name). SET RIGHT, my fault: I wrote them as at 0.75. At the data's view LA2.1 on that seed is
+   (a) 72,000 none 10 / 0, (b) 65,199 clear 1,112 / 5. Floor reader 1 read the same (tests/lands/la2/level.ts l.6).
+4. THE TWO RED TESTS. LA2.1, view of 1: (a) 0 of 8 Clear, (b) 3 of 8 (seeds 0, 3, the bed's); five of main's own
+   eight stand in the giant's fight to the cap, no fight won, as mine do. LA2.7: (a) 0 of 8, (b) 1 of 8, the bed's
+   seed alone. The tests ride the one seed on which main's kiter comes through. Per level, Clear (a)/(b) at a view
+   of 1: LA2.1 0/3, 2 2/3, 3 4/3, 4 0/0, 5 1/1, 6 0/1, 7 0/1, 8 0/0, 9 2/1, 10 0/0.
+5. THE BANDS. His tables hold no kiter. Beside the campaign's rider `own` on main (8 seeds a level) the kiter's
+   kills stand UNDER his span in all 8 rides on LA2.1, 2.4, 2.7 and mostly INSIDE on 2.3, 2.5, 2.6, 2.9, on both
+   srcs alike, none over. BALANCE.md l.45 to l.48 are rates of riders who can die; the kiter is kept alive, so he
+   sets no met or not met. A ride of (a) lies inside main's own least-to-most kills of the level in 71 of 80 rides
+   (view of 1) and 69 of 80 (0.75); of the 20 outside, 16 are over main's most.
+MY PICK, mailed to the lead 10:26 PM (D en78), the wording his: no balance row of my movers; the two tests restated
+on the eight seeds, asking of every ride what all of main's show (the ride whole, the giant's fight met, no guard's
+fault) and the Clear as a count over the eight that main's own src meets. A note for the play review apart from me:
+main's own kiter stands in LA2.1's giant fight to the cap on 5 of 8 seeds. NOTHING OF tests/lands/la2 IS TURNED.
+
+### B. tests/lands la2 to la8 ON THE JOINED HEAD a28f37fc (src of 92312eb6), MEASURED alone, niced, list 9 lines md5 a154cf13
+- 0.75, 10:09:45 to 10:41:40 PM: 99 files, 94 passed, 5 failed; tests 1,995 passed, 12 failed, 1 expected fail.
+  THE 12 ARE en74's 12, file for file:
+  la2/level-1-kiter 5 and la2/level-7-kiter 3: they hang on the Clear (section A); kept red by the lead's en75 (3).
+  la5/giants-added-move 1 (l.97) and la5/twin-second-lane 2 (boss-cards.ts l.1243): cured by the lords' builder's
+   files of 752eeb1b (ridden on 60c9dc4c's src: 90 of 90 at both views); main has taken his elite-cards and
+   frostbow-rebound since, not yet these.
+  la7/huntsman-snap 1 (l.412, "a Snap is told on the tick the Orbit ends"): cured by floor reader 5's a396b1f9 (O3234).
+- 1.00, 10:41:40 to 11:15:18 PM: 99 files, 94 passed, 5 failed; tests 1,989 passed, 18 failed, 1 expected fail.
+  NEVER RIDDEN WHOLE BY ME AT 1.00 BEFORE. Read to their causes, the three files beside la2 ridden again at 1.00 over
+  MAIN'S OWN src e6621f0f (laid by git checkout of src, taken back after; 11:15:41 to 11:21:01 PM):
+  la2 kiter 8: the same eight (the files ride a view of 1 by name at both rows).
+  la7/countess-echo 5: MAIN'S OWN: the same five red over main's src. Not of my line.
+  la7/huntsman-snap 4: three are MAIN'S OWN (BAND seed 20261203; PAST seeds 20261202 and 20261203); the fourth is of
+   my line: l.560 "BAND: the band harms: ... expected 0 to be greater than 0" (no Orbit of these seeds hurts him).
+   Floor reader 5's file of a396b1f9 on my src at 1.00: 19 of 20, its one red the PAST floor it names (en76).
+  la5/boss-cards-ride-2 1: OF MY LINE at 1.00, green over main's src: boss-cards.ts l.469, "Ice-Caltrop Toss: the
+   casts that show every ring of the cell: expected 0 to be greater than 0" (the Dread Draugr Sled-Robber, LA5.7):
+   on this ride no cast lays every ring; the clause asks one of the ride it is given. CAUSE, STATED: the ride moved
+   by my movers; the bed's find, no rule of the card. The lords' builder's file: asked of him, no hand of mine.
+  At 1.00 la5/giants-added-move and la5/twin-second-lane are green.
+- NOT RUN: tests/lands/look; lands over main's src whole at either view on this tree.
+
+### C. THE FLASH BOUND: a28f37fcfeae019709d55492fe48298feeaa8649 (over 92312eb6 and the record 776a6d8a)
+tests/scenes/level/flash-after-end.test.ts l.49, SEEDS 12 to 24, and its comment: the scene builder's lend of 10:05 PM
+("the one value at l.49 and the words of its comment"), read by him at GitHub 10:11 PM and named to the lead. Red
+first on 92312eb6 at 1.00: l.186, 2 of 3; the two first seeds MEASURED: the 4th at 0.75, the 13th at 1.00. After:
+3 of 3 at both views (10:08:20 to 10:08:56 PM); tsc exit 0, 0 lines.
+
+### D. TAKEN SINCE, NOT BEGUN
+- The keeper's row O3282 (11:17 PM): the guard for tests that leave a watch on a module (the tools' builder's
+  6cf4a0cb). tests/sim/director/elite-return-gap.test.ts is mine (the tap on director.resume): the mend comes on one
+  head over main alone, the name agent/enemies-o3282-watch asked of K1 before its push. tests/sim/enemies/
+  formation.giant.loop.test.ts is the sample mapper's (formation.ts and its tests): said to the keeper.
+- The sample mapper's bd53295d (10:40 PM): his first clause is an `it.runIf` now (the lead's yes, sm77). STATED, not
+  measured: a runIf is a place of tools/skips.mjs, so it wants its row of tests/tools/skips.list.ts when it lands.
+
 ## Dec 11, 2026, 10:06 PM MT (clock read 10:06:58). D en77: THE ENEMIES' LINE STANDS OVER MAIN e6621f0f (the lead's en77; K1's road walked); the Flanker's mark turned (en75 (1)); the own list, tsc and the build measured on 92312eb6
 
 THE HEAD: agent/enemies-overmain = 92312eb6f8992ebed5fcc2d7c93b5d5c5fdd9b97, three commits over e3cc99c2 (agent/enemies-freezegap):
