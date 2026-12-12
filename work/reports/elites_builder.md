@@ -15,6 +15,102 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 145: the sixty-fifth sweep: 9 of 36 stand, six held, three change nothing (Dec 11, 2026, 9:56 PM MT, clock read)
+
+THE SIXTY-FIFTH SWEEP. Head: agent/elites-sweep cb216a4b939d2b3540a8d328c3aa0fb5eaf1e4de (tree bb4b4b71; one
+commit over 259b942a, the head of the sixty-fourth; one file of tests/sim/enemies/elites:
+sweep-edges.test.ts +198 and -0; no file of src; the cure is not on this line, its head unchanged,
+agent/elites-snap-not-his-red 9f5c899de4d21fc7280a34de56499da49663997f). Pushed and read back by git
+ls-remote. Free disk 6142 MB (read).
+
+MEASURED on that head (9:51:59 PM to 9:52:50 PM): the fast folder with tests/engine-math.test.ts (real-loop
+and soak files left out) 67 files, 3387 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node
+tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak
+files, the whole npm test, npm run build, tests/lands, anything on the new main (not fetched here).
+
+THE SWEEP. Seed 65, the third set, 9:13:46 PM to 9:33:48 PM, alone: 36 changes (36 of play.ts); 27 caught
+and 9 stood, none without an end. No row called caught took more than twice the folder's time (the longest
+44 s), so none was owed a run alone. Caught, by operator: a whole statement dropped 18 of 24; "continue;" to
+";" 2 of 2; the statement after an "if (...)" dropped 4 of 4; ": false" to ": true" 0 of 1; "return;" to ";"
+1 of 1; "else if (" to "if (" 1 of 2; a minus dropped 0 of 1; "[0]" to "[1]" 1 of 1.
+
+THE PROBE (576 plays, the nine ways of the sixty-first sweep's probe; its hash was widened for this sweep by
+the bag's `first`, `rallyUntil`, `rallied` and cooldowns): the same hashes with seven of the nine changes as
+without; 216 plays differ with the sites left in the bag, 108 with the rally's end not written. The probe
+makes no ground that is not free, sets no body on the rider's place, has no body leave in a linked card and
+reads no `once`, so it is blind to four of the rows held; the marks and the reading below are what class
+them.
+
+HELD, six (each red with its change alone and for its own reason, MEASURED 9:50:15 PM to 9:50:28 PM on the
+head's tests, the 14 tests of this sweep run with each change: 3, 2, 2, 2, 2 and 2 failed, in the order
+below, the rest green; all 14 green without):
+- play.ts l.477, `clamped`, "floor = d;" dropped. A ring of the Mire Grasp that is moved back stopped no
+  more at the ring before it. The folder's tests move a ring back 20 times, 4 of them a later ring onto its
+  floor, and none caught it: the rings' own lengths lie on one grid of the step (STATED, the card's numbers
+  as the probe printed them), so the walk back meets the ring before it but for the dust of a sum. Held with
+  ground whose edge is as sharp as a number (the rider riding along the ground's x from its nought, no
+  ground free from past one ring to the next ring's own place): the next ring lies on the one before it,
+  plain and veteran, the veteran's third on his second. With the change it lay a step behind ("ring 1, how
+  far ahead of him: expected 0.25000000000000033 to be close to 0.4, received differen").
+- play.ts l.936, `strikeBegins`, the summon's "bag.spots = [];" dropped. The sites stood in the bag after
+  the births. No rule reads them then (the next summon writes them anew in its tell); the state's hash does.
+  Held, the bag's own word ("The sites of the summon under way"): each card that summons, plain and veteran,
+  has sites in its tell and none from the tick its bodies are born.
+- play.ts l.948, `strikeBegins`, "bag.rallyUntil = until;" dropped. The bag's record of the end a rally
+  first laid stood at nought. No rule reads it (the hand's own word at the field: "kept so that the bag's
+  shape stands"); the state's hash does. Held: each card that rallies, plain and veteran, keeps the tick of
+  its Strike's first tick and the rally's own length.
+- play.ts l.981, `groundZone`, the circle's "once: false" with "true". A mark that says `once` is spent by a
+  hit that lands and cleared by a rise of the rider (read: src/sim/rider/index.ts, two lines; not run), and
+  the hand lays the circle of a zone once (`groundZone`, "if (z.hz >= 0) return"): the Solar Standard's zone
+  would link on with no circle on the ground. Held: the circle says it stays, live from the tick it is laid
+  to the zone's own end.
+- play.ts l.1925, `keepBand`, the fallback of the bearing away, "x: -k.fx" with the minus dropped. A keeper
+  of a band on the rider's very place (7 reaches on the folder's tests, none read where she went) did not
+  step against her facing. Held: the Blizzard Caller facing up a diagonal of the ground steps down it.
+- play.ts l.2473, `leave` (the hand's), "bag.first = -1;" dropped. A Dread Champion who left in a Finish
+  linked from his Rush kept the Rush as the card his link began with; of the 356 leavings of the folder's
+  tests none had a link behind it. Held two ways in one test: the bag forgets it at the leaving, and the
+  Finish he next makes alone (ENEMIES-elites.md l.383) lays no cooldown of the Rush anew. The second clause
+  was run alone in a scratch copy, the first taken out: green without the change, 2 failed with it ("the
+  Rush's cooldown as it stood: expected 457 to be 9007199254740991 /"); the copy is removed.
+
+CHANGE NOTHING, three, each STATED by reading and by the probe:
+- play.ts l.100, `bodyOf`, "names.set(id, found);" dropped: a memo; the answer is made anew from the
+  catalogue each time (457 reaches).
+- play.ts l.895, `shatter`, "bag.guard = card.open ? 'down' : 'up';" dropped: the one body that plants a
+  thing, the Chime Caller, holds no card whose Recovery opens him, so his guard is up when the thing breaks
+  and the line writes what stands (up on each of the 12 reaches). The fact is held at the foot (one test; it
+  reads the cards alone and does not hang on the line): were a planter given an open card, it goes red and
+  the line is owed its own test.
+- play.ts l.2106, `playOn`, "} else if (bag.st === 'recover'" with "} if (": the two branches before it end
+  in a tell or in a Recovery that is not over on the tick it begins. Both facts are held already: no
+  Recovery is of no tick ("the forty-eighth sweep") and the Rush's standalone Recovery outlasts its pivot
+  ("the fifth sweep"). Probed: of the 4,804 ends of a Recovery on the folder's tests, none on a tick a
+  branch before it had run.
+
+PICK of the tests (the lead's el32, tests alone; as the sixty-fourth's list): a field of the bag that no
+rule reads and the state's hash does is held to the hand's own word of it (l.936 and l.948 above). To undo:
+the two tests of "what the bag keeps of a summon and of a rally".
+
+The marks of the probes (nine lines of console.log in play.ts for one run of the fast folder, 67 files
+passed with them) were put back by the kept copy, equal by cmp; the probe's file and the scratch copy were
+removed from the folder; nothing of them is committed.
+
+THE LANDING BUILDER: one line at 9:54 PM, the sweep line's new head for his list of the eighth or the ninth
+as his cut falls. MEASURED, this head's tree with the cure's two files laid over it in my checkout for one
+run and put back clean (play.ts equal by cmp, status 0 lines), 9:53:35 PM to 9:54:26 PM: 68 files, 3395
+passed, 0 failed, 1 skipped. Both stand over main caf5e0f39584da7758476ae93e2bed3e05424660 still.
+
+TALLY, sweeps 8 to 65 (ELITES 144's figures and this sweep's): 1,637 changes, 1,324 caught, 2 did not end,
+311 stood: 119 held, 184 change nothing, 8 named and not held; beside them 2 made by hand, held. 1,893 rows.
+
+THE TOOL'S COUNT at seed 66, read on agent/elites-sweep: play.ts 106 changes on 96 lines; none of cards.ts,
+reads.ts, way.ts: every line of those three is drawn for this set.
+
+MAILS: el116 (9:14 PM) to the lead; one to the landing builder (9:54 PM). No call of the API by me since
+5:14 PM. Every git of this head and of this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 144: the sixty-fourth sweep: 3 of 36 stand, one held (the order of the list of whom a zone links), two change nothing; and my answer to the landing builder for the eighth (Dec 11, 2026, 9:13 PM MT, clock read)
 
 THE SIXTY-FOURTH SWEEP. Head: agent/elites-sweep 259b942ad4128fe15720a893eaaf37b5c2c0fc07 (tree 5fd31d63;
