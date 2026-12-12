@@ -38,8 +38,9 @@
 //   and the bed's guards on every such ride.
 // THE VIEWS (the lead's rule of Dec 5, 2026, 7:56 PM MT): the clauses are no clauses of the view, and are
 // ridden at the data's own start and at a view of 1 BY NAME (ZOOM_NONE), on each of the bed's seeds.
-// NOT HELD HERE: a chest with a
-// recipe's choice (the first chest of a first run has none ready); a chest he rides to across the field;
+// HELD IN A FILE OF ITS OWN: a chest with a recipe's choice (the first chest of a first run has none ready:
+// chest-choice-lift-ride.test.ts, whose stage lays one ready).
+// NOT HELD HERE: a chest he rides to across the field;
 // a turn in the last steps before the chest (hand-lift-ride holds the look back under a hand); the revive
 // prompt; what the app says under a chest; a real thumb.
 // No number of the game is typed: the times are settings and the level's row, the ways are the rider's own
