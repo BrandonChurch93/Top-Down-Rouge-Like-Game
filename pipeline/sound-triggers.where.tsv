@@ -210,6 +210,7 @@ hand	B344	Giant Gloam Hound (LA7): gloamhound_growl	bossBeat	enemy_la7_giant_glo
 hand	B345	Giant Gloam Hound (LA7): gloamhound_bound	attackBeat	enemy_la7_giant_gloam_hound|Pounce Chain|strike
 hand	B345	Giant Gloam Hound (LA7): gloamhound_bound	bossBeat	enemy_la7_giant_gloam_hound|B345
 hand	B346	Giant Gloam Hound (LA7): gloamhound_land	bossBeat	enemy_la7_giant_gloam_hound|B346
+hand	B353	Gold-Seam Titan (LA8): titan_grind_step	bossBeat	enemy_la8_gold_seam_titan|B353
 hand	B430	family coin_spill: the Runner spills coins at each fifth of health	bossBeat	*|coins
 hand	B430	family coin_spill: the Runner spills coins at each fifth of health	bossBeat	enemy_la7_hob_horse_thief|B430
 hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la1_giant_gargoyle_hound|B441

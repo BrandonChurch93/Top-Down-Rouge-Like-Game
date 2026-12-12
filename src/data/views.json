@@ -5099,6 +5099,14 @@
           "entryKey": 2
         }
       },
+      "B353": {
+        "cue": "B353",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Gold-Seam Titan (LA8): titan_grind_step",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B403": {
         "cue": "B403",
         "file": "game-plan/sound/cues.tsv",
@@ -5180,7 +5188,8 @@
       "B122",
       "B246",
       "B275",
-      "B613"
+      "B613",
+      "B353"
     ]
   },
   "dropChances": {

@@ -7610,8 +7610,8 @@
   },
   "cueNumbers": {
     "counts": {
-      "cues": 27,
-      "numbers": 28
+      "cues": 28,
+      "numbers": 29
     },
     "cues": {
       "B007": {
@@ -8008,6 +8008,26 @@
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
               "line": 21
+            }
+          }
+        }
+      },
+      "B353": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 665,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\btitan_grind_step at entry key (\\d+)/",
+            "line": 1675,
+            "lines": [
+              1675
+            ],
+            "read": "entry_map/\\btitan_grind_step at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 30
             }
           }
         }

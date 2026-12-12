@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 162,
+      "bossBeat": 163,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -62,7 +62,7 @@
       "enemyKilled.body": 12,
       "enemyKilled.form": 1,
       "enemyKilled.weapon": 6,
-      "enemySpawned.body": 33,
+      "enemySpawned.body": 32,
       "enemySpawned.form": 2,
       "evolved": 1,
       "fieldCleared": 1,
@@ -3057,8 +3057,8 @@
     ],
     "B353": [
       {
-        "key": "enemy_la8_gold_seam_titan",
-        "trigger": "enemySpawned.body"
+        "key": "enemy_la8_gold_seam_titan|B353",
+        "trigger": "bossBeat"
       }
     ],
     "B354": [
