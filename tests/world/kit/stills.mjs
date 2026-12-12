@@ -386,3 +386,11 @@ else if (LAY !== null) console.log(`stills: ${wholeChanged} elements laid by ${p
 else if (WITHOUT !== null) console.log(`stills: ${wholeChanged} elements of ${WITHOUT.join(', ')} left out (${wholeChanged === 0 ? 'NONE: these stills leave nothing out' : 'the tool\'s trial, not a moment of the game'})`);
 else if (WHOLE !== null) console.log(`stills: ${wholeChanged} pieces of ${WHOLE} answered at their whole amount (${wholeChanged === 0 ? 'NONE: these are not stills of a whole fill' : 'the tool\'s trial, not a moment of the game'})`);
 for (const m of missed) console.log(`stills: ${m}`);
+// THE END (KIT 174): the tool ends by an exit of its own when its last line is said. Until then it ended by
+// letting its loop run empty, so any handle that anything left open (a watcher of files in the server of the
+// source, in a plugin, in a library) kept it alive after its work was done: STATED by the second screens helper
+// on his seat, twice, a run alive about 30 minutes after its stills, "an inotify handle open" (Dec 11, 2026);
+// MEASURED here with a watcher held open on purpose (ui_kit.stills_end.test.ts; the red in assets-src/ui-kit/red/,
+// KIT 174). Everything it had to close is closed above, and its turn is given back. The exit waits for the lines
+// to be written out, whatever they are written to.
+process.stdout.write('', () => process.exit(0));
