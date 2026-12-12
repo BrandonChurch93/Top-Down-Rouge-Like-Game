@@ -94,8 +94,15 @@ otherwise; the commit that carries this section adds this file alone. My lists a
   tests/sim/chests, tests/data/land-rule-names, five files of tests/capture, tests/packs, tests/page/boot-mark):
   5 files failed | 451 passed (456); 5 failed | 6270 passed | 48 expected fail | 1 skipped | 1 todo (6325);
   exit 1; 1903.97 s. THE FIVE REDS, none of this row:
-  - tests/doorways/picture-memory, picture-forecast, one-window: the ledger is NOT CURRENT, THE PROBER'S;
-    tests/doorways/rights: the kit builder's rows of ASSETS.md. All four as on the head handed in (81a0b32b).
+  - tests/doorways/picture-memory (l.47), picture-forecast (l.294), one-window (l.217: 415 for 421) and rights
+    (l.22). All four as on the head handed in (81a0b32b). THE NAME, SET RIGHT by the prober's word of 9:11 AM MT
+    (written here 9:13 AM Dec 12, 2026 MT, clock read; ca0f2639 said "NOT CURRENT, THE PROBER'S" with no cause): THE HEAD IS RED
+    IN tests/doorways, four files, FOR SIX PICTURES OF THE KIT that stand in public/assets/ui/kit and in no row
+    of the ledger (bar.bestlord.track.rim.webp, bar.bestlord.track.webp, bar.bestlord.track.well.under.webp,
+    well.art.chosen.well.webp, well.art.locked.well.webp, well.art.well.png), UNTIL THE JOIN THAT LAYS THE KIT'S
+    LINE: the picture record is made by its maker on that join (the lead's pr148 (6), STATED by the prober), not
+    on a line; I make no ledger. So this head rides in no round by itself. rights l.22: the three
+    bar.bestlord.track pictures have no row in ASSETS.md; whose row it is, asked of the kit builder 9:12 AM.
   - tests/app/road-walk.test.ts, 1 failed: `wide, gold and the earned doors`, TestTimeoutError 120000 ms IN THE
     LIST. ALONE on dc26340e (commit 6; no file of src moved since): 16 passed (16), exit 0, 530.65 s, that case
     103,692 ms and the iPad's 102,145 ms of the 120,000 the file allows. The same file had 1 failed in a list
