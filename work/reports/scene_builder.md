@@ -5,6 +5,46 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+
+## O1371, THE PULSE of the lane's entry chevrons (the lead's sc80, sc81; written Friday Dec 11, 2026, 8:35 PM MT, clock read)
+
+Branch lane-chevron-pulse over 4f7a3ba4 (agent/scene-lane-chevron, named, no further commit on it). RED 64cf19346ac32bae3d0ec59ef2f7aa49652b9811, CURE 3b6514f18e34b2d988b6c0575b818782063dca59.
+
+- STATED by the lead (sc80, 8:02 PM): one beat a second; the strength between full and about two thirds by a smooth curve, no change of size or place; Flashing reduced half that depth; Flashing off steady at full; read off the game's clock; tunable 0.8 to 1.2 s. (sc81, 8:21 PM): the three figures lie as named values in src/ui/lane-entry.ts; the strip is the marks painter's, I draw none; my table is taken.
+- STATED by the app's builder (8:10 PM): yes to one argument more in src/app/game.ts and to tests/app/lane-chevron-pulse.test.ts; no clock of the page; the figures not typed in the test.
+- BUILT: src/ui/lane-entry.ts CHEVRON_BEAT_S l.265, CHEVRON_LOW l.268, CHEVRON_LOW_REDUCED l.269, chevronPulse l.274, chevronStrength l.295, chevronsBeating l.314; src/ui/border-danger.ts dangerOnBorder l.88 (the word of Flashing handed last), l.93; src/app/game.ts l.1122 hands core.flashing().
+- MEASURED, each file alone, on my list of 122 lines (md5 ed67a0133a3ac766a8091c4f980ef6f4): the pulse file 10 failed, 8 passed on RED; 18 of 18 on CURE; 10 failed, 8 passed again with the cure off and the mended test. Ten more files exit 0: lane-chevron-kit-look-laid 18, lane-chevron-kit-look-on-page 2, flashing-word 3, gate-marks-meet 4, lane-chevron-ride 2, lord-marker-over-mark 18, small-bar-ride 6, tests/ui border-danger 12, boss-lane-chevron 16, chevron-at-marker 20. Type check alone: exit 0, 0 lines, on RED and on CURE.
+- NOT RUN: whole npm test, build, page check, the three files of tests/world/kit, any picture of the page, this head with the kit builder's KIT 169 (e96cdfc5483841e9215455f012741f1d62d5180f, STATED by him) under it.
+- MANIFEST, rides, pictures: not moved. The state is not written.
+
+THE BEAT, by the test's own reader (60 steps a beat; strength of full):
+
+| step | on | reduced | off |
+| --- | --- | --- | --- |
+| 0 | 1.0000 | 1.0000 | 1.0000 |
+| 5 | 0.9777 | 0.9888 | 1.0000 |
+| 10 | 0.9167 | 0.9583 | 1.0000 |
+| 15 | 0.8333 | 0.9167 | 1.0000 |
+| 20 | 0.7500 | 0.8750 | 1.0000 |
+| 25 | 0.6890 | 0.8445 | 1.0000 |
+| 30 | 0.6667 | 0.8333 | 1.0000 |
+| 35 | 0.6890 | 0.8445 | 1.0000 |
+| 40 | 0.7500 | 0.8750 | 1.0000 |
+| 45 | 0.8333 | 0.9167 | 1.0000 |
+| 50 | 0.9167 | 0.9583 | 1.0000 |
+| 55 | 0.9777 | 0.9888 | 1.0000 |
+| 60 | 1.0000 | 1.0000 | 1.0000 |
+
+PICKS, each with its undo:
+- The beat stands at the lead's one second, not tuned. Undo: CHEVRON_BEAT_S.
+- The curve is one whole cosine over the beat, full at the beat's first step, lowest at its middle (the lead: "a smooth curve"). Undo: chevronStrength.
+- The beat is counted from the clock's nought, not from a lane's telling: every chevron on the screen beats together. Undo: hand the lane's start.
+- The stand-in (no kit handed) beats as the kit's look does: the plan's word is of the chevrons, not of a picture. Undo: beat only after chevronsInKitLook.
+- No word handed, or a word that is neither on nor reduced: steady at full. Undo: hand no word.
+- The strength is the layout's own opacity on the chevron whole (src/ui/layouts.ts l.69), which the painter lays on a thing and all it holds.
+
+WHAT A PLAYER SEES: where a lord's lane comes in from off the screen, the chevron at the border fades to about two thirds and back once a second, in its place and size; with Flashing reduced, or under Reduce Motion, to about five sixths; with Flashing off it stands still. Under Pause, a hand or a chest the beat holds where it is. A working look, not approved.
+
 ## O1371, A LENT ROW: the page lays a lane's entry chevron as the kit's picture (written Friday Dec 11, 2026, 7:37 PM MT, clock read)
 
 Lent by the app's builder (the lead's sa110), the keeper's CURE LOT O1371. One head over main c8fa7029: RED 6f09b0e0, CURE 9adbc2de.
