@@ -14,7 +14,8 @@
 // Comments, strings and regular expressions are blanked first, so a word in a title or a note is no place.
 // WHAT IS A PLACE: a call of the runner's own `describe`, `it`, `test` or `suite` by `.skip`, `.skipIf`,
 // `.runIf`, `.todo` or `.fails` (a `.runIf` is a `.skipIf` by its other name); the same five called on any
-// other name (a test's own context, `ctx.skip()`, or a name a file gave the runner's); and a test whose
+// other name (a test's own context, `ctx.skip()`, a name a file gave the runner's, or a name reached through
+// another, `now.ctx.skip()`: the whole chain is how the place is called); and a test whose
 // settings name `skip`, `todo` or `fails`. A place is counted once where it is written: a test that a loop
 // makes many times, or a name that many tests are made by, is one place, so these counts are not the
 // runner's counts of tests.
@@ -213,9 +214,11 @@ export function skipsIn(text, file) {
     add(m.index, m[3], `${m[1]}${m[2]}.${m[3]}`, titleAfter(m.index + m[0].length, m[3] === 'skipIf' || m[3] === 'runIf'));
   }
   // Any other name, called by one of the five words: a test's own context, or a name given to the runner's.
-  for (const m of code.matchAll(new RegExp(`(?<![\\w$.])(${NAME})\\.(${KINDS})\\s*\\(`, 'g'))) {
-    if (SKIPS.runners.includes(m[1])) continue;
-    add(m.index, m[2], `${m[1]}.${m[2]}`, titleAfter(m.index + m[0].length - 1, m[2] === 'skipIf' || m[2] === 'runIf'));
+  // The name may be reached through another (`now.ctx.skip()`, `held?.ctx.skip()`): the whole chain is the name.
+  // A chain that begins with one of the runner's own names is the first search's, and is not counted twice.
+  for (const m of code.matchAll(new RegExp(`(?<![\\w$.])(${NAME}(?:\\??\\.${NAME})*)\\??\\.(${KINDS})\\s*\\(`, 'g'))) {
+    if (SKIPS.runners.includes(m[1].split(/\??\./)[0])) continue;
+    add(m.index, m[2], m[0].slice(0, m[0].search(/\s*\($/)), titleAfter(m.index + m[0].length - 1, m[2] === 'skipIf' || m[2] === 'runIf'));
   }
   // A test or group whose settings name skip, todo or fails: `it('title', { skip: ... }, ...)`.
   for (const m of code.matchAll(new RegExp(`(?<![\\w$.])(${RUNNERS})((?:\\.${NAME})*)\\s*\\(\\s*[^,(){}]*,\\s*\\{[^{}]*?\\b(skip|todo|fails)\\s*:`, 'g'))) {
