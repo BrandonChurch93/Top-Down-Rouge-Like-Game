@@ -4033,7 +4033,7 @@
       "hold": "run"
     },
     "icon.chevrons.danger": {
-      "file": "kit/icon.chevrons.danger.webp",
+      "file": "kit/icon.chevrons.danger.png",
       "size": [
         134,
         102
@@ -4060,7 +4060,7 @@
         "found_banner",
         "land_rules"
       ],
-      "hold": "menus"
+      "hold": "run"
     },
     "icon.close": {
       "file": "kit/icon.close.png",
