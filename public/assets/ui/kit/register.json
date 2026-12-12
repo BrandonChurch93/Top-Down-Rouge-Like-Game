@@ -7472,24 +7472,24 @@
     "plate.boss_name": {
       "file": "kit/plate.boss_name.png",
       "size": [
-        126,
-        106
+        1021,
+        147
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 126,
-        "h": 106
+        "w": 1021,
+        "h": 147
       },
       "kind": "plate",
       "caps": [
-        31,
-        31
+        43,
+        43
       ],
-      "run": 64,
+      "run": 935,
       "clear_from": [
-        31,
-        31
+        42,
+        42
       ],
       "status": "not approved",
       "bound": "KIT 105. THE NAME PLATE OF THE BOSS'S BAR WITH A LARGER LIT FACE, CUT IN: a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 7, 2026, 9:17 AM MT, an offer on a sheet: the plate with a larger lit share at the same outer height; his ruling of 10:39 AM MT after his look at the sheet of KIT 104, aedb268d: \"YES, height 261 as offered: cut it in as ONE sha over the main c1274b26 (it takes the kept plates place, with its row of the part edges), for the round after T57. Still a working picture, NOT approved. The studs 39.1 percent smaller and the double rim stay named in your report as faults that stay\"). No tool's take and nothing generated, painted or stretched: the kept plate (its `take` here, the record's own picture under original/, which stays as it came and is what the row held before, `record_row`) with rows of its own flat face laid in by assets-src/ui-kit/lit/make.py by the numbers of lit/cut.json (height 261); every px is a px of the same column of the kept plate, so its ends, its run and the columns of its studs are the kept plate's (`caps` here as the record's row has them; `run` and `clear_from` carried from the record's row by pipeline/art/ui_kit.mjs, CUT_ANEW_KEEPS). Laid at the same outer height it shows its rims, its ends and its studs 39.1 percent smaller than the kept plate and its rim reads double: FAULTS THAT STAY, by the same ruling. The two-line plate `plate.boss_name.tall` stays made of the kept plate. No layout is touched.",
@@ -7510,8 +7510,8 @@
         "sha256": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8"
       },
       "face_inset": [
-        12,
-        13
+        17,
+        18
       ],
       "trimmed": {
         "from": [
@@ -7519,13 +7519,12 @@
           261
         ],
         "of": "assets-src/ui-kit/lit/plate.boss_name.lit.not_approved.png",
-        "scale": 0.4061302681992337,
+        "scale": 0.55965020034512,
         "widest": {
-          "window": "3840 x 2160",
-          "layout": "boss_bar/bar_dread_computer",
+          "window": "1290 x 2796",
+          "layout": "boss_bar/bar_giant_upright_phone",
           "how": "composed"
         },
-        "short": 64,
         "before": {
           "caps": [
             75,
@@ -7537,7 +7536,7 @@
             74
           ]
         },
-        "says": "made of 1809 x 261 px at 126 x 106: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 1809 x 261 px at 1021 x 147: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/redraw/plate.boss_name.png",
       "asked_by": [

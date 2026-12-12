@@ -1537,8 +1537,8 @@
     },
     {
       "file": "kit/plate.boss_name.png",
-      "bytes": 14733,
-      "sha256": "f599d16955a35e4f809fe2a408154d53993520eb99ef8cd6df9fcf6038fe058e",
+      "bytes": 121654,
+      "sha256": "ba9b18a675079cd3b97111ab134ef6cfbc453b5c745bc4e1ad6346be12a689c1",
       "hold": "run"
     },
     {
@@ -1669,8 +1669,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 402753,
-      "sha256": "79ef6e39cf8364baa97245d9ce2b32dcd710084acec8e5e756bafa3c78d2d249"
+      "bytes": 402647,
+      "sha256": "4d38c7cdbb576c2593d54f6941b73bed68283aed025b85c3c309f90fb1ea8b51"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -4067,8 +4067,8 @@
       "sheet": 217,
       "x": 0,
       "y": 0,
-      "w": 126,
-      "h": 106,
+      "w": 1021,
+      "h": 147,
       "from": [
         "assets-src/ui-kit/original/redraw/plate.boss_name.png"
       ]
