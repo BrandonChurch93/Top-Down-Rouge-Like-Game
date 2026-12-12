@@ -13,6 +13,7 @@ import type { Family } from '../window-rule';
 import { nameOf } from '../words';
 import { saveA } from './fixtures/account';
 import type { Carried, SavedRun } from './fixtures/account';
+import { clearBadge } from './main_menu';
 import type { Step } from '../road';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
@@ -22,7 +23,14 @@ export const screens = ['resume_panel'] as const;
 /** A saved run this build cannot read (exact rules H9): no value of it is shown. */
 export const UNREADABLE = 'unreadable';
 /** What the panel shows: the wallet and the level that is open (the menu behind), and the saved run. */
-export interface ResumeView { wallet: number; open: { land: string; level: number }; run: SavedRun | typeof UNREADABLE; discarding?: boolean; named?: string }
+export interface ResumeView {
+  wallet: number; open: { land: string; level: number }; run: SavedRun | typeof UNREADABLE; discarding?: boolean; named?: string;
+  /**
+   * Whether the Store holds a new thing, as the Main behind the panel says it (src/ui/binders/main_menu.ts
+   * `fresh`): false takes the gold NEW off the copy of the menu behind; not given, the file stands as composed.
+   */
+  fresh?: boolean;
+}
 
 /**
  * The view shown until the save exists. PICK (research/round7/compose/list/SCREENS-menus.md l.69, "Save A
@@ -353,6 +361,9 @@ function nameTile(elements: LayoutElement[], named: string | undefined, room: Ro
 export function show(elements: LayoutElement[], view: ResumeView, room?: Room): void {
   setText(named(elements, 'wallet'), count(view.wallet));
   setVars(elements, 'menu.main.land_line', { land: landOf(view.open.land), level: view.open.level });
+  // LINES LENT BY G3, 4:37 AM Dec 12, 2026, row O3065 (V1's red 49bf7623404a558164968082070a3a0161a85059): the menu
+  // behind the panel wears the gold NEW only where the Main it was opened from wears it (LR430 (2), (3)).
+  if (view.fresh === false) clearBadge(elements);
   const run = view.run;
   // A run this build cannot read shows no value of the run (exact rules H9): the file's reason stands as it is.
   if (run === UNREADABLE) return;
