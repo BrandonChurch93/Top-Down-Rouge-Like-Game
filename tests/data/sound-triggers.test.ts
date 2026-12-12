@@ -286,15 +286,18 @@ describe('the sound triggers', () => {
   // Charge"): the card's own tell comes once for the whole card, at its first lane, so no beat of the card is the
   // cue's moment. The simulation tells the lane's moment by the cue, and the cue holds that one line and no beat of
   // the card (the same ask, the keeper's row O3278). Until the simulation says the moment, the cue is silent there.
+  // The plan writes the same moment in a second way, "the second tell of B4 Twin Charge" (the Ogre's maul whirl,
+  // B019: the tell between the two runs; the keeper's row O3293, the bosses' builder's ask).
   const AT_ONE_LANE_OF_A_CARD: readonly { row: string; id: string }[] = [
     { row: 'O3278', id: 'B288' },
+    { row: 'O3293', id: 'B019' },
   ];
   it.each(AT_ONE_LANE_OF_A_CARD)('starts the boss cue $id, whose row names one lane of a card, at that moment told by the cue and at no beat of the card (row $row)', ({ id }) => {
     const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
     const bosses = (views as unknown as { bossSignatures: { bosses: Record<string, { shown: string }> } }).bossSignatures.bosses;
     const bodies = Object.keys(bosses).filter((body) => cue[id]!.name.startsWith(`${bosses[body]!.shown} (`));
     expect(bodies.length, `${id}: the boss of the cue's name`).toBe(1);
-    expect(cue[id]!.plays_when, `${id}: one lane of a card`).toMatch(/\btell of the (?:first|second) lane of (?:B|M|Bo|S|W|R|G)\d /);
+    expect(cue[id]!.plays_when, `${id}: one lane of a card`).toMatch(/\b(?:tell of the (?:first|second) lane|the (?:first|second) tell) of (?:B|M|Bo|S|W|R|G)\d /);
     const lines = soundTriggerLines(id);
     expect(lines.map((l) => l.trigger), id).toEqual(['bossBeat']);
     expect(lines[0]!.key, id).toBe([bodies[0]!, id].join(SOUND_KEY_JOIN));
@@ -333,5 +336,31 @@ describe('the sound triggers', () => {
     const lines = soundTriggerLines(id);
     expect(lines.map((l) => l.trigger), id).toEqual(bodies.map(() => 'bossBeat'));
     expect(lines.map((l) => l.key), id).toEqual(bodies.map((body) => [body!, id].join(SOUND_KEY_JOIN)));
+  }, READS_MADE_DATA_MS);
+
+  // The shared sound of a boss or giant that comes in through its land's ring wall. The plan gives it to "a body
+  // that comes through the wall and names no entry sound" (game-plan/SOUND.md, the cue's own row; its part 5.4: "A
+  // body that steps in over the ring, or through a thing it grew, plays no shared sound"), and the plan's map lays
+  // every such card under the cue, marking with the words "[its own]" the bodies whose entry is their own. The cue
+  // starts at the ring's locking for each card the map does not mark, in the map's order, and for none it marks
+  // (the keeper's row O3297; the lead's cm224 (4) to the core math's builder). The cue is named here by the keeper's
+  // row; every card is read from the map.
+  const SHARED_ENTRY: readonly { row: string; id: string }[] = [{ row: 'O3297', id: 'B001' }];
+  it.each(SHARED_ENTRY)('starts the shared entry sound $id for the cards the plan\'s map lays under it and does not mark as their own, and for none it marks (row $row)', ({ id }) => {
+    const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
+    expect(cue[id]!.plays_when, id).toMatch(/\bnames no entry sound\b/);
+    const map = readFileSync(join(process.cwd(), prov.map), 'utf8').split('\n').map((row) => row.split('\t'));
+    const members = map.filter((row) => row[1] === 'member' && (row[5] ?? '').split(/[ ,;]+/).includes(id)).map((row) => row[0]!);
+    // A member is a card's shown name, its land in brackets and, after it, what the map says of its entry.
+    const card = (thing: string): string => thing.replace(/\s*\(LA\d+\).*$/, '');
+    for (const thing of members) expect(card(thing), `${id}: the card of "${thing}"`).not.toBe(thing);
+    const own = members.filter((thing) => /\(LA\d+\) \[its own\]/.test(thing));
+    const shared = members.filter((thing) => !own.includes(thing));
+    expect(own.length, `${id}: the cards the map marks as their own`).toBeGreaterThan(0);
+    expect(shared.length, `${id}: the cards the map leaves the shared sound`).toBeGreaterThan(0);
+    const lines = soundTriggerLines(id);
+    for (const thing of own) expect(lines.some((l) => l.key === card(thing)), `${id}: ${card(thing)} is marked as its own`).toBe(false);
+    expect(lines.map((l) => l.trigger), id).toEqual(shared.map(() => 'ringLocked'));
+    expect(lines.map((l) => l.key), id).toEqual(shared.map(card));
   }, READS_MADE_DATA_MS);
 });

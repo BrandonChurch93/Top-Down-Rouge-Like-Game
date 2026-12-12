@@ -33,9 +33,9 @@
       "app.stablePick": 9,
       "app.taskDone": 1,
       "app.weaponRevealed": 1,
-      "attackBeat": 613,
+      "attackBeat": 612,
       "auraEnded": 1,
-      "bossBeat": 143,
+      "bossBeat": 144,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2193,
+    "lines": 2183,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -659,46 +659,6 @@
       {
         "key": "Giant Dawn Lancer",
         "trigger": "ringLocked"
-      },
-      {
-        "key": "Brigand Quarrelmaster",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Giant Gargoyle Hound",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Hollow Sentinel",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Reliquary Hart",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Giant Snow Stalker",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Lantern Courtier",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Hollow Herald",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Giant Redcap Cutthroat",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Giant Gloam Hound",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Arbiter of Rays",
-        "trigger": "ringLocked"
       }
     ],
     "B002": [
@@ -957,8 +917,8 @@
     ],
     "B019": [
       {
-        "key": "enemy_la1_siege_breaker_ogre|Twin Charge|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la1_siege_breaker_ogre|B019",
+        "trigger": "bossBeat"
       }
     ],
     "B020": [

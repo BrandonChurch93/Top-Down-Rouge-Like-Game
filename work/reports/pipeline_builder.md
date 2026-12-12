@@ -2,6 +2,34 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3293: the Ogre's maul whirl B019 is told by a moment of its own, the data's half (Dec 12, 2026, 12:17 AM MT)
+
+Row O3293 of the keeper (the lead's bb92 (1); the bosses' builder's ask of Dec 11, 11:52 PM MT; floor reader 5's red `tests/lands/la1/maul-whirl-second-tell.test.ts`, not in my store). Branch `agent/pipeline_builder-o3293-whirl`, over O3297's head 64192e43 (the stack: O3277, O3278, O3281, O3297, this).
+
+- THE PLAN: `game-plan/sound/cues.tsv` l.331, "Dread form, the second tell of B4 Twin Charge (1.1 s, between the two runs)": one lane of a card, as B288 (O3278).
+- BEFORE: `attackBeat enemy_la1_siege_breaker_ogre|Twin Charge|tell`, asked at both lanes' tells. AFTER: `bossBeat enemy_la1_siege_breaker_ogre|B019` alone. counts.lines 2183 (as before), bossBeat 143 to 144, attackBeat 613 to 612.
+- RED FIRST: `tests/data/sound-triggers.test.ts`, B019 in the table B288 stands in; the test reads the plan's second wording of the moment (l.297 of the file: the pattern gains "the (first|second) tell of"). 1 failed of 17, then 17 of 17.
+- THE CURE: one `hand` row, `pipeline/sound-triggers.where.tsv` l.179. UNDO: the row out, `node pipeline/data.mjs`.
+- THE MAKER (`tests/sound/gen/pairing-gen.ts`, its owner's YES of 12:01 AM): one row B019 in BY_HAND after B288's, that row alone.
+- THE OTHER HALF is the bosses' builder's: 'B019' said beside 'B288' where the second lane is told. Until it stands the maul whirl plays nowhere, so this head lands WITH his line or after it.
+- MADE ANEW: `src/data/sound-triggers.json`, its provenance, `src/data/MANIFEST.json`; the data set moves. `pipeline/README.md`: B019 in the section of O3277, O3278, O3281.
+- CHECKS: data --check 0; node tests 491 of 491 for the committed tree; tsc 0; vitest of `tests/data`, `tests/sound` and 16 named files of `tests/sim/boss` and `tests/lands/la7`: 190 files, 188 passed; 1,840 tests, 3 failed, 1 todo. The 3: `tests/sound/pairing.test.ts` 2 of 9 on B283 alone (after the maker's row), `tests/sound/owed.test.ts` 1 of 133 (the lines that wait on a sender, B019's among them now).
+- NOT RUN: the whole list, `tests/world`, `tests/ui`, `tests/lands/la1` (not on this seat), stored rides.
+
+## O3297: the shared entry sound B001 leaves the ten cards the map marks as their own (Dec 11, 2026, 11:59 PM MT)
+
+Row O3297 of the keeper (the lead's pm298 (c); the core math's builder's LAND-7 70, cm224 (4)). Branch `agent/pipeline_builder-o3297-own`, over O3281's head 631d6506 (the stack: O3277, O3278, O3281, this).
+
+- THE PLAN: B001 is "for a body that comes through the wall and names no entry sound" (`game-plan/sound/cues.tsv` l.313; `game-plan/SOUND.md` l.584, l.150). The map lays 48 cards under it (`game-plan/sound/coverage.tsv` l.1644 to l.1691) and marks ten `[its own]` (l.1682 to l.1691).
+- BEFORE: 48 lines `ringLocked <card>`, the ten with them. AFTER: 38 lines, the map's order, no key changed, none added. `src/data/sound-triggers.json` counts.lines 2193 to 2183.
+- RED FIRST: `tests/data/sound-triggers.test.ts`, one test more (16 in the file), 1 failed of 16 before the cure, 16 of 16 after. It reads the members and the mark from the map; no card is typed.
+- THE CURE: 38 `hand` rows in `pipeline/sound-triggers.where.tsv` (l.135 to l.172). PICK: by hand, held to the map by the test, because a cue's hand rows stand in place of its lines and the reader of the shared entry knows no mark (the reader was not opened: `pipeline/lib` rests but for O35 and O2004). UNDO: the 38 rows out, `node pipeline/data.mjs`. The lasting form (the reader leaves a marked member out) is OWED, not begun.
+- THE MAKER (`tests/sound/gen/pairing-gen.ts`, the core math's builder's, his YES of 11:44 PM): B001's branch leaves out the members the map marks; that branch alone.
+- MADE ANEW: `src/data/sound-triggers.json`, `src/data/provenance/sound-triggers.json`, `src/data/MANIFEST.json` (`node pipeline/data.mjs`); the data set moves, so stored rides are refused on this head until the landing. `pipeline/README.md`: a section of its own.
+- CHECKS: `node pipeline/data.mjs --check` 0; `node --test pipeline/tests/` 491 of 491 for the committed tree; `npx tsc --noEmit` 0; vitest of `tests/data`, `tests/sound` and the 25 test files of `tests/sim`, `tests/lands`, `tests/app` that name `ringLocked`: 199 files, 197 passed; 1,676 tests, 3 failed, 28 skipped. The 3 are the ones the stack carries (B283 alone: `tests/sound/pairing.test.ts` 2 of 9, `tests/sound/owed.test.ts` 1 of 133), none of this row.
+- NOT RUN: the whole list, `tests/world`, `tests/ui`, stored rides. Eleven ride reports under `tests/lands/*/rides/` name B001 (other owners' files, not touched).
+- WHAT A PLAYER HEARS: no wall burst at the ring's locking of the ten. Their own entry sounds are other cues (O3296 and after).
+
 ## Dec 11, 2026, 11:33 PM MT: the growl (B344) and the family's three pants (B441) of a Pounce Chain's Tell leave the card's tell beat for a moment of their own, once a Chain (O3281). THE DATA SET MOVES. NO GROWL AND NO PANTS ON FIVE GIANTS UNTIL THE SENDER STANDS: it lands with the bosses' builder's line or after it. The snarl is not touched.
 
 **Why.** STATED (the keeper, 11:11 PM MT; the core math's builder, 11:15 PM MT; floor reader 5's test `tests/lands/la1/pounce-tell-pants.test.ts`, read here from his commit ced8ce36, not run): the card G2 writes one sound for the Tell, the loop says the card's tell beat as each lane of a Chain is shown, and the data paired both cues with that beat, so each was asked once a lane. The pick of the two of us: the data's half, as O3277. That the two are once a Chain is the core math's builder's MARKED PICK; the lead's word on it is not yet given. The giants' snarls (B069 of Land 1) stay as they are: a question at the lead, by the keeper.
