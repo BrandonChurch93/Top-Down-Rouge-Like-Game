@@ -188,9 +188,10 @@ export function outriderRibbon(facts: OutriderFacts = outriderFacts()): (item: O
       for (const q of pieces) sink.add('box', q.x, q.y, q.len, facts.ribbonL, q.rot, p.gold, 1);
     }
     // The pennant: its staff, a bar across the staff's top, and the cloth hung from the bar, its point down.
+    // It is laid with or without a ribbon: an item whose standard's foot is no number still carries its pennant.
     // A first form, a cloth flying level from the staff's top away from the standard, stood in the ribbon's own
     // line at its end and the two read as one arrow from the Khan (kit/FAULTS.md, one thing reads as another)
-    // on the sheet of Dec 11, 2026, 7:07 PM MT, and was dropped for this one. A `tri` is as long as its first
+    // on the painter's first sheet of Dec 11, 2026, and was dropped for this one. A `tri` is as long as its first
     // scale from its foot to its point and as broad as its second at its foot (src/scenes/level/shapes.ts).
     const staff = item.size * (OUTRIDER.staffTop - OUTRIDER.staffFoot);
     if (staff > 0) sink.add('box', item.x, item.y - item.size * (OUTRIDER.staffTop + OUTRIDER.staffFoot) / 2, staff, facts.ribbonL * OUTRIDER.wood, -HALF_TURN / 2, p.dark, 1);
