@@ -379,3 +379,69 @@ describe('row 2 of the sweep of edge-fade.ts: a fade through a sink that cuts ne
     ]);
   });
 });
+
+describe('row 4 of the sweep of edge-fade.ts: a join of two round pieces, and a narrower stroke that reaches into it', () => {
+  // THE FILE'S HEAD, SEVERAL JOINS, AND ROUND SIDES: "a round piece of a narrower stroke may reach beyond the
+  // band's at a join as a straight one does, and what it reaches is laid the same way: ... with a faded one
+  // as a sector at the join's strength."
+  // THE SCENE, about CX, CY, every way turned by TH: two parts of one ring (outer radius 10, inner 9.8), the
+  // first from the way -1 to -0.01, the second from 0.01 to 1; between their ends one triangle (its base under
+  // the first's end, its point on the second's). The dark stroke is the band's; the pale one is the ring's
+  // outer half (from 9.9 to 10) and reaches 0.006 further round into the join at either side.
+  const CX = 2;
+  const CY = -1;
+  const TH = 0.7;
+  const DARK = 0x111111;
+  const PALE = 0xeeeeee;
+  const REACH = 0.006;
+  const part = (lay: Parameters<Parameters<typeof recorded>[0]>[0], from: number, to: number, share: number): void => lay('sector', CX, CY, 10, 10, TH + (from + to) / 2, (to - from) / 2, share);
+  const kite = (lay: Parameters<Parameters<typeof recorded>[0]>[0], long: number, wide: number): void => lay('tri', CX + 9.9 * Math.cos(TH), CY + 9.9 * Math.sin(TH), long, wide, TH + Math.PI / 2);
+  const BAND = recorded((lay) => {
+    part(lay, -1, -0.01, 0.98);
+    kite(lay, 0.2, 0.3);
+    part(lay, 0.01, 1, 0.98);
+  });
+  const PALE_LAID = recorded((lay) => {
+    part(lay, -1, -0.01 + REACH, 0.99);
+    kite(lay, 0.1, 0.15);
+    part(lay, 0.01 - REACH, 1, 0.99);
+  });
+  const TWO: FadeStroke[] = [{ colour: DARK, laid: BAND }, { colour: PALE, laid: PALE_LAID }];
+  /** A square box 0.1 to each side, its middle on the join's way at the radius `r`. */
+  const boxAt = (r: number): LaidBox => ({ x0: CX + r * Math.cos(TH) - 0.1, y0: CY + r * Math.sin(TH) - 0.1, x1: CX + r * Math.cos(TH) + 0.1, y1: CY + r * Math.sin(TH) + 0.1 });
+  const ask = (...boxes: LaidBox[]): FadeAsk => ({ boxes, length: 1, pad: 0.01, lap: 0, steps: 3 });
+
+  it('no box: both strokes as they came', () => {
+    const { ok, calls } = laying(BAND, TWO, ask());
+    expect(ok).toBe(true);
+    expect(calls).toEqual([...BAND.map((l) => [l.shape, l.x, l.y, l.sx, l.sy, l.rot, DARK, 1, l.p0, l.p1]), ...PALE_LAID.map((l) => [l.shape, l.x, l.y, l.sx, l.sy, l.rot, PALE, 1, l.p0, l.p1])]);
+  });
+
+  it('a box beside the join, outside the ring: each stroke\'s triangle at ONE strength, and the pale stroke\'s reach round into the join as two sectors of its own breadth at that strength', () => {
+    const { ok, calls } = laying(BAND, TWO, ask(boxAt(10.4)));
+    expect(ok).toBe(true);
+    const join = calls.filter((c) => c[0] === 'tri');
+    expect(join.map((c) => [c[3], c[4], c[6]])).toEqual([[0.2, 0.3, DARK], [0.1, 0.15, PALE]]);
+    const strength = join[0]![7];
+    expect(strength).toBeGreaterThan(0.05);
+    expect(strength).toBeLessThan(0.5);
+    expect(join[1]![7]).toBe(strength);
+    // What is laid at the join's strength besides the triangles: the two reaches, each a sector about the ring's middle,
+    // of the pale stroke's radius and its inner share, from the band's end to the stroke's own.
+    const reach = calls.filter((c) => c[0] === 'sector' && Math.abs((c[8] ?? 0) - REACH / 2) < 1e-9);
+    expect(reach.map((c) => [c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], c[9]])).toEqual([
+      [CX, CY, 10, 10, expect.closeTo(TH - 0.01 + REACH / 2, 12), PALE, strength, expect.closeTo(REACH / 2, 12), expect.closeTo(0.99, 12)],
+      [CX, CY, 10, 10, expect.closeTo(TH + 0.01 - REACH / 2, 12), PALE, strength, expect.closeTo(REACH / 2, 12), expect.closeTo(0.99, 12)],
+    ]);
+    // Nothing of the dark stroke is so short a sector, and no box stands in for a reach.
+    expect(calls.filter((c) => c[6] === DARK && c[0] === 'sector' && (c[8] ?? 1) < 0.01)).toEqual([]);
+    expect(calls.filter((c) => c[0] === 'box' && c[7] === strength && Math.abs(Math.abs(c[3]) - REACH) < 1e-6)).toEqual([]);
+  });
+
+  it('a box in the join: no triangle and no reach', () => {
+    const { ok, calls } = laying(BAND, TWO, ask(boxAt(9.9)));
+    expect(ok).toBe(true);
+    expect(calls.filter((c) => c[0] === 'tri')).toEqual([]);
+    expect(calls.filter((c) => c[0] === 'sector' && Math.abs((c[8] ?? 0) - REACH / 2) < 1e-9)).toEqual([]);
+  });
+});
