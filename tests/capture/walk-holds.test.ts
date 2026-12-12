@@ -19,6 +19,27 @@ import { at } from '../../tools/lib.mjs';
 const READ_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: READ_LIMIT_MS, hookTimeout: READ_LIMIT_MS });
 
+/**
+ * The walk's hand on a list (the cure of O1743, Dec 12, 2026), read loosely by name so that the cases above ride
+ * on a tree that has no hand yet: a name the tools do not give is no function here, and its case alone fails.
+ */
+type Ask = { name: string; key: string; units: number };
+type ListNow = { name: string; at: number; over: number; axis?: string; x?: number; y?: number; width?: number; height?: number };
+type Turned = { name: string; from: number; to: number; end?: boolean };
+type Hand = { brought: Turned[]; stood: Turned[]; absent: string[]; missed: { name: string; from: number; to: number; at: number | null }[] };
+type Door = { lists(): Promise<ListNow[]>; turn(list: ListNow, by: number): Promise<void> };
+type HandLine = { lists?: { name: string; to: number; end?: boolean }[]; listsAbsent?: string[] };
+const hands = (await import('../../tools/lib/walk-list.mjs')) as unknown as {
+  listAsksOf(layout: unknown): Ask[]; listAsks(file: string): Ask[]; PLACE_NEAR_PX: number;
+  placeAsked(list: { over: number }, units: number, scale: number): { want: number; end: boolean };
+  bringLists(door: Door, asks: { name: string; units: number }[], scale: number): Promise<Hand>;
+  putBack(door: Door, hand: Hand): Promise<string[]>;
+  handLine(hand: Hand): HandLine; handCounts(stills: HandLine[]): { brought: number; absent: number };
+};
+const pages = (await import('../../tools/lib/game-page.mjs')) as unknown as {
+  wheelDoor(page: { evaluate(f: (given?: unknown) => unknown, given?: unknown): Promise<unknown> }, session: { send(method: string, params: Record<string, unknown>): Promise<unknown> }): Promise<Door | null>;
+};
+
 const names = layoutNames();
 const [firstPct] = names.textPcts;
 const [windowA] = windowNames() as [string];
@@ -142,5 +163,198 @@ describe('the walk\'s record of a moment that shows nothing of its own', () => {
     const page = contactSheet(walk);
     expect(page).toContain(`codex_bestiary / grid_scrolled<br>made up: no kind named by its layout file. the page did not say whether fixed. Its layout file holds ${FILE_HOLDS.scroll}. THE SAME PICTURE, byte for byte, as ${grid.file}`);
     expect(page).toContain('codex_bestiary / grid<br>made up: no kind named by its layout file. the page did not say whether fixed</figcaption>');
+  });
+});
+
+describe('the place a layout file asks of a list', () => {
+  const [down, across] = SCROLL_KEYS as [string, string];
+
+  it('names each list a layout moves by its name, the key and the file\'s figure, at any depth, in the file\'s order, and none for nothing or a word', () => {
+    expect(hands.listAsksOf({})).toEqual([]);
+    expect(hands.listAsksOf({ elements: [{ name: 'a list', clip: 'y' }, { name: 'at its top', [down]: 0, [across]: 0 }, { name: 'a word', [down]: 'far' }] })).toEqual([]);
+    const deep = { elements: [{ name: 'page', children: [{ name: 'tiles', rows: [{ name: 'a row', [across]: 3 }] }, { name: 'a list', [down]: 7 }] }, { name: 'both', [down]: 2, [across]: 5 }] };
+    expect(hands.listAsksOf(deep)).toEqual([{ name: 'a row', key: across, units: 3 }, { name: 'a list', key: down, units: 7 }, { name: 'both', key: down, units: 2 }, { name: 'both', key: across, units: 5 }]);
+  });
+
+  it('names one of every file of the tree that holds a list moved, each by a name, and none of any other', () => {
+    const moved = files.filter(([file]) => fileHolds(file).includes(FILE_HOLDS.scroll));
+    expect(moved.length).toBeGreaterThan(0);
+    for (const [file] of files) {
+      const asks = hands.listAsks(file);
+      expect(asks.length > 0, file).toBe(fileHolds(file).includes(FILE_HOLDS.scroll));
+      for (const ask of asks) {
+        expect(typeof ask.name === 'string' && ask.name.length > 0, `${file}: a list moved has no name the page could give`).toBe(true);
+        expect(SCROLL_KEYS).toContain(ask.key);
+        expect(Number.isFinite(ask.units) && ask.units !== 0, file).toBe(true);
+      }
+    }
+    // The row's own moment: the Bestiary's scrolled grid asks one list, its plain grid none.
+    const of = (moment: string): string[] => names.families.map((family: string) => layoutFile('codex_bestiary', moment, family, firstPct!, names)).filter((file: string) => existsSync(at(file)));
+    for (const file of of('grid_scrolled')) expect(hands.listAsks(file).length, file).toBeGreaterThan(0);
+    for (const file of of('grid')) expect(hands.listAsks(file), file).toEqual([]);
+  });
+
+  it('lays the figure by the window\'s scale, never before the list\'s top and never past its end, and says where the file asks more than the list can move', () => {
+    const list = { over: 100 };
+    expect(hands.placeAsked(list, 10, 2)).toEqual({ want: 20, end: false });
+    expect(hands.placeAsked(list, 50, 2)).toEqual({ want: 100, end: false });
+    expect(hands.placeAsked(list, 51, 2)).toEqual({ want: 100, end: true });
+    expect(hands.placeAsked(list, -4, 2)).toEqual({ want: 0, end: false });
+    expect(hands.placeAsked({ over: 0 }, 1, 1)).toEqual({ want: 0, end: true });
+    expect(hands.PLACE_NEAR_PX).toBeGreaterThan(0);
+    expect(hands.PLACE_NEAR_PX).toBeLessThan(1);
+  });
+});
+
+describe('the walk\'s hand on the lists of a page', () => {
+  /**
+   * A page of the test's own: lists that move by the turn given, never past their ends; `tied` names lists that
+   * move as one (the windows of one map); `stuck` names lists no turn moves; every reading and turn is noted.
+   */
+  const fakeDoor = (lists: ListNow[], more: { tied?: string[]; stuck?: string[] } = {}): Door & { said: string[]; now: ListNow[] } => {
+    const now = lists.map((l) => ({ ...l }));
+    const said: string[] = [];
+    return {
+      said, now,
+      lists: async () => { said.push('lists'); return now.map((l) => ({ ...l })); },
+      turn: async (list, by) => {
+        said.push(`turn ${list.name} ${by}`);
+        const moved = more.tied?.includes(list.name) ? now.filter((l) => more.tied!.includes(l.name)) : now.filter((l) => l.name === list.name);
+        for (const l of moved) if (!more.stuck?.includes(l.name)) l.at = Math.min(l.over, Math.max(0, l.at + by));
+      },
+    };
+  };
+
+  it('brings each list asked to its place by one turn of what is wanting, read anew before it, and says what it did', async () => {
+    const door = fakeDoor([{ name: 'rows', at: 0, over: 100 }, { name: 'tabs', at: 30, over: 40 }, { name: 'short', at: 0, over: 10 }]);
+    const hand = await hands.bringLists(door, [{ name: 'rows', units: 20 }, { name: 'tabs', units: 5 }, { name: 'none such', units: 9 }, { name: 'short', units: 8 }], 2);
+    expect(door.said).toEqual(['lists', 'turn rows 40', 'lists', 'lists', 'turn tabs -20', 'lists', 'lists', 'lists', 'turn short 10', 'lists']);
+    expect(hand).toEqual({ brought: [{ name: 'rows', from: 0, to: 40 }, { name: 'tabs', from: 30, to: 10 }, { name: 'short', from: 0, to: 10, end: true }], stood: [], absent: ['none such'], missed: [] });
+    expect(door.now.map((l) => l.at)).toEqual([40, 10, 10]);
+    expect(hands.handLine(hand)).toEqual({ lists: [{ name: 'rows', to: 40 }, { name: 'tabs', to: 10 }, { name: 'short', to: 10, end: true }], listsAbsent: ['none such'] });
+  });
+
+  it('gives no turn to a list that stands where its file asks: the windows of one map move together, and one turn brings both', async () => {
+    const door = fakeDoor([{ name: 'map', at: 5, over: 100 }, { name: 'roads', at: 5, over: 100 }, { name: 'there', at: 12, over: 100 }], { tied: ['map', 'roads'] });
+    const hand = await hands.bringLists(door, [{ name: 'map', units: 60 }, { name: 'roads', units: 60 }, { name: 'there', units: 12 }], 1);
+    expect(door.said.filter((word) => word.startsWith('turn'))).toEqual(['turn map 55']);
+    expect(hand.brought).toEqual([{ name: 'map', from: 5, to: 60 }]);
+    expect(hand.stood).toEqual([{ name: 'roads', from: 60, to: 60 }, { name: 'there', from: 12, to: 12 }]);
+    expect(hands.handLine(hand)).toEqual({ lists: [{ name: 'map', to: 60 }, { name: 'roads', to: 60 }, { name: 'there', to: 12 }] });
+    // Within the tool's own bound of a place is at the place; beyond it is not.
+    const near = fakeDoor([{ name: 'rows', at: 40 + hands.PLACE_NEAR_PX / 2, over: 100 }, { name: 'tabs', at: 40 + hands.PLACE_NEAR_PX * 2, over: 100 }]);
+    const nearly = await hands.bringLists(near, [{ name: 'rows', units: 40 }, { name: 'tabs', units: 40 }], 1);
+    expect(nearly.stood.map((l) => l.name)).toEqual(['rows']);
+    expect(nearly.brought.map((l) => l.name)).toEqual(['tabs']);
+  });
+
+  it('names a list its turn did not bring as missed, with the place asked and the place it stands at, and lays it into no line of a still', async () => {
+    const door = fakeDoor([{ name: 'rows', at: 0, over: 100 }, { name: 'tabs', at: 0, over: 100 }], { stuck: ['rows'] });
+    const hand = await hands.bringLists(door, [{ name: 'rows', units: 20 }, { name: 'tabs', units: 20 }], 1);
+    expect(hand.missed).toEqual([{ name: 'rows', from: 0, to: 20, at: 0 }]);
+    expect(hand.brought).toEqual([{ name: 'tabs', from: 0, to: 20 }]);
+    expect(hands.handLine(hand)).toEqual({ lists: [{ name: 'tabs', to: 20 }] });
+  });
+
+  it('turns back what it turned, the last first, each list to where it stood, and names the list that did not come back', async () => {
+    const door = fakeDoor([{ name: 'rows', at: 3, over: 100 }, { name: 'tabs', at: 30, over: 40 }, { name: 'there', at: 12, over: 100 }]);
+    const hand = await hands.bringLists(door, [{ name: 'rows', units: 20 }, { name: 'tabs', units: 5 }, { name: 'there', units: 6 }], 2);
+    expect(hand.stood).toEqual([{ name: 'there', from: 12, to: 12 }]);
+    door.said.length = 0;
+    expect(await hands.putBack(door, hand)).toEqual([]);
+    expect(door.said.filter((word) => word.startsWith('turn'))).toEqual(['turn tabs 20', 'turn rows -37']);
+    expect(door.now.map((l) => l.at)).toEqual([3, 30, 12]);
+    // A hand that turned nothing turns nothing back.
+    const still = fakeDoor([{ name: 'there', at: 12, over: 100 }]);
+    expect(await hands.putBack(still, await hands.bringLists(still, [{ name: 'there', units: 12 }], 1))).toEqual([]);
+    expect(still.said.some((word) => word.startsWith('turn'))).toBe(false);
+    // A list that moved forth and is then held: named.
+    const held = fakeDoor([{ name: 'rows', at: 0, over: 100 }]);
+    const forth = await hands.bringLists(held, [{ name: 'rows', units: 20 }], 1);
+    held.turn = async () => undefined;
+    expect(await hands.putBack(held, forth)).toEqual(['rows']);
+  });
+
+  it('counts the stills by what the hand did', () => {
+    expect(hands.handCounts([{}, { lists: [{ name: 'rows', to: 4 }] }, { lists: [{ name: 'rows', to: 4 }], listsAbsent: ['tabs'] }, { listsAbsent: ['tabs'] }, { lists: [], listsAbsent: [] }])).toEqual({ brought: 2, absent: 2 });
+  });
+});
+
+describe('the door of a real page\'s lists', () => {
+  /**
+   * A page of the test's own, in the place of the browser's: `evaluate` runs the tool's own function here, where
+   * the page's words (window.game, window.showcase, the canvas's box, the page's clock) are the test's. The
+   * figures are the test's and none of the game: a canvas of 800 by 600 laid on the page at 10, 20 as 400 by 300
+   * (half its pixels), at a device scale of 2.
+   */
+  const canvas = { widthPx: 800, heightPx: 600 };
+  const box = { left: 10, top: 20, width: 400, height: 300 };
+  const deviceScale = 2;
+  const rows: ListNow = { name: 'rows', x: 100, y: 200, width: 300, height: 100, at: 0, over: 500, axis: 'y' };
+  const tabs: ListNow = { name: 'tabs', x: 0, y: 0, width: 800, height: 60, at: 0, over: 90, axis: 'x' };
+  const withPage = async <T>(game: unknown, run: (page: { evaluate(f: (given?: unknown) => unknown, given?: unknown): Promise<unknown> }, said: { frames: number }) => Promise<T>): Promise<T> => {
+    const said = { frames: 0 };
+    vi.stubGlobal('window', { game, showcase: { layout: () => canvas } });
+    vi.stubGlobal('document', { querySelector: (what: string) => (what === 'canvas' ? { getBoundingClientRect: () => box } : null) });
+    vi.stubGlobal('requestAnimationFrame', (drawn: () => void) => { said.frames += 1; drawn(); return said.frames; });
+    try {
+      return await run({ evaluate: async (f, given) => f(given) }, said);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  };
+  const game = { lists: () => [rows, tabs], core: { window: () => ({ deviceScale }) } };
+
+  it('is none where the page has no word of its lists', async () => {
+    const sent: unknown[] = [];
+    const session = { send: async (...given: unknown[]) => { sent.push(given); } };
+    expect(await withPage(undefined, (page) => pages.wheelDoor(page, session))).toBeNull();
+    expect(await withPage({ core: game.core }, (page) => pages.wheelDoor(page, session))).toBeNull();
+    expect(sent).toEqual([]);
+  });
+
+  it('gives the page\'s own lists, and turns the wheel over a list\'s middle with no move of the pointer: the place by the canvas\'s box, the turn over the device scale, on the list\'s own axis, and two pictures awaited', async () => {
+    const sent: [string, Record<string, unknown>][] = [];
+    const session = { send: async (method: string, params: Record<string, unknown>) => { sent.push([method, params]); } };
+    await withPage(game, async (page, said) => {
+      const door = await pages.wheelDoor(page, session);
+      expect(door).not.toBeNull();
+      expect(await door!.lists()).toEqual([rows, tabs]);
+      await door!.turn(rows, 120);
+      expect(said.frames).toBe(2);
+      await door!.turn(tabs, -30);
+      expect(said.frames).toBe(4);
+    });
+    const perX = box.width / canvas.widthPx;
+    const perY = box.height / canvas.heightPx;
+    expect(sent).toEqual([
+      ['Input.dispatchMouseEvent', { type: 'mouseWheel', pointerType: 'mouse', x: box.left + (rows.x! + rows.width! / 2) * perX, y: box.top + (rows.y! + rows.height! / 2) * perY, deltaX: 0, deltaY: 120 / deviceScale }],
+      ['Input.dispatchMouseEvent', { type: 'mouseWheel', pointerType: 'mouse', x: box.left + (tabs.x! + tabs.width! / 2) * perX, y: box.top + (tabs.y! + tabs.height! / 2) * perY, deltaX: -30 / deviceScale, deltaY: 0 }],
+    ]);
+    // No other word goes to the browser: no move of a pointer, no press.
+    expect(sent.every(([method, params]) => method === 'Input.dispatchMouseEvent' && params.type === 'mouseWheel')).toBe(true);
+  });
+});
+
+describe('what the walk\'s record and page say of the hand', () => {
+  type Line = { screen: string; moment: string; textPct: number; file: string; sha256: string; holds?: string[]; lists?: { name: string; to: number; end?: boolean }[]; listsAbsent?: string[] };
+  const still = (moment: string, more: Partial<Line> = {}): Line => ({ screen: 'codex_bestiary', moment, textPct: firstPct!, file: `${windowA}/codex_bestiary--${moment}.png`, sha256: moment, ...more });
+  const stills = [still('grid', { holds: [] }), still('grid_scrolled', { holds: [FILE_HOLDS.scroll], lists: [{ name: 'rows', to: 646 }] }), still('at_end', { holds: [FILE_HOLDS.scroll], lists: [{ name: 'rows', to: 320.5, end: true }] }), still('whole', { holds: [FILE_HOLDS.scroll], listsAbsent: ['stock'] })];
+
+  it('carries the lists stood at their file\'s place and the lists the page did not name onto a still\'s line, and neither where there is none', () => {
+    const flat = flatStills([{ window: windowA, stills }]) as unknown as HandLine[];
+    expect(flat.map((s) => [s.lists, s.listsAbsent])).toEqual([[undefined, undefined], [[{ name: 'rows', to: 646 }], undefined], [[{ name: 'rows', to: 320.5, end: true }], undefined], [undefined, ['stock']]]);
+    expect(Object.hasOwn(flat[0]!, 'lists') || Object.hasOwn(flat[0]!, 'listsAbsent')).toBe(false);
+    expect(hands.handCounts(flat)).toEqual({ brought: 2, absent: 1 });
+  });
+
+  it('says under the still what the hand did', () => {
+    const words = (line: Line): string => stateWords({ madeUp: [], fixed: true, ...line });
+    expect(words(stills[0]!)).toBe('made up: no kind named by its layout file. a fixed moment');
+    expect(words(stills[1]!)).toBe(`made up: no kind named by its layout file. a fixed moment. Its layout file holds ${FILE_HOLDS.scroll}. The walk's hand stood the list "rows" at the place its file asks, 646 px`);
+    expect(words(stills[2]!)).toBe(`made up: no kind named by its layout file. a fixed moment. Its layout file holds ${FILE_HOLDS.scroll}. The walk's hand stood the list "rows" at its end, 320.5 px (the file asks more than it can move)`);
+    expect(words(stills[3]!)).toBe(`made up: no kind named by its layout file. a fixed moment. Its layout file holds ${FILE_HOLDS.scroll}. The page names no list "stock" to turn`);
+    const walk = { made: 'now', commit: 'abc', dirty: false, textPcts: [firstPct], stillsAre: 'a word', windows: [{ window: windowA, width: 4, height: 3, family: names.families[0], stills, failed: [] }] };
+    expect(contactSheet(walk)).toContain(`codex_bestiary / grid_scrolled<br>made up: no kind named by its layout file. the page did not say whether fixed. Its layout file holds ${FILE_HOLDS.scroll}. The walk's hand stood the list &quot;rows&quot; at the place its file asks, 646 px</figcaption>`);
   });
 });
