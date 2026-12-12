@@ -1,5 +1,32 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 5:25 AM MT, Dec 12: lots VK, VT, VU, VW, VG, VS (both parts), VX back; lots VY to WF dealt; three readers called away by the prober for the whole test of the eighth; picks 1122 to 1131; the page of rev 309 NOT MADE yet
+
+- REV 309: the store stands as it passed at 5:01 AM (1,307 open of 3,331 ids; 27 new, 16 closes, 3 moves): MEASURED then by its script. The page's chain is read whole and being written; nothing is pushed on the list's line. NOT DONE, mine.
+- LOTS BACK since 5:05 AM (each saved whole with its sheet; all for rev 310; every count its reader's, STATED; none a close by its reader):
+  - VK (floor reader 6): second-seat rides of heads that are not main, as stated by their builders; AND row O3065's failing test (49bf7623) laid over main e6621f0f: 8 failed, 4 passed of 12, twice: RED ON MAIN'S TIP.
+  - VT (floor reader 4), the 122 open rows of column Brandon read whole: a look 48, a yes or no 24, a choice 11, a thing only he can give 19, a ruling on the plan 9, nothing asked 11; still asked 100, answered 8, doubted 4; 22 families of one ask.
+  - VU (floor reader 1), rides on plain main: 34 files, 644 passed, none failed; of 23 rows GREEN ON MAIN in every file named 19, in part 3 (the rest wants the originals his tree lacks), no test of main 1, red 0.
+  - VW (the scaffold's builder): a failing test for row O1634 (998f78a3, on a shadow of c8fa7029: 3 failed, 10 passed of 13); row O1280 can be held red by no test: built and green by three tests of main on his shadow; a turned hit box is NOT BUILT (no row by me; to the lead).
+  - VG (floor reader 9), on his standing build of main, a new save: O3065 SEEN in the wide window and on the sideways phone; O3228 SEEN on the upright phone and the iPad; O1576's two left seen standing; the tools' lesson is gone from step 24 and not at rest on the iPad at Text 100 and 125 (rows O2673 and O2747, marked, not built: MY PICK 1124, no new row).
+  - VS (floor reader 7), the 138 open rows that wait on another owner, by the rows' words and GitHub's compare: the wait fallen 77, stands 44, built under neither main nor the cut 10, under the cut 5, UNKNOWN 2; a wait on an owner who holds no row for it: 40 in those words, 13 in other words.
+  - VX (floor reader 8), the 149 open rows of column not owed: closes on a test of main 17, on a line of the plan 2, keeps what is built 6 and 44 more by an older ruling, waits after all 50, to the lead 24, UNKNOWN 6.
+  - Floor reader 10, the rider's mend (5403845b) through tests/lands whole: 143 files, 140 green; the frostbow's red comes with the mend's two commits (green on the cut); the reds of the chest after a death and of the title's art are the cut's own.
+- PICKS (rule 24, the lead's pm273 (6) and pm288):
+  - 1122: LOT VY to floor reader 6: second-seat rides of six heads handed in this night. Reason: a builder's own count is STATED until another seat rides it.
+  - 1123: LOT VZ to floor reader 4: the 260 open rows of the lead's column of rev 308 read whole by pm268 (1). Reason: the column is the largest wait and was never read as one.
+  - 1124: floor reader 9's reading of the tools' lesson is rows O2673 and O2747, no new row; the scaffold's turned hit box gets no row from me (whether meant is the lead's).
+  - 1125: CURE LOT WA to the scaffold's builder (pm288): rows O3238 and O3261, marked, red alone, each with its finder's failing test at origin; the app's builder asked his yes in one line, not waited on. First written as a lot of failing tests for four rows and SET RIGHT before sending: each of the four bears a failing test already.
+  - 1126: LOT WB to floor reader 9: what LOT VG names NOT RUN (the tools' lesson in the other windows; O3065 in two windows; how often a new save's first ride pauses itself before the HUD).
+  - 1127: floor reader 6 rides the kit's tip 34234b35 for row O2051, not the older e35382ff under it. Reason: the tip is what would land.
+  - 1128: LOT WC to floor reader 1: O1280's three tests on plain main; the tests of main named by the 63 fallen waits of LOT VS part 1.
+  - 1129: LOT WD to floor reader 8: the plain rides of his own 19 close candidates.
+  - 1130: LOT WE to floor reader 10: the rides other seats' trees cannot make.
+  - 1131: LOT WF to floor reader 7: row O2932 settled on main (is the level's light called by a line of the app), a failing test if not.
+- LAID DOWN, nothing run: lots WB, WC and WE, their readers called by the prober at 5:20 AM for a lot of the whole test of the eighth (the lead's pr150 (3), as they quote it).
+- OWNERS' LINES in (for rev 310): the kit's KIT 178 (34234b35) and KIT 179 (6e9057fd, row O1401); the scene's cc53efb1 (row O2706's test); the second screens' helper's 81a0b32b (row O1789's third red cured); the marks' painter's aa1ba4a3 and 55777d27 (rows O2686, O2699); the knight's painter's 63a0866c (row O3229, a fault of his own tip cured); the lords' failing test for row O3339 at 1d713915, its cure begun by the boss roles' builder.
+- NOT DONE: the page of rev 309 and its hand-in; the large mail to the lead; the owners' mails of LOT VS's waits; the page of rev 310. Whole npm test NOT RUN; tsc NOT RUN; build NOT RUN.
+
 ## 5:05 AM MT, Dec 12: the store of rev 309 passed twice; lots VN, VO, VP, VR back; lots VT, VU, VW, VX dealt; picks 1120 and 1121; the page of rev 309 NOT MADE yet
 
 - REV 309, THE STORE (MEASURED by its script, run twice, the second run to carry the true hour of its close, 5:01 AM, by my clock, read): 1,307 open rows of 3,331 ids, the highest O3332, the number O3329 empty by the lead's pm307 (1); 27 new rows, 16 closes, 3 moves of a column; columns: nothing 490, the lead 265, another owner 190, not owed 148, Brandon 122, the phase 92. THE PAGE IS NOT MADE: its chain of scripts is being written now; nothing is pushed on the list's line. Whole run NOT RUN.
