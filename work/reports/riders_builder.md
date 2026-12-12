@@ -3,6 +3,121 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CB: ROW O3326, THE RIDER AND A HAUNCH THE RULES LEAVE LYING (the lead's rb33), AND THE CAMPAIGN STOPPED FOR IT (Dec 12, 2026, 3:11 AM MT)
+
+### 1. The order and the head
+
+The lead's rb33 of 2:42 AM MT Dec 12: "a food that the rules leave lying is no goal to a knight who misses no
+health; he rides on to his next goal, and the food is a goal again when he misses health. How he reads it (his
+health against its top, or the rules own heal) is your pick, written in your record." Over the cut
+13e37adf6c3c4b579e45169c0d83296da99a8092 (trial/t68-cut), on a name of its own, the failing test first and
+alone, then the cure in bots/ alone, tsc before the first commit, tests/bots ridden whole; no table made anew
+and no stored ride recorded before his word. The keeper's row: O3326.
+
+THE HEAD: `agent/riders-haunch` = 5403845b10b1a04e760aa3bb43589e58f073572e, two commits over the cut:
+
+- 335cfb66bf8c13256dd787a46634ada58b2079c2: tests/bots/haunch.test.ts, new, alone. MEASURED red on that tree by
+  3 of its 5 tests (the two controls pass): at full health his goal is the haunch and not the foe; a haunch
+  alone beside him is his goal and he steers at it; in the test's ride he is within twice the touch of the
+  haunch on 177 ticks and the foe is not chased.
+- 5403845b: the cure, bots/policy.ts, and three scenes of tests/bots/policy.test.ts and one of
+  tests/bots/keeps-when.test.ts.
+
+### 2. The fault, read
+
+STATED from the cut's source: src/sim/field/index.ts usePickup (row O1949) gives back whether a pickup was
+taken; a food is taken only where the rider's heal gave back more than nothing (src/sim/rider/index.ts, heal:
+the lesser of the amount and maxHp less hp; none at zero health or under), and one not taken stays in the
+list where it lay. bots/policy.ts held every pickup as a goal while he was farther from it than the touch
+(goalOf, the filter `t.d > t.at`): inside the touch the haunch was no goal and he turned for his next goal,
+a step outside it the haunch was his goal again. So he stood by it. MEASURED by the lords' builder on the cut
+(his mail of 2:33 AM): LA5.3 and LA5.7, rides 0 and 1, at 160 of 160, 0.28 to 0.48 L off the haunch through
+both Sled-Robber fights. Neither the base of my campaign (567ee9a4) nor the seventh main (e6621f0f) holds the
+rule (MEASURED by rg in both trees: the food heals at the touch with no test of health), so no ride I have
+handed in is touched by it.
+
+### 3. The cure and the PICK
+
+`pickupsToTake(state)` in bots/policy.ts: all the field's pickups, but no food while `state.rider.hp` is not
+under `state.rider.maxHp`. Three places read it and nothing else reads `state.field.pickups` as things to
+take: goalOf (the list of what lies), and in steerOf the things a heading would draw in and the things a pile
+pulls from farther off. A haunch left lying is thus neither a goal nor a pull.
+
+PICK (the lead left it to me): HIS HEALTH AGAINST ITS TOP, not a call of the rules' own heal. It is the same
+answer for a living knight and a food_heal over zero (the heal gives the lesser of the amount and what he
+misses), it is read from the state alone, and it calls nothing in the rules that could write. The plan's line
+is game-plan/GAME-PLAN-systems.md l.132 ("Pickups stay on the ground until taken; they never time out, so a
+heal can be saved for later"). To undo: `pickupsToTake` gives back `state.field.pickups`.
+
+NOT TOUCHED, and owed with the next table: RIDER_NOTE (bots/policy.ts l.31) still says "a food, a horn, a keg
+or a phial is his goal until he touches it". It is printed into every table; changing it now would make
+bots/out/LA1.1.md unequal to a fresh table by its note alone, and no table is made anew before the lead's
+word. The clause to add then: "a food only while he misses health".
+
+The four scenes of older tests that changed, no expect changed: policy.test.ts "rides to a food, a horn, a keg
+or a phial until he touches it" and "rides onto a food ... however near" laid a food before a knight at full
+health; the knight of the food's turn now misses one point of health. policy.test.ts "in a locked ring holds no
+loose thing ... (LA4.9, seed 8)" named its thing a horn and laid `PICKUP_KINDS[0]`, which is the food: it lays
+`PICKUP.horn` now. keeps-when.test.ts "a food under the giant ...": its knight misses one point of health.
+
+### 4. What was run (all MEASURED, each alone, 0 other node alive; in /tmp/t85/cut)
+
+| What | When (MT, Dec 12) | Result |
+| --- | --- | --- |
+| `npx vitest run tests/bots/haunch.test.ts` on the first commit's tree | 3:01 AM | exit 1: 3 failed, 2 passed (5) |
+| `npx tsc --noEmit` before the first commit | 3:01:53 to 3:02:08 AM | exit 0 |
+| `npx vitest run tests/bots` (whole, 44 files) on the head's tree | 3:03:59 to 3:09:08 AM | exit 1: 499 passed, 2 failed (501); 42 files passed, 2 failed |
+| the two red files with bots/policy.ts set back to the cut's (and laid again, sha1 equal) | 3:09:39 to 3:10:04 AM | exit 1: the same two red: they are red on the cut itself |
+| `npx tsc --noEmit` on the head's tree | 3:10:27 to 3:10:40 AM | exit 0 |
+| `node tools/skips.mjs --check` | 3:10 AM | exit 0, "skips: PASS: the kept list holds every one, and every row of it stands in the code" |
+| `node tools/picks.mjs --check` | 3:10 AM | exit 1, as on every branch: of mine it names bots/policy.ts 1 (l.753), the new PICK; the rest are the cut's |
+
+THE TWO RED OF tests/bots, both of the stored kind and both red on 13e37adf before my commits:
+
+- tests/bots/courtier-ride.test.ts, "is the ride this tree's rider rides: his inputs to the end of her fight are
+  the file's" (replays/la7-5-all-seed-0.json). On the cut the rider leaves the file's inputs near tick 4,728
+  (input 3,600); with the cure near tick 4,614 (input 3,484). The file is to be recorded anew on the tree that
+  lands, on the lead's word.
+- tests/bots/table-data.test.ts, "bots/out/LA1.1.md names the data set of the tree it is committed in": the
+  table names c21d8cf6… (main's), the cut's data is bfd6a73f…. The table is to be made anew, on his word.
+
+NOT RUN: the whole `npm test`; any test outside tests/bots; any ride of a level on the head (LA5.3, LA5.7 are
+the lords' builder's reds and four seats ride theirs on it); no table, no stored ride.
+
+### 5. What calls the rider, and what will move
+
+STATED (the data's builder's walk of imports on main e6621f0f, the keeper's mail of 3:04 AM, LOT TX part A):
+117 files reach bots/policy.ts by import, 108 of them tests: tests/bots 43, tests/lands/la7 24, tests/lands/la5
+17, tests/capture 12, tests/lands/look 6, tests/lands/la6 4, tests/data 4, tests/sim/enemies 2, one each in
+tests/world/rider, tests/sim/rider, tests/sim/integration, tests/sim/boss, tests/lands/la8. Not seen by that
+walk: what bots/run.mjs, levels.mjs, campaign.mjs and stand.mjs load through tools/load-ts.mjs.
+
+STATED from the code, what moves on a tree that holds O1949 and this mend:
+
+- EVERY TABLE THE RIDER RIDES: bots/out/LA1.1.md (owed anew on the cut already, by its data set),
+  bots/out/levels.md, bots/out/held.md where it rides, and the working tables of the campaign. A ride moves
+  from the first tick a whole knight has a haunch in his sight.
+- STORED RIDES: the files of replays/ are inputs played back and do not call the rider; tests/bots/replays.test.ts
+  is green on the head. The one file a test asks this tree's rider to ride again is replays/la7-5-all-seed-0.json
+  (courtier-ride, above). The stored rides of other folders that ask the same of the rider are their owners' to
+  name (the keeper's sweep).
+
+### 6. The campaign (lands 3 to 8 on the base 567ee9a4): stopped, nothing lost but time
+
+Land 3 began anew at 1:35:08 AM and stood at LA3.9, attempt 4, 5,055.5 s in, when I ended it by pid at 2:59:33
+AM for rb33 (no type check and no test list beside the campaign in memory, the lead's rb31). Its log is kept
+in /tmp/t83/land-3-killed2.log. Lands 1 and 2 stand as in RIDERS-BZ (working tables). Land 3 is to be ridden
+anew, alone, when this row is off the seat; PICK kept: one campaign label, 2026-12-11.
+
+The road of the cut onto the seat (K1's lines, all under GIT_NO_LAZY_FETCH=1): fetch of 13e37adf blob:none
+(+2,485 KB); 945 rows of the diff from e6621f0f inside my lines, 831 ids lacking, taken in one fetch (one pack
+of 20,395,582 bytes), 0 lacking of 863 after; no second tree: /tmp/t85/cut switched from the seventh main to
+riders-haunch, its uncommitted bots/out/levels.md of the seventh copied to /tmp/t88/levels-seventh-e6621f0f.md
+first. Free disk 1,926 MB before, 1,859 MB after the tests.
+
+The test rider is blind to a wind-up with no mark, as in every table of mine. RIDES_WITH is empty. No lever
+pulled.
+
 ## RIDERS-CA: THE ENEMIES' BUILDER'S ASK (the lead's en75 (3)): THE BED'S KITER THROUGH LAND 2 IN MANY RIDES, ON HIS HEAD 60c9dc4c AND ON MAIN 567ee9a4'S SRC (Dec 11, 2026, 10:24 PM MT)
 
 The enemies' builder's mail of 8:06 PM MT Dec 11, by the lead's en75 (3) of 8:02 PM ("ask the riders builder
