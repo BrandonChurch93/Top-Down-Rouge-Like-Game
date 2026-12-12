@@ -646,6 +646,18 @@
 // `boxRound`, a sector's "xs.push(" with "unshift(": the list is read by its least and its most alone.
 // The veteran's Crystal Hail Fan, "acts.push({...}, {...})" with "unshift(": the two acts are laid in one
 // call onto a list that holds none, in the same order either way.
+// THE SIXTY-FOURTH SWEEP (seed 64): three stood; one is held, at the foot of this file.
+// `tendZone`, a comer's "bag.rallied.push(o.id)" with "unshift(": the list of whom the zone links stood in
+// another order (the folder's tests reach the line 13 times, each with a body in the list before or two
+// comers on one tick, and none read the order). No rule of the hand reads the order; the state does: a
+// list of numbers is hashed in its order (../../../../src/sim/contract/hash.ts `walk`), so a ride's hash
+// hangs on it. Held: the bodies of the Strike first, then each comer as it came, the nearer first of a tick.
+// Two change nothing, each STATED by reading and by the probe (the same 576 hashes with each as without).
+// `keepOf`, "keep = null;" dropped: a body the catalogue does not name would be kept as undefined, and the
+// one reader asks "if (!keep)" (probed: named on each of the 344 reaches of this folder's tests).
+// `playOn`, the look at a Strike's end "lookAt(state, host, e, bag, -1)" with "1": the last word is `fresh`,
+// read by one line of the cards, the When of the Belly Belch, "look.fresh === 0"; a gate and an `again`
+// read none (probed: 7,283 reaches on this folder's tests).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
@@ -6937,5 +6949,39 @@ describe('the sixty-third sweep: what the count of a spill leans on (ENEMIES-eli
       }
     }
     expect(spills).toEqual(['Belly Belch, Bile-Belly Troll']);
+  }, LIMIT_MS);
+});
+
+// THE SIXTY-FOURTH SWEEP (seed 64).
+
+describe('the sixty-fourth sweep: the order of the list of whom a zone links (ENEMIES-elites.md l.275, "up to `SolarStandardTargets` 6 walking desert regulars inside it"; l.42, "nearest walking regulars (ties by arrival"; play.ts `tendZone`, the hand\'s own word and no line of the plan: the list is state, and ../../../../src/sim/contract/hash.ts hashes a list in its order)', () => {
+  it.each([false, true])('a veteran %s: the body of the Strike first, then two comers of one tick the nearer first, then a later comer', (veteran) => {
+    const heading = 'Solar Standard, Sun-Priestess';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading), false, veteran);
+    bed.rider(n('reach_L'), 0);
+    const first = bed.regular(half(n('reach_L')), 0);
+    const at = start(bed, heading);
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    stepWhile(bed, () => bed.bag().zone === null && bed.bag().card === at, () => bed.step(), heading);
+    const zone = bed.bag().zone!;
+    expect(zone, 'her zone lies').not.toBeNull();
+    expect(bed.bag().rallied, 'the body of the Strike').toEqual([first.id]);
+    expect(n('targets'), 'the zone has room for three more').toBeGreaterThan(1 + 1 + 1);
+    // Two come in on one tick: the farther is made first, so the order of their making is not the order
+    // of their nearness to the staff.
+    const farther = bed.regular(zone.x, zone.y + half(zone.r));
+    const nearer = bed.regular(zone.x, zone.y - half(half(zone.r)));
+    expect(farther.id).toBeLessThan(nearer.id);
+    const links = bed.links.length;
+    bed.step();
+    expect(bed.links.slice(links).map((l) => [l.by, l.targets]), 'one call of the host, the nearer first').toEqual([[bed.e.id, [nearer.id, farther.id]]]);
+    expect(bed.bag().rallied, 'the list: the first, then the two as they were linked').toEqual([first.id, nearer.id, farther.id]);
+    // A later comer, nearer the staff than any: it stands last.
+    const late = bed.regular(zone.x + half(half(half(zone.r))), zone.y);
+    bed.step();
+    expect(bed.bag().rallied, 'the list: a later comer last').toEqual([first.id, nearer.id, farther.id, late.id]);
+    expect(bed.bag().zone, 'the zone lies still').not.toBeNull();
+    expect(bed.unlinks, 'she let nothing go').toEqual([]);
   }, LIMIT_MS);
 });
