@@ -740,6 +740,8 @@ const SNOW_BRAKE = 'B696';
 const TWIN_ROAR = 'B219';
 /** The Giant Glacial Ram's `Heavy cloven-hoof stomp` (LA5, B246), Entry key 1: game-plan/boss-cards/LA5-frostpeak-pass.md l.203, "1. Stomps out of the snowdrift". */
 const HOOF_STOMP = 'B246';
+/** The Giant Iron Juggernaut's `Heavy iron-greave stomp` (LA6, B275), Entry key 1: game-plan/boss-cards/LA6-ashen-citadel.md l.202, "1. Stomps into the ring". */
+const GREAVE_STOMP = 'B275';
 
 /**
  * The sounds of the entry keys of a body the frame plays itself, a giant's and the Breaker's
@@ -766,6 +768,7 @@ function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, 
   if (entryKeyBegins(ctx, SNOW_BRAKE, tick, from)) sayMoment(ctx, body, SNOW_BRAKE);
   if (entryKeyBegins(ctx, TWIN_ROAR, tick, from)) sayMoment(ctx, body, TWIN_ROAR);
   if (entryKeyBegins(ctx, HOOF_STOMP, tick, from)) sayMoment(ctx, body, HOOF_STOMP);
+  if (entryKeyBegins(ctx, GREAVE_STOMP, tick, from)) sayMoment(ctx, body, GREAVE_STOMP);
 }
 
 // ---------------------------------------------------------------------------------------------------
