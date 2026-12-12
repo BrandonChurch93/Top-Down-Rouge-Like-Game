@@ -46,13 +46,20 @@ function thrown(t: number): number {
  * Under the player's `flashing` reduced and off the light is NOT LAID and the paint stays at its strength
  * (game-plan/GAME-PLAN-settings.md l.36; the lead's rulings of Dec 6, 2026, 6:44 and 7:09 PM MT; flare.ts).
  * With `on` the light is laid at its share and the paint raised by what the light gave up (flare.ts, FLARE).
+ * `stands` (absent: whole): how much of the piece is still there, for a piece that LEAVES by a count of its own (the
+ * Thunder Bell's bolt, bellStands). It weighs the paint and the light alike AFTER the paint was raised and held at 1:
+ * the raised paint of a strong piece is held at 1, and a leaving weight laid before that hold is cut off at its top,
+ * so the piece would stand nearly whole a tick longer and go the faster after (MEASURED Dec 12, 2026, 2:10 AM MT on
+ * the two cures joined, tests/world/effects/bell-reads.test.ts: steps of 0.232, 0.384 and 0.384 of the bolt's paint
+ * where a third each was built; the sheets' builder's mail of 2:07 AM MT).
  */
-export function twice(sink: WorldSink, name: string, f: Frame, x: number, y: number, sx: number, sy: number, rot: number, alpha: number, body: number, glow: number): void {
-  if (alpha <= 0) return;
+export function twice(sink: WorldSink, name: string, f: Frame, x: number, y: number, sx: number, sy: number, rot: number, alpha: number, body: number, glow: number, stands = 1): void {
+  if (alpha <= 0 || stands <= 0) return;
   const a = alpha > 1 ? 1 : alpha;
+  const left = stands > 1 ? 1 : stands;
   const share = glow > 0 ? flareShare(sink) : 0;
-  if (body > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, paintUnder(a * body, a * glow, share), f.ax, f.ay, false);
-  if (share > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, a * glow * share, f.ax, f.ay, true);
+  if (body > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, left * paintUnder(a * body, a * glow, share), f.ax, f.ay, false);
+  if (share > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, left * a * glow * share, f.ax, f.ay, true);
 }
 /** A turn that is the place's own: two blasts side by side do not show one picture the same way up. The numbers are a hash's, not the game's. */
 export function turnOf(x: number, y: number): number {
@@ -224,14 +231,20 @@ export function bulwarkWave(book: FrameBook, settings: SettingsOf, radiusL: numb
 // PICKS of the Thunder Bell's look: shares.
 export const BELL = {
   /**
-   * The bolt stands whole until this share of the strike's life and is gone at `boltGone`; at `flip` it is laid mirrored: one piece flickers as two.
-   * CHANGED Dec 10, 2026 (the keeper's row O2743; tests/world/effects/bell-reads.test.ts) from 0.3 and 0.55: the strike's life is the
-   * span the bolt can hit (`w_bell_hit_s`; game-plan/BALANCE-weapons.md l.1197), and under the old shares its later half showed the
-   * strike on the ground alone, which read as a hit spark. Now the bolt is laid on every tick of the span but its last, whole past its
-   * half, and is gone just before the strike on the ground is (on the last tick the scene says 1: nothing of the Bell is laid there, as before). The Storm Eagles' lightning keeps the old two as its own (falcons.ts, FALCONS).
+   * The bolt stands whole through this share of the strike's life, the first half, and then leaves in EVEN steps, one a tick, the
+   * last tick of the life (on which nothing of the Bell is laid) one of them (`bellStands`). At `flip` it is laid mirrored: one
+   * piece flickers as two.
+   * CHANGED Dec 12, 2026 (the keeper's row O2879: "the Thunder Bell's bolt that goes from a part of its weight to nothing in one
+   * tick"; tests/world/effects/bell-reads.test.ts, red first): until then the bolt stood whole until the share 0.6 and was gone at
+   * 0.95, which on the six ticks of the data's span was whole, whole, whole, whole, 0.43, nothing: over a half lost on one tick
+   * and the rest on the next. Two shares cannot say "even steps" for a span of any ticks; the span's ticks can, so the painter is
+   * handed them by name (index.ts: `w_bell_hit_s`) and the two shares `boltUntil` and `boltGone` are gone.
+   * BEFORE THAT, Dec 10, 2026 (the keeper's row O2743; the same test file): from 0.3 and 0.55: the strike's life is the span the
+   * bolt can hit (`w_bell_hit_s`; game-plan/BALANCE-weapons.md l.1197), and under those its later half showed the strike on the
+   * ground alone, which read as a hit spark. That holds on: the bolt is laid on every tick of the span but its last and stands
+   * whole through its first half. The Storm Eagles' lightning keeps the two shares of before Dec 10 as its own (falcons.ts, FALCONS).
    */
-  boltUntil: 0.6,
-  boltGone: 0.95,
+  wholeThrough: 0.5,
   flip: 0.2,
   /** The strike on the ground is this share of its radius on the first tick and `to` of it on the last; it thins from `fadeFrom` of the life to nothing. */
   from: 0.7,
@@ -241,14 +254,32 @@ export const BELL = {
   glow: 0.6,
 } as const;
 
+/** A share the scene says on a tick is that tick's number over the last's; read back as a number it may stand a hair under: this much is given. No number of the game. */
+const TICK_SLACK = 1e-6;
+
+/**
+ * How much of the Thunder Bell's bolt stands at the share `t` of a strike's life of `lifeTicks` ticks (1 whole, 0 nothing).
+ * The scene says the share on each tick the rules list the strike, 0 on the first and 1 on the last
+ * (src/scenes/level/model.ts: (now - from) / (until - from)); the bolt holds one weight through a tick. Whole on every tick of
+ * the first half (`BELL.wholeThrough`); from the last of those to the last tick of the life it loses the same part on every
+ * tick, so on the last it is nothing and what went on that tick is no more than went on any tick before it.
+ */
+export function bellStands(t: number, lifeTicks: number): number {
+  const last = Math.max(1, Math.round(lifeTicks) - 1);
+  const tick = Math.min(last, Math.floor(clamp01(t) * last + TICK_SLACK));
+  const whole = Math.min(last - 1, Math.floor(last * BELL.wholeThrough + TICK_SLACK));
+  return tick <= whole ? 1 : 1 - (tick - whole) / (last - whole);
+}
+
 /**
  * The Thunder Bell's bolt and its strike. It reads: x, y = where the bolt lands; size = the strike's radius;
  * t = the share of the strike's life. `radiusL`: the radius the strike was laid for (the setting part.json
- * names). The bolt stands upright on the screen with its foot on the place (a bolt from the sky, seen from
+ * names); `lifeTicks`: the ticks of the rules the strike is listed (index.ts: the span the bolt can hit, by
+ * name). The bolt stands upright on the screen with its foot on the place (a bolt from the sky, seen from
  * above, as the approved FX5-1 shows it); the strike is the round of light on the ground, on the circle of
  * the rules.
  */
-export function bellBolt(book: FrameBook, settings: SettingsOf, radiusL: number): WorldPainter {
+export function bellBolt(book: FrameBook, settings: SettingsOf, radiusL: number, lifeTicks: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(radiusL > 0)) return;
     const bolt = book(`${BELL_PART}/bolt`), strike = book(`${BELL_PART}/strike`);
@@ -258,8 +289,7 @@ export function bellBolt(book: FrameBook, settings: SettingsOf, radiusL: number)
     const k = item.size / radiusL;
     const s = k * (BELL.from + (BELL.to - BELL.from) * t);
     twice(sink, `${BELL_PART}/strike`, strike, item.x, item.y, strike.wL * s, strike.hL * s, turnOf(item.x, item.y), (1 - clamp01((t - BELL.fadeFrom) / (1 - BELL.fadeFrom))) * brightness, BELL.body, BELL.glow);
-    const stands = 1 - clamp01((t - BELL.boltUntil) / (BELL.boltGone - BELL.boltUntil));
-    twice(sink, `${BELL_PART}/bolt`, bolt, item.x, item.y, bolt.wL * k * (t < BELL.flip ? 1 : -1), bolt.hL * k, 0, stands * brightness, BELL.body, BELL.glow);
+    twice(sink, `${BELL_PART}/bolt`, bolt, item.x, item.y, bolt.wL * k * (t < BELL.flip ? 1 : -1), bolt.hL * k, 0, brightness, BELL.body, BELL.glow, bellStands(t, lifeTicks));
   };
 }
 

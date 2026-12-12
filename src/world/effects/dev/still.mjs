@@ -1786,8 +1786,11 @@ try {
               if (typeof a.thrown === 'string') {
                 const steps = Number(a.thrown), thrown = await w.page.evaluate(() => window.effectsDev.thrownFacts());
                 facts.push({ ...base, what: 'thrown-facts', thrown });
+                // --thrownof <frame's name,...>: stills of those missiles alone (the facts name every one; a sheet reads its own)
+                const of = typeof a.thrownof === 'string' ? a.thrownof.split(',') : null;
                 for (const m of thrown) {
                   const tag = m.frame.split('/')[1];
+                  if (of && !of.includes(tag)) continue;
                   for (let s = 0; s < steps; s++) {
                     const moved = flights.map((f) => ({ ...f, travelled: f.travelled + s * m.stepL, at: { dx: f.at.dx + Math.cos(f.way) * s * m.stepL, dy: f.at.dy + Math.sin(f.way) * s * m.stepL } }));
                     await shoot(`${tag}-s${s}-none`, { shots: 'none', glint: false, flights: moved, radius: m.rL });

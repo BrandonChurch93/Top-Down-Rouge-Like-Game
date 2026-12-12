@@ -1,0 +1,48 @@
+{
+ "t1_chime_needle.png": {
+  "model": "gpt_image_2_6_flare",
+  "tool": "generate_image",
+  "aspect_ratio": "16:9",
+  "background": "transparent",
+  "passedIn": [
+   {
+    "image": 1,
+    "path": "references/approved/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png",
+    "gitBlob": "d75f62e565af6e4603d04093205f7a06f02a01ba",
+    "for": "the painted style and the ground the missile will be seen on; nothing drawn from it (the Choir Cantor has no approved picture: \"to be drawn\", game-plan/ENEMIES-rosters.md l.856)"
+   },
+   {
+    "image": 2,
+    "path": "assets-src/fx-quarrel/original/t1_quarrel.png",
+    "for": "the layout alone (one object, level, point to the right, seen from above, transparent)"
+   }
+  ],
+  "made": "Dec 11, 2026, 11:39 PM MT (the eight calls side by side)",
+  "sha256": "0d403af072820125bd35e455f642f350910354dd83dc26b1aa13918a36e5ec30",
+  "kept": "no: a take not kept (the lead's fx146 of Dec 12, 2026, 12:29 AM MT kept the other take of this part)",
+  "prompt": "Image 1 is an approved painting of a marble terrace in the clouds from a hand-painted medieval fantasy top-down game. Use image 1 only for its painted style (dark painted outlines, visible brush strokes, rich but muted colours) and to know the ground the object will be seen on (pale grey-blue marble with thin gold inlay): the object must stand out dark against it. Do not draw anything from image 1: no columns, no trees, no pools, no ground.\nImage 2 shows the layout wanted: one small object alone, lying perfectly level, pointing to the right, seen flat from directly above, on a transparent background. Use image 2 only for that layout and view; do not draw a crossbow bolt.\n\nDraw exactly one object, alone: a single slender bolt of dark bronze, the missile of a temple sentinel, made like a tuning rod, lying perfectly level with its point to the right and its tail to the left, seen flat from directly above with no perspective and no tilt, centred, filling about three quarters of the picture's width, on a fully transparent background. The picture is a wide landscape. Nothing else is in it: no hand, no arm, no creature, no sceptre, no censer, no figure, no beam of light, no ground, no shadow, no halo of light around it, no motion streak, no sparks flying off, no text, no letters, no numbers, no runes, no musical notes, no symbols, no frame.\n\nThe bronze bolt, with its butt on the left and its point on the right:\n- a straight rod of dark burnished bronze, about one tenth as thick as the bolt is long, with a bright gold highlight along its upper edge;\n- at the right its head is a long narrow leaf blade of the same bronze with a raised middle rib and a needle point, about one third of the bolt's length and three times as broad as the rod;\n- at the middle two plain bronze collars round the rod, a little broader than it;\n- at the left the butt is a flat open ring of bronze with one notch cut in its rim, lying flat so that it shows as a ring, as broad as the blade, and from it two short streamers of deep midnight-blue silk, one above and one below, mirror images of each other, swept back.\nThe whole bolt is about four and a half times as long as it is broad at its widest, and symmetrical about its long axis.\n\nPainted in the style of image 1: painterly brush strokes, rich but muted colour, crisp readable shapes, a thin dark brown-black painted outline round the whole object, lit softly and evenly from above. Its colours are dark burnished bronze, bright gold highlight and deep midnight blue only. No red, no crimson, no magenta, no pink and no purple anywhere, and no glow of any colour outside the object's own outline."
+ },
+ "t2_chime_beam.png": {
+  "model": "gpt_image_2_6_sunburst",
+  "tool": "generate_image",
+  "aspect_ratio": "16:9",
+  "background": "transparent",
+  "passedIn": [
+   {
+    "image": 1,
+    "path": "references/approved/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png",
+    "gitBlob": "d75f62e565af6e4603d04093205f7a06f02a01ba",
+    "for": "the painted style and the ground the missile will be seen on; nothing drawn from it (the Choir Cantor has no approved picture: \"to be drawn\", game-plan/ENEMIES-rosters.md l.856)"
+   },
+   {
+    "image": 2,
+    "path": "assets-src/fx-quarrel/original/t1_quarrel.png",
+    "for": "the layout alone (one object, level, point to the right, seen from above, transparent)"
+   }
+  ],
+  "made": "Dec 11, 2026, 11:39 PM MT (the eight calls side by side)",
+  "sha256": "407c569a71b690f6f34419a8e92731d612fd993b38fac9f6f4df8e41abc2221d",
+  "kept": "yes: KEPT as a working look under the guard by the lead's fx146 of Dec 12, 2026, 12:29 AM MT; cut by assets-src/fx-javelin/cut.py into pieces/chime.png",
+  "prompt": "Image 1 is an approved painting of a marble terrace in the clouds from a hand-painted medieval fantasy top-down game. Use image 1 only for its painted style (dark painted outlines, visible brush strokes, rich but muted colours) and to know the ground the object will be seen on (pale grey-blue marble with thin gold inlay): the object must stand out dark against it. Do not draw anything from image 1: no columns, no trees, no pools, no ground.\nImage 2 shows the layout wanted: one small object alone, lying perfectly level, pointing to the right, seen flat from directly above, on a transparent background. Use image 2 only for that layout and view; do not draw a crossbow bolt.\n\nDraw exactly one object, alone: a single short bar of sung light, a sound made solid, the missile of a temple cantor, lying perfectly level with its point to the right and its tail to the left, seen flat from directly above with no perspective and no tilt, centred, filling about three quarters of the picture's width, on a fully transparent background. The picture is a wide landscape. Nothing else is in it: no hand, no arm, no creature, no sceptre, no censer, no figure, no ground, no shadow, no halo of light around it, no motion streak, no sparks flying off, no text, no letters, no numbers, no runes, no musical notes, no symbols, no frame.\n\nThe bolt of sound, with its tail on the left and its point on the right:\n- its body is one long narrow lozenge, pointed at both ends and sharper at the right: a white-gold heart along its middle, a body of warm burnished gold, and a broad hard edge of deep midnight blue all round it, painted in clear bands like enamel rather than a soft glow;\n- across the body lie three plain curved bands of dark bronze, like ripples, each bowed toward the right, the largest near the middle and the smallest near the tail, each reaching a little beyond the body's edge above and below, the same above and below.\nThe whole object is about three and a half times as long as it is broad at its widest, and symmetrical about its long axis.\n\nPainted in the style of image 1: painterly brush strokes, rich but muted colour, crisp readable shapes, a thin dark brown-black painted outline round the whole object, lit softly and evenly from above. Its colours are white-gold, burnished gold, dark bronze and deep midnight blue only. No red, no crimson, no magenta, no pink and no purple anywhere, and no glow of any colour outside the object's own outline."
+ }
+}

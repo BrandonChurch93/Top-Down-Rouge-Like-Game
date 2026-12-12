@@ -70,6 +70,23 @@ ROOM = 3
 FREE_MB = 1200
 PAINTERS = ['src/world/effects/falcons.ts', 'src/world/effects/open.ts']
 WINDOW = 'wide'
+# A SECOND ROW ON THE SAME PEAL (Dec 12, 2026; the keeper's row O2879: "the Thunder Bell's bolt that goes from a part of its
+# weight to nothing in one tick"): `sheet --row O2879`. The cure: open.ts, bellStands (the bolt leaves in even steps, one a
+# tick; tests/world/effects/bell-reads.test.ts, red first), index.ts hands the span's ticks. The bolt stands whole in both on
+# the peal's first three ticks and nothing of the Bell is laid on its last; on its fourth and fifth the two differ, and the
+# BEFORE lays a bolt on both, so no tick shows the AFTER's bolt alone. PROVED besides, on the stills: on each tick that
+# differs the AFTER's bolt is the WEAKER (the lightest tenth of the pixels that differ, the bolt's white core, is less light in it).
+ROWS = {
+    'O2743': None,   # the script as it was: the globals above
+    'O2879': {
+        'equal': (0, 1, 2, 5), 'differ': (3, 4), 'alone': (),
+        'painters': ['src/world/effects/index.ts', 'src/world/effects/open.ts'],
+        'title': 'DUSK KNIGHT. THE THUNDER BELL\'S BOLT AS IT LEAVES, IN THE GAME: BEFORE AND AFTER, a working look (the keeper\'s row O2879)',
+        'differs': 'of src/ two files alone differ between the two (open.ts: the bolt leaves in even steps, one a tick; index.ts hands the painter the ticks of the span by name).',
+        'stem': 'The Thunder Bell bolt as it leaves, in the game, before and after, one peal tick by tick',
+        'record': 'bell-leaves-game-wide.measures.json',
+    },
+}
 
 
 def git(*a):
@@ -113,6 +130,10 @@ def bolt_box_px(per, size_l):
 
 
 def sheet(a):
+    global EQUAL, DIFFER, BOLT_ALONE, PAINTERS
+    row = ROWS[a.row]
+    if row:
+        EQUAL, DIFFER, BOLT_ALONE, PAINTERS = row['equal'], row['differ'], row['alone'], row['painters']
     QUIET, TICKS, GONE = FIRST - 1, tuple(FIRST + t for t in range(MADE - 1)), FIRST + MADE - 1
     heads, F = {}, {}
     for word, folder in (('before', a.before), ('after', a.after)):
@@ -127,7 +148,7 @@ def sheet(a):
         S.die('BEFORE and AFTER are of one commit')
     moved = sorted(git('diff', '--name-only', heads['before']['commit'], heads['after']['commit'], '--', 'src').stdout.split())
     if moved != PAINTERS:
-        S.die(f'between the two commits more or less of src/ differs than the two painters: {moved}')
+        S.die(f'between the two commits more or less of src/ differs than the files named: {moved}')
     pics, cells, strikes = {}, [], {}
     for t in (QUIET, *TICKS, GONE):
         fb, fa = F['before'].get(t), F['after'].get(t)
@@ -183,6 +204,17 @@ def sheet(a):
             if dbox[0] < box[0] or dbox[1] < box[1] or dbox[2] > box[2] or dbox[3] > box[3]:
                 S.die(f'tick {t}: pixels differ outside the cut: {dbox} beside {box}')
             cell['boxOfWhatDiffers'] = dbox
+            if row:
+                # the AFTER's bolt is the weaker, read in the bolt's CORE: of the pixels that differ, the lightest tenth of the
+                # BEFORE (the bolt's white middle, lighter than any floor under it; elsewhere a bolt's dark ink over a pale floor
+                # would read the other way) is less light in the AFTER. And how far apart the two stand over all that differs.
+                lb, la = pics['before', t][differs].sum(axis=1) / 3, pics['after', t][differs].sum(axis=1) / 3
+                core = lb >= np.percentile(lb, 90)
+                apart = np.abs(pics['before', t][differs] - pics['after', t][differs]).max(axis=1)
+                cell['lightOfThePxThatDiffer'] = {'corePx': int(core.sum()), 'coreBeforeOf255': round(float(lb[core].mean()), 2), 'coreAfterOf255': round(float(la[core].mean()), 2),
+                                                  'lostOf255APx': round(float((lb[core] - la[core]).mean()), 2), 'apartOf255APx': round(float(apart.mean()), 2), 'apartMostOf255': int(apart.max())}
+                if not la[core].mean() < lb[core].mean():
+                    S.die(f'tick {t}: the AFTER is not the weaker in the bolt\'s core')
             # every pixel that differs lies in the box of a bolt over one of the strikes' places
             inside = np.zeros_like(differs)
             for sx, sy in strikes[t]:
@@ -222,6 +254,15 @@ def sheet(a):
         (font, (236, 196, 110), S.LINE),
         (font, (236, 196, 110), GUARD),
     ]
+    if row:
+        lost = {c['tickOfThePeal']: c['lightOfThePxThatDiffer'] for c in cells if 'lightOfThePxThatDiffer' in c}
+        texts[0] = (title_font, S.INK, row['title'])
+        texts[1] = (font, S.INK, texts[1][2].split('; of src/')[0] + '; ' + row['differs'])
+        texts[2] = (font, S.DIM_INK, f'MEASURED on the stills themselves: the two are EQUAL pixel for pixel on the tick before the peal ({QUIET}), on its first three ticks (the bolt whole in both), on its last tick (nothing of the Bell drawn in either) '
+                                     f'and on the tick after ({GONE}, the strikes let go); they are NOT equal on its fourth and fifth ticks (the count stands under each cell; every pixel that differs lies inside the cut and inside the box of a bolt over a strike\'s place). '
+                                     'The knight and both strikes stand at the same pixels in the two at every tick (0 px between them). On both ticks that differ the AFTER\'s bolt is the WEAKER, read in its core (the lightest tenth of the pixels that differ, a mean of the three channels): '
+                                     + '; '.join(f'on the {("first", "second", "third", "fourth", "fifth", "sixth")[n - 1]} tick {v["coreBeforeOf255"]:.0f} of 255 before and {v["coreAfterOf255"]:.0f} after, and over all that differs the two stand {v["apartOf255APx"]:.1f} of 255 a pixel apart (at most {v["apartMostOf255"]})' for n, v in sorted(lost.items()))
+                                     + '. AS THE PAINTER LAYS IT (the test holds this, the stills do not measure it): BEFORE whole, whole, whole, whole, 0.43, nothing; AFTER whole, whole, whole, two thirds, one third, nothing.')
     lines = []
     for fnt, ink, text in texts:
         for l in S.wrap(probe, text, fnt, W - 32):
@@ -254,15 +295,15 @@ def sheet(a):
     if a.look:
         S.OUT = ROOT / 'out/work/bell/leaves'
         S.OUT.mkdir(parents=True, exist_ok=True)
-    stem = (f'Dusk Knight - The Thunder Bell bolt, in the game, before and after, one peal tick by tick, level 1 from tick {FIRST}, the computer, '
+    stem = (f'Dusk Knight - {row["stem"] if row else "The Thunder Bell bolt, in the game, before and after, one peal tick by tick"}, level 1 from tick {FIRST}, the computer, '
             f'{heads["before"]["commit"][:8]} and {heads["after"]["commit"][:8]} - main {a.main[:8]}')
     name, size = S.save(im, stem)
     if not a.look:
-        (S.OUT / 'bell-reads-game-wide.measures.json').write_text(json.dumps({
+        (S.OUT / (row['record'] if row else 'bell-reads-game-wide.measures.json')).write_text(json.dumps({
             'window': WINDOW, 'main': a.main, 'before': heads['before'], 'after': heads['after'], 'filesOfSrcThatDiffer': moved, 'starter': LOOK, 'pealFromTick': FIRST,
             'equalBeforeThePealAtTick': QUIET, 'equalAfterItAtTick': GONE, 'cut': box, 'boltBoxAsLaidPx': {'toEachSide': round(bw_l, 2), 'up': round(b_up, 2), 'down': round(b_down, 2), 'room': ROOM},
             'cells': cells, 'leaf': {'file': name, 'bytes': size}, 'faults': a.faults}, indent=1) + '\n')
-    print(json.dumps([{k: c[k] for k in ('tick', 'pxThatDiffer', 'bolt') if k in c} for c in cells]))
+    print(json.dumps([{k: c[k] for k in ('tick', 'pxThatDiffer', 'bolt', 'lightOfThePxThatDiffer') if k in c} for c in cells]))
 
 
 def main():
@@ -275,6 +316,7 @@ def main():
     t.add_argument('--before', required=True)
     t.add_argument('--after', required=True)
     t.add_argument('--main', required=True)
+    t.add_argument('--row', default='O2743', choices=sorted(ROWS), help='the keeper\'s row the leaf is of: which ticks are equal and which differ')
     t.add_argument('--times', type=int, default=1, help='how many times each pixel of a cut is drawn')
     t.add_argument('--faults', default='NOT YET LOOKED AT: a first leaf into scratch.')
     t.add_argument('--look', action='store_true', help='a first leaf into out/work/bell/leaves, no record: to be looked at before the faults are written')
