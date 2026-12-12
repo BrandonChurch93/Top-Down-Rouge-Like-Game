@@ -649,8 +649,10 @@ export function makePairing(): Made {
         }
       } else if (/^boss flinch/.test(name)) out = each('enemyHit.body', memberBodies(id));
       else if (/^(at 3\.0 s, )?(the )?entry\b/i.test(when)) {
-        // B001 and its takes: the bodies that name no entry sound of their own, by their cards.
-        out = memberCards(id).map((card) => pair('ringLocked', card));
+        // B001 and its takes: the bodies that name no entry sound of their own, by their cards. A member the plan's
+        // map marks "[its own]" comes in a way of its own and is not asked the shared sound (the keeper's row O3297).
+        const own = new Set((members.get(id) ?? []).filter((m) => /\(LA\d+\) \[its own\]/.test(m.thing)).map((m) => m.thing.replace(/\s*\(LA\d+.*$/, '')));
+        out = memberCards(id).filter((card) => !own.has(card)).map((card) => pair('ringLocked', card));
       } else if (/^Runner caught/.test(name)) out = [pair('chestDropped', 'war')];
       else if (/fade to ash at the boss warning/.test(name)) out = [pair('fieldCleared')];
       else if (/^the Runner loses a fifth/.test(when)) out = [pair('bossBeat', key(ANY, 'coins'))];
