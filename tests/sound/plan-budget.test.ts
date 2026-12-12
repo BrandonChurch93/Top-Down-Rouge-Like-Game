@@ -5,11 +5,21 @@
 //
 // No number of the plan is typed here: each is read by proseNumber(name), by the name src/sound/budget.ts holds for
 // it. What the engine does with a budget is held on made numbers in tests/sound/budget.test.ts and ramp.test.ts.
+//
+// TWO DAYS. The budget's own block is read twice: on the data as it stands, and on THE DAY THE DATA HOLDS EVERY
+// NAME THE SOUND WAITS FOR (the owed names, the names to come, the names of a beating cue's times: src/sound/
+// budget.ts, src/sound/beats.json). For that day a made value is laid under each such name the data does not hold,
+// in this file's own memory of the data and in no file, and taken away after the block: the tests carry their own
+// (the lead's mail cm228). WHY: READ on ff194480, Dec 12, 2026: the block held the budget's keys on today's data
+// alone, and the fifth piece (4367a969) made the budget hand a cue's times the day the data holds their names; the
+// data's builder's O3335 lays those names (agent/pipeline_builder-o3335-drum, 8ffe3f6b), and joined with it the
+// keys' expect would have gone red with no test of mine to say so before.
 import { readFileSync } from 'node:fs';
-import { describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { proseNumber, views } from '../../src/data/index';
 import type { ProseValueName } from '../../src/data/index';
-import { BUDGET_NAMES, BUDGET_OWED, BUDGET_TO_COME, BUDGET_WAITS, CUE_IDS, CUT_CUES, LOOP_CUES, SoundEngine, factsOf, isLoop, planBudget } from '../../src/sound/index';
+import { BUDGET_NAMES, BUDGET_OWED, BUDGET_TO_COME, BUDGET_WAITS, CUE_IDS, CUT_CUES, LOOP_CUES, SoundEngine, beatNames, factsOf, isLoop, planBudget } from '../../src/sound/index';
+import type { SoundBudget } from '../../src/sound/index';
 import type { ContextLike, GainLike, SourceLike } from '../../src/sound/index';
 import { SOUND_TEST_LIMIT_MS } from './limits';
 
@@ -37,6 +47,21 @@ const prose = views.prose as unknown as Record<string, { unit: string; value?: n
  * (src/sound/budget.ts, BUDGET_OWED), and those the data has yet to name (BUDGET_TO_COME).
  */
 const YET: Readonly<Record<string, string>> = { ...BUDGET_OWED, ...BUDGET_TO_COME };
+/** True for a name the data holds a value under, as this file's memory of the data stands. */
+const held = (name: string): boolean => prose[name]?.value !== undefined;
+/** Every name the sound waits for: those of YET, and those of the times of the cues that beat. */
+const WAITED: readonly string[] = [...Object.values(YET), ...Object.values(beatNames).flat()];
+/**
+ * Made values of this file, not the plan's: the first a made day lays, and the step from one to the next, so that
+ * no two names hold the same.
+ */
+const MADE_FIRST = 0.75;
+const MADE_STEP = 0.5;
+/** The days the budget's own block is read on. */
+const DAYS = [
+  { day: 'the data as it stands', made: false },
+  { day: 'the day the data holds every name the sound waits for (made values, in memory)', made: true },
+] as const;
 type Named = keyof typeof BUDGET_NAMES;
 const fields = Object.keys(BUDGET_NAMES) as Named[];
 /** The number of the plan a thing of the budget is read from, in seconds where it is a time. */
@@ -91,7 +116,47 @@ function engine() {
 
 const once = CUE_IDS.filter((cue) => !isLoop(cue) && !CUT_CUES.includes(cue));
 
-describe('the plan\'s budget of the sounds, read by name', () => {
+describe.each(DAYS)('the plan\'s budget of the sounds, read by name: $day', ({ made }) => {
+  /** The names a made day laid a value under: those the data did not hold. */
+  const laid: string[] = [];
+  beforeAll(() => {
+    if (!made) return;
+    for (const name of WAITED) {
+      if (held(name)) continue;
+      prose[name] = { unit: NO_UNIT, value: MADE_FIRST + laid.length * MADE_STEP };
+      laid.push(name);
+    }
+  });
+  afterAll(() => {
+    for (const name of laid) delete prose[name];
+  });
+
+  it('the day is what it says: a made day holds every name the sound waits for, and takes none from the data', () => {
+    if (made) for (const name of WAITED) expect(held(name), name).toBe(true);
+    else expect(laid).toEqual([]);
+    console.log(`sound budget, ${made ? 'a made day' : 'the data as it stands'}: of the ${WAITED.length} names the sound waits for the data holds ${WAITED.filter(held).length - laid.length}, ${laid.length} laid here (${laid.join(', ')})`);
+  });
+
+  it('a thing the data owes or has yet to name, and a beating cue\'s times, are handed as the data holds them, and not before', () => {
+    const budget = planBudget() as SoundBudget & Readonly<Record<string, unknown>>;
+    for (const [field, name] of Object.entries(YET)) expect(budget[field], `${field}: ${name}`).toBe(prose[name]?.value);
+    for (const [cue, names] of Object.entries(beatNames)) {
+      // Its times stand in the budget the day the data holds every one of its names, in the names' order.
+      const times = names.every(held) ? names.map((name) => prose[name]!.value) : undefined;
+      expect(budget.beatsAtS?.[cue], cue).toEqual(times);
+      const [last] = names.slice(-ONE_PLACE);
+      if (times === undefined || last === undefined || !laid.includes(last)) continue;
+      // With one name of its names not held, the cue is handed no time at all.
+      const kept = prose[last];
+      delete prose[last];
+      try {
+        expect(planBudget().beatsAtS?.[cue], `${cue} without ${last}`).toBeUndefined();
+      } finally {
+        prose[last] = kept;
+      }
+    }
+  });
+
   it('holds every thing of the budget, each the number of the plan under its name, a time in seconds', () => {
     const budget = planBudget();
     // A thing the data owes or has yet to name stands in the budget from the day the data holds its name, and not before.
