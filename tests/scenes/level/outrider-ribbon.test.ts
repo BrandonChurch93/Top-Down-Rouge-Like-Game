@@ -220,24 +220,33 @@ describe('the Outrider\'s pennant and its gold ribbon to the standard (LA4 l.157
     state.enemies = state.enemies.filter((e) => e.id !== one.id);
     tick(state, model, [killed]);
     const deadListed = (alpha: number): boolean => model.list(state, alpha).some((o) => o.kind === 'enemy' && o.id === one.id && o.deadAt !== undefined);
-    expect(deadListed(1), 'the fallen body is listed').toBe(true);
+    expect(deadListed(0), 'the fallen body is listed').toBe(true);
+    // At every picture the fallen body is listed at, and at no other.
     const shares: number[] = [];
-    while (deadListed(1)) {
+    while (deadListed(0)) {
+      const seen: number[] = [];
       for (const alpha of ALPHAS) {
         expect(looksOf(model, state, alpha, RIBBON).map((g) => g.id), 'the other\'s ribbon alone').toEqual([other.id]);
         const got = looksOf(model, state, alpha, SNAP);
-        expect(got.map((g) => g.id), 'one snap, the fallen one\'s').toEqual([one.id]);
+        if (!deadListed(alpha)) {
+          expect(got, `alpha ${alpha}: no snap where the body is listed no more`).toEqual([]);
+          continue;
+        }
+        expect(got.map((g) => g.id), `alpha ${alpha}: one snap, the fallen one's`).toEqual([one.id]);
         const g = got[0]!;
         expect(Math.hypot(g.x - fell.x, g.y - fell.y), 'where it fell').toBeLessThan(NEAR);
         expect(g.size, 'its radius').toBe(one.radius);
         expect(Math.hypot(g.x2 - bag.banner.x, g.y2 - bag.banner.y), 'the banner\'s foot').toBeLessThan(NEAR);
         expect(g.t, 'a share').toBeGreaterThanOrEqual(0);
         expect(g.t, 'a share').toBeLessThan(1);
+        seen.push(g.t);
       }
-      shares.push(looksOf(model, state, 1, SNAP)[0]!.t);
+      // Between two ticks the share goes on.
+      for (let n = 1; n < seen.length; n++) expect(seen[n]!, 'rising between two ticks').toBeGreaterThan(seen[n - 1]!);
+      shares.push(seen[0]!);
       tick(state, model);
     }
-    // The share spent: nothing at the fall, then one part of the body's listing a tick.
+    // The share spent at a tick's first picture: nothing at the fall, then one part of the body's listing a tick.
     expect(shares.length, 'the ticks the fallen body was listed').toBeGreaterThan(1);
     shares.forEach((t, k) => { expect(Math.abs(t - k / shares.length), `tick ${k} of ${shares.length}`).toBeLessThan(NEAR); });
     for (const alpha of ALPHAS) {

@@ -65,6 +65,7 @@ import { arenaBandL } from './kinds';
 import { reachesBand } from './wall-solids';
 import type { WallSolid } from './wall-solids';
 import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, lordFiguresOf, rowFiguresOf } from './row-figures';
+import { OUTRIDER_KIND, OUTRIDER_RIBBON, OUTRIDER_SNAP, forkOf, snapShare } from './outrider';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
 import type { CutPiece } from './wall-clip';
 import { statusRowLook, statusRowStacks } from './status-row';
@@ -3418,6 +3419,63 @@ export class SceneModel {
   }
 
   /**
+   * The Outriders of the Khan's fork (outrider.ts): for each id the fork's bag names, a ribbon where its body
+   * lives (OUTRIDER_RIBBON: its ground point between two ticks, its radius, the standard's foot, how taut) or
+   * a snap where it fell and the scene still lists its body (OUTRIDER_SNAP: where it fell, its radius, the
+   * foot, the share of the body's listing spent). Each only where a painter of its look answers. Not listed
+   * where the whole of it lies off the picture, nor where the standard has no foot (held up, and no Khan).
+   */
+  private outriders(state: State, fight: BossFight, now: number, a: number, seen: (x: number, y: number, size: number) => boolean): void {
+    const ribbons = lookFor(OUTRIDER_KIND, OUTRIDER_RIBBON, '') !== null;
+    const snaps = lookFor(OUTRIDER_KIND, OUTRIDER_SNAP, '') !== null;
+    if (!ribbons && !snaps) return;
+    const fork = forkOf(fight, now, a);
+    if (fork === null) return;
+    let fx = fork.x;
+    let fy = fork.y;
+    if (!fork.planted) {
+      const khan = enemyById(state, fight.enemyId);
+      if (!khan || khan.gone) return;
+      fx = lerp(khan.prev.x, khan.pos.x, a);
+      fy = lerp(khan.prev.y, khan.pos.y, a);
+    }
+    for (const id of fork.riders) {
+      if (typeof id !== 'number') continue;
+      const e = enemyById(state, id);
+      let x: number;
+      let y: number;
+      let size: number;
+      let t: number;
+      let look: string;
+      if (e && !e.gone) {
+        if (!ribbons) continue;
+        x = lerp(e.prev.x, e.pos.x, a);
+        y = lerp(e.prev.y, e.pos.y, a);
+        size = e.radius;
+        t = fork.taut;
+        look = OUTRIDER_RIBBON;
+      } else {
+        if (!snaps) continue;
+        let d: DeadBody | undefined;
+        for (const dead of this.moments.dead) if (dead.id === id) d = dead;
+        if (!d || now + a >= d.until) continue;
+        x = d.x;
+        y = d.y;
+        size = d.radius;
+        t = snapShare(d.at, d.until, now, a);
+        look = OUTRIDER_SNAP;
+      }
+      if (!seen((x + fx) / 2, (y + fy) / 2, Math.hypot(fx - x, fy - y) / 2 + size)) continue;
+      const it = this.item(OUTRIDER_KIND, id, x, y, size);
+      it.look = look;
+      it.x2 = fx;
+      it.y2 = fy;
+      it.t = t;
+      if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
+    }
+  }
+
+  /**
    * The chain of each haul (kegs.ts, THE CHAIN): one item of the look KEG_CHAIN under the haul's hazard's
    * number, at the censer's ground point of this picture (the same sum as the censer's own item, below in
    * list), its second place his ground point: the body the hazard names where the state holds him, shown
@@ -4205,6 +4263,12 @@ export class SceneModel {
     // PICK (the contract and the card name no place among the floor's own things): where the Fox's dust
     // lies, under every danger mark, as ground of the floor itself. To undo: move this one line.
     if (fight) this.fightGrounds(fight);
+    // The Outriders' pennants, their gold ribbons to the Khan's standard, and a ribbon's snap (outrider.ts;
+    // the keeper's row O3222; card LA4 l.157, l.160: harmless).
+    // PICK (the knight's painter's words: "over the ground, UNDER every danger mark and under the bodies"; no
+    // place is named among the floor's own things): right over the fight's neutral grounds, so the sand's
+    // trail lies under the ribbon and every mark over it. To undo: move this one line.
+    if (fight) this.outriders(state, fight, now, a, seen);
     // A line's splash at a death (kit/REQUESTS.md R108; the lead's mail of Dec 4, 2026, 11:16 AM MT: the
     // Rot's splash at a rotted body's death "is listed UNDER the living bodies and OVER the floor"): the
     // death's burst that says a mutation line (isSplash), here on the floor.
