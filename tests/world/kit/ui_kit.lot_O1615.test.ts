@@ -57,8 +57,8 @@ import { FAMILY, ROOT, WINDOWS, WITHIN_PX } from './lay_measure.mjs';
 const READS_MS = 60_000;
 /** The drawing before the tests: two runs of the stills tool at one time, each the four windows. A RUN OF THE TOOL
  * WAITS ITS TURN (stills_turn.mjs: two runs at one time on a seat), so the limit is the one the folder's other
- * files that draw give themselves: it holds the wait behind their drawing as well as this file's own (MEASURED
- * alone, below the group). */
+ * files that draw give themselves: it holds the wait behind their drawing as well as this file's own. MEASURED
+ * Dec 11, 2026, 8:41 PM MT, alone: this file whole in 419.68 s. */
 const DRAWS_MS = 2_400_000;
 /** The screen that is the Title itself, by its folder's name: the plain test holds its moments. */
 const TITLE = 'title';
@@ -128,9 +128,12 @@ function seenIn(c: Asked): Seen | null {
 
 const round = (n: number): string => (Math.round(n * 10) / 10).toFixed(1);
 
-/** RED FIRST (KIT 170): the row is a plain test in this commit, and it is red. */
-const OPEN = false;
-const TODAY = '';
+/** THE ROW STANDS OPEN TODAY: an expected fail that names its row and fails for its own reason. The day every cell
+ * holds it goes red: OPEN is set false in the commit that cures it, and the row is a plain test from then on. */
+const OPEN = true;
+/** MEASURED Dec 11, 2026, 8:41 to 8:48 PM MT, alone, by this file as a plain test on the tree of KIT 170 (main
+ * 57b00891; the red that said so: assets-src/ui-kit/red/, KIT 170). */
+const TODAY = 'of the 131 cells 119 show him and 46 of those hang, none on the Title and none in the wide window, each on the Main menu or under a panel that stands over it: the upright phone 13 (168.9 px on early_locked and the two locked_row_tooltip, 279.9 on the two view_victory, 732.9 on saved, over the Resume tile, 30.9 to 198.9 under a notice, 850.9 under the Resume panel), the iPad 8 (27.6 px, on saved 135.6), the sideways phone 25 (171.6 to 185.6 px)';
 
 describe('row O1615: the Title\'s rider stands on the ground of the painting, on the painted still, in the four windows', { timeout: READS_MS }, () => {
   const cells: Cell[] = [];

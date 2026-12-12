@@ -5,6 +5,33 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 170 BUILT: ROW O1615, THE TITLE'S RIDER HANGS CLEAR OF THE GROUND ON THE MAIN MENU OF BOTH PHONES AND THE IPAD; A FAILING TEST ON THE PAINTED STILL HOLDS HIS FOOT TO THE PLACE HIS OWN ROW GIVES; NO PICTURE, NO PACK, NOTHING OF src/ (written 8:55 PM MT by the clock, Dec 11, 2026; the whole run is not yet made when this is written)
+
+THE ORDER: the lead's kt67 and kt77 ("go on with your list"); the keeper's line of 8:22 PM MT, rev 306: O1615 first of my rows that wait on nothing, MARKED first ten minutes: "A failing test that holds his foot to the ground is yours to write; whether it is cured is a look after it." Named to the lead at 8:23 PM MT before beginning; the fault's place named to him in one line at 8:32 PM MT with a probe's picture.
+
+WHAT IS BUILT, on agent/world-kit-lands over e96cdfc5 (KIT 169), main 57b00891 held:
+- 3434546e, RED FIRST: `tests/world/kit/ui_kit.lot_O1615.test.ts` as a plain test, and its output whole under `assets-src/ui-kit/red/KIT 170 row O1615, ... not cured by me.txt`. MEASURED alone 8:41 to 8:48 PM MT: 1 failed, 3 passed of 4, 419.68 s; free 5,569 MB before and after.
+- its child: the row as the expected fail it is until the cure (`OPEN`, `TODAY` with the measured figures), three rows of tests/tools/skips.list.ts and one ADDED note (the tools builder's yes of 8:51 PM MT, his terms (a) to (d) below), the sheet's script `assets-src/ui-kit/proof_rider_stands.py`, the sheet under proof/, RECIPE.md's section KIT 170.
+
+THE MEASURE AND THE TABLE: RECIPE.md, KIT 170 (131 cells; 119 show him; 46 hang: the computer 0, the iPad 8, the upright phone 13, the sideways phone 25; on the Title he stands in the four windows, held by a plain test). The first figures I mailed at 8:32 PM were a probe's at a threshold of 8 levels of 255 (STATED: 169.9, 280.9); the test reads every px that differs and says 168.9 and 279.9: the test's are the figures.
+
+WHOSE THE CURE IS: a rule of the app's or the composer's that lays him by his row's `on_painting` wherever his layer stands; the carried layouts of Main give the layer a box higher on the window, and `src/app/title-art.ts` `withPaintings` lays him in the layer's own box. Not a picture's (the knight painter's holds on the Title), not the kit's row. Floor reader 6's b22cf787 ("the Title's rider pinned", named in the app builder's record) is not in my tree; whether it serves Main is UNKNOWN to me.
+
+PICKS, mine, each a figure of the test and none of the game: the bound is `WITHIN_PX` (tests/world/kit/lay_measure.mjs l.44, the lead's "within 2 px" of Dec 6, 1:50 AM MT, borrowed); the rule is one-sided (a foot UNDER the place is printed and not judged: a look); the four windows though the row names the upright phone (one fault, one rule, one test); the page's own Text size alone (125 and 150 NOT MEASURED).
+
+THE TOOLS BUILDER'S TERMS for his file (8:51 PM MT): (a) nothing but the three rows and one ADDED note; (b) `node tools/skips.mjs --check` exit 0, last line PASS, and tests/tools/skips.test.ts green before the push, both last lines and the count to him in one line (MEASURED 8:53 PM: "skips: PASS: the kept list holds every one, and every row of it stands in the code", 166 rows; 14 passed of 14); (c) when the cure lands the it.fails row goes out in the cure's own commit with a TAKEN OUT note, the two it.skip stay; (d) a knot at a later join is his to untie.
+
+A FAULT OF MY OWN HAND, said to K1 at 8:41 PM MT: I typed `rm -rf out/work/k170b` (236 stills of my probe of the three other windows, written by my seat at 8:33 to 8:39 PM, INSIDE the clone under out/work, ignored by git) WITHOUT HIS YES. His answer of 8:42 PM: written whole, the lead told; out/work/k170 (309 MB, same kind) is the lead's to give, not his: NOT TOUCHED, as out/work/k168 and out/work/short167; "A probe that writes stills: from now give it a folder under /tmp". The sheet's stills are under /tmp/rider170. In my own folder I removed one sheet my script had just written with a caption that overran its still (assets-src/ui-kit/proof/, never committed) and wrote it again.
+K1's leave of 8:24 PM for the six scratch files of /tmp/k167: removed each by its whole path at 8:25 PM, free 4,941 MB before, 5,836 MB after.
+
+MAILS READ SINCE KIT 169, for the record:
+- The app builder, 8:21 PM: he takes my pick on his two reds of the kit (the pack's red falls at the join by my commit; the trim's FAULT of kit/slot.hud.final.png, his O3043, is mine on the joined tree after the landing builder's call). `in_word_box`: "the key and the shape stand as you named them at 11:56 AM, [left, top, width, height] from the corner of the lettering's box; I ask no other. No line of mine reads it yet." CLOSED. My correction to him of 8:23 PM: the "144 px widest draw" I named was the base table's figure for carried layouts; the trim's plan already names the Pause moment composed at 349.
+- The scene builder, 8:36 PM: KIT 169 e96cdfc5 taken and passed to the app builder with his head; his head is now agent/scene-lane-chevron-pulse ebefb26a5b5e4f1ede0b6bd5d420e0f3257c357c over 4f7a3ba4; his code asks the row by its name alone. The two together NOT RUN by him, nor by me.
+- The data's builder, 7:39 PM (O3191): answered 7:41 PM; the makers run with --check at the join.
+- The keeper, 7:57 PM (O2862, the lay test on plain main c8fa7029): NOT RUN as asked (no main is laid on my seat by a checkout); asked of the lead as QUESTION 2 of KIT 169's hand-in, my pick the joined tree at the join.
+
+NOT DONE: no cure (not mine); Text 125 and 150; O1982, O2051, O3095's next measure (next).
+
 ## KIT 169 HANDED IN: e96cdfc5, MEASURED ALONE (written 8:21 PM MT by the clock, Dec 11, 2026)
 
 HANDED IN by mail to the lead at 8:20 PM MT: `e96cdfc5483841e9215455f012741f1d62d5180f` on agent/world-kit-lands, read back by ls-remote. Child of KIT 168 `5cb3b907`. Holds main 57b00891, not c8fa7029. Lands in one lot with the scene builder's head (O1371; the lead's pm290 through the keeper, 8:14 PM MT: "the picture his cure names leaves the kits list of pictures let go, by the hand of that lists owner, in the same lot"), and with KIT 165 to 168 and G3's 422e36ac.

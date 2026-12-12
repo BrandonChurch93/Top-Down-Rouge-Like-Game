@@ -2,6 +2,29 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 170, THE TITLE'S RIDER HANGS CLEAR OF THE GROUND ON THE MAIN MENU: MEASURED ON THE PAINTED STILL AND HELD BY A FAILING TEST; NO PICTURE, NO PACK, NO ROW OF THE KIT MOVES (the keeper's row O1615, marked a fault of the first ten minutes; his line of Dec 11, 2026, 8:22 PM MT; written 8:54 PM MT)
+
+WHAT WAS ASKED. "A failing test that holds his foot to the ground is yours to write; whether it is cured is a look after it."
+
+THE MEASURE (`tests/world/kit/ui_kit.lot_O1615.test.ts`). Every moment whose carried layout holds the rider's layer, in the four judged windows at the page's own Text size (131 cells), is drawn by the game's own page twice: as it stands, and with the layer left out (`stills.mjs --source --without "rider layer ..."`, the tool's trial). His paint is every px in which the two differ; his foot as seen is the row under its lowest row. The ground is his own row's word: `art.title.rider`, `on_painting.<family>.hooves`, the knight painter's record of where his hooves stand in that family's painting, times the still's height. HE HANGS where the foot is seen more than 2 px over that place (`WITHIN_PX` of lay_measure.mjs, borrowed: a PICK of the test).
+
+MEASURED alone, Dec 11, 2026, 8:41 to 8:48 PM MT, as a plain test, 419.68 s, 1 failed of 4 (`red/KIT 170 ... not cured by me.txt`, the whole table):
+
+| window | cells | show him | he hangs | how far over the place, px | on the Title |
+|---|---|---|---|---|---|
+| the computer | 33 | 32 | 0 | none | 0.3 px under; with a notice 53.3 under |
+| the iPad | 33 | 28 | 8 | 27.6 (Main: early_locked, the two locked_row_tooltip, the two view_victory; under the Resume panel), 135.6 (Main: saved) | 0.4 px under; with a notice 72.4 under |
+| the upright phone | 31 | 25 | 13 | 168.9 (Main: early_locked, the two locked_row_tooltip), 279.9 (the two view_victory), 732.9 (saved, over the Resume tile), 30.9 to 198.9 (Main under a notice), 850.9 (under the Resume panel) | 0.1 and 1.1 px under; with a notice 138.1 and 174.1 under |
+| the sideways phone | 34 | 34 | 25 | 171.6 to 185.6 (every moment of Main, and what stands over Main) | 0.4 and 1.4 px under; with a notice 42.4 under |
+
+ON THE TITLE HE STANDS in every window (a plain test of the same file holds it). WHERE HE HANGS IS THE MAIN MENU, the screen a new player meets after the first ride, and the panels that stand over it.
+
+WHOSE IT IS. Not the picture's and not the kit's row: both hold on the Title. The carried layouts of Main give his layer a box higher on the window than the place (upright phone: `main_menu/saved_upright_phone.json`, "rider layer", box [74, 177.5, 245, 168]; the Title's [47, 372, 298.5, 204.5]), and the game lays him in the layer's own box (`src/app/title-art.ts`, `withPaintings`). The layouts stay byte for byte the carry's, so the cure is a rule of the app's or the composer's that lays him by his row's `on_painting` wherever his layer stands. The test is an expected fail until then (`OPEN`), with its three rows of tests/tools/skips.list.ts (the tools builder's yes, 8:51 PM MT).
+
+NOT JUDGED BY THE TEST, A LOOK: under a notice he stands LOWER than the painter set him (42 to 174 px), on the grass in front on the upright phone; on the sideways phone his foot is then at the window's last row.
+
+THE SHEET: `proof_rider_stands.py` (it measures as the test does and stops where a pair of stills is the same): `proof/Dusk Knight - the rider stands on the Title and hangs clear of the ground on the Main menu, seven moments as the game draws them, not approved - 2295x2020.jpg`.
+
 ## KIT 169, THE ATTACK-ENTRY CHEVRONS ARE TAKEN OFF `NOT_DRAWN_YET` BEFORE THEIR PAINTER JOINS, AND HELD FOR A RUN (the keeper's row O1371; the scene builder's ask of Dec 11, 2026, 6:56 PM MT; the lead's yes, kt80, 7:44 PM MT; written 7:49 PM MT)
 
 WHY. `icon.chevrons.danger` (KIT 42, a working picture, not approved) stood on the list of rows a ride's screen waits for and no code draws (`pipeline/art/ui_kit.mjs`, KIT 107), so it was let go at a land's load. The scene builder's cure of O1371 lays the lane's entry chevron from the row (his words: `src/ui/lane-entry.ts` `CHEVRON_KIT_ROW` names it, `src/ui/border-danger.ts` `dangerOnBorder` draws it; his head agent/scene-lane-chevron 4f7a3ba4 over main c8fa7029, not read by me). A file of code under src that names a row of the list turns `tests/world/kit/ui_kit.let_go.test.ts` red, and a ride that has let the picture go would show the plate of a missing piece. So: the child first, as KIT 111, 120c, 121 and 127. THE TWO LAND TOGETHER, neither alone.
