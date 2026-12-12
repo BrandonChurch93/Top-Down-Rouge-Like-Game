@@ -2320,8 +2320,16 @@ export function createCore(options: CoreOptions): Core {
    * scope, and over a paused ride where it is the paused group or the form of a dead row's reason. Where another
    * form stands (no ride kept, a trouble of the save, the code just copied) the carried form stands and the row
    * is not drawn. To undo: the moments named in `rowStands`.
+   * PICK (game-plan/PACKS.md l.178: the row is "drawn only with `packs` on"; no line says what stands while the
+   * file of the row's next state is on its way; the app's builder's bound of Dec 12, 2026, 2:04 PM MT: "the file
+   * last come stays laid while the next of the SAME group is on its way, its row taking no press in the gap"):
+   * while the group stands in one place (`place`: the window's family, the Text size, where the Settings stand,
+   * the dead row's reason) and the row's state alone has changed, the file that came last stays in the picture
+   * until the file of the new state has come, so the row and a focus on it do not leave the picture; the row of
+   * that older file takes no press. An asking that failed drops the file: the carried group stands. To undo:
+   * `packsFile` gives the file only where its `key` is the one that stands.
    */
-  let rowFile: { key: string; file: LayoutFile } | null = null;
+  let rowFile: { key: string; place: string; control: string; file: LayoutFile } | null = null;
   let rowAsked: string | null = null;
   let rowComes: Promise<void> = Promise.resolve();
   let rowSeen = false;
@@ -2332,7 +2340,7 @@ export function createCore(options: CoreOptions): Core {
     return now.id === SETTINGS ? now : null;
   }
   /** How the packs' file is asked for as the Settings stand, with the name of that asking; null where the row does not stand. */
-  function rowStands(): { where: PackWhere; reason: boolean; dim: boolean; control: string; key: string } | null {
+  function rowStands(): { where: PackWhere; reason: boolean; dim: boolean; control: string; key: string; place: string } | null {
     if (packs === null || packs.settingsLayout === undefined || packs.restoreRow === undefined) return null;
     const now = rowSettings();
     if (now === null || now.moment === null) return null;
@@ -2342,7 +2350,8 @@ export function createCore(options: CoreOptions): Core {
     if (!stands) return null;
     const where: PackWhere = { secondTab: readsOnly(), fromPause: aside };
     const row = packs.restoreRow(where);
-    return { where, reason, dim: row.dim, control: row.textKey, key: JSON.stringify([lay.family, store.textSizePct(), where, reason, row]) };
+    const place = JSON.stringify([lay.family, store.textSizePct(), where, reason]);
+    return { where, reason, dim: row.dim, control: row.textKey, key: JSON.stringify([place, row]), place };
   }
   /**
    * The row is tended as the Settings stand: the pages are told when the Settings were left ("Settings was left:
@@ -2356,19 +2365,21 @@ export function createCore(options: CoreOptions): Core {
     const stands = rowStands();
     if (stands === null || packs === null || packs.settingsLayout === undefined) { rowAsked = null; rowFile = null; return null; }
     if (stands.key === rowAsked) return stands;
-    const asked = stands.key;
+    const asked = stands.key, place = stands.place, control = stands.control;
     rowAsked = asked;
+    // The file that came last stays while the group stands in its place; in another place it is let go at once.
+    if (rowFile !== null && rowFile.place !== place) rowFile = null;
     // The answer of an asking that is no longer the one made last is let go: the group stands another way by then.
     rowComes = packs.settingsLayout(stands.where, lay.family, store.textSizePct(), stands.reason).then(
-      (file) => { if (rowAsked === asked) rowFile = { key: asked, file }; },
-      () => undefined,
+      (file) => { if (rowAsked === asked) rowFile = { key: asked, place, control, file }; },
+      () => { if (rowAsked === asked) rowFile = null; },
     );
     return stands;
   }
   /** `Core.packsFile`. */
   function packsFile(): LayoutFile | null {
     const stands = rowTend();
-    return stands !== null && rowFile !== null && rowFile.key === stands.key ? rowFile.file : null;
+    return stands !== null && rowFile !== null && rowFile.place === stands.place ? rowFile.file : null;
   }
 
   /**
@@ -2874,9 +2885,10 @@ export function createCore(options: CoreOptions): Core {
       // The packs' row (`rowStands`): a press on it is the pages' own to take (src/app/doorways/pack-pages.ts
       // `pressRestoreRow`: "A dimmed row takes none"), and only while the file with the row stands. What the
       // restore answers is the pages' to say on the row; a restore that threw leaves the row as they say it.
+      // (In the gap between two states of the row the older file stands: its row takes none.)
       const row = rowStands();
-      if (row !== null && control === row.control) {
-        if (packs?.pressRestoreRow === undefined || row.dim || packsFile() === null) return 'none';
+      if (row !== null && (control === row.control || (packsFile() !== null && control === rowFile?.control))) {
+        if (packs?.pressRestoreRow === undefined || row.dim || packsFile() === null || rowFile?.key !== row.key) return 'none';
         packs.pressRestoreRow(row.where).catch(() => undefined);
         return 'screen';
       }
