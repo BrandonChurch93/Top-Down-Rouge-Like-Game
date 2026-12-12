@@ -15,6 +15,132 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 153: the seventy-second sweep, nine of 56 stand, each ruled: one held, eight change nothing in a run; the la5 elite cards on the riders' head; the lead's word for the ninth (Dec 12, 2026, 4:12 AM MT, clock read)
+
+THE SEVENTY-SECOND SWEEP. Head: agent/elites-sweep 84a67d8102354ea36ff8b5825718235a642b08e0 (tree 7b50d540;
+one commit over 32231d8a, the head of the seventy-first; one file,
+tests/sim/enemies/elites/sweep-edges.test.ts +80 and -0; no file of src; the cure is not on this line, its
+head unchanged, agent/elites-snap-not-his-red 9f5c899de4d21fc7280a34de56499da49663997f). Pushed on the
+sandbox prober's line and read back by git ls-remote. Free disk 5611 MB (read).
+
+MEASURED on that head's bytes: the fast folder with tests/engine-math.test.ts (real-loop and soak files left
+out) 67 files, 3,441 passed, 0 failed, 1 skipped (4:03:19 AM to 4:04:11 AM); the same UNDER THE GUARD'S
+SETUP FILE BY A SCRATCH CONFIG (tests/tools/modules-watch.setup.ts of 6cf4a0cb, blob 107e0e0a, laid for the
+run by git restore, its hash read, taken out after by its whole path, in no commit; the SETUP FILES line
+names it) 67 files, 3,441 passed, 0 failed, 1 skipped (4:04:42 AM to 4:05:41 AM); tsc --noEmit exit 0; node
+tools/skips.mjs --check exit 0 (153 rows); plan-values --check exit 0. NOT RUN: the whole npm test, the
+build, the real-loop and soak files.
+
+THE SWEEP. Seed 72, 2:45:09 AM to 3:24:53 AM, alone (841 changes on 391 lines counted before it by the tool
+on the sweep's branch): 56 changes (45 of play.ts, 10 of cards.ts, 1 of reads.ts), each alone; 47 caught and
+9 stood. No row called caught took more than twice the folder's time (the longest 41 s). Caught, by
+operator: an "if (" forced yes 16 of 17; an "if (" forced no 9 of 14; a word of a stage or a phase for
+another 7 of 7; "= 0;" to "= 1;" 4 of 4; "> 0" to "> 1" 1 of 3; "<" to ">" 1 of 2; ": 0" to ": 1" 6 of 6;
+">=" to "<=" 1 of 1; ">" to "<" 1 of 1; "<=" to ">=" 1 of 1.
+
+THE ROW THAT DID NOT END AT FIRST: row 39, play.ts l.2258 (elites), "> 0" with "> 1". The tool waits 300 s
+on a row and kills its group; this row is written 846 s by the clock, with no result file. The 546 s over
+the tool's limit are UNKNOWN: the seat was not watched between two turns. Ridden again alone, 3:27:39 AM to
+3:28:31 AM: exit 0 in 52 s, so the change STANDS and is ruled with the eight below. It is not counted as a
+row without an end.
+
+HELD, one (MEASURED 4:01:35 AM to 4:01:55 AM on the head's tests, the 3 tests of this sweep: green without
+the change; each whole test red on its change, each second clause ridden alone against it before the head
+was cut):
+- play.ts l.2214 (playOn). `playOn`, "if (bag.part && (bag.card < 0 || bag.st === 'recover')) unplant(" with
+  "bag.card > 0": a planted thing whose card is put by stayed on the field. No road of the hand leads to
+  such a bag (STATED by reading: a card is put by at its Recovery's end, after the recall on the Recovery's
+  first tick, and in `leave`, which forgets the thing), and the one card that plants a thing is its body's
+  first (the probe of the cards: at 0 of 2, plain and veteran), so the changed arm met no card above nought.
+  Held on a bag set by hand as the Recovery's end sets it: the staff is taken off the field once and the bag
+  forgets it. Each of the two clauses is red on the change alone; "no card began" alone is not (it says the
+  bed stood as meant).
+
+CHANGE NOTHING IN A RUN, eight, each ruled. The probe of plays (3:39:03 AM to 3:55:44 AM, alone: 832 plays,
+13 ways, a hash of every tick, with each of the nine changes alone) differs on 0 plays for each. tsc
+--noEmit was run with each of the nine alone (3:57:07 AM to 3:59:00 AM) and refuses three. A probe of the
+cards (plain and veteran: 32 cards, 16 bodies) gave the figures of the data; they are STATED, of my own
+probe, but for the two a test holds (the bodies' two cards; the pool card's one act).
+- play.ts l.178 (gaitOf). `gaitOf`, "if (found !== undefined) return found;" with "if (false && ...": a
+  memo; the gait is read from the roster anew at each ask, the same. tsc refuses it (1 error).
+- play.ts l.954 (strikeBegins). `strikeBegins`, "bag.zone = card.stays > 0 ?" with "> 1": the one card whose
+  effect stays, the Solar Standard, stays 300 ticks at the bed's rate, and every other card nought (the
+  probe of the cards, plain and veteran).
+- play.ts l.1007 (tendZone). `tendZone`, "if (!z) return;" with "if (false && ...": its one caller asks
+  "bag.zone &&" first (STATED by reading). tsc refuses it (10 errors).
+- play.ts l.1185 (inFull). `inFull`, "if (!card.whole) return true;" with "if (false && ...": a card not
+  bound holds no mark that hurts (9 of the 32 in each hand, 0 of them with one; the fifty-third and the
+  fifty-fifth sweeps' facts), so the loop under the line finds no shape to ask.
+- play.ts l.2089 (playOn). `playOn`, where a later act is refused, "if (card.pool && bag.lock) seedPools("
+  with "if (false && ...": the one card with a pool, the Acid Stampede, holds 1 act in each hand, so no
+  later act of it is there to be refused. The fact is held at the foot: red on a second act given the card
+  by hand, the clause of the acts alone too; the clause that names the card alone is not. tsc refuses the
+  change (1 error).
+- play.ts l.2258 (elites). `elites.plays`, "cardsOfElite(...).length > 0" with "> 1" (the one first read as
+  not ended): each of the 16 bodies holds 2 cards in each hand (./module.test.ts, "there are sixteen, of two
+  cards each", for the plain hand).
+- cards.ts l.1247 (build). cards.ts `build`, the Crystal Hail Fan's trim, "if (first.some(...) ||
+  second.length !== ... ) { throw" with "if (false && ...": a guard of the data, which throws where the
+  trim's waves are not the card's own bearings; they are.
+- cards.ts l.1578 (eliteCards). cards.ts `eliteCards`, "if (!cards) {" with "if (true || ...": a memo; the
+  cards are built anew at each ask, the same. It changes the time alone: the fast tests green in 252 s
+  against 50 to 52 s for the other eight (the one first read as not ended: on its second run), and the
+  probe's 832 plays, all equal, took 483,666 ms and so overran the probe's own limit of 240,000 ms.
+
+None of the nine is a fault of the game as it stands: src is unchanged and right on each. No PICK in src. A
+fact that one of the eight leans on (the one card with a pool holds no act after its first) is held by a
+test of this head, red on a second act given by hand.
+
+THE LANDING BUILDER: one line at 4:07:45 AM, the sweep line's new head. MEASURED, this head's tree with the
+cure's two files laid over it in my checkout for one run and put back clean (play.ts equal by cmp, status 0
+lines), 4:06:11 AM to 4:07:05 AM: 68 files, 3,449 passed, 0 failed, 1 skipped.
+
+TALLY, sweeps 8 to 72 (ELITES 151's figures and this sweep's): 1,910 changes, 1,553 caught, 2 did not end,
+355 stood: 142 held, 205 change nothing, 8 named and not held; beside them 4 made by hand, held. 2,166 rows.
+
+ROW O3320 AFTER ELITES 152. The lead's el55 (2:42 AM MT): 4fae53dbbf2e340a395efa21494df6eaca1fec90 of
+agent/elites-o3320 is TAKEN, in the eighth. Two things were owed.
+- THE PROOF OF "one whole at least" (l.481), which ELITES 152 said no ride proved: A PROOF RIDE WITH A
+  CHANGE BY HAND in the second tree, alone, niced, --fsModuleCache=false, the one clause of the veteran ride
+  by -t, 2:42:52 AM to 2:44:37 AM: 1 failed, 55 skipped, l.481, "splinters of the ride that are splinter_L
+  long: expected 0 to be greater than 0". The change of that ride was named in my mail of that hour and is
+  kept in no file; I do not write it here from memory: UNKNOWN in this record. The tree's status reads 0
+  (but node_modules) now, detached at the mend's head.
+- THE RIDE ON THE RIDERS' HEAD, agent/riders-haunch 5403845b10b1a04e760aa3bb43589e58f073572e (tree 1f79e99a,
+  2 commits over the cut 13e37adf: M bots/policy.ts; A tests/bots/haunch.test.ts; M
+  tests/bots/keeps-when.test.ts; M tests/bots/policy.test.ts; its la5 elite-cards file is the cut's own,
+  blob 0777bf3f). The road, each git on the sandbox prober's line under GIT_NO_LAZY_FETCH=1 at a gap with no
+  vitest: the head fetched by its full sha; of 9,304 ids under the second tree's lines 4 lacked and came by
+  one fetch; the head laid there by a detached switch; the walk of the static imports from the file: 308
+  files, none not laid. MEASURED with the mend laid by git restore from 4fae53db (blob 7fced303), the file
+  alone, niced, --fsModuleCache=false: 56 passed of 56 (3:28:59 AM to 3:32:00 AM) and 56 passed of 56
+  (3:32:04 AM to 3:35:01 AM). MEASURED with the cut's UNMENDED file and the probe's prints, a copy at one
+  path for one ride, taken out after (3:35:15 AM to 3:38:12 AM): 56 passed of 56. The probe's figures
+  (STATED, of my own probe): the plain ride lays 15 splinters in 5 casts and the veteran ride 20 in 4 (Jarls
+  2164, 2518), every one splinter_L long, none short, none over; the nearest whole end of the veteran ride
+  stands 0.0514 L clear of a wall (tick 28559); 0 steps of the Caller inside her retreat that did not back
+  off. The tree was put back, detached at 4fae53db, status 0 but node_modules. NOT RUN there:
+  tests/ui/carry.test.ts and tests/ui/carried-blanks.test.ts (the sandbox prober's word of 2:54 AM MT: a
+  ride that would fetch), the whole npm test, the build.
+
+WHAT THAT SAYS, and the lead's el56 (4:04 AM MT): on the riders' head the ride is another (other Jarls,
+other ticks; that its change of bots/policy.ts is why is STATED by reading the paths, not probed), and on it
+no splinter is cut short, so the unmended file is green there where it was red twice on the cut. The mend is
+green on both. The short clause (l.467 of the mended file: a splinter shorter than splinter_L has its end's
+disk at a wall) therefore rests on the cut's ride and on my proof rides by hand of 2:15 to 2:44 AM MT alone.
+The lead: the mend stays as taken, in the eighth; the riders' head opens the ninth; FOR THE NINTH a made
+case of its own, a splinter cut short laid by the test itself, the failing test first, so that the clause
+does not rest on a ride that may turn. OWED, not begun at this record: that test; the 41 steps of l.637 on
+the rider and field's stack, UNKNOWN until I read them.
+
+A BREACH OF MY OWN RULE OF THE STAMP in this stretch (a time is read from the clock, never written ahead):
+my notes name one and do not hold which stamp it was. UNKNOWN which; I do not make one up. Every time of
+this record is read from a file a script wrote at the hour, or from the clock at the record's writing.
+
+MAILS: the sandbox prober (each fetch, lay, ride and push, before and after); the lead, el127 (3:38 AM MT:
+the rides on the riders' head, the probe, the sweep's end) and el128 (4:07 AM MT: this head in one line);
+the landing builder, one line. Every git of this head and of this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 152: row O3320, the red of the la5 elite cards on the eighth round's cut read as a witness and mended, tests alone (Dec 12, 2026, 2:40 AM MT, clock read)
 
 ROW O3320 (the keeper, 1:47 AM MT; the landing builder asked the same at 2:00 AM MT). Head:
