@@ -1,5 +1,47 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 10:12 PM MT: THE SHEET OF TAKES for three enemy missiles that are no quarrel (the Thorn Archer's thorn, the Elder Briar Witch's hex bolt, the Venom Toad's spit): SIX TAKES, two a missile, NONE KEPT, NONE CUT, NONE BUILT. No code of the game moved.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+READ: the lead's fx139 of 10:05 PM (fx136, fx137 and my fx138 read; my picks stand as working picks; no cure of the frost breath before the look sample, its faults go on the look sample's list through the keeper; a new take of the rot after it, on a line first; b8368c06 stays my one head for the eighth and 4378cdf7 rides the round after, joined over the new main then). My next mail is fx140.
+
+A SLIP OF MINE, said here and on the sheet: my fx134 offered, and so the lead's GO of fx135 names, "the three missiles of Land 2". The Thorn Archer and the Elder Briar Witch are of Blackwood Weald (Land 2); the VENOM TOAD IS OF THE BLIGHTED MIRE, LAND 3 (STATED from src/data/rosters.json and the card's own name, "Acid Glob and Puddle, LA3 Venom Toad"). The GO names the Toad's spit by name, so its two takes were made with the others; whether it goes on with Land 2's two is asked of the lead (my pick: yes, it is made and costs nothing more to show).
+
+WHAT IS MADE:
+- `assets-src/fx-thorn/original/` (t1_thorn_arrow.png, t2_thorn_dart.png), `assets-src/fx-hexbolt/original/` (t1_hexbolt_bramble.png, t2_hexbolt_shard.png), `assets-src/fx-spit/original/` (t1_spit_bile.png, t2_spit_froth.png): the six pictures as the tool handed them, bytes untouched, each with `prompts.json` (model, pictures passed in by path and git blob, prompt whole, sha256) and a RECIPE.md (the table of takes with sha256, bytes, size, paint, danger colour, kept: no).
+- `assets-src/fx-thorn/takes_sheet.py`, `takes_faults.txt`, `proof/Dusk Knight - Six takes for three enemy missiles, the Thorn Archers thorn, the Elder Briar Witchs hex bolt, the Venom Toads spit, none kept - main c8fa7029 - 1998x2733.png` (1,336,122 B) and `proof/takes-sheet.measures.json`.
+
+THE TAKES: tool `generate_image`, Dec 11, 2026, between 10:02 and 10:04 PM MT, six calls side by side, 16:9 and a transparent ground asked. Take 1 of each by `gpt_image_2_6_flare`, take 2 of each by `gpt_image_2_6_sunburst`, each named in its call (never the default, never seedream_5). Passed in: image 1 the approved picture of the creature (EN12 for the Archer, EN22 for the Witch, EN14 for the Toad; read by the API at c8fa7029, their git blobs in prompts.json), for the style and its materials alone; image 2 my kept take of the quarrel, for the layout alone. Nothing rejected was passed in.
+
+MEASURED (`python3 assets-src/fx-thorn/takes_sheet.py --main c8fa7029d88c70e47457b27133c6221084672c38`, exit 0; the script stops otherwise):
+- each file is the one its prompts.json holds by sha256; no two takes are the same file; each is RGBA, its ground transparent, its paint clear of the picture's edge;
+- the danger colour (research/round6/tools/danger_check.py, read from git): 0 px in the window on all six, PASS;
+- the model: the three flare takes' own blocks name `gpt-image-2.6-flare`; the three sunburst takes' blocks say the family `gpt-image` alone, so for those three the model is STATED by the call and not read from the file;
+- every small drawing is as long on its tile as the sheet says (0.5 L = `shot_body_max_len_L`, at 80 px a L read from my own measured stills of the computer's window: 40 px, and 120 px at three times), within 1.5 px, counted where the tile differs from its bare ground at all; what is SEEN (more than 12 of 255) is shorter for three: the dart 39, the shard 38, the knife 39 of 40;
+- at the size drawn the breadths are: the arrow 9, the dart 9, the bramble 9, the shard 11, the bile 15, the froth 22 px (the quarrel 7, the knife 8).
+- `node tools/marks.mjs`: exit 0, PASS, 1246 pictures read; the six read as "no row of ASSETS.md (a take not kept)". ASSETS.md is not moved (no take is kept).
+NOT MEASURED, said on the sheet: a floor of Land 2 or 3 (none is in the pack of this tree; the two grounds are flat sheet tones); a still of the game; the upright phone; the spit against the disk that hits.
+
+MY PICKS (rule 24: inside my piece), each with its reason:
+- two takes a missile and two models, so that the lead sees the choice of model on one sheet (the GO: "each model named"); the tripwire of twelve a part stands at 2 of 12 for each;
+- no danger colour asked on any take, though the approved pictures show it on the thorn's tip, the glob and the wand stones: the rule of pictures forbids it on a weapon and LR474 (8) has the code lay it round the missile in flight;
+- the size on the sheet is the setting's most (`shot_body_max_len_L`), the quarrel's and the knife's own length, so that the five can be told apart at one length;
+- the grounds are flat tones and are named so (takes_sheet.py GROUNDS, l.60; ALPHA_SEEN l.57, BIG_W l.58, TIMES l.59, TILE_MIN_W l.64): no floor of these lands is in the pack;
+- SEEN is 12 of 255 and EDGE 1.5 px, as assets-src/fx-cap (cap_states.SEEN, EDGE).
+- Which take a missile, for the lead's word before any is kept or built: the thorn take 1 (the arrow), the hex bolt take 2 (the shard), the spit take 1 (the bile). Reasons in the faults below.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number), as the sheet says: ALL SIX: blurry where it should be sharp: at the size drawn (40 px long) the thorns, the binding, the facets and the bubbles are lost; what is left of each is a silhouette and two or three tones. Does not match the approved picture's light: each is painted lit from above, and the light turns with the piece when it flies another way (as the quarrel's and the knife's does). Does not match the approved picture in the one colour the rule forbids on a weapon (the head of this sheet). THE THORN, take 1 (the arrow): one thing reads as another: beside the quarrel it is the same silhouette of vanes, shaft and head, told apart by its orange leaves alone; its head hooks to one side, so it is not the same flying up as flying down. Take 2 (the dart): one thing reads as another: a wooden stake or a root; and it does not match the approved picture, where the Archer nocks an arrow. THE HEX BOLT, take 1 (the bramble): one thing reads as another: a dark twig, dark on the dark ground; its pale core, the one thing that says witchcraft, is not seen at the size drawn. Take 2 (the shard): reads as a pale spearhead; its fibre tail is lost on the pale ground (seen 38 of 40 px); it is the broadest of the four darts (11 px). THE SPIT, take 1 (the bile): reads as what it is, a wet glob with a tail that tells its way; a tadpole to some eyes; UNKNOWN how its green stands on the Mire's floor. Take 2 (the froth): one thing reads as another: a capped acorn or a mushroom; at 22 px broad it is the broadest of the six; whether it then stands outside the disk that hits is UNKNOWN (not measured against the card here). MY PICKS, for the lead's word before any is kept or built: the thorn, take 1 (it is the arrow of the approved picture; the hook to be laid straight by the cut or lived with); the hex bolt, take 2 (it reads on a dark floor and is told from the thorn at a glance); the spit, take 1 (its way reads, and it is the slimmer of the two).
+
+NOT DONE: no take kept, no cut, no piece, no row of ASSETS.md, no line of src/ or tests/; no floor behind them; the glint, the wand-tip flare, the Toad's splash and pool.
+
+HEADS: unchanged. b8368c06 is my one head for the eighth; 4378cdf7 and what follows it on agent/world-effects-looks ride the round after. No file under src/, tests/, tools/ or package.json moved; src/data/MANIFEST.json not moved; no stored ride moves.
+
+TAKES: 6 new tonight (3 `gpt_image_2_6_flare`, 3 `gpt_image_2_6_sunburst`), none kept; 41 kept before, since Dec 3, 2026, 2:32 AM MT. Working minutes: 12,550.
+
+NEXT: the sheet to the lead (fx140); then my rows that wait on nothing.
+
 ## Dec 11, 2026, 9:57 PM MT: e-fireball OF THE LOOK SAMPLE'S LIST (O2651): THE FIREBALL'S BLAST WHERE IT LANDS ON THE KNIGHT, EVERY TICK, BOTH FORMS, four leaves (the computer), Borderland Keep level 1. THE CURE HOLDS IN THE GAME'S OWN RIDE: HE IS DRAWN WHOLE OVER IT. No take; no code of the game moved.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

@@ -1,0 +1,48 @@
+{
+ "t1_hexbolt_bramble.png": {
+  "model": "gpt_image_2_6_flare",
+  "tool": "generate_image",
+  "aspect_ratio": "16:9",
+  "background": "transparent",
+  "passedIn": [
+   {
+    "image": 1,
+    "path": "references/approved/Dusk Knight - Approved - EN22 - Blackwood Weald elites mid-boss and lord - 1672x941.png",
+    "gitBlob": "ac09bc1cf5877bf7ec0504cba8e8f9d5b05ec85e",
+    "for": "the painted style and the materials of its one creature; nothing drawn from it"
+   },
+   {
+    "image": 2,
+    "path": "assets-src/fx-quarrel/original/t1_quarrel.png",
+    "for": "the layout alone (one object, level, point to the right, seen from above, transparent)"
+   }
+  ],
+  "made": "Dec 11, 2026, between 10:02 and 10:04 PM MT (the six calls side by side)",
+  "sha256": "43d454cf6b36e09d16f3b0081db1bec32bef4ae0520ef8636bc9d0d158b95ceb",
+  "kept": null,
+  "prompt": "Image 1 is an approved painting of four forest creatures from a hand-painted medieval fantasy top-down game. Use image 1 only for its painted style (dark painted outlines, visible brush strokes, rich but muted colours) and for the materials of the witch at the upper right (a skirt of thorny bramble, dead grey branches, ash-grey tatters, pale hair, twig wands wrapped in dark iron). Ignore the pink and crimson stones and glow on her wands in image 1 completely: that colour is not wanted. Do not draw any creature or wand from image 1.\nImage 2 shows the layout wanted: one small object alone, lying perfectly level, pointing to the right, seen flat from directly above, on a transparent background. Use image 2 only for that layout and view; do not draw a crossbow bolt or any arrow.\n\nDraw exactly one object, alone: a single witch's hex bolt: a short spindle of twisted thorny bramble wound tight about a core of pale witch-light, lying perfectly level with its point to the right and its tail to the left, seen flat from directly above with no perspective and no tilt, centred, filling about three quarters of the picture's width, on a fully transparent background. The picture is a wide landscape. Nothing else is in it: no wand, no hand, no witch, no creature, no arrow shaft, no feathers, no ground, no shadow, no glow, no halo, no trail, no motion streak, no sparks, no text, no letters, no numbers, no runes, no symbols, no frame.\n\nThe hex bolt, with its tail on the left and its point on the right:\n- its body is a tight twist of three or four dark thorny briar twigs wound round each other like a rope, thickest in the middle and drawn to a sharp point of bare dark wood at the right; small hooked thorns stand off it all along;\n- between the twigs, along the middle of the body, its core shows through in a few slits: a pale bone-white to pale amber light, painted as flat bright paint inside the object like an ember seen through a basket; nothing shines outside the outline;\n- at the left the twigs fray apart into four or five short loose ends with two small dead grey leaves.\nThe whole bolt is about three times as long as it is broad at its widest, and nearly symmetrical about its long axis.\n\nPainted in the style of image 1: painterly brush strokes, rich but muted colour, crisp readable shapes, a thin dark brown-black painted outline round the whole object, lit softly and evenly from above. Its colours are near-black and dark brown briar, ash grey, bone white and pale amber only. No red, no crimson, no magenta, no pink and no purple anywhere, and no glow of any colour outside the object."
+ },
+ "t2_hexbolt_shard.png": {
+  "model": "gpt_image_2_6_sunburst",
+  "tool": "generate_image",
+  "aspect_ratio": "16:9",
+  "background": "transparent",
+  "passedIn": [
+   {
+    "image": 1,
+    "path": "references/approved/Dusk Knight - Approved - EN22 - Blackwood Weald elites mid-boss and lord - 1672x941.png",
+    "gitBlob": "ac09bc1cf5877bf7ec0504cba8e8f9d5b05ec85e",
+    "for": "the painted style and the materials of its one creature; nothing drawn from it"
+   },
+   {
+    "image": 2,
+    "path": "assets-src/fx-quarrel/original/t1_quarrel.png",
+    "for": "the layout alone (one object, level, point to the right, seen from above, transparent)"
+   }
+  ],
+  "made": "Dec 11, 2026, between 10:02 and 10:04 PM MT (the six calls side by side)",
+  "sha256": "bd699289ad748e9789aab98fa0f638f4662f7b8a19c2a08d60d61da69d316899",
+  "kept": null,
+  "prompt": "Image 1 is an approved painting of four forest creatures from a hand-painted medieval fantasy top-down game. Use image 1 only for its painted style (dark painted outlines, visible brush strokes, rich but muted colours) and for the materials of the witch at the upper right (a skirt of thorny bramble, dead grey branches, ash-grey tatters, pale hair, twig wands wrapped in dark iron). Ignore the pink and crimson stones and glow on her wands in image 1 completely: that colour is not wanted. Do not draw any creature or wand from image 1.\nImage 2 shows the layout wanted: one small object alone, lying perfectly level, pointing to the right, seen flat from directly above, on a transparent background. Use image 2 only for that layout and view; do not draw a crossbow bolt or any arrow.\n\nDraw exactly one object, alone: a single witch's hex bolt: a pointed shard of pale smoky crystal held in a small cage of twig and dark iron wire, lying perfectly level with its point to the right and its tail to the left, seen flat from directly above with no perspective and no tilt, centred, filling about three quarters of the picture's width, on a fully transparent background. The picture is a wide landscape. Nothing else is in it: no wand, no hand, no witch, no creature, no arrow shaft, no feathers, no ground, no shadow, no glow, no halo, no trail, no motion streak, no sparks, no text, no letters, no numbers, no runes, no symbols, no frame.\n\nThe hex bolt, with its butt on the left and its point on the right:\n- its body is one long faceted shard of smoky crystal, broad at the left and cut to a sharp point at the right: bone white and pale ash-grey on its upper facets, warm thorn-amber in its depth, with crisp painted facet edges and one small white highlight;\n- round its broad left half a cage of two thin grey twigs bound with three turns of dark iron wire grips it, with two small thorns raked back, one above and one below, mirror images of each other;\n- behind the butt a short tuft of pale hair-like dry fibres, ash-grey.\nThe whole bolt is stout: about two and a half times as long as it is broad at its widest, and symmetrical about its long axis. The crystal is opaque paint, not transparent, and nothing shines outside the outline.\n\nPainted in the style of image 1: painterly brush strokes, rich but muted colour, crisp readable shapes, a thin dark brown-black painted outline round the whole object, lit softly and evenly from above. Its colours are bone white, ash grey, thorn amber, grey-brown twig and dark iron only. No red, no crimson, no magenta, no pink and no purple anywhere, and no glow of any colour outside the object."
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "t1_thorn_arrow.png": {
+  "model": "gpt_image_2_6_flare",
+  "tool": "generate_image",
+  "aspect_ratio": "16:9",
+  "background": "transparent",
+  "passedIn": [
+   {
+    "image": 1,
+    "path": "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png",
+    "gitBlob": "8a322b0fde5655a6f93283589fc8b47ffbbf6eb4",
+    "for": "the painted style and the materials of its one creature; nothing drawn from it"
+   },
+   {
+    "image": 2,
+    "path": "assets-src/fx-quarrel/original/t1_quarrel.png",
+    "for": "the layout alone (one object, level, point to the right, seen from above, transparent)"
+   }
+  ],
+  "made": "Dec 11, 2026, between 10:02 and 10:04 PM MT (the six calls side by side)",
+  "sha256": "7d5276e10df7b1847ee3f43faf5cebfbbd701de13d5184b35c5d70fc48d57c4f",
+  "kept": null,
+  "prompt": "Image 1 is an approved painting of five forest creatures from a hand-painted medieval fantasy top-down game. Use image 1 only for its painted style (dark painted outlines, visible brush strokes, rich but muted colours) and for the materials of the archer at the lower left (grey-brown bark, dark thorns, a skirt of dry russet and ochre leaves). Ignore the pink and crimson arrow tip in image 1 completely: that colour is not wanted. Do not draw any creature, bow or quiver from image 1.\nImage 2 shows the layout wanted: one small object alone, lying perfectly level, pointing to the right, seen flat from directly above, on a transparent background. Use image 2 only for that layout and view; do not draw a crossbow bolt.\n\nDraw exactly one object, alone: a single arrow that was grown and not forged, the arrow of a forest archer made of briar, lying perfectly level with its point to the right and its tail to the left, seen flat from directly above with no perspective and no tilt, centred, filling about three quarters of the picture's width, on a fully transparent background. The picture is a wide landscape. Nothing else is in it: no bow, no string, no hand, no quiver, no creature, no ground, no shadow, no glow, no halo, no trail, no motion streak, no sparks, no text, no letters, no numbers, no runes, no symbols, no frame.\n\nThe arrow, with its tail on the left and its point on the right:\n- a slender shaft of dark briar wood, very slightly crooked like a real twig, about one eighth as thick as the arrow is long, with three or four small sharp thorns standing off it along its length and a few painted bark strokes;\n- at the right its head is one long, hard, slightly curved thorn of dark horn-brown that pales to an ivory point; it is about one quarter of the arrow's length and twice as broad as the shaft where it joins it, bound on with a few turns of pale sinew;\n- at the left two fletchings that are dry autumn oak leaves, russet-orange and ochre with dark veins, one above and one below the shaft, mirror images of each other, swept back; together they cover the rear third of the arrow and are about as broad as a third of the arrow's length; a short dark nock at the very end.\nThe whole arrow is about three and a half times as long as it is broad at its widest.\n\nPainted in the style of image 1: painterly brush strokes, rich but muted colour, crisp readable shapes, a thin dark brown-black painted outline round the whole object, lit softly and evenly from above. Its colours are dark bark brown, horn brown, ivory, pale sinew, russet and ochre leaf only. No red, no crimson, no magenta, no pink and no purple anywhere, and no glow of any colour outside the object."
+ },
+ "t2_thorn_dart.png": {
+  "model": "gpt_image_2_6_sunburst",
+  "tool": "generate_image",
+  "aspect_ratio": "16:9",
+  "background": "transparent",
+  "passedIn": [
+   {
+    "image": 1,
+    "path": "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png",
+    "gitBlob": "8a322b0fde5655a6f93283589fc8b47ffbbf6eb4",
+    "for": "the painted style and the materials of its one creature; nothing drawn from it"
+   },
+   {
+    "image": 2,
+    "path": "assets-src/fx-quarrel/original/t1_quarrel.png",
+    "for": "the layout alone (one object, level, point to the right, seen from above, transparent)"
+   }
+  ],
+  "made": "Dec 11, 2026, between 10:02 and 10:04 PM MT (the six calls side by side)",
+  "sha256": "5213576a2c209918d594f7973e3638262cce4d2db50d99d9f74aad865413a7fb",
+  "kept": null,
+  "prompt": "Image 1 is an approved painting of five forest creatures from a hand-painted medieval fantasy top-down game. Use image 1 only for its painted style (dark painted outlines, visible brush strokes, rich but muted colours) and for the materials of the archer at the lower left (grey-brown bark, dark thorns, a skirt of dry russet and ochre leaves). Ignore the pink and crimson arrow tip in image 1 completely: that colour is not wanted. Do not draw any creature, bow or quiver from image 1.\nImage 2 shows the layout wanted: one small object alone, lying perfectly level, pointing to the right, seen flat from directly above, on a transparent background. Use image 2 only for that layout and view; do not draw a crossbow bolt.\n\nDraw exactly one object, alone: a single great thorn broken from a giant briar and shot as a dart, lying perfectly level with its point to the right and its tail to the left, seen flat from directly above with no perspective and no tilt, centred, filling about three quarters of the picture's width, on a fully transparent background. The picture is a wide landscape. Nothing else is in it: no bow, no string, no hand, no quiver, no creature, no arrow shaft, no feathers, no ground, no shadow, no glow, no halo, no trail, no motion streak, no sparks, no text, no letters, no numbers, no runes, no symbols, no frame.\n\nThe thorn dart, with its butt on the left and its point on the right:\n- its body is one stout, hard, straight thorn that tapers evenly from a broad butt to a needle point: pale wood-ivory along its upper side, warm horn-brown along its lower side, darkening to a near-black hard tip at the right; a few fine painted grain lines run along it and a soft highlight lies on its upper edge;\n- at the left the thorn sits in a short torn stub of grey-brown briar stem with rough bark and two small side thorns, one above and one below, mirror images of each other, raked back like barbs;\n- behind the stub a small tuft of two dry curled leaves, russet-orange and ochre, one above and one below, as its only fletching.\nThe whole dart is stout: about three times as long as it is broad at its widest, and symmetrical about its long axis.\n\nPainted in the style of image 1: painterly brush strokes, rich but muted colour, crisp readable shapes, a thin dark brown-black painted outline round the whole object, lit softly and evenly from above. Its colours are wood-ivory, horn brown, near-black, grey-brown bark, russet and ochre leaf only. No red, no crimson, no magenta, no pink and no purple anywhere, and no glow of any colour outside the object."
+ }
+}
