@@ -245,12 +245,14 @@ describe('the Unbroken Charge\'s shield: the flash on a block (O2951)', () => {
     expect(new Set(edgeOf(l).map((c) => `${(c.x - p.x).toFixed(9)},${(c.y - p.y).toFixed(9)}`)).size).toBe(CHARGE_SHIELD.edgeCopies);
   });
 
-  it('leaves in even steps, one for every share the scene says, under every word of Flashing: the paint, the edge and the light alike, and nothing at the end', () => {
+  it('leaves in even steps, one for every share the scene says, under every word of Flashing: the paint, the light and the edge (its copies taken together, one over another) alike, and nothing at the end', () => {
+    const paintAt = (l: Laid[]): number => paintOf(l)?.alpha ?? 0, lightAt = (l: Laid[]): number => lightOf(l)?.alpha ?? 0;
+    const edgeTogether = (l: Laid[]): number => 1 - edgeOf(l).reduce((left, c) => left * (1 - c.alpha), 1);
     for (const word of [undefined, 'on', 'reduced', 'off'] as const) {
-      for (const pick of [paintOf, lightOf, (l: Laid[]) => edgeOf(l)[0]]) {
-        const at = (t: number): number => pick(flash({ t }, word))?.alpha ?? 0;
+      for (const pick of [paintAt, lightAt, edgeTogether]) {
+        const at = (t: number): number => pick(flash({ t }, word));
         const whole = at(0);
-        if (pick === lightOf && (word === 'reduced' || word === 'off')) { expect(whole, `${word}: the light is not laid`).toBe(0); continue; }
+        if (pick === lightAt && (word === 'reduced' || word === 'off')) { expect(whole, `${word}: the light is not laid`).toBe(0); continue; }
         expect(whole, String(word)).toBeGreaterThan(0);
         SAID.forEach((t, i) => { if (i > 0) expect(at(SAID[i - 1]!) - at(t), `${word}, the step to the share ${t}`).toBeCloseTo(whole / LIFE, 12); });
         expect(at(SAID[LIFE - 1]!)).toBeCloseTo(whole / LIFE, 12);

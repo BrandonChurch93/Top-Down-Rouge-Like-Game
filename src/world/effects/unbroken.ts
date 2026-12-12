@@ -130,9 +130,14 @@ export function unbrokenBlock(book: FrameBook, settings: SettingsOf, bodyL: numb
     const rot = item.angle - CHARGE_SHIELD.crescentAt * TURN;
     const e = edgeAndShadow();
     const push = (e.darkInsideL + e.darkOutsideL) * CHARGE_SHIELD.edgeOut;
+    // THE EDGE LEAVES WITH THE CRESCENT (seen on the strip of Dec 12, 2026: each copy at the flash's share, the
+    // copies stood together nearly whole to the last tick, a grey shape where the pale one had gone, then a pop):
+    // each copy at the share whose `edgeCopies` laid one over another stand together at the flash's own share;
+    // whole on the block's tick, as the waiting crescent's edge is.
+    const edge = CHARGE_SHIELD.edgeAlpha * (1 - Math.pow(1 - left * bright, 1 / CHARGE_SHIELD.edgeCopies));
     for (let i = 0; i < CHARGE_SHIELD.edgeCopies; i++) {
       const at = (i / CHARGE_SHIELD.edgeCopies) * TURN;
-      sink.picture(crescent, item.x + Math.cos(at) * push, y + Math.sin(at) * push, f.wL * k, f.hL * k, rot, e.darkRgb, left * bright * CHARGE_SHIELD.edgeAlpha, f.ax, f.ay, false);
+      sink.picture(crescent, item.x + Math.cos(at) * push, y + Math.sin(at) * push, f.wL * k, f.hL * k, rot, e.darkRgb, edge, f.ax, f.ay, false);
     }
     const share = flareShare(sink);
     sink.picture(crescent, item.x, y, f.wL * k, f.hL * k, rot, WHITE, left * paintUnder(bright, bright * CHARGE_SHIELD.blockGlow, share), f.ax, f.ay, false);
