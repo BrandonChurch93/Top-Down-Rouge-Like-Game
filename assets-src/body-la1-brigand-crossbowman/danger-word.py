@@ -28,8 +28,12 @@ the same canvas: the script stops where the two pictures are not of one size, wh
 box leaves the picture, or where quarrel.json says a key does not pass.
 
 THE TOUGHER FORM: its make.py lays the regular's part.json down again under its own name, the regular's boxes with
-it. They are NOT its boxes (its keys are other takes). After make.py, run this script on the tougher's folder;
-tests/world/rider/danger-word.test.ts is red until then.
+it. They are NOT its boxes (its keys are other takes). After make.py and the bake, run this script on the tougher's
+folder; tests/world/rider/danger-word.test.ts is red until then.
+
+IT RUNS LAST: after derive.py (a regular) or make.py (a tougher form), and after assets-src/body-common/bake.py
+--again, which loses no word but lays each frame's `of` down after the box. This script writes the box as the
+frame's last word, so part.json's bytes are one thing whatever ran before it.
 
 It reads and writes one part.json and nothing else: no picture is made or changed.
 """
