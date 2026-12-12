@@ -2,6 +2,16 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3351, the data's half AT ORIGIN: how this head rides (Dec 12, 2026, 7:22 AM MT, clock read)
+
+By the prober's word of 7:21 AM MT, in plain words. `agent/pipeline_builder-o3351-entry-keys` stands at origin as 2be0e080 (pushed 7:22 AM MT on his GO; twelve commits over 41f2e014).
+
+THIS HEAD IS RED BY ITS OWN TEN LINES: `tests/sound/owed.test.ts` l.344 holds 33 lines on it, 23 on 41f2e014. The ten new are the bossBeat lines of B563, B122, B696, B219, B246, B275, B353, B414, B417 and B420, which no sender says yet. IT RIDES IN NO ROUND AND NO JOIN BY ITSELF; it lands only with the bosses' builder's senders beside it, and on the lead's word.
+
+Said in the sections below and gathered here: the commit of B613 (88ba4f02) mends its own failing test (`tests/data/sound-triggers.test.ts` wanted a hand row where none is laid); the two paragraphs of `pipeline/README.md` were laid AFTER the whole check, and after them only `--check` (0) and node --test pipeline/tests/ (501 of 501) were run again, not tsc and not the whole lists; the 501 is counted with my own uncommitted `pipeline/tests/soundtriggers.test.mjs` in the worktree, which is in no commit; `tests/sound/pairing.test.ts` is red 2 of 9 on B283, the same as on 41f2e014. NOT RUN: tests/lands, tests/sim, tests/app, tests/ui, tests/world; the kit's checks. NOT MEASURED: whether a line of the 11 stored rides of tests/lands/la2 to la8 that name the eleven cues moves; it stays so until a list of them is named to the prober.
+
+This commit: this section alone.
+
 ## O3351, row 11 of 11: B420, Giant Dawn Lancer (LA8) (Dec 12, 2026, 7:20 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. One line of the cue's own, a moment told by the cue for its body (bossBeat `<body>|B420`), BESIDE the line it had (Wall Breaker, tell), which stays: two hand rows of `pipeline/sound-triggers.where.tsv`. One row of BY_HAND in `tests/sound/gen/pairing-gen.ts` (the core math's builder's yes of 6:15 and 6:22 AM MT). The entry key: one row of `pipeline/cue-numbers.where.tsv`, read from the plan's map (`game-plan/sound/coverage.tsv`). The new line has no sender until the bosses' builder lays his over this head: SILENT until then; the line that stays is heard as before. No file of `pipeline/lib` opened; no number typed. `pipeline/README.md`: two paragraphs for the eleven (the lines; the keys).
