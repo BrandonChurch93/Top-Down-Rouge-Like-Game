@@ -101,6 +101,128 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3338, "OTHER GUARDS HOLD OFF": WHILE THE WOLFMOTHER'S BROKEN HUNT COUNT RUNS, HER GUARDS BEGIN NO ATTACK. O1407: A STALE COMMENT MENDED. O3357 COUNTED, NO CURE. (8:11 AM MT, Dec 12, 2026)
+
+THE ROW: the keeper's O3338, brought by the signs' builder (SIGNS A, cards_chests_builder; his mail of
+7:05 AM MT, Dec 12): a red test without its cure, tests/sim/boss/warlord-la2-count-others-hold.test.ts on
+his head 2ec5ee6c953f9cd2cd8521bfff93b705f6777d99 (one commit over main
+e6621f0fdf6f2c4562263d43346b18fddb1ead77), "8 of 8 red on main, MEASURED twice" by him; "the cure is the
+role's owner's, yours".
+
+THE PLAN: game-plan/boss-cards/LA2-blackwood-weald.md l.141, the Broken Hunt Count: "Other guards hold
+off." No word of the plan or of the addendum is changed by the cure (the lead's br168).
+
+WHAT STOOD (MEASURED): a beat that names no place for the guards held none of them but by the turn
+(game-plan/ENEMIES-bosses.md l.485, one guard attack at a time), so the guard whose turn it was began its
+card inside the count. His test file over my head 4d297bb21a5d7d6cfe45d9b3e50ac2b7ad2fc737, alone, niced,
+--fsModuleCache=false: 8 failed of 8, 7:12:22 to 7:12:57 AM (for one ride: 51 beats of the count over
+4,833 ticks; "tick 1603, the tell of the beat begun on tick 1583 by wolf 3: guard 6 (Pack Flanker) began a
+card").
+
+THE FAILING TEST FIRST, ITS OWN COMMIT (the prober's rule of 6:47 AM): the join
+ee7074482f3de6489f4b6c69e7ec9c018e8aefcb of 4d297bb2 with his 2ec5ee6c lays his test and nothing else
+(diff-tree against the first parent: A tests/sim/boss/warlord-la2-count-others-hold.test.ts). It is RED by
+design, 8 of 8, and was never pushed alone. tsc on it: exit 0, 7:14:05 to 7:14:27 AM.
+
+THE CURE, e6937a78dfccd4d28d0cf4c14ce31183fadd173e: three files.
+  src/sim/boss/beat.ts: a new word of a beat, `guardsHold`: from the beat's first tick the Warlord's
+    living guards begin no attack until the beat ends. The beat's bag carries the word only where a beat
+    says it, so the bag of every other beat is what it was.
+  src/sim/boss/warlord.ts, sendGuards: while such a beat is under way the guards' hold is written tick for
+    tick, as it is for a beat that names a place, with no place and no walk. No land's `if`: the role reads
+    the word of the beat.
+  src/sim/boss/warlord-la2.ts (the signs' builder's file): TWO LINES LENT BY NAME, in his words (his mail
+    of 7:14 AM MT, Dec 12): "YES, LENT BY NAME: in src/sim/boss/warlord-la2.ts, in the beat that `beat`
+    returns for a counted wolf, the one line `guardsHold: true,` after `helpers: null,` (l.145 on main
+    e6621f0f, READ now), with one comment line over it quoting l.141. Those two lines and nothing else of
+    the file". The WAITS words at the head of his file (l.32 to l.33) go stale with this cure; he mends
+    them on a head of his own once this is main (his word; not lent, not touched).
+
+PICK, mine, marked in beat.ts (LA2-blackwood-weald.md l.141 says "Other guards hold off" and is silent on
+a card of the guard the beat is by): every guard is held, the counted wolf among them. Its lunge is the
+beat's own mark ("no additive body hit", l.141), so its body begins no card of its own beside it. The
+signs' builder read it against the card and agrees (7:14 AM); his test does not judge the wolf. A card a
+guard had under way when the beat begins runs out: the hold refuses the beginning of a card only, as the
+hold of the Warlord's own tells does (ENEMIES-bosses.md l.485); his test leaves the beat's first step free
+for the same reason.
+
+MEASURED on the cure's tree, each alone, niced, --fsModuleCache=false, no other vitest or tsc alive:
+  His test: 8 passed of 8, 7:15:16 to 7:15:51 AM.
+  The Warlord's and the beat's files, 53 (tests/sim/boss/warlord*.test.ts 46, beat*.test.ts 7): 53 passed;
+    959 tests: 950 passed, 8 skipped, 1 todo, 0 failed; 7:16:00 to 7:24:09 AM.
+  tsc --noEmit: exit 0, 7:24:29 to 7:24:47 AM.
+  THE WHOLE of tests/sim/boss, 463 files: 458 passed, 5 skipped, 0 failed; 8,080 tests: 7,919 passed, 15
+    expected fail, 139 skipped, 7 todo; 7:25:08 to 7:46:09 AM; free disk 2,420 MB at the lowest. Against
+    the whole run of 6:22 AM on 4d297bb2: one file and 8 passed tests more, his.
+  SAID PLAINLY: after the whole run one sentence of the new comment in beat.ts was turned into the marked
+    PICK above (a comment alone, no line of code). After it: tsc exit 0, 7:46:58 to 7:47:17 AM; his test
+    again 8 passed of 8, 7:47:17 to 7:47:53 AM. The 53 files and the whole run stand on the tree before
+    that comment.
+  node tools/skips.mjs --check: exit 0 (170 rows; no mark laid, none taken out).
+  node tools/plan-values.mjs --check: exit 0.
+  tests/tools/picks.test.ts: 24 passed of 24, 7:52:13 to 7:52:16 AM; tests/tools/picks-unnamed.test.ts: 24 passed
+    of 24, 7:52:16 to 7:52:18 AM (after the commits; a PICK is new in beat.ts).
+
+THE DATA SET: not moved by this head (no line of src/data). THE STORED RIDES: NOT MOVED, by a reading the prober named "main's src with
+the three files of the cure, the head's other paths" (it calls nothing by itself; the head's own tree
+refuses a stored ride for its data set, O3318's join): main's src (e6621f0f) laid in the working tree, the
+cure's patch applied (beat.ts, warlord.ts, warlord-la2.ts), node tools/replay.mjs over replays/*.json and
+judged/*.json, alone, niced, the record outside the tree: 23 of 23 replays equal at every checkpoint and at
+the end, 7:53:05 to 8:10:49 AM; then the head's src laid back, status 0 lines. By reading as well: the word
+is said in warlord-la2.ts alone and the 23 files are of Land 1 (22) and of Land 7's level 5 (1). None is
+recorded anew. A ride of Land 2's Wolfmother, if one is ever stored, would move by this head.
+
+WHAT A PLAYER SEES (one sheet): Land 2, the Wolfmother's Broken Hunt Count. Before: while a counted wolf
+showed its bearing and lunged, another of her guards could begin its own attack beside it (6 to 36 such
+cards a ride, by the signs' builder's count). Now: from the count's first tick until it ends her guards
+begin no attack; an attack one of them had already begun runs out; they walk as before; when the count
+ends the next guard's turn comes as it did. Nothing of another land changes: no other beat says the word.
+A LOOK IS OWED (the lead's ld3o: the piece changes what is seen) and is NOT RIDDEN by me; asked of the
+lead in the hand-in.
+
+NOT RUN: the build; the whole `npm test`; any test outside tests/sim/boss but the two picks files.
+
+O1407, b56ccd0c3ba2bb7f995bbf09034cdf882740879e (the keeper's row, floor reader 7's lot; a comment alone, its own commit by the prober's
+word): src/sim/boss/bombardier-la7.ts said at l.35 that the data's name for "(at least two)" WAITS. The
+data holds `duchess.wilt_buds_min` (src/data/settings.json). The note now says so; the read stays
+`namedOrNull`. No line of code.
+
+O3339, OWED INTO THIS ENTRY BY THE PROBER (6:47 AM): the red before its cure. The cure and its test stand
+in ONE commit (4d297bb2), a slip; the red was measured in my working tree alone:
+tests/sim/boss/flee-prop-by-wall.test.ts on f870c69f's role.ts and runner.ts: 192 failed, 34 passed of 226,
+6:47:07 to 6:47:32 AM, then the two files laid back. From now the failing test is its own commit before
+the cure. The lords' builder's measure on 4d297bb2 (his, 6:59:44 to 6:59:50 AM): his own file in its own
+folder, 13 passed of 13; on the cut 13e37adf 6 failed, 7 passed. THE LOOK of O3339 is NOT RIDDEN: in his
+words, "Your sha is 47 commits over main and not over the cut"; by the lead's pr153 (the prober's mail of
+7:44 AM) the join of the cut with this head is made once by the landing builder in the ninth.
+
+O3357 (the keeper's row of 6:50 AM: the Marksman and the Bombardier ride on `own.round` after a flight and
+may meet a turned round kept from it), COUNTED, ALL STATED: the counts are of probes of mine that stand in
+no commit and that no test holds.
+  The Marksman's circling on a turned round kept from a flight, by the rule (fleeStep from a still rider,
+    then the role's next move): 0 stood of 31,248.
+  The Bombardier's walk toward the rider, by the rule alone (a flight from a rider who stands still, then
+    the rider laid elsewhere at once): 24 stood of 17,504 on 4d297bb2's role.ts; 0 with a round begun anew;
+    0 of 62,640 on f870c69f's role.ts. So it is a child of O3339's first cure: the body at the prop's inner
+    end, the rider back on the side it came from, it walks round to the far side and stands between the
+    prop's outer end and the wall.
+  ON THE BOMBARDIER'S OWN MOVE (the role's fixture, Land 1, both forms; a rider beside it round the prop,
+    then riding away at the ride speed, or leaving when a rest ends, or laid at once at 24 places as the
+    body rounds the inner end): 0 stood in every ride that reached a leave (384, 192 and 96 rides). Its own
+    move flees only inside `bombardier.keep_from_L`, which the still rider of the rule's count is not.
+  MY PICK (rule 24): no cure on a state I could not reach on the role's own move; a new field in a role's
+    bag would move stored rides. The row stays open as UNKNOWN for a chase I did not think of; one test
+    that holds the count on the role's own move is owed, behind this piece. Said to the keeper, 7:15 AM.
+
+SLIPS OF MINE: the probes of O3357 and one restore of role.ts for them went on no line of the prober's
+(his word of 7:10 AM); from now each probe ride and each restore of a tracked file is named to him before
+it begins.
+
+THE FETCH of 2ec5ee6c (on the prober's terms, 7:10 to 7:11 AM): two packs, 12,949 B and 3,810 B; one id
+lacked of 12,478 on my lines (the test itself), taken by one fetch; the watcher silent.
+
+DISK: 2,479 MB free at this writing.
+
 ## J2: O3339, THE SLED NEVER CORNERS ITSELF: A RUNNER THAT FLED ALONG THE RING'S WALL AND MET A PROP STANDING BY THE WALL STOOD TWITCHING BESIDE IT; NOW IT RIDES ROUND THE PROP'S INNER END AND ON, AND ITS RIDE FOR THE GATE BEGINS ITS ROUND ANEW. TWO CURES IN MY FILES (role.ts, runner.ts), A FAILING TEST FIRST FOR EACH, ONE TEST OF MINE MENDED. NOT A MOVER BY THE CURES. (6:45 AM MT, Dec 12, 2026, clock read)
 
 THE ROW: the keeper's O3339, brought by the lords' builder (5:15:36 AM MT, Dec 12: "I hand you a failing
