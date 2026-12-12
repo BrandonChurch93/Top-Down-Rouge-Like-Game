@@ -252,6 +252,14 @@ export function sameShape(a: AnyShape, b: AnyShape): boolean {
 export interface BeatSeams {
   /** The fight begins: the role has laid its own bag. A signature that keeps state lays it here. */
   begin?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+  /**
+   * A tick of the entry, before the role's loop is played (role.ts, Role.entry; ENEMIES-bosses.md l.227,
+   * "each entry key is held `boss_entry_key_s`"): asked on every tick from the one `begin` was asked on until
+   * the entry ends. A signature says here a moment its card's sounds name by an entry key (role.ts,
+   * entryKeyBegins; game-plan/SOUND.md l.150, "A prop that a card's Entry line draws sounds at entry, with
+   * its key pose, whether or not the same sound is a tell later"). It lays nothing and writes its own key only.
+   */
+  entry?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   /** First thing on every tick the role is moved, a held tick too. The signature writes its own key only. */
   tick?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   /** Asked at every joint of the loop. */

@@ -101,6 +101,146 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3318, THE ROLES' HALF: SIX SOUNDS OF LAND 7 ARE SAID ON THEIR ENTRY KEYS (THE COURTIER'S ARCH GROWS, IS STEPPED THROUGH AND WILTS; THE MOTH SQUEAKS; THE HERALD'S STANDARD CRACKS; THE HORSE-THIEF'S COINS). THE DATA'S HEAD 38b6dba3 LIES UNDER IT BY A JOIN: THIS HEAD MOVES THE MANIFEST BY THE DATA'S BUILDER'S COMMITS AND BY NO LINE OF MINE. B322 (THE HERALD'S STILT STEP) IS NOT IN IT. (4:19 AM MT, Dec 12, 2026)
+
+THE ROW: the keeper's O3318 (2:10 and 2:14 AM MT, Dec 12: "the roles' `entry` against a test of yours in
+tests/sim/boss ... the three more keys of roles ... ride in the same head"); the bosses' builder's word
+(2:10 AM: "The asking place is the role's `entry` of role.ts, as the Skylord's has; each wants a pairing
+of the data's too"); the lead's br208 (3:37 AM: yes to the order, on terms (a) to (f)); the data's
+builder's yes (3:40 AM: 38b6dba3 is the head he hands in and it does not move).
+
+THE PLAN: game-plan/SOUND.md l.150, "A prop that a card's Entry line draws sounds at entry, with its key
+pose, whether or not the same sound is a tell later"; game-plan/ENEMIES-bosses.md l.227, "each entry key
+is held `boss_entry_key_s`"; the map of the shared entry sound (game-plan/sound/coverage.tsv), one line a
+card: "Lantern Courtier (LA7) [its own] with vine_arch_grow at entry key 1 (line 67) and vine_arch_step
+at entry key 2 (line 67) and vine_arch_wilt at entry key 3 (line 67)"; "Hollow Herald (LA7) [its own]
+with herald_stilt_step at entry key 2 (line 151) and herald_standard_crack at entry key 3 (line 151)";
+"Hob Horse-Thief (LA7) with coin_spill at entry key 1 (line 179)"; "Death's-Head Moth (LA7) ... moth_squeak
+at entry key 4 (line 123)".
+
+WHAT STOOD: the Skylord alone had an `entry` (the Great Roc's scream, the Moth's eye-spots). No other role
+said a moment on an entry key, and no signature could. The six sounds played at their later moments alone.
+
+THE JOIN, 9f40d01b72f2d9d152d9335f7c99599b9a1addb3 (parents 1bc220b5 and 38b6dba3), made on this seat on
+the prober's line of 3:41 AM, each call under GIT_NO_LAZY_FETCH=1: the head fetched by its full sha
+without blobs (3:53:11 AM, a pack of 53,891 B), 17 blob ids lacking of 17, taken by ONE fetch by ids
+(3:53:25 AM, a pack of 729,352 B; one file over 1 MB, work/reports/pipeline_builder.md, 1,155,363 B;
+0 lacking after); my work set aside as a patch outside the tree, the tree clean; merge --no-ff --no-stat,
+merge.renames false; `git write-tree --missing-ok` no stop. The join differs from 1bc220b5 in 17 paths,
+each the data's head's byte for byte (compared by ids): pipeline/ (6), src/data/ (6: MANIFEST.json,
+sound-triggers.json, views.json, views.ts and two of provenance/), tests/data/ (3), tests/sound/gen/
+pairing-gen.ts, work/reports/pipeline_builder.md. None is a path of this line. `tsc --noEmit` on the
+join alone, 3:53:50 to 3:54:04 AM MT: exit 0, no line. The patch laid again: the same numstat.
+
+WHAT IS BUILT, inside my files:
+- `src/sim/boss/beat.ts`: a seam more of a signature, `entry?(state, ctx, fight, body)`, asked on every
+  tick of the entry. It lays nothing and writes its own key only.
+- `marksman.ts`, `warlord.ts`, `runner.ts`, `bombardier.ts`: the role's word `entry`, which asks the
+  land's signature and says nothing itself. `skylord.ts`: its `entry` says the Moth's squeak (B315) on
+  its key, beside the scream and the eye-spots it said before, and then asks the land's signature.
+- `marksman-la7.ts` (the Lantern Courtier): the seam `entry` says B292, B293 and B294, each on the first
+  tick of its key. B294 is typed at one place (`sayWilt`) for the fight's wilts and the entry's.
+- `warlord-la7.ts` (the Hollow Herald): B323 on its key. `runner-la7.ts` (the Hob Horse-Thief): B430 on
+  its key, under the cue's own id for this body; no coin is spilled by it.
+- `tests/sim/boss/entry-key-moments.test.ts`, new, 28 tests, its limit a named 60,000 ms: the rows are
+  READ FROM THE DATA and none is typed (every moment the data pairs with a role's body under a cue's own
+  id, whose cue names an entry key): said once in that body's entry, on the first tick of its key, on no
+  other tick, both forms; a row of the stronger form alone in no entry of the plain form; the six sounds
+  of the row by the plan's names of them; and each of the five roles asks its own land's signature once a
+  tick of the entry, another land's never.
+
+MY PICKS, each inside my piece, with its reason:
+1. A SEAM, not a line in the shared role files: the sounds are a land's card's, and "NO SHARED FILE TAKES
+   A LAND'S `if`" (the bosses' builder's rule). The Moth's squeak alone stands in skylord.ts, beside the
+   Moth's eye-spots and the Roc's scream that stood there: `sayMoment` sends only where the data pairs the
+   body, so no land is asked by name.
+2. B294 AT ONE PLACE (`sayWilt`): tests/sim/boss/beats.test.ts lets no moment be typed in two calls.
+3. THE KEY'S TICK is counted from the tick the role's `begin` laid (`from` of its own state), as the
+   Skylord's was; the frame calls `entry` from that tick (tests/sim/boss/entry-call.test.ts, real loop).
+4. B430 FOR THE HORSE-THIEF UNDER ITS OWN ID, not the family's `coins` moment: the data's builder's line
+   (2:23 AM), so that a fifth of health and the entry are two askings and no coin lies on the ground.
+5. THE TEST RIDES FIXTURES, not the real loop: the real loop's half is Land 7's file
+   (tests/lands/la7/entry-key-sounds.test.ts, the core math's builder's, on his head 39cb91f9).
+6. A SENDER FOR A CUE WHOSE KEY THE DATA DOES NOT NAME THROWS on the first tick of the entry (the data's
+   reader throws, and tsc refuses the word before that): kept so, no guess of a key is made.
+
+THE FAILING TEST FIRST, MEASURED on the join's tree with the new test laid and the nine src files as
+the join has them: 17 failed of 28, 3:54:31 to 3:54:34 AM MT (the twelve rows of (B) for the six sounds,
+both forms, and the five roles of (E)); with the sender: 28 of 28, 3:54:34 to 3:54:36 AM MT.
+
+MEASURED on this head's tree (the join, the nine src files and the test; the record is the one thing
+laid after), each alone, niced, Dec 12:
+- `tests/sim/boss` WHOLE (my rule: a join and a role's src): 460 files, 455 passed, 0 failed, 5 skipped
+  (the five `.measure` files); 7,817 tests, 7,671 passed, 0 failed, 139 skipped, 7 todo; 3:56:51 to
+  4:17:10 AM MT, nothing run beside it (two mails of the data's builder came and were not answered until it
+  had ended).
+- `tsc --noEmit`: exit 0, no line, 3:54:09 to 3:54:23 AM MT.
+- `node tools/skips.mjs --check`: exit 0 (169 rows).
+- `tests/sound/owed.test.ts`: 133 tests, 132 passed, 1 FAILED, 3:54:47 to 3:55:43 AM MT: "no line outside
+  the owed list is silent: no sender was dropped", 13 lines (18 on the data's head by its builder's count;
+  my five are gone: B292, B293, B315, B323, B430). THE 13, word for word, and the owner of each sender as
+  the data's builder's record states it (STATED, read in work/reports/pipeline_builder.md on this tree):
+    LA1 Siege-Breaker Ogre: B019 bossBeat enemy_la1_siege_breaker_ogre|B019 (the bosses' builder)
+    LA1 Giant Gargoyle Hound: B069 bossBeat enemy_la1_giant_gargoyle_hound|B069 (the bosses' builder)
+    LA1 Giant Gargoyle Hound: B441 bossBeat enemy_la1_giant_gargoyle_hound|B441 (the bosses' builder)
+    LA2 Giant Dire Wolf: B441 bossBeat enemy_la2_giant_dire_wolf|B441 (the bosses' builder)
+    LA4 Giant Jackal Raider: B441 bossBeat enemy_la4_giant_jackal_raider|B441 (the bosses' builder)
+    LA5 Giant Snow Stalker: B441 bossBeat enemy_la5_giant_snow_stalker|B441 (the bosses' builder)
+    LA7 Giant Gloam Hound: B344 bossBeat enemy_la7_giant_gloam_hound|B344 (the bosses' builder)
+    LA7 Giant Gloam Hound: B345 bossBeat enemy_la7_giant_gloam_hound|B345 (the bosses' builder)
+    LA7 Giant Gloam Hound: B346 bossBeat enemy_la7_giant_gloam_hound|B346 (the bosses' builder)
+    LA7 Giant Gloam Hound: B441 bossBeat enemy_la7_giant_gloam_hound|B441 (the bosses' builder)
+    LA7 Briar Boggart: B281 bossBeat enemy_la7_briar_boggart|B281 (the bosses' builder)
+    LA7 Briar Boggart: B283 bossBeat enemy_la7_briar_boggart|B283 (the core math's builder)
+    LA7 Briar Boggart: B288 bossBeat enemy_la7_briar_boggart|B288 (the bosses' builder)
+  None is a line of a role's kit or of a signature of mine. No sender of them is in 38b6dba3 or in this
+  head (no file of src/sim names one of the nine ids, by a search). By the data's builder's record the
+  lines whose old pairing was taken away are SILENT until their sender stands (B019, B069, B288, B344,
+  B346, the five of B441); B281, B283 and B345 keep the line they had beside the new one.
+- `tests/sound/pairing.test.ts`: 9 tests, 2 FAILED, on B283 alone ("B283: expected undefined ...";
+  "expected [] to deeply equal [ 'B283' ]"), the core math's builder's row, as on the data's head; with
+  it the data's three files this join brings (tests/data/cue-entry-keys.test.ts 4 of 4,
+  sound-triggers.test.ts 25 of 25, seam-names.test.ts 4 of 4): 4 files, 42 tests, 40 passed, 2 failed;
+  3:56:21 to 3:56:24 AM MT.
+THIS HEAD IS RED IN TWO FILES THAT ARE NOT MINE (tests/sound/owed.test.ts, tests/sound/pairing.test.ts),
+both red on the data's head before it and both known to the lead (br208 (d)).
+
+NOT RUN: the whole `npm test`, `npm run build`, the page check; tests/data and tests/sound beyond the
+five files named; every test outside `tests/sim/boss` but those. VOID ON THIS SEAT AND SAID SO (the
+prober's rule A): Land 7's own ride tests/lands/la7/entry-key-sounds.test.ts, laid as a probe from the
+core math's builder's head and taken out again: it stopped at its import, 3:56:36 to 3:56:39 AM MT, for
+research/round8/model/balance_model_corrected_output.txt, which tests/bots/files.ts reads and my lines do
+not lay. So on the REAL LOOP nothing of this head is measured by me beyond what `tests/sim/boss` rides;
+that the six sounds are heard there is the Land 7 file's to say, on its owner's seat.
+THROWN AWAY, both times named: a ride of the whole folder on main's data with the sender laid, begun
+3:18:44 AM MT, killed by me 3:53:02 AM MT before it had ended (the join was at hand). It showed, STATED:
+on main's data Land 7's fights of the Courtier and the Horse-Thief stop at the entry (pick 6), which the
+data's head cures; it is no measure of this head.
+
+`src/data/MANIFEST.json` MOVED, by the data's builder's commits alone (data set sha256 begins 708462c8);
+no line of mine in src/data. No stored ride recorded or moved by me: the stored rides are the lead's to
+make anew at his join (br208 (e)). Free disk: 2,490 MB.
+
+WHAT A PLAYER HEARS (the six sayings MEASURED on fixtures; the sound itself by the data's pairing): in
+Land 7, as the ring locks and the boss enters, once each and both forms: the Lantern Courtier's vine arch
+grows (key 1), she steps through (key 2) and it wilts (key 3); the Death's-Head Moth gives its dry squeak
+on the last key; the Hollow Herald's standard cracks down on key 3; the Hob Horse-Thief's coins spill on
+key 1. Before, none of the six was heard at the entry. Nothing is seen that
+was not seen: no arch is laid, no coin lies, nobody is moved.
+
+NOT DONE: B322, the Herald's stilt step of key 2. The lead ruled it (the data's builder's word of 4:16
+AM): its line of the body's birth stays and a line of its own id is added, on a head of the data's
+builder over his O3332 head. My sender is one line of `warlord-la7.ts`; it cannot stand before his line
+(beats.test.ts), and his line cannot stand without my sender (this head's test reads the data's rows and
+would be red for the Herald): so the two land together, his head under mine, as here. Said to him 4:18 AM.
+
+TWO SLIPS OF MINE, said: (1) my mail to the lead on the order was stamped 3:14 AM without a clock read;
+it was sent about 3:11 AM. (2) At the close of sweep 18 `node tools/picks.mjs` run bare wrote
+work/PICKS.md; restored by `git restore` and said to the prober; the tool is not run bare again.
+
+NEXT: O3332 (the keeper's row of 3:15 AM): a ride like Land 7's for Land 1 as a failing test on a head
+of its own, before anything is built; the roles' senders after the data's lines.
+
 ## J2: O3041, SWEEP 18, ON A REACH MADE ANEW AFTER THE JOIN: 27 CHANGES (THE GIANT 24, THE OGRE 3), 22 CAUGHT (20 BY THE TOOL, 2 BY A TEST OF THE FOLDER THE TOOL'S LISTS LACKED), 1 WITH NO END, 4 STOOD: 2 HELD NOW BY A TEST (HOW FAR ROUND THE WALL A CALL MARK IS TRIED; WHOSE BODY THE FIELD IS ASKED FOR), 1 THE SAME NUMBER BY THE DATA, 1 A TIE (the lead's br192 and br184; written 3:08 AM MT, Dec 12, 2026, clock read)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below). NOT RUN under a change by

@@ -2128,6 +2128,15 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       if (place) warlordOwn(fight).place = { x: place.x, y: place.y };
     },
 
+    /**
+     * A tick of the entry (role.ts, `entry`; ENEMIES-bosses.md l.227): the kit itself says nothing on an entry
+     * key; the land's signature is asked, and says the moments its card's sounds name by one (beat.ts,
+     * BeatSeams.entry).
+     */
+    entry(state, ctx, fight, body) {
+      seamsFor(state)?.entry?.(state, ctx, fight, body);
+    },
+
     move(state, ctx, fight, body) {
       const own = warlordOwn(fight);
       const tick = state.clock.tick;

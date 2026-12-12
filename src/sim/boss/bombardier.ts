@@ -1626,6 +1626,15 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       seamsFor(state)?.begin?.(state, ctx, fight, body);
     },
 
+    /**
+     * A tick of the entry (role.ts, `entry`; ENEMIES-bosses.md l.227): the kit itself says nothing on an entry
+     * key; the land's signature is asked, and says the moments its card's sounds name by one (beat.ts,
+     * BeatSeams.entry).
+     */
+    entry(state, ctx, fight, body) {
+      seamsFor(state)?.entry?.(state, ctx, fight, body);
+    },
+
     move(state, ctx, fight, body) {
       const own = bombardierOwn(fight);
       const tick = state.clock.tick;

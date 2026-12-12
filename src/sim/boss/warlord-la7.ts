@@ -37,13 +37,16 @@
 //   agent first. Ridden in the real loop by tests/sim/boss/warlord-la7-ride.test.ts.
 import type { BossFight, Json, Vec } from '../contract/index';
 import { sayMoment } from './beats';
-import { angleTo, laySignOwn, signOwn, unitOf } from './role';
+import { angleTo, entryKeyBegins, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 import { warlordOwn } from './warlord';
 import type { WarlordSeams } from './warlord';
 
 /** The key of fight.own this signature keeps its state under. */
 export const BETWEEN_THE_STILTS_KEY = 'warlord.la7';
+
+/** The Herald's standard cracks down (game-plan/sound/cues.tsv, herald_standard_crack): the cue's id, no measure. */
+const CRACK = 'B323';
 
 /** A quarter turn: no number of the game. */
 const QUARTER = Math.PI / 2;
@@ -108,6 +111,18 @@ export function betweenTheStilts(): Signature<WarlordSeams> {
       begin(_state, _ctx, fight, body) {
         const own: StiltsOwn & Record<string, Json> = { wide: false, x0: body.pos.x + 0, y0: body.pos.y + 0, x1: body.pos.x + 0, y1: body.pos.y + 0, crossed: false, fell: -1, down: false };
         laySignOwn(fight, BETWEEN_THE_STILTS_KEY, own);
+      },
+
+      /**
+       * The standard's crack at its entry (cues.tsv, herald_standard_crack: "tell of W1: Entry key 3 (STATED)
+       * and the first tell pose of W1 Call to Arms (the standard's foot is stamped down)"; the map of the
+       * shared entry sound, coverage.tsv: "Hollow Herald (LA7) [its own] with herald_stilt_step at entry key
+       * 2 (line 151) and herald_standard_crack at entry key 3 (line 151)"): said once, on the first tick of
+       * its key, both forms'. The tell's own crack is the kit's beat, as before. NOT SAID HERE: the stilt
+       * step of key 2, which the data pairs with the body's birth and whose line is the lead's to rule on.
+       */
+      entry(state, ctx, fight, body) {
+        if (entryKeyBegins(ctx, CRACK, state.clock.tick, warlordOwn(fight).from)) sayMoment(ctx, body, CRACK);
       },
 
       /**

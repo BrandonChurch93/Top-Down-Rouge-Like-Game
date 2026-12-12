@@ -50,7 +50,9 @@
 // or with a Fall Back broken off). B295 `courtier_caught_gasp` and B296 `mask_slip_clink` are said on the
 // tick he comes out. B298 `double_string_release` ("Dread form: release (strike) of M4 Bolt Wall") is said
 // on the first tick this file sees the Bolt Wall's strike under way. B293 `vine_arch_step` is the strike of
-// the kit's own Fall Back (the role's hazards say it); B428 is the kit's caltrop (the role's).
+// the kit's own Fall Back (the role's hazards say it); B428 is the kit's caltrop (the role's). AT HER ENTRY
+// the arch grows, she steps through and it wilts: B292, B293 and B294 are said once each on the first tick
+// of the entry key the plan's map gives them (keys 1, 2 and 3; the seam `entry`, below).
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
@@ -74,7 +76,7 @@ import { inShape } from './lords/geometry';
 import { marksmanKit, marksmanOwn } from './marksman';
 import type { Leap, MarksmanSeams } from './marksman';
 import { lureLines } from './marksman-la7-lure';
-import { laySignOwn, signOwn } from './role';
+import { entryKeyBegins, laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -85,6 +87,8 @@ const NAME = 'Follow Her Through';
 /** The land of its card. */
 const LAND = 7;
 /** The cues of the plan's sound list (game-plan/sound/cues.tsv): ids, no measures. */
+const GROW = 'B292';
+const STEP = 'B293';
 const WILT = 'B294';
 const GASP = 'B295';
 const CLINK = 'B296';
@@ -306,9 +310,14 @@ function askOf(state: State, ctx: Ctx, body: Enemy, n: Numbers, to: Vec): Carry 
   return { to: { x: to.x, y: to.y }, at, safeUntil: at + ctx.ticks(n.graceS), by: body.id, source: bossSignature(body.body).name };
 }
 
+/** The sound of a wilting arch (B294): named here, at one place, for the fight's wilts and the entry's. */
+function sayWilt(ctx: Ctx, body: Enemy): void {
+  sayMoment(ctx, body, WILT);
+}
+
 /** The arches wilt (B294), over the card's time; then they are gone. */
 function wilt(state: State, ctx: Ctx, body: Enemy, own: FollowOwn, n: Numbers): void {
-  sayMoment(ctx, body, WILT);
+  sayWilt(ctx, body);
   own.arch = 'wilts';
   own.until = state.clock.tick + ctx.ticks(n.wiltS);
 }
@@ -445,6 +454,23 @@ export function followHerThrough(): Signature<MarksmanSeams> {
           formed: 0, plain: 0, followed: 0, refused: 0, unused: 0, aside: 0,
         };
         laySignOwn(fight, FOLLOW_KEY, own);
+      },
+
+      /**
+       * The arch of her entry (the map of the shared entry sound, game-plan/sound/coverage.tsv: "Lantern
+       * Courtier (LA7) [its own] with vine_arch_grow at entry key 1 (line 67) and vine_arch_step at entry
+       * key 2 (line 67) and vine_arch_wilt at entry key 3 (line 67)"; cues.tsv, vine_arch_wilt: "and at
+       * Entry key 3 (line 67)"; game-plan/SOUND.md l.150: "A prop that a card's Entry line draws sounds at
+       * entry, with its key pose, whether or not the same sound is a tell later"): each said once, on the
+       * first tick of its key, both forms'. The sounds alone: no arch stands in this file's state through
+       * the entry, nothing is laid and nobody is carried.
+       */
+      entry(state, ctx, fight, body) {
+        const tick = state.clock.tick;
+        const from = marksmanOwn(fight).from;
+        if (entryKeyBegins(ctx, GROW, tick, from)) sayMoment(ctx, body, GROW);
+        if (entryKeyBegins(ctx, STEP, tick, from)) sayMoment(ctx, body, STEP);
+        if (entryKeyBegins(ctx, WILT, tick, from)) sayWilt(ctx, body);
       },
 
 
