@@ -5,6 +5,28 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 169 HANDED IN: e96cdfc5, MEASURED ALONE (written 8:21 PM MT by the clock, Dec 11, 2026)
+
+HANDED IN by mail to the lead at 8:20 PM MT: `e96cdfc5483841e9215455f012741f1d62d5180f` on agent/world-kit-lands, read back by ls-remote. Child of KIT 168 `5cb3b907`. Holds main 57b00891, not c8fa7029. Lands in one lot with the scene builder's head (O1371; the lead's pm290 through the keeper, 8:14 PM MT: "the picture his cure names leaves the kits list of pictures let go, by the hand of that lists owner, in the same lot"), and with KIT 165 to 168 and G3's 422e36ac.
+
+THE WHOLE RUN on exactly that sha, ALONE on this seat (nothing beside it but reads of its own times file), 7:49:33 to 8:20:03 PM MT, the outputs in /tmp/k169/run1/ (scratch, not committed):
+- tsc --noEmit: exit 0, 0 lines (ended 7:49:45).
+- assets-src/ui-kit/join/checks.sh: 43 of 44 lines with exit 0; the one: picture-memory --check, "picture-ledger: FAIL" (known) (ended 7:54:53).
+- the kit's list: 73 files, 505 passed, 16 expected fail, 0 failed, 1,075.51 s (ended 8:12:51).
+- the focus list: 53 files, 813 passed, 3 failed, 3 skipped; 232.66 s; the three are tests/ui/paint-title.test.ts, the same names as on 68001db7 (compared line by line).
+- npm run marks: exit 1, 7 faults, "marks: FAIL  1244 pictures read of this tree (1202 named by a row of ASSETS.md, 42 with no row) ...".
+- npm run build: exit 0. git status: clean. Free 4,995 MB before, 4,990 MB after.
+
+NOT RUN: anything with the scene builder's code; the whole npm test; anything on a tree joined with c8fa7029 or with 422e36ac.
+
+THE LEAD'S kt80 (7:44 PM MT) on KIT 168: "YES, (x) stands cured by the measure and the pill is not made higher"; the 42 pictures with no row of ASSETS.md are owed by his pen, and his look at the five sheets is owed; neither holds me.
+
+ASKED OF THE LEAD in this hand-in, each with my pick, and I go by my pick unless he says no:
+1. The app builder's two reds of the kit on his line 6dc74c7b over old main 567ee9a4 (his mail of 8:15 PM MT; his measure, not mine): `ui_kit.trim.mjs --check` faults kit/slot.hud.final.png drawn at 2.4236 times its cut on pause/pause_key_caps_computer_t150 (his O3043); `ui_kit.test.ts` says register.json and pack.json are not what the sources give. MY PICK: the second falls at the join (the pack made anew by the kit's script, my commit); the first is a true ask and mine, KIT 170, built on the joined tree once his carried files lie under my line by the landing builder's call and the prober's road; no child over his head by my own hand. Said to him at 8:20 PM MT, with one question (the box at which his Pause lays the slot).
+2. The keeper's ask of 7:57 PM MT (O2862: the lay test once on plain main c8fa7029 on my seat). MY PICK: not by a checkout of main; I run it on the joined tree at the join and send him the counts. Said to the keeper at 8:20 PM MT.
+
+SAID TO THE SCENE BUILDER at 8:20 PM MT: the sha; the two facts that move (hold run, the file's name .png); the two heads land in one lot by two merges, neither laid on the other by our hands.
+
 ## KIT 169 BUILT: icon.chevrons.danger IS OFF `NOT_DRAWN_YET` AND HELD FOR A RUN, THE CHILD FIRST, FOR THE SCENE BUILDER'S O1371 (written 7:49 PM MT by the clock, Dec 11, 2026; the whole run is not yet made when this is written)
 
 BY WHOSE WORD: the scene builder's ask of 6:56 PM MT; my yes in kind to him at 7:01 PM MT (the list is the kit's, rule 24); named to the lead in the hand-in of KIT 168; the lead's kt80 of 7:44 PM MT: "YES, KIT 169 next". The same kt80 on KIT 168: "(x) stands cured by the measure and the pill is not made higher"; "Your head for the lot after the seventh is now 5cb3b907".
