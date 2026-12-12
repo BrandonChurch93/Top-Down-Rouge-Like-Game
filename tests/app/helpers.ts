@@ -20,7 +20,7 @@ import { NO_RIDE_MOMENT, noRideView } from '../../src/app/fault-no-ride';
 import type { RunUi, ScreenNow } from '../../src/ui/flow';
 import { LAND_REFUSED, PLATE_FORM, plateView } from '../../src/ui/land-refused';
 import type { LayoutFile } from '../../src/ui/layouts';
-import { revivePatch } from '../../src/ui/revive-patch';
+import { reviveClear, revivePatch } from '../../src/ui/revive-patch';
 import { underSaveBanner } from '../../src/ui/save-banner';
 import { referenceWindow, textScales } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
@@ -65,7 +65,7 @@ function composedAs(core: Core, screen: ScreenNow, state: State | null, ui: RunU
   const bare = bound(screen.id, file, state, ui, !core.fixed(), sibling, core.view());
   // The review door of the play copy lays over the binder's work, as the page does (src/app/game.ts).
   // The clear patch under the fallen prompt stands on the rider, as the page lays it (src/app/game.ts; O1381).
-  const patched = (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null ? { ...bare, elements: revivePatch(bare.elements, state.rider.pos, state.view, lay) } : bare;
+  const patched = (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null ? { ...bare, elements: revivePatch(reviveClear(bare.elements, state.rider.pos, state.view, lay), state.rider.pos, state.view, lay) } : bare;
   // The banner of a store that refuses stands over the Leave prompt, as the page lays it (src/app/game.ts; O2619).
   const bannered = core.fixed() ? patched : underBanner(screen.id, core.saveStands(), patched, (id, moment) => layoutFile(id, moment, lay.family, scale))!;
   const doored = !core.fixed() && core.review !== null ? core.review.lay(bannered, screen, sibling) : bannered;
