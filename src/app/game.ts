@@ -182,6 +182,12 @@ export interface AppGame extends Game {
    */
   placed(id: string): { x: number; y: number; width: number; height: number; list: string | null; reach: number | null; cut: boolean; unseen: boolean; picked: boolean } | null;
   /**
+   * The ring of the focus as the page gave it to the painter at its last picture, in the canvas's pixels, or
+   * null where it gave none (src/app/focus-ring.ts `ringOn`). A door for the checks (tests/app/
+   * ring-unseen-page-check.mjs): it reads what was drawn and changes nothing.
+   */
+  ring(): { x: number; y: number; width: number; height: number } | null;
+  /**
    * Every making of the hand's painting ahead since the page began (src/app/hand-ahead.ts), for a check of the
    * built page: the rules' step it fell at, whether the ride's clock ran in its picture, whether the hand stood.
    */
@@ -501,6 +507,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let scrollAt: Record<string, number> = {};
   /** The control the lists were last moved for (screen, moment, id): the focus is followed once as it comes to a control. */
   let followed: string | null = null;
+  /** The ring given to the painter at the last picture (the door `ring`). */
+  let ringShown: Rect | null = null;
   /**
    * The control a press acted on and the screen it stood on, until the screen composed after the press has been
    * asked for its place, once (rows O65 and O2663; src/app/inputs/lists.ts `pressedAt`): a press that opens
@@ -1571,6 +1579,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     // The ring stands the style's offset off the control's edge, in the window's units (src/app/focus-ring.ts).
     const ring = ringOn(on, core.layout().pxPerUnit);
+    ringShown = ring?.rect ?? null;
     // The chest's show of this picture (src/app/chest-show-paint.ts): the look's lights and coins into the three
     // guests, and its moves to the painter before the screen is shown; none off the chest: the three stand empty.
     // The calm frame's fade: the frame and the decision composed after it, as one picture; the frame's own
@@ -2605,6 +2614,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       try { return core.act(id) !== 'none'; } finally { core.onLandAsk = ask; }
     },
     focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },
+    ring: () => (ringShown === null ? null : { ...ringShown }),
     wayBack: () => ({ held: fieldStill !== null, ...stills, bytes: fieldStill === null ? 0 : fieldStill.texture.source.pixelWidth * fieldStill.texture.source.pixelHeight * BYTES_A_DOT }),
     handShow() {
       const shown = levelUpShown(handPaint);
