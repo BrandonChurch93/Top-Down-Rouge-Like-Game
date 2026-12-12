@@ -12,6 +12,12 @@
 //
 // The asking takes about two minutes alone on four cores, and it runs beside the list that holds this file:
 // its own limit is named below and sized by its measured time.
+//
+// The asked vitest reads NO module cache of the seat and writes none (`fsModuleCache: false`, Dec 12, 2026): it
+// is started without the runner's own words (askEnv below), so neither `--fsModuleCache=false` on the command
+// that rides this file nor VITEST_FS_MODULE_CACHE reaches it, and vitest's own choice is to keep one under
+// node_modules/.vitest-cache. An asking that could be answered from an older tree's stored modules holds
+// nothing; a clause below holds the word in place by what the asked vitest says of itself.
 import './fit/limit-files';
 import { execFile } from 'node:child_process';
 import { readdirSync } from 'node:fs';
@@ -39,7 +45,7 @@ const ROOM_BYTES = 2 ** 26;
 const ASK = `
 import { createVitest } from 'vitest/node';
 const [pattern, mark, ...folders] = process.argv.slice(1);
-const vitest = await createVitest('test', { watch: false, reporters: [{}], testNamePattern: pattern });
+const vitest = await createVitest('test', { watch: false, reporters: [{}], testNamePattern: pattern, fsModuleCache: false });
 await vitest.start(folders);
 const rows = [];
 const walk = (task) => {
@@ -50,13 +56,16 @@ const files = vitest.state.getFiles();
 for (const file of files) walk(file);
 const failed = files.filter((file) => file.result?.state === 'fail').map((file) => file.name);
 const own = vitest.config.testTimeout;
+const cache = vitest.config.fsModuleCache;
 await vitest.close();
-console.log(mark + JSON.stringify({ own, files: files.map((file) => file.name), failed, rows }));
+console.log(mark + JSON.stringify({ own, cache, files: files.map((file) => file.name), failed, rows }));
 `;
 
 interface Held {
   /** The limit vitest gives a test that names none and whose file takes none. */
   own: number;
+  /** Whether the asked vitest kept a module cache on the seat's disk, as it says of itself. */
+  cache: boolean;
   files: string[];
   /** The files that did not load. */
   failed: string[];
@@ -96,10 +105,11 @@ const ask = (): Promise<Held> =>
  * STRUCK (Dec 10, 2026, at the join of the scaffold builder's line, by the rule above: "red until its line is
  * struck"): sixteen lines, each of a file that holds no such test any more: the fourteen the second screens'
  * helper cured (62385046) and the two the third cured (8fe45ac6). No count is changed.
+ * STRUCK (Dec 12, 2026, the keeper's pick 1400, the last of row O884): the one line left, tests/app/tap.test.ts,
+ * whose tests take the folders' least by the file's first import (tests/ui/fit/limit-files.ts). The list names
+ * no file now, and the rule above stands as it was: a file that holds a test under the least is red.
  */
-const KEPT: Record<string, number> = {
-  'tests/app/tap.test.ts': 5,
-};
+const KEPT: Record<string, number> = {};
 
 /** One asking for every test of this file. */
 let asked: Promise<Held> | undefined;
@@ -128,6 +138,11 @@ describe('the time limit vitest holds for the tests of tests/ui and tests/app', 
   it('is asked with no test run', async () => {
     const { rows } = await held();
     expect([...new Set(rows.map((r) => r.mode))]).toEqual(['skip']);
+  }, ASK_LIMIT_MS);
+
+  it('is asked with no module cache of the seat read or written', async () => {
+    const { cache } = await held();
+    expect(cache).toBe(false);
   }, ASK_LIMIT_MS);
 
   it('is seen where a test names none: vitest\'s own limit is under the least of these folders', async () => {
