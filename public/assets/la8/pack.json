@@ -32,15 +32,27 @@
  "parts": {
   "body-la8-giant-brazen-eye-wheel": {
    "sizeL": 1.85,
-   "pxPerL": 98.534446
+   "pxPerL": 98.534446,
+   "dangerTest": {
+    "frames": 70,
+    "recoloured": 0
+   }
   },
   "body-la8-giant-dawn-lancer": {
    "sizeL": 1.85,
-   "pxPerL": 98.534446
+   "pxPerL": 98.534446,
+   "dangerTest": {
+    "frames": 70,
+    "recoloured": 0
+   }
   },
   "body-la8-giant-marble-acolyte": {
    "sizeL": 1.85,
-   "pxPerL": 98.534446
+   "pxPerL": 98.534446,
+   "dangerTest": {
+    "frames": 66,
+    "recoloured": 0
+   }
   }
  },
  "frames": {
@@ -3131,41 +3143,41 @@
   }
  ],
  "sources": {
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-recovery-1.png": "5fe46ad635522baeb82f1ce78efca37f9162d5c09fca2035141b223348d3c01f",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-recovery-2.png": "f416e2cfbcd9986f6e07acf7cbbb7ebce95dba350c0bf273e12e3e076640619f",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-recovery-3.png": "c058312101221649a9a171e9e42778d45bc2360d978d0da44f52bdb65fe316d7",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-strike-1.png": "11286a397092d7ec456f2696271fe1cd1fd1b9e9cce0493136fd05cebecc5d8a",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-strike-2.png": "8113b32045200666b3224582c4e9710604b5ce060e094b8f406225144014fb3c",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-strike-3.png": "0a3e42f42d4fd5b0e38ebd82c30de80f5ef14b9826ea00d23ecb85dda3ec14f6",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-tell-1.png": "0924351ec2e7404326a3eb6544cf3e8974b56305e744a9fcbb347886eb88865f",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-tell-2.png": "4407a5cd165b356fe7e7352ccba34ea91d96b11103e068a5e1d3893cdc9a3f0d",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-tell-3.png": "5fffc2be9e98a7c03cf6f2b69c1b7c15d66f8bd893ba65a2e2aa8794396e7c94",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/death-1.png": "afe4c085f053c82175bffcef3c9ce346aa7fb9d58b223931d6d6be4ad218089a",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/death-2.png": "a9d10187fb01a1831f2324d30ac33940ff07b0a257731da20107bd95708fc3f4",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/death-3.png": "fafe4de5e11b0b552e4c509af4df41fd875d501b2e746b8b92457e1153baff57",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/entry-1.png": "79c53d29022ec42a6f8e55c5c3233eff1a6723e866f8302887e140faaa09d64a",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/entry-2.png": "98a0991d8bd7e5120aecda3d6fcb013cd020bfe4ec4b084085daa6171d9a7723",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/entry-3.png": "73914313b8578913ec6c37687abf61f3f86473274cb35ba259f5e81a51ac199c",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/flinch-1.png": "e506fb036a1149d812fd16e4815d05779aeb3f4032a5ac754af2f569c7d53c4a",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/flinch-2.png": "13db100a20933059fa1b1d528ad73e664779d0e7ea65beda96e8168d6051cecc",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/flinch-3.png": "8ef23cf17d325dd0f7f33476f0433798c5c591aad70ef1039262054ca5adc8f0",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/move-1.png": "015d8b7ada062d20cba67e4732e661a16ea590dc8b490a876daa9b89619012a4",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/move-2.png": "069419d6b4183ba095997277e9ed4271affbbda6449ef97f52973d6d1455599c",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/move-3.png": "7529dd6fff6564e9a9839080fc1e4e0130534957f4e1e3f162dba8f3c155a788",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/open-1.png": "046f9d1997ded5d44c16c973452729e917e05ebd5f0fc7bf3179e9077cb8ec6f",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/open-2.png": "06fc8c8436e4d4ffd308e60ea2a54bfe1b2d67f24c10ccd19d34f88cda565e13",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pace-1.png": "f84204e8245c4fbc86707c31cc579d0155271461cf854fe58c41e2b87ebdf51b",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pace-2.png": "f254c80a44fc5ddd798067fd41c7ce58f082a43d83c75980df00affbac03912f",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pace-3.png": "8542d89b60ef9a3aa52499980efaa3f93a34fc9dc349d7ebbf05ddc51e0f90d4",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-recovery-1.png": "b414db762a060942879249d05fe5142aa0a544178260875c3facf90662c9989d",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-recovery-2.png": "8e8aa27a8480b3151e60e4f427f5ac780b2a912a8525fd30ec2c4026484a67c5",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-recovery-3.png": "c0039f7b27d9201c7cf791a0ad9865d575fb6aca74a322b14ad5a32b59e82891",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-tell-1.png": "547543faaefdbd96f93d71743c34d85edfc32bf6a36bb9475e464210baf8ea77",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-tell-2.png": "d7922cdd64010eaafdee9e581f36c98684f7129b59f4c956e0263a4341bbc882",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-tell-3.png": "bbf610d8d91bacd7c6944408014db5dc724a4158a7be63d5a562caa93da39b0d",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/rest-1.png": "ca7990437019c949361ada528e17785298eb7637fd723f541d04e47e2a2fde7b",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/rest-2.png": "3fb3ebe4e25eee02c1cf058769d6ba691e04c7d1f745003450c5881aa0260511",
-  "assets-src/body-la8-giant-brazen-eye-wheel/edge/rest-3.png": "a85d6e978d7ead62fe37ec1f44e3388261234fb6123d09cab079eb897d12d51e",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-recovery-1.png": "7a95cc201cfdff2309fd47adfd3d0ec817b4c47a618f9e0d582af001f675ff24",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-recovery-2.png": "512185f4353b5e2cbe9c1dbee90e1c4b4ae117d1f315abdbb81a9b83f4921b9e",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-recovery-3.png": "f984b03a52b0c07b3f6694878e1bcc4cf6a35f01d9da02a91ce5df342f12d2b1",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-strike-1.png": "6525a760d7a6780e037dc826bee69900be8fcecec6351be9465b6e768dd50093",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-strike-2.png": "d4e7769d9dd197525513df3426d7dac4b9bc3be2a214f70ac7275054dd7a460c",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-strike-3.png": "def19faecaeb157dc65e933fc584f3d0f16cb206caf284dceb4fd640cbdc78ff",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-tell-1.png": "7bb95579499fe437fff84905c4bc3b731b04337ae42226cfc13e85346429c5b2",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-tell-2.png": "f3f64d6e2530fbbceb65699d9080f6f6c6b883adef4789208570a989503c9459",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-tell-3.png": "21f72b5d8eb679f9605d25338228389b19622ccb580636bafccf109549f3f647",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/death-1.png": "44c4720b2bf039b9a934d5e92066b0ab9747d0fa20c72eb9c57202c4d600fa58",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/death-2.png": "583501d76cd8a46fc5c51a8b92132204153ef20b0881d2e4ecdc60410ff2c6da",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/death-3.png": "23d76ec17312b1aba3bbb567ccfe6ba2573071f530aa8f8ae43680fdea135b96",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/entry-1.png": "9ce50c548fb795257f926f658c401e683afc4fff581c125609939291300152ca",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/entry-2.png": "9fcfaa7ddef2ac533aece4c73e8df16e8c47da63c80ab22111d934ad5df13458",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/entry-3.png": "30b183f0633e5dc6d7c7114033ecb96b8fe81aff8000addf8b152f2a4549b2bf",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/flinch-1.png": "b955b9354f3f4a20c2957412ba09be8eb626be07237c7dd765a07aad6b2ce280",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/flinch-2.png": "c472fa65445ecd99485379236ac0931423a24675b798b354cac03e37c408c8a2",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/flinch-3.png": "8b4beadba5015d0db57fcb3e9e54a8fe9064ff653d1c5b66b9bc767fd0ea22c5",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/move-1.png": "f554a189de9a248d4bc43f9623c3c47cde6145e04d403eaec75b8d3ec7f55fb2",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/move-2.png": "482f29fb8a4aaa277646f4625a9b13eee59aab6ea018144073e20120a78df129",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/move-3.png": "f589f23fcce61df5ef659980ee19c87d780b9e24ee8a8bd1c4f7bd921aa6135a",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/open-1.png": "95cd4191a22ad8a3c1c34f3c3a31a56965f05d676da5fe140c5eacbb1ded4097",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/open-2.png": "72777a7dc1fa3f70f4643f27d575ba2a8991496120c8769e211a3c61a6816932",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pace-1.png": "b983f20eec721bee44ca5a3053a0119e404ddf8d3edc4fc001d3a86ccdb02165",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pace-2.png": "0e7c2d086273a4227f9eab9e67b53c4d97f22ab23acd557727f85b617cfb54dd",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pace-3.png": "d2f3f52596b4688f58f68637fe12f080c3e37745190e989790252dcc2d5a5a21",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-recovery-1.png": "c4e0df1b356902057e5092220afac9e4e73e2ebc3dd8b943d1c84fbfded353e5",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-recovery-2.png": "f13c674234cb0348f06cc2c141f766ab7dade1e42f3a4cadd488edb151e4208a",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-recovery-3.png": "f213d06312097231ae4c1f2b7ebb216aef6804ca7e2401b232affc643a595b2c",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-tell-1.png": "ccfccdfe233faa62e8f1f12ca028a09292c7911959b3566a8c26c33f6471195b",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-tell-2.png": "ee8cdaa1ae24e1032d35b7260335344ce9f52d824d4d7d9ff26db47948f6ffbb",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/pounce-tell-3.png": "aa7c9a7ec685ec16b13c671b53335cbe24659621961cdfdc8e518c386b6af232",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/rest-1.png": "1c739734426a5601dfddee687fdf18ea5942029b7fdf6aeba5c0afe2cc189217",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/rest-2.png": "aabd71f8a2677b8d5ae30db77168d86a0ae1af9b36085a52871e0bfdb9dbaf19",
+  "assets-src/body-la8-giant-brazen-eye-wheel/edge/rest-3.png": "20447b09b5fcacddc8471845a2d0f266c223db7dcca251ff6c37de42b547680a",
   "assets-src/body-la8-giant-brazen-eye-wheel/keys/cutin-recovery-1.png": "dfe9119d431cd5a1b5d4c1685d554412ade5e8177a11ab72ea9a944ed51a1056",
   "assets-src/body-la8-giant-brazen-eye-wheel/keys/cutin-recovery-2.png": "925c64fd1be1af281cc0701018650bec842fa94efe384e3817420f9e8db087c6",
   "assets-src/body-la8-giant-brazen-eye-wheel/keys/cutin-recovery-3.png": "3492b4ef8f2c117395ce6b11d3e619f1ee31b5437f9d1b5b89543b6da12d7791",
@@ -3201,7 +3213,7 @@
   "assets-src/body-la8-giant-brazen-eye-wheel/keys/rest-1.png": "73bc6c331238af1e25285cc700bc6d324cd5c7af9ade0d5725c93848be55be8b",
   "assets-src/body-la8-giant-brazen-eye-wheel/keys/rest-2.png": "47c10fe3aee328a830735564325a028eef2c846590881ce6761966a932f8c47f",
   "assets-src/body-la8-giant-brazen-eye-wheel/keys/rest-3.png": "258ab61d204849c7bbfac0b9ad7130a3e3e6b9538c0f82734853701886ffb168",
-  "assets-src/body-la8-giant-brazen-eye-wheel/part.json": "7fd1ed8efd38c83029ef935704780ed03c6bd965f9461609d0a9158b2d24e0ef",
+  "assets-src/body-la8-giant-brazen-eye-wheel/part.json": "11b78b91fce9bebf54e117bb26c9393aaa7cba31841d6c1be8ec023766b72741",
   "assets-src/body-la8-giant-dawn-lancer/edge/breaker-recovery-1.png": "4c94cf2c9a12a545314b184fae626fcb68c8cf2b15f642890be7cce124caac27",
   "assets-src/body-la8-giant-dawn-lancer/edge/breaker-recovery-2.png": "51a98787edc7120580d676028b4fabff25bba772a1b7642bbf6b9ca2448702e3",
   "assets-src/body-la8-giant-dawn-lancer/edge/breaker-recovery-3.png": "58d59c135ad97a94bc888b03fa28248c401a99e6f5eaf7426e88aa85786160ce",
@@ -3272,7 +3284,7 @@
   "assets-src/body-la8-giant-dawn-lancer/keys/rest-1.png": "091005a15bf3c81e3cd666167987d18325f990f0b56f05ea51690b76c03c92be",
   "assets-src/body-la8-giant-dawn-lancer/keys/rest-2.png": "a565e22d411127b7e5a4cbd2c7323fcc8cbacc25966976ef55b858405ea35bc8",
   "assets-src/body-la8-giant-dawn-lancer/keys/rest-3.png": "40c07203a4cb5644a42905e374d6e14af1465535e49d7d136354c729a87903a2",
-  "assets-src/body-la8-giant-dawn-lancer/part.json": "284bbd3d6407c05e9224bb9a1777559d870de6abafaa8efa53c35f46101ed218",
+  "assets-src/body-la8-giant-dawn-lancer/part.json": "c9de7db69a48cd37f51d632cc8f2ec9fc8f718ab389cf135b15a9403d4247903",
   "assets-src/body-la8-giant-marble-acolyte/edge/cry-recovery-1.png": "20ea6eee83a07e28b0ecd23b7519051a6373d787764cc42153f2b873eced965d",
   "assets-src/body-la8-giant-marble-acolyte/edge/cry-recovery-2.png": "2008707effd112227fecc63fbbd8f9620535ff4787dbe12d2652350c52f028c5",
   "assets-src/body-la8-giant-marble-acolyte/edge/cry-recovery-3.png": "3126978d9b8c1414e88b16f452f7cee6792cc025001ef284a4ed60b27ab2e63e",
@@ -3339,7 +3351,7 @@
   "assets-src/body-la8-giant-marble-acolyte/keys/rest-1.png": "10e23d5cd0a7e380e3c35d96b42aac198b98efaf7c2d045ec1c58ba2823ed98a",
   "assets-src/body-la8-giant-marble-acolyte/keys/rest-2.png": "be03c1ee0ad246de59af2529f5f86ea60a436b27455893b3048a2a0cb34ea8b8",
   "assets-src/body-la8-giant-marble-acolyte/keys/rest-3.png": "17c6c047fe2d0e9abfc91fb6e91a667e9e391a0fdac113ef629e80c41abca714",
-  "assets-src/body-la8-giant-marble-acolyte/part.json": "d41dd10dd2471f56e25853b0e0ba7e139bfba586d64d5cacda3b9f451dbb7347"
+  "assets-src/body-la8-giant-marble-acolyte/part.json": "f30b0ee90a1c93cedb3803a2a7766d4312b3d9ca2c3e58a3105d6fd5601d409d"
  },
  "originals": {
   "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutinstrike.png": "e08eca83d83f396a883599837aaefa322d5eb23e45d88e72d6efee28b314fe1c",

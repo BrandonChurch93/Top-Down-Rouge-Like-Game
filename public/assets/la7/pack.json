@@ -32,15 +32,27 @@
  "parts": {
   "body-la7-giant-blackthorn-knight": {
    "sizeL": 1.85,
-   "pxPerL": 98.534446
+   "pxPerL": 98.534446,
+   "dangerTest": {
+    "frames": 66,
+    "recoloured": 0
+   }
   },
   "body-la7-giant-gloam-hound": {
    "sizeL": 1.85,
-   "pxPerL": 98.534446
+   "pxPerL": 98.534446,
+   "dangerTest": {
+    "frames": 76,
+    "recoloured": 0
+   }
   },
   "body-la7-giant-redcap-cutthroat": {
    "sizeL": 1.85,
-   "pxPerL": 98.534446
+   "pxPerL": 98.534446,
+   "dangerTest": {
+    "frames": 66,
+    "recoloured": 0
+   }
   }
  },
  "frames": {
@@ -3228,7 +3240,7 @@
   "assets-src/body-la7-giant-blackthorn-knight/keys/slam-tell-1.png": "b5a9ddc4c0d2945978ca0ee170408a0e1733e90bff2f3bbde13c22a29141cb65",
   "assets-src/body-la7-giant-blackthorn-knight/keys/slam-tell-2.png": "b5adc8a22bbd2375b2dd88877c64a8a2d7f057dfa390e5cf9a9a9a991ef576e3",
   "assets-src/body-la7-giant-blackthorn-knight/keys/slam-tell-3.png": "c8add968eec51269804a22e07f5cbf91aaff48982bdfca5df445f69d22a8bc53",
-  "assets-src/body-la7-giant-blackthorn-knight/part.json": "a9276de2a30a23733d85fd4800dc49dfcdd79ca44801958c45d923a1add9f490",
+  "assets-src/body-la7-giant-blackthorn-knight/part.json": "bcb0533d777a024e7e13ce453938a25470ece1663538e43ffa9bfa0fb658243b",
   "assets-src/body-la7-giant-gloam-hound/edge/cutin-recovery-1.png": "d5757acd7044e6270442cde1b647eaed533865a935142ff1d5c027020ae9d65a",
   "assets-src/body-la7-giant-gloam-hound/edge/cutin-recovery-2.png": "446ae5564f633270e02cf22fd150d025d133417b74743db731f0beec2c45566f",
   "assets-src/body-la7-giant-gloam-hound/edge/cutin-recovery-3.png": "de32630345a5d8e188574279a566800a4f1f07a42063cb68731bb200dbb72a1f",
@@ -3305,7 +3317,7 @@
   "assets-src/body-la7-giant-gloam-hound/keys/step-1.png": "6d4c2f11cd450b687ccd56b1d45a2e406f80f7afb4ccfe3d9c636091ea17d213",
   "assets-src/body-la7-giant-gloam-hound/keys/step-2.png": "4795b8d09f78168152200b171e3022e0e066af7e6ad681a3fb73ed045cb73e95",
   "assets-src/body-la7-giant-gloam-hound/keys/step-3.png": "0911add4dae85e70df57b40e23f6f68135861ff73e3ea87727c7e234b6f389bf",
-  "assets-src/body-la7-giant-gloam-hound/part.json": "b6fd5ddc757171aa28ba2416decee7cf2695a545cea723a737b895169c311731",
+  "assets-src/body-la7-giant-gloam-hound/part.json": "69c481a09e1a0e539b7d75a071ca778b7186998feac603c5510608fcac98f065",
   "assets-src/body-la7-giant-redcap-cutthroat/edge/cry-recovery-1.png": "618428a3623ffdc19e4ca22ad27b8dc15b5cffac8270f2d692a1a9b5f475baab",
   "assets-src/body-la7-giant-redcap-cutthroat/edge/cry-recovery-2.png": "f220a25cd169465bf359029b81ebbbd91a77ce5f51f4fc35d033dfa106f3b57c",
   "assets-src/body-la7-giant-redcap-cutthroat/edge/cry-recovery-3.png": "4291c44066131fd8b22725f43cf422397c4ec07f6afebfe2452ddf9390ea9184",
@@ -3372,7 +3384,7 @@
   "assets-src/body-la7-giant-redcap-cutthroat/keys/rest-1.png": "1030ae191ebc7aee57337dc964524d41d42b20f0eb6aeac106928cbe8e641f30",
   "assets-src/body-la7-giant-redcap-cutthroat/keys/rest-2.png": "4d942217a9bf029b02d567054900c8d6f536f68794298e0e658ba542722a8c04",
   "assets-src/body-la7-giant-redcap-cutthroat/keys/rest-3.png": "13941d24fbf3b5b499c161ea955a73603f3b3354ef449ec78dc03b889b7ac177",
-  "assets-src/body-la7-giant-redcap-cutthroat/part.json": "4b1d8bf0aacdfbe13bcdfe9e3b7de3c665ffccc95b44f99cabdd8a4a536cc8af"
+  "assets-src/body-la7-giant-redcap-cutthroat/part.json": "63f65bb257e620bcae9e735b0f1462731989d905f46a1889a95d59c34b13f93d"
  },
  "originals": {
   "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f",

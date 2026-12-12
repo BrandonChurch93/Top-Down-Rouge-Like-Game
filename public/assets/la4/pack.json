@@ -32,15 +32,27 @@
  "parts": {
   "body-la4-giant-jackal-raider": {
    "sizeL": 1.85,
-   "pxPerL": 98.534446
+   "pxPerL": 98.534446,
+   "dangerTest": {
+    "frames": 76,
+    "recoloured": 0
+   }
   },
   "body-la4-giant-sand-skitterer": {
    "sizeL": 1.85,
-   "pxPerL": 98.534446
+   "pxPerL": 98.534446,
+   "dangerTest": {
+    "frames": 64,
+    "recoloured": 0
+   }
   },
   "body-la4-giant-sandstone-golem": {
    "sizeL": 1.85,
-   "pxPerL": 98.534446
+   "pxPerL": 98.534446,
+   "dangerTest": {
+    "frames": 66,
+    "recoloured": 0
+   }
   }
  },
  "frames": {
@@ -3137,44 +3149,44 @@
   }
  ],
  "sources": {
-  "assets-src/body-la4-giant-jackal-raider/edge/cutin-recovery-1.png": "704f63d35891f3b2e812d1fa638849d628f31c6ffea55a7a58bbfe62618e2932",
-  "assets-src/body-la4-giant-jackal-raider/edge/cutin-recovery-2.png": "5c3e6a8588a6c4ed8476786c43df4ceebab568044e457f048a15ee67611e186a",
-  "assets-src/body-la4-giant-jackal-raider/edge/cutin-recovery-3.png": "79532abee7dc09cd2a8e0e44f3ebcd62dd4d2871933fecaf06175f9a1969b696",
-  "assets-src/body-la4-giant-jackal-raider/edge/cutin-strike-1.png": "9897c4ee8f5c0296978f4947e06e9bb69dff6befec05cd562547223f7b9061a2",
-  "assets-src/body-la4-giant-jackal-raider/edge/cutin-strike-2.png": "e42eb6b54ec98d4cb71319179d99becc34a3c4ee9aa529bdf1d76746ea7b61f7",
-  "assets-src/body-la4-giant-jackal-raider/edge/cutin-tell-1.png": "eb4ebae81752dd24dfc4095aea7c472ea18d372d07bdf817c6472851166c9ec0",
-  "assets-src/body-la4-giant-jackal-raider/edge/cutin-tell-2.png": "7107049238f14a79ab426a7b1c0f49fb8ebd746d2b3b505a9208a1093e531305",
-  "assets-src/body-la4-giant-jackal-raider/edge/cutin-tell-3.png": "00fda5587ee88262611f61f844d7475712aed6b60d838c0a7ddb7909988eb428",
-  "assets-src/body-la4-giant-jackal-raider/edge/death-1.png": "554bd7c9fb527c0de9f4a62f32552f93de25f4c36282dec91f46302d51c10e86",
-  "assets-src/body-la4-giant-jackal-raider/edge/death-2.png": "f7f30f063eb7a8c161eba92ca7fe68b740c1572646c6c008a36961e1b811549f",
-  "assets-src/body-la4-giant-jackal-raider/edge/death-3.png": "764570e5cf837de6ade1f4eb2e11097af6f22b99bd1561b020c0db91c6c18b13",
-  "assets-src/body-la4-giant-jackal-raider/edge/death-4.png": "0145e0d1da7c44e4392e745e0c18ae5a0833e29b465df64c019eff32ca5cd7cd",
-  "assets-src/body-la4-giant-jackal-raider/edge/death-5.png": "993f12b5a41ffda5bb14a2f5f7b291affa33c7b046c07917b2b20967854494c4",
-  "assets-src/body-la4-giant-jackal-raider/edge/death-6.png": "a0a8a358ec7e407f63db6e3e928ff5eaa9e575c52bc7f3f492c31685e0a4a859",
-  "assets-src/body-la4-giant-jackal-raider/edge/entry-1.png": "ae9d982c909c583745ea932ad294edb4a72fdfba33b037facc3d1d1c408e02f7",
-  "assets-src/body-la4-giant-jackal-raider/edge/entry-2.png": "39d2e95a0166f0705d1c089d0885720b4f2359c8ca6f7a05ee14fb0c24794ac7",
-  "assets-src/body-la4-giant-jackal-raider/edge/entry-3.png": "f7a86ff567c16aad19cc56eb79410921260a9eb4b8a5fe92086faf075dd748d5",
-  "assets-src/body-la4-giant-jackal-raider/edge/flinch-1.png": "794516e8b861a341fca57fa5bfc617e9aa6aee9003b0947e68d19b080800bba0",
-  "assets-src/body-la4-giant-jackal-raider/edge/flinch-2.png": "3dfcadef936d9b246f3a8b5cd444f7403343718613262c9164daac2597e0a561",
-  "assets-src/body-la4-giant-jackal-raider/edge/move-1.png": "fdc5180b777b35362249a9558625322f5a525d3e72e4a3f570463dbf48076734",
-  "assets-src/body-la4-giant-jackal-raider/edge/move-2.png": "f9adc3e72135f90b24c7dead5766c6aba4db8758d28a9a1dae341527d47a09de",
-  "assets-src/body-la4-giant-jackal-raider/edge/move-3.png": "b399a1874a39ba044654975933c2b46631c8d73000518e8bd58fe8c83fa8c1e5",
-  "assets-src/body-la4-giant-jackal-raider/edge/open-1.png": "baccef4dc60502e3b9df252bec901c0bc2bff3bcaaa7b8d677ef8a9ba53c0c42",
-  "assets-src/body-la4-giant-jackal-raider/edge/open-2.png": "cdd6410f2741157426e73b7dfeb76f2f47a88969160e2cd2e0affdf982141734",
-  "assets-src/body-la4-giant-jackal-raider/edge/pace-1.png": "af23361240aa1597f27da1d382b6940ce8238b6a4235cf155b912a2c443366eb",
-  "assets-src/body-la4-giant-jackal-raider/edge/pace-2.png": "13834e6193afddb3de142275f5693a15239b1e46e65365348103d23f230295f8",
-  "assets-src/body-la4-giant-jackal-raider/edge/pace-3.png": "d56db7f035d74334e95875ac9727bc2b11b6a1b0edd6131e57414bba7f4c395d",
-  "assets-src/body-la4-giant-jackal-raider/edge/pounce-crouch-1.png": "8f0099027284e9c3d97447debf85c4c48397731d47ff0d82f09b38df1bebb295",
-  "assets-src/body-la4-giant-jackal-raider/edge/pounce-recovery-1.png": "52ca2fafc9737773cff3261ef3eb74f07d6a396bed69fa585cabcefd381293d8",
-  "assets-src/body-la4-giant-jackal-raider/edge/pounce-recovery-2.png": "eadec8a21b7268a400ea5d137a53be0b784e58b73727c747fdd76768d2ac6f90",
-  "assets-src/body-la4-giant-jackal-raider/edge/pounce-recovery-3.png": "63bc49559a7cfe2d6ef402cefd7eafc5bb1a340cd51f9fcdb750341b864392ae",
-  "assets-src/body-la4-giant-jackal-raider/edge/pounce-strike-1.png": "d1e7d021b52021aa6215d5f6d01f99f098a9fd3475b5bdea381002a2a3d16ee9",
-  "assets-src/body-la4-giant-jackal-raider/edge/pounce-tell-1.png": "d4606ade275b11a667d1ce54d652d59c5cbf3e5a2f4119b51db305ccfe0510b8",
-  "assets-src/body-la4-giant-jackal-raider/edge/pounce-tell-2.png": "61ca60bf45db78bd4e41336d4aa4bd9a5216804f24e6e06ea6dbe960886fb4d6",
-  "assets-src/body-la4-giant-jackal-raider/edge/pounce-tell-3.png": "181eb4bea8bb0c216b555134ffb1e53c05aca8a8114c1c83b2ca3fb5ff3e497e",
-  "assets-src/body-la4-giant-jackal-raider/edge/pounce-travel-1.png": "f3cc99516a59f0ed287bafca2e4c063e1c4e0b7335243d17f67c6d76ebedeb72",
-  "assets-src/body-la4-giant-jackal-raider/edge/rest-1.png": "6568ff190bb4576270ca28f7570255449a8543b8dfafd8505d0ea71f5a297ae2",
-  "assets-src/body-la4-giant-jackal-raider/edge/rest-2.png": "c475d436fc4303ba3a9ae0b8357c92a33f1eb48370931435eebafe0e53bb198d",
+  "assets-src/body-la4-giant-jackal-raider/edge/cutin-recovery-1.png": "3a6d7ad4498277a8baf780f67e91fa85ee79fdd6147b43898c0f3850784788d9",
+  "assets-src/body-la4-giant-jackal-raider/edge/cutin-recovery-2.png": "e4054f377772f13b1d78554345325af784f12531be497d19a4dad71aa51b55e1",
+  "assets-src/body-la4-giant-jackal-raider/edge/cutin-recovery-3.png": "6c246b4df7baf36b656ff6e1a867d6e4192771dcca5336678d4ed37fa531bbe7",
+  "assets-src/body-la4-giant-jackal-raider/edge/cutin-strike-1.png": "88cf3b6f34f066c5fc7b52d4b72922ec009a6122472e85f9a11c67d3b6e030a9",
+  "assets-src/body-la4-giant-jackal-raider/edge/cutin-strike-2.png": "acb6ab5265d99a1cfe93fa4c79ee50f89cceb4fa1c040d925a530cde763fa4a1",
+  "assets-src/body-la4-giant-jackal-raider/edge/cutin-tell-1.png": "41dea0023d46adc97216a6d0b19c850d66be6f433d490cfcc5d71bc4e9383502",
+  "assets-src/body-la4-giant-jackal-raider/edge/cutin-tell-2.png": "2d90f801914e9c5b3dc5806a13c2fcba051d4a539d3676f701eacff310fd8631",
+  "assets-src/body-la4-giant-jackal-raider/edge/cutin-tell-3.png": "b4ba0829ca9feb8ec0f402589ce2b3c34d7941edd6718b7a359673a1681dd4b3",
+  "assets-src/body-la4-giant-jackal-raider/edge/death-1.png": "ac923f1885efea7718ba139c8356b08625527b236362fc5191b5e3b6ea407e6f",
+  "assets-src/body-la4-giant-jackal-raider/edge/death-2.png": "8bd99196a9733862b40ded2ddc380c2e8f7403f1a7a415e870c86983274cb75c",
+  "assets-src/body-la4-giant-jackal-raider/edge/death-3.png": "3bab8897e5a6883b25bd5757d003659afdf2de02af6e614fbfff5bddafb4fb83",
+  "assets-src/body-la4-giant-jackal-raider/edge/death-4.png": "427ac4b8535a405ec5c9010212e0e8abebb507eb67acd2d61c9d02c69b2b3a85",
+  "assets-src/body-la4-giant-jackal-raider/edge/death-5.png": "55ccabf54c68cedf34d0327b5f22303e7dc8934d186cde4daf0d6ee37e9852b7",
+  "assets-src/body-la4-giant-jackal-raider/edge/death-6.png": "11421b31d8a05f8a69dc1420fcc271c9579cff15aa4b7c2806468394a54ecb09",
+  "assets-src/body-la4-giant-jackal-raider/edge/entry-1.png": "2de14ff1a54e0034df0a97c14a1349451173c4d64e727cef2910b21d398faad2",
+  "assets-src/body-la4-giant-jackal-raider/edge/entry-2.png": "ff934211533f7eaf7197f9cc352a045844bbc38ce6b61840cde1578e0ebba2fc",
+  "assets-src/body-la4-giant-jackal-raider/edge/entry-3.png": "f5306987b7451fa77cba3137891dd255955f0d0b7cc73630cd8559e895f81e3e",
+  "assets-src/body-la4-giant-jackal-raider/edge/flinch-1.png": "098d8b5c2651ac5b89fa70be23e481795e541f7a15a64b043939d7cf62bb2b4f",
+  "assets-src/body-la4-giant-jackal-raider/edge/flinch-2.png": "9a5ad0703489b8e658fa1a14d8adbe963e8f703bd51b5b62f3c8565af3aedf3c",
+  "assets-src/body-la4-giant-jackal-raider/edge/move-1.png": "1cc5498da36fbb2b09c8d0a856433b8618071f690b85bba192b730e6f70be1b5",
+  "assets-src/body-la4-giant-jackal-raider/edge/move-2.png": "d3a0ae165b213b03c7627029da23142ccd5b564bef21ac6a441db91cf4b416fa",
+  "assets-src/body-la4-giant-jackal-raider/edge/move-3.png": "ac21f71e25c6e7e60072c60dc5d141d364cff21241ac90ef585ba182eceef56c",
+  "assets-src/body-la4-giant-jackal-raider/edge/open-1.png": "556a67a34ef82a910c844796e9fb88e8879c8dbf9e13c79ac8d04717ab263c09",
+  "assets-src/body-la4-giant-jackal-raider/edge/open-2.png": "d65b1ea2cc4406d9435e11696257da08a789548cc11dd20ff87b1c04a7e023f2",
+  "assets-src/body-la4-giant-jackal-raider/edge/pace-1.png": "9ad7dceb8664d1f64d6286d6bbe8369ea3eb5e5424cb9d97874ac5ee403e7220",
+  "assets-src/body-la4-giant-jackal-raider/edge/pace-2.png": "b033618254d47a53c14ff1346fa29ba34be70baf99b269270c3496793a2ef6ab",
+  "assets-src/body-la4-giant-jackal-raider/edge/pace-3.png": "b07ad5489774a0b52c53f7bed3504e8a47b2cd8f991739adec8a639c90fb3471",
+  "assets-src/body-la4-giant-jackal-raider/edge/pounce-crouch-1.png": "2171924b57ea1147f72647ffcb1d91afc508de8684faaa27e3d706149b543402",
+  "assets-src/body-la4-giant-jackal-raider/edge/pounce-recovery-1.png": "5bf007af7e777a779f5851957585cd89ab3f44dcfff2c6d53cb9763aa2623bbe",
+  "assets-src/body-la4-giant-jackal-raider/edge/pounce-recovery-2.png": "4ec66cc8eb643224ac3e55c0232788bc7a5de21f90380037bf37e84b8d67b61f",
+  "assets-src/body-la4-giant-jackal-raider/edge/pounce-recovery-3.png": "b58b96ab04f8a26b277c579498681fd05b3c598065d425871f4df51d36286151",
+  "assets-src/body-la4-giant-jackal-raider/edge/pounce-strike-1.png": "c00232209c4e091bc680475ef84b4b0dd2706279bcd76a2d86097d766c1405d3",
+  "assets-src/body-la4-giant-jackal-raider/edge/pounce-tell-1.png": "1ab14c091e64da7e3a8d81e005cb66304c5148885b826105794bd368f8840aa1",
+  "assets-src/body-la4-giant-jackal-raider/edge/pounce-tell-2.png": "e0e78eb2aa0581d2d4fe09588d0b2a70515e0eff33fd1ae0e7aa6d8b4496cedf",
+  "assets-src/body-la4-giant-jackal-raider/edge/pounce-tell-3.png": "99029e549f0c2f70e4997402f063f361d8362d9e902a0f197d59bf95416ab309",
+  "assets-src/body-la4-giant-jackal-raider/edge/pounce-travel-1.png": "f89bb3107d68acdc664d96b1ce6536c5367fc0170b3b9c7372f25396888cf3e6",
+  "assets-src/body-la4-giant-jackal-raider/edge/rest-1.png": "30052d984b60f4e8cb881e1547253843a8cb9b12bd65c9dbddebb5ba39c157bf",
+  "assets-src/body-la4-giant-jackal-raider/edge/rest-2.png": "6736b1a7adedeb9a6b350ac9c0b305644f16d0b94d6169c263dfd79c46a74f0c",
   "assets-src/body-la4-giant-jackal-raider/keys/cutin-recovery-1.png": "f9c60c73464f23537f699b6ab991203d3fd3a1aad015719e9d5b1e15129cf9ef",
   "assets-src/body-la4-giant-jackal-raider/keys/cutin-recovery-2.png": "ceb7e30e0f1e5696b4b217cb5b0dcb175831a448504b056b6f69a043f40066cf",
   "assets-src/body-la4-giant-jackal-raider/keys/cutin-recovery-3.png": "8067a9b4de08e43926b8bc6341d114c4499ab699e7df1f9b265a9558f373ff7b",
@@ -3213,7 +3225,7 @@
   "assets-src/body-la4-giant-jackal-raider/keys/pounce-travel-1.png": "db4d30ea4107e9c271d0ea02c8b8864636360f6e09ad74298fa08aec48684c70",
   "assets-src/body-la4-giant-jackal-raider/keys/rest-1.png": "ed9600b974e68105ebff9a732b21faf623566416ffbcf88a2551cfde14b9158b",
   "assets-src/body-la4-giant-jackal-raider/keys/rest-2.png": "a322b480915f08d43921bc7a1e933eee6c01bc8e03122cee13868dc7cc9d946f",
-  "assets-src/body-la4-giant-jackal-raider/part.json": "0ce20c5fdfd5ab15c7ba36b21d3bd4fe8ed98a5b0eaf1e1c2e710dfd10bb7a1f",
+  "assets-src/body-la4-giant-jackal-raider/part.json": "243b04df2c6e1c68386062ac123bafb4d00241d4ee0472997b424d2deae83316",
   "assets-src/body-la4-giant-sand-skitterer/edge/cry-recovery-1.png": "166621063a2fd29aaecc46afcd6421fd11c0a2552ce1e31f6f154e0e0bcc4298",
   "assets-src/body-la4-giant-sand-skitterer/edge/cry-recovery-2.png": "819d2c4646526b4cdac30041085494ffd897054128e1391e0127bc7957502338",
   "assets-src/body-la4-giant-sand-skitterer/edge/cry-recovery-3.png": "cab6dd1a27458e3bc0f6e4c2f7d2852319b2bcf1f0fd96d843c4be803ec393e8",
@@ -3278,7 +3290,7 @@
   "assets-src/body-la4-giant-sand-skitterer/keys/open-2.png": "67b6a6b76aec452903ed86365a7b8751f654db53834c5a01138602eff140a108",
   "assets-src/body-la4-giant-sand-skitterer/keys/rest-1.png": "cdf3478bb0421769a71a0feadac73a286acf4ee6b031760f94653eda1b851c54",
   "assets-src/body-la4-giant-sand-skitterer/keys/rest-2.png": "c6e2df12cc7f2a74b6da11f3d44c56826f69aaf31ea37cb75d00cdc3261f62a2",
-  "assets-src/body-la4-giant-sand-skitterer/part.json": "15bc80be4fc6a288749e854575c9625092732c8d54d219a2fd93496d608a7b15",
+  "assets-src/body-la4-giant-sand-skitterer/part.json": "21966c18f8ceaf03620b372525ead17d24020793dff11f9443b079cc9ac9cd72",
   "assets-src/body-la4-giant-sandstone-golem/edge/death-1.png": "b68a7956e3b16970ae6a1971a88c428d4f26c82d9492095b3afdf2103ff10b17",
   "assets-src/body-la4-giant-sandstone-golem/edge/death-2.png": "d480e3d07a22e892d26da51f853cd825c168bb98dd4a3424105cbc0ff1d03245",
   "assets-src/body-la4-giant-sandstone-golem/edge/death-3.png": "d159182995440391150f62372d92e8168fe34e01c174d34cce9c1c14ca456e5e",
@@ -3345,7 +3357,7 @@
   "assets-src/body-la4-giant-sandstone-golem/keys/slam-tell-1.png": "ae50af2e1c74b9c5c241310f91d31103b04b25a61ed18a5e25cc854ff19b89e0",
   "assets-src/body-la4-giant-sandstone-golem/keys/slam-tell-2.png": "4ef09dcdf07a5249d9d81c192a5df456b2adc57675fcb8172acc2d947fb7a012",
   "assets-src/body-la4-giant-sandstone-golem/keys/slam-tell-3.png": "a15d3164a55f729a84bbc0cda70284fa3580e7c1659ce486d84ec938b7b402b6",
-  "assets-src/body-la4-giant-sandstone-golem/part.json": "6aa6450665c63ac4e8975ce366f268bd9620c4b08150302cb593fcbbc3506bdf"
+  "assets-src/body-la4-giant-sandstone-golem/part.json": "ab0487609435689efff70c5226823af9b700d04fed8bf7574c6835761c6336c0"
  },
  "originals": {
   "assets-src/body-la4-giant-jackal-raider/original/t1_cutinrecovery.png": "8a6c201b30fa96b0668d497eecbdc63f2f45f483957835dc4c0873ccd1c54ce3",
