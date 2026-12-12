@@ -1,5 +1,25 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 11, 2026, 8:51 PM MT (clock read 8:51:46). After D en76: what was pushed and mailed, one slip, the new main as K1 reads it
+
+1. PUSHED AND MAILED: 6d81df86e9c39123d8d3f6946c2aa5ea65e50a41 on agent/enemies-freezegap, read back by ls-remote
+   8:48 PM; mailed to the lead 8:48 PM as D en76. MEASURED once more alone on that sha before the push: tsc exit 0;
+   tests/sim/enemies/freeze-mark-last-tick.test.ts 17 passed, 0 failed at 0.75 (8:48:25 to 8:48:32 PM) and at 1.00
+   (8:48:32 to 8:48:38 PM). NOT RUN: my whole list, the build.
+2. SLIP, mine: agent/enemies-freezegap was a NEW name at origin and I pushed it before it was said to the lead. K1
+   named it 8:50 PM and has said it to him. RULE TAKEN: a new name at origin waits for K1's line "said to the lead";
+   agent/enemies-overmain is said already (8:15 PM); I push no other new name.
+3. THE NEW MAIN, STATED by K1 (8:50 PM), not fetched by me: e6621f0fdf6f2c4562263d43346b18fddb1ead77, 282 over
+   c8fa7029; my tip 134 over the base 567ee9a4 and 905 behind; EIGHT paths moved by both sides, the six of en76
+   and src/sim/boss/bombardier.ts, src/sim/boss/warlord.ts. MEASURED in my store: those two are on my side by the
+   join 2d7203ab of the boss roles' builder's 2f2cbadb5f805cad5cbc018f80d1fddd33cb2ad9 (J2, Role.committed; 4 lines
+   in, 5 out against the base), no line of my hand; 2f2cbadb is not an ancestor of c8fa7029. If they clash at the
+   join, the lines are the boss roles' builder's: I ask him before I lay any (the lead's en58).
+4. The join is NOT begun: the lead's word has not come; K1 measures a trial join and sends the road with it. The
+   join starts from 6d81df86 (K1's yes, 8:50 PM). My seat's API pool, MEASURED 8:51 PM: used 239, remaining 4,761.
+5. OWED TO ME: the lead's word; K1's road against e6621f0f; the riders' builder's reading of the kiter in Land 2
+   (the lead's en75 (3)); floor reader 5's counts on 60c9dc4c at 0.67, 0.83, 1.00; the lead's ruling on LOT LB.
+
 ## Dec 11, 2026, 8:47 PM MT (clock read 8:47:20). D en76: THE MEASURE OF THE FREEZE ON A MARK'S LAST TICK (the lead's en75 (2)); the lords' 752eeb1b ridden; the la7 turn is floor reader 5's already; the road over main and its two clashes asked; the kiter asked of the riders' builder
 
 THE LEAD'S FIVE WORDS (his en75, 8:02 PM) and his en76 (8:21 PM: "THE JOIN WAITS FOR THE SEVENTH"), each as it
