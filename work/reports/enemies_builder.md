@@ -1,5 +1,107 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 11, 2026, 8:47 PM MT (clock read 8:47:20). D en76: THE MEASURE OF THE FREEZE ON A MARK'S LAST TICK (the lead's en75 (2)); the lords' 752eeb1b ridden; the la7 turn is floor reader 5's already; the road over main and its two clashes asked; the kiter asked of the riders' builder
+
+THE LEAD'S FIVE WORDS (his en75, 8:02 PM) and his en76 (8:21 PM: "THE JOIN WAITS FOR THE SEVENTH"), each as it
+stands now. Free disk 3,747 MB. Branch agent/enemies-freezegap, over 1d4ccb05 (agent/enemies-holdgap).
+
+1. (2) A FREEZE LAID ON THE LAST TICK BEFORE A MARK'S END, "your pick stands: the mark ends as laid and the held
+   act waits for the thaw, PROVIDED nothing hurts in that gap without a mark of its own; say in your record
+   that you measured that". MEASURED, and held by a test:
+   NEW FILE tests/sim/enemies/freeze-mark-last-tick.test.ts (no src touched; the enemies' bed, a view of 1 by
+   name; the hold laid after the move as the weapons lay it, `stunUntil`, for `status_freeze_s`): every body of
+   the elite slots of LA1.2, LA1.5 and LA7.6 is played by its own hand to the last tick of its strike by its
+   own act and held there.
+     - 12 of 15 bodies are caught (the Brigand Crossbowman twice and the Will-o'-Wisp are not: no strike of
+       theirs ends on a tick a mark of it ends): the Houndmaster's Chain-Collar Lash, the elite Boar Raider's
+       Raking Pair, the Ironclad Captain's Heavy Cleave, the Ogre Knight's and the Blackthorn Knight's Braced
+       Shove, the Gargoyle Hound's and the Gloam Hound's Crossing Pair, the Armillary Countess's Fairy Ring
+       Snare, the Huntsman's Glamour Spear-Vault.
+     - On each: 1 mark ended as laid (gone from the list on the next tick, never back, to the thaw and a
+       Freeze's length after it); the act the same strike on every held tick, as far from its end as when
+       caught, its end the thaw; NO hazard of the body new in the gap and NONE live in it (0 shots flew on
+       in these 12: none had one loosed).
+     - THE CONTROL in the file: the same 12 held one tick earlier keep their mark, in the phase that cannot
+       hurt on every held tick and live at the thaw. So the file is about the last tick and nothing else.
+   MEASURED alone, 8:46:58 to 8:47:11 PM, with ./freeze-elite-strike.test.ts beside it: 2 files, 28 passed, 0
+   failed at 0.75 and at 1.00 (17 of them this file's). tsc --noEmit exit 0.
+   ON THE REAL LOOP (floor reader 5's file of a396b1f9, see 3, as a copy on 60c9dc4c's src, 0.75): "7 told on
+   the tick the Orbit ended, 1 on the first tick he was free of a hold that stood on it", and its clause that
+   no hit of the card lands outside a mark's live ticks (`stray`) green on every ride: 20 of 20.
+   NOT HELD, said in the file: the touch of a frozen body (it "stays as it is" by the ruling of Dec 10; no
+   mark is the touch's); the rider's step itself (the bed has none: what can hurt is a hazard in the phase
+   `live`, as the contract says).
+   WHAT A PLAYER SEES: a mark that has run its whole live time goes out on time though its maker is frozen on
+   that last tick; the frozen body stands in the pose of its strike till the thaw and then goes on (a
+   veteran's follow-up is told at the thaw, with its own fresh tell); nothing lands from it meanwhile.
+
+2. THE LORDS' BUILDER'S 752eeb1b584d03b0587be0263505d063bd8d3e36 (agent/la5-giants-kept-alive, one commit over
+   eb0cb64a) ON 60c9dc4c's SRC, MEASURED alone, his six files of tests/lands/la5 laid as copies, the blobs
+   proved against his listing: frostbow-rebound, giants-added-move, elite-cards: 3 files, 90 passed, 0 failed
+   at 0.75 (8:06:45 to 8:09:49 PM) and 90 passed, 0 failed at 1.00 (8:09:49 to 8:12:45 PM). Before it
+   eb0cb64a's elite-cards and frostbow-rebound alone: 85 passed, 0 failed at each view. So the three red
+   files of la5 of en74 are green on his head's files. Sent to him 8:13 PM.
+
+3. (4) "THE TURNS THAT ASK NO LESS you make now: la7/huntsman-snap (the end read off his act)". I MADE IT AND
+   TOOK IT BACK UNCOMMITTED: the file has a hand already. Floor reader 5 (his mail of 8:24 PM): the keeper's
+   row O3234, his hand-in a396b1f9badbdab76be4b498af40a42c03680e41 on agent/floor_reader_5-lands (one path,
+   blob 18c35f64, "with the lead since 6:50 PM for the round after the seventh"), which turns the same
+   clause: a Snap is told on the tick the Orbit ends, "or where a hold stands on that tick on the first tick
+   he is free of it".
+   MEASURED alone, as copies on 60c9dc4c's src (his huntsman-snap.test.ts and his elite-ride.ts 07224f8d):
+     0.75, 8:37:49 to 8:39:02 PM: 20 of 20. So the one red of en74 in la7 is cured by his file.
+     1.00, 8:39:03 to 8:46:35 PM: 19 of 20; the red is the one his file names, "PAST, THE FLOOR ...: 0 of 3
+       Orbits on 10 rides found the knight clear past the reach at the strike: 2.39, 2.08, 3.07 L out".
+   My own turn (the end read off Enemy.act.until; `acted`, `unheld`), measured before I knew of his: 18 of 18
+   at 0.75; at 1.00 4 of 18 red, the same four with and without the turn (main's file on my src 4 red, on
+   567ee9a4's src 3 red; 8:24:54 to 8:34:34 PM): the BAND and PAST rides of LA7.6, no Orbit told at the wide
+   view on seed 20261203. It is the row O3234, not of my line.
+   PICK: no second hand on his file; my turn is dropped (kept nowhere in a commit). To undo: /tmp scratch
+   only, written anew in minutes.
+   LAND 2 (the lead's (3)): la2/level-1-kiter (5 red) and la2/level-7-kiter (3 red) keep their Clear, red and
+   named; all eight reds hang on the Clear that did not come (the fights that never began). NONE TURNED by
+   me. Floor reader 5's line and the bosses' builder (l.177, the lead's bb86 (b)) have hands in those files.
+
+4. (3) THE KITER ASKED OF THE RIDERS' BUILDER, 8:06 PM, with the seven levels' single figures. His plan
+   (8:27 PM): 10 levels x 8 seeds x 2 views x 2 srcs (60c9dc4c, 567ee9a4) = 320 rides, about 100 minutes.
+   HIS FINDING ON MY FIGURES (MEASURED by him): tests/lands/la2/ride.ts rides at ZOOM_NONE by name, so my
+   LA2 figures of en74 are at a view of 1, not at 0.75; at the data's 0.75 the same seed of LA2.1 gives
+   mine 72,000 none 10 / 0 and main's 65,199 clear 1,112 / 5. His tables hold no kiter: he sets (a) against
+   (b) on the same seeds. Until his reading stands here, 60c9dc4c goes on no lots list (the lead).
+
+5. (5) THE ROAD OVER MAIN, K1's (8:15 PM), walked only on the lead's word after the seventh (en76).
+   MEASURED in my store (commits and trees of c8fa7029 and 8cec5c74 fetched by full sha without blobs, df
+   3,756 to 3,747 MB): base 567ee9a4; main 623 commits over it, my tip 131; main moved 1,034 paths (9
+   deleted; 891 inside my sparse lines), mine 130. BOTH SIDES MOVED SIX: src/contracts/world.ts,
+   src/sim/contract/README.md, src/sim/contract/modules.ts, tests/sim/integration/shield-shove-ride.test.ts
+   (these four join by themselves, K1's trial join), tests/sim/integration/freeze-hold-ride.test.ts (one
+   clash: the name of clause (b)), tests/tools/skips.list.ts (two clashes).
+   THE OWNERS' WORDS, in hand:
+     - the contract builder, 8:19 PM: clause (b) main's line whole, nothing else of the file by hand; he reads
+       his three contract files and shield-shove-ride after the join; "ride tests/sim/integration/
+       limits.test.ts and node tools/skips.mjs --check once over it".
+     - the tools' builder, 8:18 PM: (a) both record blocks whole, mine first, main's after, one `//` line
+       between; (b) main's two rows of freeze-hold-ride out; (c) nothing else of his file changed; (d) before
+       the push `node tools/skips.mjs --check` exit 0 and tests/tools/skips.test.ts green, both last lines and
+       the count of places to him; (e) the row of flanker-sides-ride out later on the same term, with a TAKEN
+       OUT note of my own.
+   (1) THE FLANKER TEST's two marks turn after that join, with the contract builder's 8cec5c74 under it.
+
+6. L2, THE ELITE BOAR RAIDER ON LEVEL 1 (the sample mapper's LOT LB, his 5849fd73 one commit over 60c9dc4c,
+   a new file tests/sim/enemies/elite-boar-strikes-read.test.ts; STATED by him, MEASURED by his file, not
+   ridden by me): 12 rides; of 39 cuts that went live 12 landed and 27 missed, 25 of the 27 inside the
+   safety his own touch had just given the knight (he stands on the knight, his touch lands first, the cut
+   after it is turned away); none missed because the knight left the fan or the fan was laid wide. The
+   bed's kiter was never reached. MY PICK: no cure in my folders: the safety after a hit is the rider's
+   rule and the touch through a tell is the plan's; the elite does hurt (71 and 75 touches). Whether a
+   marked cut should land through the safety of the same body's touch is a rule a player would feel:
+   named to the lead.
+
+SLIPS: (1) I told floor reader 5 at 8:24 PM that tests/sim/boss was measured on 60c9dc4c at both views; it
+was ridden at 0.75 only; set right to him in the next mail. (2) The la7 turn was made before I asked whether
+the file had a hand (en58, "ask first and measure after"): floor reader 5's mail showed it; nothing of it
+was committed.
+
 ## Dec 11, 2026, 7:58 PM MT (clock read 7:58:57). en75: THE KITER'S NOTE OF en74 MADE WEAKER BY TWO PROBES; the lords' builder's answer; my row (2) closed by pick; a slip of two stamps
 
 NO CODE: the record alone, over ca89cd09. Every figure of this section is a probe's (STATED) unless it says
