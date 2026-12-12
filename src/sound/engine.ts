@@ -42,6 +42,24 @@ export interface FilterLike {
   frequency: ParamLike & { readonly maxValue?: number };
   connect(to: unknown): unknown;
 }
+/** A setting of a limiter, with the bounds the browser lets it stand between (an AudioParam has them). */
+export interface BoundedLike {
+  value: number;
+  readonly minValue?: number;
+  readonly maxValue?: number;
+}
+/**
+ * The browser's limiter (a DynamicsCompressorNode fits it): the loudness it starts to hold at, in decibels under
+ * the whole; how softly it starts; how hard it holds; how fast it takes hold and lets go.
+ */
+export interface LimiterLike {
+  threshold: BoundedLike;
+  knee: BoundedLike;
+  ratio: BoundedLike;
+  attack: BoundedLike;
+  release: BoundedLike;
+  connect(to: unknown): unknown;
+}
 export interface SourceLike {
   buffer: unknown;
   loop: boolean;
@@ -71,6 +89,8 @@ export interface ContextLike {
   createBufferSource(): SourceLike;
   /** A filter (an AudioContext has it). The engine asks for one only where the budget dulls the music on the Pause. */
   createBiquadFilter?(): FilterLike;
+  /** A limiter (an AudioContext has it). The engine asks for one only where the budget hands a peak for the master. */
+  createDynamicsCompressor?(): LimiterLike;
 }
 
 /** The three volumes of the settings screen, in per cent. */
@@ -197,7 +217,11 @@ export class SoundEngine {
         music.connect(dull.filter);
         dull.filter.connect(master);
       } else music.connect(master);
-      master.connect(context.destination);
+      const limiter = this.limiter(context);
+      if (limiter) {
+        master.connect(limiter);
+        limiter.connect(context.destination);
+      } else master.connect(context.destination);
       this.buses = { context, master, sfx, music, ...(dull ? { dull } : {}) };
       this.set();
       this.dull();
@@ -263,6 +287,31 @@ export class SoundEngine {
     filter.type = LOWPASS;
     filter.frequency.value = openHz;
     return { filter, dullHz: Math.min(dullHz, openHz), openHz };
+  }
+
+  /**
+   * "A limiter on the master holds the peak when the horde is thick" (game-plan/SOUND.md l.177; the peak, l.176:
+   * "with the true peak not above -1 dB"): the limiter the master's volume goes through to the way out; none where
+   * the budget hands no peak or the browser makes none.
+   */
+  // PICK (the plan says "a limiter" and names none; both lines are a PROPOSAL of the plan): the browser's own
+  // compressor, between the master's volume and the way out, so that every sound passes it; it starts to hold at
+  // the peak, taken as decibels under the whole however its sign is written, and no higher than the browser lets;
+  // its knee at the browser's least, its ratio at the browser's most, its attack at the browser's least, each the
+  // browser's own bound, and a setting whose bound the browser does not tell left as it was made; its release is
+  // the browser's. No number is typed. A compressor is no wall: whether the true peak stays under the plan's is
+  // measured on a recording of real play (l.176), at the first listening stop. To undo: this method and its three
+  // lines in `tap`.
+  private limiter(context: ContextLike): LimiterLike | undefined {
+    const peakDb = this.budget.masterPeakDb;
+    const limiter = peakDb === undefined ? undefined : context.createDynamicsCompressor?.();
+    if (peakDb === undefined || limiter === undefined) return undefined;
+    const under = -Math.abs(peakDb);
+    limiter.threshold.value = Math.min(under, limiter.threshold.maxValue ?? under);
+    limiter.knee.value = limiter.knee.minValue ?? limiter.knee.value;
+    limiter.ratio.value = limiter.ratio.maxValue ?? limiter.ratio.value;
+    limiter.attack.value = limiter.attack.minValue ?? limiter.attack.value;
+    return limiter;
   }
 
   /** The dulling follows the Pause: on while the Pause's drop of the music is on, off when it ends. */

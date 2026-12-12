@@ -66,12 +66,20 @@ export interface SoundBudget {
    * cue it sounds once, at its moment (src/sound/engine.ts).
    */
   beatsAtS?: Readonly<Record<string, readonly number[]>>;
+  /**
+   * "A limiter on the master holds the peak when the horde is thick" (l.177), "with the true peak not above -1 dB"
+   * (l.176): the peak, in decibels under the whole, at which the limiter on the master starts to hold. The data
+   * holds no name for it yet (BUDGET_TO_COME); with none no limiter is made (src/sound/engine.ts).
+   */
+  masterPeakDb?: number;
 }
 
 /** The things of the budget the plan gives no number yet: the data owes each, under a name its builder has given. */
 export type OwedBudget = 'musicChestDropDb' | 'musicPauseDullHz';
 /** The thing of the budget that is no one number: the times of the cues that beat, whose names are src/sound/beats.json's. */
 export type BeatBudget = 'beatsAtS';
+/** The things of the budget the plan gives a number and the data no name yet: its builder has named each. */
+export type ToComeBudget = 'masterPeakDb';
 
 /**
  * The name of the plan's value each thing of the budget is read by: the values of the plan's prose the data holds
@@ -97,7 +105,7 @@ export const BUDGET_NAMES = {
   musicDropDb: 'sound_music_drop_dB',
   musicRecoverS: 'sound_music_drop_recover_s',
   musicPauseDropDb: 'sound_music_pause_drop_dB',
-} as const satisfies Record<Exclude<keyof SoundBudget, OwedBudget | BeatBudget>, ProseValueName>;
+} as const satisfies Record<Exclude<keyof SoundBudget, OwedBudget | BeatBudget | ToComeBudget>, ProseValueName>;
 
 /**
  * The values of the plan for the sound that no rule of the sound reads yet: the fade of the sounds of skipped
@@ -120,6 +128,20 @@ export const BUDGET_OWED: Readonly<Record<OwedBudget, string>> = {
   musicPauseDullHz: 'sound_music_pause_dull_Hz',
 };
 
+/**
+ * The names the data will hold the things to come under (the data's builder's mail of Dec 12, 2026, 3:58 AM MT:
+ * "THE PEAK, a WORKING PICK of mine, not a row yet: the name sound_true_peak_max_db, one row of
+ * pipeline/views.where.tsv on game-plan/SOUND.md ... The VALUE: my pick is -1, the number as the plan writes it
+ * with its sign ... UNKNOWN ... whether the reader takes a leading minus ... read the sign from the data and not
+ * from my pick").
+ */
+// PICK (the plan writes the peak's number, l.176, and the data holds no name for it today): the name is asked of
+// the data as a plain word, and the peak is read the day a number stands under it, with no turn of this file; no
+// number is typed until then, and no limiter is made. To undo: this table.
+export const BUDGET_TO_COME: Readonly<Record<ToComeBudget, string>> = {
+  masterPeakDb: 'sound_true_peak_max_db',
+};
+
 /** The milliseconds of a second: a unit, not a number of the game. */
 const MS_PER_S = 1000;
 /** The word the data writes milliseconds in (the column `unit` of a value of the plan's prose). */
@@ -129,8 +151,8 @@ const UNIT_MS = 'ms';
  * The plan's own budget, each number read from the data by its name. A time the plan writes in milliseconds is
  * handed in seconds, which the audio context counts in: the data turns no unit. A time the plan writes in words
  * has no unit in the data and a name that ends in seconds (sound_music_drop_recover_s; the data's builder's mail
- * of Dec 12, 2026, 2:27 AM MT): it is handed as it stands. A thing the data owes (BUDGET_OWED) is absent until the
- * data holds its name.
+ * of Dec 12, 2026, 2:27 AM MT): it is handed as it stands. A thing the data owes (BUDGET_OWED) or has yet to name
+ * (BUDGET_TO_COME) is absent until the data holds its name.
  */
 export function planBudget(): SoundBudget {
   const budget: SoundBudget = {};
@@ -139,7 +161,7 @@ export function planBudget(): SoundBudget {
     budget[field] = (views.prose[name] as { unit: string }).unit === UNIT_MS ? value / MS_PER_S : value;
   }
   const prose = views.prose as unknown as Readonly<Record<string, { value?: number } | undefined>>;
-  for (const [field, name] of Object.entries(BUDGET_OWED) as [OwedBudget, string][]) {
+  for (const [field, name] of Object.entries({ ...BUDGET_OWED, ...BUDGET_TO_COME }) as [OwedBudget | ToComeBudget, string][]) {
     const value = prose[name]?.value;
     if (value !== undefined) budget[field] = value; // PICK
   }
