@@ -1,0 +1,116 @@
+{
+ "sheet": "original/t1_thorn_arrow.png",
+ "sha256": "7d5276e10df7b1847ee3f43faf5cebfbbd701de13d5184b35c5d70fc48d57c4f",
+ "sheetSize": [
+  2172,
+  724
+ ],
+ "box": [
+  84,
+  138,
+  2132,
+  591
+ ],
+ "pieceSize": [
+  2048,
+  453
+ ],
+ "lengthPx": 2030,
+ "breadthPx": 435,
+ "breadthOfLength": 0.2143,
+ "paintPx": 277684,
+ "hazeClearedPx": 14642,
+ "paintMiddleOffPiecesMiddlePx": [
+  0.0,
+  0.0
+ ],
+ "slices": 20,
+ "outline": [
+  [
+   1.0,
+   0.94
+  ],
+  [
+   0.995,
+   1.0
+  ],
+  [
+   0.963,
+   0.936
+  ],
+  [
+   0.903,
+   0.894
+  ],
+  [
+   0.733,
+   0.729
+  ],
+  [
+   0.439,
+   0.453
+  ],
+  [
+   0.251,
+   0.264
+  ],
+  [
+   0.467,
+   0.2
+  ],
+  [
+   0.467,
+   0.09
+  ],
+  [
+   0.237,
+   0.09
+  ],
+  [
+   0.223,
+   0.067
+  ],
+  [
+   0.223,
+   0.076
+  ],
+  [
+   0.223,
+   0.356
+  ],
+  [
+   0.343,
+   0.136
+  ],
+  [
+   0.26,
+   0.131
+  ],
+  [
+   0.526,
+   0.241
+  ],
+  [
+   0.526,
+   0.384
+  ],
+  [
+   0.324,
+   0.103
+  ],
+  [
+   0.297,
+   0.021
+  ],
+  [
+   0.2,
+   0.103
+  ]
+ ],
+ "point": {
+  "offTheMiddleLinePx": 18.0,
+  "offTheMiddleLineOfBreadth": 0.0414,
+  "buttOffTheMiddleLineOfBreadth": -0.0247,
+  "said": "down the picture is positive; the piece is laid by its centre, so this is how far the point flies beside its way, as a share of the breadth drawn"
+ }
+}

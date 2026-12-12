@@ -6,6 +6,8 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 
 A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
 
+SINCE Dec 11, 2026, 10:20 PM MT (the lead's fx141: "YOUR THREE PICKS STAND as working looks under the guard: the thorn take 1 (the arrow), the hex bolt take 2 (the shard), the spit take 1 (the bile). Cut and build them; the other three stay as takes not kept"): TAKE 1 (the bile) IS KEPT AS A WORKING LOOK, CUT AND BUILT; the other take is not kept. The cut: `assets-src/fx-thorn/cut.py` (the three in one script) into `pieces/spit.png` (1505x556, the tool's pixels, proved pixel for pixel by the script; 7,105 px of haze at an alpha of 11 or under set clear), `pieces/index.json` (MEASURED: painted length 1488 px, breadth 539 px, the outline in twenty stretches, the point 0.0046 of the breadth off the middle line) and `part.json` (pack common, the painted length stands for `shot_body_max_len_L`, anchor centre). The build: `src/world/effects/shots.ts` (THROWN names `enemy_la3_venom_toad`; FIGURES, picks T1 to T5), held by `tests/world/effects/shot-thrown.test.ts`. IN THE GAME: NOT YET: the pack is the sheets builder's to commit; until it holds `fx-spit/spit` the game lays the arrow with the quarrel for this body. OWED before it is called more than a working look (fx141): shown on a floor of its own land once the pack holds one (UNKNOWN until then). What stands below was written before that word and is left as written, but for the table's last column.
+
 TWO TAKES, NONE KEPT, NONE CUT, NONE BUILT. IN THE GAME: NO. In no pack of the game. Made on the lead's GO of Dec 11, 2026, 5:42 PM MT (fx135: "each model named, one sheet, shown to me before any is kept or built, a working look under the guard"). The tripwire of twelve takes a part: 2 of 12.
 
 ## What it is for
@@ -23,7 +25,7 @@ Tool `generate_image`, 16:9 and a transparent ground asked; Dec 11, 2026, betwee
 
 | take | file | model named in the call | the file's own block says | size | bytes | sha256 | paint, px | danger colour | kept |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `t1_spit_bile.png` | `gpt_image_2_6_flare` | `gpt-image-2.6-flare` | 1774x887 RGBA | 888,437 | `f99ba7c2a1a7ec1855a03a191a96f543b925e4f66cd6a38caefca22dee1744f0` | 1489 by 540 | 0 of 417,278 px: PASS | no |
+| 1 | `t1_spit_bile.png` | `gpt_image_2_6_flare` | `gpt-image-2.6-flare` | 1774x887 RGBA | 888,437 | `f99ba7c2a1a7ec1855a03a191a96f543b925e4f66cd6a38caefca22dee1744f0` | 1489 by 540 | 0 of 417,278 px: PASS | YES, a working look (fx141) |
 | 2 | `t2_spit_froth.png` | `gpt_image_2_6_sunburst` | `gpt-image` (the family alone: the model is STATED by the call) | 1536x1024 RGBA | 1,687,768 | `2a16cc7b84e8549cfdd7ef65477f2a8309fb174e4ba75df6633535b0e7f61451` | 1073 by 593 | 0 of 344,167 px: PASS | no |
 
 ## Measures

@@ -6,6 +6,8 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 
 A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
 
+SINCE Dec 11, 2026, 10:20 PM MT (the lead's fx141: "YOUR THREE PICKS STAND as working looks under the guard: the thorn take 1 (the arrow), the hex bolt take 2 (the shard), the spit take 1 (the bile). Cut and build them; the other three stay as takes not kept"): TAKE 2 (the shard) IS KEPT AS A WORKING LOOK, CUT AND BUILT; the other take is not kept. The cut: `assets-src/fx-thorn/cut.py` (the three in one script) into `pieces/hexbolt.png` (1924x523, the tool's pixels, proved pixel for pixel by the script; 112,897 px of haze at an alpha of 11 or under set clear), `pieces/index.json` (MEASURED: painted length 1904 px, breadth 505 px, the outline in twenty stretches, the point 0.0198 of the breadth off the middle line) and `part.json` (pack common, the painted length stands for `shot_body_max_len_L`, anchor centre). The build: `src/world/effects/shots.ts` (THROWN names `enemy_la2_elder_briar_witch`; FIGURES, picks T1 to T5), held by `tests/world/effects/shot-thrown.test.ts`. IN THE GAME: NOT YET: the pack is the sheets builder's to commit; until it holds `fx-hexbolt/hexbolt` the game lays the arrow with the quarrel for this body. OWED before it is called more than a working look (fx141): shown on a floor of its own land once the pack holds one (UNKNOWN until then). What stands below was written before that word and is left as written, but for the table's last column.
+
 TWO TAKES, NONE KEPT, NONE CUT, NONE BUILT. IN THE GAME: NO. In no pack of the game. Made on the lead's GO of Dec 11, 2026, 5:42 PM MT (fx135: "each model named, one sheet, shown to me before any is kept or built, a working look under the guard"). The tripwire of twelve takes a part: 2 of 12.
 
 ## What it is for
@@ -24,7 +26,7 @@ Tool `generate_image`, 16:9 and a transparent ground asked; Dec 11, 2026, betwee
 | take | file | model named in the call | the file's own block says | size | bytes | sha256 | paint, px | danger colour | kept |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | `t1_hexbolt_bramble.png` | `gpt_image_2_6_flare` | `gpt-image-2.6-flare` | 2172x724 RGBA | 975,669 | `43d454cf6b36e09d16f3b0081db1bec32bef4ae0520ef8636bc9d0d158b95ceb` | 2070 by 465 | 0 of 397,132 px: PASS | no |
-| 2 | `t2_hexbolt_shard.png` | `gpt_image_2_6_sunburst` | `gpt-image` (the family alone: the model is STATED by the call) | 2172x724 RGBA | 1,183,582 | `bd699289ad748e9789aab98fa0f638f4662f7b8a19c2a08d60d61da69d316899` | 1908 by 507 | 0 of 473,117 px: PASS | no |
+| 2 | `t2_hexbolt_shard.png` | `gpt_image_2_6_sunburst` | `gpt-image` (the family alone: the model is STATED by the call) | 2172x724 RGBA | 1,183,582 | `bd699289ad748e9789aab98fa0f638f4662f7b8a19c2a08d60d61da69d316899` | 1908 by 507 | 0 of 473,117 px: PASS | YES, a working look (fx141) |
 
 ## Measures
 

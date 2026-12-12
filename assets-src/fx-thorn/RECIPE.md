@@ -6,6 +6,8 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 
 A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
 
+SINCE Dec 11, 2026, 10:20 PM MT (the lead's fx141: "YOUR THREE PICKS STAND as working looks under the guard: the thorn take 1 (the arrow), the hex bolt take 2 (the shard), the spit take 1 (the bile). Cut and build them; the other three stay as takes not kept"): TAKE 1 (the arrow) IS KEPT AS A WORKING LOOK, CUT AND BUILT; the other take is not kept. The cut: `assets-src/fx-thorn/cut.py` (the three in one script) into `pieces/thorn.png` (2048x453, the tool's pixels, proved pixel for pixel by the script; 14,642 px of haze at an alpha of 11 or under set clear), `pieces/index.json` (MEASURED: painted length 2030 px, breadth 435 px, the outline in twenty stretches, the point 0.0414 of the breadth off the middle line) and `part.json` (pack common, the painted length stands for `shot_body_max_len_L`, anchor centre). The build: `src/world/effects/shots.ts` (THROWN names `enemy_la2_thorn_archer`; FIGURES, picks T1 to T5), held by `tests/world/effects/shot-thrown.test.ts`. IN THE GAME: NOT YET: the pack is the sheets builder's to commit; until it holds `fx-thorn/thorn` the game lays the arrow with the quarrel for this body. OWED before it is called more than a working look (fx141): shown on a floor of its own land once the pack holds one (UNKNOWN until then). THE ARROW'S HEAD (fx141: "the arrow with its head straight if the cut can do it without a new take"): THE CUT CANNOT. The horn head is painted curved; a cut that keeps the tool's pixels can move or turn the whole piece and no more, and a warp would be a repaint. MEASURED: the point's end lies 0.041 of the breadth off the piece's middle line, the butt 0.025 to the other side: at the 40 px the computer draws the arrow long (breadth 9 px) that is under half a pixel. OWED: a new take (on a line to the lead first) if the hook is still seen in the lane. What stands below was written before that word and is left as written, but for the table's last column.
+
 TWO TAKES, NONE KEPT, NONE CUT, NONE BUILT. IN THE GAME: NO. In no pack of the game. Made on the lead's GO of Dec 11, 2026, 5:42 PM MT (fx135: "each model named, one sheet, shown to me before any is kept or built, a working look under the guard"). The tripwire of twelve takes a part: 2 of 12.
 
 ## What it is for
@@ -24,7 +26,7 @@ Tool `generate_image`, 16:9 and a transparent ground asked; Dec 11, 2026, betwee
 
 | take | file | model named in the call | the file's own block says | size | bytes | sha256 | paint, px | danger colour | kept |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `t1_thorn_arrow.png` | `gpt_image_2_6_flare` | `gpt-image-2.6-flare` | 2172x724 RGBA | 674,801 | `7d5276e10df7b1847ee3f43faf5cebfbbd701de13d5184b35c5d70fc48d57c4f` | 2032 by 437 | 0 of 277,684 px: PASS | no |
+| 1 | `t1_thorn_arrow.png` | `gpt_image_2_6_flare` | `gpt-image-2.6-flare` | 2172x724 RGBA | 674,801 | `7d5276e10df7b1847ee3f43faf5cebfbbd701de13d5184b35c5d70fc48d57c4f` | 2032 by 437 | 0 of 277,684 px: PASS | YES, a working look (fx141) |
 | 2 | `t2_thorn_dart.png` | `gpt_image_2_6_sunburst` | `gpt-image` (the family alone: the model is STATED by the call) | 2172x724 RGBA | 724,188 | `5213576a2c209918d594f7973e3638262cce4d2db50d99d9f74aad865413a7fb` | 1850 by 416 | 0 of 304,875 px: PASS | no |
 
 ## Measures
