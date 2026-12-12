@@ -40,8 +40,8 @@
 //     one for a side of the ride's: so the clause above is held by the rule, not by a body that reads no way;
 //   and the bed's guards on every such ride.
 // NOT HELD HERE: the lead point of a knight who still glides (the steps between his let-go and his rest are
-// not read); "alternating members by arrival order"; the Cut-in's lock; the director's heading (held in
-// spawn-lift-ride.test.ts). NOT HELD in any file: a real thumb.
+// not read); "alternating members by arrival order"; the Cut-in's lock (held in flanker-lock-ride.test.ts);
+// the director's heading (held in spawn-lift-ride.test.ts). NOT HELD in any file: a real thumb.
 // No number of the game is typed: the times and the offset are the plan's, read from the data; the ways are
 // sums of the steer's own grid; the seed is the bed's first; every count is of what the rides met.
 import { describe, expect, it } from 'vitest';

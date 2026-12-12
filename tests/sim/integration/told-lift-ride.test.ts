@@ -35,8 +35,8 @@
 // ridden at the data's own start and at a view of 1 BY NAME (ZOOM_NONE).
 // NOT ASKED: the side his picture shows once the telling is taken away (the rider's R102 (e), held by his
 // tests/sim/rider/face-told.test.ts).
-// NOT HELD HERE: a bearing told beside the side (src/sim/contract/types.ts, Rider.faceToldDir: the page
-// sends none yet); a telling that begins or ends inside the roll (the rider's clause (o), on his fixture);
+// HELD IN A FILE OF ITS OWN: a bearing told beside the side (told-bearing-lift-ride.test.ts).
+// NOT HELD HERE: a telling that begins or ends inside the roll (the rider's clause (o), on his fixture);
 // a roll that is kept; a real thumb.
 // No number of the game is typed: the times are settings, the ways are sums of the steer's own grid, the
 // seed is the bed's first, and every count is of what the rides met.
