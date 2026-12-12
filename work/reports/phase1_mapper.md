@@ -1,5 +1,31 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 10:09 AM MT, Dec 12: picks 1315 to 1326; ten lots in, twelve out; rev 311's store built, its page in the making
+
+No rev in this entry: rev 311 of `work/OWED.md` is NOT DONE (its store is built, closed at 9:55 AM MT; the page's prose is written and its chain not yet run; not pushed, not handed in). The whole npm test NOT RUN. Free 10,673 MB (MEASURED). Every count of a lot below is STATED by the seat named; I rode nothing.
+
+THE STORE OF REV 311 (MEASURED by its script): 3,361 rows, 1,317 open (nothing 496, the lead 264, another owner 195, not owed 142, Brandon 123, the phase 97); 10 closed (seven on the lead's own word: O1908, O2598, O2657, O2750, O2754, O2755, O2768; three by my pick 1297 under his pm268 (1), kind (a): O701, O3034, O3086); 9 new (O3355 to O3363); no row moves; the mark of the first ten minutes on 91 (20 set, 14 fallen from rows that stay open, 7 gone with a close); the mark of the look sample on the same 30, 29 of them open. Three numbers reserved after the cut and not on the page: O3364, O3365, O3366.
+
+LOTS IN since 9:48 AM (each saved whole, a digest line each in my ledger; all for rev 312): ABT whole but its row 5 (floor reader 10: O3038 red 5 failed of 10 twice, its tip 10 of 10; O3130 red 2 of 3 failed, cure 3 of 3, both on c8fa7029 and not over main; O3357's test 129 of 129; rf107 41 of 41; O3352's cure five files green, `floor.test.ts` 4 failed of 32, a red its owner knows; `tests/sound/owed.test.ts` 133 of 133 on plain main); ABU part 1 (floor reader 3: the blind reading of O2869's three pictures); ABP (floor reader 5: 36 files ridden on plain main, 519 passed, 29 expected failures; HOLD THE ROW AND MET O2955, O2832, O2796, O1856, O1634; PART ONLY nine; RECORD ALONE nine; nine files of it.fails or skipIf); ABB (floor reader 9: O2966 and O2203 SEEN hastened on main's page, O2446 NOT REACHED); ABY (floor reader 7: of the six rows the app's builder lent, LENDABLE YES O3081, O3063, O2835, O2941, O2902; LENDABLE NO O2946, turned on both heads; O351's red today does not speak the row); ABW (floor reader 8: of the fourteen held rows CLOSE 7, IN PART 4, NOT 1, THE LEAD'S 2; the green file is not the fault gone on eight); ABZ (floor reader 4: 49 rows by eye: HOLDS 18, PART 25, SOURCE 3, NOT 3; eight close candidates once ridden; 20 files not ridden on main). Two low mails: the scaffold builder's newer head of O3248, 278f7f43; the floors' builder's word on `floor.test.ts` l.101.
+
+HAND-INS that came to me, none under main, none ridden by me: rf108 1abff4f7 (the rider's field builder; tests alone, 46 of 46 by him).
+
+PICKS, each with its reason (the plan line of each: the lead's pm273 (6) "DEAL NOW, and by HIGH mail", pm303 "no seat stands idle while rows stand open", RULE 24 (1)):
+- 1315 LOT ABU, floor reader 3: the floors' builder's three pictures of O2869 read blind on his four questions; then O3190, O3097, O3229 on main's built page, a new save of Level 1. Reason: O2869 stays open on a look; the three bear the mark anew.
+- 1316 LOT ABV, floor reader 6: second-seat rides of O3344, O3248 and O3312's heads; where O2762's cure lies. Reason: a hand-in is ridden by a second seat before it is named.
+- 1317 LOT ABW, floor reader 8: the fourteen rows held open though a line proposes a close, clause by clause. In.
+- 1318 LOT ABX, floor reader 1: the prober's one ride of O3186's draft, then ten rows on main's page.
+- 1319 LOT ABZ, floor reader 4: by eye, the candidates on nothing of his LOT ABS. In.
+- 1320 LOT ABY, floor reader 7: where the cure of the six lent rows lies on main, at e1f744ba and at the eighth's cut. In.
+- 1321 LOT ACA, floor reader 5: a second forty on plain main, his nine flagged files first.
+- 1322 LOT ACB, floor reader 9: O2446 a second try, O2966's two moments, O2203's beam and missile, a second seat's look at the slider find (O3366).
+- 1323 LOT ACC, floor reader 10: rides on plain main of the 20 files of LOT ABZ's part 3, the files under LOT ABW's seven CLOSE picks, then O3130's cure over main. Reason: pm273, a close on a line NOT RUN stays open until it is run; his is the roomy seat.
+- 1324 LOT ACD, floor reader 4: the seventeen rows that LOT ABP sorted PART ONLY or RECORD ALONE: the clause no test holds, the test owed, who owes it. Reason: rows that wait on nothing go to their owners with the test named.
+- 1325 LOT ACE, floor reader 7: O407's reopening, O3360's pill written out, the ground of O1597, O1280, O1401, O2673's file and owner. Reason: each is a NOT DONE of rev 311 that a reading mends.
+- 1326 LOT ACF, floor reader 8: the 21 rows whose wait cell says a proposal is the ruling and that still stand under the lead: which column. Reason: the count under the lead is too large by them; the move is mine at rev 312 on his line.
+
+NOT DONE: rev 311's page, cut, push and hand-in; the answer to the bodies' builder on his two finds and on O2733; the one-line ask to the app's builder for five cure lots (O3081, O3063, O2835, O2941, O2902); the sample mapper's measures to their owners.
+
 ## 9:48 AM MT, Dec 12: picks 1300 to 1314; fourteen lots in, eleven out; two cure lots handed in; rev 311's store chain running
 
 No rev in this entry: rev 311 of `work/OWED.md` is NOT DONE (its store chain runs as I write; the page is not made). The whole npm test NOT RUN. Free 10,770 MB (MEASURED). Every count of a lot below is STATED by the seat named; I rode nothing.
