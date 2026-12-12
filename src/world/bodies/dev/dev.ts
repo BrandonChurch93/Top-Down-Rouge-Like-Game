@@ -65,6 +65,7 @@ import { sightOf } from '../sight';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
 import { wholeSink } from './whole-sink';
 import { wordOfItem } from './words';
+import { bakedOf, type PackWord } from './baked-parts';
 import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture, takeCluster } from './ice-painted';
 import { BODIES as GIANT_LINES } from '../big/index';
 import { BATTLEMENT, battlementPainter } from '../battlement';
@@ -131,6 +132,12 @@ async function load(base: string = PACK_BASE): Promise<{ named: number; entered:
     let edge: string | undefined;
     try { edge = (JSON.parse(await said.text()) as { edge?: string }).edge; } catch { edge = undefined; }
     if (edge === 'baked') BAKED_PARTS.add(b.part);
+  }
+  // and THE PACK'S OWN WORD of every part it holds (./baked-parts.ts): a big body of the giants' painter is no line of
+  // the lists above, and its baked key was laid as a plain one in the stills of the outline's measure
+  for (const name of PACKS) {
+    const said = await fetch(`${base}${name}/pack.json`);
+    if (said.ok) for (const part of bakedOf((await said.json()) as PackWord)) BAKED_PARTS.add(part);
   }
   const json = (await (await fetch(`${base}${BOAR.pack}/pack.json`)).json()) as { pxPerL: number; frames: Record<string, unknown> };
   // how many flash frames the draw can make this pack holds for the bodies of this page (0 since the lead's ruling of Dec 4, 2026, 11:12 PM MT)
