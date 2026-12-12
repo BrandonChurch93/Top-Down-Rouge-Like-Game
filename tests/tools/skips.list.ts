@@ -734,6 +734,15 @@
 // tests/app/export-notice-list-moved.test.ts. The one place stands for one test, the sideways phone: with the
 // Settings' list moved under the standing notice `Save code copied.` the plate lies on EXPORT SAVE CODE's own
 // words at Text 150 (game-plan/rulings/LR511.md l.155, (m), forbids it). The owner of the cure is not yet named.
+//
+// ADDED (Dec 12, 2026, the keeper of the look sample, sample_mapper, over the cut of the eighth landing 13e37adf,
+// on the lead's order by mail of 4:04 AM MT, sm82: "IT IS FLAGGED, NOT BENT ... the red clause or clauses of
+// weapon-shapes as the cut holds the file are turned to expected failures in the house form, each naming row
+// O3326, each with its row in the skips list in the same commit"): 1 place new, the fails EXPECTED FAIL O3326 of
+// tests/lands/look/weapon-shapes-under-the-knight-in-ten-minutes.test.ts. The one place stands for one test, on
+// the ride that is not a new save's: the Cathedral of Dawn is not met inside the ten minutes, because the plan's
+// rider comes to stand on a food there (the keeper's row O3326). The cure is the rider and field's builder's
+// (agent/riders-haunch), which opens the ninth landing; the hand that lands it takes mark and row out.
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'scaffold_builder', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there', owner: 'scaffold_builder', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
@@ -759,6 +768,7 @@ export const KEPT = [
   { file: 'tests/lands/la4/sandkhan-outriders.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA4-scorched-wastes.md l.157; the cure is of the Land 4 team, src/sim/boss/warlord-la4.ts, once the seam of src/sim/boss/warlord.ts (the boss roles builder) names the helpers of a land card): every Outrider of a fork is a Jackal Raider', owner: 'UNKNOWN', lifts: 'O2379 of the mappers\' list (Land 4, D4)' },
   { file: 'tests/lands/look/land-badges-larger-than-cut.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2051 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): no land badge is drawn larger than it is cut in a judged window', owner: 'sample_mapper', lifts: 'O2051' },
   { file: 'tests/lands/look/level-up-card-pieces.test.ts', how: 'it.fails', name: 'EXPECTED FAIL level_up.136 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): the frame of a card of the hand is drawn larger than it is cut in no judged window', owner: 'sample_mapper', lifts: 'O1401 (the kit\\\'s list of the pictures drawn larger than cut: the file stands in the table of assets-src/ui-kit/BASE-TABLE.md as drawn over its cut in a judged window; PICK of the keeper of the look sample, no new row asked)' },
+  { file: 'tests/lands/look/weapon-shapes-under-the-knight-in-ten-minutes.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O3326 (the plan\'s rider stands on a food on this ride of the eighth landing\'s cut and the fusion is not met; the cure is the rider and field\'s builder\'s, agent/riders-haunch, and opens the ninth landing): ${title}', owner: 'sample_mapper', lifts: 'O3326 of the mappers\' list: the cure of the rider that stands on a food (the rider and field\'s builder\'s, agent/riders-haunch), which opens the ninth landing by the lead\'s order of Dec 12, 2026, 4:04 AM MT; the hand that lands it takes mark and row out' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },
