@@ -2,6 +2,30 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+
+## O3344, the Giant Gargoyle Hound's chain at its entry key: A KEY A BODY, BUILT (Dec 12, 2026, 9:43 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3344-hound-chain`, over a8b88a02 (the head of O3351, which the bosses' builder's line holds joined, so he lays this row without a knot): the RED 48f1c771, then this cure. NOT pushed at this writing: the two go up in one push on the prober's GO. No file of `pipeline/lib` was opened or changed; no file of another owner was turned. This head does NOT hold O3345 (4dd8f2e1 on `agent/pipeline_builder-o3345-entry-once`), which goes its own road under the boss roles' builder's ONE head.
+
+THE ROW (STATED: the keeper, 4:15 AM MT: the Hound's chain, family B429, at entry key 2, a key a body, a head of its own, "a could of the plan where B071 is a must: say so in the test's words"; the lead's pb86 (6) and pb90 (4)).
+
+WHAT IT HOLDS. `pipeline/cue-numbers.where.tsv`, 1 row after l.6, laid apart from the rows of O3345 and O3351: B429, the name `chainClatterEntryKey`, read from the map's words "chain_clatter at entry key" (`game-plan/sound/coverage.tsv` l.1683; 2 today). B429 is a family, one id of four bodies, so it holds NO plain `entryKey`, which would say one key for every body: the number is named for the member's own sound, on the shape the bosses' builder gave for B447's second card. STATED by him (9:18 AM MT): "the name suits; my sender waits for your red and the lead's order". The moment stood already and is not turned (`bossBeat enemy_la1_giant_gargoyle_hound|B429`). `pipeline/README.md`: one paragraph after l.508, with the undo. `tests/data/hound-chain-entry-key.test.ts`, 6 tests; it says in its words that B429 is a could where the Hound's landing (B071) is a must.
+
+THE MADE DATA, MEASURED by a script against 48f1c771: `src/data/views.json`: the view of the cues' numbers alone differs: one cue more (B429), one name more (`chainClatterEntryKey`). `src/data/views.ts`: 2 lines (the id and the name). `src/data/provenance/views.json`: 28 records differ (the new one, and the where file's line number of the rows below it). `src/data/MANIFEST.json` made by `node pipeline/data.mjs`: data set sha256 `df03ce500aa0759f57cb2cd2431253916aeb26dfc611c1672eb43e587d2477fc`. `src/data/sound-triggers.json` did NOT move. At a join with any other head that moves the data, the MANIFEST is made anew by its maker on the joined tree, never untied by hand.
+
+NOT BUILT, a find for the keeper: the map gives a second member of the family a key too, the Ember Wyrm's collar chains ("clinking collar chains at entry key", `game-plan/sound/coverage.tsv` l.1697, in the row of its flight sound). It wants a name of its own under B429 and a row of the keeper's; nothing is laid for it here.
+
+CHECKS. BEFORE on 48f1c771 and AFTER on 48f1c771 with this cure in the worktree; 176 files (all of tests/data and tests/sound; list md5 5f1bc922853d5a371d10ee2922978986), three rides each time: 174 files together, `tests/data/limits.test.ts` alone, `tests/data/mutation-pictures.test.ts` alone. Beside both: `pipeline/tests/soundtriggers.test.mjs` stands in my worktree with an edit of mine that is committed on no head; none of the 176 reads it.
+- BEFORE (9:18 to 9:28 AM MT): 1,424 tests, 1,418 passed, 6 failed in 3 files, 0 skipped.
+- AFTER (9:31 to 9:41 AM MT): 1,424 tests, 1,421 passed, 3 failed in 2 files, 0 skipped.
+- `tests/data/hound-chain-entry-key.test.ts`: BEFORE 3 of 6 red (l.62, l.70, l.76); AFTER 6 of 6 green.
+- `tests/sound/owed.test.ts`: 1 of 133 red at l.344 before and after, the SAME 33 lines (compared line for line), none of this row. Alone again: the same.
+- `tests/sound/pairing.test.ts`: 2 of 9 red at l.27 and l.37 before and after, B283 alone (row O3277). Alone again: the same.
+- `node pipeline/data.mjs --check` exit 0. `npx tsc --noEmit` exit 0, 0 lines. `node --test pipeline/tests/`: 501 of 501 ON MY WORKTREE (with my uncommitted file).
+- NOT RUN: the whole list beyond these 176; tests/world, tests/ui, tests/sim, tests/lands; the stored rides. STATED, not measured by me: the bosses' builder's head 400f863a (a8b88a02 joined, his eleven senders over it) leaves six lines at l.344.
+
+To undo: take the row out of `pipeline/cue-numbers.where.tsv` and run `node pipeline/data.mjs`.
+
 ## O3351, the data's half AT ORIGIN: how this head rides (Dec 12, 2026, 7:22 AM MT, clock read)
 
 By the prober's word of 7:21 AM MT, in plain words. `agent/pipeline_builder-o3351-entry-keys` stands at origin as 2be0e080 (pushed 7:22 AM MT on his GO; twelve commits over 41f2e014).

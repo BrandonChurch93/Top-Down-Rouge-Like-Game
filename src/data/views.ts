@@ -831,6 +831,7 @@ export type CueNumberCue =
   | "B414"
   | "B417"
   | "B420"
+  | "B429"
   | "B430"
   | "B563"
   | "B612"
@@ -838,6 +839,7 @@ export type CueNumberCue =
   | "B696";
 /** The keys of the cues' numbers: lastSeconds a count of seconds, entryKey and lostInTheDustKey the place of a key pose from one. */
 export type CueNumberName =
+  | "chainClatterEntryKey"
   | "entryKey"
   | "lastSeconds"
   | "lostInTheDustKey";

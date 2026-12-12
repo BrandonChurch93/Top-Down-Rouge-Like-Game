@@ -5139,6 +5139,14 @@
           "entryKey": 2
         }
       },
+      "B429": {
+        "cue": "B429",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "family chain_body: loose chain worn on a body",
+        "numbers": {
+          "chainClatterEntryKey": 2
+        }
+      },
       "B430": {
         "cue": "B430",
         "file": "game-plan/sound/cues.tsv",
@@ -5181,6 +5189,7 @@
       }
     },
     "names": [
+      "chainClatterEntryKey",
       "entryKey",
       "lastSeconds",
       "lostInTheDustKey"
@@ -5190,6 +5199,7 @@
       "B179",
       "B319",
       "B317",
+      "B429",
       "B064",
       "B219",
       "B262",
