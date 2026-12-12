@@ -1,5 +1,51 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 166: THE TWO TELLS OF THE BRIAR BOGGART'S TWIN CHARGE EACH SOUND THEIR OWN (LAND 7's RED 13eb854e). NO MOVER
+
+WRITTEN 11:17 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-twin-sounds, this
+report's commit, ONE commit over the data's builder's b91899e5b73e73fa020216c6f579a2cf079a07b6
+(agent/pipeline_builder-o3278-twin, his row O3278, 4 commits over main e6621f0f). Never rebased, never forced.
+By the lead's bb90 (2). J 138, J 164 and J 165 stand on my other heads, not under this one.
+
+THE FAULT (Land 7's finding, his failing test `tests/lands/la7/twin-lane-sounds.test.ts` on 13eb854e): both
+sounds of the Twin Charge, the moss tear (cues.tsv B281) and the flail's whirl (B288), were asked at each
+lane's tell, since the data paired both with the one beat `Twin Charge|tell`. The plan gives the moss tear to
+the first lane's tell and the whirl to the second's.
+
+THE CURE, in two halves. The data's (b91899e5, not mine): B281 keeps its Breaker Charge beat and takes the
+moment `enemy_la7_briar_boggart|B281`; B288 is the moment `enemy_la7_briar_boggart|B288` alone. MINE, two
+lines of `src/sim/boss/index.ts`: `sayMoment(ctx, boss, 'B281')` in `startTell`, case 'twin', after the
+way-out check has passed (a first lane that is cancelled says nothing); `sayMoment(ctx, boss, 'B288')` in
+`secondRun`, before `layTell` (a second lane that is cancelled says nothing). `sayMoment` says a moment only
+for a body the data keys it to, so no other Breaker's Twin Charge says either.
+
+THE FAILING TEST FIRST. Land 7's file, brought over the tree by `git restore --source=13eb854e --worktree`
+(blob 32a244c3, the one his tree names), run, and taken out again: it is HIS and is NOT in this commit.
+- On b91899e5 before my lines: RED, 9 of 14. And the data's `tests/sound/owed.test.ts`: red 1 of 133, naming
+  three lines no ride asks for: B281, B283, B288.
+- With my lines: Land 7's file GREEN, 14 of 14. `tests/sound/owed.test.ts` still red 1 of 133, naming B283
+  alone, which is the core math's builder's, not mine.
+
+NO MOVER, MEASURED (10:25 PM, on my head 6513ac11 with the data's two lines stood in by hand, since the tool
+refuses a ride on a changed data set): the one stored ride of Land 7, replays/la7-5-all-seed-0.json, says
+neither moment (0 and 0) and plays to the same hashes with my lines and without; the two records are equal
+but for their stamp. The other 22 stored rides are of Land 1, where no Boggart is. A said moment is an event
+and writes nothing into the state.
+
+A FACT OF THE BASE, NOT MINE: on b91899e5 `node tools/replay.mjs` REFUSES the stored ride (made on the data
+set c21d8cf6681d, the data set here is 0a19b18059aa): the data's head changes the data set, so the stored
+rides are the data's builder's and the landing's to answer for. Named to both.
+
+THE CHECKS, on this head: 21 files that name the Twin Charge, the two cues or `secondRun`
+(tests/sim/boss 17, tests/lands/la5 1, tests/lands/la7 2, tests/data 1): 529 passed, 1 todo, exit 0. tsc: 0
+lines. The skips check PASS. No rules math of `Math` in the file. Lowest free disk 2,393 MB. NOT RUN: the
+whole list, tests/ui, tests/world.
+
+THE ORDER (the data's builder's word): his head lands with mine or after it, never before; mine is over his.
+
+THE UNDO: `git revert` of this commit (the two lines out; the two sounds then play nowhere at a Twin Charge
+until the data's lines are turned back too).
+
 ## J 130: A FILE OF LAND 8 IS READ BY ITS FILE IN THE GIANTS' MARKS TEST (THE LANDING BUILDER'S lb-98)
 
 WRITTEN 6:29 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-la4-marks, this

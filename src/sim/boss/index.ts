@@ -2741,6 +2741,9 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       if (!wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lane))) return startTell(state, ctx, fight, boss, plainOf(own));
       shape = laneTold(lane);
       printed = lane;
+      // The first lane's own sound (game-plan/sound/cues.tsv, B281: "also the first lane tell of B4"): a moment,
+      // since both lanes of a Twin Charge are one attack's tell and the second lane sounds otherwise (B288).
+      sayMoment(ctx, boss, 'B281');
       break;
     }
     case 'smash': {
@@ -2995,6 +2998,8 @@ function secondRun(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     own.until = state.clock.tick + ctx.ticks(card.recoveryS);
     return;
   }
+  // The second lane's own sound (game-plan/sound/cues.tsv, B288: "tell of the second lane of B4 Twin Charge").
+  sayMoment(ctx, boss, 'B288');
   layTell(state, ctx, fight, boss, card, laneTold(lane), tellS, own.lane / kit.breaker.charge.paceLs, lane);
 }
 
