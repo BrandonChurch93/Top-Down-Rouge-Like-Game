@@ -3487,7 +3487,10 @@ describe('the twenty-third sweep: what a line of the hand leans on', () => {
     // one that is not long, the two tests would part. `moved`, a sweep: "if (m.walls === true) open =
     // Math.min(open, shotOpen(state, m))": `tick` has written how far such a sweep is open on its printed
     // line before this is read, and the lane's clip above it is not asked of the same mark; were one without
-    // a line, or clipped as a lane too, the least and the most would part. `show`: "if (!bag || !card ||
+    // a line, or clipped as a lane too, the least and the most would part. (SET RIGHT at the sixty-third
+    // sweep: they part too where a solid that stops shots rises between the hand's tick and the body's
+    // thought, as a Sand Ridge's crest does in the module's tick; that is held under the sixty-third sweep,
+    // and this fact speaks of the bed's own step alone.) `show`: "if (!bag || !card ||
     // !bag.lock || bag.st === 'idle')": with no card under way the bag is idle; were it not, the next line
     // would read a card that is not there. No card of the 32, plain or veteran, has any of these: a card
     // that does fails here, and its owner then holds what the line does of it.
