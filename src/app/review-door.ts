@@ -47,6 +47,18 @@
 //    (tests/app/review-plate.test.ts names those files); Main's block is the Title's, plate and all.
 //    (d) THE BLOCK LIES OVER NO PICTURE (the lead's order of Dec 9, 2026, 1:35 AM MT, row O2207): where no band
 //    holds it clear of the rider's picture it is left off, plate and words (`BLOCK_OVER_PICTURES`, and its undo).
+//    (e) THE ROW OF TODAY MAY BE WIDER THAN THE OTHERS (row O3279; the lead's word of Dec 11, 2026, 10:05 PM MT,
+//    sb73 (5): "the row must hold at 1.00: the door stands so that Brandon may try each start view, and the one
+//    he picks becomes the value of the day; a door that lays no choice then is a fault of the review copy"):
+//    the rows are equal shares of their band, and the mark `(today)` makes one row's words longer than the
+//    others'; with the list's last row as today they broke in that share on the two phones, and the door laid
+//    no choice at all. PICK: where NO band holds the block with equal rows (with its plate or without), the
+//    same makers are asked again in the same order with the row of today as wide as its own words and the
+//    others sharing what is left, none under a chip's least width beside the LONGEST row read as today (so no
+//    file holds the choice with one row as today and loses it with another). A file that holds the block with
+//    equal rows is laid as before, to the last box; a file that held none because the mark's row broke in its
+//    share may hold it now. tests/app/review-today-row.test.ts holds it with each row of the list as today.
+//    TO UNDO: the lines after `equal` at the foot of `withChoice`.
 //    (b) the choice is laid as one block under the line where that holds it, else in the first of the line's
 //    bands that does, and where none holds it it is not laid (the line stands without it); (c) a Restart from Pause is a start, and carries what the
 //    door says at that press (rule 4: "every level started in that copy carries it").
@@ -61,7 +73,7 @@ import * as land from '../ui/binders/land_view';
 import * as title from '../ui/binders/title';
 import * as map from '../ui/binders/world_map';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
-import { needOf } from '../ui/own-words';
+import { needOf, wordWidth } from '../ui/own-words';
 import { kitInset } from '../ui/sheet-inset';
 import { designBox } from '../ui/window-rule';
 import type { Family } from '../ui/window-rule';
@@ -300,14 +312,15 @@ const BLOCK_OVER_PICTURES = false;
  * with no gap (a row's words stand in the middle of its height, so the lines stay apart); where it does not
  * hold it so either (a row's words would break), the plate reaches past the band's right end by its two insets
  * and the words keep the band's whole width, first with the gap, then with none. Where no band holds
- * the block with its plate, the block alone, as wide as its band. Never over a picture (`BLOCK_OVER_PICTURES`).
+ * the block with its plate, the block alone, as wide as its band. Where no band holds it so either, all of these
+ * again with the row of today as wide as its own words (pick 5 (e)). Never over a picture (`BLOCK_OVER_PICTURES`).
  * The same file where the data holds no list, or no band holds the block.
  */
 function withChoice(file: LayoutFile, zoom: Zoom): LayoutFile {
   if (zoom.rows.length === 0) return file;
   const shape = shapes[file.shape]!;
   const gap = shape.gap_min;
-  const block = (plated: boolean, air: number, past = false): Make => (left, up, across) => {
+  const block = (plated: boolean, air: number, past = false, own = false): Make => (left, up, across) => {
     const pad = plated ? kitInset({ part: ZOOM_PLATE_PART }, file) : 0;
     // `past`: the plate reaches past the band's right end by its two insets, so the words keep the band's whole width.
     const [x, y, width] = [left + pad, up + pad, past ? across : across - pad - pad];
@@ -316,16 +329,38 @@ function withChoice(file: LayoutFile, zoom: Zoom): LayoutFile {
     const each = (width - gap * (zoom.rows.length - 1)) / zoom.rows.length;
     if (each < shape.sizes.chip.min_w) return null;
     const top = y + boxOf(caption)[H] + air;
-    const rows: LayoutElement[] = [];
-    for (const [i, value] of zoom.rows.entries()) {
+    const rowAt = (i: number, value: number, at: number, wide: number, today = zoom.today): LayoutElement => {
       const ridden = zoom.ridden.includes(value);
       const style = !ridden ? ZOOM_STYLE.unridden : value === zoom.chosen ? ZOOM_STYLE.chosen : ZOOM_STYLE.row;
-      const row: LayoutElement = {
-        name: zoomName(i), role: 'chip', control: zoomControl(i), box: [x + i * (each + gap), top, each, shape.sizes.chip.h],
-        style, size: shape.label_min, scales: true, text: zoomLabel(value, zoom.today), ...(ridden ? {} : { off: true }),
+      return {
+        name: zoomName(i), role: 'chip', control: zoomControl(i), box: [at, top, wide, shape.sizes.chip.h],
+        style, size: shape.label_min, scales: true, text: zoomLabel(value, today), ...(ridden ? {} : { off: true }),
       };
+    };
+    // `own` (pick 5 (e)): the row of today as wide as its own words, up to the next whole unit, and the others
+    // sharing what is left. Null where no row is today's, where the equal share already holds its words (the
+    // equal makers have answered for that), or where the others would fall under a chip's least width beside
+    // the LONGEST of the rows read as today: so whether a file holds the choice never hangs on which row is
+    // today's, only how wide that row stands.
+    let wide = zoom.rows.map(() => each);
+    if (own) {
+      const today = zoom.rows.indexOf(zoom.today);
+      const others = zoom.rows.length - 1;
+      const needs = zoom.rows.map((value, i) => wordWidth(rowAt(i, value, x, each, value), file));
+      const need = today < 0 ? null : needs[today]!;
+      if (need === null || others === 0 || needs.includes(null) || Math.ceil(need) <= each) return null;
+      const shareBeside = (words: number): number => (width - gap * others - Math.ceil(words)) / others;
+      if (shareBeside(Math.max(...(needs as number[]))) < shape.sizes.chip.min_w) return null;
+      wide = zoom.rows.map((_, i) => (i === today ? Math.ceil(need) : shareBeside(need)));
+    }
+    const rows: LayoutElement[] = [];
+    let at = x;
+    for (const [i, value] of zoom.rows.entries()) {
+      // Equal rows stand where they stood, by the same sum (no box of a file that held the block moves).
+      const row = rowAt(i, value, own ? at : x + i * (each + gap), wide[i]!);
       if (needOf(row, file)?.lines !== 1) return null;
       rows.push(row);
+      at += wide[i]! + gap;
     }
     if (!plated) return [caption, ...rows];
     // The plate first, so it is drawn under the words: it says nothing and takes no press.
@@ -334,7 +369,11 @@ function withChoice(file: LayoutFile, zoom: Zoom): LayoutFile {
   };
   const under = file.elements.find((el) => el.name === REVIEW_NAME);
   const plated = placed(file, [block(true, gap), block(true, 0), block(true, gap, true), block(true, 0, true)], under, BLOCK_OVER_PICTURES);
-  return plated !== file ? plated : placed(file, block(false, gap), under, BLOCK_OVER_PICTURES);
+  const equal = plated !== file ? plated : placed(file, block(false, gap), under, BLOCK_OVER_PICTURES);
+  if (equal !== file) return equal;
+  // Pick 5 (e): no band holds the block with equal rows; the same makers, the row of today as wide as its words.
+  const wider = placed(file, [block(true, gap, false, true), block(true, 0, false, true), block(true, gap, true, true), block(true, 0, true, true)], under, BLOCK_OVER_PICTURES);
+  return wider !== file ? wider : placed(file, block(false, gap, false, true), under, BLOCK_OVER_PICTURES);
 }
 
 /** The setting of addendum 034, by its name: the row the door opens at. The review copy's alone. */
