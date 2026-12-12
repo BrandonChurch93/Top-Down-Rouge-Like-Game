@@ -1,5 +1,21 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 11:29 PM MT: THE KEEPER'S ELEVEN ROWS ANSWERED (rev 307), one line a row; my next by rule 24 (6) is O2983's measure of the Bridge with the cure. No take, no code moved.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+READ: the sheets builder, 10:58 PM: the three parts taken, not begun before about midnight; he sends the sha and the three frames' rows. The keeper, 11:26 PM: eleven open rows of mine wait on nothing by rev 307; asked, one line a row: built on a head, waits on the look sample, or open with what is left.
+ANSWERED 11:27 PM ("main" is c8fa7029, the newest my store holds; the eighth's head b8368c06). MEASURED for it: `git ls-tree` of main and of my head give one blob for src/world/effects/index.ts (f641c121) and for assets-src/fx-flare/flash_guide.py (15f54735); main's index.ts holds the lines of the Falcons, the Mire, the Snares, the Saint's Ray, the Cathedral and the hatchets' burst, and its list of looks that wait is empty.
+- WAITS ON THE LOOK SAMPLE (built on main, the look alone left): O400, O690, O2164, O2234, O2703, O2735, O2740 (left and said: a sharper turn not seen), O2950.
+- BUILT, nothing left, the keeper's to close: O3022 (the one method, flash_guide.py).
+- OPEN: O2879 (the Bell's bolt gone in one tick: a look that moves, no cure before the look sample by the guard). O2983 (the Bridge's flashes): the plan's line read, the Bridge measured at the three settings without the cure, the cure 5fc70025 STATED under main e6621f0f; LEFT: the Bridge measured WITH the cure on the newest main, and the white of a hit body, which waits on Brandon's bar.
+A SLIP caught before it cost anything: I wrote the keeper that I would ask the floors builder for a Bridge stretch. READ in my own record of 1:35 AM: the Bridge is level 5 of Land 1, the ride replays/la1-5-all-seed-0.json, the very stretch he rides tonight on e6621f0f with my tool. Said to the keeper at 11:28 PM; the floors builder asked (low) for his three figures at 60 px and the record's path when the ride is done.
+
+MY PICK (rule 24 (6)): O2983's measure is the next row that is open and no look; it is in the floors builder's hands tonight because he holds e6621f0f and I do not (to lay that main under my seat wants the prober's word and my disk; not asked while his ride gives the same figures). Until then: nothing of mine waits on none but the takes' line (fx143, the lead's word).
+
+TAKES: 0 new; 44 kept since Dec 3, 2026, 2:32 AM MT. Working minutes: 12,627.
+
 ## Dec 11, 2026, 10:58 PM MT: fx142 MAILED (head 7221ed49, the strip attached); the sheets builder asked to pack the three; the keeper told; A WORD OF MINE MADE MORE EXACT (the arrow's head); MY PICK OF THE NEXT ROW. No take, no code moved.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
