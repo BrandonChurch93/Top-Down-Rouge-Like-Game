@@ -1,5 +1,24 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 3:04 PM MT, Dec 12: picks 1447 to 1455; eight lots in; the store of rev 314 closed, its page not yet written
+
+REV 314, WHERE IT STANDS (MEASURED by the build's own script, exit 0, the store closed at 3:03 PM MT; NOT pushed, the page is not written yet): 3,395 rows, 1,316 open (nothing 448, the lead 305, another owner 199, not owed 141, Brandon 125, the phase 98); 28 rows closed, ten opened again by the lead's kp67, 17 new rows (O3381 to O3397), eight rows change their column, six marks of the first ten minutes set by his word. Whole npm test NOT RUN (no whole run for a rev of the list alone).
+
+PICKS of the keeper since 2:54 PM MT (RULE 24 (1); each by HIGH mail with its file attached):
+- 1447, the sample mapper: LOT AFK, one file for the lead out of five sheets (AFG, AEX part 1, AFF, AFE, AFC), the lines of kinds (c), (d), (e), (f) alone. Plan line: the lead's pm268 (1), "a row comes to me, one line with the reader's pick, only where it (c) ... (f)". IN at 2:59 PM MT: 28 lines; it goes to him with rev 315.
+- 1448, floor reader 3: LOT AFL, four node files to ride on 02dfdff035c829feb1a1b9021385ca3a125d15e6 that closes or proposals rest on and no seat rode there (for O701, O2954, O355), and the line of his ride of `tests/capture/players-ride.test.ts` for O2338. Plan line: the lead's pm273, "a close that rests on a line NOT RUN stays open until it is run". The four names are names of that tree (MEASURED by `git ls-tree`, 2:59 PM MT).
+- 1449, floor reader 5: LOT AFM, to judge two riders' sheets: floor reader 3's LOT AFD (13 rows) and floor reader 9's LOT AEP (45 rows on the built page, hastened). Plan line: the lead's pm314, "a hastened script serves as a SEEN and not as a NOT SEEN". Reason: the rider is not the judge of his own ride.
+- 1450, the sample mapper: LOT AFN, to judge floor reader 1's LOT AEQ, first part (39 rows), the same way.
+- 1451, the enemies' builder: his row O969 with floor reader 1's reading (the elite Boar Raider read at the knight's own place at five stops, one ride, kept alive). Plan line: RULE 24 (6). ANSWERED at 3:01 PM MT: the plan bars it (the lead's ruling en32 on `game-plan/ENEMIES-behaviours.md` l.27, STATED by him); the red and the cure are built on a head (8d451c07b273bb33c629494be346ffe97ed9eecb) that is not under 02dfdff0: the row waits on a landing, its mark stands.
+- 1452, floor reader 4: a cure lot, row O3110 (Page Up and Page Down on the Codex's pages), lent by the app's builder at 2:55 PM MT. Plan line: the lead's pm288, "one head over main a row, the failing test first, inside the lent files alone".
+- 1453, the data's builder: a cure lot, row O3185, behind his O3379 and O3174. TAKEN at 3:00 PM MT. Reason: his seat had no row beyond those two (the lead's pm185).
+- 1454, the scaffold's builder: a cure lot, row O3198, behind the four he holds; `src/app/save/numbers.ts` is his own.
+- 1455, floor reader 8: LOT AFO, six finds that ask a number (the app's builder's two, the weapons' builder's two, the effects' painter's three open things after his head for O2814, floor reader 1's two readings), read against the ledger first. Plan line: the lead's word, "READ THE LEDGER OF THE ROUND FIRST".
+
+LOTS IN since 2:54 PM MT, all kept for rev 315 (each STATED by its sender; I ran none): floor reader 1's three lines of LOT AEQ; the app's builder's eight lendings for LOT AFF (all eight LENT); the weapons' builder's three heads of LOT PV and one row asked; floor reader 3's LOT AFD (19 files, 284 passed, on 02dfdff0; MET 7, MET IN PART 1, NOT RUN 5); floor reader 9's LOT AEP whole (45 rows); floor reader 5's LOT AFI (CLOSE kind (a) 3, CLOSE WITH A DOUBT 2); the sample mapper's LOT AFK; floor reader 8's LOT AFJ (B429 is row O3344, said to the bosses' builder at 3:01 PM MT).
+
+NOT DONE: the page of rev 314 and its push; the hand-in; rev 315.
+
 ## 2:54 PM MT, Dec 12: picks 1441 to 1446; pick 1440 taken back; seven lots in; rev 314 still in build
 
 PICK 1440 TAKEN BACK (2:39 PM MT, one HIGH line to the lead): floor reader 3 read the table, the code and the plan on 02dfdff035c829feb1a1b9021385ca3a125d15e6 and found the figure to be the data's and the plan's (`src/data/tables.json` row up_mount_speed; `src/ui/binders/upgrades.ts` l.47 to l.51; `game-plan/BALANCE.md` l.107, l.113; STATED by him, not read by me). No fault, no row numbered. My fault: I mailed the lead a candidate before its read was back. From now a candidate of the first ten minutes goes to him after its read, unless a reader has measured the fault itself.
