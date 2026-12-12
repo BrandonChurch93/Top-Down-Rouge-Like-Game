@@ -4,7 +4,8 @@
 // sees at the game's size; the pair's two inner strips laid round it stood as a pale ring larger than the hole
 // (in the Gargoyle Hound's mouth in most of its keys, behind the elite's horns in `hit-1` and `death-1`: O421 of
 // work/OWED.md). No pair is laid round such a hole.
-import { readFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { readPng } from './png';
@@ -67,6 +68,35 @@ function bracketed(paint: Uint8Array, width: number, height: number, p: number, 
   return false;
 }
 
+/** The pictures of a part's keys to look at, by file name, in order. */
+function keysToLookAt(dir: string): string[] {
+  return readdirSync(join(dir, 'keys')).filter((n) => n.endsWith('.png')).sort();
+}
+
+// ROW O3343 (the lead's pm308 (6) of Dec 12, 2026, 4:04 AM MT: "a test that finds nothing to look at says so and
+// fails"): on a tree where the pictures of assets-src are not laid the clause below passed having looked at 0 keys.
+describe('the keys a part gives the pinholes\' clause to look at', () => {
+  /** A folder of a part under the system's temp place, made and removed here: keys/index.json with the names given, and no picture. */
+  const refused = (names: string[]): (() => string[]) => () => {
+    const made = mkdtempSync(join(tmpdir(), 'dusk-pinholes-'));
+    try {
+      mkdirSync(join(made, 'keys'));
+      writeFileSync(join(made, 'keys', 'index.json'), JSON.stringify({ keys: Object.fromEntries(names.map((n) => [n, {}])) }));
+      return keysToLookAt(made);
+    } finally {
+      rmSync(made, { recursive: true, force: true });
+    }
+  };
+
+  it('refuses a part whose keys/index.json names a key with no picture laid, by the words NOT RUN FOR THE TREE and the path', () => {
+    expect(refused(['idle-1'])).toThrow(/NOT RUN FOR THE TREE: .*idle-1\.png/);
+  });
+
+  it('refuses a part that gives no key to look at', () => {
+    expect(refused([])).toThrow(/no key to look at/);
+  });
+});
+
 describe.each(BODIES)('%s: the outline pair and the pinholes of its keys', (partName) => {
   const dir = join(ROOT, 'assets-src', partName);
   const part = JSON.parse(readFileSync(join(dir, 'part.json'), 'utf8')) as { size: { px: number; L: number } };
@@ -80,7 +110,7 @@ describe.each(BODIES)('%s: the outline pair and the pinholes of its keys', (part
   const reach = (lines['edge_dark_inside_L']!.value + pale) * pxPerL + 1;
 
   it('lays no pair round a closed hole that lies wholly within the clearance (BALANCE-feel.md l.214)', () => {
-    const keys = readdirSync(join(dir, 'keys')).filter((n) => n.endsWith('.png')).sort();
+    const keys = keysToLookAt(dir);
     let pinholes = 0;
     let looked = 0;
     const ringed: string[] = [];
