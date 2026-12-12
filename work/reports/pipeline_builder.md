@@ -2,7 +2,23 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
-## RED O3341: the true peak of the mix as a value of the prose (Dec 12, 2026, 4:18 AM MT, clock read)
+## O3341, the cure's road ruled; this record before the one file is opened (Dec 12, 2026, 7:49 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3341-peak`, over 0e2770bb (the failing test of O3341, the section below). This commit: this file alone.
+
+WHY THE CURE WAITED. At the red I did not know whether the reader of the plan's words takes a number written with a minus. Measured after it (4:20 AM MT, not committed): with a row for the peak in `pipeline/views.where.tsv` the build stops, the row's words "stand 0 times" in the plan; the reader takes no minus. I sent the lead two roads: (A) the reader learns a written minus, one file of `pipeline/lib`; (B) no file of `pipeline/lib`, the row reads the number without its sign under another name. My pick was (A).
+
+THE LEAD'S RULING (pb88, 7:38 AM MT): road (A). One file of `pipeline/lib`, by the road of his pb76 (3): the failing test first (0e2770bb, it stands), this record pushed before the file is opened; the reader learns a written minus and nothing else, with a clause that every other row stays the same; the name is `sound_true_peak_max_dB`.
+
+WHAT IS RED ON THIS LINE UNTIL THE CURE: `tests/data/sound-true-peak.test.ts`, 2 of 3, at l.47 and l.63 (measured at the red; not run again for this commit). It is pushed red, under its own name, so that the record stands at origin before the file is opened; it rides in no round and no join as it is.
+
+WHERE IT STANDS. 0e2770bb and `agent/pipeline_builder-sound-gate-fade` (18dc5821, O3354) both stand over 8ffe3f6b, side by side: neither holds the other. Both add rows to `pipeline/views.where.tsv` and move `src/data/MANIFEST.json` and this file; whoever joins the two makes the MANIFEST anew.
+
+A MEND: the header of the section below said 4:18 AM MT; the clock I read for it was 4:17:10 AM MT. It says 4:17 now.
+
+NOT RUN for this commit: anything. It turns no file that a check reads.
+
+## RED O3341: the true peak of the mix as a value of the prose (Dec 12, 2026, 4:17 AM MT, clock read)
 
 Branch `agent/pipeline_builder-o3341-peak`, over 8ffe3f6b (the tip of `agent/pipeline_builder-o3335-drum`; the keeper's row of 4:00 AM MT, behind O3335). This commit is the test only; the data is as on 8ffe3f6b.
 
