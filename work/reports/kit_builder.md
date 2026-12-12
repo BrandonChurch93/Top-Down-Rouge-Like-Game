@@ -5,6 +5,26 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 168 HANDED IN: 5cb3b907, MEASURED ALONE (written 7:33 PM MT by the clock, Dec 11, 2026)
+
+HANDED IN by mail to the lead at 7:33 PM MT: `5cb3b9071110c3ec247cd1980fed20df9c2dd0ee` on agent/world-kit-lands, read back by ls-remote. Child of KIT 167 `68001db7`. Holds main 57b00891, not c8fa7029. Lands with KIT 165, 166, 167 and G3's 422e36ac.
+
+THE WHOLE RUN on exactly that sha, ALONE on this seat (nothing beside it but reads of its own times file), 7:02:52 to 7:32:42 PM MT, the outputs in /tmp/k168/run2/ (scratch, not committed):
+- tsc --noEmit: exit 0, 0 lines (ended 7:03:05).
+- assets-src/ui-kit/join/checks.sh: 43 of 44 lines with exit 0; the one: picture-memory --check, "picture-ledger: FAIL" (known; the table is its keeper's at the join) (ended 7:08:13).
+- the kit's list (tests/world/kit, engine-math, no-clock, tests/data/assets-rows, tests/tools/skips): 73 files, 505 passed, 16 expected fail, 0 failed, 1,042.47 s (ended 7:25:38). On KIT 167 it was 503 passed and 17 expected fail: row (x) is a plain test now, and its second plain test is new.
+- the focus list (53 files of tests/app, tests/packs, tests/ui): 813 passed, 3 failed, 3 skipped; 1 file failed, 51 passed, 1 skipped; 227.98 s. The three are tests/ui/paint-title.test.ts, the same three names as on 68001db7 (compared line by line).
+- npm run marks: exit 1, 7 faults, the last line "marks: FAIL  1244 pictures read of this tree (1202 named by a row of ASSETS.md, 42 with no row) ..." (rows of ASSETS.md, the lead's pen).
+- npm run build: exit 0. git status: clean. Free 4,999 MB before, 4,998 MB after.
+
+THE RUN THROWN AWAY: on 8345f6d0, alone, 6:35:06 PM MT, stopped by my hand at 7:01 PM MT in the focus list after the kit's list said 1 failed (the paragraph below).
+
+NOT RUN: the whole npm test; anything on a tree joined with c8fa7029 or with 422e36ac.
+
+ASKED OF THE LEAD with my pick: (x) stands cured by the measure, the pill not made higher (YES). NAMED AS NEXT: KIT 169, the scene builder's ask of 6:56 PM MT (row O1371; the lead's sa110 by his word): icon.chevrons.danger off NOT_DRAWN_YET, the child first on my own line as KIT 121 was for divider.plain, landing together with his head. Answered to him YES in kind at 7:01 PM MT (my mail bore 7:03 by a stamp typed ahead; corrected to him in one line).
+
+OTHERS' MAIL IN THIS HOUR, nothing owed: K1's of 6:47 PM MT (no fetch with a depth; looked once: `git rev-parse --is-shallow-repository` says false, no shallow file). The keeper's of 6:54 PM MT (a new test file in another owner's folder is said to that owner at the push): I set none.
+
 ## KIT 168 BUILT: ROW (x) OF THE LAY TEST, THE PILL UNDER A BOSS'S BAR, IS READ AS ROW (w) IS: A WORD WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead's ruling of Dec 6, 9:11 AM MT); ALL 16 CELLS HOLD AND THE ROW IS A PLAIN TEST FROM NOW ON; NO PICTURE, NO PACK, NO RULE OF THE COMPOSER (written 6:34 PM MT by the clock, Dec 11, 2026; the whole run is not yet made when this is written)
 
 WHOSE QUESTION. G3, on row (x) of the keeper's O3097 (4:41 PM MT): is (x) judged by the middle like (w)? Mine to answer by rule 24 (the test is the kit's). Named to the lead in the hand-in of KIT 167 as my next, my pick unless he says no.
