@@ -4,6 +4,199 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE LINE JOINED OVER MAIN c8fa7029 AND CUT AS ONE COMMIT FOR THE LANDING (5:09 PM Dec 11, 2026 MT, clock read)
+
+WHY: the seventh's cut left my head 29af4d00dd out (the landing builder, 2:51 PM): ec5dee1ee282cd991fdf8ab726f548e73dc9e86b,
+a merge made AT GITHUB, lay under it. MEASURED: it came under my line by my merge f64c9e5596acbef03870e5c62a123a71ff6f54b0
+of the scaffold builder's dff142b66da635ed343607a3f65a91f02646ca24 (the save's banner line); no commit of mine was made
+at GitHub. Main c8fa7029d88c70e47457b27133c6221084672c38 (read by `git ls-remote` at 5:08 PM) holds none of this line:
+91 commits of the first parent, 161 in all, since 0a8927511c (Dec 11, 12:19 AM).
+
+THE FORM, by the lead's g2s179 of 3:50 PM (his lb163): ONE commit over main, one parent c8fa7029, its tree the
+tree of the old line's tip (this record's commit on agent/screens-2-chest-show), on a NEW branch
+agent/screens-2-seventh. No rebase, no force; the old line stays pushed, every red-first sha readable on it; the
+one commit's message lists the 91 by full sha.
+
+THE JOIN: f9fffad3f15ba0fd6eeff7cf138dc38c7e4803b8, parents ee44c045ab963b5c3cef24c89d7e2503a76e5636 (mine, first) and
+c8fa7029; on K1's word, every git under GIT_NO_LAZY_FETCH=1, merge.renames=false; the two heads have two merge bases
+(567ee9a4 and floor reader 8's 3654f138). Fetched: main without blobs, 759 blobs by id in one fetch, 2 blobs of the
+second base. df 4128 MB before, 3775 lowest. SIX KNOTS, each untied on its owner's word, none by a pick of mine:
+- src/app/game.ts: as my head has it (the app builder, 3:22 PM).
+- tests/app/legend-pair-roads.test.ts: as my head has it (the scaffold builder, 3:19 PM).
+- work/reports/scaffold_builder.md, work/reports/pipeline_builder.md: main's bytes whole (their owners, 3:19, 3:20 PM).
+- tests/tools/skips.list.ts: the tools builder's yes (3:19 PM): main's notes and mine kept, main's rows less the two
+  it.fails of banner-over-frame and banner-over-victory-frame that this line's cures turned to plain tests.
+- pipeline/PICTURE-MEMORY.tsv: by no hand (K1): written whole by its maker on the joined tree, exit 0, `--check`
+  exit 0, tests/doorways/picture-memory.test.ts 13 passed; against main's side 25 lines in, 14 out (my six rows and
+  the sums that follow); its peak line reads 294.6 MB of 300 MB.
+ONE WRONG JOIN WITH NO KNOT (found by tsc, TS2451): src/app/core.ts. Both sides held the scaffold builder's banner
+lines with no common base and git laid a block of 14 lines twice. Cured on his yes of 3:29 PM by `git merge-file`
+over his dff142b6 file: main's bytes with the twelve lines of `exported` of my 28695746ec, the block once. The lead
+ruled from it (pr108): after a join of main, tsc once before the push.
+
+MOVED: src/data/MANIFEST.json not moved by me (the join brings main's). No stored ride moved by me. Of mine since the
+last hand-in (29af4d00): src/ui/layouts/MANIFEST.json and CARRY.json (the 144 files of the Victory and the Defeat
+under a banner), the made files and pack.json by the makers' own run, PICTURE-MEMORY.tsv by its maker in the join.
+
+### MEASURED on the join's tree 736a29bb0ee2bd9ea48c52f83f500d9cea4f60ce (3:35 to 5:08 PM MT)
+MY LIST, NOT THE WHOLE `npm test`: tests/app, tests/ui, tests/world/kit, tests/packs, tests/sim/cards,
+tests/sim/chests, tests/tools/parts*, and twelve files by name (git-reads, skips and gate2 among them;
+/tmp/one/list17.sh on my seat):
+799 files: 798 passed, 0 failed, 1 skipped; tests 9378 passed, 0 failed, 61 expected fail, 7 skipped, 1 todo;
+4044 s. The 18 reds of the keeper's row O3092 and the 2 time limits of road-walk that the head before the join
+showed are gone on this tree. NOT RUN: every other folder of tests/ (sim but cards and chests, world but kit, data,
+doorways but two files, page but one).
+GATES, each exit 0: `npx tsc --noEmit`; `node tools/plan-values.mjs --check`; `npm run build`;
+`node src/ui/carry-layouts.mjs --check` (1824 layouts, 890 the build's own, 0 copies differ); panel_rules --check;
+frame-faces --check; the makers' five checks; `npm run parts -- --check`; parts-screens; `node tools/skips.mjs
+--check` (176 rows). tests/world/kit ran inside the list (ui_kit.lay.test.ts, 46 tests, passed); a second run of it
+after the gates was a repeat and I ended it.
+The record's commit adds this one file to that tree; nothing was run again on it.
+
+### PICKS OF THE JOIN
+None of the game. The form of the head was asked of the lead (2:54 PM) and is his word.
+
+### NOT DONE, next on agent/screens-2-seventh, red first each
+- O3076 (the legend under a prompt over the Pause reads the prompt's Cancel): floor reader 8's red
+  e3fc47ba71d83c5f150d9382288380b18d597726 goes under the line by a merge (his yes 3:40 PM, K1's and the lead's
+  3:39 and 3:50 PM); the cure is the composer's (pipeline/compose/legend.py, drafted, not in the tree).
+- O1487: floor reader 3's red a7c888d79c78988285cf05a9a75d918cfd8737ad (his yes 3:42 PM).
+- O196, the Loadout's half: floor reader 10's red 62dc687089fa632be9b1815cdd74bb47d1c9fb00 (his yes 3:41 PM).
+- Named to me today and NOT in hand: O1789's results side (floor reader 3's reds 519f91732a, dfc6322fdd, 7d13bbf283),
+  Main's `menu.main.longest` (his 54b24adb2c, no row yet), O1786 (floor reader 8's 779ae8176b: the Level Up's hint;
+  the Level Up's binder is not mine, to be said to him).
+- The pipeline builder's heads 62eab43db3 and 013697aa45 (the caps' twins) will redden outfitter.test.ts,
+  stable.test.ts, store-turn-caps.test.ts, turned-groups and turned-pieces when they stand under this line: counts
+  and walks of mine to turn then.
+
+## THE VICTORY AND THE DEFEAT IN THE ROOM UNDER THE SAVE'S BANNER (O3042, and the Victory's half of O3019) (5:09 PM Dec 11, 2026 MT, clock read)
+
+THE LOOKS ARE NOT APPROVED: 144 composed files named `_not_approved`; no look is called finished.
+Built over my 29af4d00dd69f77906a04210d3d4e0f5aea97cc0 (O3043) as seven commits, bde09ec5bc to ee44c045ab; joined
+over main c8fa7029 and handed in as the section above says.
+src/data/MANIFEST.json: not moved. No stored ride moved. MOVED BY THE CARRY: src/ui/layouts/MANIFEST.json and
+CARRY.json (144 files more; `carry-layouts --check`: 1824 layouts, 890 of them the build's own, 0 copies differ, read on the joined tree).
+MADE, each by its maker's own run and committed alone: BASE-TABLE.md, ICONS-OWED.md, parts/SCREENS.md and the
+kit's register.json (a0bd2b5d1d); the pack's pack.json (91040296eb). PICTURE-MEMORY.tsv: its maker run, `--check`
+exit 0, the file not moved.
+
+### THE FAULT (the floor reader's tests of the page, red with their rows)
+The banner the law lays over a prompt (src/ui/save-banner.ts `overPrompt`, PICK C) lay over the frame of the
+Victory's panel in all four windows under both troubles (row O3042), over its crest in all four and over the word
+VICTORY on both phones (row O3019). The Defeat is the same form and had the same fault, held by no test.
+
+### THE CURE
+- THE COMPOSER (bde09ec5bc, the red-first commit). pipeline/compose/moments/victory.py and defeat.py: every calm
+  moment of the two results a second and a third time, once under each banner, composed by the planning's own
+  module (research/round7/compose/screens/, read and never written) handed the room under the banner
+  (pipeline/compose/banner_room.py `build(..., holds, short)`). 72 + 72 files, the four families at Text 100, 125
+  and 150. CARRY.json `build.victory` and `build.defeat` name the twelve; the carry run.
+  src/ui/binders/g2/banner-room.ts `ROOMED` gains `victory` and `defeat`: the page lays the screen under a
+  trouble from that file (the app's line is not touched; it reads `ROOMED`).
+- THE BINDER (1e99630056, the cure). src/ui/binders/results.ts lays the lists in the lower room as in the calm
+  one. MEASURED: the hash of what the binder gives for all 432 looks (the six moments, their twelve of the room,
+  the four families, the three sizes, two run lengths) against the head before: 64 rows differ, every one of the
+  room; of the calm files 0 differ.
+- THE FLOOR READER'S TESTS, by his yes of 12:20 PM MT: banner-over-victory-frame OWED and banner-over-head OWED 1
+  and OWED 2 are plain tests; the three rows out of tests/tools/skips.list.ts; `node tools/skips.mjs --check`
+  exit 0 (173 places, 173 rows then; 176 after the join of main).
+
+### RED FIRST (MEASURED)
+On bde09ec5bc (the composed files in, the binder as on 29af4d00): tests/ui/binders/results* with
+g2-banner-room.test.ts: 22 files, 2 failed; 83 tests, 4 failed: results-sum-in-view (THE THREE STATS STAND
+APART, new: 18 faults of 216 files, the Defeat in a ring on the sideways phone at the three sizes under both
+banners; NO ROW CUT THROUGH ITS WORDS; THE SUM ALWAYS IN VIEW) and results-figures. On 1e99630056: the same
+with tests/app/banner-over* and tests/tools/skips: 26 files, 153 tests, 151 passed, 2 expected fail, 0 failed.
+MUTATION of the new clause 8 (the Defeat on the page): `defeat` taken out of `ROOMED`: 5 of 15 red (clause 1
+and the four windows of clause 8); put back.
+
+### PICKS (rule 24; each inside my files; the reason and the undo beside it)
+1. THE COMPOSER'S LAST STEP (victory.py, defeat.py `STEP`, `holds`): where the room under the banner does not
+   hold the panel by the module's own give-way order, the head pays first in the library's own order (the rule,
+   then the seal); where the three stats then stand in the one list of the two boxes whatever the head gives, the
+   head stays given up and the room is the list's. 22 of the 144 files (all of the sideways phone: 6 of the
+   Victory, 16 of the Defeat) say so in their `proposals`. Why: the module's own order ends there, and a panel
+   that does not fit is no file. Undo: the two words `holds` and `short` in pipeline/compose/moments/.
+2. AS MANY ROWS ACROSS STAY ON THE PAGE AS LEAVE THE SUM ITS ROOM (results.ts `sumOutside`, `rowTops`): the
+   lead's word of Dec 6 names two rows across and no more; under the banner more stands across (a ring's name
+   and its bar over the stats). Counted from the top; the rest heads the list. Where the calm files stood built
+   nothing changes (their one row under the first is the first tried). Undo: `rowTops` back to the one top.
+3. THE THREE STATS THAT HEAD A LIST STAND ONE UNDER ANOTHER, each as wide as the list (same place), as the
+   upright phone's own files lay stats: three plates side by side in a list a third as wide lapped each other
+   (the red). The picture and the rule at the plate's left, the label and the value about the middle of the
+   room beside them, the file's own room between the plates; each value fitted anew (`roomForStat`). No size
+   changes. Undo: with pick 2.
+4. WORDS SIDE BY SIDE IN THEIR PLATE ARE ONE THING, THE PLATE (`thingsOf`, `beside`): a stat's label and its
+   value were read as two things one over another and pushed apart. Undo: the `beside` clause.
+5. A GROUND WITH NO WORDS BEHIND THINGS GROWS BY WHAT THEY GREW (`growThings`), and the list's end counts its
+   tail under the last thing (`restWhole`): the damage's box in the one list (the computer and the iPad at the
+   larger sizes under the banner). Undo: the two clauses named `tail`.
+6. IN THE TESTS (each with its undo at its line): results-end-band: the rim of a box in the list is no bare
+   band, held no higher than the file lays it; results-revealed-lines: a row the fold parts at rest is read with
+   the list moved and not held to the middle (MEASURED 44 such rows, the furthest 2.19 px, where the same row of
+   the calm file stands 1.44 px off; of the 664 others none over the rule), under the banner alone;
+   results-near-fold: a row whose word box is as high as the row gives nothing; results-amounts: the right edge
+   stands unless the lines' width moved, under the banner alone.
+7. THE PRESENCE ON A PAGE WHOSE LIST SCROLLS (tests/app/banner-over-head.test.ts CONTROL, by the floor reader's
+   yes with his (a), (b), (c); my g2-banner-room clause 8 the same): where a list of either page scrolls, the
+   words of both pages are read with every list run in steps of its window to its end, the unions compared;
+   where none scrolls, each word as often, as before. Why: a word under the fold of the planning's own list is
+   on the screen for a player who scrolls. Undo: `said` back to the first view's words.
+9. THE DAMAGE'S BOX IN ONE LIST IS AS HIGH AS ITS ROWS (results.ts `boxBehindRows`; ee44c045ab): met on the
+   built page (the iPad, a defeat inside a ring under the banner, Text 125 and 150: the box's foot across a row,
+   the mount's row under it). No line says how high a box in a list that scrolls stands: where the sum is out
+   of the list and the damage's things stand alone in it, the box ends as far under the last row shown as the
+   file keeps it under its sample's rows. Where the binder takes the rows into a window of their own (THE TWO
+   BOXES) the damage's box takes the gold's foot (it stood 280 px lower, under the buttons, on the iPad at Text
+   150 outside a ring). Red first: 3b1ece3c67 and c389d90390 (54 faults of 60 looks in 20 files). MEASURED after:
+   0 faults; of the 432 looks 28 differ from the binder before, none calm. Undo: the function and its calls.
+10. THE TOTAL UNDER THE FOLD ON THE UPRIGHT PHONE AT TEXT 100 UNDER A BANNER (the composer's files as the
+   planning's module lays them in the lower room): in 4 of the 6 moments (victory_weapon_revealed,
+   defeat_boss_ring, defeat_standard, defeat_weapon_revealed; under both banners, 8 files) the total gold
+   stands under the fold of the list, where all 6 calm files show it in the first view. It STANDS as the module
+   lays it: the room is lower by the banner and the module's own order keeps the stats and the lines over the
+   sum. QUESTION to the lead with this pick. Undo: a second `holds` step in pipeline/compose/moments/.
+8. Said to floor reader 6 at 12:10 PM (his (2) and (3)): stand as said; his answer of 1:07 PM names LR511 (c)
+   and settles nothing: no row laid.
+
+### WHAT A PLAYER SEES (the built page, the storage refusing from the first ride; real rides, the rider kept alive)
+One sheet of thirteen stills of the built page (/tmp/o42/sheet-o3042.jpg on my seat, 920,943 B, made by a script
+that proves the stills differ; NOT committed; made on ee44c045ab, BEFORE the join of main, and not made anew after
+it). In each still the banner `Progress cannot be saved` with RETRY SAVE and EXPORT CODE stands at the top of the
+window, the panel whole under it, the seal on the panel's head clear of the banner, the buttons at the panel's foot:
+- the computer: a defeat in a ring at Text 100 (the gold's box and Damage by weapon side by side, the purse line
+  under the gold); the Victory at Text 100 (five gold lines, three weapons and the mount's row); the defeat at Text 150 with the list at
+  its end (the purse line, then Fireball and the mount's row in the damage's box).
+- the iPad: the ring at Text 125 with the list at its end (the cured box of pick 9: the box ends under the mount's
+  row); a defeat outside a ring at Text 150 (the two boxes end on one line); the Victory at Text 100.
+- the sideways phone at Text 100: the defeat in a ring (the head given up to the seal, pick 1: the purse line at
+  the left, the stats one under another at the right) and the Victory (the three stats across, the purse line at
+  the left, the gold's lines in the list at the right).
+- the upright phone: the ring at Text 100 (the gold's list scrolls, the total under the fold: pick 10) and at
+  Text 125 (the three stats one under another, pick 3); the Victory at Text 100 (whole) and at Text 150 (the
+  banner on two lines, the stats one under another, the gold's list under the fold).
+
+### MEASURED BEFORE THE MAIL
+On ee44c045ab (before the join; 2:05 to 3:10 PM): my list, 791 files: 785 passed, 5 failed, 1 skipped; tests 9253
+passed, 20 failed (18 of the keeper's row O3092 in small-bar-ride, hand-pictures-played, ride-list and words-made,
+2 time limits of road-walk inside the list), 48 expected fail, 7 skipped, 1 todo. On the joined tree: the section
+above (0 failed).
+
+### SEEN AND NOT CHANGED (each stands as built; none is called a fault here)
+- A gold line on two lines that rests on the list's foot (the computer, Text 150, a ring: "Survival bonus, 2
+  quarters") stands whole in the window with its second line under the fade of the foot: the fade's own PICK
+  (a third of the row). The same rule as in the calm files.
+- At a list's end the window shows whole things alone: in the lower room the bare band over the last line is
+  larger than in the calm one (the iPad, Text 150, outside a ring: one line of the gold under a band).
+- The mount's row shows no picture and no damage a second (K5; O1487 is next).
+
+### NOT DONE
+- The moments with a weapon revealed (Victory and Defeat) were not ridden on the page: held on the binder alone.
+- The Victory and the Defeat under a trouble with the controller lost, and Settings opened over them: not looked at.
+- The 48 twins of the room of `pause_key_caps`/`pause_focus_tab` (O3043's moments): wait on K1's word (157b7fa4).
+- O1487 (the element's mark in a mutation line's row; floor reader 3's red a7c888d79c): next, with the K5 clause.
+- Line 5 of parts/struck/screens_helper_2.tsv; O2729, O2755, O2768.
+
 ## THE STATS TAB OF THE PAUSE WITH THE CAPS OF A KEYBOARD OR A CONTROLLER, ON EVERY SHAPE (O3043) (12:04 PM Dec 11, 2026 MT, clock read)
 
 THE LOOKS ARE NOT APPROVED: 72 composed files named `_not_approved`; no look is called finished. NO PAGE OF THE
