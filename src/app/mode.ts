@@ -66,16 +66,29 @@ export interface GameAsk {
    * address names none. Laid by G3 with the apps builder's leave of Dec 7, 2026, 5:54 AM MT.
    */
   itemsAtHand?: true;
+  /**
+   * A driven page is told of its card as a played page is (row O3102 of work/OWED.md: "the played picture
+   * memory check gets a switch of its own that tells the drive as the played game does"): each sheet that
+   * went to the card is told to the world's door (src/app/game.ts, the line of `world.card`), which lets its
+   * unpacked picture go, so a check that rides the driven drive measures what a player's page holds. Without
+   * the word the driven drive is never told (the lead's ruling of Dec 6, 2026, 9:51 PM MT: its bitmaps stay,
+   * and a recording is the same whether or not its card was lost); the played game is told with or without it.
+   * The switch is `card=told` in the address, in every mode, as `standins=ride` is; the word is left out where
+   * the address does not name it, and the shipped page's own address names none (tests/app/card-told.test.ts).
+   * PICK (the row names no word and no place): the address, as the two switches above. Laid by the sheets
+   * builder with the apps builder's yes of Dec 11, 2026, 2:50 PM MT.
+   */
+  cardTold?: true;
 }
 
-export const GAME_QUERY = { word: 'scene', value: 'game', replay: 'replay', save: 'save', page: 'page', standIns: 'standins', ride: 'ride', items: 'items', hand: 'hand' } as const;
+export const GAME_QUERY = { word: 'scene', value: 'game', replay: 'replay', save: 'save', page: 'page', standIns: 'standins', ride: 'ride', items: 'items', hand: 'hand', card: 'card', told: 'told' } as const;
 
 export function parseGameAsk(search: string, mode: Mode): GameAsk {
   const params = new URLSearchParams(search);
   const asked = params.get(GAME_QUERY.word) === GAME_QUERY.value;
   const replay = mode === 'autopilot' ? params.get(GAME_QUERY.replay) : null;
   if (replay !== null && /^[a-z][a-z0-9+.-]*:|^\/\//i.test(replay)) throw new Error('A replay file is named by a path relative to the page, never by an outside address.');
-  const standIns = { ...(params.get(GAME_QUERY.standIns) === GAME_QUERY.ride ? { standIns: true as const } : {}), ...(params.get(GAME_QUERY.items) === GAME_QUERY.hand ? { itemsAtHand: true as const } : {}) };
+  const standIns = { ...(params.get(GAME_QUERY.standIns) === GAME_QUERY.ride ? { standIns: true as const } : {}), ...(params.get(GAME_QUERY.items) === GAME_QUERY.hand ? { itemsAtHand: true as const } : {}), ...(params.get(GAME_QUERY.card) === GAME_QUERY.told ? { cardTold: true as const } : {}) };
   if (mode === 'live') return { game: true, drive: 'clock', replay: null, save: true, ...standIns };
   if (mode === 'autopilot') return { game: replay !== null, drive: 'clock', replay, ...standIns };
   const kept = asked && params.get(GAME_QUERY.save) === GAME_QUERY.page;

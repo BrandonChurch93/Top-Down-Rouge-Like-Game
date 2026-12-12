@@ -321,8 +321,10 @@ export const createGame: CreateGame = (options): AppGame => createAppGame(option
  * press that starts a level then waits for no land.
  * `dev.review`: the review door of the play copy (src/app/review-door.ts; the lead's order of Dec 5, 2026,
  * 12:07 AM MT), given by the page only where the build was made with its word (src/app/main.ts).
+ * `dev.cardTold`: a driven page is told of its card as a played page is (src/app/mode.ts `GameAsk.cardTold`,
+ * row O3102); unsaid, the driven drive is never told.
  */
-export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean; review?: ReviewDoor; itemsAtHand?: boolean } = {}): AppGame {
+export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean; review?: ReviewDoor; itemsAtHand?: boolean; cardTold?: boolean } = {}): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
   let followsPage = options.window === undefined;
@@ -2377,8 +2379,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     stage = await createStage(canvas, win.width, win.height);
     // Each sheet of a land on the card before its first step (src/app/world.ts `card`); the played game tells the
     // door of each sheet sent, the driven drive never (the lead's ruling of Dec 6, 2026, 9:51 PM MT: its bitmaps
-    // stay, and a recording is the same whether or not its card was lost).
-    world.card((sheet) => { stage?.renderer.texture.initSource(sheet.source); }, !driven);
+    // stay, and a recording is the same whether or not its card was lost). `dev.cardTold`: a driven page that
+    // names the switch is told as the played game is (row O3102: the check of what a player's page holds rides
+    // the driven drive); a recording names none and keeps the ruling.
+    world.card((sheet) => { stage?.renderer.texture.initSource(sheet.source); }, !driven || dev.cardTold === true);
     kit.card?.((picture) => { stage?.renderer.texture.initSource(picture.source); }); // and each picture of the kit a ride can show, at the ride's telling (src/ui/paint.ts `Kit.card`)
     // A lost drawing context (exact-rules l.195, I6: "handled the same way: it is noticed, the game pauses, the
     // pictures load again and the run goes on from the pause"): the held input goes, the ride is paused and
