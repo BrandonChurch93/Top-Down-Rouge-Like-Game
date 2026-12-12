@@ -2,6 +2,15 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## RED O3332 and pb85 (2): five giants' cues at their own entry key (Dec 12, 2026, 3:44 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3332-giant-entry`, over 38b6dba3 (the tip of `agent/pipeline_builder-o3318-bound`; the keeper took the base at 3:35 AM MT: the patterns of O3296 and O3318 lie only under it). Tests only; the data is not touched in this commit.
+
+THE ASK. The bosses' builder's red test on the real loop (`agent/boss_builder-o3332` 17e59606, `tests/sim/boss/giant-entry-key-sounds-first-land.test.ts`; NOT read by me, his words of 3:25 and 3:38 AM MT): in Land 1 the Giant Boar Raider's B064 and B065 and the Giant Gargoyle Hound's B071 are asked on no step of the entry. His sender reads `cueNumber(cue, 'entryKey')` and says a cue the data pairs with a moment told by the cue. The lead's pb85 (2): B340 and B612 are heard on the first step of their entry key, not on the ring's locking.
+
+RED, MEASURED (the two files together, on this tree): 7 failed of 34. `tests/data/sound-triggers.test.ts` 5 of 30 (l.405, l.418 for B064, B065, B071; l.449 for B340, B612); `tests/data/cue-entry-keys.test.ts` 2 of 4 (l.48, l.57: B065 and B071 hold no entry key).
+
+
 ## O3318, two more of the boss roles BUILT: B315 and B323 (Dec 12, 2026, 2:36 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-o3318-bound`, over 13505d36: the RED 5c2d1335, then this cure. NOT pushed at this writing: the reads go to the prober first. The boss roles' builder's yes of 2:26 AM (both are said by the role's entry at their keys). The same form as the three before: two hand rows each, the line the cue had first: B315 (`attackBeat enemy_la7_deaths_head_moth|Rookery Call|strike`, `bossBeat enemy_la7_deaths_head_moth|B315`), B323 (`attackBeat enemy_la7_hollow_herald|Call to Arms|tell`, `bossBeat enemy_la7_hollow_herald|B323`). Two rows of `BY_HAND` in `tests/sound/gen/pairing-gen.ts` by the core math's builder's yes (2:24 AM, given for the case of the roles' builder's yes). The made data: 2,189 lines (2,187 on 13505d36), bossBeat 151 (149), attackBeat 610 as before; data set sha256 begins 708462c8. `tests/data/sound-triggers.test.ts`: red first 2 failed of 25, now 25 of 25. ONE ID FOR EACH BODY: the stronger form is the same body (STATED by the roles' builder, not measured). B322 stays HELD for the lead's word and is laid nowhere. No file of pipeline/lib opened.
