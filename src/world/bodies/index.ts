@@ -132,7 +132,17 @@ export interface BodyLine {
  * index.ts that exports `BODIES: readonly BodyLine[]`, `installBodies()` names those lines after its own. Read
  * where it stands: with no such file this is an empty list and the build is the same.
  */
-const BIG = import.meta.glob<{ BODIES?: readonly BodyLine[] }>('./big/index.ts', { eager: true });
+const BIG = import.meta.glob<BigIndex>('./big/index.ts', { eager: true });
+
+/**
+ * What this file reads of the big bodies' index: its lines, and its own box of a death (./big/index.ts,
+ * bigDeathBoxL), asked by `deathBoxL` for a look and form no painter of this file answers. A type by name, so the
+ * hook's line above stays the one line tests/world/bodies/big/ring.test.ts reads it by.
+ */
+interface BigIndex {
+  readonly BODIES?: readonly BodyLine[];
+  readonly bigDeathBoxL?: (look: string, form: string, size: number | undefined, frames: FrameBook | undefined) => DeathBox | null;
+}
 
 /** Every further picture of the painted bodies: the body, the form, the picture's number in its entry and its part. */
 export function furtherPictures(): { id: string; form: string; picture: number; part: string }[] {
@@ -195,13 +205,24 @@ const DEATHS = new Map<string, { ticks: number; liftL: number }>();
  * NULL where no painter of this folder answers that look and form, and while the body's pack is not entered
  * (the scene draws its stand-in then): the asker takes the disc of the item's radius.
  * NOT IN THE BOX: the lines laid round an elite by code (the rim, a veteran's ring: a few device px past the
- * key on every side), and the contact shadow under the feet. The big bodies (./big/, the giants' painter's)
- * are drawn at a scale of the item's own size, which a look and a form do not give: null here.
+ * key on every side), and the contact shadow under the feet.
+ * THE BIG BODIES (./big/, the giants' painter's; the keeper's row O1098): a look and form no painter of this file
+ * answers is asked of that folder's own box (./big/index.ts, bigDeathBoxL), so the strike at a giant's or a boss's
+ * death keeps within his picture too. They are drawn at a scale of the item's own size, which a look and a form
+ * do not give: the box is asked with no size, the body at its radius of the data. Null where that folder answers
+ * null (no such body, one that waits for its pack, the pack not entered) and where the folder is not there.
  * Reads the register's frames and changes nothing.
  */
 export function deathBoxL(look: string, form: string, frames: FrameBook | undefined = (world as Sheets).frameInfo): DeathBox | null {
   const b = PAINTED.find((p) => p.id === look && p.forms.includes(form));
-  if (!b || !frames) return null;
+  if (!frames) return null;
+  if (!b) {
+    for (const m of Object.values(BIG)) {
+      const box = m.bigDeathBoxL?.(look, form, undefined, frames) ?? null;
+      if (box) return box;
+    }
+    return null;
+  }
   const f = frames(`${b.part}/${FIRST_DEATH_KEY}`);
   if (!f) return null;
   let death = DEATHS.get(b.part);
