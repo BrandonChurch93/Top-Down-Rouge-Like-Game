@@ -1,5 +1,28 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 11:34 AM MT, Dec 12: rev 312's store is made (no close, 8 new rows, O407 open again); picks 1362 to 1365; five more lots in
+
+No rev in this entry: rev 312 of `work/OWED.md`, THE LANDING REV OF THE EIGHTH ROUND (T68), is NOT DONE: its store is made in my scratch, its page is not, nothing of it is pushed or handed in. The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN. Free 10,500 MB (MEASURED, `df`). Every count of a lot below is STATED by the seat named; I rode nothing.
+
+REV 312, THE STORE (MEASURED by the driver's own run, exit 0, over the store of rev 311, 62ec0e2a48df95c853b67e2dead46acf15a900b7): 3,369 rows, 1,326 open: nothing 487, the lead 281, another owner 195, not owed 142, Brandon 124, the phase 97; highest number O3371. 199 mail files laid (246 quoted with the standing ones). NEW ROWS 8: O3364 to O3371. CLOSED 0. OPENED AGAIN 1: O407 (the lead's pm314 (4)). MOVED 12 beside it: nothing to the lead 11 (O421, O1022, O1216, O1534, O1607, O2504, O3229, O3230, O3349, O3353, O3363), nothing to Brandon 1 (O1242). Marks of the first ten minutes 89 (O2969 set; O2577, O3007, O1280 fall). Rows that wait on the look sample 33 (O3367, O3368, O3371 added).
+THE SWEEP of kp49 against `02dfdff035c829feb1a1b9021385ca3a125d15e6` (the prober's word to every seat of 10:22 AM MT; my store holds it by one fetch, read by rev-list, merge-base and ls-tree alone under the flag, no blob of it read): 501 open rows name a sha that is under it; CLOSED BY THE SWEEP 0. PICK, by the lead's pm273 (1) and kp49: ancestry alone closes nothing; a row closes where a test that is a file of that tree is run on that tree by a seat named on the row, and no seat of the readers holds that tree yet (the prober's line (1)). 33 rows stand in the sweep's own pattern (a cure named, a head under) and stay open for that ride.
+
+PICKS of the keeper since 11:19 AM MT (RULE 24 (1); each dealt by HIGH mail, the lead's pm273 (6)):
+- PICK 1362, LOT ADE, floor reader 4: the 77 open rows, in no lot of today, whose wait cell names a head that is not main. IN at 11:30 AM MT (sheet md5 d0367944): handed in YES 12, in part 12, NO 25, UNKNOWN 28; named for the ninth YES 4 (O2084, O2838, O3069, O3309); the column fits 52, does not fit 24, UNKNOWN 1. He asks a second reader (63 of the 77 name himself). I move none on it before that reading.
+- PICK 1363, LOT ADF, V1: a second reading of LOT ADD's 42 rows against floor reader 4's sheet, and O2995.
+- PICK 1364, LOT ADG, the sample mapper: THE GROUND OF THE MARK on the 86 open marked rows in no first-ride lot of today, O1597 and O1401 first (the lead's pm312 (4)).
+- PICK 1365, LOT ADH, floor reader 4: the 81 open rows that wait on nothing and that no lot of today holds: the thing to build, the files, a failing test named, LENDABLE by pm288. It is the ground of the next cure lots.
+
+LOTS IN since 11:19 AM MT, all for rev 313 (they came after the freeze of rev 312):
+- LOT ADB, V1, 51 rows: landed NO 26; YES with the eighth by ancestry 6 (O893, O1932, O2700, O3072, O3204, O3210); YES before 11. Reds that may stand live on the new main are UNKNOWN until ridden: O3320's three files, O3213's, O3339.
+- LOT ADA-2 and LOT ADC, the sample mapper: ADA-2 19 rows, MET 0, NOT MET 16, no first ride 3; ADC 31 rows, landed YES 13. TWO THINGS OF HIS GO TO THE LEAD in the hand-in of rev 312: O3295 (a hand opened at the very step of the Giant Boar Raider's kill in 7 of 7 kills on c8fa7029, against the ruling on the row; a ride on the new main NOT RUN) and O2636 (its star file red on the cut by 79e77589).
+- LOT ACO, floor reader 3, whole: O2762 SEEN STILL in four windows; O2835 SEEN STILL in four windows, three ways; O2902 SEEN STILL on the sideways phone at Text 150 alone (6 px and 8 px), NOT SEEN in the other three windows. His CURE LOT O2762 (pick 1357) is begun; he reads that `src/ui/layouts/title/` holds no `returning_resume` files, so the cure may need files beyond the two lent; he writes the failing test first and says what it needs.
+- LOT ADD, floor reader 4, 42 rows: YES 15, none closes.
+
+HAND-INS named to me since 11:19 AM MT, each passed on in the list, none closing a row: the enemies' builder 6f3a5d9d405f8df323bc831d84bbe7306bbf6c68 (plan cites, comments alone); the weapons' helper 7522ddde6a5fc493cd12e152302ca9fae9dfe706 (LOT SG, fifth file); the app's builder cd93cf02eac67cba755a45b40a6dabb35a0e527c (O2673 with O2747, his word: do not close the row on it); the contract's builder 7b625158004227c76fc86cb562a65bf8eb38629c (O235, the state's part; the row not closed by it).
+
+NOT DONE: the page of rev 312, its cut (the page stood at 33,494,065 B, the bound is 35 MB), the push, the hand-in. OWED by me beside it: eight names of V1's ACV sheet on the new main; a seat that holds the new main to ride the YES rows of the lots (floor reader 6 holds the lot of the tree).
+
 ## 11:19 AM MT, Dec 12: picks 1355 to 1361; six more lots in; rev 312 still NOT DONE, four of its seven pieces written
 
 No rev in this entry: rev 312 of `work/OWED.md`, THE LANDING REV OF THE EIGHTH ROUND (T68), is NOT DONE, not pushed, not handed in. The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN. Free 10,553 MB (MEASURED, `df`). Every count of a lot below is STATED by the seat named; I rode nothing.
