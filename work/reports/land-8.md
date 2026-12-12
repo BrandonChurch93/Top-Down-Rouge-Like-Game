@@ -94,6 +94,46 @@ under the rider and field's builder; lent to this seat by the lead's pm192 (8) a
   window.
 - `src/data/MANIFEST.json` does not move; no stored ride moves. Free disk 4,947 MB (4,941 MB at 12:21 PM MT).
 
+## O2655, ONE TEST MORE BY THE LEAD'S ORDER: A FILE'S MARK IS TOLD NO LONGER ONCE ITS LAST BODY HAS ENTERED. GREEN; NO ROW
+
+Written Dec 11, 2026, 3:06 PM MT (clock read). Branch agent/land-8-o2655-entered, cut at main
+567ee9a466656a93f6da0c69238ac5473a6f54e5. One file changed beside this record:
+`tests/lands/la8/called-marks-ride.test.ts`. No line of the source is changed, no stored ride and no
+MANIFEST moves.
+
+- THE ORDER (the lead's mail of Dec 11, 2026, 2:14 PM MT, point (2)): the row O2655 closes on the reading of
+  the birth step that the file held already; "ONE TEST MORE from you, a row only if it is red: after the
+  last body of a file has entered, its mark is told no longer."
+- THE TEST: one clause more a case (two cases, the two bed seeds; the file now holds 6 tests). The ride that
+  stopped at the birth of the first call's Acolytes goes on until the fight tells another call, ends, or the
+  hand's cap. A file is the bodies that carry one file word of the land's rule (a helper left plain is a file
+  of one); its mark is the mark told at the birth that a body of it stands on. The clause asks: files stand
+  on marks at the birth; some file enters while the ride watches; the watch goes on after that; and on no
+  step from a file's entry on is that file's mark told.
+- THE READING I TOOK, marked in the file with its undo: "entered" is the latest step that can be called so,
+  a body once its whole circle stands inside the ring wall, a file once every body left of it has. A file
+  whose bodies are all gone before they entered is held to nothing.
+- MEASURED, the file alone, nothing beside it on the machine: 6 of 6, exit 0, twice on the file as
+  committed and once more with a scratch line that printed the ride's record (taken out again; the file was
+  compared byte for byte with the one that ran). What the ride held: on both seeds the watch ran 431 steps after the birth. Seed 20261202: two
+  files on marks, of 3 and of 2 bodies, entered 74 and 50 steps after the birth; each mark was last told 29
+  steps after the birth. Seed 20261203: three files on marks, of 3, 1 and 2 bodies; the file of 1 entered 30
+  steps after the birth and the file of 2 at 50, each mark last told at 29; the file of 3 never entered: the
+  knight's own weapons killed its three bodies 3, 49 and 50 steps after the birth (the events `enemyKilled`
+  of the ride, weapons `mutation_fire` and `blight_curse`), so the clause holds it to nothing.
+- THAT THE CLAUSE CAN FAIL, MEASURED: with the frame's key left standing after the call's strike (a scratch
+  change of `keepMarks` in src/sim/boss/index.ts: the `delete` taken out; the file put back from a copy and
+  the tree read clean after), the new clause is red on both seeds and the other four tests stay green: 4 of
+  6. Its words on the first seed: "the mark 4.427420977934988 -7.264510863878323: its file of 3 had entered
+  74 steps after the birth, and it was told on 358 steps from there, the last 431 steps after the birth".
+- ONE THING SEEN AND NOT HELD, the lead's to judge: the mark ends with the call's strike, 30 steps after the
+  birth, and the bodies behind a file's first come in through the wall after that, 20 to 44 steps later on
+  these rides. The ruling ld8y bounds a mark from above ("only where a body stands on it or enters by it")
+  and asks no mark for as long as a body enters, so this is no difference by its words.
+- `npx tsc --noEmit`: exit 1, 112 lines, every one under tests/world/ (they read assets-src, which this
+  clone does not hold); none names this file.
+- NOT RUN: the whole `npm test`; `npm run build`; any other test file; the stored rides; the bots.
+
 ## FOUND AT THE JOIN WITH THE BOSS BUILDER'S ONE HEAD: THREE OF MY OWN TESTS READ THE LANE'S STAND-IN SHAPE. MENDED IN THE TEST
 
 Written Dec 10, 2026, 11:36 AM MT (clock read). No line of the source is changed; one test file of mine is.
