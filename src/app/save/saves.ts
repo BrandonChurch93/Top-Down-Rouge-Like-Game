@@ -188,6 +188,17 @@ export interface Settlement {
   also?: (draft: Account, receipt: Receipt) => void;
 }
 
+/** A stored ride this build reads (`RunRead`, its `ready`). */
+export type ReadyRide = Extract<RunRead, { kind: 'ready' }>;
+/**
+ * THE PAGE'S TRIAL OF A STORED RIDE (the keeper's row O3314; `Saves.triedBy`). A record's check is this code's
+ * own sum and its state is the rules', not the save's: `readRun` asks the record's version, id, data set and
+ * count, and can say nothing of whether the rules take the state up. The page can: it is handed the ride as
+ * its own copy, takes it up and ends it by the rules' own End the run, and answers the settlement of that end;
+ * null where the rules did not end it. A throw is an answer too: the ride is unfit.
+ */
+export type RideTrial = (ride: ReadyRide) => Settlement | null;
+
 export type ImportPreview = { ok: true; preview: Preview; migratedFrom: number | null } | { ok: false; reason: CodeFault; why: string };
 
 export interface Saves {
@@ -220,6 +231,15 @@ export interface Saves {
    * a page whose loop has thrown; `run()` still says what the store holds.
    */
   canResume(): boolean;
+  /**
+   * The page hands its trial of a stored ride (`RideTrial`; row O3314). From then on a ride is `ready` only
+   * where the rules take it up and end it, and its settlement leaves an account (exact-rules l.141, I1: "Do
+   * not show Resume if no usable run exists"; work/manager/BUILD-55.md, 2 (d): a ride that throws from its
+   * checkpoint "must not hold the player"). An unfit ride is `corrupt`: kept whole, Resume off, and the
+   * player's to discard (l.135, H9). Tried once for each record, on a reading of its own; `runMark` moves.
+   * A save that was handed no trial reads as before.
+   */
+  triedBy(trial: RideTrial): void;
   /**
    * A mark that stands while what `run` answers stands, and has moved wherever that answer may have (OWED
    * O1360, the app's half: a ride begun, a checkpoint the store took, a settling, a discard, a store read
@@ -1135,12 +1155,61 @@ export function createSaves(options: SavesOptions): Saves {
     const record = rideRecord();
     if (record === null) return run;
     const read = readRun(record, rules);
-    return read.kind === 'ready' && read.runId !== activeRun ? { kind: 'none' } : read;
+    if (read.kind !== 'ready') return read;
+    if (read.runId !== activeRun) return { kind: 'none' };
+    return fits(record) ? read : { kind: 'corrupt', why: 'the rules do not take the ride\'s state up and end it' };
+  }
+  /** The page's trial of a stored ride (`triedBy`); null where the page handed none. */
+  let trial: RideTrial | null = null;
+  /** The last record tried, and whether it was fit. */
+  let tried: { body: string; fit: boolean } | null = null;
+  /**
+   * Whether the rules take the ride of a record up and end it, and its settlement leaves an account (row
+   * O3314). The trial has a reading of its own, which it may end: the reading `offered` hands is not touched.
+   * Memory is not touched either: the settlement is laid on a copy of the account (`settledOn`). True where
+   * no trial was handed.
+   */
+  function fits(record: string): boolean {
+    if (trial === null) return true;
+    if (tried === null || tried.body !== record) {
+      let fit = false;
+      try {
+        const own = readRun(record, rules);
+        const end = own.kind === 'ready' ? trial(own) : null;
+        if (end !== null && own.kind === 'ready') {
+          settledOn(end, own.runId);
+          fit = true;
+        }
+      } catch {
+        fit = false;
+      }
+      tried = { body: record, fit };
+    }
+    return tried.fit;
+  }
+  /**
+   * The account as the settlement of a ride leaves it, and the receipt (l.127, H5: one receipt, "together"):
+   * a copy, so memory stands until `settle` takes it. It throws where what is left is no account
+   * (`mustBeAccount`): a receipt that names a mount this build does not know.
+   */
+  function settledOn(end: Settlement, runId: string): { draft: Account; receipt: Receipt } {
+    const draft = copy(account);
+    const receipt = receiptOf(end, runId, draft);
+    draft.gold += receipt.gold;
+    draft.receipts[runId] = receipt;
+    end.also?.(draft, receipt);
+    mustBeAccount(draft);
+    return { draft, receipt };
+  }
+  /** The receipt of a ride's end: the wallet takes its gold up to its bound (H10). */
+  function receiptOf(end: Settlement, runId: string, wallet: Account): Receipt {
+    const gold = Math.max(0, Math.min(end.gold, rules.walletMax - wallet.gold));
+    return { run_id: runId, level: end.level, route: end.route, gold, mount_used_id: end.mountUsedId, mount_awarded_id: end.mountAwardedId ?? '', end: copy(end.end), ...(end.evidence === undefined ? {} : { evidence: { evolved: [...end.evidence.evolved], fused: [...end.evidence.fused], rises: end.evidence.rises } }) };
   }
   /** The last answer of `canResume`, for the record and the ride it was given of. */
   let asked: { body: string; ride: string | null; can: boolean } | null = null;
   /** What `offered` stood on at the last asking of `runMark`, and the mark it was given. */
-  let marked: { body: string | null; ride: string | null; read: RunRead; mark: number } | null = null;
+  let marked: { body: string | null; ride: string | null; read: RunRead; trial: RideTrial | null; mark: number } | null = null;
 
   /** Another page asks for the profile (H6: "asks the old tab to checkpoint and release"). */
   async function handOver(): Promise<void> {
@@ -1283,9 +1352,14 @@ export function createSaves(options: SavesOptions): Saves {
       if (asked === null || asked.body !== record || asked.ride !== activeRun) asked = { body: record, ride: activeRun, can: offered().kind === 'ready' };
       return asked.can;
     },
+    triedBy(given) {
+      trial = given;
+      tried = null;
+      asked = null;
+    },
     runMark() {
       const body = rideRecord();
-      if (marked === null || marked.body !== body || marked.ride !== activeRun || marked.read !== run) marked = { body, ride: activeRun, read: run, mark: (marked?.mark ?? 0) + 1 };
+      if (marked === null || marked.body !== body || marked.ride !== activeRun || marked.read !== run || marked.trial !== trial) marked = { body, ride: activeRun, read: run, trial, mark: (marked?.mark ?? 0) + 1 };
       return marked.mark;
     },
     hasRun: () => activeRun !== null,
@@ -1381,16 +1455,10 @@ export function createSaves(options: SavesOptions): Saves {
       if (runId === null) throw new Error('There is no ride to settle.');
       const paidBefore = account.receipts[runId];
       if (paidBefore !== undefined) return queued(async () => ({ ...(await commitAll()), receipt: paidBefore, paid: false }));
-      const draft = copy(account);
-      const gold = Math.max(0, Math.min(end.gold, rules.walletMax - draft.gold));
-      const receipt: Receipt = { run_id: runId, level: end.level, route: end.route, gold, mount_used_id: end.mountUsedId, mount_awarded_id: end.mountAwardedId ?? '', end: copy(end.end), ...(end.evidence === undefined ? {} : { evidence: { evolved: [...end.evidence.evolved], fused: [...end.evidence.fused], rises: end.evidence.rises } }) };
       // A page that reads only pays nothing (H6: "including a second settlement"): the receipt answered is
       // not kept, the wallet does not move, and `paid` is false.
-      if (refuses()) return Promise.resolve({ saved: false, receipt, paid: false });
-      draft.gold += gold;
-      draft.receipts[runId] = receipt;
-      end.also?.(draft, receipt);
-      mustBeAccount(draft);
+      if (refuses()) return Promise.resolve({ saved: false, receipt: receiptOf(end, runId, account), paid: false });
+      const { draft, receipt } = settledOn(end, runId);
       account = draft;
       activeRun = null;
       tallies = undefined;

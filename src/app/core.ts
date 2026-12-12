@@ -76,7 +76,7 @@ import { CONTINUE as MOUNT_CONTINUE } from '../ui/binders/mount_won';
 import { screens as ENDING_SCREENS } from '../ui/binders/campaign_ending';
 import { OPENS } from '../ui/binders/g2/deeds';
 import { knownIds, landCode } from './save/index';
-import type { RunRead, Saves } from './save/index';
+import type { RideTrial, RunRead, Saves } from './save/index';
 import { savedStore } from './saved-store';
 import { doorsEarned } from './earned-doors';
 import type { Stages } from './earned-doors';
@@ -1380,6 +1380,25 @@ export function createCore(options: CoreOptions): Core {
     void saves.settle(settlementOf(state, state.run.end, read.tallies));
     return saves.account().receipts[read.runId]?.gold ?? null;
   }
+  /**
+   * THE TRIAL OF A STORED RIDE (the keeper's row O3314; src/app/save/saves.ts, `RideTrial`; work/manager/
+   * BUILD-55.md, 2 (d): a ride that throws again from its checkpoint "must not hold the player"; exact-rules
+   * l.141, I1: "Do not show Resume if no usable run exists"). A record's check is the code's own sum, so a
+   * stored state may be no state of the rules. What the menus and an Abandon ask of a stored ride is asked
+   * here once, of a reading the save hands as the trial's own: the menus' reading of it (`shownRun`), the
+   * rules taking it up (`resumeSim`), their End the run, stepped as `settleKept` steps it, and the settlement
+   * of that end. Null where the menus cannot tell it or the rules did not end it; a throw is the save's to
+   * catch. The save then tells such a ride as one this build cannot read: kept, Resume off, DISCARD RUN (l.135,
+   * H9). It writes nothing of this page: no fact of the screens, no sound, nothing of the save, and the ride
+   * on hand stands.
+   */
+  const trial: RideTrial = (ride) => {
+    if (shownRun(ride) === UNREADABLE) return null;
+    const ended = resumeSim(ride.state, modules(), { data });
+    const state = ended.state;
+    ended.step([...(state.run.pause === null ? [{ type: PAUSED } as InputBody] : []), { type: 'prompt', prompt: 'endRun', answer: 'ask' }, { type: 'prompt', prompt: 'endRun', answer: 'confirm' }]);
+    return state.run.end === null ? null : settlementOf(state, state.run.end, ride.tallies);
+  };
   /**
    * ABANDON confirmed (SCREENS-menus.md l.579: "Confirm from Resume goes to Main with the receipt; confirm
    * from Ride starts the requested ride"). From Resume: Main stands with the receipt in the card's room, and
@@ -3259,5 +3278,6 @@ export function createCore(options: CoreOptions): Core {
   });
   const walk = core.act;
   core.act = (control, along) => watch.press(control, () => walk(control, along));
+  if (saves !== null) saves.triedBy(trial);
   return core;
 }
