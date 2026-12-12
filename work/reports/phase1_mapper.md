@@ -1,5 +1,30 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 1:14 PM MT, Dec 12: the store of rev 313 closed at 1:00 PM; picks 1398 to 1404; nine closes of lot AED wired; two rows open again
+
+No rev in this entry: rev 313 of `work/OWED.md` is NOT DONE. Its mails were closed at 1:00 PM MT (67 mails and sheets, 2,174 row-lines by my script, MEASURED); the pieces of its store are written and not yet run as one chain; nothing of it is pushed or handed in. The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN (the lead's rule: no whole run for a rev of the list alone). Free 10,309 MB (MEASURED, df, 1:14 PM MT). Heads read at origin at 1:03 PM MT (MEASURED, ls-remote): main 02dfdff035c829feb1a1b9021385ca3a125d15e6, `agent/phase2-map` 6229a0f2be784bb98fab62987eb9339b2863333b, `agent/parts` 38e001092a5c912da1be88cc7df48b17b9740caa.
+
+PICKS of the keeper since 12:55 PM MT (RULE 24 (1); each by HIGH mail, the lead's pm273 (6)):
+- 1398, the second screens' helper: CURE LOT O2258. 1399, the cards and chests' builder: CURE LOTS O65 with O470, and O2652. 1400, the tools' builder: CURE LOT O884 (TAKEN, his line of 1:00 PM). 1401, floor reader 4: CURE LOT O2936, and O1372 offered. Reason for the four: the app's builder's mail frees these rows by name (the lead's pm288: one head over main a row, the failing test first, inside the lent files alone); each went to the seat whose files or whose red it touches.
+- 1402, LOT AEG, floor reader 2: one blind reading of the floors' builder's three pictures for row O2869. Reason: the floors' builder asked for a reader who read no sheet of the row; floor readers 3, 4, 5, 8, 10 had. DONE at 1:12 PM MT: his sheet went to the floors' builder (md5 15ef00dd, STATED by him).
+- 1403, LOT AEH, floor reader 9: rows O3264, O3268, O3271, O3237, O3235, O3272, O3273, O3226 on the built page of 02dfdff0, a new save, the road after a Defeat, by keys: SEEN STILL / DID NOT STAND / NOT REACHED, and for each whether a new save reaches it inside its first ten minutes. Reason: the app's builder calls them one mechanism and rows of the first ten minutes; the list marks none; the mark is the lead's (pm190, pm311), and he rules better on a ride than on a reading.
+- 1404, floor reader 1: the one UNKNOWN of row O3295, the step on which the boss's chest takes its touch, his U1d again on the built page of 02dfdff0. Reason: the lead's kp66 keeps the row open on exactly that half.
+
+MY PICKS on what owners asked of me:
+- The lance: TWO ROWS. O3378 is the row of the tell born before a roll (the lead's kp66: a new row for me); O1940 stays the beds of the let-go. The weapons' builder said the lead's mail to him names the thing by O1940; that mail is not held by me, so the naming is written on both rows.
+- The Unbroken Charge (`src/sim/weapons/unbroken_charge.ts` l.32, 2 red of 4 by the contract's builder, STATED, his file not committed): A LINE OF O3378, not a row. Reason: one rule, one owner, one ruling asked of the lead. It goes to him in the hand-in.
+- O1372: TAKEN BACK from floor reader 4, lent to no seat. Reason: his own reading missed the finder's withdrawal of 3:48 AM; nothing is left to build.
+- Lot 1367 CLOSES (the lead's kp66): I close O3188 and O3146, the two its owner names cured whole; O3187 and O1436 stay for the halves he names as left. If the lead meant the four, one line of his closes them.
+- O1370 OPENS AGAIN (closed in rev 184): the cut of the ninth names it again; under the lead.
+
+CLOSES WIRED for rev 313, by the lead's pm268 (1)(a), floor reader 4's sheet of lot AED (CLOSE, no doubt): O2774, O2831, O2933, O2944, O2959, O2972, O3045, O3140, O3180. None bears the mark of the first ten minutes (MEASURED in the store). Each cure lies under 02dfdff0: MEASURED by GitHub's compare at 1:05 PM MT (status behind, 0 ahead, 11 shas) and by `git merge-base --is-ancestor`, exit 0. Their own tests were ridden green on 02dfdff0 by floor readers 5 and 6 (STATED by them); none by me. The 38 rows of that sheet that close with a doubt and the 6 that stay are not closed; they go to the lead under the sheet's name.
+
+NOT MOVED, and named to the lead in the hand-in: O2700 (the marks' painter, pm196); O3204, O3210 (no owner named by the reader); O1377, O2150 (the reader doubts the mark of the look).
+
+ANSWERS IN since 12:55 PM MT (STATED by each; laid in rev 314 unless named above): the first screens' helper handed in O2941, efc68096ce11c0cae1491341d7a0bd1cc33600d0, not run on 02dfdff0; floor reader 4 handed in O2936 as FILES, NO SHA (a reader's seat commits nothing): the red and the cure as plain files with md5, nothing compiled or ridden, the prober names the seat that lays them; the marks' painter's join e9e666e8211361b8b5747119d736956f14533cdd; floor reader 9's road sheet of lot ADN (md5 34c2a50e), the lot whole, his side find is row O2969; floor reader 5 took AEF, not ridden.
+
+LOTS OUT at 1:14 PM MT: ACN floor reader 10; ACY floor reader 8; ADK (O3011) and pick 1404 floor reader 1; ADQ floor reader 2; ADZ and pick 1397 floor reader 6; AEB floor reader 3; AEF floor reader 5; AEH floor reader 9; the cure lots of picks 1392 to 1401. Floor reader 4 has O2936 alone, done as far as his seat reaches.
+
 ## 12:55 PM MT, Dec 12: rev 312 pushed and handed in; picks 1391 to 1397; the sheet for Brandon to the lead; the app's builder's lend dealt as cure lots
 
 REV 312 of `work/OWED.md` is DONE: 6229a0f2be784bb98fab62987eb9339b2863333b on `agent/phase2-map`, one commit over 62ec0e2a, pushed and read back at 12:44 PM MT, handed in to the lead by its full sha at 12:45 PM MT. MEASURED from its store: 3,374 rows, 1,323 open; waits on nothing 484, the lead 280, another owner 195, not owed 142, Brandon 124, the phase 98; the page 34,317,149 B, `work/OWED-LEFT.md` 7,760,258 B. The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN (the lead's word: no whole run for a rev of the list alone). Main as read: 02dfdff035c829feb1a1b9021385ca3a125d15e6. Free 10,312 MB (MEASURED 12:55 PM MT).
