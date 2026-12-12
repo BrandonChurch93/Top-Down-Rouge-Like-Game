@@ -15,6 +15,163 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 156: the seventy-fourth sweep, eleven of 56 stand: four held by eight new tests, tsc refuses two, five change nothing (head 45910045); O2499's one test (a67f4a46); a second fault of the sweep tool, mended; the 201 caught rows of sweeps 70 to 74 ridden again and read by their own red (Dec 12, 2026, 8:38 AM MT, clock read)
+
+HEADS. agent/elites-sweep 4591004595eb2afc1d8996105516f2c5afc62669 (numstat 298 1
+tests/sim/enemies/elites/sweep-edges.test.ts), over a67f4a462c6fb5e8c4f965d6a2e2b0643396e4c3 (O2499's one
+test: numstat 69 0 tests/sim/enemies/elites/knight-at-the-feet-real-loop.test.ts), over
+84a67d8102354ea36ff8b5825718235a642b08e0, the head of the seventy-second. Tests alone in both; src is
+unchanged (the four files of src/sim/enemies/elites equal to the kept copies by hash at the head). Each
+commit and each push on the sandbox prober's yes and GO, read back by ls-remote. Free disk 7171 MB (read).
+Every git of this stretch ran under GIT_NO_LAZY_FETCH=1.
+
+THE SWEEP. Seed 74, 5:36:31 AM to 6:06:18 AM, alone, the first whose every ride bore --fsModuleCache=false
+(601 changes on 279 lines counted before it by the tool on the sweep's branch): 56 changes (45 of play.ts,
+10 of cards.ts, 1 of reads.ts), each alone; 45 caught and 11 stood, none without an end. No row called
+caught took more than twice the folder's time (the longest 50 s). Caught, by operator: ": 0" to ": 1" 7 of
+10; an "if (" forced yes 15 of 17; an "if (" forced no 9 of 11; "<=" to ">=" 2 of 2; a word of a stage or a
+phase for another 4 of 5; ">" to "<" 1 of 1; "> 0" to "> 1" 2 of 4; ">=" to "<=" 2 of 2; "<" to ">" 0 of 1;
+"< 0" to "< 1" 1 of 1; "= 0;" to "= 1;" 1 of 1; "=== 0" to "=== 1" 1 of 1.
+
+HOW THE TOOL LAYS A CHANGE (the lead's el57, term (a); my el133): ON DISK. It writes the changed text into
+the tracked file of the first tree, rides, and writes the kept text back; the four files are compared with
+the kept copies after.
+
+A SECOND FAULT OF THE TOOL, MINE, MENDED. The tool named the red of a caught row wrongly on the rows of
+sweeps 70 to 74 (it wrote "act.test.ts :: (file failed)" where it read no name); the verdict stood on the
+exit code alone and is not touched by it. The lead's ruling (el57): the caught rows of sweeps 70 to 74 ride
+again with the mended reading, alone with the word; "a row whose red turns out to be a file that did not
+load and no clause of a test is VOID". A third, small mend before the 156: the tool's compare of a row's
+kept text failed on 2 rows whose text was cut at a blank (sweep 71 row 16, sweep 72 row 31); with it all 156
+lines hold their kept text.
+
+THE 45 CAUGHT OF SWEEP 74 AGAIN (6:19:34 AM to 6:39:23 AM, each alone, with the word and a bail at the first
+red): 45 of 45 exit 1; 42 by a failed clause; 3 by a test that threw before a clause (rows 26, 35, 55).
+Those three again without the bail (6:39:39 AM to 6:41:48 AM): row 26 (play.ts l.1658) 24 failed clauses and
+4 tests that threw; row 55 (reads.ts l.85) 1 failed clause, 656 tests that threw and 23 files that did not
+load; ROW 35 (play.ts l.2090) 395 tests threw "TypeError: Cannot read properties of null (reading 'tip')"
+inside their own bodies, 0 failed clauses, 0 files that did not load. The lead's ruling (el58, 7:38 AM MT):
+row 35 is "caught, not VOID", written as caught by a throw and counted apart: of the 45, 44 caught by a
+failed clause and 1 by a throw. None VOID.
+
+THE 156 CAUGHT OF SWEEPS 70 TO 73 AGAIN (named to the prober with their count first; on the head 45910045,
+each alone, with the word and the bail, 7:23:04 AM to 8:15:33 AM): 156 of 156 exit 1, none not caught, none
+killed at the limit, none whose red is a file that did not load alone. By sweep: 70, 7 by a failed clause, 1
+by a test that threw before a clause; 71, 40 by a failed clause, 10 by a test that threw before a clause;
+72, 42 by a failed clause, 5 by a test that threw before a clause; 73, 46 by a failed clause, 5 by a test
+that threw before a clause; in all 135 by a failed clause, 21 by a test that threw before a clause. The 21
+again without the bail (8:16:11 AM to 8:35:06 AM): 19 have a failed clause among their reds (10 of them with
+files that did not load beside the clauses). One has none: sweep 71 row 25, play.ts l.1625 (`seedPatch`), 2
+tests threw "TypeError: Cannot read properties of null (reading 'id')" inside their own bodies, 0 failed
+clauses, 0 files that did not load. One did not end: sweep 73 row 4, play.ts l.499 (`shaped`, the "if (" of
+a lane that clips forced yes): at the bail it is red in 6 s by a test's own thrown words ("Error: a ring of
+the Grasp is a circle", ./sweep-edges.test.ts, the fifth sweep), every file loaded; without the bail the
+ride did not end within the tool's 300 s and the tool killed it, no result read (no vitest left alive after;
+nothing removed): the row has NO RESULT without the bail, and its red is the bail's alone. Why it does not
+end is UNKNOWN: not probed. By the lead's ruling on row 35 of sweep 74 (el58) both are written caught by a
+throw, counted apart: of the 156, 154 caught by a failed clause and 2 by a throw. None of the 156 is VOID.
+The four src files equal to the kept copies by hash after each run, status 0.
+
+O2499 (the floor reader's row; done on a67f4a46). One describe more in
+tests/sim/enemies/elites/knight-at-the-feet-real-loop.test.ts, a test alone: on LA2.1, the bed's first seed,
+a view of 1 by name, the knight ridden at the Alpha Dire Wolf's feet meets Triple Briar Lunge and after it
+Pack Snarl, begun with the rider nearer than every least range of his cards. It holds my probe of Dec 9
+(ELITES 59), STATED until now. Two PROOF RIDES WITH A CHANGE BY HAND, each exit 1 by its own words, each
+taken back, hash equal; the whole file 6:10:29 AM to 6:14:56 AM: 6 passed. No cure: the lead's ruling of Dec
+9 stands.
+
+THE ELEVEN, each ruled. A probe of plays with the word (6:42:04 AM to 6:53:44 AM, alone: 832 plays, 13 ways,
+a hash of every tick, with each of the eleven changes alone); a second probe of three of them with
+`own.flock` and `own.beat` left out of a second hash (6:58:05 AM to 7:02:56 AM); tsc --noEmit with each
+alone (6:55:06 AM to 6:57:27 AM): 9 exit 0, 2 exit 1. Scratch rides of my own beside them (a scratch test
+laid in by the tool and out by its whole path after each, status 0 after each); what they gave is STATED
+where no test is named.
+
+HELD, four (eight tests at the foot of ./sweep-edges.test.ts, "the seventy-fourth sweep"):
+- `tick`, "if (strikes(h) && loosed(h)) struck(ctx, h);" with "if (false && ...": the hand's tick said no
+  strike of a shot on the tick it leaves. 4 plays differ, the Jarl's two cards with a solid on the way,
+  plain and veteran, and 0 with `own.flock` and `own.beat` left out of the probe's reading. The probe holds
+  a body from the tick after a stage begins, and its one solid stands half-way to the rider (STATED by
+  reading the probe). Held twice, on every card that looses a shot, plain and veteran: a caster held from
+  the tick his shots leave, and a solid on the place each shot leaves from. In each, "said on the tick the
+  shots leave" is red on the change, and "over the whole card" is red on it with the first taken out.
+- `seedPatch`, "bag.sites = (bag.sites ?? []).filter((s) => tick < s.until);" with ">": the sites still at
+  rest were dropped from the hand's own list. 71 plays differ (the Wolf's Lunge and the Witch's two cards);
+  a scratch that wrote the plain Wolf's Lunge tick by tick differs on 362 of 1,295 written ticks, each by
+  the list alone (a scratch of this seat, STATED). Held for the one thing whose rest the list alone keeps, a
+  snag on a host that rests none: "a tick before the rest is over" is red on the change; "on the tick the
+  rest is over" is not, and says the site is taken again.
+- `seedPatch`, the patch's "raw: 0" with "raw: 1": the patch named a harm (0 differ: the probe reads no
+  `raw`, and a slow hurts no rider whatever it names: STATED by reading ../../../../src/sim/rider/words.ts).
+  Held by the cards' own words (ENEMIES-elites.md l.111, l.143): one clause, red on the change.
+- cards.ts `unit`, "return d > 0 ?" with "d > 1": a bolt whose origin lay a length of 1 or less from the
+  rider flew along her bearing (0 differ: no play of the probe has him so near an origin). Held on the
+  veteran's second X with the rider at her feet: "the rider's ground centre lies on the bolt's line" is red
+  on the change, and no other clause of that test is.
+
+TSC REFUSES TWO (0 and 0 differ): `unrest`, "if (bag?.sites)" with "if (true || ..." (3 errors), and
+`canHurt`, "if (!card) return false;" with "if (false && ..." (4 errors).
+
+CHANGE NOTHING IN A RUN, five:
+- `tend`, "if (h.phase === 'tell' && tick >= h.liveAt) h.phase = 'live';" with "'spent'" (0 differ): the
+  pass before it turns a mark from its tell first, in the module and on this folder's bed, as was said of
+  the same line when its word was dropped.
+- `groundZone`, the zone's "flock: 0" with "1": 26 plays differ, each the Solar Standard, and 0 with
+  `own.flock` and `own.beat` left out of the probe's reading. A flock is read of a shot alone (STATED by
+  reading `tick`, behind `loosed`).
+- `died`, the ring's "flock: 0" with "1" (0 differ; the probe's plays reach no death: STATED by reading, as
+  the zone's).
+- `show`, "cards.length > 0" with "> 1" (0 differ): each of the 16 bodies holds 2 cards, as the
+  seventy-second said of `elites.plays`.
+- `elites.plays`, "if (yes === undefined) {" with "if (true || ...": a memo; the answer is made anew at each
+  ask, the same (STATED by reading; the bed does not ask `plays`, so the probe's 0 says nothing).
+
+THE NEW TESTS, MEASURED on the tree of 45910045 before its commit, each ride alone, niced, with the word:
+the four describes with no change 7:17:14 AM to 7:17:18 AM, exit 0, 8 passed. FOUR PROOF RIDES WITH A CHANGE
+BY HAND, 7:18:51 AM to 7:19:09 AM, each exit 1 by its own clause, each taken back by git restore
+--source=HEAD, hash equal: play.ts l.2320 4 failed; l.1580 1 failed; l.1614 2 failed; cards.ts l.539 1
+failed. The second clause of the first two tests ("over the whole card") was ridden against l.2320 with the
+first clause taken out, on the scratch copy: red. The folder's fast tests with tests/engine-math.test.ts:
+exit 0, 67 files, 3,449 passed, 0 failed, 1 skipped; the same under the guard (its SETUP FILES line read):
+67 files, 3,449 passed, 1 skipped. tsc --noEmit exit 0; node tools/skips.mjs --check exit 0; plan-values
+--check exit 0.
+
+PICK (1), in a test, marked there: a shot that ends at its wall on the tick it leaves has left, and its
+strike is said (no line of the plan and none of SOUND.md words it). To undo: that test. No PICK in src.
+
+NOT A FAULT OF THE GAME as it stands, any of the eleven: src is unchanged and right on each. STATED by
+reading, not measured: that the module keeps a snag's rest in the real loop. UNKNOWN: whether a rider of the
+real loop can stand as near the Witch's middle as the new test sets him.
+
+A BREACH OF MY OWN RULE OF THE CLOCK, mended: I wrote the begin of the probe of plays to the prober as 6:41
+from memory; the probe's own first line reads 6:42:04 AM. Mended to him in the next mail. A stamp is read,
+never written ahead.
+
+TALLY, sweeps 8 to 74 (ELITES 155's figures and this sweep's): 2,022 changes, 1,649 caught, 2 did not end,
+371 stood: 146 held, 217 change nothing, 8 named and not held; beside them 4 made by hand, held. 2,278 rows.
+(The two tsc refuses are counted with those that change nothing: no run can hold them.)
+
+THE LEAD'S RULINGS OF THIS STRETCH (el57, 6:11 AM; el58, 7:38 AM): the 205 ruled change nothing and the 8
+named and not held of sweeps 8 to 72 ride again alone with the word before sweep 75, the 4 without an end
+with them; "if a row turns you stop and tell me first"; the 5 of sweep 73 stand. O1738 (the four aura
+words): yes, after this sweep's work, the failing test first, a mover on a name of its own, the owners of
+the files outside my folder told in one line each before the cure's commit. Not begun.
+
+NEXT, named to the lead and the prober before it begins: the rows of sweeps 8 to 72 that stood, again. No
+list by row tells the 142 held from the 213; the tool's files do: 356 rows it did not call caught (353
+written SURVIVED, the 3 without an end of sweeps 27, 47 and 72), the memo's row of sweep 59 (called caught
+by the tool, ruled standing in ELITES 139) and the row without an end of sweep 2: 358 rows. My pick: all 358
+ride, so that the held are measured red and the others measured standing. NOT BEGUN: it waits on the lead's
+word on that pick.
+
+NOT RUN in this stretch: the whole npm test, the build, the real-loop files but
+knight-at-the-feet-real-loop, the soak files, a ride of the real loop with any of the eleven changes, a
+longer ride of sweep 73 row 4 without the bail. tests/ui/carry.test.ts and tests/ui/carried-blanks.test.ts
+NOT RUN.
+
+MAILS: the sandbox prober (each run named before it, each commit and push on his lines); the lead el131 to
+el136; the keeper (O1738 mine and not begun, O2499 done on a67f4a46).
+
 ## ELITES 155: the seventy-third sweep, five of 56 stand, each ruled: all five change nothing in a run, no new test and no new head; the sweep tool's rides did not carry --fsModuleCache=false (Dec 12, 2026, 5:33 AM MT, clock read)
 
 THE SEVENTY-THIRD SWEEP. The sweep line's head is unchanged: agent/elites-sweep
