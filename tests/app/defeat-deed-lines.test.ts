@@ -83,7 +83,7 @@ async function lostRide(window: string, lay: (saves: Saves) => Promise<void> = a
   return {
     screen: core.screen().id,
     route: core.state()?.run.end?.route,
-    texts: composed(core).items.flatMap((item) => (item.kind === 'text' ? [item.text] : [])),
+    texts: [composed(core), ...composed(core).scrolls.flatMap((list) => Array.from({ length: Math.ceil(list.over / list.rect.height) + ONE }, (_, i) => composed(core, { [list.name]: Math.min(list.over, i * list.rect.height) })))].flatMap((seen) => seen.items).flatMap((item) => (item.kind === 'text' ? [item.text] : [])),
     before,
     counts: { ...saves.account().records.achievements },
     looks: [...saves.account().unlocks.cosmetics],
