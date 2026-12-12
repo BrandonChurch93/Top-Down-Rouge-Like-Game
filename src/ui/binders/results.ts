@@ -20,6 +20,7 @@ import { layLines, topIn } from './g2/row-lines';
 import { settledOf } from './g2/settled';
 import type { Settled } from './g2/settled';
 import { ITEMS, deedTarget } from './store';
+import { LANDS } from './world_map';
 
 export const screens = ['victory', 'defeat'] as const;
 
@@ -1303,31 +1304,47 @@ function lineOfTheForm(elements: LayoutElement[], like: LayoutFile | null, file:
 }
 
 /**
- * THE DEEDS' LINES AND THE LOOK WON (the keeper's row O1789; game-plan/GAME-PLAN-systems.md l.531: a deed's count
- * shows "as a line on Results when it moves"; game-plan/SCREENS-run.md l.822: "`{achievement}: {done} of {count}`
+ * THE DEEDS' LINES AND THE THINGS WON (the keeper's row O1789; game-plan/GAME-PLAN-systems.md l.531: a deed's count
+ * shows "as a line on Results when it moves"; game-plan/SCREENS-run.md l.822: "`Mount won: {mount}`, `{land} is
+ * open.`, `Weapon revealed: {weapon}` with its price line, and `Look won: {look}` stand in one strip directly
+ * under the title and the header's values ... No cap on their number (LR371). `{achievement}: {done} of {count}`
  * lines are detail: all of them, no cap, in `small`, after the gold lines, in the rows that scroll; a look that an
  * achievement pays is a thing won and stands in the strip (LR372)"; l.861, of the Defeat: the strip stands "as on
  * Victory, with any `Look won: {look}` line (LR371)").
- * The two moments of a screen that are the form of them, by the screen's id (pipeline/compose/moments/defeat.py:
- * the planning's own module with the sample of its moment `victory_achievement_lines`): the first holds the row
- * of a deed's line, the second the strip with a look, with the moment it is laid over. No road names either
- * (src/ui/flow.ts): the binder takes them as it takes the rows of `ROWS_FORM`.
+ * The moments of a screen that are the form of them, by the screen's id (pipeline/compose/moments/defeat.py,
+ * victory.py: the planning's own module with the samples of its moments `victory_achievement_lines` and
+ * `victory_lord_unlocks`). `DEEDS_FORM` holds the row of a deed's line. `WON_FORMS` holds, for a moment the road
+ * names, the moments that are it with one thing more in its strip, with two, and on: the composer's own answer
+ * for the room each count leaves. No road names any of them (src/ui/flow.ts): the binder takes them as it takes
+ * the rows of `ROWS_FORM`.
  */
-export const DEEDS_FORM: Readonly<Record<string, string>> = { defeat: 'defeat_deed_lines_not_approved' };
-export const LOOK_FORM: Readonly<Record<string, { form: string; over: string }>> = { defeat: { form: 'defeat_look_won_not_approved', over: ROWS_FORM } };
+export const DEEDS_FORM: Readonly<Record<string, string>> = { defeat: 'defeat_deed_lines_not_approved', victory: 'victory_deed_lines_not_approved' };
+/** The strips' forms, by the moment each is laid over: the first with one thing more, the next with two, and on, as the composer named them. */
+export const WON_FORMS: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
+  defeat: { [ROWS_FORM]: ['defeat_look_won_not_approved'] },
+  victory: {
+    victory_first_clear: ['victory_first_clear_won_1_not_approved', 'victory_first_clear_won_2_not_approved', 'victory_first_clear_won_3_not_approved', 'victory_first_clear_won_4_not_approved'],
+    victory_unopened_chests: ['victory_unopened_chests_won_1_not_approved', 'victory_unopened_chests_won_2_not_approved', 'victory_unopened_chests_won_3_not_approved', 'victory_unopened_chests_won_4_not_approved'],
+    // The two lines of a weapon revealed stand in that strip already: the composer lays one thing fewer beside them.
+    victory_weapon_revealed: ['victory_weapon_revealed_won_1_not_approved', 'victory_weapon_revealed_won_2_not_approved', 'victory_weapon_revealed_won_3_not_approved'],
+  },
+};
 /**
  * The moments that are forms alone: carried for the binder and named by no road (src/ui/flow.ts), so none has a
  * file under the save's banner. The row's form is never a tree a player sees (the composer lays its sum in the
- * sideways phone's list, which the page's own form does not); the look's is, laid over its moment.
+ * sideways phone's list, which the page's own form does not); a strip's is, laid over its moment.
  */
-export const SETTLED_FORMS: readonly string[] = [...Object.values(DEEDS_FORM), ...Object.values(LOOK_FORM).map(({ form }) => form)];
-/** The two lines, by their keys (game-plan/GAME-PLAN-text.md l.317, l.318). */
+export const SETTLED_FORMS: readonly string[] = [...Object.values(DEEDS_FORM), ...Object.values(WON_FORMS).flatMap((by) => Object.values(by).flat())];
+/** The lines of the strip that a settlement writes, by their keys, in the strip's order (game-plan/GAME-PLAN-text.md l.315, l.316, l.317), and the deed's line (l.318). */
+export const MOUNT_WON = 'run.result.mount_won';
+export const LAND_OPEN = 'run.result.land_open';
 export const LOOK_WON = 'run.result.look_won';
 export const MOVED = 'run.result.achievement_moved';
+const WON_KEYS: readonly string[] = [MOUNT_WON, LAND_OPEN, LOOK_WON];
 /** The group of the deeds' lines, by the composed files' own name of it. */
 export const DEED_LINES = 'achievement lines';
-/** The forms a result is bound with: the rows of the damage, the row of a deed's line, the strip with a look and the moment that one is laid over. */
-export interface ResultForms { rows: LayoutFile | null; deeds: LayoutFile | null; look: LayoutFile | null; over: string | null }
+/** The forms a result is bound with: the rows of the damage, the row of a deed's line, and the strips of the file's own moment, the first with one thing more (`WON_FORMS`; none for a moment that has none). */
+export interface ResultForms { rows: LayoutFile | null; deeds: LayoutFile | null; won: readonly (LayoutFile | null)[] }
 /** A line under the gold's: its key and its blanks. */
 interface Said { key: string; vars: Record<string, string> }
 interface Placed { el: LayoutElement; home: LayoutElement[]; holder: LayoutElement | null }
@@ -1342,26 +1359,40 @@ function placeOf(home: LayoutElement[], test: (el: LayoutElement) => boolean, ho
 const abreast = (a: LayoutElement, b: LayoutElement): boolean => a.box![X]! < rightOf(b) - HAIR && b.box![X]! < rightOf(a) - HAIR;
 
 /**
- * THE LOOK WON STANDS IN THE STRIP, and what is said under the gold's lines is returned.
- * A file with no strip of things won, bound for a ride that won a look: where the file is the moment the form
- * of the look is laid over (`forms.over`, by the file's own word of its moment) THE TREE IS THE FORM'S, whole: the composer's
- * own answer for that room (the strip under the header's values; the two boxes, the buttons and the list where
- * its module lays them beside it), bound as every other file is.
- * PICK (rule 24 (1); the plan draws each moment of the results alone and no line says how two stand at once, as
- * src/ui/flow.ts says of the reveal): a file that is not the plain moment (a ring, a weapon revealed, the save's
- * banner over it) keeps its own tree, and the look's line HEADS THE DEEDS' LINES there, in their row, so the
- * player is told of it on the screen that settled it; so does every look after the first that a strip has no
- * line for. Undo: `rest` below empty, and the looks without a line of the strip are said nowhere on the results.
- * A file that holds the look's line and a ride that won none: the sample's look is not shown as this ride's.
+ * THE THINGS WON STAND IN THE STRIP, and what is said under the gold's lines is returned.
+ * The things, in the strip's order: the mount a lord's first fall gave, the land it opened, each look a deed made
+ * whole paid (game-plan/SCREENS-run.md l.822 names them in that order; the planning's `victory_lord_unlocks` lays
+ * the mount over the land).
+ * A file whose moment has strips of its own (`forms.won`), bound for a ride that won things: THE TREE IS THE
+ * FORM'S of as many things, whole: the composer's own answer for that room (the strip under the header's values;
+ * the boxes, the buttons and the lists where its module lays them for it), bound as every other file is. Its
+ * strip's lines take the ride's things, each its key and its words.
+ * PICK (rule 24 (1); l.822: "No cap on their number", and the composer lays a file for each count): the forms
+ * end at a count (pipeline/compose/moments/victory.py `OVER`); a ride that won more takes the last, and the
+ * things past its lines HEAD THE DEEDS' LINES, in their row, so the player is told of each on the screen that
+ * settled it. So does every thing won on a file whose moment has no strip of its own (the Defeat inside a ring
+ * or with a weapon revealed, a file under the save's banner). Undo: `rest` below empty, and those things are
+ * said nowhere on the results. NOT WHAT l.822 ASKS ("They are never in the scrolling rows"): the cure is a strip
+ * for those moments and counts (the composer's names above), not a line of this function.
+ * A file that holds a line of the kind and a ride that won none: the sample's thing is not shown as this ride's.
  */
-function layLooks(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, forms: ResultForms, settled: Settled | null): Said[] {
-  const looks = settled?.looks ?? [];
-  const plain = forms.over !== null && ((file as Partial<LayoutFile>).screen ?? '').endsWith(`, ${forms.over}`);
-  if (looks.length > 0 && plain && forms.look !== null && byKey(elements, LOOK_WON).length === 0) elements.splice(0, elements.length, ...structuredClone(forms.look.elements));
-  const lines = byKey(elements, LOOK_WON);
-  lines.forEach((el, i) => { const look = looks[i]; if (look === undefined) el.hidden = true; else el.vars = { look: nameOf(look) }; });
-  const rest = looks.slice(lines.length);
-  return rest.map((look) => ({ key: LOOK_WON, vars: { look: nameOf(look) } }));
+function layWon(elements: LayoutElement[], forms: ResultForms, settled: Settled | null): Said[] {
+  const things: Said[] = [
+    ...(settled?.mounts ?? []).map((mount) => ({ key: MOUNT_WON, vars: { mount: nameOf(mount) } })),
+    ...(settled?.lands ?? []).flatMap((code) => LANDS.filter((land) => land.code === code).map((land) => ({ key: LAND_OPEN, vars: { land: land.name } }))),
+    ...(settled?.looks ?? []).map((look) => ({ key: LOOK_WON, vars: { look: nameOf(look) } })),
+  ];
+  const own = (): LayoutElement[] => [...each(elements)].filter((el) => el.text_key !== undefined && WON_KEYS.includes(el.text_key));
+  const form = things.length === 0 ? undefined : forms.won[Math.min(things.length, forms.won.length) - Number(true)];
+  if (form !== undefined && form !== null && own().length === 0) elements.splice(0, elements.length, ...structuredClone(form.elements));
+  const lines = own();
+  lines.forEach((el, i) => {
+    const thing = things[i];
+    if (thing === undefined) { el.hidden = true; return; }
+    el.text_key = thing.key;
+    el.vars = thing.vars;
+  });
+  return things.slice(lines.length);
 }
 
 /**
@@ -1455,9 +1486,9 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   const end = state.run.end;
   if (end === null) return;
   const like = forms.rows;
-  // What the settlement of this ride moved (./g2/settled.ts): the look it won stands in the strip, before a line of the file is read.
+  // What the settlement of this ride moved (./g2/settled.ts): the things it won stand in the strip, before a line of the file is read.
   const settled = settledOf(ui);
-  const told = layLooks(elements, file, forms, settled);
+  const told = layWon(elements, forms, settled);
   // The hint of the first buy: what it names, and its place in a file that holds none (a defeat inside a ring).
   const buy = firstBuyName(state, ui);
   const shorter = new Set(buy !== null && !elements.some((el) => el.text_key === HINT) ? lineOfTheForm(elements, like, file) : []);
@@ -1592,7 +1623,9 @@ const FIELD_DIM = true;
 const bindEnded: Binder = (elements, { screen, state, ui, file, sibling }) => {
   if (state === null) return;
   const form = (moment: string | undefined): LayoutFile | null => (moment === undefined ? null : sibling?.(moment) ?? null);
-  bindResults(elements, state, ui, file, { rows: form(ROWS_FORM), deeds: form(DEEDS_FORM[screen]), look: form(LOOK_FORM[screen]?.form), over: LOOK_FORM[screen]?.over ?? null });
+  // The strips of the file's own moment, by the file's own word of it (`<the screen's name>, <the moment>`).
+  const moment = ((file as Partial<LayoutFile>).screen ?? '').split(', ').pop() ?? '';
+  bindResults(elements, state, ui, file, { rows: form(ROWS_FORM), deeds: form(DEEDS_FORM[screen]), won: (WON_FORMS[screen]?.[moment] ?? []).map(form) });
   // The run has ended and still stands under the screen (Victory's layout lays its panel over the field, dimmed).
   // STAND-IN (art owed: LR75's Defeat background, "PLACEHOLDER backdrop owed: Defeat background (LR75)", and the
   // left column's Defeat art, "PLACEHOLDER Defeat art", on the upright phone "PLACEHOLDER Defeat background: the
