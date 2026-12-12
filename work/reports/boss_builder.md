@@ -1,5 +1,41 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 168: THE OGRE'S MAUL WHIRL IS THE SECOND TELL'S OF A TWIN CHARGE (THE KEEPER'S ROW O3293, B019). NO MOVER
+
+WRITTEN 12:25 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-b019, this report's
+commit, ONE commit over the join 9cf74be57cd0701bdb7dc989e25120782e8d8b8a, whose two parents are my
+23c70f399ba0ad865b9eee74672ed8a6c5e96b4d (J 167, agent/boss_builder-pounce-sounds) and the data's builder's
+e7950ae79f8121f9f05d9c80a8bc64d8ca9c1073 (agent/pipeline_builder-o3293-whirl; under it his O3297, 64192e43,
+and 631d6506). The join clashed nowhere (no path on both sides; tree dc3a7ddb, as the merge-tree read).
+Never rebased, never forced. By the lead's bb92 (1), as a cure lot.
+
+THE FAULT (floor reader 5's failing test `tests/lands/la1/maul-whirl-second-tell.test.ts` on
+99b11bf0c9001a2b5a6c40a880168b4ed940046d, 3 of 14 red on main, at the three levels of Land 1 that hold the
+Ogre's stronger form): the maul's whirl (cues.tsv B019: "Dread form, the second tell of B4 Twin Charge (1.1 s,
+between the two runs)") was asked in the first lane's tell too, since the data paired it with the one beat
+`enemy_la1_siege_breaker_ogre|Twin Charge|tell`, which the rules say for each lane. The shape of J 166's B288.
+
+THE CURE, in two halves. The data's (e7950ae7, not mine): B019 is the moment
+`enemy_la1_siege_breaker_ogre|B019` alone. MINE, one word of `src/sim/boss/index.ts`: 'B019' said beside
+'B288' in `secondRun`, before `layTell`, the one place a second lane is told (a second lane that is cancelled
+says nothing). `sayMoment` says a moment only for the body the data keys it to.
+
+MEASURED, each run alone and niced, on the sparse list of 11 lines (md5 4b213b9f453cd5e726ddcdc5e7538950):
+- Floor reader 5's file (laid by git restore of 99b11bf0, blob 10e3a807, taken out again, in no commit of
+  mine): on my 23c70f39, 3 of 14 red, the three (C) tests (asked in the first lane's tell). On the join, 3 of
+  14 red, the three (D) tests (asked in no tell: the data's half without mine). At the head: 14 of 14.
+- `tests/sound/owed.test.ts`, `tests/sound/pairing.test.ts` and 23 files of the head's own that name B019,
+  B288, the Twin Charge or `secondRun`: 23 files passed, 2 failed; 714 passed, 3 failed, 1 todo. The three
+  reds are on ONE cue alone, B283 of the Briar Boggart, the core math builder's (cured at origin by his
+  179d7086, not under this head): owed.test.ts 1, pairing.test.ts 2. B019's line of the owed test is gone.
+- `npx tsc --noEmit -p .` after the join and at the head: exit 0, no line. `node tools/skips.mjs --check`:
+  PASS. The lowest free disk: 2,370 MB.
+
+NO MOVER, BY READING, NOT BY A STORED RIDE: as J 167 (an event only; stored rides are refused on the data's
+new set).
+
+FILES OF ANOTHER HAND IN THIS COMMIT: none. `src/sim/boss/index.ts` and this report are mine.
+
 ## J 167: THE GIANTS' POUNCE CHAIN SAYS ITS OWN TWO SOUNDS ONCE A CHAIN (THE DATA'S ROW O3281, B344 AND B441). NO MOVER
 
 WRITTEN 11:45 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-pounce-sounds, this

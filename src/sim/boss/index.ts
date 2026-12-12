@@ -3004,8 +3004,10 @@ function secondRun(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     own.until = state.clock.tick + ctx.ticks(card.recoveryS);
     return;
   }
-  // The second lane's own sound (game-plan/sound/cues.tsv, B288: "tell of the second lane of B4 Twin Charge").
-  sayMoment(ctx, boss, 'B288');
+  // The second lane's own sound (game-plan/sound/cues.tsv, B288: "tell of the second lane of B4 Twin Charge";
+  // B019, the Ogre's maul whirl: "the second tell of B4 Twin Charge (1.1 s, between the two runs)"): each is
+  // said for the body the data keys it to, for no other.
+  sayMoment(ctx, boss, 'B288', 'B019');
   layTell(state, ctx, fight, boss, card, laneTold(lane), tellS, own.lane / kit.breaker.charge.paceLs, lane);
 }
 
