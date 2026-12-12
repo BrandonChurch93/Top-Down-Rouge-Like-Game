@@ -80,6 +80,7 @@ export type ProseValueName =
   | "flash_vignette_pulse_max_per_s"
   | "flashes_max_per_s"
   | "front_surround_min_px"
+  | "gamepad_outer_saturation"
   | "giant_cut_in_from_L"
   | "giant_cut_in_to_L"
   | "giant_entry_keys"

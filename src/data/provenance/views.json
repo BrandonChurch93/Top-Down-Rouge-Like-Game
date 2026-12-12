@@ -19297,6 +19297,12 @@
         "line": 144,
         "words": "never under 2 px, written as a width in L"
       },
+      "gamepad_outer_saturation": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"(outer saturation `<n>`) on both sticks\" (pipeline/views.where.tsv line 151)",
+        "line": 281,
+        "words": "(outer saturation `0.92`) on both sticks"
+      },
       "giant_cut_in_from_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "number 1 of 2 of the plan's words \"Try from <n> to <n> L on a clear flank with a safe route\" (pipeline/views.where.tsv line 116)",
@@ -19699,20 +19705,20 @@
       },
       "sound_music_drop_dB": {
         "file": "game-plan/SOUND.md",
-        "how": "the plan's words \"the music drops <n> dB under a warning and the level-up hand\" (pipeline/views.where.tsv line 156)",
+        "how": "the plan's words \"the music drops <n> dB under a warning and the level-up hand\" (pipeline/views.where.tsv line 157)",
         "line": 187,
         "words": "the music drops 6 dB under a warning and the level-up hand"
       },
       "sound_music_drop_recover_s": {
         "file": "game-plan/SOUND.md",
-        "how": "the plan's words \"with <w> second to recover\" (pipeline/views.where.tsv line 157)",
+        "how": "the plan's words \"with <w> second to recover\" (pipeline/views.where.tsv line 158)",
         "line": 187,
         "words": "with one second to recover"
       },
       "sound_music_pause_drop_dB": {
         "agreesWith": "sound_music_drop_dB",
         "file": "game-plan/SOUND.md",
-        "how": "the plan's words \"The drop is <n> dB, the value under the level-up hand\" (pipeline/views.where.tsv line 158)",
+        "how": "the plan's words \"The drop is <n> dB, the value under the level-up hand\" (pipeline/views.where.tsv line 159)",
         "line": 188,
         "words": "The drop is 6 dB, the value under the level-up hand"
       },
@@ -19742,19 +19748,19 @@
       },
       "sound_varied_loudness_dB": {
         "file": "game-plan/SOUND.md",
-        "how": "the plan's words \"and within about <n> dB of loudness\" (pipeline/views.where.tsv line 155)",
+        "how": "the plan's words \"and within about <n> dB of loudness\" (pipeline/views.where.tsv line 156)",
         "line": 136,
         "words": "and within about 2 dB of loudness"
       },
       "sound_varied_rate_max": {
         "file": "game-plan/SOUND.md",
-        "how": "number 2 of 2 of the plan's words \"play at a random rate between <n> and <n>\" (pipeline/views.where.tsv line 154)",
+        "how": "number 2 of 2 of the plan's words \"play at a random rate between <n> and <n>\" (pipeline/views.where.tsv line 155)",
         "line": 136,
         "words": "play at a random rate between 0.94 and 1.06"
       },
       "sound_varied_rate_min": {
         "file": "game-plan/SOUND.md",
-        "how": "number 1 of 2 of the plan's words \"play at a random rate between <n> and <n>\" (pipeline/views.where.tsv line 154)",
+        "how": "number 1 of 2 of the plan's words \"play at a random rate between <n> and <n>\" (pipeline/views.where.tsv line 155)",
         "line": 136,
         "words": "play at a random rate between 0.94 and 1.06"
       },
@@ -19766,7 +19772,7 @@
       },
       "starter_weapon_rank": {
         "file": "game-plan/GAME-PLAN-systems.md",
-        "how": "the plan's words \"with the starter weapon at rank <n>.\" (pipeline/views.where.tsv line 153)",
+        "how": "the plan's words \"with the starter weapon at rank <n>.\" (pipeline/views.where.tsv line 154)",
         "line": 66,
         "words": "with the starter weapon at rank 1."
       },
@@ -19995,7 +20001,7 @@
       },
       "w_bulwark_bleed_stacks_per_hit_evolved": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "the plan's words \"Evolved Bleed: <n> stack per wave hit.\" (pipeline/views.where.tsv line 151)",
+        "how": "the plan's words \"Evolved Bleed: <n> stack per wave hit.\" (pipeline/views.where.tsv line 152)",
         "line": 575,
         "words": "Evolved Bleed: 1 stack per wave hit."
       },
@@ -20019,13 +20025,13 @@
       },
       "w_glaive_chill_from_rank": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 1 of 2 of the plan's words \"Chill from rank <n>: <n> stack per hit.\" (pipeline/views.where.tsv line 152)",
+        "how": "number 1 of 2 of the plan's words \"Chill from rank <n>: <n> stack per hit.\" (pipeline/views.where.tsv line 153)",
         "line": 528,
         "words": "Chill from rank 3: 1 stack per hit."
       },
       "w_glaive_chill_stacks": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 2 of 2 of the plan's words \"Chill from rank <n>: <n> stack per hit.\" (pipeline/views.where.tsv line 152)",
+        "how": "number 2 of 2 of the plan's words \"Chill from rank <n>: <n> stack per hit.\" (pipeline/views.where.tsv line 153)",
         "line": 528,
         "words": "Chill from rank 3: 1 stack per hit."
       },

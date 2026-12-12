@@ -14044,6 +14044,12 @@
       "unit": "px",
       "value": 2
     },
+    "gamepad_outer_saturation": {
+      "raw": "(outer saturation `0.92`) on both sticks",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.92
+    },
     "giant_cut_in_from_L": {
       "overridden": true,
       "raw": "Try from 1.05 to 2.40 L on a clear flank with a safe route",
