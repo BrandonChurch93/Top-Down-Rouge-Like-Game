@@ -67,6 +67,10 @@
 //   is one of a ladder of halves" (of SLICE_MOST, an eighth of half a turn: "A slice of a round piece is no
 //   wider than this, whatever the length it may lie off its circle by"). "A piece that is no true circle has
 //   no sector of its own: every slice is laid straight."
+//   round: "Slices cut as one shape are together no wider than this" (GROUP_MOST, a quarter turn). "Met slices
+//   that follow one another are cut as one shape, no more of them than leave it without a dent and its
+//   straight inner side no farther off the inner circle than `tol`". Cutter: "It is asked of shapes with no
+//   dent alone."
 //   holeOf: "The hole of an item, or null where it has none that cuts: no word, a hole with no length or no
 //   width ..., or numbers that are no numbers". Hole: "its middle, the way of its length, half its length and
 //   half its width"; the contract's hole: `size` half its width, `size2` half its length, `angle` its way.
@@ -1512,5 +1516,124 @@ describe('row 17 of the sweep of hole.ts: the slices of a round piece', () => {
       expect(ways.length).toBeGreaterThanOrEqual(16);
       expect(Math.max(rx, Math.abs(ry)) * (1 - Math.cos(widestGap(ways) / 2))).toBeLessThanOrEqual(TOL * (1 + 1e-9));
     }
+  });
+});
+
+describe('row 18 of the sweep of hole.ts: the met slices of a round piece, cut as one shape', () => {
+  const X = 3;
+  const Y = -2;
+  const R = 2;
+  /** A cutter that meets every shape and takes nothing of it, and keeps the shapes it was asked of. */
+  const asking = (): { cutter: Cutter; asked: Poly[] } => {
+    const asked: Poly[] = [];
+    return { asked, cutter: { meets: () => true, parts: (q) => (asked.push(q.slice()), [q]) } };
+  };
+  const pointsOf = (q: Poly): [number, number][] => Array.from({ length: q.length / 2 }, (_, i) => [q[i * 2]!, q[i * 2 + 1]!]);
+  const groundOf = (q: Poly): number => {
+    const c = pointsOf(q);
+    return Math.abs(c.reduce((sum, [ax, ay], i) => sum + ax * c[(i + 1) % c.length]![1] - c[(i + 1) % c.length]![0] * ay, 0)) / 2;
+  };
+  const dentless = (q: Poly): boolean => {
+    const c = pointsOf(q);
+    const turns = c.map(([ax, ay], i) => {
+      const [bx, by] = c[(i + 1) % c.length]!;
+      const [cx, cy] = c[(i + 2) % c.length]!;
+      return (bx - ax) * (cy - by) - (by - ay) * (cx - bx);
+    });
+    return turns.every((t) => t > -1e-12) || turns.every((t) => t < 1e-12);
+  };
+  /** The corners of an asked shape that stand on the circle of radius `r`, as ways from the middle. */
+  const onCircle = (q: Poly, r: number): number[] => pointsOf(q).filter(([cx, cy]) => Math.abs(Math.hypot(cx - X, cy - Y) - r) < 1e-9).map(([cx, cy]) => Math.atan2(cy - Y, cx - X));
+  /** The turn between two ways, the short way round. */
+  const between = (a: number, b: number): number => Math.acos(Math.min(1, Math.max(-1, Math.cos(a - b))));
+
+  it('a whole disc that is met all round is asked of as four shapes with no dent, a quarter turn each, whatever the slices\' width', () => {
+    for (const rot of [0, 0.4]) {
+      for (const tol of [0, 0.05, 0.01, 0.002]) {
+        const { cutter, asked } = asking();
+        cutParts(cutter, tol, 'disc', X, Y, R, R, rot);
+        expect(asked, `tol ${tol}`).toHaveLength(4);
+        let slices = 0;
+        for (const q of asked) {
+          expect(dentless(q)).toBe(true);
+          const rim = onCircle(q, R);
+          expect(rim).toHaveLength(q.length / 2 - 1);
+          expect(between(rim[0]!, rim[rim.length - 1]!)).toBeCloseTo(Math.PI / 2, 9);
+          slices += rim.length - 1;
+        }
+        // Together they are the disc within its straight rim, once: so many even slices, each a triangle from the middle.
+        const each = (Math.PI * 2) / slices;
+        expect(asked.reduce((sum, q) => sum + groundOf(q), 0)).toBeCloseTo(slices * 0.5 * R * R * Math.sin(each), 9);
+      }
+    }
+  });
+
+  it('a part of a disc: the slices are even, as few as are no wider than an eighth of half a turn, and no shape asked of is wider than a quarter turn', () => {
+    for (const half of [0.1, Math.PI / 16, 1, Math.PI / 2, 2.5]) {
+      const { cutter, asked } = asking();
+      cutParts(cutter, 0, 'sector', X, Y, R, R, 0.4, half, 0);
+      const widths = asked.flatMap((q) => {
+        const rim = onCircle(q, R);
+        return rim.slice(1).map((w, i) => between(w, rim[i]!));
+      });
+      const count = Math.max(1, Math.ceil((half * 2) / (Math.PI / 8) - 1e-9));
+      expect(widths, `half ${half}`).toHaveLength(count);
+      for (const w of widths) expect(w).toBeCloseTo((half * 2) / count, 9);
+      const most = Math.floor(Math.PI / 2 / ((half * 2) / count) + 1e-9);
+      // Each shape but the last holds as many slices as a quarter turn does.
+      expect(asked.map((q) => q.length / 2 - 2)).toEqual(Array.from({ length: Math.ceil(count / most) }, (_, i) => Math.min(most, count - i * most)));
+      for (const q of asked) expect(dentless(q)).toBe(true);
+    }
+  });
+
+  it('a ring: a shape asked of holds as many slices as leave its straight inner side within the length named of the inner circle, and no fewer', () => {
+    for (const inner of [0.2, 0.5, 0.9]) {
+      for (const tol of [0.05, 0.01, 0.002]) {
+        const { cutter, asked } = asking();
+        cutParts(cutter, tol, 'annulus', X, Y, R, R, 0.4, inner);
+        expect(asked.length).toBeGreaterThanOrEqual(4);
+        const held: number[] = [];
+        let each = 0;
+        for (const q of asked) {
+          expect(dentless(q)).toBe(true);
+          const rim = onCircle(q, R);
+          const inside = onCircle(q, R * inner);
+          expect(inside).toHaveLength(2);
+          expect(rim).toHaveLength(q.length / 2 - 2);
+          held.push(rim.length - 1);
+          each = between(rim[0]!, rim[1]!);
+          // Its inner side is straight between its two ends: off the inner circle by r (1 - cos(half its turn)) in its middle.
+          const wide = between(inside[0]!, inside[1]!);
+          expect(wide).toBeCloseTo(each * (rim.length - 1), 9);
+          expect(wide).toBeLessThanOrEqual(Math.PI / 2 + 1e-9);
+          expect(R * inner * (1 - Math.cos(wide / 2)), `inner ${inner} tol ${tol}`).toBeLessThanOrEqual(tol * (1 + 1e-9));
+        }
+        // No fewer: one slice more would lie further off than the length named, or be wider than a quarter turn. (One slice alone is always asked of.)
+        const most = Math.max(...held);
+        const more = each * (most + 1);
+        expect(more > Math.PI / 2 + 1e-9 || R * inner * (1 - Math.cos(more / 2)) > tol).toBe(true);
+        expect(held.filter((n) => n !== most).length).toBeLessThanOrEqual(1);
+        // Together: the ring within its straight rims, once.
+        const slices = held.reduce((sum, n) => sum + n, 0);
+        const truly = slices * 0.5 * R * R * Math.sin(each) - held.reduce((sum, n) => sum + 0.5 * R * inner * R * inner * Math.sin(each * n), 0);
+        expect(asked.reduce((sum, q) => sum + groundOf(q), 0)).toBeCloseTo(truly, 9);
+      }
+    }
+    // With no length named, the inner side of every shape is one slice's.
+    const { cutter, asked } = asking();
+    cutParts(cutter, 0, 'annulus', X, Y, R, R, 0.4, 0.5);
+    expect(asked).toHaveLength(16);
+  });
+
+  it('a slice that only its outer side moved out to the circle is met by is laid whole and straight, and the rest as one true sector', () => {
+    // The hole begins beyond the circle and short of where the slices' outer sides, moved out, reach (r / cos(a sixteenth of half a turn)).
+    const pieces = cutParts(lessOf([[-1, 0, -(X + R * 1.01)]]), 0, 'disc', X, Y, R, R, 0)!;
+    expect(pieces.map((q) => q.shape)).toEqual(['tri', 'tri', 'sector']);
+    const [a, b, sector] = pieces as [typeof pieces[number], typeof pieces[number], typeof pieces[number]];
+    expect(Math.abs(a.sx * a.sy) / 2).toBeCloseTo(0.5 * R * R * Math.sin(Math.PI / 8), 9);
+    expect(Math.abs(b.sx * b.sy) / 2).toBeCloseTo(0.5 * R * R * Math.sin(Math.PI / 8), 9);
+    expect([sector.x, sector.y, sector.sx, sector.sy, sector.p1]).toEqual([X, Y, R, R, 0]);
+    expect(sector.p0).toBeCloseTo((Math.PI * 7) / 8, 9);
+    expect(Math.cos(sector.rot)).toBeCloseTo(-1, 9);
   });
 });
