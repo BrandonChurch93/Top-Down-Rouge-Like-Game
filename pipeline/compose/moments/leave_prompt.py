@@ -13,7 +13,7 @@ under the library's own and no word under its Text size.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))       # pipeline/compose/, for lower.py
-import lower
+import legend, lower
 
 WHY = ('the module\'s own order (the spare padding, then the width, then the head\'s rule) run for the room under the head, not for the '
        'room under the banner\'s place.')
@@ -29,9 +29,21 @@ BANNER_WHY = ('the Pause under the prompt as it stands under that banner, the pr
               'banner\'s place; the banner where the Pause holds it (P2C-193 (d)).')
 
 
+# THE KEY LEGEND UNDER THE PROMPT (the keeper's row O3076; pipeline/compose/legend.py, where the fault and the cure are
+# written), laid Dec 11, 2026: every moment of this file is laid with the Pause's legend naming the prompt's own Cancel
+# beside the key that cancels it; where the planning's own file changes by that (the computer, a keyboard's caps), a
+# moment of the build's stands in its place for that window alone.
+LEGEND_WHY = ('the Pause under the prompt as its own module lays it, its legend\'s rows its own, the word beside the key that cancels '
+              'the prompt the word of the prompt\'s Cancel (the lead\'s word fr8r209).')
+
+
 def more(mod):
     import banner_room
-    return lower.moments(mod, WHY) + [dict(m, state=dict(m['state'], banner=m['banner'])) for m in banner_room.moments(mod, BANNER_WHY)]
+    low = lower.moments(mod, WHY)
+    # The carry pairs ONE moment of the build's with a planning's (CARRY.json `inPlace`), so the windows of the legend
+    # take the name the windows laid lower have, each file saying in its note which it is.
+    told = legend.moments(mod, LEGEND_WHY, mark=lower.MARK, taken={(m['of'], m['shapes'][0], m['text_scale']) for m in low})
+    return low + told + [dict(m, state=dict(m['state'], banner=m['banner'])) for m in banner_room.moments(mod, BANNER_WHY)]
 
 
 def under_banner(mod, S, m):
@@ -49,6 +61,10 @@ def under_banner(mod, S, m):
 
 
 def build(mod, S, m):
+    return legend.told(S, _build(mod, S, m))
+
+
+def _build(mod, S, m):
     if 'banner' in m and 'under' not in m: return under_banner(mod, S, dict(m, under=True))
     if 'lower' not in m: return mod.build(S, m)
     from dk.el import LayoutError

@@ -12,18 +12,25 @@ longer than the design box leaves room (lower.read, row O2659's measure). Nothin
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))       # pipeline/compose/, for banner_room.py
-import banner_room, lower
+import banner_room, legend, lower
 
 WHY = ('the Pause under the prompt as it stands under that banner, the prompt by the library\'s own rule over it, in the room under '
        'the banner; the banner where the Pause holds it (P2C-193 (d)).')
 
 
-def more(mod): return banner_room.moments(mod, WHY)
+# THE KEY LEGEND UNDER THE PROMPT (the keeper's row O3076; pipeline/compose/legend.py, where the fault and the cure are
+# written), laid Dec 11, 2026: every moment of this file is laid with the Pause's legend naming the prompt's own Cancel
+# beside the key that cancels it; where the planning's own file changes by that (the computer, a keyboard's caps), a
+# moment of the build's stands in its place for that window alone.
+LEGEND_WHY = ('the Pause under the prompt as its own module lays it, its legend\'s rows its own, the word beside the key that cancels '
+              'the prompt the word of the prompt\'s Cancel (the lead\'s word fr8r209).')
+
+
+def more(mod): return legend.moments(mod, LEGEND_WHY) + banner_room.moments(mod, WHY)
 
 
 def build(mod, S, m):
-    if 'banner' not in m: return mod.build(S, m)
-    return prompt_under(mod, S, m)
+    return legend.told(S, mod.build(S, m) if 'banner' not in m else prompt_under(mod, S, m))
 
 
 def prompt_under(mod, S, m):

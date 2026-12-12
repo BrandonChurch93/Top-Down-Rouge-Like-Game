@@ -1,5 +1,5 @@
 {
- "screen": "Leave prompt, leave_prompt",
+ "screen": "Leave prompt, leave_prompt_seal_clear_not_approved",
  "screen_id": "UI26",
  "shape": "computer",
  "proposals": [
@@ -1861,7 +1861,7 @@
      "scales": true
     },
     {
-     "name": "legend RESUME",
+     "name": "legend CANCEL",
      "box": [
       88.5,
       0.0,
@@ -1872,7 +1872,7 @@
      "size": 26,
      "scales": true,
      "align": "left",
-     "text_key": "run.pause.resume"
+     "text_key": "run.pause.leave_cancel"
     },
     {
      "name": "cap Enter",

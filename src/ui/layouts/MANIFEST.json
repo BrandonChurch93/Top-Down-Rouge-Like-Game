@@ -3232,16 +3232,22 @@
    "bytes": 34059
   },
   "leave_prompt/leave_prompt_computer.json": {
-   "sha256": "2468336345eb032feb1e7735583a08f20c68bb605ed71f10a4bbab8e7219fc90",
-   "bytes": 36092
+   "sha256": "3297f245b1cb1735432ce716528935f09c835c270a846ccf01c4062505e040ea",
+   "bytes": 36122,
+   "notApproved": true,
+   "inPlaceOf": "leave_prompt_seal_clear_not_approved_computer.json"
   },
   "leave_prompt/leave_prompt_computer_t125.json": {
-   "sha256": "d9079c6864897e9ca7542cd8e07d6aa8cac388223471a2b3bbc519aea8d535ac",
-   "bytes": 36367
+   "sha256": "46950caca1dba20d30e30feb2ecff62ffecb1bc5aaa7a4e3f219d2ae8b12aa16",
+   "bytes": 36397,
+   "notApproved": true,
+   "inPlaceOf": "leave_prompt_seal_clear_not_approved_computer_t125.json"
   },
   "leave_prompt/leave_prompt_computer_t150.json": {
-   "sha256": "425ec3cffd1fb293a7249cee2f5ee9d1dfb2b44ca95fd3f552c6733ed7022985",
-   "bytes": 36753
+   "sha256": "cf10311dad84d3d5fd10cc7d2f5d08c4730da11b149ebd7a6eae788933d9038f",
+   "bytes": 36783,
+   "notApproved": true,
+   "inPlaceOf": "leave_prompt_seal_clear_not_approved_computer_t150.json"
   },
   "leave_prompt/leave_prompt_ipad.json": {
    "sha256": "e8a1591957672739b090a399114de5aa87f226d865d80004dd14f7df3e102ef2",
@@ -3284,16 +3290,22 @@
    "inPlaceOf": "leave_prompt_seal_clear_not_approved_sideways_phone_t150.json"
   },
   "end_run_confirm/end_run_confirm_computer.json": {
-   "sha256": "5dc945f01b5e9704e94b46f382c83a53b9cc7beadb9e1e4bbca9a27bf3b01874",
-   "bytes": 34823
+   "sha256": "52778bbe407d161edc82fe6c1522ecfd7036d3e2ffc8b52e1ead401d7d9e6b0c",
+   "bytes": 34856,
+   "notApproved": true,
+   "inPlaceOf": "end_run_confirm_legend_cancel_not_approved_computer.json"
   },
   "end_run_confirm/end_run_confirm_computer_t125.json": {
-   "sha256": "783e384a4f1902038a6a311c64c13f02ad05721376709d934b0c70e8bdd14a15",
-   "bytes": 35213
+   "sha256": "69506e7373e6869b9644944b17ded3f6717602e2772fa7947898f8fd4d472f58",
+   "bytes": 35246,
+   "notApproved": true,
+   "inPlaceOf": "end_run_confirm_legend_cancel_not_approved_computer_t125.json"
   },
   "end_run_confirm/end_run_confirm_computer_t150.json": {
-   "sha256": "9971d6ef652b497ee5eaf59a65c05adaf71dc282c26ff223a3d1a5e34d1422ce",
-   "bytes": 35543
+   "sha256": "61dd2285849217cd6ba0f4e2ad2f14a350b34c3152a07b12038620afcef20476",
+   "bytes": 35576,
+   "notApproved": true,
+   "inPlaceOf": "end_run_confirm_legend_cancel_not_approved_computer_t150.json"
   },
   "end_run_confirm/end_run_confirm_ipad.json": {
    "sha256": "d9303fa4f1b2d4607e415cebc3fc07ad2ec9e84550eaedc46bc522de5685f35d",
@@ -3332,16 +3344,22 @@
    "bytes": 31400
   },
   "restart_confirm/restart_confirm_computer.json": {
-   "sha256": "b16747d85db02789057461444dfc122de8e2eef859a0923eda5ae815dcf94f55",
-   "bytes": 34766
+   "sha256": "6950cd789ef2665c0f5f325f9fc84d01e53c2fd7b7b875150aad4ad2d7589617",
+   "bytes": 34799,
+   "notApproved": true,
+   "inPlaceOf": "restart_confirm_legend_cancel_not_approved_computer.json"
   },
   "restart_confirm/restart_confirm_computer_t125.json": {
-   "sha256": "a0e46b4838c0b8565ffcc9bc0741b1bd55967444d639b93c5e9864790140b3b1",
-   "bytes": 35157
+   "sha256": "49ed8d3daf0c926a3cc5a7bdebfc737ed1ec49b82a9cf487ada4feefb5f66093",
+   "bytes": 35190,
+   "notApproved": true,
+   "inPlaceOf": "restart_confirm_legend_cancel_not_approved_computer_t125.json"
   },
   "restart_confirm/restart_confirm_computer_t150.json": {
-   "sha256": "c3a697a5a652dea3ffb60656eee35d06d65164b4d3c1e593a83319d62aa70367",
-   "bytes": 35487
+   "sha256": "674552848fd5587e26d6592844f792e282987c52b1875c3c01eae3ea6007c43f",
+   "bytes": 35520,
+   "notApproved": true,
+   "inPlaceOf": "restart_confirm_legend_cancel_not_approved_computer_t150.json"
   },
   "restart_confirm/restart_confirm_ipad.json": {
    "sha256": "877ea6ed6ad5747fad6d1d27c44f4a71f8cbfe8581cfe3967acc223bdf58e8a3",
@@ -7124,18 +7142,18 @@
    "notApproved": true
   },
   "leave_prompt/cannot_save_leave_prompt_not_approved_computer.json": {
-   "sha256": "4774348a3118600c55e735c3547e732d945f35c422f87ab9c4a18e13d0a0eee1",
-   "bytes": 37008,
+   "sha256": "4dd6ce130ffcbcb5024ac15def2c6a2b20e51861baed73ade24479698ee08848",
+   "bytes": 37014,
    "notApproved": true
   },
   "leave_prompt/cannot_save_leave_prompt_not_approved_computer_t125.json": {
-   "sha256": "76b11bf9c566b6d61ca13c39c8cd1070a5ab5c2ca13c40faf436e8b32358628c",
-   "bytes": 35495,
+   "sha256": "1aae701a8e69c8c271812b6bb562c199ccb70e8de74ce20e8292d55ac9ac2901",
+   "bytes": 35501,
    "notApproved": true
   },
   "leave_prompt/cannot_save_leave_prompt_not_approved_computer_t150.json": {
-   "sha256": "a4681a120a2c341e236dd34f80b95099f4e27b9b28e8753834f8cd8c37827883",
-   "bytes": 35755,
+   "sha256": "cefbe6d51f411a712ef2bef55afe787347d813010c1e3d583cce2656a70c8017",
+   "bytes": 35761,
    "notApproved": true
   },
   "leave_prompt/cannot_save_leave_prompt_not_approved_ipad.json": {
@@ -7184,18 +7202,18 @@
    "notApproved": true
   },
   "leave_prompt/other_tab_leave_prompt_not_approved_computer.json": {
-   "sha256": "84428917ad2ff699f6bfb4386a34e5b145deccadcfd35c781ecc436d0e0a9e99",
-   "bytes": 36704,
+   "sha256": "148bdf7279baee274260d168d0e59503844475d044175416292dc0984a73240e",
+   "bytes": 36710,
    "notApproved": true
   },
   "leave_prompt/other_tab_leave_prompt_not_approved_computer_t125.json": {
-   "sha256": "50355a88ef742f1e53474be1e47cb18adc5b5a99f782b00d4100ce94afbe521d",
-   "bytes": 35191,
+   "sha256": "6bf7b9ed4c23dd0bb5407d17f3af24e3b2de9c2c76cc2f7346faa3d8a7aa947f",
+   "bytes": 35197,
    "notApproved": true
   },
   "leave_prompt/other_tab_leave_prompt_not_approved_computer_t150.json": {
-   "sha256": "a6234b3042e156b57a20326d5d8faced2d7cd1000dcd9018fcea2de55934166f",
-   "bytes": 35451,
+   "sha256": "309838876f4fa1fd02fc9d576921a7e7f0aab7647c49c58279874420d56bdf6a",
+   "bytes": 35457,
    "notApproved": true
   },
   "leave_prompt/other_tab_leave_prompt_not_approved_ipad.json": {
@@ -7244,18 +7262,18 @@
    "notApproved": true
   },
   "end_run_confirm/cannot_save_end_run_confirm_not_approved_computer.json": {
-   "sha256": "93b57180301ba6aa76705d6813625cdc21ea119c54c509d388b42cff8688b591",
-   "bytes": 35771,
+   "sha256": "d18ca1f05431369b562079bfbc3625689dea2928ce6095bcbc2c50e12482c87f",
+   "bytes": 35777,
    "notApproved": true
   },
   "end_run_confirm/cannot_save_end_run_confirm_not_approved_computer_t125.json": {
-   "sha256": "cd3625fd971312c915486fcb216dea84bfec7a47dd17458cb2c08730d9f91e0d",
-   "bytes": 34356,
+   "sha256": "d3bcb4e4c8d01b9bebdfbc4741205a4effde0b2b4ad8e30e10e3d2f2f70f5953",
+   "bytes": 34362,
    "notApproved": true
   },
   "end_run_confirm/cannot_save_end_run_confirm_not_approved_computer_t150.json": {
-   "sha256": "3294f20724c192040f0fdac8b61499b2143233f49c9811719b6871737f256642",
-   "bytes": 34670,
+   "sha256": "fcaa03533ab0bbef427d99012583ad90906345908beac85565633a389c9b708e",
+   "bytes": 34676,
    "notApproved": true
   },
   "end_run_confirm/cannot_save_end_run_confirm_not_approved_ipad.json": {
@@ -7304,18 +7322,18 @@
    "notApproved": true
   },
   "end_run_confirm/other_tab_end_run_confirm_not_approved_computer.json": {
-   "sha256": "5c9b4a5601e978c821532fa325ae2bfa5544517df75ea1ea7a068555b9ac0031",
-   "bytes": 35467,
+   "sha256": "dfc637968939b80d1cb02aa11d82a4ef00788e9ffa8c20cf1b79bd2c382d25aa",
+   "bytes": 35473,
    "notApproved": true
   },
   "end_run_confirm/other_tab_end_run_confirm_not_approved_computer_t125.json": {
-   "sha256": "f4ff85448b861794cdc761d954d458802c6e6096a8dffac1a7d27a8fe10333d3",
-   "bytes": 34052,
+   "sha256": "4fc6049506f451a9169988ce324ae37de34cf906c8d6cb11df2bd542428ce3d7",
+   "bytes": 34058,
    "notApproved": true
   },
   "end_run_confirm/other_tab_end_run_confirm_not_approved_computer_t150.json": {
-   "sha256": "92c520d90d6cf9edd6b13eb85d5742cb58bdbe2fd31587687b68f8f620195f3d",
-   "bytes": 34366,
+   "sha256": "e20fdd26ac1d6e9a071a0ea59b1c14c17f3d83f16cc77ed9ca77c1ecd518a468",
+   "bytes": 34372,
    "notApproved": true
   },
   "end_run_confirm/other_tab_end_run_confirm_not_approved_ipad.json": {
@@ -7364,18 +7382,18 @@
    "notApproved": true
   },
   "restart_confirm/cannot_save_restart_confirm_not_approved_computer.json": {
-   "sha256": "0ca73ac2ce2bb26167777fe0f10a0bcfadc2ed78d2cc70c53c131f8a103360d5",
-   "bytes": 35714,
+   "sha256": "109b33059df4eedfff3858a66a0889e047521037eeb86acf073446677efa118c",
+   "bytes": 35720,
    "notApproved": true
   },
   "restart_confirm/cannot_save_restart_confirm_not_approved_computer_t125.json": {
-   "sha256": "75010f34b984e9b1cd02e276bbd7f12da5f3d6cd5a5a27733c402648eae8fafb",
-   "bytes": 34300,
+   "sha256": "c9c4b3cc0a0fb8abfa81b2b4c081604db73485a9e4fe356b2b0c1287a1a86327",
+   "bytes": 34306,
    "notApproved": true
   },
   "restart_confirm/cannot_save_restart_confirm_not_approved_computer_t150.json": {
-   "sha256": "96d33dcdab3b878193f00efb178dd767034a952bbee94e511b25b7dd598467e9",
-   "bytes": 34614,
+   "sha256": "d166561fd50f583fd2d3ed1f0e36e550d9c2ed04f53a23fd1a5cb1066e0ae56e",
+   "bytes": 34620,
    "notApproved": true
   },
   "restart_confirm/cannot_save_restart_confirm_not_approved_ipad.json": {
@@ -7424,18 +7442,18 @@
    "notApproved": true
   },
   "restart_confirm/other_tab_restart_confirm_not_approved_computer.json": {
-   "sha256": "6bedde75a83c4b21ab39ffab2ae390fdc4c605e8fce7e8b850600a61d2aaf979",
-   "bytes": 35410,
+   "sha256": "0df76c41995c09bca131c89d61edb55dc5548ad9453f35d57537eab49b42d545",
+   "bytes": 35416,
    "notApproved": true
   },
   "restart_confirm/other_tab_restart_confirm_not_approved_computer_t125.json": {
-   "sha256": "7086d7b08be1048e62fd5542cdb31dbb6095ba85c4c3f9b3c8cb388598ff39a5",
-   "bytes": 33996,
+   "sha256": "9d106747703ff93d2416a70f3fe78669b97867fae8a8f7f6beeed464ac4d1eeb",
+   "bytes": 34002,
    "notApproved": true
   },
   "restart_confirm/other_tab_restart_confirm_not_approved_computer_t150.json": {
-   "sha256": "895e7a03b11c74ebd53e20edb1539f49249b46fb272245c1f76e7285652fb333",
-   "bytes": 34310,
+   "sha256": "91782d4e1cc96245a03f701552340555243d946cc4175a6f49e7349e072bdade",
+   "bytes": 34316,
    "notApproved": true
   },
   "restart_confirm/other_tab_restart_confirm_not_approved_ipad.json": {

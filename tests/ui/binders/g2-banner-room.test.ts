@@ -229,7 +229,11 @@ describe('the room under the save\'s banner on the Pause, the prompts over it, t
   });
 
   it('6. nothing hops when a prompt opens, in the files: a prompt under the banner holds every piece of the Pause of that room where the Pause holds it, and the banner in the same box with the same words', () => {
-    const told = (list: LayoutElement[]): string[] => placed(list).map(({ el, box }) => `${el.name} ${el.part ?? ''} ${box.join(' ')}`);
+    // Row O3076: under a prompt the one bare word of the Pause's key legend that says RESUME says the prompts' Cancel, in the
+    // same box (pipeline/compose/legend.py; tests/ui/binders/g2-legend-under-prompt.test.ts holds the word): a piece is told
+    // by its text key where it has one, that word by the Cancel's.
+    const wordOf = (el: LayoutElement): string => (el.part === undefined && el.text_key === 'run.pause.resume' ? 'run.pause.leave_cancel' : el.text_key ?? el.name);
+    const told = (list: LayoutElement[]): string[] => placed(list).map(({ el, box }) => `${wordOf(el)} ${el.part ?? ''} ${box.join(' ')}`);
     const prompts = UNDER.filter((c) => c.screen !== PAUSE && ofThePause(c.screen));
     expect(new Set(prompts.map((c) => c.screen)).size).toBe(PROMPTS.length);
     const faults: string[] = [];
