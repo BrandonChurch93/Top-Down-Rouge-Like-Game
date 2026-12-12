@@ -1,5 +1,35 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 3:34 PM MT, Dec 12: picks 1463 to 1470; eleven lots and hand-ins in since 3:18 PM; the page of rev 314, its first script written
+
+REV 314, WHERE IT STANDS (MEASURED by the build's own script; NOT pushed): the store closed at 3:03 PM MT (3,395 rows, 1,316 open, 28 closed, ten opened again, 17 new, eight moved). The first script of the page chain is written and runs to its end with its checks (27 keys). Whole npm test NOT RUN (no whole run for a rev of the list alone). Free disk 10,029 MB (MEASURED, `df -m`, 3:34 PM MT).
+
+TWO FAULTS OF MINE, FOUND BEFORE THE PUSH AND MENDED:
+- The store's line on row O1685 said that eleven of the 17 new rows are ordered by the lead's mail of 2:23 PM MT. MEASURED by script: FOURTEEN rows quote that mail, by eleven of its lines (his F is four rows); O3381, O3383 and O3385 stand on their finder's line. The line is mended in the store (the store before it is kept beside it).
+- My note said the closes of rows O1795 and O1829 name the mark of the first ten minutes. They do not. MEASURED instead on the stores: both stand among the marked in rev 308 and among the closed in rev 309. They open again in rev 314 without the mark; whether they take it again is asked of the lead in the hand-in.
+
+PICKS of the keeper since 3:18 PM MT (RULE 24 (1); each by HIGH mail with its file attached):
+- 1463, floor reader 5: LOT AFV, seven finds read against the ledger before a row is laid. Plan line: the lead's word, read the ledger of the round first. IN at 3:29 PM MT, mended by him at 3:31 PM MT (md5 4bf08741): WHOLE 3, IN PART 3, NONE 1; drafts 4.
+- 1464, floor reader 10: LOT AFW, 20 test files for twelve marked rows, to ride on 02dfdff035c829feb1a1b9021385ca3a125d15e6 and read. Plan line: the lead's pm273.
+- 1465, the sample mapper: LOT AFX, to judge floor reader 10's LOT AFA, the lines not run under the ten closes the lead opened again. Plan line: the lead's kp67. IN at 3:28 PM MT (md5 e5b4e856): the close may stand again 1 (O2897), stays 7, to the lead 2.
+- 1466, floor reader 1: LOT AFY, the built page of 02dfdff0 on a new save, Level 1, without the Pause and the Settings: the reach of seven new rows in the first ten minutes, and the parts of sixteen marked rows that an earlier ride left. Plan line: the lead's pm190 and pm311. Reason: he asked a lot that needs neither held screen.
+- 1467, floor reader 8: LOT AFZ, the words of my store he asked, and eight finds read against the ledger. Plan line: the lead's word, read the ledger of the round first.
+- 1468, the sample mapper: LOT AGA, to judge floor reader 8's LOT AFR (the thirteen closes the audit reads as UNKNOWN) and floor reader 1's second part of LOT AEQ. Plan line: the lead's pm268 (1).
+- 1469, floor reader 5: LOT AGB, to judge floor reader 3's LOT AFP (30 test files ridden on 02dfdff0). Plan line: the lead's pm268 (1) and kp49.
+- 1470, floor reader 3: LOT AGC, the 23 test files under the thirteen closes the audit reads as UNKNOWN, to ride on 02dfdff0. Plan line: the lead's pm273.
+
+IN SINCE 3:18 PM MT, each kept as a file and for rev 315 (every count its sender's, STATED):
+- Floor reader 1, 3:24 PM: the second part of LOT AEQ: two page checks hold (O3168, O1239), one holds a part (O3254), one seen by the page's door alone (O2783), six not run by him.
+- Floor reader 8, 3:24 PM: LOT AFR: stands closed 7, opens again 1 (O2832), unknown still 5; six lines drafted for the lead.
+- Floor reader 3, 3:30 PM: LOT AFU: 18 files ridden, 649 passed, no red; 2 not run for the tree; close (a) 10, stays 7, not run 1.
+- Floor reader 6, 3:33 PM: LOT AFH, chains 1 and 2: 60 files at exit 0; 1,000 passed, 5 expected fails, no red.
+- The elites' builder, 3:30 PM: row O2796, 371a610c442936028fbf64bcaf26fd547f884907, not under main.
+- The scene's builder, 3:32 PM: row O2865 handed to the lead, dc274ad2b56e76899f1896fcc973d81a86505c46, not under main.
+- The scaffold's builder, 3:32 PM: row O3198 taken up, not ridden; one line he cannot place (a Result at the purse's bound), mine to read against the ledger.
+- The boss roles' builder, 3:32 PM: row O1467, his part on bd9df8aece45782863a879ef85049ffd1d92d20d, not under main.
+
+NOT DONE: rev 314 is not pushed; nothing above is laid on the page; the judge of floor reader 6's sheet of LOT AFH is not dealt yet.
+
 ## 3:18 PM MT, Dec 12: picks 1456 to 1462; ten lots and hand-ins in since 3:05 PM; the page of rev 314 being written
 
 REV 314, WHERE IT STANDS (MEASURED by the build's own script, the store closed at 3:03 PM MT; NOT pushed): as in the entry below (3,395 rows, 1,316 open, 28 closed, ten opened again, 17 new, eight moved). The page chain is being written from that store. Whole npm test NOT RUN (no whole run for a rev of the list alone). Free disk 10,080 MB (MEASURED, `df -m`, 3:18 PM MT).
