@@ -5,6 +5,35 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O3323: A BODY IN ITS ICE KEEPS ITS SIDE; AND THE KEEPER'S LOT SR, MEASURED (the lead's sc223, sc224; the keeper's lot of Dec 12, 1:42 AM MT; rule 24; written Saturday Dec 12, 3:44 AM, 2026 MT)
+
+Free 2242 MB when written. My list: 123 lines, md5 ea39a4322d71999e5aa8e1526b5580ce (tests/world/bodies/big added on the prober's line for the one file).
+
+### O3323 (the lead's sc223 (1): "a body held by a Freeze keeps the side it showed on the step the Freeze took hold, until the step it thaws; a root does not hold the side")
+
+- THE HEAD: local held-side-cure over main e6621f0f, three commits: RED 0adb445ed6958514af9176351818c32c86384b42, CURE e73ae0ca9b0c6fca9d4dd526a521008dd8f2beae, this REPORT.
+- THE RED is not mine: tests/world/bodies/big/held-side.test.ts is the giants' painter's (77 lines), taken byte for byte by its own id 8a511c2e from his commit e5d4a0876104df6fcdde424c8bdb240ae871592b; it stays his, his line is not under mine (sc224 (a); his yes of 2:53 AM).
+- MEASURED before the cure, the file alone, twice: exit 1, 5 failed of 10, all at its l.72 (giant, boss, namedElite, elite, regular). His count on his head: 5 of 10. The same.
+- THE CURE: src/scenes/level/bodies.ts l.796 to l.805 (10 lines in): a body shown as frozen (m.frozen, l.730) runs none of the rules of the side: neither the turn to the rider nor a wind-up's aim (l.810). A plain stun and a root turn as before.
+- MEASURED after, each file alone, once, exit 0: held-side 10 of 10; of tests/scenes/level/: turn-keeps-face 1 of 1, flip-none 4 of 4, enemy-mirror 12 of 12, enemy-aim 4 of 4, seam-bodies 11 of 11, thawed 6 of 6, ice-of-a-body 3 of 3, dead-frozen 2 of 2, status 8 of 8. npx tsc --noEmit exit 0, 0 lines.
+- WHAT A PLAYER SEES: a body caught in a Freeze stands in its ice looking the way it looked when the ice took it, however the rider rides around it; when the ice breaks it may turn at once.
+- NOT RUN: every other test, a build, a page, a picture, a real card. NOT COVERED by the test (its maker's word): a lord, a body with a told way, a helper, a plain stun, a root.
+- MANIFEST, rides, pictures: none touched; no stored ride run. STATED: the side is the scene's alone, no rule of the game reads it.
+- PICKS: (1) the step the ice first stands turns nothing either (the ice's first picture shows the side of the picture before). Undo: ask m.frozenSince !== now at l.805. (2) The turn's hold is not begun anew at the thaw. Undo: m.turnedAt = now where thawAt is set.
+
+### LOT SR, all on main e6621f0f (no head of its own; said to the keeper Dec 12, 2:13 AM and 3:09 AM)
+
+- O2716, MEASURED: tests/scenes/level/warm-stencil.test.ts 4 of 4, turn-keeps-face.test.ts 1 of 1. node tools/build.mjs exit 0, free 2401 before, 2244 after, the lowest of the build. The page check (node tests/ui/programs-page-check.mjs --ride=la1-1-all-seed-0 --window=wide --firsts=judged): EXIT 1, red on purpose by its strict setting, 39332 of 39332 steps, small copy 240 by 135, software card; log /tmp/lot2/sr-check.log (FAIL at l.163, l.222). Its red: at step 1, screen hud, 3 questions of the card first asked inside the ride (stencilFunc EQUAL 0, stencilFunc EQUAL 1, stencilOp KEEP KEEP DECR), that picture 400 ms against 17. PASS: no program made inside the ride. Told (l.176): step 5770, 1 frame and 2 stores of 128 by 128, 182 ms against 15.
+- THE THREE FIRSTS AT STEP 1 (the lead's sc223 (3)): STATED by reading: the scene holds no mask and asks none of the three; src/ui/paint.ts l.1080, l.1104, l.1105 hold masks of the engine. Named to the screens' builder Dec 12, 2:14 AM. I build nothing for them.
+- STEP 5770, A SCRATCH'S FIGURES (out/work/scene/cone-small.mjs, not of the repo, no proof of a row): three plain rides on the same small copy read median 17.5, 17.4, 18.0 ms; step 5770 (the ground's cap first made) 50.3, 49.5, 45.3; step 5771 (nothing made) 58.3, 50.9, 66.8; step 6148 (made again) 30.9, 28.4, 31.2; 4, 4, 5 pictures a ride over 60 ms with nothing made, at other steps each ride (up to 126). The 182 did not come again; why it stood once is UNKNOWN. A real card: NOT MEASURED.
+- TWO JOBS OF MINE THAT PROVE NOTHING: the first ride of that tool was VOID by my fault (it rode 1920 by 1080 and wrote a false size); the second timed each draw of three steps and slowed them by that timing. No figure of either is used.
+- PICK CHANGED: no guard on the count of the cap's makes (it is made and dropped by the lead's order, src/scenes/level/ground-cap.ts l.1 to l.19). NOT BUILT, my next: the cap first made and first drawn in the warm picture before the ride, red first, steps 5770 and 5771 measured again; if they do not drop I say so and build no more. Undo: nothing built.
+- O760, MEASURED each alone, exit 0: lord-props 9 of 9, lord-figures 5 of 5, pike-row-box 4 of 4, lord-bolt-line-listed 42 of 42, mark-line 11 of 11. LEFT: stills (they wait on the look sample); a stale word at src/scenes/level/lord-props.ts l.16, mended with the next head that touches the file.
+- O1282, MEASURED each alone, exit 0: muzzle 3 of 3, rider-mutation 4 of 4, mark-over 4 of 4, arena-wall 3 of 3. LEFT: frame time on a real card, UNKNOWN on this seat.
+- O1265: struck by the keeper (2:05 AM); nothing spent.
+- O3295 (sc223 (2)): nothing to build; the measure is ridden again once the eighth is main.
+- O665's ride with packs: NOT RUN (no packs on this seat).
+
 ## R181'S CURE, THREE WORKING PICTURES, TWO ROWS TO CLOSE (the lead's sc70, sc71, sc72; rule 24; written Friday Dec 11, 1:26 PM, 2026 MT)
 
 Main 567ee9a4. This head brings the record alone, over b3c4ac56.
