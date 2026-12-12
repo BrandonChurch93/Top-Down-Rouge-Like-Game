@@ -324,6 +324,22 @@ try {
     if (w.outside.length) failed = true;
     await w.context.close();
   }
+  if (typeof a.shotscan === 'string') {
+    // --shotscan 600,9000 [--level 1.6]: a SEARCH, no picture: rides the first window's run and says, shooter by shooter (the body of the data that loosed
+    // each missile, dev.ts watchShots), the ticks its missiles first stood live; <out>/shotscan-<window>.json holds every one. For a strip of a shot by --keys.
+    const [from, to] = a.shotscan.split(',').map(Number);
+    const w = await open(names[0]);
+    let got = null;
+    for (let t = from; t <= to; t += 600) got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [Math.min(t, to)]);
+    if (!got || got.tick < to) got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [to]);
+    const begun = await w.page.evaluate(() => window.effectsDev.shotsBegun());
+    const by = new Map();
+    for (const b of begun) { const k = `${b.body || 'no shooter'} r ${b.r}`; by.set(k, [...(by.get(k) ?? []), b.tick]); }
+    console.log(`effects still: the ride stands at tick ${got.tick} (${got.end}), ${got.enemies} bodies`);
+    for (const [k, ticks] of by) console.log(`effects still: ${k}: ${ticks.length} missiles, first live at ${[...new Set(ticks)].slice(0, 12).join(' ')}, last ${[...new Set(ticks)].slice(-6).join(' ')}`);
+    writeFileSync(at(`${OUT}/shotscan-${names[0]}.json`), JSON.stringify({ window: names[0], seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[names[0]] ?? null, from, to, end: got.end, tick: got.tick, begun }, null, 1) + '\n');
+    await w.context.close();
+  }
   if (typeof a.shapes === 'string') {
     // --shapes 600,15000: rides the wide window's run and says, weapon by weapon, the ticks its shapes began at
     const [from, to] = a.shapes.split(',').map(Number);
@@ -2128,6 +2144,12 @@ try {
     // --keeplooks fireball,comet_flail: the shapes of those looks too are written beside each still as the scene lists them (shapesListed: the look, the size in L, the
     // place in the picture's own px): a strip of a weapon the RIDE ITSELF fires (--starter), with nothing laid by the page (--bare and any key word), reads its circle from them
     const keepLooks = typeof a.keeplooks === 'string' ? a.keeplooks.split(',') : [];
+    // --keepshots: the missiles in flight too are written beside each still as the scene lists them (dev.ts, shotsListed: the ground place of each head in the picture's
+    // own px, its radius in L, its way, the way flown and whose missile the scene says it is, WorldItem.by): a strip of an enemy's shot of the RIDE ITSELF reads its place
+    // from them. --noshots with it: the same ride and pictures WITHOUT the missiles (dev.ts, shotsHide; <...>-noshots.png): the still a script sets beside the first to
+    // find the shot's own paint on the DRAWN picture.
+    const keepShots = a.keepshots === true || a.keepshots === 'true';
+    const hideShots = keepShots && (a.noshots === true || a.noshots === 'true');
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
@@ -2137,6 +2159,7 @@ try {
       const keysReduce = a.scenereduce === true || a.scenereduce === 'true';
       const keysFlashing = typeof a.flashing === 'string' ? a.flashing : null;
       if (keysReduce || keysFlashing) await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [keysReduce, keysFlashing]);
+      if (hideShots) await w.page.evaluate(() => window.effectsDev.shotsHide(true));
       const said = [];
       for (const l of lays) {
         const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [l.tick]);
@@ -2155,15 +2178,15 @@ try {
           : await w.page.evaluate(([f]) => window.effectsDev.flashHere(f), [[l.what]]);
         for (const k of l.after ?? after) {
           await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [l.tick + k]);
-          const shot = await w.page.evaluate(() => { window.effectsDev.show(0); return { url: window.effectsDev.png(0), rider: window.effectsDev.riderNow(), shapes: window.effectsDev.shapesListed(), bodies: window.effectsDev.bodies() }; });
-          const file = `${OUT}/keys-${name}-t${l.tick}-${l.what}-a${k}${bare ? '-bare' : ''}.png`;
+          const shot = await w.page.evaluate(() => { window.effectsDev.show(0); return { url: window.effectsDev.png(0), rider: window.effectsDev.riderNow(), shapes: window.effectsDev.shapesListed(), bodies: window.effectsDev.bodies(), shots: window.effectsDev.shotsListed() }; });
+          const file = `${OUT}/keys-${name}-t${l.tick}-${l.what}-a${k}${bare ? '-bare' : ''}${hideShots ? '-noshots' : ''}.png`;
           const bytes = pngBytes(shot.url);
           writeFileSync(at(file), bytes);
-          said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width: w.width, height: w.height, tick: l.tick + k, laidAt: l.tick, what: l.what, after: k, bare, riderAtLay: at0, rider: shot.rider, laid, shapes: shot.shapes.filter((x) => String(x.look ?? '').startsWith('mutation_') || keepLooks.includes(String(x.look ?? ''))), bodies: shot.bodies });
+          said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width: w.width, height: w.height, tick: l.tick + k, laidAt: l.tick, what: l.what, after: k, bare, riderAtLay: at0, rider: shot.rider, laid, shapes: shot.shapes.filter((x) => String(x.look ?? '').startsWith('mutation_') || keepLooks.includes(String(x.look ?? ''))), bodies: shot.bodies, ...(keepShots ? { shots: shot.shots, noShots: hideShots } : {}) });
           console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${l.tick + k}`);
         }
       }
-      writeFileSync(at(`${OUT}/keys-${name}${bare ? '-bare' : ''}.json`), JSON.stringify({ seed, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, by: bare ? 'nothing laid' : 'the dev page, into a copy of the list of shapes: no ride reaches the stages; the bodies are not moved and nobody is frozen', stills: said }, null, 1) + '\n');
+      writeFileSync(at(`${OUT}/keys-${name}${bare ? '-bare' : ''}${hideShots ? '-noshots' : ''}.json`), JSON.stringify({ seed, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, by: bare ? 'nothing laid' : 'the dev page, into a copy of the list of shapes: no ride reaches the stages; the bodies are not moved and nobody is frozen', stills: said }, null, 1) + '\n');
       await w.context.close();
     }
   }
