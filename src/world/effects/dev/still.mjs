@@ -353,6 +353,8 @@ try {
     const by = new Map();
     for (const b of got.begun) { const k = `${b.weapon} ${b.form} ${b.kind} ${b.phase}`; by.set(k, [...(by.get(k) ?? []), b.tick]); }
     for (const [k, ticks] of by) console.log(`effects still: ${k}: ${ticks.length} begun, first ${ticks.slice(0, 4).join(' ')}, last ${ticks.slice(-6).join(' ')}`);
+    // every shape begun, whole (the lines above say only the first and the last of each): a tick is found for each window from it
+    writeFileSync(at(`${OUT}/shapescan-${names[0]}.json`), JSON.stringify({ window: names[0], seed, from, to, build: got.build, begun: got.begun }, null, 1) + '\n');
     await w.context.close();
   } else if (a.rings) {
     // a chest's ring is larger by the scene's own share: read of its stand-in style, typed nowhere here

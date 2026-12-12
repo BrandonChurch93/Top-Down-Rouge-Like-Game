@@ -9,11 +9,12 @@ as the starter. THE CONTROL is the same ride with the Bell's shapes painted by n
 hand of the dev page on the PAINT alone; the ride, the hits and the scene's list are the same.
 
 TWO HANDS, run from the repository's root:
-  python3 assets-src/fx-bell/bell_words_strip.py stills <on|reduced|off> --as <commit> [--mute]
-      the tick before the peal, its ticks and the tick after, into out/work/bell-words/<word>[-mute]. Refuses a tree
+  python3 assets-src/fx-bell/bell_words_strip.py stills <on|reduced|off> --as <commit> [--mute] [--window <name>]
+      the tick before the peal, its ticks and the tick after, into out/work/bell-words/<word>[-mute] (another window
+      than the computer's: out/work/bell-words-<window>/..., its cut the computer's by the px a L of the two). Refuses a tree
       whose src/ is not that of the commit named, and a disk under the lead's line. Removes the job's own copy of the
       pack and of the page (<folder>/assets, <folder>/.vite: named to the prober before the job). Writes HEAD.json.
-  python3 assets-src/fx-bell/bell_words_strip.py sheet --main <sha> [--look] [--faults ...]
+  python3 assets-src/fx-bell/bell_words_strip.py sheet --main <sha> [--window <name>] [--look] [--faults ...]
       reads the six folders; the leaf and its record under assets-src/fx-bell/proof/.
 
 PROVED before the leaf is written (the script stops where one fails):
@@ -76,11 +77,35 @@ def strike_reach_px(per, size_l):
     return math.hypot(frame['wL'], frame['hL']) / 2 * size_l / S.setting(part['size']['setting']) * share * per
 
 
+def windows():
+    """The four windows by name, with their own sizes (config/showcase.json: read, not typed)."""
+    return {k: v for k, v in json.load(open(ROOT / 'config/showcase.json'))['windows'].items() if isinstance(v, dict)}
+
+
+def scratch():
+    """The scratch folder of the window in hand under out/work: the computer's keeps the first name."""
+    return SCRATCH if B.WINDOW == 'wide' else f'{SCRATCH}-{B.WINDOW}'
+
+
+def cut_px(per):
+    """The cut about the two strikes in px of a still that holds `per` px a L: the computer's cut (bell_reads_sheet.CUT), by the
+    px a L of this window over the computer's, which is read from the computer's own record (proof/, pxPerL) and not typed."""
+    if B.WINDOW == 'wide':
+        return B.CUT
+    wide = json.load(open(HERE / 'proof' / 'bell-words-strip-wide.measures.json'))['pxPerL']
+    return tuple(round(c * per / wide) for c in B.CUT)
+
+
 def folder(word, painted):
-    return Path('out/work') / SCRATCH / (word + ('' if painted else '-mute'))
+    return Path('out/work') / scratch() / (word + ('' if painted else '-mute'))
 
 
 def make_stills(a):
+    B.WINDOW = a.window
+    if a.first is not None:
+        # each window plays its OWN run (the field of view is a rule): the peal's first tick is found for the window by
+        # `still.mjs --starter thunder_bell --shapes 600,1200 --windows <name>` and handed here; the sheet proves it on the facts
+        B.FIRST = a.first
     out = folder(a.word, not a.mute)
     commit = B.git('rev-parse', a.commit).stdout.strip()
     if len(commit) != 40:
@@ -103,11 +128,17 @@ def make_stills(a):
     if r.returncode != 0:
         S.die(f'still.mjs: exit {r.returncode}: {r.stderr[-400:]}')
     (ROOT / out / 'HEAD.json').write_text(json.dumps({'commit': commit, 'srcOfTheTreeIsTheCommits': True, 'made': B.made_when(commit), 'window': B.WINDOW, 'starter': B.LOOK,
-                                                      'flashing': a.word, 'theBellPainted': not a.mute}, indent=1) + '\n')
+                                                      'flashing': a.word, 'theBellPainted': not a.mute, 'pealFromTick': B.FIRST}, indent=1) + '\n')
     print(f'{out}: the stills of {commit[:8]}, Flashing {a.word}, the Bell {"muted" if a.mute else "painted"}; {shutil.disk_usage(ROOT).free // (1024 * 1024)} MB free')
 
 
 def sheet(a):
+    B.WINDOW = a.window
+    win = windows()[a.window]
+    firsts = {json.load(open(ROOT / folder(w, p) / 'HEAD.json')).get('pealFromTick', B.FIRST) for w in WORDS for p in (True, False)}
+    if len(firsts) != 1:
+        S.die(f'the six folders are not of one peal: {sorted(firsts)}')
+    B.FIRST = firsts.pop()
     QUIET, TICKS, GONE = B.FIRST - 1, tuple(B.FIRST + t for t in range(B.MADE - 1)), B.FIRST + B.MADE - 1
     heads, F, pics, strikes = {}, {}, {}, {}
     for word in WORDS:
@@ -155,7 +186,10 @@ def sheet(a):
     yy, xx = np.mgrid[0:H, 0:Wd]
     mx = round(sum(p[0] for p in strikes[B.FIRST]) / len(strikes[B.FIRST]))
     top, low = round(strikes[B.FIRST][0][1]), round(strikes[B.FIRST][-1][1])
-    box = (max(mx - B.CUT[0], 0), max(top - B.CUT[2], 0), min(mx + B.CUT[1], Wd), min(low + B.CUT[3], H))
+    if (Wd, H) != (win['width'], win['height']):
+        S.die(f'the stills are {Wd}x{H}, not the window\'s {win["width"]}x{win["height"]}')
+    cut = cut_px(per)
+    box = (max(mx - cut[0], 0), max(top - cut[2], 0), min(mx + cut[1], Wd), min(low + cut[3], H))
     cells, differ_on = {w: [] for w in WORDS}, None
     for word in WORDS:
         for t in (QUIET, TICKS[-1], GONE):
@@ -221,7 +255,7 @@ def sheet(a):
     texts = [
         (title_font, S.INK, 'DUSK KNIGHT. THE THUNDER BELL\'S BOLT UNDER THE PLAYER\'S THREE WORDS OF FLASHING: ONE PEAL IN MOTION, tick by tick, a working look'),
         (font, S.INK, f'WHAT IT IS: the game as it is at {commit[:8]} (made {B.made_when(commit)}; src/world/effects/open.ts after the cure 89ca2552: the bolt leaves in even steps, weighed after the paint\'s hold; '
-                      f'its light laid only with Flashing on) in the dev page\'s own first ride of Borderland Keep level 1 with the Thunder Bell as the starter (seed {seed}, the computer\'s window 1920x1080, '
+                      f'its light laid only with Flashing on) in the dev page\'s own first ride of Borderland Keep level 1 with the Thunder Bell as the starter (seed {seed}, the window "{win["name"]}" {Wd}x{H} at {per:.2f} px a L, '
                       f'the pack as it stands on main {a.main[:8]}; NOT a stored ride): one peal of two bolts, from the tick before it ({QUIET}) to the tick after ({GONE}). '
                       f'Every cell is the same cut of the window ({cw}x{ch} px about the two strikes), each pixel at its own size. Rows: Flashing on, reduced, off, and the same ride with the Bell\'s shapes painted by nothing '
                       '(the control: a hand of the dev page on the paint alone).'),
@@ -269,13 +303,13 @@ def sheet(a):
         d.text((16 + i * (cw + gap), y + 4), f'tick {t}', font=small, fill=S.DIM_INK)
         d.text((16 + i * (cw + gap), y + 22), cap, font=small, fill=S.DIM_INK)
     if a.look:
-        S.OUT = ROOT / 'out/work' / SCRATCH / 'leaves'
+        S.OUT = ROOT / 'out/work' / scratch() / 'leaves'
         S.OUT.mkdir(parents=True, exist_ok=True)
-    stem = f'Dusk Knight - The Thunder Bell bolt in motion tick by tick under Flashing on reduced off, one peal, level 1 from tick {QUIET}, the computer, {commit[:8]} - main {a.main[:8]}'
+    stem = f'Dusk Knight - The Thunder Bell bolt in motion tick by tick under Flashing on reduced off, one peal, level 1 from tick {QUIET}, {"the computer" if a.window == "wide" else "the " + win["name"]}, {commit[:8]} - main {a.main[:8]}'
     name, size = S.save(im, stem)
     if not a.look:
-        (S.OUT / 'bell-words-strip-wide.measures.json').write_text(json.dumps({
-            'window': B.WINDOW, 'main': a.main, 'commit': commit, 'made': B.made_when(commit), 'starter': B.LOOK, 'seed': seed, 'pxPerL': per, 'pealFromTick': B.FIRST,
+        (S.OUT / f'bell-words-strip-{a.window}.measures.json').write_text(json.dumps({
+            'window': B.WINDOW, 'windowPx': [Wd, H], 'main': a.main, 'commit': commit, 'made': B.made_when(commit), 'starter': B.LOOK, 'seed': seed, 'pxPerL': per, 'pealFromTick': B.FIRST,
             'theControl': 'the same ride with the Bell\'s shapes painted by nothing (src/world/effects/dev/still.mjs --muteshapes): a hand of the dev page on the paint alone',
             'equalAtTicks': [QUIET, TICKS[-1], GONE], 'cut': box, 'boltBoxAsLaidPx': {'toEachSide': round(bw, 2), 'up': round(b_up, 2), 'down': round(b_down, 2), 'room': B.ROOM},
             'strikesPieceReachAsLaidAtTheMostPx': round(reach, 2), 'cells': cells, 'onLighterThanReduced': lighter, 'reducedAndOffTheSamePaint': same, 'leaf': {'file': name, 'bytes': size}, 'faults': a.faults,
@@ -290,9 +324,12 @@ def main():
     s.add_argument('word', choices=WORDS)
     s.add_argument('--as', dest='commit', required=True)
     s.add_argument('--mute', action='store_true', help='the Bell\'s shapes painted by nothing: the control')
+    s.add_argument('--first', type=int, help='the first tick of the peal in this window\'s own run (the computer\'s by default)')
     t = sub.add_parser('sheet')
     t.add_argument('--main', required=True)
     t.add_argument('--faults', default='NOT YET LOOKED AT: a first leaf into scratch.')
+    for hand in (s, t):
+        hand.add_argument('--window', default='wide', choices=sorted(windows()), help='one of the four windows of config/showcase.json (the computer\'s by default)')
     t.add_argument('--look', action='store_true', help='a first leaf into out/work/bell-words/leaves, no record: to be looked at before the faults are written')
     a = ap.parse_args()
     (make_stills if a.hand == 'stills' else sheet)(a)
