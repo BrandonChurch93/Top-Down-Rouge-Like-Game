@@ -347,6 +347,17 @@ const BY_HAND: Record<string, Pair[]> = {
   P007: [pair('pickupCollected', PICKUP.food)], P008: [pair('pickupCollected', PICKUP.horn)], P009: [pair('pickupCollected', PICKUP.keg)],
   P010: [pair('pickupCollected', PICKUP.phial)], P011: [pair('freezeEnded')], P012: [pair('chestDropped', ANY)], P013: [pair('propBroken')],
   P014: [pair('itemDropped', ANY)],
+  // The sounds of a Pounce Chain's Tell (O3281; the data's hand rows of pipeline/sound-triggers.where.tsv, the same lines): the
+  // card writes one sound for the Tell and the loop says its tell beat at every lane, so the simulation tells each by the cue,
+  // once a Chain. The family's three pants (B441) on the five giants the plan's map names, in the map's order.
+  B344: [pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B344'))],
+  B441: [
+    pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B441')),
+    pair('bossBeat', key('enemy_la2_giant_dire_wolf', 'B441')),
+    pair('bossBeat', key('enemy_la4_giant_jackal_raider', 'B441')),
+    pair('bossBeat', key('enemy_la5_giant_snow_stalker', 'B441')),
+    pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B441')),
+  ],
   // Interface (6.9)
   // PICK (game-plan/SOUND.md, U004: "When the 30 s clock runs out and the Runner turns for the far gate"; B439: "the escape
   // bar fills and the gate opens"): one moment, the Runner's `gate`. The Runner's leaving is `bossEscaped` (rev 18, B5).

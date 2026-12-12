@@ -33,9 +33,9 @@
       "app.stablePick": 9,
       "app.taskDone": 1,
       "app.weaponRevealed": 1,
-      "attackBeat": 615,
+      "attackBeat": 613,
       "auraEnded": 1,
-      "bossBeat": 141,
+      "bossBeat": 143,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -2995,8 +2995,8 @@
     ],
     "B344": [
       {
-        "key": "enemy_la7_giant_gloam_hound|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la7_giant_gloam_hound|B344",
+        "trigger": "bossBeat"
       }
     ],
     "B345": [
@@ -3845,24 +3845,24 @@
     ],
     "B441": [
       {
-        "key": "enemy_la1_giant_gargoyle_hound|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la1_giant_gargoyle_hound|B441",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la2_giant_dire_wolf|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la2_giant_dire_wolf|B441",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la4_giant_jackal_raider|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la4_giant_jackal_raider|B441",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la5_giant_snow_stalker|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la5_giant_snow_stalker|B441",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la7_giant_gloam_hound|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la7_giant_gloam_hound|B441",
+        "trigger": "bossBeat"
       }
     ],
     "B442": [

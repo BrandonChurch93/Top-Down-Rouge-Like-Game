@@ -143,6 +143,12 @@ hand	B281	Briar Boggart (LA7): boggart_moss_tear	bossBeat	enemy_la7_briar_boggar
 hand	B283	Briar Boggart (LA7): stone_plant_thud	attackBeat	enemy_la7_briar_boggart|Overhead Smash|strike
 hand	B283	Briar Boggart (LA7): stone_plant_thud	bossBeat	enemy_la7_briar_boggart|B283
 hand	B288	Briar Boggart (LA7): flail_chain_whirl	bossBeat	enemy_la7_briar_boggart|B288
+hand	B344	Giant Gloam Hound (LA7): gloamhound_growl	bossBeat	enemy_la7_giant_gloam_hound|B344
+hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la1_giant_gargoyle_hound|B441
+hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la2_giant_dire_wolf|B441
+hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la4_giant_jackal_raider|B441
+hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la5_giant_snow_stalker|B441
+hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la7_giant_gloam_hound|B441
 hand	D001	A phase gate is reached	lordPhase	*|*
 hand	D002	The opening begins: strike now (bosses, giants and lords)	bossOpen	*
 hand	D006	A called helper is removed	enemyBeat	*|helperRemoved
