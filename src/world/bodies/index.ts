@@ -75,7 +75,10 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   // (ENEMIES-rosters.md, the same entry, `First met: Level 3`.) In the three forms, as the Ogre-Knight.
   // NOT THIS PAINTER'S: the charge lane and its band (marks of the ground) and the dust at his feet
   // (game-plan/ENEMIES-behaviours.md l.209: "Paint dust at the feet separately from the body").
-  { id: 'enemy_la1_battering_rammer', pack: 'la1', part: 'body-la1-battering-rammer', forms: ['regular', 'event', 'helper'] },
+  // THE TOUGHER FORM (the giants' painter's part `body-la1-battering-rammer-tougher`, his head f98d68dc; the landing
+  // builder's word of Dec 11, 2026, 3:52 PM MT): the first further picture, for the form `regular`, as the rows of the
+  // Brigand Crossbowman and the Warhorn Herald above.
+  { id: 'enemy_la1_battering_rammer', pack: 'la1', part: 'body-la1-battering-rammer', forms: ['regular', 'event', 'helper'], further: [{ part: 'body-la1-battering-rammer-tougher', forms: ['regular'] }] },
   // THE SIEGE SAPPER, after the lines that stood. The lead's order of Dec 5, 2026, 3:44 AM MT and his yes to the
   // look of 8:24 AM MT. A 1x regular of Light health at a Run (game-plan/ENEMIES-rosters.md, Land 1, 5. Siege
   // Sapper), on the regular's column of the clip table, with the one card of his role `Lit Fuse, Sapper`

@@ -53,7 +53,8 @@ const makeable = (name: string): boolean => name.startsWith('flash-');
 
 describe('the Battering Rammer\'s line of the register', () => {
   it('is named for the pack of his land, in the three forms a regular comes in, on his own part', () => {
-    expect(PAINTED.filter((b) => b.id === B.id)).toEqual([{ id: B.id, pack: 'la1', part: B.part, forms: ['regular', 'event', 'helper'] }]);
+    // his tougher form is the first further picture of the form `regular` (the giants' painter's part, f98d68dc; tougher.test.ts holds it against the packs)
+    expect(PAINTED.filter((b) => b.id === B.id)).toEqual([{ id: B.id, pack: 'la1', part: B.part, forms: ['regular', 'event', 'helper'], further: [{ part: `${B.part}-tougher`, forms: ['regular'] }] }]);
     expect(bodyLines().filter((l) => l.look === B.id).map((l) => [l.pack, l.form])).toEqual([['la1', 'regular'], ['la1', 'event'], ['la1', 'helper']]);
   });
 
