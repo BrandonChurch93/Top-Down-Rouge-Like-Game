@@ -46,7 +46,7 @@ import { hasBar } from './standard-bar';
 import { BEAT_STRIKE, HAUL_BOSS, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { hoofDustBorn } from './hoof-dust';
-import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, stripStandingL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { BODY_SLIVER_SHARE, blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, shownShare, standTop, standsOver, stepGive, strengthsAt, topsOf } from './give-way';
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
@@ -1589,8 +1589,10 @@ export class SceneModel {
    * MT, on the mapper's row O893: "a figure's place is kept under the top interface's lower edge by the
    * hudTop you already read"): where the highest part of the figure as laid would stand over the edge, the
    * item's place is moved down by what it lacks, at every picture of its rise, and never sideways. The edge
-   * is the one the coming cue is held by (list(), `top`): the view of this picture less the strip the rules
-   * hold (State.view.base.hudTop times the zoom that stands), without the shake.
+   * is the foot of the boss's block: the view of this picture less the strip the rules hold
+   * (State.view.base.hudTop times the zoom that stands), without the shake. It is the one the coming cue is
+   * held by where a block hangs; in the field the cue reads the row alone (row O592; kinds.ts,
+   * stripStandingL) and a figure keeps this edge, the order's own word, the deeper of the two.
    * PICK (game-plan/BALANCE-feel.md l.153 to l.161 give a figure its floors and no place on the screen; the
    * order names the edge and no more), two readings, each the one easiest to undo:
    *  - a blow that landed OVER THE VIEW'S TOP, outside the picture, keeps its figure there: it is not drawn
@@ -2020,7 +2022,8 @@ export class SceneModel {
     for (const e of state.enemies) {
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
       const c = this.comings.get(e.id);
-      const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
+      // The strip is the one that stands on the screen now (row O592; kinds.ts, stripStandingL).
+      const top = v.y - v.h / 2 + stripStandingL(state) * v.zoom;
       const inField = Math.abs(e.pos.x - v.x) - v.w / 2 - e.radius < 0 && e.pos.y + e.radius > top && e.pos.y - e.radius < v.y + v.h / 2;
       if (e.onScreenTick < 0) {
         // Not yet on screen for the rules: a coming begun, or going on. Some of his box in the field
@@ -2595,8 +2598,9 @@ export class SceneModel {
     const v = state.view;
     const left = e.pos.x - (v.x - v.w / 2);
     const right = v.x + v.w / 2 - e.pos.x;
-    // The top is the strip's foot (the lead's ruling of Dec 9, 2026, 5:46 AM MT: tick(), THE FIELD).
-    const up = e.pos.y - (v.y - v.h / 2 + v.base.hudTop * v.zoom);
+    // The top is the strip's foot (the lead's ruling of Dec 9, 2026, 5:46 AM MT: tick(), THE FIELD), of
+    // the strip that stands on the screen now (row O592; kinds.ts, stripStandingL).
+    const up = e.pos.y - (v.y - v.h / 2 + stripStandingL(state) * v.zoom);
     const down = v.y + v.h / 2 - e.pos.y;
     let least = left;
     let dx = 1;
@@ -5512,7 +5516,9 @@ export class SceneModel {
       // it. To undo: `top` back to the view's own edge.
       // THIS PICK ENDED for the second place with the lead's ruling of Dec 9, 2026, 4:55 AM MT (it "stood
       // for want of that line and ends here"): the plan names the rectangle (ON THE PLAN'S BORDER, below).
-      const top = cam.y - halfH + state.view.base.hudTop * state.view.zoom;
+      // WHICH STRIP (row O592; kinds.ts, stripStandingL): the one that stands on the screen now, the row
+      // alone in the field and the boss's block where one hangs, as the field of tick() reads it.
+      const top = cam.y - halfH + stripStandingL(state) * state.view.zoom;
       // ACROSS HIS WAY (the lead's ruling of Dec 9, 2026, 2:52 AM MT, on a still of the built page where
       // the cue of an elite who came on at a corner stood half out through the side edge: "the place of
       // the cue across the line he comes on is held to the view as its place along that line is, so that

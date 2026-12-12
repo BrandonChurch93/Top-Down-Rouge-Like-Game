@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, soundCues, fusions, hitFlashMostPerS as planHitFlashMostPerS, levels, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
 import type { FlashingWord, SoundCueId } from '../../data/index';
 import styles from '../../data/ui/styles.json';
-import { CAP_ROW_NAMES, stepSeconds, ticksOf } from '../../sim/contract/index';
+import { CAP_ROW_NAMES, hudRowFoot, stepSeconds, ticksOf } from '../../sim/contract/index';
 import { stepHz } from '../../sim/contract/ticks';
 import { eliteSlotBodies } from '../../sim/director/plan';
 import riderRig from '../../world/rider/rig.json';
@@ -1995,6 +1995,26 @@ export function eliteComingFromL(): number {
  */
 export function edgeMarkerInsetsL(): { sides: number; underStrip: number } {
   return { sides: proseNumber('edge_marker_inset_sides_bottom_L'), underStrip: proseNumber('edge_marker_inset_below_top_hud_L') };
+}
+
+/** The word of the contract for a run that is live (src/sim/contract/types.ts, RunPhase). */
+const RUN_LIVE: State['run']['phase'] = 'live';
+/**
+ * THE TOP STRIP THAT STANDS ON THE SCREEN NOW: its foot in L at 1.00x from the window's top (row O592; the
+ * lead's ruling of Dec 5, 2026, 3:53 AM MT; src/sim/contract/types.ts, ViewSize.hudRow; state.ts,
+ * hudRowFoot: "a reader that draws under a fight's bar reads base.hudTop"). In the field, where no boss's
+ * block hangs under the row, the row's foot; where a fight's bar stands, the block's. A reader lays it
+ * under the view's top times the zoom that stands. A window that says no row has the one strip, the block.
+ * PICK (the State names no screen; which bar the app shows is the app's, src/ui/flow.ts): the block stands
+ * while the rules hold a boss, at every stage of his, and while the run is no more live (the clear's bar);
+ * else the row. Reason: where the two differ the block is the deeper, so a wrong word on its side holds a
+ * cue clear of more of the window and never of less. NOT KNOWN HERE: the Runner's got-away notice, a
+ * moment of the bar's screen with no boss held; its fact is the app's and not on the State (the app's
+ * builder's word of Dec 12, 2026, 6:09 AM MT), so for its time the row is read. To undo: return
+ * state.view.base.hudTop.
+ */
+export function stripStandingL(state: State): number {
+  return state.boss === null && state.run.phase === RUN_LIVE ? hudRowFoot(state) : state.view.base.hudTop;
 }
 
 /**
