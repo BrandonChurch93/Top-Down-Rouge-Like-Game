@@ -19,7 +19,7 @@
 // the knight rises again while a Ram the rule gave its axis travels (the rider's own call, BossModule.rest,
 // with the data's rest). The boss says no end of it; the pattern is over all the same, and the rule counts
 // the giant on no tick after the Rise.
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { STEER_GRID, buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { InputBody, LevelId, Vec } from '../../../src/sim/index';
 import { levels } from '../../../src/data/index';
@@ -140,6 +140,8 @@ function counted(): Counted {
     saidAt = s.clock.tick;
     door.call(modules.enemies, s, c, b, end);
   };
+  // Taken off again when the test that rides here has ended (row O3282, the lead's ruling ct112).
+  onTestFinished(() => { modules.enemies.landRuleEnded = door; });
   const sim = createSim({ ...firstRideStart(data), level: level.id, firstRun: false }, SEED, 'computer', modules);
   const { state, ctx } = sim;
   state.build.weapons = [];
@@ -223,6 +225,8 @@ function strays(): Strays {
     saidAt = s.clock.tick;
     door.call(modules.enemies, s, c, b, end);
   };
+  // Taken off again when the test that rides here has ended (row O3282, the lead's ruling ct112).
+  onTestFinished(() => { modules.enemies.landRuleEnded = door; });
   const sim = createSim({ ...firstRideStart(data), level: level.id, firstRun: false }, SEED, 'computer', modules);
   const { state, ctx } = sim;
   state.build.weapons = [];
@@ -297,6 +301,8 @@ function risen(): Risen {
     saidAt = s.clock.tick;
     door.call(modules.enemies, s, c, b, end);
   };
+  // Taken off again when the test that rides here has ended (row O3282, the lead's ruling ct112).
+  onTestFinished(() => { modules.enemies.landRuleEnded = door; });
   const sim = createSim({ ...firstRideStart(data), level: level.id, firstRun: false }, SEED, 'computer', modules);
   const { state, ctx } = sim;
   state.build.weapons = [];
