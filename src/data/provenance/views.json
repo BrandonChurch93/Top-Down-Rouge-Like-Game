@@ -20793,6 +20793,67 @@
     "line": 717,
     "rowLine": 656
   },
+  "tougherTiers": {
+    "cards": {
+      "Back Kick, Plunderer": {
+        "cardLine": 490,
+        "line": 500
+      },
+      "Cut-in, Pack Flanker": {
+        "cardLine": 127,
+        "line": 137
+      },
+      "Dive, Flier": {
+        "cardLine": 438,
+        "line": 447
+      },
+      "Erupt, Burrower": {
+        "cardLine": 464,
+        "line": 473
+      },
+      "Fairy-ring Raise, LA7 Ring-Weaver": {
+        "as": "Raise, Summoner",
+        "cardLine": 386,
+        "line": 395
+      },
+      "Hook, Swarmer": {
+        "cardLine": 78,
+        "line": 88
+      },
+      "Lit Fuse, Sapper": {
+        "cardLine": 278,
+        "line": 287
+      },
+      "Raise, Summoner": {
+        "cardLine": 364,
+        "line": 373
+      },
+      "Rally, War Banner": {
+        "cardLine": 412,
+        "line": 421
+      },
+      "Ram, Telegraphed Charger": {
+        "cardLine": 203,
+        "line": 212
+      },
+      "Shell Snap, Splitter": {
+        "cardLine": 315,
+        "line": 325
+      },
+      "Shield Shove, Heavy Shieldbearer": {
+        "cardLine": 165,
+        "line": 175
+      },
+      "Single Bolt, Skirmisher": {
+        "cardLine": 240,
+        "line": 250
+      }
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "how": "the Changes line of each card that opens \"Tougher tier\": \"Tougher tier <class> to <class>\" gives the two, \"Tougher tier stays <class>\" the one for both; a line that says neither and whose first sentence ends \" as <name>\" takes the two of the one other such card whose heading opens with that name (`as` names it); a class is a word the settings hold a health for (hp_<word>)",
+    "label": "Changes",
+    "line": 88
+  },
   "unlocks": {
     "file": "game-plan/GAME-PLAN-catalogue.md",
     "how": "the cell \"Opened by\" of each row of the tables of the store and of the mounts, read into parts by the one row of pipeline/unlocks.where.tsv whose pattern its words bear; a single purchase's charge is the setting named by the single's own name after its first word and the word of the charges",
