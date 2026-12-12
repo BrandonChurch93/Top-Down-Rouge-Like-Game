@@ -2,6 +2,14 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3318, two more of the boss roles BUILT: B315 and B323 (Dec 12, 2026, 2:36 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3318-bound`, over 13505d36: the RED 5c2d1335, then this cure. NOT pushed at this writing: the reads go to the prober first. The boss roles' builder's yes of 2:26 AM (both are said by the role's entry at their keys). The same form as the three before: two hand rows each, the line the cue had first: B315 (`attackBeat enemy_la7_deaths_head_moth|Rookery Call|strike`, `bossBeat enemy_la7_deaths_head_moth|B315`), B323 (`attackBeat enemy_la7_hollow_herald|Call to Arms|tell`, `bossBeat enemy_la7_hollow_herald|B323`). Two rows of `BY_HAND` in `tests/sound/gen/pairing-gen.ts` by the core math's builder's yes (2:24 AM, given for the case of the roles' builder's yes). The made data: 2,189 lines (2,187 on 13505d36), bossBeat 151 (149), attackBeat 610 as before; data set sha256 begins 708462c8. `tests/data/sound-triggers.test.ts`: red first 2 failed of 25, now 25 of 25. ONE ID FOR EACH BODY: the stronger form is the same body (STATED by the roles' builder, not measured). B322 stays HELD for the lead's word and is laid nowhere. No file of pipeline/lib opened.
+
+MEASURED on 13505d36 (the three before), each alone, on the committed tree: data --check 0; node 491 of 491; tsc 0; tests/data and tests/sound: 175 files, 1,400 tests, 3 failed in 2 files (tests/sound/pairing.test.ts 2 of 9 on B283; tests/sound/owed.test.ts 1 of 133, 16 lines without a sender: the 12 of fd874b5b, B345 and the three).
+
+UNDO: take a cue's two rows out and run `node pipeline/data.mjs`; take its row out of `BY_HAND`.
+
 ## O3318, the boss roles' half BUILT: B292, B293 and B430 paired also with a moment told by the cue; B322 HELD (Dec 12, 2026, 2:25 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-o3318-bound`, over 47dfa391 (the bosses' half, pushed 2:24 AM on the prober's GO, read back at origin): the RED 789bdd92, then this cure. NOT pushed at this writing: the reads go to the prober first. Asked by the boss roles' builder (2:14 AM) for his four keys of the row. No file of pipeline/lib opened.

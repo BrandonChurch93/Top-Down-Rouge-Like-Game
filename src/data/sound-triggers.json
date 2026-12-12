@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 149,
+      "bossBeat": 151,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2187,
+    "lines": 2189,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -2791,6 +2791,10 @@
       {
         "key": "enemy_la7_deaths_head_moth|Rookery Call|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_deaths_head_moth|B315",
+        "trigger": "bossBeat"
       }
     ],
     "B316": [
@@ -2839,6 +2843,10 @@
       {
         "key": "enemy_la7_hollow_herald|Call to Arms|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_hollow_herald|B323",
+        "trigger": "bossBeat"
       }
     ],
     "B324": [
