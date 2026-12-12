@@ -3432,7 +3432,13 @@
         "campaign_ending",
         "mount_won"
       ],
-      "hold": "over"
+      "hold": "over",
+      "strips": {
+        "left": 61,
+        "top": 28,
+        "right": 61,
+        "bottom": 29
+      }
     },
     "frame.page.rails.t1": {
       "file": "kit/frame.page.rails.t1.webp",
@@ -3453,7 +3459,13 @@
         "campaign_ending",
         "mount_won"
       ],
-      "hold": "over"
+      "hold": "over",
+      "strips": {
+        "left": 55,
+        "top": 32,
+        "right": 56,
+        "bottom": 33
+      }
     },
     "frame.ready": {
       "file": "kit/frame.ready.webp",

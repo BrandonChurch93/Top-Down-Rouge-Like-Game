@@ -763,14 +763,14 @@
     },
     {
       "file": "kit/frame.page.corners.t2.webp",
-      "bytes": 144302,
-      "sha256": "69c3b4f37ee86f5f5431fda928f6bb4d667f32339b880c0d61cdcf4f2673f560",
+      "bytes": 137708,
+      "sha256": "2a1042eb6432bdb8488537f69e65dc74e4c76f7da8209062efc7896474969b2b",
       "hold": "over"
     },
     {
       "file": "kit/frame.page.rails.t1.webp",
-      "bytes": 106842,
-      "sha256": "d9dec7ffba407fe91126999bd03ab76e99259c0dd0f2ce4a6d9ad31256bd6925",
+      "bytes": 102770,
+      "sha256": "dbc988f4c3d2ad50d22994e3285c1cb1d065e8f1b0fce5253dfca40aebafd478",
       "hold": "over"
     },
     {
@@ -1669,8 +1669,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 403630,
-      "sha256": "2f7ccd3639a4bf829a2e50041a66fb2b3fbdb01f9bed78c89855f7156782f420"
+      "bytes": 403846,
+      "sha256": "ce11109a272e3b4b6dedc3f3686e2e18da83e0f6cbb9dbc2789f2c93e603f633"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -2776,8 +2776,8 @@
       "sheet": 88,
       "x": 0,
       "y": 0,
-      "w": 1500,
-      "h": 800,
+      "w": 1502,
+      "h": 187,
       "from": [
         "assets-src/ui-kit/original/redraw/frame.page.corners_t2.png"
       ]
@@ -2786,8 +2786,8 @@
       "sheet": 89,
       "x": 0,
       "y": 0,
-      "w": 1499,
-      "h": 800,
+      "w": 1501,
+      "h": 184,
       "from": [
         "assets-src/ui-kit/original/redraw/frame.page.rails_t1.png"
       ]
