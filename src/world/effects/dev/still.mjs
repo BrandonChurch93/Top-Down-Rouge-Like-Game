@@ -2147,7 +2147,9 @@ try {
     // --keepshots: the missiles in flight too are written beside each still as the scene lists them (dev.ts, shotsListed: the ground place of each head in the picture's
     // own px, its radius in L, its way, the way flown and whose missile the scene says it is, WorldItem.by): a strip of an enemy's shot of the RIDE ITSELF reads its place
     // from them. --noshots with it: the same ride and pictures WITHOUT the missiles (dev.ts, shotsHide; <...>-noshots.png): the still a script sets beside the first to
-    // find the shot's own paint on the DRAWN picture.
+    // find the shot's own paint on the DRAWN picture. NOT FOR A MISSILE THAT CARRIES ITS OWN LANE (the Runner's knife, a `boltLine`'s mark): the missile's hazard is left
+    // out of the copy the scene is shown, and its lane, that hazard's mark, goes with it (MEASURED Dec 11, 2026, between 5:23 PM and 5:28 PM MT: about 199,000 px of each flight still of the
+    // Fox's flick). The twin of such a missile's own paint is a local trial whose painter lays nothing (assets-src/fx-knife/lane_sheet.py, NONE).
     const keepShots = a.keepshots === true || a.keepshots === 'true';
     const hideShots = keepShots && (a.noshots === true || a.noshots === 'true');
     for (const name of names) {

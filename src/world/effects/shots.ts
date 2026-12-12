@@ -587,7 +587,12 @@ function knifeParts(len: number, wide: number): Part[] {
  * its way; the tail from its butt back, as broad as the knife; the two lines about the knife's own figure, the
  * dark rim under the bright line, by whole device pixels as about the arrow (lineWidths); the figure's dark iron;
  * and over all the painted knife at the size its frame says, untinted: the piece and the size the leg lays on
- * the tick before the release (strays.ts, flickLeg), so nothing pops where the knife begins to hurt.
+ * the tick before the release (strays.ts, flickLeg), so the knife is one knife from the fingers to the wall.
+ * ITS WAY IS NOT ONE: the leg carries it from the hand to the lanes' locked root along the leg's own way, and on
+ * the release it lies along its lane; where the Fox has ridden on through the tell the two ways stand far apart
+ * and the knife turns in one tick (SEEN Dec 11, 2026, between 5:23 PM and 5:28 PM MT, on the first flick of the dev page's ride of the
+ * Fox's level, ticks 14526 and 14527: assets-src/fx-knife/proof/). Left as built: the root is the rules'
+ * (src/sim/boss/runner.ts, startFlick: "the knives leave the locked root and not the place the Fox has run to").
  * It reads the item, the facts and the sink and keeps nothing.
  */
 export function knifeShot(item: WorldItem, sink: WorldSink, f: QuarrelFacts, name: string, piece: { wL: number; hL: number; ax?: number; ay?: number }): void {
