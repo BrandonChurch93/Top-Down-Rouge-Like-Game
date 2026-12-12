@@ -1,3 +1,140 @@
+## Dec 11, 2026, 5:00 PM MT: ELEVEN STORED RIDES MOVE ON THIS HEAD (NAMED BELOW), EVERY ONE BY ROW O1949'S ONE LINE, MEASURED; MAIN c8fa7029 LAID UNDER THE JOINED HEAD (THE LEAD'S rf84 (2) AND rf86)
+
+ELEVEN STORED RIDES MOVE, of main c8fa7029's 23 (`node tools/replay.mjs` on b3b03504, alone, 4:04:37 to
+4:21:50 PM: 12 of 23 equal). Each with its first checkpoint that differs:
+- replays/la1-1-all-seed-0: checkpoint 32 of 124, livePlay, step 9109; the end differs.
+- replays/la1-1-none-seed-0: 21 of 115, livePlay, step 6593; the end differs.
+- replays/la1-5-all-seed-0: 39 of 145, livePlay, step 10730; the stored steps play to no end.
+- replays/la7-5-all-seed-0: 17 of 134, livePlay, step 4840; the stored steps play to no end.
+- judged/la1-1-none-seed-20261202-ipad: 18 of 111, beforeHand, step 6694; the end equal.
+- judged/la1-1-none-seed-20261202-phone-sideways: 38 of 119, livePlay, step 16051; the end differs.
+- judged/la1-1-none-seed-20261202-phone-upright: 15 of 111, livePlay, step 5464; the stored steps play to no end.
+- judged/la1-1-none-seed-20261202-wide: 24 of 116, livePlay, step 9358; the end differs.
+- judged/la1-1-none-seed-20261203-wide: 33 of 119, livePlay, step 10617; the end differs.
+- judged/la1-10-all-seed-20261203-ipad: 43 of 189, livePlay, step 12447; the stored steps play to no end.
+- judged/la1-5-none-seed-20261202-phone-upright: 124 of 140, livePlay, step 39606; the end equal.
+
+THE CAUSE OF EACH OF THE ELEVEN, MEASURED: the one line of the cure of row O1949 (src/sim/field/index.ts
+l.658, `return ctx.modules.rider.heal(state, ctx, amount, PICKUP.food) > 0;`: a knight who misses no health
+leaves the Roast Haunch lying). With that one line turned back on disk to
+`ctx.modules.rider.heal(state, ctx, amount, PICKUP.food); return true;` (a probe, never committed, the file laid
+back after and compared: the same), tsc exit 0 and the same replay, alone, 4:40:25 to 4:58:22 PM: exit 0, "23 of
+23 replays equal at every checkpoint and at the end". So nothing else of this head moves a stored ride of main:
+not the gem word `flies`, not the join. No ride's cause is UNKNOWN. None is recorded anew by me: the stored rides
+are not mine.
+
+A FAULT OF MY RECORD, SET RIGHT HERE: the two entries below (1:46 PM, 3:04 PM) name SIX rides that O1949 moves.
+They were counted on my old main caf5e0f3 as the rides equal before the cure and not after it. Seven rides there
+differed already, by the chest's wait (their records were older than the chest), and I did not read that the
+cure moved the first differing checkpoint of four of them EARLIER (on 86b7b034: la1-5-all 39 of 143 at step
+10730, la7-5-all 17 of 131 at step 4840, la1-1 phone-upright 15 of 114 at step 5464, la1-10 ipad 43 of 186 at
+step 12447: the same steps as today). Main c8fa7029 holds those records made anew with the chest, and there the
+five show. The true count is eleven.
+
+THE HEAD: branch `agent/field-food-joined`, this commit (the record alone), over
+b3b035041eb06ef25e76094aa130d25638cc8c94, a merge of 0aadec2213253a51153eca0fba37c4cd0912f78e (the joined head
+of the entry below) and main c8fa7029d88c70e47457b27133c6221084672c38, on the lead's rf84 (2) of 3:50 PM ("you
+lay main under it yourself by a merge ... on the probers go, tsc once before the push") and the prober's go of
+3:58 PM. Against main it differs in 15 paths: src/sim/field/index.ts (+62 -15), src/sim/contract/modules.ts
+(+18 -1; the contract builder's word `flies`), 12 files of tests/sim (field 9, rider 2, contract 1) and this
+record. `src/data/MANIFEST.json`: moved by main alone, not by me. Main holds 698ac0c3 (O2883, the Keg's rot) and
+de0e8469 (O2842, the held strike) (MEASURED: `git merge-base --is-ancestor`), so this head holds both and the
+join with the Keg's rot that I meant to measure apart is made by the merge.
+
+THE LEAD'S ONE QUESTION (rf86): does this head hold the food rule that waits on Brandon's word, a food barrel
+left far behind for a time gives its place back? NO. No commit of mine holds it. READ: the whole difference of
+src/sim/field/index.ts against main is the gem's follower (placeGem gives its id, pullGem, the one call in
+`place`) and O1949's lines (usePickup says whether it took; the haunch leaves the list only when taken). The
+food breakable left behind out of view that gives its place back (the entry of 8:14 AM) and the standard
+breakable taken off behind him (the entry of 7:07 AM, s12) were probes and throwaway cuts of test runs, never a
+line of src. The schedule of the food stands as built.
+
+### THE MERGE, MEASURED (every git under GIT_NO_LAZY_FETCH=1)
+
+- Before: df 11,282 MB; `git count-objects -v` count 2119, size 58813, in-pack 136496, packs 71, size-pack
+  1039993, prune-packable 1272. Files kept out by the skip-worktree mark that my sparse lines take in: 0.
+- The prober's bound script (/tmp/k1-bound.sh, reads only): loose objects 2119 (commits 314, trees 1401, blobs
+  404); packs without .promisor 2; blobs the loose trees list 1676 held, 532 not held, 88.6 MB held; loose
+  commits and trees 787,811 bytes.
+- The fetch of main by its sha without blobs (4:00:08 to 4:00:10 PM) wrote two packs: 968,294 bytes (its
+  .promisor 82 bytes) and 11,873,983 bytes (its .promisor empty: written again). Under the bound.
+- `git merge-base --all`: one, d7fd4526591eff1d3dd3e63743c009c93d79a800. Main's side moved 2,543 paths since
+  it, 1,894 inside my lines (A 1,164, M 729, D 1), 1,784 ids, 624 lacking; one fetch of the 624 (4:00:47 to
+  4:00:51 PM): one pack of 102,488,251 bytes; none lacking after. Both sides to different bytes, three paths:
+  src/sim/contract/modules.ts, src/sim/field/index.ts, this record.
+- `git -c merge.renames=false merge --no-commit --no-ff --no-stat` (4:00:57 PM): the two src files joined by
+  git with no knot; against a block laid twice, the joined files against main read +62 -15 and +18 -1, the same
+  as my line's own change since the base. ONE knot, this record, closed by a script: the 14 entries of my line
+  and the 3 of main's (O2842 twice, O2883) laid by their stamps, newest on top, over the base's text as main
+  holds it; no word of an entry changed (three old entries of my line had lost one empty line each in an
+  earlier join; main's bytes are kept).
+- tsc --noEmit, alone, after the join and before the push (4:02:08 to 4:02:25 PM): exit 0, 0 lines; said to the
+  prober before the push. Pushed 4:03 PM, read back by ls-remote. df lowest 11,014 MB. prune-packed: left (15
+  scratch heads of the seat are local only).
+- A FAULT MET: before the commit `git diff --cached --name-status` against my own head died under the flag
+  ("could not fetch 49d397c2... from promisor remote": the rename search wants blobs; nothing was fetched). Read
+  instead against main before the commit (15 paths) and by `git diff-tree -r --no-renames HEAD^1 HEAD` after it
+  (A 1,599, M 936, D 8, all main's).
+
+### MEASURED ON b3b03504 (each run alone, niced; /tmp/o-box/m84/)
+
+- plan-values exit 0; tsc exit 0 (4:04:22 to 4:04:37 PM).
+- The stored rides: above (12 of 23; with the one line out 23 of 23).
+- THE GATE, 4:21:50 to 4:39:05 PM: vitest of tests/sim/field, tests/sim/rider, tests/sim/contract,
+  tests/no-clock.test.ts, tests/engine-math.test.ts and the three of tests/tools (picks, picks-unnamed, skips):
+  285 files, 3,882 passed, 0 failed, 0 skipped, 1 expected fail (1,032.8 s). skips --check PASS (170 rows).
+  picks --check exit 1 as on every branch: three marks in the code and not in the lead's file, each named in
+  its own entry below: src/sim/field/index.ts l.228 (the gem joined flies), tests/sim/field/gem-flies.test.ts
+  l.14, tests/sim/rider/block-heard-once.test.ts l.31.
+- `npm run build` exit 0 (4:39:05 to 4:39:32 PM; dist 1,037 files).
+- THE NOT RUN OF THE ENTRY BELOW, CLOSED, on 0aadec22 (before the merge; alone, 3:05:29 to 3:56:02 PM):
+  tests/sim/integration whole: 121 files, 1 failed, 120 passed; 1,844 tests passed, 1 failed, 7 expected fail,
+  37 skipped, 4 todo: the one red is houndmaster-withdrawal-ride (seed 20261203, the knight who stands), the old
+  text of my old main, green on main by the contract builder's measure. tests/scenes/level whole: 254 files,
+  1,358 passed, 1 expected fail, 3 skipped. Both as on 6f30c7fa.
+
+### WHAT A PLAYER SEES (one sheet)
+
+- A knight at full health who rides over a Roast Haunch leaves it lying; it is not eaten for nothing, no sound,
+  no number. It waits where it lay and he can come back for it when he is hurt. A haunch left lying keeps its
+  place among the three the field may hold.
+- A gem laid with the word `flies` comes to him from wherever it lies. STATED: on this head no body lays one
+  (the stored rides are whole with O1949's line out).
+- Nothing else of this head is seen.
+
+### NOT RUN, UNKNOWN
+
+NOT RUN on b3b03504 at this commit: tests/sim/integration (it runs now, started 4:58 PM, beside this commit and
+its push; its count goes into the next entry), tests/scenes/level, tests/lands, tests/app, the whole `npm test`,
+the bots, the play proof. No cut of a clause anew: the cuts of O1949 and of the turned clauses stand in the two
+entries below, on the same lines of src.
+UNKNOWN: whether a judge's eye would see the eleven differ (the tool tells the first hash that differs, not what
+is on the glass).
+
+### BESIDE THIS PIECE, since the entry below
+
+- THE LEAD'S rf84 (1), 3:50 PM (did my pieces name the two judged rides of LA1.5 that the seventh moved):
+  answered NO at 3:55 PM with the places of this record; the landing builder measured at 4:08 PM that the mover
+  of both is O1558 (the bombardier), "neither the chest's wait nor the gem's flight".
+- ROW O3188 (the contract builder's, a decision taken up after a Pause has no fresh guard), 3:57 PM: my YES to
+  both of his asks: the loop may write the revive prompt's `inputFrom` anew at a take-up and at Pause's Resume,
+  and may tell my `steer` a stick at rest at Resume. No line of mine moves. His head: f507d2e0 (the steer not
+  touched in it). STATED, not ridden by me.
+- THE LEAD'S ct108 (3), asked through the contract builder at 4:57 PM: can a minus zero in state.rider.vel move
+  a hash? Answered 4:59 PM, STATED by reading: by itself no (src/sim/contract/hash.ts l.72); by what reads its
+  sign yes (atan2 of rider.vel in src/sim/director/index.ts l.257-258, src/sim/boss/lords/baron.ts l.121-122,
+  pharaoh.ts l.83-84: -PI for PI), never between two plays of the same inputs, but where a ride is taken up
+  from a save's text. MY PICK BY RULE 24 (1) AND (6), MY NEXT PIECE: the rider keeps no minus zero, as the bodies
+  keep none; a failing test first, the cure in src/sim/rider/index.ts, the stored rides replayed.
+- FLOOR READER 5'S FIND, 4:29 PM (no answer owed; the keeper has it for a row): with the stored row
+  field_zoom_start turned to 0.67 or 0.83, clauses of my tests are red (tests/sim/rider/camera-tray-windows
+  l.193, camera-foot-ease l.229, l.248, l.292, camera-foot-ease-clauses l.118, l.129, l.149; and, causes not
+  read, tests/sim/field/settle-held l.250, walls l.149, schedule-held l.225, tests/sim/rider/holed-ride l.243,
+  ridge-ride l.234). All green at the stored 0.75. Mine to weigh when the row has its number; not started.
+- THE PROBER'S RULES of 3:19, 3:47, 3:50, 4:30 and 4:33 PM are read. The vitest cache (1,228 MB here) is left.
+- A FAULT OF MINE WITH THE CLOCK: my mail to the prober stamped 3:59 PM was written at 3:58 by the clock
+  (read 3:57:19, then guessed); the stamps since are read at the mail.
+
 ## Dec 11, 2026, 3:04 PM MT: ROW O1949 OVER THE FOOD'S RIDES: THE ONE JOINED HEAD (THE LEAD'S rf74 OF 2:14 PM), TWO CLAUSES TURNED TO THE RULING, THE RULING HELD ON THE REAL LOOP BY THREE CLAUSES; TESTS ALONE OVER THE JOIN
 
 THE HEAD: branch `agent/field-food-joined`, this commit, over 86b7b0349fef722bd0db03d24a6d34fcf7e2522a (the
