@@ -1,5 +1,38 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 12, 2026, 7:18 AM MT (clock read 7:18:27). D en85, said plainly at K1's word of 7:18 AM, before the push; no code moves
+
+The piece is 8beacfa8fa0b72b64a88d5c253ca73ff25edcfed (the section below). Five things in plain words:
+(i) THE NEW TEST WAS NEVER RIDDEN WITHOUT near.ts. tests/sim/enemies/near-solids.test.ts and src/sim/enemies/near.ts
+    stand in ONE commit, 8beacfa8, with the three callers' change in index.ts. Without near.ts the test could only
+    fail at its import; that ride was not made. The change in index.ts has no red of its own: the test holds
+    near.ts's three functions beside the plain asking, not that index.ts calls them; that the callers' answers do
+    not move rests on the own folders' rides, on run b of (iii) and on the two plays of the 23 stored rides.
+(ii) THE RED THAT WAS SHOWN is the wrong `far`: with its limit laid by hand as the solid's bound alone,
+    near-solids.test.ts 6 failed of 7 (5:56 AM); near.ts back by copy, its md5 98c6e09b... the same before and
+    after; 7 passed of 7 with near.ts as committed. Before that, at 5:55 AM, 2 failed of 7 by a fault of the test
+    itself (a gap asked over a whole reach, at the edge's last bit), mended in the test.
+(iii) THE TWO INHERITED REDS, at 0.75 on 8beacfa8: tests/sim/director/walls-ride.test.ts l.310 (the stored ride
+    replays/la1-1-death.json, index 14) and tests/sim/enemies/rally-under-strip-count.test.ts l.187
+    (judged/la1-5-none-seed-20261203-phone-sideways.json). RUN b: the two files alone, index.ts laid as f80c9c4a
+    has it (git restore --source=HEAD^), `npx vitest run --fsModuleCache=false` of the two, 0.75, 7:05:58 to
+    7:08:29 AM, exit 1: the same two tests failed, 5 passed, the same lines, the same index 14; index.ts back by
+    git restore --source=HEAD. They are f80c9c4a's. At 1.00 both files are NOT JUDGED (7 tests skipped).
+(iv) WHICH RUNS WENT WITHOUT THE WORD --fsModuleCache=false, all at 0.75, none turning a row on disk, all on the
+    bytes that were then committed (before the commit): the rides of near-solids.test.ts alone (5:55 to 5:56 AM,
+    the wrong `far` among them); tests/engine-math.test.ts and tests/no-clock.test.ts (18 passed); `npm run replay`
+    (5:57:06 to 6:11:52 AM, exit 1, 0 of 23) and `node tools/replay.mjs` with f80c9c4a's index.ts (6:12:14 to
+    6:15:39 AM, exit 1, 0 of 23), which are no vitest; the two profile probes of the Iron Bulwark's one ride.
+    WITH the word: the own folders at both views (6:18:24 to 7:05:43 AM), run b, and tests/tools with the two
+    files at both views (7:09:12 to 7:13:28 AM).
+(v) NOT RUN on 8beacfa8: tests/lands, tests/sim/boss, tests/sim/rider, tests/sim/weapons but
+    iron_bulwark.real.test.ts, tests/sim/integration, tests/scenes, tests/app, tests/capture, tests/world and every
+    other folder outside tests/sim/enemies, tests/sim/director and tests/tools; the whole `npm test`;
+    tests/ui/carry.test.ts; tests/ui/carried-blanks.test.ts.
+ALSO SAID TO K1 AND BY HIM TO THE LEAD: these lists and the two commits 8beacfa8 and 781251d8 went on no line of
+his. From 7:16 AM each list is named to him before its first ride and each commit waits for his line; this commit
+is on his YES of 7:18 AM.
+
 ## Dec 12, 2026, 7:15 AM MT (clock read 7:14:45). D en85: row O706, the three costliest callers of the solids' helper; and what came between 4:14 and 7:15 AM
 
 ### A. THE PIECE: 8beacfa8fa0b72b64a88d5c253ca73ff25edcfed on agent/enemies-o706, ONE commit over f80c9c4adfba2416172c4527c3b2557b47aa7e68
