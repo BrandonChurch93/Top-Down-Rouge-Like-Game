@@ -1,3 +1,35 @@
+## A PHONE TURNED ON A MENU NO LONGER STOPS THE GAME (the keeper's row O3254, the lead's sa111 (1)). Dec 11, 2026, 9:13 PM MT (clock read)
+
+Line agent/screens-o3254, over 6dc74c7b1b8566091e0bdb59819c603d0fb6d627 (the block under this one), whole and unchanged under it. No main joined; no rebase, no forced push. The CODE head is 5f23f6235f0c3e5465a5b503b005298f902d193b; over it stands this report alone; the head handed in is named by mail.
+src/data/MANIFEST.json: NOT MOVED. THE STORED RIDES: NOT MOVED. src/ui/layouts, kit_parts.json, styles.json, assets-src/ui-kit: NOT CHANGED. One file of src moved: src/app/core.ts, 64 lines more, none taken out.
+
+### 1. What a player met, and meets now
+- BEFORE (MEASURED on the built page of 7e413377, this line without the cure): on a phone, the Outfitter with an armour under a lord picked, turned either way: the plate THE GAME STOPPED, "The game hit a fault and stopped.", BACK TO TITLE. The Resume panel on the sideways phone with a tile's name open, turned upright: the same plate. The page said: The screen "outfitter/locked_look_lord" has no layout for sideways_phone at 100% (and "resume_panel/tile_name" ... for upright_phone).
+- NOW (MEASURED on the built page of this head): the Outfitter stands turned, the same armour picked, its lock line told, and stands again turned back. The Resume panel stands turned upright, the tile's name under its tile as the upright panel tells it, and stands again turned back.
+- THE STILLS, 12 of each build, in no commit: /tmp/t60/o3254/stills-before and /tmp/t60/o3254/stills-after on this seat (<window>-<case>-<before|turned|back>.jpg). The pair on the built page of PLAIN MAIN c8fa7029 was run by the prober on his seat with this head's script (section 3), since main is not under this line.
+
+### 2. The reds first, and the cure
+- f9ef8c19: floor reader 7's four heads joined (e6e93be1, af67a3c4, ba95d42a, e449c827; they stand over 9fa3fcf9). MEASURED on this tip before the cure: 14 failed, 44 passed of 58.
+- 40b1e056: one red of mine, tests/app/back-after-window-changed-has-a-layout.test.ts (the window changes while another screen stands over the menu, then Back): 4 failed, 3 passed of 7. Found beside it: Remap keys' list lacked a layout the same way.
+- 9b18266d, THE CURE, src/app/core.ts alone: `menuFits`. When the window's family changes (`applyWindow`), and when Back opens a screen as it was left (`back`), the menu that stands is named again by the family the window has now. A screen of the road has its view made again and stood on, so its own binder names the moment, as at every press. The Settings ask `settingsMoment` again for the group that stands (`groupStanding`). No layout was composed: the data's builder measured that every moment has its form in the other family already (his mail of 8:30 PM).
+- 5f23f623: the page check tests/app/menu-turn-page-check.mjs (both phones, the two places, turned and turned back; stills by an argument).
+
+### 3. Measures, all on 5f23f6235f0c3e5465a5b503b005298f902d193b (the gate's start and end sha the same, the tree clean at both)
+- floor reader 7's four files and mine: 65 of 65 (MEASURED alone before the gate, and inside the set).
+- tsc --noEmit exit 0. npm run build exit 0. hostcheck PASS. skips PASS. layout-names --check PASS. layouts-map-check ALL PASS.
+- The set of 262 files (the map cut's 203, the two of O3191, the five of this row, and every file of tests/app and tests/ui that names setWindow, back() or setAttached; tests/app/level-up-show.test.ts left out as in the quick list): 260 passed, 2 failed; 4,638 tests passed, 12 failed, 10 skipped. The two: tests/ui/words-made.test.ts and tests/ui/ride-list.test.ts, the stored rides' one cause, as on every head of this line.
+- Page checks, each alone: menu-turn (22 PASS), boot-mark, window-throw, hand, hidden, old-steer, page-check live, taken, refused: every one exit 0, no FAIL line.
+- THE SAME SCRIPT OVER THE BUILT PAGE OF PLAIN MAIN c8fa7029, run once by the prober on his seat (his mail of 8:42 PM, MEASURED by him): exit 1, 12 lines PASS, 9 FAIL; the page throws "has no layout" at the turn of the Outfitter either way and of the Resume panel with a tile's name open; the upright panel with no tile pressed turns whole. His eight stills and the log went to the lead.
+- The kit's two reds named in the block under this one: not run again here; no file of the kit moved.
+
+### 4. Picks
+- THE NET of `menuFits`: where a family holds no layout of the moment and the screen's binder names no other, the moment the screen opens on stands, or the first this family holds; for the Settings the first group of the rail. Reached by no walk of today's screens; it stands against a moment carried for one family alone tomorrow. To undo: the last lines of each leg.
+- A tip's or a reason's form that the new family has not gives way to the screen's plain form there: the tile's name of the Resume panel closes on the upright phone (which tells the names under the tiles) and is not opened again by the turn back; a dead row's reason over a paused ride gives way to the paused group, which draws the reason in its rows.
+- The focus is left to the page, as before: the ring is kept by the control's name where the new form holds it.
+
+### 5. Not measured, not run
+- The whole npm test and the quick list: NOT RUN. A real phone turned in the hand: not seen by me; the turn is the browser's window made as wide as it was high. The stills show the plinth of the Outfitter without the knight and the looks' tiles without pictures, before and after alike; why is UNKNOWN to me and not judged here. In the page check the ride paused by itself on both phones before Pause was pressed (the trail: teach_captions, then pause); why is UNKNOWN (a window out of focus pauses, by READ); the check takes the Pause as it stands.
+
 ## THE MOUSE'S LESSON ON THE IPAD AND BOTH PHONES IS CARRIED (the keeper's row O3191, the lead's ruling sa104 (2)). Dec 11, 2026, 8:14 PM MT (clock read)
 
 Line agent/screens-o3191, over ffffbe9c6d5042e7c46cd6e9cf630320792ce862 (the block under this one), whole and unchanged under it. No main joined; no rebase, no forced push. The CODE head is 7e4133778d49d406a427329fe106fbd63708c470; over it stands this report alone; the head handed in is named by mail.
