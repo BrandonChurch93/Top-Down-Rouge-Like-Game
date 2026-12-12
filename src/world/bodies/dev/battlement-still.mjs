@@ -116,7 +116,8 @@ try {
     const shown = new Map();
     let opened = false, done = false, swoops = 0, lastTell = -1;
     for (let tick = step.since + Math.round(SKIP * hz); tick <= end && !done; tick += STEPS ? 1 : EVERY) {
-      const now = await page.evaluate((sec) => window.bodiesDev.rideTo(sec), tick / hz);
+      // half a step short: a whole tick over the rate, times the rate, is not always that tick in a float (tests/world/bodies/ride-to-tick.test.ts)
+      const now = await page.evaluate((sec) => window.bodiesDev.rideTo(sec), (tick - 0.5) / hz);
       if (now.end === 'runOver') break;
       const said = await page.evaluate(() => window.bodiesDev.fightBody());
       if (STEPS) {

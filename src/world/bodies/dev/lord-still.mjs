@@ -98,7 +98,8 @@ try {
       let k = 0;
       for (const share of timed.shares) {
         const until = step.since + Math.floor(share * ticks);
-        const now = await page.evaluate((sec) => window.bodiesDev.rideTo(sec), until / hz);
+        // half a step short: a whole tick over the rate, times the rate, is not always that tick in a float (tests/world/bodies/ride-to-tick.test.ts)
+        const now = await page.evaluate((sec) => window.bodiesDev.rideTo(sec), (until - 0.5) / hz);
         k++;
         await still({ ...step, tick: now.tick }, `-${k}`);
       }

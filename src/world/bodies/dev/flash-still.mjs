@@ -97,7 +97,8 @@ try {
       if (held === null) return { hz, held: null, found: null };
       let found = null;
       for (let tick = held.tick; tick < held.tick + after * hz; tick++) {
-        const there = dev.rideTo(tick / hz);
+        // half a step short: a whole tick over the rate, times the rate, is not always that tick in a float (tests/world/bodies/ride-to-tick.test.ts)
+        const there = dev.rideTo((tick - 0.5) / hz);
         if (there.end !== 'reached') break;
         dev.show(0);
         const n = dev.flashes();
