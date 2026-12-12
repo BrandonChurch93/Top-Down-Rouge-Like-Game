@@ -5,6 +5,30 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O235: THE SPARK OF A FOE'S BLOW TAKES ITS WAY FROM THE PLACE THE EVENT NAMES; AND WHAT WAS OWED TO THIS RECORD (floor reader 7's list by the keeper's LOT WH of Dec 12, 5:45 AM MT; rule 24; written Saturday Dec 12, 6:01 AM, 2026 MT)
+
+Main e6621f0fdf6f2c4562263d43346b18fddb1ead77. This head: three commits over it, no merge. Free 2241 MB at the writing.
+
+(a) O235 (kit/REQUESTS.md R113), HANDED IN with this head.
+- RED 30e879b6b5c313e1803a4b8a3aafe0a234a87d3d: tests/scenes/level/foe-blow-way.test.ts (new, 82 lines, 4 tests). MEASURED on main, the file alone, twice: exit 1, 1 failed and 3 passed of 4, l.56 both times; tsc 0 lines.
+- CURE 1f06c9d8585c7c8e1ced256d16094090ea7b976c: src/scenes/level/model.ts l.2343 to l.2344 (said l.2336 to l.2340), src/scenes/level/kinds.ts l.2639 to l.2645 (words; the figure at l.2647 not turned). Where a foe's hit names a place of its own (src/sim/contract/events.ts l.95 to l.102, `from`) other than the struck place, the spark's way is atan2 of `pos` less `from`; else NO_BLOW_ANGLE as before. A blow of the knight's reads no `from`.
+- MEASURED on the cure's tree, each file alone, niced, --fsModuleCache=false, once: foe-blow-way.test.ts exit 0, 4 of 4; tests/scenes/level/enemy-source-hit.test.ts exit 0, 4 of 4; tests/scenes/level/spark-with-body.test.ts exit 0, 14 of 14; npx tsc --noEmit 0 lines.
+- NOT RUN: any other test, the whole list, the build, the page check, any stored ride, any picture.
+- MANIFEST: no MADE file moved. Stored rides: NOT RIDDEN, so not said by measure; STATED by reading: the scene's list is no part of a stored ride's data. No picture.
+- PICKS: (1) a `from` at the struck place is read as no place. Reason: no side to tell. Undo: model.ts l.2343, drop the two unlike clauses. (2) The knight's blow never reads `from`. Reason: events.ts l.99 to l.101. Undo: model.ts l.2343, drop byEnemy. (3) NO_BLOW_ANGLE's figure stays. Reason: the row asks no more. (4) The test lays the event by hand on a demo body, no stored ride. Reason: the claim is the reading of one field. Undo: remove the file.
+- NOT MINE, said to the effects painter at the push: src/world/effects/steel.ts l.81 to l.82 ("is given the way 0 by the scene") is now so where the event names no place alone.
+- What a player sees: when a foe's blast or body hurts another foe, the hit spark stands on the side the blow came from and runs outward from the blast, on every side; before, each such spark stood as a blow from the left. The knight's own hits look as they did. The look itself waits on the look sample (sc44).
+
+(b) OWED FROM cc53efb1150edce495e4d9a49e192b7676bcf76d (agent/scene-dead-boss-bed, one commit over main, one path tests/scenes/level/dead-boss-band.test.ts, 29 added; handed in Dec 12): the landing builder's red on the join of the eighth 4d97af022afae46c548b23950dedfa140055bf64. CAUSE, by reading: the bed asked of the stored ride replays/la1-5-all-seed-0.json a boss who dies while a hazard of his own is held; stored anew it holds none. CURE: the test's hand holds his health at the least a body can have while a hazard of his stood the step before (the recipe of tests/scenes/level/part-stand-ride.test.ts l.58 to l.62). MEASURED on main: before and after exit 0, 1 of 1; tsc 0 lines. The red NOT measured on my seat (the join is not in my clone); the landing builder's ride tells. PICKS: the hand, no other stored ride sought (a stored ride is made anew with the rules; undo: the block of the hand); one body held; health given back where no hazard of his stands.
+
+(c) THE KEEPER'S LOT UR (Dec 12, 3:48 AM MT), my five answers, picks by rule 24: O3289 built, 2f21bc115dcdf80ac1ed4cd8a7c1f86ba637459f, not under main. O2577: c5348b61 (agent/scene-clock-box) not under main; the kit's half UNKNOWN. O2877: the order of the list is mine, a look, no fault called. O534: none of the eight mine to build; health on 4d57db0603c52383d15b968788f54e92bbbb4fe9, not under main. O1282: a log of draw calls is mine (kit/03-METHOD.md l.183); the whole ride waits on the keeper's wish and the prober's yes.
+
+(d) CORRECTION of this record's entry on 6f41b694ea3f20be674b6c18a921cb7c4da3e255 (O3323), the line "NOT BUILT, my next: the cap first made and first drawn in the warm picture": WRONG. It already stands on main (src/scenes/level/view.ts l.1573 to l.1589, cure 21d6ade7). I build nothing more for O2716; the close is the lead's.
+
+(e) O3348 (the keeper's row of 5:28 AM, withdrawn by him 5:40 AM as row O1937, ruled no fault): MEASURED by a scratch probe on replays/la1-1-all-seed-0.json, 4 rides exit 0: the giant dies at step 19498 with no hazard of his own held; the band is the director's Stampede lane (owner `enemies`), told the tick after. Cause in the rules' director (src/sim/director/index.ts l.800, l.1142, l.1171; game-plan/BALANCE.md l.330). Nothing built; local line boss-lane-death holds no commit and its name is absent at origin.
+
+(f) THE SEVEN ROWS of floor reader 7, answered to the keeper 5:49 AM: O121 the bar is listed (704740de) but lies over the body's top (model.ts l.5146 region) where the card says "under the skull" (game-plan/boss-cards/LA1-borderland-keep.md l.148): PICK the card's place; reason: the card is the plan; undo: none yet, nothing turned; waits on the giants painter's word for the skull's under edge. O235 above. O338 not begun: needs the rules' word for the cloud and a painter; the lead's word first. O592 mine, NEXT. O665 cf64f28140e1f5aa1c7c368ec9fdc7ff23dd22d0 and cbe54ddbf0751678757c345b7b48408b4444dd40, not under main; `--packs` NOT RUN. O2878 no: sparks list with the body, under the Bell's strike. O2951 on main; the flash's own sha UNKNOWN. O3270 (floor reader 4's row): the three figures built on 04502db3fb162a18f474607831ef2b5a7508eb48, not under main; a line for the plan proposed to the keeper.
+
 ## R181'S CURE, THREE WORKING PICTURES, TWO ROWS TO CLOSE (the lead's sc70, sc71, sc72; rule 24; written Friday Dec 11, 1:26 PM, 2026 MT)
 
 Main 567ee9a4. This head brings the record alone, over b3c4ac56.
