@@ -3,6 +3,186 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BZ: THE LEAD'S rb25: THE RIDERS' OWN CAMPAIGN ANEW ON THE FIFTH MAIN (567ee9a4): LANDS 1 AND 2, WORKING TABLES; AND THE DAY'S THREE ORDERS BESIDE IT: rb26 (THE TABLE OF THE SIXTH), rb29 (THE LEVELS RIDE ON THE SIXTH MAIN), rb30 (bots/out/levels.md COMMITTED ALONE) (Dec 11, 2026, 8:15 PM MT)
+
+The lead's rb25 of 11:57 AM MT Dec 11: "NEXT: go on with the campaign on main 567ee9a4 as it stands, the next
+level your pick; name it in one line to me before you begin; the tables are working tables until the movers
+round is on main. You record no ride and move no table." I named it at 11:59 AM: Land 1 from LA1.1, 8 rides an
+attempt, the lands in order, each come to with the gold the riders banked before it, after a merge of main
+under my line. This section is lands 1 and 2 of it, in the form of RIDERS-BY below. Land 3 is NOT ridden:
+it began 7:41:38 PM, was stopped by pid at 7:45:03 PM after LA3.1's first attempt (8 of 8 cleared) and was
+killed by my hand at 8:14:37 PM for the room of section 8; it is ridden anew from its first level.
+
+### 1. What was ridden, and on what
+
+- The tree: 57ac3ff0952c3caeea3d45fdefa589a46b833374, the merge of main
+  567ee9a466656a93f6da0c69238ac5473a6f54e5 (the fifth round) under my line 859a8d65 (the prober's word of
+  12:00 PM; the one clash was work/PICKS.md, set by a fresh writing of `node tools/picks.mjs`: 3824 picks in
+  868 files). Data set d04f2961e7e40aa4a0978afd1472ee28d16babdd415e2adb2b30d1a6ea17c6a2. NOT main as it
+  stands: the sixth (c8fa7029, data c21d8cf6) landed at 2:31 PM, while land 1 was riding. The tables' heads
+  name main 567ee9a4.
+- The commands: `node bots/campaign.mjs --land 1 --seeds 8 --jobs 4 --keep 2026-12-11`, then the same of
+  `--land 2 --after bots/records/campaign-la1-d04f2961-2026-12-11.json`. Land 2 is come to with the 14,327.3
+  gold the riders banked by the end of land 1 (the model: 15,584).
+- THESE ARE WORKING TABLES (rb25). The two records (bots/records/campaign-la1-d04f2961-2026-12-11.json and
+  -la2-) stand UNTRACKED in my worktree and are in no commit: the land after reads the one before from there.
+  PICK (rb25 says "record no ride" and does not name the campaign's own records; RIDERS-BY committed those of
+  lands 7 and 8): left out of the commit is the reading easiest to undo; they are 284 KB each and go in at one
+  word.
+- THE WALL TIMES HOLD PAUSES. The campaign was stopped by pid (SIGSTOP, then SIGCONT) while another order rode
+  alone: 12:39:20 to 1:18:36 PM (2,356 s, in land 1, for rb26), 2:43:07 to 5:52:24 PM (11,357 s, in land 2,
+  for rb29) and 6:10:10 to 6:11:33 PM (83 s, in land 2, for rb30). Riding time: about 6,884 s of land 1's
+  9,240.2 and about 6,678 s of land 2's 18,118.4. A pause moves no figure of the rules: a ride reads no clock.
+- 8 rides an attempt (the PICK of RIDERS-BO); every share stands with its 95% interval, which is wide.
+- The harm these rows count is that of a test rider who is blind to a wind-up with no mark (the lead's ruling
+  of Dec 6, 2026, 3:56 PM MT); the table says so in its head. No lever is pulled or proposed here.
+- RIDES_WITH is empty; no stored ride, no table of bots/out/ and no MANIFEST moved by this sha. Free disk
+  2,530 MB at the start of land 1, 1,737 MB at its end (the fall is the cut of rb26 fetched and laid beside it
+  and its rides' files, not the campaign: one land of it writes under 1 MB), 2,069 MB at the end of land 2 (after the cache step of section 6).
+
+### 2. Lands 1 and 2 on main 567ee9a4 (MEASURED; the bands are game-plan/BALANCE.md l.45 to l.48; the model is research/round8/model/balance_model_corrected_output.txt l.11 and l.12)
+
+| Land | Began | Ended | Exit | Wall time, s | Ranks on arrival (the model) | Levels 5 to 9, first attempts together | Word | Gold banked after level 10 | The model, corrected copy | Riders against the model |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 12:05:31 PM | 2:39:37 PM | 0 | 9,240.2 | 0 (0) | 55.0% (22 of 40 rides, 95% 39.8 to 69.3) | met | 14,327.3 | 15,584 | 91.9% |
+| 2 | 2:39:37 PM | 7:41:38 PM | 0 | 18,118.4 | 13 (14) | 60% (24 of 40 rides, 95% 44.6 to 73.7) | met | 32,234.0 | 34,412 | 93.7% |
+
+Land 1 (the table's head: main 567ee9a4):
+
+| Level | Gold banked on arrival | Ranks on arrival | Revive | First attempt: clears | The model's first attempt, corrected copy | The plan's line, expected rider | Word | Attempts ridden | Share still stuck |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA1.1 | 0 | 0 | no | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 100% | 90% or more (l.45) | at the edge | 2 | 0% |
+| LA1.2 | 1191.3 | 4 | no | 100% (8 of 8 rides, 95% 67.6 to 100) | 100% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA1.3 | 2354.7 | 7 | no | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 100%; the plan's file: 98% | 80 to 100% (l.46) | at the edge | 2 | 0% |
+| LA1.4 | 3817.1 | 10 | no | 100% (8 of 8 rides, 95% 67.6 to 100) | 100% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA1.5 | 5193.2 | 10 | no | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 88% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 3 | 0% |
+| LA1.6 | 6736.2 | 10 | no | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 82%; the plan's file: 95% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 3 | 1.2% |
+| LA1.7 | 8100.0 | 11 | no | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 92% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 2 | 1.6% |
+| LA1.8 | 9276.4 | 11 | no | 37.5% (3 of 8 rides, 95% 13.7 to 69.4) | 75% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 8 | 1.6% |
+| LA1.9 | 10857.8 | 12 | no | 12.5% (1 of 8 rides, 95% 2.2 to 47.1) | 80% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 6 | 1.5% |
+| LA1.10 | 12392.7 | 13 | no | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 42% | 25 to 50% (l.48) | at the edge | 4 | 0.6% |
+
+Land 2 (the table's head: main 567ee9a4):
+
+| Level | Gold banked on arrival | Ranks on arrival | Revive | First attempt: clears | The model's first attempt, corrected copy | The plan's line, expected rider | Word | Attempts ridden | Share still stuck |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA2.1 | 14327.3 | 13 | no | 100% (8 of 8 rides, 95% 67.6 to 100) | 100% | 90% or more (l.45) | met | 1 | 0% |
+| LA2.2 | 15923.9 | 14 | no | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 100% | 80 to 100% (l.46) | met | 2 | 0% |
+| LA2.3 | 17537.6 | 14 | no | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 98% | 80 to 100% (l.46) | at the edge | 3 | 1.2% |
+| LA2.4 | 19082.2 | 15 | no | 100% (8 of 8 rides, 95% 67.6 to 100) | 98%; the plan's file: 100% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA2.5 | 20803.8 | 15 | no | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 98% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 3 | 1.2% |
+| LA2.6 | 22409.0 | 16 | no | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 88% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 6 | 1.7% |
+| LA2.7 | 24257.0 | 16 | no | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 95% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 2 | 0% |
+| LA2.8 | 25831.1 | 17 | no | 37.5% (3 of 8 rides, 95% 13.7 to 69.4) | 82% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 5 | 0.9% |
+| LA2.9 | 27775.7 | 17 | no | 50% (4 of 8 rides, 95% 21.5 to 78.5) | 78% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 6 | 1.1% |
+| LA2.10 | 29703.3 | 18 | no | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 48% | 25 to 50% (l.48) | at the edge | 4 | 1.3% |
+
+The word of a row is the table's own (LR93: met, at the edge, not met), not mine.
+
+### 3. Read against the plan, and against the same lands on the third main (57b00891, RIDERS-BT)
+
+| | Land 1, 567ee9a4 | Land 1, 57b00891 | Land 2, 567ee9a4 | Land 2, 57b00891 |
+| --- | --- | --- | --- | --- |
+| Level 1 (l.45, 90% or more) | 75% (6 of 8): at the edge | 75% (6 of 8): at the edge | 100% (8 of 8): met | 75% (6 of 8): at the edge |
+| Levels 2 to 4 (l.46, 80 to 100%) | 100, 75, 100% | 100, 87.5, 87.5% | 87.5, 62.5, 100% | 87.5, 62.5, 75% |
+| Levels 5 to 9 together (l.47, 55 to 85%) | 55% (22 of 40, 95% 39.8 to 69.3): met | 45% (18 of 40, 95% 30.7 to 60.2): at the edge | 60% (24 of 40, 95% 44.6 to 73.7): met | 57.5% (23 of 40, 95% 42.2 to 71.5): met |
+| Levels 5 to 9, a level a line | 75, 62.5, 87.5, 37.5, 12.5% | 87.5, 37.5, 62.5, 25, 12.5% | 75, 62.5, 75, 37.5, 50% | 75, 62.5, 75, 50, 25% |
+| Level 10 (l.48, 25 to 50%) | 62.5% (5 of 8): at the edge | 62.5% (5 of 8): at the edge | 62.5% (5 of 8): at the edge | 37.5% (3 of 8): met |
+| Gold after level 10 (the model) | 14,327.3 (15,584): 91.9% | 14,858.3: 95.3% | 32,234.0 (34,412): 93.7% | 33,130.9: 96.3% |
+
+- No row of the two lands reads "not met" on main 567ee9a4. With 8 rides an attempt no difference between
+  the two mains in this table is outside the intervals: I name NO movement of hardness from it.
+- LA1.1, the first level a player meets (l.45): 6 of 8 first rides clear it, as on the third main; the two
+  that do not (seeds 1 and 3) die at 223 s and 148 s of the level, before its first boss. It is the test rider
+  with no rank bought, blind to a wind-up with no mark; the gate's own table of LA1.1 (60 rides, bots/out/
+  LA1.1.md) is the measure of that level, not these 8. The share is not new: RIDERS-BT has 6 of 8 on the third
+  main too.
+- LA1.9 stays the hardest of land 1 (1 of 8 first attempts on both mains; the model 80%); LA1.8 takes 8
+  attempts, LA1.9 6. In land 2, LA2.3 (62.5%, 5 of 8, the band 80 to 100%) is at the edge on both mains.
+- The lords (level 10, all attempts): land 1, 32 rides, 23 came to the lord and 23 killed him, 8 died with
+  one fight begun (in the first boss's fight or before the second's), 1 before any; land 2, 32 rides, 21 came
+  to the lord and 21 killed him, 9 died with one fight begun, 2 before any. No rider of the two lands died to
+  a lord.
+- The riders bank less than the model on both lands (91.9% and 93.7%) and a little less than on the third
+  main; the ranks on arrival at land 2 are 13 against the model's 14.
+
+### 4. rb26: the table of the sixth round's cut (DONE 1:18 PM, mailed then)
+
+The cut 79d1ef0f9a5d5a551e00204bd454525f25061975 (trial/t66) laid detached in a scratch tree of its own
+(/tmp/t85/cut), no main and no merge; `nice -n 10 node bots/run.mjs --level LA1.1 --seeds 20 --out
+bots/out/LA1.1.md`, alone, 12:41:18 to 1:17:24 PM, 2,162.6 s, 60 of 60 rides to an end. ONE commit over the cut
+that moves bots/out/LA1.1.md alone: 507921b61957853483d88d234f14a0f521acc3f2 on agent/riders-table-sixth, data
+c21d8cf6681dd23ba6fe28d3f00c177ba70d020527421c5f3b15d64dc40f7750; tests/bots/table-data.test.ts alone on it:
+2 of 2. No band read off it and no finding sent from it, as ordered. The sixth is main since 2:31 PM (c8fa7029).
+
+### 5. rb29: the levels ride on the sixth main, and the gate's ride after it (MEASURED)
+
+- Main c8fa7029d88c70e47457b27133c6221084672c38 laid detached in /tmp/t85/cut by the prober's road (the commit
+  and 5 blobs fetched by id, `GIT_NO_LAZY_FETCH=1 git checkout --detach`), 23 s before the start.
+- `node bots/levels.mjs`, alone, 2:43:17 to 5:16:42 PM, exit 0, 320 rides in 9,202.3 s. Its own last line:
+  "levels: PASS  80 of 80 levels reached their own end in every ride; 0 of 320 rides threw; 0 sound cues fired
+  that the list does not name; record: out/work/bots/levels.json; table: bots/out/levels.md".
+- M10: 1178 cues fired in 320 rides of the levels, 97 not reached, 0 outside the list (of 1275 the rules of
+  today can fire, of 1356 in the sound list).
+- `node bots/run.mjs --check` (what `npm run bots -- --check` runs), alone on the same tree, 5:17:48 to 5:51:58
+  PM, exit 0, 2,047.2 s. Its own last line: "bots: PASS  60 of 60 rides reached an end without error; the table
+  equals bots/out/LA1.1.md, commits apart; M10: 1178 cues fired in 320 rides of the levels, 97 not reached, 0
+  outside the list; record: out/work/bots/LA1.1/run.json". PICK (rb29 says "the bots checks own last line
+  named as it prints" and not that I ride the check): that line is printed by the check alone, so I rode it.
+- df: 1,736 MB at the start, 1,735 the lowest read (one read every 9.5 minutes, about every 20 rides; the stop
+  under 1,612 never fired), 1,735 at the end; out/work/bots/ of that tree 17 MB.
+- The rider of the levels is the test rider kept-alive, no rider of the plan and never a rider of M5's table.
+
+### 6. rb30: bots/out/levels.md made anew on c8fa7029, committed alone (the keeper's row O211)
+
+- (1) The four tests of main that name the file, each alone on c8fa7029 with the new file in the tree (the
+  campaign stopped by pid), all exit 0, NONE TURNS: tests/sim/boss/runner-chase.measure.test.ts 1 skipped of 1
+  (skipped whole without the word RUNNER_CHASE, its l.10 to l.12 and l.257; it names the file in a comment
+  alone, l.29; its rides were NOT RUN); tests/tools/gate-record.test.ts 55 of 55; tests/tools/git-reads.test.ts
+  44 of 44; tests/tools/gate2.test.ts 92 of 92. With the old file I ran none.
+- (2) dd7dd396be70002cdb824c95e8ff0805bb2391d2 on agent/riders-levels-table: ONE commit over c8fa7029 that
+  moves bots/out/levels.md alone (1,002 lines in, 964 out; every level's end stays "clear"); pushed, read back
+  by `git ls-remote`, mailed 6:12 PM. It is NOT under main; the lead: it rides in the lot after the seventh.
+- For the room, the cache step of the lead's pr107 was taken once with nothing alive on the seat: `find
+  node_modules/.vitest-cache -type f -mmin +120 -delete`, 7,506 files; df 1,735 MB before, 2,091 after; told
+  to the prober.
+- (3) The campaign is stopped by pid under 1,612 MB free (a second watcher, 6:01 PM, on the prober's line).
+
+### 7. A slip of mine, set right; and what stands open
+
+- The chain's land script ran `node bots/campaign.mjs` WITHOUT the flag GIT_NO_LAZY_FETCH=1 (it was written at
+  12:05 PM, before the prober's pr102 of 1:41 PM made the flag a rule for every git). The campaign's one word
+  of git to the net is `git ls-remote` for where main stands (bots/main-held.ts, FAR): at land 1's end it
+  printed "fatal: Not a valid commit name c8fa7029..." (main had moved and my store did not hold it), at land
+  2's end "fatal: unable to access ... CONNECT tunnel failed, response 407" (why the road to the net refused
+  that shell is UNKNOWN to me; a push from a fresh shell at 6:11 PM went through). Neither wrote an object and neither moves a figure: the table's head names the main the
+  tree holds (567ee9a4) by ancestry in the store. The script exports the flag now; every land from land 3 on rides under it.
+- OPEN, the lead's: the measure of levels 6 to 10 before and after the enemies builder's tougher tier (rb27,
+  nothing of it now); the ONCE of rb22 (3) (every stored ride and table anew, LA1.1 at 60) after the movers
+  round is on main, on his GO; whether the campaign goes on on 567ee9a4 now that the sixth is main (I ride on
+  as ordered until a word says otherwise).
+
+### 8. What ran on this head, and what did not
+
+- MEASURED on this head's tree (the report apart, which no check reads), in /tmp/t69/wt:
+  `npx vitest run` on my 13 files (tests/bots/main-held, run, check, record, table-data, campaign, own-campaign,
+  levels, limits, tsc-all; tests/tools/picks, picks-unnamed, gate), 8:12:09 to 8:14:13 PM: 13 files, 253 of
+  253, exit 0; no ride was riding (the campaign of land 3 lay stopped by pid in memory beside it).
+  `node tools/picks.mjs --check`: exit 0, "picks: work/PICKS.md equals a fresh writing, 3824 picks in 868
+  files". `node tools/skips.mjs --check`: exit 0, "skips: PASS: the kept list holds every one, and every row of
+  it stands in the code". `npx tsc --noEmit`, alone with nothing else alive, 8:14:47 to 8:15:02 PM: exit 0, 0
+  lines.
+- A TYPE CHECK KILLED FIRST, AND THE SEAT DEAF FOR 27 MINUTES (MEASURED): the first `npx tsc --noEmit` began
+  7:45:03 PM with the campaign stopped by pid but still in memory (five node processes, about 2,000 MB) and
+  1,167 MB lying in /dev/shm (old scratch, not removed by me); the kernel killed it at 8:12:09 PM ("Out of
+  memory: Killed process 4286 (tsc) ... anon-rss:4130008kB", dmesg) and from 7:45 to 8:12 PM the seat answered
+  no command. Run again alone it is green (above), as the prober's rule of 3:50 PM asks. THE LESSON FOR THIS
+  SEAT (7,957 MB of memory, no swap): tsc is run with no campaign in memory, stopped or not.
+- NOT RUN: `npm test` whole; `npm run build`; the levels and the gate's ride on THIS head (they ran on main
+  c8fa7029, section 5); any test of another owner's folder beyond the four of section 6; the lands 3 to 8 of
+  the campaign on 567ee9a4; the kiter through Land 2 (the enemies' builder's ask of 8:06 PM by the lead's en75
+  (3)), which is next.
+
 ## RIDERS-BY: THE LEAD'S rb23: THE RIDERS' OWN CAMPAIGN OF LANDS 7 AND 8, EACH COME TO WITH THE GOLD THE RIDERS BANKED BY THE END OF THE LAND BEFORE (8 RIDES AN ATTEMPT, MAIN 57b00891) (Dec 11, 2026, 10:36 AM MT)
 
 The lead's rb23 of 5:15 AM MT Dec 11: "NEXT, your pick inside: lands 7 and 8 on the campaign as it stands if
