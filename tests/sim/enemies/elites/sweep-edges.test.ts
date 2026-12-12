@@ -521,6 +521,26 @@
 // `beginAct`, "bag.guard = 'up';" dropped: the guard is down only in a Recovery, and no act begins out of
 // one (the test of the pose holds the first half: up on every tick that is no Recovery).
 // cards.ts, the Crystal Hail Fan's one act, ".push(" with ".unshift(": into an empty list.
+// THE FIFTY-EIGHTH SWEEP (seed 58): seven stood, one is held at the foot of this file.
+// `beginAct`, "bag.halt = 0;" dropped: the only place the halt of a cut rush is lifted. Without it one rush
+// cut at a solid cut every rush of that body after it, on open ground too: the body stood through each strike
+// and its box was spent on the tick it went live. The tests of the sixteenth and the twenty-third sweeps end
+// with the cut act; held here on the same card made again with the solid gone.
+// Six change nothing, each STATED by reading and by the probe (the same 256 hashes with each as without:
+// every card, plain and veteran, made again and again on open ground, with a solid in its rush, and left in
+// a tell and in a strike; the hand's marks, its halt and its children's touch hashed beside the rest).
+// `tend`, "h.phase = 'spent';" dropped at a mark's end: the module's pass spends every mark of the enemies
+// by the clock before any hand is asked, as the seventeenth, the twenty-second and the fifty-seventh read.
+// `beginAct`, the summon's "lookAt(state, host, e, bag, -1)" with "1": `fresh` is read by one card's When
+// (cards.ts, "look.fresh === 0") and `births` asks no When.
+// The summon's "born.contact = false;" dropped: the module bears every body with no touch
+// (src/sim/enemies/index.ts `spawn`, "contact: false"), and holds a summon in its grace to none on every
+// tick by the key the hand writes (../summoner.ts `tick`); the bed's bodies are born the same. The ride of
+// ./children-loop.test.ts asks the touch of every child on every tick of its grace, and is green without it.
+// `think`, "} else if (bag.st === 'chain'" with "} if (": the branch before it ends in a tell or a Recovery.
+// `plays`, "held.set(e.body, yes);" dropped: a memo; the answer is made anew each time.
+// `leave`, "bag.hz = [];" dropped: `leave` spends each of those marks just before, and the first lines of
+// `tend` drop every record whose mark is spent or gone.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
@@ -6296,5 +6316,80 @@ describe('the fifty-seventh sweep: a body that leaves holds no card (ENEMIES-eli
       expect(bag.guard, `left in his ${stage}: the guard`).toBe('up');
     }
     expect(left).toEqual([...STAGES]);
+  }, LIMIT_MS);
+});
+
+// THE FIFTY-EIGHTH SWEEP (seed 58).
+
+describe('the fifty-eighth sweep: a rush a solid cut cuts no rush after it (ENEMIES-elites.md l.111, "Solid tree trunks or walls halt that lunge"; play.ts `beginAct`: every act begins with no halt on it)', () => {
+  const RUSHES = PLAYS.filter((play) => cardOf(makeEliteBed(eliteOf(play.heading)), play.heading).acts[0]!.rush > 0);
+  const boxes = (bed: EliteBed): Hazard[] => bed.hazards().filter((h) => h.phase === 'live' && (h.own['m'] as unknown as { k?: string } | undefined)?.k === 'body');
+
+  it('the cards whose first act is a rush are found', () => {
+    expect(RUSHES.length).toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it.each(RUSHES.map((play) => play.heading))('%s: cut half way down its lane, then made again with the solid gone, the body goes the lane\'s whole length and its box is live as on a body never cut, plain and veteran', (heading) => {
+    const play = RUSHES.find((p) => p.heading === heading)!;
+    const n = num(heading);
+    for (const veteran of [false, true]) {
+      const who = veteran ? 'a veteran' : 'plain';
+      /** The first act of the card under way, from its first tick: how far the body went and on how many ticks its box was live. */
+      const firstAct = (bed: EliteBed, at: number, what: string): { went: number; live: number } => {
+        const from = { ...bed.e.pos };
+        let live = 0;
+        const bound = loopBound(bed, what);
+        while (bed.bag().card === at && bed.bag().act === 0 && (bed.bag().st === 'tell' || bed.bag().st === 'strike')) {
+          bound();
+          bed.step();
+          if (boxes(bed).length > 0) live += 1;
+        }
+        return { went: Math.hypot(bed.e.pos.x - from.x, bed.e.pos.y - from.y), live };
+      };
+      const lay = (): { bed: EliteBed; at: number; rush: number } => {
+        const bed = makeEliteBed(eliteOf(heading), false, veteran);
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        const at = start(bed, heading);
+        bed.bag().cds = bed.bag().cds.map(() => NEVER);
+        return { bed, at, rush: bed.cards[at]!.acts[0]!.rush };
+      };
+      // A body never cut: what the first act of the card is on open ground.
+      const open = lay();
+      const whole = firstAct(open.bed, open.at, 'the first act on open ground');
+      expect(whole.went, `${who}: the lane's whole length on open ground`).toBeCloseTo(open.rush, NEAR);
+      expect(whole.live, `${who}: its box is live on open ground`).toBeGreaterThan(0);
+      // The body that is cut.
+      const { bed, at, rush } = lay();
+      bed.wall = bed.e.pos.x + half(rush);
+      const cut = loopBound(bed, 'the halt');
+      while (bed.bag().halt === 0) {
+        cut();
+        bed.step();
+        expect(bed.bag().card, 'the card is under way').toBe(at);
+      }
+      expect(bed.bag().act, 'cut in its first act').toBe(0);
+      bed.wall = null;
+      const over = loopBound(bed, 'the cut card\'s end');
+      while (bed.bag().card >= 0) {
+        over();
+        bed.step();
+      }
+      // The same card again, the knight as far off the body as he was.
+      const spot = play.rider(n);
+      bed.rider(bed.e.pos.x + spot.x, bed.e.pos.y + spot.y);
+      bed.bag().cds = bed.bag().cds.map((_, i) => (i === at ? 0 : NEVER));
+      const again = loopBound(bed, 'the card again');
+      while (bed.bag().card !== at) {
+        again();
+        bed.step();
+      }
+      expect(bed.bag().act, 'in its first act').toBe(0);
+      expect(bed.bag().st, 'in its tell').toBe('tell');
+      const second = firstAct(bed, at, 'the first act after the cut');
+      expect(second.went, `${who}: the lane's whole length, after a rush that was cut`).toBeCloseTo(rush, NEAR);
+      expect(second.live, `${who}: the ticks its box is live, after a rush that was cut`).toBe(whole.live);
+    }
   }, LIMIT_MS);
 });
