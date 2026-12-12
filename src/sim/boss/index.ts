@@ -2630,20 +2630,24 @@ function wallBreakerHolds(state: State, ctx: Ctx, boss: Enemy): boolean {
   return dist(state.rider.pos, boss.pos) >= kitFor(state, ctx).giant.wallbreaker.fromL;
 }
 
-/** The end ring of a Wall Breaker's lane (card G3, l.648 "ending in a Landing ring ... of radius 2 L"). */
-function endRingOf(kit: Kit, l: { x: number; y: number; aim: number; travel: number }): Shape & { kind: 'circle' } {
-  const end = along(l, l.travel);
+/**
+ * The end ring of a Wall Breaker's lane (card G3, l.648 "ending in a Landing ring ... of radius 2 L"): round
+ * the lane's end, where the body's FRONT stops, `front` (its hurt radius) beyond where its middle stops
+ * (RULED, layEndRing).
+ */
+function endRingOf(kit: Kit, l: { x: number; y: number; aim: number; travel: number }, front: number): Shape & { kind: 'circle' } {
+  const end = along(l, front + l.travel);
   return { kind: 'circle', x: end.x, y: end.y, r: kit.giant.wallbreaker.ringR };
 }
 
 /**
  * A Wall Breaker's end ring is told with its lane (card G3, l.648 "both fill together over 1.1 s") and hurts
  * when the run is over (l.650 "drives the ram into the ground at the end: the end ring hurts, Heavy, 0.15 s").
- * PICK (the card names no place of the ring but the lane's end): its centre is where the BODY stops, its
- * feet at the end of its travel, cut by the wall or a solid where the lane is. Since row O3219 the lane's
- * mark ends the body's hurt radius farther on, where its front stops, so the lane's end lies that far past
- * the ring's middle. RULED AGAINST (the lead, Dec 11, 2026, 7:44 PM MT, his bb86 (c)): "NOT as built. Its
- * middle is THE LANES END". The failing test and the cure follow this commit, each in a commit of its own.
+ * RULED (the lead, Dec 11, 2026, 7:44 PM MT, his bb86 (c), the keeper's row O3219): "THE WALL BREAKERS END
+ * RING: NOT as built. Its middle is THE LANES END (ENEMIES-bosses.md l.649, l.651 and l.386), not the place
+ * where the body stops." The lane's end is where the body's front stops (lungeLane), cut by the wall or a
+ * solid where the lane is: the ram is driven into the ground at the body's front. My PICK of the place the
+ * body's middle stops is ended.
  * PICK (Hazard.liveAt is the tick a hazard first hurts, and the ring hurts a run's time after its fill is
  * whole): `tellAt` is the tell's first tick and `liveAt` the run's last; the tick its fill is whole, the
  * lane's `liveAt`, is in its own bag under `fullAt` for the drawer.
@@ -2654,7 +2658,7 @@ function layEndRing(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, told:
   const w = kit.giant.wallbreaker;
   const tick = state.clock.tick;
   const liveAt = told.liveAt + lungeTicks(ctx, w, told.travel);
-  const shape = endRingOf(kit, told);
+  const shape = endRingOf(kit, told, boss.hurtRadius);
   const hazard = addHazard(state, {
     ownerId: boss.id, owner: 'boss', attack: w.name, card: w.code, class: w.class, phase: 'tell', shape,
     liveAt, endAt: liveAt + ctx.ticks(w.ringS), once: true, raw: rawOf(state, ctx, w.class), own: { fullAt: told.liveAt },
@@ -2902,7 +2906,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // The way-out check (LR29) of the lane and its end ring as one mark: no place clear of both in reach,
       // and the giant plays its plain attack, which is checked in its turn.
       // PICK (as for card G2's first lane): a lane that the wall or a solid leaves no run of is the same.
-      if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, marksAsOne([laneMark(lungeLane(w, l, boss.hurtRadius)), shapeMark(endRingOf(kit, l))], true))) return startTell(state, ctx, fight, boss, plainOf(own));
+      if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, marksAsOne([laneMark(lungeLane(w, l, boss.hurtRadius)), shapeMark(endRingOf(kit, l, boss.hurtRadius))], true))) return startTell(state, ctx, fight, boss, plainOf(own));
       startLunges(state, ctx, fight, boss, w, l, tellS, WAY_B);
       return layEndRing(state, ctx, fight, boss, own.chain[0]!);
     }
