@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 5:05 AM MT, Dec 12: the store of rev 309 passed twice; lots VN, VO, VP, VR back; lots VT, VU, VW, VX dealt; picks 1120 and 1121; the page of rev 309 NOT MADE yet
+
+- REV 309, THE STORE (MEASURED by its script, run twice, the second run to carry the true hour of its close, 5:01 AM, by my clock, read): 1,307 open rows of 3,331 ids, the highest O3332, the number O3329 empty by the lead's pm307 (1); 27 new rows, 16 closes, 3 moves of a column; columns: nothing 490, the lead 265, another owner 190, not owed 148, Brandon 122, the phase 92. THE PAGE IS NOT MADE: its chain of scripts is being written now; nothing is pushed on the list's line. Whole run NOT RUN.
+- LOTS BACK since 4:49 AM (each saved whole with its sheet; all for rev 310; every count its reader's, STATED):
+  - VN (floor reader 1), rides on plain main: 13 files, 389 passed, none failed; O31's five files and O970's one green on main; of O82, O267 and O1437 one file each is NOT ON MAIN.
+  - VO (floor reader 8), the ninth's list by GitHub's compare: 98 heads, 81 rows; 52 landings bring all, the first 7 bring 39 rows; 7 rows need more than one landing; 4 heads stand alone on a marked row; 6 heads move the data's manifest over main.
+  - VP (floor reader 4), the 23 marked rows whose cure is under main: held open by a page check or a look 8, by the lead's word 7, by a test of main not run on main 4, by its owner's one line 2, by a part not built 2.
+  - VR (the scaffold's builder): O3304's red and cure, O3302's cure, O3134's picks by test, each on a head that is not main; on main's tip NOT RUN on his seat.
+  - Floor reader 1 beside it: O3258's two failing tests laid over main's tip, both RED twice (STATED by him): the row is red on main.
+- PICKS (rule 24, the lead's pm273 (6) and pm288):
+  - 1120: LOT VT to floor reader 4: the 122 open rows of column Brandon read whole, grouped by the kind of ask, so the lead carries one list. Reason: the column has not been read as one since rev 300.
+  - 1121: three seats dealt by high mail: LOT VU to floor reader 1 (rides on plain main for the marked rows two readers place under main); LOT VW to the scaffold's builder (failing tests alone for two unbuilt marked rows, O1634 and O1280, inside the lent files); LOT VX to floor reader 8 (the rows of column not owed). Reason: each stood with no row (pm303).
+- SAID BESIDE, for the large mail: floor reader 9 SAW row O3065 on the sideways phone too, and the game paused itself before the HUD on his seat; floor reader 10's new red of the chest after a death is no file of main, whose red UNKNOWN until it rides on the cut; the lords' builder names a cure of the tests alone for the frostbow red, for the ninth; the kit's builder: O1982 has nothing left to build and closes at the landing of his line.
+- NOT DONE: the page of rev 309 and its hand-in; the large mail to the lead; the page of rev 310. Whole npm test NOT RUN; tsc NOT RUN; build NOT RUN.
+
 ## 4:49 AM MT, Dec 12: lots VA, VD, VE, VH, VI (both halves), VM, UV, US and the tally of packet 3 back; lots VK to VS dealt; rows O3346 and O3347 reserved; picks 1106 to 1119; O3065 SEEN on main's build, sent to the lead in one line; rev 309 NOT DONE
 
 - REV 309 STANDS UNMADE (NOT DONE, mine): its run stopped four times on anchors of my own script (a mail key, two table lines whose cells are all short, a cut that began at the wrong mark, the counter beside the empty number O3329); each is mended in the script and the run rides again now. Whole run NOT RUN.
