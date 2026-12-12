@@ -1046,6 +1046,13 @@
       "rides": [
         "replays/la1-1-none-seed-3.json"
       ]
+    },
+    {
+      "file": "tools/judged.mjs",
+      "kind": "tool",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-ipad.json"
+      ]
     }
   ]
 }
