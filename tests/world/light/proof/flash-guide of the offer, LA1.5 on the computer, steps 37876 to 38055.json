@@ -53,38 +53,38 @@
     256
    ],
    "safeAreaPx": 21824,
-   "mostFlashesOfABlockInAOneSecondPeriod": 11,
+   "mostFlashesOfABlockInAOneSecondPeriod": 12,
    "byThePlace": {
-    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 896800,
-    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 426900,
-    "thatWithinOneField_px": 83686,
-    "thatWithinOneField_cssPx2": 83686,
-    "shareOfTheSafeArea": 3.835,
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 897600,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 431200,
+    "thatWithinOneField_px": 83536,
+    "thatWithinOneField_cssPx2": 83536,
+    "shareOfTheSafeArea": 3.828,
     "thatSecondBeginsAtStep": 1,
     "whichSecond": "TWO SECONDS, WHICH MAY NOT BE ONE: `thatWithinOneField_px`, `thatWithinOneField_cssPx2`, `shareOfTheSafeArea`, `thatSecondBeginsAtStep` and `over` are of the one-second period with the most px of such blocks within ONE FIELD (the bar is held to that one); `pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond` is of the period with the most over the WHOLE WINDOW. Each is said whole below.",
     "theSecondWithTheMostInOneField": {
      "beginsAtStep": 1,
-     "withinOneField_px": 83686,
-     "overTheWholeWindow_px": 409300
+     "withinOneField_px": 83536,
+     "overTheWholeWindow_px": 415600
     },
     "theSecondWithTheMostOverTheWholeWindow": {
      "beginsAtStep": 5,
-     "overTheWholeWindow_px": 426900
+     "overTheWholeWindow_px": 431200
     },
     "over": true
    },
    "byTheMoment": {
-    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 37536,
-    "thatInCssPx2": 37536,
-    "shareOfTheSafeArea": 1.72,
-    "largeTransitions": 12,
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 38036,
+    "thatInCssPx2": 38036,
+    "shareOfTheSafeArea": 1.743,
+    "largeTransitions": 11,
     "mostLargeFlashesInAOneSecondPeriod": 1,
     "over": false
    },
    "red": {
-    "blockStatesOfSaturatedRed": 7781,
-    "mostPxOfSaturatedRedOnOnePicture": 21401,
-    "redTransitions": 96,
+    "blockStatesOfSaturatedRed": 12180,
+    "mostPxOfSaturatedRedOnOnePicture": 27874,
+    "redTransitions": 118,
     "mostRedFlashesOfABlockInAOneSecondPeriod": 2,
     "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
     "thatWithinOneField_px": 0,
@@ -103,23 +103,23 @@
    "atCoarserBlocks": {
     "20 css px": {
      "mostFlashes": 9,
-     "pxOverInOneSecond": 160800,
-     "withinOneField_px": 66320,
-     "largeTransitions": 14
+     "pxOverInOneSecond": 159600,
+     "withinOneField_px": 68600,
+     "largeTransitions": 12
     },
     "60 css px": {
      "mostFlashes": 7,
-     "pxOverInOneSecond": 61200,
-     "withinOneField_px": 40560,
-     "largeTransitions": 22
+     "pxOverInOneSecond": 54000,
+     "withinOneField_px": 35280,
+     "largeTransitions": 20
     }
    },
    "overTheGuidesBar": true,
    "byTheScreenAndTheEye": {
     "mmPerPx_fromThePlan": 0.2761,
     "planLine": "game-plan/BALANCE-feel.md l.57",
-    "theWholeAreaOfTheWorstSecond_mm2": 32549.0,
-    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 2387
+    "theWholeAreaOfTheWorstSecond_mm2": 32876.9,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 2399
    }
   },
   "rule28": {
@@ -148,36 +148,36 @@
    "safeAreaPx": 21824,
    "mostFlashesOfABlockInAOneSecondPeriod": 12,
    "byThePlace": {
-    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 1043600,
-    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 550600,
-    "thatWithinOneField_px": 86286,
-    "thatWithinOneField_cssPx2": 86286,
-    "shareOfTheSafeArea": 3.954,
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 1043500,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 552500,
+    "thatWithinOneField_px": 86626,
+    "thatWithinOneField_cssPx2": 86626,
+    "shareOfTheSafeArea": 3.969,
     "thatSecondBeginsAtStep": 5,
     "whichSecond": "TWO SECONDS, WHICH MAY NOT BE ONE: `thatWithinOneField_px`, `thatWithinOneField_cssPx2`, `shareOfTheSafeArea`, `thatSecondBeginsAtStep` and `over` are of the one-second period with the most px of such blocks within ONE FIELD (the bar is held to that one); `pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond` is of the period with the most over the WHOLE WINDOW. Each is said whole below.",
     "theSecondWithTheMostInOneField": {
      "beginsAtStep": 5,
-     "withinOneField_px": 86286,
-     "overTheWholeWindow_px": 546200
+     "withinOneField_px": 86626,
+     "overTheWholeWindow_px": 548500
     },
     "theSecondWithTheMostOverTheWholeWindow": {
      "beginsAtStep": 10,
-     "overTheWholeWindow_px": 550600
+     "overTheWholeWindow_px": 552500
     },
     "over": true
    },
    "byTheMoment": {
-    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 30756,
-    "thatInCssPx2": 30756,
-    "shareOfTheSafeArea": 1.409,
-    "largeTransitions": 13,
-    "mostLargeFlashesInAOneSecondPeriod": 2,
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 31156,
+    "thatInCssPx2": 31156,
+    "shareOfTheSafeArea": 1.428,
+    "largeTransitions": 11,
+    "mostLargeFlashesInAOneSecondPeriod": 1,
     "over": false
    },
    "red": {
-    "blockStatesOfSaturatedRed": 5168,
-    "mostPxOfSaturatedRedOnOnePicture": 18382,
-    "redTransitions": 97,
+    "blockStatesOfSaturatedRed": 10866,
+    "mostPxOfSaturatedRedOnOnePicture": 26213,
+    "redTransitions": 118,
     "mostRedFlashesOfABlockInAOneSecondPeriod": 2,
     "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
     "thatWithinOneField_px": 0,
@@ -196,23 +196,23 @@
    "atCoarserBlocks": {
     "20 css px": {
      "mostFlashes": 10,
-     "pxOverInOneSecond": 244000,
-     "withinOneField_px": 77536,
-     "largeTransitions": 13
+     "pxOverInOneSecond": 251200,
+     "withinOneField_px": 77500,
+     "largeTransitions": 11
     },
     "60 css px": {
-     "mostFlashes": 7,
+     "mostFlashes": 6,
      "pxOverInOneSecond": 61200,
-     "withinOneField_px": 33360,
-     "largeTransitions": 19
+     "withinOneField_px": 36780,
+     "largeTransitions": 17
     }
    },
    "overTheGuidesBar": true,
    "byTheScreenAndTheEye": {
     "mmPerPx_fromThePlan": 0.2761,
     "planLine": "game-plan/BALANCE-feel.md l.57",
-    "theWholeAreaOfTheWorstSecond_mm2": 41980.5,
-    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 2711
+    "theWholeAreaOfTheWorstSecond_mm2": 42125.4,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 2716
    }
   },
   "uptopainting": {
@@ -241,36 +241,36 @@
    "safeAreaPx": 21824,
    "mostFlashesOfABlockInAOneSecondPeriod": 11,
    "byThePlace": {
-    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 628400,
-    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 330100,
-    "thatWithinOneField_px": 82000,
-    "thatWithinOneField_cssPx2": 82000,
-    "shareOfTheSafeArea": 3.757,
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 629700,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 334000,
+    "thatWithinOneField_px": 81806,
+    "thatWithinOneField_cssPx2": 81806,
+    "shareOfTheSafeArea": 3.748,
     "thatSecondBeginsAtStep": 1,
     "whichSecond": "TWO SECONDS, WHICH MAY NOT BE ONE: `thatWithinOneField_px`, `thatWithinOneField_cssPx2`, `shareOfTheSafeArea`, `thatSecondBeginsAtStep` and `over` are of the one-second period with the most px of such blocks within ONE FIELD (the bar is held to that one); `pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond` is of the period with the most over the WHOLE WINDOW. Each is said whole below.",
     "theSecondWithTheMostInOneField": {
      "beginsAtStep": 1,
-     "withinOneField_px": 82000,
-     "overTheWholeWindow_px": 321100
+     "withinOneField_px": 81806,
+     "overTheWholeWindow_px": 323700
     },
     "theSecondWithTheMostOverTheWholeWindow": {
      "beginsAtStep": 118,
-     "overTheWholeWindow_px": 330100
+     "overTheWholeWindow_px": 334000
     },
     "over": true
    },
    "byTheMoment": {
-    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 38426,
-    "thatInCssPx2": 38426,
-    "shareOfTheSafeArea": 1.761,
-    "largeTransitions": 13,
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 38956,
+    "thatInCssPx2": 38956,
+    "shareOfTheSafeArea": 1.785,
+    "largeTransitions": 11,
     "mostLargeFlashesInAOneSecondPeriod": 1,
     "over": false
    },
    "red": {
-    "blockStatesOfSaturatedRed": 9663,
-    "mostPxOfSaturatedRedOnOnePicture": 24989,
-    "redTransitions": 64,
+    "blockStatesOfSaturatedRed": 13651,
+    "mostPxOfSaturatedRedOnOnePicture": 30428,
+    "redTransitions": 89,
     "mostRedFlashesOfABlockInAOneSecondPeriod": 2,
     "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
     "thatWithinOneField_px": 0,
@@ -289,23 +289,23 @@
    "atCoarserBlocks": {
     "20 css px": {
      "mostFlashes": 9,
-     "pxOverInOneSecond": 152800,
-     "withinOneField_px": 65840,
-     "largeTransitions": 12
+     "pxOverInOneSecond": 151200,
+     "withinOneField_px": 65020,
+     "largeTransitions": 11
     },
     "60 css px": {
      "mostFlashes": 6,
-     "pxOverInOneSecond": 64800,
-     "withinOneField_px": 41216,
-     "largeTransitions": 27
+     "pxOverInOneSecond": 54000,
+     "withinOneField_px": 33360,
+     "largeTransitions": 22
     }
    },
    "overTheGuidesBar": true,
    "byTheScreenAndTheEye": {
     "mmPerPx_fromThePlan": 0.2761,
     "planLine": "game-plan/BALANCE-feel.md l.57",
-    "theWholeAreaOfTheWorstSecond_mm2": 25168.5,
-    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 2099
+    "theWholeAreaOfTheWorstSecond_mm2": 25465.8,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 2112
    }
   },
   "darkerfield": {
@@ -334,36 +334,36 @@
    "safeAreaPx": 21824,
    "mostFlashesOfABlockInAOneSecondPeriod": 11,
    "byThePlace": {
-    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 525100,
-    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 300400,
-    "thatWithinOneField_px": 81290,
-    "thatWithinOneField_cssPx2": 81290,
-    "shareOfTheSafeArea": 3.725,
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 525500,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 303800,
+    "thatWithinOneField_px": 80996,
+    "thatWithinOneField_cssPx2": 80996,
+    "shareOfTheSafeArea": 3.711,
     "thatSecondBeginsAtStep": 1,
     "whichSecond": "TWO SECONDS, WHICH MAY NOT BE ONE: `thatWithinOneField_px`, `thatWithinOneField_cssPx2`, `shareOfTheSafeArea`, `thatSecondBeginsAtStep` and `over` are of the one-second period with the most px of such blocks within ONE FIELD (the bar is held to that one); `pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond` is of the period with the most over the WHOLE WINDOW. Each is said whole below.",
     "theSecondWithTheMostInOneField": {
      "beginsAtStep": 1,
-     "withinOneField_px": 81290,
-     "overTheWholeWindow_px": 285800
+     "withinOneField_px": 80996,
+     "overTheWholeWindow_px": 286100
     },
     "theSecondWithTheMostOverTheWholeWindow": {
      "beginsAtStep": 118,
-     "overTheWholeWindow_px": 300400
+     "overTheWholeWindow_px": 303800
     },
     "over": true
    },
    "byTheMoment": {
-    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 38966,
-    "thatInCssPx2": 38966,
-    "shareOfTheSafeArea": 1.785,
-    "largeTransitions": 13,
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 39626,
+    "thatInCssPx2": 39626,
+    "shareOfTheSafeArea": 1.816,
+    "largeTransitions": 12,
     "mostLargeFlashesInAOneSecondPeriod": 1,
     "over": false
    },
    "red": {
-    "blockStatesOfSaturatedRed": 10472,
-    "mostPxOfSaturatedRedOnOnePicture": 26294,
-    "redTransitions": 65,
+    "blockStatesOfSaturatedRed": 14249,
+    "mostPxOfSaturatedRedOnOnePicture": 31420,
+    "redTransitions": 75,
     "mostRedFlashesOfABlockInAOneSecondPeriod": 2,
     "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
     "thatWithinOneField_px": 0,
@@ -382,23 +382,23 @@
    "atCoarserBlocks": {
     "20 css px": {
      "mostFlashes": 9,
-     "pxOverInOneSecond": 146400,
-     "withinOneField_px": 65120,
-     "largeTransitions": 12
+     "pxOverInOneSecond": 144000,
+     "withinOneField_px": 65000,
+     "largeTransitions": 11
     },
     "60 css px": {
      "mostFlashes": 6,
-     "pxOverInOneSecond": 64800,
-     "withinOneField_px": 44160,
-     "largeTransitions": 28
+     "pxOverInOneSecond": 50400,
+     "withinOneField_px": 33360,
+     "largeTransitions": 25
     }
    },
    "overTheGuidesBar": true,
    "byTheScreenAndTheEye": {
     "mmPerPx_fromThePlan": 0.2761,
     "planLine": "game-plan/BALANCE-feel.md l.57",
-    "theWholeAreaOfTheWorstSecond_mm2": 22904.0,
-    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 2003
+    "theWholeAreaOfTheWorstSecond_mm2": 23163.2,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 2014
    }
   }
  }

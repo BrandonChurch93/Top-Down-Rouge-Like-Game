@@ -18,6 +18,10 @@
 //                      its pictures removed once they are read)
 //   --out <dir>        under out/ (never committed): <way>/f-<step>.jpg and FACTS.json (a run of some ways of
 //                      the same steps is laid into the FACTS.json that is there)
+//   --flashing reduced|off  the word of the player's `flashing` (game-plan/GAME-PLAN-settings.md l.36) handed to the
+//                      scene and to the light before the ride, as the app hands it (light.ts, `words`); none named:
+//                      the setting's own start. FACTS.json says the word and what the scene took (the keeper's LOT
+//                      SN (2) of Dec 12, 2026, row O2983: the Bridge measured at Reduced and at Off)
 // It reads no clock. FACTS.json says what was laid: STATED by the page until read from the pictures.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
@@ -50,6 +54,8 @@ const PAGE = '/tests/world/light/dev/light.html';
  *  it). A half as these films always were; the effects painter's page draws the one method's pictures at 0
  *  (src/world/effects/dev/still.mjs, his mail of Dec 11, 2026, 5:50 AM MT), so a measure beside his is ridden at 0. */
 const SHARE = typeof a.share === 'string' ? Number(a.share) : 0.5;
+/** --flashing <word>: the player's word, handed on as it is typed; the scene's door says whether it took one. */
+const FLASHING = typeof a.flashing === 'string' ? a.flashing : null;
 if (!(SHARE >= 0 && SHARE <= 1)) throw new Error(`--share ${a.share}: a share of the tick, 0 to 1`);
 
 /** --overlay <folder>: another's head's src/ served over this tree's (tests/world/floors/dev/overlay.mjs). */
@@ -68,7 +74,7 @@ await server.listen();
 const base = `http://127.0.0.1:${server.httpServer.address().port}`;
 const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
 const { width, height } = cfg.windows[name];
-const facts = { made: `node tests/world/light/dev/light-film.mjs ${process.argv.slice(2).join(' ')}`, browser: version, drawing, ride: a.ride, overlay: overlayFacts(OVERLAY), public: a.public ?? null, share: SHARE, window: name, width, height, from: FROM, steps: STEPS, lead: LEAD, ways: {} };
+const facts = { made: `node tests/world/light/dev/light-film.mjs ${process.argv.slice(2).join(' ')}`, browser: version, drawing, ride: a.ride, overlay: overlayFacts(OVERLAY), public: a.public ?? null, share: SHARE, window: name, width, height, from: FROM, steps: STEPS, lead: LEAD, flashing: FLASHING, ways: {} };
 try {
   for (const way of WAYS) {
     mkdirSync(at(`${OUT}/${way}`), { recursive: true });
@@ -87,6 +93,11 @@ try {
     if (!world.stood) throw new Error(`the pack of ${world.level} did not stand: ${world.faults.join('; ')}`);
     // --no-walls: no wall of the map is painted (the keeper's row O3094: where a mark's paint lies under it)
     if (a['no-walls']) facts.noWalls = await page.evaluate(() => window.lightDev.noWalls(true));
+    if (FLASHING !== null) {
+      const took = await page.evaluate((f) => window.lightDev.words({ flashing: f }), FLASHING);
+      if (!took.sceneTook.includes('flashing')) throw new Error(`--flashing ${FLASHING}: this scene takes no word of flashing`);
+      facts.sceneTook = took.sceneTook;
+    }
     await page.evaluate((t) => window.lightDev.rideTo(t, 0), FROM - LEAD - 1);
     const own = await page.evaluate(() => window.lightDev.look());
     if (way === 'plain') {

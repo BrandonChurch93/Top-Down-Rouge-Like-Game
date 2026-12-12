@@ -55,8 +55,8 @@
    "safeAreaPx": 21824,
    "mostFlashesOfABlockInAOneSecondPeriod": 12,
    "byThePlace": {
-    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 664800,
-    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 231600,
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 663400,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 231100,
     "thatWithinOneField_px": 51750,
     "thatWithinOneField_cssPx2": 51750,
     "shareOfTheSafeArea": 2.371,
@@ -65,25 +65,25 @@
     "theSecondWithTheMostInOneField": {
      "beginsAtStep": 2,
      "withinOneField_px": 51750,
-     "overTheWholeWindow_px": 197700
+     "overTheWholeWindow_px": 197100
     },
     "theSecondWithTheMostOverTheWholeWindow": {
      "beginsAtStep": 25,
-     "overTheWholeWindow_px": 231600
+     "overTheWholeWindow_px": 231100
     },
     "over": true
    },
    "byTheMoment": {
-    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 25780,
-    "thatInCssPx2": 25780,
-    "shareOfTheSafeArea": 1.181,
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 25680,
+    "thatInCssPx2": 25680,
+    "shareOfTheSafeArea": 1.177,
     "largeTransitions": 1,
     "mostLargeFlashesInAOneSecondPeriod": 0,
     "over": false
    },
    "red": {
     "blockStatesOfSaturatedRed": 2990,
-    "mostPxOfSaturatedRedOnOnePicture": 4756,
+    "mostPxOfSaturatedRedOnOnePicture": 4901,
     "redTransitions": 447,
     "mostRedFlashesOfABlockInAOneSecondPeriod": 2,
     "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
@@ -105,7 +105,7 @@
      "mostFlashes": 6,
      "pxOverInOneSecond": 18800,
      "withinOneField_px": 11440,
-     "largeTransitions": 3
+     "largeTransitions": 2
     },
     "60 css px": {
      "mostFlashes": 3,
@@ -118,8 +118,8 @@
    "byTheScreenAndTheEye": {
     "mmPerPx_fromThePlan": 0.2761,
     "planLine": "game-plan/BALANCE-feel.md l.57",
-    "theWholeAreaOfTheWorstSecond_mm2": 17658.3,
-    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 1758
+    "theWholeAreaOfTheWorstSecond_mm2": 17620.2,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 1757
    }
   },
   "fallback": {
@@ -148,8 +148,8 @@
    "safeAreaPx": 21824,
    "mostFlashesOfABlockInAOneSecondPeriod": 11,
    "byThePlace": {
-    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 656000,
-    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 224800,
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 655000,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 224300,
     "thatWithinOneField_px": 47830,
     "thatWithinOneField_cssPx2": 47830,
     "shareOfTheSafeArea": 2.192,
@@ -158,25 +158,25 @@
     "theSecondWithTheMostInOneField": {
      "beginsAtStep": 2,
      "withinOneField_px": 47830,
-     "overTheWholeWindow_px": 190200
+     "overTheWholeWindow_px": 189900
     },
     "theSecondWithTheMostOverTheWholeWindow": {
      "beginsAtStep": 29,
-     "overTheWholeWindow_px": 224800
+     "overTheWholeWindow_px": 224300
     },
     "over": true
    },
    "byTheMoment": {
-    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 25780,
-    "thatInCssPx2": 25780,
-    "shareOfTheSafeArea": 1.181,
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 25880,
+    "thatInCssPx2": 25880,
+    "shareOfTheSafeArea": 1.186,
     "largeTransitions": 1,
     "mostLargeFlashesInAOneSecondPeriod": 0,
     "over": false
    },
    "red": {
     "blockStatesOfSaturatedRed": 3001,
-    "mostPxOfSaturatedRedOnOnePicture": 4782,
+    "mostPxOfSaturatedRedOnOnePicture": 4906,
     "redTransitions": 449,
     "mostRedFlashesOfABlockInAOneSecondPeriod": 2,
     "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
@@ -198,21 +198,21 @@
      "mostFlashes": 7,
      "pxOverInOneSecond": 18800,
      "withinOneField_px": 11040,
-     "largeTransitions": 3
+     "largeTransitions": 2
     },
     "60 css px": {
      "mostFlashes": 3,
      "pxOverInOneSecond": 0,
      "withinOneField_px": 0,
-     "largeTransitions": 6
+     "largeTransitions": 7
     }
    },
    "overTheGuidesBar": true,
    "byTheScreenAndTheEye": {
     "mmPerPx_fromThePlan": 0.2761,
     "planLine": "game-plan/BALANCE-feel.md l.57",
-    "theWholeAreaOfTheWorstSecond_mm2": 17139.9,
-    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 1732
+    "theWholeAreaOfTheWorstSecond_mm2": 17101.8,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 1731
    }
   }
  }

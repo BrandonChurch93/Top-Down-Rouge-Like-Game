@@ -6,7 +6,7 @@
   "rev": "72872316a2fe81924b5ca302bde942a7a2281723",
   "sha256": "21ac29d4dc658febdd1ac8ab847731f1a999fbdd8da05c8f791927df5d797821"
  },
- "folder": "guide-offer-la1-5-wide-37876-785169a0",
+ "folder": "guide-offer-la1-5-wide-37876-48c7d920",
  "window": "wide",
  "without": "nolight",
  "terms": {
@@ -24,17 +24,17 @@
  "atBlocks": {
   "60 css px": {
    "without": {
-    "places": 43,
-    "withinOneField_px": 40560,
+    "places": 36,
+    "withinOneField_px": 35280,
     "mostFlashes": 7
    },
    "with": {
     "fallback": {
-     "places": 45,
+     "places": 38,
      "new": 2,
      "gone": 0,
-     "mostNewInOneAndTheSameSecond": 5,
-     "withinOneField_px": 43980,
+     "mostNewInOneAndTheSameSecond": 3,
+     "withinOneField_px": 35280,
      "mostFlashes": 6,
      "theNewPlaces": [
       {
@@ -61,7 +61,7 @@
         ],
         "with": [
          "-32",
-         "+51",
+         "+66",
          "-110",
          "+120",
          "-130",
@@ -87,30 +87,28 @@
        "transitionsAtPictures": {
         "without": [
          "+16",
-         "-21",
+         "-23",
          "+40",
          "-48",
          "+74",
          "-87",
          "+115",
-         "-141",
-         "+163",
-         "-177"
+         "-147",
+         "+164"
         ],
         "with": [
          "-14",
          "+16",
-         "-21",
+         "-23",
          "+40",
          "-48",
-         "+50",
-         "-57",
+         "+51",
+         "-59",
          "+73",
          "-85",
          "+100",
-         "-141",
-         "+163",
-         "-177"
+         "-147",
+         "+164"
         ]
        }
       }
@@ -121,35 +119,35 @@
   },
   "20 css px": {
    "without": {
-    "places": 882,
-    "withinOneField_px": 66320,
+    "places": 883,
+    "withinOneField_px": 68600,
     "mostFlashes": 9
    },
    "with": {
     "fallback": {
      "places": 950,
-     "new": 110,
+     "new": 109,
      "gone": 42,
-     "mostNewInOneAndTheSameSecond": 51,
-     "withinOneField_px": 66960,
+     "mostNewInOneAndTheSameSecond": 52,
+     "withinOneField_px": 67800,
      "mostFlashes": 9
     }
    }
   },
   "10 css px": {
    "without": {
-    "places": 8968,
-    "withinOneField_px": 83686,
-    "mostFlashes": 11
+    "places": 8976,
+    "withinOneField_px": 83536,
+    "mostFlashes": 12
    },
    "with": {
     "fallback": {
-     "places": 9271,
+     "places": 9281,
      "new": 623,
-     "gone": 320,
-     "mostNewInOneAndTheSameSecond": 367,
-     "withinOneField_px": 83546,
-     "mostFlashes": 11
+     "gone": 318,
+     "mostNewInOneAndTheSameSecond": 363,
+     "withinOneField_px": 83290,
+     "mostFlashes": 12
     }
    }
   }
