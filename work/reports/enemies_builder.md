@@ -1,5 +1,115 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 12, 2026, 7:15 AM MT (clock read 7:14:45). D en85: row O706, the three costliest callers of the solids' helper; and what came between 4:14 and 7:15 AM
+
+### A. THE PIECE: 8beacfa8fa0b72b64a88d5c253ca73ff25edcfed on agent/enemies-o706, ONE commit over f80c9c4adfba2416172c4527c3b2557b47aa7e68
+The row (the keeper's O706; the lead's mails of Dec 5, 3:53 and 4:07 AM): "no further cut of the helper itself; the
+three costliest callers are the enemies' builder's", the weapons' helper measuring before and after, no round forced.
+Taken by RULE 24 (6) at 5:47 AM as my next open row (my record's earlier "no order" was a misreading of mine).
+Numstat f80c9c4a..8beacfa8: src/sim/enemies/index.ts 7/12; src/sim/enemies/near.ts 96/0 (new);
+tests/sim/enemies/near-solids.test.ts 258/0 (new). Three paths, all in my folders. src/data/MANIFEST.json NOT MOVED.
+No new skip, todo or expected fail. No contract path, no file of another owner.
+1. src/sim/enemies/near.ts (new; imports ../contract/index alone): `nearSolids` l.46, `feel` l.66, `stepRound` l.88.
+   A solid is FAR from a place, for a reach, when the place lies farther from the solid's middle than the solid's
+   bound (its radius; a capsule's radius and |hx| + |hy|) and TWICE the reach. A far solid is not handed to the
+   helper; every other is, as before, in the list's order (firstHit's tie is "the first in the list"). Where one
+   solid is not far from a step's end, moveRound is asked of the WHOLE list, so nothing is argued about a push
+   that lands a body near another solid. A reach that is not over nought drops nothing.
+2. src/sim/enemies/index.ts: l.1125 wayRound's feelers ask `feel` (the reach: the body's radius and the feelers'
+   length; `goalIn` and the kept solid's branch l.1111 to l.1118 read the whole list as before); l.1617 pursue's
+   step and l.2629 the putting out after the crowd's push ask `stepRound`. The import of SolidHit goes (unused).
+   NOT moved: the stampede's step l.1442 and a post's walk l.1502 (not among the three; plain moveRound).
+3. tests/sim/enemies/near-solids.test.ts (new, 7 tests, readLimit 60,000 ms by name; no bed, no view read): in the
+   form of tests/sim/contract/solids-same.test.ts. Each caller beside its plain asking (the code index.ts had,
+   written out in the test), every number by its eight bytes, on 12 fields of 16 solids a seed from the named
+   streams test.enemies.near.* under BED_SEEDS; the sizes are the settings', the feelers' length and count the
+   plan's (planNumber). Cases laid at the very edge of FAR, to the bit and a bit either side; on a solid's middle;
+   inside one; two solids one on the other (the tie).
+PICKS (inside my piece, none a number of the game, none marked PICK in the code since nothing of the plan is read
+anew): (a) the margin is twice the reach, where once would do by the sum: a whole reach of room, so that no last
+bit decides whether a far solid could be met; to undo, the one line of `far`. (b) a capsule's bound by its two legs
+(|hx| + |hy|), no root taken. (c) the three callers only; the other two calls of moveRound are left.
+WHAT A PLAYER SEES: nothing. No answer moves (B, 2 and 3).
+
+### B. MEASURED on exactly 8beacfa8 (tree 46270d3f111af53ecb3d3d72bc1e4b074ef2c3a4), each run ALONE on my machine and niced
+/tmp/wtm, list 9 lines md5 a154cf13c89da6948927bbc165e21071; every ride with --fsModuleCache=false; free 3,131 to 3,135 MB.
+1. My own folders whole (tests/sim/enemies, tests/sim/director):
+   0.75 (6:18:24 to 6:43:08 AM): 325 files, 323 passed, 2 FAILED; tests 7,695 passed, 2 failed, 1 expected fail,
+   1 skipped, 1 todo. 1.00 (6:43:09 to 7:05:43 AM): 325 files, 325 passed; tests 7,688 passed, 1 expected fail,
+   8 skipped, 1 todo (the two files below are NOT JUDGED at 1.00, 7 tests, by the data on disk).
+   THE TWO REDS, word for word, OF THE STORED KIND and KNOWN (this record, the section of en77, THE OWN LIST):
+   `tests/sim/director/walls-ride.test.ts > the walls' seam: an Open Field does not move > WALLS: the stored ride
+   replays/la1-1-death.json of LA1.1 plays equal at every checkpoint and at its end`, l.310, "expected { index: 14,
+   recorded: { …(4) }, …(1) } to be null"; and `tests/sim/enemies/rally-under-strip-count.test.ts > O1035, a
+   measure: ... > judged/la1-5-none-seed-20261203-phone-sideways.json: played from its file to its last
+   checkpoint, equal to the file's; ...`, l.187, "expected false to be true".
+   READ TO THEIR CAUSE: the two files ridden ALONE at 0.75 with index.ts as f80c9c4a has it (git restore
+   --source=HEAD^, 7:05:58 to 7:08:29 AM, laid back after, status clean): the SAME two red, 5 passed, the same
+   lines and the same index 14. They are f80c9c4a's (its movers wait for the ONE recording), not this commit's.
+2. THE 23 STORED RIDES END AS THEY DID BEFORE THE CUT. `npm run replay` on the cut (5:57:06 to 6:11:52 AM, on the
+   files as committed: index.ts md5 87f172cb..., near.ts md5 98c6e09b... then and at the commit): exit 1, "0 of 23
+   replays equal ..."; each ride's two plays equal ("twice: pass"). `node tools/replay.mjs` with index.ts as
+   f80c9c4a has it (6:12:14 to 6:15:39 AM): exit 1, 0 of 23. The two records laid side by side by a script of
+   mine (/tmp/zk, not committed): of each ride the steps, the world tick, the end hash, the end, and the words of
+   its first unequal checkpoint (the played hash in them): THE SAME 23 OF 23, 748,755 steps. So the stored files
+   are unequal on f80c9c4a with or without the cut, and the cut moves no played hash. This is MEASURED as two runs
+   of the tool and STATED as their comparison (no test holds it; near-solids.test.ts holds the callers).
+3. tests/sim/enemies/near-solids.test.ts: 7 of 7 at both views. Its prints (the same at both): the feelers 9,600
+   askings a seed, unlike 0 (hits 709 and 786, began inside 1,629 and 1,553, clear 7,262 and 7,261); the steps
+   9,600 a seed, unlike 0 (put out 2,845 and 2,809); the cut drops 72,195 of 76,800 and 72,301 of 76,800.
+   THE TEST BITES: with `far`'s limit turned to the bound alone (a wrong cut), 6 failed of 7 (5:56 AM); with
+   near.ts as committed 7 passed. The first writing of the third test asked a gap over a WHOLE reach and was red
+   on a case at the edge by the last bit (2 failed of 7, 5:55 AM): my test's fault, mended to "over half a reach".
+4. tests/tools whole, with tests/sim/weapons/iron_bulwark.real.test.ts (4 tests) and
+   tests/sim/contract/solids-same.test.ts (3): 55 files, 1,030 passed, 7 expected fail, 1 skipped at 0.75 (7:09:12
+   to 7:11:27 AM); 55 files, 1,024 passed, 7 expected fail, 7 skipped at 1.00 (7:11:27 to 7:13:28 AM). Of
+   tests/tools alone that is 1,023/7/1 and 1,017/7/7, as on 9a0a8e4d.
+5. node tools/plan-values.mjs --check exit 0; npx tsc --noEmit exit 0, 0 lines (7:13:34 to 7:13:55 AM); npm run
+   build exit 0 (7:13:55 to 7:14:28 AM). tests/engine-math.test.ts and tests/no-clock.test.ts 18 of 18 (0.75).
+NOT RUN on 8beacfa8: every other folder (tests/lands, tests/sim/boss, tests/sim/rider, tests/sim/weapons but the
+one file, tests/sim/integration, tests/scenes, tests/app, tests/capture, tests/ui, tests/world and the rest); the
+whole `npm test`; tests/ui/carry.test.ts and tests/ui/carried-blanks.test.ts (K1's pr145), each apart.
+
+### C. THE HELPER'S SHARE OF A STEP: STATED, a probe of mine, ONE ride each; the weapons' helper's measure is the row's
+`npx vitest run tests/sim/weapons/iron_bulwark.real.test.ts -t "rank 1 from the start.+the ride" --execArgv=--cpu-prof`
+read by a scratch script (own time by function under `step`):
+- BEFORE, f80c9c4a (5:48:51 to 5:49:20 AM): whole 27.23 s, under step 24.91 s; src/sim/contract/solids.ts own
+  2.98 s = 12.0 percent of a step; under wayRound 2.11 s (8.5), move 0.49 s (2.0), pursue 0.17 s (0.7),
+  packStep 0.10 s. (The helper's figure of Dec 4 on main: 15.0; 10.5, 2.8, 1.4.)
+- AFTER, the cut (5:56:19 to 5:56:47 AM): whole 24.66 s, under step 21.46 s; solids.ts own 0.35 s = 1.6 percent;
+  near.ts own 0.24 s; packStep 0.11 s (not a caller of the row). So about 2.4 s of 24.9 s of the helper's work
+  on this ride is not done. Two single rides on a machine that does nothing else: a figure to be measured by the
+  helper, not one to stand in a row.
+
+### D. BETWEEN 4:14 AND 7:15 AM, not in a record until now
+- 4:16 AM K1's GO; the three commits of en84 read: author and committer Brandon Church, the trailer counted 1, 1, 1.
+  Pushed 4:17 AM: 71473e18..f80c9c4a to agent/enemies-overmain, exit 0; read back f80c9c4a; main e6621f0f.
+- The lords' four la5 rides AGAIN with --fsModuleCache=false on f80c9c4a, his four files of 2bb03f85 laid and taken
+  back: boss-cards-ride-2 69 of 69 at 0.75 (4:17:40 to 4:19:33) and 1.00 (4:19:33 to 4:21:28); ride-1 61 of 61 at
+  0.75 (4:21:29 to 4:22:44) and 1.00 (4:22:44 to 4:24:03). The old four are borne out (K1, 4:24 AM).
+- K1, 4:24 AM: a tracked path goes back by `git restore --source=HEAD -- <path>`, not by checkout. My scripts are
+  changed. A SLIP OF MINE: the three la5 paths at 4:24 went back by checkout, just before his line came.
+- D en84 to the lead 4:24:27 AM. The keeper 4:25:09 AM: LA2.7's row, the O3299 note for the play review, O2697,
+  O970 (the recount of elites kept off the top edge NOT RUN), O31. The lords' builder, the boss builder, the sample
+  mapper 4:25:32 AM.
+- tests/tools at 1.00 has 6 more skips than at 0.75, in tests/tools/pre-push-guards.test.ts: not a file of mine,
+  NOT READ to its cause.
+- The boss builder, 4:34 AM: by merge-tree of f80c9c4a with his 815ef2e9 the kiter file has NO CLASH; two knots
+  elsewhere (tests/sim/boss/wayout-real-reader.test.ts, tests/tools/skips.list.ts), his to mend. THE LEAD, en83,
+  6:11 AM: J makes that join on his seat, one head; I read the join when he names it and say yes or no in one line
+  to him and to the lead before it is named for a round. NOT YET NAMED to me.
+- The sample mapper, 4:39 AM: his skips row in his own 7b1f67cb38c44854cf339f402bdac2c35bf9a15c (his measure).
+- Floor reader 7, 5:45 AM, LOT WH, six rows, answered to the keeper 5:47:54 AM: O706 mine, taken next; O925's rest
+  (the crowd's cards by their whole painted shape) NOT BEGUN, a mover, waits for the lead's word; O970 my clause
+  met; O1303 answered by glamour.ts l.68 to l.88; O2697 built once at 5cd88457; O2791 nothing left of mine.
+- Floor reader 4, 5:58 AM, LOT WL, answered to the keeper 6:17 AM: O2886 done on 8496bb802b1f692d5a36ba887545d16a9b13d19a
+  with its two tests, under b00cf515 and under f80c9c4a, NOT under main e6621f0f (main's tree holds neither test
+  and its index.ts no such guard); offered whole in f80c9c4a, not apart.
+- The keeper, 7:02 AM, answered 7:09 AM: O778's test is tests/sim/enemies/lane-boxes.test.ts (8967056a), not a
+  "stampede-lane-box" file, which never was; the cure efffb715 under 60c9dc4c, not under main.
+- A git of mine that I ended by hand at 6:16 AM: `git log --follow` on one path, which did not come back in 30 s;
+  it wrote nothing (free 3,135 MB before and after). No --follow again.
+
 ## Dec 12, 2026, 4:14 AM MT (clock read 4:14:20). D en84: the two kiter tests of Land 2 restated on eight seeds (the lead's en80, en82); D en83, the Huntsman's floor; the lords' mend ridden
 
 ### A. THE PIECE: 9a0a8e4dbd22e6cb6068e9efcd853e33813f7393 on agent/enemies-overmain, two commits over 71473e18d7dc714db30e0f6fa7e111710ce98ede
