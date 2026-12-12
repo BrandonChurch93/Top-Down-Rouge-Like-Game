@@ -77,7 +77,7 @@ import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { bodyIdOf, rad } from './kit';
 import { angleTo, dist, footingOf, freeSpot, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
-import { addPart, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
+import { addPart, entryKeyBegins, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
 import type { Footing, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The word of the standard's body, as a part of the Warlord (role.ts, partName). */
@@ -102,6 +102,8 @@ const TOADSTOOLS = 'B324';
 const HORN_LONG = 'B321';
 /** The Drowned Bell-Captain's marching splashes (LA3): the row of the stronger form's added attack marches. */
 const SPLASHES = 'B148';
+/** The Drowned Bell-Captain's boots pull out of the Mire on its entry (LA3; the family's heavy steps), both forms'. */
+const BOOT_SUCTION = 'B447';
 
 /**
  * The guards, by the roster's word for the behaviour of each (l.477 "Keep: two Ogre-Knights, two Boar
@@ -2216,11 +2218,15 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     },
 
     /**
-     * A tick of the entry (role.ts, `entry`; ENEMIES-bosses.md l.227): the kit itself says nothing on an entry
-     * key; the land's signature is asked, and says the moments its card's sounds name by one (beat.ts,
-     * BeatSeams.entry).
+     * A tick of the entry (role.ts, `entry`; ENEMIES-bosses.md l.227): the moments the plan names by an entry
+     * key. The Drowned Bell-Captain's boot suction (the map of the shared entry sound, coverage.tsv: "Drowned
+     * Bell-Captain (LA3) with boot suction at entry key 2"; the keeper's row O3345, the lead's ruling of Dec
+     * 12, 2026, 8:20 AM MT, "ONCE, ON ITS KEY"): once, on the first tick of its key, for the body the data
+     * keys the cue to and for no other (beats.ts, sayMoment). The land's signature is asked after, and says
+     * the moments its own card's sounds name by a key (beat.ts, BeatSeams.entry).
      */
     entry(state, ctx, fight, body) {
+      if (entryKeyBegins(ctx, BOOT_SUCTION, state.clock.tick, warlordOwn(fight).from)) sayMoment(ctx, body, BOOT_SUCTION);
       seamsFor(state)?.entry?.(state, ctx, fight, body);
     },
 
