@@ -15,6 +15,107 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 147: the sixty-seventh sweep: 7 of 36 stand, four held, three change nothing (Dec 11, 2026, 11:29 PM MT, clock read)
+
+THE SIXTY-SEVENTH SWEEP. Head: agent/elites-sweep 0ddb2207a984f40840a736c6f54d542d74219cc4 (tree d4d0ca4b;
+one commit over 96e57461, the head of the sixty-sixth; one file of tests/sim/enemies/elites:
+sweep-edges.test.ts +193 and -0; no file of src; the cure is not on this line, its head unchanged,
+agent/elites-snap-not-his-red 9f5c899de4d21fc7280a34de56499da49663997f). Pushed and read back by git
+ls-remote. Free disk 6089 MB (read).
+
+MEASURED on that head (11:25:11 PM to 11:26:02 PM): the fast folder with tests/engine-math.test.ts
+(real-loop and soak files left out) 67 files, 3412 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node
+tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak
+files, the whole npm test, npm run build, tests/lands, anything on the new main (not fetched here).
+
+THE SWEEP. Seed 67, the third set, 10:48:39 PM to 11:06:07 PM, alone: 36 changes (36 of play.ts); 29 caught
+and 7 stood, none without an end. No row called caught took more than twice the folder's time (the longest
+46 s), so none was owed a run alone. Caught, by operator: a minus dropped 2 of 2; the statement after an "if
+(...)" dropped 4 of 5; ": true" to ": false" 1 of 1; "continue;" to ";" 3 of 4; a whole statement dropped 15
+of 17; "return;" to ";" 3 of 5; ": false" to ": true" 1 of 2.
+
+THE PROBE (640 plays: the sixty-sixth's and a tenth way, a solid of the walls' class of a small radius half
+way to the rider, which stops shots and clips marks; its hash reads a mark's printed shape and the word
+`once` from this sweep on): the same hashes with five of the seven changes as without (l.776, l.1007,
+l.1023, l.2326, l.2468); 2 plays differ with l.503 (the tenth way, the Houndmaster's Kennel Call plain and
+veteran) and 40 with l.1465 (the Scarab-Guard's). With l.2326 and with l.2468 no hash of it differs though
+its hash reads a spent mark's shape and the bag's sites: whether its plays reach either line with a shard
+spent for its flock or with sites at a leaving I did not probe (UNKNOWN); the marks, the reading and the
+tests below are what class those two.
+
+HELD, four (each red with its change alone and for its own reason, MEASURED 11:24:42 PM to 11:24:59 PM on
+the head's tests, the 10 tests of this sweep run with each change: 2, 2, 4 and 2 failed, in the order below,
+the rest green; all 10 green without, and all 10 green with each of the three that change nothing):
+- play.ts l.503, `shaped`, "if (laid.line) laid.line = { ...laid.line, len: sweep.open };" emptied. A lane
+  cut at a wall printed its card's whole rectangle, on through the wall, while the shape that is told and
+  hurts ended there. 6 of the 2,188 reaches of the folder's tests are cut short and none read the print.
+  Held, plain and veteran, on the one card whose first marks keep a lane and clip (the Houndmaster's
+  Chain-Collar Lash, MEASURED by a count in a scratch copy): a wall across the lane past the rider, and the
+  rectangle printed is the shape that is told, shorter than on open floor ("Chain-Collar Lash, Houndmaster:
+  the rectangle printed" with the change).
+- play.ts l.1465, `seedRidge`, the ridge's "once: false" with "true". 460 ridges are seeded on the folder's
+  tests and the word is read on none. Held as the sixty-fifth held the zone's circle: every ridge of each
+  card that raises one (the Scarab-Guard's Charge and Fissure), plain and veteran, says it stays from the
+  tick it is laid. Its twins were made by hand and are no rows: `layPools` l.1345 and `seedPatch` l.1614,
+  "once: false" with "true", are caught by the folder as it stood (1 and 2 failed, in
+  bile-belly-troll.test.ts and patches.test.ts).
+- play.ts l.2326, `tick` (the hand's), the "continue;" emptied after a shard is spent for its flock. The
+  shard was flown a step more though spent, and asked of a wall. The folder's tests reach the line 4 times
+  (the forty-seventh's test of the Crystal Hail Fan), each shard's shape moved and no wall there, and none
+  read it. Held in two tests, plain and veteran: one shard spent by another hand, and on the next tick every
+  other is spent with the shape it had; and with a wall risen on that tick where the next shard's head
+  stands, clear of the lines of the shards behind it, the whole flock is gone on that tick all the same and
+  no group of the cast is kept as stopped by a wall. With the change the wall "stopped" the spent shard, the
+  flock behind it counted one fewer and flew on (a tick more, by reading; the test reads the one tick) ("the
+  rest of the flock: expected [ 'spent', 'live', 'live', 'live' ] to deeply equal [ 'spent', 'spent',
+  'spent', 'spent' ]"). SAID BECAUSE IT WAS SO: as first written the wall stood on every shard's line (the
+  fan had not spread: read in a scratch run of the shards' heads and lines), so the first clause of the
+  second test was green with the change; mended (the shards fly on until the wall stands clear of the lines
+  behind), it is red with it. The second clause was run alone in a scratch copy, the first taken out of both
+  tests: green without the change, 4 failed with it ("groups kept of the cast: expected 1 to be +0"); the
+  copy is removed.
+- play.ts l.2468, `leave` (the hand's), "bag.spots = [];" dropped. The sites of a summon left in its tell
+  stayed in the bag; no rule reads them after (the next act empties them, l.776), the state's hash does. 52
+  of the 364 leavings of the folder's tests had sites and none read them after. Held: each of the 6 cards
+  that summon, plain and veteran, left in its tell: sites while it is told, none once he has left ("Kennel
+  Call, Houndmaster: no site is left" with the change).
+
+CHANGE NOTHING, three, each STATED by reading and by the probe, with a mark counted on one run of the fast
+folder:
+- play.ts l.776, `beginAct`, "bag.spots = [];" dropped: the sites are written by a summon's first act alone
+  and emptied where its Strike begins (the sixty-fifth holds it) and where the body leaves (held above); the
+  list is empty on each of the 14,238 reaches.
+- play.ts l.1007, `tendZone`, "if (!z) return;" emptied: its one caller, the hand's `tick`, asks `bag.zone`
+  first (16,319 reaches, a zone on each).
+- play.ts l.1023, `tendZone`, "if (room <= 0) return;" emptied: with no room `.slice(0, room)` takes none
+  and the next line returns; the linked are never more than the zone's count, for `strikeBegins` and this
+  function both cut to it (518 of 16,280 reaches with no room, a body near on each, and none below nought).
+
+None of the seven is a fault of the game as it stands: src is unchanged and right on each. No PICK of the
+tests in this sweep: each held row is the card's or the module's own word.
+
+The marks of the probes (console.log lines in play.ts for one run of the fast folder, 67 files passed with
+them) were put back by the kept copy, equal by cmp; the probe's files and the scratch copies were removed
+from the folder; nothing of them is committed.
+
+THE LANDING BUILDER: one line at 11:28 PM, the sweep line's new head for his list as his cut falls.
+MEASURED, this head's tree with the cure's two files laid over it in my checkout for one run and put back
+clean (play.ts equal by cmp, status 0 lines), 11:26:42 PM to 11:27:34 PM: 68 files, 3420 passed, 0 failed, 1
+skipped. Both stand over main caf5e0f39584da7758476ae93e2bed3e05424660 still.
+
+TALLY, sweeps 8 to 67 (ELITES 146's figures and this sweep's): 1,709 changes, 1,381 caught, 2 did not end,
+326 stood: 130 held, 188 change nothing, 8 named and not held; beside them 4 made by hand, held. 1,965 rows.
+
+THE TOOL'S COUNT at seed 68, read on agent/elites-sweep: play.ts 26 changes on 24 lines; none of cards.ts,
+reads.ts, way.ts. Fewer than a sweep's 36 are left: the sixty-eighth is the last of the third set.
+
+O3282 (the keeper, 11:25 PM): the guard for tests that leave a watch on a module names one file of my
+folder, ridge-way-out.test.ts; the mend is owed behind this sweep, one head over main. I hold neither main
+e6621f0f nor the guard's head; K1 was asked before any fetch (11:26 PM).
+
+MAILS: el118 (10:48 PM) to the lead; one to the landing builder (11:28 PM); one to K1 (11:26 PM). No call of
+the API by me since 5:14 PM. Every git of this head and of this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 146: the sixty-sixth sweep: 8 of 36 stand, six held, two change nothing; three made by hand held beside them (Dec 11, 2026, 10:48 PM MT, clock read)
 
 THE SIXTY-SIXTH SWEEP. Head: agent/elites-sweep 96e5746110026897b7c5ad5c528d16bab1c0942c (tree 8071f238; one
