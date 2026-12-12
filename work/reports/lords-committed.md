@@ -624,3 +624,8 @@ Next lot: late.ts and by-name.ts.
   - NOT SHOWN HERE: the red; it stands on his src alone. NOT RUN: his src, 0.75, the rest of tests/lands/la5, the whole npm test, the build. NOT PLAYED. UNKNOWN until he rides the three files on his head.
   - MY FAULT: my mail to him named the wrong four of six paths as held already; set right in a line a minute later.
   - Lot 15: batch 2 ended (through Q118, 86 killed, 32 stood); batch 3 runs. Free disk 4771 MB.
+- Dec 11, 2026, 8:21 PM MT. JOURNAL, after a second turn that failed on the platform's side (the lead's ld195 of 8:21 PM). Read first: head 752eeb1b on agent/la5-giants-kept-alive, the tree clean but for queen.ts under the running sweep. Nothing half made is pushed.
+  - THE GIANTS' TURN, STATED to me as MEASURED by the enemies' builder at 8:13 PM, the six files of 752eeb1b over the src of his 60c9dc4c: frostbow-rebound, giants-added-move and elite-cards 3 files, 90 passed, 0 failed at 0.75 and again at 1.00. The Frostbow's file ran whole there. So the UNKNOWN of the entry above is closed by his word. NOT RUN by him: the rest of tests/lands/la5 with the six laid.
+  - The lead: 752eeb1b goes to a second seat by the keeper's lot LF; nothing owed by me.
+  - Lot 15, MEASURED (results file): through Q136, 98 killed, 38 stood; batch 3 runs. The draft of clauses stands in scratch, not run.
+  - Free disk 4768 MB.
