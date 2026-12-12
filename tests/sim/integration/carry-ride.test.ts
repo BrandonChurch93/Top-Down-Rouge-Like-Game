@@ -41,8 +41,9 @@
 // ridden at the data's own start and at a view of 1 BY NAME (ZOOM_NONE).
 // NOT ASKED: the side after a flick straight up or down (he keeps the side he has: the rider's marked
 // choice, held by his tests/sim/rider/face-told.test.ts; counted and said here).
-// NOT HELD HERE: the Marksman's own arch on her own level (the role's files hold what she asks); a first
-// ride after a carry longer than the look back; rule 6 (the told side); a real thumb.
+// HELD IN A FILE OF ITS OWN: a first ride after a carry longer than the look back (carry-long-ride.test.ts).
+// NOT HELD HERE: the Marksman's own arch on her own level (the role's files hold what she asks); rule 6
+// (the told side); a real thumb.
 // No number of the game is typed: the times are settings, the ways are sums of the steer's own grid, the
 // seed is the bed's first, and every count is of what the rides met.
 import { describe, expect, it } from 'vitest';
