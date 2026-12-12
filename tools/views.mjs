@@ -46,8 +46,18 @@ const FRAMES = 'clip-frames';
  * PICK (kit/07-QUALITY-BAR.md l.97 fixes a clip and names no file format): this one. The quality word below
  * is the encoder's own scale (lower is nearer the pictures); a picture with an odd side gets one line of
  * black, since this format holds even sides only. The pictures themselves are kept with --keep-frames.
+ * ONE THREAD (`threads`, given to the clip and not to its source): a clip of the same pictures is the same
+ * file whenever and wherever it is made. Left to itself the encoder works on as many pictures at once as the
+ * machine has cores, and under a cap it shares the rate between them by how far each has come at that moment:
+ * the machine's timing. MEASURED Dec 12, 2026 on the 1,200 pictures of the clip of screens-menus, the encoder
+ * alone with these words: three runs gave three files (they part from picture 683 of the first two); held to
+ * one thread, two runs gave one file (24,194,192 bytes), each in 216 s where the free run took 216 s (the
+ * pictures come through the door no faster). PICK (an) (the lead's word, pr157 (4): "the stored rides and the film
+ * stand on a ride being the same twice"; it names no way): one thread, for every clip, capped or not, so that
+ * a clip is also the same on a machine of another count of cores. To undo: take the word from encoderWords;
+ * every kept clip made since is then another file again.
  */
-export const ENCODER = { program: 'ffmpeg', codec: 'libx264', pixels: 'yuv420p', quality: '18', even: 'pad=ceil(iw/2)*2:ceil(ih/2)*2', picture: 'png', door: 'image2pipe' };
+export const ENCODER = { program: 'ffmpeg', codec: 'libx264', threads: '1', pixels: 'yuv420p', quality: '18', even: 'pad=ceil(iw/2)*2:ceil(ih/2)*2', picture: 'png', door: 'image2pipe' };
 
 /**
  * A clip is made to be kept, and no file as large as repo.maxFileMb of the config is kept (tools/keep.mjs,
@@ -120,7 +130,7 @@ export function encoderWords(from, fps, file, cap = null) {
     : from?.door === true ? ['-f', ENCODER.door, '-c:v', ENCODER.picture, '-i', '-'] : null;
   if (source === null) throw new Error('The encoder\'s pictures come from a folder or the door.');
   return ['-y', '-loglevel', 'error', '-framerate', String(fps), ...source,
-    '-vf', ENCODER.even, '-c:v', ENCODER.codec, '-pix_fmt', ENCODER.pixels, '-crf', ENCODER.quality,
+    '-vf', ENCODER.even, '-c:v', ENCODER.codec, '-threads', ENCODER.threads, '-pix_fmt', ENCODER.pixels, '-crf', ENCODER.quality,
     ...(cap === null ? [] : [CLIP_CAP.rate, String(cap.bitsASecond), CLIP_CAP.buffer, String(cap.bufferBits)]), '-movflags', '+faststart', at(file)];
 }
 

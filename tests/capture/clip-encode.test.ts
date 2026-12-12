@@ -289,6 +289,11 @@ describe('a clip made twice of the same pictures', () => {
   const threads = (ENCODER as Record<string, unknown>).threads;
   /** Pictures large and many enough that the encoder works on several at once, and a limit that bites. Test sizes, none of the game. */
   const TWICE = { name: 'twice', width: 640, height: 480, count: 96, times: 4 };
+  /**
+   * The time this one case may take. Held to one thread the encoder makes its five clips here in 30 s alone
+   * (MEASURED Dec 12, 2026, twice; 10 s before, on every core); beside the folder's other files it is given more.
+   */
+  const TWICE_MS = 4 * CASE_MS;
   let pictures: Buffer[] = [];
 
   beforeAll(() => {
@@ -322,5 +327,5 @@ describe('a clip made twice of the same pictures', () => {
       hashes.push(sha256(readFileSync(join(dir, `twice-${k}.mp4`))));
     }
     expect(new Set(hashes).size, hashes.map((h) => h.slice(0, 12)).join(' ')).toBe(1);
-  }, CASE_MS);
+  }, TWICE_MS);
 });
