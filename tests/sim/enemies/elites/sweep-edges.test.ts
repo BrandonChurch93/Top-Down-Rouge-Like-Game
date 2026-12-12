@@ -541,6 +541,25 @@
 // `plays`, "held.set(e.body, yes);" dropped: a memo; the answer is made anew each time.
 // `leave`, "bag.hz = [];" dropped: `leave` spends each of those marks just before, and the first lines of
 // `tend` drop every record whose mark is spent or gone.
+// THE FIFTY-NINTH SWEEP (seed 59): five stood; one is held, in ./patches.test.ts ("the site beside the
+// regulars'"), and one that the sweep caught was caught by a fault of two tests, mended.
+// `ruleSiteFree`, "} else if (h.phase === 'tell'" with "} if (": a claim or a rest of a rule that names no
+// effect would be read as a mark in its tell too. The regulars' hand names 'none' on both, so no ride of the
+// game parts the two; held there on a claim and a rest that name none.
+// cards.ts `eliteCards`, "built.set(key, cards);" dropped: a memo. The sweep called it caught, by two tests
+// of ./second-card-after-first.test.ts that handed `bed.ctx.ticks` on unbound and so stood on the cards
+// having been made before; mended (the clock is handed on as a function of its own), and with the mend the
+// change is caught by nothing and changes nothing but the time.
+// Four change nothing, each STATED by reading and by the probe (the same 384 hashes with each as without,
+// but the last, where the hand's list of what landed alone differs: the plays of the fifty-eighth sweep, and
+// each card again on a bed whose knight takes its hits, left as its first group lands).
+// `groundZone`, "if (z.hz >= 0) return;" with ";": the line under it asks the ground for the zone's own
+// hazard and returns the same.
+// `think`, "let fresh = -1;" with "1", and the pivot's "lookAt(state, host, e, bag, -1)" with "1": `fresh`
+// is read by one card's When alone, as nought or not (cards.ts, "look.fresh === 0").
+// `leave`, "bag.landed = [];" dropped: a group that landed is kept under the number of its cast, every read
+// of it is by the number of the cast under way or of a mark the hand still holds, `leave` ends both, and the
+// numbers only rise (`beginCard`, "bag.cast += 1").
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
