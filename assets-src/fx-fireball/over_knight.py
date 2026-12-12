@@ -208,6 +208,17 @@ def sheet(a):
         if both.any():
             was = int(np.abs(nf - ne)[both].sum())
             c['howMuchOfHimShowsThrough'] = round(float(np.abs(g - nr)[both].sum()) / was, 3)
+        if m['shapesOfTheWeaponListed'] == 1:
+            # the paint against the round of the rules, on the whole still: only where the scene lists this one shape of the weapon and no other
+            whole = np.abs(pics[('norider', t)] - pics[('neither', t)]).max(axis=2) > C.SEEN
+            yy, xx = np.nonzero(whole)
+            ys, xs = np.mgrid[0:h, 0:w]
+            disc = np.hypot(xs - bx, ys - by) <= sh['r'] * k
+            if len(xx) and disc.any():
+                c['thePaintsFarthestPxFromTheBlastsPlaceL'] = round(float(np.hypot(xx - bx, yy - by).max()) / k, 2)
+                c['thatAsAShareOfTheRadius'] = round(c['thePaintsFarthestPxFromTheBlastsPlaceL'] / sh['r'], 2)
+                c['shareOfTheRoundUnderThePaint'] = round(float((whole & disc).sum()) / float(disc.sum()), 2)
+                c['paintPxOutsideTheRound'] = int((whole & ~disc).sum())
         if m['hurts'] and (not (g != nf).any() or not (g != nr).any()):
             S.die(f'tick {t}: the blast hurts, and the game\'s still equals a twin')
         cells.append(c)
@@ -261,6 +272,10 @@ def sheet(a):
         f'HOW MUCH OF HIM SHOWS THROUGH under the paint (the game\'s distance from the still without him over his own distance from the ground without the weapon; 100 = as plain as without the weapon, 0 = gone), of 100: '
         f'{", ".join(pc(c["howMuchOfHimShowsThrough"]) if "howMuchOfHimShowsThrough" in c else "none under it" for c in cells)}. '
         f'THE WORST TICK: {worst["tick"]}, the paint over {pc(worst["shareOfTheKnightThePaintLiesOver"])} of 100 of his picture' + (f'; he shows through least on tick {least["tick"]}, at {pc(least["howMuchOfHimShowsThrough"])} of 100' if least else '') + '. No two cuts set side by side are equal pixel for pixel.',
+        *([f'THE PAINT AGAINST THE ROUND OF THE RULES (r {sh["r"]:.2f} L about the blast\'s place; on the whole still, the ticks where the scene lists this one shape of the weapon; hurting ticks in capitals): '
+           + '; '.join((f'TICK {c["tick"]}' if c['theBlastHurts'] else f'tick {c["tick"]}') + f': the paint\'s farthest pixel {c["thePaintsFarthestPxFromTheBlastsPlaceL"]:.2f} L out ({pc(c["thatAsAShareOfTheRadius"])} of 100 of the radius), '
+                       f'{pc(c["shareOfTheRoundUnderThePaint"])} of 100 of the round under it, {c["paintPxOutsideTheRound"]} px of it outside the round' for c in cells if 'thatAsAShareOfTheRadius' in c) + '.']
+          if any('thatAsAShareOfTheRadius' in c for c in cells) else []),
         'Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon\'s word in writing.',
         R.GUARD,
     ]
