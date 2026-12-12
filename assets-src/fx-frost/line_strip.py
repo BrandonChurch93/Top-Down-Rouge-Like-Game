@@ -61,9 +61,12 @@ ROOM = 3        # PICK, px: the stated shape is taken this much wider before a p
 KNIGHT = 0.1    # PICK, lengths: where a still names the knight's picture alone (the first of a job), it stands within this of the scan's ground point as drawn (the picture's own point is not his ground point; cap_states.py's PICTURE is the same in px of one window)
 POINTS = 24     # PICK: the shape is tried against the foes' danger marks on a grid of this many points each way
 LINES = {
-    'frost': {'look': 'mutation_frost', 'element': 'Frost', 'kind': 'sector', 'part': 'fx-frost', 'what': "THE FROST'S BREATH", 'name': 'The frosts breath', 'it': 'the breath', 'id': 'e-frost'},
-    'steel': {'look': 'mutation_steel', 'element': 'Steel', 'kind': 'circle', 'part': 'fx-pulse', 'what': 'THE STEEL PULSE', 'name': 'The steel pulse', 'it': 'the pulse', 'id': 'e-pulse'},
+    'frost': {'look': 'mutation_frost', 'element': 'Frost', 'kind': 'sector', 'part': 'fx-frost', 'what': "THE FROST'S BREATH", 'name': 'The frosts breath', 'it': 'the breath', 'id': 'e-frost', 'marked': False},
+    'steel': {'look': 'mutation_steel', 'element': 'Steel', 'kind': 'circle', 'part': 'fx-pulse', 'what': 'THE STEEL PULSE', 'name': 'The steel pulse', 'it': 'the pulse', 'id': 'e-pulse', 'marked': True},
 }
+# PICK, `marked`: the pulse goes off on the tick the knight is HURT (src/sim/weapons/mutation.ts, steel: `m.hurt`), so a foe's danger mark
+# lies under it more often than not (all four of the ride of Dec 11): for that line a shape under a mark is taken too and the leaf says so.
+# The breath goes off by its own clock: for it a shape under a mark is passed over, the look is shown on plain ground.
 LEVELS = {**C.LEVELS, 'LA1.1': 'Borderland Keep level 1'}
 
 
@@ -150,21 +153,23 @@ def pick(a):
         if not all(abs(sh['x'] - plain[q]['view']['x']) <= plain[q]['view']['w'] / 2 - reach and abs(sh['y'] - plain[q]['view']['y']) <= plain[q]['view']['h'] / 2 - reach for q in ticks):
             counts['nearTheEdge'] += 1
             continue
-        if under_a_mark(sh, ln.get('dangers', [])):
+        marked = under_a_mark(sh, ln.get('dangers', []))
+        if marked:
             counts['underADangerMark'] += 1
-            continue
+            if not line['marked']:
+                continue
         if not any(g <= sh['r'] for g in sh['gaps']):
             counts['noBodyWithinItsReach'] += 1
             continue
-        found.append((t, sh, ticks))
+        found.append((t, sh, ticks, marked))
     if not found:
         S.die(f'{a.scan}: none taken: {counts}')
-    t, sh, ticks = found[0]
+    t, sh, ticks, marked = found[0]
     moments = []
     for q in ticks:
         ln, pl = plain[q], plain[q - 1]
         moments.append({'line': a.line, 'look': line['look'], 'stage': a.stage, 'starter': s['weapon'], 'level': s['level'], 'window': s['window'], 'seed': s['seed'], 'scan': str(a.scan), 'replay': str(a.scan).replace('.scan.json', '.json'),
-                        'tick': q, 'step': ln['step'], 'listed': q == t, 'shape': {k: sh[k] for k in ('id', 'kind', 'x', 'y', 'r', 'dir', 'halfAngle', 'from', 'until') if k in sh}, 'bodiesWithinItsReach': sum(1 for g in sh['gaps'] if g <= sh['r']),
+                        'tick': q, 'step': ln['step'], 'listed': q == t, 'underADangerMark': marked, 'shape': {k: sh[k] for k in ('id', 'kind', 'x', 'y', 'r', 'dir', 'halfAngle', 'from', 'until') if k in sh}, 'bodiesWithinItsReach': sum(1 for g in sh['gaps'] if g <= sh['r']),
                         'view': ln['view'], 'knight': {'x': ln['x'], 'y': ln['y']}, 'cameraStepL': [ln['view']['x'] - pl['view']['x'], ln['view']['y'] - pl['view']['y']], 'knightStepL': [ln['x'] - pl['x'], ln['y'] - pl['y']]})
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps({'counts': counts, 'fit': len(found), 'keptTicks': kept, 'keptBy': kept_by, 'moments': moments}, indent=1) + '\n')
@@ -325,7 +330,7 @@ def sheet(a):
         f'WHAT IT IS: a line of the mount\'s mutations, the look `{line["look"]}`, at the stage {m0["stage"]} of the mount. The rules lay its shape for ONE tick ({shape_word}, by the scan of the ride: the rules\' own) and the scene lists it on '
         f'for {book["keptTicks"]} ticks ({book["keptBy"]}). Here ONE of them, every tick: {BEFORE} before, its tick ({first}), the ticks after to {ticks[-1]}. '
         f'{LEVELS.get(m0["level"], m0["level"])}, {C.WINDOWS[win]}; the ride: the real rules, the riders\' own rider with the weapon `{m0["starter"]}` as his starter, kept alive by the contract\'s switch of a test, seed {m0["seed"]}; NOT a stored ride. '
-        f'Of the ride\'s {book["counts"]["shapes"]} shapes of the line {book["fit"]} fit (this stage, a body within its reach, no foe\'s danger mark over it, whole in the view, no hand open); taken: the earliest. '
+        f'Of the ride\'s {book["counts"]["shapes"]} shapes of the line {book["fit"]} fit (this stage, a body within its reach, ' + ('a foe\'s danger mark over it or not: it goes off where the knight is hurt' if LINES[m0['line']]['marked'] else 'no foe\'s danger mark over it') + ', whole in the view, no hand open); taken: the earliest' + (', which lies UNDER A FOE\'S DANGER MARK' if m0.get('underADangerMark') else '') + '. '
         f'The stills: the effects\' dev page playing that replay as recorded, of {head_sha[:8]} over main {a.main[:8]} (made {made}); the twin is the same tick with the look\'s shapes painted by nothing. Stills, no film; the other windows are NOT on this leaf.',
         'A STILL OF THIS PAGE IS DRAWN AT THE TICK\'S START (the share 0 of the tick, by the stills\' own facts): what moves, the knight and the camera too, stands where it stood a step before; a place the rules state is taken through the view of the step before. '
         f'On the rules\' tick the knight\'s ground point so drawn stands {by[first]["theKnightsGroundPointFromTheStatedPlacePx"][0]:+.1f}, {by[first]["theKnightsGroundPointFromTheStatedPlacePx"][1]:+.1f} px from the stated place (his step of that tick; in the game at most that, for the frames of one tick).',
