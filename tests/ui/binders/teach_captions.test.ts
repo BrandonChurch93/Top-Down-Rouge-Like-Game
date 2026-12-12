@@ -11,7 +11,7 @@ import { healthVars, named } from '../../../src/ui/bind';
 import { BINDERS } from '../../../src/ui/bound';
 import {
   BOSS_MOMENTS, CARD_TOOLS, CHEST_COLLECT, CHEST_MOMENTS, FIRST, FIRST_BOSS, FIRST_BOSS_ALT, FIRST_CARD, FIRST_CHEST, HAND_MOMENTS, RIDE,
-  RIDE_CAPTION, RIDE_MOMENTS, RIDE_POINT, bind, builtRide, factsOf, hasSteered, holdsLesson, lessonNow, lessonsOf, lessonsOver, platesOf, rideCaptionSeconds, rideMoment, screens, show,
+  RIDE_CAPTION, RIDE_MOMENTS, RIDE_POINT, bind, builtRide, factsOf, holdsLesson, lessonNow, lessonsOf, lessonsOver, platesOf, rideCaptionSeconds, rideMoment, screens, show,
 } from '../../../src/ui/binders/teach_captions';
 import type { GivenFacts, LessonFacts, RideDevice } from '../../../src/ui/binders/teach_captions';
 import { freshRunUi } from '../../../src/ui/flow';
@@ -44,6 +44,12 @@ function fresh(): State {
   state.rider.prev = { ...state.rider.pos };
   state.run.overlay = null;
   state.boss = null;
+  return state;
+}
+/** A run whose rider has ridden: the contract's tick of the first steer is told. */
+function ridden(): State {
+  const state = fresh();
+  state.stats.firstSteerTick = state.clock.tick;
   return state;
 }
 /** The state with a hand open: the rule reads its kind and its number alone. */
@@ -137,16 +143,6 @@ describe('the ride\'s lesson', () => {
     expect(state.clock.tick).toBeLessThan(ticksOf(rideCaptionSeconds()));
     expect(lessonNow(state, facts()), 'at rest after the first steer').toBeNull();
   });
-  it('goes as soon as the rider steers', () => {
-    const state = fresh();
-    expect(hasSteered(state)).toBe(false);
-    state.rider.steer = { x: FIRST, y: 0 };
-    expect(hasSteered(state)).toBe(true);
-    expect(lessonNow(state, facts())).toBeNull();
-    expect(lessonNow(fresh(), facts({ steered: true }))).toBeNull();
-    // What the app says outright stands over what the state shows.
-    expect(lessonNow(state, facts({ steered: false }))).not.toBeNull();
-  });
   it('goes when its time has run, and not a tick before', () => {
     const state = fresh();
     const end = ticksOf(rideCaptionSeconds());
@@ -189,7 +185,7 @@ describe('the first hand\'s lesson', () => {
     const both = lessonNow(hand(FIRST), facts())!;
     const all = (): boolean => true;
     expect(lessonsOver(both, both, all)).toEqual([]);
-    expect(lessonsOver(both, lessonNow(fresh(), facts({ steered: true })), all)).toEqual([FIRST_CARD, CARD_TOOLS]);
+    expect(lessonsOver(both, lessonNow(ridden(), facts()), all)).toEqual([FIRST_CARD, CARD_TOOLS]);
     expect(lessonsOver(both, null, (key) => key === FIRST_CARD)).toEqual([FIRST_CARD]);
     expect(lessonsOver(null, both, all)).toEqual([]);
   });
@@ -320,9 +316,8 @@ describe('the binder of the lessons', () => {
   }, CARRIED_FILES_LIMIT_MS);
   it('hides every lesson once its moment is past or it was seen', () => {
     for (const { file } of files) {
-      const state = fresh();
-      state.rider.steer = { x: FIRST, y: 0 };
-      expect(shownKeys(boundBy(bind, SCREEN, file, state))).toEqual([]);
+      // Past the ride's moment: the first steer is told (rows O84 and O1436; before, a steer of one step was read).
+      expect(shownKeys(boundBy(bind, SCREEN, file, ridden()))).toEqual([]);
       const elements = structuredClone(file.elements);
       show(elements, null);
       expect(shownKeys(elements)).toEqual([]);
