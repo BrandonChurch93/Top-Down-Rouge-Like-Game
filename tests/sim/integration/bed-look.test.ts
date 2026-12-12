@@ -13,6 +13,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildModules, createSim, solidCircle } from '../../../src/sim/index';
 import type { Enemy, RunStart, Solid, State } from '../../../src/sim/index';
+import { ZOOM_NONE } from '../../../src/sim/contract/index';
 import { CLOSER } from '../contract/field-zoom-data';
 import { BED_SEEDS, BODY_L, EveryTickRider, clearSteer, data, lookOf, start } from './bed';
 import { rideLimit } from './limits';
@@ -98,6 +99,11 @@ describe('the bed\'s rider reads the narrower side of the view', () => {
 
   it('the look reads the view after the zoom: at the closest start of the data\'s list he sees that share of what he sees at the window itself', () => {
     const wide = stateOf(SIDEWAYS);
+    // RED FIRST (row O3204): "at the window itself" is the view of ZOOM_NONE by name. The bed's own start carries the
+    // data's stored start value, a row of the same list the closest is read from: laid so, `wide` is that row and
+    // no window, and with the closest row stored the two are one view (seen red at l.103 on main's file with the
+    // data's start laid at the list's closest row, the bed's first seed).
+    expect(wide.view.zoom).toBe(ZOOM_NONE);
     const close = stateOf({ ...SIDEWAYS, fieldZoomStart: CLOSER });
     expect(close.view.zoom).toBe(CLOSER);
     expect(close.view.h).toBeLessThan(wide.view.h);
