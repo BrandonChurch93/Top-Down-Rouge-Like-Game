@@ -6,7 +6,7 @@ import { PAINTED, deathBoxL } from '../../../src/world/bodies/index';
 import { LEVEL_HANG } from '../../../src/world/bodies/clip';
 import { regularBody, regularPainter } from '../../../src/world/bodies/regular';
 import type { FrameBook, FrameFacts } from '../../../src/world/bodies/regular';
-import { BODIES as BIG } from '../../../src/world/bodies/big/index';
+import { BODIES as BIG, WAITING, bigDeathBoxL } from '../../../src/world/bodies/big/index';
 import { BODY_TEST_LIMIT_MS } from './limit';
 
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
@@ -50,13 +50,32 @@ describe('deathBoxL: a dying body\'s own picture on the tick of its death', () =
     expect(deathBoxL(b.id, b.forms[0]!, off)).toMatchObject({ left: 0, right: 3, up: 3, down: 0 });
   });
 
-  it('is null for a look or a form no painter of this folder answers, for a big body, and while the pack is not entered', () => {
+  it('is null for a look or a form no painter of this folder answers, and while the pack is not entered', () => {
     const b = PAINTED[0]!, every: FrameBook = () => FACTS;
     expect(deathBoxL('enemy_of_no_land', b.forms[0]!, every)).toBeNull();
     expect(deathBoxL(b.id, 'no_such_form', every)).toBeNull();
     expect(deathBoxL(b.id, b.forms[0]!, () => null)).toBeNull();
     expect(deathBoxL(b.id, b.forms[0]!, undefined)).not.toBeUndefined();
+  });
+
+  // THE BIG BODIES (the keeper's row O1098; the giants painter's clause, his mail of Dec 12, 2026, 12:55 AM MT): the
+  // effects ask this function alone (src/world/effects/index.ts, bodyBoxOf), so where it answered null for every big
+  // body the strike at a giant's or a boss's death kept to the disc of its radius. The box is the big bodies' own
+  // (src/world/bodies/big/index.ts, bigDeathBoxL), asked with no size: a look and a form do not give the item's.
+  it('answers every big body with the big bodies\' own box, and null where that folder answers null', () => {
+    const every: FrameBook = () => FACTS;
     expect(BIG.length).toBeGreaterThan(0);
-    for (const big of BIG) expect(deathBoxL(big.look, big.form, every), `${big.look} ${big.form}`).toBeNull();
+    for (const big of BIG) {
+      const box = deathBoxL(big.look, big.form, every);
+      expect(box, `${big.look} ${big.form}`).not.toBeNull();
+      expect(box, `${big.look} ${big.form}`).toEqual(bigDeathBoxL(big.look, big.form, undefined, every));
+      expect(box!.ticks, `${big.look} ${big.form}`).toBeGreaterThan(0);
+      // while the pack is not entered
+      expect(deathBoxL(big.look, big.form, () => null), `${big.look} ${big.form}`).toBeNull();
+    }
+    // a body that waits for its pack: the scene draws its stand-in, the asker takes the disc
+    for (const w of WAITING) expect(deathBoxL(w.look, w.form, every), `${w.look} ${w.form}`).toBeNull();
+    // no big body's look and form is one a painter of this folder answers: one box a body
+    for (const big of BIG) expect(PAINTED.some((p) => p.id === big.look && p.forms.includes(big.form)), `${big.look} ${big.form}`).toBe(false);
   });
 });
