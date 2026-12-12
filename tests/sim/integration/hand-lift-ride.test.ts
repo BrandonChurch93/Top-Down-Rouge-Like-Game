@@ -34,7 +34,8 @@
 // ridden at the data's own start and at a view of 1 BY NAME (ZOOM_NONE), on both seeds of the bed.
 // NOT HELD HERE: the app's own words (its check holds them); the moment the app plays over the hand; the
 // side his picture shows (rule 5); what his weapon strikes after the hand (let-go-ride holds the rule on a
-// ride with no hand); a chest and the revive prompt; a hand that follows a hand; a real thumb.
+// ride with no hand); a chest and the revive prompt; a real thumb.
+// HELD IN A FILE OF ITS OWN: a hand that follows a hand (hand-chain-lift-ride.test.ts).
 // No number of the game is typed: the times are settings, the ways are the rider's own steers, the seeds are
 // the bed's, and every count is of what the rides met.
 import { describe, expect, it } from 'vitest';
