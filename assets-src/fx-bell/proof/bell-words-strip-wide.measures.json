@@ -1,0 +1,346 @@
+{
+ "window": "wide",
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "commit": "1c2939980e46c7cf96c4c4174d127d56f487be26",
+ "made": "Dec 12, 2026, 2:44 AM MT",
+ "starter": "thunder_bell",
+ "seed": 20261202,
+ "pxPerL": 106.66666666666667,
+ "pealFromTick": 327,
+ "theControl": "the same ride with the Bell's shapes painted by nothing (src/world/effects/dev/still.mjs --muteshapes): a hand of the dev page on the paint alone",
+ "equalAtTicks": [
+  326,
+  332,
+  333
+ ],
+ "cut": [
+  1035,
+  74,
+  1375,
+  491
+ ],
+ "boltBoxAsLaidPx": {
+  "toEachSide": 46.67,
+  "up": 217.26,
+  "down": 0.0,
+  "room": 3
+ },
+ "strikesPieceReachAsLaidAtTheMostPx": 87.73,
+ "cells": {
+  "on": [
+   {
+    "tick": 327,
+    "tickOfThePeal": 1,
+    "pxThatDiffer": 22001,
+    "apartSummedOf255": 2616151,
+    "apartMostOf255": 255,
+    "boxOfWhatDiffers": [
+     1154,
+     106,
+     1259,
+     418
+    ],
+    "bolt": {
+     "highestPxOverTheUpperStrikesPlace": 217.56,
+     "heightAsLaidPx": 217.26
+    },
+    "boltsOverTheStrikesSummedOf255": 935229
+   },
+   {
+    "tick": 328,
+    "tickOfThePeal": 2,
+    "pxThatDiffer": 23539,
+    "apartSummedOf255": 2806459,
+    "apartMostOf255": 255,
+    "boxOfWhatDiffers": [
+     1156,
+     111,
+     1265,
+     427
+    ],
+    "boltsOverTheStrikesSummedOf255": 963165
+   },
+   {
+    "tick": 329,
+    "tickOfThePeal": 3,
+    "pxThatDiffer": 25038,
+    "apartSummedOf255": 3011544,
+    "apartMostOf255": 255,
+    "boxOfWhatDiffers": [
+     1157,
+     115,
+     1276,
+     435
+    ],
+    "boltsOverTheStrikesSummedOf255": 959922
+   },
+   {
+    "tick": 330,
+    "tickOfThePeal": 4,
+    "pxThatDiffer": 26579,
+    "apartSummedOf255": 2746102,
+    "apartMostOf255": 254,
+    "boxOfWhatDiffers": [
+     1158,
+     120,
+     1286,
+     444
+    ],
+    "boltsOverTheStrikesSummedOf255": 753139,
+    "boltsShareOfTheirWhole": 0.79
+   },
+   {
+    "tick": 331,
+    "tickOfThePeal": 5,
+    "pxThatDiffer": 27965,
+    "apartSummedOf255": 1613731,
+    "apartMostOf255": 206,
+    "boxOfWhatDiffers": [
+     1159,
+     124,
+     1297,
+     452
+    ],
+    "boltsOverTheStrikesSummedOf255": 392064,
+    "boltsShareOfTheirWhole": 0.411
+   }
+  ],
+  "reduced": [
+   {
+    "tick": 327,
+    "tickOfThePeal": 1,
+    "pxThatDiffer": 21960,
+    "apartSummedOf255": 1927670,
+    "apartMostOf255": 246,
+    "boxOfWhatDiffers": [
+     1154,
+     106,
+     1259,
+     418
+    ],
+    "bolt": {
+     "highestPxOverTheUpperStrikesPlace": 217.56,
+     "heightAsLaidPx": 217.26
+    },
+    "boltsOverTheStrikesSummedOf255": 655733
+   },
+   {
+    "tick": 328,
+    "tickOfThePeal": 2,
+    "pxThatDiffer": 23454,
+    "apartSummedOf255": 2066195,
+    "apartMostOf255": 247,
+    "boxOfWhatDiffers": [
+     1156,
+     111,
+     1265,
+     427
+    ],
+    "boltsOverTheStrikesSummedOf255": 671839
+   },
+   {
+    "tick": 329,
+    "tickOfThePeal": 3,
+    "pxThatDiffer": 24943,
+    "apartSummedOf255": 2224348,
+    "apartMostOf255": 248,
+    "boxOfWhatDiffers": [
+     1157,
+     115,
+     1276,
+     435
+    ],
+    "boltsOverTheStrikesSummedOf255": 670378
+   },
+   {
+    "tick": 330,
+    "tickOfThePeal": 4,
+    "pxThatDiffer": 26405,
+    "apartSummedOf255": 1722021,
+    "apartMostOf255": 219,
+    "boxOfWhatDiffers": [
+     1158,
+     120,
+     1286,
+     444
+    ],
+    "boltsOverTheStrikesSummedOf255": 469132,
+    "boltsShareOfTheirWhole": 0.704
+   },
+   {
+    "tick": 331,
+    "tickOfThePeal": 5,
+    "pxThatDiffer": 27691,
+    "apartSummedOf255": 969424,
+    "apartMostOf255": 139,
+    "boxOfWhatDiffers": [
+     1159,
+     124,
+     1296,
+     452
+    ],
+    "boltsOverTheStrikesSummedOf255": 239804,
+    "boltsShareOfTheirWhole": 0.36
+   }
+  ],
+  "off": [
+   {
+    "tick": 327,
+    "tickOfThePeal": 1,
+    "pxThatDiffer": 21973,
+    "apartSummedOf255": 2005818,
+    "apartMostOf255": 247,
+    "boxOfWhatDiffers": [
+     1154,
+     106,
+     1259,
+     418
+    ],
+    "bolt": {
+     "highestPxOverTheUpperStrikesPlace": 217.56,
+     "heightAsLaidPx": 217.26
+    },
+    "boltsOverTheStrikesSummedOf255": 655733
+   },
+   {
+    "tick": 328,
+    "tickOfThePeal": 2,
+    "pxThatDiffer": 23478,
+    "apartSummedOf255": 2137942,
+    "apartMostOf255": 249,
+    "boxOfWhatDiffers": [
+     1156,
+     111,
+     1265,
+     427
+    ],
+    "boltsOverTheStrikesSummedOf255": 672189
+   },
+   {
+    "tick": 329,
+    "tickOfThePeal": 3,
+    "pxThatDiffer": 24952,
+    "apartSummedOf255": 2283161,
+    "apartMostOf255": 249,
+    "boxOfWhatDiffers": [
+     1157,
+     115,
+     1276,
+     435
+    ],
+    "boltsOverTheStrikesSummedOf255": 670378
+   },
+   {
+    "tick": 330,
+    "tickOfThePeal": 4,
+    "pxThatDiffer": 26398,
+    "apartSummedOf255": 1726149,
+    "apartMostOf255": 219,
+    "boxOfWhatDiffers": [
+     1158,
+     120,
+     1286,
+     444
+    ],
+    "boltsOverTheStrikesSummedOf255": 469515,
+    "boltsShareOfTheirWhole": 0.705
+   },
+   {
+    "tick": 331,
+    "tickOfThePeal": 5,
+    "pxThatDiffer": 27687,
+    "apartSummedOf255": 972422,
+    "apartMostOf255": 138,
+    "boxOfWhatDiffers": [
+     1159,
+     124,
+     1296,
+     452
+    ],
+    "boltsOverTheStrikesSummedOf255": 239972,
+    "boltsShareOfTheirWhole": 0.36
+   }
+  ]
+ },
+ "onLighterThanReduced": [
+  {
+   "tick": 327,
+   "pxOfTheBellUnderBoth": 21873,
+   "pxWhereTheControlsAreEqual": 15638,
+   "onOf255": 145.13,
+   "reducedOf255": 130.08
+  },
+  {
+   "tick": 328,
+   "pxOfTheBellUnderBoth": 23383,
+   "pxWhereTheControlsAreEqual": 16750,
+   "onOf255": 143.26,
+   "reducedOf255": 128.66
+  },
+  {
+   "tick": 329,
+   "pxOfTheBellUnderBoth": 24870,
+   "pxWhereTheControlsAreEqual": 17683,
+   "onOf255": 143.29,
+   "reducedOf255": 128.67
+  },
+  {
+   "tick": 330,
+   "pxOfTheBellUnderBoth": 26405,
+   "pxWhereTheControlsAreEqual": 19110,
+   "onOf255": 138.62,
+   "reducedOf255": 123.97
+  },
+  {
+   "tick": 331,
+   "pxOfTheBellUnderBoth": 27691,
+   "pxWhereTheControlsAreEqual": 19773,
+   "onOf255": 128.09,
+   "reducedOf255": 120.54
+  }
+ ],
+ "reducedAndOffTheSamePaint": [
+  {
+   "tick": 327,
+   "pxOfTheBell": 21978,
+   "pxWhereTheControlsAreEqual": 15782,
+   "pxOneOf255ApartThere": 4,
+   "mostApartOf255": 1
+  },
+  {
+   "tick": 328,
+   "pxOfTheBell": 23495,
+   "pxWhereTheControlsAreEqual": 15115,
+   "pxOneOf255ApartThere": 19,
+   "mostApartOf255": 1
+  },
+  {
+   "tick": 329,
+   "pxOfTheBell": 24972,
+   "pxWhereTheControlsAreEqual": 14678,
+   "pxOneOf255ApartThere": 11,
+   "mostApartOf255": 1
+  },
+  {
+   "tick": 330,
+   "pxOfTheBell": 26407,
+   "pxWhereTheControlsAreEqual": 14537,
+   "pxOneOf255ApartThere": 32,
+   "mostApartOf255": 1
+  },
+  {
+   "tick": 331,
+   "pxOfTheBell": 27702,
+   "pxWhereTheControlsAreEqual": 14267,
+   "pxOneOf255ApartThere": 57,
+   "mostApartOf255": 1
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The Thunder Bell bolt in motion tick by tick under Flashing on reduced off, one peal, level 1 from tick 326, the computer, 1c293998 - main c8fa7029 - 2794x2191.jpg",
+  "bytes": 2713177
+ },
+ "faults": "1. FLICKER OR POP: the bolt stands whole on its first tick with no coming; and with Flashing on it leaves less evenly on the screen than it is laid (0.79, 0.41, nothing of its whole, where reduced and off show 0.70, 0.36, nothing): the light over the paint is held at white, so the last step is the largest. 2. ONE THING READS AS ANOTHER: the peal's two bolts fall almost on one place and read as one thick bolt. 3. PARTS PASS THROUGH EACH OTHER: the body it strikes, its blood and the hit's figure are drawn through the bolt's foot. 4. FLAT OR PLASTIC MATERIAL: under reduced and off the bolt is a duller, flatter blue; it is the same picture with no light over it. NOT MINE, seen beside it: the struck body stands whole white for three ticks with Flashing on (the bodies' flash; nothing of it moves by the lead's fx119). NOT SHOWN: the other three windows; whether the paint that stays under reduced and off counts as a flash (no counter is built).",
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1."
+}
