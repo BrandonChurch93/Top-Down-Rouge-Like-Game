@@ -85,10 +85,25 @@ function atRest(window: string, scale: number): Core {
 
 describe.each(WINDOWS)('the sheet over the card a finger rests on: %s', (window) => {
   it.each(textScales())('Text %s: composed over each card from the step the setting\'s time is whole, and gone at the lift with nothing chosen', (scale) => {
-    // THE WHOLE CHOICE BESIDE THE LIST (`PANE` of src/ui/binders/hand-detail.ts; row O2768: the iPad at the
-    // largest Text) says a card of the hand again, whole. It is no card of the hand's count, and what a rest on it
-    // does is not asked here (row O2804, whose tests and cure stand on the screens' line after this one).
-    const cards = composed(atRest(window, scale)).controls.filter((c) => CARD.test(c.id) && c.name !== PANE);
+    const laid = composed(atRest(window, scale)).controls.filter((c) => CARD.test(c.id));
+    // THE WHOLE CHOICE BESIDE THE LIST (`PANE`; rows O2768 and O2804) is pressed as the row it says again and
+    // says the whole card already. A finger on it is held back as one on a card is (its tap acts at the lift, a
+    // long press chooses nothing). PICK (addendum 037 rule 4 says "the sheet over the card"; RULES.md l.23 calls
+    // this one a pane): no sheet is laid for a rest on it, and nothing drawn changes.
+    const cards = laid.filter((c) => c.name !== PANE);
+    for (const pane of laid.filter((c) => c.name === PANE)) {
+      const core = atRest(window, scale);
+      const before = composed(core);
+      const sentBefore = sent(core);
+      expect(core.handRest({ id: pane.id, name: pane.name }), `${pane.id}: a finger on the whole choice is held back`).toBe(true);
+      for (let step = [pane].length; step <= rests(); step++) expect(core.step()).toBe(true);
+      expect(core.ui().handDetail ?? null, `${pane.id}: no sheet for a rest on the whole choice`).toBeNull();
+      expect(composed(core).items, `${pane.id}: nothing drawn changes`).toEqual(before.items);
+      expect(core.handLift(), `${pane.id}: the lift of a long press is a read`).toBe('read');
+      expect(sent(core), `${pane.id}: a long press chooses nothing`).toEqual(sentBefore);
+      expect(core.handRest({ id: pane.id, name: pane.name })).toBe(true);
+      expect(core.handLift(), `${pane.id}: the lift of a short press is a tap`).toBe('tap');
+    }
     expect(cards.length, 'the hand lays cards').toBeGreaterThan([cards].length);
     for (const card of cards) {
       const at = Number(CARD.exec(card.id)![1]);

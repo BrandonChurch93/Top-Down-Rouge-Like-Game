@@ -48,6 +48,7 @@ import { readTougherStart, TougherStartError } from './tougherstart.mjs';
 import { readOneBarBosses, OneBarBossesError } from './onebarbosses.mjs';
 import { readRelicTagFills, RelicTagFillsError } from './relictagfills.mjs';
 import { readEliteSummons, EliteSummonsError } from './elitesummons.mjs';
+import { readTougherTiers, TougherTiersError } from './toughertiers.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
 import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
@@ -548,6 +549,14 @@ export function buildData(root, opt = {}) {
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof EliteSummonsError) throw new BuildError(e.message); throw e; }
+  // The two health classes of a tougher tier, by the card whose Changes opens "Tougher tier" (views.tougherTiers).
+  try {
+    const r = readTougherTiers(enemyCards.values.cards, enemyCards.provenance.cards, settings);
+    views.values.tougherTiers = r.value;
+    views.provenance.tougherTiers = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof TougherTiersError) throw new BuildError(e.message); throw e; }
   // The bosses that share one bar: the one bullet of "What the HUD shows" (views.oneBarBosses).
   try {
     const bossesFile = `${planDir}/ENEMIES-bosses.md`, md = firstRun.byPath.get(bossesFile);

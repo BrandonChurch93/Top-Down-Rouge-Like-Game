@@ -82,10 +82,19 @@ from scipy import ndimage as ndi
 # upright ends of up to 14 px and level ones of up to 10 where the groups as painted show 2 to 6 (MEASURED by that
 # test), found on a still as a slab's dark rim ending in a short upright line. Now the paint beyond the grown px is laid
 # at a share that falls evenly with the distance, to nothing one px past `fade`, and never on a neighbour's pale top
-# (a ghost of the slab left out); where a joint is thinner than the fade the paint that touches that top lies at half. The piece's own px and its grown px are whole as before, so two pieces laid side by
+# (a ghost of the slab left out); where a joint is thinner than the fade the paint that touches that top lies at the
+# fade's last step (AT_A_TOP below). The piece's own px and its grown px are whole as before, so two pieces laid side by
 # side still make their group's paint with no line between them (asserted in cut). A WORKING LOOK UNDER THE GUARD.
 FADE_PX = 2
-HALF = 0.5
+# AT_A_TOP: the share of paint that lies hard against a neighbour's pale top. PICK (Dec 11, 2026, row O2869 of
+# work/OWED.md; the lead's yes of 7:44 PM MT to my pick; no line of the plan or the kit names it; a share of a source
+# picture's paint, no number of the game): THE FADE'S OWN LAST STEP, 1 / (FADE_PX + 1). It was a half (0.5) from
+# Dec 10: on paving_c_p3 that paint was 126 of 255 in the file, under the half line of
+# tests/world/floors/paving-cut-end.test.ts, but the packer stretches a frame's alpha (pipeline/art/lib/image.mjs,
+# cleanAlpha: 12..236 to 0..255) and lays it at 130, over that line: in the pack paving_c_p3 ended in a straight
+# upright side of 3 px where its group's longest is 2 (tests/world/floors/paving-cut-end-pack.test.ts, red first at
+# 0553716a). The fade's last step is under the half line in the file and in the pack. To undo: 0.5.
+AT_A_TOP = 1 / (FADE_PX + 1)
 PICK = {'pieces': {'paving_a': 8, 'paving_b': 7, 'paving_c': 7, 'paving_d': 6, 'paving_e': 4, 'paving_f': 3},
         'lum': 120, 'warm': 12, 'slab': 40, 'full': 165, 'grow': 1, 'touch': 3, 'least': 4, 'alike': 0.8, 'cell_l': 2.3, 'shuffle': 977,
         'same': 0.8, 'slack_px': 4, 'close_l': 0.03, 'seen': 40, 'fade': FADE_PX}
@@ -164,8 +173,8 @@ def cut(name, a, w_l, h_l, px_per_l):
         share = np.clip(1 - ndi.distance_transform_edt(~grown) / (PICK['fade'] + 1), 0, 1) if PICK['fade'] else grown.astype(np.float64)
         other = (tops > 0) & (tops != j)
         share[grown] = 1
-        # hard against a neighbour's top (a joint thinner than the fade) the paint is laid at half, so that end is soft too
-        share[ndi.binary_dilation(other, structure=np.ones((3, 3), dtype=bool)) & ~own] = np.minimum(share, HALF)[ndi.binary_dilation(other, structure=np.ones((3, 3), dtype=bool)) & ~own]
+        # hard against a neighbour's top (a joint thinner than the fade) the paint is laid at the fade's last step, so that end is soft too (PICK, AT_A_TOP)
+        share[ndi.binary_dilation(other, structure=np.ones((3, 3), dtype=bool)) & ~own] = np.minimum(share, AT_A_TOP)[ndi.binary_dilation(other, structure=np.ones((3, 3), dtype=bool)) & ~own]
         share[~paint | other] = 0
         out[..., 3] = np.rint(a[..., 3] * share).astype(a.dtype)
         out[out[..., 3] <= CLEAN_LO] = 0  # what the packer cleans away is not in the file

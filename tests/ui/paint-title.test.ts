@@ -40,6 +40,21 @@ const rowOf = (family: Family): string => script.TITLE_ROW(family);
 const painting = (family: Family): string => addressOf(REAL.parts[rowOf(family)]!.file);
 const rider = (): string => addressOf(REAL.parts[script.TITLE_RIDER]!.file);
 const others = (family: Family): Family[] => FAMILIES.filter((other) => other !== family);
+/** A row a window of the family reads: one that carries no word of a window, or the family's (src/ui/kit-register.ts, `KitPart.window`). */
+const readBy = (window: Family | readonly Family[] | undefined, family: Family): boolean =>
+  window === undefined || (typeof window === 'string' ? window === family : window.includes(family));
+/**
+ * The pictures a window of the family leaves out: of EVERY row that carries the word of a window and not this
+ * family's (the Title's paintings, and any row a later round gives a window, as the kit's round 164 gives the
+ * lettering), by address: a picture a row of this window reads too is not left out.
+ */
+const leftOut = (family: Family): Set<string> => {
+  const rows = Object.values(REAL.parts);
+  const read = new Set(rows.filter((row) => readBy(row.window, family)).map((row) => addressOf(row.file)));
+  return new Set(rows.filter((row) => !readBy(row.window, family)).map((row) => addressOf(row.file)).filter((address) => !read.has(address)));
+};
+/** The pictures of the menus a window of `family` holds and a window of `other` leaves out, in order. */
+const ownAgainst = (family: Family, other: Family): string[] => heldIn(REAL, MENUS, family).filter((address) => leftOut(other).has(address)).sort();
 const pixels = (addresses: readonly string[]): number => {
   const sizes = new Map(Object.values(REAL.parts).map((part) => [addressOf(part.file), part.size[0] * part.size[1]] as const));
   return addresses.reduce((sum, address) => sum + (sizes.get(address) ?? 0), 0);
@@ -266,7 +281,7 @@ describe('the Title\'s painting: a window fetches, decodes and holds the one of 
       }
     });
 
-    it('a turn lets go and takes the paintings alone: no other picture of the menus moves', async () => {
+    it('a turn lets go and takes the pictures of the rows that carry a window alone, the paintings among them: no other picture of the menus moves', async () => {
       for (const [from, to] of turns()) {
         let family: Family = from;
         const of = counted();
@@ -274,8 +289,10 @@ describe('the Title\'s painting: a window fetches, decodes and holds the one of 
         const [decodedBefore] = [of.decoded.length];
         family = to;
         await kit.hold!(MENUS);
-        expect(of.freed, `${from} to ${to}`).toEqual([painting(from)]);
-        expect(of.decoded.slice(decodedBefore), `${from} to ${to}`).toEqual([painting(to)]);
+        expect([...of.freed].sort(), `${from} to ${to}`).toEqual(ownAgainst(from, to));
+        expect(of.freed, `${from} to ${to}`).toContain(painting(from));
+        expect(of.decoded.slice(decodedBefore).sort(), `${from} to ${to}`).toEqual(ownAgainst(to, from));
+        expect(of.decoded.slice(decodedBefore), `${from} to ${to}`).toContain(painting(to));
       }
     });
 
@@ -311,9 +328,10 @@ describe('the Title\'s painting: a window fetches, decodes and holds the one of 
   });
 
   describe('the menus\' count', () => {
-    it('the menus of a family hold what a kit told no family holds, less the three paintings of the other families', () => {
+    it('the menus of a family hold what a kit told no family holds, less the pictures of the rows of the other families\' windows, the three paintings among them', () => {
       for (const family of FAMILIES) {
-        const less = new Set(others(family).map(painting));
+        const less = leftOut(family);
+        for (const other of others(family)) expect(less, `${family} leaves out the painting of ${other}`).toContain(painting(other));
         expect(heldIn(REAL, MENUS, family), family).toEqual(heldIn(REAL, MENUS).filter((address) => !less.has(address)));
       }
     });
@@ -326,9 +344,11 @@ describe('the Title\'s painting: a window fetches, decodes and holds the one of 
       }
     });
 
-    it('the pixels the menus of a family hold are every window\'s less the other three paintings\'', () => {
+    it('the pixels the menus of a family hold are every window\'s less those of the rows of the other families\' windows', () => {
       for (const family of FAMILIES) {
-        expect(pixels(heldIn(REAL, MENUS, family)), family).toBe(pixels(heldIn(REAL, MENUS)) - pixels(others(family).map(painting)));
+        const less = heldIn(REAL, MENUS).filter((address) => leftOut(family).has(address));
+        expect(pixels(heldIn(REAL, MENUS, family)), family).toBe(pixels(heldIn(REAL, MENUS)) - pixels(less));
+        expect(pixels(less), family).toBeGreaterThanOrEqual(pixels(others(family).map(painting)));
       }
     });
 

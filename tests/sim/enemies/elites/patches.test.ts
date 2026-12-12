@@ -368,6 +368,13 @@ describe('the Briar Snag of Triple Briar Lunge, Alpha Dire Wolf (ENEMIES-elites.
     const until = (bed: EliteBed, endAt: number): void => { const last = bed.state.hazards[bed.state.hazards.length - 1]!; last.liveAt = endAt; last.endAt = endAt; };
     expect(count((bed) => { rest(on, off)(bed); until(bed, open.at); }), 'a rest that is over as the snag is laid').toBe(1);
     expect(count((bed) => { rest(on, off)(bed); until(bed, open.at + 1); }), 'a rest that is over a tick after').toBe(0);
+    // The fifty-ninth sweep (play.ts `ruleSiteFree`, "} else if (h.phase === 'tell'" with "} if ("): what bears
+    // a rule's name is read by the rule's own words alone, whatever effect it names or does not name. The
+    // regulars' hand names 'none' on its claims and its rests (../../../../src/sim/enemies/lands/shared.ts
+    // `restSite`; ../../../../src/sim/enemies/skirmisher.ts `reservePool`), so no ride of the game parts the
+    // two; held here on a claim and a rest that name none, each in its tell with its own shape on the site.
+    expect(count(lay({ phase: 'tell', liveAt: NEVER, own: { rule, claim: true, harm: false } })), 'a claim in its tell that names no effect').toBe(1);
+    expect(count(lay({ phase: 'tell', liveAt: NEVER, own: { rule, rest: true, harm: false, site: disk(off) as unknown as Hazard['own'] } })), 'a rest in its tell that names no effect, its own shape on the site and its footprint clear of it').toBe(1);
     // A mark of an attack in its tell is not to be obscured; one that is live shows no warning to hide. The
     // mark here never hurts (`own.harm` false, as the hands say it), so that the way round is not what stops it.
     const mark = (at: Vec, phase: Hazard['phase']) => lay({ attack: '', phase, liveAt: phase === 'tell' ? NEVER : 0, shape: { kind: 'circle', x: at.x, y: at.y, r: 0 }, once: true, own: { harm: false } });

@@ -6,6 +6,16 @@
 // stand; that on the last step of the key, in every window, shapes laid by code meet the square round his sight;
 // that red of his quarrel's head lies by that place; and that the sheet lies in the folder as the record says.
 // Whether the glint reads right is a picture's matter and Brandon's. No number of the game is typed here.
+//
+// FLAGGED, NOT BENT (the lead's kp63 of Dec 12, 2026, 7:38 AM MT, on the join of the eighth; written by the knight's
+// painter, whose test and folder these are): the tougher form's sheet names five stored rides of judged/ by their
+// names, and the capture's builder stores judged/ anew at every round's cut, under other names. On the cut of the
+// eighth three of the five are gone and the sheet is of a ride the tree no longer holds. The test is right. So the
+// clause that held three things stands in two: that the record is of the picks' rides and key is asked green of
+// both parts as before; that every ride lies in the tree is asked green of the regular and is an expected failure
+// of the tougher form alone, with its row in tests/tools/skips.list.ts. Nothing is loosened: the day the sheet is
+// made anew on the landed main (the list written again by its own rule, each ride held by its sha256 as well as by
+// its file) the flag turns red by itself and goes out with its row.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -26,6 +36,8 @@ const STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4,
 
 /** The parts whose sheet with the glint laid stands: a part's folder under assets-src/. */
 const PARTS = ['body-la1-brigand-crossbowman', 'body-la1-brigand-crossbowman-tougher'];
+/** The part whose sheet is of rides the cut of the eighth no longer holds: flagged below, not bent (the head of this file). */
+const RIDES_GONE = 'body-la1-brigand-crossbowman-tougher';
 
 interface Step { step: number; redOfHisQuarrelHeadWithinHeadLOfHisSight: number; shapesByCodeAtHisSight: number }
 interface Win { window: string; width: number; height: number; stepsTheKeyIsLaidOn: number[]; releaseKeyLaidAtHisPlaceOnTheStepAfter: string; steps: Step[] }
@@ -53,12 +65,20 @@ describe.each(PARTS)("the record of the sheet: %s, his tell with the sight glint
     expect(pick(part).most).toBeLessThanOrEqual(MOST_BYTES);
   });
 
-  it('the sheet is of the stored ride and of the key of the picks, and the ride stands in the tree', () => {
+  it('the sheet is of the stored ride and of the key of the picks', () => {
     expect(record(part).replay).toEqual(pick(part).replay);
     expect(record(part).key).toBe(pick(part).key);
-    // one stored ride, or a list of them of which a window takes the first that shows him so: every one lies in the tree
-    for (const ride of ([] as string[]).concat(pick(part).replay)) expect(existsSync(join(ROOT, ride)), ride).toBe(true);
   });
+
+  // one stored ride, or a list of them of which a window takes the first that shows him so: every one lies in the tree
+  const everyRideLies = (): void => {
+    for (const ride of ([] as string[]).concat(pick(part).replay)) expect(existsSync(join(ROOT, ride)), ride).toBe(true);
+  };
+  if (part === RIDES_GONE) {
+    it.fails('EXPECTED FAIL (kp63 of the lead, Dec 12, 2026, 7:38 AM MT: at the cut of the eighth the rides of judged/ are stored anew under other names and the sheet of the tougher form is of rides that are gone; the sheet is made anew on the landed main): every stored ride of the picks lies in the tree', everyRideLies);
+  } else {
+    it('every stored ride of the picks lies in the tree', everyRideLies);
+  }
 
   it("the key is the part's own sight key, and the sight's place is the one measured on its keys", () => {
     const r = release(part);

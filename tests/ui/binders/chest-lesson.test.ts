@@ -32,7 +32,7 @@ import { standInPart } from '../../../src/ui/compose';
 import { bind, chestFootGap, chestOf, rewardRows, showMoment, summaryMoment } from '../../../src/ui/binders/chest';
 import type { ShowAt, ShowPart } from '../../../src/ui/binders/chest';
 import { firstChestLesson, holdsFirstChestLesson } from '../../../src/ui/binders/g2/first-chest-lesson';
-import { CHEST_MOMENTS, FIRST, FIRST_CHEST, platesOf } from '../../../src/ui/binders/teach_captions';
+import { CHEST_COLLECT, CHEST_MOMENTS, FIRST, FIRST_CHEST, platesOf } from '../../../src/ui/binders/teach_captions';
 import type { LessonPlate } from '../../../src/ui/binders/teach_captions';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { RunUi } from '../../../src/ui/flow';
@@ -266,7 +266,9 @@ describe('the first chest\'s lesson on the show', () => {
     chestOf(summary)!.stage = 'summary';
     const files = filesOf(summaryMoment(summary, chestOf(summary)!));
     expect(files.length).toBeGreaterThan(0);
-    for (const c of files) none('the summary', structuredClone(summary), c, given(null));
+    // The summary's own lesson (`run.teach.first_chest_collect`, tests/ui/binders/chest-collect-lesson.test.ts)
+    // is out of this case's way as one the account has seen: the reveal's plate is the one held off here.
+    for (const c of files) none('the summary', structuredClone(summary), c, given(null, { lessonsSeen: [CHEST_COLLECT] }));
     expect(faults, faults.slice(0, 12).join('\n')).toEqual([]);
   }, G2_READS_FILES_MS);
 });

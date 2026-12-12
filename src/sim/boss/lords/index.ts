@@ -63,4 +63,10 @@ export const lords: BossModule = {
     if (isLordFight(state.boss)) lordRest(state, ctx, seconds);
     else boss.rest?.(state, ctx, seconds);
   },
+
+  // Row O3029 (the lead's bb64 and bb66 of Dec 11, 2026): the loop asks whether a middle boss's death plays.
+  // The word is the boss module's own; a lord is not touched by it (his kill clears the level, and it says false).
+  falling(state, ctx) {
+    return boss.falling?.(state, ctx) === true;
+  },
 };

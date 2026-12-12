@@ -112,6 +112,13 @@ const view = (core: Core): RemapView => core.view() as RemapView;
 const held = (core: Core): Bindings => core.bindings();
 const controlsOf = (core: Core) => composed(core).controls;
 const live = (core: Core, id: string): boolean => controlsOf(core).some((c) => c.id === id && c.enabled);
+/**
+ * A row has a slot that takes a press: one of its slots, whichever. A slot that shows a fixed binding takes none
+ * (src/ui/binders/remap_keys.ts `FIXED`; the lead's ruling fr7zh of Dec 11, 2026, on floor reader 7's fault 44:
+ * "the cap of Esc in the row of Pause is the fixed binding shown, not a slot a player sets ... The second slot
+ * of Pause stays a slot like any other"; tests/app/pause-esc-cap-is-no-slot.test.ts).
+ */
+const rowLive = (core: Core, action: string): boolean => controlsOf(core).some((c, _, all) => c.enabled && all.some((__, n) => c.id === slotControl(action, n)));
 /** A press on a control: only on one that takes a press on the screen that stands. */
 function tap(core: Core, id: string, at: string): Taken {
   const on = core.screen();
@@ -275,7 +282,7 @@ describe('where there are keys the row REMAP KEYS opens the keyboard\'s list, as
     toControls(core, at);
     toRemap(core, at);
     expect(view(core).device, `${at}: the list that opens`).toBe(KEYBOARD);
-    for (const action of keyRows(core.layout().family)) expect(live(core, slotControl(action, 0)), `${at}: the slot of the keyboard's row ${action} takes a press`).toBe(true);
+    for (const action of keyRows(core.layout().family)) expect(rowLive(core, action), `${at}: a slot of the keyboard's row ${action} takes a press`).toBe(true);
   };
   for (const window of DESKS) it(`${window}, a window with no touch, a controller attached: the window has its keys`, () => opened(window, { controller: true }, `${window}, a controller`), ALONE_READ_MS);
   for (const window of TOUCH) {

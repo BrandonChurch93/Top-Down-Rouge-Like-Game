@@ -4,8 +4,9 @@
 //
 // The two rows are the rules' own, by the rules' own tools and the card's own measures: nothing of the lay
 // is written again but the few lines of src/sim/boss/lords/vane.ts (pikeWall: `rows`, each from half the gap
-// out to the ring's rim, across the gate line) and of frame.ts (layLane: the capsule that hurts, and the
-// card's rectangle in the hazard's mark for the paint), mirrored here line for line. Should those change,
+// out to the ring's rim, across the gate line) and of frame.ts (layLane: the card's rectangle, the rules'
+// box, hurts and rides in the hazard's mark for the paint, one rectangle; the keeper's row O2709), mirrored
+// here line for line. Should those change,
 // this page shows the old lay. It types no number of the game: the gap, the breadth and the times are read
 // from the card by name (game-plan/ENEMIES-lords.md l.85 to l.90, through src/data), the ring's radius from
 // the lords' shared numbers. No lord made them (ownerId -1) and no strength is written: the page runs no
@@ -16,7 +17,7 @@ import { levels, settingNumber } from '../../../data/index';
 import { addHazard } from '../../../sim/contract/index';
 import type { DamageClass, Hazard, HazardMark, SimData, State, Vec } from '../../../sim/contract/index';
 import { classOf, nameOf, timesOf } from '../../../sim/boss/lords/cards';
-import { along, gateAngle, lane, laneBox } from '../../../sim/boss/lords/geometry';
+import { along, gateAngle, laneBox } from '../../../sim/boss/lords/geometry';
 import { PLACE, lordKit, measure, named } from '../../../sim/boss/lords/numbers';
 
 const CODE = 'V3';
@@ -87,8 +88,8 @@ export function layTeeth(state: State, data: SimData, land: number, card: TeethC
     const from = along(ask.middle, dir, card.gap / 2);
     rows.push(addHazard(state, {
       ownerId: -1, owner: 'boss', attack: card.name, class: card.cls, phase: ask.live ? 'live' : 'tell',
-      shape: lane(from, dir, length, card.wide), tellAt: liveAt - run, liveAt, endAt: liveAt + of, once: true, own: { card: CODE },
-      // frame.ts, printLane.
+      shape: laneBox(from, dir, length, card.wide), tellAt: liveAt - run, liveAt, endAt: liveAt + of, once: true, own: { card: CODE },
+      // frame.ts, layLane and printLane: the same rectangle.
       mark: { kind: word, shape: laneBox(from, dir, length, card.wide), from: liveAt - run },
     }));
     ends.push(along(from, dir, length));

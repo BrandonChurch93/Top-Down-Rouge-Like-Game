@@ -17,6 +17,7 @@ import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { OWN_CAPS, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
 import { KNOWN } from '../../../pipeline/art/ui_kit.no_run.mjs';
+import * as TRIM from '../../../pipeline/art/ui_kit.trim.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -29,9 +30,13 @@ const SCRIPT = 'pipeline/art/ui_kit.no_run.mjs';
 /** Half of a whole alpha: a pixel at or over it is of the picture's shape. */
 const HALF = 128;
 
-type Part = { file: string; kind: string; size: [number, number]; caps?: [number, number]; caps_record?: [number, number]; caps_says?: string; run?: number; trimmed?: unknown; narrowed?: unknown };
+type Part = { file: string; kind: string; size: [number, number]; caps?: [number, number]; caps_record?: [number, number]; caps_says?: string; run?: number; trimmed?: unknown; narrowed?: unknown; redrawn?: { from: [number, number]; scale: number; short?: number; before: { caps: [number, number] } } };
 type Place = { part: string; file: string; window: string; kind: string; layout: string; rect: [number, number, number, number] };
 type Got = { places: Place[]; byPart: Record<string, { screens: Record<string, number> }>; unknown: Place[]; faults: string[] };
+
+/** The parts painted again larger, and those of them with a short run, as the plan names them (KIT 165). */
+const REDRAWN = Object.keys((TRIM as unknown as { REDRAW: Record<string, string> }).REDRAW);
+const REDRAW_SHORT = (TRIM as unknown as { REDRAW_SHORT: Record<string, { run: number }> }).REDRAW_SHORT;
 
 const made = build(ROOT);
 const parts = (made.register as { parts: Record<string, Part> }).parts;
@@ -45,16 +50,36 @@ describe('a plate of the kit drawn with no run left between its caps', { timeout
       const was = record[name]!.caps!;
       const cap = Math.min(...was);
       expect(row.kind, name).toBe('plate');
-      // (Neither is made smaller or narrower by the kit: the px below are the record's picture's own.)
+      // (Neither is made smaller or narrower by the kit.)
       expect(row.trimmed, name).toBeUndefined();
       expect(row.narrowed, name).toBeUndefined();
-      expect(row.size, name).toEqual(record[name]!.size);
-      expect(row.caps, name).toEqual([cap, cap]);
       expect(row.caps_record, name).toEqual(was);
       expect(row.caps_says, name).toMatch(/the right cap as short as the left/);
-      // The run is what the caps leave of the picture, as the record's run was.
-      expect(record[name]!.run, name).toBe(row.size[0] - was[0] - was[1]);
-      expect(row.run, name).toBe(row.size[0] - cap - cap);
+      // The record's run is what its caps leave of its picture.
+      expect(record[name]!.run, name).toBe(record[name]!.size![0] - was[0] - was[1]);
+      const again = row.redrawn;
+      if (again === undefined) {
+        // As the record cut it: the px are the record's picture's own.
+        expect(REDRAWN, name).not.toContain(name);
+        expect(row.size, name).toEqual(record[name]!.size);
+        expect(row.caps, name).toEqual([cap, cap]);
+      } else {
+        // PAINTED AGAIN LARGER (KIT 165; pipeline/art/ui_kit.trim.mjs `REDRAW`, `REDRAW_SHORT`): its picture is the
+        // made one, of the record's picture and of the kit's own equal caps before; its two caps are still equal, each
+        // the record's short cap at the plan's scale, and the box under which no run is left is the same share of its
+        // height as before, to within a px of the made file.
+        expect(REDRAWN, name).toContain(name);
+        expect(again.from, name).toEqual(record[name]!.size);
+        expect(again.before.caps, name).toEqual([cap, cap]);
+        expect(row.caps, name).toEqual([Math.round(cap * again.scale), Math.round(cap * again.scale)]);
+        expect(row.size[1], name).toBe(Math.round(again.from[1] * again.scale));
+        expect(Math.abs((row.caps![0] + row.caps![1]) / row.size[1] - (cap + cap) / again.from[1]) * row.size[1], name).toBeLessThanOrEqual(1);
+        // Its run is the plan's short one, a number of that file read by name.
+        expect(again.short, name).toBe(REDRAW_SHORT[name]!.run);
+        expect(row.run, name).toBe(again.short);
+      }
+      // The run is what the caps leave of the picture.
+      expect(row.run, name).toBe(row.size[0] - row.caps![0] - row.caps![1]);
     }
   });
 
