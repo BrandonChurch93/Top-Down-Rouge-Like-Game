@@ -2,6 +2,40 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 11, 2026, 7:36 PM MT: O3191, the second commit: the two made files, made anew (MY SLIP in 86f6f6d0)
+
+MY SLIP: 86f6f6d0 carried 18 layouts and did not run the two makers that a carry owes. Found by my own hand at 7:20 PM, said to the keeper and the app's builder at once; 86f6f6d0 is not the last word of the row, this commit is.
+
+What this commit holds, three paths and no other:
+
+- `parts/SCREENS.md`, made anew by `PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts`: carried files 3639 to 3657, pieces listed and laid painted 148,425 to 149,079; the row of `teach_captions` 99 to 117 files, 4618 to 5272 pieces. `tests/tools/parts-screens.test.ts` after it: 6 passed of 6.
+- `assets-src/ui-kit/owed/ICONS-OWED.md`, made anew by `python3 -B assets-src/ui-kit/owed/make.py`: 3 lines moved. `make.py --check` said FAULT before ("is not what the tree gives now") and says "owed icons: whole" after. `tests/world/kit/ui_kit.owed.test.ts` after it: 3 passed of 3.
+- this record.
+
+What does not move, and how I know:
+
+- `assets-src/ui-kit/well.lined.json`: the 18 files hold no well.
+- `assets-src/ui-kit/trim/asked.json`: it keeps the widest draw of each picture alone. The two mouse icons are cut 70 x 102 px for `teach_captions/teach_ride_mouse_hold_computer_t150` at 3840 x 2160 (51 units, 102 px). The 18 new files draw them at most 88.7 px (iPad, 33 units at 2752 x 2064) and 85.3 px (both phones, 26 units at 1290 x 2796): under the cut, so the widest draw stays where it is. BY ARITHMETIC ONLY: `node pipeline/art/ui_kit.trim.mjs --check` gives no verdict on this seat (below).
+
+Run on this seat after the makers: `npx vitest run tests/tools tests/world/kit`, 106 files: `tests/tools` whole, 0 failed; `tests/world/kit` 54 files failed, 270 tests, and NONE OF THEM IS A VERDICT HERE: this seat does not hold the kit's originals under `assets-src/ui-kit/original/` (sparse, without blobs), so the kit does not build ("its original is not there"). `tests/world/kit/ui_kit.hands.test.ts`, `tests/world/kit/ui_kit.trim.test.ts` and `tests/world/kit/ui_kit.test.ts` (its row of the two mouse icons, which reads `asked_by` of the register) are OWED A RUN ON A WHOLE SEAT: asked of the second seat of the row (floor reader 1) with the sha.
+
+Seat's own: one sparse line added to this clone (`/assets-src/ui-kit/owed/`), one blob fetched by the prober's road (b2f6b338d0, 15,088 B), no main laid, nothing forced.
+
+Undo: `git revert` of this commit puts both made files back as main holds them; they are made files, so the makers give them again from the tree.
+
+## Dec 11, 2026, 7:14 PM MT: the mouse's two lessons of the ride on the three touch families (the keeper's row O3191, the app's builder's ask of 6:08 PM; the lead's ruling sa104 (2)). NOT APPROVED. No number of the data moves.
+
+Branch `agent/pipeline_builder-o3191-mouse`, one commit over main c8fa7029. It stands apart from 62eab43d and 013697aa.
+
+- ASKED: `teach_ride_mouse_hold_not_approved` and `teach_ride_mouse_point_not_approved` for the iPad, the sideways phone and the upright phone at the three Text sizes, 18 files, so that the binder's `rideMoment` (`src/ui/binders/teach_captions.ts` l.46) finds the build's moment of the mouse in a touch window.
+- RED FIRST: `tests/ui/mouse-lesson-touch-carried.test.ts`, 8 failed, 1 passed of 9 on c8fa7029. GREEN with the carry: 9 of 9.
+- COMPOSED: `pipeline/compose/moments/teach_captions.py` `more()` asks each of the planning's two mouse moments of every shape its list leaves out, in the listed moment's own state. Gate before it: `--prove` against c8fa7029, 96 equal, 0 differ. Laid: 33 files in `pipeline/compose/layouts/teach_captions/` (15 before; the 15 byte-equal), lint PASS.
+- CARRIED: `node src/ui/carry-screen.mjs teach_captions`: 117 layouts (99 before), 33 of them the build's own; `src/ui/carry/teach_captions.json` `build.moments` holds 4 (2 before). `CARRY.json` and `MANIFEST.json` are not written.
+- PICK (mine, inside `pipeline/compose/`): on a touch shape the state names `device='keys'` beside `mouse`, and the file is held against the picture the touch shapes' lesson is held against. MEASURED: each of the 18 differs from `teach_ride_keys_not_approved` of its window in the lesson's own element and the screen's name, in no other line. UNDO: drop `MOUSE_AS` from the state in `pipeline/compose/moments/teach_captions.py`, lay and carry again.
+- TWO TESTS OF OTHERS MET, each cured in its own way: `tests/ui/turned-pieces.test.ts` counted anew, 4339 to 4387 (48 more, the four corner tiles of the field in the twelve files of the iPad and the sideways phone, none with children); `tests/ui/patience.test.ts` asks `import './fit/limit-files';` of a test that reads the carried files, and the new test has it.
+- RUN: `tests/ui` whole, 408 files: 403 passed, 1 skipped, 4 failed: the two above (cured, then green: 5 files, 82 passed, 3 skipped), and 25 tests of `tests/ui/paint-title.test.ts` (24) and `tests/ui/binders/codex_bestiary.test.ts` (1), which name originals under `assets-src/ui-kit/` that this seat's clone does not hold: NOT RUN TO A VERDICT here, the seat's, not the change's. `tests/app/teach-flow.test.ts` 26 passed. `tests/page/boot-mark-scripts.test.ts` 10 passed on the game's own build with the 18 files in (clause 1: no script over the limit); the bytes of the layouts' map were NOT READ. `tsc --noEmit` clean.
+- NOT DONE HERE: the app's side (which device the lesson takes where a pointer is attached) and floor reader 7's red 8db0a3f1 are the app's builder's to lay and prove.
+
 ## Dec 11, 2026, 8:37 PM MT: the record made whole: the owners' yes for the paths outside my folders (the lead's pb80 (3)), the lots handed to the keeper as files, three rows read and not built. The record alone, 1 path
 
 Line `agent/pipeline_builder-o2919-keys-only`, one commit over d77d5634205a5d2c2fe377616e2bdeb8192ea64f; no other file moves.
