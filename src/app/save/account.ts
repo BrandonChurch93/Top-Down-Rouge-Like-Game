@@ -278,7 +278,9 @@ function mapFault(what: string, value: unknown, known: (id: string) => boolean, 
 
 function shapeFault(what: string, value: unknown, parts: Record<string, (v: unknown) => string | null>): string | null {
   if (!isObject(value)) return `${what} is not an object`;
-  for (const key of Object.keys(value)) if (!(key in parts)) return `${what} holds the unknown key ${key}`;
+  // A key is known where the shape's own table holds it, and nowhere else: `key in parts` is also true of every
+  // name the language lays on every object (`constructor`, `toString`, `__proto__`), which no shape holds.
+  for (const key of Object.keys(value)) if (!Object.hasOwn(parts, key)) return `${what} holds the unknown key ${key}`;
   for (const [key, check] of Object.entries(parts)) {
     if (!(key in value)) return `${what} lacks ${key}`;
     const fault = check(value[key]);
@@ -430,7 +432,8 @@ function keyChecks(rules: SaveRules, known: KnownIds): Record<string, { required
 export function accountFault(value: unknown, rules: SaveRules): string | null {
   if (!isObject(value)) return 'the account is not an object';
   const checks = keyChecks(rules, knownIds());
-  for (const key of Object.keys(value)) if (!(key in checks)) return `the unknown key ${key}`;
+  // The table's own keys alone are known (as in `shapeFault`): a name every object carries is no key of an account.
+  for (const key of Object.keys(value)) if (!Object.hasOwn(checks, key)) return `the unknown key ${key}`;
   for (const [key, check] of Object.entries(checks)) {
     if (!(key in value)) {
       if (check.required) return `the key ${key} is missing`;
