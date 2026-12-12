@@ -50,7 +50,7 @@ import { BANNER_FORM, LEGEND_CANCEL, LEGEND_RESUME, ROOMED, roomUnderBanner, roo
 import { BANNERS } from '../../../src/ui/binders/g2/trouble';
 import type { Banner } from '../../../src/ui/binders/g2/trouble';
 import { bind as bindPause, screens as PAUSE_SCREENS } from '../../../src/ui/binders/pause';
-import { ROWS_FORM, bind as bindResults, screens as RESULTS } from '../../../src/ui/binders/results';
+import { ROWS_FORM, SETTLED_FORMS, bind as bindResults, screens as RESULTS } from '../../../src/ui/binders/results';
 import { CHANGED_SAYS, OFFERS, SAYS } from '../../../src/ui/binders/save_notices';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { BANNER_PART, inChangedState, standBanner, underSaveBanner } from '../../../src/ui/save-banner';
@@ -110,7 +110,9 @@ function under(moment: string): { trouble: Banner; calm: string } | null {
   return null;
 }
 interface Roomed extends Carried { screen: string; trouble: Banner; calm: Carried }
-const ALL = ROOMED.flatMap((screen) => carried(screen).map((c) => ({ screen, ...c })));
+// The forms of what a settlement moved (row O1789) are named by no road, so none has a file under a banner: a
+// look won under a banner heads the deeds' lines (src/ui/binders/results.ts `layLooks`, its PICK).
+const ALL = ROOMED.flatMap((screen) => carried(screen).filter((c) => !SETTLED_FORMS.includes(c.moment)).map((c) => ({ screen, ...c })));
 const CALM = ALL.filter((c) => under(c.moment) === null);
 const UNDER: Roomed[] = ALL.flatMap((c) => {
   const told = under(c.moment);

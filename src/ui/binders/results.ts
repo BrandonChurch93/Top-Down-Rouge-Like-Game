@@ -1315,6 +1315,12 @@ function lineOfTheForm(elements: LayoutElement[], like: LayoutFile | null, file:
  */
 export const DEEDS_FORM: Readonly<Record<string, string>> = { defeat: 'defeat_deed_lines_not_approved' };
 export const LOOK_FORM: Readonly<Record<string, { form: string; over: string }>> = { defeat: { form: 'defeat_look_won_not_approved', over: ROWS_FORM } };
+/**
+ * The moments that are forms alone: carried for the binder and named by no road (src/ui/flow.ts), so none has a
+ * file under the save's banner. The row's form is never a tree a player sees (the composer lays its sum in the
+ * sideways phone's list, which the page's own form does not); the look's is, laid over its moment.
+ */
+export const SETTLED_FORMS: readonly string[] = [...Object.values(DEEDS_FORM), ...Object.values(LOOK_FORM).map(({ form }) => form)];
 /** The two lines, by their keys (game-plan/GAME-PLAN-text.md l.317, l.318). */
 export const LOOK_WON = 'run.result.look_won';
 export const MOVED = 'run.result.achievement_moved';

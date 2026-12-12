@@ -17,7 +17,7 @@ import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { weapons } from '../../../src/data/index';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { each, kids } from '../../../src/ui/bind';
-import { bind as bindResults, screens } from '../../../src/ui/binders/results';
+import { DEEDS_FORM, bind as bindResults, screens } from '../../../src/ui/binders/results';
 import type { Composed } from '../../../src/ui/compose';
 import { widths } from '../../../src/ui/own-words';
 import { ITEMS } from '../../../src/ui/binders/store';
@@ -85,7 +85,9 @@ function rowsIn(pane: LayoutElement): { name: string; top: number; foot: number 
 interface Bound { at: string; family: string; elements: LayoutElement[]; composed: Composed; composedAs: LayoutElement[][] }
 function boundAll(): Bound[] {
   const { state, ui } = ended();
-  const all = screens.flatMap((screen) => carried(screen).map((c) => ({ screen, ...c })));
+  // The form of a deed's row (row O1789) is no tree a player sees: the binder takes its row alone
+  // (src/ui/binders/results.ts `DEEDS_FORM`; tests/ui/binders/results-deed-lines.test.ts holds what it lays).
+  const all = screens.flatMap((screen) => carried(screen).filter((c) => !Object.values(DEEDS_FORM).includes(c.moment)).map((c) => ({ screen, ...c })));
   const formOf = (family: string, size: string, like: string): LayoutFile | null => all.find((c) => c.moment === inRoomOf(like, ROWS_FORM) && c.family === family && c.size === size)?.file ?? null;
   return all.map((c) => {
     const most = [...each(c.file.elements)].filter(isRow).length;
