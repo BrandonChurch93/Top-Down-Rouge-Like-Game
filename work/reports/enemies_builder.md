@@ -1,5 +1,158 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 12, 2026, 11:09 AM MT (clock read 11:08:53). D en89: THE CITES OF THE MINUTE'S PLAN (left NOT DONE in O827's hand-in): a failing test first, seven comment lines mended; and what came between 7:16 and 11:00 AM (O706 taken, the boss builder's join ridden, O827's head, the eighth is main, the keeper's LOT ACL)
+
+Every tree here is over e6621f0fdf6f2c4562263d43346b18fddb1ead77, named by its full sha; nothing of
+02dfdff035c829feb1a1b9021385ca3a125d15e6 (the eighth, main since 10:22 AM by K1's read) is fetched, laid, merged or
+ridden on this seat. MANIFEST NOT MOVED. No ride's hash moves (comments alone in src); no stored ride is made anew
+for this piece. No new skip, todo or expected fail. No contract path, no file of another owner.
+
+### A. THE PIECE: 77798f780df92829e0a0dc4882e41d8ddaab4f4b on agent/enemies-cites, TWO commits over c66fa5014754c0582aebd0497a3a71c05452b707 (and this record over it)
+
+1. 8557e101e585549ae400171181f4a2903788b853, THE RED TEST ALONE: tests/sim/director/plan-cites.test.ts (new, 152
+   lines, 3 tests, a limit of 60,000 ms by name; no bed, no loop, no view read). It reads
+   src/sim/director/plan-of-level.ts and game-plan/ENEMIES-behaviours.md as text. A run of comment lines is one
+   comment; a quote is JUDGED when each of its parts stands on exactly one line of the plan, all on the same; its
+   cite is the last cite before it in its comment ("l." and a number; numbers joined by ", ", " and " or " to "
+   are one cite of several lines); a cite after the name of another book is not judged. Clauses: the reader reads
+   something; every judged quote stands on a line its cite names; the reader is no yes-sayer (the plan's own words
+   under their own line pass, under the line after it they are named; a run names every line of it; another
+   book's cite is left).
+2. 77798f780df92829e0a0dc4882e41d8ddaab4f4b, THE MEND: src/sim/director/plan-of-level.ts, 7 in, 7 out, COMMENTS
+   ALONE (the 14 changed lines of the diff each begin with "/**" or " *": read), no line added or taken, so no
+   line number that a test or a row names for this file moves. l.342, l.354, l.373, l.490, l.493: l.668 to l.667
+   (the quiet seconds are written on the 840 s row; l.668 is the 900 s row, "Lord duel only"). l.377, l.396:
+   l.658 to l.657 ("after the lesson beat" stands on the 240 s row). l.171, "known" (l.658), STANDS: the word
+   is on that line. The two PICK marks at l.396 and l.493 keep their words but for the number: their two rows of
+   work/PICKS.md (l.1714, l.1722 on this tree) are the lead's at the landing; nothing of that file is in my commits.
+   The test holds the five that quote their words; l.342 and l.354 quote none and are mended by read.
+HOW IT WAS FOUND: O827's test (d07176aa) finds the plan's table by search and showed the two titles of
+minute-live.test.ts and the comment of legal-place.test.ts under the wrong numbers; those three are mended in
+d07176aa and are NOT touched here (the same lines in two heads would meet at the join). On this line
+tests/sim/director/minute-live.test.ts and tests/sim/enemies/legal-place.test.ts still say l.658 and l.668 until
+d07176aa lands beside it.
+PICKS (inside my piece; none a number of the game): (a) the test reads one file, plan-of-level.ts, where the cite
+stands before its quote; my other files write the quote first and the cite after it, and a reader of both forms
+is not built (see C 6, the probe that was wrong). To widen: the constant FILE and a second pairing rule. (b) a
+comment that names no book before its cite is read as naming ENEMIES-behaviours.md (every such cite of this file
+is of that book, read). (c) the record of this head rides in it, on my line.
+WHAT A PLAYER SEES: nothing. No code moves.
+
+### B. MEASURED, each run a run of its own, ALONE on my machine and niced, --fsModuleCache=false; /tmp/wtm, list 9 lines md5 a154cf13c89da6948927bbc165e21071; free 3,107 MB throughout; each list named to K1 before its first ride, each commit on his line
+
+1. THE RED FIRST, on c66fa501 with the one new file (10:50:05 to 10:50:13 AM): 0.75 exit 1, 1 failed, 2 passed;
+   1.00 exit 1, 1 failed, 2 passed. "CITES: 64 comments, 53 quotes, 27 judged, 5 under a line they do not stand
+   on". The red, word for word: `the lines of the plan that the comments of the minute's plan name
+   (src/sim/director/plan-of-level.ts against game-plan/ENEMIES-behaviours.md) > every quote that stands on one
+   line of the plan stands on a line that the cite before it names`, "AssertionError: expected [ …(5) ] to deeply
+   equal []": l.373 and l.490 ("No new behaviour, surge or mark in last `final_wave_quiet_s` 3 s before the lord
+   cue", stands at l.667, cite l.668), l.493 ("before the lord cue", l.667, cite l.668), l.377 ("optional
+   Skirmisher or Sapper after the lesson beat", l.657, cite l.658), l.396 ("after the lesson beat", l.657, cite
+   l.658). tsc --noEmit on that tree: exit 0, 0 lines (10:50:24 to 10:50:50 AM).
+2. AFTER THE MEND, on the tree of 77798f78 (7ae17374e372ce1b9be093104caad8d640b9e077):
+   - tests/sim/director/plan-cites.test.ts: 3 of 3 at 0.75 (10:54:28 to 10:54:37 AM) and at 1.00 (10:54:37 to
+     10:54:43 AM); "CITES: 64 comments, 53 quotes, 27 judged, 0 under a line they do not stand on". These two
+     were ridden with the mend staged, before commit 2 was made, and BEFORE K1 had their name anew: A SLIP of
+     mine, small, counted once by him and said to the lead; the figures stand (the tree is the commit's).
+   - on 77798f78, 0.75 | 1.00 (11:05:12 to 11:07:10 AM), exit 0 each: tests/sim/director/minute-rows.test.ts
+     24 | 24, minute-live.test.ts 36 | 36, optional-safe.test.ts 8 | 8, file-body-name.test.ts 3 | 3 (the four
+     ride plan-of-level.ts or name its lines).
+   - on 77798f78, 0.75 (11:07:18 to 11:07:28 AM), exit 0 each: tests/no-clock.test.ts 3 of 3,
+     tests/engine-math.test.ts 15 of 15 (they read src as text).
+   - npx tsc --noEmit: exit 0, 0 lines (11:07:29 to 11:07:56 AM). npm run build: exit 0 (11:08:01 to 11:08:47
+     AM), dist 1,037 files.
+   At 1.00 the row field_zoom_start was turned on disk by the script and laid back by git restore --source=HEAD
+   --worktree; the settings blob read ddd3431b26526c368eff96c562504ef650b9426a first and last of every run of the
+   script. Script /tmp/zk/ridecites.sh (md5 d0411f6096ae22755627e124d1c14fd1, read by K1 before it rode).
+NOT RUN on 77798f78, by name: my two folders whole (tests/sim/enemies, tests/sim/director: measured whole on
+8beacfa8, whose src and tests c66fa501 holds unchanged; the move since is one new test and comments alone); tests/tools;
+every other folder; whole `npm test`; tests/ui/carry.test.ts and tests/ui/carried-blanks.test.ts (K1's pr145),
+each apart.
+
+### C. WHAT CAME BETWEEN 7:16 AM AND 11:00 AM MT, Dec 12 (after c66fa501; set down here, nothing of it moved by this head)
+
+1. O706's PUSH AND TAKING. K1's reads of 8beacfa8 and of the record commit c66fa501 (33/0; 21 objects, 0
+   missing), his GO; pushed 7:19 AM: c66fa5014754c0582aebd0497a3a71c05452b707 to agent/enemies-o706 (new), read
+   back by both. K1's rule from 7:16 AM: each list is named to him before its first ride, each commit waits for
+   his line. The lead's en84 (7:38 AM): taken as built, "in no round by itself; it lands together with
+   f80c9c4a". The weapons' helper (8:23 AM, his measure, STATED by him): the solids' helper's own share 12.2 %
+   of 25.07 s before, 1.7 % of 21.20 s after 8beacfa8; a reading, one ride each.
+2. THE KEEPER'S ROWS, 7:41 to 8:04 AM. 18 rows answered as BUILT under f80c9c4a (their wait cells read "built
+   under f80c9c4a, waits on its landing" at his rev 311); his pick 1230 (a head over main each) NOT TAKEN and
+   withdrawn by him. Two lent measures on main e6621f0fdf6f2c4562263d43346b18fddb1ead77 in /tmp/wtmain, each
+   file a run of its own, alone, niced, --fsModuleCache=false, at 0.75 | 1.00: LOT O827 (7:52:02 to 7:56:05 AM)
+   tests/sim/director/ optional-safe 8, tier-clock 33, minute-live 36, legal-place 5, flock-place 11, lesson 7,
+   role-caps 7, minute-rows 24: 131 | 131 passed, 0 failed; LOT ZO (8:00:15 to 8:00:49 AM)
+   tests/ui/binders/teach_captions.test.ts 32 | 32, tests/world/effects/heal-reads.test.ts 7 | 7 (not my files;
+   I close nothing); LOT ZT, six files, 194 | 194 (withdrawn by the keeper, the figures sent all the same).
+   /tmp/wtmain was widened for ZO by 11 lines on K1's yes (sparse-checkout add, no fetch): 18 to 29 lines, md5
+   6103ea5e82c79614d28bd040847fa572.
+3. THE BOSS BUILDER'S JOIN of f80c9c4a with his 815ef2e9 (7527523cfb184510d6cdc4f3f460b60f63cdc5c6; record
+   head 9183923522cc3e2d72edd40b9313fdb84f9be831, agent/boss_builder-o3143-enemies). YES ON THE READ at 8:07 AM
+   (D en86): 53 paths, none of my folders, of integration or of the contract; MANIFEST moves by his side alone.
+   THE RIDE, on K1's road (the tip by its full sha without blobs; 53 ids by ONE fetch from a file read 53 lines,
+   its output empty; detached), MEASURED on 91839235, my two folders whole (tests/sim/enemies,
+   tests/sim/director), alone, niced: 0.75 (8:12:50 to 8:36:28 AM) exit 0, 324 of 324 files, 7,688 passed, 1
+   expected fail, 2 skipped, 1 todo; 1.00 (8:36:28 to 9:00:05 AM) exit 0, 324 of 324, 7,681 passed, 1 expected
+   fail, 7 skipped, 1 todo; tsc --noEmit exit 0. The one file fewer than my 325 is near-solids.test.ts (O706,
+   not in the join). walls-ride l.310 and rally-under-strip-count l.187 are NOT JUDGED on the join (its
+   MANIFEST moves), not cured. Beside the rides: reads, one scratch file, mails; no node, no git. Mailed K1,
+   the boss builder and the lead (D en87) at 9:02:54 AM. The lead's en87: the join "comes into a round only
+   with its red lines cured in the same round"; O3259 "stands as built, no fault".
+4. O827, THE TEST OWED (the lead's pm313 (1), by the keeper 8:28 AM: of l.649's two sentences of intent
+   "NOTHING IS BUILT"; the row closes on a test that holds the built rows against the plan's table row by row;
+   floor reader 7's read: no test of main opens the plan). BUILT, a head of its own over main e6621f0f:
+   d07176aadb1947ba2e870c095e95b7280204e3f8 = agent/enemies-o827-table (parent e6621f0f, tree
+   0a3b76fe952fc8938868592df854747c9d6cdf22): A tests/sim/director/minute-rows-plan.test.ts (341 lines, 10
+   tests), M tests/sim/director/minute-live.test.ts 6/6 and tests/sim/enemies/legal-place.test.ts 1/1 (cites in
+   titles and comments: l.658 to l.657, l.668 to l.667). FIRST RIDE RED at its l.238, both views: the test asked
+   `settingNumber('final_wave_quiet_s')` and the data holds no setting of that name; THE TEST'S FAULT, mended:
+   the plan's cell is the one source of the quiet seconds. MEASURED on d07176aa, 0.75 | 1.00, each alone:
+   minute-rows-plan 10 | 10, minute-live 36 | 36, minute-rows 24 | 24, legal-place 5 | 5; whole tsc on the sha
+   in /tmp/wtm exit 0 (9:11:38 to 9:11:56 AM). By the test: 1,856 slots resolved over every level; empty:
+   required 0, optional 36. NOT RUN on d07176aa: the rest of my two folders, tests/tools, the build, npm test.
+   Pushed 9:13 AM on K1's GO, read back; handed in to the lead (D en88) and the keeper. A QUESTION carried: the
+   plan writes `final_wave_quiet_s` in code marks and the data holds no such setting; MY PICK: no setting is
+   added (the cell is read; nothing reads the name).
+   PICKS inside the piece: the empties clause in the same file; a cell's words of pace held as raw alone; the
+   record of that head written here, on my line, not on the head over main.
+   A SLIP, said to K1: the trailer check typed against my stale local origin/main walked a long log (a read
+   alone; nothing moved). It is typed against the base's full sha from now.
+5. 10:22 AM, K1: THE EIGHTH IS MAIN, 02dfdff035c829feb1a1b9021385ca3a125d15e6 (first parent e6621f0f). Nothing
+   of it is fetched, laid, merged or built on this seat before his line; every tree is named by its full sha.
+   His read of 10:33 AM (MEASURED in his store): NONE of f80c9c4a, c66fa501, d07176aa stands under 02dfdff0.
+   My heads for the lead's list of the ninth, sent to him 10:35 AM by reads of my store: agent/enemies-overmain
+   f80c9c4a (146 commits over e6621f0f, 139 paths), agent/enemies-o706 c66fa501 (149, 141), agent/enemies-
+   o827-table d07176aa (1, 3), agent/enemies-o3282-watch 637c51a8dcff492aecc783a3ce6f2576761af65c (1, 2),
+   agent/enemies-huntsman-floor 42a8b133beb89f873c8b59d93a193ef05701afa7 (one commit of mine over floor reader
+   5's a396b1f9); none moves src/data/MANIFEST.json; held apart, in no list: agent/enemies-tier 66091cc9.
+6. THE KEEPER'S PICK 1336, LOT ACL (10:30 AM): my 27 open rows, a line a row, sent 10:39 AM. BUILT under
+   f80c9c4a, 18 (O708 O748 O778 O780 O969 O1957 O2253 O2670 O2704 O2706 O2718 O2724 O2802 O2807 O2991 O2992
+   O3046 O3047; each sha read by is-ancestor: under f80c9c4a, not under e6621f0f); a head of its own, 1 (O827);
+   closes on a test of e6621f0f, 1 (O575: tests/sim/enemies/toad-pool-place.test.ts l.64, l.86, l.106;
+   budget.test.ts l.107; READ, not ridden); WAITS, 6 (O35 and O2004 on the riders' builder's measure and the
+   lead's yes; O559, O1041 and O2014 on the lead's word; O2916 on floor reader 10's d7432038 and the sample
+   mapper's 5849fd73, no cure of mine by the lead's en77); stands as built, 1 (O3259). The four he named to be
+   built first (O2253, O969, O2718, O2706) ARE built under f80c9c4a; nothing was built a second time over
+   e6621f0f (en32: one head of movers; a taken piece stands).
+   A PROBE THAT WAS WRONG, set down so it is not said again: a first node probe of mine paired each cite with
+   the quote AFTER it across my two folders and named 28 "drifts"; READ TO THEIR CAUSE, six of six sampled were
+   the probe's fault (those comments write the quote first and the cite after it, and the cites are right).
+   Nothing of it was mailed. In plan-of-level.ts the cite stands before its quote, and there the five are true.
+7. THE BOSS BUILDER'S ASK OF 10:59 AM (his joined head 3ffd464d: six reds of tests/sim/integration beyond
+   ram-ride's 13, in stub-beside-real l.1573 (2), run-clear l.78, l.91, l.99 (3), chain-collar-lash-ride l.277
+   (1)). ANSWERED 11:00 AM by my record, nothing ridden: tests/sim/integration whole was NOT RUN on f80c9c4a
+   itself nor on a head of mine over e6621f0f; it was ridden whole at 0.75 on its ancestor d57f43a1 (Dec 11,
+   3:38:23 to 4:25:21 PM), where these six stood red with the same lines, each read to its cause (this record,
+   the section of en69, THE 21): known on my line, not new by his join; whether the same on his tree: UNKNOWN.
+
+NOT DONE, and waiting on others: the landing of f80c9c4a, c66fa501, d07176aa, 637c51a8 (the lead's list of the
+ninth); O559's rest, O1041, O2014's rest (the lead's word); the tougher tier (the riders' builder's measure, the
+lead's yes); O3161's bounds (formation's owner); O970's recount NOT RUN; siteFree, the Small Child's form, O2333's
+cure (not before the lead's word).
+QUESTION carried, with my pick: the plan writes `final_wave_quiet_s` in code marks (ENEMIES-behaviours.md l.667)
+and the data holds no setting of that name; MY PICK: none is added, the cell is the one source.
+
 ## Dec 12, 2026, 7:18 AM MT (clock read 7:18:27). D en85, said plainly at K1's word of 7:18 AM, before the push; no code moves
 
 The piece is 8beacfa8fa0b72b64a88d5c253ca73ff25edcfed (the section below). Five things in plain words:
