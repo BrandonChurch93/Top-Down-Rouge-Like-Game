@@ -1,3 +1,61 @@
+## Dec 12, 2026, 7:07 AM MT. THREE PIECES STACKED, ONE WHOLE PAGE CHECK AT THE TIP: the lock tip (a66bc1f2), O3316 (e2c6cbc5), O3065 (8c45cc30)
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED by any of the three.
+
+THE STACK, each head one piece over the one under it, the lowest over d01fd2ed (the map's page check, handed in 5:27 AM):
+- THE LOCK TIP, agent/screens-lock-tip a66bc1f24d384b8fb4081701b64c61e2abf4d293: 7ac1213f joined with d01fd2ed by one
+  merge (14 commits over d01fd2ed). No line of src since 9ea454c7.
+- O3316, agent/screens-o3316 e2c6cbc5fc45b2697330efbc0a5ed5f1d604f593: 993ff0cf joined with a66bc1f2 by one merge (5
+  over it); the cure is 35076ea490511c8274dfd419b3ab8c39763329d7 (src/ui/binders/level_up.ts `layLower`, `tagWidth`).
+- O3065, agent/screens-o3065 8c45cc3000e667ff286760fffd6c999bab113ed9 (3 over e2c6cbc5): the scaffold builder's red
+  49bf7623404a558164968082070a3a0161a85059 joined by one merge (5b5e16dd), then the cure.
+
+O3065, WHAT A PLAYER MET: a save with nothing new in the Store opened the Resume panel, or the Abandon confirm, and
+the copy of the menu behind it wore the gold NEW on STORE, which Main itself did not wear. THE CURE: the road
+(src/app/roads.ts) hands the two views whether the Store holds a new thing (`fresh`), and the Resume panel's `show`
+takes the badge off the copy where it does not, by Main's own `clearBadge`. LENT LINES: the second screens' helper's
+(4:37 AM): src/ui/binders/main_menu.ts, the word `export` before `clearBadge`; the third's (4:37 and 4:42 AM):
+src/ui/binders/resume_panel.ts (the field `fresh`, the one call in `show`, and, beyond his letter and lent after by
+his mail of 6:13 AM, the import line and the interface laid on several lines) and src/ui/binders/abandon_confirm.ts
+(the field, handed on). His word kept: the two files name each other inside functions only.
+MEASURED on the cure's tree, each file alone: tests/app/save/resume-new-mark.test.ts 8 failed of 12 on 5b5e16dd, 12 of
+12 on the cure; the type check exit 0; 41 files near it (every file the two helpers named among them), each exit 0,
+436 clauses, 0 failed.
+
+MEASURED ON 8c45cc30, built here, alone and niced, 6:09 to 7:06 AM MT:
+- `npm run build` exit 0 (the type check in it); `npm run hostcheck -- --no-build` PASS.
+- THE WHOLE `node tests/app/page-check.mjs`, 6:10 to 7:02 AM: 922 PASS, 0 FAIL, exit 0. 43 lines STALLS are said and
+  are no FAIL, as on d01fd2ed. No clause dropped or turned since d01fd2ed's 922.
+- `node tests/app/main-lock-tip-hover-check.mjs`: ALL PASS. `node tests/app/hand-page-check.mjs`: PASS.
+  `node tests/app/hand-finger-check.mjs`: PASS. `node tests/app/hand-show-check.mjs`: PASS, and its still of the first
+  hand on the computer LOOKED AT by me (three cards whole, every line inside its card, the four tools and their
+  captions): in no commit.
+MEASURED EARLIER, on the heads before their merges (the merges bring page-check.mjs and this record alone to them):
+O3316, on the cure 35076ea4: tests/lands/la8/level1-hand-words-box.test.ts 61 failed of 96 before, 96 of 96 after; 126
+files of the hand, 125 green and tests/app/card-lines-smaller.test.ts 2 failed of 14 (its HELD table's two rows the
+cure moved), turned, and then the two files together 110 of 110. The lock tip: as the blocks of 1:47 AM and 3:16 AM
+below say (lock-tip-under-a-rest 72 of 72, the readers' three files 104 of 104, the two focus files 152 of 152).
+
+NOT RUN: the whole page check on a66bc1f2 and on e2c6cbc5 apart (one whole check, at the tip that holds all three);
+the quick list; the whole `npm test`; 116 more files near O3316; tests/capture. NOT MEASURED: the lock tip's hover
+under a true storage banner; O3065 on the built page by eye (the page check's parts do not open a Resume panel over a
+menu that wears NEW); the phones' first hand by a still of this head.
+
+PICKS. O3316: `tagWidth` rounds up. O3065: none. THE LEAD'S RULING sa124 (6:20 AM) ON ROW O3238, the scaffold
+builder's cure 311aa2148d5178e63951c97b9569bd3b3408f195 in my files (not in this head): WORKING PICKS, all three as
+he has them: (i) the plan's one action, Turn plinth left / Page up and Turn plinth right / Page down
+(GAME-PLAN-settings.md l.264, l.265), pages the list of a screen that shows no plinth; (ii) down the first list not at
+its end, up the last not at its top; (iii) a page is whole rows and one cut row (LEAD-RULINGS.md l.486, LR363).
+AN OPEN OFFER, NOT BUILT: the keyboard's own PageUp and PageDown page the Pause too (today l.296 gives them to the
+Codex alone). It rides in no round before I ride the built page on the Pause by keys in the four windows.
+
+READ AND SAID THIS STRETCH (others' heads in my files, none in this head, none run by me): O3261 6b3382fd YES; O3238
+311aa214 YES to the code; O3262 db98ed0f YES (a name told, no picture: a player sees nothing new); O2960's two test
+lines lent to the contract builder, c0627707 READ in its bytes; O1789 81a0b32b YES. O3350 (the level's light): HELD
+ON THE OFFER by the lead's sa123 (7); floor reader 7's file is held and not laid; its form at landing reads
+tests/world/light/the-offer.json. The strip in the guard: I undo my pick (the lead's leaning, sa123 (3)), failing
+test first, on the first head of mine that holds the guard.
+
 ## Dec 12, 2026, 4:34 AM MT. THE WHOLE PAGE CHECK ON d5d3993d: 4 FAIL, THE REVIEW DOOR'S WALK OF THE MAP; TURNED HERE, on agent/screens-map-check over d5d3993d
 
 src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ is touched: tests/app/page-check.mjs alone.
