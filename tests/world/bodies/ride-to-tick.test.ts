@@ -13,28 +13,45 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 
-const SCRIPT = 'src/world/bodies/dev/tougher-states.mjs';
-const text = readFileSync(resolve(SCRIPT), 'utf8');
 const HZ = settingNumber('sim_step_hz');
+const PAGE = readFileSync(resolve('src/world/bodies/dev/dev.ts'), 'utf8');
 
-/** The tick the page's rideTo stops at for these seconds: the first whole tick no less than seconds times the rate. */
+/** The tick the page stops at for these seconds: the first whole tick no less than seconds times the rate. */
 const stopsAt = (seconds: number): number => Math.ceil(seconds * HZ);
 
-describe('the second ride of tougher-states.mjs stands at the tick the first ride kept', () => {
-  const asked = [...text.matchAll(/say\('rideTo', (.+)\);/g)].map((m) => m[1]!);
+/**
+ * The scripts that ride a second time to a tick the first ride kept: the line that asks the page, the names its
+ * seconds are written in, and the page's own comparison (dev.ts) that makes `stopsAt` the tick it stands at.
+ * tougher-level.mjs (found Dec 11, 2026, 11:50 PM MT, by reading): the steps after a still are asked as
+ * `(f.tick + k) / HZ` of rideToWords, which steps while its tick is under the seconds times the rate.
+ */
+const SCRIPTS: readonly { file: string; asks: RegExp; of: (seconds: string) => (tick: number) => number; page: RegExp }[] = [
+  {
+    file: 'src/world/bodies/dev/tougher-states.mjs', asks: /say\('rideTo', (.+)\);/g, page: /sim\.state\.clock\.tick >= seconds \* hz/,
+    of: (seconds) => { const f = new Function('b', 'HZ', `return ${seconds};`) as (b: { tick: number }, hz: number) => number; return (tick) => f({ tick }, HZ); },
+  },
+  {
+    file: 'src/world/bodies/dev/tougher-level.mjs', asks: /say\('rideToWords', (.+), \[\]\);/g, page: /const until = untilS \* hz;[\s\S]{0,700}while \(sim\.state\.clock\.tick < until/,
+    of: (seconds) => { const f = new Function('f', 'k', 'HZ', `return ${seconds};`) as (f: { tick: number }, k: number, hz: number) => number; return (tick) => f({ tick: tick - 1 }, 1, HZ); },
+  },
+];
+
+describe.each(SCRIPTS)('the second ride of $file stands at the tick it asks', ({ file, asks, of, page }) => {
+  const text = readFileSync(resolve(file), 'utf8');
+  const asked = [...text.matchAll(asks)].map((m) => m[1]!);
   const within = /const WITHIN = .*: (\d+);/.exec(text);
 
   it('the script asks the page for a tick in one place, and its longest run is read', () => {
     expect(asked.length).toBe(1);
     expect(within).not.toBeNull();
-    expect(/sim\.state\.clock\.tick >= seconds \* hz/.test(readFileSync(resolve('src/world/bodies/dev/dev.ts'), 'utf8'))).toBe(true);
+    expect(page.test(PAGE)).toBe(true);
   });
 
   it('for every tick of its longest run, the seconds it asks stop the page at that tick and at no other', () => {
-    const seconds = new Function('b', 'HZ', `return ${asked[0]};`) as (b: { tick: number }, hz: number) => number;
+    const seconds = of(asked[0]!);
     const last = Number(within![1]) * HZ;
     const late: number[] = [];
-    for (let tick = 1; tick <= last; tick++) if (stopsAt(seconds({ tick }, HZ)) !== tick) late.push(tick);
+    for (let tick = 1; tick <= last; tick++) if (stopsAt(seconds(tick)) !== tick) late.push(tick);
     expect(`${late.length} of ${last} ticks missed, the first ${late.slice(0, 5).join(', ')}`).toBe(`0 of ${last} ticks missed, the first `);
   });
 });
