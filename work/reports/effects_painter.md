@@ -1,5 +1,32 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 7:16 PM MT: e-bolt-mark OF THE LOOK SAMPLE'S LIST (O1612): A BOLT OF THE TRACKING BURST OVER THE NEXT LINE'S MARK, EVERY TICK, one leaf; the answer is YES for two ticks. No take, nothing of the game moved
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+WHAT IS MADE (assets-src/fx-quarrel: bolt_mark_strip.py; RECIPE.md, its last section; proof/bolt-mark-wide-bbc46171.measures.json):
+- `assets-src/fx-quarrel/proof/Dusk Knight - A bolt of the Tracking Burst over the next lines mark, every tick, with the shot and without, Borderland Keep level 4 from tick 13072, the computer, the page of bbc46171 - main c8fa7029 - 3530x2659.png` (2,095,763 B): the three bolts of one burst at the window's own size; under them each bolt's first 10 ticks at 4 times, not smoothed, the game as it is over the same tick without the shot.
+- THE STILLS: the dev page's own rider on Borderland Keep level 4 (the Brigand Quarrelmaster), seed 20261202, the computer, on the clean tree of bbc46171 over main c8fa7029; 72 stills, least free 2,093 MB while they were made.
+
+MEASURED on the stills by the script (the bolt found by its own paint's colour read by name, its two lines' colours read from the still; the twin holds none of it; every cut with the bolt differs from its twin, no two cuts of a flight equal):
+- the first bolt: its outline JOINED to the next mark's dark line on 2 of 10 ticks (13074, 13075); then its own, 208 to 214 px, the next dark line 3.0 px off at the nearest.
+- the second: JOINED on 2 of 10 (13104, 13105); then its own, 207 to 219 px, 2.0 px off at the nearest.
+- the third (no line after it): JOINED on 0 of 10; 204 to 217 px.
+- THE PLACE: 0.5 to 1.0 px across (0 wanted) and 30.4 to 31.5 px above the stated ground point (its height), the same to within 0.7, 1.3, 0.7 px on the ticks where its outline is its own; on the joined ticks its bright line is read only in part and no place is claimed.
+- the dark line is closed (one piece) on 2 of 8, 2 of 8 and 6 of 10 free ticks; on the rest open at a corner of the arrow.
+
+PICKS (rule 24 (1), inside my piece):
+- THE READING BY COLOUR ON THE STILL, not by a twin of another tick. Reason: the page's `noshots` takes the bolt's own mark away with it, and a lane in its tell changes from tick to tick; so the bolt is found by its own paint and the twin proves only that the paint is the bolt's.
+- THE PLACE SAID ONLY ON FREE TICKS. Reason: my first reading (all own paint near the point) jumped by 7 px where the bright line ran into the mark's; the box of the bright line is steady to 0.7 to 1.3 px where the outline is its own, and on a joined tick it is truly not a thing of its own: the leaf says so rather than a mean.
+- NOTHING CURED (the guard; the lead's word of Dec 5). After the look sample: a shot's two lines kept apart from a mark's edge, a test first.
+
+FOR THE LEAD, held for fx136 with my pick: whether the next line's mark should begin clear of the mouth is the scene's rule, not paint; my pick: no, the cure is in the shot's lines, mine, after the look sample.
+
+THE DISK: 2,178 MB free before, 3,195 MB after I removed by hand (fx119 Q1) my own closed scratch `out/work/boltmark`, `out/work/smite`, `out/work/slowring` (stills of leaves now committed; made anew by the commands of the RECIPEs). No fetch, no API call.
+
+NOT DONE: a film; the hit; the other three windows; the setting's doubled rim.
+
 ## Dec 11, 2026, 7:02 PM MT: e-pennant OF THE LOOK SAMPLE'S LIST (O1416, "a still of the pennants on the landed main"): THE PENNANTS ON TODAY'S MAIN, THE GAME'S OWN PAGE, three leaves; the knot stands. No take, nothing of the game moved
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
