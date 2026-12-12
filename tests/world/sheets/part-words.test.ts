@@ -8,7 +8,7 @@ import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { closerWaitsOf, heldOf, passedOf, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
+import { buildAll, closeView, closerWaitsOf, heldOf, passedOf, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 
 type Json = Record<string, unknown>;
 type FrameRead = { from: string[]; name: string; src: string; cols: number; rows: number; isSheet: boolean; names: string[]; alone: boolean; opaque: boolean; anchor: unknown; lossy: number; repeat: unknown; lies?: string; top?: number[] };
@@ -42,13 +42,13 @@ const FILES = ['a.png', 'walk.png', 'b.png', 'A.PNG', 'original/take.png', 'orig
 const made: string[] = [];
 afterAll(() => { for (const dir of made) rmSync(dir, { recursive: true, force: true }); });
 const put = (root: string, rel: string, text: string): void => { mkdirSync(dirname(join(root, rel)), { recursive: true }); writeFileSync(join(root, rel), text); };
-type Tree = { held?: unknown; folder?: string; text?: string };
+type Tree = { held?: unknown; folder?: string; text?: string; windows?: unknown };
 /** A tree of the test's with one part's folder; `held`: what pipeline/art/held.json holds (none: no file). */
-const tree = (manifest: unknown, { held, folder = 'thing', text }: Tree = {}): { root: string; dir: string } => {
+const tree = (manifest: unknown, { held, folder = 'thing', text, windows = WINDOWS }: Tree = {}): { root: string; dir: string } => {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'part-words-')));
   made.push(root);
   put(root, 'src/data/settings.json', JSON.stringify(SETTINGS));
-  put(root, 'config/showcase.json', JSON.stringify(WINDOWS));
+  put(root, 'config/showcase.json', JSON.stringify(windows));
   if (held !== undefined) put(root, 'pipeline/art/held.json', typeof held === 'string' ? held : JSON.stringify(held));
   const dir = join(root, 'assets-src', folder);
   put(root, `assets-src/${folder}/part.json`, text ?? JSON.stringify(manifest));
@@ -382,9 +382,42 @@ describe('a picture drawn larger than its size, and the word of the closer cut',
     // one source pixel for the size is a source as any other, and holds far fewer: refused with both figures too
     const ONE_PX = 1;
     expect(wordsOf((m) => { Object.assign(size(m), { closer: 'start', px: ONE_PX }); })).toEqual([`"size.closer" start (${START}) asks a cut of ${round(pxPerL() / START)} px a L, and the source holds ${round(ONE_PX / BODY_L)}: a picture is never scaled up; paint it larger or take the word out`]);
+    // a part that names no source pixel is refused for that alone: the closer cut adds no line of a size the part does not hold
+    const NO_PX = 0;
+    const none = wordsOf((m) => { Object.assign(size(m), { closer: 'start', px: NO_PX }); });
+    expect(none).toHaveLength(1);
+    expect(none[0]).toContain('"px"');
     // a source that holds the asked cut to the pixel is taken
     const exact = read(changed((m) => { Object.assign(size(m), { closer: 'start', px: pxPerL() / START * BODY_L }); }));
     expect(exact.faults).toEqual([]);
+  });
+});
+
+describe('the windows the pack is sized by (sharpest, closeView)', () => {
+  /** The least window there can be: one pixel wide and one high. It has a width and a height, so it is a window. */
+  const DOT = { width: 1, height: 1 };
+  it('a window of one pixel a side is a window: it is counted, and a tree that holds it alone has a size to cut at', () => {
+    const { root } = tree(good(), { windows: { windows: { dot: DOT } } });
+    const answer = sharpest(root) as { name: string; pxPerL: number; windows: Record<string, number> };
+    expect(Object.keys(answer.windows)).toEqual(['dot']);
+    expect(answer.name).toBe('dot');
+    expect(answer.pxPerL).toBeGreaterThan(0);
+    // far under one pixel for 1 L, and still a size: the pack does not say the tree names no window
+    expect(answer.pxPerL).toBeLessThan(1);
+    const built = buildAll({ src: join(root, 'assets-src'), root }) as { faults: string[] };
+    expect(built.faults.filter((f) => f.includes('config/showcase.json'))).toEqual([]);
+  });
+  it('a tree with no window of a width and a height: the pack says so by the file', () => {
+    const { root } = tree(good(), { windows: { windows: { flat: { width: DOT.width, height: 0 } } } });
+    const built = buildAll({ src: join(root, 'assets-src'), root }) as { faults: string[] };
+    expect(built.faults.filter((f) => f.includes('config/showcase.json'))).toHaveLength(1);
+  });
+  it('two windows of one size: the closest view names the first of them', () => {
+    const same = { width: WINDOWS.windows.wide.width, height: WINDOWS.windows.wide.height };
+    const { root } = tree(good(), { windows: { windows: { first: same, second: same } } });
+    const view = closeView(root, START) as { most: { name: string; times: number }; windows: Record<string, { times: number }> };
+    expect(view.windows.first!.times).toBe(view.windows.second!.times);
+    expect(view.most.name).toBe('first');
   });
 });
 
