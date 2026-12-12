@@ -642,3 +642,11 @@ Next lot: late.ts and by-name.ts.
   - Lot 16 (frame.ts) laid in scratch, NOT RUN: 686 one-line changes by rule in four parts (132, 128, 115, 311); each row checked to lie once in its function. It starts when lot 15 ends; one job at a time.
   - The clauses of lot 15 wait, by the lead's word of 8:23 PM; no turn ended since.
   - Free disk 4754 MB.
+
+- JOURNAL, Dec 11, 2026, 10:24 PM MT, after a turn that failed on the platform's side (the lead's ld197 of 10:05 PM; my turn of 9:54 PM reached no one).
+  - Read first: head 752eeb1b on agent/la5-giants-kept-alive, the same by ls-remote. Nothing half made is pushed. One line of what I hold went to the lead at 10:07 PM.
+  - Lot 15 (queen.ts): the sweep is done, 242 changes, 166 caught, 76 live. The clauses are written, one a step: tests/sim/boss/lords/queen-sweep.test.ts, 53 tests, 53 passed on the true file; a type check of that one file alone, no line. Of the 76, 63 turn the file red and 13 stay live (MEASURED in three partial runs; one whole run under all 76 runs now).
+  - Lot 16 (frame.ts): 686 changes in four parts. It was paused by me from 9:52 PM to 10:12 PM and runs again: 13 rows of part FA read. The three parts after it start by themselves.
+  - CHANGE OF METHOD: drafts and their runs go in a second copy of the tree in scratch (hard links, the lords' two folders true copies). So the sweep holds the main tree alone and a draft cannot redden its folder run. The two drafts that lay in the main tree's lords folder from 9:53 PM are out of it; the sweep was paused all that while (the rows FA001 to FA008 name other files as their first red).
+  - READ, no answer owed: the boss builder at 10:13 PM: tests/sim/boss/lords/shove.test.ts lays a watch on each ride and takes none off (STATED by him: no fault today, 99 of 99). Mine to mend after lot 15.
+  - Free disk 4695 MB.
