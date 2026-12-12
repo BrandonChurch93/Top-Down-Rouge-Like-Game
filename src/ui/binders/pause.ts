@@ -1,7 +1,7 @@
 // The binder of Pause (both tabs) and of its three prompts. See src/ui/bind.ts for a binder's shape.
 import { partnerLine } from '../card-lines';
 import type { Slot, State } from '../../sim/contract/index';
-import { NO_VALUE, bindHud, byKey, clockText, count, each, find, healthVars, kids, named, setPips, setText, setVars } from '../bind';
+import { NO_VALUE, bindHud, byKey, clockText, coins, count, each, find, healthVars, kids, named, setPips, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
 import { showItem, shownItem } from '../item-art';
@@ -23,7 +23,7 @@ function statValues(state: State): Record<string, string> {
   const c = state.charges;
   return {
     'run.pause.stat_time': clockText(state.clock.wave),
-    'run.pause.stat_gold': count(state.gold.collected),
+    'run.pause.stat_gold': coins(state.gold.collected),
     'run.pause.stat_hits': count(state.stats.hitsTaken),
     'run.pause.stat_kills': count(state.stats.kills),
     'run.pause.stat_health': words('run.hud.health', healthVars(state.rider)),
@@ -267,7 +267,7 @@ function bindPause(elements: LayoutElement[], state: State, file: LayoutFile): v
 }
 
 function bindPrompt(elements: LayoutElement[], state: State, ui: RunUi): void {
-  const amount = count((ui as RunUi & { endKeeps?: number }).endKeeps ?? state.gold.collected);
+  const amount = coins((ui as RunUi & { endKeeps?: number }).endKeeps ?? state.gold.collected);
   for (const key of ['run.pause.leave_end_desc', 'run.pause.restart_desc', 'run.pause.restart_kept']) setVars(elements, key, { amount });
   // Save and leave is live where the app says the ride can be saved and left (the lead's sb11 of Dec 10, 2026, OWED O1360; exact-rules l.103, G6); on every other ride it shows dim and leads nowhere (the manager's ruling O10).
   if ((ui as RunUi & { leaveSaves?: boolean }).leaveSaves !== true) for (const el of byKey(elements, 'run.pause.leave_save_btn')) el.off = true;

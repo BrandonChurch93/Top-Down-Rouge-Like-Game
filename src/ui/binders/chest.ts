@@ -7,7 +7,7 @@ import { pickNumber, relics, settingNumber, settings } from '../../data/index';
 import rules from '../../data/ui/rules.json';
 import { isRankTarget } from '../../sim/cards/hand';
 import type { ChestOverlay, DataId, State } from '../../sim/contract/index';
-import { bindHud, byKey, count, each, find, kids, setText } from '../bind';
+import { bindHud, byKey, coins, each, find, kids, setText } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import { bodyLines, relicTags } from '../card-lines';
 import type { Line } from '../card-lines';
@@ -1659,19 +1659,19 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   // end: the whole where the items stand locked or as cards (chest_lock_in, the peaks), nothing counted before.
   const moving = byKey(elements, KEY_SKIP).length > 0;
   const part = !moving ? 1 : show !== null ? (show.gold ?? 0) : tiles || rows.length > 0 ? 1 : 0;
-  if (chest) for (const el of byKey(elements, KEY_GOLD)) el.vars = { amount: count((credited(state, chest.baseGold) + (spare > 0 ? credited(state, spare) : 0)) * part) };
+  if (chest) for (const el of byKey(elements, KEY_GOLD)) el.vars = { amount: coins((credited(state, chest.baseGold) + (spare > 0 ? credited(state, spare) : 0)) * part) };
 
   // The war chest's own gold (exact-rules D1: war_chest_gold is added to its base gold), on the files that hold its pill.
   for (const pill of [...each(elements)].filter((el) => find(kids(el), (k) => k.text_key === KEY_WAR) !== null && !kids(el).some((k) => find([k], (d) => d.text_key === KEY_GOLD) !== null))) {
     if (chest?.source !== 'war') pill.hidden = true;
   }
-  for (const el of byKey(elements, KEY_WAR)) el.vars = { amount: count(credited(state, settingNumber('war_chest_gold'))) };
+  for (const el of byKey(elements, KEY_WAR)) el.vars = { amount: coins(credited(state, settingNumber('war_chest_gold'))) };
 
   // The overflow's note, told once (SCREENS-run.md l.590): the sum of the gold of the positions with no rank to
   // give, as Collect credits it; with no such position the note and its plate are not shown.
   const notes = byKey(elements, KEY_OVERFLOW).filter((el) => !rows.some((row) => find([row], (d) => d === el) !== null));
   for (const note of notes) {
-    if (spare <= 0) { note.hidden = true; for (const el of each(elements)) if (kids(el).includes(note)) el.hidden = true; } else note.vars = { amount: count(credited(state, spare)) };
+    if (spare <= 0) { note.hidden = true; for (const el of each(elements)) if (kids(el).includes(note)) el.hidden = true; } else note.vars = { amount: coins(credited(state, spare)) };
   }
   // The rows, each with the lines of the rank it brings; then the rows that changed their height are taken up.
   const form = formOf(rows);
