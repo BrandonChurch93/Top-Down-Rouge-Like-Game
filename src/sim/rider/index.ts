@@ -5,6 +5,7 @@
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
 import { fieldZoomStep } from './field-zoom';
+import { lordSeenStep } from './lord-seen';
 import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, fieldZoomStart, harmlessAt, hitPlace, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
 import { hurts, isSpent, mayLand, ofSpentGroup, overlapClock, slowShare, spend, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
@@ -145,6 +146,12 @@ interface CameraOwn {
    */
   lift?: number;
   liftAt?: number;
+  /**
+   * A lord's death seen on the upright phone (lord-seen.ts, LordSeenKept; row O3245): how far the rectangle's
+   * middle stands off the camera's own for it, while it does; and the tick the way back counts from.
+   */
+  gaze?: Vec;
+  gazeAt?: number;
   /** The aim of the last tick was a warning's (the ring not locked): the lock's first tick starts the one way from it. */
   faint?: true;
   /** From a locked ring's centre to the aim, while the aim is on its one way there after the lock (camera, "The aim at a ring"). */
@@ -738,6 +745,17 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   if (ground !== undefined) {
     x = heldAtEdge(ctx, x, w, ground.x0, ground.x1);
     y = heldAtEdge(ctx, y, h, ground.y0, ground.y1, heldFoot(state, cam, easeTicks, still) * zoom);
+  }
+  // A LORD'S DEATH IS SEEN ON THE UPRIGHT PHONE (lord-seen.ts; row O3245, the lead's ruling of Dec 11, 2026,
+  // 8:02 PM MT): in his death, in a window taller than wide, the rectangle made above goes to the nearest
+  // place that holds his picture whole under the top strip, and back after it. The last word on the middle,
+  // after the hold at a map's wall: he stands inside the walls, his picture no farther past a wall's face than
+  // the overscan the hold leaves, so the two are never at odds where a map has walls. Nothing where no lord
+  // dies, in a window not upright, or where he stands whole in it already: the middle is the one of above.
+  const seen = lordSeenStep(state, ctx, cam, x, y, w, h, strip);
+  if (seen !== null) {
+    x = seen.x;
+    y = seen.y;
   }
   view.x = x;
   view.y = y;

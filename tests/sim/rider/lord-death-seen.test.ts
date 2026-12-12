@@ -35,14 +35,17 @@
 //      and the way is nothing on the first tick after the ring's end.
 //  (7) upright, far, the window is read on every tick: a view told anew in his death (another kind of bar)
 //      holds him whole in its own rectangle on that tick.
+//  (8) the box the rules read is the scene's box: for a body of every radius of the plan's table of body
+//      classes (BALANCE-feel.md l.233), of a lord's, and of one wider than every row, the two are one.
 //
 // No number of the game is typed: every length and time is a setting's or the layout's.
 import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
-import { settingNumber } from '../../../src/data/index';
+import { planTable, settingNumber } from '../../../src/data/index';
 import { makeFixture, setViewBase, ticksOf } from '../../../src/sim/contract/index';
 import type { BossFight, Enemy, Fixture, Vec, ViewSize } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
+import { pictureBoxOf } from '../../../src/sim/rider/lord-seen';
 import { pictureBox } from '../../../src/ui/edge-marker';
 import type { SafeRect } from '../../../src/ui/edge-marker';
 import { BAR_KINDS, windowView } from '../../../src/ui/hud-top';
@@ -297,6 +300,20 @@ describe('a lord\'s death is seen on the upright phone (ENEMIES-lords.md l.847; 
         setViewBase(f.state, v.w, v.h, v.hudTop ?? 0, v.hudOver, v.hudTray, v.hudRow);
         step(f, DEATH - KEY, () => expect(whole(f, lord), `${title(w)} to the ${other.kind} bar, the way (${way.x}, ${way.y}), tick ${f.state.clock.tick}`).toBe(true));
       }
+    }
+  });
+
+  it('(8) the box the rules read is the scene\'s box, for a body of every radius of the plan\'s table, of a lord\'s and of one wider than every row', () => {
+    const RADIUS_COLUMN = 'Body radius (L)';
+    const table = planTable('BALANCE-feel').tables.find((t) => t.header.includes(RADIUS_COLUMN) && t.header.includes('Drawn length (L)'))!;
+    const rows = table.rows.map((r) => Number(r[table.header.indexOf(RADIUS_COLUMN)]));
+    expect(rows.length).toBeGreaterThan(0);
+    const widest = Math.max(...rows);
+    // Each row's radius, the middle between each two, a lord's by its setting, and one wider than every row.
+    const radii = [...rows, ...rows.map((r, i) => (r + (rows[i + 1] ?? r)) / TWO), LORD_BODY, widest * TWO];
+    for (const radius of radii) {
+      const at = { pos: { x: LORD_R, y: -LORD_BODY }, radius };
+      expect(pictureBoxOf(at), `a body of radius ${radius}`).toEqual(pictureBox(at));
     }
   });
 });
