@@ -27,6 +27,12 @@
 //   shapes with no dent that touch and do not lie over one another."
 //   allOf: "Several that cut, as one: it meets what any of them meets, and takes what each takes, in their
 //   order." "The shorter way of the first of them, where it has one: what it gives is cut by the others."
+//   Cutter.slices: "Where it knows a shorter way than `parts` for a part of a true circle's ring: the part about
+//   x, y of the radius `r` and the inner share `inner`, from the way `from` to the way `to` ... Null where it
+//   knows none for this part (`parts` is then asked of it, slice by slice)." round: "The cutter's own
+//   shorter way for a true circle's part: all the met slices that follow one another." "A run of slices the
+//   cutter does not meet: one true sector." "A piece that is no true circle has no sector of its own".
+//   SLICE_MOST: "A slice of a round piece is no wider than this" (an eighth of half a turn).
 //   holeOf: "The hole of an item, or null where it has none that cuts: no word, a hole with no length or no
 //   width ..., or numbers that are no numbers". Hole: "its middle, the way of its length, half its length and
 //   half its width"; the contract's hole: `size` half its width, `size2` half its length, `angle` its way.
@@ -573,5 +579,92 @@ describe('row 9 of the sweep of hole.ts: a triangle with two sharp corners is cu
       // The four of the height hold what the six corners left: more than the sixth corner's piece would leave to a seventh.
       expect(got[6]!.area + got[7]!.area + got[8]!.area + got[9]!.area).toBeGreaterThan(1e-7);
     }
+  });
+});
+
+describe('row 10 of the sweep of hole.ts: the shorter way of a cutter for a part of a true circle', () => {
+  /** The test's own round piece and what cuts it: all of the ground from half the radius on, to the piece's right. */
+  const R = 2;
+  const X = 3;
+  const Y = -2;
+  const TOL = 0.01;
+  /** A slice is no wider than this (hole.ts, SLICE_MOST), and the cut's two ends on the circle lie a sixth of a turn from its way. */
+  const SLICE = Math.PI / 8;
+  const END = Math.PI / 3;
+  /** The rectangle the shorter way gives, the test's own: it is laid as it is given. */
+  const GIVEN: Poly = [X - 1, Y - 0.5, X + 0.25, Y - 0.5, X + 0.25, Y + 0.5, X - 1, Y + 0.5];
+  type Asked = { x: number; y: number; r: number; inner: number; from: number; to: number; tol: number; least: number };
+  const cutter = (give: (a: Asked) => Poly[] | null): { cutter: Cutter; asked: Asked[] } => {
+    const plain = lessOf([[-1, 0, -(X + R / 2)]]);
+    const asked: Asked[] = [];
+    return {
+      asked,
+      cutter: {
+        ...plain,
+        slices: (x, y, r, inner, from, to, tol, least) => {
+          const a = { x, y, r, inner, from, to, tol, least };
+          asked.push(a);
+          if (asked.length > 64) throw new Error('the shorter way is asked without end');
+          return give(a);
+        },
+      },
+    };
+  };
+
+  for (const rot of [0, 0.2, -0.45]) {
+    it(`a disc turned ${rot}: asked once, of all the met slices together; what it gives is laid, and the rest is one true sector`, () => {
+      const { cutter: c, asked } = cutter(() => [GIVEN.slice()]);
+      const got = cutParts(c, TOL, 'disc', X, Y, R, R, rot)!;
+      expect(asked).toHaveLength(1);
+      const a = asked[0]!;
+      expect([a.x, a.y, a.r, a.inner, a.tol]).toEqual([X, Y, R, 0, TOL]);
+      expect(a.least).toBeGreaterThan(0);
+      expect(a.least).toBeLessThan(1e-9);
+      // The part asked holds the whole cut, and ends no farther beyond it than one slice (and the hair by which
+      // a slice's holding shape stands out over the circle).
+      expect(a.from).toBeLessThanOrEqual(-END);
+      expect(a.from).toBeGreaterThan(-END - SLICE - 0.02);
+      expect(a.to).toBeGreaterThanOrEqual(END);
+      expect(a.to).toBeLessThan(END + SLICE + 0.02);
+      expect(got).toHaveLength(2);
+      const box = got.find((q) => q.shape === 'box')!;
+      const want = [[X - 1, Y - 0.5], [X + 0.25, Y - 0.5], [X + 0.25, Y + 0.5], [X - 1, Y + 0.5]];
+      const corners = cornersOf('box', box.x, box.y, box.sx, box.sy, box.rot);
+      for (const [wx, wy] of want) expect(corners.some(([cx, cy]) => Math.hypot(cx - wx!, cy - wy!) < 1e-9), `the corner ${wx}, ${wy}`).toBe(true);
+      // The rest of the turn: one true sector about the piece's own middle, from the end of the part asked round to its beginning.
+      const sector = got.find((q) => q.shape === 'sector')!;
+      expect([sector.x, sector.y, sector.sx, sector.sy]).toEqual([X, Y, R, R]);
+      expect(sector.p1).toBe(0);
+      expect(sector.p0).toBeCloseTo(Math.PI - (a.to - a.from) / 2, 9);
+      expect(Math.cos(sector.rot)).toBeCloseTo(Math.cos((a.from + a.to) / 2 + Math.PI), 9);
+      expect(Math.sin(sector.rot)).toBeCloseTo(Math.sin((a.from + a.to) / 2 + Math.PI), 9);
+    });
+  }
+
+  it('where the shorter way gives null the cut is the one of a cutter that has none', () => {
+    const { cutter: c, asked } = cutter(() => null);
+    const plain = lessOf([[-1, 0, -(X + R / 2)]]);
+    expect(cutParts(c, TOL, 'disc', X, Y, R, R, 0.2)).toEqual(cutParts(plain, TOL, 'disc', X, Y, R, R, 0.2));
+    expect(asked.length).toBeGreaterThan(0);
+  });
+
+  it('where it gives nothing, nothing is laid of the met slices, and the rest is still its one true sector', () => {
+    const { cutter: c } = cutter(() => []);
+    const got = cutParts(c, TOL, 'disc', X, Y, R, R, 0.2)!;
+    expect(got.map((q) => q.shape)).toEqual(['sector']);
+  });
+
+  it('a ring is asked with its inner share', () => {
+    const { cutter: c, asked } = cutter(() => []);
+    cutParts(c, TOL, 'annulus', X, Y, R, R, 0, 0.5);
+    expect(asked.length).toBeGreaterThan(0);
+    for (const a of asked) expect([a.x, a.y, a.r, a.inner]).toEqual([X, Y, R, 0.5]);
+  });
+
+  it('a piece that is no true circle is never asked of the shorter way', () => {
+    const { cutter: c, asked } = cutter(() => [GIVEN.slice()]);
+    const plain = lessOf([[-1, 0, -(X + R / 2)]]);
+    expect(cutParts(c, TOL, 'disc', X, Y, R, R * 0.75, 0)).toEqual(cutParts(plain, TOL, 'disc', X, Y, R, R * 0.75, 0));
+    expect(asked).toHaveLength(0);
   });
 });
