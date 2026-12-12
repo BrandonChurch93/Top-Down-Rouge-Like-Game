@@ -33,6 +33,13 @@ export interface LaneLine { from: Point; to: Point }
 const NO_MARK = 'none';
 /** The word of the director's stampede on its mark's bag (src/sim/director/index.ts, markEvent; edge-marker.ts reads the same). */
 const DIRECTORS_LANE = 'stampede';
+/**
+ * The contract's word of a cross-screen lane on a hazard's mark (src/sim/contract/types.ts, DANGER_MARK_KINDS:
+ * "'stampede' is the lane of a cross-screen event"; src/ui/edge-marker.ts reads the same word, its
+ * STAMPEDE_MARK). The event's word and its lane's are one word by the contract, so none is typed anew; it is
+ * held to the mark's own kinds, and a word the contract drops no longer compiles here.
+ */
+const CROSS_SCREEN_LANE: NonNullable<Hazard['mark']>['kind'] = DIRECTORS_LANE;
 
 /**
  * True for a lane or a line of a boss or of a lord: the contract's Hazard.owner 'boss' (the module that moves a
@@ -69,17 +76,50 @@ function holds(box: BoxShape, p: Point): boolean {
 }
 
 /**
+ * True where a line lies in a box's rectangle anywhere on its way: an end of it in the box, or the way from its
+ * first end to its far end comes into it. Read in the box's own frame, along its half vector and across it, by
+ * the reader the border's own entry is read by (src/ui/edge-marker.ts, entryOf). A box of no length is crossed by none.
+ */
+function crosses(box: BoxShape, line: LaneLine): boolean {
+  if (holds(box, line.from) || holds(box, line.to)) return true;
+  const long = hypot(box.hx, box.hy);
+  if (!(long > 0)) return false;
+  const inBox = (p: Point): Point => ({ x: ((p.x - box.x) * box.hx + (p.y - box.y) * box.hy) / long, y: ((p.y - box.y) * box.hx - (p.x - box.x) * box.hy) / long });
+  return entryOf({ left: -long, right: long, top: -box.w, bottom: box.w }, inBox(line.from), inBox(line.to)) !== null;
+}
+
+/**
  * The card's rectangle of a lane, where its hazard's mark carries it: a box under a word that draws, with what
  * is told lying inside it. That is the STAND-IN's own bond (src/sim/boss/lane.ts, laneTold: "it lies in the
  * rectangle end to end"; lords/geometry.ts, boxRound: "Each capsule lies wholly inside it"), so a box that does
  * not hold the two ends of the hazard's shape is not this lane's rectangle and is not read. Null where the mark
  * carries none: no mark, the word 'none', a mark that is no box, a box of no length.
+ *
+ * O2941 (the lead's ruling bb54 of Dec 10, 2026, 9:05 PM MT: "where a line that hurts carries a mark the
+ * chevron is read off the mark; the told form stays as wide as its rule needs"): THE BOND IS NOT ASKED OF A
+ * MARK UNDER THE CONTRACT'S CROSS-SCREEN WORD. That word says by itself that the box is a lane that crosses the
+ * screen (types.ts: "the lane of a cross-screen event"; edge-marker.ts reads such a mark's box as the lane,
+ * whatever its owner, by the lead's ruling of Dec 3, 2026, 9:56 PM MT), and the one maker that lays it on a
+ * boss's hazard, the Muster Line's sides (src/sim/boss/warlord.ts, sideMark, startMuster), tells each side by a
+ * capsule whose middle line lies BEYOND the ring's wall, "wide enough to reach the wall from any aisle"
+ * (sidesOf): outside its own mark's box, which runs from the start wall to the far wall on the floor. So the
+ * bond said no, the line was read off the capsule, which never comes into the screen, and no chevron stood.
+ * PICK, the narrow one (the lead's yes, sb85 of Dec 12, 2026, 11:38 AM MT), and narrower by one clause: the
+ * bond falls for that one word, AND ONLY WHERE WHAT IS TOLD NEVER RUNS THROUGH THE BOX (`crosses`): such a box
+ * is a lane of its own beside the told form. A box under that word which the told line runs through and beyond
+ * is a cut of the told lane (a band cut at the screen's edge laid on a lane from beyond it), and the told lane,
+ * which begins further off, is read as it was: tests/ui/boss-lane-chevron.test.ts ("a box that does not hold
+ * what is told is another's rectangle, not this lane's") and tests/ui/edge-marker.test.ts ("a boss's too") hold
+ * that, and the bond dropped whole for the word turned those two clauses red in every window (MEASURED, Dec 12,
+ * 2026). Under every other word that draws the bond stands as it stood. To undo: return null where the box
+ * does not hold the two ends.
  */
 function cardBox(h: Hazard & { shape: LaneShape }): BoxShape | null {
   const mark = h.mark;
   if (mark === undefined || mark.kind === NO_MARK || mark.shape.kind !== 'box') return null;
   const told = endsOf(h.shape, null);
-  return holds(mark.shape, told.from) && holds(mark.shape, told.to) ? mark.shape : null;
+  if (holds(mark.shape, told.from) && holds(mark.shape, told.to)) return mark.shape;
+  return mark.kind === CROSS_SCREEN_LANE && hypot(mark.shape.hx, mark.shape.hy) > 0 && !crosses(mark.shape, told) ? mark.shape : null;
 }
 
 /**
