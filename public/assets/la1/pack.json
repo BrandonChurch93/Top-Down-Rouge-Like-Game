@@ -46,16 +46,16 @@
    "file": "la1-5.webp",
    "width": 132,
    "height": 860,
-   "bytes": 169782,
-   "sha256": "4f9964cedc8b1ac91cb8777551f2c8daf434efcc500e5d17565b0f9da879c66e",
+   "bytes": 169750,
+   "sha256": "050718e99f2ef5cd3898b6ee12fb38120720c2a1cdb7f3442e0a51bfcd3a7e4f",
    "group": "body-la1-boar-raider"
   },
   {
    "file": "la1-6.webp",
    "width": 884,
    "height": 1564,
-   "bytes": 1499450,
-   "sha256": "e4c0d4ac55b5cb855f512463bead780076773cfefb8b0f7a59a8e5c5fff3a530",
+   "bytes": 1491846,
+   "sha256": "97177c66698d8a3fc68f2a2045720b2c921c21ea070f498a9c65cc3965e6b5a4",
    "group": "body-la1-boar-raider-elite"
   },
   {
@@ -70,8 +70,8 @@
    "file": "la1-8.webp",
    "width": 1460,
    "height": 968,
-   "bytes": 1348880,
-   "sha256": "d94d17b754cf568a3b61689cf6f17b580a24ba0e81bd69dd9ebec1009099be2f",
+   "bytes": 1349992,
+   "sha256": "b1080baf66c877f4c3d329aba36c8739e1cf01638efe2b3e7559449a0d250991",
    "group": "body-la1-brigand-crossbowman-elite"
   },
   {
@@ -134,8 +134,8 @@
    "file": "la1-16.webp",
    "width": 1372,
    "height": 1956,
-   "bytes": 2221732,
-   "sha256": "3a06f6721c779ab0c2f4da783213b772d9d8d742ed861681a24b620d8987f170",
+   "bytes": 2221460,
+   "sha256": "3e23c160ccfc8f746324adb8cb8652463a089dfb64e0c1be7974307db7334033",
    "group": "body-la1-fox-plunder-rider"
   },
   {
@@ -198,16 +198,16 @@
    "file": "la1-24.webp",
    "width": 668,
    "height": 836,
-   "bytes": 831054,
-   "sha256": "645496128816eb1977adf84650d9c48f0f4e21bc95700ffc1f62fe13f3b79ed5",
+   "bytes": 831002,
+   "sha256": "4b1f692006f9fa61359c4a79ec6a8576202e263a7dfe85eec23d8dcdf45631dd",
    "group": "body-la1-ogre-knight"
   },
   {
    "file": "la1-25.webp",
    "width": 1036,
    "height": 1588,
-   "bytes": 1781406,
-   "sha256": "972d71b65132e4b2d6631963ae06c5aff7a4a3aba1e0aa0ffc5f91304a82443f",
+   "bytes": 1781972,
+   "sha256": "13bf0dda5d8235b27842d81e4e89e79d74438097feca1b3d35e6eb84d4151623",
    "group": "body-la1-ogre-knight-elite"
   },
   {
@@ -290,29 +290,49 @@
    "sizeL": 0.55,
    "pxPerL": 131.379261,
    "closer": "field_zoom_start",
-   "edge": "baked"
+   "edge": "baked",
+   "dangerTest": {
+    "frames": 23,
+    "recoloured": 20
+   }
   },
   "body-la1-boar-raider-elite": {
    "sizeL": 1.35,
    "pxPerL": 98.534446,
-   "edge": "baked"
+   "edge": "baked",
+   "dangerTest": {
+    "frames": 140,
+    "recoloured": 75
+   }
   },
   "body-la1-brigand-crossbowman": {
    "sizeL": 0.7,
    "pxPerL": 131.379261,
    "closer": "field_zoom_start",
-   "edge": "baked"
+   "edge": "baked",
+   "dangerTest": {
+    "frames": 23,
+    "recoloured": 0
+   }
   },
   "body-la1-brigand-crossbowman-elite": {
    "sizeL": 1.35,
    "pxPerL": 98.534446,
-   "edge": "baked"
+   "edge": "baked",
+   "dangerTest": {
+    "frames": 140,
+    "recoloured": 8
+   }
   },
   "body-la1-brigand-crossbowman-tougher": {
    "sizeL": 0.7,
    "pxPerL": 131.379261,
    "closer": "field_zoom_start",
-   "edge": "baked"
+   "edge": "baked",
+   "dangerTest": {
+    "frames": 23,
+    "recoloured": 0
+   }
   },
   "body-la1-brigand-quarrelmaster": {
    "sizeL": 1.85,
@@ -332,26 +352,46 @@
   },
   "body-la1-castellan-vane": {
    "sizeL": 2.2,
-   "pxPerL": 98.534446
+   "pxPerL": 98.534446,
+   "dangerTest": {
+    "frames": 186,
+    "recoloured": 0
+   }
   },
   "body-la1-castellan-vane-pikes": {
    "sizeL": 1.17,
-   "pxPerL": 98.534446
+   "pxPerL": 98.534446,
+   "dangerTest": {
+    "frames": 7,
+    "recoloured": 0
+   }
   },
   "body-la1-fox-plunder-rider": {
    "sizeL": 1.85,
-   "pxPerL": 98.534446
+   "pxPerL": 98.534446,
+   "dangerTest": {
+    "frames": 110,
+    "recoloured": 15
+   }
   },
   "body-la1-gargoyle-hound": {
    "sizeL": 0.7,
    "pxPerL": 131.379261,
    "closer": "field_zoom_start",
-   "edge": "baked"
+   "edge": "baked",
+   "dangerTest": {
+    "frames": 23,
+    "recoloured": 0
+   }
   },
   "body-la1-gargoyle-hound-elite": {
    "sizeL": 1.35,
    "pxPerL": 98.534446,
-   "edge": "baked"
+   "edge": "baked",
+   "dangerTest": {
+    "frames": 140,
+    "recoloured": 0
+   }
   },
   "body-la1-giant-battering-rammer": {
    "sizeL": 1.85,
@@ -381,12 +421,20 @@
    "sizeL": 1.05,
    "pxPerL": 131.379261,
    "closer": "field_zoom_start",
-   "edge": "baked"
+   "edge": "baked",
+   "dangerTest": {
+    "frames": 27,
+    "recoloured": 3
+   }
   },
   "body-la1-ogre-knight-elite": {
    "sizeL": 1.35,
    "pxPerL": 98.534446,
-   "edge": "baked"
+   "edge": "baked",
+   "dangerTest": {
+    "frames": 140,
+    "recoloured": 17
+   }
   },
   "body-la1-powder-badger": {
    "sizeL": 1.85,
@@ -406,7 +454,11 @@
    "sizeL": 0.7,
    "pxPerL": 131.379261,
    "closer": "field_zoom_start",
-   "edge": "baked"
+   "edge": "baked",
+   "dangerTest": {
+    "frames": 17,
+    "recoloured": 0
+   }
   },
   "body-la1-skull-banner-warchief": {
    "sizeL": 1.85,
@@ -420,13 +472,21 @@
    "sizeL": 0.78,
    "pxPerL": 131.379261,
    "closer": "field_zoom_start",
-   "edge": "baked"
+   "edge": "baked",
+   "dangerTest": {
+    "frames": 23,
+    "recoloured": 0
+   }
   },
   "body-la1-warhorn-herald-tougher": {
    "sizeL": 0.78,
    "pxPerL": 131.379261,
    "closer": "field_zoom_start",
-   "edge": "baked"
+   "edge": "baked",
+   "dangerTest": {
+    "frames": 23,
+    "recoloured": 0
+   }
   },
   "floor-la1": {
    "sizeL": 11.102716,
@@ -4247,6 +4307,14 @@
    "ay": 0.989637,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_arrival.png"
+   ],
+   "dangerExclude": [
+    [
+     117,
+     39,
+     130,
+     49
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/arrival-2": {
@@ -4261,6 +4329,14 @@
    "ay": 0.992063,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_arrival.png"
+   ],
+   "dangerExclude": [
+    [
+     121,
+     25,
+     133,
+     36
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/arrival-3": {
@@ -4275,6 +4351,14 @@
    "ay": 0.989556,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_arrival.png"
+   ],
+   "dangerExclude": [
+    [
+     109,
+     27,
+     121,
+     37
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/arrival-4": {
@@ -4289,6 +4373,14 @@
    "ay": 0.992665,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_arrival.png"
+   ],
+   "dangerExclude": [
+    [
+     115,
+     27,
+     128,
+     37
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/death-1": {
@@ -5521,6 +5613,14 @@
    "ay": 0.990268,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     98,
+     0,
+     111,
+     11
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/hit-2": {
@@ -5535,6 +5635,14 @@
    "ay": 0.991903,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     51,
+     0,
+     62,
+     12
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/hit-3": {
@@ -5549,6 +5657,14 @@
    "ay": 0.9925,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     110,
+     26,
+     122,
+     37
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/idle-1": {
@@ -5563,6 +5679,14 @@
    "ay": 0.990148,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     109,
+     25,
+     121,
+     35
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/idle-2": {
@@ -5577,6 +5701,14 @@
    "ay": 0.992519,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     100,
+     18,
+     113,
+     28
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/idle-3": {
@@ -5591,6 +5723,14 @@
    "ay": 0.992683,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     106,
+     26,
+     119,
+     36
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/move-1": {
@@ -5605,6 +5745,14 @@
    "ay": 0.992537,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     141,
+     29,
+     154,
+     40
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/move-2": {
@@ -5619,6 +5767,14 @@
    "ay": 0.992308,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     121,
+     26,
+     133,
+     36
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/move-3": {
@@ -5633,6 +5789,14 @@
    "ay": 0.992823,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     114,
+     28,
+     127,
+     39
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/move-4": {
@@ -5647,6 +5811,14 @@
    "ay": 0.990268,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     126,
+     27,
+     140,
+     38
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/move-5": {
@@ -5661,6 +5833,14 @@
    "ay": 0.992665,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     122,
+     29,
+     135,
+     40
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/move-6": {
@@ -5675,6 +5855,14 @@
    "ay": 0.993056,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     109,
+     29,
+     122,
+     40
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-arrival-1": {
@@ -5689,6 +5877,14 @@
    "ay": 0.989637,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_arrival.png"
+   ],
+   "dangerExclude": [
+    [
+     117,
+     39,
+     130,
+     49
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-arrival-2": {
@@ -5703,6 +5899,14 @@
    "ay": 0.992063,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_arrival.png"
+   ],
+   "dangerExclude": [
+    [
+     121,
+     25,
+     133,
+     36
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-arrival-3": {
@@ -5717,6 +5921,14 @@
    "ay": 0.989556,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_arrival.png"
+   ],
+   "dangerExclude": [
+    [
+     109,
+     27,
+     121,
+     37
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-death-1": {
@@ -5773,6 +5985,14 @@
    "ay": 0.990268,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     98,
+     0,
+     111,
+     11
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-hit-2": {
@@ -5787,6 +6007,14 @@
    "ay": 0.991903,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     51,
+     0,
+     62,
+     12
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-idle-1": {
@@ -5801,6 +6029,14 @@
    "ay": 0.990148,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     109,
+     25,
+     121,
+     35
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-idle-2": {
@@ -5815,6 +6051,14 @@
    "ay": 0.992519,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     100,
+     18,
+     113,
+     28
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-idle-3": {
@@ -5829,6 +6073,14 @@
    "ay": 0.992683,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     106,
+     26,
+     119,
+     36
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-move-1": {
@@ -5843,6 +6095,14 @@
    "ay": 0.992537,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     141,
+     29,
+     154,
+     40
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-move-2": {
@@ -5857,6 +6117,14 @@
    "ay": 0.992308,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     121,
+     26,
+     133,
+     36
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-move-3": {
@@ -5871,6 +6139,14 @@
    "ay": 0.992823,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     114,
+     28,
+     127,
+     39
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-move-4": {
@@ -5885,6 +6161,14 @@
    "ay": 0.990268,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     126,
+     27,
+     140,
+     38
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-move-5": {
@@ -5899,6 +6183,14 @@
    "ay": 0.992665,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     122,
+     29,
+     135,
+     40
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-move-6": {
@@ -5913,6 +6205,14 @@
    "ay": 0.993056,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     109,
+     29,
+     122,
+     40
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-recovery-1": {
@@ -5955,6 +6255,14 @@
    "ay": 0.992701,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/t1_recovery.png"
+   ],
+   "dangerExclude": [
+    [
+     119,
+     29,
+     135,
+     39
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-strike-1": {
@@ -6011,6 +6319,14 @@
    "ay": 0.991525,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_windup.png"
+   ],
+   "dangerExclude": [
+    [
+     117,
+     28,
+     130,
+     38
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-windup-2": {
@@ -6025,6 +6341,14 @@
    "ay": 0.987013,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_windup.png"
+   ],
+   "dangerExclude": [
+    [
+     113,
+     24,
+     125,
+     34
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/nohead-windup-3": {
@@ -6039,6 +6363,14 @@
    "ay": 0.989362,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_windup.png"
+   ],
+   "dangerExclude": [
+    [
+     113,
+     21,
+     126,
+     31
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/recovery-1": {
@@ -6081,6 +6413,14 @@
    "ay": 0.992701,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/t1_recovery.png"
+   ],
+   "dangerExclude": [
+    [
+     119,
+     29,
+     135,
+     39
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/strike-1": {
@@ -6151,6 +6491,14 @@
    "ay": 0.991525,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_windup.png"
+   ],
+   "dangerExclude": [
+    [
+     117,
+     28,
+     130,
+     38
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/windup-2": {
@@ -6165,6 +6513,14 @@
    "ay": 0.987013,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_windup.png"
+   ],
+   "dangerExclude": [
+    [
+     113,
+     24,
+     125,
+     34
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/windup-3": {
@@ -6179,6 +6535,14 @@
    "ay": 0.989362,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_windup.png"
+   ],
+   "dangerExclude": [
+    [
+     113,
+     21,
+     126,
+     31
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-elite/windup-4": {
@@ -6193,6 +6557,14 @@
    "ay": 0.986207,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-elite/original/e2_windup.png"
+   ],
+   "dangerExclude": [
+    [
+     117,
+     20,
+     129,
+     30
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/arrival-1": {
@@ -6207,6 +6579,14 @@
    "ay": 0.985112,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t3_arrival.png"
+   ],
+   "dangerExclude": [
+    [
+     81,
+     31,
+     89,
+     39
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/arrival-2": {
@@ -6221,6 +6601,14 @@
    "ay": 0.985,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t3_arrival.png"
+   ],
+   "dangerExclude": [
+    [
+     80,
+     22,
+     89,
+     29
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/arrival-3": {
@@ -6235,6 +6623,14 @@
    "ay": 0.988095,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t3_arrival.png"
+   ],
+   "dangerExclude": [
+    [
+     75,
+     23,
+     85,
+     30
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/death-1": {
@@ -6249,6 +6645,14 @@
    "ay": 0.986143,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t2_death.png"
+   ],
+   "dangerExclude": [
+    [
+     89,
+     25,
+     99,
+     32
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/death-2": {
@@ -6291,6 +6695,14 @@
    "ay": 0.988814,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t3_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     67,
+     0,
+     77,
+     9
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/hit-2": {
@@ -6305,6 +6717,14 @@
    "ay": 0.987923,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t3_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     78,
+     19,
+     88,
+     26
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/idle-1": {
@@ -6319,6 +6739,14 @@
    "ay": 0.988067,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t3_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     84,
+     20,
+     94,
+     28
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/idle-2": {
@@ -6333,6 +6761,14 @@
    "ay": 0.988453,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t3_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     79,
+     18,
+     88,
+     26
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/move-1": {
@@ -6347,6 +6783,14 @@
    "ay": 0.987952,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t3_move.png"
+   ],
+   "dangerExclude": [
+    [
+     93,
+     21,
+     103,
+     29
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/move-2": {
@@ -6361,6 +6805,14 @@
    "ay": 0.988067,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t3_move.png"
+   ],
+   "dangerExclude": [
+    [
+     82,
+     21,
+     92,
+     30
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/move-3": {
@@ -6375,6 +6827,14 @@
    "ay": 0.987745,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t3_move.png"
+   ],
+   "dangerExclude": [
+    [
+     96,
+     21,
+     106,
+     29
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/move-4": {
@@ -6389,6 +6849,14 @@
    "ay": 0.98801,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t3_move.png"
+   ],
+   "dangerExclude": [
+    [
+     72,
+     20,
+     80,
+     29
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/recovery-1": {
@@ -6431,6 +6899,14 @@
    "ay": 0.985612,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t2_recovery.png"
+   ],
+   "dangerExclude": [
+    [
+     83,
+     21,
+     90,
+     29
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/strike-1": {
@@ -6487,6 +6963,14 @@
    "ay": 0.982906,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t3_windup.png"
+   ],
+   "dangerExclude": [
+    [
+     81,
+     17,
+     90,
+     26
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/windup-2": {
@@ -6501,6 +6985,14 @@
    "ay": 0.983819,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t3_windup.png"
+   ],
+   "dangerExclude": [
+    [
+     78,
+     16,
+     87,
+     23
+    ]
    ]
   },
   "body-la1-brigand-crossbowman-tougher/windup-3": {
@@ -6515,6 +7007,14 @@
    "ay": 0.981884,
    "from": [
     "assets-src/body-la1-brigand-crossbowman-tougher/original/t3_windup.png"
+   ],
+   "dangerExclude": [
+    [
+     68,
+     11,
+     75,
+     19
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/arrival-1": {
@@ -6529,6 +7029,14 @@
    "ay": 0.984887,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_arrival.png"
+   ],
+   "dangerExclude": [
+    [
+     79,
+     32,
+     91,
+     39
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/arrival-2": {
@@ -6543,6 +7051,14 @@
    "ay": 0.98481,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_arrival.png"
+   ],
+   "dangerExclude": [
+    [
+     81,
+     21,
+     92,
+     29
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/arrival-3": {
@@ -6557,6 +7073,14 @@
    "ay": 0.985472,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_arrival.png"
+   ],
+   "dangerExclude": [
+    [
+     84,
+     20,
+     94,
+     27
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/death-1": {
@@ -6571,6 +7095,14 @@
    "ay": 0.985948,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_death.png"
+   ],
+   "dangerExclude": [
+    [
+     85,
+     25,
+     94,
+     32
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/death-2": {
@@ -6613,6 +7145,14 @@
    "ay": 0.98861,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     69,
+     0,
+     79,
+     8
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/hit-2": {
@@ -6627,6 +7167,14 @@
    "ay": 0.987893,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     85,
+     20,
+     94,
+     27
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/idle-1": {
@@ -6641,6 +7189,14 @@
    "ay": 0.987952,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     84,
+     20,
+     93,
+     28
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/idle-2": {
@@ -6655,6 +7211,14 @@
    "ay": 0.988453,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png"
+   ],
+   "dangerExclude": [
+    [
+     82,
+     19,
+     91,
+     26
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/move-1": {
@@ -6669,6 +7233,14 @@
    "ay": 0.987923,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     93,
+     21,
+     102,
+     28
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/move-2": {
@@ -6683,6 +7255,14 @@
    "ay": 0.987981,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     81,
+     21,
+     90,
+     29
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/move-3": {
@@ -6697,6 +7277,14 @@
    "ay": 0.985112,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     98,
+     21,
+     107,
+     28
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/move-4": {
@@ -6711,6 +7299,14 @@
    "ay": 0.987952,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_move.png"
+   ],
+   "dangerExclude": [
+    [
+     77,
+     21,
+     87,
+     28
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/recovery-1": {
@@ -6753,6 +7349,14 @@
    "ay": 0.987952,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_recovery.png"
+   ],
+   "dangerExclude": [
+    [
+     83,
+     20,
+     94,
+     27
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/strike-1": {
@@ -6809,6 +7413,14 @@
    "ay": 0.985423,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_windup.png"
+   ],
+   "dangerExclude": [
+    [
+     80,
+     17,
+     89,
+     24
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/windup-2": {
@@ -6823,6 +7435,14 @@
    "ay": 0.983444,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_windup.png"
+   ],
+   "dangerExclude": [
+    [
+     81,
+     16,
+     90,
+     24
+    ]
    ]
   },
   "body-la1-brigand-crossbowman/windup-3": {
@@ -6837,6 +7457,14 @@
    "ay": 0.982014,
    "from": [
     "assets-src/body-la1-brigand-crossbowman/original/t1_windup.png"
+   ],
+   "dangerExclude": [
+    [
+     73,
+     12,
+     82,
+     20
+    ]
    ]
   },
   "body-la1-brigand-quarrelmaster/bow-1": {
@@ -36018,7 +36646,7 @@
   "assets-src/body-la1-boar-raider-elite/crest/nohead/windup-1.png": "151bc771dd6378c4a390626731a80fd10ad3ff4fbe249c22dcee1cfa9d48c66d",
   "assets-src/body-la1-boar-raider-elite/crest/nohead/windup-2.png": "552e1311df0e953e4d758cf36dff3487a54f3711852b91e9a7f12f8461a34b98",
   "assets-src/body-la1-boar-raider-elite/crest/nohead/windup-3.png": "00df406e512ca35521a61dee4aae1bedd40b39e3c89b8195bf529b8b8eea8674",
-  "assets-src/body-la1-boar-raider-elite/part.json": "45a58e1bcbf56a9ebd148453ab5bc4cf3609ec85777d05d6a0bca4d571cf5b5e",
+  "assets-src/body-la1-boar-raider-elite/part.json": "d87dfeae0c7e2b84a31be00ecb60671059c75baf8d9f3c16b203e90fd159e97a",
   "assets-src/body-la1-boar-raider/baked/arrival-1.png": "f9daf42d487b4e31b6b16e9c6677e04e455b8370cee9085bba0208698e0c79f6",
   "assets-src/body-la1-boar-raider/baked/arrival-2.png": "c2460200e24a476ffa6ace9099f8212c12023f33387707fb14ae69600701f0eb",
   "assets-src/body-la1-boar-raider/baked/arrival-3.png": "92fc1839d27e42de558e894df2c6ebf01a38576b7c1765152482ddd36a48c12f",
@@ -36042,7 +36670,7 @@
   "assets-src/body-la1-boar-raider/baked/windup-1.png": "0af24b40dc519d34f9d59f1b8aa7ccffa44f37b188893d7e7a2e63928ead63ba",
   "assets-src/body-la1-boar-raider/baked/windup-2.png": "3f12461e755be7a65cf586f88188d1a997ea6e72ea839931e8330cc3f94c78f9",
   "assets-src/body-la1-boar-raider/baked/windup-3.png": "2dd8d0f65b758344374434c1c8f99706ad71d84911ca35dc7cd0654a4418d1d0",
-  "assets-src/body-la1-boar-raider/part.json": "5974b5fc8616211506649408795b4c8187ba58629aabdf485dfdcac44dfd9b85",
+  "assets-src/body-la1-boar-raider/part.json": "0c1141c13d94b87d120f8a0f686811c19f234dfd8b17164b0cdabbe8806c6d13",
   "assets-src/body-la1-brigand-crossbowman-elite/baked/arrival-1.png": "dc14151b0d9520c42dbdd1424a2eeaf8935e6b1f41797398795ca388a830deb2",
   "assets-src/body-la1-brigand-crossbowman-elite/baked/arrival-2.png": "72346f14b14d5c14719aeda18901adbf11ff5856e3e260e195f5c2f82f924028",
   "assets-src/body-la1-brigand-crossbowman-elite/baked/arrival-3.png": "820344f4b3b29c5cfecbd061db5e3f0ef8d6b58b1f1c6cdd6c0bc788ebbbada9",
@@ -36183,7 +36811,7 @@
   "assets-src/body-la1-brigand-crossbowman-elite/crest/nohead/windup-1.png": "de7cd7d38651a6bda4cab3f4166508bfca6aeb417c479634340e5c24016900de",
   "assets-src/body-la1-brigand-crossbowman-elite/crest/nohead/windup-2.png": "ddb9a3a0334b3eda13613451e46fe929fbbf9ee61ab016f82732ffb0ec90a236",
   "assets-src/body-la1-brigand-crossbowman-elite/crest/nohead/windup-3.png": "0a212d16261d080120e5ceef94693244626062f4fc6475217eb74c991b4a9c51",
-  "assets-src/body-la1-brigand-crossbowman-elite/part.json": "f553e221a049d91c4e9e8e42ce2ba3fe3d1be341b2a2f45a06231012756193ed",
+  "assets-src/body-la1-brigand-crossbowman-elite/part.json": "0837bc06cde43a3d26ce0dc32e02369d88909c1e41db7bb77bb13882961d9081",
   "assets-src/body-la1-brigand-crossbowman-tougher/baked/arrival-1.png": "4fa2dab2e089c01a67f79a38a814e4355febfa947a01d284f1c0dc19c6e710b1",
   "assets-src/body-la1-brigand-crossbowman-tougher/baked/arrival-2.png": "a24d1d58201e22e6b9f8aad3f2ec9983259bad547d515a9d31b1d5288a5f1b00",
   "assets-src/body-la1-brigand-crossbowman-tougher/baked/arrival-3.png": "0ffbd94e62f3470dc0f62d3b4a473f2f6bd09c8bdf42d2e1eab0259597fb4987",
@@ -36207,7 +36835,7 @@
   "assets-src/body-la1-brigand-crossbowman-tougher/baked/windup-1.png": "31196ecc7fe0412799d374dbe4eeeeea09d48adc28b52f699f7ea7f2a360b372",
   "assets-src/body-la1-brigand-crossbowman-tougher/baked/windup-2.png": "efbeddd479ec25eb0015cc6901d4c820f02839119f612756b243984496df07b3",
   "assets-src/body-la1-brigand-crossbowman-tougher/baked/windup-3.png": "4368713ee6f3cfbc231746e38ed5da9745ba3873c3ee0a42e686f280198b1cac",
-  "assets-src/body-la1-brigand-crossbowman-tougher/part.json": "f95301c85dd2b1318fe34e3a179da395e74ff5a1d41199da20cb5b41fcd8937c",
+  "assets-src/body-la1-brigand-crossbowman-tougher/part.json": "bffcec4ecf990137f4338ca7e44d7b75f2ce05c55283a6c38f2f9d5ce170de27",
   "assets-src/body-la1-brigand-crossbowman/baked/arrival-1.png": "f1b758edce3dc7772bb417331619d9fced86302b85a49b4a6422c29e0b7aeafb",
   "assets-src/body-la1-brigand-crossbowman/baked/arrival-2.png": "c3f5bc953a529bda6467327893c40eeeaf7ba577fa17f8f5b3dc566c6fd5bf3c",
   "assets-src/body-la1-brigand-crossbowman/baked/arrival-3.png": "e3c5947876be83128afa149910a9269037bce892a50801a62ab0c5d84815fa0b",
@@ -36231,7 +36859,7 @@
   "assets-src/body-la1-brigand-crossbowman/baked/windup-1.png": "b518c14e3dfcaad6325d7d724f96156f52b73b99e1d7756c88b399d1e11fbba3",
   "assets-src/body-la1-brigand-crossbowman/baked/windup-2.png": "a261dbfd77f827f6c2dcf60b2a9edb7d0e6f07cb27632369194169f842b1bc38",
   "assets-src/body-la1-brigand-crossbowman/baked/windup-3.png": "136416c0e382ed537d75327b46f2c8fe1aae6bfc5953ddeedad6b7728f301975",
-  "assets-src/body-la1-brigand-crossbowman/part.json": "e108833d9e3b31a7e8e39538bdff742decea3a93d36e63a2b0822512d52d01e4",
+  "assets-src/body-la1-brigand-crossbowman/part.json": "e84d3b04be9712e97ed911e2c46990e5144f422824c7a80a79b21e57f3b3da4f",
   "assets-src/body-la1-brigand-quarrelmaster/edge/bow-1.png": "8baff28add6d99c07a732942ebbd8eb689d073d9897046680a7310c3e470f761",
   "assets-src/body-la1-brigand-quarrelmaster/edge/bow-2.png": "434b0b710edace49b08f26ce3b91a50b354f00230de5a650b42dfa0515be9d13",
   "assets-src/body-la1-brigand-quarrelmaster/edge/bow-3.png": "a007ba0938fe271e5040e67b0931ee6c357fd8471db7edbef4a5533b8c50127b",
@@ -36333,7 +36961,7 @@
   "assets-src/body-la1-castellan-vane-pikes/keys/rise-2.png": "e33b4d9cf6a14849957f38a40755f5bec58fffd35a782f61aaef8bb18d1bf7cf",
   "assets-src/body-la1-castellan-vane-pikes/keys/rise-3.png": "32d1c6e1049629ed31da43bdf3816efbdf9a9c15f80ae5295732204f868d4fe9",
   "assets-src/body-la1-castellan-vane-pikes/keys/stand-1.png": "2ecb20f6d11655e1a03408d871443df33701ac6d641beb268c58c312f6aa526a",
-  "assets-src/body-la1-castellan-vane-pikes/part.json": "41f05e6417f53c2ca19381df0383cd135244d57fcd5a41a45250d3234b48a3fa",
+  "assets-src/body-la1-castellan-vane-pikes/part.json": "1d634b1b64d97b7bf8bc4a68c8e12a8c6b2996a1e5ae2ea192a96c6b7154a1ad",
   "assets-src/body-la1-castellan-vane/edge/death-1.png": "3791201865a8af7231df4e211e44ff743adb56beb4e1e7ea079e9372f322acb3",
   "assets-src/body-la1-castellan-vane/edge/death-2.png": "733def915bdfbc08777e7aa1b3fff4dbf6872d2c6f668046cd3e46f8e87880d8",
   "assets-src/body-la1-castellan-vane/edge/death-3.png": "c2ece16618c2f225e07a8c62c60c61b4e9cea7c74d212567012bba2dd455fd84",
@@ -36520,7 +37148,7 @@
   "assets-src/body-la1-castellan-vane/keys/p3-v5-tell-2.png": "8eab8d69cc68c65541e8ef50277b257442ee879c931e13a960be5515476dd086",
   "assets-src/body-la1-castellan-vane/keys/p3-v5-tell-3.png": "06262e344eb43d8c2217c0f66cad01719588f262eca2e19afecb86a6d110cd4f",
   "assets-src/body-la1-castellan-vane/keys/p3-v5-tell-4.png": "a24d79015ffde9624350a548d00c77b3bb7831b5ea121dd327f982f2ebdb7a42",
-  "assets-src/body-la1-castellan-vane/part.json": "d8c82d209ac868806e75b4eeae289cf728792309c5b00f0cf7953e0456b3e241",
+  "assets-src/body-la1-castellan-vane/part.json": "7b984e714774f2520299c1fd80b8082303e581afe4b3eefd54a67be6dab027a5",
   "assets-src/body-la1-fox-plunder-rider/edge/coin-1.png": "aed701c95eb265bf3c870bdae28e3c3a66f7b40c8279ee6963535cdddf550d67",
   "assets-src/body-la1-fox-plunder-rider/edge/death-1.png": "b4477610995eb9e553fba4dc70deec4ca01796869074b7b44da750055e7888eb",
   "assets-src/body-la1-fox-plunder-rider/edge/death-2.png": "0f5ce786be888c7fe11d5a6a999d69e20b955c7ce667b04f51a920b6f0dabfdb",
@@ -36631,7 +37259,7 @@
   "assets-src/body-la1-fox-plunder-rider/keys/rider-rest-2.png": "cd150c9aa219f63b0284d154a04c57b4301079fcb9ea11bd130d586a3b7b8d62",
   "assets-src/body-la1-fox-plunder-rider/keys/rider-ride-1.png": "ccec75a310663c9f8466ff6aaf330f71080bab1c53419e152b24d34c8ee66bc8",
   "assets-src/body-la1-fox-plunder-rider/keys/rider-ride-2.png": "8aaf48c7f9c1e3a28ab7921ff5af3630254122eaf5703f0103f0cb7e0f9a55be",
-  "assets-src/body-la1-fox-plunder-rider/part.json": "31ab98b0f1743f1643b4a171a1d18a75fd227ecdb6041895f63aa1637de213af",
+  "assets-src/body-la1-fox-plunder-rider/part.json": "ea84bcb91c6722822a3c07a9dca00f30be44baf6ddf9a534b87f7ab641e2e6a1",
   "assets-src/body-la1-gargoyle-hound-elite/baked/arrival-1.png": "59ae2426f01d17dc24e3a4e0f5660121c207d053a50d3669118eb4cff09ec97e",
   "assets-src/body-la1-gargoyle-hound-elite/baked/arrival-2.png": "bd5ab87e859be85610207f6426a97799d4d99c8b322243eaf08876b6c048807d",
   "assets-src/body-la1-gargoyle-hound-elite/baked/arrival-3.png": "330772b4eb8b9f9748a0d5a5133afb1ed5d45beb6c43fd93744fc0f3db097612",
@@ -36772,7 +37400,7 @@
   "assets-src/body-la1-gargoyle-hound-elite/crest/nohead/windup-1.png": "b952bf78a8f39c542dfe92830ad58cb4e0c330ed37db6fe62e300b0a7ac2ae7c",
   "assets-src/body-la1-gargoyle-hound-elite/crest/nohead/windup-2.png": "22b0d6664c3ede895e6d116f9c4d0ef1c5955e243de1998a72b9383380b20ca0",
   "assets-src/body-la1-gargoyle-hound-elite/crest/nohead/windup-3.png": "b153344427a397f6b39c9ef7eb509e58d1412327804ceded9f8c88fd54165816",
-  "assets-src/body-la1-gargoyle-hound-elite/part.json": "36576a3ac15dab76b2e4f7fe65ee82b447410ff471ea4be5e7379e14b75d4ae7",
+  "assets-src/body-la1-gargoyle-hound-elite/part.json": "228c1f7d08c16dca37d2cb3b3e3eeb62cfb3b88e7f460364d2e96802ca10a844",
   "assets-src/body-la1-gargoyle-hound/baked/arrival-1.png": "3f1c5392ef36e7fb7da4f35c7f08b5b2f1941b478ad13f9a437317cf7eff58bf",
   "assets-src/body-la1-gargoyle-hound/baked/arrival-2.png": "74e8f68f118cfaa5406a015e40e9dc30ae54583b5db22e439d9767afd1f8f6ad",
   "assets-src/body-la1-gargoyle-hound/baked/arrival-3.png": "f309a91feef1a1ee7a009dd23c9c7a7b5ee98e969a0b92b63367d9ec2a0d81a5",
@@ -36796,7 +37424,7 @@
   "assets-src/body-la1-gargoyle-hound/baked/windup-1.png": "aa2ce2f4fc7f6d1e0e3dc0cbf4c58293bc90595c5906d5946fd07875a966f287",
   "assets-src/body-la1-gargoyle-hound/baked/windup-2.png": "e1b3087ceb93af10b753bca0c782c6266dc8ea4ca3b2afa6fc130b0558bbfcc4",
   "assets-src/body-la1-gargoyle-hound/baked/windup-3.png": "4da158aba61ae685a9fd53fb6db623f62f69cd78754fbbf81ea2cf2b9c5b05e2",
-  "assets-src/body-la1-gargoyle-hound/part.json": "330e768be1a73459612b68c158bb3fedd35b596afc7002f16aae5526a034f99f",
+  "assets-src/body-la1-gargoyle-hound/part.json": "a9ac72226a92b40db753333e8c982068b8c8290bb51291591a07ce31b0f5bd58",
   "assets-src/body-la1-giant-battering-rammer/edge/breaker-recovery-1.png": "9430f77303e45d519b39b697379f2dd886803552d8b4783310ab9858bd34f3d1",
   "assets-src/body-la1-giant-battering-rammer/edge/breaker-recovery-2.png": "1e3e889625b7f9c7d51c28a0e9c4c7cb45d540a0cdfc756f810cfcd9d4f91054",
   "assets-src/body-la1-giant-battering-rammer/edge/breaker-recovery-3.png": "0d0f892ea294a9addf3201b60030638d5fd63c3719d1ccfe89d9fac2b3b6a190",
@@ -37411,7 +38039,7 @@
   "assets-src/body-la1-ogre-knight-elite/crest/nohead/windup-1.png": "5efae2b333732cf7ca64dcd9afcfc4811a74633c64751d12eeeacdf8bd546c1f",
   "assets-src/body-la1-ogre-knight-elite/crest/nohead/windup-2.png": "68cf98cefbea1cfdd2681f837f8e9a00504fea67fdca17d956d662056ab71897",
   "assets-src/body-la1-ogre-knight-elite/crest/nohead/windup-3.png": "1572e7468bbccd636e7f5d61ea8b30153bc5eed8c4a8d2cb5b5ac9c4d287e2e0",
-  "assets-src/body-la1-ogre-knight-elite/part.json": "a60543626101a41d25a01c4ab0591293fdb2769d4631ff330239590778aa2427",
+  "assets-src/body-la1-ogre-knight-elite/part.json": "87f5f7365f5fc8f27450384f22425c4d4673b2d19e196bfe120dba196fcfde33",
   "assets-src/body-la1-ogre-knight/baked/arrival-1.png": "fd8bbeb13e8aa0841be3ed0375fabfed9e95a41004743553ac064def1b154827",
   "assets-src/body-la1-ogre-knight/baked/arrival-2.png": "68ef3b2b7a14b7d6773d9f39891419f78a812a4a007efa302521dceba64b3f6d",
   "assets-src/body-la1-ogre-knight/baked/arrival-3.png": "60e1a13da4e75cc3f1567f53444f21418dd175527224fe5a113e8d336390adf3",
@@ -37439,7 +38067,7 @@
   "assets-src/body-la1-ogre-knight/baked/windup-1.png": "555985b9f29101679503ed931603f030c393f1c045c301fcf4d564e505f7f9bf",
   "assets-src/body-la1-ogre-knight/baked/windup-2.png": "499a2a03d13428fae2cc31c4cf5c0649537391ce5d541a89f92a10b0835db351",
   "assets-src/body-la1-ogre-knight/baked/windup-3.png": "6b11a61c871e992ff3320595bf9332d523cf396735d42f8995d614061b2ed97f",
-  "assets-src/body-la1-ogre-knight/part.json": "1d8c336bea4c836de751d61bdd8fb10ba65b3af13aa14c20c39d4740d95a91fc",
+  "assets-src/body-la1-ogre-knight/part.json": "2f9bfd099656f42f9b658261fe954063c5dc8048623e68a797f3dedc01174722",
   "assets-src/body-la1-powder-badger/edge/blast-1.png": "d0c8c075a7bba20385c1cb822cfeb6e6aaef960b29e4e5e8f81d3975d0c084fd",
   "assets-src/body-la1-powder-badger/edge/blast-2.png": "5c292d7083e1dc5eb16aa9ba4896e37e23c5814de7f08ec4b9d6fae9e38f7a46",
   "assets-src/body-la1-powder-badger/edge/blast-3.png": "f6972782e0d1464655e1d7a51c97a4e778f1d83d4573c58c831a04537889f579",
@@ -37679,7 +38307,7 @@
   "assets-src/body-la1-siege-sapper/baked/windup-1.png": "1b1fe66429e0902bbffffadb74eeaf60a77d225101854209ae4aa0063099c0c3",
   "assets-src/body-la1-siege-sapper/baked/windup-2.png": "0446510f16ffad6ac99e17459d68457f79483d4043ecdfa3984ad09fcb64f8ba",
   "assets-src/body-la1-siege-sapper/baked/windup-3.png": "e365354c0a2b791a0f243628192ffe889e89cbe407a164edb4f6317eef45856a",
-  "assets-src/body-la1-siege-sapper/part.json": "5e60f118658e3c634c70efeb5cd3c8b38d12dee155ec39f710439ae301842b85",
+  "assets-src/body-la1-siege-sapper/part.json": "5d1160dc84cab4d74423f7743479f8646ed6af03a13c33991de2586031111806",
   "assets-src/body-la1-skull-banner-warchief/edge/call-rec-1.png": "38127c35f792e85410d6bb687502cf8dc84c28d55164682d9d3c46181281f400",
   "assets-src/body-la1-skull-banner-warchief/edge/call-rec-2.png": "7e61224572d6ffe4ca40dfc1ae8015c9ff65c006d68460aed43b8624c0255e1e",
   "assets-src/body-la1-skull-banner-warchief/edge/call-rec-3.png": "76e88b099db2440eec91cf4102f3b371d29b057e94d7763cc7ebb00a98c297bb",
@@ -37797,7 +38425,7 @@
   "assets-src/body-la1-warhorn-herald-tougher/baked/windup-1.png": "9a06047c55d1675ff754eca3ffd16ce8f23d4405d05bfd33b6b0ad70e03b1e7b",
   "assets-src/body-la1-warhorn-herald-tougher/baked/windup-2.png": "b4948385ce434ff8b8afeecd1c0b89d3cfc80208e9a9f13bb8248908be7f5a55",
   "assets-src/body-la1-warhorn-herald-tougher/baked/windup-3.png": "f5a0e9e2b09a9e004f1e8461b756798a1ae944c6d44134a9f1e81ac1f19afaac",
-  "assets-src/body-la1-warhorn-herald-tougher/part.json": "df14523fa4ead134c41ea760b68c4995616fbfc5fc88cc522f456451bf8c911d",
+  "assets-src/body-la1-warhorn-herald-tougher/part.json": "2425d3a21ec73f2f383983174161994f5e277513d7d2152187f0525a31cfc8da",
   "assets-src/body-la1-warhorn-herald/baked/arrival-1.png": "4683d57f2823c9d2b1661ba382a27d1fd783de2860c5412afe3673494b029990",
   "assets-src/body-la1-warhorn-herald/baked/arrival-2.png": "9890eb450a5ac333ec62f32e4e4b98e8fdcefc32cd34515c994205cf884907d2",
   "assets-src/body-la1-warhorn-herald/baked/arrival-3.png": "78c61b8790d619d0f02344033cf29274dfe66380d05acfcf699113f882f91568",
@@ -37821,7 +38449,7 @@
   "assets-src/body-la1-warhorn-herald/baked/windup-1.png": "8e4c009cc4f7f28354850a8d4e14e468f800b632587378df3009fcd2a80bd532",
   "assets-src/body-la1-warhorn-herald/baked/windup-2.png": "c2747ede37a13db5697c29343dedab099ee4e8fa8afa612be4594e8c0c023652",
   "assets-src/body-la1-warhorn-herald/baked/windup-3.png": "3e40150ff67d10957a0851eb56256957ae7c67cf610b3dfe6ae4da8c5681ebb0",
-  "assets-src/body-la1-warhorn-herald/part.json": "822b9618670a715296604de7bbb4793544d6dafaef5b9bea81df08437b7b87b5",
+  "assets-src/body-la1-warhorn-herald/part.json": "238ba4f5c64099b96dc976d7c4bce5bdd68c81a014b2b52b59699b28fd5cb712",
   "assets-src/floor-la1/base.png": "a5dc49a590ae6eeb55a339d0bcfbfed1504197bb093efab09eeece6ac2190f18",
   "assets-src/floor-la1/flowers_violet.png": "db35a4a9599e36d3213d825f14cf183bb067cb6e60bdc00cebf0cd5199ef5e1e",
   "assets-src/floor-la1/flowers_violet_b.png": "f622f3d567282f338d8779ab23310c835664ea1a86ae82725c2580163832c0bd",
