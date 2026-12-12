@@ -176,6 +176,7 @@ hand	B005	boss dies: hitstop and dust shockwave	bossKilled	*
 hand	B006	Dread form is named: second horn layer	bossWarning.dread	
 hand	B007	Runner: escape bar, last five seconds, one tick	bossBeat	*|lastSeconds
 hand	B008	Runner: Sprint burst	bossBeat	*|sprint
+hand	B019	Siege-Breaker Ogre (LA1): ogre_maul_whirl	bossBeat	enemy_la1_siege_breaker_ogre|B019
 hand	B281	Briar Boggart (LA7): boggart_moss_tear	attackBeat	enemy_la7_briar_boggart|Breaker Charge|tell
 hand	B281	Briar Boggart (LA7): boggart_moss_tear	bossBeat	enemy_la7_briar_boggart|B281
 hand	B283	Briar Boggart (LA7): stone_plant_thud	attackBeat	enemy_la7_briar_boggart|Overhead Smash|strike

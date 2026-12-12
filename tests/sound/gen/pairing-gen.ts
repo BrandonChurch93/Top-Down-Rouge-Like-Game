@@ -401,6 +401,7 @@ const BY_HAND: Record<string, Pair[]> = {
   // lane of the card is no beat of the card, so the simulation tells each lane's moment by the cue.
   B281: [pair('attackBeat', key('enemy_la7_briar_boggart', 'Breaker Charge', 'tell')), pair('bossBeat', key('enemy_la7_briar_boggart', 'B281'))],
   B288: [pair('bossBeat', key('enemy_la7_briar_boggart', 'B288'))],
+  B019: [pair('bossBeat', key('enemy_la1_siege_breaker_ogre', 'B019'))],
 };
 
 /** How many letters of a cue's words an error shows: the reader's own, no number of the game. */

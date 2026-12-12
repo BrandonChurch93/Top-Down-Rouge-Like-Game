@@ -2,6 +2,20 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3293: the Ogre's maul whirl B019 is told by a moment of its own, the data's half (Dec 12, 2026, 12:17 AM MT)
+
+Row O3293 of the keeper (the lead's bb92 (1); the bosses' builder's ask of Dec 11, 11:52 PM MT; floor reader 5's red `tests/lands/la1/maul-whirl-second-tell.test.ts`, not in my store). Branch `agent/pipeline_builder-o3293-whirl`, over O3297's head 64192e43 (the stack: O3277, O3278, O3281, O3297, this).
+
+- THE PLAN: `game-plan/sound/cues.tsv` l.331, "Dread form, the second tell of B4 Twin Charge (1.1 s, between the two runs)": one lane of a card, as B288 (O3278).
+- BEFORE: `attackBeat enemy_la1_siege_breaker_ogre|Twin Charge|tell`, asked at both lanes' tells. AFTER: `bossBeat enemy_la1_siege_breaker_ogre|B019` alone. counts.lines 2183 (as before), bossBeat 143 to 144, attackBeat 613 to 612.
+- RED FIRST: `tests/data/sound-triggers.test.ts`, B019 in the table B288 stands in; the test reads the plan's second wording of the moment (l.297 of the file: the pattern gains "the (first|second) tell of"). 1 failed of 17, then 17 of 17.
+- THE CURE: one `hand` row, `pipeline/sound-triggers.where.tsv` l.179. UNDO: the row out, `node pipeline/data.mjs`.
+- THE MAKER (`tests/sound/gen/pairing-gen.ts`, its owner's YES of 12:01 AM): one row B019 in BY_HAND after B288's, that row alone.
+- THE OTHER HALF is the bosses' builder's: 'B019' said beside 'B288' where the second lane is told. Until it stands the maul whirl plays nowhere, so this head lands WITH his line or after it.
+- MADE ANEW: `src/data/sound-triggers.json`, its provenance, `src/data/MANIFEST.json`; the data set moves. `pipeline/README.md`: B019 in the section of O3277, O3278, O3281.
+- CHECKS: data --check 0; node tests 491 of 491 for the committed tree; tsc 0; vitest of `tests/data`, `tests/sound` and 16 named files of `tests/sim/boss` and `tests/lands/la7`: 190 files, 188 passed; 1,840 tests, 3 failed, 1 todo. The 3: `tests/sound/pairing.test.ts` 2 of 9 on B283 alone (after the maker's row), `tests/sound/owed.test.ts` 1 of 133 (the lines that wait on a sender, B019's among them now).
+- NOT RUN: the whole list, `tests/world`, `tests/ui`, `tests/lands/la1` (not on this seat), stored rides.
+
 ## O3297: the shared entry sound B001 leaves the ten cards the map marks as their own (Dec 11, 2026, 11:59 PM MT)
 
 Row O3297 of the keeper (the lead's pm298 (c); the core math's builder's LAND-7 70, cm224 (4)). Branch `agent/pipeline_builder-o3297-own`, over O3281's head 631d6506 (the stack: O3277, O3278, O3281, this).

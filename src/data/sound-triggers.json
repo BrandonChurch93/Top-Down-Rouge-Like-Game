@@ -33,9 +33,9 @@
       "app.stablePick": 9,
       "app.taskDone": 1,
       "app.weaponRevealed": 1,
-      "attackBeat": 613,
+      "attackBeat": 612,
       "auraEnded": 1,
-      "bossBeat": 143,
+      "bossBeat": 144,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -917,8 +917,8 @@
     ],
     "B019": [
       {
-        "key": "enemy_la1_siege_breaker_ogre|Twin Charge|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la1_siege_breaker_ogre|B019",
+        "trigger": "bossBeat"
       }
     ],
     "B020": [
