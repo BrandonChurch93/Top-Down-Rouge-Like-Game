@@ -1,0 +1,49 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+stdout | tests/world/kit/ui_kit.memory.test.ts > the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132) > together they are loaded at fewer bytes than as cut
+ui kit memory: 5 pictures held over a ride, 3709160 bytes loaded as cut, 370248 at their widest draw, 3338912 fewer
+
+stdout | tests/world/kit/ui_kit.memory.test.ts > two pictures held for the menus that the page draws far smaller than they are cut ship at their widest draw (KIT 159) > together they are loaded at fewer bytes than as cut
+ui kit memory: 2 pictures held for the menus, 4741872 bytes loaded as cut, 1748908 at their widest draw, 2992964 fewer
+
+stdout | tests/world/kit/ui_kit.memory.test.ts > three more pictures held over a ride that the page draws smaller than they are cut ship at their widest draw (KIT 160) > together they are loaded at fewer bytes than as cut
+ui kit memory: 3 pictures more held over a ride, 3169752 bytes loaded as cut, 1682456 at their widest draw, 1487296 fewer
+
+ ❯ tests/world/kit/ui_kit.memory.test.ts (12 tests | 1 failed) 20ms
+   ✓ the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132) (4)
+     ✓ builds with no fault, and the trim names each beside the base by the file its plan reads 4ms
+     ✓ each row says it is trimmed, at the plan's size: no side under its widest draw and less than a px a cut line over it 2ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 2ms
+     ✓ together they are loaded at fewer bytes than as cut 2ms
+   ✓ two pictures held for the menus that the page draws far smaller than they are cut ship at their widest draw (KIT 159) (4)
+     ✓ builds with no fault, and the trim names each beside the base by the file its plan reads 0ms
+     ✓ each row says it is trimmed, at the plan's size: no side under its widest draw and less than a px a cut line over it 1ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 2ms
+     ✓ together they are loaded at fewer bytes than as cut 1ms
+   ❯ three more pictures held over a ride that the page draws smaller than they are cut ship at their widest draw (KIT 160) (4)
+     ✓ builds with no fault, and the trim names each beside the base by the file its plan reads 0ms
+     × each row says it is trimmed, at the plan's size: no side under its widest draw and less than a px a cut line over it 3ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 1ms
+     ✓ together they are loaded at fewer bytes than as cut 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.memory.test.ts > three more pictures held over a ride that the page draws smaller than they are cut ship at their widest draw (KIT 160) > each row says it is trimmed, at the plan's size: no side under its widest draw and less than a px a cut line over it
+AssertionError: panel.parchment.frame: expected 5.618320610687078 to be less than 4
+ ❯ tests/world/kit/ui_kit.memory.test.ts:102:47
+    100|         for (const [side, was, lines] of [[row.size[0], p!.from[0], p!…
+    101|           expect(side, name).toBeGreaterThanOrEqual(was * p!.scale - H…
+    102|           expect(side - was * p!.scale, name).toBeLessThan(lines.lengt…
+       |                                               ^
+    103|           expect(lines[lines.length - 1], name).toEqual([was, side]);
+    104|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  14:22:17
+   Duration  7.68s (import 99%)
+

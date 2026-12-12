@@ -27,6 +27,36 @@ const INDEX = 'trim/trim.json';
 const BYTES_A_PX = 4;
 /** The files the lead's ruling leaves whole by name ("box.block and the iron strip stay whole"), as each ships. */
 const WHOLE = ['kit/box.block.webp', 'kit/section.strip.iron.webp'];
+/** The four card frames of that ruling (KIT 62 and after), as each ships. */
+const CARDS = ['kit/card.frame.dark.png', 'kit/card.frame.default.png', 'kit/card.frame.evolved.webp', 'kit/card.frame.gold.png'];
+/**
+ * THE PLATES WITH A PLAIN RUN (KIT 167; the keeper's row O3095, "a named owner keeps room under the line of the
+ * pictures' memory", laid on the kit's builder Dec 11, 2026; named to the lead in one line the same day, 3:29 PM MT,
+ * before it was begun: "the long plates of the kit's base with a PLAIN run shipped with a short run of 64 px BY CODE
+ * from the record's own px ... by your bound of Dec 6 as it stands"). One picture a commit, red first, each with one
+ * sheet. A plate whose run is one colour along its length loses nothing the eye can find when the painter draws a
+ * short run out: so WHICH plates is held here by a measure of the picture and not by a name alone (`PLAIN_DEV`).
+ */
+const PLAIN = ['kit/header.plate.png', 'kit/banner.save.png', 'kit/button.small.iron.png', 'kit/button.gold.png', 'kit/button.small.gold.png', 'kit/section.pill.png'];
+/**
+ * HOW PLAIN A RUN IS: over the run of the whole picture (between its two caps), row by row and channel by channel
+ * (the colour weighed by its alpha), the mean distance of a px from its row's own mean, of 255. PICK (mine, a figure
+ * of this test and no size of the game): 1. MEASURED Dec 11, 2026 by a probe of mine on the kit as built, with the
+ * row's middle value in place of its mean: the plates named in my line to the lead stand at 0.54 to 0.85; the
+ * grained ones left whole begin at 1.64 (button.disabled), box.block at 3.36, the tall iron strip at 4.40.
+ */
+const PLAIN_DEV = 1;
+/**
+ * The ledger of the pictures' memory (its keeper's; made by `node src/app/doorways/picture-memory.mjs`, never by
+ * this test): a row a picture under public/, with its width and its height in px as the keeper last counted it.
+ * READ ONLY, for one thing: A SHORT RUN TAKES PX OF A PLATE'S LENGTH ALONE. A plate named PLAIN ships as high as the
+ * ledger holds it (KIT 167: the boss's name plate, planned short, came out 106 px high where it had shipped at
+ * 147, for its standing row of the plan was planned anew with it; its caps were cut anew, and the stills showed its
+ * box a px wider in 180 places and its name a px off: 46,000 px by more than 24 levels in the four windows).
+ */
+const LEDGER = 'pipeline/PICTURE-MEMORY.tsv';
+const LEDGER_AT = { path: 1, height: 3 };
+const PUBLIC_UI = 'assets/ui/';
 
 type Sides = { left: number; top: number; right: number; bottom: number };
 type Line = [number, number];
@@ -48,7 +78,36 @@ const block = (img: Img, x0: number, y0: number, x1: number, y1: number): string
   return Buffer.from(out).toString('base64');
 };
 
+/** How plain the run of a whole picture is (`PLAIN_DEV`): the mean distance of a px of its run from its row's mean. */
+const plainOf = (img: Img, caps: [number, number]): number => {
+  let sum = 0, n = 0;
+  const [x0, x1] = [caps[0], img.width - caps[1]];
+  for (let y = 0; y < img.height; y += 1) {
+    for (let c = 0; c < 3; c += 1) {
+      let mean = 0;
+      const at = (x: number): number => { const i = (y * img.width + x) * BYTES_A_PX; return (img.data[i + c]! * img.data[i + 3]!) / 255; };
+      for (let x = x0; x < x1; x += 1) mean += at(x);
+      mean /= x1 - x0;
+      for (let x = x0; x < x1; x += 1) { sum += Math.abs(at(x) - mean); n += 1; }
+    }
+  }
+  return sum / n;
+};
+
 describe('the pictures shipped with a short run', { timeout: READS_MS }, () => {
+  it('are the four card frames and the plates with a plain run, and no other; a plate named for its plain run is a PNG of one row or of rows with the same caps, and its run is plain by measure on the whole picture', () => {
+    expect(short.map(([file]) => file).sort()).toEqual([...CARDS, ...PLAIN].sort());
+    for (const file of PLAIN) {
+      const rows = Object.entries(bare.register.parts).filter(([, r]) => r.file === file);
+      expect(rows.length, `${file} is a picture of the kit`).toBeGreaterThan(0);
+      for (const [name, r] of rows) { expect(r.kind, `${name}: a plate`).toBe('plate'); expect(r.caps, `${name}: the caps of ${rows[0]![0]}`).toEqual(rows[0]![1].caps); }
+      expect(/\.png$/.test(file), `${file}: a PNG, read px for px`).toBe(true);
+      const whole = decodePng(Buffer.from(bare.files.get(file)!), file) as Img;
+      const dev = plainOf(whole, rows[0]![1].caps!);
+      expect(dev, `${file}: how far a px of its run stands from its row's mean, of 255 (${dev.toFixed(3)})`).toBeLessThanOrEqual(PLAIN_DEV);
+    }
+  });
+
   it('are named, each a picture of the base with two ends and a run, its run a whole number of px; the two the ruling leaves whole are not among them', () => {
     expect(short.length).toBeGreaterThan(0);
     expect(made.faults).toEqual([]);
@@ -111,6 +170,15 @@ describe('the pictures shipped with a short run', { timeout: READS_MS }, () => {
           }
         }
       }
+    }
+  });
+
+  it('a plate with a plain run is as high as the ledger of the pictures\' memory holds it: a short run takes px of its length alone', () => {
+    const rows = readFileSync(join(ROOT, LEDGER), 'utf8').split('\n').map((line) => line.split('\t'));
+    for (const file of PLAIN) {
+      const row = rows.find((r) => r[LEDGER_AT.path] === `${PUBLIC_UI}${file}`);
+      expect(row, `${file} is a row of ${LEDGER}`).toBeDefined();
+      expect(sizeOf(made.files.get(file)!, file)[1], `${file}: its height as it ships, against the ledger's`).toBe(Number(row![LEDGER_AT.height]));
     }
   });
 

@@ -1,0 +1,124 @@
+KIT 163, THE RED, written before the cure. Head ef55a95f3bbcb4f2be94e1288525141d28702b6a with tests/world/kit/ui_kit.redrawn.test.ts changed alone (the two named beside the five). Clock: 10:39 AM MT, Dec 11, 2026.
+
+THE MEASURE (node pipeline/art/ui_kit.trim.mjs --where kit/icon.hits_taken.png kit/icon.warning.png, the game's composer; the largest draw of each in a judged window, by Text size):
+  kit/icon.hits_taken.png: the Text size the page opens at: 1.4167 times its cut (1179 x 2556; controller_lost/ctrl_lost_over_overlay_upright_phone)
+  kit/icon.hits_taken.png: Text size 125: 1.7500 times its cut (1179 x 2556; controller_lost/ctrl_lost_over_overlay_upright_phone_t125)
+  kit/icon.hits_taken.png: Text size 150: 2.0417 times its cut (1179 x 2556; controller_lost/ctrl_lost_over_overlay_upright_phone_t150)
+  kit/icon.warning.png: the Text size the page opens at: 1.1667 times its cut (1179 x 2556; resume_panel/boss_note_upright_phone)
+  kit/icon.warning.png: Text size 125: 1.4545 times its cut (1179 x 2556; resume_panel/boss_note_upright_phone_t125)
+  kit/icon.warning.png: Text size 150: 1.7576 times its cut (1179 x 2556; resume_panel/discard_prompt_upright_phone_t150)
+
+THE TEST (npx vitest run tests/world/kit/ui_kit.redrawn.test.ts):
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts (12 tests | 6 failed) 1301ms
+   ❯ the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163) (8)
+     × have a plan, written from the measure: the five the lead names, the two of KIT 163 and no other, each with its kept take 13ms
+     ✓ the kit builds with no fault, with them and without 1ms
+     × each is asked at its widest judged draw and no wider: every stretch between two cuts holds its draw on whole px, and at most a px more 3ms
+     × each ships at the size the plan asks, the made file byte for byte, made of its take: and the index holds the plan as it stands 7ms
+     × each is the same design by measure: one silhouette and one colouring with the record's, from a take of the record's proportions 1ms
+     × every row of them gives its size and its cuts in the made file's px, each cut where the plan lays it, says what the record's row held, and is a working picture 32ms
+     × a track of them ships the mask of its well read on the made picture, of the made picture's size, and its row gives that mask's bounds 1ms
+     ✓ the kit's own script finds every made picture and mask whole, pixel for pixel, where python3 with Pillow answers 1234ms
+   ✓ the three tools of the hand a judged window draws larger than they were cut, made again larger by code (4)
+     ✓ have a plan, written from the measure, of the record's own picture and of no take 2ms
+     ✓ each ships at the size the plan asks, the made file byte for byte, where the record's file shipped before 2ms
+     ✓ each is the record's own design by measure, canvas on canvas, and as sharp at its size as the record's at its own 1ms
+     ✓ every row of them gives its size in the made file's px, is traced to the record's file alone, keeps its ink, and is a working picture 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163) > have a plan, written from the measure: the five the lead names, the two of KIT 163 and no other, each with its kept take
+AssertionError: expected [ 'bar.escape.track', …(4) ] to deeply equal [ 'bar.escape.track', …(6) ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,6 @@
+    "bar.escape.track",
+    "bar.groove.track",
+    "icon.castle",
+    "icon.coin",
+    "icon.crossed_swords",
+-   "icon.hits_taken",
+-   "icon.warning",
+  ]
+
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:100:40
+     98| describe('the pictures a judged window draws larger than they were cut…
+     99|   it('have a plan, written from the measure: the five the lead names, …
+    100|     expect(Object.keys(REDRAW).sort()).toEqual(PAINTED);
+       |                                        ^
+    101|     expect(asked?.redrawn, `${SRC}/${ASKED} holds no plan of them (run…
+    102|     // (KIT 136: and the three made again larger by code of the record…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163) > each is asked at its widest judged draw and no wider: every stretch between two cuts holds its draw on whole px, and at most a px more
+TypeError: Cannot read properties of undefined (reading 'scale')
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:129:16
+    127|     for (const name of PAINTED) {
+    128|       const a = asked!.redrawn![fileOf(name)]!;
+    129|       expect(a.scale, `${name}: a judged window draws it larger than i…
+       |                ^
+    130|       expect(a.widest.window.length > 0 && a.widest.layout.length > 0,…
+    131|       for (const [lines, side] of [[a.x, 0], [a.y, 1]] as [Line[], num…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163) > each ships at the size the plan asks, the made file byte for byte, made of its take: and the index holds the plan as it stands
+TypeError: Cannot convert undefined or null to object
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:153:30
+    151|       const file = fileOf(name);
+    152|       const [a, m] = [asked!.redrawn![file]!, index!.rows[file]!];
+    153|       for (const k of Object.keys(a) as (keyof Asked)[]) if (k !== 'ro…
+       |                              ^
+    154|       const ships = made.files.get(file);
+    155|       expect(ships, `${file} ships`).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163) > each is the same design by measure: one silhouette and one colouring with the record's, from a take of the record's proportions
+TypeError: Cannot read properties of undefined (reading 'same')
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:171:16
+    169|     for (const name of PAINTED) {
+    170|       const m = index!.rows[fileOf(name)]!;
+    171|       expect(m.same.shape, `${name}: the px both draw, of the px eithe…
+       |                ^
+    172|       expect(m.same.colour, `${name}: a channel's mean difference from…
+    173|       expect(Math.abs(m.stretch - 1), `${name}: the take's proportions…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163) > every row of them gives its size and its cuts in the made file's px, each cut where the plan lays it, says what the record's row held, and is a working picture
+TypeError: Cannot read properties of undefined (reading 'size')
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:203:24
+    201|         expect((row as unknown as Record<string, unknown>)[k] === unde…
+    202|       }
+    203|       const [w, h] = a.size;
+       |                        ^
+    204|       expect(row.size, name).toEqual(a.size);
+    205|       expect(row.frame, name).toEqual({ x: 0, y: 0, w, h });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163) > a track of them ships the mask of its well read on the made picture, of the made picture's size, and its row gives that mask's bounds
+TypeError: Cannot read properties of undefined (reading 'mask')
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:245:16
+    243|       const row = parts[name]!;
+    244|       const m = index!.rows[row.file]!;
+    245|       expect(m.mask !== undefined, `${name}: a mask where the record's…
+       |                ^
+    246|       expect(TRACKS.includes(name), name).toBe(m.mask !== undefined);
+    247|       if (!m.mask) { expect(row.well_mask, name).toBeUndefined(); cont…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 6 passed (12)
+   Start at  17:39:16
+   Duration  10.44s (import 86%, tests 13%, transform 1%)
+

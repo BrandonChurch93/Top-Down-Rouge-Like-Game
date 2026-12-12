@@ -1,0 +1,42 @@
+npx vitest run tests/world/kit/ui_kit.short.test.ts, on cbbaf8aec6f9f2f3870882a34c6c6840a7525906 with the red test laid over it, Dec 11, 2026, 5:06 PM MT by the clock after the run.
+What the stills of that pack showed against the pack before it (proof_short.py, boss_bar/bar_giant; the sheet was not kept): the computer 15,589 px differ, 921 by more than 24 levels, the largest 48; the iPad 35,811, 4,422, 228; the upright phone 37,541, 4,322, 229; the sideways phone 41,679, 5,034, 230. node pipeline/art/ui_kit.trim.mjs --where: the plate's box differs in 180 of its 231 places, by a px of its width.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.short.test.ts (6 tests | 1 failed) 364ms
+   ❯ the pictures shipped with a short run (6)
+     ✓ are the four card frames and the plates with a plain run, and no other; a plate named for its plain run is a PNG of one row or of rows with the same caps, and its run is plain by measure on the whole picture 186ms
+     ✓ are named, each a picture of the base with two ends and a run, its run a whole number of px; the two the ruling leaves whole are not among them 5ms
+     ✓ the plan and the index hold each with its ends as the trim lays them and the run between them at no more px than named, across and of a frame down 5ms
+     ✓ each ships at its two ends and its short run: the row gives that size and its cuts in the made file's px, says how many px its run holds, and its ends are the px they were where no window draws them smaller 154ms
+     × a plate with a plain run is as high as the ledger of the pictures' memory holds it: a short run takes px of its length alone 10ms
+     ✓ each loads fewer bytes than it did whole, and the sum of what they give back is said 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.short.test.ts > the pictures shipped with a short run > a plate with a plain run is as high as the ledger of the pictures' memory holds it: a short run takes px of its length alone
+AssertionError: kit/plate.boss_name.png: its height as it ships, against the ledger's: expected 106 to be 147 // Object.is equality
+
+- Expected
++ Received
+
+- 147
++ 106
+
+ ❯ tests/world/kit/ui_kit.short.test.ts:181:111
+    179|       const row = rows.find((r) => r[LEDGER_AT.path] === `${PUBLIC_UI}…
+    180|       expect(row, `${file} is a row of ${LEDGER}`).toBeDefined();
+    181|       expect(sizeOf(made.files.get(file)!, file)[1], `${file}: its hei…
+       |                                                                                                               ^
+    182|     }
+    183|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  00:05:35
+   Duration  5.95s (import 92%, tests 6%, transform 1%)
+
