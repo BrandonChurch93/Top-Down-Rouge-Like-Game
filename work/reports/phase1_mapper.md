@@ -1,5 +1,35 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 10:50 AM MT, Dec 12: the fetch of 02dfdff0 for the landing rev; picks 1341 to 1347; four lots in; rows O3370, O3371 reserved
+
+No rev in this entry: rev 312 of `work/OWED.md`, THE LANDING REV OF THE EIGHTH ROUND (T68), is NOT DONE (its sweep is measured standalone, its store and page are not made; not pushed, not handed in). The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN. Free 10,580 MB (MEASURED, `df`). Every count of a lot below is STATED by the seat named; I rode nothing.
+
+THE FETCH (MEASURED): by the prober's form and his GO (his mails of 10:34:36 and 10:37:11 AM), once, alone, 10:37:24 to 10:37:27 AM MT, exit 0: the commit `02dfdff035c829feb1a1b9021385ca3a125d15e6` by its full sha, commits and trees alone, no blob, no ref moved; one new pack, the store's packs 1,598,558 to 1,601,796 KB; wrapper md5 44ed06f2, log md5 656ea55f, both sent to the prober whole. After it, by his line: reads alone (rev-list, merge-base --is-ancestor, ls-tree), under the flag; no checkout, no merge, no blob of that tree.
+
+WHAT THE READS GIVE (MEASURED, my store, 10:37 to 10:42 AM MT): 02dfdff0's parents are `e6621f0fdf6f2c4562263d43346b18fddb1ead77` and `49aa5307fb154a2b8dd801dd9909d5062e36b338` (whose parent is 955c0298); its tree 96936bf2; 1,203 commits in e6621f0f..02dfdff0; 81,064 paths against 80,348 (732 new, 16 gone, 276 new `tests/**.test.ts`; 1,134 paths differ). Of rev 311's 1,317 open rows 483 name a sha that these 1,203 hold (nothing 329, the lead 75, another owner 51, Brandon 11, not owed 9, the phase 8); in 97 of them the row's own cell (the head of its detail) names one (nothing 68, the lead 22, another owner 5, not owed 1, the phase 1). A name in a row is not a close: by the lead's kp49 and pm288 (9) each is read first.
+
+LOTS IN since 10:32 AM (each saved whole, a digest line each in my ledger; all for rev 312):
+- ACI (floor reader 4): the floors' builder's second blind reading for O2869: C best in all three lots, then A, B, D; none wholly clean.
+- ACJ (floor reader 8): of his 16 compares against 02dfdff0 UNDER 4, NOT UNDER 12; of 13 closes 12 sound, one doubt (O69, the same thing as open O3360 by his word and mine).
+- ACL (the enemies' builder): of his 27 rows 18 built under his head f80c9c4a (not under 02dfdff0 by the prober), 1 on d07176aa, 1 that closes on a test of e6621f0f by his reading (O575, not ridden), 6 that wait, O3259 as built.
+- 1343 (floor reader 4, blind, twelve stills of the tougher Ogre-Knight): names neither the smear (O3367) nor the rim's step (O3368); faults a gold line round the body, no shade seen, a gold fleck in the gap between arm and belly.
+- ABX (2) (floor reader 1, the built page of e6621f0f, a new save, six sessions): SEEN STILL 7 (O2911, O2954 in the Defeat's half, O2968, O3316, O2552 in part, O3099 live in 1 of 3 walks, O3112), NOT REACHED 2 (O2577, O3007), no word 1 (O3313); a side find that is open row O2969's thing.
+- ACM (the sample mapper, 23 rows by reads of e6621f0f and his eight stored rides): met as a moment 7, no 13, unknown 3; O3360's two test paths stand under `tests/ui/binders/`.
+- The giants' painter (pick 1335): O3363 no red built, waits on the lead's ruling; O3327 on 183d56d6, O3330 on 94313498, both heads not main. The bodies' builder (pick 1334, 1342): O3229 handed in on 867b058d; O3353 handed in at 6:31 AM on 2e01f6c8 (my row was stale); none of his rows on nothing holds a build; all wait on the lead's ninth list or his look. The scaffold's builder (cure lot O2941): the read done, nothing built yet. The scene's builder: O2577's app half c5348b61 has a head ea76da5f; MEASURED by me both lie under 02dfdff0.
+
+PICKS, each with its reason (the plan line of each: the lead's pm273 (6), pm303, RULE 24 (1); kp49 for the landing):
+- 1341 LOT ACO, floor reader 3. (Dealt before the fetch; see the ledger.)
+- 1342 the bodies' builder: O3367, O3368 laid as his pick (nothing built); his next rows named. 1343 the fresh eye for them is floor reader 4, blind, the stills sent by the builder with no word of what is looked for. Reason: a builder's own "not seen at 100 percent" is not a second seat.
+- 1344 LOT ACQ, floor reader 4: the 31 rows under the lead whose wait names a landing and whose sha the eighth brought under main. 1345 LOT ACR, floor reader 8: the 68 rows on nothing whose own cell names a landed sha. Reason: kp49, a row is landed only when the head that holds its cure is under main; my sweep says where a sha lies, a reader says whether it is the cure. Reads alone, close none.
+- 1346 LOT ACS, floor reader 1: a play on the built page of 02dfdff0, on the prober's line for his seat, of seven marked rows whose own cell names a landed sha (O1054, O2911, O2954, O2979, O3249, O3261, O3313), three he saw standing (O3316, O3112, O3099) and O2968 with O2969. Reason: the first ten minutes outrank; a landed sha is a cure only when the page shows it.
+- 1347 LOT ACT, the sample mapper: the 51 rows on another owner that name a landed sha: landed whole, in part, not, unknown; n of 8 rides.
+- O2969 (no mark) seen on a new save's road after a Defeat: asked of the lead, my pick the mark as O2968 carries it. O2577, O3007 not reached on Level 1 and O1280 NO by two seats: my pick, named to the lead, the three lose the mark and not the row (his pm190, pm311).
+- The stall pause floor reader 1 met on the iPad's live page at tick 211: no row until a second seat meets it without a driver. Reason: its cause is not measured and may be the driver's.
+- NUMBERS RESERVED for rev 312: O3370 (a gold fleck where a gap of a tougher body is narrower than the rim's two sides; the bodies' builder's own, a build, red first over 890b39b7; the ledger and store read under fleck, gap, LR175, gold rim: no row; closed O971 is the rim's width), O3371 (the same blind eye's two other finds, the rim sinking into the palest floor and no shade seen, as one row under the lead for the look sample, UNKNOWN whether meant). O3367 and O3368 leave "nothing" for the look sample (pm274), closed by nothing.
+- The bodies' builder named to the lead at 10:44 AM as a seat with no row (pm185); since 10:48 AM O3370 is his row.
+
+NOT DONE: rev 312 itself; the answers of lots ABI, ACB, ACG, ACN, ACO, ACQ, ACR, ACS, ACT, pick 1333; O2733 against the two ledger lines; lent and not yet dealt: O2835, O2902, O2762.
+
 ## 10:32 AM MT, Dec 12: OWED rev 311 pushed and handed in (62ec0e2a); picks 1327 to 1340; main moved to 02dfdff0
 
 OWED REV 311: `62ec0e2a48df95c853b67e2dead46acf15a900b7` on `agent/phase2-map`, over rev 310 `7487ed84`; pushed and read back at origin 10:25 AM MT (MEASURED, `git ls-remote`); handed in to the lead by its full sha at 10:25 AM. It moves `work/OWED.md` and `work/OWED-LEFT.md` alone. The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN (the lead: no whole run for a rev of the list alone). Free 10,610 MB (MEASURED).
