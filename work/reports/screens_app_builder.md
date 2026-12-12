@@ -1,3 +1,29 @@
+## Dec 12, 2026, 2:59 PM MT. The thing in focus is the thing picked: the build, the hostcheck and the whole page check at 26d4ad19
+
+MEASURED on the page built from 26d4ad19561ae177f33479b38f62db0bf045d08b (c2f61a0e's tree and the record over it; 1:57 to
+2:59 PM MT; logs in scratch /tmp/t60/tips/wp5/): build 0; hostcheck PASS; THE WHOLE PAGE CHECK 922 PASS, 0 FAIL, exit 0
+(43 STALLS said); hand-show 14 PASS, hand-page 12, hand-finger 24, the lock tip's hover 5, the plinth's turn 112, the
+wheel's rest 5, the Pause by keys 28, each exit 0 at its first ride.
+NOT MEASURED: the four screens' detail under the focus ON THE BUILT PAGE by a check of its own (the tests ride the
+page's own reader of the keys and of the controller under Node; no page check walks the Store or the Upgrades by keys
+that I know of). NOT RUN: the quick list, npm test, tests/capture.
+
+SAID FOR OTHERS SINCE THE BLOCK BELOW:
+- O2936, the prober's ask of 2:23 PM: a clause of my tests/app/settings-rows.test.ts (l.158 to l.179) held my old pick
+  (the reduced Flashing written into the store once) and turns red under floor reader 4's cure. TURNED by me as a diff
+  against blob 12928265 (md5 7b4ec0af2771c11ba09c25c3937504ac), made outside my tree, given to the prober at 2:27 PM;
+  floor reader 4 read it at 2:29 PM as holding, line by line. NOT RIDDEN by me. E lays it with the cure.
+- E, O65 with O470 (2): 87e9b6ad0d747d00ea74ea1ab5ec5e13994834ff READ whole; right by read but ONE FAULT READ, not
+  measured: between the row's own states the row leaves the picture (and a focus on it would be thrown). E measures it
+  and cures it over 87e9b6ad. THE LOT IS NOT WHOLE until then.
+- G2, his join of 02dfdff0: one line of `underBanner` (src/app/leave-banner.ts) lent at 1:53 PM; one line each of
+  tests/app/dead-press.test.ts, paused-reason-press.test.ts and restart-uses-account.test.ts lent at 2:47 PM.
+- G3, O3322: the cure of `judge` in tests/ui/fit/measure.ts lent at 2:28 PM (the last two words glued as the record glues).
+- the scene builder, O893: the one call of src/app/world.ts lent at 2:34 PM.
+- the keeper's LOT AFF, 2:55 PM: O3110, O3189, O3225, O3198, O3185, O2936, O3174, O2258 each said LENT.
+- the capture builder's red of 2:12 PM (a Settings moment with no row in the names file) is of ceb5ff6b's tree alone:
+  02dfdff0 holds the row and the file (two reads of the API, 2:13 PM), my line holds neither.
+
 ## Dec 12, 2026, 1:57 PM MT. O3264, O3268, O3271, O3272, O3237: the thing in focus is the thing picked, on four screens of the menus
 
 Branch agent/screens-focus-picks, over 08c45b19 (agent/screens-o3226), which is over e6621f0fdf6f2c4562263d43346b18fddb1ead77
