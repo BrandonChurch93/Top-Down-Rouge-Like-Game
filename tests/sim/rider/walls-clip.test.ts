@@ -248,11 +248,22 @@ describe('a clipped shape no wall can cut within his reach counts whole: it is r
   /** The asking, and how often it asked the field for its solids. */
   function asked(f: Fixture): { out: ReturnType<typeof wayOut>; calls: number } {
     let calls = 0;
-    f.ctx.modules.field.solidsNear = (state) => {
+    // The watch is taken off where it was laid (row O3282 of the keeper's list): a fixture's field is the
+    // one module every fixture of the run holds, and a watch left on it would answer, and count, for
+    // whatever asks next. The field is left as it was found: its own `solidsNear`, or none.
+    const field = f.ctx.modules.field;
+    const had = Object.hasOwn(field, 'solidsNear');
+    const own = field.solidsNear;
+    field.solidsNear = (state) => {
       calls += 1;
       return [...solidsOf(state)];
     };
-    return { out: wayOut(f.state, f.ctx, []), calls };
+    try {
+      return { out: wayOut(f.state, f.ctx, []), calls };
+    } finally {
+      if (had) field.solidsNear = own;
+      else delete field.solidsNear;
+    }
   }
   /** The disk of `behind` floods all ground: with no key the probe is not ridden. That is the measure. */
   const bare = (shadow: Shadow): number => {
