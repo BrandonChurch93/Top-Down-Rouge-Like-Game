@@ -1,5 +1,60 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 160: A MOVER BY THE RULE, NO STORED RIDE MOVED BY IT. ROW O3200: A RISE AGAIN IN THE LOOP OF A SHATTER ENDS ITS CALM (LAND 6, CRACKED STEP PLATES)
+
+WRITTEN 5:29 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3200: this record's
+commit (the cure) over e65ca699f71e55d4f729ef30c560f0ffd5ce0311 (the failing test, alone) over
+03c17d88af54e21e779f8bac6ba41261ab6cbcc7 (J 159, my one head, main c8fa7029 under it). Never rebased, never
+forced. A head of its own, as the lead's bb83 orders.
+
+### THE FAULT (the cards and chests builder's reading of cd99542b, 4:31 PM; the keeper's row O3200)
+
+A shatter sets `calm` in src/sim/boss/breaker-la6.ts; `looped`, called at the loop's opening alone, ends
+it; `rose` left it. So after a shatter in a loop that a Rise again cut short, the Charge of the loop begun
+anew laid its crack cold: no burning, no mark, no hiss. It was so before O3173 too.
+
+### THE PLAN'S LINES
+
+LA6-ashen-citadel.md l.29: "while cooling any active floor cracks for the rest of that loop".
+ENEMIES-bosses.md l.196: the boss "starts its loop again from the first attack". The loop begun at the rise
+is a new loop: the calm ends with the loop the rise cut short. MY READING, decided by me as bb83 gives it.
+
+### WHAT A PLAYER SEES
+
+The knight baits the column onto a cooled plate, the armour breaks, and he dies in that stagger and rises.
+Before: the Behemoth's next Magma Rush left a grey, cold lane, a free plate with no hot time to wait out.
+Now: that Rush leaves a striped burning crack for its whole hot time, as every first Rush of a loop does.
+
+### THE CURE
+
+One line: `rose` sets `calm` false. Nothing else of the signature moves.
+
+### MEASURED
+
+- RED first (e65ca699): tests/sim/boss/breaker-la6.test.ts, the new test, 1 failed of 23 (expected true to
+  be false). With that one line of the test taken out, still red: the new crack has no mark (expected
+  undefined to be 'live'). So the cold crack is measured, not read alone. The test was laid back after.
+- GREEN: breaker-la6 23 passed; with breaker-la6-seam-edges and cracked-step-plates-can-do, 3 files, 55.
+- tests/sim/boss whole and tests/sound, 448 files: 443 passed, 5 skipped, none failed; 7,642 tests passed,
+  131 skipped, 7 todo.
+- tsc --noEmit: ended 0, no line. skips: PASS.
+- Main's 23 stored rides: 20 equal, 3 differ, the same three as on the head under it (J 157: the judged
+  rides of level 8 of Land 1, by J 134). This change moves none.
+
+### A MOVER BY THE RULE
+
+A ride of Land 6 in which the knight rises again after a shatter and before that loop's opening plays
+otherwise. None of the 23 stored rides is such a ride (Lands 1 and 7).
+
+### PICKS OF MY OWN (rule 24)
+
+- The test plays the shatter on the real loop, then calls the boss's rest as the Rise again (the frame's
+  own door, as the other tests of the file do), not the real rider's death. To undo: none needed.
+
+### FILES OF ANOTHER HAND
+
+None changed.
+
 ## J 162: ROW O3177: THE RIDE OF EVERY NPM TEST IN tests/sim/boss/six-rides.test.ts SEEKS ITS SEED; IT WAS RED WHERE THE VIEW ROW IS TURNED, ON A TREE WITH NO FAULT. A TEST AND A RECORD ALONE
 
 WRITTEN 6:43 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3177: this record's

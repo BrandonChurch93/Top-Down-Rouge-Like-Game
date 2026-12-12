@@ -203,10 +203,13 @@ export function crackedStepPlates(): BreakerSignature {
       // on the clock of lingering ground is lingering ground; the plan keeps it and takes only its hurt, for
       // the safety window". The frame's rest leaves their marks live (index.ts, `lingers`); the rider turns
       // their Grazes away in the window. The Smash that was told is spent, so no plate is marked by it.
+      // The calm of a shatter ends too (the keeper's row O3200): it holds "for the rest of that loop" (l.29),
+      // and the boss "starts its loop again from the first attack" (ENEMIES-bosses.md l.196), a new loop.
       rose(_state, _ctx, fight) {
         const own = platesOwn(fight);
         own.lane = null;
         own.broke = false;
+        own.calm = false;
         for (const c of own.cracks) c.flash = false;
       },
       // What the boss made leaves the field with it (ENEMIES-bosses.md l.111): the frame spends every mark;

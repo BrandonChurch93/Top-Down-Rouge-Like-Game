@@ -489,6 +489,31 @@ describe('Cracked Step Plates: what ends it', () => {
     expect(h.phase).toBe('spent');
   });
 
+  // The keeper's row O3200 (the cards and chests builder's reading of Dec 11, 2026, 4:31 PM MT): a shatter
+  // cools the active cracks "for the rest of that loop" (LA6-ashen-citadel.md l.29), and at a Rise again the
+  // boss "starts its loop again from the first attack" (ENEMIES-bosses.md l.196): the loop begun at the rise
+  // is a new loop, and the calm of the shatter ends with the loop the rise cut short.
+  it('a Rise again in the loop of a shatter ends its calm: the Charge of the loop begun anew leaves a crack that burns its whole hot time', () => {
+    const f = behemoth();
+    secondSmash(f, (c) => middle(c));
+    untilPhase(f, 'recovery', 'smash');
+    expect(platesOwn(f.state.boss!).calm).toBe(true);
+    const loop = own(f).loop;
+    boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
+    expect(platesOwn(f.state.boss!).calm).toBe(false);
+    const before = cracks(f).length;
+    runCharge(f);
+    // The Charge is the first of the loop the rise began: no opening lay between the shatter and it.
+    expect(own(f).loop).toBe(loop);
+    expect(cracks(f)).toHaveLength(before + 1);
+    const c = cracks(f)[before]!;
+    const h = hazardOf(f, c);
+    expect(h?.phase).toBe('live');
+    expect(c.hotUntil - f.state.clock.tick).toBe(T(f, 'behemoth.crack_hot_s'));
+    expect(c.cooledAt - c.hotUntil).toBe(T(f, 'behemoth.plate_cool_s'));
+    expect(burning(f)).toEqual([h]);
+  });
+
   it('the cracks and the plates leave the field with the Behemoth', () => {
     const f = behemoth();
     runCharge(f);
