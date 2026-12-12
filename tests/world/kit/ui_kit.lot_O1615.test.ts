@@ -89,7 +89,8 @@ import { FAMILY, ROOT, WINDOWS, WITHIN_PX } from './lay_measure.mjs';
 /** Every test here decodes pictures: the named limit of a test that does (the lead's rule of Dec 4, 2026). */
 const READS_MS = 60_000;
 /** The drawing of ONE Text size before the tests: two runs of the stills tool, one after the other, each the four
- * windows. A RUN OF THE TOOL WAITS ITS TURN (stills_turn.mjs: two runs at one time on a seat), so the limit of a
+ * windows. A RUN OF THE TOOL WAITS ITS TURN (stills_turn.mjs; SINCE KIT 173 ONE RUN AT A TIME ON A SEAT, the
+ * keeper's row O3308, so no file of the folder draws beside this one's runs any more), so the limit of a
  * size is the one the folder's other files that draw give themselves: it holds the wait behind their drawing as
  * well as this file's own. MEASURED Dec 11, 2026, alone, the two runs at one time: one size, 167 cells, this file
  * whole in 508.08 s (10:11 PM MT); three sizes, 487 cells, in 1513.38 s (10:22 PM MT). */

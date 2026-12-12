@@ -104,10 +104,15 @@ const READS_MS = 60_000;
  * (u), (v) and (w) and their four moments at the largest Text size: this file whole in 530,285 ms beside the 40
  * other files of the kit's list (it was about 400,000 before them). Twice that and more, so a slower machine or a
  * whole run beside it is no red of time.
- * SINCE KIT 150 A RUN OF THE TOOL WAITS ITS TURN (stills_turn.mjs: two runs at one time on a seat), so this limit
- * holds the wait behind the four other files of the folder that draw as well as the drawing: the five files' own
- * drawing, one after another, is the most a file can wait. */
-const DRAWS_MS = 2_400_000;
+ * SINCE KIT 150 A RUN OF THE TOOL WAITS ITS TURN, AND SINCE KIT 173 ONE RUN DRAWS AT A TIME ON A SEAT (stills_turn.mjs,
+ * `TURNS`; the keeper's row O3308): where this file asks two runs at once the second waits for the first. So this
+ * limit holds the wait behind the five other files of the folder that draw as well as the drawing: the six files'
+ * own runs, one after another, are the most a file can wait. A BOUND RECKONED, NOT MEASURED: what four of the six
+ * took alone with their two runs abreast (the lay test 568 s on another seat, STATED by its rider; rows O1922
+ * 234 s, O1921 121 s, O1794 107 s, MEASURED) taken twice, and the two that already drew one run after the other
+ * (33 s; row O1615 1,716 s): 3,809 s at most. The limit is 1.9 times that. What the list measured is in the kit's
+ * report (work/reports/kit_builder.md, KIT 173). */
+const DRAWS_MS = 7_200_000;
 /** The most bytes that may stand in the folder of the stills at one time (KIT 144, row O2862). A figure of this
  * test's own and none of the game: 256 MiB. The folder held 777 MB on Dec 6 and 704 MB on Dec 10 by two readers'
  * measures, all the stills until the last row was measured. MEASURED Dec 10, 2026, alone, by `du -sb` of the folder

@@ -12,6 +12,12 @@
 // turn held waits. A turn whose holder is gone is free. The turn is given back when the run ends, however it ends.
 // The four files' limit for their drawing is raised with it: a file may now wait for the three others.
 //
+// KIT 173 (the keeper's row O3308): ONE RUN AT A TIME. Two runs of the tool at one time did not paint every px
+// alike (MEASURED in the stills of row O1615's test, Dec 11, 2026; cause UNKNOWN), and the lead's rule of Dec 12,
+// 2026 (pr136, pr137) lets no seat start two by its own commands. The files of this folder ask two at once; the
+// turn now makes the second wait: `TURNS` is one. THE RED BEFORE: assets-src/ui-kit/red/, "KIT 173 two draws asked
+// at one time are two alive with TURNS 2, the turn's own test red on 5ea1327d, before the cure.txt".
+//
 // Held here: the turns by their own module, in a folder of this test's own, with no browser and no picture; and
 // that the tool takes its turn before it serves or launches, read in its source.
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
@@ -30,6 +36,12 @@ const LOOK_MS = 5;
 const LOOKS = 12;
 /** A process number no process of the seat has: over the largest the kernel gives (4,194,304). */
 const NOBODY = 4_194_305;
+
+/** How many runs of the tool may be alive at one time on a seat: one (the lead's pr136 and pr137 of Dec 12, 2026,
+ * on the keeper's row O3308). */
+const ALONE = 1;
+/** The two draws a file of this folder asks at one time: its stills with their words and without. */
+const PAIR = [0, 1];
 
 type Turn = { slot: string; release: () => void };
 type Ask = { dir: string; turns?: number; pid?: number; waitMs?: number; alive?: (pid: number) => boolean; atExit?: boolean };
@@ -61,6 +73,28 @@ describe('the stills tool takes its turn: no more runs of it at one time than th
     const late = await waiting;
     expect(late.slot).toBe(held[0]!.slot);
     for (const t of [...held.slice(1), late]) t.release();
+    expect(readdirSync(dir)).toEqual([]);
+  });
+
+  it('two draws asked at one time are never two alive: the second goes when the first has ended (O3308)', async () => {
+    // As a file of this folder asks it: `Promise.all` of two draws, each a run of the tool that takes its turn by
+    // the seat's own number (no `turns` named here). What a run does while it holds its turn stands in as a sleep.
+    const dir = fresh();
+    let alive = 0;
+    let most = 0;
+    const ends: number[] = [];
+    const draw = async (n: number): Promise<void> => {
+      const turn = await take({ dir, waitMs: LOOK_MS, atExit: false });
+      alive += 1;
+      most = Math.max(most, alive);
+      await sleep(LOOK_MS * LOOKS);
+      alive -= 1;
+      ends.push(n);
+      turn.release();
+    };
+    await Promise.all(PAIR.map(draw));
+    expect(most, 'two runs of the stills tool were alive at one time').toBe(ALONE);
+    expect([...ends].sort()).toEqual(PAIR);
     expect(readdirSync(dir)).toEqual([]);
   });
 

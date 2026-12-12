@@ -32,10 +32,15 @@ import { ROOT } from './lay_measure.mjs';
 const READS_MS = 60_000;
 /** The drawing before the tests rides the page in a browser (the same rule: "at least 240,000 for a test that rides
  * the real loop"): two runs of the stills tool, one after the other. MEASURED Dec 10, 2026, alone: 33,083 ms.
- * SINCE KIT 150 A RUN OF THE TOOL WAITS ITS TURN (stills_turn.mjs: two runs at one time on a seat), so this limit
- * holds the wait behind the four other files of the folder that draw as well as the drawing: the five files' own
- * drawing, one after another, is the most a file can wait. */
-const RIDES_MS = 2_400_000;
+ * SINCE KIT 150 A RUN OF THE TOOL WAITS ITS TURN, AND SINCE KIT 173 ONE RUN DRAWS AT A TIME ON A SEAT (stills_turn.mjs,
+ * `TURNS`; the keeper's row O3308): where this file asks two runs at once the second waits for the first. So this
+ * limit holds the wait behind the five other files of the folder that draw as well as the drawing: the six files'
+ * own runs, one after another, are the most a file can wait. A BOUND RECKONED, NOT MEASURED: what four of the six
+ * took alone with their two runs abreast (the lay test 568 s on another seat, STATED by its rider; rows O1922
+ * 234 s, O1921 121 s, O1794 107 s, MEASURED) taken twice, and the two that already drew one run after the other
+ * (33 s; row O1615 1,716 s): 3,809 s at most. The limit is 1.9 times that. What the list measured is in the kit's
+ * report (work/reports/kit_builder.md, KIT 173). */
+const RIDES_MS = 7_200_000;
 const LAYOUTS = 'src/ui/layouts';
 const TOOL = join('tests', 'world', 'kit', 'stills.mjs');
 /** Where the stills are drawn: under out/work (git ignores it), a folder of this file's own, gone after. */
