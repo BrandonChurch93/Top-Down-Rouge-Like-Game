@@ -46,6 +46,17 @@ const PLAIN = ['kit/header.plate.png', 'kit/banner.save.png', 'kit/button.small.
  * grained ones left whole begin at 1.64 (button.disabled), box.block at 3.36, the tall iron strip at 4.40.
  */
 const PLAIN_DEV = 1;
+/**
+ * The ledger of the pictures' memory (its keeper's; made by `node src/app/doorways/picture-memory.mjs`, never by
+ * this test): a row a picture under public/, with its width and its height in px as the keeper last counted it.
+ * READ ONLY, for one thing: A SHORT RUN TAKES PX OF A PLATE'S LENGTH ALONE. A plate named PLAIN ships as high as the
+ * ledger holds it (KIT 167: the boss's name plate, planned short, came out 106 px high where it had shipped at
+ * 147, for its standing row of the plan was planned anew with it; its caps were cut anew, and the stills showed its
+ * box a px wider in 180 places and its name a px off: 46,000 px by more than 24 levels in the four windows).
+ */
+const LEDGER = 'pipeline/PICTURE-MEMORY.tsv';
+const LEDGER_AT = { path: 1, height: 3 };
+const PUBLIC_UI = 'assets/ui/';
 
 type Sides = { left: number; top: number; right: number; bottom: number };
 type Line = [number, number];
@@ -159,6 +170,15 @@ describe('the pictures shipped with a short run', { timeout: READS_MS }, () => {
           }
         }
       }
+    }
+  });
+
+  it('a plate with a plain run is as high as the ledger of the pictures\' memory holds it: a short run takes px of its length alone', () => {
+    const rows = readFileSync(join(ROOT, LEDGER), 'utf8').split('\n').map((line) => line.split('\t'));
+    for (const file of PLAIN) {
+      const row = rows.find((r) => r[LEDGER_AT.path] === `${PUBLIC_UI}${file}`);
+      expect(row, `${file} is a row of ${LEDGER}`).toBeDefined();
+      expect(sizeOf(made.files.get(file)!, file)[1], `${file}: its height as it ships, against the ledger's`).toBe(Number(row![LEDGER_AT.height]));
     }
   });
 
