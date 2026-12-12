@@ -15,6 +15,7 @@ import { describe, expect, it } from 'vitest';
 import type { WorldSink } from '../../../src/contracts/world';
 import { planTable, settingNumber, settingWord } from '../../../src/data/index';
 import { edgeAndShadow } from '../../../src/world/bodies/plan';
+import { PACK, installEffects } from '../../../src/world/effects/index';
 import { REDUCE_MOTION } from '../../../src/world/effects/rings';
 import { dangerPalette } from '../../../src/world/marks/numbers';
 import {
@@ -211,12 +212,12 @@ describe('the Outrider\'s pennant and the gold ribbon to the standard (O3222)', 
     for (const p of a.parts) { expect(p.alpha).toBe(1); for (const n of [p.x, p.y, p.sx, p.sy, p.rot]) expect(Number.isFinite(n)).toBe(true); }
   });
 
-  it('NO LENGTH, NO RIBBON: where the two ties stand on one point, or a place is no number, no ribbon is laid and nothing that is no number', () => {
-    for (const item of [{ ...RIDER, x2: RIDER.x, y2: RIDER.y }, { ...RIDER, x2: Number.NaN, y2: 3 }]) {
-      const { parts } = lay(outriderRibbon(), { ...item, t: 0 });
-      expect(gold(parts).length).toBe(0);
-      for (const p of parts) for (const n of [p.x, p.y, p.sx, p.sy, p.rot]) expect(Number.isFinite(n)).toBe(true);
-    }
+  it('NO LENGTH, NO RIBBON: where the two ties stand on one point no ribbon is laid, the pennant stands, and nothing laid is no number; where a place is no number nothing is laid at all', () => {
+    const { parts } = lay(outriderRibbon(), { ...RIDER, x2: RIDER.x, y2: RIDER.y, t: 0 });
+    expect(gold(parts).length).toBe(0);
+    expect(parts.filter((p) => p.shape === 'tri').length).toBeGreaterThan(0);
+    for (const p of parts) for (const n of [p.x, p.y, p.sx, p.sy, p.rot]) expect(Number.isFinite(n)).toBe(true);
+    expect(lay(outriderRibbon(), { ...RIDER, x2: Number.NaN, y2: 3, t: 0 }).parts.length).toBe(0);
   });
 
   it('UNDER REDUCE MOTION THE SETTLE IS A STILL CHANGE: with the bit, a ribbon part settled is laid as it sags, and a taut one taut', () => {
@@ -277,6 +278,27 @@ describe('the Outrider\'s pennant and the gold ribbon to the standard (O3222)', 
     for (let i = 0; i < later.length; i++) {
       expect(later[i]!.x).toBe(first[i]!.x); expect(later[i]!.y).toBe(first[i]!.y); expect(later[i]!.rot).toBe(first[i]!.rot);
       expect(later[i]!.alpha).toBeLessThan(first[i]!.alpha);
+    }
+  });
+
+  it('THE DOOR (src/world/effects/index.ts, laid by the folder owner\'s yes of Dec 11, 2026, 7:15 and 7:20 PM MT): it answers both looks of the kind burst in the pack every land shares, for every state; and neither lays a part for an item without x2, y2', () => {
+    const named: { pack: string; kind: string; look: string; state: string; painter: Painter }[] = [];
+    installEffects({
+      paint: (pack: unknown, kind: unknown, look: unknown, state: unknown, painter: unknown) => { named.push({ pack: String(pack), kind: String(kind), look: String(look), state: String(state), painter: painter as Painter }); },
+      frameInfo: () => null,
+      ANY: '*',
+    } as never);
+    for (const look of [RIBBON_LOOK, SNAP_LOOK]) {
+      const lines = named.filter((n) => n.kind === OUTRIDER_KIND && n.look === look);
+      expect(lines.length, look).toBe(1);
+      expect(lines[0].pack, look).toBe(PACK);
+      expect(lines[0].state, look).toBe('*');
+      // the door's painter is this file's: a whole item is laid, and one without the standard's foot is not
+      expect(lay(lines[0].painter, { ...ITEM, t: 0.5 }).parts.length, look).toBeGreaterThan(0);
+      for (const lost of [{ x2: undefined, y2: undefined }, { x2: Number.NaN, y2: Number.NaN }, { x2: undefined, y2: 3 }, { x2: 2, y2: undefined }]) {
+        const got = lay(lines[0].painter, { ...RIDER, ...lost, t: 0.5 } as never);
+        expect(got.parts.length + got.other, `${look} ${JSON.stringify(lost)}`).toBe(0);
+      }
     }
   });
 

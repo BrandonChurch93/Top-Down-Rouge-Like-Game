@@ -160,7 +160,9 @@ function piecesOf(long: number, facts: OutriderFacts): number {
 export function outriderRibbon(facts: OutriderFacts = outriderFacts()): (item: OutriderItem, sink: WorldSink) => void {
   const p = paints();
   return (item, sink): void => {
+    // an item that is not whole lays nothing: no pennant without the place of its standard
     if (!Number.isFinite(item.x) || !Number.isFinite(item.y) || !Number.isFinite(item.size)) return;
+    if (!Number.isFinite(item.x2) || !Number.isFinite(item.y2)) return;
     const ties = outriderTies(item);
     const S = ties.standard, P = ties.pennant;
     const dx = P.x - S.x, dy = P.y - S.y;
@@ -188,7 +190,7 @@ export function outriderRibbon(facts: OutriderFacts = outriderFacts()): (item: O
       for (const q of pieces) sink.add('box', q.x, q.y, q.len, facts.ribbonL, q.rot, p.gold, 1);
     }
     // The pennant: its staff, a bar across the staff's top, and the cloth hung from the bar, its point down.
-    // It is laid with or without a ribbon: an item whose standard's foot is no number still carries its pennant.
+    // It stands where the ribbon has no length too (the Outrider on the standard's foot).
     // A first form, a cloth flying level from the staff's top away from the standard, stood in the ribbon's own
     // line at its end and the two read as one arrow from the Khan (kit/FAULTS.md, one thing reads as another)
     // on the painter's first sheet of Dec 11, 2026, and was dropped for this one. A `tri` is as long as its first
