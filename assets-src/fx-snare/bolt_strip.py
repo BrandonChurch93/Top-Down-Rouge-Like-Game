@@ -29,15 +29,21 @@ tick of one snap as the game draws it and measures the bolt on the stills.
       no still was drawn with a stand-in; every still is of that replay as recorded, of one view with its twin,
       the twin alone muted; the knight stands where the scan puts him (one ride); on every tick the rules list
       the bolt the cut WITH differs from its twin, and no two cuts WITH of the strip are equal pixel for pixel.
+      A STILL OF THIS PAGE IS DRAWN AT THE TICK'S START (the share 0 of the tick: still.mjs, its stills of a
+      tick; the facts of each say `share`): what moves, the camera too, stands where it stood a step before. So
+      a thing that stands still in the world (the bolt, a snare) is DRAWN at its stated place seen through the
+      view of the step before: every place below is taken so.
       MEASURED on each still, on the bolt's own part (read from the drawn picture, not from the state): the
-      pixels in which the still differs from its twin by more than SEEN of 255, their sum of change as a share of
-      the strongest tick's, the greatest change; the box of those pixels against the box as laid (how far past
-      it, 0 wanted), and its middle across against the stated place, beside the camera's own step of that tick.
+      pixels in which the still differs from its twin by more than SEEN of 255; THE STRENGTH: their sum of change
+      as a share of the strongest tick's, on the part of it that no tick of the strip shows as the white of a
+      hit body in the twin (a bolt of light moves a white pixel by less; WHITE); the greatest change; the pixels
+      seen past the box as laid (0 wanted); THE PLACE: the middle across of the seen pixels, over the rows of
+      the box wholly clear of the snares, against the place it is drawn at (0 wanted).
 
 No number of the game is typed here: the frame is read from the pack the stills were made of
 (public/assets/common/pack.json), its setting by name (assets-src/fx-bell/part.json, src/data/settings.json), the
 painter's shares from src/world/effects/open.ts by name. BEFORE, AFTER, CUT, TIMES, ROOM, LEAST are this sheet's
-own frame; ZONE, SEEN, EDGE, RIDER, NEAR, PICTURE are cap_states.py's.
+own frame, WHITE and GROW too; ZONE, SEEN, EDGE, RIDER, NEAR, PICTURE are cap_states.py's.
 """
 import argparse
 import functools
@@ -48,7 +54,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -60,7 +66,9 @@ BEFORE = 1      # PICK, ticks shown before the bolt's first
 AFTER = 3       # PICK, ticks shown after the bolt's last
 CUT = (100, 250, 50)   # PICK, px: the cell at the window's own size: to each side of the stated place, up, down
 TIMES = 2       # the cell drawn that many times the window's size, not smoothed
-ROOM = 3        # PICK, px: the box as laid is taken this much wider each way before a pixel is said to lie past it (a still's place is the step before's, see the leaf)
+ROOM = 3        # PICK, px: the box as laid is taken this much wider each way before a pixel is said to lie past it; a snare's zone likewise
+WHITE = 215     # PICK, of 255: a pixel of the twin is the white of a hit body where its least channel stands at this or over
+GROW = 2        # PICK, px: the white of a hit body is taken this much wider each way (its soft rim; the cut is placed to the whole pixel)
 LEAST = 0.25    # PICK: a bolt with less than this share of its box clear of the snares' zones is not taken
 SNARES = 'stormward_snares'
 BOLT = 'bolt'
@@ -211,6 +219,11 @@ def sheet(a):
         if abs(k - facts['without']['pxPerL']) > 1e-9 or abs(k - st['width'] / v['w']) > 0.01:
             S.die(f'tick {m["tick"]}: the pair is not of one view, or not of the scan\'s')
         place = lambda x, y: ((x - v['x'] + v['w'] / 2) * k, (y - v['y'] + v['h'] / 2) * k)   # noqa: E731
+        share = st.get('share')
+        if share not in (None, 0) or facts['without'].get('share') not in (None, 0):
+            S.die(f'tick {m["tick"]}: the still is drawn at the share {share} of its tick, not at its start')
+        # what stands still in the world is drawn through the view of the step before (the share 0)
+        drawn = lambda x, y: ((x - (v['x'] - m['cameraStepL'][0]) + v['w'] / 2) * k, (y - (v['y'] - m['cameraStepL'][1]) + v['h'] / 2) * k)   # noqa: E731
         kx, ky = place(m['knight']['x'], m['knight']['y'])
         at = st.get('riderAt')
         if at is not None:
@@ -218,7 +231,7 @@ def sheet(a):
                 S.die(f'tick {m["tick"]}: the knight stands at {at["px"]:.1f}, {at["py"]:.1f} px by the still\'s record and {kx:.1f}, {ky:.1f} by the scan: not one ride')
         elif math.hypot(st['knight'][0]['px'] - kx, st['knight'][0]['py'] - ky) > C.PICTURE:
             S.die(f'tick {m["tick"]}: the knight\'s picture stands {st["knight"][0]["px"]}, {st["knight"][0]["py"]} px and the scan puts him at {kx:.1f}, {ky:.1f}: not one ride')
-        gx, gy = place(b['x'], b['y'])
+        gx, gy = drawn(b['x'], b['y'])
         wi, wo = pics['with'], pics['without']
         h, w = wi.shape[:2]
         yy, xx = np.mgrid[0:h, 0:w]
@@ -226,7 +239,7 @@ def sheet(a):
         box = (np.abs(px - gx) <= side_l * k + ROOM) & (py - gy >= -up_l * k - ROOM) & (py - gy <= down_l * k + ROOM)
         taken = np.zeros((h, w), bool)
         for o in m['others']:
-            ox, oy = place(o['x'], o['y'])
+            ox, oy = drawn(o['x'], o['y'])
             if o.get('what') == BOLT:
                 s2, u2, d2 = bolt_box_l(o['r'])
                 taken |= (np.abs(px - ox) <= s2 * k + ROOM) & (py - oy >= -u2 * k - ROOM) & (py - oy <= d2 * k + ROOM)
@@ -244,27 +257,42 @@ def sheet(a):
         past = in_cut & ~taken & ~box & (d > C.SEEN)
         if m['listed'] and not (d[in_cut] > 0).any():
             S.die(f'tick {m["tick"]}: the rules list the bolt and the still equals its twin pixel for pixel in the cut')
-        c = {'tick': m['tick'], 'listedByTheRules': m['listed'], 'statedPlacePx': [round(gx, 1), round(gy, 1)], 'pxPerL': k, 'boxAsLaidPx': {'eachSide': round(side_l * k, 1), 'up': round(up_l * k, 1), 'down': round(down_l * k, 1)},
+        # the rows of the box wholly clear of every zone: the place is read on them alone
+        whole_rows = box.any(axis=1) & ~(box & taken).any(axis=1)
+        c = {'tick': m['tick'], 'listedByTheRules': m['listed'], 'shareOfTheTickDrawnAt': 0, 'drawnPlacePx': [round(gx, 1), round(gy, 1)], 'pxPerL': k, 'boxAsLaidPx': {'eachSide': round(side_l * k, 1), 'up': round(up_l * k, 1), 'down': round(down_l * k, 1)},
              'pxOfTheBoxClearOfTheSnares': int(own.sum()), 'shareOfTheBoxClear': round(float(own.sum()) / max(1, int(box.sum())), 3), 'pxSeen': int(seen.sum()), 'sumOfChange': int(d[seen].sum()),
              'greatestChangeOf255': int(d[own].max()) if own.any() else 0, 'pxThatDifferInTheCutAtAll': int((d[in_cut] > 0).sum()), 'pxSeenPastTheBoxClearOfTheSnares': int(past.sum()),
              'cameraStepPx': [round(m['cameraStepL'][0] * k, 1), round(m['cameraStepL'][1] * k, 1)], 'sha256': {'with': st['sha256'], 'without': facts['without']['sha256']}}
         if seen.any():
             ys, xs = np.nonzero(seen)
-            c['boxSeenFromTheStatedPlacePx'] = {'left': round(float(xs.min() - gx), 1), 'right': round(float(xs.max() + 1 - gx), 1), 'top': round(float(ys.min() - gy), 1), 'bottom': round(float(ys.max() + 1 - gy), 1)}
-            c['middleAcrossFromTheStatedPlacePx'] = round(float((xs.min() + xs.max() + 1) / 2 - gx), 1)
+            c['boxSeenFromTheDrawnPlacePx'] = {'left': round(float(xs.min() - gx), 1), 'right': round(float(xs.max() + 1 - gx), 1), 'top': round(float(ys.min() - gy), 1), 'bottom': round(float(ys.max() + 1 - gy), 1)}
+            if (seen & whole_rows[:, None]).any():
+                xr = np.nonzero(seen & whole_rows[:, None])[1]
+                c['middleAcrossFromTheDrawnPlacePx'] = round(float((xr.min() + xr.max() + 1) / 2 - gx), 1)
+                c['rowsOfTheBoxWhollyClear'] = int(whole_rows.sum())
             # which way the picture stands: the sum of change left of the stated place against right of it
             lw, rw = float(d[seen & (px < gx)].sum()), float(d[seen & (px >= gx)].sum())
             c['shareOfTheChangeLeftOfThePlace'] = round(lw / max(1.0, lw + rw), 3)
         cells.append(c)
-        mark = np.where(seen, 255, np.where(own & (d > 0), 150, np.where((d > 0) & in_cut, 70, 0))).astype(np.uint8)
-        shown[m['tick']] = (wi, wo, cut, mark)
+        crop = lambda arr: arr[cut[1]:cut[3], cut[0]:cut[2]]   # noqa: E731
+        shown[m['tick']] = [wi, wo, cut, None, crop(d).copy(), crop(own).copy(), crop(wo.min(axis=2) >= WHITE).copy()]
+
+    # THE WHITE OF A HIT BODY on any tick of the strip, in the cut's own pixels, GROW wider: the strength is read off it
+    white = np.zeros_like(shown[moments[0]['tick']][6])
+    for t in shown:
+        white |= shown[t][6]
+    white = np.asarray(Image.fromarray((white * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2 * GROW + 1))) > 0
+    for c in cells:
+        d, own = shown[c['tick']][4], shown[c['tick']][5]
+        steady = own & ~white
+        c['pxOfItsOwnPartOffTheWhite'] = int(steady.sum())
+        c['pxSeenOffTheWhite'] = int((steady & (d > C.SEEN)).sum())
+        c['sumOfChangeOffTheWhite'] = int(d[steady & (d > C.SEEN)].sum())
+        shown[c['tick']][3] = np.where(steady & (d > C.SEEN), 255, np.where(own & (d > 0), 150, np.where(d > 0, 70, 0))).astype(np.uint8)
 
     def close(tick, i, times):
         cut = shown[tick][2]
-        c = shown[tick][i][cut[1]:cut[3], cut[0]:cut[2]]
-        c = (c if i == 3 else c.astype(np.uint8))
-        if i == 3:
-            c = c[:, :, None].repeat(3, axis=2)
+        c = shown[tick][3][:, :, None].repeat(3, axis=2) if i == 3 else shown[tick][i][cut[1]:cut[3], cut[0]:cut[2]].astype(np.uint8)
         return c if times == 1 else np.repeat(np.repeat(c, times, axis=0), times, axis=1)
 
     ticks = [c['tick'] for c in cells]
@@ -273,26 +301,26 @@ def sheet(a):
         if by[t]['listedByTheRules']:
             S.differ([('with', close(t, 0, 1)), ('without', close(t, 1, 1))], f'tick {t}, with and without')
     least = S.differ([(str(t), close(t, 0, 1)) for t in ticks], 'the cuts with the look')
-    most = max(c['sumOfChange'] for c in cells)
+    most = max(c['sumOfChangeOffTheWhite'] for c in cells)
     if most <= 0:
         S.die('no pixel of the bolt\'s own part differs on any tick')
     for c in cells:
-        c['shareOfTheStrongestTick'] = round(c['sumOfChange'] / most, 3)
+        c['shareOfTheStrongestTick'] = round(c['sumOfChangeOffTheWhite'] / most, 3)
     live = [c for c in cells if c['listedByTheRules']]
     first, last = live[0]['tick'], live[-1]['tick']
-    drawn = [c for c in cells if c['pxSeen'] > 0]
+    seen_on = [c for c in cells if c['pxSeen'] > 0]
     steps = [abs(cells[i]['shareOfTheStrongestTick'] - cells[i - 1]['shareOfTheStrongestTick']) for i in range(1, len(cells))]
     made = R.made_when(head_sha)
     m0 = moments[0]
     word = lambda c: f'tick {c["tick"]}' + (f': the bolt\'s tick {c["tick"] - first + 1} of {last - first + 1}' if c['listedByTheRules'] else (': before' if c['tick'] < first else ': after'))   # noqa: E731
     note = lambda c: (f'{c["pxSeen"]} px seen on the bolt\'s own part, {c["shareOfTheStrongestTick"] * 100:.0f} of 100 of the strongest tick, the greatest change {c["greatestChangeOf255"]} of 255'   # noqa: E731
-                      + (f'; its middle across {c["middleAcrossFromTheStatedPlacePx"]:+.1f} px from the stated place, {c["shareOfTheChangeLeftOfThePlace"] * 100:.0f} of 100 of it left of the place' if 'middleAcrossFromTheStatedPlacePx' in c else '')
-                      + f'; the camera\'s step {c["cameraStepPx"][0]:+.1f}, {c["cameraStepPx"][1]:+.1f} px; past the box {c["pxSeenPastTheBoxClearOfTheSnares"]} px')
+                      + (f'; its middle across {c["middleAcrossFromTheDrawnPlacePx"]:+.1f} px from the place it is drawn at (0 wanted)' if 'middleAcrossFromTheDrawnPlacePx' in c else '')
+                      + f'; past the box {c["pxSeenPastTheBoxClearOfTheSnares"]} px')
     rows = [(f'WHAT A PLAYER SEES, the window\'s own size (100 percent), {2 * CUT[0]}x{CUT[1] + CUT[2]} px about the place the rules state for the bolt, every tick. THE GAME AS IT IS.', [(word(by[t]), close(t, 0, 1)) for t in ticks]),
             (f'THE SAME, {TIMES} times the window\'s size, NOT smoothed. WITH the look.', [(note(by[t]), close(t, 0, TIMES)) for t in ticks]),
             ('THE SAME, WITHOUT (the dev page paints the Stormward Snares\' shapes by nothing: the snares, their burst and the bolt).', [(f'tick {t}', close(t, 1, TIMES)) for t in ticks]),
-            (f'WHERE THE TWO DIFFER, {TIMES} times: white = the bolt\'s own part (its box as laid, clear of every snare\'s zone) changed by more than {C.SEEN} of 255; pale grey = its own part changed by less; '
-             'dark grey = differs elsewhere (a snare, its burst, the bolt\'s foot inside a snare\'s zone); black = equal.', [(f'tick {t}; {by[t]["pxThatDifferInTheCutAtAll"]} px differ in the cut at all', close(t, 3, TIMES)) for t in ticks])]
+            (f'WHERE THE TWO DIFFER, {TIMES} times: white = the bolt\'s own part (its box as laid, clear of every snare\'s zone) changed by more than {C.SEEN} of 255; '
+             'pale grey = its own part changed by less, or under the white of a hit body (seen, not counted for the strength); dark grey = differs elsewhere (a snare, its burst, the bolt\'s foot inside a snare\'s zone); black = equal.', [(f'tick {t}; {by[t]["pxThatDifferInTheCutAtAll"]} px differ in the cut at all', close(t, 3, TIMES)) for t in ticks])]
     head = [
         'WHAT IT IS: the Stormward Snares (the fusion of the Thunder Bell and the Iron Snares) answer a snare\'s snap with a bolt on the foe that sprang it. The bolt is the Thunder Bell\'s own painter on the rules\' circle that says '
         f'`{BOLT}` (weapons.ts, stormwardOf; open.ts, bellBolt: the bolt upright with its foot on the place, whole until {picks["boltUntil"]:g} of the strike\'s life, gone at {picks["boltGone"]:g}, laid mirrored from {picks["flip"]:g} on, by name). '
@@ -301,15 +329,18 @@ def sheet(a):
         f'Of its {book["boltsOfTheRide"]} bolts {book["underADangerMark"]} stood under a danger mark, {book["nearTheEdgeOrTheKnight"]} near the view\'s edge or the knight; taken: the one with the most of its box clear of the snares\' zones '
         f'({book["clearShareOfTheBox"] * 100:.0f} of 100 by the scan). The stills: the effects\' dev page playing that replay as recorded, of {head_sha[:8]} over main {a.main[:8]} (made {made}); the twin is the same tick with the '
         'weapon\'s shapes painted by nothing. Stills, no film; the other windows are NOT on this leaf.',
-        f'MEASURED on the stills themselves (read back from the drawn picture, not from the state), on THE BOLT\'S OWN PART: its box as the painter lays it ({live[0]["boxAsLaidPx"]["eachSide"]:g} px each side of the stated place, '
+        'A STILL OF THIS PAGE IS DRAWN AT THE TICK\'S START (the share 0 of the tick, by the stills\' own facts): what moves, the camera too, stands where it stood a step before; a thing that stands still in the world is drawn at its stated place '
+        f'seen through the view of the step before (here the camera moved {min(c["cameraStepPx"][0] for c in cells):+.1f} to {max(c["cameraStepPx"][0] for c in cells):+.1f} px across a tick). Every place below is taken so.',
+        f'MEASURED on the stills themselves (read back from the drawn picture, not from the state), on THE BOLT\'S OWN PART: its box as the painter lays it ({live[0]["boxAsLaidPx"]["eachSide"]:g} px each side of its place, '
         f'{live[0]["boxAsLaidPx"]["up"]:g} px up, by the pack\'s own frame), {ROOM} px wider each way, outside every snare\'s zone: {live[0]["shareOfTheBoxClear"] * 100:.0f} of 100 of the box. '
-        f'A pixel is SEEN where the still differs from its twin by more than {C.SEEN} of 255. The bolt is seen on {len(drawn)} ticks ({", ".join(str(c["tick"]) for c in drawn)}); the rules list it on {len(live)}. '
-        'Its strength (the sum of change of its seen pixels) as a share of the strongest tick, tick by tick: ' + ', '.join(f'{c["shareOfTheStrongestTick"] * 100:.0f}' for c in cells) + ' of 100; '
-        f'THE GREATEST STEP between two ticks: {max(steps) * 100:.0f} of 100. Which way it stands (the share of its change left of the stated place): ' + ', '.join(f'{c["shareOfTheChangeLeftOfThePlace"] * 100:.0f}' for c in drawn) + ' of 100. '
-        'THE PLACE: the middle across of its seen pixels from the stated place: ' + ', '.join(f'{c["middleAcrossFromTheStatedPlacePx"]:+.1f}' for c in drawn) + ' px, beside the camera\'s own step across on those ticks: '
-        + ', '.join(f'{c["cameraStepPx"][0]:+.1f}' for c in drawn) + f' px (a still of this page shows the places of the step before its tick: the leaf of the Hunt\'s mark laid again, fx-hunt/proof). '
-        f'Pixels seen past the box, clear of the snares: {sum(c["pxSeenPastTheBoxClearOfTheSnares"] for c in cells)} over all ticks (0 wanted). On every tick the rules list the bolt the cut differs from its twin; '
-        f'no two cuts with the look are equal (the least pair by {least} px).',
+        f'A pixel is SEEN where the still differs from its twin by more than {C.SEEN} of 255. The bolt is seen on {len(seen_on)} ticks ({", ".join(str(c["tick"]) for c in seen_on)}); the rules list it on {len(live)}. '
+        'Seen pixels of its own part, tick by tick: ' + ', '.join(str(c['pxSeen']) for c in cells) + '; the greatest change of 255: ' + ', '.join(str(c['greatestChangeOf255']) for c in cells) + '. '
+        f'THE STRENGTH (the sum of change of the seen pixels, on the part of its own that no tick of the strip shows as the white of a hit body in the twin: {cells[0]["pxOfItsOwnPartOffTheWhite"]} px; a bolt of light moves a white pixel by less) '
+        'as a share of the strongest tick: ' + ', '.join(f'{c["shareOfTheStrongestTick"] * 100:.0f}' for c in cells) + f' of 100; THE GREATEST STEP between two ticks: {max(steps) * 100:.0f} of 100. '
+        'Which way it stands (the share of its change left of its place): ' + ', '.join(f'{c["shareOfTheChangeLeftOfThePlace"] * 100:.0f}' for c in seen_on) + ' of 100. '
+        'THE PLACE: the middle across of its seen pixels, over the rows of the box wholly clear of the snares, from the place it is drawn at: ' + ', '.join(f'{c["middleAcrossFromTheDrawnPlacePx"]:+.1f}' for c in seen_on if 'middleAcrossFromTheDrawnPlacePx' in c)
+        + f' px (0 wanted; the picture is not even about its foot). Pixels seen past the box, clear of the snares: {sum(c["pxSeenPastTheBoxClearOfTheSnares"] for c in cells)} over all ticks (0 wanted). '
+        f'On every tick the rules list the bolt the cut differs from its twin; no two cuts with the look are equal (the least pair by {least} px).',
         S.LINE, R.GUARD]
     title = 'DUSK KNIGHT. THE STORMWARD SNARES\' BOLT, EVERY TICK OF ONE SNAP. a working look, the game as it is (O2557)'
     if ImageDraw.Draw(Image.new('RGB', (8, 8))).textlength(title, font=S.label_font(21, True)) > C.im_width(rows) - 44:
@@ -318,7 +349,7 @@ def sheet(a):
     S.OUT = folder / 'leaves' if a.look else HERE / 'proof'
     S.OUT.mkdir(parents=True, exist_ok=True)
     name, size = S.save(im, f'Dusk Knight - The Stormward Snares bolt, every tick of one snap from {ticks[0]}, with and without, {C.LEVELS.get(m0["level"], m0["level"]).split(" (")[0]}, {C.WINDOWS[win]}, the page of {head_sha[:8]} - main {a.main[:8]}')
-    out = {'main': a.main, 'page': head_sha, 'made': made, 'picks': {'BEFORE': BEFORE, 'AFTER': AFTER, 'CUT': CUT, 'TIMES': TIMES, 'ROOM': ROOM, 'LEAST': LEAST, 'ZONE': C.ZONE[SNARES], 'SEEN': C.SEEN, 'EDGE': C.EDGE, 'RIDER': C.RIDER},
+    out = {'main': a.main, 'page': head_sha, 'made': made, 'picks': {'BEFORE': BEFORE, 'AFTER': AFTER, 'CUT': CUT, 'TIMES': TIMES, 'ROOM': ROOM, 'LEAST': LEAST, 'WHITE': WHITE, 'GROW': GROW, 'ZONE': C.ZONE[SNARES], 'SEEN': C.SEEN, 'EDGE': C.EDGE, 'RIDER': C.RIDER},
            'bell': picks, 'ride': {k: book[k] for k in ('boltsOfTheRide', 'underADangerMark', 'nearTheEdgeOrTheKnight', 'withEnoughOfTheBoxClear', 'clearShareOfTheBox')}, 'moments': moments, 'cells': cells,
            'greatestStepBetweenTwoTicks': round(max(steps), 3), 'leastPxBetweenTwoCutsWith': least, 'leaf': {'file': name, 'bytes': size}, 'faults': a.faults}
     if not a.look:
@@ -327,7 +358,7 @@ def sheet(a):
             S.die(f'{path} stands: a record of a leaf is not written over')
         path.write_text(json.dumps(out, indent=1) + '\n')
     for c in cells:
-        print(c['tick'], c['listedByTheRules'], c['pxSeen'], c['shareOfTheStrongestTick'], c['greatestChangeOf255'], c.get('middleAcrossFromTheStatedPlacePx'), c.get('shareOfTheChangeLeftOfThePlace'), c['cameraStepPx'], c['pxSeenPastTheBoxClearOfTheSnares'], c.get('boxSeenFromTheStatedPlacePx'))
+        print(c['tick'], c['listedByTheRules'], c['pxSeen'], c['shareOfTheStrongestTick'], c['greatestChangeOf255'], c['pxSeenOffTheWhite'], c.get('middleAcrossFromTheDrawnPlacePx'), c.get('shareOfTheChangeLeftOfThePlace'), c['cameraStepPx'], c['pxSeenPastTheBoxClearOfTheSnares'], c.get('boxSeenFromTheDrawnPlacePx'))
     print(json.dumps(out['leaf']))
 
 
