@@ -1207,8 +1207,18 @@ export function rideFiles(): string[] {
   return readdirSync(__dirname).filter((n) => /^boss-cards-ride-\d+\.test\.ts$/.test(n)).sort();
 }
 
-/** The tests of one ride: the level at this place of `ridesOfLand`, ridden once, every clause of its fights. */
-export function bossCardsRide(place: number): void {
+/**
+ * A clause a ride file flags as expected to fail, in the house form: the `it.fails` is written in the ride file
+ * itself, where tools/skips.mjs finds it, with its row in tests/tools/skips.list.ts. `clause` is read against
+ * the test's whole title; `run` makes the test in the clause's place, with the clause's own hold.
+ */
+export interface Flagged { clause: RegExp; run: (title: string, hold: () => void) => void }
+
+/**
+ * The tests of one ride: the level at this place of `ridesOfLand`, ridden once, every clause of its fights.
+ * A flag must meet one test of the ride and no more: one that meets none, or two, is no flag, and the file is red.
+ */
+export function bossCardsRide(place: number, flagged: Flagged[] = []): void {
   const ride = ridesOfLand()[place];
   if (!ride) {
     it(`the land's rides hold a ride at place ${place}`, () => { expect.fail(`ridesOfLand() holds ${ridesOfLand().length} rides: this file rides nothing`); });
@@ -1217,6 +1227,7 @@ export function bossCardsRide(place: number): void {
   describe(`LAND ${LAND}, the boss cards on a ride of ${ride.level}`, () => {
     let fights: Fight[] = [];
     beforeAll(() => { fights = watchBosses(ride.level, LAND, ride.last); }, RIDE_LIMIT_MS);
+    const met = new Map<Flagged, string[]>();
     for (const asked of ride.fights) {
       const fightOf = (): Fight => {
         const f = fights.find((x) => x.fight === asked.place);
@@ -1224,7 +1235,20 @@ export function bossCardsRide(place: number): void {
         expect([f.card, f.dread], 'the fight is the card\'s, in the form the level names').toEqual([cardsOfLand[asked.card]!.name, asked.stronger]);
         return f;
       };
-      for (const clause of clausesOf(asked.card, asked.stronger)) it(`${asked.body}: ${clause.name}`, () => clause.hold(fightOf()));
+      for (const clause of clausesOf(asked.card, asked.stronger)) {
+        const title = `${asked.body}: ${clause.name}`;
+        const hold = (): void => clause.hold(fightOf());
+        const flag = flagged.find((x) => x.clause.test(title));
+        if (!flag) it(title, hold);
+        else {
+          met.set(flag, [...(met.get(flag) ?? []), title]);
+          flag.run(title, hold);
+        }
+      }
+    }
+    for (const flag of flagged) {
+      const titles = met.get(flag) ?? [];
+      if (titles.length !== 1) throw new Error(`The flag ${flag.clause} of the ride of ${ride.level} meets ${titles.length} of its tests, where a flag meets one${titles.map((t) => `\n  ${t}`).join('')}`);
     }
   });
 }
