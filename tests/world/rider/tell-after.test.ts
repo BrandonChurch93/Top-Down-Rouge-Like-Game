@@ -7,15 +7,14 @@
 // that red of his quarrel's head lies by that place; and that the sheet lies in the folder as the record says.
 // Whether the glint reads right is a picture's matter and Brandon's. No number of the game is typed here.
 //
-// FLAGGED, NOT BENT (the lead's kp63 of Dec 12, 2026, 7:38 AM MT, on the join of the eighth; written by the knight's
-// painter, whose test and folder these are): the tougher form's sheet names five stored rides of judged/ by their
-// names, and the capture's builder stores judged/ anew at every round's cut, under other names. On the cut of the
-// eighth three of the five are gone and the sheet is of a ride the tree no longer holds. The test is right. So the
-// clause that held three things stands in two: that the record is of the picks' rides and key is asked green of
-// both parts as before; that every ride lies in the tree is asked green of the regular and is an expected failure
-// of the tougher form alone, with its row in tests/tools/skips.list.ts. Nothing is loosened: the day the sheet is
-// made anew on the landed main (the list written again by its own rule, each ride held by its sha256 as well as by
-// its file) the flag turns red by itself and goes out with its row.
+// THE FLAG THAT STOOD HERE IS LIFTED (row O3359 of work/OWED.md). The capture's builder stores judged/ and replays/
+// anew at every round's cut: on the cut of the eighth three of the tougher form's five rides were gone and the
+// regular's one ride had other bytes under the name it had. From f23b79ec until both sheets were made anew on that
+// main, `every stored ride of the picks lies in the tree` was an expected failure of the tougher form, with its row
+// in tests/tools/skips.list.ts (the lead's kp63 of Dec 12, 2026, 7:38 AM MT). Both sheets are now of rides that lie
+// in the tree, the tougher's list written again by its own rule, and a ride is held by its sha256 as well as by its
+// name (the clause `each ride the record names ...` below). So the clause is a plain one for both parts again, and
+// the row is gone with the flag.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -36,8 +35,6 @@ const STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4,
 
 /** The parts whose sheet with the glint laid stands: a part's folder under assets-src/. */
 const PARTS = ['body-la1-brigand-crossbowman', 'body-la1-brigand-crossbowman-tougher'];
-/** The part whose sheet is of rides the cut of the eighth no longer holds: flagged below, not bent (the head of this file). */
-const RIDES_GONE = 'body-la1-brigand-crossbowman-tougher';
 
 interface Step { step: number; redOfHisQuarrelHeadWithinHeadLOfHisSight: number; shapesByCodeAtHisSight: number }
 interface Win { window: string; width: number; height: number; stepsTheKeyIsLaidOn: number[]; releaseKeyLaidAtHisPlaceOnTheStepAfter: string; steps: Step[] }
@@ -73,14 +70,9 @@ describe.each(PARTS)("the record of the sheet: %s, his tell with the sight glint
   });
 
   // one stored ride, or a list of them of which a window takes the first that shows him so: every one lies in the tree
-  const everyRideLies = (): void => {
+  it('every stored ride of the picks lies in the tree', () => {
     for (const ride of ([] as string[]).concat(pick(part).replay)) expect(existsSync(join(ROOT, ride)), ride).toBe(true);
-  };
-  if (part === RIDES_GONE) {
-    it.fails('EXPECTED FAIL (kp63 of the lead, Dec 12, 2026, 7:38 AM MT: at the cut of the eighth the rides of judged/ are stored anew under other names and the sheet of the tougher form is of rides that are gone; the sheet is made anew on the landed main): every stored ride of the picks lies in the tree', everyRideLies);
-  } else {
-    it('every stored ride of the picks lies in the tree', everyRideLies);
-  }
+  });
 
   // O3359 of work/OWED.md: A RIDE IS HELD BY ITS BYTES AS WELL AS BY ITS NAME. The capture's builder stores
   // replays/ and judged/ anew at every round's cut, and a ride stored anew under the name it had is another ride:
