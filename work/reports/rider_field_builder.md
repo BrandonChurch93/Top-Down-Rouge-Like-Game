@@ -1,3 +1,280 @@
+## Dec 12, 2026, 1:47 AM MT: THE CUT OF THE EIGHTH (trial/t68-cut, 13e37adf): MY TWO FIELD FILES RED ON IT; THE CAUSE READ; THE CURE, TESTS ALONE, ONE HEAD OVER THE CUT: 61a7a8d4. NO src, NO STORED RIDE, NO MANIFEST MOVED
+
+THE HEAD: 61a7a8d4f76caa93da2c3b90c1c1410bdb867c5c, branch agent/rider-field-cut8-tests, parent
+13e37adf6c3c4b579e45169c0d83296da99a8092 (the cut). Two files: tests/sim/field/ledger-ride.test.ts (+65 −9),
+tests/sim/field/food-held-ride.test.ts (+35 −3). It is NOT on this record's stack (this record lives on
+agent/rider-lord-seen over main c8fa7029; the cut holds 65 heads over main e6621f0f): the record of it is
+this entry. Asked by the lead's rf91 of 12:29 AM ("read their cause on the cut ... a cure of tests alone
+... comes in at the join by one merge, shown red on the cut and green after").
+
+### THE CAUSE (MEASURED)
+
+THE MOVER OF BOTH is the boss's head 2e6ba7aef68d745d0d62da26e1cf42739fd0d7af (Boss-o3059, a named mover of
+the cut), by two switches of src/sim/boss/index.ts:
+- l.4482 SHOWER_FLIES (row O2979, the lead's ruling of Dec 10, 11:56 PM): a middle boss's payment is laid as
+  gems that fly to him (BALANCE.md l.369; ENEMIES-bosses.md l.86; exact-rules B1), where it was credited at
+  once;
+- l.4496 FALL_HOLDS_HANDS (row O3029, the lead's bb64 and bb66): no hand and no chest opens while a middle
+  boss falls.
+Neither is in main c8fa7029's boss (blob a69482cf) nor in the cut's other boss heads (03c17d88, d5b80bbb,
+4fbfd82a: blob 62d3462a, read by one raw API call); both are in 2e6ba7ae's (blob 2ee130ec).
+My own head in the cut (7d6252c0, row O3224) moves neither file.
+
+All in a SECOND TREE outside the clone, /tmp/rf-cut (git worktree, detached at the cut, its own 14 sparse
+lines, md5 57e6d0d7f058bd6007b71979b133362c; the prober's road), each file alone, niced, nothing beside:
+1. THE CUT AS IT IS: ledger-ride 12:46:03 to 12:49:00 AM, exit 1, 2 failed | 77 passed (79): clause (2) of
+   the kept rides, "tick 19077: 573 came to the ground and 0 fell" (seed 20261202), "tick 19254: 573 ..."
+   (seed 20261203). food-held-ride 12:49:02 to 12:57:55 AM, exit 1, 1 failed | 38 passed (39): clause (29),
+   seed 20261202, l.523: the opportunity n 8 (tick 59742, wave 33600) found 3 on the field and made none.
+   The landing builder's lines, the same.
+2. THE CUT WITH ONE LINE TURNED BY HAND (l.4482 false; named to the prober before it rode; laid back by git
+   restore from HEAD, blob b1eda368 read equal): ledger-ride as the cut has it, 1:06:54 to 1:09:53 AM, exit
+   0, 79 passed (79). food-held-ride as the cut has it, to 1:18:47 AM, exit 1, the same one line.
+3. THE CUT WITH TWO LINES TURNED BY HAND (l.4482 and l.4496 false): a trace of mine of the ride of the one
+   who sees, seed 20261202 (a line a step: tick, wave, his place, his health, the bodies, the ground, the
+   events' kinds; 59,843 lines), 1:28:12 to 1:29:31 AM: EQUAL line for line to the same trace on my head
+   ceeddcae (md5 9c0a360aab21478d3bf121b72c0c47be both). On the cut as it is the two traces are equal to
+   step 44161 and part on step 44162, the tick of the middle boss's death (tick 44142): 24 gems laid and no
+   hand on the cut, experience gained at once and a hand opened on mine.
+   So for that ride nothing else of the cut's 65 heads moves it. (For the other six rides of the food's
+   file and the six of the ledger's that is NOT MEASURED; no clause of theirs is red on the cut.)
+
+### WHY NO FAULT
+
+- LEDGER (2) priced the gems of a tick from the bodies he felled, and a boss leaves no gem of the field's.
+  The 573 are the shower: boss_payout_levels x what he needs for his next level, laid by the boss through
+  field.place with the contract's word `flies`. The ground did what it was asked; the clause did not know
+  the payment.
+- FOOD (29) said "no opportunity of his is skipped: it is not the limit that keeps them from him". That was
+  a witness of the rides as they were, and no line of the plan. On the moved ride (MEASURED by a probe of
+  mine on the cut): after the first fight the carrier of opportunity 6 is killed (tick 51647) and its food
+  eaten (tick 51702, at 1 of 100); the breakable of opportunity 7 (id 23, tick 55542) is laid past the edge
+  and never reaches his view; with ids 10 and 17, never seen either, three breakables stand, and opportunity
+  8, the level's last, finds food_field_cap full and is skipped. BALANCE-build.md l.132: "Food due while its
+  limit is full skips that scheduled opportunity." On my head the same ride sees id 23 (tick 55689), breaks
+  it and eats, and opportunity 8 sets its mark.
+
+### WHAT A PLAYER SEES (a finding of play, the plan as written; no cure of mine)
+
+The finding of rf69 (a knight who does not go to his food gets no more) reaches the knight who reads the
+screen too. Food breakables are laid past the edge of the view and nothing on the screen says where
+(BALANCE-feel.md l.128, l.398). Three of them that he never saw fill the limit, and from then on no food
+comes: no breakable, no carrier. He let nothing lie. On the cut it costs him the level's last opportunity
+on one seed of two; on a longer level it would cost every one after the third. Whether that is wanted is
+Brandon's rule (the same question as rf69's, still his); my pick, the easiest to undo, is the plan as
+written.
+
+### THE CURE (tests alone)
+
+LEDGER: the books take a middle boss's payment in by what the tick TELLS, and lean on no switch of the
+boss's. On a tick with a `bossKilled` whose `last` is false: experience told as gained from the fight
+(`xpGained`, source 'boss') is the payment credited at once, and must be boss_payout_levels x his need x his
+Experience gain, with none of it on the ground; with none told so, the whole payment must lie, raw, beside
+the bodies' gems. His need is read as the step finds him and as it leaves him (the death falls inside the
+step; "the payment is fixed when the boss dies", BALANCE.md l.373): either stands, and on a tick that moves
+his level by nothing else the two are one number. Clause (2) and clause (3) price the tick with it. NEW
+CLAUSE (13): a middle boss's fight pays once, by the one road or the other, never both and never neither;
+no fight pays where no boss died; the kept knight meets each middle boss of the level (the count of the
+level's fights that are not the last, from the data).
+MEASURED both roads: the cut as it is (the shower), 1:21:45 to 1:24:51 AM, exit 0, 85 passed (85); the cut
+with l.4482 turned by hand (credited at once), to 1:21:45 AM, exit 0, 85 passed (85).
+PICK OF MINE inside my file (rule 24): the two readings of his need. To undo: the reading after the step
+alone, as the boss's own test has it (tests/sim/boss/loop.test.ts l.175).
+
+FOOD: clause (29) keeps its first two lines (the same count of breakables laid for both; the one who sees
+eats fewer) and holds in place of the third: an opportunity of the one who sees is skipped ONLY where the
+limit is full (`before` = food_field_cap), full of breakables that stood then (laid before, not yet broken:
+their count is the whole of `before`, so no loose food, no carrier and no mark is in it), and none of them
+had reached his view by then. NEW CLAUSE (33): the seeds of the bed hold a ride on which no opportunity of
+his is skipped (as (32) holds its witness on the seeds that show it). The file's head says the fifth part.
+MEASURED: the cut as it is, 1:29:49 to 1:38:42 AM, exit 0, 40 passed (40).
+NOT WEAKENED: on the seed where no opportunity is skipped (20261203 on the cut, both on my head) (33) holds
+what (29) held; on the seed where one is, (29) holds why, to the count.
+
+### MEASURED, NOT RUN, UNKNOWN
+
+- MEASURED: the rides above. The commit: tree 05df7a5485abacf9aacdaa94ce4034abb33caa06 = git write-tree
+  --missing-ok in the tree the files rode in; md5 of the files as they rode and as committed: food
+  f19574e8e97284cbce7bf9f1a07bf36a, ledger fa97482b389219eccfabaac1e6114879; the trailer once, Brandon's
+  name in both places.
+- tsc: the whole `npx tsc --noEmit` in the second tree is NO MEASURE (exit 1, 90 errors: 53 TS2307 for
+  modules outside the 14 lines, the rest their follow-ons, none in tests/sim/field). MEASURED instead: tsc
+  by a scratch config outside the tree (extends the tree's tsconfig; files = the two mended files; 483 files
+  in the program), exit 0, 1:39 AM; the config shown to bite on a wrong line.
+- NOT RUN: a whole tsc, a whole test list, a build, a replay on 61a7a8d4 (tests alone: no src, no stored
+  ride can move by it); the two mended files on my own stack (there a middle boss's payment is credited at
+  once: that road of (13) is the one measured on the cut with l.4482 turned).
+- UNKNOWN: who sent a TERM to my first probe ride (12:58:59 AM, dead at 1:00:11 AM, exit 143; ridden again
+  1:02:58 to 1:05:28 AM, exit 0; the prober knows).
+
+### NEXT
+
+The owners of the three land files red by O1949 are told (the entry below). Then row O3282 (the watch left
+on in tests/sim/rider/walls-clip.test.ts, by the prober's guard road), then O3205, O3206, O3215 (my camera
+tests where field_zoom_start is turned), then the keeper's five free rows (O9, O3203, O3207, O3208, O3209).
+
+## Dec 12, 2026, 1:46 AM MT: ROWS O3265 AND O3245, TWO PIECES, TWO HEADS: THE RIDER STANDS THROUGH A LORD'S DEATH; THE DEATH IS SEEN ON THE UPRIGHT PHONE. O3265 BY ITSELF MOVES ONE STORED RIDE (ONE OF O1949'S ELEVEN); O3245 MOVES NONE; MANIFEST NOT MOVED
+
+THE HEADS, one stack over 7d6252c0 (row O3224 below; main c8fa7029 under all of it):
+- ROW O3265, agent/rider-finish-still:
+  - 44c951e0d391631b19a27def77a7f2b33ae5df88: the failing test alone, tests/sim/rider/finish-still.test.ts (+206).
+  - 82d832b41ace4bc3743772f06e1909749a92b6d0: the cure, src/sim/rider/index.ts (+43), and clause (3) of the test
+    (+3 −2). THE HAND-IN OF THE ROW.
+- ROW O3245, agent/rider-lord-seen, on top of it:
+  - 4d02548f5e25c0005f6a15a7157e43f7416d33d2: the failing test alone, tests/sim/rider/lord-death-seen.test.ts (+302).
+  - ceeddcae29bfe58a9962eaddc119ff33b9bdf596: the cure: src/sim/rider/lord-seen.ts (new, 156 lines),
+    src/sim/rider/index.ts (+18), and clause (8) of the test (+18 −1). THE HAND-IN OF THE ROW (under this record's
+    own commit, a record alone).
+
+### WHAT A PLAYER SEES
+
+- O3265. A lord takes his killing hit while the player holds the stick: the knight stands where the hit found
+  him, at once, through the whole of the lord's six-pose death (lord_death_s). He does not turn; a stick turned
+  in the death turns nothing. Before the cure he rode on through it. What he rides after the death he rides
+  from a standstill.
+- O3245. On a window taller than wide (the upright phone), a lord killed where the window does not show him:
+  from the final hit the camera pans smoothly to the nearest place that holds his whole picture under the top
+  strip, is there on the first tick of his second death pose (lord_death_key_every_s after the hit), holds him
+  whole through his last pose, and goes back to the knight over the same time when the ring breaks, so the gems
+  of the settle fly to a knight who is in the picture. Where the lord is whole in the window already nothing
+  moves. Under Reduce motion both ways are a cut. Windows wider than tall are as built (the keeper's word of the
+  ruling; the sideways fault is row O3274, floor reader 10's red, not ruled).
+
+### THE STORED RIDES
+
+- O3265 BY ITSELF MOVES ONE: judged/la1-10-all-seed-20261203-ipad.json, from its checkpoint 187 of 189 (step
+  61178, world tick 59817, the lord's death) to its end (still a clear, at tick 59937; end hash
+  5fd8a7a618bcf817). MEASURED, a probe: O1949's one line of src/sim/field/index.ts turned back ON DISK (never
+  committed; the file laid back and read back the same, `git status` empty), `node tools/replay.mjs --json`,
+  alone, niced, 82d832b4's tree: "22 of 23 replays equal", that ride the one. The ride is already one of the
+  eleven O1949 moves, so on the stack the count stands: MEASURED on 82d832b4 as it is, "12 of 23 replays
+  equal"; against the record of 7d6252c0's tree the eleven others hold field for field and that ride alone
+  differs, from the checkpoint named.
+  WHY IT MOVES: the stored ride's bot held its steer through the lord's death and the knight rode on; now he
+  stands.
+- O3245 MOVES NONE. MEASURED on ceeddcae, alone, niced: as it is, 9:42:12 to 9:59:14 PM, "12 of 23", all 23
+  results equal field for field to 82d832b4's record; with O1949's line turned back on disk, 10:17:27 to
+  10:35:53 PM, "22 of 23", all 23 equal field for field to 82d832b4's record taken the same way; the files
+  differ in the stamp `made` alone (a walk of both). The file was laid back: "RESTORED same STATUS 0".
+  WHY NONE: no stored ride on a window taller than wide holds a lord's death (STATED by the measure: none
+  moved), and where the middle is not moved no key is written, so the state of such a death is as it was.
+- MANIFEST: not moved. No file of judged/, replays/ or public/ in either diff. The stored rides themselves are
+  not re-taken by me: that is their keeper's on the lead's word.
+
+### O3265, THE CURE
+
+game-plan/ENEMIES-lords.md l.847: "The rider does not move during the finish." The contract tells the death as
+the fight's stage 'dying', a stage a lord alone has. In step 5, where that stage stands, the step is
+`finishStep` alone: speed and velocity nothing, prev = pos, the stop told once (riderMoved, as where his speed
+runs out), then the camera by its own rule. The steer is taken in step 1 as ever and not read.
+PICKS (2, in finishStep's comment, src/sim/rider/index.ts):
+1. He stands AT ONCE, not over rider_stop_s (the plan says "does not move" and names no time for the stop; over
+   rider_stop_s he would ride on for some ticks of the finish). To undo: let step 5's stop run by a steer read
+   as nothing.
+2. He turns no way through it (the plan does not say whether he turns): rider.dir, the side his picture shows
+   and a told side stand as the hit found them. To undo: take the facing's lines of step 5 in.
+
+### O3245, THE CURE
+
+The lead's ruling (pm290, by the keeper, 8:21 PM): "the camera eases to the lord from the final hit so his
+picture stands whole inside the HUD-clear rectangle from his second key to his last, and back to the knight
+for the settle; the wide window stays as built." The keeper, 8:28 PM: "keep the window a thing the cure reads
+and not a constant."
+HOW: `lordSeenStep` (src/sim/rider/lord-seen.ts) has the last word on the camera's middle, after the hold at a
+map's wall. In 'dying' in a window taller than wide (base.h > base.w, read on the tick) the middle goes toward
+the nearest middle holding his picture box whole in the window of that tick under its top strip
+(base.hudTop x zoom), by the smooth step t x t x (3 − 2t), t from the tick of the final hit
+(state.stats.bossKillTicks, the contract's record) to the first tick of his second key. The offset is kept
+(`cam.gaze`) only where it is not nothing; after the death it is let go by the same curve over the same time
+(`cam.gazeAt`), then both keys are taken out. The window is read anew on every tick: a view told in his death
+(another kind of bar, a window turned) holds him in its own rectangle on that tick (clause (7)).
+PICKS (5, in the head of src/sim/rider/lord-seen.ts):
+1. WHERE in the rectangle: the nearest place, his box on the side he lay beyond, so the knight stays in the
+   picture wherever both can be. To undo: his box's middle on the rectangle's.
+2. THE CURVE AND ITS TIME: the camera's own smooth step, done on the second key's first tick.
+3. THE WAY BACK takes the time of the way there (lord_death_key_every_s): victory_settle_s (1.2 s) is shorter
+   than boss_camera_ease_s (1.5 s), so the camera's own ease would not be back before the settle ends.
+4. REDUCE MOTION: both ways a cut (BALANCE-feel.md l.178; ENEMIES-lords.md l.848).
+5. THE BOX: the plan gives a body a drawn length and no width (BALANCE-feel.md l.233); the scene's box
+   (src/ui/edge-marker.ts pictureBox) is its builder's marked pick and the rules may not read a scene, so the
+   same sum is said again in `pictureBoxOf` and clause (8) holds the two equal for every radius of the plan's
+   table, a lord's and one wider than every row. A STAND-IN: the lasting form is one function of the contract
+   both read. ASKED of the lead in rf93, my pick: leave the stand-in till the contract's builder has a slot.
+O2405 IS NOT CROSSED: that row is the lord under his own bar at the fight's FIRST step on the sideways phone
+and the computer, and waits on Brandon; this cure acts in 'dying' alone, in windows taller than wide alone.
+
+### MEASURED (my machine, niced, alone but where said)
+
+ON 82d832b4 (run of 8:45:48 to 9:39 PM; I killed it at 9:39 PM before its wide list):
+- `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0, no line.
+- The gate list (tests/sim/field, tests/sim/rider, tests/sim/contract, tests/no-clock.test.ts,
+  tests/engine-math.test.ts, tests/tools/picks.test.ts, picks-unnamed.test.ts, skips.test.ts): 287 files
+  passed, 0 failed; 3,949 tests passed, 1 expected fail, 0 failed.
+- `node tools/skips.mjs --check`: PASS, 170 rows. `node tools/picks.mjs --check`: exit 1 as on every branch, 5
+  marks not in the lead's file. `npm run build` exit 0.
+- The red 44c951e0 by itself: 33 of 39 failed (the six that passed are the controls and the knight who stood
+  before the hit); at 82d832b4 39 of 39.
+- Floor reader 10's red of the row (b9df182e, tests/sim/integration/lord-finish-rider-still.test.ts, laid
+  untracked, run, removed; no line of his moved): 9 of 9 at 82d832b4.
+ON ceeddcae (run of 9:41:59 PM to 12:33:33 AM of Dec 12, alone: nothing else ran on the machine; I read files beside it):
+- plan-values exit 0; tsc exit 0, no line (9:42:12 PM).
+- The same gate list, 9:59 to 10:16:45 PM: 288 files passed, 0 failed; 3,996 tests passed, 1 expected fail, 0
+  failed.
+- skips PASS, 170 rows. picks exit 1: 10 marks not in the lead's file: src/sim/field/index.ts l.228,
+  src/sim/rider/index.ts l.1765 and l.1768, src/sim/rider/lord-seen.ts l.27, l.30, l.32, l.35, l.38,
+  tests/sim/field/gem-flies.test.ts l.14, tests/sim/rider/block-heard-once.test.ts l.31. `npm run build` exit 0
+  (10:17:10 PM; dist 1,037 files).
+- The red 4d02548f by itself: 25 failed, 21 passed of 46; at ceeddcae 47 of 47 (clause (8) came with the cure).
+- Floor reader 10's red of the row (ae9bc2e1, tests/sim/integration/lord-death-seen-upright.test.ts, laid
+  untracked, run, removed; no line of his moved): 2 of 2 at ceeddcae: far, clear 150 of 150 ticks from the
+  second key; near, the view moved by at most 1.03e-7 L.
+- THE WIDE LIST (tests/sim/integration, tests/sim/boss, tests/lands, tests/scenes/level, and the 24 files
+  outside them that name 'dying', lordKilled or lord_death_s), 10:36 PM to 12:33:33 AM: 4 files failed | 968 passed | 5 skipped (977);
+  tests 5 failed | 13,114 passed | 9 expected fail | 179 skipped | 11 todo. THE FOUR RED FILES:
+  - tests/lands/la5/elite-cards.test.ts, 2 of 56: l.430 "expected 2.1634841460425256 to be close to 2.3"
+    (Glacial Cleave, the Jarl Frost-Splinters); l.637 "steps inside the retreat that did not back off:
+    expected 41 to be +0" (the Caller's band).
+  - tests/lands/la5/frostbow-rebound.test.ts, 1 of 29: the converse of O2527, "the shard 690 reached him on
+    tick 13760" (by tests/lands/la5/boss-cards.ts l.1243).
+  - tests/lands/look/weapon-shapes-under-the-knight-in-ten-minutes.test.ts, 1 of 20: l.198 "cathedral_of_dawn
+    box: expected null not to be null" (row O2636).
+  - tests/world/bodies/tougher-states.test.ts, 1: l.311, a proof sheet JPEG that a thin clone does not hold;
+    red with main's own src too: NOT MINE and no fault of the build.
+  THE THREE LAND FILES ARE RED BY O1949 (79e77589, the food's ruling, handed in Dec 11), NOT BY THESE TWO
+  ROWS. MEASURED by probes, files laid on disk and laid back ("RESTORED same STATUS 0" each time), never
+  committed: P0, ceeddcae as it is, 12:35 AM: 5 failed | 116 passed in the four files. P1, the rider of
+  7d6252c0 (no O3265, no O3245): the same 5. P2, main c8fa7029's rider, field and contract/modules.ts: the
+  three land files green (120 passed), tougher-states alone red. Q1, 1:40:59 to 1:44:16 AM, main's rider
+  (blob 0e78505d: no O3224, O3265, O3245) with O1949's field and contract in: the three land files 4 failed
+  | 101 passed (105). So the food's rule alone moves them: a whole knight leaves the Roast Haunch lying, the
+  rides of those files go another way from the first haunch he passes whole, and three witnesses of the
+  rides as they were no longer hold. They are other owners' files; no line of theirs is touched by me.
+
+### NOT RUN, UNKNOWN
+
+- NOT RUN: the whole `npm test` (every folder) on either head; the wide list on 82d832b4 itself (it ran on
+  ceeddcae, which holds it); `npm run bots`, the play proof, a film; anything on main e6621f0f (not fetched:
+  no word yet); the page in a browser on a real phone.
+- UNKNOWN: how the pan reads to the eye at 0.5 s there and 0.5 s back (no look of mine is a judgement of it:
+  Brandon's); the reds of new main under these heads.
+
+### FAULTS OF MINE, NAMED
+
+- A RED A WHOLE RUN WOULD HAVE FOUND: I handed in O1949 (79e77589) and O3224 (7d6252c0) with my own folders,
+  the contract's and the gates run, and NOT the wide list (tests/lands, tests/sim/integration, tests/sim/boss,
+  tests/scenes/level). The three land files above are red by O1949 since then, and 7d6252c0 went into the cut
+  of the eighth with them unread. Named to the lead (rf92, 1:30 AM), the landing builder and the keeper. From
+  now a mover of mine rides the wide list before its hand-in.
+
+- One git typed WITHOUT the flag, about 8:43 PM: `git stash -q -- src/sim/rider/index.ts`. df did not move and
+  no tmp_pack came; the stash was popped under the flag. Every git since is under the flag.
+- The message of commit 82d832b4 says clause (5) of the test changed in it. It did not: its form (he stands at
+  once, his velocity nothing) was in the red 44c951e0 already; clause (3) alone changed with the cure (the
+  stop is told once on the death's first tick). The commit stands as pushed (never rebase, never force).
+- The wide list was not run at 82d832b4 itself.
+
+### NEXT: see the entry above.
+
 ## Dec 11, 2026, 8:39 PM MT: ROW O3224, THE RIDER KEEPS NO MINUS ZERO: NO STORED RIDE MOVES BY IT (THE ELEVEN OF O1949 BELOW STAND AS THEY STOOD); MANIFEST NOT MOVED
 
 THE HEAD: agent/rider-no-minus-zero, three commits over 79e77589 (the joined food head below, main c8fa7029
