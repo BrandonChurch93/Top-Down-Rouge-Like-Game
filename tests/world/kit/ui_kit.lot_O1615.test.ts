@@ -85,6 +85,10 @@ import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { LAYOUTS, TITLE_RIDER, TITLE_RIDER_AT } from '../../../pipeline/art/ui_kit.mjs';
 import { findBrowser } from '../../../tools/browser.mjs';
 import { FAMILY, ROOT, WINDOWS, WITHIN_PX } from './lay_measure.mjs';
+// THE RULE ITSELF (his paint, his place, what is read of a cell) is the code of rider_foot.mjs since KIT 183, moved
+// there letter for letter so that ui_kit.rider_foot.test.ts holds each clause of it on stills made by hand, with no
+// browser. `STEP` is said there: how far two runs of the tool at one time paint one px apart (MEASURED, above).
+import { STEP, grown, paintOf, readFoot } from './rider_foot.mjs';
 
 /** Every test here decodes pictures: the named limit of a test that does (the lead's rule of Dec 4, 2026). */
 const READS_MS = 60_000;
@@ -95,9 +99,6 @@ const READS_MS = 60_000;
  * well as this file's own. MEASURED Dec 11, 2026, alone, the two runs at one time: one size, 167 cells, this file
  * whole in 508.08 s (10:11 PM MT); three sizes, 487 cells, in 1513.38 s (10:22 PM MT). */
 const ROUND_MS = 2_400_000;
-/** How far two runs of the tool at one time paint one px apart, in a channel: MEASURED, see the head of this file.
- * A px is his paint where the two stills differ by MORE than this. A number of the measure, none of the game. */
-const STEP = 1;
 /** The screen that is the Title itself, by its folder's name: the plain test holds its moments. */
 const TITLE = 'title';
 
@@ -158,64 +159,16 @@ const still = (kind: string, c: Asked): Still => {
   const path = fileOf(kind, c, '.png');
   return decodePng(readFileSync(path), path) as Still;
 };
-const bytesOf = (s: Still): number => s.data.length / (s.width * s.height);
-
 /** His paint in a cell: the px in which the two stills differ by more than STEP in a channel; null where none does. */
 function seenIn(c: Asked): { seen: Seen; bare: Still } | null {
   const a = still('with', c), b = still('bare', c);
-  if (a.width !== b.width || a.height !== b.height || a.data.length !== b.data.length) throw new Error(`${label(c)}: the two stills are not of one size`);
-  const bytes = bytesOf(a);
-  const mask = new Uint8Array(a.width * a.height);
-  let count = 0, top = -1, low = -1, left = a.width, right = -1;
-  for (let y = 0; y < a.height; y++) {
-    for (let x = 0; x < a.width; x++) {
-      const at = (y * a.width + x) * bytes;
-      let differs = false;
-      for (let k = 0; k < bytes; k++) if (Math.abs(a.data[at + k]! - b.data[at + k]!) > STEP) { differs = true; break; }
-      if (!differs) continue;
-      mask[y * a.width + x] = 1;
-      count += 1;
-      if (top < 0) top = y;
-      low = y;
-      if (x < left) left = x;
-      if (x > right) right = x;
-    }
-  }
-  return count === 0 ? null : { seen: { mask, count, top, foot: low + 1, left, right: right + 1, width: a.width, height: a.height, shown: a }, bare: b };
+  let seen: Seen | null;
+  try { seen = paintOf(a, b, STEP as number) as Seen | null; } catch (e) { throw new Error(`${label(c)}: ${(e as Error).message}`); }
+  return seen === null ? null : { seen, bare: b };
 }
 
-/** A paint grown by `by` px to every side (a px is near where a px of the paint lies within `by` of it both ways). */
-function grown(mask: Uint8Array, width: number, height: number, by: number): Uint8Array {
-  const across = new Uint8Array(mask.length), out = new Uint8Array(mask.length);
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    if (mask[y * width + x] !== 1) continue;
-    for (let d = Math.max(0, x - by); d <= Math.min(width - 1, x + by); d++) across[y * width + d] = 1;
-  }
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    if (across[y * width + x] !== 1) continue;
-    for (let d = Math.max(0, y - by); d <= Math.min(height - 1, y + by); d++) out[d * width + x] = 1;
-  }
-  return out;
-}
-
-/** THE RULE, on a paint read in a window whose place is known: see the head of this file. */
-function read(mask: Uint8Array, foot: number, shown: Still, place: Place, hooves: number): Read {
-  const bytes = bytesOf(shown);
-  const under = foot * place.width;
-  let off = 0, bare = 0;
-  for (let i = 0; i < mask.length; i++) {
-    if (mask[i] === 1) { if (place.near[i] !== 1) off += 1; continue; }
-    if (i < under || place.mask[i] !== 1) continue;
-    let same = true;
-    for (let k = 0; k < bytes; k++) if (shown.data[i * bytes + k] !== place.bare.data[i * bytes + k]) { same = false; break; }
-    if (same) bare += 1;
-  }
-  const at = hooves * place.height;
-  const over = at - foot;
-  const high = over > WITHIN;
-  const hangs = high && (off > 0 || bare > 0 || at - place.foot > WITHIN);
-  return { over, off, bare, covered: high && !hangs, hangs };
-}
+/** THE RULE, on a paint read in a window whose place is known: see the head of this file, and rider_foot.mjs. */
+const read = (mask: Uint8Array, foot: number, shown: Still, place: Place, hooves: number): Read => readFoot(mask, foot, shown, place, hooves, WITHIN) as Read;
 
 const round = (n: number): string => (Math.round(n * 10) / 10).toFixed(1);
 

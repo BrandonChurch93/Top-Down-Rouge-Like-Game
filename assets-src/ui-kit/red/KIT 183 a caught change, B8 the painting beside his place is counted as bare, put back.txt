@@ -1,0 +1,190 @@
+KIT 183, a caught change of the rule of row O1615 (tests/world/kit/rider_foot.mjs), turned by hand and PUT BACK.
+B8: the painting beside his place is counted as bare.
+The line as it stands:  if (i < under || place.mask[i] !== 1) continue;
+The line as turned:     if (i < under) continue;
+Run: npx vitest run tests/world/kit/ui_kit.rider_foot.test.ts --fsModuleCache=false, alone, no browser. Exit 1.
+After the put back the md5 of rider_foot.mjs is 5a2457d33c88f151d4dcc4e2077108af, as before.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.rider_foot.test.ts (9 tests | 7 failed) 27ms
+   ❯ row O1615, the rule by which a still is read: each clause on stills made by hand, no browser (tests/world/kit/rider_foot.mjs) (9)
+     ✓ finds his paint as the px in which the two stills differ by more than the step, with its box and his foot; none where the two are one still; and it refuses two stills of two sizes 4ms
+     × HE STANDS: on the Title, in a cell that draws him as the Title does, and where his foot is seen up to the reach over the place of his hooves 8ms
+     × HE HANGS, LIFTED OFF HIS PIN: his paint moved up by one px more than the reach is off his place and his foot is seen over the ground (kt82: "it must still turn red when he is lifted off his pin") 3ms
+     × HE HANGS, THE PIN ITSELF LIFTED: where the Title draws him one px more than the reach over the place of his hooves, every cell that draws him as that Title does hangs, though no px of his paint is off his place and none of it is bare 2ms
+     × HE HANGS, CUT OFF WITH NOTHING LIFTED: his last rows are not drawn and the painting shows there as the Title has it without him 2ms
+     × HE IS COVERED AND STANDS: a button drawn over his last rows, in the still with him and in the still without, on his pin (kt82: "must pass where a drawn button covers his feet on his pin") 2ms
+     × A BUTTON THAT DOES NOT REACH ACROSS HIM: where the rest of his last rows is drawn he stands by his foot as seen; where the rest is not drawn and the painting shows, he hangs by the px left bare 2ms
+     ✓ WHERE HIS FOOT IS SEEN ON THE GROUND OR UNDER IT THE PIN IS NOT ASKED: moved sideways, or lower than the painter set him, he is read as standing, and how far under is told 1ms
+     × WHAT THE RULE CANNOT SEE, held as the lot's test says it so that it is not forgotten: a stray px under a lifted rider is read as his foot, and a px drawn over him in the very colour of the painting is read as bare 2ms
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 2 passed (9)
+   Start at  16:36:29
+   Duration  530ms (transform 56%, setup 22%, import 13%, tests 8%, worker 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.rider_foot.test.ts > row O1615, the rule by which a still is read: each clause on stills made by hand, no browser (tests/world/kit/rider_foot.mjs) > HE STANDS: on the Title, in a cell that draws him as the Title does, and where his foot is seen up to the reach over the place of his hooves
+AssertionError: expected { over: +0, off: +0, bare: 960, …(3) } to deeply equal { over: +0, off: +0, bare: +0, …(3) }
+
+- Expected
++ Received
+
+@@ -1,7 +1,7 @@
+  {
+-   "bare": 0,
++   "bare": 960,
+    "covered": false,
+    "foot": 60,
+    "hangs": false,
+    "off": 0,
+    "over": 0,
+
+ ❯ tests/world/kit/ui_kit.rider_foot.test.ts:95:19
+     93|   it('HE STANDS: on the Title, in a cell that draws him as the Title d…
+     94|     const still = cell(over(painting(), RIDER, INK), painting(), TITLE…
+     95|     expect(still).toEqual({ over: 0, off: 0, bare: 0, covered: false, …
+       |                   ^
+     96|     const within = cell(over(painting(), moved(RIDER, 0, -WITHIN), INK…
+     97|     expect([within.over, within.hangs, within.covered]).toEqual([WITHI…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/world/kit/ui_kit.rider_foot.test.ts > row O1615, the rule by which a still is read: each clause on stills made by hand, no browser (tests/world/kit/rider_foot.mjs) > HE HANGS, LIFTED OFF HIS PIN: his paint moved up by one px more than the reach is off his place and his foot is seen over the ground (kt82: "it must still turn red when he is lifted off his pin")
+AssertionError: expected [ 3, 840 ] to deeply equal [ 3, +0 ]
+
+- Expected
++ Received
+
+  [
+    3,
+-   0,
++   840,
+  ]
+
+ ❯ tests/world/kit/ui_kit.rider_foot.test.ts:109:40
+    107|     const plate: Box = { left: RIDER.left - 4, right: RIDER.right + 4,…
+    108|     const hidden = cell(over(over(painting(), moved(RIDER, 0, -ONE_MOR…
+    109|     expect([hidden.over, hidden.bare]).toEqual([ONE_MORE, 0]);
+       |                                        ^
+    110|     expect(hidden.off).toBeGreaterThan(0);
+    111|     expect([hidden.hangs, hidden.covered]).toEqual([true, false]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/world/kit/ui_kit.rider_foot.test.ts > row O1615, the rule by which a still is read: each clause on stills made by hand, no browser (tests/world/kit/rider_foot.mjs) > HE HANGS, THE PIN ITSELF LIFTED: where the Title draws him one px more than the reach over the place of his hooves, every cell that draws him as that Title does hangs, though no px of his paint is off his place and none of it is bare
+AssertionError: expected [ 3, +0, 1104 ] to deeply equal [ 3, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+    3,
+    0,
+-   0,
++   1104,
+  ]
+
+ ❯ tests/world/kit/ui_kit.rider_foot.test.ts:118:55
+    116|     const lifted = placeAt(high);
+    117|     const onTitle = cell(over(painting(), high, INK), painting(), lift…
+    118|     expect([onTitle.over, onTitle.off, onTitle.bare]).toEqual([ONE_MOR…
+       |                                                       ^
+    119|     expect([onTitle.hangs, onTitle.covered]).toEqual([true, false]);
+    120|     // And a button over his last rows does not make a lifted pin read…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/world/kit/ui_kit.rider_foot.test.ts > row O1615, the rule by which a still is read: each clause on stills made by hand, no browser (tests/world/kit/rider_foot.mjs) > HE HANGS, CUT OFF WITH NOTHING LIFTED: his last rows are not drawn and the painting shows there as the Title has it without him
+AssertionError: expected 1104 to be 48 // Object.is equality
+
+- Expected
++ Received
+
+- 48
++ 1104
+
+ ❯ tests/world/kit/ui_kit.rider_foot.test.ts:130:23
+    128|     const read = cell(over(painting(), cut, INK), painting(), TITLE);
+    129|     expect([read.over, read.off]).toEqual([ONE_MORE, 0]);
+    130|     expect(read.bare).toBe((RIDER.right - RIDER.left) * ONE_MORE);
+       |                       ^
+    131|     expect([read.hangs, read.covered]).toEqual([true, false]);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/world/kit/ui_kit.rider_foot.test.ts > row O1615, the rule by which a still is read: each clause on stills made by hand, no browser (tests/world/kit/rider_foot.mjs) > HE IS COVERED AND STANDS: a button drawn over his last rows, in the still with him and in the still without, on his pin (kt82: "must pass where a drawn button covers his feet on his pin")
+AssertionError: expected [ 57, 3, +0, 840 ] to deeply equal [ 57, 3, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+    57,
+    3,
+    0,
+-   0,
++   840,
+  ]
+
+ ❯ tests/world/kit/ui_kit.rider_foot.test.ts:137:57
+    135|     const plate: Box = { left: RIDER.left - 4, right: RIDER.right + 4,…
+    136|     const read = cell(over(over(painting(), RIDER, INK), plate, PLATE)…
+    137|     expect([read.foot, read.over, read.off, read.bare]).toEqual([plate…
+       |                                                         ^
+    138|     expect([read.covered, read.hangs]).toEqual([true, false]);
+    139|     // His paint up to the reach aside of his place is on his pin stil…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/world/kit/ui_kit.rider_foot.test.ts > row O1615, the rule by which a still is read: each clause on stills made by hand, no browser (tests/world/kit/rider_foot.mjs) > A BUTTON THAT DOES NOT REACH ACROSS HIM: where the rest of his last rows is drawn he stands by his foot as seen; where the rest is not drawn and the painting shows, he hangs by the px left bare
+AssertionError: expected [ 3, +0, 895 ] to deeply equal [ 3, +0, 3 ]
+
+- Expected
++ Received
+
+  [
+    3,
+    0,
+-   3,
++   895,
+  ]
+
+ ❯ tests/world/kit/ui_kit.rider_foot.test.ts:156:46
+    154|     const cut: Box = { ...RIDER, foot: RIDER.foot - ONE_MORE };
+    155|     const bare = cell(over(over(painting(), cut, INK), half, PLATE), o…
+    156|     expect([bare.over, bare.off, bare.bare]).toEqual([ONE_MORE, 0, ONE…
+       |                                              ^
+    157|     expect([bare.hangs, bare.covered]).toEqual([true, false]);
+    158|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/world/kit/ui_kit.rider_foot.test.ts > row O1615, the rule by which a still is read: each clause on stills made by hand, no browser (tests/world/kit/rider_foot.mjs) > WHAT THE RULE CANNOT SEE, held as the lot's test says it so that it is not forgotten: a stray px under a lifted rider is read as his foot, and a px drawn over him in the very colour of the painting is read as bare
+AssertionError: expected [ 841, true, false ] to deeply equal [ 1, true, false ]
+
+- Expected
++ Received
+
+  [
+-   1,
++   841,
+    true,
+    false,
+  ]
+
+ ❯ tests/world/kit/ui_kit.rider_foot.test.ts:176:51
+    174|     const hole: Box = { left: RIDER.left, right: RIDER.left + 1, top: …
+    175|     const read = cell(over(over(over(painting(), RIDER, INK), plate, P…
+    176|     expect([read.bare, read.hangs, read.covered]).toEqual([1, true, fa…
+       |                                                   ^
+    177|   });
+    178| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
