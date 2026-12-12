@@ -1,3 +1,58 @@
+## Dec 12, 2026, 12:03 PM MT. O3226 joined (V1's cure of the dim tool's reason); O2775 measured, its head HELD for the lead's word
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED by either head.
+
+O3226, on agent/screens-o3226:
+- 72f47541: V1's 7aec80aa merged over cd93cf02 (his red b996d8a7, tests/app/dim-tool-says-why-in-helpers-place.test.ts;
+  his cure in my src/ui/binders/level_up.ts and one `export` in src/ui/binders/hand-detail.ts, lent by the keeper's
+  lot). One knot, the import lines of level_up.ts: both sides kept, by hand. READ by me before it was laid.
+- MEASURED on 72f47541 (11:21 to 11:27 AM): type check 0; the 60 test files that name the hand's binder, the detail,
+  the tools or the lessons, in one list: 60 green, 831 passed, 7 expected fail, 2 skipped; his test 6 of 6.
+- NOT RUN on it yet: the build, the whole page check (owed before it is named for a round).
+
+O2775 (the FALLEN panel over the ring round the fallen rider), on agent/screens-o2775, a branch of its own over 72f47541:
+- 9507792d: floor reader 9's e42cca75 merged (his red deab789c, tests/app/revive-panel-clear.test.ts; his function
+  `reviveClear` in src/ui/revive-patch.ts with tests/ui/revive-clear.test.ts; the page did not lay it).
+- 7ad5fe5a: the page lays it (one line of src/app/game.ts, marked PICK with its undo; the same in
+  tests/app/helpers.ts so a test composes as the page does) and tests/app/revive-clear-figures.test.ts (new, mine).
+- THE RED BEFORE: 1 failed of 17 (the sideways phone). AFTER: 17 of 17; with the figures test and
+  revive-patch-follows: 4 files, 25 of 25. Type check 0.
+- THE FIGURES, MEASURED, the ride at rest, each window at Text 100, 125 and 150 (the same at the three sizes but
+  where said). The ring's box is the carried stand-in ring grown by the view's measure (1.33 in every window).
+
+| window | ring's box, px a side | panel to the ring BEFORE | AFTER | block moved | plate's rim against the safe box AFTER | words and controls to the safe box AFTER |
+|---|---|---|---|---|---|---|
+| wide | 366.67 | 10.67 px clear | the same | 0 | 48 px inside | 76 px |
+| ipad | 453.33 | 20.33 px clear | the same | 0 | 28 px inside | 68 px |
+| phoneUpright | 442 | 197.68, 164.68, 131.68 px clear | the same | 0 | at it (0 px) | 57 px |
+| phoneSideways | 442 | 47 px INTO it (0.11 of its side) | 0 px: edge on edge | 47 px (15.67 pt) | PASSES it by 47 px (15.67 pt) | 10 px (3.33 pt) |
+
+  On the sideways phone the moved plate still stands 130 px from the window's right edge (the safe box's band there
+  is 177 px).
+- WHAT THE FIGURES SAY: on the sideways phone no cover of the ring and the plate inside the safe box cannot both
+  hold with the panel as composed: the plate stood AT the safe box's edge and reached 47 px into the ring. The
+  function moves the block by what the words and the controls allow (57 px of room; 47 needed), so the words and
+  the buttons stay inside the safe box and only the plate's rim passes it.
+- LR153 ASKS MORE THAN NO COVER: "its inner edge 1 L clear of the rider's ring; the ring is drawn on every shape,
+  3 L across". By that word 1 L on the ride is a third of the ring's box: 122.2 px wide, 151.1 px ipad, 147.3 px
+  on the phones (COMPUTED from the measured box, not measured by a test). The panel stands that clear only on the
+  upright phone at Text 100 and 125; wide, ipad, the upright phone at 150 and the sideways phone do not. The
+  function gives 0 px clear, not 1 L: 1 L on the sideways phone would need the block moved 194.3 px, and the words
+  have 57.
+- THE WAYS, none picked by me: (A) as 7ad5fe5a lays it: no cover, the rim 47 px past the safe box, words and
+  buttons inside; (B) the panel keeps its place and covers 47 px of the ring's box; (C) a narrower panel or another
+  place for it on the sideways phone: the composed files' work, not a binder's.
+- THE NEAR LIST on 9507792d plus the cure (11:30 to 11:59 AM; every test file that names revive, FALLEN or
+  controller_lost, 304 files, far wider than the piece): 281 green, 1 skipped, 22 red, 5,110 tests passed. The 22:
+  20 files of tests/world and tests/tools/keys-laid.test.ts, each by a file of assets-src/ that this seat does not
+  hold (ENOENT; the seat is sparse); tests/ui/hand-pictures-played.test.ts, 2 of 14 ("the ride is of this tree's
+  data": the stored rides' cause, sa109). No red in tests/app; none other in tests/ui.
+- NOT RUN: the build, any page check, the quick list, npm test. NOT FOR A ROUND before the lead's word.
+
+LENT ROWS READ AND ANSWERED this hour: O3063 (the data's builder's 7a03a065: the diff of core.ts and store.ts READ,
+reads right, NOT ridden by me); O3081 (his shape by `RunFacts`, as `promptCaps`: YES; to be proved against
+72f47541); the second helper's three knots with 02dfdff0 (YES to each; not laid, K1 holds it).
+
 ## Dec 12, 2026, 11:19 AM MT. O2673 with O2747 (first ten minutes): a lesson of the hand no longer comes for a part of an entrance; O3038 joined and ridden
 
 src/data/MANIFEST.json and the stored rides: NOT MOVED.
