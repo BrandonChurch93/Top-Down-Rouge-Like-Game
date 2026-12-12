@@ -2,6 +2,62 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## SAINT'S RAY (saints_ray.ts), CLAUSE BY CLAUSE: 104 CUTS, WHAT HOLDS EACH (Dec 11, 7:28 PM, clock read)
+
+- THE HEAD: `agent/weapons_helper-saints-ray-clauses` at a1cb0418d2392373b7e99f7c9b0d1bc80b2c93cb, ONE commit over 1a9625ec15726fecd373ede4bf6150c1e19292fa (the Plague Mire head). One new file, tests/sim/weapons/saints_ray_clauses.test.ts (287 lines, 22 cases). No file of src/ moved; MANIFEST not moved.
+- MEASURED on that tree (between the clock reads of 7:10 PM and 7:27 PM): `npx vitest run tests/sim/weapons/saints_ray_clauses.test.ts` -> 1 file, 22 of 22 passed; `npx tsc --noEmit -p .` -> exit 0, 0 lines. The whole npm test and the whole build: NOT RUN.
+- THE RIDES, MEASURED, each cut against one list, the greens of a ride passed on to the next (cuts in /tmp/fs/cutss.py on the seat, numbered from 0):
+  - sr1, 104 cuts against saints_ray.test.ts (40 tests): 32 RED, 72 GREEN.
+  - sr2, the 72 against the 14 other quick files of tests/sim/weapons that run the weapon's tick: contract3, facing_turned, fire_beat, ground, hits_before, plays, reads, recipes, rune_stones_way, shape_hits, shape_show, shape_what, since_turn_keep, stops_shots (806 tests): 36 RED, 36 GREEN.
+  - sr3, the 36 against eight files outside the folder that name the weapon: tests/data/ray-beam-width.test.ts, tests/data/anim-scale-all-weapons.test.ts, tests/scenes/level/under-knight-shapes.test.ts, tests/scenes/level/sweep-under.test.ts, tests/world/effects/ray.test.ts, tests/world/effects/weapons.test.ts, tests/world/effects/tell-fill.test.ts, tests/world/effects/cathedral.test.ts (130 tests on the clean tree): 4 RED (6, 71, 77, 89), 32 GREEN.
+  - sr4, the 32 against the long files props_beyond_reach.test.ts and props_edges.test.ts (187 tests): 2 RED (50, the wedge from the start; 81, the props), 30 GREEN.
+  - sr5, the 30 against the first laying of saints_ray_clauses.test.ts: 23 RED, 7 GREEN; cut 41 among the greens (the tell's far end along y: every bed's knight faces along x, so the sine was nothing). The case was given a knight who has ridden an eighth of a turn off the axis.
+  - sr6, the 30 again against the file as committed: 24 RED, 6 GREEN.
+- THE SUM: of 104 cuts, 74 are red by the files that stood, 24 more by the new file, 6 are not held (four the same code, one the same on the data, one that no build I can make reaches; STATED with reasons below).
+- NOT MEASURED: tests/sim/weapons/saints_ray.real.test.ts and tests/sim/weapons/made_7e_grid.test.ts (long files); tests/sim/integration/forward-lift-ride.test.ts, tests/lands/la6/finds.test.ts and tests/world/kit/ui_kit.land_badges.test.ts, which name the weapon (STATED from a search of the names, not from a run).
+- WHAT THE CASES FOUND (no fault of the weapon; every clause was right in saints_ray.ts):
+  - a body's size: the beam's strip without the body's hurt radius behind the root (3) and past the tip (4) left every standing file green: the beds' bodies have no size. The new case lays a body as wide as the beam is to one side off each corner, on the side the beam turns away from, and reads the tick it is hit.
+  - Area: the width not scaled (28), the reach of the strip the beam stands on at the start and at the end of a tick not scaled (79, 80) and the cap taken off (24) left every standing file green. The standing test of the cap lays its far body at twice the cap, past the row's length times Area, so a beam with no cap at all did not reach it. The new case lays one between the cap and that.
+  - Attack speed: the scale taken off (9), read from the unscaled cooldown (10), from the sweep and the wind-up together (11), and the wind-up or the circle alone left unscaled (12, 13) left every standing file green: no standing bed has a period shorter than the sweep. The new case sets the Attack speed that takes the row's cooldown to cooldown_min_s and reads the tick each of a ring of bodies is hit.
+  - the wedge between two ticks' beams (70, the sector taken off; 73, its radius unscaled): green everywhere, since at the authored speed the two strips cover the whole wedge. At the shortest period a tick's turn is wide, and the ring's bodies lie between the strips.
+  - the beat `end`: from the field's 0,0 (94) and `last` true while another sweep is open (95, 97) left every standing file green.
+  - the shapes for the scene: the tell's and the beam's length unscaled (40, 41, 63), the beam's root at 0,0 (60), `until` a tick late or the present tick (66, 67) left every standing file green. The new case reads every shape of every tick of a cooldown at the Area cap, with a knight who stands away from 0,0 and rides off the axis.
+  - a body that is no target (82): green everywhere, as for the Plague Mire.
+- TWO THINGS HELD AS BUILT, the weapons builder told (7:27 PM): his PICK in saints_ray.ts l.100 (a pass is a direct hit from the knight's place, no pierce; cut 90 is red by the new file, cut 89 was red before it); and the reach as min(length x Area, cap), which the case tests only where the cap is over the row's length, as it is on every row of the data, so the builder's `max(authored, cap)` is neither held nor broken (cut 25).
+
+| cut | line | the change | what holds it |
+|---|---|---|---|
+| 3 | l.33 | `along >= -e.hurtRadius -> along >= 0` | RED by saints_ray_clauses.test.ts (a sized body off the corner behind the root) |
+| 4 | l.33 | `along <= length + e.hurtRadius -> along <= length` | RED by saints_ray_clauses.test.ts (a sized body off the corner past the tip) |
+| 9 | l.44 | `animScale(periodS(f, cooldown), sweepS) -> 1` | RED by saints_ray_clauses.test.ts (l.79, l.871; the shortest period) |
+| 10 | l.44 | `periodS(f, cooldown) -> cooldown` | RED by saints_ray_clauses.test.ts (the same case) |
+| 11 | l.44 | `, sweepS) -> , sweepS + num('w_ray_windup_s'))` | RED by saints_ray_clauses.test.ts (the same case; the builder's PICK of l.40, the end is the sweep's own length, is held as built) |
+| 12 | l.46 | `num('w_ray_windup_s') * scale -> num('w_ray_windup_s')` | RED by saints_ray_clauses.test.ts (the same case) |
+| 13 | l.46 | `f.ctx.ticks(sweepS * scale) -> f.ctx.ticks(sweepS)` | RED by saints_ray_clauses.test.ts (the same case) |
+| 20 | l.46 | `angle: 0 -> angle: facingAngle(f.state)` | SAME code: the angle is set again on the tick the beam appears (l.78) and is read by nothing before it. |
+| 24 | l.54 | `Math.min(sized(f, authored), Math.max(authored, cap)) -> sized(f, authored)` | RED by saints_ray_clauses.test.ts (l.859; a body between the cap and length x Area) |
+| 25 | l.54 | `Math.max(authored, num('w_ray_length_cap_L')) -> num('w_ray_length_cap_L')` | SAME ON THE DATA: every row's length lies under the cap. Not held; left to the weapons builder. |
+| 28 | l.55 | `sized(f, num('w_ray_width_L')) / 2 -> num('w_ray_width_L') / 2` | RED by saints_ray_clauses.test.ts (l.858, "Area scales it and the length") |
+| 40 | l.72 | `cos(angle) * length -> cos(angle) * authored` | RED by saints_ray_clauses.test.ts (the tell at the Area cap) |
+| 41 | l.72 | `sin(angle) * length -> sin(angle) * authored` | RED by saints_ray_clauses.test.ts (the same case, the knight off the axis) |
+| 55 | l.86 | `Math.min(before, after) -> before` | SAME code while the contract's CLOCKWISE is over nothing: `after` is then the greater. |
+| 56 | l.87 | `Math.max(before, after) -> after` | SAME code, for the same reason. |
+| 60 | l.92 | `shapeBox(at.x, at.y, -> shapeBox(0, 0,` | RED by saints_ray_clauses.test.ts (the beam's shape from the knight's place) |
+| 63 | l.92 | `cos(after + turn) * length -> cos(after + turn) * authored` | RED by saints_ray_clauses.test.ts (the beam's shape at the Area cap) |
+| 66 | l.92 | `until: s.from + s.ticks - 1 -> until: s.from + s.ticks` | RED by saints_ray_clauses.test.ts (`until` is the beam's last tick; no shape the tick after) |
+| 67 | l.92 | `until: s.from + s.ticks - 1 -> until: f.now` | RED by saints_ray_clauses.test.ts (the same case) |
+| 70 | l.93 | `inSector(body, at.x, at.y, length, lo + turn, hi + turn) \|\|  -> ` | RED by saints_ray_clauses.test.ts (a body between two ticks' beams at the shortest period) |
+| 73 | l.93 | `length, lo + turn -> authored, lo + turn` | RED by saints_ray_clauses.test.ts (the same bodies, past the row's length under Area) |
+| 79 | l.93 | `before + turn, length, half) -> before + turn, authored, half)` | RED by saints_ray_clauses.test.ts (Area; hit on the tick the beam appears) |
+| 80 | l.93 | `after + turn, length, half) -> after + turn, authored, half)` | RED by saints_ray_clauses.test.ts (the same case) |
+| 82 | l.97 | `foes(f.state) -> f.state.enemies` | RED by saints_ray_clauses.test.ts (a body that is no target) |
+| 88 | l.102 | `, from: at -> ` | SAME code: frame.ts, guardFacts, takes the knight's place when no `from` is given. |
+| 90 | l.102 | `from: at } -> from: at, pierces: true }` | RED by saints_ray_clauses.test.ts (the builder's PICK, held as built) |
+| 94 | l.109 | `'end', at -> 'end', { x: 0, y: 0 }` | RED by saints_ray_clauses.test.ts (game-plan/SOUND.md l.326; the knight away from 0,0) |
+| 95 | l.109 | `kept.length === 0 && i === ended.length - 1 -> true` | RED by saints_ray_clauses.test.ts (contract 3, V8: another sweep is open) |
+| 97 | l.109 | `kept.length === 0 &&  -> ` | RED by saints_ray_clauses.test.ts (the same case) |
+| 98 | l.109 | ` && i === ended.length - 1 -> ` | NOT HELD: it shows only when two sweeps end on one tick. STATED, from the code and not from a run: a sweep is as long as the period or shorter, and the next is cast a period later, so I found no build that ends two on one tick. Left to the weapons builder. |
+
 ## THE PLAGUE MIRE (plague_mire.ts), CLAUSE BY CLAUSE: 99 CUTS, WHAT HOLDS EACH (Dec 11, 6:37 PM, clock read)
 
 - THE HEAD: `agent/weapons_helper-plague-mire-clauses` at 1a9625ec15726fecd373ede4bf6150c1e19292fa, ONE commit over 770959ccedab869e2f881d8c2b381e2c5f65a713 (the Iron Snares head). One new file, tests/sim/weapons/plague_mire_clauses.test.ts (215 lines, 8 cases). No file of src/ moved; MANIFEST not moved.
