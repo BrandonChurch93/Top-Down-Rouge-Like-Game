@@ -575,7 +575,7 @@
 // other mark that is not spent with it, and none that asks.
 // `seedPatch`, "bag.sites.push(" with "unshift(": the list is read by `some` and `filter` alone.
 // `leastOf`, "leasts.set(card.heading, least);" dropped: a memo; the answer is read anew each time.
-// `band`, "else if (d < begin)" with "if (": where the backing off begins is never farther out than where
+// `keepBand`, "else if (d < begin)" with "if (": where the backing off begins is never farther out than where
 // it ends (reads.ts `eliteBand`: `retreat` is the band's near edge or the card's own lesser distance; with no
 // band the two are one), so the two lines never both hold.
 // Every length and time is the card's own, read by its key.
