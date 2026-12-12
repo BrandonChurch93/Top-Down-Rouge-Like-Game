@@ -153,17 +153,12 @@
    "baked": {
     "frames": 140,
     "edgeFrames": 0,
-    "bytes": 6580672
+    "bytes": 6588288
    },
    "two": {
     "frames": 171,
     "edgeFrames": 31,
     "bytes": 9045248
-   },
-   "bakedBefore": {
-    "frames": 140,
-    "edgeFrames": 0,
-    "bytes": 6656000
    }
   },
   "body-la1-rookery-gargoyle": {
@@ -302,30 +297,18 @@
  },
  "what": "The megabytes of the baked edge, MEASURED by the pack and the picture ledger (python3 assets-src/body-common/baked-proof.py ledger <two|baked>, after npm run art, pipeline/art/dev/levels.mjs --write and src/app/doorways/picture-memory.mjs): `two` is the tree named with every listed part's edge a frame of its own again (bake.py --undo, in the working tree alone), `baked` the tree as committed. A part's bytes are its own sheets' as the pack says them (groups.<part>.memoryBytes).",
  "baked": {
-  "tree": "abf86aae375cfc7bd694941b65e8aecec0221768",
-  "changedInTheWorkingTree": 0,
-  "la1Bytes": 182527184,
-  "peakMB": 292.2,
+  "tree": "60bf1d02c2711e531e8f20950c575a6e87ddef6d",
+  "changedInTheWorkingTree": 2,
+  "la1Bytes": 184252048,
+  "peakMB": 290.7,
   "peakOf": "of 300 MB",
-  "peakCounts": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10",
-  "readWithNoCheckout": [
-   "public/assets/la1/pack.json",
-   "pipeline/PICTURE-MEMORY.tsv"
-  ]
+  "peakCounts": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10"
  },
  "two": {
   "tree": "1fe4ea41faaa34b3227642b955906a0de25c4ef4",
   "changedInTheWorkingTree": 429,
   "la1Bytes": 204913104,
   "peakMB": 311.3,
-  "peakOf": "of 300 MB",
-  "peakCounts": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10"
- },
- "bakedBefore": {
-  "tree": "1fe4ea41faaa34b3227642b955906a0de25c4ef4",
-  "changedInTheWorkingTree": 2,
-  "la1Bytes": 186786128,
-  "peakMB": 295.2,
   "peakOf": "of 300 MB",
   "peakCounts": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10"
  }

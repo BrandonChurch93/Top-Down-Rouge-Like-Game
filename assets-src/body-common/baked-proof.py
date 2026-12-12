@@ -62,7 +62,10 @@ def ledger(way, only=(), of=None):
     rec_path = os.path.join(HERE, 'proof', 'baked-ledger.json')
     rec = json.load(open(rec_path)) if os.path.exists(rec_path) else {'parts': {}}
     listed = sorted(n for n, v in pack['parts'].items() if v.get('edge') == 'baked' and (not only or n in only)) if way == 'baked' else sorted(rec['parts'])
-    if way == 'baked':
+    if way == 'baked' and not only:
+        # a run of every part: a part that says the word no more leaves the record. A run for named parts (`only`)
+        # writes their lines anew and keeps the others' as they stand (Dec 12, 2026: the pack of the sheets' head
+        # 9008c6fa moved one part's bytes; two parts' two-layered side was still owed, baked.test.ts AHEAD, RECORD_OWED)
         rec['parts'] = {n: v for n, v in rec['parts'].items() if n in listed}
     if not listed:
         raise SystemExit('no part to measure: on the baked tree the pack says the word of none; on the two-layered tree the record names none yet (measure the baked side first)')

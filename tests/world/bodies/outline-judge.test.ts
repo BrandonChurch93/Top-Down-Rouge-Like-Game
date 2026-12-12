@@ -180,6 +180,21 @@ const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid:
   // (1001, 444), each beside the small solid 5). It left the list on Dec 10, 2026: on the dry cut of the fifth round
   // (16dba55d, the giants painter's head 8291a632 in it) the judge names it under the gate against no solid in any window
   // (the lowest of its walk 2.17, wide). The list is held exactly, so a pair that comes back turns this test red.
+  // IT CAME BACK on Dec 12, 2026, AND STANDS HERE AS OPEN (the lead's bod218 of 8:13 AM MT: \"the two pairs go back on the
+  // list as they stood, under my condition 3 of Dec 6 ... the cause is not ruled away ... the two pairs stand on the
+  // list as OPEN with those words ... No picture is mended now\"). On the sheets builder's head 9008c6fa (one pack of
+  // Land 1 over the giants painter's tip b4dfd631 and the bodies' O3336; the judge's run of 7:31 to 8:02 AM MT on
+  // 60bf1d02, one commit of the judge's page over it) the judge names it on both phones again, to the digit and the
+  // pixel as it stood from Dec 6 to Dec 10; in the computer's window and the iPad's its walk stays over the gate (2.14,
+  // 2.13). OPEN: THE CAUSE IS UNKNOWN. MEASURED: its contour on the phones is 1,212 px where the record of 16dba55d held
+  // 1,161 (computer 965 to 1,003, iPad 1,185 to 1,235; the nine other bodies of the big page moved by 24 px at most, the
+  // 18 others by none); the four frames the judge draws it of (move-1, bow-1 and the edge frame of each) have the same
+  // place, size and anchor in the packs of both trees, and the record's hash of its edge frames is the same. NOT
+  // MEASURED: which of the lines that moved between the two trees lays it otherwise (src/world/bodies/big/big.ts,
+  // layered.ts and way.ts, the giants painter's; src/world/bodies/dev/dev.ts and still.mjs, the judge's page). The
+  // measure that parts it is named in work/reports/bodies_builder.md (Dec 12, 2026) and rides on the lead's word.
+  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.88', px: [312, 1133], solid: 'small 5', still: 'over-small' },
+  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneSideways', p10: '1.95', px: [1001, 444], solid: 'small 5', still: 'over-small' },
 ];
 const NAMED_TOUCHING: string[] = NAMED_TOUCHING_AT.map((n) => n.at);
 const judge = (existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : null) as Judge | null;
