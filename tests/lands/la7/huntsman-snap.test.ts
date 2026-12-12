@@ -90,6 +90,39 @@
 //     strike; no Snap, for he is outside the hollow); and the floor, that on one seed at least the knight
 //     comes clear.
 //
+// A RIDE OF THE BAND OR THE PAST KNIGHT ON WHICH NO ORBIT IS TOLD, turned Dec 11, 2026 (floor reader 5; the
+// keeper's row O3234; the core math builder's yes of 5:48 PM MT). THE CAUSE, MEASURED, this file alone, the
+// data's `field_zoom_start` turned on disk to its legal row 1.00 (`field_zoom_start_choices`; the view is
+// then 18.00 by 18.00), on the head 7ec1a75e and again over main 567ee9a4's src: on the veteran's first
+// level, seed 20261203, he comes at tick 1, tells his Spear-Vault three times (four over main's src) and no
+// Orbit before the boss's warning withdraws him at tick 2701, whichever way the knight rides. The card
+// promises no Orbit to a knight the bed's rider keeps far (l.450: "Rider within 3.10 L after ..."), and the
+// STAY and OUT knights were always asked on the rides that were told one. But the BAND and the PAST knight
+// were asked for one Orbit on each seed, and their two floors stood on that one level's two seeds: at 1.00
+// the seed that is told one has it turned by the shield (this head) or stands barred 3.39 L out (main's
+// src), so both floors had nothing left. On this head each seed is told one at the merged row and at 0.67
+// and 0.83; over main's src one seed is told none at 0.83 as well.
+// THE NARROWING, and what it does not let pass:
+//   - each ride of the BAND and of the PAST knight is asked for one Orbit AT MOST, and everything the card
+//     says of an Orbit where one is told; a ride with none is said and counted, and asks nothing;
+//   - THE TWO FLOORS are kept and their bed is widened: the rides of the veteran's first level, and where
+//     those do not answer the floor the rides of his next level, and so on over every level that holds
+//     him. Each ride so added is asked what the card says of the knight WHERE HE STOOD (whereHeStood
+//     below: on those levels he does not always reach the place he rides to). The BAND knight's floor
+//     counts a hurt of a knight whose middle stood in the band. A floor first asks that an Orbit was
+//     told on its bed at all, so a row of the view at which none is told to the BAND or to the PAST knight
+//     on any level fails here and does not pass in silence (the core math builder's word); the STAY
+//     knight's own floor (an Orbit on more than one ride) stands as it was.
+// Each ride a floor adds has the limit of a ride of a part of a level, ./limits's LA7_LOOP_MS.
+// LEFT AS IT IS AND NAMED: the PAST knight's floor. MEASURED Dec 11, 2026, the narrowed file alone: over
+// main 567ee9a4's src it is green at the four legal rows (0.67, 0.75, 0.83, 1.00); on the head 7ec1a75e,
+// whose src is the enemies builder's line f6d80445, it is green at 0.67, 0.75 and 0.83 and at 1.00 the PAST
+// knight's floor is RED: on the ten rides of the veteran's five levels three Orbits are told, with the
+// knight 1.93, 1.67 and 2.72 L from the boots, and he stands 2.39, 2.08 and 3.07 L out at the strike (clear
+// is past 3.42 L): he rides some 0.4 to 0.5 L in the tell, so only a knight told the Orbit near the edge of
+// its range comes clear. The clean ride of l.456 is then not ridden on that src at that row, and the floor
+// says so; it is not narrowed, for a clause that is never ridden holds nothing.
+//
 // THE CONTROL: the STAY knight on the land's first level under the veteran's that holds him. He is plain
 // there, and no Snap is told after an Orbit that ends with the knight in the hollow.
 //
@@ -148,6 +181,8 @@ type Way = 'stay' | 'out' | 'band' | 'past';
 const VETERANS = meetingsOf(BODY, true);
 const VETERAN = VETERANS[0]!;
 const PLAIN = meetingOf(BODY, false);
+/** The limit of a floor's test: ./limits's limit of one ride of a part of a level, for each ride its bed may add past the first level's. */
+const FLOOR_MS = LA7_LOOP_MS * Math.max(1, (VETERANS.length - 1) * SEEDS.length);
 
 interface Snap {
   /** The mark's own number in the state. */
@@ -358,6 +393,111 @@ const struck = (o: Orbit): boolean => o.snap !== null && !o.snap.cut;
 const clear = (o: Orbit): boolean => o.atStrike !== null && o.atStrike > REACH + HURT;
 const veterans = (way: Way): Ride[] => VETERANS.flatMap((at) => SEEDS.map(({ seed }) => ridden(at, seed, way)));
 const first = (way: Way): Ride[] => SEEDS.map(({ seed }) => ridden(VETERAN, seed, way));
+/**
+ * The bed of a floor: the rides of a way on the bed's seeds, the veteran's first level first and then his
+ * next, till the rides so far answer `found` or every level of his is ridden.
+ */
+const upTo = (way: Way, found: (rides: readonly Ride[]) => boolean): Ride[] => {
+  const all: Ride[] = [];
+  for (const at of VETERANS) {
+    all.push(...SEEDS.map(({ seed }) => ridden(at, seed, way)));
+    if (found(all)) break;
+  }
+  return all;
+};
+/** Whether the knight stood in the band at an Orbit's strike, his middle between the hollow's rim and the reach. */
+const inBand = (o: Orbit): boolean => o.atStrike !== null && o.atStrike > INNER && o.atStrike < REACH;
+/** The Orbits that hurt a knight who stood in the band, by the card, turned by no shield; and whether a bed of rides holds one. */
+const hurting = (rides: readonly Ride[]): Orbit[] => orbitsOf(rides).filter((o) => inBand(o) && o.byOrbit > 0 && o.turned === 0);
+const harms = (rides: readonly Ride[]): boolean => hurting(rides).length > 0 && rides.flatMap((r) => r.classes).some((c) => c === CLS);
+/** Whether a bed of rides holds an Orbit that found the knight clear past the reach at its strike. */
+const cleared = (rides: readonly Ride[]): boolean => orbitsOf(rides).some(clear);
+/** Said of a ride on which no Orbit was told: it asks nothing of the card, and is counted. */
+const none = (r: Ride): void => {
+  if (r.orbits.length === 0) console.log(`  ${r.level} seed ${r.seed}, ${r.way.toUpperCase()}: NO ORBIT was told to this knight in ${r.steps} ticks (he came at tick ${r.arrived}${r.withdrawn === null ? '' : `, withdrawn at ${r.withdrawn}`}); the ride asks nothing of the card`);
+};
+
+/**
+ * What is asked of a ride a floor's bed adds past the first level, of either knight: what the card says of an
+ * Orbit over a knight WHERE HE STOOD. On those levels the crowd may bar him from the place he rides to, or
+ * the Orbit may be told with him too near to reach it in the tell (MEASURED Dec 11, 2026 at the row 1.00, on
+ * the veteran's third level: told 1.67 L out, the BAND knight stood 2.05 L out at the strike and the PAST
+ * knight 2.08 L, each hurt once), so the place is read, not asked.
+ */
+function whereHeStood(r: Ride): void {
+  expect(r.orbits.length, `${r.level} seed ${r.seed}, ${r.way}: the Orbits of the ride`).toBeLessThanOrEqual(TIMES);
+  none(r);
+  for (const o of r.orbits) {
+    const at = `${r.level} seed ${r.seed}, ${r.way}, the Orbit of tick ${o.told}: the knight ${o.atStrike} L out at the strike, hurt ${o.byOrbit}, turned ${o.turned}`;
+    expect(o.atStrike, at).not.toBeNull();
+    if (clear(o)) {
+      // "Ride clean past 3.10 L" (l.456): no landing of the Orbit on him.
+      expect({ byOrbit: o.byOrbit, turned: o.turned }, at).toEqual({ byOrbit: 0, turned: 0 });
+    } else {
+      // "Hit once" (l.453): once at most, and exactly once where his hurt circle lay in the band at the strike.
+      expect(o.byOrbit + o.turned, at).toBeLessThanOrEqual(1);
+      if (o.atStrike! - HURT < REACH && o.atStrike! + HURT > INNER) expect(o.byOrbit + o.turned, at).toBe(1);
+    }
+    // A knight outside the hollow when the Orbit ends is told no Snap (l.457: "if the rider remains inside the 2.10 L hollow centre").
+    if (o.toHim! > INNER) expect(o.snap, at).toBeNull();
+    else console.log(`  ${r.level} seed ${r.seed}, ${r.way.toUpperCase()}: the knight ended the Orbit of tick ${o.told} in the hollow, ${o.toHim!.toFixed(2)} L from him (${o.snap === null ? 'no Snap told' : `a Snap told at tick ${o.snap.told}`}); whether one is told there is asked of the knight who stays`);
+    // A Snap hurts once at most, and only one that came to its strike.
+    expect(o.bySnap, at).toBeLessThanOrEqual(struck(o) ? 1 : 0);
+  }
+  // Hurt by the card's classes alone: the Orbit's for each of its hits, the trim's for each of a Snap's.
+  expect(r.classes).toEqual(r.orbits.flatMap((o) => [...Array.from({ length: o.byOrbit }, () => CLS), ...Array.from({ length: o.bySnap }, () => TRIM.cls)]));
+  expect(r.stray).toBe(0);
+  expect(r.tells[OF_CARD] ?? 0).toBe(r.orbits.length + r.orbits.filter((o) => o.snap !== null).length);
+}
+
+/** What is asked of every ride of the BAND knight on the veteran's first level. */
+function bandHolds(r: Ride): void {
+  // One Orbit at most (the ride ends with its span); a ride on which none was told asks nothing below.
+  expect(r.orbits.length, `${r.level} seed ${r.seed}, BAND: the Orbits of the ride`).toBeLessThanOrEqual(TIMES);
+  none(r);
+  for (const o of r.orbits) {
+    const at = `${r.level} seed ${r.seed}, the Orbit of tick ${o.told}`;
+    expect(o.atStrike!).toBeGreaterThan(INNER);
+    expect(o.atStrike!).toBeLessThan(REACH);
+    expect(o.toHim!).toBeGreaterThan(INNER);
+    // "Hit once" (l.453): one landing, a hurt or a hit the shield turned (BALANCE-weapons.md l.572), never both and never none.
+    expect(o.byOrbit + o.turned, `${at}: hurt ${o.byOrbit}, turned ${o.turned}`).toBe(1);
+    // A turned hit is the Orbit's first: the shield's block is told on the tick the mark goes, in its live span.
+    if (o.turned > 0) expect(o.gone, at).toBeGreaterThanOrEqual(o.struck);
+    if (o.turned > 0) expect(o.gone!, at).toBeLessThan(o.ended);
+    expect(o.snap).toBeNull();
+  }
+  // He is hurt by the card's class, once for each Orbit that was not turned, and by nothing else of the card.
+  expect(r.classes).toEqual(r.orbits.filter((o) => o.turned === 0).map(() => CLS));
+  expect(r.stray).toBe(0);
+  expect(r.tells[OF_CARD] ?? 0).toBe(r.orbits.length);
+}
+
+/** What is asked of every ride of the PAST knight on the veteran's first level. */
+function pastHolds(r: Ride): void {
+  // One Orbit at most (the ride ends with its span); a ride on which none was told asks nothing below.
+  expect(r.orbits.length, `${r.level} seed ${r.seed}, PAST: the Orbits of the ride`).toBeLessThanOrEqual(TIMES);
+  none(r);
+  for (const o of r.orbits) {
+    expect(o.atStrike).not.toBeNull();
+    if (clear(o)) {
+      // No landing of the Orbit on him: no hurt, and no hit his shield turned (the head words, A HIT TURNED).
+      expect({ byOrbit: o.byOrbit, turned: o.turned, bySnap: o.bySnap }).toEqual({ byOrbit: 0, turned: 0, bySnap: 0 });
+    } else {
+      // Barred: he did not come past the reach by the strike. "Hit once" (l.453), and exactly once where his hurt circle lay in the band then;
+      // a landing is a hurt or a hit his charged shield turned (the head words, A HIT TURNED), as for the BAND knight.
+      console.log(`  ${r.level} seed ${r.seed}, PAST: NOT CLEAR, the knight stood ${o.atStrike!.toFixed(2)} L out at the strike (told at ${o.far.toFixed(2)} L; clear is past ${(REACH + HURT).toFixed(2)} L), hurt ${o.byOrbit} times by the Orbit, turned ${o.turned}`);
+      expect(o.byOrbit + o.turned).toBeLessThanOrEqual(1);
+      if (o.atStrike! - HURT < REACH && o.atStrike! + HURT > INNER) expect(o.byOrbit + o.turned).toBe(1);
+      expect(o.bySnap).toBe(0);
+    }
+    expect(o.toHim!).toBeGreaterThan(INNER);
+    expect(o.snap).toBeNull();
+  }
+  expect(r.classes).toEqual(r.orbits.flatMap((o) => Array.from({ length: o.byOrbit }, () => CLS)));
+  expect(r.stray).toBe(0);
+  expect(r.tells[OF_CARD] ?? 0).toBe(r.orbits.length);
+}
 
 describe(`the veteran Huntsman's Inward Chain Snap on the real loop, ${VETERANS.map((at) => at.level).join(', ')} (ENEMIES-elites.md l.457, l.448 to l.456, l.24)`, () => {
   describe('the knight who dives into the hollow and stays (STAY), on every level of the veteran\'s that holds him', () => {
@@ -489,61 +629,35 @@ describe(`the veteran Huntsman's Inward Chain Snap on the real loop, ${VETERANS.
     });
 
     it.each(SEEDS)('$name, BAND: the Orbit lands on him once (he is hurt once, by the card\'s class, or his charged shield turns that one hit), and no Snap is told to a knight outside the hollow', ({ seed }) => {
-      const r = ridden(VETERAN, seed, 'band');
-      expect(r.orbits.length).toBe(TIMES);
-      for (const o of r.orbits) {
-        const at = `${r.level} seed ${r.seed}, the Orbit of tick ${o.told}`;
-        expect(o.atStrike!).toBeGreaterThan(INNER);
-        expect(o.atStrike!).toBeLessThan(REACH);
-        expect(o.toHim!).toBeGreaterThan(INNER);
-        // "Hit once" (l.453): one landing, a hurt or a hit the shield turned (BALANCE-weapons.md l.572), never both and never none.
-        expect(o.byOrbit + o.turned, `${at}: hurt ${o.byOrbit}, turned ${o.turned}`).toBe(TIMES);
-        // A turned hit is the Orbit's first: the shield's block is told on the tick the mark goes, in its live span.
-        if (o.turned > 0) expect(o.gone, at).toBeGreaterThanOrEqual(o.struck);
-        if (o.turned > 0) expect(o.gone!, at).toBeLessThan(o.ended);
-        expect(o.snap).toBeNull();
-      }
-      // He is hurt by the card's class, once for each Orbit that was not turned, and by nothing else of the card.
-      expect(r.classes).toEqual(r.orbits.filter((o) => o.turned === 0).map(() => CLS));
-      expect(r.stray).toBe(0);
-      expect(r.tells[OF_CARD]).toBe(r.orbits.length);
+      bandHolds(ridden(VETERAN, seed, 'band'));
     });
 
-    it('BAND: the band harms: on a ride of these seeds the Orbit\'s one hit is a hurt of the card\'s class, turned by no shield', () => {
-      const hurt = orbitsOf(first('band')).filter((o) => o.byOrbit > 0 && o.turned === 0);
-      expect(hurt.length).toBeGreaterThan(0);
-      expect(first('band').flatMap((r) => r.classes)).toContain(CLS);
-    });
+    it('BAND, THE FLOOR: the band harms: on a ride of these seeds, on this level or failing that on the veteran\'s next, the Orbit\'s one hit is a hurt of the card\'s class, turned by no shield', () => {
+      const rides = upTo('band', harms);
+      // Every ride the floor's bed adds past the first level is asked what the card says of the knight where he stood.
+      for (const r of rides.slice(SEEDS.length)) whereHeStood(r);
+      const told = orbitsOf(rides).length;
+      // No row of the view passes in silence: an Orbit was told to the BAND knight on this bed.
+      expect(told, `the Orbits told to the BAND knight on ${rides.length} rides of the veteran's levels`).toBeGreaterThan(0);
+      console.log(`  BAND: ${hurting(rides).length} of ${told} Orbits hurt a knight who stood in the band, by the card's class, turned by no shield, on ${rides.length} rides (${[...new Set(rides.map((r) => r.level))].join(', ')})`);
+      expect(hurting(rides).length, `${hurting(rides).length} of ${told} Orbits on ${rides.length} rides hurt a knight who stood in the band`).toBeGreaterThan(0);
+      expect(rides.flatMap((r) => r.classes)).toContain(CLS);
+    }, FLOOR_MS);
 
     it.each(SEEDS)('$name, PAST: "ride clean past 3.10 L": the Orbit does not hurt the knight who came clear by the strike, a knight the crowd barred is hurt once at most, by the card\'s class, and no Snap is told to either', ({ seed }) => {
-      const r = ridden(VETERAN, seed, 'past');
-      expect(r.orbits.length).toBe(TIMES);
-      for (const o of r.orbits) {
-        expect(o.atStrike).not.toBeNull();
-        if (clear(o)) {
-          // No landing of the Orbit on him: no hurt, and no hit his shield turned (the head words, A HIT TURNED).
-          expect({ byOrbit: o.byOrbit, turned: o.turned, bySnap: o.bySnap }).toEqual({ byOrbit: 0, turned: 0, bySnap: 0 });
-        } else {
-          // Barred: he did not come past the reach by the strike. "Hit once" (l.453), and exactly once where his hurt circle lay in the band then;
-          // a landing is a hurt or a hit his charged shield turned (the head words, A HIT TURNED), as for the BAND knight.
-          console.log(`  ${r.level} seed ${seed}, PAST: NOT CLEAR, the knight stood ${o.atStrike!.toFixed(2)} L out at the strike (told at ${o.far.toFixed(2)} L; clear is past ${(REACH + HURT).toFixed(2)} L), hurt ${o.byOrbit} times by the Orbit, turned ${o.turned}`);
-          expect(o.byOrbit + o.turned).toBeLessThanOrEqual(1);
-          if (o.atStrike! - HURT < REACH && o.atStrike! + HURT > INNER) expect(o.byOrbit + o.turned).toBe(1);
-          expect(o.bySnap).toBe(0);
-        }
-        expect(o.toHim!).toBeGreaterThan(INNER);
-        expect(o.snap).toBeNull();
-      }
-      expect(r.classes).toEqual(r.orbits.flatMap((o) => Array.from({ length: o.byOrbit }, () => CLS)));
-      expect(r.stray).toBe(0);
-      expect(r.tells[OF_CARD]).toBe(r.orbits.length);
+      pastHolds(ridden(VETERAN, seed, 'past'));
     });
 
-    it('PAST, THE FLOOR: on one seed at least the knight comes clear past the reach by the strike, so the clean ride is ridden', () => {
-      const all = orbitsOf(first('past'));
-      console.log(`  PAST: ${all.filter(clear).length} of ${all.length} Orbits found the knight clear past the reach at the strike`);
-      expect(all.filter(clear).length, `${all.filter(clear).length} of ${all.length} Orbits found the knight clear past the reach at the strike: ${all.map((o) => `${o.atStrike} L out`).join(', ')}`).toBeGreaterThan(0);
-    });
+    it('PAST, THE FLOOR: on one ride at least, on this level or failing that on the veteran\'s next, the knight comes clear past the reach by the strike, so the clean ride is ridden', () => {
+      const rides = upTo('past', cleared);
+      // Every ride the floor's bed adds past the first level is asked what the card says of the knight where he stood.
+      for (const r of rides.slice(SEEDS.length)) whereHeStood(r);
+      const all = orbitsOf(rides);
+      // No row of the view passes in silence: an Orbit was told to the PAST knight on this bed.
+      expect(all.length, `the Orbits told to the PAST knight on ${rides.length} rides of the veteran's levels`).toBeGreaterThan(0);
+      console.log(`  PAST: ${all.filter(clear).length} of ${all.length} Orbits found the knight clear past the reach at the strike, on ${rides.length} rides (${[...new Set(rides.map((r) => r.level))].join(', ')})`);
+      expect(all.filter(clear).length, `${all.filter(clear).length} of ${all.length} Orbits on ${rides.length} rides found the knight clear past the reach at the strike: ${all.map((o) => `${o.atStrike} L out`).join(', ')}`).toBeGreaterThan(0);
+    }, FLOOR_MS);
   });
 });
 
