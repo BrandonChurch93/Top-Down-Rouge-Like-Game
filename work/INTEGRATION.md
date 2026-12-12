@@ -3688,3 +3688,21 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - MEASURED before, by a probe of the same ride with no replay asked (the first seed; lands 1 to 5 over `567ee9a4`, 6 to 8 over `c8fa7029`): 80 of 80 by a Clear, 0 faults, none capped; the knight's health at 1 on every ride (row O3223); a minus zero in `state.rider.vel` on every ride (row O3224, the rider and field builder's).
 - NOT HELD: a knight who can die; another rider than the fighter; the second seed unless asked.
 - NOT RUN: the other 79 levels through this file; the whole list.
+- A FAULT OF MINE in the first head `515ecac7`, found by me and cured in `c6da72bd` on `agent/contract-bed-every-level` (Dec 11, 2026, 5:27 to 5:29 PM MT): the file set its limit by `vi.setConfig` and called neither `rideLimit` nor `readLimit`, so `tests/sim/integration/limits.test.ts` was 2 red over it. Now `rideLimit();` once at its head and `SWEEP_MS` given to each test. MEASURED: `limits.test.ts` 3 passed with the file unasked, 80 skipped; `BED_SWEEP=LA1.1` 1 of 1 in 140 s, 0 faults, replay equal; skips 171 rows; tsc 0.
+
+### The four it.todo of the gates and the walls are tests, and the bed asks the events of a walled level (rows of `tests/tools/skips.list.ts`, 170 to 166; `tests/sim/integration/run-walled.test.ts`; Dec 11, 2026, 5:31 PM MT; the lead's ruling ct107 (1))
+- THE RULING: ct107 (1), "The four it.todo next: yes."
+- THE TEST: `tests/sim/contract/gates.test.ts` and `tests/sim/contract/walls.test.ts`, one todo each turned to a test over the walled levels of the data (LA1.3, LA1.5, LA1.6, LA1.8, LA1.9: each with walls and gates); `tests/sim/integration/events-held.test.ts`, two todos turned; NEW `tests/sim/integration/run-walled.test.ts`, the bed's whole suite over LA1.6, the first walled level of the first land with a gold runner.
+- THE HEAD: `3e56fcb6` on `agent/contract-owed-closed`, two commits over main `c8fa7029` (`906871b3` the gates and the walls; `3e56fcb6` the bed: `Facts.held`, `Facts.walled`, `Facts.enemies.foeHits` in `bed.ts`, one clause and two printed lines in `suite.ts`, `heldFaults` in `events-held.ts`).
+- A FAULT OF MY OWN BED, found by the first ride on LA1.3 and cured in the same head: `suite.ts` l.137 set every `enemyHit` of the events against the hits landed on enemies, and the events hold the hits whose source is an enemy too (28,850 against 28,637); the clause now reads `Facts.enemies.foeHits`.
+- GREEN, MEASURED over the head, 5:20 to 5:25 PM MT: 8 files, 85 passed, 8 skipped, 0 failed (run-walled 15 passed, 4 skipped; events-held 9; limits 3); LA1.6 by a Clear, 0 faults, replay equal, landed 42,717 equal to the events' 42,717, the gold runner started 2 of 2 times, none held; skips PASS, 166 rows; tsc 0. Before the cure of the count, 5:10 to 5:19 PM MT: the nine run-* files, events-held, gates and walls green but for run-walled on LA1.3.
+- THIN: one walled level ridden, of five; one seed.
+- NOT HELD: a control that reddens the two new clauses of the gates and the walls.
+- NOT RUN: the other seven run-* files after the cure of the count; the whole list.
+
+### A file of the contract's tests named no limit (`tests/sim/contract/option-number.test.ts`; Dec 11, 2026, 5:31 PM MT; found by the app builder, 5:13 PM MT)
+- THE FAULT, MINE: head `417aa01f` on `agent/contract-card-delay` added the file with neither `rideLimit();` nor `readLimit();`, so `tests/sim/integration/limits.test.ts` reddened over it on the app builder's line.
+- THE HEAD: `c56b1c75` on `agent/contract-card-delay`, one commit over `417aa01f`: the import of `readLimit` and `readLimit();` at the file's head.
+- GREEN, MEASURED over the head, 5:30 PM MT: `limits.test.ts` and `option-number.test.ts`, 2 files, 14 passed. `limits.test.ts` 3 of 3 over `f507d2e0` (O3188) too, 5:27 PM MT.
+- THE LESSON: every head that adds a test file under `tests/sim/contract`, `tests/sim/loop` or `tests/sim/integration` is ridden against `limits.test.ts` before it is handed in.
+- NOT RUN: the whole list.
