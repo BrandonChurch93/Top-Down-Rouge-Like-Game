@@ -487,7 +487,8 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
   // strength, three at a strength less than whole), a sector over the rest. A square box of the picture
   // stands on the ring's middle at some way of those slices.
   const STEP = RING_MADE.stepRad;
-  const CX = 1;
+  // The middle's x is not 1 (row 8: four copies lived only because a number times 1 is that number over 1).
+  const CX = 1.5;
   const CY = 2;
   const R = 10;
   const SHARE = 0.98;
@@ -781,6 +782,7 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
     for (const at of [95, 97.2, 92]) {
       it(`a whole ring, a box at the step ${at}: the run across the seam is one run of met slices, its pieces before the first sector and after the last together`, () => {
         const { calls, below, ends } = laid(at, 3, SIDE, 0.3, { band: RING, lay: ringLay });
+        const first = -FROM / STEP;
         expect(ends.cut).toHaveLength(1);
         const cells = cellsOf(ends, 3, ringLay(false).filter((q) => q.shape === 'box'), [90, 99], true, ringLay(true).filter((q) => q.shape === 'box'));
         // The scene, checked: a whole part of the met slices is left at one side at the least.
@@ -794,6 +796,28 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
         // The straight shapes on the met slices (a fade that runs out of them lies on a sector's own side beyond, through the sink given or under it).
         const on = below.filter((c) => c.shape !== 'sector' && turned(c) > lo && turned(c) < hi && !(c.shape === 'box' && Math.abs(Math.cos(c.rot - Math.PI / 2 - turned(c))) < 1 - 1e-7 && (turned(c) < way(90) || turned(c) > way(99))));
         asCells(on, cells);
+        if (at !== 95) {
+          // ROW 8. The fade that runs out of the met slices: its part on the sector beyond is laid through the sink
+          // given, on the sector's own side there: one flat box at the strength the fade has at the met slices'
+          // end, a fade over it to the whole, of one place and breadth, as long as that part (a lap more at the most).
+          const out = at > 95;
+          const r = ends.ramps.find((x) => (out ? x.to / MID / STEP + first > 99 : x.from / MID / STEP + first < 90))!;
+          const a0 = r.from / MID / STEP + first;
+          const a1 = r.to / MID / STEP + first;
+          const edge = out ? 99 : 90;
+          const span = (out ? a1 - 99 : 90 - a0) * STEP;
+          expect(calls.map((c) => c[0])).toEqual(['box', 'fade']);
+          const [flat, fade] = calls as [Call, Call];
+          expect(flat[7]).toBeCloseTo(r.at + ((r.end - r.at) * (edge - a0)) / (a1 - a0), 9);
+          expect(fade[7]).toBe(1);
+          expect([fade[1], fade[2], Math.abs(fade[3]), fade[4], fade[5]]).toEqual([flat[1], flat[2], Math.abs(flat[3]), flat[4], flat[5]]);
+          expect(Math.abs(flat[3])).toBeGreaterThan(2 * MID * Math.sin(span / 2));
+          expect(Math.abs(flat[3])).toBeLessThan(2 * MID * Math.sin(span / 2) + LAP);
+          const m = way(out ? (99 + a1) / 2 : (a0 + 90) / 2);
+          expect(Math.cos(Math.atan2(flat[2] - CY, flat[1] - CX) - m)).toBeGreaterThan(1 - 1e-6);
+          expect(Math.hypot(flat[2] - CY, flat[1] - CX)).toBeGreaterThan(MID - 0.01);
+          expect(Math.hypot(flat[2] - CY, flat[1] - CX)).toBeLessThan(MID);
+        }
         // A sector of the ground's that the stretch holds whole: as it came (a fade reaches into one of the two at the most: the other one).
         const sectors = below.filter((c) => c.shape === 'sector');
         expect(sectors).toContainEqual(asCame(at < 93 ? sector(3, 40) : sector(40, 90)));
