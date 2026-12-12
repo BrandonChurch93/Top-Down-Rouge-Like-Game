@@ -5,6 +5,59 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 184: THE KEEPER'S ROW O1615, THE LOT'S TEST DRAWS ITS STILLS A GROUP OF ONE WINDOW'S CELLS AT A TIME: ITS HOLD OF DISK FROM ABOUT 1,307 MB TO 207.6 MB, HELD BY THE TEST ITSELF; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (written Dec 12, 2026, 1:41 PM MT, clock read)
+
+THE ORDER: the lead's kt93 of 11:38 AM MT ("Until my word: your own open rows that touch no painted look."). My pick among them: the hold of disk of `tests/world/kit/ui_kit.lot_O1615.test.ts`, the one file of the kit that K1's floor would not begin under 3,000 MB free. The same cure KIT 144 gave the lay test (O2862). K1's lines: 11:45:16 AM (the three files laid, (a), (b)), 11:54:09 AM (the red ride), 12:29:32 PM (the red's commit), 12:30:24 PM (the cure laid), 12:31:58 PM (the cure's ride), 1:10:43, 1:20:22, 1:24:29 PM (the 68, the checks, marks), 1:33:26 PM (the caught changes).
+
+THE LINE: `agent/world-kit-page-strips`, over KIT 183's `d7499a34749bd74b81a71b0b14aaf49b2dbbfe96`. A HEAD OVER `e6621f0fdf6f2c4562263d43346b18fddb1ead77`: NOT joined with `02dfdff035c829feb1a1b9021385ca3a125d15e6` (K1's line of 10:22:09 AM: no seat joins it before his line), and nothing here was measured on it. THREE COMMITS over d7499a34, all by hand, no maker: C1 THE RED `cc13e2bdd98259ad9191454c4b63bae0c05c5bf2` (the groups, the readings of the folder, the new test, the bound, a window whole a group: red as it stands, with its record); C2 THE CURE `b458a39cdd971916a642f98f6332d7426690c09f` (one figure, 22, and the outputs of the four caught changes); and the commit that holds this block, THE RECORD (RECIPE.md, this file), no code. The hand-in is the full sha of the third, by mail.
+
+WHAT WAS WRONG. The test drew the stills of a whole Text size, all four windows, with the rider and without, before it read one: 487 cells, two stills a cell, three Text sizes. The seat's watcher read 3,764 MB free at the lowest of an idle 5,069 (KIT 183's ride 1): about 1,307 MB held, STATED (a watcher's figure, no test held it).
+
+WHAT STANDS NOW. A group is the cells of ONE window at ONE Text size, at most `CELLS_AT_A_TIME` of them, the Title's cells first; it is drawn, read, removed, then the next. `groupsOf(asked, windows, most, first)` of `tests/world/kit/rider_foot.mjs` makes the groups (pure: no file, no browser); it throws where the Title's cells of a window would not stand in one group, because his place there is read from all of them. After each group is drawn the folder is read; the fifth test of the file asks that every group was read in its order, that the folder held that group's stills and no other, and never more than `HOLD_MOST_BYTES` (256 MiB, the figure the lay test names for its own folder). No expect of the four older tests changed; the 56 lines the measure prints are byte for byte KIT 183's (md5 83db2d1d of both rides' lines).
+
+MEASURED, each alone, `--fsModuleCache=false`, on this seat, Dec 12, 2026 (MT):
+| | what | from, to | exit | read |
+|---|---|---|---|---|
+| a | `ui_kit.rider_foot.test.ts` on the red tree, again on the cure | 11:45:23 to 11:45:26 AM; 12:30:33 to 12:30:36 PM | 0, 0 | 12 passed (12) both times |
+| b | `npx tsc --noEmit` on the red tree, again on the cure's text | 11:45:30 to 11:46:18 AM; 12:30:44 to 12:31:16 PM | 0, 0 | no line |
+| c | THE RED: `ui_kit.lot_O1615.test.ts`, a window whole a group | 11:54:15 AM to 12:26:36 PM | 1 | 1 failed, 4 passed (5), 1,929.67 s, l.333; twelve groups, TEN over 268.4 MB; lowest free disk 4,684 MB |
+| d | THE CURE: the same file, 22 cells a group | 12:32:02 to 1:07:41 PM | 0 | 5 passed (5), 2,135.76 s; 24 groups, the largest 207.6 MB; lowest free disk 4,868 MB of 5,069; the file's hash the same before and after |
+| e | the kit's list of 68 (md5 d3454741 of the list; it holds neither `ui_kit.lay` nor the lot of O1615) | 1:10:50 to 1:14:57 PM | 0 | 68 files; 460 passed, 3 expected fail (463); 245.13 s; lowest free disk 5,033 MB |
+| f | the seven checks, one after another | 1:20:27 to 1:22:29 PM | 0 each | `ui_kit.mjs --check` "269 parts on 272 pictures, 7 by code, 0 lacking, 277 files, 29308191 bytes, whole"; trim "the largest drawn at 1.0000 times its cut"; base table "135 files, 57849604 bytes loaded, whole"; lossless "113 WebP, each px for px its PNG, whole"; strips "2 packs ... whole"; "owed icons: whole"; "skips: PASS" |
+| g | `npm run marks` | 1:24:35 to 1:31:34 PM | 0 | "marks: PASS  1249 pictures read of this tree ... 435 traced to marked originals or to code; 0 faults"; status the same before and after |
+| h | the four caught changes of `groupsOf` (below) | 1:33:32 to 1:33:42 PM | 1 four times, as it must be | each caught, the file put back, its hash 9b843ea14c9ac9f6fe78123ccb2d418409a62a08 after |
+
+THE GROUPS AS THE TEST READ THEM (MB of the folder at its fullest, a window at a Text size; the Text sizes in the order the test rides them):
+| window | a window whole a group (c, the red) | 22 cells a group (d, the cure), the largest |
+|---|---|---|
+| wide | 319.4, 320.6, 318.9 | 171.2 |
+| iPad | 367.9, 366.4, 368.9 | 192.7 |
+| upright phone | 315.3, 265.0, 248.9 (the last two hold) | 175.9 |
+| sideways phone | 399.6, 401.0, 400.5 | 207.6 |
+The figures of row O1615 itself did not move in either ride: 487 cells, 422 stand, 40 covered, 0 HANG, 25 unseen.
+
+THE RED BEFORE THE CURE, written to a file before the cure was made: `assets-src/ui-kit/red/KIT 184 the stills of the lot of O1615 a window whole at a time, 10 of 12 groups over the named 256 MiB, 1 failed of 5, on d7499a34 with the three files turned, before the cure.txt` (20,598 B), in C1.
+
+THE CAUGHT CHANGES (h): `groupsOf` turned by hand four ways, the quick test run alone each time, the file put back by copy and its hash read:
+| | the change | exit of the quick test | where it was caught |
+|---|---|---|---|
+| B1 | the cells of the Title are not set first in their window | 1 | 3 failed, 9 passed (12); first at l.208 |
+| B2 | a group holds one cell more than the count asked | 1 | 2 failed, 10 passed (12); l.200 and l.219 |
+| B3 | nothing is said where the cells of the Title do not stand in one group | 1 | 1 failed, 11 passed (12); l.222 |
+| B4 | a group holds the cells of every window | 1 | 3 failed, 9 passed (12); first at l.199 |
+Their outputs: `assets-src/ui-kit/red/KIT 184 a caught change, B<n> <what>, put back.txt`, four files, in C2.
+
+THE PRICE: 48 runs of the stills tool where there were 6, one after another: the file alone 2,135.76 s where it was 1,714 to 1,770 s (KIT 183's rides). It still rides alone and is named to K1 before it begins.
+
+NOT RUN on this head, by name: the whole `npm test`; `npm run build`; the 151 readers of the register and the focus list; `tests/world/kit/ui_kit.lay.test.ts`, `ui_kit.page_strips.test.ts`, `ui_kit.lot_O1794.test.ts`, `ui_kit.lot_O1921.test.ts`, `ui_kit.lot_O1922.test.ts`, `ui_kit.stills_alone.test.ts`, `ui_kit.stills_turn.test.ts`, `ui_kit.stills_end.test.ts` (none of them reads a file KIT 184 turns; last ridden for KIT 181 and KIT 183); `tests/ui/carry.test.ts` and `tests/ui/carried-blanks.test.ts` (the lead's pr145); anything at all on `02dfdff0`. KNOWN RED, not mine to cure on this line: `tests/app/one-window.test.ts` l.212, for want of the picture record alone (the lead's kt92).
+
+WHAT DOES NOT MOVE: no file under public/, no pack, no row of `src/ui/kit.json` or of the register, `src/data/MANIFEST.json`, no ride's hash, no file outside `tests/world/kit/`, `assets-src/ui-kit/` and this report. Nothing generated, no take, no model.
+
+PICK (mine, the lead's or K1's to turn): the floor "O1615 needs 3,000 alone" may come down, since the file now holds about 201 MiB by the watcher and 207.6 MB by its own reading where it held about 1,307; I ask no figure, and I ride it under the old floor until theirs is said.
+
+OPEN, said in the hand-in: G2's join of 02dfdff0 leaves `node pipeline/art/ui_kit.trim.mjs --check` at 1 fault on his tree, `kit/button.seat.png` drawn at 1.3983 times its cut by his O3220 forms (his mail of 12:34 PM, STATED by him); under the lead's bar of one and a half (kt88) it stands as drawn; the cut made again from its original at the new widest draw is mine, on a tree that holds his forms, after his head is under the main my line joins. KIT 182's four questions and the lead's look at the eight sheets (kt90 (d)) stand as they were.
+
+
 ## KIT 183: THE KEEPER'S ROW O1615, THE RULE OF THE TITLE'S RIDER HELD CLAUSE BY CLAUSE BY A TEST WITH NO BROWSER (three clauses of it were never proved); THE SEVEN FILES THAT DRAW, EACH RIDDEN ALONE ON KIT 182's HEAD (written Dec 12, 2026, 10:16 AM MT, clock read)
 
 THE ORDER: the lead's kt89 ("your open rows on the keepers page in your own order, the failing test first"). My order was O1794 (KIT 182), then O1615. The keeper's lot of 8:54 AM MT (his page rev 310): of O1615 "NOTHING to build" beyond the landing of the changed test; he asked whether the rule of cf420219 tells covered from hanging, and a measure at Text 125 and 150. K1's lines: 8:53:24 AM (the seven rides, each alone, each after the line of the one before), 9:35:27 AM (KIT 183 (a) to (d) as named), 9:43:26 AM (the ride on the turned tree).

@@ -2,6 +2,18 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 184, THE STILLS OF THE LOT OF O1615 A GROUP OF ONE WINDOW'S CELLS AT A TIME: THE TEST'S HOLD OF DISK FROM ABOUT 1,307 MB TO 207.6 MB; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (the keeper's O1615, Dec 12, 2026)
+
+WHAT. `tests/world/kit/ui_kit.lot_O1615.test.ts` drew the stills of a whole Text size, all four windows, with the rider and without, before it read one: about 1,307 MB stood in `out/work/tests/lot_O1615` three times a run (STATED, the seat's watcher), and the file was not begun under 3,000 MB free. Now it draws a group, reads it, removes it: a group is the cells of ONE window at ONE Text size, at most `CELLS_AT_A_TIME` (22) of them, the Title's cells first. The same cure KIT 144 gave the lay test (O2862, below). Nothing generated, no take, no model, nothing under public/.
+
+WHICH CELLS MAKE A GROUP is `groupsOf` of `tests/world/kit/rider_foot.mjs` (pure, no file, no browser): his place in a window is read from ALL the Title's cells of that window before any other cell, so they stand together in the window's first group; where they would not, it throws and nothing is drawn. Held by three tests of `tests/world/kit/ui_kit.rider_foot.test.ts` on cells made by hand.
+
+THE HOLD IS HELD BY THE LOT'S TEST ITSELF: after each group is drawn the folder is read (its stills, the bytes of all its files); one plain test asks that every group was read in its order, that the folder held the group's stills and no other (two a cell), and never more than `HOLD_MOST_BYTES`, 256 MiB, the figure the lay test names for its own folder. It prints a line a Text size and window (`O1615, held, ...`). MEASURED by it, Dec 12, 2026: a window whole a group, twelve groups, the largest 401.0 MB, ten over the figure (the red); 22 cells a group, 24 groups, the largest 207.6 MB.
+
+WHO ADDS A MOMENT WITH HIS LAYER and sees this test red on the bytes: lower `CELLS_AT_A_TIME`, not the bound; the sideways phone is the heaviest window (9.3 to 9.8 MB a cell). The 56 lines the measure prints do not move by the grouping: the cells are told in the order the files are found, whatever group read them.
+
+THE PRICE. 48 runs of the stills tool where there were 6, one after another: the file alone 2,135.76 s where it was 1,714 to 1,770 s. It is still named to K1 before it begins and rides alone; what free disk it asks from now is K1's and the lead's to say.
+
 ## KIT 183, THE RULE OF THE TITLE'S RIDER HELD CLAUSE BY CLAUSE WITH NO BROWSER: NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (the keeper's O1615, Dec 12, 2026)
 
 WHAT. `tests/world/kit/rider_foot.mjs` is the rule by which a still is read for row O1615 (his paint, his place, what is read of a cell: `STEP`, `paintOf`, `grown`, `placeOf`, `readFoot`). It reads no file and starts no browser. It was written inside `tests/world/kit/ui_kit.lot_O1615.test.ts` (KIT 170, 171, below) and is moved out letter for letter; the lot's test reads its stills by it and asserts what it asserted. Nothing generated, no take, no model, nothing under public/.
