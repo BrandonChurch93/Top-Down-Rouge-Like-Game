@@ -98,9 +98,22 @@ describe('the banner over the Leave prompt takes neither the prompt\'s focus nor
       const offers = over.filter((c) => (OFFERS.storage as readonly string[]).includes(c.id));
       expect(offers.map((c) => c.id).sort()).toEqual([...OFFERS.storage].sort());
       expect(offers.every((c) => c.enabled && !c.unseen), 'the two offers take a press').toBe(true);
-      // The prompt is not moved and not covered: its controls are those of the prompt with no banner.
+      // The prompt loses no control and none goes dead, and it is not covered: its controls are those of the prompt
+      // with no banner, each by its id and whether it takes a press. THEIR PLACE IS NOT ASKED HERE ANY MORE (the
+      // app's builder's word of Dec 12, 2026, 3:43 PM MT, the line lent to the second screens' helper): this
+      // clause asked the calm prompt's places while the banner was borrowed over a prompt that did not move; the
+      // prompt is now laid from the file composed for the room under the banner (row O3033), over the Pause as
+      // the Pause lies under its own banner, so its places are the room's. The place is held by
+      // tests/ui/binders/g2-banner-room.test.ts, clause 7: through Leave, End the run and Restart the banner's
+      // plate and every piece of the Pause's panel stand where the Pause laid them.
+      // NOT HELD (STATED by read of src/app/game.ts `underBanner`'s call and src/ui/binders/g2/banner-room.ts
+      // `roomUnderBanner`; no test makes it): a trouble that comes while the prompt already stands open calm (the
+      // save answers late: a paused checkpoint refused after LEAVE was pressed; another tab takes the save), or
+      // goes while it stands (RETRY SAVE taken). The page then lays the screen from the other file in that step,
+      // and the Pause's pieces and the prompt's buttons take that file's places: they hop once, as the Pause
+      // itself does when its banner comes or goes (row O3019).
       const prompts = over.filter((c) => !offers.includes(c));
-      expect(prompts.map((c) => [c.id, c.enabled, c.drawn, c.hit])).toEqual(under.map((c) => [c.id, c.enabled, c.drawn, c.hit]));
+      expect(prompts.map((c) => [c.id, c.enabled])).toEqual(under.map((c) => [c.id, c.enabled]));
       for (const offer of offers) for (const c of prompts.filter((p) => p.enabled)) expect(meet(offer.hit, c.hit), `${offer.id} meets ${c.id}`).toBe(false);
       // The focus is the prompt's.
       const held = new Focus().peek(core.screen(), over);
