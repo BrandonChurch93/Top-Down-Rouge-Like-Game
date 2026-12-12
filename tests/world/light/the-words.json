@@ -1,0 +1,116 @@
+{
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "what": "The Bridge at the player's three words of flashing (game-plan/GAME-PLAN-settings.md l.36), measured by the one method (the effects painter's tool; the lead's fb48) on the stretch of the floors' offer, the game as it is on main with NO light pass. The keeper's LOT SN (2) of Dec 12, 2026, row O2983. Read by tests/world/light/flash-words.test.ts, which counts every figure here anew from the two records in proof/. One level, one window, one stretch: no figure here is of any other. No light is offered and none is laid (the lead's fb71).",
+ "madeBy": "tests/world/light/dev/the-words.py (its head says the commands before it); no figure typed by hand",
+ "row": "O2983",
+ "level": "LA1.5",
+ "ride": "replays/la1-5-all-seed-0.json",
+ "rideSha256": "d6669f8bcf54e88201f38cca6d2bca22f1e4e0967670731439ebd9f831f9cd2b",
+ "rideGitBlob": "48c7d9205fda3e1dc1b8f32ffc4fd3b996279577",
+ "steps": [
+  37876,
+  38055
+ ],
+ "window": "wide",
+ "record": "flash-guide of the player's words of flashing, LA1.5 on the computer, steps 37876 to 38055.json",
+ "places": "places of flashes of the player's words of flashing, LA1.5 on the computer, steps 37876 to 38055.json",
+ "runs": {
+  "on": "nolight",
+  "reduced": "reduced",
+  "off": "off"
+ },
+ "riddenWith": {
+  "tool": "72872316a2fe81924b5ca302bde942a7a2281723",
+  "on": "the offer's own run of this stretch (out/work/flash, ridden Dec 11, 2026 for row O2858; the record of the offer in proof/ reads the same figure)",
+  "reduced": "node tests/world/light/dev/light-film.mjs --ride replays/la1-5-all-seed-0.json --from 37876 --steps 180 --window wide --ways today --flashing reduced --share 0 --png --out out/work/light/png-flashing",
+  "off": "node tests/world/light/dev/light-film.mjs --ride replays/la1-5-all-seed-0.json --from 37876 --steps 180 --window wide --ways today --flashing off --share 0 --png --out out/work/light/png-flashing",
+  "theSceneTook": {
+   "reduced": [
+    "vfx_brightness_pct",
+    "flashing"
+   ],
+   "off": [
+    "vfx_brightness_pct",
+    "flashing"
+   ]
+  },
+  "when": "Dec 12, 2026, 1:46 to 1:57 AM MT, each way alone and niced on the prober's count, the pictures laid in memory and removed after the tool's reduce",
+  "tree": "the floors' head 085d0639e61342403989e29169a42d6724cd9f37 (over main e6621f0f by the join da91023f), with tests/world/light/dev/light-film.mjs as this commit holds it"
+ },
+ "atTheBarsBlock": {
+  "on": {
+   "inOneFieldCssPx2": 35280,
+   "ofTheGuidesSafeArea": 1.617,
+   "atMostTheLeadsBar": false,
+   "places": 36,
+   "overByTheMoment": false
+  },
+  "reduced": {
+   "inOneFieldCssPx2": 18000,
+   "ofTheGuidesSafeArea": 0.825,
+   "atMostTheLeadsBar": false,
+   "places": 13,
+   "gone": 24,
+   "new": 1,
+   "overByTheMoment": false
+  },
+  "off": {
+   "inOneFieldCssPx2": 14400,
+   "ofTheGuidesSafeArea": 0.66,
+   "atMostTheLeadsBar": true,
+   "places": 12,
+   "gone": 25,
+   "new": 1,
+   "overByTheMoment": false
+  }
+ },
+ "atTheToolsBlock": {
+  "on": {
+   "inOneFieldCssPx2": 83536,
+   "ofTheGuidesSafeArea": 3.828
+  },
+  "reduced": {
+   "inOneFieldCssPx2": 80586,
+   "ofTheGuidesSafeArea": 3.693
+  },
+  "off": {
+   "inOneFieldCssPx2": 79396,
+   "ofTheGuidesSafeArea": 3.638
+  }
+ },
+ "theNewPlaceUnderAWord": {
+  "read": "ONE block of the bar's size is over the guide's three flashes in a second under a word and not at the setting's start; STATED from the places record (a probe of this seat around the tool's own functions). The block's count of transitions is said for both; whose paint it is was NOT READ.",
+  "atTheBarsBlock": {
+   "reduced": [
+    {
+     "row": 6,
+     "col": 15,
+     "mostFlashesInASecond": {
+      "without": 3,
+      "with": 4
+     },
+     "transitionsWithout": 16,
+     "transitionsWithTheWord": 18
+    }
+   ],
+   "off": [
+    {
+     "row": 6,
+     "col": 15,
+     "mostFlashesInASecond": {
+      "without": 3,
+      "with": 4
+     },
+     "transitionsWithout": 16,
+     "transitionsWithTheWord": 16
+    }
+   ]
+  }
+ },
+ "notMeasured": [
+  "any other level, window or stretch at Reduced or Off",
+  "LA1.1's stretch at Reduced or Off (at On every way read no place at the bar's block there)",
+  "the light (none is laid)",
+  "what the eye sees: no picture of these runs was looked at"
+ ]
+}
