@@ -1,5 +1,39 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 6:33 PM MT: THE LOOK SAMPLE'S LIST, TRAIL: THE MOUNT'S FIRE TRAIL, EVERY TICK OF ITS FADE AND ITS TURN, WITH AND WITHOUT, one leaf. No take, nothing of the game moved
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+WHAT IS MADE (assets-src/fx-trail/fade_strip.py; RECIPE.md of fx-trail, its last section; proof/fade-strip-wide-e96a26b9.measures.json):
+- the leaf: `assets-src/fx-trail/proof/Dusk Knight - The mounts fire trail, every tick of its fade after a halt and its turn at 3 times, with it and without, a Fire starter, Borderland Keep level 1 from tick 1100, the computer, the page of e96a26b9 - main c8fa7029 - 2844x4302.jpg` (2,830,284 B). Rows O776 (the fade) and O2740 (the turn) on ONE sheet, as the list offers ("if its painter says so": I say so).
+- THE RIDE: the dev page's own rider on Borderland Keep level 1 with a Fire starter (`--starter fireball`, seed 20261202, the computer's window), held still from tick 1100 (`--halt 1100`) so that no new length is laid and the trail dies where it lies; every tick 1096 to 1159, twice: as the game draws it and with the trail painted by nothing (`--muteshapes mutation_fire`). NOT a stored ride: MEASURED by `--shapes 0,20000` on replays/la1-1-all-seed-0.json and replays/la1-1-none-seed-0.json, neither holds a fire line (the mount's stages at their ends: Steel, Frost, Holy).
+
+MEASURED on the stills (the script stops unless the two sets are one ride of one clean commit and every still is the file its facts name):
+- the two are NOT equal pixel for pixel on ticks 1096 to 1155, one run; equal on 1156 to 1159; from the halt every pixel that differs lies inside the cut shown (455x199 px).
+- THE TRAIL GOES OUT A LENGTH AT A TIME, EACH WHOLE ON ONE TICK: tick 1111: 29,076 px to 20,978; tick 1126: 21,290 to 13,257; tick 1141: 12,869 to 5,913; tick 1156: 5,240 to 0. Fifteen ticks between two falls. Between the falls it loses or gains under a quarter of its pixels.
+- the greatest change of a pixel (of 765): 193 at the halt, 189, 181, 150 and 101 on the tick before each fall.
+- STATED by the scene's list in the facts: on the tick of each fall the scene still lists that length, kept past its end (endAt, keptUntil six ticks on); the painter lays nothing of it.
+- THE TURN: four lengths end on end at tick 1100, each turned 10 degrees from the one before (STATED by the scene's list); 438x192 px drawn 3 times, not smoothed.
+- his place in the picture creeps 13 px across after the halt and stands from tick 1129: the camera coming to rest.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number), as written on the leaf:
+- FLICKER OR POP: the tail is clipped a whole length at a time, every quarter of a second, each still more than half as strong as when laid (STATED from TRAIL.endTo 0.6 of mutations.ts). Built so on purpose: a length burns for its whole life and is shown no longer. NOT SEEN at the ride's speed.
+- ONE THING READS AS ANOTHER: at 3 times the band reads as a strip of autumn leaf or cracked earth with a pale grey-blue vein down its middle, not as fire.
+- FLAT MATERIAL: a tint on the grass that lights nothing beside it; weak to tell over bare earth at its far end.
+- THE TURN: no straight edge, no notch, no seam on this turn of 10 degrees a length: the cure of O2740 holds here. A sharper turn NOT SEEN: no ride I hold has one (`--weave` makes the page's rider turn on the spot and lay next to no trail: tried, the stills removed).
+
+MY PICKS (rule 24 (1)), each with its reason:
+- one sheet for the two rows, a halt for the fade: a trail behind a moving horse is laid anew every quarter second, so its dying is seen only where he stops; the halt is the dev page's own and is said on the leaf as STATED.
+- the strip shows WITH alone tick by tick and WITHOUT beside it only at the two large pairs: the still without is plain floor; every tick is proved against its twin by the script all the same and its pixels stand under each cell.
+- nothing cured before the look sample (the guard). FOR AFTER IT, on my list: (a) the pale vein warmed or taken out (a take only on a line to the lead); (b) a short burn-out in the ticks the scene keeps a length past its end: it touches what a player reads as dangerous ground, so it goes to the lead before it is built (rule 24 (2)).
+
+NOT DONE: the two wider bands (Blazing Hooves, Scorched Earth) on today's main (the leaves of main 57b00891 in this folder hold them at steps 6340 and 17400); the other three windows; a film; a sharper turn.
+
+THE DISK (the lead's fx119 Q1, my own closed scratch, each mine alone, made anew by its script): removed by my hand `out/work/heal`, `out/work/knife`, `out/work/motes` at 6:21 PM: 2,096 MB free before, 3,288 after. Held now: `out/work/trail` (game, none: 668 MB), `glint`, `slowring/scan`. Least free while the stills were made: 2,531 MB.
+
+WORD FROM THE CAPTURE BUILDER, 6:22 PM (to my one question of 6:20 PM): no tool and no flag of his draws the Level Up hand's entrance frame by frame; a still and a clip both show the hand at rest; such a door would be a new piece of his tools, built only on a row. So what shows of a level's light while the cards come in stays UNKNOWN on my leaf of 6:19 PM, as it says.
+
 ## Dec 11, 2026, 6:19 PM MT: THE LOOK SAMPLE'S LIST, e-motes: A LEVEL GAINED AND A REVIVE, EVERY STEP, WITH AND WITHOUT, two leaves; A FINDING: at a level the light's whole life runs under the hand of cards. No take, nothing of the game moved
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

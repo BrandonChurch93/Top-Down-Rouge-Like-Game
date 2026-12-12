@@ -1,0 +1,1221 @@
+{
+ "window": "wide",
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "page": {
+  "commit": "e96a26b9508c85e670129e7a98d7f6b2966c941e",
+  "trackedOrNewFilesChanged": 0,
+  "made": "Dec 11, 2026, 6:27 PM MT"
+ },
+ "pageOfTheStillsWithout": {
+  "commit": "e96a26b9508c85e670129e7a98d7f6b2966c941e",
+  "trackedOrNewFilesChanged": 0,
+  "made": "Dec 11, 2026, 6:28 PM MT"
+ },
+ "made": "Dec 11, 2026, 6:20 PM MT",
+ "seed": 20261202,
+ "pxPerL": 106.66666666666667,
+ "haltStated": 1100,
+ "cutInTheWindowPx": [
+  452,
+  505,
+  907,
+  704
+ ],
+ "turnCutInTheWindowPx": [
+  469,
+  512,
+  907,
+  704
+ ],
+ "turnsOfTheLengthsAtTheHaltDegStated": [
+  10.0,
+  10.0,
+  10.0
+ ],
+ "firstTickOfTheStills": 1096,
+ "lastTickOfTheTrail": 1155,
+ "ticksEqualPixelForPixel": [
+  1156,
+  1157,
+  1158,
+  1159
+ ],
+ "hisPlaceStandsFromTick": 1129,
+ "falls": [
+  {
+   "tick": 1111,
+   "pxTheTickBefore": 29076,
+   "px": 20978,
+   "greatestChangeTheTickBefore": 189,
+   "keptPastItsEndOnThatTick": 1
+  },
+  {
+   "tick": 1126,
+   "pxTheTickBefore": 21290,
+   "px": 13257,
+   "greatestChangeTheTickBefore": 181,
+   "keptPastItsEndOnThatTick": 1
+  },
+  {
+   "tick": 1141,
+   "pxTheTickBefore": 12869,
+   "px": 5913,
+   "greatestChangeTheTickBefore": 150,
+   "keptPastItsEndOnThatTick": 1
+  },
+  {
+   "tick": 1156,
+   "pxTheTickBefore": 5240,
+   "px": 0,
+   "greatestChangeTheTickBefore": 101,
+   "keptPastItsEndOnThatTick": 1
+  }
+ ],
+ "ticks": [
+  {
+   "tick": 1096,
+   "pxOfTheTrail": 29115,
+   "greatestChangeOf765": 191,
+   "boxInTheWindowPx": [
+    511,
+    531,
+    922,
+    696
+   ],
+   "knightPlacePx": [
+    947,
+    582
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 4,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1097,
+   "pxOfTheTrail": 29124,
+   "greatestChangeOf765": 193,
+   "boxInTheWindowPx": [
+    504,
+    530,
+    915,
+    694
+   ],
+   "knightPlacePx": [
+    947,
+    581
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 4,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1098,
+   "pxOfTheTrail": 29076,
+   "greatestChangeOf765": 192,
+   "boxInTheWindowPx": [
+    497,
+    529,
+    908,
+    693
+   ],
+   "knightPlacePx": [
+    947,
+    581
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 4,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1099,
+   "pxOfTheTrail": 29152,
+   "greatestChangeOf765": 189,
+   "boxInTheWindowPx": [
+    490,
+    527,
+    900,
+    692
+   ],
+   "knightPlacePx": [
+    947,
+    581
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 4,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1100,
+   "pxOfTheTrail": 29273,
+   "greatestChangeOf765": 193,
+   "boxInTheWindowPx": [
+    483,
+    526,
+    893,
+    690
+   ],
+   "knightPlacePx": [
+    947,
+    581
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 4,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1101,
+   "pxOfTheTrail": 29225,
+   "greatestChangeOf765": 191,
+   "boxInTheWindowPx": [
+    476,
+    524,
+    887,
+    688
+   ],
+   "knightPlacePx": [
+    949,
+    582
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 4,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1102,
+   "pxOfTheTrail": 29210,
+   "greatestChangeOf765": 190,
+   "boxInTheWindowPx": [
+    471,
+    523,
+    882,
+    687
+   ],
+   "knightPlacePx": [
+    951,
+    582
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 4,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1103,
+   "pxOfTheTrail": 29196,
+   "greatestChangeOf765": 189,
+   "boxInTheWindowPx": [
+    467,
+    522,
+    879,
+    687
+   ],
+   "knightPlacePx": [
+    953,
+    582
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 4,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1104,
+   "pxOfTheTrail": 29184,
+   "greatestChangeOf765": 190,
+   "boxInTheWindowPx": [
+    466,
+    522,
+    877,
+    687
+   ],
+   "knightPlacePx": [
+    955,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 4,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1105,
+   "pxOfTheTrail": 29098,
+   "greatestChangeOf765": 188,
+   "boxInTheWindowPx": [
+    467,
+    522,
+    878,
+    687
+   ],
+   "knightPlacePx": [
+    956,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 4,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1106,
+   "pxOfTheTrail": 29100,
+   "greatestChangeOf765": 191,
+   "boxInTheWindowPx": [
+    467,
+    522,
+    878,
+    687
+   ],
+   "knightPlacePx": [
+    956,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 4,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1107,
+   "pxOfTheTrail": 29159,
+   "greatestChangeOf765": 190,
+   "boxInTheWindowPx": [
+    467,
+    522,
+    879,
+    687
+   ],
+   "knightPlacePx": [
+    956,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 4,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1108,
+   "pxOfTheTrail": 29086,
+   "greatestChangeOf765": 191,
+   "boxInTheWindowPx": [
+    468,
+    522,
+    879,
+    687
+   ],
+   "knightPlacePx": [
+    957,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 4,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1109,
+   "pxOfTheTrail": 29122,
+   "greatestChangeOf765": 192,
+   "boxInTheWindowPx": [
+    468,
+    522,
+    879,
+    687
+   ],
+   "knightPlacePx": [
+    957,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 4,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1110,
+   "pxOfTheTrail": 29076,
+   "greatestChangeOf765": 189,
+   "boxInTheWindowPx": [
+    468,
+    522,
+    880,
+    687
+   ],
+   "knightPlacePx": [
+    957,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 4,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1111,
+   "pxOfTheTrail": 20978,
+   "greatestChangeOf765": 190,
+   "boxInTheWindowPx": [
+    567,
+    522,
+    880,
+    643
+   ],
+   "knightPlacePx": [
+    958,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 3,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1112,
+   "pxOfTheTrail": 20976,
+   "greatestChangeOf765": 189,
+   "boxInTheWindowPx": [
+    567,
+    522,
+    880,
+    643
+   ],
+   "knightPlacePx": [
+    958,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 3,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1113,
+   "pxOfTheTrail": 20932,
+   "greatestChangeOf765": 190,
+   "boxInTheWindowPx": [
+    567,
+    522,
+    880,
+    643
+   ],
+   "knightPlacePx": [
+    958,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 3,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1114,
+   "pxOfTheTrail": 21155,
+   "greatestChangeOf765": 190,
+   "boxInTheWindowPx": [
+    567,
+    522,
+    881,
+    643
+   ],
+   "knightPlacePx": [
+    958,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 3,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1115,
+   "pxOfTheTrail": 21122,
+   "greatestChangeOf765": 190,
+   "boxInTheWindowPx": [
+    568,
+    522,
+    881,
+    643
+   ],
+   "knightPlacePx": [
+    958,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 3,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1116,
+   "pxOfTheTrail": 21071,
+   "greatestChangeOf765": 191,
+   "boxInTheWindowPx": [
+    568,
+    522,
+    881,
+    643
+   ],
+   "knightPlacePx": [
+    958,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 3,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1117,
+   "pxOfTheTrail": 21030,
+   "greatestChangeOf765": 190,
+   "boxInTheWindowPx": [
+    568,
+    523,
+    881,
+    644
+   ],
+   "knightPlacePx": [
+    959,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 3,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1118,
+   "pxOfTheTrail": 21103,
+   "greatestChangeOf765": 188,
+   "boxInTheWindowPx": [
+    568,
+    523,
+    881,
+    643
+   ],
+   "knightPlacePx": [
+    959,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 3,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1119,
+   "pxOfTheTrail": 21137,
+   "greatestChangeOf765": 185,
+   "boxInTheWindowPx": [
+    568,
+    521,
+    881,
+    643
+   ],
+   "knightPlacePx": [
+    959,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 3,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1120,
+   "pxOfTheTrail": 21116,
+   "greatestChangeOf765": 186,
+   "boxInTheWindowPx": [
+    568,
+    521,
+    881,
+    643
+   ],
+   "knightPlacePx": [
+    959,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 3,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1121,
+   "pxOfTheTrail": 21160,
+   "greatestChangeOf765": 187,
+   "boxInTheWindowPx": [
+    568,
+    521,
+    881,
+    643
+   ],
+   "knightPlacePx": [
+    959,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 3,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1122,
+   "pxOfTheTrail": 21286,
+   "greatestChangeOf765": 188,
+   "boxInTheWindowPx": [
+    569,
+    520,
+    882,
+    643
+   ],
+   "knightPlacePx": [
+    959,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 3,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1123,
+   "pxOfTheTrail": 21298,
+   "greatestChangeOf765": 187,
+   "boxInTheWindowPx": [
+    569,
+    519,
+    882,
+    643
+   ],
+   "knightPlacePx": [
+    959,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 3,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1124,
+   "pxOfTheTrail": 21314,
+   "greatestChangeOf765": 179,
+   "boxInTheWindowPx": [
+    569,
+    520,
+    882,
+    644
+   ],
+   "knightPlacePx": [
+    959,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 3,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1125,
+   "pxOfTheTrail": 21290,
+   "greatestChangeOf765": 181,
+   "boxInTheWindowPx": [
+    569,
+    521,
+    882,
+    644
+   ],
+   "knightPlacePx": [
+    959,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 3,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1126,
+   "pxOfTheTrail": 13257,
+   "greatestChangeOf765": 182,
+   "boxInTheWindowPx": [
+    672,
+    521,
+    882,
+    615
+   ],
+   "knightPlacePx": [
+    959,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 2,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1127,
+   "pxOfTheTrail": 13237,
+   "greatestChangeOf765": 182,
+   "boxInTheWindowPx": [
+    672,
+    521,
+    882,
+    615
+   ],
+   "knightPlacePx": [
+    959,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 2,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1128,
+   "pxOfTheTrail": 13189,
+   "greatestChangeOf765": 183,
+   "boxInTheWindowPx": [
+    672,
+    521,
+    882,
+    615
+   ],
+   "knightPlacePx": [
+    959,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 2,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1129,
+   "pxOfTheTrail": 13046,
+   "greatestChangeOf765": 184,
+   "boxInTheWindowPx": [
+    672,
+    521,
+    882,
+    615
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 2,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1130,
+   "pxOfTheTrail": 13022,
+   "greatestChangeOf765": 184,
+   "boxInTheWindowPx": [
+    672,
+    521,
+    882,
+    615
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 2,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1131,
+   "pxOfTheTrail": 12988,
+   "greatestChangeOf765": 184,
+   "boxInTheWindowPx": [
+    672,
+    521,
+    882,
+    615
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 2,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1132,
+   "pxOfTheTrail": 12958,
+   "greatestChangeOf765": 181,
+   "boxInTheWindowPx": [
+    672,
+    521,
+    882,
+    615
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 2,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1133,
+   "pxOfTheTrail": 12930,
+   "greatestChangeOf765": 178,
+   "boxInTheWindowPx": [
+    672,
+    521,
+    882,
+    615
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 2,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1134,
+   "pxOfTheTrail": 12958,
+   "greatestChangeOf765": 176,
+   "boxInTheWindowPx": [
+    672,
+    521,
+    882,
+    615
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 2,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1135,
+   "pxOfTheTrail": 12879,
+   "greatestChangeOf765": 172,
+   "boxInTheWindowPx": [
+    672,
+    521,
+    880,
+    615
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 2,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1136,
+   "pxOfTheTrail": 12748,
+   "greatestChangeOf765": 171,
+   "boxInTheWindowPx": [
+    673,
+    521,
+    882,
+    615
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 2,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1137,
+   "pxOfTheTrail": 12807,
+   "greatestChangeOf765": 162,
+   "boxInTheWindowPx": [
+    673,
+    521,
+    881,
+    615
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 2,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1138,
+   "pxOfTheTrail": 12815,
+   "greatestChangeOf765": 159,
+   "boxInTheWindowPx": [
+    673,
+    521,
+    881,
+    615
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 2,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1139,
+   "pxOfTheTrail": 12870,
+   "greatestChangeOf765": 156,
+   "boxInTheWindowPx": [
+    674,
+    521,
+    882,
+    615
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 2,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1140,
+   "pxOfTheTrail": 12869,
+   "greatestChangeOf765": 150,
+   "boxInTheWindowPx": [
+    674,
+    521,
+    882,
+    615
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 2,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1141,
+   "pxOfTheTrail": 5913,
+   "greatestChangeOf765": 142,
+   "boxInTheWindowPx": [
+    780,
+    523,
+    882,
+    608
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 1,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1142,
+   "pxOfTheTrail": 5678,
+   "greatestChangeOf765": 138,
+   "boxInTheWindowPx": [
+    782,
+    523,
+    882,
+    608
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 1,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1143,
+   "pxOfTheTrail": 5533,
+   "greatestChangeOf765": 135,
+   "boxInTheWindowPx": [
+    784,
+    523,
+    882,
+    608
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 1,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1144,
+   "pxOfTheTrail": 5448,
+   "greatestChangeOf765": 133,
+   "boxInTheWindowPx": [
+    780,
+    523,
+    882,
+    608
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 1,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1145,
+   "pxOfTheTrail": 4980,
+   "greatestChangeOf765": 130,
+   "boxInTheWindowPx": [
+    779,
+    523,
+    882,
+    608
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 1,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1146,
+   "pxOfTheTrail": 4739,
+   "greatestChangeOf765": 126,
+   "boxInTheWindowPx": [
+    779,
+    523,
+    882,
+    608
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 1,
+    "lengthsKeptPastTheirEnd": 1
+   }
+  },
+  {
+   "tick": 1147,
+   "pxOfTheTrail": 4721,
+   "greatestChangeOf765": 125,
+   "boxInTheWindowPx": [
+    779,
+    523,
+    882,
+    608
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 1,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1148,
+   "pxOfTheTrail": 4748,
+   "greatestChangeOf765": 123,
+   "boxInTheWindowPx": [
+    779,
+    524,
+    882,
+    608
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 1,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1149,
+   "pxOfTheTrail": 4790,
+   "greatestChangeOf765": 120,
+   "boxInTheWindowPx": [
+    779,
+    523,
+    882,
+    608
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 1,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1150,
+   "pxOfTheTrail": 4900,
+   "greatestChangeOf765": 116,
+   "boxInTheWindowPx": [
+    779,
+    523,
+    882,
+    608
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 1,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1151,
+   "pxOfTheTrail": 5022,
+   "greatestChangeOf765": 110,
+   "boxInTheWindowPx": [
+    779,
+    523,
+    882,
+    608
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 1,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1152,
+   "pxOfTheTrail": 5202,
+   "greatestChangeOf765": 104,
+   "boxInTheWindowPx": [
+    779,
+    523,
+    882,
+    608
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 1,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1153,
+   "pxOfTheTrail": 5235,
+   "greatestChangeOf765": 103,
+   "boxInTheWindowPx": [
+    779,
+    523,
+    882,
+    608
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 1,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1154,
+   "pxOfTheTrail": 5246,
+   "greatestChangeOf765": 103,
+   "boxInTheWindowPx": [
+    779,
+    523,
+    882,
+    608
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 1,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  },
+  {
+   "tick": 1155,
+   "pxOfTheTrail": 5240,
+   "greatestChangeOf765": 101,
+   "boxInTheWindowPx": [
+    779,
+    523,
+    882,
+    608
+   ],
+   "knightPlacePx": [
+    960,
+    583
+   ],
+   "statedByTheScene": {
+    "lengthsLiving": 1,
+    "lengthsKeptPastTheirEnd": 0
+   }
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The mounts fire trail, every tick of its fade after a halt and its turn at 3 times, with it and without, a Fire starter, Borderland Keep level 1 from tick 1100, the computer, the page of e96a26b9 - main c8fa7029 - 2844x4302.jpg",
+  "bytes": 2830284
+ },
+ "faults": "(1) FLICKER OR POP: the trail does not burn out, it goes out a whole length at a time, each on one tick and every quarter of a second, while that length is still more than half as strong as when it was laid (STATED from the painter's own picks, src/world/effects/mutations.ts TRAIL: a length dies down to 0.6 of itself by its last tick; MEASURED: the tick before the last fall the greatest change of a pixel is 101, of 193 at the halt): its far end jumps toward the horse in four steps. Built so on purpose (a length burns a foe for its whole life, so it is shown for its whole life and no longer), but a fresh eye sees a tail that is clipped. How it reads at the ride's speed, the tail stepping after the horse, is NOT SEEN on stills. (2) ONE THING READS AS ANOTHER: at 3 times the band reads as a strip of autumn leaf or cracked earth, orange with a pale grey-blue vein branching down its middle, not as fire: the vein is colder than anything else of the Fire line, and nothing in the band stands up from the ground. (3) FLAT MATERIAL: it lies on the grass as a tint; it lights nothing beside it, and where it runs over the bare earth at its far end it is close to the earth's own colour and weak to tell. (4) THE TURN (row O2740): on this turn of ten degrees a length the lengths join with no straight edge, no notch and no seam at 3 times: the cure holds here. A sharper turn is NOT SEEN: the page's rider rides one steady round and no stored ride holds a fire line. MY PICK: nothing cured before the look sample (the guard). After it, by my own rank: (a) the pale vein warmed or taken out, with a take only on the lead's line; (b) a length's last ticks: the scene keeps each length listed for a few ticks past its end, where a short burn-out could be laid; that touches what a player reads as dangerous ground, so it goes to the lead before it is built."
+}
