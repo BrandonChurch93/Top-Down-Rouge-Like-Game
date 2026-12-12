@@ -85,15 +85,17 @@ export interface SoundBudget {
   musicFadeOutS?: number;
   /**
    * "The rise sound after an ad waits for the gate, 0.3 s at most" (l.218): the longest a cue that waits for the
-   * gate (src/sound/gate.ts) waits under a cover, in seconds of the audio context's own time. The data holds no
-   * name for it (GateBudget); with none it waits for as long as the cover lies (src/sound/engine.ts, `lift`).
+   * gate (src/sound/gate.ts) waits under a cover, in seconds of the audio context's own time. The data holds it
+   * (BUDGET_NAMES; the data's row O3354); with none handed it waits for as long as the cover lies
+   * (src/sound/engine.ts, `lift`).
    */
   gateWaitS?: number;
   /**
    * "The game's sound fades ... before the ad shows, and resumes when it closes", "they fade out in about 0.2
    * seconds and come back the same way" (l.218): the time, in seconds of the audio context's own time, in which
-   * the master volume runs to nothing under a cover and back to the setting's share after it. The data holds no
-   * name for it (GateBudget); with none the cover cuts at once and is back at once (src/sound/engine.ts, `turn`).
+   * the master volume runs to nothing under a cover and back to the setting's share after it. The data holds it
+   * (BUDGET_NAMES; the data's row O3354); with none handed the cover cuts at once and is back at once
+   * (src/sound/engine.ts, `turn`).
    */
   coverFadeS?: number;
   /**
@@ -117,14 +119,6 @@ export type BeatBudget = 'beatsAtS';
 export type ToComeBudget = 'masterPeakDb';
 /** The two fades of a change of track, which the plan gives no number: its builder has named each for the data. */
 export type FadeBudget = 'musicFadeInS' | 'musicFadeOutS';
-/**
- * The things of the gate the data holds no name for, its builder none yet (his mail of Dec 12, 2026, 5:03 AM MT,
- * of the wait: "OWED, not given"; the fade asked of him at 5:21 AM MT): no table holds them and the plan's
- * budget hands none, until he names each.
- */
-// PICK (game-plan/SOUND.md l.218; no name stands, and none is made up here): the thing is a field of the budget
-// that only a budget made by hand fills. To undo, the day the name stands: its row in a table as BUDGET_FADES'.
-export type GateBudget = 'gateWaitS' | 'coverFadeS';
 /**
  * The three things of the chain of gems (l.109, l.136), which the plan gives no number: no table holds them and
  * the plan's budget hands none.
@@ -158,7 +152,12 @@ export const BUDGET_NAMES = {
   musicDropDb: 'sound_music_drop_dB',
   musicRecoverS: 'sound_music_drop_recover_s',
   musicPauseDropDb: 'sound_music_pause_drop_dB',
-} as const satisfies Record<Exclude<keyof SoundBudget, OwedBudget | BeatBudget | ToComeBudget | FadeBudget | GateBudget | ChainBudget>, ProseValueName>;
+  gateWaitS: 'sound_ad_rise_gate_wait_max_s',
+  // PICK (game-plan/SOUND.md l.218 writes the one time of a fade, "about 0.2 seconds", of the store's purchase
+  // sheet, and of the ad only "fades"; the data's name is the sheet's, his row O3354): the engine is told a cover
+  // and not what covers, so the one time is read for every cover. To undo: this row, and the cover cuts at once.
+  coverFadeS: 'sound_purchase_sheet_fade_s', // PICK
+} as const satisfies Record<Exclude<keyof SoundBudget, OwedBudget | BeatBudget | ToComeBudget | FadeBudget | ChainBudget>, ProseValueName>;
 
 /**
  * The values of the plan for the sound that no rule of the sound reads yet: the fade of the sounds of skipped
@@ -220,7 +219,7 @@ const UNIT_MS = 'ms';
  * The plan's own budget, each number read from the data by its name. A time the plan writes in milliseconds is
  * handed in seconds, which the audio context counts in: the data turns no unit. A time the plan writes in words
  * has no unit in the data and a name that ends in seconds (sound_music_drop_recover_s; the data's builder's mail
- * of Dec 12, 2026, 2:27 AM MT): it is handed as it stands. A thing the data owes (BUDGET_OWED) or has yet to name
+ * of Dec 12, 2026, 2:27 AM MT; sound_purchase_sheet_fade_s, his mail of 6:38 AM MT): it is handed as it stands. A thing the data owes (BUDGET_OWED) or has yet to name
  * (BUDGET_TO_COME), and a fade of a change of track (BUDGET_FADES), is absent until the data holds its name.
  */
 export function planBudget(): SoundBudget {

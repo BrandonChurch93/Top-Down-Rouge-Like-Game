@@ -459,7 +459,7 @@ export class SoundEngine {
   // PICK ("0.3 s at most" may bound the wait of the rise or the time the gate takes to be back; the engine holds
   // the first, on the one clock it reads, and the second is the app's): a rise that waited longer is let go, as
   // every cue played once under a cover is; a context put to sleep tells no later time, and so lets none go.
-  // With no time handed (the data holds no name today) it waits for as long as the cover lies. To undo: the
+  // With no time handed (a budget made by hand without it) it waits for as long as the cover lies. To undo: the
   // line of `gateWaitS` here.
   private lift(): void {
     const held = [...this.waiting];

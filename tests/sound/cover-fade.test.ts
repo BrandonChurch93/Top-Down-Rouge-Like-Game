@@ -31,7 +31,10 @@
 //   (F) A VOLUME THE PLAYER MOVES UNDER A COVER does not stop the way out; the sound comes back to the new share.
 //       Moved on the way back, with no cover, the master stands at the new share at once, as a move always did.
 //   (G) WITH NO TIME HANDED the cover cuts at once and the lift is back at once, with no line told: as before.
-//   (H) THE PLAN'S BUDGET of today hands no time of the fade: the data holds no name for it.
+//   (H) THE PLAN'S BUDGET hands the plan's time of the fade, read from the data by its name and the number of
+//       the plan's words, and an engine that is handed no budget fades over it, out and back. SINCE the data's
+//       row O3354 (18dc5821, joined Dec 12, 2026): the name is sound_purchase_sheet_fade_s, and
+//       src/sound/budget.ts reads it for every cover (its pick there).
 //   (I) A BROWSER whose volume knows no line, or whose context tells no time: at once, as before.
 //   (J) A COVER LAID BEFORE THE TAP: silent at once at the tap, no way out; the lift is the way back.
 //   (K) A LIFT TOLD AGAIN with no cover on, while the sound is on its way back, tells the master nothing.
@@ -56,7 +59,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { COVER, SoundEngine, planBudget, planLevels } from '../../src/sound/index';
+import { proseNumber } from '../../src/data/index';
+import { BUDGET_NAMES, COVER, SoundEngine, planBudget, planLevels } from '../../src/sound/index';
 import type { ContextLike, GainLike, ParamLike, SoundBudget, SourceLike } from '../../src/sound/index';
 import { ROOT } from './gen/pairing-gen';
 import { SOUND_TEST_LIMIT_MS } from './limits';
@@ -70,6 +74,8 @@ const SAME_WAY_WORDS = /they fade out in about ([\d.]+) seconds and come back th
 
 /** The thing of the budget the cure reads, absent from the budget before it. */
 const FADE_FIELD = 'coverFadeS';
+/** The first group of a match of the plan's words: a place, not a number of the game. */
+const FIRST_GROUP = 1;
 
 /** A made reading of the audio context's own time, in seconds, and a made step of it longer than the time of this file. */
 const NOW_S = 12;
@@ -337,7 +343,7 @@ describe('the game\'s sound fades under a cover, where a budget hands the time',
 
 describe('with no time, no line: the cover cuts at once, as before', () => {
   it('(G) with no time handed the cover cuts at once and the lift is back at once, and no line is told', () => {
-    for (const budget of [{}, undefined] as (SoundBudget | undefined)[]) {
+    for (const budget of [{}] as SoundBudget[]) {
       const { sound, master, pass } = engine(budget);
       sound.cover();
       expect(sound.level).toBe(NONE);
@@ -348,8 +354,26 @@ describe('with no time, no line: the cover cuts at once, as before', () => {
     }
   });
 
-  it('(H) the plan\'s budget of today hands no time of the fade: the data holds no name for it', () => {
-    expect(FADE_FIELD in planBudget()).toBe(false);
+  it('(H) the plan\'s budget hands the plan\'s time of the fade, read from the data by its name, and an engine that is handed no budget fades over it, out and back', () => {
+    const planS = proseNumber(BUDGET_NAMES[FADE_FIELD]);
+    expect(planS).toBeGreaterThan(NONE);
+    expect(planS).toBe(Number(SAME_WAY_WORDS.exec(PLAN)![FIRST_GROUP]));
+    expect(planBudget()[FADE_FIELD]).toBe(planS);
+    const { sound, master, pass } = engine();
+    sound.cover();
+    expect(sound.level, 'at the cover\'s moment').toBeCloseTo(SHARE, DIGITS);
+    pass(planS * HALF);
+    expect(sound.level, 'half the plan\'s time on').toBeCloseTo(SHARE * HALF, DIGITS);
+    pass(planS * HALF);
+    expect(sound.level, 'at the plan\'s time').toBeCloseTo(NONE, DIGITS);
+    pass(LONG_S);
+    sound.uncover();
+    expect(sound.level, 'at the lift\'s moment').toBeCloseTo(NONE, DIGITS);
+    pass(planS * HALF);
+    expect(sound.level, 'half the plan\'s time after the lift').toBeCloseTo(SHARE * HALF, DIGITS);
+    pass(planS * HALF);
+    expect(sound.level, 'the plan\'s time after the lift').toBeCloseTo(SHARE, DIGITS);
+    expect(master().lines).toBeGreaterThan(NONE);
   });
 
   it('(I) a browser whose volume knows no line, or whose context tells no time: at once, as before', () => {

@@ -11,6 +11,9 @@
 // THE DATA'S BUILDER (his mail of Dec 12, 2026, 5:03 AM MT, MEASURED by him on his tree): views.prose holds no
 // value read from l.218, and the name of the 0.3 s is OWED by him, not given. So no name of it stands in src and
 // no number: the plan's budget hands no time, and the times this file rides with are made ones of its own.
+// SINCE (the data's row O3354, 18dc5821, joined Dec 12, 2026): the data holds the time under the name
+// sound_ad_rise_gate_wait_max_s, src/sound/budget.ts reads it by that name and the plan's budget hands it ((H));
+// the times the rest of this file rides with are made ones still.
 // THE LEAD (his mail cm228 of Dec 12, 2026, of a thing whose name holds no number): "your tests carry their own".
 //
 // READ BEFORE THE TEST (the tree of 5cdc74e3): the engine drops a cue played once that is fired under a cover
@@ -32,7 +35,9 @@
 //       context's own time sounds at the lift; one that has waited longer does not; the time counts from the
 //       last asking. A context the ad put to sleep tells no later time and the rise sounds. With no time handed,
 //       or a context that tells none, it sounds at the lift however long the cover lay.
-//   (H) THE PLAN'S BUDGET of today hands no time of the gate: the data holds no name for it.
+//   (H) THE PLAN'S BUDGET hands the plan's time of the gate, read from the data by its name and the number of
+//       the plan's words: under an engine that is handed no budget a rise that waited half of it sounds, and one
+//       that waited twice it does not.
 //   (I) THROUGH THE SOUND'S OWN MOVES: the signal of the knight raised asks for the rise, and the moves of a
 //       moment under a cover leave it waiting as a firing does.
 //
@@ -54,9 +59,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { musicList, soundCues } from '../../src/data/index';
+import { musicList, proseNumber, soundCues } from '../../src/data/index';
 import * as door from '../../src/sound/index';
-import { COVER, CUE_IDS, SoundEngine, cuesOf, isLoop, pairing, planBudget, planLevels } from '../../src/sound/index';
+import { BUDGET_NAMES, COVER, CUE_IDS, SoundEngine, cuesOf, isLoop, pairing, planBudget, planLevels } from '../../src/sound/index';
 import type { ContextLike, GainLike, SoundBudget, SourceLike } from '../../src/sound/index';
 import { ROOT } from './gen/pairing-gen';
 import { SOUND_TEST_LIMIT_MS } from './limits';
@@ -76,6 +81,8 @@ const REWARD_WORDS = 'when the reward of an ad is written';
 const RAISED = 'revived';
 /** The thing of the budget the cure reads, absent from the budget before it. */
 const WAIT_FIELD = 'gateWaitS';
+/** The first group of a match of the plan's words: a place, not a number of the game. */
+const FIRST_GROUP = 1;
 /** What the sound's door says of a cue once the cure is in: absent before it. */
 const waits = (door as unknown as { waitsForGate?: (cue: string) => boolean }).waitsForGate;
 
@@ -275,12 +282,22 @@ describe('0.3 s at most: the longest the rise waits, where a budget hands the ti
       expect(after(rise, LONG_S, timed(), true), `${rise}: asleep`).toEqual([rise]);
       expect(after(rise, undefined, timed()), `${rise}: no time told`).toEqual([rise]);
       expect(after(rise, LONG_S, {}), `${rise}: no time handed`).toEqual([rise]);
-      expect(after(rise, LONG_S, undefined), `${rise}: the plan's budget`).toEqual([rise]);
     }
   });
 
-  it('(H) the plan\'s budget of today hands no time of the gate: the data holds no name for it', () => {
-    expect(WAIT_FIELD in planBudget()).toBe(false);
+  it('(H) the plan\'s budget hands the plan\'s time of the gate, read from the data by its name: a rise that waited half of it sounds, one that waited twice it does not', () => {
+    const planS = proseNumber(BUDGET_NAMES[WAIT_FIELD]);
+    expect(planS).toBeGreaterThan(NONE);
+    expect(planS).toBe(Number(WAIT_WORDS.exec(PLAN)![FIRST_GROUP]));
+    expect(planBudget()[WAIT_FIELD]).toBe(planS);
+    // An engine that is handed no budget holds the plan's.
+    for (const rise of RISES) {
+      expect(after(rise, NONE, undefined), `${rise}: at once`).toEqual([rise]);
+      expect(after(rise, planS * HALF, undefined), `${rise}: half the plan's time`).toEqual([rise]);
+      expect(after(rise, planS * TWICE, undefined), `${rise}: twice the plan's time`).toEqual([]);
+      expect(after(rise, LONG_S, undefined), `${rise}: long after`).toEqual([]);
+      expect(after(rise, LONG_S, undefined, true), `${rise}: asleep`).toEqual([rise]);
+    }
   });
 });
 

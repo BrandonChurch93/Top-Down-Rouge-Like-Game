@@ -557,7 +557,10 @@ describe('the music under a drop, by a made budget', () => {
   it('(I) under a cover the master is silent and a drop begins, ends and comes back under it', () => {
     const { sound, bus, begin, end, music, musicIn, pass } = engine(made());
     sound.cover(COVER.fullScreen);
-    expect(bus(NONE).value).toBe(NONE);
+    // The master runs to nothing over the time of the cover's fade where the budget hands one, as the plan's does
+    // since the data's row O3354 (tests/sound/cover-fade.test.ts), and is silent from then on.
+    pass(made().coverFadeS ?? NONE);
+    near(bus(NONE).value, NONE);
     begin('hand');
     near(music(), LEVEL * under(MADE_DB));
     sound.uncover(COVER.fullScreen);
