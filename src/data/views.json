@@ -4970,6 +4970,22 @@
           "entryKey": 2
         }
       },
+      "B292": {
+        "cue": "B292",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Lantern Courtier (LA7): vine_arch_grow",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
+      "B293": {
+        "cue": "B293",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Lantern Courtier (LA7): vine_arch_step",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B294": {
         "cue": "B294",
         "file": "game-plan/sound/cues.tsv",
@@ -5003,6 +5019,14 @@
           "lostInTheDustKey": 3
         }
       },
+      "B322": {
+        "cue": "B322",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Hollow Herald (LA7): herald_stilt_step",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B323": {
         "cue": "B323",
         "file": "game-plan/sound/cues.tsv",
@@ -5019,12 +5043,36 @@
           "entryKey": 2
         }
       },
+      "B345": {
+        "cue": "B345",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Gloam Hound (LA7): gloamhound_bound",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
+      "B346": {
+        "cue": "B346",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Gloam Hound (LA7): gloamhound_land",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B403": {
         "cue": "B403",
         "file": "game-plan/sound/cues.tsv",
         "name": "Treasury Chariot (LA8): rail_clank",
         "numbers": {
           "entryKey": 4
+        }
+      },
+      "B430": {
+        "cue": "B430",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "family coin_spill: the Runner spills coins at each fifth of health",
+        "numbers": {
+          "entryKey": 1
         }
       },
       "B612": {
@@ -5063,7 +5111,13 @@
       "B340",
       "B403",
       "B612",
-      "B696"
+      "B696",
+      "B292",
+      "B293",
+      "B322",
+      "B345",
+      "B346",
+      "B430"
     ]
   },
   "dropChances": {

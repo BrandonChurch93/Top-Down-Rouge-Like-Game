@@ -347,6 +347,21 @@ const BY_HAND: Record<string, Pair[]> = {
   P007: [pair('pickupCollected', PICKUP.food)], P008: [pair('pickupCollected', PICKUP.horn)], P009: [pair('pickupCollected', PICKUP.keg)],
   P010: [pair('pickupCollected', PICKUP.phial)], P011: [pair('freezeEnded')], P012: [pair('chestDropped', ANY)], P013: [pair('propBroken')],
   P014: [pair('itemDropped', ANY)],
+  // The sounds of a Pounce Chain's Tell (O3281; the data's hand rows of pipeline/sound-triggers.where.tsv, the same lines): the
+  // card writes one sound for the Tell and the loop says its tell beat at every lane, so the simulation tells each by the cue,
+  // once a Chain. The family's three pants (B441) on the five giants the plan's map names, in the map's order.
+  B344: [pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B344'))],
+  // The Giant Gargoyle Hound's snarl of the same Tell: RULED once a Chain (the lead, pb83 (4); the data's hand row).
+  B069: [pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B069'))],
+  // The Giant Gloam Hound's landing: RULED at the end of a lunge, where the body lands (the lead, cm224 (5); O3298; the data's hand row).
+  B346: [pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B346'))],
+  B441: [
+    pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B441')),
+    pair('bossBeat', key('enemy_la2_giant_dire_wolf', 'B441')),
+    pair('bossBeat', key('enemy_la4_giant_jackal_raider', 'B441')),
+    pair('bossBeat', key('enemy_la5_giant_snow_stalker', 'B441')),
+    pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B441')),
+  ],
   // Interface (6.9)
   // PICK (game-plan/SOUND.md, U004: "When the 30 s clock runs out and the Runner turns for the far gate"; B439: "the escape
   // bar fills and the gate opens"): one moment, the Runner's `gate`. The Runner's leaving is `bossEscaped` (rev 18, B5).
@@ -386,6 +401,11 @@ const BY_HAND: Record<string, Pair[]> = {
   S027: [pair('app.screen', 'title'), pair('app.screen', 'main'), ...['upgrades', 'codex', 'stable', 'outfitter', 'loadout', 'settings'].map((screen) => pair('app.screen', screen))],
   S028: [pair('app.screen', 'map')], S029: [pair('app.screen', 'store')], S030: [pair('app.mountWon', ANY)], S031: [pair('app.landOpens')],
   S032: [pair('app.screen', 'ending')], S033: [pair('app.screen', 'credits')],
+  // The Briar Boggart's Twin Charge (O3278; the data's hand rows of pipeline/sound-triggers.where.tsv, the same lines): a
+  // lane of the card is no beat of the card, so the simulation tells each lane's moment by the cue.
+  B281: [pair('attackBeat', key('enemy_la7_briar_boggart', 'Breaker Charge', 'tell')), pair('bossBeat', key('enemy_la7_briar_boggart', 'B281'))],
+  B288: [pair('bossBeat', key('enemy_la7_briar_boggart', 'B288'))],
+  B019: [pair('bossBeat', key('enemy_la1_siege_breaker_ogre', 'B019'))],
 };
 
 /** How many letters of a cue's words an error shows: the reader's own, no number of the game. */
@@ -634,8 +654,10 @@ export function makePairing(): Made {
         }
       } else if (/^boss flinch/.test(name)) out = each('enemyHit.body', memberBodies(id));
       else if (/^(at 3\.0 s, )?(the )?entry\b/i.test(when)) {
-        // B001 and its takes: the bodies that name no entry sound of their own, by their cards.
-        out = memberCards(id).map((card) => pair('ringLocked', card));
+        // B001 and its takes: the bodies that name no entry sound of their own, by their cards. A member the plan's
+        // map marks "[its own]" comes in a way of its own and is not asked the shared sound (the keeper's row O3297).
+        const own = new Set((members.get(id) ?? []).filter((m) => /\(LA\d+\) \[its own\]/.test(m.thing)).map((m) => m.thing.replace(/\s*\(LA\d+.*$/, '')));
+        out = memberCards(id).filter((card) => !own.has(card)).map((card) => pair('ringLocked', card));
       } else if (/^Runner caught/.test(name)) out = [pair('chestDropped', 'war')];
       else if (/fade to ash at the boss warning/.test(name)) out = [pair('fieldCleared')];
       else if (/^the Runner loses a fifth/.test(when)) out = [pair('bossBeat', key(ANY, 'coins'))];

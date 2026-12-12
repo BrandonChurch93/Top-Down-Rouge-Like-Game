@@ -132,12 +132,64 @@ hand	L006	elite dies	enemyKilled.form	elite
 hand	L006	elite dies	enemyKilled.form	namedElite
 hand	L007	elite summon: adds arrive on neutral circles	enemyBeat	*|summon
 hand	L081	veteran trim elite arrives (Level 6 on)	eliteArrived.veteran	
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Siege-Breaker Ogre
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Powder-Badger
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Skull-Banner Warchief
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Fox Plunder-Rider
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Giant Boar Raider
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Giant Battering Rammer
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Briar Huntmistress
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Wolfmother Thane
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Giant Dire Wolf
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Giant Barkskin Treant
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Marsh-Gas Ferryman
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Drowned Bell-Captain
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Toadback Smuggler
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Giant Bog Drowned
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Giant Mire Troll
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Avalanche Ettin
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Frostbow Draugr
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Icebound Mortarman
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Mammoth Bull
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Draugr Sled-Robber
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Giant Glacial Ram
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Ruin Arbalester
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Twin Forge-Wardens
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Marshal of Ruin
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Ashen Tithe-Rider
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Giant Ash Thrall
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Giant Hellhound
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Giant Iron Juggernaut
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Briar Boggart
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Hob Horse-Thief
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Giant Blackthorn Knight
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Gold-Seam Titan
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Smoke-Chain Bearer
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Hierarch of the Host
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Treasury Chariot
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Giant Marble Acolyte
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Giant Brazen Eye-Wheel
+hand	B001	Boss or giant enters through the ring wall of its land (seven takes, one a wall)	ringLocked	Giant Dawn Lancer
 hand	B002	helpers enter through the wall	enemySpawned.form	helper
 hand	B004	soft shove off a resting boss	riderBumped	boss
 hand	B005	boss dies: hitstop and dust shockwave	bossKilled	*
 hand	B006	Dread form is named: second horn layer	bossWarning.dread	
 hand	B007	Runner: escape bar, last five seconds, one tick	bossBeat	*|lastSeconds
 hand	B008	Runner: Sprint burst	bossBeat	*|sprint
+hand	B019	Siege-Breaker Ogre (LA1): ogre_maul_whirl	bossBeat	enemy_la1_siege_breaker_ogre|B019
+hand	B069	Giant Gargoyle Hound (LA1): hound_snarl	bossBeat	enemy_la1_giant_gargoyle_hound|B069
+hand	B281	Briar Boggart (LA7): boggart_moss_tear	attackBeat	enemy_la7_briar_boggart|Breaker Charge|tell
+hand	B281	Briar Boggart (LA7): boggart_moss_tear	bossBeat	enemy_la7_briar_boggart|B281
+hand	B283	Briar Boggart (LA7): stone_plant_thud	attackBeat	enemy_la7_briar_boggart|Overhead Smash|strike
+hand	B283	Briar Boggart (LA7): stone_plant_thud	bossBeat	enemy_la7_briar_boggart|B283
+hand	B288	Briar Boggart (LA7): flail_chain_whirl	bossBeat	enemy_la7_briar_boggart|B288
+hand	B344	Giant Gloam Hound (LA7): gloamhound_growl	bossBeat	enemy_la7_giant_gloam_hound|B344
+hand	B346	Giant Gloam Hound (LA7): gloamhound_land	bossBeat	enemy_la7_giant_gloam_hound|B346
+hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la1_giant_gargoyle_hound|B441
+hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la2_giant_dire_wolf|B441
+hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la4_giant_jackal_raider|B441
+hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la5_giant_snow_stalker|B441
+hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la7_giant_gloam_hound|B441
 hand	D001	A phase gate is reached	lordPhase	*|*
 hand	D002	The opening begins: strike now (bosses, giants and lords)	bossOpen	*
 hand	D006	A called helper is removed	enemyBeat	*|helperRemoved

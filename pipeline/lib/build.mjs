@@ -83,6 +83,32 @@ import { sha256, gitBlobId, stableJson, cmp, withoutAddresses, ADDRESS } from '.
 
 export class BuildError extends Error {}
 
+/** The field the build gives every cue beside the columns of its row: the lines of the map that give a sound an entry key. */
+export const CUE_ENTRY_MAP = 'entry_map';
+/**
+ * The lines of the plan's map of the sounds (coverage.tsv) that give a sound an entry key ("<card> with <sound>
+ * at entry key <n>"): each with its line (from one) and the words of its first cell.
+ */
+export function cueEntryMap(text) {
+  return text.split('\n').map((words, i) => ({ line: i + 1, words: words.split('\t')[0] })).filter((l) => / at entry key /.test(l.words));
+}
+/**
+ * A number of a cue read from the map says the map's file and its lines, not the cue's own line; every line of
+ * the map the row's pattern finds must give the number the reader took, or the build stops by name.
+ * @param r what readEliteNumbers made of the cues (its provenance is set here)
+ */
+export function holdCueMapReads(r, entryMap, mapFile, wherePath) {
+  for (const id of r.order) for (const [key, p] of Object.entries(r.provenance[id].names)) {
+    if (p.field !== CUE_ENTRY_MAP) continue;
+    const pattern = new RegExp(p.read.slice(p.read.indexOf('/') + 1, -1)), held = r.cards[id].numbers[key];
+    const found = entryMap.map((l) => ({ line: l.line, word: pattern.exec(l.words)?.[1] })).filter((l) => l.word !== undefined);
+    if (found.length === 0) throw new BuildError(`${wherePath}: ${key} of ${id} is read from ${mapFile}, and no line of it holds the words of ${p.read}`);
+    const other = found.find((l) => Number(l.word) !== held);
+    if (other) throw new BuildError(`${wherePath}: ${key} of ${id} is ${held} on line ${found[0].line} of ${mapFile} and "${other.word}" on line ${other.line}: the map must give the words of ${p.read} one key`);
+    p.file = mapFile; p.line = found[0].line; p.lines = found.map((l) => l.line);
+  }
+}
+
 /** The files of the list that are not under the root (a sparse clone without them, or a path the planning has not laid). */
 export function missingSources(root, files) {
   return files.filter((p) => !fs.existsSync(path.join(root, p)));
@@ -1005,17 +1031,26 @@ export function buildData(root, opt = {}) {
   const cueNumbersWhere = 'pipeline/cue-numbers.where.tsv';
   const cueNumbers = (() => {
     const cuesFile = `${soundDir}/cues.tsv`, columns = cues.columns.filter((c) => !cues.numericColumns.includes(c));
-    const asCards = { cards: cues.order.map((id) => ({ heading: id, file: cuesFile, fields: Object.fromEntries(columns.map((c) => [c, { raw: String(cues.rows[id][c] ?? ''), measures: [] }])) })) };
-    const asProv = { cards: cues.order.map((id) => ({ line: cues.provenance[id].line, fields: Object.fromEntries(columns.map((c) => [c, cues.provenance[id].line])) })) };
+    // The entry key of a sound whose own row names none (row O3296): the plan writes it in the table of the shared
+    // entry sound, whose lines stand one a card in the map (coverage.tsv): "<card> with <sound> at entry key <n>".
+    // Those lines are one more field of every cue, CUE_ENTRY_MAP, beside the columns of its row: a row of the
+    // where file reads it as it reads a column, by a pattern that names the cue's sound. A sound the map names on
+    // two lines (a family's) must stand on one key in both, or the build stops by name.
+    const mapFile = `${soundDir}/coverage.tsv`, entryMap = cueEntryMap(readSource(mapFile));
+    if (columns.includes(CUE_ENTRY_MAP)) throw new BuildError(`${cuesFile}: the column ${CUE_ENTRY_MAP} of the list has the name of the field the build gives the map's lines`);
+    const mapWords = entryMap.map((l) => l.words).join('\n');
+    const asCards = { cards: cues.order.map((id) => ({ heading: id, file: cuesFile, fields: Object.fromEntries([...columns.map((c) => [c, { raw: String(cues.rows[id][c] ?? ''), measures: [] }]), [CUE_ENTRY_MAP, { raw: mapWords, measures: [] }]]) })) };
+    const asProv = { cards: cues.order.map((id) => ({ line: cues.provenance[id].line, fields: Object.fromEntries([...columns, CUE_ENTRY_MAP].map((c) => [c, cues.provenance[id].line])) })) };
     let r;
     try {
       r = readEliteNumbers(asCards, asProv, {}, cuesFile, () => null, { path: cueNumbersWhere, text: fs.readFileSync(path.join(root, cueNumbersWhere), 'utf8') });
     } catch (e) { if (e instanceof EliteNumberError) throw new BuildError(`${e.message} (a card of this file is a cue of ${cuesFile}, a field one of its columns)`); throw e; }
     if (r.order.length === 0) throw new BuildError(`${cueNumbersWhere}: the file names no cue`);
     if (r.counts.numbers !== (r.counts.byPattern ?? 0)) throw new BuildError(`${cueNumbersWhere}: every read of a cue is by a pattern of the plan's words (column/pattern/)`);
+    holdCueMapReads(r, entryMap, mapFile, cueNumbersWhere);
     views.values.cueNumbers = { order: [...r.order], names: [...r.names].sort(cmp), cues: Object.fromEntries(r.order.map((id) => [id, { cue: id, file: cuesFile, name: String(cues.rows[id].name), numbers: r.cards[id].numbers }])) };
     views.counts.views++;
-    views.provenance.cueNumbers = { file: cuesFile, line: r.provenance[r.order[0]].line, where: cueNumbersWhere, how: 'the cues of the where file: each key by its read, the plan\'s words of one column of the cue\'s row as a pattern with one group (figures, a count in a word, a place in an order in a word)', counts: { cues: r.order.length, numbers: r.counts.numbers }, cues: r.provenance };
+    views.provenance.cueNumbers = { file: cuesFile, line: r.provenance[r.order[0]].line, where: cueNumbersWhere, how: `the cues of the where file: each key by its read, the plan's words of one column of the cue's row as a pattern with one group (figures, a count in a word, a place in an order in a word); the field ${CUE_ENTRY_MAP} is no column of the row: it is the lines of ${mapFile} that give a sound an entry key`, counts: { cues: r.order.length, numbers: r.counts.numbers }, cues: r.provenance };
     views.names = Object.keys(views.values).sort(cmp);
     return r;
   })();
