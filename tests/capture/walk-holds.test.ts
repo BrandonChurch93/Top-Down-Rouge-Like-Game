@@ -28,13 +28,16 @@ type ListNow = { name: string; at: number; over: number; axis?: string; x?: numb
 type Turned = { name: string; from: number; to: number; end?: boolean };
 type Hand = { brought: Turned[]; stood: Turned[]; absent: string[]; missed: { name: string; from: number; to: number; at: number | null }[] };
 type Door = { lists(): Promise<ListNow[]>; turn(list: ListNow, by: number): Promise<void>; pxPerUnit(): Promise<number> };
-type HandLine = { lists?: { name: string; to: number; end?: boolean }[]; listsAbsent?: string[] };
+type HandLine = { lists?: { name: string; to: number; end?: boolean }[]; listsAbsent?: string[]; listsRested?: { name: string; from: number; byFocus?: boolean }[] };
 const hands = (await import('../../tools/lib/walk-list.mjs')) as unknown as {
   listAsksOf(layout: unknown): Ask[]; listAsks(file: string): Ask[]; PLACE_NEAR_PX: number;
   placeAsked(list: { over: number }, units: number, scale: number): { want: number; end: boolean };
   bringLists(door: Door, asks: { name: string; units: number }[]): Promise<Hand>;
   putBack(door: Door, hand: Hand): Promise<string[]>;
   handLine(hand: Hand): HandLine; handCounts(stills: HandLine[]): { brought: number; absent: number };
+  listRests(lists: { name: string }[], asks: { name: string }[]): { name: string; units: number }[];
+  listsAstray(lists: ListNow[], asks: { name: string; units: number }[], scale: number): { name: string; at: number; to: number }[];
+  restLine(hand: Hand, byFocus?: boolean): HandLine; restedCount(stills: HandLine[]): number;
 };
 const pages = (await import('../../tools/lib/game-page.mjs')) as unknown as {
   wheelDoor(page: { evaluate(f: (given?: unknown) => unknown, given?: unknown): Promise<unknown> }, session: { send(method: string, params: Record<string, unknown>): Promise<unknown> }): Promise<Door | null>;
@@ -303,6 +306,51 @@ describe('the walk\'s hand on the lists of a page', () => {
     expect(await hands.putBack(held, forth)).toEqual(['rows']);
   });
 
+  // The third face of O1743's fault (MEASURED on the page on Dec 12, 2026, 4:20 and 4:37 PM MT): the page keeps
+  // the phones' map where the moment before left it (src/app/game.ts: "A place that moves by its file's own word
+  // ... stays where it stands through the moments of its screen"), so a moment whose file gives the map no
+  // figure was kept with the map where the moment walked before it had it: on both phones four moments of the
+  // World Map, and no other list of the 640 the page named in the four windows.
+  it('names every list of the page its file gives no figure as one to stand at its beginning, in the page\'s order, and none where the file moves them all', () => {
+    const lists = [{ name: 'rows' }, { name: 'tabs' }, { name: 'map' }];
+    const rests = hands.listRests(lists, [{ name: 'tabs' }]);
+    expect(rests.map((r) => r.name)).toEqual(['rows', 'map']);
+    expect(hands.placeAsked({ over: 100 }, rests[0]!.units, 3)).toEqual({ want: 0, end: false });
+    expect(new Set(rests.map((r) => r.units)).size).toBe(1);
+    expect(hands.listRests(lists, lists)).toEqual([]);
+    expect(hands.listRests([], [{ name: 'tabs' }])).toEqual([]);
+  });
+
+  it('turns a list its file gives no figure back to its beginning where a moment before left it elsewhere, says from where, and says nothing of one that stands there', async () => {
+    const left = 55;
+    const door = fakeDoor([{ name: 'map', at: left, over: 100 }, { name: 'roads', at: left, over: 100 }, { name: 'rows', at: 0, over: 100 }], { tied: ['map', 'roads'], perUnit: 3 });
+    const hand = await hands.bringLists(door, hands.listRests(await door.lists(), []));
+    expect(door.said.filter((word) => word !== 'lists')).toEqual([`turn map ${-left}`]);
+    expect(door.now.map((l) => l.at)).toEqual([0, 0, 0]);
+    expect(hands.restLine(hand)).toEqual({ listsRested: [{ name: 'map', from: left }] });
+    // A turn made after the keys brought the focus is said so: there the page itself moved the list, to show the control.
+    expect(hands.restLine(hand, true)).toEqual({ listsRested: [{ name: 'map', from: left, byFocus: true }] });
+    const there = fakeDoor([{ name: 'rows', at: 0, over: 100 }]);
+    const none = await hands.bringLists(there, hands.listRests(await there.lists(), []));
+    expect(there.said.filter((word) => word !== 'lists')).toEqual([]);
+    expect(hands.restLine(none)).toEqual({});
+    expect(hands.restLine(none, true)).toEqual({});
+    expect(hands.restedCount([{}, hands.restLine(hand), hands.restLine(none), { lists: [{ name: 'rows', to: 4 }] }])).toBe(1);
+  });
+
+  it('names under a still every list that stands elsewhere than its file lays it: the file\'s figure by the pixels a unit, never past its end, and its beginning where the file gives none', () => {
+    const perUnit = 3;
+    const units = 20;
+    const over = 100;
+    const asks = [{ name: 'rows', units }, { name: 'short', units: over }];
+    const right = [{ name: 'rows', at: units * perUnit, over: over * perUnit }, { name: 'short', at: over, over }, { name: 'tabs', at: 0, over }];
+    expect(hands.listsAstray(right, asks, perUnit)).toEqual([]);
+    expect(hands.listsAstray([{ name: 'rows', at: units * perUnit + hands.PLACE_NEAR_PX / 2, over: over * perUnit }], asks, perUnit)).toEqual([]);
+    // The fault of 3167db4e, both faces: the figure laid by one pixel a unit, and a list left where the moment before had it.
+    const wrong = [{ name: 'rows', at: units, over: over * perUnit }, { name: 'short', at: over, over }, { name: 'tabs', at: units, over }];
+    expect(hands.listsAstray(wrong, asks, perUnit)).toEqual([{ name: 'rows', at: units, to: units * perUnit }, { name: 'tabs', at: units, to: 0 }]);
+  });
+
   it('counts the stills by what the hand did', () => {
     expect(hands.handCounts([{}, { lists: [{ name: 'rows', to: 4 }] }, { lists: [{ name: 'rows', to: 4 }], listsAbsent: ['tabs'] }, { listsAbsent: ['tabs'] }, { lists: [], listsAbsent: [] }])).toEqual({ brought: 2, absent: 2 });
   });
@@ -375,7 +423,7 @@ describe('the door of a real page\'s lists', () => {
 });
 
 describe('what the walk\'s record and page say of the hand', () => {
-  type Line = { screen: string; moment: string; textPct: number; file: string; sha256: string; holds?: string[]; lists?: { name: string; to: number; end?: boolean }[]; listsAbsent?: string[] };
+  type Line = { screen: string; moment: string; textPct: number; file: string; sha256: string; holds?: string[]; lists?: { name: string; to: number; end?: boolean }[]; listsAbsent?: string[]; listsRested?: { name: string; from: number; byFocus?: boolean }[] };
   const still = (moment: string, more: Partial<Line> = {}): Line => ({ screen: 'codex_bestiary', moment, textPct: firstPct!, file: `${windowA}/codex_bestiary--${moment}.png`, sha256: moment, ...more });
   const stills = [still('grid', { holds: [] }), still('grid_scrolled', { holds: [FILE_HOLDS.scroll], lists: [{ name: 'rows', to: 646 }] }), still('at_end', { holds: [FILE_HOLDS.scroll], lists: [{ name: 'rows', to: 320.5, end: true }] }), still('whole', { holds: [FILE_HOLDS.scroll], listsAbsent: ['stock'] })];
 
@@ -394,5 +442,16 @@ describe('what the walk\'s record and page say of the hand', () => {
     expect(words(stills[3]!)).toBe(`made up: no kind named by its layout file. a fixed moment. Its layout file holds ${FILE_HOLDS.scroll}. The page names no list "stock" to turn`);
     const walk = { made: 'now', commit: 'abc', dirty: false, textPcts: [firstPct], stillsAre: 'a word', windows: [{ window: windowA, width: 4, height: 3, family: names.families[0], stills, failed: [] }] };
     expect(contactSheet(walk)).toContain(`codex_bestiary / grid_scrolled<br>made up: no kind named by its layout file. the page did not say whether fixed. Its layout file holds ${FILE_HOLDS.scroll}. The walk's hand stood the list &quot;rows&quot; at the place its file asks, 646 px</figcaption>`);
+  });
+
+  it('carries a list turned back to its beginning onto the still\'s line and says it under the still, and nothing where none was', () => {
+    const from = 77.5;
+    const rested = still('plain_after', { holds: [], listsRested: [{ name: 'map', from }] });
+    const flat = flatStills([{ window: windowA, stills: [stills[0]!, rested] }]) as unknown as HandLine[];
+    expect(flat.map((s) => s.listsRested)).toEqual([undefined, [{ name: 'map', from }]]);
+    expect(Object.hasOwn(flat[0]!, 'listsRested')).toBe(false);
+    expect(hands.restedCount(flat)).toBe(1);
+    expect(stateWords({ madeUp: [], fixed: true, ...rested })).toBe('made up: no kind named by its layout file. a fixed moment. The walk\'s hand turned the list "map" back to its beginning, where its file draws it: the moment before had left it at 77.5 px');
+    expect(stateWords({ madeUp: [], fixed: true, holds: [], listsRested: [{ name: 'rows', from, byFocus: true }] })).toBe('made up: no kind named by its layout file. a fixed moment. The walk\'s hand turned the list "rows" back to its beginning, where its file draws it: the page had moved it to 77.5 px to show the control in focus');
   });
 });
