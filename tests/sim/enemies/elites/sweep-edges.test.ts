@@ -807,6 +807,69 @@
 // STATED by reading, no probe: each reader asks a shot, a mark that does not stay, an aura, or a body
 // that lives. PICK of the tests (no line of the plan names the word): the ring bears it, as this folder's
 // bed and its measures of the window know a hazard of this hand by it. To undo: that describe.
+// THE SEVENTY-FIRST SWEEP (seed 71, the first of a FOURTH SET of changes: a branch forced each way, the other
+// side of a comparison, nought for one, a word of a stage or a phase for another; 970 changes on 450 lines
+// counted before it): 57 changes (45 of play.ts, 10 of cards.ts, 1 of reads.ts, 1 of way.ts),
+// 50 caught, 7 stood. One is held, at the foot of this file; six change nothing in a run.
+// `playOn`, "if (cards.length === 0) return 'free';" with "=== 1": a body of no cards went on and was given a
+// bag (0 of 1,149,301 asks of `playOn` on this folder's tests were of such a body: the frame asks `plays`
+// first). Held: the hand's think asked of such a body says free and writes nothing on it. Of the three
+// clauses, the body as it was and no bag are red on the change each alone; the word 'free' alone is not
+// (the hand says it in the end, with no card to begin) and stands for the line's own word.
+// THE SIX, each probed on 832 plays, 0 differ, unless said:
+// `bare`, the type of `beat`, "'tell'" with "'live'", and cards.ts MarkInit, `from?`, "'strike'" with
+// "'tell'": a word of a type, gone before a run. Not probed; tsc refuses each (2 and 4 errors). The
+// tool now passes over a word in a union of a type.
+// `beginAct`, the circle of a summon's site, "from: 'tell'" with "'live'": the circle is handed to `lay`,
+// which does not read `from` (STATED by reading: `askedOf` and `beginAct` read it, of an act's marks); tsc
+// refuses it (1 error).
+// `playOn`, the root on a rush, "if (h && h.own['form'] === 'rush')" with "if (true || ...": every mark of
+// the list spent, not the rush's alone. On 489 roots laid on each tick of a rush's strike in turn (12 plays)
+// and on 489 ticks of a rush's strike played after the elite's other card (12 plays) the list held the
+// rush's mark alone; so on this folder's tests (38 roots of a rush, 0 with another mark). tsc refuses it
+// (2 errors).
+// cards.ts `rallyCard`, the ring's "live: look === 'aura' ? ... : 0" with ": 1": each of its 4 calls names
+// the look 'aura'; no card reaches the other arm.
+// way.ts `wayACodes`, "if (wayA) return wayA;" with "if (false && wayA)": a memo; the list is read from the
+// plan's table again at each ask, the same.
+// THE SEVENTY-SECOND SWEEP (seed 72; 841 changes on 391 lines counted before it): 56 changes (45 of play.ts,
+// 10 of cards.ts, 1 of reads.ts), 47 caught, 9 stood. One of the 9 was first read as not ended: its run was
+// killed at the tool's limit of 300 s, 846 s after it began by the clock (the 546 s over the limit are
+// UNKNOWN: the seat was not watched between two turns); ridden again alone it was green in 52 s, so it stood.
+// One is held, at the foot of this file; eight change nothing in a run, one of them while a fact holds that
+// is held there too.
+// `playOn`, "if (bag.part && (bag.card < 0 || bag.st === 'recover')) unplant(" with "bag.card > 0": a planted
+// thing whose card is put by stayed on the field. No road of the hand leads to such a bag (STATED by reading:
+// a card is put by at its Recovery's end, after the recall on the Recovery's first tick, and in `leave`,
+// which forgets the thing), and the one card that plants a thing is its body's first (the probe of the cards:
+// at 0 of 2, plain and veteran), so the changed arm met no card above nought. Held on a bag set by hand as
+// the Recovery's end sets it: the staff is taken off the field once and the bag forgets it. Each of the two
+// clauses is red on the change alone; "no card began" alone is not (it says the bed stood as meant).
+// THE EIGHT, each probed on 832 plays, 0 differ:
+// `gaitOf`, "if (found !== undefined) return found;" with "if (false && ...": a memo; the gait is read from
+// the roster anew at each ask, the same. tsc refuses it (1 error).
+// `strikeBegins`, "bag.zone = card.stays > 0 ?" with "> 1": the one card whose effect stays, the Solar
+// Standard, stays 300 ticks at the bed's rate, and every other card nought (the probe of the cards, plain and
+// veteran).
+// `tendZone`, "if (!z) return;" with "if (false && ...": its one caller asks "bag.zone &&" first (STATED by
+// reading). tsc refuses it (10 errors).
+// `inFull`, "if (!card.whole) return true;" with "if (false && ...": a card not bound holds no mark that
+// hurts (9 of the 32 in each hand, 0 of them with one; the fifty-third and the fifty-fifth sweeps' facts), so
+// the loop under the line finds no shape to ask.
+// `playOn`, where a later act is refused, "if (card.pool && bag.lock) seedPools(" with "if (false && ...":
+// the one card with a pool, the Acid Stampede, holds 1 act in each hand, so no later act of it is there to be
+// refused. The fact is held at the foot: red on a second act given the card by hand, the clause of the acts
+// alone too; the clause that names the card alone is not. tsc refuses the change (1 error).
+// `elites.plays`, "cardsOfElite(...).length > 0" with "> 1" (the one first read as not ended): each of the 16
+// bodies holds 2 cards in each hand (./module.test.ts, "there are sixteen, of two cards each", for the plain
+// hand).
+// cards.ts `build`, the Crystal Hail Fan's trim, "if (first.some(...) || second.length !== ... ) { throw"
+// with "if (false && ...": a guard of the data, which throws where the trim's waves are not the card's own
+// bearings; they are.
+// cards.ts `eliteCards`, "if (!cards) {" with "if (true || ...": a memo; the cards are built anew at each
+// ask, the same. It changes the time alone: the fast tests green in 252 s against 50 to 52 s for the other
+// eight (the one first read as not ended: on its second run), and the probe's 832 plays, all equal, took
+// 483,666 ms and so overran the probe's own limit of 240,000 ms.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
@@ -8133,5 +8196,70 @@ describe('the seventieth sweep: the ring a death leaves bears the hand\'s own wo
       }
     }
     expect(rings, 'an elite with a death card').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+// THE SEVENTY-FIRST SWEEP (seed 71).
+
+describe('the seventy-first sweep: a body of no cards is left free by the hand\'s think (play.ts `playOn`, "if (cards.length === 0) return \'free\';"; the second sweep: "the hand plays a named elite whose body holds cards, and no other")', () => {
+  it.each([false, true])('a veteran %s: the hand\'s think asked of a walker, of a named elite with a walker\'s body and of one of no known body says free and writes nothing on any of them, with a boss\'s warning or without', (veteran) => {
+    const warning = (): BossFight => ({ fight: 0, last: false, card: 'A fight of the test', enemyId: -1, stage: 'warning', warningUntil: NEVER, ring: null, open: false, openUntil: 0, own: {} });
+    for (const warned of [false, true]) {
+      const bed = makeEliteBed('Ironclad Captain', false, veteran);
+      const walker = bed.regular(half(bed.e.radius), half(bed.e.radius));
+      const dressed: Enemy = { ...walker, ai: { ...walker.ai }, form: 'namedElite' };
+      const unknown: Enemy = { ...walker, ai: { ...walker.ai }, form: 'namedElite', body: 'no.body.of.the.catalogue' as DataId };
+      if (warned) bed.state.boss = warning();
+      for (const [what, body] of [['a walker', walker], ['a named elite with a walker\'s body', dressed], ['a named elite of no known body', unknown]] as const) {
+        const at = `${what}${warned ? ', at a warning' : ''}`;
+        expect(elites.plays(body), `${what}: the hand plays it`).toBe(false);
+        const before = JSON.stringify(body);
+        expect(elites.think(bed.state, bed.ctx, body, bed.host), `${at}: what the hand's think says`).toBe('free');
+        expect(JSON.stringify(body), `${at}: the body after the hand's think`).toBe(before);
+        expect(body.ai['elite'], `${at}: no bag of the hand's`).toBeUndefined();
+      }
+    }
+  }, LIMIT_MS);
+});
+
+// THE SEVENTY-SECOND SWEEP (seed 72).
+
+describe('the seventy-second sweep: a planted thing with no card under way is recalled (ENEMIES-elites.md l.542, "recalling the intact staff"; play.ts `playOn`, "if (bag.part && (bag.card < 0 || bag.st === \'recover\')) unplant(state, host, bag);")', () => {
+  it.each([false, true])('a veteran %s: the Chime-Staff planted and the card put by in its tell, no card ready: on the next think the hand takes the staff off the field, once, and the bag forgets it', (veteran) => {
+    const heading = 'Resonant Chime-Staff, Chime Caller';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading), false, veteran);
+    bed.rider(half(n('range_L')), 0);
+    start(bed, heading);
+    const bag = bed.bag();
+    expect(bag.part, 'the card planted its staff').not.toBeNull();
+    const staff = enemyById(bed.state, bag.part!.id)!;
+    expect([bag.st, staff.gone, bed.escaped.length], 'in its tell the staff stands, taken off by no one').toEqual(['tell', false, 0]);
+    // A bag no road of the hand leads to, set here by hand as the hand puts a card by at its Recovery's end
+    // (play.ts `playOn`, "bag.card = -1;" and the lines under it). The hand itself puts a card by there, a
+    // tick or more after the recall, and where its body leaves, which forgets the thing itself (`leave`).
+    bag.card = -1;
+    bag.first = -1;
+    bag.st = 'idle';
+    bag.lock = null;
+    bag.guard = 'up';
+    bed.keys().st = 'move';
+    bed.keys().hz = -1;
+    bag.cds = bag.cds.map(() => NEVER);
+    bed.step();
+    expect(bag.card, 'no card began').toBeLessThan(0);
+    expect(bed.escaped.map((x) => x.id), 'the hand took the staff off the field, once').toEqual([staff.id]);
+    expect(bag.part, 'the bag forgot the staff').toBeNull();
+  }, LIMIT_MS);
+});
+
+describe('the seventy-second sweep: a fact a line that changes nothing leans on (play.ts `playOn`, where a later act is refused: "if (card.pool && bag.lock) seedPools(")', () => {
+  it('the one card that leaves pools in its wake holds no act after its first, plain and veteran: no later act of it is there to be refused', () => {
+    const bed = makeEliteBed('Bile-Belly Troll');
+    for (const veteran of [false, true]) {
+      const pools = eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran).filter((c) => c.pool);
+      expect(pools.map((c) => c.heading), `${veteran ? 'veteran' : 'plain'}: the cards with a pool`).toEqual(['Acid Stampede, Bile-Belly Troll']);
+      for (const card of pools) expect(card.acts.slice(1), `${card.heading}${veteran ? ', veteran' : ''}: its acts after the first`).toEqual([]);
+    }
   }, LIMIT_MS);
 });
