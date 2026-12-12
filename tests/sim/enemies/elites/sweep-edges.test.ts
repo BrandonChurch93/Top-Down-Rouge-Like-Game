@@ -794,6 +794,19 @@
 // the sixty-third said of its "xs.push(" (14,087 reaches).
 // `seedRidge`, the loop's "spine.push(" with "unshift(": the spine is asked whole, and any refusal ends it,
 // in whatever order, as the fifty-sixth said of "spine.push(tips[1]!)" (502 reaches).
+// THE SEVENTIETH SWEEP (seed 70, every change the third set had left: 10 of play.ts on 8 lines, each alone):
+// two stood; both are held, at the foot of this file. With it every change of the third set is made.
+// `bagOf`, "refreshAt: -1" with "1": a bag as it is first made named a refresh at tick 1 (12,199 bags made on
+// this folder's tests, the word read on none as made). STATED by reading, no probe: a body's first free tick
+// passes it over a list of none (`refresh`: no link, no beat) and writes none again, and a body held from
+// his first tick carries it, a tick on with each held tick (`hold`), until he is free. Held as the bag
+// words itself ("-1: none waits"): as first made, and on every tick of a body held from his first.
+// `died`, the ring's "own: { elite: true" with "false": the ring of Ashen Finality stood without the word
+// every other hazard of this hand bears (78 rings laid on this folder's tests, 2 of them by a host with no
+// follow-up; the word read on none). No rule of the hand reads it on a disk that stays of a dead body,
+// STATED by reading, no probe: each reader asks a shot, a mark that does not stay, an aura, or a body
+// that lives. PICK of the tests (no line of the plan names the word): the ring bears it, as this folder's
+// bed and its measures of the window know a hazard of this hand by it. To undo: that describe.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
@@ -8060,5 +8073,65 @@ describe('the sixty-ninth sweep: the Witch\'s three sites, one on her bearing an
       // In shares of the card's angle, to NEAR places; the sum with nought makes a plain zero of either zero.
       expect(turns.map((t) => Number((t / side).toFixed(NEAR)) + 0), `the rider ${name}: the three bearings, in shares of the card's angle`).toEqual([-1, 0, 1]);
     }
+  }, LIMIT_MS);
+});
+
+// THE SEVENTIETH SWEEP (seed 70).
+
+describe('the seventieth sweep: a bag that has laid no rally has no refresh waiting (../../../../src/sim/enemies/elites/play.ts, EliteBag: "the tick of its one refresh (-1: none waits)")', () => {
+  // `bagOf`, "refreshAt: -1" with "1": a bag as it is first made named a refresh at tick 1. A body's first free
+  // tick passes it over a list of none (`refresh`: no link, no beat) and writes none again; a body held from
+  // its first tick carries it, moved a tick by each held tick (`hold`), until he is free.
+  const names = [...new Set(PLAYS.map((p) => eliteOf(p.heading)))];
+
+  it.each([false, true])('a veteran %s, each elite of the 32 cards: the bag as it is first made names no refresh', (veteran) => {
+    const seen = names.map((name) => makeEliteBed(name, false, veteran).bag().refreshAt);
+    expect(seen, names.join(', ')).toEqual(names.map(() => -1));
+  }, LIMIT_MS);
+
+  it.each([false, true])('a veteran %s, each card\'s elite held from his first tick for the length of the card\'s first tell: no refresh waits on any held tick', (veteran) => {
+    for (const play of PLAYS) {
+      const n = num(play.heading);
+      const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+      const spot = play.rider(n);
+      bed.rider(spot.x, spot.y);
+      play.setup?.(bed, n);
+      const held = cardOf(bed, play.heading).acts[0]!.tell;
+      expect(held, `${play.heading}: the ticks held`).toBeGreaterThan(1);
+      bed.e.stunUntil = bed.state.clock.tick + 1 + held;
+      const seen: number[] = [];
+      bed.step(held, () => seen.push(bed.bag().refreshAt));
+      expect(seen, `${play.heading}: on each of the ${held} held ticks`).toEqual(Array.from({ length: held }, () => -1));
+    }
+  }, LIMIT_MS);
+});
+
+describe('the seventieth sweep: the ring a death leaves bears the hand\'s own word (play.ts `died`, "The ring is a hazard of its own that stays after its body"; `strikes`, "A hazard of this hand": `own.elite`)', () => {
+  // `died`, "own: { elite: true" with "false": the ring of Ashen Finality (ENEMIES-elites.md l.390) stood on the
+  // ground without the word every other hazard of this hand bears (`lay`, `groundZone`, the pool, the ridge,
+  // the patch). No rule of the hand reads the word on a disk that stays of a body that is dead (STATED by
+  // reading: each reader asks a shot, a mark that does not stay, an aura, or a body that lives).
+  // PICK of the tests (no line of the plan names the word): the ring bears it, as this folder's bed and its
+  // measures of the window know a hazard of this hand by it. To undo: this describe.
+  const names = [...new Set(PLAYS.map((p) => eliteOf(p.heading)))];
+
+  it.each([['the bed\'s host, with its follow-up', true], ['a host with no follow-up', false]] as const)('%s: each elite with a death card, plain and veteran, killed as the module kills: the one thing he leaves is a disk that bears the word', (_name, follow) => {
+    let rings = 0;
+    for (const veteran of [false, true]) {
+      for (const name of names) {
+        const bed = makeEliteBed(name, false, veteran);
+        if (!bed.cards.some((c) => c.death !== null)) continue;
+        if (!follow) delete bed.host.follow;
+        bed.rider(NEVER, NEVER);
+        // The module's kill, as it calls the hand: the health written to nothing, `died`, then `leave`.
+        bed.e.hp -= bed.e.hp;
+        elites.died!(bed.state, bed.ctx, bed.e, bed.host, null);
+        elites.leave(bed.state, bed.ctx, bed.e);
+        const left = bed.state.hazards.filter((h) => h.ownerId === bed.e.id && h.phase !== 'spent');
+        expect(left.map((h) => [h.own['form'], h.own['elite']]), `${name}, a veteran ${veteran}: what his death leaves`).toEqual([['disk', true]]);
+        rings += 1;
+      }
+    }
+    expect(rings, 'an elite with a death card').toBeGreaterThan(0);
   }, LIMIT_MS);
 });
