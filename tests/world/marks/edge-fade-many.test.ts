@@ -19,12 +19,16 @@
 //   a sink that cuts so near, flat steps; else one `fade`".
 //   hole.ts, cutting: "Whether what is laid through this sink within `reach` of x, y is cut (`cutSink`, and its
 //   cutter meets the square about that place)."
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { LaidBox, WorldSink } from '../../../src/contracts/world';
 import { fadedLine, recorded, type FadeAsk, type FadeStroke, type Ground, type Laid } from '../../../src/world/marks/edge-fade';
 import { edgeEnds, pieceOf } from '../../../src/world/marks/edge-ends';
 import { cutSink, lessOf, type CutShape, type Cutter } from '../../../src/world/marks/hole';
 import { RING_MADE } from '../../../src/world/marks/numbers';
+import { READ_LIMIT_MS } from './limits';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
 /** What a sink of the test's own was asked to add: shape, x, y, sx, sy, rot, colour, strength, p0, p1. */
 type Call = readonly [string, number, number, number, number, number, number, number, number | undefined, number | undefined];

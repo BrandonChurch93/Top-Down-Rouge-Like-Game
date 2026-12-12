@@ -79,10 +79,14 @@
 // THE TEST'S OWN FIGURES, none of them a number of the game or of numbers.ts: the corners of the boxes and of
 // the square asked, and LEAST, an area under which a piece is nothing; the place, the sizes and the turn of
 // the triangle and the box of row 2 (AT), and HAIR, the digits a sum of areas is held to.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { allOf, area, away, bandsOf, boxHole, cutParts, cutSink, cutting, holedSink, holeOf, keepOf, lapped, lessOf, minus, partIn, side, sideLines, type Cutter, type Hole, type Poly } from '../../../src/world/marks/hole';
 import type { Card, Lay } from '../../../src/world/marks/shapes';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { READ_LIMIT_MS } from './limits';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
 /** The square from 0, 0 to 1, 1, its corners in order round it. */
 const SQUARE: Poly = [0, 0, 1, 0, 1, 1, 0, 1];
@@ -1318,12 +1322,14 @@ describe('row 16 of the sweep of hole.ts: each round unit shape cut, by its own 
   /** The ground of a circle of radius `r` beyond a straight line `c` from its middle. */
   const beyondLine = (r: number, c: number): number => r * r * Math.acos(c / r) - c * Math.sqrt(r * r - c * c);
   type Piece = NonNullable<ReturnType<typeof cutParts>>[number];
+  /** The sum's beginning: no ground. */
+  const NO_GROUND = 0;
   const groundOf = (pieces: readonly Piece[]): number => pieces.reduce((sum, q) => {
     if (q.shape === 'tri') return sum + Math.abs(q.sx * q.sy) / 2;
     if (q.shape === 'box') return sum + Math.abs(q.sx * q.sy);
     if (q.shape === 'sector') return sum + Math.abs(q.sx * q.sy) * q.p0! * (1 - q.p1! * q.p1!);
     throw new Error(`a piece of a cut that is no triangle, no box and no sector: ${q.shape}`);
-  }, 0);
+  }, NO_GROUND);
   /** The laid ground is the true one, less no more than the rim of the met slices may lie off the circle. */
   const holdsGround = (pieces: readonly Piece[] | null, truly: number, inner = false): void => {
     expect(pieces).not.toBeNull();
