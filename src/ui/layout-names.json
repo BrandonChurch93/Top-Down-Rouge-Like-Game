@@ -305,6 +305,7 @@
    "focus_rail_and_row_forced_zero_not_approved": "---xxxxxxxxx",
    "group_controls_computer": "xxxxxx------",
    "group_controls_computer_not_approved": "------xxxxxx",
+   "group_controls_keys_only_not_approved": "xxx---------",
    "group_controls_touch": "---xxxxxxxxx",
    "group_controls_touch_remap_not_approved": "---xxxxxxxxx",
    "group_danger": "xxxxxxxxxxxx",
