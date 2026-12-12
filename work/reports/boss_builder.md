@@ -1,5 +1,45 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 174: ROW O3143'S HEAD BROUGHT UP TO MAIN AND TO J 173. THE ROW'S OWN THREE COMMITS ARE TESTS ALONE, NO MOVER; THE HEAD IS A MOVER BY WHAT NOW LIES UNDER IT (O3219, J 163)
+
+WRITTEN 3:14 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3143, this
+report's commit, ONE commit over the join a1e01fa439877b0fa44a44352e1027e68a5bcb8d, whose two parents are
+b9c557db2c5457ec0b56cbf82556784733f450e7 (the row's head, J 151: three commits of tests alone over
+4955573afe4bee576b2110f9d4f9a813775a3422) and 037dbd3ef6ae791ee5c6407b083729b771f4bc93
+(agent/boss_builder-o3219, J 173; main e6621f0fdf6f2c4562263d43346b18fddb1ead77 lies under it). By the
+keeper's lot SX (3) and the prober's terms. Never rebased, never forced.
+
+PICK (mine, rule 24): the other side is 037dbd3e and not main alone, because two of the three paths both
+sides changed are row O3219's own (`tests/sim/boss/giant-flanker.test.ts`, `tests/sim/boss/lanes.test.ts`).
+WHAT IT COSTS, SAID PLAINLY: this head now holds O3219's cure, so against main it moves what O3219 moves;
+the row's own work moves nothing. THE UNDO: this head is left; b9c557db stands as the row's head again.
+
+ONE KNOT, in this report alone, mended with both sides kept whole, newest on top: J 173 down to J 155, then
+J 151 and J 150, then J 149 on. No line of either changed (by `cmp`: the top 877 lines are 037dbd3e's,
+l.878 to 1010 are b9c557db's l.3 to 135, the rest 037dbd3e's). ONE BLANK LINE written by hand between
+J 155 and J 151: git had taken the blank that ends each side's block as one line held by both, and the two
+headings stood without it. The two test files were joined by git, untouched by hand. No third path touched.
+The join's tree: 6018b3fdfc9c88e57cd54d7878c409ed0b4a4931. The join is 82 over main, 42 over the cut
+13e37adf (this record's commit one more).
+
+MEASURED on the join (my 11 lines, md5 4b213b9f; lowest free disk 2,299 MB):
+- `npx tsc --noEmit -p .`: exit 0, no line written.
+- The row's five test files: 5 passed, 58 tests.
+- 101 files (the 46 of J 173, `tests/sim/boss/phases-lot6.test.ts`, and every test file that imports
+  `inside` from the helpers, the one helper this row changed, among them the tests main has gained since the
+  row's base): 97 passed, 3 failed, 1 skipped whole (`role-corners.measure.test.ts`, in the kept list);
+  2,478 passed, 12 failed. THE 12 ARE THE SAME 12 as at 037dbd3e and cc8e176a, line for line (J 172, J 173):
+  nine entry keys not mine, B283's three. NO NEW RED LINE; no test of main reads the helper otherwise than
+  the row left it.
+- `node tools/skips.mjs --check`: PASS.
+NOT RUN: the other files that load `tests/sim/boss/helpers.ts` without `inside` (171 files name it in an
+import, by my count of its three forms);
+`node pipeline/data.mjs --check` (my tree does not lay research/round7/compose); the whole `npm test`.
+
+### FILES OF ANOTHER HAND
+
+None.
+
 ## J 173: A MOVER (BY J 163 UNDER IT; THE JOIN MOVES NOTHING MORE): ROW O3219'S HEAD BROUGHT UP TO MAIN AND TO MY LATER LINE
 
 WRITTEN 3:00 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3219, this
