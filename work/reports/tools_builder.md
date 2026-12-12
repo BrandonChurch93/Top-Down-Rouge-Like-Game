@@ -1,5 +1,52 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE THREE ROWS RIDDEN ON MAIN e6621f0f (the keeper's LOT RM (2)): O2789 SEVEN OF SEVEN IN A REAL BROWSER; O3119 THE PROOF BRINGS THE CUT CARD BY KEYS AND BY FINGER; O2897 THE TEST RED UNDER ITS FAULT. Dec 12, 2026, 1:02 AM to 1:40 AM MT. No head, no file of the repo changed
+
+THE ORDER. The keeper's LOT RM, 1:02 AM: "(1) ride each mend's files under the guard 34bb51c1 as they come, a line a file, and name me the files still red with their owner; when the last is green, the list of heads for the lead's round in one mail, the guard last. (2) Then O2789 (floor reader 6 rode two-loads 4 of 4 and two-rides-one-land 1 of 1 on main at 1:00 AM; left is the ride in a real browser), O3119, O2897."
+
+### (1) The twelve under the guard: eleven green, one waits for its owner
+
+MEASURED at 1:04 AM, alone, on my list of 22 lines (md5 d44cde70), the guard 34bb51c1 with J2's two files of 66df2bb60049c70593936074dce728a9fba87192 (agent/boss-2-rows) laid over it by the API and proven by `git hash-object` (blobs b57442af, f40b0aa9): tests/sim/boss/runner-escape-lands-ride.test.ts 10 passed, runner-reach-gold-lands-ride.test.ts 5 passed, 15 of 15, 57 s; files put back, status 0. With the earlier rides (la4 mine 6 of 6; enemies 637c51a8 8 of 8, which holds elite-return-gap and formation.giant.loop; elites 5c3916a4 12 of 12; bosses 6513ac11 7 of 7; lords 0cfc9a6b 126 of 126) ELEVEN OF TWELVE files are green under the guard. STILL RED: tests/sim/rider/walls-clip.test.ts, the rider and field's builder's; no sha of his has reached me. Told to the keeper 1:06 AM. NOT DONE: the twelve ridden together, the list of heads for the round: they wait for that one sha.
+
+### (2) O2789: the two-loads road in a real browser on main e6621f0f
+
+LAID: my worktree on the guard 34bb51c1, whose difference from main is 11 files, all of tests/ but vite.config.ts (`git diff --no-renames --name-only e6621f0f HEAD`); vite.config.ts of main laid by `git restore --source=e6621f0f… --staged --worktree`, proven (blob 0432277f both), so every input of the build is main's. `npm run build`, alone: exit 0, 1:07:00 to 1:08:01 AM, dist/ 1,037 files, 163,097,287 bytes. vite.config.ts put back after, status 0.
+
+RIDDEN: the same scratch as Dec 11, `/tmp/g/load/two-loads-ride.mjs` (158 lines, sha256 2a69975970feac4c…, NOT in the repo): dist/ by tools/browser.mjs, the page `?mode=live&window=wide`, a fresh save, the mouse; the plain road to each level, then THE ROAD: seal_1, START, RIDE OUT; Escape; Escape; seal_2, START, RIDE OUT; read at once and three seconds on. MEASURED, alone on the seat, 1:08:41 to 1:15:59 AM:
+
+| ride (start, MT) | line | plain wait LA1.1 / LA1.2 | second RIDE OUT after the first | files of la1 answered of asked by then | second asking answered after its press | three seconds on |
+|---|---|---|---|---|---|---|
+| a1, 1:08:41 AM | unslowed, no gap | 1,291 / 1,426 ms | 1,015 ms | 11 of 11 | 1,027 ms | LA1.2, tick 64, painted true, faults []; exit 0 |
+| a2, 1:09:48 AM | unslowed, no gap | 1,068 / 1,333 ms | 924 ms | 11 of 11 | 1,114 ms | LA1.2, tick 68, painted true, faults []; exit 0 |
+| a3, 1:10:51 AM | unslowed, no gap | 1,269 / 1,196 ms | 878 ms | 11 of 11 | 1,094 ms | LA1.2, tick 73, painted true, faults []; exit 0 |
+| a4, 1:11:49 AM | unslowed, no gap | 1,131 / 1,103 ms | 559 ms | 8 of 8 | 948 ms | LA1.2, tick 67, painted true, faults []; exit 0 |
+| a5, 1:12:45 AM | unslowed, no gap | 1,121 / 1,188 ms | 519 ms | 9 of 9 | 1,042 ms | LA1.2, tick 74, painted true, faults []; exit 0 |
+| s1, 1:13:40 AM | 3,000 ms a file, gap 400 ms | 1,169 / 1,058 ms | 2,283 ms | 0 of 1 | 16,903 ms | LA1.2, tick 73, painted true, faults []; exit 0 |
+| s2, 1:14:57 AM | 3,000 ms a file, gap 400 ms | 1,214 / 1,277 ms | 2,339 ms | 0 of 1 | 16,730 ms | LA1.2, tick 74, painted true, faults []; exit 0 |
+
+- SEVEN OF SEVEN: the ride of LA1.2 stands and steps, `world()` says `painted: true, faults: []`, the page threw 0 times, the console held 0 errors, in each; after the first Escape the screen is the loadout, `asking` false, state none. No page's own Pause in any of the seven this sitting. One still SEEN by me (s1, three seconds on: the field painted, the knight, the plate "Hold to ride", the clock 00:01); `/tmp/g/load/out-e6621f0f/` (21 files and build.log), not committed.
+- INSIDE THE WINDOW: the slowed two, yes (0 of 1 files of the first asking answered at the second press). The unslowed five pressed 519 to 1,015 ms after the first, under the plain waits of the same sitting (1,068 to 1,426 ms): an inference from two figures, STATED, as on Dec 11.
+- Every figure is of my probe: STATED until a test holds it. The two tests of main that hold the cure were ridden by me at 11:24 PM (tests/world/sheets/two-loads.test.ts 4, tests/app/two-rides-one-land.test.ts 1) and by floor reader 6 at 1:00 AM (STATED, the keeper's line).
+
+### (2) O3119: the proof's live ride on the same built page
+
+`node tools/playproof.mjs --live --level LA1.1 --seeds 5 --chest-choice last --pairs <pair>`, each alone; tools/playproof.mjs is main's blob 9fe38ebe; the record names the commit 34bb51c1 (my worktree's head), dirty false. MEASURED:
+- phoneUpright-keyboard: exit 0, 297 s (1:17:07 to 1:22:04 AM), PASS, cleared, 41,266 steps (tick 40,467), hash 5a3c1369db397702, the headless replay EQUAL (122 checkpoints), 33 of the rider's 33 answers taken as given, 0 inputs he never gave, chestChoices pressed 4, more 2, notFirst 2, brought 1; the focus 8 times not where the proof's presses put it (the same 8 as on Dec 11).
+- phoneUpright-touch: exit 0, 845 s (1:24:06 to 1:38:11 AM), PASS, the returning route cleared, 41,296 steps (tick 40,455), hash d1ad15dc02c79b94, the headless replay EQUAL (124 checkpoints), chestChoices pressed 4, more 2, notFirst 2, brought 1; the first-launch route ended by death at tick 41,141, 41,750 steps, the replay EQUAL (pressed 1, brought 0): the same tick and steps as on Dec 11 (/tmp/g/q/o3119-touch.log), and the proof's line is PASS.
+- The hashes are not those of Dec 11 on 567ee9a4 (bbcf73a8, e4e27c9e): the rules moved between the two mains; the steps are the same counts (41,266 and 41,296). NOT RUN: the pad, another window, a ride without the word.
+
+### (2) O2897: O573-held seen red on main's tree
+
+MEASURED, each alone: `npx vitest run tests/ui/O573-held.test.ts` (blob a0f6752a, main's) exit 0, 1 passed, 58 s (painter's look 915, painted in the state 963). With the clause ` || options.cut?.(part) === true` taken out of src/ui/compose.ts l.1628 in the working tree alone (`git diff --numstat` 1 1): exit 1, 64 s, "in every carried file: where the composer dims a part as the game cuts, the painter lays no look": "expected [ …(1275) ] to deeply equal []". compose.ts put back by `git restore --source=HEAD`, proven (blob 473ad313), status 0; nothing of it committed. NOT RUN again: the other six -held tests against their faults (STATED from Dec 10, 8:19 PM), tests/ui/chest-marker.test.ts.
+
+ASKED of the keeper, 1:40 AM: the three rows closed on these rides, or the line that stays open named.
+
+### Also this hour, no rev
+
+- Lists of tests/tools/skips.list.ts on askers' trees (STATED, theirs): the kit's 5ea1327d takes the it.fails row of tests/world/kit/ui_kit.lot_O1615.test.ts out, 180 rows; the app's builder's 8cbd6044 (agent/screens-join-8) takes the O2690 row of tests/world/floors/playback-weapon-revealed.test.ts out, 166 rows, my YES 12:47 AM; G2's planned join of the kit's d0fd67bc under f12669cb, 179 rows, my YES 12:20 and 12:26 AM, written for the time after the eighth (the lead's tl23); the knight painter's e7df5673 (agent/fx-outrider), 1:24 AM: one note and four rows of tests/world/rider/plinth-owed.test.ts (it.fails, lifts O1570 (4), O1570 (5) twice, O1568), 171 rows, --check PASS, skips.test 14 passed: within my terms, no answer owed.
+- The lead's tl23 (12:29 AM), read: the two la4 heads, the guard 34bb51c1, febaa71c and e9727e84 taken; the O3294 pick stands (Node 20.20.2, vitest 5.1.2). V1's measure of febaa71c on his seat (12:27 AM, STATED his): loadConfig with the memory 1,584 ms at the first start, then 496, 519, 468 ms, against 1,390, 1,115, 1,084 bare.
+- Disk 4,656 MB free at 1:38 AM; no fetch, no call of the API in this stretch after 1:04 AM.
+
 ## ROW O3300, THE LENT LINE HANDED IN (4ae86f32 on agent/tools-o3300-memory): vite.config.ts l.16 asks the memory of the approved pictures in a test run's own start and nowhere else; a build, the page server and every tool read every picture whole, measured for real. Dec 12, 2026
 
 Written at 12:46 AM MT (clock read). Every result is on my list of 22 lines (md5 d44cde70).
