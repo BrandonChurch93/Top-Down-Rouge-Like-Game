@@ -1,3 +1,158 @@
+## Dec 12, 2026, 8:35 AM MT: THE FOOD HEAD 4a82c03b: ONE CAUGHT CHANGE FOR EACH TURNED PIN (the lead's term of 7:38 AM), AND THE ROWS WHERE THE SHOWING HOLDS
+
+The lead, 7:38 AM: "THE THREE TURNED PINS are within my order of rf101 and stand as built ... ONE TERM before
+the head is named for a round: one caught change for each turned pin, named in your record; a pin that
+catches nothing comes back to me. ONE LINE IS OWED WITH IT: at which rows the showing that was told to
+Brandon holds."
+
+### THE CAUGHT CHANGES (MEASURED; /tmp/rf-main at 4a82c03b92fcb420b90deae7c64f7af17d3552ba, lines md5 29cdeff494e37d61502cce1133c6ac70; the stored row 0.75, none turned; each ride alone, niced, --fsModuleCache=false; the cut laid on disk in src/sim/field/index.ts (blob 6a18e7ce), the pin ridden alone by -t, the src laid back by git restore --source=HEAD --worktree, hash 6a18e7ce and status 0 after each; nothing of a cut committed)
+| ride | the change | -t | begun | ended | exit | result |
+|---|---|---|---|---|---|---|
+| control | none | (23), (25), (29) | 8:04:35 AM | 8:12:09 AM | 0 | 6 passed, 31 skipped: the pins alone are green as in the whole file |
+| pin (23) | l.354: a breakable's roll reserves no item | (23) | 8:12:10 AM | 8:14:40 AM | 1 | 3 failed of 3: l.451 on each seed ("each with its kind's places full": 1 and 0 held, not the limit), l.463 on the two together (0 lost beside a breakable he left). CAUGHT |
+| pin (25), first cut | l.464: breakables laid a thousand margins out | (25) | 8:14:40 AM | 8:22:01 AM | 0 | 1 passed. NOT CAUGHT BY THIS CUT: the one who sees still rides to the food a killed carrier lays at his feet. My cut left that road open |
+| pin (25), second cut | l.464 as above AND l.536: every opportunity lays a breakable, none marks a carrier (two places, one cut) | (25) | 8:28:08 AM | 8:35:15 AM | 1 | 1 failed of 1, at l.518, the turned line itself ("rides to food on one seed at least": 0). The lines before it held on both seeds: where he rode to none he is the kiter to the last hash. CAUGHT |
+| pin (29) | l.534: an opportunity skipped one under the limit | (29) | 8:22:01 AM | 8:27:07 AM | 1 | 1 failed (seed 20261202, l.584: under the limit the last three of eight opportunities made nothing), 1 passed (seed 20261203). CAUGHT on one seed |
+
+WHAT IS NOT SHOWN: pin (29)'s other way ("skipped where the limit is full") has no cut of its own here: at the
+stored row no opportunity of either knight of that clause meets a full limit, so a change that never skips
+would stay green at 0.75. It is ridden at 0.67 and 0.83 on disk (the entry below, rides 4 and 5: green with
+the skip; main's file red there). Clause (4) of the same file holds the skip itself on the knight who stands.
+
+### THE LINE OWED: AT WHICH ROWS THE SHOWING TOLD TO BRANDON HOLDS
+"It is not the limit that keeps the food from him" (BALANCE-build.md l.122, l.130, l.132), read as: no
+opportunity of the one who sees is skipped. It holds at the stored row 0.75 on both seeds; at 0.67 on seed
+20261202; at 0.83 on seed 20261203; at 1.00 on seed 20261202. It does NOT hold as told at 0.67 seed 20261203
+(1 of 8 skipped), at 0.83 seed 20261202 (3 of 8 skipped; nothing ever reached his view) and at 1.00 seed
+20261203 (the ride stands in the first fight; 4 opportunities come to). What holds at every row and is what
+the cured file asks: an opportunity of his is skipped only with the limit full, and then it is full of his
+own breakables that never reached his view. These figures are of my probes (the entry below): STATED until a
+test holds them; the test holds the rule, MEASURED green at the four rows on disk, and types no figure.
+
+## Dec 12, 2026, 8:35 AM MT: THE FALL AND THE RISE, ON THE REAL LOOP (rule 24 (6): OUT OF ROWS, MY OWN PIECE; ONE NEW TEST FILE, NO SRC). NO FAULT OF THE GAME.
+
+WHY THIS PIECE (my pick by rule 24 (6), with its reason). The keeper's rev 309 holds no open row of my unit
+that waits on nothing and is not handed in: O3164 waits on O3146 (not on main), O3274 on the lead's word,
+O447 and O1935 on Brandon, O2452 on the lead. The prompt of the Revive, the rise and its safety are a thing
+every player who buys the Revive meets in his first sitting, and they were held on stages of stubs alone
+(tests/sim/rider/life.test.ts, rise.test.ts, death-moment.test.ts, seen-spent.test.ts; tests/sim/loop/
+gate.test.ts): the bodies, the marks and the loop's gate there are the test's own. No test rode a knight to a
+real fall on the real modules and read the plan's lines against it. This one does.
+
+### THE HEAD: agent/rider-rise-ride over main e6621f0fdf6f2c4562263d43346b18fddb1ead77, ONE PATH
+6526d59e902bd94247ced3484b01ee0470c9dc30 (parent e6621f0f, tree d7fecde4): A tests/sim/rider/rise-ride.test.ts, +524 −0, 38 tests, no PICK mark.
+The plan it holds: game-plan/GAME-PLAN-exact-rules.md l.93 (G1), l.95 (G2), l.101 (G5), l.121 (H2), l.123 (H3).
+The rides: three knights on the first level, both seeds of the bed, the rider of tests/sound/arms.ts who rides
+at the nearest body: `none` (no Revive), `riser` (answers Rise again, rides on, falls again), `faller` (answers
+Fall); under the prompt the two owners try both answers while the guard stands, then Cancel and nine other
+inputs that are no answer, then their answer. Clause (15): the riser on the first level of every land, both seeds.
+The watch wraps three real calls (rider.overlayInput, enemies.push, boss.rest) and changes nothing of them.
+
+| clause | the plan's words | what is held |
+|---|---|---|
+| (1) | a control | the three knights fall on the same tick by the same hit: the charge changes nothing before the fall |
+| (2) | G1 "An unrevived final lethal hit goes to the death moment and Defeat" | no charge: the run ends by death on the step of the hit, no prompt ever |
+| (3) | G1 "freeze instead and show Rise again or Fall"; H2 | the step of the hit shows the prompt once, ends nothing, is checkpointed |
+| (4) | G1 "with the last live frame behind the prompt ... does not settle a run or remove gold" | no call under the prompt runs the world, tells a thing or moves the state |
+| (5) | H3 "fresh input guard" | both answers refused while the guard stands; the guard is ticksOf(card_input_delay_s) from the call of the hit |
+| (6) | G1 "Back never chooses Fall" | Cancel and nine other inputs choose nothing; the first answer after them is taken on its own call |
+| (7) | G2 "Fall ... leads to Defeat" | the run ends on the call of his Fall, by death, no world tick, the charge unspent |
+| (8) | G2 "spends a revive_charges use and restores revive_health of maximum. Rise where the knight fell"; H2 | the charge, the count, the health, the place, the event once, the checkpoint |
+| (9) | G2 "Clear every enemy projectile in flight and all active tells or marks" | on the first level: over an empty field of marks (said in the header) |
+| (10) | G2 "Preserve their health, existing helpers, any chests and queued hands, and the wave clock" | no body's health, no body, no tick of either clock, no gold moved by the rise |
+| (11) | G2 the push and the rest | asked by the rise once each, from where he fell, with the data's radius, distance and seconds |
+| (12) | G1 "Do not open a waiting card before the decision"; G2 "after any pending cards or touched chest" | with nothing waiting the world goes on in the call of his answer |
+| (13) | G2 "harmless to the rider during revive_safety_s" | no hit and no loss of health on any world tick before the safety's end; the aura's end told once, on that tick |
+| (14) | G2 "another lethal hit without a charge leads to Defeat"; G5 | his second fall ends the run by death with no prompt; nothing ended before it |
+| (15) | G2 "all active tells or marks" | on one ride of 16 at least a mark stands in its tell at the fall; on every ride none after the rise |
+
+### MY PICKS inside my piece (rule 24 (1)), each with its reason
+1. TESTS ALONE, no src: the rides found no fault, and a test that finds none changes nothing a player sees.
+2. THE KNIGHT is the sound seat's AtRider (tests/sound/arms.ts): he rides AT the bodies, so he falls soon and
+   the file is some 18 s. The bed's fighter falls no later on these levels (probe 3) and adds nothing.
+3. CLAUSE (15) IS A PIN OF THE RIDES: it is red if no knight of the 16 rides falls with a mark in its tell. Today
+   one does (the second land's first level, the second seed). A change of the enemies that moves that ride will
+   turn it red for a cause that is no fault. I took a red that says "the clause holds nothing" over a green
+   that holds nothing. To undo: drop the expect of `met`.
+4. THE RIDE'S TWO STOPS (a knight at no health whom the world rides on without; a rise beyond the data's
+   charges): a right game meets neither. Without them two cuts (the charge kept; no death moment) sent the
+   rides to their caps and the file ended by the 900 s bound, not by a clause: found by the cuts, cured, cut again.
+5. THE GUARD's number is the rider's own pick as it stands (promptGuard, src/sim/rider/index.ts l.1924:
+   card_input_delay_s). Clause (5) is the bed on the real loop for O3164's cure when O3146 lands.
+
+### MEASURED (/tmp/rf-main at e6621f0f, lines md5 29cdeff494e37d61502cce1133c6ac70; the stored row, none turned; each ride alone on the machine, 0 other vitest at its start, niced, --fsModuleCache=false)
+| ride | file | begun | ended | exit | tests |
+|---|---|---|---|---|---|
+| r1 | 88db2ac9 (14 clauses) | 7:14:49 AM | 7:15:01 AM | 0 | 37 passed |
+| r2 | 4e336b00 (clause 15 added) | 7:20:58 AM | 7:21:18 AM | 0 | 38 passed |
+| r3 | 5fb64cfc (the two stops), the committed form | 7:59:46 AM | 8:00:05 AM | 0 | 38 passed (17.5 s) |
+
+THE CUTS (one place of src/sim/rider/index.ts turned on disk a cut, the file ridden, the src laid back by git
+restore --source=HEAD --worktree, hash 0e78505d = HEAD's and status read after each; nothing of a cut committed).
+20 cuts, 7:21:28 to 7:58:50 AM on 4e336b00; the two that ended by the bound and one slow one again on 5fb64cfc,
+8:00:11 to 8:01:10 AM. 20 OF 20 RED BY A CLAUSE; none green.
+
+| line | the cut | failed of 38 | the clauses red |
+|---|---|---|---|
+| 1927 | the guard nought | 4 | (5) |
+| 2540 | no prompt with a charge | 33 | (3) to (15) |
+| 2554 | Back taken as Fall | 19 | (6), and the riser's (8) to (15), who never rises |
+| 2555 | the guard not read | 14 | (4), (5), (6), (7) |
+| 2582 | the charge kept | first: the 900 s bound; again: 15 | (3), (4), (6), (8), (11), (13), (14), (15) |
+| 2585 | whole health at the rise | 2 | (8) |
+| 2593 | marks in their tell stand | 1 | (15) alone: (9) is green, as the header says it would be |
+| 2599 | no push asked | 2 | (11) |
+| 2601 | no rest asked | 2 | (11) |
+| 2605 | no safety | 2 | (13) |
+| 2607 | no aura's safety | 2 | (13) |
+| 2609 | the rise untold | 2 | (8) |
+| 2544 | no checkpoint at the prompt | 4 | (3) |
+| 2565 | no checkpoint at the rise | 4 | (6), (8) |
+| 2559 | Fall ends nothing | 8 (115 s; again: 8, 20 s) | (3), (4), (6), (7) of the faller |
+| 2584 | the rise uncounted | 4 | (8), (14) |
+| 2584 | the rise hurts the bodies | 2 | (10) |
+| 2599 | the push from another place | 2 | (11) |
+| 2607 | half the aura's safety | 2 | (13) |
+| 2547 | no death moment | first: the 900 s bound; again: 4 | (2), (14) |
+
+CLAUSES NO CUT OF ITS OWN TURNS RED: (1), a control of the bed; (9), over an empty field (clause (15) is its
+bite); (12), whose half held here is the loop's, not my file's: it is red only where the rise itself is lost.
+Scoped tsc (the one file and all it loads, 290 files of the tree), on each form: exit 0, 0 errors.
+The file's time limit: LEVEL_LIMIT_MS a test (tests/sim/rider/ride-limit.ts), its own named number.
+
+THREE PROBES before the cuts (untracked zz files, each out again by its whole path, status read; STATED until
+a test holds them, and what the test holds of them is clause (15) and the header's NOT HELD):
+- p1, 7:15:45 to 7:15:57 AM: the six rides of the first level: at each riser's fall 10 and 11 bodies, no mark
+  in its tell, no shot, no pool, no chest, no queued hand.
+- p2, 7:17:02 to 7:17:33 AM: the riser on the first land's ten levels and the first level of each land after,
+  both seeds (34 rides): one mark in its tell at one fall (LA2.1, seed 20261203), cleared by the rise; no shot,
+  no pool, nothing waiting at any.
+- p3, 7:18:29 to 7:18:59 AM: the same 34 rides by the bed's fighter: one mark (LA8.1, seed 20261202); no shot,
+  no pool, nothing waiting at any. Every fall of both knights is by a touch but two (a Hook).
+
+### NOT HELD by this file (its header says so)
+- A shot in flight or a pool at a fall, a chest or a queued hand at a fall: no ride meets one. They stay held
+  on the stages of stubs alone. A ride that does meet one is the next piece of this kind.
+- How far the push moves each body; a boss's rest and his first attack after it; the Runner's clock; the gold.
+
+### NOT RUN
+- The whole tsc --noEmit, the whole npm test and npm run build: NOT RUN FOR THE TREE (/tmp/rf-main is narrow by
+  the prober's word; the scoped tsc stands in its place). They ride on the landing machine.
+- The other files of my two folders on this head: not ridden again; the head adds one test file and no src.
+- MANIFEST not moved. No stored ride moved. No src touched.
+
+### WHAT A PLAYER SEES
+Nothing changes: a test alone. What it holds for him: with the Revive bought, his lethal hit freezes the
+field and asks Rise again or Fall; nothing behind the prompt moves; neither answer is taken in the first
+moment (so a button already held down chooses nothing), and Back chooses nothing; Rise again gives him
+revive_health of his most (50 of 100 on these rides) where he fell, asks the push and the rest, and for the safety's seconds nothing hurts him; the
+golden aura ends on the tick the safety does; his next lethal hit is his last.
+
+### UNKNOWN
+- Whether a knight with no weapon picked beyond his first should fall in 8 to 15 s on the first level of
+  the later lands (p2: the fall at tick 458 to 707 on lands 3 to 8, a knight who rides AT the bodies): a
+  matter of balance and of that knight's riding, not of my piece.
+
 ## Dec 12, 2026, 7:05 AM MT: THE FOOD RIDE AT EVERY ROW OF THE VIEW: FIVE PROBES, THEN THE CURE OF food-held-ride (ONE FILE, TWO COMMITS). NO FAULT OF THE GAME.
 
 The sweep (the entry under this one) left one file of mine red at each turned row,
