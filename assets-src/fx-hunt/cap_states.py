@@ -59,7 +59,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -105,6 +105,11 @@ def gap_to(o, x, y):
     if o['kind'] != 'circle':
         S.die(f'a shape of the kind {o["kind"]}: this script reads circles and capsules alone')
     return math.hypot(x - o['x'], y - o['y']) - o['r']
+
+
+def im_width(rows):
+    # the leaf's width as fx-pyre/sheet.py lays it (its pad 22, its gap 14, its least 1100)
+    return max(max(sum(p.shape[1] for _, p in pics) + 14 * (len(pics) - 1) for _, pics in rows), 1100) + 44
 
 
 def pick(paths, out):
@@ -311,7 +316,10 @@ def sheet(a):
         S.LINE,
         R.GUARD,
     ]
-    im = S.build_sheet('DUSK KNIGHT. THE WILD HUNT\'S MARK AND THE WAITING STORMWARD SNARE AT THE PLAN\'S CAP: IN A CROWD, INSIDE A DANGER MARK, ON THE PALEST PAVING. a working look, the game as it is (rows O2558, O2589)', head, rows,
+    title = 'DUSK KNIGHT. THE WILD HUNT\'S MARK AND THE WAITING SNARE AT THE CAP: A CROWD, A DANGER MARK, THE PALEST PAVING. a working look (O2558, O2589)'
+    if ImageDraw.Draw(Image.new('RGB', (8, 8))).textlength(title, font=S.label_font(21, True)) > im_width(rows) - 44:
+        S.die('the title runs past the leaf')
+    im = S.build_sheet(title, head, rows,
                        ['WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number): ' + a.faults])
     S.OUT = folder / 'leaves' if a.look else HERE / 'proof'
     S.OUT.mkdir(parents=True, exist_ok=True)

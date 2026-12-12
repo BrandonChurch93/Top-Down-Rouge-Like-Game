@@ -1,5 +1,40 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 7:46 PM MT: CAP OF THE LOOK SAMPLE'S LIST (O2558, O2589): THE WILD HUNT'S MARK AND THE WAITING SNARE AT THE PLAN'S CAP, in a crowd, inside a danger mark, on the palest paving, one leaf. No take, nothing of the game moved
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+WHAT IS MADE (assets-src/fx-hunt: cap_states.py; RECIPE.md, its last section; proof/cap-states-46d6e773.measures.json):
+- `assets-src/fx-hunt/proof/Dusk Knight - The Wild Hunts mark and the waiting Stormward snare at the plans cap, in a crowd and inside a danger mark, with and without, the computer and the upright phone, the page of 46d6e773 - main c8fa7029 - 2116x5571.jpg` (2,212,370 B): the computer and the upright phone; a window, five moments at the window's own size with the look and without, the zone at 3 times not smoothed with and without, and where the two differ.
+- THE RIDES: the real rules, the riders' own rider with the weapon as his starter, kept alive by the contract's switch of a test, seed 20261202, 14,000 steps: the Hunt on Borderland Keep level 2, the Snares on level 5 (the palest paving by the keeper's rows). NOT stored. THE STILLS: the dev page playing each replay as recorded, clean tree of 46d6e773 over main c8fa7029; 28 stills by the jobs' own count, least free 2,821 MB while they were made.
+
+MEASURED on the stills by the script (the look = the pixels in which a still differs from its twin of the same ride and tick with the weapon's shapes painted by nothing; every pair differs, no two cuts of a window are equal; one ride proved a still by the knight's place; no still holds a stand-in):
+- THE MARK IN A CROWD, on open ground (the computer tick 5791, 11 bodies near; the upright phone tick 7398, 33 bodies near): 762 and 438 px differ, in 16 and 10 of 36 slices of the round; the greatest move of a pixel 82 and 79 of 255; the ring 65.1 and 54.1 px from the stated place at the mean against 61.4 and 57.5 stated (+3.7 and -3.4; 0 wanted; my reading: what shows between bodies is a part of the line's width, not its middle).
+- THE MARK INSIDE A FOE'S DANGER MARK (Stampede lane; the computer ticks 7256 and 7259, the upright phone 7249 and 7278): 825, 985, 815, 391 px differ; the greatest move 24, 23, 22, 22 of 255; the ring -1.0, -1.1, -0.1, +1.7 px from its stated radius.
+- THE WAITING SNARE INSIDE A FOE'S DANGER MARK ON THE PALEST PAVING (the computer: Fuse Roll, ticks 13235 and 13293; the upright phone: Powder Ring, ticks 13493 and 13563): 1,097, 1,284, 2,797, 2,790 px differ, in 36 of 36 slices; the greatest move 28, 27, 34, 28 of 255; the middle of what differs +0.4 and -0.7 px from the stated place (the computer, both), -7.0 and -1.5, +0.2 and -1.5 (the upright phone); the floor's lightness 118 to 126 of 255.
+- THE CAP ON THE STILL: (a) no channel of any pixel moved by more than 0.35 of 255 = 89.2 (0 px; the greatest 82); (b) against the twin's pixel, 68 px moved further than 0.35 of their way to black or white, all in the two crowd cells (9 and 59), 0 in the other eight; the greatest share 0.44. I read the nine of the computer by hand: they lie at the pale blue glints by a foe's feet (by my eye a slowed foe's glow, see-through), where the paint moves the pixel from the ground's colour and not from the twin's; for a ground of the grass beside them the move is inside the cap. So (b) is NO proof of a fault, and the leaf says so; the 59 of the upright phone lie along the arc under the pale ring of a slowed foe by my eye, not read one by one: UNKNOWN beyond that.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number), as the leaf says: (1) empty or unfinished area: inside a danger mark neither look is found at the window's own size (a move of 22 to 34 of 255 against 79 to 82 on open ground); my reading, not measured: the danger mark's wash lies over the weapon's ground paint; (2) one thing reads as another: in a crowd an arc or two between bodies read as a piece of a slowed foe's ring or a sweep of steel; (3) flat material: the waiting snare on the palest paving is a print hardly paler than the paving.
+
+PICKS (rule 24 (1), inside my piece):
+- NOTHING CURED. Reason: the cap of 0.35 is the plan's and stands by the lead's word (fx29); what is laid over a weapon's ground paint is not this folder's; the guard. These go to Brandon's eye with the look sample.
+- EVERY MOMENT ONE ON WHICH THE LOOK STANDS ALONE IN ITS ZONE AND THE KNIGHT OFF IT (cap_states.py l.71, l.74, l.75). Reason: the twin takes ALL the weapon's shapes away, so an arrow or a second snare in the zone would be counted as the look; and on my first pick the computer's snare stood under the knight's own picture.
+- THE MARK'S PLACE BY ITS RING'S DISTANCE, NOT BY A BOX'S MIDDLE (l.76). Reason: in a crowd the box of what shows is of two arcs and says +24 px for a ring that stands true.
+- TWO BOUNDS FOR THE CAP. Reason: the tight one is passed under a see-through cover without a fault; the loose one holds under any cover. Both are on the leaf.
+- THE HUNT ON LEVEL 2. Reason: on level 5 no mark stood inside a danger mark in 14,000 steps of either window; on level 2 a Stampede lane meets one.
+
+A FAULT OF MY OWN WORK, cured: my first eight still jobs were started behind the shell and stopped by the harness; the stopped job's cleaning took the pack from under the next page, and one set (the computer, the Hunt, with) was drawn with 13 kinds as stand-ins. I saw it on the trial leaf, not before. The cure: the script now refuses a still whose page counts a stand-in, and every job runs in the foreground, one at a time. No such still is on a leaf.
+
+THE KNIGHT'S PAINTER, O3222 (the Outrider's ribbon), two words of mine and his close:
+- 7:15 PM: I changed my term (2) of 6:54 PM: he lays the four lines of the door (src/world/effects/index.ts) himself on his own head, with his clause in his own test. Reason: my looks line then holds none of his kind, and one head holds his piece whole.
+- 7:20 PM: YES to (A) a fifth line of index.ts (the `+ 2` in the return's sum) and (B) three things in tests/world/effects/steel.test.ts (the import, two entries in the list `kegs`, a restated comment), not one line more. Reason: the count is the door's own proof and must be true on his head; a join at a landing where my line also moves those files is mine to close.
+- 7:27 PM, his word: the sha that holds the door is 3c8870809e145ff70d44cbfa0b54ea0105d31e36; his branch `agent/fx-outrider` stands at f560c232d2cdf63071050ccec17e8e20baaf7ee9, a record alone over it. STATED by him, measured each alone on 3c887080: outrider 23, held-by 6, no-clock 3, engine-math 15, cutoff 8, shots 24, pennant 14, steel 29, kegs 32, haulchain 7, all passed; type check exit 0, 0 lines; build exit 0. I have run none of it.
+
+THE DISK: 2,917 MB free before, 3,092 MB after I removed by hand (fx119 Q1) the eight still folders of this leaf under `out/work/cap` (made anew by the RECIPE's step 3); the four rides stay there (55 MB) for the Hunt's renewed mark. No fetch, no API call. Takes: 0 new, 41 kept. Working minutes: 12,404.
+
+NOT DONE: the iPad and the sideways phone; a film; the mark's fade; the snare on open ground beside these (not asked by the row).
+
 ## Dec 11, 2026, 7:16 PM MT: e-bolt-mark OF THE LOOK SAMPLE'S LIST (O1612): A BOLT OF THE TRACKING BURST OVER THE NEXT LINE'S MARK, EVERY TICK, one leaf; the answer is YES for two ticks. No take, nothing of the game moved
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

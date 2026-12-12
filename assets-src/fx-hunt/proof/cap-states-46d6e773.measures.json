@@ -1,0 +1,911 @@
+{
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "page": "46d6e773c722dca970a249485bdf7cbf11c57d8f",
+ "made": "Dec 11, 2026, 7:41 PM MT",
+ "cap": 0.35,
+ "picks": {
+  "EDGE": 1.5,
+  "CUT": 240,
+  "ZONE": {
+   "the_wild_hunt": 1.3,
+   "stormward_snares": 1.15
+  },
+  "BAND": 0.1,
+  "CLEAR": 0.0,
+  "RIDER": 1.5,
+  "SEEN": 12,
+  "SECTORS": 36,
+  "TIMES": 3
+ },
+ "moments": [
+  {
+   "state": "crowd",
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 5791,
+   "step": 5931,
+   "shape": {
+    "id": 951,
+    "x": 4.780512782470818,
+    "y": -18.78659362755603,
+    "r": 0.5,
+    "from": 5730,
+    "until": 5969
+   },
+   "drawnRadiusL": 0.6,
+   "view": {
+    "x": -0.8268755167668956,
+    "y": -19.242774418649173,
+    "w": 18.774870244375748,
+    "h": 10.560864512461357
+   },
+   "knight": {
+    "x": -0.8455740762665189,
+    "y": -18.8810594388561
+   },
+   "bodiesNear": 11,
+   "dangerMarksOverIt": [],
+   "bodiesWithinAnEighthOfTheViewsHeight": 11
+  },
+  {
+   "state": "mark-mid",
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 7256,
+   "step": 7436,
+   "shape": {
+    "id": 1200,
+    "x": 4.190026610791577,
+    "y": -24.283827564332228,
+    "r": 0.4,
+    "from": 7050,
+    "until": 7289
+   },
+   "drawnRadiusL": 0.48,
+   "view": {
+    "x": -2.5362669180091624,
+    "y": -27.090715252727424,
+    "w": 19.2723535885293,
+    "h": 10.840698893547732
+   },
+   "knight": {
+    "x": -2.4689605825537617,
+    "y": -26.5746971631173
+   },
+   "bodiesNear": 1,
+   "dangerMarksOverIt": [
+    "Stampede lane"
+   ],
+   "dangerMark": {
+    "id": 21,
+    "attack": "Stampede lane",
+    "kind": "stampede"
+   },
+   "theStay": [
+    7253,
+    7259
+   ],
+   "ticksOfIt": 7,
+   "ticksOfItAloneInItsZone": 7
+  },
+  {
+   "state": "mark-last",
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 7259,
+   "step": 7439,
+   "shape": {
+    "id": 1200,
+    "x": 4.10505916850135,
+    "y": -24.31350132746244,
+    "r": 0.4,
+    "from": 7050,
+    "until": 7289
+   },
+   "drawnRadiusL": 0.48,
+   "view": {
+    "x": -2.7128008167159217,
+    "y": -27.18167035845302,
+    "w": 19.273458815643586,
+    "h": 10.841320583799519
+   },
+   "knight": {
+    "x": -2.6392724006185904,
+    "y": -26.67289241300217
+   },
+   "bodiesNear": 1,
+   "dangerMarksOverIt": [
+    "Stampede lane"
+   ],
+   "dangerMark": {
+    "id": 21,
+    "attack": "Stampede lane",
+    "kind": "stampede"
+   },
+   "theStay": [
+    7253,
+    7259
+   ],
+   "ticksOfIt": 7,
+   "ticksOfItAloneInItsZone": 7
+  },
+  {
+   "state": "crowd",
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 7398,
+   "step": 7558,
+   "shape": {
+    "id": 1228,
+    "x": 0.7626524596683549,
+    "y": 3.5256232885047387,
+    "r": 0.4,
+    "from": 7189,
+    "until": 7428
+   },
+   "drawnRadiusL": 0.48,
+   "view": {
+    "x": 2.2050339929436977,
+    "y": 8.917288995642222,
+    "w": 9.843679817833273,
+    "h": 21.3404967043103
+   },
+   "knight": {
+    "x": 2.1053139313217075,
+    "y": 8.231280757381375
+   },
+   "bodiesNear": 33,
+   "dangerMarksOverIt": [],
+   "bodiesWithinAnEighthOfTheViewsHeight": 33
+  },
+  {
+   "state": "mark-mid",
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 7249,
+   "step": 7409,
+   "shape": {
+    "id": 1221,
+    "x": 0.6981106001141693,
+    "y": 4.531412592755744,
+    "r": 0.4,
+    "from": 7147,
+    "until": 7386
+   },
+   "drawnRadiusL": 0.48,
+   "view": {
+    "x": -0.5565101635127881,
+    "y": 3.1450502973068626,
+    "w": 9.815544729109936,
+    "h": 21.279501550131464
+   },
+   "knight": {
+    "x": -0.5140506304152819,
+    "y": 2.504920208964892
+   },
+   "bodiesNear": 16,
+   "dangerMarksOverIt": [
+    "Stampede lane"
+   ],
+   "dangerMark": {
+    "id": 15,
+    "attack": "Stampede lane",
+    "kind": "stampede"
+   },
+   "theStay": [
+    7218,
+    7279
+   ],
+   "ticksOfIt": 62,
+   "ticksOfItAloneInItsZone": 54
+  },
+  {
+   "state": "mark-last",
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 7278,
+   "step": 7438,
+   "shape": {
+    "id": 1221,
+    "x": 0.6981106001141693,
+    "y": 4.531412592755744,
+    "r": 0.4,
+    "from": 7147,
+    "until": 7386
+   },
+   "drawnRadiusL": 0.48,
+   "view": {
+    "x": -1.4355294914660943,
+    "y": 3.524385177588234,
+    "w": 9.820989930019639,
+    "h": 21.291306413172347
+   },
+   "knight": {
+    "x": -1.376250192315361,
+    "y": 2.862303793605292
+   },
+   "bodiesNear": 19,
+   "dangerMarksOverIt": [
+    "Stampede lane"
+   ],
+   "dangerMark": {
+    "id": 15,
+    "attack": "Stampede lane",
+    "kind": "stampede"
+   },
+   "theStay": [
+    7218,
+    7279
+   ],
+   "ticksOfIt": 62,
+   "ticksOfItAloneInItsZone": 54
+  },
+  {
+   "state": "snare-mid",
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 13235,
+   "step": 13639,
+   "shape": {
+    "id": 1636,
+    "x": -0.44647653561686274,
+    "y": 3.0831484214854554,
+    "r": 0.4,
+    "from": 13159,
+    "until": 13536
+   },
+   "drawnRadiusL": 0.4,
+   "view": {
+    "x": 1.9468281377332533,
+    "y": 2.4492468946799524,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": 3.225689035799997,
+    "y": 2.189689459884453
+   },
+   "bodiesNear": 0,
+   "dangerMarksOverIt": [
+    "Fuse Roll"
+   ],
+   "dangerMark": {
+    "id": 86,
+    "attack": "Fuse Roll",
+    "kind": null
+   },
+   "theStay": [
+    13177,
+    13293
+   ],
+   "ticksOfIt": 117,
+   "ticksOfItAloneInItsZone": 117
+  },
+  {
+   "state": "snare-last",
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 13293,
+   "step": 13697,
+   "shape": {
+    "id": 1636,
+    "x": -0.44647653561686274,
+    "y": 3.0831484214854554,
+    "r": 0.4,
+    "from": 13159,
+    "until": 13536
+   },
+   "drawnRadiusL": 0.4,
+   "view": {
+    "x": 1.9468281377332533,
+    "y": 2.4492468946799524,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": 3.2090223691333306,
+    "y": 2.189689459884453
+   },
+   "bodiesNear": 0,
+   "dangerMarksOverIt": [
+    "Fuse Roll"
+   ],
+   "dangerMark": {
+    "id": 86,
+    "attack": "Fuse Roll",
+    "kind": null
+   },
+   "theStay": [
+    13177,
+    13293
+   ],
+   "ticksOfIt": 117,
+   "ticksOfItAloneInItsZone": 117
+  },
+  {
+   "state": "snare-mid",
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/stormward-la1-5-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/stormward-la1-5-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 13493,
+   "step": 13897,
+   "shape": {
+    "id": 1625,
+    "x": -7.07668662850395,
+    "y": 3.0902936793264293,
+    "r": 0.4,
+    "from": 13271,
+    "until": 13648
+   },
+   "drawnRadiusL": 0.4,
+   "view": {
+    "x": -5.38101946869821,
+    "y": -0.7515302299438034,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": -5.122705080609473,
+    "y": 5.475030372135144
+   },
+   "bodiesNear": 0,
+   "dangerMarksOverIt": [
+    "Powder Ring"
+   ],
+   "dangerMark": {
+    "id": 107,
+    "attack": "Powder Ring",
+    "kind": null
+   },
+   "theStay": [
+    13423,
+    13563
+   ],
+   "ticksOfIt": 141,
+   "ticksOfItAloneInItsZone": 141
+  },
+  {
+   "state": "snare-last",
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/stormward-la1-5-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/stormward-la1-5-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 13563,
+   "step": 13967,
+   "shape": {
+    "id": 1625,
+    "x": -7.07668662850395,
+    "y": 3.0902936793264293,
+    "r": 0.4,
+    "from": 13271,
+    "until": 13648
+   },
+   "drawnRadiusL": 0.4,
+   "view": {
+    "x": -5.690388582537907,
+    "y": -0.7515302299438034,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": -5.689371747276137,
+    "y": 5.475030372135144
+   },
+   "bodiesNear": 0,
+   "dangerMarksOverIt": [
+    "Powder Ring"
+   ],
+   "dangerMark": {
+    "id": 107,
+    "attack": "Powder Ring",
+    "kind": null
+   },
+   "theStay": [
+    13423,
+    13563
+   ],
+   "ticksOfIt": 141,
+   "ticksOfItAloneInItsZone": 141
+  }
+ ],
+ "cells": [
+  {
+   "state": "crowd",
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "wide",
+   "tick": 5791,
+   "bodiesNear": 11,
+   "dangerMarksOverIt": [],
+   "oneRideProvedBy": "the picture",
+   "statedPlacePx": [
+    1533.4,
+    586.7
+   ],
+   "drawnRadiusPx": 61.4,
+   "zoneRadiusPx": 79.8,
+   "pxPerL": 102.26435522637823,
+   "pxThatDiffer": 762,
+   "pxChangedMoreThanSEEN": 633,
+   "sectorsThatHoldOne": 16,
+   "ofSectors": 36,
+   "greatestChangeOf255": 82,
+   "meanChangeOf255": 43.6,
+   "pxOverTheCapTimes255": 0,
+   "pxOverTheCapsBound": 9,
+   "greatestShareOfTheWay": 0.44,
+   "pxThatDifferInTheZoneOutsideTheRingsBand": 0,
+   "ringRadius": {
+    "statedPx": 61.4,
+    "meanPx": 65.1,
+    "leastPx": 55.9,
+    "mostPx": 70.4
+   },
+   "boxPx": [
+    93,
+    128
+   ],
+   "offsetFromTheStatedPlacePx": [
+    24.1,
+    0.3
+   ],
+   "floorLightnessOnTheTwin": 71.3,
+   "sha256": {
+    "with": "9bc947afc49db1551fc4ef2d13d593eb6cd3cefca1f26d7952225c5b9c622d5d",
+    "without": "47ff5de350cecd8fab932f671c7f346cc2975b57e4fd105c48ba6a2876fe1895"
+   }
+  },
+  {
+   "state": "mark-mid",
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "wide",
+   "tick": 7256,
+   "bodiesNear": 1,
+   "dangerMarksOverIt": [
+    "Stampede lane"
+   ],
+   "oneRideProvedBy": "the ground point",
+   "statedPlacePx": [
+    1630.1,
+    819.6
+   ],
+   "drawnRadiusPx": 47.8,
+   "zoneRadiusPx": 62.2,
+   "pxPerL": 99.62457315762221,
+   "pxThatDiffer": 825,
+   "pxChangedMoreThanSEEN": 572,
+   "sectorsThatHoldOne": 19,
+   "ofSectors": 36,
+   "greatestChangeOf255": 24,
+   "meanChangeOf255": 14.8,
+   "pxOverTheCapTimes255": 0,
+   "pxOverTheCapsBound": 0,
+   "greatestShareOfTheWay": 0.11,
+   "pxThatDifferInTheZoneOutsideTheRingsBand": 0,
+   "ringRadius": {
+    "statedPx": 47.8,
+    "meanPx": 46.8,
+    "leastPx": 40.2,
+    "mostPx": 52.9
+   },
+   "boxPx": [
+    103,
+    96
+   ],
+   "offsetFromTheStatedPlacePx": [
+    -1.6,
+    -0.6
+   ],
+   "floorLightnessOnTheTwin": 93.9,
+   "sha256": {
+    "with": "d2c77c9b612a585568f04d3723c9290735120fb8127bb6f8baffeb032ee4bf52",
+    "without": "7cb82ba0743e401f2b858eb74afab1c5823c616c0517819db4fc21be9058b7ce"
+   }
+  },
+  {
+   "state": "mark-last",
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "wide",
+   "tick": 7259,
+   "bodiesNear": 1,
+   "dangerMarksOverIt": [
+    "Stampede lane"
+   ],
+   "oneRideProvedBy": "the ground point",
+   "statedPlacePx": [
+    1639.2,
+    825.7
+   ],
+   "drawnRadiusPx": 47.8,
+   "zoneRadiusPx": 62.2,
+   "pxPerL": 99.61886023496747,
+   "pxThatDiffer": 985,
+   "pxChangedMoreThanSEEN": 627,
+   "sectorsThatHoldOne": 21,
+   "ofSectors": 36,
+   "greatestChangeOf255": 23,
+   "meanChangeOf255": 14.7,
+   "pxOverTheCapTimes255": 0,
+   "pxOverTheCapsBound": 0,
+   "greatestShareOfTheWay": 0.108,
+   "pxThatDifferInTheZoneOutsideTheRingsBand": 0,
+   "ringRadius": {
+    "statedPx": 47.8,
+    "meanPx": 46.7,
+    "leastPx": 40.4,
+    "mostPx": 54.8
+   },
+   "boxPx": [
+    103,
+    96
+   ],
+   "offsetFromTheStatedPlacePx": [
+    -3.7,
+    2.3
+   ],
+   "floorLightnessOnTheTwin": 94.9,
+   "sha256": {
+    "with": "47e46c759ebbd1f31e7d4bd98173815a44405aa31ce149c8526bf6f2c899a6dd",
+    "without": "952a1a70ec2a7fd676beb1ab8f6952222ef286fa62bdbe921255629984cfe152"
+   }
+  },
+  {
+   "state": "crowd",
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "tick": 7398,
+   "bodiesNear": 33,
+   "dangerMarksOverIt": [],
+   "oneRideProvedBy": "the ground point",
+   "statedPlacePx": [
+    416.7,
+    632.2
+   ],
+   "drawnRadiusPx": 57.5,
+   "zoneRadiusPx": 74.7,
+   "pxPerL": 119.77228250192253,
+   "pxThatDiffer": 438,
+   "pxChangedMoreThanSEEN": 314,
+   "sectorsThatHoldOne": 10,
+   "ofSectors": 36,
+   "greatestChangeOf255": 79,
+   "meanChangeOf255": 37.9,
+   "pxOverTheCapTimes255": 0,
+   "pxOverTheCapsBound": 59,
+   "greatestShareOfTheWay": 0.439,
+   "pxThatDifferInTheZoneOutsideTheRingsBand": 0,
+   "ringRadius": {
+    "statedPx": 57.5,
+    "meanPx": 54.1,
+    "leastPx": 46.7,
+    "mostPx": 68.3
+   },
+   "boxPx": [
+    124,
+    65
+   ],
+   "offsetFromTheStatedPlacePx": [
+    6.3,
+    -23.7
+   ],
+   "floorLightnessOnTheTwin": 82.4,
+   "sha256": {
+    "with": "01d84855b2272d31781ae019df1c6a3495403605db137243dfd37dd446f13888",
+    "without": "1149fc51b59aab43a009ff2f23094c890e21f2454b5d1a2adb9f271e43de77f4"
+   }
+  },
+  {
+   "state": "mark-mid",
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "tick": 7249,
+   "bodiesNear": 16,
+   "dangerMarksOverIt": [
+    "Stampede lane"
+   ],
+   "oneRideProvedBy": "the picture",
+   "statedPlacePx": [
+    740.2,
+    1444.5
+   ],
+   "drawnRadiusPx": 57.7,
+   "zoneRadiusPx": 75.0,
+   "pxPerL": 120.11559547005504,
+   "pxThatDiffer": 815,
+   "pxChangedMoreThanSEEN": 387,
+   "sectorsThatHoldOne": 12,
+   "ofSectors": 36,
+   "greatestChangeOf255": 22,
+   "meanChangeOf255": 12.1,
+   "pxOverTheCapTimes255": 0,
+   "pxOverTheCapsBound": 0,
+   "greatestShareOfTheWay": 0.109,
+   "pxThatDifferInTheZoneOutsideTheRingsBand": 0,
+   "ringRadius": {
+    "statedPx": 57.7,
+    "meanPx": 57.6,
+    "leastPx": 53.0,
+    "mostPx": 62.4
+   },
+   "boxPx": [
+    87,
+    83
+   ],
+   "offsetFromTheStatedPlacePx": [
+    -17.7,
+    21.0
+   ],
+   "floorLightnessOnTheTwin": 100.2,
+   "sha256": {
+    "with": "ffb90aad6c4431655e052cb8a1485508d05369c3fe86800f643725e819d5c6ad",
+    "without": "027ac6c38f6b29a73db09a3d1b8f2726111f42892bd2b63e182928609dc08e54"
+   }
+  },
+  {
+   "state": "mark-last",
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "tick": 7278,
+   "bodiesNear": 19,
+   "dangerMarksOverIt": [
+    "Stampede lane"
+   ],
+   "oneRideProvedBy": "the ground point",
+   "statedPlacePx": [
+    845.6,
+    1398.9
+   ],
+   "drawnRadiusPx": 57.6,
+   "zoneRadiusPx": 74.9,
+   "pxPerL": 120.0489979524541,
+   "pxThatDiffer": 391,
+   "pxChangedMoreThanSEEN": 71,
+   "sectorsThatHoldOne": 11,
+   "ofSectors": 36,
+   "greatestChangeOf255": 22,
+   "meanChangeOf255": 7.7,
+   "pxOverTheCapTimes255": 0,
+   "pxOverTheCapsBound": 0,
+   "greatestShareOfTheWay": 0.107,
+   "pxThatDifferInTheZoneOutsideTheRingsBand": 0,
+   "ringRadius": {
+    "statedPx": 57.6,
+    "meanPx": 59.3,
+    "leastPx": 55.0,
+    "mostPx": 63.5
+   },
+   "boxPx": [
+    124,
+    82
+   ],
+   "offsetFromTheStatedPlacePx": [
+    -1.6,
+    21.1
+   ],
+   "floorLightnessOnTheTwin": 82.0,
+   "sha256": {
+    "with": "eca62ebba6aba997f47c841181ab963cb2b117b143eb744eb87b754e35f2e021",
+    "without": "6c69cbeeb0a1d833571b48d06831dd38f05ca0bad3f5f6ae6ed717347ec49ddf"
+   }
+  },
+  {
+   "state": "snare-mid",
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "wide",
+   "tick": 13235,
+   "bodiesNear": 0,
+   "dangerMarksOverIt": [
+    "Fuse Roll"
+   ],
+   "oneRideProvedBy": "the picture",
+   "statedPlacePx": [
+    804.6,
+    581.2
+   ],
+   "drawnRadiusPx": 26.0,
+   "zoneRadiusPx": 29.9,
+   "pxPerL": 64.91815476190476,
+   "pxThatDiffer": 1097,
+   "pxChangedMoreThanSEEN": 635,
+   "sectorsThatHoldOne": 36,
+   "ofSectors": 36,
+   "greatestChangeOf255": 28,
+   "meanChangeOf255": 14.0,
+   "pxOverTheCapTimes255": 0,
+   "pxOverTheCapsBound": 0,
+   "greatestShareOfTheWay": 0.131,
+   "pxThatDifferInTheZoneOutsideTheRingsBand": null,
+   "ringRadius": null,
+   "boxPx": [
+    46,
+    43
+   ],
+   "offsetFromTheStatedPlacePx": [
+    0.4,
+    -0.7
+   ],
+   "floorLightnessOnTheTwin": 117.6,
+   "sha256": {
+    "with": "8ae9b6d70f026e565a2e2a39d9c7147439c4c567661bba0218cfd12cc1a1c0cc",
+    "without": "4dbe2b037bf970e604f7a78e566ae1e16844d978572ead023bc1319df049a247"
+   }
+  },
+  {
+   "state": "snare-last",
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "wide",
+   "tick": 13293,
+   "bodiesNear": 0,
+   "dangerMarksOverIt": [
+    "Fuse Roll"
+   ],
+   "oneRideProvedBy": "the ground point",
+   "statedPlacePx": [
+    804.6,
+    581.2
+   ],
+   "drawnRadiusPx": 26.0,
+   "zoneRadiusPx": 29.9,
+   "pxPerL": 64.91815476190476,
+   "pxThatDiffer": 1284,
+   "pxChangedMoreThanSEEN": 636,
+   "sectorsThatHoldOne": 36,
+   "ofSectors": 36,
+   "greatestChangeOf255": 27,
+   "meanChangeOf255": 12.4,
+   "pxOverTheCapTimes255": 0,
+   "pxOverTheCapsBound": 0,
+   "greatestShareOfTheWay": 0.126,
+   "pxThatDifferInTheZoneOutsideTheRingsBand": null,
+   "ringRadius": null,
+   "boxPx": [
+    46,
+    43
+   ],
+   "offsetFromTheStatedPlacePx": [
+    0.4,
+    -0.7
+   ],
+   "floorLightnessOnTheTwin": 126.1,
+   "sha256": {
+    "with": "9bc92ea520ef229fce1a5cf9b82651e651ae3eff0d2a6ff525ee75ea0303d3b7",
+    "without": "335ef66a1d257b5865868d4d0fe3fc2ff1b3c5c5367ca4bacca77d61cb110b7c"
+   }
+  },
+  {
+   "state": "snare-mid",
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "tick": 13493,
+   "bodiesNear": 0,
+   "dangerMarksOverIt": [
+    "Powder Ring"
+   ],
+   "oneRideProvedBy": "the picture",
+   "statedPlacePx": [
+    426.0,
+    1648.5
+   ],
+   "drawnRadiusPx": 38.6,
+   "zoneRadiusPx": 44.4,
+   "pxPerL": 96.44169222903548,
+   "pxThatDiffer": 2797,
+   "pxChangedMoreThanSEEN": 1826,
+   "sectorsThatHoldOne": 36,
+   "ofSectors": 36,
+   "greatestChangeOf255": 34,
+   "meanChangeOf255": 14.8,
+   "pxOverTheCapTimes255": 0,
+   "pxOverTheCapsBound": 0,
+   "greatestShareOfTheWay": 0.138,
+   "pxThatDifferInTheZoneOutsideTheRingsBand": null,
+   "ringRadius": null,
+   "boxPx": [
+    68,
+    64
+   ],
+   "offsetFromTheStatedPlacePx": [
+    -7.0,
+    -1.5
+   ],
+   "floorLightnessOnTheTwin": 119.8,
+   "sha256": {
+    "with": "5d9078969ff026ed7e2354323c8fe62f15cd227ebfbc1300bf5c60208ed7c011",
+    "without": "cd153e2fa39c5df50dac40c248734028f699864155b15875e71e79c8501bf4f0"
+   }
+  },
+  {
+   "state": "snare-last",
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "phoneUpright",
+   "tick": 13563,
+   "bodiesNear": 0,
+   "dangerMarksOverIt": [
+    "Powder Ring"
+   ],
+   "oneRideProvedBy": "the ground point",
+   "statedPlacePx": [
+    455.8,
+    1648.5
+   ],
+   "drawnRadiusPx": 38.6,
+   "zoneRadiusPx": 44.4,
+   "pxPerL": 96.44169222903548,
+   "pxThatDiffer": 2790,
+   "pxChangedMoreThanSEEN": 1630,
+   "sectorsThatHoldOne": 36,
+   "ofSectors": 36,
+   "greatestChangeOf255": 28,
+   "meanChangeOf255": 13.6,
+   "pxOverTheCapTimes255": 0,
+   "pxOverTheCapsBound": 0,
+   "greatestShareOfTheWay": 0.132,
+   "pxThatDifferInTheZoneOutsideTheRingsBand": null,
+   "ringRadius": null,
+   "boxPx": [
+    68,
+    64
+   ],
+   "offsetFromTheStatedPlacePx": [
+    0.2,
+    -1.5
+   ],
+   "floorLightnessOnTheTwin": 121.7,
+   "sha256": {
+    "with": "40208181efe95206414555d191cb1b550c5ece5d3576813924b13854c5995e48",
+    "without": "760a7fb2a7cb8c59a4f2fe1615e3bf40292a75fba27a862aa480b7230baf2846"
+   }
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The Wild Hunts mark and the waiting Stormward snare at the plans cap, in a crowd and inside a danger mark, with and without, the computer and the upright phone, the page of 46d6e773 - main c8fa7029 - 2116x5571.jpg",
+  "bytes": 2212370
+ },
+ "faults": "(1) EMPTY OR UNFINISHED AREA: inside a foe's danger mark neither look is found at the window's own size. MEASURED: the mark moves a pixel there by at most 24 and 23 of 255 (the computer) and 22 and 22 (the upright phone), the waiting snare by 28 and 27 (the computer) and 34 and 28 (the upright phone), against 82 and 79 for the same mark on open ground in the crowd. My reading of it, NOT measured: the danger mark's wash is laid over the weapon's ground paint; the order of the layers is UNKNOWN here. (2) ONE THING READS AS ANOTHER: in the crowd what shows of the mark is a pale arc or two between the bodies (in 16 and in 10 of 36 slices of the round), which read as a piece of a slowed foe's pale ring or as a sweep of steel, not as a ring about one foe; on the upright phone 33 bodies stand about its place. (3) FLAT OR PLASTIC MATERIAL: on the palest paving the waiting snare is a print hardly paler than the paving under it (the floor's lightness there 118 to 126 of 255), with nothing a fresh eye would take for iron. MY PICK: nothing is cured. The cap of 0.35 is the plan's and stands by the lead's word (fx29); what lies over a weapon's ground paint is not this folder's to move; all three go to Brandon's eye with the look sample, by the guard. NOT ON THIS LEAF: the iPad and the sideways phone; motion (the mark's fade at its end is not shown; a waiting snare and a whole mark stand still)."
+}

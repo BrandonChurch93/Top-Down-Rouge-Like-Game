@@ -77,3 +77,14 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 
 PICKS: mark_game_moments.py l.32 to 33 (INTO, EDGE); mark_game_sheet.py l.40 to 42 (CUT, BAND, SEARCH).
 
+## CAP of the look sample's list: the mark and the waiting snare at the plan's cap (Dec 11, 2026; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard.
+
+- `cap_states.py` (its head says what it picks and proves). `proof/`: "Dusk Knight - The Wild Hunts mark and the waiting Stormward snare at the plans cap, in a crowd and inside a danger mark, with and without, the computer and the upright phone, the page of 46d6e773 - main c8fa7029 - 2116x5571.jpg" and `cap-states-46d6e773.measures.json` (the moments, every cell's measures, the picks).
+1. A ride a weapon and window (the real rules, the riders' own rider with the weapon as his starter, kept alive by the contract's switch of a test; NOT stored): `node assets-src/fx-falcon/falcon_ride.mjs --weapon <the_wild_hunt|stormward_snares> --name <hunt|stormward> --level <LA1.2|LA1.5> --window <wide|phoneUpright> --kept --dangers --until 14000 --out out/work/cap/rides` (on LA1.5 no mark of the Hunt stood inside a danger mark in 14,000 steps; on LA1.2 one does).
+2. The moments: `python3 assets-src/fx-hunt/cap_states.py pick out/work/cap/rides/<the four>.scan.json --out out/work/cap/moments.json`.
+3. The stills, on a clean tree of one commit, ONE page job at a time and in the foreground (a job stopped from outside takes the pack from under the page and the still is drawn with stand-ins; the script refuses such a still): a ride and window, `node src/world/effects/dev/still.mjs --replay <ride> --windows <w> --packed public/assets --tick <first> --more <the others> --out out/work/cap/<hunt|stormward>-<w>-with`, and the same with `--muteshapes <weapon>` into `...-without`.
+4. `python3 assets-src/fx-hunt/cap_states.py sheet --dir cap --main <sha> --faults "..."` (`--look` first: a trial leaf under out/work/cap/leaves, no measures file).
+
+PICKS: cap_states.py l.71 to l.81 (CLEAR, EDGE, CUT, ZONE, RIDER, BAND, SEEN, SECTORS, NEAR, PICTURE, TIMES). The cap is read by name (`weapon_ground_alpha_max`, src/data/settings.json; game-plan/BALANCE-weapons.md l.1211).
