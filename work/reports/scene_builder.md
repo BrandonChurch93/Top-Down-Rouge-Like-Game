@@ -5,6 +5,31 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O592: THE COMING CUE READS THE TOP STRIP THAT STANDS ON THE SCREEN, THE ROW IN THE FIELD (floor reader 7's list by the keeper's LOT WH; the lead's sc225; rule 24; written Saturday Dec 12, 6:21 AM, 2026 MT)
+
+Main e6621f0fdf6f2c4562263d43346b18fddb1ead77. This head: three commits over it, no merge. Free 2239 MB at the writing. My head before it: c7b3c82d0a6510d65ad7a702923b5d27f11b18d6 (agent/scene-foe-blow-way, O235), whose entry of this record holds what was owed to then; it is not under this head.
+
+(a) HANDED IN with this head.
+- RED c6ac190823e4cc61e1d5705a5b64b73ac9b7529b: tests/scenes/level/coming-row.test.ts (new, 158 lines, 4 tests). MEASURED on main, the file alone, twice: exit 1, 1 failed and 3 passed of 4, l.132 both times; tsc 0 lines. Its first form (ridden once, 4 failed of 4 at l.114) was the test's own fault: its bed asked the row of the app's view, which hands none; not called the red.
+- CURE 347acc6330880779546b293899c1e921bdc72441: src/scenes/level/kinds.ts l.2000 to l.2018 (stripStandingL, new; l.6 the import); src/scenes/level/model.ts l.2026, l.2603, l.5521 (the coming cue's three readers), l.49 (the import), l.1592 to l.1595 (words).
+- MEASURED on the cure's tree, each file alone, niced, --fsModuleCache=false, once, all exit 0: coming-row 4 of 4; coming 11 of 11; coming-field 7 of 7; coming-tray 5 of 5; coming-rests 8 of 8; coming-border 4 of 4; coming-hold 3 of 3; coming-corner 4 of 4; coming-line 4 of 4; coming-laid-far 5 of 5; hidden-mark 10 of 10 (all of tests/scenes/level); npx tsc --noEmit 0 lines.
+- NOT RUN: any other test, the whole list, the build, the page check, any picture.
+- MANIFEST: no MADE file moved. Stored rides: not moved, STATED by reading (the scene's list is no part of a ride's data; no window says a row today).
+
+(b) WHAT IS LEFT, NOT MINE: the app sends no row (src/ui/hud-top.ts l.479 to l.488, windowView; l.243 to l.250, viewInputOf), so hudRowFoot answers the block's foot in every window and nothing a player sees changes until ViewSize.hudRow is filled. That turn is the app's builder's and moves the start every stored ride is hashed from (src/sim/contract/types.ts l.89): the lead's word.
+
+(c) PICKS, each with its undo:
+- The block stands while the rules hold a boss, at every stage, and while the run is not live; else the row. Reason: the State names no screen; the block is the deeper, so a wrong word on its side holds a cue clear of more and never of less. Undo: stripStandingL returns state.view.base.hudTop.
+- The Runner's got-away notice is not known to the scene (the app's builder's word of Dec 12, 6:09 AM MT: its fact is the app's, not on the State); for its time the row is read. Whether it hangs under the row's foot: NOT MEASURED. Undo: a door of the scene the page tells, a row of its own.
+- The damage figures' edge stays the block's foot. Reason: the lead's order names hudTop. Undo: model.ts l.1608 and l.2851 ask stripStandingL.
+- The test lays the row by its own hand, the app's measure (src/ui/hud-top.ts l.523), and asks by twin states. Undo: test l.51.
+
+(d) CORRECTIONS of my own words: the red's message names the undo of its first pick at l.50 of the test; it is l.51. The lines of model.ts named to the prober before the turn stood 4 too high for main (read on my other line); the turns were made by their text.
+
+(e) What a player sees: nothing today. Once the app says the row: in the field, an elite who comes on over the top has his gold cue held under the HUD's row alone, not a boss bar's depth lower, and one who stands just under the row is no longer cued as still outside. In a boss fight all is as it was.
+
+(f) O121 (the standard's bar under the skull): the giants painter's word is `standardSkullUnderL`, src/world/bodies/big/standard.ts l.305 on b4dfd631ff51521ecc234fa2058587b617806ecb (agent/world-giants-skull-edge), not under main. By the lead's sc225 my bar's head stands over the sheets' head that packs his line and is named only then. Not begun.
+
 ## R181'S CURE, THREE WORKING PICTURES, TWO ROWS TO CLOSE (the lead's sc70, sc71, sc72; rule 24; written Friday Dec 11, 1:26 PM, 2026 MT)
 
 Main 567ee9a4. This head brings the record alone, over b3c4ac56.
