@@ -1,3 +1,126 @@
+## Dec 12, 2026, 2:53 PM MT: A CHEST THAT WAITS AT A KNIGHT'S FALL, ON THE REAL LOOP (row O3361 of the keeper's list, rev 312; exact-rules G1, G2 with F1; taken by rule 24 (6)). TESTS ALONE, NO SRC. NO FAULT OF THE GAME IN MY PIECE.
+
+WHY THIS PIECE. The keeper's row O3361: "no ride meets a shot in flight, a pool, a chest or a queued hand at a
+knight's fall, so the two clauses of G2 of the exact rules are held on stubs alone". GAME-PLAN-exact-rules.md
+l.93, G1 ("If a charge remains, freeze instead and show Rise again or Fall, with the last live frame behind the
+prompt. Do not open a waiting card before the decision. Back never chooses Fall."), l.95, G2 ("Preserve their
+health, existing helpers, any chests and queued hands, and the wave clock. ... Resume safety and boss rest only
+with live simulation, after any pending cards or touched chest. Fall or another lethal hit without a charge
+leads to Defeat.") and l.79, F1 ("Resolve a revive, then an eligible touched chest, then the earned card queue
+before letting combat proceed."). tests/sim/rider/rise-ride.test.ts holds the rise with NOTHING waiting; the
+loop's tests/sim/loop/gate.test.ts holds the order among stubs. No ride of the real loop met a chest under the
+prompt: a touched chest opens on the tick of the touch, so one waits at a fall only where the knight touches it
+on the very tick of his lethal hit.
+
+### THE HEAD: agent/rider-rise-chest over 7b314557330df7abc2893664b20a80081a47cf6a (agent/rider-reward-safety; e6621f0fdf6f2c4562263d43346b18fddb1ead77 + 4), ONE NEW PATH
+e87085385efded8e16e96fe6a578dc4c733db756 (parent 7b314557, tree d316b0f319526068d822ee540614993da8acd78e): A tests/sim/rider/rise-chest-ride.test.ts, +610 (blob 0bc3d4f5), 14 tests.
+MANIFEST not moved; no stored ride moved; no src, no data. The file is new and reads nothing of the four commits
+under it (STATED: it loads src/data/index, src/sim/index, src/sim/rider/index, tests/sound/arms,
+tests/sim/integration/bed and ./ride-limit); it stands on 7b314557 because my narrow tree stood there.
+NOT RIDDEN over e6621f0f alone, nor over 02dfdff035c829feb1a1b9021385ca3a125d15e6.
+
+THE KNIGHTS, on the bed's first level, each of the bed's two seeds, every module the real one:
+- THE HUNTER (ChestRider, in the file; a rider's reckoning and no rule). He rides as the bed's kiter, passes the
+  level's first elite by, rides at each later one, and keeps off its centre when it is nearly dead, so that its
+  chest drops out of his touch and lies. He stands a body's width outside the chest's touch. When his health is
+  low he looks ahead on every tick: on a copy of the state (structuredClone, taken up by resumeSim) he rides at
+  the chest for the look's length, and where the copy ends in his fall with the prompt up and a chest touched he
+  rides in. Under the prompt he sends both answers while its guard stands, then every input that is no answer of
+  the prompt (Cancel first), then Rise again. After his rise he rides at the nearest body two safeties long.
+  Ridden at the data's own start of the view and at a view of 1 BY NAME (ZOOM_NONE): 4 rides, about 13 s each.
+- THE FALLER: from a copy of the state taken at the fall, the same calls with Fall for his answer.
+
+| clause | the plan's words | what is held |
+|---|---|---|
+| (1) | (existence) | the rides are whole (one fall onto the prompt, one rise, on each seed), and at a view of 1 a chest waits at a fall: touched on the tick of the fall, lying, unopened. Red with none: it says so rather than hold nothing |
+| (2) | G1, "Do not open a waiting card before the decision"; "Back never chooses Fall" | under the prompt's guard both answers, and after it every input that is no answer, leave the whole state unmoved: no chest opens, no tick runs, he neither rises nor dies; each such input was in fact sent |
+| (3) | G2, "Preserve ... any chests and queued hands" | the rise itself (the rider's own taking of the answer) moves no chest of the ground, opens none, and leaves the touched chest and the queue as they stood |
+| (4) | G2, "after any pending cards or touched chest"; F1, "Resolve a revive, then an eligible touched chest" | in the call of his answer he rises with revive_health of his most, one charge spent, and the chest that waited stands open, with no tick of the world run |
+| (5) | G2, "Resume safety ... only with live simulation" | no call under the chest runs the world; when it closes onto live play his safety and the revive's own safety both stand at that tick plus revive_safety_s: the whole of it, not what the chest left of it, and not the overlay's short one |
+| (6) | G2, the safety after the chest | on every tick of that safety no hit lands and his health never falls; at a view of 1 hits reached him there that the rise's safety ALONE turned (past the hit's safety and the contact interval that stood at his fall). Red with none |
+| (7) | G2, "Fall ... leads to Defeat"; G1 | from the same fall the faller is refused the same inputs with the state unmoved; on Fall he dies, the run ends in death, the chest is neither opened nor taken, his build is unmoved |
+
+### MY PICKS, each with its reason (rule 24 (1)). No PICK mark in the file: none of these reads the plan where it is silent on a rule.
+1. A NEW FILE, not more clauses in rise-ride.test.ts. Reason: rise-ride's knights fall with nothing waiting and its
+   header says so; this rig (the hunter, the look ahead on copies, the faller) is its own. To undo: none needed.
+2. THE SAVE: the Revive bought and the plan's full test ranks spread evenly over the permanent upgrades (EACH =
+   the floor of testUpgradeSet's most ranks over the count of up_ settings; no number typed), as
+   tests/sim/enemies/formation.share.ts builds its late save. Reason: on the bed's bare save every knight who
+   rides at an elite falls before it dies (STATED, p17: falls at ticks 5,752 and 5,746, the elite come at 5,400),
+   so no chest ever lies. To undo: SAVED's one line.
+3. HOW HE MEETS IT: he looks ahead on copies and rides in only where the copy ends as asked. Reason: the meeting
+   is one tick wide (the touch and the lethal hit on one tick); a steady course does not find it, a look does. The
+   look reads the state and answers through inputs alone; the copy road is the save's own (resumeSim).
+4. THE QUEUED HAND AT A FALL IS NOT HELD, and the file says so. Reason: a hand waits under the prompt only where
+   the level comes on the tick of the lethal hit; a knight who tried nine steady courses on copies on every tick
+   of low health met none (STATED, p20: 368 looks, 87,550 ticks of copies, both seeds). I did not build a made
+   state for it: the loop's gate test holds it among stubs already, and a second stage would add nothing a ride
+   does. The loop opens a touched chest and a hand by the same lines (src/sim/loop/sim.ts l.306 on, STATED, read).
+5. THE VIEW (the lead's rule of Dec 5, 7:56 PM): every clause at the data's own start and at a view of 1 by
+   name. Only the rides at a view of 1 are asked to MEET the fall ((1), (6)); at the data's own start the
+   clauses hold over what the rides meet. Reason: that a ride meets a one-tick chance at a row of the data is
+   that row's chance, and a clause that asked it would go red when the row is turned (rows O3203 to O3215).
+6. EVERY CLAUSE SAYS WHAT IT LACKS. On the first text the first cut made all 14 red by ONE sentence (my reader of
+   the moments threw where the chest no longer opened): a fault of my watch, not of the game. Mended before this
+   text: the reader keeps the fall, clause (1) alone speaks of the ride's shape, (3) to (6) each name what they
+   miss. On this text the same cut is red in (1), (3), (4), (5), (6), each by its own sentence, (2) and (7) green.
+
+### MEASURED (each ride alone, niced, --fsModuleCache=false, no row turned; tree /tmp/rf-main at 7b314557, 25 sparse lines, their md5 29cdeff494e37d61502cce1133c6ac70)
+- THIS TEXT (blob 0bc3d4f59c656efbe9424c6899025bf89094ca31, 610 lines): exit 0, 1 file, 14 passed, 0 failed, 0
+  skipped, 56.89 s, 2:38:44 to 2:39:43 PM MT.
+- tsc, two readings. The scoped one (NARROW: this file and what it loads, 479 files listed, 290 of them the
+  tree's, under the tree's own tsconfig): exit 0 at 2:38:35 PM (log tsc2.list). The whole tsc --noEmit: NOT RUN,
+  void on this seat's narrow lines.
+- FIVE CUTS of src/sim/rider/index.ts on this text, each alone, the source read equal to HEAD's (0e78505d) before
+  each and after each take-back (git restore), nothing of a cut committed. None stayed green:
+
+| cut | the line | what it does | clock (PM MT) | red |
+|---|---|---|---|---|
+| c1 | l.2581 | the rise drops the touched chest | 2:39:58 to 2:40:57 | 10 of 14: (1) (3) (4) (5) (6), both views |
+| c2 | l.2654 | the overlay's short safety at the closing, not the revive's | 2:40:58 to 2:41:56 | 2: (5) |
+| c3 | l.2605 with l.2654 | that, and the rise's own safety gone | 2:41:59 to 2:42:57 | 4: (5) (6); a hit lands inside the safety |
+| c4 | l.2555 | the prompt's guard gone | 2:42:59 to 2:43:58 | 4: (2) (7) |
+| c5 | l.2560 | Fall falls through to the rise | 2:44:00 to 2:44:58 | 2: (7): "after Fall 1 rises" |
+
+- THE FIRST TEXT (blob aecb8ca0, 594 lines): exit 0, 14 passed, 57.12 s, 2:20:56 to 2:21:55 PM; scoped tsc exit
+  0 at 2:20:48 PM; the same five cuts 2:27:56 to 2:33:41 PM, all red (14, 2, 4, 4, 2), c1 by the one sentence of
+  pick 6. 48 lines differ between the two texts; no clause was weakened.
+- Disk: 9,914 MB free; lowest of any ride 9,898.
+
+### STATED (my probes of Dec 12, untracked files ridden alone and removed by their whole paths; no test holds these figures, the clauses name no seed and no tick)
+- p16 (1:46 PM): the bed's kiter with the Revive on the bare save falls at ticks 31,661 and 26,117 with nothing
+  waiting; a copy of the state rides on to the same hash as the ride itself (600 ticks).
+- p17 (1:49 PM): a knight who rides at the first elite on the bare save falls before it dies, on both seeds.
+- p18 (1:53 PM, 138.01 s): kept alive, an elite's chest drops at 0.01 to 0.02 L of him and opens at once. With
+  the full ranks (most health 150) a knight who rides at the FIRST elite still falls by it (ticks 6,158 and
+  6,107, nothing waiting): so the hunter passes the first elite by.
+- p19 (2:00 PM): seed 20261202: the second elite's chest drops at tick 11,440 at 0.47 L, he looks 159 times,
+  rides in at 11,599, falls at 11,604 with 1 chest touched, 0 queued; his answer opens the chest on tick 11,604,
+  health 75 of 150; safety till 11,724. Seed 20261203: falls at 11,583 with nothing waiting.
+- p20 (2:05 PM, 138.80 s): no queued hand at a fall in 368 looks (pick 4).
+- p21 (2:12 PM): at a view of 1, seed 20261202 falls at 11,637 with 1 chest touched (the chest at 11,522, 56
+  looks); seed 20261203 with none. The data's own start repeats p19 to the letter.
+
+### NOT HELD, NOT RUN, UNKNOWN
+- NOT HELD (said in the file): a queued hand at a fall; the boss's rest after a chest under the prompt (no fight
+  stands at these falls); a boss's chest, a recipe's choice, Redraw; what the chest gives (the chests' own);
+  Pause over the prompt or the chest (the loop's).
+- NO CUT of the loop's half (src/sim/loop/sim.ts: the order revive, chest, hand; no world tick under an overlay):
+  another owner's file. Clauses (4) and (5) would tell it; that is my reading, not ridden.
+- c3's l.2605 alone would stay green (the closing gives the revive's safety by its own line): my reading, not
+  ridden; so it is cut with l.2654.
+- NOT RUN: the whole test list, npm run build, the plan-values check, the whole tsc; any ride over e6621f0f alone
+  or over 02dfdff0 (this seat does not hold it).
+- UNKNOWN: whether the rides at a view of 1 still meet the fall on another head (a change of any module moves the
+  ride; clause (1) then says so in plain words, and the hunter's look is the place to mend, not the clause).
+
+### WHAT A PLAYER SEES (nothing new: this piece changes no rule)
+A knight with the Revive, cut down on the very step he reaches a chest: the field freezes behind "Rise again or
+Fall"; the chest does not open, and Back, Confirm or any other key does nothing. On Rise again he stands up with
+half his health and the chest opens at once, before anything moves; when he has taken its gift the field goes
+on and for the whole two seconds of the revive's safety nothing can hurt him, though enemies are on him. On Fall
+he is defeated, and the chest stays shut.
+
 ## Dec 12, 2026, 1:33 PM MT: THE SAFETY WHEN THE REWARDS CLOSE, ON THE REAL LOOP (exact-rules J24 with B5, D8, F1; my own next row, rule 24 (6), named to the prober and the keeper at 10:28 AM). TESTS ALONE, NO SRC. NO FAULT OF THE GAME IN MY PIECE.
 
 WHY THIS PIECE. Out of rows, and with no piece in hand at the prober's census of 10:26 AM, I took the next of
