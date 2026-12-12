@@ -10,7 +10,7 @@
 // So a recovery that is held must hold its rows with it. One clause, one test:
 //   1. THE ROWS STAND THROUGH A HELD RECOVERY: on every tick he is in the Pike Wall's recovery the field
 //      holds both rows, and every prop of his list that names a barrier names one the field holds;
-//   2. THEIR END IS HIS: told 'lowered' with the word 'pikes', once a row, on the tick his recovery ends and
+//   2. THEIR END IS HIS: told 'sunk' (O3163) with the word 'pikes', once a row, on the tick his recovery ends and
 //      never 'spent'; that tick is later than the `until` the rows were raised with by the ticks he was held;
 //   3. ONE END, TWICE SAID: on every tick of it the end his own prop names (the picture's) is the end the
 //      field holds for its barrier, and both are the end of his recovery.
@@ -108,12 +108,12 @@ describe('the pike rows of a lord held in his recovery stand with it, on the rea
     expect({ bare: h.bare, orphans: h.orphans }).toEqual({ bare: 0, orphans: 0 });
   });
 
-  it('2. their end is his: told lowered with the word, once a row, on the tick his recovery ends, later than the until they were raised with by the ticks he was held; never spent', () => {
+  it('2. their end is his: told sunk with the word, once a row, on the tick his recovery ends, later than the until they were raised with by the ticks he was held; never spent', () => {
     const h = held();
     said(2, h);
     const told = ended(h.r);
     expect(told.map((e) => e.id).sort()).toEqual(h.stood.map((b) => b.id).sort());
-    for (const e of told) expect(e).toMatchObject({ how: 'lowered', what: WORD });
+    for (const e of told) expect(e).toMatchObject({ how: 'sunk', what: WORD });
     expect(told.map((e) => e.tick)).toEqual([h.out, h.out]);
     expect(h.out).toBe(h.plain + h.hold);
   });
