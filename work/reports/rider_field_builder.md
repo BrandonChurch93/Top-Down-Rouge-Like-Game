@@ -1,3 +1,97 @@
+## Dec 12, 2026, 9:29 AM MT: THE RISE AMONG SHOTS AND POOLS, ON THE REAL LOOP (the lead's rf106 (5), my own pick; rule 24 (6)). TESTS ALONE, NO SRC. NO FAULT OF THE GAME.
+
+WHY THIS PIECE. The fall and the rise (6526d59e, the entry below) said in its own header what it did not hold:
+"a shot in flight or a pool at a fall: no ride of these knights ... meets one". Clauses (9) and (15) held
+"no shot flies, each pool stands with its end" (GAME-PLAN-exact-rules.md l.95, G2) over none. The lead, rf106
+(5): "Your next pick (a ride that meets a shot or a pool at a fall) is yours." This piece is that ride.
+
+### THE HEAD: agent/rider-rise-marks over 6526d59e902bd94247ced3484b01ee0470c9dc30 (itself main e6621f0f + 1), ONE PATH
+4cc0b8de793790064b1df0a87ab64e1bbd772967 (parent 6526d59e, tree abe355803d7f7e5b03e44c19b446109acd432708): M tests/sim/rider/rise-ride.test.ts, +122 −10 (blob 7eefca5e), 41 tests (38 before).
+MANIFEST not moved; no stored ride moved; no src, no data.
+PUSHED 9:29:12 AM on the prober's GO, by the sha to refs/heads/agent/rider-rise-marks (a new name; 0 lines at origin right before); read back by ls-remote: 4cc0b8de793790064b1df0a87ab64e1bbd772967. Committed 9:24:52 AM on his yes, the reads sent before it.
+
+THE NEW KNIGHT, `turner`: the Revive owned, Rise again answered as the riser's; the bed's kiter
+(EveryTickRider) till the first tick a live hazard is on the field (a shot in flight or a pool) or half the
+level is gone, and from then the rider at the nearest body (AtRider of tests/sound/arms.ts). He lives till
+the shooters and the layers of pools are on the field and falls among them. His rides: the bed's level and
+every level of the land after it, both seeds (22 rides).
+
+| clause | the plan's words (G2, l.95) | what is held |
+|---|---|---|
+| (16) | "Clear every enemy projectile in flight and all active tells or marks; existing pools keep their remaining lives" | on one ride at least a shot is in flight at his fall, on one at least a pool lies (red if not: the clause says so rather than hold nothing); on every ride he rises once, no shot flies after the rise, no mark stands in its tell, each pool stands with its end |
+| (17) | "existing pools keep their remaining lives" | each pool of a fall is on the field on every world tick after the rise before its end, and on none past it; on one ride at least he outlives a pool of his fall |
+| (18) | "harmless to the rider during `revive_safety_s`" (the safety's half) | on every ride the revive's safety ends revive_safety_s after the tick of the rise, he rides on past it, and on no world tick before it does a hit land or his health fall |
+
+### MY PICKS, each with its reason (rule 24 (1))
+1. THE KNIGHT. A probe of the two knights at hand (AtRider, the bed's fighter) on every first level met no
+   shot and no pool at any fall (STATED, my probes p1 to p3 of the entry below). So: kite
+   till a live hazard is on the field, then ride in. A rider's reckoning, no rule; inputs alone.
+2. THE LEVELS (the one PICK mark of the file, at turnerRides): the bed's level and every level of the land
+   after it. Reason: of 160 rides of the turner (every level, both seeds) these 22 hold two shots at a fall
+   (LA1.1 and LA2.1, seed 20261203) and ten rides with a pool at a fall (eleven pools), at 83 s for the whole
+   file (MEASURED, r4). The first level of every land would add one shot and two pools (LA4.1) at some 50 s
+   more (STATED, p5). To undo: other levels there.
+3. NO CLAUSE ON THE SLOW. A slow patch that lay at his fall still slows him inside the safety (the rider's
+   slowShare of src/sim/rider/words.ts reads no safety). The plan: pools "are harmless to the rider during
+   `revive_safety_s`". My reading, left as built: harm is a hit, and the safety turns away every hit; a
+   slow is the patch's own word (ENEMIES-behaviours.md l.542, "No effect outside, no lingering slow"). It is
+   the reading easiest to undo (one test of the safety in slowShare's caller). I pin it in no test, so a
+   ruling the other way turns nothing red. What a player sees: risen on a Briar Snag, he moves at the snag's
+   share for the ticks he stays on it (9 to 13 ticks on 4 rides of p8's print, STATED), and takes no hit.
+
+### MEASURED (/tmp/rf-main at 6526d59e902bd94247ced3484b01ee0470c9dc30 with the file changed; lines md5 29cdeff494e37d61502cce1133c6ac70; the stored row, settings ddd3431b = HEAD's at every end; each ride alone, niced, --fsModuleCache=false; named to the prober before it began)
+| ride | begun | ended | exit | result |
+|---|---|---|---|---|
+| scoped tsc (tsconfig.rise.json: the repo's tsconfig, this file and all it loads) | 9:23:06 AM | 9:23:07 AM | 0 | no error (also 9:06 AM, exit 0, before the rides) |
+| the whole `npx tsc --noEmit`, on the prober's word of 9:22 AM | 9:22:50 AM | 9:22:59 AM | 1 | VOID FOR THE TREE: 80 lines, 25 of them TS2307 (a module not laid on these narrow lines) and what follows from them; none names this file. I stopped before the commit and asked; the prober, 9:24:36 AM: "the scoped exit 0 stands in its place" |
+| r4, the file | 9:07:10 AM | 9:08:35 AM | 0 | 1 file, 41 passed, 0 failed, 0 skipped (83 s) |
+| c21, l.2593: the shots are not cleared | 9:08:51 AM | 9:10:18 AM | 1 | 1 failed: (16) alone, l.597 (LA1.1 and LA2.1 of seed 20261203: "of 1 shot(s) in flight at his fall 1 fly after the rise"). Before this piece the cut rode green |
+| c22, l.2593: the pools are cleared too | 9:10:18 AM | 9:11:47 AM | 1 | 2 failed: (16) l.597, (17) l.618 |
+| c23, l.2593: each pool's end cut short | 9:11:47 AM | 9:13:14 AM | 1 | 2 failed: (16) l.597, (17) l.618 |
+| c24, l.2288: the pools spent on the first tick of the safety | 9:13:14 AM | 9:14:42 AM | 1 | 1 failed: (17) alone, l.618 (11 pools "gone ... before its end") |
+| c07, l.2593: the marks stand | 9:14:42 AM | 9:16:09 AM | 1 | 2 failed: (15) l.562, (16) l.597 |
+| c10, l.2605: no safety | 9:16:09 AM | 9:17:34 AM | 1 | 3 failed: (13) both seeds l.511, (18) l.634 |
+| c11, l.2607: no aura safety | 9:17:34 AM | 9:19:01 AM | 1 | 3 failed: (13) both seeds l.512, (18) l.634 |
+| c20, l.2607: half the aura's safety | 9:19:02 AM | 9:20:27 AM | 1 | 3 failed: (13) both seeds l.512, (18) l.634 |
+Each cut was one line of src/sim/rider/index.ts (blob 0e78505d), laid back by git restore --source=HEAD
+--worktree, its hash read after. No cut stayed green. Nothing of a cut or a probe is committed.
+
+### THE PROBES (untracked, each out by its whole path; their figures are STATED until a test holds them)
+| probe | rides | begun | ended | exit | what it read |
+|---|---|---|---|---|---|
+| p4 | turner, every level, both seeds (160) | 8:38:41 AM | 8:46:38 AM | 0 | a shot in flight at 13 falls, a pool at 13, a mark in its tell at 45 (counted from its print; I first told the prober 12 and 12, a miscount of mine, set right with him); no chest and no queued hand at any |
+| p5 | turner, 34 rides | 8:49:49 AM | 8:51:49 AM | 0 | a pool's shape under the risen knight inside the safety on 7 rides, no hit |
+| p6 | turner, 24 rides | 8:54:05 AM | 8:55:28 AM | 0 | each pool of a fall lives to its end; none of them can hurt |
+| p7 | (the probe's own fault: an import line cut) | 8:56:39 AM | 8:56:44 AM | 1 | VOID: no ride ran |
+| p8 | turner, every level, both seeds (160) | 8:57:16 AM | 9:05:12 AM | 0 | no wave of any land lays a pool that can hurt: Briar Snags (slow), Crossed Hex-Wands (slow), Sand Ridges (solid), Solar Standard (none) |
+What the test now holds of these: the shot and the pool at a fall (16), the pools' lives (17). The rest stays STATED.
+
+### NOT HELD, and said in the file's header
+- A POOL THAT CAN HURT, at a fall or inside the safety (G2 "harmless"; J10, l.216: "pool remains harmless
+  during rider safety"). The waves lay none. A hurting pool is a boss's or a lord's; no knight of this file
+  reaches a fight. tests/sim/rider/rise.test.ts and life.test.ts hold it on their stage.
+- "Reinstate a surviving pool's edge marker before it can harm again" (G2): the scene's; nothing here.
+- A chest or a queued hand at a fall: none at any of 160 falls of the turner either.
+- Whether a slow patch slows inside the safety (pick 3).
+
+### NOT RUN
+The whole `npm test`, the whole `tsc --noEmit` and `npm run build`: NOT RUN FOR THE TREE (/tmp/rf-main is on
+narrow lines; the prober's word of 3:25 AM: the scoped tsc stands in its place). tests/ui/carry.test.ts and
+carried-blanks.test.ts: not run on this seat. No bots ride, no play proof (no order asks one).
+
+### UNKNOWN
+- Whether the lead reads "harmless" as "no hit" (pick 3) or as "no hit and no slow".
+- Whether a ride that reaches a lord's hurting pool at a fall exists for any knight a test can steer.
+
+### WHAT A PLAYER SEES (nothing new: no rule moved)
+He falls with a shot in the air and a snag on the ground, answers Rise again: the shot is gone, the marks
+are gone, the snag lies where it lay and fades at its own time; for the safety's seconds nothing hurts him.
+
+### MY SLIP
+8:38 AM: I switched /tmp/rf-main to agent/rider-rise-ride and said it to the prober after it was made. His
+word, 8:39:47 AM: "a move of a tree is named to me first." Kept since: the move to agent/rider-rise-marks was
+named at 8:48 AM and made at 8:49:38 AM on his yes.
+
 ## Dec 12, 2026, 8:35 AM MT: THE FOOD HEAD 4a82c03b: ONE CAUGHT CHANGE FOR EACH TURNED PIN (the lead's term of 7:38 AM), AND THE ROWS WHERE THE SHOWING HOLDS
 
 The lead, 7:38 AM: "THE THREE TURNED PINS are within my order of rf101 and stand as built ... ONE TERM before
