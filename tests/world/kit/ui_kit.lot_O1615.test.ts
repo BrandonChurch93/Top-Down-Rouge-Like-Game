@@ -112,8 +112,12 @@ const TITLE = 'title';
  * the Title's cells first, since his place in a window is read from all of them before any other cell is. The
  * folder is read after each group is drawn and before it is removed; a test below holds every reading under
  * HOLD_MOST_BYTES, the figure the lay test names for its own folder. Figures of this test's own, none of the game.
+ * WHY 22. MEASURED by this test itself, Dec 12, 2026, 11:54 AM to 12:26 PM MT, alone, a window's cells whole a
+ * group (KIT 184's red, assets-src/ui-kit/red/): twelve groups, ten over the named figure, the largest 401.0 MB
+ * (the sideways phone, 43 cells: 9.3 MB a cell, with him and without). 22 cells of that window are about 205 MB
+ * of the 268.4 named, and today no window holds more than twice 22 cells at a size: two groups each, 24 a run.
  */
-const CELLS_AT_A_TIME: number = Number.POSITIVE_INFINITY;
+const CELLS_AT_A_TIME: number = 22;
 const HOLD_MOST_BYTES = 256 * 1024 * 1024;
 
 const browser = (() => { try { return findBrowser() as { path: string; from: string }; } catch { return null; } })();

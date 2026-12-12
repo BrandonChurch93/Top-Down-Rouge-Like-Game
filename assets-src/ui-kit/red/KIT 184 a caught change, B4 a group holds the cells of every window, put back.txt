@@ -1,0 +1,84 @@
+KIT 184, a caught change of the groups of the stills of row O1615 (tests/world/kit/rider_foot.mjs `groupsOf`), turned by hand and PUT BACK.
+B4: a group holds the cells of every window.
+The line as it stands:  const mine = asked.filter((c) => c.window === window);
+The line as turned:     const mine = asked;
+The test alone: npx vitest run tests/world/kit/ui_kit.rider_foot.test.ts --fsModuleCache=false, exit 1.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.rider_foot.test.ts (12 tests | 3 failed) 26ms
+   ✓ row O1615, the rule by which a still is read: each clause on stills made by hand, no browser (tests/world/kit/rider_foot.mjs) (9)
+     ✓ finds his paint as the px in which the two stills differ by more than the step, with its box and his foot; none where the two are one still; and it refuses two stills of two sizes 5ms
+     ✓ HE STANDS: on the Title, in a cell that draws him as the Title does, and where his foot is seen up to the reach over the place of his hooves 1ms
+     ✓ HE HANGS, LIFTED OFF HIS PIN: his paint moved up by one px more than the reach is off his place and his foot is seen over the ground (kt82: "it must still turn red when he is lifted off his pin") 2ms
+     ✓ HE HANGS, THE PIN ITSELF LIFTED: where the Title draws him one px more than the reach over the place of his hooves, every cell that draws him as that Title does hangs, though no px of his paint is off his place and none of it is bare 2ms
+     ✓ HE HANGS, CUT OFF WITH NOTHING LIFTED: his last rows are not drawn and the painting shows there as the Title has it without him 1ms
+     ✓ HE IS COVERED AND STANDS: a button drawn over his last rows, in the still with him and in the still without, on his pin (kt82: "must pass where a drawn button covers his feet on his pin") 2ms
+     ✓ A BUTTON THAT DOES NOT REACH ACROSS HIM: where the rest of his last rows is drawn he stands by his foot as seen; where the rest is not drawn and the painting shows, he hangs by the px left bare 1ms
+     ✓ WHERE HIS FOOT IS SEEN ON THE GROUND OR UNDER IT THE PIN IS NOT ASKED: moved sideways, or lower than the painter set him, he is read as standing, and how far under is told 1ms
+     ✓ WHAT THE RULE CANNOT SEE, held as the lot's test says it so that it is not forgotten: a stray px under a lifted rider is read as his foot, and a px drawn over him in the very colour of the painting is read as bare 1ms
+   ❯ the stills of row O1615 are drawn a group of one window's cells at a time (rider_foot.mjs `groupsOf`) (3)
+     × EVERY CELL IS OF ONE GROUP AND NO OTHER; a group is of one window and holds no more than the count asked; the windows come in the order named 5ms
+     × THE TITLE'S CELLS OF A WINDOW STAND TOGETHER IN ITS FIRST GROUP, before any other cell, the others after them in the order asked; where they would not stand in one group nothing is grouped 1ms
+     × a window that is not named is drawn in no group, and a named window with no cell makes none 4ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 9 passed (12)
+   Start at  20:33:42
+   Duration  446ms (transform 57%, import 17%, setup 15%, tests 9%, worker 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.rider_foot.test.ts > the stills of row O1615 are drawn a group of one window's cells at a time (rider_foot.mjs `groupsOf`) > EVERY CELL IS OF ONE GROUP AND NO OTHER; a group is of one window and holds no more than the count asked; the windows come in the order named
+Error: near: 3 cells of the Title and a group of 2: his place is read from all of them before any other cell
+ ❯ groupsOf tests/world/kit/rider_foot.mjs:114:34
+    112|     const mine = asked;
+    113|     const own = mine.filter((c) => first(c));
+    114|     if (own.length > most) throw new Error(`${window}: ${own.length} c…
+       |                                  ^
+    115|     const list = [...own, ...mine.filter((c) => !first(c))];
+    116|     for (let i = 0; i < list.length; i += most) out.push({ window, cel…
+ ❯ groups tests/world/kit/ui_kit.rider_foot.test.ts:194:78
+ ❯ tests/world/kit/ui_kit.rider_foot.test.ts:199:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/world/kit/ui_kit.rider_foot.test.ts > the stills of row O1615 are drawn a group of one window's cells at a time (rider_foot.mjs `groupsOf`) > THE TITLE'S CELLS OF A WINDOW STAND TOGETHER IN ITS FIRST GROUP, before any other cell, the others after them in the order asked; where they would not stand in one group nothing is grouped
+Error: near: 3 cells of the Title and a group of 2: his place is read from all of them before any other cell
+ ❯ groupsOf tests/world/kit/rider_foot.mjs:114:34
+    112|     const mine = asked;
+    113|     const own = mine.filter((c) => first(c));
+    114|     if (own.length > most) throw new Error(`${window}: ${own.length} c…
+       |                                  ^
+    115|     const list = [...own, ...mine.filter((c) => !first(c))];
+    116|     for (let i = 0; i < list.length; i += most) out.push({ window, cel…
+ ❯ groups tests/world/kit/ui_kit.rider_foot.test.ts:194:78
+ ❯ tests/world/kit/ui_kit.rider_foot.test.ts:215:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/world/kit/ui_kit.rider_foot.test.ts > the stills of row O1615 are drawn a group of one window's cells at a time (rider_foot.mjs `groupsOf`) > a window that is not named is drawn in no group, and a named window with no cell makes none
+AssertionError: expected [ 'far: own/1 own/2 own/1 a/1', …(2) ] to deeply equal [ 'far: own/1 a/1 z/1' ]
+
+- Expected
++ Received
+
+  [
+-   "far: own/1 a/1 z/1",
++   "far: own/1 own/2 own/1 a/1",
++   "far: a/2 z/1 z/2 z/3",
++   "far: a/1 z/1",
+  ]
+
+ ❯ tests/world/kit/ui_kit.rider_foot.test.ts:228:40
+    226|
+    227|   it('a window that is not named is drawn in no group, and a named win…
+    228|     expect(groups(4, [FAR]).map(said)).toEqual([`${FAR}: ${OWN}1 a/1 z…
+       |                                        ^
+    229|     expect(groups(4, [NONE])).toEqual([]);
+    230|     expect(groups(4, [NEAR, NONE, FAR]).map((g) => g.window)).toEqual(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
