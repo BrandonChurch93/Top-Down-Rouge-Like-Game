@@ -640,6 +640,12 @@
 // row O3245, by the rule above, TO ADD A SKIP, and the term (2) of the contract's builder for his folder): 2
 // places new, the group and the stored-rides test of tests/sim/integration/lord-death-window.measure.test.ts: a
 // measure of the lord's death against the window and the top bars, ridden only when asked.
+//
+// ADDED (Dec 11, 2026, floor reader 10, on agent/floor_reader_10-lot-lg over agent/floor_reader_10-o3245, by the
+// keeper's LOT LG, by the rule above, TO ADD A SKIP, and the yes of the tools' builder of 8:27 PM MT): 1 place
+// new, the group of tests/sim/integration/lord-death-lg.measure.test.ts: a measure of the lords' deaths against
+// the window (the other lords on the upright phone, the sideways windows' worst case, Reduce motion), ridden
+// only when asked.
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
@@ -727,6 +733,7 @@ export const KEPT = [
   { file: 'tests/sim/integration/gates.test.ts', how: 'it.todo', name: 'when the gate\'s rev has landed: a walled level that hands no gate on is a fault here (the owed list is closed)', owner: 'rider_field_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/lord-death-window.measure.test.ts', how: 'describe.skipIf', name: 'A MEASURE: the lord of the first land at every step of his death, against the window and the top bars (O3245)', owner: 'floor_reader_10', lifts: 'none: a measure and no rule; it rides only when asked, by LORD_DEATH_MEASURE (the head of the file says so)' },
   { file: 'tests/sim/integration/lord-death-window.measure.test.ts', how: 'it.skipIf', name: 'the stored rides that end his level cleared, stepped anew', owner: 'floor_reader_10', lifts: 'none: a measure and no rule; it rides only when asked, by LORD_DEATH_MEASURE (the head of the file says so)' },
+  { file: 'tests/sim/integration/lord-death-lg.measure.test.ts', how: 'describe.skipIf', name: 'A MEASURE (LOT LG): the lords\\\' deaths against the window, what LOT JO left unknown', owner: 'floor_reader_10', lifts: 'none: a measure and no rule; it rides only when asked, by LORD_LG (the head of the file says so)' },
   { file: 'tests/sim/integration/run-wall.test.ts', how: 'it.runIf', name: 'in the ride\\\'s own fight a push meets the ring\\\'s wall: bodies stood near it and pushed from the ring\\\'s middle stop on it', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/shield-shove-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2718 (the lead\\\'s ruling of Dec 10, 2026, 9:50 AM MT, RULING 2; the row by the keeper\\\'s mail of 10:10 AM MT; the cure is the enemies\\\' builder\\\'s, in src/sim/enemies/index.ts, `capOf`): l.167, "one active, with a second allowed from LA6 onward": on no step of this land, which lies before that one, is more than one body in a Shield Shove', owner: 'contract_builder', lifts: 'O2718' },
   { file: 'tests/sim/integration/stored-rides.test.ts', how: 'it.skipIf', name: 'the shortest stored ride of this tree\\\'s data set, played anew, meets every checkpoint of its file with the same hash, and its end, and ends with the tray\\\'s key and the told side exactly where its file gives them', owner: 'contract_builder', lifts: 'UNKNOWN' },
