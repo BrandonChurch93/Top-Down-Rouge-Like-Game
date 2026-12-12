@@ -38,11 +38,19 @@
 // spills (the sledge thump, the coffer thump, the lid slam) were named by no test at all.
 //
 // THE RIDES. Every fight of a Runner the data lays in the four lands (levels.ts), with every real module,
-// seeds the bed's and one of the file's own. Two knights:
+// seeds the bed's and one of the file's own. Two knights, and a third for a line that says it can burrow:
 //   toward: straight at the body while its fight stands, so that its attacks are played and his blows land;
 //   trail:  for a line that says it can burrow alone: toward it, but never nearer than half-way between the
 //           reach of the swirl (the name the card's own Sees line gives) and the nearest of the kit's
 //           "within" of its first two attacks, so that the dig is told and is not collapsed.
+//   beside: for such a line alone: the knight of `trail`, with THE SECOND HAND: from the step it comes up
+//           until its next attack is told he is laid, before every step, half the "within" of its R3 (the
+//           card's "breach recovery ... before R3") from its middle, on the side he stands. So the When of
+//           the attack after the breach holds on the tick the recovery ends, and "one as soon" is asked of
+//           a ride that can answer it. MEASURED before it (row O3339, Dec 12, 2026): the two knights above
+//           met it only in the two fights whose Runner stood cornered between a prop and the ring's wall
+//           (the fault of that row), where the trailing knight came up to it; with that fault cured the
+//           soonest of their rides was two ticks later, by the knight's own distance and not by the role.
 // Each is ridden twice: as it is, and with THE HAND. The bed's knight takes less than a fifth of a Runner's
 // health in a whole fight (STATED, the probe of this lot: 5 to 13 parts in a hundred), so no ride of its own
 // shows a health spill. The hand lays the body's health a hair above its next fifth's mark while the fight
@@ -210,7 +218,7 @@ for (const land of levels) {
   }
 }
 
-type Way = 'toward' | 'trail';
+type Way = 'toward' | 'trail' | 'beside';
 
 /** The knight of this file: at the boss while its fight stands, no nearer than `keep`; the bed's kiter before it and at every question. */
 class Knight implements BedRider {
@@ -297,7 +305,7 @@ function rideTapped(where: Where, seed: number, way: Way, hand: boolean, modules
   state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < where.fight);
   state.clock.wave = ticksOf(row.fights[where.fight]!.atS) - 1;
   const kit = runnerKit(data, where.land);
-  const keep = way === 'trail' && line.swirl !== null ? (numberOf(line.swirl) + Math.min(kit.caltrop.withinL, kit.flick.withinL)) / 2 : 0;
+  const keep = way !== 'toward' && line.swirl !== null ? (numberOf(line.swirl) + Math.min(kit.caltrop.withinL, kit.flick.withinL)) / 2 : 0;
   const knight = new Knight(seed, keep);
   // The line's own names, read once.
   const share = numberOf(line.share);
@@ -338,6 +346,17 @@ function rideTapped(where: Where, seed: number, way: Way, hand: boolean, modules
     const spilt = own === undefined ? 0 : own.spilt;
     const tick = state.clock.tick;
     laid = [];
+    // THE SECOND HAND (the knight `beside`): from a breach to the next attack told, half R3's "within" from it.
+    if (way === 'beside' && breached >= 0 && body !== undefined) {
+      const x = state.rider.pos.x - body.pos.x;
+      const y = state.rider.pos.y - body.pos.y;
+      const d = Math.sqrt(x * x + y * y);
+      const half = kit.gore.withinL / 2;
+      if (d > half) {
+        state.rider.pos.x = body.pos.x + (x / d) * half;
+        state.rider.pos.y = body.pos.y + (y / d) * half;
+      }
+    }
     const events = sim.step(knight.inputs(state)).events;
     if (!mine) continue;
     if (events.some((e) => e.type === 'bossKilled' && e.fight === where.fight)) {
@@ -423,7 +442,7 @@ function rideTapped(where: Where, seed: number, way: Way, hand: boolean, modules
 /** The rides of a fight: every seed, the knights its line asks for, each with the hand and without. */
 function ridesOf(where: Where): { way: Way; hand: boolean; seen: Seen }[] {
   const line = LINES.find((l) => l.land === where.land)!;
-  const ways: Way[] = line.most === null ? ['toward'] : ['toward', 'trail'];
+  const ways: Way[] = line.most === null ? ['toward'] : ['toward', 'trail', 'beside'];
   const out: { way: Way; hand: boolean; seen: Seen }[] = [];
   for (const seed of SEEDS) for (const way of ways) for (const hand of [false, true]) out.push({ way, hand, seen: ride(where, seed, way, hand) });
   return out;
@@ -504,6 +523,11 @@ describe('a land\'s Runner out of reach and its spilled gold on the real loop (t
       const waits = rides.flatMap((r) => r.seen.waits);
       expect(waits.length).toBeGreaterThan(0);
       expect(Math.min(...waits)).toBe(strike + recovery);
+      // And as soon after EVERY breach of the knight who stands beside it (the second hand): the recovery
+      // is the whole of the wait where the attack's When holds.
+      const beside = rides.filter((r) => r.way === 'beside').flatMap((r) => r.seen.waits);
+      expect(beside.length).toBeGreaterThan(0);
+      expect(new Set(beside)).toEqual(new Set([strike + recovery]));
     }
     // The cap: no ride of these comes to it (NOT HELD HERE, the file's head); the nearest is said.
     const capped = sum(rides.map((r) => r.seen.capped));

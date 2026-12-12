@@ -101,6 +101,145 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3339, THE SLED NEVER CORNERS ITSELF: A RUNNER THAT FLED ALONG THE RING'S WALL AND MET A PROP STANDING BY THE WALL STOOD TWITCHING BESIDE IT; NOW IT RIDES ROUND THE PROP'S INNER END AND ON, AND ITS RIDE FOR THE GATE BEGINS ITS ROUND ANEW. TWO CURES IN MY FILES (role.ts, runner.ts), A FAILING TEST FIRST FOR EACH, ONE TEST OF MINE MENDED. NOT A MOVER BY THE CURES. (6:45 AM MT, Dec 12, 2026, clock read)
+
+THE ROW: the keeper's O3339, brought by the lords' builder (5:15:36 AM MT, Dec 12: "I hand you a failing
+test and ask you for the cure. The files are yours (src/sim/boss/role.ts, runner.ts); I have touched
+none."). His test: tests/lands/la5/sled-never-cornered.test.ts on his head
+1d713915c5a99a551b9225b9d89132b9b39fdcf2 (md5 1972882b by his word). His measure, a PICK of his: the sled
+comes farther than its own width from where it was in every stretch of `runner.burst_every_s`.
+
+THE PLAN: game-plan/ENEMIES-bosses.md l.541, "curving along the inside of the ring wall so it never corners
+itself"; l.542, "If its way to the gate is blocked by a solid block, it steers round it along the wall";
+l.144, a prop may stand `way_out_clear_L` from a ring's wall, which is less than a Runner is wide. The plan
+names no rule for a prop that shuts the way along the wall. No word of the plan or of the addendum is
+changed by the cures (the lead's br168).
+
+WHAT STOOD (MEASURED, below): the Runner rode along the wall, the wall turned its round about at the prop
+(roundSolids, `turned`), two strides round the prop its stride had left the wall, its wish was again the
+straight way from the rider, which did not meet the prop; the turn was let go, the straight way led back to
+the wall and the wall's ride back to the prop, for ever. The lords' builder met it on a real ride of LA5.7
+from tick 31097 to 32173 (STATED by him; not ridden by me).
+
+THE COUNT FIRST (the lead's br168), each alone and niced:
+  His file, laid as an untracked copy in tests/sim/boss (the imports turned to './role-helpers' and
+    `const LAND = 5`, so its md5 on my seat is 95d62de3, not his 1972882b; the copy stands in no commit and
+    is taken out by its whole path): on f870c69f's tree 6 failed, 7 passed of 13, 5:16:40 to 5:16:44 AM
+    (0.1238 to 0.1293 against 1.2 by his measure). His file itself is VOID on my seat (rule A of pr141): it
+    loads tests/lands/la5/boss-cards.ts, which loads tests/bots/files.ts, which reads
+    research/round8/model/balance_model_corrected_output.txt, not laid in my lines.
+  My test (B), cure 1 out: 192 failed, 17 passed of 209, 5:20:38 to 5:20:43 AM: every one of the 192 rides
+    (16 Runners of the data, either hand, six still riders) stood.
+
+CURE 1, src/sim/boss/role.ts, fleeStep: a state `shut`: it rode a wall, the wall turned its
+round about at a prop, its stride has left the wall. Then it keeps the wall's wish and the side it kept, and
+rides the prop's own edge (roundSolids, `hug`) until that wish no longer meets the prop; then it flees as
+ever. The PICK is written in the note over fleeStep with its plan lines; "To undo: `shut` below false".
+
+CURE 2, src/sim/boss/runner.ts, toGate (one line and its note): `own.round = noRound();`. WHY: my first
+whole run of tests/sim/boss with cure 1 alone was red in runner-ring.test.ts (LA5.5, seed 1: the fight
+never ended). In phase 'gate' the Runner stood at one place with the round kept from its flight (turned
+once already); the ride for the gate uses that round, and a round the wall has turned once is not turned
+again. So this stand was cure 1's own child and never stood on a pushed sha: on my lattice of (D) times the
+16 Runners (3,072 rides) HEAD's role.ts stood 0 times, cure 1 alone 64, both cures 0 (STATED: a probe, since
+removed; the test (D) below holds it for the Runners it rides). The PICK is written at the line; "To undo:
+this one line".
+
+A TEST OF MINE MENDED, tests alone: tests/sim/boss/runner-reach-gold-lands-ride.test.ts. The second red of
+that first whole run: l.506, the least wait between a breach and the next tell, 44 against
+`strike + recovery` = 42, in LA4. MEASURED cause: on f870c69f's tree the "one as soon" was met in two fights
+alone, and in both the Runner stood cornered beside a prop (LA4.2 first seed, waits 42 42 47 62; LA4.7 first
+seed, 42 42 65). With the cure it no longer stands there, and the least was 44. The card's own words hold
+(the tell after a breach is told on the first tick its When holds, `away <= kit.gore.withinL`): the old
+knights simply stood no nearer. The mend: a third knight `beside` who, from a breach until the next attack
+is told, is laid before each step half `kit.gore.withinL` from the body on his own side. The old assertion
+is kept as it was; added: the `beside` waits are not empty and every one of them is `strike + recovery`.
+No check is taken away.
+
+A NEW TEST OF MINE: tests/sim/boss/flee-prop-by-wall.test.ts (226 tests; its limit FILE_MS, a named number
+of its own; no number of the game typed).
+  (A) not idle.
+  (B) 192 rides of fleeStep (16 Runners of the data, either hand, six still riders), a prop standing
+    `way_out_clear_L` inside the wall: never over the prop, never outside the wall, in every stretch of
+    `runner.burst_every_s` farther than its own width from where it was, and past the prop's line.
+  (C) the flight is JSON-safe.
+  (D) on the role's own move (roleFixture, tick): a long prop lying along the wall at each of 32 places
+    round the ring, either hand, three still riders: it comes through its gate within twice `kit.escapeS`
+    and one ride round the ring at Run, and over the prop on no tick; and (D) is not idle (the gate unbars on
+    a turned round in some ride).
+
+PICKS (4, each with its plan line):
+  1 src/sim/boss/role.ts, the note over fleeStep (l.541, l.144): round the prop's other side with the
+    wall's wish and the kept side.
+  2 src/sim/boss/runner.ts, toGate (l.542): the ride for the gate begins its round anew.
+  3 tests/sim/boss/flee-prop-by-wall.test.ts: the two measures (the lords' builder's for (B): farther than
+    its width in every stretch of `runner.burst_every_s`; mine for (D): twice `kit.escapeS` and one ride
+    round the ring at Run), l.541 and l.542; the card names none.
+  4 tests/sim/boss/runner-reach-gold-lands-ride.test.ts: the `beside` knight's place, half
+    `kit.gore.withinL` from the body (the card's R3 names the reach, not where a rider stands in it).
+
+MEASURED ON THIS HEAD'S OWN TREE, each alone and niced, Dec 12 MT, nothing beside a whole run but my polls:
+  RED FIRST of (B), cure 1 out: 192 failed, 17 passed of 209, 5:20:38 to 5:20:43 AM.
+  RED FIRST of (D), cure 1 in and cure 2's line out: 16 failed, 210 passed of 226, 6:17:27 to 6:17:57 AM.
+  tsc --noEmit: exit 0, 6:21:59 to 6:22:22 AM.
+  THE WHOLE of tests/sim/boss (my own rule), both cures and the mend in: 462 files: 457 passed, 5 skipped,
+    0 failed; 8,072 tests: 7,911 passed, 15 expected fail (O3332's), 139 skipped, 7 todo, 0 failed;
+    6:22:22 to 6:43:18 AM.
+  The lords' copy and my new file together on the final tree: 2 files, 239 passed (13 and 226), 6:43:28 to
+    6:43:55 AM. The copy is taken out again; `git status --no-renames --short` shows no leaf of it.
+  node tools/skips.mjs --check: exit 0 (170 places, 170 rows). node tools/plan-values.mjs --check: exit 0.
+  tests/tools/picks.test.ts and picks-unnamed.test.ts: 48 passed of 48, 6:44:11 to 6:44:14 AM.
+  THROWN AWAY AS A MEASURE OF THIS HEAD (it rode an earlier tree, cure 1 alone): the whole of
+    tests/sim/boss, 5:46:11 to 6:06:56 AM, 2 files failed of 462, 2 tests failed of 8,055 (the two reds
+    named above, each now cured or mended).
+
+THE DATA SET AND THE STORED RIDES: the cures move neither. MEASURED on main e6621f0f's src with the cures
+laid in by a patch and a print in each new branch, the tree put back after and compared by sha256:
+`node tools/replay.mjs replays/*.json judged/*.json` with cure 1: 23 of 23 equal at every checkpoint and at
+the end, 5:27:10 to 5:45:06 AM, the `shut` branch entered 0 times (beside that run: two reads of its own
+log); replays/la7-5-all-seed-0.json, the one stored ride that holds a Runner, with both cures: 134 of 134
+checkpoints equal, 6:18:26 to 6:20:08 AM, `shut` entered 0 times, the gate unbarred with no round kept.
+On this head's OWN tree the stored rides are REFUSED (ReplayDataSetError, 5:45:21 AM): the head still moves
+the MANIFEST by the data's builder's commits of O3318's join under it, by no line of this piece.
+
+WHAT A PLAYER SEES: a sled, chariot or rider of the Runner's kind that flees along the ring's wall and comes
+on a rock or stump standing close by the wall no longer stops and shivers beside it while the knight walks
+up; it swings round the prop's inner end and rides on along the wall. When its escape time is out it still
+turns for its gate and goes through it. Not in the first ten minutes: Level 1 holds no Runner (the Fox
+comes first in LA1.3 by the data's fights).
+
+A LOOK IS OWED (the lead's ld3o: the piece changes what is seen) AND IS NOT MADE: no picture and no film
+of mine. My pick: the lords' builder's real ride of LA5.7 over the ticks he named is the look, on this sha.
+
+NOT RUN: npm run build; the whole npm test; the lords' builder's own file in its own folder (VOID on my
+seat, above) and his real ride of LA5.7; tests/app/small-bar-ride.test.ts (of the stored kind on this
+line, rule D of pr141).
+
+UNKNOWN, NOT BUILT, POSSIBLY A NEXT ROW OF MINE: the Marksman and the Bombardier also ride with `own.round`
+after a flight (marksman.ts, the circling; bombardier.ts, the walk to the ring's middle and the walk toward
+the rider) and may meet a turned round kept from the flight as the Runner's gate did. Read alone: no test,
+no ride, no cure. Said to the keeper.
+
+THE LEAD'S br209 (6:11 AM), IN PLAIN WORDS: no sha holds a red first for O3318 or for O3332. O3318's red
+stood in my working tree alone and was never committed: entry-key-moments.test.ts, 17 failed of 28 on the
+src of the join 9f40d01b72f2d9d152d9335f7c99599b9a1addb3, 3:54:31 to 3:54:34 AM. O3332 holds no cure at all:
+its reds are the 15 `it.fails` of f870c69f (with the marks off: 15 failed, 4:27:35 AM, in my working tree
+alone). The keeper's read of 5:38 AM (14 passed, 15 expected fail of 29 on f870c69f over its parent) is
+right.
+
+SLIPS OF MINE: a low mail to the pipeline's builder was stamped "6:17 AM" with no clock read; the clock
+stood about 6:15 to 6:16 AM. To the keeper at 6:21 AM I wrote that O857, O1553 and O1586 stand on
+18ec553c871179329adf27173eea15212f0dc0d5: that sha is the head of O1553's build and of my word on the
+other two; O857's two doors themselves lie under main (b3cc67e5), as floor reader 7 read.
+
+ANSWERED TO THE KEEPER, 6:21 AM (floor reader 7's lots WH and WQ, a line a row): O296 not mine to take
+(floor reader 2's own head); O857, O1553, O1586 built or worded (18ec553c); O1407 mine, a stale comment
+(the data holds `duchess.wilt_buds_min`), not begun; O1467 mine, not begun, by its kind a MOVER and a look,
+so to the lead first; O703 and O702 nothing owed by me but B668, which no line of src sends and whose
+swing the card times by no name: an unnamed number, no sender built, the lead's word.
+
+DISK: 2,481 MB free at this writing.
+
 ## J2: O3332, THE ROLES' SHARE: EVERY SOUND THE PLAN'S MAP WRITES AT AN ENTRY KEY OF A ROLE'S CARD IS RIDDEN ON THE REAL LOOP IN EVERY LAND: 28 SOUNDS OF 22 CARDS, 13 ASKED ON THEIR KEY, 15 NOT (LAND 1'S FOUR AMONG THEM), EACH OF THE 15 AN EXPECTED FAIL WITH ITS ROW. TESTS ALONE: NO LINE OF src OR OF THE DATA. (4:30 AM MT, Dec 12, 2026, clock read)
 
 THE ROW: the keeper's O3332 (3:15 AM MT, Dec 12: "one row for the lines outside Land 7 ... a failing test

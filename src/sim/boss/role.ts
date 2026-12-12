@@ -669,6 +669,19 @@ export interface Flight {
  * With a footing the solid props are rounded (roundSolids), and on a walled map a wall of the map is a wall
  * to it as the ring's is: it rides along the one its way presses on harder, and from the one on along the
  * next in their corner. With none (a reckoning of the bare ring) the answer is as it ever was.
+ * PICK (l.541 "curving along the inside of the ring wall so it never corners itself"; l.144 lets a prop
+ * stand `way_out_clear_L` from a ring's wall, less than a Runner is wide; the plan names no rule for a
+ * prop that shuts the way along the wall): where the wall turned it about at a prop on its ride along the
+ * wall, it goes on round that prop's other side with the wish it had, the ride along the wall the side it
+ * kept, on the prop's own edge (roundSolids, `hug`), until that wish no longer meets the prop; then it
+ * flees as ever. So it comes round the prop and on, and it does not turn its side along the wall while it
+ * rounds the prop. On the edge itself the wish opens where the body is level with the prop's inner end; a
+ * feeler's length off the edge it opened sooner, on the side it came from, and the straight way from the
+ * rider took it back along that side (MEASURED, the same file: the riders far round the ring). MEASURED before it
+ * (tests/sim/boss/flee-prop-by-wall.test.ts, red first; the lords' builder's real ride of LA5.7): two
+ * strides round the prop its stride had left the wall, its wish was the straight way from the rider, which
+ * did not meet the prop; the turn was let go, the straight way led back to the wall and the wall's ride
+ * back to the prop, for ever. To undo: `shut` below false.
  */
 export function fleeStep(ring: Ring, bodyR: number, rider: Vec, from: Flight, stride: number, footing: Footing | null = null): Flight {
   const away = angleTo(rider, from, from.head);
@@ -709,7 +722,30 @@ export function fleeStep(ring: Ring, bodyR: number, rider: Vec, from: Flight, st
     if (bounds.y1 !== null) pressed(0, 1, bounds.y1 - bodyR - from.y);
     if (bounds.y0 !== null) pressed(0, -1, from.y - bounds.y0 - bodyR);
   }
-  if (wall) {
+  // Round a prop the wall shut (see the PICK of the note above): it rode along a wall, the wall turned it
+  // about at a prop (roundSolids, `turned`) and it keeps that turn. Its stride has left the wall, and its
+  // wish is still the ride along the wall, the side it kept: along the wall nearest it.
+  const shut = !wall && footing !== null && from.wall && from.round !== undefined && from.round.turned && from.round.turn !== 0 && out > 0;
+  if (shut) {
+    wall = true;
+    nx = (from.x - ring.x) / out;
+    ny = (from.y - ring.y) / out;
+    if (bounds !== null) {
+      let least = ring.r - bodyR - out;
+      const nearer = (wx: number, wy: number, gap: number): void => {
+        if (gap < least) {
+          least = gap;
+          nx = wx;
+          ny = wy;
+        }
+      };
+      if (bounds.x1 !== null) nearer(1, 0, bounds.x1 - bodyR - from.x);
+      if (bounds.x0 !== null) nearer(-1, 0, from.x - bounds.x0 - bodyR);
+      if (bounds.y1 !== null) nearer(0, 1, bounds.y1 - bodyR - from.y);
+      if (bounds.y0 !== null) nearer(0, -1, from.y - bounds.y0 - bodyR);
+    }
+    u = { x: -ny * turn, y: nx * turn };
+  } else if (wall) {
     // Along the wall: the step at right angles to the wall's way outward.
     const lean = u.y * nx - u.x * ny;
     if (from.wall) {
@@ -759,7 +795,7 @@ export function fleeStep(ring: Ring, bodyR: number, rider: Vec, from: Flight, st
   // rounded, and the turn it keeps round it rides with the flight. It has no goal: the prop is behind it
   // when the way it wishes no longer meets it within the feelers' length.
   const round: Round = from.round ? { of: from.round.of, turn: from.round.turn, turned: from.round.turned } : noRound();
-  const at = roundSolids(footing, ring, bodyR, from, plain, footing.aheadL, round);
+  const at = roundSolids(footing, ring, bodyR, from, plain, footing.aheadL, round, shut);
   if (at === plain) return { x: plain.x, y: plain.y, head: plain.head, turn, wall, round };
   return { x: at.x + 0, y: at.y + 0, head: angleTo(from, at, plain.head) + 0, turn, wall, round };
 }

@@ -1157,6 +1157,17 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const worse = (gate: Vec): number => (runnerGateShut(footing, ring, r, gate) ? 2 : blind(gate) ? 1 : 0);
     own.gate = worse(other) < worse(farthest) ? other : farthest;
     if (fight.open) setOpen(state, ctx, fight, false, tick);
+    /**
+     * PICK (l.542 "If its way to the gate is blocked by a solid block, it steers round it along the wall"
+     * names no word of a prop it was already rounding as it fled): the ride for the gate begins its round
+     * anew. The side kept round a prop is kept for a way (role.ts, steer: the solid's edge, to the kept hand
+     * of the way it wishes), and the gate's way is another: the hand that led it round the prop as it fled
+     * leads it into the wall on the way to the gate, and a round the wall has turned once is not turned
+     * again. MEASURED before it (tests/sim/boss/flee-prop-by-wall.test.ts (D), red first, and
+     * runner-ring.test.ts on LA5.5: with the flight's round kept, row O3339) it stood beside a prop by its
+     * gate until the level ended. To undo: this one line.
+     */
+    own.round = noRound();
     own.attack = '';
     own.phase = 'gate';
     own.from = tick;
