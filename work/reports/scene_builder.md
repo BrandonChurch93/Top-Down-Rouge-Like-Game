@@ -5,6 +5,37 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O593 (3): A SOLID'S MARK FROM A RIDE OF THE RULES, ITS TEST AND ITS STILLS; LOT MJ (the keeper, 9:31 PM; written Friday Dec 11, 2026, 10:01 PM MT)
+
+Branch ridge-still over main c8fa7029 (main at origin is e6621f0f by the prober's word: not fetched, not laid).
+TEST a05a485ba36d8631928e3875466f18cfe37a421e. No failing test stands first: the scene already lists the mark.
+
+- THE MAKER, READ: Sand Ridges, the land rule of LA4 (src/sim/enemies/ridges.ts l.348); an elite of that land lays one too (src/sim/enemies/elites/play.ts l.1465). No stored ride of LA4 lies in replays/.
+- MEASURED tests/scenes/level/ridge-of-the-rules.test.ts (new): 1 of 1; 10425 steps of LA4.1, ridges seen told 9, standing 3; the land rule's 8, another maker's 1.
+- MEASURED 17 files of tests/scenes that read the dev folder or walk folders, each alone, on my list of 122 lines: 17 exit 0, 120 passed, 0 failed. tsc exit 0, 0 lines.
+- MEASURED the still job, ON c8fa7029 WITH a05a485ba36d8631928e3875466f18cfe37a421e, BY THE DEV PAGE (not on e6621f0f): `node src/scenes/level/dev/ridge-still.mjs --windows wide,ipad,phoneSideways,phoneUpright --main c8fa7029`, exit 0, software drawing, seed 1, 16 stills in out/work/scene/ridge (git ignores it), the packs stood at each window with 0 faults, a painter answers the look at each stop:
+  - wide: told at the tick 5046 (hazard 4, Sand Ridges); standing at 16168 (hazard 156, Horn-Toss Fissure, the elite's).
+  - ipad: told 4535 (hazard 11); standing 7235 (hazard 38). Both Sand Ridges.
+  - phoneSideways: told 3889 (hazard 4); standing 4443 (hazard 7). Both Sand Ridges.
+  - phoneUpright: told 3992 (hazard 6); standing 14916 (hazard 122). Both Sand Ridges.
+- NOT RUN: the whole list, the build, the page check. The four stills of the trial before the commit lie in the same folder under the name of c8fa7029.
+- MANIFEST not moved. Stored rides not moved, none stored. No picture written into the tree.
+
+PICKS:
+1. The level is named LA4.1 in the test and the job, as tests/sim/enemies/land-rules-ride.test.ts names it. Undo: find it from the data.
+2. The test rides the bed's rider, the job the dev rider (src/scenes/level/dev/dev.ts, at solidRide). Undo: none needed, no rule reads either.
+3. A still is taken with half the tell or half the stand behind it and the whole shape in the window. Undo: SHARE in ridge-still.mjs.
+4. A dev job and a test, no cure: nothing of the game moved. Undo: none.
+
+WHAT THE STILLS SHOW (working looks, not approved, Partners guard; I judge none): told, a broken bracket of dark bars on the sand where the ridge will rise; standing, a grey stone ridge with the bracket's corners at its ends. The field alone, no HUD.
+
+LOT MJ, one line each (said to the keeper 9:35 PM):
+- O593 (3): this head.
+- O760: under main, tests/scenes/level/lord-figures.test.ts 5 of 5. Left: the stills of the seam and the Queen's figures.
+- O1265: under main, tests/scenes/level/cut-foot-wrapped.test.ts 4 of 4; the cause in the entry of Dec 10, 7:00 AM; my pick no cure.
+- O1282: under main, muzzle.test.ts 3 of 3 (R112, R122), rider-mutation.test.ts 4 of 4 (R120), mark-over.test.ts 4 of 4; left: the frame time on a real card.
+- O534: agent/scene-after-seventh 4d57db0603c52383d15b968788f54e92bbbb4fe9, not under c8fa7029.
+
 ## MAIN 567ee9a4 (THE FIFTH) MERGED UNDER agent/scene-dead (the lead's sc215, sc218; written Friday Dec 11, 2026, 5:44 AM MT)
 
 MERGE 3bcad7c61ab963e4cf369703484cfcfef6ef077c: ONE merge of main 567ee9a466656a93f6da0c69238ac5473a6f54e5 under 530db9a9ee92e91b0ddfba204cc60892c94d81d7 (R164). No knot: git merged src/scenes/level/model.ts alone; no file mended by hand.
