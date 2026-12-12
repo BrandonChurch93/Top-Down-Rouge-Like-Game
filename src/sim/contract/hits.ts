@@ -79,6 +79,33 @@ export function hitKindStrays(event: SimEventBody): boolean {
 }
 
 /**
+ * O235 (the event enemyHit, events.ts; kit/REQUESTS.md R15): what the event carries of the place a KNIGHT'S
+ * blow came from, to be spread into the event by whoever lands the hit: `{ blowFrom }`, a pair of its own
+ * with the request's place, for a hit that names one, whose source is no enemy and that is no tick of a
+ * status; nothing at all for every other. The one reading for every sender, so that none hands the
+ * request's own object on and none tells a foe's place or a tick's by this key. An object of its own on
+ * every asking. It reads the request alone: a hit that names no place gives none, and the reader of the
+ * event reads the knight's place as before.
+ */
+export function hitFromTold(hit: Pick<EnemyHit, 'from' | 'kind' | 'source'>): { blowFrom?: Vec } {
+  if (hit.from === undefined || hit.source === 'enemy' || hit.kind === 'status') return {};
+  return { blowFrom: { x: hit.from.x, y: hit.from.y } };
+}
+
+/**
+ * O235: true when an event enemyHit carries the key `blowFrom` with a place that is none (no pair of
+ * finite numbers; a key that holds nothing), or carries it beside `source: 'enemy'` (a foe's place is the
+ * word `from`) or beside `kind: 'status'` (a tick is no blow). False for an enemyHit without the key and
+ * for every other event. The bed asks it of every event of every ride.
+ */
+export function blowFromStrays(event: SimEventBody): boolean {
+  if (event.type !== 'enemyHit' || !('blowFrom' in event)) return false;
+  if (event.source === 'enemy' || event.kind === 'status') return true;
+  const at = (event as { blowFrom?: unknown }).blowFrom as { x?: unknown; y?: unknown } | null | undefined;
+  return at === null || typeof at !== 'object' || typeof at.x !== 'number' || typeof at.y !== 'number' || !Number.isFinite(at.x) || !Number.isFinite(at.y);
+}
+
+/**
  * O199: the place a mark's or a shot's hit comes from for a body at (x, y), the one reading (the event
  * riderHit's `pos`; BALANCE-feel.md l.252, his flinch is "away from the attacker"). A pair of its own.
  *  - a circle, a ring: its middle (a blast throws him out from its middle; a shot's circle is the shot).

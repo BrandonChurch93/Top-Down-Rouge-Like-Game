@@ -40,7 +40,7 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `maker.ts` | The maker of a mark: `NO_MAKER`, `makerOf` (the one reading of `Hazard.ownerId`), `makerStrays` (the guard) |
 | `director-words.ts` | The words two modules share in a bag: `DIRECTOR_WORDS`, `lessonOf`, `ringGapAt`, `crossingAt`, `promisedBodies`; `CARRY_WORDS`, `carryOf`, `carryBack`; `directorWordsStray` (the guard) |
 | `ground.ts` | Contract 2: which way y grows: `planPoint`, `CLOCKWISE`, `leftOf`, `rightOf` |
-| `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded`. O199: `hitPlace` (where a mark's or a shot's hit on the knight comes from), `riderHitPosStrays` (the guard of `riderHit.pos`) |
+| `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded`. O199: `hitPlace` (where a mark's or a shot's hit on the knight comes from), `riderHitPosStrays` (the guard of `riderHit.pos`). O235: `hitFromTold` (the one reading of the place a knight's blow came from, for the event `enemyHit`), `blowFromStrays` (the guard of `enemyHit.blowFrom`) |
 
 ## What a module is
 
@@ -1607,3 +1607,18 @@ The rule: `kit/addenda/014-the-hierarchs-standard.md`, rule 1: "A fight of the H
 - WHAT MOVES: nothing by the word alone: no state, no hashed key. A table that prints a row for every name of `EVENT_TYPES` gains one row (the bots' tables). The sound's record of every event (`tests/sound/events.ts`, `EVERY_EVENT` and `theRest`) holds the name and one made event of it, two lines laid in this head by the contract's hand on the sound owner's yes (the core math builder's, Dec 11, 2026, 8:21 PM MT; the lead's ct111): without them tsc is red there by one line. It starts no cue today.
 - PICK (the plan names the showing and no word for it): an event, and no key of State for a picture. To undo: the row, its name in `EVENT_TYPES`, the sound's row, the cards' sending.
 - Held by `tests/sim/contract/hold-released.test.ts` (3 tests; the form alone). NOT HELD here: that the cards send it, when, and what the player is shown.
+
+### The place a knight's blow came from: `enemyHit.blowFrom`, `hitFromTold`, `blowFromStrays` (Dec 12, 2026, 11:12 AM MT; the keeper's row O235, the state's part; ASKS N1 of `work/CONTRACT-3-ASKS.md`; rule 24, an additive door by the lead's ct77)
+
+`kit/REQUESTS.md` R15, the effects' painter's ask: "The spark's and the burst's item carry the direction of the blow in `angle` (away from the attacker, as the rider's item does by R9)."
+
+- The fault a player meets: an arrow, a hatchet or a falcon strikes a body from its own side, and the spark flies as if the blow came from where the knight stands; the scene has no other place to read (`src/scenes/level/model.ts`, `blowAngle`, a stand-in since SCENE 16).
+- THE KEY (`events.ts`): `blowFrom?: Vec` on the event `enemyHit`: the request's own place (`EnemyHit.from`, which the weapons fill since contract 2), on a hit whose source is no enemy and that is no tick of a status; a place of the event's own. Absent where the request names none: the reader reads the knight's place, as before. Logged, not hashed.
+- THE WORD OF `from` (R113) stands letter for letter: a foe's blow alone. Two keys, one for each side, so that no reader of `from` moves.
+- THE ONE READING (`hits.ts`): `hitFromTold(hit)` gives `{ blowFrom }` or nothing; a sender spreads it into its event (`...hitFromTold(hit)`) beside `...hitKindTold(hit)` and writes the key in no other way.
+- `blowFromStrays(event)` (`hits.ts`): an `enemyHit` whose `blowFrom` is no pair of finite numbers, or stands beside `source: 'enemy'` or `kind: 'status'`. A row of the bed's `eventFaults`.
+- Who: NOT SENT YET by any sender in this head: the enemies (`src/sim/enemies/index.ts`, the places of `damage`), the boss (`src/sim/boss/index.ts`), the lords (`src/sim/boss/lords/frame.ts`), each in its own rev, on the lead's order. Who reads it: the scene (the spark's `angle`; a burst's from the hit that killed).
+- WHAT MOVES: nothing by the word alone: no state, no hashed key, no event of any ride until a sender spreads it. When one does, every event of a knight's blow with a place gains the key: a test that compares such an event whole, key for key, moves with it.
+- NOT HELD here: the event `enemyKilled` names no place of a blow (N1 asks both); that a sender spreads the reading; the scene's reading.
+- PICK (rule 24): a key of its own and not `from` widened, since R113's sentence says `from` absent on every hit of the knight's and a word is not changed without the lead's yes. To undo: the key, the two functions, the bed's row.
+- Held by `tests/sim/contract/enemy-hit-blow-from.test.ts` (8 tests; red first: 6 of 8 and tsc 10 lines, all in that file).

@@ -109,8 +109,25 @@ export type SimEventBody =
    * (the enemies, the boss, the lords) say it alike; a hit landed with no request carries none. A reader
    * that gives a cue for a blow gives none where the key stands. An event is logged and not hashed: no
    * state and no stored ride moves by it. hitKindStrays (hits.ts) names an event that carries another word.
+   * O235, the state's part (ASKS N1 of work/CONTRACT-3-ASKS.md; the effects' painter's ask by
+   * kit/REQUESTS.md R15: "The spark's and the burst's item carry the direction of the blow"): `blowFrom` is
+   * the place a KNIGHT'S blow came from, on a hit whose source is no enemy and that is a blow: the request's
+   * own word (EnemyHit.from, modules.ts: the place of the body that flew or turned, at the hit; the knight's
+   * place for a cut or a thrust made from him), copied by whoever lands the hit into a place of the event's
+   * own (never the request's object). Absent where the request names no place (a bolt from the sky, a curse,
+   * a hit that fills nothing): a reader then reads the knight's place, as before. Absent on a tick of a
+   * status, which is no blow, and on every hit whose source is an enemy: that blow's place is `from`, whose
+   * word above stands as it stood. Every sender spreads hitFromTold(hit) of hits.ts into its event and
+   * writes the key in no other way; a hit landed with no request carries none. Logged and not hashed, as
+   * the event's every key. blowFromStrays (hits.ts) names an event that carries a place that is none, or
+   * the key beside `source: 'enemy'` or `kind: 'status'`. The scene makes the spark's way from it (atan2
+   * of `pos` less `blowFrom`) where it stands.
+   * PICK (rule 24, an additive door; R113's word says `from` absent on every hit of the knight's, "so no
+   * event of the knight's hits moves", and a word is not changed without the lead's yes): a key of its own
+   * beside `from`. Until a sender spreads the reading no event carries it. To undo: the key, hitFromTold,
+   * blowFromStrays and the bed's row; nothing else moves.
    */
-  | { type: 'enemyHit'; id: number; weapon: DataId | null; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true; from?: Vec; kind?: 'status' }
+  | { type: 'enemyHit'; id: number; weapon: DataId | null; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true; from?: Vec; kind?: 'status'; blowFrom?: Vec }
   /**
    * `credit` (revision 1, the lead's ruling): true for every kill the rider earned, by a weapon or an effect
    * of his, a boss and a boss-owned body included; false only for a removal he did not earn: the field
