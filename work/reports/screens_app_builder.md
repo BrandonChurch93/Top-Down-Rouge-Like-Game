@@ -1,3 +1,21 @@
+## Dec 12, 2026, 12:45 AM MT. O2690: THE MARK LIFTED, on agent/screens-join-8 over 8fcf9460 (tests alone)
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ moves.
+
+- THE FAULT (mine): the cure of O2690, c9024708 (src/app/core.ts), landed beside its `it.fails` and its row of
+  tests/tools/skips.list.ts; the mark should have gone in the sha of the cure. MEASURED before on 9865c834:
+  tests/world/floors/playback-weapon-revealed.test.ts 1 failed of 2, l.119, "Expect test to fail". The landing
+  builder MEASURED the same on the cut 13e37adf.
+- THE CURE: the clause is a plain `it`; its row is out of the kept list, with a LIFTED paragraph before the
+  array. The test is the floors' builder's file and the list the tools builder's: named to both.
+- MEASURED after: that file 2 of 2; tests/tools/skips.test.ts 14 of 14; `node tools/skips.mjs --check` PASS,
+  166 rows; tsc 0. Every other `it.fails` file of the list under tests/app, tests/ui, tests/world, tests/scenes
+  and tests/sim/integration (24 files) ridden once together: 81 expected fail, no "Expect test to fail".
+  In that ride 4 files are red by this seat and not by the head: three of tests/world/effects (no
+  assets-src/fx-*/pieces on a sparse seat) and tests/world/kit/ui_kit.test.ts (public/assets/ui of the seat
+  is not the sources'); none holds a row of mine.
+- NOT RUN: the whole npm test, the quick list, the build, the page checks (no file of src/ moves).
+
 ## TWO RED FILES OF MAIN ON THE JOINED HEAD 5ba1fedb, CURED IN THEIR RIG (tests alone). Dec 11, 2026, 11:28 PM MT (clock read)
 
 Line agent/screens-join-8, ONE commit over 5ba1fedba3566325b667c8ec322bcccfddd82134 (the block under this one, handed in at 9:48 PM and taken for the eighth). No line of src/. src/data/MANIFEST.json and the stored rides: NOT MOVED.
