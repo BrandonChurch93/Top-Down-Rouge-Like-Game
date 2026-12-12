@@ -12,10 +12,11 @@ import { settingNumber, settingWord } from '../../../src/data/settings';
 import { lookFor } from '../../../src/world/index';
 import meta from '../../../src/world/floors/frames.json';
 import { LANDS, paintFloors, paintGround, registerFloors, unregisterFloors } from '../../../src/world/floors/index';
-import { LAYERS, PACK, PART, TILE_L, UNDER, decals, deckOf, floor, keepShare, lotsIn, tiles, type FloorPart } from '../../../src/world/floors/layout';
+import { LAYERS, PACK, PART, TILE_L, UNDER, decals, decalsBy, deckOf, floor, keepShare, lotsIn, tiles, type FloorPart } from '../../../src/world/floors/layout';
 import { BASE_LAY, DECALS, DECK, KEEP, QUIET_TWIN } from '../../../src/world/floors/look';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { READ_MS, SUMS_MS } from './limits';
+import { DECALS_ON_LOTS } from './tufts-were';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const HERE = import.meta.dirname;
@@ -184,6 +185,8 @@ describe('the base: one tile that repeats by itself, laid plainly in one layer, 
 describe('the decals: fixed to the ground, never on the tile\'s grid, thinned first', () => {
   const BIG = 40 * TILE_L;
   const all = decals(0, 0, BIG, BIG, 1);
+  /** Today's row with no kind kept off the lots: what each cell tries for (tufts-were.ts). */
+  const TRIED = decalsBy(DECALS_ON_LOTS, 0, 0, BIG, BIG, 1);
   // A KIND OF LOTS (look.ts, `lots`: the paving since the lead's ruling of Dec 6, 2026, 10:18 AM MT) lays, where a
   // group lay, a lot of that group's pieces: its decal is the lot, at the lot's place and with the lot's box, and
   // its pictures are the lot's pieces about that place (tests/world/floors/lots.test.ts holds the lots themselves).
@@ -320,7 +323,21 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
       const over = overOf(kind);
       // Counted: the decals whose middle lies in the box (those that only reach into it lie in cells outside it).
       const inside = laidOf(kind).filter((d) => Math.abs(d.x) <= BIG / 2 && Math.abs(d.y) <= BIG / 2);
-      const mine = inside.filter((d) => !over.has(`${d.x},${d.y}`)).length;
+      // A kind that keeps off the lots (look.ts, `offLots`; row O3352, the lead's ruling of Dec 12, 2026, 6:11 AM MT):
+      // its share is the share of its cells that TRY for one, read on today's row without that word
+      // (tufts-were.ts, DECALS_ON_LOTS); what the game lays of it is fewer, each one of those, in their order.
+      // THE BOUND IS NOT MOVED (the lead's fb74 of 7:38 AM MT, (3)): the row's share within the same step, asked of
+      // the tries; WHAT IS LAID is held by a clause of its own, tests/world/floors/off-paving-laid.test.ts (the laid
+      // are the tried less exactly those over a picture of paving), and its counts stand in the builder's record.
+      const tried = kind.offLots ? TRIED.filter((d) => kind.frames.includes(nameOf(d)) && Math.abs(d.x) <= BIG / 2 && Math.abs(d.y) <= BIG / 2).map((d) => ({ x: d.x, y: d.y, wide: Math.abs(d.sx), high: d.sy })) : undefined;
+      if (tried !== undefined) {
+        expect(inside.length, kind.name).toBeLessThan(tried.length);
+        expect(inside.length, kind.name).toBeGreaterThan(0);
+        const keys = tried.map((d) => `${d.x},${d.y}`);
+        let at = -1;
+        for (const d of inside) { at = keys.indexOf(`${d.x},${d.y}`, at + 1); expect(at, `${kind.name} at ${d.x}, ${d.y}`).toBeGreaterThanOrEqual(0); }
+      }
+      const mine = (tried ?? inside).filter((d) => !over.has(`${d.x},${d.y}`)).length;
       // A kind that lies in stretches: thick in a share of the larger squares, thin in the others.
       const share = kind.share * (kind.stretchL === undefined ? 1 : (kind.stretchShare ?? 1) + (1 - (kind.stretchShare ?? 1)) * (kind.thin ?? 1));
       expect(mine / cells, kind.name).toBeGreaterThan(share - 0.05);
@@ -492,18 +509,26 @@ describe('a Bridge\'s deck: the paving laid denser between the two walls, by scr
     expect(mine.every((d) => d.rot === 0)).toBe(true);
   });
 
-  it('brings no new take: every frame on the deck is a frame of the field\'s kinds or the quiet twin of one of its paving pieces, and a kind with no row of its own lies as on the field', { timeout: SUMS_MS }, () => {
+  it('brings no new take: every frame on the deck is a frame of the field\'s kinds or the quiet twin of one of its paving pieces, and a kind with no row of its own lies as on the field, but for the kinds that keep off the paving: they keep off the deck', { timeout: SUMS_MS }, () => {
     const known = new Set(DECALS.flatMap((k) => [...k.frames, ...(k.under ?? [])]));
     for (const f of paving.frames) known.add(`${f}${QUIET_TWIN}`);
     for (const kind of Object.values(DECK)) for (const f of [...kind.frames, ...(kind.under ?? [])]) expect(known.has(f), f).toBe(true);
     expect(Object.keys(DECK).every((name) => DECALS.some((k) => k.name === name))).toBe(true);
     // the other kinds (the wear but for the paving's own patches, the stones, the flowers): the same on both
     // (what lies under a group lies at the group's place; under a lot of the field's row, at the lot's)
+    const offLots = new Set(DECALS.filter((k) => k.offLots === true).flatMap((k) => k.frames));
     const other = (all: FloorPart[], lots: { x: number; y: number }[]): string[] => {
       const groups = new Set([...all.filter(isPaving), ...lots].map((d) => `${d.x},${d.y}`));
-      return all.filter((d) => !isPaving(d) && !groups.has(`${d.x},${d.y}`)).map(key).sort();
+      return all.filter((d) => !isPaving(d) && !groups.has(`${d.x},${d.y}`) && !offLots.has(d.frame.slice(PART.length + 1))).map(key).sort();
     };
     expect(other(onDeck, lotsIn(0, 0, LONG, 4 * half, 'high', deck))).toEqual(other(onField, lotsIn(0, 0, LONG, 4 * half, 'high')));
+    // a kind that keeps off the lots (look.ts, `offLots`; row O3352) keeps off the field's lots and, by a Bridge, off
+    // the deck's band (layout.ts, lay; stones-off-deck.test.ts, flowers-off-paving.test.ts), so the two grounds
+    // differ in it; on both it lays nothing that today's row without that word does not lay (tufts-were.ts)
+    const tried = new Set(decalsBy(DECALS_ON_LOTS, 0, 0, LONG, 4 * half, 1).map(key));
+    const kept = (all: FloorPart[]): FloorPart[] => all.filter((d) => offLots.has(d.frame.slice(PART.length + 1)));
+    expect(kept(onField).length).toBeGreaterThan(0);
+    for (const d of [...kept(onDeck), ...kept(onField)]) expect(tried.has(key(d)), key(d)).toBe(true);
   });
 
   it('lays its paving from the quiet twins alone, piece for piece in the field\'s order, and the field lays none of them', { timeout: SUMS_MS }, () => {

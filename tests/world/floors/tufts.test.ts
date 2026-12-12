@@ -10,6 +10,11 @@
 // IT WAS (./tufts-were.ts, built from the game's row: the sizes and the lean left out, the flowers' pictures as they were named),
 // the same cells hold a tuft, nothing but the tufts moves, each tuft keeps its picture's own shape, and none leans
 // further than the row says.
+// SINCE THE CURE OF ROW O3352 (the lead's rulings of Dec 12, 2026, 6:11 AM MT: the small stones keep off the paving,
+// "the stones only taken away", and 7:38 AM MT: "flowers on a slab come off the paving lots by the rule of the
+// stones"; look.ts, `offLots`) the game lays fewer tufts than the rows as they were. The two clauses that hold a row
+// as it was tuft for tuft are held against the game's row WITHOUT that word (ON_LOTS), and a clause of its own holds
+// that the word takes tufts of those kinds away and does nothing else.
 // It is not about the view and lays no bed: boxes of the field in L alone. It types no number of the game: the
 // row's values are read from look.ts; its own bounds are named below.
 import { describe, expect, it } from 'vitest';
@@ -17,7 +22,7 @@ import meta from '../../../src/world/floors/frames.json';
 import { PART, decals, decalsBy, keepShare, type FloorPart } from '../../../src/world/floors/layout';
 import { DECALS, KEEP, type DecalKind } from '../../../src/world/floors/look';
 import { SUMS_MS } from './limits';
-import { DECALS_SIX as SIX, DECALS_WERE as WERE, RULED_IN, RULED_IN_TAKE, TUFT_KINDS } from './tufts-were';
+import { DECALS_ON_LOTS as ON_LOTS, DECALS_SIX as SIX, DECALS_WERE as WERE, RULED_IN, RULED_IN_TAKE, TUFT_KINDS } from './tufts-were';
 
 const SIZES = meta.frames as Readonly<Record<string, { readonly wL: number; readonly hL: number; readonly original: string }>>;
 const short = (frame: string): string => frame.slice(PART.length + 1);
@@ -97,7 +102,7 @@ describe('the tufts not all alike: the cut moved the tufts alone (the game\'s la
       for (const [cx, cy, w, h] of BOXES) {
         const at = `${word} ${cx} ${cy}`;
         const today = decalsBy(WERE, cx, cy, w, h, keepShare(word));      // as it was
-        const offer = decals(cx, cy, w, h, keepShare(word));             // the game's lay
+        const offer = decalsBy(ON_LOTS, cx, cy, w, h, keepShare(word));  // the game's row, the tufts on the paving still (row O3352: ./tufts-were.ts)
         expect(offer.filter((p) => !isTuft(p)), at).toEqual(today.filter((p) => !isTuft(p)));
         // a tuft lies a little elsewhere in its cell by its size, so at the box's very rim one may reach the box and
         // its fellow not: the cells that lie wholly inside the box, a cell in from its rim, are read
@@ -174,7 +179,7 @@ describe('two pictures of tufts more: the second cut changed pictures alone (the
       for (const [cx, cy, w, h] of BOXES) {
         const at = `${word} ${cx} ${cy}`;
         const six = decalsBy(SIX, cx, cy, w, h, keepShare(word));        // between the two cuts
-        const game = decals(cx, cy, w, h, keepShare(word));              // the game's lay
+        const game = decalsBy(ON_LOTS, cx, cy, w, h, keepShare(word));   // the game's row, the tufts on the paving still (row O3352: ./tufts-were.ts)
         expect(game.filter((p) => !isTuft(p)), at).toEqual(six.filter((p) => !isTuft(p)));
         const inside = (p: FloorPart): boolean => {
           const c = kindOf(p).cellL;
@@ -214,6 +219,34 @@ describe('two pictures of tufts more: the second cut changed pictures alone (the
         if (stones >= MANY) for (const f of row) expect(Math.abs(lies.get(f)! / stones - 1 / row.length), `${at} ${f}`).toBeLessThan(NEAR_EVEN);
         if (word === 'high') expect(Math.min(violet, stones), at).toBeGreaterThanOrEqual(MANY);
         expect(another, at).toBeGreaterThan(0);
+      }
+    }
+  });
+});
+
+describe('the small stones and the flowers keep off the paving by being taken away alone (row O3352; look.ts, offLots)', () => {
+  const key = (p: FloorPart): string => `${p.frame}|${p.x}|${p.y}|${p.sx}|${p.sy}|${p.rot}|${p.alpha}`;
+  /** The pictures of the kinds that keep off the paving, by the row's own word. */
+  const OFF = new Set(DECALS.filter((kind) => kind.offLots === true).flatMap((kind) => kind.frames));
+
+  it('the game\'s lay is its row with the tufts on the paving still, part for part and in its order, but for small stones and flowers taken away: none is moved, none is brought, nothing else goes, at every word of quality', { timeout: SUMS_MS }, () => {
+    for (const word of Object.keys(KEEP)) {
+      for (const [cx, cy, w, h] of BOXES) {
+        const at = `${word} ${cx} ${cy}`;
+        const on = decalsBy(ON_LOTS, cx, cy, w, h, keepShare(word));
+        const game = decals(cx, cy, w, h, keepShare(word));
+        // the game's parts are found in the other lay in their order; what is passed over on the way is what was taken
+        const gone: FloorPart[] = [];
+        let i = 0;
+        for (const p of game) {
+          const k = key(p);
+          while (i < on.length && key(on[i]!) !== k) gone.push(on[i++]!);
+          expect(i, `${at}: ${short(p.frame)} at ${p.x}, ${p.y} is in the lay with the stones on the paving`).toBeLessThan(on.length);
+          i++;
+        }
+        while (i < on.length) gone.push(on[i++]!);
+        expect([...new Set(gone.filter((p) => !OFF.has(short(p.frame))).map((p) => short(p.frame)))], `${at}: only tufts of the kinds that keep off the paving are taken`).toEqual([]);
+        if (w >= LARGE) for (const kind of DECALS) if (kind.offLots === true) expect(gone.filter((p) => kind.frames.includes(short(p.frame))).length, `${at}: some ${kind.name} are taken`).toBeGreaterThan(0);
       }
     }
   });

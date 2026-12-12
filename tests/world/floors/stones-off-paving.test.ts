@@ -11,7 +11,7 @@
 // THE FLOWERS WERE NOT ASKED HERE (the pick then: flowers at a slab's edge read as growth). Since the lead's fb74 of
 // Dec 12, 2026, 7:38 AM MT they are, by this same rule: tests/world/floors/flowers-off-paving.test.ts.
 // A WHOLE GROUP THAT IS A LOT BY ITSELF is read as a piece since that hour too (it was not, a slip of this file).
-// RED TODAY: this file stands alone on a red name of its own until its cure; it changes no file of src.
+// RED UNTIL THE CURE: it stood alone on a red name of its own (65731852, 6c7f90cb); it changes no file of src.
 // It is not about the view and lays no bed: boxes of the field in L alone. It types no number of the game: the
 // Courtyard's side is the data's, the lay is layout.ts's, its own boxes are named below.
 import { describe, expect, it } from 'vitest';

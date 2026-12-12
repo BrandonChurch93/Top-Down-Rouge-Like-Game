@@ -20,7 +20,7 @@
 // deck as the field's lots keep off it, one rule and no scatter left in a gap of a paved way. The count over the
 // paving is printed, not asked. A scatter is read where its box lies wholly in the stretch.
 // THE GUARD AS IT STOOD until fb74 ("the deck holds small stones at all", more than none) is turned into (1) and (3).
-// RED TODAY at (2) and (3). It stands alone on a red name. It is not about the view and lays no bed: stretches of the Bridge
+// RED UNTIL THE CURE at (2) and (3), on the red name at 6c7f90cb. It is not about the view and lays no bed: stretches of the Bridge
 // in L. It types no number of the game: the Bridge's width is the data's (bridge_width_L), its stretches are named below.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/settings';

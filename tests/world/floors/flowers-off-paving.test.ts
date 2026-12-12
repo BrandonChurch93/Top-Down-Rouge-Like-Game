@@ -12,7 +12,7 @@
 // deck's row tries flowers at all, the rule takes each of them off, and the deck holds none. A PICK of the floors'
 // builder, put to the lead with its count: one rule for both kinds on a deck (such a kind keeps off the deck as the
 // field's lots keep off it); how many of the tufts tried lie over the deck's paving is printed, not asked.
-// RED TODAY (the red stage of the cure): it stands on the red name. It is not about the view and lays no bed: boxes
+// RED UNTIL THE CURE (it stood red on the red name at 6c7f90cb). It is not about the view and lays no bed: boxes
 // of the field in L alone. It types no number of the game: the Courtyard's side and the Bridge's width are the
 // data's, the lay is layout.ts's, its own boxes are named below.
 import { describe, expect, it } from 'vitest';

@@ -11,7 +11,7 @@
 // THE WALLED COURTYARD IS NOT ASKED HERE: a pillar's foot takes a lot after the stones are settled, and a stone that
 // lay over that lot is not brought back (layout.ts, onLot), so there fewer lie than this sum gives;
 // stones-off-paving.test.ts and flowers-off-paving.test.ts hold the Courtyard.
-// RED TODAY (the red stage of the cure): it stands on the red name. It is not about the view and lays no bed: boxes
+// RED UNTIL THE CURE (it stood red on the red name at 6c7f90cb). It is not about the view and lays no bed: boxes
 // of the field in L alone. It types no number of the game: its own boxes are named below.
 import { describe, expect, it } from 'vitest';
 import { decals, decalsBy, keepShare } from '../../../src/world/floors/layout';
