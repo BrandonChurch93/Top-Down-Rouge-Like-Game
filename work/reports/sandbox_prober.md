@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
-## Dec 12, 2026, 3:22 AM (clock read) MT: THE RIDER'S MEND AT ORIGIN AND ITS FETCHES GIVEN TO FOUR SEATS; A FIFTH SEAT NOT GIVEN ITS DRAW; THE BODIES' PUSH NOT GIVEN, WITH THE LEAD; ELEVEN NAMES READ AT ORIGIN AFTER PUSHES; SEVEN SCRATCH INDEXES GONE ON A LEAVE
+## Dec 12, 2026, 3:22 AM (clock read) MT: THE RIDER'S MEND AT ORIGIN AND ITS FETCHES GIVEN TO FOUR SEATS; A FIFTH SEAT NOT GIVEN ITS DRAW; THE BODIES' PUSH NOT GIVEN, WITH THE LEAD; TEN NAMES READ AT ORIGIN AFTER PUSHES; SEVEN SCRATCH INDEXES GONE ON A LEAVE
 
 ### 1. WHAT STANDS (each line marked; the ledger of section 3 holds the times and the words)
 
@@ -112,7 +112,7 @@ Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=Americ
 - 3:21 AM IN (STATED): E (high): the six role files on c510e027 each alone exit 0 (hit-word 15/15, skylord-entry-marks 5/5, stand-in 18/18, skylord 53/53, warlord 40 passed 1 todo of 41, matriarch 4/4), list md5 fff40fe0; tools/replay.mjs over 23 stored rides alone 3:03 to 3:21 AM, 1,087 s, exit 0, "23 of 23 replays equal"; NO MOVER; 6,902 MB; NOT RUN: Land 5 boss-cards rides, level-7-kiter, npm test, build. Data's (high): the one tree call truncated (51,095 entries); SIX MORE calls without asking (a fault said by him); 76 of 481 lacking ids sized 16,658,520 B, 405 UNKNOWN; added paths 108 of 581 sized 5,134,416 B; df 2,863; 13 calls this stretch.
 - READ BY ME AT ORIGIN 3:22:01 AM: agent/signs-a-blow-place ABSENT; main e6621f0f. MEASURED 3:21 AM: dk-ra HEAD e6621f0f, status 0, write-tree 95fc2be8e1fa79395ca34edbb3b3ce2e09b665d1, 12 lines; no vitest or tsc alive on my seat; my free 11,334 MB.
 - 3:22 AM OUT (clock read 3:22:01): the lead (high: E's lot and my GO; the data's builder's six calls past my line; fr4's lot and the pool 4,821); E (GO c510e027); data's (sum the six, no call; no draw).
-- 3:22 AM at this entry, MEASURED: my seat 11334 MB free; dk-ra detached at e6621f0fdf6f2c4562263d43346b18fddb1ead77 with my 12 lines, status 0, write-tree 95fc2be8e1fa79395ca34edbb3b3ce2e09b665d1, quiet; no test running; THIS STRETCH, BY MY OWN HAND on my seat: ls-remote reads, six compare calls at GitHub (and one read of the API's rate that returned no figures) and mails alone; no fetch, no ride, no laying, nothing removed.
+- 3:22 AM at this entry, MEASURED: my seat 11,334 MB free; dk-ra detached at e6621f0fdf6f2c4562263d43346b18fddb1ead77 with my 12 lines, status 0, write-tree 95fc2be8e1fa79395ca34edbb3b3ce2e09b665d1, quiet; no test running; THIS STRETCH, BY MY OWN HAND on my seat: ls-remote reads, six compare calls at GitHub (and one read of the API's rate that returned no figures) and mails alone; no fetch, no ride, no laying, nothing removed.
 
 ## Dec 12, 2026, 2:59 AM (clock read) MT: pr143 TO pr146 IN FORCE; THE BODIES' MEND AT ORIGIN; A TEST OF MAIN THAT FETCHES BY ITSELF, FOUND BY FLOOR READER 1 AND RULED; THE WORD dangerTest MEASURED AGAINST ITS MAKERS; FOURTEEN NAMES READ AT ORIGIN AFTER PUSHES; A PUSH WITHOUT MY LINE
 
