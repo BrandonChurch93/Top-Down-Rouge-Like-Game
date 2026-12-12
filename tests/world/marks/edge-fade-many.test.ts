@@ -647,7 +647,7 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
    * The straight shapes laid under the cut on the met slices, asked cell by cell. Two cells of one strength that
    * lie over one another by their laps are asked together (a small shape in the lap fits both): their areas summed.
    */
-  const asCells = (below: readonly Under[], cells: readonly Cell[]): void => {
+  const asCells = (below: readonly Under[], cells: readonly Cell[], colour = COLOUR): void => {
     const straight = below.filter((c) => c.shape !== 'sector');
     const group = cells.map((_, j) => j);
     const top = (j: number): number => {
@@ -656,7 +656,7 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
     };
     const fits: (readonly [number, number])[] = [];
     for (const c of straight) {
-      expect(c.colour).toBe(COLOUR);
+      expect(c.colour).toBe(colour);
       expect(['tri', 'box']).toContain(c.shape);
       const corners = cornersOf(c);
       // In a cell: inside its wedge, at its strength, and inside one of the cut's own pieces there.
@@ -927,28 +927,31 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
   });
   describe('row 9: two strokes, the met slices at an end of the piece', () => {
     const PALE = 0xeeeeee;
+    const TOP = 0xcc8844;
     const paleShare = MID / R;
     const paleLaid = recorded((lay) => lay('sector', CX, CY, R, R, ROT, HALF, paleShare));
     const paleSector = (a: number, b: number): CutShape => ({ shape: 'sector', x: CX, y: CY, sx: R, sy: R, rot: way((a + b) / 2), p0: ((b - a) / 2) * STEP, p1: paleShare });
-    const two = (dark: (whole: boolean) => readonly CutShape[], pale: readonly CutShape[], at: number): { calls: Call[]; dark: Under[]; pale: Under[]; A: number; B: number; ends: ReturnType<typeof laid>['ends'] } => {
+    const two = (dark: (whole: boolean) => readonly CutShape[], pale: readonly CutShape[], at: number, top: { share: number; lay: readonly CutShape[] } | null = null): { calls: Call[]; dark: Under[]; pale: Under[]; top: Under[]; A: number; B: number; ends: ReturnType<typeof laid>['ends'] } => {
       const calls: Call[] = [];
       const below: Under[] = [];
       const sink = { add: (...words: unknown[]) => { calls.push(words as unknown as Call); }, picture: () => undefined } as unknown as WorldSink;
       const under = { add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number) => { below.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); }, picture: () => undefined } as unknown as WorldSink;
-      const ground: Ground = { under, of: (l, whole) => (l.p1 === paleShare ? pale : dark(whole)) };
+      const ground: Ground = { under, of: (l, whole) => (top && l.p1 === top.share ? top.lay : l.p1 === paleShare ? pale : dark(whole)) };
+      const strokes: FadeStroke[] = [{ colour: COLOUR, laid: BAND }, { colour: PALE, laid: paleLaid }];
+      if (top) strokes.push({ colour: TOP, laid: recorded((lay) => lay('sector', CX, CY, R, R, ROT, HALF, top.share)) });
       const m = way(at);
       const box: LaidBox = { x0: CX + MID * Math.cos(m) - 0.3, y0: CY + MID * Math.sin(m) - 0.3, x1: CX + MID * Math.cos(m) + 0.3, y1: CY + MID * Math.sin(m) + 0.3 };
-      expect(fadedLine(sink, BAND, [{ colour: COLOUR, laid: BAND }, { colour: PALE, laid: paleLaid }], { boxes: [box], length: LENGTH, pad: PAD, lap: LAP, steps: 3 }, ground)).toBe(true);
+      expect(fadedLine(sink, BAND, strokes, { boxes: [box], length: LENGTH, pad: PAD, lap: LAP, steps: 3 }, ground)).toBe(true);
       const ends = edgeEnds([pieceOf('sector', CX, CY, R, R, ROT, HALF, SHARE)!], [box], LENGTH, PAD)[0]!;
       expect(ends.cut).toHaveLength(1);
-      return { calls, dark: below.filter((c) => c.colour === COLOUR), pale: below.filter((c) => c.colour === PALE), A: ends.cut[0]![0] / MID / STEP, B: ends.cut[0]![1] / MID / STEP, ends };
+      return { calls, dark: below.filter((c) => c.colour === COLOUR), pale: below.filter((c) => c.colour === PALE), top: below.filter((c) => c.colour === TOP), A: ends.cut[0]![0] / MID / STEP, B: ends.cut[0]![1] / MID / STEP, ends };
     };
     const first = (w: boolean): CutShape[] => [...(w ? Array.from({ length: 6 }, (_, j) => chord(j * 1.5, (j + 1) * 1.5, 0.2)) : Array.from({ length: 3 }, (_, j) => chord(j * 3, (j + 1) * 3, 0.19))), sector(9, 32)];
     const last = (w: boolean): CutShape[] => [sector(0, 23), ...(w ? Array.from({ length: 6 }, (_, j) => chord(23 + j * 1.5, 23 + (j + 1) * 1.5, 0.2)) : Array.from({ length: 3 }, (_, j) => chord(23 + j * 3, 23 + (j + 1) * 3, 0.19)))];
     /** The dark stroke's bare part under the pale outer half in a wedge from the step `a` to `b` (row 6): within the pale line's straight side there. */
-    const bare = (a: number, b: number): Line => {
+    const bare = (a: number, b: number, rim = MID): Line => {
       const m = way((a + b) / 2);
-      return [Math.cos(m), Math.sin(m), (MID - PAD - LAP) * Math.cos(((b - a) / 2) * STEP) + Math.cos(m) * CX + Math.sin(m) * CY];
+      return [Math.cos(m), Math.sin(m), (rim - PAD - LAP) * Math.cos(((b - a) / 2) * STEP) + Math.cos(m) * CX + Math.sin(m) * CY];
     };
     /**
      * The test's own count of the dark stroke's cells on the met slices `m0` to `m1`: `only` are the ways where
@@ -956,7 +959,7 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
      * between, in wedges a step wide at the most; each part a lap over the next, and a lap out at a fade's
      * strong end or a sector of the ground's, NONE AT THE PIECE'S OWN END. Its fades: three flat steps each, bare.
      */
-    const cellsOfTwo = (got: ReturnType<typeof two>, lay: (whole: boolean) => readonly CutShape[], m0: number, m1: number, only: readonly (readonly [number, number])[]): Cell[] => {
+    const cellsOfTwo = (got: ReturnType<typeof two>, lay: (whole: boolean) => readonly CutShape[], m0: number, m1: number, only: readonly (readonly [number, number])[], rim = MID): Cell[] => {
       const whole = lay(true).filter((q) => q.shape === 'box');
       const side = lay(false).filter((q) => q.shape === 'box');
       const cells: Cell[] = [];
@@ -969,7 +972,7 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
           for (let j = 0; j < n; j++) {
             const a = u + ((v - u) * j) / n;
             const b = u + ((v - u) * (j + 1)) / n;
-            cells.push({ lines: [...wedge(way(a), way(b), out(a), out(b)), bare(a, b)], alpha: 1, of: whole, name: `bare from ${a} to ${b}` });
+            cells.push({ lines: [...wedge(way(a), way(b), out(a), out(b)), bare(a, b, rim)], alpha: 1, of: whole, name: `bare from ${a} to ${b}` });
           }
         };
         let from = lo;
@@ -992,7 +995,7 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
         for (let q = 0; q < 3; q++) {
           const a = a0 + ((a1 - a0) * q) / 3;
           const b = a0 + ((a1 - a0) * (q + 1)) / 3;
-          cells.push({ lines: [...wedge(way(a), way(b), 0, 0), bare(a, b)], alpha: r.at + ((r.end - r.at) * (q + 0.5)) / 3, of: side, name: `step ${q + 1} of the fade from ${a0}` });
+          cells.push({ lines: [...wedge(way(a), way(b), 0, 0), bare(a, b, rim)], alpha: r.at + ((r.end - r.at) * (q + 0.5)) / 3, of: side, name: `step ${q + 1} of the fade from ${a0}` });
         }
       }
       return cells;
@@ -1052,6 +1055,44 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
       expect(names(cells)).toBe('whole bare bare whole');
       asCells(got.dark, cells);
       expect(got.pale).toContainEqual({ ...chord(31.7, 32, 0.1), colour: PALE, alpha: 1 });
+    });
+    // ROW 10. `met`'s `dry`: "the ways where it may lie WHOLE ... `dry`: ..." a stroke is asked where it lies whole
+    // for the stroke under it, and nothing of it is laid by that asking.
+    const paleChords = Array.from({ length: 6 }, (_, j) => chord(j * 1.5, (j + 1) * 1.5, 0.1));
+    it('row 10: the pale stroke on the same met slices as the dark one: both whole there, a lap out at the fades\' strong ends alone, and the pale one laid ONCE (asked for the dark one, it lays nothing)', () => {
+      const got = two(first, [...paleChords, paleSector(9, 32)], 4);
+      asCells(got.dark, cellsOfTwo(got, first, 0, 9, [[0, 32]]));
+      const cells: Cell[] = [
+        { lines: wedge(way(0), way(got.A), 0, LAP), alpha: 1, of: paleChords, name: 'the pale stroke whole before the box' },
+        { lines: wedge(way(got.B), way(9), LAP, LAP), alpha: 1, of: paleChords, name: 'the pale stroke whole beyond the box' },
+      ];
+      const whole = got.pale.filter((c) => c.shape !== 'sector' && c.alpha === 1);
+      expect(whole.length).toBeGreaterThan(2);
+      asCells(whole, cells, PALE);
+      expect(got.pale.filter((c) => c.shape === 'sector')).toEqual([{ ...paleSector(9, 32), colour: PALE, alpha: 1 }]);
+    });
+
+    it('row 10: three strokes, the middle one wholly under the top one: it lies whole where the top one does and NOWHERE else (nothing of it is bare), no fade of it; the dark one whole where the middle one lies whole', () => {
+      // The top stroke: the ring's outer 0.14 (its inner rim clear of the middle one's by more than a quarter of the narrowest stroke: two sides so near are one), one sector on the ring's own corners; the middle one its outer 0.1, straight pieces over the first nine steps.
+      const topShare = (R - 0.14) / R;
+      const topSector = (a: number, b: number): CutShape => ({ ...paleSector(a, b), p1: topShare });
+      const got = two(first, [...paleChords, paleSector(9, 32)], 3.4, { share: topShare, lay: [topSector(0, 32)] });
+      // The scene, checked: the first stretch holds one step of the top sector alone, the second begins before its sixth corner.
+      expect(got.A).toBeGreaterThan(1.1);
+      expect(got.A).toBeLessThan(1.9);
+      expect(got.B).toBeGreaterThan(5.1);
+      expect(got.B).toBeLessThan(5.9);
+      expect(got.top.filter((c) => c.shape === 'sector')).toEqual([{ ...topSector(6, 32), colour: TOP, alpha: 1 }]);
+      // The middle stroke: under the cut, its straight pieces from the step 6 to 9 at the whole strength, and nothing else straight.
+      const middle = got.pale.filter((c) => c.shape !== 'sector');
+      expect(middle.length).toBeGreaterThan(0);
+      expect(middle.every((c) => c.alpha === 1)).toBe(true);
+      asCells(middle, [{ lines: wedge(way(6), way(9), LAP, LAP), alpha: 1, of: paleChords, name: 'the middle stroke whole from 6 to 9' }], PALE);
+      expect(got.calls.filter((c) => c[6] === PALE)).toEqual([]);
+      // The dark stroke: bare under the top one's rim from the piece's end and to the step 6, whole from there.
+      const cells = cellsOfTwo(got, first, 0, 9, [[6, 32]], R - 0.14);
+      expect(names(cells)).toBe('bare bare bare whole');
+      asCells(got.dark, cells);
     });
   });
 });
