@@ -162,6 +162,14 @@ export interface RunFacts {
    * third screens helper's YES of Dec 9, 2026, 3:47 AM MT).
    */
   foundFrom?: number;
+  /**
+   * THE LOOKS THE SAVE WEARS AS THE RIDE BEGINS (row O3262; game-plan/GAME-PLAN-exact-rules.md l.29, B5: "Use
+   * the equipped cosmetic Card Frame even in a mixed hand"): the save's own record of them, a kind to the data
+   * id worn (src/app/save/account.ts `Account.look`), as the app holds it on the ride's first step. Absent: the
+   * app holds no save (a test's core, a still's page), and nothing is worn. Read by the hand's binder for the
+   * name of the Card Frame on its cards (src/ui/binders/level_up.ts `wearFrame`); by nothing else.
+   */
+  look?: Readonly<Record<string, string>>;
 }
 export type RunUiFacts = RunUi & RunFacts;
 

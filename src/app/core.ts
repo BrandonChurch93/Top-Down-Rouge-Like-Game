@@ -914,6 +914,8 @@ export function createCore(options: CoreOptions): Core {
     const fresh: RunUiFacts = freshRunUi();
     fresh.lessonsSeen = lessonsSeen();
     if (!playback) fresh.lesson = lessonFacts();
+    // THE LOOKS THE SAVE WEARS (row O3262; src/ui/run-moments.ts `RunFacts.look`): its record, for the hand's binder.
+    if (saves !== null) fresh.look = saves.account().look;
     return fresh;
   }
   /** The lesson whose screen the flow answers on a state: the one due, where no other screen stands over it. */
