@@ -152,18 +152,26 @@ function engine(budget?: SoundBudget) {
     const own = context.gains.indexOf(first as FakeGain) >= BUSES ? (first as FakeGain) : undefined;
     return { rate: source.playbackRate.value, own: own?.gain.value, into: own ? own.to[0] : first };
   };
-  /** One voice of a cue, well after the one before; it has played out when it is read. */
+  /**
+   * One firing of a cue, well after the one before: its voice, which has played out when it is read. A cue that
+   * beats (the engine's budget hands it times: the warning drum, the day the data holds its two names;
+   * tests/sound/warning-drum.test.ts) gets a voice for each of its times and no other; each is started alike,
+   * and the first is read.
+   */
   const voice = (cue: string, low = false): Heard => {
     context.currentTime += LONG_S;
     const before = context.sources.length;
     const started = isLoop(cue) ? sound.fire(cue) : sound.fire(cue, low);
     expect(started, cue).toBe(true);
-    expect(context.sources.length, cue).toBe(before + ONE);
-    const source = context.sources.at(-1)!;
-    expect(source.to.length, cue).toBe(ONE);
+    const beats = sound.budget.beatsAtS?.[cue]?.length ?? ONE;
+    expect(context.sources.length, cue).toBe(before + beats);
+    const got = context.sources.slice(before);
+    for (const source of got) expect(source.to.length, cue).toBe(ONE);
     if (isLoop(cue)) sound.stop(cue);
-    else source.onended?.(undefined as never);
-    return read(source);
+    else for (const source of got) source.onended?.(undefined as never);
+    const [first, ...rest] = got.map(read);
+    for (const heard of rest) expect(heard, cue).toEqual(first);
+    return first!;
   };
   const voices = (cue: string, low = false): Heard[] => Array.from({ length: VOICES }, () => voice(cue, low));
   return { sound, context, sfx, music, voice, voices };
