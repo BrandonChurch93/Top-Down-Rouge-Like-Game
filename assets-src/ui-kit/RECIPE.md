@@ -2,6 +2,16 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 183, THE RULE OF THE TITLE'S RIDER HELD CLAUSE BY CLAUSE WITH NO BROWSER: NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (the keeper's O1615, Dec 12, 2026)
+
+WHAT. `tests/world/kit/rider_foot.mjs` is the rule by which a still is read for row O1615 (his paint, his place, what is read of a cell: `STEP`, `paintOf`, `grown`, `placeOf`, `readFoot`). It reads no file and starts no browser. It was written inside `tests/world/kit/ui_kit.lot_O1615.test.ts` (KIT 170, 171, below) and is moved out letter for letter; the lot's test reads its stills by it and asserts what it asserted. Nothing generated, no take, no model, nothing under public/.
+
+HELD BY `tests/world/kit/ui_kit.rider_foot.test.ts`: nine tests on stills made in the file (a painting, the rider as a block of paint, a button), under a second: his paint is found by the step; he stands; lifted off his pin he hangs, and a button where his last rows stood does not hide the lift; the pin itself lifted on the Title hangs; cut off with nothing lifted he hangs by the px left bare; a button over his last rows on his pin is covered and passes (his paint up to the reach aside is still on his pin; what is missing of him over his foot is not asked); a button that does not reach across; a foot on the ground or under it does not ask the pin; and the two things the rule cannot see, held as they are so that they are not forgotten. It is in the kit's quick list.
+
+WHO CHANGES THE RULE changes `rider_foot.mjs`, runs the quick test first (a second), and then the lot's test once alone (half an hour, named to K1 first): the quick test holds the rule, the lot's test holds what the game draws by it. Nine changes of the rule by hand were each caught by the quick test (`red/KIT 183 a caught change, B1 ... put back.txt` and its eight mates): the step; off his pin; bare under him; the lifted pin; the reach to his foot; his place not grown; "under his foot"; "of his place"; grown one px too far.
+
+NOT CLAIMED. The stills of the quick test are blocks: they prove what the rule says of a paint, not what the game paints. The two things the rule cannot see (KIT 171, below) stay not cured: a stray px that differs by more than the step under a lifted rider is read as his foot; a px drawn over him in the very colour of the painting is read as bare.
+
 ## KIT 182, THE WAITING ROWS OF THE LAY TEST COUNTED CELL BY CELL; ROW (s) READ ON THE FIGURE'S OWN ROWS; A WAITING ROW MAY NOT GROW WORSE UNSEEN: NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (the keeper's O1794, Dec 12, 2026)
 
 WHAT. Two files of tests/world/kit and records; nothing generated, no take, no model, nothing under public/.

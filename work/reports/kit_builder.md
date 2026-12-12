@@ -5,6 +5,83 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 183: THE KEEPER'S ROW O1615, THE RULE OF THE TITLE'S RIDER HELD CLAUSE BY CLAUSE BY A TEST WITH NO BROWSER (three clauses of it were never proved); THE SEVEN FILES THAT DRAW, EACH RIDDEN ALONE ON KIT 182's HEAD (written Dec 12, 2026, 10:16 AM MT, clock read)
+
+THE ORDER: the lead's kt89 ("your open rows on the keepers page in your own order, the failing test first"). My order was O1794 (KIT 182), then O1615. The keeper's lot of 8:54 AM MT (his page rev 310): of O1615 "NOTHING to build" beyond the landing of the changed test; he asked whether the rule of cf420219 tells covered from hanging, and a measure at Text 125 and 150. K1's lines: 8:53:24 AM (the seven rides, each alone, each after the line of the one before), 9:35:27 AM (KIT 183 (a) to (d) as named), 9:43:26 AM (the ride on the turned tree).
+
+THE LINE: `agent/world-kit-page-strips`, over KIT 182's `3314279f1787fee1b45ec63cac0c48cbf0ef05f2` (it holds main `e6621f0f`; no join made). TWO COMMITS over it, both by hand, no maker: the first, THE RULE AND ITS TEST ("KIT 183: the rule of the Title's rider (O1615) held clause by clause by a test with no browser": the module, its test, the lot's test turned, the nine outputs of the caught changes), and the commit that holds this block, THE RECORD (RECIPE.md, this file), no code. The hand-in is the full sha of the second, by mail.
+
+THE SEVEN RIDES ON 3314279f (MEASURED; each alone by the watcher's script, `--fsModuleCache=false`, the watcher at 2,400 MB, chrome 0 and vite 0 before and after, status 0 lines after, `out/work/tests` empty after; these are the files KIT 182 named NOT RUN):
+| | file of tests/world/kit | from, to (AM MT) | exit | tests | lowest free disk |
+|---|---|---|---|---|---|
+| 1 | ui_kit.lot_O1615.test.ts | 8:53:30 to 9:23:01 | 0 | 4 passed (4), 1,767.12 s | 3,764 MB |
+| 2 | ui_kit.lot_O1794.test.ts | 9:23:47 to 9:25:39 | 0 | 9 passed, 1 expected fail (10) | 5,019 MB |
+| 3 | ui_kit.lot_O1921.test.ts | 9:26:02 to 9:28:05 | 0 | 5 passed (5) | 5,007 MB |
+| 4 | ui_kit.lot_O1922.test.ts | 9:28:23 to 9:32:21 | 0 | 4 passed (4) | 4,962 MB |
+| 5 | ui_kit.stills_alone.test.ts | 9:32:34 to 9:33:11 | 0 | 1 passed (1) | 5,047 MB |
+| 6 | ui_kit.stills_turn.test.ts | 9:33:23 to 9:33:26 | 0 | 5 passed (5), 641 ms | 5,070 MB |
+| 7 | ui_kit.stills_end.test.ts | 9:33:45 to 9:34:02 | 0 | 2 passed (2) | 5,060 MB |
+MY WRONG NAMING, said to K1 at 9:33 AM: `ui_kit.stills_turn.test.ts` starts no browser on this head (its five tests take 260 ms); I had named it among the files that start the tool. NOT RIDDEN in this round: `ui_kit.page_strips.test.ts` (last ridden for KIT 181).
+
+O1615 AS RIDE 1 READ IT (the same four figures as Dec 11 on 749b00a6): 487 cells, 422 stand, 40 covered, 0 HANG, 25 unseen.
+| Text | wide | iPad | upright phone | sideways phone |
+|---|---|---|---|---|
+| as the page opens | 42 cells: 39 stand, 3 unseen | 42: 37 stand, 5 unseen | 40: 20 stand, 14 covered, 6 unseen | 43: 43 stand |
+| 125 | 42: 37 stand, 5 unseen | 42: 42 stand | 34: 20 stand, 11 covered, 3 unseen | 43: 43 stand |
+| 150 | 42: 42 stand | 42: 37 stand, 5 covered | 32: 19 stand, 10 covered, 3 unseen | 43: 43 stand |
+So at Text 125 and 150 no cell hangs (the keeper's question; mailed to him 9:23 AM). The 35 covered cells of the upright phone lie under `level_select`, the 5 of the iPad at Text 150 under `menu.resume.resume` (and `menu.abandon.action`).
+
+WHAT WAS NOT PROVED (KIT 171's record said so; said again to the keeper at 8:59 AM). The lot's test proves in every run that his paint on the Title stands and that the same paint moved up hangs; a stand-in in src proved on Dec 11 that a lift on every screen but the Title hangs (361 cells). Never proved: (1) a lift of the pin on the Title itself; (2) a rider cut off with nothing lifted; (3) that a button over his hooves is read as covered by the rule and not by the luck of today's stills. Each needs a still the game does not draw, and a ride of half an hour.
+
+WHAT IS BUILT (my pick by rule 24; two new files and one turned, all in tests/world/kit).
+- `tests/world/kit/rider_foot.mjs` (new, 97 lines): the rule, moved out of the lot's test LETTER FOR LETTER: `STEP`, `bytesOf`, `paintOf` (the body of the test's `seenIn`), `grown`, `placeOf` (the object the test built at its l.263), `readFoot` (the body of the test's `read`, the reach handed in). It reads no file and starts no browser.
+- `tests/world/kit/ui_kit.lot_O1615.test.ts` (turned, numstat 9 56): the four bodies leave for an import of the module; `seenIn` hands the two stills to `paintOf` and puts the cell's name before the error of two sizes, as before. NO ASSERTION IS TAKEN AWAY AND NONE IS CHANGED: no line with `expect` is in the diff.
+- `tests/world/kit/ui_kit.rider_foot.test.ts` (new, nine tests, no browser, no file read, under a second): stills made in the file, 48 x 80 px: a painting whose every px has its own colour, the rider as a block of paint, a button as a plate. No number of the game: the reach is `WITHIN_PX` of lay_measure.mjs, the step the module's.
+
+| test | what it holds | proves what was not proved |
+|---|---|---|
+| finds his paint | the px that differ by MORE than the step, the box, his foot; a px off by the step alone is not his; two sizes refused | |
+| HE STANDS | as the Title draws him; and with his foot up to the reach over the place | |
+| HE HANGS, LIFTED OFF HIS PIN | moved up by one px more than the reach; and the same with a button where his last rows stood (no px bare, he hangs by his pin alone) | kt82, "it must still turn red when he is lifted off his pin", without a stand-in in src |
+| HE HANGS, THE PIN ITSELF LIFTED | the Title draws him too high: no px off his place, none bare, and he hangs; a button over his last rows does not make it covered | (1) |
+| HE HANGS, CUT OFF | his last rows not drawn, the painting shows: the bare px are counted to the px | (2) |
+| HE IS COVERED AND STANDS | a button over his last rows on his pin; his paint up to the reach aside is on his pin still; what is missing of him OVER his foot is not asked | (3) |
+| A BUTTON THAT DOES NOT REACH ACROSS HIM | he stands by the rest of his last rows; cut off beside it, he hangs by the px left bare | |
+| HIS FOOT ON THE GROUND OR UNDER IT | the pin is not asked; how far under is told | |
+| WHAT THE RULE CANNOT SEE | the two limits KIT 171 named, held as they are | |
+
+THE REDS (no red commit: the rule does not change, so the proof that the test holds it is NINE CAUGHT CHANGES, each one line of rider_foot.mjs turned by hand, the new test alone, exit 1, the line put back, md5 5a2457d3 read after each; 9:36 AM MT). Outputs: `assets-src/ui-kit/red/KIT 183 a caught change, B<n> <what>, put back.txt`.
+| | the line turned | failed of 9 | first caught at |
+|---|---|---|---|
+| B1 | `> step` made `>= step` | 1 | l.87 |
+| B2 | `off > 0` dropped from `hangs` | 1 | l.111 (the lift behind a button) |
+| B3 | `bare > 0` dropped | 3 | l.131 (the cut-off rider), l.157, l.176 |
+| B4 | `at - place.foot > within` dropped | 1 | l.119 (the pin itself lifted) |
+| B5 | `over > within` made `over >= within` | 1 | l.97 |
+| B6 | his place grown by nothing | 1 | l.141 (74 px off his place) |
+| B7 | `i < under` dropped | 1 | l.141 (74 px called bare over his foot) |
+| B8 | `place.mask[i] !== 1` dropped | 7 | l.95 (HE STANDS), l.109, 118, 130, 137, 156, 176 |
+| B9 | his place grown one px too far | 2 | l.103 (the lift, `off` 0), l.162 |
+None was not caught.
+
+MEASURED ON THE TURNED TREE over 3314279f, each alone, `--fsModuleCache=false`:
+- `tests/world/kit/ui_kit.rider_foot.test.ts` alone, 9:37:04 AM MT: exit 0, 1 file, 9 passed (9).
+- `tsc --noEmit` alone, 9:37:09 to 9:37:29 AM MT: exit 0.
+- the kit's quick list, 68 files (the 67 of KIT 182 and the new one; it holds tests/engine-math.test.ts and tests/no-clock.test.ts, and neither ui_kit.lay nor ui_kit.lot_O1615), 9:37:38 to 9:40:11 AM MT: exit 0, 68 files passed, 457 passed, 3 expected fail (460), 150.13 s, lowest free disk 5,036 MB.
+- the seven checks, 9:40 to 9:42 AM MT, each exit 0: `ui_kit.mjs --check` ("ui kit: 269 parts on 272 pictures, 7 by code, 0 lacking, 277 files, 29308191 bytes, whole"), `ui_kit.trim.mjs --check`, `ui_kit.base_table.mjs --check` ("base table: 135 files, 57849604 bytes loaded, whole"), `ui_kit.lossless.mjs --check` ("113 WebP, each px for px its PNG, whole"), `ui_kit.strips.mjs --check` ("2 packs, each unpacked px for px its whole picture, whole"), `owed/make.py --check` ("owed icons: whole"), `tools/skips.mjs --check` ("skips: PASS").
+- `tests/world/kit/ui_kit.lot_O1615.test.ts` alone, AFTER THE MOVE (the watcher at 2,400 MB, chrome 0 and vite 0 before and after, nothing touched in the clone while it rode): 9:43:32 to 10:12:07 AM MT, exit 0, 1 file, 4 passed (4), 1,713.17 s, lowest free disk 3,764 MB. 487 cells: 422 stand, 40 covered, 0 HANG, 25 unseen. THE 56 LINES THE TEST PRINTS (4 of his place, 12 of the counts, 40 covered cells with his rows, his foot and what is drawn over him) ARE BYTE FOR BYTE THOSE OF RIDE 1 BEFORE THE MOVE (`cmp`: the same).
+- `npm run marks` alone, 10:12:42 to 10:15:57 AM MT, exit 0, its last line: "marks: PASS  1249 pictures read of this tree (1216 named by a row of ASSETS.md, 33 with no row); 1 typeface named by a row; 1 licence text beside a font held by sha256; 1057 with a block, 192 with none, 0 not read; the refused model: `seedream_5` (ByteDance (BytePlus Pte. Ltd.)); 435 files under public/assets/, 0 pictures that ship from elsewhere, 435 traced to marked originals or to code; 0 faults; record: out/work/marks/marks.json". It moved no tracked path (status the same before and after). K1's word on it (10:14 AM): I named it and began it in one mail; a run is named, his line comes, then it begins.
+
+NOT RUN, by name: the whole `npm test`; `npm run build`; the 151 readers of the register and the focus list (no row of the register, no picture and no file of public/ moves); on the turned tree: `ui_kit.lay.test.ts`, `ui_kit.lot_O1794`, `ui_kit.lot_O1921`, `ui_kit.lot_O1922`, `ui_kit.stills_alone`, `ui_kit.stills_turn`, `ui_kit.stills_end` (each ridden on 3314279f above or for KIT 182, and none of them reads a file this KIT turns), `ui_kit.page_strips`; `tests/ui/carry.test.ts`, `tests/ui/carried-blanks.test.ts` (pr145); nothing on plain main. KNOWN RED ON THIS LINE, not of this hand-in: `tests/doorways/one-window.test.ts` l.212, for want of the picture record alone (kt92). `src/data/MANIFEST.json` and no ride's hash moves.
+
+THE SECOND SCREENS' HELPER'S ASK (9:12 AM MT) AND MY ANSWER (9:15 AM): `tests/doorways/rights.test.ts:22` is red on his tree for the three `bar.bestlord.track` pictures, whose original has no row of ASSETS.md there. THE ROW IS MINE AND WRITTEN: ASSETS.md l.1219, laid by `d0fd67bcf1468bea7c68db48d9325964ce1a1c5c` (KIT 171, ASSETS.md alone, eleven rows). MEASURED by reads of trees: that commit is an ancestor of 83099091, of 6e9057fd (`agent/world-kit-joins`) and of 94804c03; main e6621f0f holds neither the pictures nor the row. His tree holds the pack of KIT 152 and not that commit. Which kit head he joins is the lead's. NOT RUN by me: the rights test on any head. His other news, STATED by him: head ca0f2639 on `agent/screens-2-o1789`, 396 new carried forms; `isRing(moment)` reads the moment by `roadOf` (my bind in ui_kit.defeat_look.test.ts waits for his head under main).
+
+TO THE KEEPER (8:59 AM and 9:23 AM MT), my fifteen rows: none is "build not begun". Built, with their heads: O1401 (080ea1c3, 6e9057fd), O1615 (cf420219, and this KIT), O1982 (fb5f975f), O2051 (e35382ff), O2862 (under main since 8d5ac29f), O3308 (c4a9bbf8), and in part O1794 (3314279f) and O3095 (94804c03). A look alone: O1651, O1924. Waiting on a named seat: O1425 and O2470 (Brandon), O1755 (a seat that lays one), O2616 (the sheets' builder), O2977 (the lead, then the second screens' helper).
+
+MY SLIP, said to K1 at once (8:48 AM MT): one `git grep` typed on a tree while reading for C3 of KIT 182; nothing was drawn from the remote; a line of a file is read by `rg` on the worktree.
+
+SCRATCH: /tmp/k183/ (the two drafts, lot.new.ts, caught.py, quick.txt, tsc.txt, kit68.txt, checks.txt, o1615k.txt, list.kit68.txt), /tmp/k181/ (the seven rides' logs, ride.sh). Free disk 5,070 MB before, 5,069 MB after.
+
 ## KIT 182: THE KEEPER'S ROW O1794, THE TWELVE WAITING ROWS OF THE LAY TEST COUNTED CELL BY CELL AND SORTED BY WHOSE CURE; ROW (s) HELD (the measure turned to the figure's own rows, MY RULING BY RULE 24, THE LEAD'S TO JUDGE); A WAITING ROW MAY NOT GROW WORSE UNSEEN (written Dec 12, 2026, 8:47 AM MT, clock read)
 
 THE ORDER: the lead's kt89 ("your open rows on the keepers page in your own order, the failing test first"). My order: O1794, then O1615. His kt91 (4), 8:13 AM MT: "KIT 182, THE TURN OF THE MEASURE OF ROW (s): I judge it at your hand-in: name there the old reading and the new, the failing test first, and that no assertion is taken away."
