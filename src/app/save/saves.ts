@@ -617,10 +617,17 @@ export function createSaves(options: SavesOptions): Saves {
    * that account names. Read as a launch reads them; nothing is written.
    * PICK (exact-rules l.131, H7, names no way to tell "changed"): by the body of each record, letter for
    * letter, and not by its count: a taking gives a record another count and the same body.
+   * AN ACCOUNT THAT DOES NOT READ WHOLE (the keeper's row O3130; tests/app/save/retry-over-torn.test.ts): a
+   * store that now holds such a text and no whole record, on a page that did not launch on it
+   * (`accountTorn`), has changed: a launch reads that account invalid, and "Invalid or future-version local
+   * data is not auto-replaced" (H9, l.135). So neither the taking nor memory is written over it by a Retry;
+   * the return (`open`) reads it, with its view, its export and its explicit reset. A page that launched on
+   * it goes as before: held until the player's reset, which then writes.
    */
   async function movedSince(): Promise<boolean> {
     const holder = await door.read(KEY.claim);
     const found = await accountShown(holder);
+    if (found.kept === null && found.torn && !accountTorn) return true;
     if ((found.kept === null ? null : found.kept.body) !== (accountKept === null ? null : accountKept.body)) return true;
     // PICK (exact-rules l.131, H7, with addendum 015, rule 8): the ride that account names, as a taking
     // asks for it (`seize`): a record of another ride that lies beside it is no change of the profile.
@@ -736,6 +743,11 @@ export function createSaves(options: SavesOptions): Saves {
   let held = false;
   let unread: Json | undefined;
   let accountKept: Kept | null = null;
+  /**
+   * The store held an account that did not read whole, and no whole one, when this page last read it
+   * (`readStore`): the page launched on it, and it is the player's to reset from there (H9, l.135).
+   */
+  let accountTorn = false;
   let runKept: Kept | null = null;
   /** What memory holds and the store does not yet. */
   let accountDirty = false;
@@ -1049,6 +1061,7 @@ export function createSaves(options: SavesOptions): Saves {
     held = false;
     unread = undefined;
     accountKept = null;
+    accountTorn = false;
     runKept = null;
     accountDirty = false;
     runPending = null;
@@ -1075,6 +1088,7 @@ export function createSaves(options: SavesOptions): Saves {
       const holder = tabs === undefined ? token : named;
       const found = await accountShown(holder);
       accountKept = found.kept;
+      accountTorn = found.kept === null && found.torn;
       if (found.kept === null) {
         local = found.torn ? 'invalid' : 'new';
       } else {
