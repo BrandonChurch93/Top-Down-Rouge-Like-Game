@@ -35,6 +35,12 @@ export interface SoundBudget {
   gemTicksPerS?: number;
   /** "About three mount effects sound at once" (l.170): how many. */
   mountEffects?: number;
+  /** "play at a random rate between 0.94 and 1.06" (l.136): the lower bound of the rate of a voice that varies. */
+  rateMin?: number;
+  /** The upper bound of that rate (l.136). With one bound alone no rate varies. */
+  rateMax?: number;
+  /** "and within about 2 dB of loudness" (l.136): how many decibels the loudness of a voice that varies may lie from its own. */
+  loudnessDb?: number;
 }
 
 /**
@@ -55,14 +61,19 @@ export const BUDGET_NAMES = {
   onceWindowS: 'sound_attack_once_window_s',
   gemTicksPerS: 'sound_gem_ticks_per_s_max',
   mountEffects: 'sound_mount_effects_max',
+  rateMin: 'sound_varied_rate_min',
+  rateMax: 'sound_varied_rate_max',
+  loudnessDb: 'sound_varied_loudness_dB',
 } as const satisfies Record<keyof SoundBudget, ProseValueName>;
 
 /**
  * The values of the plan for the sound that no rule of the sound reads yet: the fade of the sounds of skipped
  * Moments (l.1543) waits until a skip is told to the engine as a skip (src/sound/engine.ts ends a loop, and cuts a
- * cue played once, with no word of why).
+ * cue played once, with no word of why); the three of the music's drop (l.187, l.188: under a warning and the
+ * level-up hand, its second to recover, on the Pause) wait for the piece that lowers the music, the next after
+ * the varied voices (the lead's order of Dec 12, 2026, Q7).
  */
-export const BUDGET_WAITS: readonly ProseValueName[] = ['sound_skipped_fade_ms'];
+export const BUDGET_WAITS: readonly ProseValueName[] = ['sound_skipped_fade_ms', 'sound_music_drop_dB', 'sound_music_drop_recover_s', 'sound_music_pause_drop_dB'];
 
 /** The milliseconds of a second: a unit, not a number of the game. */
 const MS_PER_S = 1000;

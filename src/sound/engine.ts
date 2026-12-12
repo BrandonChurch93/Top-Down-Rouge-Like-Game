@@ -17,6 +17,7 @@ import { isCut } from './cuts';
 import { ELITE_RATE } from './elite';
 import { Loops, isLoop } from './loops';
 import type { Stoppable } from './loops';
+import { Varier } from './vary';
 
 /** The faces of Web Audio the engine uses. An AudioContext, a GainNode and an AudioBufferSourceNode fit them. */
 export interface ParamLike {
@@ -113,12 +114,18 @@ export class SoundEngine {
   private readonly floods = new Set<SourceLike>();
   /** The audio context's time at which each cue last started a voice: kept only where the budget holds a time. */
   private readonly last = new Map<string, number>();
-  /** The volume of its own of each voice that has one: a loop's, where the budget hands a ramp. It dies with its voice. */
+  /**
+   * The volume of its own of each voice that has one: a loop's, where the budget hands a ramp, and that of a voice
+   * that varies in loudness (src/sound/vary.ts). It dies with its voice.
+   */
   private readonly owns = new WeakMap<SourceLike, GainLike>();
+  /** The draws of the voices that vary (game-plan/SOUND.md l.136; src/sound/vary.ts). */
+  private readonly varier: Varier;
   private levels: SoundLevels;
 
   constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels(), readonly budget: SoundBudget = planBudget()) {
     this.levels = { ...levels };
+    this.varier = new Varier(budget);
   }
 
   /** True once a tap has started the sound. */
@@ -203,8 +210,12 @@ export class SoundEngine {
 
   /**
    * A voice for a cue, joined to its volume and started; null before the tap or with no buffer for it. A low
-   * voice is started at the rate of an elite form's move (game-plan/SOUND.md l.157; src/sound/elite.ts).
+   * voice is started at the rate of an elite form's move (game-plan/SOUND.md l.157; src/sound/elite.ts). A voice
+   * of a row that varies (l.136; src/sound/vary.ts) is started at a rate and a loudness of its own draw.
    */
+  // PICK (l.157 writes the elite form's sound "one fixed step lower, set once here: a playback rate of 0.89", and
+  // the top of a lowered range of rates would reach into the bottom of the regular's): a low voice takes no rate of
+  // the draw and keeps the elite's one; its loudness varies as the regular's does. To undo: the line of `!low`.
   private voice(cue: string, loop: boolean, low = false): SourceLike | null {
     const buses = this.buses;
     if (!buses || !this.buffers.has(cue)) return null;
@@ -213,9 +224,13 @@ export class SoundEngine {
     source.loop = loop;
     if (low && source.playbackRate) source.playbackRate.value = ELITE_RATE;
     const volume = cue in musicList ? buses.music : buses.sfx;
-    // A loop that ends by a ramp sounds through a volume of its own, which the ramp runs down.
-    const own = loop && this.budget.rampS !== undefined ? buses.context.createGain() : null;
+    const turn = loop ? null : this.varier.next(cue);
+    if (!low && turn?.rate !== undefined && source.playbackRate) source.playbackRate.value = turn.rate; // PICK
+    // A loop that ends by a ramp sounds through a volume of its own, which the ramp runs down; a voice that varies
+    // in loudness through one that stands at its draw.
+    const own = (loop && this.budget.rampS !== undefined) || turn?.loudness !== undefined ? buses.context.createGain() : null;
     if (own) {
+      if (turn?.loudness !== undefined) own.gain.value = turn.loudness;
       source.connect(own);
       own.connect(volume);
       this.owns.set(source, own);
