@@ -6,6 +6,9 @@
 // ADDED Dec 12, 2026, on the keeper's line of 1:33 AM MT (floor reader 2's measure: the arrows of the Loadout turn
 // nothing): what each stop needs (painted, a script, a take), the words of the one take of a first look in
 // `assets-src/rider/prompts/t14_turn_first_look.txt`, and what the binder says of the turn today.
+// ADDED Dec 12, 2026, row O1569 (he holds the lance whatever starter is chosen), by the painter's own pick of the
+// next row: the starters are read from the data and never typed; the words of the one take of a first look lie in
+// `assets-src/rider/prompts/t15_weapons_first_look.txt`; the fifth WANTED, NOT SO TODAY has its row in the kept list.
 // NO TAKE AND NO PICTURE IS MADE HERE: under the guard nothing new is painted before Brandon has approved the look
 // sample. The first group holds the list and the recipe as they are written. The second group is WANTED, NOT SO
 // TODAY: each of its tests is marked to fail and has its row in tests/tools/skips.list.ts; the day a thing stands,
@@ -18,6 +21,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
+import { catalogue, unlockOf } from '../../../src/data/index';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own. Small files are
 // read from the disk; no loop of the game is ridden.
@@ -48,7 +52,15 @@ interface Owed {
     takes: { after: string; each: string; words: string; count: string };
   };
 }
-const owed = json<Owed>(`${AT}/owed.json`);
+interface FirstLook { take: string; prompt: string; tool: string; model: string; background: string; passedIn: Passed[]; kept: string }
+interface Weapons {
+  row: string; source: { file: string; says: string }; group: string; held: string; lacks: string; each: string;
+  base: { file: string; sha256: string }; list: { starter: string; file: string; hold: string }[]; holdIsAPick: string;
+  firstLook: FirstLook; takes: { after: string; each: string; words: string; count: string }; waits: string;
+}
+const owed = json<Owed & { weapons: Weapons }>(`${AT}/owed.json`);
+/** The starters of the Loadout as the data tells them (as `STARTERS` of src/ui/binders/loadout.ts reads them): the weapons of the Store's list, in its order, that the data marks a starter. */
+const startersOfTheData = (): string[] => (catalogue[owed.weapons.group]?.order ?? []).filter((id) => unlockOf(id).starter);
 const first = json<{ file: string; width: number; height: number; sha256: string; looks: string; keys: Record<string, string> }>(`${AT}/plinth.json`);
 const pack = json<{ pictures: Record<string, string>; sheets: { name: string }[] }>(owed.pack.file);
 /** A whole turn, in degrees: a unit of angle, not a number of the game. */
@@ -74,8 +86,10 @@ const stopsOfTheTurn = (): number => {
 };
 
 describe('what the knight on the plinth lacks: the list and the recipe, held as they are written', () => {
-  it('answers the two rows of the plinth and says of each thing what it lacks', () => {
-    expect(owed.rows).toEqual(['O1568', 'O1570']);
+  it('answers the rows of the plinth and says of each thing what it lacks', () => {
+    expect(owed.rows).toEqual(['O1568', 'O1569', 'O1570']);
+    expect(owed.weapons.row).toBe('O1569');
+    expect(owed.weapons.lacks.length).toBeGreaterThan(0);
     expect(owed.stops.row).toBe('O1568');
     for (const row of [owed.shade.row, owed.secondSide.row]) expect(row.startsWith('O1570')).toBe(true);
     for (const lacks of [owed.shade.lacks, owed.secondSide.lacks, owed.stops.lacks]) expect(lacks.length).toBeGreaterThan(0);
@@ -159,6 +173,33 @@ describe('what the knight on the plinth lacks: the list and the recipe, held as 
     for (const said of ['STANDING STILL', 'RIGHT hand', 'holds the reins', 'transparent background']) expect(words, said).toContain(said);
     countsItsPictures(words, look.passedIn);
   });
+
+  it('lists a picture for every starter of the data that is not the one he holds, in the data\'s order, no starter and no file twice, on the knight that holds no lance', () => {
+    const w = owed.weapons;
+    const starters = startersOfTheData();
+    expect(starters).toContain(w.held);
+    expect(w.list.map((x) => x.starter)).toEqual(starters.filter((id) => id !== w.held));
+    expect(new Set(w.list.map((x) => x.file)).size).toBe(w.list.length);
+    for (const x of w.list) { expect(x.hold.length, x.starter).toBeGreaterThan(0); expect(owed.stops.list.map((s) => s.file)).not.toContain(x.file); }
+    expect(read(w.source.file).toString('utf8')).toContain(w.source.says);
+    expect(sha(w.base.file)).toBe(w.base.sha256);
+    for (const said of [w.each, w.holdIsAPick, w.waits, w.takes.after, w.takes.each, w.takes.words, w.takes.count]) expect(said.length).toBeGreaterThan(0);
+  });
+
+  it('holds the words of the one take of a first look at him with each such starter, a figure a starter and no lance, the tool and the model named and never the forbidden one, on a clear ground, kept out of the game', () => {
+    const look = owed.weapons.firstLook;
+    expect([owed.secondSide.byTake.take, owed.stops.firstLook.take]).not.toContain(look.take);
+    expect(has(look.prompt)).toBe(true);
+    expect(look.tool.length).toBeGreaterThan(0);
+    expect(look.model.length).toBeGreaterThan(0);
+    expect(look.model).not.toBe(NEVER);
+    expect(look.background).toBe('transparent');
+    expect(look.kept.length).toBeGreaterThan(0);
+    const words = read(look.prompt).toString('utf8');
+    expect(words.split('\n').filter((l) => l.startsWith('- '))).toHaveLength(owed.weapons.list.length);
+    for (const said of ['STANDING STILL', 'THERE IS NO LANCE', 'holds the reins', 'transparent background']) expect(words, said).toContain(said);
+    countsItsPictures(words, look.passedIn);
+  });
 });
 
 describe('what the knight on the plinth lacks: WANTED, NOT SO TODAY', () => {
@@ -181,6 +222,11 @@ describe('what the knight on the plinth lacks: WANTED, NOT SO TODAY', () => {
 
   it.fails('WANTED, NOT SO TODAY (O1568; waits on the look sample): every stop of the turn has a picture of its own', () => {
     const none = owed.stops.list.filter((s) => !has(`${AT}/${s.file}`)).map((s) => s.stop);
+    expect(none).toEqual([]);
+  });
+
+  it.fails('WANTED, NOT SO TODAY (O1569; waits on the look sample): he has a picture with every starter that is not the lance', () => {
+    const none = owed.weapons.list.filter((x) => !has(`${AT}/${x.file}`)).map((x) => x.starter);
     expect(none).toEqual([]);
   });
 });

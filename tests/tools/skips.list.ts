@@ -640,6 +640,8 @@
 // what the knight on the Loadout's plinth lacks until Brandon's word on the look sample (work/OWED.md rows O1568
 // and O1570: the shade under each hoof in no pack, his left side not painted and in no pack, the turn's other
 // stops without a picture). Written by hand in the tool's form; the owner is the painter himself.
+// ADDED (Dec 12, 2026, the knight's painter, on agent/fx-outrider over 337c6ebc, by the same rule): 1 place new
+// of the same file, marked to fail: row O1569, on the plinth he holds the lance whatever starter is chosen.
 //
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
@@ -813,4 +815,5 @@ export const KEPT = [
   { file: 'tests/world/rider/plinth-owed.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY (O1570 (5); waits on the look sample): his left side is a painted picture of its own, as large as his right side', owner: 'knight_painter', lifts: 'O1570 (5) of the mappers\' list: lifted when the knight\'s second painted side stands (assets-src/rider/plinth/owed.json, secondSide) and the pack of the menus holds it, after Brandon\'s word on the look sample' },
   { file: 'tests/world/rider/plinth-owed.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY (O1570 (5); waits on the look sample): the pack of the menus holds his left side', owner: 'knight_painter', lifts: 'O1570 (5) of the mappers\' list: lifted when the knight\'s second painted side stands (assets-src/rider/plinth/owed.json, secondSide) and the pack of the menus holds it, after Brandon\'s word on the look sample' },
   { file: 'tests/world/rider/plinth-owed.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY (O1568; waits on the look sample): every stop of the turn has a picture of its own', owner: 'knight_painter', lifts: 'O1568 of the mappers\' list: lifted when every stop of the plinth\'s turn has a picture (assets-src/rider/plinth/owed.json, stops), after Brandon\'s word on the look sample' },
+  { file: 'tests/world/rider/plinth-owed.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY (O1569; waits on the look sample): he has a picture with every starter that is not the lance', owner: 'knight_painter', lifts: 'O1569 of the mappers\' list: lifted when the knight on the plinth has a picture with every starter that is not the lance (assets-src/rider/plinth/owed.json, weapons), after the lead\'s word for a take and Brandon\'s word on the look sample' },
 ];
