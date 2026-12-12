@@ -15,6 +15,100 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 141: the sixty-first sweep: 9 of 36 stand, four held (the keys' bearing off the x axis; a rooted rush's pace and its key; the card the Belly Belch's When is handed), five change nothing (Dec 11, 2026, 7:27 PM MT, clock read)
+
+THE SIXTY-FIRST SWEEP. Head: agent/elites-sweep df7367881160cfe4544b18014d1232bd52ce4949 (tree 5decac97; one
+commit over 6bdf7564, the head of the sixtieth; one file of tests/sim/enemies/elites: sweep-edges.test.ts
++169 and -1; no file of src; the cure is not on this line, its head unchanged, agent/elites-snap-not-his-red
+9f5c899de4d21fc7280a34de56499da49663997f). Pushed and read back by git ls-remote. Free disk 6228 MB.
+
+MEASURED on that head (7:24:05 PM to 7:24:55 PM): the fast folder with tests/engine-math.test.ts (real-loop
+and soak files left out) 67 files, 3355 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node
+tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak
+files, the whole npm test, the build, tests/lands.
+
+THE SWEEP. Seed 61, the third set, 6:46:20 PM to 7:06:56 PM, alone: 36 changes (30 of play.ts, 6 of
+cards.ts); 27 caught and 9 stood, none without an end. No row called caught took more than twice the
+folder's time (the longest 45 s), so none was owed a run alone. Caught, by operator: a minus dropped 2 of 4;
+".push(" to ".unshift(" 1 of 2; the statement after an "if (...)" dropped 7 of 8; "continue;" to ";" 1 of 2;
+a whole statement dropped 9 of 13; "return;" to ";" 1 of 1; ": false" to ": true" 1 of 1; ": true" to ":
+false" 5 of 5. The four files equal to the kept copies by cmp after it and after each run below, no vitest
+left running.
+
+THE PROBE (576 plays: the six ways of the sixtieth sweep's probe and three more, the knight turned off the x
+axis, a root laid on the strike's first tick, and every cooldown laid to nothing through the card; in the
+hash beside the rest the keys, the body's pace and the lists asked of the way out, in their order).
+
+HELD, four in three places (red with each change alone, MEASURED 7:23 PM on the head's tests: 2 failed and 6
+passed of the 8 each time, the plain card and the veteran's; green without):
+- play.ts l.764, `beginAct`, "k.dy = lock.uy;" dropped. The key is the y of the locked bearing (frame.ts
+  CardKeys); the module makes the body's `act.dir` of it. No test of the folder read it on a lock off the x
+  axis, where it is nought with the line as without (112 of the 576 hashes differ). Held: every play, plain
+  and veteran, the knight turned onto a bearing one across and two up (all 64 begin there, the Judicator's
+  March along y): at each act's first tick the keys bear its lock, x and y, the facing too. Red:
+  "Shield-Wall Rally, Ironclad Captain, card 0, act 0: the locked bearing, y: expected +0 to be close to
+  0.8944271909999159, received difference is 0.894".
+- play.ts l.1771, `recover`, "e.vel = { x: 0, y: 0 };" dropped. A rush that a root cuts goes into Recovery
+  from the hand's rush line, which alone leaves a pace on the body; every other way into Recovery has laid
+  it to nought before (12 of the 576 hashes differ, the rooted plays, plain and veteran, of the 6 cards
+  whose first act is a rush: Acid Stampede, Cardinal Bastion March, Glamour Spear-Vault, Obsidian
+  Lance-Charge, Triple Briar Lunge, Twin-Blade Rush). The folder's tests reach the line with a pace 14 times
+  and read none of them. Held on every card whose first act is a rush: no pace on the tick of the root, nor
+  on any tick of its Recovery. Red: "Triple Briar Lunge, Alpha Dire Wolf: no pace on the tick of the root:
+  expected { x: 8.470588235294118, y: +0 } to deeply equal { x: +0, y: +0 }".
+- play.ts l.2130, `playOn`, the rooted rush's "k.hz = -1" with "= 1": the key named the hazard of that
+  number, which the module moves a tick on a tick the body is held (12 of the 576 differ, the same plays).
+  Held on the same cards: the key names none from the tick of the root. Red: "Triple Briar Lunge, Alpha Dire
+  Wolf: the key names no hazard: expected 1 to be -1 // Object.is equality".
+- play.ts l.2112, `playOn`, "fresh = bag.card;" dropped. The word is read by one When, the Belly Belch's
+  (ENEMIES-elites.md l.185, "Rider remains within 2.10 L after Acid Stampede Recovery or closes inside 1.80
+  L while Stampede is on cooldown"): without it the wider ring was never asked. The fourth sweep holds the
+  When itself, handed the word; nothing held that the hand hands it, and no play of the probe stands the
+  knight between the rings on that tick (0 of the 576 differ). Held, plain and veteran: the knight between
+  the rings as the Stampede's Recovery ends, the Belch begins on that tick; brought there one tick later it
+  does not, and inside the nearer ring it does. Red: "the Belch begins on the tick the Stampede's Recovery
+  ends: expected -1 to be 1 // Object.is equality".
+
+CHANGE NOTHING, five, each STATED by reading and by a probe (no test):
+- play.ts l.536, `askedOf`, "out.push(" with "unshift(": the order of the shapes asked of the way out (270
+  of the 576 hashes differ, by the lists' order alone, which is in the hash). The hand reads of the answer
+  whether there is one and no more (the module's `askWay`). Probed at the rider's own reader
+  (src/sim/rider/way-out.ts `wayOut`, the bed's state and data): the 48 lists of two shapes or more that the
+  plays ask, flat and turned, each asked in both orders with the knight where he stood and on a grid of 289
+  places about him: 13,872 pairs, the same answer on every one, a way or none (8 none both ways). The PLACE
+  the answer names is another by the order on 18 of the 48 where he stood: `askWay` reads of it null or not,
+  no more. STATED: that no ride parts the two orders is the grid's reach and no proof.
+- play.ts l.898, `shatter`, "e.vel = { x: 0, y: 0 };" dropped: a staff breaks in its tell alone (the thing
+  can be hit in no other stage), of a card with no rush (Resonant Chime-Staff, Chime Caller, plain and
+  veteran), and `beginAct` laid the pace to nought. Probed: the folder's tests reach the line 10 times, the
+  pace nought already on each.
+- play.ts l.1128, `boxRound`, the minus of "(-s.hy / len) * s.w" dropped: the number is read under Math.abs
+  alone, on the next line but one.
+- play.ts l.2089, `playOn`, the pivot's "seedPools(...)" dropped: MEASURED on the 64 cards, plain and
+  veteran, the one that leaves pools is the Acid Stampede, of one act, so no pivot is its. Probed: the
+  folder's tests reach the line 426 times, never with a card of pools.
+- play.ts l.2362, `tick`, the "continue;" of a shot its wall ended, with ";": the shot is spent on that line
+  and its shape is then moved a tick on (96 of the 99 reaches of the folder's tests, to another shape). A
+  spent hazard is out of the list at the tick's end (the module's `cleanUp`; the bed's step the same, so the
+  probe's hash, taken after each step, holds no spent one: 0 of the 576 differ, and that is no proof) and
+  its end is told with no shape (the contract's `hazardEnded`). STATED by reading: no reader between the
+  hand's tick and the clean-up reads a spent one's shape. Against "break;" the forty-seventh sweep holds the
+  same line (a shard behind the ended one).
+
+The marks of the probes (a line of console.log on l.898, l.1771, l.2089 and l.2362 for one run of the fast
+folder, 67 files passed with them) were put back by the kept copy, equal by cmp; nothing of them is
+committed.
+
+TALLY, sweeps 8 to 61 (ELITES 140's figures and this sweep's): 1,494 changes, 1,206 caught, 2 did not end,
+286 stood: 104 held, 174 change nothing, 8 named and not held; beside them 2 made by hand, held. 1,750 rows.
+
+THE TOOL'S COUNT at seed 62, read on agent/elites-sweep: play.ts 260 changes on 228 lines; cards.ts 12
+changes on 11 lines; none of reads.ts or way.ts.
+
+MAILS: el112 (6:46 PM) to the lead. No call of the API by me since 5:14 PM. Every git of this head and of
+this record ran under GIT_NO_LAZY_FETCH=1. K1's look for a shallow clone (6:47 PM): git rev-parse
+--is-shallow-repository printed false at 6:51 PM, nothing to do.
+
 ## ELITES 140: the sixtieth sweep: 5 of 36 stand, one held (the Solar Standard's When, "no zone is already planted"), four change nothing (Dec 11, 2026, 6:46 PM MT, clock read)
 
 THE SIXTIETH SWEEP. Head: agent/elites-sweep 6bdf756489f04b96c7eca5f0afbda6ef24be824c (tree 412ea7f3; two
