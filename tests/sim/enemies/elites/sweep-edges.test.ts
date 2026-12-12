@@ -747,6 +747,27 @@
 // `tendZone`, "if (room <= 0) return;" emptied: with no room `.slice(0, room)` takes none and the next line
 // returns; the linked are never more than the zone's count, `strikeBegins` and this function both cut to
 // it (518 of 16,280 reaches with no room, a body near on each, and none below nought).
+// THE SIXTY-EIGHTH SWEEP (seed 68): five stood of 24; all five are held, at the foot of this file. No probe
+// of plays was run for them: each is held by a test that is red with its change alone (2, 2, 4, 2 and 2
+// failed) and green without.
+// `plant`, "slot: -1" with "slot: 1": the thing a card plants named a slot of the plan or of the elite list
+// as the one it fills (392 plantings on this folder's tests as they stood, the birth's slot read on none).
+// Held: the birth asked of the module names no slot.
+// `ridgeSiteOpen`, the "id: -1" of the ridge put on the list for the asking, with "id: 1": the ridge asked
+// of bore a number another hazard of the ride may bear (45 askings with a rider's module that answers, and
+// 419 sites with none to ask; the number read on none). Held: it is no other's on the list and no hazard's
+// of the ride; each clause alone is red with the change.
+// `lowerCrest`, "if (typeof crest !== 'number') return;" emptied: for a ridge that never rose the field was
+// asked to lower a crest that is not (16 of the 258 reaches of this folder's tests had no crest, each before
+// its mark's end, and no test read what was asked). Held: gone in the tell the field is asked nothing, gone
+// while the ridge stands it is asked that crest, once.
+// `playOn`, "e.contact = false;" dropped in the strike: a body the module had given its touch kept it
+// through his strike (5,984 of the 116,332 reaches came with the touch on, and no test read it after
+// the hand). Held: the touch given anew before every tick as the module
+// gives it, no body touches on a tick the hand ends in a strike.
+// The hand's `leave`, "if (cards.length === 0) return;" emptied: a body the hand does not play was given a
+// bag at its leaving (376 leavings on this folder's tests, cards on each). Held: a walker, a named elite
+// with a walker's body and one of no known body are as they were; the bag's absence alone is red too.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
@@ -7722,5 +7743,209 @@ describe('the sixty-seventh sweep: a shard that goes with its flock goes where i
     bed.step();
     expect(rest.map((h) => h.phase), 'the rest of the flock').toEqual(rest.map(() => 'spent'));
     expect(bed.bag().landed.length, 'groups kept of the cast').toBe(kept);
+  }, LIMIT_MS);
+});
+
+// THE SIXTY-EIGHTH SWEEP (seed 68).
+
+describe('the sixty-eighth sweep: a planted thing fills no slot (../../../../src/sim/contract/modules.ts, SpawnRequest.slot: "The slot of the minute plan or of the elite list it fills; -1 when none"; play.ts `plant`)', () => {
+  /** The contract's word of a body that fills no slot (SpawnRequest.slot, "-1 when none"). */
+  const NO_SLOT = -1;
+  it.each([false, true])('a veteran %s, each card that plants a thing: the birth it asks of the module names no slot of the plan nor of the elite list', (veteran) => {
+    let planted = 0;
+    for (const play of PLAYS) {
+      const n = num(play.heading);
+      const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+      if (!cardOf(bed, play.heading).prop) continue;
+      // The bed's own module of this bed alone (./bed.ts lays a new one for each bed): nothing to take off.
+      const born = bed.modules.enemies.spawn;
+      const slots: number[] = [];
+      bed.modules.enemies.spawn = (s, c, request) => {
+        if (request.form === 'part') slots.push(request.slot);
+        return born(s, c, request);
+      };
+      const spot = play.rider(n);
+      bed.rider(spot.x, spot.y);
+      play.setup?.(bed, n);
+      runOut(bed, start(bed, play.heading));
+      expect(slots.length, `${play.heading}: things planted`).toBeGreaterThan(0);
+      expect(slots, `${play.heading}: the slot each names`).toEqual(slots.map(() => NO_SLOT));
+      planted += slots.length;
+    }
+    expect(planted, 'things planted').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-eighth sweep: the ridge a site is asked of bears no number of the state (play.ts `ridgeSiteOpen`: "put on the list for the call alone, with no number of the state taken for it, and taken off again"; ENEMIES-behaviours.md l.562, "Omit it cleanly if the cap, safe-site, route or rest test fails")', () => {
+  type Rider = { wayOut?: (s: { hazards: readonly { id: number }[] }, c: unknown, laid: readonly unknown[]) => unknown };
+  it.each([false, true])('a veteran %s, each card that raises a ridge, with a rider\'s module that answers: the ridge asked of is the last of the list, and its number is no hazard\'s of the ride, before the asking or after', (veteran) => {
+    let asked = 0;
+    for (const play of PLAYS) {
+      const n = num(play.heading);
+      const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+      if (!cardOf(bed, play.heading).ridge) continue;
+      const rider = bed.ctx.modules.rider as Rider;
+      const had = Object.prototype.hasOwnProperty.call(rider, 'wayOut');
+      const was = rider.wayOut;
+      const lists: number[][] = [];
+      // A way out is found at every asking: a place, whatever it is, and not null. The site's asking is the
+      // one that names no shape to be laid (play.ts `ridgeSiteOpen`: the ridge is on the list itself); a
+      // card's start names its shapes. The field of this ride raises no crest, so the tell's end, which asks
+      // of the ridge that is laid, asks nothing (play.ts `ridgeRouteOpen`: "field.raise === undefined").
+      rider.wayOut = (s, _c, laid) => {
+        if (laid.length === 0) lists.push(s.hazards.map((h) => h.id));
+        return { place: { x: 0, y: 0 }, at: 0, still: true };
+      };
+      const field = bed.ctx.modules.field as { raise?: unknown };
+      const raised = Object.prototype.hasOwnProperty.call(field, 'raise');
+      const raise = field.raise;
+      delete field.raise;
+      try {
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        const given = new Set<number>();
+        let ridges = 0;
+        const note = (): void => {
+          for (const h of bed.state.hazards) {
+            if (!given.has(h.id) && h.own['form'] === 'ridge') ridges += 1;
+            given.add(h.id);
+          }
+        };
+        const at = start(bed, play.heading);
+        note();
+        runOut(bed, at, note);
+        expect(lists.length, `${play.heading}: askings of the way out`).toBeGreaterThan(0);
+        expect(ridges, `${play.heading}: ridges laid after an asking`).toBeGreaterThan(0);
+        for (const list of lists) {
+          const its = list[list.length - 1]!;
+          expect(list.slice(0, -1).includes(its), `${play.heading}: the number ${its} asked of is another hazard's on the list (${list.join(', ')})`).toBe(false);
+          expect(given.has(its), `${play.heading}: the number ${its} asked of is a hazard's of the ride (${[...given].join(', ')})`).toBe(false);
+        }
+        asked += lists.length;
+      } finally {
+        if (had) rider.wayOut = was;
+        else delete rider.wayOut;
+        if (raised) field.raise = raise;
+      }
+    }
+    expect(asked, 'askings of the way out').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-eighth sweep: a ridge that never rose has no crest to lower (ENEMIES-elites.md l.235, "cancels charge, fissure and any active Sand Ridge"; play.ts `lowerCrest`: "The crest of a ridge that is over before its time is lowered, once")', () => {
+  const heading = 'Horn-Toss Fissure, Obsidian Scarab-Guard';
+  const n = num(heading);
+  type Field = { raise?: (s: unknown, c: unknown, ask: { shape: unknown }) => number; lower?: (s: unknown, c: unknown, id: unknown) => boolean };
+  const warning = (): BossFight => ({ fight: 0, last: false, card: 'A fight of the test', enemyId: -1, stage: 'warning', warningUntil: NEVER, ring: null, open: false, openUntil: 0, own: {} });
+  /** His ridge laid, and he gone at a boss's warning: in the ridge's tell, or once its crest is risen. What the field was asked to lower. */
+  const withdrawn = (veteran: boolean, risen: boolean): { lowered: unknown[]; crest: unknown; phase: string } => {
+    const bed = makeEliteBed(eliteOf(heading), false, veteran);
+    const field = bed.ctx.modules.field as Field;
+    const had = { raise: Object.prototype.hasOwnProperty.call(field, 'raise'), lower: Object.prototype.hasOwnProperty.call(field, 'lower') };
+    const was: Field = { raise: field.raise, lower: field.lower };
+    const lowered: unknown[] = [];
+    let crests = 0;
+    field.raise = () => {
+      crests += 1;
+      return crests;
+    };
+    field.lower = (_s, _c, id) => {
+      lowered.push(id);
+      return true;
+    };
+    try {
+      bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+      start(bed, heading);
+      // He rides off the line once the card is locked, far to the side of where the ridge will lie.
+      bed.rider(0, -(n('reach_L') + n('reach_L') + n('reach_L')));
+      bed.bag().cds = bed.bag().cds.map(() => NEVER);
+      const ridges = (): Hazard[] => bed.state.hazards.filter((h) => h.own['form'] === 'ridge');
+      stepWhile(bed, () => ridges().length === 0, () => bed.step(), 'the card\'s ridge');
+      const ridge = ridges()[0]!;
+      expect(ridge.phase, 'the ridge is in its tell').toBe('tell');
+      expect(ridge.liveAt - bed.state.clock.tick, 'ticks of its tell to go').toBeGreaterThan(1);
+      if (risen) {
+        bed.step(ridge.liveAt - bed.state.clock.tick);
+        expect(ridge.phase, 'the ridge stands').toBe('live');
+        expect(ridge.endAt - bed.state.clock.tick, 'ticks of its stand to go').toBeGreaterThan(1);
+      }
+      const crest = ridge.own['crest'];
+      expect(lowered, 'nothing lowered while he is there').toEqual([]);
+      bed.state.boss = warning();
+      elites.leave(bed.state, bed.ctx, bed.e);
+      // The tick after: the hand tends every ridge on every tick (`packRidges`), the spent ones too.
+      bed.step();
+      return { lowered, crest, phase: ridge.phase };
+    } finally {
+      for (const key of ['raise', 'lower'] as const) {
+        if (had[key]) Object.assign(field, { [key]: was[key] });
+        else delete field[key];
+      }
+    }
+  };
+
+  it.each([false, true])('a veteran %s, gone in his ridge\'s tell: the ridge is spent, it kept no crest, and the field is asked to lower nothing, on that tick or the next', (veteran) => {
+    const { lowered, crest, phase } = withdrawn(veteran, false);
+    expect(phase).toBe('spent');
+    expect(crest, 'no crest was kept in the tell').toBeUndefined();
+    expect(lowered).toEqual([]);
+  }, LIMIT_MS);
+
+  it.each([false, true])('a veteran %s, gone while his ridge stands: the field is asked to lower that crest, once', (veteran) => {
+    const { lowered, crest, phase } = withdrawn(veteran, true);
+    expect(phase).toBe('spent');
+    expect(typeof crest, 'the crest kept is the field\'s number').toBe('number');
+    expect(lowered).toEqual([crest]);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-eighth sweep: no touch through a strike (ENEMIES-behaviours.md l.20; ../../../../src/sim/enemies/index.ts, "The touch: the module\'s rule; a hand only takes it away (a strike, a dive, a body under the ground)"; play.ts `playOn`)', () => {
+  it.each([false, true])('a veteran %s, each card of the 32 played out, the touch given anew before every tick as the module gives it: on every tick the hand ends in a strike the body does not touch', (veteran) => {
+    let struck = 0;
+    for (const play of PLAYS) {
+      const n = num(play.heading);
+      const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+      const spot = play.rider(n);
+      bed.rider(spot.x, spot.y);
+      play.setup?.(bed, n);
+      let ticks = 0;
+      const look = (): void => {
+        if (bed.bag().st === 'strike') {
+          ticks += 1;
+          expect(bed.e.contact, `${play.heading}: the touch on a tick of its strike (tick ${bed.state.clock.tick})`).toBe(false);
+        }
+        // The module's own word before it asks the hand (index.ts: `e.contact = mayTouch(...)`), given here
+        // for the tick to come.
+        bed.e.contact = true;
+      };
+      bed.e.contact = true;
+      const at = start(bed, play.heading);
+      look();
+      runOut(bed, at, look);
+      expect(ticks, `${play.heading}: ticks of its strike`).toBeGreaterThan(0);
+      struck += ticks;
+    }
+    expect(struck, 'ticks of a strike').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-eighth sweep: a body of no cards leaves as it came (play.ts `leave`, "if (cards.length === 0) return;"; the second sweep: "the hand plays a named elite whose body holds cards, and no other")', () => {
+  it.each([false, true])('a veteran %s: the hand\'s leave asked of a walker, of a named elite with a walker\'s body and of one of no known body writes nothing on any of them, with a boss\'s warning or without', (veteran) => {
+    const warning = (): BossFight => ({ fight: 0, last: false, card: 'A fight of the test', enemyId: -1, stage: 'warning', warningUntil: NEVER, ring: null, open: false, openUntil: 0, own: {} });
+    for (const warned of [false, true]) {
+      const bed = makeEliteBed('Ironclad Captain', false, veteran);
+      const walker = bed.regular(half(bed.e.radius), half(bed.e.radius));
+      const dressed: Enemy = { ...walker, ai: { ...walker.ai }, form: 'namedElite' };
+      const unknown: Enemy = { ...walker, ai: { ...walker.ai }, form: 'namedElite', body: 'no.body.of.the.catalogue' as DataId };
+      if (warned) bed.state.boss = warning();
+      for (const [what, body] of [['a walker', walker], ['a named elite with a walker\'s body', dressed], ['a named elite of no known body', unknown]] as const) {
+        expect(elites.plays(body), `${what}: the hand plays it`).toBe(false);
+        const before = JSON.stringify(body);
+        elites.leave(bed.state, bed.ctx, body);
+        expect(JSON.stringify(body), `${what}${warned ? ', at a warning' : ''}: the body after the hand's leave`).toBe(before);
+        expect(body.ai['elite'], `${what}${warned ? ', at a warning' : ''}: no bag of the hand's`).toBeUndefined();
+      }
+    }
   }, LIMIT_MS);
 });
