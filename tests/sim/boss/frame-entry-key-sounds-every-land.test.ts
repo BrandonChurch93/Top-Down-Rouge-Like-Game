@@ -23,7 +23,7 @@
 //   game-plan/sound/cues.tsv: a row of the card's own name, "<card> (<land>): <sound>"; some write "Entry
 //     key <n>" themselves, and the data names that key under the cue's id (views.cueNumbers `entryKey`).
 //
-// THIS FILE IS RED ON PURPOSE AND CARRIES NO CURE: no file of src is touched with it. A cure is, a row at a
+// THIS FILE WAS WRITTEN RED ON PURPOSE AND CARRIED NO CURE (CURED SINCE, below): no file of src was touched with it. A cure is, a row at a
 // time, the lead's to rule (is the sound heard on the key), then the data's builder's (a pairing with a
 // moment of the body's own, and the key under the cue's id) and the frame's (a named line of sayEntryKeys),
 // as O3332's was.
@@ -65,6 +65,12 @@
 // FOUR SOUNDS OF THE MAP NOT HELD (no row of the card's own name): the Giant Gargoyle Hound's chain_clatter
 // (the lead's bb96: a row of its own), the Drowned Colossus's stone wade, the Giant Frost Draugr's heavy
 // snow crunch, the Avalanche Ettin's Heavy snow crunch footsteps.
+//
+// CURED SINCE (the keeper's row O3351, the lead's bb97 (c) and bb98 of Dec 12, 2026): the data's builder named
+// each row's key and its pairing (his a8b88a02) and the frame says each on its key (src/sim/boss/index.ts,
+// sayEntryKeys, a name a row). B613, the Giant Blackthorn Knight's `glaive_swing`, became a row of this file
+// with the data's key 3: a working pick of the lead's, marked; its row of the sound list reads UNKNOWN.
+// MEASURED after the last sender (one run): 19 rows, every test of this file green.
 //
 // NOT HELD, each said: a sound the map writes on such a card's line for which the list holds no row of the
 // card's own name (a family's row of another name, or the map's own words for it: `LOOSE` below names every
