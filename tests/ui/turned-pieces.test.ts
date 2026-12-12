@@ -76,8 +76,12 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * pipeline/compose/moments/victory.py `settled`; `<moment>_won_<n>_not_approved` and
  * `victory_deed_lines_not_approved` in CARRY.json's `build`) hold 432 more (the turned pieces of the planning's
  * own results they are composed of). The 24 files of the Defeat carried for the same row hold none.
+ * Counted anew by G2 on Dec 12, 2026 with one carry more, none with children: the 264 files of the Victory's
+ * strips' forms in the room under each of the save's banners (the keeper's row O3331;
+ * pipeline/compose/moments/victory.py `more`, pipeline/compose/banner_room.py `under`) hold 792 more, three a
+ * file as their calm forms hold them. The 132 files of the Defeat carried for the same row hold none.
  */
-const TURNED = 6402;
+const TURNED = 7194;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 

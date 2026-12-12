@@ -23,7 +23,7 @@ import { mutationId } from '../../../src/sim/weapons/frame';
 import rules from '../../../src/data/ui/rules.json';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { clockText, count, each, kids, named } from '../../../src/ui/bind';
-import { bind as bindResults, screens } from '../../../src/ui/binders/results';
+import { WON_FORMS, bind as bindResults, screens } from '../../../src/ui/binders/results';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { lineMeasure, needOf, over, widestPiece, widths, wordWidth } from '../../../src/ui/own-words';
 import type { State } from '../../../src/sim/contract/index';
@@ -45,6 +45,8 @@ const DIGITS = '0123456789';
 /** The moment of a defeat inside a boss's or a giant's ring (src/ui/flow.ts): its files are composed with a dash for every figure. */
 const RING = 'defeat_boss_ring';
 const inRing = (said: string): boolean => said.includes(RING);
+/** The files that bear the ring's name in one room: the road's own, and each strip's form laid over it (src/ui/binders/results.ts `WON_FORMS`; the keeper's row O3331). */
+const RING_FILES = Number(true) + Object.values(WON_FORMS).flatMap((by) => by[RING] ?? []).length;
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 /** Less than this of a unit is the arithmetic's own. */
 const NEAR = 1e-6;
@@ -190,8 +192,9 @@ describe('the results: the figures that grow', () => {
     }
     console.log(`damage by weapon: ${files} files (${ring} of the ring), ${held} figures laid, ${narrow.length} narrower than their words (${narrow.filter(inRing).length} in the ring)${narrow.length > 0 ? `; the first: ${narrow.slice(0, 3).join(' | ')}` : ''}; ${moved.length} off the list's one edge; ${met.length} meeting what stands beside${met.length > 0 ? `; the first: ${met.slice(0, 3).join(' | ')}` : ''}; ${wrapped} names on a line more; OWED, a name of one piece drawn smaller beside a figure of more than ${sampled} digits at a larger Text size: ${owed.length}`);
     expect(files).toBeGreaterThan(0);
-    // The ring's files: one a window and a Text size, in the calm room and under each of the save's banners (row O3042).
-    expect(ring).toBe(FAMILIES.length * SCALES.length * ROOMS);
+    // The ring's files: one a window and a Text size, in the calm room and under each of the save's banners (row
+    // O3042), the road's own and each strip's form laid over it (row O3331).
+    expect(ring).toBe(FAMILIES.length * SCALES.length * ROOMS * RING_FILES);
     expect(held).toBeGreaterThan(files);
     expect(moved).toEqual([]);
     expect(met).toEqual([]);
@@ -202,8 +205,9 @@ describe('the results: the figures that grow', () => {
     const { files, ring, held, narrow, met } = stats();
     console.log(`stats: ${files} files (${ring} of the ring), ${held} values laid, ${narrow.length} narrower than their words (${narrow.filter((n) => inRing(n.said)).length} in the ring)${narrow.length > 0 ? `; the first: ${narrow.slice(0, 3).map((n) => n.said).join(' | ')}` : ''}; ${met.length} out of place${met.length > 0 ? `; the first: ${met.slice(0, 3).join(' | ')}` : ''}`);
     expect(files).toBeGreaterThan(0);
-    // The ring's files: one a window and a Text size, in the calm room and under each of the save's banners (row O3042).
-    expect(ring).toBe(FAMILIES.length * SCALES.length * ROOMS);
+    // The ring's files: one a window and a Text size, in the calm room and under each of the save's banners (row
+    // O3042), the road's own and each strip's form laid over it (row O3331).
+    expect(ring).toBe(FAMILIES.length * SCALES.length * ROOMS * RING_FILES);
     expect(held).toBeGreaterThan(files);
     expect(met).toEqual([]);
     // What is narrower is OWED alone: KILLS of the most digits, at the largest Text size, where label and value share a line.

@@ -100,21 +100,43 @@ export const inRoomOf = (like: string, calm: string): string => { const room = r
  * (src/app/game.ts, `sibling`), so a walk that binds the carried files gives a ring's file that form and no other
  * file one.
  */
-export const isRing = (moment: string): boolean => (Object.values(RING_MOMENTS) as string[]).includes(calmOf(moment));
+export const isRing = (moment: string): boolean => (Object.values(RING_MOMENTS) as string[]).includes(roadOf(moment));
+/**
+ * The strip's form a carried moment is (`WON_FORMS`): the road's moment it is laid over and how many things it
+ * has lines for. A form is carried calm and once under each of the save's banners (the keeper's row O3331), and
+ * is known by any of its names: its own, its name in the room under a banner, and that name's calm half
+ * (`calmOf`, which has lost the form's own ending). Null of every other moment.
+ */
+function stripOf(screen: string, moment: string): { road: string; things: number } | null {
+  for (const [road, forms] of Object.entries(WON_FORMS[screen] ?? {})) {
+    const at = forms.findIndex((form) => form === moment || ENDS.some(({ trouble }) => roomedMoment(form, trouble) === moment || calmOf(roomedMoment(form, trouble)) === moment));
+    if (at >= Number(false)) return { road, things: at + Number(true) };
+  }
+  return null;
+}
+/**
+ * THE ROAD'S CALM MOMENT A CARRIED FILE IS OF, whatever its room and whether or not it is a strip's form (the
+ * keeper's row O3331): a form is laid over its road's file and the page binds that file's state with it, so a
+ * walk that binds a form asks "a ring's? a weapon revealed?" of the road's moment (`isRing`), never of the form's name.
+ */
+export function roadOf(moment: string): string {
+  for (const screen of Object.keys(WON_FORMS)) { const strip = stripOf(screen, moment); if (strip !== null) return strip.road; }
+  return calmOf(moment);
+}
+/** The road's moment a strip's form is laid over (`WON_FORMS`); every other moment is its own. */
+export const overOf = (screen: string, moment: string): string => stripOf(screen, moment)?.road ?? moment;
 /**
  * WHAT A STRIP'S FORM IS BOUND WITH (src/ui/binders/results.ts `WON_FORMS`; the keeper's row O1789): a ride whose
  * settlement won as many things as the form has lines for. A form bound to a ride that won nothing is no state of
  * the page: the page lays the form of `n` things for a ride that won `n`, and never else. The things are the
  * data's first of each kind: one thing is a look (the planning's `victory_achievement_lines`), more are a mount
- * and a land (its `victory_lord_unlocks`) and looks after them. Null for every other moment, the form under a
- * save's banner too (none is composed).
+ * and a land (its `victory_lord_unlocks`) and looks after them. Null for every other moment. A form under a
+ * save's banner is bound as its calm one (the keeper's row O3331).
  */
-/** The road's moment a strip's form is laid over (`WON_FORMS`); every other moment is its own. */
-export const overOf = (screen: string, moment: string): string => Object.entries(WON_FORMS[screen] ?? {}).find(([, forms]) => forms.includes(moment))?.[0] ?? moment;
 export function wonOf(screen: string, moment: string): Settled | null {
-  const strips = Object.values(WON_FORMS[screen] ?? {}).find((forms) => forms.includes(moment));
-  if (strips === undefined) return null;
-  const things = strips.indexOf(moment) + Number(true);
+  const strip = stripOf(screen, moment);
+  if (strip === null) return null;
+  const { things } = strip;
   const looks = ITEMS.flatMap((item) => (item.lock.kind === 'deed' ? [item.id] : []));
   const lord = things > Number(true) ? [Number(false)] : [];
   return {

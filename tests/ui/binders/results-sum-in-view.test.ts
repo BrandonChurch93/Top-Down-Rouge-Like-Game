@@ -23,7 +23,7 @@ import { widths } from '../../../src/ui/own-words';
 import { ITEMS } from '../../../src/ui/binders/store';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, composedOf, FAMILIES, G2_READS_FILES_MS, calmOf, inRoomOf, isRing } from './g2-kit';
+import { carried, composedOf, FAMILIES, G2_READS_FILES_MS, inRoomOf, isRing, roadOf, wonOf } from './g2-kit';
 
 /** The moments of a weapon revealed, by the ending of their names (victory_weapon_revealed, defeat_weapon_revealed). */
 const REVEALED = /weapon_revealed$/;
@@ -99,7 +99,10 @@ function boundAll(): Bound[] {
     const form = isRing(c.moment) ? formOf(c.family, c.size, c.moment) : null;
     // A file of a weapon revealed is bound to a ride that revealed one the Store sells, as the page asks for it
     // (src/ui/flow.ts): both lines of the things won stand, the name and the price.
-    const told = REVEALED.test(calmOf(c.moment)) ? { ...ui, revealedNow: SOLD } : ui;
+    // A strip's form (the keeper's row O3331) is bound as the page lays it: to the ride of the road's moment it
+    // is laid over, which won as many things as the form has lines for (./g2-kit.ts `roadOf`, `wonOf`).
+    const won = wonOf(c.screen, c.moment);
+    const told = { ...ui, ...(REVEALED.test(roadOf(c.moment)) ? { revealedNow: SOLD } : {}), ...(won === null ? {} : { settled: won }) } as typeof ui;
     bindResults(elements, { screen: c.screen, state: own, ui: told, file: c.file, ...(form === null ? {} : { sibling: (m: string) => (m === ROWS_FORM ? form : null) }) });
     return { at: `${c.screen} ${c.moment} ${c.family}${c.size}`, family: c.family, elements, composed: composedOf(c.file, elements), composedAs: [c.file.elements, ...(form === null ? [] : [form.elements])] };
   });

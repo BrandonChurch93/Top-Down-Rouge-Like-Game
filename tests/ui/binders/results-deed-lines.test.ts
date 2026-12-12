@@ -16,14 +16,14 @@
 //       as high as its own words ask, and no words of the screen stand where it does: with two deeds moved, and
 //       with EVERY deed of the game moved ("all of them, no cap");
 //   (2) a settlement that moved nothing changes no box of the screen, and says neither line;
-//   (3) a look won stands in the strip of the form laid over a moment that has one, in the room the form gives
-//       its line, for every look a deed pays; on every other file its line heads the deeds' lines (a PICK, said
-//       at `layWon`);
+//   (3) a look won stands in the strip of the form laid over its moment, the form of the file's own room (calm
+//       or under a save's banner; the keeper's row O3331: every moment a road names has one), in the room the
+//       form gives its line, for every look a deed pays;
 //   (4) the forms themselves, bound for a ride that moved nothing, show no deed and no thing of their sample;
 //   (5) ON THE VICTORY: the mount a lord's first fall gave, the land it opened and the looks stand in the strip
 //       of the form of as many things, in that order, each once, each in the room of its own words, for every
 //       mount, every land and every look of the game; a ride that won more things than the last form has lines
-//       for says the rest at the head of the deeds' lines (the same PICK);
+//       for says the rest at the head of the deeds' lines (a PICK, said at `layWon`);
 //   (6) what a settlement moved is told apart from the two takes of the account.
 // No number and no name of the game is typed: the deeds, their targets, the looks, the mounts and the lands are
 // the data's.
@@ -35,14 +35,14 @@ import type { State } from '../../../src/sim/contract/index';
 import { count, kids } from '../../../src/ui/bind';
 import { keptOf, settledBetween } from '../../../src/ui/binders/g2/settled';
 import type { Settled } from '../../../src/ui/binders/g2/settled';
-import { DEED_LINES, DEEDS_FORM, LAND_OPEN, LOOK_WON, MOUNT_WON, MOVED, WON_FORMS, bind as bindResults, screens as SCREENS } from '../../../src/ui/binders/results';
+import { DEED_LINES, DEEDS_FORM, LAND_OPEN, LOOK_WON, MOUNT_WON, MOVED, SETTLED_FORMS, WON_FORMS, bind as bindResults, screens as SCREENS } from '../../../src/ui/binders/results';
 import { ITEMS, deedTarget } from '../../../src/ui/binders/store';
 import { LANDS } from '../../../src/ui/binders/world_map';
 import type { RunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { needOf, widths } from '../../../src/ui/own-words';
 import { nameOf, words } from '../../../src/ui/words';
-import { carried, FAMILIES, G2_READS_FILES_MS, inRoomOf } from './g2-kit';
+import { calmOf, carried, FAMILIES, G2_READS_FILES_MS, inRoomOf } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 const [VICTORY] = SCREENS;
@@ -87,7 +87,8 @@ const meet = (a: Shown, b: Shown): boolean => a.box[X] < b.box[X] + b.box[W] - H
 describe.each(SCREENS)('%s: the deeds\' lines and the look won (GAME-PLAN-systems.md l.531; SCREENS-run.md l.822, l.861; row O1789)', (SCREEN) => {
   /** The moments of the screen that have a strip's form, each with its forms (src/ui/binders/results.ts `WON_FORMS`). */
   const strips = WON_FORMS[SCREEN]!;
-  const stripOf = (moment: string): string | undefined => strips[moment]?.[NONE];
+  /** The first strip's form of a file's moment: the road's moment it is of, calm or under a banner (row O3331). */
+  const stripOf = (moment: string): string | undefined => strips[calmOf(moment)]?.[NONE];
   let state: State;
   let ui: RunUi;
   let all: Carried[];
@@ -127,7 +128,7 @@ describe.each(SCREENS)('%s: the deeds\' lines and the look won (GAME-PLAN-system
     const deeds = DEEDS.slice(NONE, most);
     const faults: string[] = [];
     let [files, scroll] = [NONE, NONE];
-    for (const c of all.filter((o) => !forms.includes(o.moment))) {
+    for (const c of all.filter((o) => !SETTLED_FORMS.includes(o.moment))) {
       files += ONE;
       const laid = [...shown(boundWith(c, moved(deeds)))].filter((s) => !s.hidden);
       const rows = deeds.map((deed) => laid.filter((s) => said(s.el) === lineOf(deed)));
@@ -161,7 +162,7 @@ describe.each(SCREENS)('%s: the deeds\' lines and the look won (GAME-PLAN-system
   }, G2_READS_FILES_MS);
 
   it('a settlement that moved nothing changes no box, and neither line is said', () => {
-    for (const c of all.filter((o) => !forms.includes(o.moment))) {
+    for (const c of all.filter((o) => !SETTLED_FORMS.includes(o.moment))) {
       const plain = boundWith(c, undefined);
       expect(boundWith(c, null), c.name).toEqual(plain);
       expect(boundWith(c, moved([])), c.name).toEqual(plain);
@@ -171,13 +172,14 @@ describe.each(SCREENS)('%s: the deeds\' lines and the look won (GAME-PLAN-system
     }
   }, G2_READS_FILES_MS);
 
-  it('a look won: in the strip of the form over a moment that has one, in the room of its line, for every look a deed pays; on every other file it heads the deeds\' lines', () => {
+  it('a look won: in the strip of the form over its moment, in the room of its line, for every look a deed pays, with the deeds\' lines said', () => {
     const faults: string[] = [];
-    let [inStrip, heads] = [NONE, NONE];
-    for (const c of all.filter((o) => !forms.includes(o.moment))) {
+    let inStrip = NONE;
+    for (const c of all.filter((o) => !SETTLED_FORMS.includes(o.moment))) {
       const deeds = DEEDS.slice(NONE, TWO);
       const strip = stripOf(c.moment);
-      for (const look of strip !== undefined ? LOOKS : LOOKS.slice(NONE, ONE)) {
+      if (strip === undefined) { faults.push(`${c.name}: its moment has no strip's form`); continue; }
+      for (const look of LOOKS) {
         const laid = [...shown(boundWith(c, { ...moved(deeds), looks: [look] }))].filter((s) => !s.hidden);
         const lines = laid.filter((s) => said(s.el) === lookLine(look));
         if (lines.length !== ONE) { faults.push(`${c.name}: "${lookLine(look)}" stands ${lines.length} times`); continue; }
@@ -186,28 +188,21 @@ describe.each(SCREENS)('%s: the deeds\' lines and the look won (GAME-PLAN-system
         if (need === null || need.height > line.box[H] + HAIR) faults.push(`${c.name}: "${lookLine(look)}" is ${line.box[H]} high and its words ask ${need?.height}`);
         const rows = deeds.map((deed) => laid.find((s) => said(s.el) === lineOf(deed)));
         if (rows.includes(undefined)) { faults.push(`${c.name}: with a look won a deed's line is not said`); continue; }
-        if (strip !== undefined) {
-          // The form's own strip: the line is no row of the deeds' lines, and stands over the gold's.
-          inStrip += ONE;
-          const form = siblingOf(c)(strip)!;
-          const theirs = [...shown(form.elements)].find((s) => s.el.text_key === LOOK_WON)!;
-          if (line.holder?.name !== theirs.holder?.name) faults.push(`${c.name}: the look's line stands in "${line.holder?.name}", the form's in "${theirs.holder?.name}"`);
-          if (/^detail /.test(line.el.name)) faults.push(`${c.name}: the look's line is a row of the deeds' lines`);
-        } else {
-          heads += ONE;
-          const first = rows[NONE]!;
-          if (line.pane !== first.pane || line.box[Y] + line.box[H] > first.box[Y] + HAIR) faults.push(`${c.name}: the look's line at ${JSON.stringify(line.box)} does not head the deeds' lines (${JSON.stringify(first.box)})`);
-        }
+        // The form's own strip: the line is no row of the deeds' lines.
+        inStrip += ONE;
+        const form = siblingOf(c)(strip)!;
+        const theirs = [...shown(form.elements)].find((s) => s.el.text_key === LOOK_WON)!;
+        if (line.holder?.name !== theirs.holder?.name) faults.push(`${c.name}: the look's line stands in "${line.holder?.name}", the form's in "${theirs.holder?.name}"`);
+        if (/^detail /.test(line.el.name)) faults.push(`${c.name}: the look's line is a row of the deeds' lines`);
       }
     }
-    console.log(`a look won, ${SCREEN}: in the form's strip in ${inStrip} bindings of a moment that has one, heading the deeds' lines in ${heads} other files, ${faults.length} faults`);
+    console.log(`a look won, ${SCREEN}: in the form's strip in ${inStrip} bindings, ${faults.length} faults`);
     expect(inStrip).toBeGreaterThan(NONE);
-    expect(heads).toBeGreaterThan(NONE);
     expect(faults.length, faults.slice(NONE, TWO * TWO * TWO).join('\n')).toBe(NONE);
   }, G2_READS_FILES_MS);
 
   it('the forms, bound for a ride that moved nothing, show no deed and no thing won of their sample; with deeds moved the form shows the ride\'s alone', () => {
-    for (const c of all.filter((o) => forms.includes(o.moment))) {
+    for (const c of all.filter((o) => SETTLED_FORMS.includes(o.moment))) {
       const calm = [...shown(boundWith(c, undefined))].filter((s) => !s.hidden);
       expect(calm.filter((s) => s.el.text_key === MOVED || WON.includes(s.el.text_key ?? '')), c.name).toEqual([]);
       const deeds = DEEDS.slice(NONE, TWO);
@@ -245,7 +240,7 @@ describe('the things a Victory won stand in its strip (SCREENS-run.md l.822; GAM
     ...(n < TWO ? [] : [won(around(MOUNTS, from, ONE), around(CODES, from, ONE), around(LOOKS, from, n - TWO))]),
   ];
   /** The name of what holds the strip's lines in the form of `n` things, by the form's own file. */
-  const stripName = (c: Carried, n: number): string | undefined => [...shown(siblingOf(c)(strips[c.moment]![n - ONE]!)!.elements)].find((s) => WON.includes(s.el.text_key ?? ''))?.holder?.name;
+  const stripName = (c: Carried, n: number): string | undefined => [...shown(siblingOf(c)(strips[calmOf(c.moment)]![n - ONE]!)!.elements)].find((s) => WON.includes(s.el.text_key ?? ''))?.holder?.name;
   /** The faults of a strip's lines: each once, in order, in the form's strip, no row of the deeds', in the room of its words, clear of every other word. */
   const faultsOf = (c: Carried, laid: Shown[], texts: string[], holder: string | undefined): string[] => {
     const out: string[] = [];
@@ -316,16 +311,18 @@ describe('the things a Victory won stand in its strip (SCREENS-run.md l.822; GAM
     expect(faults.length, faults.slice(NONE, TWO * TWO * TWO).join('\n')).toBe(NONE);
   }, G2_READS_FILES_MS);
 
-  it('more things than the last form has lines for: the strip holds the first of them, the rest head the deeds\' lines; so does every thing on a file whose moment has no strip', () => {
+  it('more things than the last form has lines for, calm and under a banner: the strip holds the first of them, the rest head the deeds\' lines', () => {
     const faults: string[] = [];
-    let [past, bare] = [NONE, NONE];
+    let past = NONE;
     const deeds = DEEDS.slice(NONE, TWO);
-    for (const c of all.filter((o) => !forms.includes(o.moment))) {
-      const most = strips[c.moment]?.length ?? NONE;
+    for (const c of all.filter((o) => !SETTLED_FORMS.includes(o.moment))) {
+      const most = strips[calmOf(c.moment)]?.length ?? NONE;
+      if (most === NONE) { faults.push(`${c.name}: its moment has no strip's form`); continue; }
       const settled = won(around(MOUNTS, NONE, ONE), around(CODES, NONE, ONE), around(LOOKS, NONE, Math.max(ONE, most - ONE)), deeds);
       const texts = linesOf(settled);
       const laid = boundWith(c, settled);
-      if (most > NONE) { past += ONE; faults.push(...faultsOf(c, laid, texts.slice(NONE, most), stripName(c, most))); } else bare += ONE;
+      past += ONE;
+      faults.push(...faultsOf(c, laid, texts.slice(NONE, most), stripName(c, most)));
       const rest = texts.slice(most).map((text) => laid.filter((s) => said(s.el) === text));
       const first = laid.find((s) => said(s.el) === lineOf(deeds[NONE]!));
       if (first === undefined || rest.some((r) => r.length !== ONE)) { faults.push(`${c.name}: a thing past the strip, or the first deed's line, does not stand once`); continue; }
@@ -336,9 +333,8 @@ describe('the things a Victory won stand in its strip (SCREENS-run.md l.822; GAM
         if (need === null || need.height > line.box[H] + HAIR) faults.push(`${c.name}: "${said(line.el)}" is ${line.box[H]} high and its words ask ${need?.height}`);
       });
     }
-    console.log(`things past the strip: ${past} files of moments with strips, ${bare} files with none, ${faults.length} faults`);
+    console.log(`things past the strip: ${past} files, ${faults.length} faults`);
     expect(past).toBeGreaterThan(NONE);
-    expect(bare).toBeGreaterThan(NONE);
     expect(faults.length, faults.slice(NONE, TWO * TWO * TWO).join('\n')).toBe(NONE);
   }, G2_READS_FILES_MS);
 });

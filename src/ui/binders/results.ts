@@ -18,6 +18,7 @@ import { hasWords as hasKey, nameOf, words } from '../words';
 import { phasesOf } from './boss_bar';
 import { fightOf } from './boss_warning';
 import { LAST_ROW_SHOWS } from './chest';
+import { BANNER_FORM, roomOfMoment, roomedMoment } from './g2/banner-room';
 import { layLines, topIn } from './g2/row-lines';
 import { settledOf } from './g2/settled';
 import type { Settled } from './g2/settled';
@@ -996,11 +997,21 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   if (room < sumNeeds) {
     const rowTops = [...new Set(across.filter((k) => !marks.includes(k)).map(topOf))].sort((a, b) => b - a);
     const from = rowTops.find((top) => pane.box![H]! + lower - top >= sumNeeds);
-    if (from === undefined) return;
-    heads = across.filter((k) => !marks.includes(k) && topOf(k) >= from - HAIR);
-    lead = from;
-    room = pane.box[H]! + lower - lead;
-    for (const k of heads) across.splice(across.indexOf(k), 1);
+    // NOTHING STANDS ACROSS THE TWO BOXES AND THE WINDOW IS LOWER THAN THE SUM WITH ITS TWO INSETS (the keeper's
+    // row O3331: under the save's banner the strip of a weapon revealed with a look won stands on the page, three
+    // lines high, and the iPad's list at the middle Text size is left a window a little lower than the sum asks;
+    // as composed the sum scrolled there, against the lead's row (1) of Dec 6, 2026, 8:51 AM MT, "THE SUM ALWAYS
+    // IN VIEW"). PICK (rule 24 (1); no line rules the inset of the sum in a box lower than the composer laid
+    // it, the same pick as the window the hint made shorter, above): where the sum's plate and its note still
+    // stand whole in the window's height, the sum stands beside the list in that box, the room left shared over
+    // and under it. A window lower than the sum itself stays as composed. Undo: this one condition.
+    if (from === undefined && !(across.length === 0 && room >= bare - HAIR)) return;
+    if (from !== undefined) {
+      heads = across.filter((k) => !marks.includes(k) && topOf(k) >= from - HAIR);
+      lead = from;
+      room = pane.box[H]! + lower - lead;
+      for (const k of heads) across.splice(across.indexOf(k), 1);
+    }
   }
   const ride = bar !== undefined && heads.includes(bar) ? marks : [];
   for (const k of ride) across.splice(across.indexOf(k), 1);
@@ -1100,7 +1111,15 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
  */
 function closeGold(strip: LayoutElement, lines: LayoutElement, labels: readonly LayoutElement[], heads: readonly LayoutElement[], room: number): void {
   const [first, second] = labels;
-  if (first === undefined || second === undefined || lines.box![Y]! + footOf(second) <= room + HAIR) return;
+  if (first === undefined || second === undefined) return;
+  // A FILE THAT ITSELF LAYS ITS FIRST TWO LINES A LINE LESS A FOOT'S SHARE APART (the keeper's row O3331: the
+  // planning's module spreads the lines of a one-list form so, on the computer at the largest Text size, in the
+  // strip's forms of a Defeat in a lord's ring and of one with a weapon revealed; no file carried before them
+  // held such a room, tests/ui/binders/results-gold-apart.test.ts THE WITNESS) closes up too, though its first
+  // view holds two lines: row O1822's rule is of the page, whoever laid the room. PICK (rule 24 (1); the same
+  // rule and the same close as above, no new measure). Undo: `apart` out of the condition.
+  const apart = second.box![Y]! - footOf(first) >= first.box![H]! * (WHOLE_SHARE - LAST_ROW_SHOWS) - HAIR;
+  if (lines.box![Y]! + footOf(second) <= room + HAIR && !apart) return;
   const gaps = labels.slice(1).map((l, i) => l.box![Y]! - footOf(labels[i]!)).filter((g) => g > HAIR);
   if (gaps.length === 0) return;
   const gap = Math.min(...gaps);
@@ -1358,7 +1377,13 @@ function lineOfTheForm(elements: LayoutElement[], like: LayoutFile | null, file:
 export const DEEDS_FORM: Readonly<Record<string, string>> = { defeat: 'defeat_deed_lines_not_approved', victory: 'victory_deed_lines_not_approved' };
 /** The strips' forms, by the moment each is laid over: the first with one thing more, the next with two, and on, as the composer named them. */
 export const WON_FORMS: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
-  defeat: { [ROWS_FORM]: ['defeat_look_won_not_approved'] },
+  defeat: {
+    [ROWS_FORM]: ['defeat_look_won_not_approved'],
+    // The road's other moments of a Defeat, each with the look a deed paid in its strip (the keeper's row O3331).
+    defeat_boss_ring: ['defeat_boss_ring_won_1_not_approved'],
+    defeat_lord_ring: ['defeat_lord_ring_won_1_not_approved'],
+    defeat_weapon_revealed: ['defeat_weapon_revealed_won_1_not_approved'],
+  },
   victory: {
     victory_first_clear: ['victory_first_clear_won_1_not_approved', 'victory_first_clear_won_2_not_approved', 'victory_first_clear_won_3_not_approved', 'victory_first_clear_won_4_not_approved'],
     victory_unopened_chests: ['victory_unopened_chests_won_1_not_approved', 'victory_unopened_chests_won_2_not_approved', 'victory_unopened_chests_won_3_not_approved', 'victory_unopened_chests_won_4_not_approved'],
@@ -1367,11 +1392,17 @@ export const WON_FORMS: Readonly<Record<string, Readonly<Record<string, readonly
   },
 };
 /**
- * The moments that are forms alone: carried for the binder and named by no road (src/ui/flow.ts), so none has a
- * file under the save's banner. The row's form is never a tree a player sees (the composer lays its sum in the
- * sideways phone's list, which the page's own form does not); a strip's is, laid over its moment.
+ * The moments that are forms alone: carried for the binder and named by no road (src/ui/flow.ts). The row's form
+ * is never a tree a player sees (the composer lays its sum in the sideways phone's list, which the page's own
+ * form does not), and it has no file under the save's banner; a strip's is, laid over its moment, and each is
+ * carried once more for the room under each banner (the keeper's row O3331; ./g2/banner-room.ts `roomedMoment`).
  */
-export const SETTLED_FORMS: readonly string[] = [...Object.values(DEEDS_FORM), ...Object.values(WON_FORMS).flatMap((by) => Object.values(by).flat())];
+const STRIP_FORMS: readonly string[] = Object.values(WON_FORMS).flatMap((by) => Object.values(by).flat());
+export const SETTLED_FORMS: readonly string[] = [
+  ...Object.values(DEEDS_FORM),
+  ...STRIP_FORMS,
+  ...STRIP_FORMS.flatMap((strip) => (Object.keys(BANNER_FORM) as (keyof typeof BANNER_FORM)[]).map((trouble) => roomedMoment(strip, trouble))),
+];
 /**
  * THE RING A KNIGHT FELL IN, A BOSS'S OR A LORD'S (the keeper's row O1789; game-plan/GAME-PLAN-exact-rules.md l.105,
  * G7: "Defeat shows that name and exact remaining health bar, with phase marks if it was a lord";
@@ -1438,10 +1469,12 @@ const abreast = (a: LayoutElement, b: LayoutElement): boolean => a.box![X]! < ri
  * PICK (rule 24 (1); l.822: "No cap on their number", and the composer lays a file for each count): the forms
  * end at a count (pipeline/compose/moments/victory.py `OVER`); a ride that won more takes the last, and the
  * things past its lines HEAD THE DEEDS' LINES, in their row, so the player is told of each on the screen that
- * settled it. So does every thing won on a file whose moment has no strip of its own (the Defeat inside a ring
- * or with a weapon revealed, a file under the save's banner). Undo: `rest` below empty, and those things are
- * said nowhere on the results. NOT WHAT l.822 ASKS ("They are never in the scrolling rows"): the cure is a strip
- * for those moments and counts (the composer's names above), not a line of this function.
+ * settled it. So does every thing won where no form of the file's own room has come (`forms.won` empty). Undo:
+ * `rest` below empty, and those things are said nowhere on the results. NOT WHAT l.822 ASKS ("They are never in
+ * the scrolling rows") for a count past the last form: the cure is a form of that count, not a line of this
+ * function.
+ * EVERY MOMENT A ROAD NAMES HAS ITS STRIPS, in the calm room and under each banner (the keeper's row O3331;
+ * `WON_FORMS`, `bindEnded`): the Defeat inside a ring, a boss's or a lord's, and with a weapon revealed too.
  * A file that holds a line of the kind and a ride that won none: the sample's thing is not shown as this ride's.
  */
 function layWon(elements: LayoutElement[], forms: ResultForms, settled: Settled | null): Said[] {
@@ -1701,8 +1734,15 @@ const bindEnded: Binder = (elements, { screen, state, ui, file, sibling }) => {
   if (state === null) return;
   const form = (moment: string | undefined): LayoutFile | null => (moment === undefined ? null : sibling?.(moment) ?? null);
   // The strips of the file's own moment, by the file's own word of it (`<the screen's name>, <the moment>`).
-  const moment = ((file as Partial<LayoutFile>).screen ?? '').split(', ').pop() ?? '';
-  bindResults(elements, state, ui, file, { rows: form(ROWS_FORM), deeds: form(DEEDS_FORM[screen]), won: (WON_FORMS[screen]?.[moment] ?? []).map(form) });
+  const momentOf = (of: Pick<LayoutFile, 'screen'> | Partial<LayoutFile>): string => (of.screen ?? '').split(', ').pop() ?? '';
+  const moment = momentOf(file as Partial<LayoutFile>);
+  // A file composed for the room under a save's banner (./g2/banner-room.ts) has the strips of the road's moment it
+  // is of, each composed for that same room (the keeper's row O3331): `sibling` answers the form of the file's own
+  // room where one is carried, and a form of another room is not laid (`sameRoom`: its tree would stand where the
+  // banner does, or leave a calm page the lower room).
+  const room = roomOfMoment(moment);
+  const sameRoom = (held: LayoutFile | null): LayoutFile | null => (held !== null && (roomOfMoment(momentOf(held))?.trouble ?? null) === (room?.trouble ?? null) ? held : null);
+  bindResults(elements, state, ui, file, { rows: form(ROWS_FORM), deeds: form(DEEDS_FORM[screen]), won: (WON_FORMS[screen]?.[room?.calm ?? moment] ?? []).map((strip) => sameRoom(form(strip))) });
   // The run has ended and still stands under the screen (Victory's layout lays its panel over the field, dimmed).
   // STAND-IN (art owed: LR75's Defeat background, "PLACEHOLDER backdrop owed: Defeat background (LR75)", and the
   // left column's Defeat art, "PLACEHOLDER Defeat art", on the upright phone "PLACEHOLDER Defeat background: the

@@ -52,6 +52,20 @@ const NOT_APPROVED = '_not_approved';
  */
 export const roomedMoment = (moment: string, trouble: Banner): string => `${BANNER_FORM[trouble]}_${moment.endsWith(NOT_APPROVED) ? moment.slice(0, -NOT_APPROVED.length) : moment}${NOT_APPROVED}`;
 
+/**
+ * The room a moment's name says it was composed for (the keeper's row O3331): the trouble whose banner it stands
+ * under and the name between the two ends `roomedMoment` writes; null of a calm moment. The name between is the
+ * calm moment's where that one is the planning's (a road's moment, src/ui/flow.ts); a moment of the build's own
+ * has lost its own ending there (`roomedMoment` ends a name once).
+ */
+export function roomOfMoment(moment: string): { trouble: Banner; calm: string } | null {
+  for (const trouble of Object.keys(BANNER_FORM) as Banner[]) {
+    const head = `${BANNER_FORM[trouble]}_`;
+    if (moment.startsWith(head) && moment.endsWith(NOT_APPROVED) && moment.length > head.length + NOT_APPROVED.length) return { trouble, calm: moment.slice(head.length, -NOT_APPROVED.length) };
+  }
+  return null;
+}
+
 /** A screen's file and the way to its siblings, as its binder is to be given them. */
 export interface Roomed { file: LayoutFile; sibling: (moment: string) => LayoutFile | null }
 

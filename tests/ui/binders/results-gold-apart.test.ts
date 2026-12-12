@@ -32,7 +32,7 @@ import { widths } from '../../../src/ui/own-words';
 import { ITEMS } from '../../../src/ui/binders/store';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, composedOf, G2_READS_FILES_MS, calmOf, inRoomOf, isRing } from './g2-kit';
+import { carried, composedOf, G2_READS_FILES_MS, inRoomOf, isRing, roadOf, wonOf } from './g2-kit';
 
 /** The moments of a weapon revealed, by the ending of their names (victory_weapon_revealed, defeat_weapon_revealed). */
 const REVEALED = /weapon_revealed$/;
@@ -82,7 +82,7 @@ function linesIn(pane: LayoutElement): Line[] {
   }
   return out;
 }
-interface Bound { at: string; family: string; elements: LayoutElement[]; composed: Composed; composedAs: LayoutElement[][] }
+interface Bound { at: string; family: string; /** A strip's form of the things won (./g2-kit.ts `wonOf`). */ form: boolean; elements: LayoutElement[]; composed: Composed; composedAs: LayoutElement[][] }
 function boundAll(): Bound[] {
   const { state, ui } = ended();
   const all = screens.flatMap((screen) => carried(screen).map((c) => ({ screen, ...c })));
@@ -98,9 +98,12 @@ function boundAll(): Bound[] {
     const form = isRing(c.moment) ? formOf(c.family, c.size, c.moment) : null;
     // A file of a weapon revealed is bound to a ride that revealed one the Store sells, as the page asks for it
     // (src/ui/flow.ts): both lines of the things won stand, the name and the price.
-    const told = REVEALED.test(calmOf(c.moment)) ? { ...ui, revealedNow: SOLD } : ui;
+    // A strip's form (the keeper's row O3331) is bound as the page lays it: to the ride of the road's moment it
+    // is laid over, which won as many things as the form has lines for (./g2-kit.ts `roadOf`, `wonOf`).
+    const won = wonOf(c.screen, c.moment);
+    const told = { ...ui, ...(REVEALED.test(roadOf(c.moment)) ? { revealedNow: SOLD } : {}), ...(won === null ? {} : { settled: won }) } as typeof ui;
     bindResults(elements, { screen: c.screen, state: own, ui: told, file: c.file, ...(form === null ? {} : { sibling: (m: string) => (m === ROWS_FORM ? form : null) }) });
-    return { at: `${c.screen} ${c.moment} ${c.family}${c.size}`, family: c.family, elements, composed: composedOf(c.file, elements), composedAs: [c.file.elements, ...(form === null ? [] : [form.elements])] };
+    return { at: `${c.screen} ${c.moment} ${c.family}${c.size}`, family: c.family, form: won !== null, elements, composed: composedOf(c.file, elements), composedAs: [c.file.elements, ...(form === null ? [] : [form.elements])] };
   });
 }
 let kept: Bound[] | null = null;
@@ -129,15 +132,19 @@ describe('two lines of gold in sight do not stand a line apart (O1822)', () => {
   // The words are measured as the page measures them: a row grows where its words ask a line more.
   beforeAll(async () => { await widths(); });
 
-  it('THE WITNESS: the carried files themselves, before any binder, hold no such room between two lines of gold', () => {
-    const rooms: Room[] = [];
+  it('THE WITNESS: the carried files a road names, before any binder, hold no such room between two lines of gold; a strip\'s form that holds one is closed by the binder', () => {
+    const rooms: (Room & { form: boolean })[] = [];
     for (const b of bound()) for (const s of b.composed.scrolls) {
       const as = [...each(b.composedAs[0]!)].find((el) => el.name === s.name && isPane(el));
-      if (as !== undefined) rooms.push(...roomsOf(`${b.at}: ${s.name}`, b.family, as));
+      if (as !== undefined) rooms.push(...roomsOf(`${b.at}: ${s.name}`, b.family, as).map((r) => ({ ...r, form: b.form })));
     }
     expect(rooms.length).toBeGreaterThan(0);
     expect(new Set(rooms.map((r) => r.family)).size).toBeGreaterThan(1);
-    expect(rooms.filter((r) => r.share >= APART - HAIR).map(tell).slice(0, SHOWN)).toEqual([]);
+    const apart = rooms.filter((r) => r.share >= APART - HAIR);
+    // The planning's module spreads the lines of some strips' forms so (the keeper's row O3331): those the binder
+    // closes (src/ui/binders/results.ts `closeGold`), and the test under this one holds every file bound.
+    console.log(`the witness: ${rooms.length} rooms between two lines of gold in the carried files; ${apart.length} of ${APART.toFixed(2)} of a line or more, ${apart.filter((r) => r.form).length} of them in a strip's form:\n${apart.map(tell).join('\n')}`);
+    expect(apart.filter((r) => !r.form).map(tell).slice(0, SHOWN)).toEqual([]);
   }, G2_READS_FILES_MS);
 
   it('BOUND AS THE PAGE BINDS IT, no two lines of gold whole in sight stand a line less a foot\'s share apart, in any window that scrolls', () => {
