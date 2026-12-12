@@ -1,5 +1,40 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## ROW O3300, THE LENT LINE HANDED IN (4ae86f32 on agent/tools-o3300-memory): vite.config.ts l.16 asks the memory of the approved pictures in a test run's own start and nowhere else; a build, the page server and every tool read every picture whole, measured for real. Dec 12, 2026
+
+Written at 12:46 AM MT (clock read). Every result is on my list of 22 lines (md5 d44cde70).
+
+THE LEND. The lead's tl23 (12:29 AM): "THE LINE OF vite.config.ts l.16 IS LENT, on these terms. (1) The memory is asked ONLY where the start is a test run; a build, the page server, the old-build-check and check-config read every picture whole as now, and a test holds that. (2) How the line knows a test run is your pick. (3) It goes as one commit of its own over febaa71c." The same mail: my pick on O3294 stands (neither Node nor vitest moves inside a phase), and the heads 49f84273, 560c5a7b, 34bb51c1, febaa71c and e9727e84 are taken.
+
+THE HEAD. 4ae86f32518dde2aef416b52e43925ebc0fd189e on agent/tools-o3300-memory, three commits over febaa71c01b8ec43d8100b038d41b25d291883db (five over main e6621f0f):
+- 56a9cee241b29d90460d7592f5d2146227d8e8d6, red first: tests/tools/approved-memory-starts.test.ts and its helper tests/tools/approved-memory-starts/start.mjs alone. Red: the file does not load (the tool has no such names yet), 1 file failed, no test run.
+- 3f75e0e62b237ca26c77a213e9d36e69ea16202b, the tool: tools/config-env.mjs knows a test run's own start. 6 of 8; the two clauses that ask vite.config.ts for the word stay red (5 and 6b).
+- 4ae86f32, THE LINE, a commit of its own, one line of one file: `loadConfig()` becomes `loadConfig({ memory: 'test-run' })`. 8 of 8.
+Term (3) read as: the line's change is a commit that holds nothing else, on the head over febaa71c. The line cannot know a test run without the tool, so two commits stand under it; if the lead meant one commit in all, the three are squashed on his word.
+
+THE PICK, term (2) (PICK, marked in tools/config-env.mjs at testRunStart). A start is a test run's own where BOTH hold: the runner wrote its word into VITEST (`true`: vitest's cli-api l.14902 writes it before it loads a config), AND the file Node was started with is the runner's own, node_modules/vitest/vitest.mjs, links followed on both sides (node_modules/.bin/vitest is a link to it). WHY NOT THE WORD ALONE, which vite.config.ts l.33 already reads: every child of a test run carries VITEST, so a build, a page server or a tool that a test starts would be taken for a test run and would trust the memory; that is the case term (1) forbids. Anything that cannot be read is a no: the whole and slow side. THE PICK'S COST: a start of the runner by its API from a program of our own is not known as a test run and reads whole; no tool of the repo starts it so today (STATED from `rg` over tools/). Easy to undo: one function.
+The line writes a word and not a call, `memory: 'test-run'`, so that only l.16 of vite.config.ts moved (l.7, the import, is not lent). `memory: true` and the bare call do what they did on febaa71c.
+
+WHAT THE TEST HOLDS (8 clauses, tests/tools/approved-memory-starts.test.ts): 1 the runner's own start is known by its file and by its link; 2 nine other starts are not, each with the runner's word and the real file it starts with (Vite's build, the page server, the page server of a built site, tools/build.mjs, check-config, the gate, page-opens, tests/app/save/old-build-check.mjs, a worker of the runner), and a Node with no file, a file that is not there, an empty word, a file of another name; 3 the runner's file without the runner's exact word is not one (seven envs); 4 the bare call never asks, `true` always, the word only in the runner's own start, another word never; 5 vite.config.ts writes the one call with the one word and no file of tools/ writes a word into its call; 6a, 6b, 6c PLAYED in a Node of its own through vite.config.ts as Vite itself loads it (loadConfigFromFile), reads counted in front of node:fs: a build inside a test run reads every picture the manifest names on this disk and neither reads nor writes the memory's file; the runner's own start reads the memory's file; the same start without the runner's word reads whole; the bare call in a process that looks in every way like the runner's own reads whole. Time limit named, 240,000 ms (the plays read 429 MB whole).
+WHAT IT CANNOT HOLD (in its head): the plays make a process LOOK like a start; no build and no page server is run whole by the test. That is why the next paragraph is measured by hand.
+
+THE REAL STARTS, MEASURED by hand with a counter preloaded into every Node (`NODE_OPTIONS=--import=/tmp/g/am/count.mjs`, a scratch file outside the clone that counts reads of references/approved/ and of the memory's file per process), each alone, on the three files as committed:
+| the start | the process that loads the config | pictures read | the memory's file read | written |
+|---|---|---|---|---|
+| `npx vitest run tests/rng.test.ts`, twice | node_modules/.bin/vitest run, VITEST true | 0 and 0 | yes | no |
+| `npm run check-config` | tools/check-config.mjs | 172 | no | no |
+| the page server (`node node_modules/vite/bin/vite.js`, 15 s) | node_modules/vite/bin/vite.js | 172 | no | no |
+| `npm run build` (exit 0, 103 s) | node_modules/vite/bin/vite.js build | 172 | no | no |
+172 is every picture the manifest names (the config's own line of the same build: "all 172 hashes equal references/approved/MANIFEST.sha256"). The two vitest starts took 3.5 s and 1.8 s whole, against 8.7 s for one file earlier tonight with the cache warm and about 26 s cold (the entry below). NOT MEASURED by hand: tests/app/save/old-build-check.mjs run for real (it needs a browser and an older commit's files); it is held by clause 2 alone, by the file it starts with.
+
+MUTATIONS BY HAND, nine, each red and each laid back (MEASURED, `npx vitest run --config /tmp/g/am/starts.config.mjs`): the line with `memory: true` (5, 6a, 6b red); the runner's word alone taken (2, 4, 6a); the file alone taken (3, 4, 6b); any word asks the memory (4); loadConfig takes the memory whatever is asked (6a, 6b, 6c); the link not followed (1); the file's name alone compared (2); a tool that writes a word into its call (5); the runner's word any word (3).
+
+OTHER RIDES on 4ae86f32, each ALONE (nothing beside it on my seat): `npx tsc --noEmit` exit 0 (on the same three files before the commits). `npx vitest run tests/tools`: exit 0, 144 s, 55 files passed, 1,045 passed and 7 expected fail (168 s and 177 s for the two rides before the line, on other trees: STATED as a pointer, not a like-for-like measure). `npm run page-opens -- e6621f0f...`: build exit 0 after 69 s, "PASS: the built page opens 3 ways" (a player's page ready in 12,499 ms, the capture page of the game 7,195 ms, the capture page alone 3,015 ms; no fault of the page, no request that left this machine). NOT RUN: a whole `npm test`, the gate.
+
+THE SCAFFOLD BUILDER'S MEASURE of febaa71c on his seat (his mail of 12:27 AM, STATED, his): loadConfig with the memory 1,584 ms at the first start (it writes the memory), then 496, 519 and 468 ms, against 1,390, 1,115 and 1,084 ms bare; his seat is not the slow one.
+
+NOT DONE: the last three mends of the twelve are not yet ridden under the guard (tests/sim/rider/walls-clip; the boss roles' two runner rides, which he says are 10 of 10 and 5 of 5 under the guard, STATED by the lead's tl23); the guard over all twelve together. The worktree is back on agent/tools-o3282-guard at 34bb51c1, status clean. Disk 4,711 MB free.
+
 ## ROW O3294 PROPOSED AND HELD (e9727e84 on agent/tools-o3294-node20): the runner asks Node 22.12 or later, the build runs 20.20.2; my pick is that neither gives way inside a phase, and a test now holds what the gap costs; THE LORDS' MEND green under the guard (nine of twelve in). Dec 12, 2026
 
 Written at 12:18 AM MT (clock read). Every result is on my list of 22 lines (md5 d44cde70).
