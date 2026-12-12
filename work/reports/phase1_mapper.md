@@ -1,5 +1,42 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 2:39 PM MT, Dec 12: picks 1436 to 1440; five lots in; the owners' answers; rev 314 in build
+
+PICKS of the keeper since 2:28 PM MT (RULE 24 (1); each lot by HIGH mail with its file attached):
+- 1436, floor reader 6: LOT AFB, five of the nine rows of LOT AEO (O440, O636, O2656, O2677, O2751): for each, is the cure under 02dfdff035c829feb1a1b9021385ca3a125d15e6 by ancestry on his tree, and does its test ride green there. Plan line: the lead's kp67, "a reader shows by a compare that the cure lies under 02dfdff0 and that its test ran green there, then it closes". Reason: his seat rode LOT AEJ part 2 on that tree a quarter of an hour before. The prober has given his yes to it, STATED by him at 2:38 PM MT: one chain of 9.
+- 1437, the sample mapper: LOT AFC, the 30 closed rows of LOT AEJ part 2 read against floor reader 6's lines (HOLDS, A PART, BESIDE, NOT RUN), and the two expected fails of tests named under O2779 that carry no row of mine yet. Plan line: the lead's pm273, "a close that rests on a line NOT RUN stays open until it is run". Reason: a second reader, not the rider, says which close stands.
+- 1438, nine owners, one HIGH mail each of at most 10 lines: the rows the sample mapper's LOT AEW part 2 reads as buildable now. Plan line: the OWED order, "mail each owner its rows that wait on nothing, once". All nine answered; their answers are below and set columns in rev 315.
+- 1439, floor reader 3: LOT AFD, 13 rows that wait on a reader's ride (O2687, O575, O1982, O2862, O2979, O1103, O1161, O1212, O2703, O783, O3224, O3134, O368). Reason: his seat was free at 2:34 PM MT and holds the tree of 02dfdff0. The prober: he names his list to the prober first.
+- 1440, a candidate of the first ten minutes, one line to the lead at 2:37 PM MT by his rule: floor reader 1, on the built page of 02dfdff0 on the iPad (his session D18, MEASURED by him, STATED to me), read the Upgrades price the first rank of SPEED at 180 and the second at 1,800, where by his line `src/data/tables.json` l.4732 to l.4743 names another base price for that upgrade. He claims no fault and states no cause; whether his tool's own save or a rule of the plan makes the figure is UNKNOWN. A row of its own in rev 315, owner UNKNOWN until read; the read (the table, the code that prices a rank, the plan's line, a test) is dealt to floor reader 3 before LOT AFD. The ledger and the store were read first under up_mount_speed, Base price, first rank: no row holds it.
+
+LOTS IN since 2:26 PM MT, each STATED by its reader, none laid yet (rev 315):
+- LOT AEJ part 2, floor reader 6, on 02dfdff0: 61 lines named, 52 ridden, all exit 0 (1,031 tests: 985 passed, 3 expected fails, 43 skipped), 9 NOT RUN FOR THE TREE; 62 pairs in 30 rows: HOLDS 41, A PART 5, BESIDE 7, NOT RUN 9.
+- LOT AEW, the sample mapper, 183 rows: BUILT 127, IN PART 13, IN HAND 7, NOT BEGUN 18, UNKNOWN 18; buildable now YES 37, NO 133, UNKNOWN 13.
+- LOT AEV, floor reader 3, on 02dfdff0: 26 files, 26 exit 0, 327 passed, 1 expected fail; MET 9 (O2514, O2543, O2544, O1992, O2540, O2542, O2638, O2925, O2683), MET IN PART 4 (O2416, O2527, O2635, O2636); part 2: six files, 67 of 67.
+- LOT AEZ, floor reader 8, the five rows the lead sent back: a ruling asked on O331 and O3138, none on O368, O2051, O3277; a new cell written for each.
+- LOT AEX part 2, floor reader 5, 26 rows for the lead by the kinds of pm268 (1): (c) 2, (d) 3, (f) 15, no row for the lead 6. His file goes to the lead with the hand-in of rev 314.
+
+THE OWNERS' ANSWERS to pick 1438, each STATED by its owner, not measured by me:
+- the elites' builder: O2998 and O3108 wait on the lead; O3067 does not.
+- the core math's builder: O3334 built and handed in (cure 4367a969, not under 02dfdff0), O362 and finding 1 of O3072 wait on the lead; that finding is the Queen's.
+- the bosses' builder: O3200 handed in at 4fbfd82abc21b674e9ac5275e9476d214be6649c; O3293 inside his one head c8c80272 for the ninth; the senders of B340 and B612 are built at ebb27a1b in that head; he asks a row for B429.
+- the enemies' builder: O969 is held by f80c9c4a and waits on its landing; O970 holds nothing to build; his seat holds no row that waits on nothing.
+- the floors' builder: the cure of O2869 is begun and not committed; his other rows wait on that head.
+- the scene's builder: what is left of O893 is one call in `src/app/world.ts`, lent to him by the app's builder at 2:34 PM MT, after O2865.
+- the lords' builder: O1520 waits on the prober's line; O3012 on a ride of `tests/lands/la5`.
+- the rider and field's builder: O3205, O3206, O3215 wait on a landing (55f7a3de); O3361 is in hand.
+- the third screens' helper: his whole line is one head, c8e875b5386d3cf43642ecca46db3a7f9adc1882, handed in at 2:13 PM MT; one new row asked (the composer tells a glued line with a plain space).
+
+THE PROBER, MEASURED BY HIM in his whole store, STATED to me:
+- at 2:28 PM MT: the seven shas of the four rows of LOT AEM (3a37bc22, d5bce6fe, 089b377a, 1b73359c, 2237e9fc, 07bf8d93, 13f722a8) each lie under 02dfdff0. MEASURED by me at 2:31 PM MT, `git merge-base --is-ancestor` in my clone under the flag, exit 0 for each of the seven. GitHub's compare was not made, by his word that no call is needed.
+- at 2:38 PM MT: the five shas floor reader 8 could not place (e35382ff, 6e9057fd, 82c8795a, 696a545f, 179d7086) each do NOT lie under 02dfdff0. None of the five is in my clone: not measured by me.
+
+ROWS TO NUMBER in rev 315, the ledger read first for each: the third screens' helper's glued line; the tools' builder's child runner of `tests/tools/modules-watch.test.ts` that lacks the flag; the capture builder's two for the screens' owner; B429; the two expected fails under O2779; the slider find under O3159; the price read of pick 1440.
+
+SEATS WITH NO ROW TO BUILD, to be named to the lead in the hand-in of rev 314 (pm185): the kit's builder, the giants' painter, the knight's painter, the data's builder, the enemies' builder; the tools' builder's one cure waits on the prober.
+
+NOT DONE at 2:39 PM MT: rev 314 (its scripts are being written; the mails of its freeze are 93 files). NOT RUN: any test, by me. Free disk 10,136 MB, MEASURED at 2:37 PM MT.
+
 ## 2:29 PM MT, Dec 12: the lead's kp67 taken; picks 1427 to 1435; rev 314 in build
 
 The lead's mail of 2:23 PM MT (his kp67, kept whole in my store of mails) rules, STATED by him: eleven things A to K become rows, each with its owner; the ten closes that floor reader 4 read as NOT SOUND (LOT AEI) open again until their line is run, his own five with them; of the nine rows of LOT AEO a row closes where a reader shows by a compare that its cure lies under 02dfdff035c829feb1a1b9021385ca3a125d15e6 and that its test ran green there; the mark of the first ten minutes is set on rows O3264, O3268, O3271, O3237, O3235, O3226 and not on O3272; his hold on O2925 lifts when floor reader 3's ride of its test reads green; five rows of his column (O331, O368, O2051, O3138, O3277) come back to me because the cell does not say what is asked of him; the prober is to be told my count of calls at GitHub, and such calls are named to him first from here.
