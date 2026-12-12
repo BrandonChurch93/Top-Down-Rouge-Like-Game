@@ -2,6 +2,18 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 174 AND 175, THE STILLS TOOL ENDS BY ITSELF, AND THE TESTS THAT READ THE REGISTER: NO PICTURE, NO PACK, NO ROW OF THE KIT MOVES (the lead's kt84 and kt86 of Dec 12, 2026)
+
+THE TOOL'S END (KIT 174). `tests/world/kit/stills.mjs` ends by an exit of its own, 0, when its last line is said: `process.stdout.write('', () => process.exit(0))` is its last statement. Before, it ended only when nothing held node open, and a handle held open by anything kept it alive after its stills were made and its turn given back (MEASURED with a watcher held open on purpose). Whoever adds work to the tool after its last line adds it BEFORE that statement. HELD BY: `tests/world/kit/ui_kit.stills_end.test.ts` (red before the cure: `red/KIT 174 the stills tool stays alive after its stills where a handle is held open, the test red on b83da6b5, before the cure.txt`). Seven files of tests/world/kit start the tool now: the six of KIT 173 and this one.
+
+WHO READS THE REGISTER (KIT 175). A row set in `kit.json` under a head that other rows bear is counted by tests outside the kit's folder. `tests/lands/look/title-art-loaded.test.ts` counted the rows under "art.title." and was red from KIT 164 (the four rows `art.title.lettering.<family>`) until this KIT: it was in neither of my lists. THE LIST OF THE READERS, made anew each time, never kept as a file:
+
+    LC_ALL=C rg -l "kit-register|kit/register\.json|ui/pack\.json|ui_kit\.mjs" tests --glob '!tests/world/kit/**' | rg '\.test\.ts$' | sort
+
+(Dec 12, 2026: 176 test files, 22 of them in the focus list, 154 in neither list.) A hand-in that moves a row of the register or of the pack rides the readers that are in neither list as a run of its own, named to K1 with its count before it begins, and says its figures; a hand-in that moves no row says so and names the list NOT RUN. `tests/ui/carry.test.ts` and `tests/ui/carried-blanks.test.ts` are not readers; they fetch by themselves where a clone lacks ids of research/round7/compose/layouts (K1, Dec 12, 2:54 AM MT) and are never added to a list without his two reads.
+
+THE TITLE'S ART, WHAT A FAMILY HOLDS at the menus: its painting, its lettering (`TITLE_LETTERING(family)`) and the rider; a ride and the time over one hold none. Held by `tests/lands/look/title-art-loaded.test.ts`, which prints the bytes by family.
+
 ## KIT 173, THE STILLS TOOL DRAWS ONE RUN AT A TIME ON A SEAT: NO PICTURE, NO PACK, NO ROW OF THE KIT MOVES (the keeper's row O3308; the lead's pr136, pr137 and kt85 of Dec 12, 2026)
 
 WHAT IT IS. `tests/world/kit/stills.mjs` takes a turn before it serves the page or opens a browser (`tests/world/kit/stills_turn.mjs`, KIT 150). The number of turns, `TURNS`, is now 1: it was 2. Two runs at one time did not paint every px alike (KIT 171, MEASURED in the stills of row O1615's test: 22 px of one button one step of one channel apart in 3 of 8 stills of one window; the cause is UNKNOWN).

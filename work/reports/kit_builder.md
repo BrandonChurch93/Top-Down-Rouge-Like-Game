@@ -5,6 +5,60 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 174: THE STILLS TOOL ENDS BY ITSELF (the second screens helper's note; the lead's kt84), AND KIT 175: A TEST THAT COUNTED THE REGISTER OF BEFORE THE LETTERING, RED ON THE JOIN OF THE EIGHTH (the landing builder's mail; the lead's kt86) (written Dec 12, 2026, 3:08 AM MT, clock read)
+
+THE LINE: `agent/world-kit-joins`. Over b83da6b5 (KIT 173): 85249d4f (KIT 174, the failing test and its red file), dce0b0af (KIT 174, the cure, tests/world/kit/stills.mjs alone), 9d89dcec (KIT 175, one commit over d0fd67bc: the mended test and its red file), 83099091 (9d89dcec joined into the line), and this block's commit (my report and my recipe, no code). Main under it: e6621f0f, read at origin by ls-remote at 3:06 AM MT; no main was joined.
+
+### KIT 174
+
+WHAT WAS SAID. G2, Dec 11, 11:32 PM MT: on his seat `tests/world/kit/stills.mjs` stayed alive about 30 minutes after its stills were written and its turn given back, an inotify handle open, twice. The lead's kt84: read stills.mjs after the whole run, before O2051.
+
+READ. The tool closed its browser and its server, gave its turn back, said its last line and then ended only when nothing held node open. It had no exit of its own.
+
+A PROBE (K1's yes of 1:53 AM MT; its stills under /tmp/k174/s, its logs /tmp/k174/plain.txt and held.txt), MEASURED: the tool as it was, one moment of one window: last line 01:55:07.788, exit 0 at 01:55:07.917. The same run with `node --import` of a file that holds one `fs.watch` open: last line 01:55:21.331, alive until a timeout of mine at 01:58:08.431, exit 124. So any handle held open keeps it alive. WHICH handle stayed open on G2's seat is UNKNOWN: on my seat the tool as it was ended by itself in every run.
+
+THE FAILING TEST FIRST (85249d4f; K1's word of 2:01 AM MT: the first commit holds the test with its red file, the second the cure). `tests/world/kit/ui_kit.stills_end.test.ts`: one run of the tool with a watcher held open on purpose; it must write its still, say its last line and end with 0 within END_MS. MEASURED alone on b83da6b5 with the test laid, 1:58:15 to 1:58:53 AM MT: 1 failed, 1 passed, "the tool was still alive 20000 ms after it said its stills are made, and was stopped". The red file: `assets-src/ui-kit/red/KIT 174 the stills tool stays alive after its stills where a handle is held open, the test red on b83da6b5, before the cure.txt`.
+
+THE CURE (dce0b0af, stills.mjs alone): one statement at its end, `process.stdout.write('', () => process.exit(0));`, so the last line is out before it ends. Its exit stays 0. Nothing imports the file as a module (every user starts it as a process: READ). MEASURED alone after it, 1:59:16 to 1:59:33 AM MT: 2 passed, 15.52 s.
+
+HOW THE PAIR WAS MADE. The whole run below rode on a local pair in the other order (29f9f909 the red file alone, af549a91 the cure with the test; never pushed). After the run the pair was made again by `git reset --soft b83da6b5` and two commits; `git rev-parse dce0b0af^{tree}` and `af549a91^{tree}` both read 2072c4ce13905c31d57e10fcae8388d3af88af34, so the run stands by its tree.
+
+THE WHOLE RUN ON THE TREE 2072c4ce (af549a91), MEASURED, alone on the seat (stills 0, vitest 0, chrome 0 before it), clean tree, 2:00:37 to 3:01:27 AM MT, named to K1 before it began; the script's own file of starts and ends is /tmp/k174/run1/times.txt:
+- tsc --noEmit: exit 0, 0 lines.
+- the join's checks (`bash assets-src/ui-kit/join/checks.sh`): exit 0 (ended 2:06:07 AM); every line 0 but the known one, "1 picture-memory --check :: picture-ledger: FAIL" (K1's ledger, his word of 1:50 AM MT).
+- the kit's list, 75 files (the 71 of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts; md5 of the list 25e16d687136d13041c75e184f6bbd29): exit 0; 75 files passed; 514 tests passed, 16 expected fail, of 530; 2,806.89 s (ended 2:52:56 AM).
+- the seven that start the tool, each green, the file whole with its waiting: stills_alone 204.1 s; stills_end 216.3 s (2 tests; 15.5 s alone: the rest is its wait for the turn); lot_O1922 295.4 s; lot_O1794 688.7 s; lot_O1921 886.2 s; lay 2,435.4 s (48 tests); lot_O1615 2,805.1 s (4 tests; 487 cells: 422 stand, 40 covered, 0 hang, 25 unseen, as on c4a9bbf8).
+- never two drawing: /tmp/k174/run1/alive.txt, 718 reads at 5 s: browsers 0 in 187 reads, 1 in 531, never 2.
+- the focus list of 53 files (the same as KIT 173's): exit 1; 51 files passed, 1 failed, 1 skipped; 838 passed, 3 failed, 3 skipped; 315.08 s. The red file is tests/ui/paint-title.test.ts, the same three names as in KIT 173's block (compared).
+- npm run marks: exit 0; "marks: PASS  1249 pictures read of this tree (1216 named by a row of ASSETS.md, 33 with no row)", the rest of the line as in KIT 173's block.
+- npm run build: exit 0; dist/ 1,047 files, 162,961,881 bytes.
+- df: 5,244 MB at the start, lowest 3,871, 5,240 at the end. git status --short --no-renames after it: 0 lines.
+
+### KIT 175
+
+WHAT WAS SAID. The landing builder, 2:33 AM MT, MEASURED by him on the join of the eighth (7738d6ba, my d0fd67bc in): `tests/lands/look/title-art-loaded.test.ts` 5 failed of 6, first at l.97, "expected [ 'art.title.computer', …(8) ] to deeply equal [ 'art.title.computer', …(4) ]". The eighth does not land with it red.
+
+THE CAUSE, READ. The test (754e9437, Dec 10, written for my row O1615's price) takes every row of the register under "art.title." and expected the four paintings and the rider. KIT 164 (0e50277c, Dec 11, the keeper's row O2371) set four rows more under that head, `art.title.lettering.<family>`, each of its family's window alone and of the menus. The loader does what the rows ask: a family loads its own painting, its own lettering and the rider. The test counted the register of before. The same thing as the three of tests/ui/paint-title.test.ts (KIT 164's block; G3's 422e36ac).
+
+THE MISS IS MINE. The file was in neither of my lists (the kit's list, the focus list). It has been red on my line since KIT 164 and I never rode it. THE ROOT: my two lists do not hold every test that reads the register. READ now by `rg -l "kit-register|kit/register\.json|ui/pack\.json|ui_kit\.mjs" tests` outside tests/world/kit: 199 files; 25 of them are in the focus list; 174 are in neither list, 154 of them test files (tests/ui 115, tests/lands 14, tests/app 13, tests/world 6, tests/doorways 2, tests/page 2, tests/tools 2; md5 of the list of 154, sorted in the C order: eb526445e82bcf355388a263fe5c4379). NOT RUN yet: the 153 others on this line. Asked of K1 as one run, named with its count; what it finds goes to the keeper as rows and to the owners. From now a hand-in of mine that moves a row of the register or the pack rides that list too (RECIPE, the section of this KIT).
+
+THE CURE, of the test alone (9d89dcec; the lead's kt86 of 2:42 AM MT: "YES to your pick ... ONE commit over d0fd67bc"). What a family holds is its painting, its lettering by the kit's own name (`TITLE_LETTERING` of pipeline/art/ui_kit.mjs) and the rider; told no family, all nine; a change of family asks the new family's two and lets the old two go after both of the new have come; the printed figures count the lettering. No file of src/, no row, no pack moves. The file lies in tests/lands/look, not a folder of mine: the lead's yes names it; said to the landing builder at the push.
+
+MEASURED alone, after the whole run had ended, on the tree of af549a91 (src/, public/assets/ui, pipeline/art/ui_kit.mjs and tests/lands equal to d0fd67bc's: `git diff --stat`, 0 lines):
+- before, 3:02:06 AM MT: 5 failed | 1 passed (6), the landing builder's lines word for word (l.97, l.109, l.120, l.137, l.156).
+- after, 3:02:35 AM MT: 6 passed (6); tsc --noEmit exit 0.
+- THE LEAD'S FIRST TERM ("the mended test still goes red where a family lacks its lettering or holds another family's"), three changes by hand of public/assets/ui/kit/register.json, each ridden with `--fsModuleCache=false` (pr141 C), the register put back by a copy after each (sha256 equal, status clean), in no commit: (a) `art.title.lettering.computer` told the window sideways_phone, so computer LACKS its lettering: 5 failed, first l.111 "expected 'sideways_phone' to be 'computer'", then l.122 "computer: expected [ 'art.title.computer', …(1) ] to deeply equal [ 'art.title.computer', …(2) ]"; (b) `art.title.lettering.ipad` told the window computer, so computer HOLDS ANOTHER FAMILY'S: 5 failed, l.122 "computer: expected [ 'art.title.computer', …(3) ] to deeply equal [ 'art.title.computer', …(2) ]"; (c) that row told no window: 5 failed, first l.111 "expected undefined to be 'ipad'". After the last put back: 6 passed.
+- the red file, with all four outputs: `assets-src/ui-kit/red/KIT 175 tests-lands-look title-art-loaded.test.ts red before the cure of the test, 5 failed of 6, and the mended test red by three changes by hand.txt`.
+- THE FIGURES THE TEST PRINTS NOW (the price of row O1615 with the lettering): computer 14,414,016 bytes (13.7 MiB); ipad 19,891,536 (19.0); upright_phone 14,033,904 (13.4); sideways_phone 13,950,384 (13.3); told no family, all 9 files: 44,876,640 (42.8); at a change of family the most held 28,501,152 (27.2 MiB, ipad and computer).
+
+HOW IT WAS MADE. 9d89dcec has d0fd67bc as its one parent and was made without a checkout: a second index (`git read-tree d0fd67bc`), the two blobs set by `update-index --cacheinfo`, `git write-tree --missing-ok`, `git commit-tree`. The test's blob is the same on d0fd67bc and on my head, so the cure measured on my tree is the cure of that commit. Then joined into the line (83099091; `git merge-base --all` read first: d0fd67bc alone; the join wrote the two files). MEASURED after the join, alone: tsc --noEmit exit 0, 0 lines; `tests/lands/look/title-art-loaded.test.ts`, `tests/world/kit/ui_kit.stills_end.test.ts`, `tests/world/kit/ui_kit.test.ts`: 3 files passed, 36 passed | 1 expected fail.
+
+NOT RUN on 83099091 or on this block's commit: the kit's list and the focus list whole (measured on the tree of dce0b0af; over it only the test of tests/lands/look and two red files moved), marks, build, the whole npm test (the lead's rule), the 153 other readers of the register.
+
+WHAT DOES NOT MOVE in KIT 174 and 175: src, src/data/MANIFEST.json, a ride's hash, public/assets, the pack, kit.json, the register, ASSETS.md, tests/tools/skips.list.ts.
+
+FILES OUTSIDE MY FOLDERS: `tests/lands/look/title-art-loaded.test.ts` (the lead's kt86), this report.
+
 ## KIT 173: ONE RUN OF THE STILLS TOOL AT A TIME ON A SEAT (the keeper's row O3308; the lead's pr136, pr137, kt85), AND THE WHOLE RUN ON THE CHILD (written Dec 12, 2026, 1:49 AM MT, clock read)
 
 THE LINE: `agent/world-kit-joins`. Over 5ea1327d (KIT 172, taken by the lead in kt84, 12:29 AM MT): 1f609a98 (the red before the cure, a file alone), c4a9bbf8 (the cure), and this block's commit (my report and my recipe, no code). Main under it: e6621f0f, read at origin by ls-remote at 12:46 AM MT.
