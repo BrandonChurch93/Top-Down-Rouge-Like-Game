@@ -38,7 +38,36 @@ def settled(mod):
             dict(base, id=LOOK, of=SAID, state=dict(base['state'], won=sample['won']), note=told('the look won'))]
 
 
-def more(mod): return banner_room.moments(mod, WHY) + settled(mod)
+# ---- THE STRIP ON EVERY MOMENT THE ROAD NAMES, AND IN THE ROOM UNDER THE SAVE'S BANNER (the keeper's row O3331)
+# game-plan/SCREENS-run.md l.822: the things won "stand in one strip directly under the title and the header's
+# values ... They are never in the scrolling rows"; l.861: on the Defeat "as on Victory, with any `Look won:
+# {look}` line (LR371)". The road names three moments more of a Defeat (src/ui/flow.ts; src/ui/binders/results.ts
+# `ringMoment`): inside a boss's ring, inside a lord's, with a weapon revealed. A deed is made whole on any of them
+# (a count's deed, in the fight itself), and its look had no strip there: the binder said it in the rows that
+# scroll. Nor had any strip's form a file in the room under the save's banner.
+# PICK (rule 24 (1)): each of those three moments, as the planning lays it, with the look of `SAMPLE` in its strip
+# (`<moment>_won_1`; beside the weapon revealed, whose strip holds two lines of its own), by the module's own
+# order, no line of it changed; and every strip's form of the Defeat once under each banner, the module handed the
+# lower room as for the road's moments. ONE thing more and no further: a Defeat wins no mount and no land, and the
+# look of one deed is what the planning's own sample shows. Undo: `RINGS`, `strips` and their names in
+# src/ui/layouts/CARRY.json.
+RINGS = ('defeat_boss_ring', 'defeat_lord_ring', 'defeat_weapon_revealed')       # the road's moments beside `SAID`
+WON = lambda over, n: f'{over}_won_{n}' + banner_room.MARK
+
+
+def strips(mod):
+    """The strips' forms of a Defeat: the look won over `SAID` (`LOOK`, row O1789) and over each of `RINGS`."""
+    from screens import victory
+    of = lambda mid: next(m for m in mod.moments() if m['id'] == mid)
+    sample = next(m for m in victory.moments() if m['id'] == SAMPLE)['state']
+    told = lambda over: f'NOT APPROVED. The planning\'s moment `{over}` with the look won of the planning\'s moment `{SAMPLE}` (row O3331), by the module\'s own order.'
+    first = [m for m in settled(mod) if m['id'] == LOOK]
+    return first + [dict(of(over), id=WON(over, 1), of=over, state=dict(of(over)['state'], won=of(over)['state'].get('won', []) + sample['won']), note=told(over)) for over in RINGS]
+
+
+def more(mod):
+    forms = strips(mod)
+    return banner_room.moments(mod, WHY) + [m for m in settled(mod) if m['id'] != LOOK] + forms + banner_room.under(forms, WHY)
 
 
 STATS = 'stat plate '                          # how the files begin the names of the three stats

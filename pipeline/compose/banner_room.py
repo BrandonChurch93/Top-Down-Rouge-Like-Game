@@ -24,6 +24,7 @@ WHAT IS HELD HERE, by the files' own names and nothing typed of a screen:
                      and then its seal: the library's own order for a head short of height (w.head_h: "Give up the
                      rule, then the seal, where the height is short"). No gap goes under the library's own and no
                      word under its Text size: nothing here lays a box of the dialog.
+  under(forms, why)  the build's own moments of a screen (a strip's forms, row O3331), each once under each banner.
   held(lay, S, box)  the proof: nothing of the file but a ground stands where the banner does. A file that fails
                      it stops the run.
 A screen's moments/<screen>.py says where the banner stands (its `room`) and what else it asks.
@@ -63,6 +64,18 @@ def moments(mod, why):
                  note=f'NOT APPROVED. The planning\'s moment `{m["id"]}` with the save\'s banner `{kind}` standing (rows O3019, O3033, O3042, '
                       f'O2870 (b)), the panel laid in the room under the banner: {why}')
             for m in mod.moments() if m['id'] in carried for kind in chrome._BANNERS]
+
+
+def under(forms, why):
+    """The build's own moments (a strip's forms; the keeper's row O3331), each once under each banner: named as the
+    game names a moment in that room (src/ui/binders/g2/banner-room.ts `roomedMoment`: the banner, the calm
+    moment's name, and `not_approved` once at the end)."""
+    from dk import chrome
+    bare = lambda mid: mid[:-len(MARK)] if mid.endswith(MARK) else mid
+    return [dict(m, id=f'{kind}_{bare(m["id"])}{MARK}', banner=kind,
+                 note=f'NOT APPROVED. The build\'s moment `{m["id"]}` with the save\'s banner `{kind}` standing (row O3331), '
+                      f'the panel laid in the room under the banner: {why}')
+            for m in forms for kind in chrome._BANNERS]
 
 
 def _meets(a, b): return a[0] < b[0] + b[2] - HAIR and b[0] < a[0] + a[2] - HAIR and a[1] < b[1] + b[3] - HAIR and b[1] < a[1] + a[3] - HAIR

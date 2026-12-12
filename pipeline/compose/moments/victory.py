@@ -58,7 +58,15 @@ def settled(mod):
                  note=told(over, what(n), SAMPLE if n == 1 else LORD)) for over, most in OVER.items() for n in range(1, most + 1)]
 
 
-def more(mod): return banner_room.moments(mod, WHY) + settled(mod)
+# ---- THE STRIPS IN THE ROOM UNDER THE SAVE'S BANNER (the keeper's row O3331)
+# A Victory under the save's banner is the road's moment in the lower room (`banner_room.moments`), and no strip's
+# form stood in that room: the binder said its things won in the rows that scroll (SCREENS-run.md l.822: "They are
+# never in the scrolling rows"). PICK (rule 24 (1)): every strip's form above, once under each banner, the module
+# handed the lower room as for the road's moments. Undo: `banner_room.under` below and the names in
+# src/ui/layouts/CARRY.json.
+def more(mod):
+    forms = settled(mod)
+    return banner_room.moments(mod, WHY) + forms + banner_room.under([m for m in forms if m['id'] != DEEDS], WHY)
 
 
 STATS = 'stat plate '                          # how the files begin the names of the three stats
