@@ -2,6 +2,10 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 176, THE BAR OF A PICTURE OWED A LARGER CUT HAS A NAME: NO PICTURE, NO PACK, NO ROW MOVES (O2051, Dec 12, 2026)
+
+`OWED_LARGER_AT` of `pipeline/art/ui_kit.trim.mjs` is the lead's bar of Dec 5, 2026, 5:03 AM MT, (c) (the section of KIT 163 below carries it in words): a picture a judged window draws at that many times its cut or more is owed a larger cut; everything under it stands as drawn. A test that judges "larger than cut" reads the bar by this name and types no figure of its own. HELD BY, for the land badges: `tests/lands/look/land-badges-larger-than-cut.test.ts` (the landing folder's), a plain test since this KIT: red when a badge's row is cut so small that a judged window draws it at the bar or over. The eight badges are drawn at most 1.222 times their cut (the iPad) and STAND AS DRAWN; no larger source of them exists, and a larger cut of a painted coin is a new painting, ordered by nobody.
+
 ## KIT 174 AND 175, THE STILLS TOOL ENDS BY ITSELF, AND THE TESTS THAT READ THE REGISTER: NO PICTURE, NO PACK, NO ROW OF THE KIT MOVES (the lead's kt84 and kt86 of Dec 12, 2026)
 
 THE TOOL'S END (KIT 174). `tests/world/kit/stills.mjs` ends by an exit of its own, 0, when its last line is said: `process.stdout.write('', () => process.exit(0))` is its last statement. Before, it ended only when nothing held node open, and a handle held open by anything kept it alive after its stills were made and its turn given back (MEASURED with a watcher held open on purpose). Whoever adds work to the tool after its last line adds it BEFORE that statement. HELD BY: `tests/world/kit/ui_kit.stills_end.test.ts` (red before the cure: `red/KIT 174 the stills tool stays alive after its stills where a handle is held open, the test red on b83da6b5, before the cure.txt`). Seven files of tests/world/kit start the tool now: the six of KIT 173 and this one.

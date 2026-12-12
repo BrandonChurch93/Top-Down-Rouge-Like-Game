@@ -5,6 +5,37 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 176: O2051, THE LAND BADGES STAND AS DRAWN, AND THE BAR IS A NAME A TEST HOLDS (the lead's kt87: "Next as you name it: O2051"; my ruling by rule 24; the lead's YES, kt88 of 4:04 AM MT) (written Dec 12, 2026, 3:46 AM MT; the lead's word and the part run added at 4:32 AM MT; both clock read)
+
+THE LINE: `agent/world-kit-joins`, one commit over 355bcf8d (KIT 174 and 175's record). Main under it: e6621f0f; none joined. NO PICTURE, NO PACK, NO ROW OF THE KIT OR OF THE REGISTER MOVES.
+
+THE ROW. O2051: "the land badges are drawn larger than they are cut on the iPad and both phones". MEASURED on 355bcf8d, alone, by `npx vitest run tests/lands/look/land-badges-larger-than-cut.test.ts` (2 passed | 1 expected fail before this KIT): the eight badges are cut 71 x 72 px (the tower 70 x 72); a judged window draws them at 0.854 of the cut (computer, box 61.5 px), 1.222 (iPad, box 88 px), 1.042 (upright phone, box 75 px), 1.042 and 1.125 (sideways phone, boxes 75 and 81 px). Two a carried layout lays (flame, tower: 39 places in 15 files a window; 13 and 26 on the sideways phone); six none lays today and are measured in the places of those that stand.
+
+THE LEAD'S WORD (kt88, Dec 12, 2026, 4:04 AM MT): "YES TO YOUR PICK, and the ruling it rests on, said now in words because the ledger of Dec 5 did not say it: THE BAR IS ONE AND A HALF TIMES THE CUT. A kit picture drawn at the bar or over it in a judged window is a fault; under the bar it stands as drawn. It is a working bar under the guard: no look of the kit is called finished before the look sample is approved, and the badges at 1.222 of their cut on the iPad go on the list for it."
+
+MY RULING (rule 24, the third time I say it: KIT 147, KIT 163, now): THEY STAND AS DRAWN. The bar is the lead's own of Dec 5, 2026, 5:03 AM MT, (c): a picture a judged window draws at one and a half times its cut or more is owed a larger cut; everything under it stands. The largest badge is at 1.222. NO LARGER SOURCE EXISTS (STATED from the folder): `assets-src/ui-kit/original/redraw/icon.land_badge.flame.png` is 71 x 72, the tower 70 x 72, and the six are made on the flame's coin by `assets-src/ui-kit/badges/make.py`; a larger cut would be a new painting of eight badges, which nobody ordered, or an enlarging by code (`ENLARGE` of the trim, for flat one-ink icons), which adds no detail to a painted coin.
+
+WHAT CHANGED, three files:
+- `pipeline/art/ui_kit.trim.mjs`: `export const OWED_LARGER_AT = 1.5`, the bar by name (8 lines in). Until now it stood in words alone (RECIPE.md, KIT 163). The trim itself does not read it yet: its own judging is unchanged, `--check` says the same last line.
+- `tests/lands/look/land-badges-larger-than-cut.test.ts` (the landing folder's; the sample mapper wrote it at my ask on Dec 10; QUESTION with my pick to the lead at 3:43 AM MT): its expected fail "no land badge is drawn larger than it is cut" becomes the plain test "no land badge is drawn at the bar or over in a judged window", the bar read from the trim by name. THIS CHANGES WHAT THE TEST ASKS, and I say so: from 1 to the bar. The measure it prints is the same, word for word.
+- `tests/tools/skips.list.ts`: the row of that mark out (the tools builder's YES of 3:43 AM MT: the one row, in the commit where the mark goes, no other row or note). 180 rows -> 179.
+
+MEASURED, alone on the seat, on 355bcf8d with the three files in the tree:
+- the test: 3 passed (`/tmp/k176/badges.after.txt`); before: 2 passed | 1 expected fail.
+- IT BITES: the snare's row of the register set by hand from 71 x 72 to 57 x 58, in no commit, `--fsModuleCache=false`: 2 failed | 1 passed; "ipad: snare would be drawn in the places of those that stand at the bar of 1.500 or over in 39 places, at most 1.517 of its cut"; the register put back by git (blob 5ce445e1 on disk and at HEAD), 3 passed after. Both outputs in `assets-src/ui-kit/red/KIT 176 O2051 the land badges, the measure before the ruling was held by a test, 2 passed and 1 expected fail, and the plain test red by a change by hand.txt`.
+- `npx tsc --noEmit`: exit 0, alone.
+- `node tools/skips.mjs --check`: exit 0, "skips: PASS: the kept list holds every one, and every row of it stands in the code", 179 rows; `tests/tools/skips.test.ts`: 14 passed.
+- `node pipeline/art/ui_kit.trim.mjs --check`: exit 0. Seven kit files that read the trim (ui_kit.no_run, .redrawn, .badge, .memory, .lit, ui_kit, .land_badges): 77 passed | 1 expected fail (78).
+- `tests/lands/look/level-up-card-pieces.test.ts` beside it: unchanged, its expected fail stands.
+
+- A PART RUN, alone, 3:47 to 4:31 AM MT, the 21 files of tests/world/kit that read my recipe, my report or the red folder, with engine-math and no-clock (23 files, md5 of the list 6ea158d09f623caf81352559eae938b6): 23 passed; 185 passed | 13 expected fail (198); 2,693.71 s. It held ui_kit.lay (48 tests passed) and ui_kit.lot_O1615 (487 cells: 422 stand, 40 covered, 0 hang, 25 unseen), which I had not read before I began it: A SLIP, said to K1 at 3:52 AM MT after it began (a list that holds either is named to him before). df lowest 3,873 MB by a watcher from 3:52 AM; browsers never two in 471 reads.
+
+NOT RUN: the kit's whole list, the focus list, the readers' list (no row of the register or of the pack moves: the list is named NOT RUN by the recipe's own rule), checks.sh, marks, build. `src/data/MANIFEST.json` and every ride's hash: unmoved (no file of src/, of public/ or of the data in the commit).
+
+THE SAME KIND, NOT TOUCHED: `tests/lands/look/level-up-card-pieces.test.ts` carries an expected fail of the same wording for the frame of a card of the hand (O1401, 1.279 of its cut, under the bar; KIT 147: holds nothing new). Mine to rule the same way on the lead's word; not asked, not done.
+
+NOT DONE: O3095, O1982, O237 and O402 (next, in that order).
+
 ## KIT 174: THE STILLS TOOL ENDS BY ITSELF (the second screens helper's note; the lead's kt84), AND KIT 175: A TEST THAT COUNTED THE REGISTER OF BEFORE THE LETTERING, RED ON THE JOIN OF THE EIGHTH (the landing builder's mail; the lead's kt86) (written Dec 12, 2026, 3:08 AM MT, clock read)
 
 THE LINE: `agent/world-kit-joins`. Over b83da6b5 (KIT 173): 85249d4f (KIT 174, the failing test and its red file), dce0b0af (KIT 174, the cure, tests/world/kit/stills.mjs alone), 9d89dcec (KIT 175, one commit over d0fd67bc: the mended test and its red file), 83099091 (9d89dcec joined into the line), and this block's commit (my report and my recipe, no code). Main under it: e6621f0f, read at origin by ls-remote at 3:06 AM MT; no main was joined.

@@ -1,0 +1,105 @@
+KIT 176 (the keeper's row O2051). Written Dec 12, 2026, 3:46 AM MT (clock read), on 355bcf8d with the two edits of this KIT in the tree, alone on the seat.
+
+(1) BEFORE: npx vitest run tests/lands/look/land-badges-larger-than-cut.test.ts on 355bcf8d as it stood (the expected fail asked 'no larger than cut', bar 1):
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+stdout | tests/lands/look/land-badges-larger-than-cut.test.ts > O2051: the land badges, how large each is drawn against its cut in the four judged windows > prints the scale by window, badge and box (the figures the row owes), and names every window
+O2051, MEASURED:
+the register holds 8 land badges: 2 a carried layout lays (flame, tower), 6 none lays (falcon, glaive, hatchet, mire, ray, snare; measured in the places of those that stand)
+computer (1 px per pt):
+  laid by the carried files: box 61.5 x 61.5 px, 39 places in 15 files (flame, tower; cut 70 x 72 and 71 x 72 px): SCALE 0.854, no larger than cut
+  in those places, laid by none today: box 61.5 x 61.5 px, 234 places in 15 files (falcon, glaive, hatchet, mire, ray, snare; cut 71 x 72 px): SCALE 0.854, no larger than cut
+ipad (2 px per pt):
+  laid by the carried files: box 88.0 x 88.0 px, 39 places in 15 files (flame, tower; cut 70 x 72 and 71 x 72 px): SCALE 1.222, LARGER THAN CUT
+  in those places, laid by none today: box 88.0 x 88.0 px, 234 places in 15 files (falcon, glaive, hatchet, mire, ray, snare; cut 71 x 72 px): SCALE 1.222, LARGER THAN CUT
+upright_phone (3 px per pt):
+  laid by the carried files: box 75.0 x 75.0 px, 39 places in 15 files (flame, tower; cut 70 x 72 and 71 x 72 px): SCALE 1.042, LARGER THAN CUT
+  in those places, laid by none today: box 75.0 x 75.0 px, 234 places in 15 files (falcon, glaive, hatchet, mire, ray, snare; cut 71 x 72 px): SCALE 1.042, LARGER THAN CUT
+sideways_phone (3 px per pt):
+  laid by the carried files: box 75.0 x 75.0 px, 13 places in 5 files (flame, tower; cut 70 x 72 and 71 x 72 px): SCALE 1.042, LARGER THAN CUT
+  laid by the carried files: box 81.0 x 81.0 px, 26 places in 10 files (flame, tower; cut 70 x 72 and 71 x 72 px): SCALE 1.125, LARGER THAN CUT
+  in those places, laid by none today: box 75.0 x 75.0 px, 78 places in 5 files (falcon, glaive, hatchet, mire, ray, snare; cut 71 x 72 px): SCALE 1.042, LARGER THAN CUT
+  in those places, laid by none today: box 81.0 x 81.0 px, 156 places in 10 files (falcon, glaive, hatchet, mire, ray, snare; cut 71 x 72 px): SCALE 1.125, LARGER THAN CUT
+
+ ✓ tests/lands/look/land-badges-larger-than-cut.test.ts (3 tests) 1263ms
+   ✓ O2051: the land badges, how large each is drawn against its cut in the four judged windows (3)
+     ✓ prints the scale by window, badge and box (the figures the row owes), and names every window 1253ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 1 expected fail (3)
+   Start at  10:40:18
+   Duration  1.94s (tests 72%, transform 15%, import 10%, setup 3%)
+
+
+(2) THE PLAIN TEST IS RED WHERE A BADGE IS OVER THE BAR. By hand, in no commit: the row icon.land_badge.snare of public/assets/ui/kit/register.json set from 71 x 72 to 57 x 58 (88 / 58 = 1.517); npx vitest run --fsModuleCache=false tests/lands/look/land-badges-larger-than-cut.test.ts; the file put back by git restore --source=HEAD --worktree (blob 5ce445e10d86b4d6ba48ae737e4e8b7cc36db6ca on disk and at HEAD), 3 passed after:
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+stdout | tests/lands/look/land-badges-larger-than-cut.test.ts > O2051: the land badges, how large each is drawn against its cut in the four judged windows > prints the scale by window, badge and box (the figures the row owes), and names every window
+O2051, MEASURED:
+the register holds 8 land badges: 2 a carried layout lays (flame, tower), 6 none lays (falcon, glaive, hatchet, mire, ray, snare; measured in the places of those that stand)
+computer (1 px per pt):
+  laid by the carried files: box 61.5 x 61.5 px, 39 places in 15 files (flame, tower; cut 70 x 72 and 71 x 72 px): SCALE 0.854, no larger than cut
+  in those places, laid by none today: box 61.5 x 61.5 px, 234 places in 15 files (falcon, glaive, hatchet, mire, ray, snare; cut 57 x 58 and 71 x 72 px): SCALE 0.854 and 1.060, LARGER THAN CUT
+ipad (2 px per pt):
+  laid by the carried files: box 88.0 x 88.0 px, 39 places in 15 files (flame, tower; cut 70 x 72 and 71 x 72 px): SCALE 1.222, LARGER THAN CUT
+  in those places, laid by none today: box 88.0 x 88.0 px, 234 places in 15 files (falcon, glaive, hatchet, mire, ray, snare; cut 57 x 58 and 71 x 72 px): SCALE 1.222 and 1.517, LARGER THAN CUT
+upright_phone (3 px per pt):
+  laid by the carried files: box 75.0 x 75.0 px, 39 places in 15 files (flame, tower; cut 70 x 72 and 71 x 72 px): SCALE 1.042, LARGER THAN CUT
+  in those places, laid by none today: box 75.0 x 75.0 px, 234 places in 15 files (falcon, glaive, hatchet, mire, ray, snare; cut 57 x 58 and 71 x 72 px): SCALE 1.042 and 1.293, LARGER THAN CUT
+sideways_phone (3 px per pt):
+  laid by the carried files: box 75.0 x 75.0 px, 13 places in 5 files (flame, tower; cut 70 x 72 and 71 x 72 px): SCALE 1.042, LARGER THAN CUT
+  laid by the carried files: box 81.0 x 81.0 px, 26 places in 10 files (flame, tower; cut 70 x 72 and 71 x 72 px): SCALE 1.125, LARGER THAN CUT
+  in those places, laid by none today: box 75.0 x 75.0 px, 78 places in 5 files (falcon, glaive, hatchet, mire, ray, snare; cut 57 x 58 and 71 x 72 px): SCALE 1.042 and 1.293, LARGER THAN CUT
+  in those places, laid by none today: box 81.0 x 81.0 px, 156 places in 10 files (falcon, glaive, hatchet, mire, ray, snare; cut 57 x 58 and 71 x 72 px): SCALE 1.125 and 1.397, LARGER THAN CUT
+
+ ❯ tests/lands/look/land-badges-larger-than-cut.test.ts (3 tests | 2 failed) 1369ms
+   ❯ O2051: the land badges, how large each is drawn against its cut in the four judged windows (3)
+     ✓ prints the scale by window, badge and box (the figures the row owes), and names every window 1357ms
+     × finds badges that stand in the carried files and measures each in every window that lays it; a badge no layout lays is cut to the size of one that stands, so the place draws it alike 7ms
+     × no land badge is drawn at the bar or over in a judged window (the lead's bar of a picture owed a larger cut, by the kit's name; O2051 ruled by the kit's builder: under it the badges stand as drawn) 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/lands/look/land-badges-larger-than-cut.test.ts > O2051: the land badges, how large each is drawn against its cut in the four judged windows > finds badges that stand in the carried files and measures each in every window that lays it; a badge no layout lays is cut to the size of one that stands, so the place draws it alike
+AssertionError: icon.land_badge.snare: its cut is that of a badge that stands: expected [ '71 x 72', '70 x 72' ] to include '57 x 58'
+ ❯ tests/lands/look/land-badges-larger-than-cut.test.ts:154:73
+    152|     const sizes = read.standing.map((badge) => COMMITTED.parts[badge]!…
+    153|     for (const badge of read.byCode) {
+    154|       expect(sizes, `${badge}: its cut is that of a badge that stands`…
+       |                                                                         ^
+    155|       expect(read.places.some((p) => p.badge === badge && p.laidBy ===…
+    156|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/lands/look/land-badges-larger-than-cut.test.ts > O2051: the land badges, how large each is drawn against its cut in the four judged windows > no land badge is drawn at the bar or over in a judged window (the lead's bar of a picture owed a larger cut, by the kit's name; O2051 ruled by the kit's builder: under it the badges stand as drawn)
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "ipad: snare would be drawn in the places of those that stand at the bar of 1.500 or over in 39 places, at most 1.517 of its cut (snare, cut 57 x 58 px, in a box 88.0 x 88.0 px of land_view/level_cleared_found_not_approved_ipad.json)",
++ ]
+
+ ❯ tests/lands/look/land-badges-larger-than-cut.test.ts:177:20
+    175|       }
+    176|     }
+    177|     expect(faults).toEqual([]);
+       |                    ^
+    178|   }, WALK_MS);
+    179| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  10:42:57
+   Duration  3.06s (tests 48%, transform 39%, import 11%, setup 2%)
+

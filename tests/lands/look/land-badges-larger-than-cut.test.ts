@@ -19,17 +19,27 @@
 // every one of them: no line of a carried file says which seal's place a land's badge takes, and each is a
 // seal's badge place. Where a carried layout comes to lay one itself, it is measured where it lies, like the two.
 //
-// THE CLAUSE THAT FAILS TODAY (an expected fail, counted in tests/tools/skips.list.ts), and why it is a measure and no look: the kit's own rule of a picture drawn soft
-// (the lead's ruling of Dec 5, 2026, 5:03 AM MT, as pipeline/art/ui_kit.trim.mjs carries it: a picture "that a
-// JUDGED window draws larger than it is cut" is made anew "so that the new picture is itself drawn soft in no
-// judged window"). No land badge may be drawn larger than it is cut in a judged window. The cure (a larger cut,
-// or a smaller box) is the kit's builder's and the lead's: "nothing ordered"; none is made here, and his pick is
-// that the red is told and not cured until the lead orders it.
+// THE CLAUSE THAT FAILED UNTIL KIT 176 (an expected fail, counted in tests/tools/skips.list.ts): "no land badge is
+// drawn larger than it is cut in a judged window", by the kit's own rule of a picture made anew (the lead's ruling
+// of Dec 5, 2026, 5:03 AM MT, as pipeline/art/ui_kit.trim.mjs carries it: such a picture is made "so that the new
+// picture is itself drawn soft in no judged window"). The cure was the kit's builder's and the lead's, "nothing
+// ordered".
+//
+// THE KIT'S BUILDER'S RULING ON THE ROW (rule 24; KIT 147, KIT 163 and KIT 176, Dec 12, 2026): THE BADGES STAND AS
+// DRAWN. The same ruling of the lead has a bar, its (c): a picture a judged window draws at ONE AND A HALF TIMES
+// ITS CUT OR MORE is owed a larger cut; everything under it stands (`OWED_LARGER_AT` of pipeline/art/ui_kit.trim.mjs).
+// The badges are drawn at most 1.222 times their cut (the iPad; printed by the first clause). No larger source of
+// them exists: the kept originals of the two that stand are the files' own size, and the six are that coin with a
+// weapon's shape laid on it (assets-src/ui-kit/badges/make.py). So the clause is now a plain test AT THE BAR: no
+// land badge is drawn at the bar or over in a judged window. It turns red when a badge is cut smaller, or a
+// carried file lays one in a box so large that a window draws it at the bar. The first clause still prints every
+// scale and says LARGER THAN CUT where it is so: the measure is told as before, and no figure of it is hidden.
 //
 // No number of the game is typed: the badges' sizes, the boxes and the windows are read by name. No file of the
 // kit's or of src is touched by this file.
 import { describe, expect, it } from 'vitest';
 import { compose } from '../../../src/ui/compose';
+import { OWED_LARGER_AT } from '../../../pipeline/art/ui_kit.trim.mjs';
 import { COMMITTED, lay, wellOf, type KitRegister, type Piece } from '../../../src/ui/kit-register';
 import type { LayoutFile } from '../../../src/ui/layouts';
 import { FAMILIES, layoutWindow, referenceInsets, referenceSize } from '../../../src/ui/window-rule';
@@ -46,6 +56,8 @@ const ROW = 'O2051';
 const BADGES = 'icon.land_badge.';
 /** A picture drawn px for px. */
 const AS_CUT = 1;
+/** The bar: a px of a picture drawn as this many px of a judged window, or more, is owed a larger cut (the lead's ruling of Dec 5, 2026, (c); the kit's name for it). */
+const BAR: number = OWED_LARGER_AT;
 
 /** One badge laid in one place. Lengths in px of the family's reference window. */
 interface Place { family: Family; file: string; badge: string; box: [number, number]; scale: number; laidBy: 'layout' | 'code' }
@@ -144,18 +156,22 @@ describe(`${ROW}: the land badges, how large each is drawn against its cut in th
     }
   }, WALK_MS);
 
-  // EXPECTED FAIL (the lead's word of Dec 10, 2026, 10:13 AM MT, sm29: "a plain red cannot ride in a round ... make it
-  // an expected fail with a row in the list of skips under the kit builder"). The owner of the cure takes the mark
-  // and the row of tests/tools/skips.list.ts out in the sha of the cure: the clause is then a plain test.
-  it.fails('EXPECTED FAIL O2051 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\'s, not ordered): no land badge is drawn larger than it is cut in a judged window', () => {
+  // UNTIL KIT 176 AN EXPECTED FAIL at "larger than it is cut" (the lead's word of Dec 10, 2026, 10:13 AM MT, sm29: "a
+  // plain red cannot ride in a round ... make it an expected fail with a row in the list of skips under the kit
+  // builder"; "the owner of the cure takes the mark and the row of tests/tools/skips.list.ts out"). The kit's
+  // builder ruled that the badges stand under the lead's bar (the head of this file): the clause is a plain test
+  // at the bar, and its row is out of the list.
+  it('no land badge is drawn at the bar or over in a judged window (the lead\'s bar of a picture owed a larger cut, by the kit\'s name; O2051 ruled by the kit\'s builder: under it the badges stand as drawn)', () => {
     const read = walked();
+    expect(BAR).toBeGreaterThan(AS_CUT);
+    expect(read.places.length).toBeGreaterThan(0);
     const faults: string[] = [];
     for (const family of FAMILIES) {
       for (const laidBy of ['layout', 'code'] as const) {
-        const over = read.places.filter((p) => p.family === family && p.laidBy === laidBy && p.scale > AS_CUT + FINE);
+        const over = read.places.filter((p) => p.family === family && p.laidBy === laidBy && p.scale > BAR - FINE);
         if (over.length === 0) continue;
         const most = over.reduce((a, p) => (p.scale > a.scale ? p : a));
-        faults.push(`${family}: ${[...new Set(over.map((p) => short(p.badge)))].sort().join(', ')} ${laidBy === 'layout' ? 'drawn' : 'would be drawn in the places of those that stand'} larger than cut in ${over.length} places, at most ${fix(most.scale)} of its cut (${short(most.badge)}, cut ${COMMITTED.parts[most.badge]!.size.join(' x ')} px, in a box ${fix(most.box[0], 1)} x ${fix(most.box[1], 1)} px of ${most.file})`);
+        faults.push(`${family}: ${[...new Set(over.map((p) => short(p.badge)))].sort().join(', ')} ${laidBy === 'layout' ? 'drawn' : 'would be drawn in the places of those that stand'} at the bar of ${fix(BAR)} or over in ${over.length} places, at most ${fix(most.scale)} of its cut (${short(most.badge)}, cut ${COMMITTED.parts[most.badge]!.size.join(' x ')} px, in a box ${fix(most.box[0], 1)} x ${fix(most.box[1], 1)} px of ${most.file})`);
       }
     }
     expect(faults).toEqual([]);

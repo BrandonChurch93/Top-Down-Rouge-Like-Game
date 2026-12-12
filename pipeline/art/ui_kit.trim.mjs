@@ -197,6 +197,14 @@ export const REDRAW_HOW = {
  * A PICK OF MINE, said with the rev. Easy to undo: an empty list, and the three ship as the record cut them.
  */
 export const ENLARGE = ['icon.banish', 'icon.hold', 'icon.reroll'];
+/**
+ * THE BAR OF A PICTURE DRAWN LARGER THAN CUT (the lead's ruling of Dec 5, 2026, 5:03 AM MT, (c), as RECIPE.md, KIT 163,
+ * carries it: a picture a judged window draws at one and a half times its cut or more, at any Text size the carried
+ * layouts hold, is owed a larger cut; everything under it stands as drawn). A px of the picture drawn as this many
+ * px of the window, or more, is over the bar. A figure of the pipeline's judging, no size of the game. Named in
+ * KIT 176 (the keeper's row O2051) so that a test can hold a picture to it; until then it stood in words alone.
+ */
+export const OWED_LARGER_AT = 1.5;
 const BY_CODE = 'made again larger by code of the record\'s own picture, its edge brought back to the record\'s sharpness; no take, nothing generated';
 /**
  * A TRACK WITH A WELL'S MASK IS LEFT AS IT IS, AND ITS MASK (MY PICK, Dec 5, 2026, said to the lead with the rev):
