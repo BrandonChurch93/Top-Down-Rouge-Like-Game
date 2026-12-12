@@ -17,14 +17,15 @@
 //       straight line over the plan's time to recover, and stays there.
 //   (D) A STINGER WHOSE ROW SAYS NO DIP moves no volume.
 //   (E) TWO VOICES of such a stinger at once: the dip holds until the last is over, and is not deeper for two.
-//   (F) BESIDE A DROP the deepest holds and they are not added; the end of one leaves the other; a run that
-//       begins, which ends every drop, leaves the dip to the stinger's own end.
+//   (F) BESIDE A DROP both are heard, the drop on the music's one volume and the dip on the track's own; the end
+//       of one leaves the other; a run that begins, which ends every drop, leaves the dip to the stinger's own end.
 //   (G) A BUDGET WITH NO DECIBELS OF A DROP dips nothing; one with decibels and no time to recover is back at once.
 //
 // THE PICKS, each marked in src and in the report (work/reports/land-7.md): which stingers (the list's words, no
 // id typed); how deep (the plan says "dips" and no number: as under the level-up hand); from when to when (the
-// stinger's voice, from its start to the browser's word that it is over); where it is laid (the music's one
-// volume, the stinger's own standing over it by as much).
+// stinger's voice, from its start to the browser's word that it is over); where it is laid (the track's own
+// volume; the stinger and the music's one volume are untouched, as tests/sound/vary.test.ts, (D), holds of every
+// row of one take).
 //
 // WHAT IT DOES NOT HOLD: that the app says `app.mountWon` as the reveal view opens (the app's own tests); how deep
 // a dip is right to the ear (the first listening stop); what a real browser sounds like (no file exists;
@@ -339,28 +340,31 @@ describe('the music dips under such a stinger and the stinger is heard whole', (
 });
 
 describe('the dip beside the drops of the music', () => {
-  it('(F) the deepest holds and they are not added; the end of one leaves the other; a run that begins leaves the dip to the stinger\'s end', () => {
+  it('(F) a dip and a drop at once are both heard; the end of one leaves the other; a run that begins leaves the dip to the stinger\'s end', () => {
     const HAND: Drop = 'hand';
     const ENTRANCE: Drop = 'entrance';
     expect([...DROPS]).toContain(HAND);
     expect([...DROPS]).toContain(ENTRANCE);
     const track = tracks[NONE]!;
     for (const dipper of dippers) {
-      // Under the level-up hand, which drops the music by the same decibels: one drop deep, not two.
+      // Under the level-up hand: the hand's drop is laid on the music's one volume and the dip on the track's own, so
+      // both are heard: the track stands two drops deep, and the stinger one, as every voice of the music does.
       {
         const what = `${track} under the hand and ${dipper}`;
         const of = engine(planBudget());
         const { voice, base } = of.settled(track);
         const low = base * under(DROP_DB);
+        const both = base * under(DROP_DB + DROP_DB);
         of.begin(HAND);
         near(of.levelOf(voice), low, `${what}: the hand alone`);
         const stinger = of.stings(dipper);
-        near(of.levelOf(voice), low, `${what}: both`);
-        expect(of.levelOf(voice), `${what}: not added`).toBeGreaterThan(base * under(DROP_DB + DROP_DB));
+        near(of.levelOf(voice), both, `${what}: both`);
+        near(of.levelOf(stinger), low, `${what}: the stinger, under the hand`);
         of.end(HAND);
-        near(of.levelOf(voice), low, `${what}: the hand over, the stinger sounds`);
-        near(of.levelOf(voice, of.context.clock + RECOVER_S), low, `${what}: later, the stinger sounds`);
+        near(of.levelOf(voice), both, `${what}: as the hand is over, where it stood`);
+        near(of.levelOf(voice, of.context.clock + RECOVER_S), low, `${what}: the hand over, the stinger sounds`);
         of.pass(RECOVER_S + STEP_S);
+        near(of.levelOf(voice), low, `${what}: later, the stinger sounds`);
         const ended = of.context.clock;
         of.over(stinger);
         near(of.levelOf(voice, ended + RECOVER_S), base, `${what}: the stinger over too`);
