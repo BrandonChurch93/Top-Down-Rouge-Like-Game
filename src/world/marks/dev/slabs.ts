@@ -4,12 +4,17 @@
 // square-ended lane as the scene lists a slab, so that its look is seen"; the mapper's mail of Dec 4, 2026,
 // 10:33 PM MT).
 //
-// The boxes are the rules' own, by the rules' own tools and the card's own words: nothing of the lay is
-// written again but the few lines of src/sim/boss/lords/archon.ts (marbleSentence, `cornerAt`, `board` and
-// the pairing in `tell`) that are closed inside that card's maker, mirrored here line for line. Should those
-// change, this page shows the old lay: tests/world/marks/slabs.test.ts holds this file against the card, not
-// against archon.ts. It types no number of the game: the side, the count, the class and the strike's seconds
-// are read from the card by name (game-plan/ENEMIES-lords.md l.697 to l.702, through src/data).
+// The boxes are the rules' own, by the rules' own tools and the card's own words. Two things of
+// src/sim/boss/lords/archon.ts (marbleSentence) are closed inside that card's maker, and this file holds
+// each in its own way:
+//  - the lay, `cornerAt`, `board` and the pairing in `tell`, is written again in `slabBoard` below, line for
+//    line. Should those lines change there, this page shows the old lay: tests/world/marks/slabs.test.ts
+//    holds this file against the card's words, not against archon.ts;
+//  - the side and the count are NOT written again: `slabCard` asks the data for them by their names
+//    (`lordNumber`, the keys `side_L` and `slabs`; the keeper's rows O2545 and O2700), the same two names
+//    marbleSentence asks through src/sim/boss/lords/by-name.ts (`byName`).
+// It types no number of the game: the side, the count, the class and the strike's seconds are read from the
+// card by name (game-plan/ENEMIES-lords.md l.697 to l.702, through src/data).
 //
 // A dev tool: no file of the game reads it.
 import { levels, lordNumber } from '../../../data/index';
@@ -46,8 +51,9 @@ export function slabCard(): SlabCard {
     return {
       land: row.code, code: attack.code, name: nameOf(heading),
       // The side and the count by the data's names of the card (pipeline/lord-numbers.where.tsv; O2545).
-      // archon.ts, marbleSentence reads the same two off the card's When by its place and off its Tell by a
-      // pattern: the reads differ, the values agree (tests/world/marks/slabs-names.test.ts holds it).
+      // archon.ts, marbleSentence asks the same two names through `byName`. What the names give is what the
+      // old reads gave, the side by its place in the card's When and the count by a pattern on its Tell
+      // (tests/world/marks/slabs-names.test.ts holds it).
       side: lordNumber(heading as LordNumberCard, 'side_L'),
       slabs: lordNumber(heading as LordNumberCard, 'slabs'),
       cls, strikeS: named(heading, 'Strike', 'duration_s'),
