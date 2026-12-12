@@ -1,0 +1,877 @@
+{
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "what": "the blocks of the screen over the guide's flashes in a second, with a light and without it, block by block; a probe of the floors' seat around the one method's own functions, STATED until a test holds it; no record of the method",
+ "tool": {
+  "file": "assets-src/fx-flare/flash_guide.py",
+  "rev": "72872316a2fe81924b5ca302bde942a7a2281723",
+  "sha256": "21ac29d4dc658febdd1ac8ab847731f1a999fbdd8da05c8f791927df5d797821"
+ },
+ "folder": "guide-offer-la1-5-wide-37876-785169a0",
+ "window": "wide",
+ "without": "nolight",
+ "terms": {
+  "flashesInASecondOver": 3,
+  "changeOfRelativeLuminance": 0.1,
+  "theDarkerStateBelow": 0.8,
+  "fieldCssPx": [
+   341,
+   256
+  ],
+  "shareOfTheField": 0.25,
+  "toolsBlockCssPx": 10,
+  "stepsInASecond": 60
+ },
+ "atBlocks": {
+  "60 css px": {
+   "without": {
+    "places": 43,
+    "withinOneField_px": 40560,
+    "mostFlashes": 7
+   },
+   "with": {
+    "rule28": {
+     "places": 46,
+     "new": 10,
+     "gone": 7,
+     "mostNewInOneAndTheSameSecond": 9,
+     "withinOneField_px": 33360,
+     "mostFlashes": 7,
+     "theNewPlaces": [
+      {
+       "row": 6,
+       "col": 11,
+       "cssPxOfItsCorner": [
+        660,
+        360
+       ],
+       "mostFlashesInASecond": {
+        "without": 3,
+        "with": 4
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "+5",
+         "-8",
+         "+21",
+         "-25",
+         "+35",
+         "-54",
+         "+96",
+         "-149",
+         "+158",
+         "-169",
+         "+170",
+         "-173"
+        ],
+        "with": [
+         "+5",
+         "-8",
+         "+17",
+         "-23",
+         "+33",
+         "-44",
+         "+47",
+         "-50",
+         "+70",
+         "-77",
+         "+96",
+         "-120",
+         "+132",
+         "-143",
+         "+155",
+         "-167",
+         "+170",
+         "-173"
+        ]
+       }
+      },
+      {
+       "row": 6,
+       "col": 13,
+       "cssPxOfItsCorner": [
+        780,
+        360
+       ],
+       "mostFlashesInASecond": {
+        "without": 3,
+        "with": 5
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "+14",
+         "-18",
+         "+41",
+         "-47",
+         "+61",
+         "-78",
+         "+81",
+         "-85",
+         "+107",
+         "-109",
+         "+133",
+         "-140",
+         "+165",
+         "-167",
+         "+170",
+         "-173"
+        ],
+        "with": [
+         "+14",
+         "-32",
+         "+60",
+         "-73",
+         "+76",
+         "-78",
+         "+81",
+         "-85",
+         "+97",
+         "-100",
+         "+107",
+         "-109",
+         "+115",
+         "-150",
+         "+165",
+         "-167",
+         "+170"
+        ]
+       }
+      },
+      {
+       "row": 6,
+       "col": 14,
+       "cssPxOfItsCorner": [
+        840,
+        360
+       ],
+       "mostFlashesInASecond": {
+        "without": 3,
+        "with": 4
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "+12",
+         "-22",
+         "+38",
+         "-44",
+         "+69",
+         "-86",
+         "+91",
+         "-100",
+         "+108",
+         "-111",
+         "+120",
+         "-136",
+         "+149",
+         "-163",
+         "+169"
+        ],
+        "with": [
+         "-10",
+         "+13",
+         "-25",
+         "+38",
+         "-45",
+         "+63",
+         "-85",
+         "+89",
+         "-100",
+         "+108",
+         "-111",
+         "+120",
+         "-136",
+         "+140",
+         "-163",
+         "+166"
+        ]
+       }
+      },
+      {
+       "row": 6,
+       "col": 15,
+       "cssPxOfItsCorner": [
+        900,
+        360
+       ],
+       "mostFlashesInASecond": {
+        "without": 3,
+        "with": 4
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "+10",
+         "-12",
+         "+14",
+         "-24",
+         "+38",
+         "-43",
+         "+66",
+         "-78",
+         "+92",
+         "-98",
+         "+111",
+         "-131",
+         "+134",
+         "-139",
+         "+147",
+         "-164",
+         "+171"
+        ],
+        "with": [
+         "+1",
+         "-12",
+         "+14",
+         "-36",
+         "+38",
+         "-59",
+         "+65",
+         "-80",
+         "+91",
+         "-99",
+         "+110",
+         "-114",
+         "+121",
+         "-132",
+         "+134",
+         "-139",
+         "+145",
+         "-165",
+         "+168"
+        ]
+       }
+      },
+      {
+       "row": 9,
+       "col": 10,
+       "cssPxOfItsCorner": [
+        600,
+        540
+       ],
+       "mostFlashesInASecond": {
+        "without": 2,
+        "with": 4
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "+16",
+         "-19",
+         "+48",
+         "-55",
+         "+74",
+         "-109",
+         "+135",
+         "-138",
+         "+162",
+         "-167"
+        ],
+        "with": [
+         "-4",
+         "+16",
+         "-19",
+         "+48",
+         "-61",
+         "+73",
+         "-99",
+         "+116",
+         "-120",
+         "+132",
+         "-138",
+         "+147",
+         "-155",
+         "+160",
+         "-167",
+         "+172"
+        ]
+       }
+      },
+      {
+       "row": 9,
+       "col": 12,
+       "cssPxOfItsCorner": [
+        720,
+        540
+       ],
+       "mostFlashesInASecond": {
+        "without": 2,
+        "with": 4
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "+4",
+         "-11",
+         "+31",
+         "-43",
+         "+57",
+         "-85",
+         "+95",
+         "-129",
+         "+133",
+         "-137",
+         "+159",
+         "-168"
+        ],
+        "with": [
+         "-2",
+         "+4",
+         "-12",
+         "+29",
+         "-44",
+         "+55",
+         "-77",
+         "+81",
+         "-86",
+         "+93",
+         "-103",
+         "+107",
+         "-122",
+         "+133",
+         "-138",
+         "+146",
+         "-149",
+         "+157",
+         "-169"
+        ]
+       }
+      },
+      {
+       "row": 9,
+       "col": 20,
+       "cssPxOfItsCorner": [
+        1200,
+        540
+       ],
+       "mostFlashesInASecond": {
+        "without": 2,
+        "with": 4
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "+16",
+         "-21",
+         "+40",
+         "-48",
+         "+74",
+         "-87",
+         "+115",
+         "-141",
+         "+163",
+         "-177"
+        ],
+        "with": [
+         "-13",
+         "+16",
+         "-26",
+         "+35",
+         "-48",
+         "+51",
+         "-57",
+         "+69",
+         "-76",
+         "+97",
+         "-129",
+         "+134",
+         "-149",
+         "+163"
+        ]
+       }
+      },
+      {
+       "row": 10,
+       "col": 21,
+       "cssPxOfItsCorner": [
+        1260,
+        600
+       ],
+       "mostFlashesInASecond": {
+        "without": 2,
+        "with": 4
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "-12",
+         "+23",
+         "-48",
+         "+59",
+         "-68",
+         "+102",
+         "-153",
+         "+171"
+        ],
+        "with": [
+         "-11",
+         "+23",
+         "-43",
+         "+46",
+         "-48",
+         "+60",
+         "-68",
+         "+73",
+         "-87",
+         "+100",
+         "-132",
+         "+142"
+        ]
+       }
+      },
+      {
+       "row": 11,
+       "col": 17,
+       "cssPxOfItsCorner": [
+        1020,
+        660
+       ],
+       "mostFlashesInASecond": {
+        "without": 3,
+        "with": 4
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "+7",
+         "-15",
+         "+19",
+         "-23",
+         "+35",
+         "-45",
+         "+73",
+         "-84",
+         "+86",
+         "-92",
+         "+138",
+         "-144",
+         "+161",
+         "-165",
+         "+167",
+         "-168"
+        ],
+        "with": [
+         "+6",
+         "-16",
+         "+19",
+         "-23",
+         "+35",
+         "-45",
+         "+63",
+         "-83",
+         "+87",
+         "-92",
+         "+115",
+         "-135",
+         "+138",
+         "-144",
+         "+161",
+         "-165",
+         "+167",
+         "-169"
+        ]
+       }
+      },
+      {
+       "row": 12,
+       "col": 17,
+       "cssPxOfItsCorner": [
+        1020,
+        720
+       ],
+       "mostFlashesInASecond": {
+        "without": 3,
+        "with": 4
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "+19",
+         "-26",
+         "+35",
+         "-47",
+         "+88",
+         "-92",
+         "+110",
+         "-112",
+         "+138",
+         "-145",
+         "+161",
+         "-165",
+         "+167",
+         "-170"
+        ],
+        "with": [
+         "-6",
+         "+10",
+         "-26",
+         "+35",
+         "-48",
+         "+62",
+         "-85",
+         "+90",
+         "-93",
+         "+115",
+         "-137",
+         "+138",
+         "-145",
+         "+161",
+         "-164",
+         "+166",
+         "-171"
+        ]
+       }
+      }
+     ],
+     "theGonePlaces": [
+      {
+       "row": 4,
+       "col": 17,
+       "mostFlashesInASecond": {
+        "without": 4,
+        "with": 3
+       }
+      },
+      {
+       "row": 6,
+       "col": 18,
+       "mostFlashesInASecond": {
+        "without": 4,
+        "with": 3
+       }
+      },
+      {
+       "row": 8,
+       "col": 15,
+       "mostFlashesInASecond": {
+        "without": 4,
+        "with": 3
+       }
+      },
+      {
+       "row": 9,
+       "col": 13,
+       "mostFlashesInASecond": {
+        "without": 4,
+        "with": 3
+       }
+      },
+      {
+       "row": 9,
+       "col": 14,
+       "mostFlashesInASecond": {
+        "without": 4,
+        "with": 3
+       }
+      },
+      {
+       "row": 9,
+       "col": 15,
+       "mostFlashesInASecond": {
+        "without": 4,
+        "with": 3
+       }
+      },
+      {
+       "row": 10,
+       "col": 15,
+       "mostFlashesInASecond": {
+        "without": 5,
+        "with": 3
+       }
+      }
+     ]
+    },
+    "uptopainting": {
+     "places": 40,
+     "new": 1,
+     "gone": 4,
+     "mostNewInOneAndTheSameSecond": 3,
+     "withinOneField_px": 41216,
+     "mostFlashes": 6,
+     "theNewPlaces": [
+      {
+       "row": 10,
+       "col": 11,
+       "cssPxOfItsCorner": [
+        660,
+        600
+       ],
+       "mostFlashesInASecond": {
+        "without": 3,
+        "with": 4
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "+10",
+         "-19",
+         "+43",
+         "-50",
+         "+85",
+         "-89",
+         "+133",
+         "-138",
+         "+151",
+         "-157",
+         "+164",
+         "-166"
+        ],
+        "with": [
+         "+10",
+         "-19",
+         "+43",
+         "-50",
+         "+85",
+         "-89",
+         "+133",
+         "-138",
+         "+151",
+         "-158",
+         "+164",
+         "-166",
+         "+170",
+         "-173"
+        ]
+       }
+      }
+     ],
+     "theGonePlaces": [
+      {
+       "row": 3,
+       "col": 17,
+       "mostFlashesInASecond": {
+        "without": 4,
+        "with": 3
+       }
+      },
+      {
+       "row": 3,
+       "col": 18,
+       "mostFlashesInASecond": {
+        "without": 5,
+        "with": 3
+       }
+      },
+      {
+       "row": 4,
+       "col": 16,
+       "mostFlashesInASecond": {
+        "without": 4,
+        "with": 3
+       }
+      },
+      {
+       "row": 4,
+       "col": 18,
+       "mostFlashesInASecond": {
+        "without": 4,
+        "with": 3
+       }
+      }
+     ]
+    },
+    "darkerfield": {
+     "places": 40,
+     "new": 2,
+     "gone": 5,
+     "mostNewInOneAndTheSameSecond": 3,
+     "withinOneField_px": 44160,
+     "mostFlashes": 6,
+     "theNewPlaces": [
+      {
+       "row": 10,
+       "col": 11,
+       "cssPxOfItsCorner": [
+        660,
+        600
+       ],
+       "mostFlashesInASecond": {
+        "without": 3,
+        "with": 4
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "+10",
+         "-19",
+         "+43",
+         "-50",
+         "+85",
+         "-89",
+         "+133",
+         "-138",
+         "+151",
+         "-157",
+         "+164",
+         "-166"
+        ],
+        "with": [
+         "+10",
+         "-19",
+         "+43",
+         "-49",
+         "+85",
+         "-89",
+         "+133",
+         "-138",
+         "+151",
+         "-158",
+         "+164",
+         "-166",
+         "+170",
+         "-173"
+        ]
+       }
+      },
+      {
+       "row": 12,
+       "col": 17,
+       "cssPxOfItsCorner": [
+        1020,
+        720
+       ],
+       "mostFlashesInASecond": {
+        "without": 3,
+        "with": 4
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "+19",
+         "-26",
+         "+35",
+         "-47",
+         "+88",
+         "-92",
+         "+110",
+         "-112",
+         "+138",
+         "-145",
+         "+161",
+         "-165",
+         "+167",
+         "-170"
+        ],
+        "with": [
+         "+19",
+         "-26",
+         "+35",
+         "-47",
+         "+88",
+         "-92",
+         "+110",
+         "-112",
+         "+138",
+         "-142",
+         "+143",
+         "-144",
+         "+161",
+         "-169"
+        ]
+       }
+      }
+     ],
+     "theGonePlaces": [
+      {
+       "row": 3,
+       "col": 16,
+       "mostFlashesInASecond": {
+        "without": 4,
+        "with": 3
+       }
+      },
+      {
+       "row": 3,
+       "col": 17,
+       "mostFlashesInASecond": {
+        "without": 4,
+        "with": 3
+       }
+      },
+      {
+       "row": 3,
+       "col": 18,
+       "mostFlashesInASecond": {
+        "without": 5,
+        "with": 2
+       }
+      },
+      {
+       "row": 4,
+       "col": 16,
+       "mostFlashesInASecond": {
+        "without": 4,
+        "with": 3
+       }
+      },
+      {
+       "row": 4,
+       "col": 18,
+       "mostFlashesInASecond": {
+        "without": 4,
+        "with": 3
+       }
+      }
+     ]
+    }
+   }
+  },
+  "20 css px": {
+   "without": {
+    "places": 882,
+    "withinOneField_px": 66320,
+    "mostFlashes": 9
+   },
+   "with": {
+    "rule28": {
+     "places": 1126,
+     "new": 293,
+     "gone": 49,
+     "mostNewInOneAndTheSameSecond": 232,
+     "withinOneField_px": 77536,
+     "mostFlashes": 10
+    },
+    "uptopainting": {
+     "places": 835,
+     "new": 73,
+     "gone": 120,
+     "mostNewInOneAndTheSameSecond": 45,
+     "withinOneField_px": 65840,
+     "mostFlashes": 9
+    },
+    "darkerfield": {
+     "places": 775,
+     "new": 52,
+     "gone": 159,
+     "mostNewInOneAndTheSameSecond": 42,
+     "withinOneField_px": 65120,
+     "mostFlashes": 9
+    }
+   }
+  },
+  "10 css px": {
+   "without": {
+    "places": 8968,
+    "withinOneField_px": 83686,
+    "mostFlashes": 11
+   },
+   "with": {
+    "rule28": {
+     "places": 10436,
+     "new": 1779,
+     "gone": 311,
+     "mostNewInOneAndTheSameSecond": 1492,
+     "withinOneField_px": 86286,
+     "mostFlashes": 12
+    },
+    "uptopainting": {
+     "places": 6284,
+     "new": 212,
+     "gone": 2896,
+     "mostNewInOneAndTheSameSecond": 187,
+     "withinOneField_px": 82000,
+     "mostFlashes": 11
+    },
+    "darkerfield": {
+     "places": 5251,
+     "new": 107,
+     "gone": 3824,
+     "mostNewInOneAndTheSameSecond": 148,
+     "withinOneField_px": 81290,
+     "mostFlashes": 11
+    }
+   }
+  }
+ },
+ "shareOfTheTick": 0.0,
+ "pictures": 180
+}
