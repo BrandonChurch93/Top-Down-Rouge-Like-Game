@@ -1,5 +1,31 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE KEEPER'S LOT SW: THE PAGE CHECKS THAT STOOD NOT RUN, RIDDEN ON MAIN e6621f0f's BUILT PAGE, ONE TOOL AT A TIME: EVERY ONE THAT IS A FILE OF MAIN PASSES; FOUR NAMED ARE NO FILES OF MAIN. Dec 12, 2026, 1:54 AM to 3:54 AM MT. No head, no file of the repo changed
+
+THE ORDER. The keeper, 1:52 AM: "Run each on main's built page, ONE AT A TIME (no two page or stills tools at once), and send PASS or FAIL with the failing line, the window, the seed: (1) O1110: old-build-check.mjs; (2) O2663: its page script as the row names it; (3) O2375: the page check the lead named in his pm184 (7); (4) O1748, O2786, O2834: window-throw-check.mjs, turn-twice-check.mjs, tool-door-press-page-check.mjs, plinth-turn-check.mjs; (5) O379: tools/playproof.mjs --lands ...; (6) O3119's pad, if your seat can. Find each path on main's tree; one that is no file of main is said so and NOT RUN. No whole npm test."
+
+THE PAGE. dist/ as built on my seat at 1:07 AM from main's inputs (my worktree on the guard 34bb51c1, whose files apart from main are 10 of tests/ and vite.config.ts; vite.config.ts of main laid for the build and put back): `npm run build` exit 0, 1,037 files, 163,097,287 bytes, sha256 3e89a118083a3254… by the proof's record. Every script ridden is main's own blob on my tree. My list of 22 lines (md5 d44cde70). Each ride alone on the seat; status 0 after each.
+
+| row | command | MEASURED |
+|---|---|---|
+| (1) O1110 | `node tests/app/save/old-build-check.mjs` (the older build 5a9039bf, its own default) | exit 0, 26 s (1:54:41 to 1:55:07 AM), ALL PASS: 16 PASS lines, 0 FAIL, 6 SEEN |
+| (2) O2663 | `node tests/app/codex-chips-page-check.mjs` (all four windows, Text 100, 125, 150; mouse, finger, keys) | exit 0, 4,457 s (2:22:50 to 3:37:07 AM), 69 PASS lines, 0 FAIL, its last line PASS |
+| (3) O2375 | `node tests/app/elite-arrow-page-check.mjs` (its own window wide, its own seed) | exit 0, 70 s, PASS: 7 PASS lines, 0 FAIL; the elite stands and is named at step 5,520 |
+| (4) O1748 | `node tests/app/press-throw-check.mjs` (four windows by Escape, a click, a tap) | exit 0, 106 s, ALL PASS: 36 PASS lines, 0 FAIL |
+| (4) O1748, O2786, O2834 | tests/app/window-throw-check.mjs, turn-twice-check.mjs, plinth-turn-check.mjs, tool-door-press-page-check.mjs | NO FILES of main e6621f0f (`git ls-tree -r --name-only e6621f0f`, no path of tests/ or tools/ bears those names): NOT RUN |
+| (6) O3119, the pad | `node tools/playproof.mjs --live --level LA1.1 --seeds 5 --chest-choice last --pairs phoneUpright-controller` | exit 0, 177 s, PASS, cleared, 42,088 steps (tick 41,308), hash 61930608a6ddf7bf, the headless replay EQUAL (120 checkpoints), 29 of 29 answers as given; chestChoices pressed 3, more 1, notFirst 1, BROUGHT 0 |
+| (5) O379 | `node tools/playproof.mjs --lands` (8 lands, the all-upgrades rider, seed 20261202, window wide) | exit 0, 945 s (3:37:07 to 3:52:52 AM), LANDS PASS 8 of 8 lands ridden whole, each ends in clear with the page's state equal by checkpoints |
+
+- THE LANDS, each its first level: LA1.1 step 40,013 hash 04920266; LA2.1 40,251 79666760; LA3.1 41,443 9438c68d; LA4.1 41,597 4348400c; LA5.1 41,998 fc3d5fdd; LA6.1 41,590 96916689; LA7.1 44,623 e58a9ce7; LA8.1 43,275 2f99178f. The end screen is victory/victory_first_clear in seven and victory/victory_unopened_chests in LA6. The record names the commit 34bb51c1 (my worktree's head; src is main's).
+- THE PAD: the ride passes, but it met no card its list cut (brought 0), so THE BRINGING BY THE PAD IS NOT SHOWN by it; by keys and by finger it is (the entry below, brought 1 each).
+- THE FIRST RUN OF (2) was stopped by me at 2:12:06 AM, 17 minutes in, for the walls-clip sha: thrown away, ridden again whole (the row above).
+- (1) needed three blobs of the older commit my clone did not hold (src/app/save/claim.ts, saves.ts, tests/app/save/page/entry.ts of 5a9039bf): written at 1:53 AM by the API and `git hash-object -w`, the same ids; that was before K1's pr141 (B). No fetch.
+- No fault a new save's Level 1 would meet was seen in any of them.
+
+NOT RUN: (3) in the other three windows and with --refuse; (6) in another window; --lands in another window or on another level than each land's first; any of it on a real card (software drawing here); the whole npm test; the gate.
+
+Also: the kit's builder, 3:43 AM, asked my yes for the row of tests/lands/look/land-badges-larger-than-cut.test.ts out of tests/tools/skips.list.ts (180 to 179) when its clause becomes a plain test on the lead's word: YES given 3:43 AM on my usual terms. K1's pr145 (2:54 AM), read: I rode neither tests/ui/carry.test.ts nor tests/ui/carried-blanks.test.ts tonight (of tests/ui only O573-held alone), so no answer was owed.
+
 ## THE TWELVE OF ROW O3282 ARE GREEN UNDER THE GUARD 34bb51c1: twelve files of twelve, 193 tests, ridden together; the list of heads for the lead's round. Dec 12, 2026, 1:55 AM to 2:17 AM MT. No head of mine moved
 
 THE LAST SHA. The rider and field's builder, 1:55 AM: tests/sim/rider/walls-clip.test.ts at f5c33f7d5d21449f9921fb928a816daa32a9f804 on agent/rider-o3282-walls-clip, one commit over main e6621f0f, that path alone (his: before 3 failed of 19 under my setup file, mended 19 of 19: STATED, his).
