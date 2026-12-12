@@ -930,15 +930,16 @@
         "clip": {
           "window": "phoneUpright",
           "shows": "from Main through the World map and the Land view into a level",
-          "seed": 20261202,
+          "seed": 20261203,
           "level": "LA1.1",
           "second": 0,
           "lengthSeconds": 20,
           "replay": null,
-          "route": "returning"
+          "route": "returning",
+          "ride": "judged/la1-1-none-seed-20261203-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 11, 2026, 11:43 PM MT on the data set bfd6a73f2a82 by `node tools/judged.mjs --set screens-menus`. Of clip, the route returning: its level LA1.1 is steered by no ride: no view of a ride names one of LA1.1 in phoneUpright on the seed 20261202. First values: they may move until the unit's first round, not after. still1 stands on Main's first moment now, the Resume card (the keeper's row O2409): the ride of its road is left midway, at the half of its file's steps, by a player's presses on the page (Pause, Leave, Save and leave), so the save its Main meets has a ride kept in it; `node tools/judged.mjs --check` walks it."
+      "viewsNote": "Set Dec 12, 2026, 8:01 AM MT on the data set bfd6a73f2a82 by `node tools/judged.mjs --set screens-menus`. Of clip, the route returning: its level LA1.1 is entered on the seed 20261203 of the ride the views name for it in phoneUpright, and ridden by the tape of judged/la1-1-none-seed-20261203-phone-upright.json. Met by the presses of a road, as a player meets the screen, kept by the set as the config holds them and walked by `node tools/judged.mjs --check`: still1 on main_menu/saved (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page, the ride left midway, 1 press from the Title of the route returning); still2 on world_map/realm_save_a (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page to its end, 2 presses from the Title of the route returning); still3 on loadout/save_a (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page to its end, 4 presses from the Title of the route returning); still4 on store/weapons_found_none (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page to its end, 3 presses from the Title of the route returning). First values: they may move until the unit's first round, not after."
     },
     "game": {
       "name": "The whole game",

@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import './not-judged.setup';
-import { FOLDER, PLAN, ROUTE_RULE, isRouteRule, isScreenRule, replaysNamed, ridesNamed, routeFault, routeOfRule, routeRideOf, routeRideWords, routeViews, routeWindowOf, viewsSet } from '../../tools/judged.mjs';
+import { FOLDER, PLAN, ROUTE_RULE, isRouteRule, isScreenRule, replaysNamed, ridesNamed, routeFault, routeOfRule, roadWords, routeRideOf, routeRideWords, routeSeedOf, routeViews, routeWindowOf, viewsSet } from '../../tools/judged.mjs';
 import { FINDERS } from '../../tools/lib/judged-find.mjs';
 import { judgedRows, rowCells } from '../../tools/lib/judged-list.mjs';
 import { CLIP, CLIP_ROUTES, ROUTE_LEVEL_SECOND, configWindows, kindOf, viewLacks } from '../../tools/lib/views-read.mjs';
@@ -160,6 +160,37 @@ describe('the check of a route\'s clip', () => {
   });
 });
 
+describe('the seed of a route\'s clip', () => {
+  // A level, seeds and folders of the cases' own: no number of the game.
+  const level = 'L9.9';
+  const row = { unit: one.unit, window: second };
+  const at = (seed: number, of = level, window = second, rider = one.p.rider) => `a-folder/${replayName(of, rider, seed, window)}`;
+
+  it('is the seed of the ride a view names for the level the route enters, in the clip\'s window, by the unit\'s rider', () => {
+    expect(routeSeedOf(row, level, [at(12)], 7)).toBe(12);
+    expect(routeSeedOf(row, level, [at(12, 'L9.8'), at(11, level, first), at(12)], 7)).toBe(12);
+  });
+  it('is the lowest where the views name several, whatever their order', () => {
+    expect(routeSeedOf(row, level, [at(12), at(9), at(30)], 7)).toBe(9);
+    expect(routeSeedOf(row, level, [at(30), at(9), at(12)], 7)).toBe(9);
+    // A seed of more digits is the higher number, not the earlier word.
+    expect(routeSeedOf(row, level, [at(100), at(99)], 7)).toBe(99);
+  });
+  it('is the seed the set begins with where no view names a ride of that level in that window by that rider', () => {
+    expect(routeSeedOf(row, level, [], 7)).toBe(7);
+    expect(routeSeedOf(row, level, [at(12, 'L9.8'), at(12, level, first), at(12, level, second, `${one.p.rider}x`)], 7)).toBe(7);
+    expect(routeSeedOf(row, level, [], null)).toBeNull();
+    // A file whose name only ends as the ride's does, or whose seed is no whole number, is not it.
+    const name = replayName(level, one.p.rider, 12, second);
+    expect(routeSeedOf(row, level, [`a-folder/x${name}`, `a-folder/${name.replace('12', '1x2')}`, `a-folder/${name.replace('12', '')}`], 7)).toBe(7);
+  });
+  it('names the ride the rule gives: on that seed the level is ridden by the ride\'s tape', () => {
+    const named = [at(30), at(9)];
+    const seed = routeSeedOf(row, level, named, 7) as number;
+    expect(routeRideOf({ ...row, seed }, level, named)).toBe(at(9));
+  });
+});
+
 describe('the clips of a route as the config holds them', () => {
   type Row = { unit: string; view: string; window: string; seed: number; level: string; ride: string | null; fault: string | null };
   const cfg = real();
@@ -238,11 +269,47 @@ describe('the ride of a route\'s level', () => {
     const ridden = routeRideWords({ ...f, ride: `a-folder/${name}` });
     expect(ridden).toContain(`a-folder/${name}`);
     expect(ridden).toContain(level);
+    // The seed is said with the ride: it is the ride's, and may be another than the set begins with.
+    expect(ridden).toContain('seed 7');
+    expect(ridden).toContain(second);
     const bare = routeRideWords({ ...f, ride: null });
     expect(bare).toMatch(/no ride/);
     expect(bare).toContain(level);
     expect(bare).toContain(second);
     expect(bare).toContain('seed 7');
+  });
+});
+
+describe('what a unit\'s note says of its views that stand by a road', () => {
+  // Screens, controls and a ride of the cases' own: no name of the game.
+  const still = (road: unknown, moment: string | null = 'a_moment'): View => ({ window: first, shows: 'x', seed: null, level: null, second: null, screen: 'a_screen', moment, road });
+  it('names each with its screen, the ride its save is made by, how that ride is left, and the count of its presses', () => {
+    const words = roadWords({
+      still1: still({ route: 'returning', ridden: 'a-folder/a-ride.json', left: 'midway', presses: ['one'] }),
+      still2: still({ route: 'returning', ridden: 'a-folder/a-ride.json', presses: ['one', 'two'] }, null),
+      still3: still({ route: 'first', presses: [] }),
+      still4: { window: first, shows: 'x', seed: 7, level: 'A1.1', second: 1, replay: 'a-folder/a-ride.json' },
+      clip: null,
+    }) as string;
+    expect(words).toMatch(/still1 on a_screen\/a_moment \(on a save made by riding a-folder\/a-ride\.json on the page, the ride left midway, 1 press from the Title of the route returning\)/);
+    expect(words).toMatch(/still2 on a_screen \(on a save made by riding a-folder\/a-ride\.json on the page to its end, 2 presses from the Title of the route returning\)/);
+    expect(words).toMatch(/still3 on a_screen\/a_moment \(0 presses from the Title of the route first\)/);
+    expect(words).not.toContain('still4');
+    expect(words).toContain('--check');
+    expect(words.startsWith(' ')).toBe(true);
+    expect(words.endsWith('.')).toBe(true);
+  });
+  it('says nothing for a unit with no such view', () => {
+    expect(roadWords({ still1: { window: first, shows: 'x', seed: 7, level: 'A1.1', second: 1, replay: 'a-folder/a-ride.json' }, clip: null })).toBe('');
+    expect(roadWords({})).toBe('');
+  });
+  it('is in the note of every unit of the config that holds a view of a road, each such view by its name', () => {
+    const cfg = real();
+    for (const [id, unit] of Object.entries(cfg.units)) {
+      const roads = Object.entries(unit.views ?? {}).filter(([, v]) => v !== null && typeof (v as { road?: unknown }).road === 'object');
+      if (roads.length === 0) continue;
+      for (const [name] of roads) expect(unit.viewsNote ?? '', `${id} ${name}`).toMatch(new RegExp(`\\b${name}\\b`));
+    }
   });
 });
 
