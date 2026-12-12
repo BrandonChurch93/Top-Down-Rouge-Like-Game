@@ -49,9 +49,11 @@
 // second step it was seen less its place on the first (a stone in flight), or its place less his on the step
 // it was first seen (a snare laid down).
 // THE VIEWS (the lead's rule of Dec 5, 2026, 7:56 PM MT): the data's own start and a view of 1 BY NAME.
-// NOT HELD HERE: the three fusions whose aim names no facing (Frostfire Maelstrom l.1116, The Wild Hunt
-// l.1123, Comet Flail l.1138); a form made in the middle of a ride at a chest; a stone's way after its first
-// bounce; the burst of the Sunderlance; a real thumb.
+// HELD IN A FILE OF ITS OWN: the two fusions whose aim is around the knight (Frostfire Maelstrom l.1116,
+// Comet Flail l.1138: around-lift-ride.test.ts, which says why no test of the let-go stands for The Wild
+// Hunt, l.1123).
+// NOT HELD HERE: a form made in the middle of a ride at a chest; a stone's way after its first bounce; the
+// burst of the Sunderlance; a real thumb.
 // No number of the game is typed: the times are settings, the ways are sums of the steer's own grid, the
 // rank is the data's cap, the seed is the bed's first, the forms are named by their data ids, and every
 // count is of what the rides met.
