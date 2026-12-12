@@ -2921,3 +2921,44 @@ The keeper's ruling of 2:48 AM MT gave the half to me. On the prober's road: `ag
 **Results are ON MY LIST OF 14 LINES (md5 fff40fe0af6cb6f51196c4ee5434b911), the 17 files of assets-src laid.** Free disk in lots TF and UO, by the reads: between 6,903 MB and 6,874 MB.
 
 **Slips of this stretch, owned.** The count "9 files" above. The trailer check over a stale name. A proof tool named to the prober before it was tried. A scratch file made and removed outside my lot's folder (`/dev/shm/owed.tmp`), said to the prober at 3:45 AM MT, who ruled that such a file is asked first.
+
+## THE SECOND WORDS HEAD, LOT G3-RIDE AND LOTS XA AND XG (written 6:44 AM MT, Dec 12, 2026, clock read)
+
+**How to read this section.** The results below are READ from the results files my rides wrote under `/tmp/lotu/o3084/` (`uo2-words`, `g3-o3292`, `xa`, `xg`) and the heads are MEASURED by `git ls-remote` at 6:38 AM MT: main e6621f0fdf6f2c4562263d43346b18fddb1ead77. Every ride was one file alone, niced, on the prober's word for every lay, ON MY LIST OF 14 LINES (md5 fff40fe0af6cb6f51196c4ee5434b911), the 17 files of assets-src laid.
+
+**The record commit before this one** is 7690de290179b7db0167a68b23a5b59facf3cd3b at `agent/land-8-o2748` (MEASURED by ls-remote, 6:38 AM MT); this section is laid over it.
+
+### The second words head of SIGNS A (the keeper's pick of 4:00 AM MT)
+
+`agent/signs-a-waits-words-2` = 1c2b09960a327bbd62fddc1304cf6f6ed4f1fc12, ONE commit over main e6621f0f: comment lines alone at `src/sim/boss/bombardier-la3.ts` l.41 (+5 -3), the stale WAITS words of the same age as the three of the first words head. The proof that no code moved: the file with its comments stripped has one md5 before and after. Ridden alone: `tests/sim/boss/bombardier-la3.test.ts` exit 0, 20 of 20. The type check once: 0 new, 0 gone against my cut of 112 lines. Pushed on the prober's GO and read back. NO MOVER. Handed in by cch234 (4:24 AM MT). NOT RUN: every other file, the stored rides, the whole npm test, a build.
+
+### LOT G3-RIDE (my failing test of the chest's choice over the third screens' helper's cure)
+
+THE TEST FILE OF 5b673da8714d851190ffc3ff931b5e10b524d9da (`tests/lands/la8/change-choice-words-tap.test.ts`, laid untracked and taken out after) OVER 2aeb1d0c33c85fe9bd9a930db2027075fd011eb7 (`agent/screens-3-o3292`): exit 1, 217 tests, 216 passed, 1 failed, ridden alone TWICE with `--fsModuleCache=false`, the same name both times. It read 209 and 8 on his 1d79db6c (lots TA, TC) and 195 and 22 on main's kind of tree.
+
+The one left: "3 of a choice, wide at Text size 100, the words": the name `Morning Star of Ruin` on the card evolved_morning_star_of_ruin, 4 words of 300 in 4 of 24 choices, "takes 2 lines (2 allowed) in a box 555.0 by 66.0: 0.0 too wide, 65.5 too high". The third screens' helper reads it as the judge (`tests/ui/fit/measure.ts`) counting two lines where the composer tells one and the page draws one, and has said it to the app's builder (STATED by him, not measured by me). The question is the app builder's; my file is not changed for it. Not laid and not read by the ride: `assets-src/ui-kit-hand/well.lined/well.lined.json`, `assets-src/ui-kit/owed/ICONS-OWED.md`. Said to the prober, the third screens' helper and the keeper (6:22 and 6:23 AM MT).
+
+### LOT XA (the keeper's pick 1158, rides for a free seat; each file ONCE, with `--fsModuleCache=false`)
+
+1. **O701**, on plain main e6621f0f (laid detached, its tree read equal): `tests/doorways/picture-memory.test.ts` GREEN ON MAIN, exit 0, 13 of 13 (it writes folders of its own under the system's tmp; none was left); `tests/ui/compose-dead.test.ts` GREEN ON MAIN, exit 0, 4 of 4, every path it opens read as laid before the ride; `tests/world/kit/ui_kit.dead.test.ts` NOT RUN FOR THE TREE (it builds the kit from `assets-src/ui-kit`: 1,013 files in main's tree, 0 on my seat).
+2. **O331**: `tests/world/kit/ui_kit.icon.test.ts` NOT RUN FOR THE TREE (`assets-src/ui-kit/icon`: 16 files in main's tree, 0 on my seat).
+3. **O1789**, the second screens' helper's 81a0b32bb4a059d78b2468797d5c372bcf252dc0 (`agent/screens-2-o1789`), floor reader 3's `tests/app/defeat-lord-ring-heading.test.ts` (the same bytes at both trees): AS STATED. On 9d8dd5931dcb5006bd7f3ddd37d30740400e33f0 (the merge of the red, the commit before the cure's first): exit 1, 24 tests, 8 passed, 16 failed; the first error "the words drawn hold the lord's heading; the boss's heading is drawn: expected [ Array(23) ] to include 'Castellan Vane, Phase 1 of 3'". On the tip: exit 0, 24 of 24. The walk from the store before any lay: 618 files reached, all held; it writes nothing and starts nothing; it opens `src/ui/layouts`, so the lay took three fetches on the prober's lines (one of the commit, 293,923 bytes; 158 blobs, 2,752,246 bytes; 1,401 blobs, 798,583 bytes). Not laid and not read by the ride: 48 of the 3,141 paths the tip changes from main (47 under `assets-src/ui-kit`, 1 under `assets-src/ui-kit-hand`).
+4. **O1535**: NOT RUN FOR THE TREE, both. Main's files are `tests/world/sheets/held.test.ts` and `passed.test.ts` (the lot named `tests/world/bodies/`, where main holds no such files; said to the keeper). They read every part and original under `assets-src`: 14,118 files in main's tree, 17 on my seat.
+5. **O2109**: NOT RUN FOR THE TREE by the prober's ruling of 6:33 AM MT: `node tools/judged.mjs --check` calls `ensureBuilt` (`tools/browser.mjs` l.195-209), which builds here by `node tools/build.mjs` (plan values, the whole tsc, the whole vite build); `build.mjs` stops at the first step not 0 and tsc on my seat is exit 1 with 112 lines, all under `tests/world` (STATED from the code and my stored list; the build not run).
+6. **O619**: NOT RUN: 5 left no built page.
+
+Free disk in the lot, by the reads: lowest 6,749 MB (while the tip lay), 6,812 MB after. The sheet went to the keeper at 6:38 AM MT; no row closed, no mark set.
+
+### LOT XG (the keeper's pick 1164, rides my lines can hold; each file ONCE, with `--fsModuleCache=false`)
+
+All five on plain main e6621f0f (laid detached, its tree read equal). Main's tree holds 17 `top.json` and `release.json` of bodies under `assets-src` and my seat lays all 17; no file of the five opens more of `assets-src`.
+
+1. **O2955** `tests/ui/paint-idle-others.test.ts`: exit 0, 9 of 9. GREEN ON MAIN.
+2. **O1303** `tests/sim/enemies/glamour.hounds.test.ts`: exit 0, 16 of 16. GREEN ON MAIN.
+3. **O1437** `tests/app/teach-flow.test.ts`: exit 0, 26 of 26. GREEN ON MAIN.
+4. **O3305** `tests/app/marker-off-small-bar.test.ts`: exit 0, 3 of 3. GREEN ON MAIN. A reading, STATED from its lines: its three tests hold the edge marker's box against the Captain's small bar's box alone; no box of his figure is read or compared, so the file holds nothing of the arrow on his own figure.
+5. **O31** `tests/sim/boss/land-rule-ask.test.ts`: exit 0, 75 of 75, the same count as floor reader 1's.
+
+Free disk lowest 6,811 MB. The sums went to the keeper at 6:43 AM MT; no row closed, no mark set. NOT RUN in lots XA and XG: any file not named above, the type check, a build, the whole npm test.
+
+**Slips of this stretch, owned.** In lot G3-RIDE a loop of `git cat-file` over 1,904 paths in one step, where one `--batch-check` does it. In lot XA: `git ls-tree -r -l` on two trees of a blobless clone (it fetched nothing under the flag, but ran about three minutes and its lists took 25 MB); a count by folder that named each blob by its first path alone, so 1,401 blobs read as `pipeline/compose/layouts` that lie under `src/ui/layouts` too (corrected to the prober before the fetch it bore on); one `git show` and one `git hash-object` of a scratch text, each in a step without the no-fetch flag exported (the blob was held and the second reads no store; no fetch).
