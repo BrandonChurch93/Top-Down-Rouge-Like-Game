@@ -629,3 +629,8 @@ Next lot: late.ts and by-name.ts.
   - The lead: 752eeb1b goes to a second seat by the keeper's lot LF; nothing owed by me.
   - Lot 15, MEASURED (results file): through Q136, 98 killed, 38 stood; batch 3 runs. The draft of clauses stands in scratch, not run.
   - Free disk 4768 MB.
+- Dec 11, 2026, 8:23 PM MT. JOURNAL, after a second turn that failed on the platform's side (the lead's ld196 of 8:23 PM). Read first: head 752eeb1b on agent/la5-giants-kept-alive, the tree clean but for queen.ts, which the running sweep holds changed. Nothing half made is pushed.
+  - The turn ended at the writing of clauses in scratch. By the lead's word: the laying of the lots goes first, the clauses after, one clause a step, in the plan's plain words; a change of the sweep is named caught (a test went red) or live (none did).
+  - Lot 15, MEASURED (results file): through Q138, 99 caught, 39 live; batch 3 runs.
+  - The enemies' builder at 8:13 PM, STATED by him as MEASURED: the six files of 752eeb1b over the src of his 60c9dc4c: 3 files, 90 passed, 0 failed at 0.75 and at 1.00. So the UNKNOWN of the entry before is closed by his word.
+  - Free disk 4768 MB.
