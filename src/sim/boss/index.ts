@@ -23,7 +23,7 @@ import type { Footing, Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
 import type { BreakerGaps, BreakerLee, BreakerNow, BreakerSignature } from './breaker';
 import { breakerSigns, rolesOn } from './roles';
-import { runnerGatePoints, runnerLeaves } from './runner';
+import { runnerGateBlind, runnerGatePoints, runnerGates, runnerLeaves } from './runner';
 
 /** The attacks of the two loops, by a code name. */
 export type AttackName = 'hook' | 'warcry' | 'cutin' | 'pounce' | 'ram' | 'wallbreaker' | 'shove' | 'bulwark' | 'charge' | 'smash' | 'quake' | 'twin';
@@ -398,6 +398,27 @@ function pocketProps(solids: readonly Solid[], c: Vec, r: number, clear: number)
  * gates, the nearest of those: rule 4's own count first, so that no ring takes a pocket it did not take
  * before for a gate's sake, and the knight's way out stays the first thing kept. To undo: the one comparison
  * marked below.
+ * A RING WITH NO GATE TO LEAVE BY (form B of the keeper's row O2683; the lead's bb45 of Dec 10, 2026:
+ * "YES ... A failing test first"; the fault is row O2653's, "the opening of a ring that unbars for a Runner
+ * opens straight onto the stone wall of the level"). The roles' own choice takes the gate that is neither
+ * shut nor blind where there is one (runner.ts, toGate, runnerGateBlind: no room behind the gate for the
+ * Runner's whole body beyond the ring's band). Where NEITHER gate is such a one the role has nothing to
+ * choose, so the lock keeps the ring from such a spot: with `gates.bandL` handed in, a spot found as above
+ * that has no gate neither shut nor blind (`deadAt`) is not free, and the ring slides the shortest way to
+ * the nearest spot that has one, within the same reach and the same walls. The list of points grows by the
+ * edges of the ground where a gate is blind: each solid behind a gate grown by the Runner's body, set off
+ * from the ring's middle as the gate's point is and as the place its whole body is beyond the band is, the
+ * two lines along the gate's way that join them, and the line a map's wall is blind from.
+ * RULED (the lead's bb46 of Dec 10, 2026, 3:38 PM MT: "the order of addendum 007 stands (its rule 4: the
+ * fewest pockets first, a confirmed pick): a gate to leave by is not bought with a pocket more for the
+ * knight"): the fewest props that make a pocket, of those the fewest shut gates, of those a spot with a
+ * gate to leave by before one with none, the nearest of those. PICK (the ruling names no order between a
+ * shut gate and this): a shut gate more is not taken for it either. So no ring takes a pocket or a shut
+ * gate it did not take before, and a lock that has a gate to leave by today stands where it stood, bit for
+ * bit: the search above is run as it was, and only where its spot has no such gate is the longer list
+ * looked at. Where no spot in reach has one the ring locks as before and the fault stands there (MEASURED
+ * on the floors' builder's sweep, seed 20261202: 17 of 14,612 locks of the Bridges, where a wall stands
+ * behind one gate; 0 of 88,711 of the Open Fields, 335 before). To undo: hand no `bandL` (ringGates).
  */
 export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear: number, keep: number, ground: RingGround | null = null, gates: RingGates | null = null): Vec {
   // Where the middle may lie along each way for the ring to be whole inside the walls.
@@ -416,11 +437,15 @@ export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear
   let best = first;
   let fewest = pocketProps(solids, best, r, clear);
   // The props a Runner's body is held by: a map's own edge holds it by the bounds (role.ts, the walls' seam).
-  const stood = gates === null ? solids : solids.filter((s) => s.class !== 'wall' && s.class !== 'gate');
+  const stood = gates === null ? solids : heldBy(solids);
   const footing = gates === null ? null : { ...gates.footing, solids: stood };
   const shutAt = (c: Vec): number => (gates === null || footing === null ? 0 : shutGates(gates, footing, c, r));
   let shut = shutAt(best);
-  if (fewest === 0 && shut === 0) return best;
+  // Form B of O2683: the ground a gate is blind on, and whether a spot has no gate to leave by.
+  const bandL = gates === null ? undefined : gates.bandL;
+  const behind = gates === null || footing === null || bandL === undefined ? null : { ...gates.footing, solids: gates.behind === undefined ? stood : heldBy(gates.behind) };
+  const deadAt = (c: Vec): number => (gates === null || footing === null || behind === null || bandL === undefined ? 0 : noGateAt(gates, footing, behind, bandL, c, r) ? 1 : 0);
+  if (fewest === 0 && shut === 0 && deadAt(best) === 0) return best;
   const reach: Circle = { x: knight.x, y: knight.y, r: most };
   const edges: Edge[] = [reach];
   if (room !== null) {
@@ -464,6 +489,60 @@ export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear
     shut = closed;
     nearest = d;
   }
+  // Form B of O2683: the spot found as it always was has a gate to leave by, and stands.
+  if (gates === null || behind === null || bandL === undefined || deadAt(best) === 0) return best;
+  // It has none: the list grows by the edges of the ground where a gate is blind, and every point of the
+  // longer list is looked at in the order of the PICK: the pockets, the shut gates, a gate to leave by, the
+  // nearest.
+  const blind: Edge[] = [];
+  const whole = gates.bodyR + bandL;
+  for (const way of GATE_WAYS) {
+    for (const solid of behind.solids) {
+      for (const edge of grownEdges(solid.shape, gates.bodyR)) blind.push(setOff(edge, -way.x * r, -way.y * r), setOff(edge, -way.x * (r + whole), -way.y * (r + whole)));
+      for (const end of endsOf(solid.shape)) {
+        const side = end.r + gates.bodyR;
+        for (const turn of [1, -1]) blind.push({ p: { x: end.x - way.y * side * turn, y: end.y + way.x * side * turn }, e: { x: way.x, y: way.y } });
+      }
+    }
+    // A map's wall: the gate is blind from the line where its whole body beyond the band touches the wall.
+    const b = behind.bounds;
+    if (b !== null) {
+      const wall = (at: number | null, inward: number, along: number, x: boolean): void => {
+        if (at === null || along * inward >= 0) return;
+        const line = at + inward * gates.bodyR - along * (r + whole);
+        blind.push(x ? { p: { x: line, y: knight.y }, e: { x: 0, y: 1 } } : { p: { x: knight.x, y: line }, e: { x: 1, y: 0 } });
+      };
+      wall(b.x0, 1, way.x, true);
+      wall(b.x1, -1, way.x, true);
+      wall(b.y0, 1, way.y, false);
+      wall(b.y1, -1, way.y, false);
+    }
+  }
+  const more: Vec[] = [];
+  for (let i = 0; i < blind.length; i++) {
+    more.push(...nearestOnEdge(blind[i]!, knight));
+    for (const edge of edges) more.push(...edgesCross(blind[i]!, edge));
+    for (let k = i + 1; k < blind.length; k++) more.push(...edgesCross(blind[i]!, blind[k]!));
+  }
+  let dead = 1;
+  for (const spot of [...spots, ...more]) {
+    const d = dist(spot, knight);
+    if (d > reach.r + EDGE || !inWalls(spot)) continue;
+    const count = pocketProps(solids, spot, r, clear);
+    if (count > fewest) continue;
+    const closed = shutAt(spot);
+    if (count === fewest && closed > shut) continue;
+    const same = count === fewest && closed === shut;
+    // No better by the counts, and no nearer than a spot that has a gate: not asked for its gates.
+    if (same && dead === 0 && d >= nearest) continue;
+    const none = deadAt(spot);
+    if (same && (none > dead || (none === dead && d >= nearest))) continue;
+    best = { x: spot.x, y: spot.y };
+    fewest = count;
+    shut = closed;
+    dead = none;
+    nearest = d;
+  }
   return best;
 }
 
@@ -491,16 +570,72 @@ function setOff(edge: Edge, dx: number, dy: number): Edge {
  */
 function shutGates(gates: RingGates, footing: Footing, c: Vec, r: number): number {
   const ring = { x: c.x, y: c.y, r };
-  const bare: Footing = { ...footing, solids: [], bounds: null };
-  const room = gates.halfGapL - gates.bodyR;
   let count = 0;
   const points = runnerGatePoints(ring);
-  for (const gate of [points.top, points.bottom]) {
-    const open = runnerLeaves(bare, ring, gates.bodyR, gate);
-    const leaves = runnerLeaves(footing, ring, gates.bodyR, gate);
-    if (dist(leaves, open) > room + EDGE) count += 1;
-  }
+  for (const gate of [points.top, points.bottom]) if (gateShut(gates, footing, ring, gate)) count += 1;
   return count;
+}
+
+/** Is one gate of a Runner's ring shut by a solid, as shutGates counts it. */
+function gateShut(gates: RingGates, footing: Footing, ring: { x: number; y: number; r: number }, gate: Vec): boolean {
+  const bare: Footing = { ...footing, solids: [], bounds: null };
+  const open = runnerLeaves(bare, ring, gates.bodyR, gate);
+  const leaves = runnerLeaves(footing, ring, gates.bodyR, gate);
+  return dist(leaves, open) > gates.halfGapL - gates.bodyR + EDGE;
+}
+
+/**
+ * True where a Runner's ring round `c` has no gate to leave by (form B of the keeper's row O2683): each of
+ * its two gates is shut (gateShut, on `footing`) or blind by the roles' own word (runner.ts, runnerGateBlind,
+ * on `behind`: the ground with the solids that stand behind a gate). The role's own order of a gate's worth
+ * is its own (runner.ts, toGate); this asks only whether it has one that is neither.
+ */
+function noGateAt(gates: RingGates, footing: Footing, behind: Footing, bandL: number, c: Vec, r: number): boolean {
+  const ring = { x: c.x, y: c.y, r };
+  const points = runnerGatePoints(ring);
+  for (const gate of [points.top, points.bottom]) {
+    if (!gateShut(gates, footing, ring, gate) && !runnerGateBlind(behind, ring, gates.bodyR, bandL, gate)) return false;
+  }
+  return true;
+}
+
+/** The props a Runner's body is held by, of a list: a map's own edge holds it by the bounds (role.ts, the walls' seam). */
+function heldBy(solids: readonly Solid[]): Solid[] {
+  return solids.filter((s) => s.class !== 'wall' && s.class !== 'gate');
+}
+
+/**
+ * THE GATES OF A RUNNER'S RING LIE LEFT AND RIGHT WHERE ITS LOCK HAS NO TOP AND NO BOTTOM GATE TO LEAVE BY
+ * (the keeper's row O2683; the lead's bb59 of Dec 10, 2026, 10:39 PM MT, A WORKING PICK OF HIS, ONLY THERE:
+ * "where no spot the lock may take has a top or a bottom gate to leave by without a pocket more for the
+ * knight, the two gates lie left and right. Everywhere else LR277 stands to the letter, and the order of
+ * bb46 stands"). One line to undo: `false` here.
+ */
+export const GATES_TURN_WHERE_NONE = true;
+
+/**
+ * Do the two gates of a Runner's ring locked round `spot` lie left and right (the lead's bb59, above): true
+ * where neither its top nor its bottom gate is one to leave by (noGateAt: each is shut, or blind by the
+ * roles' own word), asked on the same grounds as the lock asks them (ringSpot: `solids` the props the wall
+ * can meet, `gates.behind` those behind a gate). `spot` is the lock's own (ringSpot), which has looked at
+ * every spot it may take in bb46's order: the fewest pockets, the fewest shut gates, a gate to leave by, the
+ * nearest. So where its spot has none, no spot it may take has one without a pocket more; that is the place
+ * the ruling names, and nowhere else is a gate turned. With no band handed (form B's undo) no gate is asked
+ * whether it is blind, and none is turned.
+ * PICK (the ruling names the pocket and no shut gate): the lock does not take a shut gate more for a gate to
+ * leave by either (ringSpot's PICK, which stands under "the order of bb46 stands"), so a spot with a top or
+ * a bottom gate to leave by and a shut gate more than the lock's is not one the lock may take, and the gates
+ * are turned there as well. To undo: ask ringSpot's longer list with the shut gates left out of its order.
+ * PICK (the ruling names no case where the sides are no better): the gates are turned where the ruling says,
+ * whether or not a side gate is one to leave by; the role's own choice takes the better of the two it has
+ * (runner.ts, toGate). MEASURED on the floors' builder's sweep in the report.
+ */
+export function ringSides(solids: readonly Solid[], spot: Vec, r: number, gates: RingGates | null): boolean {
+  if (!GATES_TURN_WHERE_NONE || gates === null || gates.bandL === undefined) return false;
+  const stood = heldBy(solids);
+  const footing = { ...gates.footing, solids: stood };
+  const behind = { ...gates.footing, solids: gates.behind === undefined ? stood : heldBy(gates.behind) };
+  return noGateAt(gates, footing, behind, gates.bandL, spot, r);
 }
 
 /**
@@ -508,7 +643,22 @@ function shutGates(gates: RingGates, footing: Footing, c: Vec, r: number): numbe
  * work/manager/BUILD-57.md l.10): the Runner's body, half the width of a gate's drawn gap, and the footing the
  * roles' own word of the Runner's way through a gate is asked on (runner.ts, runnerLeaves).
  */
-export interface RingGates { bodyR: number; halfGapL: number; footing: Footing }
+export interface RingGates {
+  bodyR: number;
+  halfGapL: number;
+  footing: Footing;
+  /**
+   * Form B of the keeper's row O2683: the width of the ring's band outside its wall (`boss_arena_band_L`),
+   * behind which a gate must hold the Runner's whole body (runner.ts, runnerGateBlind). With none handed the
+   * lock asks no gate whether it is blind, and is what it was.
+   */
+  bandL?: number;
+  /**
+   * The solids that can stand behind a gate of a ring in the slide's reach: they lie farther from the knight
+   * than those the wall can meet. With none handed the lock asks the solids it was handed.
+   */
+  behind?: readonly Solid[];
+}
 
 /**
  * The gates of a Runner's ring for a body of radius `bodyR`, on this tick's ground.
@@ -518,8 +668,10 @@ export interface RingGates { bodyR: number; halfGapL: number; footing: Footing }
  * open only where the Runner passes the wall at the gate's own point. To undo: this one line, once the data
  * names the width.
  */
-export function ringGates(state: State, bodyR: number): RingGates {
-  return { bodyR, halfGapL: bodyR, footing: footingOf(state) };
+export function ringGates(state: State, bodyR: number, behind?: readonly Solid[]): RingGates {
+  const gates: RingGates = { bodyR, halfGapL: bodyR, footing: footingOf(state), bandL: proseNumber('boss_arena_band_L') };
+  if (behind !== undefined) gates.behind = behind;
+  return gates;
 }
 
 /**
@@ -551,18 +703,35 @@ function wallRoom(least: number | null, most: number | null, margin: number): { 
  * data by name (the kit's wayOutClearL; here).
  */
 function lockSpot(state: State, ctx: Ctx, r: number, role: Role | null): Vec {
+  return lockOf(state, ctx, r, role, false).spot;
+}
+
+/**
+ * The lock's spot (lockSpot) and, where `turned` asks it (the tick of the lock), whether the ring's two gates
+ * lie left and right there (ringSides, the lead's bb59): asked of the very props and gates the spot was found
+ * on.
+ */
+function lockOf(state: State, ctx: Ctx, r: number, role: Role | null, turned: boolean): { spot: Vec; sides: boolean } {
   const knight = state.rider.pos;
   const bounds = state.field.bounds;
   const ground: RingGround | null = bounds === undefined ? null : { bounds, bandL: proseNumber('boss_arena_band_L'), bodyR: ctx.data.number('rider_body_radius_L') };
-  if (!RING_SLIDES_OFF_PROPS && ground === null) return { x: knight.x, y: knight.y };
+  if (!RING_SLIDES_OFF_PROPS && ground === null) return { spot: { x: knight.x, y: knight.y }, sides: false };
   const keep = ctx.data.number('boss_arena_slide_keep_inside_L');
   // The props a ring in reach can touch: at a map wall the reach is the radius less his body's (rule 5).
   const inside = ground === null ? keep : Math.min(keep, ground.bodyR);
   // With the slide off the props switched off, the ring still yields at a map wall (l.78 names the wall).
   const props = RING_SLIDES_OFF_PROPS ? ctx.modules.field.solidsNear?.(state, ctx, knight, 2 * r - inside) ?? solidsOf(state) : [];
   // A Runner's ring has two gates, and the lock keeps them open (BUILD-57, point 1 (c)); no other ring has one.
-  const gates = RING_SLIDES_OFF_PROPS && role !== null && role.role === RUNNER ? ringGates(state, role.bodySize(ctx.data, ctx.data.level(state.meta.start.level).land).bodyR) : null;
-  return ringSpot(props, knight, r, kitFor(state, ctx).wayOutClearL, keep, ground, gates);
+  let gates: RingGates | null = null;
+  if (RING_SLIDES_OFF_PROPS && role !== null && role.role === RUNNER) {
+    const bodyR = role.bodySize(ctx.data, ctx.data.level(state.meta.start.level).land).bodyR;
+    // Form B of O2683: the solids behind a gate of a ring in reach lie up to the band and the Runner's
+    // whole body beyond the wall, its side with it: so much farther than a prop the wall can meet.
+    const beyond = 2 * r - inside + proseNumber('boss_arena_band_L') + 2 * bodyR;
+    gates = ringGates(state, bodyR, ctx.modules.field.solidsNear?.(state, ctx, knight, beyond) ?? solidsOf(state));
+  }
+  const spot = ringSpot(props, knight, r, kitFor(state, ctx).wayOutClearL, keep, ground, gates);
+  return { spot, sides: turned && ringSides(props, spot, r, gates) };
 }
 
 /**
@@ -1754,6 +1923,21 @@ function quakeGap(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Ki
     if (wayOut(state, ctx, fight, kit, rider, tellS, gapMark(boss, q.gap, mid))) return wrap(mid);
     if (off <= 0) return null;
   }
+}
+
+
+/**
+ * Lingering ground of the boss, which a Rise again leaves lying (ENEMIES-bosses.md l.196; LR34; the lead's
+ * ruling of Dec 11, 2026, 2:14 PM MT: "A floor that burns on the clock of lingering ground is lingering
+ * ground; the plan keeps it and takes only its hurt, for the safety window; attacks in flight and marks alone
+ * are cleared"): a mark that is live, stays, and lands again by a clock of its own (the contract's H3,
+ * Hazard.again `{ every }`: ENEMIES-bosses.md l.158, "one Graze at most once a second, on one shared clock").
+ * In the frame's kits one maker lays such a floor today: the Cracked Step Plates of Land 6 (breaker-la6.ts).
+ * A mark in its tell, a strike that lands once, and one that stays without that clock (a lane that is run)
+ * are none.
+ */
+function lingers(h: Hazard): boolean {
+  return h.phase === 'live' && !h.once && typeof h.again === 'object';
 }
 
 /**
@@ -3255,7 +3439,11 @@ function helperOn(state: State, ctx: Ctx, fight: BossFight, behaviour: string, m
   const land = ctx.data.tables.rosters.find((l) => l.number === level.land);
   const body = land?.bodies.find((b) => b.fields['Behaviour']?.raw === behaviour);
   if (!body) return null;
-  const pos = entryOf(fight, kit, mark, state.rider.pos);
+  // The boss's own body, as wide as it and the helper side by side: no helper moved off its mark is born in it.
+  const boss = enemyById(state, fight.enemyId);
+  const size = body.fields['Stats']?.classes?.['health']?.class;
+  const helperR = size ? namedOrNull(ctx.data, `enemy_${size.toLowerCase()}_body_radius_L`) ?? 0 : 0;
+  const pos = entryOf(fight, kit, mark, state.rider.pos, boss ? { x: boss.pos.x, y: boss.pos.y, r: boss.radius + helperR } : null);
   if (!pos) return null;
   // PICK (ENEMIES-bosses.md l.105 "at their own strength tier for that level" names no setting): the growth of
   // the clock, the level and the land (BALANCE.md l.236 to l.240), as the director gives a regular arriving now.
@@ -3277,14 +3465,25 @@ function helperOn(state: State, ctx: Ctx, fight: BossFight, behaviour: string, m
  * wall farthest from a rider inside the ring is at least the ring's radius from him.
  * Of two points as near (the rider on the line from the centre through the mark) the first of circlesCross
  * is taken: a fixed order, no draw.
+ * PICK (the bosses' builder's working pick of Dec 10, 2026, found with the keeper's row O2935; l.108 names no
+ * rule for a point of the wall the boss itself stands on; ENEMIES-behaviours.md l.29 "Skip blocked or unsafe
+ * points"): a point at which the helper's body would overlap the boss's (`off`, a circle about the boss as
+ * wide as the two bodies side by side) is not taken; the other of the two is, however far from the mark.
+ * The fault: the nearer point was taken though it lay in the Warchief, who stands by the wall, and the guard
+ * was born inside his body (2 guards in 16 rides of Land 1 after the marks were cured). With both points in
+ * the boss's body the helper is not called. A helper that stays on its mark is not asked: where a mark
+ * stands is its maker's. To undo: `off` is not read.
  */
-function entryOf(fight: BossFight, kit: Kit, mark: Vec, rider: Vec): Vec | null {
+function entryOf(fight: BossFight, kit: Kit, mark: Vec, rider: Vec, off: Circle | null): Vec | null {
   if (dist(mark, rider) >= kit.helperClearanceL) return { x: mark.x, y: mark.y };
   const ring = fight.ring!;
   // The points of the wall that stand just the clearance from him (EDGE: on the far side of the arithmetic).
   const at = circlesCross({ x: ring.x, y: ring.y, r: ring.r }, { x: rider.x, y: rider.y, r: kit.helperClearanceL + EDGE });
   let best: Vec | null = null;
-  for (const p of at) if (best === null || dist(p, mark) < dist(best, mark)) best = p;
+  for (const p of at) {
+    if (off !== null && dist(p, off) < off.r) continue;
+    if (best === null || dist(p, mark) < dist(best, mark)) best = p;
+  }
   return best;
 }
 
@@ -3522,6 +3721,17 @@ function stunOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { sign: 
 }
 
 /**
+ * A stunned boss's marks not yet live are cleared, in whatever place of the loop the stun finds it; a mark
+ * already striking finishes (ENEMIES-bosses.md l.161, which names no tell; the lead's ruling of Dec 11, 2026,
+ * 7:54 AM MT, the keeper's row O3140: "The code that clears them in a tell alone is narrower than the plan,
+ * and the plan stands"). The boss's own marks alone: no mark of another owner. Called at both doors of a
+ * stun: `stuns`, and the stun that waited out the first run of a Twin Charge (nextPhase, 'strike').
+ */
+function clearTold(state: State, boss: Enemy): void {
+  for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === boss.id && h.phase === 'tell') h.phase = 'spent';
+}
+
+/**
  * A stun of the Breaker by its land's signature, asked on every tick that is not a strike's, after the
  * tick's own turn of the loop: so a mark that goes live on this tick is live, and its strike is played out
  * (ENEMIES-bosses.md l.161 "marks already striking finish"; l.164 "A mark and its strike never come apart");
@@ -3529,13 +3739,15 @@ function stunOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { sign: 
  * (BUILD-31, item 6 c): "the stagger begins on the hit's tick, or on the tick after a live strike's last. If
  * the Titan is open then, or an opening would begin then, it is open until the later of the two ends; the
  * times are not added. It clears the marks not yet live on that tick (l.57) and no tell that begins later."
- *  - In a tell: the tell's marks are spent, the attack is not played, and the Breaker stands open in its
- *    place; the loop goes on from the attack's place, its rest used up.
+ *  - At any place of the loop: its marks not yet live are spent (l.161; the keeper's row O3140).
+ *  - In a tell: the attack is not played, and the Breaker stands open in its place; the loop goes on from
+ *    the attack's place, its rest used up.
  *  - In a rest or a recovery that is not open: it stands open in place of the rest, as after an opening the
  *    rider earned (`earns`).
  *  - Open (the loop's opening, an open recovery, a Wall Stun, the first tick of each included): the stun is
  *    laid over that opening. It stays open to the later of the two ends, and the opening it was laid over
- *    ends as itself (nextPhase, 'earned'): no place of the loop is used up and no tell is cleared.
+ *    ends as itself (nextPhase, 'earned'): no place of the loop is used up and no tell that begins later
+ *    is cleared.
  *  - Open by a stun already (`earned`): that one runs to the later of the two ends.
  * Gives true when it was stunned.
  * PICK (the ruling names how long it is open and no pose; LA8-dawnreach-terrace.md l.60 "4, it plants its
@@ -3548,6 +3760,7 @@ function stuns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   if (own.phase === 'entry' || own.phase === 'strike' || own.phase === 'sign') return false;
   const got = stunOf(state, ctx, fight, boss);
   if (got === null) return false;
+  clearTold(state, boss);
   if (fight.open) {
     const end = state.clock.tick + ctx.ticks(got.openS);
     if (own.phase === 'earned') {
@@ -3562,7 +3775,6 @@ function stuns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
     return true;
   }
   if (own.phase === 'tell') {
-    for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === boss.id && h.phase === 'tell') h.phase = 'spent';
     own.hazard = -1;
     own.lee = null;
   }
@@ -3702,7 +3914,11 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
         // cancel the second "before its lane shows"): a stun that waited out the first run begins here, the
         // second run is not told, and the loop goes on as after the Twin Charge. To undo: these two lines.
         const got = own.kind === 'breaker' ? stunOf(state, ctx, fight, boss) : null;
-        if (got !== null) return openBy(state, ctx, fight, got.sign, got.openS);
+        if (got !== null) {
+          // The same stun by its second door: its marks not yet live are cleared here too (clearTold; O3140).
+          clearTold(state, boss);
+          return openBy(state, ctx, fight, got.sign, got.openS);
+        }
         return secondRun(state, ctx, fight, boss);
       }
       // A lunge of a Pounce Chain landed and a further lane is told: it crouches till that lane's tell is
@@ -4521,7 +4737,8 @@ function play(state: State, ctx: Ctx): void {
   const tick = state.clock.tick;
   if (fight.stage === 'warning') {
     const ring = fight.ring!;
-    const spot = lockSpot(state, ctx, ring.r, roleFor(state, ctx, fight));
+    const locks = tick >= fight.warningUntil;
+    const { spot, sides } = lockOf(state, ctx, ring.r, roleFor(state, ctx, fight), locks);
     ring.x = spot.x;
     ring.y = spot.y;
     glideRing(state, ctx, fight);
@@ -4529,7 +4746,13 @@ function play(state: State, ctx: Ctx): void {
       own.cleared = true;
       clearField(state, ctx);
     }
-    if (tick >= fight.warningUntil) startFight(state, ctx, fight);
+    if (locks) {
+      // The lead's bb59 (ringSides): where the lock has no top and no bottom gate to leave by, the wall rises
+      // with its two gates at the ring's left and right, both barred; the role reads them from this word and
+      // keeps it (runner.ts, runnerGates, runnerGatePoints). Everywhere else the role says them itself (LR277).
+      if (sides) ring.gates = runnerGates(null, true);
+      startFight(state, ctx, fight);
+    }
     return;
   }
   glideRing(state, ctx, fight);
@@ -4838,6 +5061,9 @@ const unsaid: BossModule = {
    * Wrong Foot already tripped in it stays used.
    * PICK (l.196 "returns to its rest pose"): the rest is the loop's own rest, in which the boss walks up and
    * the Ogre may be wrong-footed, from an empty log.
+   * Lingering ground stays (l.196, "Lingering pools, clouds and caltrop patches stay but cannot hurt during
+   * the safety window"; LR34; the lead's ruling of Dec 11, 2026, 2:14 PM MT, the keeper's row O3173): see
+   * `lingers`. Its hurt in the window is turned away by the rider (rider.hurt, the safety windows).
    */
   rest(state, ctx, seconds) {
     const fight = state.boss;
@@ -4855,7 +5081,7 @@ const unsaid: BossModule = {
       return;
     }
     const tick = state.clock.tick;
-    for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
+    for (const h of state.hazards) if (h.owner === 'boss' && !lingers(h)) h.phase = 'spent';
     own.hazard = -1;
     own.lee = null;
     if (fight.open) setOpen(state, ctx, fight, false, tick);

@@ -8,7 +8,9 @@ import type { SettingName } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import { CRACKED_STEP_PLATES_KEY, crackedStepPlates, platesOwn } from '../../../src/sim/boss/breaker-la6';
 import type { Crack } from '../../../src/sim/boss/breaker-la6';
+import { addHazard } from '../../../src/sim/contract/index';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
+import { rider } from '../../../src/sim/rider/index';
 import { bossBody, bossFixture, enter, hazard, hit, inside, laneOf, momentOf, moments, own, phaseLog, planNumber, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 import { landings } from './role-helpers';
@@ -24,13 +26,13 @@ vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 const SIGN = crackedStepPlates();
 const LAND = SIGN.land;
 
-/** The Breaker of the land in its ring, plain or stronger: the first such fight of the land. */
-function behemoth(strong = false): BossFixture {
+/** The Breaker of the land in its ring, plain or stronger: the first such fight of the land. `realRider`: with the real rider module (helpers.ts, `rider: true`). */
+function behemoth(strong = false, realRider = false): BossFixture {
   for (const lv of levels.find((l) => l.number === LAND)!.levels) {
     const fight = lv.fights.findIndex((x) => x.role === 'Breaker' && (x.strongerForm === true) === strong);
     if (fight < 0) continue;
     const level: LevelId = `LA${LAND}.${lv.level}`;
-    const f = bossFixture({ level });
+    const f = bossFixture(realRider ? { level, rider: true } : { level });
     enter(f, fight);
     expect(own(f).kind).toBe('breaker');
     return f;
@@ -412,16 +414,79 @@ describe('Cracked Step Plates: what it says (beats.ts, sayMoment; the cues by th
 });
 
 describe('Cracked Step Plates: what ends it', () => {
-  it('a Rise again spends the burning crack, which cools from that tick; a cooled plate stays', () => {
+  // The lead's ruling of Dec 11, 2026, 2:14 PM MT (bb80 (3); the keeper's row O3173): "the burning cracks of
+  // the Breaker of Land 6 STAY at a Rise again. A floor that burns on the clock of lingering ground is
+  // lingering ground; the plan keeps it and takes only its hurt, for the safety window; attacks in flight and
+  // marks alone are cleared" (ENEMIES-bosses.md l.196, "Lingering pools, clouds and caltrop patches stay but
+  // cannot hurt during the safety window"; LR34, LEAD-RULINGS.md l.60).
+  it('a Rise again leaves the burning crack lying: it keeps its hot time and its cooling, and burns to the end it had; a cooled plate stays', () => {
     const f = behemoth();
     runCharge(f);
     const c = cracks(f)[0]!;
     const h = hazardOf(f, c)!;
+    const { hotUntil, cooledAt } = c;
+    // Hot time is left beyond the rise, or the test would hold nothing.
+    expect(f.state.clock.tick).toBeLessThan(hotUntil - 1);
     boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
-    expect(h.phase).toBe('spent');
-    expect(c.hotUntil).toBe(f.state.clock.tick);
-    expect(c.cooledAt).toBe(f.state.clock.tick + T(f, 'behemoth.plate_cool_s'));
+    expect(h.phase).toBe('live');
+    expect(c.hazard).toBe(h.id);
+    expect(h.endAt).toBe(hotUntil);
+    expect(c.hotUntil).toBe(hotUntil);
+    expect(c.cooledAt).toBe(cooledAt);
     expect(cracks(f)).toEqual([c]);
+    // From there it ends as a crack no rise met ends (the test of l.221 above).
+    until(f, () => f.state.clock.tick === hotUntil - 1, 'the last tick of the hot time');
+    expect(h.phase).toBe('live');
+    tick(f);
+    expect(h.phase).toBe('spent');
+    expect(c.hazard).toBe(-1);
+    until(f, () => f.state.clock.tick === cooledAt, 'the plate cooled');
+    expect(cracks(f)).toContain(c);
+  });
+
+  it('at a Rise again the marks of the boss and its attacks in flight are spent all the same: the floor on the clock of lingering ground alone stays', () => {
+    const f = behemoth();
+    runCharge(f);
+    const h = hazardOf(f, cracks(f)[0]!)!;
+    // The test's own marks, each the crack's but for what is named: one in its tell, one in flight that lands
+    // once, and one that stays without the clock of lingering ground (a lane that is run, a band that travels).
+    const like = (): Omit<Hazard, 'id'> => ({ ...h, shape: { ...h.shape }, own: {} });
+    const told = addHazard(f.state, { ...like(), phase: 'tell' });
+    const once = addHazard(f.state, { ...like(), once: true });
+    const { again: _clock, ...bare } = like();
+    const stays = addHazard(f.state, bare);
+    expect(h.again).toBeDefined();
+    expect(stays.again).toBeUndefined();
+    boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
+    expect([told.phase, once.phase, stays.phase]).toEqual(['spent', 'spent', 'spent']);
+    expect(h.phase).toBe('live');
+  });
+
+  it('a crack that stays after the real rider\'s rise lands no Graze in the safety window: each handed to rider.hurt is turned away (l.196 "cannot hurt during the safety window")', () => {
+    const f = behemoth(false, true);
+    runCharge(f);
+    const c = cracks(f)[0]!;
+    const h = hazardOf(f, c)!;
+    // The test's hand: the knight is felled and holds the Revive's charges; the rise is the real rider's,
+    // which calls the boss's rest itself.
+    f.state.rider.hp = 0;
+    f.state.rider.reviveLeft = f.data.number('revive_charges');
+    rider.rise(f.state, f.ctx, 'revive');
+    expect(h.phase).toBe('live');
+    expect(f.state.rider.safetyUntil).toBeGreaterThanOrEqual(c.hotUntil);
+    const hp = f.state.rider.hp;
+    let handed = 0;
+    while (f.state.clock.tick < c.hotUntil) {
+      expect(h.phase).toBe('live');
+      // As the rider's step 10 hands a mark's hit on: the crack's class and damage, from the Behemoth.
+      const out = rider.hurt(f.state, f.ctx, { class: h.class, raw: h.raw!, attack: h.attack, from: h.ownerId, contact: false });
+      expect(out.landed).toBe(false);
+      handed += 1;
+      tick(f);
+    }
+    expect(handed).toBeGreaterThan(0);
+    expect(f.state.rider.hp).toBe(hp);
+    expect(h.phase).toBe('spent');
   });
 
   it('the cracks and the plates leave the field with the Behemoth', () => {

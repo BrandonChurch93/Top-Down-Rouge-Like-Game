@@ -612,6 +612,15 @@
 // O2764): src/world/bodies/big/tops.json stands on older frames in two values no player sees. The cure, the file
 // as its tool writes it, leads the round after and takes the mark and the row out.
 //
+// ADDED (Dec 10, 2026, the boss builder, with form B of the lock of a Runner's ring, work/OWED.md row O2683, by
+// the lead's rule R47 and his bb46 of 3:38 PM MT): 1 place new, an `it.fails` of
+// tests/sim/boss/runner-both-gates-blind (floor reader 3's file, lent by name), written once in a loop over the
+// two Bridge places of the floors' builder (LA2.5 and LA3.5): the knight stands by the Bridge's wall, so one
+// gate is blind at every spot in reach, and the other is free only at a spot with a pocket more for the knight,
+// which addendum 007's order does not buy. The mark and the row go out in the sha of a cure the lead rules.
+// GONE (Dec 10, 2026, the boss builder, by the lead's bb59 of 10:39 PM MT, his working pick on O2683: there
+// the two gates lie left and right): the mark and the row are out, and the two places are plain tests.
+//
 // ADDED (Dec 11, 2026, floor reader 8, on agent/floor_reader_8-o2870 over the scaffold builder's 249cff96, by the
 // lead's fr8r191 and fr8r192 and the keeper's rows O2870 and O3033): 2 places new. (1) The `it.fails` of
 // tests/app/old-tab-pause.test.ts, row O2870, the Pause of a page that lost the profile to another page: LEAVE
@@ -664,6 +673,12 @@
 // A SKIP; the rows were left out of that hand-in and found by the landing builder at his dry cut, 4:06 PM MT): 3
 // places new, the three tests of the cap in tests/capture/clip-encode (under a limit, far above it, as large as
 // it), each ridden wherever the encoder is found, as the six beside them.
+// ADDED (Dec 10, 2026, the bosses' builder, on agent/boss_builder-sixth over the fifth round's join aab567c1, by
+// the rule above, TO ADD A SKIP, and the lead's ruling bb54 of 9:05 PM MT): 1 place new, the fails EXPECTED FAIL
+// O2941 of tests/app/muster-line-chevron.test.ts: the two sides of the stronger Warlord's Muster Line show no
+// entry chevron where their mark begins off the screen (BALANCE-feel.md l.105). The cure is the app's builder's,
+// in src/ui/lane-entry.ts; lifted with it.
+//
 // ADDED (Dec 10, 2026, the capture's builder, with row O2013 over main caf5e0f3, by the rule above, TO ADD A SKIP): 1
 // place new, the one of tests/capture/not-judged.setup.ts: every case of a test file that reads a stored ride is
 // skipped with the words NOT JUDGED and its reason where a file of the data set is other bytes on disk than the
@@ -690,6 +705,7 @@ export const KEPT = [
   { file: 'tests/app/locked-seal-focus.test.ts', how: 'it.fails', name: 'OWED 1 (row O3099), ${window}: by the keys, the picture after the Confirm on a locked seal waiting once before it comes: the focus stands on that seal', owner: 'screens_app_builder', lifts: 'O3099 (the wait: the cure is the one of O3079, the Focus asked with no control while a picture waits; src/app/inputs/intents.ts or src/app/game.ts, the owner\'s to choose)' },
   { file: 'tests/app/locked-seal-focus.test.ts', how: 'it.fails', name: 'OWED 2 (row O3099), ${window}: a second Confirm after that wait leaves the chosen level as it was', owner: 'screens_app_builder', lifts: 'O3099 (the wait: the cure is the one of O3079)' },
   { file: 'tests/app/locked-seal-focus.test.ts', how: 'it.fails', name: 'OWED 3 (row O3099), ${window}: a pointer\'s press of a locked seal, the pointer having led all the way or the keys having led to the Land view: the focus the keys take up stands on that seal', owner: 'screens_app_builder', lifts: 'O3099 (the pointer: a press by a pointer does not move the focus; src/app/inputs/intents.ts `Focus.press` or src/app/game.ts, the owner\'s to choose)' },
+  { file: 'tests/app/muster-line-chevron.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2941 (the lead\'s ruling bb54 of Dec 10, 2026, 9:05 PM MT; the cure is the app\'s builder\'s, in src/ui/lane-entry.ts): BALANCE-feel.md l.105, "every off-screen attack MUST paint an always-on HUD-safe attack-entry chevron ... for the full tell duration": on every tick of its tell on which such a lane\'s rectangle begins off the screen, the chevron stands where that rectangle\'s line comes in, and is laid', owner: 'boss_builder', lifts: 'O2941 of the mappers\' list: the cure is the app\'s builder\'s, in src/ui/lane-entry.ts (the lead\'s ruling bb54)' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'keeps no picture on the disk unless a folder is named, and then each as it was given, under the names the folder had before', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'asks for one picture at a time, the next only when the one before is with the encoder', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
