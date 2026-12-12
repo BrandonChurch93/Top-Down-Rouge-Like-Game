@@ -100,6 +100,14 @@ export const TRAIL_ENDS = {
    * tenth of the band is held a break (tests/world/effects/trail-ends.test.ts).
    */
   wholeOverDeg: 135,
+  /**
+   * A triangle's fire begins this many px of the picture INSIDE its own long side (TRI_ZERO of cut_ends.py;
+   * pieces/ends.json says it as `triZeroPx`), where the band is `bandPx` px of that picture wide (the part's
+   * size, part.json `size.px`; pieces/index.json says it as `bandPx`). The painter lays a triangle larger by as
+   * much about its right angle (`triGrow`), so that its fire begins ON the line it is laid to.
+   */
+  triZeroPx: 2.5,
+  bandPx: 170,
 } as const;
 
 /** The arithmetic's own slack, in L and in opacity: no length of the game. A shared edge is not a shared place. */
@@ -271,8 +279,11 @@ interface EndFrames { softA: FrameFacts; softB: FrameFacts; softAB: FrameFacts; 
  * its own shape. A pack that holds a part of the narrow set lays the whole pieces alone, as before it.
  */
 interface Piece { name: string; f: FrameFacts }
-/** `longL`: the length of the strip a triangle is cut of (the square, or the thin strip), which the packer's trim of the triangle does not say. */
-interface TriPiece extends Piece { longL: number }
+/**
+ * `longL`: the length of the strip a triangle is cut of (the square, or the thin strip), which the packer's trim of the triangle does not say.
+ * `grow`: by how much it is laid larger about its right angle (`triGrow`).
+ */
+interface TriPiece extends Piece { longL: number; grow: number }
 /** `tan`: the tangent of the angle a wedge is cut to. */
 interface FanPiece extends Piece { tan: number }
 interface HalfFrames { square: number; sides: Piece[]; tris: TriPiece[]; fans: FanPiece[] }
@@ -291,13 +302,28 @@ function endFrames(book: FrameBook): EndFrames | null {
   const softA = book(frameOf('soft-a')), softB = book(frameOf('soft-b')), softAB = book(frameOf('soft-ab')), mendA = book(frameOf('mend-a')), mendB = book(frameOf('mend-b'));
   return softA && softB && softAB && mendA && mendB ? { softA, softB, softAB, mendA, mendB } : null;
 }
-function turnFrames(book: FrameBook): TurnFrames | null {
+/**
+ * BY HOW MUCH A TRIANGLE IS LAID LARGER ABOUT ITS RIGHT ANGLE. Its fire begins `TRAIL_ENDS.triZeroPx` px of the
+ * picture inside its long side (set on Dec 10, 2026 to hold the cap by the painter alone), and its long side is
+ * laid on the hard edge of the piece beside it: laid at its own size a line of bare ground ran through the trail
+ * along that side (MEASURED on the drawn stills of the game at joints of 48.7 and 94.9 degrees, 1 px wide; tests/
+ * world/effects/trail-ends.test.ts, "round a joint"). Grown by this about its right angle its two short sides stay
+ * on their lines and its fire begins ON the line of its long side; nothing of it is drawn past that line. The cap
+ * is the scene's layer's (`bandOf`). A PICK: the rise begins on the line (begun half way up on it the two pieces
+ * are drawn over the bound the test holds with no layer, MEASURED 0.622 of an opacity where 0.608 is the bound).
+ * `longL`, `square`: the triangle's two short sides as the pack holds them; `bandL`: the band in the pack.
+ */
+function triGrow(longL: number, square: number, bandL: number): number {
+  const inside = TRAIL_ENDS.triZeroPx * (bandL / TRAIL_ENDS.bandPx) * Math.hypot(1 / longL, 1 / square);
+  return inside > 0 && inside < 1 ? 1 / (1 - inside) : 1;
+}
+function turnFrames(book: FrameBook, bandL: number): TurnFrames | null {
   const tan = Math.tan(TRAIL_ENDS.fanDeg * DEG);
   const halves: HalfFrames[] = [];
   for (const h of ['a', 'b']) {
     const side = book(frameOf(`side-${h}`)), tri = book(frameOf(`tri-${h}`)), fan = book(frameOf(`fan-${h}`));
     if (!side || !tri || !fan) return null;
-    halves.push({ square: side.wL, sides: [{ name: frameOf(`side-${h}`), f: side }], tris: [{ name: frameOf(`tri-${h}`), f: tri, longL: side.wL }], fans: [{ name: frameOf(`fan-${h}`), f: fan, tan }] });
+    halves.push({ square: side.wL, sides: [{ name: frameOf(`side-${h}`), f: side }], tris: [{ name: frameOf(`tri-${h}`), f: tri, longL: side.wL, grow: triGrow(side.wL, side.wL, bandL) }], fans: [{ name: frameOf(`fan-${h}`), f: fan, tan }] });
   }
   // the narrow set: all eight or none
   const narrow: [FrameFacts, FrameFacts, FrameFacts, FrameFacts][] = [];
@@ -309,7 +335,7 @@ function turnFrames(book: FrameBook): TurnFrames | null {
     ['a', 'b'].forEach((h, i) => {
       const [thin, slim, tri, fan] = narrow[i]!, half = halves[i]!;
       half.sides.push({ name: frameOf(`side-${h}-thin`), f: thin }, { name: frameOf(`side-${h}-slim`), f: slim });
-      half.tris.push({ name: frameOf(`tri-${h}-thin`), f: tri, longL: thin.wL });
+      half.tris.push({ name: frameOf(`tri-${h}-thin`), f: tri, longL: thin.wL, grow: triGrow(thin.wL, half.square, bandL) });
       half.fans.push({ name: frameOf(`fan-${h}-thin`), f: fan, tan: tan / TRAIL_ENDS.thinBy });
     });
   }
@@ -477,8 +503,10 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
     if (alpha > SLACK && u > SLACK && v > SLACK) {
       // the triangle is half of the strip it is cut of (the square its `side` frame is, or the thin strip): as long
       // as that strip is and as high as the square, it is drawn `u` long and `v` high
-      const piece = nearest(inner.tris, (p) => u / (p.longL * me.scale)), tri = piece.f;
-      layTrail(sink, piece.name, tx, ty, end * u * (tri.wL / piece.longL), v * (tri.hL / inner.square), me.rot, alpha, tri.ax, tri.ay);
+      // and larger by `grow` about its right angle, at the far end of `u`: its point lies as much behind `tx, ty`
+      // (the one nearest its own shape AS IT IS DRAWN, the growth counted)
+      const piece = nearest(inner.tris, (p) => (u * p.grow) / (p.longL * me.scale)), tri = piece.f, g = piece.grow;
+      layTrail(sink, piece.name, tx - ox * (g - 1) * u, ty - oy * (g - 1) * u, end * u * g * (tri.wL / piece.longL), v * g * (tri.hL / inner.square), me.rot, alpha, tri.ax, tri.ay);
       out.push({ cx: tx + (ox * u + inX * v) / 2, cy: ty + (oy * u + inY * v) / 2, dx: ox, dy: oy, halfLong: u / 2, halfHigh: v / 2, alpha, of: me.key });
     }
   }
@@ -548,8 +576,9 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
         const alpha = Math.max(0, own - underOf(laid, poly));
         if (alpha > SLACK) {
           // the whole triangle of this stamp's outer half; its far side lies to the left of its seam or to the right: mirrored or not
-          const piece = outer.tris[0]!, tri = piece.f, mirrored = (innerB ? -s : s) < 0;
-          layTrail(sink, piece.name, jx, jy, (mirrored ? -hOther : hOther) * (tri.wL / piece.longL), triHigh * (tri.hL / outer.square), lineAt + (mirrored ? Math.PI : 0), alpha, tri.ax, tri.ay);
+          // larger by `grow` about its right angle, the other's inner end corner: its point lies as much behind the joint
+          const piece = outer.tris[0]!, tri = piece.f, mirrored = (innerB ? -s : s) < 0, g = piece.grow, behind = (g - 1) * hOther;
+          layTrail(sink, piece.name, jx - ex * behind, jy - ey * behind, (mirrored ? -hOther : hOther) * g * (tri.wL / piece.longL), triHigh * g * (tri.hL / outer.square), lineAt + (mirrored ? Math.PI : 0), alpha, tri.ax, tri.ay);
           out.push({ cx: jx + (ex * hOther - ey * s * triHigh) / 2, cy: jy + (ey * hOther + ex * s * triHigh) / 2, dx: ex, dy: ey, halfLong: hOther / 2, halfHigh: triHigh / 2, alpha, of: me.key });
         }
       }
@@ -624,7 +653,7 @@ export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: numb
     // assets-src/fx-trail/RECIPE.md, the third cut). So a run is
     // whole at its joints and soft at its two ends, whichever way about the scene lists it, and a stop, which
     // breaks the run (src/sim/weapons/mutation.ts, "a stop breaks the join"), leaves two soft ends.
-    const soft = pass ? endFrames(book) : null, turns = pass ? turnFrames(book) : null;
+    const soft = pass ? endFrames(book) : null, turns = pass ? turnFrames(book, bandL) : null;
     for (const other of [atStart, atEnd]) {
       if (!other) continue;
       other.joined = true;

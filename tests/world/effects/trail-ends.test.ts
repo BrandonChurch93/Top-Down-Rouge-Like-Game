@@ -157,6 +157,10 @@ describe('the pieces of the ends and the turns', () => {
     }
     expect(ends.endPx * ends.endShare).toBe(ends.frame[0]);
     expect(TRAIL_ENDS.fanDeg).toBe(ends.fanDeg);
+    // the two numbers of the picture a triangle is laid larger by (mutations.ts, `triGrow`): as the cut says them
+    expect(TRAIL_ENDS.triZeroPx).toBe(ends.triZeroPx);
+    expect(TRAIL_ENDS.bandPx).toBe(trailPieces.bandPx);
+    expect(TRAIL_ENDS.bandPx).toBe(trailPart.size.px);
     for (const n of NEW) expect(FRAMES.has(`${TRAIL_PART}/${n}`), n).toBe(true);
     // a soft end keeps the picture's own place: its anchor is the trail's, on the seam
     for (const n of SOFT) expect(trailPart.frames.find((f) => f.name === n)!.anchor).toEqual(trailPart.frames[0]!.anchor);
@@ -489,7 +493,8 @@ describe('the notch of a turn is filled', () => {
   // beside it, so a line of bare ground ran through the trail along it. MEASURED by this reading on Dec 12, 2026,
   // the widest on any circle in widths of the band: 0.007 at 5 degrees, 0.013 at 10, 0.022 at 20, 0.030 at 30, 0.008
   // to 0.012 at 45 to 70 and at 94.9 to 134; under the pick at 0, 80 and 90. On the drawn stills of the game at 48.7
-  // and at 94.9 degrees the same line stands, 1 px of bare ground wide.
+  // and at 94.9 degrees the same line stands, 1 px of bare ground wide. THE CURE (mutations.ts, `triGrow`): a
+  // triangle is laid larger about its right angle by as much as brings the first of its fire ON its line.
   it('round a joint laid of the pieces of a turn, on six circles within the band: no slit of bare ground between two pieces wider than half a px of the pack\'s picture; nor on a straight run', () => {
     // every joint read, and the slit ones said together: the joint's degrees and its widest slit in widths of the band
     const slit = PIECED.map((deg) => [deg, Number(slitOf(deg).toFixed(4))] as const).filter(([, run]) => run * W > SLIT);
@@ -552,6 +557,30 @@ describe('the pieces of a shallow turn are laid near their own shape', () => {
       });
     }
   }
+  // THE TRIANGLE IS LAID LARGER ABOUT ITS RIGHT ANGLE (mutations.ts, `triGrow`), the narrow one by more than the whole
+  // one, and the six joints read above miss the turn at which the painter changes from the one to the other: there
+  // neither is drawn within half and twice its own length. A PICK of this test: a twentieth beyond either is held
+  // for the growth, read at every quarter of a degree.
+  it('from 8 to 45 degrees at every quarter of a degree the inner triangle is drawn along the stamp between half and twice its own shape, or no more than a twentieth beyond', () => {
+    const BEYOND = 1 / 20;
+    let least = Infinity, most = 0;
+    for (let deg = 8; deg <= 45; deg += 0.25) {
+      const th = (deg * Math.PI) / 180;
+      const laid = picture(cured, run([[-LONG, 0], [0, 0], [LONG * Math.cos(th), LONG * Math.sin(th)]]));
+      const whole = laid.find((p) => isOf(p, ['trail', ...SOFT]))!;
+      const k = Math.abs(whole.sy) / FRAMES.get(whole.frame)!.hL;
+      const tris = laid.filter((p) => isOf(p, ['tri-a', 'tri-b', 'tri-a-thin', 'tri-b-thin']));
+      expect(tris.length, `${deg}`).toBeGreaterThan(0);
+      for (const p of tris) {
+        const along = Math.abs(p.sx) / (FRAMES.get(p.frame)!.wL * k);
+        least = Math.min(least, along);
+        most = Math.max(most, along);
+      }
+    }
+    // MEASURED Dec 12, 2026: 0.495 of its own length at the least and 2.027 at the most
+    expect(least).toBeGreaterThanOrEqual(HALF * (1 - BEYOND));
+    expect(most).toBeLessThanOrEqual(TWICE * (1 + BEYOND));
+  });
   it('the narrow pieces are crops of the same picture, nothing scaled: a strip is the middle of its square px for px, a narrow triangle and wedge no more than the picture', () => {
     expect(ends.thinBy).toBe(TRAIL_ENDS.thinBy);
     const pieces = ends.pieces as unknown as Record<string, { size: number[]; paintedColumns: number[]; columnsOfTrail: number[]; rowsOfTrail: number[]; anchor: number[]; high?: number }>;
