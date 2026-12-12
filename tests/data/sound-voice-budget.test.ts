@@ -28,11 +28,14 @@ const headingAbove = (n: string): string => {
 };
 // The rows of this file: of the where file's rows that read the sound file, those whose line of the plan stands
 // under the heading of the part on how many sounds play at once, and those whose line is no line of a list (the
-// row of the sound list). The sound file's rows of its other parts (the takes, the music) are held by
-// ./sound-typed-numbers.test.ts. A row whose value the data does not hold stays, so that it fails below.
+// row of the sound list). A line of a list opens on a dash or on a number and a point. The sound file's rows of
+// its other parts (the takes, the music) are held by ./sound-typed-numbers.test.ts, and the two times of its
+// numbered point on what covers the whole screen by ./sound-cover-times.test.ts (O3354).
+// A row whose value the data does not hold stays, so that it fails below.
 const PART = /how many sounds play at once/i;
+const LIST_LINE = /^(?:- |\d+\. )/;
 const soundRows = rows.filter((r) => /^sound\.md$/i.test(r[1]!))
-  .filter((r) => !prov[namesOf(r)[0]!] || !/^- /.test(lineOf(namesOf(r)[0]!)) || PART.test(headingAbove(namesOf(r)[0]!)));
+  .filter((r) => !prov[namesOf(r)[0]!] || !LIST_LINE.test(lineOf(namesOf(r)[0]!)) || PART.test(headingAbove(namesOf(r)[0]!)));
 const names = soundRows.flatMap(namesOf);
 // the numbers English writes as words, as the plan does ("about ten a second"): a word's number is its place in the row, counted from one
 const WORDS = 'one two three four five six seven eight nine ten eleven twelve'.split(' ');

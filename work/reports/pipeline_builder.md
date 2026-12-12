@@ -2,6 +2,32 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3354 BUILT: two times of the sound under what covers the whole screen, read from the plan's words (Dec 12, 2026, 6:35 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-sound-gate-fade`, over 8ffe3f6b (O3335): the RED b760fe1b, then this cure. NOT pushed at this writing: the reads go to the prober first. No file of `pipeline/lib` opened.
+
+THE ROWS: two rows at the end of `pipeline/views.where.tsv` (l.160, l.161), both of `game-plan/SOUND.md` l.218: `sound_ad_rise_gate_wait_max_s` ("waits for the gate, <n> s at most"; unit s) and `sound_purchase_sheet_fade_s` ("they fade out in about <n> seconds and come back the same way"; the plan writes the word out, so the data holds no unit and the name's end says it, as `sound_music_drop_recover_s`). `pipeline/README.md`: one paragraph. No number is typed anywhere. WORKING names (pb66): the core math's builder reads them; a new name later is one row here and one in his budget.
+
+A TEST OF MINE MENDED in this commit: `tests/data/sound-voice-budget.test.ts` took every row of the sound file whose line of the plan does not open on a dash as "no line of a list", and so took the two new rows of the numbered point (and failed at its l.75 on the second, a time without a unit that is no whole number). A line of a list opens on a dash or on a number and a point (its `LIST_LINE`); the names it holds are the 10 it held before (counted both ways). The two new names are held by `tests/data/sound-cover-times.test.ts`.
+
+MEASURED on the worktree (the cure uncommitted, each alone): `node pipeline/data.mjs` exit 0, data set sha256 begins ef02dfe3; `--check` 0; node 501 of 501 (pipeline/tests/, with my own uncommitted `pipeline/tests/soundtriggers.test.mjs` in the worktree, not in this commit); tsc 0. tests/data and tests/sound, the whole list BEFORE the mend of the one test: 178 files, 1,398 tests, 2 failed (the one mended, and `tests/sound/plan-budget.test.ts` 1 of 7 at l.104). AFTER the mend: tsc 0 again; four files alone (`tests/data/sound-voice-budget.test.ts` 3 of 3, `tests/data/sound-cover-times.test.ts` 3 of 3, `tests/data/sound-typed-numbers.test.ts` 5 of 5, `tests/sound/plan-budget.test.ts` 1 failed of 7); the whole list NOT run again after the mend.
+
+A RED THAT CHANGED, said to the prober before the push: `tests/sound/plan-budget.test.ts` l.104 stays 1 failed of 7 (on 8ffe3f6b too), but the first name it stops on is now `sound_ad_rise_gate_wait_max_s` (it was `sound_music_drop_dB`): the test wants every `sound_` value read by the budget or named as waiting, and the two new names are neither until the core math's builder lays his rows (his word of 6:15 AM MT: after this sha stands at origin). His l.95 wants a unit of time under a field whose name ends on S: `sound_purchase_sheet_fade_s` has none (said to him).
+
+NOT RUN: tests/lands, tests/sim, tests/app, tests/ui, tests/world; the kit's checks. This head is over O3335 beside the stack of O3296, O3318, O3332: all move `src/data/views.json` and the MANIFEST; at a join the data is made anew (`node pipeline/data.mjs`), never merged by hand.
+
+UNDO: `git revert` of this commit takes the two rows, the paragraph, the mend and the made data out together; then `node pipeline/data.mjs --check` reads 0.
+
+## RED O3354: two times of the sound under what covers the whole screen (Dec 12, 2026, 6:20 AM MT, clock read)
+
+The keeper's row O3354 (6:15 AM MT), asked by the core math's builder (his mails of 5:02 and 5:21 AM MT): two numbers of `game-plan/SOUND.md`, the point that begins "Under a full-screen ad the game makes no sound" (l.218), as values of the plan's prose under names of their own: `sound_ad_rise_gate_wait_max_s` ("waits for the gate, <n> s at most") and `sound_purchase_sheet_fade_s` ("they fade out in about <n> seconds and come back the same way"). WORKING names, said to him at 6:13 AM MT; his field `gateWaitS` of `src/sound/budget.ts` waits for the first.
+
+Branch `agent/pipeline_builder-sound-gate-fade`, over 8ffe3f6b (O3335). This commit: the failing test alone, `tests/data/sound-cover-times.test.ts`, and this section.
+
+MEASURED on the worktree, each alone: tsc 0; the test file alone: 3 tests, 2 failed, at l.51 (no row of `pipeline/views.where.tsv` names the first) and l.69 (no value of the prose has the name); 1 passes (each pattern stands once in the plan's file, on the one line). NOT RUN: anything else.
+
+UNDO: `git revert` of this commit; nothing else reads the test.
+
 ## O3335 BUILT: the warning drum's two times, read from the plan's words (Dec 12, 2026, 4:13 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-o3335-drum`, over 9bccd7a2: the RED 90042c1e, then this cure. NOT pushed at this writing: the reads go to the prober first. No file of `pipeline/lib` opened.

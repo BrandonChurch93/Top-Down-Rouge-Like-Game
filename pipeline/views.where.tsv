@@ -157,3 +157,5 @@ sound_varied_loudness_dB	SOUND.md	and within about <n> dB of loudness
 sound_music_drop_dB	SOUND.md	the music drops <n> dB under a warning and the level-up hand	
 sound_music_drop_recover_s	SOUND.md	with <w> second to recover	
 sound_music_pause_drop_dB	SOUND.md	The drop is <n> dB, the value under the level-up hand	sound_music_drop_dB
+sound_ad_rise_gate_wait_max_s	SOUND.md	waits for the gate, <n> s at most	
+sound_purchase_sheet_fade_s	SOUND.md	they fade out in about <n> seconds and come back the same way	

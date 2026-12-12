@@ -19651,6 +19651,12 @@
         "line": 41,
         "words": "rounded down in the smallest XP unit and never less than 1 (LR"
       },
+      "sound_ad_rise_gate_wait_max_s": {
+        "file": "game-plan/SOUND.md",
+        "how": "the plan's words \"waits for the gate, <n> s at most\" (pipeline/views.where.tsv line 160)",
+        "line": 218,
+        "words": "waits for the gate, 0.3 s at most"
+      },
       "sound_attack_once_window_s": {
         "file": "game-plan/SOUND.md",
         "how": "the plan's words \"one play for an attack inside <n> s however many bodies it strikes\" (pipeline/views.where.tsv line 136)",
@@ -19705,6 +19711,12 @@
         "how": "the plan's words \"The drop is <n> dB, the value under the level-up hand\" (pipeline/views.where.tsv line 159)",
         "line": 188,
         "words": "The drop is 6 dB, the value under the level-up hand"
+      },
+      "sound_purchase_sheet_fade_s": {
+        "file": "game-plan/SOUND.md",
+        "how": "the plan's words \"they fade out in about <n> seconds and come back the same way\" (pipeline/views.where.tsv line 161)",
+        "line": 218,
+        "words": "they fade out in about 0.2 seconds and come back the same way"
       },
       "sound_same_enemy_family_voices_max": {
         "file": "game-plan/SOUND.md",
