@@ -2,6 +2,47 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE PLAGUE MIRE (plague_mire.ts), CLAUSE BY CLAUSE: 99 CUTS, WHAT HOLDS EACH (Dec 11, 6:37 PM, clock read)
+
+- THE HEAD: `agent/weapons_helper-plague-mire-clauses` at 1a9625ec15726fecd373ede4bf6150c1e19292fa, ONE commit over 770959ccedab869e2f881d8c2b381e2c5f65a713 (the Iron Snares head). One new file, tests/sim/weapons/plague_mire_clauses.test.ts (215 lines, 8 cases). No file of src/ moved; MANIFEST not moved.
+- MEASURED on that tree (between the clock reads of 6:35 PM and 6:36 PM): `npx vitest run tests/sim/weapons/plague_mire_clauses.test.ts` -> 1 file, 8 of 8 passed; `npx tsc --noEmit -p .` -> exit 0, 0 lines. The whole npm test and the whole build: NOT RUN.
+- THE RIDES, MEASURED, each cut against one list, the greens of a ride passed on to the next (cuts in /tmp/fs/cutsp.py on the seat, numbered from 0):
+  - p1, 99 cuts against plague_mire.test.ts and mire_anim_guard.test.ts (40 tests): 57 RED, 42 GREEN.
+  - pm2, the 42 against the 10 other quick files of tests/sim/weapons that run the weapon's tick (the marker run of 3:06 PM): beats_each_line, contract3, plays, reads, recipes, rune_stones_way, shape_hits, shape_show, shape_what, since_turn_keep (592 tests): 16 RED, 26 GREEN.
+  - pm3, the 26 against five files outside the folder that name the weapon: tests/sim/cards/relics.test.ts, tests/world/effects/weapons.test.ts, tests/world/effects/mire.test.ts, tests/scenes/level/ground-snares-pools.test.ts, tests/scenes/level/weapon-shapes.test.ts (191 tests): 2 RED (22 and 49, a pool's life a tick short), 24 GREEN.
+  - pm4, the 24 against the long files props_beyond_reach.test.ts and props_edges.test.ts (187 tests): 7 RED (53, 54, 55, the shape's place and growth; 71 to 74, the props), 17 GREEN.
+  - pm5, the 17 against plague_mire_clauses.test.ts: 14 RED, 3 GREEN.
+- THE SUM: of 99 cuts, 82 are red by the files that stood, 14 more by the new file, 3 are not held (two the same code, one that no rule settles, 77; STATED with reasons below).
+- NOT MEASURED: tests/sim/weapons/plague_mire.real.test.ts (a long file); tests/world/kit/ui_kit.land_badges.test.ts, which names the weapon (STATED from a search of the names, not from a run).
+- WHAT THE CASES FOUND (no fault of the weapon; every clause was right in plague_mire.ts):
+  - the place rule was held for two pools along one axis alone: a third pool held off the first only (cut 5), "the densest again" read as the last pool laid (7) and a second pool laid on the first's x (33) left every standing file green. The new cases lay three groups on both axes, one of them at the far edge of the aim's grid, where no spot holds it but those nearer than the gap to its own pool.
+  - the aim's radius: the densest group sought by the row's radius and not by the pool's under Area (12) left every standing file green. BALANCE-weapons.md l.968 says "using the pool radius" and "Area scales the radius"; the case holds the weapon's reading, that the pool's radius is the one Area made.
+  - the pool's shape for the scene: its radius while it bubbles (56), its radius and growth under Area (58, 44) and its last tick (60, 61) left every standing file green. The new case reads the shape on every tick from the cast through `until` and the tick after, at the Area cap, for Rank 1 and Evolved.
+  - a hit's place: sent from the knight's and not from the pool's (80, 82) left every standing file green, mire_anim_guard.test.ts among them: its pools open at the knight's own spot.
+  - the beat `end`: from the newest pool's place when the cap closes the oldest (29), and from the first ended pool's place for every pool that ends on one tick (93), left every standing file green.
+  - a body that is no target (78, `foes(f.state) -> f.state.enemies`): sent a tick and laid Rot, green everywhere. The new case holds frame.ts's own word for `foes`, "alive and targetable".
+- A FAULT OF MY OWN, SMALL: my first wait on p1 ended at once on a `p1.end` file an older ride had left in /tmp/fs; the source read as changed (a cut was laid at that moment). I typed nothing on it and waited on the ride's own last line from then on. No time lost; the rides after carry tags no older ride used.
+
+| cut | line | the change | what holds it |
+|---|---|---|---|
+| 5 | l.30 | `spotsNear(f, out, gap) -> spotsNear(f, [first], gap)` | RED by plague_mire_clauses.test.ts (three groups; l.948, "from the others") |
+| 7 | l.30 | ` ?? first ->  ?? out.at(-1)!` | RED by plague_mire_clauses.test.ts (l.948, "if none, the densest again") |
+| 12 | l.39 | `densestSpot(f, radius) -> densestSpot(f, row(f, 'radius_L'))` | RED by plague_mire_clauses.test.ts (l.968; the weapon's reading held, see above) |
+| 29 | l.49 | `pools[0]! -> pools.at(-1)!` | RED by plague_mire_clauses.test.ts (game-plan/SOUND.md l.333) |
+| 33 | l.52 | `x: s.x -> x: first.x` | RED by plague_mire_clauses.test.ts (a second group off the first along x) |
+| 44 | l.57 | `sized(f, row(f, 'spread_L')) -> row(f, 'spread_L')` | RED by plague_mire_clauses.test.ts (l.968, "Area scales the radius and growth") |
+| 56 | l.71 | `Math.max(age, 0) -> age` | RED by plague_mire_clauses.test.ts (the shape's radius while the pool bubbles) |
+| 58 | l.71 | `r: radius + -> r: row(f, 'radius_L') +` | RED by plague_mire_clauses.test.ts (the shape's radius at the Area cap) |
+| 60 | l.72 | `until: p.openAt + p.life - 1 -> until: p.openAt + p.life` | RED by plague_mire_clauses.test.ts (`until` is the pool's last tick) |
+| 61 | l.72 | `until: p.openAt + p.life - 1 -> until: f.now` | RED by plague_mire_clauses.test.ts (the same case) |
+| 67 | l.77 | `p.nextAt = f.now + every; -> p.nextAt = p.nextAt + every;` | SAME code: a pool is asked on every tick, so its tick falls on the tick `nextAt` names. |
+| 77 | l.83 | `.sort(byNearThenOld(at)) -> ` | NOT HELD, no rule found for it: the order of the bodies of one pool's tick. It moves which body takes which crit roll and nothing else I can name; l.968 says "Critical hits per tick per foe" and no order. Left to the weapons builder. |
+| 78 | l.83 | `foes(f.state) -> f.state.enemies` | RED by plague_mire_clauses.test.ts (a body that is no target) |
+| 80 | l.85 | `from: at,  -> ` | RED by plague_mire_clauses.test.ts (l.939, a field: an area hit from the pool's place) |
+| 82 | l.85 | `from: at -> from: f.state.rider.pos` | RED by plague_mire_clauses.test.ts (the same case) |
+| 83 | l.86 | `if (!ticked.includes(e))  -> ` | SAME code: a second Rot of one weapon on one tick moves nothing (frame.ts, addRot: the later of two equal ends). |
+| 93 | l.96 | `'end', p, -> 'end', ended[0]!,` | RED by plague_mire_clauses.test.ts (two pools of one cast far apart, ending on one tick) |
+
 ## THE IRON SNARES (iron_snares.ts), CLAUSE BY CLAUSE: 149 CUTS, WHAT HOLDS EACH; AND A LONG FILE FOUND (Dec 11, 5:47 PM, clock read)
 
 - THE HEAD: `agent/weapons_helper-iron-snares-clauses` at 770959ccedab869e2f881d8c2b381e2c5f65a713, ONE commit over 90347703a0ff4c2b5a720755bdd9c0e218f04d30 (the Censer head). One new file, tests/sim/weapons/iron_snares_clauses.test.ts (221 lines, 7 cases). No file of src/ moved; MANIFEST not moved.
