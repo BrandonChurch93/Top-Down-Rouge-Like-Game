@@ -164,15 +164,15 @@ def pick(a):
         if not any(g <= sh['r'] for g in sh['gaps']):
             counts['noBodyWithinItsReach'] += 1
             continue
-        found.append((t, sh, ticks, marked, len(own)))
+        found.append((t, sh, ticks, marked, [{k: o[k] for k in ('id', 'x0', 'y0', 'x1', 'y1', 'r')} for o in ln['shapes'] if o['id'] in own]))
     if not found:
         S.die(f'{a.scan}: none taken: {counts}')
-    t, sh, ticks, marked, thrown = found[0]
+    t, sh, ticks, marked, streaks = found[0]
     moments = []
     for q in ticks:
         ln, pl = plain[q], plain[q - 1]
         moments.append({'line': a.line, 'look': line['look'], 'stage': a.stage, 'starter': s['weapon'], 'level': s['level'], 'window': s['window'], 'seed': s['seed'], 'scan': str(a.scan), 'replay': str(a.scan).replace('.scan.json', '.json'),
-                        'tick': q, 'step': ln['step'], 'listed': q == t, 'underADangerMark': marked, 'bodiesThrown': thrown, 'shape': {k: sh[k] for k in ('id', 'kind', 'x', 'y', 'r', 'dir', 'halfAngle', 'from', 'until') if k in sh}, 'bodiesWithinItsReach': sum(1 for g in sh['gaps'] if g <= sh['r']),
+                        'tick': q, 'step': ln['step'], 'listed': q == t, 'underADangerMark': marked, 'bodiesThrown': len(streaks), 'streaks': streaks, 'shape': {k: sh[k] for k in ('id', 'kind', 'x', 'y', 'r', 'dir', 'halfAngle', 'from', 'until') if k in sh}, 'bodiesWithinItsReach': sum(1 for g in sh['gaps'] if g <= sh['r']),
                         'view': ln['view'], 'knight': {'x': ln['x'], 'y': ln['y']}, 'cameraStepL': [ln['view']['x'] - pl['view']['x'], ln['view']['y'] - pl['view']['y']], 'knightStepL': [ln['x'] - pl['x'], ln['y'] - pl['y']]})
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps({'counts': counts, 'fit': len(found), 'keptTicks': kept, 'keptBy': kept_by, 'moments': moments}, indent=1) + '\n')
@@ -251,6 +251,12 @@ def sheet(a):
             t = np.arctan2(py - gy, px - gx) - sh['dir']
             t = np.abs(np.arctan2(np.sin(t), np.cos(t)))
             inside &= (t <= sh['halfAngle']) | (far * np.sin(np.minimum(t - sh['halfAngle'], math.pi / 2)) <= ROOM)
+        # the pulse's streaks are of the stated shape: a capsule from the knight to the thrown body's place, as wide as the body
+        for c in m.get('streaks', []):
+            (ax, ay), (bx, by) = drawn(c['x0'], c['y0']), drawn(c['x1'], c['y1'])
+            ln2 = max((bx - ax) ** 2 + (by - ay) ** 2, 1e-9)
+            u = np.clip(((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / ln2, 0, 1)
+            inside |= np.hypot(px - (ax + u * (bx - ax)), py - (ay + u * (by - ay))) <= c['r'] * k + ROOM
         # the cut: the box about the stated shape on the rules' own tick, PAD wider, set on every tick by the stated place as drawn (one size for the strip)
         if m['listed']:
             ys, xs = np.nonzero(inside)
