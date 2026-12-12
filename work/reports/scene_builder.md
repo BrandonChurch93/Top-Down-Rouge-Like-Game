@@ -5,6 +5,24 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O1371, A LENT ROW: the page lays a lane's entry chevron as the kit's picture (written Friday Dec 11, 2026, 7:37 PM MT, clock read)
+
+Lent by the app's builder (the lead's sa110), the keeper's CURE LOT O1371. One head over main c8fa7029: RED 6f09b0e0, CURE 9adbc2de.
+
+- MEASURED on c8fa7029: the look's reader `chevronsInKitLook` (src/ui/lane-entry.ts) had no caller; the page laid the stand-in, a dark plate with a pale arrow.
+- THE CURE: `dangerOnBorder` (src/ui/border-danger.ts) takes the kit's rows as a seventh thing handed and lays each entry chevron through the reader; the page's one call (src/app/game.ts) hands `kit.register.parts`. The row's name stands in src/ui/lane-entry.ts, `CHEVRON_KIT_ROW`.
+- MEASURED, each file alone: the two new files of tests/app 18 of 18 and 2 of 2 (on RED: 10 failed, 8 passed; 1 failed, 1 passed); seven more files that name what moved, 78 tests, all passed; tsc exit 0.
+- ONE RED THAT IS THE CURE'S: tests/world/kit/ui_kit.let_go.test.ts, no file under src names a row let go. The kit's builder takes the row off his list in a child on his own line (STATED by him, 7:01 PM MT); the two land together.
+- NOT RUN: the whole npm test, the build, the page check, the page in a browser.
+- PICKS: (1) the name in lane-entry.ts, so the page hands the rows alone; undo: hand the name. (2) no rows handed: the stand-in as it stood; every older caller holds. (3) the kit's look in the field as on the boss's screen (BALANCE-feel.md l.127, "Always on"); undo: lay the field's chevrons unpassed.
+- OPEN, the lead's: THE PULSE. BALANCE-feel.md l.127 says pulsing and names no rate, no depth, no curve; no setting holds one. Not built.
+- A working look, not approved (Partners guard); the look sample judges it.
+- WHAT A PLAYER SEES: where a lord's lane comes in from off the screen, the mark at the border is the kit's double chevron in the danger colour, pointing into the window, in the room the dark plate stood in; it does not pulse.
+
+Two words of LOT JD, laid here as owed (no build):
+- O491: my pick is that it is a look alone, for the look sample; undo: a ruling, then a failing test.
+- O533: my word to the keeper: the hole answers it (tests/scenes/level/holed.test.ts).
+
 ## MAIN 567ee9a4 (THE FIFTH) MERGED UNDER agent/scene-dead (the lead's sc215, sc218; written Friday Dec 11, 2026, 5:44 AM MT)
 
 MERGE 3bcad7c61ab963e4cf369703484cfcfef6ef077c: ONE merge of main 567ee9a466656a93f6da0c69238ac5473a6f54e5 under 530db9a9ee92e91b0ddfba204cc60892c94d81d7 (R164). No knot: git merged src/scenes/level/model.ts alone; no file mended by hand.
