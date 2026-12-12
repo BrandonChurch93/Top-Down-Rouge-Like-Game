@@ -33,9 +33,9 @@
       "app.stablePick": 9,
       "app.taskDone": 1,
       "app.weaponRevealed": 1,
-      "attackBeat": 616,
+      "attackBeat": 615,
       "auraEnded": 1,
-      "bossBeat": 139,
+      "bossBeat": 141,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -2609,8 +2609,8 @@
         "trigger": "attackBeat"
       },
       {
-        "key": "enemy_la7_briar_boggart|Twin Charge|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la7_briar_boggart|B281",
+        "trigger": "bossBeat"
       }
     ],
     "B282": [
@@ -2655,8 +2655,8 @@
     ],
     "B288": [
       {
-        "key": "enemy_la7_briar_boggart|Twin Charge|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la7_briar_boggart|B288",
+        "trigger": "bossBeat"
       }
     ],
     "B289": [

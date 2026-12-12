@@ -386,6 +386,10 @@ const BY_HAND: Record<string, Pair[]> = {
   S027: [pair('app.screen', 'title'), pair('app.screen', 'main'), ...['upgrades', 'codex', 'stable', 'outfitter', 'loadout', 'settings'].map((screen) => pair('app.screen', screen))],
   S028: [pair('app.screen', 'map')], S029: [pair('app.screen', 'store')], S030: [pair('app.mountWon', ANY)], S031: [pair('app.landOpens')],
   S032: [pair('app.screen', 'ending')], S033: [pair('app.screen', 'credits')],
+  // The Briar Boggart's Twin Charge (O3278; the data's hand rows of pipeline/sound-triggers.where.tsv, the same lines): a
+  // lane of the card is no beat of the card, so the simulation tells each lane's moment by the cue.
+  B281: [pair('attackBeat', key('enemy_la7_briar_boggart', 'Breaker Charge', 'tell')), pair('bossBeat', key('enemy_la7_briar_boggart', 'B281'))],
+  B288: [pair('bossBeat', key('enemy_la7_briar_boggart', 'B288'))],
 };
 
 /** How many letters of a cue's words an error shows: the reader's own, no number of the game. */
