@@ -2,6 +2,20 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 169, THE ATTACK-ENTRY CHEVRONS ARE TAKEN OFF `NOT_DRAWN_YET` BEFORE THEIR PAINTER JOINS, AND HELD FOR A RUN (the keeper's row O1371; the scene builder's ask of Dec 11, 2026, 6:56 PM MT; the lead's yes, kt80, 7:44 PM MT; written 7:49 PM MT)
+
+WHY. `icon.chevrons.danger` (KIT 42, a working picture, not approved) stood on the list of rows a ride's screen waits for and no code draws (`pipeline/art/ui_kit.mjs`, KIT 107), so it was let go at a land's load. The scene builder's cure of O1371 lays the lane's entry chevron from the row (his words: `src/ui/lane-entry.ts` `CHEVRON_KIT_ROW` names it, `src/ui/border-danger.ts` `dangerOnBorder` draws it; his head agent/scene-lane-chevron 4f7a3ba4 over main c8fa7029, not read by me). A file of code under src that names a row of the list turns `tests/world/kit/ui_kit.let_go.test.ts` red, and a ride that has let the picture go would show the plate of a missing piece. So: the child first, as KIT 111, 120c, 121 and 127. THE TWO LAND TOGETHER, neither alone.
+
+HOW, each step by its own maker, no hand in a made file:
+1. `pipeline/art/ui_kit.mjs`: the row leaves `NOT_DRAWN_YET` (a comment stays in its place).
+2. `node pipeline/art/ui_kit.lossless.mjs`: the picture's lossless WebP and its row of `lossless/index.json` go (113 files stay): a picture of a run ships as the PNG.
+3. `node pipeline/art/ui_kit.mjs`: the pack. `kit/icon.chevrons.danger.webp` (6,900 B) goes, `kit/icon.chevrons.danger.png` comes (11,729 B, sha256 `7a485ce4a2f54037638030e04fc24d7a031953d8dc6bd28848b2432d8a59c0e2`, 134 x 102); the register's row reads `hold: run` and the new file; nothing else of the row moves. MEASURED with Pillow: the PNG and the WebP it replaces decode to the same RGBA bytes.
+4. `node pipeline/art/ui_kit.base_table.mjs`: 135 files, 57,849,604 B loaded (134 and 57,794,932 before): the picture is of a ride's base, 54,672 B loaded.
+
+PICTURE MEMORY, by the keeper's tool on this tree (`node src/app/doorways/picture-memory.mjs --check`; it says FAIL for its own table, as before): the peak 291.9 MB of 300 MB, where KIT 167 left 291.8.
+
+HELD BY: `ui_kit.let_go.test.ts` (the list is two of the lead's four; the chevrons are not on it) and `ui_kit.chevrons.test.ts` (the row is held for a run and ships as the PNG). Red first: `red/KIT 169 ... before the cure.txt` (2 failed of 15).
+
 ## KIT 167, THE LONG PLATES WITH A PLAIN RUN SHIP WITH A SHORT RUN OF 64 PX, CUT BY CODE FROM THE RECORD'S OWN PX (the keeper's row O3095, the room under the line of the pictures' memory; begun 3:51 PM MT by the clock, Dec 11, 2026); NOTHING GENERATED, NO TAKE, NO MODEL CALLED; EACH RIDES ONLY ON THE LEAD'S LOOK
 
 WHOSE WORD: named to the lead in one line at 3:29 PM MT before the work; his mail kt79 of 3:50 PM MT: "KIT 167 (O3095) AS YOU NAME IT: YES, by the bound of Dec 6 as it stands (one picture a commit, the failing test first, a sheet each, riding only where 0 px differ or I have looked). It is wanted". His ruling of Dec 6, 2026, 5:18 AM MT stands whole: "box.block and the iron strip stay whole".

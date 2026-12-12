@@ -5,6 +5,23 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 169 BUILT: icon.chevrons.danger IS OFF `NOT_DRAWN_YET` AND HELD FOR A RUN, THE CHILD FIRST, FOR THE SCENE BUILDER'S O1371 (written 7:49 PM MT by the clock, Dec 11, 2026; the whole run is not yet made when this is written)
+
+BY WHOSE WORD: the scene builder's ask of 6:56 PM MT; my yes in kind to him at 7:01 PM MT (the list is the kit's, rule 24); named to the lead in the hand-in of KIT 168; the lead's kt80 of 7:44 PM MT: "YES, KIT 169 next". The same kt80 on KIT 168: "(x) stands cured by the measure and the pill is not made higher"; "Your head for the lot after the seventh is now 5cb3b907".
+
+THE COMMITS, on agent/world-kit-lands over the report child e444991d of KIT 168 (main 57b00891 held):
+- be81b0698 RED: `ui_kit.let_go.test.ts` and `ui_kit.chevrons.test.ts` ask the row off the list and held for a run. MEASURED, the two alone: 2 failed, 13 passed (15). Output under assets-src/ui-kit/red/, KIT 169.
+- 263aafb7a CURE: `pipeline/art/ui_kit.mjs` (the row leaves the list); `assets-src/ui-kit/lossless/` by its maker (the WebP and its row go).
+- a7dc7a859 PACK, public/assets/ui alone: `kit/icon.chevrons.danger.png` in (11,729 B, sha256 7a485ce4a2f54037638030e04fc24d7a031953d8dc6bd28848b2432d8a59c0e2), the .webp out, register.json (file, hold), pack.json. `--check`: 269 parts on 272 pictures, 277 files, 29,318,590 bytes, whole. MEASURED with Pillow: the same RGBA bytes as the WebP.
+- c677779d2 the table of a ride's base by its maker: 135 files, 57,849,604 B loaded.
+- this commit: the RECIPE's section and this block.
+
+MEASURED on the tree of c677779d2: tsc exit 0; checks.sh 43 of 44 (picture-ledger FAIL, known); the keeper's tool: peak 291.9 MB of 300 (291.8 on KIT 167); 11 files alone (ui_kit.let_go, chevrons, lossless, hold, floors, hands, short, ui_kit.test, engine-math, no-clock, tests/data/assets-rows): 100 passed, 1 expected fail, 0 failed.
+
+WHAT IS NOT MINE AND NOT READ BY ME: the scene builder's head agent/scene-lane-chevron 4f7a3ba4c8fd4f6ed018a36f2885d80ab22ea1fb over main c8fa7029, its file src/ui/lane-entry.ts and its drawer src/ui/border-danger.ts: his words of 7:37 PM MT. NOTHING JOINED: no test of mine has run with his code. Mine alone leaves a picture held for a run that nothing draws (54,672 B of the base); his alone turns ui_kit.let_go red.
+
+ANSWERED TO OTHERS, no work of theirs taken: the data's builder (O3191, 7:39 PM MT) asked a run of three kit tests and the trim's check on his tip fd1a1524 over c8fa7029, my seat holding the originals: NOT RUN and said so at 7:41 PM MT (no main under my line without the lead's and the prober's word; no second tree on my seat); his making of owed/ICONS-OWED.md by its maker on his head: yes, by kt56 it takes the trial's side at the cut.
+
 ## KIT 168 HANDED IN: 5cb3b907, MEASURED ALONE (written 7:33 PM MT by the clock, Dec 11, 2026)
 
 HANDED IN by mail to the lead at 7:33 PM MT: `5cb3b9071110c3ec247cd1980fed20df9c2dd0ee` on agent/world-kit-lands, read back by ls-remote. Child of KIT 167 `68001db7`. Holds main 57b00891, not c8fa7029. Lands with KIT 165, 166, 167 and G3's 422e36ac.
