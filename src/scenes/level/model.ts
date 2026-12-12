@@ -2333,11 +2333,15 @@ export class SceneModel {
         const byEnemy = e.source === HIT_BY_ENEMY;
         const slot = byEnemy ? -1 : state.build.weapons.findIndex((w) => w.item === e.weapon);
         if (!byEnemy && !tickOfStatus) this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
-        // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below); of a blast no
-        // way from the knight (kinds.ts, NO_BLOW_ANGLE).
+        // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below). A foe's blow
+        // comes from the place its event names (src/sim/contract/events.ts, enemyHit, `from`; kit/REQUESTS.md
+        // R113): the way from that place to the struck place. Where it names none, or names the struck place
+        // itself, there is no side to tell: the one way of kinds.ts, NO_BLOW_ANGLE, never the way from the
+        // knight, who dealt nothing.
         if (!tickOfStatus) {
           const spark = this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
-          spark.angle = byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
+          const cameFrom = byEnemy && e.from !== undefined && (e.from.x !== e.pos.x || e.from.y !== e.pos.y) ? e.from : null;
+          spark.angle = cameFrom ? Math.atan2(e.pos.y - cameFrom.y, e.pos.x - cameFrom.x) : byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
           // The spark names the body it struck: its form in `form` and its radius in `size2`, as of this step,
           // stamped here and never read from the body again (the lead's ruling of Dec 5, 2026, 2:58 AM MT: "the
           // struck body's FORM and its RADIUS ... as of the event's step, stamped when the item is made, not the

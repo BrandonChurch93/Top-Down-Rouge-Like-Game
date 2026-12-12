@@ -2636,12 +2636,13 @@ export function hitNumbered(word: string, big: boolean, byEnemy: boolean): boole
 }
 
 /**
- * The way a spark says where no blow of the knight's made it (a hit by HIT_BY_ENEMY).
- * PICK (the event names no place the blast came from: src/sim/contract/events.ts, enemyHit holds the struck
- * body's `pos` alone; kit/REQUESTS.md R15 gives the spark "the direction of the blow", which for every other
- * hit is the way from the knight): the way 0, one way for every such spark, and not the way from the knight,
- * who dealt nothing. A need of the contract: the place the blast came from. To undo: blowAngle in its place
- * (model.ts, case enemyHit).
+ * The way a spark says where a foe's blow (a hit by HIT_BY_ENEMY) has no side to tell: its event names no
+ * place it came from, or names the struck place itself. Where the event names a place of its own
+ * (src/sim/contract/events.ts, enemyHit, `from`; kit/REQUESTS.md R113), the spark's way is the way from that
+ * place to the struck place and this is not read (model.ts, case enemyHit).
+ * PICK (kit/REQUESTS.md R15 gives the spark "the direction of the blow", which for a hit of the knight's is
+ * the way from the knight): the way 0, one way for every such spark, and not the way from the knight, who
+ * dealt nothing. To undo: blowAngle in its place (model.ts, case enemyHit).
  */
 export const NO_BLOW_ANGLE = 0;
 
