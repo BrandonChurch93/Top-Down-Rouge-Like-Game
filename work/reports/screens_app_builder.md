@@ -1,3 +1,23 @@
+## Dec 12, 2026, 3:11 AM MT. THE PAGE CHECK'S MAP PART TURNED TO THE RULED FOCUS (fr7za), on agent/screens-map-check over the eighth's a5003e5a
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ is touched: tests/app/page-check.mjs alone.
+
+WHAT A PLAYER SEES: nothing new. On the World Map the arrows walk the lands and rest at the ends, the ring on
+plaques alone, as the lead ruled (fr7za, Dec 11) and as the game does since the map cut. The page check's map
+part still asked the rule withdrawn (each arrow pressed once for each control stands on every control once,
+ENTER and Back too), so the WHOLE page check was red on every line that holds the map cut.
+
+MEASURED on a5003e5a, built here, each run alone:
+- the part as it stood (only=map): 16 FAIL, 16 PASS, exit 1 (four arrows in four windows);
+- the part turned: 36 PASS, 0 FAIL, exit 0. It asks: from the land in focus (the land picked where no key has
+  moved the focus yet) Right and Down come to the next land of the page's own list and rest on the last, Left
+  and Up to the one before and rest on the first, each in sight; together they stand on every land and on
+  nothing else. Nothing is typed: the lands are the page's list.
+- only=locks on a5003e5a: 12 PASS, exit 0.
+NOT RUN: the whole page check on this head; tsc (no .ts file moves); the lists.
+
+MY MISS, said plainly: the map cut and the lock tip line were handed in with only=live, taken and refused of
+the page check run, never the whole of it. The whole page check runs alone before each hand-in from here.
 ## Dec 12, 2026, 1:47 AM MT. MAIN'S LOCK TIP UNDER A REST (rows O3256, O3232, O3181), on agent/screens-lock-tip over the eighth's a5003e5a
 
 src/data/MANIFEST.json and the stored rides: NOT MOVED.
