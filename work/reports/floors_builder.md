@@ -2,6 +2,19 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 12, 2026, 1:34 AM MT: NO TEST OF THE FLOORS OR OF THE LIGHT TYPES A JUDGED RIDE'S NAME: A GUARD, RED FIRST ON THE ONE LINE LEFT (THE EIGHTH LEVEL'S RIDE), THEN THAT LINE READ BY THE SHOWCASE'S VIEW; c6a7ca88 PUSHED AND THE DEAD PACK FILE GONE
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHY, an own row named to the lead in one line at 1:30 AM MT (fb66) and to the prober: after the mend of a61e9998 one name of a judged ride was still typed in a test of mine, the eighth level's wide ride in tests/world/floors/land1-late-rides-painted.test.ts. It stands on the cut today (the capture builder: "its eighth-level case is green", STATED); the next record of the rides can take it as this one took the lord's. For a later round: a61e9998 stays the head the landing builder joins into the eighth (fb71 (2)).
+- RED FIRST, MEASURED alone and niced, 1:29 AM MT: the new tests/world/floors/judged-ride-by-view.test.ts, 1 file, 1 passed, 1 failed, 0 skipped: the clause "no file of tests/world/floors or tests/world/light names a judged ride in its code" failed on that one line; the clause that the reader bites passed.
+- THE CURE, a test's line alone, no file of src: `EIGHTH` of tests/world/floors/land1-late-rides-painted.test.ts is `rideOfView('screens-run', 'still5')`. PICK: that view (config/showcase.json, units.screens-run.views.still5: the wide screen, a Defeat inside a boss's ring, level 8) is the showcase's only wide ride of the eighth level; the test's own first clause (the map's walls and gates are on the ride) bites if a later record gives the view another level.
+- GREEN, MEASURED alone and niced, 1:30 to 1:34 AM MT: judged-ride-by-view.test.ts 1 file, 2 passed, 0 failed, 0 skipped; land1-late-rides-painted.test.ts 1 file, 2 passed, 0 failed, 0 skipped; tsc --noEmit exit 0. No build, no whole run. NOT RIDDEN on the cut.
+- WHAT THE GUARD HOLDS AND DOES NOT: the code (comments apart) of every .ts file of tests/world/floors and tests/world/light; not the rides of replays/ (their names carry no window and no judged seed; whether a record ever renames them is UNKNOWN to me), not the JSON records under proof/, not the-offer.json (it names the ride it was measured on, with its sha256: a record, not a reader).
+- c6a7ca88f821becf808a1885dcc418aa04350a5e (the record alone, over a61e9998) pushed plainly on the prober's second line, 1:28 AM MT: ls-remote before a61e9998, read back c6a7ca88. MEASURED.
+- THE DEAD PACK FILE, by the lead's pr139 (2) passed by the prober (1:27 AM MT), that one file by its whole path, no wildcard: /home/user/workspace/dusk-knight/.git/objects/pack/tmp_pack_gfVS0R, 411,172,864 bytes; no git alive; df 2,393 MB before, 2,785 MB after; HEAD and status unmoved; count-objects: garbage 0. Nothing else of the store touched.
+- TOLD: the landing builder, one line at 1:28 AM MT (the head a61e9998, its five paths, what a red on the cut would mean).
+
 ## Dec 12, 2026, 1:16 AM MT: a61e9998 PUSHED ON THE PROBER'S LINE; HIS FETCH OF THE CUT ON THIS SEAT STOPPED BY ITS WATCHER AT 2,397 MB, A tmp_pack OF 392 MB LIES; THE CUT'S TREES ARE HELD; `LIGHT_RIDES=all` 5 OF 5; THE MEND OVER THE CUT WAITS THE LEAD'S WORD
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
