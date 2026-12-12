@@ -48,6 +48,17 @@
 // every list run in steps of its window to its end, and the two unions are compared. Where no list of either
 // page scrolls the clause stands as it stood, each word as often (the Pause is held no weaker by this). The
 // clause of no word under the banner stays at the first view.
+// THE VICTORY'S RIDE WINS NO LOOK (Dec 12, 2026, the second screens' helper, row O3331; the app builder's lines
+// LENT, his word of 7:27 AM MT; the file is the floor reader's of O3019). The quiet field rides the first level
+// with no hit taken, so the settlement pays a deed and its look, and the Victory then stands in its form with
+// the strip of things won. Under the banner that form keeps the strip on the page, never in the rows that
+// scroll (game-plan/SCREENS-run.md l.822: "They are never in the scrolling rows"), and on the
+// sideways phone it pays for that with the head's crest by O3042's order. THIS FILE HOLDS THE PROMPT'S HEAD, NOT
+// THE STRIP: so every deed that pays a look is laid done on the account before the ride (`DEEDS_OF_LOOKS`, laid in `fresh`), on the
+// troubled page and the calm one alike, and both stand in the form with nothing won, as they stood when the
+// file was written. No expect of the file is changed. The case this rig no longer meets (a troubled Victory
+// with a thing won, sideways phone: no crest, the strip and the stat plates on the page) is held by
+// tests/ui/binders/results-won-rooms.test.ts, its (5).
 // No number of the game is typed here.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -57,6 +68,7 @@ import type { Core } from '../../src/app/core';
 import { firstRideStart } from '../../src/sim/index';
 import { ROOMED } from '../../src/ui/binders/g2/banner-room';
 import { SAYS } from '../../src/ui/binders/save_notices';
+import { ITEMS, deedTarget } from '../../src/ui/binders/store';
 import type { Composed, Item } from '../../src/ui/compose';
 import { BANNER_PART } from '../../src/ui/save-banner';
 import { capsOf } from '../../src/ui/strip-words';
@@ -94,9 +106,14 @@ function inkOf(item: Item & { kind: 'text' }): Rect {
 }
 
 /** A page that saves, on the Title, and the door that can be made to refuse (tests/app/banner-laid.test.ts, the same making). */
-async function fresh(window: string, refuses: boolean): Promise<Core> {
+async function fresh(window: string, refuses: boolean, deedsDone: boolean): Promise<Core> {
   const door = faultyDoor(lastingStore().door());
   const page = await openPage(door, browser().tab());
+  if (deedsDone) {
+    // Before the door refuses: the deeds' counts are the account's own, saved as a page saves them (the head of this file).
+    expect(DEEDS_OF_LOOKS.length).toBeGreaterThan(0);
+    expect((await page.saves.changeAccount((draft) => { for (const [deed, target] of DEEDS_OF_LOOKS) draft.records.achievements[deed] = target; })).saved).toBe(true);
+  }
   if (refuses) {
     door.failWrites = true;
     expect((await page.saves.changeAccount((draft) => { draft.gold += 1; })).saved).toBe(false);
@@ -104,6 +121,11 @@ async function fresh(window: string, refuses: boolean): Promise<Core> {
   }
   return createCore({ window: windowOf(window), seed: SEED, saves: page.saves, modules: quietField });
 }
+/** The deeds that pay a look, each with its target (the Store's own reading of the data: a lock of the kind `deed`). */
+const DEEDS_OF_LOOKS: [string, number][] = ITEMS.flatMap((item) => {
+  const target = item.lock.kind === 'deed' ? deedTarget(item.lock.deed) : null;
+  return item.lock.kind === 'deed' && target !== null ? [[item.lock.deed, target] as [string, number]] : [];
+});
 function toHud(core: Core): void {
   expect(core.act(RIDE)).not.toBe('none');
   let steps = 0;
@@ -120,7 +142,8 @@ const LIMIT_MS: Record<Screen, number> = { pause: RIDES_LOOP_MS, victory: ridePa
 
 /** The screen reached on a page, with the storage refusing or not. */
 async function at(window: string, screen: Screen, refuses: boolean): Promise<Core> {
-  const core = await fresh(window, refuses);
+  // The Victory's ride wins no look (the head of this file, row O3331): its deeds stand done before it.
+  const core = await fresh(window, refuses, screen === VICTORY);
   toHud(core);
   if (screen === PAUSE) { expect(core.act(PAUSE)).toBe('input'); core.step(); }
   else {
