@@ -86,6 +86,24 @@ describe('the kept list of skips: what it finds in a file', () => {
     ]);
   });
 
+  // The keeper's pick 1333 (Dec 12, 2026, 10:30 AM MT): tests/capture/not-judged.setup.ts skips a case by
+  // `now.ctx.skip(why);`, the context held in a thing of its own, and the tool said no place there, so the
+  // list held no row for it. Red first on the first of these lines.
+  it('finds a skip called on a name reached through another, and counts a chain of the runner\'s own once', () => {
+    const text = [
+      'watch(() => { const now = watched; if (now === null) return; now.ctx.skip(why); });',
+      'it(\'gives up by a held context\', () => { if (!x) held?.of.ctx?.skip(); });',
+      'it.concurrent.skip(\'beside\', () => {});',
+      'const part = { held: now.ctx.skip, left: end.skip };',
+      'expect(sheet.rows.todo).toBe(0); stats.fails.push(1);',
+    ].join('\n');
+    expect(found(text)).toEqual([
+      { line: 1, kind: 'skip', how: 'now.ctx.skip', name: 'watch(() => { const now = watched; if (now === null) return; now.ctx.skip(why); });' },
+      { line: 2, kind: 'skip', how: 'held?.of.ctx?.skip', name: 'it(\'gives up by a held context\', () => { if (!x) held?.of.ctx?.skip(); });' },
+      { line: 3, kind: 'skip', how: 'it.concurrent.skip', name: 'beside' },
+    ]);
+  });
+
   it('finds none in what is no call of the runner: a field of the game, a word in a name, a setting of another call', () => {
     const text = [
       'const end = { openS: 1, coins: 0, skip: 0 };',
