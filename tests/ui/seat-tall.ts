@@ -27,5 +27,7 @@ export function tallOn(items: readonly Item[], plate: Item, of: SeatOf): number 
     if (one.icon === undefined) lines.push(one.rect);
     else if (word === null && one.icon.side === 'left' && of.seat.icons.includes(one.icon.piece.part)) word = one.rect;
   });
+  // The lines a list's window leaves wholly out of sight are the plate's lines still (src/ui/compose.ts `hid`).
+  if (plate.kind === 'rect' && plate.hid !== undefined) for (const one of plate.hid) if (one.kind === 'text' && one.icon === undefined) lines.push(one.rect);
   return word === null ? plate.rect.height : seatTall(plate.rect, word, lines);
 }
