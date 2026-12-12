@@ -2,6 +2,23 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 5:36 PM MT: LOT IB FOR THE KEEPER (THE RUNS FLOOR READER 10 COULD NOT MAKE): 40 FILES RUN ALONE ON c8fa7029, 36 ROWS JUDGED, ONE FILE SENT; THE LEAD'S fb66 AND fb67; THE REPORT ALONE MOVES
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE WORDS: the lead's fb66 (5:22 PM MT) asked what my seat waits on; answered in FB59 (5:22 PM MT) with QUESTIONS 11 to 14 and my picks. His fb67 (5:33 PM MT): Q11 YES, my head of 49 commits over main (4d394659) takes the place of 133f0bf5 in the lot after the seventh, the record head over it; Q12 (O743), Q13 (O1311), Q14 (O1671): my picks stand, NO each, none closes.
+- THE PROBER'S YES (5:22 PM MT): /tmp/OWED-303.md removed, that one file by its whole path; df 2,104 MB before, 2,121 MB after, said to him at 5:23 PM MT. /tmp/OWED-304.md stays. His pr113 (5:19 PM MT) is read: the keeper's page is not pulled whole again by my seat.
+- LOT IB (the keeper's mail of 5:23 PM MT), named to the lead in one line at 5:24 PM MT before it began. My tree is c8fa7029 under 0043de72; each of the 40 test files is main's own there (`git diff --quiet c8fa7029 HEAD`, no difference).
+- MEASURED: 40 files, each alone, niced, one after another, 5:24 to 5:35 PM MT, nothing heavy beside them. 39 judged: 505 passed, 0 failed, 0 skipped, exit 0 each. One NOT RUN FOR THE TREE by name: tests/world/kit/ui_kit.portraits.test.ts (my tree keeps no picture of assets-src/ui-kit; tried once, 1 passed and 5 failed of 6 on files not laid here: no red of main).
+- NOT RUN FOR THE TREE beside it: tests/ui/carry.test.ts (its three would skip here) and ten page scripts, each by name in the file (no built page, no build made).
+- THE READING, 36 rows against floor reader 10's lines: STANDS 36, IN PART 0, TURNED 0. CLOSE YES 2: O2585 (a join; eight shas under c8fa7029 by `git merge-base --is-ancestor` in my own store) and O2871 (tests/app/old-tab-pause.test.ts 29, tests/app/legend-pair-shut.test.ts 18, no `it.fails` in either). CLOSE NO 34: 12 of the 85 of section 1.1 of rev 304; 3 READ with no test (O2694, O2854, O3089); O2693 with no file run for the tree.
+- O1908 AND O1549: the MET by test stands for both on c8fa7029 (chest-ground 13 of 13, chest-show/wiring 18 of 18). O1908's line of rev 274 is its owner saying his proofs lay on a tip not handed in. On O1549 the lead's ruling of 2:53 AM MT, Dec 11 stands against it, older than floor reader 6's PROPOSED MET. Both marked: NO.
+- MY OWN FILE AMONG THEM: tests/world/floors/runner-gate-under-bar.test.ts, 2 passed of 2, one of them the `it.fails` of row O2652: the fault stands on c8fa7029, the cure the app's builder's and the scene's builder's.
+- THE FILE: /tmp/LOT-IB-floors_builder-36-rows.txt, 58 lines, 18,112 bytes, md5 ffe1ffe2e4b592897e2efed08f17f31e, sent HIGH to the keeper at 5:36 PM MT. I cured nothing, closed nothing, wrote no test.
+- NOT RUN: tsc, build, the whole list (no file but this report moves). No fetch, no call of the API in the lot.
+- MANIFEST: src/data/MANIFEST.json does not move. No stored ride moves.
+- DISK: 2,118 MB free before the runs, 2,092 MB after (vitest's scratch).
+
 ## Dec 11, 2026, 5:16 PM MT: LOT HD2 MADE WHOLE: THE FIVE ROWS FROM O3180 UP READ AT REV 304 AND THE ONE FILE SENT ANEW TO THE KEEPER; THE REPORT ALONE MOVES
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
