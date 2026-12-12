@@ -1,5 +1,31 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 1:54 PM MT, Dec 12: the page of rev 313 is in the making; picks 1413 to 1418; what came back after the freeze
+
+No rev in this entry: the page of rev 313 of `work/OWED.md` is NOT DONE (its store is built, the texts of the page are written and pass their asserts; the page, the cut and the push are not). The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN (the lead's rule: no whole run for a rev of the list alone). Free 10252 MB (MEASURED, df, 1:54 PM MT).
+
+PICKS of the keeper since 1:36 PM MT (RULE 24 (1); each lot by HIGH mail with its file attached, the lead's pm273 (6)):
+- 1413, numbers reserved for rev 314: O3381 (the balance of land 1 for the expected rider after the mend of row O3326, asked by the riders' builder) and O3382 (the rim's gold in the plan's narrow gaps of the four tougher bodies after the cure of row O3370, the bodies' builder's find). Reason: the ledger and the store hold neither under several words. Not on the page of rev 313.
+- 1414, LOT AEO, the sample mapper: the 294 open rows under the lead, to sort by what word of his each waits on. A FAULT OF MINE: the first mail named a file in my /tmp, which his seat does not see; sent again attached at 1:45 PM MT. From now every lot goes attached.
+- 1415, O3383 reserved for rev 314: the second moment of the boss line B403 ("each time it rolls back onto a rail after Leap the Rail") is sent by no file (the boss roles' builder's ask, STATED by him); the data's line first, then his sender; not of the first ten minutes. Reason: rows O3318, O3332 and O3345 are the rows of the entry key and hold it not.
+- 1416, LOT AEP, floor reader 9: the 45 open rows of the screens that bear the mark of the first ten minutes and that no line of rev 313 reads on the built page of 02dfdff0 (MEASURED by my script: 84 of the 87 marked rows bear no such line). Reason: the lead's rule that a fault of the first ten minutes outranks every other row; his bounds (a new save, Level 1, the road after a Defeat yes, Pause no, Settings no; a hastened ride is a SEEN, never a NOT SEEN).
+- 1417, LOT AEQ, floor reader 1: the other 39 of those 84, the field's and every other owner's; his own ask of 1:50 PM MT; what is left of his lot ADK waits on two words of the lead.
+- 1418, LOT AER, floor reader 4: the 148 open rows that stand as not owed (139) or in the phase (9) and that no lot of Dec 12 has read, by GitHub at 02dfdff0 and no ride. Reason: the two columns that no reader has read since the eighth round landed.
+
+BACK AFTER THE FREEZE OF 1:00 PM MT, kept as files for rev 314, each count its sender's and STATED:
+- floor reader 9, LOT AEH (1:45 PM): on the built page of 02dfdff0, keys, a new save, hastened: rows O3264, O3268, O3235, O3271, O3237 and O3226 SEEN STILL, each reached after the first Defeat (3 to 29 keys) or at the first hand; O3272 NOT REACHED (the Codex is locked on a new save); O3273 reach UNKNOWN.
+- floor reader 4, LOT AEL (1:49 PM): 41 rows: CLOSE kind (a) 24, close with a doubt 6, for the look-sample mark 3, stays 8.
+- floor reader 5, LOT AEM (1:50 PM): 24 rows: CLOSE kind (a) 4, close with a doubt 11, stays 9; the cure of row O2925 IS under 02dfdff0 by his compare, and the lead's word that it stays open is his to lift.
+- floor reader 6, the rides of LOT AEF on 02dfdff0 itself (1:48 PM): 28 plain rides exit 0, 368 passed of 369, 1 todo; rows O3204 and O3210 ridden GREEN with the stored row turned and put back.
+- floor reader 1 (1:43 and 1:50 PM): rows O2988 (the Codex's half) and O2915 DID NOT STAND on the built page of 02dfdff0, driven and hastened.
+- floor reader 2 (1:39 PM): the second half of row O3106 by a finger; it closes none.
+- the sample mapper, LOT AEN (1:42 PM): 18 heads for 21 rows, 4 UNKNOWN; 29 cures not built, 6 of them lendable by his reading (O3129, O3131, O3198, O1280, O1748, O2919).
+- hand-ins and heads of builders, each on a head that is not main: the riders' field builder (J24, 7b314557), the weapons' helper (LOT SG, 49ff7416), the boss roles' builder (294c4b80 over 02dfdff0), the capture's builder (O1743's half, 3167db4e; the ninth's knot 821917be), the marks' painter (2ec436ef).
+
+MY PICK ON THE CLOSES OF AEL AND AEM for rev 314: the 28 of kind (a) close by the lead's pm268 (1)(a) where the row bears no mark of the first ten minutes; a marked row, a close with a doubt and a row that stays go to the lead under the sheet's name.
+
+NOT DONE, mine: the page of rev 313 and its hand-in; the lend marks that the sample mapper asks me to check (O3201, O2902, O2941); the six lendable rows not yet dealt as cure lots (the app's builder's yes is asked first); rows for floor reader 4's two finds beside LOT AEL (O2918's third test; O3159's slider), the ledger to be read first.
+
 ## 1:36 PM MT, Dec 12: the store of rev 313 is built; picks 1405 to 1412; a fault of my count of the look marks
 
 No rev in this entry: the page of rev 313 of `work/OWED.md` is NOT DONE (its store is built; the page, the cut and the push are not). The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN (the lead's rule: no whole run for a rev of the list alone). Free 10255 MB (MEASURED, df, 1:36 PM MT).
