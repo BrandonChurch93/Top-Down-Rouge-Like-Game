@@ -5,6 +5,39 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O407: THE GROWING FILL TURNS THE WASH'S GATE NO MORE OFTEN (a test alone); LOTS ADV, ADM, XB, ZD AND PICK 1273; O1282'S FOUR COUNTS; O3295'S SECOND MEASURE (written Saturday Dec 12, 2026, 12:33 PM MT)
+
+Head: TEST 8361107c804ef76ecbcb818c824af716d0867836 over 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b), built in a second tree of 23 lines laid at that sha; no merge was needed. One path: tests/scenes/level/standin-tell-grow-counted.test.ts. No file of src moved. src/data/MANIFEST.json: not moved. Stored rides: none moved, none stored. public/assets: not written.
+
+### O407, opened again in the keeper's rev 312 on floor reader 7's reading (LOT ADV, PICK 1383)
+- (1) "A picture cannot be a wash": NOT OWED of the scene. The contract's own word, src/contracts/world.ts l.1287; the washes of the marks are shapes (src/world/marks/paint.ts l.53 to l.55, hole.ts, src/scenes/level/table.ts). STATED.
+- (2) Under a mask the washes are laid uncounted: NOT OWED. Meant and held: src/scenes/level/wash.ts l.54 to l.56, tests/scenes/level/wash.test.ts l.458. The app lays scene.root beside the screens (src/app/game.ts l.421); the masks of src are the screens' own items (src/ui/paint.ts l.1080, l.1104, l.1105). STATED.
+- (3) A sink that does not count lays the growing fill as before: NOT OWED, no player's. The one sink that draws the game always counts (src/scenes/level/view.ts l.461, l.463). STATED.
+- (4) The cost in frames: BUILT IN PART. Six tests added to the row's file: the tell at its half turns the wash's gate as often as the same tell at its first tick, for the six shapes. Green from the start: no fault found, no cure. The frame time on a card: UNKNOWN on every card, the lead's or Brandon's.
+- MEASURED, each once, alone, niced, in the second tree: the file 15 passed of 15, exit 0 (9 before); the types NARROW (a scratch tsconfig outside the tree: the tree's options, this one file, src/env.d.ts, vite/client.d.ts) exit 0, 0 errors, 1316 files read, 396 of the tree. The whole second tree's types: exit 1 for want of paths it does not lay (81 errors in 22 files, each with a module not found, 0 in tests/scenes/level).
+- NOT RUN: the whole project's types on this head; every other test file; npm run build; the page; the pipeline, the packer, paint. No red control: no order of the parts was turned to see the six fail.
+- PICK 1: the cost counted in turns of the gate, not timed. Reason: a turn stands only where the gate turns (view.ts, gateAt) and ends a batch; a time is a card's. Undo: the six tests out.
+- PICK 2: counted against the same tell at its first tick. Reason: no count is typed. Undo: as above.
+- PICK 3: built in the second tree, my clone not switched. Reason: my 123 lines at 02dfdff0 lack 586 ids and none of assets-src, work or public is drawn (the lead's pr164). Undo: none needed.
+- WHAT A PLAYER SEES: nothing. A test alone.
+
+### LOT ADV, the ten other rows (answered to the keeper 12:16 PM, ancestry read against 02dfdff0, nothing run)
+- None is to build now. Built and not under 02dfdff0, waiting on the landing: O534 and O2257 (8b6a961487a9b26f6765e15673d1eb4aafa18da9), O3289 (2f21bc115dcdf80ac1ed4cd8a7c1f86ba637459f), O3323 (6f41b694ea3f20be674b6c18a921cb7c4da3e255).
+- Waiting on a look: O760 (a still of the seam), O2482, O2577 (the sideways phone at the field's top on 02dfdff0, NOT RUN by any seat). On the lead or Brandon: O1282 and O2716 (a real card). O3283: the data's builder's.
+
+### LOT ADM (the keeper's PICK 1373): 30 files of tests/sim on 02dfdff0
+- MEASURED in the second tree, each file alone: exit 0 on 30 of 30; passed 351, failed 0, skipped 80, expected fail 2, of 433 tests. Rows 40: whole 12, in part 7, not 21. Sheet out/work/scene/LOT-ADM-scene.md, md5 1fa6f0c23fdf80ac9b0e2ee543c0f65e, with the keeper. Nothing closed by me.
+
+### O1282: rule 10's draw calls in four windows (the keeper's picks 1218 and 1234)
+- MEASURED on e6621f0fdf6f2c4562263d43346b18fddb1ead77, software card, src/scenes/level/dev/mark-edges-cost.mjs --of line --built, each alone, exit 0; draw calls most without the line / with it: wide 227 / 227, ipad 210 / 210, phoneUpright 318 / 318, phoneSideways 198 / 198; 0 steps differ in each. Facts out/work/scene/line/COST-<window>.json.
+- NOT MEASURED: a real card's frame time. My line to the keeper: nothing is left for a builder.
+
+### O3295: the fall of a boss and the two screens, the second measure
+- MEASURED on 02dfdff0 in the second tree, four rides, each alone, exit 0: of a fall's 68 pictures 68 stand clear on all 5 deaths of a boss or giant that is not the level's last; the first screen opens at fall tick 68. On e6621f0f it was 66 of 68. Sheet out/work/scene/O3295-boss-fall-02dfdff0.md, with the keeper.
+
+### Lots XB and ZD, pick 1273 (answered by reading, nothing run)
+- PICK: no row of the three lots was built anew. Reason: each was built on a head already named, met on its main by a named test, or another owner's. Undo: none needed.
+
 ## MAIN e6621f0f (THE SEVENTH) JOINED INTO O2577'S LINE (the lead's sc82; written Friday Dec 11, 2026, 10:30 PM MT)
 
 - WHAT: one merge of main e6621f0fdf6f2c4562263d43346b18fddb1ead77 into a new line cut at c5348b6107f1ae5b7fe68f8f41a4af14585486ef (agent/scene-clock-box, which stays as named). No rebase, no force. By the prober's road: main by its full sha, then the 289 lacking ids of my 122 lines by one fetch; a watcher beside each.
