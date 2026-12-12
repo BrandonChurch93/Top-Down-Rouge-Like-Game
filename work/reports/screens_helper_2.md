@@ -4,6 +4,136 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O1789, THE THIRD RED: A DEFEAT INSIDE A LORD'S RING NAMES THE LORD AND HIS PHASE AND WEARS HIS NOTCHES (5:12 AM Dec 12, 2026 MT, clock read)
+
+Floor reader 3's red 519f91732ab1bd6cbd2cb7735943d3de7642cbf5 (tests/app/defeat-lord-ring-heading.test.ts), joined on
+K1's line as 9d8dd5931dcb5006bd7f3ddd37d30740400e33f0 (parents 5f1dd92d and 519f9173, tree
+684081590ed4157afac0ea2af5ef7a138701f2f1). MEASURED on it, twice, alone: 16 failed | 8 passed (24).
+
+THE PLAN (each line read before it was written): GAME-PLAN-exact-rules.md l.105 (G7: "Defeat shows that name and
+exact remaining health bar, with phase marks if it was a lord"); GAME-PLAN-text.md l.324, l.325
+(`run.defeat.ring_heading`, `{boss}`; `run.defeat.ring_heading_lord`, `{boss}, Phase {phase} of {phases}`);
+SCREENS-run.md l.870 ("with both phase notches (`2/3` and `1/3`) and phase reached for a lord"); ENEMIES-lords.md
+l.38 (the two gates' shares by their names).
+
+### The commits over 9d8dd593, in their order
+1. 19de92110da8f7a5c291ae08332854697e102c1d: the compose. pipeline/compose/layouts/defeat, 24 files: the two twins
+   of the lord's ring in the room under the save's banner (`python3 -B pipeline/compose/lay.py defeat`: exit 0,
+   120 files, lint PASS; no file that stood moved).
+2. aa38cdcbb451d989f247966d1ac926dc06e8738f: the carry. CARRY.json +3 names (`defeat_lord_ring` under
+   screens.defeat; its two twins under build.defeat), 36 files of src/ui/layouts/defeat,
+   src/ui/layouts/MANIFEST.json MOVED (2628 layouts, 1691 the build's own; --check exit 0, 0 differ).
+   src/data/MANIFEST.json NOT moved.
+3. 4b7eea1d2d1c407f39118884139b710631120d69: the binder, G's line, the tests.
+   - results.ts `ringMoment`, `RING_MOMENTS`: a fight of more than one phase (`phasesOf`, the record's own) is laid
+     on the lord's moment. The heading's key and blanks follow the fight; a fight of one phase shows no notch.
+   - results.ts `boxesOfTheForm` holds for the lord's ring too; a row's damage a second moves with its damage.
+   - results.ts `sumOutside`, `marksWithBar`: the notches are of the bar's row (see A FAULT MY OWN TEST FOUND).
+   - src/ui/flow.ts l.250 and its import: G'S LINE LENT (3:05 AM), `ringMoment(state)` where 'defeat_boss_ring'
+     stood; no other letter of his file. His terms MEASURED: tsc exit 0; floor reader 3's file 24 passed (24);
+     tests/app/flow.test.ts 25 passed and tests/app/forms.test.ts 16 passed, the two alone; no red by the new
+     moment's count, nothing mended there; tests/app/page-check.mjs not touched.
+   - tests/ui/binders/results-lord-ring.test.ts, new, 6 tests; g2-kit.ts `isRing`; eleven walkers of the results
+     give the rows' form to either ring, as the page does.
+4. 75c39a820759a2324065d639d4bf642f0b645933: MADE, the makers' own run alone: BASE-TABLE.md, ICONS-OWED.md,
+   parts/SCREENS.md, public/assets/ui/kit/register.json (5079 to 5115 carried files; the Defeat 132 to 168 files,
+   4381 of 4381 pieces painted; `bar.boss.notch` asked by the Defeat too). Before the run c1, c2, c3 and
+   parts-screens exit 1; after it every check 0.
+5. cf0d390eb01e40207cf31cee94bc067d58fb53e4: MADE, public/assets/ui/pack.json alone (the register's bytes and sha).
+6. 2ecbd2f26a84edf3a41643ed24ed026f4650188a: G3'S LINES LENT (4:05 AM), tests/ui/ink-middle.test.ts (see below).
+
+### PICKS (rule 24 (1)), each with its reason and its undo
+P12. THE PLANNING'S OWN MOMENT IS CARRIED AND THE ROAD NAMES IT (`ringMoment`); the boss's file is not grafted with
+     notches. Plan: exact rules l.105 (G7), SCREENS-run.md l.870. Reason: the planning's `defeat_lord_ring` is not
+     the boss's file plus two notches: on the upright phone its heading has two lines and its bar stands 19 lower;
+     on the sideways phone at Text 150 the ring's things have another parent and its stats lay the figure under
+     the label. Undo: the three names out of CARRY.json, the carry run again, flow.ts l.250 back.
+P13. THE LORD'S RING TAKES THE FORM'S WIDTHS (`boxesOfTheForm`). Plan: LR494 (2)(h) "At 100% nothing scrolls"; the
+     lead's ruling of Dec 6, 2026, 5:37 AM MT names "the ring's two boxes". Reason: with six weapons of the data
+     the list of the lord's files scrolled at Text 100 in the computer's and the iPad's windows
+     (results-short-total.test.ts l.232, l.239, red once the walkers gave the lord's file its form). Undo: the
+     `named(elements, RING_BAR) !== null ||` clause of the call.
+P14. A NOTCH THAT HEADS A LIST GOES WITH ITS BAR, by its gate's share of what the bar grew (`marksWithBar`). No line
+     of the plan lays the room under the save's banner; the pick of O3042 (as many rows across stay on the page as
+     leave the sum its room) stands, and the notches are of the bar's row. Undo: `marks`, `ride` and `marksWithBar`
+     out of `sumOutside`.
+P15. THE TWINS UNDER THE SAVE'S BANNER ARE COMPOSED AND CARRIED for the lord's ring as for every moment of the
+     Defeat (24 files, the build's own). Undo: the two names out of build.defeat.
+
+### A FAULT MY OWN TEST FOUND (red first, MEASURED)
+tests/ui/binders/results-lord-ring.test.ts on the binder before `marksWithBar`: 1 failed | 5 passed (6); 4 faults,
+all in cannot_save_/other_tab_defeat_lord_ring_not_approved_sideways_phone_t125: "the gate at 0.6667 of the well
+(x 1938.18) lies in 0 notches (1555.50 to 1567.50; 1273.50 to 1285.50)". There `sumOutside` took the bar's top
+for a row's top: the bar went into the list beside the sum, made as wide as the list, and the two notches (3
+higher than the bar, a row of their own by their tops) stayed on the page. After: 6 passed (6).
+
+### G3'S LINES LENT: tests/ui/ink-middle.test.ts (his file; asked 4:04 AM, lent 4:05 AM with five terms)
+RED on cf0d390e in tests/ui whole, MEASURED: 1 failed | 426 passed | 1 skipped (428) files, 1 failed | 4285 passed |
+7 expected fail | 6 skipped (4299), 1,988.57 s: l.266, count 3, defeat/defeat_lord_ring_sideways_phone_t150.json
+"15:55", "7,021", "36" "on panel.frame: -2.83 pt off the middle"; "11511 words of one line read on a plate, 3 off".
+WHY: that planning file lays a stat's figure under its label in plate.stat (the figure's middle y 198.75, the
+plate's 185.5); the Defeat panel's middle is y 199.0, a quarter point from the figure's, so the loop took
+panel.frame as the figure's plate.
+THE RULE, his words: after l.175, where `under !== on`, the box of items[under] lies inside the box of items[on]
+and the middle of items[under] is farther from the word's than QUARTER_PT * unit + HAIR_PX, the word is of class
+`panel`. NOT_JUDGED.panel (l.59) lengthened by the case. No other letter.
+MEASURED after: ink-middle 5 passed (5), "11481 words of one line read on a plate, 0 off the middle before their
+lift; 1185 of them lifted for a tail"; tests/ui/limits3.test.ts 2 passed; `node tools/skips.mjs --check` exit 0,
+PASS, 176 rows.
+THE 30 WORDS NO LONGER JUDGED (the 3 above and 27 that passed before), by file, count, the part taken as the
+plate before (`undefined`: a ground drawn by code, no part of the kit) and the nearer part the word stands on.
+STATED: the list is of a probe that printed each word as the rule left it out (the probe removed; its count, 30,
+is the difference of the two MEASURED counts, 11511 and 11481):
+- chest/chest_war_chest_upright_phone_t150.json x1 on undefined nearer "card.frame.dark"
+- defeat/cannot_save_defeat_weapon_revealed_not_approved_sideways_phone.json x1 on undefined nearer "plate.row"
+- defeat/defeat_deed_lines_not_approved_upright_phone.json x2 on undefined nearer "panel.frame"
+- defeat/defeat_lord_ring_sideways_phone_t150.json x3 on "panel.frame" nearer "plate.stat"
+- defeat/other_tab_defeat_weapon_revealed_not_approved_sideways_phone.json x1 on undefined nearer "plate.row"
+- teach_captions/teach_first_hand_ipad.json x2 on undefined nearer "card.frame.default"
+- teach_captions/teach_first_hand_upright_phone.json x1 on "panel.frame" nearer "card.frame.default"
+- victory/cannot_save_victory_first_clear_not_approved_computer.json x2 on undefined nearer "box.block"
+- victory/cannot_save_victory_unopened_chests_not_approved_computer.json x2 on undefined nearer "box.block"
+- victory/other_tab_victory_first_clear_not_approved_computer.json x2 on undefined nearer "box.block"
+- victory/other_tab_victory_unopened_chests_not_approved_computer.json x2 on undefined nearer "box.block"
+- victory/other_tab_victory_weapon_revealed_not_approved_upright_phone.json x1 on undefined nearer "plate.row"
+- victory/victory_first_clear_ipad_t150.json x2 on undefined nearer "box.block"
+- victory/victory_first_clear_won_1_not_approved_ipad_t150.json x2 on undefined nearer "box.block"
+- victory/victory_unopened_chests_won_1_not_approved_ipad_t150.json x2 on undefined nearer "box.block"
+- victory/victory_weapon_revealed_won_2_not_approved_computer_t150.json x1 on "panel.frame" nearer "plate.row"
+- victory/victory_weapon_revealed_won_2_not_approved_sideways_phone_t125.json x1 on "panel.frame" nearer "plate.row"
+- victory/victory_weapon_revealed_won_2_not_approved_sideways_phone_t150.json x1 on "panel.frame" nearer "plate.row"
+- victory/victory_weapon_revealed_won_3_not_approved_computer_t150.json x1 on "panel.frame" nearer "plate.row"
+
+### MEASURED on 2ecbd2f2 (my list is NOT the whole `npm test`)
+- tsc --noEmit exit 0; plan-values --check exit 0; `npm run build` exit 0; carry --check exit 0; panel_rules
+  --check exit 0; frame-faces --check exit 0 (the gates' script). The makers' checks c1 to c5, parts and
+  parts-screens each 0.
+- tests/ui whole: 427 passed | 1 skipped (428) files, 4286 passed | 7 expected fail | 6 skipped (4299), 2,016.88 s. The lacking ids of research/round7/compose/layouts read just before the ride: 0 (4:38 AM).
+- tests/app, the thirteen files named defeat, ring or result: 13 passed (13), 126 passed (126).
+- On cf0d390e (one test file of G3's older than 2ecbd2f2): tests/world/kit without the lay file, with
+  tests/tools/parts-screens.test.ts: 67 passed (67) files, 415 passed | 5 expected fail | 1 skipped (421), 599.65 s.
+  tests/world/kit/ui_kit.lay.test.ts alone, TAKEN WITH THE PAIR ALIVE, 2,908 MB free: 1 passed, 33 passed |
+  13 expected fail (46), 578.09 s.
+- tests/ui/turned-pieces.test.ts: 53 passed; the count did not move (the lord's files hold no turned element).
+- src/data/MANIFEST.json NOT moved. No stored ride moved. pipeline/PICTURE-MEMORY.tsv not remade, not moved.
+- NOT RUN: the whole `npm test`; tests/app whole (265 of its 278 files); tests/sim.
+
+### WHAT A PLAYER SEES (the built page of 2ecbd2f2, not committed: /tmp/o1789/sheet-o1789-l.png, 1,943,533 bytes)
+The first land's lord's level (LA1.10) ridden on the built page, the two bosses before him felled, his health
+brought to his first gate, and in his second phase, his ring locked, the knight's health taken: in the four
+windows the page says `defeat`, moment `defeat_lord_ring`, "Castellan Vane, Phase 2 of 3" over his bar with the
+two notches and the fill between them (half his health left), and no page fault. 8 stills (each window at rest
+and with its list at its end), 8 different by sha256 (the sheet's script stops where two are the same).
+STATED of the probe: the lord's health was set to one half by the probe's own hand before the fall.
+
+### NOT DONE, AND SAID TO WHOM
+- tests/world/kit/ui_kit.defeat_look.test.ts l.66 (the kit builder's) gives the rows' form to the boss's ring
+  alone; it is green as it stands; said to him.
+- pipeline/words-unread.read.tsv l.124 (the data builder's list; `run.defeat.ring_heading_lord` read by no code):
+  it no longer stands; said to him.
+- ROW O3331 (the keeper's, mine, next): the things won of a Defeat inside a ring, a boss's or a lord's, stand in the
+  rows that scroll (SCREENS-run.md l.822); the lord's moment has no strip's form either. Failing test first.
+
 ## O1789, THE SECOND RED: THE VICTORY SAYS THE MOUNT, THE LAND, THE LOOK AND THE DEEDS' COUNTS (2:52 AM Dec 12, 2026 MT, clock read)
 
 THE THREE SECTIONS UNDER THIS ONE (the first red of O1789; the four reds; the line over the new main) were written
