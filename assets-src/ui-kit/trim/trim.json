@@ -2715,10 +2715,10 @@
         1809,
         261
       ],
-      "scale": 0.4061302681992337,
+      "scale": 0.55965020034512,
       "widest": {
-        "window": "3840 x 2160",
-        "layout": "boss_bar/bar_dread_computer",
+        "window": "1290 x 2796",
+        "layout": "boss_bar/bar_giant_upright_phone",
         "how": "composed"
       },
       "by": "the height of a plate",
@@ -2729,15 +2729,15 @@
         ],
         [
           75,
-          31
+          43
         ],
         [
           1734,
-          95
+          978
         ],
         [
           1809,
-          126
+          1021
         ]
       ],
       "y": [
@@ -2747,29 +2747,28 @@
         ],
         [
           261,
-          106
+          147
         ]
       ],
       "size": [
-        126,
-        106
+        1021,
+        147
       ],
-      "short": 64,
       "rows": {
         "plate.boss_name": {
           "caps": [
-            31,
-            31
+            43,
+            43
           ],
           "clear_from": [
-            31,
-            31
+            42,
+            42
           ],
-          "run": 64
+          "run": 935
         }
       },
       "file": "trim/plate.boss_name.png",
-      "sha256": "f599d16955a35e4f809fe2a408154d53993520eb99ef8cd6df9fcf6038fe058e"
+      "sha256": "ba9b18a675079cd3b97111ab134ef6cfbc453b5c745bc4e1ad6346be12a689c1"
     },
     "kit/plate.level.png": {
       "of": "assets-src/ui-kit/original/redraw/plate.level.plate_h145.png",

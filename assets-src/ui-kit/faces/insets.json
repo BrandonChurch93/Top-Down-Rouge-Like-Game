@@ -114,14 +114,14 @@
     },
     "plate.boss_name": {
       "file": "kit/plate.boss_name.png",
-      "sha256": "f599d16955a35e4f809fe2a408154d53993520eb99ef8cd6df9fcf6038fe058e",
+      "sha256": "ba9b18a675079cd3b97111ab134ef6cfbc453b5c745bc4e1ad6346be12a689c1",
       "size": [
-        126,
-        106
+        1021,
+        147
       ],
       "inset": [
-        12,
-        13
+        17,
+        18
       ]
     },
     "plate.boss_name.tall": {
