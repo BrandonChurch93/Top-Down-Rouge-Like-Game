@@ -1,5 +1,63 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 162: ROW O3177: THE RIDE OF EVERY NPM TEST IN tests/sim/boss/six-rides.test.ts SEEKS ITS SEED; IT WAS RED WHERE THE VIEW ROW IS TURNED, ON A TREE WITH NO FAULT. A TEST AND A RECORD ALONE
+
+WRITTEN 6:43 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3177: this record's
+commit over 03c17d88af54e21e779f8bac6ba41261ab6cbcc7 (J 159, my one head, the sixth main c8fa7029 under it).
+Never rebased, never forced. The head is A MOVER by its ancestry (J 134, the three judged rides of level 8
+of Land 1); this commit moves nothing. J 160 (O3200) and J 161 (the pose words) are on heads of their own
+and not under this one: the report knots there at a join, both sides kept.
+
+### THE FAULT (the keeper's row O3177; floor reader 5's find D; the enemies' builder's measure)
+
+The test of every npm test rode ONE seed, the scout's first pick (so many on from the bed's first), and
+held that rule 2 would have slid that ring. Which seed's lock rule 2 slides turns with the view the field
+starts at (`field_zoom_start`), so on a tree where that row is turned the pinned seed locks where rule 2
+would lock it too, and the test is red with no fault in the game. The test was mine and its pin was wrong.
+
+### MEASURED BEFORE THE CURE (the row turned in the working tree, laid back, cmp 0; nothing committed)
+
+On this head, the old test, with the scout (SIX_RIDES_SCOUT) over ten seeds from the bed's first:
+- the row at the last of `field_zoom_start_choices`: the pinned seed: rule 2's spot 0.00 L off him: RED
+  (1 failed). Four of the ten slide; the pinned one is none of them.
+- the row at the third of the choices: the pinned seed slides (1.29 L): green on my head. Floor reader 5's
+  red there was over another head (f6d80445): the seeds turn with the head too.
+- the stored row: the pinned seed slides (0.37 L): green.
+
+### THE CURE (the test alone)
+
+The ride tries seeds from the scout's pick on, SEEK at most (a size of the test), until one whose lock
+rule 2 slides. On EVERY seed tried it holds what it held before: one ring locked, the level's first fight,
+the ring round the knight, the seam answered. It fails if none of the seeds tried slides, and prints the
+seeds tried. Its limit is its own: a real ride's limit for each seed it may try (SEEK_MS). On the stored
+row it rides one seed, the same ride as before, in the same time.
+
+### MEASURED AFTER (each run alone, niced)
+
+- the stored row: 1 seed tried; 9 passed, 26 skipped.
+- the row at the last of the choices: 3 seeds tried, the third slides (1.01 L); 9 passed. Was red.
+- the row at the third of the choices: 1 seed tried; 9 passed.
+- THAT IT BITES: the row at the last of the choices with the size made two: RED, "rule 2 would have slid
+  the ring of none of the 2 seeds tried". Laid back.
+- tsc --noEmit: exit 0, 0 lines. tools/skips.mjs --check: PASS.
+- No src file moves: no stored ride is read anew for this commit.
+
+### FILES OF ANOTHER HAND
+
+None.
+
+### MY PICKS (rule 24), EACH WITH ITS UNDO
+
+- SEEK is 8. On the three rows measured the most tried was 3. Undo: the one number.
+- The search starts at the scout's pick, not at the bed's first, so the stored row costs one ride. Undo:
+  start at the bed's first.
+- PARTING_ON, the two seeds of the measure asked by SIX_RIDES, stays as the scout found it on the stored
+  row: that measure is no test of every npm test, and its head says the scout names them anew.
+
+### NOT DONE
+
+Not ridden at the first of the choices, and not on the enemies' builder's head (the tougher tier).
+
 ## J 159: A MOVER (THE HEAD, AS J 158; THIS COMMIT IS A TEST AND A RECORD ALONE). ONE TEST OF MAIN THAT HELD THE RULE BEFORE O3173 TURNED, ON ITS OWNER'S YES; AND A SLIP OF MINE: J 158's HEAD WAS NAMED BEFORE ITS RIDE
 
 WRITTEN 4:23 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: this record's commit, over
