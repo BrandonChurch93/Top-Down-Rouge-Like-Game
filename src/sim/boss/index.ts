@@ -4391,7 +4391,7 @@ function leave(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   clearMade(state, ctx, fight, partsOf(state, fight));
   const ring = fight.ring;
   const worth = ctx.data.number('runner.escape_payout_levels') * ctx.modules.cards.xpForNextLevel(state, ctx);
-  const places = ringGems(state, ctx, ring ? { x: ring.x, y: ring.y } : { x: boss.pos.x, y: boss.pos.y });
+  const places = ringGems(state, ctx, ring ? { x: ring.x, y: ring.y } : { x: boss.pos.x, y: boss.pos.y }, ctx.data.number('boss_arena_radius_runner_L'));
   for (const pos of places) ctx.modules.field.place(state, ctx, { kind: 'gem', pos, xp: worth / places.length });
   boss.targetable = false;
   ctx.modules.enemies.remove(state, ctx, boss.id, 'faded');
@@ -4412,10 +4412,11 @@ function leave(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
  * first place where one may." The top is up the screen, where y is least (the contract's ground: y grows
  * down); the gems are laid from it the way the player sees as clockwise, and the places are the same the
  * other way round.
+ * `r` is the circle's radius: the rule's own setting for a Runner that got away (`leave`), the fight's own
+ * ring for the shower of a middle boss that died (`die`, row O2979).
  */
-function ringGems(state: State, ctx: Ctx, middle: Vec): Vec[] {
+function ringGems(state: State, ctx: Ctx, middle: Vec, r: number): Vec[] {
   const count = ctx.data.number('runner.escape_gem_count');
-  const r = ctx.data.number('boss_arena_radius_runner_L');
   const places: Vec[] = [];
   for (let k = 0; k < count; k++) {
     // Measured from the top, so the first lies straight above the middle to the bit.
@@ -4473,8 +4474,48 @@ function gemPlace(state: State, ctx: Ctx, middle: Vec, at: Vec): Vec {
   }
 }
 
+/**
+ * The switch of row O2979: a middle boss's payment is laid as gems that fly (true), or credited at once on
+ * the tick of the kill as it was before the row (false). A MOVER: every stored ride that kills a middle boss
+ * plays otherwise with it on.
+ */
+export const SHOWER_FLIES: boolean = true;
+
 /** What stands in the list of the bosses' deaths for a fight whose boss got away: no tick (as the stats' other ticks that did not happen). */
 const GOT_AWAY: Tick = -1;
+
+/**
+ * The switch of the lead's ruling of Dec 11, 2026, 1:06 AM MT (bb64, his working pick by rule 24): "THE FALL
+ * OF A MIDDLE BOSS IS SEEN WHOLE. No hand opens during the 67 steps of his death; a level earned in them, by
+ * the shower or by any other gem, opens its hand on the step the fall ends." And his bb66 of 1:24 AM MT, the
+ * same working pick: "a chest touched inside the fall of a middle boss does not open inside it. It is queued
+ * and opens on the step the fall ends, before any queued hand." The count is the data's two times together
+ * (68 ticks today, taken up by him in bb66). The keeper's row O3029. A MOVER with the row O2979.
+ * To undo: false here, and `falling` never holds: chests and hands open as they did before the row.
+ */
+export const FALL_HOLDS_HANDS: boolean = true;
+
+/**
+ * True while a middle boss's death plays: from the tick of its kill and for the ticks of the hitstop and of
+ * the fall together (ENEMIES-bosses.md l.223: "A boss's death plays 0.12 s of hitstop (a tiny freeze) and a
+ * shockwave of dust, then the body falls and fades in 1.0 s"; the settings `boss_death_hitstop_s`,
+ * `boss_death_fall_s`), and no longer: false on the tick the fall ends. The loop asks it ahead of a chest
+ * and of a hand (src/sim/loop/sim.ts, openRewards; the contract's BossModule.falling). It reads the state
+ * and the data and writes nothing. The fight's own record is gone with the kill (state.boss is null), so
+ * the tick is read where `die` wrote it: the last of state.stats.bossKillTicks.
+ * NOT TOUCHED (the same ruling): a Runner that got away (its place in the list holds no tick), and the last
+ * boss and a lord, whose kill clears the level: the clock is held 'cleared' from that tick and the run no
+ * longer live, and no hand opens from Clear on (exact-rules F4).
+ */
+export function falling(state: State, ctx: Ctx): boolean {
+  if (!FALL_HOLDS_HANDS) return false;
+  if (state.run.phase !== 'live' || state.clock.held === 'cleared') return false;
+  const kills = state.stats.bossKillTicks;
+  const killedAt = kills.length > 0 ? kills[kills.length - 1]! : GOT_AWAY;
+  if (killedAt === GOT_AWAY) return false;
+  const n = ctx.data.number;
+  return state.clock.tick < killedAt + ctx.ticks(n('boss_death_hitstop_s') + n('boss_death_fall_s'));
+}
 
 function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHit, dealt = 0): void {
   const tick = state.clock.tick;
@@ -4499,9 +4540,33 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
   emitHit(ctx, boss, hit, dealt);
   clearMade(state, ctx, fight, parts);
 
-  // The fight pays once (BALANCE.md l.363 to l.373): so many of the rider's level-ups, as they stand now.
+  // The fight pays once (BALANCE.md l.363 to l.373): so many of the rider's level-ups, as they stand now
+  // ("the payment is fixed when the boss dies", l.373).
   const levels = fight.last ? n('last_boss_payout_levels') : n('boss_payout_levels');
-  ctx.modules.cards.gainXp(state, ctx, levels * ctx.modules.cards.xpForNextLevel(state, ctx), 'boss');
+  const worth = levels * ctx.modules.cards.xpForNextLevel(state, ctx);
+  if (fight.last || !SHOWER_FLIES) {
+    // PICK (row O2979; BALANCE.md l.370, the last boss: "The level ends; the payment shows as the shower and
+    // the final rider level on the results screen"; exact-rules F4: no hand is queued from Clear on): the last
+    // boss is credited at once, as before. The level is cleared on this tick and the run settles; a gem laid
+    // here would be one more thing for the clear to gather, with the same sum at the results.
+    // To undo: `fight.last` out of the test above, and the last boss's shower is laid as a middle boss's.
+    ctx.modules.cards.gainXp(state, ctx, worth, 'boss');
+  } else {
+    // A MIDDLE BOSS (row O2979, the lead's ruling of Dec 10, 2026, 11:56 PM MT): "paid as one shower of gems
+    // that all fly to him" (BALANCE.md l.369); "When the boss dies the wall breaks apart into experience gems
+    // that scatter inward and are pulled to the knight" (ENEMIES-bosses.md l.86); "Apply XP when collected"
+    // (exact-rules B1). Nothing is credited on this tick: the worth, fixed here, lies on the ground as raw XP
+    // with the contract's word `flies`, and the field credits each gem on arrival as any gem (the cards
+    // multiply it there, once: BALANCE.md l.373, "The Experience gain upgrade ... apply to it").
+    // PICK (the plan names the wall and gives no count and no places): the gems lie as the manager's addendum
+    // 012, rule 10, lays those of a Runner's ring: `runner.escape_gem_count` gems on the circle where this
+    // fight's ring wall stood, evenly spaced, the first at the top, each the same share; a place where no gem
+    // may lie is moved toward the ring's middle (gemPlace). To undo: one gem of the whole worth at the body's
+    // place, `places = [{ ...boss.pos }]`.
+    const ring = fight.ring;
+    const places = ring ? ringGems(state, ctx, { x: ring.x, y: ring.y }, ring.r) : [{ x: boss.pos.x, y: boss.pos.y }];
+    for (const pos of places) ctx.modules.field.place(state, ctx, { kind: 'gem', pos, xp: worth / places.length, flies: true });
+  }
   // The pile (BALANCE.md l.399): raw gold on the ground where it fell; the field credits it when it is taken.
   ctx.modules.field.place(state, ctx, { kind: 'coin', pos: { ...boss.pos }, gold: n('boss_gold_pile'), line: 'boss_gold_pile' });
 
@@ -5112,6 +5177,9 @@ const unsaid: BossModule = {
  */
 export const boss: BossModule = {
   ...unsaid,
+
+  // The loop asks it ahead of a chest and of a hand (row O3029): it reads the state and writes nothing.
+  falling,
 
   move(state, ctx) {
     const fight = state.boss;

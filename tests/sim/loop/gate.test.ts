@@ -21,7 +21,7 @@ const WORLD: string[] = STEPS.filter((s) => s.n >= 2).flatMap((s) => s.calls as 
 /** Those that run in every live tick, whatever is due. */
 const ALWAYS = ['director.spawn', 'rider.move', 'enemies.move', 'boss.move', 'weapons.fire', 'field.collect', 'rider.takeHits', 'rider.regen', 'rider.death', 'enemies.cleanUp', 'field.cleanUp'];
 /** What the gate may call: the overlays' inputs, steering, what opens after a closed overlay, and the end by a prompt. */
-const GATE = ['rider.steer', 'cards.overlayInput', 'chests.overlayInput', 'rider.overlayInput', 'chests.open', 'cards.openHand', 'rider.rewardsClosed', 'field.endRun'];
+const GATE = ['rider.steer', 'cards.overlayInput', 'chests.overlayInput', 'rider.overlayInput', 'chests.open', 'boss.falling', 'cards.openHand', 'rider.rewardsClosed', 'field.endRun'];
 
 function inOrder(calls: string[], order: string[]): boolean {
   let at = 0;
@@ -475,7 +475,8 @@ describe('the order of the rewards (exact-rules F1)', () => {
     sim.step([{ type: 'pick', position: 0 }]);
     expect(sim.state.run.overlay?.kind).toBe('hand');
     expect(sim.state.clock.tick).toBe(both);
-    expect(log).toEqual(['chests.overlayInput', 'cards.openHand', 'cards.overlayInput', 'cards.openHand']);
+    // (Ahead of each chest and each hand the loop asks whether a middle boss falls: BossModule.falling, Dec 11, 2026.)
+    expect(log).toEqual(['chests.overlayInput', 'boss.falling', 'cards.openHand', 'cards.overlayInput', 'boss.falling', 'cards.openHand']);
     log.length = 0;
     const report = sim.step([{ type: 'pick', position: 0 }]);
     // The last one closed: the rider is told once, and the world goes on in the same call.
@@ -566,7 +567,8 @@ describe('the order of the rewards (exact-rules F1)', () => {
     expect(order).toEqual(['revive', 'chest', 'hand', 'hand', 'none']);
     expect(sim.state.clock.tick).toBe(at + 1);
     expect(sim.state.run.phase).toBe('live');
-    expect(log.slice(0, 2)).toEqual(['rider.overlayInput', 'chests.open']);
+    // (Ahead of the chest, as of each hand, the loop asks whether a middle boss falls: BossModule.falling, Dec 11, 2026.)
+    expect(log.slice(0, 3)).toEqual(['rider.overlayInput', 'boss.falling', 'chests.open']);
   });
 
   it('Fall at the revive prompt ends the run by death and opens nothing', () => {

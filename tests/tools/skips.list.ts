@@ -643,6 +643,18 @@
 // GONE (Dec 10, 2026, the boss builder, by the lead's bb59 of 10:39 PM MT, his working pick on O2683: there
 // the two gates lie left and right): the mark and the row are out, and the two places are plain tests.
 //
+// ADDED (Dec 11, 2026, floor reader 8, on agent/floor_reader_8-o3029 over main caf5e0f3, by the keeper's row
+// O3029 and the lead's bb64): 3 places new in tests/sim/boss/middle-boss-fall-no-hand.test.ts: two `it.fails`
+// (no hand opens on a tick of a middle boss's fall; a level earned in it opens its hand on the tick the fall
+// ends) and the `describe.skipIf` that bounds them to the stored rides of this tree's data set. Three places,
+// twelve tests: each stands once for each of the four rides. The cure is the bosses' builder's with the loop's
+// one line by the contract's builder; it turns the two marks to `it` and takes their rows out.
+//
+// CURED (Dec 11, 2026, the bosses' builder, on agent/boss_builder-o2979, rows O2979 and O3029): 3 places out,
+// each an `it.fails` turned to `it` with its cure in the same head: the one of
+// tests/sim/boss/middle-boss-payment-flies.test.ts and the two of tests/sim/boss/middle-boss-fall-no-hand.test.ts.
+// The two `describe.skipIf` rows of those files stay.
+//
 // ADDED (Dec 11, 2026, floor reader 8, on agent/floor_reader_8-o2870 over the scaffold builder's 249cff96, by the
 // lead's fr8r191 and fr8r192 and the keeper's rows O2870 and O3033): 2 places new. (1) The `it.fails` of
 // tests/app/old-tab-pause.test.ts, row O2870, the Pause of a page that lost the profile to another page: LEAVE
@@ -768,6 +780,8 @@ export const KEPT = [
   { file: 'tests/sim/boss/lords/ride-suite.ts', how: 'it.skipIf', name: 'the helpers of the ride are the real ${helpers?.name ?? \'helpers\'} (waits for the body\'s behaviour, package D1)', owner: 'lords_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/lords/section.test.ts', how: 'it.skipIf', name: 'land ${land}, ${section.name}: the built lord\'s helpers are the section\'s', owner: 'lords_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/marks-in-window.measure.test.ts', how: 'describe.runIf', name: 'a measure: the warning marks of the bosses of the first land in the window under the top strip', owner: 'boss_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/boss/middle-boss-fall-no-hand.test.ts', how: 'describe.skipIf', name: 'row O3029 on ${RIDE}, played anew on the real loop', owner: 'floor_reader_8', lifts: 'none: a bound of the tree (each group rides where its stored ride of replays/ stands in the tree and is of this tree\'s data set; the lead\'s ruling of Dec 6, 2026, 9:24 AM MT: a ride of another data set is skipped by name)' },
+  { file: 'tests/sim/boss/middle-boss-payment-flies.test.ts', how: 'describe.skipIf', name: 'row O2979 on ${RIDE}, played anew on the real loop', owner: 'floor_reader_8', lifts: 'none: a bound of the tree (the group rides where the row\'s stored ride replays/la1-1-all-seed-0.json stands in the tree and is of this tree\'s data set; the lead\'s ruling of Dec 6, 2026, 9:24 AM MT: a ride of another data set is skipped by name)' },
   { file: 'tests/sim/boss/quake-ticks.test.ts', how: 'describe.runIf', name: 'MEASURE (QUAKE_RIDES=1): the stored rides that hold a Quake', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by QUAKE_RIDES=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/ring-locks-rides.test.ts', how: 'describe.skipIf', name: 'MEASURE: addendum 007, rule 9, the locks of real rides of land 1, every fight that is no lord\\\'s', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by RING_LOCK_RIDES=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/ringshown.test.ts', how: 'it.runIf', name: 'const slides = it.runIf(RING_SLIDES_OFF_PROPS);', owner: 'boss_builder', lifts: 'UNKNOWN' },
