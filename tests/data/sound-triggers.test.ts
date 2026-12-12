@@ -483,7 +483,7 @@ describe('the sound triggers', () => {
     { row: 'O3351', id: 'B353', key: 'the map' },
     { row: 'O3351', id: 'B613', key: 'its row', pick: true },
   ];
-  it.each(AT_ITS_ENTRY_KEY_NOT_EARLIER)('starts the cue $id at a moment told by the cue on its entry key, which $key names, and at nothing earlier (row $row)', ({ id, key }) => {
+  it.each(AT_ITS_ENTRY_KEY_NOT_EARLIER)('starts the cue $id at a moment told by the cue on its entry key, which $key names, and at nothing earlier (row $row)', ({ id, key, pick }) => {
     const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
     expect(cueNumberHas(id as CueNumberCue, 'entryKey'), `${id}: an entry key in the view of the cues' numbers`).toBe(true);
     const written = /\bentry key (\d+)\b/i.exec(cue[id]!.plays_when);
@@ -502,7 +502,9 @@ describe('the sound triggers', () => {
     expect(body, `${id}: ${own![1]!} in the catalogue`).toBeDefined();
     const lines = soundTriggerLines(id);
     expect(lines.map((l) => `${l.trigger} ${l.key}`), id).toEqual([`bossBeat ${[body!, id].join(SOUND_KEY_JOIN)}`]);
-    expect(prov.cues[id]!.whereLines?.length, `${id}: its hand row`).toBe(1);
+    // The pick's line stood before the pick, read from the row's own words by the reader's rule: no hand row.
+    if (pick) expect(prov.cues[id]!.whereLines, `${id}: no hand row`).toBeUndefined();
+    else expect(prov.cues[id]!.whereLines?.length, `${id}: its hand row`).toBe(1);
   }, READS_MADE_DATA_MS);
 
   // The shared sound of a boss or giant that comes in through its land's ring wall. The plan gives it to "a body

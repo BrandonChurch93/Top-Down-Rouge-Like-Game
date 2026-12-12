@@ -2,6 +2,14 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3351, row 7 of 11: B613, Giant Blackthorn Knight (LA7) (Dec 12, 2026, 7:02 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. Its line stands already; the key alone is laid. The lead's WORKING PICK, marked, for the first listening stop: on the first step of the entry key its own row names; the plan's file is not touched. The entry key: one row of `pipeline/cue-numbers.where.tsv`, read from the cue's own row of the sound list ("It moves only at Entry key ..."). No file of `pipeline/lib` opened; no number typed. A TEST OF MINE MENDED in this commit: the failing test of this row (b1332c16) wanted one hand row under B613 as under the two cues whose line is laid by hand, but the line of B613 stood before the pick, read from the row's own words by the reader's rule; `tests/data/sound-triggers.test.ts` now wants no hand row under the pick.
+
+MEASURED on the worktree before the commit, each alone: `node pipeline/data.mjs` exit 0, data set sha256 begins b3bf1679; `--check` 0; four files alone: `tests/data/sound-triggers.test.ts` 4 failed of 41 (the cues of this row not yet cured), `tests/data/cue-entry-keys.test.ts` 2 failed of 4, `tests/sound/pairing.test.ts` 2 failed of 9 (B283 at l.27 and l.37, as on 41f2e014), `tests/sound/owed.test.ts` 1 failed of 133 at l.344 with 29 lines (23 on 41f2e014). NOT RUN in this commit: node --test pipeline/tests/, tsc, the whole lists (once, at the last row).
+
+UNDO: `git revert` of this commit alone takes the row out with its made data; then `node pipeline/data.mjs --check` reads 0.
+
 ## O3351, row 6 of 11: B275, Giant Iron Juggernaut (LA6) (Dec 12, 2026, 6:59 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. One line of the cue's own, a moment told by the cue for its body (bossBeat `<body>|B275`), BESIDE the line it had (Wall Breaker, tell), which stays: two hand rows of `pipeline/sound-triggers.where.tsv`. One row of BY_HAND in `tests/sound/gen/pairing-gen.ts` (the core math's builder's yes of 6:15 and 6:22 AM MT). The entry key: one row of `pipeline/cue-numbers.where.tsv`, read from the plan's map (`game-plan/sound/coverage.tsv`). The new line has no sender until the bosses' builder lays his over this head: SILENT until then; the line that stays is heard as before. No file of `pipeline/lib` opened; no number typed.

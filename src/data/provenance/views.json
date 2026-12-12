@@ -7610,8 +7610,8 @@
   },
   "cueNumbers": {
     "counts": {
-      "cues": 26,
-      "numbers": 27
+      "cues": 27,
+      "numbers": 28
     },
     "cues": {
       "B007": {
@@ -8083,6 +8083,23 @@
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
               "line": 15
+            }
+          }
+        }
+      },
+      "B613": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 915,
+        "names": {
+          "entryKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /[Ee]ntry \\w+ (\\d+)/",
+            "line": 915,
+            "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 29
             }
           }
         }

@@ -830,6 +830,7 @@ export type CueNumberCue =
   | "B430"
   | "B563"
   | "B612"
+  | "B613"
   | "B696";
 /** The keys of the cues' numbers: lastSeconds a count of seconds, entryKey and lostInTheDustKey the place of a key pose from one. */
 export type CueNumberName =
