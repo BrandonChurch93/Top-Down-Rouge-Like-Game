@@ -1,3 +1,39 @@
+## THE LAYOUTS' MAP NO LONGER GROWS BY THE FILE (the lead's order sa105). Dec 11, 2026, 7:37 PM MT (clock read)
+
+Line agent/screens-map-cut, over e5c74b9f8f6055525c1cac80084a1d06f14eccd6 (the block under this one), whole and unchanged under it. No main joined; no rebase, no forced push. The CODE head is feff28e74fbee853196340d579c82604fb431534; over it stands this report alone; the head handed in is named by mail.
+src/data/MANIFEST.json: NOT MOVED. THE STORED RIDES: NOT MOVED. src/ui/layouts (the carried files), kit_parts.json, styles.json, assets-src/ui-kit: NOT CHANGED. (MEASURED: `git diff --name-status e5c74b9f feff28e7` names src/ui/layouts.ts changed; src/ui/layout-names.mjs, src/ui/layout-names.json and 47 files of src/ui/layout-maps new; tests/ui/layout-names.test.ts and tests/app/layouts-map-check.mjs new; no other.)
+
+### 1. The cut
+- THE FAULT, MEASURED on the build of 0fddf786: the script `layouts`, which the page's first lines ask for, was 770,857 B of the 1,000,000 B a script may be. It held one table of every carried file, a line a file with the file's script in it: 3,723 files, 546 layouts' scripts.
+- NOW, MEASURED on the build of feff28e7: the script `layouts` is 14,894 B and names no layout's script. The names lie in a short list, a MOMENT a line and not a file a line (src/ui/layout-names.json, 15,374 B as written; it rides in one script of lists, which the build prints 13.35 kB larger). Each screen has a table of its own (src/ui/layout-maps/map_<screen>.ts, 47 of them; built, 775,700 B together, the largest 72,691 B), asked of the site when a file of that screen is first asked for, and in no script of the page's first list.
+- A file more of a moment already carried changes one mark of one line of the list; a new moment adds one line; a new screen adds one table.
+- BOTH ARE MADE BY THEIR TOOL, never by hand: `node src/ui/layout-names.mjs` writes them from the tree; `--check` writes nothing and says what differs. tests/ui/layout-names.test.ts holds the code's answers, the list and the tables against the tree itself, and names the tool where they differ. AFTER EVERY CARRY THE TOOL IS RUN; the carrier (src/ui/carry-layouts.mjs, the data's builder's) does not call it yet.
+- FOR THE CALLERS (the order's question): hasLayout, layoutMoments, layoutsOf and layoutPathsOf are UNCHANGED: asked without a wait as before, the same answers (held against the tree, family by family and size by size), the same lists made once. No caller was touched. loadLayout and loadLayoutPath: a screen's FIRST file now comes after its table, one ask of the site more a screen, once; what they hand back and what they throw for a file that is not there are as before.
+- Clauses 1 to 5 of tests/page/boot-mark-scripts.test.ts hold on this head (9 of 9; my line's file has no clause 6: main's was not read).
+- Red first: ddab9602 (tests/ui/layout-names.test.ts 4 failed, 6 passed of 10; tests/app/layouts-map-check.mjs 4 FAILED of 4 on the build of 0fddf786). Cut: feff28e7.
+
+### 2. PICKS (each the easiest to undo)
+- THE CUT BY SCREEN (47 tables), not by screen, family and Text size (546): the first lines then hold no table at all, and a new file never touches them. Its cost is the one ask more.
+- The names as a list of marks (`x` there, `-` not) under the tree's own tails, in a .json file so that it lies in a script of lists and the map's script still asks nothing of the game's (clause 3).
+- The tables' files are named `map_<screen>` so that no built script of a table can bear the name of another script (a screen named as a folder of code is).
+- The tool stands in src/ui beside the carrier, and a test, not the build, says when it must be run.
+
+### 3. MEASURED (my seat, each alone, niced; 7:08 to 7:35 PM MT, on feff28e7, start and end sha equal, tree clean)
+- `npx tsc --noEmit` exit 0. `npm run build` exit 0. `npm run hostcheck -- --no-build` PASS. The skips' check PASS.
+- On that build, each exit 0 and no FAIL line: layouts-map-check ALL PASS 4 of 4; tests/page/boot-mark-check.mjs 59 PASS (the Title stands in each of the four windows; its NOTE: beyond the build's list came 108.6 to 117.4 in 100 of what the build foresaw, NOT COMPARED with a build before the cut); hand-page-check 13; hidden-page-check 12; old-steer-page-check 3 of 3; the whole page check live 88, taken 36, refused 33.
+- tests/page/boot-mark-scripts.test.ts (the game's own build): 9 of 9.
+- A SET OF 203 FILES (every fifth file of tests/ui and tests/app by name, the 87 near files of the block under this one, the files that read the names' table): 201 passed; 3,275 tests passed, 10 skipped.
+- NOT RUN on this head: the quick list; the whole `npm test`; the other four fifths of tests/ui and tests/app; the page checks not named above.
+- NOT MEASURED: the time of a screen's first show on a slow line (one ask more).
+
+### 4. The reds
+- IN THE SET, TWO FILES, 12 tests: tests/ui/words-made.test.ts (6 of 6) and tests/ui/ride-list.test.ts (6 of 30), each "is of this tree's data": two of the FIVE INHERITED files of the stored rides' one cause (sa109: red until the round of movers). The other three (tests/app/small-bar-ride.test.ts, hand-pictures-played, tests/scenes/level/sliver-ride.test.ts) not run here.
+- No other red known. No expected fail added.
+
+### 5. For the join and for others
+- AT A JOIN WITH MAIN, and when a carry is laid (O3191's 18 files are next): `node src/ui/layout-names.mjs`, then the test.
+- NOT MINE, said to their owners: pipeline/art/boot-list.mjs still words the script `layouts` as "the map of every layout to its script" and foresees no table beyond the list; src/packs/layouts.ts holds a table of its own kind.
+
 ## NO OLD INPUT MOVES THE KNIGHT (the Pause's close, exact rules l.167; Controller lost, I5 and row O3221; a steer no device holds). Dec 11, 2026, 6:58 PM MT (clock read)
 
 Line agent/screens-pause-close, over a34b1496737fd0cbff7f52f1214832d851827c1d (the block under this one), whole and unchanged under it. No main joined; no rebase, no forced push. The CODE head is 0fddf786572f282aef49c6d621e5137eae5eb247; over it stand the mended page check (8711e0df, one .mjs file) and this report; the head handed in is named by mail.
