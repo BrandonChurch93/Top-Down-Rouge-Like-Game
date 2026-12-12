@@ -1624,6 +1624,17 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
       const amount = lines[el.text_key];
       const value = list[i + 1];
       if (isAmount(value)) setText(value, amount === undefined ? NO_VALUE : count(amount));
+      // "`First clear bonus` (when earned)" (game-plan/SCREENS-run.md l.818; exact rules F6, l.89: "A completed
+      // clear pays replay rewards without another first-clear bonus"; row O3250): where the settlement owes none,
+      // the line and its amount are not drawn. PICK (the plan names no place for the lines when it leaves): it is
+      // the list's last line; its holder ends as much higher as the two stood under its other lines (`fadeAtFoot`
+      // reads the holder's foot: no band under a list for a line not drawn); nothing else is moved. UNDO: this block.
+      if (el.text_key === 'run.result.first_clear_bonus' && !(amount !== undefined && amount > 0)) {
+        const foot = (): number => Math.max(0, ...list.filter((k) => k.hidden !== true && k.box !== undefined).map(footOf));
+        const was = foot();
+        for (const gone of [el, value]) if (gone === el || isAmount(gone)) gone.hidden = true;
+        if (strip.box !== undefined) strip.box = [strip.box[X]!, strip.box[Y]!, strip.box[W]!, strip.box[H]! - (was - foot())];
+      }
     });
     // Every amount of the list has the room of its own words (roomForAmounts).
     if (list.some((el, i) => el.text_key !== undefined && el.text_key in lines && el.name.startsWith('line ') && isAmount(list[i + 1]))) for (const label of roomForAmounts(list, file)) gave.add(label);
