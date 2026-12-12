@@ -25,6 +25,14 @@
 //   (3) a file under a banner keeps its banner with the things won.
 //   (4) with the things won AND every deed of the game moved, each deed's line stands once, in order, under the
 //       gold's lines, as high as its words, clear of every other word: the form's tree holds them as the road's.
+//   (5) THE HEAD PAYS FOR THE STRIP (PICK P20; the app builder's term (2) of Dec 12, 2026, 7:27 AM MT, when the rig
+//       of tests/app/banner-over-head.test.ts was turned to win no look): under a banner the form of a thing won
+//       follows the order of O3042 (pipeline/compose/banner_room.py `build`: "The head then gives up its rule, then
+//       its seal"), so a file whose own head stands with its crest may stand with none once a thing is won (MEASURED
+//       first on the troubled Victory of the first road, one look won, sideways phone, Text 100). Held at Text 100:
+//       wherever a thing won costs the head pieces of its crest, the crest buys what l.822 asks: the thing's line
+//       stands on the page, in no window that scrolls, and every stat plate with it. At the larger Text sizes the
+//       room may hold neither (`build`: "where no view holds, the last stands"): counted and said, not held.
 // A count past the last form is not held here (results-deed-lines.test.ts: the rest head the deeds' lines).
 // No number and no name of the game is typed: the looks, the mounts and the lands are the data's.
 import '../fit/limit-loop';
@@ -43,7 +51,7 @@ import type { RunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { needOf, widths } from '../../../src/ui/own-words';
 import { nameOf, words } from '../../../src/ui/words';
-import { calmOf, carried, G2_READS_FILES_MS, inRoomOf } from './g2-kit';
+import { calmOf, carried, G2_READS_FILES_MS, inRoomOf, TEXT_SIZES } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 const [VICTORY] = SCREENS;
@@ -82,6 +90,12 @@ function* shown(list: LayoutElement[], x = NONE, y = NONE, pane: LayoutElement |
 }
 const said = (el: LayoutElement): string => (el.text_key !== undefined ? words(el.text_key, el.vars) : el.text ?? '');
 const speaks = (el: LayoutElement): boolean => el.text_key !== undefined || el.text !== undefined || el.name_id !== undefined;
+/** The kit's parts of a prompt's crest (tests/app/banner-over-head.test.ts, the same reading). */
+const isCrest = (part: string): boolean => part === 'panel.crest' || part === 'seal' || part.startsWith('seal.');
+/** The kit's part of a stat plate (READ in the carried forms: "stat plate TIME"). */
+const STAT_PLATE = 'plate.stat';
+/** The carried files' own mark of Text 100: no mark (tests/ui/binders/g2-kit.ts, TEXT_SIZES). */
+const [TEXT_100] = TEXT_SIZES;
 const meet = (a: Shown, b: Shown): boolean => a.box[X] < b.box[X] + b.box[W] - HAIR && b.box[X] < a.box[X] + a.box[W] - HAIR && a.box[Y] < b.box[Y] + b.box[H] - HAIR && b.box[Y] < a.box[Y] + a.box[H] - HAIR;
 
 describe.each(SCREENS)('%s: the things won stand in the strip on every file a road names, calm and under the save\'s banner (SCREENS-run.md l.822, l.861; row O3331)', (SCREEN) => {
@@ -232,6 +246,31 @@ describe.each(SCREENS)('%s: the things won stand in the strip on every file a ro
     }
     console.log(`the things won and every deed moved, ${SCREEN}: ${bindings} bindings, ${faults.length} faults`);
     expect(bindings).toBeGreaterThan(NONE);
+    expect(faults.length, faults.slice(NONE, TWO * TWO * TWO).join('\n')).toBe(NONE);
+  }, G2_READS_FILES_MS);
+
+  it('under a banner at Text 100, where a thing won costs the head its crest, the crest buys the strip: the thing\'s line and every stat plate stand on the page', () => {
+    const faults: string[] = [];
+    const paid: string[] = [];
+    let [larger, largerOnPage] = [NONE, NONE];
+    const crest = (laid: Shown[]): number => laid.filter((s) => isCrest(s.el.part ?? '')).length;
+    const plates = (laid: Shown[], onPage: boolean): number => laid.filter((s) => s.el.part === STAT_PLATE && (!onPage || s.pane === null)).length;
+    for (const c of roads) {
+      if (calmOf(c.moment) === c.moment || (strips[calmOf(c.moment)] ?? []).length === NONE) continue;
+      const [settled] = settlements(ONE);
+      const [bare, laid] = [boundWith(c, won([], [], [])), boundWith(c, settled!)];
+      // The head pays: the file's own head stands with its crest, and with one thing won it stands with less.
+      if (crest(bare) === NONE || crest(laid) >= crest(bare)) continue;
+      const line = laid.find((s) => said(s.el) === linesOf(settled!)[NONE]);
+      const bought = line !== undefined && line.pane === null && plates(laid, true) === plates(bare, false) && plates(laid, true) > NONE;
+      if (c.size !== TEXT_100) { larger += ONE; if (bought) largerOnPage += ONE; continue; }
+      paid.push(c.name);
+      if (line === undefined) { faults.push(`${c.name}: the thing won has no line`); continue; }
+      if (line.pane !== null) faults.push(`${c.name}: the head gave up ${crest(bare) - crest(laid)} piece(s) of its crest and "${said(line.el)}" still scrolls, in "${line.pane.name}"`);
+      if (plates(laid, true) !== plates(bare, false) || plates(laid, true) === NONE) faults.push(`${c.name}: the head gave up its crest and ${plates(laid, true)} of ${plates(bare, false)} stat plates stand on the page`);
+    }
+    console.log(`the head pays for the strip, ${SCREEN}: at Text 100 ${paid.length} files under a banner give up the crest with a thing won (${paid.join(', ')}), ${faults.length} faults; at the larger Text sizes ${larger} give it up, the strip and the plates on the page in ${largerOnPage}`);
+    expect(paid.length).toBeGreaterThan(NONE);
     expect(faults.length, faults.slice(NONE, TWO * TWO * TWO).join('\n')).toBe(NONE);
   }, G2_READS_FILES_MS);
 });
