@@ -406,10 +406,12 @@ export interface DrawItem {
    * of any paint moves" (a wall's picture hides the paint past the bound; the line is listed over the walls
    * and nothing hid it). The contract's clause for it: world.ts, over `line` (the contract's builder's
    * 479bae98: the second listing may carry the map's walls as more boxes that the first does not).
-   * ON BOTH LISTINGS: `ring`, a locked ring's fence that the grown mark passes (model.ts, fenceOf); and on a
-   * round mark, a ring or a sector whose hazard carries the walls' clip (kit/REQUESTS.md R128; model.ts,
-   * shadowOf): `wedges`, the walls' shadow of the grown mark in few wedges (wall-clip.ts, wallShadow), with
-   * the box of every wall of the clip that reaches the grown mark; the line carries the map's walls after them.
+   * ON BOTH LISTINGS: `ring`, a locked ring's fence that the grown mark passes (model.ts, fenceOf); the box
+   * of every wall of the clip, as the rules hold it, that reaches the grown mark, on a mark of any shape,
+   * with the hazard's clip or without (OWED O3080; model.ts, wallsOf); and with them, on a round mark, a
+   * ring or a sector whose hazard carries the walls' clip (kit/REQUESTS.md R128; model.ts, shadowOf):
+   * `wedges`, the walls' shadow of the grown mark in few wedges (wall-clip.ts, wallShadow). The line
+   * carries the map's walls after the first's boxes.
    * Undefined: where none of these cuts, and on every other kind.
    * The object and its list are the model's own, used again at the next picture: read, never kept.
    */

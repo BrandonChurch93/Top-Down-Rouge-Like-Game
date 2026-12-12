@@ -18,6 +18,7 @@ import { weaponLines } from '../../../src/world/effects/index';
 import { BELL_PART } from '../../../src/world/effects/open';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { STONES, STONE_FRAMES, STONE_LIGHT_FRAMES, STONE_LOOK, STONE_PART, STONE_PART_SETTING, STONE_TRACE } from '../../../src/world/effects/stones';
+import { expectPaintStays } from './flare-pairs';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
@@ -212,11 +213,21 @@ describe('the Rune Stone reads as a thing thrown (O2742)', () => {
     const whole = paint(fly());
     expect(whole.length).toBe(STONE_TRACE.bits);
     expect(whole[0]!.alpha).toBe(1);
-    for (let j = 1; j < whole.length; j++) expect(whole[j]!.alpha).toBeLessThan(whole[j - 1]!.alpha);
+    // with Flashing on the paint under each light is raised by what the light gave up and held at 1 (flare.ts, FLARE): no farther length is stronger,
+    // and the light over each farther one is weaker; where the light is not laid each farther length's paint is weaker
+    const lights = fly().filter((p) => p.frame === BOLT && p.add);
+    expect(lights.length).toBe(STONE_TRACE.bits);
+    for (let j = 1; j < whole.length; j++) {
+      expect(whole[j]!.alpha).toBeLessThanOrEqual(whole[j - 1]!.alpha);
+      expect(lights[j]!.alpha).toBeLessThan(lights[j - 1]!.alpha);
+    }
     for (const flashing of ['reduced', 'off']) {
       const pics = fly({}, { flashing });
       expect(pics.filter((p) => p.frame === BOLT && p.add)).toEqual([]);
-      expect(paint(pics).map((p) => p.alpha)).toEqual(whole.map((p) => p.alpha));
+      const alone = paint(pics);
+      expect(alone[0]!.alpha).toBe(1);
+      for (let j = 1; j < alone.length; j++) expect(alone[j]!.alpha).toBeLessThan(alone[j - 1]!.alpha);
+      expectPaintStays(fly().filter((p) => p.frame === BOLT), alone, flashing);
     }
   });
   it('STAYS SHORT AND BROKEN (the plan\'s words): a gap between every two lengths, shorter than a length; the whole trace no farther behind the stone than it flies in a fifth of a second', () => {
