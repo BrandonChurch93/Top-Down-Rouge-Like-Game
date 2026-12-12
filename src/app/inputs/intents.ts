@@ -7,13 +7,14 @@ import type { ScreenNow } from '../../ui/flow';
 import { LAND_REFUSED } from '../../ui/land-refused';
 import { screens as ABANDON_SCREENS } from '../../ui/binders/abandon_confirm';
 import { CONFIRM as PROMPT_BUY, screens as BUY_SCREENS, momentOf as buyMomentOf } from '../../ui/binders/buy_confirm';
-import { TABS as CODEX_TABS } from '../../ui/binders/codex_armoury';
+import { TABS as CODEX_TABS, screens as ARMOURY_SCREENS, linkOf as armouryLinkOf, press as armouryPress } from '../../ui/binders/codex_armoury';
+import type { ArmouryView } from '../../ui/binders/codex_armoury';
 import { screens as BESTIARY_SCREENS } from '../../ui/binders/codex_bestiary';
 import { TURN } from '../../ui/binders/g2/turn';
 import { START as LAND_START, screens as LAND_SCREENS, press as landPress } from '../../ui/binders/land_view';
 import type { LandView } from '../../ui/binders/land_view';
 import { screens as LOADOUT_SCREENS } from '../../ui/binders/loadout';
-import { screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
+import { EQUIP as LOOK_EQUIP, lookControl, looksOf, pickedOf as lookPickedOf, screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
 import type { OutfitView } from '../../ui/binders/outfitter';
 import { DEVICES as REMAP_DEVICES, isSlot as isRemapSlot, screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
 import type { Device, RemapView } from '../../ui/binders/remap_keys';
@@ -22,9 +23,10 @@ import { CANCEL as DISCARD_CANCEL, RESUME, screens as RESUME_SCREENS } from '../
 import type { ResumeView } from '../../ui/binders/resume_panel';
 import { settingControl } from '../../ui/binders/settings';
 import { screens as STABLE_SCREENS } from '../../ui/binders/stable';
-import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
+import { BUY as STORE_BUY, pickedOf as stockPickedOf, screens as STORE_SCREENS, stockOf, tabControl, tileControl } from '../../ui/binders/store';
 import type { StoreView } from '../../ui/binders/store';
-import { BUY as FORGE_BUY, REFUND as FORGE_REFUND, SINGLES as FORGE_SINGLES, newSaveView as newForge, screens as UPGRADES_SCREENS } from '../../ui/binders/upgrades';
+import { BUY as FORGE_BUY, KINDS as FORGE_KINDS, REFUND as FORGE_REFUND, SINGLES as FORGE_SINGLES, newSaveView as newForge, rowControl as forgeRow, screens as UPGRADES_SCREENS } from '../../ui/binders/upgrades';
+import type { ForgeView } from '../../ui/binders/upgrades';
 import { ENTER as MAP_ENTER, LANDS, landControl, screens as MAP_SCREENS } from '../../ui/binders/world_map';
 import { STEPPER_ENDS } from '../../ui/compose';
 import { settingRows } from '../../ui/settings-rows';
@@ -805,13 +807,62 @@ function sealIn(core: Core, screen: ScreenNow, id: string): number | null {
  * seal of the Land view the focus has come to stand on is pressed as a tap presses it ("Tap and click pick as
  * today"), so the level panel tells that level. Nothing where the focus stands on a control that is no seal
  * ("On a tab, on the action or on Back the detail keeps the thing last in focus"), on the seal of the level
- * picked already, or on another screen (the World Map's land tip is a head of its own).
+ * picked already. The Store, the Upgrades, the Outfitter and the Armoury are `tileIn` below; nothing on any
+ * other screen (the World Map's land tip is a head of its own).
  * NOT HERE: where the focus first lands as the Land view opens (row O3007), and the focus thrown off a locked
  * seal while its picture waits (row O3099): both stand as they stood.
  */
-function pickInFocus(core: Core, screen: ScreenNow, id: string | null): void {
+function pickInFocus(core: Core, focus: Focus, screen: ScreenNow, id: string | null): void {
   const level = id === null ? null : sealIn(core, screen, id);
-  if (level !== null && level !== (core.view() as LandView).level) core.act(id!);
+  if (level !== null && level !== (core.view() as LandView).level) { core.act(id!); return; }
+  const tile = id === null ? null : tileIn(core, screen, id);
+  // The tile the focus came to is the player's own pick of it: the focus is told as of a press (`Focus.press`),
+  // so the place kept after a deed is the thing the focus picked (`Focus.thing`), as after a tap on it.
+  if (tile !== null && tile.of !== tile.picked) { focus.press(screen, id!); core.act(id!); }
+}
+/**
+ * THE THING A CONTROL IS THE TILE OF, AND THE THING PICKED, ON THE FOUR SCREENS OF THE MENUS WITH A DETAIL AREA
+ * (the keeper's rows O3264 the Upgrades, O3268 the Store, O3271 the Outfitter, O3272 the Armoury; the same
+ * ruling fr7r7 as `pickInFocus` above, which names "the Store, the Upgrades ... and any other of that kind";
+ * floor reader 7's tests/app/upgrades-detail-follows-the-focus.test.ts, store-detail-follows-the-focus.test.ts,
+ * outfitter-preview-follows-the-focus.test.ts and armoury-detail-follows-the-focus.test.ts). Each is asked of
+ * its binder's own names: a tile of the Store's stock on the tab that stands, a row of the forge, a look of the
+ * Outfitter's tab, and on the Armoury what its `press` would choose on a view with no entry chosen (the tile of
+ * an entry met; a link of the detail is no tile, and an entry not met has no detail: row O3267). Null for a
+ * control that is no such tile (a tab, a section, the action, an arrow of the plinth, Back) and on every other
+ * screen.
+ * `deed`: the button of the screen's deed on the thing picked (the Store's and the forge's BUY, the Outfitter's
+ * EQUIP), which a Confirm on the tile of the thing picked presses (`takeIntent`, Confirm); null on the Armoury,
+ * whose entries have none.
+ * PICK: the tile in focus is pressed as a tap presses it, so it sounds as the tap does beside the sound of the
+ * focus's move, as the seal of the Land view has since O3261. To undo: this function to null.
+ * NOT HERE: where the focus first lands as a screen opens.
+ */
+function tileIn(core: Core, screen: ScreenNow, id: string): { of: string; picked: string | undefined; deed: string | null } | null {
+  const on = (screens: readonly string[]): boolean => screens.some((name) => name === screen.id);
+  const view = core.view();
+  if (view === undefined) return null;
+  if (on(STORE_SCREENS)) {
+    const store = view as StoreView;
+    const item = stockOf(store).find((i) => tileControl(i.id) === id);
+    return item === undefined ? null : { of: item.id, picked: stockPickedOf(store)?.id, deed: STORE_BUY };
+  }
+  if (on(UPGRADES_SCREENS)) {
+    const row = [...FORGE_KINDS.map((kind) => kind.id), ...FORGE_SINGLES].find((name) => forgeRow(name) === id);
+    return row === undefined ? null : { of: row, picked: (view as ForgeView).selected, deed: FORGE_BUY };
+  }
+  if (on(OUTFITTER_SCREENS)) {
+    const looks = view as OutfitView;
+    const look = looksOf(looks.tab).find((i) => lookControl(i.id) === id);
+    return look === undefined ? null : { of: look.id, picked: lookPickedOf(looks)?.id, deed: LOOK_EQUIP };
+  }
+  if (on(ARMOURY_SCREENS)) {
+    if (armouryLinkOf(id) !== null) return null;
+    const { chosen, ...bare } = view as ArmouryView;
+    const step = armouryPress(bare, id);
+    return step !== null && step.kind === 'stay' && step.view.chosen !== undefined ? { of: step.view.chosen, picked: chosen, deed: null } : null;
+  }
+  return null;
 }
 
 /** Take an intent on the screen showing. Returns what it became. */
@@ -869,6 +920,28 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // O3007; a level picked by a pointer while the focus stood elsewhere): Confirm picks it, as before.
       const level = sealIn(core, screen, id);
       if (level !== null && level === (core.view() as LandView).level) return has(LAND_START) ? core.act(LAND_START) : 'none';
+      // THE DEED OF THE TILE IN FOCUS, IN THE STORE, ON THE UPGRADES AND IN THE OUTFITTER (rows O3264, O3268 and
+      // O3271; the same ruling fr7za (a): "Confirm on the thing in focus does its deed ...; on a locked thing it
+      // opens nothing"; game-plan/GAME-PLAN-settings.md l.316: a prompt closed "restores focus to the exact
+      // button or grid tile that opened it"; l.314: the focus "moves right/down into the content list or grid,
+      // then into the primary action bar (Buy/Equip/Confirm)"). The thing in focus is the thing picked
+      // (`pickInFocus`), and the focus steps through one list: on its way from a tile to BUY or EQUIP it passes
+      // the tiles between, and each is picked as it is passed. Without this no thing but the last of its list
+      // could be bought or worn by the keys alone. Confirm on the tile of the thing picked is the press on the
+      // screen's button of the deed (`tileIn`, `deed`) where that button takes one; where it takes none (a
+      // thing owned, locked, or past the wallet) Confirm is the press of the tile, as before, which opens
+      // nothing and changes nothing. The focus is told of both presses, the tile and then
+      // the button, as of a tap on each (`Focus.press`), so what is held of the focus after a prompt closes and
+      // after a deed stands as it stood.
+      // PICK (the ruling says nothing of a tile in focus that is NOT the thing picked: the first landing, a
+      // thing picked by a pointer while the focus stood elsewhere): Confirm picks it, as before. PICK: after
+      // the Buy prompt closes the focus stands on BUY, as after a press on BUY today; l.316 also names "the grid
+      // tile that opened it", not built. To undo: this block out.
+      const tile = tileIn(core, screen, id);
+      if (tile !== null && tile.deed !== null && tile.of === tile.picked && has(tile.deed)) {
+        focus.press(screen, tile.deed);
+        return core.act(tile.deed);
+      }
       return core.act(id);
     }
     case 'focus': {
@@ -938,8 +1011,8 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // and nothing on any other screen). Told on the moves of this last line alone: the steps the screens above
       // take in their own ways (the maps, the rails, the lists) are theirs. To undo: `moved` straight to its answer.
       const moved = focus.move(screen, controls, intent.step);
-      // The level in focus is the level picked (row O3261, `pickInFocus`): the seal the focus came to is pressed as a tap presses it.
-      if (moved) { core.restOn(focus.peek(screen, controls), 'focus'); pickInFocus(core, screen, focus.peek(screen, controls)); }
+      // The thing in focus is the thing picked (rows O3261, O3264, O3268, O3271 and O3272, `pickInFocus`): the seal, the tile or the row the focus came to is pressed as a tap presses it.
+      if (moved) { core.restOn(focus.peek(screen, controls), 'focus'); pickInFocus(core, focus, screen, focus.peek(screen, controls)); }
       return moved ? 'screen' : 'none';
     }
     case 'quick': return HAND.includes(screen.id) ? core.act(`card:${intent.position}`) : 'none';

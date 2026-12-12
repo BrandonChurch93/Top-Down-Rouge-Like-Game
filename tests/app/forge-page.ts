@@ -21,14 +21,23 @@ import { keyIntent } from '../../src/app/inputs/keyboard';
 import { emptyKept } from '../../src/ui/binders/g2/account';
 import type { Kept } from '../../src/ui/binders/g2/account';
 import { EARNED, screens as MAIN_SCREENS } from '../../src/ui/binders/main_menu';
+import { EQUIP, lookControl, looksOf, pickedOf as lookPicked, screens as OUTFITTER_SCREENS } from '../../src/ui/binders/outfitter';
+import type { OutfitView } from '../../src/ui/binders/outfitter';
 import type { Device } from '../../src/ui/binders/remap_keys';
+import { BUY as STORE_BUY, ITEMS as STORE_ITEMS, pickedOf as stockPicked, screens as STORE_SCREENS, tileControl } from '../../src/ui/binders/store';
+import type { StoreView } from '../../src/ui/binders/store';
+import { BUY as FORGE_BUY, KINDS, SINGLES, rowControl, screens as UPGRADES_SCREENS } from '../../src/ui/binders/upgrades';
+import type { ForgeView } from '../../src/ui/binders/upgrades';
 import { ENTER as MAP_ENTER, screens as MAP_SCREENS } from '../../src/ui/binders/world_map';
 import { composed, makeCore } from './helpers';
 import { CONTROLLER, KEYBOARD } from './pause-page';
 
-const ENTER = 'Enter', ESCAPE = 'Escape', DOWN = 'ArrowDown';
+const ENTER = 'Enter', ESCAPE = 'Escape', DOWN = 'ArrowDown', UP = 'ArrowUp';
 const TITLE = 'title', RETURNING = 'returning_main', TO_MAIN = 'menu.title.main_menu';
 const [MAIN] = MAIN_SCREENS;
+/** The tiles of the Store's things and the rows of the forge, by their binders' own names. */
+const STORE_TILES = new Set(STORE_ITEMS.map((item) => tileControl(item.id)));
+const FORGE_ROWS = new Set([...KINDS.map((kind) => kind.id), ...SINGLES].map((id) => rowControl(id)));
 /** Gold for anything (tests/app/open-tab-press-sound.test.ts has the same). */
 const RICH = Number.MAX_SAFE_INTEGER;
 
@@ -67,21 +76,70 @@ export function forgePage(window: string, device: Device, at: string, more: Part
   const confirm = (): void => (device === KEYBOARD ? key(ENTER) : button(placeOf('confirm')));
   const back = (): void => (device === KEYBOARD ? key(ESCAPE) : button(placeOf('back')));
   const next = (): void => (device === KEYBOARD ? key(DOWN) : button(placeOf('focus', 1)));
-  /** The focus brought to a control by steps, as many at most as the screen has controls. */
+  const before = (): void => (device === KEYBOARD ? key(UP) : button(placeOf('focus', -1)));
+  const screen = (): string => core.screen().id;
+  /**
+   * The focus brought to a control by steps, as many at most as the screen has controls. The steps go on, as
+   * they always went; ON A SCREEN WHERE THE THING IN FOCUS IS THE THING PICKED (`picks` below) they go the
+   * nearer way, on or back, by the order of the controls that take a press, as a player's hand does: there a
+   * step picks, and the long way round to a button one step back would pick every tile of the screen.
+   */
   const to = (id: string): void => {
-    for (let i = 0; i < controls().length && picture() !== id; i += 1) next();
+    const order = [...new Set(controls().filter((c) => c.enabled).map((c) => c.id))];
+    const [from, goal] = [order.indexOf(picture() ?? ''), order.indexOf(id)];
+    const back = picks() && from >= 0 && goal >= 0 && (from - goal + order.length) % order.length < (goal - from + order.length) % order.length;
+    for (let i = 0; i < controls().length && picture() !== id; i += 1) (back ? before : next)();
     expect(picture(), `${at}: the focus comes to ${id} by steps`).toBe(id);
   };
-  const screen = (): string => core.screen().id;
   /**
    * The focus brought to a control, and Confirm. ON THE WORLD MAP the way into the land in focus is a Confirm
    * where the focus stands: the ring lies on plaques alone and comes to no ENTER (the lead's ruling fr7za of
    * Dec 11, 2026, 6:20 AM MT, (a); tests/app/map-enter-opens-land-in-focus.test.ts; turned that day by the
    * screens app builder with the cure, for the files that enter a land on their way elsewhere).
    */
+  /**
+   * IN THE STORE, ON THE UPGRADES AND IN THE OUTFITTER THE THING IN FOCUS IS THE THING PICKED (the lead's ruling
+   * fr7r7 of Dec 11, 2026, 7:44 PM MT; the keeper's rows O3264, O3268 and O3271; src/app/inputs/intents.ts,
+   * `pickInFocus`; turned Dec 12, 2026 by the screens app builder with the cure, for the files that pick a
+   * thing and press its button on their way elsewhere): the focus brought to a tile or a row picks it, with
+   * no Confirm; and the way to the button of the deed (BUY, EQUIP) on the thing picked is a Confirm on its
+   * tile where the focus stands, since the focus stepped on from the tile would pick each tile it passes.
+   * A tile in focus that is not the thing picked (the focus stood there with no step) is picked by Confirm.
+   */
+  /** Whether the screen that stands is one where the thing in focus is the thing picked. */
+  function picks(): boolean {
+    return [...STORE_SCREENS, ...UPGRADES_SCREENS, ...OUTFITTER_SCREENS].some((name) => name === screen());
+  }
+  const pickedTile = (): string | null => {
+    const on = (screens: readonly string[]): boolean => screens.some((name) => name === screen());
+    const view = core.view();
+    if (view === undefined) return null;
+    if (on(STORE_SCREENS)) { const item = stockPicked(view as StoreView); return item === undefined ? null : tileControl(item.id); }
+    if (on(UPGRADES_SCREENS)) return rowControl((view as ForgeView).selected);
+    if (on(OUTFITTER_SCREENS)) { const look = lookPicked(view as OutfitView); return look === undefined ? null : lookControl(look.id); }
+    return null;
+  };
+  /** The button of the deed on the screen that stands, by its binder's own name; null on a screen that has none of this kind. */
+  const deed = (): string | null => {
+    const on = (screens: readonly string[]): boolean => screens.some((name) => name === screen());
+    return on(STORE_SCREENS) ? STORE_BUY : on(UPGRADES_SCREENS) ? FORGE_BUY : on(OUTFITTER_SCREENS) ? EQUIP : null;
+  };
+  /** Whether a control is the tile or the row of a thing on the screen that stands. */
+  const isTile = (id: string): boolean => {
+    const on = (screens: readonly string[]): boolean => screens.some((name) => name === screen());
+    if (on(STORE_SCREENS)) return STORE_TILES.has(id);
+    if (on(UPGRADES_SCREENS)) return FORGE_ROWS.has(id);
+    return on(OUTFITTER_SCREENS) && looksOf((core.view() as OutfitView).tab).some((look) => lookControl(look.id) === id);
+  };
   const press = (id: string): void => {
     if (id === MAP_ENTER && MAP_SCREENS.some((m) => m === screen())) { confirm(); return; }
+    if (id === deed() && picture() !== null && picture() === pickedTile()) { confirm(); return; }
     to(id);
+    if (isTile(id)) {
+      if (pickedTile() !== id) confirm();
+      expect(pickedTile(), `${at}: the thing in focus is the thing picked`).toBe(id);
+      return;
+    }
     confirm();
   };
   const moment = (): string => core.screen().moment ?? '';

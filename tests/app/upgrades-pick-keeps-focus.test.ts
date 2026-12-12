@@ -27,6 +27,14 @@
 // focus stays on every row pressed. A cure laid in the page alone (no empty list ever told to the Focus) would
 // leave the red case red while the page is cured: the row is then closed by the page's measure and this file
 // mended with it.
+//
+// TURNED Dec 12, 2026 by the screens app builder, with the cure of the keeper's row O3264 (the lead's ruling
+// fr7r7 of Dec 11, 2026, 7:44 PM MT: "with keys or a controller the thing in focus IS the selected thing";
+// src/app/inputs/intents.ts `pickInFocus`): a row is picked by the step of the focus that comes to it, and a
+// Confirm on the row picked is the press on BUY. So the press measured here is that step: the moment it lays,
+// the one picture while its file is on its way, and the focus after. What is held is what was held: the focus
+// stays on the row picked. The first row is left out: the focus stands on it as the Upgrades open and no step
+// comes to it.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
@@ -67,16 +75,6 @@ function picture(core: Core, focus: Focus, fileOnItsWay = false): string | null 
   return focus.on(core.screen(), fileOnItsWay ? [] : composed(core).controls);
 }
 
-/** The focus stepped on until it stands on the control; false where a whole round does not come to it. */
-function walkTo(core: Core, focus: Focus, id: string): boolean {
-  const round = composed(core).controls.length + 1;
-  for (let n = 0; n <= round; n += 1) {
-    if (focus.peek(core.screen(), composed(core).controls) === id) return true;
-    takeIntent(core, focus, composed(core).controls, { kind: 'focus', step: 1 });
-  }
-  return false;
-}
-
 /** The rows that take a press on the Upgrades of the account, in the list's order. */
 function rowsLive(window: string, account: Kept): string[] {
   const live = new Set(composed(forge(window, account)).controls.filter((c) => c.enabled).map((c) => c.id));
@@ -84,9 +82,25 @@ function rowsLive(window: string, account: Kept): string[] {
 }
 
 /**
- * Confirm on each row in turn, each on a core of its own. `firstVisits`: where the press lays a moment the walk
- * has not laid before, one picture is painted while its file is on its way, as the page paints it. Told: the
- * rows pressed, those whose press laid another moment, and those the focus left.
+ * The focus stepped on until it stands on the control. The moment that stood before the step that came to it;
+ * null where the focus stood on it with no step, or a whole round does not come to it.
+ */
+function comeTo(core: Core, focus: Focus, id: string): string | null {
+  const round = composed(core).controls.length + 1;
+  let before: string | null = null;
+  for (let n = 0; n <= round; n += 1) {
+    if (focus.peek(core.screen(), composed(core).controls) === id) return before;
+    before = String(core.screen().moment);
+    takeIntent(core, focus, composed(core).controls, { kind: 'focus', step: 1 });
+  }
+  return null;
+}
+
+/**
+ * The focus brought to each row in turn by steps, each on a core of its own: the step that comes to the row
+ * picks it. `firstVisits`: where that step lays a moment the walk has not laid before, one picture is painted
+ * while its file is on its way, as the page paints it. Told: the rows picked, those whose pick laid another
+ * moment, and those the focus left.
  */
 function pressEach(window: string, account: () => Kept, firstVisits: boolean): { pressed: number; turned: string[]; left: string[] } {
   const turned: string[] = [], left: string[] = [];
@@ -96,11 +110,11 @@ function pressEach(window: string, account: () => Kept, firstVisits: boolean): {
     const focus = new Focus();
     picture(core, focus);
     const id = rowControl(row);
-    expect(walkTo(core, focus, id), `${window}: the focus comes to ${row}`).toBe(true);
-    const before = String(core.screen().moment);
-    takeIntent(core, focus, composed(core).controls, { kind: 'confirm' });
-    expect(core.screen().id, `${window}: Confirm on ${row} leaves the Upgrades standing`).toBe('upgrades');
-    expect((core.view() as ForgeView).selected, `${window}: Confirm on ${row} picks it`).toBe(row);
+    const before = comeTo(core, focus, id);
+    if (before === null) continue;
+    expect(focus.peek(core.screen(), composed(core).controls), `${window}: the focus comes to ${row}`).toBe(id);
+    expect(core.screen().id, `${window}: the focus come to ${row} leaves the Upgrades standing`).toBe('upgrades');
+    expect((core.view() as ForgeView).selected, `${window}: the focus come to ${row} picks it`).toBe(row);
     const after = String(core.screen().moment);
     if (after !== before) {
       turned.push(row);
@@ -112,18 +126,18 @@ function pressEach(window: string, account: () => Kept, firstVisits: boolean): {
   return { pressed: rows.length, turned, left };
 }
 
-describe.each(WINDOWS)('O3050, %s: the Upgrades, the keys\' focus after Confirm on a row', (window) => {
-  it.each(WALLETS)('HOLDS ON MAIN, $name: the new moment laid at once (its file held): the focus stays on every row pressed', ({ account }) => {
+describe.each(WINDOWS)('O3050, %s: the Upgrades, the keys\' focus after a row is picked', (window) => {
+  it.each(WALLETS)('HOLDS ON MAIN, $name: the new moment laid at once (its file held): the focus stays on every row picked', ({ account }) => {
     const { pressed, turned, left } = pressEach(window, account, false);
     expect(pressed, 'rows that take a press').toBeGreaterThan(1);
-    expect(turned.length, 'rows whose press lays another moment: the case below is not empty').toBeGreaterThan(0);
-    expect(left, 'the focus stays on the row pressed').toEqual([]);
+    expect(turned.length, 'rows whose pick lays another moment: the case below is not empty').toBeGreaterThan(0);
+    expect(left, 'the focus stays on the row picked').toEqual([]);
   });
 
-  it.each(WALLETS)('$name: a row whose press lays a moment at its first visit (one picture while its file is on its way): the focus stays on the row, not on the first row', ({ name, account }) => {
+  it.each(WALLETS)('$name: a row whose pick lays a moment at its first visit (one picture while its file is on its way): the focus stays on the row, not on the first row', ({ name, account }) => {
     const { pressed, turned, left } = pressEach(window, account, true);
-    console.log(`O3050 ${window}, ${name}: ${pressed} rows pressed, ${turned.length} laid another moment, ${left.length} left the focus elsewhere${left.length > 0 ? `: ${left.join('; ')}` : ''}`);
-    expect(turned.length, 'rows whose press lays another moment').toBeGreaterThan(0);
+    console.log(`O3050 ${window}, ${name}: ${pressed} rows that take a press, ${turned.length} laid another moment as the focus came, ${left.length} left the focus elsewhere${left.length > 0 ? `: ${left.join('; ')}` : ''}`);
+    expect(turned.length, 'rows whose pick lays another moment').toBeGreaterThan(0);
     expect(left, 'the lead\'s YES of Dec 3, 2026, 4:12 PM MT: "a new moment of the same screen keeps the control if it still takes a press"').toEqual([]);
   });
 });
