@@ -2,6 +2,51 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 10:12 PM MT (clock read): THE SEAT'S CURE ALONE OVER MAIN (row O3220; the lead's ruling sh3ba (1) of 10:05 PM, road (b)); head 73882ab1d3590ab07041493354a020c7764a04bb on agent/screens-3-seat-o3220
+
+The second screens' helper's hand-in waits on a sha of the seat's cure that lies over main. The lead's terms: a new line cut at main e6621f0fdf6f2c4562263d43346b18fddb1ead77 in a second tree, the six commits copied in the order of their sources, the failing test first, each copy naming its source by its full sha; no source moved or changed. The second tree was /home/user/workspace/dk-seat (git worktree, the prober's yes of 10:07 PM; my seat's list of 21 lines, 14,545 paths, 0 lacking).
+
+SOURCES (agent/screens-3-p22) -> COPIES (agent/screens-3-seat-o3220):
+- b672a564d31705b45b60f17bf2b27634089fd754 -> fd1ede4112fc6a972eb34599808c863a7ddb5e15 (RED 1)
+- f4e08370a36e842dd3d772d661279a415ec1cf8c -> df7d51db8fa32f8206a0d7650326e0a71c17c74f (RED 2)
+- 509570c0f4ea4fa561185f5b81b0fa5c3fc58b10 -> 930192baddf13023947f3c2a26183f2b56aeb372 (CURE 1)
+- 5717b6f51edccc174dcd8b3e45d737712fe6fa53 -> b945f602b6535f07bfd93a0416c58af92fe16cc7 (RED 3)
+- aa6f292e6f2d71a595e92c766545fca960f08902 -> 23c483e5bf0893e95678c6f8538960a3ab87c0a4 (RED 4)
+- e41a8bbc7cd6eb6763df8e802eec5ac8fbff938f -> 73882ab1d3590ab07041493354a020c7764a04bb (CURE 2, the tip)
+
+THE ONE LINE SETTLED (copy 6, src/ui/strip-words.ts, lent to me; the lead's word: settle it yourself): in `capsOnPlates` the source adds one clause (`hiddenOn(on).length > 0`) to a line that on my line stands beside the note and the line of row O2901 (a word of a list goes with its list), which main does not hold and which is none of the six. Settled: main's line with that one clause set in, O2901's lines left out; the file's change is the source's own count, 14 lines in and 5 out. WHEN MY WHOLE LINE IS JOINED LATER the copies' line is joined into it too, and that line is settled as my own line has it (the clause AND O2901's lines).
+
+HOW THE COPIES WERE MADE, and where that differs from the prober's line of 10:07 PM (read by me after they stood): `git cherry-pick -n <full sha>` without `-c merge.renames=false`; PROVEN equal after: `git -c merge.renames=false merge-tree --write-tree --merge-base=<source>^ <copy's parent> <source>` gives the copy's own tree for copies 1 to 5, and for the sixth one clash, its tree differing from the copy's in src/ui/strip-words.ts alone. Each message names its source's full sha and ends with the trailer once.
+
+MEASURED on the tip 73882ab1, in dk-seat, niced, nothing beside:
+- `git diff --no-renames --name-status` of main and the tip: 12 paths, the sources' 12 and no other (src/ui/compose.ts, paint.ts, seat.ts, strip-words.ts; tests/ui/seat-grown-plate.test.ts, seat-tall.ts, seat-moments.test.ts, seat-scrolled.test.ts, seat.test.ts, seated-caps.test.ts, words-middle.mjs, words-middle.test.ts).
+- tsc --noEmit: exit 0, 0 lines (on the sixth copy's index, the tip's tree).
+- the cure's six test files each alone: seat-grown-plate 8 of 8, seat 71 of 71, seat-moments 9 of 9, seat-scrolled 2 of 2, seated-caps 2 of 2, words-middle 138 of 138; 0 failed.
+- 13 neighbour files of the words and the lists in one list (the 18 of my line's list less the 4 main does not hold: words-middle-spill, words-middle-others-ink, list-words-follow, hidden-plate-no-word): 316 passed, 0 failed, 67 s.
+- NOT RUN: the whole run (tests/ui and tests/app whole), the build, the page check, stills in a browser; nothing of tests/bots, capture, config.test.ts, core, data, engine-math.test.ts, mode.test.ts, no-clock.test.ts, packs, page, rng.test.ts, scene.test.ts, scenes, sim, sound, time.test.ts, window.test.ts, world, lands beyond tests/lands/look/seat-after-studs.test.ts.
+- MANIFEST.json not moved; no ride stored; no pick beyond J77 to J83 of the entry below.
+
+## Dec 11, 2026, 10:12 PM MT (clock read): AN ENTRY OF THE ARMOURY NOT YET MET ANSWERS, AND ITS DETAIL IS THE DARK FORM (row O3267, placed with me by the keeper; the lead's ruling fr7r7 of 7:44 PM on floor reader 7's red 574d85839b56452e34d21525cd21d5cc89606926); head 5513ca86feacb4f1863377d9d8d88574a47f1c75 on agent/screens-3-p22
+
+A fault of the first ten minutes: a new save's Armoury holds mostly dark tiles, and a press on one did nothing (`press` answered only a met entry; `show` threw for one not met).
+
+COMMITS over 931ea52259aeb241d2e10628bc85d0440ae470f9, each red before the cure:
+- f3890a09deb53a3abfd670da16f51da892f1898a RED (1): tests/ui/binders/codex_armoury_unmet.test.ts 14 failed, 2 passed of 16; the old clauses of codex_armoury.test.ts that held the fault turned: 5 failed, 32 passed of 37.
+- 74e9ea7f4cb5d73a475b90b3dcfaf9e8cc166e22 RED (2): the hint stands right under the rule, where the lists set the words of an entry without a material: 1 failed, 16 passed of 17 against the cure's first form.
+- 4ebde737925eb8a7404f4ff32960fdb5909bdbf1 RED (3): a file laid for an entry not met says which entry it shows (`chosenIn`); found by tests/app/item-binding.test.ts, 4 failed of 9 against the first form.
+- 36ba1209f036e154fdfd0df53adea323ff012930 RED (4): the chosen tile of an entry not met wears the chosen well: 1 failed, 17 passed of 18. Found on a still, not by a test: the first form marked no tile at all.
+- 5513ca86feacb4f1863377d9d8d88574a47f1c75 CURE: src/ui/binders/codex_armoury.ts alone.
+
+PICKS (rule 24 (1); named to the keeper):
+- J84 (GAME-PLAN-text.md l.594 `menu.codex.unmet`, l.597 and l.598 the hints, l.599 `menu.codex.found_where`; no list composed this state, so the look is NOT APPROVED, as the Bestiary's lock's detail is): the dark form is laid over the file of the entry's own moment. The picture is the silhouette under a padlock, worn off the tile the file composed dark, the padlock at that tile's share of the room, in its middle, at its foot; `menu.codex.unmet` stands where the name stood, in the dark words' style; the hint stands right under the rule (an evolved form's, a fusion's, and for a found weapon where it is found, as the row of the next weapon to find says it); no material, no recipe's box, no notice of a weapon revealed, no row of the next weapon to find. Reason: the ruling asks for no name and no lore, and a recipe is found by play (l.598); the place under the rule is the lists' own for an entry without a material, in all four families.
+- J85 (LR487 point 30 with LR514's note): the chosen tile of an entry not met wears the chosen well over its silhouette and padlock. Reason: a layout's `effect` alone is painted by no code, so without it the player sees a detail change and no tile that says which entry it is.
+
+MEASURED on 5513ca86 (niced, nothing beside): tsc 0; 65 files that name the Armoury under tests/ui and tests/app, floor reader 7's test laid untracked among them (13 of 13) and removed after: 783 passed, 0 failed, 1 expected fail; codex_armoury_unmet 18 of 18; codex_armoury 37 of 37; tests/app/item-binding.test.ts 9 of 9; `node tools/skips.mjs --check` exit 0, PASS; tests/ui/limits3.test.ts 2 of 2. NOT RUN: the whole run, the build, the page check.
+
+SEEN (stills by `node tests/world/kit/stills.mjs --lay <elements laid for a new save> [--text 150]`, the tool's trial and no moment of the game; a found weapon Cinder Hatchets, an evolved form Crimson Oath, a fusion Cathedral of Dawn; four windows, Text 100, and Text 150 for the weapon and the fusion; the sheet piece27_armoury_not_met_line5513ca86.jpg, 2937x2754, not committed): the dark detail is a silhouette under a padlock, "Not yet found", the rule, the hint; the chosen tile's gold rim is seen at true size in the four windows for the weapon (Text 100); for the evolved form and the fusion the tool lays the list at its top, so the chosen tile lies under the window's foot there (the list's place is the road's, not the tool's; MEASURED from the laid boxes, 8 of 8 out of the window). At Text 150 the hint stands on two lines in the wide window and on three on the upright phone, inside the panel; the iPad's detail is centred, picture over words.
+
+NOT DONE, taken next by rule 24 (6): the Bestiary's chosen body not met shows no mark either (src/ui/binders/codex_bestiary.ts keeps the locked part and sets only the unpainted `effect`). Row O3253 (the evolved Censer's name counted for 2 lines by src/ui/own-words.ts where src/ui/line-break.ts draws 1) is placed with me by the keeper, after road (b).
+
 ## Dec 11, 2026, 9:31 PM MT (clock read): THE SEAT ON A PLATE THAT HOLDS A SECOND LINE UNDER ITS WORD (row O3220, the second screens' helper's first-ten-minutes row); head e41a8bbc7cd6eb6763df8e802eec5ac8fbff938f
 
 Asked by the second screens' helper at 8:21 PM: his twins `<moment>_longest_not_approved` of Main (645d1f080a62a3ce2855e832333cbceb00a87722) grow the plate for `menu.main.longest` as a second line, and my tests/ui/seat-moments.test.ts read 3 failed of 9 on them. The seat is mine (rule 24 (2)): the ruling and the cure are below.
