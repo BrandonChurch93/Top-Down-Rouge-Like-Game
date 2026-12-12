@@ -192,6 +192,68 @@ describe('row 1 of the sweep of edge-fade.ts: a join of one triangle between two
       }
     });
   });
+
+  describe('row 3, from the copies that lived of rows 1 and 2', () => {
+    /** Whether a place lies in the triangle (its three sides' own signs), and in a box. */
+    const inTri = (x: number, y: number): boolean => {
+      const signs = CORNERS.map((p, i) => {
+        const q = CORNERS[(i + 1) % 3]!;
+        return Math.sign((q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]));
+      });
+      return signs.every((n) => n >= 0) || signs.every((n) => n <= 0);
+    };
+    const inBox = (b: LaidBox, x: number, y: number): boolean => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1;
+
+    for (const u of [9.9, 10.6, 11.2]) {
+      for (const upright of [true, false]) {
+        it(`a thin ${upright ? 'upright' : 'level'} box right across the join at ${u} along it, no corner of the one in the other: it meets the triangle and takes the join`, () => {
+          const [x, y] = at(u, 0);
+          const box: LaidBox = upright ? { x0: x - 0.02, y0: y - 3, x1: x + 0.02, y1: y + 3 } : { x0: x - 3, y0: y - 0.02, x1: x + 3, y1: y + 0.02 };
+          // The scene, checked: the two meet (the place is in both), and no corner of either lies in the other.
+          expect(inTri(x, y) && inBox(box, x, y)).toBe(true);
+          for (const c of CORNERS) expect(inBox(box, c[0], c[1])).toBe(false);
+          for (const cx of [box.x0, box.x1]) for (const cy of [box.y0, box.y1]) expect(inTri(cx, cy)).toBe(false);
+          const { ok, calls } = laying(BAND, ONE, ask(box));
+          expect(ok).toBe(true);
+          expect(tris(calls)).toEqual([]);
+          // And the line is nothing at the join: on each bar a `fade` whose weak end stands on the join (the box itself is near the bars: there may be more).
+          const weak = calls.filter((c) => c[0] === 'fade').map((c) => own(c)[0] + c[3] / 2);
+          expect(weak).toContainEqual(expect.closeTo(9.5, 9));
+          expect(weak).toContainEqual(expect.closeTo(11.5, 9));
+        });
+      }
+    }
+
+    it('a line of two joins, a box beside the first: the first join at its one strength, the second as it came, each once', () => {
+      const two = recorded((lay) => {
+        lay('box', ...at(4.75, 0), 9.5, 0.2, TH);
+        lay('tri', ...at(10.5, 0), 2, 2, TH);
+        lay('box', ...at(16.25, 0), 9.5, 0.2, TH);
+        lay('tri', ...at(22, 0), 2, 2, TH);
+        lay('box', ...at(27.75, 0), 9.5, 0.2, TH);
+      });
+      const { box, gap } = beside(SIDES[1]!, 0.3, 0.05);
+      const { ok, calls } = laying(two, [{ colour: DARK, laid: two }], ask(box));
+      expect(ok).toBe(true);
+      expect(tris(calls).map((c) => [c[1], c[2], c[7]])).toEqual([
+        [two[1]!.x, two[1]!.y, expect.closeTo(gap / LENGTH, 9)],
+        [two[3]!.x, two[3]!.y, 1],
+      ]);
+    });
+
+    it('an earlier stroke that reaches into the join and lies wholly under a later one: nothing of its reach is laid with a faded join', () => {
+      // The dark stroke: the band's lower half, reaching 0.3 further into the join. The pale one over it: the whole band.
+      const under = line(0.1, -0.05, 0.3, 1.4);
+      const strokes: FadeStroke[] = [{ colour: DARK, laid: under }, { colour: PALE, laid: BAND }];
+      const { box, gap } = beside(SIDES[1]!, 0.3, 0.05);
+      const { ok, calls } = laying(BAND, strokes, ask(box));
+      expect(ok).toBe(true);
+      expect(tris(calls).map((c) => [c[6], c[7]])).toEqual([[DARK, expect.closeTo(gap / LENGTH, 9)], [PALE, expect.closeTo(gap / LENGTH, 9)]]);
+      // Of the dark stroke nothing but its kite lies where the line is less than whole.
+      expect(calls.filter((c) => c[6] === DARK && c[0] !== 'tri' && (c[0] === 'fade' || c[7] < 1 - 1e-9))).toEqual([]);
+      expect(calls.filter((c) => c[6] === PALE && c[0] === 'fade')).toHaveLength(2);
+    });
+  });
 });
 
 describe('row 2 of the sweep of edge-fade.ts: a fade through a sink that cuts near it is flat steps', () => {
