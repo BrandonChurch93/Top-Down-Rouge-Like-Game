@@ -18,7 +18,9 @@
    "sheets": [
     "t1_p1sweepmid.png",
     "t1_p1sweeptell.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 6
   },
   {
    "set": "p1-v1-strike",
@@ -29,7 +31,9 @@
    "short": 0,
    "sheets": [
     "t2_p1sweep.png"
-   ]
+   ],
+   "take": false,
+   "wantsFigures": 3
   },
   {
    "set": "p1-v1-rec",
@@ -40,7 +44,9 @@
    "short": 2,
    "sheets": [
     "t2_p1sweep.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 4
   },
   {
    "set": "p1-v2-tell",
@@ -52,7 +58,9 @@
    "sheets": [
     "t1_p1thrusttell.png",
     "t2_p1thrust.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 5
   },
   {
    "set": "p1-v2-strike",
@@ -64,7 +72,9 @@
    "sheets": [
     "t1_p1thrust.png",
     "t2_p1thrust.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 5
   },
   {
    "set": "p1-v2-recopen",
@@ -75,7 +85,9 @@
    "short": 2,
    "sheets": [
     "t2_p1thrust.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 4
   },
   {
    "set": "p1-v2-rec",
@@ -86,7 +98,9 @@
    "short": 2,
    "sheets": [
     "t1_p1thrust.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 4
   },
   {
    "set": "p2-v3-tell",
@@ -98,7 +112,9 @@
    "sheets": [
     "t1_p2seam.png",
     "t2_p2piketell.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 6
   },
   {
    "set": "p2-v2-tell",
@@ -111,7 +127,9 @@
     "t1_p2seam.png",
     "t1_p2thrusttell.png",
     "t2_p2heads.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 5
   },
   {
    "set": "p2-v3-strike",
@@ -122,7 +140,9 @@
    "short": 0,
    "sheets": [
     "t2_p2pike.png"
-   ]
+   ],
+   "take": false,
+   "wantsFigures": 2
   },
   {
    "set": "p2-v3-rec",
@@ -133,7 +153,9 @@
    "short": 1,
    "sheets": [
     "t2_p2pike.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 4
   },
   {
    "set": "p2-v6-rec",
@@ -144,7 +166,9 @@
    "short": 2,
    "sheets": [
     "t1_p2banner.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 4
   },
   {
    "set": "p2-v6-tell",
@@ -156,7 +180,9 @@
    "sheets": [
     "t1_p2bannerside.png",
     "t1_p2bannertell.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 5
   },
   {
    "set": "p2-v2-strike",
@@ -168,7 +194,9 @@
    "sheets": [
     "t1_p2thrust.png",
     "t1_p2thrusttell.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 5
   },
   {
    "set": "p2-v2-rec",
@@ -179,7 +207,9 @@
    "short": 2,
    "sheets": [
     "t1_p2thrust.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 4
   },
   {
    "set": "p2-v2-recopen",
@@ -190,7 +220,9 @@
    "short": 2,
    "sheets": [
     "t1_p2thrust.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 4
   },
   {
    "set": "p3-v5-tell",
@@ -202,7 +234,9 @@
    "sheets": [
     "t1_p3hooktell.png",
     "t1_p3tells.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 5
   },
   {
    "set": "p3-v5-strike",
@@ -213,7 +247,9 @@
    "short": 0,
    "sheets": [
     "t1_p3hook.png"
-   ]
+   ],
+   "take": false,
+   "wantsFigures": 3
   },
   {
    "set": "p3-v5-rec",
@@ -224,7 +260,9 @@
    "short": 2,
    "sheets": [
     "t1_p3hook.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 4
   },
   {
    "set": "p3-v4-tell",
@@ -236,7 +274,9 @@
    "sheets": [
     "t1_p3lasttell.png",
     "t1_p3tells.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 6
   },
   {
    "set": "p3-v4-strike",
@@ -247,7 +287,9 @@
    "short": 0,
    "sheets": [
     "t2_p3last.png"
-   ]
+   ],
+   "take": false,
+   "wantsFigures": 4
   },
   {
    "set": "p3-v4-rec",
@@ -258,7 +300,9 @@
    "short": 2,
    "sheets": [
     "t2_p3lastrec.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 4
   },
   {
    "set": "p3-v4-recopen",
@@ -269,7 +313,9 @@
    "short": 1,
    "sheets": [
     "t2_p3lastrec.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 4
   },
   {
    "set": "p3-v2-tell",
@@ -281,7 +327,9 @@
    "sheets": [
     "t1_p3tellhead.png",
     "t1_p3thrusttell.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 5
   },
   {
    "set": "p3-v2-strike",
@@ -293,7 +341,9 @@
    "sheets": [
     "t1_p3thrust.png",
     "t1_p3thrusttell.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 5
   },
   {
    "set": "p3-v2-rec",
@@ -304,7 +354,9 @@
    "short": 2,
    "sheets": [
     "t1_p3thrust.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 4
   },
   {
    "set": "p2-v6-strike",
@@ -315,7 +367,9 @@
    "short": 0,
    "sheets": [
     "t2_p2bannerside.png"
-   ]
+   ],
+   "take": false,
+   "wantsFigures": 2
   },
   {
    "set": "p3-v2-recopen",
@@ -326,7 +380,9 @@
    "short": 2,
    "sheets": [
     "t1_p3gasp.png"
-   ]
+   ],
+   "take": true,
+   "wantsFigures": 4
   }
  ],
  "short": {
@@ -354,5 +410,44 @@
   ],
   "rec": [],
   "recopen": []
+ },
+ "takes": {
+  "said": "NOT MADE, COUNTED: a set is owed a take where it is short of its card's count or is a tell of more than one sheet; `atLeast` is one take a set; `sheetsByFigures`: how many kept sheets hold how many figures (the passed-in figure counted); `wantMoreThanAnySheetHolds`: the sets whose one sheet would want more figures than any kept sheet holds",
+  "atLeast": 23,
+  "sets": [
+   "p1-v1-tell",
+   "p1-v1-rec",
+   "p1-v2-tell",
+   "p1-v2-strike",
+   "p1-v2-recopen",
+   "p1-v2-rec",
+   "p2-v3-tell",
+   "p2-v2-tell",
+   "p2-v3-rec",
+   "p2-v6-rec",
+   "p2-v6-tell",
+   "p2-v2-strike",
+   "p2-v2-rec",
+   "p2-v2-recopen",
+   "p3-v5-tell",
+   "p3-v5-rec",
+   "p3-v4-tell",
+   "p3-v4-rec",
+   "p3-v4-recopen",
+   "p3-v2-tell",
+   "p3-v2-strike",
+   "p3-v2-rec",
+   "p3-v2-recopen"
+  ],
+  "sheetsByFigures": {
+   "4": 35,
+   "5": 2
+  },
+  "mostFigures": 5,
+  "wantMoreThanAnySheetHolds": [
+   "p1-v1-tell",
+   "p2-v3-tell",
+   "p3-v4-tell"
+  ]
  }
 }
