@@ -2,6 +2,18 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3296 BEGUN: the entry key of six sounds, from the map of the shared entry sound (Dec 12, 2026, 12:40 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3296-entry-keys`, over e7950ae7 (my O3293 head, the top of the stack), laid by the switch road (12 blobs proven, no fetch, no merge). The core math builder's row; the lead's yes of pb83 (3).
+
+MEND of the section below: the header of O3293 reads "12:17 AM", typed ahead; the clock read 12:14 AM at its push.
+
+THE ASK: `views.cueNumbers.cues[<cue>].numbers.entryKey` for B292 (vine_arch_grow), B293 (vine_arch_step), B322 (herald_stilt_step), B345 (gloamhound_bound), B346 (gloamhound_land), B430 (family coin_spill). Their own rows of game-plan/sound/cues.tsv name no entry key; the plan writes it in the row of B001 (SOUND.md l.1940), whose lines stand one a card in game-plan/sound/coverage.tsv (l.1673, l.1687, l.1688, l.1690: "<card> with <sound> at entry key <n> (line <l>)"). coin_spill stands on two lines of the map (36 lines hold "at entry key"), both on the same key.
+
+RED FIRST: `tests/data/cue-entry-keys.test.ts`, 2 failed of 4 on e7950ae7 (the view holds none of the six; no record of where). The two that pass are the ground: the map names each of the six on one key, and the cue's own row names none.
+
+THE FILE OF pipeline/lib THIS ROW NEEDS, NOT YET OPENED: `pipeline/lib/build.mjs` (the one file `pipeline/data.mjs` calls to make the data; `pipeline/tests/cuenumbers.test.mjs` l.22 says the view is made by "the reader as the build calls it": a cue for a card, a column of its row for a field). `pipeline/cue-numbers.where.tsv` reads a pattern over a column of the cue's own row alone, so the map's words must be given to the reader where the build calls it. I open that one file after this record stands at origin (pb76 (3)). If the call does not stand in it, I stop and name the path to the lead. NOT opened: nocomment.mjs, soundtriggers.mjs, the scratch copy of the sweep. Free 2948 MB.
+
 ## O3293: the Ogre's maul whirl B019 is told by a moment of its own, the data's half (Dec 12, 2026, 12:17 AM MT)
 
 Row O3293 of the keeper (the lead's bb92 (1); the bosses' builder's ask of Dec 11, 11:52 PM MT; floor reader 5's red `tests/lands/la1/maul-whirl-second-tell.test.ts`, not in my store). Branch `agent/pipeline_builder-o3293-whirl`, over O3297's head 64192e43 (the stack: O3277, O3278, O3281, O3297, this).
