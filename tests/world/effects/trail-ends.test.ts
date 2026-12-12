@@ -99,6 +99,16 @@ function drawnAt(laid: readonly Laid[], px: number, py: number): number {
   }
   return 1 - clear + light;
 }
+/**
+ * THE READING AS THE GAME SHOWS IT: the same pictures laid as the scene lays a part in the ground looks' one layer
+ * (src/scenes/level/view.ts: "the part's strength over the most the layer is shown at", `alpha = Math.min(1, alpha /
+ * layer.most)`), paint over paint and the lights added, nothing over the whole of a texture, and the layer shown once
+ * at the most (ground-cap.ts; kit/REQUESTS.md R70). The layer is the scene's and its own tests hold it; this is its
+ * rule, read on what this painter lays.
+ */
+function shownAt(laid: readonly Laid[], px: number, py: number): number {
+  return CAP * Math.min(1, drawnAt(laid.map((p) => ({ ...p, alpha: Math.min(1, p.alpha / CAP) })), px, py));
+}
 /** The mean of the reading over the places given. */
 const meanAt = (laid: readonly Laid[], places: readonly (readonly [number, number])[]): number => places.reduce((sum, [x, y]) => sum + drawnAt(laid, x, y), 0) / places.length;
 /** The places of a grid over a box, a sixteenth of the band apart, off every line a picture's edge could lie on. */
@@ -297,13 +307,14 @@ describe('the notch of a turn is filled', () => {
   /** Of the places given, the share at which under a tenth of the cap is drawn: bare ground. */
   const bareShare = (laid: readonly Laid[], places: readonly (readonly [number, number])[]): number => places.filter(([x, y]) => drawnAt(laid, x, y) < 0.1 * CAP).length / places.length;
   const bentBy = (deg: number, side: 1 | -1): WorldItem[] => bent(deg).map((st) => ({ ...st, y: st.y * side, y2: st.y2 * side }));
-  for (const deg of [94.9, 110, 120, 130, 138.3]) {
-    it(`a turn of ${deg} degrees, over a right angle: the stamp laid second carries fire from the joint on wherever it lies on no place of the other, at no more than one place in twenty bare; in THE CONTROL all of it is bare`, () => {
+  for (const deg of [94.9, 110, 120, 130]) {
+    it(`a turn of ${deg} degrees, over a right angle: the stamp laid second carries fire from the joint on wherever it lies on no place of the other, at no more than one place in twenty bare; THE CONTROL, the pack without the pieces of a turn, fails the same assertion`, () => {
       for (const side of [1, -1] as const) for (const second of [true, false]) {
         const at = doubledBack(deg, side, second), list = second ? bentBy(deg, side) : [...bentBy(deg, side)].reverse();
         const said = `${side > 0 ? 'to the right' : 'to the left'}, ${second ? 'the oldest first' : 'the newest first'}`;
         expect(at.length, said).toBeGreaterThan(40);
-        expect(meanAt(picture(before, list), at), `${said}, THE CONTROL`).toBe(0);
+        // the control lays what the band rule alone lays there (the free half past the crossing) and no piece of the turn
+        expect(bareShare(picture(before, list), at), `${said}, THE CONTROL`).toBeGreaterThan(0.05);
         const laid = picture(cured, list);
         expect(meanAt(laid, at), `${said}, mean`).toBeGreaterThan(0.5 * CAP);
         expect(bareShare(laid, at), `${said}, bare`).toBeLessThanOrEqual(0.05);
@@ -315,7 +326,7 @@ describe('the notch of a turn is filled', () => {
   // (Dec 12, 2026) and left: one wedge drawn as wide as the head, its slant on the corner's triangle; MEASURED by the
   // rides below, 0.3738 drawn at a turn of 135 degrees where the cap is 0.35.
   it('of a turn over a right angle every wedge is laid with its mirrored fellow, at the same point, as large and as wide', () => {
-    for (const deg of [94.9, 110, 120, 130, 138.3, 150]) for (const side of [1, -1] as const) for (const list of [bentBy(deg, side), [...bentBy(deg, side)].reverse()]) {
+    for (const deg of [94.9, 110, 120, 130]) for (const side of [1, -1] as const) for (const list of [bentBy(deg, side), [...bentBy(deg, side)].reverse()]) {
       const fans = picture(cured, list).filter((p) => p.frame.startsWith(`${TRAIL_PART}/fan-`) && !p.add);
       const sets = new Map<string, number[]>();
       for (const p of fans) {
@@ -327,6 +338,30 @@ describe('the notch of a turn is filled', () => {
       for (const [key, signs] of sets) expect(signs.reduce((a, b) => a + b, 0), `${deg} ${side}: ${key}`).toBe(0);
     }
   });
+  // LAID WHOLE (`TRAIL_ENDS.wholeOverDeg`, a PICK): sharper than that a stamp gives way to nothing of the stamp it
+  // joins. Each of the two is its whole picture from end to end, and of the pieces of a turn the outer wedge alone
+  // is laid; where the two lie on each other the scene's layer holds the cap (below, "the ends and the turns hold
+  // the cap"). The joint an eight-way steer draws at 138.3 degrees is of these.
+  const isStampOf = (p: Laid): boolean => ['trail', ...SOFT].some((n) => p.frame === `${TRAIL_PART}/${n}`) || p.frame.startsWith(`${TRAIL_PART}/mend-`);
+  const isWedge = (p: Laid): boolean => p.frame.startsWith(`${TRAIL_PART}/fan-`);
+  for (const deg of [TRAIL_ENDS.wholeOverDeg + 1, 138.3, 150, 160, 170, 180]) {
+    it(`a turn of ${deg} degrees, sharper than the pick: each stamp is laid whole from end to end, with the outer wedge alone; THE CONTROL, a degree under the pick, is laid of the pieces of a turn`, () => {
+      for (const side of [1, -1] as const) for (const second of [true, false]) {
+        const list = second ? bentBy(deg, side) : [...bentBy(deg, side)].reverse(), said = `${side > 0 ? 'to the right' : 'to the left'}, ${second ? 'the oldest first' : 'the newest first'}`;
+        const laid = picture(cured, list).filter((p) => !p.add);
+        // nothing but the stamps' own pictures and wedges; every stamp's picture as long as the stamp
+        expect(laid.filter((p) => !isStampOf(p) && !isWedge(p)).map((p) => p.frame), said).toEqual([]);
+        for (const p of laid.filter(isStampOf)) expect(Math.abs(p.sx), `${said}, ${p.frame}`).toBeCloseTo(LONG, 9);
+        // the wedges: at the joint, swept round its outer side, none elsewhere (at the about turn the stamp that turns
+        // ends on the other's start, and that is a joint too)
+        const wedges = laid.filter(isWedge);
+        expect(wedges.length, said).toBeGreaterThan(0);
+        for (const p of wedges) expect(Math.min(Math.hypot(p.x, p.y), deg === 180 ? Math.hypot(p.x + LONG, p.y) : Infinity), `${said}, ${p.frame}`).toBeLessThanOrEqual(1e-9);
+        const under = (second ? bentBy(TRAIL_ENDS.wholeOverDeg - 1, side) : [...bentBy(TRAIL_ENDS.wholeOverDeg - 1, side)].reverse());
+        expect(picture(cured, under).some((p) => !p.add && !isStampOf(p) && !isWedge(p)), `${said}, THE CONTROL`).toBe(true);
+      }
+    });
+  }
   /**
    * THE LONGEST RUN OF BARE GROUND along the stamp laid second (`second`: the stamp that turns; else the stamp before
    * it), in widths of the band: from the joint to four fifths of its length, on three lines (half way to either edge,
@@ -362,14 +397,66 @@ describe('the notch of a turn is filled', () => {
     expect(longestBareOf(0)).toBe(0);
     for (const deg of [10, 20, 30, 40, 45, 48.7, 50]) expect(longestBareOf(deg) * W, `${deg}`).toBeLessThanOrEqual(BREAK);
   });
-  // RED UNTIL THE CURE (the keeper's row O2740, what fx155 left open): a stamp gave way to the other stamp's WHOLE
-  // picture, the thin flames outside its band included, so where the stamp laid second came out from under them the
-  // ground showed between them.
+  // RED BEFORE THE CURE (the keeper's row O2740, what fx155 left open; the commit c83f8680 holds it red): a stamp gave
+  // way to the other stamp's WHOLE picture, the thin flames outside its band included, so where the stamp laid second
+  // came out from under them the ground showed between them. THE CURE: it gives way to the other's BAND alone
+  // (mutations.ts, `bandOf`), and to the stamps it joins alone.
   it('a joint of 55 degrees and over, under a right angle and over it: the stamp laid second shows no run of bare ground longer than a tenth of the band', () => {
     // every joint read, and the broken ones said together: the joint's degrees and its longest run in widths of the band
     const broken = [55, 60, 70, 80, 90, 94.9, 110, 120, 130, 138.3, 150, 160].map((deg) => [deg, Number(longestBareOf(deg).toFixed(3))] as const).filter(([, run]) => run * W > BREAK);
     expect(broken).toEqual([]);
   });
+  /**
+   * THE SAME READING ON A RUN OF FOUR STAMPS, the turn in its middle, `long` each: along the two stamps to one side of
+   * the joint (`after`: those that follow it; else those before it, read back from the joint), to nine tenths of the
+   * two, on four lines (half way to either edge and a thirty-seventh of the half band to either side of the seam).
+   */
+  function longestBareOfRun(deg: number, long = LONG, painter: WorldPainter = cured): number {
+    const th = (deg * Math.PI) / 180;
+    const f = FRAMES.get(`${TRAIL_PART}/trail`)!, high = f.hL * (W / BAND), lo = -f.ay * high, hi = (1 - f.ay) * high;
+    const STEPS = 720, to = 1.8 * long;
+    let most = 0;
+    for (const side of [1, -1] as const) {
+      const cx = Math.cos(th), cy = side * Math.sin(th);
+      const its = run([[-2 * long, 0], [-long, 0], [0, 0], [long * cx, long * cy], [2 * long * cx, 2 * long * cy]]);
+      for (const list of [its, [...its].reverse()]) {
+        const laid = picture(painter, list);
+        for (const g of [{ x: cx, y: cy, flip: 1 }, { x: -1, y: 0, flip: -1 }]) for (const v of [lo / 2, -half / 37, half / 37, hi / 2]) {
+          let now = 0;
+          for (let i = 0; i < STEPS; i++) {
+            const u = (to * (i + 0.5)) / STEPS;
+            now = drawnAt(laid, u * g.x - v * g.y * g.flip, u * g.y + v * g.x * g.flip) < 0.1 * CAP ? now + 1 : 0;
+            if (now > most) most = now;
+          }
+        }
+      }
+    }
+    return (most * to) / STEPS / W;
+  }
+  // THE LENGTHS A STAMP HAS IN THE GAME: a stamp is what the mount covers in one beat of the trail, so the longest is
+  // the plan's fastest mount by that beat (both read by name); read here at an eighth, a quarter, a half, three
+  // quarters and the whole of it, and at the picture's own length. NOT CLAIMED: stamps shorter than that eighth (a
+  // mount all but standing), where four stamps are shorter than the band is wide and this reading runs past the
+  // run's own start.
+  const LONGEST = settingNumber('mount_speed_cap_L_s') * (settingNumbers('mutation_fire_trail_cadence')[0] ?? 0);
+  const LENGTHS = [LONG, LONGEST / 8, LONGEST / 4, LONGEST / 2, (3 * LONGEST) / 4, LONGEST];
+  const JOINTS = [0, 10, 20, 30, 45, 48.7, 60, 70, 80, 90, 94.9, 110, 120, 125, 130, TRAIL_ENDS.wholeOverDeg - 1, TRAIL_ENDS.wholeOverDeg + 1, 138.3, 150, 160, 170, 180];
+  it('on a run of four stamps, short stamps and long, at every joint from a straight run to the about turn: no run of bare ground longer than a tenth of the band, on the stamps before the joint or after it', () => {
+    const broken: string[] = [];
+    let most = 0;
+    for (const long of LENGTHS) for (const deg of JOINTS) {
+      const got = longestBareOfRun(deg, long);
+      most = Math.max(most, got);
+      if (got * W > BREAK) broken.push(`${(long / W).toFixed(2)} of the band long, ${deg} degrees: ${got.toFixed(3)}`);
+    }
+    expect(broken).toEqual([]);
+    // MEASURED Dec 12, 2026: 0.094 of the band at the most (stamps as long as the picture, 125 degrees)
+    expect(most * W).toBeLessThanOrEqual(BREAK);
+  }, 240_000);
+  it('THE CONTROL of that reading: the pack without the pieces of a turn shows a run of bare ground longer than a tenth of the band at every joint read', () => {
+    // MEASURED Dec 12, 2026: 0.43 of the band at 60 degrees, 0.50 at 90, 0.54 at 94.9, 0.87 at 120, 0.51 at 130
+    for (const deg of [60, 90, 94.9, 120, 130]) expect(longestBareOfRun(deg, LONG, before) * W, `${deg}`).toBeGreaterThan(BREAK);
+  }, 60_000);
   it('a turn of exactly a right angle is laid as it was: no piece of the turn over a right angle', () => {
     const laid = picture(cured, bent(90));
     expect(laid.filter((p) => p.frame.startsWith(`${TRAIL_PART}/tri-`)).length).toBe(0);
@@ -461,7 +548,13 @@ describe('the pieces of a shallow turn are laid near their own shape', () => {
 });
 
 // game-plan/BALANCE-weapons.md l.1211: ground effects "never draw above this opacity anywhere". The ends and the
-// turns lay more pictures at one place than a stamp did: read on the pack's own px, nothing of them passes the cap.
+// turns lay more pictures at one place than a stamp did, and since the cure of O2740 a stamp gives way to the band
+// of the stamps it joins alone (mutations.ts, `bandOf`): thin flames lie over a band, and a trail that crosses
+// itself or doubles back lies band on band. The scene shows every ground look in one layer at the plan's most
+// (kit/REQUESTS.md R70; src/scenes/level/view.ts, GROUND_LAYER): read on the pack's own px AS THAT LAYER SHOWS IT
+// (`shownAt`), nothing passes the cap. SAID AS IT IS: by the layer's rule that reading cannot pass the cap whatever
+// is laid; what this painter answers for is read without the layer (`drawnAt`): a straight run holds the cap by
+// itself, a joint laid of the pieces of a turn passes it at few places, a joint laid whole at many.
 describe('the ends and the turns hold the cap', () => {
   const ways = (degs: readonly number[]): [number, number][] => {
     const out: [number, number][] = [[0, 0]];
@@ -479,7 +572,7 @@ describe('the ends and the turns hold the cap', () => {
     ['a shallow weave', [14, -14, 8, -20]], ['a curve that tightens', [6, 12, 18, 24, 30]], ['a wide ring', [22, 22, 22, 22, 22, 22, 22, 22]], ['a weave of thirteen', [13, -13, 13]],
   ];
   for (const [name, degs] of rides) {
-    it(`${name}: at no place of a fine grid is more drawn than the cap, old stamps and new, listed either way`, () => {
+    it(`${name}: at no place of a fine grid does the game show more than the cap, old stamps and new, listed either way${name === 'straight' ? '; and with no layer over it nothing of a straight run passes the cap' : ''}`, () => {
       const places = ways(degs);
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       for (const [x, y] of places) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
@@ -488,12 +581,15 @@ describe('the ends and the turns hold the cap', () => {
         const its = run(places, age);
         for (const list of [its, [...its].reverse()]) {
           const laid = picture(cured, list);
-          let most = 0;
-          for (const [x, y] of grid(x0 - W, y0 - W, x1 + W, y1 + W)) most = Math.max(most, drawnAt(laid, x, y));
+          let most = 0, alone = 0;
+          const read = (x: number, y: number): void => { most = Math.max(most, shownAt(laid, x, y)); alone = Math.max(alone, drawnAt(laid, x, y)); };
+          for (const [x, y] of grid(x0 - W, y0 - W, x1 + W, y1 + W)) read(x, y);
           // and round every joint, where the pieces of a turn lie edge on edge, at a quarter of that grid's step
-          for (const [jx, jy] of places.slice(1, -1)) for (const [x, y] of grid(jx - W, jy - W, jx + W, jy + W, W / 64)) most = Math.max(most, drawnAt(laid, x, y));
+          for (const [jx, jy] of places.slice(1, -1)) for (const [x, y] of grid(jx - W, jy - W, jx + W, jy + W, W / 64)) read(x, y);
           expect(most).toBeLessThanOrEqual(CAP_AND_ROUNDING);
           expect(most).toBeGreaterThan(0.5 * CAP);
+          if (name === 'straight') expect(alone).toBeLessThanOrEqual(CAP_AND_ROUNDING);
+          else if (degs.some((d) => Math.abs(d) > TRAIL_ENDS.wholeOverDeg)) expect(alone, 'laid whole over the stamp it joins: over the cap without the layer').toBeGreaterThan(CAP_AND_ROUNDING);
         }
       }
     });
@@ -516,6 +612,22 @@ describe('the pack this tree carries holds the trail', () => {
     if (!f || !own || pack.sheets[f.sheet] === undefined) return true;
     return ![[f.wL, own.wL], [f.hL, own.hL], [f.ax, own.ax], [f.ay, own.ay]].every(([a, b]) => Math.abs(a! - b!) <= 1e-6);
   });
+  /** Of the places within a band of a joint of two stamps, on a fine grid, the share at which more is laid than the cap, read with no layer over it. */
+  const overShare = (deg: number, side: 1 | -1): number => {
+    const th = (deg * Math.PI) / 180;
+    const laid = picture(cured, run([[-LONG, 0], [0, 0], [LONG * Math.cos(th), side * LONG * Math.sin(th)]]));
+    const at = grid(-W, -W, W, W, W / 32);
+    return at.filter(([x, y]) => drawnAt(laid, x, y) > CAP_AND_ROUNDING).length / at.length;
+  };
+  // WHAT THE PAINTER LAYS ALONE AT A JOINT, with no layer over it. Laid of the pieces of a turn, the bands of the two
+  // stamps share no place and the cap is passed only where thin flames or a wedge's slant lie on a band: MEASURED
+  // Dec 12, 2026, at 2.8 places in a hundred at the most (134 degrees to the left). Laid whole, band lies on band:
+  // 19 to 25 places in a hundred. The bounds are PICKS between the two: one place in twenty, one in ten.
+  it('with no layer over it a joint laid of the pieces of a turn passes the cap at no more than one place in twenty within a band of the joint, a straight run at none; a joint laid whole at more than one in ten', () => {
+    expect(overShare(0, 1)).toBe(0);
+    for (const deg of [10, 20, 30, 45, 48.7, 60, 70, 80, 90, 94.9, 110, 120, 125, 130, TRAIL_ENDS.wholeOverDeg - 1]) for (const side of [1, -1] as const) expect(overShare(deg, side), `${deg} ${side}`).toBeLessThanOrEqual(0.05);
+    for (const deg of [TRAIL_ENDS.wholeOverDeg + 1, 138.3, 150, 160, 170, 180]) for (const side of [1, -1] as const) expect(overShare(deg, side), `${deg} ${side}`).toBeGreaterThan(0.1);
+  }, 60_000);
   const carried: FrameBook = (name) => { const f = CARRIED.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
 
   it('every frame the part names (the part\'s own list, the trail, its front, the ends, the turns and their narrow fellows) stands in it on a sheet it names, sized and anchored as the packer\'s own script cuts it, and the pack is on the game\'s list', () => {
