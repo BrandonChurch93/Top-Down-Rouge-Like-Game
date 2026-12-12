@@ -33,6 +33,11 @@
 //   shorter way for a true circle's part: all the met slices that follow one another." "A run of slices the
 //   cutter does not meet: one true sector." "A piece that is no true circle has no sector of its own".
 //   SLICE_MOST: "A slice of a round piece is no wider than this" (an eighth of half a turn).
+//   bands: "Gives false where the cutter meets none, or the radii are no rising lengths: the caller lays the
+//   pieces as they came." "between each radius of `radii` and the next (rising; the first may be 0)".
+//   bandsOf: "null for a sink that cuts nothing. The pieces go to the sink under every cut, less all that cuts
+//   between, by this sink's own lengths; `wash`: through that sink's `wash` where it has one. Laid over their
+//   neighbours as `cutSink` lays a piece: a wash and a piece at full strength are, a translucent one is not."
 //   holeOf: "The hole of an item, or null where it has none that cuts: no word, a hole with no length or no
 //   width ..., or numbers that are no numbers". Hole: "its middle, the way of its length, half its length and
 //   half its width"; the contract's hole: `size` half its width, `size2` half its length, `angle` its way.
@@ -42,9 +47,9 @@
 // the square asked, and LEAST, an area under which a piece is nothing; the place, the sizes and the turn of
 // the triangle and the box of row 2 (AT), and HAIR, the digits a sum of areas is held to.
 import { describe, expect, it } from 'vitest';
-import { allOf, area, boxHole, cutParts, holeOf, keepOf, lessOf, minus, partIn, side, type Cutter, type Poly } from '../../../src/world/marks/hole';
+import { allOf, area, bandsOf, boxHole, cutParts, cutSink, holeOf, keepOf, lessOf, minus, partIn, side, type Cutter, type Poly } from '../../../src/world/marks/hole';
 import type { Lay } from '../../../src/world/marks/shapes';
-import type { WorldItem } from '../../../src/contracts/world';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 
 /** The square from 0, 0 to 1, 1, its corners in order round it. */
 const SQUARE: Poly = [0, 0, 1, 0, 1, 1, 0, 1];
@@ -666,5 +671,123 @@ describe('row 10 of the sweep of hole.ts: the shorter way of a cutter for a part
     const plain = lessOf([[-1, 0, -(X + R / 2)]]);
     expect(cutParts(c, TOL, 'disc', X, Y, R, R * 0.75, 0)).toEqual(cutParts(plain, TOL, 'disc', X, Y, R, R * 0.75, 0));
     expect(asked).toHaveLength(0);
+  });
+});
+
+describe('row 11 of the sweep of hole.ts: a cone\'s pieces laid through a sink that cuts, as one cut', () => {
+  type Call = { way: 'add' | 'wash'; words: unknown[] };
+  /** A sink of the test's own that writes down what is laid through it; with a wash of its own, or with none. */
+  const written = (withWash: boolean): { sink: WorldSink; calls: Call[] } => {
+    const calls: Call[] = [];
+    const sink: Record<string, unknown> = {
+      add: (...words: unknown[]) => { calls.push({ way: 'add', words }); },
+      picture: () => { throw new Error('a cone lays no picture'); },
+    };
+    if (withWash) sink['wash'] = (...words: unknown[]) => { calls.push({ way: 'wash', words }); };
+    return { sink: sink as unknown as WorldSink, calls };
+  };
+  /** The test's own cone and cut: about X, Y towards its right, and all of the ground from 0.3 to the right of its middle on is taken. */
+  const X = 3;
+  const Y = -2;
+  const HALF = 0.5;
+  const RADII = [0.2, 0.6, 1];
+  const TOL = 0.01;
+  const LAP = 0.02;
+  const MOST = 0.05;
+  const COLOUR = 0x123456;
+  const taking = (from: number): Cutter => lessOf([[-1, 0, -(X + from)]]);
+  /** What a cone laid through a cut sink writes: the sink's lap, the strength, through the wash or not, the under sink with a wash or none. */
+  const cone = (lap: number, alpha: number, wash: boolean, withWash: boolean, radii: readonly number[] = RADII): { met: boolean; calls: Call[] } => {
+    const { sink, calls } = written(withWash);
+    const bands = bandsOf(cutSink(sink, taking(0.3), TOL, lap, lap > 0 ? MOST : 0), COLOUR, alpha, wash);
+    if (!bands) throw new Error('a sink that cuts gave no way to lay a cone');
+    return { met: bands(X, Y, 0, HALF, radii), calls };
+  };
+  /** The ground the straight pieces written cover, each as it is laid. */
+  const straightOf = (calls: Call[]): number =>
+    calls.filter((c) => c.words[0] === 'tri' || c.words[0] === 'box').reduce((sum, c) => sum + Math.abs((c.words[3] as number) * (c.words[4] as number)) * (c.words[0] === 'tri' ? 0.5 : 1), 0);
+
+  it('a sink that cuts nothing has no way to lay a cone as one cut', () => {
+    expect(bandsOf(written(true).sink, COLOUR, 1)).toBeNull();
+    expect(bandsOf(written(false).sink, COLOUR, 0.5, true)).toBeNull();
+  });
+
+  it('rising radii that the cutter meets are laid, in the colour and at the strength asked: two radii, three, the first at nothing', () => {
+    for (const radii of [RADII, [0.2, 1], [0, 0.5, 1], [0, 0.45]]) {
+      const { met, calls } = cone(0, 0.5, false, true, radii);
+      expect(met, `${radii}`).toBe(true);
+      expect(calls.length, `${radii}`).toBeGreaterThan(0);
+      for (const c of calls) {
+        expect(c.way).toBe('add');
+        expect([c.words[6], c.words[7]]).toEqual([COLOUR, 0.5]);
+      }
+    }
+  });
+
+  it('radii that are no rising lengths give false and lay nothing', () => {
+    const none: (readonly number[])[] = [[], [1], [-0.5, 1], [0, 1, 1], [0, 1, 0.5], [0.2, 0.6, 0.6], [1, 0.2], [Number.NaN, 1], [0, Number.NaN], [0.2, Number.NaN, 1], [0, 0]];
+    for (const radii of none) {
+      const { met, calls } = cone(0, 1, false, true, radii);
+      expect(met, `[${radii}]`).toBe(false);
+      expect(calls, `[${radii}]`).toEqual([]);
+    }
+  });
+
+  it('a cone the cutter does not meet gives false and lays nothing', () => {
+    const { sink, calls } = written(true);
+    const bands = bandsOf(cutSink(sink, taking(1.5), TOL, LAP, MOST), COLOUR, 1)!;
+    expect(bands(X, Y, 0, HALF, RADII)).toBe(false);
+    expect(calls).toEqual([]);
+  });
+
+  it('a translucent cone lies beside its neighbours: number for number what a sink with no lap lays', () => {
+    const lapped = cone(LAP, 0.5, false, true);
+    expect(lapped.met).toBe(true);
+    expect(lapped.calls).toEqual(cone(0, 0.5, false, true).calls);
+    // And so where a wash is asked of a sink under the cut that has none.
+    expect(cone(LAP, 0.5, true, false).calls).toEqual(cone(0, 0.5, false, false).calls);
+  });
+
+  it('a cone at full strength is laid over its neighbours: its straight pieces cover more than those laid side by side, its true sectors are the same', () => {
+    const side = cone(0, 1, false, true).calls;
+    const over = cone(LAP, 1, false, true).calls;
+    expect(over.map((c) => [c.way, c.words[0]])).toEqual(side.map((c) => [c.way, c.words[0]]));
+    expect(over.filter((c) => c.words[0] === 'sector')).toEqual(side.filter((c) => c.words[0] === 'sector'));
+    expect(straightOf(side)).toBeGreaterThan(0);
+    expect(straightOf(over)).toBeGreaterThan(straightOf(side) * 1.01);
+  });
+
+  it('a wash goes through the wash of the sink under the cut, laid over its neighbours whatever its strength', () => {
+    const washed = cone(LAP, 0.5, true, true).calls;
+    const full = cone(LAP, 1, false, true).calls;
+    expect(washed.length).toBeGreaterThan(0);
+    for (const c of washed) expect(c.way).toBe('wash');
+    expect(washed.map((c) => c.words.map((w, i) => (i === 7 ? 1 : w)))).toEqual(full.map((c) => c.words));
+    for (const c of washed) expect(c.words[7]).toBe(0.5);
+  });
+
+  it('a sink that cuts stood on one that cuts: the pieces go to the sink under both, less what either takes, by the upper one\'s lengths', () => {
+    const upper = lessOf([[0, -1, -(Y - 0.05)]]);
+    const two = written(true);
+    const one = written(true);
+    const stacked = bandsOf(cutSink(cutSink(two.sink, taking(0.3), 0.5, 0, 0), upper, TOL, LAP, MOST), COLOUR, 1)!;
+    const together = bandsOf(cutSink(one.sink, allOf([upper, taking(0.3)]), TOL, LAP, MOST), COLOUR, 1)!;
+    expect(stacked(X, Y, 0, HALF, RADII)).toBe(true);
+    expect(together(X, Y, 0, HALF, RADII)).toBe(true);
+    expect(two.calls.length).toBeGreaterThan(0);
+    expect(two.calls).toEqual(one.calls);
+    // Less what either takes: no corner of a straight piece stands in either's ground by more than the lap moves it.
+    for (const c of two.calls) {
+      if (c.words[0] !== 'tri' && c.words[0] !== 'box') continue;
+      const [shape, x, y, sx, sy, rot] = c.words as [string, number, number, number, number, number];
+      for (const [cx, cy] of cornersOf(shape, x, y, sx, sy, rot)) {
+        expect(cx).toBeLessThan(X + 0.3 + MOST * 2);
+        expect(cy).toBeLessThan(Y - 0.05 + MOST * 2);
+      }
+    }
+    // The lower cut alone leaves ground above the upper one's line.
+    const alone = cone(LAP, 1, false, true).calls.filter((c) => c.words[0] === 'tri' || c.words[0] === 'box');
+    const high = alone.flatMap((c) => cornersOf(c.words[0] as string, c.words[1] as number, c.words[2] as number, c.words[3] as number, c.words[4] as number, c.words[5] as number)).map(([, cy]) => cy);
+    expect(Math.max(...high)).toBeGreaterThan(Y + 0.1);
   });
 });
