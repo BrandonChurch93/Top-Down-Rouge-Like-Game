@@ -69,6 +69,21 @@
 //    tick fewer, none, a blow far off that ends during the shove or no blow; with a few more, a way, that
 //    blow or none.
 //
+// 7. A SHAPE THAT HURTS ON NO TICK FORBIDS NO GROUND (blowsOf: a shape hurts "from `from` up to and not on
+//    `to`"; one whose end is its first tick hurts on none and is left out). Sweep 12's change let such a
+//    shape in (`!(to > from)` to `>=`): it struck him on no tick, but its ground, grown by half
+//    boss_safe_gap_L, was forbidden to his stand all the same, and a knight who stood by a clear place was
+//    told none. Every older scene laid its blows with a tick or more. The scenes: a knight who needs no
+//    ride and has the reach for none; a shape over him whose end is its first tick, a tick before the
+//    strike: a way, as with no shape; the same shape with that one tick: none.
+//
+// 8. THE STRIKE'S OWN TICK (blowsOf: "It hurts on no tick after the lock and up to the strike"). NO CHANGE
+//    OF A SWEEP: laid beside clause 7, where I first read the sweep's column on that line as its middle
+//    part (`from > strike`). The line was drawn once, so that part was never changed by the tool; laid by
+//    hand to `>=` it turns this scene red and no other of this file (MEASURED; the lists were not run with
+//    it). The scenes: the same knight under a blow of one tick; begun the tick before the strike or on the
+//    strike's own tick, none; begun the tick after it, a way, as with no blow.
+//
 // No number of the game is typed: every size is a share of the reach, of the knight's hurt circle, of the
 // boss's body or of a width of the settings. The angles are the test's own, off the axes so that both parts
 // of every place count.
@@ -326,6 +341,56 @@ describe("the reach of a knight shoved out of the boss's body (ENEMIES-bosses.md
       expect(lay(fewest - 1, 'a blow that ends as he is shoved').way, `turn ${turn}`).toBe(false);
       expect(lay(fewest + FEW, 'no blow').way, `turn ${turn}`).toBe(true);
       expect(lay(fewest + FEW, 'a blow that ends as he is shoved').way, `turn ${turn}`).toBe(true);
+    }
+  });
+});
+
+describe("a shape that hurts on no tick (ENEMIES-bosses.md l.144; blowsOf, \"from `from` up to and not on `to`\"; sweep 12 of O3041)", () => {
+  it('a knight who needs no ride and has the reach for none, a shape over him a tick before the strike: one whose end is its first tick forbids him nothing, he has a way as with no shape; the same shape with that one tick refuses him', () => {
+    for (const turn of ANGLES) {
+      const lay = (which: 'no shape' | 'a shape of no tick' | 'the same shape for one tick'): boolean => {
+        const s = scene((ring) => at(ring, turn + TURN / 2, ring.r / 2));
+        const middle = at(s.ring, turn, s.ring.r / 4);
+        const mark: Shape = { kind: 'circle', x: middle.x, y: middle.y, r: s.fromDamage };
+        // He stands outside the mark, nearer the nearest clear place than his pivot must come to it: no ride is owed.
+        const knight = at(middle, turn + TURN / 2 + 1 / 7, s.fromDamage * 2 + s.half / 2);
+        const tellS = s.margin + (FEW + 1 / 2) / s.f.data.stepHz;
+        const strike = s.now + s.f.ctx.ticks(tellS);
+        // The shape begins after he could set out and before the strike: it is read by its ticks.
+        expect(strike - 1, which).toBeGreaterThan(s.now + 1);
+        const on: HazardShape = { kind: 'circle', x: knight.x, y: knight.y, r: s.hurt };
+        if (which === 'a shape of no tick') blow(s, on, strike - 1, strike - 1);
+        if (which === 'the same shape for one tick') blow(s, on, strike - 1, strike);
+        return FRAME.wayOut(s.f.state, s.f.ctx, s.fight, knight, tellS, [mark]);
+      };
+      expect(lay('no shape'), `turn ${turn}`).toBe(true);
+      expect(lay('a shape of no tick'), `turn ${turn}`).toBe(true);
+      expect(lay('the same shape for one tick'), `turn ${turn}`).toBe(false);
+    }
+  });
+});
+
+describe("a blow that first hurts on the strike's own tick (ENEMIES-bosses.md l.144; blowsOf, \"up to the strike\"; laid beside sweep 12 of O3041)", () => {
+  it('a knight who needs no ride and stands under a blow of one tick: begun the tick before the strike or on the strike\'s own tick he has no way; begun the tick after it he has one, as with no blow', () => {
+    for (const turn of ANGLES) {
+      const lay = (which: 'no blow' | 'the tick before the strike' | 'on the strike\'s tick' | 'the tick after the strike'): boolean => {
+        const s = scene((ring) => at(ring, turn + TURN / 2, ring.r / 2));
+        const middle = at(s.ring, turn, s.ring.r / 4);
+        const mark: Shape = { kind: 'circle', x: middle.x, y: middle.y, r: s.fromDamage };
+        // He stands outside the mark, nearer the nearest clear place than his pivot must come to it: no ride is owed.
+        const knight = at(middle, turn + TURN / 2 + 1 / 7, s.fromDamage * 2 + s.half / 2);
+        const tellS = s.margin + (FEW + 1 / 2) / s.f.data.stepHz;
+        const strike = s.now + s.f.ctx.ticks(tellS);
+        const on: HazardShape = { kind: 'circle', x: knight.x, y: knight.y, r: s.hurt };
+        if (which === 'the tick before the strike') blow(s, on, strike - 1, strike);
+        if (which === 'on the strike\'s tick') blow(s, on, strike, strike + 1);
+        if (which === 'the tick after the strike') blow(s, on, strike + 1, strike + 1 + 1);
+        return FRAME.wayOut(s.f.state, s.f.ctx, s.fight, knight, tellS, [mark]);
+      };
+      expect(lay('no blow'), `turn ${turn}`).toBe(true);
+      expect(lay('the tick before the strike'), `turn ${turn}`).toBe(false);
+      expect(lay('on the strike\'s tick'), `turn ${turn}`).toBe(false);
+      expect(lay('the tick after the strike'), `turn ${turn}`).toBe(true);
     }
   });
 });

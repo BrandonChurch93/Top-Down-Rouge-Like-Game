@@ -101,7 +101,120 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
-## J2: O3041, SWEEP 11, THE LINES BOTH BOSSES RUN: 41 CHANGES, 32 CAUGHT, 9 STOOD: 2 HELD NOW BY TESTS (THE INNER EDGE OF THE WARCRY'S BAND; WHOSE NAME THE OPENING'S BONUS IS READ BY), 3 EQUALITIES, 4 CHANGE NOTHING BY READING (the lead's br192 and br184, Dec 11, 2026; written 6:05 PM MT, Dec 11, 2026, clock read)
+## J2: O3041, SWEEP 12, THE LINES BOTH BOSSES RUN: 39 CHANGES, 31 CAUGHT, 8 STOOD: 4 HELD NOW BY TESTS (THE SHOWN RING OF A WARNING BEGUN AWAY FROM THE FIELD'S MIDDLE; A SHAPE THAT HURTS ON NO TICK; THE TURN OF A CARRIED GIANT; THE HALF BEHIND THE GIANT HEAVY'S SHIELD), 3 EQUALITIES AND TIES, 1 CHANGES NOTHING BY READING; TWO ROWS OF SWEEP 11 SET RIGHT; ALL 68 THAT STOOD LAID AGAIN (the lead's br192 and br184, Dec 11, 2026; written 7:11 PM MT, Dec 11, 2026, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 92 files (the two
+test files of sweep 11 added); list 2, 262 files. NOT RUN under a change: the slowest files of the folder
+and every test outside `tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept.
+
+SWEEP 12, MEASURED, 6:05:57 to 6:52:12 PM MT, on the tree of 496f7f85: 39 changes drawn by seed 12 from
+the 118 lines the eleven sweeps left (index.ts 37, kit.ts 1, beats.ts 1); CAUGHT 31 (list 1: 30; list 2:
+1, index.ts l.421); STOOD 8, all of index.ts; none hung. After every change the file was put back and
+compared with the kept copy (cmp); at the end the three files the same bytes.
+BESIDE THE RUN, said as the rule asks: no test, no tsc, no build and no edit of the tree; mails (my hand-in
+of sweep 11 to the lead, two facts to the boss builder, the lead's br205, the boss builder's sha, K1's
+rule of 6:47 PM, the keeper's line of 6:54 PM) and ONE git read under the no-fetch flag at 6:51 PM MT
+(`git rev-parse --is-shallow-repository`, K1's ask: false, no shallow file).
+
+A SLIP OF MINE, FOUND AND SET RIGHT IN THIS STRETCH: the tool names a change by line and COLUMN, and on a
+line with the same sign twice I had read four changes of sweeps 11 and 12 as the other sign of the line
+(sweep 11: l.1202, l.1497, both rows set right in their place below; sweep 12: l.1381, l.2367, l.4593,
+caught before this record was written). The first red proofs of three tests of this sweep were made with
+the wrong sign laid by hand; each was made again with the tool's own change, and the scenes mended where
+they had to be (l.1381, a clause more). So that no older row rests on such a reading, ALL 68 CHANGES THAT
+STOOD in the twelve sweeps were laid again exactly as the tool laid them (same file, line, column and
+swap, by `recheck.py`, scratch) and the fifteen sweep files run under each: MEASURED alone, 7:00:08 to
+7:09:23 PM MT: 28 RED, 40 green, no line moved, the files back by cmp after each. The 28 are the 28 this
+record calls held by tests (22 of sweeps 1 to 10, 2 of sweep 11, 4 of sweep 12), each red in a sweep
+file; the 40 are the rows called a fact, an equality, a tie, nothing by reading or no line of the first
+land. I did not set each of the 22 older rows beside the file its own record names: the counts agree, row
+for row is NOT READ. Beside that run: one read of a file of the tree (which showed me a change laid).
+
+THE EIGHT THAT STOOD (lines of `src/sim/boss/index.ts`, the boss builder's file, from 1; the sign changed
+is the one at the tool's column):
+1. l.4593, warning, `ringShownOff: { x: spot.x - state.rider.pos.x, y: spot.y - state.rider.pos.y }`, the
+   SECOND `-` to `+`: HELD NOW BY A TEST. With no prop the shown ring's offset from the knight is nothing;
+   the change made it twice his height on the field, so the camera's aim and, from the next tick, the
+   faint ring stood off him and glided back. It stood because every scene of the lists begins its warning
+   with the knight on the field's middle, where twice nothing is nothing. A PLAYER WOULD MEET IT ON EVERY
+   WARNING if the line were so; it is not: the line as it stands is right, the hole was in the tests. HELD:
+   `tests/sim/boss/giant-sweep-ring-off.test.ts`, 2 tests (both fights of level 1): the knight at three
+   places off both axes, a ring's radius from the field's middle; on the warning's first tick and on
+   every tick of it while he stands the shown spot is his place and the offset nothing, in the bag and in
+   the contract's words. RED with the change (2 of 2; ringshown.test.ts green beside it); green without.
+2. l.1381, blowsOf, `if (!(to > now + 1) || from > strike || !(to > from)) return;`, the LAST `>` to `>=`:
+   HELD NOW BY A TEST. A shape whose end is its first tick hurts on no tick and is left out; the change
+   let it in, and its ground, grown by half `boss_safe_gap_L`, was forbidden to the knight's stand though
+   nothing would strike him there: he was told no way where he had one. HELD: a seventh clause of
+   `tests/sim/boss/giant-sweep-way-out.test.ts`: a knight who needs no ride and has the reach for none; a
+   shape of no tick over him a tick before the strike: a way, as with no shape; the same shape with that
+   one tick: none; three turns. RED with the change (1 of 8); green without.
+   LAID BESIDE IT, no change of a sweep: an eighth clause for the middle part of the same line (`from >
+   strike`), which I had first taken for the change: a blow of one tick over the same knight, begun the
+   tick before the strike or on the strike's own tick, none; begun the tick after, a way. Laid by hand to
+   `>=` the line turns that clause red and no other of the file (MEASURED); the lists were NOT RUN with
+   it, so whether an older test held it too is UNKNOWN.
+3. l.2367, carried, `if (dx !== 0 || dy !== 0) own.face = atan2(dy, dx);`, the SECOND `!==` to `===`: HELD
+   NOW BY A TEST. A LINE OF THE LATER LANDS: in the Keep no rule of the land carries a body. With the
+   change a giant carried straight along y was turned no more, and one the rule held in its place was
+   turned to the way of no movement. It stood because the older scene (land-rule-ask.test.ts) carries the
+   body along x alone and never holds it while carried. HELD: `tests/sim/boss/giant-sweep-carry-turn.
+   test.ts`, 1 test, with a double of the door of its own: carried along x both ways in turn, held,
+   carried off both axes and straight along y both ways, held again; the turn and the shown direction
+   asked each time. RED with the change (1 of 1; land-rule-ask.test.ts 75 of 75 green beside it); green
+   without. (The FIRST `!==` turned about is caught by the older scene: 4 of its 75 red, by hand.)
+4. l.2614, onShield, `const dy = from.y - boss.pos.y;` to `+`: HELD NOW BY A TEST. A LINE OF THE LATER
+   LANDS: the Bulwark Slam is the Giant Heavy's and the Keep has none (ENEMIES-bosses.md l.1210). The
+   change read the half behind the shield from a place twice the giant's height off. It stood because
+   the older scene (giant-heavy.test.ts, "its recovery is open from behind only") stands the giant on the
+   field's middle and aims the slam along x. HELD: `tests/sim/boss/giant-sweep-shield-half.test.ts`, 3
+   tests: the giant at three places off both axes, the slam aimed three ways off both; hits from before
+   it land plain and hits from behind it take `open_bonus_giant`, at three distances, by its own place
+   and its own locked aim. RED with the change (3 of 3; giant-heavy.test.ts 19 of 19 green beside it);
+   green without.
+5. l.456, the pocket's spots, `if (d > reach.r + EDGE || ...) continue;` to `- EDGE`: an equality by its
+   width: a spot within the arithmetic's margin of the reach's edge. No test laid.
+6. l.947, circlesCross, `d > a.r + b.r` to `>=`: an equality, two circles that touch in one point to the
+   last bit. No test laid.
+7. l.3371, the turn round a solid, `own.round = lateral > 0 || (lateral === 0 && ...) ? 1 : -1` , the
+   first `>` to `>=`: a tie. The two differ only where `lateral` is nothing to the last bit AND the
+   solid is met ahead: the way out of the solid at the body's place exactly square to the body's way. By
+   reading, a body that stands clear of a solid and goes square to the way out of it does not meet it
+   ahead (a round solid: the path's nearest point is where it stands; a box: the path runs along the
+   face); it would have to lie in the solid or graze it within the arithmetic's margin. No test laid.
+8. l.1489, ridesTo, `if (out > most && out > 0) {` to `>=`: CHANGES NOTHING, BY READING: at the one value
+   the change adds, the two lines that follow set him where he is (the place times `most / out`, one).
+
+SWEEP 11, TWO ROWS SET RIGHT in their place below (row 4, l.1202: not an equality but nothing by reading,
+the tool's sign was the first `>` of the line; row 6, l.1497: the sign was the second `*`, the verdict
+the same). Sweep 11's counts are so: 2 held by tests, 2 equalities, 5 nothing by reading. No test of
+sweep 11 rested on either row; its two tests are red under the tool's own changes (the 68 above).
+
+MEASURED on this head's tree, alone: `tsc --noEmit` exit 0 (7:10:02 to 7:10:14 PM MT); the fifteen sweep
+files with `giant.test.ts`, `breaker.test.ts`, `giant-heavy.test.ts`, `land-rule-ask.test.ts` and
+`ringshown.test.ts`, 19 files, 181 tests, 180 passed, 0 failed, 1 skipped (ringshown.test.ts, "with the
+switch off": the scene of the other value of RING_SLIDES_OFF_PROPS, skipped by its own `it.runIf`),
+7:10 PM MT; `node tools/skips.mjs --check` exit 0 (153 rows). NOT RUN on this head: the
+whole of `tests/sim/boss` (no merge and no line of src; the head differs from 496f7f85 by three new test
+files, one clause more in a fourth and this record), the whole `npm test`, `npm run build`.
+`src/data/MANIFEST.json` not moved; no stored ride moved; no line of `src/`. Free disk: 3,098 MB.
+
+WHAT A PLAYER SEES: nothing new; tests alone. What the new tests keep from him: a warning whose faint
+ring and camera stand off him wherever he is not on the field's middle; no way told where a shape that
+strikes on no tick lies by; in later lands a carried giant that looks the wrong way and a Giant Heavy
+whose shield guards the wrong half.
+
+THE TWELVE SWEEPS TOGETHER: 487 changes; 418 caught (1 more hung, sweep 5); 68 stood: 28 held now by
+tests (MEASURED again, all 28 red under the tool's own changes), 5 by a fact a test holds, 23 equalities
+and ties, 10 change nothing by reading, 2 no line of the first land's bosses.
+
+WHAT IS LEFT of the lines both bosses run: 79 of 480 lines (index.ts 73, kit.ts 3, beats.ts 3), 151
+changes.
+
+NEXT: sweep 13 with every STOOD row read at its column by a script before a verdict is written; the one
+test of the pose words (O3162) once fe68830f stands in main and the lead names the merge (br205).
+
+## J2: O3041, SWEEP 11, THE LINES BOTH BOSSES RUN: 41 CHANGES, 32 CAUGHT, 9 STOOD: 2 HELD NOW BY TESTS (THE INNER EDGE OF THE WARCRY'S BAND; WHOSE NAME THE OPENING'S BONUS IS READ BY), 2 EQUALITIES, 5 CHANGE NOTHING BY READING (the counts set right in sweep 12's record: first written 3 and 4) (the lead's br192 and br184, Dec 11, 2026; written 6:05 PM MT, Dec 11, 2026, clock read)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 90 files; list 2,
 262 files. NOT RUN under a change: the slowest files of the folder and every test outside
@@ -143,13 +256,18 @@ THE NINE THAT STOOD (lines of `src/sim/boss/index.ts`, the boss builder's file, 
    and breaker.test.ts 28 green beside it); green without.
 3. l.964, lineCrosses, `if (disc < 0) return [];` to `<=`: an equality, a line that touches the circle in
    one point to the last bit. No test laid.
-4. l.1202, the held blows of the way-out check, `b.far(knight) > (b.from - now) * stride` to `>=`: an
-   equality, a knight whose way out of a blow is to the last bit what he rides before it begins. No test
-   laid.
+4. l.1202, the held blows of the way-out check, `hurtsAt(b, now) || (b.from > now && ...)` to `b.from >=
+   now`: CHANGES NOTHING, BY READING. The one case the change adds is a blow whose first tick is the lock's
+   own; such a blow hurts on that tick (a blow is read only where its end lies after its first tick), so
+   the first part of the line has said yes already.
+   (SET RIGHT at 7:11 PM MT, Dec 11, 2026, clock read: this row first named
+   the line's LAST `>`, `b.far(knight) > (b.from - now) * stride`, and called it an equality. I had read
+   the column wrongly; the tool changed the first `>` of the line, column 83. No test laid, as before.)
 5. l.3337, the kept turn round a solid, `firstHit([kept], ..., boss.radius - EDGE)` to `+`: an equality
    by its width: EDGE is the arithmetic's own margin (`1 / (1 << 30)` of a length); the two differ only
    for a body that would pass the kept solid within that margin of touching it. No test laid.
-6. l.1497, ridesTo, `if (mx * mx + my * my <= EDGE * EDGE) return false;` to `mx / mx`: CHANGES NOTHING,
+6. l.1497, ridesTo, `if (mx * mx + my * my <= EDGE * EDGE) return false;` to `my / my` (SET RIGHT at the
+   same reading: I wrote `mx / mx`; the tool changed the second `*`; the verdict is the same): CHANGES NOTHING,
    BY READING. The line is an early stop for a knight who moves no more than the arithmetic's margin a
    tick; without it the walk ends false all the same, when its ticks are spent or sooner on a tick that
    is struck (he comes no nearer by more than that margin a tick).
@@ -184,8 +302,8 @@ WHAT A PLAYER SEES: nothing new; tests alone. What the new tests keep from him: 
 hurts nobody, and an opening's bonus that goes to the wrong body the day one of the two is tuned.
 
 THE ELEVEN SWEEPS TOGETHER: 448 changes; 387 caught (1 more hung, sweep 5); 60 stood: 24 held now by
-tests, 5 by a fact a test holds, 21 equalities and ties, 8 change nothing by reading, 2 no line of the
-first land's bosses.
+tests, 5 by a fact a test holds, 20 equalities and ties, 9 change nothing by reading, 2 no line of the
+first land's bosses. (Set right with row 4 above: first written 21 and 8.)
 
 WHAT IS LEFT of the lines both bosses run: 118 of 480 lines (index.ts 110, kit.ts 4, beats.ts 4), 260
 changes.
