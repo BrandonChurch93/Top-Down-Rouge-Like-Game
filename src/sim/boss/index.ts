@@ -742,6 +742,8 @@ const TWIN_ROAR = 'B219';
 const HOOF_STOMP = 'B246';
 /** The Giant Iron Juggernaut's `Heavy iron-greave stomp` (LA6, B275), Entry key 1: game-plan/boss-cards/LA6-ashen-citadel.md l.202, "1. Stomps into the ring". */
 const GREAVE_STOMP = 'B275';
+/** The Giant Blackthorn Knight's `glaive_swing` (LA7, B613), Entry key 3: game-plan/boss-cards/LA7-gloaming-glade.md l.235, "3, it raises the glaive upright". A WORKING PICK OF THE LEAD'S (bb97 (d), Dec 12, 2026, 6:11 AM MT), marked, for the first listening stop: the sound list's row reads UNKNOWN and is not touched. */
+const GLAIVE_RISES = 'B613';
 
 /**
  * The sounds of the entry keys of a body the frame plays itself, a giant's and the Breaker's
@@ -769,6 +771,7 @@ function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, 
   if (entryKeyBegins(ctx, TWIN_ROAR, tick, from)) sayMoment(ctx, body, TWIN_ROAR);
   if (entryKeyBegins(ctx, HOOF_STOMP, tick, from)) sayMoment(ctx, body, HOOF_STOMP);
   if (entryKeyBegins(ctx, GREAVE_STOMP, tick, from)) sayMoment(ctx, body, GREAVE_STOMP);
+  if (entryKeyBegins(ctx, GLAIVE_RISES, tick, from)) sayMoment(ctx, body, GLAIVE_RISES);
 }
 
 // ---------------------------------------------------------------------------------------------------
