@@ -1,5 +1,22 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 4:06 AM MT, Dec 12: the lead's pm308 in; rows O3341 to O3343 reserved; lots UK, UQ, UU, UW, TQ whole and TO's first forty back; lots UV to UZ dealt; picks 1085 to 1093; rev 309 NOT DONE
+
+- THE LEAD'S pm308 (4:04 AM, saved whole): row O3326's mend does not come into the eighth, it opens the ninth; the row stays open until the ninth holds the rider and the turned flags of the lords' clauses and of weapon-shapes are lifted; row O3339 a row by his yes; row O2949 STAYS OPEN, its two rides and one compare dealt to a seat that holds the eighth; row O3202 his, neither commit taken; two new rows (below); on his list after the eighth: the capture's 99bd6f6f (O2409), the scene's 6f41b694 (O3323).
+- ROWS RESERVED FOR REV 310 since the last entry (the store of rev 308 and the ledger read before each, MEASURED):
+  - O3341: the data's name for the true peak (`game-plan/SOUND.md` l.176, STATED by the data's builder); his own, behind O3335; PICK 1088 with its plan line as he names it.
+  - O3342: the picture memory check's peak on the kit's line with the record made anew, by the kit's builder's measure as the lead gives it (STATED; the figure is typed in the lead's saved mail, not here); the kit's builder owes one line. PICK 1091.
+  - O3343: `tests/world/bodies/pinholes.test.ts` l.83 passes having looked at no key where `assets-src` is not laid (floor reader 1's find, MEASURED by him on main); OWNER the bodies' builder, MEASURED by me by the path's log on main e6621f0f under the flag (four commits of Dec 4, each a subject of the bodies' line). PICK 1091.
+- LOTS BACK (each saved whole with its sheet; all for rev 310; none a close by its reader):
+  - UK (floor reader 2): O2474 NOT MET on main's built page, three composed files off in one kind; the owner is the lead's pick. O1856 MET by two page checks.
+  - UQ, UW (floor reader 5): the scaffold's four test heads of LOT UG are GREEN ON MAIN, ridden by a free seat as the lead's pm307 (8) asks; the scene's cure of O3289 is green at both rows and LOOSENS ONE CLAUSE (two things for the lead); the cards' words head is comment lines alone.
+  - UU (floor reader 4): 36 rows; three finds: O3021's head IS under main; O3013's mended file did not come with the seventh; four cures stand on no main.
+  - TO, first forty (floor reader 1): 2 close candidates (O286; O400 marked, the lead's); a third silent trap (row O3343).
+  - TQ, whole, 133 rows (floor reader 8): 2 close candidates (O2862, O3012); 103 NOT UNDER MAIN.
+- LOTS DEALT, all HIGH: UV (floor reader 2; PICK 1086), UW (floor reader 5; PICK 1087), UX (floor reader 4; PICK 1090), UY (the sample mapper: O2949's two rides and the compare; PICK 1092), UZ (floor reader 8: the 103 heads against the eighth's cut by GitHub's compare; PICK 1093).
+- PICK 1089: floor reader 7's four questions on packet 3 (row O3337) answered from the plan (`game-plan/LEAD-RULINGS.md` l.417, LR330 (1) Proof 1); the key is given to no reader; the scoring is the floors' builder's.
+- NOT DONE: rev 309 of `work/OWED.md` (pieces 0 and 1 written; piece 2, the 27 new rows, not written); the hand moves of `/tmp/o/rev308.moves.txt`. NOT RUN: any test, any build.
+
 ## 3:54 AM MT, Dec 12: the lead's pm307 in; rows O3333 to O3340 reserved for rev 310; lots UM to UU dealt; lots UB, UG, UI, UL, UM, UP, UR back; picks 1076 to 1084; rev 309 NOT DONE
 
 - THE LEAD'S pm307 (3:37 AM, saved whole): row O3329 withdrawn, the number stays empty; row O2775 A FAULT by the plan, the cure the app's builder's with floor reader 9's red as its failing test; row O2949 NOT CLOSED as it stands; LOT UG's tests held as ridden on c8fa7029 until a free seat rides them on main; row O3332's mark set by him on its level 1 part; five idle seats a lot each; row O2869 stays open; row O2973 takes V1's measure and no new row.
