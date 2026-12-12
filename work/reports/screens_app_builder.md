@@ -1,3 +1,76 @@
+## Dec 12, 2026, 11:19 AM MT. O2673 with O2747 (first ten minutes): a lesson of the hand no longer comes for a part of an entrance; O3038 joined and ridden
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED.
+
+THE HEAD: agent/screens-o2673, over e1f744ba (the tip handed in at 9:49 AM). Its commits, in order:
+- 10f64c46: floor reader 3's red merged (0b734f8b, tests/app/tools-lesson-entrance-only.test.ts). On this line before
+  the cure: 20 failed, 6 passed, as he measured on e6621f0f.
+- 0460b3f2: THE CURE. src/ui/bind.ts, src/ui/bound.ts, src/ui/binders/level_up.ts, one comment of
+  src/ui/binders/first-hand-lesson.ts.
+- 5fb1e4b1: the Land 8 builder's O3038 merged (4ca5118d: her red a30c8be6, then src/app/places-under.ts and nine
+  lines of src/app/game.ts). Clean. READ by me before it was laid.
+- 9eb808fe: floor reader 1's page check of O3038 merged (d0855015, tests/app/prompt-place-check.mjs). Tests alone.
+- 7a1e1183: my page check of the Pause by keys tries Esc again (below).
+
+O2673, O2747. WHAT A PLAYER MET: on a hand whose shape does not hold a lesson's plate, the plate stood through the
+first steps of the hand's entrance and was gone before the cards took a press; the account never marked it, so it
+came again for a part of a second on every hand of the ride.
+THE CAUSE, as floor reader 3 read it and the keeper's order placed it (in the showing, not in the marking): the
+hand's binder asked for the plates on the COPY BEING BOUND. bound() gives a binder `file: copy`, and `copy.elements`
+is the very list the binder changes; by the line that lays the plates that list holds the frame's parts: a card the
+entrance has not lit takes no press, a card that rises stands elsewhere. So a plate that meets a card at rest met
+none in the entrance. The app asks the carried file (`handLessonLaid`) and so marked nothing.
+THE CURE: bound() gives every binder the file AS CARRIED beside the copy (`BindContext.carried`, absent where a test
+binds by hand, then `file` is read as carried), and the hand's binder lays the plates by it. The page and the app
+now read one file, the same on every step of a hand. Nothing of the marking (src/app/core.ts) is changed: the keeper
+named core.ts l.833 to l.837; READ, it marks what `handLessonLaid` names, which was right. No other binder reads
+the new field. To undo: `file` in the place of `carried ?? file` in level_up.ts.
+THE TABLE AFTER (the test's own print, 12 rows): a lesson is read on every step of its hand (1 to 109 of 109) and
+marked, or on none and not marked. 26 of 26.
+WHAT IT DOES NOT CURE, SAID PLAINLY: where the carried files have no room for a plate, the lesson now never stands,
+where before it flashed. On a first ride the first card's lesson does not stand at Text 150 on the computer and the
+upright phone, nor at Text 125 and 150 on the sideways phone; the tools' lesson stands only on the computer at Text
+100 (first hand), the iPad at Text 150 and the sideways phone at Text 100 (second hand). Those are the cells that
+tests/app/first-hand-lesson-windows.test.ts names EXPECTED FAIL O2673 with their shortfalls: the room is the
+composed files', which no builder edits by hand. The row is NOT closed by this cure: its other half is the files'.
+PICK: when in an entrance a plate comes is not ruled (the red says so); it stands from the hand's first step, whole,
+as it did on the hands that held it.
+
+O3038 (the Land 8 builder's cure, in my files on my lend). READ: `placesAs` is pure; the Buy prompt's places are kept
+while it stands and given back when the moment it was opened over stands again; any other moment begins at its top;
+a place past a list's end is held by the composer's own bound. Her PICK: the Buy prompt alone of the six modals of
+settings l.316. Her test 10 of 10 on this head.
+
+MEASURED ON 9eb808fe, alone and niced (7a1e1183 turns one page check's road and no file of src):
+- the type check exit 0; `npm run build` exit 0; hostcheck PASS.
+- 143 test files near the two cures in one list, 9:55 to 10:07 AM (every file that reads the lessons, the hand's
+  binder or bound()): 142 green; tests/app/small-bar-ride.test.ts 4 failed of 6, "the data's hash is the file's":
+  one of the five files of the stored rides' one cause (sa109), not of this piece. 1,767 passed, 22 expected fail.
+- THE WHOLE `node tests/app/page-check.mjs`, 10:12 to 11:04 AM MT: 922 PASS, 0 FAIL, exit 0; 43 lines STALLS.
+- floor reader 1's prompt-place check, four windows: 16 PASS, 0 FAIL. On the sideways phone the Loadout's list
+  stood at 313.5 of 624 when the tile was pressed and stands at 313.5 after CANCEL, the tile whole in its window
+  and live. The computer and the iPad lay the starters on the page itself; the upright phone's list stood at 0.
+- hand-show 14 PASS, hand-page 12 PASS, hand-finger 24 PASS, main-lock-tip-hover 5 PASS, plinth-turn 112 PASS,
+  wheel-rest 5 PASS: each exit 0, no FAIL.
+- the Pause by keys: 28 PASS, 0 FAIL on its second ride. ITS FIRST RIDE FAILED IN ONE WINDOW, BY THE CHECK'S OWN
+  ROAD: on the computer, the first window, straight after the whole page check, the Pause was not reached (the ride
+  began, the Pause did not stand in four minutes); alone it passed. READ: the check presses Esc unless the Pause
+  stands, and a page that pauses itself between the reading and the key rides on at the key. Turned (7a1e1183): Esc
+  is tried again, a few times, and the bed's line says how often; all four windows took one press.
+  A CORRECTION to the block below: the upright phone's list is 2,097 px longer than its window after Esc; the
+  2,164.5 written there was a page that had paused itself (its line stands under the head on that phone and the
+  list gives the room, src/ui/binders/pause.ts). READ, not ridden again on the old build.
+SEEN: /tmp stills of the hand at rest on the computer (the tools' lesson on its plate between the cards and the
+tools, on no card and no button) and of the Loadout after CANCEL on the sideways phone (the starters' row in view).
+No still is committed.
+NOT RUN: the quick list, the whole npm test, tests/capture, lists-finger, codex-chips.
+
+READ FOR OTHERS, NOT JOINED YET: the scaffold builder's O3226 (7aec80aa: a dim tool says why in its helper's
+place; level_up.ts and the word `export` in hand-detail.ts). The cure reads right. It meets my level_up.ts in one
+place (a conflict by merge-tree); joined and ridden in the next piece.
+LENT SINCE THE LAST BLOCK: O3081, O3063, O2835, O2941, O2902, O2762 as cure lots (the keeper's ask of 10:19 AM);
+tests/app/list-jumps-page-check.mjs may stand in my folder (floor reader 7, O3186).
+
 ## Dec 12, 2026, 9:50 AM MT. ONE PIECE OVER 0f5cbebb: four merges (O3102, O3261, O3238, O3262), the Pause ridden by keys on the built page, O3350's test
 
 src/data/MANIFEST.json and the stored rides: NOT MOVED.
