@@ -1,3 +1,44 @@
+## Dec 12, 2026, 1:47 AM MT. MAIN'S LOCK TIP UNDER A REST (rows O3256, O3232, O3181), on agent/screens-lock-tip over the eighth's a5003e5a
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED.
+
+WHAT A PLAYER SEES. On Main a mouse resting on a locked door opens its tip, and the tip leaves when the mouse
+leaves; a tap opens it too and then it stays under a leaving mouse; the keys' focus opens it and it leaves
+with the focus. Going to the Settings by the gear shuts the tip. The click after a rest meets a laid screen.
+
+THE LINE (over 8fcf9460, then a5003e5a by one merge each): a9d6d4c7 (merge of the scaffold's d36fe73a, O3130's
+second finding, src/app/save/saves.ts and its test: rides under this line) ; 1a9d7808 the readers' four red
+files as they stood ; b55a9a99 the cure ; 4f58d31a Main's forms with a tip open asked ahead ; e69dc12c RED, a
+tip put away was still held "by a rest alone" (8 of 64) ; 9865c834 CURE (a second fault red 16 of 72 before) ;
+9418e47d the merge of a5003e5a (tests alone). Files of src: src/app/lock-tip.ts, core.ts, inputs/intents.ts,
+game.ts; and saves.ts by the scaffold's merge.
+
+MEASURED
+- On 9865c834 (the same src as the head; the merge after moves tests and this file alone): tsc 0; build 0;
+  hostcheck PASS; tests/app/main-lock-tip-hover-check.mjs ALL PASS (5; 2 FAIL before the cure);
+  notice-tap-check PASS in every window (65 PASS lines; wide three times; FAIL 5 on wide at e9b522c6);
+  menu-turn, window-throw, hand-page, hidden-page, old-steer, the page check live, taken and refused,
+  boot-mark, layouts-map: each exit 0; the readers' three files 104 of 104 (88 failed before); my
+  lock-tip-under-a-rest 72 of 72; floor reader 7's two focus files with it 152 of 152.
+- On the head 9418e47d: tsc 0; THE WHOLE of tests/app, tests/ui and tests/tools/skips.test.ts, niced, alone
+  (level-up-show left out as the script leaves it): 819 files, 814 passed, 1 skipped, 4 FAILED; 10,845 tests
+  passed, 18 failed, 55 expected fail; 3,130 s.
+- THE FOUR RED FILES, 18 tests, ONE CAUSE, not this piece's: tests/app/small-bar-ride (4), tests/ui/ride-list
+  (6), tests/ui/words-made (6), tests/ui/hand-pictures-played (2): each stops at "the data's hash is the
+  file's": the stored rides of this line are not of its data until the record is made anew at the landing
+  (the capture builder's 6fdf1393 and 85546db6). By git no file of src/data, judged/ or replays/ differs
+  between a5003e5a and the head. NOT RUN: those four on a5003e5a alone.
+
+PICKS (each one line to undo, in src/app/lock-tip.ts or at `actInMenu`)
+1. A held press keeps a tip the rest opened. 2. A tip the rest opened leaves with its rest; one a tap opened
+stays under a leaving mouse. 3. No tip by rest beside the packs' notice. 4. O3181: Main left by its gear with
+the tip shut, the receipt and the notice kept. 5. A press ends what the rests kept of a tip. 6. A rest is
+heard only where a press would reach Main's road (not under a plate, a wait for a land, a fixed page, a
+playback, a ride on hand).
+
+NOT MEASURED: the first show on a slowed line; the hover in windows other than wide; the whole npm test (the
+folders above only); the quick list as such.
+
 ## Dec 12, 2026, 12:52 AM MT. O2949 UNDER THE CONTRACT'S B (O3188): the test waits the fresh guard out (the test alone), on agent/screens-join-8 over 8cbd6044
 
 src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ moves.
