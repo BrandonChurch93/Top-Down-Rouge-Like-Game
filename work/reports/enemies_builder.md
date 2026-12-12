@@ -1,5 +1,147 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 11, 2026, 6:26 PM MT (clock read). en72: ROW O2873 MEASURED ON THE REAL LOOP (a test alone); AND A RED OF THE HANDED HEAD NOT NAMED IN en69, READ TO ITS CAUSE: tests/lands/la5/twin-second-lane.test.ts at 0.75
+
+THE ORDER (the lead's en70 of 5:22 PM MT, STATED): "Until the lot: a lot from the keeper, or your own open
+rows in your order, named to me in one line." Named in en71 (5:24 PM): O2873 first. By rule 24 (6) it is my
+own pick of the next open row of my unit.
+
+THE HEAD: agent/enemies-holdgap, over 60c9dc4c9277c67eebe060bb33afae319d6e6e4c (the handed head of
+agent/enemies-filebody, NOT touched), main 567ee9a4 beneath as before; main c8fa7029 NOT laid under it (the
+lead's en70: "You join main only on a word of mine and the probers go").
+ 1. 9f08e403f9f952ab7b8cfe75035c0b1ff07a50d4: tests/sim/enemies/ring-gap-hold-ride.test.ts, NEW, mine, 73
+    clauses (24 rides, three a ride, and one of the watch), each with the named limit RIDE_LIMIT_MS
+    (240,000 ms, ./driver). No file of src.
+ 2. This record alone.
+THE CODE SHA OF EVERY MEASURE BELOW: 9f08e403f9f952ab7b8cfe75035c0b1ff07a50d4.
+
+### A. ROW O2873
+
+THE ROW (the keeper's rev 299, STATED): a body never held, laid in pursuit inside a ring's lane, "is set 1.1
+L to its side in ONE step by holdGap", "seen on a bed set by hand ... on 4dd79fda, in no ride"; the Land 8
+builder's proposal of 7:50 AM MT, the ruling by the lead's pm268 (1): "no cure stands; one measuring clause
+on a real ring's ride first (the enemies' builder's)", "UNKNOWN until counted".
+
+WHAT STOOD ALREADY: the hand-set fault was cured on a564a8e885 (the lead's en42; under 60c9dc4c, not on main
+567ee9a4): tests/sim/enemies/ring-lane-cap.test.ts, a body laid by hand. It rode no level.
+
+WHAT IS RIDDEN: the first Ride's level on the real loop with every real module, the cap row `computer`, to
+its first ring and on to the ring's last body (at most 30 s after the landing, the test's bound); the knight
+who stands, the integration bed's fighter and its kiter, the bed's two seeds, at the view of 1 by name and at
+the three closer views the data names (0.67, 0.75, 0.83): 24 rides. The one switch: RunStart.keptAlive.
+
+HOW THE HOLD IS READ WITH NO CHANGE OF src: holdGap is the one asker of `ev_ring_gap_L` inside the enemies'
+move. The ride is given the data with that asking watched (SimOptions.data), and the enemies' move is
+wrapped: on the asking each body of the ring is written down where the hold finds it; at the move's end it is
+read again. Between the two stand the hold and a solid's put-out; a move that is neither (not straight at
+the lane's nearest edge of a body in pursuit in the lane, and the body against no solid) is a fault of clause
+2: there was none. One ride ridden again with no watch ends on the same tick and hash (clause 4).
+
+THE COUNT (MEASURED by the file, the 24 rides together; the same to the digit at the setting 0.75, 5:56 to
+6:03 PM, and at 1.00, 6:04 to 6:11 PM):
+ - the first ring lands at tick 14,520 on every ride, 34 or 43 bodies, and its last body is gone inside the
+   window on every ride;
+ - the hold was asked 478,695 body-steps, found a body in the lane in pursuit on 24,121, set it on 23,910;
+ - no body was held (a Freeze, a stun) as the hold found it: every body of the count is one never held;
+ - 221 body-steps were a solid's put-out after the hold.
+THE ROW'S QUESTION, ANSWERED BY COUNT: YES, the hold's set of one step is past the separation's cap alone
+(0.05 L): on 9,671 body-steps, in 17 of the 24 rides (where the knight stands: 1 body-step in 8 rides). The
+greatest set is 0.1384 L, 2.77 caps (the fighter, seed 20261202, the view of 0.83, body 1611, a Boar Raider,
+tick 14,743: 0.2039 L deep as the hold found it, 0.1155 L deep at the top of its tick). EVERY ONE is a body
+that stood in the lane before its step (1 stood out of it) and whose own stride and the crowd's push of that
+tick took it deeper: the set is the cap and that step's own deepening, past that bound 0 of 23,910. Net of
+its step no walking body of a ring moved more than 0.1439 L, under its stride and the two caps (0.1533 L).
+THE 1.1 L OF THE ROW IS MET IN NO RIDE, before the cure or after it: with holdGap turned back to set a body
+out whole (a throwaway change) the greatest set of the fighter's 8 rides is 0.1502 L.
+
+WHAT IS HELD, a ride: (1) the ride is whole: no end of the run, a ring landed, the hold found its bodies in
+the lane; (2) the hold sets no body farther in a step than the separation's cap and what the body's own step
+took it deeper into the lane; (3) no walking body of the ring ends its step farther from where it began it
+than its stride and the two caps; and once (4) the watch changes no ride.
+
+PICK 1 (BALANCE.md l.326, "with a 2 L gap always open", and the lead's ruling of Dec 10, "by its own travel,
+or by a shift no farther in a step than the cap", do not say how the two meet where a body's own step takes
+it deeper into the lane): the bound of clause 2 is the cap BESIDE the step's own deepening, which is what is
+built (holdGap's own PICK: "After the hold a body stands no deeper than it stood before its step ... less
+the cap"). REASON: read as the cap alone, a body that walks at the knight from beside the lane would be let
+into the lane by its stride less the cap every step, and the lane would not stay open against a plain walk
+(ring-lane-cap.test.ts, its fourth clause); net of its step the body is moved by the cap and no more, which
+is what the ruling asks of what a player sees. It KEEPS WHAT IS BUILT; no src moves. To undo: `bound` in the
+file is CAP alone, and the 9,671 are its reds.
+PICK 2: all the data's views are ridden (24 rides, about 7 min for the file alone) as horde-block-ride does,
+since where a ring lands reads the view. To undo: VIEWS is VIEW_OF_ONE alone (6 rides).
+
+SHOWN RED, each by a throwaway change of holdGap restored at once (5:52 to 5:55 PM MT; `git status` clean
+after each):
+ - `shift = deep` (set out whole, the hold before the cure): clause 2 red in 8 of the 8 rides of the fighter,
+   23 to 341 body-steps a ride; clause 3 NOT red (the greatest net move 0.1531 L);
+ - `shift = deep + need` (the size of the row's fault): clause 2 and clause 3 both red on the one ride tried
+   (the knight who stands, the first seed, the view of 1: 26 and 28 body-steps, a set of 1.2248 L).
+Clause 4 was shown red by no change: NOT DONE.
+
+A FIGURE OF MY PROBES THAT NO TEST HOLDS (STATED): the ms a ride takes, 13 to 23 s.
+
+### B. tests/lands/la5/twin-second-lane.test.ts: RED ON THE HANDED HEAD AT 0.75, NOT NAMED IN en69
+
+HOW IT CAME: floor reader 5's line of 5:48 PM MT (STATED): on a head whose src is my struck f6d80445 the
+file is 3 of 28 red at the row 1.00 and green at 0.75; "On your head 6b9cef49: UNKNOWN". en69 named
+tests/lands NOT RUN but la5/giant-shards. So I rode it.
+
+MEASURED, the file alone, on 9f08e403 (its src is 60c9dc4c's to the byte):
+ - the setting 0.75, 6:03:01 to 6:04:15 PM: 28 clauses, 2 FAILED, word for word:
+   "Dread Avalanche Ettin: O2496, l.292: the second lane appears on the tick the first run ends, from where
+   the Ettin stopped, aimed at the rider then": "the second lane's near end from the Ettin's middle:
+   expected 1.3911264854757912 to be close to 1.1447557805857391, received difference is
+   0.24637070489005208, but expected 5e-7";
+   "Dread Avalanche Ettin: O2496, l.294: the second run is at B1's pace along its lane, for no longer than
+   B1's run, and ends where the lane ends": "the Ettin's place at the second run's end, from the lane's far
+   end: expected 0.32190627460324694 to be less than or equal to 0.001".
+ - the setting 1.00, 6:11:05 to 6:12:19 PM: 28 of 28.
+WHERE IT BEGINS (MEASURED, the src of each sha laid under the tests of 9f08e403, the setting 0.75, the file
+alone, 6:16 to 6:22 PM): main 567ee9a4: 28 of 28; 4132f9edab (main merged under the Sapper's cures): the
+same 2 red; b29a16374a: the same 2; 6b9cef49: the same 2. So it is red on every head of mine since main
+567ee9a4 lies under my movers, and green on main. The test's files are main's on my head (no difference in
+tests/lands/la5).
+
+THE CAUSE (MEASURED by a throwaway copy of the file in my folder that prints, removed after; 6:22 to 6:25
+PM): the file rides LA5.8 steered. With my movers under it the ride goes another way (any mover turns a
+steered ride), and its third cast with a second lane (tick 33,004) lays the second lane at tick 33,130 from
+the Ettin at (-24.108, 6.025) at the rider 1.59 L off, with A PILLAR UNDER THE FRONT: the field's solid 6 (a
+circle of 0.55 L at (-22.222, 6.950)); the contract's firstHit meets it at 0.143 of the card's run of 8 L.
+The lane's box is 1.145 L long and 1.6 L wide. The file's reader of a lane (tests/lands/la5/boss-cards.ts
+l.102 to l.106, laneLine) takes a box that is shorter than it is wide as running ACROSS: so the "near end"
+and the "far end" it hands the two clauses are the lane's two sides. The game does what the plan says
+(BALANCE-feel.md l.326, "A Breaker boss whose charge hits a pillar is stunned just as on the ring wall");
+the file's own head names the case as not held: "NOT HELD HERE: ... a second lane a solid cuts under the
+front (tests/sim/boss/charge-short-lane.test.ts, the bosses' builder's)". A second such lane stands at tick
+34,069 of the same ride. Reader 5's figures on f6d80445 at 1.00 (1.5538 against twice 0.7531) are the same
+shape: a box 1.506 L long under a width of 1.6 L. I did not ride that one.
+NO FAULT OF THE GAME IS READ IN IT, AND NO CODE OF MINE IS ITS CAUSE BUT THAT IT TURNS THE RIDE. The cure is
+the file's: its clauses l.292 and l.294 read a second lane by its box along its aim, or leave out a second
+lane a solid cut shorter than it is wide. NOT MINE TO WRITE (tests/lands/la5): asked of the lords' builder,
+whose head 151d81f1 turns the file, and told to floor reader 5 and the keeper.
+MY PICK FOR THE LEAD: the file is turned by its owner and lands together with 60c9dc4c; until then it is a
+known red of the lot at 0.75, named here word for word.
+
+NOT RUN: tests/lands whole on my head (111 files). I start it after this mail, alone, at 0.75, and say what
+it finds.
+
+### C. THE MEASURES OF THIS HEAD (alone, niced, one at a time; nothing beside them on my machine)
+
+On 9f08e403, 5:55:49 to 6:12:39 PM MT:
+ - plan check (node tools/plan-values.mjs --check): exit 0.
+ - tsc --noEmit: exit 0.
+ - skips check: PASS, 165 places; this head adds no skip, todo or expected fail.
+ - tests/sim/enemies/ring-gap-hold-ride.test.ts at 0.75: 73 passed, 0 failed (5:56:05 to 6:03:01 PM).
+ - the same at 1.00 (the setting turned on disk, laid back): 73 passed, 0 failed (6:04:15 to 6:11:05 PM).
+ - npm run build: exit 0.
+NOT RUN on 9f08e403: the own tests whole (316 files and this one), tests/sim/boss, contract, integration,
+the rides, players-ride: the head adds one test file and no src over d57f43a1, whose whole measure is en69's.
+src/data/MANIFEST.json: not moved. No stored ride moves: no src.
+SLIPS OF MINE: the first writing of bis.sh typed `git rm -r --cached src` and `git reset HEAD -- src` in my
+own worktree before one of its lays (6:16 PM); `git status` was clean after and the line is out. Nothing was
+lost and nothing pushed stood on it.
+
 ## Dec 11, 2026, 5:21 PM MT (clock read). en69: THE ONE HEAD ANEW FOR THE SEVENTH: the pipeline builder's two lent heads laid in (row O2704), two faults of the join cured, the whole measure
 
 THE ORDER (the lead's en67 of 2:14 PM MT, STATED): 6b9cef49 on agent/enemies-filebody stands for the enemies'
