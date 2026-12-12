@@ -38,6 +38,11 @@
 //   bandsOf: "null for a sink that cuts nothing. The pieces go to the sink under every cut, less all that cuts
 //   between, by this sink's own lengths; `wash`: through that sink's `wash` where it has one. Laid over their
 //   neighbours as `cutSink` lays a piece: a wash and a piece at full strength are, a translucent one is not."
+//   cutSink (holedSink's words): "A sink that lays every shape and every wash less the hole. All else of the
+//   sink ... is the sink's own, read through. A picture is laid as it comes". "`lap`, `most`: ... a piece at
+//   full strength ... and a piece of the wash ... A translucent piece through `add` lies beside its neighbours".
+//   cutting: "Whether what is laid through this sink within `reach` of x, y is cut (`cutSink`, and its cutter
+//   meets the square about that place). ... A reach that is no length above 0: every sink that cuts says yes."
 //   holeOf: "The hole of an item, or null where it has none that cuts: no word, a hole with no length or no
 //   width ..., or numbers that are no numbers". Hole: "its middle, the way of its length, half its length and
 //   half its width"; the contract's hole: `size` half its width, `size2` half its length, `angle` its way.
@@ -47,7 +52,7 @@
 // the square asked, and LEAST, an area under which a piece is nothing; the place, the sizes and the turn of
 // the triangle and the box of row 2 (AT), and HAIR, the digits a sum of areas is held to.
 import { describe, expect, it } from 'vitest';
-import { allOf, area, bandsOf, boxHole, cutParts, cutSink, holeOf, keepOf, lessOf, minus, partIn, side, type Cutter, type Poly } from '../../../src/world/marks/hole';
+import { allOf, area, bandsOf, boxHole, cutParts, cutSink, cutting, holeOf, keepOf, lessOf, minus, partIn, side, type Cutter, type Poly } from '../../../src/world/marks/hole';
 import type { Lay } from '../../../src/world/marks/shapes';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 
@@ -646,6 +651,30 @@ describe('row 10 of the sweep of hole.ts: the shorter way of a cutter for a part
     });
   }
 
+  it('a cut that lies across the place where the slices begin: the parts asked and the one true sector make a whole turn, no slice twice', () => {
+    for (const rot of [0, 0.2, -0.45, 1.3]) {
+      const asked: Asked[] = [];
+      const left: Cutter = {
+        ...lessOf([[1, 0, X - R / 2]]),
+        slices: (x, y, r, inner, from, to, tol, least) => {
+          asked.push({ x, y, r, inner, from, to, tol, least });
+          if (asked.length > 64) throw new Error('the shorter way is asked without end');
+          return [];
+        },
+      };
+      const got = cutParts(left, TOL, 'disc', X, Y, R, R, rot)!;
+      expect(got.map((q) => q.shape), `turned ${rot}`).toEqual(['sector']);
+      expect(asked.length, `turned ${rot}`).toBeGreaterThan(0);
+      expect(asked.length, `turned ${rot}`).toBeLessThanOrEqual(2);
+      for (const a of asked) expect(a.to).toBeGreaterThan(a.from);
+      const round = asked.reduce((sum, a) => sum + (a.to - a.from), 0);
+      expect(round + got[0]!.p0! * 2, `turned ${rot}`).toBeCloseTo(Math.PI * 2, 9);
+      // What is asked holds the cut: a third of a turn, and no more than a slice beyond each of its ends.
+      expect(round).toBeGreaterThanOrEqual(END * 2);
+      expect(round).toBeLessThan(END * 2 + SLICE * 2 + 0.04);
+    }
+  });
+
   it('where the shorter way gives null the cut is the one of a cutter that has none', () => {
     const { cutter: c, asked } = cutter(() => null);
     const plain = lessOf([[-1, 0, -(X + R / 2)]]);
@@ -789,5 +818,121 @@ describe('row 11 of the sweep of hole.ts: a cone\'s pieces laid through a sink t
     const alone = cone(LAP, 1, false, true).calls.filter((c) => c.words[0] === 'tri' || c.words[0] === 'box');
     const high = alone.flatMap((c) => cornersOf(c.words[0] as string, c.words[1] as number, c.words[2] as number, c.words[3] as number, c.words[4] as number, c.words[5] as number)).map(([, cy]) => cy);
     expect(Math.max(...high)).toBeGreaterThan(Y + 0.1);
+  });
+});
+
+describe('row 12 of the sweep of hole.ts: a sink that cuts, and whether it cuts near a place', () => {
+  type Call = { way: 'add' | 'wash' | 'picture'; words: unknown[] };
+  const written = (withWash: boolean): { sink: WorldSink; calls: Call[] } => {
+    const calls: Call[] = [];
+    const sink: Record<string, unknown> = {
+      add: (...words: unknown[]) => { calls.push({ way: 'add', words }); },
+      picture: (...words: unknown[]) => { calls.push({ way: 'picture', words }); },
+      own: 'the sink\'s own word',
+    };
+    if (withWash) sink['wash'] = (...words: unknown[]) => { calls.push({ way: 'wash', words }); };
+    return { sink: sink as unknown as WorldSink, calls };
+  };
+  /** The test's own cut: all of the ground from x = 4 on is taken. A box about 3, -2 of 4 by 1 is cut by it; one about -3, -2 is not. */
+  const taking = lessOf([[-1, 0, -4]]);
+  const LAP = 0.02;
+  const MOST = 0.05;
+  const COLOUR = 0x654321;
+  const groundOf = (calls: Call[]): number =>
+    calls.reduce((sum, c) => sum + Math.abs((c.words[3] as number) * (c.words[4] as number)) * (c.words[0] === 'tri' ? 0.5 : 1), 0);
+
+  it('a shape the cutter does not meet is laid as it came, number for number, by add and by wash', () => {
+    const { sink, calls } = written(true);
+    const cut = cutSink(sink, taking, 0.01, LAP, MOST);
+    cut.add('box', -3, -2, 4, 1, 0.3, COLOUR, 1, 0.25, 0.75);
+    cut.wash!('sector', -3, -2, 2, 2, 0.3, COLOUR, 0.5, 0.4, 0.5);
+    expect(calls).toEqual([
+      { way: 'add', words: ['box', -3, -2, 4, 1, 0.3, COLOUR, 1, 0.25, 0.75] },
+      { way: 'wash', words: ['sector', -3, -2, 2, 2, 0.3, COLOUR, 0.5, 0.4, 0.5] },
+    ]);
+  });
+
+  it('a box the cutter meets is laid less what it takes, in its colour and at its strength: side by side where it is translucent, over its neighbours at full strength', () => {
+    const lay = (lap: number, alpha: number): Call[] => {
+      const { sink, calls } = written(true);
+      cutSink(sink, taking, 0.01, lap, lap > 0 ? MOST : 0).add('box', 3, -2, 4, 1, 0, COLOUR, alpha);
+      return calls;
+    };
+    const side = lay(0, 0.5);
+    expect(side.length).toBeGreaterThan(0);
+    for (const c of side) expect([c.way, c.words[6], c.words[7]]).toEqual(['add', COLOUR, 0.5]);
+    // What is left of the box: from x = 1 to x = 4, 1 wide.
+    expect(groundOf(side)).toBeCloseTo(3, 9);
+    expect(lay(LAP, 0.5)).toEqual(side);
+    const full = lay(LAP, 1);
+    for (const c of full) expect([c.way, c.words[6], c.words[7]]).toEqual(['add', COLOUR, 1]);
+    expect(groundOf(full)).toBeGreaterThan(3 + LAP);
+    expect(groundOf(lay(0, 1))).toBeCloseTo(3, 9);
+  });
+
+  it('a wash is laid less what the cutter takes through the sink\'s wash, over its neighbours whatever its strength', () => {
+    const lay = (lap: number, alpha: number): Call[] => {
+      const { sink, calls } = written(true);
+      cutSink(sink, taking, 0.01, lap, lap > 0 ? MOST : 0).wash!('box', 3, -2, 4, 1, 0, COLOUR, alpha);
+      return calls;
+    };
+    const side = lay(0, 0.5);
+    expect(side.length).toBeGreaterThan(0);
+    for (const c of side) expect([c.way, c.words[6], c.words[7]]).toEqual(['wash', COLOUR, 0.5]);
+    expect(groundOf(side)).toBeCloseTo(3, 9);
+    expect(groundOf(lay(LAP, 0.5))).toBeGreaterThan(3 + LAP);
+  });
+
+  it('a sink with no wash has none when it cuts, and all else of it is read through', () => {
+    const none = cutSink(written(false).sink, taking, 0.01);
+    expect(none.wash).toBeUndefined();
+    const some = cutSink(written(true).sink, taking, 0.01);
+    expect(typeof some.wash).toBe('function');
+    expect((some as unknown as { own: string }).own).toBe('the sink\'s own word');
+  });
+
+  it('a picture is laid as it comes, every word of it', () => {
+    const { sink, calls } = written(true);
+    const words = ['a frame', 5, -2, 1.5, 2.5, 0.3, 0xabcdef, 0.75, 0.5, 1, true, 0.125] as const;
+    cutSink(sink, taking, 0.01, LAP, MOST).picture(...words);
+    expect(calls).toEqual([{ way: 'picture', words: [...words] }]);
+  });
+
+  it('a sink that cuts nothing cuts nowhere; one that cuts, where its cutter meets the square about the place', () => {
+    const { sink } = written(true);
+    const cut = cutSink(sink, taking, 0.01);
+    expect(cutting(sink, 5, 0, 1)).toBe(false);
+    expect(cutting(sink, 5, 0, 0)).toBe(false);
+    expect(cutting(cut, 5, 0, 1)).toBe(true);
+    // The square about 3.5 with a reach of 1 stands half a length into what is taken; with a reach of 0.25 it does not touch it.
+    expect(cutting(cut, 3.5, 7, 1)).toBe(true);
+    expect(cutting(cut, 3.5, 7, 0.25)).toBe(false);
+    expect(cutting(cut, -3, -2, 1)).toBe(false);
+    // The square, not the round: a place whose square alone reaches the corner of a slanted cut.
+    const slant = cutSink(sink, lessOf([[-1, -1, -1.7]]), 0.01);
+    expect(cutting(slant, 0, 0, 1)).toBe(true);
+    expect(cutting(slant, 0, 0, 0.8)).toBe(false);
+  });
+
+  it('a reach that is no length above 0, or a place that is no number: every sink that cuts says yes', () => {
+    const cut = cutSink(written(true).sink, taking, 0.01);
+    for (const reach of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) expect(cutting(cut, -3, -2, reach), `reach ${reach}`).toBe(true);
+    expect(cutting(cut, Number.NaN, -2, 1)).toBe(true);
+    expect(cutting(cut, Number.POSITIVE_INFINITY, -2, 1)).toBe(true);
+    expect(cutting(cut, -3, Number.NaN, 1)).toBe(true);
+    expect(cutting(cut, -3, Number.NEGATIVE_INFINITY, 1)).toBe(true);
+  });
+
+  it('a sink that cuts stood on one that cuts is cut where either cutter meets, and lays less what both take', () => {
+    const { sink, calls } = written(true);
+    const lower = cutSink(sink, taking, 0.01);
+    const both = cutSink(lower, lessOf([[0, 1, -6]]), 0.01);
+    expect(cutting(both, 5, 0, 1)).toBe(true);
+    expect(cutting(both, -3, -7, 1)).toBe(true);
+    expect(cutting(both, -3, 0, 1)).toBe(false);
+    expect(cutting(lower, -3, -7, 1)).toBe(false);
+    // A box from x = 1 to 5 and y = -7 to -5: the upper takes its half under y = -6, the lower its part beyond x = 4.
+    both.add('box', 3, -6, 4, 2, 0, COLOUR, 0.5);
+    expect(groundOf(calls)).toBeCloseTo(3, 9);
   });
 });
