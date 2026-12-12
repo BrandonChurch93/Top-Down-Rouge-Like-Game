@@ -1,0 +1,89 @@
+KIT 181, TERM 4 OF THE LEAD'S pr153 (3) ("one caught change is shown"), B3: pipeline/art/ui_kit.mjs turned by hand, one line added in the strips step after the row is given its `strips`: `row.size = packOf(row.size, told.strips);` (the row tells the PACK's size, not the whole picture's). nice npx vitest run tests/world/kit/ui_kit.test.ts --fsModuleCache=false, alone, on 94804c03 (the two files of KIT 182 turned in the worktree; neither is read by this test), Dec 12, 2026, 8:32:12 to 8:32:49 AM MT: exit 1, 2 failed, 26 passed, 1 expected fail (29). CAUGHT AT THE TURNED CLAUSE, l.436 ("gives the size of the picture itself and slices that lie inside it": frame.page.corners.t2: the pack: expected [ 1502, 187 ] to deeply equal [ 1504, 187 ]), and at l.563 (the public files against the sources). The file was put back by git restore and reads blob ff0822cd again.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.test.ts (29 tests | 2 failed) 29230ms
+   ❯ the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause (29)
+     ✓ builds with no fault and lays parts 3ms
+     ✓ every part and icon the screens' layouts name has a part, is drawn by code, or is listed as lacking with the screens that ask it 1080ms
+     ✓ lays the names taken ahead of their screens, each with the screens that ask it; the chosen and the locked tile are pictures of their own 1161ms
+     ✓ holds every icon a carried layout of any screen names: a picture, a glyph by code, or listed; none is left to the composer's ring unsaid 595ms
+     ✓ holds the two mouse icons of the lesson of the ride before a carried layout names them: each the record's own picture byte for byte, two pictures and not one, held through a run, awaited by their screen 42ms
+     ✓ holds the seven parts of the boss's bar's kinds before a carried layout names them: each the record's own row, a picture byte for byte or the ramp by code, held through a run, awaited by their screen 130ms
+     ✓ leaves the app icon's own originals where they lie at a take: the folders of original/ that the icon's record names are kept, beside the tool's takes 1ms
+     ✓ reads an icon named by a path into the record's part pictures as the part whose name leads the file's name 2673ms
+     ✓ lays the compose tool's glyphs by code with the record's own numbers: the arrow and the plus 4ms
+     ✓ holds a part in every state a carried layout of any screen names: a picture of its own, or a state the styles make by code 1050ms
+     ✓ writes a row only with its file, a byte copy of the original its `from` names (or a piece made from the take it names) 297ms
+     × gives the size of the picture itself and slices that lie inside it 23ms
+     ✓ says `turned` of the two pictures the record measured lying down, with the file's own upright box 3ms
+     ✓ says of a row whose picture is not a part of the kit (a draft's or a proof's file) the record's own path to it 4ms
+     ✓ ships the face with its licence beside it under a licence's name, the family and the weights read from the file, and no other outside address 3ms
+     ✓ names every shipped file in the row that npm run marks reads, each with its original or as made by code 241ms
+     ✓ gives the same bytes from the same sources 2488ms
+     ✓ keeps every file under the repo's limit of a file 2ms
+     ✓ checks what it wrote as whole, and names a file that moved, one that is missing and one it did not write 217ms
+     × holds what lies in public/assets/ui/, where it lies there, to the sources as they are now 2683ms
+     ✓ lays a piece made from a kept take under the name it is bound to, and traces it to the take, the tool's file as it came 202ms
+     ✓ holds the Defeat art as two cuts of the picture Brandon picked, every colour pixel for pixel, each cut free of its ground by the hand-set outline, the one with his sword, the other the knight alone, registered not approved, asked by the placeholder's name 6803ms
+     ✓ lays the stepper's right arrow as a piece of its own: the left arrow's picture mirrored left to right, pixel for pixel (KIT 12) 5ms
+     ✓ holds the guide arrow's piece to its shape: a square as high as its widest draw asks, pointing up, whole inside, the take's share of its box 114ms
+     ✓ holds the close icon's piece to its shape: a square as high as its widest draw asks, the X in its middle with a clear margin, its line the banish's 6ms
+     ✓ stands, every test of it, under the limit the suite names, but for the control under its own 1ms
+     ✓ every suite of the kit's other test files names the same limit, and no test of them one of its own 13ms
+     ✓ THE CONTROL: a limit is read: the kit built again under a limit of one ms goes red 2701ms
+     ✓ prints the list of parts, of parts by code and of parts lacking 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.test.ts > the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause > gives the size of the picture itself and slices that lie inside it
+AssertionError: frame.page.corners.t2: the pack: expected [ 1502, 187 ] to deeply equal [ 1504, 187 ]
+
+- Expected
++ Received
+
+  [
+-   1504,
++   1502,
+    187,
+  ]
+
+ ❯ tests/world/kit/ui_kit.test.ts:436:101
+    434|       const strips = (row as unknown as { strips?: Sides }).strips;
+    435|       expect(strips !== undefined, `${name}: \`strips\` on the row, an…
+    436|       if (strips !== undefined) expect(sizeOf(files.get(row.file)!, ro…
+       |                                                                                                     ^
+    437|       const [w, h] = sizeOf(whole.get(row.file) ?? files.get(row.file)…
+    438|       expect(row.size, name).toEqual([w, h]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/world/kit/ui_kit.test.ts > the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause > holds what lies in public/assets/ui/, where it lies there, to the sources as they are now
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "public/assets/ui/kit/register.json is not what the sources give now",
++   "public/assets/ui/pack.json is not what the sources give now",
++ ]
+
+ ❯ tests/world/kit/ui_kit.test.ts:563:32
+    561|   it('holds what lies in public/assets/ui/, where it lies there, to th…
+    562|     if (!existsSync(join(ROOT, OUT))) return; // public/assets/ is com…
+    563|     expect(check(ROOT).faults).toEqual([]);
+       |                                ^
+    564|   });
+    565|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 26 passed | 1 expected fail (29)
+   Start at  15:32:14
+   Duration  34.85s (tests 84%, import 15%, transform 1%)
+
