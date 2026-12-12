@@ -119,6 +119,31 @@ function layOf(it: DrawItem): Laid {
 }
 
 /**
+ * The turns of the wash's gate one stand-in costs the one who draws (the row's fourth clause, its cost, counted
+ * and not timed: a turn of the gate ends a batch of the card). src/scenes/level/view.ts, `gateAt`: "A turn
+ * stands before the shape only where the gate turns there"; a part through `wash` carries its thing's number
+ * and a part through `add` the mark 0, so along the parts of one thing, in the order laid, the gate turns
+ * where the road changes from `add` to `wash` or back, and once more after a last wash part. A part the view
+ * draws nothing of (no breadth, no height or no strength: view.ts, `part`, its first line) turns no gate.
+ */
+function turnsOf(it: DrawItem): number {
+  let turns = 0;
+  let washing = false;
+  const through = (wash: boolean): PictureSink['add'] => (_shape, _x, _y, sx, sy, _rot, _colour, alpha) => {
+    if (sx === 0 || sy === 0 || alpha <= 0) return;
+    if (wash !== washing) turns++;
+    washing = wash;
+  };
+  const sink: PictureSink = {
+    add: through(false),
+    wash: through(true),
+    picture: () => { throw new Error('The stand-in of a hazard lays no picture'); },
+  };
+  layRow(it, sink);
+  return washing ? turns + 1 : turns;
+}
+
+/**
  * The first item of one hazard of the test (its mark; the second is its line alone), as the scene lists it:
  * in its tell with the share `run` of the tell gone by, or live. The pieces of a cut mark are the test's own:
  * the mark's whole half about the way the knight faces the place from.
@@ -214,5 +239,17 @@ describe('the stand-in of a tell: its fills are the mark\'s wash, counted by the
     expect(one).toBeGreaterThan(0);
     const pile = weight(pileAt(Array.from({ length: markWashCap() + 1 }, () => begun), at));
     expect(pile, `a pile of ${markWashCap() + 1} tells weighs ${pile.toFixed(3)} at its middle and one strike ${one.toFixed(3)}`).toBeLessThan(one);
+  });
+
+  // The cost of the cure of Dec 10, 2026 (the grown part laid through `wash`), added Dec 12, 2026 by the
+  // scene's builder on floor reader 7's reading of the row: the tell at its half, its growing fill laid and
+  // counted, turns the gate as often as the same tell at its first tick, where nothing has grown.
+  it.each(CASES)('turns the wash\'s gate no more often for the growing fill of the tell of $name', (c) => {
+    const first = itemOf(c, 0);
+    const half = itemOf(c, 0.5);
+    expect(first.form, c.name).toBe('tell');
+    expect(half.t, c.name).toBeGreaterThan(first.t);
+    expect(turnsOf(first), c.name).toBeGreaterThan(0);
+    expect(turnsOf(half), `${c.name}: a part through add lies between two wash parts of the one tell`).toBe(turnsOf(first));
   });
 });
