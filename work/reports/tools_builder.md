@@ -34,6 +34,8 @@ THE COMMIT. MEASURED: `git diff-tree -r --no-renames b8e346a5 33e7f34b`: one pat
 
 NOT RUN by me on it: tests/capture/data-on-disk.test.ts and tests/capture/playproof-choice-rider.test.ts (the lot rode; the lead's tb221: "your own run of the two files is not asked before that", the landing builder rides tests/capture whole on the new head). No type check on it.
 
+MEASURED AFTER THE LOT, 7:05 to 7:09 PM, each run alone, on the tree of cbb40cba laid again by `git checkout --detach` under the flag (all blobs held, no fetch), the working tree's one file being the commit's blob 94898f32 (git hash-object) for runs 2 and 3: (1) RED FIRST, cbb40cba as it stands: `npx vitest run tests/capture/data-on-disk.test.ts`: exit 1, 101 s, 13 passed, 1 failed at tests/capture/data-on-disk.test.ts:319:107, naming my file alone. (2) with the line: the same command: exit 0, 95 s, 14 passed (14). (3) with the line: `npx vitest run tests/capture/playproof-choice-rider.test.ts`: exit 0, 69 s, 2 passed (2). This is the cut with the line, not the commit's own tree (b8e346a5 with the line): that tree was laid by nobody. The file put back to b68eff93, status 0; main c8fa7029 laid back, status 0, df 5,518.
+
 WHAT I TAKE FROM IT: a new test file of mine in another owner's folder is said to that owner at the push with its path (the lead's pm288 (8), the keeper's line of 6:54 PM), and that folder's own test of the folder is run on it before the hand-in.
 
 ## LOT HF OF THE KEEPER: the page checks no seat had run, made on a build of main c8fa7029d88c70e47457b27133c6221084672c38. Dec 11, 2026, 4:34 PM to 5:51 PM MT. No head: a measure.
