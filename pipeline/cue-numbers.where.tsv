@@ -28,3 +28,4 @@ B246	entryKey	entry_map/\bHeavy cloven-hoof stomp at entry key (\d+)/
 B275	entryKey	entry_map/\bHeavy iron-greave stomp at entry key (\d+)/
 B613	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
 B353	entryKey	entry_map/\btitan_grind_step at entry key (\d+)/
+B414	entryKey	entry_map/\beyewheel_spin_up at entry key (\d+)/

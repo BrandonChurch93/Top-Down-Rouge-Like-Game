@@ -2,6 +2,14 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3351, row 9 of 11: B414, Giant Brazen Eye-Wheel (LA8) (Dec 12, 2026, 7:05 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. One line of the cue's own, a moment told by the cue for its body (bossBeat `<body>|B414`), BESIDE the line it had (Pounce Chain, tell), which stays: two hand rows of `pipeline/sound-triggers.where.tsv`. One row of BY_HAND in `tests/sound/gen/pairing-gen.ts` (the core math's builder's yes of 6:15 and 6:22 AM MT). The entry key: one row of `pipeline/cue-numbers.where.tsv`, read from the plan's map (`game-plan/sound/coverage.tsv`). The new line has no sender until the bosses' builder lays his over this head: SILENT until then; the line that stays is heard as before. No file of `pipeline/lib` opened; no number typed.
+
+MEASURED on the worktree before the commit, each alone: `node pipeline/data.mjs` exit 0, data set sha256 begins a4942300; `--check` 0; four files alone: `tests/data/sound-triggers.test.ts` 2 failed of 41 (the cues of this row not yet cured), `tests/data/cue-entry-keys.test.ts` 2 failed of 4, `tests/sound/pairing.test.ts` 2 failed of 9 (B283 at l.27 and l.37, as on 41f2e014), `tests/sound/owed.test.ts` 1 failed of 133 at l.344 with 31 lines (23 on 41f2e014). NOT RUN in this commit: node --test pipeline/tests/, tsc, the whole lists (once, at the last row).
+
+UNDO: `git revert` of this commit alone takes the row out with its made data; then `node pipeline/data.mjs --check` reads 0.
+
 ## O3351, row 8 of 11: B353, Gold-Seam Titan (LA8) (Dec 12, 2026, 7:03 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. One line of the cue's own, a moment told by the cue for its body (bossBeat `<body>|B353`), IN THE PLACE of the line it had (the body's setting down), a key early: one hand row of `pipeline/sound-triggers.where.tsv`. One row of BY_HAND in `tests/sound/gen/pairing-gen.ts` (the core math's builder's yes of 6:15 and 6:22 AM MT). The entry key: one row of `pipeline/cue-numbers.where.tsv`, read from the plan's map (`game-plan/sound/coverage.tsv`). The new line has no sender until the bosses' builder lays his over this head: SILENT until then, and the line that went is not heard either. No file of `pipeline/lib` opened; no number typed.

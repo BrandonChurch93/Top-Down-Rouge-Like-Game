@@ -7610,8 +7610,8 @@
   },
   "cueNumbers": {
     "counts": {
-      "cues": 28,
-      "numbers": 29
+      "cues": 29,
+      "numbers": 30
     },
     "cues": {
       "B007": {
@@ -8045,6 +8045,26 @@
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
               "line": 14
+            }
+          }
+        }
+      },
+      "B414": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 726,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\beyewheel_spin_up at entry key (\\d+)/",
+            "line": 1680,
+            "lines": [
+              1680
+            ],
+            "read": "entry_map/\\beyewheel_spin_up at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 31
             }
           }
         }

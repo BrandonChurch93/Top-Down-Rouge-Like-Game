@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 163,
+      "bossBeat": 164,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2197,
+    "lines": 2198,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -3425,6 +3425,10 @@
       {
         "key": "enemy_la8_giant_brazen_eye_wheel|Pounce Chain|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_giant_brazen_eye_wheel|B414",
+        "trigger": "bossBeat"
       }
     ],
     "B415": [

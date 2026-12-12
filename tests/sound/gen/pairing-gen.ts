@@ -384,6 +384,8 @@ const BY_HAND: Record<string, Pair[]> = {
   B275: [pair('attackBeat', key('enemy_la6_giant_iron_juggernaut', 'Wall Breaker', 'tell')), pair('bossBeat', key('enemy_la6_giant_iron_juggernaut', 'B275'))],
   // The Gold-Seam Titan's grinding step: the plan's map gives it a key of the entry, so it is heard on the first step of that key, not when the body is set down (O3351; the lead's bb97 (c); the data's hand row).
   B353: [pair('bossBeat', key('enemy_la8_gold_seam_titan', 'B353'))],
+  // The Giant Brazen Eye-Wheel's spin-up: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B414: [pair('attackBeat', key('enemy_la8_giant_brazen_eye_wheel', 'Pounce Chain', 'tell')), pair('bossBeat', key('enemy_la8_giant_brazen_eye_wheel', 'B414'))],
   B441: [
     pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B441')),
     pair('bossBeat', key('enemy_la2_giant_dire_wolf', 'B441')),

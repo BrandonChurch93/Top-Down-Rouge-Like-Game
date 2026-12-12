@@ -5115,6 +5115,14 @@
           "entryKey": 4
         }
       },
+      "B414": {
+        "cue": "B414",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Brazen Eye-Wheel (LA8): eyewheel_spin_up",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B430": {
         "cue": "B430",
         "file": "game-plan/sound/cues.tsv",
@@ -5189,7 +5197,8 @@
       "B246",
       "B275",
       "B613",
-      "B353"
+      "B353",
+      "B414"
     ]
   },
   "dropChances": {
