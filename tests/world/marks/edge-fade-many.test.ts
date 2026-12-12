@@ -925,4 +925,133 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
       });
     }
   });
+  describe('row 9: two strokes, the met slices at an end of the piece', () => {
+    const PALE = 0xeeeeee;
+    const paleShare = MID / R;
+    const paleLaid = recorded((lay) => lay('sector', CX, CY, R, R, ROT, HALF, paleShare));
+    const paleSector = (a: number, b: number): CutShape => ({ shape: 'sector', x: CX, y: CY, sx: R, sy: R, rot: way((a + b) / 2), p0: ((b - a) / 2) * STEP, p1: paleShare });
+    const two = (dark: (whole: boolean) => readonly CutShape[], pale: readonly CutShape[], at: number): { calls: Call[]; dark: Under[]; pale: Under[]; A: number; B: number; ends: ReturnType<typeof laid>['ends'] } => {
+      const calls: Call[] = [];
+      const below: Under[] = [];
+      const sink = { add: (...words: unknown[]) => { calls.push(words as unknown as Call); }, picture: () => undefined } as unknown as WorldSink;
+      const under = { add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number) => { below.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); }, picture: () => undefined } as unknown as WorldSink;
+      const ground: Ground = { under, of: (l, whole) => (l.p1 === paleShare ? pale : dark(whole)) };
+      const m = way(at);
+      const box: LaidBox = { x0: CX + MID * Math.cos(m) - 0.3, y0: CY + MID * Math.sin(m) - 0.3, x1: CX + MID * Math.cos(m) + 0.3, y1: CY + MID * Math.sin(m) + 0.3 };
+      expect(fadedLine(sink, BAND, [{ colour: COLOUR, laid: BAND }, { colour: PALE, laid: paleLaid }], { boxes: [box], length: LENGTH, pad: PAD, lap: LAP, steps: 3 }, ground)).toBe(true);
+      const ends = edgeEnds([pieceOf('sector', CX, CY, R, R, ROT, HALF, SHARE)!], [box], LENGTH, PAD)[0]!;
+      expect(ends.cut).toHaveLength(1);
+      return { calls, dark: below.filter((c) => c.colour === COLOUR), pale: below.filter((c) => c.colour === PALE), A: ends.cut[0]![0] / MID / STEP, B: ends.cut[0]![1] / MID / STEP, ends };
+    };
+    const first = (w: boolean): CutShape[] => [...(w ? Array.from({ length: 6 }, (_, j) => chord(j * 1.5, (j + 1) * 1.5, 0.2)) : Array.from({ length: 3 }, (_, j) => chord(j * 3, (j + 1) * 3, 0.19))), sector(9, 32)];
+    const last = (w: boolean): CutShape[] => [sector(0, 23), ...(w ? Array.from({ length: 6 }, (_, j) => chord(23 + j * 1.5, 23 + (j + 1) * 1.5, 0.2)) : Array.from({ length: 3 }, (_, j) => chord(23 + j * 3, 23 + (j + 1) * 3, 0.19)))];
+    /** The dark stroke's bare part under the pale outer half in a wedge from the step `a` to `b` (row 6): within the pale line's straight side there. */
+    const bare = (a: number, b: number): Line => {
+      const m = way((a + b) / 2);
+      return [Math.cos(m), Math.sin(m), (MID - PAD - LAP) * Math.cos(((b - a) / 2) * STEP) + Math.cos(m) * CX + Math.sin(m) * CY];
+    };
+    /**
+     * The test's own count of the dark stroke's cells on the met slices `m0` to `m1`: `only` are the ways where
+     * the pale stroke lies whole. In each whole stretch the dark one is whole there and inside its bare part
+     * between, in wedges a step wide at the most; each part a lap over the next, and a lap out at a fade's
+     * strong end or a sector of the ground's, NONE AT THE PIECE'S OWN END. Its fades: three flat steps each, bare.
+     */
+    const cellsOfTwo = (got: ReturnType<typeof two>, lay: (whole: boolean) => readonly CutShape[], m0: number, m1: number, only: readonly (readonly [number, number])[]): Cell[] => {
+      const whole = lay(true).filter((q) => q.shape === 'box');
+      const side = lay(false).filter((q) => q.shape === 'box');
+      const cells: Cell[] = [];
+      for (const [X, Y] of [[0, got.A], [got.B, 32]] as const) {
+        const lo = Math.max(X, m0);
+        const hi = Math.min(Y, m1);
+        const out = (w: number): number => ((w === lo && lo === 0) || (w === hi && hi === 32) ? 0 : LAP);
+        const bound = (u: number, v: number): void => {
+          const n = Math.max(1, Math.ceil(v - u - 1e-9));
+          for (let j = 0; j < n; j++) {
+            const a = u + ((v - u) * j) / n;
+            const b = u + ((v - u) * (j + 1)) / n;
+            cells.push({ lines: [...wedge(way(a), way(b), out(a), out(b)), bare(a, b)], alpha: 1, of: whole, name: `bare from ${a} to ${b}` });
+          }
+        };
+        let from = lo;
+        for (const [su, sv] of only) {
+          const u = Math.max(lo, su);
+          const v = Math.min(hi, sv);
+          if (!(v > u)) continue;
+          if (u > from) bound(from, u);
+          cells.push({ lines: wedge(way(u), way(v), out(u), out(v)), alpha: 1, of: whole, name: `whole from ${u} to ${v}` });
+          from = v;
+        }
+        if (hi > from) bound(from, hi);
+      }
+      for (const r of got.ends.ramps) {
+        const a0 = r.from / MID / STEP;
+        const a1 = r.to / MID / STEP;
+        expect(a0).toBeGreaterThan(m0);
+        expect(a1).toBeLessThan(m1);
+        expect(a1 - a0).toBeLessThan(3);
+        for (let q = 0; q < 3; q++) {
+          const a = a0 + ((a1 - a0) * q) / 3;
+          const b = a0 + ((a1 - a0) * (q + 1)) / 3;
+          cells.push({ lines: [...wedge(way(a), way(b), 0, 0), bare(a, b)], alpha: r.at + ((r.end - r.at) * (q + 0.5)) / 3, of: side, name: `step ${q + 1} of the fade from ${a0}` });
+        }
+      }
+      return cells;
+    };
+    /** The cells at the whole strength in their order: which of them are whole, which bare. */
+    const names = (cells: readonly Cell[]): string => cells.filter((c) => c.alpha === 1).map((c) => c.name.split(' ')[0]).join(' ');
+    // The pale stroke's sector from 0.3 (or to 31.7) has 32 corners of its own, 31.7 / 32 of a ring's step apart.
+    const OWN = 31.7 / 32;
+
+    it('the first end, the pale stroke a straight piece over the first 0.3 steps: the dark one WHOLE from the piece\'s end, no lap out there; then bare in two wedges', () => {
+      const got = two(first, [chord(0, 0.3, 0.1), paleSector(0.3, 32)], 4);
+      // The scene, checked: the first whole stretch holds less than two of the pale sector's own steps; the second begins amid them.
+      expect(got.A - 0.3).toBeGreaterThan(1.1);
+      expect(got.A - 0.3).toBeLessThan(2 * OWN - 0.1);
+      expect(got.B).toBeGreaterThan(0.3 + 5 * OWN + 0.05);
+      expect(got.B).toBeLessThan(0.3 + 6 * OWN - 0.05);
+      const cells = cellsOfTwo(got, first, 0, 9, [[0, 0.3], [0.3 + 6 * OWN, 32]]);
+      expect(names(cells)).toBe('whole bare bare bare whole');
+      expect(got.dark.filter((c) => c.shape === 'sector')).toEqual([asCame(sector(9, 32))]);
+      asCells(got.dark, cells);
+      expect(got.pale).toContainEqual({ ...chord(0, 0.3, 0.1), colour: PALE, alpha: 1 });
+      expect(got.calls.filter((c) => c[6] === COLOUR)).toEqual([]);
+    });
+
+    it('the first end, the pale stroke one sector on the ring\'s own corners, the first stretch holding ONE step of it (never one step alone): the dark one bare from the piece\'s end in two wedges, no lap out at the end, a lap between', () => {
+      const got = two(first, [paleSector(0, 32)], 3.4);
+      expect(got.A).toBeGreaterThan(1.1);
+      expect(got.A).toBeLessThan(1.9);
+      expect(got.B).toBeGreaterThan(5.1);
+      expect(got.B).toBeLessThan(5.9);
+      const cells = cellsOfTwo(got, first, 0, 9, [[6, 32]]);
+      expect(names(cells)).toBe('bare bare bare whole');
+      asCells(got.dark, cells);
+      expect(got.pale.filter((c) => c.shape === 'sector')).toEqual([{ ...paleSector(6, 32), colour: PALE, alpha: 1 }]);
+    });
+
+    it('the last end, the same pale sector, the last stretch holding one step of it: the dark one bare to the piece\'s end in two wedges, no lap out at the end', () => {
+      const got = two(last, [paleSector(0, 32)], 28.6);
+      expect(got.A).toBeGreaterThan(26.1);
+      expect(got.A).toBeLessThan(26.9);
+      expect(got.B).toBeGreaterThan(30.1);
+      expect(got.B).toBeLessThan(30.9);
+      const cells = cellsOfTwo(got, last, 23, 32, [[0, 26]]);
+      expect(names(cells)).toBe('whole bare bare bare');
+      expect(got.dark.filter((c) => c.shape === 'sector')).toEqual([asCame(sector(0, 23))]);
+      asCells(got.dark, cells);
+    });
+
+    it('the last end, the pale stroke a straight piece over the last 0.3 steps: the dark one whole to the piece\'s end, no lap out there', () => {
+      const got = two(last, [paleSector(0, 31.7), chord(31.7, 32, 0.1)], 27.3);
+      // The scene, checked: each stretch ends or begins amid the pale sector's own steps.
+      expect(got.A).toBeGreaterThan(25 * OWN + 0.1);
+      expect(got.A).toBeLessThan(26 * OWN - 0.1);
+      expect(got.B).toBeGreaterThan(29 * OWN + 0.1);
+      expect(got.B).toBeLessThan(30 * OWN - 0.1);
+      const cells = cellsOfTwo(got, last, 23, 32, [[0, 25 * OWN], [30 * OWN, 32]]);
+      expect(names(cells)).toBe('whole bare bare whole');
+      asCells(got.dark, cells);
+      expect(got.pale).toContainEqual({ ...chord(31.7, 32, 0.1), colour: PALE, alpha: 1 });
+    });
+  });
 });
