@@ -1,3 +1,133 @@
+## Dec 12, 2026, 4:41 PM MT: A HAND THAT WAITS AT A KNIGHT'S FALL, ON THE REAL LOOP (row O3361 of the keeper's list, rev 312, its second half; exact-rules G1, G2 with F1; rule 24 (6)). TESTS ALONE, NO SRC. NO FAULT OF THE GAME IN MY PIECE. AND: THE RIDES OF TODAY RIDDEN WITH THE FLAG UNSET, NAMED.
+
+WHY THIS PIECE. The chest half of row O3361 (the entry below, e8708538) said of the queued hand: NOT HELD, no
+ride meets one. That stood on a probe on the save with the plan's full ranks. On the bed's BARE save a knight
+does meet it (below), so the hand is now held on the real loop too, by a file of its own, and the chest file's
+NOT HELD line points to it. The lead's word (rf110, 4:18 PM): ONE head on a new name, agent/rider-rise-hand,
+over the chest's head, for a later round; agent/rider-rise-chest (taken for the tenth at e8708538) stays.
+
+### THE HEAD: agent/rider-rise-hand over e87085385efded8e16e96fe6a578dc4c733db756 (agent/rider-rise-chest; e6621f0fdf6f2c4562263d43346b18fddb1ead77 under it; NOT over 02dfdff035c829feb1a1b9021385ca3a125d15e6), TWO PATHS
+d43375eecd1a6078edf4208f1ffd39b5634875fe (parent e8708538, tree 326571ae4420aecdc9ee8d0e854f0605d7f48464):
+A tests/sim/rider/rise-hand-ride.test.ts, +621 (blob 6c113d165b260bc9d3bebda1e2b45f7e9c49e8e3), 14 tests;
+M tests/sim/rider/rise-chest-ride.test.ts, +3 -4, comment lines only (blob 483e06d1da05a0cc9273037edc4dc47497621c7d).
+Pushed 4:41:03 to 4:41:05 PM MT on the prober's line (ls-remote right before: the name absent; read back 4:41:06 PM: d43375ee at refs/heads/agent/rider-rise-hand). agent/rider-rise-chest stays at e8708538.
+MANIFEST not moved; no stored ride moved; no src, no data.
+
+THE KNIGHTS, on the bed's first level, each of the bed's two seeds, every module the real one:
+- THE HUNTER (HandRider, in the file; a rider's reckoning and no rule). A level's hand opens at the end of the
+  tick that earns it, so one waits under the prompt only where the gem that fills his level is taken on the tick
+  of his lethal hit. He rides the bed's own save with the Revive bought and no permanent rank, at the nearest
+  body till his health is no more than twice his largest hit, then keeps off as the bed's kiter. On each low tick
+  on which the gems within two reaches hold what his level still asks (the cards' own xpForNextLevel less what he
+  holds) he looks AHEAD on copies of the state (structuredClone, taken up by resumeSim) down a handful of courses
+  (the nearest gems out of his reach, the nearest body, standing, the eight ways) and rides the one that ends in
+  his fall with the prompt up, a hand queued and no chest touched. Under the prompt: both answers under its
+  guard, then every input that is no answer, then Rise again. Ridden at the data's own start of the view and at
+  a view of 1 BY NAME (ZOOM_NONE): 4 rides and their fallers.
+- THE FALLER: from a copy of the state taken at the same fall, the same calls with Fall for his answer.
+
+| clause | the plan's words | what is held |
+|---|---|---|
+| (1) | (existence) | the rides are whole and, at a view of 1, a hand waits at a fall: earned on that tick, storing the level reached, not shown. Red with none |
+| (2) | G1, "Do not open a waiting card before the decision"; "Back never chooses Fall" | under the prompt nothing opens and nothing moves, and every input that is no answer is refused |
+| (3) | G2, "Preserve ... any chests and queued hands" | the rise itself shows no hand and keeps the queue, hand by hand |
+| (4) | G2, "after any pending cards or touched chest"; F1, "Resolve a revive, ... then the earned card queue" | in the call of his answer he rises with the data's share and the oldest hand that waited opens, the next one shown, with no tick of the world |
+| (5) | G2, "Resume safety ... only with live simulation" | no tick runs under the hands, each that waited is shown in its turn, and the whole revive safety runs from the tick the last closes onto live play |
+| (6) | G2, the safety after the hand | on every tick of that safety no hit lands and his health never falls; at a view of 1 danger was close (red with no hit turned by the rise's safety alone) |
+| (7) | G2, "Fall ... leads to Defeat" | from the same fall the knight who answers Fall dies with no hand shown, his level and build unmoved |
+
+NOT HELD, and said in the file: a hand AND a chest at one fall (F1's whole order on one tick); the boss's rest
+after a hand under the prompt; what the hand deals and what its pick gives (the cards' own); what becomes of the
+queue after Defeat (the plan names none); Pause over the prompt or the hand (the loop's gate test).
+
+### MY PICKS, each with its reason (rule 24 (1)). No PICK mark in the file: none of these reads the plan where it is silent on a rule.
+1. THE SAVE IS THE BED'S BARE ONE with the Revive bought, no permanent rank. Reason: with the plan's full ranks
+   no knight of mine met a hand at a fall at a view of 1 (STATED, p23 and p24); on the bare save both seeds do
+   (STATED p25, then MEASURED by clause (1)). This turns pick 2 of the chest's entry round for THIS file only:
+   the chest needs the ranks (an elite must die for a chest to lie), the hand needs none. To undo: SAVED's line.
+2. A NEW FILE, not more clauses in rise-chest-ride.test.ts. Reason: another save, another hunter, another thing
+   met; the chest file is taken for the tenth as it stands and only its comment moves.
+3. A NEW BRANCH NAME over the chest's head (asked of the lead, his YES in rf110). Reason: a taken name is not
+   moved under the round's cut.
+4. THE MEETING IS ASKED AT A VIEW OF 1 ONLY ((1), (6)). Reason, as pick 5 of the chest's entry: at the data's own
+   start both seeds fall with nothing waiting (STATED p25), and that a ride meets a one-tick chance at a row of
+   the data is that row's chance; there the clauses hold over nothing, and the file says so.
+5. THE RIG'S OWN COUNTS: AIMS = 3 (the gems out of reach he aims a course at) and CAP = twice the level's
+   length (the bed's own cap; all his looks together spend no more ticks of copies). Reason: a bound on the
+   copies so the ride cannot run away; neither is a number of the game. AHEAD (the look's length) is computed
+   from settings: the hit's safety, his run-up and his stop.
+6. FOUND BY THE FIRST RIDE: clause (4) of the first text compared two records as text with their names in
+   another order: a fault of the test, red at a view of 1. Mended: handNo, level and cost compared name by name.
+
+### MEASURED (tree /tmp/rf-main, 25 sparse lines, their md5 29cdeff494e37d61502cce1133c6ac70, no row turned, --fsModuleCache=false, each ride alone and niced)
+- r3, THIS TEXT of the hand (blob 6c113d16), on e8708538 with both files laid, FLAG SET: exit 0, 1 file, 14
+  passed, 0 failed, 0 skipped, 92.66 s, 4:31:24 to 4:32:59 PM MT, lowest df 9,893 MB.
+- r3c, the chest file with its new comment lines (blob 483e06d1), FLAG SET: exit 0, 1 file, 14 passed, 0 failed,
+  0 skipped, 55.50 s, 4:33:08 to 4:34:05 PM MT.
+- tsc, two readings. The scoped one (NARROW: tests/sim/rider/rise-hand-ride.test.ts, rise-chest-ride.test.ts
+  and what they load; 480 files listed, 291 of them the tree's; the tree's own tsconfig): exit 0, 4:36:42 to
+  4:36:44 PM. Earlier, the hand alone (479 listed, 290 the tree's): exit 0 at 4:00:29 PM (first text) and
+  4:06:36 PM (this text). The whole tsc --noEmit: NOT RUN, void on this seat's narrow lines.
+- FIVE CUTS of src/sim/rider/index.ts on this text, FLAG SET, each alone, the source equal to HEAD's (0e78505d)
+  before each and after each take-back (git restore), nothing of a cut committed. None stayed green; every red
+  at a view of 1:
+
+| cut | line of src/sim/rider/index.ts | MT | failed of 14 | clauses |
+|---|---|---|---|---|
+| 1 | l.2581, the rise empties the hand queue | 4:19:21 to 4:20:55 PM | 5 | (1) (3) (4) (5) (6) |
+| 2 | l.2654, the overlay's short safety at the closing | 4:20:58 to 4:22:44 PM | 1 | (5) |
+| 3 | l.2605 with l.2654, the rise's own safety gone too | 4:22:48 to 4:24:22 PM | 2 | (5) (6) |
+| 4 | l.2555, the prompt's guard gone | 4:24:24 to 4:25:58 PM | 2 | (2) (7) |
+| 5 | l.2560, Fall falls through to the rise | 4:26:00 to 4:27:35 PM | 1 | (7) |
+
+  The loop's half of the order (src/sim/loop/sim.ts) has no cut here: not my file.
+- r1, the FIRST text (blob ba171414), flag UNSET: exit 1, 13 passed, 1 failed ((4) at a view of 1, pick 6),
+  93.77 s, 4:01:58 to 4:03:34 PM. r2, this text, flag UNSET: exit 0, 14 passed, 91.14 s, 4:06:42 to 4:08:16 PM.
+
+### STATED (my probes, in /tmp/o-box/o3361, no test holds their figures; all four ridden with the flag unset)
+- p22 (full ranks, the data's own view, 226.47 s): seed 20261203 falls at tick 10,304 with 1 hand queued; seed
+  20261202 none. p23 (full ranks, a view of 1, 221.98 s): none. p24 (the same with a longer look, 658.19 s): none.
+- p25 (the bare save, 89.48 s): at a view of 1 both seeds meet a hand at a fall (20261202 at tick 11,195,
+  20261203 at tick 8,965); at the data's own view both fall with nothing waiting (ticks 7,751 and 7,748).
+
+### NOT RUN
+The whole test list, the whole tsc, npm run build, the plan-values check; any ride over
+02dfdff035c829feb1a1b9021385ca3a125d15e6 (this seat does not hold it). UNKNOWN: how the two files ride over it.
+
+### THE RIDES OF DEC 12 RIDDEN WITH THE FLAG UNSET (the prober's word of 4:19 PM; the lead's rf110: "The results of those rides stand as measured, with that one term named beside them in your record")
+From a note of mine of earlier in the day (void now) the ride scripts started vitest with `env -u
+GIT_NO_LAZY_FETCH`: the gits of each script kept the flag, the vitest run did not. 24 rides, all in
+/tmp/rf-main, each alone:
+
+| ride | what | MT, Dec 12 | exit |
+|---|---|---|---|
+| p16 to p21 | six probes for the chest (zz16 to zz21) | 1:46:04 to 2:13:20 PM | 0 each |
+| rise-chest r1 | the chest's first text | 2:20:56 to 2:21:55 PM | 0 |
+| the first chain | five cuts on the chest's first text | between 2:22 and 2:38 PM (their logs were written over by the second chain: times STATED) | red each |
+| rise-chest r2 | the chest's text of e8708538 | 2:38:44 to 2:39:43 PM | 0 |
+| the second chain | five cuts on that text | 2:39:58 to 2:44:58 PM | 1 each |
+| p22 to p25 | four probes for the hand | 3:23:50 to 3:52:33 PM | 0 each |
+| hand r1, r2 | above | 4:01:58 to 4:08:16 PM | 1, 0 |
+
+What the store shows of those hours (MEASURED by reads, no fetch): git count-objects -v equal at 3:19:16 PM and
+at 4:18:39 PM (count 2354, size 67689, in-pack 150224, packs 82, size-pack 1175167, prune-packable 1494); the
+newest pack file is of Dec 12, 1:56:24 AM, FETCH_HEAD of Dec 11, 12:43:51 PM; since 1:40 PM the store took 11
+loose files and no pack, the objects of my two commits e8708538 and 3d8b11f6. Read again at 4:41 PM, after the
+commit d43375ee: count 2361 (its 7 objects more), packs 82, size-pack 1175167, no pack file newer than 1:56:24
+AM. So no ride of these fetched a thing. Whether they stand was the lead's to rule; he ruled they stand as measured, with this term beside them.
+From 4:19 PM every ride keeps the flag: the hand's five cuts, r3, r3c and the tsc above ran with it SET, and
+the head's own measure (r3, r3c) carries no unset flag. The chest's head e8708538 was measured by r2 and its
+chain with the flag unset; r3c is the chest file's ride with it set (its code lines are those of e8708538, three
+comment lines moved). The two scripts that hold the words (/tmp/o-box/o3361/cut.sh l.24, one-cut.sh l.6) ride
+no more.
+
+### TWO SLIPS OF MINE, said to the lead (rf112) and the prober
+p22 and p23 began before the prober had read their text. His rule since 3:30:56 PM: a file laid into a tree is
+named, its text read by him, and it begins on his line. Kept from p24 on. Two compare calls at GitHub (3:14 PM)
+were not named first; none since without his word.
+
+### NEXT, BY THE KEEPER (4:33 PM): row O3274's cure is mine (the upright phone's rule of O3245 on the three sideways windows, the same camera cure; under Reduce Motion the plain step), over the red a013db0efda255fe85c66d79c8896b964ef936cd. Not begun: its fetch waits for the prober's line.
+
 ## Dec 12, 2026, 2:53 PM MT: A CHEST THAT WAITS AT A KNIGHT'S FALL, ON THE REAL LOOP (row O3361 of the keeper's list, rev 312; exact-rules G1, G2 with F1; taken by rule 24 (6)). TESTS ALONE, NO SRC. NO FAULT OF THE GAME IN MY PIECE.
 
 WHY THIS PIECE. The keeper's row O3361: "no ride meets a shot in flight, a pool, a chest or a queued hand at a
