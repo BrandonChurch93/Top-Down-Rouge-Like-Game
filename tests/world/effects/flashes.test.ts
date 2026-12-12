@@ -15,6 +15,8 @@ import { deathBurstTicks } from '../../../src/scenes/level/kinds';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { eliteClipTable, regularClipTable } from '../../../src/world/bodies/plan';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
+import { FLARE } from '../../../src/world/effects/flare';
+import { raised, wholeLight } from './flare-pairs';
 
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; add: boolean; ax: number; ay: number };
 function run(painter: WorldPainter, it: WorldItem, now = 0, flashing?: string): Laid[] {
@@ -40,7 +42,7 @@ const PACKED = new Map<string, FrameFacts>();
 for (const part of [BELL_PART, CENSER_PART, CURSE_PART, 'fx-greatsword', ROT_PART, STEEL_PART]) {
   const read = readPart(join(ROOT, 'assets-src', part)) as { part: unknown; faults: string[] };
   if (read.faults.length) throw new Error(read.faults.join('; '));
-  for (const f of (buildPart(read.part, sharpest()) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames) PACKED.set(f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay });
+  for (const f of (buildPart(read.part, sharpest().pxPerL) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames) PACKED.set(f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay });
 }
 const book: FrameBook = (name) => PACKED.get(name) ?? null;
 const LIFE = sunderLifeTicks();
@@ -68,7 +70,8 @@ describe('the storm line\'s sparks', () => {
   });
   it('go out over the life the data names, are over after it, and two scans do not show one crown', () => {
     const lit = (now: number): number => run(by(MUTATION_STORM), { ...scan, ...(now > 100 ? { endAt: 100 } : {}) } as WorldItem, now).reduce((a, p) => Math.max(a, p.alpha), 0);
-    expect(lit(100)).toBeCloseTo(SPARKS.glow, 12);
+    // the strongest picture of a fresh crackle with Flashing on: its paint, raised by what its light gave up (flare.ts, FLARE), or its light at its share
+    expect(lit(100)).toBeCloseTo(Math.max(raised(SPARKS.body, SPARKS.glow), SPARKS.glow * FLARE.share), 12);
     expect(lit(100 + LIFE - 1)).toBeLessThan(lit(100));
     expect(run(by(MUTATION_STORM), { ...scan, endAt: 100 } as WorldItem, 100 + LIFE)).toEqual([]);
     const a = run(by(MUTATION_STORM), scan, 100), b = run(by(MUTATION_STORM), { ...scan, id: 32 }, 100);
@@ -93,7 +96,9 @@ describe('the holy line\'s wings', () => {
     for (const p of run(by(MUTATION_HOLY), wing(1), 203)) { expect(p.frame.startsWith(`fx-greatsword/cut-${wingArcDeg()}-`)).toBe(true); expect(p.tint).toBe(WINGS.tint); }
     // light before paint: the upper wing lies over the knight
     const [paint, light] = run(by(MUTATION_HOLY), wing(1), 200);
-    expect(paint!.alpha / light!.alpha).toBeCloseTo(WINGS.body / WINGS.glow, 12);
+    // the light at its share with Flashing on, the paint raised by what the light gave up (flare.ts, FLARE)
+    const wholeOfLight = wholeLight(light!.alpha);
+    expect(paint!.alpha).toBeCloseTo(raised((wholeOfLight / WINGS.glow) * WINGS.body, wholeOfLight), 12);
     expect(WINGS.body).toBeLessThan(WINGS.glow);
   });
   it('a wing is two crescents back to back on the box\'s long middle line: both pass through the knight\'s flank and the far end, mirrored, and neither bulges out of the box', () => {

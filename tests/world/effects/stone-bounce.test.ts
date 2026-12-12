@@ -23,6 +23,8 @@ import { REDUCE_MOTION, RING_LOOKS } from '../../../src/world/effects/rings';
 import { LOOK } from '../../../src/world/effects/steel';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { STONES, STONE_BOUNCE_LOOK, STONE_FLASH, STONE_FRAMES, STONE_LIGHT_FRAMES, STONE_LOOK, STONE_PART, STONE_PART_SETTING, STONE_TRACE, stoneBounce } from '../../../src/world/effects/stones';
+import { FLARE } from '../../../src/world/effects/flare';
+import { expectPaintStays, raised } from './flare-pairs';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
@@ -78,7 +80,8 @@ const bounce = (age: number, over: Partial<WorldItem> = {}, word: Word = {}, b: 
 
 // THE STONE IN FLIGHT, as the scene lists it (model.ts l.4098): `angle` its last step's way, `size2` that step's length.
 const STEP = settingNumbers('w_runestones_speed_L_s')[0]! / ticksOf(1);
-const stone = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'shape', id: 2, x: AT.x, y: AT.y, x2: 1, y2: 1, size: R, size2: STEP, angle: 0, arc: 0, facing: 1, look: STONE_LOOK, form: 'base', t: 0.1, value: 0, shape: 'circle', stateSince: BORN, ...over } as WorldItem);
+// `arc` below 0: not told (the contract at `shape`, T55, as kit/REQUESTS.md R228 restates it; until then the 0 this stone carried said the same, and 0 is nought now: no trace)
+const stone = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'shape', id: 2, x: AT.x, y: AT.y, x2: 1, y2: 1, size: R, size2: STEP, angle: 0, arc: -1, facing: 1, look: STONE_LOOK, form: 'base', t: 0.1, value: 0, shape: 'circle', stateSince: BORN, ...over } as WorldItem);
 const stoneLine = (b: FrameBook = book): WorldPainter => {
   const l = weaponLines(b).find((x) => x.look === STONE_LOOK);
   if (!l) throw new Error('no line for the Rune Stones');
@@ -318,7 +321,9 @@ describe('the trace behind a stone in flight', () => {
       expect(p.tint).toBe(STONE_TRACE.tint);
       expect(p.ax).toBe(f.ax);
       expect(p.ay).toBe(f.ay);
-      expect(near(p.alpha, (i % 2 ? STONE_TRACE.glow : STONE_TRACE.body) * STONE_TRACE.fall[j]!)).toBe(true);
+      // the light at its share with Flashing on, the paint under it raised by what the light gave up, held at 1 (flare.ts, FLARE)
+      const fall = STONE_TRACE.fall[j]!;
+      expect(near(p.alpha, i % 2 ? STONE_TRACE.glow * fall * FLARE.share : raised(STONE_TRACE.body * fall, STONE_TRACE.glow * fall))).toBe(true);
     });
     expect(STONE_TRACE.tint).not.toBe(0xffffff);
     // the strength falls from the stone outward
@@ -346,18 +351,23 @@ describe('the trace behind a stone in flight', () => {
     }
     expect(STONE_TRACE.gapOfHit).toBeGreaterThan(0);
   });
-  it('reaches no farther back than the stone has flown since the scene first listed it, by the step the scene tells: none on its first tick, a length more as each is flown', () => {
+  // Each length GROWS IN from its near end (Dec 10, 2026; tests/world/effects/stone-reads.test.ts, NO LENGTH POPS IN WHOLE): this clause said "a length more as
+  // each is flown" and counted a length from the tick it fitted whole; it now counts it from the tick the stone has flown past its near end.
+  it('reaches no farther back than the stone has flown since the scene first listed it, by the step the scene tells: none on its first tick, a length more as the stone has flown past the near end of each', () => {
     expect(bolts(fly({}, 0))).toEqual([]);
     let d = R * STONES.share * STONE_TRACE.fromStone;
     for (let j = 0; j < STONE_TRACE.bits; j++) {
-      const far = d + STONE_TRACE.bitOfHit * R;
-      const short = Math.ceil(far / STEP) - 1, enough = Math.ceil(far / STEP);
-      expect(bolts(fly({}, short)).length).toBe(j * 2);
-      expect(bolts(fly({}, enough)).length).toBe((j + 1) * 2);
-      d = far + STONE_TRACE.gapOfHit * R;
+      const short = Math.floor(d / STEP), enough = Math.floor(d / STEP) + 1;
+      expect(bolts(fly({}, short)).length, `length ${j + 1}, not yet`).toBe(j * 2);
+      expect(bolts(fly({}, enough)).length, `length ${j + 1}, begun`).toBe((j + 1) * 2);
+      // and no bolt's far end lies farther behind the stone than it has flown (the bolt's length is its drawn height times its anchor's share)
+      for (const ticks of [short, enough]) for (const p of bolts(fly({}, ticks))) expect(stone().x - p.x + p.sy * FRAMES.get(BOLT)!.ay).toBeLessThanOrEqual(ticks * STEP + 1e-9);
+      d += (STONE_TRACE.bitOfHit + STONE_TRACE.gapOfHit) * R;
     }
     // a faster stone (Fletching, a later rank) has it sooner, by the step told and no speed typed here
-    expect(bolts(fly({ size2: STEP * 2 }, Math.ceil((R * STONES.share * STONE_TRACE.fromStone + STONE_TRACE.bitOfHit * R) / (STEP * 2)))).length).toBe(2);
+    const foot = R * STONES.share * STONE_TRACE.fromStone;
+    expect(bolts(fly({ size2: STEP * 2 }, Math.floor(foot / (STEP * 2)) + 1)).length).toBe(2);
+    expect(Math.floor(foot / (STEP * 2)) + 1).toBeLessThanOrEqual(Math.floor(foot / STEP) + 1);
   });
   it('is never drawn larger than the frame the pack makes of the bolt, at the closest start view in the sharpest window, with Area at its cap', () => {
     const f = FRAMES.get(BOLT)!;
@@ -373,9 +383,18 @@ describe('the trace behind a stone in flight', () => {
     const left = gone.pics.at(-1)!.alpha;
     expect(left).toBeGreaterThan(0);
     expect(left).toBeLessThan(1);
-    bolts(gone).forEach((p, i) => expect(near(p.alpha, bolts(whole)[i]!.alpha * left)).toBe(true));
+    // the light goes out and dims by the share; so does the paint alone (the light not laid); the paint under a light is raised from that paint, held at 1 (flare.ts, FLARE)
+    const ALONE: Word = { flashing: 'reduced' };
+    const wholeAlone = bolts(fly({}, 60, ALONE)), goneAlone = bolts(fly({ endAt, keptUntil: endAt + 3 }, 62, ALONE));
+    expect(wholeAlone.length).toBe(STONE_TRACE.bits);
+    bolts(gone).forEach((p, i) => { if (p.add) expect(near(p.alpha, bolts(whole)[i]!.alpha * left)).toBe(true); });
+    goneAlone.forEach((p, i) => expect(near(p.alpha, wholeAlone[i]!.alpha * left)).toBe(true));
+    expectPaintStays(bolts(gone), goneAlone, 'let go', 6);
     const half = fly({}, 60, { brightnessPct: 50 });
-    bolts(half).forEach((p, i) => expect(near(p.alpha, bolts(whole)[i]!.alpha * 0.5)).toBe(true));
+    const halfAlone = bolts(fly({}, 60, { ...ALONE, brightnessPct: 50 }));
+    bolts(half).forEach((p, i) => { if (p.add) expect(near(p.alpha, bolts(whole)[i]!.alpha * 0.5)).toBe(true); });
+    halfAlone.forEach((p, i) => expect(near(p.alpha, wholeAlone[i]!.alpha * 0.5)).toBe(true));
+    expectPaintStays(bolts(half), halfAlone, 'half', 6);
     expect(half.pics.at(-1)).toEqual(whole.pics.at(-1));
   });
   it('under Flashing reduced and under off adds no light: the paint of each length alone, as strong as with it on (restated Dec 6, 2026: the lead\'s rulings of 6:44 and 7:09 PM MT, every knight weapon\'s added light is dropped under reduced as under off)', () => {
@@ -384,7 +403,8 @@ describe('the trace behind a stone in flight', () => {
       const laid = bolts(fly({}, 60, { flashing: word }));
       expect(laid.length, word).toBe(STONE_TRACE.bits);
       expect(laid.every((p) => !p.add), word).toBe(true);
-      expect(laid, word).toEqual(bolts(fly()).filter((p) => !p.add));
+      // as strong as its own strength: with `on` the paint under its light is raised from it by what the light gave up, held at 1 (flare.ts, FLARE)
+      expectPaintStays(bolts(fly()), laid, word, 6);
     }
   });
   it('a stone whose pictures the pack holds and the bell\'s it does not is the stone and its shadow, with no trace', () => {

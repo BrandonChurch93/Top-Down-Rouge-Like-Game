@@ -36,7 +36,8 @@ export interface TicksRoom { readonly angles: readonly number[]; readonly from: 
 /**
  * Whether a mark can wear the ticks, and how: a round mark, a ring with a gap or an arc of a ring (a wedge
  * with a hole, or wider than a half turn), on which the ticks have SHOCK_TICKS.leastRunHeads of their own
- * length to run between where they first stand whole and the rim. Null: it wears what it wears without the word.
+ * length to run between where they first stand whole and the rim. Null: it wears what it wears without the word
+ * (also a card with a number that is none or without end: its place, its radius, its hole, a wedge's way or half angle).
  */
 export function ticksRoom(card: Card, outsetL: number, w: Lines): TicksRoom | null {
   if (card.kind === 'lane') return null;
@@ -44,7 +45,10 @@ export function ticksRoom(card: Card, outsetL: number, w: Lines): TicksRoom | nu
   const long = SHOCK_TICKS.headLongL;
   const across = SHOCK_TICKS.headAcrossL;
   const step = SHOCK_TICKS.stepDeg * RAD;
-  if (!Number.isFinite(card.x + card.y + card.r + card.hole + outsetL + w.surround) || !(w.dark > 0) || !(w.pale > 0) || !(w.surround >= 0) || !(step > 0) || !(long > 0) || !(across > 0)) return null;
+  // A wedge's way and half angle are asked with the other numbers (MARKS 218: a way that was no number laid
+  // every arrowhead at a place that is no number, and a half that was none wore a whole ring's ways).
+  const ways = card.kind === 'wedge' ? card.dir + card.half : 0;
+  if (!Number.isFinite(card.x + card.y + card.r + card.hole + outsetL + w.surround + ways) || !(w.dark > 0) || !(w.pale > 0) || !(w.surround >= 0) || !(step > 0) || !(long > 0) || !(across > 0)) return null;
   // The band's angle: a whole turn on a round mark and on a wedge whose gap is none.
   const span = card.kind === 'wedge' && card.half < Math.PI ? card.half * 2 : TURN;
   if (!(span > 0)) return null;

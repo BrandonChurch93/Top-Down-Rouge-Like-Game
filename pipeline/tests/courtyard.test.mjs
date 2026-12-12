@@ -56,3 +56,12 @@ test('courtyard pillars: a line that no longer reads so stops the reader by name
   const noSetting = clone(settings); delete noSetting[view.ofSetting];
   assert.throws(() => readCourtyardPillars(new Map([[prov.file, { lines }]]), noSetting, settingsProv), (e) => e instanceof CourtyardError && /holds no number/.test(e.message));
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('courtyard pillars: a ring named twice, and rings that list fewer pillars than the setting counts, stop the reader by name', () => {
+  const [one, two] = view.order, first = view.rings[one], second = view.rings[two];
+  fails(planLine.replace(` and ${two} ${second.count} at `, ` and ${one} ${second.count} at `), /the ring ".*" stands twice/);
+  // one point less in the first ring, and its own count one less: the ring agrees with itself, the sum no longer with the setting
+  const fewer = planLine.replace(`${one} ${first.count} at `, `${one} ${first.count - 1} at `).replace(/`\([^)]*\)`, /, '');
+  fails(fewer, /the rings list \d+ pillars and courtyard_pillar_count is/);
+});

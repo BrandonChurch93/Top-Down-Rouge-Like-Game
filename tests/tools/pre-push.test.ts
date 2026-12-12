@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { NOT_MEASURED } from '../../tools/lib/gate-host.mjs';
-import { commandOf, joinedOf, leftOf, PRE_PUSH, READS, testFilesOf, verdictOf } from '../../tools/pre-push.mjs';
+import { asMarkedOf, commandOf, joinedOf, leftOf, PRE_PUSH, READS, testFilesOf, verdictOf } from '../../tools/pre-push.mjs';
 
 /**
  * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
@@ -28,6 +28,11 @@ const FIXTURE = 'tests/tools/pre-push-fixture';
 const FIXTURE_FILE = `${FIXTURE}/ride.test.ts`;
 const SECOND = 'tests/tools/pre-push-second';
 const SECOND_FILE = `${SECOND}/ride.test.ts`;
+const MARKED = 'tests/tools/pre-push-marked';
+const MARKED_FILE = `${MARKED}/ride.test.ts`;
+/** The reporter of the tests failed as marked, as the line names it, and the list it writes beside a report. */
+const reporterOf = () => `--reporter=${join(ROOT, PRE_PUSH.asMarked.reporter)}`;
+const listOf = (report: string) => `${report}${PRE_PUSH.asMarked.ending}`;
 
 type Test = { title: string; status: string; ancestorTitles?: string[]; failureMessages?: string[] };
 const file = (name: string, tests: Test[], status?: string, message = '') => ({
@@ -46,9 +51,15 @@ describe('the step before a push: the line it rides', () => {
     expect(PRE_PUSH.folder).toBe('tests/tools');
     expect(commandOf(PRE_PUSH.folder, '/tmp/r.json')).toEqual({
       program: 'nice',
-      args: ['npx', 'vitest', 'run', 'tests/tools', '--reporter=default', '--reporter=json', '--outputFile.json=/tmp/r.json'],
+      args: ['npx', 'vitest', 'run', 'tests/tools', '--reporter=default', '--reporter=json', '--outputFile.json=/tmp/r.json', reporterOf()],
       words: 'nice npx vitest run tests/tools',
     });
+  });
+
+  it('asks, beside the report by name, the tests that failed as marked, written by a reporter of the tools that stands', () => {
+    expect(PRE_PUSH.asMarked.reporter).toBe('tools/lib/as-marked-reporter.mjs');
+    expect(existsSync(join(ROOT, PRE_PUSH.asMarked.reporter))).toBe(true);
+    expect(listOf('/tmp/r.json')).toBe('/tmp/r.json.as-marked.json');
   });
 
   it('rides, where no folder is named, the tools\' tests and then the whole folder of the contract\'s tests, and both stand with test files', () => {
@@ -123,6 +134,48 @@ describe('the step before a push: what it reads in a report', () => {
     expect(v.lines.join('\n')).toContain('2 files (2 passed, 0 failed); 3 tests: 3 passed, 0 failed, 0 skipped, 0 todo');
   });
 
+  it('counts a test that failed as marked apart from the passed, and names it (it.fails: the report by name calls it passed)', () => {
+    const v = verdict({ asMarked: [{ file: 'tests/tools/a.test.ts', titles: ['the tool', 'writes'] }] });
+    expect(v.ok).toBe(true);
+    expect(v.counts).toEqual({ files: 2, filesFailed: 0, tests: 3, passed: 2, failed: 0, skipped: 0, todo: 0 });
+    expect(v.asMarked).toEqual([{ file: 'tests/tools/a.test.ts', titles: ['the tool', 'writes'] }]);
+    expect(v.lines[0]).toContain('2 files (2 passed, 0 failed); 3 tests: 2 passed, 1 failed as marked (it.fails), 0 failed, 0 skipped, 0 todo');
+    expect(v.lines).toContain('tests/tools: 1 test failed as marked (it.fails), counted apart from the passed: tests/tools/a.test.ts > the tool > writes');
+    expect(v.lines.at(-1)).toBe('PASS: the push may go');
+    // Two of them, in the report's order; one that the report does not hold as passed is not taken from the passed.
+    const two = verdict({ asMarked: [{ file: 'tests/tools/b.test.ts', titles: ['the tool', 'counts'] }, { file: 'tests/tools/a.test.ts', titles: ['the tool', 'reads'] }, { file: 'tests/tools/a.test.ts', titles: ['the tool', 'no such test'] }] });
+    expect(two.counts?.passed).toBe(1);
+    expect(two.lines[0]).toContain('3 tests: 1 passed, 2 failed as marked (it.fails), 0 failed, 0 skipped, 0 todo');
+    expect(two.lines).toContain('tests/tools: 2 tests failed as marked (it.fails), counted apart from the passed: tests/tools/a.test.ts > the tool > reads; tests/tools/b.test.ts > the tool > counts');
+  });
+
+  it('says the line as it always read where no test failed as marked, and says so where they were not read apart', () => {
+    const none = verdict({ asMarked: [] });
+    expect(none.lines).toEqual(verdict().lines);
+    expect(none.asMarked).toEqual([]);
+    const unread = verdict({ asMarked: null, asMarkedFault: 'the list /tmp/r.json.as-marked.json: ENOENT' });
+    expect(unread.ok).toBe(true);
+    expect(unread.asMarked).toBeNull();
+    expect(unread.counts?.passed).toBe(3);
+    expect(unread.lines[0]).toContain('3 tests: 3 passed, 0 failed, 0 skipped, 0 todo');
+    expect(unread.lines).toContain('tests/tools: the tests that failed as marked (it.fails) were NOT READ apart (the list /tmp/r.json.as-marked.json: ENOENT): they stand among the passed');
+  });
+
+  it('reads the list the reporter wrote beside the report, each file from the repo\'s root, and says what kept it from being read', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'as-marked-'));
+    try {
+      const report = join(dir, 'report.json');
+      expect(asMarkedOf(report, ROOT).asMarked).toBeNull();
+      expect(asMarkedOf(report, ROOT).asMarkedFault).toContain(listOf(report));
+      writeFileSync(listOf(report), JSON.stringify({ asMarked: [{ file: join(ROOT, 'tests/tools/a.test.ts'), titles: ['a describe', 'writes'] }] }));
+      expect(asMarkedOf(report, ROOT)).toEqual({ asMarked: [{ file: 'tests/tools/a.test.ts', titles: ['a describe', 'writes'] }], asMarkedFault: null });
+      writeFileSync(listOf(report), JSON.stringify({ asMarked: 'none' }));
+      expect(asMarkedOf(report, ROOT).asMarked).toBeNull();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('refuses on a red and names each red by its file and its test, every one of them', () => {
     const many = Array.from({ length: 9 }, (_, i): Test => ({ title: `red ${i}`, status: 'failed', failureMessages: ['AssertionError: expected 1 to be 2'] }));
     const v = verdict({ code: 1, report: { testResults: [file('tests/tools/a.test.ts', [passed('reads'), ...many]), file('tests/tools/b.test.ts', [passed('counts')])] } });
@@ -185,7 +238,7 @@ describe('the step before a push: the tests it leaves to the step after a push',
   // after a push: YES if the whole npm test still rides it".
   const LEFT = 'tests/tools/build-same.test.ts';
 
-  it('leaves the one test that bundles the site twice, and the whole run of the tests still rides it', () => {
+  it('leaves the one file of the tests that bundle the site, and the whole run of the tests still rides it', () => {
     expect(PRE_PUSH.left.map((row: { file: string }) => row.file)).toEqual([LEFT]);
     for (const row of PRE_PUSH.left as { file: string; reads: string; why: string }[]) {
       expect(existsSync(join(ROOT, row.file)), row.file).toBe(true);
@@ -207,7 +260,7 @@ describe('the step before a push: the tests it leaves to the step after a push',
   it('rides the folder without it, and says so in the line it rode', () => {
     expect(commandOf('tests/tools', '/tmp/r.json', undefined, [LEFT])).toEqual({
       program: 'nice',
-      args: ['npx', 'vitest', 'run', 'tests/tools', '--exclude', LEFT, '--reporter=default', '--reporter=json', '--outputFile.json=/tmp/r.json'],
+      args: ['npx', 'vitest', 'run', 'tests/tools', '--exclude', LEFT, '--reporter=default', '--reporter=json', '--outputFile.json=/tmp/r.json', reporterOf()],
       words: `nice npx vitest run tests/tools --exclude ${LEFT}`,
     });
     // with nothing left the line reads to the letter as it did
@@ -258,11 +311,12 @@ describe('the step before a push: the script itself, on a folder of one small te
   const mine = (r: Ride) => r.out.split('\n').filter((l) => l.startsWith('pre-push: ')).map((l) => l.slice('pre-push: '.length));
   /** The last line of a green call: plain, or with the word that let a moved data set by. */
   const PASSED = /^PASS: the push may go( \(--data-moves: the data set moved, \d+ stored rides? (is|are) to be stored anew\))?$/;
-  let green: Ride, red: Ride, host: Ride, none: Ride, two: Ride, twoRed: Ride, twoNone: Ride;
+  let green: Ride, red: Ride, host: Ride, none: Ride, two: Ride, twoRed: Ride, twoNone: Ride, marked: Ride, unmarked: Ride;
   beforeAll(async () => {
-    [green, red, host, none, two, twoRed, twoNone] = await Promise.all([
+    [green, red, host, none, two, twoRed, twoNone, marked, unmarked] = await Promise.all([
       ride(null), ride('red'), ride('host'), ride(null, 'tests/tools/no-such-folder'),
       ride(null, FIXTURE, SECOND), ride('second', FIXTURE, SECOND), ride(null, FIXTURE, 'tests/tools/no-such-folder'),
+      ride('marked', MARKED), ride(null, MARKED),
     ]);
   });
 
@@ -274,6 +328,20 @@ describe('the step before a push: the script itself, on a folder of one small te
     expect(lines.at(-1)).toMatch(PASSED);
     expect(lines.some((l) => /^(the data set: the head says [0-9a-f]{12} |THE DATA SET MOVED: )/.test(l)), green.out).toBe(true);
     expect(lines).toContain(`a ride of the folders named: the guards of ${PRE_PUSH.guards} are not ridden`);
+    // Row O2899: a call that names its folders asks nothing of the remote, and says so.
+    expect(lines).toContain(`a ride of the folders named: the trailers are not read (node tools/pre-push.mjs ${PRE_PUSH.trailers} reads them alone)`);
+  });
+
+  it('ends with exit code 0 over a test that failed as marked, counts it apart from the passed and names it by file and test', () => {
+    expect(marked.code, marked.out).toBe(0);
+    const lines = mine(marked);
+    expect(lines).toContain(`nice npx vitest run ${MARKED}: exit code 0; 1 file (1 passed, 0 failed); 2 tests: 1 passed, 1 failed as marked (it.fails), 0 failed, 0 skipped, 0 todo`);
+    expect(lines).toContain(`${MARKED}: 1 test failed as marked (it.fails), counted apart from the passed: ${MARKED_FILE} > the third fixture of the step before a push > passes, and fails as marked where the fixture is asked for a test marked to fail`);
+    expect(lines.at(-1)).toMatch(PASSED);
+    // The same folder with no test marked: the line as it always read, and nothing said of tests failed as marked.
+    expect(unmarked.code, unmarked.out).toBe(0);
+    expect(mine(unmarked)).toContain(`nice npx vitest run ${MARKED}: exit code 0; 1 file (1 passed, 0 failed); 2 tests: 2 passed, 0 failed, 0 skipped, 0 todo`);
+    expect(mine(unmarked).some((l) => l.includes('failed as marked') || l.includes('NOT READ apart')), unmarked.out).toBe(false);
   });
 
   it('ends with exit code 1 on a red and names it by file and test', () => {

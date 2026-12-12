@@ -22,6 +22,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { settingNumber, weapons } from '../../src/data/index';
 import type { HandCard } from '../../src/sim/contract/index';
+import { PANE } from '../../src/ui/binders/hand-detail';
 import type { Item } from '../../src/ui/compose';
 import { widths } from '../../src/ui/own-words';
 import { textScales } from '../../src/ui/window-rule';
@@ -64,7 +65,8 @@ describe('the rank\'s words of a card of the hand stand on one line in every pla
       const check = (hand: HandCard[]): void => {
         overlay.cards = hand;
         const screen = composed(core);
-        const cards = screen.controls.filter((control) => control.id.startsWith(CARD));
+        // The whole choice beside the list (`PANE`, rows O2768 and O2804) is pressed as its row and is no card of the hand's count.
+        const cards = screen.controls.filter((control) => control.id.startsWith(CARD) && control.name !== PANE);
         expect(cards.length).toBe(hand.length);
         cards.forEach((card, i) => {
           const box = card.drawn;

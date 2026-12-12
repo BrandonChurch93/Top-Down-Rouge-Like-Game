@@ -49,8 +49,12 @@ import proof35 as p35  # noqa: E402
 from proof_dense import read, differs  # noqa: E402
 from proof_firm import laid  # noqa: E402
 
-WINDOWS = {'wide': 'THE COMPUTER 1920x1080', 'phoneUpright': 'THE UPRIGHT PHONE 1179x2556'}
-SHORT = {'wide': 'the computer', 'phoneUpright': 'the upright phone'}
+# The windows of a sheet: the two of Dec 9 unless MOTION_WINDOWS names others (a sheet's own choice; the stills' run names the same).
+ALL_WINDOWS = {'wide': ('THE COMPUTER 1920x1080', 'the computer'), 'phoneUpright': ('THE UPRIGHT PHONE 1179x2556', 'the upright phone'),
+               'ipad': ('THE IPAD 2048x1536', 'the iPad'), 'phoneSideways': ('THE SIDEWAYS PHONE 2556x1179', 'the sideways phone')}
+ASKED = os.environ.get('MOTION_WINDOWS', 'wide,phoneUpright').split(',')
+WINDOWS = {w: ALL_WINDOWS[w][0] for w in ASKED}
+SHORT = {w: ALL_WINDOWS[w][1] for w in ASKED}
 VIEWS = {'whole': 'THE WHOLE VIEW', 'closer': 'THE CLOSER START'}
 WORD = {'today': 'TODAY', 'mild': 'THE MILD STEP'}
 MODEL_BASE = 'gpt_image_2_6_sunburst'

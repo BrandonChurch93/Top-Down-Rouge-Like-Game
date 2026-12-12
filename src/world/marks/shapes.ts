@@ -287,6 +287,11 @@ export function fill(lay: Lay, card: Card, g: number, bands: Bands | null = null
     lay('sector', card.x, card.y, outer, outer, card.dir, card.half, inner);
     return;
   }
+  const gap = build === 'closing' ? holeGap(card, g) : null;
+  if (gap) {
+    gapFill(lay, card, g, gap, bands);
+    return;
+  }
   const from = build === 'band' ? card.hole : build === 'closing' ? closingFrom(card.half, g) : 0;
   if (card.r > from) {
     // PARTED where a side's strip begins and at the card's reach, so that the strip's box and its two round
@@ -325,6 +330,143 @@ export function fill(lay: Lay, card: Card, g: number, bands: Bands | null = null
     return;
   }
   if (build === 'closing') kite(lay, card.x, card.y, card.dir, Math.PI - card.half, g);
+}
+
+// A side's strip reaches the gap's middle line where it is wider than the way there by more than this share of it: the rounding of a sum.
+const GAP_SLACK = 1e-9;
+
+/**
+ * THE GAP OF A CLOSING WEDGE WITH A HOLE (the keeper's row O2707): wider than a half turn, the gap between
+ * the two sides narrower at the hole's rim than twice the growth. The two sides begin at the hole's rim,
+ * each at its corner; the gap is painted where a place is no farther than `g` from a side, corner and all,
+ * and no nearer the point: a hole wider than the growth stays open, with the part of the gap beside it.
+ * `b`: the gap's half angle. `h`: how far a corner stands off the gap's middle line. `q`: the way from a
+ * corner to the middle line straight off its side. `deep`: how far along the middle line, each way from the
+ * foot of a corner, the round about that corner reaches. `alpha`: the angle at a corner between the way to
+ * that foot and the way to where its round meets the middle line.
+ * `meets`: the strip grown off a side at its corner reaches the middle line (`q` is less than `g`): the two
+ * strips are one from the corners on, to the grown apex, as on a wedge with no hole. Else each strip is as
+ * broad as the growth from its corner on, and the two rounds about the corners close the gap between them.
+ * `from`: where along a side its strip is as broad as the growth: the foot of the grown apex, or the corner.
+ * Null for every other wedge, and for one whose hole the growth shuts and whose strips meet: that one's
+ * shape is a wedge's with no hole.
+ */
+export interface HoleGap { readonly b: number; readonly h: number; readonly q: number; readonly deep: number; readonly alpha: number; readonly meets: boolean; readonly from: number }
+
+export function holeGap(card: { r: number; hole: number; half: number }, g: number): HoleGap | null {
+  if (!(g > 0) || !(card.hole > 0) || wedgeBuild(card, g) !== 'closing') return null;
+  const b = Math.PI - card.half;
+  const h = card.hole * Math.sin(b);
+  const q = card.hole * Math.tan(b);
+  const meets = g - q > g * GAP_SLACK;
+  // The hole shut by the growth and the strips one from the corners on: the shape of a wedge with no hole.
+  if (meets && !(card.hole - g > 0)) return null;
+  return { b, h, q, deep: Math.sqrt(Math.max(0, g * g - h * h)), alpha: Math.acos(Math.min(1, h / g)), meets, from: meets ? closingFrom(card.half, g) : card.hole };
+}
+
+/**
+ * The fill of such a wedge, in pieces that do not lie over one another and share every side end for end
+ * (tests/world/marks/fill-join.test.ts):
+ *   - the cone's own angle, from the hole grown inward to the reach grown outward, parted at the hole, at
+ *     `from` and at the reach (and, where the strips meet, at the reach and `q`);
+ *   - off each side into the gap: where the strips meet, a strip `q` broad from the corner to the reach and
+ *     beside it one from `q` to `g` broad from `from` to the reach, each with its part of the round corner
+ *     beyond the reach, and between the two inner strips the kite from where they meet to the grown apex;
+ *     else one strip `g` broad from the corner to the reach, its round corner beyond the reach, and at the
+ *     hole's corner the part of the round about it from the strip's end to the middle line;
+ *   - about each corner, the part of its round from the side's own line toward the point to the middle line;
+ *   - between the two corners, two triangles on the line from corner to corner: one to where the rounds
+ *     meet on the middle line toward the point, one to where the strips (or the rounds) meet away from it.
+ */
+function gapFill(lay: Lay, card: Extract<Card, { kind: 'wedge' }>, g: number, gap: HoleGap, bands: Bands | null): void {
+  const { q, meets, from } = gap;
+  const outer = card.r + g;
+  const open = Math.max(0, card.hole - g);
+  const radii = meets ? [open, card.hole, from, card.r, card.r + q, outer] : [open, card.hole, card.r, outer];
+  if (!(bands && bands(card.x, card.y, card.dir, card.half, radii))) {
+    for (let i = 0; i + 1 < radii.length; i++) lay('sector', card.x, card.y, radii[i + 1]!, radii[i + 1]!, card.dir, card.half, radii[i]! / radii[i + 1]!);
+  }
+  for (const side of [-1, 1] as const) {
+    const e = card.dir + side * card.half;
+    const ux = Math.cos(e);
+    const uy = Math.sin(e);
+    // The side's normal away from the shape, into the gap.
+    const nx = Math.cos(e + side * HALF);
+    const ny = Math.sin(e + side * HALF);
+    /** A box of a side: from `a` to `z` along it, from `near` to `far` off it. */
+    const box = (a: number, z: number, near: number, far: number): void => {
+      lay('box', card.x + ux * ((a + z) / 2) + nx * ((near + far) / 2), card.y + uy * ((a + z) / 2) + ny * ((near + far) / 2), z - a, far - near, e);
+    };
+    const rx = card.x + ux * card.r;
+    const ry = card.y + uy * card.r;
+    if (meets) {
+      box(from, card.r, 0, q);
+      box(from, card.r, q, g);
+      lay('sector', rx, ry, q, q, e + side * QUARTER, QUARTER, 0);
+      lay('sector', rx, ry, g, g, e + side * QUARTER, QUARTER, q / g);
+    } else {
+      box(card.hole, card.r, 0, g);
+      lay('sector', rx, ry, g, g, e + side * QUARTER, QUARTER, 0);
+    }
+  }
+  gapNear(lay, card, g, gap);
+}
+
+/**
+ * The pieces of such a wedge's fill that lie in the gap short of `from` (gapFill, the same words): off each
+ * side the strip from the corner to `from` (where the strips meet) or the part of the corner's round away
+ * from the point (where they do not); the part of each corner's round toward the point; the two triangles
+ * between the corners; the kite to the grown apex. All of them lie between the two sides' own lines. For a
+ * painter that lays them as far as a growing fill has come (paint.ts, front).
+ */
+export function gapNear(lay: Lay, card: Extract<Card, { kind: 'wedge' }>, g: number, gap: HoleGap): void {
+  const { b, h, q, deep, alpha, meets, from } = gap;
+  // The part of a corner's round toward the point, and (where the strips do not meet) the part away from it.
+  const back = HALF - b - alpha;
+  const fore = b - alpha;
+  for (const side of [-1, 1] as const) {
+    const e = card.dir + side * card.half;
+    const ux = Math.cos(e);
+    const uy = Math.sin(e);
+    const cx = card.x + ux * card.hole;
+    const cy = card.y + uy * card.hole;
+    if (meets) {
+      const mid = (card.hole + from) / 2;
+      lay('box', card.x + ux * mid + Math.cos(e + side * HALF) * (q / 2), card.y + uy * mid + Math.sin(e + side * HALF) * (q / 2), from - card.hole, q, e);
+    } else if (fore > 0) lay('sector', cx, cy, g, g, e + Math.PI - side * (HALF - fore / 2), fore / 2, 0);
+    if (back > 0) lay('sector', cx, cy, g, g, e + Math.PI - side * (back / 2), back / 2, 0);
+  }
+  // The gap's middle line, away from the cone, and the foot of the two corners on it.
+  const mx = -Math.cos(card.dir);
+  const my = -Math.sin(card.dir);
+  const foot = card.hole * Math.cos(b);
+  const away = meets ? h * Math.tan(b) : deep;
+  // Toward the point: to where the rounds meet, or (the hole shut by the growth) to the point itself.
+  const toward = Math.min(deep, foot);
+  if (toward > 0) lay('tri', card.x + mx * (foot - toward / 2), card.y + my * (foot - toward / 2), toward, h * 2, card.dir);
+  lay('tri', card.x + mx * (foot + away / 2), card.y + my * (foot + away / 2), away, h * 2, card.dir + Math.PI);
+  if (meets) kite(lay, card.x + mx * (card.hole / Math.cos(b)), card.y + my * (card.hole / Math.cos(b)), card.dir, b, g - q);
+}
+
+/** How far from the point the pieces of `gapNear` reach: a fill that has come so far has them whole. */
+export function gapReach(card: { hole: number }, g: number, gap: HoleGap): number {
+  return gap.meets ? g / Math.sin(gap.b) : Math.hypot(card.hole, g);
+}
+
+/**
+ * How far round from a side of such a wedge, into the gap, the grown shape reaches on the circle of the
+ * radius `rho` about the point: the breadth of the side's strip there, or of the round about the side's
+ * nearer end. No less than the gap's half angle where the gap is shut on that circle.
+ */
+export function gapTurn(card: { r: number; hole: number }, g: number, rho: number): number {
+  if (!(rho > 0)) return card.hole <= g ? Math.PI : 0;
+  const about = (at: number): number => {
+    const c = (rho * rho + at * at - g * g) / (2 * rho * at);
+    return c >= 1 ? 0 : c <= -1 ? Math.PI : Math.acos(c);
+  };
+  const along = rho * rho - g * g;
+  if (along >= card.hole * card.hole && along <= card.r * card.r) return Math.asin(g / rho);
+  return about(along < card.hole * card.hole ? card.hole : card.r);
 }
 
 /**
@@ -431,7 +573,9 @@ export function stroke(lay: Lay, card: Card, g: number, w: number): void {
     return;
   }
   const corner = share((g - w) / g);
-  const from = build === 'band' ? card.hole : build === 'closing' ? closingFrom(card.half, g) : 0;
+  // A closing wedge whose hole stays open: the outline goes about the hole's two corners (holeGap).
+  const gap = holeGap(card, g);
+  const from = gap ? gap.from : build === 'band' ? card.hole : build === 'closing' ? closingFrom(card.half, g) : 0;
   for (const side of [-1, 1] as const) {
     const e = card.dir + side * card.half;
     const ux = Math.cos(e);
@@ -443,12 +587,43 @@ export function stroke(lay: Lay, card: Card, g: number, w: number): void {
     if (card.r > from) lay('box', card.x + ux * mid + nx * off, card.y + uy * mid + ny * off, card.r - from, w, e);
     lay('sector', card.x + ux * card.r, card.y + uy * card.r, g, g, e + side * QUARTER, QUARTER, corner);
     if (build === 'band') lay('sector', card.x + ux * card.hole, card.y + uy * card.hole, g, g, e + side * (Math.PI - QUARTER), QUARTER, corner);
+    if (gap) {
+      // The round about the corner: from the side's own line toward the point to the gap's middle line, and
+      // (where the two sides' lines do not meet) from the line's end at the corner to the middle line.
+      const back = HALF - gap.b - gap.alpha;
+      const fore = gap.b - gap.alpha;
+      if (back > 0) lay('sector', card.x + ux * card.hole, card.y + uy * card.hole, g, g, e + Math.PI - side * (back / 2), back / 2, corner);
+      if (!gap.meets && fore > 0) lay('sector', card.x + ux * card.hole, card.y + uy * card.hole, g, g, e + Math.PI - side * (HALF - fore / 2), fore / 2, corner);
+    }
+  }
+  if (gap) {
+    // Where two rounds meet on the middle line the outline turns inward, and the two lines about the
+    // corners end there on the ways to their corners: between those ways, the line's part as a kite from
+    // that place to where the lines' inner edges meet on the middle line. Its two inner sides are straight
+    // where the true ones are round. A line wider than the rounds reach across the middle line is laid
+    // there as wide as they reach.
+    const inner = Math.max(g - w, gap.h);
+    const foot = card.hole * Math.cos(gap.b);
+    const mx = -Math.cos(card.dir);
+    const my = -Math.sin(card.dir);
+    const chord = 2 * gap.h * (1 - inner / g);
+    const tip = gap.deep * (1 - inner / g);
+    const tail = (gap.deep * inner) / g - Math.sqrt(Math.max(0, inner * inner - gap.h * gap.h));
+    for (const way of [-1, 1] as const) {
+      // Toward the point (the hole open, and the gap beside it), and away from it (the lines not meeting).
+      if (way < 0 ? !(foot - gap.deep > 0) : gap.meets) continue;
+      if (!(chord > 0) || !(tip > 0)) continue;
+      const at = foot + way * ((gap.deep * inner) / g);
+      const turn = way > 0 ? card.dir + Math.PI : card.dir;
+      lay('tri', card.x + mx * (at + (way * tip) / 2), card.y + my * (at + (way * tip) / 2), tip, chord, turn);
+      if (tail > 0) lay('tri', card.x + mx * (at - (way * tail) / 2), card.y + my * (at - (way * tail) / 2), tail, chord, turn + Math.PI);
+    }
   }
   if (build === 'pie') {
     const back = HALF - card.half;
     if (back > 0) lay('sector', card.x, card.y, g, g, card.dir + Math.PI, back, corner);
   }
-  if (build === 'closing') {
+  if (build === 'closing' && (!gap || gap.meets)) {
     // Where the two lines meet at the grown apex: the same kite, as small as the line is wide.
     const b = Math.PI - card.half;
     const thin = Math.min(w, g);
@@ -470,6 +645,17 @@ const ARC_OFF = 1 / 8;
 const ARC_STEP_MOST = Math.PI / 12;
 
 /**
+ * The most a line of straight pieces (arcLine, the same words) stands off its circle: a piece's middle lies
+ * on the circle and its two ends stand OUTSIDE it, so toward a piece's ends the line's inner edge as laid
+ * lies farther out than the true one, by less than this. For a painter that hides a thing under the line's
+ * inner part (paint.ts, front: the bare ends of a grown side's strips).
+ */
+export function arcOff(r: number, w: number, fine = w): number {
+  if (!(r > 0) || !(w > 0)) return 0;
+  return Math.min((fine > 0 && fine < w ? fine : w) * ARC_OFF, r);
+}
+
+/**
  * A piece of a circle as a line of the width `w` whose middle lies at the radius `r`, from the angle `from`
  * to the angle `to`: straight pieces of the static shape `box`, so a line that moves makes no shape of its
  * own. The pieces lie over one another at their joints: for paint at full strength only. `fine`: the breadth
@@ -479,7 +665,7 @@ const ARC_STEP_MOST = Math.PI / 12;
 export function arcLine(lay: Lay, x: number, y: number, r: number, from: number, to: number, w: number, fine = w): void {
   const span = to - from;
   if (!(r > 0) || !(span > 0) || !(w > 0)) return;
-  const tol = Math.min((fine > 0 && fine < w ? fine : w) * ARC_OFF, r);
+  const tol = arcOff(r, w, fine);
   const step = Math.min(ARC_STEP_MOST, 2 * Math.acos(1 - tol / r));
   const n = Math.max(1, Math.ceil(span / step));
   const each = span / n;

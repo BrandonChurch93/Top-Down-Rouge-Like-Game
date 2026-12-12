@@ -57,7 +57,7 @@
 //    down by it; READ in the carried files). Its binder lays it from those moments, on every group. In the
 //    other form's place the banner would lie on the Settings' Back on the phones (MEASURED). Undo: `ownMoment`.
 import type { Banner } from './binders/g2/trouble';
-import { GROUNDS, noticeMoment, screens as NOTICE_SCREENS } from './binders/save_notices';
+import { CHANGED_OFFERS, CHANGED_SAYS, GROUNDS, noticeMoment, OFFERS, SAYS, screens as NOTICE_SCREENS } from './binders/save_notices';
 import { takesPress } from './compose';
 import type { LayoutElement, LayoutFile } from './layouts';
 
@@ -178,18 +178,61 @@ export function standBanner(laid: LayoutFile, trouble: Banner, form: LayoutFile)
   return laid.elements.some(isDim) ? overPrompt(laid, held.banner) : underHeader(laid, held.banner, held.gap);
 }
 
+/** The trouble whose banner has the changed state: the one that says the storage's line (the notices' `SAYS`). */
+const CHANGES: Banner = 'storage';
+/**
+ * THE STORAGE BANNER IN ITS CHANGED STATE (exact rules l.131, H7: "If shared progress changed while blocked, do
+ * not overwrite it automatically; offer export of temporary progress or return to the existing saved profile";
+ * the lead's ruling sb47 of Dec 11, 2026, 1:06 AM MT, the keeper's rows O2851 with O2978: "The banner of rule BN
+ * then reads the changed state: one sentence and two small buttons. The first is Export code ... The second is
+ * the return to the existing saved profile ... Retry save is not offered in that state").
+ * PICK (no form of that state is composed: the kit holds the storage banner with Retry save and Export code
+ * alone): it is laid of the storage banner's own form, wherever a file holds it, as composed or as stood above: the
+ * sentence takes the state's key in the sentence's own box; Export code, with its own box's size, takes the
+ * first button's place; the return takes the box the first button had, ending where the second button ended.
+ * The two buttons then hold the room the two held, in the ruling's order, with the gap between them as
+ * composed, and no number is typed. A banner that holds no such sentence and two buttons is left as it is; the file given
+ * is never changed.
+ * NOT DONE HERE, said in the hand-in: the sentence's box and the banner's plate are as composed for the shorter
+ * sentence, so the painter sets the state's sentence smaller wherever it is wider than that room (measured in
+ * work/reports/scaffold_builder.md, Dec 11, 2026); the plate is not made taller (its height is the step a whole
+ * view moves down by, and "only the parent can lay it truly").
+ */
+export function inChangedState(laid: LayoutFile): LayoutFile {
+  const says = SAYS[CHANGES];
+  const [first, second] = CHANGED_OFFERS;
+  const gone = OFFERS[CHANGES].filter((offer) => !(CHANGED_OFFERS as readonly string[]).includes(offer));
+  const turn = (el: LayoutElement): LayoutElement => {
+    const kids = el.children;
+    if (kids === undefined) return el;
+    const stays = kids.find((k) => k.text_key === first), goes = kids.find((k) => k.text_key !== undefined && gone.includes(k.text_key));
+    const [a, b] = [goes === undefined ? null : boxOf(goes), stays === undefined ? null : boxOf(stays)];
+    if (el.part !== BANNER_PART || !kids.some((k) => k.text_key === says) || stays === undefined || goes === undefined || a === null || b === null) {
+      const now = kids.map(turn);
+      return now.some((k, i) => k !== kids[i]) ? { ...el, children: now } : el;
+    }
+    const exportNow: LayoutElement = { ...stays, box: [a[0], a[1], b[2], b[3]] };
+    const returnNow: LayoutElement = { ...goes, name: second, text_key: second, box: [b[0] + b[2] - a[2], b[1] + b[3] - a[3], a[2], a[3]] };
+    return { ...el, children: kids.flatMap((k) => (k === goes ? [exportNow, returnNow] : k === stays ? [] : [k.text_key === says ? { ...k, text_key: CHANGED_SAYS } : k])) };
+  };
+  const elements = laid.elements.map(turn);
+  return elements.some((el, i) => el !== laid.elements[i]) ? { ...laid, elements } : laid;
+}
+
 /**
  * A screen as laid, under the banner the core names for it (`Core.banner`; null: none stands and the file is
  * answered as it is). `form` gives a composed file of the window's family and Text size by its screen and
  * moment, or null while it has not come: null is then answered, and the screen is not laid until it has (as for
- * a sibling's file, src/app/game.ts).
+ * a sibling's file, src/app/game.ts). `changed`: the storage banner stands in its changed state
+ * (`Core.saveChanged`; `inChangedState`), in a file that holds its own as in one it is stood on here.
  */
-export function underSaveBanner(laid: LayoutFile, trouble: Banner | null, form: (id: string, moment: string) => LayoutFile | null): LayoutFile | null {
+export function underSaveBanner(laid: LayoutFile, trouble: Banner | null, form: (id: string, moment: string) => LayoutFile | null, changed = false): LayoutFile | null {
   if (trouble === null) return laid;
+  const state = (file: LayoutFile): LayoutFile => (changed && trouble === CHANGES ? inChangedState(file) : file);
   const from = bannerForm(trouble);
-  if (from === null) return laid;
+  if (from === null) return state(laid);
   // A file that holds its own, and a screen the notices compose themselves, ask for no form.
-  if (laid.elements.some((el) => el.part === BANNER_PART) || ownMoment(laid, trouble) !== null) return laid;
+  if (laid.elements.some((el) => el.part === BANNER_PART) || ownMoment(laid, trouble) !== null) return state(laid);
   const held = form(from.id, from.moment);
-  return held === null ? null : standBanner(laid, trouble, held).file;
+  return held === null ? null : state(standBanner(laid, trouble, held).file);
 }

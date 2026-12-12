@@ -1,0 +1,348 @@
+{
+ "note": "The head of each key: an oval [centre x, centre y, half width, half height] in pixels of the key's canvas (keys/index.json, canvas); crest.py, oval. PICK, Dec 10, 2026, 9:03 AM MT (rule 24 (1); row O1535; game-plan/ENEMIES-animation.md l.32, `As its regular, plus head or crest`; assets-src/body-la1-brigand-crossbowman-elite/RECIPE.md, `THE HEAD LAYER IS OWED, NOT DROPPED`): he wears no crest, so the head is the HOOD WHOLE with the face in its opening, the brow, the eyes and the mask; the cloak under it, the quiver, the arms and the crossbow stay with the body. The middle of 24 ovals was found by matching the face of move-1 (the eyes and the mask under the hood's gold trim) on every key (a script of the builder's own, no file here), each then looked at drawn over its key at three times its size, its lower half at four; hit-1, hit-2, idle-2, recovery-1, windup-4, strike-4 and death-1 set by eye, death-2 moved up by eye. `stays`: where the crossbow's stock or the arm under it crosses the chin inside the oval (the bow lifted to the chin in idle-2, whose oval is narrower so that the quarrel's fletching lies outside it, the kneel of the wind-up and of the strike, arrival-2), that place of the key is named as a polygon on the key's canvas, its upper edge on the stock's or the arm's upper line; nothing of it goes with the head, so the bow never slides with the face. A key with no polygon is one whose stock lies clear of the oval. `still`: the keys the head never travels from (tests/world/bodies/keys.test.ts holds them to the clips). A still key holds its head alone and names no place; strike-4's oval ends on the arm's upper line for that reason.",
+ "still": [
+  "hit-3",
+  "arrival-4",
+  "windup-4",
+  "strike-4",
+  "death-4"
+ ],
+ "stays": {
+  "idle-2": [
+   [
+    [
+     350,
+     265
+    ],
+    [
+     470,
+     262
+    ],
+    [
+     470,
+     300
+    ],
+    [
+     350,
+     300
+    ]
+   ]
+  ],
+  "arrival-2": [
+   [
+    [
+     380,
+     311
+    ],
+    [
+     500,
+     311
+    ],
+    [
+     500,
+     333
+    ],
+    [
+     380,
+     333
+    ]
+   ]
+  ],
+  "windup-2": [
+   [
+    [
+     345,
+     381
+    ],
+    [
+     475,
+     381
+    ],
+    [
+     475,
+     403
+    ],
+    [
+     345,
+     403
+    ]
+   ]
+  ],
+  "windup-3": [
+   [
+    [
+     345,
+     398
+    ],
+    [
+     475,
+     398
+    ],
+    [
+     475,
+     420
+    ],
+    [
+     345,
+     420
+    ]
+   ]
+  ],
+  "strike-1": [
+   [
+    [
+     355,
+     390
+    ],
+    [
+     480,
+     390
+    ],
+    [
+     480,
+     412
+    ],
+    [
+     355,
+     412
+    ]
+   ]
+  ],
+  "strike-2": [
+   [
+    [
+     345,
+     363
+    ],
+    [
+     465,
+     360
+    ],
+    [
+     465,
+     390
+    ],
+    [
+     345,
+     390
+    ]
+   ]
+  ],
+  "strike-3": [
+   [
+    [
+     385,
+     371
+    ],
+    [
+     455,
+     371
+    ],
+    [
+     475,
+     364
+    ],
+    [
+     490,
+     364
+    ],
+    [
+     490,
+     390
+    ],
+    [
+     385,
+     390
+    ]
+   ]
+  ]
+ },
+ "heads": {
+  "move-1": [
+   428,
+   249,
+   37,
+   43
+  ],
+  "move-2": [
+   423,
+   260,
+   37,
+   43
+  ],
+  "move-3": [
+   422,
+   232,
+   37,
+   43
+  ],
+  "move-4": [
+   417,
+   240,
+   37,
+   43
+  ],
+  "move-5": [
+   431,
+   242,
+   37,
+   43
+  ],
+  "move-6": [
+   415,
+   220,
+   37,
+   43
+  ],
+  "idle-1": [
+   412,
+   242,
+   37,
+   43
+  ],
+  "idle-2": [
+   410,
+   242,
+   34,
+   43
+  ],
+  "idle-3": [
+   411,
+   237,
+   37,
+   43
+  ],
+  "hit-1": [
+   321,
+   234,
+   36,
+   35
+  ],
+  "hit-2": [
+   308,
+   250,
+   38,
+   33
+  ],
+  "hit-3": [
+   422,
+   250,
+   37,
+   43
+  ],
+  "arrival-1": [
+   428,
+   265,
+   37,
+   43
+  ],
+  "arrival-2": [
+   440,
+   271,
+   37,
+   43
+  ],
+  "arrival-3": [
+   426,
+   265,
+   37,
+   43
+  ],
+  "arrival-4": [
+   423,
+   239,
+   37,
+   43
+  ],
+  "windup-1": [
+   414,
+   295,
+   37,
+   43
+  ],
+  "windup-2": [
+   406,
+   340,
+   37,
+   43
+  ],
+  "windup-3": [
+   405,
+   364,
+   37,
+   43
+  ],
+  "windup-4": [
+   432,
+   355,
+   37,
+   43
+  ],
+  "strike-1": [
+   417,
+   354,
+   37,
+   43
+  ],
+  "strike-2": [
+   405,
+   332,
+   37,
+   43
+  ],
+  "strike-3": [
+   436,
+   332,
+   37,
+   43
+  ],
+  "strike-4": [
+   422,
+   315,
+   37,
+   39
+  ],
+  "recovery-1": [
+   433,
+   282,
+   38,
+   46
+  ],
+  "recovery-2": [
+   431,
+   246,
+   37,
+   43
+  ],
+  "recovery-3": [
+   421,
+   239,
+   37,
+   43
+  ],
+  "death-1": [
+   337,
+   226,
+   41,
+   36
+  ],
+  "death-2": [
+   425,
+   355,
+   37,
+   43
+  ],
+  "death-3": [
+   439,
+   435,
+   37,
+   43
+  ],
+  "death-4": [
+   476,
+   520,
+   37,
+   43
+  ]
+ }
+}

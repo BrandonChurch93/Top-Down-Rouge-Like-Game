@@ -3,7 +3,7 @@
 // the game's code turns it red, and no name, number or word of the game is typed.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { KINDS, STANDS, checkReadings, readReadings } from '../lib/readings.mjs';
+import { KINDS, WORD_KINDS, STANDS, checkReadings, readReadings } from '../lib/readings.mjs';
 
 const HEAD = 'setting\tkind\tfile\tline\twords\tby\tnote';
 const tsv = (...rows) => [HEAD, ...rows].join('\n') + '\n';
@@ -72,4 +72,52 @@ test('readings: a file that is not in the tree and a setting the data no longer 
   assert.match(r[0].why, /src\/gone\.ts is not in the tree/);
   assert.equal(r[1].stands, STANDS.noSetting);
   assert.match(r[1].why, /the data holds no setting no_more/);
+});
+
+// The whole words of a stop, by the made-up file's name and the line's number.
+const stopsAt = (text, line, message, opts) => assert.throws(() => readReadings(text, 't.tsv', opts), (e) => { assert.equal(e.message, `t.tsv l.${line}: ${message}`); return true; }, message);
+
+test('readings: a row that names nothing, and a kind that stands on a line with its file or its words left out, each stops', () => {
+  stopsAt(tsv('\tread\tsrc/x.ts\t3\twords\tme\tnote'), 2, 'no setting is named');
+  // each of the four alone: no file, "-" for the file, no words, "-" for the words; the line is a good one in each
+  const onALine = 'the kind "read" stands on a line: a file, a line and the words of the line';
+  for (const [file, words] of [['', 'words'], ['-', 'words'], ['src/x.ts', ''], ['src/x.ts', '-']]) stopsAt(tsv(`a_b\tread\t${file}\t3\t${words}\tme\tnote`), 2, onALine);
+  // a kind that names no line: one of the three cells alone is not "-"
+  const noLine = 'the kind "unbuilt" names no line: "-" for the file, the line and the words';
+  for (const cells of [['src/x.ts', '-', '-'], ['-', '3', '-'], ['-', '-', 'words']]) stopsAt(tsv(`a_b\tunbuilt\t${cells.join('\t')}\tme\tnote`), 2, noLine);
+});
+
+test('readings: a kind that reads that a file does not hold the words names the file and the words and no line', () => {
+  const absent = WORD_KINDS.find((k) => k.absent), other = WORD_KINDS.find((k) => !k.absent && !k.onALine);
+  assert.ok(absent && other && absent.onALine === false);
+  const opts = { first: 'key', kinds: WORD_KINDS }, head = 'key\tkind\tfile\tline\twords\tby\tnote';
+  const text = (...rows) => [head, ...rows].join('\n') + '\n', row = (file, line, words, key = 'a.b') => `${key}\t${absent.kind}\t${file}\t${line}\t${words}\tme\tnote`;
+  assert.deepEqual(readReadings(text('# made here', row('src/x.ts', '-', 'made words'), `c.d\t${other.kind}\t-\t-\t-\tme\tnote`), 't.tsv', opts), [
+    { setting: 'a.b', kind: absent.kind, file: 'src/x.ts', line: null, words: 'made words', by: 'me', note: 'note', at: 3, absent: true },
+    { setting: 'c.d', kind: other.kind, file: null, line: null, words: null, by: 'me', note: 'note', at: 4 },
+  ]);
+  stopsAt(text('', row('src/x.ts', '-', 'made words'), row('src/y.ts', '-', 'other words')), 4, 'a.b has a row already at l.3', opts);
+  stopsAt(text(row('', '-', 'made words', '')), 2, 'no key is named', opts);
+  // each alone: no file, "-" for the file, a line, no words, "-" for the words
+  const reads = `the kind "${absent.kind}" reads that a file does not hold the words: the file, "-" for the line, and the words`;
+  for (const [file, line, words] of [['', '-', 'w'], ['-', '-', 'w'], ['src/x.ts', '3', 'w'], ['src/x.ts', '-', ''], ['src/x.ts', '-', '-']]) stopsAt(text(row(file, line, words)), 2, reads, opts);
+  // Checked: it stands while no line of the file holds the words, and is told as there, with the line, when one does.
+  const rows = readReadings(text(row('src/x.ts', '-', 'made words'), row('src/y.ts', '-', 'made words', 'c.d'), row('src/gone.ts', '-', 'made words', 'e.f')), 't.tsv', opts);
+  const r = checkReadings(rows, { names: ['a.b', 'c.d', 'e.f'], read: tree({ 'src/x.ts': 'one\ntwo\nthree\n', 'src/y.ts': 'one\ntwo\nthe made words\nmade words again\n' }), what: 'key' });
+  assert.deepEqual(r.map((x) => [x.setting, x.stands, x.now ?? null, x.why]), [
+    ['a.b', STANDS.yes, null, ''],
+    ['c.d', STANDS.there, 3, 'src/y.ts l.3 holds "made words" now'],
+    ['e.f', STANDS.gone, null, 'src/gone.ts is not in the tree'],
+  ]);
+  assert.equal(checkReadings(rows, { names: [], read: tree({}), what: 'key' })[0].why, 'the data holds no key a.b');
+});
+
+test('readings: of two lines as near, the first is told; and the nearer is the nearer by the lines\' own numbers', () => {
+  const rows = readReadings(tsv('a_b\tread\tsrc/x.ts\t5\tsame words\tme\tn', 'c_d\tread\tsrc/y.ts\t5\tsame words\tme\tn'));
+  const read = tree({ 'src/x.ts': '-\n-\nsame words\n-\n-\n-\nsame words\n', 'src/y.ts': '-\n-\n-\nsame words\n-\n-\nsame words\n' });
+  const r = checkReadings(rows, { names: ['a_b', 'c_d'], read });
+  assert.deepEqual(r.map((x) => [x.stands, x.now, x.why]), [
+    [STANDS.moved, 3, 'src/x.ts l.5 no longer reads so; the words stand at l.3'],
+    [STANDS.moved, 4, 'src/y.ts l.5 no longer reads so; the words stand at l.4'],
+  ]);
 });

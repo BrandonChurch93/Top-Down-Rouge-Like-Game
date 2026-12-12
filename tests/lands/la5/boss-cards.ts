@@ -86,9 +86,29 @@ export const lengthOf = (a: Act): number => a.until - a.since;
 type Capsule = Extract<HazardShape, { kind: 'capsule' }>;
 type Circle = Extract<HazardShape, { kind: 'circle' }>;
 type Sector = Extract<HazardShape, { kind: 'sector' }>;
+/**
+ * A lane's line: a capsule as it is, and the contract's box (the card's rectangle a lane hurts by) read as
+ * the capsule that lies in it, its two round ends drawn in by its half width, or laid across it where it is
+ * shorter than it is wide. No other shape is a line.
+ */
+export function laneLine(shape: HazardShape): Capsule | null {
+  if (shape.kind === 'capsule') return shape;
+  if (shape.kind !== 'box') return null;
+  const half = Math.hypot(shape.hx, shape.hy);
+  if (!(half > 0)) return { kind: 'capsule', x0: shape.x, y0: shape.y, x1: shape.x, y1: shape.y, r: 0 };
+  const ux = shape.hx / half;
+  const uy = shape.hy / half;
+  if (half >= shape.w) {
+    const reach = half - shape.w;
+    return { kind: 'capsule', x0: shape.x - ux * reach, y0: shape.y - uy * reach, x1: shape.x + ux * reach, y1: shape.y + uy * reach, r: shape.w };
+  }
+  const reach = shape.w - half;
+  return { kind: 'capsule', x0: shape.x + uy * reach, y0: shape.y - ux * reach, x1: shape.x - uy * reach, y1: shape.y + ux * reach, r: half };
+}
 export function capsule(m: Mark): Capsule {
-  if (m.shape.kind !== 'capsule') throw new Error(`${m.attack}: a ${m.shape.kind}, no line`);
-  return m.shape;
+  const line = laneLine(m.shape);
+  if (!line) throw new Error(`${m.attack}: a ${m.shape.kind}, no line`);
+  return line;
 }
 type Box = Extract<HazardShape, { kind: 'box' }>;
 /** A lane that hurts as its card's rectangle (the boss roles' row O783): what hurts is the contract's box. */
@@ -485,18 +505,25 @@ function groupBy<V>(list: V[], key: (v: V) => number): V[][] {
   return [...map.values()];
 }
 
-/** The way the boss rode over the ticks before this one, in degrees; null where it stood. */
-function headingAt(f: Fight, tick: number): number | null {
-  const now = tockAt(f, tick);
-  for (let back = 1; back <= STRIDES; back += 1) {
-    const then = tockAt(f, tick - back);
+/**
+ * The way the sled points as this tick begins, in degrees: its last stride BEFORE the tick, a stand looked
+ * through; null where it never rode, or where the fight does not hold the tick.
+ * Why not the stride of the tick itself: a card locks its marks on the tell's first tick, behind the sled as
+ * it stands then, and the step of that same tick may go another way (game-plan/ENEMIES-bosses.md l.581, "the
+ * opening (1.5 s), then it turns and runs"; ./sled-heading.test.ts holds this reading on made fights).
+ * PICK (l.556 "in a line behind it" names no heading for a sled that stands): a sled that stands points the
+ * way it last rode.
+ */
+export function headingAt(f: Fight, tick: number): number | null {
+  if (!tockAt(f, tick)) return null;
+  for (let t = tick - 1; ; t -= 1) {
+    const now = tockAt(f, t);
+    const then = tockAt(f, t - 1);
     if (!now || !then) return null;
     if (dist(now.boss, then.boss) > STRIDE_SEEN) return deg(Math.atan2(now.boss.y - then.boss.y, now.boss.x - then.boss.x));
   }
-  return null;
 }
-/** The watch's own: how many ticks back a heading is looked for, and the least way that counts as riding. */
-const STRIDES = 6;
+/** The watch's own: the least way that counts as riding. */
 const STRIDE_SEEN = 1e-3;
 /** A heading read from a stride lags a sled that turns: so many degrees are let go. */
 const HEADING_SLACK = 1;
@@ -566,7 +593,16 @@ function rowClauses(card: string, row: Row, stronger: boolean): Clause[] {
         if (row.runsOn) {
           // "continues running": no recovery, and the sled rides on through the act that follows.
           expect(a.state, `${row.attack}: no recovery`).toBe('move');
-          const [from, to] = [tockAt(f, a.since), tockAt(f, a.until)];
+          // A signature's cue that takes the card's place at its end is no recovery of the card ("Triggers
+          // come before rests", game-plan/ENEMIES-bosses.md l.161): the pose there is the beat's, and whether
+          // the body rides in it is the signature's to say (Cut Loose makes its ring where the sled stands;
+          // the cue's own clauses hold it). So nothing is asked of the way ridden in a beat.
+          if (tockAt(f, a.at)?.pose === 'beat') continue;
+          // An act that names no end runs until another takes its place (the ride for the gate, when the
+          // escape time ran out as the card ended): its way is read to the tick the next act is first seen,
+          // or to the fight's last tick.
+          const end = a.until > a.since ? a.until : f.acts[f.acts.indexOf(a) + 1]?.at ?? f.ticks.at(-1)?.tick ?? a.until;
+          const [from, to] = [tockAt(f, a.since), tockAt(f, end)];
           if (from && to && !a.moved) expect(dist(from.boss, to.boss), `${row.attack}: the way ridden after it`).toBeGreaterThan(STRIDE_SEEN);
           continue;
         }
@@ -815,8 +851,9 @@ function mortarmanClauses(): Clause[] {
       name: 'ENEMIES-bosses.md l.362: where his own blast stuns him (bombardier.self_blast_stun_s, open), he stood inside that blast\'s ring',
       hold: (f) => {
         for (const a of openActs(f, num('bombardier.self_blast_stun_s'))) {
-          const at = tockAt(f, a.since) ?? tockAt(f, a.at)!;
-          const hurt = bossMarks(f).filter((m) => m.shape.kind === 'circle' && m.card !== null && m.liveAt <= a.since && m.endAt >= a.since - 1);
+          // O3012: from the tick the stun first stood (`began`): a weapon's Freeze moves its `since` on (boss-watch.ts).
+          const at = tockAt(f, a.began) ?? tockAt(f, a.at)!;
+          const hurt = bossMarks(f).filter((m) => m.shape.kind === 'circle' && m.card !== null && m.liveAt <= a.began && m.endAt >= a.began - 1);
           const inside = hurt.some((m) => dist(circle(m), at.boss) <= circle(m).r + num('enemy_boss_hurt_radius_L') + SLACK);
           expect(inside, `at the self-blast stun of tick ${a.at} he stands inside a ring of his that is bursting`).toBe(true);
         }
@@ -995,7 +1032,9 @@ function sledClauses(): Clause[] {
         const c = cue(f);
         if (!c) return;
         const stall = f.acts[f.acts.indexOf(c) + 1]!;
-        expect([stall.since, lengthOf(stall), stall.open], 'the stall').toEqual([c.until, T(num('sled.cut_loose_open_s')), true]);
+        // Where the stall began is its first word (`began`): a stun that falls in the stall holds its clock
+        // and moves both its ends on (boss-watch.ts, `moved`), so `since` is no longer where it began.
+        expect([stall.began, lengthOf(stall), stall.open], 'the stall').toEqual([c.until, T(num('sled.cut_loose_open_s')), true]);
         const next = f.acts[f.acts.indexOf(stall) + 1];
         if (next) expect(next.since, 'the act after the stall begins at its end').toBeGreaterThanOrEqual(stall.until);
       },
@@ -1009,6 +1048,10 @@ function sledClauses(): Clause[] {
         for (let i = 1; i < f.ticks.length; i += 1) {
           const [a, b] = [f.ticks[i - 1]!, f.ticks[i]!];
           if (b.tick <= c.until || b.tick - a.tick !== 1) continue;
+          // "Poles the sled ... at Walk speed" is the sled's ride between its cards. The travel of a card's own
+          // strike (Sled-Horn Ram down its Charge lane) goes at the card's pace (game-plan/ENEMIES-bosses.md
+          // l.154, "Its travel time is the clipped length divided by the card's pace") and is no Sprint burst.
+          if (b.act === 'strike') continue;
           expect(dist(a.boss, b.boss), `the sled's stride at tick ${b.tick}`).toBeLessThanOrEqual(walk + SLACK);
         }
         expect(f.beats.filter((b) => b.at >= c.since && b.moment === 'sprint').length, 'the sprints after the cut').toBe(0);
