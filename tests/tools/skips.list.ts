@@ -639,6 +639,13 @@
 // tests/app/export-notice-list-moved.test.ts. The one place stands for one test, the sideways phone: with the
 // Settings' list moved under the standing notice `Save code copied.` the plate lies on EXPORT SAVE CODE's own
 // words at Text 150 (game-plan/rulings/LR511.md l.155, (m), forbids it). The owner of the cure is not yet named.
+// ADDED (Dec 12, 2026, 4:28 AM MT, the boss roles builder, on agent/boss-2-rows over f9abfc1c, by the keeper's
+// row O3332 and the lead's rule R47, by the rule above, TO ADD A SKIP): 1 place new, the `it.fails` EXPECTED
+// FAIL O3332 of tests/sim/boss/entry-key-sounds-ride.test.ts. The one place stands for 15 tests, a sound a
+// test: the sounds the plan's map writes at an entry key of a role's card (game-plan/sound/coverage.tsv;
+// SOUND.md l.150) that the real loop asks at another moment than the key or not in the entry at all. They are
+// named in the file's list OWED; the owner of a cure takes the sound's name out of OWED in the sha of the cure,
+// and the mark and this row go with the last of them.
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
@@ -670,6 +677,7 @@ export const KEPT = [
   { file: 'tests/scenes/level/ring-spot.test.ts', how: 'it.runIf', name: 'in a warning in which the would-be spot jumps at a prop, the drawn ring moves between two ticks by no more than the knight\\\'s own move and the glide\\\'s step, lies on the boss\\\'s shown spot on every tick, and does not step at the lock', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/warning-seen.test.ts', how: 'it.runIf', name: 'MEASURED, written out: the four windows at the views asked, every card, four sides, four ways of riding', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/warning-seen.test.ts', how: 'it.runIf', name: 'MET ON THE STORED RIDES, written out: every mark of an elite, a named elite or a boss at the step it begins to hurt, as the ride was recorded', owner: 'scene_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/boss/entry-key-sounds-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O3332 (C) $card (land $land), `$sound`: $cue is asked once in the entry, on the first tick of entry key $key', owner: 'boss_roles_builder', lifts: 'row O3332 of the mappers\' list, the roles\' share (and row O3345 for the Hollow Herald\'s stilt step): the 15 sounds of the file\'s list OWED, each asked on the first tick of the entry key the plan\'s map writes (the data\'s line of the cue with its key, then the role\'s sender); a name leaves OWED in the sha of its cure, the mark and this row with the last' },
   { file: 'tests/sim/boss/giant-added-in-range.test.ts', how: 'describe.runIf', name: 'MEASURE (GIANT_RANGE_RIDES=1): every fight of the data whose added move has a range, each seed of the bed, on the real loop', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by GIANT_RANGE_RIDES=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/giant-last-resort.test.ts', how: 'it.todo', name: 'pinned with a lane shorter than one tick of the lunge, it still attacks the knight who stands still', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'describe.skipIf', name: 'MEASURE: the places of knight and giant that leave a refused giant no room to back off, land 1', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by GIANT_NO_ROOM=1 (the head of the file says so)' },

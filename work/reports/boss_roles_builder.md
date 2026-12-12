@@ -101,6 +101,99 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3332, THE ROLES' SHARE: EVERY SOUND THE PLAN'S MAP WRITES AT AN ENTRY KEY OF A ROLE'S CARD IS RIDDEN ON THE REAL LOOP IN EVERY LAND: 28 SOUNDS OF 22 CARDS, 13 ASKED ON THEIR KEY, 15 NOT (LAND 1'S FOUR AMONG THEM), EACH OF THE 15 AN EXPECTED FAIL WITH ITS ROW. TESTS ALONE: NO LINE OF src OR OF THE DATA. (4:30 AM MT, Dec 12, 2026, clock read)
+
+THE ROW: the keeper's O3332 (3:15 AM MT, Dec 12: "one row for the lines outside Land 7 ... a failing test
+on a head of its own, so the UNKNOWN (which sounds another road already asks) is measured before anything
+is built"; 4:24 AM: "the roles' share and the Breaker's four are named parts of it. Land 1's four go to the
+lead with the row's mark: say them first in your hand-in."). My pick of 4:23 AM, taken: a ride of each such
+card's entry on the real loop that lists every cue asked on every tick of the entry, then the failing test
+for those not asked on their key.
+
+THE PLAN: game-plan/SOUND.md l.150, "A prop that a card's Entry line draws sounds at entry, with its key
+pose, whether or not the same sound is a tell later"; game-plan/ENEMIES-bosses.md l.227, "each entry key is
+held `boss_entry_key_s`"; game-plan/sound/coverage.tsv, the map of the shared entry sound, one line a card,
+"<card> (<land>) ... with <sound> at entry key <n> (line <l>)".
+
+LAND 1'S FOUR (none is met in Level 1: the Quarrelmaster comes first in LA1.2, the Fox in LA1.3, the
+Warchief in LA1.6, by the data's fights):
+  Brigand Quarrelmaster, quarrel_click, B020, entry key 4: not asked in the entry. Its one line of the data
+    is `attackBeat ...|Tracking Burst|tell`.
+  Skull-Banner Warchief, warchief_stamp, B047, entry key 3: not asked in the entry (`Call to Arms|tell`).
+  Fox Plunder-Rider, coin_spill, B430, entry key 1: not asked in the entry (the data pairs B430's key
+    moment with the Hob Horse-Thief's body alone).
+  Fox Plunder-Rider, boar_hoof_skid, B057, entry key 2: not asked in the entry (`Wheel and Gore|tell`).
+
+WHAT IS LAID, tests alone:
+  A tests/sim/boss/entry-key-sounds-ride.test.ts (29 tests; its time limit RIDE_MS, a named number of its
+    own, over 240,000). It reads the map's lines of the cards of the five roles of role.ts, finds each
+    sound's cue by the plan (a family's line "<sound> (<card>, <land>)", else the cue of the name "<card>
+    (<land>): <sound>"), rides the data's first fight of each such card in each form on both seeds of the
+    bed with every real module, from one tick before the fight's mark to one key past the entry, and counts
+    the cues by the game's own counter (src/sound, SoundCounter). (A) not idle; (B) one test a sound: asked
+    once in the entry, on the first tick of its key; (C) the same as `it.fails` for the 15 of the list
+    OWED, named EXPECTED FAIL O3332.
+  M tests/tools/skips.list.ts: one row and its note (R47). `node tools/skips.mjs --check` exit 0: 170 places,
+    170 rows.
+  IT READS game-plan/sound/coverage.tsv (the prober's rule (A)): laid on this seat.
+
+MEASURED (each run alone, niced, on this head's tree; both seeds 20261202 and 20261203, both forms, the
+same ticks in each; a key is 15 ticks and the entry 60 by the data):
+  ASKED ON THEIR KEY, 13 (green): Mammoth Bull B234 key 1; Draugr Sled-Robber B238 key 1; Twin
+    Forge-Wardens B450 key 1; Marshal of Ruin, Ringing plate march, B450 key 1; Ashen Tithe-Rider B595 key
+    1; Death's-Head Moth B315 key 4; Hob Horse-Thief B430 key 1 and B331 key 1; Lantern Courtier B292 key
+    1, B293 key 2, B294 key 3; Hollow Herald B323 key 3; Hierarch of the Host B393 key 1. (Six of these are
+    O3318's senders, f9abfc1c.)
+  NOT ASKED IN THE ENTRY AT ALL, 11: B020, B047, B430 (Fox), B057 as above; Reliquary Hart, shrine straps,
+    B108 key 2 (a Dread form's row: the stronger form alone is counted; `Cart Fishtail|tell`); Marsh-Gas
+    Ferryman, jar tick, B132 key 3 (the data pairs `bossBeat ...|B132`, no key and no sender); Icebound
+    Mortarman, stone mortar thump, B226 key 2 (`Keg Lob|strike`); Marshal of Ruin, iron banner shaft slam,
+    B262 key 2 (the data holds its key 2; `Call to Arms|strike`, no sender); Ember Wyrm, clinking collar
+    chains, B429 key 1 (the data pairs `bossBeat enemy_la6_ember_wyrm|B429`, no sender in the entry);
+    Arbiter of Rays, arbiter_halo_click, B363 key 2 (`Fan Volley|tell`); Smoke-Chain Bearer,
+    censer_swing_whoosh, B373 key 2 (`Keg Lob|tell`).
+  ASKED AT BIRTH, A KEY OR MORE EARLY, 4: Drowned Bell-Captain, boot suction, B447 key 2 (tick 0 by
+    enemySpawned, for tick 15); Hollow Herald, herald_stilt_step, B322 key 2 (tick 0 by enemySpawned; row
+    O3345, the data's builder's line first); Seraph of the Long Watch, seraph_wingbeat_turn, B384 key 2
+    (tick 0 by enemySpawned); Treasury Chariot, rail_clank, B403 key 4 (tick 0 by ringLocked, for tick 45;
+    the data holds its key 4).
+  THE RUNS: the file, 4:29:04 to 4:29:10 AM MT with tests/tools/skips.test.ts, picks.test.ts and
+    picks-unnamed.test.ts: 4 files, 76 passed, 15 expected fail, 0 failed. THE REDS SHOWN: the same file
+    with the marks off (an untracked copy, removed), 4:27:35 AM: 15 failed, 14 passed ((A) and the 13),
+    each line as above.
+    THE GREENS SHOWN TO BITE: the wanted tick moved by one (an untracked copy, removed), 4:28:00 AM: 13 of
+    (B) failed, (A) passed. `tsc --noEmit` 4:29:15 to 4:29:28 AM: exit 0, no line.
+  NOT RUN: the whole of tests/sim/boss (no line of src and no merge in this head; f9abfc1c under it was
+    measured whole, 0 failed); the whole npm test; the build.
+
+PICKS (3, in the file's header): PICK 1 the tick is the key's first, from the lock (ENEMIES-bosses.md l.227
+names no tick inside a key; role.ts and Land 7's file read it so). PICK 2 a cue whose row opens "Dread
+form" is counted in the stronger form alone (the map's line names no form). PICK 3 the asking counted is
+the game's, whoever sends it (SOUND.md l.150 names the card's own prop; no helper enters during an entry).
+PICK of the head: one head over f9abfc1c on agent/boss-2-rows, because (B) holds O3318's six senders.
+
+WHAT A PLAYER HEARS: nothing new. This head changes no sound. It says which props of a boss's entry sound
+on their pose today (13) and which wait for a tell or a strike later in the fight, or sound at the first
+tick (15).
+
+THE CURE (not built): each of the 15 wants the data's line first (the cue's entry key in the views and a
+pairing `bossBeat <body>|<cue>`, as O3318's), then one line of a role's `entry`; a line of the data must
+never land without its sender, because tests/sim/boss/entry-key-moments.test.ts reads the data's rows. Four
+are asked at birth today: their old line moves or stays by the lead's word (B322's stays, his pb86 (3)).
+
+THE DATA SET AND THE STORED RIDES: not moved by this head (no line of src, of the data or of a stored ride).
+
+THE BREAKER'S FOUR (the bosses' builder's; STATED, by my probe of 4:23 AM on seed 1, removed, held by no
+test of mine): Drowned Colossus stone wade B447 key 1 at tick 0, as written; bell lip rasp B122 key 2 at
+tick 60, after the entry; Avalanche Ettin's steps B449 key 1 at tick 0, as written; the Titan's
+titan_grind_step B353 key 2 at tick 0 by enemySpawned, a key early.
+
+SEEN BESIDE (STATED, the same probe; no test of mine holds it): the Arbiter's `Fan Volley|tell` asks B363
+and B364 five times each on one tick (one tell a line of the fan). Whether the game plays five voices is
+UNKNOWN; it is my next read.
+
+Free disk at this record: 2,489 MB.
+
 ## J2: O3318, THE ROLES' HALF: SIX SOUNDS OF LAND 7 ARE SAID ON THEIR ENTRY KEYS (THE COURTIER'S ARCH GROWS, IS STEPPED THROUGH AND WILTS; THE MOTH SQUEAKS; THE HERALD'S STANDARD CRACKS; THE HORSE-THIEF'S COINS). THE DATA'S HEAD 38b6dba3 LIES UNDER IT BY A JOIN: THIS HEAD MOVES THE MANIFEST BY THE DATA'S BUILDER'S COMMITS AND BY NO LINE OF MINE. B322 (THE HERALD'S STILT STEP) IS NOT IN IT. (4:19 AM MT, Dec 12, 2026)
 
 THE ROW: the keeper's O3318 (2:10 and 2:14 AM MT, Dec 12: "the roles' `entry` against a test of yours in
