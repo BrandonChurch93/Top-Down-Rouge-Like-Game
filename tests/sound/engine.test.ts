@@ -60,7 +60,12 @@ function engine() {
 
 const PERCENT = 100;
 const master = settingNumber('audio_master_pct') / PERCENT;
-const aCue = CUE_IDS.find((cue) => !(cue in musicList) && !isLoop(cue))!;
+/**
+ * One take: a row that has no other, which the plan leaves as it is (game-plan/SOUND.md l.137). A row of more takes
+ * sounds through a volume of its own (l.136; tests/sound/vary.test.ts). A count, not a number of the game.
+ */
+const ONE_TAKE = 1;
+const aCue = CUE_IDS.find((cue) => !(cue in musicList) && !isLoop(cue) && soundCues[cue as keyof typeof soundCues]['takes'] === ONE_TAKE)!;
 /** A loop the rules ask for at every body that walks in: the horde. */
 const aLoop = LOOP_CUES.find((cue) => pairing[cue]!.some((pair) => pair.trigger === 'enemySpawned.form'))!;
 /** How often a test asks for a loop that sounds: any number over one. */
