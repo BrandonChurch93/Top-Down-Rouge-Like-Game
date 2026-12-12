@@ -2,10 +2,16 @@
 // reserve the ordinary attack place and lock the copy's current ground point. ... The reservation prevents
 // a new same-kind tell until this attempt cancels or the true tell starts and its normal `StartGap` runs."
 //
-// WHAT STANDS (the enemies' builder's record, work/reports/enemies_builder.md, "A QUESTION, MY PICK: NOT
-// BUILT"): a body in the Glamour's step holds the land's place and stands at 'move', and the count of a
-// card's attacks under way reads the bodies that are not at 'move' (src/sim/enemies/index.ts, `active`;
-// src/sim/enemies/hand.ts, inProgress). So the stepping body is not counted under its own card's cap.
+// WHAT STOOD when this file was written (the enemies' builder's record, work/reports/enemies_builder.md, "A
+// QUESTION, MY PICK: NOT BUILT"): a body in the Glamour's step holds the land's place and stands at 'move',
+// and the count of a card's attacks under way reads the bodies that are not at 'move'
+// (src/sim/enemies/index.ts, `active`; src/sim/enemies/hand.ts, inProgress). So the stepping body was not
+// counted under its own card's cap.
+// WHAT STANDS NOW (the lead's yes of Dec 12, 2026, 4:09 PM MT, en93 (2); the enemies' builder's cure in the
+// same head as this note): while a body is in a rule's step no other body of its behaviour takes a place of
+// the land, and StartGap runs anew from the true tell (src/sim/enemies/index.ts, stepHolds, stepOver,
+// startAnew; the clause by its parts in glamour-step-reserve.test.ts beside this file). The expected fail
+// named below is a plain test since then.
 //
 // WHAT THIS FILE FOUND, on the real module in a bed of the enemies' driver, with the view of one:
 //  - StartGap (l.38) is longer than the step by the data's own numbers, and the step's place is a start of
@@ -13,8 +19,8 @@
 //    place before the step is over: the clause is kept, by StartGap and not by a count. Held green below.
 //  - "Freeze pauses a regular or elite's step at its current pose and progress" (l.597). A step so held
 //    outlasts StartGap; then another body of the card begins its tell, and the stepping body, let go,
-//    ends its step, finds its card's cap full, begins nothing and gives its place back. That is the ONE
-//    expected fail of this file, named with O559; its cure is the enemies' builder's when the lead rules.
+//    ends its step, finds its card's cap full, begins nothing and gives its place back. That was the ONE
+//    expected fail of this file, named with O559; cured, it is the third test of the first group below.
 //  - THE FIGURE the ruling asks: whole levels of LA7 the test rides itself with every module of the game
 //    (buildModules), the seeds, the levels and the starter named below. It is printed, and held only as far
 //    as it is a count.
@@ -155,7 +161,7 @@ describe('Fae Glamour, the reservation of a step (ENEMIES-behaviours.md l.595; O
     expect(s.most).toBe(s.cap);
   });
 
-  it.fails('O559 OWED: through a Glamour step that a Freeze holds past StartGap no other body of the card begins a tell, and the true tell starts when the step ends (l.595, l.597)', () => {
+  it('through a Glamour step that a Freeze holds past StartGap no other body of the card begins a tell, and the true tell starts when the step ends (l.595, l.597)', () => {
     const s = scene('step');
     console.log(`O559 scene, the step held by a Freeze: the step ran from tick ${s.stepFrom} to ${s.stepTo}; the second began a tell inside it at tick ${s.inside.join(', ') || 'none'}; the first stood at '${s.after}' as it ended, its place ${s.placeKept ? 'kept' : 'given back'}; most of the card at once ${s.most}, the cap ${s.cap}`);
     expect(s.stepFrom).not.toBeNull();
