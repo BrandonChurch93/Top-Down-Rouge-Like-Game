@@ -1,0 +1,265 @@
+{
+ "tree": "TREE: 27d1494bd79b0ce0635e7e57d818033255865830, with 3 uncommitted file(s) of src/ or assets-src/",
+ "main": "main 57b00891",
+ "spec": {
+  "note": "Row O1534, (d) of the lead's rulings of Dec 5, 2026, 5:32 AM MT: `the mean colour of the armour in EN1-3, EN11-1 and the built walk key`, a measure and no cure. PICK (rule 24 (1)), Dec 10, 2026: the armour is measured on the two plates of the near shoulder (the largest plates of the body, the same two in all three pictures), each as a box [left, top, right, bottom] laid by eye inside the plate, clear of its trim, in pixels of the picture cut to its paint; the box's layout is the measure's own and no number of the game. STATED, not measured: a box's mean moves with its place inside the plate; the three pictures are compared on boxes laid alike, not on the same pixels.",
+  "plates": [
+   "the shoulder's upper plate",
+   "the shoulder's lower plate"
+  ],
+  "boxes": {
+   "EN1-3": [
+    [
+     130,
+     60,
+     165,
+     95
+    ],
+    [
+     92,
+     96,
+     114,
+     114
+    ]
+   ],
+   "EN11-1": [
+    [
+     135,
+     70,
+     170,
+     98
+    ],
+    [
+     95,
+     108,
+     120,
+     124
+    ]
+   ],
+   "built": [
+    [
+     158,
+     82,
+     190,
+     110
+    ],
+    [
+     100,
+     100,
+     130,
+     120
+    ]
+   ]
+  }
+ },
+ "pictures": {
+  "EN1-3": {
+   "file": "approved EN1-3: the regular, a cut of the approved sheet, NOT built",
+   "sizePx": [
+    448,
+    475
+   ],
+   "plates": {
+    "the shoulder's upper plate": {
+     "box": [
+      130,
+      60,
+      165,
+      95
+     ],
+     "pixels": 1225,
+     "mean": [
+      181.7,
+      142.5,
+      116.3
+     ],
+     "luminance": 149.0,
+     "chroma": 65.4,
+     "medianLuminance": 144.6
+    },
+    "the shoulder's lower plate": {
+     "box": [
+      92,
+      96,
+      114,
+      114
+     ],
+     "pixels": 396,
+     "mean": [
+      179.8,
+      145.1,
+      128.9
+     ],
+     "luminance": 151.3,
+     "chroma": 50.9,
+     "medianLuminance": 153.4
+    }
+   },
+   "figure": {
+    "pixels": 145897,
+    "mean": [
+     102.0,
+     70.9,
+     54.8
+    ],
+    "luminance": 76.3,
+    "chroma": 47.2,
+    "medianLuminance": 72.3
+   }
+  },
+  "EN11-1": {
+   "file": "approved EN11-1: the upper left figure of the approved rim sheet, NOT built",
+   "sizePx": [
+    460,
+    444
+   ],
+   "plates": {
+    "the shoulder's upper plate": {
+     "box": [
+      135,
+      70,
+      170,
+      98
+     ],
+     "pixels": 980,
+     "mean": [
+      207.6,
+      164.9,
+      132.5
+     ],
+     "luminance": 171.6,
+     "chroma": 75.0,
+     "medianLuminance": 169.9
+    },
+    "the shoulder's lower plate": {
+     "box": [
+      95,
+      108,
+      120,
+      124
+     ],
+     "pixels": 400,
+     "mean": [
+      197.3,
+      165.0,
+      146.1
+     ],
+     "luminance": 170.5,
+     "chroma": 51.2,
+     "medianLuminance": 171.6
+    }
+   },
+   "figure": {
+    "pixels": 139310,
+    "mean": [
+     117.1,
+     77.7,
+     50.2
+    ],
+    "luminance": 84.1,
+    "chroma": 66.9,
+    "medianLuminance": 82.4
+   }
+  },
+  "built": {
+   "file": "BUILT: baked/move-1.png of body-la1-ogre-knight-elite, walk key 1 as packed",
+   "sizePx": [
+    451,
+    479
+   ],
+   "plates": {
+    "the shoulder's upper plate": {
+     "box": [
+      158,
+      82,
+      190,
+      110
+     ],
+     "pixels": 896,
+     "mean": [
+      173.3,
+      137.1,
+      112.5
+     ],
+     "luminance": 143.0,
+     "chroma": 60.8,
+     "medianLuminance": 141.9
+    },
+    "the shoulder's lower plate": {
+     "box": [
+      100,
+      100,
+      130,
+      120
+     ],
+     "pixels": 600,
+     "mean": [
+      161.6,
+      126.8,
+      105.5
+     ],
+     "luminance": 132.6,
+     "chroma": 56.1,
+     "medianLuminance": 137.2
+    }
+   },
+   "figure": {
+    "pixels": 152717,
+    "mean": [
+     89.6,
+     64.0,
+     48.5
+    ],
+    "luminance": 68.3,
+    "chroma": 41.2,
+    "medianLuminance": 61.2
+   }
+  }
+ },
+ "builtLess": {
+  "EN1-3": {
+   "the shoulder's upper plate": {
+    "meanLess": [
+     -8.4,
+     -5.4,
+     -3.8
+    ],
+    "luminanceShare": 0.96,
+    "chromaLess": -4.6
+   },
+   "the shoulder's lower plate": {
+    "meanLess": [
+     -18.2,
+     -18.3,
+     -23.4
+    ],
+    "luminanceShare": 0.876,
+    "chromaLess": 5.2
+   }
+  },
+  "EN11-1": {
+   "the shoulder's upper plate": {
+    "meanLess": [
+     -34.3,
+     -27.8,
+     -20.0
+    ],
+    "luminanceShare": 0.833,
+    "chromaLess": -14.2
+   },
+   "the shoulder's lower plate": {
+    "meanLess": [
+     -35.7,
+     -38.2,
+     -40.6
+    ],
+    "luminanceShare": 0.778,
+    "chromaLess": 4.9
+   }
+  }
+ },
+ "sheet": {
+  "name": "Dusk Knight - Ogre-Knight elite, the armour's mean colour in the approved EN1-3, the approved EN11-1 and the built walk key (main 57b00891) - 1744x940.jpg",
+  "bytes": 602887
+ }
+}

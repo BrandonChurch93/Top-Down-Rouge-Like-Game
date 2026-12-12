@@ -252,6 +252,12 @@ function bindLane(elements: LayoutElement[], selected: number, frontier: number,
     if (own.length + badges.length > 0) seal.children = [...own, ...badges]; else delete seal.children;
   }
 
+  // THE MARK OF THE ONE PICKED (row O3007): the chosen seal says it of itself, since its state is its lane's
+  // and its ring lies beside it (src/ui/layouts.ts `LayoutElement.picked`); the keys' focus opens on it by that
+  // mark (src/app/inputs/intents.ts). It is set on the chosen seal and taken from every other one: a seal whose
+  // look already fits its state is NOT laid anew above (`seal.state === want`), so the mark is never left to
+  // what a seal carried before; a sample is copied before any mark is set and carries none.
+  for (const [n, seal] of seals) { if (n === selected) seal.picked = true; else delete seal.picked; }
   const was = (n: number): LayoutElement | undefined => before.get(n);
   for (const el of elements) {
     const ring = el.name.match(/^selected ring \(seal (\d+)\)$/);

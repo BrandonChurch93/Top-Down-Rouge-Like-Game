@@ -22,7 +22,7 @@ import { enemyById } from '../../../src/sim/contract/index';
 import type { LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { warlordOwn } from '../../../src/sim/boss/warlord';
 import { boss } from '../../../src/sim/boss/index';
-import { TEST_WEAPON, bossBody, bossFixture, enter, events, hit, own, until } from './helpers';
+import { TEST_WEAPON, bossBody, bossFixture, enter, events, hit, own, showerWorth, until } from './helpers';
 import type { BossFixture } from './helpers';
 
 /** Where the roles' `died` of this file sets the body before the role's own `died` runs; null: nowhere. */
@@ -152,10 +152,14 @@ describe('a boss\'s death is seen whole and pays once (BUILD-57, 3 (d)): the fra
       }
       expect(last.killed).toBe(true);
       expect(seenAt.told).toBe(told + 1);
-      // Paid once: the levels, the pile, the death's tick.
-      expect(f.calls.xp.length).toBe(paid + 1);
+      // Paid once: the levels, the pile, the death's tick. The levels of the last boss are credited at once;
+      // a middle boss's are laid as gems that fly and nothing is credited on this tick (row O2979).
+      const levels = f.data.number(row.last ? 'last_boss_payout_levels' : 'boss_payout_levels') * f.xpNeed;
+      expect(f.calls.xp.slice(paid)).toEqual(row.last ? [{ amount: levels, source: 'boss' }] : []);
+      expect(showerWorth(f)).toBeCloseTo(row.last ? 0 : levels);
       expect(f.state.stats.bossKillTicks.length).toBe(deaths + 1);
-      const laid = f.calls.placed.slice(piles);
+      const all = f.calls.placed.length;
+      const laid = f.calls.placed.slice(piles).filter((t) => t.kind === 'coin');
       expect(laid.length).toBe(1);
       expect(laid[0]!.pos).toEqual(to);
       if (row.last) {
@@ -175,8 +179,8 @@ describe('a boss\'s death is seen whole and pays once (BUILD-57, 3 (d)): the fra
       // A second blow on the dead body pays nothing and tells no role.
       const again = boss.damage(f.state, f.ctx, body, { enemyId: body.id, amount: body.maxHp, weapon: TEST_WEAPON, crit: false });
       expect(again).toEqual({ dealt: 0, killed: false });
-      expect(f.calls.xp.length).toBe(paid + 1);
-      expect(f.calls.placed.length).toBe(piles + 1);
+      expect(f.calls.xp.length).toBe(paid + (row.last ? 1 : 0));
+      expect(f.calls.placed.length).toBe(all);
       expect(seenAt.told).toBe(told + 1);
     });
 

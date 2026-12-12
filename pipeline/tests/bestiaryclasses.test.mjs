@@ -117,3 +117,126 @@ test('bestiary classes: the reader stops by name; no word is fallen back to', ()
   fails((a) => { const i = a.bosses.findIndex((l) => /^\| Giant \| Inherited move at giant size/.test(l)); a.bosses[i] = a.bosses[i].replace('Added attack', 'Its own attack'); }, /the giants' table .* stands 0 times/);
   fails((a) => { a.words.lordClassCaps.order = a.words.lordClassCaps.order.slice(1); }, /one line that ends in health, one in damage and one in speed/);
 });
+
+// Made here, and no word of the game: a made-up plan of one land with a regular, a lord, a boss and a giant, so
+// that every stop of the reader can be met by one change and its words held whole. The class words' line is
+// the first of its file and their table its last lines; the giants' table opens the bosses' file; a line "How
+// it moves" stands under a heading that is no role's; a line "Happens" stands on the line after the boss's card.
+const B_LEAD = 'The class words, with their numbers:';
+const B_BOSSES = 'made-up/BOSSES.md', B_BALANCE = 'made-up/BALANCE.md', B_ROSTERS = 'made-up/ROSTERS.md', B_KIT = 'made-up/KIT.md', B_WORDS = 'made-up/WORDS.md';
+const madeWorld = () => ({
+  balance: [B_LEAD, '', '| Word | Number | Notes |', '|---|---|---|', '| Walk | = 1 L/s | made here |', '| Run | = 2 L/s | made here |', '| Light | 1 | made here |', '| Heavy | 2 health and more | made here |', '| Health classes | - | Frail, Tough. |'],
+  words: { order: ['wolf', 'lord', 'thief', 'giant'], entries: {
+    wolf: { land: 'LA1', kind: 'Regular', name: 'Wolf', from: 'rosters' },
+    lord: { land: 'LA1', kind: 'Lord', name: 'Made Lord', from: 'lords' },
+    thief: { land: 'LA1', kind: 'Boss: Tumbler', name: 'Horse Thief', from: 'text', healthCaps: 'TOUGH' },
+    giant: { land: 'LA1', kind: 'Giant: Wolf', name: 'Giant Wolf', from: 'text', healthCaps: 'FRAIL' },
+  }, lordClassCaps: { order: ['made.health', 'made.damage', 'made.speed'], words: { 'made.health': 'TOUGH', 'made.damage': 'HEAVY', 'made.speed': 'WALK' } } },
+  wordsProv: { lordClassCaps: { file: B_WORDS, line: 3, how: 'made here' }, healthCaps: { Boss: { file: B_BALANCE, line: 30, how: 'made here' }, Giant: { file: B_BALANCE, line: 31, how: 'made here' } } },
+  rosters: { lands: [{ number: 1, bodies: [{ name: 'Wolf', fields: { Stats: { classes: { health: { class: 'Frail' }, damage: { class: 'Light' }, gait: { class: 'Run' } } } } }] }] },
+  rostersProv: { lands: [{ file: B_ROSTERS, bodies: [{ line: 4, fields: 6 }] }] },
+  kit: { cards: { K1: { fields: { Strike: { raw: 'A Heavy blow.' } } }, K2: { fields: { Strike: { raw: 'A Light tap.' } } }, K3: { fields: {} } } },
+  kitProv: { K1: { file: B_KIT, fields: { Strike: 12 } }, K2: { file: B_KIT, fields: { Strike: 22 } }, K3: { file: B_KIT, fields: {} } },
+  bossCards: { LA1: [{ name: 'Horse Thief', role: 'Tumbler', tables: [{ rows: [{ 'Kit card': { raw: 'K2 Tap' }, Overrides: { raw: 'none' } }, { Words: { raw: 'made here' } }] }] }, { name: 'Giant Wolf', tables: [] }] },
+  bossProv: { LA1: [{ file: B_BOSSES, line: 10, endLine: 13, tables: [{ rowLines: [12, 13] }] }, { file: B_BOSSES, line: 15, endLine: 15, tables: [] }] },
+  bosses: [
+    '| Giant | Inherited move at giant size | Added attack |', '|---|---|---|', '| Giant Wolf | A Light bite | Slam (card K1) |', '',
+    '### 1.1 Tumbler', '- How it moves: at a Walk. Helpers: they Run.', '## Made here', 'How it moves: under no role, at a Run.', '',
+    '## Horse Thief', '- Sees: a Heavy shadow.', '| K2 Tap | none |', '| made here |', '- Happens: after the card, made here.', '## Giant Wolf',
+  ],
+});
+const runMade = (w) => readBestiaryClasses(w.words, w.wordsProv, w.rosters, w.rostersProv, w.kit, w.kitProv, w.bossCards, w.bossProv, () => w.bosses, { file: B_BOSSES, lines: w.bosses }, { file: B_BALANCE, lines: w.balance });
+const madeWith = (change) => { const w = madeWorld(); change(w); return runMade(w); };
+const madeStops = (message, change) => assert.throws(() => madeWith(change), (e) => { assert.ok(e instanceof BestiaryClassError, `${message}: ${e.stack}`); assert.equal(e.message, message); return true; }, message);
+const madeStats = (w) => w.rosters.lands[0].bodies[0].fields.Stats.classes;
+
+test('bestiary classes: a made-up plan reads to three words for a regular, a lord, a boss and a giant, each from its own place', () => {
+  const w = madeWorld(), r = runMade(w), lineOfText = (lines, text) => lines.findIndex((l) => l.includes(text)) + 1;
+  const stats = madeStats(w), lords = w.words.lordClassCaps.words;
+  assert.deepEqual(r.value, { order: w.words.order, entries: {
+    wolf: { health: stats.health.class.toUpperCase(), damage: stats.damage.class.toUpperCase(), speed: stats.gait.class.toUpperCase() },
+    lord: { health: lords['made.health'], damage: lords['made.damage'], speed: lords['made.speed'] },
+    // the boss: the stronger word stands on its line "Sees", not in its kit card; the faster gait stands after "Helpers:" and is not read
+    thief: { health: w.words.entries.thief.healthCaps, damage: 'HEAVY', speed: 'WALK' },
+    // the giant: the stronger word stands in the kit card of its row; its gait is its regular's
+    giant: { health: w.words.entries.giant.healthCaps, damage: 'HEAVY', speed: stats.gait.class.toUpperCase() },
+  } });
+  assert.deepEqual(r.counts, { entries: 4, rosters: 1, lords: 1, bosses: 1, giants: 1 });
+  const roster = { file: B_ROSTERS, line: w.rostersProv.lands[0].bodies[0].fields }, lord = w.wordsProv.lordClassCaps;
+  const p = r.provenance, how = (x) => { assert.equal(typeof x.how, 'string'); assert.ok(x.how.length > 0); return { file: x.file, line: x.line }; };
+  assert.equal(p.file, lord.file); assert.equal(p.line, lord.line);
+  assert.deepEqual(p.classWords, { file: B_BALANCE, line: lineOfText(w.balance, '| Word | Number |') });
+  for (const k of ['health', 'damage', 'speed']) { assert.deepEqual(how(p.entries.wolf[k]), roster); assert.deepEqual(p.entries.lord[k], lord); }
+  assert.deepEqual(p.entries.thief.health, w.wordsProv.healthCaps.Boss);
+  assert.deepEqual(how(p.entries.thief.damage), { file: B_BOSSES, line: lineOfText(w.bosses, '- Sees: ') });
+  assert.deepEqual(how(p.entries.thief.speed), { file: B_BOSSES, line: lineOfText(w.bosses, '- How it moves: ') });
+  assert.deepEqual(p.entries.giant.health, w.wordsProv.healthCaps.Giant);
+  assert.deepEqual(how(p.entries.giant.damage), { file: B_KIT, line: w.kitProv.K1.fields.Strike });
+  assert.deepEqual(how(p.entries.giant.speed), roster);
+  // A speed in place of a gait is read as the gait is.
+  assert.equal(madeWith((x) => { madeStats(x).speed = { class: 'Walk' }; delete madeStats(x).gait; }).value.entries.wolf.speed, 'WALK');
+  // The stronger word in the Overrides of the kit card's row is read from that row's line.
+  const over = madeWith((x) => { x.bossCards.LA1[0].tables[0].rows[0].Overrides.raw = 'a Heavy one'; x.bosses[10] = '- Sees: a Light shadow.'; });
+  assert.equal(over.value.entries.thief.damage, 'HEAVY');
+  assert.deepEqual(how(over.provenance.entries.thief.damage), { file: B_BOSSES, line: w.bossProv.LA1[0].tables[0].rowLines[0] });
+  // A line "Happens" on the line after the card's last is no line of the card.
+  const after = madeWith((x) => { x.bosses[10] = '- Sees: a Light shadow.'; x.bosses[13] = '- Happens: a Heavy fall, after the card.'; });
+  assert.equal(after.value.entries.thief.damage, 'LIGHT');
+  // The giants' table as the last lines of the file is read to its end.
+  const tableOnly = madeWith((x) => { x.bosses = x.bosses.slice(0, 3); x.words.order = ['wolf', 'lord', 'giant']; });
+  assert.deepEqual(tableOnly.value.entries.giant, r.value.entries.giant);
+});
+
+test('bestiary classes: on a made-up plan every stop of the class words\' table and of a body\'s line "Stats" says its own words', () => {
+  const once = `${B_BALANCE}: the line "${B_LEAD}" does not stand once; the order of the class words is read from the table under it`;
+  madeStops(once, (w) => { w.balance[0] = 'Other words.'; });
+  madeStops(once, (w) => { w.balance.push(B_LEAD); });
+  const opens = (line) => `${B_BALANCE} line ${line}: the table under "${B_LEAD}" no longer opens with the columns Word and Number`;
+  madeStops(opens(5), (w) => { w.balance = ['# Made here', B_LEAD, '', '']; });
+  madeStops(opens(3), (w) => { w.balance[2] = '| Words | Number | Notes |'; });
+  madeStops(`${B_BALANCE} line 6: the class word Run has the number "quick", which reads as no speed ("= <n> L/s") and as no damage ("<n>" or "<n> health")`, (w) => { w.balance[5] = '| Run | quick | made here |'; });
+  const holds = (g, d, h) => `${B_BALANCE} line 3: the table of the class words holds ${g} gaits, ${d} damage classes and ${h} health classes; each must hold one at least`;
+  const less = (rows) => (w) => { w.balance = w.balance.filter((l, i) => !rows.includes(i)); };
+  madeStops(holds(0, 2, 2), less([4, 5]));
+  madeStops(holds(2, 0, 2), less([6, 7]));
+  madeStops(holds(2, 2, 0), less([8]));
+  madeStops('the rosters hold no line "Stats" with its classes for Wolf of land 1 (the Bestiary\'s wolf)', (w) => { delete w.rosters.lands[0].bodies[0].fields.Stats; });
+  const gives = `${B_ROSTERS} line 6: the line "Stats" of Wolf does not give one health class, one damage class and one speed or gait`;
+  madeStops(gives, (w) => { delete madeStats(w).health; });
+  madeStops(gives, (w) => { madeStats(w).health = {}; });
+  madeStops(gives, (w) => { madeStats(w).damage = {}; });
+  madeStops(gives, (w) => { delete madeStats(w).gait; });
+  madeStops(gives, (w) => { madeStats(w).speed = { class: 'Walk' }; });
+  madeStops(`${B_ROSTERS} line 6: the health class Made of Wolf is no health class of ${B_BALANCE} line 3`, (w) => { madeStats(w).health.class = 'Made'; });
+  madeStops(`${B_ROSTERS} line 6: the damage class Made of Wolf is no damage class of ${B_BALANCE} line 3`, (w) => { madeStats(w).damage.class = 'Made'; });
+  madeStops(`${B_ROSTERS} line 6: the speed Made of Wolf is no gait of ${B_BALANCE} line 3`, (w) => { madeStats(w).gait.class = 'Made'; });
+});
+
+test('bestiary classes: on a made-up plan every stop of a role\'s line, of the giants\' table, of a boss and of a giant says its own words', () => {
+  madeStops(`${B_BOSSES} line 7: the role Tumbler has a second line "How it moves" or "How it flees" (the first is line 6); its gait is read from one`, (w) => { w.bosses[6] = '- How it flees: at a Run.'; });
+  madeStops(`${B_BOSSES}: the role Tumbler (the Bestiary's thief) has no line "How it moves" or "How it flees" under a heading "### <n>.<n> Tumbler"`, (w) => { w.bosses[5] = '- Its way: at a Walk.'; });
+  madeStops(`${B_BOSSES} line 6: the line of the role Tumbler names no gait of ${B_BALANCE} line 3`, (w) => { w.bosses[5] = '- How it moves: at a pace. Helpers: they Run.'; });
+  const stands = (n) => `${B_BOSSES}: the giants' table (Giant, Inherited move at giant size, Added attack) stands ${n} times`;
+  madeStops(stands(0), (w) => { w.bosses[0] = '| Giant | Its move | Added attack |'; });
+  madeStops(stands(2), (w) => { w.bosses.push(w.bosses[0]); });
+  madeStops(`${B_BOSSES} line 3: the row "Great Wolf" of the giants' table does not open with "Giant"`, (w) => { w.bosses[2] = '| Great Wolf | A Light bite | Slam (card K1) |'; });
+  const noCard = `${B_BOSSES} line 3: the added attack of Giant Wolf names no kit card ("(card <code>)")`;
+  madeStops(noCard, (w) => { w.bosses[2] = '| Giant Wolf | A Light bite | Slam |'; });
+  madeStops(noCard, (w) => { w.bosses[2] = '| Giant Wolf | A Light bite | Slam (card K9) |'; });
+  madeStops(`${B_BOSSES} line 3: the kit card K3 has no field "Strike"`, (w) => { w.bosses[2] = '| Giant Wolf | A Light bite | Slam (card K3) |'; });
+  madeStops('the lords\' class words stand under made.health, made.damage; the view wants one line that ends in health, one in damage and one in speed', (w) => { w.words.lordClassCaps.order.pop(); });
+  // A boss.
+  madeStops('the Bestiary\'s thief (Boss: Tumbler) has no health word in views.bestiaryWords', (w) => { delete w.words.entries.thief.healthCaps; });
+  madeStops('the land cards of LA1 hold no card of Made here (the Bestiary\'s thief)', (w) => { w.words.entries.thief.name = 'Made here'; });
+  madeStops(`${B_BOSSES} line 10: the card of Horse Thief is a Runner and the catalogue's thief a Tumbler`, (w) => { w.bossCards.LA1[0].role = 'Runner'; });
+  madeStops(`${B_BOSSES} line 12: the cell "Kit card" of Horse Thief names no kit card`, (w) => { w.bossCards.LA1[0].tables[0].rows[0]['Kit card'].raw = 'K9 Made'; });
+  madeStops(`${B_BOSSES} line 12: the kit card K3 has no field "Strike"`, (w) => { w.bossCards.LA1[0].tables[0].rows[0]['Kit card'].raw = 'K3 Made'; });
+  madeStops(`${B_BOSSES} line 10: no damage class stands in the kit cards, the Overrides or the signature of Horse Thief`, (w) => { w.kit.cards.K2.fields.Strike.raw = 'A tap.'; w.bosses[10] = '- Sees: a shadow.'; });
+  // A giant.
+  const fit = (n, sub) => `${B_BOSSES} line 1: ${n} rows of the giants' table fit the giant of the ${sub} (Giant Wolf); one is read`;
+  madeStops(fit(0, 'Stag'), (w) => { w.words.entries.giant.kind = 'Giant: Stag'; });
+  madeStops(fit(2, 'Wolf'), (w) => { w.bosses.splice(3, 0, '| Giant Wolf | A Light bite | Slam (card K2) |'); w.bossProv.LA1.forEach((p) => { p.line++; p.endLine++; }); });
+  madeStops(`${B_BOSSES} line 3: no damage class stands in the inherited move or in the card K1 of the giant of the Wolf`, (w) => { w.bosses[2] = '| Giant Wolf | A bite | Slam (card K1) |'; w.kit.cards.K1.fields.Strike.raw = 'A blow.'; });
+  madeStops('the giant giant is shown as "Great Wolf", which does not open with "Giant"; its regular is found by the rest of the name', (w) => { w.words.entries.giant.name = 'Great Wolf'; w.bossCards.LA1[1].name = 'Great Wolf'; });
+  madeStops('the Bestiary\'s giant is a Mount: Wolf; the view knows a regular, a named elite, a giant, a boss and a lord', (w) => { w.words.entries.giant.kind = 'Mount: Wolf'; });
+});

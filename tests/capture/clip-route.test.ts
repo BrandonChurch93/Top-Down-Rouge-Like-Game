@@ -5,6 +5,7 @@
 // then the level it enters, step by step. The pages here are made up, a few bytes a picture: nothing of the
 // game is typed.
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { SEAM } from '../../tools/playproof.mjs';
 import { CLIP, CLIP_ROUTES, ROUTE_LEVEL_SECOND, viewLacks } from '../../tools/lib/views-read.mjs';
 import { rideTakenWords, routeSource, routeWords, taken } from '../../tools/views.mjs';

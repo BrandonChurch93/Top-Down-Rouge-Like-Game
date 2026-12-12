@@ -298,3 +298,55 @@ describe('the toppled standard at the ring\'s wall: the side it falls to keeps t
     }
   });
 });
+
+/**
+ * The fifth head (br182 of Dec 10, 2026, 7:00 PM MT): the ring laid elsewhere than about the world's middle.
+ * The floor to the wall is measured from the RING's level line, not the world's (warlord.ts, fallSide: "The
+ * floor on the pole's level line from the standard's place to the wall"). The test's own stand-ins, no number
+ * of the game: how far the scene is laid off, the share of the lying pole's length the floor to the near
+ * wall is longer than the pole (and the knight stands beyond the standard), and the share of the ring's
+ * radius he stands aside of the pole's line.
+ */
+const ELSEWHERE = { off: { x: 7 / 2, y: -5 / 2 }, spare: 1 / 16, aside: 1 / 2 };
+const GROUNDS: { name: string; off: Vec | null }[] = [
+  { name: 'as the fixture lays it', off: null },
+  { name: 'laid elsewhere than about the world\'s middle', off: ELSEWHERE.off },
+];
+
+/** The Warchief in its fight; with `off`, the whole scene laid that far away and the role's bag laid anew there. */
+function chiefOn(strong: boolean, off: Vec | null): F {
+  const f = chief(strong);
+  if (off) {
+    for (const p of new Set<Vec>([f.fight.ring!, f.body.pos, f.body.prev, f.state.rider.pos, f.state.rider.prev])) {
+      p.x += off.x;
+      p.y += off.y;
+    }
+    f.role.begin(f.state, f.ctx, f.fight, f.body);
+  }
+  return f;
+}
+
+describe.each(GROUNDS)('the toppled standard on the level line of a ring $name: the floor to the wall is the ring\'s (warlord.ts, fallSide)', ({ off }) => {
+  it('the floor to the near wall a little longer than the lying pole, the rider aside of its line on the standard\'s other side: it falls away from him, to the wall, and lies there whole', () => {
+    for (const strong of FORMS) {
+      for (const wall of SIDES) {
+        const what = `${strong ? 'the stronger form' : 'the plain form'}, the wall on the side ${wall}`;
+        const f = chiefOn(strong, off);
+        const ring = f.fight.ring!;
+        if (off) expect([ring.x === 0, ring.y === 0], `${what}: the stage, the ring is off both of the world's lines`).toEqual([false, false]);
+        const lie = lieOf(f, strong);
+        const foot = { x: ring.x + wall * (ring.r - lie * (1 + ELSEWHERE.spare)), y: ring.y };
+        // He stands off the pole's level line, on the side of the standard away from the wall.
+        const knight = (): Vec => ({ x: foot.x - wall * lie * ELSEWHERE.spare, y: ring.y + ring.r * ELSEWHERE.aside });
+        plantedAt(f, foot, knight());
+        expect(own(f).banner.y, `${what}: the stage, the standard on the ring's level line`).toBe(ring.y);
+        expect(room(f, wall), `${what}: the stage, the floor to the wall holds the pole`).toBeGreaterThanOrEqual(lie);
+        expect(room(f, wall), `${what}: the stage, and no more than twice`).toBeLessThan(lie + lie);
+        struckDown(f, knight);
+        for (const s of SIDES) expect(covered(f, strong, s, f.state.rider.pos), `${what}: the stage, he is clear of the pole on the side ${s}`).toBe(false);
+        expect(standard(f).stand?.fall, `${what}: on the tick it topples`).toBe(wall);
+        keeps(f, wall, what);
+      }
+    }
+  });
+});

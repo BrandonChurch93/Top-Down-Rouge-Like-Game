@@ -22,7 +22,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { BARRIER_WHATS } from '../../../../src/sim/contract/index';
 import type { Barrier } from '../../../../src/sim/contract/index';
 import { field } from '../../../../src/sim/field/index';
-import { enter, events, lordFixture, own, rideTo, tick, toGate, toPhase, until, untilStep, view } from './helpers';
+import { enter, events, lordFixture, own, rideTo, toGate, toPhase, until, untilStep, view } from './helpers';
 import type { LordFixture } from './helpers';
 import { take } from './plan-lords';
 
@@ -70,10 +70,12 @@ describe('a lord\'s solid prop says what it is: Barrier.what (T49)', () => {
     expect(barriers(f)).toHaveLength(2);
     expect(barriers(f).map((b) => b.what)).toEqual([WORD, WORD]);
     // ... and keeps it on every tick it stands.
-    while (barriers(f).length > 0) {
+    // By the folder's bounded wait: rows that never went would turn a plain loop for ever, past any limit.
+    until(f, () => {
+      if (barriers(f).length === 0) return true;
       expect(barriers(f).map((b) => b.what)).toEqual([WORD, WORD]);
-      tick(f);
-    }
+      return false;
+    }, 'the rows are gone');
     expect(own(f).step).not.toBe('recovery');
   });
 
@@ -95,7 +97,7 @@ describe('a lord\'s solid prop says what it is: Barrier.what (T49)', () => {
     expect(barriers(f).map((b) => b.what)).toEqual([WORD, WORD]);
   });
 
-  it('4. at the recovery\'s end each row\'s end is told once with the word, as lowered (the frame\'s own lower)', () => {
+  it('4. at the recovery\'s end each row\'s end is told once with the word, as sunk (the frame\'s own lower, O3163)', () => {
     const f = told({ real: true });
     toRows(f);
     const ids = barriers(f).map((b) => b.id).sort();
@@ -104,12 +106,12 @@ describe('a lord\'s solid prop says what it is: Barrier.what (T49)', () => {
     until(f, () => own(f).step !== 'recovery', 'the recovery ends');
     expect(barriers(f)).toHaveLength(0);
     expect(ended(f).map((e) => e.id).sort()).toEqual(ids);
-    for (const e of ended(f)) expect(e).toMatchObject({ how: 'lowered', what: WORD });
+    for (const e of ended(f)) expect(e).toMatchObject({ how: 'sunk', what: WORD });
     untilStep(f, 'tell');
     expect(ended(f)).toHaveLength(2);
   });
 
-  it('5. a gate takes the rows off: each end is told once with the word', () => {
+  it('5. a gate takes the rows off: each end is told once with the word, as sunk', () => {
     const f = told({ real: true });
     toRows(f);
     const ids = barriers(f).map((b) => b.id).sort();
@@ -117,6 +119,6 @@ describe('a lord\'s solid prop says what it is: Barrier.what (T49)', () => {
     expect(own(f).step).toBe('break');
     expect(barriers(f)).toHaveLength(0);
     expect(ended(f).map((e) => e.id).sort()).toEqual(ids);
-    for (const e of ended(f)) expect(e).toMatchObject({ how: 'lowered', what: WORD });
+    for (const e of ended(f)) expect(e).toMatchObject({ how: 'sunk', what: WORD });
   });
 });

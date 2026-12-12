@@ -6,6 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { FIRST_SECOND, GATE_TIME, INPUTS, REAL_FRAMES, SEAM, WINDOWS, framePairs, framePauses, frameWindow, framesGreen, framesLine, framesOfGate, framesScript, framesVerdict, gatePairs, windowSpecs } from '../../tools/playproof.mjs';
 import uiRules from '../../src/data/ui/rules.json';
 import { frameStallPauseS } from '../../src/data/index';

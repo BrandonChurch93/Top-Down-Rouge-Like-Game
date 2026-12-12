@@ -8770,9 +8770,11 @@
         "file": "game-plan/ENEMIES-behaviours.md",
         "heading": "Geometric Formation, LA8 Swarmer, Skirmisher and Charger",
         "numbers": {
+          "boltSide_L": 0.45,
           "fileGap_L": 0.8,
           "fileMost": 3,
           "parallelLancers": 2,
+          "ramSide_L": 0.6,
           "release_L": 2
         },
         "strikeClass": "Graze"
@@ -8780,6 +8782,7 @@
     },
     "names": [
       "appear_s",
+      "boltSide_L",
       "clearance_L",
       "diameter_L",
       "dissolve_s",
@@ -8789,6 +8792,7 @@
       "live_s",
       "offset_L",
       "parallelLancers",
+      "ramSide_L",
       "recovery_s",
       "release_L",
       "step_s",
@@ -15695,6 +15699,77 @@
     "level": 6,
     "ofSetting": "tier2_from_level",
     "words": "show the tougher version of one previously learned role at a time"
+  },
+  "tougherTiers": {
+    "cards": {
+      "Back Kick, Plunderer": {
+        "from": "Light",
+        "to": "Light"
+      },
+      "Cut-in, Pack Flanker": {
+        "from": "Light",
+        "to": "Medium"
+      },
+      "Dive, Flier": {
+        "from": "Light",
+        "to": "Medium"
+      },
+      "Erupt, Burrower": {
+        "from": "Medium",
+        "to": "Medium"
+      },
+      "Fairy-ring Raise, LA7 Ring-Weaver": {
+        "from": "Light",
+        "to": "Medium"
+      },
+      "Hook, Swarmer": {
+        "from": "Fodder",
+        "to": "Light"
+      },
+      "Lit Fuse, Sapper": {
+        "from": "Light",
+        "to": "Medium"
+      },
+      "Raise, Summoner": {
+        "from": "Light",
+        "to": "Medium"
+      },
+      "Rally, War Banner": {
+        "from": "Medium",
+        "to": "Heavy"
+      },
+      "Ram, Telegraphed Charger": {
+        "from": "Medium",
+        "to": "Heavy"
+      },
+      "Shell Snap, Splitter": {
+        "from": "Medium",
+        "to": "Medium"
+      },
+      "Shield Shove, Heavy Shieldbearer": {
+        "from": "Heavy",
+        "to": "Heavy"
+      },
+      "Single Bolt, Skirmisher": {
+        "from": "Light",
+        "to": "Medium"
+      }
+    },
+    "order": [
+      "Hook, Swarmer",
+      "Cut-in, Pack Flanker",
+      "Shield Shove, Heavy Shieldbearer",
+      "Ram, Telegraphed Charger",
+      "Single Bolt, Skirmisher",
+      "Lit Fuse, Sapper",
+      "Shell Snap, Splitter",
+      "Raise, Summoner",
+      "Fairy-ring Raise, LA7 Ring-Weaver",
+      "Rally, War Banner",
+      "Dive, Flier",
+      "Erupt, Burrower",
+      "Back Kick, Plunderer"
+    ]
   },
   "unlocks": {
     "cell": "Opened by",

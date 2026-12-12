@@ -1,0 +1,233 @@
+KIT 161, THE PROOF THAT THE PROOF BITES: tests/world/kit/ui_kit.memory.test.ts run alone four times, each time with ONE line of its function sideFaults moved by a script and put back after (the file is byte for byte its own again after each; cmp).
+On the tree of cb840aba1dde0c379d8b5f1ead4360cd344ccf4b with KIT 161's test, not committed yet. 8:06 AM MT, Dec 11, 2026.
+As it stands, no line moved: 15 passed of 15.
+
+===== MUTATION 1: the clause no longer refuses a side over the one scale
+THE LINE: if (!(side - was * one < lines.length - 1)) faults.push(OVER_ONE);
+MOVED TO: if (false) faults.push(OVER_ONE);
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+ ❯ tests/world/kit/ui_kit.memory.test.ts (15 tests | 1 failed) 25ms
+   ❯ the clause of a side refuses a side that is not the plan's (KIT 161) (3)
+     ✓ a side one px under its widest draw is refused for that alone, of both sides of all ten 4ms
+     × the least side a px a stretch over the one scale is refused for that alone, and one px under it stands 7ms
+     ✓ a side that is not where the plan's last line ends is refused for that alone 1ms
+   ✓ the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132) (4)
+     ✓ builds with no fault, and the trim names each beside the base by the file its plan reads 1ms
+     ✓ each row says it is trimmed, at the plan's size: no side under its widest draw, and each side under one px a stretch over the plan's one scale 1ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 2ms
+     ✓ together they are loaded at fewer bytes than as cut 2ms
+   ✓ two pictures held for the menus that the page draws far smaller than they are cut ship at their widest draw (KIT 159) (4)
+     ✓ builds with no fault, and the trim names each beside the base by the file its plan reads 0ms
+     ✓ each row says it is trimmed, at the plan's size: no side under its widest draw, and each side under one px a stretch over the plan's one scale 0ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 2ms
+     ✓ together they are loaded at fewer bytes than as cut 1ms
+   ✓ three more pictures held over a ride that the page draws smaller than they are cut ship at their widest draw (KIT 160) (4)
+     ✓ builds with no fault, and the trim names each beside the base by the file its plan reads 0ms
+     ✓ each row says it is trimmed, at the plan's size: no side under its widest draw, and each side under one px a stretch over the plan's one scale 1ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 1ms
+     ✓ together they are loaded at fewer bytes than as cut 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/world/kit/ui_kit.memory.test.ts > the clause of a side refuses a side that is not the plan's (KIT 161) > the least side a px a stretch over the one scale is refused for that alone, and one px under it stands
+AssertionError: cap.trigger.wide: 314 px of 1405 at the one scale 0.22077922077922077: expected [] to deeply equal [ Array(1) ]
+- Expected
++ Received
+- [
+-   "a px a stretch, or more, over the plan's one scale",
+- ]
++ []
+ ❯ tests/world/kit/ui_kit.memory.test.ts:192:120
+    190|       const one = madeMeasure(p) / MEASURE[p.by]!(p);
+    191|       const side = Math.ceil(was * one + (lines.length - 1) - HAIR);
+    192|       expect(sideFaults(side, was, endingAt(lines, side), p), `${name}…
+       |                                                                                                                        ^
+    193|       expect(sideFaults(side - 1, was, endingAt(lines, side - 1), p), …
+    194|     });
+ ❯ each tests/world/kit/ui_kit.memory.test.ts:175:60
+ ❯ tests/world/kit/ui_kit.memory.test.ts:189:19
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  15:06:13
+   Duration  7.04s (import 99%)
+EXIT 1
+
+===== MUTATION 2: the clause no longer refuses a side under its widest draw
+THE LINE: if (!(side >= was * p.scale - HAIR)) faults.push(UNDER);
+MOVED TO: if (false) faults.push(UNDER);
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+ ❯ tests/world/kit/ui_kit.memory.test.ts (15 tests | 1 failed) 26ms
+   ❯ the clause of a side refuses a side that is not the plan's (KIT 161) (3)
+     × a side one px under its widest draw is refused for that alone, of both sides of all ten 9ms
+     ✓ the least side a px a stretch over the one scale is refused for that alone, and one px under it stands 2ms
+     ✓ a side that is not where the plan's last line ends is refused for that alone 1ms
+   ✓ the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132) (4)
+     ✓ builds with no fault, and the trim names each beside the base by the file its plan reads 1ms
+     ✓ each row says it is trimmed, at the plan's size: no side under its widest draw, and each side under one px a stretch over the plan's one scale 1ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 2ms
+     ✓ together they are loaded at fewer bytes than as cut 2ms
+   ✓ two pictures held for the menus that the page draws far smaller than they are cut ship at their widest draw (KIT 159) (4)
+     ✓ builds with no fault, and the trim names each beside the base by the file its plan reads 0ms
+     ✓ each row says it is trimmed, at the plan's size: no side under its widest draw, and each side under one px a stretch over the plan's one scale 0ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 2ms
+     ✓ together they are loaded at fewer bytes than as cut 1ms
+   ✓ three more pictures held over a ride that the page draws smaller than they are cut ship at their widest draw (KIT 160) (4)
+     ✓ builds with no fault, and the trim names each beside the base by the file its plan reads 0ms
+     ✓ each row says it is trimmed, at the plan's size: no side under its widest draw, and each side under one px a stretch over the plan's one scale 1ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 1ms
+     ✓ together they are loaded at fewer bytes than as cut 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/world/kit/ui_kit.memory.test.ts > the clause of a side refuses a side that is not the plan's (KIT 161) > a side one px under its widest draw is refused for that alone, of both sides of all ten
+AssertionError: cap.trigger.wide: 310 px of 1405 at 0.22077922077922077: expected [] to deeply equal [ 'under its widest draw' ]
+- Expected
++ Received
+- [
+-   "under its widest draw",
+- ]
++ []
+ ❯ tests/world/kit/ui_kit.memory.test.ts:183:110
+    181|     const sides = each((name, was, lines, p) => {
+    182|       const side = Math.ceil(was * p.scale - HAIR) - 1;
+    183|       expect(sideFaults(side, was, endingAt(lines, side), p), `${name}…
+       |                                                                                                              ^
+    184|     });
+    185|     expect(sides).toBe(2 * all.length);
+ ❯ each tests/world/kit/ui_kit.memory.test.ts:175:60
+ ❯ tests/world/kit/ui_kit.memory.test.ts:181:19
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  15:06:22
+   Duration  7.39s (import 99%)
+EXIT 1
+
+===== MUTATION 3: the clause lets one px more stand over the one scale
+THE LINE: if (!(side - was * one < lines.length - 1)) faults.push(OVER_ONE);
+MOVED TO: if (!(side - was * one < lines.length)) faults.push(OVER_ONE);
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+ ❯ tests/world/kit/ui_kit.memory.test.ts (15 tests | 1 failed) 24ms
+   ❯ the clause of a side refuses a side that is not the plan's (KIT 161) (3)
+     ✓ a side one px under its widest draw is refused for that alone, of both sides of all ten 4ms
+     × the least side a px a stretch over the one scale is refused for that alone, and one px under it stands 7ms
+     ✓ a side that is not where the plan's last line ends is refused for that alone 1ms
+   ✓ the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132) (4)
+     ✓ builds with no fault, and the trim names each beside the base by the file its plan reads 1ms
+     ✓ each row says it is trimmed, at the plan's size: no side under its widest draw, and each side under one px a stretch over the plan's one scale 1ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 2ms
+     ✓ together they are loaded at fewer bytes than as cut 2ms
+   ✓ two pictures held for the menus that the page draws far smaller than they are cut ship at their widest draw (KIT 159) (4)
+     ✓ builds with no fault, and the trim names each beside the base by the file its plan reads 0ms
+     ✓ each row says it is trimmed, at the plan's size: no side under its widest draw, and each side under one px a stretch over the plan's one scale 0ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 2ms
+     ✓ together they are loaded at fewer bytes than as cut 1ms
+   ✓ three more pictures held over a ride that the page draws smaller than they are cut ship at their widest draw (KIT 160) (4)
+     ✓ builds with no fault, and the trim names each beside the base by the file its plan reads 0ms
+     ✓ each row says it is trimmed, at the plan's size: no side under its widest draw, and each side under one px a stretch over the plan's one scale 1ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 1ms
+     ✓ together they are loaded at fewer bytes than as cut 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/world/kit/ui_kit.memory.test.ts > the clause of a side refuses a side that is not the plan's (KIT 161) > the least side a px a stretch over the one scale is refused for that alone, and one px under it stands
+AssertionError: cap.trigger.wide: 314 px of 1405 at the one scale 0.22077922077922077: expected [] to deeply equal [ Array(1) ]
+- Expected
++ Received
+- [
+-   "a px a stretch, or more, over the plan's one scale",
+- ]
++ []
+ ❯ tests/world/kit/ui_kit.memory.test.ts:192:120
+    190|       const one = madeMeasure(p) / MEASURE[p.by]!(p);
+    191|       const side = Math.ceil(was * one + (lines.length - 1) - HAIR);
+    192|       expect(sideFaults(side, was, endingAt(lines, side), p), `${name}…
+       |                                                                                                                        ^
+    193|       expect(sideFaults(side - 1, was, endingAt(lines, side - 1), p), …
+    194|     });
+ ❯ each tests/world/kit/ui_kit.memory.test.ts:175:60
+ ❯ tests/world/kit/ui_kit.memory.test.ts:189:19
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  15:06:32
+   Duration  7.12s (import 99%)
+EXIT 1
+
+===== MUTATION 4: the bound as it stood before KIT 160 (under one px a cut line over the widest draw)
+THE LINE: if (!(side - was * one < lines.length - 1)) faults.push(OVER_ONE);
+MOVED TO: if (!(side - was * p.scale < lines.length)) faults.push(OVER_ONE);
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+ ❯ tests/world/kit/ui_kit.memory.test.ts (15 tests | 3 failed) 26ms
+   ❯ the clause of a side refuses a side that is not the plan's (KIT 161) (3)
+     ✓ a side one px under its widest draw is refused for that alone, of both sides of all ten 4ms
+     × the least side a px a stretch over the one scale is refused for that alone, and one px under it stands 7ms
+     × a side that is not where the plan's last line ends is refused for that alone 1ms
+   ✓ the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132) (4)
+     ✓ builds with no fault, and the trim names each beside the base by the file its plan reads 1ms
+     ✓ each row says it is trimmed, at the plan's size: no side under its widest draw, and each side under one px a stretch over the plan's one scale 1ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 2ms
+     ✓ together they are loaded at fewer bytes than as cut 2ms
+   ✓ two pictures held for the menus that the page draws far smaller than they are cut ship at their widest draw (KIT 159) (4)
+     ✓ builds with no fault, and the trim names each beside the base by the file its plan reads 0ms
+     ✓ each row says it is trimmed, at the plan's size: no side under its widest draw, and each side under one px a stretch over the plan's one scale 0ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 2ms
+     ✓ together they are loaded at fewer bytes than as cut 1ms
+   ❯ three more pictures held over a ride that the page draws smaller than they are cut ship at their widest draw (KIT 160) (4)
+     ✓ builds with no fault, and the trim names each beside the base by the file its plan reads 0ms
+     × each row says it is trimmed, at the plan's size: no side under its widest draw, and each side under one px a stretch over the plan's one scale 1ms
+     ✓ the picture that ships has that size; its original is the record's, untouched; it is held as it was 1ms
+     ✓ together they are loaded at fewer bytes than as cut 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/world/kit/ui_kit.memory.test.ts > the clause of a side refuses a side that is not the plan's (KIT 161) > the least side a px a stretch over the one scale is refused for that alone, and one px under it stands
+AssertionError: cap.trigger.wide: 314 px of 1405 at the one scale 0.22077922077922077: expected [] to deeply equal [ Array(1) ]
+- Expected
++ Received
+- [
+-   "a px a stretch, or more, over the plan's one scale",
+- ]
++ []
+ ❯ tests/world/kit/ui_kit.memory.test.ts:192:120
+    190|       const one = madeMeasure(p) / MEASURE[p.by]!(p);
+    191|       const side = Math.ceil(was * one + (lines.length - 1) - HAIR);
+    192|       expect(sideFaults(side, was, endingAt(lines, side), p), `${name}…
+       |                                                                                                                        ^
+    193|       expect(sideFaults(side - 1, was, endingAt(lines, side - 1), p), …
+    194|     });
+ ❯ each tests/world/kit/ui_kit.memory.test.ts:175:60
+ ❯ tests/world/kit/ui_kit.memory.test.ts:189:19
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+ FAIL  tests/world/kit/ui_kit.memory.test.ts > the clause of a side refuses a side that is not the plan's (KIT 161) > a side that is not where the plan's last line ends is refused for that alone
+AssertionError: panel.parchment.frame: expected [ …(2) ] to deeply equal [ Array(1) ]
+- Expected
++ Received
+  [
++   "a px a stretch, or more, over the plan's one scale",
+    "the plan's last line is not the side",
+  ]
+ ❯ tests/world/kit/ui_kit.memory.test.ts:201:73
+    199|     each((name, was, lines, p) => {
+    200|       const side = lines[lines.length - 1]![1];
+    201|       expect(sideFaults(side, was, endingAt(lines, side + 1), p), name…
+       |                                                                         ^
+    202|     });
+    203|   });
+ ❯ each tests/world/kit/ui_kit.memory.test.ts:175:60
+ ❯ tests/world/kit/ui_kit.memory.test.ts:199:5
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  tests/world/kit/ui_kit.memory.test.ts > three more pictures held over a ride that the page draws smaller than they are cut ship at their widest draw (KIT 160) > each row says it is trimmed, at the plan's size: no side under its widest draw, and each side under one px a stretch over the plan's one scale
+AssertionError: panel.parchment.frame: a side of 556 px, 721 as cut, at 0.7633587786259541: expected [ Array(1) ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "a px a stretch, or more, over the plan's one scale",
++ ]
+ ❯ tests/world/kit/ui_kit.memory.test.ts:137:170
+    135|         if (row.kind === 'frame') expect(p!.y[1], name).toEqual([MEASU…
+    136|         if (row.kind === 'plate') expect(row.size[1], name).toBe(madeM…
+    137|         for (const [side, was, lines] of sidesOf(row.size, p!)) expect…
+       |                                                                                                                                                                          ^
+    138|       }
+    139|     });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 12 passed (15)
+   Start at  15:06:41
+   Duration  7.73s (import 99%, transform 1%)
+EXIT 1

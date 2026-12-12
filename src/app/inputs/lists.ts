@@ -2,7 +2,7 @@
 // windows a drag and a wheel move and by how much, and where the lists stand once the one that holds a control
 // has been moved to show it whole. A window moves one way (a list up and down, a row sideways) or both (a map
 // that names `content_h` and `content_w`: src/ui/compose.ts `ACROSS`, row O68). No number of the game is here.
-import { ACROSS, SLIDER_TRACK, barDrag, barOf, barTo } from '../../ui/compose';
+import { ACROSS, ROUND_KNOB, SLIDER_TRACK, barDrag, barOf, barTo } from '../../ui/compose';
 import type { Item, Scroll } from '../../ui/compose';
 import type { Rect } from '../../ui/window-rule';
 import { listsFor } from './intents';
@@ -30,6 +30,46 @@ export function dragged(scrolls: readonly Scroll[], sc: Scroll, dx: number, dy: 
   const along = (list: Scroll): Moved => ({ list, by: list.axis === 'x' ? -dx : -dy });
   const other = otherWay(scrolls, sc);
   return other === undefined ? [along(sc)] : [along(sc), along(other)];
+}
+
+/**
+ * THE WHEEL'S REST AFTER A SCREEN OPENS, in seconds (the keeper's row O3168; game-plan/GAME-PLAN-settings.md
+ * l.318: "menu analog sticks and mouse wheels must return to neutral after a screen transition before
+ * scrolling"). PICK, the lead's working pick (fr7zy and sa101 (2) of Dec 11, 2026, 1:12 PM MT), the plan
+ * giving no number and no key of the data carrying one: "neutral is 0.15 s without a wheel event; a wheel
+ * that was at rest when the screen opened scrolls at once". To change it: this one word, or a key of the data
+ * read here once one is carried.
+ */
+export const WHEEL_REST_S = 0.15;
+const MS_IN_S = 1000;
+/** The reader of the wheel's rest (`wheelReader`). */
+export interface WheelReader {
+  /** A screen opened, at this stamp. */
+  opened(stamp: number): void;
+  /** The wheel turned, at this stamp: true where the turn may scroll. */
+  turned(stamp: number): boolean;
+}
+/**
+ * The wheel's rest, with its own memory (as src/app/inputs/gamepad.ts keeps the stick's, `stickWas`; floor
+ * reader 7's tests/app/wheel-rests-after-a-screen-opens.test.ts). The stamps are the page's own milliseconds
+ * (the browser's stamp of an event and of a picture). A wheel that turned less than the rest before a screen
+ * opened is held: no turn of it scrolls until a turn comes the rest or more after the turn before it, and a
+ * turn refused is a turn. A wheel at rest when the screen opened, and a wheel that has not turned yet,
+ * scroll at once. The page tells it the openings and the turns and keeps no rule of its own (src/app/game.ts
+ * `onWheel`).
+ */
+export function wheelReader(restS: number): WheelReader {
+  const rest = restS * MS_IN_S;
+  let last: number | null = null;
+  let held = false;
+  return {
+    opened: (stamp) => { held = last !== null && stamp - last < rest; },
+    turned: (stamp) => {
+      if (held && last !== null && stamp - last >= rest) held = false;
+      last = stamp;
+      return !held;
+    },
+  };
 }
 
 /**
@@ -92,10 +132,22 @@ export function placesFor(on: { list?: string; reach?: number; across?: { list: 
  */
 export function pressedAt(
   id: string,
-  controls: readonly { id: string; list?: string; reach?: number; across?: { list: string; reach: number } }[],
+  controls: readonly { id: string; list?: string; reach?: number; across?: { list: string; reach: number }; brings?: string; bringsTo?: { list: string; reach: number } }[],
   at: Readonly<Record<string, number>>,
 ): Record<string, number> | null {
-  return placesFor(controls.find((control) => control.id === id), at);
+  const pressed = controls.find((control) => control.id === id);
+  const own = placesFor(pressed, at);
+  // A control that BRINGS another (`Control.brings`, src/ui/compose.ts: a section chip of the Armoury brings the
+  // first tile of its section; RULES.md of codex_armoury l.22, "The chips jump the list"): the list of the one
+  // brought stands where that one asks, over the pressed one's own places, which stay as they were (its own row
+  // still brings it whole). A control that brings nothing, or a name no control holds, is as before.
+  // A PLACE WORKED OUT FOR WHAT IT BRINGS (`Control.bringsTo`: the section's head at the list's top, the list's
+  // end where it is the last section; the second piece, by the same yes of 3:07 PM MT): the list stands THERE,
+  // from above and from below alike, not by the least move; null where it stands there already and nothing else moves.
+  const to = pressed?.bringsTo;
+  if (to !== undefined) return own === null && (at[to.list] ?? 0) === to.reach ? null : { ...(own ?? at), [to.list]: to.reach };
+  const brought = pressed?.brings === undefined ? undefined : controls.find((control) => control.id === pressed.brings);
+  return brought === undefined ? own : placesFor(brought, own ?? at) ?? own;
 }
 
 /**
@@ -152,19 +204,30 @@ export function secondFinger(held: { pointer: number } | null, taps: { other(poi
 }
 
 /**
+ * A slider's groove, and its knob where the composer drew one on it (`sliderOf`): `knob`, how wide the knob is
+ * drawn, and `at`, where its middle stands along the window (`travelOf` reads a place along the knob's travel;
+ * `caughtOn` says whether a place is on the knob).
+ */
+export type Groove = Rect & { knob?: number; at?: number };
+
+/**
  * THE GROOVE OF THE SLIDER A CONTROL IS (row O1523: a finger drags a slider that lies in a list;
  * game-plan/GAME-PLAN-settings.md l.297: "drag a slider or tap its groove"): the track the composer drew for
  * it (src/ui/compose.ts `roledPieces`, the piece SLIDER_TRACK: as wide as the control and on its row), or null
  * for a control that is no slider. A control carries no role, so the slider is told by its own drawn piece.
  */
-export function sliderOf(items: readonly Item[], control: { drawn: Rect }): Rect | null {
+export function sliderOf(items: readonly Item[], control: { drawn: Rect }): Groove | null {
   const d = control.drawn;
   const near = (a: number, b: number): boolean => Math.abs(a - b) <= 1 / 2;
   for (const item of items) {
     if (item.kind !== 'rect' || item.piece?.part !== SLIDER_TRACK) continue;
     const r = item.rect;
     // As wide as the control and on its row; a slider half under its list's edge keeps its whole track.
-    if (near(r.x, d.x) && near(r.width, d.width) && r.y < d.y + d.height && r.y + r.height > d.y) return r;
+    if (near(r.x, d.x) && near(r.width, d.width) && r.y < d.y + d.height && r.y + r.height > d.y) {
+      // Its knob: the round knob whose middle lies along this track and on its row (`roledPieces` draws one).
+      const knob = items.find((k) => k.kind === 'rect' && k.piece?.part === ROUND_KNOB && k.rect.x + k.rect.width / 2 >= r.x && k.rect.x + k.rect.width / 2 <= r.x + r.width && k.rect.y < r.y + r.height && k.rect.y + k.rect.height > r.y);
+      return knob === undefined ? r : { ...r, knob: knob.rect.width, at: knob.rect.x + knob.rect.width / 2 };
+    }
   }
   return null;
 }
@@ -181,11 +244,46 @@ export function slides(dx: number, dy: number): boolean {
 }
 
 /**
- * Where along a groove a pointer stands, none to all and never past an end: as a press on the groove is read
- * (src/app/game.ts: the share of the control's width), so a tap and a drag to the same place set the same value.
+ * A PLACE ALONG A GROOVE AS THE KNOB'S MIDDLE WOULD STAND THERE, none to all and never past an end (floor reader
+ * 7's fault 50 of Dec 11, 2026, the keeper's row O3159; his failing test tests/app/press-on-the-slider-knob-
+ * keeps-its-value.test.ts): the composer stands the knob's middle half a knob inside the groove's end at none
+ * and half a knob inside the other end at all (src/ui/compose.ts `roledPieces`: side / 2 + value x (width -
+ * side)), and a place was read as its share of the groove's whole width, so the knob's own middle was not the
+ * place of its value but at the row's middle. The place is read the way the knob is drawn: its share of the
+ * way the knob's middle can go, about the groove's middle. A place between an end of the groove and the knob's
+ * middle at that end is that end. A groove with no knob told is read by its whole width, as it was.
  */
-export function alongOf(groove: Rect, x: number): number {
-  return groove.width > 0 ? Math.max(0, Math.min(1, (x - groove.x) / groove.width)) : 0;
+export function travelOf(groove: Groove, x: number): number {
+  if (!(groove.width > 0)) return 0;
+  const travel = groove.width - (groove.knob ?? 0);
+  if (groove.knob === undefined || !(travel > 0)) return Math.max(0, Math.min(1, (x - groove.x) / groove.width));
+  return Math.max(0, Math.min(1, 1 / 2 + (x - (groove.x + groove.width / 2)) / travel));
+}
+
+/**
+ * HOW FAR FROM THE KNOB'S MIDDLE A PRESS CAUGHT THE KNOB: the way from the knob's middle to the place, where
+ * the place is on the knob as drawn; none where it is on the groove beside the knob, or no knob is told. The
+ * lead's rule sa99 of Dec 11, 2026, 11:57 AM MT (game-plan/GAME-PLAN-settings.md l.297, "drag a slider or tap
+ * its groove"): "a press on the knob keeps the value; a drag moves the value by the knobs travel from where it
+ * was caught; a tap on the groove sets the value there; the grooves ends set the rows ends". A carry takes it
+ * off the pointer's place (`travelOf(groove, x - caught)`), so the knob keeps its place under the finger.
+ * Failing test first: tests/app/slider-knob-caught.test.ts.
+ */
+export function caughtOn(groove: Groove, x: number): number {
+  if (groove.knob === undefined || groove.at === undefined) return 0;
+  const from = x - groove.at;
+  return Math.abs(from) <= groove.knob / 2 ? from : 0;
+}
+
+/**
+ * WHAT A PRESS AT A PLACE OF A SLIDER SETS, none to all (src/app/game.ts reads a press on a slider by this
+ * function): on the knob, the value the knob stands at, which the press so keeps (the place of the knob's own
+ * middle); on the groove beside it, the place itself (`travelOf`), so a tap on the groove sets the value
+ * there and the groove's ends set the row's ends. A carry is not read by this function but by `travelOf`,
+ * from where the knob was caught (`caughtOn`): the knob goes with the finger, and this function would keep it.
+ */
+export function alongOf(groove: Groove, x: number): number {
+  return travelOf(groove, x - caughtOn(groove, x));
 }
 
 /**

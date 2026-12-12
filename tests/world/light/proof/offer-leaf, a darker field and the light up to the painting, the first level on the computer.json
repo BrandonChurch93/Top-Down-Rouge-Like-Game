@@ -1,0 +1,169 @@
+{
+ "made": "python3 tests/world/light/dev/offer-leaf.py out/work/light/film-darker --ways today=nolight,film-way-f-the-light-up-to-the-painting=uptopainting,film-way-h-a-darker-field-and-the-light-up-to-the-painting=darkerfield --record tests/world/light/proof/flash-guide, the first level on the computer, with two lights up to the painting.json --index 120 --close 700,380,784,560 --name a darker field and the light up to the painting, the first level on the computer --see tests/world/light/dev/offer-seen-darker-wide.txt --films",
+ "film": "node tests/world/light/dev/light-film.mjs --ride replays/la1-1-death.json --from 13240 --steps 180 --window wide --ways today --offers tests/world/light/dev/film-way-f-the-light-up-to-the-painting.json,tests/world/light/dev/film-way-h-a-darker-field-and-the-light-up-to-the-painting.json --out out/work/light/film-darker",
+ "ride": "replays/la1-1-death.json",
+ "steps": [
+  13240,
+  13419
+ ],
+ "window": [
+  1920,
+  1080
+ ],
+ "drawing": "software (SwiftShader)",
+ "theToolsRecord": "tests/world/light/proof/flash-guide, the first level on the computer, with two lights up to the painting.json",
+ "ways": {
+  "today": {
+   "word": "nolight",
+   "look": {
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "weapon": {
+     "colour": [
+      1,
+      0.78,
+      0.5
+     ],
+     "reachL": 3,
+     "gain": 0.3
+    },
+    "most": 0.3,
+    "ease": {
+     "riseS": 0.05,
+     "fallS": 0.1
+    },
+    "glow": 0.5
+   },
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 557100,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 167300,
+    "thatWithinOneField_px": 48850,
+    "thatWithinOneField_cssPx2": 48850,
+    "shareOfTheSafeArea": 2.238,
+    "thatSecondBeginsAtStep": 120,
+    "over": true
+   },
+   "at20CssPx": {
+    "mostFlashes": 6,
+    "pxOverInOneSecond": 14000,
+    "withinOneField_px": 14000,
+    "largeTransitions": 3
+   },
+   "largeTransitions": 2,
+   "overTheGuidesBar": true
+  },
+  "film-way-f-the-light-up-to-the-painting": {
+   "word": "uptopainting",
+   "look": {
+    "ambient": [
+     0.9,
+     0.875,
+     0.82
+    ],
+    "weapon": {
+     "colour": [
+      1,
+      0.78,
+      0.5
+     ],
+     "reachL": 3,
+     "gain": 0.1
+    },
+    "most": 0.1,
+    "ease": {
+     "riseS": 0.05,
+     "fallS": 0.1
+    },
+    "glow": 0.5
+   },
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 188300,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 69200,
+    "thatWithinOneField_px": 44790,
+    "thatWithinOneField_cssPx2": 44790,
+    "shareOfTheSafeArea": 2.052,
+    "thatSecondBeginsAtStep": 120,
+    "over": true
+   },
+   "at20CssPx": {
+    "mostFlashes": 6,
+    "pxOverInOneSecond": 11600,
+    "withinOneField_px": 11600,
+    "largeTransitions": 3
+   },
+   "largeTransitions": 3,
+   "overTheGuidesBar": true
+  },
+  "film-way-h-a-darker-field-and-the-light-up-to-the-painting": {
+   "word": "darkerfield",
+   "look": {
+    "ambient": [
+     0.8,
+     0.778,
+     0.729
+    ],
+    "weapon": {
+     "colour": [
+      1,
+      0.78,
+      0.5
+     ],
+     "reachL": 3,
+     "gain": 0.2
+    },
+    "most": 0.2,
+    "ease": {
+     "riseS": 0.05,
+     "fallS": 0.1
+    },
+    "glow": 0.5
+   },
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 154400,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 61200,
+    "thatWithinOneField_px": 42670,
+    "thatWithinOneField_cssPx2": 42670,
+    "shareOfTheSafeArea": 1.955,
+    "thatSecondBeginsAtStep": 120,
+    "over": true
+   },
+   "at20CssPx": {
+    "mostFlashes": 6,
+    "pxOverInOneSecond": 10000,
+    "withinOneField_px": 10000,
+    "largeTransitions": 3
+   },
+   "largeTransitions": 3,
+   "overTheGuidesBar": true
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - a darker field and the light up to the painting, the first level on the computer - 2424x1467.jpg",
+   "bytes": 1352117,
+   "quality": 90,
+   "size": [
+    2424,
+    1467
+   ]
+  }
+ ],
+ "label": "The figures are the effects painter's tool's, from its record, MEASURED on a film of PNGs of the same ride and steps; the pictures here are JPEGs of a second film of them.",
+ "films": [
+  {
+   "file": "Dusk Knight - Working - a darker field and the light up to the painting, the first level on the computer, a film at the rules own speed - 1920x676.mp4",
+   "bytes": 3513632,
+   "picturesASecond": 60,
+   "pictures": 180
+  },
+  {
+   "file": "Dusk Knight - Working - a darker field and the light up to the painting, the first level on the computer, a film at a quarter of the speed - 1920x676.mp4",
+   "bytes": 3980875,
+   "picturesASecond": 15,
+   "pictures": 180
+  }
+ ]
+}

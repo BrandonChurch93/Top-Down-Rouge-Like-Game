@@ -35,11 +35,10 @@
 // says the page reads only. The last describe asks it, and was red before its line of the cure.
 // The plain group there says "Save code copied." as it does on a page that saves (the scaffold builder's word,
 // 2:26 PM MT): the line gives way to a trouble's FORM alone, not to a trouble whose form does not stand.
-// NOT ASKED HERE, AND NOT OPENED (the app's builder's word, Dec 10, 2026, 1:57 PM MT): `No saved run.`
-// (game-plan/SCREENS-menus.md l.544: "`No saved run.` in Settings only"; the carried moment `save_no_run`). The
-// form with "Save code copied." holds no such line, so on a profile with no ride kept the rows would step up
-// under a press of Export (22 to 60 of the files' units, MEASURED in the 12 carried files): a row for the keeper
-// and the sheets builder, whose cure is a composed form that holds both.
+// NOT ASKED HERE: `No saved run.` (game-plan/SCREENS-menus.md l.544: "`No saved run.` in Settings only"), and
+// the line "Save code copied." beside it or under a banner: the second screens' helper composed the forms that
+// hold them together (the keeper's row O2812), and tests/app/save-form-call.test.ts asks them way by way. The
+// pages of this file keep no ride, so their forms are those of a profile with no ride kept.
 // NOT ASKED HERE: `Saved in this browser` (the fourth composed moment, `save_browser_scope`): no fact of the
 // core or of the save says whether the page is a browser's or an app's (READ: src/app/save/doorway.ts,
 // src/app/save/saves.ts), and none is made up for a test.
@@ -235,23 +234,39 @@ describe("a page that reads only: the Settings' Save group offers Take over, and
 
 describe("a page that reads only and holds progress the store lacks: the plain Save group stands, so that its own Export can offer that progress (exact rules H7; the scaffold builder's row O2531)", () => {
   for (const window of WINDOWS) {
-    it(`${window}: the Settings offer no \"${words(TAKE_OVER)}\" there and take no press of it; the Title still does; the row says the page reads only, once; Import and Delete take no press`, async () => {
+    it(`${window}: the Settings offer no \"${words(TAKE_OVER)}\" there; the Title still does; the row says the page reads only, once; Import and Delete take no press; a press of \"${words(TAKE_OVER)}\" is taken there as on every ground`, async () => {
       const at = await page(window);
       await refuse(at);
       await taken(at);
       expect(at.saves.temporaryExport(), 'the page holds progress the store lacks').not.toBeNull();
       expect(live(at.core), 'the Title offers the return to the stored profile').toContain(TAKE_OVER);
       openSave(at.core);
+      // HOLDS ONLY UNTIL THE SHELL LAYS THE BANNER ON THE SETTINGS (the lead's ruling sb34 (3) of Dec 10, 2026,
+      // 7:11 PM MT: "Settings and what it opens ... carry it"): no Take over is composed here today, and its press
+      // is taken below; that pair is not the plan, it is the core's half standing before the shell's.
       expect(among(shown(at.core), [TAKE_OVER, RETRY, EXPORT_CODE])).toEqual([]);
-      expect(at.core.act(TAKE_OVER)).toBe('none');
       await settled(at.saves);
       expect(at.saves.status()).toBe('elsewhere');
       // The banner's copy of the notice is gone with the banner; the Save status row says it still.
+      // HOLDS ONLY UNTIL THE SHELL LAYS THE BANNER ON THE SETTINGS (sb34 (3)): the banner's copy stands beside the row's then.
       expect(texts(at.core).filter((text) => text === words(SAYS.other_tab!))).toHaveLength(1);
       expect(among(texts(at.core), SAVED)).toEqual([]);
       expect(among(shown(at.core), [EXPORT, IMPORT, DELETE])).toEqual([EXPORT, IMPORT, DELETE]);
       expect(among(live(at.core), [IMPORT, DELETE]), 'H6: \"settings read-only\"').toEqual([]);
       for (const id of [IMPORT, DELETE]) expect(at.core.act(id), id).toBe('none');
+      // THE PRESS IS TAKEN ON THE SETTINGS AS ON EVERY GROUND (sb34 (3); `Core.banner`; turned Dec 10, 2026, by the
+      // scaffold builder on floor reader 6's yes of 7:45 PM MT: it said `toBe('none')` by the scaffold builder's
+      // own word of 2:14 PM MT, which the ruling overrules): the profile is this page's again.
+      expect(at.core.act(TAKE_OVER)).not.toBe('none');
+      // Pressed twice, as Retry save is above (a button that looks live does its work): while the storage still
+      // refuses the save cannot take the profile and the page reads only still (the save's own answer); once the
+      // storage takes writes the profile is this page's.
+      await settled(at.saves);
+      expect(at.saves.status()).toBe('elsewhere');
+      at.door.failWrites = false;
+      expect(at.core.act(TAKE_OVER)).not.toBe('none');
+      await until(() => at.saves.status() === 'saved', 'the Take over answered');
+      expect(at.other!.status()).toBe('elsewhere');
     }, TEST_MS);
 
     it(`${window}: another page takes the profile while the Save group stands over a storage that refuses: Retry save and Export code go with no press, and no \"${words(TAKE_OVER)}\" comes`, async () => {

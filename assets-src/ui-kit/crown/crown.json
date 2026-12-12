@@ -1,0 +1,21 @@
+{
+ "note": "Written by `python3 assets-src/ui-kit/crown/make.py`; never by hand. The crown's ground of the Land view (KIT 145, O1425), a WORKING PICTURE, NOT APPROVED: cut by code from one take, its alpha alone set. A file of this folder and no row of the kit: no layout names it. `size` is the piece's, `face` the red face inside the gold rim (x, y, width, height in the piece's px), `gold_in_face` the px of gold found inside the face (the script refuses any), `sha256` and `bytes` the file's.",
+ "take": "original/takes/crown_ground_t1.png",
+ "take_sha256": "fc41e959f1f33f5b5d36fa58716878c9d6d8315949308526a456554df9d7b610",
+ "model": "gpt_image_2_6_flare",
+ "status": "not approved",
+ "piece": "ground.crown.png",
+ "size": [
+  1204,
+  1184
+ ],
+ "face": [
+  60,
+  62,
+  1084,
+  1059
+ ],
+ "gold_in_face": 0,
+ "sha256": "357fc9726c47b5000a3ffbfd9c6ae4c909c0ef20d715fbbc2f62421beb05ea35",
+ "bytes": 1654913
+}

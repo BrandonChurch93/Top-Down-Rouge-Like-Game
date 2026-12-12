@@ -6,7 +6,7 @@
 // The loop holds nothing of the run outside the state but the record of the inputs: the state, the start and
 // the inputs are the whole run.
 import {
-  MODULE_NAMES, REPLAY_FORMAT, SimCtx, VIEW_UNITS_PER_L, buildData, gateClosed, hashState, makeState, setFaceTold, setOptions, setViewBase,
+  MODULE_NAMES, REPLAY_FORMAT, SimCtx, VIEW_UNITS_PER_L, buildData, gateClosed, guardAnew, hashState, makeState, setFaceTold, setOptions, setViewBase,
 } from '../contract/index';
 import type {
   CapRow, CapRowName, Checkpoint, CheckpointWhy, InputBody, InputEvent, Modules, Overlay, ReplayFile, RunStart, SimData,
@@ -220,7 +220,16 @@ class Loop implements Sim {
         // Resume is a row of Pause itself (game-plan/GAME-PLAN-exact-rules.md l.103, G6). PICK: it is taken
         // from Pause's own rows only, so a prompt is cancelled first; `ask` is taken from any stage, for End the
         // run stands inside the Leave prompt.
-        if (run.pause !== null && run.pause.stage === 'menu') run.pause = null;
+        // O3188 (l.123, H3: "with fresh input guard"; the lead's ruling of Dec 11, 2026, 3:50 PM MT: "the same
+        // fresh guard for the page that comes back from the background"): a decision that stood open under
+        // the Pause is guarded anew from this tick of the gate, so the press that closed the Pause, or one
+        // close behind it, picks nothing. PICK: it is armed at every closing of a Pause over a decision,
+        // whoever opened the Pause; the stick and the told side are not moved here (l.167, "clears old
+        // input": the page's, as at focusLost below).
+        if (run.pause !== null && run.pause.stage === 'menu') {
+          run.pause = null;
+          guardAnew(state, data, input.tick);
+        }
         return;
       case 'background':
         // The page is out of sight (game-plan/GAME-PLAN-exact-rules.md l.195, I6: "When visibility goes to
@@ -313,6 +322,12 @@ class Loop implements Sim {
     const { state, ctx, modules } = this;
     while (state.run.phase === 'live' && overlayOf(state) === null) {
       const chest = state.field.touchedChests[0];
+      const queued = state.xp.handQueue.length;
+      if (chest === undefined && queued === 0) return;
+      // The fall of a middle boss is seen whole (BossModule.falling; the lead's bb64 and bb66 of Dec 11,
+      // 2026): while it plays no chest and no hand opens. A touched chest waits on field.touchedChests and
+      // an earned hand on xp.handQueue for the first step it is over; then the chest first, as ever.
+      if (modules.boss.falling?.(state, ctx) === true) return;
       if (chest !== undefined) {
         modules.chests.open(state, ctx, chest);
         const opened = overlayOf(state);
@@ -323,8 +338,6 @@ class Loop implements Sim {
         if (opened !== null && opened.kind === 'chest') ctx.checkpoint('beforeChest');
         continue;
       }
-      const queued = state.xp.handQueue.length;
-      if (queued === 0) return;
       modules.cards.openHand(state, ctx);
       const opened = overlayOf(state);
       if (opened === null && state.xp.handQueue.length >= queued) {
@@ -478,11 +491,16 @@ export function createSim(start: RunStart, seed: number, capRow: CapRow | CapRow
  * Take up a run from a state under way (a copy made with structuredClone, an open hand or chest and all).
  * The kept streams go on where they stood; no module's init runs; nothing is drawn (exact-rules H3). Such a
  * sim plays on but gives no replay file, for it holds no record of the inputs before it.
+ * O3188 (H3: "with fresh input guard"): a hand, a chest or the Revive prompt that stands open in the state is
+ * guarded anew (`guardAnew` of the contract), as an opening on the last tick of the gate the state has taken
+ * would have left it: the one word of the state this door writes. A state kept at the checkpoint of an
+ * opening holds that very guard, and is taken up word for word.
  */
 export function resumeSim(state: State, modules: Modules, options: SimOptions = {}): Sim {
   const data = options.data ?? buildData();
   if (state.meta.dataHash !== data.hash) {
     throw new Error(`This state was made on the data set ${state.meta.dataHash}; the data set here is ${data.hash}. It is not taken up.`);
   }
+  guardAnew(state, data, state.run.gateTick - 1);
   return new Loop(state, new SimCtx(state, data, modules), data, modules, false);
 }

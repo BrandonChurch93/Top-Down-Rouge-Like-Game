@@ -1,0 +1,159 @@
+{
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "what": "the blocks of the screen over the guide's flashes in a second, with a light and without it, block by block; a probe of the floors' seat around the one method's own functions, STATED until a test holds it; no record of the method",
+ "tool": {
+  "file": "assets-src/fx-flare/flash_guide.py",
+  "rev": "72872316a2fe81924b5ca302bde942a7a2281723",
+  "sha256": "21ac29d4dc658febdd1ac8ab847731f1a999fbdd8da05c8f791927df5d797821"
+ },
+ "folder": "guide-offer-la1-5-wide-37876-785169a0",
+ "window": "wide",
+ "without": "nolight",
+ "terms": {
+  "flashesInASecondOver": 3,
+  "changeOfRelativeLuminance": 0.1,
+  "theDarkerStateBelow": 0.8,
+  "fieldCssPx": [
+   341,
+   256
+  ],
+  "shareOfTheField": 0.25,
+  "toolsBlockCssPx": 10,
+  "stepsInASecond": 60
+ },
+ "atBlocks": {
+  "60 css px": {
+   "without": {
+    "places": 43,
+    "withinOneField_px": 40560,
+    "mostFlashes": 7
+   },
+   "with": {
+    "fallback": {
+     "places": 45,
+     "new": 2,
+     "gone": 0,
+     "mostNewInOneAndTheSameSecond": 5,
+     "withinOneField_px": 43980,
+     "mostFlashes": 6,
+     "theNewPlaces": [
+      {
+       "row": 7,
+       "col": 10,
+       "cssPxOfItsCorner": [
+        600,
+        420
+       ],
+       "mostFlashesInASecond": {
+        "without": 3,
+        "with": 4
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "-32",
+         "+51",
+         "-110",
+         "+131",
+         "-132",
+         "+138",
+         "-140",
+         "+148"
+        ],
+        "with": [
+         "-32",
+         "+51",
+         "-110",
+         "+120",
+         "-130",
+         "+131",
+         "-132",
+         "+136",
+         "-140",
+         "+148"
+        ]
+       }
+      },
+      {
+       "row": 9,
+       "col": 20,
+       "cssPxOfItsCorner": [
+        1200,
+        540
+       ],
+       "mostFlashesInASecond": {
+        "without": 2,
+        "with": 4
+       },
+       "transitionsAtPictures": {
+        "without": [
+         "+16",
+         "-21",
+         "+40",
+         "-48",
+         "+74",
+         "-87",
+         "+115",
+         "-141",
+         "+163",
+         "-177"
+        ],
+        "with": [
+         "-14",
+         "+16",
+         "-21",
+         "+40",
+         "-48",
+         "+50",
+         "-57",
+         "+73",
+         "-85",
+         "+100",
+         "-141",
+         "+163",
+         "-177"
+        ]
+       }
+      }
+     ],
+     "theGonePlaces": []
+    }
+   }
+  },
+  "20 css px": {
+   "without": {
+    "places": 882,
+    "withinOneField_px": 66320,
+    "mostFlashes": 9
+   },
+   "with": {
+    "fallback": {
+     "places": 950,
+     "new": 110,
+     "gone": 42,
+     "mostNewInOneAndTheSameSecond": 51,
+     "withinOneField_px": 66960,
+     "mostFlashes": 9
+    }
+   }
+  },
+  "10 css px": {
+   "without": {
+    "places": 8968,
+    "withinOneField_px": 83686,
+    "mostFlashes": 11
+   },
+   "with": {
+    "fallback": {
+     "places": 9271,
+     "new": 623,
+     "gone": 320,
+     "mostNewInOneAndTheSameSecond": 367,
+     "withinOneField_px": 83546,
+     "mostFlashes": 11
+    }
+   }
+  }
+ },
+ "shareOfTheTick": 0.0,
+ "pictures": 180
+}

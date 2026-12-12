@@ -1,0 +1,26 @@
+KIT 164. Written 12:31 PM MT by the clock, Dec 11, 2026, on the kit's seat.
+
+1. THE RED, in the run alone on 67db5d93722502bc93ccf7228f9938f8011ee63d (11:55:22 AM to 12:28:30 PM MT), the focus list, tests/ui/paint-title.test.ts as this head holds it (main 57b00891's file):
+
+ ❯ tests/ui/paint-title.test.ts (28 tests | 3 failed) 8643ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/ui/paint-title.test.ts > the Title's painting: a window fetches, decodes and holds the one of its own family > a turn of the window > a turn lets go and takes the paintings alone: no other picture of the menus moves
+AssertionError: computer to ipad: expected [ …(2) ] to deeply equal [ Array(1) ]
+ FAIL  tests/ui/paint-title.test.ts > the Title's painting: a window fetches, decodes and holds the one of its own family > the menus' count > the menus of a family hold what a kit told no family holds, less the three paintings of the other families
+AssertionError: computer: expected [ …(260) ] to deeply equal [ …(263) ]
+ FAIL  tests/ui/paint-title.test.ts > the Title's painting: a window fetches, decodes and holds the one of its own family > the menus' count > the pixels the menus of a family hold are every window's less the other three paintings'
+AssertionError: computer: expected 31929946 to be 32529154 // Object.is equality
+ Test Files  1 failed | 51 passed | 1 skipped (53)
+      Tests  3 failed | 813 passed | 3 skipped (819)
+
+2. THE CURE IS NOT MINE: the third screens' helper's file, tests/ui/paint-title.test.ts of 422e36ac388b98aa7b3044d1dbc3b12aa36edd0c (agent/screens-3-p22), read by gh api, sha256 a7ca494fce523b49d6db174d73eea6277233ce431db0d77caea87e3685a0d9c5, laid over the working tree of 67db5d93, run, and put back (git status empty after). It is in no commit of mine.
+
+npx vitest run tests/ui/paint-title.test.ts tests/app/title-art.test.ts tests/ui/paint-window.test.ts
+
+ ✓ tests/ui/paint-window.test.ts (36 tests) 957ms
+ ✓ tests/app/title-art.test.ts (12 tests) 2716ms
+ ✓ tests/ui/paint-title.test.ts (28 tests) 5850ms
+       ✓ a turn lets go and takes the pictures of the rows that carry a window alone, the paintings among them: no other picture of the menus moves 474ms
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+   Duration  6.22s (tests 73%, transform 14%, import 13%)

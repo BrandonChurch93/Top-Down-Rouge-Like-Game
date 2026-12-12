@@ -62,6 +62,16 @@
 //      laid either, nor one of a place beside it that would lie over the foot; a banner is left out where its
 //      whole box meets a foot. Everything else of the wall is laid as without the solid. PICK: a gate of a
 //      Runner's ring is laid whatever stands at it: its picture says what the rules hold there, a barred way.
+//   8. A GATE AT THE RING'S LEFT OR RIGHT (the lead's bb59 of Dec 10, 2026, his working pick on the keeper's row
+//      O2683: "where no spot the lock may take has a top or a bottom gate to leave by without a pocket more for
+//      the knight, the two gates lie left and right. Everywhere else LR277 stands"). A gate whose `dir` lies
+//      nearer a side than the top or the bottom is a side gate. No stake and no banner is laid whose picture,
+//      as it stands whole, lies on that side of the ring and reaches into the gap's rows (RING_GATE.widthL and
+//      the coded gate's two posts, about the ring's middle); the top and the bottom stand as a closed ring's.
+//      PICK, A WORKING STAND-IN AND NOT A LOOK: the sheet holds no picture of a gate seen side on (its three
+//      frames are seen from the front, and a frame is never turned), so until a take of one stands the gate
+//      itself is the coded flat gate of ./ring-gate.ts, barred or unbarred as the rules say, laid first, under
+//      every shade and stake, as strong as the wall stands at its place and fading with what lies.
 // It reads the item and the sink's px, asks no clock, changes nothing and keeps nothing between two pictures.
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 import { mix32 } from '../../core/rng';
@@ -71,6 +81,7 @@ import type { FrameInfo } from '../index';
 import { LANDS } from './index';
 import { PACK } from './layout';
 import { RING_GATE, RING_WALL } from './look';
+import { ringGate } from './ring-gate';
 
 /** The kind of the wall's item: the contract's own word. */
 export const RING_WALL_KIND: WorldKind = 'arenaWall';
@@ -168,13 +179,24 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
   const whole = along[n]!;
   const count = Math.max(1, Math.round(whole / (wide * RING_WALL.pitchShare)));
 
-  // The gates: which stands at the top and which at the bottom, read off each one's own angle.
+  // The gates, each read off its own angle: one nearer the top or the bottom than a side is the sheet's picture
+  // there (LR277); one nearer a side is a SIDE gate (see 8).
   const gates = item.gates ?? [];
   const barred = frameInfo(named(F.barred));
   const openLeft = frameInfo(named(F.openLeft));
   const openRight = frameInfo(named(F.openRight));
-  const gateTop = barred === null ? undefined : gates.find((g) => Math.sin(g.dir) < 0);
-  const gateBottom = barred === null ? undefined : gates.find((g) => Math.sin(g.dir) >= 0);
+  const upDown = (dir: number): boolean => Math.abs(Math.sin(dir)) >= Math.abs(Math.cos(dir));
+  const gateTop = barred === null ? undefined : gates.find((g) => upDown(g.dir) && Math.sin(g.dir) < 0);
+  const gateBottom = barred === null ? undefined : gates.find((g) => upDown(g.dir) && Math.sin(g.dir) >= 0);
+  const sideGates = gates.filter((g) => !upDown(g.dir));
+  // A side gate's rows: the clear way and the coded gate's two posts, up and down the screen from the ring's middle.
+  const sideHalf = RING_GATE.widthL / 2 + RING_GATE.post.alongL;
+  /** Whether what is drawn from (x0, y0) to (x1, y1) lies on a side gate's side of the ring and reaches into its rows. */
+  const inSideGate = (x0: number, y0: number, x1: number, y1: number): boolean => {
+    if (!(y1 > cy - sideHalf && y0 < cy + sideHalf)) return false;
+    for (const g of sideGates) if (Math.cos(g.dir) * ((x0 + x1) / 2 - cx) > 0) return true;
+    return false;
+  };
   // How far to each side of a gate's middle no stake stands: half the clear way, a post, and a little.
   const post = barred === null ? 0 : (barred.wL - RING_GATE.widthL) / 2;
   const free = RING_GATE.widthL / 2 + post + wide * RING_WALL.gateGap;
@@ -241,6 +263,12 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
     const y = at.y + sunk;
     // A solid of the map stands in the band here (see 7): no stake, whole, rising or broken.
     if (stakeOverFoot(f, at.x, at.y, sunk)) continue;
+    // A side gate's way (see 8): no stake whose picture, as it stands whole, reaches into the gap's rows.
+    if (sideGates.length > 0) {
+      const down = hiddenOf(f.hL, 1, sunk);
+      const x0 = at.x - f.ax * f.wL, y0 = at.y + down - f.ay * f.hL;
+      if (inSideGate(x0, y0, x0 + f.wL, y0 + f.hL - down)) continue;
+    }
     if (dead && t > v * fall.by) {
       // Broken: the first of the three pictures, from the hash on, whose whole box lies outside the solid edge.
       for (let b = 0; b < F.broken.length; b++) {
@@ -276,6 +304,8 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
     const y = lower ? Math.max(at.y - tall, cy + reach) : Math.min(at.y - tall, cy - reach - f.hL);
     // Unrolling, hanging or falling it lies inside its whole box where it hangs: over a solid's foot it is not hung (see 7).
     if (frameOverFoot(f, at.x, y)) continue;
+    // Nor in a side gate's way (see 8).
+    if (sideGates.length > 0 && inSideGate(at.x - f.ax * f.wL, y - f.ay * f.hL, at.x - f.ax * f.wL + f.wL, y - f.ay * f.hL + f.hL)) continue;
     if (dead) {
       // THE FALL: its own number of the hash (as a stake's, past the stakes' own) says when it lets go, so that
       // it is down by `by`; it comes down over `fall.banner` of the share, faster as it goes.
@@ -302,6 +332,14 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
       const hidden = hiddenOf(f.hL, up, 0);
       if (hidden < f.hL) pieces.push({ frame: named(frame), f, x: cx + dx, y: y + hidden, key: y, cut: hidden / f.hL, alpha: lying, shade: false, shadeY: y, up });
     }
+  }
+  // The side gates (see 8), flat on the ground under every shade and stake: as strong as the wall stands at
+  // their place while it rises, fading with what lies once the boss is dead.
+  for (const g of sideGates) {
+    const share = risen(g.dir) * lying;
+    if (share <= 0) continue;
+    const faded: Pick<WorldSink, 'add'> = share >= 1 ? sink : { add: (shape, x, y, sx, sy, rot, colour, alpha, ...more) => sink.add(shape, x, y, sx, sy, rot, colour, alpha * share, ...more) };
+    ringGate(faded, { x: cx, y: cy, r }, g);
   }
   pieces.sort((p, q) => p.key - q.key || p.x - q.x);
   for (const p of pieces) if (p.shade) sink.add('disc', p.x, p.shadeY, wide * sh.wide, wide * sh.deep, 0, sh.colour, sh.alpha * p.up);

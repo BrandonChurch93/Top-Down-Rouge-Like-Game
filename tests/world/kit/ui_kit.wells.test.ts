@@ -54,6 +54,9 @@ const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8')) a
 const tracks = Object.entries(kit).filter(([, r]) => r.kind === 'plate' && Array.isArray(r.caps) && Array.isArray(r.well) && typeof r.original === 'string').map(([name]) => name).sort();
 /** The tracks a short outermost row is cut from (make.py's SHORT_ROW; KIT 21 the XP track's last row, KIT 22 the boss track's first): of no other is a row cut. */
 const CUT = ['bar.xp.track', 'bar.boss.track'];
+/** The three tiles that say the shape of their well too (KIT 154, the lead's ruling of Dec 10, 2026, 10:57 PM MT;
+ * make.py's TILES). A tile is a piece, not a track: tests/world/kit/ui_kit.tile_wells.test.ts holds its shape. */
+const TILES = ['well.art', 'well.art.chosen', 'well.art.locked'];
 
 /** The mask of a track, decoded: where it is whole, and its bounds as px in from the left, the top, the right and the bottom of the file. */
 function maskOf(name: string) {
@@ -124,9 +127,12 @@ function stepsOf(m: { rows: boolean[][] }): { first: { left: number; right: numb
 }
 
 describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', { timeout: READS_MS }, () => {
-  it('makes a mask for every track of the record that has two ends, a run and a well, and for nothing else', () => {
+  it('makes a mask for every track of the record that has two ends, a run and a well, for the three tiles the index marks as tiles, and for nothing else', () => {
     expect(tracks.length).toBeGreaterThan(0);
-    expect(Object.keys(index.rows).sort()).toEqual(tracks);
+    const marked = Object.keys(index.rows).filter((name) => (index.rows[name] as { tile?: boolean }).tile === true).sort();
+    expect(marked).toEqual(TILES);
+    for (const name of TILES) expect(tracks, name).not.toContain(name);
+    expect(Object.keys(index.rows).filter((name) => !TILES.includes(name)).sort()).toEqual(tracks);
     // The three the screens' painter asked by name are among them.
     for (const name of ['bar.xp.track', 'bar.health.track', 'bar.boss.track']) expect(tracks, name).toContain(name);
   });
@@ -167,8 +173,8 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', { timeout: REA
       expect(w.of_sha256, name).toBe(kit[name]!.sha256);
       expect(w.of_sha256, name).toBe(sha(readFileSync(join(ROOT, row.from))));
     }
-    // A row with no mask says nothing of one.
-    for (const [name, row] of Object.entries(parts)) if (!tracks.includes(name)) expect(row.well_mask, name).toBeUndefined();
+    // A row with no mask says nothing of one: no row but a track and the three tiles.
+    for (const [name, row] of Object.entries(parts)) if (!tracks.includes(name) && !TILES.includes(name)) expect(row.well_mask, name).toBeUndefined();
   });
 
   it('gives the mask the track picture\'s own size, white and whole where the well is and clear everywhere else', () => {

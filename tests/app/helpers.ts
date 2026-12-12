@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
+import { underBanner } from '../../src/app/leave-banner';
 import { buildModules, stepHz, stubBoss, stubDirector, stubEnemies } from '../../src/sim/index';
 import type { Modules, State } from '../../src/sim/index';
 import type { Kept } from '../../src/ui/binders/g2/account';
@@ -15,10 +16,12 @@ import { compose } from '../../src/ui/compose';
 import type { Composed } from '../../src/ui/compose';
 import { crossFade } from '../../src/ui/cross-fade';
 import { faultView, RIDE_STOPPED } from '../../src/ui/fault-plate';
+import { NO_RIDE_MOMENT, noRideView } from '../../src/app/fault-no-ride';
 import type { RunUi, ScreenNow } from '../../src/ui/flow';
 import { LAND_REFUSED, PLATE_FORM, plateView } from '../../src/ui/land-refused';
 import type { LayoutFile } from '../../src/ui/layouts';
 import { revivePatch } from '../../src/ui/revive-patch';
+import { underSaveBanner } from '../../src/ui/save-banner';
 import { referenceWindow, textScales } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 
@@ -54,7 +57,7 @@ function composedAs(core: Core, screen: ScreenNow, state: State | null, ui: RunU
   // The view of a land that did not load is a screen of its own, laid from the kit's recovery panel alone (src/app/game.ts).
   if (screen.id === LAND_REFUSED) return compose(plateView(layoutFile(PLATE_FORM.id, PLATE_FORM.moment, lay.family, scale), core.under().id), lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut });
   // The plate of a loop that threw in a ride is laid from the same panel (src/ui/fault-plate.ts), the ride's picture stilled under it.
-  if (screen.id === RIDE_STOPPED) return compose(faultView(layoutFile(PLATE_FORM.id, PLATE_FORM.moment, lay.family, scale)), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut });
+  if (screen.id === RIDE_STOPPED) return compose((screen.moment === NO_RIDE_MOMENT ? noRideView : faultView)(layoutFile(PLATE_FORM.id, PLATE_FORM.moment, lay.family, scale)), lay, { overScene: screen.moment !== NO_RIDE_MOMENT || core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut });
   const own = layoutFile(screen.id, screen.moment ?? screen.id, lay.family, scale);
   // The chest's summary takes Redraw and the overflow's note from other composed files, as the page does (src/app/game.ts).
   const file = screen.id === 'chest' ? chestFile(own, state, (moment, scale) => layoutFile(screen.id, moment, lay.family, scale))! : own;
@@ -63,7 +66,11 @@ function composedAs(core: Core, screen: ScreenNow, state: State | null, ui: RunU
   // The review door of the play copy lays over the binder's work, as the page does (src/app/game.ts).
   // The clear patch under the fallen prompt stands on the rider, as the page lays it (src/app/game.ts; O1381).
   const patched = (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null ? { ...bare, elements: revivePatch(bare.elements, state.rider.pos, state.view, lay) } : bare;
-  const laid = !core.fixed() && core.review !== null ? core.review.lay(patched, screen, sibling) : patched;
+  // The banner of a store that refuses stands over the Leave prompt, as the page lays it (src/app/game.ts; O2619).
+  const bannered = core.fixed() ? patched : underBanner(screen.id, core.saveStands(), patched, (id, moment) => layoutFile(id, moment, lay.family, scale))!;
+  const doored = !core.fixed() && core.review !== null ? core.review.lay(bannered, screen, sibling) : bannered;
+  // The save's banner on a screen whose file holds none, as the page lays it (src/app/game.ts; src/ui/save-banner.ts).
+  const laid = underSaveBanner(doored, core.banner(), (id, moment) => layoutFile(id, moment, lay.family, scale), core.saveChanged())!;
   return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut, ...(scroll === undefined ? {} : { scroll }) });
 }
 

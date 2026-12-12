@@ -4,6 +4,517 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+
+## MAIN e6621f0f (THE SEVENTH) JOINED INTO O2577'S LINE (the lead's sc82; written Friday Dec 11, 2026, 10:30 PM MT)
+
+- WHAT: one merge of main e6621f0fdf6f2c4562263d43346b18fddb1ead77 into a new line cut at c5348b6107f1ae5b7fe68f8f41a4af14585486ef (agent/scene-clock-box, which stays as named). No rebase, no force. By the prober's road: main by its full sha, then the 289 lacking ids of my 122 lines by one fetch; a watcher beside each.
+- MEASURED before the merge: one base, c8fa7029d88c70e47457b27133c6221084672c38; 3 commits on mine not on main, 282 on main not on mine; merge-tree named ONE clash, this file.
+- THE CLASH, settled by my hand: both sides' entries kept, newest on top (O2577 of 9:25 PM over main's entries of 1:26 PM and before). MEASURED: 0 lines of my side and 0 lines of main's side absent from the settled file (each side's file read line by line against it).
+- src/app/game.ts and src/app/world.ts: main did not move them since the base; no clash here. Whether they clash with the app's joined head is the prober's one merge-tree, the app's builder's word settling a hunk.
+- MEASURED on the joined tree, each alone, niced: tests/app/clock-box-handed.test.ts 14 of 14; tests/app/clock-box-told-to-scene.test.ts 3 of 3; npx tsc --noEmit exit 0, 0 lines.
+- NOT RUN on the joined tree: every other test file; npm run build; the page; the pipeline, the packer, paint.
+- MANIFEST and the stored rides: not touched by this join's own hand; what main moved of them is main's.
+- PICK: this entry laid in the merge itself, so the record of the join rides with it. Undo: revert the merge.
+
+## O2577: THE PAGE TELLS THE SCENE THE BOX OF THE RUN'S CLOCK; LOT LN (the keeper, 8:38 PM; written Friday Dec 11, 2026, 9:25 PM MT)
+
+Branch clock-box over main c8fa7029 (main at origin moved to e6621f0f at about 8:43 PM by the prober's word: not fetched, not laid).
+RED d3e8290055bb6a3f8278c821703872604ae4fb6f, CURE 566d92b650078410724917093797e27a1dfbc4ae.
+Lent by the app's builder (8:40 PM, 8:48 PM): tellCovered in src/app/world.ts, the one call in src/app/game.ts, the test in tests/app.
+
+- MEASURED src/app/world.ts: CoveredBox l.207, TakesCovered l.209, RUN_CLOCK l.211, tellCovered l.234.
+- MEASURED src/app/game.ts: the import l.101 gains tellCovered; the call l.1275.
+- MEASURED tests/app/clock-box-handed.test.ts (mine): RED 10 failed, 4 passed; CURE 14 of 14.
+- MEASURED tests/app/clock-box-told-to-scene.test.ts (floor reader 8's blob efe3dd55, unchanged): RED 2 failed, 1 passed; CURE 3 of 3.
+- MEASURED 45 files that name src/app/world, src/app/game.ts or setCovered, each alone, on my list of 122 lines: 45 exit 0, 386 passed, 0 failed (/tmp/lot2/o2577-res.tsv). tsc exit 0, 0 lines.
+- NOT RUN: the whole list, the page check on this head, a still. MANIFEST not moved; stored rides not moved (tests/ui/ride-list.test.ts 30 of 30).
+
+PICKS (marked PICK in src/app/world.ts, each with its undo):
+1. The clock's own box alone, not its two flourishes: the row is of the numerals on the spikes. Undo: hand the flourishes' boxes with it.
+2. The first list is handed null, as it stood: no file of the page tells the figures' boxes (O893 (iii), not this row). Undo: hand the banner's boxes when that row is built.
+3. Told at every picture, as tellFieldHalted is. Undo: tell at a change of the screen alone.
+
+WHAT A PLAYER SEES (STATED from the tests, no still made): on the sideways phone the upper gate's spikes are drawn thin under the run's clock. A working look, not approved (Partners guard).
+
+O1266, MEASURED 8:46 to 8:49 PM on plain c8fa7029, on my list: npm run build exit 0, 45 s, dist 158 MB; node tests/app/page-check.mjs only=abandon_confirm exit 0, 193 s, 88 PASS, 0 FAIL; the Title loads 334, 334, 330, 331 files at wide, ipad, phoneUpright, phoneSideways, none refused.
+
+LOT LN, the six:
+- O2577: this head; the scene's half lies on main (tests/scenes/level/standing-under-clock.test.ts 4 of 4).
+- O2716: built, 21d6ade7 lies under c8fa7029 (warm-stencil 4 of 4, turn-keeps-face 1 of 1). Left: the time on a real card; no test of a ms (my pick).
+- O3080: built, f05e24fcf1818d6b5914e54abbea4f809760e0ee on agent/scene-first-boxes, not under c8fa7029; waits on the landing.
+- O2482: tests on main (thawed 6 of 6, tests/world/bodies/thaw.test.ts 15 of 15). Left: the look, waits on the look sample.
+- O2257: built, agent/scene-words 37f693f7 (RED 1bd394f2, CURE 948d873b), not under c8fa7029; waits on the landing.
+- O1266: measured, above. Nothing closed by me.
+
+## R181'S CURE, THREE WORKING PICTURES, TWO ROWS TO CLOSE (the lead's sc70, sc71, sc72; rule 24; written Friday Dec 11, 1:26 PM, 2026 MT)
+
+Main 567ee9a4. This head brings the record alone, over b3c4ac56.
+
+(a) R181, HANDED IN: 18f1273d050e45ef30e11ebb423964f98b5353a9 on agent/scene-r181 (RED 820758aa, MERGE 7ff9cab4 of the contract's 327f8eb7 under 0d63c079). Files: src/scenes/level/gone-barriers.ts, tests/scenes/level/barrier-end-word.test.ts.
+- MEASURED: RED 3 failed, 4 passed of 7, tsc 0. CURE 7 of 7; the scenes' whole set 349 files, 347 passed, 2 skipped, 0 failed; tsc 0.
+- NOT RUN: the whole list, pipeline, packer, paint, the cut 79d1ef0f itself. MANIFEST not moved; no ride moved, none stored.
+- PICK: a row told sunk has the state sunk and sinks where it stood; told shattered it lies flat; told moved, no gone item. Undo: the table BARRIER_END in gone-barriers.ts.
+- PICK (working, sc71): LOWERED_IS_SPENT stays false; it holds today's picture of a lowered row until the lords' rows say sunk, then it is turned. Undo: the switch.
+- PICK: no record commit rode 18f1273d (it would clash at the join); this entry is its record.
+
+(b) THREE WORKING PICTURES (sc70 (2)): working looks, NOT approved, NOT judged.
+- PICK: each is a still of the built scene's own page; no model was called. So no take, no tripwire count, no row of ASSETS.md. Reason: ASSETS.md l.3 asks a row for each generated picture kept. Undo: on the lead's word the leaves go into the tree with rows.
+- Originals and leaves are kept under out/work/scene/ (not in the tree), sha256 by their first 16.
+- O617, the entry marks' neutral cue: stored ride judged/la1-10-all-seed-20261203-ipad.json, world tick 18262, the iPad. Original looks/o617-entry-ipad-tick-18262.png 8177130eff154aae; leaf 73f51a358ea152a0. SEEN: four pale broken rings inside the ring's rim, each in three arcs with a dark edge. MEASURED: 4 marks at once; errors 0, pack faults 0.
+- O945, the chest's ring: stored ride judged/la1-1-none-seed-20261202-wide.json, world tick 26211, the computer; the world stands while the ring lives 39 gate steps. Originals looks/o945-chest-wide-tick-26211.png 05b4df5952d5fdbe, -on-12.png 4ad132fd89226dce, -on-24.png fa8535f964ad5944; leaf cf6c22157fde61cf. SEEN: a green spark at the rider at step 0, smaller and higher at step 12, gone at step 24; no ring shape is read at this size. The cards are the app's and are not on the dev page.
+- O781, a box mark: no box mark was found in the two stored rides of Land 1, so it is laid by hand with src/scenes/level/dev/lane-still.mjs and point-still.mjs, the computer. Originals lane/lane-wide-tell-200.png 8d606bfc72762542, lane-wide-live-quarter-200.png c31cac5b69847b7b, lane-wide-live-three-quarters-200.png 9f1ae0eabd36b7d0 (stand-in ground); point/point-wide-tell-painted-400.png 847cf8405ca127e9, point-wide-live-painted-400.png 32fbe3e368511643 (packs); leaf 8d07cd83c3c93938. SEEN: the lane is a box with square ends, told dark and struck pale; the box with no length is drawn at its own middle only, a round mark within 49.7 px, nothing as wide as the box (the order named at point-still.mjs l.2); the other pale red shapes in that still are the demo state's own marks. MEASURED by point-still.mjs: 7725 pixels differ from no hazard, the farthest 49.7 px from the middle, the box's half width 230.4 px.
+- NOT DONE: no still of the upright or sideways phone; no box mark from a played ride.
+
+(c) O281 (R36) and O333 (R48): my yes to close for the build, said to the keeper at 1:13 PM on floor reader 10's ask.
+
+(d) Rule 24 (6): the keeper holds no further row of mine that waits on nothing (his mail of 10:54 AM). Waiting: LOWERED_IS_SPENT on the lords' rows; O3080 (agent/scene-first-boxes 77bcefaa) on the lead's word on O3094; O3049 on the planning side.
+
+## O2045: THE MUSTER LINE'S ROW LAID AS A BOX HAS ITS BAND (the boss roles builder's mail of Dec 11, 10:10 AM MT; the lead's sc69; written Friday Dec 11, 10:46 AM, 2026 MT)
+
+Line agent/scene-muster-box over agent/scene-death-fire 215a36f6 (over main 567ee9a4). RED d57c0399a9d0f234d8b991039602d443b3505eb3. CURE 0dc9c82bad3cec0e3cbed640376c8665646c381b.
+
+- THE FAULT (STATED by the boss roles builder, measured by him on his head 822b148c): rowOf lays each live side as the contract's box; musterRowOf gave null for it; no band.
+- RED, MEASURED: tests/scenes/level/muster-box.test.ts 6 failed, 1 passed (7); tsc 0.
+- CURE: src/scenes/level/muster-band.ts musterRowOf l.108, MusterRow l.91, musterRowSlot l.99, outOf l.133; src/scenes/level/model.ts l.6013, l.6049; src/scenes/level/dev/dev.ts loadMuster l.2100 (asBox); src/scenes/level/dev/muster-still.mjs --box.
+- MEASURED on 0dc9c82b: muster-box 7 of 7; with muster-band, muster-wall-cut, muster-march, seen-spent 5 files, 32 tests passed. The scenes' set with the readers, tests/world/effects/muster.test.ts and tests/sim/cards (limits, unread, outside-rides): 349 files passed, 2 skipped, 0 failed; 2468 tests passed, 2 expected fail, 17 skipped. tsc 0.
+- MEASURED with the blob ea6ef3b0 of src/sim/boss/warlord.ts (822b148c) laid in the working tree alone and taken out again: tsc 0; muster-march 1 of 1, muster-wall-cut 8 of 8; bands 40318; live sides with no floor 1532. That blob differs from this line's in rowOf alone (75 lines of the diff). Not committed.
+- MEASURED, the tool, window wide, packs entered: exit 0; 102667 px differ at a third of the march, 107111 at two thirds. The live-third still's sha256 begins 19c48b3b2b762e20. Working pictures, no look judged.
+- NOT RUN: the whole test list, the pipeline, the packer, paint; a ride over the whole head 822b148c; the other windows of the tool.
+- MANIFEST not moved. Stored rides: none moved, none stored. Pictures: none stored.
+- PICKS: (1) a box's second middle is its far end; reason: the far corner on the row's line nearest the ring's middle lies on the wall and hurts, the round end about the far end lies on the wall or beyond it and the fence cuts it; undo: laneOf's two middles. (2) the size is the box's half width on every tick; undo: the lesser of it and half the floor on the middle line. (3) a box with no length or no width is no row; undo: the two checks. (4) the plain band of a box says size2 and angle; undo: the three lines in musterBands. (5) the dev page lays a box only on asBox; undo: the default.
+- THE EFFECTS PAINTER (his mails of 10:31 and 10:38 AM): he asked for the old capsule worked from the box and the ring; answered 10:34 AM with picks 1 and 2; his word: the picks stand, src/world/effects/muster.ts stays as on main.
+- THE CENSER OF THE BURST'S TICK (the effects painter's mail of 9:29 AM; O2882, the entry of 7:57 AM below, pick 1): MEASURED by a probe made and removed, one bowl of the Bearer: last rolling tick 438, front x -3.720, angle 3.1416, flown 7.000; burst's tick 439, x -3.720, angle 0, flown 0; the haul told from tick 440 to 505 with the same x and angle; live at 506. STATED by him: his painter (src/world/effects/kegs.ts l.397, l.398) sets the body back half its drawn length against the angle, so the body's middle steps one drawn length along the lane on tick 439. PICK KEPT: the item of tick 439 stays as the haul's told item. Reason: the roll's front and the haul's front both stand on the far end, turned opposite ways, so one such step lies between the two whatever the scene lists; on tick 439 it falls with the burst (game-plan/boss-cards/LA8-dawnreach-terrace.md l.107), with the lane's own heading it would fall on tick 440, the haul's first told tick (l.112), one tick later and the same size. The drawn length is the painter's own figure and no word of the item. No cure, no head. Undo: last.heading the lane's own in tick().
+- WHAT A PLAYER SEES: on the boss roles builder's rules the Warlord's marching row shows its band again, from the aisle's edge to the wall, corners too; on main as it stands, nothing new.
+- Free at the writing: 2181 MB (read 10:34 AM).
+
+## O1831 AND O593 (3): TWO DEV STILLS WITH THE PACKS (the keeper's lot of Dec 11, 8:38 AM MT; rule 24; written Friday Dec 11, 9:15 AM, 2026 MT)
+
+Line agent/scene-death-fire over agent/scene-dev-stills 7bee3e97 (over 9712c8aa, over main 567ee9a4). TEST e9369b950c4794befe11636d6e866515270f1c95. No rule of the game and no listing moved; no cure, so no red.
+
+- O1831 (the keeper: "a look that shows the fire across the horse's legs needs Fireball put in the hand by a seeded state"). The rule is held on main: tests/scenes/level/fireball-under-knight-at-death.test.ts. NEW: src/scenes/level/dev/death-fire.ts (blastsAtKnight l.25, standInputs l.42, deathFireRideOf l.54); src/scenes/level/dev/dev.ts (deathFireRide l.1873, deathFireUnder l.1911, deathFireOn l.1922); src/scenes/level/dev/death-fire-still.mjs; the asks in src/scenes/level/dev/still-asks.mjs l.21 to l.23.
+- MEASURED: tests/scenes/level/death-fire.test.ts (describe l.59, it l.60) 1 of 1: seed 1, felled at step 4042, tick 3982, 1 blast about his place; the blast listed under him at the felling step and at every step of the death moment; over him in the control.
+- MEASURED, the tool on e9369b95, window wide: exit 0; control against now 3055, 3056, 3067, 2907, 2669, 3402, 3203, 2907 px differ on the 8 pictures from the felling step. One sheet, 2150x8618, 9581146 B, sha256 begins 9c73d138bc6eaedb, in out/work/scene/death-fire (git ignores it). A working picture; no look judged.
+- O593 (3) (no still of a solid's mark or of the coming cue with the packs): src/scenes/level/dev/neutral-still.mjs l.30 and l.64, --packs enters the level's packs before the marks are laid by hand. MEASURED: --packs LA1.1, wide: exit 0, 5 stills in out/work/scene/rev4. Working pictures; no look judged. Left of O593 (3): a solid's mark from a ride of the rules; not made (which maker of the rules lays one: not read by me today).
+- MEASURED: the scenes' set with the readers and tests/sim/cards (limits, unread, outside-rides): 347 files passed, 2 skipped, 0 failed; 2442 tests passed (before the amend that took one unread export out; after it tsc 0 and death-fire, unread, outside-rides: 3 files, 63 tests passed).
+- NOT RUN: the other windows of both tools; the whole test list; the page check.
+- MANIFEST not moved. Stored rides: none moved, none stored. Pictures: none stored.
+- PICKS: (1) he stands, the stick never touched: the foes that fell him stand at him, so a blast about his place is likely; undo: rideInputs for every step. (2) found only where his own place lies inside the blast; undo: add his radius to the reach. (3) a hand is answered by its first card, so he carries more than the two weapons (seed 1: greatsword, fireball, frost_horn, blight_curse); undo: none found, the rules take no skip of a hand with cards (not measured). (4) the control is the list of the shapes under the knight changed on the page alone, as loadUnderKnight does it; undo: none needed. (5) O593 (3) by an option of the old tool and not a new tool; undo: drop --packs.
+- ANSWERED TO THE KEEPER, 8:41 AM: O121 and O1428 (6), the standard's bar, BUILT: RED e235dfe7, CURE 704740de, under agent/scene-dead 0d63c079; tests/scenes/level/standard-bar.test.ts 4 of 4. O533: tests/scenes/level/quake-hole.test.ts 1 of 1, the hole answers the strip.
+- SET RIGHT, the entry below this one: it says NOT RUN for the four tools. fox-trail-still.mjs WAS run on 7bee3e97 after that entry was written: --window phoneUpright exit 0, tick 445, 90 places, wholeTrail false; --window wide from a local line named with a slash, exit 0, tick 241, a dash in the name, 0 folders. The seat holds a browser and the packs. Mailed to the lead and the knight's painter at 8:35 AM.
+- WHAT A PLAYER SEES: nothing; dev tools only.
+- Free at the writing: 2210 MB.
+
+## THE DEV STILLS: A LINE'S NAME WITH A SLASH, AND THE FOX'S TRAIL IN THE UPRIGHT PHONE (rule 24; written Friday Dec 11, 8:32 AM, 2026 MT)
+
+Line agent/scene-dev-stills over agent/scene-haul-ride 9712c8aa (which stands over main 567ee9a4). RED b311af09d92893a769410b90d42eaaa29a429bdc, CURE cc71ec64deb29c460415ac648dd55cebc946b999.
+Taken by rule 24 (6): the knight's painter's two finds of Dec 11 in src/scenes/level/dev/fox-trail-still.mjs, a file of mine.
+
+- FAULT 1, STATED by the knight's painter, MEASURED in the test: a line's name with a slash went whole into a still's file name and the write fell (ENOENT). CURE: src/scenes/level/dev/still-asks.mjs l.10 lineWord, each slash a dash; used by fox-trail-still.mjs l.50, hoof-step.mjs l.67, ash-film.mjs l.59, muster-still.mjs l.40.
+- FAULT 2, STATED by him, MEASURED: in the window phoneUpright (1179x2556), seed 1, the ride found no trail in 6000 steps. MEASURED why: the trail stood with 45 places or more on 1800 ticks, the Runner inside on 243, the far end on 158, both on 0. CURE: src/scenes/level/dev/fox-ride.ts l.39 foxRideOf, two rides (l.64, l.66); src/scenes/level/dev/dev.ts l.1827 foxRide calls it; fox-trail-still.mjs l.113 writes wholeTrail into the facts.
+- MEASURED: tests/scenes/level/dev-stills.test.ts (describe l.48; l.49, l.60, l.70) 3 of 3; at RED 2 failed, 1 passed. Per window, seed 1: wide, ipad, phoneSideways 241 steps, whole trail (as before); phoneUpright 445 steps, not the whole trail.
+- MEASURED: the scenes' set with the readers: 343 files passed, 2 skipped, 0 failed; 2325 tests passed. tsc 0. tests/sim/cards/outside-rides.test.ts and tests/scenes/level/standins.test.ts pass.
+- MEASURED, a clone's and not this line's: tests/world/rider/hand-set.test.ts 1 failed of 5 (proof/wing-sweep.json page: the narrowed seat holds no sheet).
+- NOT RUN: the four tools themselves (a browser and the packs; the seat is narrowed), the whole test list, the page check.
+- MANIFEST not moved. Stored rides: none moved, none stored. Pictures: none.
+- PICKS: (1) the dash; undo: the name whole and the folder made before the write. (2) two rides, not one lesser rule for all, so that no still of a window that holds the whole trail moves; undo: drop the second ride. (3) the tools' asks (FOX_SEED, FOX_PLACES, FOX_EDGE, FOX_MOST) in still-asks.mjs l.15 to l.18, read by the tool and the test; undo: back into the tool. (4) the sim is made by the caller of foxRideOf, so tests/sim/cards/outside-rides.list.ts takes no new entry; undo: make it inside and list the file.
+- WHAT A PLAYER SEES: nothing; dev tools only.
+- Free at the writing: 2257 MB.
+
+## O2882: THE BEARER'S CENSER RIDDEN BY THE REAL RULES, AND THE TICK OF ITS BURST (rule 24; written Friday Dec 11, 2026, 7:57 AM MT)
+
+Stands on agent/scene-dead 0d63c079c604f3f3f441dcb69354a67ce9eef3c4 (main 567ee9a466656a93f6da0c69238ac5473a6f54e5 under it). Line: agent/scene-haul-ride.
+
+WHY THIS ROW: the keeper's LOT P (his mail of 7:16 AM MT, Dec 11; OWED rev 296 at 2ca91935b4d88c8e9efd45ccb8581b5293090de7). O2882 was left with "a ride of the real rules", waiting on Land 8's builder's f6ac300dbbda9c3092c9112135fbb4a942895dea. MEASURED by ancestry: f6ac300d is under main 567ee9a4. PICK (rule 24 (6)): I take the ride. Undo: drop the line.
+
+RED 5b85e235df27682d4e4385fd8b0000a92f3c4bea: tests/scenes/level/haul-censer-ride.test.ts (describe l.119; the ride l.120; the control l.193; rideOf l.81).
+CURE 826cd47230815fc4ac3c65aa4927330ab4c35534: src/scenes/level/model.ts censerRolled l.615, reset l.1405, kept in tick() l.1873 to l.1881, listed l.4730 to l.4732 through putRoll l.4704.
+
+FAULT, MEASURED (probe of the Bearer's own role, three loops): the censer that rolled is listed to tick 438; the haul's censer and its chain from tick 440; on tick 439, the tick of the burst, the lane's hazard is spent and the haul is not yet laid, and NO censer was listed. The same at ticks 1313 and 2163: 3 of 3 loops, 1 tick each. src/scenes/level/kegs.ts l.95 names a censer gone and back a fault.
+
+MEASURED:
+- RED: haul-censer-ride.test.ts 1 failed, 1 passed of 2 (tick 439: listed 0 times where 1 is asked); tsc 0.
+- CURE: haul-censer-ride.test.ts 2 of 2; with haul-censer.test.ts and haul-chain.test.ts 12 of 12; tsc 0.
+- tests/scenes, tests/world/effects (strays, strays-order, steel, kegs, haulchain) and the 49 readers of the scene model, tests/sim/boss/bombardier-la8.test.ts among them: 342 files passed, 2 skipped, 0 failed; 2322 tests passed, 2 expected fail, 17 skipped.
+NOT RUN: the whole test list, the pipeline, the packer, paint, a still, the built page (the narrowed seat).
+MANIFEST: src/data/MANIFEST.json does not move. Stored rides: none moves, none stored. Pictures: none. Contract: not touched. kegs.ts: not touched.
+
+PICKS, each with its undo:
+1. The ride is the role's frame of tests/sim/boss/role-helpers.ts (the Bearer's own role, one scene model told every tick), not a stored ride: no stored ride reaches the Bearer. Undo: the same asks over a stored ride when one reaches him.
+2. On the tick of the burst the censer lies at the lane's far end, turned toward him, not hauled, as the haul's own item lies while told: nothing moves when the haul is laid a tick later. Undo: censerRolled.tick never set (model.ts l.1873 to l.1881).
+3. One tick only, while his body stands and no haul of his is told. Undo: the same.
+4. Under the number it rolled by: the haul's number is not yet given on that tick.
+5. The Smoke-Chain Bearer alone, by the Bestiary's id (kegs.ts l.195): another Bombardier's keg bursts and is gone, as before (the control, l.193).
+6. No chain on that tick: the chain stays with the haul's own hazard (O2857).
+
+WHAT A PLAYER SEES: at the burst at the end of the Bearer's lane the censer no longer blinks out for one tick before it lies there on its chain; it lies at the lane's end through the burst and is hauled back from there. The look of the censer is the effects painter's and Land 8's, not judged here (the look sample's guard).
+
+LOT P, THE NINE ROWS READ ON MAIN 567ee9a4 (laid detached by the prober's road, 13 of 13 blobs held, no fetch; each file alone, niced, exit 0; mailed to the keeper 7:26 AM MT):
+- O869 PART: tests/sim/rider/ring-table-as-built.test.ts 39 of 39, lord-ring-no-room.test.ts 23 of 23, tests/sim/boss/lords/ipad-lord-camera.test.ts 7 of 7; coming-corner.test.ts 4 of 4, coming-line.test.ts 4 of 4, coming-rests.test.ts 8 of 8. Left: the gates' and lanes' markers of game-plan/BALANCE-feel.md l.141 to l.149 in the table, the app's; nothing of src/scenes.
+- O919 PART: map-walls.test.ts 9 of 9, wall-bounds.test.ts 2 of 2, wall-clip.test.ts 24 of 24. Left: the walls' trial proof, not mine.
+- O1264 MET: sliver-ride.test.ts l.75, 1 of 1; src/scenes/level/give-way.ts l.49.
+- O1265 NONE: no test of main; run down with 126a42291794e5dabc76a65df7eb9bff3b27f634, no fault.
+- O1266 NONE: no test of main; does not show (STATED, not rerun).
+- O2290 MET: cue-and-got-away.test.ts l.50, 1 of 1; a pick, nothing built.
+- O2577 PART: standing-under-clock.test.ts l.127, 4 of 4. Left: the app's call of setCovered, 0 lines in src/app and src/ui.
+- O2872 MET: coming-laid-far.test.ts l.59, 5 of 5.
+- O2882 PART at the reading; this entry is what was left.
+- Beside: O2599 dead-angle.test.ts 16 of 16; O2716 warm-stencil.test.ts 4 of 4.
+- O2859: its one line more, 0dfc515cfb098a8d39b3441238e846e10d9d150c, is NOT under main 567ee9a4; it stands under agent/scene-dead 0d63c079.
+
+NAMED, NOT CURED HERE (the knight painter's mail of 7:28 AM MT, STATED by him): src/scenes/level/dev/fox-trail-still.mjs (1) a line's name with a slash ends in ENOENT at l.109; (2) --window phoneUpright, seed 1: exit 1, 0 places in 6000 steps. A dev tool's; next piece.
+
+## MAIN 567ee9a4 (THE FIFTH) MERGED UNDER agent/scene-dead (the lead's sc215, sc218; written Friday Dec 11, 2026, 5:44 AM MT)
+
+MERGE 3bcad7c61ab963e4cf369703484cfcfef6ef077c: ONE merge of main 567ee9a466656a93f6da0c69238ac5473a6f54e5 under 530db9a9ee92e91b0ddfba204cc60892c94d81d7 (R164). No knot: git merged src/scenes/level/model.ts alone; no file mended by hand.
+
+MEASURED at the merge:
+- tsc 0.
+- The three join files (tests/world/bodies/big/carried-death-scene.test.ts, tests/world/bodies/big/death-in-opening.test.ts, tests/world/floors/giant-chest-after-fall.test.ts): 3 files passed, 115 tests passed. Before the merge: 11 failed (6, 4, 1).
+- `node tools/skips.mjs --check`: PASS, exit 0, 168 rows. Before the merge: red, 1 listed and gone.
+- Whole set (tests/scenes, 3 effects files, the readers of SceneModel outside tests/scenes: 49 test files now, 42 before): 339 files passed, 2 skipped, 0 failed; 2281 tests passed, 2 expected fail, 17 skipped, 0 failed.
+- tests/world/marks/paint-cut.test.ts, tests/sim/contract/world-line-walls.test.ts, tests/sim/contract/world-paint-cut.test.ts: 130 of 130.
+- Disk: 2648 MB free before the fetch and the merge, 2390 after.
+- NOT RUN: the whole test list, the pipeline, the packer, paint (narrowed seat).
+- MANIFEST and the stored rides: as main holds them (0 paths under src/data, replays, parts, public differ from main); this line moves none and stores none. Pictures: none.
+
+agent/scene-first-boxes (O3080) is NOT merged here and has no main under it yet; it waits on the still of O3094.
+
+## O3080: the boxes of the clip's walls on the first of every mark (Friday Dec 11, 2026, 4:59 AM MT)
+
+Branch agent/scene-first-boxes over 530db9a9ee92e91b0ddfba204cc60892c94d81d7 (main caf5e0f39584da7758476ae93e2bed3e05424660 lies under). RED 7f211c298e357434903bb80f85dd74cab61d1198, CURE 4626f907706578bad56777a151407613f297d2b0. NOT named for a landing before the still of row O3094 is seen (the lead's sc217).
+
+THE MEASURE FIRST (MEASURED at 530db9a9, stored rides played whole, marks counted once by hazard id):
+- replays/la1-1-none-seed-0.json: 51 marks, 0 at a map's wall.
+- replays/la1-5-all-seed-0.json: 159 without the clip, 6 at a wall, 0 with a box on the first; 3 with the clip, 0 at a wall.
+- replays/la7-5-all-seed-0.json: 812 without the clip, 76 at a wall, 0 with a box on the first; 38 with the clip, 19 at a wall, 19 with boxes.
+- A lane with the clip: on no ride; among the makers read none (STATED); UNKNOWN for callers that pass a shape through.
+
+BUILT:
+- src/scenes/level/model.ts: WallBoxes l.297, boxInto l.302, firstWalls l.643, wallsOf l.6714, boxedLine l.6749; hazard asks it at l.6427; lineOf lays the first's boxes before the map's walls at l.3622.
+- src/scenes/level/kinds.ts l.411: the word of DrawItem.paintCut.
+- tests/scenes/level/wall-shadow.test.ts: describe at l.312 (6 clauses); the R128 clause at l.242 turned (a bare mark and a clipped lane carry no shadow; they carry boxes now).
+
+MEASURED at 4626f907:
+- tests/scenes/level/wall-shadow.test.ts 18 of 18 (red 5 failed of 18). tsc 0 on both commits.
+- The 23 test files that name paintCut: 22 passed, 1 skipped; 663 tests passed, 6 skipped.
+- Whole set (tests/scenes, 3 effects files, 42 readers): 328 files passed, 2 skipped, 3 failed; 2204 tests passed, 11 failed. The 3 failed are the joins with the fifth as before: carried-death-scene 6, death-in-opening 4, giant-chest-after-fall 1.
+- After, rides played whole: la1-5-all-seed-0 162 marks, 6 with boxes alone; la7-5-all-seed-0 850 marks, 76 with boxes alone, 19 with the shadow and boxes; 0 lines with fewer boxes than their first.
+- For the still (O3094): la7-5-all-seed-0 hazard 336, steps 10046 to 10116, a round mark of size 1.2 at x -44.56, y 10.48, 0.68 inside one wall's body; hazards 1388 and 1389 (mark dive), steps 27251 to 27350, at y 10.64, 0.54 inside. la1-5-all-seed-0 hazard 30 (mark stampede), steps 7400 to 7489, at x -11.7, y 8.23, 3 boxes.
+- NOT RUN: the whole test list, the pipeline, the packer, paint (narrowed seat); no still. The skips check is red as at 530db9a9 until main is merged under (the lead's sc215).
+- MANIFEST: not moved. Stored rides: none moved, none stored. Pictures: none.
+
+PICKS:
+- A shot's item carries no boxes, as it carries no fence. Reason: the word is of a mark on the ground. Undo: drop the shot's bar at model.ts l.6427.
+- Nothing is kept for a mark no wall reaches. Reason: 736 of 812 marks on la7-5 reach none. Undo: none needed.
+- A head of its own, agent/scene-dead left at 530db9a9. Reason: the still is not seen. Undo: merge it into agent/scene-dead.
+- NOT DONE, said exactly (the first wording named the warning's alone): no boxes on the Muster Line's band (model.ts l.6030, kind hazard where unpainted) nor on any item of kind warning (a fight's grounds l.5977 to l.5989, the gusts, the trail, the facing mark). MEASURED at 4626f907, la1-5-all-seed-0 and la7-5-all-seed-0 played whole, every third step: 0 items of kind hazard or warning without boxes stand within their `size` of a wall of the clip (a lane's length not counted, so a band's far end is UNKNOWN). PICK: left so until a ride or a still shows one at a wall. Undo: ask wallsOf in those listers as hazard does.
+
+WHAT A PLAYER SEES: where a mark of the ground reaches a wall of the map, the painter is told the wall's body on the mark's fill too, not on its line alone. Whether the fill then ends at the wall is the marks painter's paint and the still's to show; UNKNOWN here.
+
+## R164 (O722's open half): a boss in its stronger form says the further picture; sc211's answers; the skips check (Dec 11, 2026, 4:11 AM MT, clock read)
+
+Stands on main caf5e0f39584da7758476ae93e2bed3e05424660 (merged under at 1b9dfa0c), over 96a69227533bf1933673b3b8afc1092360a77cfe. RED 72032eded and CURE 68b4e47d3 (short ids; the full ids in the mail), on agent/scene-dead. Taken by my own pick under the lead's sc213 (Dec 11, 3:47 AM MT), named to the keeper 3:51 AM MT.
+
+WHAT A PLAYER SEES: nothing until a painter holds a further picture of a boss (src/contracts/world.ts, WorldItem.picture: a painter with none draws the first). With one: a boss that comes back in its stronger form (game-plan/ENEMIES-bosses.md l.202) is drawn in that picture from his first item to his last, dead body, blast, ash and leaving included. No look is built or judged here. Whether any pack holds such a picture: UNKNOWN from this seat.
+
+BUILT
+- src/scenes/level/model.ts: pictureOf l.3717 (the word read at l.3723 and the line after), strongerSeen l.1080, filled in tick l.1716, cleared in reset l.1359.
+- src/scenes/level/body-box.ts l.132: the box of his body as it is laid asks his painter with the same picture.
+- tests/scenes/level/picture.test.ts l.139: 4 clauses (alive and his body alone; dead with the fight gone; a model made anew; the laid box).
+
+PICKS
+1. A lord reads his phase alone and never BossFight.stronger. Reason: a lord's pictures are his phases (pictureOf, the lord's branch). Undo: drop the role's test in tick l.1716 and ask the word before the lord's branch.
+2. The body's id is kept until reset, not until his last item is gone. Reason: one id a fight, and a body's id is of one run. Undo: take the id out where his last record ends.
+3. The word is kept by the id in the model, not as a field on DeadBody, BlastBody, AshBody and GateLeaver. Reason: one place, and every listing of the body goes through pictureOf. Undo: a field `stronger` on each record beside `tougher`.
+
+MEASURED
+- tests/scenes/level/picture.test.ts: red 4 failed of 8; cured 8 of 8. tsc 0 on both commits.
+- tests/scenes, 3 effects files and the 42 readers of SceneModel at 68b4e47d3: 328 files passed, 2 skipped, 3 failed; 2198 tests passed, 11 failed. The three: tests/world/bodies/big/carried-death-scene.test.ts (6), tests/world/bodies/big/death-in-opening.test.ts (4), tests/world/floors/giant-chest-after-fall.test.ts (1): the same as at 96a69227, the join with the fifth.
+- tests/world/marks/paint-cut.test.ts and tests/sim/contract/world-line-walls.test.ts: 2 files, 122 of 122.
+- node tools/skips.mjs --check: RED, 0 new, 1 listed and gone, 0 at fault, at 96a69227 and at this head alike (below).
+- MANIFEST: not moved. Stored rides: none moved, none stored. Pictures: none made.
+NOT RUN: the whole test list, the pipeline, the packer, paint, a build, a ride.
+UNKNOWN: whether a stored picture shows a boss in its stronger form.
+
+NEEDS (not mine)
+- The loader: levelLooks (src/scenes/level/level-looks.ts) holds no boss, so a stronger boss's further picture is not asked at the level's start by my list; whether the door's own list of the fights (src/world/sheets/levels.ts, needsOf) asks it: UNKNOWN, the sheets' owner's.
+
+SC211 (the lead, Dec 11, 3:39 AM MT), answered 3:42 AM MT, taken whole by sc212
+- (a) The marks' painter reads R128 right: on a circle, a ring or a sector whose hazard carries the walls' clip, where a solid of the clip stands nearer than size + mark_paint_outset_L, the FIRST listing carries the boxes of those solids with the wedges. In a walled land they are the map's walls and gates as the field lays them (src/sim/field/solids.ts l.227, l.289, l.291, l.294).
+- (b) The sentence for T51 went to the contract's builder; his head a16f4174c303451f91c43ab065c545daacbcbf66 on agent/contract-t51-r128. RULED by sc215: the contract does not take "on every other mark the first carries no box"; that stays the scene's own saying (src/scenes/level/kinds.ts l.404 to l.406). I need no promise of absence.
+- (c) Worst case named, READ not seen: the bay of the upper gate of Land 1 (src/world/floors/walls.ts l.194 to l.199). The still is asked of the marks' painter (the lead's mp196); a row by the keeper if the fill is seen to end short of the iron.
+
+THE SKIPS CHECK (the contract's builder's finding, Dec 11, 3:47 AM MT; MEASURED by me)
+- tests/tools/skips.list.ts l.391 lists the expected fail of tests/scenes/level/gate-leaving-game.test.ts, which my cure 75d0ea638 (O2632) turned plain. The fifth's candidate 48134a751e519e41ee13a3d457dd3d83fe8d057f holds the list without the row (STATED by the tools' builder and the lead) and the test file in my bytes (MEASURED: one blob, 31400c035cce, against 13f722a8ab357d244c30cb9fa0377fd4e7768699).
+- RULED by sc215: nobody lifts the row by hand. At the lead's landing line: ONE merge of main under my head, the skips check proved green there, the merged head named to the landing builder, the contract's builder and the lead. My head is not named for the sixth before that.
+
+## R128: the walls' shadow of a clipped mark in few wedges (Dec 11, 2026, 2:54 AM MT, clock read)
+
+Stands on main caf5e0f39584da7758476ae93e2bed3e05424660 (merged under at 1b9dfa0c). RED 6f095b77b649758b5448a7833b1afd0f4ce38d8d, CURE 5bbfefad5e602f18aad6748f25342f2848422ab8, on agent/scene-dead.
+
+WHAT A PLAYER SEES: nothing on Borderland Keep level 1 (STATED by the marks' painter, his MARKS 22 of Dec 4: no mark there carries the walls' clip). On a mark with the walls' clip (an elite's nova at a wall) the real painter can now end the fill at the wall's face and leave the ground behind the wall bare; until now it read no cut of the fill. A working look under the guard, not judged.
+
+BUILT
+- src/scenes/level/wall-clip.ts: SHADOW_MOST l.238, wallShadow l.304, seenFrom l.90 (shared with wallCut).
+- src/scenes/level/model.ts: shadowOf l.6609, shadowLine l.6658; read in hazard l.6238 and l.6373, in lineOf.
+- src/scenes/level/kinds.ts l.409: the word of DrawItem.paintCut.
+- tests/scenes/level/wall-shadow.test.ts: 12 clauses. tests/scenes/level/wall-clip.test.ts: 1 clause turned (the keyed row carries the paint's cut too).
+
+THE RULE BUILT (the marks' painter's mail of Dec 11, 2:23 AM MT, STATED): whole wedges joined; at most 32 short ones a mark; a short wedge's r the farthest reach to the first wall in it, never past that wall's far face; the walls' boxes with the wedges on the first listing and on the line.
+
+PICKS
+1. SHADOW_MOST is 32, the painter's ask. Where 32 do not bring every wedge inside its wall, the sliver behind that wall stays: more than hurts, never less. Undo: a larger SHADOW_MOST.
+2. The boxes of the clip's walls stand on the FIRST listing of a mark with the walls' clip, and on no other mark. The lead's word of Dec 6, 12:04 AM MT put the map's walls on the line alone; this is beside it, named to the lead. Undo: leave the boxes off `cut` and `fenced` in shadowOf.
+3. A wall that reaches the grown mark and shortens no way gives one whole wedge, so that its box stands. Undo: answer no shadow there.
+4. The wedge that passes a far face the farthest is halved first. Undo: another order in wallShadow.
+5. The shadow is worked anew at each reading of the walls (a tick) into lists used again. Undo: none needed.
+6. Where the printed middle is not the middle the rules cut from, nothing is said (as clipOf). Undo: with clipOf.
+
+MEASURED
+- tests/scenes/level/wall-shadow.test.ts 12 of 12; at the RED 1 of 12.
+- tests/scenes, the 3 effects files, 4 files of the marks and the contract (paint-cut, cut-weight, world-paint-cut, world-line-walls) and the 42 outside readers of SceneModel: 332 files passed, 2 skipped, 3 failed; 2335 tests passed, 11 failed, 2 expected fail, 17 skipped. The 3 red are the join's with the fifth, as at 1b9dfa0c.
+- tsc 0 at the RED and at the CURE.
+- By a probe since removed (one wall, a mark of 8 hurt radii, places a sixteenth of a hurt radius apart): walls 1 hurt radius deep 7 to 10 short wedges, 0 places behind; 0.5 deep at a slant 16, 0 behind; 0.125 deep at a slant 32, 43 of 72,092 places behind, at most 0.147 of a hurt radius past the far face.
+
+NOT RUN: the whole test list, a build, a picture, the pipeline, the marks' painter's new tests/world/marks/wall-cut-family.test.ts and his `ruled` (not pushed when this was built).
+NOT MEASURED: time in the game's frame; a gate's picture against its body.
+MANIFEST: not moved. Stored rides: none moved. Pictures: none.
+
+## R160, A SPARK SAYS ITS STRUCK BODY WAS IN THE AIR (kit/REQUESTS.md l.176; on agent/scene-spark-aloft, not on this line; written Dec 11, 2026, 2:14 AM MT)
+
+- MEASURED: RED 6e691a7225bec544e88ba113ca8e6f30a764634c, tests/scenes/level/spark-aloft.test.ts 2 of 5; CURE 407b24418b3d341ba379356f6269e5748db01656, 5 of 5. Two over the contract builder's b0cf20ce348839704f65aa748033fbe9ec1bea99 (the word aloft on kind spark).
+- MEASURED there, a worktree with no assets-src: tests/scenes, 2 effects files and 42 outside readers of SceneModel: 291 files passed, 2 skipped, 6 failed, none of tests/scenes; 1815 tests passed, 12 failed; all 15 errors a missing file of assets-src. tsc 105 lines, the seat's count, none in scenes.
+- FILES there: src/scenes/level/kinds.ts l.376; src/scenes/level/model.ts l.151, l.1978, l.6111; tests/scenes/level/spark-aloft.test.ts.
+- THE GAP OF R160: the row asks a height in L; no source of the rules gives one. The contract builder laid a word and no number (my word to him of 12:36 AM MT). The number waits on a source.
+- PICK: a body the state no longer holds on the hit's tick says none, as it says no form and no radius. Reason: one source for the three. Undo: read BodyMoments.
+- A PLAYER SEES: nothing new until a painter reads the word.
+- MY FAULT, 1:57 AM MT: a worktree made without --no-checkout took the main seat's pattern (assets-src, 3,607 MB), ran out of disk, failed and removed itself; free 2735 MB before and after, nothing lost. Made again with --no-checkout and a pattern without assets-src.
+- NOT RUN: the whole test list, a build, any picture. MANIFEST, stored rides, pictures: none moved.
+
+## R45, THE HART'S PALE ARROW (kit/REQUESTS.md l.61; written Dec 11, 2026, 1:55 AM MT)
+
+- MEASURED: RED 0550b8c2c41bca0b5f566be9535c8a1d26427b2a, tests/scenes/level/cutoff-arrow.test.ts 1 of 5; the CURE over it, 5 of 5. tsc 0.
+- MEASURED after the cure: tests/scenes, three files of tests/world/effects and 42 outside readers of SceneModel: 327 files passed, 2 skipped, 3 failed; 2182 tests passed, 11 failed, 2 expected fail, 17 skipped. The 3 red files are the join's with the fifth, the same as at 1b9dfa0c (the entry below).
+- FILES: src/scenes/level/cutoff-arrow.ts (new: CUTOFF_SNAP l.39, CUTOFF_NAMES l.41, cutoffTold l.51, cutoffArrowSize l.67, CutoffArrows l.72); src/scenes/level/model.ts l.1322, l.1800, l.2397, l.5515.
+- STATED by the boss roles' builder, 1:39 AM MT: yes to read end, gap, until by name under BRAMBLE_CUTOFF_KEY (src/sim/boss/runner-la2.ts l.60) and to begin at bossBeat B643; the three are never cleared; gap can be null on a legal link; a tell cut after the snap is UNKNOWN to him.
+- STATED by the effects' painter, 1:43 AM MT: the look cutoff_arrow is his, a burst in src/world/effects/strays.ts; he holds the row after R192, a working look under the guard of sc44.
+- A PLAYER SEES, today: nothing new; no painter answers for the look yet (lookFor). With his row: a pale arrow from the wall's inside end to the gap, from the snap to the wall's last tick.
+- PICK 1: no gap, no arrow (cutoff-arrow.ts l.23). Reason: an arrow needs a place to point at. Undo: list it with x2, y2 the end's own.
+- PICK 2: from the snap to the wall's last tick (l.26). Reason: the card names the beat it shows on and none it goes on; the rest of the tell is too short to read a way out by. Undo: end it at the name from.
+- PICK 3: it ends early with its fight, with the Hart's body, or where until is told anew (l.29). UNKNOWN: a tell cut after the snap.
+- PICK 4: size is the radius of the wall's disc, the card's number of R1 (l.67). Reason: the painter can begin the arrow at the disc's rim. Undo: drop the size.
+- PICK 5: listed with the flick's leg, over every body (model.ts l.5515). Reason: the lines of a tell are read over the bodies here, and the knight rides to the gap. Undo: move the block.
+- NOT RUN: the whole test list, a build, any picture. MANIFEST, stored rides, pictures: none moved.
+
+## R192, THE PYRE NOVA'S RING LISTED TWICE (kit/REQUESTS.md l.208; on agent/scene-pyre-over, not on this line; written Dec 11, 2026, 1:55 AM MT)
+
+- MEASURED: RED 7b86350aa5ad8a3416ae041a64b43626190abf9b, tests/scenes/level/pyre-ring-over.test.ts 0 of 3; CURE 5606db2d8c70d715be5ad53c53f71db285c5ab1c, 3 of 3. Two over the contract builder's 88cec70575a9bf4ee7c50d18a04582297dc766f0 (the word over on kind shape).
+- MEASURED there, a worktree with no assets-src: tests/scenes 254 files passed, 1 failed (hunt-mark-ground.test.ts, 2 tests), turned and passed after; 42 outside readers and 3 effects files: 36 passed, 2 skipped, 7 failed, all 16 errors a missing file of assets-src. tsc 105 lines, the seat's count, none in scenes.
+- TESTS TURNED, 2, each in its count of shapes and its find of the ring: tests/scenes/level/pyre-ring-ground.test.ts, tests/scenes/level/hunt-mark-ground.test.ts.
+- PICK 1: the Nova's ring alone; the Maelstrom's rings and the Wild Hunt's mark stay once. Reason: R192 names the one. Undo: a row of SHAPES_OVER_TOO.
+- PICK 2: a list of its own beside SHAPES_UNDER_THE_MARKS. Undo: fold the two.
+- PICK 3: the second listing in every picture that holds the first, live and kept, among the shapes over the bodies in the rules' own order.
+- PICK 4: this entry is written here and not on that branch. Reason: to tie no knot in this file at the join.
+- STATED by the effects' painter, 1:34 AM MT: he builds his half (far half on the first, near half on the one with over) on his own chain; the two land together.
+- NOT RUN: tests/world/effects/pyre.test.ts, the whole test list, a build, any picture. MANIFEST, stored rides, pictures: none moved.
+
+## THE MERGE OF 95f49686 UNDER agent/scene-dead (sc206; written Dec 11, 2026, 1:15 AM MT)
+
+- MEASURED: the merge is 1b9dfa0cb2ce172ad34cb99e8072de26b3dec85a, parents fa2ff3042b24a733378fcf172525bb1673e8600f and 95f49686d61c2972f474f5975d2114d98d05dad4; one merge, no rebase. It stands over main caf5e0f39584da7758476ae93e2bed3e05424660, none behind.
+- MEASURED: what comes with it beyond main and my own bda5004a and 95f49686: the contract builder's 74f09573dadff44deb81cecfed4bf120ab3d639b (tests/sim/contract/world-shot-by.test.ts, his failing test) and 7558f2fc4fb9c83127f4506b52581ec8c6077838 (src/contracts/world.ts, the word by on a shot's item).
+- PICK 1, src/scenes/level/model.ts, the one knot, the reset in item(): both sides' words kept. Reason: each is a field the pool must clear. Undo: none needed; dropping either leaves a stale word on a pooled item.
+- PICK 2, tests/scenes/level/gate-leaving-game.test.ts, added on both sides: mine kept whole. Reason: main's is the floors builder's loan 762669fc with an expected fail that my cure 75d0ea63 lifted. Undo: take main's and the file fails by "Expect test to fail".
+- PICK 3, tests/scenes/level/sliver-ride.test.ts, no clash of text: taken as it stands at 546b1306 (the same as in the fifth's candidate a519630c). Reason: main's stored ride turned the older reading. Undo: git checkout fa2ff304 -- that file; 1 test fails.
+- MEASURED at 1b9dfa0c: tests/scenes, three files of tests/world/effects and 42 outside readers of SceneModel: 326 files passed, 2 skipped, 3 failed; 2177 tests passed, 11 failed, 2 expected fail, 17 skipped. tsc 0.
+- THE THREE RED FILES, none mine, all of the join with the fifth:
+  - tests/world/bodies/big/carried-death-scene.test.ts (6) and tests/world/bodies/big/death-in-opening.test.ts (4). MEASURED: with src/world/bodies/big taken from a519630c for a trial and put back after, 2 files, 111 tests passed. Main's older big painter meets my dead item (a5560a5e).
+  - tests/world/floors/giant-chest-after-fall.test.ts (1, "Expect test to fail"): main's expected fail, which my cure 13f722a8 lifts. MEASURED: the candidate's copy of the file alone on this tree, 2 passed, 2 failed; it wants the candidate's src too. STATED, not measured: whole in the candidate.
+- NOT RUN: the whole test list, a build, any picture. MANIFEST, stored rides, pictures: none moved.
+
+## R233 CURED, R141 THE STANDARD'S BAR, R174 HELD (sc199, sc203, sc205; written Dec 11, 2026, 12:37 AM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over f03a5bb32f88ba7e2bbf9030b8d22734ae36610a, on agent/scene-dead.
+R174 TEST b8258616f3e69fa24040c74d5b7f0fa46cbd939c; R141 RED e235dfe7ea004b3cb3a6fdf87411ec07d5bd654a, CURE 704740de791809358ba139d98f05f1567a8d39a3; R233 RED 092222454e43576a7fadf951a9c328014718e23f, CURE 87f41d260757959860d8e85ce34ab89553df4e11.
+
+- R233, THE ROW. kit/REQUESTS.md R233 at 6d8867d2 (the lead's sc203 and sc205): the circle of the Wildfire Volley's burst is kept a burst's own time.
+- R233, THE CURE. src/scenes/level/model.ts l.6675 at 87f41d26, isLineFlash, the one line keptAfter asks; the look's name VOLLEY_LOOK at l.6680. The rules lay the circle at src/sim/weapons/cinder_hatchets.ts l.79, the one circle that weapon lists.
+- R233, MEASURED. tests/scenes/level/volley-burst-kept.test.ts 3 of 3 (red 1 failed of 3). The 74 test files naming cinder_hatchets, keptUntil, SHAPE_KEPT_S, isMutationLine or LIFE_S: 74 passed, 764 tests passed, 3 expected fail. No test turned.
+- R141, THE ROW. kit/REQUESTS.md l.157 at e2894e45: a health item is listed for the standard. The card: game-plan/boss-cards/LA1-borderland-keep.md l.148, l.149.
+- R141, THE FAULT. The standard is a part (form part); FORMS_WITH_HEALTH (src/scenes/level/kinds.ts l.1152) holds no part, so no health item was listed.
+- R141, THE CURE. src/scenes/level/standard-bar.ts at 704740de: BARRED_PARTS l.27, isStandingStandard l.30, hasBar l.37; src/scenes/level/model.ts l.43 and l.5016. Names read: src/sim/boss/role.ts partName, src/sim/boss/warlord.ts l.83 STANDARD. The scene writes nothing there.
+- R141, PICK 1. The bar is the standing standard's: listed while the part is a target, not while it lies. Reason: l.148 "the planted standard is a target", l.149 "stands again with a full bar". To undo: drop `e.targetable` in isStandingStandard; the lying standard then keeps its bar with FLAG.untargetable.
+- R141, PICK 2. No other part has a bar (the ask's own words). To undo: name the part in BARRED_PARTS.
+- R141, PICK 3. The bar stands where a body's bar stands (healthLift of its look, form and radius) and holds still: no picture says where the skull is. To undo: when the standard's painter says its skull, lay the bar under it at model.ts l.5016 on.
+- R141, PICK 4. The item says the form part; by it a painter tells the target bar from a body's bar. To undo: nothing to undo, the form is the body's own.
+- R141, PICK 5. A hit's number over the standard starts as over a body with no bar (numberLift reads the form alone). Not moved. To undo: hand numberLift the body.
+- R141, MEASURED. tests/scenes/level/standard-bar.test.ts 4 of 4 (red 3 failed, 1 passed of 4).
+- R174, THE ROW. kit/REQUESTS.md l.190 at e2894e45: the scene hands the crossing's row with the herd's side first.
+- R174, HELD AS BUILT. The rules lay the stampede's lane from the herd's end (src/sim/director/index.ts l.793) and the scene hands a lane's ends in the rules' order (src/scenes/level/model.ts l.6152 to l.6154 at b8258616). No line of src moved.
+- R174, THE GUARD. tests/scenes/level/crossing-herd-side.test.ts 1 of 1, four seeds, more than one way of the lane. PROVEN SHARP: with the two ends turned about at those lines (tried and put back) it fails, 1 of 1.
+- MEASURED AT 87f41d26. tests/scenes and the outside readers of the scene: 317 files passed, 2 skipped, 0 failed; 2041 tests passed, 2 expected fail, 17 skipped. tsc 0.
+- NOT RUN. The whole test list, a build, any picture (a narrowed seat).
+- MANIFEST, rides, pictures. None moves.
+- WHAT A PLAYER SEES. The Wildfire Volley's burst stays on the ground as long as a line's burst does. The Warchief's planted standard wears a small health bar that falls as it is struck, goes when it topples and comes back full when it stands again. The stampede's warning is unchanged.
+
+## R161, THE LEG OF THE RUNNER'S KNIVES (sc199; written Dec 10, 2026, 11:53 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over 8326dd533545dbb7164037acbe4e52f3f7c8950d, on agent/scene-dead.
+RED 3fdaf56485feafac745207f8d23f0d18c2a235ff; CURE 3344a9e1ed10b8cd8c289466fb548f8e94646543.
+
+- THE ROW. kit/REQUESTS.md l.177, R161: the scene lists a burst of the look flick_leg; the hand at his place on the leg's first tick. What the item says: src/world/effects/strays.ts, StrayItem.
+- THE FAULT. No list of the scene held the item. RED: tests/scenes/level/flick-leg.test.ts 3 failed, 2 passed of 5.
+- THE CURE. src/scenes/level/flick-leg.ts (new: the names l.21 to l.27, flickTold l.36, flickLegHalfWide l.51, class FlickLegs l.69). src/scenes/level/model.ts at 3344a9e1: l.42 (import), l.1038 (the keeper), l.1313 (reset), l.1787 (told on every tick), l.5478 to l.5484 (listed).
+- THE READINGS OF fight.own. Under RUNNER_KEY: attack, phase, until, knives[0].x0, knives[0].y0, by name, with the boss roles' builder's yes of 11:41 PM MT (his J2) and his three guards: no bag before the role's first step; the knives read while the phase is tell alone; no leg where another attack takes the flick's place. The test's first case holds the names against runnerOwn.
+- THE PAINTER'S COUNT, read and not typed: src/world/effects/index.ts, flickLegTicks. The knife's breadth: kit card R2, Tell, wide_L, read by name from src/data, halved.
+- MEASURED OF THE RULES (a probe, removed): the scene sees the phase tell up to the tick before `until` and the phase strike on the tick `until`, where the hazard is live and its mouth written.
+- PICK 1. The leg is listed on the tell's last ticks, as many as the painter counts, and not on the tick of the release, where the rules' shot stands at the root; its share is 0 on its first tick and below 1 on its last. Reason: src/world/effects/index.ts, flickLegTicks, says "the last ticks of the tell". To undo: flick-leg.ts, shown, the bound below the release.
+- PICK 2. A tell that ends early ends the leg on that tick. To undo: flick-leg.ts, tick.
+- PICK 3. A leg first seen after its first tick takes the hand of the tick it is first seen. To undo: list none then.
+- PICK 4. NO STAND-IN: listed where a painter answers for the look alone. To undo: model.ts, the reading of lookFor in the block of l.5478.
+- PICK 5. Its place in the order: over every body, after the keg in the air. Reason: R161 names no place; a shot in flight lies over the bodies. To undo: move the block.
+- PICK 6. The share runs by the rules' clock, not the marks': while the world stands the leg stands. To undo: make it a mark (add).
+- MEASURED. flick-leg.test.ts 5 passed of 5. tests/scenes with the files outside it that name SceneModel or the two looks: 314 files passed, 2 skipped, 1 failed (volley-burst-kept.test.ts, the red whose cure waits on its row); 2035 tests passed, 1 failed, 2 expected fail, 17 skipped. tsc 0.
+- NOT RUN. The whole test list, the build, any picture (the narrowed seat).
+- MANIFEST, stored rides, pictures. None moves.
+- WHAT A PLAYER SEES. In the last quarter second of the Fox's Knife Flick warning his knives leave the place he stood and reach the point the three warned lines start from, just as the knives fly. The look is the effects' painter's; no picture was made here.
+
+## R162, THE CAMP LOOTER'S STRAY COINS; AND THE RED OF WILDFIRE VOLLEY'S BURST (sc199, sc203; written Dec 10, 2026, 11:33 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over f5bd8b892d3da55478f3c42ab2a089713fa13ab8, on agent/scene-dead.
+RED (the Volley) 092222454e43576a7fadf951a9c328014718e23f; RED (R162) a6184334eb0f717cfa92d199ed17931641d92a2c; CURE (R162) 72d5dd0c0710e1fc327d607360514171b44f2eb8.
+
+- THE ROW. kit/REQUESTS.md l.178, R162: the scene lists a burst of the look coin_stray. What the item says: src/world/effects/strays.ts, StrayItem.
+- THE FAULT. No list of the scene held the item. RED: tests/scenes/level/stray-coins.test.ts 4 failed, 1 passed of 5.
+- THE CURE. src/scenes/level/stray-coins.ts (new: the names l.19 to l.24, burstLeft l.31, class StrayCoins l.52). src/scenes/level/model.ts at 72d5dd0c: l.41 (import), l.1035 (the keeper), l.1309 (reset), l.1775 (a mark made at each drop), l.4276 (listed, the last thing before the gems), l.5467 and l.7159 (kept out of the other passes), l.7035 and l.7040 (the two readings).
+- THE READING OF Enemy.ai. The bag `plunderer`, its number `burstUntil`, by name, with the enemies' builder's yes of 10:33 PM MT. The test's first case holds both names against playOf (src/sim/enemies/plunderer.ts l.25, l.27).
+- THE PAINTER'S COUNTS, read and not typed: src/world/effects/index.ts l.625 (the drop ticks), l.630 (the life).
+- PICK 1. The ticks spent of a burst are what was left at its beginning less what is left now, both off the rules' bag: a freeze holds the count, and a burst first seen half spent drops the coins of the ticks seen. Reason: no clock of the scene's own beside the rules'. To undo: count the scene's ticks since the beginning (stray-coins.ts, tick).
+- PICK 2. His way at the drop is the angle of his velocity, as the scene lists it on his body; where he stands, his last way in this burst. To undo: stray-coins.ts, the line that writes run.way.
+- PICK 3. A body that is gone drops none. To undo: drop the reading of `gone` in stray-coins.ts, tick.
+- PICK 4. NO STAND-IN: a coin is listed where a painter answers for the look, and none where no painter is named, as the Dead Fuse's pop. Reason: the lead's word of Dec 8, 5:37 AM. To undo: model.ts l.4276, isStrayCoinShown to isStrayCoin.
+- PICK 5. A coin is a mark of the scene and counts in the cap of the marks (model.ts, add): at the cap the oldest mark gives way. To undo: a list of its own.
+- PICK 6. The share `t` is 0 on the tick of the drop and stays below 1 on the last tick listed, as every mark's. To undo: model.ts, effect.
+- MEASURED. stray-coins.test.ts 6 passed of 6. tests/scenes with tests/world/effects/strays.test.ts, strays-order.test.ts, steel.test.ts: 283 files passed, 1 failed (volley-burst-kept.test.ts, the red below); 1688 tests passed, 1 failed, 1 expected fail, 3 skipped. The 33 other files that name SceneModel: 31 passed, 2 skipped; 345 tests passed, 2 expected fail, 14 skipped. tsc 0.
+- NOT RUN. The whole test list, the build, any picture (the narrowed seat).
+- THE PAINTER'S TEST. tests/world/effects/strays-order.test.ts l.82 stays an expected fail: its bed names no painter, so the scene lists none there. With his painter named in the bed it passes and his order test bites. His file, told to him.
+- MANIFEST, stored rides, pictures. None moves.
+- WHAT A PLAYER SEES. A Camp Looter in his Sprint burst leaves four small coins behind him, one at the burst's start and three more evenly through it; each stays where it fell for one and a half bursts and lies under gems, gold, pickups, chests and bodies. The look is the effects' painter's; no picture was made here.
+
+THE RED OF WILDFIRE VOLLEY'S BURST (the lead's ruling of 11:11 PM MT, sc203). tests/scenes/level/volley-burst-kept.test.ts: 1 failed, 2 passed of 3 (the burst's last tick 68, a line's 79). The cure is one line in model.ts, keptAfter, and waits on the number of the row of kit/REQUESTS.md.
+
+## THE WORD `by` ON A SHOT: WHOSE MISSILE IT IS (the lead's sc201 of 10:39 PM MT, his ct86; written Dec 10, 2026, 10:59 PM MT)
+
+A branch of its own, agent/scene-shot-by, 2 over the contract builder's 7558f2fc4fb9c83127f4506b52581ec8c6077838 (which stands over caf69e98, over main caf5e0f39584da7758476ae93e2bed3e05424660). Not on agent/scene-dead.
+RED bda5004a0abdb31cf0d124cc9982f5caa859bed0; CURE 95f49686d61c2972f474f5975d2114d98d05dad4.
+
+- THE ROW. src/contracts/world.ts, WorldItem.by, at 7558f2fc: on kind shot "the id of the data of the body that loosed the missile, the word that body's own item of the kind enemy says in `look`".
+- THE FAULT. The scene wrote none. MEASURED on the RED: tests/scenes/level/shot-by.test.ts, 4 failed of 4 (l.78, l.94, l.113, l.129).
+- THE CURE. src/scenes/level/shot-by.ts (new: the word read once, on the first tick the scene sees the missile, and kept to the end of its flight); src/scenes/level/bodies.ts l.532 (`bodyOf`); src/scenes/level/kinds.ts l.474 (the key); src/scenes/level/model.ts l.966, l.1621 (ticked before the bodies' own memory), l.5619 (written on the item).
+- PICK 1: a shooter the state holds no more on the missile's first tick is still named where the scene saw him alive at the tick before. Reason: the contract says "where the scene has seen no body of that id" and names no length of the scene's memory; a body that looses and falls in one tick is so named. To undo: drop the second reading in shot-by.ts, `tick`.
+- PICK 2: the word is decided once, also where it is none. Reason: the contract's "The same word on every tick of the flight". To undo: read again while it is undefined.
+- AT THE JOIN with the lords builder's c2196f60b096b99b22cf7375ba00a5bc72243b89: his new branch of `hazard` for a box that is a shot lists an item of the kind shot too and does not say `by`; the memory holds it already (it reads `isShot`). One line of mine there after both land.
+- MEASURED on the CURE, in a narrowed seat (no assets-src): tests/scenes/level whole and the 38 files outside it that name SceneModel, shot-by or shot-flights and do not name assets-src: 290 files passed, 1 failed, 2 skipped; 1670 tests passed, 1 failed, 4 expected fail, 17 skipped. The one: tests/world/floors/block-shadow.test.ts, "ENOENT ... assets-src/walls-la1/part.json": the seat's, not the tree's. tests/scenes/level/shot-by.test.ts: 4 passed of 4. `npx tsc --noEmit -p .` in that seat: on the RED 105 lines in 24 files, each of which reads assets-src; on the CURE 105 lines; none in src/scenes or tests/scenes on either. Not run on the parent.
+- NOT RUN: the 5 files that name assets-src (tests/world/bodies/big/death-in-opening.test.ts, tests/world/bodies/hold-end-scene.test.ts, tests/world/bodies/thaw-scene.test.ts, tests/world/floors/rail.test.ts, tests/world/floors/walls.test.ts); the whole test list, the pipeline, the packer, paint; a build; a ride; a still.
+- MANIFEST not moved. No ride stored. No file of src/sim is touched, so no ride moves by the rules; no judge of a stored ride was run. No picture written.
+- WHAT A PLAYER SEES: nothing yet. A painter that reads `by` can lay each missile as its shooter's; one that does not lays it as before.
+
+
+## R195 WITH R197: THE DEAD FUSE'S POP IS LISTED, THE SMOKE UNDER THE HEALTH MARKS (the lead's sc199 of 9:41 PM MT; written Dec 10, 2026, 10:27 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c over dbf75343d54eb573f803ec4248bcc16a8beb89ea; main reads caf5e0f39584da7758476ae93e2bed3e05424660, not merged.
+RED 8e360f4384cf491fbec0b7dd016811f375c7cb88; CURE 7119c3ab316a0aa6fef48712159e385e2d6faa13.
+
+- THE ROWS. kit/REQUESTS.md R195 and R197 at e2894e45459eba0afe726e11c51cb218671108ab; the card at game-plan/ENEMIES-behaviours.md l.300, its strike at l.305.
+- THE FAULT. The rules lay the pop (src/sim/enemies/sapper.ts l.255, `died`; its beat at l.150, `popBeat`) and a painter stands for it (src/world/effects/deadfuse.ts l.61, l.62), but the scene listed no item of it. MEASURED on the RED: tests/scenes/level/dead-fuse.test.ts, 2 failed of 4 (l.104, l.130).
+- THE CURE. src/scenes/level/dead-fuse.ts (the names, the life); src/scenes/level/model.ts l.2158 (two bursts made on the tick of the beat, with the hazard's id, middle and radius), l.4220 (the ground's look, last before the bodies), l.4970 (the smoke, over the bodies, under the pale lines, the health marks and the knight), l.7013 to l.7021 (the helpers), l.7130 (not among a body's own bursts).
+- THE TEST'S OWN MEND in the CURE commit: a body is counted without the struck part of one that winds up (it lies over the knight); the ground's look is held over the hazards that lie under the bodies.
+- PICK 1: the kind is `burst` and the looks are two, against R195's "ONE item of the kind shape". Reason: the lead's ruling of Dec 6, 2026, 5:39 AM MT and the painter that stands came after R195 and are two bursts in two places. To undo: DEAD_FUSE_KIND and one look in dead-fuse.ts.
+- PICK 2: no stand-in; each look is listed only where a painter answers for it. Reason: the lead's word of Dec 8, 2026, 5:37 AM MT. To undo: drop the condition in `isDeadFuseShown`.
+- PICK 3: a pop whose hazard is not in the state on the tick of its beat lays nothing. Reason: the beat names no radius. To undo: a memory of the pops seen.
+- PICK 4: the ground's look lies over the marks' fills and the floor's paint, last before the bodies. Reason: the ruling names no place on the ground; the warm flash is not reddened by a mark it lies in. To undo: move the one line at model.ts l.4220.
+- PICK 5: the smoke lies under a danger mark's pale line. Reason: neither line orders the two; no puff hides a line that warns. To undo: move the one line at model.ts l.4970 below the lines'.
+- PICK 6: the life is the painter's `deadFuseLifeTicks` (src/world/effects/index.ts l.587) read by name, else the card's strike and Recovery from src/data. To undo: dead-fuse.ts, `deadFuseLifeTicks`.
+- MEASURED on the cure (before a comment's move of place in model.ts, after which the file alone and tsc were run again): tests/scenes/level whole and the 33 files outside it that name SceneModel: 310 files passed, 2 skipped; 1974 tests passed, 2 expected fail, 17 skipped. tests/scenes/level/dead-fuse.test.ts alone on the commit's tree: 4 passed of 4. `npx tsc --noEmit -p .` 0 on the RED and on the CURE.
+- NOT RUN: the whole test list, the pipeline, the packer, paint (a narrowed seat); a build; a ride; a still.
+- MANIFEST not moved. No ride stored or moved. No picture written.
+- WHAT A PLAYER SEES: where the painter of src/world/effects/deadfuse.ts answers, a felled Sapper's dry pop now shows: a flash and grit on the ground under the bodies, puffs of smoke over them and under the health marks. The look is the painter's and is not judged by me (the lead's sc44).
+
+## TWO PIECES NOT ON THIS LINE (written Dec 10, 2026, 10:27 PM MT)
+
+- THE SLIVER PIN: 546b1306466c99125a9ca365c603c8f5941b2bdc on agent/scene-sliver-pin, one commit of tests alone, a child of aab567c12d10895effef722df300c27f1e3c8214. tests/scenes/level/sliver-ride.test.ts held on the shortest stored ride that the named share adds a solid on some step; a fact of one ride, recorded anew each round, no rule. MEASURED on the landing builder's 82a27c9bf61b195c8541768756e095b4bdfadf82: before 1 failed of 1 (l.74), with the pin 1 passed of 1. PICK: the clause is taken out, not moved to another ride; the rule stands in tests/scenes/level/sliver-hidden.test.ts. To undo: revert the commit.
+- THE FOLLOWER OF THE END WORDS (R181): c8a29dfe5c0de2078b9ac185402c4568f1094b07 on agent/scene-end-words, CURE over RED ceb0b321481f0acd2137d559c9a91cf74611e635, a child of the contract builder's ba538c8dd447da2027c09fda4e6d9bbe3ef01b55. RED: tests/scenes/level/barrier-end-word.test.ts, 3 failed of 7. MEASURED on the cure's tree: tests/scenes/level whole and 53 files outside it: 299 files passed, 2 skipped, 1 failed (tests/world/floors/block-shadow.test.ts, ENOENT under assets-src, the narrowed seat's); 1910 tests passed, 1 failed, 4 expected fail, 17 skipped. PICK A: a row the rules told 'shattered' lies flat; no caller says that of a row today. To undo: drop `!b.told` in `sinks` of src/scenes/level/gone-barriers.ts. PICK B: LOWERED_IS_SPENT stays false until the callers say their words. To undo: that line. OPEN WITH THE FLOORS BUILDER: src/world/floors/raised.ts reads `RAISED.shattered` alone; a row told 'sunk' is not drawn sinking until it reads 'sunk'.
+- A FAULT OF MINE: three mails of this evening carried a stamp "9:47 PM" that was not read in the step before the send; corrected to the three at 9:51 PM (read).
+
+## R229: A FLOWN CIRCLE WHOSE SHAPE SAYS NO sinceTurn SAYS AN ARC BELOW 0 (the lead's sc194 of 8:51 PM MT; written Dec 10, 2026, 9:07 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c over 6ae139be4f55874de9b5f1a2e744879ef1c7c9f0; main reads caf5e0f39584da7758476ae93e2bed3e05424660, not merged.
+RED 54da61efcafad5eefa11fa2cd9b420dea5b5beab; CURE 8deb09256c042118bd6df25b09c45e19339c25e3.
+
+- THE ROW. kit/REQUESTS.md R229 at e2894e45459eba0afe726e11c51cb218671108ab; the contract's sentence at the contract builder's cc77949319a7707e3de5b1b36ffc28d5b44a15e5, src/contracts/world.ts l.529 to l.532. STATED by the lead and the contract builder; I lay nothing of src/contracts.
+- THE FAULT. MEASURED: a flown circle whose shape says no sinceTurn left 0 in arc, the word of a turn. RED: tests/scenes/level/rune-stones.test.ts test (E), l.242, 1 of 6 failed, "expected 0 to be less than 0"; tsc 0.
+- THE CURE. src/scenes/level/model.ts l.6663 ARC_NOT_TOLD, l.6698 the line; the comment over it mended. A circle of no flight carries 0 as before. One file moved.
+- PICK 1. The value is -1. Reason: the contract says below 0 and names no value; the effects painter reads any value below 0 as not told (his af5795211d1c8e8a41a015af2de401376ab340d7, STATED by him). To undo: another value below 0 at l.6663.
+- MEASURED. tests/scenes/level and the 33 files outside it that name SceneModel: 309 files passed, 2 skipped; 1970 tests passed, 2 expected fail, 17 skipped; exit 0; tsc 0.
+- READ. Every flown circle of src/sim/weapons says sinceTurn today: rime_glaive.ts l.184, rune_stones.ts l.376, storm_falcons.ts l.255. So no item of the game changes by this cure today; it holds for a circle that says none. Main's src/world/effects/falcons.ts l.251 and l.253 lay no trace where arc is below 0.
+- NOT RUN. The whole test list, the pipeline, the packer, paint, the whole build (narrowed seat). The effects painter's reading with this head under it: UNKNOWN, not run by me.
+- MANIFEST, rides, pictures. src/data/MANIFEST.json does not move. No stored ride moves (the model is stored in none). No picture run by me; none moves by the READ above, STATED.
+- WHAT A PLAYER SEES. Nothing new today. A flown circle that says no turn no longer reads as one that has just turned.
+
+## A DEAD BODY'S ITEM SAYS THE WAY IT MOVED ON ITS LAST STEP ALIVE (the lead's sc192 of 7:20 PM MT, asked by the giants' painter; written Dec 10, 2026, 7:38 PM MT)
+
+- Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over fa563000661ba230877eff34258a1e05f720a1dc (main reads caf5e0f39584da7758476ae93e2bed3e05424660, not merged). RED 782c6db3a3c944072752b7355cb089e1fa0ca515, CURE 078e71fcd70be20581893616a78c990b8685c6a7.
+- THE ROW: sc192, "the dead item of an enemy carries moveAngle, the direction the body moved on its last step alive; absent where it stood". The reader: the giants' painter's tests/world/bodies/big/died-in.test.ts l.169 to l.183 at c87470f7893e697d1c984dd0815190c78a0c676d (READ by the single file, not run: his way.ts is not in my tree).
+- THE CURE: src/scenes/level/bodies.ts l.757 keeps the way at every tick a body is seen alive (`went`, l.336), l.642 and l.690 lay it on the dead body (`didWay`, l.474), the second for a part that died with its boss; src/scenes/level/model.ts l.4384 says it on the dead item; src/scenes/level/kinds.ts l.154 the word's line.
+- THE CONTRACT: asked of the contract builder at 7:23 PM MT; his answer of 7:26 PM MT, STATED: yes, 5034bedc02e536456c70e673dc1f8cc33b59ce75 on agent/contract-dead-way, the clause in my form word for word. Not in my tree, not run with it.
+- PICK 1: the way is the angle of Enemy.vel at the last tick the scene saw the body alive, the very word its living item said then. Reason: sc192's "on its last step alive", and the dead item's `angle` is kept the same way (bodies.ts, didAim). To undo: bodies.ts l.757.
+- PICK 2: on every dead enemy, not on a big body alone. Reason: the living word is on every enemy; a painter that reads none lays as before. To undo: model.ts l.4384 under a test of the form.
+- PICK 3: a body the scene never saw alive says none. Reason: no living item ever said a way. To undo: bodies.ts l.642.
+- PICK 4: the dead item's `speed` stays 0. Reason: the body moves no more; the painter's own bed lays a dead item with speed 0 and a way (died-in.test.ts l.72 at c87470f7). To undo: model.ts, the line of `it.speed` in layDead.
+- MEASURED: RED tests/scenes/level/dead-way.test.ts 9 of 17 fail, tests/scenes/level/move-way.test.ts 1 of 27 fails, tsc 0. CURE 17 of 17 and 27 of 27; tests/scenes/level + tests/capture/game-interface.test.ts + tests/capture/view.test.ts + tests/world/bodies/big/carried-death-scene.test.ts + tests/world/bodies/big/death-in-opening.test.ts + tests/sim/boss/bombardier-la8.test.ts: 283 files, 1805 passed, 3 skipped; tsc 0.
+- NOT RUN: the whole test list, the build, a ride, a still; died-in.test.ts of the giants' painter; anything with the contract's 5034bedc under.
+- MANIFEST not moved. Stored rides: none moved, none stored. Pictures: none moved: READ, no file of src/world in my tree names moveAngle, and big.ts of main caf5e0f3 names none.
+- WHAT A PLAYER SEES: by this head alone, nothing. With the giants' painter's lean over it (STATED by him): a big body killed going down or up the screen keeps the lean of its last step through the freeze of its death and no longer stands upright for it.
+
+## O1282: THE TWO PHONE WINDOWS; FOUR WINDOWS OF FOUR ON THE SOFTWARE CARD (written Dec 10, 2026, 6:54 PM MT)
+
+- Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over fe4767f0d0f28b805d214f7a6e33cda5199c0a9d. Nothing of src or tests moved.
+- MEASURED: `node src/scenes/level/dev/mark-edges-cost.mjs --of line --built --window phoneUpright --ride judged/la1-5-none-seed-20261206-phone-upright.json`, exit 0: 1179x2556, from the tick 27604, 600 steps (570 timed), bodies 61 to 95, hazards 0 to 4; draw calls most 219 / 219, most more on a step 0; the edges' parts most 130 on 443 steps; a picture's median 843.446 / 842.44 ms, 95th 1039.408 / 1048.534, worst 1119.29 / 1109.997; px differ on 23 of 30 steps read (most 2960). out/work/scene/line/COST-phoneUpright.json (scratch).
+- MEASURED: the same with `--window phoneSideways --ride judged/la1-5-none-seed-20261203-phone-sideways.json`, exit 0: 2556x1179, from the tick 5950, 600 steps (570 timed), bodies 22 to 32, hazards 0 to 2; draw calls most 174 / 174, most more on a step 0; the edges' parts most 48 on 52 steps; a picture's median 790.924 / 788.101 ms, 95th 862.026 / 863.116, worst 928.205 / 1013.775; px differ on 3 of 30 steps read (most 311). out/work/scene/line/COST-phoneSideways.json (scratch).
+- THE FOUR TOGETHER (without the line / with): wide 197 / 197 draw calls, median 483.108 / 483.191 ms; ipad 203 / 203, 857.042 / 857.297; phoneUpright 219 / 219, 843.446 / 842.44; phoneSideways 174 / 174, 790.924 / 788.101. On no step of any window one draw call more.
+- UNKNOWN: the cost on a real card. This machine has none; the ms above are of software drawing and say nothing of a device. The row cannot be closed from this seat.
+- MANIFEST not moved. Stored rides: none moved, none stored. Pictures: none moved.
+
+## R2, ONE LINE MORE: THE LIGHT A WEAPON ADDS (more) AND THE PLAYER'S THREE WORDS TOLD TO THE LIGHT (setWords) (the lead's sc189 of 5:52 PM MT and sc190 of 6:00 PM MT; written Dec 10, 2026, 6:17 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over 07a8363dc8bd49b70b0e680de739414aa9c2b119. Main reads caf5e0f39584da7758476ae93e2bed3e05424660, not merged (sc186).
+RED b1a5c5ab9c3d824ad83f9fd24eeab612eccc3928. CURE 0dfc515cfb098a8d39b3441238e846e10d9d150c.
+
+- THE PLAN: kit/03-METHOD.md l.152 ("the player's weapons light the ground and the bodies near them").
+- THE FORM (the floors builder's mail of 5:53 PM MT, my yes of 5:55 PM MT): src/contracts/level-scene.ts l.86 `more?(x, y, kind): number`, l.88 `setWords?(words)`. Both optional.
+- THE CURE: src/scenes/level/view.ts l.1250 (asked right after at), l.554 (each picture once more, added, own colour times the answer), l.527 (hush: the added laying notes no box of a body, a cover, the knight or a standing solid twice), l.787, l.804, l.835, l.2244 (setWords). src/scenes/level/kinds.ts l.66 litPlus.
+- PICK 1: each picture is laid again right over ITSELF, not the whole item again. Reason: after the whole item, the hidden share of an under picture would light the picture that covers it. To undo: lay the item a second time through a sink that adds.
+- PICK 2: a picture that is itself laid added is not laid again; a flat shape (the sink's add and wash: a stand-in, a coded shadow) is not laid again. Reason: a glow is light already; a flat shape has no added blend. To undo: view.ts l.554.
+- PICK 3 (changed after my mail of 5:55 PM MT): in the view `light` an item is flat shapes in its tint, so each shape is laid in the tint and the answer together (their sum, each channel held at full), not as a second part. To undo: kinds.ts l.66.
+- PICK 4: `more` is optional in the contract. Reason: a light that lands before it has the line stays whole. To undo: drop the question mark.
+- PICK 5: when the scene takes a light it tells it all three words, null for one never said. To undo: view.ts l.2244.
+- LIMIT, STATED: the outline pair is baked into a body's picture (src/world/bodies/regular.ts l.360) and takes the added colour with it; the cap is the light's.
+- MEASURED: tests/scenes/level/light-more.test.ts RED 6 of 8 fail, CURE 8 of 8. tests/scenes/level/light-layers.test.ts 10 of 10 (its lights have neither line). tests/scenes/level, tests/capture/game-interface.test.ts, tests/capture/view.test.ts: 279 files, 1652 passed, 3 skipped. `npx tsc --noEmit -p .` 0 on RED and on CURE.
+- THE LEAD'S TWO CONDITIONS (sc190): (1) absent lines move no picture: held by light-more.test.ts, its second test, and by light-layers.test.ts; (2) the cost of the added laying: the floors builder's to read beside his three columns; NOT READ yet.
+- NOT RUN: the whole test list, the build, a ride, a still.
+- MANIFEST: src/data/MANIFEST.json not moved. STORED RIDES: none moved, none stored. PICTURES: none moved: no light of main has `more` yet.
+- WHAT A PLAYER SEES, once the light's owner answers `more`: a body or a prop near a burning weapon is brighter in the weapon's colour.
+
+## O1282: THE IPAD WINDOW (written Dec 10, 2026, 6:17 PM MT)
+
+- MEASURED: `node src/scenes/level/dev/mark-edges-cost.mjs --of line --built --window ipad --ride judged/la1-5-none-seed-20261203-ipad.json`, exit 0: from the tick 14578, 365 steps (346 timed); draw calls most 203 / 203, most more on a step 0; the edges' parts most 41 on 86 steps; a picture's median 857.042 / 857.297 ms, 95th 1000.753 / 1015.78, worst 1189.357 / 1166.404; px differ on 5 of 19 steps read (most 514). out/work/scene/line/COST-ipad.json (scratch).
+- LEFT: phoneUpright, phoneSideways, a real card.
+
+## O2752 LENT TO THE TOOLS' BUILDER; A RED AT THE JOIN THAT IS NOT THE SCENE'S (written Dec 10, 2026, 6:17 PM MT)
+
+- O2752, by the keeper's ask of 5:52 PM MT: the cure lent at 5:56 PM MT with src/scenes/level/standins.ts, tests/scenes/level/fallbacks.test.ts and, at 6:00 PM MT, src/scenes/level/STAND-INS.md. His head, STATED by his mail of 6:03 PM MT: bf21c2ed8a359e281612b6d5951b6975520c7ce1 on agent/tools-o2752, over floor reader 6's 52280c0747f1b1a62ab353a62211bc792056881b; 25 files, 216 passed, tsc 0. READ by me: the diff of my three files. Named to the lead at 6:16 PM MT.
+- The other 16 rows of the keeper's rev 266 are kept; none is a test's for a seat over main (said to the keeper at 5:56 PM MT).
+- THE JOIN'S RED (the landing builder's mail of 6:13 PM MT): tests/world/bodies/big/carried-death-scene.test.ts l.150 and death-in-opening.test.ts l.260. MEASURED on this line: the two files, 102 passed. STATED from main caf5e0f3 by `git show`: src/world/bodies/big/big.ts l.632 (blowMoment reads `diedIn`), src/contracts/world.ts l.420 to l.431 (the clause the scene lays by, model.ts l.4371). PICK: no cure of mine; the tests' owner's. My undo, on the lead's word alone: the block at model.ts l.4371.
+
 ## O2857: THE CHAIN OF SNAG THE CHAIN IS LISTED (my own pick of row, rule 24 (6); the effects' painter's ask of 5:22 PM MT; written Dec 10, 2026, 5:47 PM MT)
 
 Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over ccd498f8fc12124424edb8d2220d8dd20a4f56b0. Main reads caf5e0f39584da7758476ae93e2bed3e05424660, not merged (sc186).

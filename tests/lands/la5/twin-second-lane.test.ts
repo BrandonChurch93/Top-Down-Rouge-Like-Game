@@ -36,9 +36,14 @@
 //
 // Held on that fight: the clauses below, one a test, and then every clause of the card (boss-cards.ts), which
 // a fight ridden another way must hold as well.
+// A LANE IS READ ALONG ITS AIM (boss-cards.ts, laneRun; tests/lands/la5/lane-run.test.ts): a lane a pillar cut
+// shorter than it is wide and no shorter than the front that hurts is told and run (the lead's ruling of Dec 6,
+// 2026, 9:35 PM MT, tests/sim/boss/charge-short-lane.test.ts), and its two ends are its box's along its half
+// vector. (This file read a lane as the capsule that lies in its box until Dec 11, 2026, which lies across a box
+// so short: the enemies' builder's finding on his head 60c9dc4c, where the steered ride met such a second lane.)
 // NOT HELD HERE: the look and the sound of anything; a hit taken by the rider; the way-out check of the
-// second lane (the frame's own tests, tests/sim/boss/); a second lane a solid cuts under the front
-// (tests/sim/boss/charge-short-lane.test.ts, the bosses' builder's).
+// second lane (the frame's own tests, tests/sim/boss/); a second lane a solid cuts under the front, which is
+// not told at all (tests/sim/boss/charge-short-lane.test.ts, the bosses' builder's).
 // No number of the game is typed: the times are the card's cells and the kit's, the pace and the run's length
 // the kit's, the radii the settings'. The numbers of this file are its own: places of a list, a share of the
 // ring's radius the rider keeps to, and the arithmetic's width.
@@ -49,10 +54,10 @@ import { kitOf } from '../../../src/sim/boss/kit';
 import { ticksOf } from '../../../src/sim/index';
 import type { Fight, Mark } from './boss-watch';
 import {
-  ETTIN, FIRST_LOOP, LAND, T, bearingOf, bossCardsSteered, capsule, cardPlace, castsOf, deg, dist, lengthOf, laneLine, num, reachOf, rowsOf, tockAt,
+  ETTIN, FIRST_LOOP, LAND, T, bossCardsSteered, cardPlace, castsOf, deg, dist, lengthOf, laneRun, num, rowsOf, tockAt,
   turn, whole,
 } from './boss-cards';
-import type { Cast, Clause, Row } from './boss-cards';
+import type { Cast, Clause, Line, Row } from './boss-cards';
 import { RIDE_LIMIT_MS, STAND, landData } from './ride';
 import type { Steer } from './ride';
 
@@ -116,17 +121,15 @@ function steer(place: number): Steer {
     const h = state.hazards.find((x) => x.ownerId === e.id && x.card === code && x.phase !== 'spent');
     if (h) {
       if (lane?.id !== h.id) {
-        const s = laneLine(h.shape);
+        // The lane along its aim, however short a pillar cut it (boss-cards.ts, laneRun).
+        const s = laneRun(h.shape);
         if (!s) return STAND;
-        const long = Math.hypot(s.x1 - s.x0, s.y1 - s.y0);
-        if (!(long > 0)) return STAND;
-        const ux = (s.x1 - s.x0) / long;
-        const uy = (s.y1 - s.y0) / long;
-        const off = (me.x - s.x0) * -uy + (me.y - s.y0) * ux;
+        const [ux, uy] = [s.u.x, s.u.y];
+        const off = (me.x - s.from.x) * -uy + (me.y - s.from.y) * ux;
         const loop = Number((f.own as { loop?: unknown }).loop);
         const second = lane !== null && lane.loop === loop;
         if (second) seen += 1;
-        lane = { id: h.id, x0: s.x0, y0: s.y0, ux, uy, r: s.r, side: off >= 0 ? 1 : -1, loop, second };
+        lane = { id: h.id, x0: s.from.x, y0: s.from.y, ux, uy, r: s.wide / 2, side: off >= 0 ? 1 : -1, loop, second };
       }
       const off = (me.x - lane.x0) * -lane.uy + (me.y - lane.y0) * lane.ux;
       // In the lane, or nearer its edge than his own width: out of it, to the side he is on.
@@ -147,27 +150,37 @@ function steer(place: number): Steer {
 const lanesOf = (c: Cast): Mark[] => c.marks.filter((m) => m.kind === 'lane').sort((a, b) => a.at - b.at);
 
 /**
- * How far short of the ring's wall a lane's run ends: the body's front at the run's end (the lane is as wide
- * as the body, l.260, and its far round end is the body's middle there) from the wall, along the lane.
+ * A lane of the card along its aim, however short a pillar cut it (boss-cards.ts, laneRun: a lane shorter than
+ * it is wide is a lane all the same, tests/sim/boss/charge-short-lane.test.ts).
  */
+function laneOf(m: Mark): Line {
+  const l = laneRun(m.shape);
+  if (!l) throw new Error(`${m.attack}: a ${m.shape.kind} with no way, no lane`);
+  return l;
+}
+/** A lane's far end: where the body's front stands at the run's end. */
+const farOf = (l: Line): Vec => ({ x: l.from.x + l.u.x * l.long, y: l.from.y + l.u.y * l.long });
+/**
+ * Where the body's middle stands at a run's end: the lane is as wide as the body (l.260) and begins at the
+ * body's front (l.153), so the middle is half the lane's width short of the lane's far end.
+ */
+const restOf = (l: Line): Vec => ({ x: l.from.x + l.u.x * (l.long - l.wide / 2), y: l.from.y + l.u.y * (l.long - l.wide / 2) });
+
+/** How far short of the ring's wall a lane's run ends: the body's front at the run's end, from the wall. */
 function shortOf(f: Fight, m: Mark): number {
-  const s = capsule(m);
-  const long = reachOf(s);
-  const front = { x: s.x1 + ((s.x1 - s.x0) / long) * s.r, y: s.y1 + ((s.y1 - s.y0) / long) * s.r };
-  return f.ring!.r - dist(front, f.ring!);
+  return f.ring!.r - dist(farOf(laneOf(m)), f.ring!);
 }
 
 /** The arithmetic's width for a place the sim reached by sixty strides: wider than one stride's. */
 const NEAR = 1e-3;
 
 /**
- * True where a lane's run stopped short: the lane is the card's whole run long (from the body's front, its
- * own width from the Ettin's middle, to the body's middle at the run's end). A shorter lane was cut by the
- * ring's wall or by a pillar in the ring, and its run reached the wall (BALANCE-feel.md l.326).
+ * True where a lane's run stopped short: the lane is the card's whole run long (from the body's front to the
+ * body's front at the run's end). A shorter lane was cut by the ring's wall or by a pillar in the ring, and
+ * its run reached the wall (BALANCE-feel.md l.326).
  */
 function stopsShort(m: Mark): boolean {
-  const s = capsule(m);
-  return reachOf(s) + 2 * s.r > kit().breaker.charge.lengthL - NEAR;
+  return laneOf(m).long > kit().breaker.charge.lengthL - NEAR;
 }
 
 /** The casts of the fight that were played out with no Freeze on their clocks, each with its lanes. */
@@ -211,15 +224,16 @@ const more: Clause[] = [
         expect(c.strikes.length, `the cast of tick ${c.first.at}: its runs`).toBe(2);
         expect(b.at, 'the tick the second lane first stands: the end of the first run').toBe(c.strikes[0]!.until);
         expect(c.tells[1]?.since, 'the second tell begins on that tick').toBe(b.at);
-        // Where the Ettin stopped: the far end of the first lane, where its middle stands on that tick.
-        expect(dist(b.boss, { x: capsule(a).x1, y: capsule(a).y1 }), 'the Ettin\'s place on that tick, from the first lane\'s end').toBeLessThanOrEqual(NEAR);
-        // From its body's front (l.153), as wide as the body (l.260): the lane's near round end stands its own width from the Ettin's middle.
-        const s = capsule(b);
-        expect(dist(b.boss, { x: s.x0, y: s.y0 }), 'the second lane\'s near end from the Ettin\'s middle').toBeCloseTo(2 * s.r, 6);
-        expect(s.r, 'the second lane is as wide as the first').toBeCloseTo(capsule(a).r, 6);
+        // Where the Ettin stopped: the end of the first lane's run, where its middle stands on that tick.
+        expect(dist(b.boss, restOf(laneOf(a))), 'the Ettin\'s place on that tick, from the first lane\'s end').toBeLessThanOrEqual(NEAR);
+        // From its body's front (l.153), as wide as the body (l.260): the lane begins half its own width from the
+        // Ettin's middle, along its aim, however short a pillar cut it.
+        const s = laneOf(b);
+        expect(dist(b.boss, s.from), 'the second lane\'s near end from the Ettin\'s middle').toBeCloseTo(s.wide / 2, 6);
+        expect(s.wide, 'the second lane is as wide as the first').toBeCloseTo(laneOf(a).wide, 6);
         // Aimed at the rider then: along the line from the Ettin's middle to the rider's on that tick.
         const aimed = deg(Math.atan2(b.rider.y - b.boss.y, b.rider.x - b.boss.x));
-        expect(Math.abs(turn(aimed, bearingOf(s))), 'the second lane\'s bearing off the rider\'s on that tick, in degrees').toBeLessThanOrEqual(NEAR);
+        expect(Math.abs(turn(aimed, s.bearing)), 'the second lane\'s bearing off the rider\'s on that tick, in degrees').toBeLessThanOrEqual(NEAR);
       }
     },
   },
@@ -251,13 +265,12 @@ const more: Clause[] = [
         const way = dist(from.boss, to.boss);
         expect(way, 'the way of the second run').toBeLessThanOrEqual(lengthOf(run) * stride + NEAR);
         expect(way, 'the way of the second run').toBeGreaterThan((lengthOf(run) - 1) * stride - NEAR);
-        const s = capsule(lanes[1]!);
-        expect(dist(to.boss, { x: s.x1, y: s.y1 }), 'the Ettin\'s place at the second run\'s end, from the lane\'s far end').toBeLessThanOrEqual(NEAR);
+        expect(dist(to.boss, restOf(laneOf(lanes[1]!))), 'the Ettin\'s place at the second run\'s end, from the lane\'s far end').toBeLessThanOrEqual(NEAR);
       }
     },
   },
   {
-    name: 'O2496, l.296: a second run that reaches the wall ends in the open Wall Stun in the skid\'s place, any other in the skid; the steered ride shows both',
+    name: 'O2496, l.296: a second run that reaches the wall ends in the open Wall Stun in the skid\'s place, any other in the skid; the steered ride shows a second run, and each end where it shows it',
     hold: (f) => {
       const seen = { wall: 0, skid: 0 };
       for (const { c, lanes } of twoLaned(f)) {
@@ -269,8 +282,13 @@ const more: Clause[] = [
         ).toEqual(short ? [skid(), false] : [wallStun(), true]);
         seen[short ? 'skid' : 'wall'] += 1;
       }
-      expect(seen.wall, 'the second runs of the ride that ended at the wall').toBeGreaterThan(0);
-      expect(seen.skid, 'the second runs of the ride that ended short of it').toBeGreaterThan(0);
+      // What the ride shows is the ride's, not the card's: with the view turned (`field_zoom_start` 0.83) over
+      // the enemies builder's line f6d80445 the steer met no wall on a second run, and the rule above stood on
+      // every run it did show (floor reader 5's count of Dec 11, 2026, 9:45 AM MT, STATED to this file). So the
+      // ride is asked for a second run at all, and each end is held where the ride shows it. Each end by
+      // itself, whatever a ride shows, is tests/sim/boss/twin.test.ts: "a second run that stops short of the
+      // wall ends in the skid" and "a second run that reaches the wall ends in the Wall Stun in the skid's place".
+      expect(seen.wall + seen.skid, 'the second runs of the ride, at the wall or short of it').toBeGreaterThan(0);
       console.log(`${f.level}, ${f.body}, Twin Avalanche: ${twins(f).length} casts played out, ${twoLaned(f).length} with a second lane; second runs into the wall ${seen.wall}, into the skid ${seen.skid}`);
     },
   },

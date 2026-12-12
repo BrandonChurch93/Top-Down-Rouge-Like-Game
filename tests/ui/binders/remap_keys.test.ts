@@ -6,7 +6,7 @@ import { planTable, strings } from '../../../src/data/index';
 import rules from '../../../src/data/ui/rules.json';
 import { kids, named } from '../../../src/ui/bind';
 import type { BindContext } from '../../../src/ui/bind';
-import { BIND, BUILT, CONTROL, DEVICES, RESET, bind, capFor, deviceOn, heard, keysOn, press, promptsOn, rowsOn, screens, slotControl, viewOf, viewOn } from '../../../src/ui/binders/remap_keys';
+import { BIND, BUILT, CONTROL, DEVICES, FIXED, RESET, bind, capFor, deviceOn, heard, keysOn, press, promptsOn, rowsOn, screens, slotControl, viewOf, viewOn } from '../../../src/ui/binders/remap_keys';
 import type { Keys, RemapView } from '../../../src/ui/binders/remap_keys';
 import { layClear } from '../../../src/ui/binders/g2/prompt-clear';
 import { BINDERS } from '../../../src/ui/bound';
@@ -14,8 +14,9 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
-import { carried, g2Patience, laid as built, pressable, ruled, sayings, unanswered, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
+import { carried, g2Patience, laid as built, pressable, ruled, sayings, unanswered, uncontrolled as bare, G2_READS_FILES_MS } from './g2-kit';
 import type { Carried } from './g2-kit';
+import { fixedOn, unfixed } from './remap-fixed';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -25,6 +26,8 @@ const PLANNED = carried('remap_keys').filter((c) => !c.moment.endsWith(BUILT));
 /** Of the build's files, the twins of the planning's moments. The build's moments by what is attached (the keyboard's list with the two tabs, a controller's list alone) stand in four families and are held by ./remap-tabs.test.ts. */
 const OURS = built('remap_keys').filter((c) => PLANNED.some((p) => `${p.moment}${BUILT}` === c.moment));
 const [KEYBOARD, CONTROLLER] = DEVICES;
+/** A bound tree without the binder's controls and without the switch it lays on a fixed binding's slot (./remap-fixed). */
+const uncontrolled = (elements: LayoutElement[]): LayoutElement[] => unfixed(bare(elements));
 function suite(title: string, FILES: Carried[]): void {
 const sibling = (of: Carried) => (moment: string): LayoutFile | null => FILES.find((c) => c.moment === moment && c.family === of.family && c.size === of.size)?.file ?? null;
 /** A file bound as the road binds it: a copy of its elements, the view given, its siblings at hand. */
@@ -83,6 +86,26 @@ describe(title, () => {
     }
   });
 
+  it('a slot that shows a fixed binding is switched off and opens no prompt, on every list; every other slot is as composed; the keyboard\'s list at rest shows one, the controller\'s none', () => {
+    for (const c of FILES) {
+      const view = viewOn(c.file.elements);
+      for (const elements of [shown(c), shown(c, view)]) {
+        for (const { action, slots } of rowsOn(elements)) slots.forEach((slot, i) => {
+          const was = rowsOn(c.file.elements).find((r) => r.action === action)!.slots[i]!;
+          expect(slot.off === true, `${c.name} ${action} ${i}`).toBe(fixedOn(elements, action, i) || was.off === true);
+          if (fixedOn(elements, action, i)) expect(press({ ...view, listening: null }, slotControl(action, i)), `${c.name} ${action} ${i}`).toBeNull();
+        });
+        const live = pressable(c.file, elements);
+        for (const { action, slots } of rowsOn(elements)) slots.forEach((_, i) => { if (fixedOn(elements, action, i)) expect(live, `${c.name} ${action} ${i}`).not.toContain(slotControl(action, i)); });
+      }
+    }
+    for (const c of FILES.filter((x) => atRest(x) && x === baseOf(x))) {
+      const fixed = rowsOn(c.file.elements).flatMap((r) => r.slots.filter((_, i) => fixedOn(c.file.elements, r.action, i)));
+      expect(fixed.length, c.name).toBe(FIXED[deviceOn(c.file.elements)].length);
+    }
+    expect(FILES.some((c) => deviceOn(c.file.elements) === KEYBOARD && atRest(c)), 'a keyboard\'s list at rest').toBe(true);
+  });
+
   it('the view read off a file, laid on that file, gives the file; laid on the device\'s list at rest, gives its words, its caps and its prompt', () => {
     for (const c of FILES) {
       const view = viewOn(c.file.elements);
@@ -123,6 +146,8 @@ describe(title, () => {
       for (const { action, slots } of rowsOn(c.file.elements)) {
         slots.forEach((_, i) => {
           const step = press(rest, slotControl(action, i));
+          // A fixed binding is no slot: it opens no prompt (its own test above).
+          if (fixedOn(c.file.elements, action, i)) { expect(step, `${c.name} ${action}`).toBeNull(); return; }
           expect(step?.kind, `${c.name} ${action}`).toBe('stay');
           const view = step!.view;
           expect(view.listening, action).toEqual({ action, slot: i });
@@ -174,6 +199,7 @@ describe(title, () => {
       expect(heard(rest, all[0]!), c.name).toBeNull();
       for (const [action, held] of Object.entries(keys)) {
         held.forEach((own, i) => {
+          if (fixedOn(c.file.elements, action, i)) return;
           const view = press(rest, slotControl(action, i))!.view;
           for (const key of all) {
             const step = heard(view, key);

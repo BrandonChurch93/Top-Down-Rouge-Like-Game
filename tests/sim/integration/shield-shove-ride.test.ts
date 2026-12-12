@@ -296,7 +296,7 @@ describe.each(RIDES)(`the Shield Shoves of ${ID} beside a knight who $how, seed 
     return Math.acos(Math.max(-ONCE, Math.min(ONCE, (x * r.dir[NONE] + y * r.dir[ONCE]) / hypot(x, y))));
   };
 
-  it('the ride is whole: Shield Shoves were met from their first step, by a regular of the plain tier alone and the one body the roster names, some to their strike, to their recovery and out of it alive; a shape was seen; and a body began a second one', () => {
+  it('the ride is whole: Shield Shoves were met from their first step, by a regular of the plain tier alone and the one body the roster names, some to their strike, to their recovery and out of it alive; and a shape was seen', () => {
     expect(run.steps).toBe(WATCH);
     expect(shoves.length).toBeGreaterThan(NONE);
     expect(shoves.filter((c) => c.rows[NONE]!.st !== 'tell' || c.rows[NONE]!.tick !== c.rows[NONE]!.since).map((c) => c.id)).toEqual([]);
@@ -307,7 +307,11 @@ describe.each(RIDES)(`the Shield Shoves of ${ID} beside a knight who $how, seed 
     expect(recovered.length).toBeGreaterThan(NONE);
     expect(out.length).toBeGreaterThan(NONE);
     expect(struck.some((c) => of(c, 'strike').some((r) => r.laid.length > NONE))).toBe(true);
-    expect(again.length).toBeGreaterThan(NONE);
+    // (A body's second Shield Shove inside the watch is the ride's luck: it is printed below and asked as no
+    // rule of these rides. The count is asked of a stage built to meet it, in the sibling
+    // shield-shove-again-ride.test.ts (the lead's order ct104 of Dec 11, 2026, 12:24 PM MT; row O3183):
+    // the clause that stood at this file's foot and counted them over the rides together is taken out
+    // with it, Dec 11, 2026.)
     expect(apart.length).toBeGreaterThan(NONE);
     /** The Shield Shoves whose body stood on another place on some step of a state than on the step before it. */
     const moved = (st: string): number => shoves.filter((c) => c.rows.some((r, i) => i > NONE && r.st === st && (r.pos[NONE] !== c.rows[i - ONCE]!.pos[NONE] || r.pos[ONCE] !== c.rows[i - ONCE]!.pos[ONCE]))).length;

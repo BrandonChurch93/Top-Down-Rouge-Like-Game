@@ -35,6 +35,8 @@ import { carried, G2_READS_FILES_MS } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 type Lay = (pane: LayoutElement, card: HandCard, pad: number) => void;
+/** The hand told the place of the open choice (the lead's cm192; ./hand-pane.test.ts, its head), read by cast so that this file compiles before the hand takes it. */
+const handOpen = handPane as unknown as (elements: LayoutElement[], cards: readonly (HandCard | undefined)[], lay: Lay, open?: number | null) => LayoutElement | null;
 
 /** The time each walk below may take, in ms: each reads every carried file of two screens; none rides the loop. */
 const READS_WHOLES_MS = G2_READS_FILES_MS;
@@ -191,6 +193,55 @@ describe('the choice a file lays a second time, whole beside its list, is handed
       const { lay, calls } = recorder();
       const out = handPane(elements, cardsFor(rows.length - 1), lay);
       if (out !== null || calls.length !== 0 || JSON.stringify(elements) !== before) found.push(of.name);
+    }
+    expect(found, found.join('\n')).toEqual([]);
+  }, READS_WHOLES_MS);
+  it('told the place of the open choice, that row of the list takes the whole choice\'s rim and the row that wore it wears none, the whole choice keeps its own, and it is laid with the open row\'s card; no other thing is laid to take its press', () => {
+    const found: string[] = [];
+    const halves = twoHalves();
+    expect(halves.length).toBeGreaterThan(0);
+    for (const of of halves) {
+      const count = left(of, null).list.length;
+      for (let lies = 0; lies < count; lies++) for (let at = 0; at < count; at++) {
+        const { elements, whole, list } = left(of, lies);
+        const rim = whole.state!;
+        const was = list.map((row) => row.state);
+        const size = elements.length;
+        const cards = cardsFor(count);
+        const { lay, calls } = recorder();
+        const out = handOpen(elements, cards, lay, at);
+        const where = `${of.name}, the rim on row ${lies}, row ${at} open`;
+        if (calls.length !== 1 || calls[0]!.pane !== whole || calls[0]!.card !== cards[at]) { found.push(`${where}: laid ${calls.length} times, the whole choice ${calls[0]?.pane === whole}, the card of row ${calls[0] === undefined ? -1 : cards.indexOf(calls[0].card)}`); continue; }
+        if (out !== whole || whole.hidden === true || whole.state !== rim) found.push(`${where}: the whole choice does not come back, shown, in its rim`);
+        list.forEach((row, i) => {
+          const due = i === at ? rim : was[i] === rim ? undefined : was[i];
+          if (row.state !== due) found.push(`${where}: row ${i} wears ${row.state}, due ${due}`);
+        });
+        // The whole choice is a row of the file: it takes a press as one, and nothing is laid beside it.
+        if (elements.length !== size) found.push(`${where}: ${elements.length - size} more things are laid`);
+      }
+    }
+    expect(found, found.join('\n')).toEqual([]);
+  }, READS_WHOLES_MS);
+
+  it('told a place that holds no card of the hand, or none, the rim stands where the binder left it and the card of its row is laid', () => {
+    const found: string[] = [];
+    const halves = twoHalves();
+    expect(halves.length).toBeGreaterThan(0);
+    for (const of of halves) {
+      const count = left(of, null).list.length;
+      const short = count - 1;
+      for (const open of [undefined, null, short, count]) {
+        const { elements, whole, list } = left(of, 0);
+        list[short]!.hidden = true;
+        const was = list.map((row) => row.state);
+        const cards = cardsFor(short);
+        const { lay, calls } = recorder();
+        handOpen(elements, cards, lay, open);
+        const where = `${of.name}, ${short} dealt, told ${open}`;
+        if (calls.length !== 1 || calls[0]!.pane !== whole || calls[0]!.card !== cards[0]) found.push(`${where}: laid ${calls.length} times, the card of row ${calls[0] === undefined ? -1 : cards.indexOf(calls[0].card)}`);
+        if (list.some((row, i) => row.state !== was[i])) found.push(`${where}: a row's state was changed`);
+      }
     }
     expect(found, found.join('\n')).toEqual([]);
   }, READS_WHOLES_MS);

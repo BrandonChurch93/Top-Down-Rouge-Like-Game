@@ -1,0 +1,28 @@
+KIT 157: row (w)'s clause for a name with no tail turned to the words of the lead's rule of Dec 6, 2026, 1:50 AM MT ("the capitals' and figures' height middle on the face's middle within 2 px": the two clear heights no more than 4 rows apart), by his YES of Dec 11, 2026, 3:39 AM MT (kt69). THE RED BEFORE THE ROW IS SET HELD.
+`npx vitest run tests/world/kit/ui_kit.lot_O1921.test.ts tests/world/kit/ui_kit.lay_middle.test.ts`, 4:02:47 to 4:04:35 AM MT, Dec 11, 2026, on a503610d6b7f0831f0811c84f9ae9342f459c4ce with tests/world/kit/lay_measure.mjs alone edited in the working tree (the clause turned; the commit after a503610d holds that edit). Nothing else ran beside it.
+1 failed, 10 passed: the one is the expected fail "O1921 holds at Text 125", red by "Expect test to fail": every one of its 22 cells holds with the turned clause. The cure is OPEN = false in tests/world/kit/ui_kit.lot_O1921.test.ts.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ✓ tests/world/kit/ui_kit.lay_middle.test.ts (6 tests) 268ms
+ ❯ tests/world/kit/ui_kit.lot_O1921.test.ts (5 tests | 1 failed) 105160ms
+   ❯ row O1921: the chest's name ribbon at Text 125, by the measure of row (w), on the painted still (5)
+     ✓ row (w) names cells at the page's own Text size, and the layouts of Text 125 hold a ribbon in the four windows 3ms
+     ✓ O1921 is measured at Text 125 in its 22 cells: the chest's name plate high enough for its name (the lead's row of 8:40 AM; the sixth reader's C30 and P30) 1ms
+     × O1921 holds at Text 125: 2 rows of the lit flat face clear over the capital and as many under a tail's room: in every cell. TODAY: 3 of the 22 cells do not hold, each the one-item chest's name, which hangs no tail, off its face's middle: on the iPad (3 rows apart) and on the two phones (4 and 4). Since KIT 155 (the tall ribbon 250 rows high for 230) the face is high enough in every cell and every name asked a tail's room keeps 4 rows and more under it and 12 and more over the capital: the plain test below 2ms
+     ✓ O1921, the plate at Text 125: in no cell the face is too low for its word, every name asked a tail's room keeps its rows over the capital and under the room, and a cell that does not hold is a name with no tail on a face that is high enough 1ms
+     ✓ the folder the stills were drawn into is gone when the rows are measured 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lot_O1921.test.ts > row O1921: the chest's name ribbon at Text 125, by the measure of row (w), on the painted still > O1921 holds at Text 125: 2 rows of the lit flat face clear over the capital and as many under a tail's room: in every cell. TODAY: 3 of the 22 cells do not hold, each the one-item chest's name, which hangs no tail, off its face's middle: on the iPad (3 rows apart) and on the two phones (4 and 4). Since KIT 155 (the tall ribbon 250 rows high for 230) the face is high enough in every cell and every name asked a tail's room keeps 4 rows and more under it and 12 and more over the capital: the plain test below
+Error: Expect test to fail
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 10 passed (11)
+   Start at  11:02:49
+   Duration  105.85s (tests 99%, import 1%)
+

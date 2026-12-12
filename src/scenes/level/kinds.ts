@@ -62,6 +62,15 @@ export function litColour(colour: number, light: number): number {
   return (r << 16) | (g << 8) | b;
 }
 
+/** One colour and another together, channel by channel, each held at full, as an added laying over a flat one gives: nought changes nothing. */
+export function litPlus(colour: number, more: number): number {
+  if (more === 0) return colour;
+  const r = Math.min(255, ((colour >>> 16) & 255) + ((more >>> 16) & 255));
+  const g = Math.min(255, ((colour >>> 8) & 255) + ((more >>> 8) & 255));
+  const b = Math.min(255, (colour & 255) + (more & 255));
+  return (r << 16) | (g << 8) | b;
+}
+
 /** Yes or no facts of a thing, as bits of `flags`. */
 export const FLAG = {
   /** A body hit a moment ago. */
@@ -142,8 +151,9 @@ export interface DrawItem {
   /**
    * kind enemy: the way the body moves on the ground in this step (O2633, the giants painter's ask; the
    * lead's ruling of Dec 10, 2026, 2:14 PM MT), in radians as `angle` is: nought to the right, a quarter turn
-   * down the screen, not mirrored by `facing`. `undefined` while it stands, on a dead body and on every other
-   * kind. Read from the step `facing` is reckoned from (bodies.ts, `moves`: Enemy.vel), so it stands on a
+   * down the screen, not mirrored by `facing`. `undefined` while it stands and on every other kind. ON A DEAD
+   * BODY (the lead's sc192 of Dec 10, 2026, 7:20 PM MT): the word its living item said at the last tick the
+   * scene saw it alive, `undefined` where that item said none. Read from the step `facing` is reckoned from (bodies.ts, `moves`: Enemy.vel), so it stands on a
    * step an act carries the body as on one it walks, and it is not the way it is told to face.
    * PICK (the name; the contract's word is not written yet): `moveAngle`. To undo: rename it here, in
    * model.ts and in tests/scenes/level/move-way.test.ts (WORD).
@@ -396,8 +406,13 @@ export interface DrawItem {
    * of any paint moves" (a wall's picture hides the paint past the bound; the line is listed over the walls
    * and nothing hid it). The contract's clause for it: world.ts, over `line` (the contract's builder's
    * 479bae98: the second listing may carry the map's walls as more boxes that the first does not).
-   * Undefined: on a first listing, on every other kind, and on a line no wall of the map reaches. No `ring`
-   * and no `wedges` are said: the rest of that word (kit/REQUESTS.md R95) is not filled by the scene yet.
+   * ON BOTH LISTINGS: `ring`, a locked ring's fence that the grown mark passes (model.ts, fenceOf); the box
+   * of every wall of the clip, as the rules hold it, that reaches the grown mark, on a mark of any shape,
+   * with the hazard's clip or without (OWED O3080; model.ts, wallsOf); and with them, on a round mark, a
+   * ring or a sector whose hazard carries the walls' clip (kit/REQUESTS.md R128; model.ts, shadowOf):
+   * `wedges`, the walls' shadow of the grown mark in few wedges (wall-clip.ts, wallShadow). The line
+   * carries the map's walls after the first's boxes.
+   * Undefined: where none of these cuts, and on every other kind.
    * The object and its list are the model's own, used again at the next picture: read, never kept.
    */
   paintCut: WorldItem['paintCut'];
@@ -535,6 +550,12 @@ export interface DrawItem {
    */
   from: { readonly x: number; readonly y: number } | undefined;
   flown: number | undefined;
+  /**
+   * kind shot (src/contracts/world.ts, WorldItem.by; the lead's ct86 of Dec 10, 2026, 10:04 PM MT): whose
+   * missile it is, the word its shooter's own item of the kind enemy says in `look`. Undefined where the
+   * rules name no shooter, where the scene never saw a body of that id, and on every other kind; never ''.
+   */
+  by: string | undefined;
   /**
    * kinds shot and hazard (src/contracts/world.ts, WorldItem.boltPath; bolt-paths.ts): the middle line of a
    * bolt the rules lay as several pieces (src/sim/contract/types.ts, Hazard.pieceOf), x then y in L: the
@@ -714,7 +735,7 @@ export function blankItem(): DrawItem {
     speed: undefined, moveAngle: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined, thinIn: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, diedIn: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, entryForm: undefined, strikeBeat: undefined, heldSince: undefined, heldUntil: undefined, path: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, by: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, entryForm: undefined, strikeBeat: undefined, heldSince: undefined, heldUntil: undefined, path: undefined,
   };
 }
 
