@@ -1,5 +1,23 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 3:23 AM MT, Dec 12: lots UE, UF and UC back; lots UH and UI dealt; row O3332's red measured by its owner; picks 1066 to 1070; rev 309 NOT DONE
+
+- BACK since 3:16 AM (each saved whole under /tmp/o, STATED by its sender unless said):
+  - the bosses' builder, 3:16 AM: row O3143 handed in, 815ef2e977ba19eb83f1b1d3f7f49311a6eeb827 on `agent/boss_builder-o3143`, with 037dbd3e (row O3219) joined in.
+  - floor reader 8, 3:17 AM: LOT TQ part 1, forty rows on plain main (his list of 75 lines, md5 52a7afdb, not the common 12): NOT UNDER MAIN 34; WAITS 3; NO TEST OF MAIN 2; CLOSE CANDIDATE 1 (row O2862, left to the lead's word).
+  - the riders' builder, 3:17 AM: on 5403845b `tests/lands/la6` 21 passed.
+  - the boss roles' builder, 3:16 AM: Level 1 of Land 1 holds two fights; a new save's Level 1 meets one of the seven sounds' owners, the Giant Boar Raider.
+  - floor reader 5, 3:20 AM: LOT UE: six files each alone on plain main e6621f0f, 207 passed, 0 failed, 4 expected fail of 211 (his own ten sparse lines, md5 1755a151); row O2718 held, its expected fail still fails on main; row O2768 a close candidate, marked, the lead's; row O2252's `judged-set` 89 of 89; the fifteen candidates of LOT TP a line each (marked 5, not marked 10; by name in a green test 8). At 3:22 AM a third sheet of LOT TP: 49 shas by GitHub's compare, 47 not under main, 2 under (his fault named: the two were in his clone); twelve rows turn from NO TEST OF MAIN to NOT UNDER MAIN.
+  - the data's builder, 3:20 AM: LOT UF, a reading: his part done on all sixteen rows; row O1254 MET ON MAIN.
+  - floor reader 4, 3:20 AM: LOT UC, 130 rows under the lead: RULED SINCE 17; BUILT, WAITS A LANDING 23 (20 with every sha under main by GitHub's compare); WAITS HIS LOOK OR TRIAL 20; STILL ASKED 42; NAMES BRANDON 14; UNKNOWN 14 (all the lead's own to do).
+  - the bosses' builder, 3:21 AM: row O3332 RED on the real loop on LA1.1 and LA1.2 (three sounds asked on no tick of the entry); the sha follows; he has told the lead.
+- PICK 1066: no mark on row O3332 until a failing test holds it. Reason: a reading is no measure; the mark is the lead's.
+- PICK 1067: LOT UH to floor reader 4: the 55 rows of his sheet that ask a word of the lead, a pick on each by the lead's rule of the lots (pm268 (1)). Reason: a reading without a pick leaves the lead's column where it stood.
+- PICK 1068: LOT UI to floor reader 5: rides of the tests of the sixteen rows read as built and under main (sheet /tmp/LOT-UI-rows.txt, md5 294a525c). Reason: pm273, no row closes on a line NOT RUN.
+- PICK 1069: row O1254 closes at rev 309 (pm184: met on a test of main; its owner's reading and rides, and floor reader 5's ride of the third reader, 11 of 11 on main). Row O2194 closes at rev 309 (the lead's pm300; its head under main by floor reader 4's compare). Six stale "not main" cells are mended there: O732, O1054, O1476, O2013, O2194, O2416.
+- PICK 1070: row O3332 is laid at rev 309 with the red as its owner states it; marked only on the lead's word. Reason: he is told by the owner; a second line of mine adds nothing.
+- NOT DONE: rev 309 (its chain is being built from rev 308's; the cut of its mails is not yet set). NOT RUN by me: npm test, tsc, build. Nothing of `src/data` moved.
+
 ## 3:16 AM MT, Dec 12: rev 308 of OWED pushed and handed in (2284e211); the large mail of the lots sent; row O3332 numbered; lots TP, TY, TX (2), RL (2) and the scaffold's three back; lots UC to UG dealt; picks 1060 to 1065
 
 - REV 308 OF OWED: 2284e21146cf1000ef7526d58a0ded9355e46785 on `agent/phase2-map`, one commit over rev 307 f13ace95, `work/OWED.md` alone, pushed at 3:09 AM MT (MEASURED: `git ls-remote origin` before the push gave f13ace95 and main e6621f0f, after it 2284e211; the trailer check gave no empty line). Handed in to the lead by its full sha at 3:09 AM. MEASURED by the script on the store: 1,296 open rows of 3,304 ids (nothing 485, the lead 260, another owner 188, not owed 149, Brandon 122, the phase 92); 14 close, 29 new (O3276 to O3304), 2 move; marks of the first ten minutes 92 (54 by a line, 38 by my reading); 433 mails laid of 35 senders. The page: 28,107,051 B, 6,210 lines (MEASURED by stat and wc). npm test NOT RUN, tsc NOT RUN, build NOT RUN: the list alone. `src/data/MANIFEST.json` not moved. Free disk 11,305 MB (MEASURED by df at the push).
