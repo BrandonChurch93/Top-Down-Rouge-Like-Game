@@ -2294,3 +2294,36 @@ The rows were read in `work/OWED.md` at rev 303 (6fb3f5b7, through GitHub). The 
 - O720, O1448, O1433: taken out of the lot by the keeper's second mail (run by others on c8fa7029, STATED by him). Nothing of them run by me.
 - NOT RUN FOR THE TREE, the list for the landing builder and the lead: `tests/world/kit/ui_kit.title.test.ts`, `tests/ui/paint-title.test.ts`, `tests/world/rider/aura.test.ts`, `tests/world/rider/outline.test.ts`, `tests/world/effects/shots.test.ts` (l.249 alone), `tests/world/floors/raised.test.ts` (24 of its 29).
 - Free disk: 6175 MB before, 5986 MB lowest (main laid), 6162 MB after the way back to `agent/land-8-o2748`. NOT RUN: the whole `npm test`, tsc, a build, a replay; any file of O719, O720, O1448, O1433.
+
+## LOT HE of the keeper (his mail of 4:32 PM): floor reader 5's fourteen files at four view rows on c8fa7029's own src, a file a line (written 5:14 PM MT, Dec 11, 2026)
+
+Ordered by the keeper; K1's yes of 4:34 PM; floor reader 5's line for the turning (his mail of 4:37 PM). No cause read, no file mended. Every figure MEASURED on this seat, each file ALONE and niced, one after another, nothing beside (pgrep 0 before each row), every git under GIT_NO_LAZY_FETCH=1, no fetch, no call of GitHub's API.
+
+THE FOUR TREES, each named:
+- "c8fa7029 plain": main `c8fa7029d88c70e47457b27133c6221084672c38` laid detached and clean; the data's row `field_zoom_start` is stored at raw "0.75", value 0.75. 14 files, 4:35:07 PM to 4:45:12 PM, 605 s.
+- "c8fa7029 with field_zoom_start of src/data/settings.json turned to 0.67": the two keys `raw` and `value` of that one row and nothing else (the file's blob then 90752b2ae299b6b503c7a42d445872d3738fced1; main's is ddd3431b26526c368eff96c562504ef650b9426a). 14 files, 4:45:25 PM to 4:54:08 PM, 522 s.
+- the same turned to 0.83 (blob cb8415699f71800e55d9ba032d476c954bfef5a6). 14 files, 4:54:13 PM to 5:03:06 PM, 530 s.
+- the same turned to 1.00 (raw "1.00", value 1; blob ab763e8d332cea8de19f2b0353a4a1d572b17708). 14 files and `tests/sim/boss/six-rides.test.ts`, 5:03:13 PM to 5:13:30 PM, 617 s.
+After each turned row, before the next turning: the file put back from main, `git hash-object` equal to main's blob, `git status --no-renames` 0 lines; no run wrote a file into the tree. No file ended by a time limit ("timed out" stands in no log). The scratch change is the data builder's file: nothing of it was committed, branched or pushed.
+
+IN ALL: stored row 14 of 14 files exit 0 (287 tests: 283 passed, 4 skipped); 0.67: 5 files exit 0 (286 tests: 263 passed, 17 failed, 6 skipped); 0.83: 8 files exit 0 (287: 272 passed, 9 failed, 6 skipped); 1.00: 10 files exit 0 (289: 276 passed, 7 failed, 6 skipped).
+
+A file a line, as passed/failed/skipped at stored, 0.67, 0.83, 1.00; the O-numbers are the keeper's order (floor reader 5 confirms the order, not the numbers); "SAME" is against floor reader 5's figures at 0.67 and 0.83, which he rode over the old main's src; he has no figure at 1.00:
+- O3202 / `tests/sim/field/settle-held.test.ts` / 16/0/0; 15/1/0 at l.250; 16/0/0; 16/0/0 / SAME.
+- O3203 / `tests/sim/field/walls.test.ts` / 41/0/0; 40/1/0 at l.149; 41/0/0; 41/0/0 / SAME.
+- O3204 / `tests/sim/integration/bed-look.test.ts` / 6/0/0; 5/1/0 at l.103; 6/0/0; 6/0/0 / SAME.
+- O3205 / `tests/sim/rider/camera-foot-ease-clauses.test.ts` / 4/0/0; 1/3/0 at l.118, l.129, l.149; 4/0/0; 4/0/0 / SAME.
+- O3206 / `tests/sim/rider/camera-tray-windows.test.ts` / 106/0/0; 101/4/0 of 105 at l.193; 106/0/0; 108/0/0 of 108 / SAME.
+- O3207 / `tests/sim/rider/holed-ride.test.ts` / 5/0/0; 4/1/0 at l.243; 5/0/0; 5/0/0 / SAME.
+- O3208 / `tests/sim/rider/ridge-ride.test.ts` / 2/0/0; 1/1/0 at l.234; 2/0/0; 2/0/0 / SAME.
+- O3209 / `tests/sim/field/schedule-held.test.ts` / 11/0/0; 11/0/0; 10/1/0 at l.225; 10/1/0 at l.225 / SAME; red at 1.00 too.
+- O3210 / `tests/sim/integration/chest-lift-ride.test.ts` / 8/0/0; 8/0/0; 6/2/0 at l.249, l.268; 8/0/0 / SAME.
+- O3211 / `tests/sim/integration/director-words-ride.test.ts` / 2/0/0; 2/0/0; 1/1/0 at l.126; 2/0/0 / SAME.
+- O3212 / `tests/sim/integration/ring-walled-ride.test.ts` / 21/0/0; 21/0/0; 20/1/0 at l.134; 20/1/0 at l.134 / SAME; red at 1.00 too.
+- O3213 / `tests/sim/integration/run-clear.test.ts` / 16/0/4; 13/3/4 at l.78, l.91, l.99; 13/3/4 at the same three; 13/3/4 at the same three / SAME; red at 1.00 too.
+- O3214 / `tests/sim/integration/stored-rides.test.ts` / 2/0/0; 0/0/2; 0/0/2; 0/0/2, each turned row exit 0 with both tests skipped / TURNED: floor reader 5 had 1 of 2 failed at l.103 at 0.67 and at 0.83; on c8fa7029 nothing of the file fails and nothing of it runs at a turned row.
+- O3215 / `tests/sim/rider/camera-foot-ease.test.ts` / 43/0/0; 41/2/0 at l.229, l.248; 42/1/0 at l.292; 41/2/0 at l.292, l.341 / SAME; red at 1.00 too, with one line more (l.341).
+- O3177, beside / `tests/sim/boss/six-rides.test.ts` at 1.00 alone: 35 tests, 8 passed, 1 failed, 26 skipped, exit 1, 26 s; the failing line l.405, "rule 2 would have slid this ring: expected 0 to be greater than 0.000001". NOT RUN at the other rows by me.
+
+- Free disk: 6162 MB before, 5983 MB lowest (main laid), 6159 MB after the way back to `agent/land-8-o2748`. NOT RUN: the whole `npm test`, tsc, a build, a replay; `tests/data` and `tests/app` with the row turned (whether a check of the data's own hash goes red there is UNKNOWN).
+- TWO MAILS BESIDE, STATED by their writers, nothing run by me: the boss builder (4:54 PM) takes O3200 as right and cures it on `agent/boss_builder-o3200` (the calm of a shatter ends at the rise; ENEMIES-bosses.md l.196 as he quotes it, "starts its loop again from the first attack"); the contract builder (4:57 PM) exports `guardAnew` from `src/sim/contract` on head f507d2e0111078f821bf8861054270cfa059820d (`agent/contract-fresh-guard`, not on main), my two `guard` functions untouched; J2 (4:52 PM) changed `src/sim/boss/warlord-la4.ts` for O2379 at f74fc1d0d7071d39950ce880b24a9d7f4442ed0f on the lead's ruling, my `tests/sim/boss/warlord-la4.test.ts` untouched.
