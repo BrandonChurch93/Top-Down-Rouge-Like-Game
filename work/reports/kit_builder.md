@@ -5,6 +5,42 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 177: THE PEAK OF THE PICTURES' MEMORY MEASURED ON MY LINE AND ON MAIN (the lead's kt88 (3), the keeper's row O3342), AND WHAT THE KIT CAN STILL GIVE BACK (O3095); WORDS ALONE, NOTHING BUILT, NO PICTURE MADE (written Dec 12, 2026, 4:50 AM MT, clock read)
+
+THE LINE: `agent/world-kit-joins`, this file alone over e35382ff (KIT 176). Main under it: e6621f0f; none joined.
+
+HOW IT WAS MEASURED (4:44 AM MT, alone): the ledger's own `measure()` of `src/app/doorways/picture-memory.mjs`, called from a script in scratch, in memory, no file written: on the tree of e35382ff, and on main's `public/` (e6621f0f: its 436 files laid in scratch, each proved main's by its blob id; the page's record, the level table and the browser's own list are the same files on both). Main's committed ledger says the same figure in its own line (`# peak ... 293.2 MB`). MB is 1,000,000 bytes, as the ledger counts.
+
+| | main e6621f0f | my line e35382ff |
+|---|---:|---:|
+| the peak, the lands' side, of 300 | 293.2 | 290.1 |
+| the base | 82.6 | 80.6 |
+| the kept bytes of the let-go files | 19.3 | 19.6 |
+| the pictures marked over | 19.0 | 17.5 |
+| the pictures marked asked | 37.6 | 37.6 |
+| the page's own textures | 9.4 | 9.4 |
+| Land 1 at its heaviest level, LA1.10 | 125.3 | 125.3 |
+| the menus' side by rule (told, not judged) | 289.3 | 288.7 |
+
+WHICH WINDOW HOLDS THE PEAK: none alone. The peak is the lands' side and is the same sum in all four windows; no picture of that side is of one window. Where a window counts, the iPad is the heaviest: the menus' side by rule counts the iPad's two pictures of the Title (14.1 MB; the computer's 8.6, the phones' 8.1 and 8.2), and the played rows, of the tripwire of 290: the iPad 253.0 beside its land (127.7 at chest/chest_lands and LA1.10), 254.5 in the menus.
+
+31 PICTURES DIFFER between main and my line, all of public/assets/ui/kit. The largest given back: plinth 1.80, banner.save 1.38, button.danger.c.t1 1.20, header.plate 1.04, panel.parchment.frame 0.85. The largest added: the iPad's lettering of the Title 1.50, the three wells 1.22 each (two of the menus), the best lord's track and rim 0.78 each.
+
+WHAT IS TO COME ADDS:
+- LAND 1 WHOLE, the ledger's own FORECAST (not mine, a model by its own words): level 10 grows from 125.3 to 135.2 to 136.1 MB; the peak then 300.0 to 300.9 on my line (303.2 to 304.0 on main), AT OR OVER THE LINE; with the flash made at the draw (the lead's lever of Dec 4) 293.2 to 294.1.
+- THE KIT, the lands' side: nothing ordered adds. STATED: the eight land badges cut at the iPad's 88 px would add 0.08 MB; the panels' rim (waits on Brandon) UNKNOWN.
+- THE KIT, the menus' side: the fog layer of KIT 143 (1463 x 824) 4.8 MB if it gets a row; the road, the crown's ground and O2616's paintings are not painted: UNKNOWN.
+
+WHAT THE KIT CAN STILL GIVE BACK ON THE LANDS' SIDE (the kit holds 56.4 MB of the base and the whole 17.5 marked over), read from `assets-src/ui-kit/BASE-TABLE.md` and the trim's plan:
+- BY A CUT TO THE WIDEST DRAW, the base: 2.1 MB in 23 files by the table, and every large one is a ruled leave: the boss's and the health track with their rims (0.89 MB; "a track with a well's mask ... stay as they are", `MASKED` of the trim); bar.escape.track.rim 0.32; plate.boss_name 0.29 (tried in KIT 167 and taken out: it moved the page); slot.hud.final 0.40 (cut at 349 px for O3043's Pause; it is over its widest draw only until that carry stands beside it). NOTHING OF IT IS BUILT.
+- THE FLOORS (floor.iron 6.29, floor.parchment 5.93): drawn at 1.64 times their cut already; "the floors stay as their row lays them" (the lead's ruling as the head of the trim carries it, 2:18 AM MT, (d)).
+- THE CHEST'S FIVE (three fronts 6.25, the tall iron strip and its bare kind 3.79): drawn by the chest's binder at their own size; marking them asked gives nothing, the peak counts that group whole.
+- THE LARGEST, AND NOT THE KIT'S ALONE: THE PAGE FRAME. `kit/frame.page.corners.t2.webp` (1500 x 800) and `kit/frame.page.rails.t1.webp` (1499 x 800), hold `over`, 4.80 MB each, 9.6 of the 17.5. MEASURED: 10.9 and 12.1 of 100 px of them hold paint; the middle is empty. The 54 carried layouts that name them (mount_won 48, campaign_ending 6; the computer and the iPad) lay each as a sheet of pieces under a clip: of the corners' file they show four regions of 60 x 60 px and nothing else; of the rails' file the four rails, 69 px thick, in 23 regions. Those regions as px: 0.06 MB and about 1.1 MB (the four rails whole). The corners are drawn at 1.0 on the iPad, so no cut to a widest draw gives anything. A row that ships the shown regions alone, laid by the painter at their own places in the row's box, would give back about 8.4 MB of the 290.1 with the layouts byte for byte: THAT IS A RULE OF THE PAINTER OR THE COMPOSER, not mine: asked of the lead in one line for kit/REQUESTS.md. The kit's part (the packed file, the row's regions, a test, a sheet that proves 0 px differ) is mine once the rule stands.
+
+SCRATCH: /tmp/k176/main (main's public, 97 MB), its removal asked of K1 by its whole path. An empty folder of that name, made by a `git archive` that stopped (the flag held: "could not fetch 1d9c5705", nothing fetched, nothing written), I removed by `rmdir` before I had K1's line: said to him.
+
+NOT RUN: any test (this commit holds this file alone).
+
 ## KIT 176: O2051, THE LAND BADGES STAND AS DRAWN, AND THE BAR IS A NAME A TEST HOLDS (the lead's kt87: "Next as you name it: O2051"; my ruling by rule 24; the lead's YES, kt88 of 4:04 AM MT) (written Dec 12, 2026, 3:46 AM MT; the lead's word and the part run added at 4:32 AM MT; both clock read)
 
 THE LINE: `agent/world-kit-joins`, one commit over 355bcf8d (KIT 174 and 175's record). Main under it: e6621f0f; none joined. NO PICTURE, NO PACK, NO ROW OF THE KIT OR OF THE REGISTER MOVES.
