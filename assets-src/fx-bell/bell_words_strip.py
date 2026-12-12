@@ -189,7 +189,16 @@ def sheet(a):
     if (Wd, H) != (win['width'], win['height']):
         S.die(f'the stills are {Wd}x{H}, not the window\'s {win["width"]}x{win["height"]}')
     cut = cut_px(per)
-    box = (max(mx - cut[0], 0), max(top - cut[2], 0), min(mx + cut[1], Wd), min(low + cut[3], H))
+    if a.window == 'wide':
+        box, about = (max(mx - cut[0], 0), max(top - cut[2], 0), min(mx + cut[1], Wd), min(low + cut[3], H)), None
+    else:
+        # another window, another run: the peal's strikes may stand far apart there. The cells show the cut about ONE strike
+        # (the upper one whose cut lies whole in the window, else the upper one), each pixel at its own size; every proof
+        # below reads the WHOLE still and so both strikes.
+        fits = [p for p in strikes[B.FIRST] if p[0] - cut[0] >= 0 and p[1] - cut[2] >= 0 and p[0] + cut[1] <= Wd and p[1] + cut[3] <= H]
+        about = (fits or strikes[B.FIRST])[0]
+        ax, ay = round(about[0]), round(about[1])
+        box = (max(ax - cut[0], 0), max(ay - cut[2], 0), min(ax + cut[1], Wd), min(ay + cut[3], H))
     cells, differ_on = {w: [] for w in WORDS}, None
     for word in WORDS:
         for t in (QUIET, TICKS[-1], GONE):
@@ -210,7 +219,7 @@ def sheet(a):
                 S.die(f'Flashing {word}, tick {t}: {out} px differ outside the bolt\'s box and the reach of the strike\'s piece')
             ys, xs = np.nonzero(differs)
             dbox = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
-            if dbox[0] < box[0] or dbox[1] < box[1] or dbox[2] > box[2] or dbox[3] > box[3]:
+            if about is None and (dbox[0] < box[0] or dbox[1] < box[1] or dbox[2] > box[2] or dbox[3] > box[3]):
                 S.die(f'Flashing {word}, tick {t}: pixels differ outside the cut: {dbox} beside {box}')
             cell = {'tick': t, 'tickOfThePeal': i + 1, 'pxThatDiffer': int(differs.sum()), 'apartSummedOf255': int(apart.sum()), 'apartMostOf255': int(apart.max()), 'boxOfWhatDiffers': dbox}
             if i == 0:
@@ -245,7 +254,9 @@ def sheet(a):
         if not even.any() or gap.max() > 1:
             S.die(f'tick {t}: under reduced and under off the Bell is not the same paint ({int(gap.max())} of 255 apart where the controls are equal)')
         same.append({'tick': t, 'pxOfTheBell': int(bell.sum()), 'pxWhereTheControlsAreEqual': int(even.sum()), 'pxOneOf255ApartThere': int((gap == 1).sum()), 'mostApartOf255': int(gap.max())})
-    shown = (QUIET, *TICKS, GONE)
+    # the computer's leaf shows every tick made; another window's shows the tick before and the five the Bell is laid on
+    # (the two equal ticks after are proved above and not drawn: the leaf stays under the mail's size)
+    shown = (QUIET, *TICKS, GONE) if about is None else (QUIET, *TICKS[:-1])
     cw, ch, gap = box[2] - box[0], box[3] - box[1], 6
     W = len(shown) * cw + (len(shown) - 1) * gap + 32
     font, bold, small, title_font = S.label_font(15), S.label_font(15, True), S.label_font(13), S.label_font(22, True)
@@ -257,7 +268,10 @@ def sheet(a):
         (font, S.INK, f'WHAT IT IS: the game as it is at {commit[:8]} (made {B.made_when(commit)}; src/world/effects/open.ts after the cure 89ca2552: the bolt leaves in even steps, weighed after the paint\'s hold; '
                       f'its light laid only with Flashing on) in the dev page\'s own first ride of Borderland Keep level 1 with the Thunder Bell as the starter (seed {seed}, the window "{win["name"]}" {Wd}x{H} at {per:.2f} px a L, '
                       f'the pack as it stands on main {a.main[:8]}; NOT a stored ride): one peal of two bolts, from the tick before it ({QUIET}) to the tick after ({GONE}). '
-                      f'Every cell is the same cut of the window ({cw}x{ch} px about the two strikes), each pixel at its own size. Rows: Flashing on, reduced, off, and the same ride with the Bell\'s shapes painted by nothing '
+                      f'Every cell is the same cut of the window ({cw}x{ch} px about ' + ('the two strikes' if about is None else
+                          f'the strike at {round(about[0])}, {round(about[1])} px; the peal\'s other strike stands at ' + ' and '.join(f'{round(p[0])}, {round(p[1])} px' for p in strikes[B.FIRST] if p is not about)
+                          + ', is read by every measure below and ' + ('stands within the cut too' if all(box[0] <= p[0] < box[2] and box[1] <= p[1] < box[3] for p in strikes[B.FIRST]) else 'is not shown'))
+                          + '), each pixel at its own size. Rows: Flashing on, reduced, off, and the same ride with the Bell\'s shapes painted by nothing '
                       '(the control: a hand of the dev page on the paint alone).'),
         (font, S.DIM_INK, 'MEASURED on the stills themselves, read from what is DRAWN: under each word the still with the Bell painted and the still with it muted are EQUAL pixel for pixel on the tick before the peal, '
                           f'on its last tick ({TICKS[-1]}: nothing of the Bell is laid) and on the tick after, and NOT equal on each of its first {len(TICKS) - 1} ticks; the knight and both strikes stand at the same pixels and the bodies are as many in all six rides. '
@@ -311,7 +325,7 @@ def sheet(a):
         (S.OUT / f'bell-words-strip-{a.window}.measures.json').write_text(json.dumps({
             'window': B.WINDOW, 'windowPx': [Wd, H], 'main': a.main, 'commit': commit, 'made': B.made_when(commit), 'starter': B.LOOK, 'seed': seed, 'pxPerL': per, 'pealFromTick': B.FIRST,
             'theControl': 'the same ride with the Bell\'s shapes painted by nothing (src/world/effects/dev/still.mjs --muteshapes): a hand of the dev page on the paint alone',
-            'equalAtTicks': [QUIET, TICKS[-1], GONE], 'cut': box, 'boltBoxAsLaidPx': {'toEachSide': round(bw, 2), 'up': round(b_up, 2), 'down': round(b_down, 2), 'room': B.ROOM},
+            'equalAtTicks': [QUIET, TICKS[-1], GONE], 'cut': box, 'strikesOnThePealsFirstTickPx': strikes[B.FIRST], 'theCutIsAbout': 'the two strikes' if about is None else about, 'boltBoxAsLaidPx': {'toEachSide': round(bw, 2), 'up': round(b_up, 2), 'down': round(b_down, 2), 'room': B.ROOM},
             'strikesPieceReachAsLaidAtTheMostPx': round(reach, 2), 'cells': cells, 'onLighterThanReduced': lighter, 'reducedAndOffTheSamePaint': same, 'leaf': {'file': name, 'bytes': size}, 'faults': a.faults,
             'line': S.LINE, 'guard': B.GUARD}, indent=1) + '\n')
     print(json.dumps({'boltsOn': [c['boltsOverTheStrikesSummedOf255'] for c in on], 'boltsReduced': [c['boltsOverTheStrikesSummedOf255'] for c in cells['reduced']], 'shares': [[c.get('boltsShareOfTheirWhole') for c in cells[w]] for w in WORDS], 'bolt': bolt, 'lighter': lighter}))
