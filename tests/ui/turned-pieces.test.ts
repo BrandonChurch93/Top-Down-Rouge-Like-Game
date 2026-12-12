@@ -71,8 +71,13 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * `<moment>_longest_not_approved` in CARRY.json's `build`) hold 86 more, each the pointer of a lock tooltip
  * (`tooltip pointer`), as the moments they are composed of hold it. The 96 files of the Loadout's found
  * weapons carried the same day (row O196) hold none.
+ * Counted anew by G2 on Dec 12, 2026 with one carry, none with children: the build's own 144 files of the
+ * Victory with the strip of the things a ride won and with the deeds' lines (the keeper's row O1789;
+ * pipeline/compose/moments/victory.py `settled`; `<moment>_won_<n>_not_approved` and
+ * `victory_deed_lines_not_approved` in CARRY.json's `build`) hold 432 more (the turned pieces of the planning's
+ * own results they are composed of). The 24 files of the Defeat carried for the same row hold none.
  */
-const TURNED = 5970;
+const TURNED = 6402;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 

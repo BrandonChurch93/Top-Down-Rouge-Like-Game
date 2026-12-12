@@ -27,16 +27,19 @@ import { stepHz } from '../../../src/sim/contract/ticks';
 import { each, kids } from '../../../src/ui/bind';
 import { LAST_ROW_SHOWS } from '../../../src/ui/binders/chest';
 import { bind as bindResults, screens } from '../../../src/ui/binders/results';
+import { layLines, topIn } from '../../../src/ui/binders/g2/row-lines';
 import type { Composed } from '../../../src/ui/compose';
 import { widths } from '../../../src/ui/own-words';
 import { ITEMS } from '../../../src/ui/binders/store';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, composedOf, G2_READS_FILES_MS, calmOf, inRoomOf } from './g2-kit';
+import { carried, composedOf, G2_READS_FILES_MS, calmOf, inRoomOf, overOf, wonOf } from './g2-kit';
 
 const RING = 'defeat_boss_ring';
 /** The moments of a weapon revealed, by the ending of their names (victory_weapon_revealed, defeat_weapon_revealed). */
 const REVEALED = /weapon_revealed$/;
+/** The line of a weapon revealed, by its key (game-plan/GAME-PLAN-text.md). */
+const REVEALED_LINE = 'run.result.weapon_revealed';
 const ROWS_FORM = 'defeat_standard';
 /** The time every weapon is held and the step between two totals, the test's own. */
 const TEN = '0123456789'.length;
@@ -71,13 +74,21 @@ interface Line { names: string[]; row: boolean; top: number; foot: number; gives
  * KEEP THEIR BOX, the lines of a name ask it whole (src/ui/binders/results.ts, `shorterRow`, `givesOf`).
  */
 const givesOfRow = (row: LayoutElement): number => (kids(row).some((k) => worded(k) && k.box !== undefined && k.box[1]! <= HAIR && k.box[1]! + k.box[3]! >= row.box![3]! - HAIR) ? 0 : 1 / HALF);
+/** A line of the gold or a detail under one, by the composed files' own names of them. */
+const LINE = /^(line|detail) /;
 /** The lines of a window from its top down, in the window's own units. */
 function linesIn(pane: LayoutElement): Line[] {
   const things: Line[] = [];
   const walk = (el: LayoutElement, dy: number): void => {
     if (el.hidden === true) return;
     const box = boxOf(el, 0, dy);
-    if (isRow(el) || worded(el)) { things.push({ names: [el.name], row: isRow(el), top: box.y, foot: box.y + box.h, gives: isRow(el) ? givesOfRow(el) : 0 }); return; }
+    // Words that stand side by side in their plate (a stat's label and its value, where the stats stand one under
+    // another in a list: the strip's forms of row O1789 on the upright phone) are no two things: THE PLATE IS THE
+    // THING, whole or not at all, as the binder reads it (src/ui/binders/results.ts `thingsOf`). A group of the
+    // gold's lines is none: each line and its amount are a thing of their own.
+    const said = kids(el).filter((k) => k.hidden !== true && k.box !== undefined && worded(k));
+    const plate = !isRow(el) && !worded(el) && !kids(el).some((k) => isRow(k) || LINE.test(k.name)) && said.some((k, i) => said.slice(i + 1).some((o) => k.box![1]! < o.box![1]! + o.box![3]! - HAIR && o.box![1]! < k.box![1]! + k.box![3]! - HAIR));
+    if (isRow(el) || worded(el) || plate) { things.push({ names: [el.name], row: isRow(el), top: box.y, foot: box.y + box.h, gives: isRow(el) ? givesOfRow(el) : 0 }); return; }
     for (const k of kids(el)) walk(k, box.y);
   };
   for (const k of kids(pane)) walk(k, 0);
@@ -106,7 +117,16 @@ function nearCut(lines: readonly Line[], room: number): { cut: number; lack: num
   return lack <= gives + HAIR ? { cut, lack } : null;
 }
 
-interface Bound { at: string; family: string; elements: LayoutElement[]; composed: Composed; composedAs: LayoutElement[][] }
+/**
+ * `before`: the carried file as it stands BEFORE A WINDOW RESTS. Where a weapon is revealed the binder first sets
+ * the lines of its row together in the middle of the row's face (the lead's order of Dec 9, 2026, 6:47 AM MT;
+ * src/ui/binders/results.ts `listsAtRest`, ./g2/row-lines.ts `layLines`), and what the foot of the window then
+ * cuts, and by how much, is read after that step: so the witness of the first case is the carried file with that
+ * one step laid by the binder's own function (seen on the strip of a weapon revealed with two things more, the
+ * upright phone at Text 150, row O1789: the strip's four lines stand 8 units lower before the window rests, and
+ * the last lacks 17, not the file's 9, of which the plates over it can give 16).
+ */
+interface Bound { at: string; family: string; elements: LayoutElement[]; composed: Composed; composedAs: LayoutElement[][]; before: LayoutElement[] }
 function boundAll(): Bound[] {
   const { state, ui } = ended();
   const all = screens.flatMap((screen) => carried(screen).map((c) => ({ screen, ...c })));
@@ -122,9 +142,19 @@ function boundAll(): Bound[] {
     const form = calmOf(c.moment) === RING ? formOf(c.family, c.size, c.moment) : null;
     // A file of a weapon revealed is bound to a ride that revealed one the Store sells, as the page asks for it
     // (src/ui/flow.ts): both lines of the things won stand, the name and the price.
-    const told = REVEALED.test(calmOf(c.moment)) ? { ...ui, revealedNow: SOLD } : ui;
+    // A form of the strip is bound to a ride that won as many things as it has lines for, as the page lays it
+    // (./g2-kit.ts `wonOf`; row O1789): bound to a ride that won none it is no state of the page.
+    const won = wonOf(c.screen, c.moment);
+    const told = { ...ui, ...(REVEALED.test(overOf(c.screen, calmOf(c.moment))) ? { revealedNow: SOLD } : {}), ...(won === null ? {} : { settled: won }) } as typeof ui;
     bindResults(elements, { screen: c.screen, state: own, ui: told, file: c.file, ...(form === null ? {} : { sibling: (m: string) => (m === ROWS_FORM ? form : null) }) });
-    return { at: `${c.screen} ${c.moment} ${c.family}${c.size}`, family: c.family, elements, composed: composedOf(c.file, elements), composedAs: [c.file.elements, ...(form === null ? [] : [form.elements])] };
+    const before = structuredClone(c.file.elements);
+    if (told.revealedNow !== undefined && told.revealedNow !== null) for (const row of [...each(before)].filter((el) => el.hidden !== true && kids(el).some((k) => k.text_key === REVEALED_LINE && k.hidden !== true))) {
+      // The words are the bound ones (the weapon's own name, its price): the body of a line is its words'.
+      const boundRow = [...each(elements)].find((el) => el.name === row.name);
+      for (const k of kids(row)) { const said = kids(boundRow ?? row).find((o) => o.name === k.name); if (said !== undefined) Object.assign(k, { ...said, box: k.box }); }
+      layLines(row, kids(row), c.file, 0, topIn(before, row) ?? 0);
+    }
+    return { at: `${c.screen} ${c.moment} ${c.family}${c.size}`, family: c.family, elements, composed: composedOf(c.file, elements), composedAs: [c.file.elements, ...(form === null ? [] : [form.elements])], before };
   });
 }
 let kept: Bound[] | null = null;
@@ -147,7 +177,7 @@ describe('the thing the foot of a window cuts by a little stands whole at rest',
     let ring = 0;
     for (const b of bound()) for (const s of b.composed.scrolls) {
       const pane = paneOf(b, s.name);
-      const as = [...each(b.composedAs[0]!)].find((el) => el.name === s.name && isPane(el));
+      const as = [...each(b.before)].find((el) => el.name === s.name && isPane(el));
       if (as === undefined) continue;
       windows++;
       // A ring's file borrows the form of its rows and its binder lays them anew (`layRing`, with its own rule
@@ -217,7 +247,19 @@ describe('the thing the foot of a window cuts by a little stands whole at rest',
         const half = Math.floor((up.foot - up.top) / HALF * HALF) / HALF;
         const gap = low.top - up.foot;
         if (gap > Math.max(half, laid) + HAIR) faults.push(`${at}: under ${up.names[0]!} ${gap.toFixed(1)} units of room, half its line is ${half.toFixed(1)}, the carried file lays ${laid.toFixed(1)}`);
-        if (gap > laid + HAIR && Math.abs(gap - half) <= HAIR) full = true;
+        // A ROOM AT HALF ITS LINE BY THE CAP, not by the plain share (src/ui/binders/results.ts `sharedRooms`:
+        // the room left is shared anew only "where `grows` would set two lines of gold further apart than half
+        // the upper line"). Where lines of gold alone stand in sight and the carried file witnesses each, the
+        // plain share is counted here as `restWhole` counts it (the room under the last in sight, alike among
+        // them, in halves, the odd halves from the top): a room it sets AT half its line and no further is the
+        // plain share's own, and the first line stays where it stood (seen on the iPad's strip of three things
+        // beside a weapon revealed, row O1789: 16 units among two lines, a room of 4 grown to 12, half of 24.5).
+        const lastWas = wasOf(seen[seen.length - 1]!);
+        const plainly = seen.every(gold) && seen.every((l) => wasOf(l) !== undefined) && lastWas !== undefined && room - lastWas.foot > HAIR;
+        const slack = plainly ? room - lastWas!.foot : 0;
+        const each = Math.floor((slack / seen.length) * HALF) / HALF;
+        const plain = each + (i < Math.round((slack - each * seen.length) * HALF) ? 1 / HALF : 0);
+        if (gap > laid + HAIR && Math.abs(gap - half) <= HAIR && !(plainly && laid + plain <= half + HAIR)) full = true;
       }
       if (!full) continue;
       most++;

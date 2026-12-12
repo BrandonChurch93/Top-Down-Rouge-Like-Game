@@ -24,7 +24,7 @@ import { widths } from '../../../src/ui/own-words';
 import { ITEMS } from '../../../src/ui/binders/store';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, composedOf, FAMILIES, G2_READS_FILES_MS, calmOf, inRoomOf } from './g2-kit';
+import { carried, composedOf, FAMILIES, G2_READS_FILES_MS, calmOf, inRoomOf, overOf, wonOf } from './g2-kit';
 
 const RING = 'defeat_boss_ring';
 /** The moments of a weapon revealed, by the ending of their names (victory_weapon_revealed, defeat_weapon_revealed). */
@@ -86,7 +86,10 @@ function boundAll(): Bound[] {
     const form = calmOf(c.moment) === RING ? formOf(c.family, c.size, c.moment) : null;
     // A file of a weapon revealed is bound to a ride that revealed one the Store sells, as the page asks for it
     // (src/ui/flow.ts): both lines of the things won stand, the name and the price.
-    const told = REVEALED.test(calmOf(c.moment)) ? { ...ui, revealedNow: SOLD } : ui;
+    // A form of the strip is bound to a ride that won as many things as it has lines for, as the page lays it
+    // (./g2-kit.ts `wonOf`; row O1789): bound to a ride that won none it is no state of the page.
+    const won = wonOf(c.screen, c.moment);
+    const told = { ...ui, ...(REVEALED.test(overOf(c.screen, calmOf(c.moment))) ? { revealedNow: SOLD } : {}), ...(won === null ? {} : { settled: won }) } as typeof ui;
     bindResults(elements, { screen: c.screen, state: own, ui: told, file: c.file, ...(form === null ? {} : { sibling: (m: string) => (m === ROWS_FORM ? form : null) }) });
     return { at: `${c.screen} ${c.moment} ${c.family}${c.size}`, family: c.family, elements, composed: composedOf(c.file, elements), composedAs: [c.file.elements, ...(form === null ? [] : [form.elements])] };
   });
@@ -105,6 +108,21 @@ function rimOf(pane: LayoutElement | undefined): number {
   const last = Math.max(...rows.map((r) => r.foot));
   const grounds = kids(pane).filter((k) => k.hidden !== true && k.box !== undefined && ![...each([k])].some(worded) && rows.some((r) => r.top >= k.box![1]! - HAIR && r.foot <= k.box![1]! + k.box![3]! + HAIR));
   return Math.max(0, ...grounds.map((k) => k.box![1]! + k.box![3]! - last));
+}
+/**
+ * The rim of each box of a list AS THE FILE LAYS IT, the highest: how far a box's foot stands under the last row
+ * that stands in THAT box. Where the file lays two boxes side by side in one list and the binder lays them anew
+ * one under the other (the sum outside the list: the strip's forms of row O1789 on the computer at the larger
+ * Text sizes), the box that ends the bound list is not the one that ended the file's: its rim is still its own.
+ */
+function laidRimOf(pane: LayoutElement | undefined): number {
+  if (pane === undefined) return 0;
+  const rows = rowsIn(pane);
+  const rims = kids(pane).filter((k) => k.hidden !== true && k.box !== undefined && ![...each([k])].some(worded)).map((k) => {
+    const inside = rows.filter((r) => r.top >= k.box![1]! - HAIR && r.foot <= k.box![1]! + k.box![3]! + HAIR);
+    return inside.length === 0 ? 0 : k.box![1]! + k.box![3]! - Math.max(...inside.map((r) => r.foot));
+  });
+  return Math.max(0, ...rims);
 }
 const paneOf = (b: Bound, name: string): LayoutElement => [...each(b.elements)].find((el) => el.name === name && isPane(el))!;
 
@@ -132,7 +150,7 @@ describe('at the end of a scroll no bare band stands under the last row', () => 
       // iPad at the larger Text sizes, and the damage's box stands in the list behind its rows, its foot a few
       // units under the last of them. That rim is the box's own edge, drawn, as high as the file lays it and
       // no higher: the bound list may end that far under its last row, and by no more.
-      const [rim, laidRim] = [rimOf(pane), rimOf([...each(b.composedAs[0]!)].find((el) => el.name === s.name && isPane(el)))];
+      const [rim, laidRim] = [rimOf(pane), laidRimOf([...each(b.composedAs[0]!)].find((el) => el.name === s.name && isPane(el)))];
       if (rim > HAIR) { rims++; if (rim > laidRim + HAIR) faults.push({ at: `${b.at}: ${s.name}: the rim of a box under the last row is ${rim}, laid ${laidRim}`, band: rim, px: rim * px }); }
       const band = over + room - last - rim;
       if (band > Math.max(first, 0) + HAIR) faults.push({ at: `${b.at}: ${s.name}`, band, px: band * px });

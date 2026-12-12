@@ -3,12 +3,16 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { count, each, find, kids, named } from '../../../src/ui/bind';
 import type { BindContext, Binder } from '../../../src/ui/bind';
 import { freshRunUi } from '../../../src/ui/flow';
-import { deedTarget, idOn, itemOf, stateOn, tabOn, tilesOf } from '../../../src/ui/binders/store';
+import { ITEMS, deedTarget, idOn, itemOf, stateOn, tabOn, tilesOf } from '../../../src/ui/binders/store';
 import type { StoreView } from '../../../src/ui/binders/store';
 import { BANNER_FORM, roomedMoment } from '../../../src/ui/binders/g2/banner-room';
 import type { Banner } from '../../../src/ui/binders/g2/trouble';
 import { layStack } from '../../../src/ui/binders/g2/row-ink';
 import { turnStepDeg, turnedOn } from '../../../src/ui/binders/g2/turn';
+import { WON_FORMS } from '../../../src/ui/binders/results';
+import type { Settled } from '../../../src/ui/binders/g2/settled';
+import { LANDS } from '../../../src/ui/binders/world_map';
+import { dataTableIds } from '../../../src/data/tables';
 import { endCell, isKind, isSingle, rowsOf } from '../../../src/ui/binders/upgrades';
 import type { ForgeView } from '../../../src/ui/binders/upgrades';
 import { layPointedRules } from '../../../src/ui/pointed-rule';
@@ -90,6 +94,29 @@ export const ROOMS = ['calm', ...ENDS].length;
 export const calmOf = (moment: string): string => roomOf(moment)?.calm ?? moment;
 /** The moment named `calm` as it is carried in the same room as `like`: under the same banner, or calm (the page's own way, `roomUnderBanner`'s sibling). */
 export const inRoomOf = (like: string, calm: string): string => { const room = roomOf(like); return room === null ? calm : roomedMoment(calm, room.trouble); };
+/**
+ * WHAT A STRIP'S FORM IS BOUND WITH (src/ui/binders/results.ts `WON_FORMS`; the keeper's row O1789): a ride whose
+ * settlement won as many things as the form has lines for. A form bound to a ride that won nothing is no state of
+ * the page: the page lays the form of `n` things for a ride that won `n`, and never else. The things are the
+ * data's first of each kind: one thing is a look (the planning's `victory_achievement_lines`), more are a mount
+ * and a land (its `victory_lord_unlocks`) and looks after them. Null for every other moment, the form under a
+ * save's banner too (none is composed).
+ */
+/** The road's moment a strip's form is laid over (`WON_FORMS`); every other moment is its own. */
+export const overOf = (screen: string, moment: string): string => Object.entries(WON_FORMS[screen] ?? {}).find(([, forms]) => forms.includes(moment))?.[0] ?? moment;
+export function wonOf(screen: string, moment: string): Settled | null {
+  const strips = Object.values(WON_FORMS[screen] ?? {}).find((forms) => forms.includes(moment));
+  if (strips === undefined) return null;
+  const things = strips.indexOf(moment) + Number(true);
+  const looks = ITEMS.flatMap((item) => (item.lock.kind === 'deed' ? [item.id] : []));
+  const lord = things > Number(true) ? [Number(false)] : [];
+  return {
+    deeds: [],
+    mounts: lord.map((i) => (dataTableIds('mounts') as string[])[i]!),
+    lands: lord.map((i) => LANDS[i]!.code),
+    looks: looks.slice(Number(false), things - lord.length - lord.length),
+  };
+}
 /** Every file the build composed of a screen (pipeline/compose/layouts/<screen>/, not approved), read where it is laid: the carry into src/ui/layouts is not a binder's. */
 export function laid(screen: string): Carried[] {
   const folder = new URL(`../../../pipeline/compose/layouts/${screen}/`, import.meta.url);

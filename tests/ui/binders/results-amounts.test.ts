@@ -16,12 +16,12 @@ import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { count, each, kids } from '../../../src/ui/bind';
-import { bind as bindResults, goldLines, screens } from '../../../src/ui/binders/results';
+import { WON_FORMS, bind as bindResults, goldLines, screens } from '../../../src/ui/binders/results';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { lineMeasure, needOf, over, widths, wordWidth } from '../../../src/ui/own-words';
 import type { State } from '../../../src/sim/contract/index';
 import { layoutsOf } from '../fit/walk';
-import { composedOf, roomOf } from './g2-kit';
+import { composedOf, roomOf, wonOf } from './g2-kit';
 
 /** A ride ended by a death (`toDefeat` of tests/app/helpers.ts): a state with its end and its receipt, for the binder. */
 function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui']> } {
@@ -43,6 +43,8 @@ const [X, Y, W, H] = [0, 1, 2, 3] as const;
 /** Less than this of a unit is the arithmetic's own. */
 const NEAR = 1e-6;
 
+/** The strips' forms of the things a ride won (src/ui/binders/results.ts `WON_FORMS`). */
+const STRIPS = Object.values(WON_FORMS).flatMap((by) => Object.values(by).flat());
 /** The family whose lists the rule of the sum lays (src/ui/binders/results.ts, `sumOutside`). */
 const SIDEWAYS = 'sideways_phone';
 const isAmount = (el: LayoutElement): boolean => /^line .* amount$/.test(el.name);
@@ -83,7 +85,9 @@ describe('the results: the amounts of the gold lines', () => {
         const n = Number(wide === DIGITS[0] ? DIGITS[1] + wide.repeat(digits - 1) : wide.repeat(digits));
         giving(state, n);
         const elements = structuredClone(file.elements);
-        bindResults(elements, { screen, state, ui, file });
+        // A strip's form is bound to a ride that won as many things as it has lines for, as the page lays it (./g2-kit.ts `wonOf`).
+        const won = wonOf(screen, name.slice(0, name.lastIndexOf(`_${file.shape}`)));
+        bindResults(elements, { screen, state, ui: won === null ? ui : ({ ...ui, settled: won } as typeof ui), file });
         const laid = pairs(elements);
         expect(laid.length, name).toBe(sample.length);
         const items = composedOf(file as LayoutFile, elements).items.filter((item) => item.kind === 'text' && item.text === count(n));
@@ -124,7 +128,10 @@ describe('the results: the amounts of the gold lines', () => {
     expect(files).toBeGreaterThan(0);
     expect(stood).toBeGreaterThan(0);
     // The form is the room's under the save's banner alone: no calm file of the computer, the iPad or the upright phone has it.
-    expect([...beside].filter(([, moment]) => roomOf(moment) === null).map(([name]) => name)).toEqual([]);
+    // And the form is a strip's of the things a ride won (row O1789), where the strip takes the room the banner
+    // takes there: the computer and the iPad at the larger Text sizes, with three things and more (two beside a
+    // weapon revealed).
+    expect([...beside].filter(([, moment]) => roomOf(moment) === null && !STRIPS.includes(moment)).map(([name]) => name)).toEqual([]);
     expect(drawn).toBeGreaterThan(files);
     expect(narrow).toEqual([]);
   });
