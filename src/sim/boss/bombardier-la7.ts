@@ -31,9 +31,10 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
-// WAITS:
-// - The data's name for "(at least two)" (l.110): asked of the data's agent as `duchess.wilt_buds_min`
-//   (DV31). It is read `namedOrNull`: while the data names none the wilt is off, and no stand-in is typed.
+// THE LEAST COUNT OF BUDS:
+// - The data's name for "(at least two)" (l.110) is `duchess.wilt_buds_min` (DV31; src/data/settings.json
+//   holds it). It is read `namedOrNull`: on a data set that names none the wilt is off, and no stand-in is
+//   typed.
 import { hypot } from '../../core/math';
 import type { BossFight, Ctx, Json, State, Tick } from '../contract/index';
 import { sayMoment } from './beats';
@@ -49,7 +50,7 @@ export const TRAMPLE_KEY = 'bombardier.la7';
 const NAME = 'Trample the Buds';
 /** The behaviour of the body a bud grows into: "the land's Sapper" (l.110), the roster's own word. */
 const SAPPER = 'Sapper';
-/** The name the data is asked for the least count of buds by (WAITS, above). */
+/** The name the data is asked for the least count of buds by (THE LEAST COUNT OF BUDS, above). */
 const LEAST = 'duchess.wilt_buds_min';
 /** The cues of the plan's sound list (game-plan/sound/cues.tsv): ids, no measures. */
 const CREAK = 'B302';
