@@ -3,8 +3,16 @@
 // "the ridden test on the real page (the Captain off the foot, and the boar raider), a red under tests/app in a
 // new file").
 //
-// THE RIDES: for each window of config/showcase.json, the first view of the showcase that names that window and
-// the data's first level, and the stored ride it names. Each is played whole through the app's core (createCore,
+// THE RIDES: for each window of config/showcase.json, the stored rides that the showcase's views of that window
+// and of the data's first level name, each file once, in the config's order; and of them THE FIRST THAT BITES
+// (clause 1) is the window's ride. A ride that does not bite is played whole, said, and passed: a stored ride is
+// made anew on every round's joined head and may then no longer bring an arrow over a bar (Dec 12, 2026: on the
+// eighth round's record the upright phone's first ride gave 0 marker-steps over a bar, the lead's cap78: "the
+// upright window takes a ride of the set that bites; only if none bites are the windows asked together, the
+// test then saying in a NOT HELD line that the upright window has no tooth"; the app's builder's terms of
+// 12:47 AM MT: by rule, not by name). A WINDOW WITH NO RIDE THAT BITES prints a NOT HELD line with its name and
+// is asked the cleared arrow's claims on every ride it played; the last case then asks that a window bites.
+// Each is played whole through the app's core (createCore,
 // startRun with the ride's own start, its inputs but the views, as tests/bots/bar-view.test.ts plays one), with
 // the scene's real model told every step (the page's own `core.onStep`). On every step of a live
 // screen the border's marks are laid by the page's lines (src/app/game.ts: the danger marks of dangerOnBorder,
@@ -61,16 +69,17 @@ const BOSS_SCREEN = 'boss_bar';
 const TEXT_PCT = textScales()[0]! * PER_CENT;
 /** A stored ride, as its file holds it: what this test reads of it. */
 interface Stored { seed: number; dataHash: string; start: RunStart; capRow: Parameters<ReturnType<typeof createCore>['startRun']>[2]; inputs: InputEvent[]; steps: number }
-/** The windows of config/showcase.json, by name, and for each the stored ride of the first view that names it and the data's first level. */
+/** The windows of config/showcase.json, by name, and for each the stored rides of the views that name it and the data's first level: each file once, in the config's order (a unit's view the config holds as null names none). */
 const WINDOWS: string[] = Object.entries(showcase.windows as Record<string, unknown>).flatMap(([name, entry]) => (typeof entry === 'object' && entry !== null ? [name] : []));
 const VIEWS = Object.values(showcase.units as unknown as Record<string, { views?: Record<string, { window?: string | null; level?: string | null; replay?: string | null }> }>).flatMap((unit) => Object.values(unit.views ?? {}));
 const FIRST_LEVEL = firstRideStart().level;
-const RIDES: { window: string; file: string; ride: Stored }[] = WINDOWS.flatMap((window) => {
-  const view = VIEWS.find((v) => v.window === window && v.level === FIRST_LEVEL && typeof v.replay === 'string');
-  if (view === undefined) return [];
-  const file = view.replay as string;
-  return [{ window, file, ride: JSON.parse(readFileSync(file, 'utf8')) as Stored }];
+const RIDES: { window: string; rides: { file: string; ride: Stored }[] }[] = WINDOWS.flatMap((window) => {
+  const files = [...new Set(VIEWS.filter((v) => (v as unknown) !== null && v.window === window && v.level === FIRST_LEVEL && typeof v.replay === 'string').map((v) => v.replay as string))];
+  return files.length === 0 ? [] : [{ window, rides: files.map((file) => ({ file, ride: JSON.parse(readFileSync(file, 'utf8')) as Stored })) }];
 });
+/** The windows whose ride bit, and the windows of which no ride did (said by a NOT HELD line), as the cases below ran. */
+const BIT: string[] = [];
+const NO_TOOTH: string[] = [];
 /** The packs a ride of the first land holds: the land's, by the level's own name, and the common one. */
 const PACKS = [FIRST_LEVEL.slice(0, FIRST_LEVEL.indexOf('.')).toLowerCase(), 'common'].map((name) => JSON.parse(readFileSync(`public/assets/${name}/pack.json`, 'utf8')) as PackJson);
 const { register: kit } = readRegister(JSON.parse(readFileSync(REGISTER_FILE, 'utf8')));
@@ -195,27 +204,54 @@ describe('an elite\'s arrow and the small bars of the bodies whose arrow is laid
   beforeAll(() => { for (const p of PACKS) hold(p); }, READS_FILES_MS);
   afterAll(() => { for (const p of PACKS) drop(p); });
 
-  it('a stored ride of the first level for each window of the showcase', () => {
+  it('a stored ride of the first level for each window of the showcase, and no file in two windows', () => {
     expect(RIDES.map((r) => r.window)).toEqual(WINDOWS);
-    expect(new Set(RIDES.map((r) => r.file)).size).toBe(WINDOWS.length);
+    const files = RIDES.flatMap((r) => r.rides.map((one) => one.file));
+    expect(new Set(files).size).toBe(files.length);
   }, READS_FILES_MS);
 
-  for (const { window, file, ride } of RIDES) {
-    it(`${window}, ${file} played whole: the bare arrow lies over the bar of a body whose arrow is laid; the cleared arrow over none, in the window, to the field's side alone, on no part of the HUD's top`, () => {
-      const told = played(window, ride);
-      console.info(`[small-bar ride] ${window} ${file}: ${JSON.stringify(told)}`);
-      // The ride was played as it was stored: the same data, every step.
-      expect(told.sameData, 'the data\'s hash is the file\'s').toBe(true);
-      expect(told.steps).toBe(ride.steps);
-      expect(told.withMarker).toBeGreaterThan(0);
-      expect(told.met, 'marker-steps the bare arrow lies over the bar of a body whose arrow is laid (the ride bites)').toBeGreaterThan(0);
-      expect(told.stillMet, 'marker-steps the cleared arrow lies over such a bar').toBe(0);
-      expect(told.out, 'marker-steps the cleared arrow leaves the window').toBe(0);
-      expect(told.onTop, 'marker-steps the cleared arrow lies over a part of the HUD\'s top that the bare arrow was clear of').toBe(0);
-      expect(told.wrongWay, 'marker-steps the cleared arrow went another way than up over a bar of the lower half or down under a bar of the upper half').toBe(0);
-      expect(told.movedForNothing, 'marker-steps the cleared arrow was moved where the bare one met no such bar').toBe(0);
-    }, ridePatience(ride.steps));
+  /** The cleared arrow's claims, of a ride played whole. */
+  const cleared = (told: Told): void => {
+    expect(told.stillMet, 'marker-steps the cleared arrow lies over such a bar').toBe(0);
+    expect(told.out, 'marker-steps the cleared arrow leaves the window').toBe(0);
+    expect(told.onTop, 'marker-steps the cleared arrow lies over a part of the HUD\'s top that the bare arrow was clear of').toBe(0);
+    expect(told.wrongWay, 'marker-steps the cleared arrow went another way than up over a bar of the lower half or down under a bar of the upper half').toBe(0);
+    expect(told.movedForNothing, 'marker-steps the cleared arrow was moved where the bare one met no such bar').toBe(0);
+  };
+
+  for (const { window, rides } of RIDES) {
+    it(`${window}, of ${rides.map((one) => one.file).join(', ')} the first that bites, played whole: the bare arrow lies over the bar of a body whose arrow is laid; the cleared arrow over none, in the window, to the field's side alone, on no part of the HUD's top`, () => {
+      const passed: Told[] = [];
+      for (const { file, ride } of rides) {
+        const told = played(window, ride);
+        console.info(`[small-bar ride] ${window} ${file}: ${JSON.stringify(told)}`);
+        // The ride was played as it was stored: the same data, every step.
+        expect(told.sameData, 'the data\'s hash is the file\'s').toBe(true);
+        expect(told.steps).toBe(ride.steps);
+        expect(told.withMarker).toBeGreaterThan(0);
+        if (told.met === 0) {
+          // The ride does not bite: said, and the next ride of the window is asked.
+          console.info(`[small-bar ride] ${window} ${file}: no marker-step of the bare arrow over the bar of a body whose arrow is laid; the ride is passed`);
+          passed.push(told);
+          continue;
+        }
+        // THE WINDOW'S RIDE: it bites, and the cleared arrow's claims are asked of it.
+        cleared(told);
+        BIT.push(window);
+        return;
+      }
+      // No ride of the window bites: never a silent pass. The claims are asked of every ride played.
+      console.warn(`NOT HELD: ${window}: no stored ride of the first level in this window bites (${rides.map((one) => one.file).join(', ')}): the window has no tooth, and the windows are asked together in the last case`);
+      NO_TOOTH.push(window);
+      for (const told of passed) cleared(told);
+    }, rides.reduce((ms, one) => ms + ridePatience(one.ride.steps), 0));
   }
+
+  it('the windows together: every window was asked, and a ride of a window bites', () => {
+    expect([...BIT, ...NO_TOOTH].sort()).toEqual(RIDES.map((r) => r.window).sort());
+    if (NO_TOOTH.length) console.warn(`NOT HELD: the tooth of ${NO_TOOTH.join(', ')}: no stored ride of the first level bites there; it is held by ${BIT.join(', ') || 'no window'}`);
+    expect(BIT.length, 'windows of which a stored ride of the first level bites').toBeGreaterThan(0);
+  }, READS_FILES_MS);
 
   it('the page hands clearOfHud the parts of smallBarParts (src/app/game.ts, read)', () => {
     const page = readFileSync(new URL('../../src/app/game.ts', import.meta.url), 'utf8');
