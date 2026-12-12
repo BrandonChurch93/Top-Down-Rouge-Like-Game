@@ -48,8 +48,13 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * And with the planning's twelve files of the Pause with the controller's caps in the carry the same day
  * (`pause_focus_tab` of `pause`; the same row, the lead's ruling of 6:20 AM MT): 36 more, the same tiles in nine
  * files, none with children.
+ * Counted anew by the data's builder on Dec 11, 2026 with the build's own 18 files of the mouse's two lessons of
+ * the ride on the three touch families (the keeper's row O3191, the lead's ruling sa104 (2); `teach_captions`,
+ * src/ui/carry/teach_captions.json `build.moments`): they hold 48 more (the four corner tiles of the field in
+ * the twelve files of the iPad and the sideways phone, as the keys' lesson of the same windows holds them), none
+ * with children.
  */
-const TURNED = 4411;
+const TURNED = 4411 + 48;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 

@@ -394,7 +394,9 @@
    "teach_ride_controller_not_approved": "---xxx---xxx",
    "teach_ride_keys_not_approved": "---xxxxxxxxx",
    "teach_ride_mouse_hold": "xxx---------",
+   "teach_ride_mouse_hold_not_approved": "---xxxxxxxxx",
    "teach_ride_mouse_point": "xxx---------",
+   "teach_ride_mouse_point_not_approved": "---xxxxxxxxx",
    "teach_second_hand": "xxxxxxxxxxxx"
   },
   "title": {

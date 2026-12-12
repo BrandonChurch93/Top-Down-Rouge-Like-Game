@@ -4,12 +4,12 @@ BUILT here means "every listed piece is a painted piece of the pack": every item
 
 THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 46. TWO, not built by by-code rows not judged final alone: 0 (none); the rows: none. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
 
-Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3723 carried files, 151020 pieces listed, 151020 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
+Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3741 carried files, 151674 pieces listed, 151674 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
 
 | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
 | --- | --- | --- | --- | --- | --- | --- |
 | hud | 48 | 2616 of 2616 | 0 | 0 | every listed piece painted | - |
-| teach_captions | 99 | 4618 of 4618 | 0 | 0 | every listed piece painted | - |
+| teach_captions | 117 | 5272 of 5272 | 0 | 0 | every listed piece painted | - |
 | found_banner | 12 | 414 of 414 | 0 | 0 | every listed piece painted | - |
 | land_rules | 84 | 4494 of 4494 | 0 | 0 | every listed piece painted | - |
 | boss_warning | 24 | 780 of 780 | 0 | 0 | every listed piece painted | - |
