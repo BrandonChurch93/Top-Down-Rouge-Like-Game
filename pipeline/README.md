@@ -483,3 +483,13 @@ The lead's yes of Dec 9, 2026, 11:04 PM MT, on the data builder's own pick: "a n
 **Seven settings under the plan's own names.** Where the plan gives a name in code marks beside its number in the prose, the name is a setting by a row at the end of `pipeline/settings.prose.tsv`: `crow_sweep_limit_per_block`, `rally_duration_s`, `dive_lead_s`, `dive_lead_cap_L`, `split_child_offset_L`, `burrower_dig_cooldown_s`, `regular_mark_min_travel_L`. A name no line of the plan gives stays out of the settings.
 
 Tests: `pipeline/tests/cuenumbers.test.mjs`, `pipeline/tests/lordnumbers.test.mjs` (the word a pattern finds is held beside the number), `tests/data/seam-names.test.ts` (red first, Dec 9, 2026, 11:11 PM MT: 4 failed of 4), `tests/data/lord-numbers.test.ts`.
+
+## A boss cue that starts, beside the beat of a card, at a moment of its own (O3277)
+
+Some rows of the sound list name, after the beat of a card, a SECOND moment in their brackets that is no beat of any card ("also at the end of the second Charge lane ..."). The reader takes the card's beat from the row's words and does not read the brackets. Such a cue gets `hand` rows in `pipeline/sound-triggers.where.tsv`, and a cue's `hand` rows stand IN PLACE OF what the reader takes from its words (measured Dec 11, 2026: one `hand` row alone left the cue that one line), so the card's beat is written again as the first row and the moment as the second: `bossBeat <body>|<cue>`, told by the simulation by the cue's own id, as every `bossBeat` is. The lines stand in the made file in the order of the rows.
+
+- B283, the stone's thud of the Briar Boggart (`game-plan/sound/cues.tsv` l.595): `attackBeat enemy_la7_briar_boggart|Overhead Smash|strike` and `bossBeat enemy_la7_briar_boggart|B283` (the core math's builder's ask of Dec 11, 2026, 10:06 PM MT, by the lead's word to him; the keeper's row O3277). This head lays the line alone: saying the moment in the simulation is the core math's builder's part (his red test `tests/lands/la7/stone-thud.test.ts`, on his own line), and until it is said the cue plays at the Overhead Smash's strike as before.
+
+The sound keeps a maker of its own (`tests/sound/gen/pairing-gen.ts`) and lays its lines over the view wherever the two differ (`src/sound/pairing-ahead.json`), so a line laid here plays only once that maker makes the same lines: for B283 one row of its `BY_HAND` table, its owner's to write.
+
+To undo: take the cue's `hand` rows out and run `node pipeline/data.mjs`; the cue goes back to the one line of its words. Test: `tests/data/sound-triggers.test.ts` (red first: 1 failed of 11 on main e6621f0f), which reads the body from the cue's name and the card from its words and types neither.

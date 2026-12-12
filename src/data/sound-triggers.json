@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 616,
       "auraEnded": 1,
-      "bossBeat": 138,
+      "bossBeat": 139,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2192,
+    "lines": 2193,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -2623,6 +2623,10 @@
       {
         "key": "enemy_la7_briar_boggart|Overhead Smash|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_briar_boggart|B283",
+        "trigger": "bossBeat"
       }
     ],
     "B284": [
