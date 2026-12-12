@@ -25,3 +25,10 @@ export function ringAt(drawn: Rect, pxPerUnit: number): Ring {
   const out = styles.focus_ring.offset * pxPerUnit - width / HALF;
   return { rect: { x: drawn.x - out, y: drawn.y - out, width: drawn.width + out + out, height: drawn.height + out + out }, width };
 }
+
+/**
+ * The ring the page draws for the control in focus, or none: no control is in focus.
+ */
+export function ringOn(on: { drawn: Rect; unseen: boolean } | undefined, pxPerUnit: number): Ring | null {
+  return on === undefined ? null : ringAt(on.drawn, pxPerUnit);
+}

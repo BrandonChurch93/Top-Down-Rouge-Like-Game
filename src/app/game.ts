@@ -37,7 +37,7 @@ import { faultView } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT, noRideView } from './fault-no-ride';
 import { PLATE_FORM, plateView } from '../ui/land-refused';
 import { layoutWindow } from '../ui/window-rule';
-import { ringAt } from './focus-ring';
+import { ringOn } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
 import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import type { Handed } from '../ui/paint';
@@ -1570,7 +1570,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
     }
     // The ring stands the style's offset off the control's edge, in the window's units (src/app/focus-ring.ts).
-    const ring = on === undefined ? null : ringAt(on.drawn, core.layout().pxPerUnit);
+    const ring = ringOn(on, core.layout().pxPerUnit);
     // The chest's show of this picture (src/app/chest-show-paint.ts): the look's lights and coins into the three
     // guests, and its moves to the painter before the screen is shown; none off the chest: the three stand empty.
     // The calm frame's fade: the frame and the decision composed after it, as one picture; the frame's own
