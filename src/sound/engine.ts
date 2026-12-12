@@ -14,6 +14,7 @@
 import { musicList, settingNumber } from '../data/index';
 import { factsOf, planBudget, sameCapOf } from './budget';
 import type { CueFacts, SoundBudget } from './budget';
+import { Chain } from './chain';
 import { isCut } from './cuts';
 import { MusicDrop } from './drop';
 import type { Drop } from './drop';
@@ -202,6 +203,8 @@ export class SoundEngine {
   private readonly owns = new WeakMap<SourceLike, GainLike>();
   /** The draws of the voices that vary (game-plan/SOUND.md l.136; src/sound/vary.ts). */
   private readonly varier: Varier;
+  /** The chain of the gems, which step up in pitch (game-plan/SOUND.md l.109, l.136; src/sound/chain.ts). */
+  private readonly chain: Chain;
   /** The drops of the music that are on (game-plan/SOUND.md l.187, l.188; src/sound/drop.ts). */
   private readonly drops: MusicDrop;
   /** The beats that are not over, in the order they were asked for (src/sound/beats.ts). */
@@ -222,6 +225,7 @@ export class SoundEngine {
   constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels(), readonly budget: SoundBudget = planBudget()) {
     this.levels = { ...levels };
     this.varier = new Varier(budget);
+    this.chain = new Chain(budget);
     this.drops = new MusicDrop(budget);
   }
 
@@ -492,11 +496,16 @@ export class SoundEngine {
   /**
    * A voice for a cue, joined to its volume and started; null before the tap or with no buffer for it. A low
    * voice is started at the rate of an elite form's move (game-plan/SOUND.md l.157; src/sound/elite.ts). A voice
-   * of a row that varies (l.136; src/sound/vary.ts) is started at a rate and a loudness of its own draw.
+   * of a row that varies (l.136; src/sound/vary.ts) is started at a rate and a loudness of its own draw. A gem's
+   * voice is started at the rate of its place in the chain (l.109, l.136; src/sound/chain.ts).
    */
   // PICK (l.157 writes the elite form's sound "one fixed step lower, set once here: a playback rate of 0.89", and
   // the top of a lowered range of rates would reach into the bottom of the regular's): a low voice takes no rate of
   // the draw and keeps the elite's one; its loudness varies as the regular's does. To undo: the line of `!low`.
+  // PICK (l.136 names the draw for "hits, shots and footfalls" and the chain for "pickups that chain", and a gem
+  // tick has more than one take, so both would set its rate): a gem in a chain takes the chain's rate and no rate
+  // of the draw; its loudness is drawn as before, and with no chain handed its rate is too. For the first
+  // listening stop. To undo: the line of `step`.
   private voice(cue: string, loop: boolean, low = false, at?: number): SourceLike | null {
     const buses = this.buses;
     if (!buses || !this.buffers.has(cue)) return null;
@@ -515,7 +524,9 @@ export class SoundEngine {
     if (low && source.playbackRate) source.playbackRate.value = ELITE_RATE;
     const volume = cue in musicList ? buses.music : buses.sfx;
     const turn = loop ? null : this.varier.next(cue);
-    if (!low && turn?.rate !== undefined && source.playbackRate) source.playbackRate.value = turn.rate; // PICK
+    const step = !loop && factsOf(cue).gem ? this.chain.next(this.now()) : undefined; // PICK
+    const rate = step ?? turn?.rate;
+    if (!low && rate !== undefined && source.playbackRate) source.playbackRate.value = rate; // PICK
     // A loop that ends by a ramp sounds through a volume of its own, which the ramp runs down; a track that begins
     // or ends by a fade, or ends by the ramp, through one too; a voice that varies in loudness through one that
     // stands at its draw.

@@ -96,6 +96,17 @@ export interface SoundBudget {
    * name for it (GateBudget); with none the cover cuts at once and is back at once (src/sound/engine.ts, `turn`).
    */
   coverFadeS?: number;
+  /**
+   * "Gems step up in pitch in code as they chain" (l.109), "pickups that chain step up in pitch and reset after a
+   * pause" (l.136): the share the rate of a gem's voice is multiplied by at each step of a chain. The plan gives
+   * the chain no number and the data holds no name for it (ChainBudget); with not all three of the chain handed
+   * nothing steps (src/sound/chain.ts).
+   */
+  chainStepRate?: number;
+  /** The pause after which a chain begins again (l.136), in seconds of the audio context's own time. */
+  chainPauseS?: number;
+  /** The most steps a chain rises, a count: the plan names no top, and with none nothing steps (src/sound/chain.ts). */
+  chainSteps?: number;
 }
 
 /** The things of the budget the plan gives no number yet: the data owes each, under a name its builder has given. */
@@ -114,6 +125,14 @@ export type FadeBudget = 'musicFadeInS' | 'musicFadeOutS';
 // PICK (game-plan/SOUND.md l.218; no name stands, and none is made up here): the thing is a field of the budget
 // that only a budget made by hand fills. To undo, the day the name stands: its row in a table as BUDGET_FADES'.
 export type GateBudget = 'gateWaitS' | 'coverFadeS';
+/**
+ * The three things of the chain of gems (l.109, l.136), which the plan gives no number: no table holds them and
+ * the plan's budget hands none.
+ */
+// PICK (the lead's mail cm228 of Dec 12, 2026: "the data reads its numbers from the plan alone ... and your tests
+// carry their own"): each is a field that only a budget made by hand fills, and no name of the data is made up
+// here. To undo, the day the plan gives a number and the data a name: its row in a table as BUDGET_FADES'.
+export type ChainBudget = 'chainStepRate' | 'chainPauseS' | 'chainSteps';
 
 /**
  * The name of the plan's value each thing of the budget is read by: the values of the plan's prose the data holds
@@ -139,7 +158,7 @@ export const BUDGET_NAMES = {
   musicDropDb: 'sound_music_drop_dB',
   musicRecoverS: 'sound_music_drop_recover_s',
   musicPauseDropDb: 'sound_music_pause_drop_dB',
-} as const satisfies Record<Exclude<keyof SoundBudget, OwedBudget | BeatBudget | ToComeBudget | FadeBudget | GateBudget>, ProseValueName>;
+} as const satisfies Record<Exclude<keyof SoundBudget, OwedBudget | BeatBudget | ToComeBudget | FadeBudget | GateBudget | ChainBudget>, ProseValueName>;
 
 /**
  * The values of the plan for the sound that no rule of the sound reads yet: the fade of the sounds of skipped

@@ -47,8 +47,9 @@
 //      draws. To undo: `Varier.next`.
 //
 // NOT HELD, each said: "the same take never plays twice in a row" (my head 321bb3f6, tests/sound/takes.test.ts,
-// not under this one); "pickups that chain step up in pitch and reset after a pause" and "a family sound is
-// pitched down for a larger body and up for a smaller one" (l.136): NOT BUILT, the plan gives neither a number;
+// not under this one); "pickups that chain step up in pitch and reset after a pause" (l.136; held since by
+// tests/sound/gem-chain.test.ts, not by this one); "a family sound is pitched down for a larger body and up for
+// a smaller one" (l.136): NOT BUILT, the plan gives it no number;
 // what a real browser sounds like (no file exists; ElevenLabs is 0).
 //
 // No number of the game is typed here: each is asked of the data by its name or read from the plan's own line.
