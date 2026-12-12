@@ -2,11 +2,11 @@
 
 Made by `node pipeline/art/ui_kit.base_table.mjs` from the kit as built and the carried layouts; never edited by hand. MEASURED on the files; the times a screen stands in a ride are PICKS of the script (its `WHEN`, with their places). A picture costs its width times its height times 4 bytes while it is loaded; MB is 1,000,000 bytes, as in the picture ledger.
 
-THE BASE OF THE KIT: 134 files, 57,794,932 B (57.8 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
+THE BASE OF THE KIT: 135 files, 57,849,604 B (57.8 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
 
 | When it is first needed in a ride | Files | Bytes loaded | MB |
 |---|---:|---:|---:|
-| LIVE: the ride goes on under it | 55 | 12,579,268 | 12.6 |
+| LIVE: the ride goes on under it | 56 | 12,633,940 | 12.6 |
 | OPENS OUT OF PLAY: in one step, the ride standing still under it | 72 | 42,496,176 | 42.5 |
 | FROM AN OPEN PAUSE only | 1 | 1,241,280 | 1.2 |
 | THE RIDE'S END only | 0 | 0 | 0.0 |
@@ -16,13 +16,12 @@ OF WHAT OPENS OUT OF PLAY, named by the chest's three alone (evolve_fuse_choice,
 
 ## What a ride's screen names or waits for and the ride lets go
 
-KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT: "A: YES, by the hold menus, your pick: rows and files stay"). 6 files, 6,005,916 B loaded, 892,668 B as fetched: held for the menus, so let go at a land's load, though a carried layout of a ride names the row or a ride's screen waits for it. Why none is drawn, each by its own proof: `pipeline/art/ui_kit.mjs` (`NOT_DRAWN_YET`, each row with its proof; `src/ui/tail-plates.json`, the composer's table of tall kinds; `LAID_AS`, a part a screen's binder lays under another row's name, with `tests/world/kit/ui_kit.lock.test.ts`) and `tests/world/kit/ui_kit.let_go.test.ts`.
+KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT: "A: YES, by the hold menus, your pick: rows and files stay"). 5 files, 5,951,244 B loaded, 885,768 B as fetched: held for the menus, so let go at a land's load, though a carried layout of a ride names the row or a ride's screen waits for it. Why none is drawn, each by its own proof: `pipeline/art/ui_kit.mjs` (`NOT_DRAWN_YET`, each row with its proof; `src/ui/tail-plates.json`, the composer's table of tall kinds; `LAID_AS`, a part a screen's binder lays under another row's name, with `tests/world/kit/ui_kit.lock.test.ts`) and `tests/world/kit/ui_kit.let_go.test.ts`.
 
-MEASURED here by the game's own composer on every carried layout in every window of its family (the windows below): of the 138 pictures of the pack that are not of a run, none is drawn on a carried layout that stands in a ride which has let it go, but where the table below says the screen's binder lays it under another row's name; this script and its --check stop where one is. NOT SEEN by this measure: a picture a painter lays by code at a ride's own moment from the game's state, which no carried layout holds (so banner.danger.tall, which the composer lays for a boss's name of two lines and no carried sample asks for, is of a run by its row, not by this table).
+MEASURED here by the game's own composer on every carried layout in every window of its family (the windows below): of the 137 pictures of the pack that are not of a run, none is drawn on a carried layout that stands in a ride which has let it go, but where the table below says the screen's binder lays it under another row's name; this script and its --check stop where one is. NOT SEEN by this measure: a picture a painter lays by code at a ride's own moment from the game's state, which no carried layout holds (so banner.danger.tall, which the composer lays for a boss's name of two lines and no carried sample asks for, is of a run by its row, not by this table).
 
 | File | px | Bytes loaded | Bytes as fetched | Rows | Named by the carried layouts of | Waited for by | Why it is not drawn | Carried layouts the composer draws it on |
 |---|---|---:|---:|---|---|---|---|---:|
-| `kit/icon.chevrons.danger.webp` | 134 x 102 | 54,672 | 6,900 | icon.chevrons.danger |  | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | no code of the game draws it yet (`NOT_DRAWN_YET`) | 0 |
 | `kit/light.ray.not_approved.webp` | 147 x 1024 | 602,112 | 107,182 | light.ray.not_approved |  | chest | no code of the game draws it yet (`NOT_DRAWN_YET`) | 0 |
 | `kit/plate.boss_name.tall.webp` | 1809 x 195 | 1,411,020 | 186,702 | plate.boss_name.tall |  | hud | no code of the game draws it yet (`NOT_DRAWN_YET`) | 0 |
 | `kit/section.strip.iron.webp` | 1896 x 198 | 1,501,632 | 425,648 | section.strip, section.strip.iron | chest, teach_captions |  | the composer lays it as its tall kind on those screens (`src/ui/tail-plates.json`) | 0 |
@@ -53,7 +52,7 @@ The widest draw of a file is its own width times the largest scale it is drawn a
 
 CUT WIDER THAN ANY USE: 23 files, 10,699,288 B loaded (10.7 MB). REASONED from the measure, nothing cut: each at its widest draw would load 8,608,752 B, 2,090,536 B less (2.1 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 50 files.
 
-DRAWN LARGER THAN CUT in some window: 52 files; in a judged window: 24. AT ITS OWN SIZE: 38. NOT DRAWN by the page: 21.
+DRAWN LARGER THAN CUT in some window: 52 files; in a judged window: 24. AT ITS OWN SIZE: 38. NOT DRAWN by the page: 22.
 
 The largest free trims, by the bytes a cut to the widest draw would give back:
 
@@ -172,6 +171,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/timer.flourish.png` | 200 x 99 | 79,200 | 283 (1.414; 3840 x 2160; teach_captions/teach_ride_computer_t150) | 176 | -83 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, revive_prompt, teach_captions | credits, settings |  |  |
 | `kit/bar.boss.track.well.under.png` | 160 x 94 | 60,160 | 130 (0.809; 3840 x 2160; boss_bar/bar_giant_computer) | 82 | 30 | boss_bar, hud |  |  | defeat |  |
 | `kit/marker.chest.png` | 156 x 90 | 56,160 | 194 (1.244; 3840 x 2160; hud/hud_chest_arrow_computer) | 156 | -38 | hud |  |  |  |  |
+| `kit/icon.chevrons.danger.png` | 134 x 102 | 54,672 | not drawn by the page |  |  | boss_bar (awaited), boss_warning (awaited), found_banner (awaited), hud (awaited), land_rules (awaited), post_revive (awaited) |  |  |  |  |
 | `kit/icon.guide_arrow.elite.png` | 112 x 112 | 50,176 | not drawn by the page |  |  | boss_bar (awaited), boss_warning (awaited), found_banner (awaited), hud (awaited), land_rules (awaited), post_revive (awaited) |  |  |  |  |
 | `kit/icon.coin.png` | 127 x 92 | 46,736 | 169 (1.326; 3840 x 2160; abandon_confirm/abandon_and_ride_computer_t150) | 127 | -42 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm, settings | buy_confirm, defeat, refund_confirm, upgrades, victory |  |
 | `kit/icon.boss_skull.png` | 99 x 109 | 43,164 | 124 (1.252; 2556 x 1179; defeat/defeat_standard_sideways_phone_t150) | 124 | -25 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm, settings | defeat, victory |  |
