@@ -1,5 +1,74 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 179: A MOVER (BY BOTH SIDES UNDER IT; THE JOIN'S OWN HAND MOVES NO RIDE OF THE GAME): THE ENEMIES' BUILDER'S f80c9c4a JOINED INTO ROW O3143'S HEAD, BY THE LEAD'S bb97 (a)
+
+WRITTEN 8:03 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3143-enemies, this
+report's commit, ONE commit over the join 7527523cfb184510d6cdc4f3f460b60f63cdc5c6, whose two parents are
+815ef2e977ba19eb83f1b1d3f7f49311a6eeb827 (agent/boss_builder-o3143, J 174) and
+f80c9c4adfba2416172c4527c3b2557b47aa7e68 (agent/enemies-overmain, the enemies' builder's; 146 over main).
+Main e6621f0fdf6f2c4562263d43346b18fddb1ead77 lies under both; the join is 230 over main, 0 behind. By the
+lead's bb97 (a) of 6:11 AM ("you make it on your seat on the probers line: mend the two knots ... tsc, the
+rides, ONE head; the enemies builder reads the join and says yes in one line before it is named to me") and
+the prober's line of 6:16 AM. Never rebased, never forced. The join's tree:
+a67a354c0c79bfbad04256fd04611e7a76552b35. The numbers J 175 to J 178 are records of my other heads
+(agent/boss_builder-o3332, agent/boss_builder-entry-keys-all) and do not lie under this one.
+
+A MOVER, SAID PLAINLY: my side holds O3219's cure (J 163, J 173) and the enemies' side holds his movers (his
+record, work/reports/enemies_builder.md); against main the head moves what each of them moves. What the
+join's own hand changed is two test files (below) and nothing of src.
+
+TWO FILES KNOTTED, each mended by hand as the lead's words say; no third path touched by hand (the join's
+tree against my merge-tree read of 4:33 AM, af48e587: those two paths apart and no other):
+- `tests/tools/skips.list.ts`, 1 knot: both blocks of comment whole, mine first, then the enemies'
+  builder's (numstat 26/3 against my side, 15/0 against his; the 3 lines gone from my side are three rows his
+  side took out). No row written by hand. `node tools/skips.mjs --check`: PASS, 169 rows.
+- `tests/sim/boss/wayout-real-reader.test.ts`, 2 knots: my side's shape stands (the Reave on its stored bed,
+  J 143; one seed for the Muster's ride); his side's two seeds (`REAVE_SEEDS_ON`, `MUSTER_SEEDS_ON`, found by
+  me over his f6d80445, J 131) are not kept (numstat 7/1 against my side, 90/34 against his).
+  THE MUSTER'S SEED FOUND ANEW BY ONE SCAN (6:20 to 6:29 AM, by the files' stamps; a copy of the file with the
+  seed read from the shell, the Muster's clause alone, laid untracked and taken out again by `mv`): the 30
+  seeds from the bed's first, each ridden beside its twin on the joined tree, every line of the clause asked.
+  THE CLAUSE HOLDS WHOLE AT 0, 5, 8, 10, 14, 16, 19 and 25 on (8 of 30). At 1 and 3 on the two first differ on
+  a Call, not a Muster Line; at the other 20 the two never differ in the fight (among them 18 on, my side's,
+  and 6 on, his). `MUSTER_SEEDS_ON` is 5.
+  PICK (mine, rule 24): 5 on, the first that holds after the bed's own seed. THE UNDO: any other of the
+  eight, one number of the test. No clause moved.
+THE FOUR OTHER FILES BOTH SIDES CHANGED were joined by git and are untouched by hand: `src/sim/boss/index.ts`,
+`src/sim/boss/runner.ts`, `src/sim/boss/warlord.ts`, `tests/lands/la2/level-1-kiter.test.ts` (his eight seeds
+and my 8 lines of O3143 both whole).
+
+MEASURED on the join (my 11 lines, md5 4b213b9f; lowest free disk 2,275 MB), each run alone, niced:
+- `npx tsc --noEmit -p .` on the mended tree before the commit: exit 0, no line written.
+- `tests/sim/boss/wayout-real-reader.test.ts`: 2 of 2.
+- THE WHOLE OF `tests/sim/boss` (458 files): 453 passed, 5 skipped whole, 0 failed; 7,714 tests passed, 139
+  skipped, 7 todo.
+- THE 94 OTHER TEST FILES EITHER SIDE CHANGED (every test file that differs between the join and one of its
+  parents, outside tests/sim/boss): the run read 92 and left the two kiter files of Land 2 unreported, so I
+  rode those two alone after it. 92: 90 passed, 2 failed; 1,622 tests passed, 22 failed, 2 expected fail.
+  THE 22 RED LINES, NONE NEW BY THE JOIN:
+    9 of `tests/lands/la7/entry-key-sounds.test.ts`: the nine entry keys that are not mine, as on 815ef2e9
+      (J 172 to J 174).
+    13 of `tests/sim/integration/ram-ride.test.ts`: red on f80c9c4a itself by the enemies' builder's own
+      record (STATED by him, l.935 of his report: "the test reads a lane's hurt as a capsule; on this line a
+      lane hurts by its card's rectangle (O778, O2670). The contract builder's turn, 2dbc0ff6"). The file
+      lies on his side alone and the join changed no file it loads but mine of src/sim/boss and the sound
+      data; NOT MEASURED by me on f80c9c4a alone (I hold one tree).
+  The two kiter files alone: `tests/lands/la2/level-7-kiter.test.ts` 74 of 74,
+  `tests/lands/la2/level-1-kiter.test.ts` 116 of 116 (the eight seeds).
+- `node tools/skips.mjs --check`: PASS.
+NOT RUN: the other folders of tests (tests/sim/enemies beyond the 54 files a side changed, tests/sim/contract
+beyond 2, tests/app, tests/capture and the stored rides, which move by the two sides' movers and are the
+round's to renew); `node pipeline/data.mjs --check` (my tree does not lay research/round7/compose); the
+whole `npm test`.
+
+NEXT TO THIS, NOT IN THIS HEAD: the enemies' builder's word of 4:25 AM that my turn of O3219 is to be laid
+over `tests/lands/la2/level-1-kiter.test.ts`: it is, by git (my 8 lines stand in his file of eight seeds).
+
+### FILES OF ANOTHER HAND
+
+None changed by my hand. `tests/tools/skips.list.ts` is the tools' file that every seat writes its own block
+in; I wrote no row, only kept both blocks. The enemies' builder's files came in by the join, as he made them.
+
 ## J 174: ROW O3143'S HEAD BROUGHT UP TO MAIN AND TO J 173. THE ROW'S OWN THREE COMMITS ARE TESTS ALONE, NO MOVER; THE HEAD IS A MOVER BY WHAT NOW LIES UNDER IT (O3219, J 163)
 
 WRITTEN 3:14 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3143, this
