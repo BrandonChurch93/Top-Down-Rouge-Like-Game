@@ -3679,3 +3679,12 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - THIN: with the gate's own tick at a take-up (not the one before it) the guard was one step longer than the kept one, and restless-ride (1) and run-scripted (2) went red (run g3); the clause "a state kept at the checkpoint of the hand's opening is taken up word for word" holds that step.
 - NOT HELD: the first lesson; exact rules l.167, "clears old input" (the core's and the page's, ct108 (2)); a ride kept under a Pause over a decision and its replay from the file (such a sim gives no file).
 - NOT RUN: the whole list, a build, a browser; the 125 files of `tests/app` that name no Pause.
+
+### The bed over every level, as rides behind a switch (row O2; `tests/sim/integration/bed-every-level.test.ts`; Dec 11, 2026, 5:04 PM MT; the lead's ruling ct108 (1))
+- THE RULING: the plan's line A2 (`work/PHASE-2-MAP.md` l.176) names the bed over every level, one ride a level, the contract held every tick, replay equal; the sweep is laid in as rides behind a switch, skipped in the plain `npm test`, and my part of O2 closes on ONE run of it over the main of the day when Phase 2 is called whole.
+- THE TEST: a test a level, the lands and levels read from the data; the bed's fighter, the knight kept alive, the bed's cap of twice the level's length; asked: a Clear before the cap, no fault on any tick, `checkReplay` equal at every checkpoint and at the end, the file whole through a text. Asked by `BED_SWEEP=all`, a list of lands by number or of levels by id; `BED_SWEEP_SEED=1` for the bed's other seed.
+- THE HEAD: `agent/contract-bed-every-level` `515ecac7`, one commit over main `c8fa7029`; one row of mine in `tests/tools/skips.list.ts`.
+- GREEN, MEASURED over main, 5:00 to 5:03 PM MT: unasked, 80 skipped of 80; `BED_SWEEP=LA1.1`, 1 of 1 in 145 s, 0 faults, replay equal at 117 of 117 checkpoints; skips PASS, 171 rows; tsc 0.
+- MEASURED before, by a probe of the same ride with no replay asked (the first seed; lands 1 to 5 over `567ee9a4`, 6 to 8 over `c8fa7029`): 80 of 80 by a Clear, 0 faults, none capped; the knight's health at 1 on every ride (row O3223); a minus zero in `state.rider.vel` on every ride (row O3224, the rider and field builder's).
+- NOT HELD: a knight who can die; another rider than the fighter; the second seed unless asked.
+- NOT RUN: the other 79 levels through this file; the whole list.
