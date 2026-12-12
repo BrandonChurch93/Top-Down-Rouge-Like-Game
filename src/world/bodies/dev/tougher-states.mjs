@@ -138,7 +138,9 @@ try {
     const stills = [];
     if (kept.length > 0) await start(level);
     for (const b of kept) {
-      const there = await say('rideTo', b.tick / HZ);
+      // half a tick short of the tick sought: the page steps until its tick is no less than seconds times the rate, and a
+      // tick over the rate times the rate is not always that tick in a float (tests/world/bodies/ride-to-tick.test.ts)
+      const there = await say('rideTo', (b.tick - 0.5) / HZ);
       if (there.tick !== b.tick) throw new Error(`${level}: the second ride stands at tick ${there.tick}, not at ${b.tick} (${there.end})`);
       await say('flashingIs', 'on');
       const now = await say('stateNow', b.id);
