@@ -15,7 +15,7 @@ import type { State } from '../sim/contract/index';
 import { borderSpan, bossMarker, bossSafe, entryChevrons, OPPOSITE } from './edge-marker';
 import type { SafeRect, Side } from './edge-marker';
 import { GATE_MARKER, gateMarks } from './gate-marks';
-import { chevronsBeside } from './lane-entry';
+import { CHEVRON_KIT_ROW, chevronsBeside, chevronsInKitLook } from './lane-entry';
 import { markerAside } from './marker-aside';
 import type { LayoutElement } from './layouts';
 import type { WindowLayout } from './window-rule';
@@ -75,16 +75,23 @@ function besideMarker(gate: LayoutElement, marker: LayoutElement, state: State, 
  * it (besideMarker above); the app's `clearOfHud` moves each off the HUD as before. To undo: the order below.
  * `settle`: how the page settles the boss's marker clear of the HUD (the app's `clearOfHud`), told so that the
  * marker gives way to his own mark from where it will stand (`markerAside`); as handed where none is told.
+ * `rows`: the rows of the page's kit (the register's `parts`). O1371: where they are handed and hold the
+ * chevrons' row (lane-entry.ts, CHEVRON_KIT_ROW), each chevron is laid as the kit's picture alone
+ * (`chevronsInKitLook`: BALANCE-feel.md l.127, "danger-coloured"), in its own room, on the boss's screen and
+ * in the field; where none is handed or the row is not among them, the stand-in, as it stood. A WORKING LOOK
+ * under the guard (the picture is "not approved" in the register). NOT BUILT, said: THE PULSE of l.127, which
+ * has no rate in the plan or the settings. To undo: hand no rows.
  */
-export function dangerOnBorder(form: LayoutElement, state: State, lay: WindowLayout, barShown: boolean, row: number, settle: (marker: LayoutElement) => LayoutElement = (m) => m): LayoutElement[] {
+export function dangerOnBorder(form: LayoutElement, state: State, lay: WindowLayout, barShown: boolean, row: number, settle: (marker: LayoutElement) => LayoutElement = (m) => m, rows?: Readonly<Record<string, { size: readonly [number, number] } | undefined>>): LayoutElement[] {
   const share = barShown ? undefined : row;
   const bare = barShown ? bossMarker(form, state, lay) : null;
   const gates = gateMarks(form, state, lay, share);
-  if (bare === null) return [...entryChevrons(form, state, lay, share), ...gates];
+  const chevrons = rows === undefined ? entryChevrons(form, state, lay, share) : chevronsInKitLook(entryChevrons(form, state, lay, share), CHEVRON_KIT_ROW, rows[CHEVRON_KIT_ROW]);
+  if (bare === null) return [...chevrons, ...gates];
   const safe = bossSafe(state.view, share);
   // O1811: the lord's marker stands aside from the start of his own mark (floor reader 6's src/ui/marker-aside.ts);
   // `settle` is where the page brings a marker clear of the HUD, so the marker is judged where it will stand.
   const marker = markerAside(bare, state, lay, safe, settle) ?? bare;
   // O1371: a chevron on the lord's marker, or nearer it than the plan's inset, stands beside it along its own border (src/ui/lane-entry.ts `chevronsBeside`).
-  return [...chevronsBeside(entryChevrons(form, state, lay, share), marker, state, lay, safe), ...gates.map((gate) => besideMarker(gate, marker, state, lay, safe)), marker];
+  return [...chevronsBeside(chevrons, marker, state, lay, safe), ...gates.map((gate) => besideMarker(gate, marker, state, lay, safe)), marker];
 }

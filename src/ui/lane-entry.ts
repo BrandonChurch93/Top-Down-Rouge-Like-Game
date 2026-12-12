@@ -200,6 +200,8 @@ export function chevronsBeside(chevrons: readonly LayoutElement[], marker: Layou
 
 /** The name of the one part of a chevron in the kit's look: an arrow, so `isChevronPart` keeps it where a chevron is laid again. */
 export const CHEVRON_PICTURE = 'attack-entry chevrons arrow';
+/** The kit's row of the attack-entry chevrons' picture (public/assets/ui/kit/register.json), by its name: what `dangerOnBorder` asks of the rows the page hands it. */
+export const CHEVRON_KIT_ROW = 'icon.chevrons.danger';
 const QUARTER = 90; // degrees: a unit of the turn
 const FULL = 360; // degrees: a whole turn
 
@@ -216,9 +218,11 @@ const FULL = 360; // degrees: a whole turn
  *
  * `part` and `row` are HANDED: the name of the kit's row and the row itself as the page's register holds it
  * (undefined where the kit of this page has no such cut: then the list is given back as it was, the stand-in).
- * This file names no row of the kit: pipeline/art/ui_kit.mjs holds the danger chevrons on NOT_DRAWN_YET "until
- * the HUD's painter lays the chevron from this picture", and tests/world/kit/ui_kit.let_go.test.ts holds that
- * no file under src names it; who lays it names it, with the kit builder's child.
+ * WHO LAYS IT (the keeper's row O1371, the cure of Dec 11, 2026): src/ui/border-danger.ts `dangerOnBorder`,
+ * where the page's chevrons are laid, with the kit's rows the page hands it and the row's name below
+ * (CHEVRON_KIT_ROW). pipeline/art/ui_kit.mjs held the danger chevrons on NOT_DRAWN_YET "until the HUD's
+ * painter lays the chevron from this picture", and tests/world/kit/ui_kit.let_go.test.ts holds that no file
+ * under src names a row of that list: the name stands here with the kit builder's child, which takes it off.
  *
  * THE TURN: the composed guide arrow is cut pointing up and the kit's chevrons pointing right (the register's
  * picture, looked at), a quarter turn on; so the picture's turn is the stand-in's arrow's less a quarter. The

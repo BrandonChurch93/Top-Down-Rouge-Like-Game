@@ -1119,7 +1119,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // beside the HUD's. None where the scene hands no bars (src/app/world.ts `barsSeen`).
       const seen = barsSeen(scene as ListsBars);
       const barParts = smallBarParts(seen === null ? [] : seen.bars, markerBodies(state, row, cued), seen === null ? null : seen.track, seen === null ? 0 : seen.unitL, seen === null ? state.view : seen.cam, lay);
-      if (form !== null) danger.push(...dangerOnBorder(form, state, lay, barShown, row, (marker) => clearOfHud([marker], [...laid.elements, ...barParts], lay, state.view)[0]!));
+      if (form !== null) danger.push(...dangerOnBorder(form, state, lay, barShown, row, (marker) => clearOfHud([marker], [...laid.elements, ...barParts], lay, state.view)[0]!, kit.register.parts));
       // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
       // border, and one that would lie over the block goes under it (clearOfHud).
       if (arrows) gold.push(...guideMarkers({ chest: chestForm, elite: elites ? form : null }, state, lay, row, cued, cut));
