@@ -807,6 +807,31 @@
 // STATED by reading, no probe: each reader asks a shot, a mark that does not stay, an aura, or a body
 // that lives. PICK of the tests (no line of the plan names the word): the ring bears it, as this folder's
 // bed and its measures of the window know a hazard of this hand by it. To undo: that describe.
+// THE SEVENTY-FIRST SWEEP (seed 71, the first of a FOURTH SET of changes: a branch forced each way, the other
+// side of a comparison, nought for one, a word of a stage or a phase for another; 970 changes on 450 lines
+// counted before it): 57 changes (45 of play.ts, 10 of cards.ts, 1 of reads.ts, 1 of way.ts),
+// 50 caught, 7 stood. One is held, at the foot of this file; six change nothing in a run.
+// `playOn`, "if (cards.length === 0) return 'free';" with "=== 1": a body of no cards went on and was given a
+// bag (0 of 1,149,301 asks of `playOn` on this folder's tests were of such a body: the frame asks `plays`
+// first). Held: the hand's think asked of such a body says free and writes nothing on it. Of the three
+// clauses, the body as it was and no bag are red on the change each alone; the word 'free' alone is not
+// (the hand says it in the end, with no card to begin) and stands for the line's own word.
+// THE SIX, each probed on 832 plays, 0 differ, unless said:
+// `bare`, the type of `beat`, "'tell'" with "'live'", and cards.ts MarkInit, `from?`, "'strike'" with
+// "'tell'": a word of a type, gone before a run. Not probed; tsc refuses each (2 and 4 errors). The
+// tool now passes over a word in a union of a type.
+// `beginAct`, the circle of a summon's site, "from: 'tell'" with "'live'": the circle is handed to `lay`,
+// which does not read `from` (STATED by reading: `askedOf` and `beginAct` read it, of an act's marks); tsc
+// refuses it (1 error).
+// `playOn`, the root on a rush, "if (h && h.own['form'] === 'rush')" with "if (true || ...": every mark of
+// the list spent, not the rush's alone. On 489 roots laid on each tick of a rush's strike in turn (12 plays)
+// and on 489 ticks of a rush's strike played after the elite's other card (12 plays) the list held the
+// rush's mark alone; so on this folder's tests (38 roots of a rush, 0 with another mark). tsc refuses it
+// (2 errors).
+// cards.ts `rallyCard`, the ring's "live: look === 'aura' ? ... : 0" with ": 1": each of its 4 calls names
+// the look 'aura'; no card reaches the other arm.
+// way.ts `wayACodes`, "if (wayA) return wayA;" with "if (false && wayA)": a memo; the list is read from the
+// plan's table again at each ask, the same.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
@@ -8133,5 +8158,28 @@ describe('the seventieth sweep: the ring a death leaves bears the hand\'s own wo
       }
     }
     expect(rings, 'an elite with a death card').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+// THE SEVENTY-FIRST SWEEP (seed 71).
+
+describe('the seventy-first sweep: a body of no cards is left free by the hand\'s think (play.ts `playOn`, "if (cards.length === 0) return \'free\';"; the second sweep: "the hand plays a named elite whose body holds cards, and no other")', () => {
+  it.each([false, true])('a veteran %s: the hand\'s think asked of a walker, of a named elite with a walker\'s body and of one of no known body says free and writes nothing on any of them, with a boss\'s warning or without', (veteran) => {
+    const warning = (): BossFight => ({ fight: 0, last: false, card: 'A fight of the test', enemyId: -1, stage: 'warning', warningUntil: NEVER, ring: null, open: false, openUntil: 0, own: {} });
+    for (const warned of [false, true]) {
+      const bed = makeEliteBed('Ironclad Captain', false, veteran);
+      const walker = bed.regular(half(bed.e.radius), half(bed.e.radius));
+      const dressed: Enemy = { ...walker, ai: { ...walker.ai }, form: 'namedElite' };
+      const unknown: Enemy = { ...walker, ai: { ...walker.ai }, form: 'namedElite', body: 'no.body.of.the.catalogue' as DataId };
+      if (warned) bed.state.boss = warning();
+      for (const [what, body] of [['a walker', walker], ['a named elite with a walker\'s body', dressed], ['a named elite of no known body', unknown]] as const) {
+        const at = `${what}${warned ? ', at a warning' : ''}`;
+        expect(elites.plays(body), `${what}: the hand plays it`).toBe(false);
+        const before = JSON.stringify(body);
+        expect(elites.think(bed.state, bed.ctx, body, bed.host), `${at}: what the hand's think says`).toBe('free');
+        expect(JSON.stringify(body), `${at}: the body after the hand's think`).toBe(before);
+        expect(body.ai['elite'], `${at}: no bag of the hand's`).toBeUndefined();
+      }
+    }
   }, LIMIT_MS);
 });
