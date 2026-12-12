@@ -40,6 +40,13 @@ The regular is the knight's painter's body (`assets-src/body-la1-brigand-crossbo
 
 Each take was looked at whole at its full size. None holds a title word, a brand, another game's art, a real person, a letter or a number.
 
+## The dark edge closes the holes the rim leaves no floor in (ROW O3370, Dec 12, 2026; by code, no take)
+
+- THE FAULT, THE CURE, THE PICKS, THE TEST AND THE SHEET: `assets-src/body-la1-ogre-knight-elite/RECIPE.md`, the section of this row. The script is `assets-src/body-common/rim-gaps.py`, called by this part's `make.py` after `derive.py` made `edge/` and before `crest.py` and `bake.py` read it. The keys and `flash/` are not touched.
+- HERE, by `gaps.json`, made by the makers alone (MEASURED 12:21 to 12:22 PM MT, each exit 0: `make.py`, `../body-common/bake.py --again`): 97 holes closed in 30 keys, 9,892 px; the rim's reach 11.25 px, the dark edge's clearance 6.21 px. 2,633 of the plan's narrow gaps are left as they lie (`game-plan/BALANCE-feel.md` l.214; the maker's count, STATED: no test holds it): the gold still stands in those in the game. Changed: 30 of `edge/`, 30 of `baked/`, 26 of `crest/`, `marks.json`; `gaps.json` is new.
+- RED UNTIL THE SHEETS' BUILDER PACKS ANEW AND THE JUDGE IS RUN ONCE (the lead's bod221): `tests/world/bodies/outline-judge.test.ts` l.224 for this part, and `node pipeline/art/pack.mjs --check`.
+- NOT LOOKED AT IN THE GAME: the tougher Brigand Crossbowman is on the row's sheet by its source alone, one key cut at the largest hole the cure closes in it.
+
 ## What is here, and how it is made
 
 - `make.py` (the same file in the four elites' folders; changed in this commit): besides what it did, it runs the regular's own script named by `own.json` `afterCut` after the cut (here `quarrel.py`, with the file named by `copies`), takes the elite's own names of the quarrel's keys from `own.json` `quarrel`, and hands the regular's `derive.py` the danger's cue where the regular's `keys.json` holds `dangerCue`. MEASURED: the three other elites made again by the changed file: no file of their folders changed.

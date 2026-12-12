@@ -348,6 +348,13 @@ Figure 1 is the exact pose of image 1, copied unchanged. Figures 2 to 5 are the 
 In every figure it stays a heavy stone statue come alive: it never becomes a living furry wolf or dog, never grows larger wings, never loses a horn, and its wings stay small, ragged and stubby, far too small to fly.
 ```
 
+## The dark edge closes the holes the rim leaves no floor in (ROW O3370, Dec 12, 2026; by code, no take)
+
+- THE FAULT, THE CURE, THE PICKS, THE TEST AND THE SHEET: `assets-src/body-la1-ogre-knight-elite/RECIPE.md`, the section of this row. The script is `assets-src/body-common/rim-gaps.py`, called by this part's `make.py` after `derive.py` made `edge/` and before `crest.py` and `bake.py` read it. The keys and `flash/` are not touched.
+- HERE, by `gaps.json`, made by the makers alone (MEASURED 12:19 to 12:21 PM MT, each exit 0: `make.py`, `../body-common/bake.py --again`): 79 holes closed in 23 keys, 2,349 px; the rim's reach 15.25 px, the dark edge's clearance 8.418 px. 2,399 of the plan's narrow gaps are left as they lie (`game-plan/BALANCE-feel.md` l.214; the maker's count, STATED: no test holds it): the gold still stands in those in the game. Changed: 23 of `edge/`, 23 of `baked/`, 25 of `crest/`, `marks.json`; `gaps.json` is new.
+- RED UNTIL THE SHEETS' BUILDER PACKS ANEW AND THE JUDGE IS RUN ONCE (the lead's bod221): `tests/world/bodies/outline-judge.test.ts` l.224 for this part, and `node pipeline/art/pack.mjs --check`.
+- NOT LOOKED AT IN THE GAME: the tougher Gargoyle Hound is on the row's sheet by its source alone, one key cut at the largest hole the cure closes in it.
+
 ## What is here, and how it is made
 
 - `make.py`: makes the whole folder from `assets-src/body-la1-gargoyle-hound/` and from this part's own sheet (`own.json`). It copies, byte for byte, the one original of the regular that holds a key the elite shares with it (the recovery's sheet) and stops if a sha256 parts; it writes `keys.json` (the regular's, with this part's own sheets in the place of the regular's sheets of every clip but the recovery) and cuts all 31 keys anew with the regular's `cut-keys.py`, then stops unless each of the 3 shared keys (the recovery's) is the regular's file byte for byte; it writes `part.json` (form `elite`, 31 keys, 31 edges and 31 flashes, each frame with `from`); it runs the regular's own `derive.py` on this folder, which makes `edge/`, `flash/` and `marks.json` at this part's scale. Run it again after any change of the regular's keys. `tests/world/bodies/keys.test.ts` fails if a shared key parts from the regular's file or an own key comes from a sheet the regular holds.

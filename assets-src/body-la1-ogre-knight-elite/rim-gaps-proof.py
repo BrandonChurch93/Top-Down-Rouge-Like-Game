@@ -20,6 +20,9 @@ the tougher Ogre-Knight cut at his largest closed hole, each pixel GAP_ZOOM time
 after, through the tell while its key 1 is drawn; and the same stills whole at 100 percent in each shown window.
 The script stops where a part's key is one picture before and after, where the first still of the tell does not
 differ at the hole by more than differ.SEEN of 255, and where the two stages cut two places of a floor.
+A sheet over the sheets' limit (S.LIMIT) is cut by its pairs of rows (a BEFORE row and the AFTER row under it,
+never parted), in their order, into parts that each stay under it: every part wears the whole legend and says
+which part of how many it is.
 No size is typed: the windows' px a L are the stills' own; the cuts, the zooms and the gaps are the sheet's layout.
 """
 import importlib.util, io, json, os, subprocess, sys
@@ -57,7 +60,9 @@ STEM = "Dusk Knight - The dark edge closes a hole of a tougher body that the rim
 # the commit before the cure (the failing test): what the folders held before is read from it
 BEFORE = '64b5330f203b24d543515239352e284ef2e3947e'
 # the sheet's own layout: the times a pixel of the source and of a still at the hole, the room round the hole in its own sizes
-SOURCE_ZOOM, GAP_ZOOM, ROOM = 3, 6, 3.0
+SOURCE_ZOOM, GAP_ZOOM, ROOM = 3, 4, 3.0
+# the sheet's own layout: a part is closed where one more pair of rows would bring it over this share of the sheets' limit (S.LIMIT)
+FIT = 0.95
 # What a fresh eye would fault, written after the look at the sheet at its full size (the painter's word, no measure).
 EYE = os.path.join(HERE, 'rim-gaps-eye.json')
 
@@ -215,14 +220,33 @@ def sheet():
         W.STATUS,
         f"THE TREES: BEFORE {stages['before'][1]['tree']} (the stage `after` of row O3349; the source of {BEFORE}). AFTER {stages['after'][1]['tree']}. Both stand over {under} and not over 02dfdff035c829feb1a1b9021385ca3a125d15e6.",
     ]
-    out = S.legend(W.stack(rows, bold), f"THE DARK EDGE CLOSES A HOLE OF A TOUGHER BODY THAT THE RIM LEAVES NO FLOOR IN, before and after, the tougher Ogre-Knight alone, over {under[:8]}", words)
+    title = f"THE DARK EDGE CLOSES A HOLE OF A TOUGHER BODY THAT THE RIM LEAVES NO FLOOR IN, before and after, the tougher Ogre-Knight alone, over {under[:8]}"
+
+    def laid(some, i, n):
+        said = [] if n == 1 else [f"THIS IS PART {i} OF {n} of one sheet, cut in its order at the sheets' limit of size, a BEFORE row always with its AFTER row. The words under are the whole sheet's: the source's two rows lead part 1."]
+        out = S.legend(W.stack(some, bold), title + ('' if n == 1 else f', part {i} of {n}'), said + words)
+        held = io.BytesIO()
+        out.convert('RGB').save(held, 'JPEG', quality=92)
+        return out, held.tell()
+
+    pairs = [rows[i:i + 2] for i in range(0, len(rows), 2)]
+    if any(len(p) != 2 or not p[0][0].startswith('BEFORE') or not p[1][0].startswith('AFTER') for p in pairs):
+        H.stop('the rows are not pairs of a BEFORE row and its AFTER row')
+    parts = [[]]
+    for pair in pairs:
+        if parts[-1] and laid(parts[-1] + pair, len(parts), len(rows))[1] > S.LIMIT * FIT:
+            parts.append([])
+        parts[-1] += pair
     for f in sorted(f for f in os.listdir(PROOF) if f.startswith(STEM)):
         os.remove(os.path.join(PROOF, f))
-    file = f"{STEM}, over {under[:8]} - {out.width}x{out.height}.jpg"
-    facts['sheet'] = {'file': file, 'bytes': S.write(out, os.path.join(PROOF, file))}
+    facts['sheets'] = []
+    for i, some in enumerate(parts, 1):
+        out, _ = laid(some, i, len(parts))
+        file = f"{STEM}, {'' if len(parts) == 1 else f'part {i} of {len(parts)}, '}over {under[:8]} - {out.width}x{out.height}.jpg"
+        facts['sheets'].append({'file': file, 'bytes': S.write(out, os.path.join(PROOF, file)), 'rows': [word for word, _ in some]})
+        print(f"WROTE {file}, {facts['sheets'][-1]['bytes']} bytes, {len(some)} rows")
     facts['eye'] = eye
     json.dump(facts, open(os.path.join(PROOF, 'rim-gaps.json'), 'w'), indent=1)
-    print(f"WROTE {file}, {facts['sheet']['bytes']} bytes")
 
 
 if __name__ == '__main__':
