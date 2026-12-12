@@ -10,6 +10,8 @@
 // picture (that is `Kit.late`'s); an asking in the menus or before any telling; an asking while a telling is
 // being carried out (the screen of the time before is drawn again without its rows then, by `Kit.hold`'s own
 // word: "a part asked meanwhile is" its stand-in). What the kit gives is not changed by the counting.
+// NOR A ROW THE KIT KEEPS FOR THE RIDE'S SCREEN LAID AT THE TELLING (row O3070): a row the kit had, asked for
+// in the telling's own turn, stays and is a late ask (`Kit.late`), so it is held and none of this count.
 // NOR A LAYING THAT IS NOT SHOWN (`Kit.aside`; MEASURED in a played ride, the computer's window, on this line
 // before this clause: the count held the Title's two paintings at a ride's first picture, asked by nothing a
 // player sees): a painter that lays a screen to learn what it asks for (`asksOf`) and one that lays a screen
@@ -128,20 +130,46 @@ describe('the rows a painter asks for in a ride that the ride\'s holding does no
     expect(kit.unheld?.()).toEqual([IN_MENUS, IN_MENUS, IN_OVER]);
   });
 
-  it('an asking while a telling is being carried out is not counted: the screen of the time before, drawn again without its rows at the telling, and whatever is drawn before the telling has settled', async () => {
+  it('an asking while a telling is being carried out is not counted: the screen of the time before, drawn again without its rows at the telling, and whatever is drawn in a later turn before the telling has settled', async () => {
     const kit = await kitOf();
     await kit.hold!(MENUS);
     const seen: boolean[] = [];
     // The screen that stands: a painter of the menus that is told to draw again when the kit lets its rows go.
     kit.watch!(() => { seen.push(kit.texture(IN_MENUS) === undefined); });
     const told = kit.hold!(RUN, []);
+    // A later turn than the telling's own, which ends at a microtask queued inside `hold` (row O3070, below).
+    await Promise.resolve();
     kit.texture(IN_MENUS);
     await told;
     expect(seen).toContain(true);
+    expect(seen).not.toContain(false);
     expect(kit.unheld?.()).toEqual([]);
-    // The telling has settled: a screen of the ride that asks for the row is counted.
-    kit.texture(IN_MENUS);
+    expect(kit.late?.()).toEqual([]);
+    // The telling has settled: a screen of the ride that asks for the row is not given it and is counted.
+    expect(kit.texture(IN_MENUS)).toBeUndefined();
     expect(kit.unheld?.()).toEqual([IN_MENUS]);
+  });
+
+  // THE RIDE'S SCREEN LAID AT THE TELLING (row O3070, V1's cure in `hold` and `letGo`; his word of Dec 12, 2026,
+  // 9:02 AM MT: the sense of his rule, with its bounds: the telling turns the word to the ride's, the kit had the
+  // picture at the asking, the asking stands in the telling's own turn, and the telling would let the picture
+  // go). Such a row is held, so it is none of this count: it stands in `Kit.late`, once.
+  it('an asking in the telling\'s own turn is the ride\'s screen laid at the telling: its row stays, stands once in the late asks and is never counted; a row beside it that nothing asked for goes and is counted when asked', async () => {
+    const kit = await kitOf();
+    await kit.hold!(MENUS);
+    const seen: boolean[] = [];
+    kit.watch!(() => { seen.push(kit.texture(IN_MENUS) === undefined); });
+    const told = kit.hold!(RUN, []);
+    kit.texture(IN_MENUS);
+    await told;
+    expect(seen).not.toContain(true);
+    expect(kit.texture(IN_MENUS)).toBeDefined();
+    expect(kit.late?.()).toEqual([IN_MENUS]);
+    expect(kit.unheld?.()).toEqual([]);
+    expect(kit.texture(IN_MENUS_TOO)).toBeUndefined();
+    kit.texture(IN_MENUS);
+    expect(kit.unheld?.()).toEqual([IN_MENUS_TOO]);
+    expect(kit.late?.()).toEqual([IN_MENUS]);
   });
 
   it('a single picture a screen asks for in a ride is not counted here: it is the late asks\'', async () => {
