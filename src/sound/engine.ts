@@ -35,6 +35,13 @@ export interface GainLike {
   gain: ParamLike;
   connect(to: unknown): unknown;
 }
+/** A filter of Web Audio (a BiquadFilterNode fits it): its kind by the browser's word, and the frequency it turns at. */
+export interface FilterLike {
+  type: string;
+  /** The highest frequency the browser lets it stand at is the param's own `maxValue` (an AudioParam has it). */
+  frequency: ParamLike & { readonly maxValue?: number };
+  connect(to: unknown): unknown;
+}
 export interface SourceLike {
   buffer: unknown;
   loop: boolean;
@@ -61,6 +68,8 @@ export interface ContextLike {
   resume(): Promise<void>;
   createGain(): GainLike;
   createBufferSource(): SourceLike;
+  /** A filter (an AudioContext has it). The engine asks for one only where the budget dulls the music on the Pause. */
+  createBiquadFilter?(): FilterLike;
 }
 
 /** The three volumes of the settings screen, in per cent. */
@@ -77,6 +86,10 @@ export interface SoundLevels {
 const PERCENT = 100;
 const SILENT = 0;
 const RUNNING = 'running';
+/** The browser's word for a filter that lets the low through and dulls what lies above its frequency. */
+const LOWPASS = 'lowpass';
+/** The drop of the music the dulling follows: the Pause's (src/sound/drop.ts). */
+const PAUSE_DROP: Drop = 'pause';
 
 /** The volumes as the plan's settings open them. */
 export const planLevels = (): SoundLevels => ({
@@ -103,6 +116,8 @@ interface Buses {
   master: GainLike;
   sfx: GainLike;
   music: GainLike;
+  /** The filter that dulls the music on the Pause, with the frequency it is dulled at and the one it stands open at; absent where nothing is dulled. */
+  dull?: { filter: FilterLike; dullHz: number; openHz: number };
 }
 
 export class SoundEngine {
@@ -127,6 +142,8 @@ export class SoundEngine {
   private readonly varier: Varier;
   /** The drops of the music that are on (game-plan/SOUND.md l.187, l.188; src/sound/drop.ts). */
   private readonly drops: MusicDrop;
+  /** True while the music is dulled (src/sound/engine.ts, `dull`). */
+  private dulled = false;
   private levels: SoundLevels;
 
   constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels(), readonly budget: SoundBudget = planBudget()) {
@@ -161,10 +178,15 @@ export class SoundEngine {
       const sfx = context.createGain();
       const music = context.createGain();
       sfx.connect(master);
-      music.connect(master);
+      const dull = this.filter(context);
+      if (dull) {
+        music.connect(dull.filter);
+        dull.filter.connect(master);
+      } else music.connect(master);
       master.connect(context.destination);
-      this.buses = { context, master, sfx, music };
+      this.buses = { context, master, sfx, music, ...(dull ? { dull } : {}) };
       this.set();
+      this.dull();
       // A loop asked for before the tap gets its voice now.
       this.fill();
     }
@@ -206,6 +228,49 @@ export class SoundEngine {
     }
     gain.setValueAtTime(level * share, now);
     gain.linearRampToValueAtTime(level * to, until);
+  }
+
+  /**
+   * The filter that dulls the music on the Pause (game-plan/SOUND.md l.188: "Code lowers and dulls the music on
+   * Pause. The dulling is a PROPOSAL of the land reader and is tried at the same stop"), as the tap makes it; none
+   * where nothing is dulled.
+   */
+  // PICK (the plan says "dulls" and no more; the lead's mail cm227 of Dec 12, 2026: "build ... the dulling at a
+  // working strength of your choice"): a filter that lets the low through, on the music alone, between the music's
+  // volume and the master; made only where the budget hands a strength (musicPauseDullHz) and the browser makes a
+  // filter and tells the highest frequency it may stand at. Open, it stands at that highest, which is the
+  // browser's own: no number is typed for "not dulled". Else the music goes to the master as it did. To undo:
+  // this method and `dull`.
+  private filter(context: ContextLike): Buses['dull'] {
+    const dullHz = this.budget.musicPauseDullHz;
+    const filter = dullHz === undefined ? undefined : context.createBiquadFilter?.();
+    const openHz = filter?.frequency.maxValue;
+    if (dullHz === undefined || filter === undefined || openHz === undefined) return undefined;
+    filter.type = LOWPASS;
+    filter.frequency.value = openHz;
+    return { filter, dullHz: Math.min(dullHz, openHz), openHz };
+  }
+
+  /** The dulling follows the Pause: on while the Pause's drop of the music is on, off when it ends. */
+  // PICK (l.188 says the dulling of the Pause alone, and names no time for it): no warning, hand or chest dulls;
+  // the dulling comes at once and goes over the time the music takes to recover, in a straight line of the
+  // frequency on the audio context's own time, as the volume beside it does (src/sound/drop.ts). With no time to
+  // recover, no time of the context or a frequency that knows no ramp it goes at once. To undo: this method.
+  private dull(): void {
+    const dull = this.buses?.dull;
+    const dulled = this.drops.has(PAUSE_DROP);
+    if (!dull || dulled === this.dulled) return;
+    this.dulled = dulled;
+    const frequency = dull.filter.frequency;
+    const now = this.now();
+    const recoverS = this.budget.musicRecoverS;
+    if (now !== undefined) frequency.cancelScheduledValues?.(now);
+    if (dulled || now === undefined || recoverS === undefined || !frequency.setValueAtTime || !frequency.linearRampToValueAtTime) {
+      frequency.value = dulled ? dull.dullHz : dull.openHz;
+      return;
+    }
+    frequency.setValueAtTime(dull.dullHz, now);
+    frequency.linearRampToValueAtTime(dull.openHz, now + recoverS);
   }
 
   /** The settings screen moved a volume. */
@@ -504,7 +569,10 @@ export class SoundEngine {
    * so that the music stands where it should when it is heard.
    */
   hear(moves: { end: readonly string[]; cut?: readonly string[]; fire: readonly string[]; low?: readonly string[]; drop?: readonly Drop[]; lift?: readonly Drop[] }): void {
-    if ((moves.drop || moves.lift) && this.drops.take(moves.drop ?? [], moves.lift ?? [], this.now())) this.music();
+    if (moves.drop || moves.lift) {
+      if (this.drops.take(moves.drop ?? [], moves.lift ?? [], this.now())) this.music();
+      this.dull();
+    }
     for (const cue of moves.end) this.stop(cue);
     for (const cue of moves.cut ?? []) this.cut(cue);
     for (const cue of moves.fire) this.fire(cue, moves.low?.includes(cue) ?? false);

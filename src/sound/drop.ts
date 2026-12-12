@@ -45,6 +45,16 @@ export const DROP_ENDS: Readonly<Record<Drop, readonly TriggerName[]>> = {
 /** The triggers that end every drop. */
 export const DROPS_OVER: readonly TriggerName[] = ['runBegins', 'runEnded'];
 
+// PICK (the lead's mail cm227 of Dec 12, 2026, (a): "the music turns down while the Pause panel is open, however it
+// was opened; so a Pause the app opens by itself (src/app/core.ts l.2347) owes the count the same word as a pressed
+// one"; the app's builder's pick, his mail of 2:56 AM MT: "the music drops and the Pause's own sound is NOT heard
+// (nobody pressed), so give the count a word of its own for it"): no new trigger. The app says the same move with
+// this key (`sounds.app('pause', UNPRESSED)`, `sounds.app('resume', UNPRESSED)`): the Pause's and Resume's sounds
+// are paired with the empty key alone, so neither is heard, and a drop reads the trigger and no key. If the lead
+// rules the sound is heard there too, the app drops the key and nothing here turns. To undo: this word.
+/** The key of a Pause, and of its end, that nobody pressed: the app laid or lifted it by itself. */
+export const UNPRESSED = 'unpressed';
+
 /** The drops of the music that the signals of one moment begin (`drop`) and end (`lift`), each once, in the order of DROPS. */
 export function dropsOf(signals: readonly Signal[]): { drop: Drop[]; lift: Drop[] } {
   const told = (triggers: readonly TriggerName[]): boolean => signals.some((signal) => triggers.includes(signal.trigger));
@@ -69,8 +79,8 @@ export interface MusicShare {
  * The decibels a drop takes off the music by a budget; none where the budget hands none for it.
  */
 // PICK (l.187, "and further under the chest", gives no number, and the data holds none): the budget has a place
-// for the chest's own decibels that no name of the data fills (src/sound/budget.ts, musicChestDropDb); until one
-// does, the music drops under the chest as it does under the hand. For the first listening stop. To undo: the line
+// for the chest's own decibels that the data owes a number (src/sound/budget.ts, BUDGET_OWED); until it holds
+// one, the music drops under the chest as it does under the hand. For the first listening stop. To undo: the line
 // of `chest`.
 function decibelsOf(drop: Drop, budget: SoundBudget): number | undefined {
   switch (drop) {
@@ -104,6 +114,11 @@ export class MusicDrop {
     let deepest = NO_DB;
     for (const drop of this.on) deepest = Math.max(deepest, decibelsOf(drop, this.budget) ?? NO_DB); // PICK
     return shareOfDb(-deepest);
+  }
+
+  /** True while a drop is on. */
+  has(drop: Drop): boolean {
+    return this.on.has(drop);
   }
 
   /** The music's volume from a time of the audio context on (none: the context tells no time). */

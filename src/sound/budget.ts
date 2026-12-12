@@ -48,14 +48,20 @@ export interface SoundBudget {
   /** "while the Pause panel is open the music turns down and stays on. The drop is 6 dB" (l.188): how many decibels. */
   musicPauseDropDb?: number;
   /**
-   * "and further under the chest" (l.187): how many decibels. The plan gives it no number and the data none: no
-   * name of BUDGET_NAMES fills it, and with none the chest drops the music as the hand does (src/sound/drop.ts).
+   * "and further under the chest" (l.187): how many decibels. The plan gives it no number and the data none yet
+   * (BUDGET_OWED); with none the chest drops the music as the hand does (src/sound/drop.ts).
    */
   musicChestDropDb?: number;
+  /**
+   * "Code lowers and dulls the music on Pause" (l.188): the frequency, in hertz, above which the music is dulled
+   * while the Pause panel is open. The plan gives it no number and the data none yet (BUDGET_OWED); with none
+   * nothing is dulled (src/sound/engine.ts).
+   */
+  musicPauseDullHz?: number;
 }
 
-/** The things of the budget the plan gives no number, which no name of the data fills. */
-export type UnnamedBudget = 'musicChestDropDb';
+/** The things of the budget the plan gives no number yet: the data owes each, under a name its builder has given. */
+export type OwedBudget = 'musicChestDropDb' | 'musicPauseDullHz';
 
 /**
  * The name of the plan's value each thing of the budget is read by: the values of the plan's prose the data holds
@@ -81,7 +87,7 @@ export const BUDGET_NAMES = {
   musicDropDb: 'sound_music_drop_dB',
   musicRecoverS: 'sound_music_drop_recover_s',
   musicPauseDropDb: 'sound_music_pause_drop_dB',
-} as const satisfies Record<Exclude<keyof SoundBudget, UnnamedBudget>, ProseValueName>;
+} as const satisfies Record<Exclude<keyof SoundBudget, OwedBudget>, ProseValueName>;
 
 /**
  * The values of the plan for the sound that no rule of the sound reads yet: the fade of the sounds of skipped
@@ -89,6 +95,20 @@ export const BUDGET_NAMES = {
  * cue played once, with no word of why).
  */
 export const BUDGET_WAITS: readonly ProseValueName[] = ['sound_skipped_fade_ms'];
+
+/**
+ * The names the data will hold the owed things of the budget under (the data's builder's mail of Dec 12, 2026,
+ * 2:58 AM MT: "the music's drop under the chest: sound_music_chest_drop_dB ... the dulling on Pause:
+ * sound_music_pause_dull_Hz"; "NO ROW WITHOUT A VALUE; the name WAITS for the stop's number").
+ */
+// PICK (the lead's mail cm227 of Dec 12, 2026: the chest "as the hand, stands until the first listening stop (10.4)
+// gives one; the name for the budgets place comes from the datas owner"; the dulling "a proposal to be tried at the
+// same stop"): a name of these is no value of the data today, so it is asked of the data as a plain word, and read
+// the day a number stands under it, with no turn of this file. To undo: this table and its loop in planBudget.
+export const BUDGET_OWED: Readonly<Record<OwedBudget, string>> = {
+  musicChestDropDb: 'sound_music_chest_drop_dB',
+  musicPauseDullHz: 'sound_music_pause_dull_Hz',
+};
 
 /** The milliseconds of a second: a unit, not a number of the game. */
 const MS_PER_S = 1000;
@@ -99,13 +119,19 @@ const UNIT_MS = 'ms';
  * The plan's own budget, each number read from the data by its name. A time the plan writes in milliseconds is
  * handed in seconds, which the audio context counts in: the data turns no unit. A time the plan writes in words
  * has no unit in the data and a name that ends in seconds (sound_music_drop_recover_s; the data's builder's mail
- * of Dec 12, 2026, 2:27 AM MT): it is handed as it stands.
+ * of Dec 12, 2026, 2:27 AM MT): it is handed as it stands. A thing the data owes (BUDGET_OWED) is absent until the
+ * data holds its name.
  */
 export function planBudget(): SoundBudget {
   const budget: SoundBudget = {};
   for (const [field, name] of Object.entries(BUDGET_NAMES) as [keyof typeof BUDGET_NAMES, ProseValueName][]) {
     const value = proseNumber(name);
     budget[field] = (views.prose[name] as { unit: string }).unit === UNIT_MS ? value / MS_PER_S : value;
+  }
+  const prose = views.prose as unknown as Readonly<Record<string, { value?: number } | undefined>>;
+  for (const [field, name] of Object.entries(BUDGET_OWED) as [OwedBudget, string][]) {
+    const value = prose[name]?.value;
+    if (value !== undefined) budget[field] = value; // PICK
   }
   return budget;
 }
