@@ -21,8 +21,10 @@
 //   cutter meets the square about that place)."
 import { describe, expect, it } from 'vitest';
 import type { LaidBox, WorldSink } from '../../../src/contracts/world';
-import { fadedLine, recorded, type FadeAsk, type FadeStroke, type Laid } from '../../../src/world/marks/edge-fade';
-import { cutSink, lessOf, type Cutter } from '../../../src/world/marks/hole';
+import { fadedLine, recorded, type FadeAsk, type FadeStroke, type Ground, type Laid } from '../../../src/world/marks/edge-fade';
+import { edgeEnds, pieceOf } from '../../../src/world/marks/edge-ends';
+import { cutSink, lessOf, type CutShape, type Cutter } from '../../../src/world/marks/hole';
+import { RING_MADE } from '../../../src/world/marks/numbers';
 
 /** What a sink of the test's own was asked to add: shape, x, y, sx, sy, rot, colour, strength, p0, p1. */
 type Call = readonly [string, number, number, number, number, number, number, number, number | undefined, number | undefined];
@@ -378,6 +380,25 @@ describe('row 2 of the sweep of edge-fade.ts: a fade through a sink that cuts ne
       ['box', near((11.5 + long + 21) / 2), near(0), near(9.5 - long), near(0.2), 1],
     ]);
   });
+
+  it('a slanted bar (row 5, from a copy that lived): the square asked of the cutter stands about each stroke\'s fade, along the bar and across it', () => {
+    const TH = 0.6;
+    const T = [Math.cos(TH), Math.sin(TH)] as const;
+    const E = [-Math.sin(TH), Math.cos(TH)] as const;
+    const band = recorded((lay) => lay('box', 5, 6, 12, 0.4, TH));
+    const pale = recorded((lay) => lay('box', 5 + 0.1 * E[0], 6 + 0.1 * E[1], 12, 0.2, TH));
+    const box: LaidBox = { x0: 4.7, y0: 5.7, x1: 5.3, y1: 6.3 };
+    const { asked } = through([[-1, 0, -50]], [{ colour: DARK, laid: band }, { colour: PALE, laid: pale }], 3, band, [box]);
+    // Where the fades lie along the bar, as edge-ends.ts says them (ways from the bar's first end).
+    const ramps = edgeEnds([pieceOf('box', 5, 6, 12, 0.4, TH)!], [box], 2, 0)[0]!.ramps;
+    expect(ramps.length).toBeGreaterThanOrEqual(2);
+    for (const r of ramps) {
+      const along = (r.from + r.to) / 2 - 6;
+      const reach = Math.max(r.to - r.from, 0.2) / 2;
+      // The dark fade: the half the pale stroke does not cover (0.1 to the other side); the pale one: its own half.
+      for (const across of [-0.1, 0.1]) expect(asked).toContainEqual(square(5 + T[0] * along + E[0] * across, 6 + T[1] * along + E[1] * across, reach));
+    }
+  });
 });
 
 describe('row 4 of the sweep of edge-fade.ts: a join of two round pieces, and a narrower stroke that reaches into it', () => {
@@ -444,4 +465,241 @@ describe('row 4 of the sweep of edge-fade.ts: a join of two round pieces, and a 
     expect(calls.filter((c) => c[0] === 'tri')).toEqual([]);
     expect(calls.filter((c) => c[0] === 'sector' && Math.abs((c[8] ?? 0) - REACH / 2) < 1e-9)).toEqual([]);
   });
+});
+
+describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a box on the slices the cut meets', () => {
+  // THE FILE'S HEAD, THE GROUND'S LAY: "of such a piece every stroke's whole stretches are laid AS THE GROUND
+  // LAYS THAT STROKE (`Ground`, said by the caller ...): a sector of the ground's the stretch holds whole, as
+  // it came, number for number; ... the straight pieces of a run of met slices the stretch holds whole, as
+  // they came. All of these go to the sink under the cut". "A RUN OF MET SLICES THE STRETCH HOLDS A PART OF
+  // ... is laid of the cut's own straight pieces too, each clipped to the part's wedge of ways (hole.ts,
+  // `partIn`: a piece wholly inside the wedge goes as it came, number for number; else what the wedge keeps
+  // of it)". "THE FADES OF SUCH A PIECE are laid ... in the slices the cut meets, as flat steps of the cut's
+  // own pieces clipped to the step's wedge". "the flat steps of the whole fade are shared out among its runs
+  // by their share of the way, one a run at least". "At full strength a part may lie over its neighbour: a
+  // straight stretch reaches the part beside it on its whole breadth and the lap more".
+  // metFade: "The cut's pieces as it lays them at a strength less than whole (side by side), where it lays the
+  // same runs so."
+  //
+  // THE SCENE: one part of a ring about CX, CY (outer radius 10, inner 9.8), 32 steps of the scene's ring
+  // long (so its own corners are those steps). THE GROUND, said by the test: a sector over the first 11.5
+  // steps, straight pieces over the slices from 11.5 to 18.25 (chords of the ring: six at the whole
+  // strength, three at a strength less than whole), a sector over the rest. A square box of the picture
+  // stands on the ring's middle at some way of those slices.
+  const STEP = RING_MADE.stepRad;
+  const CX = 1;
+  const CY = 2;
+  const R = 10;
+  const SHARE = 0.98;
+  const MID = 9.9;
+  const ROT = 0.3;
+  const HALF = 16 * STEP;
+  const FROM = ROT - HALF;
+  const LAP = 0.01;
+  const PAD = 0.02;
+  const LENGTH = 1;
+  const COLOUR = 0x224466;
+  const M0 = 11.5;
+  const M1 = 18.25;
+  const BAND = recorded((lay) => lay('sector', CX, CY, R, R, ROT, HALF, SHARE));
+  /** A way of the piece, said in steps from its first end. */
+  const way = (steps: number): number => FROM + steps * STEP;
+  const sector = (a: number, b: number): CutShape => ({ shape: 'sector', x: CX, y: CY, sx: R, sy: R, rot: way((a + b) / 2), p0: ((b - a) / 2) * STEP, p1: SHARE });
+  /** A chord of the ring from the step `a` to `b`: a box whose outer side joins the ring's two outer corners there, `broad` across at the radius. */
+  const chord = (a: number, b: number, broad: number): CutShape => {
+    const h = ((b - a) / 2) * STEP;
+    const m = way((a + b) / 2);
+    const mid = (R - broad / 2) * Math.cos(h);
+    return { shape: 'box', x: CX + mid * Math.cos(m), y: CY + mid * Math.sin(m), sx: 2 * R * Math.sin(h), sy: broad * Math.cos(h), rot: m + Math.PI / 2, p0: undefined, p1: undefined };
+  };
+  const chords = (count: number, broad: number): CutShape[] => Array.from({ length: count }, (_, j) => chord(M0 + ((M1 - M0) * j) / count, M0 + ((M1 - M0) * (j + 1)) / count, broad));
+  const S1 = sector(0, M0);
+  const S2 = sector(M1, 32);
+  const WHOLE = chords(6, 0.2);
+  const SIDE = chords(3, 0.19);
+
+  type Pt = readonly [number, number];
+  type Line = readonly [number, number, number];
+  /** The corners of a straight shape as it is laid. */
+  const cornersOf = (c: { shape: string; x: number; y: number; sx: number; sy: number; rot: number }): Pt[] => {
+    const unit: Pt[] = c.shape === 'tri' ? [[0.5, 0], [-0.5, 0.5], [-0.5, -0.5]] : [[0.5, 0.5], [-0.5, 0.5], [-0.5, -0.5], [0.5, -0.5]];
+    return unit.map(([u, v]): Pt => [c.x + u * c.sx * Math.cos(c.rot) - v * c.sy * Math.sin(c.rot), c.y + u * c.sx * Math.sin(c.rot) + v * c.sy * Math.cos(c.rot)]);
+  };
+  const areaOf = (p: readonly Pt[]): number => Math.abs(p.reduce((sum, [x, y], i) => sum + x * p[(i + 1) % p.length]![1] - p[(i + 1) % p.length]![0] * y, 0)) / 2;
+  /** What of a shape with no dent lies on the near side of every line (where nx * x + ny * y is at most c). */
+  const kept = (poly: readonly Pt[], lines: readonly Line[]): Pt[] => {
+    let cur = [...poly];
+    for (const [nx, ny, c] of lines) {
+      const next: Pt[] = [];
+      for (let i = 0; i < cur.length; i++) {
+        const p = cur[i]!;
+        const q = cur[(i + 1) % cur.length]!;
+        const dp = nx * p[0] + ny * p[1] - c;
+        const dq = nx * q[0] + ny * q[1] - c;
+        if (dp <= 0) next.push(p);
+        if (dp <= 0 !== dq <= 0) next.push([p[0] + ((q[0] - p[0]) * dp) / (dp - dq), p[1] + ((q[1] - p[1]) * dp) / (dp - dq)]);
+      }
+      cur = next;
+    }
+    return cur;
+  };
+  /** The wedge of ways from `a` to `b` about the ring's middle, wider by `o0` before `a` and by `o1` beyond `b` (a length). */
+  const wedge = (a: number, b: number, o0: number, o1: number): Line[] => [
+    [Math.sin(a), -Math.cos(a), Math.sin(a) * CX - Math.cos(a) * CY + o0],
+    [-Math.sin(b), Math.cos(b), -Math.sin(b) * CX + Math.cos(b) * CY + o1],
+  ];
+  const within = (p: readonly Pt[], lines: readonly Line[], hair = 1e-7): boolean => p.every(([x, y]) => lines.every(([nx, ny, c]) => nx * x + ny * y <= c + hair));
+  /** The four sides of a box as lines. */
+  const sidesOf = (q: CutShape): Line[] => {
+    const c = cornersOf(q);
+    return c.map((p, i): Line => {
+      const n = c[(i + 1) % 4]!;
+      const nx = n[1] - p[1];
+      const ny = p[0] - n[0];
+      const l = Math.hypot(nx, ny);
+      const sign = (nx * (q.x - p[0]) + ny * (q.y - p[1])) > 0 ? -1 : 1;
+      return [(sign * nx) / l, (sign * ny) / l, (sign * (nx * p[0] + ny * p[1])) / l];
+    });
+  };
+
+  /** A cell: the wedge of some ways, the strength laid in it, and the cut's pieces it is laid of. */
+  interface Cell { readonly lines: Line[]; readonly alpha: number; readonly of: readonly CutShape[]; readonly name: string }
+  type Under = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number; p0: number | undefined; p1: number | undefined };
+  /** The line laid with a box at the step `at` of the piece: what came through the sink given, what came under the cut, and the piece's ends as edge-ends.ts says them. */
+  const laid = (at: number, steps: number, side: readonly CutShape[] | 'none' = SIDE, half = 0.3) => {
+    const calls: Call[] = [];
+    const below: Under[] = [];
+    const sink = { add: (...words: unknown[]) => { calls.push(words as unknown as Call); }, picture: () => undefined } as unknown as WorldSink;
+    const under = { add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number) => { below.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); }, picture: () => undefined } as unknown as WorldSink;
+    const asked: boolean[] = [];
+    const ground: Ground = {
+      under,
+      of: (_l, whole) => {
+        asked.push(whole);
+        // 'none': at a strength less than whole the cut lays other runs (its first sector ends a step sooner).
+        if (!whole && side === 'none') return [sector(0, M0 - 1), chord(M0 - 1, M0, 0.19), ...SIDE, S2];
+        return [S1, ...(whole ? WHOLE : side as readonly CutShape[]), S2];
+      },
+    };
+    const m = way(at);
+    const box: LaidBox = { x0: CX + MID * Math.cos(m) - half, y0: CY + MID * Math.sin(m) - half, x1: CX + MID * Math.cos(m) + half, y1: CY + MID * Math.sin(m) + half };
+    const ok = fadedLine(sink, BAND, [{ colour: COLOUR, laid: BAND }], { boxes: [box], length: LENGTH, pad: PAD, lap: LAP, steps }, ground);
+    expect(ok).toBe(true);
+    const ends = edgeEnds([pieceOf('sector', CX, CY, R, R, ROT, HALF, SHARE)!], [box], LENGTH, PAD)[0]!;
+    return { calls, below, ends, asked };
+  };
+  /** The cells the file's words give for the slices the cut meets: the whole stretches' parts there and the fades' flat steps. */
+  const cellsOf = (ends: ReturnType<typeof laid>['ends'], steps: number, side: readonly CutShape[]): Cell[] => {
+    const cells: Cell[] = [];
+    const len = 32 * STEP * MID;
+    // The whole stretches: what the cut spans leave of the piece.
+    let from = 0;
+    const left: [number, number][] = [];
+    for (const [a, b] of ends.cut) {
+      if (a > from) left.push([from, a]);
+      from = b;
+    }
+    if (len > from) left.push([from, len]);
+    for (const [a, b] of left) {
+      const lo = Math.max(a / MID / STEP, M0);
+      const hi = Math.min(b / MID / STEP, M1);
+      if (!(hi > lo)) continue;
+      // A lap more at an end where the line goes on beside it: a sector of the ground's, or a fade's strong end; none at an end of the piece.
+      const o0 = lo > 0 ? LAP : 0;
+      const o1 = hi < 32 ? LAP : 0;
+      cells.push({ lines: wedge(way(lo), way(hi), o0, o1), alpha: 1, of: WHOLE, name: `whole from ${lo} to ${hi}` });
+    }
+    for (const r of ends.ramps) {
+      const a0 = r.from / MID / STEP;
+      const a1 = r.to / MID / STEP;
+      const lo = Math.max(a0, M0);
+      const hi = Math.min(a1, M1);
+      if (!(hi > lo)) continue;
+      const n = Math.max(1, Math.round((steps * (hi - lo)) / (a1 - a0)), Math.ceil(hi - lo - 1e-9));
+      for (let q = 0; q < n; q++) {
+        const a = lo + ((hi - lo) * q) / n;
+        const b = lo + ((hi - lo) * (q + 1)) / n;
+        const alpha = r.at + ((r.end - r.at) * ((a + b) / 2 - a0)) / (a1 - a0);
+        cells.push({ lines: wedge(way(a), way(b), 0, 0), alpha, of: side, name: `step ${q + 1} of ${n} of the fade from ${a0} to ${a1}` });
+      }
+    }
+    return cells;
+  };
+  /** The straight shapes laid under the cut on the met slices, asked cell by cell. */
+  const asCells = (below: readonly Under[], cells: readonly Cell[]): void => {
+    const straight = below.filter((c) => c.shape !== 'sector');
+    const got = cells.map(() => 0);
+    for (const c of straight) {
+      expect(c.colour).toBe(COLOUR);
+      expect(['tri', 'box']).toContain(c.shape);
+      const corners = cornersOf(c);
+      // In ONE cell: inside its wedge, at its strength, and inside one of the cut's own pieces there.
+      const mine = cells.map((cell, j) => (Math.abs(cell.alpha - c.alpha) < 1e-9 && within(corners, cell.lines) ? j : -1)).filter((j) => j >= 0);
+      expect(mine, `${c.shape} at ${c.x}, ${c.y}, strength ${c.alpha}`).toHaveLength(1);
+      const cell = cells[mine[0]!]!;
+      expect(cell.of.some((q) => within(corners, sidesOf(q))), `inside a piece of the cut: ${cell.name}`).toBe(true);
+      got[mine[0]!]! += areaOf(corners);
+    }
+    cells.forEach((cell, j) => {
+      const want = cell.of.reduce((sum, q) => sum + areaOf(kept(cornersOf(q), cell.lines)), 0);
+      expect(want, cell.name).toBeGreaterThan(1e-4);
+      expect(got[j], cell.name).toBeCloseTo(want, 9);
+      // A piece of the cut wholly inside the cell's wedge: as it came, number for number.
+      for (const q of cell.of) {
+        if (!within(cornersOf(q), cell.lines, 0)) continue;
+        expect(straight.filter((c) => c.shape === q.shape && c.x === q.x && c.y === q.y && c.sx === q.sx && c.sy === q.sy && c.rot === q.rot && c.alpha === cell.alpha), cell.name).toHaveLength(1);
+      }
+    });
+  };
+  const asCame = (q: CutShape): Under => ({ ...q, colour: COLOUR, alpha: 1 });
+
+  for (const steps of [3, 1, 7]) {
+    it(`a box on the middle of the met slices, a fade of ${steps} flat steps said: the two sectors as they came, the rest clipped pieces of the cut, cell by cell; nothing through the sink given`, () => {
+      const { calls, below, ends, asked } = laid(15, steps);
+      // The scene, checked: both fades lie wholly on the met slices.
+      expect(ends.ramps).toHaveLength(2);
+      expect(ends.ramps[0]!.from / MID / STEP).toBeGreaterThan(M0 + 1);
+      expect(ends.ramps[1]!.to / MID / STEP).toBeLessThan(M1 - 1);
+      expect(calls).toEqual([]);
+      expect(below.filter((c) => c.shape === 'sector')).toEqual([asCame(S1), asCame(S2)]);
+      const cells = cellsOf(ends, steps, SIDE);
+      // Two whole parts and the steps of two fades: of each fade as many as said, or one a ring's step where that is more.
+      const each = Math.max(steps, Math.ceil((ends.ramps[0]!.to - ends.ramps[0]!.from) / MID / STEP - 1e-9));
+      expect(cells).toHaveLength(2 + 2 * each);
+      asCells(below, cells);
+      // The ground was asked at both strengths.
+      expect(asked).toContain(true);
+      expect(asked).toContain(false);
+    });
+  }
+
+  it('where the cut lays other runs at a strength less than whole, the fades\' steps are of its whole pieces', () => {
+    const { below, ends } = laid(15, 3, 'none');
+    asCells(below, cellsOf(ends, 3, WHOLE));
+    // And not so with the same runs: the two lays differ (the test's own scene, checked).
+    const same = laid(15, 3);
+    expect(same.below).not.toEqual(below);
+  });
+
+  for (const at of [12.4, 17.3]) {
+    it(`a box at the step ${at}: a fade runs out of the met slices into a sector of the ground's; its part on the slices has its share of the flat steps`, () => {
+      const { below, ends } = laid(at, 6);
+      // The scene, checked: one fade crosses an end of the met slices, and a whole part of them is left at the other side.
+      const crossing = ends.ramps.filter((r) => (r.from / MID / STEP < M0 && r.to / MID / STEP > M0) || (r.from / MID / STEP < M1 && r.to / MID / STEP > M1));
+      expect(crossing).toHaveLength(1);
+      const cells = cellsOf(ends, 6, SIDE);
+      const r = crossing[0]!;
+      const part = (Math.min(r.to / MID / STEP, M1) - Math.max(r.from / MID / STEP, M0)) / ((r.to - r.from) / MID / STEP);
+      expect(cells.filter((c) => c.name.includes(`of the fade from ${r.from / MID / STEP} `))).toHaveLength(Math.max(1, Math.round(6 * part), Math.ceil(part * ((r.to - r.from) / MID / STEP) - 1e-9)));
+      expect(cells.some((c) => c.alpha === 1)).toBe(true);
+      // The straight shapes on the met slices alone (those on the sector's own side beyond lie at other ways).
+      const lo = way(M0) - 0.01;
+      const hi = way(M1) + 0.01;
+      const on = below.filter((c) => {
+        const a = Math.atan2(c.y - CY, c.x - CX);
+        return c.shape !== 'sector' && a > lo && a < hi && !(c.shape === 'box' && Math.abs(c.rot - Math.PI / 2 - a) > 1e-3 && (a < way(M0) || a > way(M1)));
+      });
+      asCells(on, cells);
+    });
+  }
 });
