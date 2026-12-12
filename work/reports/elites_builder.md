@@ -2,6 +2,108 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 138: the Sun-Priestess's list is held by a test, green with the cure and without; the fifty-eighth sweep: 7 of 36 stood, one held, six change nothing (Dec 11, 2026, 5:27 PM MT, clock read)
+
+THE STORED RIDES THAT MOVE WITH THE CURE, 17 of 23, kept in the first lines of this record by the lead's
+el53 and unchanged since ELITES 136 (MEASURED there; the cure's head is unchanged,
+agent/elites-snap-not-his-red 9f5c899de4d21fc7280a34de56499da49663997f, a mover for the lot after the
+seventh; I store none): replays/la1-1-all-seed-0.json, replays/la1-1-death-revive.json,
+replays/la1-1-death.json, replays/la1-1-none-seed-0.json, replays/la1-5-all-seed-0.json,
+judged/la1-1-none-seed-20261202-ipad.json, judged/la1-1-none-seed-20261202-phone-sideways.json,
+judged/la1-1-none-seed-20261202-phone-upright.json, judged/la1-1-none-seed-20261202-wide.json,
+judged/la1-1-none-seed-20261203-phone-upright.json, judged/la1-1-none-seed-20261203-wide.json,
+judged/la1-10-all-seed-20261203-ipad.json, judged/la1-5-none-seed-20261202-phone-upright.json,
+judged/la1-5-none-seed-20261202-wide.json, judged/la1-5-none-seed-20261203-ipad.json,
+judged/la1-5-none-seed-20261205-wide.json, judged/la1-5-none-seed-20261206-phone-upright.json.
+
+THE SUN-PRIESTESS, the lead's el53: "stays STATED until a test probes her". Head: agent/elites-sweep
+2c8ec9925589c52dcb4be1ec25cb6eb716387359 (tree 0d05ac8b, parent c2ef691c; one new file,
+tests/sim/enemies/elites/priestess-list.test.ts, +113 and -0, 2 tests; no file of src; the cure is not on
+this line). What it holds, as FACTS of the line: her zone over, a Banner links the body she had linked and
+it walks out of where the zone lay, and she says nothing and lets nothing go; at her next Standard, that
+body out of its reach and a fresh walker in it, her list is the fresh walker alone on every tick of the zone
+and nothing snaps. MEASURED (5:10:16 PM on): 2 passed on the line; red on the line with play.ts l.947
+"bag.rallied = targets.map((o) => o.id);" dropped (1 failed: "her list on tick 411 of her second zone:
+expected [] to deeply equal [ 4 ]"), with l.1010 "return;" made ";" (2 failed: "no link of hers after the
+first: expected 2 to be 1 // Object.is equality"), and with the list appended and not written whole (1
+failed: "her list on tick 411 of her second zone: expected [ 2, 4 ] to deeply equal [ 4 ]"); with the cure's
+play.ts laid over for the run, 2 passed as it stands and 2 passed with the list appended too (the cure
+empties her list at the zone's end; the line does not, and her next Standard writes it whole). So on the
+line her list does stand on stale after her zone, and in the two plays of the test nothing of hers reads it
+before it is written anew: the Captain's fault is not seen on her there (past those two plays, STATED).
+play.ts was put back, equal to the kept copy by cmp. On that head (5:11:13 PM to 5:12:02 PM): the fast
+folder with tests/engine-math.test.ts (real-loop and soak files left out) 67 files, 3338 passed, 0 failed, 1
+skipped; node tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0; tsc --noEmit exit 0
+by my note of that minute (el109), its output not kept. READ, STATED: her land has no War Banner but herself
+(ENEMIES-rosters.md l.471; none of the regulars of the Scorched Wastes, l.376 to l.458), so another's link
+on her bodies is laid by hand in the test and is no state her land is known to reach. When the cure lands
+and main is merged here, a clause of the cure alone (her list empty at the zone's end) may be added.
+
+THE KEEPER'S ASK of 5:13 PM (OWED rev 304, 8a54fa1d on agent/phase2-map) and my answer of 5:14 PM, one line
+a row: O2881 BUILT, 1767e0b442bca06dd4caf8486b66d6b6bbf42503, for the nine gaps; its two lines left are LEFT
+BY MY PICK (they change nothing; close it). O2998 HELD by the lead's el43 and el49 (no cure and no failing
+test of mine tonight; floor reader 1's head holds the failing test). To read the two rows I pulled
+work/OWED.md whole by the API at 5:14 PM (18,805,330 B, with 6,272 MB free), before the prober's line of
+5:19 PM that a seat reads a file's size before it pulls it: I had not read the size; from now I do.
+
+THE FIFTY-EIGHTH SWEEP. Head: agent/elites-sweep 22edb3638760e6953b166e2915897097e874eada (tree c4aa9e24,
+parent 2c8ec992; one file, tests/sim/enemies/elites/sweep-edges.test.ts, +95 and -0; no file of src; the
+cure is not on this line). Pushed and read back by git ls-remote. Free disk 6278 MB.
+
+MEASURED on that head (5:23:19 PM to 5:24:08 PM): the fast folder with tests/engine-math.test.ts (real-loop
+and soak files left out) 67 files, 3345 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node
+tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak
+files, the whole npm test, the build, tests/lands.
+
+THE SWEEP. Seed 58, the third set, 4:52:07 PM to 5:09:58 PM, alone: 36 changes (30 of play.ts, 6 of
+cards.ts), 29 caught, 7 stood, none without an end. Caught, by operator: a minus dropped 6 of 7; a whole
+statement dropped 10 of 15; "return;" to ";" 4 of 4; the statement after an "if (...)" dropped 3 of 3;
+".push(" to ".unshift(" 1 of 1; "continue;" to ";" 3 of 3; "else if (" to "if (" 0 of 1; ": true" to ":
+false" 1 of 1; "[0]" to "[1]" 1 of 1. The four files equal to the kept copies by cmp after it, no vitest
+left running.
+
+HELD, one (red with the change, MEASURED 5:22 PM; green without):
+- play.ts l.759, `beginAct`, "bag.halt = 0;" dropped: the only place the halt of a cut rush is lifted.
+  Without it one rush cut at a solid cut every rush of that body after it, on open ground too: the body
+  stood through each strike and its box was never live. The probe: 12 of 256 plays differ. The tests of the
+  sixteenth and the twenty-third sweeps end with the cut act. Held on each card whose first act is a rush,
+  plain and veteran: cut half way down its lane, then made again with the solid gone, the body goes the
+  lane's whole length and its box is live on as many ticks as on a body never cut (6 failed, 1 passed; each
+  of the two clauses red alone, the second MEASURED with the first taken out for that run and put back by
+  cmp). ENEMIES-elites.md l.111, "Solid tree trunks or walls halt that lunge": that lunge, no other.
+
+CHANGE NOTHING, six. Each STATED by reading and by the probe (no test; the same 256 hashes with each as
+without: every card, plain and veteran, made again and again on open ground, with a solid in its rush, and
+left in a tell and in a strike; the hand's marks, its halt and its children's touch hashed beside the rest):
+- play.ts l.729, `tend`, "h.phase = 'spent';" dropped at a mark's end: the module's pass spends every mark
+  of the enemies by the clock before any hand is asked, as the seventeenth, the twenty-second and the
+  fifty-seventh sweeps read.
+- play.ts l.782, `beginAct`, the summon's "lookAt(state, host, e, bag, -1)" with "1": `fresh` is read by one
+  card's When (cards.ts, "look.fresh === 0") and `births` asks no When.
+- play.ts l.928, the summon's "born.contact = false;" dropped: the module bears every body with no touch
+  (src/sim/enemies/index.ts `spawn`, "contact: false") and holds a summon in its grace to none on every tick
+  by the key the hand writes (src/sim/enemies/summoner.ts `tick`); the bed's bodies are born the same.
+  tests/sim/enemies/elites/children-loop.test.ts asks the touch of every child on every tick of its grace in
+  the module itself, and was green without the line in the sweep.
+- play.ts l.2094, `think`, "} else if (bag.st === 'chain'" with "} if (": the branch before it ends in a
+  tell or a Recovery, never in a chain.
+- play.ts l.2259, `plays`, "held.set(e.body, yes);" dropped: a memo; the answer is made anew each time.
+- play.ts l.2465, `leave`, "bag.hz = [];" dropped: `leave` spends each of those marks just before, and the
+  first lines of `tend` drop every record whose mark is spent or gone. The probe's two leaving ways step on
+  after `leave` and hash the hand's lists on every tick after it.
+
+TALLY, sweeps 8 to 58 (ELITES 137's figures and this sweep's): 1,386 changes, 1,118 caught, 2 did not end,
+266 stood: 98 held, 160 change nothing, 8 named and not held; beside them 2 made by hand, held. 1,642 rows.
+
+THE TOOL'S COUNT at seed 59, read on agent/elites-sweep: play.ts 366 changes on 318 lines; cards.ts 33
+changes on 29 lines; none of reads.ts or way.ts.
+
+MAILS: el109 (5:12 PM) to the lead; the answer to the keeper (5:14 PM). The prober's two lines of 5:19 PM
+(the size of work/OWED.md; scratch of my own removed only on his yes, by its whole path) are read; I have
+removed nothing but the scratch tests of a run in my own folder of my checkout (the lead's el16, put back
+clean). Calls of the GitHub API by me this stretch: 4 at 5:13 PM (the pool read 4,660 then). Every git of
+these heads and of this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 137: the one ride whose end hash stood apart is played both ways: the list alone; and the fifty-seventh sweep: 6 of 36 stood, two held, four change nothing (Dec 11, 2026, 4:51 PM MT, clock read)
 
 THE ONE RIDE OF ELITES 136, MEASURED. Of the 17 stored rides that move with the cure, 16 end on the end hash
