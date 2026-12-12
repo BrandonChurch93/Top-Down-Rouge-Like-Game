@@ -20,7 +20,9 @@
 //       selected row (`ForgeView.selected`), and the ring comes to more rows than one;
 //   (2) the ring moved from a row to a control that is no row (BUY, REFUND, Back): the selected row is still the
 //       row last in focus.
-//   AS IT STANDS (passes today, it says the rig reads the view): a Confirm on a row selects it.
+//   AS IT STANDS (passes today and after the cure: "Tap and click pick as today"): a tap on a row selects it.
+//   Until Dec 11, 2026, 08:47 PM MT this case pressed Confirm on the row; under the ruling Confirm does the
+//   row's deed (SCREENS-menus.md l.585), so that case would have fallen with the cure.
 //
 // NOT HELD HERE: what Confirm does on a row in focus under the ruling (its deed, SCREENS-menus.md l.580 on);
 // the mouse's hover ("Hover is not ruled"); tap and click; the words of the detail as drawn; the built page.
@@ -45,7 +47,6 @@ import { composed, makeCore, WINDOW_NAMES } from './helpers';
 const TEST_MS = RIDES_LOOP_MS;
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const FORGE = 'upgrades';
-const CONFIRM = 'Enter';
 const AT_REST = [0, 0, 0, 0];
 const padOf = (down: readonly number[] = []): PadLike =>
   ({ connected: true, axes: [...AT_REST], buttons: Array.from({ length: Math.max(...Object.values(PAD)) + 1 }, (_, i) => ({ pressed: down.includes(i) })) });
@@ -81,19 +82,17 @@ function inForge(window: string) {
     'the D-pad': [() => button(PAD.right), () => button(PAD.down), () => button(PAD.left), () => button(PAD.up)],
   };
   const view = (): ForgeView => core.view() as ForgeView;
-  return { core, key, on, steps, view, controls };
+  return { core, on, steps, view, controls };
 }
 
 describe('the Upgrades: the row in focus is the row selected', () => {
   for (const window of WINDOWS) {
-    it(`${window}: as it stands, a Confirm on a row selects it`, { timeout: TEST_MS }, () => {
+    it(`${window}: as it stands, a tap on a row selects it`, { timeout: TEST_MS }, () => {
       const forge = inForge(window);
       const other = ROWS.find((row) => row !== forge.view().selected && forge.controls().some((c) => c.id === rowControl(row)));
       expect(other, 'a row that is not the selected one').toBeDefined();
-      for (const step of forge.steps['the arrows']) for (let i = 0; i <= forge.controls().length && forge.on() !== rowControl(other!); i += 1) step();
-      expect(forge.on(), 'the ring reaches it by the arrows').toBe(rowControl(other!));
-      forge.key(CONFIRM);
-      expect(forge.view().selected, 'the row selected after Confirm').toBe(other);
+      expect(forge.core.act(rowControl(other!)), 'the tap answers').toBe('screen');
+      expect(forge.view().selected, 'the row selected after the tap').toBe(other);
     });
     for (const by of DEVICES) {
       it(`${window}, ${by}: (1) wherever the ring stands on a row, that row is selected`, { timeout: TEST_MS }, () => {
