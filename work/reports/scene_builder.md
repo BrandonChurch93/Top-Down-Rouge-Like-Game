@@ -5,6 +5,20 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O2257: THE SCENE ASKS THE DATA WHICH ELITES PLANT A PART (the keeper's line of Dec 11, 11:22 PM; written Friday Dec 11, 11:51 PM, 2026 MT)
+
+Main e6621f0fdf6f2c4562263d43346b18fddb1ead77. Local line planters-data: RED aff5f59d3323d967efc22265f2374168d6ce3c07, CURE 29287a2c9d8e001d1d2bb984640dce8cd06d6117, then this record.
+
+- THE ROW: the scene's rows gave a part to one name typed in src/scenes/level/kinds.ts (PART_PLANTERS). The data's half stands on main: elitePartPlanters() (src/data/views.ts l.1530). My yes of Dec 10 was to swap it in, a failing test first.
+- MEASURED, RED on main: tests/scenes/level/planters-of-the-data.test.ts alone, exit 1, 1 failed and 1 passed of 2: the data made to name another named elite (the Ironclad Captain, found by code), its row held no part.
+- MEASURED, CURE: the same file exit 0, 2 of 2. 5 further files each once alone, each exit 0, 39 passed (tests/scenes/level/forms-narrow 8, forms-held 11, level-list 7, seam 11; tests/data/elite-planters 2). tsc exit 0, 0 lines. My list 122 lines, md5 ed67a0133a3ac766a8091c4f980ef6f4. 2418 MB free.
+- NOT RUN: the whole list, a build, a page.
+- MANIFEST not touched. Stored rides not moved (no file of src/sim names landBodies). No picture made.
+- PICKS: (1) the test swaps the data's word by a mock of src/data/index that passes every other word through; undo: remove the file. (2) the names are read once, at the rows' first reading; undo: the one name back as a list typed in kinds.ts.
+- WHAT A PLAYER SEES: nothing new. On the made data the rows are the rows of before; a named elite the plan later gives a planted part is listed with one with no hand in the scene.
+- LEFT ON THE ROW, NOT MINE: the painter's side of the planted part (its owner not ruled, by the row).
+- MAY CLASH AT LANDING: src/scenes/level/kinds.ts is moved by my cbe54ddb (agent/scene-helper-tell), 37f693f7 and 4d57db06 too; mine to settle.
+
 ## O1182, THE SCENE'S WORDS ON THE LORDS' SWITCH; LOT II RUN ON c8fa7029; O1266 MEASURED (written Dec 11, 2026, 6:03 PM MT)
 
 Stands over 4d57db0603c52383d15b968788f54e92bbbb4fe9; main 567ee9a466656a93f6da0c69238ac5473a6f54e5 lies under, no main merged by me.

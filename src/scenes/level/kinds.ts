@@ -862,7 +862,7 @@ export function bodyIds(): string[] {
  *  - AN ELITE WHERE A SLOT NAMES IT (landBodies, slottedOf): the elite slots of a land name four of its
  *    Regulars and no other (game-plan/ENEMIES-behaviours.md, "Body per clock slot": the letters A to D).
  *  - A PART WHERE A MAKER BEARS ONE (landBodies, PART_BEARERS), AND WHERE A CARD OF THE BODY'S OWN PLANTS ONE
- *    (PART_PLANTERS).
+ *    (partPlanters, the data's own names).
  * HELD FROM BOTH SIDES: tests/scenes/level/forms-held.test.ts plays the stored rides and a ride of each land
  * headless and turns red on a pair of body and form the rules put on the field that these rows lack (the
  * manager's BUILD-33, point 3); tests/scenes/level/forms-narrow.test.ts reads the director's slots and the
@@ -921,13 +921,12 @@ const PART_BEARERS: Readonly<Record<string, readonly string[]>> = {
  * planted Chime-Staff (src/sim/enemies/elites/cards.ts l.1433; game-plan/ENEMIES-elites.md l.538). So that
  * body is listed with a part beside its own form, whatever its kind word.
  * Held by tests/scenes/level/forms-narrow.test.ts, which asks the cards by code (eliteCards, plain and veteran).
- * THE NAMES ARE THE DATA'S (the keeper's row O2257, Dec 11, 2026): elitePartPlanters of src/data/views.ts,
- * the named elites whose own card plants a part, held to the plan by tests/data/elite-planters.test.ts. The
- * scene types no name; tests/scenes/level/part-planters.test.ts stands in for the data's list and reads the
- * rows. PICK (Rule 24; the row of a Named elite is the scene's): the list is read once, where this file is
- * loaded, as the data is. To undo: the names typed here again; a card the data gains is then not listed.
+ * ASKED OF THE DATA (row O2257; the lead's word pb29 of Dec 10, 2026, and the scene's builder's yes): the
+ * names are the data's own, `elitePartPlanters()` (src/data/views.ts, views.elitePlanters; held by
+ * tests/data/elite-planters.test.ts), read once at the rows' first reading; no name is typed here. Held by
+ * tests/scenes/level/planters-of-the-data.test.ts. To undo: the one name back as a list typed here.
  */
-const PART_PLANTERS: readonly string[] = elitePartPlanters();
+const partPlanters = (): readonly string[] => elitePartPlanters();
 
 /**
  * The shown names of the Regulars an elite slot of the land names, over every level of it (the director's
@@ -958,6 +957,7 @@ let landBodyRows: LandBody[] | null = null;
 export function landBodies(land?: string): readonly LandBody[] {
   if (!landBodyRows) {
     const rows: LandBody[] = [];
+    const planters = partPlanters();
     for (const [groupName, group] of Object.entries(catalogue)) {
       if (!groupName.startsWith(BESTIARY_OF_A_LAND)) continue;
       const code = groupName.slice(BESTIARY.length).split(':')[0]!.trim();
@@ -975,7 +975,7 @@ export function landBodies(land?: string): readonly LandBody[] {
           if (form === PART_FORM) return bearers === undefined || bearers.includes(role);
           return true;
         });
-        if (PART_PLANTERS.includes(shown) && !forms.includes(PART_FORM)) forms.push(PART_FORM);
+        if (planters.includes(shown) && !forms.includes(PART_FORM)) forms.push(PART_FORM);
         rows.push({ id, land: code, forms });
       }
     }
