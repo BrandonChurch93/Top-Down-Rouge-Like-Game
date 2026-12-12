@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { SOUND_KEY_ANY, SOUND_KEY_JOIN, soundCues, soundCueIsLoose, soundEnds, soundTrigger, soundTriggerLines, soundTriggers } from '../../src/data/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, catalogue, soundCues, soundCueIsLoose, soundEnds, soundTrigger, soundTriggerLines, soundTriggers } from '../../src/data/index';
 import provenance from '../../src/data/provenance/sound-triggers.json';
 import views from '../../src/data/views.json';
 
@@ -299,5 +299,39 @@ describe('the sound triggers', () => {
     expect(lines.map((l) => l.trigger), id).toEqual(['bossBeat']);
     expect(lines[0]!.key, id).toBe([bodies[0]!, id].join(SOUND_KEY_JOIN));
     expect(prov.cues[id]!.whereLines?.length, `${id}: its hand row`).toBe(1);
+  }, READS_MADE_DATA_MS);
+
+  // A sound of a Pounce Chain's Tell. The card writes ONE sound for the Tell (game-plan/ENEMIES-bosses.md, card G2:
+  // "Sound: a snarl, then three panting breaths"), and the loop says the card's tell beat as EACH lane of the Chain is
+  // shown, so a cue paired with that beat is asked once a lane (the core math's builder's and floor reader 5's red
+  // tests of the lands, the keeper's row O3281). Such a cue is told by a moment of its own, once a Chain, for each of
+  // its bodies, and holds no beat of the card. The two cues are named here by the keeper's row; the bodies are read
+  // from the cue's own name or, for a family's row, from the members of the plan's map, and their ids from the
+  // catalogue. The giants' own snarls (B069 of Land 1) are NOT in this table: whether a snarl is once a Chain is a
+  // question at the lead.
+  const ONCE_A_CHAIN: readonly { row: string; id: string }[] = [
+    { row: 'O3281', id: 'B344' },
+    { row: 'O3281', id: 'B441' },
+  ];
+  it.each(ONCE_A_CHAIN)('asks the cue $id of a Pounce Chain\'s Tell at a moment told by the cue, once for each of its bodies, and at no beat of the card (row $row)', ({ id }) => {
+    const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
+    expect(cue[id]!.plays_when, id).toMatch(/^tell of G2 Pounce Chain\b/);
+    // The ids of the bodies, by land and shown name, from the catalogue's bestiary.
+    const ids = new Map<string, string>();
+    for (const [group, of] of Object.entries(catalogue)) {
+      const land = /^Bestiary \/ LA(\d+):/.exec(group);
+      if (land) for (const body of of.order) ids.set(`LA${land[1]!}|${of.items[body]!['Shown name']!.raw}`, body);
+    }
+    // The bodies of the cue: the one its name opens with, or the members the plan's map lays under a family's row.
+    const own = /^(.+?) \((LA\d+)\): /.exec(cue[id]!.name);
+    const map = readFileSync(join(process.cwd(), prov.map), 'utf8').split('\n').map((row) => row.split('\t'));
+    const members = map.filter((row) => row[1] === 'member' && (row[5] ?? '').split(/[ ,;]+/).includes(id)).map((row) => /\(([^,()]+), (LA\d+)\)$/.exec(row[0]!));
+    const named = own ? [`${own[2]!}|${own[1]!}`] : members.map((m) => (m ? `${m[2]!}|${m[1]!}` : ''));
+    expect(named.length, `${id}: its bodies`).toBeGreaterThan(0);
+    const bodies = named.map((name) => ids.get(name));
+    for (const [i, body] of bodies.entries()) expect(body, `${id}: ${named[i]!} in the catalogue`).toBeDefined();
+    const lines = soundTriggerLines(id);
+    expect(lines.map((l) => l.trigger), id).toEqual(bodies.map(() => 'bossBeat'));
+    expect(lines.map((l) => l.key), id).toEqual(bodies.map((body) => [body!, id].join(SOUND_KEY_JOIN)));
   }, READS_MADE_DATA_MS);
 });
