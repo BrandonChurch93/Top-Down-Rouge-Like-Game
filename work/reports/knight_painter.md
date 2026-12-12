@@ -8,6 +8,34 @@
 - NOT A FAULT, RULED R51 at 4:16 PM MT: the gold ring stands where the plan puts it (GAME-PLAN-systems.md l.347), in front of the rider, not over the helm.
 - A WORKING PICK FOR HIS EYE (added Dec 9, 2026, 10:20 PM MT, kp9, row O1889): HIS FLASH AT A HIT IS LAID IN THE DATA'S `HitFlash_rgb`, the warm white of every foe's pulse (addendum 047), no longer pure white. Brandon's to refuse: one word of `src/world/rider/index.ts` (`riderPlan`, `flashRgb`) sets it back. The sheet: `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, computer and upright phone - 1910x1814.jpg`. Two sheets more (kp12, Dec 9, 2026, 11:10 PM MT): `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, iPad and sideways phone - 1910x1938.jpg` and `assets-src/rider/proof/Dusk Knight - the knight at a hit with Flashing off, the four windows, the same before and after the colour of the data - 2213x1956.jpg`. NAMED WITH THEM: with Flashing on the outline round the shape stays pale white beside the warm fill (does not match: two whites on one figure); with Flashing reduced the two trees are hard to tell apart at the game's size.
 
+## Dec 12, 2026, 1:49 AM MT (clock read in the call that wrote this): THE WEAPON IN HIS HAND ON THE PLINTH (row O1569, my next row by RULE 24): THE LIST, THE WORDS OF A FIRST LOOK, A FAILING TEST BY THE REGISTER
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+The tree: `agent/fx-outrider` over 337c6ebcbf878bc6cb0b7c591ac44eb047b4b396, which is NOT main. Every run below is STATED for this tree and closes no row. No take, no picture, no build, no ride, no fetch. Heads: 013557e92be207b38bc7a2ecbe62a757f4c88938 (the failing test with its row of the kept list), acaac182a57522a41dfc69ff2646d77f65158dde (the cure).
+
+- THE ROW: on the plinth he holds the lance whatever starter is chosen; the plan's row of the Loadout says `pose it with the selected weapon` (`game-plan/SCREENS-menus.md`).
+- THE COUNT, UNKNOWN IN LOT RF, NOW READ FROM THE DATA BY THE TEST: the starters are the weapons of the Store's list that the data marks a starter; the list of `assets-src/rider/plinth/owed.json`, `weapons`, must be those less the one he holds, in the data's order, or the clause is red. Nothing of it is typed in the test.
+- WHAT IT NEEDS FROM ME: a picture a starter that is not the lance, for the side painted today and then for each stop that stands; the base is the knight without his lance (`assets-src/rider/original/t8_nolance.png`, kept), the weapon in his right hand; how he holds each is a PICK for Brandon's eye.
+- THE FIRST LOOK, ONE TAKE (`t15`, words whole in `assets-src/rider/prompts/t15_weapons_first_look.txt`, NOT MADE; the model named, `gpt_image_2_6_flare`): him once a weapon on one sheet, nothing of it for the game. The takes of the weapons themselves come after Brandon's word on it; their words are NOT WRITTEN.
+- WAITS, in one line: on Brandon's word on the look sample, then on the lead's word for the take and Brandon's eye on the first look.
+
+MEASURED, each alone, nice 15, nothing beside, free disk read before each (1,856 MB), the list 459 lines md5 e1f7d046961a84902fe62bbb16b2476a:
+- RED FIRST, on the tree of 013557e9: `tests/world/rider/plinth-owed.test.ts` exit 1, 1 file, 3 failed, 8 passed, 5 expected fail, 0 skipped.
+- The new wanted thing as a plain test on the new list (working tree, before it was marked): exit 1, 1 failed, 11 passed, 4 expected fail.
+- On the tree of acaac182: exit 0, 1 file, 11 passed, 0 failed, 5 expected fail, 0 skipped.
+- `npx tsc --noEmit` alone, on the prober's line: exit 0, no `error TS` line.
+- `node tools/skips.mjs --check`, on the prober's line: exit 0, 172 places, 172 rows, PASS. `tests/tools/skips.test.ts` alone: exit 0, 1 file, 14 passed.
+- NOT RUN: the whole npm test, the build, any ride.
+
+TWO SLIPS, MINE: (1) the prober's yes was for `node tools/skips.mjs --check` once; my one call ran it twice (the second only to print the two counts). Said to him with the reads. (2) My mail to the sample mapper headed 1:42 AM MT typed its time; the clock was read in the call after it and stood at 1:41.
+
+TAKES: none made; the totals stand as in the entry of 1:23 AM. The words of three takes stand pushed and not made: `t13`, `t14`, `t15`.
+
+PICKS marked: `assets-src/rider/plinth/owed.json` l.181 (the starter he holds), l.188 to l.205 (the weapons' files and how he holds each); `tests/tools/skips.list.ts` (my fifth row and a note of two lines, in another owner's list by its own rule; said to the tools' builder in one line at the push).
+
+NOT DONE: no picture; the words of the weapons' own takes; how the binder picks the picture by the starter chosen (the app's builder's).
+
 ## Dec 12, 2026, 1:41 AM MT (clock read in the call that wrote this): THE PLINTH'S TURNED SIDES (the keeper's next of 1:33 AM MT, rows O1568 and O1570): WHAT EACH STOP NEEDS FROM ME, THE WORDS OF A FIRST LOOK, AND A WORD OF MINE SET RIGHT
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
