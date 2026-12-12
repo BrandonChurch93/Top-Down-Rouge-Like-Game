@@ -37,7 +37,7 @@
 // choice-many-ready.test.ts holds their cards); the focus stepped backward, the stick, the number keys; the page
 // itself (src/app/game.ts: its ring, its lists moved under the focus); the built page.
 // No number of the game is typed: sizes, windows, weapons, relics and the least touch size are the data's.
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { createCore } from '../../../src/app/core';
 import type { Core } from '../../../src/app/core';
@@ -56,7 +56,7 @@ import { bound } from '../../../src/ui/bound';
 import { pctOf } from '../../../src/ui/chest-extras';
 import type { Composed, Control } from '../../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
-import { saidBy } from '../../../src/ui/own-words';
+import { saidBy, widths } from '../../../src/ui/own-words';
 import { FAMILIES, TOUCH_FAMILIES, textScales, touchMin } from '../../../src/ui/window-rule';
 import type { Rect } from '../../../src/ui/window-rule';
 import { SEED, composed, layoutFile, windowOf } from '../../app/helpers';
@@ -322,6 +322,12 @@ function read(window: string, scale: number, count: number): Found {
   }
   return found;
 }
+
+// The table of the faces' widths has come before a choice is bound: a binder that lays a word's room by the
+// lines the composer tells is told none before it has come, and the page lays a screen again when it comes
+// (src/ui/own-words.ts `widths`, `widthsOwed`). A choice bound before it is a look no player keeps (said by the
+// binder's owner, Dec 12, 2026, 1:18 AM MT, measured on his own head).
+beforeAll(() => widths());
 
 describe('the chest\'s choice of one, two and three changes in the four windows at each Text size: the words whole, the finger\'s boxes, the choice by a tap, by the keys and by a controller (the keeper\'s lots OS and PA)', () => {
   it('THE BED: the showcase names a window of each shape, the data holds Evolutions and Fusions, and for each count every one of them is seen on a card', () => {
