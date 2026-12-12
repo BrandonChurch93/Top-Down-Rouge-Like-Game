@@ -15,6 +15,98 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 155: the seventy-third sweep, five of 56 stand, each ruled: all five change nothing in a run, no new test and no new head; the sweep tool's rides did not carry --fsModuleCache=false (Dec 12, 2026, 5:33 AM MT, clock read)
+
+THE SEVENTY-THIRD SWEEP. The sweep line's head is unchanged: agent/elites-sweep
+84a67d8102354ea36ff8b5825718235a642b08e0, the head of the seventy-second; no test was written, so no head is
+cut. Free disk 7200 MB (read). Every git of this stretch ran under GIT_NO_LAZY_FETCH=1.
+
+THE SWEEP. Seed 73, 4:50:39 AM to 5:13:17 AM, alone (732 changes on 335 lines counted before it by the tool
+on the sweep's branch): 56 changes (45 of play.ts, 10 of cards.ts, 1 of reads.ts), each alone; 51 caught and
+5 stood, none without an end. No row called caught took more than twice the folder's time (the longest 45
+s). Caught, by operator: ">=" to "<=" 2 of 2; "<" to ">" 3 of 3; a word of a stage or a phase for another 3
+of 3; an "if (" forced no 11 of 13; an "if (" forced yes 17 of 17; "> 0" to "> 1" 2 of 4; ">" to "<" 4 of 4;
+"<=" to ">=" 2 of 2; ": 0" to ": 1" 6 of 6; "= 0;" to "= 1;" 1 of 2.
+
+THE WORD THE RIDES LACKED, named as mine. The sweep tool's command did not carry --fsModuleCache=false, in
+this sweep and in every sweep before it; nor did the probes of plays and the red rides of the sweeps before
+(of 156 scratch scripts of mine that call vitest, 11 carry the word, counted at this writing: those of the
+row O3320, of the 41 steps, and of today from 5:15:06 AM on; none of a sweep before this one). The sandbox
+prober's word (5:15 AM MT, on the lead's pr126 and pr141): a run that turns a row carries it, and the tool's
+rows are such runs; "the 51 caught stand as red rows read by their own red; THE 5 THAT STOOD ARE NOT YET
+ROWS until ridden again alone with the word".
+- THE FIVE AGAIN, each alone with the word on the whole fast folder (no bail), 5:15:06 AM to 5:19:36 AM:
+  each exit 0 (55, 54, 53, 53, 55 s; the last one's result file: 66 files, 3,427 passed, 0 failed, 1
+  skipped). They are rows now.
+- WHY I HOLD THE OLDER ROWS TRUE, STATED by reading and not measured: vitest 5.1.2 keeps its cache of read
+  modules on unless told otherwise, and the key of a cached module holds the file's own text
+  (node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js: "hashString += id + fileContent + environmentHash +
+  ..."), so a changed file is read anew. The five of this sweep gave the same answer with the word as
+  without.
+- THE OLDER SWEEPS, counted by a script from the tool's result files: sweeps 1 to 72 rode without the word;
+  407 rows are written SURVIVED of 2,155 rows, and 4 without an end (sweeps 2, 27, 47, 72). By sweep: 1:13
+  2:9 3:7 4:4 5:8 6:8 7:5 8:4 9:7 10:4 11:3 12:3 13:2 14:1 15:4 16:7 17:7 18:3 19:3 20:9 21:5 22:6 23:9 24:2
+  25:4 26:4 27:3 28:7 29:2 30:4 31:7 32:4 33:4 34:3 35:2 36:1 37:2 38:0 39:0 40:0 41:0 42:0 43:0 44:0 45:0
+  46:18 47:14 48:16 49:16 50:13 51:7 52:14 53:4 54:3 55:14 56:8 57:6 58:7 59:5 60:5 61:9 62:8 63:5 64:3 65:9
+  66:8 67:7 68:5 69:6 70:2 71:7 72:8. Whether they ride again is the lead's to say; nothing is ridden again
+  for them before his word.
+- THE CACHE: node_modules/.vitest-cache of the first tree (the second tree's node_modules is a link to it)
+  held 1,659 MB in 20,534 files; this sweep wrote 57 files of 18.1 MB there. With the word, 12 rides wrote
+  none (20,534 files before and after). On the prober's yes (the lead's pr107: files older than two hours,
+  no test alive), one find by age under that one folder at 5:28 AM MT: 20,458 files gone, 76 left (35 MB);
+  free disk 5,550 to 7,175 MB. Nothing else removed. The tool's command carries the word from the
+  seventy-fourth sweep (a scratch tool, in no tree).
+
+CHANGE NOTHING IN A RUN, five, each ruled. The probe of plays with the word (5:19:48 AM to 5:25:37 AM,
+alone: 832 plays, 13 ways, a hash of every tick, with each of the five changes alone) differs on 0 plays for
+each. tsc --noEmit with each of the five alone (5:25:48 AM to 5:27:08 AM): exit 0, no error. A probe of the
+cards and of the cooldowns (one ride with the word, 1 passed; plain and veteran: 32 cards in each hand, 51
+and 70 marks) gave the figures below; they are STATED, of my own probe, where no test is named.
+- play.ts l.1111 (inSight). "if (!(d > 0)) return true;" with "if (false && ...": the rider on the body's
+  own middle. The return under it (l.1113) then asks `openTo` for a length of nought, and `openTo` (l.372,
+  "!(len > 0)") gives the length back where it is not over nought, so the answer is the same yes (STATED by
+  reading). And no card that asks sight begins there whatever the sight says: each of the 6 names a least
+  range over nought, plain and veteran (the probe).
+- play.ts l.1663 (crossing). "if (s < 0 || t < 0 || ...) return null;" with "if (false && ...": the "&&"
+  binds before the "||", so the change takes off the arm "s < 0" alone and leaves the other three. That
+  arm's edge stood in the thirtieth sweep ("<" to "<=") and its "||" in the thirty-first: the Witch's bolts
+  begin a side's length off her bearing and are locked through the rider, so neither crosses behind its
+  origin; the fact is held (./sweep-edges.test.ts, "the Witch's two wands begin a length above nought to
+  either side of her bearing").
+- play.ts l.1830 (made). "(bag.cds[at] ?? 0) > 0" with "> 1": differs only for a cooldown written as 1. The
+  hand writes a cooldown at three places (STATED by reading): at a Recovery's end (l.2109 to l.2111, the
+  tick or later, and the card's cooldown more), at a return (l.2027, nought or the tick and what was left),
+  and on a held tick (l.2280, one more on a value over the tick). The probe: 64 plays ridden out and 1,800
+  ticks on, the least cooldown over nought 293 (Chain-Collar Lash, Houndmaster - tick 102), values that are
+  1: 0.
+- play.ts l.2346 (elites). in `elites.tick`, where a shot ends at its wall and its flock flies on one fewer,
+  "(o.own['flock'] as number) > 0" with "> 1": a shot whose flock is 1 would keep its 1 and not go to
+  nought. The one other reader of a shot's flock (l.2324, "flock > 0 && flying < flock") tells 1 from nought
+  nowhere, for a shot in flight counts itself (STATED by reading). And as built it is not met: a shot of a
+  flock of 1 has no other of its key (a group's number met in two acts of one card: 0 plain, 0 veteran;
+  groups of one shot 1 and 2 of 6 and 9), and the probe of plays hashes each shot's flock.
+- cards.ts l.619 (IMPACT). "const IMPACT = 0;" with "= 1;": the time of harm of the one mark that is its
+  impact alone. The hand reads a mark's time at two places (play.ts l.536 `askedOf`, l.594 `lay`), and each
+  takes the greater of 1 and the time for a mark with a class. The one mark of time nought is the Belly
+  Belch's disk, class Heavy, in each hand (the probe); no mark has a time of 1. That it hurts on one step is
+  held (./bile-belly-troll.test.ts, "Belly Belch hurts on its impact step alone"). The change is in the
+  card's own figure and nowhere in the game.
+
+None of the five is a fault of the game as it stands: src is unchanged and right on each. No PICK in src. No
+test is written: no test can tell any of the five from the src as it is.
+
+TALLY, sweeps 8 to 73 (ELITES 153's figures and this sweep's): 1,966 changes, 1,604 caught, 2 did not end,
+360 stood: 142 held, 210 change nothing, 8 named and not held; beside them 4 made by hand, held. 2,222 rows.
+
+NOT RUN in this stretch: the fast folder on the unchanged head by itself (it rode five times under a change,
+green), the guard's run, tools/skips.mjs --check, plan-values --check, the whole npm test, the build, the
+real-loop and soak files. tests/ui/carry.test.ts and tests/ui/carried-blanks.test.ts NOT RUN.
+
+MAILS: the sandbox prober (the sweep's count, begin and end; the cache and the word; each ride named before
+it; this record's commit and push on his lines); the lead after this record, one mail. Still with the lead,
+no answer yet: el129 (the made case, "the failing test first") and el130 (the Caller at a wall; my two
+picks). No cure begun.
+
 ## ELITES 154: a made case of its own for the Jarl's splinter cut short, for the ninth; the 41 steps of l.637 read: a Caller with a wall at her back stands (Dec 12, 2026, 4:49 AM MT, clock read)
 
 THE LEAD'S el56 (4:04 AM MT): "FOR THE NINTH: a made case of its own for the short clause, a splinter cut
