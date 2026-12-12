@@ -457,6 +457,47 @@ describe('the notch of a turn is filled', () => {
     // MEASURED Dec 12, 2026: 0.43 of the band at 60 degrees, 0.50 at 90, 0.54 at 94.9, 0.87 at 120, 0.51 at 130
     for (const deg of [60, 90, 94.9, 120, 130]) expect(longestBareOfRun(deg, LONG, before) * W, `${deg}`).toBeGreaterThan(BREAK);
   }, 60_000);
+  /**
+   * ROUND A JOINT, on a circle about it of radius `r`, under half the band: the longest run of bare ground along the
+   * circle, in widths of the band (bare as `bareShare` says it: under a tenth of the cap). At a joint laid of the
+   * pieces of a turn every place of such a circle lies on one of the two stamps, on a wedge or on a triangle, so a
+   * run of bare ground on it is A SLIT BETWEEN TWO PIECES, which the readings along a stamp cross at one step or miss.
+   */
+  function ringBare(laid: readonly Laid[], r: number): number {
+    const n = Math.ceil((2 * Math.PI * r) / (W / 1000));
+    const bare: boolean[] = [];
+    for (let i = 0; i < n; i++) bare.push(drawnAt(laid, r * Math.cos((2 * Math.PI * i) / n), r * Math.sin((2 * Math.PI * i) / n)) < 0.1 * CAP);
+    let most = 0, now = 0;
+    for (let i = 0; i < 2 * n; i++) { now = bare[i % n] ? now + 1 : 0; if (now > most) most = now; }
+    return (Math.min(most, n) * 2 * Math.PI * r) / n / W;
+  }
+  /** Six circles round a joint, from three tenths of the half band to eight tenths, both turns and both listings: the longest run of bare ground on any of them. */
+  const slitOf = (deg: number, painter: WorldPainter = cured): number => Math.max(...([1, -1] as const).flatMap((side) => [bentBy(deg, side), [...bentBy(deg, side)].reverse()].flatMap((list) => {
+    const laid = picture(painter, list);
+    return [3, 4, 5, 6, 7, 8].map((j) => ringBare(laid, (j * half) / 10));
+  })));
+  // PICK (no line of the plan gives a width; kit/FAULTS.md, "visible seam or edge"): a slit is a run of bare ground
+  // through the trail wider than HALF A PX OF THE PACK'S OWN PICTURE; under that the screen's own reading between
+  // two px closes it.
+  const SLIT = (() => { const f = FRAMES.get(`${TRAIL_PART}/trail`)!; return ((f.wL / f.width) * (W / BAND)) / 2; })();
+  // The joints laid of the pieces of a turn, and the straight run. NOT CLAIMED here: the joints laid whole (over
+  // `wholeOverDeg`), which lay no triangle; the readings of the run of four hold those.
+  const PIECED = [0, 5, ...JOINTS.filter((deg) => deg > 0 && deg < TRAIL_ENDS.wholeOverDeg)];
+  // RED BEFORE THE CURE (what the sheet of fx156 named itself, the step at 94.9): a triangle of a turn is cut with
+  // its fire beginning `triZeroPx` of the picture INSIDE its own long side (assets-src/fx-trail/cut_ends.py, set on
+  // Dec 10, 2026 to hold the cap by the painter alone) and was laid with that side ON the hard edge of the piece
+  // beside it, so a line of bare ground ran through the trail along it. MEASURED by this reading on Dec 12, 2026,
+  // the widest on any circle in widths of the band: 0.007 at 5 degrees, 0.013 at 10, 0.022 at 20, 0.030 at 30, 0.008
+  // to 0.012 at 45 to 70 and at 94.9 to 134; under the pick at 0, 80 and 90. On the drawn stills of the game at 48.7
+  // and at 94.9 degrees the same line stands, 1 px of bare ground wide.
+  it('round a joint laid of the pieces of a turn, on six circles within the band: no slit of bare ground between two pieces wider than half a px of the pack\'s picture; nor on a straight run', () => {
+    // every joint read, and the slit ones said together: the joint's degrees and its widest slit in widths of the band
+    const slit = PIECED.map((deg) => [deg, Number(slitOf(deg).toFixed(4))] as const).filter(([, run]) => run * W > SLIT);
+    expect(slit).toEqual([]);
+  });
+  it('THE CONTROL of that reading: the pack without the pieces of a turn shows a run of bare ground on those circles wider than that at every joint read', () => {
+    for (const deg of [30, 45, 60, 90, 94.9, 120, 130]) expect(slitOf(deg, before) * W, `${deg}`).toBeGreaterThan(SLIT);
+  });
   it('a turn of exactly a right angle is laid as it was: no piece of the turn over a right angle', () => {
     const laid = picture(cured, bent(90));
     expect(laid.filter((p) => p.frame.startsWith(`${TRAIL_PART}/tri-`)).length).toBe(0);
