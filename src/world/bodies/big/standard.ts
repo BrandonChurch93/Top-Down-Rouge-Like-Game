@@ -63,6 +63,7 @@ import type { PartName } from './plan';
 import { bigTimes, hitPulseRgb, landOf, partKeys } from './plan';
 import { layShape } from './shape';
 import { WARCHIEF_PART } from './warchief';
+import skullJson from './skull.json';
 
 /** The part of assets-src/ that holds its keys. Its pack, look and form are the part's own (keys.json). */
 export const STANDARD_PART: PartName = 'body-la1-warchief-standard';
@@ -277,6 +278,35 @@ export function standardBody(part: PartName, boss: PartName = WARCHIEF_PART): St
     death: { hitstop: times.deathHitstop, tiltFrom: n > 2 ? stand : 0, down: (n - 1) * stand, fall: times.deathFall, fadeFrom: deathShares(dying)[1] },
     strengthAt: (u) => deathStrength(dying, u),
   };
+}
+
+/** What skull.json keeps of a form of the planted standard: the key whose jaw hangs lowest and how high its under edge stands. */
+interface SkullForm { readonly key: string; readonly underPx: number; readonly underL: number }
+const SKULL: { readonly plain: SkullForm; readonly stronger: SkullForm | null } = skullJson;
+
+/**
+ * THE SKULL'S UNDER EDGE on the planted standard, in L above the item's place (the foot of the pole, the ground
+ * point its keys hang on): where the ox skull ends, its lower jaw's under edge. The card
+ * (game-plan/boss-cards/LA1-borderland-keep.md l.148): "the planted standard is a target with its own small bar
+ * under the skull". Asked by the scene builder (Dec 12, 2026, 5:49 AM MT, row O121), who lays the bar; the
+ * bar's place and its gap are the scene's, this is the one length of the picture it needs.
+ * The length is read from the planted keys pixel by pixel by ./skull.mjs into ./skull.json (never by hand), as
+ * a top is (./tops.mjs). It is the same for every key of the ripple: the LOWEST under edge of the form's keys
+ * (the jaw hangs open in some and shut in others), so a mark laid under it lies under the jaw in every key and
+ * does not hop with the cloth. The planted standard stands as painted, by no squash and no lean (the painter
+ * below), so the picture's length is the drawn one.
+ * `size`, where given, is the item's size: a standard the rules made a larger target is drawn larger by that
+ * share (standardPainter, `scale`; bigTopL of ./index.ts the same), and so is this length.
+ * `strong` asks the stronger form's planted standard (`dreadstand`), whose skull sits higher over three
+ * crossbars; where the part holds none it is the plain one's, as the painter draws the plain key there. The
+ * scene gives a part no stronger picture today (the head of this file), so the plain length is the one shown.
+ * It says nothing of the toppled standard, which is no target while it lies.
+ */
+export function standardSkullUnderL(size?: number, strong = false): number {
+  const radius = buildData().number('warchief.standard_radius_L');
+  const scale = size !== undefined && size > 0 && radius > 0 ? size / radius : 1;
+  const form = strong && SKULL.stronger !== null ? SKULL.stronger : SKULL.plain;
+  return form.underL * scale;
 }
 
 /**
