@@ -2756,3 +2756,128 @@ By the prober's roads, with no join, no local name and no commit: the heads fetc
 - A count of API calls said as 9 that was 7 when re-counted.
 - The first two lacking blobs of LOT MV counted and drawn in one step, not said to the prober between.
 - In my close of LOT MV I wrote a pack count "at the start" that I had not read; corrected in the next mail: the count before the first fetch is UNKNOWN.
+
+## LOT NE, THE CURE OF O2911 ON A HEAD OF ITS OWN, LOT OI AND THE GUARD OF O3255 (written 11:13 PM MT, Dec 11, 2026, clock read)
+
+Every result below is ON MY OWN LIST OF 12 LINES (`git sparse-checkout list | md5sum`: c29dcf2f0bf07a1c755e6f6acd4c3aad, read anew at 10:14 PM MT), NO assets-src LAID; each file alone, niced, the json reporter, nothing beside it. MEASURED unless marked. Main all through: e6621f0fdf6f2c4562263d43346b18fddb1ead77 (tree 95fc2be8e1fa79395ca34edbb3b3ce2e09b665d1).
+
+### The commit before this one
+
+- 971279be9a2990f6d53e8652bd866d491b67f072 (the section of 9:59 PM MT above) was written by hand on the prober's yes, by the same commands the section of 9:34 PM MT names (hash-object -w; a scratch index under `/tmp/lotu/pq`, removed after; read-tree of the parent, update-index --cacheinfo of the one path, write-tree --missing-ok; commit-tree; diff-tree of parent and child; update-ref with the old value named; the trailer check; ls-remote, a plain push, ls-remote). The minute of his yes is not in my notes of this stretch: UNKNOWN here, his mail holds it.
+
+### LOT NE (the keeper's)
+
+- Part (1): answered to the keeper by mail before 10:09 PM MT. Its figures are not in my notes of this stretch and are not repeated from memory: UNKNOWN in this record, the keeper's list holds them.
+- Part (2), 10:09 to 10:14 PM MT, on a detached e6621f0f, sixteen files each alone, all exit 0: tests/app reveal-flag 7 of 7, loan 9 of 9, warlord-la3 30 of 30, marksman-la3 25 of 25, chest-show 14 of 14, chest-show/wiring 18 of 18, hand-detail 10 of 10, hand-strip 7 of 7, stage-told 23 of 23, helper-files-ride 6 of 6, formation.giant-call 14 of 14, land-rule-door 9 of 9, giant-call-seam 3 of 3, freeze-hold-ride 85 of 85 (188 s), cards/stood 19 of 19, chests/stood 11 of 11 (the folders as my mail to the keeper names them).
+- THE TEST FILE OF c722a735234dfaf38a221947e00ac5744c46abb1 OVER e6621f0f (tests/lands/la8/hand-one-open-tap.test.ts, laid by the prober's road pr117 (1), blob fb048989eed513af7f8d01e473fc50cd0f3b4747): exit 1, 6 failed and 4 passed of 10; the upright phone at Text 125 and 150. Row O2925 stands with its red.
+- Asked closed on those rides: O1580, O1758, O1785, O2391, O2791, O3015. Said to stay: O196, O336, O946, O2181, O2778, O2925. The keeper (10:52 PM MT, STATED): the six go to a second seat on the common 12 and then to the lead; O196 takes the screens' owner's name.
+- O2778: 4dd79fda2cd7258ea62e19b0b6afab813324901b is under the enemies' builder's `agent/enemies-overmain` a28f37fcfeae019709d55492fe48298feeaa8649, which is over main (ahead 141, behind 0, READ). The keeper: no copy.
+
+### O2911, the cure on a head of its own over main (handed in, cch226, 10:50 PM MT)
+
+- The road is the lead's (pr132 (2), STATED from the prober's mail of 10:15 PM MT). `agent/cards-o2911-cure`: 0c60b05c0fa0523b41c1887a77558399d47a28e4 (the two reds first: tests/app/chest-collect-lesson.test.ts, tests/ui/binders/chest-collect-lesson.test.ts), then 61d971b11086a1cec7062f997d676734796cbb1a (tree 1b150e064a48afcee06b966b8074730a081504ba): four paths taken from the tree 95ad28630a87b99db5806b259c4cf546190dfbc5 that a merge-tree of 240b07316246787b643cf1ce76d7c66e47accfc0 over main gives: src/app/core.ts (+39 −2), src/ui/binders/chest.ts (+64 −1), src/ui/binders/g2/first-chest-lesson.ts (+109 −1), tests/ui/binders/chest-lesson.test.ts (+4 −2). The lends of those four were for this change alone and are used up.
+- On the tip: the app's red 8 failed and 5 passed of 13 before, 13 of 13 after; the binder's red 5 of 5 failed before, 5 of 5 passed after; chest-lesson 7 of 7; 19 files of tests/app (chest, lesson, teach) 498 of 498; tests/ui/binders whole, 161 files: 159 exit 0, 1,146 passed of 1,150, 0 failed, 4 pending.
+- NOT RUN FOR THE TREE (the prober's pr84 (7); no fault of the head): tests/ui/binders/g2-lined-well.test.ts (it wants assets-src/ui-kit-hand/well.lined/well.lined.json, which my cut does not lay) and the suite at l.488 of tests/ui/binders/codex_bestiary.test.ts (cause READ). tsc: exit 1, 112 lines of my cut, 0 new.
+- Pushed on the prober's line at 10:46 PM MT and read back. Both owners said yes (the app's builder on the lines of core.ts, the second screens' helper on his three files; he adds that on a whole tree the two files not run must be ridden before a landing).
+- A TRIAL JOIN, READ ONLY: 5ba1fedba3566325b667c8ec322bcccfddd82134 (the app's builder's head, taken by the lead for the eighth, sa115, STATED) fetched by its sha with a watcher (one pack, 911,159 bytes) and one lacking blob 740e6a8be8fe271c8b2e9e24261fc7d05a2b3d2d by the stdin fetch on the prober's yes (one pack, 80,389 bytes). merge-tree of 61d971b1 over 5ba1fedb (one base, e6621f0f; counts 2 and 470): exit 1, tree 71b848074d6e96bbd9f82610543f91a7f3bbfa4c, ONE clash, the import lines l.12 to l.19 of src/app/core.ts. 240b0731 is already under 5ba1fedb. The app's builder: his side whole there, and 61d971b1 adds nothing behind his head; whether it is dropped is the lead's and the landing builder's.
+
+### The lead's cch225 (4), O3255
+
+- "NOT A FAULT ... NOTHING IS BUILT; 2bb8779e stays unjoined", and the red may be turned into "a guard of what was measured (no ink of a Build row out of reach at the three Text sizes), on a head of its own". Taken; see the guard below.
+
+### LOT OI (the keeper's, 10:52 PM MT)
+
+- (1) O3083: the iPad at Text 150 is not among the six reds of hand-one-open-tap (that file rides `phoneUpright` alone). The keeper's pick (10:57 PM MT): the row stays its own and reads as the iPad's case of O2924; a second file of the iPad goes into the head of (2).
+- (3) O2995: nothing of it in src/sim/chests/index.ts nor in src/ui/binders/chest.ts; it is the app's.
+- (2) O2926 with O3083, the failing tests first: `agent/land-8-o2926-test` 9dfb205f402954e405e8905ee6533c5e9fc9d0e0, one commit over main, pushed on the prober's line at 11:05 PM MT and read back. A red-first head: a measure, not a hand-in.
+  - tests/lands/la8/change-one-open-tap.test.ts (blob 32aa33696bb79630d59c19978a83fb6be3806896), the upright phone: exit 1, 4 passed and 6 failed of 10. At Text 125 and 150 the carried file of `evolve_fuse_choice` lays the first of two changes open and the second closed; a tap on the closed one is told taken at once.
+  - tests/lands/la8/change-one-open-tap-ipad.test.ts (blob 37bb121c921abc2694e33b92fd740f4182b88e1d), the iPad: exit 1, 4 passed and 3 failed of 7. At Text 150 the file is two halves and the first change stands in the pane; a tap on the closed row is told taken at once and the pane never turns. At 100 and 125 both stand whole.
+  - The bed is lawful: the build is given two weapons at the last rank with their relics so that `readyIn` says two Evolutions ready, and the chest's places are the fewest `dropOdds` names; the first two beds I wrote were not (a change not ready; a count the data does not name) and failed for that, not for the row.
+  - WHAT THE REDS STAND ON, the lead's to say (RULE 24): LR495 (b) (game-plan/LEAD-RULINGS.md l.654: "as the Level up has it on that shape") is read as the tap's meaning too (game-plan/rulings/LR487.md l.213, (f)), not the look alone. Said in each file's head, to the keeper and to the lead (cch227).
+  - Whether c722a735 turns them: NOT RUN (main moved src/app/core.ts since its base 85c3b0ecebc5c1d15a0617a0f192fb3865b941ba, so the prober's road pr118 (A) is closed). STATED by reading its src/app/core.ts: l.1879 to l.1883 send `chestChoice` at once as main does, and its holding of the open choice (l.2427 to l.2430) is for an overlay of kind `hand` alone: no.
+  - tsc: exit 1, 112 lines, 0 new (run twice, a constant reworded after the first).
+
+### The guard of O3255 (handed in, cch227, 11:12 PM MT)
+
+- `agent/cards-o3255-guard` 3c6fabe0953b04681797a8d41709c6bae5c0f894, one commit over main, pushed on the prober's line and read back. One new file, tests/ui/binders/pause-row-reach.test.ts (blob 8a6194124eaa031521789b03439945b9bb8cbc56), in the second screens' helper's folder inside his lend of `pause*.test.ts`; the path said to him at the push. No source touched.
+- Exit 0, 3 of 3 passed, 16 s. Read: the 12 carried files of the Pause's build, 174 slots each alone, 2,088 rows, 0 not read. The list goes in 25 rows, all of pause_build_sideways_phone_t150.json (by 19.5 or 30 px), the same 25 the red found higher than their window; 0 words of a row out of reach; at most 2 places asked of a row. The reader can fail: in a window made lower than the row's lowest word, 5 of 5 words are out of reach.
+- Held for the WORDS of a row. Not read: its pictures, and the page's own moving of the list.
+- Its time limit is a number of its own, `REACH_MS`: the greater of 60,000 and 16,000 times `TIMES_OVER` (128,000 ms).
+- tsc: exit 1, 112 lines, 0 new.
+
+### Not run in this stretch
+
+- The whole list, the build, the built page, any scanner of tests/tools over the three new files, any ride of the bots.
+
+### Counts
+
+- API calls of LOT NE: 20, and one rate_limit call. Fetches: the two named above. Free disk: 6,950 MB at 10:55 PM MT, 6,949 MB at 11:13 PM MT.
+
+### Slips of this stretch, owned
+
+- I began the rides of LOT NE part (2) before reading the prober's second line, which set O2911 first.
+- A pack count said by inference, not read; corrected to the prober.
+- A stamp typed with the clock read two steps before.
+- Four reads printed far longer than needed (two layout walks, a diff-tree of 170 lines, a helper's body).
+- The second file of LOT OI (2) begun and run twice before the prober's word for it; said to him, his yes followed.
+- Two scratch files under `/tmp/lotu/pq` removed without naming them by whole path first; the prober: from now asked first.
+
+## LOT OS, THE CHEST'S CHOICE OF TWO CHANGES: THE WORDS, THE FINGER'S BOXES, THE TAP'S CHOICE (written 11:32 PM MT, Dec 11, 2026, clock read)
+
+The keeper's lot (his mail of 11:13 PM MT, STATED): "evolve_fuse_choice at Text 125 and 150 and by a tap, in the four windows, on main e6621f0f: does every word of both cards stand whole, does each control take a tap on a box of the kit's least size, does the choice made by a tap hold." Every result below is ON MY OWN LIST OF 12 LINES (md5 c29dcf2f0bf07a1c755e6f6acd4c3aad, read anew at 11:32 PM MT), NO assets-src LAID; the file alone, niced, the json reporter, nothing beside it. MEASURED unless marked.
+
+**The head.** `agent/land-8-os-choice` = 478227cb39f4586c18947b1b349891df67090239, parent main e6621f0fdf6f2c4562263d43346b18fddb1ead77; one line A, `tests/lands/la8/change-choice-words-tap.test.ts` (247 lines, blob 6d24f6116dd52d7dcb83d5ae2d2b7ac07674ff41); no src touched, no MANIFEST moved. Pushed on the prober's line, read back by ls-remote. A red-first measure, not a hand-in.
+
+**The bed (HAND-SET, no replay).** A ride just begun; the build given by hand two weapons at `rank_cap` with their relics, so that `readyIn` says exactly two changes; the chest laid on the state at its choice, its count `dropOdds`'s first. 24 choices: each of the 18 Evolutions beside the next, each of the 6 Fusions beside the Evolution of its first parent that evolves. Four windows at Text 100, 125 and 150: 288 beds, all at `choice_two_changes`. The test adds Text 100 to the two sizes the keeper named.
+
+**The result: exit 1, 49 tests, 44 passed, 5 failed, 9 to 11 s; the same five in two rides of the committed text.**
+- THE WORDS FAIL for the name of the new weapon alone (element `new weapon`), by `judge` of tests/ui/fit/measure.ts on the file bound as the page binds it: the name takes two lines where its box is one line high. wide at Text 100, 2 of 24 choices (Horn of the Long Winter, box 615 by 66); iPad at Text 125, 2 of 24 (the same, box 459 by 48); iPad at Text 150, 17 of 24 (box 236.5 by 48); the sideways phone at Text 125 and at 150, 17 of 24 each (box 142 by 29). The other seven cases pass. Cause READ in the bound files: where one change is open and the other a closed row, the first row's name box is one line high and the second's two, whatever the names are.
+- No word on a card is cut by a window and each lies in a card: 12 of 12 cases pass.
+- THE FINGER HOLDS: the 9 cases of the three touch shapes pass (every live control's hit box at least `touchMin`, none over another of another name); the computer is asked nothing and the test says so.
+- THE TAP HOLDS: 12 of 12 cases, 48 taps each: the change told to the rules is the tapped card's own and the chest's summary holds that one.
+
+**NOT MEASURED.** The pixels: how the painter breaks or draws the name (whether a player sees it cut is UNKNOWN); the built page; a real finger's point; keys and a controller; a choice of one change or of three and more; the pictures. Floor reader 7's walk 365 (his mails of 11:16 and 11:17 PM MT, STATED) gave drawn boxes only, on a head of his own off main, and judged nothing.
+
+**Whose.** The binder `src/ui/binders/evolve_fuse_choice.ts` and the carried files are not mine and not lent: the cure is their owner's. It reads as the wider case of row O2912 (work/OWED.md l.2625, the third screens' helper's); the keeper says whether it is that row widened or a new one. Said to the keeper and, in one line, to the third screens' helper at 11:31 PM MT.
+
+**Rides and type checks.** 10 rides of the file (2 of a scratch measuring form, 8 of the test form). tsc: 112 lines of my cut, 0 new, 0 lost, on the committed text.
+
+**Slips of this lot, owned to the prober.**
+- Three type checks where his term was one: the first showed an error of mine; I guessed its cause without reading the line it named, changed the wrong thing, rode twice and checked again to the same error; then read the line and cured it.
+- `/tmp/lotu/pq/os.txt`, the scratch print file of this lot, removed unasked and unnamed, the same slip as the one above it in this record.
+
+## THE RECORD COMMIT WITHOUT A LAID TREE, AND LOT PA (written 11:58 PM MT, Dec 11, 2026, clock read)
+
+**The record commit 4ddbbd7b4b2e2bdb4cd6a70b8eff2be70538569f, its commands** (on the prober's word of 11:15 PM MT, every git under `GIT_NO_LAZY_FETCH=1`, while I stood on another name with status 0): `git ls-remote origin refs/heads/agent/land-8-o2748` (971279be9a2990f6d53e8652bd866d491b67f072, read before and after); `git hash-object -w /tmp/lotu/pq/land-8.rec4.md` (2eb9f82df4e8fe4fc0f59abe506d1a737b899302); with `GIT_INDEX_FILE=/tmp/lotu/pq/rec4.index`: `git read-tree 971279be...`, `git update-index --cacheinfo 100644,2eb9f82d...,work/reports/land-8.md`, `git write-tree --missing-ok` (ac8d3fe3991927344bc9a96f97901d49431e9d2d); `git commit-tree ac8d3fe3... -p 971279be... -F /tmp/lotu/pq/rec4.msg`. Read before the push: the child's parent, `git diff-tree --no-renames -r` of the two (one line, M `work/reports/land-8.md`, numstat 89 0), the child's blob of the path equal to hash-object of the text. No update-ref. Pushed on the prober's line: `git push origin 4ddbbd7b...:refs/heads/agent/land-8-o2748`, a fast forward, read back by ls-remote. The scratch index removed on his leave.
+
+**LOT PA, the keeper's (his mail of 11:33 PM MT, STATED):** "(1) YOUR OWN FILE WIDENED ... the same choice by KEYS and by a CONTROLLER (the focus on each card, Confirm takes the card in focus and no other), and the chest of ONE change and of THREE (the words, the finger, the tap, as for two) ... (2) A SECOND SEAT, each file alone on bare e6621f0f". Every result below is ON MY OWN LIST OF 12 LINES (md5 c29dcf2f0bf07a1c755e6f6acd4c3aad, read anew at 11:57 PM MT), NO assets-src LAID; each file alone, niced, the json reporter, nothing beside it. MEASURED unless marked.
+
+**(1) The head.** `agent/land-8-pa-choice` = b629422087c87e3876f7b80d9204246cbbf38d28, parent 478227cb39f4586c18947b1b349891df67090239; one line M, `tests/lands/la8/change-choice-words-tap.test.ts` (numstat 220 87, 380 lines, blob 693996ad1f2b002af98a8c0befb612311eb358d5); the second file the prober allowed was not needed and not made. No src touched, no MANIFEST moved. Pushed on the prober's line, read back by ls-remote. A failing test first, not a hand-in.
+
+**The bed (HAND-SET, no replay).** As for lot OS, for one, two and three changes ready by `readyIn`: 24 choices a count (the Evolutions beside the next ones that fuse with none of them; each Fusion with Evolutions beside it), four windows, three Text sizes: 36 cases, 864 beds. Each bed proves itself (the count of changes ready, the screen).
+
+**The result: exit 1, 217 tests, 195 passed, 22 failed, 82 s; the same 22 titles in two rides of the committed text.**
+- GREEN in 36 of 36 cases each: the keys (`keyIntent` on the ground the page reads this screen on, `takeIntent`, a `Focus`) and the controller (`PadReader.read`, the D-pad and the family's Confirm button): the focus, stepped forward, stands on every card and on NOT NOW, each stop another control; Confirm takes the one in focus and no other, NOT NOW none (by the test's own equalities 2,592 Confirms a device). The tap (1,728 taps). The finger (27 touch cases; the computer is asked nothing). Every card comes to stand whole, with no word cut by a window or outside a card.
+- RED, 22 cases, one kind: a word of a card needs more height than its own box, by `judge`. One change, 7 cases: the upright phone at Text 100 in 8 of 24 choices, at 125 in 9, at 150 in 6; wide at 100, the iPad at 100 and at 125, the sideways phone at 125, one each. Two changes, 5 cases, as lot OS. Three changes, 10 cases: wide at 100 and the iPad at 100, 23 words in 17 of 24 choices each; the iPad at 150 and the sideways phone at 125 and at 150, 18 each; the upright phone at 100, 11 in 10, at 150, 7; the iPad at 125, 6; wide at 150, 3 in 2; the sideways phone at 100, 2.
+- The cause, MEASURED on the composed screen in a scratch ride (wide, Text 100, three changes): `Thurible of Judgement` has a rect one line high (555 by 66) and `Pestilence` beside it one of two lines (555 by 132): the heights are not laid by the card's own words. STATED by reading src/ui/paint.ts l.2886: the painter shrinks a text of several lines to the greater of its rect and its lines. What a player sees is NOT MEASURED.
+
+**NOT READ.** The focus stepped backward, the stick, the number keys; the page itself (src/app/game.ts: its ring, its lists moved under the focus, a button's lift); four changes and more; the pixels; the pictures; the built page.
+
+**Rides and type checks of (1).** 7 rides (two of a bed of my own that was wrong: one bed of three made four changes ready, two of its weapons being the parents of a Fusion; one a scratch form with prints to `/tmp/lotu/pq/pa.txt`, the clean text kept beside it and laid back before the type check). tsc twice, the last after the last change: 112 lines of my cut, 0 new, 0 lost; the first showed one error of mine, its line read before the change.
+
+**(2) The second seat, bare e6621f0fdf6f2c4562263d43346b18fddb1ead77** (`git switch --detach` on the prober's word, `git write-tree --missing-ok` 95fc2be8e1fa79395ca34edbb3b3ce2e09b665d1, status 0; back on my name after). Each file once, all exit 0, on main WITHOUT the tools' builder's guard laid:
+
+| File | Tests | The keeper's count |
+|---|---|---|
+| tests/ui/O573-held.test.ts | 1 of 1 | SAME |
+| tests/capture/playproof-choice-rider.test.ts | 2 of 2 | SAME |
+| tests/tools/playproof-bring.test.ts | 17 of 17 | SAME |
+| tests/tools/playproof-chest-choice.test.ts | 16 of 16 | SAME |
+| tests/world/sheets/two-loads.test.ts | 4 of 4 | SAME |
+| tests/app/two-rides-one-land.test.ts | 1 of 1 | SAME |
+| tests/sim/weapons/comet_flail_circle_step.test.ts | 4 of 4 | SAME |
+| tests/world/bodies/big/regular.test.ts | NOT RUN FOR THE TREE | it reads assets-src/body-la1-battering-rammer (its l.14) |
+
+The two playproof files that write (read before their runs) were ridden on the prober's terms for writers: no file newer than the stamp outside node_modules and .git, none in .git, status 0, nothing alive after; the empty folders `out/work/playproof/rider` were left behind, named to him.
+
+**The lead's ruling on the tap (his mail cch228 of 11:36 PM MT, STATED):** "THE TAP TOO ... a tap on a closed choice opens it, a tap on the open one takes it"; both reds of 9dfb205f stand as faults (O2926, O3083); 478227cb is taken as a finished failing test and goes with the cure lot. The keeper numbered the red of lot OS row O3292.

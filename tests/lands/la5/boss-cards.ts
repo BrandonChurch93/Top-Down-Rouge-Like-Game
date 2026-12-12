@@ -452,11 +452,32 @@ function markClause(card: string, row: Row): ((f: Fight, casts: Cast[]) => void)
     const plus = maybe(/in a plus shape[^;]* at (\d+(?:\.\d+)?) L/, cell);
     const fromCentre = maybe(/\((\d+(?:\.\d+)?) L from its centre/, cell);
     const behind = /behind the sled/.test(cell);
+    // "In a line behind it, touching rim to rim" (game-plan/ENEMIES-bosses.md l.557): the rings of such a row
+    // stand in one line from the sled, a ring's width from middle to middle.
+    const line = behind && count > 1 && !plus;
     return (f, casts) => {
       let full = 0;
       for (const c of casts) {
         expect(c.marks.length, `${row.attack}: the rings of one cast`).toBeLessThanOrEqual(count);
         if (c.marks.length === count) full += 1;
+        if (line && c.marks.length > 0) {
+          const shown = c.marks.map(circle).sort((a, b) => dist(a, c.first.pos) - dist(b, c.first.pos));
+          for (let i = 1; i < shown.length; i += 1) expect(dist(shown[i]!, shown[i - 1]!), `${row.attack}: the rings of the line, rim to rim`).toBeCloseTo(radius * 2, 6);
+          if (shown.length < count) {
+            // A ring that lies wholly beyond the ring's wall is not laid (l.154). The rings shown are the
+            // line's nearest, so the next of the line is the nearest of those the cast does not show.
+            const last = shown[shown.length - 1]!;
+            const from = shown[shown.length - 2];
+            if (from) {
+              const next = { x: last.x + (last.x - from.x), y: last.y + (last.y - from.y) };
+              expect(dist(next, f.ring!), `${row.attack}: a cast of ${shown.length} rings: the next ring of its line, from the middle of the ring's wall`).toBeGreaterThanOrEqual(f.ring!.r + radius - SLACK);
+            } else {
+              // One ring shows no line. Wherever the line runs, its next ring stands a ring's width from this
+              // one, and lies wholly beyond the wall only where this one reaches the wall.
+              expect(dist(last, f.ring!), `${row.attack}: a cast of one ring: the ring, from the middle of the ring's wall`).toBeGreaterThanOrEqual(f.ring!.r - radius - SLACK);
+            }
+          }
+        }
         for (const m of c.marks) {
           expect(circle(m).r, `${row.attack}: a ring's radius`).toBeCloseTo(radius, 6);
           if (patch) expect(m.endAt - m.liveAt, `${row.attack}: the patch's time`).toBe(T(Number(patch[0])));
@@ -489,7 +510,14 @@ function markClause(card: string, row: Row): ((f: Fight, casts: Cast[]) => void)
       }
       // A ring that would stand beyond a wall is not laid (l.153) and a later mark that fails its way-out
       // check is cancelled with those after it (l.156): a cast may show fewer; the ride shows a whole one.
-      if (casts.length > 0) expect(full, `${row.attack}: the casts that show every ring of the cell`).toBeGreaterThan(0);
+      // A line behind the sled is held ring by ring above instead, and its ride is asked for no whole cast:
+      // what a ride shows is the ride's, not the card's. MEASURED Dec 12, 2026 on the enemies builder's src
+      // 92312eb6 with the view turned (`field_zoom_start` 1.00): the ride of LA5.7 shows three casts, of
+      // three, four and four rings, each beside the wall with its next ring wholly beyond it. The whole cast
+      // by itself, whatever a ride shows, is tests/sim/boss/runner.test.ts: "is the first of the loop, played
+      // when the rider is behind it within the card's range: the card's count of Landing rings of its radius
+      // in a line behind it, rim to rim, for the card's time, locked while the run goes on".
+      if (casts.length > 0 && !line) expect(full, `${row.attack}: the casts that show every ring of the cell`).toBeGreaterThan(0);
     };
   }
   const entry = maybe(/(\d+) dashed grey entry marks >=(\d+(?:\.\d+)?) L from rider/, cell);
@@ -1207,8 +1235,18 @@ export function rideFiles(): string[] {
   return readdirSync(__dirname).filter((n) => /^boss-cards-ride-\d+\.test\.ts$/.test(n)).sort();
 }
 
-/** The tests of one ride: the level at this place of `ridesOfLand`, ridden once, every clause of its fights. */
-export function bossCardsRide(place: number): void {
+/**
+ * A clause a ride file flags as expected to fail, in the house form: the `it.fails` is written in the ride file
+ * itself, where tools/skips.mjs finds it, with its row in tests/tools/skips.list.ts. `clause` is read against
+ * the test's whole title; `run` makes the test in the clause's place, with the clause's own hold.
+ */
+export interface Flagged { clause: RegExp; run: (title: string, hold: () => void) => void }
+
+/**
+ * The tests of one ride: the level at this place of `ridesOfLand`, ridden once, every clause of its fights.
+ * A flag must meet one test of the ride and no more: one that meets none, or two, is no flag, and the file is red.
+ */
+export function bossCardsRide(place: number, flagged: Flagged[] = []): void {
   const ride = ridesOfLand()[place];
   if (!ride) {
     it(`the land's rides hold a ride at place ${place}`, () => { expect.fail(`ridesOfLand() holds ${ridesOfLand().length} rides: this file rides nothing`); });
@@ -1217,6 +1255,7 @@ export function bossCardsRide(place: number): void {
   describe(`LAND ${LAND}, the boss cards on a ride of ${ride.level}`, () => {
     let fights: Fight[] = [];
     beforeAll(() => { fights = watchBosses(ride.level, LAND, ride.last); }, RIDE_LIMIT_MS);
+    const met = new Map<Flagged, string[]>();
     for (const asked of ride.fights) {
       const fightOf = (): Fight => {
         const f = fights.find((x) => x.fight === asked.place);
@@ -1224,7 +1263,20 @@ export function bossCardsRide(place: number): void {
         expect([f.card, f.dread], 'the fight is the card\'s, in the form the level names').toEqual([cardsOfLand[asked.card]!.name, asked.stronger]);
         return f;
       };
-      for (const clause of clausesOf(asked.card, asked.stronger)) it(`${asked.body}: ${clause.name}`, () => clause.hold(fightOf()));
+      for (const clause of clausesOf(asked.card, asked.stronger)) {
+        const title = `${asked.body}: ${clause.name}`;
+        const hold = (): void => clause.hold(fightOf());
+        const flag = flagged.find((x) => x.clause.test(title));
+        if (!flag) it(title, hold);
+        else {
+          met.set(flag, [...(met.get(flag) ?? []), title]);
+          flag.run(title, hold);
+        }
+      }
+    }
+    for (const flag of flagged) {
+      const titles = met.get(flag) ?? [];
+      if (titles.length !== 1) throw new Error(`The flag ${flag.clause} of the ride of ${ride.level} meets ${titles.length} of its tests, where a flag meets one${titles.map((t) => `\n  ${t}`).join('')}`);
     }
   });
 }
