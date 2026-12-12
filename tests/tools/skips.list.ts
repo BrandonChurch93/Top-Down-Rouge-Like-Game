@@ -633,6 +633,12 @@
 // tests/app/old-tab-pause.test.ts is a plain test and its row is out: the key legend's pair of a control the
 // app refuses is not drawn. One place, one test.
 //
+// TAKEN OUT (Dec 11, 2026, the enemies' builder, by R47 and R53 and the lead's en75 (1), on the join of the
+// contract builder's 8cec5c74 with the head that holds the cure of row O2253, 7f986ea2, src/sim/enemies/index.ts,
+// a pack's sides by the count of its own arrivals): the row of tests/sim/integration/flanker-sides-ride.test.ts
+// (l.125, "alternating members by arrival order"). Both marks reported "Expect test to fail" on that join; the
+// clause is plain now, its words the contract builder's.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 //
@@ -738,7 +744,6 @@ export const KEPT = [
   { file: 'tests/sim/integration/fight.ts', how: 'it.runIf', name: 'addendum 005: the rider reaches the fight and meets more than one opening', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/fight.ts', how: 'it.runIf', name: 'addendum 005: never more helpers stand at once than the cap of card G1', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/fight.ts', how: 'it.runIf', name: 'addendum 005, rule 7: the giant cries, and every cry that strikes with room under the cap brings helpers in', owner: 'contract_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/sim/integration/flanker-sides-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2253 (the lead\\\'s order of Dec 10, 2026, 3:24 PM MT, as the row gives it; the cure is the enemies\\\' builder\\\'s, in src/sim/enemies/index.ts, the side of a body at its spawn): l.125, "alternating members by arrival order": of every two Pack Flankers that arrive one after the other and both crouch, the second crouches on the other half', owner: 'contract_builder', lifts: 'O2253: the enemies\' builder\'s cure of the side of a Pack Flanker at its spawn, in src/sim/enemies/index.ts; he turns the clause to a plain test in the head that cures it' },
   { file: 'tests/sim/integration/gates.test.ts', how: 'it.todo', name: 'when the gate\'s rev has landed: a walled level that hands no gate on is a fault here (the owed list is closed)', owner: 'rider_field_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/run-wall.test.ts', how: 'it.runIf', name: 'in the ride\\\'s own fight a push meets the ring\\\'s wall: bodies stood near it and pushed from the ring\\\'s middle stop on it', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/stored-rides.test.ts', how: 'it.skipIf', name: 'the shortest stored ride of this tree\\\'s data set, played anew, meets every checkpoint of its file with the same hash, and its end, and ends with the tray\\\'s key and the told side exactly where its file gives them', owner: 'contract_builder', lifts: 'UNKNOWN' },

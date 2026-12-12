@@ -160,7 +160,12 @@ describe.each(RIDES)('the Pack Flankers of the bed\'s first level beside a knigh
     expect(pairs.length).toBeGreaterThan(TWO);
   });
 
-  it.fails('EXPECTED FAIL O2253 (the lead\'s order of Dec 10, 2026, 3:24 PM MT, as the row gives it; the cure is the enemies\' builder\'s, in src/sim/enemies/index.ts, the side of a body at its spawn): l.125, "alternating members by arrival order": of every two Pack Flankers that arrive one after the other and both crouch, the second crouches on the other half', () => {
+  // TURNED (Dec 11, 2026, the enemies' builder, by R47 and R53 and the lead's en75 (1), on the join of this file's
+  // head 8cec5c74 with the head that holds the cure, 7f986ea2, src/sim/enemies/index.ts: a pack's sides by the
+  // count of its own arrivals): the clause is a plain test, its words as the contract builder wrote them (his
+  // yes), and its row is out of tests/tools/skips.list.ts. MEASURED on that join before the turn: both marks
+  // reported "Expect test to fail"; of 88 and of 74 pairs of neighbours, 0 crouched on one half.
+  it('EXPECTED FAIL O2253 (the lead\'s order of Dec 10, 2026, 3:24 PM MT, as the row gives it; the cure is the enemies\' builder\'s, in src/sim/enemies/index.ts, the side of a body at its spawn): l.125, "alternating members by arrival order": of every two Pack Flankers that arrive one after the other and both crouch, the second crouches on the other half', () => {
     const said = same.length === NONE ? '' : `${same.length} of ${pairs.length} pairs of neighbours crouch on one half; the first: the bodies ${same[NONE]!.first.id} and ${same[NONE]!.second.id}, arrived on the steps ${same[NONE]!.first.tick} and ${same[NONE]!.second.tick}`;
     expect(said).toBe('');
   });
