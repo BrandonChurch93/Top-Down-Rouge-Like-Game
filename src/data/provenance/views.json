@@ -7610,8 +7610,8 @@
   },
   "cueNumbers": {
     "counts": {
-      "cues": 24,
-      "numbers": 25
+      "cues": 25,
+      "numbers": 26
     },
     "cues": {
       "B007": {
@@ -7738,6 +7738,26 @@
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
               "line": 8
+            }
+          }
+        }
+      },
+      "B246": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 558,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\bHeavy cloven-hoof stomp at entry key (\\d+)/",
+            "line": 1664,
+            "lines": [
+              1664
+            ],
+            "read": "entry_map/\\bHeavy cloven-hoof stomp at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 27
             }
           }
         }

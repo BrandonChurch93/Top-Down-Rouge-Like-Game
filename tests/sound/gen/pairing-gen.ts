@@ -378,6 +378,8 @@ const BY_HAND: Record<string, Pair[]> = {
   B696: [pair('bossBeat', key('enemy_la5_giant_snow_stalker', 'B696'))],
   // The Avalanche Ettin's roar of two heads: the tell of its attack stays, and it is heard also at the pose of its own entry the row names (O3351; the lead's bb97 (c); the data's two hand rows).
   B219: [pair('attackBeat', key('enemy_la5_avalanche_ettin', 'Quake Stomp', 'tell')), pair('bossBeat', key('enemy_la5_avalanche_ettin', 'B219'))],
+  // The Giant Glacial Ram's hoof stomp: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B246: [pair('attackBeat', key('enemy_la5_giant_glacial_ram', 'Wall Breaker', 'tell')), pair('bossBeat', key('enemy_la5_giant_glacial_ram', 'B246'))],
   B441: [
     pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B441')),
     pair('bossBeat', key('enemy_la2_giant_dire_wolf', 'B441')),

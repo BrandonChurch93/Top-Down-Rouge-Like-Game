@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 160,
+      "bossBeat": 161,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2195,
+    "lines": 2196,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -2353,6 +2353,10 @@
       {
         "key": "enemy_la5_giant_glacial_ram|Wall Breaker|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la5_giant_glacial_ram|B246",
+        "trigger": "bossBeat"
       }
     ],
     "B247": [

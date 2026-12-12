@@ -4986,6 +4986,14 @@
           "entryKey": 3
         }
       },
+      "B246": {
+        "cue": "B246",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Glacial Ram (LA5): Heavy cloven-hoof stomp",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
       "B262": {
         "cue": "B262",
         "file": "game-plan/sound/cues.tsv",
@@ -5153,7 +5161,8 @@
       "B065",
       "B071",
       "B563",
-      "B122"
+      "B122",
+      "B246"
     ]
   },
   "dropChances": {

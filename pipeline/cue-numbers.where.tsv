@@ -24,3 +24,4 @@ B065	entryKey	entry_map/\bcleaver_on_shield at entry key (\d+)/
 B071	entryKey	entry_map/\bhound_land at entry key (\d+)/
 B563	entryKey	entry_map/\bwet hook rasp at entry key (\d+)/
 B122	entryKey	entry_map/\bbell lip rasp at entry key (\d+)/
+B246	entryKey	entry_map/\bHeavy cloven-hoof stomp at entry key (\d+)/
