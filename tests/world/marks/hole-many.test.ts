@@ -17,6 +17,12 @@
 //   evenSided (a slice of a ring with straight sides): "one box as wide as the shorter of the two, and beside
 //   it two triangles with a right corner, each two unit triangles. Five pieces, where triangles from one
 //   corner would be eight."
+//   triangle: "One with two equal sides is one piece. Where the pieces are laid over their neighbours (`lap`
+//   above 0), one with a sharp corner ...: that corner is one piece, its point at the corner and its two
+//   equal sides as long as the shorter side there; what is left beyond it is a triangle again. ... Every
+//   other is parted by the height on its longest side into two with a right corner, and each of those ...
+//   into two with two equal sides". sharp: "nothing where it stands no higher over the base than half the lap".
+//   laid: "A shape with no dent, laid: a rectangle as one box, every other as triangles from its first corner."
 //
 // THE TEST'S OWN FIGURES, none of them a number of the game or of numbers.ts: the corners of the boxes and of
 // the square asked, and LEAST, an area under which a piece is nothing; the place, the sizes and the turn of
@@ -179,9 +185,9 @@ describe('row 2 of the sweep of hole.ts: what a cut lays of one shape, and the p
 
 /** A cutter that leaves of any shape the one shape `p`: the door to how hole.ts lays a shape with no dent. */
 const leaving = (p: Poly): Cutter => ({ meets: () => true, parts: () => [p] });
-/** The pieces hole.ts lays for the shape `p`. */
-const laidFor = (p: Poly): Laid[] =>
-  cutParts(leaving(p), 0, 'box', 0, 0, 1, 1, 0)!.map((q) => {
+/** The pieces hole.ts lays for the shape `p`; `lap`, `most`: laid out over their neighbours by so much (0: side by side). */
+const laidFor = (p: Poly, lap = 0, most = 0): Laid[] =>
+  cutParts(leaving(p), 0, 'box', 0, 0, 1, 1, 0, 0, 0, lap, most)!.map((q) => {
     if (!UNIT[q.shape]) throw new Error(`a piece that is no box and no triangle: ${q.shape}`);
     return { shape: q.shape, corners: cornersOf(q.shape, q.x, q.y, q.sx, q.sy, q.rot), area: Math.abs(q.sx * q.sy) * (q.shape === 'tri' ? 0.5 : 1) };
   });
@@ -228,5 +234,98 @@ describe('row 3 of the sweep of hole.ts: a slice with straight sides is five pie
         expect(box.area).toBeCloseTo(2, HAIR);
       }
     }
+  });
+});
+
+/** The three corners of a triangle from its corner `first`, the way round they came or the other. */
+const turned = (t: [number, number][], first: number, back: boolean): Poly => {
+  const round = back ? [...t].reverse() : t;
+  const p: Poly = [];
+  for (let i = 0; i < 3; i++) p.push(...round[(first + i) % 3]!);
+  return p;
+};
+/** A shape's pieces: so many, to the shape's area, none outside it. */
+const holds = (p: Poly, got: Laid[], count: number): void => {
+  expect(got).toHaveLength(count);
+  expect(got.reduce((s, q) => s + q.area, 0)).toBeCloseTo(area(p), HAIR);
+  const lines = holding(p);
+  for (const q of got) for (const c of q.corners) for (const l of lines) expect(beyond(l, c)).toBeLessThanOrEqual(1e-9);
+};
+
+describe('row 4 of the sweep of hole.ts: how a triangle is laid', () => {
+  it('a triangle with two equal sides is one piece with its own corners, whichever corner comes first', () => {
+    // Two sides of 5 from the point, a base of 6; turned and moved by the test's own figures.
+    const flat: [number, number][] = [[4, 0], [0, 3], [0, -3]];
+    const t = flat.map(([u, v]): [number, number] => [2 + u * Math.cos(1.1) - v * Math.sin(1.1), 7 + u * Math.sin(1.1) + v * Math.cos(1.1)]);
+    for (const back of [false, true]) for (let first = 0; first < 3; first++) {
+      const p = turned(t, first, back);
+      const got = laidFor(p);
+      holds(p, got, 1);
+      expect(got[0]!.shape).toBe('tri');
+      // Each corner of the triangle is a corner of the piece.
+      for (const [x, y] of t) expect(Math.min(...got[0]!.corners.map(([qx, qy]) => Math.hypot(qx - x, qy - y)))).toBeLessThan(1e-9);
+    }
+  });
+
+  it('every other triangle, laid side by side, is four pieces: a right one, a blunt one, a pointed one, a thin one', () => {
+    const many: [number, number][][] = [
+      [[0, 0], [4, 0], [0, 3]],
+      [[0, 0], [5, 0], [-2, 1.5]],
+      [[0, 0], [5, 0], [1.9, 3.7]],
+      [[0, 0], [10, 0], [9, 1]],
+    ];
+    for (const flat of many) {
+      const t = flat.map(([u, v]): [number, number] => [-1 + u * Math.cos(2.3) - v * Math.sin(2.3), 4 + u * Math.sin(2.3) + v * Math.cos(2.3)]);
+      for (const back of [false, true]) for (let first = 0; first < 3; first++) {
+        const p = turned(t, first, back);
+        const got = laidFor(p);
+        holds(p, got, 4);
+        for (const q of got) expect(q.shape).toBe('tri');
+      }
+    }
+  });
+
+  it('a triangle of no more area than nothing lays nothing, and one of a little more is laid', () => {
+    // The door's box is 1 by 1, so nothing is an area of 1e-12 (hole.ts, NOTHING).
+    expect(laidFor([0, 0, 1, 0, 0.3, 1e-12])).toEqual([]);
+    const p: Poly = [0, 0, 1, 0, 0.3, 1e-11];
+    expect(laidFor(p).reduce((s, q) => s + q.area, 0)).toBeCloseTo(area(p), 20);
+    expect(laidFor(p).length).toBeGreaterThan(0);
+  });
+
+  it('a shape of five corners is laid as three triangles from its first corner, to the area, none outside', () => {
+    const p: Poly = [0, 0, 3, -1, 5, 1, 4, 4, 1, 3.5];
+    const got = laidFor(p);
+    // Three triangles with no two equal sides: four pieces each.
+    holds(p, got, 12);
+  });
+
+  it('laid over its neighbours, a thin triangle gives its sharp corner as one piece first, and what is left as a triangle', () => {
+    // The corner at 0, 0 is the sharp one (about 6 degrees); the shorter side there is the one to 9, 1.
+    const flat: [number, number][] = [[0, 0], [10, 0], [9, 1]];
+    const short = Math.hypot(9, 1);
+    const LAP = 1e-9;
+    for (const back of [false, true]) for (let first = 0; first < 3; first++) {
+      const p = turned(flat, first, back);
+      const got = laidFor(p, LAP, LAP);
+      expect(got).toHaveLength(5);
+      expect(got.reduce((s, q) => s + q.area, 0)).toBeCloseTo(area(p), 6);
+      // The first piece: its point at the sharp corner, its two equal sides as long as the shorter side there.
+      const [point, one, other] = got[0]!.corners as [[number, number], [number, number], [number, number]];
+      expect(Math.hypot(point[0], point[1])).toBeLessThan(1e-6);
+      expect(Math.hypot(one[0], one[1])).toBeCloseTo(short, 6);
+      expect(Math.hypot(other[0], other[1])).toBeCloseTo(short, 6);
+      // Its base ends on the two sides of the triangle from that corner.
+      for (const [x, y] of [one, other]) expect(Math.min(Math.abs(y), Math.abs(y - x / 9))).toBeLessThan(1e-6);
+    }
+    // A triangle that is not thin (its sharpest corner over 30 degrees) is four pieces with a lap as without.
+    expect(laidFor([0, 0, 5, 0, 1.9, 3.7], LAP, LAP)).toHaveLength(4);
+  });
+
+  it('what is left beyond the sharp corner is laid where it stands higher over that piece than half the lap, and not else', () => {
+    // Beyond the sharp piece is left a sliver about 0.087 high.
+    const p: Poly = [0, 0, 10, 0, 9.9, 0.5];
+    expect(laidFor(p, 0.2, 0.2)).toHaveLength(1);
+    expect(laidFor(p, 0.1, 0.1).length).toBeGreaterThan(1);
   });
 });
