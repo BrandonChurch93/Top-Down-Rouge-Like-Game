@@ -252,7 +252,21 @@ const TODAY: Record<string, string> = {
 // (lay_measure.mjs, `byMiddle`). None of its four words hangs a tail, and by that reading every cell holds on the
 // pill as it ships (short since KIT 167, the page's lay unmoved). The plain test of (x) below names the day a word
 // with a tail stands on the pill. The red that said so: assets-src/ui-kit/red/, KIT 168 (1 failed of 48).
-const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'r', 'x', 'y'];
+// (s), Dec 12, 2026, 8:17 AM MT (KIT 182, the keeper's row O1794): held by a rule of the composer that landed
+// since Dec 6 AND by the measure's reading, the kit builder's ruling by rule 24, said to the lead in the hand-in
+// of KIT 182 and his to judge there. OLD READING (`across`): the room right of the figure ends at the nearest
+// painted thing over the rows of the face's whole height. NEW (`acrossCapitals`, as row (h) since the lead's ruling
+// of Dec 6, 3:23 AM MT): at the nearest painted thing on the figure's own rows. The dark pill of the top strip has
+// CUT CORNERS: over and under the figure the corner stands 9 to 14 px nearer than the straight end the figure
+// stands beside, and the rule's words are "the pill's inner edge". COUNTED Dec 12, 7:52 to 8:01 AM MT on 94804c03:
+// by the old reading none of the 8 cells held (L and R 9, 14, 11 and 11 px apart for the gold, 9, 12, 10 and 11
+// for the kills, the figure RIGHT of the room's middle); by the new every cell holds (0, 1, 0, 0 and 0.5, 0, 1,
+// 2). THE FAULT THE READER SAW IS NOT READ AWAY: on Dec 6 the figure stood hard by its icon, 39 to 55 px and 7 to
+// 18 px off by the old reading, which no cut corner makes; a figure that falls back so is red by the new reading
+// too. Which commit of the composer's line moved the figure was not looked for. No assertion is taken away: the
+// row's clause is the same, plain from now. The red that said so: assets-src/ui-kit/red/, KIT 182 ("Expect test
+// to fail", 2 failed of 49: the second is the clause that a waiting row names its cells at fault).
+const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'r', 's', 'x', 'y'];
 
 /**
  * THE CELLS AT FAULT IN THE ROWS THAT STILL WAIT, each by its name (`label` below), as COUNTED Dec 12, 2026, between
