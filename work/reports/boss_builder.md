@@ -1,5 +1,51 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 175: NO MOVER, A TEST ALONE, RED BY INTENT. THE KEEPER'S ROW O3332: THE ENTRY SOUNDS OF THE FIRST LAND'S GIANTS ARE ASKED ON NO TICK OF THEIR ENTRY
+
+WRITTEN 3:23 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3332, this
+report's commit, two over cc8e176a1e13912a092ad589a76ff23fcac2c9e0 (agent/boss_builder-entry-keys, J 172):
+the test aa3d39a708adc622ffcc917b38ca10df77e3121c, then this record. PICK (mine, rule 24): the base is
+cc8e176a, where the frame's sender of an entry key stands and nothing moves; not my later heads, which carry
+O3219's mover. J 173 and J 174 are on those heads (agent/boss_builder-o3219, -o3143), not under this one.
+THE UNDO: the head is left. Never rebased, never forced.
+
+THE ROW (the keeper, 3:17 AM, the roles' builder's reading, not ridden before): "a test like Land 7's for
+the Giant Boar Raider's entry, on a head of its own: is each of the two sounds asked on the first tick of
+its key today". THE ANSWER, MEASURED: NO.
+
+THE FILE: `tests/sim/boss/giant-entry-key-sounds-first-land.test.ts` (new, mine, in my folder). It is
+Land 7's `tests/lands/la7/entry-key-sounds.test.ts` laid on the giants of the land a new save starts in:
+his rows, his reading of a key's tick, his hand of a ride (it reads `begin` and `hands` of his
+`tests/lands/la7/elite-ride.ts`; nothing of his is changed). The land is read from the bed's first level,
+the giants from the levels' fights, each key from the row's own words, the data, or the map's line of the
+card (game-plan/sound/coverage.tsv): no number of the game typed; its limit is its own, 240,000 ms.
+
+MEASURED on the real loop, the bed's two seeds, on this head (free disk 2,300 MB, my 11 lines):
+- (A) the plan's words: green. (B) not idle: green (2 fights, 4 rides: the ring locks, the giant stands,
+  the entry is ridden through, no beat of his own before its end).
+- (C) THREE ROWS, EACH RED IN EVERY RIDE, the sound asked on no tick of the entry:
+  - B065, Giant Boar Raider, level 1: `cleaver_on_shield`, entry key 2 (the map's line; the data names no
+    key for it).
+  - B064, Giant Boar Raider, level 1: `giant_boar_snort`, entry key 3 (its own row's words and the data's).
+  - B071, Giant Gargoyle Hound, level 2: `hound_land`, entry key 2 (the map's line; the data names none).
+- `npx tsc --noEmit -p .`: exit 0, no line written. `node tools/skips.mjs --check`: PASS.
+5 tests: 2 passed, 3 failed, exit 1, as meant.
+
+NOT HELD, said: the Hound's `chain_clatter` (the map writes it at key 2; the list holds no row of his own
+name for it, only the family's B429 `chain_body`: whose it is to say on a key is not mine to pick; with the
+lead). The roles' bodies of the land (the Warchief, the Plunder-Rider, the Quarrelmaster) are not mine.
+
+THE CURE, NOT BUILT, its shape as row O3318's: the data's builder pairs each of the three with a moment of
+the body's own besides its beat (and names the map's key for B065 and B071 if the lead would have the data
+hold it); then one named line each in my `sayEntryKeys` (src/sim/boss/index.ts), as J 171 and J 172 did.
+I build my half when his sha stands.
+
+NOT RUN: any other file (nothing of src is touched); `node pipeline/data.mjs --check`; the whole `npm test`.
+
+### FILES OF ANOTHER HAND
+
+None changed. Read, not changed: Land 7's `tests/lands/la7/elite-ride.ts` (one line to its builder).
+
 ## J 172: THE GLOAM HOUND'S BOUND ON ITS ENTRY KEY (THE KEEPER'S ROW O3318, B345): MY HALF OF THE ROW IS WHOLE. NO MOVER
 
 WRITTEN 2:38 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-entry-keys, this
