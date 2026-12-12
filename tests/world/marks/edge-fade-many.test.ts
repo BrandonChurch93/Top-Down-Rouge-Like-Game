@@ -1094,5 +1094,57 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
       expect(names(cells)).toBe('bare bare bare whole');
       asCells(got.dark, cells);
     });
+    it('row 11: the pale stroke whole only BEFORE the dark one\'s met slices in a stretch: the dark one is bare on them from their own beginning, a lap out there', () => {
+      // The ground's lay of the dark stroke as in row 5 (met slices from 11.5 to 18.25). The pale one: a sector to the
+      // step 11 and one from it, whose own corners are the ring's; the first stretch ends amid its second step, so
+      // the pale stroke lies whole to the step 11 and no further, and again from the step 17.
+      const lay = (w: boolean): CutShape[] => [S1, ...(w ? WHOLE : SIDE), S2];
+      const got = two(lay, [paleSector(0, 11), paleSector(11, 32)], 14.6);
+      expect(got.A).toBeGreaterThan(12.1);
+      expect(got.A).toBeLessThan(12.9);
+      expect(got.B).toBeGreaterThan(16.1);
+      expect(got.B).toBeLessThan(16.9);
+      expect(got.pale.filter((c) => c.shape === 'sector')).toEqual([{ ...paleSector(0, 11), colour: PALE, alpha: 1 }, { ...paleSector(17, 32), colour: PALE, alpha: 1 }]);
+      const cells = cellsOfTwo(got, lay, M0, M1, [[0, 11], [17, 32]]);
+      expect(names(cells)).toBe('bare bare bare whole');
+      // The dark stroke's straight shapes on the met slices; before them, on its first sector's own side, boxes at
+      // the whole strength beyond the step 10 (that sector is whole only as far as the pale stroke is; SEEN, their
+      // number and places not asked here).
+      const stepOf = (c: Under): number => Math.max(...cornersOf(c).map(([x, y]) => (Math.atan2(y - CY, x - CX) - FROM) / STEP));
+      const straight = got.dark.filter((c) => c.shape !== 'sector');
+      asCells(straight.filter((c) => stepOf(c) > M0 + 0.1 || c.shape === 'tri'), cells);
+      const before = straight.filter((c) => stepOf(c) <= M0 + 0.1 && c.shape === 'box');
+      expect(before.length).toBeGreaterThan(0);
+      expect(before.every((c) => c.alpha === 1 && stepOf(c) > 10)).toBe(true);
+      expect(got.dark.filter((c) => c.shape === 'sector')).toContainEqual(asCame(S2));
+    });
+
+    it('row 11: two strokes on a whole ring, a stretch that begins on a sector of the ground\'s a turn on from where the sector is said: the dark one lies whole on that sector from the pale one\'s first own corner there', () => {
+      // The ring and the ground's lay of row 7; the pale stroke its outer half, laid by the ground in the same runs.
+      // Each stroke's sector from the step 3 to 40 has 38 corners of its own, 37 / 38 of a ring's step apart.
+      const ringLay = (share: number, broad: number): CutShape[] => [chord(0, 1.5, broad), chord(1.5, 3, broad), { ...sector(3, 40), p1: share }, { ...sector(40, 90), p1: share }, chord(90, 93, broad), chord(93, 96, broad)];
+      const ring = recorded((lay) => lay('annulus', CX, CY, R, R, FROM, SHARE));
+      const paleRing = recorded((lay) => lay('annulus', CX, CY, R, R, FROM, paleShare));
+      const below: Under[] = [];
+      const sink = { add: () => undefined, picture: () => undefined } as unknown as WorldSink;
+      const under = { add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number) => { below.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); }, picture: () => undefined } as unknown as WorldSink;
+      const ground: Ground = { under, of: (l) => (l.p0 === paleShare ? ringLay(paleShare, 0.1) : ringLay(SHARE, 0.2)) };
+      const m = way(97.2);
+      const box: LaidBox = { x0: CX + MID * Math.cos(m) - 0.3, y0: CY + MID * Math.sin(m) - 0.3, x1: CX + MID * Math.cos(m) + 0.3, y1: CY + MID * Math.sin(m) + 0.3 };
+      expect(fadedLine(sink, ring, [{ colour: COLOUR, laid: ring }, { colour: PALE, laid: paleRing }], { boxes: [box], length: LENGTH, pad: PAD, lap: LAP, steps: 3 }, ground)).toBe(true);
+      const ends = edgeEnds([ring[0]!.piece!], [box], LENGTH, PAD)[0]!;
+      // The scene, checked: the fade beyond the box ends on that sector, within its first own step.
+      const B = ends.ramps[1]!.to / MID / STEP - FROM / STEP - 96;
+      expect(B).toBeGreaterThan(3.1);
+      expect(B).toBeLessThan(3 + 37 / 38 - 0.1);
+      for (const colour of [COLOUR, PALE]) {
+        // Of each stroke, the sectors laid on that sector's span: whole steps from its second corner to its end, 37 of its 38 together.
+        const on = below.filter((c) => c.colour === colour && c.shape === 'sector' && c.alpha === 1 && c.rot - c.p0! > way(3) - 1e-9 && c.rot + c.p0! < way(40) + 1e-9);
+        expect(on.length).toBeGreaterThan(0);
+        expect(Math.min(...on.map((c) => c.rot - c.p0!))).toBeCloseTo(way(3 + 37 / 38), 9);
+        expect(Math.max(...on.map((c) => c.rot + c.p0!))).toBeCloseTo(way(40), 9);
+        expect(on.reduce((sum, c) => sum + 2 * c.p0!, 0)).toBeCloseTo(37 * (37 / 38) * STEP, 6);
+      }
+    });
   });
 });
