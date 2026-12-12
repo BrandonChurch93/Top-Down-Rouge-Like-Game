@@ -8720,13 +8720,13 @@
     "section.pill": {
       "file": "kit/section.pill.png",
       "size": [
-        800,
+        168,
         120
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 800,
+        "w": 168,
         "h": 120
       },
       "kind": "plate",
@@ -8734,7 +8734,7 @@
         52,
         52
       ],
-      "run": 696,
+      "run": 64,
       "clear_from": [
         47,
         48
@@ -8744,6 +8744,32 @@
         18,
         18
       ],
+      "trimmed": {
+        "from": [
+          800,
+          120
+        ],
+        "of": "assets-src/ui-kit/original/redraw/section.pill.pill.png",
+        "scale": 1.0638020833333333,
+        "widest": {
+          "window": "2752 x 2064",
+          "layout": "abandon_confirm/abandon_and_ride_ipad_t150",
+          "how": "composed"
+        },
+        "short": 64,
+        "before": {
+          "caps": [
+            52,
+            52
+          ],
+          "run": 696,
+          "clear_from": [
+            47,
+            48
+          ]
+        },
+        "says": "made of 800 x 120 px at 168 x 120: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/section.pill.pill.png",
       "asked_by": [
         "hud",

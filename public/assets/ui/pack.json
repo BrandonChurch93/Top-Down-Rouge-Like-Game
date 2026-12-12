@@ -1669,8 +1669,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 402647,
-      "sha256": "4d38c7cdbb576c2593d54f6941b73bed68283aed025b85c3c309f90fb1ea8b51"
+      "bytes": 403582,
+      "sha256": "00be5c0d2e0a886800108763f9a5a6ebd4dc92ad58b3719e167f6086ba1f1b57"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -1734,8 +1734,8 @@
     },
     {
       "file": "kit/section.pill.png",
-      "bytes": 79889,
-      "sha256": "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6",
+      "bytes": 26584,
+      "sha256": "2df48b6884bc7722bac2611ef973d97df621965d94a0dfb3fe57f1b4029f84a6",
       "hold": "run"
     },
     {
@@ -4391,7 +4391,7 @@
       "sheet": 250,
       "x": 0,
       "y": 0,
-      "w": 800,
+      "w": 168,
       "h": 120,
       "from": [
         "assets-src/ui-kit/original/redraw/section.pill.pill.png"
