@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 147,
+      "bossBeat": 156,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -90,7 +90,7 @@
       "riderMoved": 3,
       "riderMoved.mount": 3,
       "riderTurned": 1,
-      "ringLocked": 14,
+      "ringLocked": 12,
       "ringLocked.land": 10,
       "ringLocked.lord": 2,
       "runBegins": 1,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2184,
+    "lines": 2192,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -1189,12 +1189,20 @@
       {
         "key": "enemy_la1_giant_boar_raider|Warcry Rally|recovery",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_giant_boar_raider|B064",
+        "trigger": "bossBeat"
       }
     ],
     "B065": [
       {
         "key": "enemy_la1_giant_boar_raider|Warcry Rally|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_giant_boar_raider|B065",
+        "trigger": "bossBeat"
       }
     ],
     "B066": [
@@ -1231,6 +1239,10 @@
       {
         "key": "enemy_la1_giant_gargoyle_hound|Pounce Chain|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_giant_gargoyle_hound|B071",
+        "trigger": "bossBeat"
       }
     ],
     "B072": [
@@ -2641,12 +2653,20 @@
       {
         "key": "enemy_la7_lantern_courtier|Follow Her Through|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_lantern_courtier|B292",
+        "trigger": "bossBeat"
       }
     ],
     "B293": [
       {
         "key": "enemy_la7_lantern_courtier|Fall Back|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_lantern_courtier|B293",
+        "trigger": "bossBeat"
       }
     ],
     "B294": [
@@ -2783,6 +2803,10 @@
       {
         "key": "enemy_la7_deaths_head_moth|Rookery Call|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_deaths_head_moth|B315",
+        "trigger": "bossBeat"
       }
     ],
     "B316": [
@@ -2831,6 +2855,10 @@
       {
         "key": "enemy_la7_hollow_herald|Call to Arms|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_hollow_herald|B323",
+        "trigger": "bossBeat"
       }
     ],
     "B324": [
@@ -2931,8 +2959,8 @@
     ],
     "B340": [
       {
-        "key": "Giant Redcap Cutthroat",
-        "trigger": "ringLocked"
+        "key": "enemy_la7_giant_redcap_cutthroat|B340",
+        "trigger": "bossBeat"
       }
     ],
     "B341": [
@@ -3540,6 +3568,10 @@
     "B430": [
       {
         "key": "*|coins",
+        "trigger": "bossBeat"
+      },
+      {
+        "key": "enemy_la7_hob_horse_thief|B430",
         "trigger": "bossBeat"
       }
     ],
@@ -4987,8 +5019,8 @@
     ],
     "B612": [
       {
-        "key": "Giant Blackthorn Knight",
-        "trigger": "ringLocked"
+        "key": "enemy_la7_giant_blackthorn_knight|B612",
+        "trigger": "bossBeat"
       }
     ],
     "B613": [

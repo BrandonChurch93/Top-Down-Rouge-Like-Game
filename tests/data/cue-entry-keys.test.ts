@@ -1,4 +1,4 @@
-// Row O3296: the entry key of six sounds whose own row of the plan's sound list names none. The plan writes
+// Rows O3296 and O3332: the entry key of six sounds of Land 7 and two of Land 1 whose own row of the plan's sound list names none. The plan writes
 // the key of each in the table of the shared entry sound (SOUND.md, the row of B001; its lines stand one a
 // card in game-plan/sound/coverage.tsv: "<card> with <sound> at entry key <n> (line <l>)"). The view of the
 // cues' numbers holds each under the cue's own id, read from those words, so the code reads it by name.
@@ -15,8 +15,10 @@ import viewsProvenance from '../../src/data/provenance/views.json';
 const READS_MADE_DATA_MS = 60_000;
 
 const MAP = 'game-plan/sound/coverage.tsv';
-// The six, by the core math builder's reading of Dec 11, 2026, 11:44 PM MT: ids of the plan's sound list.
-const SIX = ['B292', 'B293', 'B322', 'B345', 'B346', 'B430'] as CueNumberCue[];
+// The six of Land 7, by the core math builder's reading of Dec 11, 2026, 11:44 PM MT: ids of the plan's sound list.
+// And two of Land 1's giants, by the bosses' builder's reading of Dec 12, 2026, 3:38 AM MT (the keeper's row
+// O3332): the Giant Boar Raider's cleaver on the shield and the Giant Gargoyle Hound's landing.
+const BY_THE_MAP = ['B292', 'B293', 'B322', 'B345', 'B346', 'B430', 'B065', 'B071'] as CueNumberCue[];
 
 const mapLines = readFileSync(MAP, 'utf8').split('\n');
 /** The sound a cue's name ends on ("<card> (<land>): <sound>"), or the family it opens with ("family <sound>: ..."). */
@@ -32,9 +34,9 @@ const keysOf = (snd: string): { line: number; key: number }[] => mapLines
 
 const provenance = viewsProvenance.cueNumbers.cues as Record<string, { names: Record<string, { file: string; line: number; field: string }> }>;
 
-describe('the entry key of a sound the map of the shared entry sound names, under the cue\'s own id (O3296)', () => {
-  it('finds every one of the six in the map, on one key', () => {
-    for (const cue of SIX) {
+describe('the entry key of a sound the map of the shared entry sound names, under the cue\'s own id (O3296, O3332)', () => {
+  it('finds every one of them in the map, on one key', () => {
+    for (const cue of BY_THE_MAP) {
       const keys = keysOf(soundOf(cue));
       expect(keys.length, cue).toBeGreaterThan(0);
       expect(new Set(keys.map((k) => k.key)).size, cue).toBe(1);
@@ -42,7 +44,7 @@ describe('the entry key of a sound the map of the shared entry sound names, unde
   }, READS_MADE_DATA_MS);
 
   it('holds each in the view of the cues\' numbers as the map writes it', () => {
-    for (const cue of SIX) {
+    for (const cue of BY_THE_MAP) {
       expect(views.cueNumbers.order, cue).toContain(cue);
       expect(cueNumberHas(cue, 'entryKey'), cue).toBe(true);
       expect(cueNumber(cue, 'entryKey'), cue).toBe(keysOf(soundOf(cue))[0]!.key);
@@ -50,7 +52,7 @@ describe('the entry key of a sound the map of the shared entry sound names, unde
   }, READS_MADE_DATA_MS);
 
   it('says where it read each: the map\'s file and a line of it that gives the sound its key', () => {
-    for (const cue of SIX) {
+    for (const cue of BY_THE_MAP) {
       const p = provenance[cue]?.names.entryKey;
       expect(p, cue).toBeDefined();
       expect(p!.file, cue).toBe(MAP);
@@ -59,7 +61,7 @@ describe('the entry key of a sound the map of the shared entry sound names, unde
   }, READS_MADE_DATA_MS);
 
   it('reads the map only where the cue\'s own row names no entry key', () => {
-    for (const cue of SIX) {
+    for (const cue of BY_THE_MAP) {
       const row = soundCues[cue as SoundCueId];
       expect(/entry \w+ \d/i.test(String(row.plays_when ?? '')), cue).toBe(false);
       expect(/entry key/i.test(String(row.name ?? '')), cue).toBe(false);

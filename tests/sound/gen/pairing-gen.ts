@@ -357,6 +357,19 @@ const BY_HAND: Record<string, Pair[]> = {
   B346: [pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B346'))],
   // The Giant Gloam Hound's bound: the strike of its card stays, and it is heard also at the key of the giant's own entry (O3318; the data's two hand rows).
   B345: [pair('attackBeat', key('enemy_la7_giant_gloam_hound', 'Pounce Chain', 'strike')), pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B345'))],
+  // Five cues of the boss roles heard also at a key of the body's own entry: the line each had stays (O3318; the data's hand rows).
+  B292: [pair('attackBeat', key('enemy_la7_lantern_courtier', 'Follow Her Through', 'tell')), pair('bossBeat', key('enemy_la7_lantern_courtier', 'B292'))],
+  B293: [pair('attackBeat', key('enemy_la7_lantern_courtier', 'Fall Back', 'strike')), pair('bossBeat', key('enemy_la7_lantern_courtier', 'B293'))],
+  B430: [pair('bossBeat', key(ANY, 'coins')), pair('bossBeat', key('enemy_la7_hob_horse_thief', 'B430'))],
+  B315: [pair('attackBeat', key('enemy_la7_deaths_head_moth', 'Rookery Call', 'strike')), pair('bossBeat', key('enemy_la7_deaths_head_moth', 'B315'))],
+  B323: [pair('attackBeat', key('enemy_la7_hollow_herald', 'Call to Arms', 'tell')), pair('bossBeat', key('enemy_la7_hollow_herald', 'B323'))],
+  // Three cues of Land 1's two giants heard also at a key of the giant's own entry: the line each had stays (O3332; the data's hand rows).
+  B064: [pair('attackBeat', key('enemy_la1_giant_boar_raider', 'Warcry Rally', 'recovery')), pair('bossBeat', key('enemy_la1_giant_boar_raider', 'B064'))],
+  B065: [pair('attackBeat', key('enemy_la1_giant_boar_raider', 'Warcry Rally', 'tell')), pair('bossBeat', key('enemy_la1_giant_boar_raider', 'B065'))],
+  B071: [pair('attackBeat', key('enemy_la1_giant_gargoyle_hound', 'Pounce Chain', 'strike')), pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B071'))],
+  // Two giants' cues whose whole row is their entry key: RULED on the first step of that key, not on the ring's locking (the lead, pb85 (2); the data's hand rows).
+  B340: [pair('bossBeat', key('enemy_la7_giant_redcap_cutthroat', 'B340'))],
+  B612: [pair('bossBeat', key('enemy_la7_giant_blackthorn_knight', 'B612'))],
   B441: [
     pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B441')),
     pair('bossBeat', key('enemy_la2_giant_dire_wolf', 'B441')),

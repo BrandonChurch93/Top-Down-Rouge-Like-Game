@@ -4946,6 +4946,22 @@
           "entryKey": 3
         }
       },
+      "B065": {
+        "cue": "B065",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Boar Raider (LA1): cleaver_on_shield",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B071": {
+        "cue": "B071",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Gargoyle Hound (LA1): hound_land",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B179": {
         "cue": "B179",
         "file": "game-plan/sound/cues.tsv",
@@ -5117,7 +5133,9 @@
       "B322",
       "B345",
       "B346",
-      "B430"
+      "B430",
+      "B065",
+      "B071"
     ]
   },
   "dropChances": {

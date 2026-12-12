@@ -2,6 +2,58 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3332 and pb85 (2), the data's half BUILT: five giants' cues at their own entry key (Dec 12, 2026, 3:56 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3332-giant-entry`, over 38b6dba3: the RED 0ce5908f, then this cure. NOT pushed at this writing: the reads go to the prober first. No file of `pipeline/lib` was opened or changed: the cure is rows of the two where files, which the readers as they stand already take.
+
+WHAT IT HOLDS. `pipeline/sound-triggers.where.tsv`, 8 hand rows. B064, B065, B071 (Land 1): the line each had is KEPT (its attackBeat) and a bossBeat line of its own id stands beside it (`enemy_la1_giant_boar_raider|B064`, `enemy_la1_giant_boar_raider|B065`, `enemy_la1_giant_gargoyle_hound|B071`), the bosses' builder's ask of 3:38 AM MT. B340, B612 (Land 7), by the lead's pb85 (2) (game-plan/SOUND.md l.923, l.1185: heard on the first step of the cue's own entry key, not on the ring's lock): one bossBeat line each (`enemy_la7_giant_redcap_cutthroat|B340`, `enemy_la7_giant_blackthorn_knight|B612`) IN THE PLACE of the `ringLocked` line. The second place named in B612's row is a proposal of the plan and is not built. `pipeline/cue-numbers.where.tsv`, 2 rows: `entryKey` of B065 and B071 from the plan's map (game-plan/sound/coverage.tsv l.1648, l.1683), both 2; no number is typed. B064's entry key 3 was already read from its own row. `tests/sound/gen/pairing-gen.ts`, 5 BY_HAND rows (the core math's builder's file; his YES of 3:48 AM MT, he writes none himself). `pipeline/README.md`, 3 paragraphs.
+
+MEASURED on this worktree (the cure uncommitted, each alone): `node pipeline/data.mjs` exit 0, data set sha256 8f51893e...; `--check` 0; node 501 of 501 (pipeline/tests/, with my own uncommitted `pipeline/tests/soundtriggers.test.mjs` in the worktree, which is NOT in this commit; 10 of the 501 are of that file by name; the count without it was not measured again, 491 on the base); tsc 0; tests/data and tests/sound: 175 files, 1,407 tests, 3 failed in 2 files, the same two as on the base: `tests/sound/pairing.test.ts` 2 of 9 on B283 (the core math's builder's row, as before), `tests/sound/owed.test.ts` 1 of 133. The 7 red of 0ce5908f are green. In `src/data/sound-triggers.json`: bossBeat 151 > 156, ringLocked 14 > 12; `src/data/views.json`: entryKey 2 for B065 and B071.
+
+OWED BY THE RULES, said plainly: the list of `tests/sound/owed.test.ts` (lines of a middle boss no ride asks for) GROWS from 18 to 23 by this head: B064, B065, B071, B340, B612, all the bosses' builder's (his senders in `sayEntryKeys`, one line each, follow this head by the keeper's row). Until his senders stand, B340 and B612 are SILENT in Land 7 (their line at the ring's lock is gone); B064, B065, B071 lose nothing (their old line is kept). So this head rides no round without his.
+
+STATED by the core math's builder (3:48 AM MT), not measured by me: three stored rides name the two Land 7 cues (`tests/lands/la7/rides/LA7-rider-all.md` B340 5, B612 4; `LA7-rider-none.md` and `LA7-kept-alive.md` 1 each: these six numbers READ by me in the files); their counts move when this pairing and the rules land together. I move none; it is the lead's and the landing builder's at the join. No test file of tests/, src or pipeline/tests names the three by their file names (searched, 0); tests/lands was NOT run on this head.
+
+NOT IN IT: the family B429 chain_body at the Hound's entry key 2 (coverage.tsv l.1683): one cue holds one entry key in the data and the map gives another member of the family key 1 (l.1697); a row of its own, said to the lead.
+
+UNDO: `git revert` of this commit turns the data back to 38b6dba3's (the red tests of 0ce5908f then fail again); or drop the 8 hand rows and the 2 number rows and run `node pipeline/data.mjs`.
+
+
+## RED O3332 and pb85 (2): five giants' cues at their own entry key (Dec 12, 2026, 3:44 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3332-giant-entry`, over 38b6dba3 (the tip of `agent/pipeline_builder-o3318-bound`; the keeper took the base at 3:35 AM MT: the patterns of O3296 and O3318 lie only under it). Tests only; the data is not touched in this commit.
+
+THE ASK. The bosses' builder's red test on the real loop (`agent/boss_builder-o3332` 17e59606, `tests/sim/boss/giant-entry-key-sounds-first-land.test.ts`; NOT read by me, his words of 3:25 and 3:38 AM MT): in Land 1 the Giant Boar Raider's B064 and B065 and the Giant Gargoyle Hound's B071 are asked on no step of the entry. His sender reads `cueNumber(cue, 'entryKey')` and says a cue the data pairs with a moment told by the cue. The lead's pb85 (2): B340 and B612 are heard on the first step of their entry key, not on the ring's locking.
+
+RED, MEASURED (the two files together, on this tree): 7 failed of 34. `tests/data/sound-triggers.test.ts` 5 of 30 (l.405, l.418 for B064, B065, B071; l.449 for B340, B612); `tests/data/cue-entry-keys.test.ts` 2 of 4 (l.48, l.57: B065 and B071 hold no entry key).
+
+
+## O3318, two more of the boss roles BUILT: B315 and B323 (Dec 12, 2026, 2:36 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3318-bound`, over 13505d36: the RED 5c2d1335, then this cure. NOT pushed at this writing: the reads go to the prober first. The boss roles' builder's yes of 2:26 AM (both are said by the role's entry at their keys). The same form as the three before: two hand rows each, the line the cue had first: B315 (`attackBeat enemy_la7_deaths_head_moth|Rookery Call|strike`, `bossBeat enemy_la7_deaths_head_moth|B315`), B323 (`attackBeat enemy_la7_hollow_herald|Call to Arms|tell`, `bossBeat enemy_la7_hollow_herald|B323`). Two rows of `BY_HAND` in `tests/sound/gen/pairing-gen.ts` by the core math's builder's yes (2:24 AM, given for the case of the roles' builder's yes). The made data: 2,189 lines (2,187 on 13505d36), bossBeat 151 (149), attackBeat 610 as before; data set sha256 begins 708462c8. `tests/data/sound-triggers.test.ts`: red first 2 failed of 25, now 25 of 25. ONE ID FOR EACH BODY: the stronger form is the same body (STATED by the roles' builder, not measured). B322 stays HELD for the lead's word and is laid nowhere. No file of pipeline/lib opened.
+
+MEASURED on 13505d36 (the three before), each alone, on the committed tree: data --check 0; node 491 of 491; tsc 0; tests/data and tests/sound: 175 files, 1,400 tests, 3 failed in 2 files (tests/sound/pairing.test.ts 2 of 9 on B283; tests/sound/owed.test.ts 1 of 133, 16 lines without a sender: the 12 of fd874b5b, B345 and the three).
+
+UNDO: take a cue's two rows out and run `node pipeline/data.mjs`; take its row out of `BY_HAND`.
+
+## O3318, the boss roles' half BUILT: B292, B293 and B430 paired also with a moment told by the cue; B322 HELD (Dec 12, 2026, 2:25 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3318-bound`, over 47dfa391 (the bosses' half, pushed 2:24 AM on the prober's GO, read back at origin): the RED 789bdd92, then this cure. NOT pushed at this writing: the reads go to the prober first. Asked by the boss roles' builder (2:14 AM) for his four keys of the row. No file of pipeline/lib opened.
+
+THE ROWS: six hand rows in `pipeline/sound-triggers.where.tsv`, two for each cue, the line it had first: B292 (`attackBeat enemy_la7_lantern_courtier|Follow Her Through|tell`, `bossBeat enemy_la7_lantern_courtier|B292`), B293 (`attackBeat enemy_la7_lantern_courtier|Fall Back|strike`, `bossBeat enemy_la7_lantern_courtier|B293`), B430 (`bossBeat *|coins`, `bossBeat enemy_la7_hob_horse_thief|B430`). The made data: 2,187 lines (2,184 on 47dfa391), bossBeat 149 (147), attackBeat 610 as before; data set sha256 begins 41373296.
+
+A THING TO KNOW (the core math's builder's word, and true of my rows too): a hand row takes the place of the line read from the plan's words, so the line each cue had is now written out and no longer follows those words if they turn.
+
+ANOTHER OWNER'S FILE, by his yes (the core math's builder, 2:24 AM): three rows of `BY_HAND` in `tests/sound/gen/pairing-gen.ts`; B430's star by its name `ANY`, as he turned it.
+
+TEST: `tests/data/sound-triggers.test.ts`, red first 3 failed of 23, now 23 of 23.
+
+HELD ALONE for the lead's word (sent 2:23 AM): B322, asked at its entry key 2 in the place of its line at the body's spawn. ASKED of the roles' builder, no word yet: whether B315 and B323 want a moment's line beside their beats; whether a second form of a body has an id of its own (my made file holds one id for each body).
+
+NOT TOUCHED: B340 and B612 (the lead's to rule); the Fox Plunder-Rider's coins at its own key.
+
+UNDO: take a cue's two rows out and run `node pipeline/data.mjs`; take its row out of `BY_HAND`.
+
 ## O3318 BUILT: the bound B345 paired also with a moment told by the cue (Dec 12, 2026, 2:12 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-o3318-bound` (the name said to the lead by the prober at 2:10 AM; NOT pushed at this writing: the reads go to the prober first), over fd874b5b (`agent/pipeline_builder-b069-chain`): the RED 15c11006, then this cure. Asked by the bosses' builder (2:07 AM) for his half of the keeper's row O3318 (the core math's builder's red test of Land 7, `tests/lands/la7/entry-key-sounds.test.ts`, STATED by both, not in my store, not ridden by me). No file of pipeline/lib opened.
