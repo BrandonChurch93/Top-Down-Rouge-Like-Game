@@ -58,3 +58,16 @@ const AFTER_A_STINGER = /\bafter the [a-z]+ stinger\b/;
 // screen is up, after the clear stinger"): the row's words are read and no id is typed, so a track the list puts
 // after a stinger tomorrow waits too. To undo: this reader, and its line in the engine's `loopVoice`.
 export const afterStinger = (cue: string): boolean => isTrack(cue) && AFTER_A_STINGER.test(String(rows[cue]?.['where']));
+
+/** The words of the music list's column `where` for a stinger the music dips under ("the menu or victory music dips under it"). */
+const MUSIC_DIPS = /\bmusic dips under it\b/;
+
+/**
+ * True for a stinger the music list says the music dips under: "The reveal view opens; the menu or victory music
+ * dips under it" (game-plan/SOUND.md l.1708, the row of the stinger of a mount won). While its voice sounds the
+ * engine holds the track that sounds under it (src/sound/engine.ts, `dip`; src/sound/drop.ts, `dipShare`).
+ */
+// PICK (the list says it of one row today, and no line of the plan names that row's part in it by id): the row's
+// words are read and no id is typed, so a stinger the list says it of tomorrow is dipped under too. To undo: this
+// reader, and its lines in the engine's `fire` and `voice`.
+export const dipsMusic = (cue: string): boolean => isStinger(cue) && MUSIC_DIPS.test(String(rows[cue]?.['where']));

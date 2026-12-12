@@ -16,13 +16,13 @@ import { factsOf, planBudget, sameCapOf } from './budget';
 import type { CueFacts, SoundBudget } from './budget';
 import { Chain } from './chain';
 import { isCut } from './cuts';
-import { MusicDrop } from './drop';
+import { MusicDrop, dipShare } from './drop';
 import type { Drop } from './drop';
 import { ELITE_RATE } from './elite';
 import { Loops, isLoop } from './loops';
 import type { Stoppable } from './loops';
 import { waitsForGate } from './gate';
-import { afterStinger, isStinger, isTrack } from './tracks';
+import { afterStinger, dipsMusic, isStinger, isTrack } from './tracks';
 import { Varier, oneAThing } from './vary';
 
 /** The faces of Web Audio the engine uses. An AudioContext, a GainNode and an AudioBufferSourceNode fit them. */
@@ -159,6 +159,7 @@ const BUFFER_BEGINS_S = 0;
 /** No takes, the place of the first take among those handed, and the step to the take after one: counts, not numbers of the game. */
 const NO_TAKES = 0;
 const NO_STINGS = 0;
+const NO_DIPS = 0;
 const FIRST_TAKE = 0;
 const NEXT_TAKE = 1;
 
@@ -236,6 +237,13 @@ export class SoundEngine {
   private once: { cue: string; source: SourceLike } | null = null;
   /** The voices of the music list's stingers that sound (`sting`). */
   private readonly stings = new Set<SourceLike>();
+  /** The voices that sound of the stingers the music dips under (`dip`). */
+  private readonly dips = new Set<SourceLike>();
+  /**
+   * The track that got its voice last and has not been ended, with its own volume and that volume as the browser
+   * made it (`dip`); none before a track sounds through a volume of its own.
+   */
+  private playing: { source: SourceLike; gain: ParamLike; full: number } | null = null;
   /**
    * The cues that wait for the gate (src/sound/gate.ts), each with the audio context's time at its last asking
    * (none where the context tells none) and whether it was asked low.
@@ -609,7 +617,15 @@ export class SoundEngine {
       source.connect(own);
       own.connect(volume);
       this.owns.set(source, own);
-      if (track) this.rise(own.gain);
+      if (track) {
+        // The track that sounds, and its own volume as the browser made it: a dip is laid there (`dip`). A track
+        // that gets its voice while the music is dipped begins under the dip. PICK.
+        const full = own.gain.value;
+        this.playing = { source, gain: own.gain, full };
+        const share = this.dips.size > NO_DIPS ? dipShare(this.budget) : undefined;
+        if (share !== undefined) own.gain.value = full * share;
+        this.rise(own.gain);
+      }
     } else source.connect(volume);
     // A voice told no time starts at once; a beat is told the time of the context it starts at.
     if (at === undefined) source.start();
@@ -648,6 +664,7 @@ export class SoundEngine {
   // undo: the line of `outS`.
   private end(source: SourceLike, cue: string): void {
     const track = isTrack(cue);
+    if (this.playing?.source === source) this.playing = null;
     const outS = track ? this.budget.musicFadeOutS ?? this.budget.rampS : this.budget.rampS;
     const gain = this.owns.get(source)?.gain;
     const now = this.now();
@@ -707,6 +724,52 @@ export class SoundEngine {
       if (this.stings.delete(source)) this.fill();
       return before?.(event);
     };
+  }
+
+  /**
+   * A stinger the music list says the music dips under has its voice (game-plan/SOUND.md l.1708: "The reveal view
+   * opens; the menu or victory music dips under it"): the track that sounds stands under its own volume from now
+   * until the browser says the last such voice is over, and then comes back over the budget's time to recover.
+   */
+  // PICK (the row names no moment but the stinger's own): the dip lasts as long as the stinger's voice, from its
+  // start to the browser's word that it is over, as `sting` knows of it; no clock is read and no length of a
+  // file. What ends a drop of the music ends no dip: its end is the voice's. To undo: this method and its line in
+  // `fire`.
+  private dip(source: SourceLike): void {
+    const before = source.onended;
+    if (this.dips.size === NO_DIPS) this.dipped(true);
+    this.dips.add(source);
+    source.onended = (event: never) => {
+      if (this.dips.delete(source) && this.dips.size === NO_DIPS) this.dipped(false);
+      return before?.(event);
+    };
+  }
+
+  /**
+   * The track that sounds goes under the dip (`on`) or comes back from it: down at once, to the budget's share of
+   * its own volume; back in a straight line over the budget's time to recover, at once where the budget hands
+   * none or the browser knows no ramp or tells no time.
+   */
+  // PICK (the stinger is a row of the music list and sounds through the music's one volume, as every row of one
+  // take does, with no volume of its own: tests/sound/vary.test.ts, (D)): the dip is laid on the track's own
+  // volume, where its fades are; the stinger and the music's one volume are untouched, so a drop of the music that
+  // is on at the same time is heard too. A track with no volume of its own (a budget that hands no ramp and no
+  // fade) is not dipped. A track on its way in stands no higher for the dip than it stood. To undo: this method.
+  private dipped(on: boolean): void {
+    const share = dipShare(this.budget);
+    const playing = this.playing;
+    if (share === undefined || playing === null) return;
+    const { gain, full } = playing;
+    const now = this.now();
+    const from = gain.value;
+    if (now !== undefined) gain.cancelScheduledValues?.(now);
+    const recoverS = this.budget.musicRecoverS;
+    if (on || recoverS === undefined || now === undefined || !gain.setValueAtTime || !gain.linearRampToValueAtTime) {
+      gain.value = on ? Math.min(from, full * share) : full;
+      return;
+    }
+    gain.setValueAtTime(from, now);
+    gain.linearRampToValueAtTime(full, now + recoverS);
   }
 
   /**
@@ -877,6 +940,7 @@ export class SoundEngine {
     this.keep(cue, voice, facts);
     if (isTrack(cue)) this.sole(cue, voice);
     if (isStinger(cue)) this.sting(voice);
+    if (dipsMusic(cue)) this.dip(voice);
     return true;
   }
 

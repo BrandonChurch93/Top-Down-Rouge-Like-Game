@@ -162,3 +162,17 @@ export class MusicDrop {
     return true;
   }
 }
+
+/**
+ * The share of its own volume a track stands at under a stinger the music list says the music dips under
+ * (game-plan/SOUND.md l.1708: "The reveal view opens; the menu or victory music dips under it"; src/sound/engine.ts,
+ * `dip`). None where the budget hands no decibels.
+ */
+// PICK (l.1708 says "dips" and gives no number, and the data holds none): the music dips under such a stinger as
+// it drops under the level-up hand, the plan's one number for music that gives way to a sound that must be heard
+// (l.187); a budget that hands no such number dips nothing. For the first listening stop. To undo: the line of
+// `dB`.
+export function dipShare(budget: SoundBudget): number | undefined {
+  const dB = budget.musicDropDb; // PICK
+  return dB === undefined ? undefined : shareOfDb(-dB);
+}
