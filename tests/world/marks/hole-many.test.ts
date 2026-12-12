@@ -63,6 +63,10 @@
 //   round rim of a met slice alone, which lies off its circle by no more than `tol`". The contract's unit
 //   shapes: "disc: a round of radius 1. annulus: outer radius 1, `p0` its inner share. sector: outer radius 1
 //   towards angle 0, `p0` its half angle in radians, `p1` its inner share."
+//   round: "A slice's outer side lies off the circle by no more than `tol` in its middle." "The slices' width
+//   is one of a ladder of halves" (of SLICE_MOST, an eighth of half a turn: "A slice of a round piece is no
+//   wider than this, whatever the length it may lie off its circle by"). "A piece that is no true circle has
+//   no sector of its own: every slice is laid straight."
 //   holeOf: "The hole of an item, or null where it has none that cuts: no word, a hole with no length or no
 //   width ..., or numbers that are no numbers". Hole: "its middle, the way of its length, half its length and
 //   half its width"; the contract's hole: `size` half its width, `size2` half its length, `angle` its way.
@@ -1415,5 +1419,98 @@ describe('row 16 of the sweep of hole.ts: each round unit shape cut, by its own 
     expect(plain).toEqual(laidBy((sink) => cutSink(sink, lessOf(sides), TOL, 0, 0, 0)));
     expect(laidBy((sink) => holedSink(sink, hole, TOL, 0.02, 0.05, 0.5))).toEqual(laidBy((sink) => cutSink(sink, lessOf(sides), TOL, 0.02, 0.05, 0.5)));
     expect(laidBy((sink) => holedSink(sink, hole, TOL, 0.02, 0.05, 0.5))).not.toEqual(plain);
+  });
+});
+
+describe('row 17 of the sweep of hole.ts: the slices of a round piece', () => {
+  const X = 3;
+  const Y = -2;
+  const R = 2;
+  const taking = (c: number): Cutter => lessOf([[-1, 0, -(X + c)]]);
+  /** A small square hole about the piece's middle: every slice is met, and none of the rim is taken. */
+  const midHole = (h: number): Cutter => lessOf([[1, 0, X + h], [-1, 0, -(X - h)], [0, 1, Y + h], [0, -1, -(Y - h)]]);
+  type Piece = NonNullable<ReturnType<typeof cutParts>>[number];
+  /** The ways, from the piece's middle, of the corners that the straight pieces of a cut have on the rim, in order. */
+  const rimWays = (pieces: readonly Piece[], rx: number, ry: number, rot: number): number[] => {
+    const ways: number[] = [];
+    for (const q of pieces) {
+      if (q.shape !== 'tri' && q.shape !== 'box') continue;
+      for (const [cx, cy] of cornersOf(q.shape, q.x, q.y, q.sx, q.sy, q.rot)) {
+        const u = ((cx - X) * Math.cos(rot) + (cy - Y) * Math.sin(rot)) / rx;
+        const v = (-(cx - X) * Math.sin(rot) + (cy - Y) * Math.cos(rot)) / ry;
+        // Straight back is one way, said from either side.
+        if (Math.abs(Math.hypot(u, v) - 1) < 1e-9) ways.push(Math.abs(Math.atan2(v, u) + Math.PI) < 1e-9 ? Math.PI : Math.atan2(v, u));
+      }
+    }
+    ways.sort((a, b) => a - b);
+    return ways.filter((w, i) => i === 0 || w - ways[i - 1]! > 1e-9);
+  };
+  const widestGap = (ways: number[]): number => Math.max(...ways.slice(1).map((w, i) => w - ways[i]!));
+
+  it('the straight rim of the met slices lies off the circle by no more than the length named, and by no less than a quarter of it; with none named a slice is an eighth of half a turn', () => {
+    for (const rot of [0, 0.4]) {
+      for (const tol of [0.05, 0.01, 0.002]) {
+        const pieces = cutParts(midHole(0.25), tol, 'disc', X, Y, R, R, rot)!;
+        for (const q of pieces) expect(q.shape === 'tri' || q.shape === 'box').toBe(true);
+        const ways = rimWays(pieces, R, R, rot);
+        expect(ways.length).toBeGreaterThanOrEqual(16);
+        // A straight side between two places on the circle a turn `gap` apart lies off it by r (1 - cos(gap / 2)) in its middle.
+        const off = R * (1 - Math.cos(widestGap(ways) / 2));
+        expect(off, `tol ${tol}`).toBeLessThanOrEqual(tol * (1 + 1e-9));
+        expect(off, `tol ${tol}`).toBeGreaterThan(tol / 4.1);
+      }
+      for (const tol of [0, -1, 5]) {
+        const ways = rimWays(cutParts(midHole(0.25), tol, 'disc', X, Y, R, R, rot)!, R, R, rot);
+        expect(ways).toHaveLength(16);
+        expect(widestGap(ways), `tol ${tol}`).toBeCloseTo(Math.PI / 8, 9);
+      }
+    }
+  });
+
+  it('the slices the cutter does not meet are one true sector, and it ends where the met slices begin', () => {
+    for (const rot of [0, 0.4, 3]) {
+      const pieces = cutParts(taking(R / 2), 0.01, 'disc', X, Y, R, R, rot)!;
+      const sectors = pieces.filter((q) => q.shape === 'sector');
+      expect(sectors).toHaveLength(1);
+      const sector = sectors[0]!;
+      expect([sector.x, sector.y, sector.sx, sector.sy, sector.p1]).toEqual([X, Y, R, R, 0]);
+      // It points away from the cut, and its two sides stand a sixth of a turn from the cut's way or a little nearer the cut.
+      const a = sector.rot - sector.p0!;
+      const b = sector.rot + sector.p0!;
+      const turns = (w: number): number => ((w % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      expect(turns(a)).toBeGreaterThanOrEqual(Math.PI / 3 - 1e-9);
+      expect(turns(a)).toBeLessThan(Math.PI / 3 + Math.PI / 8);
+      expect(turns(b)).toBeLessThanOrEqual((Math.PI * 5) / 3 + 1e-9);
+      expect(turns(b)).toBeGreaterThan((Math.PI * 5) / 3 - Math.PI / 8);
+      // The straight pieces begin where it ends: their rim's first and last corners stand on its two sides.
+      const ways = rimWays(pieces, R, R, 0).filter((w) => Math.abs(w) < Math.PI / 2);
+      expect(Math.cos(ways[0]! - b)).toBeCloseTo(1, 9);
+      expect(Math.cos(ways[ways.length - 1]! - a)).toBeCloseTo(1, 9);
+    }
+  });
+
+  it('a round piece of no size, and one the cutter does not meet, are not cut', () => {
+    expect(cutParts(taking(-10), 0.01, 'disc', X, Y, 0, 0, 0)).toBeNull();
+    expect(cutParts(taking(R * 1.02), 0.01, 'disc', X, Y, R, R, 0)).toBeNull();
+    expect(cutParts(taking(R * 0.98), 0.01, 'disc', X, Y, R, R, 0)).not.toBeNull();
+  });
+
+  it('a piece that is no true circle has no sector: every slice is laid straight, and its ground is the oval\'s less what is taken', () => {
+    const TOL = 0.002;
+    for (const [rx, ry] of [[R, R * 0.6], [R, -R * 0.6], [R * 0.6, R]] as const) {
+      const pieces = cutParts(taking(rx / 2), TOL, 'disc', X, Y, rx, ry, 0)!;
+      expect(pieces.length).toBeGreaterThan(8);
+      for (const q of pieces) expect(q.shape === 'tri' || q.shape === 'box').toBe(true);
+      // The oval is the circle of radius rx made |ry / rx| as high: so is what a line across its length takes of it.
+      const share = Math.abs(ry / rx);
+      const truly = share * (Math.PI * rx * rx - (rx * rx * Math.acos(0.5) - (rx / 2) * Math.sqrt(rx * rx - (rx / 2) * (rx / 2))));
+      const got = pieces.reduce((sum, q) => sum + Math.abs(q.sx * q.sy) * (q.shape === 'tri' ? 0.5 : 1), 0);
+      expect(got).toBeLessThan(truly + 1e-9);
+      expect(got).toBeGreaterThan(truly - TOL * Math.PI * 2 * R);
+      // Every slice's rim is straight: none wider than the length named allows on the larger of the two radii.
+      const ways = rimWays(cutParts(midHole(0.25), TOL, 'disc', X, Y, rx, ry, 0)!, rx, ry, 0);
+      expect(ways.length).toBeGreaterThanOrEqual(16);
+      expect(Math.max(rx, Math.abs(ry)) * (1 - Math.cos(widestGap(ways) / 2))).toBeLessThanOrEqual(TOL * (1 + 1e-9));
+    }
   });
 });
