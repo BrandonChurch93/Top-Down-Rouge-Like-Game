@@ -1,3 +1,39 @@
+## Dec 12, 2026, 5:59 AM MT. O2949: FLOOR READER 4'S PAGE CHECK OF THE FOCUS AFTER A TURN, LAID AND RIDDEN, on agent/screens-turn-focus over d01fd2ed
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ is touched: tests/app/turn-focus-page-check.mjs alone
+(floor reader 4's file of 46818c20, laid by the lead's sa122, turned in the two things floor reader 7 read).
+
+THE WHOLE PAGE CHECK ON d01fd2ed (the head under this one), alone, on its own build, 4:34 to 5:26 AM MT: 922 PASS,
+0 FAIL, exit 0. A CORRECTION to the block below: the STALLS lines are 43 in each whole run, not two (one a page by
+the clock; 38 of them name one to three first pictures of a ride over the stall line on this seat; one page paused
+itself once). They are said lines, no FAIL, and stood before the turn.
+
+MEASURED, `node tests/app/turn-focus-page-check.mjs`, four turns (upright to sideways phone and back, wide to iPad
+and back) by six moments of the open hand, each run alone:
+- on the built page of d01fd2ed (the cure 46b9fc19 in it, the contract's fresh guard NOT in it):
+  the file as floor reader 4 wrote it: 100 PASS, 20 CURED, 0 EXPECTED FAIL, exit 1 by design (the marked cells hold);
+  the file as laid here (the twenty cells out of EXPECTED, the wait): 144 PASS, 0 FAIL, exit 0; the wait 0 pictures.
+- on the built page of the eighth's cut 13e37adf (the cure and the fresh guard both in it):
+  the file as floor reader 4 wrote it: 24 FAIL (20 at clause 3 and 4 at clause 4, all "the fact null" three pictures
+  after Resume), 16 EXPECTED FAIL, 4 CURED, exit 1;
+  the file as laid here: 144 PASS, 0 FAIL, exit 0; the wait 18 pictures in each of the 24 cells.
+- WHAT STANDS INSIDE THE FRESH GUARD on the cut (said by the line of the wait, no clause of its own): the RING stands
+  on the same control in all 24 cells and the controls stand as before the turn; the FACT of the focus (the detail
+  strip's, `ui.handFocus`) is null in all 20 cells that have one. So the ring is not away in the guard; the strip is.
+
+THE TURN OF THE FILE: (1) after Escape and its three pictures it steps until the hand takes a press again, asks that
+it does (a new line of clause 3 in each cell), and one picture more; (2) the twenty cells are out of EXPECTED, each
+held as clause 4 is, under its own number (5, 6); the list and its road stay for a cell marked again.
+
+PICK, kept and named again (not judged by me): the detail strip of the focused card is away for the guard's time
+after Resume and comes back with the gate (src/app/core.ts `handFocus`, on kit/addenda/037 l.130 rule 4, which
+names no part of the moment). I hold no line of the plan for it. Read against it: game-plan/GAME-PLAN-settings.md
+l.58 "Focus still moves during the guard", LR359 "opens with the first card in focus, as the hand does"; both
+speak of the focus, which the ring keeps. Easiest to undo: one line of `handFocus`; then the file's wait is 0.
+
+NOT RUN: the whole page check on this head (one new check file beside it; not a part of page-check.mjs); the whole
+npm test; the quick list.
+
 ## Dec 12, 2026, 4:34 AM MT. THE WHOLE PAGE CHECK ON d5d3993d: 4 FAIL, THE REVIEW DOOR'S WALK OF THE MAP; TURNED HERE, on agent/screens-map-check over d5d3993d
 
 src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ is touched: tests/app/page-check.mjs alone.
