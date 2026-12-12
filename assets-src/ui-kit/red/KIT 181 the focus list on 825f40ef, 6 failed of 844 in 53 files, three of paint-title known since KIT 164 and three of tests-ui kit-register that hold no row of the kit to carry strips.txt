@@ -1,0 +1,135 @@
+ Test Files  3 failed | 49 passed | 1 skipped (53)
+      Tests  6 failed | 835 passed | 3 skipped (844)
+   Duration  341.36s (tests 92%, transform 4%, import 3%)
+
+   ✓ the time limit vitest holds for the tests of tests/ui and tests/app (5)
+     ✓ is asked of every test file of the two folders, and none failed to load 340949ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/ui/paint-title.test.ts > the Title's painting: a window fetches, decodes and holds the one of its own family > a turn of the window > a turn lets go and takes the paintings alone: no other picture of the menus moves
+AssertionError: computer to ipad: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "assets/ui/kit/art.title.computer.webp",
++   "assets/ui/kit/art.title.lettering.computer.webp",
+  ]
+
+ ❯ tests/ui/paint-title.test.ts:277:46
+    275|         family = to;
+    276|         await kit.hold!(MENUS);
+    277|         expect(of.freed, `${from} to ${to}`).toEqual([painting(from)]);
+       |                                              ^
+    278|         expect(of.decoded.slice(decodedBefore), `${from} to ${to}`).to…
+    279|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/ui/paint-title.test.ts > the Title's painting: a window fetches, decodes and holds the one of its own family > the menus' count > the menus of a family hold what a kit told no family holds, less the three paintings of the other
+AssertionError: computer: expected [ …(260) ] to deeply equal [ …(263) ]
+
+- Expected
++ Received
+
+@@ -2,13 +2,10 @@
+    "assets/ui/icon/icon-any-512.png",
+    "assets/ui/kit/art.defeat.knight.sword.webp",
+    "assets/ui/kit/art.defeat.knight.webp",
+    "assets/ui/kit/art.title.computer.webp",
+    "assets/ui/kit/art.title.lettering.computer.webp",
+-   "assets/ui/kit/art.title.lettering.ipad.webp",
+-   "assets/ui/kit/art.title.lettering.sideways_phone.webp",
+-   "assets/ui/kit/art.title.lettering.upright_phone.webp",
+    "assets/ui/kit/art.title.rider.webp",
+    "assets/ui/kit/badge.gold.png",
+    "assets/ui/kit/badge.iron.webp",
+    "assets/ui/kit/banner.danger.png",
+    "assets/ui/kit/banner.danger.tall.png",
+
+ ❯ tests/ui/paint-title.test.ts:317:53
+    315|       for (const family of FAMILIES) {
+    316|         const less = new Set(others(family).map(painting));
+    317|         expect(heldIn(REAL, MENUS, family), family).toEqual(heldIn(REA…
+       |                                                     ^
+    318|       }
+    319|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/ui/paint-title.test.ts > the Title's painting: a window fetches, decodes and holds the one of its own family > the menus' count > the pixels the menus of a family hold are every window's less the other three paintings'
+AssertionError: computer: expected 30914153 to be 31513361 // Object.is equality
+
+- Expected
++ Received
+
+- 31513361
++ 30914153
+
+ ❯ tests/ui/paint-title.test.ts:331:61
+    329|     it('the pixels the menus of a family hold are every window\'s less…
+    330|       for (const family of FAMILIES) {
+    331|         expect(pixels(heldIn(REAL, MENUS, family)), family).toBe(pixel…
+       |                                                             ^
+    332|       }
+    333|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/ui/kit-register/strips-readers.test.ts > the readers of the kit's pictures on a copy of the kit with rows written as strips (R210) > THE COPY HOLDS PACKS: more than one piece with a clear middle and a frame that paints its own 
+AssertionError: expected 1 to be greater than 1
+ ❯ tests/ui/kit-register/strips-readers.test.ts:43:47
+     41|
+     42|   it('THE COPY HOLDS PACKS: more than one piece with a clear middle an…
+     43|     expect(Object.keys(packed.pieces).length).toBeGreaterThan(1);
+       |                                               ^
+     44|     expect(Object.keys(packed.frames).length).toBeGreaterThan(0);
+     45|     for (const [name, size] of [...Object.entries(packed.pieces), ...O…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/ui/kit-register/strips-readers.test.ts > the readers of the kit's pictures on a copy of the kit with rows written as strips (R210) > THE KIT ON HAND IS NOT WRITTEN by the making of the copy: its register tells no row as strips
+AssertionError: expected [ 'frame.page.corners.t2', …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "frame.page.corners.t2",
++   "frame.page.rails.t1",
++ ]
+
+ ❯ tests/ui/kit-register/strips-readers.test.ts:60:92
+     58|   it('THE KIT ON HAND IS NOT WRITTEN by the making of the copy: its re…
+     59|     const own = JSON.parse(readFileSync(at('../../../public/assets/ui/…
+     60|     expect(Object.keys(own.parts).filter((name) => own.parts[name]!.st…
+       |                                                                                            ^
+     61|     const told = JSON.parse(readFileSync(join(copy, 'kit', 'register.j…
+     62|     expect(Object.keys(told.parts).filter((name) => told.parts[name]!.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/ui/kit-register/strips.test.ts > a picture written as the strips of its band (R210) > NO WORD, NOTHING MOVES: a row with no word is laid with no strips and has no crops, and no row of the committed register carries the word
+AssertionError: frame.page.corners.t2: expected { left: 61, top: 28, right: 61, …(1) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "bottom": 29,
+  "left": 61,
+  "right": 61,
+  "top": 28,
+}
+
+ ❯ tests/ui/kit-register/strips.test.ts:203:89
+    201|       }
+    202|     }
+    203|     for (const [name, row] of Object.entries(COMMITTED.parts)) expect(…
+       |                                                                                         ^
+    204|   });
+    205|
