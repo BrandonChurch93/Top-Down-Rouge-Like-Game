@@ -122,7 +122,7 @@ def pick(a):
 
 
 def sheet(a):
-    folder = S.OUT / a.dir if not Path(a.dir).is_absolute() else Path(a.dir)
+    folder = S.WORK / a.dir
     book = json.load(open(folder / 'moments.json'))
     moments = book['moments']
     m0 = moments[0]
