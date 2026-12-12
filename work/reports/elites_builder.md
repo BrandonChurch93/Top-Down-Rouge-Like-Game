@@ -15,6 +15,115 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 148: the sixty-eighth sweep, five of 24 stand and all five are held; row O3282 mended (Dec 12, 2026, 12:10 AM MT, clock read)
+
+THE SIXTY-EIGHTH SWEEP. Head: agent/elites-sweep f60406ee2a38f75e951f7ef9840338e744ebd399 (tree 86dff73e;
+one commit over 0ddb2207, the head of the sixty-seventh; two files of tests/sim/enemies/elites:
+ridge-way-out.test.ts +8 and -2, sweep-edges.test.ts +225 and -0; no file of src; the cure is not on this
+line, its head unchanged, agent/elites-snap-not-his-red 9f5c899de4d21fc7280a34de56499da49663997f). Pushed
+and read back by git ls-remote. Free disk 5789 MB (read).
+
+MEASURED on that head: the fast folder with tests/engine-math.test.ts (real-loop and soak files left out) 67
+files, 3,424 passed, 0 failed, 1 skipped (12:03:19 AM to 12:04:10 AM); the same UNDER THE GUARD'S SETUP FILE
+BY A SCRATCH CONFIG (tests/tools/modules-watch.setup.ts of 6cf4a0cb, blob 107e0e0a, laid for the run and
+taken out; the SETUP FILES line names it) exit 0, 67 files, 3,424 passed, 1 skipped (12:04:10 AM to 12:05:03
+AM); tsc --noEmit exit 0, 0 lines; node tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check
+exit 0. Before the mend's blob was laid on this line the guarded folder was exit 1, 6 failed, 3,418 passed
+(12:00:49 AM to 12:01:44 AM): the six of ridge-way-out.test.ts and no other, so the twelve new tests of this
+sweep and every other fast file of the folder leave no watch. NOT RUN: the real-loop and soak files (under
+the guard or without), the whole npm test, npm run build, tests/lands.
+
+THE SWEEP. Seed 68, 11:30:09 PM to 11:43:09 PM, alone: 24 changes (24 of play.ts), one a line; 19 caught and
+5 stood, none without an end. No row called caught took more than twice the folder's time (the longest 42
+s). Caught, by operator: a whole statement dropped 14 of 15; "continue;" to ";" 2 of 2; a minus dropped 0 of
+2; the statement after an "if (...)" dropped 2 of 2; "return;" to ";" 0 of 2; "[0]" to "[1]" 1 of 1.
+
+HELD, five (each red with its change alone and for its own reason, MEASURED 11:58:12 PM to 11:58:27 PM on
+the head's tests, the 12 tests of this sweep run with each change: 2, 2, 4, 2 and 2 failed, in the order
+below, the rest green; all 12 green without). No probe of plays was run for this sweep: no row is called a
+change of nothing, so none was owed; the reaches below are of marks counted on one run of the fast folder as
+it stood before these tests (67 files passed with them).
+- play.ts l.832, `plant`, "slot: -1" with "slot: 1". The thing a card plants named a slot of the plan or of
+  the elite list as the one it fills (the contract's SpawnRequest.slot: "-1 when none"). 392 plantings on
+  the folder's tests, the birth's slot read on none. Held, plain and veteran, on each card that plants a
+  thing (the Chime Caller's Resonant Chime-Staff): the birth asked of the module names no slot ("Resonant
+  Chime-Staff, Chime Caller: the slot each names: expected [ 1 ] to deeply equal [ -1 ]" with the change).
+- play.ts l.1422, `ridgeSiteOpen`, the "id: -1" of the ridge put on the list for the rider's asking, with
+  "id: 1". The ridge asked of bore a number a hazard of the ride may bear. 45 askings on the folder's tests
+  with a rider's module that answers and 419 sites with none to ask, the number read on none. Held, plain
+  and veteran, on each card that raises a ridge: the number is no other's on the list at the asking and no
+  hazard's of the ride before or after. Each clause is red alone with the change (a copy without the other,
+  2 and 2 failed; green without).
+- play.ts l.1674, `lowerCrest`, "if (typeof crest !== 'number') return;" emptied. For a ridge that never
+  rose the field was asked to lower a crest that is not. 16 of the 258 reaches of the folder's tests had no
+  crest, each before its mark's end, and no test read what was asked. Held in two tests, plain and veteran
+  (the Scarab-Guard's Horn-Toss Fissure): gone in his ridge's tell, the field is asked to lower nothing on
+  that tick or the next; gone while the ridge stands, it is asked that crest, once ("expected [ undefined,
+  undefined ] to deeply equal []" and "expected [ 1, undefined ] to deeply equal [ 1 ]" with the change).
+- play.ts l.2142, `playOn`, "e.contact = false;" dropped in the strike. A body the module had given its
+  touch kept it through his strike (src/sim/enemies/index.ts: the module gives the touch and a hand only
+  takes it away). 5,984 of the 116,332 reaches came with the touch on and no test read it after the hand.
+  Held on each of the 32 cards, plain and veteran, the touch given anew before every tick as the module
+  gives it: on every tick the hand ends in a strike the body does not touch.
+- play.ts l.2432, `leave` (the hand's), "if (cards.length === 0) return;" emptied. A body the hand does not
+  play was given a bag at its leaving. 376 leavings on the folder's tests, cards on each. Held, plain and
+  veteran, with a boss's warning and without: a walker, a named elite with a walker's body and one of no
+  known body are as they were, and none has a bag of the hand's; the second clause is red alone with the
+  change (2 failed; "a walker: no bag of the hand's").
+
+None of the five is a fault of the game as it stands: src is unchanged and right on each. No PICK of the
+tests in this sweep. The marks (console.log lines in play.ts for one run) were put back by the kept copy,
+equal by cmp; nothing of them is committed.
+
+ROW O3282 (the keeper, Dec 11, 11:25 PM: the guard for tests that leave a watch on a module, built by the
+tools' builder on 6cf4a0cbea070891f97d72f7282729cf7d1f35a2; one file of my folder red by it). THE MEND:
+agent/elites-o3282 5c3916a45a87cc88cdb241b43eb19e57bd0d2977 (tree 164a80f0; one commit over main
+e6621f0fdf6f2c4562263d43346b18fddb1ead77; one file, ridge-way-out.test.ts +8 and -2, blob ee5c20aa; pushed
+on K1's go at 12:00 AM and read back). CAUSE, by reading: the file's afterEach ran its undos in the order
+they were laid; a test that lays two beds writes the stub field's raise and lower twice, the second writing
+keeping the first's as what stood, so the second undo put the first's stubs back and left them for every
+test after. THE MEND: the undos run the last written first. The same blob is on the sweep line's head above.
+MEASURED, each UNDER THE GUARD'S SETUP FILE BY A SCRATCH CONFIG (K1's road: the setup file laid by git
+restore from 6cf4a0cb, its hash read, taken out after, carried in no commit; a scratch config outside every
+clone that reads the tree's own vite.config; vite.config.ts never touched), in a second tree at main
+e6621f0f laid on K1's terms (a worktree of my clone with its own list of 16 lines, md5
+f789e1d3c78b1f723f7dcc7090500a8f; the first tree's list unchanged, md5 716ee2915925f6e9bac85d6be70e1abb):
+the sign, tests/sim/director/elite-return-gap.test.ts, control exit 0, 4 of 4, guarded exit 1, 2 failed and
+2 passed (K1's own counts); ridge-way-out.test.ts as main has it, control exit 0, 12 of 12, guarded exit 1,
+6 failed and 6 passed (11:54:42 PM); mended, guarded exit 0, 12 of 12 (11:55:08 PM), control exit 0, 12 of
+12. The folder's fast files with engine-math under the guard in that tree: 67 files passed, 3,153 passed, 1
+skipped, 0 failed; 3 files did not load there (children-loop, field-cleared, sixteen-loop: game-plan is not
+laid in that tree) and were not measured there. Their blobs are main's on the sweep line too, and there they
+are green under the guard (above), on this line's src, not main's. tsc of that tree's list alone: exit 1, 33
+errors in 31 files, none of my folder, each a module of a path not laid. K1's second seat (12:03 AM, STATED
+by him): the same counts for the file before and after, and tsc --noEmit of the whole exit 0 on his. NOT RUN
+by me on the mend's head: tsc of the whole, plan-values, skips of the whole (in the small tree it is exit 1
+for the 44 rows of tests/world, a folder not laid), the whole test list, build, real-loop, soak. THE FETCHES
+for it, each on K1's yes at a gap with no vitest and no git on the seat, gc off, a watch on the disk that
+never fired: the guard's head by its full sha without blobs (two packs, 1,458,668 and 1,357,996 B); the
+blobs of the second tree's list by their ids (414 ids, 3,538,736 B; 1 id, 19,794 B; 18 ids of judged/,
+430,672 B). Five calls of the GitHub API (git/trees), by my notes, to count the list before it was fetched.
+The second tree stands as it is, by K1's word; nothing was removed by hand.
+
+A CORRECTION OF ELITES 147 AND OF el119: "the sixty-eighth is the last of the third set" was wrong. The
+tool's count took the lines its pass had drawn as done, though a pass makes one change a line and some lines
+hold more: the count at seed 68 read 26 changes on 24 lines of play.ts and none of cards.ts, and the sweep
+made 24. The tool is mended in my scratch (seed 68 named a pass's end; no file of the repo): THE TOOL'S
+COUNT at seed 69, read on agent/elites-sweep: play.ts 57 changes on 47 lines; cards.ts 7 changes on 7 lines;
+none of reads.ts and way.ts. Sweep 69 is next, one a line (54 changes of the 64), then the rest with every
+change of a line made.
+
+THE LANDING BUILDER: one line at 12:07 AM, the sweep line's new head and the mend's. MEASURED, this head's
+tree with the cure's two files laid over it in my checkout for one run and put back clean (play.ts equal by
+cmp, status 0 lines), 12:05:58 AM to 12:06:49 AM: 68 files, 3,432 passed, 0 failed, 1 skipped.
+
+TALLY, sweeps 8 to 68 (ELITES 147's figures and this sweep's): 1,733 changes, 1,400 caught, 2 did not end,
+331 stood: 135 held, 188 change nothing, 8 named and not held; beside them 4 made by hand, held. 1,989 rows.
+
+MAILS: el120 (12:00 AM) and el121 (12:07 AM) to the lead; one line each to the keeper and the tools' builder
+(12:00 AM); the landing builder (12:07 AM); K1 between 11:31 PM and 12:00 AM, each step of the fetches, the
+second tree and the push. Every git of these heads and of this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 147: the sixty-seventh sweep: 7 of 36 stand, four held, three change nothing (Dec 11, 2026, 11:29 PM MT, clock read)
 
 THE SIXTY-SEVENTH SWEEP. Head: agent/elites-sweep 0ddb2207a984f40840a736c6f54d542d74219cc4 (tree d4d0ca4b;
