@@ -22,8 +22,10 @@
 // (./forge-page), on the first land of the realm:
 //  (1) LEVEL SELECT, ENTER, START by a Confirm, the Loadout stands; Back: the Land view stands on the same
 //      chosen level, the focus is on START, and one Confirm more opens the Loadout of that level again;
-//  (2) the same after another level was picked by a Confirm on its seal (the level in the middle of the
-//      land's list).
+//  (2) another level started by a Confirm on its seal (the level in the middle of the land's list; row
+//      O3261: the level in focus is the level picked and a Confirm on its seal starts it), the Loadout
+//      stands; Back: the Land view stands on that level, the focus is on that seal, the control pressed, and
+//      one Confirm more opens the Loadout of that level again.
 // START, the seals and the levels are the binder's own (src/ui/binders/land_view.ts). RED TODAY, both.
 // NOT HELD HERE: where the focus stands as the Land view first opens (the other half of O3007: the seal of
 // the chosen level, which waits on a mark of the screens app builder; floor reader 8's
@@ -90,12 +92,24 @@ describe('Back from the Loadout returns the focus to START, the control pressed 
       startAndBack(p, level, at);
     }, TEST_MS);
 
-    it(`${at}: a level picked on its seal, START, Back: the focus is on START, and a Confirm opens that Loadout again`, () => {
+    // TURNED Dec 12, 2026 (row O3261, the scaffold builder's cure 6b3382fd: the level in focus is the level
+    // picked, and a Confirm on the seal of an open level starts it; tests/app/land-seal-confirm-starts.test.ts).
+    // Before it a Confirm on a seal picked the level and START was a step away; a player by the keys has that
+    // road no more, so the control pressed is the seal, and the ruling of Dec 4, (2) is held on it.
+    it(`${at}: a level started by a Confirm on its seal, Back: the focus is on that seal, and a Confirm opens that Loadout again`, () => {
       const p = entered(window, device, at);
-      expect(MIDDLE, `${at}: the level picked is not the land's first`).not.toBe(LEVELS[0]);
-      p.press(sealControl(MIDDLE));
-      expect(LAND_SCREENS, `${at}: the Land view stays as a level is picked`).toContain(p.screen());
-      startAndBack(p, MIDDLE, at);
+      expect(MIDDLE, `${at}: the level started is not the land's first`).not.toBe(LEVELS[0]);
+      const seal = sealControl(MIDDLE);
+      p.press(seal);
+      expect(LOADOUT_SCREENS, `${at}: a Confirm on the seal of an open level opens the Loadout`).toContain(p.screen());
+      const loadout = JSON.stringify(p.core.view());
+      p.back();
+      expect(LAND_SCREENS, `${at}: Back returns to the Land view`).toContain(p.screen());
+      expect((p.core.view() as LandView).level, `${at}: the chosen level after Back`).toBe(MIDDLE);
+      expect(p.picture(), `${at}: the focus after Back from the Loadout`).toBe(seal);
+      p.confirm();
+      expect(LOADOUT_SCREENS, `${at}: one Confirm more opens the Loadout`).toContain(p.screen());
+      expect(JSON.stringify(p.core.view()), `${at}: the Loadout opened again is the one that was left`).toBe(loadout);
     }, TEST_MS);
   }
 });
