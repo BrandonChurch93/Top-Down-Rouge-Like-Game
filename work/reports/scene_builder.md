@@ -5,6 +5,21 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O2257 SETTLED INTO ONE HEAD: 4d57db06 AND 37f693f7 OVER MAIN WITH THE TAKEN 878c9471 (the lead's sc83, sc84, sc86; written Saturday Dec 12, 1:14 AM, 2026 MT)
+
+Main e6621f0fdf6f2c4562263d43346b18fddb1ead77. Local line settle-planters, cut from 37f693f7565c7af5f406bc3cc72d968b6e20613a (which holds 4d57db06). Free 2410 MB.
+
+- A FAULT OF MINE: O2257 was cured twice, in 948d873b (on 4d57db06, Dec 11) and again in 29287a2c (on 878c9471, taken by the lead). The two knot in src/scenes/level/kinds.ts. Owned to the lead and the keeper.
+- STEP 1, 690c7a3dcb101f915ac7effb6533799b838f825d: main joined under 37f693f7. One knot, parts/PARTS.json, a made file: laid at main's side whole.
+- STEP 2, c39bbfd18f20f760b2b3786221ab17232ad2eca4: parts/PARTS.json made anew by `node pipeline/parts.mjs --state scene_stand_in:level.enemy.health=fallback`; 5 lines in, 5 out against main's side; by state built 326, stand-in 1965, fallback 13; `--check` exit 0. The plain maker moves no state (0 in, 0 out): my forecast to the prober was wrong and I stopped there.
+- STEP 3, 9dcdbc7e688ebff2a0e24e8a30124aceb3b814f8: 878c9471 joined. kinds.ts in its form (partPlanters()); against its file 2 lines in, 2 out, the words of O1182 alone. Both entries of this record kept.
+- MEASURED on 9dcdbc7e, each file once alone: tests/scenes/level/part-planters.test.ts exit 0, 3 of 3; planters-of-the-data.test.ts exit 0, 2 of 2; fallbacks.test.ts exit 0, 4 of 4; health-fallback.test.ts exit 0, 3 of 3; lord-stages.test.ts exit 0, 5 of 5. tsc exit 0, 0 lines. Over main 10 paths.
+- NOT RUN: the whole list, a build, a page, any other file.
+- MANIFEST not touched. Stored rides not moved. No picture.
+- PICKS: (1) the older test tests/scenes/level/part-planters.test.ts is KEPT: it passes on the new form. It overlaps the newer file (both swap the data's word by a mock); it alone holds the case of an empty list in the data (its l.65). Undo: remove the file. (2) parts/PARTS.json by the state command of O534, not by hand. Undo: the key back by its command.
+- WHAT A PLAYER SEES: nothing new.
+- THIS HEAD STANDS FOR 4d57db06 and 37f693f7 at the landing; 878c9471 stays as taken and lies under it.
+
 ## O2257: THE SCENE ASKS THE DATA WHICH ELITES PLANT A PART (the keeper's line of Dec 11, 11:22 PM; written Friday Dec 11, 11:51 PM, 2026 MT)
 
 Main e6621f0fdf6f2c4562263d43346b18fddb1ead77. Local line planters-data: RED aff5f59d3323d967efc22265f2374168d6ce3c07, CURE 29287a2c9d8e001d1d2bb984640dce8cd06d6117, then this record.
