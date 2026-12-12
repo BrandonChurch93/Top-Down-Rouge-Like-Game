@@ -45,6 +45,11 @@ const kept = a.kept !== undefined;
 // of the things on the ground in the view (gems, coins, pickups, chests, props), for a sheet that must know where a mark
 // lies on a still and where a trap lies bare (assets-src/fx-snare/snare_offer.py). Without the word the scan is as it ever was.
 const withDangers = a.dangers !== undefined;
+// --look mutation_frost: the scan holds the shapes of THAT look in place of the starter's own (a line of the mount's mutations, which the rules
+// lay under the id `mutation_<line>`: src/sim/weapons/mutation.ts; assets-src/fx-frost/line_strip.py). The ride is the same ride: the rider still
+// holds the starter. A sector (the frost's breath) is written with its outer radius as r, its way (dir) and its half angle. The scan says `look`.
+// Every step then has its line, a lean one (no gaps, no dangers) where the look lays nothing; a line with a shape says the mount's stages (`mutation`).
+const lookOf = typeof a.look === 'string' ? a.look : weapon;
 
 /** Whether a point lies in a shape of the contract (Shape and the box). */
 function inShape(s, px, py) {
@@ -111,8 +116,12 @@ try {
     const slot = state.build.weapons.find((w) => w.item === weapon) ?? null;
     const form = slot ? `${slot.form}/${slot.rank}` : 'none';
     if (form !== lastForm) { forms.push({ step: steps, tick: state.clock.tick, form, relics: state.build.relics.map((r) => `${r.item}/${r.rank}`) }); lastForm = form; }
-    const mine = state.shapes.filter((s) => s.weapon === weapon);
-    if (mine.length === 0) continue;
+    const mine = state.shapes.filter((s) => s.weapon === lookOf);
+    if (mine.length === 0) {
+      // with --look every step has its line (a lean one where the look lays nothing): a strip of a shape of ONE tick needs the view and the knight on the ticks about it
+      if (lookOf !== weapon) lines.push({ step: steps, tick: state.clock.tick, phase: state.run.phase, overlay: state.run.overlay ? state.run.overlay.kind ?? true : null, shapes: [], x: state.rider.pos.x, y: state.rider.pos.y, view: { x: state.view.x, y: state.view.y, w: state.view.w, h: state.view.h } });
+      continue;
+    }
     const rider = state.rider;
     const v = state.view;
     const inView = state.enemies.filter((e) => Math.abs(e.pos.x - v.x) <= v.w / 2 && Math.abs(e.pos.y - v.y) <= v.h / 2).length;
@@ -130,11 +139,11 @@ try {
         if (h.phase === 'spent' || h.effect !== undefined || (h.mark && NOT_A_DANGER.has(h.mark.kind))) continue;
         if (inShape(h.shape, c.x, c.y)) marks.push({ id: h.id, attack: h.attack, phase: h.phase, kind: h.shape.kind, mark: h.mark ? h.mark.kind : null });
       }
-      return { id: s.id, phase: s.phase, from: s.from, until: s.until, ...(s.what !== undefined ? { what: s.what } : {}), flight: s.flight === true, show: s.show === true, sinceTurn: s.sinceTurn ?? null, kind: c.kind, x: c.x, y: c.y, r: c.r, ...(c.kind === 'capsule' ? { x0: c.x0, y0: c.y0, x1: c.x1, y1: c.y1 } : {}), ...(c.kind === 'box' ? { hx: c.hx, hy: c.hy, w: c.w } : {}), gaps, marks, under };
+      return { id: s.id, phase: s.phase, from: s.from, until: s.until, ...(s.what !== undefined ? { what: s.what } : {}), flight: s.flight === true, show: s.show === true, sinceTurn: s.sinceTurn ?? null, kind: c.kind, x: c.x, y: c.y, r: c.r, ...(c.kind === 'capsule' ? { x0: c.x0, y0: c.y0, x1: c.x1, y1: c.y1 } : {}), ...(c.kind === 'box' ? { hx: c.hx, hy: c.hy, w: c.w } : {}), ...(c.kind === 'sector' ? { r: c.rOuter, dir: c.dir, halfAngle: c.halfAngle } : {}), gaps, marks, under };
     });
     lines.push({
       step: steps, tick: state.clock.tick, phase: state.run.phase, overlay: state.run.overlay ? state.run.overlay.kind ?? true : null, form: slot ? slot.form : null, rank: slot ? slot.rank : null,
-      shapes, x: rider.pos.x, y: rider.pos.y, speed: Math.hypot(rider.vel.x, rider.vel.y), hp: rider.hp, inView, view: { x: v.x, y: v.y, w: v.w, h: v.h },
+      shapes, x: rider.pos.x, y: rider.pos.y, ...(lookOf !== weapon ? { mutation: { ...state.build.mutation } } : {}), speed: Math.hypot(rider.vel.x, rider.vel.y), hp: rider.hp, inView, view: { x: v.x, y: v.y, w: v.w, h: v.h },
       ...(withDangers ? { dangers: state.hazards.filter((h) => h.phase !== 'spent' && h.effect === undefined && !(h.mark && NOT_A_DANGER.has(h.mark.kind))).map((h) => ({ id: h.id, attack: h.attack, phase: h.phase, mark: h.mark ? h.mark.kind : null, shape: h.shape })),
         things: ['gems', 'coins', 'pickups', 'chests', 'props'].flatMap((k) => (state.field?.[k] ?? []).filter((t) => t.pos && Math.abs(t.pos.x - v.x) <= v.w / 2 && Math.abs(t.pos.y - v.y) <= v.h / 2).map((t) => [Math.round(t.pos.x * 100) / 100, Math.round(t.pos.y * 100) / 100])) } : {}),
     });
@@ -143,8 +152,8 @@ try {
   const name = `${fileWord}-${level.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${windowName}-seed-${seed}-${riderName}${kept ? '-kept' : ''}${stand ? `-stand-${stand[0]}-${stand[1]}` : ''}${Number.isFinite(until) ? `-until-${until}` : ''}`;
   mkdirSync(at(out), { recursive: true });
   writeFileSync(at(out, `${name}.json`), JSON.stringify(replay));
-  writeFileSync(at(out, `${name}.scan.json`), JSON.stringify({ level, window: windowName, seed, rider: riderName, kept, stand, until: Number.isFinite(until) ? until : null, weapon, steps, end: state.run.end, forms, view: { w: state.view.w, h: state.view.h }, lines }));
-  console.log(`${fileWord} ride: ${out}/${name}.json  ${steps} steps, end ${JSON.stringify(state.run.end)}, forms ${forms.map((f) => `${f.form}@${f.step}`).join(' ')}; ${lines.length} steps with a shape`);
+  writeFileSync(at(out, `${name}.scan.json`), JSON.stringify({ level, window: windowName, seed, rider: riderName, kept, stand, until: Number.isFinite(until) ? until : null, weapon, ...(lookOf !== weapon ? { look: lookOf } : {}), steps, end: state.run.end, forms, view: { w: state.view.w, h: state.view.h }, lines }));
+  console.log(`${fileWord} ride: ${out}/${name}.json  ${steps} steps, end ${JSON.stringify(state.run.end)}, forms ${forms.map((f) => `${f.form}@${f.step}`).join(' ')}; ${lines.filter((l) => l.shapes.length > 0).length} steps with a shape`);
 } finally {
   await rules.close();
 }

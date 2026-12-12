@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+"""A line of the mount's mutations in motion: every tick of ONE shape of it, as the game draws it.
+
+Row O1147 of work/OWED.md (the looks of the frost's breath and of the steel pulse were sheets of stand-ins and
+films "not made"); the look sample's list names them e-frost and e-pulse. The rules lay such a shape for ONE
+tick (src/sim/weapons/mutation.ts: the breath a sector at the knight, the pulse a circle at him) and the scene
+lists it on for a short time of its own (src/scenes/level/kinds.ts, SHAPE_KEPT_S; a line's circle of one tick
+for the ticks of standin-style.ts LIFE_S.burst). This script cuts a strip of every tick of one such shape from
+stills of the game's own ride and measures the look on the stills. Nothing of the game is moved by it.
+
+  pick <scan> --line frost|steel [--stage 1] --out out/work/lines/<name>/moments.json
+      A scan of assets-src/fx-falcon/falcon_ride.mjs made with --look mutation_<line> --dangers (the real
+      rules, the riders' own rider, the starter a weapon of that line's element). Taken: the EARLIEST shape of
+      the line at that stage of the mount with a body within its reach, no foe's danger mark over any part of
+      it, the whole of it inside the view, the gate's overlays shut on every tick shown. Writes the ticks:
+      BEFORE before the shape's one tick, its tick, the ticks the scene keeps it, AFTER after.
+  sheet --dir lines/<name> --main <sha> [--look] [--faults "..."]
+      out/work/<dir>/with and /without: the dev page's stills of those ticks of that replay as recorded, the
+      twin with the line's shapes painted by nothing (still.mjs --muteshapes mutation_<line>).
+      PROVED before the leaf is written (it dies otherwise): the tree was clean and one commit made every still;
+      no still was drawn with a stand-in; every still is of that replay as recorded, of one view with its twin,
+      the twin alone muted; the knight stands where the scan puts him (one ride); the cut WITH differs from its
+      twin on the shape's own tick; no two cuts WITH of the ticks it is seen on are equal pixel for pixel; no
+      pixel differs outside the cut on any tick; the last tick shown equals its twin (the strip holds its end).
+      A STILL OF THIS PAGE IS DRAWN AT THE TICK'S START (the share 0 of the tick; the facts of each still say
+      `share`): what moves, the knight and the camera too, stands where it stood a step before. A place the
+      rules state is therefore taken through the view of the step before.
+      MEASURED on each still (read from the drawn picture, not from the state): the pixels in which the still
+      differs from its twin by more than SEEN of 255; their sum of change as a share of the strongest tick's;
+      the greatest change; THE REACH: how far the farthest seen pixel lies from the stated place, as a share of
+      the stated reach (1 = the edge of the shape that acts); the share of the seen pixels inside the stated
+      shape; THE PLACE: the middle of the change from the stated place, beside the knight's drawn ground point.
+
+No number of the game is typed here: the shape, its reach and its angle are the scan's (the rules' own), the kept
+time is read by name from the scene's files, the step rate from src/data/settings.json. BEFORE, AFTER, PAD,
+TIMES, PER, ROOM, POINTS are this sheet's own frame; SEEN, EDGE, NEAR, PICTURE are cap_states.py's.
+"""
+import argparse
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / 'assets-src/fx-hunt'))
+import cap_states as C  # noqa: E402  (sets the path of fx-pyre's sheet and fx-stone's reader)
+S, R = C.S, C.R
+
+BEFORE = 1      # PICK, ticks shown before the shape's one tick
+AFTER = 3       # PICK, ticks shown after the last tick the scene keeps it (the strip must hold its end)
+PAD = 40        # PICK, px: the cut reaches this far past the stated reach each way (the knight's picture stands up from his ground point)
+TIMES = 2       # the cell drawn that many times the window's size, not smoothed
+PER = 11        # PICK: at most this many ticks in one band of the leaf; a longer strip is set in bands, one under the other
+ROOM = 3        # PICK, px: the stated shape is taken this much wider before a pixel is said to lie outside it (a frame drawn at a part of a pixel)
+POINTS = 24     # PICK: the shape is tried against the foes' danger marks on a grid of this many points each way
+LINES = {
+    'frost': {'look': 'mutation_frost', 'element': 'Frost', 'kind': 'sector', 'part': 'fx-frost', 'what': "THE FROST'S BREATH", 'name': 'The frosts breath', 'it': 'the breath', 'id': 'e-frost'},
+    'steel': {'look': 'mutation_steel', 'element': 'Steel', 'kind': 'circle', 'part': 'fx-pulse', 'what': 'THE STEEL PULSE', 'name': 'The steel pulse', 'it': 'the pulse', 'id': 'e-pulse'},
+}
+LEVELS = {**C.LEVELS, 'LA1.1': 'Borderland Keep level 1'}
+
+
+def kept_ticks(kind):
+    """The ticks the scene lists a shape of one tick after that tick, by the scene's own names."""
+    hz = S.setting('sim_step_hz')
+    if kind == 'circle':
+        src = (ROOT / 'src/scenes/level/standin-style.ts').read_text()
+        at = src.index('export const LIFE_S = {')
+        m = re.search(r'\bburst:\s*([0-9.]+)\s*,', src[at:src.index('}', at)])
+        name = 'standin-style.ts LIFE_S.burst'
+    else:
+        m = re.search(r'export const SHAPE_KEPT_S = ([0-9.]+);', (ROOT / 'src/scenes/level/kinds.ts').read_text())
+        name = 'kinds.ts SHAPE_KEPT_S'
+    if not m:
+        S.die(f'{name} is not read')
+    return round(float(m.group(1)) * hz), f'{name} {m.group(1)} s at {hz:g} steps a second'
+
+
+def in_shape(s, px, py):
+    """Whether a point lies in a shape of the contract (falcon_ride.mjs, inShape)."""
+    k = s['kind']
+    if k == 'circle':
+        return math.hypot(px - s['x'], py - s['y']) <= s['r']
+    if k == 'ring':
+        return s['rInner'] <= math.hypot(px - s['x'], py - s['y']) <= s['rOuter']
+    if k == 'sector':
+        d = math.hypot(px - s['x'], py - s['y'])
+        if d < s.get('rInner', 0) or d > s.get('rOuter', s.get('r', 0)):
+            return False
+        t = math.atan2(py - s['y'], px - s['x']) - s['dir']
+        return abs(math.atan2(math.sin(t), math.cos(t))) <= s['halfAngle']
+    if k == 'capsule':
+        dx, dy = s['x1'] - s['x0'], s['y1'] - s['y0']
+        l2 = dx * dx + dy * dy
+        u = max(0, min(1, ((px - s['x0']) * dx + (py - s['y0']) * dy) / l2)) if l2 > 0 else 0
+        return math.hypot(px - (s['x0'] + u * dx), py - (s['y0'] + u * dy)) <= s['r']
+    if k == 'box':
+        ln = math.hypot(s['hx'], s['hy'])
+        if not ln > 0:
+            return False
+        ux, uy = s['hx'] / ln, s['hy'] / ln
+        return abs((px - s['x']) * ux + (py - s['y']) * uy) <= ln and abs(-(px - s['x']) * uy + (py - s['y']) * ux) <= s['w']
+    S.die(f'a shape of the kind {k}: not read')
+
+
+def under_a_mark(sh, dangers):
+    for i in range(POINTS):
+        for j in range(POINTS):
+            x, y = sh['x'] - sh['r'] + (i + 0.5) / POINTS * 2 * sh['r'], sh['y'] - sh['r'] + (j + 0.5) / POINTS * 2 * sh['r']
+            if in_shape(sh, x, y) and any(in_shape(d['shape'], x, y) for d in dangers):
+                return True
+    return False
+
+
+def pick(a):
+    line = LINES[a.line]
+    s = json.load(open(a.scan))
+    if s.get('look') != line['look']:
+        S.die(f'{a.scan}: a scan of the look {s.get("look")}')
+    kept, kept_by = kept_ticks(line['kind'])
+    steps = {}
+    for ln in s['lines']:
+        steps.setdefault(ln['tick'], []).append(ln)
+    # a tick the gate held (a hand open) has more than one step: such a tick is not shown
+    plain = {t: v[0] for t, v in steps.items() if len(v) == 1 and v[0]['overlay'] is None and v[0]['phase'] == 'live'}
+    shapes = [(t, sh, plain[t]) for t in sorted(plain) for sh in plain[t]['shapes']]
+    counts = {'shapes': len(shapes), 'ofAnotherStage': 0, 'aHandOpenOnATickOfTheStrip': 0, 'nearTheEdge': 0, 'underADangerMark': 0, 'noBodyWithinItsReach': 0, 'anotherShapeOfTheLineOnTheStrip': 0}
+    found = []
+    for t, sh, ln in shapes:
+        if sh['kind'] != line['kind']:
+            continue
+        if ln['mutation'].get(line['element']) != a.stage:
+            counts['ofAnotherStage'] += 1
+            continue
+        ticks = list(range(t - BEFORE, t + kept + AFTER + 1))
+        if any(q not in plain for q in ticks + [t - BEFORE - 1]):
+            counts['aHandOpenOnATickOfTheStrip'] += 1
+            continue
+        if any(o['id'] != sh['id'] for q in ticks for o in plain[q]['shapes']):
+            counts['anotherShapeOfTheLineOnTheStrip'] += 1
+            continue
+        reach = sh['r'] + C.EDGE
+        if not all(abs(sh['x'] - plain[q]['view']['x']) <= plain[q]['view']['w'] / 2 - reach and abs(sh['y'] - plain[q]['view']['y']) <= plain[q]['view']['h'] / 2 - reach for q in ticks):
+            counts['nearTheEdge'] += 1
+            continue
+        if under_a_mark(sh, ln.get('dangers', [])):
+            counts['underADangerMark'] += 1
+            continue
+        if not any(g <= sh['r'] for g in sh['gaps']):
+            counts['noBodyWithinItsReach'] += 1
+            continue
+        found.append((t, sh, ticks))
+    if not found:
+        S.die(f'{a.scan}: none taken: {counts}')
+    t, sh, ticks = found[0]
+    moments = []
+    for q in ticks:
+        ln, pl = plain[q], plain[q - 1]
+        moments.append({'line': a.line, 'look': line['look'], 'stage': a.stage, 'starter': s['weapon'], 'level': s['level'], 'window': s['window'], 'seed': s['seed'], 'scan': str(a.scan), 'replay': str(a.scan).replace('.scan.json', '.json'),
+                        'tick': q, 'step': ln['step'], 'listed': q == t, 'shape': {k: sh[k] for k in ('id', 'kind', 'x', 'y', 'r', 'dir', 'halfAngle', 'from', 'until') if k in sh}, 'bodiesWithinItsReach': sum(1 for g in sh['gaps'] if g <= sh['r']),
+                        'view': ln['view'], 'knight': {'x': ln['x'], 'y': ln['y']}, 'cameraStepL': [ln['view']['x'] - pl['view']['x'], ln['view']['y'] - pl['view']['y']], 'knightStepL': [ln['x'] - pl['x'], ln['y'] - pl['y']]})
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps({'counts': counts, 'fit': len(found), 'keptTicks': kept, 'keptBy': kept_by, 'moments': moments}, indent=1) + '\n')
+    print(f'{s["level"]} {s["window"]} {line["look"]} stage {a.stage}: {counts}; {len(found)} fit; taken: shape {sh["id"]} of tick {t}, r {sh["r"]:.2f} L, {moments[0]["bodiesWithinItsReach"]} bodies within its reach; kept {kept} ticks ({kept_by})')
+    print('ticks', moments[0]['tick'], ','.join(str(m['tick']) for m in moments[1:]))
+
+
+def sheet(a):
+    folder = S.WORK / a.dir
+    book = json.load(open(folder / 'moments.json'))
+    moments = book['moments']
+    m0 = moments[0]
+    win, line = m0['window'], LINES[m0['line']]
+    stills, heads = {}, set()
+    for side in ('with', 'without'):
+        d = folder / side
+        hd = json.load(open(d / 'HEAD.json'))
+        if hd.get('trackedOrNewFilesChanged') != 0:
+            S.die(f'{d}: the tree was not clean when the stills were made')
+        heads.add(hd['commit'])
+        for fp in sorted(d.glob('FACTS-t*.json')):
+            fj = json.load(open(fp))
+            for st in fj['stills']:
+                if st['mode'] == 'painted' and st['window'] == win:
+                    stills[(side, st['tick'])] = (fj, st, f'{a.dir}/{side}')
+    if len(heads) != 1:
+        S.die(f'the stills are of more than one commit: {sorted(heads)}')
+    head_sha = heads.pop()
+    if R.git('diff', '--quiet', head_sha, '--', 'src').returncode != 0:
+        S.die(f'src/ of this tree is not that of {head_sha[:8]}')
+    sh = m0['shape']
+    cells, shown = [], {}
+    for m in moments:
+        pics, facts = {}, {}
+        for side in ('with', 'without'):
+            if (side, m['tick']) not in stills:
+                S.die(f'{a.dir}/{side}: no painted still of tick {m["tick"]}')
+            fj, st, dname = stills[(side, m['tick'])]
+            if st['counts']['standIns'] != 0:
+                S.die(f'{dname}, tick {m["tick"]}: the page drew {st["counts"]["standIns"]} kinds as stand-ins: the still is not the game\'s look')
+            if fj.get('replay') != m['replay'] or not str(fj['rideAs'].get(win, '')).startswith('as recorded'):
+                S.die(f'{dname}: the still is not of the replay {m["replay"]} as it was recorded')
+            muted = (st.get('mutedShapes') or {}).get('looks') or []
+            if (side == 'without') != (muted == [line['look']]):
+                S.die(f'{dname}, tick {m["tick"]}: the muted looks are {muted}')
+            if st.get('share') not in (None, 0):
+                S.die(f'{dname}, tick {m["tick"]}: the still is drawn at the share {st.get("share")} of its tick, not at its start')
+            facts[side] = st
+            pics[side] = np.asarray(Image.open(ROOT / st['file']).convert('RGB')).astype(np.int16)
+        st = facts['with']
+        k, v = st['pxPerL'], m['view']
+        if abs(k - facts['without']['pxPerL']) > 1e-9 or abs(k - st['width'] / v['w']) > 0.01:
+            S.die(f'tick {m["tick"]}: the pair is not of one view, or not of the scan\'s')
+        place = lambda x, y: ((x - v['x'] + v['w'] / 2) * k, (y - v['y'] + v['h'] / 2) * k)   # noqa: E731
+        # what the rules state is drawn through the view of the step before (the share 0)
+        drawn = lambda x, y: ((x - (v['x'] - m['cameraStepL'][0]) + v['w'] / 2) * k, (y - (v['y'] - m['cameraStepL'][1]) + v['h'] / 2) * k)   # noqa: E731
+        kx, ky = place(m['knight']['x'], m['knight']['y'])
+        at = st.get('riderAt')
+        if at is not None:
+            if math.hypot(at['px'] - kx, at['py'] - ky) > C.NEAR:
+                S.die(f'tick {m["tick"]}: the knight stands at {at["px"]:.1f}, {at["py"]:.1f} px by the still\'s record and {kx:.1f}, {ky:.1f} by the scan: not one ride')
+        elif math.hypot(st['knight'][0]['px'] - kx, st['knight'][0]['py'] - ky) > C.PICTURE:
+            S.die(f'tick {m["tick"]}: the knight\'s picture stands {st["knight"][0]["px"]}, {st["knight"][0]["py"]} px and the scan puts him at {kx:.1f}, {ky:.1f}: not one ride')
+        gx, gy = drawn(sh['x'], sh['y'])
+        # the knight's ground point as drawn at the share 0: where he stood a step before, through the view of the step before
+        nx, ny = drawn(m['knight']['x'] - m['knightStepL'][0], m['knight']['y'] - m['knightStepL'][1])
+        wi, wo = pics['with'], pics['without']
+        h, w = wi.shape[:2]
+        yy, xx = np.mgrid[0:h, 0:w]
+        px, py = xx + 0.5, yy + 0.5
+        far = np.hypot(px - gx, py - gy)
+        inside = far <= sh['r'] * k + ROOM
+        if sh['kind'] == 'sector':
+            # the cone, ROOM wider each way: a point is in it where it lies within ROOM of a point of the cone
+            t = np.arctan2(py - gy, px - gx) - sh['dir']
+            t = np.abs(np.arctan2(np.sin(t), np.cos(t)))
+            inside &= (t <= sh['halfAngle']) | (far * np.sin(np.minimum(t - sh['halfAngle'], math.pi / 2)) <= ROOM)
+        half = math.ceil(sh['r'] * k) + PAD
+        cut = (round(gx) - half, round(gy) - half, round(gx) + half, round(gy) + half)
+        if cut[0] < 0 or cut[1] < 0 or cut[2] > w or cut[3] > h:
+            S.die(f'tick {m["tick"]}: the cut runs past the window')
+        in_cut = np.zeros((h, w), bool)
+        in_cut[cut[1]:cut[3], cut[0]:cut[2]] = True
+        d = np.abs(wi - wo).max(axis=2)
+        if (d[~in_cut] > 0).any():
+            S.die(f'tick {m["tick"]}: {int((d[~in_cut] > 0).sum())} px differ outside the cut: the leaf would not show the whole of the look')
+        if m['listed'] and not (d > 0).any():
+            S.die(f'tick {m["tick"]}: the rules list the shape and the still equals its twin pixel for pixel')
+        seen = d > C.SEEN
+        c = {'tick': m['tick'], 'listedByTheRules': m['listed'], 'shareOfTheTickDrawnAt': 0, 'statedPlaceDrawnAtPx': [round(gx, 1), round(gy, 1)], 'pxPerL': k, 'statedReachPx': round(sh['r'] * k, 1),
+             'pxThatDifferAtAll': int((d > 0).sum()), 'pxSeen': int(seen.sum()), 'pxSeenInsideTheStatedShape': int((seen & inside).sum()), 'sumOfChange': int(d[seen].sum()), 'greatestChangeOf255': int(d.max()),
+             'cameraStepPx': [round(m['cameraStepL'][0] * k, 1), round(m['cameraStepL'][1] * k, 1)], 'knightStepPx': [round(m['knightStepL'][0] * k, 1), round(m['knightStepL'][1] * k, 1)],
+             'theKnightsGroundPointFromTheStatedPlacePx': [round(nx - gx, 1), round(ny - gy, 1)]}
+        if seen.any():
+            wsum = d[seen].sum()
+            c['farthestSeenPxAsAShareOfTheStatedReach'] = round(float(far[seen].max() / (sh['r'] * k)), 3)
+            c['shareOfTheSeenPxInsideTheStatedShape'] = round(c['pxSeenInsideTheStatedShape'] / c['pxSeen'], 3)
+            c['middleOfTheChangeFromTheStatedPlacePx'] = [round(float((d[seen] * px[seen]).sum() / wsum - gx), 1), round(float((d[seen] * py[seen]).sum() / wsum - gy), 1)]
+        cells.append(c)
+        crop = lambda arr: arr[cut[1]:cut[3], cut[0]:cut[2]]   # noqa: E731
+        # the stated shape's edge, one pixel wide, for the row of where the two differ
+        edge = inside & ~(np.roll(inside, 1, 0) & np.roll(inside, -1, 0) & np.roll(inside, 1, 1) & np.roll(inside, -1, 1))
+        mark = np.where(seen & inside, 255, np.where(seen, 170, np.where(d > 0, 80, 0))).astype(np.uint8)
+        mark = np.where(crop(edge) & (crop(mark) == 0), 120, crop(mark)).astype(np.uint8)
+        shown[m['tick']] = (crop(wi).astype(np.uint8), crop(wo).astype(np.uint8), mark[:, :, None].repeat(3, axis=2))
+
+    def close(tick, i, times):
+        c = shown[tick][i]
+        return c if times == 1 else np.repeat(np.repeat(c, times, axis=0), times, axis=1)
+
+    ticks = [c['tick'] for c in cells]
+    by = {c['tick']: c for c in cells}
+    seen_on = [c for c in cells if c['pxSeen'] > 0]
+    differs_on = [c for c in cells if c['pxThatDifferAtAll'] > 0]
+    if not seen_on:
+        S.die('no pixel is seen on any tick')
+    if by[ticks[-1]]['pxThatDifferAtAll'] != 0:
+        S.die(f'the last tick shown ({ticks[-1]}) still differs from its twin: the strip does not hold the look\'s end')
+    first = next(c['tick'] for c in cells if c['listedByTheRules'])
+    for c in differs_on:
+        S.differ([('with', close(c['tick'], 0, 1)), ('without', close(c['tick'], 1, 1))], f'tick {c["tick"]}, with and without')
+    least = S.differ([(str(c['tick']), close(c['tick'], 0, 1)) for c in differs_on], 'the cuts with the look') if len(differs_on) > 1 else None
+    most = max(c['sumOfChange'] for c in cells)
+    for c in cells:
+        c['shareOfTheStrongestTick'] = round(c['sumOfChange'] / most, 3)
+    made = R.made_when(head_sha)
+    run = [c['tick'] for c in differs_on]
+    one_run = run == list(range(run[0], run[-1] + 1))
+    word = lambda c: f'tick {c["tick"]}' + (': the rules\' one tick' if c['listedByTheRules'] else (': before' if c['tick'] < first else f': {c["tick"] - first} after'))   # noqa: E731
+    note = lambda c: (f'{c["pxSeen"]} px seen, {c["shareOfTheStrongestTick"] * 100:.0f} of 100 of the strongest tick, the greatest change {c["greatestChangeOf255"]} of 255'   # noqa: E731
+                      + (f'; reach {c["farthestSeenPxAsAShareOfTheStatedReach"] * 100:.0f} of 100 of the stated; {c["shareOfTheSeenPxInsideTheStatedShape"] * 100:.0f} of 100 inside the stated shape' if c['pxSeen'] else ''))
+    bands = [ticks[i:i + PER] for i in range(0, len(ticks), PER)]
+    side = shown[ticks[0]][0].shape[0]
+    rows = []
+    if len(bands) == 1:
+        rows.append((f'WHAT A PLAYER SEES, the window\'s own size (100 percent), {side}x{side} px about the place the rules state for {line["it"]}, every tick. THE GAME AS IT IS.', [(word(by[t]), close(t, 0, 1)) for t in ticks]))
+    for n, band in enumerate(bands):
+        of = '' if len(bands) == 1 else f' Ticks {band[0]} to {band[-1]}.'
+        rows.append((f'{"THE SAME" if len(bands) == 1 else "WHAT A PLAYER SEES"}, {TIMES} times the window\'s size, NOT smoothed. WITH the look.{of}' + ('' if len(bands) == 1 else ' THE GAME AS IT IS.'), [((word(by[t]) + '; ' if len(bands) > 1 else '') + note(by[t]), close(t, 0, TIMES)) for t in band]))
+        rows.append((f'THE SAME, WITHOUT (the dev page paints the shapes of the look `{line["look"]}` by nothing).{of}', [(f'tick {t}', close(t, 1, TIMES)) for t in band]))
+        rows.append((f'WHERE THE TWO DIFFER, {TIMES} times: white = changed by more than {C.SEEN} of 255 inside the shape the rules state; pale grey = so changed outside it; dark grey = changed by less; the thin line = the edge of the stated shape; black = equal.{of}',
+                     [(f'tick {t}; {by[t]["pxThatDifferAtAll"]} px differ at all', close(t, 2, TIMES)) for t in band]))
+    shape_word = (f'a sector at the knight, {sh["r"]:.2f} L long, {math.degrees(2 * sh["halfAngle"]):.0f} degrees wide' if sh['kind'] == 'sector' else f'a circle at the knight, {sh["r"]:.2f} L in radius')
+    ints = lambda key: ', '.join(str(c[key]) for c in differs_on)   # noqa: E731
+    head = [
+        f'WHAT IT IS: a line of the mount\'s mutations, the look `{line["look"]}`, at the stage {m0["stage"]} of the mount. The rules lay its shape for ONE tick ({shape_word}, by the scan of the ride: the rules\' own) and the scene lists it on '
+        f'for {book["keptTicks"]} ticks ({book["keptBy"]}). Here ONE of them, every tick: {BEFORE} before, its tick ({first}), the ticks after to {ticks[-1]}. '
+        f'{LEVELS.get(m0["level"], m0["level"])}, {C.WINDOWS[win]}; the ride: the real rules, the riders\' own rider with the weapon `{m0["starter"]}` as his starter, kept alive by the contract\'s switch of a test, seed {m0["seed"]}; NOT a stored ride. '
+        f'Of the ride\'s {book["counts"]["shapes"]} shapes of the line {book["fit"]} fit (this stage, a body within its reach, no foe\'s danger mark over it, whole in the view, no hand open); taken: the earliest. '
+        f'The stills: the effects\' dev page playing that replay as recorded, of {head_sha[:8]} over main {a.main[:8]} (made {made}); the twin is the same tick with the look\'s shapes painted by nothing. Stills, no film; the other windows are NOT on this leaf.',
+        'A STILL OF THIS PAGE IS DRAWN AT THE TICK\'S START (the share 0 of the tick, by the stills\' own facts): what moves, the knight and the camera too, stands where it stood a step before; a place the rules state is taken through the view of the step before. '
+        f'On the rules\' tick the knight\'s ground point so drawn stands {by[first]["theKnightsGroundPointFromTheStatedPlacePx"][0]:+.1f}, {by[first]["theKnightsGroundPointFromTheStatedPlacePx"][1]:+.1f} px from the stated place (his step of that tick; in the game at most that, for the frames of one tick).',
+        f'MEASURED on the stills themselves (read back from the drawn picture, not from the state). A pixel is SEEN where the still differs from its twin by more than {C.SEEN} of 255. The two differ on {len(differs_on)} ticks ({run[0]} to {run[-1]}'
+        f'{", ONE RUN" if one_run else ", NOT one run"}) and are equal pixel for pixel on the others; no pixel differs outside the cut on any tick. Tick by tick over that run: seen pixels ' + ints('pxSeen')
+        + '; THE STRENGTH (their sum of change as a share of the strongest tick): ' + ', '.join(f'{c["shareOfTheStrongestTick"] * 100:.0f}' for c in differs_on) + ' of 100; the greatest change of 255: ' + ints('greatestChangeOf255')
+        + f'. THE REACH (the farthest seen pixel from the stated place, as a share of the stated reach, {by[first]["statedReachPx"]:g} px): ' + ', '.join(f'{c["farthestSeenPxAsAShareOfTheStatedReach"] * 100:.0f}' for c in seen_on)
+        + ' of 100. The share of the seen pixels inside the stated shape: ' + ', '.join(f'{c["shareOfTheSeenPxInsideTheStatedShape"] * 100:.0f}' for c in seen_on)
+        + ' of 100. THE PLACE (the middle of the change from the stated place, px across and down): ' + '; '.join(f'{c["middleOfTheChangeFromTheStatedPlacePx"][0]:+.1f}, {c["middleOfTheChangeFromTheStatedPlacePx"][1]:+.1f}' for c in seen_on)
+        + '; the knight\'s drawn ground point from it: ' + '; '.join(f'{c["theKnightsGroundPointFromTheStatedPlacePx"][0]:+.1f}, {c["theKnightsGroundPointFromTheStatedPlacePx"][1]:+.1f}' for c in seen_on) + '. '
+        + (f'No two cuts with the look are equal (the least pair by {least} px).' if least is not None else ''),
+        S.LINE, R.GUARD]
+    title = f'DUSK KNIGHT. {line["what"]}, EVERY TICK OF ONE. a working look, the game as it is (O1147)'
+    if ImageDraw.Draw(Image.new('RGB', (8, 8))).textlength(title, font=S.label_font(21, True)) > C.im_width(rows) - 44:
+        S.die('the title runs past the leaf')
+    im = S.build_sheet(title, head, rows, ['WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number): ' + a.faults])
+    S.OUT = folder / 'leaves' if a.look else ROOT / 'assets-src' / line['part'] / 'proof'
+    S.OUT.mkdir(parents=True, exist_ok=True)
+    name, size = S.save(im, f'Dusk Knight - {line["name"]} at stage {m0["stage"]}, every tick of one from {ticks[0]}, with and without, {LEVELS.get(m0["level"], m0["level"]).split(" (")[0]}, {C.WINDOWS[win]}, the page of {head_sha[:8]} - main {a.main[:8]}')
+    out = {'main': a.main, 'page': head_sha, 'made': made, 'picks': {'BEFORE': BEFORE, 'AFTER': AFTER, 'PAD': PAD, 'TIMES': TIMES, 'PER': PER, 'ROOM': ROOM, 'POINTS': POINTS, 'SEEN': C.SEEN, 'EDGE': C.EDGE},
+           'ride': {k: book[k] for k in ('counts', 'fit', 'keptTicks', 'keptBy')}, 'moments': moments, 'cells': cells, 'theTwoDifferOnTicks': run, 'oneRun': one_run, 'leastPxBetweenTwoCutsWith': least,
+           'leaf': {'file': name, 'bytes': size}, 'faults': a.faults}
+    if not a.look:
+        path = S.OUT / f'{line["id"]}-strip-stage-{m0["stage"]}-{win}-{head_sha[:8]}.measures.json'
+        if path.exists():
+            S.die(f'{path} stands: a record of a leaf is not written over')
+        path.write_text(json.dumps(out, indent=1) + '\n')
+    for c in cells:
+        print(c['tick'], c['listedByTheRules'], c['pxThatDifferAtAll'], c['pxSeen'], c['shareOfTheStrongestTick'], c['greatestChangeOf255'], c.get('farthestSeenPxAsAShareOfTheStatedReach'), c.get('shareOfTheSeenPxInsideTheStatedShape'),
+              c.get('middleOfTheChangeFromTheStatedPlacePx'), c['theKnightsGroundPointFromTheStatedPlacePx'])
+    print(json.dumps(out['leaf']))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    p = sub.add_parser('pick')
+    p.add_argument('scan')
+    p.add_argument('--line', required=True, choices=sorted(LINES))
+    p.add_argument('--stage', type=int, default=1)
+    p.add_argument('--out', required=True)
+    s = sub.add_parser('sheet')
+    s.add_argument('--dir', required=True)
+    s.add_argument('--main', required=True)
+    s.add_argument('--look', action='store_true')
+    s.add_argument('--faults', default='NOT YET LOOKED AT.')
+    a = ap.parse_args()
+    if a.cmd == 'pick':
+        pick(a)
+    else:
+        sheet(a)
+
+
+if __name__ == '__main__':
+    main()
