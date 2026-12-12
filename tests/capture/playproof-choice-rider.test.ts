@@ -38,6 +38,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { CHEST_CHOICES, liveRiderEntry, riderDir, riderStartOf } from '../../tools/playproof.mjs';
 import * as bots from '../../bots/index';
 import { fusions, settingNumber } from '../../src/data/index';
