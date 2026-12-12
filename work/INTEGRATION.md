@@ -3737,3 +3737,22 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - MEASURED by me, 7:36 to 7:37 PM MT: the red commit over main's data, 1 failed, 5 passed, at l.106; the cure with `limits.test.ts`, 2 files, 9 passed; skips PASS.
 - HEARD from him, not run here: the four rows of `field_zoom_start_choices` each 6 of 6; tsc 0.
 - Named to the lead, 7:38 PM MT. Rows O3210, O3211, O3212 follow the same way; O3213 (run-clear) was stopped by the lead's ct98.
+
+### A Hold let go because its item is no longer legal: the event `holdReleased` (row O3218; `tests/sim/contract/hold-released.test.ts`; Dec 11, 2026, 8:24 PM MT; the lead's cch210 and ct111, an additive door under ct77)
+- THE RULING: `game-plan/GAME-PLAN-exact-rules.md` l.37, C3: "If no longer legal, release and refund the charge, show why, and draw normally." The cards' builder asked the word at 7:51 PM MT; the sound's bed is the core math builder's (the lead's ct111), who gave his yes to two lines by my hand at 8:21 PM MT.
+- THE TEST: the form alone, 3 tests: the name once in `EVENT_TYPES`; the shape whole by tsc (`item`, `charges`); stamped by the context, no key of State moved.
+- THE HEAD: `eea77edbd923911b954be86a8302a9de1d504933` on `agent/contract-hold-released`, three commits over main `c8fa7029`: `ce82a397` the red, `7e9dfffe` the cure (`src/sim/contract/events.ts`, `README.md`), `eea77edb` the sound's two lines (`tests/sound/events.ts`) and one sentence of the README.
+- RED FIRST, MEASURED: 1 failed of 3 at run time and 8 lines of tsc, all in the test's file.
+- GREEN, MEASURED, 7:56 to 8:23 PM MT: on `7e9dfffe` a near run of 226 files, 225 passed, 1 failed (tests 3,249 passed, 8 failed, 7 expected fail, 1 skipped; the 8 are `tests/sim/cards/outside-rides.test.ts`, each naming `assets-src`, which this seat does not lay; no control on main), and tsc 1 line at `tests/sound/events.ts` l.27. On `eea77edb`: tsc 0; `tests/sound/count.test.ts`, the new file and `limits.test.ts`, 3 files, 21 passed; skips PASS, 170 rows.
+- HEARD from the cards' builder, 8:19 PM MT: his cure (`5f6c8e8d` on `agent/cards-o3218`) sends the event in no case but the one the sentence names; the ten files of `tests/bots` exit 0 over `7e9dfffe` on his seat.
+- NOT HELD here: that the cards send it, when, and what the player is shown. NOT RUN: `tests/bots`, `tests/lands`, the whole npm test, the pre-push.
+
+### Three new files of floor reader 10 in the bed's folder, read against the folder's terms (rows O3245, O3265; Dec 11, 2026, 8:18 PM MT; the lead's rule (8) of pm288)
+- THE HEADS, HIS: `4d3e08e3` (`lord-death-window.measure.test.ts`, `lord-death-seen-upright.test.ts`) and `bb881ea5` (`lord-finish-rider-still.test.ts`), each over main `c8fa7029`, tests alone.
+- MEASURED, 8:17 to 8:18 PM MT: `limits.test.ts` 2 failed, 1 passed over each (the files set a limit of their own and name none of the folder's); `node tools/skips.mjs --check` RED over `4d3e08e3` (2 new without a row, l.268 and l.272 of the measure), PASS over `bb881ea5`.
+- The terms were sent to him with the cures, which are his. NOT RUN: his three files; tsc.
+
+### The arrival order under the enemies' builder's cure (row O2253; Dec 11, 2026, 7:48 PM MT; HEARD)
+- HEARD from the enemies' builder: `flanker-sides-ride.test.ts` of `8cec5c74` ridden over his `60c9dc4c` (`packSide`): 0 of 88 pairs on one half (seed 20261202), 0 of 74 (seed 20261203); the two `it.fails` red as "Expect test to fail". He turns the clause and takes its row out in the head that lands the cure.
+- THIN: his pack is the living Pack Flankers of one body and one form, so a pair that straddles a death or two forms may share a half; none did on the two seeds, which is the rides' luck and no rule held. Told to the lead at 7:48 PM MT; the clause stays as written until a ride reddens it on such a pair.
+- 8:19 PM MT: my yes to his one clash of `freeze-hold-ride.test.ts` at the join of main (clause (b): main's line whole).
