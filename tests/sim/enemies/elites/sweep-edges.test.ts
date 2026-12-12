@@ -560,6 +560,24 @@
 // `leave`, "bag.landed = [];" dropped: a group that landed is kept under the number of its cast, every read
 // of it is by the number of the cast under way or of a mark the hand still holds, `leave` ends both, and the
 // numbers only rise (`beginCard`, "bag.cast += 1").
+// THE SIXTIETH SWEEP (seed 60): five stood; one is held, at the foot of this file.
+// `groundZone`, the zone's own hazard, "own: { elite: true" with "false": the card's When, "no Solar Standard
+// zone is already planted" (l.272), is held in the hand by that word alone (`inPlay`: a thing of the card's
+// last cast that lies), beside her cooldown, which the card's end counts from the zone's end. No ride of the
+// game parts the two, STATED by reading (the cooldown is always the later) and by the probe (the same 384
+// hashes, the word itself left out of them); held on a bed whose cooldown is laid to nothing while the zone
+// lies, with a walker in her reach that the zone has no room for.
+// Four change nothing, each STATED by reading and by the probe (the same 384 hashes with each as without:
+// the plays of the fifty-ninth sweep, the knight then brought in to the body and out again).
+// `hiddenLate`, "continue;" with ";" (a mark that is no tell, one whose cast is hidden already, one spent
+// before): no mark of the data that is laid later is neutral or without a tell of its own; a cast named
+// twice is hidden once; and a mark spent before is not laid whatever the window shows, its cast holds no
+// other mark that is not spent with it, and none that asks.
+// `seedPatch`, "bag.sites.push(" with "unshift(": the list is read by `some` and `filter` alone.
+// `leastOf`, "leasts.set(card.heading, least);" dropped: a memo; the answer is read anew each time.
+// `band`, "else if (d < begin)" with "if (": where the backing off begins is never farther out than where
+// it ends (reads.ts `eliteBand`: `retreat` is the band's near edge or the card's own lesser distance; with no
+// band the two are one), so the two lines never both hold.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
@@ -6410,5 +6428,56 @@ describe('the fifty-eighth sweep: a rush a solid cut cuts no rush after it (ENEM
       expect(second.went, `${who}: the lane's whole length, after a rush that was cut`).toBeCloseTo(rush, NEAR);
       expect(second.live, `${who}: the ticks its box is live, after a rush that was cut`).toBe(whole.live);
     }
+  }, LIMIT_MS);
+});
+
+// THE SIXTIETH SWEEP (seed 60).
+
+describe('the sixtieth sweep: the Solar Standard does not begin while its zone is planted, whatever her cooldown (ENEMIES-elites.md l.272, "no Solar Standard zone is already planted"; play.ts `inPlay` reads the zone\'s own hazard as the hand\'s)', () => {
+  const STANDARD = 'Solar Standard, Sun-Priestess';
+
+  it.each([false, true])('a veteran %s: her cooldown laid to nothing on every tick of the zone and a walker in her reach that the zone has no room for, the card does not begin; on the same field with the zone over, it does', (veteran) => {
+    const n = num(STANDARD);
+    const bed = makeEliteBed(eliteOf(STANDARD), false, veteran);
+    bed.rider(n('reach_L'), 0);
+    bed.regular(half(n('reach_L')), 0);
+    const at = start(bed, STANDARD);
+    runOut(bed, at);
+    const bag = bed.bag();
+    expect(bag.card, 'the card is over').toBeLessThan(0);
+    expect(bag.zone, 'its zone is planted still').not.toBeNull();
+    const zone = { ...bag.zone! };
+    expect(bed.state.clock.tick, 'with time of the zone left').toBeLessThan(zone.until - 1);
+    // As many walkers again as the zone links come in between her and the staff: the zone has room for all but
+    // one of them (the first walker holds a link), so one stands in her reach unlinked, as the card's When asks.
+    const mid = { x: half(bed.e.pos.x + zone.x), y: half(bed.e.pos.y + zone.y) };
+    const walkers = Array.from({ length: n('targets') }, () => bed.regular(mid.x, mid.y));
+    /** The walkers in her reach that hold no link (the bed's host writes a link's end on the body it links: ./bed, Host.link). */
+    const unlinked = (): Enemy[] => walkers.filter((o) => {
+      const until = o.ai['rallyUntil'];
+      return !(typeof until === 'number' && bed.state.clock.tick < until) && Math.hypot(o.pos.x - bed.e.pos.x, o.pos.y - bed.e.pos.y) <= n('reach_L');
+    });
+    let ticks = 0;
+    const lies = loopBound(bed, 'the zone\'s end');
+    while (bed.state.clock.tick < zone.until - 1) {
+      lies();
+      // The test's own hand, as ./bed `start` lays it: the cooldown the card's end counted from the zone's end is gone.
+      bag.cds[at] = 0;
+      bed.step();
+      ticks += 1;
+      expect(bag.zone, `tick ${bed.state.clock.tick}: the zone lies`).not.toBeNull();
+      expect(unlinked().length, `tick ${bed.state.clock.tick}: a walker in her reach is unlinked`).toBeGreaterThan(0);
+      expect(bag.card, `tick ${bed.state.clock.tick}: no card begins while the zone is planted`).toBeLessThan(0);
+    }
+    expect(ticks, 'ticks of the zone were ridden').toBeGreaterThan(0);
+    // The zone over: the same field and the same cooldown, and she plants the staff anew.
+    const anew = loopBound(bed, 'the card again');
+    while (bag.card !== at) {
+      anew();
+      bag.cds[at] = 0;
+      bed.step();
+    }
+    expect(bed.state.clock.tick, 'no sooner than the zone\'s end').toBeGreaterThanOrEqual(zone.until);
+    expect(bag.st, 'in its tell').toBe('tell');
   }, LIMIT_MS);
 });
