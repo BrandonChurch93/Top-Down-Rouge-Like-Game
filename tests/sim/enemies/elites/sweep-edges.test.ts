@@ -578,6 +578,29 @@
 // `keepBand`, "else if (d < begin)" with "if (": where the backing off begins is never farther out than where
 // it ends (reads.ts `eliteBand`: `retreat` is the band's near edge or the card's own lesser distance; with no
 // band the two are one), so the two lines never both hold.
+// THE SIXTY-FIRST SWEEP (seed 61): nine stood; four are held, at the foot of this file.
+// `beginAct`, "k.dy = lock.uy;" dropped: no test of this folder read the key on a lock off the x axis, where
+// it is nought with the line as without. Held on a bearing off both axes, at each act's first tick.
+// `recover`, "e.vel = { x: 0, y: 0 };" dropped, and `playOn`, a rooted rush's "k.hz = -1" with "= 1": a rush
+// that a root cuts kept the pace of its last step through its Recovery; its key named the hazard of that
+// number. Held on every card whose first act is a rush.
+// `playOn`, "fresh = bag.card;" dropped: the wider ring of the Belly Belch's When (l.185) was never asked.
+// The fourth sweep holds the When itself, handed the word; this holds that the hand hands it, on the tick the
+// Stampede's Recovery ends and on no later one.
+// Five change nothing, each STATED by reading and by a probe.
+// `askedOf`, "out.push(" with "unshift(": the order of the shapes asked of the way out. The hand reads of the
+// answer whether there is one, no more (../../../../src/sim/enemies/index.ts `askWay`). Probed at the rider's
+// own reader (../../../../src/sim/rider/way-out.ts `wayOut`) with each list of two shapes or more that the
+// plays ask, in both orders, the knight laid on a grid about his place: the same answer, a way or none, on
+// each; the PLACE it names is another by the order on some, and no line of this hand reads the place.
+// `shatter`, "e.vel = { x: 0, y: 0 };" dropped: a staff breaks in its tell alone, of a card with no rush, and
+// `beginAct` laid the pace to nought (probed: nought already on each reach of the folder's tests).
+// `boxRound`, the minus of "(-s.hy / len) * s.w" dropped: the number is read under Math.abs alone.
+// `playOn`, the pivot's "seedPools(...)" dropped: the one card that leaves pools (the Acid Stampede) has one
+// act, plain and veteran, so no pivot is its (probed: no card with pools on any reach of the folder's tests).
+// `tick`, the "continue;" of a shot its wall ended, with ";": the shot is spent on that line, and its shape
+// is then moved a tick on; a spent hazard is out of the list at the tick's end (the module's clean-up; ./bed
+// the same) and no reader between reads a spent one's shape.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
@@ -587,7 +610,7 @@ import type { Barrier, BossFight, DataId, Enemy, EnemyHit, Hazard, Solid, Vec } 
 import { births, eliteBand, eliteCards, eliteGait, eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, Lock, Look } from '../../../../src/sim/enemies/elites/index';
 import { rect } from '../../../../src/sim/enemies/elites/cards';
-import { beatsOf, half, loopBound, makeEliteBed, NEVER, PLAYS, runOut, start } from './bed';
+import { beatsOf, half, loopBound, makeEliteBed, NEVER, PLAYS, runOut, start, stepWhile } from './bed';
 import type { EliteBed } from './bed';
 
 /** A test of this file reads the data's views through a bed: the rule's least for one that reads a carried file. */
@@ -6479,5 +6502,150 @@ describe('the sixtieth sweep: the Solar Standard does not begin while its zone i
     }
     expect(bed.state.clock.tick, 'no sooner than the zone\'s end').toBeGreaterThanOrEqual(zone.until);
     expect(bag.st, 'in its tell').toBe('tell');
+  }, LIMIT_MS);
+});
+
+// THE SIXTY-FIRST SWEEP (seed 61).
+
+describe('the sixty-first sweep: the keys bear the lock of each act on a bearing off both axes (../../../../src/sim/enemies/frame.ts CardKeys: "the locked bearing (dx, dy), the facing (fx, fy: a unit vector ...)"; play.ts `beginAct`)', () => {
+  it.each([false, true])('a veteran %s: every play, the knight turned onto a bearing off both axes: at the first tick of each act the keys bear its lock, x and y', (veteran) => {
+    // The turn of the plays' own places (./bed PLAYS lays each along the x axis): onto a bearing of the
+    // test's own, one across and two up, nearer the y axis than the x (a card that keeps to the four axes,
+    // the Judicator's March, begins there and locks along y).
+    const o = { x: 1, y: 2 };
+    const u = { x: o.x / Math.hypot(o.x, o.y), y: o.y / Math.hypot(o.x, o.y) };
+    let acts = 0;
+    for (const play of PLAYS) {
+      const n = num(play.heading);
+      const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+      const flat = play.rider(n);
+      bed.rider(flat.x * u.x - flat.y * u.y, flat.x * u.y + flat.y * u.x);
+      play.setup?.(bed, n);
+      start(bed, play.heading);
+      const bag = bed.bag();
+      let was = '';
+      const turn = loopBound(bed, play.heading);
+      while (bag.card >= 0) {
+        const now = `${bag.card} ${bag.act}`;
+        if (now !== was && bag.st === 'tell') {
+          was = now;
+          const who = `${play.heading}, card ${bag.card}, act ${bag.act}`;
+          expect(bag.lock, `${who}: a lock`).not.toBeNull();
+          const lock = bag.lock!;
+          expect(Math.abs(lock.uy), `${who}: the lock is not along the x axis`).toBeGreaterThan(0);
+          const k = bed.keys();
+          expect(k.dx, `${who}: the locked bearing, x`).toBeCloseTo(lock.ux, NEAR);
+          expect(k.dy, `${who}: the locked bearing, y`).toBeCloseTo(lock.uy, NEAR);
+          expect(k.fx, `${who}: the facing, x`).toBeCloseTo(lock.ux, NEAR);
+          expect(k.fy, `${who}: the facing, y`).toBeCloseTo(lock.uy, NEAR);
+          acts += 1;
+        }
+        turn();
+        bed.step();
+      }
+    }
+    expect(acts, 'an act of every play at the least').toBeGreaterThanOrEqual(PLAYS.length);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-first sweep: a rush that a root cuts (ENEMIES-elites.md l.20, "rooting a travelling strike halts the body in place, clears the unreached mark immediately, and ends into Recovery"; play.ts `playOn`, `recover`)', () => {
+  /** Every play whose first act is a rush, rooted on the first tick of its strike: what stood before the root and after it. */
+  const cut = (veteran: boolean): { who: string; before: { pace: number; hz: number }; after: { st: string; vel: Vec; hz: number; through: Vec[] } }[] => {
+    const out: ReturnType<typeof cut> = [];
+    for (const play of PLAYS) {
+      const n = num(play.heading);
+      const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+      const spot = play.rider(n);
+      bed.rider(spot.x, spot.y);
+      play.setup?.(bed, n);
+      const card = bed.cards[start(bed, play.heading)]!;
+      if (!(card.acts[0]!.rush > 0)) continue;
+      const bag = bed.bag();
+      stepWhile(bed, () => bed.keys().st !== 'strike', () => bed.step(), `${play.heading}: its strike`);
+      const before = { pace: Math.hypot(bed.e.vel.x, bed.e.vel.y), hz: bed.keys().hz };
+      bed.e.status['rootUntil'] = bed.state.clock.tick + card.acts[bag.act]!.strike;
+      bed.step();
+      const after = { st: bed.keys().st as string, vel: { ...bed.e.vel }, hz: bed.keys().hz, through: [] as Vec[] };
+      // Through the Recovery: the pace of each tick of it.
+      const turn = loopBound(bed, `${play.heading}: its Recovery`);
+      while (bag.card >= 0 && bed.keys().st === 'recover') {
+        turn();
+        bed.step();
+        after.through.push({ ...bed.e.vel });
+      }
+      out.push({ who: `${play.heading}${veteran ? ', veteran' : ''}`, before, after });
+    }
+    return out;
+  };
+
+  it.each([false, true])('a veteran %s: the body bears no pace from the tick of the root, through its Recovery (CONTRACT, `Enemy.vel`: what it moved this tick, over the tick)', (veteran) => {
+    const rows = cut(veteran);
+    expect(rows.length, 'cards whose first act is a rush').toBeGreaterThan(0);
+    for (const r of rows) {
+      expect(r.before.pace, `${r.who}: the rush bore it on the strike's first tick`).toBeGreaterThan(0);
+      expect(r.after.st, `${r.who}: into Recovery on the tick of the root`).toBe('recover');
+      expect(r.after.vel, `${r.who}: no pace on the tick of the root`).toEqual({ x: 0, y: 0 });
+      expect(r.after.through.length, `${r.who}: ticks of its Recovery`).toBeGreaterThan(0);
+      for (const v of r.after.through) expect(v, `${r.who}: no pace through its Recovery`).toEqual({ x: 0, y: 0 });
+    }
+  }, LIMIT_MS);
+
+  it.each([false, true])('a veteran %s: the key of its first hazard names none from the tick of the root (../../../../src/sim/enemies/frame.ts CardKeys: "`hz`, the id of the first hazard of the attack under way or -1")', (veteran) => {
+    const rows = cut(veteran);
+    expect(rows.length, 'cards whose first act is a rush').toBeGreaterThan(0);
+    for (const r of rows) {
+      expect(r.after.st, `${r.who}: into Recovery on the tick of the root`).toBe('recover');
+      expect(r.after.hz, `${r.who}: the key names no hazard`).toBe(-1);
+    }
+  }, LIMIT_MS);
+});
+
+describe('the sixty-first sweep: the hand hands the Belly Belch the card whose Recovery ended on this tick (ENEMIES-elites.md l.185, "Rider remains within 2.10 L after Acid Stampede Recovery or closes inside 1.80 L while Stampede is on cooldown"; play.ts `playOn`)', () => {
+  const STAMPEDE = 'Acid Stampede, Bile-Belly Troll';
+  const BELCH = 'Belly Belch, Bile-Belly Troll';
+  /** The Stampede played out with the Belch ready; through its Recovery the knight stands `far` from the body. Returns the bed on the tick that Recovery ended. */
+  const ended = (veteran: boolean, far: number): { bed: EliteBed; belch: number; until: number } => {
+    const bed = makeEliteBed(eliteOf(STAMPEDE), false, veteran);
+    const spot = PLAYS.find((p) => p.heading === STAMPEDE)!.rider(num(STAMPEDE));
+    bed.rider(spot.x, spot.y);
+    const at = start(bed, STAMPEDE);
+    const belch = bed.cards.findIndex((c) => c.heading === BELCH);
+    expect(belch, 'the hand holds the Belch').toBeGreaterThanOrEqual(0);
+    const bag = bed.bag();
+    bag.cds[belch] = 0;
+    let until = -1;
+    const turn = loopBound(bed, STAMPEDE);
+    while (bag.card === at) {
+      turn();
+      if (bag.st === 'recover') {
+        until = bag.until;
+        bed.rider(bed.e.pos.x + far, bed.e.pos.y);
+      }
+      bed.step();
+    }
+    expect(until, 'the Stampede came to its Recovery').toBeGreaterThanOrEqual(0);
+    expect(bed.state.clock.tick, 'the tick its Recovery ended').toBe(until);
+    return { bed, belch, until };
+  };
+
+  it.each([false, true])('a veteran %s: the knight between the two rings as the Stampede\'s Recovery ends: the Belch begins on that tick; brought there a tick later, it does not, and inside the nearer ring it does', (veteran) => {
+    const n = num(BELCH);
+    expect(n('near_L'), 'the nearer ring lies inside the wider').toBeLessThan(n('range_L'));
+    const between = half(n('near_L') + n('range_L'));
+    // Between the rings on the tick the Recovery ends.
+    const on = ended(veteran, between);
+    expect(on.bed.bag().card, 'the Belch begins on the tick the Stampede\'s Recovery ends').toBe(on.belch);
+    expect(on.bed.bag().st, 'in its tell').toBe('tell');
+    // Past the wider ring on that tick, and between the rings on the next: the wider ring is asked no more.
+    const late = ended(veteran, n('range_L') + n('range_L'));
+    const bag = late.bed.bag();
+    expect(bag.card, 'no card begins with the knight past the wider ring').toBeLessThan(0);
+    late.bed.rider(late.bed.e.pos.x + between, late.bed.e.pos.y);
+    late.bed.step();
+    expect(Math.hypot(late.bed.state.rider.pos.x - late.bed.e.pos.x, late.bed.state.rider.pos.y - late.bed.e.pos.y), 'the knight lies between the rings still').toBeGreaterThan(n('near_L'));
+    expect(bag.card, 'a tick after the Recovery\'s end, between the rings: no Belch').toBeLessThan(0);
+    late.bed.rider(late.bed.e.pos.x + half(n('near_L')), late.bed.e.pos.y);
+    late.bed.step();
+    expect(bag.card, 'inside the nearer ring, on any tick: the Belch').toBe(late.belch);
   }, LIMIT_MS);
 });
