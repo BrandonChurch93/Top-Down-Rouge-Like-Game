@@ -78,7 +78,7 @@ import type { SettingName } from '../../../src/data/index';
 import { runnerKit, runnerOwn } from '../../../src/sim/boss/runner';
 import { SAND_PLUNGE_BREACH } from '../../../src/sim/boss/runner-la4';
 import { STEER_GRID, ticksOf } from '../../../src/sim/contract/index';
-import type { InputBody, LevelId, State } from '../../../src/sim/contract/index';
+import type { InputBody, LevelId, Modules, State } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
 import type { BedRider } from '../integration/bed';
@@ -266,11 +266,25 @@ function ride(where: Where, seed: number, way: Way, hand: boolean): Seen {
   return got;
 }
 
+/**
+ * One ride, with the field's `place` set back when it is over. buildModules hands every sim the SAME module
+ * objects (src/sim/index.ts), so a tap laid over `place` and left there would stand under the next ride's tap
+ * (the boss builder's line of Dec 11, 2026, 10:13 PM MT; the keeper's row O3282): each ride takes its own tap off.
+ */
 function rideOnce(where: Where, seed: number, way: Way, hand: boolean): Seen {
+  const modules = buildModules();
+  const place = modules.field.place;
+  try {
+    return rideTapped(where, seed, way, hand, modules);
+  } finally {
+    modules.field.place = place;
+  }
+}
+
+function rideTapped(where: Where, seed: number, way: Way, hand: boolean, modules: Modules): Seen {
   const tag = `${where.level} fight ${where.fight}, seed ${seed}, ${way}${hand ? ', the hand' : ''}`;
   const line = LINES.find((l) => l.land === where.land)!;
   const row = data.level(where.level);
-  const modules = buildModules();
   // THE TAP on the real field's `place`: every call goes through untouched; each coin of a step is written down.
   let laid: { line: string; gold: number }[] = [];
   const place = modules.field.place;

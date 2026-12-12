@@ -101,6 +101,149 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 16: 40 CHANGES, 35 CAUGHT (34 BY THE TOOL, 1 BY A SWEEP TEST THE TOOL'S LIST LACKED), 5 STOOD: 2 EQUALITIES, 2 CHANGE NOTHING BY READING, 1 PROBED WITH A TEST OWED (THE WALL'S HOLD OF A RIDE, ALONG X); THE TOOL'S LIST SET RIGHT; TWO RUNNER TESTS TAKE THEIR TAP OFF (O3282) (the lead's br192, br184 and br206, Dec 11, 2026; written 11:03 PM MT, Dec 11, 2026)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 101 files in this
+sweep; list 2, 262 files. NOT RUN under a change: the slowest files of the folder and every test outside
+`tests/sim/boss`.
+
+A FAULT OF MY TOOL, FOUND AND SET RIGHT: LIST 1 LACKED FIVE OF MY OWN SWEEP FILES since the sweeps that
+laid them (`giant-sweep-open-word`, `giant-sweep-round-capsule` of sweep 7; `giant-sweep-wall-turn` of
+sweep 8; `giant-sweep-fan-tip`, `giant-sweep-gait-table` of sweep 9; in neither list, by a script over
+the twenty-one). So from sweep 8 on a change that only one of the five catches was written STOOD by the
+tool. What kept the records right: every row that stood was laid again against ALL the sweep files
+(`recheck*.py`) before its verdict was written, sweep by sweep. That is how it was found: sweep 16's
+l.947 came back RED from the recheck (below). MEASURED AGAIN for this record, alone, 10:44:01 to
+10:56:27 PM MT: all 89 rows the tool has written STOOD in the sixteen sweeps laid again exactly as the
+tool laid them against the twenty-one sweep files: 37 RED, 52 green, and for every row the same verdict
+as the rechecks made sweep by sweep (the two lists compared by diff: no line differs); the three files
+back by cmp. The five files are in list 1 now (106 files). No count of an earlier record changes.
+THE OLD WEAK SIDE, SHOWN ONCE (sweep 7's words: "With `--bail=1` the catching test of list 2 is not
+kept"): the tool's row writes "(file failed)" beside the first file it finds failed in what vitest
+kept, and that file is not always the one that caught the change (below, l.1491). The CATCH stands; the
+NAME of a file in a `caught2` row of the tool does not, until the change is laid again without the
+bail. ONE RECORD NAMED A FILE FROM SUCH A ROW, by a search of this file: sweep 4's ("list 2: 1, l.3893,
+by `barrier-id-real-field.test.ts`"). SET RIGHT, MEASURED alone: under l.3893's change (`hole !== null`
+to `===`) that file is GREEN, 13 of 13 (10:58:57 to 10:59:06 PM MT); list 2 whole without the bail
+(10:59:10 to 11:03:03 PM MT; 262 files): one file red, `tests/sim/boss/breaker-la7.test.ts`, 7 of 40.
+The catch of sweep 4 stands; its catcher is breaker-la7.test.ts. Src back by cmp after each.
+
+SWEEP 16, MEASURED, 9:40:02 to 10:23:17 PM MT, on the tree of 076acf96: 40 changes drawn by seed 16
+(index.ts 38, kit.ts 1, beats.ts 1), each a sign not laid before of a line drawn in the first pass; BY
+THE TOOL: CAUGHT 34 (list 1: 31; list 2: 3, index.ts l.1588, l.3384, beats.ts l.94); STOOD 6, all of
+index.ts; none hung. After every change the file was put back and compared with the kept copy (cmp); at
+the end the three files the same bytes.
+BESIDE THE RUN, said as the rule asks: no test, no tsc, no build, no edit of the tree and no read of the
+three files. Mails read: the floor reader's (his B358 test), the lead's br206, the boss builder's line
+of the shared module objects, the keeper's row O3282; one line sent to the keeper. Reads of my own store
+by git under the no-fetch flag (a log of tests/lands/la4, branch --contains) and of the records. Tails
+of the sweep's log.
+
+EACH ROW READ AT ITS COLUMN BY A SCRIPT before a verdict was written. The six laid again exactly as the
+tool laid them against the twenty-one sweep files (`recheck16.py`, scratch), MEASURED alone, 10:42:03 to
+10:42:53 PM MT: 1 RED (l.947), 5 green; the files back by cmp.
+
+THE SIX THE TOOL WROTE STOOD (lines of `src/sim/boss/index.ts`, the boss builder's file, from 1):
+1. l.947, circlesCross, `if (d <= 0 || d > a.r + b.r || d < Math.abs(a.r - b.r)) return [];`, the FIRST
+   `||` to `&&`: CAUGHT, by a test this head already held: `tests/sim/boss/giant-sweep-round-capsule
+   .test.ts` (sweep 7), 1 of 2 red, "a solid as wide as the ring round the knight ... the same for the
+   circle and for the capsule of no length", `turn 0: (NaN, NaN)` (MEASURED alone, 10:43:20 PM MT, the
+   change laid on that file alone; green without). It stood in the tool only because list 1 lacked the
+   file. BEFORE that was seen I had probed it (two scratch files, clean and changed, taken out again;
+   their outputs kept in scratch and counted again by a script for this record; no test holds the
+   figures: STATED): 20,000 ring spots and 1,500 way-outs with two or three round marks and props, and
+   5,000 ring spots with a prop listed twice and 600 way-outs with a mark handed twice: no answer
+   differed. The probe had no circle laid on another's middle; the test of sweep 7 has.
+2. l.456, the ring's spots, `if (d > reach.r + EDGE || !inWalls(spot)) continue;`, `>` to `>=`: AN
+   EQUALITY: it differs only for a spot whose distance is the reach and the arithmetic's width to the
+   last bit. No test laid.
+3. l.1484, the ride to a place, `if (d <= near) return ...`, `<=` to `<`: AN EQUALITY: it differs only
+   where his distance to the place is half the clear width to the last bit. No test laid.
+4. l.2881, the start of a tell, `if (own.attack === 'warcry' && own.marks.length > 0) fight.entryMarks
+   = ...`, `>` to `>=`: CHANGES NOTHING, by reading: the first half lets only a Warcry through, and a
+   Warcry's tell writes as many marks as the kit's cap of helpers (the card's, one or more) before this
+   line (l.2740 to l.2743); no Warcry comes here with none. No test laid.
+5. l.3350, the feelers, `const y0 = boss.pos.y + ux * off;`, `+` to `-`: CHANGES NOTHING BUT WITHIN THE
+   BODY, by reading, the same fact as sweep 10's l.3349: each ray starts inside the body's own radius
+   and runs through the swept body by the same share. No test laid.
+6. l.1490, the ride to a place, the ring wall's hold of a stride, `next.x = ring.x + ((next.x - ring.x)
+   / out) * most;`, `-` to `+`: STOOD, PROBED, A TEST OWED. In every fixture scene of the lists the ring
+   lies with its middle at nothing along x, so the sign changes nothing there. PROBED with the ring
+   moved off both axes before the entry (scratch files, clean and changed, taken out again; outputs
+   kept in scratch, counted again by a script; no test holds them: STATED): 96 scenes of a round prop
+   near the wall, ring in the middle: none differs; 1,500 scenes of a round prop near the wall, ring
+   moved: 5 differ, each with the knight begun INSIDE the prop (no scene of the game); 1,429 scenes of
+   a long prop that pass the probe's own check of the knight's start, at two rings: none differs; 882
+   more at four rings: none differs. (My note when the probe ran: the hold ran in 57 scenes; not in
+   what was kept, STATED, not shown again.) So in the way-out check of a Warcry the hold decided no
+   answer I could make. WHERE IT DECIDES is another caller of the same ride: the lee of the Standing
+   Stone (`breaker-la7.ts`, `reaches`), no line of Land 1.
+   THE SISTER LINE, l.1491 (`next.y`, the same sign; caught by list 2 in sweep 7), MEASURED alone
+   10:31 to 10:36 PM MT, the change laid and list 2 run whole without the bail: 262 files, 4,950 tests,
+   1 failed: `tests/sim/boss/standing-stone-can-do.test.ts` (1 of 21: "LA7.9, fight 0 (the stronger
+   form: true), seed 20261202"); `barrier-id-real-field.test.ts`, the file the tool's row of sweep 7
+   wrote beside it, is GREEN under it (13 of 13). The catch of sweep 7 stands; its catcher is now known.
+   So: y's hold is held by one seeded ride of LA7.9 and x's hold by no test.
+   MY PICK (rule 24; a test in the boss builder's folder, mine to write): a fixture scene of the
+   Standing Stone's lee with the ring off both axes, where the wall's hold decides whether the knight
+   reaches the lee, red under l.1490's and l.1491's change each. OWED, NOT BUILT in this head; told to
+   the keeper for a row and to the boss builder in one line.
+
+SET RIGHT, of sweep 15's record, l.1460: it said "Why the lists let it stand was not read through:
+UNKNOWN", while the head's own test file (giant-sweep-sight-reach.test.ts, its opening words) said why.
+READ NOW: `giant-sweep-sight-lines.test.ts` finds the way by a search over its own grid and asks
+nothing where the search's answer turns within four of its steps either way (`SLACK_L`, `seen`); by
+the data's ride speed and step rate four steps of that grid are more than a stride (worked out by a
+script from src/data, no test holds it: STATED), and l.1460's change costs less than a stride. The
+test file's words stand; the record's UNKNOWN is taken back.
+
+THE MEND OF TWO OF MY TESTS (the boss builder's line of 10:13 PM MT; the keeper's row O3282):
+`buildModules()` (src/sim/index.ts) hands every sim the SAME module objects, so the tap my two files
+laid over `modules.field.place` stayed under the next ride's tap, one more a ride, harmless by his
+reading and slower with each. In `tests/sim/boss/runner-reach-gold-lands-ride.test.ts` and
+`tests/sim/boss/runner-escape-lands-ride.test.ts` each ride now sets the field's `place` back in a
+`finally` (the old `rideOnce` is `rideTapped`, handed the modules; the new `rideOnce` builds them,
+keeps `place`, and puts it back). No check taken away, no limit changed. MEASURED alone, 10:40:13 to
+10:41:07 PM MT: 2 files, 15 tests, 15 passed, 0 failed, 0 skipped. Row O3282 itself (which cure of the
+shared objects) is the contract's builder's; the file the keeper measured it in, tests/lands/la4, is
+Land 4's, not mine (answered to the keeper on reading it, during the sweep).
+
+THE LEAD'S br206 (10:05 PM MT), READ: the four rings of the Arbiter's Fall Back stay AS BUILT, my pick
+stands, nothing is built (the keeper's row for the sound, pm294). My ee0261e7 (O3263's reading) is LEFT
+OUT OF THE EIGHTH by the landing builder: 1,685 behind main with src, and it holds a mover by kind; it
+goes on a list when I name a head over main e6621f0f, joined by the prober's road. OWED BY ME, NOT
+BEGUN in this head: the ask to the prober (df, count-objects, the files my sparse lines take in, the
+merge-bases), then the join, the type check after it, the whole of `tests/sim/boss`, then its sha. The
+lead's word on O3263 itself is still owed by him; nothing is built of it.
+THE FLOOR READER'S c53a852dc772f53ff9745ee76979b43a1a4f1d46 (9:54 PM MT; `tests/sim/boss/breaker-drum-
+roll-end.test.ts`, B358's end, 4 of 4 by his measure, no fault found): not run by me. His question,
+STATED by him from a probe: whether two drums can roll at once, so that the first break ends the loop
+while the other rolls (the ends are said of the body, not of a drum). NOT READ by me (breaker-la8.ts):
+UNKNOWN. A row of mine to read: named to the keeper.
+
+MEASURED on this head's tree, alone: `tsc --noEmit` exit 0, no line (10:39:59 to 10:40:13 PM MT); the
+two runner files (above); the twenty-one sweep files with `giant.test.ts`, `breaker.test.ts`,
+`land-rule-ask.test.ts`, `kept-turn.test.ts`, `shared-part.test.ts`, `over.test.ts` and
+`role-hit-word.test.ts`, 28 files, 231 tests, 231 passed, 0 failed, 0 skipped (10:41:17 to 10:41:33 PM
+MT); `node tools/skips.mjs --check` exit 0 (153 rows). NOT RUN on this head: the whole of
+`tests/sim/boss` (no merge and no line of src; the head differs from 076acf96 by the mend of two test
+files and this record), the whole `npm test`, `npm run build`. `src/data/MANIFEST.json` not moved; no
+stored ride moved; no line of `src/`. Free disk: 2,984 MB.
+
+WHAT A PLAYER SEES: nothing new; tests alone.
+
+THE SIXTEEN SWEEPS TOGETHER: 646 changes; by the tool 556 caught (1 more hung, sweep 5) and 89 stood;
+of the 89: 37 held by tests (MEASURED again, above), 5 by a fact a test holds, 30 equalities and ties,
+14 change nothing by reading, 2 no line of the first land's bosses, 1 probed with its test owed
+(l.1490).
+
+WHAT IS LEFT of the second pass, by the tool's count: the Giant's set 552 changes on 223 lines
+(index.ts 535 on 215, kit.ts none, beats.ts 17 on 8); the Ogre's own 78 on 32.
+
+NEXT: the ask to the prober for the join of main under this line; sweep 17; the scene of the Standing
+Stone's lee; the one test of the pose words (O3162) once fe68830f stands in main and the lead names the
+merge (br205).
+
 ## J2: O3041, SWEEP 15, THE FIRST OF THE SECOND PASS: 40 CHANGES, 35 CAUGHT, 5 STOOD: 3 HELD NOW BY TESTS (A PLACE ON A LINE OF SIGHT REACHED BY A PART OF A STRIDE; A GIANT'S SPEED ALONG Y; A HIT OF NO AMOUNT TOLD TO NO ROLE), 2 CHANGE NOTHING BY READING; THE LANDING BUILDER'S ASK ANSWERED; THE FLOOR READER'S FINDING OF THE SPARKS READ (the lead's br192 and br184, Dec 11, 2026; written 9:39 PM MT, Dec 11, 2026, clock read)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 98 files; list 2,
