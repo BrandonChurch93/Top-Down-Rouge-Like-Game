@@ -8,6 +8,50 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 12, 2026, 4:03 AM MT. Row O3229, the body test at the final cut size, MADE AGAIN OVER MAIN e6621f0f ALONE: RED BY INTENT. Working minutes 12,619
+
+THIS LINE STAYS RED UNTIL THE SHEETS' BUILDER PACKS ANEW, AND IT LANDS ONLY UNDER HIS HEAD (the lead's pr142 (5) and pr143 (3) of Dec 12, 2026). `node pipeline/art/pack.mjs --check` is red on it for the pack `la1`: its 8 lines name the 8 `part.json` of this line and nothing else. `tests/world/bodies/danger.test.ts` is red on it: 2 failed, 3 passed. It rides in no round and no join by itself.
+
+WHY AGAIN: the lead's bod213 of 3:37 AM MT: "THE NAME THE SHEETS BUILDER JOINS CARRIES THE ROW ALONE". The first making (local `bb-o3229-red`, 60882162) stood over 19 commits of the ninth's line that are not handed in. It is pushed to no name and stays where it is.
+
+What it holds, four commits over main e6621f0fdf6f2c4562263d43346b18fddb1ead77:
+- 26fcc74e0121585f8616f8a8b885b27ebfd41ef8: RED, `tests/world/bodies/danger.test.ts`, new. 4 failed, 1 passed.
+- 724abe7e85a3c52e035ac91507477535027bd4bb: the word `"dangerTest": true` in my 8 `part.json`; the quarrel's box on 39 rows of the elite Brigand Crossbowman; `assets-src/body-common/danger-word.py`; the last step of each elite's `make.py`; 23 paths. 2 failed, 3 passed.
+- e969b2f7abcecdca26d742acdfec302926eaa876: the sheet, `assets-src/body-la1-brigand-crossbowman-elite/proof/Dusk Knight - The elite Crossbowman's quarrel boxed on his keys, main e6621f0f - 2610x2418.jpg` (875,654 bytes).
+- this record.
+
+PICKS, each with its reason:
+- Over main e6621f0f and not over my pushed 21d7e3b3. Reason: no file of the row needs one of the 19 or of 21d7e3b3; over main the name carries the row alone.
+- Six paths are not taken from the first making: `part.json` and `RECIPE.md` of the Boar Raider elite, the Gargoyle Hound elite and the Siege Sapper. Reason: main holds older pictures of the three (those of 21d7e3b3 are not on main). The three `part.json` took the word from `danger-word.py` on main's own file, the three `RECIPE.md` their section by script on main's own text. The other 17 paths by `git restore --source=f19aef683b185732c8acfb1c4e371aabb85dfedf`.
+- The cure of a frame over the line is the packer's (`game-plan/GAME-PLAN-settings.md` l.124, point (c): at the final cut size). The sheets builder's yes, Dec 12, 2:08 AM MT; his form of the word and the box, 2:26 AM MT.
+- The elite Crossbowman's boxes are the maker's own record, `assets-src/body-la1-brigand-crossbowman-elite/keys/quarrel.json` (`keys.<name>.after.box`, written by the knight painter's `quarrel.py`, which my `make.py` runs on the folder). I measure no box of my own. Reason: the lead's pr143 (3), "a part that holds such a crimson carries its box, as the knight writes it for the quarrel".
+- Each elite's `make.py` ends by running `danger-word.py` on its own part. Reason: `make.py` writes `part.json` anew from the regular's, and pr143 (3) asks that each part's own maker, run again, keeps the word.
+- The box stands right behind `"file"` on a row. Reason: `bake.py --again` adds `"of"` to a row after it, so the file is the same bytes either way.
+- The elite Crossbowman's `marks.json` is committed as the maker writes it. It parts from main's file in order only: 233 rows equal as a set.
+
+MEASURED on the tree of 724abe7e (alone, niced, under `GIT_NO_LAZY_FETCH=1`, 3:50 to 4:02 AM MT):
+- Each part's own maker run again, sha256 of every file before and after. In the tree, `make.py` then `bake.py --again`: Boar Raider elite 264 of 264 files the same bytes; Gargoyle Hound elite 274 of 274; elite Brigand Crossbowman 289 of 289; Ogre-Knight elite 278 of 288. On a copy of main's folders without `proof/`, `derive.py` then `bake.py --again`: Boar Raider 121 of 121; Gargoyle Hound 122 of 122; Ogre-Knight 146 of 146; Siege Sapper 89 of 89.
+- The Ogre-Knight elite's ten (`keys.json`, `keys/index.json`, eight files of `windup-1`) are the keeper's row O3336 and not this row: put back to HEAD on the prober's line, read equal to HEAD's blobs 10 of 10. None is in this line.
+- `danger-word.py --check`: nothing would change.
+- `tests/world/bodies/danger.test.ts`: 1 file, 2 failed, 3 passed. What stands over the line on main's committed pack, by the test: Boar Raider 20 of 23 frames, the worst 0.706 percent (hit-1); Boar Raider elite 75 of 140, 1.393 (nohead-death-1); Ogre-Knight 3 of 27, 0.163 (idle-2); Ogre-Knight elite 17 of 140, 0.418 (head-hit-2); elite Brigand Crossbowman 45 of 140, 0.404 (hit-1), a count that holds the quarrel itself since the committed pack carries no box. The Gargoyle Hound, his elite and the Siege Sapper: none.
+- `tests/world/bodies` whole on the committed pack: 130 files, 1 failed; 2 failed, 2,370 passed, 61 skipped.
+- `tests/engine-math.test.ts`, `tests/no-clock.test.ts`: 2 files, 18 passed.
+- `tsc --noEmit`: exit 0, 0 lines, at 26fcc74e; no `.ts` changed after it.
+- `node pipeline/art/pack.mjs --check`: exit 1, 49 lines, 8 of them the 8 `part.json`.
+- NOT RUN: the whole `npm test`, the build, `npm run art`. Nothing ridden on the trees of e969b2f7 and of this record (724abe7e and one picture, one `.md`).
+
+THE SHEET, what a fresh eye would fault (a tool's sheet on a flat ground, not what a player sees): on hit-2 the box holds a piece of the bow's limb beside the quarrel's head; on every boxed key the dark line round the head and a few pixels of the bow's tip lie in the box and go unmeasured; the shaft is not in the box. NOT LOOKED AT: the 18 `nohead-` rows one by one; the boxes at the game's size, which the packer makes.
+
+FOR THE SHEETS' BUILDER: the test is 26fcc74e's file (blob 988270e7, the same bytes as in the first making); the box rows are in `assets-src/body-la1-brigand-crossbowman-elite/part.json` at 724abe7e, 39 rows, files `baked/<key>.png` and `crest/nohead/<key>.png`.
+
+Takes: none. The road (the prober's lines): one fetch of 703 ids of main's tree, 3:45 AM MT, one pack of 154,506,355 bytes; `git switch -c bb-o3229-row`. API calls: 14 (the sizes of the 703).
+
+SLIPS: a mail stamped 3:47 AM beside a clock read of 3:46:12; two long prints of paths in my own tool output.
+
+OWED after it: the ninth's head (`agent/world-bodies-ninth-hold`, a hold, not handed in) changes `part.json` and `RECIPE.md` of the Boar Raider elite, the Gargoyle Hound elite and the Siege Sapper, and writes on top of this file: its join with this line will meet in those seven files; closing it is mine, by the makers.
+
+Disk 4,408 MB free at 4:03 AM.
+
 ## Dec 11, 2026, 6:54 AM MT, SCRATCH MERGE OF MAIN 567ee9a4 UNDER 8dc2e104, NEVER COMMITTED, NEVER PUSHED (the prober's yes of 6:44 AM, K1). Working minutes 11,350. Takes none.
 
 - HEADS: mine 8dc2e1042dcc107cc6f09e6afa3f65bc05b8d664; main 567ee9a466656a93f6da0c69238ac5473a6f54e5; base 2c91d46201ddb3b1a05c77c780a23c6c98a00921.

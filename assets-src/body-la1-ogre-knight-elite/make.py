@@ -23,6 +23,8 @@ The elite of a body is that body at the Elite class's drawn length (game-plan/BA
      in L at THIS size (LR323: world sizes, so a thinner share of a larger body) and flash/ the white shape;
   6. runs crest.py where crest.json stands: the head of each key cut as a layer of its own (ENEMIES-animation.md
      l.32, `plus head or crest`), into crest/, with its frames in part.json and its files in marks.json.
+  7. runs assets-src/body-common/danger-word.py on this part: the word `"dangerTest": true` in part.json and,
+     where keys/quarrel.json stands, the quarrel's box on each row that holds it (`dangerExclude`).
 A copy and not a path into the regular's folder: the sheets' packer (pipeline/art/pack.mjs) takes a frame's file
 and its `from` only from inside the part's own folder. Git keeps one blob for both.
 """
@@ -233,6 +235,15 @@ def main():
         mod = importlib.util.module_from_spec(crest)
         crest.loader.exec_module(mod)
         mod.main()
+    # THE BODY TEST'S WORD (game-plan/GAME-PLAN-settings.md, `**The danger test on bodies.**`): this script wrote
+    # part.json anew from the regular's and crest.py wrote the layers' rows, so the word `dangerTest` and, where the
+    # body holds a danger source that is ruled to stay (the quarrel: keys/quarrel.json, written above by the
+    # regular's own script), the rows' boxes are set here, last, by the one script that sets them for every body of
+    # this owner. bake.py --again, run after this script, keeps a row's words and the top of the file.
+    word = importlib.util.spec_from_file_location('danger_word', os.path.join(ROOT, 'assets-src', 'body-common', 'danger-word.py'))
+    mod = importlib.util.module_from_spec(word)
+    word.loader.exec_module(mod)
+    mod.main([NAME])
     print(f'{NAME}: {len(names)} keys at {length} L ({FEEL} l.{line}): {len(shared)} of assets-src/{regular}, {len(names) - len(shared)} its own ({", ".join(sorted(own["sheets"])) or "none"})')
 
 

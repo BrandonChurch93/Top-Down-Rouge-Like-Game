@@ -1,6 +1,7 @@
 {
   "part": "body-la1-brigand-crossbowman-elite",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 405,
     "L": 1.35,
@@ -15,6 +16,14 @@
     {
       "name": "move-1",
       "file": "baked/move-1.png",
+      "dangerExclude": [
+        [
+          591,
+          292,
+          626,
+          322
+        ]
+      ],
       "from": "original/e1_move.png",
       "of": [
         "keys/move-1.png",
@@ -24,6 +33,14 @@
     {
       "name": "move-2",
       "file": "baked/move-2.png",
+      "dangerExclude": [
+        [
+          592,
+          293,
+          626,
+          322
+        ]
+      ],
       "from": "original/e1_move.png",
       "of": [
         "keys/move-2.png",
@@ -33,6 +50,14 @@
     {
       "name": "move-3",
       "file": "baked/move-3.png",
+      "dangerExclude": [
+        [
+          585,
+          272,
+          621,
+          301
+        ]
+      ],
       "from": "original/e1_move.png",
       "of": [
         "keys/move-3.png",
@@ -42,6 +67,14 @@
     {
       "name": "move-4",
       "file": "baked/move-4.png",
+      "dangerExclude": [
+        [
+          580,
+          277,
+          618,
+          307
+        ]
+      ],
       "from": "original/e1_move.png",
       "of": [
         "keys/move-4.png",
@@ -51,6 +84,14 @@
     {
       "name": "move-5",
       "file": "baked/move-5.png",
+      "dangerExclude": [
+        [
+          594,
+          285,
+          629,
+          314
+        ]
+      ],
       "from": "original/e1_move.png",
       "of": [
         "keys/move-5.png",
@@ -60,6 +101,14 @@
     {
       "name": "move-6",
       "file": "baked/move-6.png",
+      "dangerExclude": [
+        [
+          572,
+          260,
+          607,
+          291
+        ]
+      ],
       "from": "original/e1_move.png",
       "of": [
         "keys/move-6.png",
@@ -69,6 +118,14 @@
     {
       "name": "idle-1",
       "file": "baked/idle-1.png",
+      "dangerExclude": [
+        [
+          567,
+          277,
+          599,
+          304
+        ]
+      ],
       "from": "original/e2_idlehit.png",
       "of": [
         "keys/idle-1.png",
@@ -78,6 +135,14 @@
     {
       "name": "idle-2",
       "file": "baked/idle-2.png",
+      "dangerExclude": [
+        [
+          551,
+          258,
+          585,
+          285
+        ]
+      ],
       "from": "original/e2_idlehit.png",
       "of": [
         "keys/idle-2.png",
@@ -87,6 +152,14 @@
     {
       "name": "idle-3",
       "file": "baked/idle-3.png",
+      "dangerExclude": [
+        [
+          563,
+          273,
+          599,
+          302
+        ]
+      ],
       "from": "original/e2_idlehit.png",
       "of": [
         "keys/idle-3.png",
@@ -96,6 +169,14 @@
     {
       "name": "hit-1",
       "file": "baked/hit-1.png",
+      "dangerExclude": [
+        [
+          538,
+          194,
+          575,
+          224
+        ]
+      ],
       "from": "original/e2_idlehit.png",
       "of": [
         "keys/hit-1.png",
@@ -105,6 +186,14 @@
     {
       "name": "hit-2",
       "file": "baked/hit-2.png",
+      "dangerExclude": [
+        [
+          413,
+          113,
+          442,
+          144
+        ]
+      ],
       "from": "original/e2_idlehit.png",
       "of": [
         "keys/hit-2.png",
@@ -114,6 +203,14 @@
     {
       "name": "hit-3",
       "file": "baked/hit-3.png",
+      "dangerExclude": [
+        [
+          567,
+          285,
+          601,
+          313
+        ]
+      ],
       "from": "original/e2_idlehit.png",
       "of": [
         "keys/hit-3.png",
@@ -123,6 +220,14 @@
     {
       "name": "arrival-1",
       "file": "baked/arrival-1.png",
+      "dangerExclude": [
+        [
+          569,
+          337,
+          604,
+          364
+        ]
+      ],
       "from": "original/e2_arrival.png",
       "of": [
         "keys/arrival-1.png",
@@ -132,6 +237,14 @@
     {
       "name": "arrival-2",
       "file": "baked/arrival-2.png",
+      "dangerExclude": [
+        [
+          586,
+          304,
+          620,
+          333
+        ]
+      ],
       "from": "original/e2_arrival.png",
       "of": [
         "keys/arrival-2.png",
@@ -141,6 +254,14 @@
     {
       "name": "arrival-3",
       "file": "baked/arrival-3.png",
+      "dangerExclude": [
+        [
+          570,
+          305,
+          604,
+          333
+        ]
+      ],
       "from": "original/e2_arrival.png",
       "of": [
         "keys/arrival-3.png",
@@ -150,6 +271,14 @@
     {
       "name": "arrival-4",
       "file": "baked/arrival-4.png",
+      "dangerExclude": [
+        [
+          581,
+          278,
+          616,
+          306
+        ]
+      ],
       "from": "original/e2_arrival.png",
       "of": [
         "keys/arrival-4.png",
@@ -159,6 +288,14 @@
     {
       "name": "windup-1",
       "file": "baked/windup-1.png",
+      "dangerExclude": [
+        [
+          579,
+          336,
+          615,
+          364
+        ]
+      ],
       "from": "original/e2_windup.png",
       "of": [
         "keys/windup-1.png",
@@ -168,6 +305,14 @@
     {
       "name": "windup-2",
       "file": "baked/windup-2.png",
+      "dangerExclude": [
+        [
+          572,
+          370,
+          607,
+          398
+        ]
+      ],
       "from": "original/e2_windup.png",
       "of": [
         "keys/windup-2.png",
@@ -177,6 +322,14 @@
     {
       "name": "windup-3",
       "file": "baked/windup-3.png",
+      "dangerExclude": [
+        [
+          570,
+          387,
+          606,
+          413
+        ]
+      ],
       "from": "original/e2_windup.png",
       "of": [
         "keys/windup-3.png",
@@ -186,6 +339,14 @@
     {
       "name": "windup-4",
       "file": "baked/windup-4.png",
+      "dangerExclude": [
+        [
+          580,
+          378,
+          614,
+          405
+        ]
+      ],
       "from": "original/e2_windup.png",
       "of": [
         "keys/windup-4.png",
@@ -249,6 +410,14 @@
     {
       "name": "recovery-3",
       "file": "baked/recovery-3.png",
+      "dangerExclude": [
+        [
+          581,
+          281,
+          624,
+          309
+        ]
+      ],
       "from": "original/t1_recovery.png",
       "of": [
         "keys/recovery-3.png",
@@ -294,86 +463,222 @@
     {
       "name": "nohead-move-1",
       "file": "crest/nohead/move-1.png",
+      "dangerExclude": [
+        [
+          591,
+          292,
+          626,
+          322
+        ]
+      ],
       "from": "original/e1_move.png"
     },
     {
       "name": "nohead-move-2",
       "file": "crest/nohead/move-2.png",
+      "dangerExclude": [
+        [
+          592,
+          293,
+          626,
+          322
+        ]
+      ],
       "from": "original/e1_move.png"
     },
     {
       "name": "nohead-move-3",
       "file": "crest/nohead/move-3.png",
+      "dangerExclude": [
+        [
+          585,
+          272,
+          621,
+          301
+        ]
+      ],
       "from": "original/e1_move.png"
     },
     {
       "name": "nohead-move-4",
       "file": "crest/nohead/move-4.png",
+      "dangerExclude": [
+        [
+          580,
+          277,
+          618,
+          307
+        ]
+      ],
       "from": "original/e1_move.png"
     },
     {
       "name": "nohead-move-5",
       "file": "crest/nohead/move-5.png",
+      "dangerExclude": [
+        [
+          594,
+          285,
+          629,
+          314
+        ]
+      ],
       "from": "original/e1_move.png"
     },
     {
       "name": "nohead-move-6",
       "file": "crest/nohead/move-6.png",
+      "dangerExclude": [
+        [
+          572,
+          260,
+          607,
+          291
+        ]
+      ],
       "from": "original/e1_move.png"
     },
     {
       "name": "nohead-idle-1",
       "file": "crest/nohead/idle-1.png",
+      "dangerExclude": [
+        [
+          567,
+          277,
+          599,
+          304
+        ]
+      ],
       "from": "original/e2_idlehit.png"
     },
     {
       "name": "nohead-idle-2",
       "file": "crest/nohead/idle-2.png",
+      "dangerExclude": [
+        [
+          551,
+          258,
+          585,
+          285
+        ]
+      ],
       "from": "original/e2_idlehit.png"
     },
     {
       "name": "nohead-idle-3",
       "file": "crest/nohead/idle-3.png",
+      "dangerExclude": [
+        [
+          563,
+          273,
+          599,
+          302
+        ]
+      ],
       "from": "original/e2_idlehit.png"
     },
     {
       "name": "nohead-hit-1",
       "file": "crest/nohead/hit-1.png",
+      "dangerExclude": [
+        [
+          538,
+          194,
+          575,
+          224
+        ]
+      ],
       "from": "original/e2_idlehit.png"
     },
     {
       "name": "nohead-hit-2",
       "file": "crest/nohead/hit-2.png",
+      "dangerExclude": [
+        [
+          413,
+          113,
+          442,
+          144
+        ]
+      ],
       "from": "original/e2_idlehit.png"
     },
     {
       "name": "nohead-arrival-1",
       "file": "crest/nohead/arrival-1.png",
+      "dangerExclude": [
+        [
+          569,
+          337,
+          604,
+          364
+        ]
+      ],
       "from": "original/e2_arrival.png"
     },
     {
       "name": "nohead-arrival-2",
       "file": "crest/nohead/arrival-2.png",
+      "dangerExclude": [
+        [
+          586,
+          304,
+          620,
+          333
+        ]
+      ],
       "from": "original/e2_arrival.png"
     },
     {
       "name": "nohead-arrival-3",
       "file": "crest/nohead/arrival-3.png",
+      "dangerExclude": [
+        [
+          570,
+          305,
+          604,
+          333
+        ]
+      ],
       "from": "original/e2_arrival.png"
     },
     {
       "name": "nohead-windup-1",
       "file": "crest/nohead/windup-1.png",
+      "dangerExclude": [
+        [
+          579,
+          336,
+          615,
+          364
+        ]
+      ],
       "from": "original/e2_windup.png"
     },
     {
       "name": "nohead-windup-2",
       "file": "crest/nohead/windup-2.png",
+      "dangerExclude": [
+        [
+          572,
+          370,
+          607,
+          398
+        ]
+      ],
       "from": "original/e2_windup.png"
     },
     {
       "name": "nohead-windup-3",
       "file": "crest/nohead/windup-3.png",
+      "dangerExclude": [
+        [
+          570,
+          387,
+          606,
+          413
+        ]
+      ],
       "from": "original/e2_windup.png"
     },
     {
@@ -404,6 +709,14 @@
     {
       "name": "nohead-recovery-3",
       "file": "crest/nohead/recovery-3.png",
+      "dangerExclude": [
+        [
+          581,
+          281,
+          624,
+          309
+        ]
+      ],
       "from": "original/t1_recovery.png"
     },
     {
