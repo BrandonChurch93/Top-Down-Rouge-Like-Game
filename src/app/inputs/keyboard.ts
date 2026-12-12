@@ -187,6 +187,11 @@ const ARROWS: Readonly<Record<string, { step: 1 | -1; across?: true }>> = {
   ArrowRight: { step: 1, across: true }, ArrowLeft: { step: -1, across: true }, ArrowDown: { step: 1 }, ArrowUp: { step: -1 },
 };
 /**
+ * Page Up and Page Down, by their `code`, each with the way it pages a list (game-plan/GAME-PLAN-settings.md
+ * l.296: "Arrows/`PageUp`/`PageDown` scroll"; the keeper's row O3110, floor reader 7's fault 40): -1 is up.
+ */
+const PAGES: Readonly<Record<string, 1 | -1>> = { PageDown: 1, PageUp: -1 };
+/**
  * A screen's own use of a key off a ride that a row may hold (Space confirms, an arrow moves the focus): what
  * the key says where no row of the ground holds it, and the mark a row's intent bears when pressed on it.
  */
@@ -381,7 +386,11 @@ export function keyIntent(code: string, ground: KeyGround, shift = false, bindin
   if (ENTERS.includes(code)) return { kind: 'confirm' };
   if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1 };
   const row = rowIntent(code, ground, bindings);
-  if (screens === null) return row;
+  // PAGE UP AND PAGE DOWN PAGE THE LIST (l.296; O3110): held by no row read on this ground, on the ground of a
+  // page each says `scroll`; which screen pages is the taker's file's (./intents, `pageStep`). A row that holds
+  // one of them plays first (the lead's ruling fr7zf, above). To undo: `PAGES` and this line's second half.
+  const page = ground === 'page' ? PAGES[code] : undefined;
+  if (screens === null) return row ?? (page === undefined ? null : { kind: 'scroll', step: page });
   // A Move row of the arrow's own way moves the stops as the arrow moves the focus: the plain focus says both.
   if (row === null || (row.kind === 'focus' && screens.plain.kind === 'focus' && row.step === screens.plain.step && (row.across === true) === (screens.plain.across === true))) return screens.plain;
   return { ...row, ...screens.mark };

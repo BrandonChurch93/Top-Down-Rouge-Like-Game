@@ -50,6 +50,14 @@ type Said =
   /** A step of the figure's turn on its plinth, -1 to the left and 1 to the right (game-plan/GAME-PLAN-settings.md l.264, l.265). */
   | { kind: 'turn'; step: 1 | -1 }
   /**
+   * A page of the list, -1 up and 1 down (game-plan/GAME-PLAN-settings.md l.296, the Codex's three: "Arrows/
+   * `PageUp`/`PageDown` scroll"; the keeper's row O3110, floor reader 7's fault 40). The keys' file says it for
+   * Page Up and Page Down on the ground of a page (./keyboard, `keyIntent`); which screen pages, which list and
+   * how far are told below (`pageStep`, `pageList`, `pagedTo`); the page stands the list (src/app/game.ts).
+   * `takeIntent` takes nothing by it. To undo: this kind, the three functions and their uses.
+   */
+  | { kind: 'scroll'; step: 1 | -1 }
+  /**
    * A key or a button pressed while a slot of Remap keys listens, by the word of its cap (game-plan/GAME-PLAN-settings.md l.306).
    * `from`: the device it was pressed on; absent, the keyboard. The word alone does not say it: `X` is a key and a button.
    */
@@ -726,6 +734,49 @@ const DEED_SCREENS: readonly string[] = [...OUTFITTER_SCREENS, ...STABLE_SCREENS
  */
 export function tabbed(screen: string): boolean {
   return screen === PAUSE || screen === SETTINGS || STOCK_SCREENS.includes(screen) || Object.values(CODEX_TABS).includes(screen);
+}
+/**
+ * THE WAY AN INTENT PAGES THE LIST OF THE SCREEN THAT STANDS, or 0 (the keeper's row O3110). The screens are the
+ * Codex's three (game-plan/GAME-PLAN-settings.md l.296: "Arrows/`PageUp`/`PageDown` scroll", "D-pad/Right Stick/
+ * `LT`/`RT` scroll"). The intents: `scroll` (Page Up, Page Down), and `turn` where no arrow of a plinth is shown:
+ * the plan's own rows are "Turn plinth left / Page up" and "Turn plinth right / Page down" (l.264, l.265: `[`,
+ * `]`, `LT`, `RT`), one row with two names, so where no plinth stands the row's press is the page. -1 is up.
+ */
+export function pageStep(screen: string, controls: readonly ControlLike[], intent: Intent): 1 | -1 | 0 {
+  if (!Object.values(CODEX_TABS).includes(screen)) return 0;
+  if (intent.kind === 'scroll') return intent.step;
+  return intent.kind === 'turn' && !controls.some((c) => c.id === TURN.left || c.id === TURN.right) ? intent.step : 0;
+}
+/** What `pageList` and `pagedTo` read of a window that moves (src/ui/compose.ts, `Scroll`). */
+export interface ListLike { name: string; rect: { height: number }; over: number; axis?: 'x'; place?: true; lead?: string }
+/**
+ * The list a page key moves, or null: of the lists that go up and down and are longer than their boxes (not a
+ * map, not a window led by another), the one that holds the control in focus, else the first of the screen.
+ * PICK (l.296 says "scroll" and names no list): the list the focus is in is the list the arrows move (LR363).
+ */
+export function pageList<S extends ListLike>(scrolls: readonly S[], focused: string | undefined): S | null {
+  const long = scrolls.filter((s) => s.axis === undefined && s.place !== true && s.lead === undefined && s.over > 0);
+  return long.find((s) => s.name === focused) ?? long[0] ?? null;
+}
+/**
+ * Where a list stands after a page from `at`, in the list's own pixels: one height of its window on, never past
+ * its top or its last row. PICK (l.296 gives no amount): a page is the window's own height, read off the list
+ * laid; no number is typed.
+ */
+export function pagedTo(list: ListLike, at: number, step: 1 | -1): number {
+  return Math.min(list.over, Math.max(0, at + step * list.rect.height));
+}
+/**
+ * THE RIGHT STICK'S STEP ON A SCREEN THAT PAGES, or 0 (l.296: "D-pad/Right Stick/`LT`/`RT` scroll"; O3110).
+ * `aim`: the stick after its dead zone, nothing inside it (./gamepad, `PadRead.aim`). `leaned`: it was out of
+ * rest at the read before (l.318: "menu analog sticks ... must return to neutral after a screen transition
+ * before scrolling"). Up or down is told from left and right as the focus's stick is (./gamepad). 1 is down.
+ * PICK (the plan gives the stick no speed on a list): one lean after a rest is one step of the focus, as a
+ * press of the D-pad, and the focus moves the list (LR363). A stick that scrolls smoothly asks a speed: the lead's.
+ */
+export function stickStep(aim: { x: number; y: number } | null, leaned: boolean): 1 | -1 | 0 {
+  if (aim === null || leaned || aim.y === 0 || Math.abs(aim.y) < Math.abs(aim.x)) return 0;
+  return aim.y > 0 ? 1 : -1;
 }
 /** The control of the tab that is open on a screen of the Store's kind or of the Codex; undefined on every other screen. */
 function openTab(core: Core, screen: ScreenNow): string | undefined {

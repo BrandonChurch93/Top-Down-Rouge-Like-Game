@@ -74,7 +74,7 @@ import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { asksAtLift, boxPressed, pasteHeard, pasteKeys } from './code-hand';
-import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
+import { Focus, listens, oneEach, pageList, pageStep, pagedTo, stickStep, tabbed, takeIntent } from './inputs/intents';
 import { WHEEL_REST_S, alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheelReader, wheeled } from './inputs/lists';
 import { reasonPress, tipOverPage } from './paused-reason';
 import type { Intent } from './inputs/intents';
@@ -592,6 +592,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const mouse: { at: { x: number; y: number } | null; held: boolean; out: boolean } = { at: null, held: false, out: false };
   /** The controller's right stick after its dead zone at the last read (null: no controller), and the facing side told last (R101). */
   let padAim: { x: number; y: number } | null = null;
+  /** The right stick was out of its rest at the read before: it steps no list until it has been at rest (src/app/inputs/intents.ts, `stickStep`). */
+  let aimLeaned = true;
   /** The lean of the controller's stick or D-pad as last read; null: no controller is there (src/app/steer-rest.ts `Held.lean`). */
   let padLean: { x: number; y: number } | null = null;
   /** The steer the page's devices told last, and the rest owed for it (src/app/steer-rest.ts). */
@@ -1617,7 +1619,21 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function intent(i: Intent): void {
     refresh();
     if (i.kind === 'confirm') pressedOn(focus.peek(core.screen(), controlsNow()));
+    // A PAGE OF THE LIST (the keeper's row O3110, floor reader 7's fault 40; GAME-PLAN-settings.md l.296: on the
+    // Codex's three "Arrows/`PageUp`/`PageDown` scroll" and "D-pad/Right Stick/`LT`/`RT` scroll"): Page Up, Page
+    // Down and, where no plinth stands, the row "Turn plinth left / Page up" and its fellow (l.264, l.265). Which
+    // screen, which list and how far are src/app/inputs/intents.ts's (`pageStep`, `pageList`, `pagedTo`); the
+    // list is stood here as the wheel stands it. The focus stays where it was: the next arrow moves the list to it.
+    const page = pageStep(core.screen().id, controlsNow(), i);
+    if (page !== 0) { pageBy(page); return; }
     takeIntent(core, focus, controlsNow(), i);
+  }
+  /** Stand the list of the screen a page on (`intent`, above); nothing where no list is longer than its box. */
+  function pageBy(step: 1 | -1): void {
+    if (composed === null || stale) return;
+    const id = focus.peek(core.screen(), controlsNow());
+    const list = pageList(composed.scrolls, composed.controls.find((c) => c.id === id)?.list);
+    if (list !== null) standAt(list.name, pagedTo(list, scrollAt[list.name] ?? 0, step));
   }
   /** The hand that stands, as one word: a key lifted under another hand, or under none, chooses nothing. */
   function handKey(): string {
@@ -1673,6 +1689,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!found) {
       padAim = null;
       padLean = null;
+      aimLeaned = true;
       // The controller went: no button of it lifts any more, so no press of it waits (row O2642; `PAD_SOURCES`).
       for (const source of PAD_SOURCES) lifts.drop(source);
       if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') steerTo(0, 0); }
@@ -1683,6 +1700,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const read = pad.read(found, riding, tabbed(core.screen().id), core.bindings(), ground() === 'listen');
     padAim = read.aim;
     padLean = read.steer;
+    // THE RIGHT STICK ON A SCREEN THAT PAGES (O3110; l.296, l.318): one lean up or down after a rest is one step
+    // of the focus, as the D-pad's (src/app/inputs/intents.ts, `stickStep`: the pick and its plan lines).
+    const lean = stickStep(read.aim, aimLeaned);
+    aimLeaned = read.aim.x !== 0 || read.aim.y !== 0;
+    if (lean !== 0 && core.pressed() && pageStep(core.screen().id, controlsNow(), { kind: 'scroll', step: lean }) !== 0) { lastDevice = 'pad'; intent({ kind: 'focus', step: lean }); }
     if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); steerTo(s.x, s.y); }
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
