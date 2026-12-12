@@ -153,15 +153,21 @@ export const LOOK = {
   /** The spray's foot is carried the same way by this much. */
   sprayThrow: 0.2,
   /**
-   * THE SPRAY FALLS (Dec 10, 2026; tests/world/effects/spray-fall.test.ts, red first). The burst outlives the body
-   * (the plan's Steel fade, game-plan/ENEMIES-behaviours.md l.63), and the specks that stood where the death's end
-   * left them read as crumbs, tufts or flies hung in the air over bare ground. Once the spray has flown apart
-   * (`sprayParts` of the death) its drops come down, slow at first and faster to the end (`fallen`), and by the end
-   * of the burst's WHOLE life its foot stands this many body radii lower: from the chest (`sprayLift`) past the
-   * body's place on the ground, whichever way the blow threw it (`sprayThrow`). The whole spray of FX4-3 moment 1
-   * stands at the chest as approved. Straight down: no piece is moved across, turned or stretched by the fall.
+   * THE SPRAY FALLS AND LANDS (Dec 10 and Dec 12, 2026; tests/world/effects/spray-fall.test.ts and
+   * spray-lands.test.ts, each red first). The burst outlives the body (the plan's Steel fade, game-plan/
+   * ENEMIES-behaviours.md l.63). First fault: the specks that stood where the death's end left them read as crumbs,
+   * tufts or flies hung in the air over bare ground. Second (the keeper's row O2814): falling by the burst's WHOLE
+   * life, the spray was still a fan of specks in the air for the first ticks after the body was gone.
+   * So: once the spray has flown apart (`sprayParts` of the death) its drops come down, slow at first and faster
+   * to the end (`fallen`), and AT THE DEATH'S END they have landed: the foot stands at the feet, where the dust
+   * lies (`sprayLift` and `dustDrop` down from the chest), whichever way the blow threw it (`sprayThrow`). On the
+   * way down the piece is laid flatter and more level, and landed it lies level at this share of its painted
+   * height: a thing that lies on the ground, as the rot's stain is laid on it (PUFF.stainFlat of mutations.ts;
+   * tests/world/effects/spray-lands.test.ts holds this word at or under that one). From the death's end it lies
+   * still and thins to nothing with the burst's life: no pool, no stain (l.63). The whole spray of FX4-3 moment 1
+   * stands at the chest as approved: nothing of this begins before it has flown apart. No piece is moved across.
    */
-  sprayFall: 3,
+  sprayFlat: 0.55,
   /** A hit's embers are thrown the blow's way by this share of a painted body radius. */
   hitThrow: 1,
   /** The share of a turn the splinters turn while they fly. */
@@ -231,13 +237,14 @@ const fadeAfter = (t: number, from: number): number => (t <= from ? 1 : clamp01(
 
 function put(
   sink: WorldSink, book: FrameBook, piece: string, x: number, y: number, scale: number, mirror: boolean,
-  rot: number, alpha: number, glow: boolean,
+  rot: number, alpha: number, glow: boolean, tall = 1,
 ): void {
   if (alpha <= 0 || scale <= 0) return;
   const name = `${PART}/${piece}`;
   const f = book(name);
   if (!f) return;
-  sink.picture(name, x, y, (mirror ? -f.wL : f.wL) * scale, f.hL * scale, rot, WHITE, alpha > 1 ? 1 : alpha, f.ax, f.ay, glow);
+  // `tall`: the share of its painted height a piece is laid at (1 where none is said: as painted)
+  sink.picture(name, x, y, (mirror ? -f.wL : f.wL) * scale, f.hL * scale * tall, rot, WHITE, alpha > 1 ? 1 : alpha, f.ax, f.ay, glow);
 }
 
 /** The words of the player's `flashing` (game-plan/GAME-PLAN-settings.md l.36), as `WorldSink.flashing` hands them. Words of a setting, not numbers. */
@@ -388,10 +395,14 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
     // 3. the spray from the chest, up and to the side the blow went: whole, then flown apart, then gone. Blood
     //    off, or a body of stone: dark grit and embers carry the same signal in the same place
     //    (GAME-PLAN-settings.md l.33).
-    //    Once flown apart it falls (LOOK.sprayFall): by the burst's whole life, so it is still coming down when the
-    //    body under it is gone. The flash and the embers do not fall: they stand and fly from the chest as they did.
+    //    Once flown apart it falls and by the death's end it has landed at the feet, flat and level (LOOK.sprayFlat);
+    //    from then it lies and thins. The flash and the embers do not fall: they stand and fly from the chest as they did.
     const chest = item.y - r * LOOK.sprayLift;
-    const sy = chest + r * LOOK.sprayFall * fallen(life, LOOK.sprayParts * share);
+    // `land`: how far down the loose spray has come: 0 until it has flown apart, 1 at the death's end and after it
+    const land = fallen(t, LOOK.sprayParts);
+    const sy = chest + r * (LOOK.sprayLift + LOOK.dustDrop) * land;
+    // the loose piece on its way down: less tall and less turned, by the same share
+    const flat = 1 + (LOOK.sprayFlat - 1) * land, level = 1 - land;
     const px = item.x + ux * r * LOOK.sprayThrow * fly, py = sy + uy * r * LOOK.sprayThrow * fly;
     const grow = k * mix(LOOK.sprayGrow, fly);
     // a mirrored piece flies to the upper left, so "toward straight up" turns the other way; a blow up the
@@ -406,12 +417,12 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
           const lean2 = (shareOf(item.id, 4) * 2 - 1) * LOOK.sprayLean * TURN;
           const rot2 = (left ? -up : up) + lean2;
           put(sink, book, 'blood-1', item.x, sy, grow * LOOK.secondSpray, !left, rot2, whole, false);
-          put(sink, book, 'blood-2', item.x, sy, grow * LOOK.secondSpray, !left, rot2, (1 - whole) * sprayFade, false);
+          put(sink, book, 'blood-2', item.x, sy, grow * LOOK.secondSpray, !left, rot2 * level, (1 - whole) * sprayFade, false, flat);
         }
         put(sink, book, 'blood-1', px, py, grow, left, rot, whole, false);
-        put(sink, book, 'blood-2', px, py, grow, left, rot, (1 - whole) * sprayFade, false);
+        put(sink, book, 'blood-2', px, py, grow, left, rot * level, (1 - whole) * sprayFade, false, flat);
       } else {
-        put(sink, book, 'grit', px, py, grow, left, rot, sprayFade, false);
+        put(sink, book, 'grit', px, py, grow, left, rot * level, sprayFade, false, flat);
         debris(sink, book, 'embers', item.x + tx, chest + ty, k * mix(LOOK.farGrow, fly), left, lean, fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness);
       }
     }
