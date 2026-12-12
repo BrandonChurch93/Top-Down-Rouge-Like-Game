@@ -19,7 +19,9 @@
 //     places: to the first fight, through its warning and as long twice again.
 // One clause a test, of each ride:
 //   the ride is whole: a walled map, its first fight's warning watched, one ring locked, a rest watched (and
-//     in the first window the boss killed, every tick from the lock to the kill a tick of the way or of the rest);
+//     in the first window the boss killed, every tick from the lock to the kill a tick of the way or of the
+//     rest; or, where the bed's kiter has not killed him by the ride's end, NOT KILLED printed and every tick
+//     from the lock to the ride's end a tick of the way or of the rest: see THE KILL below);
 //   rule 1 under the hold: through the warning the view's middle stands, side to side, where the knight held
 //     inside the walls and then at the map's edge puts it, and he lies inside the HUD-clear rectangle;
 //   rule 3 under the hold: from the lock the view comes to the locked centre, held at the map's edge, by no
@@ -29,7 +31,18 @@
 //     of the locked wall lies inside the HUD-clear rectangle;
 //   the bed's guards find no fault.
 // And of the file: THE CONTROL. The hold was met, in the warning and in the rest, in a ride at the least (so
-// the clauses are held by the hold and not by a ring that locked in the map's middle).
+// the clauses are held by the hold and not by a ring that locked in the map's middle). And THE WHOLE FIGHT:
+// in a ride of the first window at the least the boss was killed, so the ring is watched through one whole
+// boss fight (the lead's order above) on whatever view the data starts the run at.
+// THE KILL (row O3212 of work/OWED.md, Dec 11, 2026; floor reader 8's line: "a guard: where the kiter has not
+// killed by the cap, ask the ticks to the cap and print "not killed"; the camera's clauses stay"). The
+// first window's ride ends at the tick the second fight is due at. How long the bed's kiter takes to kill
+// the boss is his own doing and differs with the seed and with the view the data starts the run at; it is
+// no clause of the camera. SEEN RED before the guard, on a lay with a row of the data's list other than the
+// stored one (field_zoom_start laid in the working tree for the run, no file of it kept; the row next under
+// a view of 1, and a view of 1 itself): the bed's second seed had not killed by the ride's end, and the
+// clause "the boss killed" was red where every clause of the camera was green. At the stored row both seeds
+// kill, before and after, and the same is asked of them as before.
 // SAID PLAINLY, SEEN IN ALL FOUR RIDES: rule 3 is held here of a view that STANDS. The walls make no way.
 // Through the warning the aim is already the knight held inside the walls (rule 1), which is the place the
 // ring locks on where no prop is in reach; so at a wall the view stands on the locked centre, as the edge
@@ -120,7 +133,7 @@ function rideOf(ride: Ride, seed: number): Ridden {
 for (const ride of RIDES) {
   for (const seed of BED_SEEDS) {
     describe(`the camera at a ring on a walled map (${WALLED[SHAPE]}, ${LEVEL}), on the real loop: the ${ride.name}'s window${ride.whole ? ', one whole boss fight' : ''}, seed ${seed}`, () => {
-      it(`the ride is whole: a walled map, its first fight's warning watched, one ring locked, and a rest watched${ride.whole ? '; the boss killed, and every tick from the lock to the kill a tick of the way or of the rest' : ''}`, () => {
+      it(`the ride is whole: a walled map, its first fight's warning watched, one ring locked, and a rest watched${ride.whole ? '; the boss killed, and every tick from the lock to the kill a tick of the way or of the rest (or NOT KILLED said, and every tick from the lock to the ride\'s end)' : ''}`, () => {
         const { rider, run, ring } = rideOf(ride, seed);
         const boss = run.facts.boss;
         console.log(`  ${LEVEL} (${WALLED[SHAPE]}), the ${ride.name}'s window, seed ${seed}: a ride of ${run.steps} steps, ${ring.coming.warnTicks} ticks of a warning judged (${ring.coming.walledTicks} on a walled map), locked on tick ${rider.lockAt} with its centre ${rider.sideAtLock} L off him side to side; the way ${ring.coming.wayTicks} ticks, the rest ${ring.rest.ticks}; bosses killed ${boss.killed} (on the ticks ${boss.killTicks.join(', ')}); the hold met in ${ring.coming.heldTicks} ticks of the warning and ${ring.rest.heldTicks} of the rest (${ring.rest.heldMost} L at the most); hits on him ${run.facts.rider.hits}`);
@@ -131,6 +144,14 @@ for (const ride of RIDES) {
         expect(rider.lockAt).not.toBe(NO_TICK);
         expect(ring.rest.ticks).toBeGreaterThan(NONE);
         if (!ride.whole) return;
+        if (boss.killed === NONE) {
+          // THE KILL (the head): the kiter has not killed by the ride's end. Said, and the watch asked to the end:
+          // it sees the lock's own tick and every tick after it to the ride's last, that one too (no tick is the
+          // one the boss is dead on, so none is left out).
+          console.log(`  NOT KILLED: the ${ride.name}'s window, seed ${seed}: the bed's kiter has not killed the boss by the ride's end (tick ${run.facts.loop.worldTicks}, the second fight's); the watch is asked from the lock to the ride's end`);
+          expect(ring.coming.wayTicks + ring.rest.ticks).toBe(run.facts.loop.worldTicks - rider.lockAt + ONCE);
+          return;
+        }
         expect(boss.killed).toBe(ONCE);
         // The watch sees the lock's own tick and every tick after it until the one the boss is dead on.
         expect(ring.coming.wayTicks + ring.rest.ticks).toBe(boss.killTicks[NONE]! - rider.lockAt);
@@ -187,5 +208,11 @@ describe(`the camera at a ring on a walled map (${LEVEL}): the hold itself`, () 
   it('THE CONTROL: in a ride of this file at the least the map\'s edge held the view off the knight in the warning, and off the locked centre in the rest', () => {
     expect(all().reduce((n, ring) => n + ring.coming.heldTicks, NONE)).toBeGreaterThan(NONE);
     expect(all().reduce((n, ring) => n + ring.rest.heldTicks, NONE)).toBeGreaterThan(NONE);
+  });
+
+  it('THE WHOLE FIGHT: in a ride of the first window at the least the boss was killed, so the ring is watched through one whole boss fight', () => {
+    const whole = RIDES.filter((ride) => ride.whole).flatMap((ride) => BED_SEEDS.map((seed) => rideOf(ride, seed).run.facts.boss.killed));
+    console.log(`  the whole fight: the boss killed in ${whole.filter((killed) => killed === ONCE).length} of the ${whole.length} rides of the first window`);
+    expect(whole.filter((killed) => killed === ONCE).length).toBeGreaterThan(NONE);
   });
 });
