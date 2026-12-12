@@ -1,3 +1,53 @@
+## MAIN e6621f0f (THE SEVENTH) JOINED INTO THE SCREENS' LINE, for the eighth (the lead's sa113, sa114; the prober's road). Dec 11, 2026, 9:47 PM MT (clock read)
+
+Line agent/screens-join-8, a NEW line made at a803778267648e3420e9d54b6576e6dfa2313aba (the block under this one, handed in at 9:13 PM and taken, unchanged under it). ONE merge of the full sha e6621f0fdf6f2c4562263d43346b18fddb1ead77: aaa15524401ec64c3adc09dbc720a39c1ce37b43, tree 6b98df0715fd541ece53871cf94251c437fbc5b0. No rebase, no forced push, no merge made at GitHub. Over it stands this report alone; the head handed in is named by mail.
+src/data/MANIFEST.json: NOT MOVED against my line (MEASURED: src/data of the joined tree equals src/data of a8037782 file for file, 819 strings, set hash 469877f59f86); against main it moves by one string, menu.save.export_none (818 there). THE STORED RIDES: NOT MOVED against my line. No line of src written by a hand in this block: the merge and its fourteen settlements alone.
+
+### 1. The fourteen clashing names, each by its owner's word
+Merge exit 1 with the same fourteen names the trial join named (diffed). Each of git's stages was read against my scratch sides before laying (ids equal).
+- src/app/core.ts (9 clashes), src/app/game.ts (1), tests/app/helpers.ts (1), mine: OUR SIDE in every clash, git's own join elsewhere. MEASURED by listing each line main added over the base that the result lacks: 7 in core.ts, 1 in helpers.ts, 0 in game.ts, each the older form of a line our side holds later. The five save's places of core.ts by the scaffold builder's word of 9:19 PM.
+- src/app/trouble.ts, tests/app/unread-save-road.test.ts: our side whole (scaffold, 9:19 PM). work/reports/scaffold_builder.md: our side in the clash (it holds every block of main's).
+- the two bombardier tests of tests/sim/boss: main's side whole (boss builder, 9:06 PM; ids 67f008dd, 42fe0d8e).
+- work/reports/cards_chests_builder.md: main's block, one empty line, our block (cards builder, 9:06 PM; id 63d77e4d, the one he named).
+- tests/tools/skips.list.ts: main's side in both clashes, git's join elsewhere (tools builder, 9:09 PM).
+- pipeline/README.md, pipeline/words.picks.tsv: OUR side in the clash, main's lines and the paragraph and row of menu.save.export_none (data builder, 9:26 PM; my first reading of 9:05 PM, main's side whole, was WRONG and was corrected to him before his word). work/reports/pipeline_builder.md: all three blocks kept, 8:39 AM where it stood, 5:58 AM over 4:52 AM.
+- src/data/MANIFEST.json: no line by hand. Our side laid to settle, then `node pipeline/data.mjs` ("Dusk Knight data: OK", exit 0): the run wrote the same bytes. `--check`: OK, exit 0.
+ONE THING DONE BY HAND AND SAID TO THE PROBER: data.mjs wants references/kit/kit_parts.json, which my seat's list does not hold; I wrote the index's blob b4449fe1 (the same on both sides) to its path for the two runs and took it away after. His word of 9:36 PM: it moved nothing; next time it is asked of him first and made by git.
+
+### 2. MEASURED on aaa15524, each run alone, niced
+- `npx tsc --noEmit`: exit 0, 0 lines.
+- `node tools/skips.mjs --check`: PASS, 168 rows. tests/tools/skips.test.ts: 14 of 14.
+- `node src/ui/layout-names.mjs --check`: PASS.
+- The save's tests (the scaffold builder's terms): tests/app/unread-save-road.test.ts 33 of 33; the other four tests/app/unread-save-*.test.ts 44 of 44; tests/app/save/ 11 files, 279 of 279.
+- My five files of O3254 (floor reader 7's four and tests/app/back-after-window-changed-has-a-layout.test.ts): 77 of 77.
+- `npm run build`: exit 0. `node tests/app/layouts-map-check.mjs`: ALL PASS. `npm run hostcheck -- --no-build`: PASS.
+- The nine page checks on the built page, each exit 0: menu-turn 22 PASS; boot-mark PASS; window-throw ALL PASS; hand-page PASS; hidden-page ALL PASS; old-steer ALL PASS; page-check live, taken, refused: all passed.
+
+### 3. NOT RUN FOR THE TREE (red on my seat for a file my seat does not hold; UNKNOWN on a whole tree; asked of the prober)
+`node --test pipeline/tests/`: 471 of 476. The five:
+- pipeline/tests/addenda.test.mjs l.196 (data.mjs --check prints the line of every setting set anew), pipeline/tests/data.test.mjs (the whole file), pipeline/tests/extras.test.mjs l.304 (field number sizes): each wanted references/kit/kit_parts.json.
+- pipeline/tests/m3.test.mjs l.17, check_settings.py: wanted references/drafts/round-3/Rouge lite Game - Round 3 LA1 - 1672x941.jpg by git show, refused under the flag. The same test, check_feel.py: ended with 1, its print empty; the path it wanted is UNKNOWN.
+`npx vitest run tests/data`: 147 files of 150, 921 of 923 tests. The three files:
+- tests/data/weapon-mark-colour-in-play.test.ts: wanted assets-src/fx-bell/pieces/bolt.png.
+- tests/data/mutation-pictures.test.ts: did not load, the mutations' recipe read as null (l.46); the path it wanted is UNKNOWN.
+- tests/data/limits.test.ts: counts the file above as not loaded.
+
+### 4. NOT RUN
+The whole npm test. The quick list. The set of 262 files I rode on 5f23f623: begun on this head and STOPPED by me to lay this record (no file is edited under a run); it is ridden again alone after the hand-in and its count follows in a block of its own. The known reds of my line are unchanged in cause and not ridden here: the stored rides' five files and the kit's two.
+
+### 5. What this head holds that main does not, beside my own work (MEASURED by ancestry)
+- The scaffold builder's 3a73378a (the save's banner and the export where nothing reads). His d36fe73aca0c0b0d6ab09613c968a8e58572b34a (O3130's second finding, one line of src/app/save/saves.ts and a test, two commits over 3a73378a) is NOT under this head; a trial join of it onto aaa15524 clashes nowhere (tree b3dead83). Not joined here: the save's file is his and the rides above were finished.
+- The cards builder's head of O3146, 54b4135f9338338a3ae2a65617644ef7a534747d, WHOLE (five commits, 13 paths, the contract's 417aa01f among them): a head the lead holds. It came under my line with the deaf moment's work and rides with it unless the lead says otherwise.
+- The cards builder's c722a735 (O2925), merged at 5ed8cb02 and handed in in 224cd380.
+
+### 6. Read for the lead, not run by me
+- The scaffold builder's gold cards, f9bf47af8c80fe0f50110d7361d52c1ff78784b6 (O3243, O3246): READ line for line, found right.
+- The scene builder's pulse of the lane's chevrons, ebefb26a5b5e4f1ede0b6bd5d420e0f3257c357c, with the kit's KIT 169 e96cdfc5483841e9215455f012741f1d62d5180f (O1371): READ, found right; ui_kit.let_go is red by its nature until the two lie together; the two together NOT RUN.
+- The scene builder's box of the run's clock, c5348b6107f1ae5b7fe68f8f41a4af14585486ef (O2577; src/app/world.ts 38 lines in, src/app/game.ts the import and one call, tests/app/clock-box-handed.test.ts): READ, found right. His three picks stand marked in world.ts.
+
+### 7. Picks
+None new. For the helper G3, who joins this head into his line: my yes of 9:41 PM to his two settlements (core.ts l.71, his capWords line then my save-group line; level_up.ts, layOneOpen first, then his bindDeviceCaps).
+
 ## A PHONE TURNED ON A MENU NO LONGER STOPS THE GAME (the keeper's row O3254, the lead's sa111 (1)). Dec 11, 2026, 9:13 PM MT (clock read)
 
 Line agent/screens-o3254, over 6dc74c7b1b8566091e0bdb59819c603d0fb6d627 (the block under this one), whole and unchanged under it. No main joined; no rebase, no forced push. The CODE head is 5f23f6235f0c3e5465a5b503b005298f902d193b; over it stands this report alone; the head handed in is named by mail.
