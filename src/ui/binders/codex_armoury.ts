@@ -40,13 +40,22 @@ export function shownView(): ArmouryView {
  * The view of an account (the form the menus' screens share: src/app/roads.ts `row`; the keeper's row O2687):
  * the purse, the found weapons revealed and the weapons unlocked are the account's own; the entry chosen and
  * the section of the view it had stay, and nothing else of that view.
- * PICK (GAME-PLAN-exact-rules.md l.101, G5, names what a ride's end records: kills, the Bestiary, Longest
- * survived, deed progress and grants, revealed weapons; no word of a form made, and the save's account keeps
- * none): no form is made. A form's entry so shows its hint for good; the word is the save's to keep first.
+ * THE FORMS MADE (row O2710) are read off the settled rides: each receipt's evidence names the weapons evolved
+ * in its ride, by the base weapon, and the fusions made (src/app/save/account.ts `Evidence`, laid at every
+ * settlement since row O2722; GAME-PLAN-catalogue.md l.156, "committed run evidence at settlement, once per run
+ * receipt"). PICK (GAME-PLAN-exact-rules.md l.101, G5, names what a ride's end records and no word of a form
+ * made): the receipts are that word, and the account keeps no second list. So a form is made once a ride that
+ * made it is settled, by whatever end; a receipt of before the evidence makes none; a name the data does not
+ * hold makes none; and a view that held forms before (`was`) is not carried: the account alone speaks.
  */
 export function viewOf(account: Kept, was?: ArmouryView): ArmouryView {
+  const made = new Set<string>();
+  for (const receipt of Object.values(account.receipts)) {
+    for (const weapon of receipt.evidence?.evolved ?? []) if (weapon in weapons) made.add(evolvedOf(weapon));
+    for (const fusion of receipt.evidence?.fused ?? []) if (fusion in fusions) made.add(fusion);
+  }
   return {
-    wallet: account.gold, revealed: [...(account.revealed ?? [])], made: [], bought: [...account.unlocks.weapons],
+    wallet: account.gold, revealed: [...(account.revealed ?? [])], made: entries().filter((id) => made.has(id)), bought: [...account.unlocks.weapons],
     ...(was?.chosen === undefined ? {} : { chosen: was.chosen }), ...(was?.section === undefined ? {} : { section: was.section }),
   };
 }

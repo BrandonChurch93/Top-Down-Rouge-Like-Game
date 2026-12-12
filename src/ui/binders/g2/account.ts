@@ -24,8 +24,12 @@ export interface Kept {
   records: { achievements: Readonly<Account['records']['achievements']>; bestiary?: Readonly<Account['records']['bestiary']> };
   ranks: Readonly<Account['ranks']>;
   purchases: Readonly<Account['purchases']>;
-  /** The settled runs, by run id, each with the level ridden as the rules name it (the land's code, a full stop, the level) and the mount it awarded (empty: none). */
-  receipts: Readonly<Record<string, Pick<Receipt, 'level'> & Partial<Pick<Receipt, 'mount_awarded_id'>>>>;
+  /**
+   * The settled runs, by run id, each with the level ridden as the rules name it (the land's code, a full stop,
+   * the level), the mount it awarded (empty: none) and the ride's evidence, where the receipt holds it (row
+   * O2710: the weapons evolved and the fusions made, which the Armoury reads).
+   */
+  receipts: Readonly<Record<string, Pick<Receipt, 'level'> & Partial<Pick<Receipt, 'mount_awarded_id' | 'evidence'>>>>;
   /** How many rides the profile has begun. */
   rides: Account['rides'];
   /** The earned presentations not yet seen, as the save keeps them; not named: none. */
