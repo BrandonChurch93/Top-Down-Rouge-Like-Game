@@ -2,6 +2,19 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 7:20 PM MT: LOT JX HANDED IN: PART 1 A RED AND A CURE THAT WAITS, PART 2 NOT RUN FOR THE TREE, PART 3 SAME TWICE
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE HAND-IN: `/tmp/LOT-JX-floors_builder.txt` (25 lines, 5,513 B, md5 353d483d7bf37c7d1455e365012e4606) to the keeper, HIGH, 7:20 PM MT; 15 rows (my mail's sum said 14: my fault, corrected in one line at 7:21 PM). Closed by me: none.
+- PART 1 (O2869): the block below. Asked of the lead at 7:15 PM MT (FB62, my pick yes): the pieces cut again by pieces.py alone. THE CURE, STATED by a probe of mine that wrote nothing (`/tmp/jx_cure_probe.py`, make.py's own `build()` with pieces.HALF set, 7:18 PM MT; no test holds it): with the paint at a neighbour's top at the fade's last step in place of half, 32 piece files and `src/world/floors/frames.json` are not as on disk, and 0 of 35 pieces end straighter than their group, as made and as the packer's cleanAlpha leaves them; with half as it is, 0 files move and the one piece is over as the test says. `python3 assets-src/floor-la1/make.py --check` on the tree as it is: exit 0 (7:17 PM MT). No picture moved; `git status --no-renames` 0 lines.
+- PART 2: NOT RUN FOR THE TREE, nothing run. MEASURED 7:14 PM MT: of 14,064 files `git ls-tree -r c8fa7029 -- assets-src` names, 2,474 lie on my disk, 11,590 do not; 112 of 119 folders lack files (my sparse lines).
+- PART 3, MEASURED, each file laid by its blob from the API, run alone twice, niced, taken out (status 0 lines after): O3250, floor reader 3's 40b66f3d, tests/app/victory-first-clear-line-when-earned.test.ts: 8 passed, 8 failed of 16, twice, the same names (7:15 to 7:17 PM MT): SAME. O3219, the bosses' builder's bc694012, tests/sim/boss/giant-lane-front.test.ts: 1 passed, 24 failed of 25, twice, the same names (7:19 PM MT): SAME; the commit was not at GitHub at 7:15 PM (404, 422), its owner pushed it at 7:18 PM on my one line; it imports nothing main lacks.
+- THE POOL: 4,914 before; five calls of mine (two files, three refusals); 4,890 at 7:18 PM MT.
+- NOT RUN: no whole list, no build. No join (the clone is shallow; K1's cure not yet lined out).
+- MANIFEST: src/data/MANIFEST.json does not move. No stored ride moves.
+- DISK: 2,086 MB free before the lot, 2084 MB at 7:20 PM MT.
+
 ## Dec 11, 2026, 7:13 PM MT: LOT JX PART 1, ROW O2869: THE PACK READ, ONE PIECE OVER BY ONE PX, A RED LAID FIRST
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
