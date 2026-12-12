@@ -4,7 +4,7 @@
 // sees at the game's size; the pair's two inner strips laid round it stood as a pale ring larger than the hole
 // (in the Gargoyle Hound's mouth in most of its keys, behind the elite's horns in `hit-1` and `death-1`: O421 of
 // work/OWED.md). No pair is laid round such a hole.
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -68,9 +68,25 @@ function bracketed(paint: Uint8Array, width: number, height: number, p: number, 
   return false;
 }
 
-/** The pictures of a part's keys to look at, by file name, in order. */
+/**
+ * A file this test reads, or the words that say the ride is none: a tree may lay the folders of assets-src without
+ * their pictures (a seat's narrow lines), and a clause that then finds nothing to look at must not pass.
+ */
+function laid(path: string): string {
+  if (!existsSync(path)) throw new Error(`NOT RUN FOR THE TREE: ${path} is not laid`);
+  return path;
+}
+
+/**
+ * The pictures of a part's keys to look at, by file name, in order: the names of its keys/index.json (the cut's own
+ * list), each with its picture laid. A part that names no key fails here.
+ */
 function keysToLookAt(dir: string): string[] {
-  return readdirSync(join(dir, 'keys')).filter((n) => n.endsWith('.png')).sort();
+  const index = JSON.parse(readFileSync(laid(join(dir, 'keys', 'index.json')), 'utf8')) as { keys: Record<string, unknown> };
+  const files = Object.keys(index.keys).map((name) => `${name}.png`).sort();
+  if (files.length === 0) throw new Error(`${dir}: no key to look at (keys/index.json names none)`);
+  for (const file of files) laid(join(dir, 'keys', file));
+  return files;
 }
 
 // ROW O3343 (the lead's pm308 (6) of Dec 12, 2026, 4:04 AM MT: "a test that finds nothing to look at says so and
@@ -99,7 +115,7 @@ describe('the keys a part gives the pinholes\' clause to look at', () => {
 
 describe.each(BODIES)('%s: the outline pair and the pinholes of its keys', (partName) => {
   const dir = join(ROOT, 'assets-src', partName);
-  const part = JSON.parse(readFileSync(join(dir, 'part.json'), 'utf8')) as { size: { px: number; L: number } };
+  const part = JSON.parse(readFileSync(laid(join(dir, 'part.json')), 'utf8')) as { size: { px: number; L: number } };
   const pxPerL = part.size.px / part.size.L;
   const level = (lines['edge_contour_alpha_pct']!.value / 100) * 255;
   const clearance = lines['edge_dark_L']!.value * pxPerL;
@@ -111,6 +127,8 @@ describe.each(BODIES)('%s: the outline pair and the pinholes of its keys', (part
 
   it('lays no pair round a closed hole that lies wholly within the clearance (BALANCE-feel.md l.214)', () => {
     const keys = keysToLookAt(dir);
+    // every picture of the folder is looked at: the index names them all
+    expect(readdirSync(join(dir, 'keys')).filter((n) => n.endsWith('.png')).sort(), 'the pictures of keys/ and the names of keys/index.json').toEqual(keys);
     let pinholes = 0;
     let looked = 0;
     const ringed: string[] = [];
@@ -122,7 +140,7 @@ describe.each(BODIES)('%s: the outline pair and the pinholes of its keys', (part
       const pins = closedHoles(paint, width, height).filter((h) => h.pixels.every((p) => bracketed(paint, width, height, p, clearance)));
       if (pins.length === 0) continue;
       pinholes += pins.length;
-      const edge = readPng(join(dir, 'edge', file));
+      const edge = readPng(laid(join(dir, 'edge', file)));
       const isPin = new Uint8Array(paint.length);
       for (const h of pins) for (const p of h.pixels) isPin[p] = 1;
       const r = Math.ceil(reach);
@@ -159,6 +177,6 @@ describe.each(BODIES)('%s: the outline pair and the pinholes of its keys', (part
       if (ring > 0) ringed.push(`${file.slice(0, -4)}: ${ring} px`);
     }
     // the measure is told when it fails: which keys wear a ring, and how many pixels of it
-    expect(ringed, `${pinholes} pinholes, ${looked} pixels of paint round them looked at`).toEqual([]);
+    expect(ringed, `${keys.length} keys, ${pinholes} pinholes, ${looked} pixels of paint round them looked at`).toEqual([]);
   }, 120_000);
 });
