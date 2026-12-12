@@ -1351,6 +1351,9 @@ function softEnds(items: readonly Item[], from: number, skip: ReadonlySet<Item>,
   return { rect: box, unit, top, bottom };
 }
 
+/** No bar: what `softEnds` skips where the things asked of are none of a list's bar (a tip that rides with its list). */
+const NO_BAR: ReadonlySet<Item> = new Set();
+
 /** A part reaches a pixel or more out of the box it belongs to, and lies on it. */
 function crosses(part: Rect, box: Rect): boolean {
   const out = part.x <= box.x - 1 || part.y <= box.y - 1 || part.x + part.width >= box.x + box.width + 1 || part.y + part.height >= box.y + box.height + 1;
@@ -1502,7 +1505,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
    * over them (`tipRides`): the file's own place of the list (`LayoutElement.scroll`, never past the list's end)
    * less the page's, in pixels.
    */
-  const rides: { rect: Rect; by: number }[] = [];
+  const rides: { rect: Rect; by: number; unit: number; soft: boolean }[] = [];
   /** The track of a bar the file draws itself, where one was laid (the pan bar of a window that pans). */
   let panTrack: Rect | null = null;
   const ref = referenceSize(lay.family);
@@ -1920,7 +1923,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         if (bar !== null) items.push(...bar.items);
         listBar = new Set(bar?.items ?? []);
         scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }) });
-        rides.push({ rect, by: Math.min(over, Math.max(0, (el.scroll ?? 0) * scale)) - at });
+        rides.push({ rect, by: Math.min(over, Math.max(0, (el.scroll ?? 0) * scale)) - at, unit: scale, soft: !banded.has(el) });
         // A control of the list (of the innermost list that scrolls): where the list must stand for it to be whole
         // in the window, its top at the window's top where it is taller than the window or lies above it.
         for (let i = foundFrom; i < found.length; i++) {
@@ -2106,6 +2109,10 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
    * file drew it (so the tip is drawn whole at the file's own place, where a file lets it reach past the
    * window's edge, and never reaches further out than the file let it). A tip with no pointer, or whose
    * pointer stands in no such window, stays as drawn.
+   * ITS SOFT END (tests/ui/list-fade.test.ts, red on 5ed8cb02 by 12 lines of the sideways phone's Save group): where
+   * the list's OWN edge cuts the tip so carried (the side on which the file did not let it reach past the
+   * window), the tip is told that edge's soft end by the list's own window and unit, as a row of the list is
+   * (`softEnds`); a list whose file lays a band of its own is told none (`banded`).
    * NOT BUILT: a tip laid before its list in the file (none of the carried files; a list is known once walked).
    * To undo: this function's call out.
    */
@@ -2119,7 +2126,10 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     let top = list.rect.y, foot = list.rect.y + list.rect.height;
     for (let i = from; i < items.length; i++) { top = Math.min(top, items[i]!.rect.y); foot = Math.max(foot, items[i]!.rect.y + items[i]!.rect.height); }
     for (let i = from; i < items.length; i++) carry(items[i]!, 0, list.by);
+    const own = list.soft ? softEnds(items, from, NO_BAR, list.rect, list.unit) : null;
+    const ends = own === null ? null : { ...own, top: own.top && top >= list.rect.y, bottom: own.bottom && foot <= list.rect.y + list.rect.height };
     cut(items, from, { x: list.rect.x, y: top, width: list.rect.width, height: foot - top }, true, false);
+    if (ends !== null && (ends.top || ends.bottom)) for (let i = from; i < items.length; i++) items[i]!.ends ??= ends;
   }
 
   for (const el of file.elements) {
