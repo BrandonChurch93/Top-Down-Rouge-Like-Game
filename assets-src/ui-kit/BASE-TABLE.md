@@ -2,11 +2,11 @@
 
 Made by `node pipeline/art/ui_kit.base_table.mjs` from the kit as built and the carried layouts; never edited by hand. MEASURED on the files; the times a screen stands in a ride are PICKS of the script (its `WHEN`, with their places). A picture costs its width times its height times 4 bytes while it is loaded; MB is 1,000,000 bytes, as in the picture ledger.
 
-THE BASE OF THE KIT: 134 files, 58,098,292 B (58.1 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
+THE BASE OF THE KIT: 134 files, 57,794,932 B (57.8 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
 
 | When it is first needed in a ride | Files | Bytes loaded | MB |
 |---|---:|---:|---:|
-| LIVE: the ride goes on under it | 55 | 12,882,628 | 12.9 |
+| LIVE: the ride goes on under it | 55 | 12,579,268 | 12.6 |
 | OPENS OUT OF PLAY: in one step, the ride standing still under it | 72 | 42,496,176 | 42.5 |
 | FROM AN OPEN PAUSE only | 1 | 1,241,280 | 1.2 |
 | THE RIDE'S END only | 0 | 0 | 0.0 |
@@ -82,7 +82,7 @@ The largest free trims, by the bytes a cut to the widest draw would give back:
 
 ## Drawn larger than cut
 
-The 52 files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's `from`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more; of a picture shipped with a short run (the plan of the trim) the ends alone are drawn, and its original holds the px only where each end is that many times longer there than in the file. REASONED, nothing made: every one cut at its widest draw would load 45,522,252 B more than now; each of the 24 that a judged window draws larger, cut at its widest draw in a judged window, 24,743,440 B more.
+The 52 files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's `from`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more; of a picture shipped with a short run (the plan of the trim) the ends alone are drawn, and its original holds the px only where each end is that many times longer there than in the file. REASONED, nothing made: every one cut at its widest draw would load 45,481,036 B more than now; each of the 24 that a judged window draws larger, cut at its widest draw in a judged window, 24,743,440 B more.
 
 | File | px | Drawn at, times its cut (window; layout) | In a judged window, times its cut (window) | The kept original | Its px | Holds the px of the widest draw |
 |---|---|---|---|---|---|---|
@@ -133,7 +133,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/strip.parchment.png` | 758 x 261 | 1.09 (1290 x 2796; evolution/evolution_m4_upright_phone_t150) | 1.00 (1179 x 2556) | `original/takes/strip_parchment_t1.png` | 2140 x 735 | YES |
 | `kit/plate.note.png` | 191 x 395 | 1.09 (1290 x 2796; import_save/focus_cancel_upright_phone_t150) | 1.00 (1179 x 2556) | `original/takes/plate_note_t5.png` | 932 x 1688 | YES |
 | `kit/button.gold.png` | 244 x 300 | 1.08 (3840 x 2160; kit_swatch/swatch_computer) | 0.86 (1179 x 2556) | `original/redraw/button.gold.normal.png` | 842 x 300 | no |
-| `kit/section.pill.png` | 800 x 120 | 1.06 (2752 x 2064; abandon_confirm/abandon_and_ride_ipad_t150) | 0.82 (1179 x 2556) | `original/redraw/section.pill.pill.png` | 800 x 120 | no |
+| `kit/section.pill.png` | 168 x 120 | 1.06 (2752 x 2064; abandon_confirm/abandon_and_ride_ipad_t150) | 0.82 (1179 x 2556) | `original/redraw/section.pill.pill.png` | 800 x 120 | no |
 | `kit/bar.xp.track.rim.png` | 2048 x 52 | 1.04 (3840 x 2160; banish_confirm/banish_carried_computer) | 0.65 (2048 x 1536) | `original/redraw/bar.xp.track.track.webp` | 2056 x 52 | no |
 | `kit/bar.xp.track.webp` | 2048 x 52 | 1.04 (3840 x 2160; banish_confirm/banish_carried_computer) | 0.65 (2048 x 1536) | `original/redraw/bar.xp.track.track.webp` | 2056 x 52 | no |
 | `kit/bar.xp.track.well.under.png` | 146 x 52 | 1.04 (3840 x 2160; banish_confirm/banish_carried_computer) | 0.65 (2048 x 1536) | `original/redraw/bar.xp.track.track.webp` | 2056 x 52 | no |
@@ -158,7 +158,6 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/banner.danger.png` | 715 x 153 | 437,580 | 1159 (1.621; 3840 x 2160; boss_warning/warning_boss_computer) | 744 | -444 | boss_warning, teach_captions |  |  |  |  |
 | `kit/bar.xp.track.rim.png` | 2048 x 52 | 425,984 | 2127 (1.038; 3840 x 2160; banish_confirm/banish_carried_computer) | 1340 | -79 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm, settings |  |  |
 | `kit/bar.xp.track.webp` | 2048 x 52 | 425,984 | 2127 (1.038; 3840 x 2160; banish_confirm/banish_carried_computer) | 1340 | -79 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm, settings |  |  |
-| `kit/section.pill.png` | 800 x 120 | 384,000 | 852 (1.064; 2752 x 2064; abandon_confirm/abandon_and_ride_ipad_t150) | 660 | -52 | boss_bar, hud |  |  | buy_confirm, defeat, refund_confirm, upgrades, victory |  |
 | `kit/plate.level.png` | 732 x 104 | 304,512 | 732 (1.000; 3840 x 2160; banish_confirm/banish_carried_computer) | 507 | 0 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm, settings |  |  |
 | `kit/bar.boss.dread.floor.png` | 1909 x 38 | 290,168 | 3818 (2.000; 3840 x 2160; boss_bar/bar_dread_computer) | 2412 | -1909 | boss_bar |  |  |  |  |
 | `kit/button.iconbox.pause.png` | 250 x 245 | 245,000 | 274 (1.094; 1290 x 2796; banish_confirm/banish_carried_not_approved_upright_phone) | 251 | -24 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm, settings |  |  |
@@ -169,6 +168,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/divider.arm.png` | 374 x 60 | 89,760 | 369 (0.985; 1290 x 2796; chest/chest_overflow_upright_phone; stand-in) | 337 | 5 | boss_warning (awaited) | chest (awaited) |  |  |  |
 | `kit/bar.health.track.well.under.png` | 168 x 130 | 87,360 | 135 (0.800; 3840 x 2160; banish_confirm/banish_carried_computer) | 94 | 33 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, teach_captions | credits, end_run_confirm, leave_prompt, restart_confirm, settings |  |  |
 | `kit/slot.hud.png` | 144 x 144 | 82,944 | 144 (1.000; 3840 x 2160; banish_confirm/banish_carried_computer_t125) | 88 | 0 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, revive_prompt, teach_captions | credits, settings |  |  |
+| `kit/section.pill.png` | 168 x 120 | 80,640 | 179 (1.064; 2752 x 2064; abandon_confirm/abandon_and_ride_ipad_t150) | 139 | -11 | boss_bar, hud |  |  | buy_confirm, defeat, refund_confirm, upgrades, victory |  |
 | `kit/timer.flourish.png` | 200 x 99 | 79,200 | 283 (1.414; 3840 x 2160; teach_captions/teach_ride_computer_t150) | 176 | -83 | boss_bar, boss_warning, found_banner, hud, land_rules, post_revive, teach_captions | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, revive_prompt, teach_captions | credits, settings |  |  |
 | `kit/bar.boss.track.well.under.png` | 160 x 94 | 60,160 | 130 (0.809; 3840 x 2160; boss_bar/bar_giant_computer) | 82 | 30 | boss_bar, hud |  |  | defeat |  |
 | `kit/marker.chest.png` | 156 x 90 | 56,160 | 194 (1.244; 3840 x 2160; hud/hud_chest_arrow_computer) | 156 | -38 | hud |  |  |  |  |

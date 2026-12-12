@@ -3079,6 +3079,69 @@
       "file": "trim/seal.star.wax.png",
       "sha256": "a52baf09c1343f399cef3a0b5594993465d8cd237933b6e450554661457ffa15"
     },
+    "kit/section.pill.png": {
+      "of": "assets-src/ui-kit/original/redraw/section.pill.pill.png",
+      "of_sha256": "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6",
+      "from": [
+        800,
+        120
+      ],
+      "scale": 1.0638020833333333,
+      "widest": {
+        "window": "2752 x 2064",
+        "layout": "abandon_confirm/abandon_and_ride_ipad_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          52,
+          52
+        ],
+        [
+          748,
+          116
+        ],
+        [
+          800,
+          168
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          120,
+          120
+        ]
+      ],
+      "size": [
+        168,
+        120
+      ],
+      "short": 64,
+      "rows": {
+        "section.pill": {
+          "caps": [
+            52,
+            52
+          ],
+          "clear_from": [
+            47,
+            48
+          ],
+          "run": 64
+        }
+      },
+      "file": "trim/section.pill.png",
+      "sha256": "2df48b6884bc7722bac2611ef973d97df621965d94a0dfb3fe57f1b4029f84a6"
+    },
     "kit/section.strip.iron.webp": {
       "of": "assets-src/ui-kit/narrow/section.strip.iron.webp",
       "of_sha256": "57392dd8613192eed4a74ed2ef994bcb92a4fc5de9b3d6d386c463c98a62575b",
