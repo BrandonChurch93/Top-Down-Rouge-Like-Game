@@ -24,10 +24,11 @@
 //   Asked of each: where a code of the store can be read, one of the two export offers the notices know hands
 //   it; where nothing reads, H9's two other ways on (playing in memory, the explicit reset) are offered, by the
 //   names the notices' binder gives them.
-//   CONTROLS, green when written (one an end and a store, in the first window alone): neither the Take over
-//   nor a second of steps writes the store, the save keeps what can be read as it was, and once the results
-//   are LEFT by their way to the Main menu the view of the unread save stands with its three offers live and
-//   its export hands what can be read, or nothing where nothing reads.
+//   CONTROLS, green when written and green with the cure (one an end and a store, in the first window alone):
+//   neither the Take over nor a second of steps writes the store, the save keeps what can be read as it was,
+//   and once the results are LEFT (by their way to the Main menu where they stand yet, by the page itself where
+//   it has left them) the view of the unread save stands with its three offers live and its export hands what
+//   can be read, or nothing where nothing reads.
 //
 // AS BUILT (src/app/core.ts): the view of the unread save waits for the ride to be left (`viewSettled`), a ride
 // under way is left when the profile is this page's again (`cutOff`), and after LOAD SAVED every ride on hand
@@ -199,9 +200,15 @@ describe('a Take over on the results of an ended ride that finds a store the pag
       await unanswered(web, saves.retry());
       expect(same(store.kept, before), 'the store is as it was').toBe(true);
       expect(saves.readableExport(), 'what can be read is as it was').toBe(readable);
-      expect(live(core), 'the results offer the Main menu').toContain(MAIN);
-      expect(core.act(MAIN), 'the press is taken').toBe('screen');
-      aSecond(core);
+      // The results are left: by their way to the Main menu where they stand yet, by the page where it left them.
+      if (core.screen().id === results) {
+        expect(live(core), 'the results offer the Main menu').toContain(MAIN);
+        expect(core.act(MAIN), 'the press is taken').toBe('screen');
+        aSecond(core);
+      } else {
+        expect(core.state(), 'the page left the ended ride by itself: none is on hand').toBeNull();
+        expect(RESULT_SCREENS, 'and it stands on no result').not.toContain(core.screen().id);
+      }
       expect(live(core), 'the three offers of the view are live').toEqual(expect.arrayContaining([...OFFERS[unread]]));
       expect(handed(core), 'the export hands what can be read, or nothing').toEqual(readable === null ? [] : [readable]);
       await unanswered(web, saves.retry());
