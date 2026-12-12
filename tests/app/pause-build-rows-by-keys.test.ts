@@ -31,12 +31,23 @@
 // NOT HELD HERE: which key it is (the plan's line names none for a list of the Pause: the lead's); the Stats
 // tab; a controller's reader (its intents are the keys' own, READ above); the results' list on the phones.
 // A cure that moves the list by a key of its own, without the focus, turns `pressed` below by its own word.
+//
+// THE CURE (CURE LOT WA, Dec 12, 2026; the scaffold builder, over floor reader 3's file as it stood RED) moves
+// the list by a key of its own, so `pressed` is turned as the line above says, and nothing else of this file.
+// THE KEY, a PICK until the lead rules it: the plan's own map names one action "Turn plinth left / Page up"
+// and "Turn plinth right / Page down" (l.264, l.265: `[` and `]`, `LT` and `RT`); its intent is `turn`, and on
+// a screen that shows no plinth the app's taker answers it `none`. The page then moves the list a page
+// (src/app/inputs/lists.ts `pagedAt`; src/app/game.ts `intent` calls it after the taker). Here the keys of
+// that action are read from the plan's map (`turnCaps`), pressed after the keys of l.288, and after each press
+// the list is moved by `pagedAt` as the page moves it. The page's own call in src/app/game.ts is ridden by no
+// test under Node: NOT HELD HERE.
 // No name of the game is typed: the items are the catalogue's, the counts the rules'.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { Focus, listsFor, oneEach, takeIntent } from '../../src/app/inputs/intents';
-import { keyIntent } from '../../src/app/inputs/keyboard';
+import { PLAN_KEYS, TURN_WAYS, capCode, keyIntent, turnCaps } from '../../src/app/inputs/keyboard';
+import { pagedAt } from '../../src/app/inputs/lists';
 import { settingNumbers } from '../../src/data/index';
 import { RELIC_IDS, WEAPON_IDS } from '../../src/sim/cards/pool';
 import { nameOf } from '../../src/ui/words';
@@ -51,6 +62,8 @@ const LIST = 'build list';
 const KEYS: readonly { code: string; shift: boolean }[] = [
   { code: 'ArrowDown', shift: false }, { code: 'ArrowUp', shift: false }, { code: 'ArrowRight', shift: false },
   { code: 'ArrowLeft', shift: false }, { code: 'Tab', shift: false }, { code: 'Tab', shift: true },
+  // The keys of the plan's Page up and Page down (l.264, l.265), as its map writes them: read, not typed.
+  ...TURN_WAYS.flatMap((way) => turnCaps(way, undefined, PLAN_KEYS.keyboard)).flatMap((cap) => { const code = capCode(cap); return code === null ? [] : [{ code, shift: false }]; }),
 ];
 
 /** A ride of the first level paused at its first step with every slot of the build filled; the rows' names in the build's order. */
@@ -99,8 +112,11 @@ function pressed(core: Core, names: readonly string[]): { seen: Set<string>; scr
     expect(intent, `${key.code} is a key of the Pause`).not.toBeNull();
     const round = 2 * (composed(core, at).controls.filter((c) => c.enabled).length + 1);
     for (let n = 0; n < round; n++) {
-      takeIntent(core, focus, composed(core, at).controls, intent!);
+      const laid = composed(core, at);
+      const taken = takeIntent(core, focus, laid.controls, intent!);
       screens.add(core.screen().id);
+      // The page's rule after the taker (src/app/game.ts `intent`): a Page up or a Page down the screen took as no turn moves its list a page.
+      at = pagedAt(intent!, taken, laid.scrolls, laid.items, at) ?? at;
       at = followed(core, focus, at);
       const on = focus.peek(core.screen(), composed(core, at).controls);
       if (on !== null) stops.add(on);

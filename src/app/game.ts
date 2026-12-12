@@ -68,7 +68,7 @@ import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
-import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
+import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, pagedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
@@ -1478,7 +1478,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function intent(i: Intent): void {
     refresh();
     if (i.kind === 'confirm') pressedOn(focus.peek(core.screen(), controlsNow()));
-    takeIntent(core, focus, controlsNow(), i);
+    const taken = takeIntent(core, focus, controlsNow(), i);
+    // THE PAGE (row O3238; ./inputs/lists.ts `pagedAt`): the plan's Page up and Page down, where the screen that
+    // stands took the press as no turn of a plinth, move its list a page. Not asked while the screen waits or
+    // fades: what is composed then takes no press (`controlsNow`).
+    const paged = stale || composed === null || core.fading() !== null ? null : pagedAt(i, taken, composed.scrolls, composed.items, scrollAt);
+    if (paged !== null) { scrollAt = paged; refresh(); }
   }
   /** The hand that stands, as one word: a key lifted under another hand, or under none, chooses nothing. */
   function handKey(): string {
