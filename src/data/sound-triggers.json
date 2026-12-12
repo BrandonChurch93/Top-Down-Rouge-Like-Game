@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 147,
+      "bossBeat": 149,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2184,
+    "lines": 2187,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -2641,12 +2641,20 @@
       {
         "key": "enemy_la7_lantern_courtier|Follow Her Through|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_lantern_courtier|B292",
+        "trigger": "bossBeat"
       }
     ],
     "B293": [
       {
         "key": "enemy_la7_lantern_courtier|Fall Back|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_lantern_courtier|B293",
+        "trigger": "bossBeat"
       }
     ],
     "B294": [
@@ -3540,6 +3548,10 @@
     "B430": [
       {
         "key": "*|coins",
+        "trigger": "bossBeat"
+      },
+      {
+        "key": "enemy_la7_hob_horse_thief|B430",
         "trigger": "bossBeat"
       }
     ],

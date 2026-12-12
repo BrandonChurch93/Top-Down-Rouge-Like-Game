@@ -2,6 +2,24 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3318, the boss roles' half BUILT: B292, B293 and B430 paired also with a moment told by the cue; B322 HELD (Dec 12, 2026, 2:25 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3318-bound`, over 47dfa391 (the bosses' half, pushed 2:24 AM on the prober's GO, read back at origin): the RED 789bdd92, then this cure. NOT pushed at this writing: the reads go to the prober first. Asked by the boss roles' builder (2:14 AM) for his four keys of the row. No file of pipeline/lib opened.
+
+THE ROWS: six hand rows in `pipeline/sound-triggers.where.tsv`, two for each cue, the line it had first: B292 (`attackBeat enemy_la7_lantern_courtier|Follow Her Through|tell`, `bossBeat enemy_la7_lantern_courtier|B292`), B293 (`attackBeat enemy_la7_lantern_courtier|Fall Back|strike`, `bossBeat enemy_la7_lantern_courtier|B293`), B430 (`bossBeat *|coins`, `bossBeat enemy_la7_hob_horse_thief|B430`). The made data: 2,187 lines (2,184 on 47dfa391), bossBeat 149 (147), attackBeat 610 as before; data set sha256 begins 41373296.
+
+A THING TO KNOW (the core math's builder's word, and true of my rows too): a hand row takes the place of the line read from the plan's words, so the line each cue had is now written out and no longer follows those words if they turn.
+
+ANOTHER OWNER'S FILE, by his yes (the core math's builder, 2:24 AM): three rows of `BY_HAND` in `tests/sound/gen/pairing-gen.ts`; B430's star by its name `ANY`, as he turned it.
+
+TEST: `tests/data/sound-triggers.test.ts`, red first 3 failed of 23, now 23 of 23.
+
+HELD ALONE for the lead's word (sent 2:23 AM): B322, asked at its entry key 2 in the place of its line at the body's spawn. ASKED of the roles' builder, no word yet: whether B315 and B323 want a moment's line beside their beats; whether a second form of a body has an id of its own (my made file holds one id for each body).
+
+NOT TOUCHED: B340 and B612 (the lead's to rule); the Fox Plunder-Rider's coins at its own key.
+
+UNDO: take a cue's two rows out and run `node pipeline/data.mjs`; take its row out of `BY_HAND`.
+
 ## O3318 BUILT: the bound B345 paired also with a moment told by the cue (Dec 12, 2026, 2:12 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-o3318-bound` (the name said to the lead by the prober at 2:10 AM; NOT pushed at this writing: the reads go to the prober first), over fd874b5b (`agent/pipeline_builder-b069-chain`): the RED 15c11006, then this cure. Asked by the bosses' builder (2:07 AM) for his half of the keeper's row O3318 (the core math's builder's red test of Land 7, `tests/lands/la7/entry-key-sounds.test.ts`, STATED by both, not in my store, not ridden by me). No file of pipeline/lib opened.

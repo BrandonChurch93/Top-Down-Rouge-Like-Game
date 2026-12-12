@@ -183,10 +183,16 @@ hand	B281	Briar Boggart (LA7): boggart_moss_tear	bossBeat	enemy_la7_briar_boggar
 hand	B283	Briar Boggart (LA7): stone_plant_thud	attackBeat	enemy_la7_briar_boggart|Overhead Smash|strike
 hand	B283	Briar Boggart (LA7): stone_plant_thud	bossBeat	enemy_la7_briar_boggart|B283
 hand	B288	Briar Boggart (LA7): flail_chain_whirl	bossBeat	enemy_la7_briar_boggart|B288
+hand	B292	Lantern Courtier (LA7): vine_arch_grow	attackBeat	enemy_la7_lantern_courtier|Follow Her Through|tell
+hand	B292	Lantern Courtier (LA7): vine_arch_grow	bossBeat	enemy_la7_lantern_courtier|B292
+hand	B293	Lantern Courtier (LA7): vine_arch_step	attackBeat	enemy_la7_lantern_courtier|Fall Back|strike
+hand	B293	Lantern Courtier (LA7): vine_arch_step	bossBeat	enemy_la7_lantern_courtier|B293
 hand	B344	Giant Gloam Hound (LA7): gloamhound_growl	bossBeat	enemy_la7_giant_gloam_hound|B344
 hand	B345	Giant Gloam Hound (LA7): gloamhound_bound	attackBeat	enemy_la7_giant_gloam_hound|Pounce Chain|strike
 hand	B345	Giant Gloam Hound (LA7): gloamhound_bound	bossBeat	enemy_la7_giant_gloam_hound|B345
 hand	B346	Giant Gloam Hound (LA7): gloamhound_land	bossBeat	enemy_la7_giant_gloam_hound|B346
+hand	B430	family coin_spill: the Runner spills coins at each fifth of health	bossBeat	*|coins
+hand	B430	family coin_spill: the Runner spills coins at each fifth of health	bossBeat	enemy_la7_hob_horse_thief|B430
 hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la1_giant_gargoyle_hound|B441
 hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la2_giant_dire_wolf|B441
 hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la4_giant_jackal_raider|B441
