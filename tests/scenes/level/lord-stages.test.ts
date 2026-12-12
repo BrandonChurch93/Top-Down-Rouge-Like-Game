@@ -1,7 +1,7 @@
 // The scene's reading of a lord's stages 'break' and 'dying' (the lead's order of Dec 4, 2026, 8:04 PM MT;
 // src/sim/contract/types.ts, BossStage: "'break' is a lord's phase break ... 'dying' runs for lord_death_s
 // after victory locks"; the lords' switch LORD_WRITES_BREAK_AND_DYING_STAGES of src/sim/boss/lords/seam.ts,
-// off today, behind which the lords' frame writes them): "a lord in a break or dying must draw as the fight
+// which is on, behind which the lords' frame writes them): "a lord in a break or dying must draw as the fight
 // draws: the ring kept at its place, the arena item in the fight's form."
 // No scene test rides a lord's break, so each stage is laid into a snapshot by hand: the same ticks are shown
 // to two scenes, one told `fight` and one told the stage, and the two lists are one list.
@@ -71,7 +71,7 @@ const arenas = (list: DrawItem[]): DrawItem[] => list.filter((it) => it.kind ===
 
 describe('a lord\'s break and dying draw as the fight draws', () => {
   it('says the fight\'s word for both, and every other stage as it is', () => {
-    // The three stages the rules write with the lords' switch off are said as they are: no draw of today changes.
+    // The three other stages are said as they are; the lords' two, which the rules write, are said as the fight.
     for (const stage of EVERY_STAGE) expect(drawnStage(stage)).toBe(LORD_STAGES.includes(stage) ? 'fight' : stage);
     // The arena's item says no form the table does not name.
     const named = casesOf('arena').map(([, form]) => form);

@@ -1633,8 +1633,8 @@ export const LORD_ROLE = 'lord';
  * break ... 'dying' runs for lord_death_s after victory locks"; the lead's order of Dec 4, 2026, 8:04 PM MT:
  * "a lord in a break or dying must draw as the fight draws: the ring kept at its place, the arena item in the
  * fight's form"). The lords' frame writes the two behind its switch (src/sim/boss/lords/seam.ts,
- * LORD_WRITES_BREAK_AND_DYING_STAGES); with it off the stage is 'fight' through both, so nothing drawn today
- * changes. What a break or a death shows of its own is the fight's pose and the lords' moments, not the ring.
+ * LORD_WRITES_BREAK_AND_DYING_STAGES), which is on: the state says 'break' and 'dying', and the scene draws
+ * both as 'fight'. What a break or a death shows of its own is the fight's pose and the lords' moments, not the ring.
  */
 export function drawnStage(stage: BossStage): 'warning' | 'fight' | 'dead' {
   return stage === 'break' || stage === 'dying' ? 'fight' : stage;
