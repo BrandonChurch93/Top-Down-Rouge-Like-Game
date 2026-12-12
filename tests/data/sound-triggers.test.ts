@@ -310,15 +310,17 @@ describe('the sound triggers', () => {
   // tests of the lands, the keeper's row O3281). Such a cue is told by a moment of its own, once a Chain, for each of
   // its bodies, and holds no beat of the card. The two cues are named here by the keeper's row; the bodies are read
   // from the cue's own name or, for a family's row, from the members of the plan's map, and their ids from the
-  // catalogue. The giants' own snarls (B069 of Land 1) are NOT in this table: whether a snarl is once a Chain is a
-  // question at the lead.
+  // catalogue. A giant's own snarl is the same sound of the same Tell: the Giant Gargoyle Hound's (B069, "warning
+  // (tell) of G2") is RULED once a Chain, at the first lane's tell (the lead, Dec 12, 2026, 12:29 AM MT, pb83 (4);
+  // game-plan/ENEMIES-bosses.md, card G2; game-plan/SOUND.md, the cue's row).
   const ONCE_A_CHAIN: readonly { row: string; id: string }[] = [
     { row: 'O3281', id: 'B344' },
     { row: 'O3281', id: 'B441' },
+    { row: 'pb83 (4)', id: 'B069' },
   ];
   it.each(ONCE_A_CHAIN)('asks the cue $id of a Pounce Chain\'s Tell at a moment told by the cue, once for each of its bodies, and at no beat of the card (row $row)', ({ id }) => {
     const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
-    expect(cue[id]!.plays_when, id).toMatch(/^tell of G2 Pounce Chain\b/);
+    expect(cue[id]!.plays_when, id).toMatch(/^(?:tell of G2 Pounce Chain|warning \(tell\) of G2)\b/);
     // The ids of the bodies, by land and shown name, from the catalogue's bestiary.
     const ids = new Map<string, string>();
     for (const [group, of] of Object.entries(catalogue)) {
