@@ -15,6 +15,91 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 151: the seventy-first sweep, the first of a fourth set of changes: seven of 57 stand, one is held, six change nothing in a run (Dec 12, 2026, 1:54 AM MT, clock read)
+
+THE SEVENTY-FIRST SWEEP. Head: agent/elites-sweep 32231d8ad573b51296400c7edaf4dfac0bb822ec (tree 3782c7b3;
+one commit over efde277e, the head of the seventieth; one file, tests/sim/enemies/elites/sweep-edges.test.ts
++48 and -0; no file of src; the cure is not on this line, its head unchanged, agent/elites-snap-not-his-red
+9f5c899de4d21fc7280a34de56499da49663997f). Pushed and read back by git ls-remote. Free disk 5698 MB (read).
+
+MEASURED on that head: the fast folder with tests/engine-math.test.ts (real-loop and soak files left out) 67
+files, 3,438 passed, 0 failed, 1 skipped (1:48:04 AM to 1:48:56 AM); the same UNDER THE GUARD'S SETUP FILE
+BY A SCRATCH CONFIG (tests/tools/modules-watch.setup.ts of 6cf4a0cb, blob 107e0e0a, laid for the run by git
+restore, its hash read, taken out after; the SETUP FILES line names it) exit 0, 67 files, 3,438 passed, 0
+failed, 1 skipped (1:49:22 AM to 1:50:16 AM); tsc --noEmit exit 0; node tools/skips.mjs --check exit 0; node
+tools/plan-values.mjs --check exit 0. NOT RUN: real-loop, soak, the whole npm test, build, tests/lands.
+
+THE FOURTH SET (my move, named to the lead in el123; the tool alone, nothing of the repo): a branch forced
+each way ("if (" with "if (true || " and with "if (false && "), the other side of a comparison (" < " with "
+> " and so on: the first set moved the edge alone), nought for one after a comparison, an assignment, a
+comma or a colon (never before a digit or a point), and a word of a stage or a phase for another. The tool's
+count before the sweep, read on the sweep's branch: 970 changes on 450 lines of the four files.
+
+THE SWEEP. Seed 71, 1:09:43 AM to 1:34:06 AM, alone: 57 changes (45 of play.ts, 10 of cards.ts, 1 of
+reads.ts, 1 of way.ts), each alone; 50 caught and 7 stood, none without an end. No row called caught took
+more than twice the folder's time (the longest 47 s). Caught, by operator: an "if (" forced yes 14 of 15; a
+word of a stage or a phase for another 7 of 10; ", 0)" to ", 1)" 1 of 1; an "if (" forced no 12 of 13; ": 0"
+to ": 1" 4 of 5; ">" to "<" 2 of 2; "<" to ">" 1 of 1; "= 0;" to "= 1;" 2 of 2; ">=" to "<=" 3 of 3; "=== 0"
+to "=== 1" 0 of 1; "<=" to ">=" 4 of 4.
+
+HELD, one (MEASURED 1:44:10 AM to 1:44:29 AM on the head's tests, the 2 tests of this sweep: green without
+the change; 2 failed with it):
+- play.ts l.2014, `playOn`, "if (cards.length === 0) return 'free';" with "=== 1". A body of no cards went
+  on and was given a bag. On the folder's tests as they stood before this sweep's, 0 of 1,149,301 asks of
+  `playOn` were of such a body (a mark in play.ts for one run): the frame asks `plays` first. Held: the
+  hand's think asked of a walker, of a named elite with a walker's body and of one of no known body says
+  free and writes nothing on any of them, with a boss's warning or without, plain and veteran. Each of the
+  three clauses was run alone against the change: the body as it was, red (2 failed); no bag of the hand's,
+  red (2 failed); the word 'free', NOT red (2 passed; STATED by reading: with no card the loop of the cards
+  makes no turn and the answer is `keepBand`'s, free on these bodies), kept for the line's own word and held
+  by nothing of this change.
+
+CHANGE NOTHING IN A RUN, six. The probe of plays (1:35:01 AM to 1:40:45 AM, alone: 832 plays, 13 ways, a
+hash of every tick, with each change alone) differs on 0 plays for each of the five it was run with (four of
+these six and the held one, which no bed of the probe reaches); the two words of a type were not probed. tsc
+--noEmit was run with four of the changes, each alone (1:41:01 AM to 1:41:48 AM), and refuses each; the
+files were put back by the kept copies, equal by cmp.
+- play.ts l.324, `bare`, the type of `beat`, "'tell'" with "'live'", and cards.ts l.606, interface MarkInit,
+  `from?`, "'strike'" with "'tell'": a word of a type, gone before a run. tsc refuses each (2 and 4 errors).
+  THE TOOL IS MENDED for the sweeps to come: a word of a stage in a union of a type is passed over (the
+  count at seed 72 after the mend: 841 changes on 391 lines).
+- play.ts l.790, `beginAct`, the circle of a summon's site, "from: 'tell'" with "'live'". STATED by reading:
+  the circle is handed straight to `lay`, which does not read `from`; `askedOf` and `beginAct` read it, of
+  an act's marks. tsc refuses it (1 error).
+- play.ts l.2128, `playOn`, the root on a rush, "if (h && h.own['form'] === 'rush')" with "if (true || h &&
+  ...". Every mark of the list spent, not the rush's alone. MEASURED by two probes of my own (STATED
+  figures, no test holds them): on 489 roots laid on each tick of a rush's strike in turn (12 plays, the six
+  cards with a rush, plain and veteran) the list held one mark, the rush's; on 489 ticks of a rush's strike
+  played after the elite's other card (12 plays) the same. On the folder's tests 38 roots of a rush were
+  met, 0 with another mark on the list. tsc refuses it (2 errors). No test: no card puts a second mark on
+  the list of a rush's strike, so the two readings cannot be told apart by a play.
+- cards.ts l.769, `rallyCard` (a const of `build`), the ring's "live: look === 'aura' ? ticks(n('strike_s'))
+  : 0" with ": 1". Each of its 4 calls names the look 'aura': no card reaches the other arm.
+- way.ts l.18, `wayACodes`, "if (wayA) return wayA;" with "if (false && wayA)". A memo: the list is read
+  from the plan's table again at each ask, the same.
+
+None is a fault of the game as it stands: src is unchanged and right on each. No PICK in src. The marks
+(console.log lines in play.ts for one run on the tests as they stood before this sweep's: 67 files, 3,436
+passed) were put back by the kept copy, equal by cmp; nothing of them is committed. A FAULT OF MY OWN PROBE,
+caught before it was written: the first probe of the roots read the act of the card first begun, not of the
+card under way, and counted ten ticks of X-Cleave Finish (the Twin-Blade Rush's link, no rush) as a rush's;
+the figures above are of the mended probe.
+
+THE LANDING BUILDER: one line at 1:52 AM, the sweep line's new head. MEASURED, this head's tree with the
+cure's two files laid over it in my checkout for one run and put back clean (play.ts equal by cmp, status 0
+lines), 1:51:38 AM to 1:52:30 AM: 68 files, 3,446 passed, 0 failed, 1 skipped.
+
+TALLY, sweeps 8 to 71 (ELITES 150's figures and this sweep's): 1,854 changes, 1,506 caught, 2 did not end,
+346 stood: 141 held, 197 change nothing, 8 named and not held; beside them 4 made by hand, held. 2,110 rows.
+
+ROW O3320 (the keeper, 1:47 AM MT): two reds of tests/lands/la5/elite-cards.test.ts on the eighth round's
+cut 13e37adf; the file is the lords' builder's, the reading and the ride on the cut are mine by the keeper's
+word, a mend on the lords' builder's yes (given 1:53 AM MT). The cut's tree is asked of the sandbox prober;
+nothing of it is typed or run yet. Sweep 72 is held back for it.
+
+MAILS: one line to the landing builder (1:52 AM); el124 to the lead follows this record. Every git of this
+head and of this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 150: the seventieth sweep, two of 10 stand and both are held; the third set is made whole (Dec 12, 2026, 1:09 AM MT, clock read)
 
 THE SEVENTIETH SWEEP. Head: agent/elites-sweep efde277ec602f28e4df64077560234b017ce3ea3 (tree 84a77c75; one
