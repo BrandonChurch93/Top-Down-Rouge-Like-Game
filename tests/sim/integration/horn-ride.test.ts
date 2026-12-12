@@ -32,9 +32,18 @@
 // `pickupCollected` of the Horn's kind. A gem is ON THE SCREEN where its place lies in `state.view` (a gem
 // has no size in the data). A thing MOVED in a call where its place after is not its place before, or it
 // is gone.
+// THE WORD `flies` (set right Dec 12, 2026, on the landing builder's finding in his mail of 4:32 AM MT; the
+// contract's GroundThing, src/sim/contract/modules.ts; game-plan/BALANCE.md l.369, a middle boss is "paid as
+// one shower of gems that all fly to him"): a gem laid by `field.place` with the word is pulled "from the
+// tick it is laid, wherever it lies, in view or out of it". So the watch reads that door too, and writes
+// nothing: a gem that is new after a call with the word, or that grew by it (the field's pick: the gem joined
+// flies), is a gem OF THE WORD. It is no gem of the Horn and no stray: it moves in the first live call of
+// `collect` after it is laid and in every one from then until it is gone, and its arrival is asked as any
+// gem's. A ride meets a middle boss's fall by luck: no count of them is asked.
 // One clause a test: see the tests' own names.
 // NOT HELD HERE: the speed of the flight (tests/sim/field); what the cards make of the XP (their
-// multiplier, a level gained); a Horn in the band of a locked ring; two Horns in one touch; a chest on the
+// multiplier, a level gained); the way and the speed of a gem of the word `flies`, and that it waits with the
+// knight down (tests/sim/field/gem-flies.test.ts, gem-flies-held.test.ts); a Horn in the band of a locked ring; two Horns in one touch; a chest on the
 // screen at a touch is met by luck and no count of it is asked; the drop chances and the carriers' mark
 // (tests/sim/field/tactical.test.ts); the touch radius; a Horn the cap turns away; a coin or a food the
 // knight is already pulling or touching; other levels and lands; anything painted or heard.
@@ -44,7 +53,7 @@ import { describe, expect, it } from 'vitest';
 import { hypot } from '../../../src/core/math';
 import { LINE, PICKUP, tacticalCount } from '../../../src/sim/field/index';
 import { STEER_GRID, ZOOM_NONE, buildModules, levelId, ticksOf } from '../../../src/sim/index';
-import type { Ctx, InputBody, LevelId, Modules, RunStart, SimEvent, State } from '../../../src/sim/index';
+import type { Ctx, GroundThing, InputBody, LevelId, Modules, RunStart, SimEvent, State } from '../../../src/sim/index';
 import { BED_SEEDS, FightRider, bedRun, data, start } from './bed';
 import type { BedRider, BedRun } from './bed';
 import { rideLimit } from './limits';
@@ -132,22 +141,26 @@ interface Seen {
   coinMet: number; foodMet: number; chestMet: number;
   /** The ids of the gems that grew by a merge: written by the stage's hand, read by the watch. */
   merged: Set<number>;
+  /** Gems laid with the contract's word `flies` (new by such a call of `place`, or grown by it). */
+  worded: number;
   /** The clauses' finds, each a line. */
-  pull: string[]; way: string[]; xp: string[]; stray: string[]; gold: string[]; stays: string[]; harm: string[]; taken: string[]; lies: string[]; cap: string[];
+  pull: string[]; way: string[]; xp: string[]; stray: string[]; word: string[]; gold: string[]; stays: string[]; harm: string[]; taken: string[]; lies: string[]; cap: string[];
 }
 
-/** The real modules with the watch on the field's `collect` and on the cards' `gainXp`. It calls the real ones with what it was given and writes nothing of the state. */
+/** The real modules with the watch on the field's `collect` and `place` and on the cards' `gainXp`. It calls the real ones with what it was given and writes nothing of the state. */
 function watched(): { modules: Modules; seen: Seen; still: () => number } {
   const real = buildModules();
   const seen: Seen = {
     touches: [], twice: NONE, most: NONE, born: NONE, bornAt: [], onMet: NONE, onFar: NONE, offMet: NONE, offLeft: NONE, pulled: NONE, arrived: NONE,
-    mergedMet: NONE, mergedArrived: NONE, coinMet: NONE, foodMet: NONE, chestMet: NONE, merged: new Set(),
-    pull: [], way: [], xp: [], stray: [], gold: [], stays: [], harm: [], taken: [], lies: [], cap: [],
+    mergedMet: NONE, mergedArrived: NONE, coinMet: NONE, foodMet: NONE, chestMet: NONE, merged: new Set(), worded: NONE,
+    pull: [], way: [], xp: [], stray: [], word: [], gold: [], stays: [], harm: [], taken: [], lies: [], cap: [],
   };
   /** The gems in flight: the step each began on, and whether the Horn set it flying. */
   const flight = new Map<number, { since: number; horn: boolean }>();
   /** The gems a touch found on the screen, not yet in flight: the step of the touch. They fly from the call after. */
   let horned = new Map<number, number>();
+  /** The gems of the word `flies` that lie on the ground yet: the step each was laid on. Kept over a step that is not live: the field keeps them too. */
+  const worded = new Map<number, number>();
   /** The gems a touch found off the screen, the coins, and the things that lie (foods, chests) it found on it: for the call after. */
   let offGems = new Set<number>();
   let coins = new Set<number>();
@@ -168,11 +181,26 @@ function watched(): { modules: Modules; seen: Seen; still: () => number } {
     },
     field: {
       ...real.field,
+      place(state: State, ctx: Ctx, thing: GroundThing): void {
+        if (thing.kind !== 'gem' || thing.flies !== true) {
+          real.field.place(state, ctx, thing);
+          return;
+        }
+        // The word `flies`: the gem that is new after the call, or the one that grew by it, is of the word.
+        const were = new Map(state.field.gems.map((g) => [g.id, g.xp]));
+        real.field.place(state, ctx, thing);
+        for (const g of state.field.gems) {
+          if (were.get(g.id) === g.xp) continue;
+          if (!worded.has(g.id)) seen.worded += ONCE;
+          worded.set(g.id, worded.get(g.id) ?? state.clock.tick);
+        }
+      },
       collect(state: State, ctx: Ctx): void {
         const tick = state.clock.tick;
         // The field does nothing on a step that is not live or with a knight who is down: nothing is asked of it.
         if (state.run.phase !== 'live' || state.rider.hp <= NONE) {
           real.field.collect(state, ctx);
+          for (const id of [...worded.keys()]) if (!state.field.gems.some((g) => g.id === id)) worded.delete(id);
           flight.clear();
           coinFlight.clear();
           horned = new Map();
@@ -233,8 +261,12 @@ function watched(): { modules: Modules; seen: Seen; still: () => number } {
               seen.pulled += ONCE;
               flight.set(b.id, { since: tick, horn: true });
             } else seen.pull.push(`${who}: it lay on the screen at the touch of the step ${touchAt} and did not move in the call after`);
+          } else if (worded.has(b.id)) {
+            // Laid with the word `flies`, not yet in flight by the watch's book: it flies from this call, wherever it lies.
+            if (moved) flight.set(b.id, { since: tick, horn: false });
+            else seen.word.push(`${who}: laid with the word \`flies\` on the step ${worded.get(b.id)}, it did not move in a live call after`);
           } else if (moved) {
-            // Neither in flight nor found by a touch: only the knight's own reach may move it.
+            // Neither in flight, nor found by a touch, nor of the word: only the knight's own reach may move it.
             if (inReach(b, him, reach)) flight.set(b.id, { since: tick, horn: false });
             else seen.stray.push(`${who}: out of the knight's reach (${hypot(b.x - him.x, b.y - him.y)} L of ${reach}), found by no touch, ${gone ? 'it is gone' : `it moved to ${a.pos.x},${a.pos.y}`}`);
           } else if (offGems.has(b.id) && !inReach(b, him, reach)) seen.offLeft += ONCE;
@@ -249,6 +281,7 @@ function watched(): { modules: Modules; seen: Seen; still: () => number } {
           if (gone) {
             taken.push({ id: b.id, xp: b.xp, horn: fly?.horn === true });
             flight.delete(b.id);
+            worded.delete(b.id);
           }
         }
         // An arrival: one event of the gem's kind and one gain of XP by the gem's word, of the gem's XP, in the order of the ground.
@@ -460,7 +493,7 @@ const STAGE = (() => {
 })();
 /** A ride's line of what it met. */
 function lineOf(name: string, steps: number, sought: number, s: Seen, still: number): string {
-  return `${name}: ${steps} steps, ${sought} askings steered at a Horn; touches ${s.touches.length} (of more than one Horn ${s.twice}; Horns new in a call ${s.born}, at a touch on the steps ${s.bornAt.slice(NONE, SAID).join(', ') || 'none'}), the first on the steps ${s.touches.slice(NONE, SAID).join(', ') || 'none'}; gems on the screen at a touch, not in flight ${s.onMet} (out of the knight's reach ${s.onFar}), that moved in the call after ${s.pulled}, that arrived ${s.arrived}, that fly yet ${still}; merged gems on the screen at a touch ${s.mergedMet}, arrived ${s.mergedArrived}; gems off the screen at a touch ${s.offMet}, out of his reach in the call after and left ${s.offLeft}; coins on the screen at a touch and out of his reach after ${s.coinMet}; foods on the screen at a touch ${s.foodMet}; chests ${s.chestMet}; the most Horns on the field, reserved and loose ${s.most}`;
+  return `${name}: ${steps} steps, ${sought} askings steered at a Horn; touches ${s.touches.length} (of more than one Horn ${s.twice}; Horns new in a call ${s.born}, at a touch on the steps ${s.bornAt.slice(NONE, SAID).join(', ') || 'none'}), the first on the steps ${s.touches.slice(NONE, SAID).join(', ') || 'none'}; gems on the screen at a touch, not in flight ${s.onMet} (out of the knight's reach ${s.onFar}), that moved in the call after ${s.pulled}, that arrived ${s.arrived}, that fly yet ${still}; merged gems on the screen at a touch ${s.mergedMet}, arrived ${s.mergedArrived}; gems off the screen at a touch ${s.offMet}, out of his reach in the call after and left ${s.offLeft}; coins on the screen at a touch and out of his reach after ${s.coinMet}; foods on the screen at a touch ${s.foodMet}; chests ${s.chestMet}; the most Horns on the field, reserved and loose ${s.most}; gems laid with the word \`flies\` ${s.worded}`;
 }
 /** The finds of a clause, of the ride and of the stage. */
 const finds = (of: (seen: Seen) => string[]): string => [
@@ -518,8 +551,12 @@ describe('the Rallying Horn on the real loop: its touch pulls every gem on the s
     expect(STAGE.seen.mergedArrived).toBeGreaterThan(NONE);
   });
 
-  it('l.123, "No ... outside-screen gems"; l.118, "one camera-viewport snapshot on contact": a gem moves only if it lay in the knight\'s reach or on the screen at a touch: none off the screen at a touch, and none laid after it', () => {
+  it('l.123, "No ... outside-screen gems"; l.118, "one camera-viewport snapshot on contact": a gem moves only if it lay in the knight\'s reach or on the screen at a touch, or was laid with the contract\'s word `flies`: none off the screen at a touch, and none laid after it without the word', () => {
     expect(finds((s) => s.stray)).toBe('');
+  });
+
+  it('the contract\'s word `flies` (GroundThing; BALANCE.md l.369, \"gems that all fly to him\"): a gem laid with it, wherever it lies, moves in the first live call after it is laid; no count of them is asked', () => {
+    expect(finds((s) => s.word)).toBe('');
   });
 
   it('l.123, "No gold": a coin on the screen at a touch, not in flight and out of the knight\'s reach, does not move in the call after', () => {
