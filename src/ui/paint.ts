@@ -753,6 +753,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const hold = (word: Hold, asked?: readonly string[]): Promise<void> => {
     // What the kit has or has on its way at the telling itself, before the page draws on (`quiet`).
     const had = new Set([...textures.keys(), ...wanted.keys()]);
+    // What the kit gives from here to the end of the telling's own turn (`given`, `quiet`): the pictures of a
+    // screen that is laid after the telling, before the page's turn is over.
+    const since = new Set<string>();
+    given = since;
+    void Promise.resolve().then(() => { if (given === since) given = null; });
     // A call that failed (a loader that threw) does not stop the calls after it.
     last = last.catch(() => undefined).then(async () => {
       const turned = word !== at;
@@ -784,6 +789,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // A ride left asks for none of its single pictures any more: one still on its way is not held when it comes.
       if (left) wanted.clear();
       const letGo = async (): Promise<void> => {
+        // A SCREEN OF THE RIDE LAID IN THE TELLING'S OWN TURN (`quiet`, below; row O3070): a picture the time
+        // before had, that the list does not name and that the kit gave after the telling, stays: it is counted
+        // a late ask here, once, and is held through the ride as a late ask is, with nothing fetched.
+        if (begun) for (const address of since) if (textures.has(address) && !held.has(address) && !wanted.has(address)) { late.push(address); wanted.set(address, Promise.resolve()); }
         const gone = [...textures.keys()].filter((address) => !held.has(address) && !wanted.has(address));
         if (gone.length === 0) return;
         for (const address of gone) textures.delete(address);
@@ -864,10 +873,27 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
    * went, before the ride's own are waited for, so no picture of a menu is held beside a ride's any longer than
    * before (the lead's order of Dec 6, 2026, 5:32 AM MT: "no frame holds both"); the screen under the telling
    * is drawn without them exactly as it was drawn without its ROWS before this cure (`heldIn`), in the same
-   * drawing. NOT HELD by this rule: a screen of the ride that draws a picture the time BEFORE the telling had
-   * asked for and the list does not name asks for it at its next drawing, not in this one (it is counted then).
+   * drawing.
+   * A SCREEN OF THE RIDE THAT DRAWS A PICTURE THE TIME BEFORE THE TELLING HAD and the list does not name (row
+   * O3070; tests/ui/paint-ride-screen-keeps-picture.test.ts). This rule used to leave it out: the screen, laid
+   * in the page's own turn after the telling, was drawn with the picture, lost it at the telling, was not heard
+   * in that drawing and asked at its next one. Now the kit notes what it gives from the telling to the end of
+   * the telling's own turn (`given`): of what the telling would let go, a picture given in that time is one a
+   * screen laid after the telling draws, and it STAYS (`hold`, `letGo`): never gone, so the screen is never
+   * drawn without it, nothing is fetched back, and it is counted a late ask at the telling, once (the list
+   * lacks it; `Kit.late`). PICK (the row asks that the case be held and names no way): by the turn, since an
+   * asking carries no word of who asks; a screen that stood BEFORE the telling and is drawn again by it is the
+   * screen the ride is begun from, and is not heard, as above. NOT HELD: a screen of the ride laid in a LATER
+   * turn while the telling is not yet answered (the page lays none: src/app/game.ts waits for `world.holding`).
    */
   let quiet: ReadonlySet<string> | null = null;
+  // What the kit has given since the last telling, to the end of that telling's own turn; null after it.
+  let given: Set<string> | null = null;
+  const give = (address: string): Texture | undefined => {
+    const picture = textures.get(address);
+    if (picture !== undefined) given?.add(address);
+    return picture;
+  };
   const ask = (address: string): void => {
     if (io === null || leaving || quiet?.has(address) === true || wanted.has(address)) return;
     // A row of a land that is not the one told is not fetched at a screen's asking (`LandTeller`).
@@ -881,7 +907,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, texture: give, face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
