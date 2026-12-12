@@ -1,3 +1,24 @@
+## Dec 12, 2026, 12:52 AM MT. O2949 UNDER THE CONTRACT'S B (O3188): the test waits the fresh guard out (the test alone), on agent/screens-join-8 over 8cbd6044
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ moves.
+
+- THE RED (the landing builder's, on the cut 13e37adf): tests/app/turn-keeps-hand-focus.test.ts 40 failed of 53,
+  all at the fact of the focus, null after Resume.
+- MEASURED by me: on 8cbd6044 (no B) the file as it stood 53 of 53. With src/ of the cut laid over my tree (50
+  files, the cut's blobs; put back after) the file as it stood 40 failed, 13 passed, the same lines; with the
+  cure 53 of 53; the cure on 8cbd6044 again 53 of 53; tsc 0. The contract builder MEASURED the same cause on
+  his seat (his line of the loop turned off: 53 of 53).
+- THE CAUSE: B writes the hand's guard anew where Resume closes a Pause (exact rules l.123, H3, "with fresh
+  input guard"). The fact of the focus stands only while the hand takes a press (src/app/core.ts `restable`, my
+  PICK at `handFocus`); the test read it three pictures after Resume, inside the guard.
+- THE CURE: `resume` of the test steps pictures until the hand takes a press again, asks that it does, and one
+  picture more for the page's telling. No clause is taken away; the focus itself is asked as before.
+- PICK, kept and named again: after Resume the strip of the focused card is away for the guard's time
+  (card_input_delay_s) and comes back with the gate, as at the hand's opening. Easiest to undo: one line of
+  `handFocus`. Not judged by me whether a player should see the strip through the guard.
+- NOT RUN: tests/app/turn-focus-page-check.mjs on the cut (it needs the cut built); my other files under B (the
+  landing builder's rehearsal named no other of mine red); the whole npm test, the quick list, the build.
+
 ## Dec 12, 2026, 12:45 AM MT. O2690: THE MARK LIFTED, on agent/screens-join-8 over 8fcf9460 (tests alone)
 
 src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ moves.

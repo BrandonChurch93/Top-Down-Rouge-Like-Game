@@ -121,7 +121,22 @@ function handPage(window: string, counted: boolean, moment: (typeof MOMENTS)[num
     expect(core.screen().id, `${at}: after the turn Pause stands`).toBe(PAUSE);
     expect(core.layout().family, `${at}: Pause stands in the pair's family`).not.toBe(family);
   };
-  const resume = (): void => { key(ESCAPE); for (let n = 0; n < PICTURES_AFTER; n += 1) picture(); };
+  /**
+   * O3188 (game-plan/GAME-PLAN-exact-rules.md l.123, H3: "Resume an open hand or chest at its exact decision
+   * state, with fresh input guard"): where Resume closes a Pause over an open hand the loop writes the hand's
+   * guard anew (src/sim/contract/state.ts `guardAnew`), and the fact of the focus stands only while the hand
+   * takes a press (src/app/core.ts `restable`, the PICK written at `handFocus`: the strip comes with the gate).
+   * So the page is read once the hand takes a press again, as it is read at the hand's opening above, and one
+   * picture more, in which the page tells the core its focus. The wait is asked to end: no silent pass.
+   */
+  const guarded = (): boolean => { const open = core.state()!.run.overlay; return shut() || (open !== null && core.state()!.run.gateTick < open.inputFrom); };
+  const resume = (): void => {
+    key(ESCAPE);
+    for (let n = 0; n < PICTURES_AFTER; n += 1) picture();
+    for (let n = 0; n < handLimit() && guarded(); n += 1) picture();
+    expect(guarded(), `${at}: after Resume the hand takes a press again`).toBe(false);
+    picture();
+  };
   return { core, key, to, stands, turn, resume };
 }
 
