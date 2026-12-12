@@ -4,17 +4,24 @@
 //
 // RESTATED ON EIGHT SEEDS, Dec 12, 2026 (the enemies' builder, by the lead's rulings en80 and en82; kiter-seeds.ts
 // says which seeds and why). Until then this file rode the bed's first seed alone and asked of that one ride
-// a Clear, her Fan Volley and her stakes. @@WHY@@
+// a Clear, her Fan Volley and her stakes. MEASURED by this file's own rides, Dec 12, 2026: of the eight, 3 end
+// by a Clear on main e6621f0f's src (the bed's first seed among them) and none on the enemies' line 71473e18;
+// she draws her Fan Volley and her stakes on 3 of the eight on main's src and on 2 on the line's. So what one
+// ride showed of them was its seed's, and one ride told a seed from a rule no better than chance.
 // WHAT IS ASKED NOW:
 // - OF EACH OF THE EIGHT RIDES, what every ride shows: the bed's guards find no fault, the waves and the gold
 //   runner keep the table, the land's rule holds (level.ts), the level's first fight begins, the giant draws
 //   its Pounce Chain and the chain is the card's; and of a ride that ends before the cap, the three clauses of
 //   the level's end (level.ts, COUNTED).
+// - THE FLOOR OF THE SITE'S REST: a slowing patch is laid on one ride at least of the eight (level.ts asks it of
+//   a ride on the bed's first seed alone; a ride of these seeds may lay none, MEASURED there).
 // - OF EACH RIDE ON WHICH HER FIGHT IS REACHED AND SHE DRAWS THEM, everything the cards say of her Fan Volley
 //   and her stakes; a ride on which she draws none says so and asks nothing of them. THE FLOORS: she draws her
 //   Fan Volley on one ride at least of the eight, and her stakes rise on one at least.
 // - THE CLEAR, COUNTED (the lead's en82 (2)): over the bed of kiter-seeds.ts's CLEAR_SEEDS the rides that end by
-//   a Clear before the cap are counted and printed, and one at least does. @@CLEARS@@
+//   a Clear before the cap are counted and printed, and one at least does. MEASURED by that test, Dec 12, 2026:
+//   6 of 24 on main e6621f0f's src (the bed's first seed, 0, 3, 9, 16, 20) and 3 of 24 on the enemies' line
+//   71473e18 (9, 16, 20). Too few rides to tell a mover from chance (the lead's en82 (6)): no row of balance.
 //
 // WHY A SECOND RIDER (the land team's table of rides, work/reports/land-2.md; the lead's yes ld2a of 3:23 PM
 // MT, Dec 9, 2026: "the distance riders tests for the unridden signatures next"): the fighter stands on a
@@ -67,7 +74,7 @@ import { marksmanKit } from '../../../src/sim/boss/marksman';
 import { data } from '../../sim/integration/bed';
 import { BED_MS, rideLimit } from '../../sim/integration/limits';
 import { CLEAR_SEEDS, KITER_RIDES, KITER_SEEDS } from './kiter-seeds';
-import { COUNTED, landLevel, rideOf } from './level';
+import { COUNTED, landLevel, patchesOf, rideOf } from './level';
 import { bodyOfFight, land, landRide } from './ride';
 import type { SeenBarrier, SeenHazard } from './ride';
 
@@ -297,6 +304,12 @@ describe.each(KITER_RIDES)('the plan against the kiter\'s ride of the first leve
 });
 
 describe(`the kiter's rides of the first level over the seeds: what one ride alone need not show is shown on one at least of the ${KITER_SEEDS.length}, and the level's Clears are counted over ${CLEAR_SEEDS.length}`, () => {
+  it('THE FLOOR of the site\'s rest (level.ts, the land\'s rule): a slowing patch is laid on one ride at least', () => {
+    const laid = KITER_SEEDS.map((seed) => ({ seed, patches: patchesOf(rideOf(FIRST, RIDER, seed)).length }));
+    console.log(`  ${rideOf(FIRST, RIDER).level.id}, slowing patches: ${laid.map((r) => `seed ${r.seed}: ${r.patches}`).join('; ')}`);
+    expect(laid.filter((r) => r.patches > NONE).length, `the rides of ${KITER_SEEDS.length} that laid a slowing patch`).toBeGreaterThan(NONE);
+  }, EIGHT_MS);
+
   it('THE FLOOR of the Fan Volley: she draws it on one ride at least', () => {
     const kit = marksmanKit(data, land.number);
     const drew = KITER_SEEDS.map((seed) => ({ seed, ...hers(seed) })).filter((r) => r.volleys.length > NONE);

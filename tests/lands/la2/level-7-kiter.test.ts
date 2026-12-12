@@ -4,7 +4,10 @@
 //
 // RESTATED ON EIGHT SEEDS, Dec 12, 2026 (the enemies' builder, by the lead's rulings en80 and en82; kiter-seeds.ts
 // says which seeds and why). Until then this file rode the bed's first seed alone and asked of that one ride
-// a Clear and the Owl's volley. @@WHY@@
+// a Clear and the Owl's volley. MEASURED by this file's own rides, Dec 12, 2026: of the eight, 1 ends by
+// a Clear on main e6621f0f's src (the bed's first seed, in 71142 steps of a cap of 72000) and none on the
+// enemies' line 71473e18; the Owl draws its volley on 1 of the eight on main's src (the bed's first seed) and
+// on 2 on the line's (seeds 5 and 6). So what one ride showed of them was its seed's.
 // WHAT IS ASKED NOW:
 // - OF EACH OF THE EIGHT RIDES, what every ride shows: the bed's guards find no fault, the waves and the gold
 //   runner keep the table, the land's rule holds (level.ts), the level's first fight begins and the Hollow
@@ -12,6 +15,8 @@
 // - OF EACH RIDE ON WHICH THE OWL'S FIGHT IS REACHED AND IT DRAWS ITS VOLLEY, everything the card says of the
 //   Bare-Wing Volley; a ride on which it draws none says so and asks nothing of it. THE FLOOR: it draws its
 //   volley on one ride at least of the eight.
+// - THE FLOOR OF THE SITE'S REST: a slowing patch is laid on one ride at least of the eight (level.ts asks it of
+//   a ride on the bed's first seed alone).
 // - NOT THE LEVEL'S END (the lead's en82 (3): "in the house's own form of level-6-kiter, ends false"; below).
 //
 // THE PLAN AGAINST THIS RIDE (game-plan/boss-cards/LA2-blackwood-weald.md):
@@ -52,7 +57,7 @@ import { BARE_WING_VOLLEY } from '../../../src/sim/boss/skylord-la2';
 import { data } from '../../sim/integration/bed';
 import { BED_MS, rideLimit } from '../../sim/integration/limits';
 import { KITER_RIDES, KITER_SEEDS } from './kiter-seeds';
-import { landLevel, rideOf } from './level';
+import { landLevel, patchesOf, rideOf } from './level';
 import { land } from './ride';
 import { EPS, NONE, ONE, TWICE, fightOf, isLane, sets, spine, tellsInOrder } from './signs';
 import type { Capsule } from './signs';
@@ -63,7 +68,10 @@ rideLimit();
 const SEVENTH = 6;
 
 /**
- * NOT TO ITS END (@@NOTEND@@): the clauses of the level's end are not asked of these rides (level.ts, `ends`).
+ * NOT TO ITS END (MEASURED Dec 12, 2026 by this file's own rides: on the enemies' line 71473e18 each of the
+ * eight is 72000 steps of a cap of 72000 with no end, the first fight begun on every one and the third on two;
+ * on main e6621f0f's src seven of the eight likewise, the bed's first seed ending by a Clear in 71142 steps):
+ * the clauses of the level's end are not asked of these rides (level.ts, `ends`; the lead's en82 (3)).
  */
 for (const seed of KITER_SEEDS) landLevel(SEVENTH, {}, 'kiter', false, seed);
 
@@ -148,6 +156,12 @@ describe.each(KITER_RIDES)('the plan against the kiter\'s ride of the seventh le
 });
 
 describe(`the kiter's rides of the seventh level over the seeds: what one ride alone need not show is shown on one at least of the ${KITER_SEEDS.length}`, () => {
+  it('THE FLOOR of the site\'s rest (level.ts, the land\'s rule): a slowing patch is laid on one ride at least', () => {
+    const laid = KITER_SEEDS.map((seed) => ({ seed, patches: patchesOf(rideOf(SEVENTH, RIDER, seed)).length }));
+    console.log(`  ${rideOf(SEVENTH, RIDER).level.id}, slowing patches: ${laid.map((r) => `seed ${r.seed}: ${r.patches}`).join('; ')}`);
+    expect(laid.filter((r) => r.patches > NONE).length, `the rides of ${KITER_SEEDS.length} that laid a slowing patch`).toBeGreaterThan(NONE);
+  }, EIGHT_MS);
+
   it('THE FLOOR of the Bare-Wing Volley: the Owl draws it on one ride at least', () => {
     const drew = KITER_SEEDS.map((seed) => ({ seed, lines: linesOf(seed) })).filter((r) => r.lines > NONE);
     console.log(`  ${rideOf(SEVENTH, RIDER).level.id}, ${BARE_WING_VOLLEY}: drawn on ${drew.length} of ${KITER_SEEDS.length} rides${drew.length > NONE ? ` (${drew.map((r) => `seed ${r.seed}: ${r.lines} lines`).join('; ')})` : ''}`);

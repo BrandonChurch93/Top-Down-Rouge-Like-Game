@@ -148,7 +148,8 @@ export function rideOf(place: number, rider: LandRider = 'fighter', seed: number
  * the eight seeds no less than all 16 of main's shown", "the Clear counted ... over the bed"): the three
  * clauses of the level's end are then asked of the ride where it ends before the cap, and ask nothing of a
  * ride to the cap, which says so; the level's file counts the Clears over its seeds and holds their floor.
- * `seed`: the ride's seed where the level's file rides more than the bed's first; the title then names it.
+ * `seed`: the ride's seed where the level's file rides more than the bed's first; the title then names it,
+ * and the floor of the site's rest (that the ride lays a slowing patch at all) is the file's, over its seeds.
  */
 export function landLevel(place: number, carried: Carried = {}, rider: LandRider = 'fighter', ends: boolean | typeof COUNTED = true, seed?: number): void {
   const level = levelAt(place);
@@ -231,7 +232,10 @@ export function landLevel(place: number, carried: Carried = {}, rider: LandRider
       const all = ride.seen.hazards.filter((h) => h.effect === 'slow');
       const patches = patchesOf(ride);
       expect(patches.length, 'every slowing patch is a circle').toBe(all.length);
-      expect(patches.length).toBeGreaterThan(NONE);
+      // A ride on a seed its level's file names (`seed`) may lay no patch at all; the file holds the floor over
+      // its seeds. MEASURED Dec 12, 2026 by level-1-kiter.test.ts: the kiter's ride of LA2.1 lays none in its
+      // 72000 steps on seed 5 on main e6621f0f's src, and none on seed 2 on the enemies' line 71473e18.
+      if (seed === undefined) expect(patches.length).toBeGreaterThan(NONE);
       const rest = ticksOf(eliteAttackNumber(SITE_REST_CARD, SITE_REST));
       const early: string[] = [];
       let same = NONE;
