@@ -45,6 +45,8 @@ interface Rec {
   status: string; quality: number; replay: string | string[]; key: string;
   sight: { forward_L: number; up_L: number; from: string; squareL: number };
   proved: Win[]; sheet: { file: string; bytes: number; sha256: string };
+  /** Each ride of `replay`, in its order, with the sha256 of the file the sheet was drawn from (O3359). */
+  rides?: { file: string; sha256: string }[];
 }
 interface Pick { windows: string[]; replay: string | string[]; key: string; nearL: number; mostSteps: number; quality: number; most: number }
 interface Release { part: string; release_key: string; sight_key: string; sight_forward_L: number; sight_up_L: number }
@@ -79,6 +81,22 @@ describe.each(PARTS)("the record of the sheet: %s, his tell with the sight glint
   } else {
     it('every stored ride of the picks lies in the tree', everyRideLies);
   }
+
+  // O3359 of work/OWED.md: A RIDE IS HELD BY ITS BYTES AS WELL AS BY ITS NAME. The capture's builder stores
+  // replays/ and judged/ anew at every round's cut, and a ride stored anew under the name it had is another ride:
+  // the name alone would call a sheet of the old ride a sheet of the new (so it stood for the regular on the cut
+  // of the eighth: his one ride kept its name and changed its bytes, and no clause of this file turned red). So
+  // the record names each ride it was drawn from with the sha256 of that file, and the ride of that name in the
+  // tree is that one.
+  it('each ride the record names is held by its sha256, and is the ride of that name in the tree', () => {
+    const rides = record(part).rides;
+    expect(rides, 'the record names no ride by its sha256: the sheet is made anew, O3359').toBeDefined();
+    expect(rides!.map((r) => r.file)).toEqual(([] as string[]).concat(record(part).replay));
+    for (const r of rides!) {
+      expect(existsSync(join(ROOT, r.file)), r.file).toBe(true);
+      expect(createHash('sha256').update(readFileSync(join(ROOT, r.file))).digest('hex'), r.file).toBe(r.sha256);
+    }
+  });
 
   it("the key is the part's own sight key, and the sight's place is the one measured on its keys", () => {
     const r = release(part);
