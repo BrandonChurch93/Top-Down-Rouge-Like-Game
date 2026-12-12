@@ -14,6 +14,13 @@
 // The first form of this file (6584e785) rode run_checkpoint_s with a steer held to the right, and met no
 // lesson's beat: the first begins a minute in. The ride is lengthened here and its rider is the bed's own;
 // no claim is taken out.
+// THE SEEDS (row O3211 of work/OWED.md, Dec 11, 2026; floor reader 8's line: "seek through the bed's seeds
+// until each is met"): what a ride meets on its way differs with the seed and with the view the data starts
+// the run at (the bed's kiter is kept alive by no hand, and a ride that ends before the ring lands reads no
+// gap). So the readings are asked on the bed's seeds in the bed's own order, a ride a seed, until each of
+// the five things has been met in a ride of them; no fault of the bed and no differing reading are asked of
+// EVERY ride so ridden, and each is set beside its own ride that asks none. A thing no seed of the bed
+// meets is a red of this file, as before.
 // No number is typed: the ride's length is three lengths of the plan, every count is of what the ride met.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
@@ -100,42 +107,65 @@ function modulesWith(ask: boolean): Asked {
   return { modules, seen };
 }
 
-/** A ride of CALLS calls on those modules: the bed's kiter, a new one each ride, on the bed's first seed. */
-function ride(name: string, asked: Asked): BedRun {
-  return bedRun(name, BED_SEEDS[0], new EveryTickRider(BED_SEEDS[0]), { capSteps: CALLS, modules: asked.modules, keepSaves: true });
+/** A ride of CALLS calls on those modules: the bed's kiter, a new one each ride, on a seed of the bed. */
+function ride(name: string, asked: Asked, seed: number): BedRun {
+  return bedRun(`${name}, seed ${seed}`, seed, new EveryTickRider(seed), { capSteps: CALLS, modules: asked.modules, keepSaves: true });
 }
 
-/** The ride that asks the readings, ridden once for both claims of this file. */
-let theAsked: { asked: Asked; run: BedRun } | null = null;
-function askedRide(): { asked: Asked; run: BedRun } {
+/** The five things a ride of this file must meet, each by its count in what was seen and by its name in a claim. */
+type Thing = 'lesson' | 'role' | 'told' | 'promised' | 'gap';
+const THINGS: [Thing, string][] = [
+  ['lesson', 'calls at which a lesson\'s beat ran'],
+  ['role', 'calls at which the beat named its role'],
+  ['told', 'calls at which the beat\'s first tell had been seen'],
+  ['promised', 'calls at which a running warning had promised bodies'],
+  ['gap', 'calls on the tick a ring landed, its gap read'],
+];
+
+/**
+ * The rides that ask the readings, ridden once for both claims of this file: the bed's seeds in the bed's own
+ * order, a ride a seed, until each of the five things has been met in a ride of them (or the bed has no seed left).
+ */
+interface Sought { seed: number; asked: Asked; run: BedRun }
+let theAsked: Sought[] | null = null;
+function askedRides(): Sought[] {
   if (theAsked === null) {
-    const asked = modulesWith(true);
-    theAsked = { asked, run: ride('the readings asked', asked) };
+    theAsked = [];
+    for (const seed of BED_SEEDS) {
+      const asked = modulesWith(true);
+      theAsked.push({ seed, asked, run: ride('the readings asked', asked, seed) });
+      if (THINGS.every(([thing]) => theAsked!.some((r) => r.asked.seen[thing] > NONE))) break;
+    }
   }
   return theAsked;
 }
 
 describe('the shared words on the real loop: the contract\'s readings say what the enemies\' lines of today say, and move no ride', () => {
   it('at every call of the enemies in a ride each reading says what today\'s line says of the same bag, and the ride meets a lesson\'s beat with its role and its tell, a warning\'s promise and a ring\'s gap', () => {
-    const { asked, run } = askedRide();
-    expect(run.faults).toEqual([]);
-    expect(asked.seen.differ).toEqual([]);
-    expect(asked.seen.calls, 'calls of the enemies in the ride').toBeGreaterThan(NONE);
-    expect(asked.seen.lesson, 'calls at which a lesson\'s beat ran').toBeGreaterThan(NONE);
-    expect(asked.seen.role, 'calls at which the beat named its role').toBeGreaterThan(NONE);
-    expect(asked.seen.told, 'calls at which the beat\'s first tell had been seen').toBeGreaterThan(NONE);
-    expect(asked.seen.promised, 'calls at which a running warning had promised bodies').toBeGreaterThan(NONE);
-    expect(asked.seen.gap, 'calls on the tick a ring landed, its gap read').toBeGreaterThan(NONE);
+    const rides = askedRides();
+    // Of every ride so ridden: no fault of the bed, no reading that differs, and the enemies were called.
+    for (const { seed, asked, run } of rides) {
+      console.log(`  the readings asked, seed ${seed}: a ride of ${run.steps} steps of ${CALLS}, ${asked.seen.calls} calls of the enemies; ${THINGS.map(([thing, name]) => `${name}: ${asked.seen[thing]}`).join('; ')}`);
+      expect(run.faults, `seed ${seed}`).toEqual([]);
+      expect(asked.seen.differ, `seed ${seed}`).toEqual([]);
+      expect(asked.seen.calls, `seed ${seed}: calls of the enemies in the ride`).toBeGreaterThan(NONE);
+    }
+    // Of the rides together: each of the five things was met in a ride of them.
+    for (const [thing, name] of THINGS) {
+      expect(rides.reduce((n, r) => n + r.asked.seen[thing], NONE), `${name}, in ${rides.length} of the bed's ${BED_SEEDS.length} seeds`).toBeGreaterThan(NONE);
+    }
   });
 
   it('a ride that asks the readings at every call is the ride that asks none: every checkpoint, the end and the faults of the bed', () => {
-    const plain = ride('no reading asked', modulesWith(false));
-    const asked = askedRide().run;
-    expect(plain.faults).toEqual([]);
-    expect(asked.faults).toEqual([]);
-    expect(asked.steps).toBe(plain.steps);
-    expect(plain.saves.length).toBeGreaterThan(NONE);
-    expect(asked.saves.map((s) => s.json)).toEqual(plain.saves.map((s) => s.json));
-    expect(asked.hash).toBe(plain.hash);
+    // Each ride that asked the readings beside its own seed's ride that asks none.
+    for (const { seed, run: asked } of askedRides()) {
+      const plain = ride('no reading asked', modulesWith(false), seed);
+      expect(plain.faults, `seed ${seed}`).toEqual([]);
+      expect(asked.faults, `seed ${seed}`).toEqual([]);
+      expect(asked.steps, `seed ${seed}`).toBe(plain.steps);
+      expect(plain.saves.length, `seed ${seed}`).toBeGreaterThan(NONE);
+      expect(asked.saves.map((s) => s.json), `seed ${seed}`).toEqual(plain.saves.map((s) => s.json));
+      expect(asked.hash, `seed ${seed}`).toBe(plain.hash);
+    }
   });
 });
