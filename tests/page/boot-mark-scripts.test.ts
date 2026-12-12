@@ -1,15 +1,18 @@
 // THE BUILD'S SCRIPTS ARE CUT BY THE FOLDERS' SEAMS (the lead's rulings of Dec 6, 2026: 6:58 AM MT, C: "no
 // script over 1,000,000 B"; 8:52 AM: C "as you put it", with the layouts' rule in the same rev under the lend
 // of build.rollupOptions of vite.config.ts; 9:29 AM: the layouts "BY SCREEN, your pick (546 files, one for each
-// family, Text size and screen) [...] with C cut by the folders' seams as you measured").
+// family, Text size and screen) [...] with C cut by the folders' seams as you measured"; Dec 11, 2026, 4:30 PM,
+// wsb197: BY SCREEN "is widened, as a working pick: a layouts script is named by family, Text size, screen and,
+// where the moments of a screen are twins by device, the device, so that a touch player loads no twin of a
+// keyboard or a controller").
 // WHY: the mark of the first screen fills as the files come, a file at a time (src/app/boot-mark.ts), so its
 // longest stand is the largest file of the first list coming with no count between: MEASURED on the T52 cut,
 // 2.3 to 2.6 s at 1,000,000 B a second while one script of 2,210,777 B came. And the layouts lay one in a script
 // of its own, 3,411 scripts on the host, of which a ride's first minutes asked 241.
 // HELD HERE, on the game's own build (the bundler's, in a process of its own, as `npm run build` makes it):
 //   1. no script of the build is over `SCRIPT_MOST`;
-//   2. the layouts lie one script a family, Text size and screen, named `layouts-<family>[_tNNN]-<screen>`, and
-//      no layout lies in any other script;
+//   2. the layouts lie one script a family, Text size, screen and device, named
+//      `layouts-<family>[_tNNN]-<screen>[-<device>]`, and no layout lies in any other script;
 //   3. the seams: the painted world's script asks nothing of the game's (the screens' and the app's), the
 //      library's scripts ask nothing but the library's, and a script of lists asks for no script of code: a cut
 //      that crosses a seam can stop the page at its start (MEASURED: a cut by size alone, with no seam, did);
@@ -25,7 +28,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { layoutScript, LIST_WORD, SCRIPT_MOST, scripts } from '../../pipeline/art/boot-list.mjs';
+import { layoutScript, LIST_WORD, SCRIPT_MOST, scripts, TWIN_DEVICES, TWIN_END } from '../../pipeline/art/boot-list.mjs';
 
 const run = promisify(execFile);
 /** The runner's own patience with a build of the game, in ms: no number of the game. */
@@ -37,6 +40,8 @@ const FAMILIES = Object.keys((JSON.parse(readFileSync(join(ROOT, 'src', 'data', 
 const MARKED = '-'.length + 8 + '.js'.length;
 /** A script's name without that mark. */
 const bare = (file: string): string => file.slice(0, file.length - MARKED);
+/** The composer's own file of the device twins, where the tree holds it (the data's builder's; it names the devices and the end). */
+const COMPOSER = join(ROOT, 'pipeline', 'compose', 'device_twins.py');
 
 describe('the names of the layouts\' scripts', () => {
   it('reads the families of the kit\'s rules, and there is more than one', () => {
@@ -53,15 +58,73 @@ describe('the names of the layouts\' scripts', () => {
     for (const other of [join(LAYOUTS, 'MANIFEST.json'), join(LAYOUTS, 'CARRY.json'), join(ROOT, 'src', 'ui', 'layouts.ts'), join(ROOT, 'src', 'data', 'settings.json'), join(LAYOUTS, 'title', 'first_ride_tv.json'), join(LAYOUTS, 'title', 'deeper', `first_ride_${FAMILIES[0]}.json`)]) expect(layoutScript(other), other).toBeNull();
   });
 
-  it('every layout of the tree has a name, and the names are as many as the families, sizes and screens that have one', () => {
-    const names = new Set<string>();
+  it('names a twin by its device too, with the build\'s mark or without it, and a twin never lies with the moment it is the twin of', () => {
+    expect(TWIN_DEVICES.length).toBeGreaterThan(1);
+    expect(TWIN_END.length).toBeGreaterThan(0);
+    for (const family of FAMILIES) {
+      const base = layoutScript(join(LAYOUTS, 'store', `tab_armour_${family}.json`));
+      expect(base).toBe(`layouts-${family}-store`);
+      // the base with the build's mark is no twin
+      expect(layoutScript(join(LAYOUTS, 'store', `tab_armour${TWIN_END}_${family}.json`))).toBe(base);
+      const twins = TWIN_DEVICES.map((device) => layoutScript(join(LAYOUTS, 'store', `tab_armour_${device}${TWIN_END}_${family}.json`)));
+      expect(twins).toEqual(TWIN_DEVICES.map((device) => `${base}-${device}`));
+      expect(new Set([base, ...twins]).size).toBe(TWIN_DEVICES.length + 1);
+      for (const device of TWIN_DEVICES) {
+        // the mark falls when a moment is approved: the script's name does not move with it
+        expect(layoutScript(join(LAYOUTS, 'remap_keys', `capture_${device}_${family}_t125.json`))).toBe(`layouts-${family}_t125-remap_keys-${device}`);
+        // a device's word anywhere but at the moment's end names no twin, nor does a moment that is the word alone
+        for (const moment of [`${device}_list`, `${device}_list${TWIN_END}`, `list_${device}_open`, `list${device}`, device, `${device}${TWIN_END}`]) {
+          expect(layoutScript(join(LAYOUTS, 'settings', `${moment}_${family}_t150.json`)), moment).toBe(`layouts-${family}_t150-settings`);
+        }
+      }
+    }
+  });
+
+  it('the devices and the end are the composer\'s own words, and each device names a file of the tree', () => {
+    // where the composer's file lies in the tree (it came with the twins), its two lines say the same words: `END`
+    // a word, `DEVICES` a row of rows whose first word is the device (a row of words alone is read as well)
+    if (existsSync(COMPOSER)) {
+      const text = readFileSync(COMPOSER, 'utf8');
+      const devices = /^DEVICES\s*=\s*(.*)$/m.exec(text);
+      const end = /^END\s*=\s*'([^']*)'/m.exec(text);
+      expect(devices, 'the composer\'s DEVICES').not.toBeNull();
+      expect(end, 'the composer\'s END').not.toBeNull();
+      const rows = [...devices![1]!.matchAll(/\(\s*'([^']+)'/g)].map((m) => m[1]);
+      const words = [...devices![1]!.matchAll(/'([^']+)'/g)].map((m) => m[1]);
+      expect(rows.length > 1 ? rows : words).toEqual([...TWIN_DEVICES]);
+      expect(end![1]).toBe(TWIN_END);
+    }
+    const met = new Set<string>();
+    for (const screen of readdirSync(LAYOUTS, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+      for (const file of readdirSync(join(LAYOUTS, screen.name)).filter((f) => f.endsWith('.json'))) {
+        const name = layoutScript(join(LAYOUTS, screen.name, file))!;
+        for (const device of TWIN_DEVICES) if (name.endsWith(`-${screen.name}-${device}`)) met.add(device);
+      }
+    }
+    expect([...met].sort()).toEqual([...TWIN_DEVICES].sort());
+  });
+
+  it('every layout of the tree has a name, one name a family, size, screen and device, and the names are fewer than the files', () => {
+    /** Each name with the one family, size, screen and device it stands for. */
+    const names = new Map<string, string>();
+    /** A file's own end, read here apart from the build's rule: its family and its Text size, and before them a device with the mark or without. */
+    const END = `_(${FAMILIES.join('|')})(_t\\d+)?\\.json$`;
+    const ends = new RegExp(END);
+    const twin = TWIN_DEVICES.map((d) => [d, new RegExp(`._${d}(?:${TWIN_END})?${END}`)] as const);
     let files = 0;
     for (const screen of readdirSync(LAYOUTS, { withFileTypes: true }).filter((d) => d.isDirectory())) {
       for (const file of readdirSync(join(LAYOUTS, screen.name)).filter((f) => f.endsWith('.json'))) {
         const name = layoutScript(join(LAYOUTS, screen.name, file));
         expect(name, `${screen.name}/${file}`).not.toBeNull();
-        expect(name!.endsWith(`-${screen.name}`), `${screen.name}/${file}: ${name}`).toBe(true);
-        names.add(name!);
+        const device = TWIN_DEVICES.find((d) => name!.endsWith(`-${screen.name}-${d}`)) ?? '';
+        expect(name!.endsWith(`-${screen.name}${device === '' ? '' : `-${device}`}`), `${screen.name}/${file}: ${name}`).toBe(true);
+        // a twin's file says its device where its name's moment ends, and no other file does
+        const says = twin.find(([, at]) => at.test(file))?.[0] ?? '';
+        expect(device, `${screen.name}/${file}: ${name}`).toBe(says);
+        const cut = ends.exec(file)!;
+        const stands = [cut[1], cut[2] ?? '', screen.name, says].join(' ');
+        expect(names.get(name!) ?? stands, `${name} stands for two`).toBe(stands);
+        names.set(name!, stands);
         files += 1;
       }
     }
@@ -104,7 +167,7 @@ describe('the game\'s own build', () => {
     expect(over.map(([f, bytes]) => `${f}: ${bytes} bytes`), `scripts over ${SCRIPT_MOST} bytes`).toEqual([]);
   });
 
-  it('2. the layouts lie one script a family, Text size and screen, and in no other script', () => {
+  it('2. the layouts lie one script a family, Text size, screen and device, and in no other script', () => {
     const want = new Set<string>();
     for (const screen of readdirSync(LAYOUTS, { withFileTypes: true }).filter((d) => d.isDirectory())) {
       for (const file of readdirSync(join(LAYOUTS, screen.name)).filter((f) => f.endsWith('.json'))) want.add(layoutScript(join(LAYOUTS, screen.name, file))!);
@@ -112,6 +175,8 @@ describe('the game\'s own build', () => {
     const head = new RegExp(`^layouts-(?:${FAMILIES.join('|')})(?:_t\\d+)?-`);
     const built = files.filter((f) => head.test(f));
     expect(built.map(bare).sort()).toEqual([...want].sort());
+    // the twins are cut from their moments on the build itself: each device has scripts of its own
+    for (const device of TWIN_DEVICES) expect(built.filter((f) => bare(f).endsWith(`-${device}`)).length, `scripts of the device ${device}`).toBeGreaterThan(0);
     // a layout's file says its own screen and shape (src/ui/layouts.ts `LayoutFile`): no other script carries such a line
     const carries = (text: string): boolean => /\bscreen_id:/.test(text) && /\btext_scale:/.test(text);
     expect(built.filter((f) => !carries(code.get(f)!)), 'layouts\' scripts that carry no layout').toEqual([]);
