@@ -8,7 +8,9 @@
 // THE RULE ASKED: no picture of the small stones lies with its box over the box of a piece of a laid lot of paving.
 // Box to box, in L, as the lay itself measures a decal against a pillar's foot (layout.ts, byFoot): the stones' box
 // is its picture's, at its size, leaned as laid; a piece's box is its picture's where the lot lays it.
-// THE FLOWERS ARE NOT ASKED (the pick: flowers at a slab's edge read as growth).
+// THE FLOWERS WERE NOT ASKED HERE (the pick then: flowers at a slab's edge read as growth). Since the lead's fb74 of
+// Dec 12, 2026, 7:38 AM MT they are, by this same rule: tests/world/floors/flowers-off-paving.test.ts.
+// A WHOLE GROUP THAT IS A LOT BY ITSELF is read as a piece since that hour too (it was not, a slip of this file).
 // RED TODAY: this file stands alone on a red name of its own until its cure; it changes no file of src.
 // It is not about the view and lays no bed: boxes of the field in L alone. It types no number of the game: the
 // Courtyard's side is the data's, the lay is layout.ts's, its own boxes are named below.
@@ -19,7 +21,8 @@ import { SUMS_MS } from './limits';
 
 const short = (frame: string): string => frame.slice(PART.length + 1);
 const STONES = /^stones_[a-z_]+$/;
-const PIECE = /^paving_[a-z]_p\d+$/;
+/** A picture of paving as the field lays it: a piece of a lot, or a whole group that is a lot by itself. */
+const PIECE = /^paving_[a-z](_p\d+)?$/;
 /** A picture's box as laid, in L: its two sides turned by its lean (the lay's own sum for a decal's box, layout.ts spotOf). */
 const box = (p: FloorPart): { x: number; y: number; wide: number; high: number } => {
   const w = Math.abs(p.sx), h = Math.abs(p.sy), cos = Math.abs(Math.cos(p.rot)), sin = Math.abs(Math.sin(p.rot));
