@@ -22,14 +22,18 @@
 //   equal sides as long as the shorter side there; what is left beyond it is a triangle again. ... Every
 //   other is parted by the height on its longest side into two with a right corner, and each of those ...
 //   into two with two equal sides". sharp: "nothing where it stands no higher over the base than half the lap".
+//   holeOf: "The hole of an item, or null where it has none that cuts: no word, a hole with no length or no
+//   width ..., or numbers that are no numbers". Hole: "its middle, the way of its length, half its length and
+//   half its width"; the contract's hole: `size` half its width, `size2` half its length, `angle` its way.
 //   laid: "A shape with no dent, laid: a rectangle as one box, every other as triangles from its first corner."
 //
 // THE TEST'S OWN FIGURES, none of them a number of the game or of numbers.ts: the corners of the boxes and of
 // the square asked, and LEAST, an area under which a piece is nothing; the place, the sizes and the turn of
 // the triangle and the box of row 2 (AT), and HAIR, the digits a sum of areas is held to.
 import { describe, expect, it } from 'vitest';
-import { area, boxHole, cutParts, keepOf, lessOf, partIn, type Cutter, type Poly } from '../../../src/world/marks/hole';
+import { area, boxHole, cutParts, holeOf, keepOf, lessOf, partIn, type Cutter, type Poly } from '../../../src/world/marks/hole';
 import type { Lay } from '../../../src/world/marks/shapes';
+import type { WorldItem } from '../../../src/contracts/world';
 
 /** The square from 0, 0 to 1, 1, its corners in order round it. */
 const SQUARE: Poly = [0, 0, 1, 0, 1, 1, 0, 1];
@@ -418,5 +422,51 @@ describe('row 5 of the sweep of hole.ts: rows 3 and 4 asked off the middle of th
     const got = laidFor(small);
     expect(got.map((q) => q.shape)).toEqual(['box']);
     expect(got[0]!.area).toBeCloseTo(2e-12, 20);
+  });
+});
+
+describe('row 6 of the sweep of hole.ts: the hole of an item, each number of it asked alone', () => {
+  /** The test's own hole: its two ends, half its width, half its length, its way; none a number of the game. */
+  const BOX = { x: 3, y: -2, x2: 5, y2: 4, size: 0.5, size2: 1.75, angle: 0.6 };
+  const withHole = (over: Partial<typeof BOX>): WorldItem => ({ hole: { ...BOX, ...over } } as unknown as WorldItem);
+
+  it('gives the middle of the two ends, the way of the angle, half the length and half the width', () => {
+    const h = holeOf(withHole({}));
+    expect(h).not.toBeNull();
+    expect(h!.x).toBe(4);
+    expect(h!.y).toBe(1);
+    expect(h!.ux).toBeCloseTo(Math.cos(0.6), 15);
+    expect(h!.uy).toBeCloseTo(Math.sin(0.6), 15);
+    expect(h!.half).toBe(1.75);
+    expect(h!.wide).toBe(0.5);
+  });
+
+  it('gives null with no word of a hole', () => {
+    expect(holeOf({} as unknown as WorldItem)).toBeNull();
+    expect(holeOf({ hole: undefined } as unknown as WorldItem)).toBeNull();
+  });
+
+  it('gives null where the width alone is nothing or less, and where the length alone is', () => {
+    for (const none of [0, -0.5, Number.NaN]) {
+      expect(holeOf(withHole({ size: none })), `size ${none}`).toBeNull();
+      expect(holeOf(withHole({ size2: none })), `size2 ${none}`).toBeNull();
+    }
+  });
+
+  it('gives a hole where the width and the length are small but above nothing', () => {
+    const h = holeOf(withHole({ size: 0.25, size2: 0.125 }));
+    expect(h).not.toBeNull();
+    expect(h!.wide).toBe(0.25);
+    expect(h!.half).toBe(0.125);
+  });
+
+  it('gives null where one number alone is no number: each end, the angle, the width, the length', () => {
+    const none = [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY];
+    for (const key of ['x', 'y', 'x2', 'y2', 'angle', 'size', 'size2'] as const) {
+      for (const n of none) {
+        if (n === Number.NEGATIVE_INFINITY && (key === 'size' || key === 'size2')) continue;
+        expect(holeOf(withHole({ [key]: n })), `${key} ${n}`).toBeNull();
+      }
+    }
   });
 });
