@@ -1,3 +1,29 @@
+## THE MOUSE'S LESSON ON THE IPAD AND BOTH PHONES IS CARRIED (the keeper's row O3191, the lead's ruling sa104 (2)). Dec 11, 2026, 8:14 PM MT (clock read)
+
+Line agent/screens-o3191, over ffffbe9c6d5042e7c46cd6e9cf630320792ce862 (the block under this one), whole and unchanged under it. No main joined; no rebase, no forced push. The CODE head is 7e4133778d49d406a427329fe106fbd63708c470; over it stands this report alone; the head handed in is named by mail.
+src/data/MANIFEST.json: NOT MOVED. THE STORED RIDES: NOT MOVED. src/ui/layouts: 18 CARRIED FILES NEW (3,723 to 3,741). assets-src/ui-kit: ONE FILE MADE ANEW BY ITS TOOL (owed/ICONS-OWED.md). kit_parts.json, styles.json: NOT CHANGED. No line of src/app and no line of the composer moved.
+
+### 1. What was laid
+- THE RED FIRST, 947c5de9: floor reader 7's 8db0a3f1 joined (it stands over 9fa3fcf9). MEASURED on this tip before the lay: tests/app/mouse-steered-first-ride-shows-its-lesson.test.ts 18 failed, 16 passed of 34.
+- THE LAY, 7e413377: the data builder's fd1a1524b700641f3820dcfc1eba5881f4dca4e6, BY BYTES and not by a merge (his head stands over main c8fa7029, which is not under this line). 40 files are the same blob as on his head (MEASURED, each id compared): the 18 files of src/ui/layouts/teach_captions (teach_ride_mouse_hold_not_approved and teach_ride_mouse_point_not_approved, on the iPad and both phones, Text 100, 125, 150) with their 18 of pipeline/compose/layouts; src/ui/carry/teach_captions.json; pipeline/compose/README.md and moments/teach_captions.py; tests/ui/mouse-lesson-touch-carried.test.ts.
+- MADE ANEW ON THIS LINE BY THEIR OWN TOOLS, because this line's counts are not main's: src/ui/layout-names.json (`node src/ui/layout-names.mjs`: 1 written, 47 tables as they stood: a file more of a moment already listed changes the list alone); parts/SCREENS.md (its test with PARTS_SCREENS_WRITE=1: 3,723 to 3,741 carried files, teach_captions 99 to 117); assets-src/ui-kit/owed/ICONS-OWED.md (make.py; `--check` said stale before, whole after).
+- tests/ui/turned-pieces.test.ts (the second helper's count, the data builder's turn of it): his note laid, and his 48 more written over this line's count, as the sum it is.
+- A WORKING LOOK: the 18 files carry the build's mark "not approved". His pick stands as his: the mouse read as the keys on a touch window.
+
+### 2. Measures, all on 7e413377 (the gate's start and end sha the same, the tree clean at both)
+- floor reader 7's file 34 of 34; mouse-lesson-touch-carried, turned-pieces, layout-names: passed (the four together 106 of 106).
+- tsc --noEmit exit 0. npm run build exit 0. hostcheck PASS. skips PASS. layout-names --check PASS. layouts-map-check ALL PASS (47 maps).
+- The set of 205 files (the map cut's 203 and the two new): 203 passed, 2 failed, 3,318 tests passed, 12 failed: tests/ui/words-made.test.ts and tests/ui/ride-list.test.ts, the stored rides' one cause, as on every head of this line.
+- Page checks, each alone: boot-mark, hand, hidden, old-steer, page-check live, taken, refused: every one exit 0, no FAIL line.
+- FOR THE DATA'S BUILDER, the kit's files he named: tests/world/kit/ui_kit.trim.test.ts 11 passed; ui_kit.hands.test.ts 7 passed, 1 skipped; ui_kit.owed.test.ts 3 passed; parts-screens 6 passed.
+- TWO REDS OF THE KIT, NOT OF THIS LAY, MEASURED THE SAME ON ffffbe9c (checked out, run, and this branch checked out again): tests/world/kit/ui_kit.test.ts 1 failed of 29 ("register.json, pack.json are not what the sources give now"), and `node pipeline/art/ui_kit.trim.mjs --check` exit 1, one FAULT: kit/slot.hud.final.png drawn at 2.4236 times its cut in pause/pause_key_caps_computer_t150. Their cause is the Pause with key caps carried on this line earlier (O3043) with no rev of the kit after it; the mouse's 18 files add no fault to it. Named to the kit's builder; his to cure.
+
+### 3. Picks
+- The lay by bytes with the three counted files made anew here, in the place of his three files as they stand on main.
+
+### 4. Not measured, not run
+- The whole npm test and the quick list: NOT RUN. No sheet of what a player sees is made yet (it comes with the stills of O3254, on the built page). The lesson on a real iPad or phone with a mouse: not seen by me.
+
 ## THE LAYOUTS' MAP NO LONGER GROWS BY THE FILE (the lead's order sa105). Dec 11, 2026, 7:37 PM MT (clock read)
 
 Line agent/screens-map-cut, over e5c74b9f8f6055525c1cac80084a1d06f14eccd6 (the block under this one), whole and unchanged under it. No main joined; no rebase, no forced push. The CODE head is feff28e74fbee853196340d579c82604fb431534; over it stands this report alone; the head handed in is named by mail.
