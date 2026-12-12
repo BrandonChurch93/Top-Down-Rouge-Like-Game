@@ -608,6 +608,7 @@ export type LandRuleAttackCard =
 /** The keys of the land rules' numbers: _L in L, _s in seconds; a key without a unit is a count. */
 export type LandRuleAttackMeasure =
   | "appear_s"
+  | "boltSide_L"
   | "clearance_L"
   | "diameter_L"
   | "dissolve_s"
@@ -617,6 +618,7 @@ export type LandRuleAttackMeasure =
   | "live_s"
   | "offset_L"
   | "parallelLancers"
+  | "ramSide_L"
   | "recovery_s"
   | "release_L"
   | "step_s"

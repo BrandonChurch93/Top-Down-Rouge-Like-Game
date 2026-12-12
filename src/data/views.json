@@ -8770,9 +8770,11 @@
         "file": "game-plan/ENEMIES-behaviours.md",
         "heading": "Geometric Formation, LA8 Swarmer, Skirmisher and Charger",
         "numbers": {
+          "boltSide_L": 0.45,
           "fileGap_L": 0.8,
           "fileMost": 3,
           "parallelLancers": 2,
+          "ramSide_L": 0.6,
           "release_L": 2
         },
         "strikeClass": "Graze"
@@ -8780,6 +8782,7 @@
     },
     "names": [
       "appear_s",
+      "boltSide_L",
       "clearance_L",
       "diameter_L",
       "dissolve_s",
@@ -8789,6 +8792,7 @@
       "live_s",
       "offset_L",
       "parallelLancers",
+      "ramSide_L",
       "recovery_s",
       "release_L",
       "step_s",
