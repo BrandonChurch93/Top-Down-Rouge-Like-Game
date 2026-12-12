@@ -133,13 +133,14 @@ export const BUDGET_OWED: Readonly<Record<OwedBudget, string>> = {
  * "THE PEAK, a WORKING PICK of mine, not a row yet: the name sound_true_peak_max_db, one row of
  * pipeline/views.where.tsv on game-plan/SOUND.md ... The VALUE: my pick is -1, the number as the plan writes it
  * with its sign ... UNKNOWN ... whether the reader takes a leading minus ... read the sign from the data and not
- * from my pick").
+ * from my pick"; and his mend of 4:17 AM MT, before any commit of his held the name: "the name I mean to build
+ * for O3341 is sound_true_peak_max_dB", the unit as the plan writes it, as his three other names of that unit end).
  */
 // PICK (the plan writes the peak's number, l.176, and the data holds no name for it today): the name is asked of
 // the data as a plain word, and the peak is read the day a number stands under it, with no turn of this file; no
 // number is typed until then, and no limiter is made. To undo: this table.
 export const BUDGET_TO_COME: Readonly<Record<ToComeBudget, string>> = {
-  masterPeakDb: 'sound_true_peak_max_db',
+  masterPeakDb: 'sound_true_peak_max_dB',
 };
 
 /** The milliseconds of a second: a unit, not a number of the game. */

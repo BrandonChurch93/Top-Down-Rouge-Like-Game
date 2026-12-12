@@ -40,8 +40,8 @@
 //      of the engine.
 //  22. WHERE IT STANDS: after the master's volume and before the way out, so that every sound of the game passes
 //      it, and the setting's volume and a cover's silence are laid before it.
-//  23. UNTIL THE DATA HOLDS THE NAME (the data's builder's working pick of Dec 12, 2026, 3:58 AM MT,
-//      sound_true_peak_max_db, not a row yet) the plan's budget hands no peak and no limiter is made: no number
+//  23. UNTIL THE DATA HOLDS THE NAME (the data's builder's working pick of Dec 12, 2026, 3:58 AM MT, mended by
+//      him at 4:17 AM MT to sound_true_peak_max_dB, not a row yet) the plan's budget hands no peak and no limiter is made: no number
 //      is typed, and the game sounds today as it did.
 //  24. THE SIGN: a peak is at or under the whole, so its decibels are taken as under it, however the data writes
 //      the plan's "-1 dB".
