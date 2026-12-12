@@ -2,6 +2,22 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 12, 2026, 1:02 AM MT: THE EIGHTH ROUND'S RECORD OF THE STORED RIDES TAKES THE LORD'S RIDE OUT: THREE TESTS OF MINE READ IT BY THE SHOWCASE'S VIEW NOW AND TYPE NO FILE'S NAME (the capture builder's mail of 12:49 AM MT, the lead's cap79)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHAT HE SAID, STATED by the capture builder (his head 6fdf1393e09f51539625adac9f053e461a51b9d6 on agent/capture-eighth, over the cut 13e37adf): two tests of mine are red there, each ENOENT of judged/la1-10-all-seed-20261203-ipad.json: tests/world/floors/chest-seen-while-it-lies.test.ts and the tenth-level case of tests/world/floors/land1-late-rides-painted.test.ts. The ride in its place: judged/la1-10-all-seed-20261204-ipad.json. Whether my tests are green on it: not run by him, NOT RUN by me (I hold no tree of the cut).
+- READ BY ME at GitHub, MEASURED (calls of the API, no fetch): the cut is 13e37adf6c3c4b579e45169c0d83296da99a8092; my three test files are the same blobs there as on my head 704cadf4; on his head config/showcase.json's units.land-1.views.still3.replay is judged/la1-10-all-seed-20261204-ipad.json and still1's is judged/la1-5-none-seed-20261203-phone-upright.json; of the judged rides here twelve are gone there and twelve are new.
+- THE MEND, tests alone, no file of src:
+  - NEW tests/world/floors/showcase-ride.ts: `rideOfView(unit, view)` reads config/showcase.json's units.<unit>.views.<view>.replay and throws in plain words where the view names none.
+  - tests/world/floors/chest-seen-while-it-lies.test.ts and tests/world/floors/land1-late-rides-painted.test.ts: the ride is `rideOfView('land-1', 'still3')` (the land's lord on the iPad). No clause is moved: each test's own biting clauses (a chest opened on the ride; the raised row of pikes, a chest, the ring's wall after its fight) say so if a later ride of that view lacks them.
+  - tests/world/light/light-ride.test.ts: the two judged rides of `LIGHT_RIDES=all` are `rideOfView('land-1', 'still3')` and `rideOfView('land-1', 'still1')`, the views its own comment named.
+  - PICK: the keys 'land-1', 'still3' and 'still1' are typed (names of the showcase's file, config/showcase.json, units.land-1.views; no number of the game).
+- MEASURED on my own tree (main e6621f0f's rides, where the view names the old ride), each alone and niced, Dec 12, 12:55 to 1:02 AM MT: tests/world/floors/land1-late-rides-painted.test.ts 1 file, 2 passed, 0 failed, 0 skipped; tests/world/floors/chest-seen-while-it-lies.test.ts 1 file, 1 passed, 0 failed, 0 skipped; tests/world/light/light-ride.test.ts 1 file, 1 passed, 0 failed, 0 skipped; tsc --noEmit exit 0. NOT RIDDEN: `LIGHT_RIDES=all`; anything on the cut's tree or on the new ride.
+- NO RED FIRST on this tree: the fault is a file gone on the cut, and the cut is not laid here. The prober's road (his mail of 12:56 AM MT): the cut fetched, a count for a small second tree, the three tests ridden RED there on the cut's files and GREEN with these four, the commit made there; or the ride on a seat that holds the cut.
+- SEEN BESIDE IT, for the O2858 measure: judged/la1-1-none-seed-20261202-wide.json, the level-1 ride of `toRideOnMain` in tests/world/light/the-offer.json, is among the twelve gone on his head. No test of tests/world/light goes red by it (the ride's sha256 is held only where the file says offered, and it says false; read from tests/world/light/flash-offer.test.ts l.227), STATED of the cut. When the cut lies under main the measure is of a ride main no longer stores: the stretches are to be found anew with the effects painter's finder and ridden anew.
+- A FAULT OF MINE, said to the prober at 12:52 AM MT: the push of 704cadf4 went a minute before his line that the push is on his line reached me. From now no push of this seat goes before his line.
+
 ## Dec 12, 2026, 12:51 AM MT: THE RIDE OF ROW O2858 ON MAIN e6621f0f, WITH THE EFFECTS PAINTER'S CURE UNDER IT: NO LIGHT OF THE THREE HOLDS (b) WITHOUT LAYING A BLINK, THE PLAN'S FALLBACK AS LAID LAYS TWO; NOTHING IS OFFERED AND NOTHING LAID; AND THE KEEPER'S LOT OU, THIRD AND LAST FILE (19 ROWS; THE LOT WHOLE, 83)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

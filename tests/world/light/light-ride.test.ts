@@ -69,6 +69,7 @@ import type { LightView } from '../../../src/world/light/table';
 import { windowPx } from '../../scenes/level/run';
 import { storedRide } from '../../scenes/level/stored-ride';
 import { LONG_RIDE_MS } from '../floors/limits';
+import { rideOfView } from '../floors/showcase-ride';
 
 type LightModule = typeof import('../../../src/world/light/index');
 let createLevelLight: LightModule['createLevelLight'];
@@ -88,7 +89,7 @@ const TALLY = process.env.LIGHT_RIDES !== undefined;
 /** The ride every run rides (the shortest stored ride of the first land: a death in its first level). */
 const SHORT = 'replays/la1-1-death.json';
 /** The four more of `LIGHT_RIDES=all`: the first level whole and the Bridge, each with every pick; the lord's level in the iPad's window and the Bridge in the upright phone's (config/showcase.json, units.land-1.views, still3 and still1). */
-const MORE = ['replays/la1-1-all-seed-0.json', 'replays/la1-5-all-seed-0.json', 'judged/la1-10-all-seed-20261203-ipad.json', 'judged/la1-5-none-seed-20261202-phone-upright.json'];
+const MORE = ['replays/la1-1-all-seed-0.json', 'replays/la1-5-all-seed-0.json', rideOfView('land-1', 'still3'), rideOfView('land-1', 'still1')];
 
 interface Ridden {
   steps: number;
