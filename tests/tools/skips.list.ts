@@ -735,15 +735,6 @@
 // row. The cure is c9024708 (src/app/core.ts), which that head holds beside main e6621f0f; on it the expected
 // fail was red ("Expect test to fail"), MEASURED. The mark should have gone in the sha of the cure and did not.
 //
-// ADDED (Dec 12, 2026, the keeper of the look sample, sample_mapper, over the cut of the eighth landing 13e37adf,
-// on the lead's order by mail of 4:04 AM MT, sm82: "IT IS FLAGGED, NOT BENT ... the red clause or clauses of
-// weapon-shapes as the cut holds the file are turned to expected failures in the house form, each naming row
-// O3326, each with its row in the skips list in the same commit"): 1 place new, the fails EXPECTED FAIL O3326 of
-// tests/lands/look/weapon-shapes-under-the-knight-in-ten-minutes.test.ts. The one place stands for one test, on
-// the ride that is not a new save's: the Cathedral of Dawn is not met inside the ten minutes, because the plan's
-// rider comes to stand on a food there (the keeper's row O3326). The cure is the rider and field's builder's
-// (agent/riders-haunch), which opens the ninth landing; the hand that lands it takes mark and row out.
-//
 // ADDED (Dec 12, 2026, the lords' builder, on agent/lords-o3326-flags over the cut of the eighth 13e37adf, by the
 // rule above, TO ADD A SKIP, and the lead's ruling ld203 of 4:04 AM MT): 3 places new, the fails EXPECTED FAIL
 // O3326 of tests/lands/la5/boss-cards-ride-1.test.ts (one) and boss-cards-ride-2.test.ts (two). On this landing
@@ -751,6 +742,22 @@
 // no sled: the ride takes no fifth of the Draugr Sled-Robber's health in either form, and the stronger sled plays
 // no Runner Fishtail. The cure is the riders' builder's (bots/policy.ts), ordered for the landing after this
 // one; no clause is bent, and each flag turns red by itself on that mend. Each place stands for one test.
+//
+// LIFTED (Dec 12, 2026, the rider and field's builder, the owner of the row, on agent/riders-haunch over the join
+// 47e0590e of the eighth's main 02dfdff0, by the lead's rb36 of Dec 12, 2026, "the mark and the row are yours to
+// take out with the table made anew", and the row's own word): the `it.fails` EXPECTED FAIL O1370 of
+// tests/bots/table-data.test.ts and its row. The cure is the table itself: bots/out/LA1.1.md is made anew in this
+// sha and its head names the data set of the tree it is committed in. The test file is laid back to the bytes the
+// cut of the eighth 13e37adf held (blob b44f9392), one test of two expects as before the lead's ct118; no expect
+// is touched.
+//
+// LIFTED (Dec 12, 2026, the rider and field's builder, in the same sha, by the lead's rb40 of 12:41 PM MT and the
+// sample mapper's yes of 12:42 PM MT, the owner of the mark): the `it.fails` EXPECTED FAIL O3326 of
+// tests/lands/look/weapon-shapes-under-the-knight-in-ten-minutes.test.ts, its helper and its row. The cure is
+// the mend of the test rider (bots/policy.ts, 5403845b), which this head holds: on the join 47e0590e the expected
+// fail was red ("Expect test to fail", 1 failed and 19 passed of 20), MEASURED at 12:53 PM MT, the fusion being
+// met. The test file is laid back to the bytes the cut of the eighth 13e37adf held (blob 8ec114c5); no expect is
+// touched. The three flags of O3326 of tests/lands/la5 are the lords' builder's and go out in his own head.
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'scaffold_builder', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there', owner: 'scaffold_builder', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
@@ -760,7 +767,6 @@ export const KEPT = [
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'screens_app_builder', lifts: 'UNKNOWN' },
   { file: 'tests/app/locked-seal-focus.test.ts', how: 'it.fails', name: 'OWED 3 (row O3099), ${window}: a pointer\'s press of a locked seal, the pointer having led all the way or the keys having led to the Land view: the focus the keys take up stands on that seal', owner: 'screens_app_builder', lifts: 'O3099 (the pointer: a press by a pointer does not move the focus; src/app/inputs/intents.ts `Focus.press` or src/app/game.ts, the owner\'s to choose)' },
   { file: 'tests/app/muster-line-chevron.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2941 (the lead\'s ruling bb54 of Dec 10, 2026, 9:05 PM MT; the cure is the app\'s builder\'s, in src/ui/lane-entry.ts): BALANCE-feel.md l.105, "every off-screen attack MUST paint an always-on HUD-safe attack-entry chevron ... for the full tell duration": on every tick of its tell on which such a lane\'s rectangle begins off the screen, the chevron stands where that rectangle\'s line comes in, and is laid', owner: 'boss_builder', lifts: 'O2941 of the mappers\' list: the cure is the app\'s builder\'s, in src/ui/lane-entry.ts (the lead\'s ruling bb54)' },
-  { file: 'tests/bots/table-data.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O1370 (the lead\'s ct118 of Dec 12, 2026: no table is made anew for the eighth; the riders\' table is made anew at the ninth\'s cut, where the rider changes): ${tablePath(GATE_LEVEL)} names the data set of the tree it is committed in', owner: 'riders_builder', lifts: 'O1370 of work/OWED.md: the riders\' table at the gate (bots/out/LA1.1.md) made anew at the ninth\'s cut, where the rider changes (the lead\'s ct118 of Dec 12, 2026: flagged, not bent; no table is made anew for the eighth)' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'keeps no picture on the disk unless a folder is named, and then each as it was given, under the names the folder had before', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'asks for one picture at a time, the next only when the one before is with the encoder', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
@@ -779,7 +785,6 @@ export const KEPT = [
   { file: 'tests/lands/la5/boss-cards-ride-2.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O3326 (the test rider stands on a food the field leaves lying to a knight who misses no health (O1949) and chases no sled: the ride takes no fifth of its health; the cure is the riders\' builder\'s, in bots/policy.ts): ${title}', owner: 'lords_builder', lifts: 'O3326 of the mappers\' list (the lead\'s ruling ld203 of Dec 12, 2026, 4:04 AM MT: the mend of the test rider, bots/policy.ts, the riders\' builder\'s, comes in with the landing after this one): the flag turns red by itself on that mend, and the mark and this row go out in that sha' },
   { file: 'tests/lands/look/land-badges-larger-than-cut.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2051 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): no land badge is drawn larger than it is cut in a judged window', owner: 'sample_mapper', lifts: 'O2051' },
   { file: 'tests/lands/look/level-up-card-pieces.test.ts', how: 'it.fails', name: 'EXPECTED FAIL level_up.136 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): the frame of a card of the hand is drawn larger than it is cut in no judged window', owner: 'sample_mapper', lifts: 'O1401 (the kit\\\'s list of the pictures drawn larger than cut: the file stands in the table of assets-src/ui-kit/BASE-TABLE.md as drawn over its cut in a judged window; PICK of the keeper of the look sample, no new row asked)' },
-  { file: 'tests/lands/look/weapon-shapes-under-the-knight-in-ten-minutes.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O3326 (the plan\'s rider stands on a food on this ride of the eighth landing\'s cut and the fusion is not met; the cure is the rider and field\'s builder\'s, agent/riders-haunch, and opens the ninth landing): ${title}', owner: 'sample_mapper', lifts: 'O3326 of the mappers\' list: the cure of the rider that stands on a food (the rider and field\'s builder\'s, agent/riders-haunch), which opens the ninth landing by the lead\'s order of Dec 12, 2026, 4:04 AM MT; the hand that lands it takes mark and row out' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },
