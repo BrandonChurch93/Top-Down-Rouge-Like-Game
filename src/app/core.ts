@@ -1674,7 +1674,7 @@ export function createCore(options: CoreOptions): Core {
     }
     if (deed.type === NOTICE_DEED.takeOver) {
       // The profile is read again when the claim is this page's: its settings are then the store's.
-      void saves.takeOver().then(() => { profileRead(); unreadFound(); });
+      void saves.takeOver().then(() => { profileRead(); unreadFound(); if (sim !== null && unreadNow() !== null) returned = true; });
       return true;
     }
     if (deed.type === NOTICE_DEED.loadSaved) {
