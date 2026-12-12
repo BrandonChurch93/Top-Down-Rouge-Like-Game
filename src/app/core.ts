@@ -10,7 +10,7 @@ import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
 import { buildData, firstRideStart, killKind, newSaveStart, OPTION_NAMES, optionOn, ticksOf } from '../sim/contract/index';
 import type { CapRowName, HandCard, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
-import { redrawDim, spareGold } from '../ui/binders/chest';
+import { firstChestCollectLaid, redrawDim, spareGold } from '../ui/binders/chest';
 import { showData } from './chest-show/data';
 import { asked as showAsked, begin as showBegin, moved as showMoved, skipped as showSkipped } from './chest-show/player';
 import type { Opening as ShowOpening, Player as ShowPlayer, Settings as ShowSettings } from './chest-show/player';
@@ -19,7 +19,7 @@ import type { Cue as ShowCue } from './chest-show/index';
 import { madeChange, momentOf as evolutionMoment } from '../ui/binders/evolution';
 import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '../ui/binders/fusion';
 import { ruleKey, screens as ruleScreens, stayOver as ruleStayOver } from '../ui/binders/land_rules';
-import { FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
+import { CHEST_COLLECT, FIRST as FIRST_OF_A_RIDE, FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
 import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
 import { firstHandLesson, handLessonLaid, handLessonsAfter } from '../ui/binders/first-hand-lesson';
 import type { HandLessons } from '../ui/binders/first-hand-lesson';
@@ -809,6 +809,43 @@ export function createCore(options: CoreOptions): Core {
       ui.lessonsSeen = lessonsSeen();
     }
     chestLessonStood = stands;
+    collectLessonStep(state);
+  }
+
+  /** Whether the plate of Collect's lesson was laid on the chest that stands (`collectLessonStep`). */
+  let collectLessonLaid = false;
+  /** The summary the binder was last asked of and answered for: the chest, its redraws, the family, the Text size. */
+  let collectLessonAsked: string | null = null;
+  /**
+   * After a step, with the lessons' facts given (chestLessonStep): the first chest's lesson of Collect (row
+   * O1054, the chest's half; game-plan/GAME-PLAN-text.md l.119: "First chest opened, on the summary before
+   * Collect"; game-plan/SCREENS-run.md l.907: the first-chest captions "stay until that ... chest closes and do
+   * not repeat once shown"). The chest's binder lays the plate on the summary and says whether it did
+   * (`firstChestCollectLaid`, src/ui/binders/chest.ts; LR497: a lesson with no plate is not marked as shown);
+   * the app marks it at Collect and not before: on the step the chest stands no longer, where its plate was
+   * laid on it, the lesson is the account's (keepLessons). The binder is asked once of a summary as it stands
+   * (the chest, its redraws, the family, the Text size), not at every step.
+   * PICK (as chestLessonStep's): a chest cut short by the ride's end is not marked. A ride begun over a chest
+   * (Restart from the Pause over it) has opened no chest and marks none.
+   */
+  function collectLessonStep(state: State): void {
+    const open = state.run.overlay;
+    if (open === null || open.kind !== 'chest') {
+      if (collectLessonLaid && state.run.end === null && state.stats.chests >= FIRST_OF_A_RIDE) {
+        keepLessons([CHEST_COLLECT]);
+        ui.lessonsSeen = lessonsSeen();
+      }
+      collectLessonLaid = false;
+      collectLessonAsked = null;
+      return;
+    }
+    if (collectLessonLaid) return;
+    const asked = [open.chestId, open.redraws, lay.family, store.textSizePct()].join(' ');
+    if (asked === collectLessonAsked) return;
+    const laid = firstChestCollectLaid(state, ui, runScreen(state, ui), lay.family, store.textSizePct());
+    if (laid === null) return;
+    collectLessonAsked = asked;
+    collectLessonLaid = laid;
   }
 
   /** The lessons whose plates were laid on the hand that stood on the step before (`handLessonStep`). */
