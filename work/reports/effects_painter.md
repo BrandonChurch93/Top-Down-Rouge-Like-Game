@@ -1,5 +1,19 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 10:58 PM MT: fx142 MAILED (head 7221ed49, the strip attached); the sheets builder asked to pack the three; the keeper told; A WORD OF MINE MADE MORE EXACT (the arrow's head); MY PICK OF THE NEXT ROW. No take, no code moved.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+SENT at 10:55 PM: fx142 rev 1 to the lead (one head 7221ed490dcf0165dfcf21d46579a07a0a0ee219, the strip of 1,762,504 B; Question 1, the thorn as a stake: my pick, it stands as the working look and a stouter thorn is a new take after the look sample). To the sheets builder: pack `assets-src/fx-thorn`, `fx-hexbolt`, `fx-spit`; said, not asked, that the 49 px shot frames are laid 53.3 px in the computer's window. To the keeper (low): picks T1 to T5 and the faults for the look sample's list with the strip.
+THE SCRATCH: asked of the prober at 10:56 PM, his yes to remove `/home/user/workspace/dusk-knight/out/work/thrown-dark` (380 MB, mine, of the run ended 10:49 PM). His answer of 10:56 PM: not his to give (it lies inside my tree); he asked the lead with his pick YES. I remove nothing until that word. Free 2,343 MB.
+
+THE ARROW'S HEAD, MORE EXACTLY than the entry of 10:54 PM and than fx142 (neither rewritten): I wrote "the cut cannot straighten it". Looked at again on the piece at 10:57 PM: the head is a HOOKED thorn, its upper edge bending down to a tip under the middle line. A script could shear the head's columns and set the TIP on the middle line (18 px of 2,048) without a new take; the head would still be a hook, one-sided, not a straight head. So: the tip on the line, the cut can; a straight head, it cannot. NOT DONE, my pick (rule 24 (1)): at the size drawn the tip lies under half a pixel off its way and the strip does not show it; a shear bends the kept take's paint for nothing a player sees. It stands on my list with the stouter thorn, for the new take.
+
+MY PICK OF THE NEXT ROW (rule 24 (6), fx87, fx135 "Land 1 and the look sample come first"): READ in the data and the plan at 10:57 PM: every body of Land 1 that shoots throws a quarrel (the Brigand Crossbowman, the Quarrelmaster) or the knife (the Fox-Plunder Rider): no shot of Land 1 reads as another thing. The scene's line from the knight to a hit is laid no more (every weapon has its painter; tests/world/effects/steel.test.ts). What of Land 1 is still open with me waits on the look sample (the guard), on Brandon, on the lead or on another owner, as listed at 10:20 PM. So the next row is the same fault a land on (kit/FAULTS.md, "one thing reads as another": a body's missile laid as the arrow): the regular Skirmishers of Lands 4 to 8 (game-plan/ENEMIES-behaviours.md l.689 to l.694: the Sun-Cult Archer, the Rime Javelineer, the Cinder Acolyte, the Will-o'-Wisp, the Choir Cantor). The Sun-Cult Archer shoots an arrow: the quarrel stands for him. The other four want a take each: ASKED of the lead in one line (fx143) before any take, as his rule says. Until his word: no take; I build what waits on none.
+
+TAKES: 0 new; 44 kept since Dec 3, 2026, 2:32 AM MT. Working minutes: 12,596.
+
 ## Dec 11, 2026, 10:54 PM MT: THE THREE MISSILES OF fx141 CUT AND BUILT (the thorn, the hex bolt, the spit), a failing test first; the strip of every tick; fx142 to the lead. Working looks under the guard.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
