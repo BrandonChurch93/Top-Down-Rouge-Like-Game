@@ -94,6 +94,12 @@ describe('the Armoury: the detail of an entry not yet met is its dark form (O326
     }
   });
 
+  it('the file so laid says which entry it shows (`chosenIn`): the dark tile that wears the glow', () => {
+    for (const { id, elements, where } of shown(false)) expect(chosenIn(elements), where).toBe(id);
+    // A file as composed is read as before: its chosen tile is a lit one.
+    for (const { file } of files) { const chosen = chosenIn(file.elements); if (chosen !== null) expect(isDark(tilesOf(file.elements).find((t) => t.id === chosen)!.tile)).toBe(false); }
+  });
+
   it('`menu.codex.unmet` stands where the name stood, by its key, in the style of the dark words', () => {
     for (const { elements, where } of shown(false)) {
       const name = detailOf(elements).find((el) => el.name === 'entry name')!;
