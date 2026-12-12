@@ -717,6 +717,36 @@
 // When alone and the rally asks none (`.regulars`), as the fifty-eighth, the fifty-ninth and the
 // sixty-fourth read of the same word (probed: 557 reaches on this folder's tests).
 // `keepOf`, "keeps.set(e.body, keep);" dropped: a memo; the answer is made anew each time (344 reaches).
+// THE SIXTY-SEVENTH SWEEP (seed 67): seven stood of 36; four are held, at the foot of this file.
+// `shaped`, "if (laid.line) laid.line = { ...laid.line, len: sweep.open };" emptied: a lane cut at a wall
+// printed its card's whole rectangle, on through the wall, while the shape told and hurting ended there
+// (6 of the 2,188 reaches of this folder's tests are cut short, and none read the print; 2 of the
+// probe's 640 plays differ, with a solid of the walls' class in its tenth way). Held: the rectangle printed
+// is the shape that is told (the Houndmaster's Lash, the one card whose first marks keep a lane and clip).
+// `seedRidge`, the ridge's "once: false" with "true" (40 plays differ, the probe's hash reads the word
+// from this sweep on; 460 ridges seeded on this folder's tests, the word read on none). Held as the
+// sixty-fifth held the zone's circle: a ridge says it stays. Its twins made by hand, `layPools` and
+// `seedPatch`, "once: false" with "true", are caught by the folder as it stood (./bile-belly-troll.test.ts
+// and ./patches.test.ts), and are no rows of this sweep.
+// The hand's `tick`, the "continue;" emptied after a shard is spent for its flock: the shard was flown a
+// step more, spent, and asked of a wall (the folder's tests reach the line 4 times, each shard's shape
+// moved and no wall there; no play of the probe differs).
+// Held: each is spent with the shape it had; and with a wall risen where the next shard's head stands,
+// clear of the lines behind it, the whole flock is gone on that tick and no group is kept as stopped by a
+// wall (with the change the wall "stopped" the spent shard, the flock behind it counted one fewer and
+// flew on a tick more).
+// The hand's `leave`, "bag.spots = [];" dropped: the sites of a summon left in its tell stayed in the bag
+// (52 of the 364 leavings of this folder's tests had sites, and none read them after; no play of the
+// probe differs). Held: none is left once he has left.
+// Three change nothing, each STATED by reading and by the probe (the same 640 hashes with each as without).
+// `beginAct`, "bag.spots = [];" dropped: the sites are written by a summon's first act alone and emptied
+// where its Strike begins (the sixty-fifth holds it) and where the body leaves (held above); the list is
+// empty on each of the 14,238 reaches of this folder's tests.
+// `tendZone`, "if (!z) return;" emptied: its one caller, the hand's `tick`, asks `bag.zone` first (16,319
+// reaches, a zone on each).
+// `tendZone`, "if (room <= 0) return;" emptied: with no room `.slice(0, room)` takes none and the next line
+// returns; the linked are never more than the zone's count, `strikeBegins` and this function both cut to
+// it (518 of 16,280 reaches with no room, a body near on each, and none below nought).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
@@ -7529,5 +7559,168 @@ describe('the sixty-sixth sweep: a body that leaves takes the marks that waited 
       }
     }
     expect(asked.length, 'cards that lay a mark later').toBeGreaterThan(1 + 1);
+  }, LIMIT_MS);
+});
+
+// THE SIXTY-SEVENTH SWEEP (seed 67).
+describe('the sixty-seventh sweep: a lane cut at a wall is printed as far as it is open (ENEMIES-elites.md l.20, "danger marks ... clip strictly at solid boundary walls"; l.88, "Clips at solid masonry"; play.ts `lay`, of BUILD-36, point 1: "a lane, a lash and a strip print their card\'s rectangle as the contract\'s box ..., as far as the lane is open on this tick"; `shaped`, "The card\'s rectangle is printed as far as the lane is open, as it is told.")', () => {
+  type Line = { k: string; clip?: boolean; x: number; y: number; ux: number; uy: number; len: number; r: number; open?: number };
+  // The marks of the body that keep a lane and clip at a wall, as they lie on the tick they are first told.
+  const clips = (bed: EliteBed): Hazard[] => bed.hazards().filter((h) => {
+    const m = h.own['m'] as unknown as Line;
+    return h.ownerId === bed.e.id && h.mark !== undefined && h.tellAt === bed.state.clock.tick && m.k === 'sweep' && m.clip === true;
+  });
+  const laid = (heading: string, veteran: boolean, wall: Solid | null): EliteBed => {
+    const n = num(heading);
+    const play = PLAYS.find((p) => p.heading === heading)!;
+    const bed = makeEliteBed(eliteOf(heading), false, veteran);
+    const spot = play.rider(n);
+    bed.rider(spot.x, spot.y);
+    play.setup?.(bed, n);
+    if (wall) bed.state.field.solids = [wall];
+    return bed;
+  };
+
+  it.each([false, true])('a veteran %s, each card whose first marks keep a lane and clip, a wall across the lane past the rider: the rectangle printed is the shape that is told, and shorter than the one on open floor', (veteran) => {
+    const asked: string[] = [];
+    for (const play of PLAYS) {
+      const open = laid(play.heading, veteran, null);
+      start(open, play.heading);
+      const whole = clips(open);
+      if (whole.length === 0) continue;
+      const first = whole[0]!;
+      const m = first.own['m'] as unknown as Line;
+      expect(first.mark!.shape, `${play.heading}: on open floor the rectangle printed is the shape that is told`).toEqual(first.shape);
+      // The wall's near edge stands on the lane's centre line half way between the rider and the lane's end.
+      const rider = open.state.rider.pos;
+      const along = (rider.x - m.x) * m.ux + (rider.y - m.y) * m.uy;
+      expect(along, `${play.heading}: the rider stands short of the lane's end`).toBeLessThan(m.len);
+      const cut = half(Math.max(along, 0) + m.len);
+      const wall: Solid = { id: NEVER, class: 'wall', shape: { kind: 'circle', x: m.x + m.ux * (cut + m.r), y: m.y + m.uy * (cut + m.r), r: m.r } };
+      const shut = laid(play.heading, veteran, wall);
+      start(shut, play.heading);
+      const his = clips(shut)[0];
+      expect(his, `${play.heading}: the lane is told with the wall across it`).toBeDefined();
+      const open2 = (his!.own['m'] as unknown as Line).open;
+      expect(open2, `${play.heading}: the lane is open to the wall`).toBeCloseTo(cut);
+      expect(his!.shape, `${play.heading}: the shape that is told ends at the wall`).not.toEqual(first.shape);
+      expect(his!.mark!.shape, `${play.heading}: the rectangle printed`).toEqual(his!.shape);
+      asked.push(play.heading);
+    }
+    expect(asked.length, 'cards whose first marks keep a lane and clip').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-seventh sweep: a body that leaves in a summon\'s tell takes its sites with it (ENEMIES-elites.md l.19, "cancels any in-progress attack tell ... or pending summon"; l.77, "Killing Houndmaster during Wind-up cancels all pending births"; play.ts `leave`, "the sites go with the attack", "bag.spots = [];": the bag\'s list is in the state, ../../../../src/sim/contract/hash.ts)', () => {
+  it.each([false, true])('a veteran %s, each card that summons, left in its tell: sites while it is told, none once he has left', (veteran) => {
+    let rode = 0;
+    for (const play of PLAYS) {
+      const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+      if (!cardOf(bed, play.heading).summon) continue;
+      const n = num(play.heading);
+      const rider = play.rider(n);
+      bed.rider(rider.x, rider.y);
+      play.setup?.(bed, n);
+      const at = start(bed, play.heading);
+      expect([bed.bag().card, bed.bag().st], `${play.heading}: it is told`).toEqual([at, 'tell']);
+      expect(bed.bag().spots.length, `${play.heading}: the sites of the summon under way`).toBeGreaterThan(0);
+      bed.leave();
+      expect(bed.bag().card, `${play.heading}: no card`).toBe(-1);
+      expect(bed.bag().spots, `${play.heading}: no site is left`).toEqual([]);
+      rode += 1;
+    }
+    expect(rode, 'cards that summon').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-seventh sweep: a ridge says it stays (ENEMIES-behaviours.md l.562, "0.70 s neutral broken tan bracket bounds a 1.50 L ridge"; ../../../../src/sim/contract/seen.ts: "no hit spends a hazard that stays"; ../../../../src/sim/rider/index.ts: a rise clears each live mark that says `once`; play.ts `seedRidge`, "once: false"; the pools and the patches are held so by ./bile-belly-troll.test.ts and ./patches.test.ts)', () => {
+  it.each([false, true])('a veteran %s, each card that raises a ridge, played out: every ridge of the body says it stays from the tick it is laid', (veteran) => {
+    let ridges = 0;
+    for (const play of PLAYS) {
+      const n = num(play.heading);
+      const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+      if (!cardOf(bed, play.heading).ridge) continue;
+      const spot = play.rider(n);
+      bed.rider(spot.x, spot.y);
+      play.setup?.(bed, n);
+      const at = start(bed, play.heading);
+      const known = new Set<number>();
+      const look = (): void => {
+        for (const h of bed.state.hazards) {
+          if (h.ownerId !== bed.e.id || known.has(h.id) || h.own['form'] !== 'ridge') continue;
+          known.add(h.id);
+          expect(h.once, `${play.heading}, tick ${bed.state.clock.tick}: a ridge`).toBe(false);
+          ridges += 1;
+        }
+      };
+      look();
+      runOut(bed, at, look);
+      expect(known.size, `${play.heading}: ridges laid`).toBeGreaterThan(0);
+    }
+    expect(ridges, 'ridges laid').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-seventh sweep: a shard that goes with its flock goes where it stood (ENEMIES-elites.md l.341, "Hit once maximum", "Clipped individually"; play.ts `tick`, "when one of a flock is gone before its end, the rest go": the shard is spent and the tick is done with it, it is not flown a step more, nor asked of a wall)', () => {
+  const heading = 'Crystal Hail Fan, Blizzard Caller';
+  const flying = (bed: EliteBed): Hazard[] => bed.hazards().filter((h) => h.own['form'] === 'shot' && h.phase === 'live');
+  type Line = { x: number; y: number; ux: number; uy: number; len: number; r: number };
+  // How far a place lies from the line a shard flies down.
+  const off = (p: Vec, m: Line): number => {
+    const along = Math.min(m.len, Math.max(0, (p.x - m.x) * m.ux + (p.y - m.y) * m.uy));
+    return Math.hypot(p.x - (m.x + m.ux * along), p.y - (m.y + m.uy * along));
+  };
+  // The head of a shard in flight: the far end of the capsule from where it was to where it is.
+  const head = (h: Hazard): Vec & { r: number } => {
+    if (h.shape.kind !== 'capsule') throw new Error('a shard in flight is no capsule');
+    return { x: h.shape.x1, y: h.shape.y1, r: h.shape.r };
+  };
+  // The fan loosed, its caster held for the shards' whole flight, and the first shard spent by another hand:
+  // at once, or (`apart`) once a wall as wide as a shard on the second shard's head would stand clear of the
+  // line of every shard behind it by a shard's width more.
+  const loosed = (veteran: boolean, apart = false): { bed: EliteBed; rest: Hazard[] } => {
+    const play = PLAYS.find((p) => p.heading === heading)!;
+    const bed = makeEliteBed(eliteOf(heading), false, veteran);
+    const spot = play.rider(num(heading));
+    bed.rider(spot.x, spot.y);
+    start(bed, heading);
+    stepWhile(bed, () => flying(bed).length === 0, () => bed.step(), 'the shards loosed');
+    const flock = flying(bed);
+    expect(flock.length, 'a flock of more than two').toBeGreaterThan(1 + 1);
+    const flight = Math.max(...flock.map((h) => h.endAt)) - bed.state.clock.tick;
+    expect(flight, 'ticks of flight to go').toBeGreaterThan(1);
+    bed.e.stunUntil = bed.state.clock.tick + 1 + flight;
+    const rest = flock.slice(1);
+    const near = (): boolean => rest.slice(1).some((o) => {
+      const m = o.own['m'] as unknown as Line;
+      const at = head(rest[0]!);
+      return off(at, m) <= at.r + m.r + at.r;
+    });
+    if (apart) {
+      stepWhile(bed, () => near() && flying(bed).length === flock.length, () => bed.step(), 'the shards apart');
+      expect(flying(bed).length, 'the whole flock flies still').toBe(flock.length);
+      expect(near(), 'the second shard\'s head stands clear of the lines behind it').toBe(false);
+    }
+    flock[0]!.phase = 'spent';
+    return { bed, rest };
+  };
+
+  it.each([false, true])('a veteran %s, one shard spent by another hand: on the next tick every other is spent with the shape it had', (veteran) => {
+    const { bed, rest } = loosed(veteran);
+    const before = rest.map((h) => JSON.stringify(h.shape));
+    bed.step();
+    expect(rest.map((h) => h.phase), 'the rest of the flock').toEqual(rest.map(() => 'spent'));
+    expect(rest.map((h) => JSON.stringify(h.shape)), 'their shapes').toEqual(before);
+  }, LIMIT_MS);
+
+  it.each([false, true])('a veteran %s, and a wall risen on that tick where the next shard\'s head stands, clear of the lines of those behind it: the whole flock is gone on that tick all the same, and no group of the cast is kept as stopped by a wall', (veteran) => {
+    const { bed, rest } = loosed(veteran, true);
+    expect(rest.length, 'shards behind the one at the wall').toBeGreaterThan(1);
+    const tip = head(rest[0]!);
+    bed.state.field.solids = [{ id: NEVER, class: 'wall', shape: { kind: 'circle', x: tip.x, y: tip.y, r: tip.r } }];
+    const kept = bed.bag().landed.length;
+    bed.step();
+    expect(rest.map((h) => h.phase), 'the rest of the flock').toEqual(rest.map(() => 'spent'));
+    expect(bed.bag().landed.length, 'groups kept of the cast').toBe(kept);
   }, LIMIT_MS);
 });
