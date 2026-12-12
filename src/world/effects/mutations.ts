@@ -108,6 +108,26 @@ export const TRAIL_ENDS = {
    */
   triZeroPx: 2.5,
   bandPx: 170,
+  /**
+   * A wedge is cut bare at its point, where it is under this many px of the picture wide, and whole at twice that
+   * (FAN_TIP of cut_ends.py l.56; pieces/ends.json says it as `fanTipPx`): the packer's scaling would spread a
+   * thinner point over the stamps beside it. Every wedge of a joint is laid with its point ON the joint, so the
+   * bare points met there as a hole of bare ground on the outer side of the turn (MEASURED on Dec 12, 2026 by
+   * tests/world/effects/trail-ends.test.ts: a run of 0.009 to 0.0785 of the band on circles close about every
+   * joint from 5 degrees to the about turn). THE CURE (`wedgeAt`): in the point of each wedge a COPY of that
+   * wedge is laid, small both ways alike about the point, and a copy in the copy's point, until what is left
+   * bare is under half a px of the picture.
+   */
+  fanTipPx: 2,
+  /**
+   * How far a copy reaches from the point, in lengths of what the wedge it lies in leaves bare (a PICK, a share
+   * of the picture, no length of the game): as far as where that wedge is whole, which is at 2 (its rise begins
+   * at 1). A copy's far end is the picture's thin flames, so its fire ends short of its reach, inside the rise
+   * of the wedge it lies in. MEASURED on Dec 12, 2026 (tests/world/effects/trail-ends.test.ts) and left: at 1.5 a
+   * ring of bare ground stays about a joint of narrow wedges, from 1.36 to 1.5 of the bare, a run of 0.009 to
+   * 0.025 of the band at 10, 20 and 110 degrees.
+   */
+  tipCopyReach: 2,
 } as const;
 
 /** The arithmetic's own slack, in L and in opacity: no length of the game. A shared edge is not a shared place. */
@@ -284,10 +304,11 @@ interface Piece { name: string; f: FrameFacts }
  * `grow`: by how much it is laid larger about its right angle (`triGrow`).
  */
 interface TriPiece extends Piece { longL: number; grow: number }
-/** `tan`: the tangent of the angle a wedge is cut to. */
-interface FanPiece extends Piece { tan: number }
+/** `tan`: the tangent of the angle a wedge is cut to. `point`: the share of its length, from its point, that is cut bare (`TRAIL_ENDS.fanTipPx`). */
+interface FanPiece extends Piece { tan: number; point: number }
 interface HalfFrames { square: number; sides: Piece[]; tris: TriPiece[]; fans: FanPiece[] }
-interface TurnFrames { a: HalfFrames; b: HalfFrames }
+/** `pxL`: one px of the pack's picture, in L. */
+interface TurnFrames { a: HalfFrames; b: HalfFrames; pxL: number }
 /** Of a piece and its narrow fellows, the one drawn nearest its own shape (`drawn`: what it would be drawn at, of its own length); the wider at a tie. */
 function nearest<T>(of: readonly T[], drawn: (p: T) => number): T {
   let best = of[0]!, least = Math.abs(Math.log(drawn(best)));
@@ -318,12 +339,14 @@ function triGrow(longL: number, square: number, bandL: number): number {
   return inside > 0 && inside < 1 ? 1 / (1 - inside) : 1;
 }
 function turnFrames(book: FrameBook, bandL: number): TurnFrames | null {
-  const tan = Math.tan(TRAIL_ENDS.fanDeg * DEG);
+  const tan = Math.tan(TRAIL_ENDS.fanDeg * DEG), pxL = bandL / TRAIL_ENDS.bandPx;
+  // a wedge cut to the tangent `t` of a square `square` high is bare from its point until it is `fanTipPx` wide
+  const pointOf = (t: number, square: number): number => (TRAIL_ENDS.fanTipPx * pxL) / t / square;
   const halves: HalfFrames[] = [];
   for (const h of ['a', 'b']) {
     const side = book(frameOf(`side-${h}`)), tri = book(frameOf(`tri-${h}`)), fan = book(frameOf(`fan-${h}`));
     if (!side || !tri || !fan) return null;
-    halves.push({ square: side.wL, sides: [{ name: frameOf(`side-${h}`), f: side }], tris: [{ name: frameOf(`tri-${h}`), f: tri, longL: side.wL, grow: triGrow(side.wL, side.wL, bandL) }], fans: [{ name: frameOf(`fan-${h}`), f: fan, tan }] });
+    halves.push({ square: side.wL, sides: [{ name: frameOf(`side-${h}`), f: side }], tris: [{ name: frameOf(`tri-${h}`), f: tri, longL: side.wL, grow: triGrow(side.wL, side.wL, bandL) }], fans: [{ name: frameOf(`fan-${h}`), f: fan, tan, point: pointOf(tan, side.wL) }] });
   }
   // the narrow set: all eight or none
   const narrow: [FrameFacts, FrameFacts, FrameFacts, FrameFacts][] = [];
@@ -336,10 +359,10 @@ function turnFrames(book: FrameBook, bandL: number): TurnFrames | null {
       const [thin, slim, tri, fan] = narrow[i]!, half = halves[i]!;
       half.sides.push({ name: frameOf(`side-${h}-thin`), f: thin }, { name: frameOf(`side-${h}-slim`), f: slim });
       half.tris.push({ name: frameOf(`tri-${h}-thin`), f: tri, longL: thin.wL, grow: triGrow(thin.wL, half.square, bandL) });
-      half.fans.push({ name: frameOf(`fan-${h}-thin`), f: fan, tan: tan / TRAIL_ENDS.thinBy });
+      half.fans.push({ name: frameOf(`fan-${h}-thin`), f: fan, tan: tan / TRAIL_ENDS.thinBy, point: pointOf(tan / TRAIL_ENDS.thinBy, half.square) });
     });
   }
-  return { a: halves[0]!, b: halves[1]! };
+  return { a: halves[0]!, b: halves[1]!, pxL };
 }
 
 /** One picture of the trail: the paint, and the light added where the player's `flashing` lays it (flare.ts; game-plan/GAME-PLAN-settings.md l.36). */
@@ -521,9 +544,9 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
     /**
      * One right triangle of the `fan` frame: its point at (ax, ay), its edge from there `far` long the way `edge`
      * (an angle), then `across` a quarter turn from the edge the way it `opens` (-s: the way the wedge is swept;
-     * s: against it). Laid at what the lengths under it leave of `own`.
+     * s: against it). Laid at what the lengths under it leave of `own`. `tip`: a copy is laid in its bare point.
      */
-    const wedgeAt = (ax: number, ay: number, edge: number, opens: number, far: number, across: number, own: number): void => {
+    const wedgeAt = (ax: number, ay: number, edge: number, opens: number, far: number, across: number, own: number, tip: boolean): void => {
       if (!(far > SLACK && across > SLACK)) return;
       const tan = across / far;
       const wedge = nearest(outer.fans, (p) => tan / p.tan), fan = wedge.f, wide = tan / wedge.tan;
@@ -533,7 +556,17 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
       const alpha = Math.max(0, own - underOf(laid, poly));
       if (!(alpha > SLACK)) return;
       // the frame's point is on its foot (`a`, the upper half: its edge runs up the frame) or on its head (`b`: down)
-      layTrail(sink, wedge.name, ax, ay, (innerB ? opens : -opens) * fan.wL * me.scale * wide * (far / reach), fan.hL * me.scale * (far / reach), edge + (innerB ? Math.PI / 2 : -Math.PI / 2), alpha, fan.ax, fan.ay);
+      const sx = (innerB ? opens : -opens) * fan.wL * me.scale * wide * (far / reach), sy = fan.hL * me.scale * (far / reach), turned = edge + (innerB ? Math.PI / 2 : -Math.PI / 2);
+      layTrail(sink, wedge.name, ax, ay, sx, sy, turned, alpha, fan.ax, fan.ay);
+      // THE POINT (`TRAIL_ENDS.fanTipPx`): the wedge is cut bare for `point` of its length from (ax, ay). A copy of
+      // it, small both ways alike about that point, reaches `tipCopyReach` times as far as the bare; the copy's own
+      // point is bare in its turn, so a copy is laid in it, until under half a px of the picture is left. Same
+      // frame, turn, mirror and alpha: a copy lies in its wedge's own shape, and adds no length to the count.
+      // NOT round the crossing of a turn over a right angle (`tip`): the points of those wedges lie on this stamp's
+      // own band, which fills them; a copy there lay three deep (MEASURED on Dec 12, 2026, a ride of 115 degrees
+      // and 125 back: 0.690 at a place 5 px of the picture from the crossing, where two stamps on each other lay 0.613).
+      const by = TRAIL_ENDS.tipCopyReach * wedge.point, halfPx = (frames.pxL * me.scale) / 2;
+      if (tip && by > SLACK && by <= 1 / 2) for (let small = by, bare = wedge.point * far; bare > halfPx; small *= by, bare *= by) layTrail(sink, wedge.name, ax, ay, sx * small, sy * small, turned, alpha, fan.ax, fan.ay);
       out.push({ cx: ax + (ex * far + px * across) / 2, cy: ay + (ey * far + py * across) / 2, dx: ex, dy: ey, halfLong: far / 2, halfHigh: across / 2, alpha, of: me.key });
     };
     /**
@@ -541,9 +574,9 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
      * a slant on its mirrored self, an edge on a stamp's line or on the next pair's edge.
      * `lean`: the sweep starts on the line across this stamp, and each pair is drawn larger by as much as its
      * middle leans from that line (1 / cos), so that it fades as the stamp does; without it every wedge reaches
-     * as far as the outer half's square is high.
+     * as far as the outer half's square is high. `tip`: its wedges take a copy in their point (`wedgeAt`).
      */
-    const sweep = (ax: number, ay: number, from: number, turn: number, dir: number, own: number, lean: boolean): void => {
+    const sweep = (ax: number, ay: number, from: number, turn: number, dir: number, own: number, lean: boolean, tip: boolean): void => {
       if (!(turn > SLACK)) return;
       // as many pairs as keep every wedge no wider than it is cut; of a leaning sweep the nearest count of pairs, a wedge
       // then up to a half wider than it is cut: fewer points, and a wedge's point is left bare (cut_ends.py, FAN_TIP)
@@ -553,13 +586,13 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
         // its edge is its first side (an even one) or its last, and it opens from its edge the way the wedge is swept or against it
         const even = i % 2 === 0;
         const far = lean ? reach / Math.cos((even ? i + 1 : i) * each) : reach;
-        wedgeAt(ax, ay, from + dir * (even ? i : i + 1) * each, even ? dir : -dir, far, far * Math.tan(each), own);
+        wedgeAt(ax, ay, from + dir * (even ? i : i + 1) * each, even ? dir : -dir, far, far * Math.tan(each), own, tip);
       }
     };
     const first = Math.atan2(-s * other.ox, s * other.oy);
     // never brighter than either of the two stamps it lies between (a PICK: the weaker of the two)
     const own = Math.min(me.alpha, other.alpha);
-    sweep(jx, jy, first, theta, -s, own, false);
+    sweep(jx, jy, first, theta, -s, own, false, true);
     if (back && !whole) {
       // where the other's inner edge leaves this stamp's outer edge, along this stamp's way from the joint (behind the
       // joint: it does not)
@@ -585,10 +618,10 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
       // the head: from this stamp's end line round to the triangle's long side; with no triangle (the corner outside)
       // round to the other's end line itself
       const head = !(leaves > SLACK) ? 0 : cornerIn ? leaves : (reach * sin) / -cos;
-      if (head > SLACK && head <= me.way) sweep(jx, jy, first - s * theta, Math.atan2(head, reach), -s, own, true);
+      if (head > SLACK && head <= me.way) sweep(jx, jy, first - s * theta, Math.atan2(head, reach), -s, own, true, true);
       // where it comes out: round the crossing, from this stamp's own line across it back to the other's inner edge (to
       // this stamp's end line where the other's inner edge leaves it behind the joint)
-      if (kAt <= me.way) sweep(jx + ox * kAt, jy + oy * kAt, first - s * theta, Math.atan2(leaves > SLACK ? kAt - leaves : kAt, reach), s, me.alpha, true);
+      if (kAt <= me.way) sweep(jx + ox * kAt, jy + oy * kAt, first - s * theta, Math.atan2(leaves > SLACK ? kAt - leaves : kAt, reach), s, me.alpha, true, false);
     }
   }
   return out;

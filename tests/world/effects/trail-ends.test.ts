@@ -131,6 +131,16 @@ const CAP_AND_ROUNDING = CAP * (1 + 2 / 255);
 
 const cured = trailFire(book, bright, CAP, STAMP, BAND);
 const before = trailFire(old, bright, CAP, STAMP, BAND);
+/**
+ * THE COPIES IN A WEDGE'S POINT (mutations.ts, `TRAIL_ENDS.fanTipPx`): of the wedges laid of one frame at one point,
+ * with one turn and one mirror, every one but the largest is a copy of the largest, laid small in its bare point.
+ */
+function tipCopies(laid: readonly Laid[]): Set<Laid> {
+  const key = (p: Laid): string => [p.frame, p.add, p.x.toFixed(9), p.y.toFixed(9), p.rot.toFixed(9), Math.sign(p.sx)].join(' ');
+  const fans = laid.filter((p) => p.frame.startsWith(`${TRAIL_PART}/fan-`)), largest = new Map<string, Laid>();
+  for (const p of fans) { const was = largest.get(key(p)); if (!was || Math.abs(p.sy) > Math.abs(was.sy)) largest.set(key(p), p); }
+  return new Set(fans.filter((p) => largest.get(key(p)) !== p));
+}
 
 describe('the pieces of the ends and the turns', () => {
   it('are cut of the trail by a script, a soft end and its mend no more than the whole picture on any px of the pack, and the part names them', () => {
@@ -159,6 +169,8 @@ describe('the pieces of the ends and the turns', () => {
     expect(TRAIL_ENDS.fanDeg).toBe(ends.fanDeg);
     // the two numbers of the picture a triangle is laid larger by (mutations.ts, `triGrow`): as the cut says them
     expect(TRAIL_ENDS.triZeroPx).toBe(ends.triZeroPx);
+    // and the px a wedge must be wide before it is drawn at all (mutations.ts, the copies in a wedge's point)
+    expect(TRAIL_ENDS.fanTipPx).toBe(ends.fanTipPx);
     expect(TRAIL_ENDS.bandPx).toBe(trailPieces.bandPx);
     expect(TRAIL_ENDS.bandPx).toBe(trailPart.size.px);
     for (const n of NEW) expect(FRAMES.has(`${TRAIL_PART}/${n}`), n).toBe(true);
@@ -522,10 +534,69 @@ describe('the notch of a turn is filled', () => {
   it('THE CONTROL of that reading: the pack without the pieces of a turn shows a run of bare ground on those six close circles wider than that at every joint read', () => {
     for (const deg of [30, 45, 90, 120]) expect(pointOf(deg, before) * W, `${deg}`).toBeGreaterThan(SLIT);
   });
+  // EVERY CIRCLE. The six above stand a fortieth of the half band apart and more, and a RING of bare ground between
+  // two of them is not read: MEASURED on Dec 12, 2026 with copies that reached 1.5 times what a wedge leaves bare, a
+  // ring about every joint of narrow wedges from 1.36 to 1.5 of the bare, which the outermost of the six alone
+  // crossed (red at 10, 20 and 110 degrees, green at 5). So a circle is read every half px of the pack's picture,
+  // from half a px to three tenths of the half band, where the circles of `slitOf` begin.
+  const circlesOf = (deg: number, radii: readonly number[], lay: (laid: Laid[]) => Laid[] = (laid) => laid): number => Math.max(...([1, -1] as const).flatMap((side) => [bentBy(deg, side), [...bentBy(deg, side)].reverse()].flatMap((list) => {
+    const laid = lay(picture(cured, list));
+    return radii.map((r) => ringBare(laid, r));
+  })));
+  const EVERY = (() => { const out: number[] = []; for (let r = SLIT; r <= 0.3 * half; r += SLIT) out.push(r); return out; })();
+  const SIX = [0.25, 0.5, 1, 1.5, 2, 2.5].map((j) => (j * half) / 10);
+  it('close about a joint, on every circle half a px of the pack\'s picture apart, from half a px to three tenths of the half band: no run of bare ground wider than half a px, at every joint from a straight run to the about turn', () => {
+    const holed = [0, 5, ...JOINTS.filter((deg) => deg > 0)].map((deg) => [deg, Number(circlesOf(deg, EVERY).toFixed(4))] as const).filter(([, run]) => run * W > SLIT);
+    expect(holed).toEqual([]);
+  }, 240_000);
+  const none = (laid: Laid[]): Laid[] => { const copies = tipCopies(laid); return laid.filter((p) => !copies.has(p)); };
+  it('THE CONTROL of that reading: with the copies taken out of the wedges\' points a run of bare ground wider than that stands on those circles at every joint read', () => {
+    for (const deg of [5, 10, 45, 90, 110, 138.3, 180]) expect(circlesOf(deg, EVERY, none) * W, `${deg}`).toBeGreaterThan(SLIT);
+  }, 240_000);
+  it('THE CONTROL of the circles: with every copy three quarters as large as the painter lays it (a reach of 1.5 for 2, and a copy in a copy by as much again) a ring of bare ground stands that the six circles do not read and every circle does, at one joint at the least of those read', () => {
+    const short = (laid: Laid[]): Laid[] => {
+      const copies = tipCopies(laid);
+      // a copy's place among the copies of its wedge: 1 for the largest
+      const nth = (c: Laid): number => [...copies].filter((p) => p.frame === c.frame && p.add === c.add && p.x === c.x && p.y === c.y && p.rot === c.rot && Math.sign(p.sx) === Math.sign(c.sx) && Math.abs(p.sy) >= Math.abs(c.sy)).length;
+      return laid.map((p) => (copies.has(p) ? { ...p, sx: p.sx * 0.75 ** nth(p), sy: p.sy * 0.75 ** nth(p) } : p));
+    };
+    // MEASURED Dec 12, 2026 on the painter itself at a reach of 1.5: the six circles red at 10, 20 and 110 degrees and green at the other nineteen joints
+    const hidden = [5, 8, 14, 30, 45, 60, 90, 134].filter((deg) => circlesOf(deg, SIX, short) * W <= SLIT && circlesOf(deg, EVERY, short) * W > SLIT);
+    expect(hidden.length).toBeGreaterThan(0);
+  }, 240_000);
+  it('a copy in a wedge\'s point is that wedge made small: the same frame, point, turn, mirror and alpha, small both ways alike, each as small again as the one before, the first reaching no farther than where its wedge is whole; every wedge at the joint has one, and the wedges round the crossing of a turn over a right angle have none', () => {
+    for (const deg of [10, 45, 90, 110, 130, 150]) for (const side of [1, -1] as const) for (const list of [bentBy(deg, side), [...bentBy(deg, side)].reverse()]) {
+      const laid = picture(cured, list), copies = tipCopies(laid);
+      const fans = laid.filter((p) => p.frame.startsWith(`${TRAIL_PART}/fan-`) && !p.add);
+      for (const w of fans.filter((p) => !copies.has(p))) {
+        const said = `${deg} ${side} ${w.frame} turned ${w.rot.toFixed(3)}`;
+        const mine = fans.filter((p) => copies.has(p) && p.frame === w.frame && p.x === w.x && p.y === w.y && p.rot === w.rot && Math.sign(p.sx) === Math.sign(w.sx)).sort((a, b) => Math.abs(b.sy) - Math.abs(a.sy));
+        // the joint lies at the middle of the ground (`bent`)
+        if (Math.hypot(w.x, w.y) < 1e-9) expect(mine.length, said).toBeGreaterThan(0); else expect(mine.length, said).toBe(0);
+        if (!mine.length) continue;
+        // what the wedge's frame is cut bare for, of its own height (cut_ends.py: under `fanTipPx` px wide); whole at twice that
+        const name = w.frame.slice(TRAIL_PART.length + 1) as 'fan-a' | 'fan-b' | 'fan-a-thin' | 'fan-b-thin';
+        const bare = ends.fanTipPx / (Math.tan((ends.fanDeg * Math.PI) / 180) / (name.endsWith('-thin') ? ends.thinBy : 1)) / ends.pieces[name].high;
+        const first = Math.abs(mine[0]!.sy) / Math.abs(w.sy);
+        expect(first, said).toBeLessThanOrEqual(2 * bare + 1e-9);
+        let was = 1;
+        for (const c of mine) {
+          const by = Math.abs(c.sy) / Math.abs(w.sy);
+          expect(Math.abs(c.sx) / Math.abs(w.sx), said).toBeCloseTo(by, 9);
+          expect([c.alpha, c.ax, c.ay], said).toEqual([w.alpha, w.ax, w.ay]);
+          expect(by / was, said).toBeCloseTo(first, 9);
+          was = by;
+        }
+      }
+    }
+  });
   it('a turn of exactly a right angle is laid as it was: no piece of the turn over a right angle', () => {
     const laid = picture(cured, bent(90));
     expect(laid.filter((p) => p.frame.startsWith(`${TRAIL_PART}/tri-`)).length).toBe(0);
-    expect(laid.filter((p) => p.frame.startsWith(`${TRAIL_PART}/fan-`) && !p.add).length).toBe(4);
+    // four wedges as it was, and in the point of each its one copy (`tipCopies`)
+    const copies = tipCopies(laid);
+    expect(laid.filter((p) => p.frame.startsWith(`${TRAIL_PART}/fan-`) && !p.add && !copies.has(p)).length).toBe(4);
+    expect(laid.filter((p) => !p.add && copies.has(p)).length).toBe(4);
   });
   it('a turn to the left is filled as a turn to the right is, and so is a turn listed the newest first', () => {
     const flip = (its: WorldItem[]): WorldItem[] => its.map((s) => ({ ...s, y: -s.y, y2: -s.y2 }));
@@ -551,19 +622,21 @@ describe('the notch of a turn is filled', () => {
 // THE BOUND (a PICK of this test, a share of a picture's own shape, no length of the game): no piece of a turn is
 // drawn under half as long or as wide as the pack holds it, nor over twice. NOT CLAIMED: a turn under 8 degrees,
 // whose sliver is under an eighth of a square long (a few px of a window), and the inner triangle of a turn over
-// 45 degrees, which is squeezed across the band and not along it.
+// 45 degrees, which is squeezed across the band and not along it; and the copies in a wedge's point (`tipCopies`),
+// which are the wedge made small both ways ALIKE by design, its shape kept: their own clause holds them.
 describe('the pieces of a shallow turn are laid near their own shape', () => {
   const HALF = 0.5, TWICE = 2, SLACK = 1e-9;
   const isOf = (p: Laid, names: readonly string[]): boolean => names.some((n) => p.frame === `${TRAIL_PART}/${n}`);
   for (const deg of [8, 10, 14, 20, 30, 45]) {
     for (const [way, list] of [['to the right', (its: WorldItem[]) => its], ['to the left', (its: WorldItem[]) => its.map((x) => ({ ...x, y: -x.y, y2: -x.y2 }))], ['listed the newest first', (its: WorldItem[]) => [...its].reverse()]] as const) {
-      it(`a turn of ${deg} degrees ${way}: every square, triangle and wedge of its fill is drawn between half and twice its own shape, both ways`, () => {
+      it(`a turn of ${deg} degrees ${way}: every square, triangle and wedge of its fill, the copies in a wedge's point apart, is drawn between half and twice its own shape, both ways`, () => {
         const th = (deg * Math.PI) / 180;
         const laid = picture(cured, list(run([[-LONG, 0], [0, 0], [LONG * Math.cos(th), LONG * Math.sin(th)]])));
         // what a length of the pack's picture is drawn at: a stamp's own picture, its height drawn by its height on the pack
         const whole = laid.find((p) => isOf(p, ['trail', ...SOFT]))!;
         const k = Math.abs(whole.sy) / FRAMES.get(whole.frame)!.hL;
-        const fill = laid.filter((p) => !isOf(p, ['trail', ...SOFT]));
+        const copies = tipCopies(laid);
+        const fill = laid.filter((p) => !isOf(p, ['trail', ...SOFT]) && !copies.has(p));
         expect(fill.length).toBeGreaterThan(0);
         for (const p of fill) {
           const f = FRAMES.get(p.frame)!;
@@ -572,6 +645,15 @@ describe('the pieces of a shallow turn are laid near their own shape', () => {
           expect(along, `${p.frame} along`).toBeLessThanOrEqual(TWICE + SLACK);
           expect(across, `${p.frame} across`).toBeGreaterThanOrEqual(HALF - SLACK);
           expect(across, `${p.frame} across`).toBeLessThanOrEqual(TWICE + SLACK);
+        }
+        // the copies left out above: each is its own wedge made as small along as across, so it keeps the shape the
+        // lines above hold for that wedge (how small and where: the copies' own clause, under 'the notch of a turn is filled')
+        expect(copies.size, 'copies at this joint').toBeGreaterThan(0);
+        for (const c of copies) {
+          const near = (a: number, b: number): boolean => Math.abs(a - b) < 1e-9;
+          const w = laid.find((p) => !copies.has(p) && p.frame === c.frame && p.add === c.add && near(p.x, c.x) && near(p.y, c.y) && near(p.rot, c.rot) && Math.sign(p.sx) === Math.sign(c.sx));
+          expect(w, `${c.frame} a copy with no wedge`).toBeDefined();
+          expect(Math.abs(c.sx) / Math.abs(w!.sx), `${c.frame} a copy`).toBeCloseTo(Math.abs(c.sy) / Math.abs(w!.sy), 9);
         }
       });
     }
