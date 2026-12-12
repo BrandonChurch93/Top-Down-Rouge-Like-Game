@@ -1,5 +1,79 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 170: THE GARGOYLE HOUND'S SNARL ONCE A CHAIN (THE LEAD'S bb93, B069); THE GLOAM HOUND LANDS WHERE ITS LUNGE ENDS (THE KEEPER'S ROW O3298, B346). NO MOVER
+
+WRITTEN 1:41 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-hound-sounds, this
+report's commit, ONE commit over the join 724d846295ac5d8756123f18e8dec8915106ed15, whose two parents are my
+d180f96d84937a080d793a753d88d79f1e6ccb78 (J 168, agent/boss_builder-b019) and the data's builder's
+fd874b5b6fed06014368e9ae6213ca44392241e7 (agent/pipeline_builder-b069-chain: six commits in one line over
+e7950ae7, his O3296 pair c91514fd and ff727233, then B069's pair and O3298's pair). The join clashed nowhere
+(his 17 paths and my two do not meet; tree 6a982207, as the merge-tree read). Never rebased, never forced.
+
+THE TWO FAULTS. (1) B069, the lead's bb93: "ONCE A CHAIN, at the first lanes tell"; the data paired the
+Giant Gargoyle Hound's snarl with the tell beat of every lane (floor reader 5's
+`tests/lands/la1/pounce-tell-pants.test.ts`, ced8ce36, clause (D)). (2) O3298, the lead's ruling of Dec 11,
+11:36 PM MT: "the landing sound belongs at the end of the lunge, where the body lands; the bound at the
+release"; the data paired the Giant Gloam Hound's `gloamhound_land` with the strike's beat, the tick a
+lunge leaves (Land 7's `tests/lands/la7/pounce-lunge-sounds.test.ts`, f1cff548, clause (D)).
+
+THE CURE, in two halves each. The data's (fd874b5b, not mine): B069 is the moment
+`enemy_la1_giant_gargoyle_hound|B069` alone; B346 is the moment `enemy_la7_giant_gloam_hound|B346` alone.
+MINE, two lines of `src/sim/boss/index.ts`: 'B069' said beside 'B344' and 'B441' in `startTell`, case
+'pounce' (J 167's line: once a Chain, after the way-out check); and
+`if (own.attack === 'pounce') sayMoment(ctx, boss, 'B346');` at the top of the strike's end, the tick a
+lunge's time is over and its lane is spent. `sayMoment` says a moment only for the body the data keys it to.
+
+MY PICKS, AS WORKING PICKS (rule 24), each with its undo:
+- B346 is said on the tick the strike ends, for every lunge of a Chain, the last too: the first tick the
+  body is in its crouch or its recovery, which is Land 7's own PICK 2 of the landing. The row's "or hit" is
+  not said apart. THE UNDO: that one line.
+- B346 is NOT said at the inherited Cut-in's lunge: the row names G2 alone (Land 7's file: "not ruled").
+  THE UNDO: `|| own.attack === 'cutin'` in that line.
+- B069 is NOT said at a Cut-in either, as J 167's pick for B344: the line stands in the Chain's own case.
+
+MEASURED, each run alone and niced, on the sparse list of 11 lines (md5 4b213b9f453cd5e726ddcdc5e7538950):
+- The two failing tests (each laid by git restore of its own commit, blobs bacc807c and 75f8e328, taken out
+  again, in no commit of mine). On d180f96d: the la1 file 1 failed of 6 ((D), B069); the la7 file 1 failed of
+  4 ((D)). On the join: the la1 file 1 failed of 6 ((C), B069: the data's half without mine, asked in no
+  tell); the la7 file 1 failed of 4 ((D)); `tests/sound/owed.test.ts` 1 failed of 133, naming three lines
+  without a sender: B069, B346 and B283. At the head: 6 of 6; 4 of 4; owed.test.ts 1 failed, naming B283 alone.
+- 41 files of the head (the lists of J 167 and J 168, `tests/sound/pairing.test.ts`, and the data's
+  `tests/data/cue-entry-keys.test.ts` and `tests/data/seam-names.test.ts`): 39 files passed, 2 failed;
+  1,203 passed, 3 failed, 33 skipped, 3 todo. The three reds are on ONE cue alone, B283 of the Briar Boggart
+  (the core math builder's, cured at origin by his 179d7086, not under this head): owed.test.ts 1,
+  pairing.test.ts 2.
+- `npx tsc --noEmit -p .` after the join and at the head: exit 0, tsc wrote no line. `node tools/skips.mjs
+  --check`: PASS. The lowest free disk: 2,328 MB.
+
+NO MOVER, BY READING, NOT BY A STORED RIDE: as J 167 (an event only; stored rides are refused on the data's
+new set).
+
+FILES OF ANOTHER HAND IN THIS COMMIT: none. `src/sim/boss/index.ts` and this report are mine.
+
+## J 169: THE MUSTER LINE'S REAL-READER RIDE TAKES THE SEED 4 ON (THE LEAD'S bb93 AND bb94). NO MOVER. ON ANOTHER HEAD
+
+THE HEAD of that work is NOT this one: d71516732b08c7a06678cdea0ad1738040def908 on
+agent/boss_builder-muster-seed, ONE commit over my 03c17d88af54e21e779f8bac6ba41261ab6cbcc7 (in the cut of
+the eighth round), pushed 12:57 AM, Dec 12, 2026 MT (the clock read by `date`). ONE path:
+`tests/sim/boss/wayout-real-reader.test.ts` (b975cc12 to d37af66a). This record lies here by MY PICK: on
+03c17d88 a new record would have knotted the join with the cut's report.
+
+- THE FAULT: on the cut (trial/t68-cut, 13e37adf6c3c4b579e45169c0d83296da99a8092) the file read 1 failed of
+  2: the Muster Line clause, "the reader turned no lock". The seed 18 on (J 143's scan) meets no such lock on
+  the cut. Which head moved that ride: UNKNOWN, not asked (bb94).
+- THE MEASURE, on the cut's own files (37 paths of the cut laid over d180f96d; the import walk of the test
+  304 files, 0 apart from the cut; no ride of the cut's whole tree): the 30 seeds from the bed's first, each
+  beside its twin, every line of the clause asked: the lock is turned at 0, 4, 23 and 29 on; not at the
+  other 26.
+- THE CURE: `MUSTER_SEEDS_ON` is 4 (was 18), and five lines of comment. No clause moved, no file of src, no
+  stored ride moved.
+- PROOF: on the cut's files 1 failed of 2 before, 2 passed of 2 after (the same bytes). On 03c17d88: 2 of 2.
+  tsc exit 0. The merge-tree of the cut with the head: no knot, ONE path apart from the cut.
+- MY PICK (rule 24): 4 on, of the four, since it turned on the seventh head too (4, 18, 23). THE UNDO: one
+  number.
+- A SLIP OF MINE, SAID: the comment first carried a guessed minute of the scan's end; set to the logs' own
+  before the commit, and the final bytes ridden again.
+
 ## J 168: THE OGRE'S MAUL WHIRL IS THE SECOND TELL'S OF A TWIN CHARGE (THE KEEPER'S ROW O3293, B019). NO MOVER
 
 WRITTEN 12:25 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-b019, this report's

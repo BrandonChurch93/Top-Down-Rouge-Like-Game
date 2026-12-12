@@ -2680,11 +2680,12 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // leaves no run of): the same, the plain attack in its place.
       if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(p, l)))) return startTell(state, ctx, fight, boss, plainOf(own));
       // The Chain's own sounds, once a Chain, where its first lane is told (game-plan/sound/cues.tsv, B344:
-      // "tell of G2 Pounce Chain, first lane"; B441, the family's three pants: "tell of G2 Pounce Chain"): each
-      // is said for a body the data keys it to, for no other.
+      // "tell of G2 Pounce Chain, first lane"; B441, the family's three pants: "tell of G2 Pounce Chain"; B069,
+      // the Giant Gargoyle Hound's snarl: "warning (tell) of G2", once a Chain by the lead's word of Dec 12,
+      // 2026, bb93): each is said for a body the data keys it to, for no other.
       // PICK: here and not in startLunges, which tells a Cut-in, a Ram and a Wallbreaker too: the rows name
       // the Pounce Chain, and B344's row names the inherited Cut-in as a PROPOSAL only.
-      sayMoment(ctx, boss, 'B344', 'B441');
+      sayMoment(ctx, boss, 'B344', 'B441', 'B069');
       return startLunges(state, ctx, fight, boss, p, l, tellS, WAY_A);
     }
     case 'wallbreaker': {
@@ -3687,6 +3688,12 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     }
     case 'strike': {
       const hazard = hazardOf(state, own);
+      // "landing or hit of G2" (game-plan/sound/cues.tsv, B346, the Giant Gloam Hound's `gloamhound_land`: "A
+      // hound lands on turf"): the tick a lunge of the Pounce Chain ends and the body lands (card G2, l.641
+      // "Between lunges it lands and crouches"), once a lunge; the lead's ruling of Dec 11, 2026, 11:36 PM MT:
+      // "the landing sound belongs at the end of the lunge, where the body lands; the bound at the release".
+      // Said for the body the data keys it to (beats.ts). To undo: this one line.
+      if (own.attack === 'pounce') sayMoment(ctx, boss, 'B346');
       // A Quake laid as a cast of fans ends whole (quakePieces).
       if (hazard && own.attack === 'quake') for (const piece of quakePieces(state, hazard)) piece.phase = 'spent';
       if (hazard) hazard.phase = 'spent';
