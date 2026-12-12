@@ -1,3 +1,111 @@
+## Dec 12, 2026, 10:02 AM MT: THE RISE IN A BOSS'S FIGHT, ON THE REAL LOOP (exact-rules J10; my own next row, rule 24 (6), named to the lead in rf107). TESTS ALONE, NO SRC. NO FAULT OF THE GAME IN MY PIECE.
+
+WHY THIS PIECE. Out of rows, I took the next of my unit by my own pick (rule 24 (6)) and said so in rf107:
+"J10 on the real loop, a knight a test can steer to a boss's hurting pool at a fall, if one exists; else I
+say so." GAME-PLAN-exact-rules.md l.216, J10, "Revive during a tell": "Boss wind-up visible, shots in air, a
+live pool, a helper and one revive; boss partly hurt | Take lethal hit and select Rise again | Clear tell and
+shots; pool remains harmless during rider safety; heal to 50%, push nearby enemies and spend the charge. Boss
+keeps its HP and phase, rests 2 s and starts the first attack in that phase's loop; helper stays." No knight
+of tests/sim/rider/rise-ride.test.ts reached a fight; its header said so.
+
+WHAT I FOUND AND SAY: A HURTING POOL OF A BOSS AT A FALL IS NOT REACHED, and for the roles it could not be
+held today: each boss role's rest spends its own lying patches at a Rise again (src/sim/boss/runner.ts
+l.1563, marksman.ts l.1215, STATED, read), which the lead has ruled a fault: rows O3173 and O3182 of the
+keeper's list, with the boss roles' builder and the bosses' builder. Nothing of it is mine and I mailed
+nothing new of it. What a knight CAN be steered to is the level's first fight, the Giant's, with J10's other
+givens. This piece is that ride.
+
+### THE HEAD: agent/rider-rise-fight over 4cc0b8de793790064b1df0a87ab64e1bbd772967 (rf107's head; main e6621f0f + 2), ONE PATH
+1abff4f7886b1b89182f6be0ee59ce946006566d (parent 4cc0b8de, tree 897fda685c63dc63ab4470cb661b4cec6e72c1ef): M tests/sim/rider/rise-ride.test.ts, +203 −6 (blob 9abbf07c, 833 lines), 46 tests (41 before).
+MANIFEST not moved; no stored ride moved; no src, no data.
+PUSHED 10:02:24 AM on the prober's GO (ls-remote 0 lines before, 1abff4f7 read back after), by sha, no force.
+
+THE NEW KNIGHT, `dueller`: the Revive owned, Rise again answered as the riser's; the bed's kiter
+(EveryTickRider) till the first tick a mark of the boss is on the field, and from then the rider at the
+nearest body (AtRider of tests/sound/arms.ts). He lives to the first fight (the warning at 05:00), rides in
+at the Giant Boar Raider's first tell, wounds it and falls in its ring. His rides: the bed's level, both
+seeds (2 rides).
+
+| clause | the plan's words | what is held |
+|---|---|---|
+| (19) | J10's givens: "Boss wind-up visible ... a helper and one revive; boss partly hurt" | on every ride he rises once, from a fall inside the fight, the boss alive and partly hurt, a mark of the boss on the field, the data's charge unspent; on one ride at least that mark is in its tell, on one at least a helper lives (red if not: the clause says so rather than hold nothing) |
+| (20) | "Clear tell and shots ... heal to 50%, push nearby enemies and spend the charge" | after the rise no mark of the boss stands, no mark in its tell, no shot; revive_health of his most; a charge less; the push asked once, from where he fell, with the data's radius and distance |
+| (21) | "Boss keeps its HP and phase ... helper stays" | the rise moves nothing of the fight (its place in the level, card, stage, phase and their count, the boss's body, health and most), no helper and no helper's health, and takes no body from the list |
+| (22) | "rests 2 s and starts the first attack in that phase's loop" | the rest asked once, on the call of his answer, with revive_boss_rest_s; no mark of the boss on any world tick sooner than that after the rise; on that tick one new mark, in its tell, of the attack of the fight's first mark |
+| (23) | "harmless during rider safety"; ENEMIES-bosses.md l.196, "The fight continues" | the safety ends revive_safety_s after the rise, no hit and no health lost before it; after it a mark of the boss lands on him, the boss is worn further by his arms, and his second fall ends the run by death in the same fight |
+
+### MY PICKS, each with its reason (rule 24 (1))
+1. THE KNIGHT AND THE LEVEL (the one new PICK mark of the file, at duellerRides): the bed's level and its
+   first fight. Reason: J10 names no level and no boss; the first probe (p9, the first level of every land,
+   both seeds, 16 rides, 487 s) showed that the lands of the Cut-in giants (2, 4, 6, 8) leave no mark of the
+   boss at a fall, and that LA1.1 gives both a tell (seed 20261203, with two helpers) and a strike under way
+   (seed 20261202) at 52 s for the pair. To undo: another level there.
+2. "THE FIRST ATTACK IN THAT PHASE'S LOOP" IS READ FROM THE RIDE: the attack of the fight's first mark. The
+   boss module's own bag is another owner's and is never read here; its owner's tests/sim/boss/rest.test.ts
+   holds the loop's place on the bag's own words (real rider, real boss, the rest stubs, a stand-in's blow).
+   To undo: nothing; a reading, no rule.
+3. THE SAME FILE, NOT A NEW ONE: the rig (the watch, the ride, the prompt's door) is this file's own and is
+   exported nowhere. The file rides 132.5 s now (83 s before). To undo: move the rig to a shared file.
+4. NO CLAUSE ON THE GIANT'S STRIKE AS A POOL. A strike of the Giant under way at the fall is `live` and not
+   `once`, as a pool is by its fields; the boss's rest spends it, as ENEMIES-bosses.md l.196 says of an
+   attack ("every mark is cleared"). So the dueller's rides are read by no clause of the pools ((9), (15) to
+   (17)), and the header says why.
+
+### MEASURED (/tmp/rf-main at 4cc0b8de793790064b1df0a87ab64e1bbd772967 with the file changed; lines md5 29cdeff494e37d61502cce1133c6ac70; the stored row, settings ddd3431b = HEAD's at every end; each ride alone, niced, --fsModuleCache=false; named to the prober before it began)
+| ride | begun | ended | exit | result |
+|---|---|---|---|---|
+| scoped tsc (tsconfig.rise.json: the repo's tsconfig, this file and all it loads, 290 files) | 9:48:22 AM | 9:48:24 AM | 0 | no error |
+| f1, the file | 9:48:31 AM | 9:50:46 AM | 0 | 1 file, 46 passed, 0 failed, 0 skipped (132.5 s); lowest free 9,944 MB |
+| c02, l.2540: no prompt | 9:51:56 AM | 9:52:50 AM | 1 | (19) alone, l.743 ("he rose 0 times") |
+| c06, l.2585: whole health at the rise | 9:52:51 AM | 9:53:45 AM | 1 | (20) alone, l.765 |
+| c08, l.2599: no push | 9:53:45 AM | 9:54:40 AM | 1 | (20) alone, l.765 |
+| c09, l.2601: no rest asked | 9:54:41 AM | 9:55:35 AM | 1 | (20) l.765 (the strike under way stands, seed 20261202) and (22) l.805 |
+| c10, l.2605: no safety | 9:55:35 AM | 9:56:31 AM | 1 | (23) alone, l.831 (a helper's touch lands 90 ticks before the safety's end, seed 20261203) |
+| c11, l.2607: no aura safety | 9:56:31 AM | 9:57:26 AM | 1 | (23) alone, l.831 |
+| c18, l.2584: the bodies hurt at the rise | 9:57:26 AM | 9:58:21 AM | 1 | (21) alone, l.777 |
+| c25, l.2584: the helpers taken at the rise | 9:58:21 AM | 9:59:15 AM | 1 | (21) alone, l.777 |
+| c26, l.2601: half the rest asked | 9:59:16 AM | 10:00:10 AM | 1 | (22) alone, l.805 (the boss tells 60 ticks after the rise) |
+Each cut was one line of src/sim/rider/index.ts (blob 0e78505d), laid back by git restore --source=HEAD
+--worktree, its hash read after; each rode the five dueller clauses alone (-t dueller: 41 of 46 skipped), so
+what the same cuts turn red among clauses (1) to (18) is the earlier entries' and was not read again. No cut
+stayed green. Nothing of a cut or a probe is committed.
+NOT SHOWN RED BY A CUT: the second half of (23) (after the safety a mark of the boss lands on him, the boss
+is worn further, the second fall by death). A cut of my file that turns it would let him live to the ride's
+cap on every ride of the file; I did not ride it.
+
+### THE PROBES (untracked, each out by its whole path; their figures are STATED until a test holds them)
+| probe | rides | begun | ended | exit | what it read |
+|---|---|---|---|---|---|
+| p9 | a knight who turns at the boss's first mark, the first level of every land, both seeds (16) | 9:33:09 AM | 9:41:19 AM | 0 | all 16 fall in the Giant's fight, rise once, the rest asked once; a mark of the boss at the fall on 7 rides (lands 1, 3, 5, 7), none after the rise on any; no hurting hazard of the boss reaches him inside the safety on any |
+| p10 | the same knight, LA1.1, both seeds (2) | 9:44:11 AM | 9:45:06 AM | 0 | the Giant Boar Raider at 1,418 and 1,377 of 1,760 at the falls; two helpers alive on seed 20261203; the next mark 120 ticks after the rise, Giant Hook, the fight's first |
+What the test now holds of these: the rows of p10, clauses (19) to (23). p9's other lands stay STATED.
+
+### NOT HELD, and said in the file's header
+- "shots in air, a live pool" IN A FIGHT, and so "pool remains harmless during rider safety" against a pool
+  that can hurt: the dueller's falls meet a mark of the Giant and nothing of a shooter; the waves' pools carry
+  an effect and land no hit (the entry below); a boss's own lying ground is rows O3173 and O3182.
+- A boss with a role (Runner, Marksman, Bombardier, Breaker, Warlord, Skylord), a lord and his phases: the
+  Giant has one phase. Clause (21) holds the fight's phase and count unmoved, absent as they are.
+- The loop's place by the boss's own words (its owner's test).
+
+### NOT RUN
+The whole `npm test`, the whole `tsc --noEmit` and `npm run build`: NOT RUN FOR THE TREE (/tmp/rf-main is on
+narrow lines; the prober's word of 3:25 AM and 9:24:36 AM: the scoped tsc stands in its place).
+tests/ui/carry.test.ts and carried-blanks.test.ts: not run on this seat. No bots ride, no play proof (no
+order asks one).
+
+### UNKNOWN
+- Whether any knight a test can steer falls on a boss's or a lord's hurting pool; not probed beyond the
+  first level of each land. After rows O3173 and O3182 land, the first place to look is a Runner's caltrops
+  or a Marksman's.
+- Balance, for whoever tunes: a knight with the first weapon alone who rides at the Giant takes it from
+  1,760 to about 1,100 to 1,200 over two lives on LA1.1 (STATED, p10) and does not end the fight.
+
+### WHAT A PLAYER SEES (nothing new: no rule moved)
+In the first Giant's ring, under its wind-up, he falls and answers Rise again: the wind-up's mark is gone,
+the Giant stands at the health it had with its helpers beside it, it holds for the rest's seconds and then
+winds up its first attack again; for the safety's seconds nothing hurts him, and then the fight goes on.
+
 ## Dec 12, 2026, 9:29 AM MT: THE RISE AMONG SHOTS AND POOLS, ON THE REAL LOOP (the lead's rf106 (5), my own pick; rule 24 (6)). TESTS ALONE, NO SRC. NO FAULT OF THE GAME.
 
 WHY THIS PIECE. The fall and the rise (6526d59e, the entry below) said in its own header what it did not hold:
