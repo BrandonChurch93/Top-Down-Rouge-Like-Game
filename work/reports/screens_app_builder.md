@@ -1,3 +1,40 @@
+## NO OLD INPUT MOVES THE KNIGHT (the Pause's close, exact rules l.167; Controller lost, I5 and row O3221; a steer no device holds). Dec 11, 2026, 6:58 PM MT (clock read)
+
+Line agent/screens-pause-close, over a34b1496737fd0cbff7f52f1214832d851827c1d (the block under this one), whole and unchanged under it. No main joined; no rebase, no forced push. The CODE head is 0fddf786572f282aef49c6d621e5137eae5eb247; over it stand the mended page check (8711e0df, one .mjs file) and this report; the head handed in is named by mail.
+src/data/MANIFEST.json: NOT MOVED by this piece. THE STORED RIDES: NOT MOVED. src/ui/layouts, kit_parts.json, styles.json, assets-src/ui-kit: NOT CHANGED. (MEASURED: `git diff --name-only a34b1496 8711e0df` names src/app/core.ts, src/app/game.ts, src/app/steer-rest.ts and five files of tests/app; no other.)
+
+### 1. What a player meets
+- A FAULT OF THE FIRST TEN MINUTES, FOUND HERE AND MEASURED ON THE BUILT PAGE of 2128613f (keys and mouse, the wide screen): a Move key held, the mouse clicked on the field, the key lifted: THE KNIGHT RIDES ON by himself (4.303 of the world in the check's stretch after the lift, 4.8 under the held key). The cause: the click made the mouse the device in hand, and the page then told the rules no rest for the key that was lifted. NOW: 0 after the lift (MEASURED on the build of 0fddf786).
+- THE PAUSE'S CLOSE (exact rules l.167, floor reader 3's test): a steer and a facing told before or under the Pause no longer move or turn the knight after RESUME. NOW: at the step that carries the resume the app lays steering and facing at rest first.
+- CONTROLLER LOST PUT AWAY (I5, row O3221, floor reader 7's two files): a stick leaning since before the loss, a Move key kept down, a thumb left on the fixed stick, the steering mouse left where it pointed: none moves the knight until it has been at rest once and moved anew. On the built page before: a Move key whose own press put the prompt away carried the knight 4.795; NOW 0, and 2.8 once lifted and pressed anew.
+- No sheet: nothing drawn changes.
+- How: src/app/steer-rest.ts (new; `atRest`, `SteerRest`); src/app/core.ts (a rest owed from the clearing of Controller lost: `steer()` takes only a rest while it waits, `Core.steerWaits()`; begun anew at a ride's start; the Pause's close); src/app/game.ts (every telling of a steer goes through one door, `steerTo`; at a picture's end, if no device of the page holds a steer and the page told the last one, a rest is told).
+- Red first: c940274b (floor reader 7's head eaf5b74f merged, his two files; floor reader 3's file of ee718591 by its bytes, his head standing over main c8fa7029; my tests/app/steer-rest.test.ts and tests/app/old-steer-page-check.mjs). MEASURED on it: 39 failed, 35 passed of 74 in the three readers' files (my fourth did not load, its module not yet written); the page check 2 FAILED of 3 on the build of 2128613f.
+
+### 2. PICKS (each the easiest to undo)
+- A device still held when the Pause closes tells its steer anew at the next picture; no rest is asked after a Pause (floor reader 3's control asks that a new steer after the close moves at once). The rules' l.167 is read as: nothing told BEFORE the close stands after it.
+- The facing side is cleared at the Pause's close with the steer (floor reader 3's reading).
+- After Controller lost the mouse that steers by pointing counts as at rest only when its pointer stands on the knight (floor reader 7's test's reading). The other reading, that the pointer's first move is the fresh movement, is one line of `steerAll`.
+- A ride begun anew waits for no rest.
+- A screen opened over the ride (a hand, a chest, the Pause) ends the wait, since every device tells a rest under it.
+- A steer that no device of the page told (a driver's own `g.core.steer`, as tests/app/page-check.mjs uses) is left standing: the rest rule speaks only after a telling of the page's own.
+- tests/app/inputs.test.ts l.227 to l.230 not turned: the controller's reader still returns the lean it reads; the core refuses it. The comment at src/app/inputs/gamepad.ts l.317 to l.319 stands as written.
+
+### 3. MEASURED (my seat, each alone, niced; 6:17 to 7:00 PM MT)
+- ON THE HEAD 8711e0df: `npx tsc --noEmit` exit 0; the four files of this piece 64 of 64.
+- ON THE CODE HEAD 0fddf786: the near set, 89 files (68 of tests/app, among them the Pause's, Controller lost's, the inputs' and the ride's; 8 of tests/capture, 2 of tests/bots, 3 of tests/sim/integration, 1 of tests/scenes, 6 of tests/ui; with tests/ui/patience.test.ts, 5 of 5, and tests/tools/skips.test.ts, 14 of 14): 89 passed; 1,757 tests passed, 10 skipped. `npm run build` exit 0; `npm run hostcheck -- --no-build` PASS. On that build, each exit 0 and no FAIL line: old-steer-page-check ALL PASS 3 of 3 at the first try (with the check of 8711e0df); stick-anew-check 19 PASS; hidden-page-check 12; hand-page-check 13; ride-press-drawn-check 13; pointer-ride-check 50; the whole page check live 88, taken 36, refused 33; the skips' check PASS.
+- modifier-keys-page-check: IN THE GATE 1 FAILED of 21 (wide, case 5: the ride's first hand stood open when the bare Escape was pressed, so no Pause turned); RUN AGAIN ALONE on the same build: ALL PASS, 21 of 21. Read as the check's own clock (it steers nothing and presses after two stretches of the ride), not as this cure; NOT PROVEN beyond those two runs.
+- NOT MEASURED on the built page: the thumb on the fixed stick, the steering mouse, a controller (their proofs are the Node files alone). The mended check (8711e0df) was not run on the old page; the red of the page is that of the check as first written (c940274b).
+- NOT RUN on this head: the quick list; the whole `npm test`; the page checks not named above.
+
+### 4. The reds
+- INHERITED, FIVE FILES, ONE CAUSE, the stored rides (sa109: they stay red until the round of movers): tests/app/small-bar-ride.test.ts, words-made, ride-list, hand-pictures-played, tests/scenes/level/sliver-ride.test.ts. Not run again here.
+- No other red known but the one first run of modifier-keys-page-check said above. No expected fail added (the skips' check passes).
+
+### 5. LENT by the lead's sa110 (6:51 PM), each borrower one head over main, read by me before it is named
+- O3084 to the cards' builder (src/ui/flow.ts, the hand's lines). O3007, the mark, to the contract builder (one field of src/ui/layouts.ts, `isPicked` of src/ui/compose.ts, `bindLane` of src/ui/binders/land_view.ts; my drafts sent). O1371 to the scenes' builder (src/ui/border-danger.ts, src/ui/lane-entry.ts, and the one calling line of src/app/game.ts; the pulse's count is open, the plan names none).
+- KEPT: O3172 (cured on 224cd380); O3038 with O3184; O2673 and O2747 (held by sa69); O1597.
+
 ## THE HAND'S COUNTER IN A CHAIN OF LEVEL-UPS (O3228, the lead's ruling sa107), AND A PROOF FOR O3083. Dec 11, 2026, 6:16 PM MT (clock read)
 
 Line agent/screens-o3228, over 224cd380fa1fb30e109508266739de7d2e2fd23c (the head for the lot after the seventh; the block under this one), whole and unchanged under it. No main joined; no rebase, no forced push. The CODE head is 2128613fc13a02e2c52a4c91cd2f5b40830cdbc2; over it stand one test file (8f18fc05) and this report; the head handed in is named by mail.
