@@ -88,6 +88,7 @@ describe('O470 (2): the row RESTORE PURCHASES in the Settings the app opens (gam
       const pages = p.pages;
       const core = createCore({ window: windowOf(window), seed: SEED, packs: pages });
       openSave(core);
+      await core.packsReady();
       expect(rowsShown(core)).toEqual({ controls: 1, words: 1 });
     }, TEST_MS);
   }

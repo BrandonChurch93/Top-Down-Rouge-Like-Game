@@ -58,7 +58,7 @@ function composedAs(core: Core, screen: ScreenNow, state: State | null, ui: RunU
   if (screen.id === LAND_REFUSED) return compose(plateView(layoutFile(PLATE_FORM.id, PLATE_FORM.moment, lay.family, scale), core.under().id), lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut });
   // The plate of a loop that threw in a ride is laid from the same panel (src/ui/fault-plate.ts), the ride's picture stilled under it.
   if (screen.id === RIDE_STOPPED) return compose((screen.moment === NO_RIDE_MOMENT ? noRideView : faultView)(layoutFile(PLATE_FORM.id, PLATE_FORM.moment, lay.family, scale)), lay, { overScene: screen.moment !== NO_RIDE_MOMENT || core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut });
-  const own = layoutFile(screen.id, screen.moment ?? screen.id, lay.family, scale);
+  const own = core.packsFile() ?? layoutFile(screen.id, screen.moment ?? screen.id, lay.family, scale);
   // The chest's summary takes Redraw and the overflow's note from other composed files, as the page does (src/app/game.ts).
   const file = screen.id === 'chest' ? chestFile(own, state, (moment, scale) => layoutFile(screen.id, moment, lay.family, scale))! : own;
   const sibling = (moment: string): LayoutFile | null => { try { return layoutFile(screen.id, moment, lay.family, scale); } catch { return null; } };

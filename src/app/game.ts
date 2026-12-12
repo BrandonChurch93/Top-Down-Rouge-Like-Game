@@ -1103,7 +1103,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const source = plated ? PLATE_FORM : { id: screen.id, moment: core.fixed() ? moment : formMoment(screen.id, moment, lay.family, pct) };
     if (!hasLayout(source.id, source.moment, lay.family, pct)) throw new Error(`The screen "${source.id}/${source.moment}" has no layout for ${lay.family} at ${pct}%.`);
     // Asked for where it is not held, once, and again only by its clock where it did not come (src/app/forms.ts).
-    const file = forms.get(source.id, source.moment, lay.family, pct);
+    const carried = forms.get(source.id, source.moment, lay.family, pct);
+    // THE SETTINGS' SAVE GROUP WITH THE PACKS' ROW (the keeper's rows O65 and O470 (2); game-plan/PACKS.md l.178;
+    // src/app/core.ts `packsFile`): where the pack pages gave the group composed with the row RESTORE PURCHASES,
+    // it is laid in the carried file's place, once the carried file has come; the Settings binder lays the rest
+    // on it as on every file of the screen. Until the pages' file has come the carried group stands, with no row.
+    const file = carried === null || plated ? carried : core.packsFile() ?? carried;
     // The picture of the screen before stays until the new one is laid; its controls do not: nothing of it can be pressed.
     // A MENU'S SCREEN WHOSE FILE DID NOT COME (row O1494 (C); the lead's ruling fr4o173 of Dec 10, 2026, 10:44 AM MT:
     // "no screen is ever left with no control that takes a finger"; tests/app/net-gone-press-check.mjs, 4 to 6):

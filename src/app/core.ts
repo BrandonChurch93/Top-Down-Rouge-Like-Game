@@ -29,6 +29,7 @@ import type { HandLessons } from '../ui/binders/first-hand-lesson';
 import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
 import { hasLayout, layoutMoments, loadedLayout } from '../ui/layouts';
+import type { LayoutFile } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
 import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
 import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
@@ -82,7 +83,7 @@ import { laysNew } from '../ui/binders/hand-parts';
 import { seenOf } from './hand-moment/seen';
 import { stageOf } from './hand-moment/stage';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
-import type { PackNotice, PackPages } from './doorways/pack-pages';
+import type { PackNotice, PackPages, PackWhere } from './doorways/pack-pages';
 import { deafMoment } from './deaf-moment';
 import { CONTINUE as LORD_CONTINUE, NEXT, goldLines } from '../ui/binders/results';
 import type { FirstBuy } from '../ui/binders/results';
@@ -141,9 +142,10 @@ export interface CoreOptions {
   /**
    * The pack pages' word on a run (src/app/doorways/pack-pages.ts; game-plan/PACKS.md l.169: "A run in flight
    * keeps what it began with"): told when a ride begins from a screen and when a run is over or left. Null or
-   * absent in a build with `packs` off.
+   * absent in a build with `packs` off. The four calls of the Settings' row (`restoreRow`, `pressRestoreRow`,
+   * `leftSettings`, `settingsLayout`; game-plan/PACKS.md l.178) are asked where the pages hold them (`Core.packsFile`).
    */
-  packs?: (Pick<PackPages, 'runStarts' | 'runEnds'> & Partial<Pick<PackPages, 'takeNotices'>>) | null;
+  packs?: (Pick<PackPages, 'runStarts' | 'runEnds'> & Partial<Pick<PackPages, 'takeNotices' | 'restoreRow' | 'pressRestoreRow' | 'leftSettings' | 'settingsLayout'>>) | null;
   /**
    * The review door of the play copy (src/app/review-door.ts; the lead's order of Dec 5, 2026, 12:07 AM MT; row
    * O1357): its rows lie over the road's own. Absent in the plain build, and then the road is the road.
@@ -321,6 +323,16 @@ export interface Core {
   turn(deg: number): Taken;
   /** The view the road holds of the screen showing, for its binder (BindContext.view); undefined where the road holds none. */
   view(): unknown;
+  /**
+   * THE SETTINGS' SAVE GROUP WITH THE PACKS' ROW (the keeper's rows O65 and O470 (2); game-plan/PACKS.md l.178:
+   * "the row `RESTORE PURCHASES` in Settings (S22)", "Both are drawn only with `packs` on"): the file the pack
+   * pages gave for the group as it stands now, which the page lays in the carried file's place; null where no
+   * pack pages were given, where the row does not stand, and until the file asked for has come. The asking is
+   * made here, once for each way the group stands.
+   */
+  packsFile(): LayoutFile | null;
+  /** Settled when the file `packsFile` asked for last has come or has failed to; at once where none was asked for. */
+  packsReady(): Promise<void>;
   /**
    * A CODE HANDED TO THE PAGE (OWED O355; game-plan/SCREENS-menus.md l.547: "a paste box"): the words laid in
    * the box of Import Save, by a paste or from the clipboard (the page's own to hear). The spaces and the line
@@ -2291,6 +2303,75 @@ export function createCore(options: CoreOptions): Core {
   }
 
   /**
+   * THE PACKS' ROW OF THE SETTINGS (the keeper's rows O65 and O470 (2); game-plan/PACKS.md l.178: "the row
+   * `RESTORE PURCHASES` in Settings (S22)", "Both are drawn only with `packs` on"; l.70, of a build with `packs`
+   * off: "Settings shows no `RESTORE PURCHASES` row"). The pack pages give the Save group as it was composed
+   * with the row in it (src/app/doorways/pack-pages.ts `settingsLayout`), by a Promise. The core asks for it when
+   * the group comes to stand and when what the file is made for changes (the window's family, the Text size,
+   * where the Settings stand, the row's own state), holds what came, and gives it to the page in the carried
+   * file's place (`Core.packsFile`). UNTIL IT HAS COME THE CARRIED GROUP STANDS, which holds no row: nothing of
+   * the row is drawn and nothing of it takes a press (the app's builder's bound of Dec 12, 2026, 1:24 PM MT:
+   * "the row's control takes its press only while the file stands"). A file that did not come is not asked for
+   * again until the group is opened anew or stands another way.
+   * PICK (game-plan/PACKS.md l.182, l.185 and l.186 name the row's place, the paused group and the second tab;
+   * no line says which other forms of the Save group give way to the file composed with the row, and the pages
+   * hold a file of the plain group and of the paused one alone, src/packs/settings.ts SETTINGS_MOMENT): the
+   * packs' file stands where the carried file is the plain group or the plain group composed for the save's
+   * scope, and over a paused ride where it is the paused group or the form of a dead row's reason. Where another
+   * form stands (no ride kept, a trouble of the save, the code just copied) the carried form stands and the row
+   * is not drawn. To undo: the moments named in `rowStands`.
+   */
+  let rowFile: { key: string; file: LayoutFile } | null = null;
+  let rowAsked: string | null = null;
+  let rowComes: Promise<void> = Promise.resolve();
+  let rowSeen = false;
+  /** The Settings where they are the screen that shows, as the page reads it (a plate over them, a fixed moment and a ride are not); null with no pack pages. */
+  function rowSettings(): ScreenNow | null {
+    if (packs === null || fixed !== null || menu.id !== SETTINGS) return null;
+    const now = core.screen();
+    return now.id === SETTINGS ? now : null;
+  }
+  /** How the packs' file is asked for as the Settings stand, with the name of that asking; null where the row does not stand. */
+  function rowStands(): { where: PackWhere; reason: boolean; dim: boolean; control: string; key: string } | null {
+    if (packs === null || packs.settingsLayout === undefined || packs.restoreRow === undefined) return null;
+    const now = rowSettings();
+    if (now === null || now.moment === null) return null;
+    const paused = `${SETTINGS_SAVE.slice(GROUP.length)}${FROM_PAUSE}`;
+    const reason = aside && reasonLeft(paused, now.moment) !== null;
+    const stands = aside ? reason || now.moment === paused : [SETTINGS_SAVE, ...Object.values(SCOPE_MOMENT)].includes(now.moment);
+    if (!stands) return null;
+    const where: PackWhere = { secondTab: readsOnly(), fromPause: aside };
+    const row = packs.restoreRow(where);
+    return { where, reason, dim: row.dim, control: row.textKey, key: JSON.stringify([lay.family, store.textSizePct(), where, reason, row]) };
+  }
+  /**
+   * The row is tended as the Settings stand: the pages are told when the Settings were left ("Settings was left:
+   * the row's answer goes with its tooltip", src/app/doorways/pack-pages.ts), and the file is asked for where the
+   * row stands and this asking was not made yet. Returns how the row stands, as `rowStands`.
+   */
+  function rowTend(): ReturnType<typeof rowStands> {
+    const inSettings = rowSettings() !== null;
+    if (rowSeen && !inSettings) packs?.leftSettings?.();
+    rowSeen = inSettings;
+    const stands = rowStands();
+    if (stands === null || packs === null || packs.settingsLayout === undefined) { rowAsked = null; rowFile = null; return null; }
+    if (stands.key === rowAsked) return stands;
+    const asked = stands.key;
+    rowAsked = asked;
+    // The answer of an asking that is no longer the one made last is let go: the group stands another way by then.
+    rowComes = packs.settingsLayout(stands.where, lay.family, store.textSizePct(), stands.reason).then(
+      (file) => { if (rowAsked === asked) rowFile = { key: asked, file }; },
+      () => undefined,
+    );
+    return stands;
+  }
+  /** `Core.packsFile`. */
+  function packsFile(): LayoutFile | null {
+    const stands = rowTend();
+    return stands !== null && rowFile !== null && rowFile.key === stands.key ? rowFile.file : null;
+  }
+
+  /**
    * The group of the Settings whose form stands, by the form's own name: a group's moment is `group_<name>`, or
    * that with the end of a kind of device and, where the build laid the form itself, the build's mark (`KIND`,
    * `settingsMoment`); every other form of the screen is one of the Save group (over a paused ride, with a dead
@@ -2790,6 +2871,15 @@ export function createCore(options: CoreOptions): Core {
       const group = SETTINGS_TAB.exec(control)?.[1];
       const moment = group === undefined ? null : settingsMoment(group);
       if (moment !== null) { menu = at(SETTINGS, moment); return 'screen'; }
+      // The packs' row (`rowStands`): a press on it is the pages' own to take (src/app/doorways/pack-pages.ts
+      // `pressRestoreRow`: "A dimmed row takes none"), and only while the file with the row stands. What the
+      // restore answers is the pages' to say on the row; a restore that threw leaves the row as they say it.
+      const row = rowStands();
+      if (row !== null && control === row.control) {
+        if (packs?.pressRestoreRow === undefined || row.dim || packsFile() === null) return 'none';
+        packs.pressRestoreRow(row.where).catch(() => undefined);
+        return 'screen';
+      }
       // A banner's offer (Retry save, Export code; Take over), on the Save group composed for a trouble (the
       // lead's row sa62 (b)) as on every group, was taken before this (`offerPressed`).
       sync();
@@ -3874,6 +3964,8 @@ export function createCore(options: CoreOptions): Core {
     },
     fading,
     view: () => (fixed !== null || (sim !== null && !aside) ? undefined : menu.id === SETTINGS ? settingsView() : menu.id === RECOVERY && answered !== null ? { ...noticeShown(), answer: answered } : menuView),
+    packsFile,
+    packsReady: () => { rowTend(); return rowComes; },
     state: () => (sim === null ? null : sim.state),
     packThings: () => packThings ?? [],
     leaving: () => (sim === null ? [] : cues.standing(sim.state)),
@@ -3887,7 +3979,8 @@ export function createCore(options: CoreOptions): Core {
   // A press and a step are told to the sound's map; it reads the screen, the view, the banner and the control's role itself.
   const watch = watchApp(heard, {
     screen: () => core.screen(), view: () => core.view(), banner: () => bannerCued(),
-    role: (on, control) => (options.roleOf !== undefined ? options.roleOf(control) : on.moment === null ? null : roleOn(loadedLayout(on.id, on.moment, lay.family, store.textSizePct()), control)),
+    // (On the Settings the file read is the one that stands: the packs' file where it does, `packsFile`, so the row's press has its role.)
+    role: (on, control) => (options.roleOf !== undefined ? options.roleOf(control) : on.moment === null ? null : roleOn((on.id === SETTINGS ? packsFile() : null) ?? loadedLayout(on.id, on.moment, lay.family, store.textSizePct()), control)),
     // The results of the run that ended, told once a run: the gold its route did not keep, by its line. The things won are not counted here
     // (the results' binder names them from the composed file alone), so none is told: `app.resultsLine won` is not sent yet.
     results: () => (sim === null || sim.state.run.end === null ? null : { run: sim, lost: goldLines(sim.state)?.[GOLD_LOST] ?? 0, won: 0 }),
