@@ -1592,3 +1592,13 @@ The rule: `kit/addenda/014-the-hierarchs-standard.md`, rule 1: "A fight of the H
 - PICK (the ask named `rot`): a door that answers a number, and no key on `Enemy`. Reason: a key on the body is state, hashed, and moves every ride with Rot in it; the door is read only and moves none. To undo: the door, and a key of the body in its place.
 - Held by `tests/sim/contract/weapons-rot.test.ts` (5 tests). Red first: 2 of 5 at run time and 8 lines of tsc.
 - NOT HELD here: that the weapons' answer is the strongest unexpired mark (their test), that the field's hit is raised and capped (the field's test, and `tests/sim/integration/keg-ride.test.ts`, the expected failure of O2883, on the real loop).
+
+### A Hold let go because its item is no longer legal: the event `holdReleased` (Dec 11, 2026, 7:56 PM MT; the keeper's row O3218; the cards' builder's ask of 7:51 PM MT on the lead's order cch210 as he gives it)
+
+`game-plan/GAME-PLAN-exact-rules.md` l.37, C3: "Validate after each committed change and just before that hand opens. If no longer legal, release and refund the charge, show why, and draw normally."
+
+- THE WORD: `holdReleased { item, charges }` (`events.ts`, in `EVENT_TYPES`): `item` the item let go, `charges` the Hold charges left once the one came back.
+- Who sends it: the cards (`checkHold` of `src/sim/cards/index.ts`), once for each such release, in the tick the reserve is taken off. NOT SENT YET by this cut. Who reads it: whoever shows why (the screens).
+- WHAT MOVES: nothing by the word alone: no state, no hashed key. A table that prints a row for every name of `EVENT_TYPES` gains one row (the bots' tables). The sound's record of every event (`tests/sound/events.ts`, `EVERY_EVENT` and `theRest`) is red at tsc and in `tests/sound/count.test.ts` until its owner writes the name there: this cut does not land without those lines.
+- PICK (the plan names the showing and no word for it): an event, and no key of State for a picture. To undo: the row, its name in `EVENT_TYPES`, the sound's row, the cards' sending.
+- Held by `tests/sim/contract/hold-released.test.ts` (3 tests; the form alone). NOT HELD here: that the cards send it, when, and what the player is shown.
