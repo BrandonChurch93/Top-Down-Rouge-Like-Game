@@ -1,6 +1,7 @@
 {
   "part": "body-la6-giant-hellhound",
   "pack": "la6",
+  "dangerTest": true,
   "size": {
     "px": 523,
     "L": 1.85,

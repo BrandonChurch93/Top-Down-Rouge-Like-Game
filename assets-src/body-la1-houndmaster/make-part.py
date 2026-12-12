@@ -40,8 +40,10 @@ def main():
         sets.setdefault(n.rsplit('-', 1)[0], []).append(n)
     for keys in sets.values():
         keys.sort(key=lambda n: int(n.rsplit('-', 1)[1]))   # a clip's keys by their number, whichever sheet holds them
+    # "dangerTest": the owner's word that this part is a body of the plan's body test (game-plan/GAME-PLAN-settings.md,
+    # Body test, point (c): measured and recoloured at the final cut size). tests/world/bodies/big/danger-word.test.ts holds it.
     part = {
-        'part': os.path.basename(HERE), 'pack': 'la1',
+        'part': os.path.basename(HERE), 'pack': 'la1', 'dangerTest': True,
         'size': {'px': SPEC['reference']['heightPx'], 'L': L,
                  'pick': f"game-plan/BALANCE-feel.md l.{line}: {CLASS}, drawn length {L} L, and no setting holds it; "
                          f"{SPEC['reference']['heightPx']} px is the height this part gives the Houndmaster as he stands on the "

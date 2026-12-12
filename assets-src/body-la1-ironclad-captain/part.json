@@ -1,6 +1,7 @@
 {
   "part": "body-la1-ironclad-captain",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 374,
     "L": 1.35,

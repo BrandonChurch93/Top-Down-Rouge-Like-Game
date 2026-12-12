@@ -1,6 +1,7 @@
 {
   "part": "body-la4-giant-jackal-raider",
   "pack": "la4",
+  "dangerTest": true,
   "size": {
     "px": 565,
     "L": 1.85,

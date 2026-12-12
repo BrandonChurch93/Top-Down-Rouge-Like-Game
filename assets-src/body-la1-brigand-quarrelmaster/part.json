@@ -1,6 +1,7 @@
 {
   "part": "body-la1-brigand-quarrelmaster",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 512,
     "L": 1.85,

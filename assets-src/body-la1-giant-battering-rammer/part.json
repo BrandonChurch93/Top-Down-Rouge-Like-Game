@@ -1,6 +1,7 @@
 {
   "part": "body-la1-giant-battering-rammer",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 480,
     "L": 1.85,
