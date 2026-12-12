@@ -1,3 +1,12 @@
+## Dec 12, 2026, 1:04 PM MT. O3226's join on the built page: the whole page check at 9c700d50
+
+MEASURED on the page built from 9c700d50 (72f47541 and the record over it; 12:04 to 1:04 PM MT; logs in scratch
+/tmp/t60/tips/wp4/): build 0; hostcheck PASS; THE WHOLE PAGE CHECK 922 PASS, 0 FAIL, exit 0 (43 STALLS said);
+hand-show 14 PASS, hand-page 12, hand-finger 24, the lock tip's hover 5, the plinth's turn 112, the wheel's rest 5,
+the Pause by keys 28, each exit 0 at its first ride.
+NOT MEASURED: a dim tool with its reason on the built page (the first hand of the ride the checks take holds no
+dim tool; V1's test holds the line under Node, 6 of 6). NOT RUN: the quick list, npm test, tests/capture.
+
 ## Dec 12, 2026, 12:03 PM MT. O3226 joined (V1's cure of the dim tool's reason); O2775 measured, its head HELD for the lead's word
 
 src/data/MANIFEST.json and the stored rides: NOT MOVED by either head.
