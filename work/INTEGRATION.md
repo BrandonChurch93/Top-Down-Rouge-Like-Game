@@ -3706,3 +3706,9 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - GREEN, MEASURED over the head, 5:30 PM MT: `limits.test.ts` and `option-number.test.ts`, 2 files, 14 passed. `limits.test.ts` 3 of 3 over `f507d2e0` (O3188) too, 5:27 PM MT.
 - THE LESSON: every head that adds a test file under `tests/sim/contract`, `tests/sim/loop` or `tests/sim/integration` is ridden against `limits.test.ts` before it is handed in.
 - NOT RUN: the whole list.
+
+### Lot 4 of 5 of the whole list over the candidate of the seventh, on this seat (asked by the landing builder, 5:05 and 5:36 PM MT; Dec 11, 2026, 6:14 PM MT; the lead's yes ct109)
+- THE HEAD: `cbb40cbafccb3693c2a8346f3ac7af9d2c55a1d3` (tree `c70ac9d9`) of `trial/t67b`, 278 commits over main `c8fa7029`, 0 behind; fetched by its full sha, 320 lacking blobs proven by `git diff-tree` under the flag and fetched in one fetch, laid by `git switch --detach`; HEAD equal and status 0 paths before the run and after it.
+- THE RUN: `npx vitest run $(tr '\n' ' ' < lot4.txt) --reporter=default --reporter=json --outputFile=lot4.json`, 448 files, one run, nothing beside it.
+- GREEN, MEASURED, 5:38:04 to 6:13:10 PM MT: exit 0 in 2,106 s; files 448 passed, 0 failed, 0 skipped; tests 7,574 passed, 0 failed, 37 skipped, 6 expected fail, 3 todo.
+- NOT RUN here: lots 1, 2, 3 and 5; tsc; the pre-push. Nothing was cured or changed on the seat.
