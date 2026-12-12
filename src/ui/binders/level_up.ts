@@ -1036,7 +1036,7 @@ function layOneOpen(elements: LayoutElement[], cards: LayoutElement[], open: num
   });
   cards.splice(0, cards.length, ...rows);
 }
-function bindHand(elements: LayoutElement[], { state, file, ui, flashing, sibling }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
+function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashing, sibling }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
   bindHud(elements, state);
   const overlay = state.run.overlay;
   if (overlay === null || overlay.kind !== 'hand') return;
@@ -1108,7 +1108,13 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // the lessons' own element at its file's own place, laid where it meets no card and no button of this file
   // as carried and nowhere else (PICK H1); under the detail, which is laid last. Only on a frame that lays
   // the open hand's own cards: through a choice the hand BEFORE it is drawn, and its lesson went with it.
-  const plates = laid === overlay.cards ? layFirstHandLesson(elements, file, state, ui) : [];
+  // THE PLATES ARE THE CARRIED FILE'S ANSWER, THE SAME ON EVERY STEP OF A HAND (rows O2673 and O2747; l.907: a
+  // lesson stays "until that first hand ... closes", and a hand that does not hold a plate "is drawn without
+  // it"): `file` here is the copy being bound, whose list by now holds the frame's parts (a card the entrance
+  // has not lit takes no press, a card that rises stands elsewhere), so asked of it a plate came for a part of
+  // an entrance on a hand that does not hold it at rest and that the app, which asks the carried file
+  // (`handLessonLaid`), never marks. To undo: `file` in the place of `carried ?? file`.
+  const plates = laid === overlay.cards ? layFirstHandLesson(elements, carried ?? file, state, ui) : [];
   // THE BUILD STRIP UNDER A LESSON'S PLATE IS NOT DRAWN (row O2750; PICK H10 of first-hand-lesson.ts, the screens
   // and app builder's of Dec 10, 2026, 12:00 PM MT: "THE PLATE DOES NOT MOVE ...; on a hand where a lesson's
   // plate is laid and would meet the build strip, THE STRIP IS NOT DRAWN on that hand, as the lessons' own files

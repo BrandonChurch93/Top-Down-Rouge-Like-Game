@@ -28,6 +28,13 @@ export interface BindContext {
   view?: unknown;
   /** The word of the player's `flashing` as the app tells it to the scene (src/app/core.ts `flashing()`: the player's own, the row's middle word under Reduce Motion where the player had the first). Absent where none is given: a binder then shows what stands steady. */
   flashing?: string;
+  /**
+   * The screen's file AS CARRIED, which no binder changes (rows O2673 and O2747): `file` is the copy that is
+   * being bound, and its `elements` are the very list the binder changes, so a question asked of `file` late
+   * in a binder is asked of the frame, not of the file. Absent where a test binds a file by hand and gives
+   * none: `file` is then read as the carried one.
+   */
+  carried?: LayoutFile;
 }
 /** A binder changes the elements it is given (a copy of the file's) in place and returns nothing. */
 export type Binder = (elements: LayoutElement[], ctx: BindContext) => void;
