@@ -95,11 +95,34 @@ FADE_PX = 2
 # upright side of 3 px where its group's longest is 2 (tests/world/floors/paving-cut-end-pack.test.ts, red first at
 # 0553716a). The fade's last step is under the half line in the file and in the pack. To undo: 0.5.
 AT_A_TOP = 1 / (FADE_PX + 1)
+# A SOFT PX IS SPLIT (Dec 12, 2026, row O2869 of work/OWED.md; tests/world/floors/paving-lot-end.test.ts, red first at
+# 8001c5fd): the floor lays a LOT, some of a group's pieces paint over paint, so a px that two pieces of a lot both hold
+# is painted twice. Where the group paints it whole that changes nothing. Where the group paints it soft (less than
+# whole as the packer lays it: the group's own rim at the end of a joint) twice was deeper than the group paints it:
+# MEASURED by that test on the pieces of ece8b932, 106 of 110 lots laid 6,399 px deeper, the deepest 98 of 255 over,
+# and 5 lots of paving_c ended in a straight upright side of 3 px where the group's longest is 2, though no piece did
+# alone. Now each piece that reaches a soft px lays its PART of that px's paint: the parts of all of them laid over
+# one another make the group's paint and no more, whichever of them a lot holds (the bare share a piece leaves of the
+# px is the group's own bare share raised to the piece's part; the parts of a px sum to one). PICK (no line of the
+# plan or the kit names it; a share of a source picture's paint, no number of the game): A PIECE'S PART OF A SOFT PX
+# IS ITS SHARE OF THE FADE THERE (one on its own px) OVER THE SUM OF THE SHARES OF ALL THE PIECES THAT REACH IT. So a
+# piece's own soft px thin out toward the knife where a neighbour reaches them, and a piece laid without that neighbour
+# ends soft there as at a whole px. A whole px is laid as before. To undo: `split` False in cut.
+# A PATCH GOES TO THE PIECE IT HANGS WITH (the same day, the same row): every px goes to the nearest slab, and that
+# knife cut a crumb's rim off its body (7 px of a small patch of paving_c that hangs with piece 2 were piece 1's), so
+# the piece that held the crumb ended straight at it whatever the fade did. Now a joined patch of a piece's px that
+# holds none of that piece's pale tops is DRAWN WITH the piece whose px it borders most (drawn_with). THE PICTURE ALONE
+# MOVES: the lots are told by the knife as before (which pieces touch, the paint of each), so the row holds the same
+# lots of the same pieces in the same order. Given to that piece in the knife itself, the patches (10 of them, 89 px,
+# MEASURED) unhung paving_f's three pieces and made another row, of 110 lots for 116, that broke the outline's bound
+# on the upright phone and the bound of the field covered (tests/world/floors/lots.test.ts, 4 of 8 red, Dec 12).
 PICK = {'pieces': {'paving_a': 8, 'paving_b': 7, 'paving_c': 7, 'paving_d': 6, 'paving_e': 4, 'paving_f': 3},
         'lum': 120, 'warm': 12, 'slab': 40, 'full': 165, 'grow': 1, 'touch': 3, 'least': 4, 'alike': 0.8, 'cell_l': 2.3, 'shuffle': 977,
-        'same': 0.8, 'slack_px': 4, 'close_l': 0.03, 'seen': 40, 'fade': FADE_PX}
+        'same': 0.8, 'slack_px': 4, 'close_l': 0.03, 'seen': 40, 'fade': FADE_PX, 'split': True}
 # The packer's own cleaning of a see-through frame's alpha (pipeline/art/lib/image.mjs, cleanAlpha: lo = 12).
 CLEAN_LO = 12
+# ... and the alpha it lays whole (the same function: hi = 236).
+CLEAN_HI = 236
 LUM = np.array([0.299, 0.587, 0.114])
 MASK = 0xffffffff
 
@@ -107,6 +130,16 @@ MASK = 0xffffffff
 def box_of(mask):
     ys, xs = np.nonzero(mask)
     return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+
+
+def cleaned(alpha):
+    """An alpha as the packer lays it (pipeline/art/lib/image.mjs, cleanAlpha: CLEAN_LO..CLEAN_HI to 0..255, rounded half up)."""
+    v = (alpha.astype(np.float64) - CLEAN_LO) / (CLEAN_HI - CLEAN_LO)
+    return np.where(v <= 0, 0, np.where(v >= 1, 255, np.floor(v * 255 + 0.5)))
+
+
+# The most a byte of a file may say for the packer to lay it at no more than c of 255: UNCLEAN[c].
+UNCLEAN = np.array([max(f for f in range(256) if cleaned(np.array([f]))[0] <= c) for c in range(256)])
 
 
 def part_group(a, pieces):
@@ -153,22 +186,41 @@ def part_group(a, pieces):
     return piece, paint, slabs, seeds
 
 
+def drawn_with(piece, seeds, pieces):
+    """The piece whose PICTURE holds each px: the knife's own (part_group), but a joined patch of a piece's px that holds
+    none of its pale tops is drawn with the piece whose px it borders most (A PATCH, above). The lots are still told
+    by the knife's own pieces (their paint, which touch): only what a picture holds moves."""
+    out = piece.copy()
+    eight = np.ones((3, 3), dtype=bool)
+    for j in range(1, pieces + 1):
+        lab_j, n_j = ndi.label(piece == j, structure=eight)
+        for c in range(1, n_j + 1):
+            patch = lab_j == c
+            if (seeds[patch] == j).any(): continue
+            ring = ndi.binary_dilation(patch, structure=eight) & ~patch & (piece > 0)
+            near = np.bincount(piece[ring], minlength=pieces + 1)
+            near[j] = 0
+            if near.max() > 0: out[patch] = int(near.argmax())
+    return out
+
+
 def cut(name, a, w_l, h_l, px_per_l):
     """One group (its file's px `a`, drawn w_l by h_l L) into its pieces: for each its name, its px (the box of its own
     paint), its slabs, its paint, its size as drawn and where its middle lies from the group's place, in L; and which touch."""
     k = PICK['pieces'][name]
     piece, paint, slabs, tops = part_group(a, k)
     assert int((piece > 0).sum()) == int(paint.sum()), 'every px of paint lies in one piece'
+    drawn = drawn_with(piece, tops, k)   # the piece whose picture holds each px
     gx0, gy0, gx1, gy1 = box_of(paint)
     # the game draws the packed frame (gx1 - gx0 px wide) w_l wide: 1 where w_l is the packed frame's own side (make.py)
     kx, ky = w_l * px_per_l / (gx1 - gx0), h_l * px_per_l / (gy1 - gy0)
     mid = [(gx0 + gx1) / 2, (gy0 + gy1) / 2]
     rows = []
     alphas = {name: a[..., 3].copy()}  # each picture's alpha, for the outlines (outlines)
+    shares = []  # each piece's share of the group's paint on every px
     for j in range(1, k + 1):
-        own = piece == j
+        own = drawn == j
         grown = ndi.binary_dilation(own, iterations=PICK['grow']) & paint if PICK['grow'] else own
-        out = a.copy()
         # beyond the grown px the paint thins out over FADE px, never on a neighbour's pale top (PICK, 'fade')
         share = np.clip(1 - ndi.distance_transform_edt(~grown) / (PICK['fade'] + 1), 0, 1) if PICK['fade'] else grown.astype(np.float64)
         other = (tops > 0) & (tops != j)
@@ -176,12 +228,25 @@ def cut(name, a, w_l, h_l, px_per_l):
         # hard against a neighbour's top (a joint thinner than the fade) the paint is laid at the fade's last step, so that end is soft too (PICK, AT_A_TOP)
         share[ndi.binary_dilation(other, structure=np.ones((3, 3), dtype=bool)) & ~own] = np.minimum(share, AT_A_TOP)[ndi.binary_dilation(other, structure=np.ones((3, 3), dtype=bool)) & ~own]
         share[~paint | other] = 0
+        shares.append(share)
+    as_laid = cleaned(a[..., 3])                 # the group's paint as the packer lays it, of 255
+    soft = paint & (as_laid < 255)
+    reach = sum(np.where(drawn == j, 0, shares[j - 1]) for j in range(1, k + 1))  # the neighbours' shares on a px
+    for j in range(1, k + 1):
+        own = drawn == j
+        share = shares[j - 1]
+        out = a.copy()
         out[..., 3] = np.rint(a[..., 3] * share).astype(a.dtype)
+        # a soft px a neighbour reaches is split: this piece lays its part of the px's paint (A SOFT PX IS SPLIT, above)
+        split = soft & (share > 0) & (reach > 0) if PICK['split'] else np.zeros(soft.shape, dtype=bool)
+        part = np.where(own, 1, share) / (1 + reach)
+        want = 255 * (1 - (1 - as_laid / 255) ** part)   # of 255, the most the packer is to lay of it
+        out[..., 3][split] = np.minimum(out[..., 3], UNCLEAN[np.floor(want + 1e-9).astype(int)])[split]
         out[out[..., 3] <= CLEAN_LO] = 0  # what the packer cleans away is not in the file
-        assert (out[own] == a[own]).all(), 'a piece holds its own px whole: the pieces of a group laid at its place make the group'
+        assert (out[own & ~split] == a[own & ~split]).all(), 'a piece holds its own px whole where no neighbour reaches a soft px: the pieces of a group laid at its place make the group'
         x0, y0, x1, y1 = box_of(out[..., 3] > CLEAN_LO)
         alphas[f'{name}_p{j}'] = out[y0:y1, x0:x1, 3].copy()
-        rows.append({'frame': f'{name}_p{j}', 'px': out[y0:y1, x0:x1], 'slabs': slabs[j - 1], 'paint_px': int(own.sum()),
+        rows.append({'frame': f'{name}_p{j}', 'px': out[y0:y1, x0:x1], 'slabs': slabs[j - 1], 'paint_px': int((piece == j).sum()),
                      'wL': (x1 - x0) * kx / px_per_l, 'hL': (y1 - y0) * ky / px_per_l,
                      'xL': ((x0 + x1) / 2 - mid[0]) * kx / px_per_l, 'yL': ((y0 + y1) / 2 - mid[1]) * ky / px_per_l})
     touch = []

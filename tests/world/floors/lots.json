@@ -11,6 +11,10 @@
    21
   ],
   [
+   12,
+   18
+  ],
+  [
    22,
    34
   ],
@@ -34,13 +38,13 @@
     13.5
    ],
    "places_looked_at": 1681,
-   "lots_wholly_in_view_mean": 30.84,
+   "lots_wholly_in_view_mean": 30.89,
    "the_least_slabs_of_a_lot_laid": 4,
    "with_a_twin_of_all": 0,
    "the_worst_place_share_with_a_twin": 0,
    "by_the_outline": {
-    "with_a_twin_of_all": 0.0297,
-    "the_worst_place_share_with_a_twin": 0.2,
+    "with_a_twin_of_all": 0.0366,
+    "the_worst_place_share_with_a_twin": 0.2353,
     "the_courtyard_about_its_middle_with_a_twin": 0
    },
    "the_courtyard_about_its_middle": {
@@ -55,13 +59,13 @@
     15.588
    ],
    "places_looked_at": 1681,
-   "lots_wholly_in_view_mean": 30.85,
+   "lots_wholly_in_view_mean": 30.89,
    "the_least_slabs_of_a_lot_laid": 4,
    "with_a_twin_of_all": 0,
    "the_worst_place_share_with_a_twin": 0,
    "by_the_outline": {
-    "with_a_twin_of_all": 0.029,
-    "the_worst_place_share_with_a_twin": 0.1714,
+    "with_a_twin_of_all": 0.0346,
+    "the_worst_place_share_with_a_twin": 0.2069,
     "the_courtyard_about_its_middle_with_a_twin": 0
    },
    "the_courtyard_about_its_middle": {
@@ -76,13 +80,13 @@
     26.503
    ],
    "places_looked_at": 1681,
-   "lots_wholly_in_view_mean": 29.97,
+   "lots_wholly_in_view_mean": 30.01,
    "the_least_slabs_of_a_lot_laid": 4,
    "with_a_twin_of_all": 0,
    "the_worst_place_share_with_a_twin": 0,
    "by_the_outline": {
-    "with_a_twin_of_all": 0.0254,
-    "the_worst_place_share_with_a_twin": 0.1667,
+    "with_a_twin_of_all": 0.03,
+    "the_worst_place_share_with_a_twin": 0.2222,
     "the_courtyard_about_its_middle_with_a_twin": 2
    },
    "the_courtyard_about_its_middle": {
@@ -97,13 +101,13 @@
     12.225
    ],
    "places_looked_at": 1681,
-   "lots_wholly_in_view_mean": 30.81,
+   "lots_wholly_in_view_mean": 30.86,
    "the_least_slabs_of_a_lot_laid": 4,
    "with_a_twin_of_all": 0,
    "the_worst_place_share_with_a_twin": 0,
    "by_the_outline": {
-    "with_a_twin_of_all": 0.0308,
-    "the_worst_place_share_with_a_twin": 0.2121,
+    "with_a_twin_of_all": 0.0382,
+    "the_worst_place_share_with_a_twin": 0.2333,
     "the_courtyard_about_its_middle_with_a_twin": 0
    },
    "the_courtyard_about_its_middle": {
@@ -172,7 +176,7 @@
    "x": -11.464063,
    "y": -20.637109,
    "wide": 1.329484,
-   "high": 0.781453,
+   "high": 0.730709,
    "mirrored": false
   },
   {
@@ -194,7 +198,7 @@
    "x": -1.356641,
    "y": -20.205859,
    "wide": 1.187402,
-   "high": 0.913386,
+   "high": 0.893089,
    "mirrored": false
   },
   {
@@ -249,7 +253,7 @@
    "x": 12.245703,
    "y": -19.918359,
    "wide": 1.329484,
-   "high": 0.933684,
+   "high": 0.88294,
    "mirrored": false
   },
   {
@@ -292,7 +296,7 @@
    "paintL2": 0.593983,
    "x": -14.887109,
    "y": -17.878906,
-   "wide": 1.329484,
+   "wide": 1.339633,
    "high": 0.761155,
    "mirrored": true
   },
@@ -403,7 +407,7 @@
    "x": -16.270703,
    "y": -14.743359,
    "wide": 1.329484,
-   "high": 0.933684,
+   "high": 0.88294,
    "mirrored": true
   },
   {
@@ -502,7 +506,7 @@
    "x": -6.819141,
    "y": -13.728125,
    "wide": 1.633946,
-   "high": 0.913386,
+   "high": 0.893089,
    "mirrored": true
   },
   {
@@ -579,7 +583,7 @@
    "x": 0.044922,
    "y": -10.278125,
    "wide": 1.217848,
-   "high": 0.933684,
+   "high": 0.88294,
    "mirrored": true
   },
   {
@@ -787,7 +791,7 @@
    "paintL2": 0.846737,
    "x": -3.476953,
    "y": -4.734766,
-   "wide": 1.573054,
+   "wide": 1.583203,
    "high": 0.933684,
    "mirrored": true
   },
@@ -799,7 +803,7 @@
    "x": -0.682813,
    "y": -5.300781,
    "wide": 1.704988,
-   "high": 0.974279,
+   "high": 0.923535,
    "mirrored": true
   },
   {
@@ -843,7 +847,7 @@
    "x": -15.021875,
    "y": -2.803125,
    "wide": 1.704988,
-   "high": 0.974279,
+   "high": 0.923535,
    "mirrored": true
   },
   {
@@ -908,7 +912,7 @@
    "paintL2": 0.457512,
    "x": 7.277344,
    "y": -2.794141,
-   "wide": 0.832196,
+   "wide": 0.842345,
    "high": 1.055468,
    "mirrored": false
   },
@@ -963,7 +967,7 @@
    "paintL2": 0.854565,
    "x": -15.075781,
    "y": -0.170703,
-   "wide": 1.329484,
+   "wide": 1.339633,
    "high": 1.055468,
    "mirrored": true
   },
@@ -1019,7 +1023,7 @@
    "x": 13.296875,
    "y": -2.120312,
    "wide": 1.187402,
-   "high": 0.913386,
+   "high": 0.893089,
    "mirrored": false
   },
   {
@@ -1073,7 +1077,7 @@
    "paintL2": 0.593983,
    "x": -1.428516,
    "y": 0.754687,
-   "wide": 1.329484,
+   "wide": 1.339633,
    "high": 0.761155,
    "mirrored": false
   },
@@ -1096,7 +1100,7 @@
    "x": 15.120703,
    "y": 1.29375,
    "wide": 2.090639,
-   "high": 0.913386,
+   "high": 0.893089,
    "mirrored": true
   },
   {
@@ -1195,7 +1199,7 @@
    "x": -3.899219,
    "y": 3.791406,
    "wide": 1.329484,
-   "high": 0.933684,
+   "high": 0.88294,
    "mirrored": true
   },
   {
@@ -1206,7 +1210,7 @@
    "x": 1.913672,
    "y": 2.937891,
    "wide": 0.811899,
-   "high": 0.852494,
+   "high": 0.832196,
    "mirrored": true
   },
   {
@@ -1305,7 +1309,7 @@
    "x": -15.938281,
    "y": 4.860547,
    "wide": 2.090639,
-   "high": 0.913386,
+   "high": 0.893089,
    "mirrored": false
   },
   {
@@ -1448,7 +1452,7 @@
    "x": 14.051562,
    "y": 8.76875,
    "wide": 1.217848,
-   "high": 0.933684,
+   "high": 0.88294,
    "mirrored": false
   },
   {
@@ -1481,7 +1485,7 @@
    "x": -20.852734,
    "y": 10.736328,
    "wide": 1.633946,
-   "high": 0.913386,
+   "high": 0.893089,
    "mirrored": false
   },
   {
@@ -1745,7 +1749,7 @@
    "x": 18.705469,
    "y": 14.464844,
    "wide": 2.019598,
-   "high": 0.913386,
+   "high": 0.893089,
    "mirrored": false
   },
   {
@@ -1755,7 +1759,7 @@
    "paintL2": 0.846737,
    "x": -19.972266,
    "y": 16.737891,
-   "wide": 1.573054,
+   "wide": 1.583203,
    "high": 0.933684,
    "mirrored": false
   },
@@ -1767,7 +1771,7 @@
    "x": -16.351563,
    "y": 18.022656,
    "wide": 1.704988,
-   "high": 0.974279,
+   "high": 0.923535,
    "mirrored": true
   },
   {
@@ -1833,7 +1837,7 @@
    "x": 18.328125,
    "y": 17.726172,
    "wide": 1.329484,
-   "high": 0.781453,
+   "high": 0.730709,
    "mirrored": true
   },
   {
@@ -1888,7 +1892,7 @@
    "x": -9.63125,
    "y": 19.082812,
    "wide": 2.019598,
-   "high": 0.913386,
+   "high": 0.893089,
    "mirrored": true
   },
   {
@@ -1942,7 +1946,7 @@
    "paintL2": 0.593983,
    "x": 12.775781,
    "y": 20.493359,
-   "wide": 1.329484,
+   "wide": 1.339633,
    "high": 0.761155,
    "mirrored": false
   },
