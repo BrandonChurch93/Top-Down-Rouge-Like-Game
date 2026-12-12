@@ -2,6 +2,45 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## ROW O706, THE MEASURE BEFORE AND AFTER THE ENEMIES' BUILDER'S CUT: the solids' helper's own time under a step falls from 12.2 percent to 1.7 percent in the Iron Bulwark's rank 1 ride (clock read 8:23 AM MT, Dec 12, 2026)
+
+Asked by the enemies' builder at 7:20 AM MT on the lead's word of Dec 5 ("the three costliest callers ... the enemies' builder's, the weapons' helper measuring before and after; no round forced"); the lead's yes wh45 (8:13 AM MT: "The measure of ROW O706 by the probers road, as a reading: yes"); the road K1's (7:23 AM, turned 8:09 AM and 8:19 AM MT). A READING, one ride on each head: it calls no fault by itself.
+
+THE TWO HEADS. BEFORE: f80c9c4adfba2416172c4527c3b2557b47aa7e68 (agent/enemies-overmain; 146 commits over main e6621f0f). AFTER: 8beacfa8fa0b72b64a88d5c253ca73ff25edcfed, one commit over it. MEASURED by `git diff-tree --no-renames -r --name-status f80c9c4a 8beacfa8`: M src/sim/enemies/index.ts, A src/sim/enemies/near.ts, A tests/sim/enemies/near-solids.test.ts.
+
+WHAT RODE. The tests of my own head, 11cfe4c828fe5166b650afb1a423f071a7213f6f (agent/weapons_helper-sg-sweep: main e6621f0f and four test files); the WHOLE src of the head named, laid by git and by nothing else. My head's src differs from f80c9c4a's in 33 paths, all M (MEASURED by diff-tree); the ride's own files (tests/sim/weapons/iron_bulwark.real.test.ts, real_ride.ts, tests/sim/integration/bed.ts, src/data) do not differ. So the BEFORE ride is not my head's src: it is f80c9c4a's.
+
+THE METHOD, as the section of Dec 4 below (ROW O706, MEASURED ON THE LANDED MAIN OF T43): `nice -n 15 npx vitest run tests/sim/weapons/iron_bulwark.real.test.ts -t "rank 1 from the start.+the ride" --execArgv=--cpu-prof --execArgv=--cpu-prof-dir=/tmp/cp706/<before|after> --fsModuleCache=false`, alone on the seat (the sweep of storm_falcons.ts held by its pause word, no node alive beside); the profile read by `node /tmp/prof.mjs <dir>`: the own time of src/sim/contract/solids.ts among the samples that stand under `step` of src/sim/loop/sim.ts, by its functions and by its first caller outside the file; the own time of near.ts by /tmp/cp706/own.mjs, the same sum for a file named.
+
+| | BEFORE, src of f80c9c4a | AFTER, src of 8beacfa8 |
+|---|---|---|
+| the ride, exit | 0 (1 passed, 3 skipped) | 0 (1 passed, 3 skipped) |
+| the ride's time | 26,273 ms | 22,133 ms |
+| the whole profile | 29.53 s | 25.24 s |
+| under `step` | 25.07 s | 21.20 s |
+| contract/solids.ts own, under step | 3.07 s = 12.2 % | 0.37 s = 1.7 % |
+| enemies/near.ts own, under step | no such file | 0.23 s |
+| enemies/index.ts own, under step | 8.09 s | 7.40 s |
+| enemies/pack.ts own, under step | 1.36 s | 1.37 s |
+| field/solids.ts own, under step | 0.31 s | 0.35 s |
+| src/sim/enemies, all under it | 17.01 s = 67.9 % | 13.23 s = 62.4 % |
+| src/sim/director | 3.28 s | 3.26 s |
+| src/sim/weapons | 1.77 s | 1.74 s |
+| src/sim/rider | 1.28 s | 1.28 s |
+
+All MEASURED 8:21 to 8:22 AM MT.
+
+solids.ts BY ITS FIRST CALLER OUTSIDE THE FILE. BEFORE: enemies/index.ts wayRound l.1031 2.05 s (8.2 %), move l.2663 0.43 s (1.7 %), pursue l.1593 0.37 s (1.5 %), pack.ts packStep l.149 0.08 s. AFTER: pack.ts packStep l.149 0.11 s, near.ts feel l.64 0.10 s, near.ts stepRound l.85 0.04 s, enemies/index.ts wayRound l.1033 0.02 s.
+solids.ts BY ITS FUNCTIONS. BEFORE: enterShape l.457 1.48 s, fromSpine l.280 0.75 s, moveRound l.385 0.49 s, firstHit l.486 0.12 s, enterCircle l.416 0.10 s. AFTER: fromSpine 0.18 s, enterShape 0.04 s, moveRound 0.03 s, firstHit 0.02 s, enterCircle 0.02 s.
+
+WHAT IT SAYS. The three callers the row names (wayRound, move, pursue) held 2.85 s of solids.ts' 3.07 s before; after, wayRound holds 0.02 s and the other two are not among the first eight. solids.ts and near.ts together take 0.60 s after, against 3.07 s. The step is 3.87 s shorter (25.07 s to 21.20 s) and the ride passes on both. The enemies' builder's own probe (STATED by him: 2.98 s of 24.91 s = 12.0 % before; 0.35 s of 21.46 s = 1.6 % after, near.ts 0.24 s) agrees with mine within a ride's noise. The figure of Dec 4 on the main of T43 was 4.08 s of 27.15 s = 15.0 % (wayRound 10.5 %, move 2.8 %, pursue 1.4 %).
+
+THE ROAD AS RIDDEN (K1's; all MEASURED). The two commits fetched by sha with the filter, no depth (8:06 AM; packs 29 to 31). The lacking blobs: 27 of the 35 ids (33 of f80c9c4a's paths, 2 of 8beacfa8's) fetched by `--stdin` with `fetch.negotiationAlgorithm=noop`, exit 0, output empty, 0 lacking after, one pack of 723,924 B. `git restore --source=f80c9c4a --worktree -- src`: status 33 lines ` M`, each hash-object equal to f80c9c4a's, the index HEAD's (write-tree --missing-ok 6e6b29b4 = HEAD's tree). The BEFORE ride. `git restore --source=8beacfa8 --worktree -- src/sim/enemies/index.ts` and `--staged --worktree -- src/sim/enemies/near.ts`: status 34 lines (33 ` M`, `A  src/sim/enemies/near.ts`), the two hashes b1521f11 and 22ffa181 equal to 8beacfa8's. The AFTER ride. The take-back: `git restore --source=HEAD --staged --worktree -- src/sim/enemies/near.ts`, then `git restore --source=HEAD --worktree -- src`: status 0 lines, near.ts gone by git, write-tree --missing-ok = HEAD's tree 6e6b29b463ed341c3a299375bee394df8170dd62. No file laid or removed by hand, no commit of src, no stored ride moved, no MANIFEST. df 8,745 MB before, 8,743 MB after.
+
+NOT RUN: tests/sim/enemies/near-solids.test.ts (the enemies' builder's new file: not fetched, not laid); every other test on either head; a second ride of either head; `npx tsc --noEmit` on either laid tree; the whole `npm test`. UNKNOWN: the spread between two rides of one head (one ride each).
+
+KEPT ON THE SEAT, not committed: /tmp/cp706 (1,490,327 B: the two profiles, the two logs, the two reads, own.mjs), /tmp/fs/o706.ids and its lists.
+
 ## LOT SG OF THE KEEPER (1:22 AM MT, Dec 12): THE SWEEP OF src/sim/weapons FROM THE END BACKWARDS, in the weapons' builder's form (his LOT PV, O3162); agent/weapons_helper-sg-sweep over main e6621f0f (clock read 4:18 AM MT, Dec 12; the newest file on top)
 
 Labels as above. The files of the folder by name from the end, less the six the weapons' builder keeps (stats.ts, cathedral_of_dawn.ts, pyre_nova.ts, spiked_flail.ts, plague_mire.ts, saints_ray.ts) and the two he swept (comet_flail.ts, shape_hits.ts); frame.ts, index.ts, registry.ts, mutation.ts last. The form: a change is one line, one edit, hand-written as (line, old text, new text); CAUGHT: a rider exits not 0; LIVE: every rider ridden exits 0; after each change the src file is laid back and hashed to HEAD's blob. Every result is on my own narrow lines (10 lines, md5 60554eb03c4250e9159e26975d8aba46: assets-src, work/, tests/world's proofs and public/assets/la1 are not laid).
