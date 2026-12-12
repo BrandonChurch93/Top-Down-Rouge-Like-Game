@@ -18,7 +18,7 @@ import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
 import type { Interlude } from './beat';
 import { laneBox, laneKept, laneTold } from './lane';
 import type { Lane } from './lane';
-import { footingOf, isPart, namedOrNull } from './role';
+import { entryKeyBegins, footingOf, isPart, namedOrNull } from './role';
 import type { Footing, Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
 import type { BreakerGaps, BreakerLee, BreakerNow, BreakerSignature } from './breaker';
@@ -672,7 +672,35 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   if (role) {
     role.begin(state, ctx, fight, body);
     role.entry?.(state, ctx, fight, body);
-  } else if (own.kind === 'breaker') signOf(state)?.seams.begin?.(state, ctx, fight, body);
+  } else {
+    if (own.kind === 'breaker') signOf(state)?.seams.begin?.(state, ctx, fight, body);
+    // The first entry key begins on this tick, which the loop does not play (sayEntryKeys).
+    sayEntryKeys(ctx, body, state.clock.tick, state.clock.tick);
+  }
+}
+
+/**
+ * The Giant Gloam Hound's landing (game-plan/sound/cues.tsv, B346 `gloamhound_land`), named at this one
+ * place of the folder: the end of a lunge and the hound's entry key both say it through `sayLanding`.
+ */
+const LANDING = 'B346';
+
+function sayLanding(ctx: Ctx, body: { id: number; body: DataId }): void {
+  sayMoment(ctx, body, LANDING);
+}
+
+/**
+ * The sounds of the entry keys of a body the frame plays itself, a giant's and the Breaker's
+ * (game-plan/SOUND.md l.150: "A prop that a card's Entry line draws sounds at entry, with its key pose";
+ * ENEMIES-bosses.md l.227: "each entry key is held `boss_entry_key_s`", one after another from the tick the
+ * ring locks): a cue the data names an entry key for (views.cueNumbers) is said on the first tick of that
+ * key (role.ts, `entryKeyBegins`) of an entry begun on `from`, once, for the body the data pairs it with
+ * and for no other (beats.ts). Asked on every tick of the entry. A role says its own in its `entry`
+ * (role.ts). The landing: game-plan/sound/coverage.tsv, the map of the shared entry sound, "gloamhound_land
+ * at entry key" of the Giant Gloam Hound's line (the keeper's row O3318). To undo: its line here.
+ */
+function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, from: Tick): void {
+  if (entryKeyBegins(ctx, LANDING, tick, from)) sayLanding(ctx, body);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -3693,7 +3721,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       // "Between lunges it lands and crouches"), once a lunge; the lead's ruling of Dec 11, 2026, 11:36 PM MT:
       // "the landing sound belongs at the end of the lunge, where the body lands; the bound at the release".
       // Said for the body the data keys it to (beats.ts). To undo: this one line.
-      if (own.attack === 'pounce') sayMoment(ctx, boss, 'B346');
+      if (own.attack === 'pounce') sayLanding(ctx, boss);
       // A Quake laid as a cast of fans ends whole (quakePieces).
       if (hazard && own.attack === 'quake') for (const piece of quakePieces(state, hazard)) piece.phase = 'spent';
       if (hazard) hazard.phase = 'spent';
@@ -3885,6 +3913,9 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   }
   boss.prev.x = boss.pos.x;
   boss.prev.y = boss.pos.y;
+  // A tick of the entry after its first (enter says the first): the sounds of the entry keys, counted from
+  // the tick the ring locked. No Freeze holds an entry (frozen), so every tick of it is asked.
+  if (own.phase === 'entry' && tick < own.until) sayEntryKeys(ctx, boss, tick, own.until - ctx.ticks((own.kind === 'giant' ? kit.giant : kit.breaker).entryS));
   if (own.kind === 'breaker' && own.phase !== 'entry') signOf(state)?.seams.tick?.(state, ctx, fight, boss);
 
   // A Freeze holds a walk, a rest or a recovery (LR67): nothing of the boss moves on this tick.

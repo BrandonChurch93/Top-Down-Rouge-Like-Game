@@ -1,5 +1,67 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 171: THE GLOAM HOUND'S LANDING ON ITS ENTRY KEY (THE KEEPER'S ROW O3318, B346); B345 WAITS FOR ONE LINE OF THE DATA'S. NO MOVER
+
+WRITTEN 2:23 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-entry-keys, this
+report's commit, ONE commit over the join 32ced933c994f0b2838c6487f6b57b62c87d91b1, whose two parents are my
+9b492a15e72babbe6b051523a25108e92bea7931 (J 170, agent/boss_builder-hound-sounds) and Land 7's red
+39cb91f90e7b86a53cb507d1f71e7104bf4236fe (agent/core_math_builder-la7-entry-keys-six, one commit over the
+data's ff727233: `tests/lands/la7/entry-key-sounds.test.ts`). His red first. The join clashed nowhere (tree
+8a7a731c, as the merge-tree read). Never rebased, never forced.
+
+THE ROW. Six sounds the map of the shared entry sound (game-plan/sound/coverage.tsv) writes "at entry key"
+of a body of land 7 are asked on no tick of the entry (B292, B293, B345, B346, B430) or on the lock's tick
+(B322). The keeper: "your half of the cure where the asking file is yours ... say which keys are not yours".
+
+WHICH ARE MINE. The frame (`src/sim/boss/index.ts`) plays a giant's and the Breaker's entry itself; a role
+speaks in its own `entry` (role.ts).
+- MINE: B345 `gloamhound_bound` and B346 `gloamhound_land`, the Giant Gloam Hound's.
+- NOT MINE: B292 and B293 (Lantern Courtier, a Marksman), B322 (Hollow Herald, a Warlord), B430 (Hob
+  Horse-Thief, a Runner). Said to the keeper and to the roles' builder, 2:10 AM. Each wants a pairing of the
+  data's too (B322 off the spawn's tick).
+
+THE CURE IN THIS HEAD, B346. `sayEntryKeys` in the frame: on every tick of the entry of a body the frame
+plays itself, a cue the data names an entry key for is said on the first tick of that key (role.ts,
+`entryKeyBegins`), counted from the tick the ring locks. Called in `enter` for the lock's tick, which the
+loop does not play, and at the top of `runLoop` for the others. The cue is named at ONE place (my folder's
+`tests/sim/boss/beats.test.ts`): `const LANDING = 'B346'` and `sayLanding`, which the end of a lunge
+(J 170's line) and the entry key both call. `sayMoment` sends it only for the body the data pairs it with.
+No number of the game is typed: the key is the data's (views.cueNumbers), its seconds `boss_entry_key_s`.
+
+B345 IS NOT IN THIS HEAD. The data pairs it with the strike beat alone; my folder's test refuses a cue the
+data's `bossBeat` lines do not hold. ASKED of the data's builder, 2:07 AM: B345 paired ALSO with
+`bossBeat enemy_la7_giant_gloam_hound|B345`. MEASURED AHEAD with a stand-in of that line in
+`src/data/sound-triggers.json` and a sender that named no cue, neither kept: B345 green; and with a stand-in
+line each for B340 and B612 (the two other giants, now on the ring's lock): green too. Each would want a
+named line of mine beside the data's.
+
+A FIRST SHAPE, DROPPED: a sender that named no cue (every cue of views.cueNumbers with an entry key, through
+`sayMoment`). `beats.test.ts` turned red on it ("index.ts: cue", a sender unread); the test is right (the
+lead's ruling of Dec 4, 2026, 8:58 PM MT), so the cue is named.
+
+MY PICK, AS A WORKING PICK (rule 24), with its undo:
+- The tick of a key is its first, counted from the tick the ring locks: Land 7's PICK 1, and the reading of
+  `entryKeyBegins`, by which the Moth's blink is said. THE UNDO: the line of `sayEntryKeys`.
+
+MEASURED, each file ridden after the last change, niced, one at a time (list 11 lines, md5
+4b213b9f453cd5e726ddcdc5e7538950):
+- Land 7's file on the join 32ced933: 11 failed, 4 passed of 15 (as on 9b492a15).
+- At this head: 10 failed, 5 passed: (C) B346 green. The ten left: B345 (the data's line, then mine); B292,
+  B293, B322, B430 (roles); B294, B315, B323, B340, B612 (the file's first six, not of this row).
+- `tests/sim/boss/beats.test.ts` 38 of 38. Land 7's `tests/lands/la7/pounce-lunge-sounds.test.ts` of
+  f1cff548738bf5e9e6bcde8f0f97203b4545b8f9 (blob 75f8e328, by git restore, a ride without a commit, out
+  again): 4 of 4, so the landing at a lunge's end stands through `sayLanding`.
+- The 41 files of J 170's list and Land 7's file, 42: 39 files passed, 3 failed; 1,208 tests passed, 13
+  failed: the ten above and the three of B283 (`tests/sound/owed.test.ts` 1, `tests/sound/pairing.test.ts`
+  2; cured by Land 7's 179d70867ea52dff3356343de2d9913f0ad589fb, not under this head).
+- `tsc --noEmit` exit 0 (on the join and at this head). `node tools/skips.mjs --check` PASS.
+- The whole `npm test`: NOT RUN.
+
+NO MOVER, by reading: one `bossBeat` more, in the Giant Gloam Hound's entry; no field of the state is
+written. A stored ride through that entry that counts events would hold one more: none ridden.
+
+FILES OF ANOTHER HAND: none changed. Land 7's test stands as he wrote it (blob 3c7a722d).
+
 ## J 170: THE GARGOYLE HOUND'S SNARL ONCE A CHAIN (THE LEAD'S bb93, B069); THE GLOAM HOUND LANDS WHERE ITS LUNGE ENDS (THE KEEPER'S ROW O3298, B346). NO MOVER
 
 WRITTEN 1:41 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-hound-sounds, this
