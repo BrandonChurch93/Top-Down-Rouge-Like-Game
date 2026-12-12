@@ -1,5 +1,29 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 11:02 AM MT, Dec 12: the store of rev 312 frozen at 10:54 AM; picks 1349 to 1354; six lots in; 45 of 48 cure shas placed under 02dfdff0
+
+No rev in this entry: rev 312 of `work/OWED.md`, THE LANDING REV OF THE EIGHTH ROUND (T68), is NOT DONE: its mails are frozen (199 files, the last of 10:52 AM MT), its script is being written; not pushed, not handed in. The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN. Free 10,568 MB (MEASURED, `df`). Every count of a lot below is STATED by the seat named; I rode nothing.
+
+MEASURED by me (my store, reads alone under the flag, 10:59 AM MT): of the 48 cure shas floor reader 8 could not place for LOT ACR, 45 lie under `02dfdff035c829feb1a1b9021385ca3a125d15e6` and not under e6621f0f; 3 are not in my store, a failed check and never a no (086d4413 for O3250, 5513ca86 for O3267, aa747917 for O3011). `git diff --name-only 955c0298 02dfdff0` gives `work/PICKS.md` alone; 49aa5307 and 02dfdff0 hold one tree. None of `tests/app/loadout-buy-short.test.ts`, `tests/ui/binders/g2-buy-short.test.ts`, `tests/app/loadout-under-buy.test.ts` is a file of 02dfdff0 (names alone).
+
+LOTS IN since 10:50 AM (each saved whole, a digest line each in my ledger; all for rev 313, after the freeze):
+- ACG (floor reader 6, rides on or over e6621f0f, twice each): rf108's test 46 passed; O3364 red 82308d39 3 failed of 6, cure 80fbfaf6 6 of 6; O3226 red b996d8a7 6 failed of 6, cure 7aec80aa 6 of 6: all as stated by their owners. Not run: O3349 (pictures not on his lines), O1615 (not fetched), O3312 (its test starts git).
+- ACU (floor reader 4, 71 rows, reads): under the lead 43: yes 4 (O1921, O1922, O2610, O2612), no 39 (four on a sha not in my store); Brandon 11 stay; not owed 9: 8 stay, O3180 moves to the lead for his close after one ride; the phase 8 stay.
+- ACR (floor reader 8, 68 marked rows, reads): the cell's cure under 02dfdff0 with its test a file of it 15; a cure named by later words 34; not under or not in store 18, all on the app's builder's line 9fa3fcf9 or 3a73378a; unknown 1; 66 files to ride.
+- ACT (the sample mapper, 51 rows on another owner): landed whole 4, in part 8, unknown 1, not 38; O3253 in part by the wrong half (its own cure 655846af is not under): the fault stands under 02dfdff0 by the row's words.
+- ACE-2 (floor reader 5, 51 files on e6621f0f, each alone): 2,353 passed, 1 expected failure, 0 failed of 2,354; 44 rows; by his addendum nine of those greens are measures or hold a thing as built and witness no cure.
+- The second screens' helper: O2968 and O2969 are built on ca0f2639 of `agent/screens-2-o1789`, a head that is not main and not in my store.
+
+PICKS, each with its reason (the plan line of each: the lead's pm273 (6), pm303, RULE 24 (1); kp49 for the landing):
+- PICK 1349: LOT ACV to the scaffold's builder, who asked a lot of reads for his wait: the 43 marked rows on nothing that name a landed sha. Reason: marked rows first.
+- PICK 1350: LOT ACW to floor reader 6: the ride on 02dfdff0, on the prober's line, of the tests of ten rows floor reader 4 read as landed (O1992, O3147, O3183, O3249, O3311, O1921, O1922, O2610, O2612, O3180). Reason: by pm273 a yes on ancestry closes nothing until its test is run on that tree; his seat rides and has 4,892 MB.
+- PICK 1351: LOT ACX to floor reader 4: 105 unmarked rows on nothing, of every owner but the app's builder, that name a landed sha. PICK 1352: LOT ACY to floor reader 8: the 110 of the app's builder. Reason: the two finish the sweep's 329 rows on nothing; both seats read alone for want of disk.
+- PICK 1353: LOT ACZ to floor reader 5: the ride on 02dfdff0 of the 66 files of ACR's 50 marked rows, named to the prober first (over 50 calls). Reason: the rows a new player meets first outrank the rest.
+- PICK 1354: LOT ADA to the sample mapper: where his eight stored rides meet ACR's rows, so a play on the new page can be driven. Reason: floor reader 1's live page pauses itself at tick 7 on his seat (software drawing), so his LOT ACS gives no GONE for a ride row.
+- MY PICK: the stall pause floor reader 1 meets gets no row while one seat alone meets it. MY PICK: O2968 and O2969 leave "nothing" at rev 312 and carry ca0f2639, waiting on the lead's ninth list.
+
+NOT DONE: rev 312; the kept mails after 10:54 AM (17 files so far) for rev 313. UNKNOWN: whether any cure the eighth carries holds on 02dfdff0, for every row: no test is run on that tree by any seat yet.
+
 ## 10:50 AM MT, Dec 12: the fetch of 02dfdff0 for the landing rev; picks 1341 to 1347; four lots in; rows O3370, O3371 reserved
 
 No rev in this entry: rev 312 of `work/OWED.md`, THE LANDING REV OF THE EIGHTH ROUND (T68), is NOT DONE (its sweep is measured standalone, its store and page are not made; not pushed, not handed in). The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN. Free 10,580 MB (MEASURED, `df`). Every count of a lot below is STATED by the seat named; I rode nothing.
