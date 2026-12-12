@@ -27,12 +27,12 @@ type Ask = { name: string; key: string; units: number };
 type ListNow = { name: string; at: number; over: number; axis?: string; x?: number; y?: number; width?: number; height?: number };
 type Turned = { name: string; from: number; to: number; end?: boolean };
 type Hand = { brought: Turned[]; stood: Turned[]; absent: string[]; missed: { name: string; from: number; to: number; at: number | null }[] };
-type Door = { lists(): Promise<ListNow[]>; turn(list: ListNow, by: number): Promise<void> };
+type Door = { lists(): Promise<ListNow[]>; turn(list: ListNow, by: number): Promise<void>; pxPerUnit(): Promise<number> };
 type HandLine = { lists?: { name: string; to: number; end?: boolean }[]; listsAbsent?: string[] };
 const hands = (await import('../../tools/lib/walk-list.mjs')) as unknown as {
   listAsksOf(layout: unknown): Ask[]; listAsks(file: string): Ask[]; PLACE_NEAR_PX: number;
   placeAsked(list: { over: number }, units: number, scale: number): { want: number; end: boolean };
-  bringLists(door: Door, asks: { name: string; units: number }[], scale: number): Promise<Hand>;
+  bringLists(door: Door, asks: { name: string; units: number }[]): Promise<Hand>;
   putBack(door: Door, hand: Hand): Promise<string[]>;
   handLine(hand: Hand): HandLine; handCounts(stills: HandLine[]): { brought: number; absent: number };
 };
@@ -210,13 +210,15 @@ describe('the walk\'s hand on the lists of a page', () => {
   /**
    * A page of the test's own: lists that move by the turn given, never past their ends; `tied` names lists that
    * move as one (the windows of one map); `stuck` names lists no turn moves; every reading and turn is noted.
+   * `perUnit`: the canvas's pixels a unit of the layout, as the page says them (one where none is given).
    */
-  const fakeDoor = (lists: ListNow[], more: { tied?: string[]; stuck?: string[] } = {}): Door & { said: string[]; now: ListNow[] } => {
+  const fakeDoor = (lists: ListNow[], more: { tied?: string[]; stuck?: string[]; perUnit?: number } = {}): Door & { said: string[]; now: ListNow[] } => {
     const now = lists.map((l) => ({ ...l }));
     const said: string[] = [];
     return {
       said, now,
       lists: async () => { said.push('lists'); return now.map((l) => ({ ...l })); },
+      pxPerUnit: async () => more.perUnit ?? 1,
       turn: async (list, by) => {
         said.push(`turn ${list.name} ${by}`);
         const moved = more.tied?.includes(list.name) ? now.filter((l) => more.tied!.includes(l.name)) : now.filter((l) => l.name === list.name);
@@ -226,8 +228,8 @@ describe('the walk\'s hand on the lists of a page', () => {
   };
 
   it('brings each list asked to its place by one turn of what is wanting, read anew before it, and says what it did', async () => {
-    const door = fakeDoor([{ name: 'rows', at: 0, over: 100 }, { name: 'tabs', at: 30, over: 40 }, { name: 'short', at: 0, over: 10 }]);
-    const hand = await hands.bringLists(door, [{ name: 'rows', units: 20 }, { name: 'tabs', units: 5 }, { name: 'none such', units: 9 }, { name: 'short', units: 8 }], 2);
+    const door = fakeDoor([{ name: 'rows', at: 0, over: 100 }, { name: 'tabs', at: 30, over: 40 }, { name: 'short', at: 0, over: 10 }], { perUnit: 2 });
+    const hand = await hands.bringLists(door, [{ name: 'rows', units: 20 }, { name: 'tabs', units: 5 }, { name: 'none such', units: 9 }, { name: 'short', units: 8 }]);
     expect(door.said).toEqual(['lists', 'turn rows 40', 'lists', 'lists', 'turn tabs -20', 'lists', 'lists', 'lists', 'turn short 10', 'lists']);
     expect(hand).toEqual({ brought: [{ name: 'rows', from: 0, to: 40 }, { name: 'tabs', from: 30, to: 10 }, { name: 'short', from: 0, to: 10, end: true }], stood: [], absent: ['none such'], missed: [] });
     expect(door.now.map((l) => l.at)).toEqual([40, 10, 10]);
@@ -236,29 +238,55 @@ describe('the walk\'s hand on the lists of a page', () => {
 
   it('gives no turn to a list that stands where its file asks: the windows of one map move together, and one turn brings both', async () => {
     const door = fakeDoor([{ name: 'map', at: 5, over: 100 }, { name: 'roads', at: 5, over: 100 }, { name: 'there', at: 12, over: 100 }], { tied: ['map', 'roads'] });
-    const hand = await hands.bringLists(door, [{ name: 'map', units: 60 }, { name: 'roads', units: 60 }, { name: 'there', units: 12 }], 1);
+    const hand = await hands.bringLists(door, [{ name: 'map', units: 60 }, { name: 'roads', units: 60 }, { name: 'there', units: 12 }]);
     expect(door.said.filter((word) => word.startsWith('turn'))).toEqual(['turn map 55']);
     expect(hand.brought).toEqual([{ name: 'map', from: 5, to: 60 }]);
     expect(hand.stood).toEqual([{ name: 'roads', from: 60, to: 60 }, { name: 'there', from: 12, to: 12 }]);
     expect(hands.handLine(hand)).toEqual({ lists: [{ name: 'map', to: 60 }, { name: 'roads', to: 60 }, { name: 'there', to: 12 }] });
     // Within the tool's own bound of a place is at the place; beyond it is not.
     const near = fakeDoor([{ name: 'rows', at: 40 + hands.PLACE_NEAR_PX / 2, over: 100 }, { name: 'tabs', at: 40 + hands.PLACE_NEAR_PX * 2, over: 100 }]);
-    const nearly = await hands.bringLists(near, [{ name: 'rows', units: 40 }, { name: 'tabs', units: 40 }], 1);
+    const nearly = await hands.bringLists(near, [{ name: 'rows', units: 40 }, { name: 'tabs', units: 40 }]);
     expect(nearly.stood.map((l) => l.name)).toEqual(['rows']);
     expect(nearly.brought.map((l) => l.name)).toEqual(['tabs']);
   });
 
+  it('lays a file\'s place by the canvas\'s pixels a unit, asked of the page\'s door and of no caller: a list the page stands at its file\'s place gets no turn', async () => {
+    // The fault of 3167db4e, MEASURED on the page on Dec 12, 2026 (the sideways phone, three pixels a unit): the
+    // page stood its map at the file's place, and the hand, given the layout's scale of one, took the file's
+    // units for pixels and turned the map to a third of it. The figures here are the test's own.
+    const perUnit = 3;
+    const [units, over] = [50, 90];
+    const stands = fakeDoor([{ name: 'map', at: units * perUnit, over: over * perUnit }], { perUnit });
+    const stood = await hands.bringLists(stands, [{ name: 'map', units }]);
+    expect(stands.said.filter((word) => word.startsWith('turn'))).toEqual([]);
+    expect(stood).toEqual({ brought: [], stood: [{ name: 'map', from: units * perUnit, to: units * perUnit }], absent: [], missed: [] });
+    // From its top: one turn of the whole way in pixels; a file that asks the list's end stands it there and says no more than that.
+    const top = fakeDoor([{ name: 'map', at: 0, over: over * perUnit }], { perUnit });
+    expect((await hands.bringLists(top, [{ name: 'map', units }])).brought).toEqual([{ name: 'map', from: 0, to: units * perUnit }]);
+    expect(top.said.filter((word) => word.startsWith('turn'))).toEqual([`turn map ${units * perUnit}`]);
+    const end = fakeDoor([{ name: 'map', at: 0, over: over * perUnit }], { perUnit });
+    expect((await hands.bringLists(end, [{ name: 'map', units: over }])).brought).toEqual([{ name: 'map', from: 0, to: over * perUnit }]);
+    const past = fakeDoor([{ name: 'map', at: 0, over: over * perUnit }], { perUnit });
+    expect((await hands.bringLists(past, [{ name: 'map', units: over + 1 }])).brought).toEqual([{ name: 'map', from: 0, to: over * perUnit, end: true }]);
+    // The door is asked once a bringing, and a figure handed in beside the asks is not heard.
+    let asked = 0;
+    const counted = { ...fakeDoor([{ name: 'map', at: 0, over: over * perUnit }, { name: 'rows', at: 0, over: over * perUnit }]), pxPerUnit: async () => { asked += 1; return perUnit; } };
+    const hand = await (hands.bringLists as unknown as (door: Door, asks: { name: string; units: number }[], scale: number) => Promise<Hand>)(counted, [{ name: 'map', units }, { name: 'rows', units }], 1);
+    expect(asked).toBe(1);
+    expect(hand.brought.map((l) => l.to)).toEqual([units * perUnit, units * perUnit]);
+  });
+
   it('names a list its turn did not bring as missed, with the place asked and the place it stands at, and lays it into no line of a still', async () => {
     const door = fakeDoor([{ name: 'rows', at: 0, over: 100 }, { name: 'tabs', at: 0, over: 100 }], { stuck: ['rows'] });
-    const hand = await hands.bringLists(door, [{ name: 'rows', units: 20 }, { name: 'tabs', units: 20 }], 1);
+    const hand = await hands.bringLists(door, [{ name: 'rows', units: 20 }, { name: 'tabs', units: 20 }]);
     expect(hand.missed).toEqual([{ name: 'rows', from: 0, to: 20, at: 0 }]);
     expect(hand.brought).toEqual([{ name: 'tabs', from: 0, to: 20 }]);
     expect(hands.handLine(hand)).toEqual({ lists: [{ name: 'tabs', to: 20 }] });
   });
 
   it('turns back what it turned, the last first, each list to where it stood, and names the list that did not come back', async () => {
-    const door = fakeDoor([{ name: 'rows', at: 3, over: 100 }, { name: 'tabs', at: 30, over: 40 }, { name: 'there', at: 12, over: 100 }]);
-    const hand = await hands.bringLists(door, [{ name: 'rows', units: 20 }, { name: 'tabs', units: 5 }, { name: 'there', units: 6 }], 2);
+    const door = fakeDoor([{ name: 'rows', at: 3, over: 100 }, { name: 'tabs', at: 30, over: 40 }, { name: 'there', at: 12, over: 100 }], { perUnit: 2 });
+    const hand = await hands.bringLists(door, [{ name: 'rows', units: 20 }, { name: 'tabs', units: 5 }, { name: 'there', units: 6 }]);
     expect(hand.stood).toEqual([{ name: 'there', from: 12, to: 12 }]);
     door.said.length = 0;
     expect(await hands.putBack(door, hand)).toEqual([]);
@@ -266,11 +294,11 @@ describe('the walk\'s hand on the lists of a page', () => {
     expect(door.now.map((l) => l.at)).toEqual([3, 30, 12]);
     // A hand that turned nothing turns nothing back.
     const still = fakeDoor([{ name: 'there', at: 12, over: 100 }]);
-    expect(await hands.putBack(still, await hands.bringLists(still, [{ name: 'there', units: 12 }], 1))).toEqual([]);
+    expect(await hands.putBack(still, await hands.bringLists(still, [{ name: 'there', units: 12 }]))).toEqual([]);
     expect(still.said.some((word) => word.startsWith('turn'))).toBe(false);
     // A list that moved forth and is then held: named.
     const held = fakeDoor([{ name: 'rows', at: 0, over: 100 }]);
-    const forth = await hands.bringLists(held, [{ name: 'rows', units: 20 }], 1);
+    const forth = await hands.bringLists(held, [{ name: 'rows', units: 20 }]);
     held.turn = async () => undefined;
     expect(await hands.putBack(held, forth)).toEqual(['rows']);
   });
@@ -285,9 +313,9 @@ describe('the door of a real page\'s lists', () => {
    * A page of the test's own, in the place of the browser's: `evaluate` runs the tool's own function here, where
    * the page's words (window.game, window.showcase, the canvas's box, the page's clock) are the test's. The
    * figures are the test's and none of the game: a canvas of 800 by 600 laid on the page at 10, 20 as 400 by 300
-   * (half its pixels), at a device scale of 2.
+   * (half its pixels), at a device scale of 2 and a layout's scale of one and a half.
    */
-  const canvas = { widthPx: 800, heightPx: 600 };
+  const canvas = { widthPx: 800, heightPx: 600, scale: 1.5 };
   const box = { left: 10, top: 20, width: 400, height: 300 };
   const deviceScale = 2;
   const rows: ListNow = { name: 'rows', x: 100, y: 200, width: 300, height: 100, at: 0, over: 500, axis: 'y' };
@@ -333,6 +361,16 @@ describe('the door of a real page\'s lists', () => {
     ]);
     // No other word goes to the browser: no move of a pointer, no press.
     expect(sent.every(([method, params]) => method === 'Input.dispatchMouseEvent' && params.type === 'mouseWheel')).toBe(true);
+  });
+
+  it('says the canvas\'s pixels a unit of the layout as the page lays them: the layout\'s scale by the window\'s device scale, and sends the browser nothing for it', async () => {
+    const sent: unknown[] = [];
+    const session = { send: async (...given: unknown[]) => { sent.push(given); } };
+    await withPage(game, async (page) => {
+      const door = await pages.wheelDoor(page, session);
+      expect(await door!.pxPerUnit()).toBe(canvas.scale * deviceScale);
+    });
+    expect(sent).toEqual([]);
   });
 });
 
