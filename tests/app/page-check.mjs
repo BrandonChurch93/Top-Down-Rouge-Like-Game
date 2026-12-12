@@ -2979,14 +2979,26 @@ try {
         });
         // Each land as a player reaches it: the arrows bring the focus to its plaque (on the phones the map is
         // moved to it), the plaque is in sight, a tap chooses it, and ENTER takes a press or does not.
+        // THE ARROWS' RULE NOW (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT, (a), as in the map's part
+        // above): the focus moves over the lands, the stops clamp, no wrap. So a land is looked for where the
+        // focus stands before an arrow is pressed for it (the land picked as the map opens is reached by no arrow:
+        // the page's door `placed`), and each land after it by Right. Until Dec 12, 2026 an arrow was pressed
+        // first, the rule withdrawn, under which the first land came round again.
         const PLAQUE = 'menu.map.land.';
         const plaques = (lands.all ?? []).filter((id) => id.startsWith(PLAQUE));
         lands.lands = [];
+        const stands = (id) => at2.run(async ([plaque, land]) => {
+          const g = window.game;
+          await g.draw();
+          const on = g.focus();
+          const here = typeof on === 'string' && on.startsWith(land) ? on === plaque : g.placed(plaque)?.picked === true;
+          return here && g.controls().some((c) => c.id === plaque && c.enabled);
+        }, [id, PLAQUE]);
         for (const id of plaques) {
-          let seen = false;
+          let seen = (await stands(id)) === true;
           for (let n = 0; n < (lands.all ?? []).length && !seen; n++) {
             await at2.page.keyboard.press('ArrowRight');
-            seen = await at2.run(async (plaque) => { const g = window.game; await g.draw(); return g.focus() === plaque && g.controls().some((c) => c.id === plaque && c.enabled); }, id);
+            seen = (await stands(id)) === true;
           }
           const enter = await at2.run(async (plaque) => { const g = window.game; g.pressControl(plaque); await g.draw(); return g.controls().some((c) => c.id === 'menu.map.enter' && c.enabled); }, id);
           lands.lands.push({ code: id.slice(PLAQUE.length), seen, enter: enter === true });
@@ -2996,7 +3008,7 @@ try {
         const opened = (lands.lands ?? []).filter((l) => l.enter).map((l) => l.code);
         const wanted = (lands.lands ?? []).filter((l) => listed.includes(l.code.toLowerCase())).map((l) => l.code);
         say(lands.main === 'main_menu' && lands.map === 'world_map' && wanted.length > 0 && JSON.stringify(opened) === JSON.stringify(wanted) && opened.length < (lands.lands ?? []).length && (lands.lands ?? []).every((l) => l.seen),
-          `${name}: review: MAIN MENU leads a fresh save to Main and LEVEL SELECT to the World Map; every land's plaque comes in sight by the arrows; ENTER takes a press on the lands whose pack is on the list (${wanted.join(', ')}) and on no other: ${JSON.stringify(lands).slice(0, 700)}`);
+          `${name}: review: MAIN MENU leads a fresh save to Main and LEVEL SELECT to the World Map; every land's plaque comes in sight, the land picked as the map opens and each land after it by the arrows; ENTER takes a press on the lands whose pack is on the list (${wanted.join(', ')}) and on no other: ${JSON.stringify(lands).slice(0, 700)}`);
         // The last land that opens, its last level: START opens the Loadout, RIDE OUT rides that level.
         const last = opened[opened.length - 1] ?? null;
         const rode = last === null ? { fault: 'no land opens' } : await at2.run(async (code) => {
