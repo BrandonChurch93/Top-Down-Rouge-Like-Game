@@ -1,5 +1,36 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 8:01 PM MT: e-hunt-renew OF THE LOOK SAMPLE'S LIST (O2559): A MARK OF THE WILD HUNT LAID AGAIN WHILE THE OLD ONE FADES, EVERY TICK, one leaf; the jump is seen and measured, and a second thing with it. No take, nothing of the game moved
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+WHAT IS MADE (assets-src/fx-hunt: renew_strip.py; RECIPE.md, its last section; proof/renew-phoneUpright-4615030c.measures.json):
+- `assets-src/fx-hunt/proof/Dusk Knight - A mark of the Wild Hunt laid again while the old one fades, every tick from 5822, with and without, Borderland Keep level 2, the upright phone, the page of 4615030c - main c8fa7029 - 5026x2155.jpg` (2,794,764 B): twelve ticks (the old mark's last six, the new one's first six) at the window's own size; the zone at 2 times not smoothed, with the mark and without; where the two differ.
+- THE RIDE: CAP's ride of the Hunt on Borderland Keep level 2, the upright phone (the real rules, the riders' own rider with the Hunt as his starter, kept alive, seed 20261202; NOT stored). Of its 105 marks 40 were laid again at once, ONE of them while the old one was in its fade and inside the view (tick 5828, the old one with 14 of its 30 fading ticks left). The computer's ride holds none. THE STILLS: the dev page playing that replay as recorded, clean tree of 4615030c over main c8fa7029; 26 stills by the jobs' own count, least free 2,810 MB while they were made.
+
+MEASURED on the stills by the script (the ring = the pixels within BAND of its stated radius in which a still differs from its twin; every tick's cut differs from its twin, no two cuts with the mark are equal, the least pair by 51,579 px; no stand-in; one ride):
+- THE JUMP: the middle move of a pixel of the ring over the old mark's six ticks 31, 29, 27, 26, 23, 20 of 255 (hunt.ts states 63, 60, 57, 53, 50, 47 of 100 of the cap); on tick 5828, laid again, 45; then 48, 49, 49, 49, 50. From 20 to 45 in one tick: 2.25 times; stated 2.14 times. No own pixel of the ring moved by more than the cap of 255.
+- THE PLACE, against the place the scan states for the still's own tick: +2.0 to +7.7 px across, -3.5 to +3.2 px down (0 wanted). Against the place of the STEP BEFORE (the foe's walk on the screen in one step, from the scan, taken back): -0.5 to +0.1 px across and -1.1 to +0.1 px down on eleven ticks (-0.2 to +0.1 on the ten where more than one arc is read); ON THE TICK IT IS LAID AGAIN +3.4 px across and +5.6 px down.
+- So, MEASURED: a still of this page shows the PLACES of the step before its tick, and the paint's strength of its own tick; and a mark on its first tick stands at its place of that tick, one step of its foe's walk ahead of him (3.4 and 5.6 px here), for that one tick. WHY is UNKNOWN: the drawing between two steps is not my folder's; whether the game's own loop does the same I have not read.
+
+HOW THE RING IS READ (a pick, with its reason): the twin takes ALL the Hunt's paint away and a renewal is laid by a dive whose falcon and sparks cross the ring. My first reading (the whole band) said a middle move of 57 on the old mark's fifth tick: the falcon, not the ring. The ring's own pixels of a tick are those of the band further than two bands from every pixel that differs in the two rims beside the band (renew_strip.py l.62, l.64); a paint wholly inside the band would not be caught, the leaf says so.
+
+WHAT THIS SAYS OF CAP'S LEAF (7:46 PM, below): its places are against the scan's place of the still's own tick, as that leaf says; where the camera moved in that step (the upright phone's snare on tick 13493: -7.0 px across) the figure is the camera's one step by my reading, NOT measured there. Nothing of that leaf is rewritten.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number), as the leaf says: (1) flicker or pop: the ring from faint to full in one tick, on the tick of the dive's hit and the foe's white flash (a fresh eye takes it for the hit, by my eye); (2) flicker or pop: the ring one step of the foe's walk off him on that one tick; (3) empty area: the old ring in its fade hardly found at the window's own size.
+
+PICKS (rule 24 (1), inside my piece):
+- NO CURE OF THE JUMP: my pick of Dec 10 stands. Reason: the jump says the truth (the mark is renewed); a painter holds no state of the old ring's strength; it is to be judged in motion after the look sample.
+- THE SECOND THING goes to the lead with fx136, my pick: nothing (one tick, a few px; not my folder's).
+- ONE WINDOW. Reason: the only renewal in a fade that either ride of 14,000 steps holds is on the upright phone; I type no other seed than 20261202.
+
+THE DISK: 2,884 MB free before, 3,073 MB after I removed by hand (fx119 Q1) the two still folders of this leaf under `out/work/renew` (made anew by the RECIPE's step 3). No fetch, no API call. Takes: 0 new, 41 kept. Working minutes: 12,419.
+
+THE KEEPER'S ASK OF 7:57 PM (three of my test files run alone on a tree whose src and tests are plain main c8fa7029 with my assets laid: trail-ends, stone-reads, hatchets): next, by the prober's rules; answered to the keeper when run.
+
+NOT DONE: a film; the other three windows; the same on the game's own loop.
+
 ## Dec 11, 2026, 7:46 PM MT: CAP OF THE LOOK SAMPLE'S LIST (O2558, O2589): THE WILD HUNT'S MARK AND THE WAITING SNARE AT THE PLAN'S CAP, in a crowd, inside a danger mark, on the palest paving, one leaf. No take, nothing of the game moved
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

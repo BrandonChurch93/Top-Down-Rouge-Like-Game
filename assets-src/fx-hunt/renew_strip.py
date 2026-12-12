@@ -26,13 +26,19 @@ until now. This script shows it tick by tick as the game draws it and MEASURES t
       the twin alone muted; the knight stands where the scan puts him (one ride); every tick's cut WITH differs
       from its twin, and no two cuts WITH of the strip are equal pixel for pixel.
       MEASURED on each still (the ring = the pixels within BAND of the ring's stated radius about the stated
-      place in which the still differs from its twin; read from the drawn picture, not from the state): its
-      pixels; the greatest and the MIDDLE (median) move of a pixel, of 255; the ring's distance from the stated
-      place at the mean against the stated radius (0 wanted). THE JUMP: the middle move on T against T-1, beside
+      place in which the still differs from its twin; read from the drawn picture, not from the state). The twin
+      takes ALL the Hunt's paint away, and a renewal is laid by a dive whose falcon and sparks cross the ring; so
+      on every tick the ring is measured on its OWN pixels: those of the band further than REACH bands from every
+      pixel that differs in the two rims beside the band (out to RIMS bands from the stated radius), where a
+      paint that crosses the band shows; it dies if a tick holds fewer than LEAST of them. A paint lying wholly
+      inside the band would not be caught: said on the leaf. On those pixels: its
+      pixels; the greatest and the MIDDLE (median) move of a pixel, of 255; THE PLACE: the middle of the circle
+      of the stated radius nearest those pixels (least squares) against the stated place (0 wanted), and
+      against the place of the step before (the foe's walk on the screen in one step, from the scan, taken back). THE JUMP: the middle move on T against T-1, beside
       what hunt.ts states for those ticks (the formula of `huntMark` retyped below, its share read by name).
 
 No number of the game is typed here: the cap is read by name from src/data/settings.json, the mark's picks from
-src/world/effects/hunt.ts; SAME, BEFORE, AFTER, CUT, TIMES are this sheet's own frame, the others cap_states.py's.
+src/world/effects/hunt.ts; SAME, BEFORE, AFTER, RIMS, REACH, LEAST, CUT, TIMES are this sheet's own frame, the others cap_states.py's.
 """
 import argparse
 import json
@@ -41,7 +47,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -53,6 +59,10 @@ SAME = 0.3      # PICK, lengths: the new circle stands this near the old one's l
 BEFORE = 6      # PICK, ticks of the old mark shown
 AFTER = 6       # PICK, ticks of the new mark shown
 CUT = 240       # PICK, px: the cell at the window's own size
+RIMS = 2.0      # PICK: the two rims beside the ring's band, out to this many BANDs from the stated radius: a paint that crosses the band shows in them
+ARCS = ['right', 'below', 'left', 'above']   # the arcs' middles on the four straight ways (the screen's y runs down)
+REACH = 2.0     # PICK: a pixel of the band is the ring's own if it stands further than this many BANDs from every pixel that differs in the rims
+LEAST = 200     # PICK, px: a tick with fewer own pixels of the ring is not measured (the script stops)
 TIMES = 2       # the zone drawn that many times the window's size, not smoothed
 HUNT = 'the_wild_hunt'
 
@@ -88,10 +98,11 @@ def pick(path, out):
             fade = round((old['until'] - old['from'] + 1) * fade_share)
             left = old['until'] - (t - 1) + 1
             ticks = list(range(t - BEFORE, t + AFTER))
-            if left > fade or any(q not in steps or (q < t and q not in A) or (q >= t and q not in B) for q in ticks):
+            if left > fade or t - BEFORE - 1 not in A or t - BEFORE - 1 not in steps or any(q not in steps or (q < t and q not in A) or (q >= t and q not in B) for q in ticks):
                 continue
-            rows = [(q, (A if q < t else B)[q], steps[q]) for q in ticks]
-            if any(abs(sh['x'] - l['view']['x']) > l['view']['w'] / 2 - C.EDGE or abs(sh['y'] - l['view']['y']) > l['view']['h'] / 2 - C.EDGE for _, sh, l in rows):
+            # with each tick, the place and the view of the step before (the old mark's where the new one is on its first tick: one foe)
+            rows = [(q, (A if q < t else B)[q], steps[q], (A if q - 1 < t else B)[q - 1], steps[q - 1]) for q in ticks]
+            if any(abs(sh['x'] - l['view']['x']) > l['view']['w'] / 2 - C.EDGE or abs(sh['y'] - l['view']['y']) > l['view']['h'] / 2 - C.EDGE for _, sh, l, _, _ in rows):
                 continue
             found.append((left, t, a, b, fade, rows))
     renewals = sum(1 for b, B in marks.items() for a, A in marks.items() if a != b and max(A) == min(B) - 1 and A[max(A)]['until'] > max(A)
@@ -103,7 +114,8 @@ def pick(path, out):
     moments = [{'weapon': HUNT, 'level': s['level'], 'window': s['window'], 'seed': s['seed'], 'scan': str(path), 'replay': str(path).replace('.scan.json', '.json'), 'tick': q, 'step': l['step'], 'laidAgainOnTick': t,
                 'which': 'old' if q < t else 'new', 'shape': {'id': sh['id'], 'x': sh['x'], 'y': sh['y'], 'r': sh['r'], 'from': sh['from'], 'until': sh['until']}, 'drawnRadiusL': sh['r'] * over,
                 'fadeTicks': fade, 'statedShareOfTheCap': round(stated_share(sh, q, fade), 4), 'view': l['view'], 'knight': {'x': l['x'], 'y': l['y']}, 'bodiesNear': len(sh['gaps']), 'dangerMarksOverIt': [m['attack'] for m in sh['marks']],
-                'under': sh['under']} for q, sh, l in rows]
+                'under': sh['under'],
+                'oneStepOnTheScreenL': [(sh['x'] - psh['x']) - (l['view']['x'] - pl['view']['x']), (sh['y'] - psh['y']) - (l['view']['y'] - pl['view']['y'])]} for q, sh, l, psh, pl in rows]
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps({'marksOfTheRide': len(marks), 'laidAgainAtOnce': renewals, 'ofThemWithTheOldInItsFadeAndInView': len(found), 'moments': moments}, indent=1) + '\n')
     print(f'{s["level"]} {s["window"]}: {len(marks)} marks, {renewals} laid again at once, {len(found)} with the old one in its fade; taken: tick {t}, old {a} ({left} of {fade} ticks left), new {b}')
@@ -175,8 +187,32 @@ def sheet(a):
         other = int(((d > 0) & (dist <= zone) & ~band).sum())
         if not dz.any():
             S.die(f'tick {m["tick"]}: the still with the mark equals its twin pixel for pixel on the ring')
-        moved = dz[dz > 0]
-        strong = dist[dz > C.SEEN] if (dz > C.SEEN).any() else dist[dz > 0]
+        # THE RING'S OWN PIXELS of a tick: those of the band further than REACH bands (by rows and columns) from every pixel that differs in the two rims beside
+        # the band (out to RIMS bands from the stated radius): another paint of the weapon that crosses the band (its dive, its arrow, its spark) shows in them
+        rims = (np.abs(dist - rad) > C.BAND * k) & (np.abs(dist - rad) <= RIMS * C.BAND * k) & (d > 0)
+        reach = int(math.ceil(REACH * C.BAND * k))
+        x0, y0, x1, y1 = max(0, math.floor(gx - zone) - reach - 2), max(0, math.floor(gy - zone) - reach - 2), min(w, math.ceil(gx + zone) + reach + 2), min(h, math.ceil(gy + zone) + reach + 2)
+        spread = np.zeros(rims.shape, bool)
+        spread[y0:y1, x0:x1] = np.asarray(Image.fromarray((rims[y0:y1, x0:x1] * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2 * reach + 1))) > 0
+        own = band & ~spread
+        moved = dz[own & (dz > 0)]
+        if moved.size < LEAST:
+            S.die(f'tick {m["tick"]}: {moved.size} px of the ring stand clear of the weapon\'s other paint, under {LEAST}')
+        pick_px = own & (dz > C.SEEN) if (own & (dz > C.SEEN)).any() else own & (dz > 0)
+        strong = dist[pick_px]
+        # THE PLACE: the middle of the circle of the STATED radius that lies nearest those pixels (least squares, from the stated place), against the stated place
+        py, px = np.nonzero(pick_px)
+        px, py = px + 0.5, py + 0.5
+        cx, cy = gx, gy
+        for _ in range(20):
+            ex, ey = px - cx, py - cy
+            el = np.hypot(ex, ey)
+            res = el - rad
+            jac = np.stack([-ex / el, -ey / el], axis=1)
+            step = np.linalg.lstsq(jac, -res, rcond=None)[0]
+            cx, cy = cx + step[0], cy + step[1]
+        ways = sorted({int(round(math.atan2(y - gy, x - gx) / (math.pi / 2))) % 4 for x, y in zip(px[::7].tolist(), py[::7].tolist())})
+        dz = np.where(own, dz, np.where(dz > 0, 1, 0))   # for the picture of what differs: the ring's own pixels as they moved, the band's others as grey
         cut = (round(gx) - CUT // 2, round(gy) - CUT // 2, round(gx) - CUT // 2 + CUT, round(gy) - CUT // 2 + CUT)
         near = (math.floor(gx - zone) - 4, math.floor(gy - zone) - 4, math.ceil(gx + zone) + 4, math.ceil(gy + zone) + 4)
         for c in (cut, near):
@@ -185,9 +221,13 @@ def sheet(a):
         diff = np.where(dz[near[1]:near[3], near[0]:near[2], None] > C.SEEN, 255, np.where(dz[near[1]:near[3], near[0]:near[2], None] > 0, 110, 0)).astype(np.uint8).repeat(3, axis=2)
         shown[m['tick']] = (wi, wo, cut, near, diff)
         cells.append({'tick': m['tick'], 'which': m['which'], 'markId': m['shape']['id'], 'statedShareOfTheCap': m['statedShareOfTheCap'], 'bodiesNear': m['bodiesNear'], 'dangerMarksOverIt': m['dangerMarksOverIt'],
-                      'statedPlacePx': [round(gx, 1), round(gy, 1)], 'ringRadiusStatedPx': round(rad, 1), 'ringRadiusMeanPx': round(float(strong.mean()), 1), 'pxPerL': k,
-                      'pxThatDiffer': int(moved.size), 'pxChangedMoreThanSEEN': int((dz > C.SEEN).sum()), 'greatestChangeOf255': int(moved.max()), 'middleChangeOf255': float(np.median(moved)), 'meanChangeOf255': round(float(moved.mean()), 1),
-                      'pxOverTheCapTimes255': int((dz > cap * 255 + 1.0).sum()), 'pxThatDifferInTheZoneOffTheRing': other, 'sha256': {'with': st['sha256'], 'without': facts['without']['sha256']}})
+                      'statedPlacePx': [round(gx, 1), round(gy, 1)], 'ringRadiusStatedPx': round(rad, 1), 'pxPerL': k,
+                      'pxThatDifferOnTheWholeBand': int((dz > 0).sum()), 'pxThatDifferInTheRimsBesideTheBand': int(rims.sum()),
+                      'pxThatDiffer': int(moved.size), 'pxChangedMoreThanSEEN': int((own & (dz > C.SEEN)).sum()), 'greatestChangeOf255': int(moved.max()), 'middleChangeOf255': float(np.median(moved)), 'meanChangeOf255': round(float(moved.mean()), 1),
+                      'ringRadiusMeanPx': round(float(strong.mean()), 1), 'middleFittedFromTheStatedPlacePx': [round(float(cx - gx), 1), round(float(cy - gy), 1)], 'arcsRead': [ARCS[i] for i in ways],
+                      'oneStepOfTheFoeOnTheScreenPx': [round(m['oneStepOnTheScreenL'][0] * k, 1), round(m['oneStepOnTheScreenL'][1] * k, 1)],
+                      'middleFittedFromThePlaceOfTheStepBeforePx': [round(float(cx - gx) + m['oneStepOnTheScreenL'][0] * k, 1), round(float(cy - gy) + m['oneStepOnTheScreenL'][1] * k, 1)], 'pxOverTheCapTimes255': int((moved > cap * 255 + 1.0).sum()),
+                      'pxThatDifferInTheZoneOffTheRing': other, 'sha256': {'with': st['sha256'], 'without': facts['without']['sha256']}})
 
     def close(tick, i, which):
         box = shown[tick][2 if which == 'cut' else 3]
@@ -201,14 +241,15 @@ def sheet(a):
     by = {c['tick']: c for c in cells}
     last_old, first_new = by[t0 - 1], by[t0]
     full = [c['middleChangeOf255'] for c in cells if c['which'] == 'new']
+    rest = [c for c in cells if c['tick'] != t0]
     made = R.made_when(head_sha)
     word = lambda c: ('THE OLD MARK' if c['which'] == 'old' else 'THE NEW MARK') + f', tick {c["tick"]}' + (': LAID AGAIN' if c['tick'] == t0 else '')   # noqa: E731
-    note = lambda c: (f'stated {c["statedShareOfTheCap"] * 100:.0f} of 100 of the cap; MEASURED on the ring: {c["pxThatDiffer"]} px differ, the middle move {c["middleChangeOf255"]:g}, the greatest {c["greatestChangeOf255"]} of 255; '   # noqa: E731
-                      f'the ring {c["ringRadiusMeanPx"] - c["ringRadiusStatedPx"]:+.1f} px from its stated radius (0 wanted)')
+    note = lambda c: (f'stated {c["statedShareOfTheCap"] * 100:.0f} of 100 of the cap; MEASURED on the ring\'s own {c["pxThatDiffer"]} px: the middle move {c["middleChangeOf255"]:g}, the greatest {c["greatestChangeOf255"]} of 255; '   # noqa: E731
+                      f'the ring\'s middle {c["middleFittedFromTheStatedPlacePx"][0]:+.1f} px across, {c["middleFittedFromTheStatedPlacePx"][1]:+.1f} px down from the stated place (0 wanted), {c["middleFittedFromThePlaceOfTheStepBeforePx"][0]:+.1f} and {c["middleFittedFromThePlaceOfTheStepBeforePx"][1]:+.1f} from the place of the step before; read on the arcs {", ".join(c["arcsRead"])}')
     rows = [(f'WHAT A PLAYER SEES, the window\'s own size (100 percent), {CUT}x{CUT} px about the place the rules state, every tick. THE GAME AS IT IS.', [(word(by[t]), close(t, 0, 'cut')) for t in ticks]),
             (f'THE ZONE, {TIMES} times the window\'s size, NOT smoothed. WITH the mark.', [(note(by[t]), close(t, 0, 'near')) for t in ticks]),
             ('THE SAME, WITHOUT (the dev page paints the Hunt\'s shapes by nothing).', [(f'tick {t}', close(t, 1, 'near')) for t in ticks]),
-            (f'WHERE THE TWO DIFFER on the ring, {TIMES} times: white = changed by more than {C.SEEN} of 255, grey = changed by less, black = equal (or off the ring).',
+            (f'WHERE THE TWO DIFFER on the ring, {TIMES} times: white = the ring\'s own pixels changed by more than {C.SEEN} of 255, grey = changed by less, or a pixel of the band NOT counted as the ring\'s own; black = equal (or off the band).',
              [(f'tick {t}; {by[t]["pxThatDifferInTheZoneOffTheRing"]} px more differ in the zone off the ring (the weapon\'s other paint)', np.repeat(np.repeat(shown[t][4], TIMES, axis=0), TIMES, axis=1)) for t in ticks])]
     m0 = moments[0]
     head = [
@@ -217,13 +258,18 @@ def sheet(a):
         f'{C.LEVELS.get(m0["level"], m0["level"])}, {C.WINDOWS[win]}; the ride: the real rules, the riders\' own rider with the Hunt as his starter, kept alive by the contract\'s switch of a test, seed {m0["seed"]}; NOT a stored ride. '
         f'Of its {book["marksOfTheRide"]} marks {book["laidAgainAtOnce"]} were laid again at once and {book["ofThemWithTheOldInItsFadeAndInView"]} of those while the old one was in its fade and inside the view. '
         f'The stills: the effects\' dev page playing that replay as recorded, of {head_sha[:8]} over main {a.main[:8]} (made {made}); the twin is the same tick with the Hunt\'s shapes painted by nothing. Stills, no film; the other three windows are NOT on this leaf.',
-        f'MEASURED on the stills themselves (the ring = the pixels within {C.BAND:g} L of its stated radius in which the still differs from its twin; read back from the drawn picture, not from the state). THE JUMP: on tick {t0 - 1} (the old mark\'s last) the middle move of a pixel of the ring is '
+        f'MEASURED on the stills themselves (the ring = the pixels within {C.BAND:g} L of its stated radius in which the still differs from its twin; read back from the drawn picture, not from the state). The twin takes ALL the Hunt\'s paint away, and a falcon\'s dive and its sparks cross the ring here; '
+        f'so on every tick the ring is measured on its OWN pixels: those of the band further than {REACH:g} bands from every pixel that differs in the two rims beside the band (out to {RIMS:g} bands from the stated radius), where a paint that crosses the band shows (one lying wholly inside the band would not be caught). THE JUMP: on tick {t0 - 1} (the old mark\'s last) the middle move of a pixel of the ring is '
         f'{last_old["middleChangeOf255"]:g} of 255 and the greatest {last_old["greatestChangeOf255"]}; on tick {t0} (laid again) {first_new["middleChangeOf255"]:g} and {first_new["greatestChangeOf255"]}: '
         f'{first_new["middleChangeOf255"] / last_old["middleChangeOf255"]:.2f} times at the middle in ONE tick; hunt.ts states {last_old["statedShareOfTheCap"] * 100:.0f} of 100 of the cap for the one and {first_new["statedShareOfTheCap"] * 100:.0f} for the other '
         f'({first_new["statedShareOfTheCap"] / last_old["statedShareOfTheCap"]:.2f} times). The middle move over the new mark\'s {AFTER} ticks: {min(full):g} to {max(full):g}; over the old mark\'s {BEFORE}: '
         + ', '.join(f'{c["middleChangeOf255"]:g}' for c in cells if c['which'] == 'old') + f' (stated {", ".join(f"{c["statedShareOfTheCap"] * 100:.0f}" for c in cells if c["which"] == "old")} of 100). '
-        f'The ring stands {min(c["ringRadiusMeanPx"] - c["ringRadiusStatedPx"] for c in cells):+.1f} to {max(c["ringRadiusMeanPx"] - c["ringRadiusStatedPx"] for c in cells):+.1f} px from its stated radius (0 wanted). '
-        f'No pixel moved by more than the cap of 255 ({sum(c["pxOverTheCapTimes255"] for c in cells)}; 0 wanted). Every tick\'s cut with the mark differs from its twin; no two cuts with the mark are equal (the least pair by {least} px).',
+        f'THE PLACE (the middle of the circle of the stated radius nearest the ring\'s own pixels, against the stated place; 0 wanted): {min(c["middleFittedFromTheStatedPlacePx"][0] for c in cells):+.1f} to {max(c["middleFittedFromTheStatedPlacePx"][0] for c in cells):+.1f} px across, '
+        f'{min(c["middleFittedFromTheStatedPlacePx"][1] for c in cells):+.1f} to {max(c["middleFittedFromTheStatedPlacePx"][1] for c in cells):+.1f} px down against the place the scan states for the still\'s own tick. Against the place of the STEP BEFORE (the foe\'s walk on the screen in one step taken back, from the scan), '
+        f'on the {len(rest)} ticks but the one it is laid again: {min(c["middleFittedFromThePlaceOfTheStepBeforePx"][0] for c in rest):+.1f} to {max(c["middleFittedFromThePlaceOfTheStepBeforePx"][0] for c in rest):+.1f} px across, {min(c["middleFittedFromThePlaceOfTheStepBeforePx"][1] for c in rest):+.1f} to {max(c["middleFittedFromThePlaceOfTheStepBeforePx"][1] for c in rest):+.1f} px down; '
+        f'ON THE TICK IT IS LAID AGAIN ({t0}): {first_new["middleFittedFromThePlaceOfTheStepBeforePx"][0]:+.1f} px across, {first_new["middleFittedFromThePlaceOfTheStepBeforePx"][1]:+.1f} px down. '
+        'So a still of this page shows the PLACES of the step before its tick and the paint\'s strength of its own tick, and a mark on its first tick stands at its place of that tick, one step of its foe\'s walk ahead of him, for that one tick; why is UNKNOWN here (the drawing between two steps is not this folder\'s). Where one arc alone is read, the way along that arc is weakly held. '
+        f'Own pixels of the ring moved by more than the cap of 255: {sum(c["pxOverTheCapTimes255"] for c in cells)} (0 wanted). Every tick\'s cut with the mark differs from its twin; no two cuts with the mark are equal (the least pair by {least} px).',
         S.LINE, R.GUARD]
     title = 'DUSK KNIGHT. A MARK OF THE WILD HUNT LAID AGAIN WHILE THE OLD ONE FADES, EVERY TICK. a working look, the game as it is (O2559)'
     if ImageDraw.Draw(Image.new('RGB', (8, 8))).textlength(title, font=S.label_font(21, True)) > C.im_width(rows) - 44:
@@ -232,7 +278,7 @@ def sheet(a):
     S.OUT = folder / 'leaves' if a.look else HERE / 'proof'
     S.OUT.mkdir(parents=True, exist_ok=True)
     name, size = S.save(im, f'Dusk Knight - A mark of the Wild Hunt laid again while the old one fades, every tick from {ticks[0]}, with and without, {C.LEVELS.get(m0["level"], m0["level"]).split(" (")[0]}, {C.WINDOWS[win]}, the page of {head_sha[:8]} - main {a.main[:8]}')
-    out = {'main': a.main, 'page': head_sha, 'made': made, 'cap': cap, 'picks': {'SAME': SAME, 'BEFORE': BEFORE, 'AFTER': AFTER, 'CUT': CUT, 'TIMES': TIMES, 'ZONE': C.ZONE[HUNT], 'BAND': C.BAND, 'SEEN': C.SEEN, 'EDGE': C.EDGE},
+    out = {'main': a.main, 'page': head_sha, 'made': made, 'cap': cap, 'picks': {'RIMS': RIMS, 'REACH': REACH, 'LEAST': LEAST, 'SAME': SAME, 'BEFORE': BEFORE, 'AFTER': AFTER, 'CUT': CUT, 'TIMES': TIMES, 'ZONE': C.ZONE[HUNT], 'BAND': C.BAND, 'SEEN': C.SEEN, 'EDGE': C.EDGE},
            'ride': {k: book[k] for k in ('marksOfTheRide', 'laidAgainAtOnce', 'ofThemWithTheOldInItsFadeAndInView')}, 'moments': moments, 'cells': cells, 'leastPxBetweenTwoCutsWith': least, 'leaf': {'file': name, 'bytes': size}, 'faults': a.faults}
     if not a.look:
         path = S.OUT / f'renew-{win}-{head_sha[:8]}.measures.json'
@@ -240,7 +286,7 @@ def sheet(a):
             S.die(f'{path} stands: a record of a leaf is not written over')
         path.write_text(json.dumps(out, indent=1) + '\n')
     for c in cells:
-        print(c['tick'], c['which'], c['statedShareOfTheCap'], c['pxThatDiffer'], c['middleChangeOf255'], c['greatestChangeOf255'], c['meanChangeOf255'], round(c['ringRadiusMeanPx'] - c['ringRadiusStatedPx'], 1), c['pxThatDifferInTheZoneOffTheRing'], c['bodiesNear'], c['dangerMarksOverIt'])
+        print(c['tick'], c['which'], c['pxThatDifferOnTheWholeBand'], c['pxThatDifferInTheRimsBesideTheBand'], c['statedShareOfTheCap'], c['pxThatDiffer'], c['middleChangeOf255'], c['greatestChangeOf255'], c['meanChangeOf255'], c['middleFittedFromTheStatedPlacePx'], c['middleFittedFromThePlaceOfTheStepBeforePx'], c['arcsRead'], c['pxThatDifferInTheZoneOffTheRing'], c['bodiesNear'], c['dangerMarksOverIt'])
     print(json.dumps(out['leaf']))
 
 
