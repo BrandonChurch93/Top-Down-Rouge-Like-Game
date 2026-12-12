@@ -1,3 +1,170 @@
+## Dec 12, 2026, 1:33 PM MT: THE SAFETY WHEN THE REWARDS CLOSE, ON THE REAL LOOP (exact-rules J24 with B5, D8, F1; my own next row, rule 24 (6), named to the prober and the keeper at 10:28 AM). TESTS ALONE, NO SRC. NO FAULT OF THE GAME IN MY PIECE.
+
+WHY THIS PIECE. Out of rows, and with no piece in hand at the prober's census of 10:26 AM, I took the next of
+my unit by my own pick. GAME-PLAN-exact-rules.md l.230, J24, "Chained chest and hand": "A chest and card were
+queued with danger close by | Collect, resolve the hand and resume; then pause and unpause | No live frame and
+no new safety between chest and card. One new 0.4 s safety window starts on the first live frame after the
+hand. Pause itself adds no fresh safety." With it l.29, B5 ("make the rider safe from damage for
+`overlay_safety_s`. The window runs only during live play. Do not add time for each overlay in the chain or
+shorten a longer safety window already earned. Pause alone gives no safety (`LR60`)"), l.61, D8, and l.79, F1.
+The rule was held on stages alone: tests/sim/rider/hurt.test.ts (the rider's own door on a made state),
+tests/sim/field/loop.test.ts and the loop's tests/sim/loop/gate.test.ts (the order and the one call, among
+stubs). No ride of the real loop held that a knight in a crowd is in fact not hurt when his hand closes, that
+a reward behind a reward opens with no tick between, or that Pause gives him nothing.
+
+### THE HEAD: agent/rider-reward-safety over 1abff4f7886b1b89182f6be0ee59ce946006566d (rf108's head; e6621f0fdf6f2c4562263d43346b18fddb1ead77 + 3), ONE NEW PATH
+7b314557330df7abc2893664b20a80081a47cf6a (parent 1abff4f7, tree fd354f7d2184bd5e6017f0eac32aeffdb193d5dc): A tests/sim/rider/reward-safety-ride.test.ts, +587 (blob bf772b6c), 32 tests.
+Pushed on the prober's GO between 1:32:54 and 1:33:01 PM MT; origin reads refs/heads/agent/rider-reward-safety at
+that sha by ls-remote (MEASURED). It takes the place of 1abff4f7 on the lead's list of the ninth by his word of
+11:38 AM, and is a head over e6621f0f, not over 02dfdff035c829feb1a1b9021385ca3a125d15e6.
+MANIFEST not moved; no stored ride moved; no src, no data. The file is new and reads nothing of the three
+commits under it (STATED: it loads src/data/index, src/sim/index, src/sim/rider/index, tests/sound/arms,
+tests/sim/integration/bed and ./ride-limit, all as in e6621f0f); it stands on 1abff4f7 because my narrow tree
+stood there, and I did not move the tree for it. NOT RIDDEN over e6621f0f alone, nor over 02dfdff0.
+
+THE KNIGHTS, on the bed's level (LA1.1), each of the bed's two seeds, every module the real one:
+- THE FIGHTER: rides at the nearest body from his first step (AtRider of tests/sound/arms.ts), answers every
+  reward as the bed's riders do, and is kept alive by the start's own switch (RunStart.keptAlive, contract 3,
+  R11: a hit lands, is counted and starts its timers as ever; his health never falls under 1). So he rides the
+  whole level in the crowd. Ridden at the data's own start of the view and at a view of 1 BY NAME (ZOOM_NONE):
+  4 whole rides, about 60 s each.
+- THE PAUSER: the fighter at the data's own start who also pauses, in three calls of his own (Pause, a call
+  with nothing, Resume with his steer), before every tick the fighter was hit on and right after each reward
+  that closed onto live play: 2 whole rides.
+- THREE CONTROLS, each a module set built in the file from the real ones, each ridden till it tells:
+  the rider's answer to the loop's call taken out (9); a Resume that gives the window (10); the window given
+  at every closing, onto another reward too (11). 6 short rides.
+
+| clause | the plan's words | what is held |
+|---|---|---|
+| (1) | J24's given, "with danger close by" | the ride ended with its run; rewards closed onto live play; hits reached him inside the windows, and some were turned by the window ALONE (past the safety and the contact interval that stood before, while nothing else had moved his safety). Red with none: it says so rather than hold nothing |
+| (2) | B5, "Do not add time for each overlay in the chain or shorten a longer safety window already earned"; J24, "One new 0.4 s safety window" | after the call that closed the last reward his safety stands at the later of the one that stood and the reward's tick plus overlay_safety_s; at every closing of every ride |
+| (3) | B5, "safe from damage"; systems l.107, "he cannot be hurt" | on no world tick inside the window does a hit land, is one told (riderHit), is one counted taken or does his health fall; the first live tick is inside it |
+| (4) | B5, "The window runs only during live play" | no call that ran no world tick (under an open reward, at its closing onto another) moves the world's clock or his safety: a window that stood when a reward opened is as long after it |
+| (5) | J24, "No live frame and no new safety between chest and card"; D8; F1 | the call that closes a reward onto another runs no world tick and moves neither his safety nor his health |
+| (6) | J24, "Pause itself adds no fresh safety"; B5, LR60 | the pauser paused at every tick asked; no call under Pause runs the world or moves his safety, his health or his counts |
+| (7) | J24, "then pause and unpause" | the pauser's ride is the fighter's at every world tick: place, speed, health, safety, contact interval, counts, bodies, open reward |
+| (8) | (existence) | the two rides at a view of 1, which no row of the data moves, meet a reward behind a reward, a longer safety standing at a closing, and a hit landing on the first tick past a window |
+| (9) | control | with the rider's answer taken out a hit lands inside a window; till that tick the ride is the fighter's in all but the safety; on that tick the fighter turned a hit and none landed |
+| (10) | control of (6), (7) | a knight whose Resume gives him the window rides apart from the fighter at a call that resumes |
+| (11) | control of (4), (5) | a knight given the window at every closing has his safety moved, with no world tick run, where a reward closes onto another; the readings of (4) and (5) both tell it; on the fighter's ride that same call moved nothing |
+
+### MY PICKS, each with its reason (rule 24 (1))
+1. THE WINDOW'S LAST TICK, AS BUILT (the one PICK mark of the file, at clause (8); exact-rules l.29 and l.230
+   name no last tick). The window is counted from the world's tick the reward stood on, as the safety after a
+   hit is counted from the tick of the hit: no hit lands on a world tick before that tick plus the window, and
+   one can land on that tick itself (it does, on the rides). Read from "the first live frame after the hand"
+   (J24) it would end one tick, a sixtieth of a second, later. I hold what is built. Reason: it is the same
+   reading as safety_after_hit_s and revive_safety_s, so one rule for the three; a tick more would move every
+   stored ride that meets a reward, which is the lead's to order, not mine. To undo: one tick more at
+   src/sim/rider/index.ts l.2658, and clause (8)'s tick with it.
+2. A KNIGHT KEPT ALIVE. Reason: a knight who can fall does not live to a chain. STATED by probe p12: the same
+   fighter not kept alive falls at ticks 1,476 to 4,018 and meets no reward behind a reward. keptAlive is the
+   contract's own switch and changes nothing of how a hit is met, turned, landed or counted. To undo: the two
+   lines of KEPT.
+3. NO CLAUSE ASKS THAT A HAND WAITS BEHIND A CHEST. J24's own case is met at the stored row of the view on one
+   seed and at 0.83 on one seed (STATED, p13 and p15), and at a view of 1 on neither. (5) holds every chain the
+   rides meet, of any kind; (8) asks that the rides at a view of 1 meet one of some kind. Reason: a clause that
+   asked for chest-then-hand would be true at some rows of the view alone, which is how rows O3203 to O3215
+   came to be. The loop opens a chest and a hand behind a closed reward by one and the same lines
+   (src/sim/loop/sim.ts l.305 to l.330, STATED, read).
+4. A REWARD "CLOSES ONTO ANOTHER" where another stands open after the call and either one waited before it or
+   the call ran no world tick; else onto live play. Reason: the cards and the chests may take a waiting reward
+   off its queue unopened (src/sim/cards/index.ts l.124, STATED, read); live play then goes on and the window
+   is owed; and a closing may itself queue a hand.
+5. THE CONTROLS ARE BUILT IN THE FILE, NOT CUT IN THE LOOP. The faults that (4) to (7) would catch are the
+   loop's (it calls rider.rewardsClosed once, when nothing waits, and never after Pause): another owner's file.
+   Reason: no path of another owner touched, a cut included. Each control wraps real modules with the rider's
+   own answer called where it must not be; clause (10) and (11) say what they show.
+6. A NEW FILE, not more clauses in hurt.test.ts or rise-ride.test.ts. Reason: its rig (the watch of every
+   call, the three controls) is its own; the file rides 394 s and would push either of those past the time a
+   single file should take. To undo: none needed.
+7. WHERE THE PAUSER PAUSES: before each tick the fighter was hit on (a fresh safety would turn that hit) and
+   right after each closing (a window runs). Reason: a pause at any other tick could show nothing. (10) shows
+   the placing tells.
+
+### MEASURED (/tmp/rf-main at 1abff4f7886b1b89182f6be0ee59ce946006566d with the file laid untracked; lines md5 29cdeff494e37d61502cce1133c6ac70; no row turned, settings ddd3431b = HEAD's at every end; each ride alone, niced, --fsModuleCache=false; named to the prober before it began)
+| ride | the file's hash | begun | ended | exit | result |
+|---|---|---|---|---|---|
+| r1 | 0eebaab7 (30 tests) | 11:05:21 AM | 11:11:28 AM | 0 | 30 passed, 0 failed, 0 skipped, 365.3 s |
+| r2 | 65e3e2b5 (the control moved last) | 11:12:10 AM | 11:18:19 AM | 0 | 30 passed, 0 failed, 0 skipped, 366.3 s |
+| k01, first round | 65e3e2b5 | 11:18:35 AM | 11:27:04 AM | 1 | 13 red, but (1) GREEN on all four rides: a fault of the watch (below); k02, begun after it, stopped by my hand at 11:27:35 AM and thrown away |
+| r3 | ce3c07af ((1) mended once) | 11:28:13 AM | 11:34:30 AM | 0 | 30 passed, 0 failed, 0 skipped, 373.9 s |
+| k01, second round | ce3c07af | 11:34:49 AM | 11:43:08 AM | 1 | 14 red, but (1) GREEN on two rides of four: the second fault (below); k02, begun after it, stopped by my hand at 11:45:45 AM and thrown away |
+| k01 no window at all | bd74ce5b ((1) mended twice) | 11:46:24 AM | 11:54:44 AM | 1 | 16 red: (1), (2), (3) on four rides; (9), (10) on two |
+| r4 | bd74ce5b | 11:55:07 AM | 12:01:20 PM | 0 | 30 passed, 0 failed, 0 skipped, 371.6 s |
+| k02 the window added onto the standing one | bd74ce5b | 12:01:23 PM | 12:07:32 PM | 1 | 4 red: (2) on four rides |
+| k03 a longer safety shortened | bd74ce5b | 12:07:33 PM | 12:13:41 PM | 1 | 3 red: (2) on three rides |
+| k04 one tick longer | bd74ce5b | 12:13:42 PM | 12:19:52 PM | 1 | 9 red: (1), (2) on four rides; (8) |
+| k05 one tick shorter | bd74ce5b | 12:19:53 PM | 12:26:02 PM | 1 | 14 red: (1), (2), (3) on four rides; (10) on two |
+| k08 the contact interval alone | bd74ce5b | 12:26:02 PM | 12:32:13 PM | 1 | 17 red: (1), (2), (3) on four rides; (8); (9), (10) on two |
+| r5, THE COMMITTED TEXT | bf772b6c (clause (11) added, 32 tests) | 12:33:54 PM | 12:40:30 PM | 0 | 32 passed, 0 failed, 0 skipped, 394.26 s; lowest free 9,911 MB |
+| k01 no window at all | bf772b6c | 12:40:42 PM | 12:50:52 PM | 1 | 18 red: (1), (2), (3) on four rides; (9), (10), (11) on two |
+| k02 the window added onto the standing one | bf772b6c | 12:50:52 PM | 12:57:40 PM | 1 | 6 red: (2) on four rides; (11) on two |
+| k03 a longer safety shortened | bf772b6c | 12:57:40 PM | 1:04:29 PM | 1 | 3 red: (2) on three rides |
+| k04 one tick longer | bf772b6c | 1:04:29 PM | 1:10:51 PM | 1 | 11 red: (1), (2) on four rides; (8); (11) on two |
+| k05 one tick shorter | bf772b6c | 1:10:51 PM | 1:17:15 PM | 1 | 16 red: (1), (2), (3) on four rides; (10), (11) on two |
+| k08 the contact interval alone | bf772b6c | 1:17:16 PM | 1:25:10 PM | 1 | 19 red: (1), (2), (3) on four rides; (8); (9), (10), (11) on two |
+Each cut was one line of src/sim/rider/index.ts (blob 0e78505d, rider.rewardsClosed), laid back by git restore
+--source=HEAD --worktree, its hash read after (0e78505d = HEAD's each time); each rode the whole file. No cut
+stayed green. Nothing of a cut or a probe is committed.
+THE SCOPED tsc (NARROW: the repo's tsconfig, this one file and all it loads, by
+/tmp/o-box/j24/tsconfig.j24.json outside the tree): on the committed text, 1:29:48 PM, exit 0, 479 files
+listed, 290 of them the tree's src/ and tests/, by its log. At the earlier texts I read exit 0 at the time and
+kept no log of it: those readings are STATED.
+
+TWO FAULTS OF MY OWN WATCH, found by the cuts and mended before the commit (each stop by my own hand, my own
+two process groups alone, the cut laid back and its hash read; said to the prober at once):
+- on the text 65e3e2b5 cut k01 (no window at all) left clause (1) GREEN on all four rides: it counted as
+  "turned by the window alone" hits that a landed hit's own timers had turned. Mended: the count ends at the
+  first hit that lands inside.
+- on the next text, ce3c07af, cut k01 still left (1) green on two rides of four: there the weapons' shield turns a hit
+  into nothing inside the window, which starts the hit's timers and is counted as no landed hit (the lead's
+  ruling of Dec 10, row O2720). Mended: a hit is the window's only while his safety stands at the window's end
+  and nothing else has moved it. On the last text k01 turns (1) red on all four.
+Also: (4) and (5) were shown red by no cut of my file (their faults would be the loop's); clause (11), the
+third control, was added for them and the six cuts were ridden again on that last text.
+
+SHOWN RED BY NO CUT OF src: (6) and (7) (Pause; (10) is their control, in the file), (4) and (5) ((11) is
+theirs). No cut was made in the loop.
+
+### THE PROBES (untracked, the one path tests/sim/rider/zz-rise-probe.test.ts, each out by its whole path, status read; their figures are STATED until a test holds them)
+| probe | rides | begun | ended | exit | what it read |
+|---|---|---|---|---|---|
+| p11 | the bed's turner, LA1.1, both seeds | 10:33 AM | 10:34 AM | 0 | 1 and 3 hands, no chest, no hit inside a window: no danger close |
+| p12 | the fighter, NOT kept alive, both seeds | 10:39 AM | 10:39 AM | 0 | falls at ticks 1,476 to 4,018; 7 and 28 hits turned by a window alone; none lands inside; no chain |
+| p13 | the fighter kept alive, the data's own start, both seeds | 10:40 AM | 10:42 AM | 0 | both clear; 21 hands and 6 chests, one chain hand 19 then hand 20 at tick 19,077; 25 hands and 5 chests, one chain CHEST 1 then hand 10 at tick 7,569; 78 and 85 hits turned by a window alone; none lands inside |
+| p14 | the same at a view of 1; the pauser; the control | 10:44 AM | 10:48 AM | 0 | chains hand 18 then hand 19 at 19,110 and 19,248; a longer safety stood at 6 and 0 closings; 534 pauses, the same ride at all 38,725 world ticks; the control is hit inside a window at ticks 2,687 and 508 |
+| p15 | the same at the rows 0.67 and 0.83, both seeds, and their controls | 10:52 AM | 10:56 AM | 0 | all four clear; no hit lands inside (43, 67, 16, 73 turned by a window alone); 0.67: one chain hand then hand on one seed; 0.83: two chains CHEST then hand on one seed; the other seed none at either row; the control is hit inside a window on all four |
+What the test now holds of these: p13's and p14's rows by clauses (1) to (9). p12 and p15 (the other rows of
+the view) stay STATED: the file rides the stored row and a view of 1, by the lead's rule of Dec 5, 7:56 PM.
+
+### NOT HELD, and said in the file's header
+- The safety after a Rise again whose prompt closed onto a reward (G2): a knight kept alive never falls.
+  rise-ride.test.ts holds the rise with nothing waiting.
+- A chest with a recipe's choice, Redraw, Hold, Reroll and Banish: he answers as the bed does.
+- Pause over an open reward (the loop's tests/sim/loop/gate.test.ts) and Pause's prompts.
+- A reward that closes onto the run's end.
+- That a hand waits behind a CHEST at every row (pick 3).
+
+### NOT RUN
+The whole `npm test`, the whole `tsc --noEmit` and `npm run build`: NOT RUN FOR THE TREE (/tmp/rf-main is on
+narrow lines; the prober's word: the scoped tsc stands in its place). tests/ui/carry.test.ts and
+carried-blanks.test.ts: not run on this seat. No bots ride, no play proof (no order asks one). No ride over
+02dfdff035c829feb1a1b9021385ca3a125d15e6 (not fetched on my seat) nor over e6621f0f without the three
+commits under this head. No cut in src/sim/loop.
+
+### UNKNOWN
+- Whether the vitest gate of the whole list has room for 394 s more in tests/sim/rider (the file's own limit
+  is LEVEL_LIMIT_MS for each test; its longest single test rode about a minute).
+- Whether the window should end one tick later (pick 1): the plan's two lines do not say.
+
+### WHAT A PLAYER SEES (nothing new: no rule moved)
+In a crowd he picks his card and play goes on: for the window's seconds the bodies on him and the shots in the
+air do not hurt him, then they do. If a chest or another hand waited, it opens at once, with nothing moving
+between, and the window comes once, after the last. If he pauses and comes back he gets no window: a body
+that was about to hit him hits him.
+
 ## Dec 12, 2026, 10:02 AM MT: THE RISE IN A BOSS'S FIGHT, ON THE REAL LOOP (exact-rules J10; my own next row, rule 24 (6), named to the lead in rf107). TESTS ALONE, NO SRC. NO FAULT OF THE GAME IN MY PIECE.
 
 WHY THIS PIECE. Out of rows, I took the next of my unit by my own pick (rule 24 (6)) and said so in rf107:
