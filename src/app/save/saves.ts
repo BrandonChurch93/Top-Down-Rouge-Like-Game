@@ -1379,7 +1379,10 @@ export function createSaves(options: SavesOptions): Saves {
     settle(end) {
       const runId = activeRun ?? lastRun;
       if (runId === null) throw new Error('There is no ride to settle.');
-      const paidBefore = account.receipts[runId];
+      // The receipt the account ITSELF holds under the id, and nothing else: the id of a ride taken up is the
+      // store's word (a text and no more), and `account.receipts[runId]` of a name every object carries
+      // (`constructor`, `toString`, `__proto__`) is what the language lays there, which is no receipt.
+      const paidBefore = Object.hasOwn(account.receipts, runId) ? account.receipts[runId] : undefined;
       if (paidBefore !== undefined) return queued(async () => ({ ...(await commitAll()), receipt: paidBefore, paid: false }));
       const draft = copy(account);
       const gold = Math.max(0, Math.min(end.gold, rules.walletMax - draft.gold));
@@ -1388,7 +1391,8 @@ export function createSaves(options: SavesOptions): Saves {
       // not kept, the wallet does not move, and `paid` is false.
       if (refuses()) return Promise.resolve({ saved: false, receipt, paid: false });
       draft.gold += gold;
-      draft.receipts[runId] = receipt;
+      // Laid as the table's own key whatever the id is (a plain `draft.receipts[runId] = receipt` of `__proto__` lays no key).
+      Object.defineProperty(draft.receipts, runId, { value: receipt, enumerable: true, writable: true, configurable: true });
       end.also?.(draft, receipt);
       mustBeAccount(draft);
       account = draft;
