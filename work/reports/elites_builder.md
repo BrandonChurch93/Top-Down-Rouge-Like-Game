@@ -15,6 +15,96 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 143: the sixty-third sweep: 5 of 35 stand, two held (the key of the first hazard when the staff breaks; a shot at a solid that rises between the hand's tick and the body's thought), three change nothing; a row I first read as changing nothing is SET RIGHT, and with it the twenty-third sweep's (Dec 11, 2026, 8:44 PM MT, clock read)
+
+THE SIXTY-THIRD SWEEP. Head: agent/elites-sweep 560c7ccbbab72346649f9a953e4e4e526bf2fa96 (tree f498b446;
+three commits over b00aa64b, the head of the sixty-second: 838b7d7f with the tests of the staff and of the
+spill, df7c8a9f with the test of the rising solid, and this one with a word in the note of the twenty-third
+sweep's fact test, +4 and -1, comment alone; in all one file of tests/sim/enemies/elites:
+sweep-edges.test.ts +146 and -2; no file of src; the cure is not on this line, its head unchanged,
+agent/elites-snap-not-his-red 9f5c899de4d21fc7280a34de56499da49663997f). Pushed and read back by git
+ls-remote. Free disk 6186 MB.
+
+MEASURED on that head (8:42:24 PM to 8:43:15 PM): the fast folder with tests/engine-math.test.ts (real-loop
+and soak files left out) 67 files, 3371 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node
+tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak
+files, the whole npm test, the build, tests/lands.
+
+THE SWEEP. Seed 63, the third set, 8:05:57 PM to 8:24:23 PM, alone: 35 changes (30 of play.ts, 5 of
+cards.ts; the tool had five lines of cards.ts left to draw); 30 caught and 5 stood, none without an end. No
+row called caught took more than twice the folder's time (the longest 47 s), so none was owed a run alone.
+Caught, by operator: a whole statement dropped 13 of 15; the statement after an "if (...)" dropped 5 of 6;
+".push(" to ".unshift(" 1 of 3; a minus dropped 1 of 1; "[0]" to "[1]" 1 of 1; "continue;" to ";" 1 of 1; ":
+false" to ": true" 3 of 3; "break;" to ";" 1 of 1; ": true" to ": false" 3 of 3; "return;" to ";" 1 of 1.
+The four files equal to the kept copies by cmp after it and after each run below, no vitest left.
+
+THE PROBE (576 plays, the nine ways of the sixty-first sweep's probe): the same hashes with each of the five
+changes as without. No play of it breaks a staff, and none raises a solid in a tick.
+
+SET RIGHT, my own reading. I had play.ts l.669 down as changing nothing, by the first probe and by the
+twenty-third sweep's fact, and had the record written so (not committed, not mailed). Both rest on the bed's
+step, which lays nothing between the hand's `tick` and the body's thought. The module's tick does:
+src/sim/enemies/index.ts `move` runs each hand's tick, then the land rules' tick, then the bodies, and the
+land rule of LA4 raises a Sand Ridge's crest there (src/sim/enemies/ridges.ts `tick`, "stopsShots: true"). A
+second probe stepped one tick by hand in that order with a solid that stops shots raised between the two, on
+the six cards that loose a shot (Armillary Ring-Volley, Crossed Hex-Wands, Crystal Hail Fan, Glacial Cleave,
+Sunburst Split-Orb, Tri-Orb Barrage), plain and veteran: with the line all 12 shots end at the solid on that
+tick, without it all 12 fly their whole step past it. So the line is what cuts a shot on the tick a ridge
+rises, and the twenty-third sweep's row on the same line ("Math.min(" with "Math.max(") was wrongly counted
+as changing nothing; the same test catches it (run, not read). Its notes in sweep-edges.test.ts, at the head
+of the file and in its fact test, are set right on this head. No other note of the file rests on the words
+"`tick` has written"; I did not read every earlier row again for the bed's order, so that is UNKNOWN beyond
+those words.
+
+HELD, two (red with each change alone, MEASURED 8:39 PM on the tests of df7c8a9f, which the head differs
+from in that comment alone: 2 failed and 3 passed of the 5 of this sweep each time, the plain card and the
+veteran's; green without):
+- play.ts l.887, `shatter`, "k.hz = -1;" dropped. With his staff broken in its tell the key went on naming
+  the arc of the cancelled tell through the staff's own Recovery; the key is "the id of the first hazard of
+  the attack under way or -1" (src/sim/enemies/frame.ts CardKeys), and the arc "cancels immediately"
+  (ENEMIES-elites.md l.542). The folder's tests reach the line 10 times, the key naming a hazard on each,
+  and none read it after. Held: the key names a standing mark of the tell before the blow, and none from the
+  tick the staff breaks to the card's end. Red: "the key names no hazard: expected 1 to be -1 // Object.is
+  equality".
+- play.ts l.669, `moved`, a sweep's "if (m.walls === true) open = Math.min(open, shotOpen(state, m));"
+  dropped. A solid that stops shots and rises after the hand's tick and before the body's thought: "an
+  already warned Bolt or Ram can only become shorter, never change direction" (ENEMIES-behaviours.md l.564),
+  "plus LA4 Sand Ridges for floor-level shots" (ENEMIES-elites.md l.20). Held on every card that looses a
+  shot, plain and veteran: the ground the shot sweeps on the tick the solid rose ends where its disk first
+  meets it and begins where the tick before ended, and the shot is still live on that tick. The solid's
+  place is made of the shot's own step and width; no size is typed. Red, the line dropped and "Math.max("
+  alike: "Crossed Hex-Wands, Elder Briar Witch: the shot's ground of the tick the solid rose ends at it:
+  expected 0.4 to be close to 0.33333333333333337". On the folder's other tests the line shortens what is
+  open on none of 238,249 reaches (the test of a ridge that rises while a shot flies among them,
+  walls.test.ts: it raises its ridge after the thought).
+
+CHANGE NOTHING, three, each STATED by reading and by a probe (no test but the one fact named):
+- play.ts l.1334, `layPools`, "laid += 1;" dropped: the count of one cast ends the laying of no site. The
+  wake of a Stampede names no count (231 of the 340 reaches on the folder's tests) and the veteran's spill
+  names no more sites than its count (the other 109; ENEMIES-elites.md l.192, "attempts up to `min(2,
+  TrollBilePoolCap - live_troll_pools, legal_sites)`", on two flanks). That fact is now held at the foot,
+  green with the change as without (MEASURED on 838b7d7f, 3 passed of its 3): a card that spills names no
+  more sites than its count, and the one card that spills is the veteran's Belly Belch. Were a spill to name
+  more, the test fails and its owner holds the count then.
+- play.ts l.1140, `boxRound`, a sector's "xs.push(" with "unshift(": the list is read by its least and its
+  most alone, two lines on.
+- cards.ts l.1250, `build`, the veteran's Crystal Hail Fan, "acts.push({...}, {...})" with "unshift(": the
+  two acts are laid in one call onto a list that holds none, in the same order either way.
+
+The marks of the probes (a line of console.log on l.669, l.887 and l.1318 for one run of the fast folder, 67
+files passed with them) were put back by the kept copy, equal by cmp; the two probes' files were removed
+from the folder, their copies kept outside the clone; nothing of them is committed.
+
+TALLY, sweeps 8 to 63 (ELITES 142's figures, this sweep's, and the twenty-third's one row moved from change
+nothing to held): 1,565 changes, 1,264 caught, 2 did not end, 299 stood: 112 held, 179 change nothing, 8
+named and not held; beside them 2 made by hand, held. 1,821 rows.
+
+THE TOOL'S COUNT at seed 64, read on agent/elites-sweep: play.ts 188 changes on 168 lines; none of cards.ts,
+reads.ts, way.ts: every line of those three is drawn for this set.
+
+MAILS: el114 (8:05 PM) to the lead. No call of the API by me since 5:14 PM. Every git of this head and of
+this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 142: the sixty-second sweep: 8 of 36 stand, five held (the pace of a body whose card begins; the Captain's Rally waits on no card; which Recovery opens him; the bearings of two fans), three change nothing (Dec 11, 2026, 8:05 PM MT, clock read)
 
 THE SIXTY-SECOND SWEEP. Head: agent/elites-sweep b00aa64b86b32d0ecafa6ef72cc07bbd19ba6f36 (tree 2d77781a;
