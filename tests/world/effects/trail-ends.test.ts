@@ -553,8 +553,10 @@ describe('the pieces of a shallow turn are laid near their own shape', () => {
 // itself or doubles back lies band on band. The scene shows every ground look in one layer at the plan's most
 // (kit/REQUESTS.md R70; src/scenes/level/view.ts, GROUND_LAYER): read on the pack's own px AS THAT LAYER SHOWS IT
 // (`shownAt`), nothing passes the cap. SAID AS IT IS: by the layer's rule that reading cannot pass the cap whatever
-// is laid; what this painter answers for is read without the layer (`drawnAt`): a straight run holds the cap by
-// itself, a joint laid of the pieces of a turn passes it at few places, a joint laid whole at many.
+// is laid, so it holds nothing of this painter. WHAT THIS PAINTER ANSWERS FOR IS READ WITH NO LAYER (`drawnAt`), and
+// each of the twenty rides below is held by that reading to bounds with a name (the lead's word of Dec 12, 2026,
+// 7:38 AM MT: "each of the twenty rides is held by a clause that can fail (a reading with no layer, or a named
+// bound)"); THE CONTROL at the foot lays every stamp twice and each bound of each ride names it.
 describe('the ends and the turns hold the cap', () => {
   const ways = (degs: readonly number[]): [number, number][] => {
     const out: [number, number][] = [[0, 0]];
@@ -571,9 +573,98 @@ describe('the ends and the turns hold the cap', () => {
     // the shallow turns, laid of the narrow pieces (the fourth cut)
     ['a shallow weave', [14, -14, 8, -20]], ['a curve that tightens', [6, 12, 18, 24, 30]], ['a wide ring', [22, 22, 22, 22, 22, 22, 22, 22]], ['a weave of thirteen', [13, -13, 13]],
   ];
+  type Place = readonly [number, number];
+  /** How far a place lies from a length. */
+  const toLength = (p: Place, a: Place, b: Place): number => {
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)));
+    return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+  };
+  /** The least way between two lengths: none where they cross. */
+  const wayBetween = (a: Place, b: Place, c: Place, d: Place): number => {
+    const side = (o: Place, p: Place, q: Place): number => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
+    if (side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0) return 0;
+    return Math.min(toLength(a, c, d), toLength(b, c, d), toLength(c, a, b), toLength(d, a, b));
+  };
+  /**
+   * WHAT A RIDE IS, read off its own way and the painter's own rule, typed for no ride: `straight`; `of pieces`, every
+   * joint laid of the pieces of a turn and no two stamps on each other; `doubled back`, a joint sharper than
+   * `TRAIL_ENDS.wholeOverDeg`, laid whole over the stamp it joins; `on itself`, two stamps that do not join pass
+   * within a band of each other (their bands touch).
+   */
+  type Kind = 'straight' | 'of pieces' | 'doubled back' | 'on itself';
+  const kindOf = (degs: readonly number[], places: readonly Place[]): Kind => {
+    if (degs.every((d) => d === 0)) return 'straight';
+    for (let i = 0; i + 1 < places.length; i++) for (let j = i + 2; j + 1 < places.length; j++) if (wayBetween(places[i]!, places[i + 1]!, places[j]!, places[j + 1]!) < W) return 'on itself';
+    return degs.some((d) => Math.abs(d) > TRAIL_ENDS.wholeOverDeg) ? 'doubled back' : 'of pieces';
+  };
+  /** The grid the ground is counted on: a thirty-second of the band. */
+  const CELL = W / 32;
+  /**
+   * THE READING WITH NO LAYER of a laid ride: `most`, the most laid at one place; `over`, the ground at which more is
+   * laid than the cap, in squares of a band's width, a joint; `share`, that ground as a share of the ground the trail
+   * draws on at all. `fine` reads the most round every joint at a quarter of the first grid's step as well.
+   */
+  type Reading = { most: number; over: number; share: number };
+  const reading = (laid: readonly Laid[], places: readonly Place[], fine: boolean): Reading => {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const [x, y] of places) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    let most = 0, over = 0, drawn = 0;
+    for (const [x, y] of grid(x0 - W, y0 - W, x1 + W, y1 + W, CELL)) {
+      const d = drawnAt(laid, x, y);
+      most = Math.max(most, d);
+      if (d > 0) drawn++;
+      if (d > CAP_AND_ROUNDING) over++;
+    }
+    if (fine) {
+      for (const [x, y] of grid(x0 - W, y0 - W, x1 + W, y1 + W)) most = Math.max(most, drawnAt(laid, x, y));
+      for (const [jx, jy] of places.slice(1, -1)) for (const [x, y] of grid(jx - W, jy - W, jx + W, jy + W, W / 64)) most = Math.max(most, drawnAt(laid, x, y));
+    }
+    return { most, over: (over * (CELL / W) ** 2) / Math.max(1, places.length - 2), share: drawn ? over / drawn : 0 };
+  };
+  // THE BOUNDS. Each is a PICK with its reason and what was MEASURED Dec 12, 2026 on this painter (new stamps and
+  // old, listed either way), and beside it what the control reads (every stamp laid twice).
+  /**
+   * OF PIECES: no more ground over the cap than a fifth of a band's square a joint. It is the pick of the clause of
+   * joints below said as ground: one place in twenty of the square of two bands round a joint. MEASURED 0.122 at the
+   * most (45 and back, old stamps), where thin flames and a wedge's slant lie on a band; the control 1.68 at the least.
+   */
+  const FEW = (1 / 20) * 2 * 2;
+  /**
+   * DOUBLED BACK AND ON ITSELF: over the cap on less than half the ground the trail draws on. An about turn lays its
+   * second stamp wholly on its first, and a trail of two stamps can lie on itself no further: MEASURED 0.444 there
+   * (the soft ends and the faint flames stay under the cap), 0.164 to 0.426 on the other five; the control 0.667 at
+   * the least (the hairpin).
+   */
+  const HALF = 1 / 2;
+  /**
+   * NOT ON ITSELF: no place reads more than two stamps laid wholly on each other read (a straight run laid twice,
+   * read here on the same px: MEASURED 0.6080), and the rounding the cap has. MEASURED 0.5505 to 0.6081 on the fifteen
+   * rides it holds (the about turn, which IS two stamps on each other, reads 0.6081); the control 0.931 at the
+   * least. A trail on itself lies three and four deep (MEASURED 0.708 to 0.950) and is held by its ground alone.
+   */
+  const TWO_STAMPS = (() => {
+    const places = ways([0, 0]), its = run(places);
+    return reading(picture(cured, [...its, ...its]), places, true).most * (CAP_AND_ROUNDING / CAP);
+  })();
+  /** What of a ride's bounds its reading breaks: none where it holds. */
+  const breaks = (kind: Kind, r: Reading): string[] => {
+    const out: string[] = [];
+    if (kind === 'straight') return r.most > CAP_AND_ROUNDING ? [`a straight run lays ${r.most.toFixed(3)} at a place, more than the cap`] : out;
+    if (kind === 'of pieces' && r.over > FEW) out.push(`over the cap on ${r.over.toFixed(3)} of a band's square a joint, more than ${FEW.toFixed(3)}`);
+    if (kind !== 'of pieces' && r.share >= HALF) out.push(`over the cap on ${r.share.toFixed(3)} of the ground it draws on, half or more`);
+    if (kind !== 'on itself' && r.most > TWO_STAMPS) out.push(`${r.most.toFixed(3)} at a place, more than two stamps on each other lay (${TWO_STAMPS.toFixed(3)})`);
+    return out;
+  };
+  const HELD: Record<Kind, string> = {
+    straight: 'nothing of a straight run passes the cap',
+    'of pieces': 'the cap is passed on no more than a fifth of a band\'s square a joint, and nowhere by more than two stamps laid on each other lay',
+    'doubled back': 'band lies on band, said as it is: the cap is passed on more ground than the pieces of a turn may pass it on and on less than half the ground the trail draws on, and nowhere by more than two stamps laid on each other lay',
+    'on itself': 'the trail lies on itself, said as it is: the cap is passed on more ground than the pieces of a turn may pass it on and on less than half the ground the trail draws on',
+  };
   for (const [name, degs] of rides) {
-    it(`${name}: at no place of a fine grid does the game show more than the cap, old stamps and new, listed either way${name === 'straight' ? '; and with no layer over it nothing of a straight run passes the cap' : ''}`, () => {
-      const places = ways(degs);
+    const places = ways(degs), kind = kindOf(degs, places);
+    it(`${name}: at no place of a fine grid does the game show more than the cap, old stamps and new, listed either way; and with no layer over it (${kind}) ${HELD[kind]}`, () => {
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       for (const [x, y] of places) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
       const n = places.length - 1;
@@ -581,19 +672,76 @@ describe('the ends and the turns hold the cap', () => {
         const its = run(places, age);
         for (const list of [its, [...its].reverse()]) {
           const laid = picture(cured, list);
-          let most = 0, alone = 0;
-          const read = (x: number, y: number): void => { most = Math.max(most, shownAt(laid, x, y)); alone = Math.max(alone, drawnAt(laid, x, y)); };
+          let most = 0;
+          const read = (x: number, y: number): void => { most = Math.max(most, shownAt(laid, x, y)); };
           for (const [x, y] of grid(x0 - W, y0 - W, x1 + W, y1 + W)) read(x, y);
           // and round every joint, where the pieces of a turn lie edge on edge, at a quarter of that grid's step
           for (const [jx, jy] of places.slice(1, -1)) for (const [x, y] of grid(jx - W, jy - W, jx + W, jy + W, W / 64)) read(x, y);
           expect(most).toBeLessThanOrEqual(CAP_AND_ROUNDING);
           expect(most).toBeGreaterThan(0.5 * CAP);
-          if (name === 'straight') expect(alone).toBeLessThanOrEqual(CAP_AND_ROUNDING);
-          else if (degs.some((d) => Math.abs(d) > TRAIL_ENDS.wholeOverDeg)) expect(alone, 'laid whole over the stamp it joins: over the cap without the layer').toBeGreaterThan(CAP_AND_ROUNDING);
+          // WITH NO LAYER: the clause that can fail
+          const alone = reading(laid, places, true);
+          expect(breaks(kind, alone)).toEqual([]);
+          if (kind === 'doubled back' || kind === 'on itself') {
+            expect(alone.most, 'laid on itself: over the cap without the layer').toBeGreaterThan(CAP_AND_ROUNDING);
+            expect(alone.over, 'laid on itself: over the cap on more ground than the pieces of a turn may pass it on').toBeGreaterThan(FEW);
+          }
         }
       }
     });
   }
+  it('the twenty rides are of every kind: one straight, thirteen of pieces, two doubled back (the about turn and the hairpin of 160) and four on themselves (the square, the tight ring, 150 and back, three of 140)', () => {
+    const kinds = new Map(rides.map(([name, degs]) => [name, kindOf(degs, ways(degs))]));
+    expect(rides.length).toBe(20);
+    expect([...kinds].filter(([, k]) => k === 'straight').map(([n]) => n)).toEqual(['straight']);
+    expect([...kinds].filter(([, k]) => k === 'doubled back').map(([n]) => n)).toEqual(['about turn', 'a hairpin']);
+    expect([...kinds].filter(([, k]) => k === 'on itself').map(([n]) => n)).toEqual(['a square, back onto itself', 'a tight ring', '150 and back', 'three of 140']);
+    expect([...kinds].filter(([, k]) => k === 'of pieces').length).toBe(13);
+  });
+  it('THE CONTROL: the same twenty rides with every stamp laid twice over, read the same way with no layer, break every bound that holds them (one for a straight run and for a trail on itself, two for the others): each of the twenty is held by a clause that can fail', () => {
+    for (const [name, degs] of rides) {
+      const places = ways(degs), kind = kindOf(degs, places), its = run(places);
+      const twice = reading(picture(cured, [...its, ...its]), places, false);
+      expect(breaks(kind, twice).length, `${name} (${kind}): ${breaks(kind, twice).join('; ')}`).toBe(kind === 'straight' || kind === 'on itself' ? 1 : 2);
+    }
+  });
+
+  /** Of the places within a band of a joint of two stamps, on a fine grid, the share at which more is laid than the cap, read with no layer over it; `twice`, every stamp laid twice over (the control). */
+  const overShare = (deg: number, side: 1 | -1, twice = false): number => {
+    const th = (deg * Math.PI) / 180;
+    const its = run([[-LONG, 0], [0, 0], [LONG * Math.cos(th), side * LONG * Math.sin(th)]]);
+    const laid = picture(cured, twice ? [...its, ...its] : its);
+    const at = grid(-W, -W, W, W, W / 32);
+    return at.filter(([x, y]) => drawnAt(laid, x, y) > CAP_AND_ROUNDING).length / at.length;
+  };
+  /** A joint laid of the pieces of a turn: one place in twenty at the most. */
+  const PIECES_MOST = 1 / 20;
+  /** A joint laid whole: more than one place in ten... */
+  const WHOLE_LEAST = 1 / 10;
+  /**
+   * ...and no more than three in ten (the lead's word of Dec 12, 2026, 7:38 AM MT: "laid whole has a named bound").
+   * Two bands laid wholly on each other cover a quarter of the square of two bands round the joint, and a stamp
+   * turned about lies on the other no further: MEASURED 0.194 (136 degrees) to 0.2525 (180); the pick is the next
+   * tenth over the quarter. The control (the joints of 138.3 and 150 with every stamp laid twice) reads 0.43 to 0.45.
+   */
+  const WHOLE_MOST = 3 / 10;
+  // WHAT THE PAINTER LAYS ALONE AT A JOINT, with no layer over it. Laid of the pieces of a turn, the bands of the two
+  // stamps share no place and the cap is passed only where thin flames or a wedge's slant lie on a band: MEASURED
+  // Dec 12, 2026, at 2.8 places in a hundred at the most (134 degrees to the left). Laid whole, band lies on band:
+  // 19 to 25 places in a hundred. The bounds are PICKS: one place in twenty, one in ten, three in ten.
+  // THE TWO ANGLES THE LEAD NAMES ARE HELD HERE BY NAME: 138.3, the joint an eight-way steer of 135 draws on the
+  // game's own page (assets-src/fx-trail/proof/turn-strip-wide-ebdb7256.measures.json, turnStatedDeg), and 150, an
+  // angle of this file's own choosing; 150 is held as a ride as well (above, '150 and back').
+  it('with no layer over it a joint laid of the pieces of a turn passes the cap at no more than one place in twenty within a band of the joint, a straight run at none; a joint laid whole (136, the 138.3 an eight-way steer draws, 150, 160, 170 and 180, to either side) at more than one place in ten and at no more than three in ten; THE CONTROL: the joints of 138.3 and 150 with every stamp laid twice pass three in ten', () => {
+    expect(overShare(0, 1)).toBe(0);
+    for (const deg of [10, 20, 30, 45, 48.7, 60, 70, 80, 90, 94.9, 110, 120, 125, 130, TRAIL_ENDS.wholeOverDeg - 1]) for (const side of [1, -1] as const) expect(overShare(deg, side), `${deg} ${side}`).toBeLessThanOrEqual(PIECES_MOST);
+    for (const deg of [TRAIL_ENDS.wholeOverDeg + 1, 138.3, 150, 160, 170, 180]) for (const side of [1, -1] as const) {
+      const share = overShare(deg, side);
+      expect(share, `${deg} ${side}`).toBeGreaterThan(WHOLE_LEAST);
+      expect(share, `${deg} ${side}`).toBeLessThanOrEqual(WHOLE_MOST);
+    }
+    for (const deg of [138.3, 150]) for (const side of [1, -1] as const) expect(overShare(deg, side, true), `the control ${deg} ${side}`).toBeGreaterThan(WHOLE_MOST);
+  }, 60_000);
 });
 
 // THE CARRIED PACK (the keeper's line of Dec 11, 2026, 7:18 AM MT, row O2740: "Floor reader 8 found no test of main
@@ -612,22 +760,6 @@ describe('the pack this tree carries holds the trail', () => {
     if (!f || !own || pack.sheets[f.sheet] === undefined) return true;
     return ![[f.wL, own.wL], [f.hL, own.hL], [f.ax, own.ax], [f.ay, own.ay]].every(([a, b]) => Math.abs(a! - b!) <= 1e-6);
   });
-  /** Of the places within a band of a joint of two stamps, on a fine grid, the share at which more is laid than the cap, read with no layer over it. */
-  const overShare = (deg: number, side: 1 | -1): number => {
-    const th = (deg * Math.PI) / 180;
-    const laid = picture(cured, run([[-LONG, 0], [0, 0], [LONG * Math.cos(th), side * LONG * Math.sin(th)]]));
-    const at = grid(-W, -W, W, W, W / 32);
-    return at.filter(([x, y]) => drawnAt(laid, x, y) > CAP_AND_ROUNDING).length / at.length;
-  };
-  // WHAT THE PAINTER LAYS ALONE AT A JOINT, with no layer over it. Laid of the pieces of a turn, the bands of the two
-  // stamps share no place and the cap is passed only where thin flames or a wedge's slant lie on a band: MEASURED
-  // Dec 12, 2026, at 2.8 places in a hundred at the most (134 degrees to the left). Laid whole, band lies on band:
-  // 19 to 25 places in a hundred. The bounds are PICKS between the two: one place in twenty, one in ten.
-  it('with no layer over it a joint laid of the pieces of a turn passes the cap at no more than one place in twenty within a band of the joint, a straight run at none; a joint laid whole at more than one in ten', () => {
-    expect(overShare(0, 1)).toBe(0);
-    for (const deg of [10, 20, 30, 45, 48.7, 60, 70, 80, 90, 94.9, 110, 120, 125, 130, TRAIL_ENDS.wholeOverDeg - 1]) for (const side of [1, -1] as const) expect(overShare(deg, side), `${deg} ${side}`).toBeLessThanOrEqual(0.05);
-    for (const deg of [TRAIL_ENDS.wholeOverDeg + 1, 138.3, 150, 160, 170, 180]) for (const side of [1, -1] as const) expect(overShare(deg, side), `${deg} ${side}`).toBeGreaterThan(0.1);
-  }, 60_000);
   const carried: FrameBook = (name) => { const f = CARRIED.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
 
   it('every frame the part names (the part\'s own list, the trail, its front, the ends, the turns and their narrow fellows) stands in it on a sheet it names, sized and anchored as the packer\'s own script cuts it, and the pack is on the game\'s list', () => {
