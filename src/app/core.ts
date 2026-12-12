@@ -3163,6 +3163,9 @@ export function createCore(options: CoreOptions): Core {
       return carry;
     },
     ui: () => {
+      // The keys a player set are said for the caps of the hand's tools (row O3081; `RunFacts.toolKeys`), as
+      // the core holds them at the asking; no key where none was set.
+      if (bindings.keyboard !== undefined) ui.toolKeys = bindings.keyboard; else delete ui.toolKeys;
       // Save and leave may be pressed (src/ui/binders/pause.ts lays the button live by it): told as the save
       // stands at the asking, and no key where it may not.
       const facts = ui as RunUiFacts & { leaveSaves?: boolean };

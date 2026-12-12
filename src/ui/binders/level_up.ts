@@ -928,6 +928,7 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // Exact-rules C5, LR234, as the cards module pays it: the hand's cost times skip_xp_share, rounded down, never under its floor.
   setVars(elements, 'run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
   bindBuildStrip(elements, state, sibling);
+  bindToolKeys(elements, (ui as RunUiFacts).toolKeys);
   // THE HAND OF THIS FRAME: the cards' rise, the tools' fade, the choice's pulse and fall, drawn by the second
   // screens helper's one function from the shares the app says (the lead's order of Dec 6, 2026, 10:15 AM MT:
   // "you call it in ONE line of level_up.ts when the wiring gives ui.handMoment"). Steady where Flashing is
@@ -1051,6 +1052,39 @@ function bindCaps(panel: LayoutElement[], caps: RunUiFacts['promptCaps']): void 
     const led = caps === null || caps === undefined || (button.text_key !== BACK_BUTTON && button.text_key !== caps.on) ? null : capName(button, caps.by);
     for (const cap of held) { if (cap.name === led) delete cap.hidden; else cap.hidden = true; }
     if (!held.some((cap) => cap.name === led)) delete button.pad;
+  }
+}
+
+/** The beginning of the key of words of a tool's button on the hand; what follows it is the tool's row in the keyboard's list (src/app/inputs/keyboard.ts `ROW`). */
+const TOOL_KEY = 'run.card.tool_';
+/**
+ * THE KEY CAP OF A TOOL OF THE HAND READS THE KEY SET FOR ITS ROW (row O3081, floor reader 5's find, floor
+ * reader 3's test tests/app/hand-cap-bound-key.test.ts; game-plan/GAME-PLAN-settings.md l.303, the actions of
+ * the keyboard that can be set anew, Reroll, Banish, Hold and Skip among them; l.308: "Every on-screen prompt,
+ * tooltip and teaching caption updates immediately to show the bound key."). The hand's file of the computer
+ * bears on each tool's button a cap named `<button> cap <letter>`, the letter the row's own key; the files of
+ * the other shapes bear none and are left as they are. By the fact the app says (`RunFacts.toolKeys`), the
+ * cap's word is the key of the row its button plays. Where the fact is absent, or names no such row, the
+ * file's letter stands: a bind with no app behind it is as it was.
+ * PICK (a) (the plan gives a row two slots and the file gives a button one cap): the cap reads the first slot
+ * that holds a key. UNDO: take another of `slots` for `shown`.
+ * PICK (b) (a row neither of whose slots holds a key): the cap is hidden and the button gives up the room
+ * its file kept for it (`pad`), as `bindCaps` does for a button on which no cap stands. UNDO: drop the
+ * `else` and the file's letter stands again.
+ * OWED, decided nowhere: whether the word of a key of more marks than one (Esc, Enter) fits the square cap;
+ * measured by tests/app/hand-cap-key-roads.test.ts.
+ */
+function bindToolKeys(elements: LayoutElement[], keys: RunUiFacts['toolKeys']): void {
+  if (keys === undefined) return;
+  for (const button of each(elements)) {
+    // The row: the tail of the key of words the button bears, itself or on a piece of its own (Skip's word).
+    const row = [button, ...(button.children ?? [])].map((el) => (el.text_key?.startsWith(TOOL_KEY) === true ? el.text_key.slice(TOOL_KEY.length) : null)).find((tail) => tail !== null && keys[tail] !== undefined);
+    const slots = row === undefined || row === null ? undefined : keys[row];
+    if (slots === undefined) continue;
+    const shown = slots.find((key) => key !== null) ?? null;
+    for (const cap of (button.children ?? []).filter((kid) => kid.name.startsWith(`${button.name} cap `))) {
+      if (shown !== null) cap.text = shown; else { cap.hidden = true; delete button.pad; }
+    }
   }
 }
 

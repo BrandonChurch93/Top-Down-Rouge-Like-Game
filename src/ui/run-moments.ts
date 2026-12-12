@@ -3,6 +3,7 @@
 // the app must keep. Pure: no page, no clock of the machine.
 import type { SimEvent, State, Tick } from '../sim/contract/index';
 import type { LessonFacts, LessonNow } from './binders/teach_captions';
+import type { Keys } from './binders/remap_keys';
 import type { HandMomentNow } from './hand-moment';
 import type { RunUi } from './flow';
 
@@ -108,6 +109,16 @@ export interface RunFacts {
    * screens helper laid in the build's files of the prompt.
    */
   promptCaps?: { by: 'keys' | 'pad'; on: string | null } | null;
+  /**
+   * THE KEYS OF THE KEYBOARD AS THE PLAYER SET THEM (row O3081; game-plan/GAME-PLAN-settings.md l.308: "Every
+   * on-screen prompt, tooltip and teaching caption updates immediately to show the bound key."): the slots of
+   * each row by the row's name, a slot that holds no key null (src/ui/binders/remap_keys.ts `Keys`). The core
+   * says it from what it holds for the readers of the keys (src/app/core.ts `ui`, `Core.bindings`). The app's
+   * alone: no state of the rules, in no save of a ride. Absent: no key was set (or a state bound by hand), and
+   * a cap keeps the letter its file bears, the row's own key. Drawn by src/ui/binders/level_up.ts
+   * `bindToolKeys` on the key caps of the hand's four tools.
+   */
+  toolKeys?: Keys;
   /**
    * WHAT AN END OF THE RIDE BY THE PLAYER'S WORD WOULD BANK NOW (the lead's order of Dec 9, 2026, 12:53 AM MT,
    * row O2199: "the three say what the end will bank; the rate read from the data, no 0.75 written in the
