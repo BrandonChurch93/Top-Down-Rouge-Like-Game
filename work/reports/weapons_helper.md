@@ -2,6 +2,70 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## STORMWARD SNARES (stormward_snares.ts), CLAUSE BY CLAUSE: 133 CUTS, WHAT HOLDS EACH (Dec 11, 8:43 PM, clock read)
+
+- THE HEAD: `agent/weapons_helper-stormward-clauses` at ac10d0ec98972cae6be81d94b0ae36f24fb01aad, ONE commit over a1cb0418d2392373b7e99f7c9b0d1bc80b2c93cb (the Saint's Ray head). One new file, tests/sim/weapons/stormward_snares_clauses.test.ts (247 lines, 12 cases). No file of src/ moved; MANIFEST not moved.
+- MEASURED on that tree (between the clock reads of 8:21 PM and 8:23 PM): `npx vitest run tests/sim/weapons/stormward_snares_clauses.test.ts` -> 1 file, 12 of 12 passed; `npx tsc --noEmit -p .` -> exit 0, 0 lines. Pushed and read back by `git ls-remote` at 8:25 PM. The whole npm test and the whole build: NOT RUN.
+- THE RIDES, MEASURED, each cut against one list, the greens of a ride passed on to the next (cuts in /tmp/fs/cutst.py on the seat, numbered from 0):
+  - st1, 133 cuts against the weapon's three own tests, stormward_snares.test.ts, stormward_snares_ring.test.ts, stormward_snares_wall.test.ts (35 tests): 72 RED, 61 GREEN.
+  - st2, the 61 against the 14 other quick files of tests/sim/weapons that run the weapon's tick: beats_each_line, contract3, facing_turned, fire_beat, launch_values_landed, plays, reads, recipes, rune_stones_way, shape_hits, shape_show, shape_what, since_turn_keep, windup_tells (792 tests): 22 RED, 39 GREEN.
+  - st3, the 39 against seven files outside the folder that name the weapon: tests/sim/contract/shape-what.test.ts, tests/scenes/level/ground-snares-pools.test.ts, tests/scenes/level/fallbacks.test.ts, tests/scenes/level/shape-what.test.ts, tests/scenes/level/sprung-snare-over.test.ts, tests/world/effects/weapons.test.ts, tests/world/effects/stormward.test.ts (65 tests): 0 RED, 39 GREEN.
+  - st4, the 39 against the long files props_beyond_reach.test.ts and props_edges.test.ts (187 tests): 2 RED (25 and 26, the props in the strike circle), 37 GREEN.
+  - st5, the 37 against stormward_snares_clauses.test.ts as committed: 20 RED, 17 GREEN.
+  - st7, the 17 against two more files that name the weapon, tests/sim/cards/relics.test.ts and tests/sim/contract/walls-weapons.test.ts (137 tests): 0 RED, 17 GREEN.
+  - st8, the 17 against tests/sim/integration/houndmaster-withdrawal-ride.test.ts (20 tests; 8:25 PM to 8:43 PM): 0 RED, 17 GREEN.
+- THE SUM: of 133 cuts, 96 are red by the files that stood, 20 more by the new file, 17 are not held: 11 the same code or the same outcome, 4 the same on the data, 2 that the plan does not settle (STATED with reasons below).
+- NOT MEASURED: tests/sim/weapons/stormward_snares.real.test.ts and tests/sim/weapons/made_7e_grid.test.ts (long files). tests/sim/weapons/iron_snares_clauses.test.ts names the weapon in its head comment alone (STATED from a search of the names).
+- WHAT THE CASES FOUND (no fault of the weapon; every clause that has a line in the plan was right in stormward_snares.ts):
+  - a body that is no target: on the snare it was taken for the snared spot (2), and a jump went to it (67), with every standing file green. Two new cases.
+  - the strike circle's span: a tick longer or shorter (10, 11), and a foe struck a tick after the last (109), left every standing file green: the standing beds' foes stand in the circle from the first tick. The new case brings a foe in on the last tick and, in a second ride, a tick after.
+  - the shapes for the scene: the circle unscaled by Area (115), `until` a tick late or the present tick (117, 118), every bolt under one id (112) and under the number 0 (24) left every standing file green. Two new cases: every tick of a bolt at the Area cap, and two bolts live at once.
+  - the build's Damage of the tick the bolt was called (22, 34, 35): the same cuts on the jumps' gain (77, 78) are red by the list of st2; on the strike's gain every standing file stayed green. The new case lets the Damage fall back while the circle is live and brings a second foe in.
+  - where the chain leaves from: when the snap kills the foe that sprang the snare (40), when the body last hit is gone and the knight has ridden on (66), the place a jump is said at and the place it is a hit from (74, 81), and the chain's end with nobody in reach (93) left every standing file green. Five new cases.
+  - a body with no health left that is not gone (1): it took its returns with every standing file green. One new case, by l.105, "if the body dies or is gone first".
+- ONE THING HELD AS BUILT, the weapons builder told (8:25 PM): Area does not lengthen the jump's range (cut 69 is red by the new file). LR78 names the reach as f_stormward_jump_range_L, centre to centre; l.1239 gives the weapon the Snares' stats and its bolts the Bell's; I found no line that makes the reach a size Area scales.
+- TWO THINGS LEFT TO THE WEAPONS BUILDER, told in the same line: the order of the other bodies in a strike circle (32), and a return to a body that has turned into no target (48). No case holds either.
+
+| cut | line | the change | what holds it |
+|---|---|---|---|
+| 1 | l.38 | ` && e.hp > 0 -> ` | RED by stormward_snares_clauses.test.ts (l.105; a body with no health left that is not gone takes no return) |
+| 2 | l.53 | `foes(f.state) -> f.state.enemies` | RED by stormward_snares_clauses.test.ts (a body that is no target on the snare is not the snared spot) |
+| 7 | l.54 | `sprang ? sprang.pos : at -> sprang ? sprang.pos : f.state.rider.pos` | SAME code: a snare springs only on a foe that touches its trigger circle (iron_snares.ts, spring), so `sprang` is never missing where the bolt is called. |
+| 10 | l.56 | `f.now + f.ctx.ticks(num('w_bell_hit_s')) -> f.now + f.ctx.ticks(num('w_bell_hit_s')) + 1` | RED by stormward_snares_clauses.test.ts (a foe that comes into the circle a tick after its last takes nothing) |
+| 11 | l.56 | `f.now + f.ctx.ticks(num('w_bell_hit_s')) -> f.now + f.ctx.ticks(num('w_bell_hit_s')) - 1` | RED by stormward_snares_clauses.test.ts (a foe that comes into the circle on its last tick is struck) |
+| 13 | l.56 | `sprang ? sprang.id : -1 -> -1` | SAME outcome: the foe that sprang stands at the bolt's own place on the tick it is called, so near-then-old puts it first without its id; where the snap killed it, the first body struck is taken either way. |
+| 22 | l.59 | `gain: f.d.damageMult -> gain: 1` | RED by stormward_snares_clauses.test.ts (BALANCE-build.md l.30; the bolt at the Damage cap) |
+| 24 | l.59 | `n: nameOf(f) -> n: 0` | RED by stormward_snares_clauses.test.ts (two bolts live on one tick are two shapes) |
+| 30 | l.68 | `Number(q.id === b.target) - Number(p.id === b.target) \|\|  -> ` | SAME outcome, for the reason of cut 13. |
+| 32 | l.68 | ` \|\| byNearThenOld(b)(p, q) -> ` | NOT HELD: the order of the other bodies inside a strike circle. It decides only where the chain leaves from when the snap has killed the foe that sprang. I found no line of the plan for it. Left to the weapons builder (told 8:25 PM). |
+| 34 | l.73 | `gain: b.gain,  -> ` | RED by stormward_snares_clauses.test.ts (the bolt keeps the Damage of the tick it was called) |
+| 35 | l.73 | `gain: b.gain -> gain: f.d.damageMult` | RED by stormward_snares_clauses.test.ts (the same case: the build's Damage falls back while the circle is live) |
+| 38 | l.73 | `b.damage -> row(f, 'bolt_damage')` | SAME ON THE DATA: the fusion has one row, so the bolt's damage read when it strikes is the damage it was called with. |
+| 39 | l.75 | `e.id === b.target \|\| b.last < 0 -> b.last < 0` | SAME outcome, for the reason of cut 13. |
+| 40 | l.75 | `e.id === b.target \|\| b.last < 0 -> e.id === b.target` | RED by stormward_snares_clauses.test.ts (the snap kills the foe that sprang: the chain leaves from the first body struck, its returns land there) |
+| 48 | l.88 | `f.state.enemies.find -> foes(f.state).find` | NOT HELD: a return to a body that has turned into no target. l.105 drops the returns "if the body dies or is gone first" and says nothing of a body that cannot be aimed at. Left to the weapons builder (told 8:25 PM). |
+| 60 | l.100 | `b.back > 0 ? f.now + gap : -1 -> f.now + gap` | SAME code: after the last return the next call finds nothing left and ends the chain; the bolt stays a jump gap longer in the weapon's own list and does nothing. |
+| 63 | l.103 | `b.jumps <= 0 -> b.jumps < 0` | SAME code: the jumps left never fall under nothing. |
+| 64 | l.104 | `b.nextAt = -1; -> void 0;` | SAME code: the line is reached only with the chain already over. |
+| 66 | l.108 | `: { x: b.x, y: b.y } -> : { x: f.state.rider.pos.x, y: f.state.rider.pos.y }` | RED by stormward_snares_clauses.test.ts (the body last hit gone and the knight ridden on: the jump is measured from the bolt's place) |
+| 67 | l.109 | `foes(f.state) -> f.state.enemies` | RED by stormward_snares_clauses.test.ts (a jump goes to no body that is no target) |
+| 69 | l.109 | `row(f, 'jump_range_L') -> sized(f, row(f, 'jump_range_L'))` | RED by stormward_snares_clauses.test.ts (held AS BUILT: Area does not lengthen the jump's range; the builder told) |
+| 74 | l.112 | `next.pos -> from` | RED by stormward_snares_clauses.test.ts (the beat `jump` at the body the jump goes to) |
+| 81 | l.115 | `, from } -> , from: { x: b.x, y: b.y } }` | RED by stormward_snares_clauses.test.ts (the jump is a hit from the body it leaves) |
+| 82 | l.115 | `b.damage -> row(f, 'bolt_damage')` | SAME ON THE DATA, as cut 38. |
+| 89 | l.120 | `b.jumps > 0 ? f.now + gap : -1 -> f.now + gap` | SAME code, as cut 60. |
+| 92 | l.126 | `if (!body) { -> if (false) {` | SAME code: with no body the returns are dropped on the next line it reaches (l.92). |
+| 93 | l.127 | `b.nextAt = -1; -> void 0;` | RED by stormward_snares_clauses.test.ts (the chain is over: a foe that comes into reach after takes nothing) |
+| 100 | l.132 | `b.jumps = 0; -> void 0;` | SAME code: the returns are counted from `back`; the jumps left are read by nothing after. |
+| 109 | l.148 | `f.now < b.until -> f.now + 1 < b.until` | RED by stormward_snares_clauses.test.ts (the circle's last tick) |
+| 112 | l.152 | ``bolt${b.n}` -> `bolt`` | RED by stormward_snares_clauses.test.ts (two bolts, two ids) |
+| 115 | l.152 | `r: b.radius -> r: num('w_bell_strike_radius_L')` | RED by stormward_snares_clauses.test.ts (the shape at the Area cap) |
+| 117 | l.152 | `until: b.until - 1 -> until: b.until` | RED by stormward_snares_clauses.test.ts (`until` is the circle's last tick) |
+| 118 | l.152 | `until: b.until - 1 -> until: f.now` | RED by stormward_snares_clauses.test.ts (the same case) |
+| 121 | l.155 | `b.nextAt >= 0 &&  -> ` | SAME ON THE DATA: w_bell_hit_s is one tick longer than the jump gap, so a chain's first act falls on the circle's last tick and the bolt is dropped on the tick its chain ends. |
+| 125 | l.157 | `f.now + 1 < b.until \|\| b.nextAt >= 0 -> b.nextAt >= 0` | SAME ON THE DATA, for the reason of cut 121. |
+| 126 | l.157 | `f.now + 1 < b.until \|\|  -> f.now < b.until \|\| ` | SAME outcome: the bolt stays one tick longer in the weapon's own list and does nothing. |
+
 ## SAINT'S RAY (saints_ray.ts), CLAUSE BY CLAUSE: 104 CUTS, WHAT HOLDS EACH (Dec 11, 7:28 PM, clock read)
 
 - THE HEAD: `agent/weapons_helper-saints-ray-clauses` at a1cb0418d2392373b7e99f7c9b0d1bc80b2c93cb, ONE commit over 1a9625ec15726fecd373ede4bf6150c1e19292fa (the Plague Mire head). One new file, tests/sim/weapons/saints_ray_clauses.test.ts (287 lines, 22 cases). No file of src/ moved; MANIFEST not moved.
