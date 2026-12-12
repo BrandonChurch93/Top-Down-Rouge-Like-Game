@@ -100,7 +100,11 @@ describe('the lock tip of a locked door of Main leaves when the focus moves off 
       const at = onMain(window);
       const plain = at.words();
       expect(at.to(id), `${window}: the keys reach ${id}`).toBe(true);
-      expect(at.key(KEY.confirm), `${window}: Confirm on the locked ${door}`).toBe('screen');
+      // The tip is opened by Confirm where the focus alone has not opened it (the lead's ruling fr7r6 (c) of
+      // 6:05 PM MT, Dec 11: "the tip opens on focus and closes when the focus leaves", ONE cure with this row;
+      // tests/app/main-lock-tip-opens-on-focus.test.ts holds that half). A Confirm on a door whose tip stands
+      // open closes it (the binder's `press`), so it is not pressed twice here.
+      if (at.tip() !== door) expect(at.key(KEY.confirm), `${window}: Confirm on the locked ${door}`).toBe('screen');
       expect(at.tip(), `${window}: the tip of the ${door} is open`).toBe(door);
       expect(at.words(), `${window}: the tip of the ${door} adds its line`).not.toEqual(plain);
       return { ...at, plain };
@@ -110,7 +114,11 @@ describe('the lock tip of a locked door of Main leaves when the focus moves off 
       console.log(`main-lock-tip-leaves-with-the-focus: ${window}, ${door}, ${by}: focus ${String(at.on())}, tip ${String(at.tip())}, ${stands.id}/${String(stands.moment)}`);
       expect(at.on(), `${window}, ${by}: the focus left the ${door}`).not.toBe(id);
       expect(stands.id, `${window}, ${by}: Main stands`).toBe(SCREEN);
-      expect(at.tip(), `${window}, ${by}: no tip is left open, the focus being off the ${door}`).toBeNull();
+      expect(at.tip(), `${window}, ${by}: the tip of the ${door} is not left open, the focus being off the ${door}`).not.toBe(door);
+      // Where the focus now stands on the other locked door, that door's tip may stand (fr7r6 (c): on focus);
+      // on every other control no tip stands and Main is drawn as it was before the tip opened.
+      if (EARNED.some((other) => doorKey(other) === at.on())) return;
+      expect(at.tip(), `${window}, ${by}: no tip is left open`).toBeNull();
       expect(at.words(), `${window}, ${by}: the words drawn are those of Main with no tip`).toEqual(at.plain);
     };
     for (const move of KEY_MOVES) {
