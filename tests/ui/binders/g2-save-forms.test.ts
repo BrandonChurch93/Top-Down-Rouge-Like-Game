@@ -72,7 +72,7 @@ function afterPress(of: Carried, tipKeys: string[], composed = false): { faults:
   const tip = all.find((el) => (el.children ?? []).some((child) => child.text_key !== undefined && tipKeys.includes(child.text_key)));
   if (button === undefined || tip === undefined) return { faults: ['no tip or no Export'], gap: null };
   if (composed) {
-    // The tip where the file itself lays it: the binder's own move of it taken back (src/ui/binders/g2/tip-clear.ts).
+    // The tip where the file itself lays it, whatever a binder did with it (it moves none: tests/ui/binders/g2-tip-clear.test.ts).
     const its = of.file.elements.find((el) => el.name === tip.name);
     if (its === undefined) return { faults: ['the tip is not the file\'s own'], gap: null };
     tip.box = structuredClone(its.box);
@@ -161,9 +161,9 @@ describe('the Save group of the Settings has a composed form for every way the s
     expect(tips).toBeGreaterThan(0);
   }, G2_READS_FILES_MS);
 
-  // "As in the planning's own form" is said of the tip as each file is COMPOSED. The binder then lays a tip clear of
-  // the save status' own words (row O2999; tests/ui/binders/g2-tip-clear.test.ts holds where): never higher than composed.
-  it('THE TIP STANDS OVER EXPORT IN THE PAGE AS IT IS: the list begun at its top and brought to Export by the page\'s own least move, the tip lies on no control but Export, Export is whole in the window, the tip is composed over it as in the planning\'s own form, and bound it stands no higher than composed', () => {
+  // "As in the planning's own form" is said of the tip as each file is COMPOSED. The binder moves no tip (row O2999
+  // as the lead ruled it; tests/ui/binders/g2-tip-clear.test.ts): bound, it stands where it is composed.
+  it('THE TIP STANDS OVER EXPORT IN THE PAGE AS IT IS: the list begun at its top and brought to Export by the page\'s own least move, the tip lies on no control but Export, Export is whole in the window, the tip is composed over it as in the planning\'s own form, and bound it stands where it is composed', () => {
     const faults: string[] = [];
     let seen = NONE;
     for (const { family, size } of WINDOWS) {
@@ -181,7 +181,7 @@ describe('the Save group of the Settings has a composed form for every way the s
         for (const fault of found.faults) faults.push(`${family}${size}: ${told(way)}: ${fault}`);
         const made = afterPress(of, tipKeys, true);
         if (made.gap !== plan.gap) faults.push(`${family}${size}: ${told(way)}: the tip is composed ${made.gap} px over Export, ${plan.gap} in the planning's own form`);
-        if (found.gap === null || made.gap === null || found.gap > made.gap) faults.push(`${family}${size}: ${told(way)}: bound, the tip stands ${found.gap} px over Export, higher than the ${made.gap} it is composed at`);
+        if (found.gap === null || made.gap === null || found.gap !== made.gap) faults.push(`${family}${size}: ${told(way)}: bound, the tip stands ${found.gap} px over Export, not the ${made.gap} it is composed at`);
         seen += 1;
       }
     }

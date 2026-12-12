@@ -1,36 +1,41 @@
-// THE NOTICE OVER EXPORT LIES ON NO WORDS (the keeper's row O2999; the lead's finding of Dec 10, 2026, 11:40 PM MT,
-// on the sheet of the Settings after a press of Export: "the notice Save code copied lies over the line under the
-// save status in every after pane, words over words").
+// THE NOTICE OVER EXPORT STANDS AS ITS FILE LAYS IT, AND NO LINE GIVES WAY TO IT (the keeper's row O2999, as the
+// lead ruled it).
 //
-// WHAT A PLAYER SEES WHERE THIS FILE FAILS. The Settings, the Save group, a press of EXPORT SAVE CODE. The tip
-// `Save code copied.` stands over the button (game-plan/PACKS.md l.183: "The Settings row's answer stands in the
-// tooltip over the button, as `Save code copied.` does over `EXPORT SAVE CODE`"), and its plate lies on the lines
-// under the save status: `This sa[Save code copied.]e. Importing a code replaces it.` On the iPad its upper edge
-// cuts the feet of `Saved on this device`; on the sideways phone at Text 125 it lies on the end of `Save status`.
-// It stands so until the next press.
+// THE ROW'S FIRST CURE, TAKEN OUT. The lead's finding of Dec 10, 2026, 11:40 PM MT ("the notice Save code copied
+// lies over the line under the save status in every after pane, words over words") was cured in the binder: the
+// lines under the tip's plate were not drawn while the tip stood, and the tip moved off the save status' own
+// words (src/ui/binders/g2/tip-clear.ts, out with this turn). The lead then ruled by the plan, Dec 11, 2026,
+// 5:28 AM MT (tests/app/export-notice-over-words.test.ts l.13 states it): game-plan/rulings/LR511.md l.155, (m),
+// "For every tip: it never lies on a control other than the one it speaks of, nor on that control's own words; it
+// may lie on words that are no control", and l.195, (az), "`Save code copied.` is held to (m)'s rule for every
+// tip". And on Dec 12, 2026, 2:23 PM MT (his g2s187 (1)): the call comes out of the binder, "the tip stands as the
+// plannings files lay it", and this file is "turned to hold that the binder takes no line and moves no tip".
+//
+// WHAT A PLAYER SEES WHERE THIS FILE FAILS. The Settings, the Save group, a press of EXPORT SAVE CODE (or, on the
+// sideways phone over a paused ride, of the dead IMPORT SAVE CODE). The tip stands over its button, and a line of
+// the Save group he could read a press before is gone while it stands: "No saved run." or the line that says
+// where the save is kept (tests/app/save-form-call.test.ts, which this binder made red in 48 of 72); or the tip
+// stands off the place its file lays it.
 //
 // THE CLAUSES, on every carried file of the Settings that holds the tip, in every family and at every Text size,
 // bound by the screen's binder:
-//   1. no line under the save status (a line of the list on no plate) is shown on a row the tip's plate crosses:
-//      by its box down, across the whole list, so the notice takes the room of the small print in every window
-//      alike and no line stands cut or alone beside the plate (on the sideways phone the plate stood between
-//      `Save version 1` and the line of the scope, a hand from the first);
-//   2. the tip's plate lies on no ink of the save status' own words (its label and its value): the ink across as
-//      the table of widths gives it, the box down;
-//   3. kept: the tip is shown whole, its words told; its pointer stands on its own plate and over its button, and
-//      its foot no lower than the head of the button's words; the plate stays in the list's room across;
-//   4. kept: every button of the list stands as before; a word of the save status not shown is one the tip's plate
-//      lies on (where no move of the tip clears it: the reason over the dead Import of the sideways phone), and
-//      under Export's notice none gives way;
-//   5. kept: on a file with no tip the binder hides no line of the list.
+//   1. the files are there: each with its plate, its pointer, its button, and lines under the save status;
+//   2. THE BINDER MOVES NO TIP: bound, the tip, its plate and its pointer stand in the boxes the file lays, the
+//      tip's words are told, and it stands over the button it stood over;
+//   3. THE BINDER TAKES NO LINE FOR THE TIP: bound, every word of the list on no control (the lines under the save
+//      status and the status' own words) stands as it does in the same file bound with the tip taken out: the
+//      same words in the same boxes, none hidden and none moved;
+//   4. kept: every button of the list stands as before;
+//   5. the ruling's case is met: in some file a line that is no control stands, shown, on a row the tip's plate
+//      crosses.
+// NOT HELD HERE: what the tip may lie on (LR511 (m): tests/app/export-notice-over-words.test.ts, on the driven
+// core); the lines of each form (tests/app/save-form-call.test.ts).
 // No word and no number of the game is typed: the names are the planning's own (pipeline/compose/moments/
 // settings.py `TIP`; the kit's parts `tooltip` and `tooltip.pointer`).
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { each } from '../../../src/ui/bind';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { LINE_HEIGHT, saidBy, widths, wordWidth } from '../../../src/ui/own-words';
+import { saidBy, widths } from '../../../src/ui/own-words';
 import { bind, screens } from '../../../src/ui/binders/settings';
-import { sizeAt } from '../../../src/ui/text-size';
 import { boundOf, carried, composedOf, G2_READS_FILES_MS } from './g2-kit';
 import type { Carried } from './g2-kit';
 
@@ -39,14 +44,11 @@ vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 const SCREEN = screens[0];
 const TIP = 'tip over ';
 const PLATE = 'tooltip', POINTER = 'tooltip.pointer';
-/** Export's notice, by its key (game-plan/GAME-PLAN-text.md l.383). */
-const NOTICE = 'menu.save.export_done';
 const NONE = [].length;
 const HALF = [null, null].length;
 const HAIR = 1e-6;
 const SHOWN = 12;
 type Box = [number, number, number, number];
-const laps = (a: Box, b: Box): boolean => a[0] < b[0] + b[2] - HAIR && b[0] < a[0] + a[2] - HAIR && a[1] < b[1] + b[3] - HAIR && b[1] < a[1] + a[3] - HAIR;
 
 /** Two boxes share a row: they lap down, wherever they stand across. */
 const crosses = (a: Box, b: Box): boolean => a[1] < b[1] + b[3] - HAIR && b[1] < a[1] + a[3] - HAIR;
@@ -68,13 +70,6 @@ function placed(elements: LayoutElement[]): Placed[] {
   return out;
 }
 const hasWords = (el: LayoutElement): boolean => el.text_key !== undefined || el.text !== undefined;
-/** The ink of an element's words across, in its box as it is aligned: the whole box where the words are wider or the table does not hold them. */
-function inkAcross(of: Carried, p: Placed): Box {
-  const wide = wordWidth(p.el, of.file, saidBy(p.el));
-  if (wide === null || wide >= p.box[2]) return p.box;
-  const start = p.el.align === 'left' ? p.box[0] : p.el.align === 'right' ? p.box[0] + p.box[2] - wide : p.box[0] + (p.box[2] - wide) / HALF;
-  return [start, p.box[1], wide, p.box[3]];
-}
 interface Read { tip: Placed | null; plate: Placed | null; pointer: Placed | null; list: Placed | null; button: Placed | null; loose: Placed[]; plated: Placed[]; buttons: Placed[]; all: Placed[] }
 /** A bound file read: the tip, its plate and pointer, the list its button stands in, the list's lines on no plate, the words on a read plate, the buttons. */
 function read(elements: LayoutElement[]): Read {
@@ -103,11 +98,14 @@ function read(elements: LayoutElement[]): Read {
 const FILES = carried(SCREEN);
 const TIPPED = FILES.filter((of) => of.file.elements.some((el) => el.name.startsWith(TIP)));
 const bound = (of: Carried): LayoutElement[] => boundOf(bind, SCREEN, of);
+/** The same file with its tip taken out, bound. */
+const untipped = (of: Carried): LayoutElement[] => boundOf(bind, SCREEN, { ...of, file: { ...of.file, elements: of.file.elements.filter((el) => !el.name.startsWith(TIP)) } });
+const stands = (p: Placed | null): [string, Box] | null => (p === null ? null : [p.el.name, p.box]);
 
-describe('the notice over Export lies on no words (row O2999)', () => {
+describe('the notice over Export stands as its file lays it, and no line gives way to it (row O2999, as the lead ruled it)', () => {
   beforeAll(async () => { await widths(); });
 
-  it('there are files with the tip, each with its plate, its pointer, its button and lines on no plate under the save status as carried', () => {
+  it('1. there are files with the tip, each with its plate, its pointer, its button and lines on no plate under the save status as carried', () => {
     expect(TIPPED.length).toBeGreaterThan(NONE);
     for (const of of TIPPED) {
       const was = read(structuredClone(of.file.elements));
@@ -115,66 +113,37 @@ describe('the notice over Export lies on no words (row O2999)', () => {
     }
   });
 
-  it('1. no line of the list on no plate is shown on a row the tip\'s plate crosses', () => {
-    const faults: string[] = [];
-    for (const of of TIPPED) {
-      const now = read(bound(of));
-      for (const line of now.loose) if (crosses(line.box, now.plate!.box)) faults.push(`${of.name}: ${line.el.name}`);
-    }
-    expect(faults.slice(NONE, SHOWN), `${faults.length} faults`).toEqual([]);
-  });
-
-  it('2. the tip\'s plate lies on no ink of the save status\' own words', () => {
-    const faults: string[] = [];
-    for (const of of TIPPED) {
-      const now = read(bound(of));
-      for (const word of now.plated) if (laps(inkAcross(of, word), now.plate!.box)) faults.push(`${of.name}: ${word.el.name}`);
-    }
-    expect(faults.slice(NONE, SHOWN), `${faults.length} faults`).toEqual([]);
-  });
-
-  it('3. kept: the tip is shown whole and its words told; the pointer stands on its plate and over its button, its foot no lower than the head of the button\'s words; the plate stays in the list\'s room across', () => {
+  it('2. the binder moves no tip: bound, the tip, its plate and its pointer stand in the boxes the file lays, its words are told, and it stands over the button it stood over', () => {
     const faults: string[] = [];
     for (const of of TIPPED) {
       const elements = bound(of), now = read(elements), was = read(structuredClone(of.file.elements));
-      if (now.plate === null || now.pointer === null || now.button === null || now.list === null) { faults.push(`${of.name}: the tip is not whole`); continue; }
+      if (now.tip === null || now.plate === null || now.pointer === null || now.button === null) { faults.push(`${of.name}: the tip is not whole`); continue; }
+      expect([stands(now.tip), stands(now.plate), stands(now.pointer)], of.name).toEqual([stands(was.tip), stands(was.plate), stands(was.pointer)]);
       const said = saidBy(now.plate.el);
       if (!composedOf(of.file, elements).items.some((item) => item.kind === 'text' && item.text === said)) faults.push(`${of.name}: the tip's words are not told`);
       if (now.button.el.name !== was.button!.el.name) faults.push(`${of.name}: the tip stands over ${now.button.el.name}, not ${was.button!.el.name}`);
-      const [p, plate, button] = [now.pointer.box, now.plate.box, now.button.box];
-      if (p[0] < plate[0] - HAIR || p[0] + p[2] > plate[0] + plate[2] + HAIR) faults.push(`${of.name}: the pointer stands off its plate across`);
-      if (p[1] > plate[1] + plate[3] + HAIR || p[1] + p[3] < plate[1] + plate[3] - HAIR) faults.push(`${of.name}: the pointer does not hang from its plate`);
-      const head = button[1] + (button[3] - sizeAt(now.button.el, of.file) * LINE_HEIGHT) / HALF;
-      if (p[1] + p[3] > head + HAIR) faults.push(`${of.name}: the pointer's foot ${p[1] + p[3]} lies under the head of the button's words ${head}`);
-      if (p[1] + p[3] < was.pointer!.box[1] + was.pointer!.box[3] - HAIR) faults.push(`${of.name}: the tip was raised`);
-      if (plate[0] < now.list.box[0] - HAIR || plate[0] + plate[2] > now.list.box[0] + now.list.box[2] + HAIR) faults.push(`${of.name}: the plate leaves the list's room across`);
-      if (plate[2] !== was.plate!.box[2] || plate[3] !== was.plate!.box[3]) faults.push(`${of.name}: the plate changed its size`);
     }
     expect(faults.slice(NONE, SHOWN), `${faults.length} faults`).toEqual([]);
   });
 
-  it('4. kept: every button of the list stands as before; a word of the save status not shown lies under the tip\'s plate, and under Export\'s notice none gives way', () => {
-    let gave = NONE;
+  it('3. the binder takes no line for the tip: bound, every word of the list on no control stands as in the same file bound with the tip taken out', () => {
     for (const of of TIPPED) {
-      const now = read(bound(of)), was = read(structuredClone(of.file.elements));
-      expect(now.buttons.map((p) => [p.el.name, p.box]), of.name).toEqual(was.buttons.map((p) => [p.el.name, p.box]));
-      const gone = was.plated.filter((p) => !now.plated.some((q) => q.el.name === p.el.name));
-      for (const word of gone) expect(laps(inkAcross(of, word), now.plate!.box), `${of.name}: ${word.el.name}`).toBe(true);
-      if (now.plate!.el.text_key === NOTICE) expect(gone.map((p) => p.el.name), of.name).toEqual([]);
-      gave += gone.length;
+      const now = read(bound(of)), bare = read(untipped(of));
+      expect(bare.tip, of.name).toBeNull();
+      expect(now.loose.map(stands), `${of.name}: the lines on no plate`).toEqual(bare.loose.map(stands));
+      expect(now.plated.map(stands), `${of.name}: the words on a read plate`).toEqual(bare.plated.map(stands));
     }
-    // The fall-back is met: some file's tip can be moved clear by no way.
-    expect(gave).toBeGreaterThan(NONE);
   });
 
-  it('5. kept: on a file with no tip the binder hides no line of the list, and moves none', () => {
-    const plain = FILES.filter((of) => !TIPPED.includes(of));
-    expect(plain.length).toBeGreaterThan(NONE);
-    const hiddenOf = (elements: LayoutElement[]): string[] => [...each(elements)].filter((el) => el.hidden === true && hasWords(el)).map((el) => el.name);
-    for (const of of plain) {
-      const was = structuredClone(of.file.elements), now = bound(of);
-      const [a, b] = [read(was), read(now)];
-      expect(b.loose.map((p) => [p.el.name, p.box]).filter(([name]) => !hiddenOf(was).includes(name as string)), of.name).toEqual(a.loose.map((p) => [p.el.name, p.box]).filter(([name]) => !hiddenOf(now).includes(name as string)));
+  it('4. kept: every button of the list stands as before', () => {
+    for (const of of TIPPED) {
+      const now = read(bound(of)), was = read(structuredClone(of.file.elements));
+      expect(now.buttons.map(stands), of.name).toEqual(was.buttons.map(stands));
     }
+  });
+
+  it('5. the ruling\'s case is met: in some file a line that is no control stands, shown, on a row the tip\'s plate crosses', () => {
+    const under = TIPPED.filter((of) => { const now = read(bound(of)); return now.loose.some((line) => crosses(line.box, now.plate!.box)); });
+    expect(under.length).toBeGreaterThan(NONE);
   });
 });

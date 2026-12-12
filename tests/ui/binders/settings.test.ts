@@ -7,7 +7,6 @@ import rules from '../../../src/data/ui/rules.json';
 import type { SettingName } from '../../../src/data/index';
 import { each, find, kids } from '../../../src/ui/bind';
 import type { BindContext } from '../../../src/ui/bind';
-import { clearTips } from '../../../src/ui/binders/g2/tip-clear';
 import { NEEDS, SET, SHAKE, bind, choiceWords, isCalm, isDim, lessControl, moreControl, press, rowsOn, screens, settingControl, shakePairs, viewOf } from '../../../src/ui/binders/settings';
 import type { SettingsView } from '../../../src/ui/binders/settings';
 import { BINDERS } from '../../../src/ui/bound';
@@ -54,11 +53,11 @@ function shown(of: Carried, view?: SettingsView, alone = false): LayoutElement[]
   return elements;
 }
 /**
- * A carried file's elements as the binder leaves what is no row's: its rules pointed, and a tip over a button laid
- * clear of the words it lay on (src/ui/binders/g2/tip-clear.ts; tests/ui/binders/g2-tip-clear.test.ts holds where
- * it stands and which lines give way; row O2999). A copy; the file stays.
+ * A carried file's elements as the binder leaves what is no row's: its rules pointed and its wells lined, and
+ * nothing else: a tip over a button stands as the file lays it and no line gives way to it (row O2999 as the lead
+ * ruled it; tests/ui/binders/g2-tip-clear.test.ts holds it). A copy; the file stays.
  */
-const left = (of: Carried): LayoutElement[] => { const copy = asLaid(of.file.elements); clearTips(copy, of.file); return copy; };
+const left = (of: Carried): LayoutElement[] => asLaid(of.file.elements);
 const part = (row: LayoutElement, role: string): RowPart | null => kids(row).find((k) => k.role === role) ?? null;
 const rowOf = (elements: LayoutElement[], setting: string): LayoutElement | null => rowsOn(elements).find((r) => r.setting === setting)?.row ?? null;
 const numberIn = (text: string): number => Number(/\d+(?:\.\d+)?/.exec(text)?.[0]);
