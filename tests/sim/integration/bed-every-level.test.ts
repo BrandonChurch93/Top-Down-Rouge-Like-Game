@@ -28,20 +28,24 @@
 // picks (the fighter takes the first card). MEASURED before this file stood, by a probe of the same ride
 // (Dec 11, 2026, the first seed; lands 1 to 5 over main 567ee9a4, 6 to 8 over c8fa7029): 80 of 80 by a Clear,
 // 0 faults, none capped; replay equal was NOT asked by that probe.
-import { afterAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 import { buildModules, checkReplay, ticksOf } from '../../../src/sim/index';
 import { levelId } from '../../../src/sim/contract/index';
 import type { LevelId, RunStart } from '../../../src/sim/contract/index';
 import { BED_SEEDS, FightRider, bedRun, data, start } from './bed';
+import { rideLimit } from './limits';
+
+// The file's limit, as every file of the bed names one (limits.test.ts): the ride's, for its hooks. A test of
+// it rides a whole level twice and names its own, longer one below.
+rideLimit();
 
 const MS_PER_S = 1000;
 /**
- * The limit of one test of this file on the machine's own clock, named (the lead's rule (1) of Dec 4, 2026):
- * a whole level ridden under the bed's watch and played again by checkReplay, on a loaded seat. Of the test
- * alone: no rule of the game reads it.
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule (1) of Dec 4, 2026)
+ * and given to each test as its own: a whole level ridden under the bed's watch and played again by
+ * checkReplay, on a loaded seat. Of the test alone: no rule of the game reads it.
  */
 const SWEEP_MS = 1800 * MS_PER_S;
-vi.setConfig({ testTimeout: SWEEP_MS, hookTimeout: SWEEP_MS });
 
 /** The bed's own cap, as bed.ts has it for the first level: so many lengths of the level, in calls. */
 const CAP_LENGTHS = 2;
@@ -94,7 +98,7 @@ describe.runIf(picked.length > 0)('O2, the bed over every level: one ride a leve
       expect(check.equal).toBe(true);
       expect(check.matched).toBe(run.file.checkpoints.length);
       expect(JSON.parse(JSON.stringify(run.file))).toEqual(run.file);
-    });
+    }, SWEEP_MS);
   }
 
   afterAll(() => {
