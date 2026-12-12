@@ -17,6 +17,7 @@ import { NOT_JUDGED_SETUP_FILE } from '../../tools/lib/judged-data.mjs';
 import { MODULE_NAMES } from '../../src/sim/contract/modules';
 import * as stubs from '../../src/sim/contract/stubs';
 import { buildModules } from '../../src/sim/index';
+import casesSettings from './modules-watch/cases.config';
 import { NEW_KEY, keyAt, moduleAt } from './modules-watch/names';
 import {
   HOW,
@@ -334,6 +335,15 @@ describe('the guard of the modules\' watches, read by the runner before every te
     const text = readFileSync(at(CASES_SETTINGS), 'utf8');
     expect(text).toContain(`const GUARD = '${MODULES_WATCH_SETUP}';`);
     expect(text).toContain('setupFiles: [NOT_JUDGED_SETUP_FILE, GUARD]');
+  });
+
+  it('gives every case a time limit of its own and never the runner\'s: a case loads the rules, which outlasts the runner\'s limit on a loaded machine', () => {
+    // FOUND RED Dec 11, 2026, 11:56 PM MT, in a ride of the whole of tests/tools: "INSIDE loads the rules in its
+    // body" ended with "Test timed out in 5000ms", the runner's own limit, and two tests of this file were red by it.
+    expect(casesSettings.test.testTimeout).toBeGreaterThanOrEqual(READ_LIMIT_MS);
+    expect(casesSettings.test.hookTimeout).toBeGreaterThanOrEqual(READ_LIMIT_MS);
+    // The whole ride of the cases keeps its own bound above one case's.
+    expect(RIDE_LIMIT_MS).toBeGreaterThan(casesSettings.test.testTimeout);
   });
 
   it('keeps its cases out of the whole run: none of them ends as a test file does', () => {
