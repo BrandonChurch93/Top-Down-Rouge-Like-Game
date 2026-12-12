@@ -66,8 +66,13 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * and of the Defeat, composed under each banner of the save (the keeper's row O3042 and the Victory's half of
  * O3019; pipeline/compose/moments/victory.py, defeat.py; `victory` and `defeat` in CARRY.json's `build`) hold
  * 216 more (the turned pieces of the planning's own results they are composed of).
+ * Counted anew by G2 on Dec 11, 2026 with one carry, none with children: the build's own 504 files of Main with
+ * the longest record of the open level (the keeper's row O3220; pipeline/compose/moments/main_menu.py;
+ * `<moment>_longest_not_approved` in CARRY.json's `build`) hold 86 more, each the pointer of a lock tooltip
+ * (`tooltip pointer`), as the moments they are composed of hold it. The 96 files of the Loadout's found
+ * weapons carried the same day (row O196) hold none.
  */
-const TURNED = 5884;
+const TURNED = 5970;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 
