@@ -1,5 +1,25 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 12:15 PM MT, Dec 12: the store of rev 312 is built with kp65 in it; picks 1380 to 1383; lots ADP and ADM back whole
+
+No rev in this entry: rev 312 of `work/OWED.md`, THE LANDING REV OF THE EIGHTH ROUND (T68), is NOT DONE: its store is built (MEASURED by its script, exit 0; its text says it closed at 12:08 PM MT), its page is not made, nothing of it is pushed or handed in. The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN. Free 10,436 MB (MEASURED, `df`). Every count of a lot below is STATED by the seat named.
+
+THE STORE OF REV 312 (MEASURED by a read of the store file, not yet of a pushed page): 3,374 rows, 1,323 open; 8 closed in this rev (O1634, O1856, O2832, O2955, O3073, O3100, O3259 on the lead's kp65 (1); O3295 on his pm304 (1), my pick named to him at 11:40 AM MT); 13 new rows, O3364 to O3376; 13 rows under another wait; row O407 opened again; the mark of the first ten minutes on 88 open rows (63 by a stated line, 25 by my reading); 34 rows wait on the look sample alone; 251 mails quoted, 852 kept and not laid. By what an open row waits on: nothing 484, the lead 280, another owner 195, not owed 142, Brandon 124, the phase 98. The sweep by ancestry against main 02dfdff035c829feb1a1b9021385ca3a125d15e6 closes nothing (rule G2; GitHub's compare is not made by me).
+
+PICKS of the keeper since 12:02 PM MT (RULE 24 (1); each by HIGH mail, the lead's pm273 (6)):
+- 1380, LOT ADS, floor reader 5: 71 rows of the lead's column, O101 to O2203: what is asked of him, whether a mail of his since answers it, the kind, the column, the head. Reason: the lead's column is the widest that no lot has read whole against his mails pm294 to kp65.
+- 1381, LOT ADT, floor reader 4: 72 rows of the lead's column, O2216 to O3353, the same fields. Reason: the other half of the same column, a second seat so neither lot is over 80 rows.
+- 1382, LOT ADU, floor reader 3: 78 rows of the phase, under the look rule (pm274 (7)): which wait on a look alone. Reason: the count of the look sample is owed to the lead in each mail and the phase's rows were not read for it.
+- 1383, LOT ADV, the scene's builder: his own eleven open rows that wait on nothing (O407, O534, O760, O1282, O2257, O2482, O2577, O2716, O3283, O3289, O3323): buildable yes or no, then a cure head a row over 02dfdff0 on the prober's yes. Reason: his list stood empty at 12:13 PM (pm303, Rule 24 (6)); O3323 and O2577 change what a player sees, so their cure goes to the lead first.
+
+IN since 12:02 PM, kept for rev 313 (each STATED by its sender; nothing closed, no column moved by me):
+- floor reader 4, 12:05 PM: LOT ADP WHOLE, 113 rows: FITS 30, DOES NOT FIT 83; ten rows their owner could build now (O75, O171, O461, O1007, O1428, O1535, O1808, O2222, O2709, O2892); fourteen built and handed that wait on the lead's taking of a head (O94, O467, O706, O1553, O1613, O2370, O2432, O2614, O2697, O3102, O3203, O3207, O3208, O3209). OWED BY ME: one line to each owner of the ten but the marks' painter (pm196); the fourteen named to the lead in the hand-in of rev 312.
+- the boss' builder, 12:09 PM: one head, agent/boss_builder-one c8c80272d7c123ca4dd2b37eeec5e1d40674dcf8 (O3143 and O3351); 31 tests red in 9 files, none new, by his word.
+- the scene's builder, 12:13 PM: LOT ADM DONE on 02dfdff0: 30 files, exit 0 on 30, passed 351, failed 0, skipped 80, expected fail 2; 40 rows: whole 12, in part 7, not 21; O2253's fault stands on 02dfdff0 as an expected fail (src/sim/enemies/index.ts l.2476).
+- the contract's builder, 12:14 PM: hand-in for a clause of O1940, 58bfe4665604a5581df37772a3d7db170d8e2ecd on agent/contract-stone-glide-ride, tests alone; measured by him on his cut 13e37adf, nothing over 02dfdff0; the row does not close by it.
+
+NOT DONE, mine: the page of rev 312, its cut, its push and its hand-in; the lines to the owners of floor reader 4's ten rows; the line to the third screens' helper on O2967, O2001 and O3253; a second reader for O2327, O2709, O2892.
+
 ## 12:02 PM MT, Dec 12: the lead's kp65 of 11:38 AM is in and is being laid into rev 312; picks 1366 to 1379; two deals of mine withdrawn
 
 No rev in this entry: rev 312 of `work/OWED.md`, THE LANDING REV OF THE EIGHTH ROUND (T68), is NOT DONE: its store is being made again with the lead's mail of 11:38 AM MT (his kp65) folded in; its page is not made; nothing of it is pushed or handed in. The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN. Free 10,486 MB (MEASURED, `df`). Every count of a lot below is STATED by the seat named; I rode nothing. Main is `02dfdff035c829feb1a1b9021385ca3a125d15e6` by the prober's word of 10:22 AM MT; I read of it ancestry and file names alone.
