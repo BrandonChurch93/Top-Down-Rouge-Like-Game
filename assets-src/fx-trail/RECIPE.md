@@ -134,3 +134,18 @@ Along the middle of the band runs a thin, slightly wavy white-hot line. From it 
 
 The background is pure flat black (#000000) everywhere and nothing else: no ground, no grass, no scorch marks, no smoke, no horse, no hooves, no hoofprints, no knight, no weapon, no enemies, no text, no letters, no numbers, no labels, no frame. No red-pink, no crimson glow, no blue, no green, no purple, no lens flare.
 ```
+
+## THE LOOK SAMPLE'S LIST, THE PICTURE TRAIL: EVERY TICK OF THE FADE AFTER A HALT, AND THE TURN (Dec 11, 2026, 6:33 PM MT; no take, nothing of the game moved)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+The leaf `Dusk Knight - The mounts fire trail, every tick of its fade after a halt and its turn at 3 times, with it and without, a Fire starter, Borderland Keep level 1 from tick 1100, the computer, the page of e96a26b9 - main c8fa7029 - 2844x4302.jpg` and `proof/fade-strip-wide-e96a26b9.measures.json` are made by `fade_strip.py` (its head says the proof it makes before it writes) from two sets of stills of ONE ride of the dev page, each on a clean tree of e96a26b9 with the pack of main c8fa7029:
+
+```
+node src/world/effects/dev/still.mjs --windows wide --packed public/assets --out out/work/trail/game --starter fireball --halt 1100 --tick 1096 --more 1097,1098,...,1159
+node src/world/effects/dev/still.mjs --windows wide --packed public/assets --out out/work/trail/none --starter fireball --halt 1100 --tick 1096 --more 1097,1098,...,1159 --muteshapes mutation_fire
+python3 assets-src/fx-trail/fade_strip.py --game trail/game --none trail/none --halt 1100 --main c8fa7029d88c70e47457b27133c6221084672c38 --faults "..."
+```
+
+(each set with a HEAD.json beside it: the commit, trackedOrNewFilesChanged 0, when made). The ride was found by `--starter fireball --shapes 600,1800` (a length begun every 15 ticks from tick 1; every turn 10 degrees); the stored rides hold no fire line (`--replay replays/la1-1-all-seed-0.json --shapes 0,20000`, and la1-1-none-seed-0). The script refuses a name that stands.

@@ -1,0 +1,17 @@
+{
+  "part": "fx-spit",
+  "pack": "common",
+  "size": {
+    "px": 1488,
+    "setting": "shot_body_max_len_L"
+  },
+  "anchor": "centre",
+  "alpha": "clean",
+  "frames": [
+    {
+      "name": "spit",
+      "file": "pieces/spit.png",
+      "from": "original/t1_spit_bile.png"
+    }
+  ]
+}

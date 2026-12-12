@@ -1,0 +1,347 @@
+{
+ "window": "wide",
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "page": {
+  "commit": "5e2a810260652a58ef6dea4cb7914b47418dc2f0",
+  "trackedOrNewFilesChanged": 0,
+  "made": "Dec 11, 2026, 6:36 PM MT"
+ },
+ "made": "Dec 11, 2026, 6:33 PM MT",
+ "ride": "replays/la1-1-all-seed-0.json",
+ "seed": 0,
+ "pxPerL": 64.91815476190476,
+ "brightFrom": 230,
+ "crossOwnBoxInTheWindowPx": [
+  1127,
+  539,
+  1218,
+  630
+ ],
+ "cutInTheWindowPx": [
+  1037,
+  449,
+  1308,
+  720
+ ],
+ "closeCutInTheWindowPx": [
+  1091,
+  503,
+  1254,
+  666
+ ],
+ "runs": {
+  "asis": [
+   18318,
+   18326
+  ],
+  "calm": [
+   18319,
+   18326
+  ]
+ },
+ "ticks": {
+  "asis": [
+   {
+    "tick": 18316,
+    "brightPxOfTheCutWith": 6002,
+    "brightPxOfTheCutWithout": 6002,
+    "pxOfTheCross": 0
+   },
+   {
+    "tick": 18317,
+    "brightPxOfTheCutWith": 6000,
+    "brightPxOfTheCutWithout": 6000,
+    "pxOfTheCross": 0
+   },
+   {
+    "tick": 18318,
+    "brightPxOfTheCutWith": 3931,
+    "brightPxOfTheCutWithout": 3774,
+    "pxOfTheCross": 504,
+    "boxPx": [
+     41,
+     41
+    ],
+    "weight": 84.5,
+    "greatestChangeOf765": 485
+   },
+   {
+    "tick": 18319,
+    "brightPxOfTheCutWith": 2720,
+    "brightPxOfTheCutWithout": 2432,
+    "pxOfTheCross": 1078,
+    "boxPx": [
+     61,
+     61
+    ],
+    "weight": 174.2,
+    "greatestChangeOf765": 472
+   },
+   {
+    "tick": 18320,
+    "brightPxOfTheCutWith": 1024,
+    "brightPxOfTheCutWithout": 604,
+    "pxOfTheCross": 1651,
+    "boxPx": [
+     75,
+     75
+    ],
+    "weight": 286.1,
+    "greatestChangeOf765": 513
+   },
+   {
+    "tick": 18321,
+    "brightPxOfTheCutWith": 685,
+    "brightPxOfTheCutWithout": 197,
+    "pxOfTheCross": 2122,
+    "boxPx": [
+     85,
+     85
+    ],
+    "weight": 449.3,
+    "greatestChangeOf765": 685
+   },
+   {
+    "tick": 18322,
+    "brightPxOfTheCutWith": 795,
+    "brightPxOfTheCutWithout": 271,
+    "pxOfTheCross": 2381,
+    "boxPx": [
+     91,
+     90
+    ],
+    "weight": 477.3,
+    "greatestChangeOf765": 699
+   },
+   {
+    "tick": 18323,
+    "brightPxOfTheCutWith": 986,
+    "brightPxOfTheCutWithout": 521,
+    "pxOfTheCross": 2385,
+    "boxPx": [
+     91,
+     91
+    ],
+    "weight": 391.9,
+    "greatestChangeOf765": 705
+   },
+   {
+    "tick": 18324,
+    "brightPxOfTheCutWith": 714,
+    "brightPxOfTheCutWithout": 313,
+    "pxOfTheCross": 2381,
+    "boxPx": [
+     91,
+     91
+    ],
+    "weight": 364.8,
+    "greatestChangeOf765": 679
+   },
+   {
+    "tick": 18325,
+    "brightPxOfTheCutWith": 597,
+    "brightPxOfTheCutWithout": 273,
+    "pxOfTheCross": 2380,
+    "boxPx": [
+     91,
+     91
+    ],
+    "weight": 320.8,
+    "greatestChangeOf765": 649
+   },
+   {
+    "tick": 18326,
+    "brightPxOfTheCutWith": 384,
+    "brightPxOfTheCutWithout": 218,
+    "pxOfTheCross": 2397,
+    "boxPx": [
+     91,
+     91
+    ],
+    "weight": 241.8,
+    "greatestChangeOf765": 500
+   },
+   {
+    "tick": 18327,
+    "brightPxOfTheCutWith": 228,
+    "brightPxOfTheCutWithout": 228,
+    "pxOfTheCross": 0
+   },
+   {
+    "tick": 18328,
+    "brightPxOfTheCutWith": 140,
+    "brightPxOfTheCutWithout": 140,
+    "pxOfTheCross": 0
+   },
+   {
+    "tick": 18329,
+    "brightPxOfTheCutWith": 166,
+    "brightPxOfTheCutWithout": 166,
+    "pxOfTheCross": 0
+   },
+   {
+    "tick": 18330,
+    "brightPxOfTheCutWith": 159,
+    "brightPxOfTheCutWithout": 159,
+    "pxOfTheCross": 0
+   },
+   {
+    "tick": 18331,
+    "brightPxOfTheCutWith": 122,
+    "brightPxOfTheCutWithout": 122,
+    "pxOfTheCross": 0
+   }
+  ],
+  "calm": [
+   {
+    "tick": 18316,
+    "brightPxOfTheCutWith": 1114,
+    "brightPxOfTheCutWithout": 1114,
+    "pxOfTheCross": 0
+   },
+   {
+    "tick": 18317,
+    "brightPxOfTheCutWith": 934,
+    "brightPxOfTheCutWithout": 934,
+    "pxOfTheCross": 0
+   },
+   {
+    "tick": 18318,
+    "brightPxOfTheCutWith": 439,
+    "brightPxOfTheCutWithout": 439,
+    "pxOfTheCross": 0
+   },
+   {
+    "tick": 18319,
+    "brightPxOfTheCutWith": 275,
+    "brightPxOfTheCutWithout": 273,
+    "pxOfTheCross": 1996,
+    "boxPx": [
+     91,
+     91
+    ],
+    "weight": 48.2,
+    "greatestChangeOf765": 137
+   },
+   {
+    "tick": 18320,
+    "brightPxOfTheCutWith": 254,
+    "brightPxOfTheCutWithout": 161,
+    "pxOfTheCross": 2330,
+    "boxPx": [
+     91,
+     91
+    ],
+    "weight": 263.2,
+    "greatestChangeOf765": 760
+   },
+   {
+    "tick": 18321,
+    "brightPxOfTheCutWith": 519,
+    "brightPxOfTheCutWithout": 145,
+    "pxOfTheCross": 2383,
+    "boxPx": [
+     91,
+     91
+    ],
+    "weight": 483.8,
+    "greatestChangeOf765": 753
+   },
+   {
+    "tick": 18322,
+    "brightPxOfTheCutWith": 730,
+    "brightPxOfTheCutWithout": 216,
+    "pxOfTheCross": 2409,
+    "boxPx": [
+     91,
+     91
+    ],
+    "weight": 565.7,
+    "greatestChangeOf765": 760
+   },
+   {
+    "tick": 18323,
+    "brightPxOfTheCutWith": 611,
+    "brightPxOfTheCutWithout": 171,
+    "pxOfTheCross": 2386,
+    "boxPx": [
+     91,
+     91
+    ],
+    "weight": 486.8,
+    "greatestChangeOf765": 765
+   },
+   {
+    "tick": 18324,
+    "brightPxOfTheCutWith": 536,
+    "brightPxOfTheCutWithout": 165,
+    "pxOfTheCross": 2393,
+    "boxPx": [
+     91,
+     91
+    ],
+    "weight": 448.0,
+    "greatestChangeOf765": 763
+   },
+   {
+    "tick": 18325,
+    "brightPxOfTheCutWith": 425,
+    "brightPxOfTheCutWithout": 146,
+    "pxOfTheCross": 2387,
+    "boxPx": [
+     91,
+     91
+    ],
+    "weight": 388.8,
+    "greatestChangeOf765": 762
+   },
+   {
+    "tick": 18326,
+    "brightPxOfTheCutWith": 251,
+    "brightPxOfTheCutWithout": 136,
+    "pxOfTheCross": 2399,
+    "boxPx": [
+     91,
+     91
+    ],
+    "weight": 275.2,
+    "greatestChangeOf765": 751
+   },
+   {
+    "tick": 18327,
+    "brightPxOfTheCutWith": 189,
+    "brightPxOfTheCutWithout": 189,
+    "pxOfTheCross": 0
+   },
+   {
+    "tick": 18328,
+    "brightPxOfTheCutWith": 130,
+    "brightPxOfTheCutWithout": 130,
+    "pxOfTheCross": 0
+   },
+   {
+    "tick": 18329,
+    "brightPxOfTheCutWith": 167,
+    "brightPxOfTheCutWithout": 167,
+    "pxOfTheCross": 0
+   },
+   {
+    "tick": 18330,
+    "brightPxOfTheCutWith": 159,
+    "brightPxOfTheCutWithout": 159,
+    "pxOfTheCross": 0
+   },
+   {
+    "tick": 18331,
+    "brightPxOfTheCutWith": 122,
+    "brightPxOfTheCutWithout": 122,
+    "pxOfTheCross": 0
+   }
+  ]
+ },
+ "leaf": {
+  "file": "Dusk Knight - The Smite cross as built and under Reduce Motion with Flashing off, every tick, with it and without, the giant of Borderland Keep level 1 from tick 18318, a stored ride, the computer, the page of 5e2a8102 - main c8fa7029 - 3165x3072.jpg",
+  "bytes": 2670118
+ },
+ "faults": "(1) ONE THING READS AS ANOTHER: on this giant the cross lies over his shield and his axe's haft; a four-rayed gold glint there reads as a flash off his metal or the spark of a parried blow, not as a blow of another kind. As built, on its first two ticks the whole body is still white from the hit's flash and the cross is a small gold star inside the white. (2) FLICKER OR POP: as built the cross opens over five ticks and is then gone on one tick while it still weighs half its most. Under Reduce Motion with Flashing off there is no cross on the first tick it has as built, a faint whole one the tick after, its most three ticks after that, and it goes on one tick likewise: it reads late, after the blow. (3) THE ROW'S OWN QUESTION, whether it wants a ray frame of its own: at 3 times it is four thin even rays and a round heart, clean and sharp but slight: a lens glint, small on a giant, with none of the painted body of the weapons' lights beside it. A fresh eye would not name it a holy blow. (4) UNDER REDUCE MOTION WITH FLASHING OFF the cross is not dimmer than as built: against its own twin it weighs more on most ticks (why is NOT MEASURED here; my reading, STATED: as built the hit's own light lies under the cross in both stills and leaves it less room to change a pixel). What the setting takes away is the body's white flash, which is not this painter's; the hit as a whole holds no more bright pixels than as built on every tick, as the order of Dec 4 asks; the rays stay with Flashing off by the ruling that stands (src/world/effects/smite.ts l.77). MY PICK: nothing cured before the look sample (the guard). After it, by my own rank: a ray frame of its own for the Smite (a take, only on a line to the lead), and a fade-out in place of the last tick's cut; the late cross under Reduce Motion is the mend as ordered and stays unless the lead says otherwise."
+}

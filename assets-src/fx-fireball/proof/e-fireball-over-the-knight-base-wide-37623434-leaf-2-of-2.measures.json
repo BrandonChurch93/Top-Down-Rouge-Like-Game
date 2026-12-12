@@ -1,0 +1,1672 @@
+{
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "page": "37623434e2aee9380afc1af3efdc46427f04ef94",
+ "made": "Dec 11, 2026, 9:46 PM MT",
+ "picks": {
+  "BEFORE": 2,
+  "AFTER": 2,
+  "REACH": 1.5,
+  "ROOM_L": [
+   1.3,
+   2.4,
+   0.7
+  ],
+  "PER": 11,
+  "SEEN": 12,
+  "EDGE": 1.5
+ },
+ "cutPx": [
+  758,
+  465,
+  1023,
+  787
+ ],
+ "ride": {
+  "counts": {
+   "blastsOfTheForm": 269,
+   "theKnightInsideTheCircleOnTheTickItLands": 3,
+   "aHandOpenOnATickOfTheStrip": 5,
+   "nearTheEdge": 192
+  },
+  "fit": 72,
+  "keptTicks": 6,
+  "keptBy": "kinds.ts SHAPE_KEPT_S 0.1 s at 60 steps a second",
+  "hurtsOnTicks": [
+   21186,
+   21197
+  ],
+  "theKnightFromItsPlaceOnTheTickItLandsL": 0.876,
+  "theFitNearestFirstL": [
+   0.88,
+   1.27,
+   1.65,
+   1.75,
+   1.77,
+   1.79,
+   1.8,
+   1.86
+  ]
+ },
+ "moments": [
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21184,
+   "step": 21404,
+   "phase": "tell",
+   "hurts": false,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 1,
+   "view": {
+    "x": -3.842896361011346,
+    "y": -71.46183895080684,
+    "w": 29.260311542207607,
+    "h": 16.45892524249178
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.8383885005332776,
+    "y": -71.46869407083109,
+    "w": 29.30476418974849,
+    "h": 16.483929856733525
+   },
+   "knight": {
+    "x": -4.263568550006718,
+    "y": -70.1417014560188
+   },
+   "knightAStepBefore": {
+    "x": -4.263568550006718,
+    "y": -70.20836812268546
+   },
+   "theKnightFromTheBlastsPlaceL": 0.949
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21185,
+   "step": 21405,
+   "phase": "tell",
+   "hurts": false,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 1,
+   "view": {
+    "x": -3.8475193137015573,
+    "y": -71.45385086421673,
+    "w": 29.212921899371523,
+    "h": 16.43226856839648
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.842896361011346,
+    "y": -71.46183895080684,
+    "w": 29.260311542207607,
+    "h": 16.45892524249178
+   },
+   "knight": {
+    "x": -4.263568550006718,
+    "y": -70.07503478935213
+   },
+   "knightAStepBefore": {
+    "x": -4.263568550006718,
+    "y": -70.1417014560188
+   },
+   "theKnightFromTheBlastsPlaceL": 0.911
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21186,
+   "step": 21406,
+   "phase": "live",
+   "hurts": true,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 1,
+   "view": {
+    "x": -3.8522517125626243,
+    "y": -71.44461672972157,
+    "w": 29.162687042343208,
+    "h": 16.404011461318056
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.8475193137015573,
+    "y": -71.45385086421673,
+    "w": 29.212921899371523,
+    "h": 16.43226856839648
+   },
+   "knight": {
+    "x": -4.263568550006718,
+    "y": -70.00836812268547
+   },
+   "knightAStepBefore": {
+    "x": -4.263568550006718,
+    "y": -70.07503478935213
+   },
+   "theKnightFromTheBlastsPlaceL": 0.876
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21187,
+   "step": 21407,
+   "phase": "live",
+   "hurts": true,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 1,
+   "view": {
+    "x": -3.857090083742537,
+    "y": -71.43402376874296,
+    "w": 29.109698752225647,
+    "h": 16.374205548126927
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.8522517125626243,
+    "y": -71.44461672972157,
+    "w": 29.162687042343208,
+    "h": 16.404011461318056
+   },
+   "knight": {
+    "x": -4.263568550006718,
+    "y": -69.9417014560188
+   },
+   "knightAStepBefore": {
+    "x": -4.263568550006718,
+    "y": -70.00836812268547
+   },
+   "theKnightFromTheBlastsPlaceL": 0.846
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21188,
+   "step": 21408,
+   "phase": "live",
+   "hurts": true,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 1,
+   "view": {
+    "x": -3.862032569456851,
+    "y": -71.42196034560322,
+    "w": 29.054048810121813,
+    "h": 16.34290245569352
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.857090083742537,
+    "y": -71.43402376874296,
+    "w": 29.109698752225647,
+    "h": 16.374205548126927
+   },
+   "knight": {
+    "x": -4.263568550006718,
+    "y": -69.87503478935214
+   },
+   "knightAStepBefore": {
+    "x": -4.263568550006718,
+    "y": -69.9417014560188
+   },
+   "theKnightFromTheBlastsPlaceL": 0.819
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21189,
+   "step": 21409,
+   "phase": "live",
+   "hurts": true,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 1,
+   "view": {
+    "x": -3.867078469017199,
+    "y": -71.40831668577934,
+    "w": 28.995828997134673,
+    "h": 16.310153810888256
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.862032569456851,
+    "y": -71.42196034560322,
+    "w": 29.054048810121813,
+    "h": 16.34290245569352
+   },
+   "knight": {
+    "x": -4.263568550006718,
+    "y": -69.80836812268548
+   },
+   "knightAStepBefore": {
+    "x": -4.263568550006718,
+    "y": -69.87503478935214
+   },
+   "theKnightFromTheBlastsPlaceL": 0.797
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21190,
+   "step": 21410,
+   "phase": "live",
+   "hurts": true,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 1,
+   "view": {
+    "x": -3.8722278626188005,
+    "y": -71.39298548966477,
+    "w": 28.935131094367215,
+    "h": 16.27601124058156
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.867078469017199,
+    "y": -71.40831668577934,
+    "w": 28.995828997134673,
+    "h": 16.310153810888256
+   },
+   "knight": {
+    "x": -4.263568550006718,
+    "y": -69.74170145601882
+   },
+   "knightAStepBefore": {
+    "x": -4.263568550006718,
+    "y": -69.80836812268548
+   },
+   "theKnightFromTheBlastsPlaceL": 0.781
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21191,
+   "step": 21411,
+   "phase": "live",
+   "hurts": true,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 1,
+   "view": {
+    "x": -3.8774813054328163,
+    "y": -71.37586245689172,
+    "w": 28.872046882922405,
+    "h": 16.240526371643853
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.8722278626188005,
+    "y": -71.39298548966477,
+    "w": 28.935131094367215,
+    "h": 16.27601124058156
+   },
+   "knight": {
+    "x": -4.263568550006718,
+    "y": -69.67503478935215
+   },
+   "knightAStepBefore": {
+    "x": -4.263568550006718,
+    "y": -69.74170145601882
+   },
+   "theKnightFromTheBlastsPlaceL": 0.769
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21192,
+   "step": 21412,
+   "phase": "live",
+   "hurts": true,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 1,
+   "view": {
+    "x": -3.88283958124184,
+    "y": -71.35684673422094,
+    "w": 28.806668143903217,
+    "h": 16.20375083094556
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.8774813054328163,
+    "y": -71.37586245689172,
+    "w": 28.872046882922405,
+    "h": 16.240526371643853
+   },
+   "knight": {
+    "x": -4.263568550006718,
+    "y": -69.60836812268549
+   },
+   "knightAStepBefore": {
+    "x": -4.263568550006718,
+    "y": -69.67503478935215
+   },
+   "theKnightFromTheBlastsPlaceL": 0.764
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21193,
+   "step": 21413,
+   "phase": "live",
+   "hurts": true,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 1,
+   "view": {
+    "x": -3.888303506334153,
+    "y": -71.33584129822029,
+    "w": 28.73908665841264,
+    "h": 16.16573624535711
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.88283958124184,
+    "y": -71.35684673422094,
+    "w": 28.806668143903217,
+    "h": 16.20375083094556
+   },
+   "knight": {
+    "x": -4.263568550006718,
+    "y": -69.54170145601883
+   },
+   "knightAStepBefore": {
+    "x": -4.263568550006718,
+    "y": -69.60836812268549
+   },
+   "theKnightFromTheBlastsPlaceL": 0.764
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21194,
+   "step": 21414,
+   "phase": "live",
+   "hurts": true,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 1,
+   "view": {
+    "x": -3.8938737756606616,
+    "y": -71.3127532823969,
+    "w": 28.66939420755363,
+    "h": 16.126534241748917
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.888303506334153,
+    "y": -71.33584129822029,
+    "w": 28.73908665841264,
+    "h": 16.16573624535711
+   },
+   "knight": {
+    "x": -4.263568550006718,
+    "y": -69.47503478935216
+   },
+   "knightAStepBefore": {
+    "x": -4.263568550006718,
+    "y": -69.54170145601883
+   },
+   "theKnightFromTheBlastsPlaceL": 0.77
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21195,
+   "step": 21415,
+   "phase": "live",
+   "hurts": true,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 1,
+   "view": {
+    "x": -3.8995508443806903,
+    "y": -71.28749425709039,
+    "w": 28.597682572429164,
+    "h": 16.086196446991405
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.8938737756606616,
+    "y": -71.3127532823969,
+    "w": 28.66939420755363,
+    "h": 16.126534241748917
+   },
+   "knight": {
+    "x": -4.263568550006718,
+    "y": -69.4083681226855
+   },
+   "knightAStepBefore": {
+    "x": -4.263568550006718,
+    "y": -69.47503478935216
+   },
+   "theKnightFromTheBlastsPlaceL": 0.782
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21196,
+   "step": 21416,
+   "phase": "live",
+   "hurts": true,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 1,
+   "view": {
+    "x": -3.906949755714764,
+    "y": -71.26030190294311,
+    "w": 28.52404353414223,
+    "h": 16.044774487955003
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.8995508443806903,
+    "y": -71.28749425709039,
+    "w": 28.597682572429164,
+    "h": 16.086196446991405
+   },
+   "knight": {
+    "x": -4.289095948909604,
+    "y": -69.34678243969265
+   },
+   "knightAStepBefore": {
+    "x": -4.263568550006718,
+    "y": -69.4083681226855
+   },
+   "theKnightFromTheBlastsPlaceL": 0.773
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21197,
+   "step": 21417,
+   "phase": "live",
+   "hurts": true,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 1,
+   "view": {
+    "x": -3.9150792980231985,
+    "y": -71.23090011125446,
+    "w": 28.4485688737958,
+    "h": 16.002319991510138
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.906949755714764,
+    "y": -71.26030190294311,
+    "w": 28.52404353414223,
+    "h": 16.044774487955003
+   },
+   "knight": {
+    "x": -4.31462334781249,
+    "y": -69.28519675669979
+   },
+   "knightAStepBefore": {
+    "x": -4.289095948909604,
+    "y": -69.34678243969265
+   },
+   "theKnightFromTheBlastsPlaceL": 0.77
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21198,
+   "step": 21418,
+   "phase": null,
+   "hurts": false,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 0,
+   "view": {
+    "x": -3.923992964137959,
+    "y": -71.19922585819475,
+    "w": 28.37135037249284,
+    "h": 15.958884584527222
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.9150792980231985,
+    "y": -71.23090011125446,
+    "w": 28.4485688737958,
+    "h": 16.002319991510138
+   },
+   "knight": {
+    "x": -4.340150746715376,
+    "y": -69.22361107370693
+   },
+   "knightAStepBefore": {
+    "x": -4.31462334781249,
+    "y": -69.28519675669979
+   },
+   "theKnightFromTheBlastsPlaceL": 0.773
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21199,
+   "step": 21419,
+   "phase": null,
+   "hurts": false,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 0,
+   "view": {
+    "x": -3.933740732201314,
+    "y": -71.16522072502077,
+    "w": 28.292479811336335,
+    "h": 15.914519893876687
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.923992964137959,
+    "y": -71.19922585819475,
+    "w": 28.37135037249284,
+    "h": 15.958884584527222
+   },
+   "knight": {
+    "x": -4.365678145618262,
+    "y": -69.16202539071408
+   },
+   "knightAStepBefore": {
+    "x": -4.340150746715376,
+    "y": -69.22361107370693
+   },
+   "theKnightFromTheBlastsPlaceL": 0.781
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21200,
+   "step": 21420,
+   "phase": null,
+   "hurts": false,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 0,
+   "view": {
+    "x": -3.944368965669848,
+    "y": -71.12883101310612,
+    "w": 28.212048971429248,
+    "h": 15.869277546428952
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.933740732201314,
+    "y": -71.16522072502077,
+    "w": 28.292479811336335,
+    "h": 15.914519893876687
+   },
+   "knight": {
+    "x": -4.391205544521148,
+    "y": -69.10043970772122
+   },
+   "knightAStepBefore": {
+    "x": -4.365678145618262,
+    "y": -69.16202539071408
+   },
+   "theKnightFromTheBlastsPlaceL": 0.795
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21201,
+   "step": 21421,
+   "phase": null,
+   "hurts": false,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 0,
+   "view": {
+    "x": -3.9559203526312996,
+    "y": -71.09000784727326,
+    "w": 28.130149633874566,
+    "h": 15.823209169054444
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.944368965669848,
+    "y": -71.12883101310612,
+    "w": 28.212048971429248,
+    "h": 15.869277546428952
+   },
+   "knight": {
+    "x": -4.4167329434240346,
+    "y": -69.03885402472837
+   },
+   "knightAStepBefore": {
+    "x": -4.391205544521148,
+    "y": -69.10043970772122
+   },
+   "theKnightFromTheBlastsPlaceL": 0.814
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21202,
+   "step": 21422,
+   "phase": null,
+   "hurts": false,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 0,
+   "view": {
+    "x": -3.9710878880826885,
+    "y": -71.05048109557612,
+    "w": 28.04687357977526,
+    "h": 15.776366388623583
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.9559203526312996,
+    "y": -71.09000784727326,
+    "w": 28.130149633874566,
+    "h": 15.823209169054444
+   },
+   "knight": {
+    "x": -4.463873395503137,
+    "y": -68.99171357264926
+   },
+   "knightAStepBefore": {
+    "x": -4.4167329434240346,
+    "y": -69.03885402472837
+   },
+   "theKnightFromTheBlastsPlaceL": 0.813
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21203,
+   "step": 21423,
+   "phase": null,
+   "hurts": false,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 0,
+   "view": {
+    "x": -3.9879735092194126,
+    "y": -71.00891964120919,
+    "w": 27.962312590234298,
+    "h": 15.728800832006792
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.9710878880826885,
+    "y": -71.05048109557612,
+    "w": 28.04687357977526,
+    "h": 15.776366388623583
+   },
+   "knight": {
+    "x": -4.51101384758224,
+    "y": -68.94457312057015
+   },
+   "knightAStepBefore": {
+    "x": -4.463873395503137,
+    "y": -68.99171357264926
+   },
+   "theKnightFromTheBlastsPlaceL": 0.817
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21204,
+   "step": 21424,
+   "phase": null,
+   "hurts": false,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 0,
+   "view": {
+    "x": -4.006645566970089,
+    "y": -70.96531417963942,
+    "w": 27.876558446354668,
+    "h": 15.6805641260745
+   },
+   "viewOfTheStepBefore": {
+    "x": -3.9879735092194126,
+    "y": -71.00891964120919,
+    "w": 27.962312590234298,
+    "h": 15.728800832006792
+   },
+   "knight": {
+    "x": -4.558154299661343,
+    "y": -68.89743266849105
+   },
+   "knightAStepBefore": {
+    "x": -4.51101384758224,
+    "y": -68.94457312057015
+   },
+   "theKnightFromTheBlastsPlaceL": 0.826
+  },
+  {
+   "look": "fireball",
+   "form": "base",
+   "rank": 5,
+   "starter": "fireball",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/fireball-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 21205,
+   "step": 21425,
+   "phase": null,
+   "hurts": false,
+   "shape": {
+    "id": 2984,
+    "x": -5.0268608146329985,
+    "y": -69.5777752671389,
+    "r": 1.25,
+    "from": 21144,
+    "until": 21197
+   },
+   "shapesOfTheWeaponListed": 0,
+   "view": {
+    "x": -4.023645501934484,
+    "y": -70.9173057678885,
+    "w": 27.789702929239333,
+    "h": 15.631707897697124
+   },
+   "viewOfTheStepBefore": {
+    "x": -4.006645566970089,
+    "y": -70.96531417963942,
+    "w": 27.876558446354668,
+    "h": 15.6805641260745
+   },
+   "knight": {
+    "x": -4.583681698564229,
+    "y": -68.8358469854982
+   },
+   "knightAStepBefore": {
+    "x": -4.558154299661343,
+    "y": -68.89743266849105
+   },
+   "theKnightFromTheBlastsPlaceL": 0.864
+  }
+ ],
+ "cells": [
+  {
+   "tick": 21184,
+   "theBlastHurts": false,
+   "phaseOfTheCircle": "tell",
+   "theKnightFromTheBlastsPlaceL": 0.949,
+   "pxPerL": 65.518,
+   "theBlastsPlaceDrawnAtPx": [
+    882.1,
+    663.9
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    932.1,
+    622.6
+   ],
+   "knightPx": 5545,
+   "paintPx": 1274,
+   "knightPxUnderThePaint": 175,
+   "ofThoseChangedByMoreThanSeen": 111,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 39,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 97,
+   "meanChangeOnHisPxUnderThePaintOf255": 28.1,
+   "shareOfTheKnightUnderThePaint": 0.032,
+   "shareOfTheKnightThePaintLiesOver": 0.02,
+   "howMuchOfHimShowsThrough": 1.025,
+   "thePaintsFarthestPxFromTheBlastsPlaceL": 1.11,
+   "thatAsAShareOfTheRadius": 0.89,
+   "shareOfTheRoundUnderThePaint": 0.06,
+   "paintPxOutsideTheRound": 0
+  },
+  {
+   "tick": 21185,
+   "theBlastHurts": false,
+   "phaseOfTheCircle": "tell",
+   "theKnightFromTheBlastsPlaceL": 0.911,
+   "pxPerL": 65.618,
+   "theBlastsPlaceDrawnAtPx": [
+    882.3,
+    663.6
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    932.4,
+    626.6
+   ],
+   "knightPx": 5603,
+   "paintPx": 1250,
+   "knightPxUnderThePaint": 135,
+   "ofThoseChangedByMoreThanSeen": 105,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 14,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 116,
+   "meanChangeOnHisPxUnderThePaintOf255": 35.6,
+   "shareOfTheKnightUnderThePaint": 0.024,
+   "shareOfTheKnightThePaintLiesOver": 0.019,
+   "howMuchOfHimShowsThrough": 1.112,
+   "thePaintsFarthestPxFromTheBlastsPlaceL": 1.03,
+   "thatAsAShareOfTheRadius": 0.82,
+   "shareOfTheRoundUnderThePaint": 0.06,
+   "paintPxOutsideTheRound": 0
+  },
+  {
+   "tick": 21186,
+   "theBlastHurts": true,
+   "phaseOfTheCircle": "live",
+   "theKnightFromTheBlastsPlaceL": 0.876,
+   "pxPerL": 65.724,
+   "theBlastsPlaceDrawnAtPx": [
+    882.5,
+    663.3
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    932.7,
+    630.6
+   ],
+   "knightPx": 5605,
+   "paintPx": 2392,
+   "knightPxUnderThePaint": 0,
+   "ofThoseChangedByMoreThanSeen": 0,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 0,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 0,
+   "meanChangeOnHisPxUnderThePaintOf255": null,
+   "shareOfTheKnightUnderThePaint": 0.0,
+   "shareOfTheKnightThePaintLiesOver": 0.0,
+   "thePaintsFarthestPxFromTheBlastsPlaceL": 0.52,
+   "thatAsAShareOfTheRadius": 0.42,
+   "shareOfTheRoundUnderThePaint": 0.11,
+   "paintPxOutsideTheRound": 0
+  },
+  {
+   "tick": 21187,
+   "theBlastHurts": true,
+   "phaseOfTheCircle": "live",
+   "theKnightFromTheBlastsPlaceL": 0.846,
+   "pxPerL": 65.838,
+   "theBlastsPlaceDrawnAtPx": [
+    882.7,
+    662.9
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    932.9,
+    634.6
+   ],
+   "knightPx": 5614,
+   "paintPx": 7129,
+   "knightPxUnderThePaint": 153,
+   "ofThoseChangedByMoreThanSeen": 92,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 45,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 89,
+   "meanChangeOnHisPxUnderThePaintOf255": 31.0,
+   "shareOfTheKnightUnderThePaint": 0.027,
+   "shareOfTheKnightThePaintLiesOver": 0.016,
+   "howMuchOfHimShowsThrough": 1.18,
+   "thePaintsFarthestPxFromTheBlastsPlaceL": 0.92,
+   "thatAsAShareOfTheRadius": 0.74,
+   "shareOfTheRoundUnderThePaint": 0.34,
+   "paintPxOutsideTheRound": 0
+  },
+  {
+   "tick": 21188,
+   "theBlastHurts": true,
+   "phaseOfTheCircle": "live",
+   "theKnightFromTheBlastsPlaceL": 0.819,
+   "pxPerL": 65.957,
+   "theBlastsPlaceDrawnAtPx": [
+    882.8,
+    662.4
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    933.2,
+    638.4
+   ],
+   "knightPx": 5635,
+   "paintPx": 10252,
+   "knightPxUnderThePaint": 636,
+   "ofThoseChangedByMoreThanSeen": 219,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 344,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 86,
+   "meanChangeOnHisPxUnderThePaintOf255": 16.6,
+   "shareOfTheKnightUnderThePaint": 0.113,
+   "shareOfTheKnightThePaintLiesOver": 0.039,
+   "howMuchOfHimShowsThrough": 1.13,
+   "thePaintsFarthestPxFromTheBlastsPlaceL": 1.1,
+   "thatAsAShareOfTheRadius": 0.88,
+   "shareOfTheRoundUnderThePaint": 0.48,
+   "paintPxOutsideTheRound": 0
+  },
+  {
+   "tick": 21189,
+   "theBlastHurts": true,
+   "phaseOfTheCircle": "live",
+   "theKnightFromTheBlastsPlaceL": 0.797,
+   "pxPerL": 66.084,
+   "theBlastsPlaceDrawnAtPx": [
+    883.0,
+    661.9
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    933.5,
+    642.2
+   ],
+   "knightPx": 5725,
+   "paintPx": 11243,
+   "knightPxUnderThePaint": 1038,
+   "ofThoseChangedByMoreThanSeen": 329,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 558,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 93,
+   "meanChangeOnHisPxUnderThePaintOf255": 14.0,
+   "shareOfTheKnightUnderThePaint": 0.181,
+   "shareOfTheKnightThePaintLiesOver": 0.057,
+   "howMuchOfHimShowsThrough": 1.084,
+   "thePaintsFarthestPxFromTheBlastsPlaceL": 1.16,
+   "thatAsAShareOfTheRadius": 0.93,
+   "shareOfTheRoundUnderThePaint": 0.52,
+   "paintPxOutsideTheRound": 0
+  },
+  {
+   "tick": 21190,
+   "theBlastHurts": true,
+   "phaseOfTheCircle": "live",
+   "theKnightFromTheBlastsPlaceL": 0.781,
+   "pxPerL": 66.216,
+   "theBlastsPlaceDrawnAtPx": [
+    883.2,
+    661.2
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    933.7,
+    645.9
+   ],
+   "knightPx": 5767,
+   "paintPx": 11564,
+   "knightPxUnderThePaint": 1317,
+   "ofThoseChangedByMoreThanSeen": 428,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 693,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 89,
+   "meanChangeOnHisPxUnderThePaintOf255": 14.6,
+   "shareOfTheKnightUnderThePaint": 0.228,
+   "shareOfTheKnightThePaintLiesOver": 0.074,
+   "howMuchOfHimShowsThrough": 1.1,
+   "thePaintsFarthestPxFromTheBlastsPlaceL": 1.16,
+   "thatAsAShareOfTheRadius": 0.93,
+   "shareOfTheRoundUnderThePaint": 0.54,
+   "paintPxOutsideTheRound": 0
+  },
+  {
+   "tick": 21191,
+   "theBlastHurts": true,
+   "phaseOfTheCircle": "live",
+   "theKnightFromTheBlastsPlaceL": 0.769,
+   "pxPerL": 66.355,
+   "theBlastsPlaceDrawnAtPx": [
+    883.4,
+    660.4
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    934.0,
+    649.6
+   ],
+   "knightPx": 5775,
+   "paintPx": 12068,
+   "knightPxUnderThePaint": 1648,
+   "ofThoseChangedByMoreThanSeen": 477,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 970,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 106,
+   "meanChangeOnHisPxUnderThePaintOf255": 12.4,
+   "shareOfTheKnightUnderThePaint": 0.285,
+   "shareOfTheKnightThePaintLiesOver": 0.083,
+   "howMuchOfHimShowsThrough": 1.119,
+   "thePaintsFarthestPxFromTheBlastsPlaceL": 1.17,
+   "thatAsAShareOfTheRadius": 0.94,
+   "shareOfTheRoundUnderThePaint": 0.56,
+   "paintPxOutsideTheRound": 0
+  },
+  {
+   "tick": 21192,
+   "theBlastHurts": true,
+   "phaseOfTheCircle": "live",
+   "theKnightFromTheBlastsPlaceL": 0.764,
+   "pxPerL": 66.5,
+   "theBlastsPlaceDrawnAtPx": [
+    883.6,
+    659.6
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    934.3,
+    653.1
+   ],
+   "knightPx": 5809,
+   "paintPx": 12192,
+   "knightPxUnderThePaint": 1947,
+   "ofThoseChangedByMoreThanSeen": 546,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 1166,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 94,
+   "meanChangeOnHisPxUnderThePaintOf255": 12.4,
+   "shareOfTheKnightUnderThePaint": 0.335,
+   "shareOfTheKnightThePaintLiesOver": 0.094,
+   "howMuchOfHimShowsThrough": 1.138,
+   "thePaintsFarthestPxFromTheBlastsPlaceL": 1.17,
+   "thatAsAShareOfTheRadius": 0.94,
+   "shareOfTheRoundUnderThePaint": 0.56,
+   "paintPxOutsideTheRound": 0
+  },
+  {
+   "tick": 21193,
+   "theBlastHurts": true,
+   "phaseOfTheCircle": "live",
+   "theKnightFromTheBlastsPlaceL": 0.764,
+   "pxPerL": 66.651,
+   "theBlastsPlaceDrawnAtPx": [
+    883.7,
+    658.6
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    934.6,
+    656.5
+   ],
+   "knightPx": 5771,
+   "paintPx": 12141,
+   "knightPxUnderThePaint": 2121,
+   "ofThoseChangedByMoreThanSeen": 477,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 1356,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 92,
+   "meanChangeOnHisPxUnderThePaintOf255": 8.7,
+   "shareOfTheKnightUnderThePaint": 0.368,
+   "shareOfTheKnightThePaintLiesOver": 0.083,
+   "howMuchOfHimShowsThrough": 1.142,
+   "thePaintsFarthestPxFromTheBlastsPlaceL": 1.17,
+   "thatAsAShareOfTheRadius": 0.94,
+   "shareOfTheRoundUnderThePaint": 0.56,
+   "paintPxOutsideTheRound": 0
+  },
+  {
+   "tick": 21194,
+   "theBlastHurts": true,
+   "phaseOfTheCircle": "live",
+   "theKnightFromTheBlastsPlaceL": 0.77,
+   "pxPerL": 66.808,
+   "theBlastsPlaceDrawnAtPx": [
+    883.9,
+    657.5
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    934.9,
+    659.9
+   ],
+   "knightPx": 5785,
+   "paintPx": 12141,
+   "knightPxUnderThePaint": 2395,
+   "ofThoseChangedByMoreThanSeen": 471,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 1623,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 112,
+   "meanChangeOnHisPxUnderThePaintOf255": 7.9,
+   "shareOfTheKnightUnderThePaint": 0.414,
+   "shareOfTheKnightThePaintLiesOver": 0.081,
+   "howMuchOfHimShowsThrough": 1.107,
+   "thePaintsFarthestPxFromTheBlastsPlaceL": 1.16,
+   "thatAsAShareOfTheRadius": 0.93,
+   "shareOfTheRoundUnderThePaint": 0.55,
+   "paintPxOutsideTheRound": 0
+  },
+  {
+   "tick": 21195,
+   "theBlastHurts": true,
+   "phaseOfTheCircle": "live",
+   "theKnightFromTheBlastsPlaceL": 0.782,
+   "pxPerL": 66.97,
+   "theBlastsPlaceDrawnAtPx": [
+    884.1,
+    656.2
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    935.2,
+    663.1
+   ],
+   "knightPx": 5810,
+   "paintPx": 11937,
+   "knightPxUnderThePaint": 2583,
+   "ofThoseChangedByMoreThanSeen": 506,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 1769,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 90,
+   "meanChangeOnHisPxUnderThePaintOf255": 6.3,
+   "shareOfTheKnightUnderThePaint": 0.445,
+   "shareOfTheKnightThePaintLiesOver": 0.087,
+   "howMuchOfHimShowsThrough": 1.054,
+   "thePaintsFarthestPxFromTheBlastsPlaceL": 1.17,
+   "thatAsAShareOfTheRadius": 0.94,
+   "shareOfTheRoundUnderThePaint": 0.54,
+   "paintPxOutsideTheRound": 0
+  },
+  {
+   "tick": 21196,
+   "theBlastHurts": true,
+   "phaseOfTheCircle": "live",
+   "theKnightFromTheBlastsPlaceL": 0.773,
+   "pxPerL": 67.138,
+   "theBlastsPlaceDrawnAtPx": [
+    884.3,
+    654.8
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    935.6,
+    666.2
+   ],
+   "knightPx": 5822,
+   "paintPx": 11343,
+   "knightPxUnderThePaint": 1664,
+   "ofThoseChangedByMoreThanSeen": 440,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 1005,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 153,
+   "meanChangeOnHisPxUnderThePaintOf255": 8.0,
+   "shareOfTheKnightUnderThePaint": 0.286,
+   "shareOfTheKnightThePaintLiesOver": 0.076,
+   "howMuchOfHimShowsThrough": 1.042,
+   "thePaintsFarthestPxFromTheBlastsPlaceL": 1.18,
+   "thatAsAShareOfTheRadius": 0.94,
+   "shareOfTheRoundUnderThePaint": 0.51,
+   "paintPxOutsideTheRound": 0
+  },
+  {
+   "tick": 21197,
+   "theBlastHurts": true,
+   "phaseOfTheCircle": "live",
+   "theKnightFromTheBlastsPlaceL": 0.77,
+   "pxPerL": 67.312,
+   "theBlastsPlaceDrawnAtPx": [
+    884.6,
+    653.3
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    934.3,
+    668.8
+   ],
+   "knightPx": 5835,
+   "paintPx": 6461,
+   "knightPxUnderThePaint": 1104,
+   "ofThoseChangedByMoreThanSeen": 237,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 736,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 120,
+   "meanChangeOnHisPxUnderThePaintOf255": 8.3,
+   "shareOfTheKnightUnderThePaint": 0.189,
+   "shareOfTheKnightThePaintLiesOver": 0.041,
+   "howMuchOfHimShowsThrough": 1.0,
+   "thePaintsFarthestPxFromTheBlastsPlaceL": 1.18,
+   "thatAsAShareOfTheRadius": 0.94,
+   "shareOfTheRoundUnderThePaint": 0.29,
+   "paintPxOutsideTheRound": 0
+  },
+  {
+   "tick": 21198,
+   "theBlastHurts": false,
+   "phaseOfTheCircle": null,
+   "theKnightFromTheBlastsPlaceL": 0.773,
+   "pxPerL": 67.49,
+   "theBlastsPlaceDrawnAtPx": [
+    885.0,
+    651.6
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    933.0,
+    671.3
+   ],
+   "knightPx": 6082,
+   "paintPx": 3010,
+   "knightPxUnderThePaint": 564,
+   "ofThoseChangedByMoreThanSeen": 139,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 395,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 61,
+   "meanChangeOnHisPxUnderThePaintOf255": 7.8,
+   "shareOfTheKnightUnderThePaint": 0.093,
+   "shareOfTheKnightThePaintLiesOver": 0.023,
+   "howMuchOfHimShowsThrough": 0.998
+  },
+  {
+   "tick": 21199,
+   "theBlastHurts": false,
+   "phaseOfTheCircle": null,
+   "theKnightFromTheBlastsPlaceL": 0.781,
+   "pxPerL": 67.674,
+   "theBlastsPlaceDrawnAtPx": [
+    885.4,
+    649.7
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    931.8,
+    673.7
+   ],
+   "knightPx": 6104,
+   "paintPx": 2084,
+   "knightPxUnderThePaint": 435,
+   "ofThoseChangedByMoreThanSeen": 134,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 264,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 50,
+   "meanChangeOnHisPxUnderThePaintOf255": 8.6,
+   "shareOfTheKnightUnderThePaint": 0.071,
+   "shareOfTheKnightThePaintLiesOver": 0.022,
+   "howMuchOfHimShowsThrough": 1.002
+  },
+  {
+   "tick": 21200,
+   "theBlastHurts": false,
+   "phaseOfTheCircle": null,
+   "theKnightFromTheBlastsPlaceL": 0.795,
+   "pxPerL": 67.863,
+   "theBlastsPlaceDrawnAtPx": [
+    885.8,
+    647.7
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    930.7,
+    675.9
+   ],
+   "knightPx": 6159,
+   "paintPx": 1096,
+   "knightPxUnderThePaint": 153,
+   "ofThoseChangedByMoreThanSeen": 116,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 6,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 31,
+   "meanChangeOnHisPxUnderThePaintOf255": 15.8,
+   "shareOfTheKnightUnderThePaint": 0.025,
+   "shareOfTheKnightThePaintLiesOver": 0.019,
+   "howMuchOfHimShowsThrough": 1.123
+  },
+  {
+   "tick": 21201,
+   "theBlastHurts": false,
+   "phaseOfTheCircle": null,
+   "theKnightFromTheBlastsPlaceL": 0.814,
+   "pxPerL": 68.056,
+   "theBlastsPlaceDrawnAtPx": [
+    886.3,
+    645.6
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    929.6,
+    678.0
+   ],
+   "knightPx": 6209,
+   "paintPx": 376,
+   "knightPxUnderThePaint": 91,
+   "ofThoseChangedByMoreThanSeen": 29,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 0,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 18,
+   "meanChangeOnHisPxUnderThePaintOf255": 11.7,
+   "shareOfTheKnightUnderThePaint": 0.015,
+   "shareOfTheKnightThePaintLiesOver": 0.005,
+   "howMuchOfHimShowsThrough": 1.139
+  },
+  {
+   "tick": 21202,
+   "theBlastHurts": false,
+   "phaseOfTheCircle": null,
+   "theKnightFromTheBlastsPlaceL": 0.813,
+   "pxPerL": 68.254,
+   "theBlastsPlaceDrawnAtPx": [
+    886.9,
+    643.2
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    928.5,
+    680.0
+   ],
+   "knightPx": 5681,
+   "paintPx": 0,
+   "knightPxUnderThePaint": 0,
+   "ofThoseChangedByMoreThanSeen": 0,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 0,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 7,
+   "meanChangeOnHisPxUnderThePaintOf255": null,
+   "shareOfTheKnightUnderThePaint": 0.0,
+   "shareOfTheKnightThePaintLiesOver": 0.0
+  },
+  {
+   "tick": 21203,
+   "theBlastHurts": false,
+   "phaseOfTheCircle": null,
+   "theKnightFromTheBlastsPlaceL": 0.817,
+   "pxPerL": 68.457,
+   "theBlastsPlaceDrawnAtPx": [
+    887.7,
+    640.8
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    926.3,
+    680.9
+   ],
+   "knightPx": 5703,
+   "paintPx": 0,
+   "knightPxUnderThePaint": 0,
+   "ofThoseChangedByMoreThanSeen": 0,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 0,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 1,
+   "meanChangeOnHisPxUnderThePaintOf255": null,
+   "shareOfTheKnightUnderThePaint": 0.0,
+   "shareOfTheKnightThePaintLiesOver": 0.0
+  },
+  {
+   "tick": 21204,
+   "theBlastHurts": false,
+   "phaseOfTheCircle": null,
+   "theKnightFromTheBlastsPlaceL": 0.826,
+   "pxPerL": 68.664,
+   "theBlastsPlaceDrawnAtPx": [
+    888.7,
+    638.3
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    924.1,
+    681.7
+   ],
+   "knightPx": 5745,
+   "paintPx": 0,
+   "knightPxUnderThePaint": 0,
+   "ofThoseChangedByMoreThanSeen": 0,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 0,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 0,
+   "meanChangeOnHisPxUnderThePaintOf255": null,
+   "shareOfTheKnightUnderThePaint": 0.0,
+   "shareOfTheKnightThePaintLiesOver": 0.0
+  },
+  {
+   "tick": 21205,
+   "theBlastHurts": false,
+   "phaseOfTheCircle": null,
+   "theKnightFromTheBlastsPlaceL": 0.864,
+   "pxPerL": 68.875,
+   "theBlastsPlaceDrawnAtPx": [
+    889.7,
+    635.6
+   ],
+   "theKnightsGroundPointDrawnAtPx": [
+    922.0,
+    682.4
+   ],
+   "knightPx": 5777,
+   "paintPx": 0,
+   "knightPxUnderThePaint": 0,
+   "ofThoseChangedByMoreThanSeen": 0,
+   "ofThoseEqualToTheStillWithoutTheWeapon": 0,
+   "ofThoseEqualToTheStillWithoutTheKnight": 0,
+   "greatestChangeOnTheKnightOf255": 0,
+   "meanChangeOnHisPxUnderThePaintOf255": null,
+   "shareOfTheKnightUnderThePaint": 0.0,
+   "shareOfTheKnightThePaintLiesOver": 0.0
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The Fireballs blast where it lands on the knight, the form base, every tick from 21184, with and without, Borderland Keep level 1, the computer, leaf 2 of 2, ticks 21195 to 21205, the page of 37623434 - main c8fa7029 - 3099x1748.jpg",
+  "bytes": 2116054
+ },
+ "faults": "THE ROW'S FAULT IS NOT MET HERE EITHER: the knight is drawn WHOLE over the blast on every tick. Of his pixels under the weapon's paint (at most 2,583 of 5,810, 44 of 100, tick 21195) NONE equals the still without him; those changed by more than SEEN are at most 546 (9 of 100 of his picture, tick 21192), by the row of where at his horse's hooves; he shows through at 100 to 118 of 100. WHAT A FRESH EYE WOULD STILL FAULT: (1) FLAT OR PLASTIC MATERIAL: no light of the fire falls on the knight, his horse or the foe that stands in it: the flame lies on the ground under them like a painted patch. (2) ONE THING READS AS ANOTHER: the flame burns at the mount's hooves and the mount stands in it as on grass: a fresh eye reads the knight as set alight by his own weapon, or the fire as one that does not burn (the rules' matter where it lands, not the paint's). (3) EMPTY OR UNFINISHED AREA: the paint never fills its round: at its fullest 56 of 100 of the round lies under it and its farthest pixel stands at 94 of 100 of the radius; ragged tongues, no edge and no scorch tell where the round ends, so where it hurts is guessed. (4) PICTURE AND RULE OUT OF STEP, SMALL: on the first hurting tick the paint reaches 42 of 100 of the radius and on the second 74: a body at the rim is hurt two ticks before the flame is drawn there (a thirtieth of a second: a fresh eye would not see it; said for the record). NOT A FAULT OF THIS ROW: the pink band with dark edges across the cut is a foe's charge lane, a danger sign and no part of the blast. MY PICK: nothing cured before the look sample (the guard); after it, the fire's light on what stands in it first, an edge to the round second."
+}

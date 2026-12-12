@@ -35,6 +35,7 @@ import { settingNumber } from '../../data/index';
 import { paintNumbers } from '../marks/numbers';
 import { edgeAndShadow } from '../bodies/plan';
 import type { FrameBook } from './steel';
+import { LEG_KNIFE } from './strays';
 
 const TURN = Math.PI * 2;
 
@@ -215,6 +216,129 @@ export const STOUT = 'fx-quarrel-stout/quarrel', STOUT_MASK = 'fx-quarrel-stout/
  * missile's own outline").
  */
 const isArrowed = (l: QuarrelLook): boolean => l === 'arrowed' || l === 'arrowedwide';
+
+/**
+ * WHOSE MISSILE IS WHICH PIECE (src/contracts/world.ts, WorldItem.by, the lead's ct86 of Dec 10, 2026: "on kind
+ * `shot` the item says which missile it is ... the id of the data of the body that loosed the missile"): the body's
+ * id of the data, as the scene writes it, and the pack's frame its missile is. A body that is not named here
+ * looses the quarrel, as every shot did before the word (the Crossbowman's own; for any other shooter a stand-in,
+ * said: kit/FAULTS.md, "one thing reads as another").
+ * The Fox Plunder-Rider, the Runner of land 1's level 6 (kit card R2, Knife Flick: "three knives fanned between
+ * its fingers ... the knives fly"): the painted knife the leg lays before the release (strays.ts, LEG_KNIFE; the
+ * kept take 1 of assets-src/fx-knife), so that the knife of the leg is the knife of the lane.
+ */
+/** The frames of the three missiles of the lead's fx141 (Dec 11, 2026, 10:20 PM MT), each the one piece of its own part (assets-src/fx-thorn, fx-hexbolt, fx-spit: part.json). */
+export const THORN = 'fx-thorn/thorn';
+export const HEXBOLT = 'fx-hexbolt/hexbolt';
+export const SPIT = 'fx-spit/spit';
+/**
+ * Beside the knife, by the lead's fx141 ("YOUR THREE PICKS STAND as working looks under the guard: the thorn take 1
+ * (the arrow), the hex bolt take 2 (the shard), the spit take 1 (the bile). Cut and build them"): the Thorn
+ * Archer's thorn arrow and the Elder Briar Witch's hex bolt of land 2, the Venom Toad's spit of land 3. WORKING
+ * LOOKS, none called finished. Where the pack holds no piece of a body named here its shot stays the arrow
+ * (shotPainter), so a name here costs a game without the piece nothing.
+ */
+export const THROWN: Readonly<Record<string, string>> = {
+  enemy_la1_fox_plunder_rider: LEG_KNIFE,
+  enemy_la2_thorn_archer: THORN,
+  enemy_la2_elder_briar_witch: HEXBOLT,
+  enemy_la3_venom_toad: SPIT,
+};
+
+/**
+ * THE KNIFE'S OWN FIGURE, for the two lines (PICKS K1 to K4; BALANCE-feel.md l.200, "Both lie outside the
+ * missile's own outline"). The lines are laid about these parts, as about the arrow's, and the painted knife lies
+ * over them at its own size.
+ * K1: each part is a stretch of the knife's length and a share of its breadth, tip at 1, MEASURED on the kept
+ * piece (assets-src/fx-knife/pieces/knife.png, its painted box 1878 by 366 px, Dec 11, 2026, between 5:08 and 5:11 PM MT): the
+ * pommel's ring to 0.115 of the length and 0.71 of the breadth; the grip to 0.38 at 0.59; the guard to 0.425 at
+ * 0.98; the blade broad (0.99) to about 0.62, and from there narrowing to its point. The blade's small notch behind
+ * its shoulders (0.43 to 0.47, 0.70 broad) is laid as blade: the knife's own dark paint shows in it, a pixel and a
+ * half in the wide window. The point is one triangle: the painted blade bellies out of it by at most 0.08 of the
+ * breadth a side (under a pixel in the wide window), and the picture lies over the line there.
+ * K2: the pieces are laid no longer than the plan's most (l.203, `shot_body_max_len_L`) and as broad as the
+ * frame says the knife is; nothing of them is a share of the disk. THE FIT (l.203) then holds for the Runner's
+ * disk (kit card R2, `wide_L`, halved) by the knife's own breadth and the two lines; held by
+ * tests/world/effects/shot-knife.test.ts on sixteen ways. A ROW FOR THE DAY IT COMES: a thrower of a broader disk
+ * than the Runner's would fail it and is measured when such a body is built.
+ * K3: one dark iron under the picture (the arrow's head's own): paint of the missile, of no palette of danger,
+ * seen only where the picture's outline stands inside these parts.
+ * K4: THE KNIFE DOES NOT TURN OVER IN FLIGHT. It flies point first along its way, as the leg lays it before the
+ * release (strays.ts) and as the plan's shot does (l.202, "Nothing in the shot pulses or flashes"); the card says
+ * "the knives fly" and no more. To undo: a turn by the way flown, in `knifeParts`.
+ */
+export const KNIFE = {
+  steel: 0x565c64,
+  /** from, to (shares of the length, the butt at 0, the point at 1), breadth (a share of the knife's own). */
+  ring: [0, 0.115, 0.71],
+  grip: [0.115, 0.38, 0.59],
+  guard: [0.38, 0.425, 0.98],
+  blade: [0.425, 0.62, 0.99],
+  point: [0.62, 1, 0.99],
+} as const;
+
+/** One part of a thrown piece's figure: its shape, its stretch of the length (the butt at 0, the point at 1) and its breadth as a share of the piece's own; `byDisk`: its breadth is the arrow's shaft's instead (QUARREL.shaftWide of the disk's radius), where that is the broader. */
+export interface FigurePart { shape: 'box' | 'tri' | 'disc'; from: number; to: number; wide: number; byDisk?: boolean }
+/** A thrown piece's figure: the parts the two lines are laid about, the one dark paint under the picture, and how broad the tail begins (a share of the piece's breadth: the breadth of the figure's butt). */
+export interface Figure { dark: number; tail: number; parts: readonly FigurePart[] }
+/**
+ * THE FIGURE OF EVERY THROWN PIECE, by its frame (BALANCE-feel.md l.200, "Both lie outside the missile's own
+ * outline"): the knife's as K1 to K4 say, and the three of fx141. PICKS T1 to T5, mine by rule 24 (1):
+ * T1: each figure follows the outline the cut MEASURED on the kept piece in twenty stretches of its length
+ * (assets-src/<part>/pieces/index.json, `outline`: assets-src/fx-thorn/cut.py); held slice by slice by
+ * tests/world/effects/shot-thrown.test.ts. Why: lines laid about the code arrow (the quarrel's figure) would
+ * stand off a leaf, a cage of briar and a glob by a third of their breadth and cut through the bile's head.
+ * T2, THE THORN: its leaves a box and their taper, its shaft and its point BY THE DISK (the lead's ruling of
+ * Dec 5, 2026, 10:07 AM MT, QUARREL.shaftWide: "for every arrowed shot, ONE figure"): the painted shaft is a
+ * fifth of the leaves' breadth and no fit holds about it. SAID AS A FAULT: the dark under the picture then shows
+ * as a shaft broader than the painted one (kit/FAULTS.md, "does not match the approved picture"; no cure by
+ * paint but a stouter thorn, a new take).
+ * T3, THE HEX BOLT: tuft, the briar cage at the piece's full breadth, the body, the point one triangle.
+ * T4, THE SPIT: the trailing bile two boxes, the glob A ROUND of two radii (its length's half and the piece's
+ * breadth), which the lines follow as rounds. THE DISK SITS UNDER THE PIECE'S MIDDLE as the plan says for every
+ * missile (l.203), so the glob's head leads the disk by a quarter of the length; the rule of the fit holds by the
+ * tail's breadth and the lines there (held on sixteen ways by the test). To undo: an anchor of the glob's own
+ * middle in the part.json, and the plan's word first (a missile no longer under its disk's middle).
+ * T5, THE PAINT under each picture, MEASURED on the kept piece's own paint (Dec 11, 2026, 10:30 PM MT, alpha over
+ * 127): the bolt's and the bile's the mean of the darkest fifth of it; the thorn's the mean of ALL of it, its
+ * bark. Why the thorn's is not dark: its shaft is laid broader than painted (T2), and SEEN on the first stills
+ * (10:45 PM MT) under the arrow's dark ash (QUARREL.shaft) the whole thorn read as one black bar with the painted
+ * shaft lost in it; in its own bark the bar is the thorn's wood and the painted lines show on it. Paint of the
+ * missile, of no palette of danger (held by the test for every palette of the marks).
+ */
+export const FIGURES: Readonly<Record<string, Figure>> = {
+  [LEG_KNIFE]: {
+    dark: KNIFE.steel, tail: 1,
+    parts: ([['box', KNIFE.ring], ['box', KNIFE.grip], ['box', KNIFE.guard], ['box', KNIFE.blade], ['tri', KNIFE.point]] as const).map(([shape, p]) => ({ shape, from: p[0], to: p[1], wide: p[2] })),
+  },
+  [THORN]: {
+    dark: 0x6a4220, tail: 1,
+    parts: [
+      { shape: 'box', from: 0, to: 0.2, wide: 1 },
+      { shape: 'tri', from: 0.2, to: 0.35, wide: 0.9 },
+      { shape: 'box', from: 0.2, to: 0.8, wide: 0.24, byDisk: true },
+      { shape: 'tri', from: 0.8, to: 1, wide: 0.55, byDisk: true },
+    ],
+  },
+  [HEXBOLT]: {
+    dark: 0x23140a, tail: 0.55,
+    parts: [
+      { shape: 'box', from: 0, to: 0.15, wide: 0.55 },
+      { shape: 'box', from: 0.15, to: 0.3, wide: 0.8 },
+      { shape: 'box', from: 0.3, to: 0.4, wide: 1 },
+      { shape: 'box', from: 0.4, to: 0.6, wide: 0.68 },
+      { shape: 'tri', from: 0.6, to: 1, wide: 0.68 },
+    ],
+  },
+  [SPIT]: {
+    dark: 0x2e2502, tail: 0.38,
+    parts: [
+      { shape: 'box', from: 0, to: 0.25, wide: 0.38 },
+      { shape: 'box', from: 0.25, to: 0.55, wide: 0.5 },
+      { shape: 'disc', from: 0.5, to: 1, wide: 1 },
+    ],
+  },
+};
 const isStout = (l: QuarrelLook): boolean => l === 'stout' || l === 'stoutfitted';
 
 function clamp01(v: number): number { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -228,6 +352,8 @@ function lay(sink: WorldSink, p: Part, mx: number, my: number, cos: number, sin:
   const x = mx + cos * p.at, y = my + sin * p.at;
   if (!(grow > 0)) { sink.add(p.shape, x, y, p.long, p.wide, rot, colour, alpha); return; }
   if (p.shape === 'box') { sink.add('box', x, y, p.long + 2 * grow, p.wide + 2 * grow, rot, colour, alpha); return; }
+  // a round's two sizes are its radii (FIGURES, T4): its line is the round grown by the line's breadth
+  if (p.shape === 'disc') { sink.add('disc', x, y, p.long + grow, p.wide + grow, rot, colour, alpha); return; }
   for (let i = 0; i < copies; i++) {
     const a = (i / copies) * TURN;
     sink.add(p.shape, x + Math.cos(a) * grow, y + Math.sin(a) * grow, p.long, p.wide, rot, colour, alpha);
@@ -330,6 +456,25 @@ function bentTail(sink: WorldSink, line: BoltLine, flown: number, ox: number, oy
  * The quarrel in flight over a shot's item (the kind `shot`: x, y the head's ground point, size the disk's
  * radius). `facts`: what the item does not say; null for an item: nothing is laid for it.
  */
+/**
+ * THE TAIL of a shot (BALANCE-feel.md l.201), under its lines: from the missile's back end back, never behind the
+ * place it left; `len` the missile's length, `wide` its breadth at its start. Along the line of a bolt of several
+ * pieces where the facts carry one (bentTail), else straight behind the missile.
+ */
+function layTail(item: WorldItem, sink: WorldSink, f: QuarrelFacts, at: { x: number; y: number }, len: number, wide: number, colour: number): void {
+  const tailLen = Math.min(settingNumber('shot_tail_len_L'), Math.max(0, f.travelled));
+  const tailA = clamp01(settingNumber('shot_tail_alpha'));
+  if (!(tailLen > 0) || !(tailA > 0)) return;
+  if (f.line) { bentTail(sink, f.line, f.travelled, at.x - item.x, at.y - item.y, len, wide, tailLen, tailA, colour); return; }
+  const cos = Math.cos(f.way), sin = Math.sin(f.way);
+  const piece = tailLen / QUARREL.tailPieces;
+  for (let i = 0; i < QUARREL.tailPieces; i++) {
+    const mid = (i + 0.5) / QUARREL.tailPieces;
+    const d = len / 2 + piece * (i + 0.5);
+    sink.add('box', at.x - cos * d, at.y - sin * d, piece, wide * (1 - (1 - QUARREL.tailEndWide) * mid), f.way, colour, tailA * (1 - mid));
+  }
+}
+
 export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, book?: FrameBook, look: () => QuarrelLook = () => 'fitted'): WorldPainter {
   return (item, sink): void => {
     const f = facts(item);
@@ -355,18 +500,7 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
       { shape: 'tri', at: len / 2 - headLen / 2, long: headLen, wide: r * QUARREL.headWide, colour: QUARREL.head },
     ];
     // the tail first, under the lines: from the nock back, never behind the bow it left
-    const tailLen = Math.min(settingNumber('shot_tail_len_L'), Math.max(0, f.travelled));
-    const tailA = clamp01(settingNumber('shot_tail_alpha'));
-    if (tailLen > 0 && tailA > 0 && f.line) {
-      bentTail(sink, f.line, f.travelled, at.x - item.x, at.y - item.y, len, wide, tailLen, tailA, n.palette.core);
-    } else if (tailLen > 0 && tailA > 0) {
-      const piece = tailLen / QUARREL.tailPieces;
-      for (let i = 0; i < QUARREL.tailPieces; i++) {
-        const mid = (i + 0.5) / QUARREL.tailPieces;
-        const d = len / 2 + piece * (i + 0.5);
-        sink.add('box', at.x - cos * d, at.y - sin * d, piece, wide * (1 - (1 - QUARREL.tailEndWide) * mid), f.way, n.palette.core, tailA * (1 - mid));
-      }
-    }
+    layTail(item, sink, f, at, len, wide, n.palette.core);
     // the two lines, by a whole number of device pixels where the sink says one: the dark never under two
     // THE LEAD'S RULING C (the same mail): "the bright line one pixel wider on the iPad and the phones; it departs
     // from shot_rim_bright_L by that pixel in three windows". As a rule with no figure typed: the bright line is never
@@ -460,8 +594,10 @@ export function sightGlint(sink: WorldSink, x: number, y: number, share: number,
  * its head and the tail is whole; where those two places meet as well, no way is told and the shot is drawn
  * round (`roundShot`).
  * NOT TOLD by the item, so not drawn: the ease from the bow's mouth (no height of the mouth on a shot's item:
- * it is born at the flight height over its ground point), and WHICH missile it is: every enemy's shot is laid
- * as the arrow (the Toad's Acid Glob too: kit/FAULTS.md "one thing reads as another", said in the hand-in).
+ * it is born at the flight height over its ground point). WHICH missile it is the item says since the contract's
+ * ct86 (WorldItem.by): the Runner's knife, the Thorn Archer's thorn, the Elder Briar Witch's hex bolt and the
+ * Venom Toad's spit are laid as their own pieces where the pack holds them (THROWN, FIGURES, thrownShot); every
+ * other enemy's shot is still laid as the arrow (kit/FAULTS.md "one thing reads as another", a row a body).
  */
 export function shotFacts(item: WorldItem): QuarrelFacts | null {
   if (item.from !== undefined && item.flown !== undefined) {
@@ -506,7 +642,70 @@ export function shotPainter(book?: FrameBook): WorldPainter {
   const arrow = quarrelPainter(() => facts, book, () => 'arrowed');
   return (item, sink): void => {
     facts = shotFacts(item);
-    if (facts) arrow(item, sink);
-    else roundShot(item, sink);
+    if (!facts) { roundShot(item, sink); return; }
+    // WHOSE MISSILE (THROWN): the piece of the body the scene names in `by`, where the pack holds it; else the arrow
+    const name = thrownBy(item);
+    const piece = name !== null && book ? book(name) : null;
+    if (name !== null && piece && FIGURES[name]) thrownShot(item, sink, facts, name, piece, FIGURES[name]!);
+    else arrow(item, sink);
   };
+}
+
+/** The frame of the missile the item's shooter throws (THROWN), or null: no word `by` on the item, or a body that is not named there. */
+export function thrownBy(item: WorldItem): string | null {
+  const by = item.by;
+  return typeof by === 'string' && Object.prototype.hasOwnProperty.call(THROWN, by) ? THROWN[by]! : null;
+}
+
+/**
+ * A thrown piece's figure about its middle (FIGURES; the knife's K1 and K2): each part by its stretch of the
+ * length `len` and its share of the breadth `wide`; a part `byDisk` is as broad as the arrow's shaft for a disk of
+ * radius `r` where that is the broader; a round by its two radii.
+ */
+function figureParts(fig: Figure, len: number, wide: number, r: number): Part[] {
+  return fig.parts.map((p) => {
+    const across = p.byDisk ? Math.max(p.wide * wide, r * QUARREL.shaftWide) : p.wide * wide;
+    const at = ((p.from + p.to) / 2 - 1 / 2) * len, long = (p.to - p.from) * len;
+    return p.shape === 'disc' ? { shape: 'disc' as WorldShape, at, long: long / 2, wide: across / 2, colour: fig.dark } : { shape: p.shape as WorldShape, at, long, wide: across, colour: fig.dark };
+  });
+}
+
+/**
+ * A THROWN KNIFE IN ITS LANE (THROWN, KNIFE): a shot as the plan lays every shot (BALANCE-feel.md l.196 to l.207),
+ * with the knife in the arrow's place. Its shadow on the ground point; lifted by the flight height, turned along
+ * its way; the tail from its butt back, as broad as the knife; the two lines about the knife's own figure, the
+ * dark rim under the bright line, by whole device pixels as about the arrow (lineWidths); the figure's dark iron;
+ * and over all the painted knife at the size its frame says, untinted: the piece and the size the leg lays on
+ * the tick before the release (strays.ts, flickLeg), so the knife is one knife from the fingers to the wall.
+ * ITS WAY IS NOT ONE: the leg carries it from the hand to the lanes' locked root along the leg's own way, and on
+ * the release it lies along its lane; where the Fox has ridden on through the tell the two ways stand far apart
+ * and the knife turns in one tick (SEEN Dec 11, 2026, between 5:23 PM and 5:28 PM MT, on the first flick of the dev page's ride of the
+ * Fox's level, ticks 14526 and 14527: assets-src/fx-knife/proof/). Left as built: the root is the rules'
+ * (src/sim/boss/runner.ts, startFlick: "the knives leave the locked root and not the place the Fox has run to").
+ * It reads the item, the facts and the sink and keeps nothing.
+ */
+export function knifeShot(item: WorldItem, sink: WorldSink, f: QuarrelFacts, name: string, piece: { wL: number; hL: number; ax?: number; ay?: number }): void {
+  thrownShot(item, sink, f, name, piece, FIGURES[LEG_KNIFE]!);
+}
+
+/**
+ * ANY THROWN PIECE IN ITS LANE (THROWN, FIGURES): what `knifeShot` says of the knife, for the figure handed in.
+ * The tail begins as broad as the figure's butt (`tail`; BALANCE-feel.md l.201, "as wide as the missile at its
+ * start"). It reads the item, the facts and the sink and keeps nothing.
+ */
+export function thrownShot(item: WorldItem, sink: WorldSink, f: QuarrelFacts, name: string, piece: { wL: number; hL: number; ax?: number; ay?: number }, fig: Figure): void {
+  const r = item.size;
+  if (!(r > 0)) return;
+  const n = paintNumbers(sink.highlightAttacks, sink.markPalette);
+  layShadow(item, sink);
+  const at = drawnAt(item.x, item.y, f);
+  const cos = Math.cos(f.way), sin = Math.sin(f.way);
+  const len = Math.min(piece.wL, settingNumber('shot_body_max_len_L'));
+  const parts = figureParts(fig, len, piece.hL, r);
+  layTail(item, sink, f, at, len, piece.hL * fig.tail, n.palette.core);
+  const { bright, dark } = lineWidths(sink, n.highlight);
+  for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.rim, 1, bright + dark, QUARREL.rimCopies);
+  for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.bright, 1, bright, QUARREL.rimCopies);
+  for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, p.colour, 1, 0, 0);
+  sink.picture(name, at.x, at.y, piece.wL, piece.hL, f.way, WHITE, 1, piece.ax, piece.ay);
 }

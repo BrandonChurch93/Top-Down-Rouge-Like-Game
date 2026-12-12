@@ -1,0 +1,564 @@
+{
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "lengthL": 0.5,
+ "pxPerL": 80,
+ "thePxPerLIsOf": "assets-src/fx-fireball/proof/e-fireball-over-the-knight-evolved-wide-dc47283e-leaf-1-of-2.measures.json",
+ "picks": {
+  "ALPHA_SEEN": 11,
+  "BIG_W": 760,
+  "TIMES": [
+   1,
+   3
+  ],
+  "GROUNDS": [
+   [
+    "a dark flat ground",
+    [
+     46,
+     58,
+     40
+    ]
+   ],
+   [
+    "a pale flat ground",
+    [
+     176,
+     164,
+     132
+    ]
+   ]
+  ],
+  "EDGE": 1.5
+ },
+ "takes": [
+  {
+   "part": "fx-thorn",
+   "take": 1,
+   "file": "assets-src/fx-thorn/original/t1_thorn_arrow.png",
+   "model": "gpt_image_2_6_flare",
+   "theFilesBlockSaysOfTheModel": "gpt-image-2.6-flare",
+   "theBlockNamesTheCallsModel": true,
+   "sha256": "7d5276e10df7b1847ee3f43faf5cebfbbd701de13d5184b35c5d70fc48d57c4f",
+   "bytes": 674801,
+   "size": [
+    2172,
+    724
+   ],
+   "paintBoxPx": [
+    92,
+    146,
+    2124,
+    583
+   ],
+   "lengthOverBreadth": 4.65,
+   "danger": {
+    "bodyPx": 277684,
+    "inTheDangerWindow": 0,
+    "sharePct": 0.0,
+    "word": "PASS"
+   }
+  },
+  {
+   "part": "fx-thorn",
+   "take": 2,
+   "file": "assets-src/fx-thorn/original/t2_thorn_dart.png",
+   "model": "gpt_image_2_6_sunburst",
+   "theFilesBlockSaysOfTheModel": "gpt-image",
+   "theBlockNamesTheCallsModel": false,
+   "sha256": "5213576a2c209918d594f7973e3638262cce4d2db50d99d9f74aad865413a7fb",
+   "bytes": 724188,
+   "size": [
+    2172,
+    724
+   ],
+   "paintBoxPx": [
+    145,
+    163,
+    1995,
+    579
+   ],
+   "lengthOverBreadth": 4.45,
+   "danger": {
+    "bodyPx": 304875,
+    "inTheDangerWindow": 0,
+    "sharePct": 0.0,
+    "word": "PASS"
+   }
+  },
+  {
+   "part": "fx-hexbolt",
+   "take": 1,
+   "file": "assets-src/fx-hexbolt/original/t1_hexbolt_bramble.png",
+   "model": "gpt_image_2_6_flare",
+   "theFilesBlockSaysOfTheModel": "gpt-image-2.6-flare",
+   "theBlockNamesTheCallsModel": true,
+   "sha256": "43d454cf6b36e09d16f3b0081db1bec32bef4ae0520ef8636bc9d0d158b95ceb",
+   "bytes": 975669,
+   "size": [
+    2172,
+    724
+   ],
+   "paintBoxPx": [
+    57,
+    107,
+    2127,
+    572
+   ],
+   "lengthOverBreadth": 4.45,
+   "danger": {
+    "bodyPx": 397132,
+    "inTheDangerWindow": 0,
+    "sharePct": 0.0,
+    "word": "PASS"
+   }
+  },
+  {
+   "part": "fx-hexbolt",
+   "take": 2,
+   "file": "assets-src/fx-hexbolt/original/t2_hexbolt_shard.png",
+   "model": "gpt_image_2_6_sunburst",
+   "theFilesBlockSaysOfTheModel": "gpt-image",
+   "theBlockNamesTheCallsModel": false,
+   "sha256": "bd699289ad748e9789aab98fa0f638f4662f7b8a19c2a08d60d61da69d316899",
+   "bytes": 1183582,
+   "size": [
+    2172,
+    724
+   ],
+   "paintBoxPx": [
+    125,
+    107,
+    2033,
+    614
+   ],
+   "lengthOverBreadth": 3.76,
+   "danger": {
+    "bodyPx": 473117,
+    "inTheDangerWindow": 0,
+    "sharePct": 0.0,
+    "word": "PASS"
+   }
+  },
+  {
+   "part": "fx-spit",
+   "take": 1,
+   "file": "assets-src/fx-spit/original/t1_spit_bile.png",
+   "model": "gpt_image_2_6_flare",
+   "theFilesBlockSaysOfTheModel": "gpt-image-2.6-flare",
+   "theBlockNamesTheCallsModel": true,
+   "sha256": "f99ba7c2a1a7ec1855a03a191a96f543b925e4f66cd6a38caefca22dee1744f0",
+   "bytes": 888437,
+   "size": [
+    1774,
+    887
+   ],
+   "paintBoxPx": [
+    154,
+    154,
+    1643,
+    694
+   ],
+   "lengthOverBreadth": 2.76,
+   "danger": {
+    "bodyPx": 417278,
+    "inTheDangerWindow": 0,
+    "sharePct": 0.0,
+    "word": "PASS"
+   }
+  },
+  {
+   "part": "fx-spit",
+   "take": 2,
+   "file": "assets-src/fx-spit/original/t2_spit_froth.png",
+   "model": "gpt_image_2_6_sunburst",
+   "theFilesBlockSaysOfTheModel": "gpt-image",
+   "theBlockNamesTheCallsModel": false,
+   "sha256": "2a16cc7b84e8549cfdd7ef65477f2a8309fb174e4ba75df6633535b0e7f61451",
+   "bytes": 1687768,
+   "size": [
+    1536,
+    1024
+   ],
+   "paintBoxPx": [
+    226,
+    215,
+    1299,
+    808
+   ],
+   "lengthOverBreadth": 1.81,
+   "danger": {
+    "bodyPx": 344167,
+    "inTheDangerWindow": 0,
+    "sharePct": 0.0,
+    "word": "PASS"
+   }
+  }
+ ],
+ "smallDrawings": [
+  {
+   "file": "assets-src/fx-thorn/original/t1_thorn_arrow.png",
+   "times": 1,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 9,
+   "seenLengthPx": 40,
+   "seenBreadthPx": 9
+  },
+  {
+   "file": "assets-src/fx-thorn/original/t1_thorn_arrow.png",
+   "times": 1,
+   "ground": "a pale flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 9,
+   "seenLengthPx": 40,
+   "seenBreadthPx": 9
+  },
+  {
+   "file": "assets-src/fx-thorn/original/t1_thorn_arrow.png",
+   "times": 3,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 26,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 26
+  },
+  {
+   "file": "assets-src/fx-thorn/original/t1_thorn_arrow.png",
+   "times": 3,
+   "ground": "a pale flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 26,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 26
+  },
+  {
+   "file": "assets-src/fx-thorn/original/t2_thorn_dart.png",
+   "times": 1,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 9,
+   "seenLengthPx": 39,
+   "seenBreadthPx": 9
+  },
+  {
+   "file": "assets-src/fx-thorn/original/t2_thorn_dart.png",
+   "times": 1,
+   "ground": "a pale flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 9,
+   "seenLengthPx": 40,
+   "seenBreadthPx": 9
+  },
+  {
+   "file": "assets-src/fx-thorn/original/t2_thorn_dart.png",
+   "times": 3,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 27,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 27
+  },
+  {
+   "file": "assets-src/fx-thorn/original/t2_thorn_dart.png",
+   "times": 3,
+   "ground": "a pale flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 27,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 27
+  },
+  {
+   "file": "assets-src/fx-quarrel/original/t1_quarrel.png",
+   "times": 1,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 7,
+   "seenLengthPx": 40,
+   "seenBreadthPx": 7
+  },
+  {
+   "file": "assets-src/fx-quarrel/original/t1_quarrel.png",
+   "times": 3,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 21,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 21
+  },
+  {
+   "file": "assets-src/fx-knife/pieces/knife.png",
+   "times": 1,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 8,
+   "seenLengthPx": 39,
+   "seenBreadthPx": 8
+  },
+  {
+   "file": "assets-src/fx-knife/pieces/knife.png",
+   "times": 3,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 24,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 24
+  },
+  {
+   "file": "assets-src/fx-hexbolt/original/t1_hexbolt_bramble.png",
+   "times": 1,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 9,
+   "seenLengthPx": 40,
+   "seenBreadthPx": 9
+  },
+  {
+   "file": "assets-src/fx-hexbolt/original/t1_hexbolt_bramble.png",
+   "times": 1,
+   "ground": "a pale flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 9,
+   "seenLengthPx": 40,
+   "seenBreadthPx": 9
+  },
+  {
+   "file": "assets-src/fx-hexbolt/original/t1_hexbolt_bramble.png",
+   "times": 3,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 27,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 27
+  },
+  {
+   "file": "assets-src/fx-hexbolt/original/t1_hexbolt_bramble.png",
+   "times": 3,
+   "ground": "a pale flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 27,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 27
+  },
+  {
+   "file": "assets-src/fx-hexbolt/original/t2_hexbolt_shard.png",
+   "times": 1,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 11,
+   "seenLengthPx": 38,
+   "seenBreadthPx": 11
+  },
+  {
+   "file": "assets-src/fx-hexbolt/original/t2_hexbolt_shard.png",
+   "times": 1,
+   "ground": "a pale flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 11,
+   "seenLengthPx": 40,
+   "seenBreadthPx": 11
+  },
+  {
+   "file": "assets-src/fx-hexbolt/original/t2_hexbolt_shard.png",
+   "times": 3,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 32,
+   "seenLengthPx": 119,
+   "seenBreadthPx": 32
+  },
+  {
+   "file": "assets-src/fx-hexbolt/original/t2_hexbolt_shard.png",
+   "times": 3,
+   "ground": "a pale flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 32,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 32
+  },
+  {
+   "file": "assets-src/fx-quarrel/original/t1_quarrel.png",
+   "times": 1,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 7,
+   "seenLengthPx": 40,
+   "seenBreadthPx": 7
+  },
+  {
+   "file": "assets-src/fx-quarrel/original/t1_quarrel.png",
+   "times": 3,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 21,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 21
+  },
+  {
+   "file": "assets-src/fx-knife/pieces/knife.png",
+   "times": 1,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 8,
+   "seenLengthPx": 39,
+   "seenBreadthPx": 8
+  },
+  {
+   "file": "assets-src/fx-knife/pieces/knife.png",
+   "times": 3,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 24,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 24
+  },
+  {
+   "file": "assets-src/fx-spit/original/t1_spit_bile.png",
+   "times": 1,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 15,
+   "seenLengthPx": 40,
+   "seenBreadthPx": 15
+  },
+  {
+   "file": "assets-src/fx-spit/original/t1_spit_bile.png",
+   "times": 1,
+   "ground": "a pale flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 15,
+   "seenLengthPx": 40,
+   "seenBreadthPx": 15
+  },
+  {
+   "file": "assets-src/fx-spit/original/t1_spit_bile.png",
+   "times": 3,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 44,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 44
+  },
+  {
+   "file": "assets-src/fx-spit/original/t1_spit_bile.png",
+   "times": 3,
+   "ground": "a pale flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 44,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 44
+  },
+  {
+   "file": "assets-src/fx-spit/original/t2_spit_froth.png",
+   "times": 1,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 22,
+   "seenLengthPx": 40,
+   "seenBreadthPx": 22
+  },
+  {
+   "file": "assets-src/fx-spit/original/t2_spit_froth.png",
+   "times": 1,
+   "ground": "a pale flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 22,
+   "seenLengthPx": 40,
+   "seenBreadthPx": 22
+  },
+  {
+   "file": "assets-src/fx-spit/original/t2_spit_froth.png",
+   "times": 3,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 66,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 66
+  },
+  {
+   "file": "assets-src/fx-spit/original/t2_spit_froth.png",
+   "times": 3,
+   "ground": "a pale flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 66,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 66
+  },
+  {
+   "file": "assets-src/fx-quarrel/original/t1_quarrel.png",
+   "times": 1,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 7,
+   "seenLengthPx": 40,
+   "seenBreadthPx": 7
+  },
+  {
+   "file": "assets-src/fx-quarrel/original/t1_quarrel.png",
+   "times": 3,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 21,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 21
+  },
+  {
+   "file": "assets-src/fx-knife/pieces/knife.png",
+   "times": 1,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 40.0,
+   "drawnLengthPx": 40,
+   "drawnBreadthPx": 8,
+   "seenLengthPx": 39,
+   "seenBreadthPx": 8
+  },
+  {
+   "file": "assets-src/fx-knife/pieces/knife.png",
+   "times": 3,
+   "ground": "a dark flat ground",
+   "wantedLengthPx": 120.0,
+   "drawnLengthPx": 120,
+   "drawnBreadthPx": 24,
+   "seenLengthPx": 120,
+   "seenBreadthPx": 24
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - Six takes for three enemy missiles, the Thorn Archers thorn, the Elder Briar Witchs hex bolt, the Venom Toads spit, none kept - main c8fa7029 - 1998x2733.png",
+  "bytes": 1336122
+ },
+ "faults": "ALL SIX: blurry where it should be sharp: at the size drawn (40 px long) the thorns, the binding, the facets and the bubbles are lost; what is left of each is a silhouette and two or three tones. Does not match the approved picture's light: each is painted lit from above, and the light turns with the piece when it flies another way (as the quarrel's and the knife's does). Does not match the approved picture in the one colour the rule forbids on a weapon (the head of this sheet). THE THORN, take 1 (the arrow): one thing reads as another: beside the quarrel it is the same silhouette of vanes, shaft and head, told apart by its orange leaves alone; its head hooks to one side, so it is not the same flying up as flying down. Take 2 (the dart): one thing reads as another: a wooden stake or a root; and it does not match the approved picture, where the Archer nocks an arrow. THE HEX BOLT, take 1 (the bramble): one thing reads as another: a dark twig, dark on the dark ground; its pale core, the one thing that says witchcraft, is not seen at the size drawn. Take 2 (the shard): reads as a pale spearhead; its fibre tail is lost on the pale ground (seen 38 of 40 px); it is the broadest of the four darts (11 px). THE SPIT, take 1 (the bile): reads as what it is, a wet glob with a tail that tells its way; a tadpole to some eyes; UNKNOWN how its green stands on the Mire's floor. Take 2 (the froth): one thing reads as another: a capped acorn or a mushroom; at 22 px broad it is the broadest of the six; whether it then stands outside the disk that hits is UNKNOWN (not measured against the card here). MY PICKS, for the lead's word before any is kept or built: the thorn, take 1 (it is the arrow of the approved picture; the hook to be laid straight by the cut or lived with); the hex bolt, take 2 (it reads on a dark floor and is told from the thorn at a glance); the spit, take 1 (its way reads, and it is the slimmer of the two)."
+}

@@ -1,0 +1,17 @@
+{
+  "part": "fx-thorn",
+  "pack": "common",
+  "size": {
+    "px": 2030,
+    "setting": "shot_body_max_len_L"
+  },
+  "anchor": "centre",
+  "alpha": "clean",
+  "frames": [
+    {
+      "name": "thorn",
+      "file": "pieces/thorn.png",
+      "from": "original/t1_thorn_arrow.png"
+    }
+  ]
+}

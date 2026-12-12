@@ -1,0 +1,1460 @@
+{
+ "window": "wide",
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "page": {
+  "commit": "bbc4617135864f001ea6f5d5f2eb1b76248470f2",
+  "trackedOrNewFilesChanged": 0,
+  "made": "Dec 11, 2026, 7:06 PM MT"
+ },
+ "made": "Dec 11, 2026, 7:03 PM MT",
+ "seed": 20261202,
+ "level": "1.4",
+ "pxPerL": 80,
+ "paintReadByName": {
+  "shaft": [
+   58,
+   44,
+   32
+  ],
+  "head": [
+   86,
+   92,
+   100
+  ],
+  "vane": [
+   122,
+   103,
+   72
+  ]
+ },
+ "reading": {
+  "tol": 2,
+  "seekPx": [
+   60,
+   90,
+   30
+  ],
+  "cutPx": [
+   84,
+   60
+  ],
+  "runPx": 24
+ },
+ "ticks": [
+  {
+   "tick": 13074,
+   "flight": 186,
+   "tickOfTheFlight": 0,
+   "brightLinePx": 95,
+   "brightLineBoxPx": [
+    44,
+    11
+   ],
+   "missileMiddlePx": [
+    667.0,
+    387.5
+   ],
+   "groundPointStatedPx": [
+    666.7941462397857,
+    421.14416322042337
+   ],
+   "offsetFromTheGroundPointPx": [
+    0.21,
+    -33.64
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 489,
+   "outlinePieces": 3,
+   "joinedToAnotherDarkLine": true,
+   "gapToTheNextDarkPx": null,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 260,
+   "cutInTheWindowPx": [
+    625,
+    358,
+    709,
+    418
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0
+   }
+  },
+  {
+   "tick": 13075,
+   "flight": 186,
+   "tickOfTheFlight": 1,
+   "brightLinePx": 182,
+   "brightLineBoxPx": [
+    44,
+    16
+   ],
+   "missileMiddlePx": [
+    719.0,
+    387.0
+   ],
+   "groundPointStatedPx": [
+    719.2601025832729,
+    417.97797281022133
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.26,
+    -30.98
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 759,
+   "outlinePieces": 1,
+   "joinedToAnotherDarkLine": true,
+   "gapToTheNextDarkPx": null,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 202,
+   "cutInTheWindowPx": [
+    677,
+    357,
+    761,
+    417
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.01
+   }
+  },
+  {
+   "tick": 13076,
+   "flight": 186,
+   "tickOfTheFlight": 2,
+   "brightLinePx": 189,
+   "brightLineBoxPx": [
+    44,
+    17
+   ],
+   "missileMiddlePx": [
+    771.0,
+    384.5
+   ],
+   "groundPointStatedPx": [
+    771.7260589267601,
+    414.8117824000193
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.73,
+    -30.31
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 210,
+   "outlinePieces": 3,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 3.2,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    729,
+    354,
+    813,
+    414
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.03
+   }
+  },
+  {
+   "tick": 13077,
+   "flight": 186,
+   "tickOfTheFlight": 3,
+   "brightLinePx": 180,
+   "brightLineBoxPx": [
+    43,
+    17
+   ],
+   "missileMiddlePx": [
+    823.5,
+    381.5
+   ],
+   "groundPointStatedPx": [
+    824.1920152702473,
+    411.6455919898172
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.69,
+    -30.15
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 214,
+   "outlinePieces": 1,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 4.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    782,
+    352,
+    866,
+    412
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.04
+   }
+  },
+  {
+   "tick": 13078,
+   "flight": 186,
+   "tickOfTheFlight": 4,
+   "brightLinePx": 191,
+   "brightLineBoxPx": [
+    44,
+    18
+   ],
+   "missileMiddlePx": [
+    876.0,
+    378.0
+   ],
+   "groundPointStatedPx": [
+    876.6579716137345,
+    408.47940157961517
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.66,
+    -30.48
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 210,
+   "outlinePieces": 2,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 4.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    834,
+    348,
+    918,
+    408
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.05
+   }
+  },
+  {
+   "tick": 13079,
+   "flight": 186,
+   "tickOfTheFlight": 5,
+   "brightLinePx": 191,
+   "brightLineBoxPx": [
+    44,
+    18
+   ],
+   "missileMiddlePx": [
+    929.0,
+    375.0
+   ],
+   "groundPointStatedPx": [
+    929.1239279572217,
+    405.31321116941314
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.12,
+    -30.31
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 209,
+   "outlinePieces": 2,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 3.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    887,
+    345,
+    971,
+    405
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.07
+   }
+  },
+  {
+   "tick": 13080,
+   "flight": 186,
+   "tickOfTheFlight": 6,
+   "brightLinePx": 183,
+   "brightLineBoxPx": [
+    44,
+    17
+   ],
+   "missileMiddlePx": [
+    981.0,
+    371.5
+   ],
+   "groundPointStatedPx": [
+    981.589884300709,
+    402.1470207592111
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.59,
+    -30.65
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 214,
+   "outlinePieces": 2,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 3.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    939,
+    342,
+    1023,
+    402
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.08
+   }
+  },
+  {
+   "tick": 13081,
+   "flight": 186,
+   "tickOfTheFlight": 7,
+   "brightLinePx": 189,
+   "brightLineBoxPx": [
+    44,
+    17
+   ],
+   "missileMiddlePx": [
+    1034.0,
+    368.5
+   ],
+   "groundPointStatedPx": [
+    1034.0558406441962,
+    398.980830349009
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.06,
+    -30.48
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 208,
+   "outlinePieces": 1,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 3.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    992,
+    338,
+    1076,
+    398
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.09
+   }
+  },
+  {
+   "tick": 13082,
+   "flight": 186,
+   "tickOfTheFlight": 8,
+   "brightLinePx": 188,
+   "brightLineBoxPx": [
+    44,
+    17
+   ],
+   "missileMiddlePx": [
+    1086.0,
+    365.5
+   ],
+   "groundPointStatedPx": [
+    1086.5217969876833,
+    395.814639938807
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.52,
+    -30.31
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 211,
+   "outlinePieces": 2,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 3.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    1044,
+    336,
+    1128,
+    396
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.11
+   }
+  },
+  {
+   "tick": 13083,
+   "flight": 186,
+   "tickOfTheFlight": 9,
+   "brightLinePx": 188,
+   "brightLineBoxPx": [
+    43,
+    17
+   ],
+   "missileMiddlePx": [
+    1138.5,
+    362.5
+   ],
+   "groundPointStatedPx": [
+    1138.9877533311706,
+    392.64844952860494
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.49,
+    -30.15
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 211,
+   "outlinePieces": 3,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 4.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    1096,
+    332,
+    1180,
+    392
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.12
+   }
+  },
+  {
+   "tick": 13104,
+   "flight": 187,
+   "tickOfTheFlight": 0,
+   "brightLinePx": 86,
+   "brightLineBoxPx": [
+    42,
+    9
+   ],
+   "missileMiddlePx": [
+    668.0,
+    404.5
+   ],
+   "groundPointStatedPx": [
+    669.0137470141432,
+    439.16851030212996
+   ],
+   "offsetFromTheGroundPointPx": [
+    -1.01,
+    -34.67
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 451,
+   "outlinePieces": 1,
+   "joinedToAnotherDarkLine": true,
+   "gapToTheNextDarkPx": null,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 175,
+   "cutInTheWindowPx": [
+    626,
+    374,
+    710,
+    434
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.4
+   }
+  },
+  {
+   "tick": 13105,
+   "flight": 187,
+   "tickOfTheFlight": 1,
+   "brightLinePx": 187,
+   "brightLineBoxPx": [
+    44,
+    19
+   ],
+   "missileMiddlePx": [
+    723.0,
+    413.5
+   ],
+   "groundPointStatedPx": [
+    723.8568796563322,
+    444.25781173998126
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.86,
+    -30.76
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 787,
+   "outlinePieces": 1,
+   "joinedToAnotherDarkLine": true,
+   "gapToTheNextDarkPx": null,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 182,
+   "cutInTheWindowPx": [
+    681,
+    384,
+    765,
+    444
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.41
+   }
+  },
+  {
+   "tick": 13106,
+   "flight": 187,
+   "tickOfTheFlight": 2,
+   "brightLinePx": 181,
+   "brightLineBoxPx": [
+    44,
+    19
+   ],
+   "missileMiddlePx": [
+    778.0,
+    418.5
+   ],
+   "groundPointStatedPx": [
+    778.7000122985213,
+    449.3471131778325
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.7,
+    -30.85
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 209,
+   "outlinePieces": 2,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 3.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 15,
+   "cutInTheWindowPx": [
+    736,
+    388,
+    820,
+    448
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.43
+   }
+  },
+  {
+   "tick": 13107,
+   "flight": 187,
+   "tickOfTheFlight": 3,
+   "brightLinePx": 178,
+   "brightLineBoxPx": [
+    42,
+    18
+   ],
+   "missileMiddlePx": [
+    832.0,
+    424.0
+   ],
+   "groundPointStatedPx": [
+    833.5431449407104,
+    454.43641461568376
+   ],
+   "offsetFromTheGroundPointPx": [
+    -1.54,
+    -30.44
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 208,
+   "outlinePieces": 2,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 2.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    790,
+    394,
+    874,
+    454
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.44
+   }
+  },
+  {
+   "tick": 13108,
+   "flight": 187,
+   "tickOfTheFlight": 4,
+   "brightLinePx": 186,
+   "brightLineBoxPx": [
+    44,
+    18
+   ],
+   "missileMiddlePx": [
+    888.0,
+    429.0
+   ],
+   "groundPointStatedPx": [
+    888.3862775828995,
+    459.52571605353506
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.39,
+    -30.53
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 213,
+   "outlinePieces": 2,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 3.6,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    846,
+    399,
+    930,
+    459
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.45
+   }
+  },
+  {
+   "tick": 13109,
+   "flight": 187,
+   "tickOfTheFlight": 5,
+   "brightLinePx": 189,
+   "brightLineBoxPx": [
+    44,
+    18
+   ],
+   "missileMiddlePx": [
+    943.0,
+    434.0
+   ],
+   "groundPointStatedPx": [
+    943.2294102250886,
+    464.6150174913863
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.23,
+    -30.62
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 208,
+   "outlinePieces": 1,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 3.2,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    901,
+    404,
+    985,
+    464
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.47
+   }
+  },
+  {
+   "tick": 13110,
+   "flight": 187,
+   "tickOfTheFlight": 6,
+   "brightLinePx": 192,
+   "brightLineBoxPx": [
+    43,
+    18
+   ],
+   "missileMiddlePx": [
+    997.5,
+    439.0
+   ],
+   "groundPointStatedPx": [
+    998.0725428672777,
+    469.70431892923756
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.57,
+    -30.7
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 207,
+   "outlinePieces": 5,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 3.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    956,
+    409,
+    1040,
+    469
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.48
+   }
+  },
+  {
+   "tick": 13111,
+   "flight": 187,
+   "tickOfTheFlight": 7,
+   "brightLinePx": 192,
+   "brightLineBoxPx": [
+    43,
+    18
+   ],
+   "missileMiddlePx": [
+    1052.5,
+    444.0
+   ],
+   "groundPointStatedPx": [
+    1052.9156755094666,
+    474.79362036708886
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.42,
+    -30.79
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 213,
+   "outlinePieces": 4,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 3.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    1010,
+    414,
+    1094,
+    474
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.49
+   }
+  },
+  {
+   "tick": 13112,
+   "flight": 187,
+   "tickOfTheFlight": 8,
+   "brightLinePx": 183,
+   "brightLineBoxPx": [
+    43,
+    18
+   ],
+   "missileMiddlePx": [
+    1106.5,
+    449.0
+   ],
+   "groundPointStatedPx": [
+    1107.7588081516558,
+    479.8829218049401
+   ],
+   "offsetFromTheGroundPointPx": [
+    -1.26,
+    -30.88
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 213,
+   "outlinePieces": 2,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 3.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    1064,
+    419,
+    1148,
+    479
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.51
+   }
+  },
+  {
+   "tick": 13113,
+   "flight": 187,
+   "tickOfTheFlight": 9,
+   "brightLinePx": 180,
+   "brightLineBoxPx": [
+    43,
+    18
+   ],
+   "missileMiddlePx": [
+    1161.5,
+    454.0
+   ],
+   "groundPointStatedPx": [
+    1162.601940793845,
+    484.97222324279136
+   ],
+   "offsetFromTheGroundPointPx": [
+    -1.1,
+    -30.97
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 219,
+   "outlinePieces": 1,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 3.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    1120,
+    424,
+    1204,
+    484
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.52
+   }
+  },
+  {
+   "tick": 13134,
+   "flight": 188,
+   "tickOfTheFlight": 0,
+   "brightLinePx": 189,
+   "brightLineBoxPx": [
+    44,
+    22
+   ],
+   "missileMiddlePx": [
+    666.0,
+    426.0
+   ],
+   "groundPointStatedPx": [
+    667.1001349635654,
+    457.887121464741
+   ],
+   "offsetFromTheGroundPointPx": [
+    -1.1,
+    -31.89
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 214,
+   "outlinePieces": 1,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": null,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    624,
+    396,
+    708,
+    456
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.8
+   }
+  },
+  {
+   "tick": 13135,
+   "flight": 188,
+   "tickOfTheFlight": 1,
+   "brightLinePx": 192,
+   "brightLineBoxPx": [
+    44,
+    21
+   ],
+   "missileMiddlePx": [
+    721.0,
+    440.5
+   ],
+   "groundPointStatedPx": [
+    721.7371180993745,
+    471.80752956999197
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.74,
+    -31.31
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 217,
+   "outlinePieces": 1,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 4.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    679,
+    410,
+    763,
+    470
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.81
+   }
+  },
+  {
+   "tick": 13136,
+   "flight": 188,
+   "tickOfTheFlight": 2,
+   "brightLinePx": 191,
+   "brightLineBoxPx": [
+    43,
+    22
+   ],
+   "missileMiddlePx": [
+    775.5,
+    454.0
+   ],
+   "groundPointStatedPx": [
+    776.3741012351835,
+    485.72793767524286
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.87,
+    -31.73
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 210,
+   "outlinePieces": 1,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 4.5,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    734,
+    424,
+    818,
+    484
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.83
+   }
+  },
+  {
+   "tick": 13137,
+   "flight": 188,
+   "tickOfTheFlight": 3,
+   "brightLinePx": 191,
+   "brightLineBoxPx": [
+    44,
+    22
+   ],
+   "missileMiddlePx": [
+    830.0,
+    468.0
+   ],
+   "groundPointStatedPx": [
+    831.0110843709925,
+    499.64834578049386
+   ],
+   "offsetFromTheGroundPointPx": [
+    -1.01,
+    -31.65
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 214,
+   "outlinePieces": 3,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 4.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    788,
+    438,
+    872,
+    498
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.84
+   }
+  },
+  {
+   "tick": 13138,
+   "flight": 188,
+   "tickOfTheFlight": 4,
+   "brightLinePx": 191,
+   "brightLineBoxPx": [
+    43,
+    22
+   ],
+   "missileMiddlePx": [
+    884.5,
+    482.0
+   ],
+   "groundPointStatedPx": [
+    885.6480675068017,
+    513.5687538857449
+   ],
+   "offsetFromTheGroundPointPx": [
+    -1.15,
+    -31.57
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 209,
+   "outlinePieces": 1,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 4.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    842,
+    452,
+    926,
+    512
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.85
+   }
+  },
+  {
+   "tick": 13139,
+   "flight": 188,
+   "tickOfTheFlight": 5,
+   "brightLinePx": 192,
+   "brightLineBoxPx": [
+    44,
+    22
+   ],
+   "missileMiddlePx": [
+    939.0,
+    496.0
+   ],
+   "groundPointStatedPx": [
+    940.2850506426107,
+    527.4891619909956
+   ],
+   "offsetFromTheGroundPointPx": [
+    -1.29,
+    -31.49
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 208,
+   "outlinePieces": 2,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 4.0,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    897,
+    466,
+    981,
+    526
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.87
+   }
+  },
+  {
+   "tick": 13140,
+   "flight": 188,
+   "tickOfTheFlight": 6,
+   "brightLinePx": 195,
+   "brightLineBoxPx": [
+    44,
+    22
+   ],
+   "missileMiddlePx": [
+    994.0,
+    510.0
+   ],
+   "groundPointStatedPx": [
+    994.9220337784197,
+    541.4095700962466
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.92,
+    -31.41
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 204,
+   "outlinePieces": 2,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 4.1,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    952,
+    480,
+    1036,
+    540
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.88
+   }
+  },
+  {
+   "tick": 13141,
+   "flight": 188,
+   "tickOfTheFlight": 7,
+   "brightLinePx": 195,
+   "brightLineBoxPx": [
+    43,
+    22
+   ],
+   "missileMiddlePx": [
+    1048.5,
+    524.0
+   ],
+   "groundPointStatedPx": [
+    1049.5590169142288,
+    555.3299782014976
+   ],
+   "offsetFromTheGroundPointPx": [
+    -1.06,
+    -31.33
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 208,
+   "outlinePieces": 1,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 4.1,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    1006,
+    494,
+    1090,
+    554
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.89
+   }
+  },
+  {
+   "tick": 13142,
+   "flight": 188,
+   "tickOfTheFlight": 8,
+   "brightLinePx": 193,
+   "brightLineBoxPx": [
+    43,
+    22
+   ],
+   "missileMiddlePx": [
+    1103.5,
+    538.0
+   ],
+   "groundPointStatedPx": [
+    1104.196000050038,
+    569.2503863067485
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.7,
+    -31.25
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 209,
+   "outlinePieces": 1,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 4.1,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    1062,
+    508,
+    1146,
+    568
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.91
+   }
+  },
+  {
+   "tick": 13143,
+   "flight": 188,
+   "tickOfTheFlight": 9,
+   "brightLinePx": 192,
+   "brightLineBoxPx": [
+    44,
+    22
+   ],
+   "missileMiddlePx": [
+    1158.0,
+    552.0
+   ],
+   "groundPointStatedPx": [
+    1158.832983185847,
+    583.1707944119995
+   ],
+   "offsetFromTheGroundPointPx": [
+    -0.83,
+    -31.17
+   ],
+   "darkColourRead": [
+    36,
+    8,
+    18
+   ],
+   "brightColourRead": [
+    255,
+    158,
+    181
+   ],
+   "outlinePiecePx": 213,
+   "outlinePieces": 2,
+   "joinedToAnotherDarkLine": false,
+   "gapToTheNextDarkPx": 4.1,
+   "darkOfOtherMarksUnderItsOutlineBoxPx": 0,
+   "cutInTheWindowPx": [
+    1116,
+    522,
+    1200,
+    582
+   ],
+   "boss": {
+    "act": "strike",
+    "share": 0.92
+   }
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - A bolt of the Tracking Burst over the next lines mark, every tick, with the shot and without, Borderland Keep level 4 from tick 13072, the computer, the page of bbc46171 - main c8fa7029 - 3530x2659.png",
+  "bytes": 2095763
+ },
+ "faults": "THE ANSWER FIRST: YES, on today's main, for the first TWO ticks of the first and of the second bolt; never for the third. (1) ONE THING READS AS ANOTHER, PARTS PASS THROUGH EACH OTHER: on the tick of its release the bolt lies along the next line's edge: its lower dark line and the mark's dark line are one line, its lower bright line and the mark's bright line likewise, so the bolt shows as half an arrow growing out of the mark's edge; on the tick after it still hangs from that edge by its tail. From its third tick it flies free. The third bolt has no line after it and keeps its outline throughout. (2) VISIBLE SEAM OR EDGE: at 4 times the dark line is open by a pixel at a corner of the arrow (the point, the barbs) on many ticks, so the outline is two or more pieces; at the window's own size it is not seen. (3) ONE THING READS AS ANOTHER, the whole flight: on its own red mark the bright line is pale pink on pink-red and carries little; the dark line alone draws the shape, and with so thick a double line the bolt reads as an arrow SIGN laid on the lane, not as a quarrel in the air; its shadow is the one thing that says it flies. (4) NOT JUDGED IN A STILL: whether an eye catches two ticks in motion (no film); (5) NOT SHOWN: the end of a flight and the hit, the doubled rim of the setting that highlights enemy attacks, the other three windows. MY PICK: nothing cured before the look sample (the guard; the lead's word of Dec 5: it stays on the look list). After it, on my list: a shot's two lines kept apart from a mark's edge (a thin clear gap of the floor's own shade round the dark line where it lies over a mark, or the dark line a shade apart), a test first; the open corners with it. Whether the next line's mark should begin clear of the mouth is the scene's, a question for the lead with this leaf."
+}

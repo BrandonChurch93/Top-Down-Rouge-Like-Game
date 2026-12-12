@@ -152,3 +152,20 @@ MEASURED on the stills: nothing laid on ticks +1 and +3; from +4 the splash is 1
 WHAT A FRESH EYE WOULD FAULT and the pick: `look_words.json`, `rot3keys`, whole on the sheet. NOT DONE: the end (the dark stain kept for the item's kept time with one curl as the wisp) waits for `keptUntil` (R94) on a main; no film (the stored rides do not play on the head).
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+## The rot at a death in motion, Dec 11, 2026, 9:29 PM MT: every tick of one as the game draws it, four leaves (row O1147, e-rot of the look sample's list)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+What it is: the game's own stills of a ride that reaches the Blight line's third stage by itself (the Spiked Flail as the starter, evolved), read by `assets-src/fx-frost/line_strip.py --line blight` (the recipe of that script: assets-src/fx-frost/RECIPE.md, its last section). The spread's circle about the fallen body and the splash on that death's own burst. Nothing of the game moves; no take.
+
+How to make it again (one job at a time; read the free disk first):
+1. The ride (not stored): `node assets-src/fx-falcon/falcon_ride.mjs --weapon spiked_flail --look mutation_blight --name flail-blight --level LA1.1 --window <wide|phoneUpright> --kept --dangers --until 60000 --out out/work/lines/rides` (seed 20261202; about a minute and a half).
+2. The pick: `python3 assets-src/fx-frost/line_strip.py pick <the ride's .scan.json> --line blight --stage 3 --out out/work/lines/blight3-<window>/moments.json`. A spread at the knight (the puff when he is hurt) is passed over; the strip runs to the end of the death's burst.
+3. The stills, on a clean tree, with the look and without. The twin takes two words of the dev page: `--muteshapes mutation_blight` (the circle painted by nothing) and `--rot none` (the rot's word taken off every death's burst before the painter, so the splash is painted by nothing; nothing stood in). The page lays `--rot` from the second still on: the first still is the tick before the death.
+4. The leaves: `python3 assets-src/fx-frost/line_strip.py sheet --dir lines/blight3-<window> --main <main's sha> --of 2 --leaf <1|2> --faults "<what a fresh eye would fault>"`. A death's strip is drawn to three ticks past the last tick that differs; the ticks beyond, to the end of the death's burst, are measured equal to their twins and said in the header.
+
+The measures and the faults: `work/reports/effects_painter.md`, the entry of this time.
+

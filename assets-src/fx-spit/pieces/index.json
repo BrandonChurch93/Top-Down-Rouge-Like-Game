@@ -1,0 +1,116 @@
+{
+ "sheet": "original/t1_spit_bile.png",
+ "sha256": "f99ba7c2a1a7ec1855a03a191a96f543b925e4f66cd6a38caefca22dee1744f0",
+ "sheetSize": [
+  1774,
+  887
+ ],
+ "box": [
+  146,
+  146,
+  1651,
+  702
+ ],
+ "pieceSize": [
+  1505,
+  556
+ ],
+ "lengthPx": 1488,
+ "breadthPx": 539,
+ "breadthOfLength": 0.3622,
+ "paintPx": 417278,
+ "hazeClearedPx": 7105,
+ "paintMiddleOffPiecesMiddlePx": [
+  -0.5,
+  0.5
+ ],
+ "slices": 20,
+ "outline": [
+  [
+   0.217,
+   0.228
+  ],
+  [
+   0.343,
+   0.302
+  ],
+  [
+   0.358,
+   0.254
+  ],
+  [
+   0.325,
+   0.284
+  ],
+  [
+   0.269,
+   0.288
+  ],
+  [
+   0.391,
+   0.213
+  ],
+  [
+   0.458,
+   0.199
+  ],
+  [
+   0.462,
+   0.206
+  ],
+  [
+   0.41,
+   0.273
+  ],
+  [
+   0.414,
+   0.529
+  ],
+  [
+   0.492,
+   0.544
+  ],
+  [
+   0.685,
+   0.711
+  ],
+  [
+   0.8,
+   0.907
+  ],
+  [
+   0.978,
+   0.989
+  ],
+  [
+   1.0,
+   1.0
+  ],
+  [
+   0.989,
+   0.993
+  ],
+  [
+   0.989,
+   0.996
+  ],
+  [
+   0.918,
+   0.963
+  ],
+  [
+   0.855,
+   0.87
+  ],
+  [
+   0.666,
+   0.692
+  ]
+ ],
+ "point": {
+  "offTheMiddleLinePx": 2.5,
+  "offTheMiddleLineOfBreadth": 0.0046,
+  "buttOffTheMiddleLineOfBreadth": -0.0538,
+  "said": "down the picture is positive; the piece is laid by its centre, so this is how far the point flies beside its way, as a share of the breadth drawn"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "t1_spit_bile.png": {
+  "model": "gpt_image_2_6_flare",
+  "tool": "generate_image",
+  "aspect_ratio": "16:9",
+  "background": "transparent",
+  "passedIn": [
+   {
+    "image": 1,
+    "path": "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png",
+    "gitBlob": "667dcbb3fc04e8b348c361cdd72704a166f57b03",
+    "for": "the painted style and the materials of its one creature; nothing drawn from it"
+   },
+   {
+    "image": 2,
+    "path": "assets-src/fx-quarrel/original/t1_quarrel.png",
+    "for": "the layout alone (one object, level, point to the right, seen from above, transparent)"
+   }
+  ],
+  "made": "Dec 11, 2026, between 10:02 and 10:04 PM MT (the six calls side by side)",
+  "sha256": "f99ba7c2a1a7ec1855a03a191a96f543b925e4f66cd6a38caefca22dee1744f0",
+  "kept": "yes: KEPT as a working look under the guard by the lead's fx141 of Dec 11, 2026, 10:20 PM MT; cut by assets-src/fx-thorn/cut.py into pieces/spit.png",
+  "prompt": "Image 1 is an approved painting of five swamp creatures from a hand-painted medieval fantasy top-down game. Use image 1 only for its painted style (dark painted outlines, visible brush strokes, rich but muted colours) and for the swamp colours of the toad at the lower left (warty ochre and orange skin, a pale throat) and of the sickly yellow-green fumes on the fat figure beside it. Ignore the pink and crimson glob at the toad's mouth in image 1 completely: that colour is not wanted. Do not draw any creature from image 1.\nImage 2 shows the layout wanted: one small object alone, lying perfectly level, pointing to the right, seen flat from directly above, on a transparent background. Use image 2 only for that layout and view; do not draw a crossbow bolt or any arrow.\n\nDraw exactly one object, alone: a single glob of thick toad venom spat through the air, flying to the right, lying perfectly level with its point to the right and its tail to the left, seen flat from directly above with no perspective and no tilt, centred, filling about three quarters of the picture's width, on a fully transparent background. The picture is a wide landscape. Nothing else is in it: no toad, no mouth, no tongue, no creature, no puddle, no splash on a floor, no ground, no shadow, no glow, no halo, no trail, no motion streak, no sparks, no text, no letters, no numbers, no runes, no symbols, no frame.\n\nThe glob, with its tail on the left and its round head on the right:\n- at the right a heavy, round, wet head of thick bile, about as tall as one half of the whole glob's length;\n- it is drawn back toward the left into a short thick tapering tail, like a tadpole's, and behind the tail's end two or three small round droplets have broken off, the last the smallest;\n- the bile is a sickly yellow-green: olive in its depth, chartreuse and mustard-yellow toward its upper side, with a few small pale bubbles inside it, one curved pale yellow-white wet highlight on the upper side of the head and a darker olive underside.\nThe whole glob with its droplets is about twice as long as it is tall. It is opaque and solid in colour, not transparent, not glowing.\n\nPainted in the style of image 1: painterly brush strokes, rich but muted colour, crisp readable shapes, a thin dark brown-black painted outline round the whole object, lit softly and evenly from above. Its colours are olive green, chartreuse, mustard yellow, pale yellow-white and dark olive-brown only. No red, no crimson, no magenta, no pink and no purple anywhere, and no glow of any colour outside the object."
+ },
+ "t2_spit_froth.png": {
+  "model": "gpt_image_2_6_sunburst",
+  "tool": "generate_image",
+  "aspect_ratio": "16:9",
+  "background": "transparent",
+  "passedIn": [
+   {
+    "image": 1,
+    "path": "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png",
+    "gitBlob": "667dcbb3fc04e8b348c361cdd72704a166f57b03",
+    "for": "the painted style and the materials of its one creature; nothing drawn from it"
+   },
+   {
+    "image": 2,
+    "path": "assets-src/fx-quarrel/original/t1_quarrel.png",
+    "for": "the layout alone (one object, level, point to the right, seen from above, transparent)"
+   }
+  ],
+  "made": "Dec 11, 2026, between 10:02 and 10:04 PM MT (the six calls side by side)",
+  "sha256": "2a16cc7b84e8549cfdd7ef65477f2a8309fb174e4ba75df6633535b0e7f61451",
+  "kept": "no: a take not kept (the lead's fx141 of Dec 11, 2026, 10:20 PM MT: \"the other three stay as takes not kept\")",
+  "prompt": "Image 1 is an approved painting of five swamp creatures from a hand-painted medieval fantasy top-down game. Use image 1 only for its painted style (dark painted outlines, visible brush strokes, rich but muted colours) and for the swamp colours of the toad at the lower left (warty ochre and orange skin, a pale throat) and of the sickly yellow-green fumes on the fat figure beside it. Ignore the pink and crimson glob at the toad's mouth in image 1 completely: that colour is not wanted. Do not draw any creature from image 1.\nImage 2 shows the layout wanted: one small object alone, lying perfectly level, pointing to the right, seen flat from directly above, on a transparent background. Use image 2 only for that layout and view; do not draw a crossbow bolt or any arrow.\n\nDraw exactly one object, alone: a single clot of frothing swamp slime spat through the air by a great toad, flying to the right, lying perfectly level with its point to the right and its tail to the left, seen flat from directly above with no perspective and no tilt, centred, filling about three quarters of the picture's width, on a fully transparent background. The picture is a wide landscape. Nothing else is in it: no toad, no mouth, no tongue, no creature, no puddle, no splash on a floor, no ground, no shadow, no glow, no halo, no trail, no motion streak, no sparks, no text, no letters, no numbers, no runes, no symbols, no frame.\n\nThe clot, with its tail on the left and its round head on the right:\n- at the right a nearly round, heavy ball of murky slime, dark amber-brown in its depth and warm ochre-mustard toward its upper side;\n- the ball's front and upper side are capped with a thick crust of pale cream froth: many small round foam bubbles of different sizes packed together, each with a tiny dark rim;\n- at the left the ball is pulled into two short ragged strings of slime that end in a few loose froth bubbles and one small droplet.\nThe whole clot with its strings is about one and a half times as long as it is tall: rounder and stouter than a teardrop. It is opaque and solid in colour, not transparent, not glowing.\n\nPainted in the style of image 1: painterly brush strokes, rich but muted colour, crisp readable shapes, a thin dark brown-black painted outline round the whole object, lit softly and evenly from above. Its colours are dark amber-brown, ochre, mustard, pale cream froth and dark brown only. No red, no crimson, no magenta, no pink and no purple anywhere, and no glow of any colour outside the object."
+ }
+}

@@ -1,0 +1,1984 @@
+{
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "page": "3c00055f26ea78f9bb6f5ee130cca3cb0073574d",
+ "made": "Dec 11, 2026, 8:47 PM MT",
+ "picks": {
+  "BEFORE": 1,
+  "AFTER": 3,
+  "PAD": 1.5,
+  "ROUND": 0.5,
+  "TIMES": 2,
+  "SMALL": 300,
+  "PER": 11,
+  "ROOM": 3,
+  "KNIGHT": 0.1,
+  "POINTS": 24,
+  "SEEN": 12,
+  "EDGE": 1.5
+ },
+ "ride": {
+  "counts": {
+   "shapes": 4,
+   "ofAnotherStage": 0,
+   "aHandOpenOnATickOfTheStrip": 0,
+   "nearTheEdge": 0,
+   "underADangerMark": 4,
+   "noBodyWithinItsReach": 3,
+   "anotherShapeOfTheLineOnTheStrip": 0
+  },
+  "fit": 1,
+  "keptTicks": 18,
+  "keptBy": "standin-style.ts LIFE_S.burst 0.3 s at 60 steps a second"
+ },
+ "moments": [
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45473,
+   "step": 45896,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.357948868544389,
+    "y": 14.973736524978229
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.012654663511804998,
+    -0.0025762540581819593
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45474,
+   "step": 45897,
+   "listed": true,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.357948868544389,
+    "y": 14.907069858311562
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    0.0,
+    -0.06666666666666643
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45475,
+   "step": 45898,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.332421469641503,
+    "y": 14.845484175318699
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    0.025527398902886134,
+    -0.061585682992863156
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45476,
+   "step": 45899,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.306894070738617,
+    "y": 14.783898492325836
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    0.025527398902886134,
+    -0.061585682992863156
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45477,
+   "step": 45900,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.28136667183573,
+    "y": 14.722312809332973
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    0.025527398902886134,
+    -0.061585682992863156
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45478,
+   "step": 45901,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.328507123914834,
+    "y": 14.675172357253869
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45479,
+   "step": 45902,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.375647575993938,
+    "y": 14.628031905174765
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45480,
+   "step": 45903,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.422788028073041,
+    "y": 14.580891453095662
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45481,
+   "step": 45904,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.469928480152145,
+    "y": 14.533751001016558
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45482,
+   "step": 45905,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.517068932231249,
+    "y": 14.486610548937454
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45483,
+   "step": 45906,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.564209384310352,
+    "y": 14.43947009685835
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45484,
+   "step": 45907,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.611349836389456,
+    "y": 14.392329644779247
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45485,
+   "step": 45908,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.65849028846856,
+    "y": 14.345189192700143
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45486,
+   "step": 45909,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.705630740547663,
+    "y": 14.29804874062104
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45487,
+   "step": 45910,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.752771192626767,
+    "y": 14.250908288541936
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45488,
+   "step": 45911,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.79991164470587,
+    "y": 14.203767836462832
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45489,
+   "step": 45912,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.847052096784974,
+    "y": 14.156627384383729
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45490,
+   "step": 45913,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.894192548864078,
+    "y": 14.109486932304625
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45491,
+   "step": 45914,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.941333000943182,
+    "y": 14.062346480225521
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45492,
+   "step": 45915,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -14.988473453022285,
+    "y": 14.015206028146418
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45493,
+   "step": 45916,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -15.035613905101389,
+    "y": 13.968065576067314
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45494,
+   "step": 45917,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -15.082754357180493,
+    "y": 13.92092512398821
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  },
+  {
+   "line": "steel",
+   "look": "mutation_steel",
+   "stage": 3,
+   "starter": "greatsword",
+   "level": "LA1.1",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/greatsword-steel-la1-1-wide-seed-20261202-none-kept-until-60000.json",
+   "tick": 45495,
+   "step": 45918,
+   "listed": false,
+   "underADangerMark": true,
+   "shape": {
+    "id": 4852,
+    "kind": "circle",
+    "x": -14.357948868544389,
+    "y": 14.907069858311562,
+    "r": 2.1875,
+    "from": 45474,
+    "until": 45474
+   },
+   "bodiesWithinItsReach": 1,
+   "view": {
+    "x": -14.618597680027023,
+    "y": 15.870460985599887,
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "knight": {
+    "x": -15.129894809259596,
+    "y": 13.873784671909107
+   },
+   "cameraStepL": [
+    0.0,
+    0.0
+   ],
+   "knightStepL": [
+    -0.04714045207910367,
+    -0.04714045207910367
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "tick": 45473,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -0.8,
+    -0.2
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    0.8,
+    4.5
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 45474,
+   "listedByTheRules": true,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    0.0,
+    -4.3
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    0.0,
+    4.3
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 45475,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    1.7,
+    -4.0
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    0.0,
+    0.0
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 45476,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 3511,
+   "pxSeen": 2710,
+   "pxSeenInsideTheStatedShape": 2710,
+   "sumOfChange": 156199,
+   "greatestChangeOf255": 207,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    1.7,
+    -4.0
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    1.7,
+    -4.0
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.561,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.351,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.373,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    6.7,
+    24.1
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.198
+  },
+  {
+   "tick": 45477,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 4985,
+   "pxSeen": 3846,
+   "pxSeenInsideTheStatedShape": 3846,
+   "sumOfChange": 254172,
+   "greatestChangeOf255": 227,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    1.7,
+    -4.0
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    3.3,
+    -8.0
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.662,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.36,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.413,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    13.1,
+    30.6
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.323
+  },
+  {
+   "tick": 45478,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 7188,
+   "pxSeen": 5661,
+   "pxSeenInsideTheStatedShape": 5661,
+   "sumOfChange": 445828,
+   "greatestChangeOf255": 232,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    5.0,
+    -12.0
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.756,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.416,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.464,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -7.8,
+    26.7
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.567
+  },
+  {
+   "tick": 45479,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 8800,
+   "pxSeen": 7030,
+   "pxSeenInsideTheStatedShape": 7030,
+   "sumOfChange": 576426,
+   "greatestChangeOf255": 228,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    1.9,
+    -15.1
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.801,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.469,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.516,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -6.4,
+    28.4
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.732
+  },
+  {
+   "tick": 45480,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 9987,
+   "pxSeen": 7980,
+   "pxSeenInsideTheStatedShape": 7980,
+   "sumOfChange": 645333,
+   "greatestChangeOf255": 231,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -1.1,
+    -18.1
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.827,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.466,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.545,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    2.0,
+    31.3
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.82
+  },
+  {
+   "tick": 45481,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 11138,
+   "pxSeen": 8866,
+   "pxSeenInsideTheStatedShape": 8866,
+   "sumOfChange": 696731,
+   "greatestChangeOf255": 224,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -4.2,
+    -21.2
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.865,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.512,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.59,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -0.6,
+    36.9
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.885
+  },
+  {
+   "tick": 45482,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 12232,
+   "pxSeen": 9687,
+   "pxSeenInsideTheStatedShape": 9687,
+   "sumOfChange": 720703,
+   "greatestChangeOf255": 224,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -7.3,
+    -24.2
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.92,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.567,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.614,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -6.0,
+    42.6
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.916
+  },
+  {
+   "tick": 45483,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 13093,
+   "pxSeen": 10234,
+   "pxSeenInsideTheStatedShape": 10234,
+   "sumOfChange": 721812,
+   "greatestChangeOf255": 218,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -10.3,
+    -27.3
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.923,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.552,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.627,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -0.6,
+    37.9
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.917
+  },
+  {
+   "tick": 45484,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 13918,
+   "pxSeen": 10789,
+   "pxSeenInsideTheStatedShape": 10789,
+   "sumOfChange": 730592,
+   "greatestChangeOf255": 206,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -13.4,
+    -30.4
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.965,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.553,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.629,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    1.2,
+    28.5
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.928
+  },
+  {
+   "tick": 45485,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 14593,
+   "pxSeen": 11292,
+   "pxSeenInsideTheStatedShape": 11292,
+   "sumOfChange": 765960,
+   "greatestChangeOf255": 207,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -16.5,
+    -33.4
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.984,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.616,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.66,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -7.6,
+    19.3
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.973
+  },
+  {
+   "tick": 45486,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 15236,
+   "pxSeen": 11828,
+   "pxSeenInsideTheStatedShape": 11828,
+   "sumOfChange": 786941,
+   "greatestChangeOf255": 196,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -19.5,
+    -36.5
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 1.004,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.616,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.664,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -7.0,
+    -1.0
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 1.0
+  },
+  {
+   "tick": 45487,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 15845,
+   "pxSeen": 12251,
+   "pxSeenInsideTheStatedShape": 12251,
+   "sumOfChange": 753056,
+   "greatestChangeOf255": 181,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -22.6,
+    -39.5
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 1.009,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.626,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.67,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -3.4,
+    -12.7
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.957
+  },
+  {
+   "tick": 45488,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 15971,
+   "pxSeen": 12280,
+   "pxSeenInsideTheStatedShape": 12280,
+   "sumOfChange": 683374,
+   "greatestChangeOf255": 165,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -25.6,
+    -42.6
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.987,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.591,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.676,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    7.4,
+    -19.7
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.868
+  },
+  {
+   "tick": 45489,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 15785,
+   "pxSeen": 11898,
+   "pxSeenInsideTheStatedShape": 11898,
+   "sumOfChange": 592535,
+   "greatestChangeOf255": 139,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -28.7,
+    -45.7
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.997,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.614,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.679,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    11.1,
+    -26.8
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.753
+  },
+  {
+   "tick": 45490,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 15572,
+   "pxSeen": 11118,
+   "pxSeenInsideTheStatedShape": 11118,
+   "sumOfChange": 375839,
+   "greatestChangeOf255": 116,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -31.8,
+    -48.7
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.999,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.61,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.681,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    17.6,
+    -11.1
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.478
+  },
+  {
+   "tick": 45491,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 15336,
+   "pxSeen": 10346,
+   "pxSeenInsideTheStatedShape": 10346,
+   "sumOfChange": 299001,
+   "greatestChangeOf255": 87,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -34.8,
+    -51.8
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.997,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.618,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.685,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    20.4,
+    -6.8
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.38
+  },
+  {
+   "tick": 45492,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -37.9,
+    -54.8
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 45493,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -40.9,
+    -57.9
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 45494,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -44.0,
+    -61.0
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 45495,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    976.9,
+    477.5
+   ],
+   "pxPerL": 64.91815476190476,
+   "statedReachPx": 142.0,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    0.0,
+    0.0
+   ],
+   "knightStepPx": [
+    -3.1,
+    -3.1
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -47.1,
+    -64.0
+   ],
+   "cutPx": [
+    800,
+    300,
+    1154,
+    654
+   ],
+   "shareOfTheStrongestTick": 0.0
+  }
+ ],
+ "theTwoDifferOnTicks": [
+  45476,
+  45477,
+  45478,
+  45479,
+  45480,
+  45481,
+  45482,
+  45483,
+  45484,
+  45485,
+  45486,
+  45487,
+  45488,
+  45489,
+  45490,
+  45491
+ ],
+ "oneRun": true,
+ "leastPxBetweenTwoCutsWith": 122481,
+ "leaf": {
+  "file": "Dusk Knight - The steel pulse at stage 3, every tick of one from 45473, with and without, Borderland Keep level 1, the computer, leaf 1 of 2, ticks 45473 to 45484, the page of 3c00055f - main c8fa7029 - 4446x1329.jpg",
+  "bytes": 2303061
+ },
+ "faults": "(1) ONE THING READS AS ANOTHER: the pulse is a handful of broken white arcs that widen from the knight; they are of the same white and the same stroke as the Greatsword's swing beside them (which stands in both rows) and as the pale disc about the knight, and do not read as a wave of iron that throws bodies back; where they cross the foe's red danger mark they turn to pale smears of that mark. (2) EMPTY OR UNFINISHED AREA: between the arcs more than half of the round is bare ground: a ring in pieces, not a ring. (3) FLICKER OR POP: it ends at about two fifths of its strength and is gone on the next tick (leaf 2); at its start nothing is drawn on the rules' own tick nor on the next: it begins two ticks after the blow that sets it off. (4) MOTION THAT FLOATS: the arcs stay about the place of the blow while the knight rides on: by the last tick he stands near the ring's edge (THE PLACE above, the knight's drawn ground point), and the ring no longer reads as his. NO FAULT FOUND in its reach: it grows to the edge of the shape that acts in about ten ticks and stays inside it; tick to tick it grows without a halt. NOT ON THESE LEAVES: a pushed body with its streak (the one body within reach here is the lord of the level, who is not thrown); a pulse on plain ground (all four of this ride lie under a foe's danger mark, as the pulse goes off where the knight is hurt); a film; the iPad and the sideways phone. WHEN A PLAYER MEETS IT: once a weapon of the Steel line is evolved or fused; on this ride of the riders' own rider in the twelfth minute of level 1 (STATED of this one ride). MY PICK: nothing cured before the look sample, by the guard."
+}

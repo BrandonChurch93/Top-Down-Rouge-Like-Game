@@ -1,0 +1,116 @@
+{
+ "sheet": "original/t2_hexbolt_shard.png",
+ "sha256": "bd699289ad748e9789aab98fa0f638f4662f7b8a19c2a08d60d61da69d316899",
+ "sheetSize": [
+  2172,
+  724
+ ],
+ "box": [
+  117,
+  99,
+  2041,
+  622
+ ],
+ "pieceSize": [
+  1924,
+  523
+ ],
+ "lengthPx": 1904,
+ "breadthPx": 505,
+ "breadthOfLength": 0.2652,
+ "paintPx": 473117,
+ "hazeClearedPx": 112897,
+ "paintMiddleOffPiecesMiddlePx": [
+  1.0,
+  0.0
+ ],
+ "slices": 20,
+ "outline": [
+  [
+   0.394,
+   0.481
+  ],
+  [
+   0.446,
+   0.541
+  ],
+  [
+   0.549,
+   0.541
+  ],
+  [
+   0.628,
+   0.655
+  ],
+  [
+   0.774,
+   0.762
+  ],
+  [
+   0.802,
+   0.754
+  ],
+  [
+   1.0,
+   1.0
+  ],
+  [
+   0.988,
+   0.992
+  ],
+  [
+   0.735,
+   0.766
+  ],
+  [
+   0.604,
+   0.644
+  ],
+  [
+   0.624,
+   0.671
+  ],
+  [
+   0.576,
+   0.608
+  ],
+  [
+   0.576,
+   0.592
+  ],
+  [
+   0.501,
+   0.545
+  ],
+  [
+   0.45,
+   0.497
+  ],
+  [
+   0.39,
+   0.45
+  ],
+  [
+   0.315,
+   0.382
+  ],
+  [
+   0.236,
+   0.311
+  ],
+  [
+   0.152,
+   0.232
+  ],
+  [
+   0.069,
+   0.152
+  ]
+ ],
+ "point": {
+  "offTheMiddleLinePx": 10.0,
+  "offTheMiddleLineOfBreadth": 0.0198,
+  "buttOffTheMiddleLineOfBreadth": -0.0089,
+  "said": "down the picture is positive; the piece is laid by its centre, so this is how far the point flies beside its way, as a share of the breadth drawn"
+ }
+}

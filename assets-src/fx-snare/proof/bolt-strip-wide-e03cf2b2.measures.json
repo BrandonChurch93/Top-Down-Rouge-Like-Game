@@ -1,0 +1,1111 @@
+{
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "page": "e03cf2b2bdb3a2576425067079f89338949a3da2",
+ "made": "Dec 11, 2026, 8:10 PM MT",
+ "picks": {
+  "BEFORE": 1,
+  "AFTER": 3,
+  "CUT": [
+   100,
+   250,
+   50
+  ],
+  "TIMES": 2,
+  "ROOM": 3,
+  "LEAST": 0.25,
+  "WHITE": 215,
+  "GROW": 2,
+  "ZONE": 1.15,
+  "SEEN": 12,
+  "EDGE": 1.5,
+  "RIDER": 1.5
+ },
+ "bell": {
+  "boltUntil": 0.6,
+  "boltGone": 0.95,
+  "flip": 0.2
+ },
+ "ride": {
+  "boltsOfTheRide": 226,
+  "underADangerMark": 2,
+  "nearTheEdgeOrTheKnight": 126,
+  "withEnoughOfTheBoxClear": 57,
+  "clearShareOfTheBox": 0.7412
+ },
+ "moments": [
+  {
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 12142,
+   "step": 12464,
+   "listed": false,
+   "bolt": {
+    "id": 1496,
+    "x": 11.254087624885912,
+    "y": 7.498420005271376,
+    "r": 0.35,
+    "from": 12143,
+    "until": 12148
+   },
+   "bodiesNear": 4,
+   "view": {
+    "x": 14.073231515132184,
+    "y": 6.5018443886468305,
+    "w": 21.326775507033492,
+    "h": 11.996311222706339
+   },
+   "knight": {
+    "x": 14.125646170971052,
+    "y": 7.3933473636014115
+   },
+   "others": [
+    {
+     "id": 1484,
+     "what": null,
+     "phase": "armed",
+     "x": 13.512272191186813,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1485,
+     "what": null,
+     "phase": "armed",
+     "x": 12.612272191186815,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "armed",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "live",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 1.2
+    }
+   ],
+   "cameraStepL": [
+    0.08383674960554899,
+    -0.00012342514955498984
+   ]
+  },
+  {
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 12143,
+   "step": 12465,
+   "listed": true,
+   "bolt": {
+    "id": 1496,
+    "x": 11.254087624885912,
+    "y": 7.498420005271376,
+    "r": 0.35,
+    "from": 12143,
+    "until": 12148
+   },
+   "bodiesNear": 4,
+   "view": {
+    "x": 14.155120756324498,
+    "y": 6.501720965267133,
+    "w": 21.32721434571686,
+    "h": 11.996558069465735
+   },
+   "knight": {
+    "x": 14.187231853963915,
+    "y": 7.418874762504298
+   },
+   "others": [
+    {
+     "id": 1484,
+     "what": null,
+     "phase": "armed",
+     "x": 13.512272191186813,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1485,
+     "what": null,
+     "phase": "armed",
+     "x": 12.612272191186815,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "armed",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "live",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 1.2
+    }
+   ],
+   "cameraStepL": [
+    0.08188924119231444,
+    -0.00012342337969784012
+   ]
+  },
+  {
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 12144,
+   "step": 12466,
+   "listed": true,
+   "bolt": {
+    "id": 1496,
+    "x": 11.254087624885912,
+    "y": 7.498420005271376,
+    "r": 0.35,
+    "from": 12143,
+    "until": 12148
+   },
+   "bodiesNear": 4,
+   "view": {
+    "x": 14.235233072833562,
+    "y": 6.5015975436596785,
+    "w": 21.32765317809892,
+    "h": 11.996804912680643
+   },
+   "knight": {
+    "x": 14.248817536956778,
+    "y": 7.444402161407184
+   },
+   "others": [
+    {
+     "id": 1484,
+     "what": null,
+     "phase": "armed",
+     "x": 13.512272191186813,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1485,
+     "what": null,
+     "phase": "armed",
+     "x": 12.612272191186815,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "armed",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "live",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 1.2
+    }
+   ],
+   "cameraStepL": [
+    0.08011231650906403,
+    -0.00012342160745415498
+   ]
+  },
+  {
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 12145,
+   "step": 12467,
+   "listed": true,
+   "bolt": {
+    "id": 1496,
+    "x": 11.254087624885912,
+    "y": 7.498420005271376,
+    "r": 0.35,
+    "from": 12143,
+    "until": 12148
+   },
+   "bodiesNear": 4,
+   "view": {
+    "x": 14.295592731848819,
+    "y": 6.501474123826853,
+    "w": 21.32809200417119,
+    "h": 11.997051752346295
+   },
+   "knight": {
+    "x": 14.295957989035882,
+    "y": 7.491542613486287
+   },
+   "others": [
+    {
+     "id": 1484,
+     "what": null,
+     "phase": "armed",
+     "x": 13.512272191186813,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1485,
+     "what": null,
+     "phase": "armed",
+     "x": 12.612272191186815,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "armed",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "live",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 1.2
+    }
+   ],
+   "cameraStepL": [
+    0.06035965901525664,
+    -0.00012341983282571078
+   ]
+  },
+  {
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 12146,
+   "step": 12468,
+   "listed": true,
+   "bolt": {
+    "id": 1496,
+    "x": 11.254087624885912,
+    "y": 7.498420005271376,
+    "r": 0.35,
+    "from": 12143,
+    "until": 12148
+   },
+   "bodiesNear": 4,
+   "view": {
+    "x": 14.354795642867401,
+    "y": 6.501350705771041,
+    "w": 21.32853082392519,
+    "h": 11.997298588457918
+   },
+   "knight": {
+    "x": 14.343098441114986,
+    "y": 7.538683065565389
+   },
+   "others": [
+    {
+     "id": 1484,
+     "what": null,
+     "phase": "armed",
+     "x": 13.512272191186813,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1485,
+     "what": null,
+     "phase": "armed",
+     "x": 12.612272191186815,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "armed",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "live",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 1.2
+    }
+   ],
+   "cameraStepL": [
+    0.05920291101858233,
+    -0.00012341805581161935
+   ]
+  },
+  {
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 12147,
+   "step": 12469,
+   "listed": true,
+   "bolt": {
+    "id": 1496,
+    "x": 11.254087624885912,
+    "y": 7.498420005271376,
+    "r": 0.35,
+    "from": 12143,
+    "until": 12148
+   },
+   "bodiesNear": 4,
+   "view": {
+    "x": 14.412943126314605,
+    "y": 6.501227289494628,
+    "w": 21.328969637352433,
+    "h": 11.997545421010743
+   },
+   "knight": {
+    "x": 14.39023889319409,
+    "y": 7.585823517644492
+   },
+   "others": [
+    {
+     "id": 1484,
+     "what": null,
+     "phase": "armed",
+     "x": 13.512272191186813,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1485,
+     "what": null,
+     "phase": "armed",
+     "x": 12.612272191186815,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "armed",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "live",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 1.2
+    }
+   ],
+   "cameraStepL": [
+    0.058147483447203996,
+    -0.00012341627641276887
+   ]
+  },
+  {
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 12148,
+   "step": 12470,
+   "listed": true,
+   "bolt": {
+    "id": 1496,
+    "x": 11.254087624885912,
+    "y": 7.498420005271376,
+    "r": 0.35,
+    "from": 12143,
+    "until": 12148
+   },
+   "bodiesNear": 4,
+   "view": {
+    "x": 14.442997783171467,
+    "y": 6.501103875,
+    "w": 21.329408444444447,
+    "h": 11.99779225
+   },
+   "knight": {
+    "x": 14.415766292096976,
+    "y": 7.647409200637355
+   },
+   "others": [
+    {
+     "id": 1484,
+     "what": null,
+     "phase": "armed",
+     "x": 13.512272191186813,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1485,
+     "what": null,
+     "phase": "armed",
+     "x": 12.612272191186815,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "armed",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "live",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 1.2
+    }
+   ],
+   "cameraStepL": [
+    0.03005465685686204,
+    -0.00012341449462827114
+   ]
+  },
+  {
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 12149,
+   "step": 12471,
+   "listed": false,
+   "bolt": {
+    "id": 1496,
+    "x": 11.254087624885912,
+    "y": 7.498420005271376,
+    "r": 0.35,
+    "from": 12143,
+    "until": 12148
+   },
+   "bodiesNear": 4,
+   "view": {
+    "x": 14.472656507256305,
+    "y": 6.500980462289541,
+    "w": 21.32984724519274,
+    "h": 11.998039075420918
+   },
+   "knight": {
+    "x": 14.441293690999862,
+    "y": 7.7089948836302185
+   },
+   "others": [
+    {
+     "id": 1484,
+     "what": null,
+     "phase": "armed",
+     "x": 13.512272191186813,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1485,
+     "what": null,
+     "phase": "armed",
+     "x": 12.612272191186815,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "armed",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "live",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 1.2
+    }
+   ],
+   "cameraStepL": [
+    0.02965872408483783,
+    -0.00012341271045901436
+   ]
+  },
+  {
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 12150,
+   "step": 12472,
+   "listed": false,
+   "bolt": {
+    "id": 1496,
+    "x": 11.254087624885912,
+    "y": 7.498420005271376,
+    "r": 0.35,
+    "from": 12143,
+    "until": 12148
+   },
+   "bodiesNear": 4,
+   "view": {
+    "x": 14.501953978614523,
+    "y": 6.500857051365637,
+    "w": 21.330286039588845,
+    "h": 11.998285897268726
+   },
+   "knight": {
+    "x": 14.466821089902748,
+    "y": 7.770580566623082
+   },
+   "others": [
+    {
+     "id": 1484,
+     "what": null,
+     "phase": "armed",
+     "x": 13.512272191186813,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1485,
+     "what": null,
+     "phase": "armed",
+     "x": 12.612272191186815,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "armed",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "live",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 1.2
+    }
+   ],
+   "cameraStepL": [
+    0.02929747135821792,
+    -0.00012341092390411035
+   ]
+  },
+  {
+   "weapon": "stormward_snares",
+   "level": "LA1.5",
+   "window": "wide",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/stormward-la1-5-wide-seed-20261202-none-kept-until-14000.json",
+   "tick": 12151,
+   "step": 12473,
+   "listed": false,
+   "bolt": {
+    "id": 1496,
+    "x": 11.254087624885912,
+    "y": 7.498420005271376,
+    "r": 0.35,
+    "from": 12143,
+    "until": 12148
+   },
+   "bodiesNear": 4,
+   "view": {
+    "x": 14.498876662025193,
+    "y": 6.500733642230673,
+    "w": 21.330724827624273,
+    "h": 11.998532715538653
+   },
+   "knight": {
+    "x": 14.466821089902748,
+    "y": 7.837247233289748
+   },
+   "others": [
+    {
+     "id": 1484,
+     "what": null,
+     "phase": "armed",
+     "x": 13.512272191186813,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1485,
+     "what": null,
+     "phase": "armed",
+     "x": 12.612272191186815,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "armed",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 0.4
+    },
+    {
+     "id": 1486,
+     "what": null,
+     "phase": "live",
+     "x": 11.712272191186814,
+     "y": 8.242900599265413,
+     "r": 1.2
+    }
+   ],
+   "cameraStepL": [
+    -0.0030773165893300813,
+    -0.0001234091349635591
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "tick": 12142,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "drawnPlacePx": [
+    713.7,
+    629.7
+   ],
+   "pxPerL": 90.0276743367412,
+   "boxAsLaidPx": {
+    "eachSide": 39.4,
+    "up": 183.4,
+    "down": 0.0
+   },
+   "pxOfTheBoxClearOfTheSnares": 11591,
+   "shareOfTheBoxClear": 0.718,
+   "pxSeen": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "pxThatDifferInTheCutAtAll": 536,
+   "pxSeenPastTheBoxClearOfTheSnares": 0,
+   "cameraStepPx": [
+    7.5,
+    -0.0
+   ],
+   "sha256": {
+    "with": "81eb48ec902c45b3290abec25a1933f05ebcd39ba0ed114779c7d8227fa4bbab",
+    "without": "6542c21b533c8da0d0bbac785cd55ab75d64cb884cb899061a4b40d5139cdfc5"
+   },
+   "pxOfItsOwnPartOffTheWhite": 6672,
+   "pxSeenOffTheWhite": 0,
+   "sumOfChangeOffTheWhite": 0,
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 12143,
+   "listedByTheRules": true,
+   "shareOfTheTickDrawnAt": 0,
+   "drawnPlacePx": [
+    706.2,
+    629.7
+   ],
+   "pxPerL": 90.025821885435,
+   "boxAsLaidPx": {
+    "eachSide": 39.4,
+    "up": 183.4,
+    "down": 0.0
+   },
+   "pxOfTheBoxClearOfTheSnares": 11577,
+   "shareOfTheBoxClear": 0.717,
+   "pxSeen": 5942,
+   "sumOfChange": 642210,
+   "greatestChangeOf255": 252,
+   "pxThatDifferInTheCutAtAll": 13049,
+   "pxSeenPastTheBoxClearOfTheSnares": 0,
+   "cameraStepPx": [
+    7.4,
+    -0.0
+   ],
+   "sha256": {
+    "with": "6d0df13ccfd79a75238a61de854788439f5be3b7aa3ebfbefcf9ec8f03c0ed8a",
+    "without": "fcb62ea625c6b351eb402d7465930bb489aa2e4dc425a234bc5ec2fce72291b9"
+   },
+   "boxSeenFromTheDrawnPlacePx": {
+    "left": -38.2,
+    "right": 39.8,
+    "top": -181.7,
+    "bottom": -42.7
+   },
+   "middleAcrossFromTheDrawnPlacePx": 0.8,
+   "rowsOfTheBoxWhollyClear": 127,
+   "shareOfTheChangeLeftOfThePlace": 0.479,
+   "pxOfItsOwnPartOffTheWhite": 6725,
+   "pxSeenOffTheWhite": 3011,
+   "sumOfChangeOffTheWhite": 336924,
+   "shareOfTheStrongestTick": 1.0
+  },
+  {
+   "tick": 12144,
+   "listedByTheRules": true,
+   "shareOfTheTickDrawnAt": 0,
+   "drawnPlacePx": [
+    698.8,
+    629.7
+   ],
+   "pxPerL": 90.02396953695882,
+   "boxAsLaidPx": {
+    "eachSide": 39.4,
+    "up": 183.4,
+    "down": 0.0
+   },
+   "pxOfTheBoxClearOfTheSnares": 11598,
+   "shareOfTheBoxClear": 0.718,
+   "pxSeen": 5887,
+   "sumOfChange": 638254,
+   "greatestChangeOf255": 252,
+   "pxThatDifferInTheCutAtAll": 13903,
+   "pxSeenPastTheBoxClearOfTheSnares": 0,
+   "cameraStepPx": [
+    7.2,
+    -0.0
+   ],
+   "sha256": {
+    "with": "19c122c1c6ac1004241112718ac345fa4e756bd9372262da47d862584c7c60f0",
+    "without": "b52a9e0c6a985a0404e5a26de188cf17e33d60d184bf75ce03c842abe3e7e3e8"
+   },
+   "boxSeenFromTheDrawnPlacePx": {
+    "left": -39.8,
+    "right": 38.2,
+    "top": -181.7,
+    "bottom": -44.7
+   },
+   "middleAcrossFromTheDrawnPlacePx": -0.8,
+   "rowsOfTheBoxWhollyClear": 127,
+   "shareOfTheChangeLeftOfThePlace": 0.508,
+   "pxOfItsOwnPartOffTheWhite": 6674,
+   "pxSeenOffTheWhite": 2832,
+   "sumOfChangeOffTheWhite": 320857,
+   "shareOfTheStrongestTick": 0.952
+  },
+  {
+   "tick": 12145,
+   "listedByTheRules": true,
+   "shareOfTheTickDrawnAt": 0,
+   "drawnPlacePx": [
+    691.6,
+    629.7
+   ],
+   "pxPerL": 90.02211729134049,
+   "boxAsLaidPx": {
+    "eachSide": 39.4,
+    "up": 183.4,
+    "down": 0.0
+   },
+   "pxOfTheBoxClearOfTheSnares": 11592,
+   "shareOfTheBoxClear": 0.718,
+   "pxSeen": 5882,
+   "sumOfChange": 646930,
+   "greatestChangeOf255": 253,
+   "pxThatDifferInTheCutAtAll": 14738,
+   "pxSeenPastTheBoxClearOfTheSnares": 0,
+   "cameraStepPx": [
+    5.4,
+    -0.0
+   ],
+   "sha256": {
+    "with": "dfdf496addcd0ddab03738b22c65d6f06a595bd449af86e77a815e857ae06d34",
+    "without": "cb07ab69442ed4345da89d5543e5152dbbc26b043c70372dc1fcd89d30ece17e"
+   },
+   "boxSeenFromTheDrawnPlacePx": {
+    "left": -39.6,
+    "right": 38.4,
+    "top": -181.7,
+    "bottom": -44.7
+   },
+   "middleAcrossFromTheDrawnPlacePx": -0.6,
+   "rowsOfTheBoxWhollyClear": 127,
+   "shareOfTheChangeLeftOfThePlace": 0.517,
+   "pxOfItsOwnPartOffTheWhite": 6674,
+   "pxSeenOffTheWhite": 2829,
+   "sumOfChangeOffTheWhite": 318120,
+   "shareOfTheStrongestTick": 0.944
+  },
+  {
+   "tick": 12146,
+   "listedByTheRules": true,
+   "shareOfTheTickDrawnAt": 0,
+   "drawnPlacePx": [
+    686.2,
+    629.7
+   ],
+   "pxPerL": 90.02026514860782,
+   "boxAsLaidPx": {
+    "eachSide": 39.4,
+    "up": 183.4,
+    "down": 0.0
+   },
+   "pxOfTheBoxClearOfTheSnares": 11579,
+   "shareOfTheBoxClear": 0.717,
+   "pxSeen": 5957,
+   "sumOfChange": 775931,
+   "greatestChangeOf255": 255,
+   "pxThatDifferInTheCutAtAll": 15634,
+   "pxSeenPastTheBoxClearOfTheSnares": 0,
+   "cameraStepPx": [
+    5.3,
+    -0.0
+   ],
+   "sha256": {
+    "with": "aa9739705b84bf7b9c1a8301f1e5ff202e8f7db63486d923f2adb047989014b4",
+    "without": "30a0a6bf2608077a968781edd95696193075c7d7180611b33094acbe4f47c998"
+   },
+   "boxSeenFromTheDrawnPlacePx": {
+    "left": -39.2,
+    "right": 37.8,
+    "top": -181.7,
+    "bottom": -43.7
+   },
+   "middleAcrossFromTheDrawnPlacePx": -0.7,
+   "rowsOfTheBoxWhollyClear": 127,
+   "shareOfTheChangeLeftOfThePlace": 0.507,
+   "pxOfItsOwnPartOffTheWhite": 6725,
+   "pxSeenOffTheWhite": 2852,
+   "sumOfChangeOffTheWhite": 324015,
+   "shareOfTheStrongestTick": 0.962
+  },
+  {
+   "tick": 12147,
+   "listedByTheRules": true,
+   "shareOfTheTickDrawnAt": 0,
+   "drawnPlacePx": [
+    680.9,
+    629.8
+   ],
+   "pxPerL": 90.0184131087886,
+   "boxAsLaidPx": {
+    "eachSide": 39.4,
+    "up": 183.4,
+    "down": 0.0
+   },
+   "pxOfTheBoxClearOfTheSnares": 11601,
+   "shareOfTheBoxClear": 0.718,
+   "pxSeen": 5249,
+   "sumOfChange": 402901,
+   "greatestChangeOf255": 146,
+   "pxThatDifferInTheCutAtAll": 16493,
+   "pxSeenPastTheBoxClearOfTheSnares": 0,
+   "cameraStepPx": [
+    5.2,
+    -0.0
+   ],
+   "sha256": {
+    "with": "ea6fc847cc7fcbc5c15db6b0ac7f61747fd76db2092922bf477b53d966ca156c",
+    "without": "61015f749f2ba605c9283852dc1a5f95fab7e6c4379603587cddf3aec09d13ab"
+   },
+   "boxSeenFromTheDrawnPlacePx": {
+    "left": -39.9,
+    "right": 38.1,
+    "top": -179.8,
+    "bottom": -44.8
+   },
+   "middleAcrossFromTheDrawnPlacePx": -0.9,
+   "rowsOfTheBoxWhollyClear": 127,
+   "shareOfTheChangeLeftOfThePlace": 0.516,
+   "pxOfItsOwnPartOffTheWhite": 6675,
+   "pxSeenOffTheWhite": 2389,
+   "sumOfChangeOffTheWhite": 157307,
+   "shareOfTheStrongestTick": 0.467
+  },
+  {
+   "tick": 12148,
+   "listedByTheRules": true,
+   "shareOfTheTickDrawnAt": 0,
+   "drawnPlacePx": [
+    675.7,
+    629.8
+   ],
+   "pxPerL": 90.01656117191061,
+   "boxAsLaidPx": {
+    "eachSide": 39.4,
+    "up": 183.3,
+    "down": 0.0
+   },
+   "pxOfTheBoxClearOfTheSnares": 11594,
+   "shareOfTheBoxClear": 0.718,
+   "pxSeen": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "pxThatDifferInTheCutAtAll": 7053,
+   "pxSeenPastTheBoxClearOfTheSnares": 0,
+   "cameraStepPx": [
+    2.7,
+    -0.0
+   ],
+   "sha256": {
+    "with": "542856a2a69e6e6250dbe4f48cc81f227bdf576a426102497417d0fef29043d2",
+    "without": "c3955e77eceaf3cfcab6a161fe1aeead822041f1dfc094ab940752479701376e"
+   },
+   "pxOfItsOwnPartOffTheWhite": 6674,
+   "pxSeenOffTheWhite": 0,
+   "sumOfChangeOffTheWhite": 0,
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 12149,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "drawnPlacePx": [
+    673.0,
+    629.8
+   ],
+   "pxPerL": 90.01470933800165,
+   "boxAsLaidPx": {
+    "eachSide": 39.4,
+    "up": 183.3,
+    "down": 0.0
+   },
+   "pxOfTheBoxClearOfTheSnares": 11446,
+   "shareOfTheBoxClear": 0.717,
+   "pxSeen": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "pxThatDifferInTheCutAtAll": 7038,
+   "pxSeenPastTheBoxClearOfTheSnares": 0,
+   "cameraStepPx": [
+    2.7,
+    -0.0
+   ],
+   "sha256": {
+    "with": "d12b2ae711cd2b7631afffaee0dbfb83d86a3b62bf0c3d66317ed16e98bad3b6",
+    "without": "230d9f87677af50de2be3a00b3f24b9d69a4f5d39171f04935b71637985054a3"
+   },
+   "pxOfItsOwnPartOffTheWhite": 6603,
+   "pxSeenOffTheWhite": 0,
+   "sumOfChangeOffTheWhite": 0,
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 12150,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "drawnPlacePx": [
+    670.3,
+    629.8
+   ],
+   "pxPerL": 90.01285760708951,
+   "boxAsLaidPx": {
+    "eachSide": 39.4,
+    "up": 183.3,
+    "down": 0.0
+   },
+   "pxOfTheBoxClearOfTheSnares": 11584,
+   "shareOfTheBoxClear": 0.717,
+   "pxSeen": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "pxThatDifferInTheCutAtAll": 7012,
+   "pxSeenPastTheBoxClearOfTheSnares": 0,
+   "cameraStepPx": [
+    2.6,
+    -0.0
+   ],
+   "sha256": {
+    "with": "fa2cfefdaf82c615df2c68a952057146f7274d87db3db0eeaf74d6c055417d7e",
+    "without": "5e75a7a1b3e5c8ca01c200d3bb7caa84ba4b9dd74b9a484fd235d70e8a29ef51"
+   },
+   "pxOfItsOwnPartOffTheWhite": 6725,
+   "pxSeenOffTheWhite": 0,
+   "sumOfChangeOffTheWhite": 0,
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 12151,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "drawnPlacePx": [
+    667.7,
+    629.8
+   ],
+   "pxPerL": 90.01100597920195,
+   "boxAsLaidPx": {
+    "eachSide": 39.4,
+    "up": 183.3,
+    "down": 0.0
+   },
+   "pxOfTheBoxClearOfTheSnares": 11600,
+   "shareOfTheBoxClear": 0.718,
+   "pxSeen": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "pxThatDifferInTheCutAtAll": 7023,
+   "pxSeenPastTheBoxClearOfTheSnares": 0,
+   "cameraStepPx": [
+    -0.3,
+    -0.0
+   ],
+   "sha256": {
+    "with": "f5a026021a989238e246748ae9de04a12f932dea04fca6b8c58bced56621df13",
+    "without": "30f8d0ed4bd162e252f3797d4b73dc928dc4af6a3495017a4db61bdd48f46406"
+   },
+   "pxOfItsOwnPartOffTheWhite": 6675,
+   "pxSeenOffTheWhite": 0,
+   "sumOfChangeOffTheWhite": 0,
+   "shareOfTheStrongestTick": 0.0
+  }
+ ],
+ "greatestStepBetweenTwoTicks": 1.0,
+ "leastPxBetweenTwoCutsWith": 49767,
+ "leaf": {
+  "file": "Dusk Knight - The Stormward Snares bolt, every tick of one snap from 12142, with and without, Borderland Keep level 5, the computer, the page of e03cf2b2 - main c8fa7029 - 4170x2786.jpg",
+  "bytes": 2411194
+ },
+ "faults": "(1) ONE THING READS AS ANOTHER: on its first three ticks the foe under it is the flat pale of a hit; the bolt's bright core is lost on that pale and only its blue rim holds, so bolt and hit flash read as one pale blot at the foe (the pale of a hit body waits on Brandon's eye; the strength above is read off it for that reason). (2) ONE THING READS AS ANOTHER: the bolt's top ends at the height of the signs over the foe's bar, with nothing above it: it seems to spring from those signs, not from the sky. (3) VISIBLE SEAM OR EDGE: the foe's bar lies over the bolt and cuts it in two just under its top. (4) FLICKER OR POP: the bolt stands whole and at full strength on its first tick, is mirrored once on the second, then is the same still until it halves on the fifth tick and is gone on the sixth: on stills it is a picture set down and taken away; whether it reads as a strike at the game's pace wants a film, which this leaf is not. NO FAULT FOUND in its place or its reach (the measures above). NOT ON THIS LEAF: a film; the iPad and the sideways phone; a bolt under a danger mark (two of the ride's bolts stood so). MY PICK: nothing cured before the look sample, by the guard; the four go on my list for after it."
+}
