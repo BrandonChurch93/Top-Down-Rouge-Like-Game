@@ -748,6 +748,8 @@ const GLAIVE_RISES = 'B613';
 const GRIND_STEP = 'B353';
 /** The Giant Brazen Eye-Wheel's `eyewheel_spin_up` (LA8, B414), Entry key 2: game-plan/boss-cards/LA8-dawnreach-terrace.md l.227, "2, it spins in place, sparks flying". */
 const SPIN_UP = 'B414';
+/** The Giant Brazen Eye-Wheel's `rim_sparks` (LA8, B417), Entry key 2: game-plan/boss-cards/LA8-dawnreach-terrace.md l.227, "2, it spins in place, sparks flying". */
+const RIM_SPARKS = 'B417';
 
 /**
  * The sounds of the entry keys of a body the frame plays itself, a giant's and the Breaker's
@@ -778,6 +780,7 @@ function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, 
   if (entryKeyBegins(ctx, GLAIVE_RISES, tick, from)) sayMoment(ctx, body, GLAIVE_RISES);
   if (entryKeyBegins(ctx, GRIND_STEP, tick, from)) sayMoment(ctx, body, GRIND_STEP);
   if (entryKeyBegins(ctx, SPIN_UP, tick, from)) sayMoment(ctx, body, SPIN_UP);
+  if (entryKeyBegins(ctx, RIM_SPARKS, tick, from)) sayMoment(ctx, body, RIM_SPARKS);
 }
 
 // ---------------------------------------------------------------------------------------------------
