@@ -1,5 +1,93 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 161: THE POSE WORDS A FREEZE READS, SORTED (THE LEAD'S bb80 (2); THE KEEPER'S ROW O3162). A TEST AND A RECORD ALONE, OVER A JOIN WITH THE WEAPONS' HEAD. THE HEAD IS A MOVER: 5 OF MAIN'S 23 RIDES DIFFER, 2 OF THEM BY THE WEAPONS' HEAD
+
+WRITTEN 6:11 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-pose-words: this
+record's commit (one test file and this record) over a3cc7215b36bf77a417a74f0aa230012b40b0734, the join of
+my one head 03c17d88af54e21e779f8bac6ba41261ab6cbcc7 (J 159, the sixth main c8fa7029 under it) with the
+weapons builder's fe68830f01bee8c5b6eaf57bd047d5b8015c7e27 (agent/weapons-o3162; his FREEZE_POSES, exported
+from src/sim/weapons/frame.ts). The join was a merge, never a rebase, never forced; it stopped at no knot
+and wrote his four files alone. The prober's go came first (5:31 PM); the lead's bb80 (2) has the test land
+with his head or after it, so it sits over it.
+
+### WHAT THE TEST HOLDS (tests/sim/boss/pose-words.test.ts, 4 tests)
+
+A Freeze on a giant, a boss or a lord lays no hard Freeze while the body is committed; it takes the slow.
+The weapons' frame reads a tell and a strike from the body's act, and the entry, a signature's beat and a
+lord's break from the fight's pose, by his list. The pose is a free string: a word my frame writes and his
+list does not know would be held by a hard Freeze without a sound. So:
+
+1. EVERY PHASE of the frame of the giants and the Breakers (index.ts, BossPhase, without 'role') is sorted
+   in one table as SLOW or HELD; none of mine takes NOTHING. tsc holds the table whole: with one key taken
+   out the type check ends 1 (TS2741). The words a land's signature says in place of 'earned' and 'sign'
+   are read from the signatures themselves (`breakerSigns()`, seams.poses).
+2. No word says two sorts (an earned word is no beat word, and neither is a phase).
+3. AGAINST HIS LIST, both ways: a word sorted slow whose act says 'move' is on FREEZE_POSES as slow; a word
+   sorted held is not on it; every word on it is one of mine sorted slow, or one of five named with its
+   owner (the lords' 'break' and 'dying'; the roles' 'beat', 'windup', 'start'). A word new to his list
+   that is nobody's fails.
+4. RIDDEN: every fight of the data that is a giant's or a Breaker's (64), on the boss's fixture, a length
+   of the test each. On each step the word shown must be sorted, and (the act says tell or strike, or the
+   list says slow) must equal (the sort is slow). A word sorted nowhere fails, with the level and the step.
+
+READING, printed by the test: 64 rides; words met: approach, entry, graft, opening, recovery, rest, slam,
+strike, tell, wallStun; sorted and not met by a knight who stands still: crouch, drumStagger, earned,
+graftSplit, quarrel, sign, tantrum, wrongFoot. Those eight are held by the sorts and the list alone.
+
+### NOT COVERED, NAMED IN THE FILE'S HEAD FOR THEIR BUILDERS
+
+- THE LORDS (src/sim/boss/lords/seam.ts, POSE): entry, approach, tell, strike, recovery, rest, break, dying.
+- THE ROLES (src/sim/boss/role.ts, LoopOwn.phase and LoopOwn.pose): every word of a role's fight after the
+  entry. The list names beat, windup, start; a role's other words are not read here.
+- THE FRAME'S THIRD CLAUSE (frame.ts, `committed`: a hazard of the body's own in its tell or live): no word.
+
+### THAT IT BITES (each laid in the working tree, run, laid back; none committed)
+
+- his list without 'entry': RED.  - 'rest' added to his list as slow: RED.  - an unknown word 'foo' added
+  to his list: RED.  - the beat word of Land 2's signature renamed in my source: RED.
+- one key taken out of the table: tsc ends 1 with one line.
+
+### MEASURED ON THIS HEAD (each run alone, niced)
+
+- tsc --noEmit: before the join (03c17d88's tree, 4:23 PM): exit 0, 0 lines. After the join and the test
+  (5:39 PM): exit 0, 0 lines. New lines: 0. Sent to the prober before the push.
+- tests/sim/boss whole, tests/sound, and his two test files: 451 files: 446 passed, 5 skipped;
+  7,759 tests passed, 131 skipped, 7 todo; exit 0. (On 03c17d88: 448 files, 7,641 passed; the rise is my 4 and his 114.)
+- tools/skips.mjs --check: PASS.
+- THE STORED RIDES, main's 23: 18 equal, 5 differ.
+  - MINE, known, by J 134 (warlord.ts): judged/la1-8-none-seed-20261203-ipad.json, -20261204-wide.json,
+    -20261205-phone-sideways.json. The same three as on 03c17d88.
+  - BY THE WEAPONS' HEAD: replays/la7-5-all-seed-0.json (his word: checkpoint 129 of 134 and the end), AND
+    judged/la1-5-none-seed-20261206-phone-upright.json: all checkpoints equal but the last of 124, the end
+    hash (recorded 72e1c09c9ca7fc80, played 97999f8806e6bf62; death at tick 42024). He named one ride. By
+    reading: his base edb05a64 holds an older store of that judged ride (blob 19207231) than the sixth main
+    (blob 49bd16cf, commit e95c82b6), so he could not see it. It was equal on 03c17d88; the join brings one
+    src file, frame.ts. NOT MEASURED: his head over the sixth main without mine. Named to him, the lead and
+    the prober at 5:47 PM, before any push.
+- This commit moves nothing: it is a test and a record.
+
+### FILES OF ANOTHER HAND
+
+None changed by me. The join brings the weapons builder's own four, as he wrote them:
+src/sim/weapons/frame.ts, tests/sim/weapons/frame_clauses.test.ts,
+tests/sim/weapons/hard_freeze_committed.test.ts, work/reports/weapons_builder.md.
+
+### MY PICKS (rule 24), EACH WITH ITS UNDO
+
+- The knight stands still in the rides, so eight words are not met. Undo: a rider per signature; the sorts
+  stay as they are.
+- 'crouch' and 'slam' are sorted slow by the act (index.ts, `actState`), not asked of his list. Undo: add
+  them to his list and take them out of BY_ACT.
+- The roles' and lords' words on his list stand by name in my test (OF_OTHERS), so a new word of theirs on
+  his list turns my test red until it is named there. Undo: read their words from their own tests' exports
+  when they have them.
+
+### WHERE IT GOES
+
+It lands with the weapons' head or after it (bb80 (2)); that head waits on the lead's word on the rides it
+moves, now two. This head holds my one head too, so it is no head for a round by itself before the lot
+after the seventh.
+
 ## J 159: A MOVER (THE HEAD, AS J 158; THIS COMMIT IS A TEST AND A RECORD ALONE). ONE TEST OF MAIN THAT HELD THE RULE BEFORE O3173 TURNED, ON ITS OWNER'S YES; AND A SLIP OF MINE: J 158's HEAD WAS NAMED BEFORE ITS RIDE
 
 WRITTEN 4:23 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: this record's commit, over
