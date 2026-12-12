@@ -2,6 +2,20 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 7:24 PM MT: LOT KG HANDED IN (A SECOND SEAT ON THE CURE OF O3236: SAME); ROW O2634 IS HELD BY A TEST OF MAIN
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE WORDS (the keeper, 7:21 PM MT): "UNTIL IT COMES, LOT KG, second seat, each file alone and niced, laid by blob from the API as you did, taken out after, nothing mended or closed". The hand-in: `/tmp/LOT-KG-floors_builder.txt` (19 lines, 3,267 B, md5 cd9050c9fc48ac1b32856a1a24a4ad95), HIGH, 7:24 PM MT.
+- MEASURED 7:22 to 7:23 PM MT, ten runs of nine files, each alone, niced, on my tree (src and tests main c8fa7029's own) with the four files of 0e7b1ecfd26adde2c888d27f16ba2d65632c6372 laid by their blobs (sizes read, bytes hashed to the blob ids): WITH the head's `src/ui/binders/pause.ts`: tests/app/pause-final-form-name.test.ts 17 passed of 17; tests/ui/binders/pause-final-form-rows.test.ts 5 of 5; pause-fused-row.test.ts 5 of 5; the six kin pause 5, pause-row-lines 4, pause-stalled 3, pause-stat-lines 3, tests/app/pause-unasked-deaf 3, tests/ui/words-middle 137, each all passed. WITHOUT (plain main): pause-final-form-rows 3 passed, 2 failed of 5. No count differs from the cards' builder's (STATED by the keeper's mail). All taken out after: `git status --no-renames` 0 lines, `git diff --quiet HEAD -- src/ui/binders/pause.ts` exit 0. tsc on her pause.ts: NOT RUN (not asked).
+- ROW O2634 (named to the lead at 7:21 PM MT as my next own thing): NO NEW TEST WRITTEN. Read first: main's `tests/world/floors/ring-wall.test.ts` l.153 to 178 already holds the way between the two unbarred posts' pictures by its bounds (each reaches into the pick's clear way by less than a post is wide; what is left holds a Boss's drawn length and hurt circle whole). MEASURED 7:21 PM MT, alone, niced: the file 20 passed, 0 failed, 0 skipped. The figure 2.54 L itself no test prints: STATED still. Said to the keeper in one line, 7:22 PM MT; the row stays a thing of the look that waits on the phase.
+- MY FAULT, a stamp: my one-line correction to the keeper said 7:21 PM MT and was sent before the clock read 7:20:42; I had not read the clock for it.
+- O2869'S CURE: waits on the lead's word (FB62, 7:15 PM MT); no picture moved; the red 0553716a stands under this head.
+- THE POOL: 4,849 before the lot, six calls of mine (one compare, one commit, four blobs), 4,838 after.
+- NOT RUN: no whole list, no build, no join (the clone is shallow).
+- MANIFEST: src/data/MANIFEST.json does not move. No stored ride moves.
+- DISK: 2082 MB free at 7:24 PM MT.
+
 ## Dec 11, 2026, 7:20 PM MT: LOT JX HANDED IN: PART 1 A RED AND A CURE THAT WAITS, PART 2 NOT RUN FOR THE TREE, PART 3 SAME TWICE
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
