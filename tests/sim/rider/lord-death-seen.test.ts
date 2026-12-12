@@ -1,12 +1,20 @@
-// ROW O3245 OF THE KEEPER'S LIST: THE LORD'S DEATH IS SEEN ON THE UPRIGHT PHONE (the lead's ruling of Dec 11,
+// ROWS O3245 AND O3274 OF THE KEEPER'S LIST: THE LORD'S DEATH IS SEEN, IN EVERY WINDOW.
+// O3245, the upright phone (the lead's ruling of Dec 11,
 // 2026, 8:02 PM MT, on game-plan/ENEMIES-lords.md l.847, "Hold through the visible six-pose death and ring
 // release (`lord_death_s`, 3.0 s)", and game-plan/BALANCE-feel.md l.176, which keeps the camera on the knight
 // on the upright phone): "(a) UPRIGHT PHONE: A FAULT. ... a death outside the window is not visible ... THE
 // CURE I SET, a working pick, logged: on the upright phone, from the final hit the camera eases to the lord so
 // that his picture stands whole inside the HUD-clear rectangle from his second key (0.50 s; the keys stand at
 // 0.00 to 2.50 s by l.43) to his last, and goes back to the knight for the settle; where he stands whole in it
-// already nothing moves." The wide windows stay as built (the keeper's word of 8:21 PM MT). The fault was
-// found and is held in the real loop by floor reader 10 (tests/sim/integration/lord-death-seen-upright.test.ts).
+// already nothing moves." The fault was found and is held in the real loop by floor reader 10
+// (tests/sim/integration/lord-death-seen-upright.test.ts).
+// O3274, the sideways windows (the lead's word of Dec 12, 2026, 4:09 PM MT, as the keeper gave it at 4:33 PM
+// MT): "O3274: YES, one rule ... O3245: under Reduce Motion the plain step": the upright phone's rule holds
+// on the three sideways windows too, by the same cure of the camera. Till then the wide windows stayed as
+// built (the keeper's word of Dec 11, 8:21 PM MT), and clause (5) of this file held that; the ruling turns
+// (5) round, and (1) to (4), (6) and (7) now ride every window of the showcase, not the upright ones alone.
+// Floor reader 10 holds the sideways fault in the real loop (tests/sim/integration/
+// lord-death-seen-sideways.test.ts, a013db0e).
 //
 // WHAT IS LAID. A stage of the rider alone, in every window of config/showcase.json under every kind of bar,
 // each with the whole view the app hands the rules: he stands, a lord's ring comes and locks about his place,
@@ -20,20 +28,22 @@
 // place, tell how far the cure moved the rectangle on each tick: the WAY of that tick.
 //
 // The clauses:
-//  (1) upright, far: from the first tick of his second key (lord_death_key_every_s after the hit) to the last
+//  (1) every window, far: from the first tick of his second key (lord_death_key_every_s after the hit) to the last
 //      of his death his picture box lies whole in the HUD-clear rectangle; and on some way he lay out of it at
 //      the hit (the test's teeth).
-//  (2) upright, near: he stands whole in it at the hit, and the rectangle of every tick of his death and of
+//  (2) every window, near: he stands whole in it at the hit, and the rectangle of every tick of his death and of
 //      the settle is the one of a death with no lord's body to read, to the bit; nothing is kept.
-//  (3) upright, far, nothing jumps: the way grows from nothing on the tick of the hit, on no tick by more than
+//  (3) every window, far, nothing jumps: the way grows from nothing on the tick of the hit, on no tick by more than
 //      the steepest of the camera's smooth step over the keys' pace, never back, and stands from the second key.
-//  (4) upright, far, back for the settle: from the ring's end the way goes to nothing in the same time, on no
+//  (4) every window, far, back for the settle: from the ring's end the way goes to nothing in the same time, on no
 //      tick by more than the same steepest, never out again, and nothing is kept after it.
-//  (5) every window not upright, far: the rectangle of every tick of his death and of the settle is the one
-//      of a death with no lord's body to read, to the bit; nothing is kept.
-//  (6) upright, far, Reduce motion: a cut both ways: he stands whole in it on the first tick after the hit,
+//  (5) every window not upright, far (row O3274, the rule is one): on some way he lay out of the HUD-clear
+//      rectangle at the hit, and on each such way the rectangle of his second key is not the camera's as built
+//      (the one of a death with no lord's body to read), something is kept through his death, and he stands
+//      whole in it from his second key to his last.
+//  (6) every window, far, Reduce motion: a cut both ways: he stands whole in it on the first tick after the hit,
 //      and the way is nothing on the first tick after the ring's end.
-//  (7) upright, far, the window is read on every tick: a view told anew in his death (another kind of bar)
+//  (7) every window, far, the window is read on every tick: a view told anew in his death (another kind of bar)
 //      holds him whole in its own rectangle on that tick.
 //  (8) the box the rules read is the scene's box: for a body of every radius of the plan's table of body
 //      classes (BALANCE-feel.md l.233), of a lord's, and of one wider than every row, the two are one.
@@ -191,13 +201,13 @@ function ways(d: Death, as: Vec[]): number[] {
 }
 const title = (w: Window): string => `${w.name}, the ${w.kind} bar`;
 
-describe('a lord\'s death is seen on the upright phone (ENEMIES-lords.md l.847; row O3245)', () => {
+describe('a lord\'s death is seen in every window (ENEMIES-lords.md l.847; rows O3245 and O3274)', () => {
   it('the windows of the showcase hold an upright one and others', () => {
     expect(UPRIGHT.length).toBeGreaterThan(0);
     expect(OTHER.length).toBeGreaterThan(0);
   });
 
-  it.each(UPRIGHT)('(1) $name, the $kind bar, far: from his second key to his last his picture box lies whole in the HUD-clear rectangle', (w) => {
+  it.each(WINDOWS)('(1) $name, the $kind bar, far: from his second key to his last his picture box lies whole in the HUD-clear rectangle', (w) => {
     let out = 0;
     for (const way of WAYS) {
       const d = death(w, way, FAR);
@@ -211,7 +221,7 @@ describe('a lord\'s death is seen on the upright phone (ENEMIES-lords.md l.847; 
     expect(out).toBeGreaterThan(0);
   });
 
-  it.each(UPRIGHT)('(2) $name, the $kind bar, near: he stands whole in it at the hit and the rectangle is the camera\'s as built on every tick, to the bit', (w) => {
+  it.each(WINDOWS)('(2) $name, the $kind bar, near: he stands whole in it at the hit and the rectangle is the camera\'s as built on every tick, to the bit', (w) => {
     const as = plain(w);
     for (const way of WAYS) {
       const d = death(w, way, NEAR);
@@ -221,7 +231,7 @@ describe('a lord\'s death is seen on the upright phone (ENEMIES-lords.md l.847; 
     }
   });
 
-  it.each(UPRIGHT)('(3) $name, the $kind bar, far, nothing jumps: the way grows from the hit by no more than the smooth step\'s steepest a tick, never back, and stands from the second key', (w) => {
+  it.each(WINDOWS)('(3) $name, the $kind bar, far, nothing jumps: the way grows from the hit by no more than the smooth step\'s steepest a tick, never back, and stands from the second key', (w) => {
     const as = plain(w);
     let moved = 0;
     for (const way of WAYS) {
@@ -243,7 +253,7 @@ describe('a lord\'s death is seen on the upright phone (ENEMIES-lords.md l.847; 
     expect(moved).toBeGreaterThan(0);
   });
 
-  it.each(UPRIGHT)('(4) $name, the $kind bar, far, back for the settle: from the ring\'s end the way goes to nothing in the keys\' pace, by no more than the steepest a tick, never out again', (w) => {
+  it.each(WINDOWS)('(4) $name, the $kind bar, far, back for the settle: from the ring\'s end the way goes to nothing in the keys\' pace, by no more than the steepest a tick, never out again', (w) => {
     const as = plain(w);
     let moved = 0;
     for (const way of WAYS) {
@@ -266,16 +276,24 @@ describe('a lord\'s death is seen on the upright phone (ENEMIES-lords.md l.847; 
     expect(moved).toBeGreaterThan(0);
   });
 
-  it.each(OTHER)('(5) $name, the $kind bar, far: the rectangle of every tick of his death and of the settle is the camera\'s as built, to the bit', (w) => {
+  it.each(OTHER)('(5) $name, the $kind bar, far (row O3274, the rule is one): where he lay out of the HUD-clear rectangle at the hit the rectangle is moved for him and holds him whole from his second key', (w) => {
     const as = plain(w);
+    let out = 0;
     for (const way of WAYS) {
       const d = death(w, way, FAR);
-      expect([...d.death, ...d.after], `${title(w)}, the way (${way.x}, ${way.y})`).toEqual(as);
-      expect(d.keptOn.every((n) => n === 0)).toBe(true);
+      if (d.atHit) continue;
+      out += 1;
+      const what = `${title(w)}, the way (${way.x}, ${way.y})`;
+      // The rectangle of his second key's first tick is not the camera's as built, and the way is kept through his death.
+      expect(d.death[KEY - 1], `${what}: the rectangle's middle on his second key's first tick`).not.toEqual(as[KEY - 1]);
+      expect(d.keptOn.slice(KEY - 1, DEATH).every((n) => n > 0), `${what}: the way is kept from his second key to his last`).toBe(true);
+      expect(d.wholeOn.slice(KEY - 1).every((is) => is), `${what}: whole in it from his second key to his last`).toBe(true);
     }
+    // The clause's teeth: in a window not upright, too, some way lays him out of it at the hit.
+    expect(out).toBeGreaterThan(0);
   });
 
-  it.each(UPRIGHT)('(6) $name, the $kind bar, far, Reduce motion: a cut both ways', (w) => {
+  it.each(WINDOWS)('(6) $name, the $kind bar, far, Reduce motion: a cut both ways', (w) => {
     const as = plain(w, true);
     let out = 0;
     for (const way of WAYS) {
@@ -287,8 +305,8 @@ describe('a lord\'s death is seen on the upright phone (ENEMIES-lords.md l.847; 
     expect(out).toBeGreaterThan(0);
   });
 
-  it.each(UPRIGHT)('(7) $name, the $kind bar, far: a view told anew in his death holds him whole in its own rectangle on that tick', (w) => {
-    const others = UPRIGHT.filter((o) => o.name === w.name && o.kind !== w.kind);
+  it.each(WINDOWS)('(7) $name, the $kind bar, far: a view told anew in his death holds him whole in its own rectangle on that tick', (w) => {
+    const others = WINDOWS.filter((o) => o.name === w.name && o.kind !== w.kind);
     expect(others.length).toBeGreaterThan(0);
     for (const other of others) {
       for (const way of WAYS) {
