@@ -2,6 +2,10 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 179, THE CARD'S FRAME STANDS UNDER THE SAME BAR: NO PICTURE, NO PACK, NO ROW MOVES (O1401, Dec 12, 2026)
+
+`card.frame.default` is drawn at most 1.279 times its cut (both phones; 1.137 on the iPad, 0.853 in the wide window: its corners are laid by the band over the slice's top) and STANDS AS DRAWN under `OWED_LARGER_AT`. HELD BY: `tests/lands/look/level-up-card-pieces.test.ts` (the landing folder's), a plain test since this KIT, the bar read by its name. Whoever cuts the frame's ends smaller, or lays a card so that a window draws them at the bar, turns it red (`red/KIT 179 O1401 the card's frame, ...txt`). A working bar under the guard: no look of the kit is called finished before the look sample is approved; the frame at 1.279 and the badges at 1.222 are on the list for it.
+
 ## KIT 176, THE BAR OF A PICTURE OWED A LARGER CUT HAS A NAME: NO PICTURE, NO PACK, NO ROW MOVES (O2051, Dec 12, 2026)
 
 `OWED_LARGER_AT` of `pipeline/art/ui_kit.trim.mjs` is the lead's bar of Dec 5, 2026, 5:03 AM MT, (c) (the section of KIT 163 below carries it in words): a picture a judged window draws at that many times its cut or more is owed a larger cut; everything under it stands as drawn. A test that judges "larger than cut" reads the bar by this name and types no figure of its own. HELD BY, for the land badges: `tests/lands/look/land-badges-larger-than-cut.test.ts` (the landing folder's), a plain test since this KIT: red when a badge's row is cut so small that a judged window draws it at the bar or over. The eight badges are drawn at most 1.222 times their cut (the iPad) and STAND AS DRAWN; no larger source of them exists, and a larger cut of a painted coin is a new painting, ordered by nobody.

@@ -1,0 +1,156 @@
+KIT 179 (the keeper's row O1401, the frame of a card of the hand). Written Dec 12, 2026, 5:11 AM MT (clock read), on 34234b35 with the edits of this KIT in the tree, alone on the seat.
+
+(1) BEFORE: npx vitest run tests/lands/look/level-up-card-pieces.test.ts on 34234b35 as it stood (the expected fail asked 'larger than it is cut in no judged window', bar 1), 5:07 AM MT:
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+stdout | tests/lands/look/level-up-card-pieces.test.ts > the look sample, level_up.135 to level_up.137: the frame of a card of the hand, the counter's pill and the mount line's icon in the four judged windows > prints, by window and piece: the places, the boxes and the scale against the cut; and the notes of a stand-in the files of the hand still bear
+THE LOOK SAMPLE, level_up.135 to level_up.137, MEASURED:
+card.frame.default: cut 146 x 127 px, a frame, the register's status "not judged", from assets-src/ui-kit/original/redraw/card.frame.default.frame.png
+pill.dark: cut 302 x 90 px, a plate, the register's status "not judged", from assets-src/ui-kit/original/redraw/pill.dark.pill.png
+icon.horseshoe.ink: cut 49 x 51 px, a piece, the register's status "not judged", from assets-src/ui-kit/original/redraw/icon.horseshoe.png
+computer (1 px per pt), 24 files: 69 frames, 18 counters and 15 mount icons said by the files
+    card.frame.default: 69 places in 24 files (box), 457.0 to 902.0 x 234.0 to 624.5 px, scale 0.853
+    pill.dark: 18 places in 18 files (box), 142.0 to 181.0 x 56.0 to 59.0 px, scale 0.622 to 0.656
+    icon.horseshoe.ink: 15 places in 15 files (beside), 23.5 to 35.5 x 24.5 to 37.0 px, scale 0.480 to 0.725
+ipad (2 px per pt), 24 files: 77 frames, 18 counters and 15 mount icons said by the files
+    card.frame.default: 77 places in 24 files (box), 632.0 to 962.0 x 216.0 to 744.0 px, scale 1.137
+    pill.dark: 30 places in 18 files (box), 98.0 to 238.0 x 30.0 to 77.0 px, scale 0.333 to 0.856
+    icon.horseshoe.ink: 15 places in 15 files (beside), 28.8 to 44.2 x 30.0 to 46.0 px, scale 0.588 to 0.902
+upright_phone (3 px per pt), 24 files: 69 frames, 18 counters and 15 mount icons said by the files
+    card.frame.default: 69 places in 24 files (box), 969.0 x 192.0 to 772.5 px, scale 1.279
+    pill.dark: 18 places in 18 files (box), 204.0 to 276.0 x 72.0 to 87.0 px, scale 0.800 to 0.967
+    icon.horseshoe.ink: 15 places in 15 files (beside), 33.1 to 49.0 x 34.5 to 51.0 px, scale 0.676 to 1.000
+sideways_phone (3 px per pt), 24 files: 85 frames, 18 counters and 15 mount icons said by the files
+    card.frame.default: 85 places in 24 files (box), 684.0 to 1698.0 x 216.0 to 906.0 px, scale 1.279
+    pill.dark: 18 places in 18 files (box), 204.0 to 276.0 x 72.0 to 87.0 px, scale 0.800 to 0.967
+    icon.horseshoe.ink: 15 places in 15 files (beside), 33.1 to 49.0 x 34.5 to 51.0 px, scale 0.676 to 1.000
+the notes of a stand-in the files of the hand bear, on other pieces than these three unless said below:
+    121 times, pill.dark.plain: "STAND-IN: the plain dark pill with the word in gold, as on the phones, for the card's state ribbon, ribbon.card, which stays loaded and not drawn (P2C-192 (e); the lead, Dec 1, 8:55 PM MT)"
+    8 times, slot: "STAND-IN: slot.hud.final, the slot with its rim in the gold of card.frame.evolved (P2C-179 (a), (g)). The kit holds the piece and the HUD draws it (dk/hud.py); the library's build strip (w.build_strip) has no hook for a final slot, so here the ordinary slot shows the final form's own icon and no rank pips (P2C-166 (b))"
+
+ ✓ tests/lands/look/level-up-card-pieces.test.ts (8 tests) 427ms
+   ✓ the look sample, level_up.135 to level_up.137: the frame of a card of the hand, the counter's pill and the mount line's icon in the four judged windows (8)
+     ✓ prints, by window and piece: the places, the boxes and the scale against the cut; and the notes of a stand-in the files of the hand still bear 411ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed | 1 expected fail (8)
+   Start at  12:07:20
+   Duration  2.14s (transform 55%, tests 22%, import 21%, setup 3%)
+
+exit 0
+
+(2) THE PLAIN TEST IS RED WHERE THE FRAME IS AT THE BAR. By hand, in no commit: the row card.frame.default of public/assets/ui/kit/register.json, its slice's top set from 30 to 25 px (the corners' scale is the band over that cut: 1.279 becomes 1.535); npx vitest run --fsModuleCache=false tests/lands/look/level-up-card-pieces.test.ts; the register put back by git checkout of that one path (md5 476a9c9e638dd786cf48d84749423865 before and after):
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+stdout | tests/lands/look/level-up-card-pieces.test.ts > the look sample, level_up.135 to level_up.137: the frame of a card of the hand, the counter's pill and the mount line's icon in the four judged windows > prints, by window and piece: the places, the boxes and the scale against the cut; and the notes of a stand-in the files of the hand still bear
+THE LOOK SAMPLE, level_up.135 to level_up.137, MEASURED:
+card.frame.default: cut 146 x 127 px, a frame, the register's status "not judged", from assets-src/ui-kit/original/redraw/card.frame.default.frame.png
+pill.dark: cut 302 x 90 px, a plate, the register's status "not judged", from assets-src/ui-kit/original/redraw/pill.dark.pill.png
+icon.horseshoe.ink: cut 49 x 51 px, a piece, the register's status "not judged", from assets-src/ui-kit/original/redraw/icon.horseshoe.png
+computer (1 px per pt), 24 files: 69 frames, 18 counters and 15 mount icons said by the files
+    card.frame.default: 69 places in 24 files (box), 457.0 to 902.0 x 234.0 to 624.5 px, scale 1.024
+    pill.dark: 18 places in 18 files (box), 142.0 to 181.0 x 56.0 to 59.0 px, scale 0.622 to 0.656
+    icon.horseshoe.ink: 15 places in 15 files (beside), 23.5 to 35.5 x 24.5 to 37.0 px, scale 0.480 to 0.725
+ipad (2 px per pt), 24 files: 77 frames, 18 counters and 15 mount icons said by the files
+    card.frame.default: 77 places in 24 files (box), 632.0 to 962.0 x 216.0 to 744.0 px, scale 1.365
+    pill.dark: 30 places in 18 files (box), 98.0 to 238.0 x 30.0 to 77.0 px, scale 0.333 to 0.856
+    icon.horseshoe.ink: 15 places in 15 files (beside), 28.8 to 44.2 x 30.0 to 46.0 px, scale 0.588 to 0.902
+upright_phone (3 px per pt), 24 files: 69 frames, 18 counters and 15 mount icons said by the files
+    card.frame.default: 69 places in 24 files (box), 969.0 x 192.0 to 772.5 px, scale 1.535
+    pill.dark: 18 places in 18 files (box), 204.0 to 276.0 x 72.0 to 87.0 px, scale 0.800 to 0.967
+    icon.horseshoe.ink: 15 places in 15 files (beside), 33.1 to 49.0 x 34.5 to 51.0 px, scale 0.676 to 1.000
+sideways_phone (3 px per pt), 24 files: 85 frames, 18 counters and 15 mount icons said by the files
+    card.frame.default: 85 places in 24 files (box), 684.0 to 1698.0 x 216.0 to 906.0 px, scale 1.535
+    pill.dark: 18 places in 18 files (box), 204.0 to 276.0 x 72.0 to 87.0 px, scale 0.800 to 0.967
+    icon.horseshoe.ink: 15 places in 15 files (beside), 33.1 to 49.0 x 34.5 to 51.0 px, scale 0.676 to 1.000
+the notes of a stand-in the files of the hand bear, on other pieces than these three unless said below:
+    121 times, pill.dark.plain: "STAND-IN: the plain dark pill with the word in gold, as on the phones, for the card's state ribbon, ribbon.card, which stays loaded and not drawn (P2C-192 (e); the lead, Dec 1, 8:55 PM MT)"
+    8 times, slot: "STAND-IN: slot.hud.final, the slot with its rim in the gold of card.frame.evolved (P2C-179 (a), (g)). The kit holds the piece and the HUD draws it (dk/hud.py); the library's build strip (w.build_strip) has no hook for a final slot, so here the ordinary slot shows the final form's own icon and no rank pips (P2C-166 (b))"
+
+ ❯ tests/lands/look/level-up-card-pieces.test.ts (8 tests | 1 failed) 380ms
+   ❯ the look sample, level_up.135 to level_up.137: the frame of a card of the hand, the counter's pill and the mount line's icon in the four judged windows (8)
+     ✓ prints, by window and piece: the places, the boxes and the scale against the cut; and the notes of a stand-in the files of the hand still bear 366ms
+     ✓ no placeholder: each of the three pieces is a row of the committed register whose picture is carried at the size the row says 1ms
+     ✓ level_up.135: no file of the hand names the picture the line names, and every foot line that carries the mount's icon is composed with the kit's own, in every window 1ms
+     ✓ level_up.136: every file of the hand lays the card's frame, and no element that lays it bears a note of a stand-in 1ms
+     ✓ level_up.137: every counter of the files of the hand stands on the pill with no note of a stand-in, and is composed with it in every window 1ms
+     ✓ the kit's rule of a picture drawn soft: neither the counter's pill nor the mount line's icon is drawn larger than it is cut in a judged window 0ms
+     × level_up.136: the frame of a card of the hand is drawn at the bar or over in no judged window (the lead's bar of a picture owed a larger cut, by the kit's name; O1401 ruled by the kit's builder: under it the frame stands as drawn) 7ms
+     ✓ the measure the clause above stands on: the frame is laid in every window, and its scale is one figure a window 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/lands/look/level-up-card-pieces.test.ts > the look sample, level_up.135 to level_up.137: the frame of a card of the hand, the counter's pill and the mount line's icon in the four judged windows > level_up.136: the frame of a card of the hand is drawn at the bar or over in no judged window (the lead's bar of a picture owed a larger cut, by the kit's name; O1401 ruled by the kit's builder: under it the frame stands as drawn)
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "upright_phone: card.frame.default drawn at the bar or over in 69 places, at most 1.535 (hand_fallback_only_upright_phone.json, box 969.0 x 336.0 px)",
++   "sideways_phone: card.frame.default drawn at the bar or over in 85 places, at most 1.535 (hand_fallback_only_sideways_phone.json, box 1698.0 x 300.0 px)",
++ ]
+
+ ❯ tests/lands/look/level-up-card-pieces.test.ts:252:76
+    250|     expect(BAR).toBeGreaterThan(AS_CUT);
+    251|     expect(walked().places.filter((p) => p.piece === FRAME).length).to…
+    252|     expect(drawnSoft(walked(), [FRAME], BAR - FINE, 'at the bar or ove…
+       |                                                                            ^
+    253|   }, WALK_MS);
+    254|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  12:08:47
+   Duration  3.36s (transform 72%, import 14%, tests 12%, setup 1%)
+
+exit 1
+
+(3) AFTER, the register as committed: npx vitest run --fsModuleCache=false tests/lands/look/level-up-card-pieces.test.ts:
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+stdout | tests/lands/look/level-up-card-pieces.test.ts > the look sample, level_up.135 to level_up.137: the frame of a card of the hand, the counter's pill and the mount line's icon in the four judged windows > prints, by window and piece: the places, the boxes and the scale against the cut; and the notes of a stand-in the files of the hand still bear
+THE LOOK SAMPLE, level_up.135 to level_up.137, MEASURED:
+card.frame.default: cut 146 x 127 px, a frame, the register's status "not judged", from assets-src/ui-kit/original/redraw/card.frame.default.frame.png
+pill.dark: cut 302 x 90 px, a plate, the register's status "not judged", from assets-src/ui-kit/original/redraw/pill.dark.pill.png
+icon.horseshoe.ink: cut 49 x 51 px, a piece, the register's status "not judged", from assets-src/ui-kit/original/redraw/icon.horseshoe.png
+computer (1 px per pt), 24 files: 69 frames, 18 counters and 15 mount icons said by the files
+    card.frame.default: 69 places in 24 files (box), 457.0 to 902.0 x 234.0 to 624.5 px, scale 0.853
+    pill.dark: 18 places in 18 files (box), 142.0 to 181.0 x 56.0 to 59.0 px, scale 0.622 to 0.656
+    icon.horseshoe.ink: 15 places in 15 files (beside), 23.5 to 35.5 x 24.5 to 37.0 px, scale 0.480 to 0.725
+ipad (2 px per pt), 24 files: 77 frames, 18 counters and 15 mount icons said by the files
+    card.frame.default: 77 places in 24 files (box), 632.0 to 962.0 x 216.0 to 744.0 px, scale 1.137
+    pill.dark: 30 places in 18 files (box), 98.0 to 238.0 x 30.0 to 77.0 px, scale 0.333 to 0.856
+    icon.horseshoe.ink: 15 places in 15 files (beside), 28.8 to 44.2 x 30.0 to 46.0 px, scale 0.588 to 0.902
+upright_phone (3 px per pt), 24 files: 69 frames, 18 counters and 15 mount icons said by the files
+    card.frame.default: 69 places in 24 files (box), 969.0 x 192.0 to 772.5 px, scale 1.279
+    pill.dark: 18 places in 18 files (box), 204.0 to 276.0 x 72.0 to 87.0 px, scale 0.800 to 0.967
+    icon.horseshoe.ink: 15 places in 15 files (beside), 33.1 to 49.0 x 34.5 to 51.0 px, scale 0.676 to 1.000
+sideways_phone (3 px per pt), 24 files: 85 frames, 18 counters and 15 mount icons said by the files
+    card.frame.default: 85 places in 24 files (box), 684.0 to 1698.0 x 216.0 to 906.0 px, scale 1.279
+    pill.dark: 18 places in 18 files (box), 204.0 to 276.0 x 72.0 to 87.0 px, scale 0.800 to 0.967
+    icon.horseshoe.ink: 15 places in 15 files (beside), 33.1 to 49.0 x 34.5 to 51.0 px, scale 0.676 to 1.000
+the notes of a stand-in the files of the hand bear, on other pieces than these three unless said below:
+    121 times, pill.dark.plain: "STAND-IN: the plain dark pill with the word in gold, as on the phones, for the card's state ribbon, ribbon.card, which stays loaded and not drawn (P2C-192 (e); the lead, Dec 1, 8:55 PM MT)"
+    8 times, slot: "STAND-IN: slot.hud.final, the slot with its rim in the gold of card.frame.evolved (P2C-179 (a), (g)). The kit holds the piece and the HUD draws it (dk/hud.py); the library's build strip (w.build_strip) has no hook for a final slot, so here the ordinary slot shows the final form's own icon and no rank pips (P2C-166 (b))"
+
+ ✓ tests/lands/look/level-up-card-pieces.test.ts (8 tests) 382ms
+   ✓ the look sample, level_up.135 to level_up.137: the frame of a card of the hand, the counter's pill and the mount line's icon in the four judged windows (8)
+     ✓ prints, by window and piece: the places, the boxes and the scale against the cut; and the notes of a stand-in the files of the hand still bear 374ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:08:32
+   Duration  3.51s (transform 72%, import 15%, tests 11%, setup 2%)
+
+exit 0

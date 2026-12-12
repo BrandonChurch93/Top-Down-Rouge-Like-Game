@@ -5,6 +5,31 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 179: THE FRAME OF A CARD OF THE HAND STANDS AS DRAWN UNDER THE LEAD'S BAR, AND ITS EXPECTED FAIL IS THE PLAIN TEST (the keeper's row O1401); NO PICTURE, NO PACK, NO ROW OF THE KIT MOVES (written Dec 12, 2026, 5:12 AM MT, clock read)
+
+THE LINE: `agent/world-kit-joins`, one commit over 34234b35 (KIT 178). Main under it: e6621f0f; none joined.
+
+THE WORD IT STANDS ON: the lead's kt88 (4:04 AM MT): "THE BAR IS ONE AND A HALF TIMES THE CUT. A kit picture drawn at the bar or over it in a judged window is a fault; under the bar it stands as drawn. It is a working bar under the guard". My pick, named to the lead in KIT 176's hand-in (4:43 AM) and as NEXT in KIT 178's (5:07 AM): the card's frame goes the way the land badges went. No no came, and by his rule I build on my pick unless he says no; if he says no, this commit is undone by a commit that puts the mark and the row back. The tools' builder's yes for the list's row: his mail of 4:58 AM MT, on his terms of 3:43 AM.
+
+WHAT MOVED, four files:
+- `tests/lands/look/level-up-card-pieces.test.ts` (the landing folder's, 26/18): the `it.fails` "the frame of a card of the hand is drawn larger than it is cut in no judged window" is the plain test "the frame of a card of the hand is drawn at the bar or over in no judged window", the bar read by `OWED_LARGER_AT` of `pipeline/art/ui_kit.trim.mjs`; the helper that lists the places takes the scale it judges by; the head says the ruling. The clause of the pill and the mount's icon (drawn larger than cut nowhere) stands untouched, and the first clause prints every scale as before.
+- `tests/tools/skips.list.ts` (0/1): that row out, no other row, no note; 179 rows to 178.
+- the red file and `assets-src/ui-kit/RECIPE.md`; this file.
+
+MEASURED, each alone, on the tree of this commit:
+- before (34234b35): 1 file passed, 7 passed | 1 expected fail; the frame's scale by window: computer 0.853, iPad 1.137, upright phone 1.279, sideways phone 1.279.
+- after: 1 file passed, 8 passed.
+- RED BY HAND (no commit; the slice's top of the frame's row in public/assets/ui/kit/register.json from 30 to 25 px, `--fsModuleCache=false`, put back by git, md5 the same before and after): 1 failed | 7 passed, "upright_phone: card.frame.default drawn at the bar or over in 69 places, at most 1.535", "sideways_phone: ... in 85 places, at most 1.535".
+- `npx vitest run tests/tools/skips.test.ts tests/lands/look/level-up-card-pieces.test.ts tests/lands/look/land-badges-larger-than-cut.test.ts tests/engine-math.test.ts tests/no-clock.test.ts`: 5 files passed, 43 passed.
+- `node tools/skips.mjs --check`: exit 0, "skips: PASS: the kept list holds every one, and every row of it stands in the code", 178 rows; `npx vitest run tests/tools/skips.test.ts`: 14 passed.
+- `npx tsc --noEmit` exit 0; `node pipeline/art/ui_kit.mjs --check` whole (269 parts on 272 pictures); `ui_kit.trim.mjs --check` exit 0; `ui_kit.base_table.mjs --check` whole (135 files).
+THE RED FILE: `assets-src/ui-kit/red/KIT 179 O1401 the card's frame, the measure before the ruling was held by a test, 7 passed and 1 expected fail, and the plain test red by a change by hand.txt`.
+
+NOT RUN: the kit's whole list, the readers' list of 151 files (no row of the register or the pack moves), `npm test`, the build as a check, `npm run marks` (its last PASS line is KIT 178's, 5:06 AM; no picture moves since).
+FILES OUTSIDE MY FOLDERS: the two above, each on its owner's word (the lead's kt88 for the test; the tools' builder's yes for the list). `work/reports/look-sample.md` names the test and is not mine: said to the landing's builder in one line.
+WHAT THE BAR DOES NOT SAY: that the frame looks right at 1.279. It goes on the list for the look sample beside the badges at 1.222.
+
+
 ## KIT 178: THE TWELVE PAINTED STILLS DRAWN AGAIN ON TODAY'S LINE (O237, O402); PROOF PICTURES ONLY, NO ROW OF THE KIT, NO PACK, NO CODE (written Dec 12, 2026, 5:02 AM MT, clock read)
 
 THE LINE: `agent/world-kit-joins`, one commit over 29974fad (KIT 177): the twelve sheets of `assets-src/ui-kit/proof/` and this file. Main under it: e6621f0f; none joined.
