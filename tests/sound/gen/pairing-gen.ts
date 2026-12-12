@@ -355,6 +355,8 @@ const BY_HAND: Record<string, Pair[]> = {
   B069: [pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B069'))],
   // The Giant Gloam Hound's landing: RULED at the end of a lunge, where the body lands (the lead, cm224 (5); O3298; the data's hand row).
   B346: [pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B346'))],
+  // The Giant Gloam Hound's bound: the strike of its card stays, and it is heard also at the key of the giant's own entry (O3318; the data's two hand rows).
+  B345: [pair('attackBeat', key('enemy_la7_giant_gloam_hound', 'Pounce Chain', 'strike')), pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B345'))],
   B441: [
     pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B441')),
     pair('bossBeat', key('enemy_la2_giant_dire_wolf', 'B441')),

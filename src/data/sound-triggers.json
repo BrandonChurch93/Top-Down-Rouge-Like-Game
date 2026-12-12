@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 146,
+      "bossBeat": 147,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2183,
+    "lines": 2184,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -2963,6 +2963,10 @@
       {
         "key": "enemy_la7_giant_gloam_hound|Pounce Chain|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_giant_gloam_hound|B345",
+        "trigger": "bossBeat"
       }
     ],
     "B346": [

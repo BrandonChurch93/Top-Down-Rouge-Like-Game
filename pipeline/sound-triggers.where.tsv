@@ -184,6 +184,8 @@ hand	B283	Briar Boggart (LA7): stone_plant_thud	attackBeat	enemy_la7_briar_bogga
 hand	B283	Briar Boggart (LA7): stone_plant_thud	bossBeat	enemy_la7_briar_boggart|B283
 hand	B288	Briar Boggart (LA7): flail_chain_whirl	bossBeat	enemy_la7_briar_boggart|B288
 hand	B344	Giant Gloam Hound (LA7): gloamhound_growl	bossBeat	enemy_la7_giant_gloam_hound|B344
+hand	B345	Giant Gloam Hound (LA7): gloamhound_bound	attackBeat	enemy_la7_giant_gloam_hound|Pounce Chain|strike
+hand	B345	Giant Gloam Hound (LA7): gloamhound_bound	bossBeat	enemy_la7_giant_gloam_hound|B345
 hand	B346	Giant Gloam Hound (LA7): gloamhound_land	bossBeat	enemy_la7_giant_gloam_hound|B346
 hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la1_giant_gargoyle_hound|B441
 hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la2_giant_dire_wolf|B441
