@@ -1,5 +1,6 @@
 // S3, the weapons (work/PHASE-1-MAP.md, 3.1): the starter into the build, each carried weapon's tick in
 // step 7, the stat order, the recipes. One file a weapon (registry.ts); the shared frame is frame.ts.
+import { proseNumber } from '../../data/index';
 import type { Ctx, Recipe, Slot, State, WeaponsModule } from '../contract/index';
 import { endDots, freezeFrom, openBooks, openShapes, openSmites, showStatuses, takeKills, tickStatuses, writeShapes } from './frame';
 import { dotGate, tickMutations } from './mutation';
@@ -35,12 +36,15 @@ function block(state: State, ctx: Ctx): boolean {
 }
 
 export const weapons: WeaponsModule = {
-  /** At tick 0: the starter weapon into the build at rank 1 (SYS l.66), then rebuild. */
+  /**
+   * At tick 0: the starter weapon into the build at the rank the plan's line gives (SYS l.66, "with the
+   * starter weapon at rank 1"; read by name, row O3303: the data's view starter_weapon_rank), then rebuild.
+   */
   init(state, ctx) {
     const starter = state.meta.start.loadout.starter;
     weaponOf(starter);
     if (!state.build.weapons.some((s) => s.item === starter)) {
-      state.build.weapons.push({ item: starter, rank: 1, form: 'base', since: state.clock.tick, own: {} });
+      state.build.weapons.push({ item: starter, rank: proseNumber('starter_weapon_rank'), form: 'base', since: state.clock.tick, own: {} });
     }
     rebuild(state, ctx);
   },

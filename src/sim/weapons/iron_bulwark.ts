@@ -84,7 +84,9 @@ function tick(f: Fire): void {
       push(f, e, at, reach);
       // PICK (BALANCE-weapons.md l.575, "Evolved Bleed: 1 stack per wave hit"): the row names no Bleed time
       // of its own, so the stack lasts the base status_bleed_s (the check counts 3.0 s, check_weapons.py l.262).
-      if (bleeds) addBleed(f, e, result.basis, num('status_bleed_s'));
+      // The count of stacks a wave hit lays is that line's own, read by its name (row O3303): the data's
+      // view w_bulwark_bleed_stacks_per_hit_evolved.
+      if (bleeds) addBleed(f, e, result.basis, num('status_bleed_s'), proseNumber('w_bulwark_bleed_stacks_per_hit_evolved'));
     }
   }
   f.own['waves'] = waves.filter((w) => f.now < w.at + from + span - 1) as Json;

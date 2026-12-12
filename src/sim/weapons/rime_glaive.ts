@@ -6,6 +6,7 @@
 // its own throw. Quiver adds glaives at the next nearest; Fletching speeds the flight and leaves the throw
 // as it is; Area sizes the glaive, not the throw; pierce and Duration do nothing; a crit rolls on each pass.
 import { hypot } from '../../core/math';
+import { proseNumber } from '../../data/index';
 import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
 import {
@@ -153,8 +154,9 @@ function tick(f: Fire): void {
         // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
         // of the glaive's path this tick, the place the stretch began, as the Longbow's arrow.
         hit(f, e, g.damage, { local: g.share, gain: g.gain, from, pierces: true });
-        // Chill, one stack a hit (l.528): the frame's addChill lays one stack when no count is given.
-        if (g.chill) addChill(f, e);
+        // Chill, the stacks a hit lays (l.528, "Chill from rank 3: 1 stack per hit"), read by name (row O3303):
+        // the data's view w_glaive_chill_stacks. Whether the rank chills is the row's own yes or no (`g.chill`).
+        if (g.chill) addChill(f, e, proseNumber('w_glaive_chill_stacks'));
       }
       if (!stopped && !g.back && g.left <= 0) {
         // The turn: the back leg has its own list (l.527, "once per leg").
