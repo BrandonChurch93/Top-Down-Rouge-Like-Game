@@ -15,6 +15,70 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 150: the seventieth sweep, two of 10 stand and both are held; the third set is made whole (Dec 12, 2026, 1:09 AM MT, clock read)
+
+THE SEVENTIETH SWEEP. Head: agent/elites-sweep efde277ec602f28e4df64077560234b017ce3ea3 (tree 84a77c75; one
+commit over fdde3ab9, the head of the sixty-ninth; one file, tests/sim/enemies/elites/sweep-edges.test.ts
++73 and -0; no file of src; the cure is not on this line, its head unchanged, agent/elites-snap-not-his-red
+9f5c899de4d21fc7280a34de56499da49663997f). Pushed and read back by git ls-remote. Free disk 5751 MB (read).
+
+MEASURED on that head: the fast folder with tests/engine-math.test.ts (real-loop and soak files left out) 67
+files, 3,436 passed, 0 failed, 1 skipped (1:04:02 AM to 1:04:52 AM); the same UNDER THE GUARD'S SETUP FILE
+BY A SCRATCH CONFIG (tests/tools/modules-watch.setup.ts of 6cf4a0cb, blob 107e0e0a, laid for the run by git
+restore, its hash read, taken out after; the SETUP FILES line names it) exit 0, 67 files, 3,436 passed, 0
+failed, 1 skipped (1:04:53 AM to 1:05:45 AM); tsc --noEmit exit 0; node tools/skips.mjs --check exit 0; node
+tools/plan-values.mjs --check exit 0. NOT RUN: real-loop, soak, the whole npm test, build, tests/lands.
+
+THE SWEEP. Seed 70, 12:52:15 AM to 12:57:05 AM, alone: every change the third set had left, 10 of play.ts on
+8 lines, each alone; 8 caught and 2 stood, none without an end. No row called caught took more than twice
+the folder's time (the longest 36 s). Caught, by operator: a minus dropped 0 of 1; ": true" to ": false" 4
+of 5; a whole statement dropped 1 of 1; "return;" to ";" 1 of 1; ": false" to ": true" 1 of 1; "[0]" to
+"[1]" 1 of 1.
+
+HELD, two (each red with its change alone and for its own reason, MEASURED 1:02:03 AM to 1:02:10 AM on the
+head's tests, the 6 tests of this sweep run with each change: 4 and 2 failed, in the order below, the rest
+green; all 6 green without). No probe of plays was run for this sweep: no row is called a change of nothing,
+so none was owed; what is said below of the play is STATED by reading.
+- play.ts l.136, `bagOf`, "refreshAt: -1" with "refreshAt: 1". A bag as it is first made named a refresh at
+  tick 1 (12,199 bags made on the folder's tests, the word read on none as made). By reading: a body's first
+  free tick passes the refresh over a list of none (`refresh`: no link, no beat) and writes none again; a
+  body held from his first tick carries it, a tick on with each held tick (`hold`), until he is free.
+  Nothing a player meets; the bag's word is wrong for those ticks, and a save carries the bag. Held as the
+  bag words itself (EliteBag: "the tick of its one refresh (-1: none waits)"), plain and veteran, in two
+  tests each: each of the 16 elites' bags as first made; and each card's elite held from his first tick for
+  the length of the card's first tell, on every held tick.
+- play.ts l.2418, `died`, the ring's "own: { elite: true" with "false". The ring of Ashen Finality
+  (ENEMIES-elites.md l.390) stood without the word every other hazard of this hand bears (78 rings laid on
+  the folder's tests, 2 of them by a host with no follow-up; the word read on none). By reading: no rule of
+  the hand reads the word on a disk that stays of a dead body (each reader asks a shot, a mark that does not
+  stay, an aura, or a body that lives), and no file of src on this line outside the hand's folder reads it
+  (by rg over src, whole in my checkout). PICK of the tests (no line of the plan names the word): the ring
+  bears it, as this folder's bed and its measures of the window know a hazard of this hand by it; to undo,
+  that describe. Held in two tests, by the bed's host with its follow-up and by a host with none: each elite
+  with a death card, plain and veteran, killed as the module kills (the health to nothing, `died`, `leave`):
+  the one thing he leaves is a disk that bears the word. A second line in each, that an elite with a death
+  card was found, is a guard against an empty loop and is green with the change.
+
+Neither is a fault of the game as it stands: src is unchanged and right on each. No PICK in src. The marks
+(console.log lines in play.ts for one run, 1:02:32 AM to 1:03:23 AM, on the tests as they stood before this
+sweep's: 67 files, 3,430 passed) were put back by the kept copy, equal by cmp; nothing of them is committed.
+
+THE THIRD SET IS MADE WHOLE. The tool's count at seed 71, read on the sweep's branch both ways (the pass
+named ended with 69, and with 70): no change left of play.ts, cards.ts, reads.ts or way.ts. The set (sweeps
+56 to 70: a yes for a no, a ceiling for a floor, a minus dropped, a "return;", "continue;" or "break;"
+dropped, an "else" dropped, the other end of a list, the second of a list for its first, a whole statement
+dropped): 520 changes, 427 caught, 93 stood. ELITES 148 said the sixty-eighth was not the last; this is.
+
+THE LANDING BUILDER: one line at 1:07 AM, the sweep line's new head. MEASURED, this head's tree with the
+cure's two files laid over it in my checkout for one run and put back clean (play.ts equal by cmp, status 0
+lines), 1:06:19 AM to 1:07:10 AM: 68 files, 3,444 passed, 0 failed, 1 skipped.
+
+TALLY, sweeps 8 to 70 (ELITES 149's figures and this sweep's): 1,797 changes, 1,456 caught, 2 did not end,
+339 stood: 140 held, 191 change nothing, 8 named and not held; beside them 4 made by hand, held. 2,053 rows.
+
+MAILS: one line to the landing builder (1:07 AM); el123 to the lead follows this record. Every git of this
+head and of this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 149: the sixty-ninth sweep, six of 54 stand: three held, three change nothing (Dec 12, 2026, 12:57 AM MT, clock read)
 
 THE SIXTY-NINTH SWEEP. Head: agent/elites-sweep fdde3ab99900d9c353f71b3050424f5c806ad494 (tree 37bad0d4; one
