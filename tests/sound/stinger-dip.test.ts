@@ -25,6 +25,10 @@
 //       stinger is over; one still on its way in stands no higher for the dip than it stood and no higher than
 //       the dip; one ended while the dip is on runs out its fade and is not raised again; one the list puts after
 //       a stinger waits for this stinger as for any, and is not dipped when it comes.
+//   (I) A BROWSER whose context tells no time, or whose volumes know no ramp, or both: the track stands under the
+//       dip at once and is back at once as the stinger is over.
+//   (J) WHAT CHANGES NOTHING: the browser's word that the stinger is over, said twice; and a budget that hands no
+//       ramp and no fade, where a track has no volume of its own: such a track is not dipped (a pick).
 //
 // THE PICKS, each marked in src and in the report (work/reports/land-7.md): which stingers (the list's words, no
 // id typed); how deep (the plan says "dips" and no number: as under the level-up hand); from when to when (the
@@ -549,6 +553,141 @@ describe('the dip and a track that is not settled', () => {
         near(of.levelOf(voice, ended + RECOVER_S), base, `${what}: the time to recover later`);
         of.pass(RECOVER_S + STEP_S);
         near(of.levelOf(voice), base, `${what}: later still`);
+      }
+    }
+  });
+});
+
+/** What a made browser lacks: its context tells no time, its volumes know no ramp. */
+interface Lack { time: boolean; ramps: boolean }
+/** A made volume of a browser that lacks something: what it was joined to is kept. */
+interface PoorGain extends GainLike { to: unknown }
+
+/** A made browser that lacks something: as the whole one of this file, but for what it lacks. */
+class PoorContext implements ContextLike {
+  state = 'running';
+  clock = NOW_S;
+  readonly destination = { way: 'out' };
+  readonly gains: PoorGain[] = [];
+  readonly sources: FakeSource[] = [];
+  constructor(private readonly lack: Lack) {}
+  get currentTime(): number | undefined {
+    return this.lack.time ? undefined : this.clock;
+  }
+  resume(): Promise<void> {
+    return Promise.resolve();
+  }
+  createGain(): PoorGain {
+    const gain: PoorGain = {
+      gain: this.lack.ramps ? { value: FULL } : new FakeParam(() => this.clock, FULL), to: null,
+      connect(to: unknown) { this.to = to; return to; },
+    };
+    this.gains.push(gain);
+    return gain;
+  }
+  createBufferSource(): FakeSource {
+    const source: FakeSource = {
+      buffer: null, loop: false, to: null, starts: [], stops: [], over: false,
+      connect(to: unknown) { this.to = to; return to; },
+      start(at?: number) { this.starts.push(at); },
+      stop(at?: number) { this.stops.push(at); },
+    };
+    this.sources.push(source);
+    return source;
+  }
+}
+
+describe('the dip in a browser that lacks the time or the ramp', () => {
+  it('(I) the track stands under the dip at once and is back at once as the stinger is over', () => {
+    const track = tracks[NONE]!;
+    for (const lack of [{ time: true, ramps: false }, { time: false, ramps: true }, { time: true, ramps: true }] as Lack[]) {
+      for (const dipper of dippers) {
+        const what = `${track} under ${dipper}, ${JSON.stringify(lack)}`;
+        const context = new PoorContext(lack);
+        const sound = new SoundEngine(() => context, planLevels(), planBudget());
+        sound.tap();
+        for (const cue of Object.keys(music)) sound.hold(cue, { cue });
+        /** How loud a voice is heard now: every volume on its way out, one times the next. */
+        const levelOf = (source: FakeSource): number => {
+          let level = FULL;
+          let node = source.to;
+          while (node !== context.destination) {
+            const gain = context.gains.find((one) => one === node);
+            expect(gain, `${what}: the way out goes through volumes alone`).toBeDefined();
+            level *= gain!.gain.value;
+            node = gain!.to;
+          }
+          return level;
+        };
+        const voiceOf = (cue: string): FakeSource => {
+          const found = context.sources.filter((source) => cueOf(source) === cue);
+          expect(found.length, `${what}: one voice of ${cue}`).toBe(ONE);
+          return found[NONE]!;
+        };
+        expect(sound.fire(track), `${what}: the track has a voice`).toBe(true);
+        const voice = voiceOf(track);
+        const base = levelOf(voice);
+        expect(base, `${what}: heard`).toBeGreaterThan(NONE);
+        expect(sound.fire(dipper), `${what}: the stinger has a voice`).toBe(true);
+        const stinger = voiceOf(dipper);
+        near(levelOf(voice), base * under(DROP_DB), `${what}: the track, at once`);
+        near(levelOf(stinger), base, `${what}: the stinger`);
+        context.clock += STEP_S;
+        near(levelOf(voice), base * under(DROP_DB), `${what}: the track, while the stinger sounds`);
+        stinger.over = true;
+        stinger.onended?.(undefined as never);
+        near(levelOf(voice), base, `${what}: back at once as the stinger is over`);
+        context.clock += RECOVER_S + STEP_S;
+        near(levelOf(voice), base, `${what}: later`);
+        expect(voice.stops, `${what}: the track was told no stop`).toEqual([]);
+      }
+    }
+  });
+});
+
+describe('what changes nothing of the dip', () => {
+  it('(J) the browser\'s word said twice begins no way back anew; a track with no volume of its own is not dipped', () => {
+    const track = tracks[NONE]!;
+    for (const dipper of dippers) {
+      // The browser says twice that the stinger is over: the way back runs on as it began.
+      {
+        const what = `${track} after ${dipper}, said twice`;
+        const of = engine(planBudget());
+        const { voice, base } = of.settled(track);
+        const low = base * under(DROP_DB);
+        const stinger = of.stings(dipper);
+        of.pass(STEP_S);
+        const ended = of.context.clock;
+        of.over(stinger);
+        of.pass(RECOVER_S * HALF);
+        const half = low + (base - low) * HALF;
+        near(of.levelOf(voice), half, `${what}: half the way back`);
+        of.over(stinger);
+        near(of.levelOf(voice), half, `${what}: said again, where it stood`);
+        near(of.levelOf(voice, ended + RECOVER_S), base, `${what}: whole at the time it was to be`);
+        of.pass(RECOVER_S + STEP_S);
+        near(of.levelOf(voice), base, `${what}: later`);
+      }
+      // A budget that hands no ramp and no fade: a track goes into the music's one volume with none of its own,
+      // and the dip, which is laid on a track's own volume, leaves it. A PICK, listed in the report.
+      {
+        const what = `${track} under ${dipper}, no volume of its own`;
+        const bare: SoundBudget = { ...planBudget() };
+        delete bare.rampS;
+        delete bare.musicFadeInS;
+        delete bare.musicFadeOutS;
+        expect(bare.musicDropDb, `${what}: the decibels of a drop are handed`).toBe(DROP_DB);
+        const of = engine(bare);
+        const volumes = of.context.gains.length;
+        const { voice, base } = of.settled(track);
+        expect(of.context.gains.length, `${what}: no volume made for the track`).toBe(volumes);
+        const stinger = of.stings(dipper);
+        near(of.levelOf(voice), base, `${what}: the track`);
+        near(of.levelOf(stinger), base, `${what}: the stinger`);
+        of.pass(STEP_S);
+        of.over(stinger);
+        near(of.levelOf(voice), base, `${what}: the stinger over`);
+        near(of.levelOf(voice, of.context.clock + RECOVER_S), base, `${what}: later`);
       }
     }
   });
