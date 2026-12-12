@@ -46,6 +46,12 @@
 //   away: "How far a place lies outside a card's own shape, 0 inside it". sideLines: "The line of the hole's
 //   two long sides ...: along each, inside the hole and flush with the side, `wide` across, wherever the side
 //   lies in the mark's paint (the card grown by `grown`)." The cards' own words are in shapes.ts (Card).
+//   straight: "a rectangle no wider than [`bar`] is a BAR OF A LINE ... a bar's long sides are first moved IN
+//   by the lap (`barIn`) and the bar then cut (`halved`): its pieces are laid out again to where the whole
+//   bar's sides lie, and no further. Its two ends ... and the sides the cut makes lie out by the lap as
+//   before." barIn: "no wider than `bar` and longer than `LONG` of its widths [2] ... null for any other, and
+//   for one too thin to be moved in." halved: "what the cutter does not reach is laid as rectangles, their
+//   long sides the bar's own".
 //   holeOf: "The hole of an item, or null where it has none that cuts: no word, a hole with no length or no
 //   width ..., or numbers that are no numbers". Hole: "its middle, the way of its length, half its length and
 //   half its width"; the contract's hole: `size` half its width, `size2` half its length, `angle` its way.
@@ -1101,5 +1107,109 @@ describe('row 13 of the sweep of hole.ts: how far a place lies outside a card, a
       expect(Math.abs(b.y - CY)).toBeCloseTo(0.45, 12);
     }
     expect(got.map((b) => [Math.sign(b.x - CX), Math.sign(b.y - CY)]).sort()).toEqual([[-1, -1], [-1, 1], [1, -1], [1, 1]]);
+  });
+});
+
+describe('row 14 of the sweep of hole.ts: a bar of a line, whichever of its sides is said first', () => {
+  /** The test's own bar: about BX, BY, turned TH, 4 long and 0.2 wide; and what cuts it, a slanted line near its far end. */
+  const BX = 3;
+  const BY = -2;
+  const TH = 0.7;
+  const LAP = 0.02;
+  const MOST = 0.05;
+  const COS = Math.cos(TH);
+  const SIN = Math.sin(TH);
+  /** A place of the ground in the bar's own frame: along it, and across it. */
+  const framed = ([x, y]: [number, number]): [number, number] => [(x - BX) * COS + (y - BY) * SIN, -(x - BX) * SIN + (y - BY) * COS];
+  /** All the ground with `along + across / 2` at least `at`, in the bar's frame. */
+  const slant = (at: number): Cutter => lessOf([[-(COS - SIN / 2), -(SIN + COS / 2), -(at + BX * (COS - SIN / 2) + BY * (SIN + COS / 2))]]);
+  /** The pieces laid for a box `long` by `wide` at the bar's place, in the bar's frame; `tall`: the same ground said with its short side first. */
+  const piecesOf = (long: number, wide: number, tall: boolean, bar: number, at = 1.2): [number, number][][] => {
+    const got = tall ? cutParts(slant(at), 0, 'box', BX, BY, wide, long, TH + Math.PI / 2, 0, 0, LAP, MOST, bar) : cutParts(slant(at), 0, 'box', BX, BY, long, wide, TH, 0, 0, LAP, MOST, bar);
+    if (!got) throw new Error('the cutter did not meet the box');
+    return got.map((q) => cornersOf(q.shape, q.x, q.y, q.sx, q.sy, q.rot).map(framed));
+  };
+  /** How far across the bar the pieces reach at one place along it: the farthest of the two sides. */
+  const reachAt = (pieces: [number, number][][], u: number): number => {
+    let most = 0;
+    for (const piece of pieces) for (let i = 0; i < piece.length; i++) {
+      const [ax, ay] = piece[i]!;
+      const [bx, by] = piece[(i + 1) % piece.length]!;
+      if ((ax - u) * (bx - u) > 0 || ax === bx) continue;
+      most = Math.max(most, Math.abs(ay + ((by - ay) * (u - ax)) / (bx - ax)));
+    }
+    return most;
+  };
+  /** Whether a place lies in a piece (its corners in order round it, either way). */
+  const within = (piece: [number, number][], u: number, v: number): boolean => {
+    let plus = 0;
+    let minus = 0;
+    for (let i = 0; i < piece.length; i++) {
+      const [ax, ay] = piece[i]!;
+      const [bx, by] = piece[(i + 1) % piece.length]!;
+      const side = (bx - ax) * (v - ay) - (by - ay) * (u - ax);
+      if (side > 1e-9) plus++;
+      else if (side < -1e-9) minus++;
+    }
+    return plus === 0 || minus === 0;
+  };
+
+  for (const tall of [false, true]) {
+    const said = tall ? 'its short side said first' : 'its long side said first';
+    it(`a bar, ${said}: its pieces lie out to the whole bar's long sides and no further, and cover all the cutter leaves`, () => {
+      const pieces = piecesOf(4, 0.2, tall, 0.5);
+      expect(pieces.length).toBeGreaterThan(1);
+      // Along the bar, away from the cut: out to the whole bar's own sides, and no further.
+      for (const u of [-1.9, -1, 0, 0.5]) expect(reachAt(pieces, u), `at ${u} along it`).toBeCloseTo(0.1, 9);
+      // Beside the cut a corner of a piece may stand out, by no more than a corner may move.
+      expect(Math.max(...pieces.flat().map(([, v]) => Math.abs(v)))).toBeLessThan(0.1 - LAP + MOST);
+      // Its near end, where its neighbours stand, lies out by the lap as before.
+      expect(Math.min(...pieces.flat().map(([u]) => u))).toBeCloseTo(-2 - LAP, 9);
+      // The sides the cut makes lie out too, by no more than a corner may move.
+      for (const [u, v] of pieces.flat()) expect(u + v / 2).toBeLessThan(1.2 + MOST * 2);
+      // Every place of the bar that the cutter leaves lies in a piece.
+      for (let i = 0; i <= 160; i++) for (let j = 0; j <= 10; j++) {
+        const u = -2 + (i / 160) * 4;
+        const v = -0.1 + (j / 10) * 0.2;
+        if (u + v / 2 > 1.2) continue;
+        // Beside the cut alone, no farther from it than two widths, the pieces may lie short of the bar's sides by the lap.
+        if (Math.abs(v) > 0.1 - LAP - 1e-9 && u > 0.8) continue;
+        expect(pieces.some((piece) => within(piece, u, v)), `the place ${u}, ${v}`).toBe(true);
+      }
+      // What the cutter does not reach is laid as rectangles whose long sides are the bar's own.
+      const whole = pieces.filter((piece) => piece.length === 4 && piece.every(([u]) => u < 1));
+      expect(whole.length).toBeGreaterThan(0);
+      for (const piece of whole) expect(Math.max(...piece.map(([, v]) => Math.abs(v)))).toBeCloseTo(0.1, 9);
+    });
+
+    it(`no bar, ${said}: a box wider than the bar, one too thin to be moved in, and one no longer than two of its widths are laid out over their own long sides`, () => {
+      // Out over the box's own side by a good part of the lap (a thin piece's sharp corner holds its long side back from the whole of it).
+      const out = LAP / 4;
+      expect(reachAt(piecesOf(4, 0.2, tall, 0.19), -1)).toBeGreaterThan(0.1 + out);
+      expect(reachAt(piecesOf(4, 0.2, tall, 0), -1)).toBeGreaterThan(0.1 + out);
+      // One too thin to be moved in is laid all the same: its middle line lies in its pieces, and they reach its own sides.
+      const thin = piecesOf(4, LAP * 2, tall, 0.5);
+      for (const u of [-1.9, -1, 0, 0.5]) {
+        expect(thin.some((piece) => within(piece, u, 0)), `at ${u} along it`).toBe(true);
+        expect(reachAt(thin, u), `at ${u} along it`).toBeGreaterThan(LAP - 1e-9);
+      }
+      expect(reachAt(piecesOf(0.39, 0.2, tall, 0.5, 0.1), -0.1)).toBeGreaterThan(0.1 + out);
+      for (const pieces of [piecesOf(4, 0.2, tall, 0.19), piecesOf(4, 0.2, tall, 0), piecesOf(0.39, 0.2, tall, 0.5, 0.1)]) {
+        expect(Math.max(...pieces.flat().map(([, v]) => Math.abs(v)))).toBeLessThan(0.1 + MOST);
+      }
+      // And a bar it is at the bar's own width, a hair over twice the lap, and a hair longer than two widths.
+      expect(reachAt(piecesOf(4, 0.2, tall, 0.2), -1)).toBeCloseTo(0.1, 9);
+      expect(reachAt(piecesOf(4, LAP * 2 + 0.001, tall, 0.5), -1)).toBeCloseTo(LAP + 0.0005, 9);
+      expect(reachAt(piecesOf(0.41, 0.2, tall, 0.5, 0.1), -0.1)).toBeCloseTo(0.1, 9);
+    });
+  }
+
+  it('the two ways of saying one bar lay the same ground: as many pieces, of the same sizes', () => {
+    const sizes = (pieces: [number, number][][]): number[] =>
+      pieces.map((piece) => Math.abs(piece.reduce((sum, [ax, ay], i) => { const [bx, by] = piece[(i + 1) % piece.length]!; return sum + ax * by - bx * ay; }, 0)) / 2).sort((a, b) => a - b);
+    const long = sizes(piecesOf(4, 0.2, false, 0.5));
+    const tall = sizes(piecesOf(4, 0.2, true, 0.5));
+    expect(tall).toHaveLength(long.length);
+    tall.forEach((size, i) => expect(size).toBeCloseTo(long[i]!, 9));
   });
 });
