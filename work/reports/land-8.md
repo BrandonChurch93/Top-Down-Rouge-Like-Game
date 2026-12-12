@@ -2962,3 +2962,33 @@ All five on plain main e6621f0f (laid detached, its tree read equal). Main's tre
 Free disk lowest 6,811 MB. The sums went to the keeper at 6:43 AM MT; no row closed, no mark set. NOT RUN in lots XA and XG: any file not named above, the type check, a build, the whole npm test.
 
 **Slips of this stretch, owned.** In lot G3-RIDE a loop of `git cat-file` over 1,904 paths in one step, where one `--batch-check` does it. In lot XA: `git ls-tree -r -l` on two trees of a blobless clone (it fetched nothing under the flag, but ran about three minutes and its lists took 25 MB); a count by folder that named each blob by its first path alone, so 1,401 blobs read as `pipeline/compose/layouts` that lie under `src/ui/layouts` too (corrected to the prober before the fetch it bore on); one `git show` and one `git hash-object` of a scratch text, each in a step without the no-fetch flag exported (the blob was held and the second reads no store; no fetch).
+
+## LOT XJ AND ROW O3338: THE FAILING TEST OF "OTHER GUARDS HOLD OFF" (written 7:06 AM MT, Dec 12, 2026, clock read)
+
+**How to read this section.** The results are READ from the results files my rides wrote under `/tmp/lotu/o3084/xj/` and the heads are MEASURED by `git ls-remote` at 7:05 AM MT: main e6621f0fdf6f2c4562263d43346b18fddb1ead77. Every ride was one file alone, niced, with `--fsModuleCache=false`, on the prober's word for each step, ON MY LIST OF 14 LINES (md5 fff40fe0af6cb6f51196c4ee5434b911), the 17 files of `assets-src` laid. What was not run is said at the end.
+
+**The record commit before this one** is 8850e549dbc9a3d65aa25ac1eede77f2ee0ee032 at `agent/land-8-o2748` (MEASURED by ls-remote, 6:47 AM MT, the prober's readback); this section is laid over it.
+
+### LOT XJ (the keeper's pick 1168), items 1 and 3
+
+Item 1, my open rows that wait on another owner, each read against main e6621f0f (STATED from the keeper's page and the heads; sent 6:47 AM MT): O196's wait stands (the Loadout's half is cured at 7336006ac856d498c231bbd46b78b5997ac97068, its red at 62dc687089fa632be9b1815cdd74bb47d1c9fb00, both under 81a0b32bb4a059d78b2468797d5c372bcf252dc0 on `agent/screens-2-o1789`, not under main); O1758's wait on the carry does not stand on main; O1785 reads as built on main (`src/ui/binders/hand-detail.ts`, `tests/ui/binders/hand-detail.test.ts`); O2778 and O2791 wait still (`agent/land-8-freeze` = 4dd79fda2cd7258ea62e19b0b6afab813324901b is not under main); O2181's head stands, `agent/cards-o2181-xp-parts` = 90fc6fdcd39d49ad753185f17c839358e7d32480, a mover, not under main.
+
+Item 3, rides on plain main: **O963** `tests/ui/binders/teach_captions.test.ts` exit 0, 32 of 32, GREEN ON MAIN; **O636** `tests/world/effects/heal-reads.test.ts` NOT RUN FOR THE TREE (it imports `assets-src/fx-rings/part.json` and `pieces/index.json`, which my seat does not hold).
+
+The keeper's question of 6:59 AM MT (vitest's json counts an expected fail as passed): none of the six files of lots XG and XJ holds an `it.fails`, a skip or a todo in code, read by a pattern over each file and every file of `tests/` it imports; the one hit is a comment (`tests/ui/paint-idle-others.test.ts` l.23). Each test's own status in the stored json is `passed`.
+
+### Row O3338 (item 2): the failing test first, one head over main
+
+`agent/signs-a-o3338-red` = 2ec5ee6c953f9cd2cd8521bfff93b705f6777d99 (MEASURED by ls-remote after the push, 7:05 AM MT), ONE commit over main e6621f0f, one file added: `tests/sim/boss/warlord-la2-count-others-hold.test.ts` (157 lines). A RED TEST WITHOUT ITS CURE, no hand-in; no src, no data, no stored ride moves.
+
+What it asks (`game-plan/boss-cards/LA2-blackwood-weald.md` l.141, "Other guards hold off"; "hold the second wolf through the first wolf's whole ordinary recovery"): in the real loop with every real module, land 2's Warlord, both forms, both seeds of the bed, the knight who rides and the one who stands still (8 tests), no guard but the counted wolf begins a card while a beat of the Broken Hunt Count is under way.
+
+MEASURED on plain main plus the file, twice, the same words: exit 1, 8 tests, 0 passed, 8 failed, 0 skipped. The three clauses of the bed hold in all 8; the one clause of the plan's line is red. Cards begun inside the count by a guard that is not its wolf, a ride: 14, 24, 10, 28 (the plain form: seed 20261202 rides, stands; seed 20261203 rides, stands) and 9, 36, 6, 25 (the stronger form, the same order). Of the 48 lines shown (6 a ride): in the beat's tell 31, its recovery 13, its lunge 4; by a Pack Flanker 23, a Heavy Shieldbearer 15, a Swarmer 10. HAND-SET in this sense: no stored replay stands behind the figures; each ride is the bed's seed on the level, the wave's clock put one tick before the fight and health filled each tick, as `tests/sim/boss/warlord-guards-turns.test.ts` rides.
+
+The reading the test takes, to be listed with the picks of the landing (the plan's three words name no measure; the reading easiest to undo, said in the file's head): "hold off" is BEGIN NO CARD, as the lead read l.485 of `game-plan/ENEMIES-bosses.md` for her own tells; a card under way when the beat began runs out; a card begun on the beat's first tick or the next is not held against the role; her open stand after the hit (l.142 "blanks the remaining count") is not the count; where a guard stands or walks is not asked.
+
+The cause as read (STATED from the code, no cure): the signature (`src/sim/boss/warlord-la2.ts`) gives the role a beat for each counted wolf with the wolf as its `by` and names no place; the role (`src/sim/boss/warlord.ts`, `writeGuards` and `sendGuards`) holds the guards in its own tells and in a beat that names a place, and in a beat that names none only the turn stands. The cure reaches the role or the beat's fields, neither lent to me; the path went to the boss roles' builder in one line at the push (the keeper's pm288 (8)), 7:05 AM MT.
+
+Two faults of my own test, found before the commit and mended on the prober's word, a statement each: the failure's words did not carry the faults' lines (l.154); and the file read her open stand after the hit as the count (l.120), 3 of the 48 lines first shown. Six rides in all: two of each draft.
+
+The type check with the file laid: 112 lines AGAINST MY CUT of 112 lines, 0 new, 0 gone, none naming the file (the prober words it NOT RUN FOR THE TREE). Free disk lowest 6,811 MB. NOT RUN: the whole npm test, a build, `tests/tools`' scanners over test files, any file not named above.
