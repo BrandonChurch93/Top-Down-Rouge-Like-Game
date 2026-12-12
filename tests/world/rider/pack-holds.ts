@@ -17,19 +17,23 @@ const PACKS = 'public/assets';
 /** The folder of a part's cut keys, and the kind of file a key is. */
 const KEYS = 'keys';
 const PNG = '.png';
+/** The folders of the pictures a script makes from a key, one a key, under the key's own name (the parts' derive scripts). */
+const MADE = ['edge', 'flash', 'baked', 'rim'] as const;
 /** One pixel of a sheet: a frame's box may stand that far from its size in L, the packer cutting on whole pixels. */
 const ONE_PX = 1;
 /** The last figure the pack writes of a size in L (six after the point): a unit of the file, not of the game. */
 const WRITTEN = 1e-6;
 
 export interface PartFrame { name: string; file: string; from?: string | string[]; of?: string[] }
-export interface PartFile { part: string; pack: string; size: { px: number; L: number; closer?: string }; edge?: string; frames: PartFrame[] }
+export interface Look { kind: string; look: string; form: string; part?: string; sets: Record<string, string[]> }
+export interface PartFile { part: string; pack: string; size: { px: number; L: number; closer?: string }; edge?: string; frames: PartFrame[]; looks?: Look[] }
 export interface PackFrame { sheet: number; x: number; y: number; w: number; h: number; wL: number; hL: number; from?: string[] }
 export interface PackFile {
   pack: string;
   parts: Record<string, { sizeL: number; pxPerL: number; closer?: string; edge?: string }>;
   sheets: { width: number; height: number }[];
   frames: Record<string, PackFrame>;
+  looks: Look[];
   sources: Record<string, string>;
 }
 
@@ -129,12 +133,51 @@ export const boxFaults = (part: PartFile, pack: PackFile): string[] => {
   return out;
 };
 
+/**
+ * THE SETS (the sweep of the painter's folder, LOT RU (3)): the pack holds each look of the part once, with the
+ * part's own sets, name for name and key for key; every set plays frames the part names; every key of a part that
+ * has a look is played by some set. A part laid by a rig names no look, and the pack holds none of it.
+ */
+export const lookFaults = (part: PartFile, pack: PackFile): string[] => {
+  const looks = part.looks ?? [];
+  const held = pack.looks.filter((l) => l.part === part.part);
+  const names = new Set(part.frames.map((f) => f.name));
+  const played = new Set<string>();
+  const out: string[] = [];
+  if (held.length !== looks.length) out.push(`the pack holds ${held.length} looks of ${part.part}, the part names ${looks.length}`);
+  for (const l of looks) {
+    const same = held.filter((h) => h.kind === l.kind && h.look === l.look && h.form === l.form);
+    if (same.length !== 1) { out.push(`the pack holds the look ${l.look} (${l.form}) of the part ${same.length} times`); continue; }
+    const theirs = same[0]!.sets;
+    if (Object.keys(theirs).sort().join() !== Object.keys(l.sets).sort().join()) out.push(`${l.look} (${l.form}): the pack's sets are not the part's by name`);
+    for (const [set, keys] of Object.entries(l.sets)) {
+      if ((theirs[set] ?? []).join() !== keys.map((k) => `${part.part}/${k}`).join()) out.push(`${l.look} (${l.form}): the set ${set} in the pack is not the part's, key for key`);
+      for (const k of keys) { played.add(k); if (!names.has(k)) out.push(`${l.look} (${l.form}): the set ${set} plays ${k}, which is no frame of the part`); }
+    }
+  }
+  if (looks.length > 0) for (const f of keyFrames(part)) if (!played.has(f.name)) out.push(`${f.name} is a key no set of a look plays`);
+  return out;
+};
+
+/** THE PICTURES MADE FROM A KEY (the same sweep): under edge/, flash/, baked/ and rim/ every picture is of a key, by the key's own name. */
+export const madeFaults = (folder: string): string[] => {
+  const keys = new Set(keysUnder(folder).map((k) => k.slice(KEYS.length + 1)));
+  const out: string[] = [];
+  for (const sub of MADE) {
+    const at = join(ROOT, folderOf(folder), sub);
+    if (!existsSync(at)) continue;
+    for (const f of readdirSync(at).filter((x) => x.endsWith(PNG)).sort()) if (!keys.has(f)) out.push(`${sub}/${f} is of no key of the part`);
+  }
+  return out;
+};
+
 /** A copy of a pack that a test may spoil, so that the readers above are shown to say a fault where one is made. */
 export const copyOf = (pack: PackFile): PackFile => JSON.parse(JSON.stringify(pack)) as PackFile;
 
 /**
  * THE CLAUSES of a group of parts, one test a clause, made for each folder: the size, the names, the keys' count,
- * the originals, the pictures, the boxes, and the reader shown not blind on a spoiled copy of the pack.
+ * the originals, the pictures, the boxes, the sets, the pictures made from a key, and the reader shown not blind
+ * on a spoiled copy of the pack.
  */
 export const clausesOf = (folders: readonly string[]): void => {
   describe.each([...folders])('%s: its part as the committed pack holds it', (folder) => {
@@ -168,7 +211,15 @@ export const clausesOf = (folders: readonly string[]): void => {
       expect(boxFaults(part, pack)).toEqual([]);
     });
 
-    it('is read by a reader that is not blind: a frame taken out, a frame put in, another size, another original, another picture and a narrower box are each said', () => {
+    it('plays in the pack the sets its part names, name for name and key for key, every key of a part with a look in some set; a part laid by a rig has no look there', () => {
+      expect(lookFaults(part, pack)).toEqual([]);
+    });
+
+    it('holds under edge/, flash/, baked/ and rim/ no picture that is of no key of the part', () => {
+      expect(madeFaults(folder)).toEqual([]);
+    });
+
+    it('is read by a reader that is not blind: a frame taken out, a frame put in, another size, another original, another picture, a narrower box, a key lost, a set cut short and a look put in are each said', () => {
       const first = part.frames[0]!;
       const at = `${part.part}/${first.name}`;
       const gone = copyOf(pack); delete gone.frames[at];
@@ -186,6 +237,11 @@ export const clausesOf = (folders: readonly string[]): void => {
       expect(boxFaults(part, narrow)).toHaveLength(1);
       const lost = { ...part, frames: part.frames.filter((f) => f !== keyFrames(part)[0]) };
       expect(keyFaults(folder, lost)).toHaveLength(1);
+      const unplayed = copyOf(pack);
+      for (const look of unplayed.looks.filter((l) => l.part === part.part)) for (const keys of Object.values(look.sets)) keys.pop();
+      expect(lookFaults(part, unplayed).length).toBe((part.looks ?? []).reduce((n, l) => n + Object.keys(l.sets).length, 0));
+      const stray = copyOf(pack); stray.looks.push({ kind: '', look: '', form: '', part: part.part, sets: {} });
+      expect(lookFaults(part, stray)).toHaveLength(1);
     });
   });
 };
