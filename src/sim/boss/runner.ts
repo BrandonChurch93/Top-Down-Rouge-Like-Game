@@ -54,8 +54,12 @@
 //   (kit/addenda/007, rule 5). The lead's ruling of Dec 4, 2026, 10:11 PM MT (`toGate`, below): where the
 //   gate farthest from the knight is shut so and the other is not, the other unbars; where both are shut
 //   the farthest unbars and the ride ends on the nearest free place to it (role.ts, freeSpot). The gates
-//   stay at the top and the bottom of the ring (LR277); the question once put to the manager here, whether a
-//   Bridge's gates go left and right, is not open under that ruling.
+//   stay at the top and the bottom of the ring (LR277), but for one place, by the lead's bb59 of Dec 10,
+//   2026, 10:39 PM MT (the keeper's row O2683, a working pick of his): "where no spot the lock may take has
+//   a top or a bottom gate to leave by without a pocket more for the knight, the two gates lie left and
+//   right. Everywhere else LR277 stands to the letter". The lock says so (index.ts, ringSides), by writing
+//   `ring.gates` at the ring's left and right on its tick; this role reads the gates' places off that word
+//   and keeps it (`runnerGates`, `runnerGatePoints`, `sayGates`). Built by the boss' builder, lent by name.
 //   A gate that opens onto a wall (the lead's br168 of Dec 10, 2026): a ring at rule 5's limit beside a wall
 //   of its map leaves the band's width behind that gate; such a gate, with no room for the Runner's whole
 //   body beyond the band, is blind and gives way to a gate that is neither shut nor blind
@@ -207,8 +211,21 @@ function ofLandCard(data: SimData, land: number, ending: string): number {
  * drawn as barred gaps in the wall"), as the contract's `ring.gates` holds them: each at its angle from the
  * ring's centre, the top of the screen first (where y is least). `open` names the one that unbarred, if any.
  */
-export function runnerGates(open: 'top' | 'bottom' | null = null): { dir: number; open: boolean }[] {
+export function runnerGates(open: 'top' | 'bottom' | null = null, sides = false): { dir: number; open: boolean }[] {
+  // The lead's bb59: the two at the ring's left and right, the left first (where x is least), under the same two names.
+  if (sides) return [{ dir: TAU / 2, open: open === 'top' }, { dir: 0, open: open === 'bottom' }];
   return [{ dir: -TAU / 4 + 0, open: open === 'top' }, { dir: TAU / 4, open: open === 'bottom' }];
+}
+
+/**
+ * Do a ring's gates lie left and right (the lead's bb59 of Dec 10, 2026; index.ts, ringSides): true where
+ * the contract's list holds the two angles `runnerGates` says for the sides. A ring with no list, or with
+ * the top and the bottom, has them as the card does (LR277).
+ */
+export function runnerGatesTurned(gates: readonly { dir: number }[] | undefined): boolean {
+  if (gates === undefined) return false;
+  const sides = runnerGates(null, true);
+  return gates.length === sides.length && gates.every((g, k) => g.dir === sides[k]!.dir);
 }
 
 
@@ -256,8 +273,13 @@ const LAST_SECONDS = /* @__PURE__ */ (() => momentCount(LAST, 'lastSeconds'))();
 /**
  * The two gates' points on the ring's wall (l.540): the top of the screen is where y is least. These are
  * the very places the Runner's own state holds as its gate.
+ * WHERE THE RING'S GATES LIE LEFT AND RIGHT (the lead's bb59; `runnerGatesTurned` of the ring's own list):
+ * the key `top` holds the LEFT point (where x is least) and the key `bottom` the RIGHT one, the first and
+ * the second of `ring.gates` as `top` and `bottom` are where they are not turned. A ring with no list (a
+ * place asked of before a lock) has the top and the bottom, bit for bit as before.
  */
-export function runnerGatePoints(ring: Ring): { top: Vec; bottom: Vec } {
+export function runnerGatePoints(ring: Ring & { gates?: readonly { dir: number }[] }): { top: Vec; bottom: Vec } {
+  if (runnerGatesTurned(ring.gates)) return { top: { x: ring.x - ring.r, y: ring.y }, bottom: { x: ring.x + ring.r, y: ring.y } };
   return { top: { x: ring.x, y: ring.y - ring.r }, bottom: { x: ring.x, y: ring.y + ring.r } };
 }
 
@@ -355,8 +377,10 @@ function sayFight(ctx: Ctx, fight: BossFight, own: { gate: { x: number; y: numbe
 function sayGates(fight: BossFight, gate: { x: number; y: number } | null): void {
   const ring = fight.ring;
   if (!ring) return;
-  const open = gate === null ? null : gate.y < ring.y ? 'top' : 'bottom';
-  const gates = runnerGates(open);
+  // Turned gates (the lead's bb59) are kept as the lock wrote them: the first is the left one, where x is least.
+  const turned = runnerGatesTurned(ring.gates);
+  const open = gate === null ? null : (turned ? gate.x < ring.x : gate.y < ring.y) ? 'top' : 'bottom';
+  const gates = runnerGates(open, turned);
   const now = ring.gates;
   if (!now || now.length !== gates.length || now.some((g, k) => g.dir !== gates[k]!.dir || g.open !== gates[k]!.open)) ring.gates = gates;
 }

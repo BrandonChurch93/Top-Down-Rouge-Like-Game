@@ -35,11 +35,10 @@
 // says the page reads only. The last describe asks it, and was red before its line of the cure.
 // The plain group there says "Save code copied." as it does on a page that saves (the scaffold builder's word,
 // 2:26 PM MT): the line gives way to a trouble's FORM alone, not to a trouble whose form does not stand.
-// NOT ASKED HERE, AND NOT OPENED (the app's builder's word, Dec 10, 2026, 1:57 PM MT): `No saved run.`
-// (game-plan/SCREENS-menus.md l.544: "`No saved run.` in Settings only"; the carried moment `save_no_run`). The
-// form with "Save code copied." holds no such line, so on a profile with no ride kept the rows would step up
-// under a press of Export (22 to 60 of the files' units, MEASURED in the 12 carried files): a row for the keeper
-// and the sheets builder, whose cure is a composed form that holds both.
+// NOT ASKED HERE: `No saved run.` (game-plan/SCREENS-menus.md l.544: "`No saved run.` in Settings only"), and
+// the line "Save code copied." beside it or under a banner: the second screens' helper composed the forms that
+// hold them together (the keeper's row O2812), and tests/app/save-form-call.test.ts asks them way by way. The
+// pages of this file keep no ride, so their forms are those of a profile with no ride kept.
 // NOT ASKED HERE: `Saved in this browser` (the fourth composed moment, `save_browser_scope`): no fact of the
 // core or of the save says whether the page is a browser's or an app's (READ: src/app/save/doorway.ts,
 // src/app/save/saves.ts), and none is made up for a test.

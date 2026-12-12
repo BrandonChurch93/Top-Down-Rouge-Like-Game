@@ -1,0 +1,41 @@
+npx vitest run tests/world/kit/ui_kit.short.test.ts, on 666cf384 with the red test laid over it, Dec 11, 2026, 4:50 PM MT by the clock after the run. 1 failed | 4 passed.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.short.test.ts (5 tests | 1 failed) 200ms
+   ❯ the pictures shipped with a short run (5)
+     × are the four card frames and the plates with a plain run, and no other; a plate named for its plain run is a PNG of one row or of rows with the same caps, and its run is plain by measure on the whole picture 9ms
+     ✓ are named, each a picture of the base with two ends and a run, its run a whole number of px; the two the ruling leaves whole are not among them 3ms
+     ✓ the plan and the index hold each with its ends as the trim lays them and the run between them at no more px than named, across and of a frame down 2ms
+     ✓ each ships at its two ends and its short run: the row gives that size and its cuts in the made file's px, says how many px its run holds, and its ends are the px they were where no window draws them smaller 182ms
+     ✓ each loads fewer bytes than it did whole, and the sum of what they give back is said 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.short.test.ts > the pictures shipped with a short run > are the four card frames and the plates with a plain run, and no other; a plate named for its plain run is a PNG of one row or of rows with the same caps, and its run is plain by measure on the whole picture
+AssertionError: expected [ 'kit/banner.save.png', …(8) ] to deeply equal [ 'kit/banner.save.png', …(9) ]
+
+- Expected
++ Received
+
+@@ -6,7 +6,6 @@
+    "kit/card.frame.dark.png",
+    "kit/card.frame.default.png",
+    "kit/card.frame.evolved.webp",
+    "kit/card.frame.gold.png",
+    "kit/header.plate.png",
+-   "kit/plate.boss_name.png",
+  ]
+
+ ❯ tests/world/kit/ui_kit.short.test.ts:88:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  23:50:37
+   Duration  5.93s (import 95%, tests 3%, transform 1%)
+

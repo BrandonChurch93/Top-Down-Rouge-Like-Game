@@ -598,6 +598,7 @@ export type LandRuleAttackCard =
 /** The keys of the land rules' numbers: _L in L, _s in seconds; a key without a unit is a count. */
 export type LandRuleAttackMeasure =
   | "appear_s"
+  | "boltSide_L"
   | "clearance_L"
   | "diameter_L"
   | "dissolve_s"
@@ -607,6 +608,7 @@ export type LandRuleAttackMeasure =
   | "live_s"
   | "offset_L"
   | "parallelLancers"
+  | "ramSide_L"
   | "recovery_s"
   | "release_L"
   | "step_s"
@@ -1112,6 +1114,8 @@ export interface HandNameSizes { rungs: number[]; floor: number; ladder: number[
 export interface RelicCardLines { desc: TextKey; lines: TextKey[] }
 /** What a summoning card of an elite raises, by its Strike line: the caster and the child (bodies of the rosters of one land, by the land's code), the two counts of the batch, the child's health class and gait as the line's own words (null where the line names none) and the words of the brackets. */
 export interface EliteSummon { caster: string; land: string; child: string; batchFrom: number; batchTo: number; childClass: string | null; childGait: string | null; words: string }
+/** The two health classes of a tougher tier, as the card's Changes says them: the plain body's and the tougher one's, each a word the settings hold a health for (hp_<word>); the same word twice where the card says the tier stays. */
+export interface TougherTierClasses { from: string; to: string }
 /** What a stat tag of a relic's card is filled with, by the cell Fills of its row: the setting, how it is read (the step from the rank before, the change new / old - 1 in whole hundredths, or named alone for a tag with no blank), the blank, the part of the setting the tag takes (found by the cell's own figure) and the figure of every rank (0 where the tag is left off). */
 export interface RelicTagFill { relic: RelicId; setting: SettingName; how: 'step' | 'change' | 'named'; blank: string | null; part: number | null; steps: number[] | null; raw: string }
 export interface Views {
@@ -1170,6 +1174,8 @@ export interface Views {
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   /** What each summoning card of an elite raises (game-plan/ENEMIES-elites.md, the Strike line that says the clamped batch), by the card's heading. */
   eliteSummons: { order: string[]; cards: Record<string, EliteSummon> };
+  /** The two health classes of a tougher tier (game-plan/ENEMIES-behaviours.md, each card whose Changes opens "Tougher tier"), by the card's heading. */
+  tougherTiers: { order: string[]; cards: Record<string, TougherTierClasses> };
   /** What each tag line of a relic's card is filled with (game-plan/GAME-PLAN-text.md, the column Fills of the relic cards). */
   relicTagFills: { textFile: string; order: RelicId[]; ranks: number; tags: Record<string, RelicTagFill> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
@@ -1581,6 +1587,10 @@ export function kitNumber(code: string, field: string, name: string): number {
 /** What a summoning card of an elite raises, by the card's heading; null for a card that raises none. */
 export function eliteSummon(heading: string): EliteSummon | null {
   return (views.eliteSummons.cards as Record<string, EliteSummon | undefined>)[heading] ?? null;
+}
+/** The two health classes of a card's tougher tier, by the card's heading: the plain body's and the tougher one's; null for a card that names no tougher tier. */
+export function tougherTierClasses(card: string): TougherTierClasses | null {
+  return (views.tougherTiers.cards as Record<string, TougherTierClasses | undefined>)[card] ?? null;
 }
 /** The figure a tag line of a relic's card shows at a rank, by the plan's own cell Fills: 0 where the tag is left off that card, null for a tag with no blank (it shows as it is). It stops for a key that is no tag of a relic and for a rank the relics do not hold. */
 export function relicTagStep(key: string, rank: number): number | null {

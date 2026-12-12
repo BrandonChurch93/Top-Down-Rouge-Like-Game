@@ -97,7 +97,7 @@ describe('a lord\'s solid prop says what it is: Barrier.what (T49)', () => {
     expect(barriers(f).map((b) => b.what)).toEqual([WORD, WORD]);
   });
 
-  it('4. at the recovery\'s end each row\'s end is told once with the word, as lowered (the frame\'s own lower)', () => {
+  it('4. at the recovery\'s end each row\'s end is told once with the word, as sunk (the frame\'s own lower, O3163)', () => {
     const f = told({ real: true });
     toRows(f);
     const ids = barriers(f).map((b) => b.id).sort();
@@ -106,12 +106,12 @@ describe('a lord\'s solid prop says what it is: Barrier.what (T49)', () => {
     until(f, () => own(f).step !== 'recovery', 'the recovery ends');
     expect(barriers(f)).toHaveLength(0);
     expect(ended(f).map((e) => e.id).sort()).toEqual(ids);
-    for (const e of ended(f)) expect(e).toMatchObject({ how: 'lowered', what: WORD });
+    for (const e of ended(f)) expect(e).toMatchObject({ how: 'sunk', what: WORD });
     untilStep(f, 'tell');
     expect(ended(f)).toHaveLength(2);
   });
 
-  it('5. a gate takes the rows off: each end is told once with the word', () => {
+  it('5. a gate takes the rows off: each end is told once with the word, as sunk', () => {
     const f = told({ real: true });
     toRows(f);
     const ids = barriers(f).map((b) => b.id).sort();
@@ -119,6 +119,6 @@ describe('a lord\'s solid prop says what it is: Barrier.what (T49)', () => {
     expect(own(f).step).toBe('break');
     expect(barriers(f)).toHaveLength(0);
     expect(ended(f).map((e) => e.id).sort()).toEqual(ids);
-    for (const e of ended(f)) expect(e).toMatchObject({ how: 'lowered', what: WORD });
+    for (const e of ended(f)) expect(e).toMatchObject({ how: 'sunk', what: WORD });
   });
 });

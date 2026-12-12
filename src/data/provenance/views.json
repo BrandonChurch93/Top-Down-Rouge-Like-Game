@@ -15299,7 +15299,7 @@
             "read": "When/cap (\\w+) in lessons/",
             "where": {
               "file": "pipeline/landrule-numbers.where.tsv",
-              "line": 15
+              "line": 17
             }
           },
           "offset_L": {
@@ -15330,6 +15330,17 @@
         "file": "game-plan/ENEMIES-behaviours.md",
         "line": 603,
         "names": {
+          "boltSide_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /a clear ground-axis ray within ([\\d.]+) L sideways of the rider/",
+            "line": 605,
+            "read": "When/a clear ground-axis ray within ([\\d.]+) L sideways of the rider/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 15
+            }
+          },
           "fileGap_L": {
             "field": "When",
             "file": "game-plan/ENEMIES-behaviours.md",
@@ -15363,6 +15374,17 @@
               "line": 14
             }
           },
+          "ramSide_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /a legal grid-axis Ram from [\\d.]+ to [\\d.]+ L and within ([\\d.]+) L sideways of its lane centre/",
+            "line": 605,
+            "read": "When/a legal grid-axis Ram from [\\d.]+ to [\\d.]+ L and within ([\\d.]+) L sideways of its lane centre/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 16
+            }
+          },
           "release_L": {
             "field": "Strike",
             "file": "game-plan/ENEMIES-behaviours.md",
@@ -15380,11 +15402,11 @@
     "counts": {
       "byCard": 0,
       "byName": 0,
-      "byPattern": 14,
+      "byPattern": 16,
       "byPlace": 0,
       "byWords": 0,
       "cards": 3,
-      "numbers": 14
+      "numbers": 16
     },
     "file": "game-plan/ENEMIES-behaviours.md",
     "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, the plan's words before the number, the plan's words as a pattern, or the number another card holds)",
@@ -20891,6 +20913,67 @@
     "how": "the sentence \"From minute <n>, <words>.\" of the bullet \"- **Level <n>**\" under the heading \"First meetings in the ten levels of each land\"; the level held equal to tier2_from_level; the second by the minute pattern's row of that clock; the beat by the setting the line names in code marks",
     "line": 717,
     "rowLine": 656
+  },
+  "tougherTiers": {
+    "cards": {
+      "Back Kick, Plunderer": {
+        "cardLine": 490,
+        "line": 500
+      },
+      "Cut-in, Pack Flanker": {
+        "cardLine": 127,
+        "line": 137
+      },
+      "Dive, Flier": {
+        "cardLine": 438,
+        "line": 447
+      },
+      "Erupt, Burrower": {
+        "cardLine": 464,
+        "line": 473
+      },
+      "Fairy-ring Raise, LA7 Ring-Weaver": {
+        "as": "Raise, Summoner",
+        "cardLine": 386,
+        "line": 395
+      },
+      "Hook, Swarmer": {
+        "cardLine": 78,
+        "line": 88
+      },
+      "Lit Fuse, Sapper": {
+        "cardLine": 278,
+        "line": 287
+      },
+      "Raise, Summoner": {
+        "cardLine": 364,
+        "line": 373
+      },
+      "Rally, War Banner": {
+        "cardLine": 412,
+        "line": 421
+      },
+      "Ram, Telegraphed Charger": {
+        "cardLine": 203,
+        "line": 212
+      },
+      "Shell Snap, Splitter": {
+        "cardLine": 315,
+        "line": 325
+      },
+      "Shield Shove, Heavy Shieldbearer": {
+        "cardLine": 165,
+        "line": 175
+      },
+      "Single Bolt, Skirmisher": {
+        "cardLine": 240,
+        "line": 250
+      }
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "how": "the Changes line of each card that opens \"Tougher tier\": \"Tougher tier <class> to <class>\" gives the two, \"Tougher tier stays <class>\" the one for both; a line that says neither and whose first sentence ends \" as <name>\" takes the two of the one other such card whose heading opens with that name (`as` names it); a class is a word the settings hold a health for (hp_<word>)",
+    "label": "Changes",
+    "line": 88
   },
   "unlocks": {
     "file": "game-plan/GAME-PLAN-catalogue.md",

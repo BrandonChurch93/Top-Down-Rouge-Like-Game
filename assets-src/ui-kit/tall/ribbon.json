@@ -3,7 +3,7 @@
   "rows": {
     "section.strip.iron.tall": {
       "of": "kit/section.strip.iron.webp",
-      "high": 230,
+      "high": 250,
       "inside": 46,
       "field": [44, 156],
       "sides": [45, 158],
@@ -13,7 +13,7 @@
       "far": 400,
       "shift": 700,
       "lap": 60,
-      "band": [99, 131]
+      "band": [98, 151]
     }
   }
 }

@@ -98,7 +98,7 @@ export function lessonStands(state: State, ui: RunUiFacts): LessonNow | null {
   return due;
 }
 
-/** The moment of the level's clear: the empty bar with the caption `Level clear`. */
+/** The moment of the level's clear: the empty bar; `Level clear` in a lord's caption row, in the name's place under every other boss (src/ui/binders/boss_bar.ts `clearOf`). */
 const LEVEL_CLEAR = 'bar_level_clear';
 /** The files of a choice that hold one card a change, by how many changes are ready: of one change (by its kind), then of two. More changes than these go to the file whose cards scroll. */
 const CHOICE_WHOLE = [['choice_one_evolution', 'choice_one_fusion'], ['choice_two_changes']] as const;

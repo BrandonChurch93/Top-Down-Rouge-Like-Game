@@ -1,0 +1,28 @@
+KIT 162, THE RED BEFORE THE CURE (written 9:02 AM MT, Dec 11, 2026, by the clock).
+The tree: my head 4f6ef29591167d6cb610665fb2b463be94f627fc with the 24 new carried layouts of the sixth's cut trial/t66-cut-2 c9b66ccb2c344179f7fa50bb424d3c683f4717a6 (src/ui/layouts/pause/pause_key_caps_* and pause_focus_tab_*, 12 each; O3043, 7c3c0973 and 1f79efc3) laid uncommitted, each file's blob id proved against the cut's tree as GitHub gives it. My head's code and kit, not the cut's. Run 8:55 to 8:59 AM MT. The lines that begin 'config:' are left out.
+
+=== node_pipeline_art_ui_kit_mjs___check_
+ui kit: 265 parts on 268 pictures, 7 by code, 0 lacking, 273 files, 28935298 bytes
+ui kit: FAULT: public/assets/ui/kit/register.json is not what the sources give now
+ui kit: FAULT: public/assets/ui/pack.json is not what the sources give now
+
+=== node_pipeline_art_ui_kit_trim_mjs___check_
+trim: NOTE: the measure would now ask another size of 3 pictures (kit/plate.boss_name.png, kit/slot.hud.final.png, kit/panel.frame.webp); none is a fault while no picture is under its widest draw
+trim: NOTE: kit/card.frame.default.png has a short run and its ends as the record cuts them, drawn at 1.7059 times that cut (3840 x 2160; banish_confirm/banish_carried_computer): the record's cut, not the trim's
+trim: FAULT: kit/slot.hud.final.png is drawn at 2.4236 times its cut (3840 x 2160; pause/pause_key_caps_computer_t150): under its widest draw (run pipeline/art/ui_kit.trim.mjs, then assets-src/ui-kit/trim/make.py or assets-src/ui-kit/pieces/make.py)
+trim: 65 trimmed pictures and 7 pieces cut again, the largest drawn at 2.4236 times its cut; 8 painted again larger, the largest drawn at 1.0000 times its cut in a judged window; 117143 places the page gives a picture of the kit compared with them and with the record's
+
+=== python3_assets_src_ui_kit_owed_make_py___check_
+FAULT: assets-src/ui-kit/owed/ICONS-OWED.md is not what the tree gives now
+owed icons: 1 faults
+
+=== python3_tests_ui_fit_part_edges_py___check_
+part-edges: 243 parts, as carried
+
+=== base_table
+base table: assets-src/ui-kit/BASE-TABLE.md is not what the kit gives now
+
+exit codes as read: ui_kit.mjs --check 1; ui_kit.trim.mjs --check 1; owed/make.py --check 1; part-edges.py --check 0; ui_kit.base_table.mjs --check 1.
+
+=== the register as built there against the register shipped (a script of /tmp, not kept): the only rows that differ
+cap.bumper asked_by gains "pause" (first); cap.round asked_by gains "pause" (first); slot.hud.final asked_by ["level_up"] => ["level_up","pause"]; no hold and no other word moves.

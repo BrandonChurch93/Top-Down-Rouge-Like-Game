@@ -90,9 +90,9 @@
     },
     "section.pill": {
       "file": "kit/section.pill.png",
-      "sha256": "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6",
+      "sha256": "2df48b6884bc7722bac2611ef973d97df621965d94a0dfb3fe57f1b4029f84a6",
       "size": [
-        800,
+        168,
         120
       ],
       "inset": [
@@ -150,14 +150,14 @@
     },
     "pill.dark.plain.h160": {
       "file": "kit/pill.dark.plain.h160.png",
-      "sha256": "6c8e74252fb38fefc84e1eb9602d99c440fb85848996aa2a995481bffa90d67f",
+      "sha256": "4f4d98e89adc11881c76222d1b8d5e95c15a30ca1750734afb99ab3ce337ecf8",
       "size": [
-        847,
-        160
+        594,
+        432
       ],
       "inset": [
-        22,
-        21
+        59,
+        53
       ]
     },
     "bar.escape.track": {
@@ -210,26 +210,26 @@
     },
     "section.strip.iron.tall": {
       "file": "kit/section.strip.iron.tall.webp",
-      "sha256": "0bb599ca5aac6125212900acb68114316243771b0b633c8943e2cf522cba7b63",
+      "sha256": "0e4773bc06f2539d8d01ee4b787931d8d894d244c90f68e6325f3ac57a603bcf",
       "size": [
         1896,
-        230
+        250
       ],
       "inset": [
         38,
-        37
+        39
       ]
     },
     "section.strip.iron.tall.bare": {
       "file": "kit/section.strip.iron.tall.bare.webp",
-      "sha256": "6ac84852596f6ab202d963271dfefd146d7bdb08dbb9b6b0b3089192331345c9",
+      "sha256": "35acc843e9c8b581907a55173f39b3cd17f78655a1abec34baecafc9538daeaa",
       "size": [
         1896,
-        230
+        250
       ],
       "inset": [
         38,
-        37
+        39
       ]
     },
     "ribbon.card": {
@@ -294,9 +294,9 @@
     },
     "button.small": {
       "file": "kit/button.small.iron.png",
-      "sha256": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
+      "sha256": "16ae85c254dc04d629b3ae03a947ddfa59f6f1cd6139c94c291ea0e0504c8589",
       "size": [
-        1115,
+        256,
         192
       ],
       "inset": [
@@ -306,9 +306,9 @@
     },
     "button.small.iron": {
       "file": "kit/button.small.iron.png",
-      "sha256": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
+      "sha256": "16ae85c254dc04d629b3ae03a947ddfa59f6f1cd6139c94c291ea0e0504c8589",
       "size": [
-        1115,
+        256,
         192
       ],
       "inset": [
@@ -318,9 +318,9 @@
     },
     "button.gold": {
       "file": "kit/button.gold.png",
-      "sha256": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab",
+      "sha256": "5de73733b144cd78da7467328a9d09006dbadd8b34586ac2ea9fda373f4a8eff",
       "size": [
-        842,
+        244,
         300
       ],
       "inset": [
@@ -378,9 +378,9 @@
     },
     "banner.save": {
       "file": "kit/banner.save.png",
-      "sha256": "ab3f3ccfa1d2c8a3f2c23a4fa325fc2a7be129781e47d3953623a30e531ba5e0",
+      "sha256": "a44e7ed807e38e355941a3e856e59528103e48a3b1935ad027d301f87234f61d",
       "size": [
-        1337,
+        124,
         285
       ],
       "inset": [
@@ -390,26 +390,26 @@
     },
     "plate.note": {
       "file": "kit/plate.note.png",
-      "sha256": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf",
+      "sha256": "9c88dee87f306544a4158e22f0abefa3ca22a63ce19b29e5d4bcc6135c8f2ba0",
       "size": [
-        1066,
-        150
+        191,
+        395
       ],
       "inset": [
-        6,
-        9
+        17,
+        17
       ]
     },
     "strip.parchment": {
       "file": "kit/strip.parchment.png",
-      "sha256": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
+      "sha256": "34e37cc4c24ba2dfb63a56fcd4e168fa9fd8c2dbfe4b1ffc1678071a5a793bf5",
       "size": [
-        771,
-        93
+        758,
+        261
       ],
       "inset": [
-        8,
-        8
+        21,
+        19
       ]
     },
     "plate.level": {
@@ -462,9 +462,9 @@
     },
     "header.plate": {
       "file": "kit/header.plate.png",
-      "sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+      "sha256": "98a9039e98633fa9c3075d5322e80bf691b9f1226367ca6d67bd9633562f5953",
       "size": [
-        1390,
+        304,
         240
       ],
       "inset": [

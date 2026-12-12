@@ -1,0 +1,67 @@
+KIT 169, red first. tests/world/kit/ui_kit.let_go.test.ts and tests/world/kit/ui_kit.chevrons.test.ts, the two alone, on the tree of e444991d8d5880fd21d5de7b5157a8c7741eca3e with the two tests changed, Dec 11, 2026, 7:36 PM MT (clock read).
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.chevrons.test.ts (5 tests | 1 failed) 85ms
+   ❯ the attack-entry chevrons' row, the kit's double chevron in the danger colour (5)
+     × builds with no fault; the row is a piece of its own, not inked, a working picture the screens of live play wait for, held for a run as they hold it 9ms
+     ✓ has the face of icon.chevrons at a whole multiple of its size, one clear margin of whole px all round 16ms
+     ✓ has a face whose middle colour is the styles' danger colour, a dark edge all round it wider than the icon's own, and nothing round that 50ms
+     ✓ is as large as the largest marker the composed files give in each of the judged windows, and no whole multiple less would be 3ms
+     ✓ has its dark edge half again as wide as the icon's own laid once more outside: outside the icon's shape lies twice the edge that lies inside it 5ms
+ ❯ tests/world/kit/ui_kit.let_go.test.ts (10 tests | 1 failed) 7421ms
+   ❯ the pictures a ride's screen waits for and no code draws yet are let go (5)
+     × the list is two of the lead's four, and neither the lock's cut, the elite's arrow, the chest's bare ribbon, the plain rule, the card's ribbon nor the attack-entry chevrons, each with his ruling, what proves it undrawn and what takes it off the list 11ms
+     ✓ each is a row a ride's screen waits for, named by no carried layout, and it is held for the menus, the pack's word too 1039ms
+     ✓ no other row of the register names one of them in a field, as banner.danger names its taller plate; and that plate and the three the show draws stay of a run 14ms
+     ✓ no file of code under src names one of them by its whole name 87ms
+     ✓ the working out refuses a list that is no longer true: a name with no row, one nothing waits for, one another row names 5371ms
+   ✓ the kept chest ribbon, which the composer lays as its tall kind, is let go (5)
+     ✓ the script reads the composer's own table of tall kinds, and the table names the tall ribbon on every screen of a ride that lays the kept one 1ms
+     ✓ every such plate of those screens has a box, so the composer's swap takes it (src/ui/strip-words.ts tallKinds leaves a plate with no box as laid) 42ms
+     ✓ the register holds both pictures, the tall one the higher, as the composer asks before it swaps 0ms
+     ✓ the kept file is held for the menus by both its rows, the tall one for a run; no screen over a land lays the kept one 846ms
+     ✓ on a made tree: a screen of a ride that lays the kept plate with no tall kind in the table holds it for a run, and with one holds the tall picture 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.chevrons.test.ts > the attack-entry chevrons' row, the kit's double chevron in the danger colour > builds with no fault; the row is a piece of its own, not inked, a working picture the screens of live play wait for, held for a run as they hold it
+AssertionError: expected 'menus' to be 'run' // Object.is equality
+
+Expected: "run"
+Received: "menus"
+
+ ❯ tests/world/kit/ui_kit.chevrons.test.ts:114:22
+    112|     // chevron from this row; the lead's precedent, "YES, the child fi…
+    113|     // and a picture of a ride's base ships as the PNG.
+    114|     expect(row.hold).toBe('run');
+       |                      ^
+    115|     expect(row.file).toBe('kit/icon.chevrons.danger.png');
+    116|     expect(Object.keys(NOT_DRAWN_YET as Record<string, unknown>)).not.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/world/kit/ui_kit.let_go.test.ts > the pictures a ride's screen waits for and no code draws yet are let go > the list is two of the lead's four, and neither the lock's cut, the elite's arrow, the chest's bare ribbon, the plain rule, the card's ribbon nor the attack-entry chevrons, each with his ruling, what proves it undrawn and what takes it off the list
+AssertionError: expected [ 'icon.chevrons.danger', …(2) ] to deeply equal [ 'light.ray.not_approved', …(1) ]
+
+- Expected
++ Received
+
+  [
++   "icon.chevrons.danger",
+    "light.ray.not_approved",
+    "plate.boss_name.tall",
+  ]
+
+ ❯ tests/world/kit/ui_kit.let_go.test.ts:112:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 13 passed (15)
+   Start at  02:35:33
+   Duration  10.64s (tests 51%, import 41%, transform 8%)
+

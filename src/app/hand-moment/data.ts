@@ -7,15 +7,20 @@ import type { MomentData } from './index';
 import type { PartsData } from './parts';
 import type { StageData } from './stage';
 
-/** The lengths the player holds the rules by (rules 10, 12 and 13), and the rules' own guard of the hand. */
-export function momentData(): MomentData {
+/**
+ * The lengths the player holds the rules by (rules 10, 12 and 13), and the rules' own guard of the hand.
+ * `guardS`: the guard as the rules count it for the ride that stands, the player's Card input delay (fault 46,
+ * the keeper's row O3146; the rules' `optionNumber`), handed by the app (src/app/core.ts); where none is
+ * handed, the data's start value, which is what the rules count where the player gave none.
+ */
+export function momentData(guardS: number = settingNumber('card_input_delay_s')): MomentData {
   return {
     inputOpensS: settingNumber('level_up_input_opens_s'),
     reduceMotionInputOpensS: settingNumber('level_up_reduce_motion_input_opens_s'),
     choiceS: settingNumber('level_up_choice_s'),
     chainSwapS: settingNumber('level_up_chain_swap_s'),
     chainInputOpensS: settingNumber('level_up_chain_input_opens_s'),
-    guardS: settingNumber('card_input_delay_s'),
+    guardS,
   };
 }
 

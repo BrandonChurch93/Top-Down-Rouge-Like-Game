@@ -14,10 +14,23 @@
 // ... nothing to press"; it stands until the lead's word): no `Retry save` on the row.
 // Not a binder: the Settings' binder calls it (src/ui/binders/settings.ts). It stands here, beside the lined
 // well and the pointed rule, because every file of src/ui/binders/ is read as a binder (src/ui/bound.ts).
+//
+// WHERE THE SAVE IS KEPT (the keeper's row O2811; game-plan/STORES.md l.932: the showcase says "`Saved in this
+// browser` (`menu.settings.save_browser`) where it applies", the store build "`Saved on this device`"). A page
+// that saves is told so by the app (`scope`), and the row's value then says the browser's word. The carried files
+// hold a moment of the plain group composed with that word, `save_browser_scope`, which the app opens outside a
+// run; the forms composed over a paused ride and with the "copied" tip hold the other word, in the same box, and
+// there the key alone is taken from the composed moment: only where that moment holds the same part in the same
+// box, so the look that is shown is one that was composed.
+// PICK (reading A, the app's builder's of Dec 10, 2026, 3:33 PM MT): the plan tells the two words apart by the
+// BUILD, not by a fact of the page at run time, and today's build is the browser's (src/app/doorways/index.ts,
+// `createDoorways`: the browser's doorway alone). To undo when the store build comes: its doorway tells the app
+// its scope, and the app tells the view that one (src/app/core.ts, `scopeNow`).
 import { each, find } from './bind';
 import type { BindContext } from './bind';
 import type { LayoutElement } from './layouts';
 import type { Banner } from './binders/g2/trouble';
+import { viewIn } from './binders/g2/view';
 
 /** The keys of the row's value on a page that saves: the two storage scopes of l.67. */
 export const SCOPE_KEYS: readonly string[] = ['menu.settings.save_ok', 'menu.settings.save_browser'];
@@ -26,6 +39,13 @@ export const STATUS_SAYS: Readonly<Record<Banner, string>> = { storage: 'menu.sa
 /** The moment of Settings composed for each trouble, and the plain moment they were composed beside. */
 export const STATUS_MOMENT: Readonly<Record<Banner, string>> = { storage: 'save_cannot_save', other_tab: 'save_read_only' };
 export const PLAIN_MOMENT = 'group_save';
+/** Where a page keeps its save, as the app tells the Settings' view: today's build is the browser's. */
+export type SaveScope = 'browser';
+/** What the row reads of the Settings' view beyond the binder's own fields: the scope of a page that saves; none on a page with no save. */
+export interface SaveScopeView { scope?: SaveScope | undefined }
+/** The key the row's value says for each scope, and the moment of the plain group composed with it. */
+export const SCOPE_SAYS: Readonly<Record<SaveScope, string>> = { browser: 'menu.settings.save_browser' };
+export const SCOPE_MOMENT: Readonly<Record<SaveScope, string>> = { browser: 'save_browser_scope' };
 
 /** What a list and a line of words bear beyond a LayoutElement's own fields: the height of all its rows; the lines its box holds. */
 type Placed = LayoutElement & { content_h?: number; lines?: number };
@@ -42,11 +62,25 @@ const sameParts = (a: Placed[], b: Placed[]): boolean => a.length === b.length &
 /** Whether two lists are one shape: the same parts in the same boxes, and the same height of rows. */
 const sameShape = (a: Placed[], b: Placed[]): boolean => sameParts(a, b) && a[0]!.content_h === b[0]!.content_h && a.every((el, i) => JSON.stringify(el.box) === JSON.stringify(b[i]!.box));
 
-/** Lay the save's trouble on the Save status row; nothing where the screen is told none, or shows no such row. */
+/**
+ * The row's value says where a page that saves keeps its save: the word of the scope the view is told, where the
+ * moment composed with that word holds the same part in the same box (the forms over a paused ride and with the
+ * "copied" tip are carried with the other word). Nothing where the view is told no scope: a page with no save.
+ */
+function layScope(value: LayoutElement, ctx: BindContext): void {
+  const scope = viewIn<SaveScopeView>(ctx)?.scope;
+  if (scope === undefined || value.text_key === SCOPE_SAYS[scope]) return;
+  const file = ctx.sibling?.(SCOPE_MOMENT[scope]) ?? null;
+  const composed = file === null ? null : find(file.elements, (el) => el.name === value.name && el.text_key === SCOPE_SAYS[scope]);
+  if (composed === null || JSON.stringify(composed.box) !== JSON.stringify(value.box)) return;
+  value.text_key = SCOPE_SAYS[scope];
+}
+
+/** Lay the save's trouble on the Save status row, or where a page that saves keeps its save; nothing where the screen shows no such row. */
 export function laySaveStatus(elements: LayoutElement[], trouble: Banner | undefined, ctx: BindContext): void {
-  if (trouble === undefined) return;
   const value = find(elements, (el) => el.text_key !== undefined && SCOPE_KEYS.includes(el.text_key));
   if (value === null) return;
+  if (trouble === undefined) { layScope(value, ctx); return; }
   value.text_key = STATUS_SAYS[trouble];
   const list = listOver(elements, value);
   if (list === null) return;
