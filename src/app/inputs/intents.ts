@@ -10,7 +10,8 @@ import { CONFIRM as PROMPT_BUY, screens as BUY_SCREENS, momentOf as buyMomentOf 
 import { TABS as CODEX_TABS } from '../../ui/binders/codex_armoury';
 import { screens as BESTIARY_SCREENS } from '../../ui/binders/codex_bestiary';
 import { TURN } from '../../ui/binders/g2/turn';
-import { screens as LAND_SCREENS } from '../../ui/binders/land_view';
+import { START as LAND_START, screens as LAND_SCREENS, press as landPress } from '../../ui/binders/land_view';
+import type { LandView } from '../../ui/binders/land_view';
 import { screens as LOADOUT_SCREENS } from '../../ui/binders/loadout';
 import { screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
 import type { OutfitView } from '../../ui/binders/outfitter';
@@ -786,6 +787,33 @@ function mapStep(controls: readonly ControlLike[], on: string | null, step: 1 | 
   return now < 0 ? undefined : stops[now + step];
 }
 
+/**
+ * THE LEVEL A CONTROL OF THE LAND VIEW IS THE SEAL OF, by the binder's own word (src/ui/binders/land_view.ts
+ * `press`: a press of a seal stays on the Land view and names its level); null for every other control and on
+ * every other screen.
+ */
+function sealIn(core: Core, screen: ScreenNow, id: string): number | null {
+  if (!LAND_SCREENS.some((land) => land === screen.id)) return null;
+  const view = core.view() as LandView | undefined;
+  const step = view === undefined ? null : landPress(view, id);
+  return step !== null && step.kind === 'stay' ? step.view.level : null;
+}
+/**
+ * THE LEVEL IN FOCUS IS THE LEVEL PICKED (row O3261 of work/OWED.md; the lead's ruling fr7r7 of Dec 11, 2026,
+ * 7:44 PM MT, as floor reader 7's tests/app/land-level-panel-follows-the-focus.test.ts writes it: "with keys or
+ * a controller the thing in focus IS the selected thing and the detail area shows it, open or locked"): the
+ * seal of the Land view the focus has come to stand on is pressed as a tap presses it ("Tap and click pick as
+ * today"), so the level panel tells that level. Nothing where the focus stands on a control that is no seal
+ * ("On a tab, on the action or on Back the detail keeps the thing last in focus"), on the seal of the level
+ * picked already, or on another screen (the World Map's land tip is a head of its own).
+ * NOT HERE: where the focus first lands as the Land view opens (row O3007), and the focus thrown off a locked
+ * seal while its picture waits (row O3099): both stand as they stood.
+ */
+function pickInFocus(core: Core, screen: ScreenNow, id: string | null): void {
+  const level = id === null ? null : sealIn(core, screen, id);
+  if (level !== null && level !== (core.view() as LandView).level) core.act(id!);
+}
+
 /** Take an intent on the screen showing. Returns what it became. */
 export function takeIntent(core: Core, focus: Focus, controls: readonly ControlLike[], intent: Intent): Taken {
   const screen = core.screen();
@@ -829,6 +857,18 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
         return core.act(MAP_ENTER);
       }
       focus.press(screen, id);
+      // THE DEED OF THE SEAL IN FOCUS (the same ruling: "Confirm on the thing in focus does its deed ...; on a
+      // locked thing it opens nothing"; game-plan/GAME-PLAN-settings.md l.292, the World Map's row, Realm and
+      // Land: "`Enter`/`Space` opens or starts", "`A` opens or starts"; game-plan/SCREENS-menus.md l.581: "Start
+      // opens Loadout for the chosen unlocked level. A locked level shows `Win the level before` in the level
+      // panel, in place of `START`"): the seal of the level picked is that level, and Confirm on it is the press
+      // on START where START takes one, and nothing on a locked level. Without it the levels between the land's
+      // first and its last could not be started by the keys alone: the focus on its way from a seal to START
+      // passes the seals between, and each is picked as it is passed.
+      // PICK (the ruling says nothing of a seal in focus that is NOT the level picked: the first landing, row
+      // O3007; a level picked by a pointer while the focus stood elsewhere): Confirm picks it, as before.
+      const level = sealIn(core, screen, id);
+      if (level !== null && level === (core.view() as LandView).level) return has(LAND_START) ? core.act(LAND_START) : 'none';
       return core.act(id);
     }
     case 'focus': {
@@ -898,7 +938,8 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // and nothing on any other screen). Told on the moves of this last line alone: the steps the screens above
       // take in their own ways (the maps, the rails, the lists) are theirs. To undo: `moved` straight to its answer.
       const moved = focus.move(screen, controls, intent.step);
-      if (moved) core.restOn(focus.peek(screen, controls), 'focus');
+      // The level in focus is the level picked (row O3261, `pickInFocus`): the seal the focus came to is pressed as a tap presses it.
+      if (moved) { core.restOn(focus.peek(screen, controls), 'focus'); pickInFocus(core, screen, focus.peek(screen, controls)); }
       return moved ? 'screen' : 'none';
     }
     case 'quick': return HAND.includes(screen.id) ? core.act(`card:${intent.position}`) : 'none';
