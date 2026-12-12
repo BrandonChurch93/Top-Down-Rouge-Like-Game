@@ -43,6 +43,9 @@
 //   full strength ... and a piece of the wash ... A translucent piece through `add` lies beside its neighbours".
 //   cutting: "Whether what is laid through this sink within `reach` of x, y is cut (`cutSink`, and its cutter
 //   meets the square about that place). ... A reach that is no length above 0: every sink that cuts says yes."
+//   away: "How far a place lies outside a card's own shape, 0 inside it". sideLines: "The line of the hole's
+//   two long sides ...: along each, inside the hole and flush with the side, `wide` across, wherever the side
+//   lies in the mark's paint (the card grown by `grown`)." The cards' own words are in shapes.ts (Card).
 //   holeOf: "The hole of an item, or null where it has none that cuts: no word, a hole with no length or no
 //   width ..., or numbers that are no numbers". Hole: "its middle, the way of its length, half its length and
 //   half its width"; the contract's hole: `size` half its width, `size2` half its length, `angle` its way.
@@ -52,8 +55,8 @@
 // the square asked, and LEAST, an area under which a piece is nothing; the place, the sizes and the turn of
 // the triangle and the box of row 2 (AT), and HAIR, the digits a sum of areas is held to.
 import { describe, expect, it } from 'vitest';
-import { allOf, area, bandsOf, boxHole, cutParts, cutSink, cutting, holeOf, keepOf, lessOf, minus, partIn, side, type Cutter, type Poly } from '../../../src/world/marks/hole';
-import type { Lay } from '../../../src/world/marks/shapes';
+import { allOf, area, away, bandsOf, boxHole, cutParts, cutSink, cutting, holeOf, keepOf, lessOf, minus, partIn, side, sideLines, type Cutter, type Hole, type Poly } from '../../../src/world/marks/hole';
+import type { Card, Lay } from '../../../src/world/marks/shapes';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 
 /** The square from 0, 0 to 1, 1, its corners in order round it. */
@@ -934,5 +937,169 @@ describe('row 12 of the sweep of hole.ts: a sink that cuts, and whether it cuts 
     // A box from x = 1 to 5 and y = -7 to -5: the upper takes its half under y = -6, the lower its part beyond x = 4.
     both.add('box', 3, -6, 4, 2, 0, COLOUR, 0.5);
     expect(groundOf(calls)).toBeCloseTo(3, 9);
+  });
+});
+
+describe('row 13 of the sweep of hole.ts: how far a place lies outside a card, and the lines of a hole\'s long sides', () => {
+  /** The test's own cards, about 3, -2: none a card of the game. */
+  const CX = 3;
+  const CY = -2;
+  const far = (card: Card, dx: number, dy: number): number => away(card, CX + dx, CY + dy);
+
+  it('a round card: nothing inside it, the way to its rim outside it, the way to its inner rim inside its hole', () => {
+    const disc: Card = { kind: 'round', x: CX, y: CY, r: 2, hole: 0 };
+    expect(far(disc, 0, 0)).toBe(0);
+    expect(far(disc, 1.2, -1.6)).toBe(0);
+    expect(far(disc, 3, 4)).toBeCloseTo(3, 12);
+    expect(far(disc, -5, 0)).toBeCloseTo(3, 12);
+    const ring: Card = { kind: 'round', x: CX, y: CY, r: 2, hole: 0.5 };
+    expect(far(ring, 0, 0)).toBeCloseTo(0.5, 12);
+    expect(far(ring, 0, 0.2)).toBeCloseTo(0.3, 12);
+    expect(far(ring, 0.6, 0.8)).toBe(0);
+    expect(far(ring, 0, -6)).toBeCloseTo(4, 12);
+    // A hole under nothing is no hole.
+    expect(far({ kind: 'round', x: CX, y: CY, r: 2, hole: -1 }, 0, 0)).toBe(0);
+  });
+
+  it('a lane with round ends: the way to its middle line less its half width, beside it and beyond its ends', () => {
+    const lane: Card = { kind: 'lane', x: CX, y: CY, x2: CX + 4, y2: CY, r: 1 };
+    expect(far(lane, 2, 0.5)).toBe(0);
+    expect(far(lane, 2, 3)).toBeCloseTo(2, 12);
+    expect(far(lane, 2, -3)).toBeCloseTo(2, 12);
+    expect(far(lane, 7, 0)).toBeCloseTo(2, 12);
+    expect(far(lane, -3, 0)).toBeCloseTo(2, 12);
+    expect(far(lane, 7, 4)).toBeCloseTo(4, 12);
+    expect(far(lane, -3, -4)).toBeCloseTo(4, 12);
+    // A lane shorter than one length, and one whose two ends are one place.
+    const short: Card = { kind: 'lane', x: CX, y: CY, x2: CX + 0.5, y2: CY, r: 0.25 };
+    expect(far(short, 2, 0)).toBeCloseTo(1.25, 12);
+    expect(far(short, 0.25, 1)).toBeCloseTo(0.75, 12);
+    const dot: Card = { kind: 'lane', x: CX, y: CY, x2: CX, y2: CY, r: 0.25 };
+    expect(far(dot, 3, 4)).toBeCloseTo(4.75, 12);
+    expect(far(dot, 0.1, 0)).toBe(0);
+  });
+
+  it('a lane with square ends: the way to its rectangle, to a side and to a corner; and to the rectangle said whole', () => {
+    const lane: Card = { kind: 'lane', x: CX, y: CY, x2: CX + 4, y2: CY, r: 1, square: true };
+    expect(far(lane, 2, 0.5)).toBe(0);
+    expect(far(lane, 4.9, -0.9)).toBe(0);
+    expect(far(lane, 2, 3)).toBeCloseTo(2, 12);
+    expect(far(lane, 7, 0)).toBeCloseTo(2, 12);
+    expect(far(lane, -3, 0)).toBeCloseTo(2, 12);
+    expect(far(lane, 8, 5)).toBeCloseTo(5, 12);
+    expect(far(lane, -4, -5)).toBeCloseTo(5, 12);
+    // Said whole: it reaches a quarter beyond each end, and its length lies a quarter turn from the line of its ends.
+    const said: Card = { kind: 'lane', x: CX, y: CY, x2: CX + 4, y2: CY, r: 1, square: true, reach: 0.25, way: Math.PI / 2 };
+    expect(far(said, 2, 2.2)).toBe(0);
+    expect(far(said, 2, 5)).toBeCloseTo(2.75, 12);
+    expect(far(said, 2, -5)).toBeCloseTo(2.75, 12);
+    expect(far(said, 5, 0)).toBeCloseTo(2, 12);
+    expect(far(said, 6, 6.25)).toBeCloseTo(5, 12);
+  });
+
+  it('a wedge: within its angle as a round card, beside it the way to its nearer side, and its way may be any turn', () => {
+    const DIR = 0.4;
+    const wedge: Card = { kind: 'wedge', x: CX, y: CY, r: 2, hole: 0.5, dir: DIR, half: 0.5 };
+    const at = (d: number, turn: number): number => away(wedge, CX + Math.cos(DIR + turn) * d, CY + Math.sin(DIR + turn) * d);
+    expect(at(1, 0.3)).toBe(0);
+    expect(at(1, -0.45)).toBe(0);
+    expect(at(3, 0.2)).toBeCloseTo(1, 12);
+    expect(at(0.2, -0.2)).toBeCloseTo(0.3, 12);
+    // Beside it: the foot of the place on the nearer side.
+    expect(at(1, 1.2)).toBeCloseTo(Math.sin(0.7), 12);
+    expect(at(1, -1.2)).toBeCloseTo(Math.sin(0.7), 12);
+    expect(at(1.5, 0.9)).toBeCloseTo(1.5 * Math.sin(0.4), 12);
+    // Behind it: the nearer side's inner end.
+    expect(at(1, Math.PI)).toBeCloseTo(Math.hypot(1 + 0.5 * Math.cos(0.5), 0.5 * Math.sin(0.5)), 12);
+    // Beyond the rim and beside the angle: the nearer side's outer end.
+    expect(at(4, 0.5 + 1e-9)).toBeCloseTo(2, 6);
+    // The same wedge with its way said a turn more, and a turn less.
+    for (const more of [Math.PI * 2, -Math.PI * 2, Math.PI * 6]) {
+      const said: Card = { ...wedge, dir: DIR + more };
+      expect(away(said, CX + Math.cos(DIR + 0.3) * 3, CY + Math.sin(DIR + 0.3) * 3)).toBeCloseTo(1, 9);
+      expect(away(said, CX + Math.cos(DIR + 1.2), CY + Math.sin(DIR + 1.2))).toBeCloseTo(Math.sin(0.7), 9);
+    }
+    // A way near half a turn: a place just across where the angles begin again lies within the angle.
+    const back: Card = { ...wedge, dir: 3 };
+    expect(away(back, CX + Math.cos(-3.1) * 3, CY + Math.sin(-3.1) * 3)).toBeCloseTo(1, 12);
+    // Half a turn to each side: all round.
+    const all: Card = { ...wedge, half: Math.PI };
+    expect(away(all, CX - 3, CY)).toBeCloseTo(1, 12);
+    expect(away(all, CX, CY - 0.2)).toBeCloseTo(0.3, 12);
+  });
+
+  /** A hole of the test's own through the middle of the card: 5 to each side along its way, half a length to each side across. */
+  const holeAt = (turn: number, half = 5): Hole => ({ x: CX, y: CY, ux: Math.cos(turn), uy: Math.sin(turn), half, wide: 0.5 });
+  type Box = { shape: string; x: number; y: number; sx: number; sy: number; rot: number };
+  const lines = (hole: Hole, card: Card, grown: number, wide: number): Box[] => {
+    const got: Box[] = [];
+    sideLines((shape, x, y, sx, sy, rot) => { got.push({ shape, x, y, sx, sy, rot }); }, hole, card, grown, wide);
+    return got;
+  };
+  const DISC: Card = { kind: 'round', x: CX, y: CY, r: 2, hole: 0 };
+
+  it('a hole through a round card: one line along each long side, inside the hole and flush with the side, as long as the side lies in the grown paint', () => {
+    for (const turn of [0, 0.6, -2.2]) {
+      const hole = holeAt(turn);
+      const got = lines(hole, DISC, 0.25, 0.1);
+      expect(got).toHaveLength(2);
+      const long = 2 * Math.sqrt(2.25 * 2.25 - 0.25);
+      for (const b of got) {
+        expect(b.shape).toBe('box');
+        expect(b.sx).toBeCloseTo(long, 6);
+        expect(b.sy).toBe(0.1);
+        expect(Math.cos(b.rot)).toBeCloseTo(hole.ux, 12);
+        expect(Math.sin(b.rot)).toBeCloseTo(hole.uy, 12);
+        // Its middle: 0.45 from the hole's middle line (flush with the side at 0.5, 0.1 across), at the middle of the side.
+        const along = (b.x - CX) * hole.ux + (b.y - CY) * hole.uy;
+        const across = -(b.x - CX) * hole.uy + (b.y - CY) * hole.ux;
+        expect(along).toBeCloseTo(0, 6);
+        expect(Math.abs(across)).toBeCloseTo(0.45, 12);
+      }
+      const sides = got.map((b) => Math.sign(-(b.x - CX) * hole.uy + (b.y - CY) * hole.ux)).sort();
+      expect(sides).toEqual([-1, 1]);
+    }
+  });
+
+  it('no line where it has no width; a line wider than half the hole is half the hole wide', () => {
+    for (const none of [0, -0.1, Number.NaN]) expect(lines(holeAt(0), DISC, 0.25, none), `wide ${none}`).toEqual([]);
+    const got = lines(holeAt(0), DISC, 0.25, 3);
+    expect(got).toHaveLength(2);
+    for (const b of got) {
+      expect(b.sy).toBe(0.5);
+      expect(Math.abs(b.y - CY)).toBeCloseTo(0.25, 12);
+    }
+  });
+
+  it('a hole that ends inside the paint: the line runs the side\'s whole length; one that lies outside the paint has no line', () => {
+    const got = lines(holeAt(0, 1), DISC, 0.25, 0.1);
+    expect(got).toHaveLength(2);
+    for (const b of got) {
+      expect(b.sx).toBeCloseTo(2, 12);
+      expect(b.x).toBeCloseTo(CX, 12);
+    }
+    const off: Hole = { ...holeAt(0), y: CY + 4 };
+    expect(lines(off, DISC, 0.25, 0.1)).toEqual([]);
+    // The paint grown: a side 2.2 from the middle lies outside the card and inside the card grown by a quarter.
+    const rim: Hole = { ...holeAt(0), y: CY + 2.7 };
+    expect(lines(rim, DISC, 0, 0.1)).toEqual([]);
+    const grown = lines(rim, DISC, 0.25, 0.1);
+    expect(grown).toHaveLength(1);
+    expect(grown[0]!.y).toBeCloseTo(CY + 2.25, 12);
+    expect(grown[0]!.sx).toBeCloseTo(2 * Math.sqrt(2.25 * 2.25 - 2.2 * 2.2), 6);
+  });
+
+  it('a hole through a ring: two lines along each long side, where the side lies in the ring\'s grown paint', () => {
+    const ring: Card = { kind: 'round', x: CX, y: CY, r: 2, hole: 1.2 };
+    const got = lines(holeAt(0), ring, 0.25, 0.1);
+    expect(got).toHaveLength(4);
+    const near = Math.sqrt(0.95 * 0.95 - 0.25);
+    const rim = Math.sqrt(2.25 * 2.25 - 0.25);
+    for (const b of got) {
+      expect(b.sx).toBeCloseTo(rim - near, 6);
+      expect(Math.abs(b.x - CX)).toBeCloseTo((rim + near) / 2, 6);
+      expect(Math.abs(b.y - CY)).toBeCloseTo(0.45, 12);
+    }
+    expect(got.map((b) => [Math.sign(b.x - CX), Math.sign(b.y - CY)]).sort()).toEqual([[-1, -1], [-1, 1], [1, -1], [1, 1]]);
   });
 });
