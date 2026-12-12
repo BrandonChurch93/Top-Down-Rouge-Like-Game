@@ -169,6 +169,7 @@ Note on `run.teach.first_card_tools`: Skip has no charge counter; it always show
 | `run.card.tool_dim_hold` | `No item to hold` | PROPOSAL (LR493 P2C-194 (i)) | 340/11/2 | Hold holds a charge and no item card is on the hand |
 | `run.card.tool_dim_banish` | `No item to banish` | PROPOSAL (LR493 P2C-194 (i)) | 340/11/2 | Banish holds a charge and no item card is on the hand |
 | `run.card.tool_dim_skip` | `No item to skip` | PROPOSAL (LR493 P2C-194 (i)) | 340/11/2 | Skip on a hand of supplies alone |
+| `run.card.hold_released` | `{item} is no longer a choice. Hold charge returned.` | PROPOSAL (the lead's ruling of Dec 11, 2026, pm289, under exact rules C3) | 340/11/2 | A reserve the rules released (exact rule C3: "If no longer legal, release and refund the charge, show why, and draw normally"). `{item}` is the name of the item let go, from the rules' event of the release. Shown on the hand that opens after the release, in the place of a tool's reason (LR489), until a tool's own line takes its place or the hand closes. Room PROPOSAL of the cards' builder: the room of the tools' reasons (`run.card.tool_dim_hold`); not measured with the longest item's name |
 | `run.card.pick_hold` | `Choose a card to hold.` | PROPOSAL | 340/12/1 | After Hold is pressed |
 | `run.card.pick_banish` | `Choose a card to banish.` | PROPOSAL | 340/12/1 | After Banish is pressed |
 | `run.card.banish_title` | `BANISH?` | PROPOSAL | 313/16/1 | Banish confirm (LR38) |
