@@ -68,6 +68,28 @@ function grown(held: Held): Held {
   return { ...held, file };
 }
 
+/** The name of the made list. */
+const LIST = 'made list';
+/**
+ * The grown file with its plate set alone in a made list that scrolls up and down, the list's window ending where the made second line begins: the plate's foot and
+ * that line are out of sight (src/ui/compose.ts `cut`: a word wholly out of sight is dropped), as on a list scrolled so, or at rest where the planning's own list ends
+ * in the middle of the plate (the second helper's twins of the save that cannot be read, on the sideways phone at the larger Text sizes).
+ */
+function cutAtLine(held: Held): Held {
+  const out = grown(held);
+  const { plate } = plateOf(out.file)!;
+  const second = plate.children!.find((kid) => kid.name.endsWith(MADE))!;
+  const [x, y, width, height] = plate.box as [number, number, number, number];
+  const homeOf = (list: LayoutElement[]): LayoutElement[] | null => {
+    if (list.includes(plate)) return list;
+    for (const el of list) { const found = el.children !== undefined ? homeOf(el.children) : null; if (found !== null) return found; }
+    return null;
+  };
+  const home = homeOf(out.file.elements)!;
+  home[home.indexOf(plate)] = { name: LIST, box: [x, y, width, second.box![1]!], clip: 'y', children: [{ ...plate, box: [0, 0, width, height] }] } as LayoutElement;
+  return out;
+}
+
 describe('the seat on a plate grown for a second line under its word (O3220)', () => {
   type Pixi = typeof import('pixi.js');
   type Paint = typeof import('../../src/ui/paint');
@@ -220,6 +242,20 @@ describe('the seat on a plate grown for a second line under its word (O3220)', (
       if (now.ground < 0) faults.push(`${who(held)}: on the grown plate the word's ink ends ${(-now.ground).toFixed(1)} px past the face's end in its rows`);
     }
     expect(read).toBeGreaterThan(0);
+    expect(faults).toEqual([]);
+  }, READS_FILES_MS);
+
+  // A LIST'S WINDOW THAT LEAVES THE SECOND LINE OUT OF SIGHT hides the line from the painter (the composing drops a word wholly out of sight): reckoned from the words in
+  // sight alone, the seat of a plate so cut was the larger one of the whole grown height, so the socket grew and the word moved as the list's window crossed the line.
+  it('a list\'s window that leaves the second line out of sight changes nothing of the seat: the socket, the rule and the word stand as on the grown plate whole in sight', () => {
+    const faults: string[] = [];
+    for (const held of cases) {
+      const [whole, cut] = [seatOn(grown(held)), seatOn(cutAtLine(held))];
+      expect(cut.plate, who(held)).toEqual(whole.plate);
+      for (const thing of ['socket', 'rule', 'word'] as const) for (const side of ['x', 'y', 'width', 'height'] as const) {
+        if (Math.abs(cut[thing][side] - whole[thing][side]) > FINE) faults.push(`${who(held)}: the ${thing}'s ${side} ${whole[thing][side].toFixed(2)} becomes ${cut[thing][side].toFixed(2)}`);
+      }
+    }
     expect(faults).toEqual([]);
   }, READS_FILES_MS);
 
