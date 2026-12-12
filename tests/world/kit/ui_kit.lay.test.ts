@@ -355,6 +355,23 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
     expect(m.cells.filter((c) => c.by === 'room' && !c.holds).map(label), table(m)).toEqual([]);
     expect(m.cells.filter((c) => c.by === 'middle' && !(c.over! >= (TAIL_CLEAR as number) && c.under! >= (TAIL_CLEAR as number))).map(label), table(m)).toEqual([]);
   });
+
+  // KIT 168 (G3's question on row (x) of the keeper's O3097, Dec 11, 2026, 4:41 PM MT; answered by rule 24 and named
+  // to the lead in the hand-in of KIT 167). THE LEAD'S RULING OF DEC 6, 2026, 9:11 AM MT, over (iii) of 6:41 AM:
+  // "line (ii) binds a plate only where the word carries a letter with a tail; capitals with no tail are held by the
+  // middle alone". Row (w) has been read so since KIT 97. Row (x) was written the same morning (KIT 72) and was not:
+  // none of its four words hangs a tail (Level clear, One health for both, Guarded, a lord's phase tag), and each
+  // was asked the room of the deepest tail of the chest's names. So the pill read 3 rows too low on the computer
+  // and 5 on the phone held sideways FOR A TAIL NO WORD OF IT HANGS. Held here, plain: every cell of (x) tells it
+  // was held by its middle, with TAIL_CLEAR rows of the face clear over its capital and under its letters. THE DAY
+  // A WORD WITH A TAIL STANDS ON THE PILL its cell tells a tail's room and is named by this test: the pill is then
+  // asked that room, as the ruling says, and by the figures of before it is too low for it.
+  it('(x) no word under a boss\'s bar hangs a tail, and a word with no tail is held by its middle alone: every cell tells it was held by its middle, the rows of the face clear over its capital and under its letters', () => {
+    if (!browser) throw new Error('no browser is found on this host (tools/browser.mjs): row (x) is not measured, and its words are not held');
+    const m = measureOf((ROWS as Row[]).find((r) => r.row === 'x')!);
+    expect(m.cells.filter((c) => c.by !== 'middle').map(label), table(m)).toEqual([]);
+    expect(m.cells.filter((c) => !(c.over! >= (TAIL_CLEAR as number) && c.under! >= (TAIL_CLEAR as number))).map(label), table(m)).toEqual([]);
+  });
 });
 
 /** The lead's row of Dec 6, 2026, 4:46 PM MT: "tests/world/kit/ui_kit.lay.test.ts l.88 writes out/work/tests/lay
