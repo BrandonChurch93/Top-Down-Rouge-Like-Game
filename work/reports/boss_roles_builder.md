@@ -101,6 +101,98 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 11, THE LINES BOTH BOSSES RUN: 41 CHANGES, 32 CAUGHT, 9 STOOD: 2 HELD NOW BY TESTS (THE INNER EDGE OF THE WARCRY'S BAND; WHOSE NAME THE OPENING'S BONUS IS READ BY), 3 EQUALITIES, 4 CHANGE NOTHING BY READING (the lead's br192 and br184, Dec 11, 2026; written 6:05 PM MT, Dec 11, 2026, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 90 files; list 2,
+262 files. NOT RUN under a change: the slowest files of the folder and every test outside
+`tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept. The verdict is an exit code.
+
+SWEEP 11, MEASURED, 4:54:19 to 5:55:27 PM MT, on the tree of 3696e4cc: 41 changes drawn by seed 11 from
+the 159 lines the ten sweeps left (index.ts 37, kit.ts 2, beats.ts 2); CAUGHT 32 (list 1: 27; list 2: 5,
+index.ts l.419, l.1041, l.1588, l.2410 and l.3044); STOOD 9, all of index.ts; none hung. After every
+change the file was put back and compared with the kept copy (cmp); at the end the three files the same
+bytes (cmp again at 6:03 PM MT, before the measure below).
+BESIDE THE RUN, said as the rule asks: no test, no tsc, no build and no edit of the tree, by my notes of
+the stretch; READS ONLY: file reads of my own tree, a few `gh api` reads of the weapons builder's
+`src/sim/weapons/frame.ts` of fe68830f into /tmp, the draft of the pose-words test written in /tmp
+(nothing of it in the tree), and mails (the floor reader's loan of one file name in my folder, the
+keeper's three rows, the lead's br204, the weapons builder's list, K1's rules). The pose-words draft was
+tried on a scratch laying of his frame.ts AFTER the sweep's end (5:55 to 5:56 PM MT by my notes; files
+put back, cmp 0). A read could at most have slowed a test into its time limit, which would count a
+change CAUGHT that stood, never the other way; the nine that stood stood on the whole of both lists.
+
+THE NINE THAT STOOD (lines of `src/sim/boss/index.ts`, the boss builder's file, from 1):
+1. l.906, warcryShape, `rInner: whole ? 0 : Math.max(0, outer - w.bandL)` to `+`: HELD NOW BY A TEST. The
+   change laid the ring's inner edge OUTSIDE its outer edge: a ring that holds no point, so the Warcry
+   hurt nobody for the whole of its strike. It stood because the older scene (giant.test.ts, "its band
+   grows") asks that the band is no thicker than the plan's, and a band of less than no thickness is not
+   thicker. HELD: `tests/sim/boss/giant-sweep-cry-band.test.ts`, 3 tests: on every tick of the strike the
+   inner edge is the outer edge less `shared.band_L`, never under nothing, never beyond the outer edge,
+   and whole at the strike's end at the card's radius; a point in the middle of the band lies in the
+   shape that hurts; the giant's own middle lies in it no longer once the band has left it. RED with the
+   change (2 of 3 failed; giant.test.ts 13 of 13 green beside it); green without.
+2. l.4695, damage, `own.kind === 'giant' ? kit.giant.openBonus : kit.breaker.openBonus` to `!==`: HELD
+   NOW BY A TEST. The change gave the open giant the boss's bonus and the open Ogre the giant's. It stood
+   because `open_bonus_giant` and `open_bonus_boss` hold ONE value in the data set as it stands, in every
+   column: each scene reads its own name and finds the other's number. The day one name is tuned the
+   wrong body would take it. HELD: `tests/sim/boss/giant-sweep-open-names.test.ts`, 3 tests: with the
+   data read through a fixture that answers ONE of the two names twice as large (the data's own value
+   added to itself; all else as it is), the open giant of level 1 takes `open_bonus_giant` and the open
+   Ogre `open_bonus_boss`, each way round; a first test holds that both names stand over nothing, so
+   twice of one is another number than the other. RED with the change (2 of 3 failed; giant.test.ts 13
+   and breaker.test.ts 28 green beside it); green without.
+3. l.964, lineCrosses, `if (disc < 0) return [];` to `<=`: an equality, a line that touches the circle in
+   one point to the last bit. No test laid.
+4. l.1202, the held blows of the way-out check, `b.far(knight) > (b.from - now) * stride` to `>=`: an
+   equality, a knight whose way out of a blow is to the last bit what he rides before it begins. No test
+   laid.
+5. l.3337, the kept turn round a solid, `firstHit([kept], ..., boss.radius - EDGE)` to `+`: an equality
+   by its width: EDGE is the arithmetic's own margin (`1 / (1 << 30)` of a length); the two differ only
+   for a body that would pass the kept solid within that margin of touching it. No test laid.
+6. l.1497, ridesTo, `if (mx * mx + my * my <= EDGE * EDGE) return false;` to `mx / mx`: CHANGES NOTHING,
+   BY READING. The line is an early stop for a knight who moves no more than the arithmetic's margin a
+   tick; without it the walk ends false all the same, when its ticks are spent or sooner on a tick that
+   is struck (he comes no nearer by more than that margin a tick).
+7. l.2515, slotTicks, `move === 'wallbreaker' ? strike + ctx.ticks(kit.giant.wallbreaker.ringS)` to `-`:
+   CHANGES NOTHING, BY READING: the branch is never run. `tooFar` answers false for the Wall Breaker (no
+   far end of its range), so at the loop's last step the code returns before the slot is asked, and an
+   inherited move is never the Wall Breaker. Said to the boss builder as a fact, in one line.
+8. l.2881, startTell, `if (own.attack === 'warcry' && own.marks.length > 0) fight.entryMarks = ...` to
+   `||`: CHANGES NOTHING, BY READING. `own.marks` is written in the Warcry's tell alone, as many as
+   `kit.giant.helperCap`, and never emptied; so with the change (a) a Warcry is told as before, and (b)
+   the tell of a LATER attack writes `fight.entryMarks` from the old marks, and `keepMarks` takes the key
+   off again in the same call of `move` (showFight is its last line; keepMarks deletes the key when the
+   attack is not the Warcry), before any other module reads the fight. Nothing of index.ts or beats.ts
+   reads the key between the two. The Ogre has no marks at all.
+9. l.3349, the feelers' rays, `const x0 = boss.pos.x - uy * off;` to `+`: CHANGES NOTHING BUT WITHIN THE
+   ARITHMETIC'S MARGIN, BY READING. `near` starts as the first hit of the BODY swept straight ahead
+   (radius less EDGE, l.3345); a ray starts no farther than the body's radius from its middle and runs
+   the same length the same way, so each point of a ray lies in the swept body at the same share of the
+   way (the two outermost rays by EDGE outside it). A ray can thus only name a hit the swept body named
+   at the same share or sooner, with the change or without it: the rays find nothing the body's own
+   sweep has not found, but a solid within EDGE of the body's side. Said to the boss builder as a fact,
+   in one line (no fault: the card's feelers stand).
+
+MEASURED on this head's tree, alone: `tsc --noEmit` exit 0 (6:02:51 to 6:03:04 PM MT); the ten sweep
+files, `giant.test.ts` and `breaker.test.ts`, 12 files, 67 tests, 67 passed, 0 failed, 0 skipped (6:04
+PM MT); `node tools/skips.mjs --check` exit 0 (153 rows). NOT RUN on this head: the whole of
+`tests/sim/boss` (no merge and no line of src; the head differs from 3696e4cc by two test files and this
+record), the whole `npm test`, `npm run build`. `src/data/MANIFEST.json` not moved; no stored ride moved;
+no line of `src/`. Free disk: 3,121 MB.
+
+WHAT A PLAYER SEES: nothing new; tests alone. What the new tests keep from him: a Warcry whose band
+hurts nobody, and an opening's bonus that goes to the wrong body the day one of the two is tuned.
+
+THE ELEVEN SWEEPS TOGETHER: 448 changes; 387 caught (1 more hung, sweep 5); 60 stood: 24 held now by
+tests, 5 by a fact a test holds, 21 equalities and ties, 8 change nothing by reading, 2 no line of the
+first land's bosses.
+
+WHAT IS LEFT of the lines both bosses run: 118 of 480 lines (index.ts 110, kit.ts 4, beats.ts 4), 260
+changes.
+
+NEXT: sweep 12; the one test of the pose words (O3162, built and tried on a scratch laying of the weapons
+builder's fe68830f, not committed) when the lead says how it lands.
+
 ## J2: THE MEASURE OF O1558 ON THE CUT OF THE SEVENTH: YES, OF THE KIND: AT THE WIDE RIDE'S 47TH CHECKPOINT AND THE IPAD RIDE'S 42ND THE BOMBARDIER STANDS IN THE STUN OF ITS OWN BLAST AND THE POSE WORD ALONE DIFFERS (the lead's br203 of 4:30 PM MT, Dec 11, 2026; MEASURED by the landing builder on his laid cut, 4:47 to 4:52 PM MT; written 4:53 PM MT, Dec 11, 2026, clock read)
 
 **Asked** (br203): on the cut a4b1bcea6047c096b69453704b403cc9cf878c50 (trial/t67b-cut) play the wide ride of
