@@ -1106,6 +1106,32 @@ describe('the verdict of a word the kit seats, across', () => {
     expect(verdictOf(pairAt((laid.from + stud) / 2, LETTERS - 30, stud), 'ABC')).toEqual([[true, false, 0, 'seat']]);
   }, LIMIT_MS);
 
+  // A PLATE GROWN FOR A SECOND LINE UNDER ITS WORD (the keeper's row O3220; src/ui/seat.ts `seatTall`): the seat's lengths along the plate are reckoned from the
+  // plate's height less what the lines beyond the first under its word add, so the rule and its gap stand where they stand on the plate without that line.
+  const GROWN = 40;
+  const GBOX = { ...SBOX, height: SBOX.height + GROWN };
+  const GEND = GBOX.x + GBOX.width - (edges[ON]!.flat_ends![1]! * GBOX.height) / edges[ON]!.size[1]!;
+  /** On the grown plate: a seated word the rule pushes, its letters from `from`, over two short lines with no picture, the second `GROWN` under the first. */
+  const grownAt = (from: number) => {
+    const top = GBOX.y + BODY;
+    const [first, second] = [top + BODY + BODY, top + BODY + BODY + GROWN];
+    const upper = word('ABC', top, top + BODY, 0, from - 20, LETTERS + 40);
+    const lines = [word('DEF', first, first + BODY, 0, GBOX.x + GBOX.width / 2 - SHORT / 2 - 20, SHORT + 40), word('GHI', second, second + BODY, 0, GBOX.x + GBOX.width / 2 - SHORT / 2 - 20, SHORT + 40)];
+    const ground = [RULE, GBOX.y, Math.floor(GEND), GBOX.y + GBOX.height - 1];
+    const whole = { x: GBOX.x, width: GBOX.width };
+    return [
+      piece(ON, GBOX),
+      { item: { ...upper.item, rect: { ...upper.item.rect, ...whole }, icon: { piece: { part: ITS_ICON }, h: 20, gap: 10, side: 'left', alpha: 1 } }, ink: { ...upper.ink, face: ground, icon: [laid.seat.x, laid.seat.x + laid.seat.width] } },
+      ...lines.map((line) => ({ item: { ...line.item, rect: { ...line.item.rect, ...whole } }, ink: { ...line.ink, face: ground } })),
+    ];
+  };
+
+  it('on a plate grown for a second line under its word the seat is that of the plate without the line: the word in the middle of the room between that rule\'s gap and the end of the grown plate\'s face is right, in the seat\'s place', () => {
+    expect(seatIn(GBOX, { part: SEAT_PART, row: SEAT_ROW, seat: SEAT } as unknown as SeatOf, HAIR_PX, SBOX.height).from).toBeCloseTo(laid.from, 6);
+    expect(seatIn(GBOX, { part: SEAT_PART, row: SEAT_ROW, seat: SEAT } as unknown as SeatOf, HAIR_PX).from - laid.from).toBeGreaterThan(OFF);
+    expect(verdictOf(grownAt((laid.from + GEND) / 2 - LETTERS / 2), 'ABC')).toEqual([[true, false, 0, 'seat']]);
+  }, LIMIT_MS);
+
   it('a seated word clear of the gap over a line that is clear of it too has no such place', () => {
     const rows = rowsOf(pairAt(SBOX.x + SBOX.width / 2, SHORT)).rows.filter((r) => r.text === 'ABC') as (Row & { places: Record<string, number> })[];
     expect(rows.map((r) => [r.judgedAcross, 'seat' in r.places, 'face' in r.places])).toEqual([[true, false, true]]);

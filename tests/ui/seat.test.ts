@@ -24,7 +24,7 @@ import type { Beside, Item } from '../../src/ui/compose';
 import { addressOf, lay, readRegister, type KitRegister, type Piece } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
 import edges from '../../src/ui/part-edges.json';
-import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom } from '../../src/ui/seat';
+import { GAP_YIELDS, HAIR_PX, iconIn, lineFrom, seatIn, seatOf, seatTall, wordFrom } from '../../src/ui/seat';
 import { faceEnds, wordInk } from '../../src/ui/strip-words';
 import type { Rect } from '../../src/ui/window-rule';
 
@@ -368,6 +368,67 @@ describe('the seat grows by the plate\'s width, and its rule stands on an edge (
     expect(MORE.rule_edge_thick * low.height * k(low)).toBeLessThan(HAIR_PX);
     const { rule, edge } = seatIn(low, of, HAIR_PX);
     near(edge!.width, rule.width);
+  });
+});
+
+// A PLATE GROWN FOR A FURTHER LINE UNDER ITS WORD (the keeper's row O3220; my ruling as the seat's owner, Dec 11, 2026, 8:23 PM MT): the seat's lengths along the
+// plate are reckoned from the plate's height less what the lines beyond the first under its word add. Held on the carried files and on plates made from them in
+// tests/ui/seat-grown-plate.test.ts and tests/ui/seat-moments.test.ts; here the sums themselves, on made boxes.
+describe('the seat on a plate grown for a further line under its word (O3220)', () => {
+  const of = seatOf(MADE)!;
+  /** A plate of a word and one line, and the same plate grown by `MORE_PX` for a second line under the first. */
+  const MORE_PX = 30;
+  const ONE: Rect = { x: 100, y: 60, width: 400, height: 80 };
+  const TWO: Rect = { ...ONE, height: ONE.height + MORE_PX };
+  const word: Rect = { x: ONE.x, y: ONE.y + 10, width: ONE.width, height: 30 };
+  const first: Rect = { x: ONE.x, y: ONE.y + 44, width: ONE.width, height: 26 };
+  const second: Rect = { ...first, y: first.y + MORE_PX };
+
+  it('a plate of a word alone, or of a word and one line, is reckoned from its own height', () => {
+    expect(seatTall(ONE, word, [])).toBe(ONE.height);
+    expect(seatTall(ONE, word, [first])).toBe(ONE.height);
+  });
+
+  it('a plate with two lines under its word is reckoned from its height less what the second adds: from the foot of the first line to the foot of the last', () => {
+    expect(seatTall(TWO, word, [first, second])).toBe(ONE.height);
+    expect(seatTall(TWO, word, [second, first])).toBe(ONE.height);
+  });
+
+  it('a line that stands over the word (its middle above the word\'s foot) is no line under it', () => {
+    const over: Rect = { ...first, y: word.y - first.height };
+    expect(seatTall(TWO, word, [over, first])).toBe(TWO.height);
+  });
+
+  it('lines that would leave nothing of the plate leave it its own height', () => {
+    const far: Rect = { ...first, y: first.y + TWO.height };
+    expect(seatTall(TWO, word, [first, far])).toBe(TWO.height);
+  });
+
+  it('reckoned from that height, the socket, the rule\'s place and thickness and where the word may start are those of the plate without the line', () => {
+    const [was, now] = [seatIn(ONE, of, HAIR_PX), seatIn(TWO, of, HAIR_PX, seatTall(TWO, word, [first, second]))];
+    near(now.seat.x, was.seat.x, 'socket x');
+    near(now.seat.width, was.seat.width, 'socket width');
+    near(now.seat.height, was.seat.height, 'socket height');
+    near(now.rule.x, was.rule.x, 'rule x');
+    near(now.rule.width, was.rule.width, 'rule thick');
+    near(now.from, was.from, 'from');
+  });
+
+  it('the socket and the rule stay on the GROWN plate\'s middle line, and the rule is as tall as its share of the grown plate: it parts every line of it', () => {
+    const now = seatIn(TWO, of, HAIR_PX, ONE.height);
+    near(mid(now.seat).y, mid(TWO).y);
+    near(mid(now.rule).y, mid(TWO).y);
+    near(now.rule.height, WORD.rule_tall * TWO.height);
+  });
+
+  it('told no height, the seat is reckoned from the plate\'s own, as it was', () => {
+    expect(seatIn(TWO, of, HAIR_PX)).toEqual(seatIn(TWO, of, HAIR_PX, TWO.height));
+    expect(seatIn(TWO, of, HAIR_PX).from).toBeGreaterThan(seatIn(TWO, of, HAIR_PX, ONE.height).from);
+  });
+
+  it('the gap after the rule yields a part of itself and never the half or more that would leave the word nearer the rule than the gap\'s far end', () => {
+    expect(GAP_YIELDS).toBeGreaterThan(0);
+    expect(GAP_YIELDS).toBeLessThanOrEqual(1 / 2);
   });
 });
 

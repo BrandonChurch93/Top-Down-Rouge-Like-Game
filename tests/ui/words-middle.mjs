@@ -432,7 +432,14 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       // rule pushes, is judged as any word beside its picture.
       const st = !block && ws.length === 1 ? ws[0][1] : null;
       if (st !== null && seat !== undefined && st.icon && (st.icon.alpha ?? 1) > 0 && (st.icon.side ?? 'left') === 'left' && seat.icons.includes(st.icon.piece?.part) && c.piece && seat.on.includes(c.piece.part)) {
-        const along = cr.height * Math.max(1, seat.across_least !== undefined ? (seat.across_least * cr.width) / (seat.across * cr.height) : 1);
+        // A PLATE GROWN FOR A FURTHER LINE UNDER ITS WORD (src/ui/seat.ts `seatTall`; the keeper's row O3220): the seat's lengths along the plate are reckoned from the
+        // plate's height less what the lines beyond the first under its word add (from the foot of the first such line to the foot of the last), so the rule and
+        // its gap stand where they stand on the same plate without those lines. A line is one of the plate's words with no picture whose middle lies at or under
+        // the seated word's foot.
+        const feet = groups.flatMap((g) => g.words.map(([, t]) => t)).filter((t) => t !== st && !t.icon && t.rect.y + t.rect.height / HALF >= st.rect.y + st.rect.height).map((t) => t.rect.y + t.rect.height).sort((a, b) => a - b);
+        const less = feet.length > 1 && cr.height - (feet[feet.length - 1] - feet[0]) > 0 ? feet[feet.length - 1] - feet[0] : 0;
+        const tall = cr.height - less;
+        const along = tall * Math.max(1, seat.across_least !== undefined ? (seat.across_least * cr.width) / (seat.across * tall) : 1);
         const after = cr.x + seat.rule_in * along + Math.max(seat.rule_thick * along, RULE_HAIR_PX) / HALF + seat.gap * along;
         // THE LINES OF A SEATED PLATE ARE MOVED TOGETHER (src/ui/seat.ts `lineFrom`, src/ui/paint.ts `stackOn`): a seated word its own room lays clear of the gap, on a
         // plate with a line that has no picture, set in the middle, whose own room would lay ITS ink before the gap (the line under the word, the wider of the two),
