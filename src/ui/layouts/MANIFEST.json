@@ -3733,6 +3733,54 @@
    "sha256": "7f07079488148a0c540ca93bb41b8c5f5aab1a3333b78b938a53808e447d0534",
    "bytes": 23438
   },
+  "defeat/defeat_lord_ring_computer.json": {
+   "sha256": "fae52c1e6bf5a389795e4e52bb865d1d3ed6afe52d9d00a5fa779bde1be6527d",
+   "bytes": 24648
+  },
+  "defeat/defeat_lord_ring_computer_t125.json": {
+   "sha256": "f0bc61e684db5d19885bdbea018b00aafc26727aabc05e0f9a2872455d51d3fa",
+   "bytes": 26573
+  },
+  "defeat/defeat_lord_ring_computer_t150.json": {
+   "sha256": "bf870e735a47f0ceed4f45c68a4de6f6bed4b1af1bd1daeafdead9bd3938a4f7",
+   "bytes": 26571
+  },
+  "defeat/defeat_lord_ring_ipad.json": {
+   "sha256": "7676271f2a21b6688418d3f3424725c0a41a85ddcd303485fc98577bff42a8a0",
+   "bytes": 24578
+  },
+  "defeat/defeat_lord_ring_ipad_t125.json": {
+   "sha256": "cfcd99d8de7243c024b885f2bedf18a5598736ec1c69ccb9cb32fc23d8bf2456",
+   "bytes": 25267
+  },
+  "defeat/defeat_lord_ring_ipad_t150.json": {
+   "sha256": "34a475795490cb7cfbb36403c0f728ea7d03614516cbc6bb70972766ea6da43e",
+   "bytes": 26521
+  },
+  "defeat/defeat_lord_ring_upright_phone.json": {
+   "sha256": "a0fd7e0071fefc94ded0a0ab3d4f0a26b995e91cb6afd4dbba41bab2aae29488",
+   "bytes": 26389
+  },
+  "defeat/defeat_lord_ring_upright_phone_t125.json": {
+   "sha256": "c2c54ab44c5d7e958f3da883f252d08f284540dd1e926de4cfc3a371ea4c7b26",
+   "bytes": 26545
+  },
+  "defeat/defeat_lord_ring_upright_phone_t150.json": {
+   "sha256": "1363275120b1ecbbd6bc88330fb6bb24b1dabca977ce67801afaa86b1a25b3df",
+   "bytes": 27287
+  },
+  "defeat/defeat_lord_ring_sideways_phone.json": {
+   "sha256": "964ef6ba88d7b10a1c630237ee08b92d633ba006acc3a48add7deb8a081df5bd",
+   "bytes": 27223
+  },
+  "defeat/defeat_lord_ring_sideways_phone_t125.json": {
+   "sha256": "5d35c1a0168ac099a62e5b97bc9ff99726384a31c6bae517902d703c4fe880ee",
+   "bytes": 27227
+  },
+  "defeat/defeat_lord_ring_sideways_phone_t150.json": {
+   "sha256": "1e4c659db6fa47110d82b179de5a42ed3b44636db8644b20f99e1cd5404d5f4c",
+   "bytes": 27818
+  },
   "defeat/defeat_weapon_revealed_computer.json": {
    "sha256": "4f2d2b33653c59b56f913c277400eaa29937435ac3aa87479e11979998965fed",
    "bytes": 24420
@@ -11819,6 +11867,126 @@
   "defeat/other_tab_defeat_boss_ring_not_approved_sideways_phone_t150.json": {
    "sha256": "4b9ef9c491b8758693ad13920e077d385f0041ab9e9601c97b3710cfb24a19db",
    "bytes": 24671,
+   "notApproved": true
+  },
+  "defeat/cannot_save_defeat_lord_ring_not_approved_computer.json": {
+   "sha256": "f1dfd144244be489695780f771599e3d06f2daa5ec947aeacd28af9fd6dc035b",
+   "bytes": 27686,
+   "notApproved": true
+  },
+  "defeat/cannot_save_defeat_lord_ring_not_approved_computer_t125.json": {
+   "sha256": "5180fca3419f75480022a606175938fa5d9163edb7f849681546932433840cf3",
+   "bytes": 27692,
+   "notApproved": true
+  },
+  "defeat/cannot_save_defeat_lord_ring_not_approved_computer_t150.json": {
+   "sha256": "c6cf330a7b1ee0852ee410f87ed58c40867ec191bd1bb62093c7e3086a71ce34",
+   "bytes": 28384,
+   "notApproved": true
+  },
+  "defeat/cannot_save_defeat_lord_ring_not_approved_ipad.json": {
+   "sha256": "0c72bbc9885962ce7d57d11c908e592833299414857dfe20e9474527ae491c99",
+   "bytes": 27612,
+   "notApproved": true
+  },
+  "defeat/cannot_save_defeat_lord_ring_not_approved_ipad_t125.json": {
+   "sha256": "887a533cd6bbc50f5b25121f616ac2cef63c18f477d7bb34f2f2d6ebcd8552d2",
+   "bytes": 28290,
+   "notApproved": true
+  },
+  "defeat/cannot_save_defeat_lord_ring_not_approved_ipad_t150.json": {
+   "sha256": "c77cb019581e0e58394febfbfa5d3f35ea10215247dd52d92e8af60d5252eb9f",
+   "bytes": 28391,
+   "notApproved": true
+  },
+  "defeat/cannot_save_defeat_lord_ring_not_approved_upright_phone.json": {
+   "sha256": "74587833819e4fc962003608e7236676c4c307e78e75ad1479238cfc3f32bffc",
+   "bytes": 27501,
+   "notApproved": true
+  },
+  "defeat/cannot_save_defeat_lord_ring_not_approved_upright_phone_t125.json": {
+   "sha256": "be1900de75d89394a0262c47b911324015d3da842d7bc21f94a156184639812e",
+   "bytes": 28400,
+   "notApproved": true
+  },
+  "defeat/cannot_save_defeat_lord_ring_not_approved_upright_phone_t150.json": {
+   "sha256": "795a39b1c01f78bfe3c4ff886a4d83f9ca7e5d64a191e33e4bd3e322ab7d7ac0",
+   "bytes": 28398,
+   "notApproved": true
+  },
+  "defeat/cannot_save_defeat_lord_ring_not_approved_sideways_phone.json": {
+   "sha256": "345761a5da599a9af5f4e682bec84406cddf6e911063c9bd40977fe0d41c2b2b",
+   "bytes": 28755,
+   "notApproved": true
+  },
+  "defeat/cannot_save_defeat_lord_ring_not_approved_sideways_phone_t125.json": {
+   "sha256": "ad7f4882586549c754e4e61fadfbcd3eaff9173ee16d7d6f55df4b801e0e2564",
+   "bytes": 28805,
+   "notApproved": true
+  },
+  "defeat/cannot_save_defeat_lord_ring_not_approved_sideways_phone_t150.json": {
+   "sha256": "7650d6eef35103bf0fbb9f8cb2200246e114bb80ef622b36f2aa96f56774020c",
+   "bytes": 28674,
+   "notApproved": true
+  },
+  "defeat/other_tab_defeat_lord_ring_not_approved_computer.json": {
+   "sha256": "971f6f82798806e27144efeb81c2e4d5648cf5d6dcc4b433e32f6dc54f4ae76a",
+   "bytes": 27382,
+   "notApproved": true
+  },
+  "defeat/other_tab_defeat_lord_ring_not_approved_computer_t125.json": {
+   "sha256": "497effa7d4b21e66470ca4d26a0284d734856c5cdf9be7b1c824e0f8b1b2c562",
+   "bytes": 27388,
+   "notApproved": true
+  },
+  "defeat/other_tab_defeat_lord_ring_not_approved_computer_t150.json": {
+   "sha256": "3970665c472ea24a0b15afc5f7c3ceafa08ec14ca34f1ac946bcc6f831c55542",
+   "bytes": 28080,
+   "notApproved": true
+  },
+  "defeat/other_tab_defeat_lord_ring_not_approved_ipad.json": {
+   "sha256": "a673c44a35f538b59309b3014a5877fe484e487e1d06a556120842b57740859d",
+   "bytes": 27310,
+   "notApproved": true
+  },
+  "defeat/other_tab_defeat_lord_ring_not_approved_ipad_t125.json": {
+   "sha256": "abbf2f66e90926c566a405b4a98e4c98f16d60f071f3839ecf4cdcb0a649368f",
+   "bytes": 27988,
+   "notApproved": true
+  },
+  "defeat/other_tab_defeat_lord_ring_not_approved_ipad_t150.json": {
+   "sha256": "7e05c53258917d3274f939c842b6f9b511743e18790f89b75f5f626af49987f0",
+   "bytes": 28089,
+   "notApproved": true
+  },
+  "defeat/other_tab_defeat_lord_ring_not_approved_upright_phone.json": {
+   "sha256": "5741aab00007d313b2a5e26108d2cb971a260aca0f6968be3c67f28a3b747ae8",
+   "bytes": 27199,
+   "notApproved": true
+  },
+  "defeat/other_tab_defeat_lord_ring_not_approved_upright_phone_t125.json": {
+   "sha256": "ecf980399c0cb7e6c692d75b10bb47d657dbfb1e6d2534052fb9f234c049cd7d",
+   "bytes": 28098,
+   "notApproved": true
+  },
+  "defeat/other_tab_defeat_lord_ring_not_approved_upright_phone_t150.json": {
+   "sha256": "070a51c0f2e759efb433e3c1c68a44d2ebeee2e93557d7a5abe228305b700486",
+   "bytes": 28095,
+   "notApproved": true
+  },
+  "defeat/other_tab_defeat_lord_ring_not_approved_sideways_phone.json": {
+   "sha256": "32f95ef1630e331c0705f49a774ef43029ac260dd096357915a79ff1b63b0d30",
+   "bytes": 28453,
+   "notApproved": true
+  },
+  "defeat/other_tab_defeat_lord_ring_not_approved_sideways_phone_t125.json": {
+   "sha256": "e9f91703efa28cbd50482c5d122d43e0ee94c8857dc14c7cf962ec98bd7145dc",
+   "bytes": 28503,
+   "notApproved": true
+  },
+  "defeat/other_tab_defeat_lord_ring_not_approved_sideways_phone_t150.json": {
+   "sha256": "eadc4e175a01d0c6c0184d1580e62421350ef70106eb502fe0013c38121ff109",
+   "bytes": 28372,
    "notApproved": true
   },
   "defeat/cannot_save_defeat_weapon_revealed_not_approved_computer.json": {

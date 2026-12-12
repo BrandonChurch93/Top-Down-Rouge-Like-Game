@@ -118,6 +118,7 @@
     "defeat": [
       "defeat_standard",
       "defeat_boss_ring",
+      "defeat_lord_ring",
       "defeat_weapon_revealed"
     ]
   },
@@ -278,6 +279,8 @@
       "other_tab_defeat_standard_not_approved",
       "cannot_save_defeat_boss_ring_not_approved",
       "other_tab_defeat_boss_ring_not_approved",
+      "cannot_save_defeat_lord_ring_not_approved",
+      "other_tab_defeat_lord_ring_not_approved",
       "cannot_save_defeat_weapon_revealed_not_approved",
       "other_tab_defeat_weapon_revealed_not_approved",
       "defeat_deed_lines_not_approved",
