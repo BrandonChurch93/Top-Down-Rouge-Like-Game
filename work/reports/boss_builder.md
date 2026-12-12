@@ -1,5 +1,53 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 167: THE GIANTS' POUNCE CHAIN SAYS ITS OWN TWO SOUNDS ONCE A CHAIN (THE DATA'S ROW O3281, B344 AND B441). NO MOVER
+
+WRITTEN 11:45 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-pounce-sounds, this
+report's commit, ONE commit over the join 934c6dc112d3a73a8fd73377ff03f9f7484dac8c, whose two parents are my
+e197b45bd420e5b0e33fcf415914881b50ff7a6b (J 166, agent/boss_builder-twin-sounds) and the data's builder's
+631d65067c5220e3d878e729f7106ef62ef5fbe7 (agent/pipeline_builder-o3281-pants, his row O3281, two commits over
+his b91899e5). The join clashed nowhere (the merge-tree read gave the tree 50c2c949 the join holds). Never
+rebased, never forced. By rule 24, said to the lead at 11:34 PM; his bb92 did not say wait.
+
+THE ASK (the data's builder, 11:33 PM): his head pairs the gloam hound's snarl of the Chain (cues.tsv B344,
+"tell of G2 Pounce Chain, first lane") with the moment `enemy_la7_giant_gloam_hound|B344`, and the family's
+three pants (B441, "tell of G2 Pounce Chain") with `<body>|B441` for five giants (the gargoyle hound of Land
+1, the dire wolf of Land 2, the jackal raider of Land 4, the snow stalker of Land 5, the gloam hound of Land
+7). No file of the rules said either moment, so his head stood red 1 of 133 in `tests/sound/owed.test.ts`.
+
+THE CURE, one line of `src/sim/boss/index.ts`: `sayMoment(ctx, boss, 'B344', 'B441')` in `startTell`, case
+'pounce', after the way-out check has passed and before `startLunges` (a Chain that is turned to the plain
+attack says neither). `sayMoment` says a moment only for a body the data keys it to.
+
+MY PICK, AS A WORKING PICK (rule 24): the line stands in the Pounce Chain's own case and NOT in `startLunges`,
+which tells a Cut-in, a Ram and a Wallbreaker too. The two rows name the Pounce Chain; B344's row names the
+inherited Cut-in as a PROPOSAL only, and Land 7's test says of it "not asked there". THE UNDO: move the one
+line into `startLunges` (or add `'cutin'` beside it) if the lead rules the Cut-in says them too.
+
+MEASURED, each run alone and niced, on the sparse list of 11 lines (md5 4b213b9f453cd5e726ddcdc5e7538950):
+- Land 7's `tests/lands/la7/pounce-tell-sounds.test.ts` of c0f4c13f2617c23697e87004cb56663b81a241f6 (laid by
+  git restore, blob 0a88ce48, taken out again, in no commit of mine): RED 2 of 6 on the join (both (C) tests:
+  B344 and B441 asked on the tick the first lane of every Chain is told); 6 of 6 with the line.
+- Floor reader 5's `tests/lands/la1/pounce-tell-pants.test.ts` of ced8ce3645cfcd0d4ba0c2e702d3de17c05895c3
+  (the same road, blob bacc807c, in no commit of mine): RED 2 of 6 on the join; with the line 5 of 6, the pants
+  (B441) green in (C) and (D). STILL RED, NOT MINE TO CURE HERE: (D) the snarl `hound_snarl` (B069) once a
+  Chain. The data pairs B069 with the beat of every lane's tell; "once a Chain" for it is the core math
+  builder's marked pick and waits for the lead's word (the data's builder: red there by design).
+- `tests/sound/owed.test.ts` with 19 files of the head's own that name the Pounce Chain, `startLunges`, B344
+  or B441 (tests/sim/boss, tests/lands, tests/bots, tests/data, tests/sim/enemies): 19 files passed, 1 failed;
+  735 passed, 1 failed, 33 skipped, 2 todo. The one red is `owed.test.ts` "no line outside the owed list is
+  silent", on ONE line alone: `LA7 Briar Boggart: B283`, the core math builder's, as on J 166's head. The nine
+  lines of the data's head are gone.
+- `npx tsc --noEmit -p .`: exit 0, no line. `node tools/skips.mjs --check`: PASS. The lowest free disk: 2,390 MB.
+
+NO MOVER, BY READING, NOT BY A STORED RIDE: `sayMoment` emits an event and nothing else; it writes no state and
+draws no number. On main's data neither moment is keyed, so nothing is said. On this head `node
+tools/replay.mjs` refuses every stored ride (another data set: the data's and the landing's, recorded once on
+the new set by the lead's bb92). J 166 measured the same sender on a stored ride with a stand-in: same hashes
+with and without.
+
+FILES OF ANOTHER HAND IN THIS COMMIT: none. `src/sim/boss/index.ts` and this report are mine.
+
 ## J 166: THE TWO TELLS OF THE BRIAR BOGGART'S TWIN CHARGE EACH SOUND THEIR OWN (LAND 7's RED 13eb854e). NO MOVER
 
 WRITTEN 11:17 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-twin-sounds, this

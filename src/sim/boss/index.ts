@@ -2679,6 +2679,12 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // PICK (LR29 names a mark that leaves no way out, and no line a first lane that the wall or a solid
       // leaves no run of): the same, the plain attack in its place.
       if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(p, l)))) return startTell(state, ctx, fight, boss, plainOf(own));
+      // The Chain's own sounds, once a Chain, where its first lane is told (game-plan/sound/cues.tsv, B344:
+      // "tell of G2 Pounce Chain, first lane"; B441, the family's three pants: "tell of G2 Pounce Chain"): each
+      // is said for a body the data keys it to, for no other.
+      // PICK: here and not in startLunges, which tells a Cut-in, a Ram and a Wallbreaker too: the rows name
+      // the Pounce Chain, and B344's row names the inherited Cut-in as a PROPOSAL only.
+      sayMoment(ctx, boss, 'B344', 'B441');
       return startLunges(state, ctx, fight, boss, p, l, tellS, WAY_A);
     }
     case 'wallbreaker': {
