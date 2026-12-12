@@ -95,7 +95,6 @@ const gapUnder = (was: LayoutElement, at: number): number => { const next = unde
 const lastFoot = (was: LayoutElement): number => Math.max(foot(nameIn(was)), ...underName(was).map(foot));
 /** By how much the name's room of a card stands taller than the file's. */
 const roomGrown = (c: { card: LayoutElement; was: LayoutElement }): number => nameIn(c.card).box![H]! - nameIn(c.was).box![H]!;
-/** The words and pictures a card shows under its name, each with the file's own: in the file's order. */
 /**
  * Where a thing stands down its card: the top of a word or a picture; of a hair line, the middle of the line, which
  * is the middle of the paint of the kit's rule the binder lays in its place (src/ui/plain-rule.ts `layPlainRule`).
@@ -107,9 +106,17 @@ function standUnder(c: { card: LayoutElement; was: LayoutElement }): { now: Layo
   // A card names its two hair lines alike: each of the file's is met by the first of the name not yet taken.
   return underName(c.was).map((old) => { const at = left.findIndex((el) => el.name === old.name); return { old, now: at < 0 ? undefined : left.splice(at, 1)[0] }; }).filter((p): p is { now: LayoutElement; old: LayoutElement } => p.now !== undefined && p.now.hidden !== true && p.now.box !== undefined);
 }
+/** The words and pictures a card shows under its name, each with the file's own: in the file's order. */
 function shownUnder(c: { card: LayoutElement; was: LayoutElement }): { now: LayoutElement; old: LayoutElement }[] {
   return underName(c.was).filter(asked).map((old) => ({ old, now: kids(c.card).find((el) => el.name === old.name) })).filter((p): p is { now: LayoutElement; old: LayoutElement } => p.now !== undefined && p.now.hidden !== true && p.now.box !== undefined);
 }
+/**
+ * A line under the name stands in a room taller than the file's: ROW O3292 gives every line of a card the room of
+ * its own lines as the name has it, and tests/ui/binders/choice-line-room.test.ts holds those cards (no word on
+ * another, each inside its card, no room under its own lines). The two clauses below that ask the file's own
+ * heights under the name are asked of the cards where the name alone is given room, or no word at all.
+ */
+const lineGrown = (c: { card: LayoutElement; was: LayoutElement }): boolean => shownUnder(c).some(({ now, old }) => now.box![H]! > old.box![H]! + HAIR);
 
 describe('O2912: the name of a card of a change takes the lines its own words tell', () => {
   it('the looks are read: every carried file of the screen, for every change first and second', () => {
@@ -163,10 +170,12 @@ describe('O2912: the name of a card of a change takes the lines its own words te
     expect(wrong.slice(0, SAID), `${wrong.length} faults of the cards' places`).toEqual([]);
   }, READS_FILES_MS);
 
-  it('a card whose name is given no room stands as its file lays it: its box and the boxes of all it holds', () => {
+  it('a look where no word of a card is given room stands as its file lays it: every card\'s box and the boxes of all it holds', () => {
     const wrong: string[] = [];
+    let seen = 0;
     for (const look of looks) {
-      if (cardsOf(look).some((c) => roomGrown(c) > HAIR)) continue;
+      if (cardsOf(look).some((c) => roomGrown(c) > HAIR || lineGrown(c))) continue;
+      seen += 1;
       for (const { card, was } of cardsOf(look)) {
         const [now, then] = [[...each([card])], [...each([was])]];
         // The binder lays a light behind a picture: the things the file itself holds are found by their names.
@@ -180,7 +189,8 @@ describe('O2912: the name of a card of a change takes the lines its own words te
         if (Math.abs(card.box![Y]! - was.box![Y]!) > HAIR || Math.abs(card.box![H]! - was.box![H]!) > HAIR) wrong.push(`${look.at}: "${card.name}" stands at ${card.box![Y]}, ${card.box![H]} high; the file's ${was.box![Y]}, ${was.box![H]}`);
       }
     }
-    expect(wrong.slice(0, SAID), `${wrong.length} things moved in a look where no name needs room`).toEqual([]);
+    expect(seen, 'some look gives no word room').toBeGreaterThan(0);
+    expect(wrong.slice(0, SAID), `${wrong.length} things moved in ${seen} looks where no word needs room`).toEqual([]);
   }, READS_FILES_MS);
 
   it('in a card whose name is given room, the name and the badge begin where they stood, and what has no words and stands in the middle of the card\'s height stands in the middle still', () => {
@@ -210,11 +220,13 @@ describe('O2912: the name of a card of a change takes the lines its own words te
     expect(wrong.slice(0, SAID), `${wrong.length} faults inside the cards whose name is given room`).toEqual([]);
   }, READS_FILES_MS);
 
-  it('what a card shows under its name keeps its order and comes down only: no nearer to the name, to the thing over it or to the card\'s foot than the file lays it', () => {
+  it('where the name alone is given room, what a card shows under it keeps its order and comes down only: no nearer to the name, to the thing over it or to the card\'s foot than the file lays it', () => {
     const wrong: string[] = [];
+    let seen = 0;
     for (const look of looks) for (const c of cardsOf(look)) {
       const by = roomGrown(c);
-      if (by <= HAIR) continue;
+      if (by <= HAIR || lineGrown(c)) continue;
+      seen += 1;
       const { card, was } = c;
       const parts = shownUnder(c);
       let over = { now: foot(nameIn(card)), old: foot(nameIn(was)), moved: by, name: 'the name' };
@@ -230,7 +242,8 @@ describe('O2912: the name of a card of a change takes the lines its own words te
       const margin = was.box![H]! - lastFoot(was);
       if (card.box![H]! - over.now < margin - HAIR) wrong.push(`${look.at}: the last thing of "${card.name}" ends ${card.box![H]! - over.now} over the card's foot; the file leaves ${margin}`);
     }
-    expect(wrong.slice(0, SAID), `${wrong.length} faults under the names given room`).toEqual([]);
+    expect(seen, 'some card gives its name alone room').toBeGreaterThan(0);
+    expect(wrong.slice(0, SAID), `${wrong.length} faults under the names given room, of ${seen} cards`).toEqual([]);
   }, READS_FILES_MS);
 
   it('the room is taken where the card has it free (where a thing the binder took off stood, and at its foot): a thing comes down only when pushed, and a row of cards grows only by what its neediest card lacks', () => {
