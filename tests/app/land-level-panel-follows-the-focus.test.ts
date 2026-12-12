@@ -20,7 +20,9 @@
 //       the panel tells), and the ring comes to more seals than one;
 //   (2) the ring moved from a seal to a control that is no seal (START, Back): the level is still the level last
 //       in focus.
-//   AS IT STANDS (passes today, it says the rig reads the view): a Confirm on a seal picks its level.
+//   AS IT STANDS (passes today and after the cure: "Tap and click pick as today"): a tap on a seal picks its
+//   level. Until Dec 11, 2026, 8:45 PM MT this case pressed Confirm on the seal; under the ruling Confirm does
+//   the seal's deed (SCREENS-menus.md l.581), so that case would have fallen with the cure.
 //
 // NOT HELD HERE: what Confirm does on a seal in focus under the ruling (its deed, SCREENS-menus.md l.580 on);
 // the mouse's hover ("Hover is not ruled"); tap and click; the words of the panel as drawn; the built page.
@@ -48,7 +50,6 @@ import { composed, makeCore, WINDOW_NAMES } from './helpers';
 const TEST_MS = RIDES_LOOP_MS;
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const LAND = 'land_view';
-const CONFIRM = 'Enter';
 const AT_REST = [0, 0, 0, 0];
 const padOf = (down: readonly number[] = []): PadLike =>
   ({ connected: true, axes: [...AT_REST], buttons: Array.from({ length: Math.max(...Object.values(PAD)) + 1 }, (_, i) => ({ pressed: down.includes(i) })) });
@@ -89,7 +90,7 @@ function inLand(window: string) {
     'the D-pad': [() => button(PAD.right), () => button(PAD.down), () => button(PAD.left), () => button(PAD.up)],
   };
   const view = (): LandView => core.view() as LandView;
-  return { core, key, on, steps, view, controls };
+  return { core, on, steps, view, controls };
 }
 
 describe('the Land view: the level in focus is the level picked', () => {
@@ -100,14 +101,12 @@ describe('the Land view: the level in focus is the level picked', () => {
     expect(LEVELS.some((n) => !isOpenLevel(land.view(), n)), 'a locked level').toBe(true);
   });
   for (const window of WINDOWS) {
-    it(`${window}: as it stands, a Confirm on a seal picks its level`, { timeout: TEST_MS }, () => {
+    it(`${window}: as it stands, a tap on a seal picks its level`, { timeout: TEST_MS }, () => {
       const land = inLand(window);
       const other = LEVELS.find((n) => n !== land.view().level && land.controls().some((c) => c.id === sealControl(n)));
       expect(other, 'a level that is not the picked one').toBeDefined();
-      for (const step of land.steps['the arrows']) for (let i = 0; i <= land.controls().length && land.on() !== sealControl(other!); i += 1) step();
-      expect(land.on(), 'the ring reaches its seal by the arrows').toBe(sealControl(other!));
-      land.key(CONFIRM);
-      expect(land.view().level, 'the level picked after Confirm').toBe(other);
+      expect(land.core.act(sealControl(other!)), 'the tap answers').toBe('screen');
+      expect(land.view().level, 'the level picked after the tap').toBe(other);
     });
     for (const by of DEVICES) {
       it(`${window}, ${by}: (1) wherever the ring stands on a seal, that level is picked`, { timeout: TEST_MS }, () => {
