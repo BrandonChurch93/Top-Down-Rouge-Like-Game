@@ -26,13 +26,16 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
+// THE PLACE OF A HIT (l.115 "A hit on that side"): the seam `hit` is told the hit itself (beat.ts, BeatSeams.hit),
+// and the side is read from the place the blow comes from, by the contract's word (hits.ts, hitOrigin).
+//
 // WAITS:
-// - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
 // - The Owl's 2 L deadfall log as a solid (`owl.drop.obstacle_length_L`, l.109): the kit's block and the
 //   contract's solids (skylord.ts, WAITS FOR CONTRACT 3); a log is not counted in the front wedge here.
 import { TAU } from '../../core/math';
 import { kitCardNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
+import { hitOrigin } from '../contract/index';
 import type { BossFight, Enemy, Json } from '../contract/index';
 import { sayMoment } from './beats';
 import { rad } from './kit';
@@ -162,13 +165,19 @@ export function bareWingVolley(): Signature<SkylordSeams> {
       /**
        * Can do (l.115): a hit on the stripped side in the window after the quills finish drops it open for
        * `owl.feather.open_s` from that hit, in place of what is left of the perch. Once a volley.
-       * PICK (l.115 "A hit on that side"; the role is told a hit's damage and not its place, WAITS): a hit
-       * is on that side when the rider is on that side of the facing line as it lands; on the line, the left.
+       * "A hit on that side" (l.115): the side of the facing line the blow comes from, by the contract's word
+       * for the place of the hit the seam is told (hits.ts, hitOrigin; the keeper's row O2432). Where the
+       * frame hands no hit, and for a hit that says neither a place nor a kind, that is where the rider is.
+       * PICK (LA2-blackwood-weald.md l.115 "A hit on that side" names no reading of a blow that comes from
+       * the facing line itself): the left, as the card's own word for the wing that is stripped.
+       * PICK (LA2-blackwood-weald.md l.115 names a side for the hit, and no reading of a strike with no place
+       * on the ground, a bolt from the sky): it is on no side and earns nothing. To undo: one line here.
        */
-      hit(state, ctx, fight, body, _dealt, now) {
+      hit(state, ctx, fight, body, _dealt, now, blow) {
         if (!now || now.name !== BARE_WING_VOLLEY || now.phase !== 'recovery') return null;
         const own = volleyOwn(fight);
-        if (own.stripped === 0 || sideOf(body, own.face, state.rider.pos) !== own.stripped) return null;
+        const from = blow ? hitOrigin(state, blow) : state.rider.pos;
+        if (own.stripped === 0 || from === null || sideOf(body, own.face, from) !== own.stripped) return null;
         own.stripped = 0;
         return { openS: ctx.data.number('owl.feather.open_s'), coins: 0, skip: 0, slowTo: null };
       },

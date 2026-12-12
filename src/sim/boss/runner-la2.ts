@@ -45,8 +45,8 @@
 // from the tick its tell ends to its time (runner.ts, `raiseWall`), so the rings are among the solids this
 // signature reads (`solidsOf`, in `firstHit` and in the gap's clear disk) for as long as they stand.
 //
-// WAITS:
-// - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
+// THE PLACE OF A HIT (l.169): the seam `hit` is told the hit itself (beat.ts, BeatSeams.hit); the hinge is read by
+// where the RIDER is, as its card places him: see the first PICK at `hit`.
 import { firstHit, placeFree, solidsOf, wholeOf } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, Json, State, Tick, Vec } from '../contract/index';
 import { kitCardNumber } from '../../data/index';
@@ -228,7 +228,11 @@ export function brambleCutoff(): Signature<RunnerSeams> {
       /**
        * Can do (l.169): the hinge, hit from the inside flank within `hart.cutoff.range_L` while the wall is
        * live, once a link.
-       * PICK (the role's `hit` tells no place of the blow, WAITS): the blow comes from where the rider is.
+       * PICK (LA2-blackwood-weald.md l.169 "Stay level with the chest on the inside flank and hit the exposed
+       * hinge from within `hart.cutoff.range_L`" places the rider, and names no place of the blow): the
+       * flank, the side and the range are read from where the rider is, whatever the hit's own place; the
+       * seam's last word (beat.ts, BeatSeams.hit) is not read here. To undo: read the contract's hitOrigin
+       * of that word, as skylord-la2.ts does.
        * PICK (l.169 "from within `hart.cutoff.range_L`" names no ends): from the Hart's middle to the rider's.
        * PICK (l.169 "only from the side, not from in front or behind" names no angle): he is at its side
        * when he stands nearer the line across its body than the line it heads along.
