@@ -56,3 +56,30 @@ describe.each(SCRIPTS)('the second ride of $file stands at the tick it asks', ({
     expect(`${late.length} of ${last} ticks missed, the first ${late.slice(0, 5).join(', ')}`).toBe(`0 of ${last} ticks missed, the first `);
   });
 });
+
+// THE STILLS THAT RIDE TICK BY TICK (found by reading, Dec 12, 2026, 2:03 AM MT; no still of theirs was seen wrong):
+// battlement-still.mjs, flash-still.mjs and lord-still.mjs hand the page's rideTo a whole tick over the rate, the same
+// float as above, so a still can stand one step after the tick its loop counts. Tried on every tick of the longer
+// level of the plan (level_length_s, lord_level_length_s, read by name).
+const LONGEST = Math.max(settingNumber('level_length_s'), settingNumber('lord_level_length_s')) * HZ;
+const STILLS: readonly { file: string; asks: RegExp }[] = [
+  { file: 'src/world/bodies/dev/battlement-still.mjs', asks: /window\.bodiesDev\.rideTo\(sec\), (.+)\);/g },
+  { file: 'src/world/bodies/dev/lord-still.mjs', asks: /window\.bodiesDev\.rideTo\(sec\), (.+)\);/g },
+  { file: 'src/world/bodies/dev/flash-still.mjs', asks: /const there = dev\.rideTo\((.+)\);/g },
+];
+
+describe.each(STILLS)('the tick by tick ride of $file stands at the tick it asks', ({ file, asks }) => {
+  const asked = [...readFileSync(resolve(file), 'utf8').matchAll(asks)].map((m) => m[1]!);
+
+  it('the script asks the page for a tick in one place, by the comparison the count below is made by', () => {
+    expect(asked.length).toBe(1);
+    expect(/sim\.state\.clock\.tick >= seconds \* hz/.test(PAGE)).toBe(true);
+  });
+
+  it('for every tick of the longer level, the seconds it asks stop the page at that tick and at no other', () => {
+    const seconds = new Function('tick', 'until', 'hz', `return ${asked[0]!};`) as (tick: number, until: number, hz: number) => number;
+    const late: number[] = [];
+    for (let tick = 1; tick <= LONGEST; tick++) if (stopsAt(seconds(tick, tick, HZ)) !== tick) late.push(tick);
+    expect(`${late.length} of ${LONGEST} ticks missed, the first ${late.slice(0, 5).join(', ')}`).toBe(`0 of ${LONGEST} ticks missed, the first `);
+  });
+});
