@@ -1,3 +1,61 @@
+## THE CLAUSES OF src/sim/weapons/the_wild_hunt.ts l.56 to l.217 HELD BY NO TEST SEEN, EACH HELD NOW (one new test file, no file of src; my pick by rule 24 (6))
+
+Written at 20:44:36 MT, Dec 11, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone; `git hash-object src/sim/weapons/the_wild_hunt.ts` = 6cba3f60fa081ae46fd15d8a98e4561bbf796886 = the blob of d7c35a45).
+
+- THE HEAD: this commit, on agent/weapons-o3162, over d7c35a457ca48be496e6e0d909b50a1c78be1f25 (the clauses of storm_falcons.ts, wb87). It stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c; the main of today, c8fa7029d88c70e47457b27133c6221084672c38, is NOT laid under it (no merge asked of this seat while its disk is short).
+- THE FILE: tests/sim/weapons/the_wild_hunt_clauses.test.ts, new, 18 tests, 491 lines. the_wild_hunt.ts is not touched. `FILE_MS` 120,000; every bed at view 1 by name (`BED_VIEW`, through weaponFixture); every loop is a count of ticks or of a list, or a wait under the helper's bound (`runWhile`); no number of the game typed.
+- THE ROW: none of the keeper's list; my own pick, the next weapon file after storm_falcons.ts.
+- EVERY RESULT BELOW IS ON MY OWN LIST of 6 lines (`git sparse-checkout list`, md5 b9316288d33f9c177afb43134100c8e7), NOT on the common 12 (the prober's word of 7:49 PM).
+
+THE PROBE (STATED: a builder's own probe, /tmp/reads/fr/mut4.py with cuts_wh.py; the_wild_hunt.ts cut by hand one place at a time and put back after each; one test file a vitest call, alone on the seat and niced, df read before each; the prober's words of 7:47 PM, 8:04 PM and 8:38 PM): 123 cuts of l.56 to l.217, 0 refused.
+- Leg wh1, 19:47:27 to 20:03:32, against the_wild_hunt.test.ts, the_wild_hunt_mark.test.ts, the_wild_hunt_facing.test.ts, the_wild_hunt_wall.test.ts, wild_hunt_arrow_way.test.ts: 87 red, 36 green.
+- Leg wh2, 20:06:57 to 20:36:52, the 36 against 17 files more of tests/sim/weapons, one file a call, the next only while the cut was green (stops_shots, launch_values, launch_values_landed, aim_hold_windup, fire_beat, beats_each_line, since_turn_keep, crest_rises_on_shot, hits_before, guard, part_aim, dive_tell, shape_what, shape_hits, contract3, facing_turned, props_beyond_reach): 12 red, 24 green.
+- Leg wh3, 20:41:00 to 20:42:00, the 24 against this file alone: 18 red, 6 green. The 6 are named under AH9.
+- NOT RUN: the_wild_hunt.real.test.ts and made_7e_grid.test.ts against any cut; any cut against a file outside the 23 named. A cut called green here may be red there. UNKNOWN.
+- So of 123: 87 + 12 held by files that stood, 18 held by this file, 6 of the same outcome.
+
+WHAT THE FILE HOLDS, by line of the_wild_hunt.ts (the test's own title names the line; the cut it turns red in brackets):
+- l.59: a lone body inside `aim_reach_nearest_L` whose centre is outside the view and `aim_view_margin_L`: no volley starts (5). l.58: a marked body moved outside the view and its margin, still marked and inside `aim_reach_strongest_L`: every arrow after goes at the body in view (2).
+- l.71: two bodies and one arrow more: the spare goes at the nearest again (11).
+- l.97: a body that leaps a quarter turn aside: each arrow turns by `f_wildhunt_turn_deg_s` of one tick, to that side, on both sides (47). l.95: a body that is gone, or that cannot be struck, still listed: the arrows loosed at it turn no more (41, 42).
+- l.132: two bodies in one stretch of a tick, the older the farther: each arrow hits the nearer first (69).
+- l.136: Quiver's cap is of one body (75) and of one volley (74); a body at its cap is passed over and the body after it in the stretch is hit on that tick (77).
+- l.113, l.114: an arrow that flies across his way forward ends where its rim meets a barrier that stops shots, on both sides (54; stops_shots.test.ts lays its barrier on his way forward alone, where l.114 writes the value the arrow already has).
+- l.131: a prop, a point, in the middle of one stretch: each arrow gives it to the field once, under the_wild_hunt, on the tick of that stretch (67; props_beyond_reach.test.ts is met by the dives' own call in storm_falcons.ts l.140).
+- l.146: an arrow that has landed its last hit is kept no more, its range not flown (88).
+- l.184, l.185: at `cooldown_min_s` (the rate laid by hand) the arrows leave ticks(`w_longbow_windup_s` by `cooldown_min_s` over `w_longbow_anim_s`) after the volley's start (104, 105, 109).
+- l.189: the beat `volley` says the knight's place, the knight laid off the field's middle by hand (114; the bed's knight stands at 0, 0, src/sim/contract/state.ts l.313, where the cut says the same).
+- l.192: `quiver` keeps no pair older than the last volley (115).
+
+THE PICKS (rule 24 (1); each a test of a thing AS BUILT, with the way back: the test's own expect):
+- AH1, l.58, l.59: the two tests about the view lay its sides by hand to `aim_reach_nearest_L` each, so that a body can stand in reach and outside the view and its margin; they stand on no start value of the data. Held: the body's CENTRE against the view's box and the margin (frame.ts l.407, `aimable`).
+- AH2, l.71: the PICK of l.49 to l.55 (a spare arrow goes at the nearest again) is held as built.
+- AH3, l.95: the PICK of l.90 to l.93 is held for both ways a listed body stops standing: `gone`, and `targetable` false. The arrow flies straight on.
+- AH4, l.132: the order of an arrow's hits of one tick: the nearer to the stretch's start first, ties to the older (frame.ts, byNearThenOld). The plan names no order; it is the order the crits are rolled in.
+- AH5, l.136: with two arrows of Quiver (BY HAND, a count `extra_projectile_cap` allows) the second passes over each body the first has hit and hits the body after them, on that tick. A body passed over is not written to the arrow's `taken`.
+- AH6, l.113, l.114: the arrow's end stands at the barrier's radius and `w_longbow_arrow_radius_L` from the barrier's middle, to 9 decimal places (the PICK of frame.ts at `shotStop`: "the shot ends where its own circle first touches the barrier's shape").
+- AH7, l.131: a prop is given once by each arrow whose stretch holds it, so twice on one tick by a volley of two; the field's own `hitProp` answers for the second (the bed's field breaks nothing).
+- AH8, l.184, l.185, l.192: the wind-up at the least cooldown and the slot's own word `quiver`, held as the file writes them. No file of src outside src/sim/weapons reads `quiver`.
+- AH9, THE 6 GREEN CUTS LEFT, NOT HELD, each THE SAME OUTCOME AS THE DATA STANDS (STATED by reading, not measured beyond the probe):
+  - l.58 `aim_reach_strongest_L` for `aim_reach_nearest_L` (cut 1) and l.59 the other way (4): both rows read 7.0 (src/data/settings.json l.137, l.130). A change of either row alone would be seen by no test of this folder that was run.
+  - l.80 `pierces: pierce > 0` cut to `true` (33) and to `pierce > 1` (34): `f_wildhunt_pierce` is 3 and `extraPierce` is never under 0 (stats.ts l.87).
+  - l.144 `addChill(f, e, a.chill)` cut to 1 (86): `f_wildhunt_chill_stacks` is 1.
+  - l.185 `startAt >= 0 &&` (106): `loosed` is false only after `cycle` has written `startAt` (frame.ts l.167 to l.180).
+- AH10: read again after AG8: each of the six is a row's value or a guard that another line gives; none is a layout the bed did not reach.
+
+MEASURED on this commit's tree:
+- `npx tsc --noEmit`, alone, niced, 20:43:33 to 20:43:45: exit 0, 0 lines, 12 s; df 1,766 before and after.
+- `npx vitest run tests/sim/weapons/the_wild_hunt_clauses.test.ts`, alone, as the data stands (`field_zoom_start` 0.75), 20:43:45 to 20:43:47: exit 0, 18 passed of 18; df 1,766 before and after.
+- The same call WITH `field_zoom_start` LAID TO 1 (l.2812 of src/data/settings.json, on disk, committed nowhere), 20:43:47 to 20:43:50: exit 0, 18 passed of 18; df 1,766 before and after. Then `git checkout -- src/data/settings.json`: `git hash-object` 991104364bf4b115748944837ef6e7de83fc4f0c before the laying and after the putting back; `git status --short --no-renames` one line, this test file.
+- `git hash-object src/sim/weapons/the_wild_hunt.ts` after all of it: 6cba3f60fa081ae46fd15d8a98e4561bbf796886 = `git rev-parse HEAD:src/sim/weapons/the_wild_hunt.ts`.
+- Nothing ran beside any of these on the seat (`pgrep` for vitest, tsc and the probe empty before each).
+
+NOT RUN, and why: the whole of tests/sim/weapons (wb36), `npm test`, `npm run build`, the 1.00 row of the other files: the prober's word for this seat bars a whole list and a build under 1,800 MB free (it stands at 1,766 MB). The change is one new file of tests; no file of src, of the data or of another test moves, so no other test's outcome can move by it (STATED). The last whole measure is fe68830f's (the record of row O3162 below).
+
+FROM THE HELPER, 8:25 PM, taken to my list and not built here (STATED, its mail): stormward_snares.ts l.68 (the order of the other bodies in a strike circle) and l.88 (a return to a body that turned untargetable) are held by no test; its file tests/sim/weapons/stormward_snares_clauses.test.ts stands at ac10d0ec on agent/weapons_helper-stormward-clauses, not on this head.
+
+WHAT A PLAYER SEES: nothing. No rule moves.
+
 ## THE CLAUSES OF src/sim/weapons/storm_falcons.ts l.67 to l.285 HELD BY NO TEST SEEN, EACH HELD NOW (one new test file, no file of src; my pick by rule 24 (6))
 
 Written at 19:44:06 MT, Dec 11, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone; `git hash-object src/sim/weapons/storm_falcons.ts` = dea642385fe6f96871e867a046860f480a22babb = the blob of 31986d41).
