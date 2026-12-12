@@ -3,6 +3,8 @@
   "fx-bulwark": "always",
   "fx-cathedral": ["cathedral_of_dawn"],
   "fx-censer": "always",
+  "fx-chime": "always",
+  "fx-cinder": "always",
   "fx-comet": ["comet_flail"],
   "fx-curse": ["blight_curse"],
   "fx-eagle": ["storm_falcons", "the_wild_hunt"],
@@ -16,6 +18,7 @@
   "fx-hatchet": ["cinder_hatchets"],
   "fx-hexbolt": "always",
   "fx-horn": ["frost_horn", "frostfire_maelstrom"],
+  "fx-javelin": "always",
   "fx-knife": "always",
   "fx-lance": ["knight_lance", "unbroken_charge"],
   "fx-longbow": ["longbow", "the_wild_hunt"],
@@ -31,5 +34,6 @@
   "fx-stone": ["rune_stones"],
   "fx-sunder": ["knight_lance"],
   "fx-thorn": "always",
-  "fx-trail": "always"
+  "fx-trail": "always",
+  "fx-wispbolt": "always"
 }

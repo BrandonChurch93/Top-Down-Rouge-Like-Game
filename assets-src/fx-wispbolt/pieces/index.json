@@ -1,0 +1,116 @@
+{
+ "sheet": "original/t1_wispbolt_flame.png",
+ "sha256": "b6c6cf285bdfe4db00e2c19d46668c22faf5ea502b4e5e6d09079ddc7bd64d33",
+ "sheetSize": [
+  2172,
+  724
+ ],
+ "box": [
+  211,
+  119,
+  1952,
+  608
+ ],
+ "pieceSize": [
+  1741,
+  489
+ ],
+ "lengthPx": 1723,
+ "breadthPx": 471,
+ "breadthOfLength": 0.2734,
+ "paintPx": 398752,
+ "hazeClearedPx": 16883,
+ "paintMiddleOffPiecesMiddlePx": [
+  0.0,
+  0.0
+ ],
+ "slices": 20,
+ "outline": [
+  [
+   0.682,
+   0.597
+  ],
+  [
+   0.805,
+   0.592
+  ],
+  [
+   0.898,
+   0.682
+  ],
+  [
+   0.898,
+   0.898
+  ],
+  [
+   0.97,
+   0.894
+  ],
+  [
+   1.0,
+   1.0
+  ],
+  [
+   0.987,
+   0.958
+  ],
+  [
+   0.902,
+   0.881
+  ],
+  [
+   0.758,
+   0.745
+  ],
+  [
+   0.873,
+   0.796
+  ],
+  [
+   0.775,
+   0.779
+  ],
+  [
+   0.728,
+   0.724
+  ],
+  [
+   0.728,
+   0.728
+  ],
+  [
+   0.703,
+   0.707
+  ],
+  [
+   0.609,
+   0.618
+  ],
+  [
+   0.469,
+   0.469
+  ],
+  [
+   0.325,
+   0.316
+  ],
+  [
+   0.206,
+   0.202
+  ],
+  [
+   0.125,
+   0.125
+  ],
+  [
+   0.062,
+   0.07
+  ]
+ ],
+ "point": {
+  "offTheMiddleLinePx": 0.5,
+  "offTheMiddleLineOfBreadth": 0.0011,
+  "buttOffTheMiddleLineOfBreadth": -0.1189,
+  "said": "down the picture is positive; the piece is laid by its centre, so this is how far the point flies beside its way, as a share of the breadth drawn"
+ }
+}

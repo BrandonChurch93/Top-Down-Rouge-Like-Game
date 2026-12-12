@@ -1,0 +1,116 @@
+{
+ "sheet": "original/t2_chime_beam.png",
+ "sha256": "407c569a71b690f6f34419a8e92731d612fd993b38fac9f6f4df8e41abc2221d",
+ "sheetSize": [
+  2172,
+  724
+ ],
+ "box": [
+  134,
+  168,
+  2038,
+  551
+ ],
+ "pieceSize": [
+  1904,
+  383
+ ],
+ "lengthPx": 1886,
+ "breadthPx": 366,
+ "breadthOfLength": 0.1941,
+ "paintPx": 367907,
+ "hazeClearedPx": 21317,
+ "paintMiddleOffPiecesMiddlePx": [
+  0.0,
+  0.5
+ ],
+ "slices": 20,
+ "outline": [
+  [
+   0.191,
+   0.219
+  ],
+  [
+   0.333,
+   0.361
+  ],
+  [
+   0.563,
+   0.585
+  ],
+  [
+   0.596,
+   0.612
+  ],
+  [
+   0.59,
+   0.617
+  ],
+  [
+   0.803,
+   0.814
+  ],
+  [
+   0.842,
+   0.858
+  ],
+  [
+   0.732,
+   0.743
+  ],
+  [
+   0.76,
+   0.765
+  ],
+  [
+   1.0,
+   1.0
+  ],
+  [
+   1.0,
+   1.0
+  ],
+  [
+   0.776,
+   0.76
+  ],
+  [
+   0.716,
+   0.705
+  ],
+  [
+   0.667,
+   0.65
+  ],
+  [
+   0.601,
+   0.585
+  ],
+  [
+   0.53,
+   0.508
+  ],
+  [
+   0.448,
+   0.426
+  ],
+  [
+   0.355,
+   0.333
+  ],
+  [
+   0.251,
+   0.24
+  ],
+  [
+   0.148,
+   0.142
+  ]
+ ],
+ "point": {
+  "offTheMiddleLinePx": 1.5,
+  "offTheMiddleLineOfBreadth": 0.0041,
+  "buttOffTheMiddleLineOfBreadth": 0.0068,
+  "said": "down the picture is positive; the piece is laid by its centre, so this is how far the point flies beside its way, as a share of the breadth drawn"
+ }
+}

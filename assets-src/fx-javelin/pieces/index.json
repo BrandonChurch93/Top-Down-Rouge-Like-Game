@@ -1,0 +1,116 @@
+{
+ "sheet": "original/t2_javelin_icicle.png",
+ "sha256": "c39468057e91abd580a264b2c09a11da3cf10be777febb94f75e4597fbb56d40",
+ "sheetSize": [
+  2172,
+  724
+ ],
+ "box": [
+  105,
+  169,
+  2065,
+  543
+ ],
+ "pieceSize": [
+  1960,
+  374
+ ],
+ "lengthPx": 1942,
+ "breadthPx": 356,
+ "breadthOfLength": 0.1833,
+ "paintPx": 397457,
+ "hazeClearedPx": 34778,
+ "paintMiddleOffPiecesMiddlePx": [
+  0.0,
+  0.0
+ ],
+ "slices": 20,
+ "outline": [
+  [
+   0.68,
+   0.719
+  ],
+  [
+   0.876,
+   0.955
+  ],
+  [
+   1.0,
+   1.0
+  ],
+  [
+   0.921,
+   0.989
+  ],
+  [
+   0.82,
+   0.938
+  ],
+  [
+   0.68,
+   0.77
+  ],
+  [
+   0.376,
+   0.556
+  ],
+  [
+   0.382,
+   0.551
+  ],
+  [
+   0.522,
+   0.663
+  ],
+  [
+   0.545,
+   0.697
+  ],
+  [
+   0.579,
+   0.697
+  ],
+  [
+   0.747,
+   0.82
+  ],
+  [
+   0.809,
+   0.876
+  ],
+  [
+   0.753,
+   0.809
+  ],
+  [
+   0.663,
+   0.708
+  ],
+  [
+   0.573,
+   0.612
+  ],
+  [
+   0.461,
+   0.511
+  ],
+  [
+   0.343,
+   0.404
+  ],
+  [
+   0.236,
+   0.298
+  ],
+  [
+   0.129,
+   0.18
+  ]
+ ],
+ "point": {
+  "offTheMiddleLinePx": 3.5,
+  "offTheMiddleLineOfBreadth": 0.0098,
+  "buttOffTheMiddleLineOfBreadth": -0.1313,
+  "said": "down the picture is positive; the piece is laid by its centre, so this is how far the point flies beside its way, as a share of the breadth drawn"
+ }
+}

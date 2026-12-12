@@ -1,4 +1,4 @@
-// THREE ENEMY MISSILES THAT ARE NO QUARREL, EACH ITS OWN PIECE IN ITS LANE (src/world/effects/shots.ts: THROWN,
+// THE ENEMY MISSILES THAT ARE NO QUARREL, EACH ITS OWN PIECE IN ITS LANE: THREE, THEN FOUR MORE (src/world/effects/shots.ts: THROWN,
 // FIGURES, shotPainter; the lead's fx141 of Dec 11, 2026, 10:20 PM MT: "YOUR THREE PICKS STAND as working looks under
 // the guard: the thorn take 1 (the arrow), the hex bolt take 2 (the shard), the spit take 1 (the bile). Cut and build
 // them"). Until this build each flew as the Crossbowman's quarrel (kit/FAULTS.md, "one thing reads as another").
@@ -9,12 +9,18 @@
 // missile itself carries no danger colour").
 // The numbers of the items are the test's own or read by name from the data; none of the game is typed here. The
 // outlines are read from what the cut measured on the kept pieces (assets-src/<part>/pieces/index.json).
+// AND FOUR MORE, the regular Skirmishers' of Lands 5 to 8 (the lead's fx146 of Dec 12, 2026, 12:29 AM MT: "Your four
+// picks stand as working looks under the guard: the javelin take 2, the icicle spear; the cinder take 1, the coal; the
+// lantern bolt take 1, the flame; the Cantors bolt take 2, the banded lozenge ... Cut them and build them"): the Rime
+// Javelineer's javelin, the Cinder Acolyte's cinder, the Will-o'-Wisp's lantern bolt, the Choir Cantor's bolt
+// (game-plan/ENEMIES-rosters.md l.515, l.627, l.741, l.855; each a Skirmisher by ENEMIES-behaviours.md l.692 to
+// l.695, so its disk is the Single Bolt's). Every clause below is asked of the seven alike.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { behaviourAttackNumber, eliteAttackNumber, enemyCardNumber, settingNumber } from '../../../src/data/index';
 import catalogue from '../../../src/data/catalogue.json';
-import { FIGURES, HEXBOLT, PAINTED, QUARREL, SPIT, THORN, THROWN, shotPainter } from '../../../src/world/effects/shots';
+import { CHIME, CINDER, FIGURES, HEXBOLT, JAVELIN, PAINTED, QUARREL, SPIT, THORN, THROWN, WISPBOLT, shotPainter } from '../../../src/world/effects/shots';
 import { LEG_KNIFE } from '../../../src/world/effects/strays';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { paintNumbers } from '../../../src/world/marks/numbers';
@@ -28,11 +34,15 @@ const most = settingNumber('shot_body_max_len_L');
 /** A frame as the packer would hold the cut piece: its painted length the plan's most, the clear margin round it kept, laid by its centre (part.json: size.px the painted length, anchor centre). */
 const frameOf = (c: Cut): { wL: number; hL: number; ax: number; ay: number } => ({ wL: (c.pieceSize[0] / c.lengthPx) * most, hL: (c.pieceSize[1] / c.lengthPx) * most, ax: 0.5, ay: 0.5 });
 
-/** The three: the body of the data that looses it, its frame, its part, and its disk as the rules lay it (half the card's breadth of a shot). */
+/** The seven: the body of the data that looses it, its frame, its part, and its disk as the rules lay it (half the card's breadth of a shot). */
 const MISSILES = [
   { what: 'the Thorn Archer\'s thorn', by: 'enemy_la2_thorn_archer', frame: THORN, part: 'fx-thorn', r: behaviourAttackNumber('Single Bolt, Skirmisher', 'shotDiameter_L') / 2 },
   { what: 'the Elder Briar Witch\'s hex bolt', by: 'enemy_la2_elder_briar_witch', frame: HEXBOLT, part: 'fx-hexbolt', r: eliteAttackNumber('Crossed Hex-Wands, Elder Briar Witch', 'shot_L') / 2 },
   { what: 'the Venom Toad\'s spit', by: 'enemy_la3_venom_toad', frame: SPIT, part: 'fx-spit', r: enemyCardNumber('Acid Glob and Puddle, LA3 Venom Toad', 'Strike', 'wide_L') / 2 },
+  { what: 'the Rime Javelineer\'s javelin', by: 'enemy_la5_rime_javelineer', frame: JAVELIN, part: 'fx-javelin', r: behaviourAttackNumber('Single Bolt, Skirmisher', 'shotDiameter_L') / 2 },
+  { what: 'the Cinder Acolyte\'s cinder', by: 'enemy_la6_cinder_acolyte', frame: CINDER, part: 'fx-cinder', r: behaviourAttackNumber('Single Bolt, Skirmisher', 'shotDiameter_L') / 2 },
+  { what: 'the Will-o\'-Wisp\'s lantern bolt', by: 'enemy_la7_will_o_wisp', frame: WISPBOLT, part: 'fx-wispbolt', r: behaviourAttackNumber('Single Bolt, Skirmisher', 'shotDiameter_L') / 2 },
+  { what: 'the Choir Cantor\'s bolt', by: 'enemy_la8_choir_cantor', frame: CHIME, part: 'fx-chime', r: behaviourAttackNumber('Single Bolt, Skirmisher', 'shotDiameter_L') / 2 },
 ].map((m) => ({ ...m, cut: cutOf(m.part), size: frameOf(cutOf(m.part)) }));
 const FOX = 'enemy_la1_fox_plunder_rider';
 
@@ -59,7 +69,7 @@ function sinkOf(pixelL?: number): { sink: WorldSink; parts: Part[]; pics: Pic[];
   return { sink: sink as unknown as WorldSink, parts, pics, order };
 }
 
-/** A pack that holds the three pieces and the quarrel, and one that holds the quarrel alone (the game's of today: the three are in no pack yet). */
+/** A pack that holds the seven pieces and the quarrel, and one that holds the quarrel alone (the game's of today: the seven are in no pack yet). */
 const all: FrameBook = (name) => (name === PAINTED ? QUARREL_FRAME : MISSILES.find((m) => m.frame === name)?.size ?? null) as ReturnType<FrameBook>;
 const quarrelOnly: FrameBook = (name) => (name === PAINTED ? QUARREL_FRAME : null) as ReturnType<FrameBook>;
 
@@ -110,8 +120,8 @@ const half = (p: Part): number => (p.shape === 'disc' ? p.sx : p.sx / 2);
 /** A part's whole breadth across the shot's way. */
 const broad = (p: Part): number => (p.shape === 'disc' ? p.sy * 2 : p.sy);
 
-describe('whose missile a shot is: the three bodies that loose no quarrel (src/contracts/world.ts, WorldItem.by)', () => {
-  it('names a piece of its own for the Thorn Archer, the Elder Briar Witch and the Venom Toad, each a body of the data, beside the Runner\'s knife, and no two the same piece (RED before the build: the list named the Runner alone)', () => {
+describe('whose missile a shot is: the seven bodies that loose no quarrel (src/contracts/world.ts, WorldItem.by)', () => {
+  it('names a piece of its own for the Thorn Archer, the Elder Briar Witch, the Venom Toad, the Rime Javelineer, the Cinder Acolyte, the Will-o\'-Wisp and the Choir Cantor, each a body of the data, beside the Runner\'s knife, and no two the same piece (RED before each build: the list named the Runner alone, then the Runner and the three)', () => {
     const ids = JSON.stringify(catalogue);
     expect(Object.keys(THROWN).sort()).toEqual([FOX, ...MISSILES.map((m) => m.by)].sort());
     expect(THROWN[FOX]).toBe(LEG_KNIFE);
