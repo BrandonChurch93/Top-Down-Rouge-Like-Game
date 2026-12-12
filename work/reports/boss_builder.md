@@ -1,5 +1,22 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 176: NO MOVER, A COMMENT ALONE. THE UNWRITTEN PICK OF callMarks IS NAMED (THE LEAD'S bb95 (4))
+
+WRITTEN 3:40 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3332, this
+report's commit, two over 17e59606523793bac38b8977f67989a9f93d134f (J 175).
+
+- THE COMMIT: 2985d34a6c19bf5dd158a700c5c5e5e3311ed5f5, src/sim/boss/index.ts, four lines of words over
+  `callMarks`, no line of code. THE PICK IT NAMES: at each step out from a mark's point, the side the angle
+  grows to is tried first, then the other (`[m, -m]`). No word of the plan names a side. TO UNDO: `[-m, m]`.
+- WHO FOUND IT: the roles' builder (3:10 AM), whose test tests/sim/boss/giant-sweep-call-marks.test.ts stands
+  in my folder on his head agent/boss-2-rows under my folder's terms. MY PICK OF THE PLACE (the lead left it
+  to me): this head, since it holds the file and is my next to push.
+- PROVEN: tsc --noEmit exit 0 before the commit (tsc writes no line; the log's one line is my wrapper's).
+  tests/sim/boss/giant-marks-free.test.ts and tests/sim/boss/beats.test.ts: 2 files, 57 tests, exit 0.
+  The red test of J 175 stands red as before, by intent, until the data's head is joined.
+- NOT DONE HERE: the cure of O3332 and of B340, B612 (the data's builder builds his one head now, over
+  38b6dba3649200a77877b2d4fe0b33dc0599d59a); B429's chain_clatter is left out by his pick and goes to the lead.
+
 ## J 175: NO MOVER, A TEST ALONE, RED BY INTENT. THE KEEPER'S ROW O3332: THE ENTRY SOUNDS OF THE FIRST LAND'S GIANTS ARE ASKED ON NO TICK OF THEIR ENTRY
 
 WRITTEN 3:23 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3332, this
