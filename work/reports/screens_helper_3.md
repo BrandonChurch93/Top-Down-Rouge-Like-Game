@@ -2,6 +2,29 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 8:06 PM MT: PIECE 25, ITS WHOLE RUN: MEASURED alone on adffe887821604f348a59c33e20f892160af9a3f (this commit moves this file alone)
+
+The run (script of one line a step, every step niced at 15, one after another, nothing beside it on my machine but what is named below): START 7:01:56 PM with 6,031 MB free, DONE 8:02:38 PM with 6,029 MB free.
+- `node tools/plan-values.mjs --check`: exit 0 (7:01:57 PM).
+- `npx tsc --noEmit`: exit 0 (7:02:10 PM).
+- `npm run build`: exit 0 (7:02:29 PM); dist/ holds 1,038 files, 171,338,919 bytes; paths not relative 0; outside addresses 0.
+- `node tools/skips.mjs --check`: exit 0.
+- My own list (the piece's tests and their neighbours): 46 files passed of 46; 752 passed, 2 expected fail, 0 failed (361.80 s).
+- `npx vitest run tests/ui tests/app` whole: 766 files, 6 failed | 760 passed; 9,854 tests, 56 failed | 9,741 passed | 51 expected fail | 5 skipped | 1 todo (2,919.18 s). No test ended on a time limit.
+  THE 56 ARE THE KNOWN ONES OF THE HEAD UNDER ME, file by file the counts of piece 24's whole run: tests/app/small-bar-ride.test.ts 4 of 6, tests/ui/hand-pictures-played.test.ts 2 of 14, tests/ui/words-made.test.ts 6 of 6, tests/ui/ride-list.test.ts 6 of 30 (the four of the stored rides, the app line's to settle at its join), tests/app/menu-caps-follow-the-device.test.ts 35 of 77 and tests/app/legend-caps-follow-the-device.test.ts 3 of 16 (the floor readers' reds that wait on the data builder's files of 013697aa; with his files laid beside, CURE 1 of this piece brings both wholly green, 77 of 77 and 16 of 16, the entry under this one).
+- `npx vitest run tests/tools`: 46 files passed of 46; 913 passed, 7 expected fail.
+- tests/doorways, tests/core/context.test.ts, tests/sim/rider/lift-measure.test.ts: 33 files passed of 33; 246 passed.
+- The page check of the words' middles at Text 100 percent, four windows (`node tests/ui/words-middle-page-check.mjs`): exit 1 on the three clauses known since piece 22 and no other: WORLD MAP on header.bar across, iPad and sideways phone, IN THE FIXED LOOK ONLY (no player meets it); pause/pause_build "Gilded Spurs / Evolves Knight's Lance / Rank 2" on plate.row, upright phone, 2.5 px too high, off in the file (O2132's rest).
+
+NOT RUN, by name: tests/bots, capture, config.test.ts, core (but tests/core/context.test.ts is in the run), data, engine-math.test.ts, mode.test.ts, no-clock.test.ts, packs, page, rng.test.ts, scene.test.ts, scenes, sim (but tests/sim/rider/lift-measure.test.ts is in the run), sound, time.test.ts, window.test.ts, world (with tests/world/kit/ui_kit.lay.test.ts), lands.
+
+WHAT I DID BESIDE THE RUN: read mails and answered four of them, read files with rg and sed, two calls of the API (the size and the body of FR3's test of 75229cbd, 12,238 bytes, into /tmp); no edit of src or of a test, no commit, no fetch, no other run.
+
+MAILS OF THE HOUR, for the record.
+- The kit builder, 7:33 PM MT: KIT 168 is handed in at 5cb3b907; his row (x) is now read as (w) and "asks NOTHING of you"; (v) goes into CURED by his own commit at the join that lays my head under his line.
+- Floor reader 1, 6:54 PM MT: a merge-tree reading of piece 24's bc597f39 with main c8fa7029 names six files that clash by content (src/app/core.ts, src/app/game.ts, src/data/MANIFEST.json, tests/app/helpers.ts, tests/tools/skips.list.ts, work/reports/pipeline_builder.md), none of them mine; the join stays the lead's call.
+- O3257 (floor reader 3's find, red head 75229cbd: on a player's own save the Achievements read a dash for each task not yet moved, where the plan reads 0). The binder is mine and the dash was my own pick. The app's builder first held the cure for his place; we settled ONE LINE at 7:51 PM MT, his yes word for word, sent to the keeper at 7:52 PM MT: "O3257 is cured in viewOf of the Achievements' binder: every task of the catalogue takes the account's record, a missing one read as 0 as src/app/deeds.ts l.148 reads it; show() keeps its dash for a view that holds no figure (a page with no save). The third helper builds it, red first in tests/ui/binders/codex_achievements.test.ts; no file of src/app moves; FR3's tests/app red of 75229cbd is run beside and stays his." PIECE 26, begun after this entry.
+
 ## Dec 11, 2026, 7:01 PM MT: PIECE 25: THE CAPS THAT STAND AT A FILE'S OWN LEVEL, AND MY FOUR TESTS OF THE DOORS ON THE DATA BUILDER'S MOMENTS OF A DEVICE; head f4b1335a6f09cece157465fd0ec73331b84f8eb8 over piece 24's bc597f39; WRITTEN BEFORE ITS WHOLE RUN, whose measures stand in the entry over this one when it is made
 
 BY WHOSE WORD. The lead's sh3az ("Take your next rows by rule 24 meanwhile"); rule 24 (1) and (6). PICK J68: taken before O2132's rest because the data builder's mail of 4:49 PM MT names two test files of mine red on his head 013697aa (510 files of a moment for each device, my list of 2:07 PM), and a red of mine must not meet his round; and because the rows O3154 to O3158 and O3150 (the caps follow the device) are met by a player with a controller in the first minutes.
