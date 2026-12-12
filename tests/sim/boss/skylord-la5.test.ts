@@ -15,7 +15,7 @@
 // holds the word itself).
 import { describe, expect, it, vi } from 'vitest';
 import { entryMarksOf, entryMarksStray } from '../../../src/sim/contract/index';
-import type { Vec } from '../../../src/sim/contract/index';
+import type { EnemyHit, Vec } from '../../../src/sim/contract/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { FROST_BREATH, FROST_BREATH_KEY, breathOwn, interruptibleFrostBreath } from '../../../src/sim/boss/skylord-la5';
@@ -23,7 +23,7 @@ import { dist, tellSeconds } from '../../../src/sim/boss/role';
 import type { BeatNow, Joint } from '../../../src/sim/boss/role';
 import { at, inside, NEAR, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { momentOf, moments, radians } from './helpers';
+import { TEST_WEAPON, momentOf, moments, radians } from './helpers';
 import type { BossFixture } from './helpers';
 
 /**
@@ -59,7 +59,8 @@ function matriarch(strong = false, land = LAND) {
     sign,
     beforeCall: (): Joint => ({ next: 'call', last: 'swoop', nth: 1, step: 2, loop: 0 }),
     beat: (joint: Joint) => seams.beat!(f.state, f.ctx, f.fight, f.body, joint),
-    hit: (now: BeatNow | null) => seams.hit!(f.state, f.ctx, f.fight, f.body, f.body.maxHp, now),
+    // `blow`: the hit itself, the last word of the seam (beat.ts, BeatSeams.hit); absent where the frame hands none.
+    hit: (now: BeatNow | null, blow?: EnemyHit) => seams.hit!(f.state, f.ctx, f.fight, f.body, f.body.maxHp, now, blow),
   };
 }
 type Matriarch = ReturnType<typeof matriarch>;
@@ -80,6 +81,13 @@ function breathing(strong = false) {
 }
 /** The rider put a turn off the way the cone was locked, two of her body's widths from her middle. */
 const ridesRound = (m: Matriarch, turn: number) => rideTo(m.f, at(m.f.body.pos, breathOwn(m.f.fight).dir + turn, m.f.body.radius * 4));
+/** A weapon's hit on her as the frame hands it: with no place and no kind, as a hit made before contract 2. */
+const bare = (m: Matriarch): EnemyHit => ({ enemyId: m.f.body.id, amount: m.f.body.maxHp, weapon: TEST_WEAPON, crit: false });
+/**
+ * A direct hit that comes from a place a turn off the way the cone was locked, as far off as `ridesRound` puts
+ * the rider (EnemyHit.from, contract 2: a body of a weapon that flies or turns on its own).
+ */
+const blowFrom = (m: Matriarch, turn: number): EnemyHit => ({ ...bare(m), kind: 'direct', from: at(m.f.body.pos, breathOwn(m.f.fight).dir + turn, m.f.body.radius * 4) });
 
 describe('Interruptible Frost Breath: its place', () => {
   it('is the Skylord\'s signature of land 5, under its own key, and lays its state there at the fight\'s start', () => {
@@ -160,6 +168,42 @@ describe('Interruptible Frost Breath, Happens (LA5 l.107)', () => {
     const ahead = breathing();
     ridesRound(ahead, 0);
     expect(ahead.hit(now(ahead))).toBeNull();
+  });
+
+  // "strikes her exposed flanks or back" (l.107) is where the BLOW falls. The seam is told the hit with the place
+  // it comes from (beat.ts, BeatSeams.hit; the keeper's row O2432), and the contract reads it (hits.ts, hitOrigin).
+  it('the flank or the back is the blow\'s, not the rider\'s: a blow that comes from her back or from outside the cone\'s edge cuts the breath while he stands in her cone', () => {
+    for (const turn of [Math.PI, HALF + NEAR, -HALF - NEAR]) {
+      const m = breathing();
+      ridesRound(m, 0);
+      expect(m.hit(now(m), blowFrom(m, turn)), `${turn}`).toEqual(CUT);
+      expect(breathOwn(m.f.fight).cut).toBe(true);
+    }
+  });
+
+  it('a blow that comes from inside her cone cuts nothing while he stands behind her', () => {
+    for (const turn of [0, HALF - NEAR, -HALF + NEAR]) {
+      const m = breathing();
+      ridesRound(m, Math.PI);
+      expect(m.hit(now(m), blowFrom(m, turn)), `${turn}`).toBeNull();
+      expect(breathOwn(m.f.fight).cut).toBe(false);
+    }
+  });
+
+  it('a strike that says its kind and has no place on the ground falls on no flank: it cuts nothing', () => {
+    const m = breathing();
+    ridesRound(m, Math.PI);
+    expect(m.hit(now(m), { ...bare(m), kind: 'direct' })).toBeNull();
+    expect(breathOwn(m.f.fight).cut).toBe(false);
+  });
+
+  it('a hit that says neither a place nor a kind is read from where the rider is, as it was', () => {
+    const m = breathing();
+    ridesRound(m, Math.PI);
+    expect(m.hit(now(m), bare(m))).toEqual(CUT);
+    const front = breathing();
+    ridesRound(front, 0);
+    expect(front.hit(now(front), bare(front))).toBeNull();
   });
 
   it('once a breath: a second blow earns nothing, and the next loop\'s breath is whole again', () => {

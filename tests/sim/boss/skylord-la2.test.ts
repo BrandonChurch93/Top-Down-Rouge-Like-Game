@@ -8,13 +8,14 @@
 import { describe, expect, it, vi } from 'vitest';
 import { TAU } from '../../../src/core/math';
 import { kitCardNumber } from '../../../src/data/index';
+import type { EnemyHit } from '../../../src/sim/contract/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { BARE_WING_VOLLEY, BARE_WING_VOLLEY_KEY, bareWingVolley, volleyOwn } from '../../../src/sim/boss/skylord-la2';
 import type { Beat, BeatNow, Joint } from '../../../src/sim/boss/role';
 import { at, inside, phaseLog, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { momentOf, moments, radians } from './helpers';
+import { TEST_WEAPON, momentOf, moments, radians } from './helpers';
 import type { BossFixture } from './helpers';
 
 /**
@@ -47,7 +48,8 @@ function owl(strong = false) {
     sign,
     beat: (joint: Joint) => seams.beat!(f.state, f.ctx, f.fight, f.body, joint),
     tick: (now: BeatNow) => seams.beatTick!(f.state, f.ctx, f.fight, f.body, now),
-    hit: (now: BeatNow | null) => seams.hit!(f.state, f.ctx, f.fight, f.body, f.body.maxHp / f.body.maxHp, now),
+    // `blow`: the hit itself, the last word of the seam (beat.ts, BeatSeams.hit); absent where the frame hands none.
+    hit: (now: BeatNow | null, blow?: EnemyHit) => seams.hit!(f.state, f.ctx, f.fight, f.body, f.body.maxHp / f.body.maxHp, now, blow),
   };
 }
 type Owl = ReturnType<typeof owl>;
@@ -86,6 +88,10 @@ function fromFacing(line: Capsule, face: number): number {
 }
 /** A place seen from the Owl: an angle to its left of the way it faces, and how far. */
 const seen = (o: Owl, leftBy: number, away: number): P => at(o.f.body.pos, volleyOwn(o.f.fight).face - leftBy, away);
+/** A weapon's hit on the Owl as the frame hands it: with no place and no kind, as a hit made before contract 2. */
+const bare = (o: Owl): EnemyHit => ({ enemyId: o.f.body.id, amount: o.f.body.maxHp / o.f.body.maxHp, weapon: TEST_WEAPON, crit: false });
+/** A direct hit that comes from a place on the ground (EnemyHit.from, contract 2: a body of a weapon that flies or turns on its own). */
+const blowFrom = (o: Owl, from: P): EnemyHit => ({ ...bare(o), kind: 'direct', from });
 /** The perches the tests stand it on: round the ring by these shares of a turn. */
 const PERCHES = [0, TAU / 8, TAU / 3, (TAU * 3) / 4];
 
@@ -238,6 +244,55 @@ describe('Bare-Wing Volley, Can do (LA2 l.115)', () => {
     o.tick(now(o, 'recovery'));
     const end = o.hit(now(o, 'recovery'));
     expect(end).toEqual({ openS: n(o.f, 'owl.feather.open_s'), coins: 0, skip: 0, slowTo: null });
+  });
+
+  // "A hit on that side" (l.115) is the side the BLOW falls on. The seam is told the hit with the place it comes
+  // from (beat.ts, BeatSeams.hit; the keeper's row O2432), and the contract reads that place (hits.ts, hitOrigin).
+  it.each([1, -1])('the side is the blow\'s, not the rider\'s: a hit that comes from the stripped side (%i) drops it open while he rides on the other side', (side) => {
+    const o = owl();
+    volley(o);
+    const away = o.f.fight.ring!.r / 4;
+    o.f.state.rider.pos = seen(o, side * (QUARTER / 2), away);
+    o.tick(now(o, 'strike'));
+    o.tick(now(o, 'recovery'));
+    // He has crossed its facing line; what he threw comes in on the stripped side.
+    o.f.state.rider.pos = seen(o, -side * (QUARTER / 2), away);
+    const end = o.hit(now(o, 'recovery'), blowFrom(o, seen(o, side * (QUARTER / 2), away)));
+    expect(end).toEqual({ openS: n(o.f, 'owl.feather.open_s'), coins: 0, skip: 0, slowTo: null });
+  });
+
+  it.each([1, -1])('a hit that comes from the other side earns nothing while he rides on the stripped side (%i), and does not spend the window', (side) => {
+    const o = owl();
+    volley(o);
+    const away = o.f.fight.ring!.r / 4;
+    o.f.state.rider.pos = seen(o, side * (QUARTER / 2), away);
+    o.tick(now(o, 'strike'));
+    o.tick(now(o, 'recovery'));
+    expect(o.hit(now(o, 'recovery'), blowFrom(o, seen(o, -side * (QUARTER / 2), away)))).toBeNull();
+    expect(volleyOwn(o.f.fight).stripped).toBe(side);
+    expect(o.hit(now(o, 'recovery'), blowFrom(o, seen(o, side * (QUARTER / 2), away)))).not.toBeNull();
+  });
+
+  it('a strike that says its kind and has no place on the ground has no side: it earns nothing and does not spend the window', () => {
+    const o = owl();
+    volley(o);
+    const away = o.f.fight.ring!.r / 4;
+    o.f.state.rider.pos = seen(o, QUARTER / 2, away);
+    o.tick(now(o, 'strike'));
+    o.tick(now(o, 'recovery'));
+    const stripped = volleyOwn(o.f.fight).stripped;
+    expect(o.hit(now(o, 'recovery'), { ...bare(o), kind: 'direct' })).toBeNull();
+    expect(volleyOwn(o.f.fight).stripped).toBe(stripped);
+  });
+
+  it('a hit that says neither a place nor a kind is read from where the rider is, as it was', () => {
+    const o = owl();
+    volley(o);
+    const away = o.f.fight.ring!.r / 4;
+    o.f.state.rider.pos = seen(o, QUARTER / 2, away);
+    o.tick(now(o, 'strike'));
+    o.tick(now(o, 'recovery'));
+    expect(o.hit(now(o, 'recovery'), bare(o))).toEqual({ openS: n(o.f, 'owl.feather.open_s'), coins: 0, skip: 0, slowTo: null });
   });
 
   it('its state is plain data under its own key, and survives a save', () => {
