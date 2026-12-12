@@ -1,5 +1,30 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 7:02 PM MT: e-pennant OF THE LOOK SAMPLE'S LIST (O1416, "a still of the pennants on the landed main"): THE PENNANTS ON TODAY'S MAIN, THE GAME'S OWN PAGE, three leaves; the knot stands. No take, nothing of the game moved
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+WHAT IS MADE (assets-src/fx-banner: RECIPE.md, its last section; pennant_game_faults-c8fa7029.txt; proof/pennant-in-game-c8fa7029.measures.json):
+- `assets-src/fx-banner/proof/Dusk Knight - Rally pennant in the game, the darkest floor, upright phone - main c8fa7029 - 3549x1894.jpg` (2,918,271 B): level 1, the row's own window.
+- `... the darkest floor, computer - main c8fa7029 - 2892x1746.jpg` (2,890,013 B): level 1.
+- `... the palest paving, upright phone - main c8fa7029 - 3549x1894.jpg` (2,818,175 B): level 5, the fullest knot (12 rallied).
+- THE STILLS: the game's own built page of the clean head 5a2752b1 over main c8fa7029 (no dev page, no stand-in), the tree's judged rides of seed 20261202; each leaf: the first rally, ITS TWIN a step after the rally ends, the most pennants at once, inside a foe's danger mark, the darkest (palest) ground of those tried. Every cell the window's own pixels.
+
+MEASURED on the stills by the script (the pennant read back from the drawn picture: its staff's colour and its cloth's colour as mixed by name):
+- no two of the 15 cells equal pixel for pixel; THE TWIN: a pennant or its cloth's colour on 0 of 13 bodies a step after their rally.
+- THE PLACE (the offset of the staff from where the painter stands it; 0 wanted): the upright phone 33 of 50 pennants read, mean 0.42 px, worst 1.90 px; the computer 20 of 24 read, mean 0.37 px, worst 0.63 px. No picture moved as a whole by over 1 px.
+- THE CLOTH, pixels of its own colour a pennant: the computer 133 in the mean, 93 at the least; the upright phone 193 and 53. (On main 988badfc, before the cures of O2498 and O2505: 31 and 23; 55 and 39.)
+- THE KNOT: the upright phone, level 5, 12 rallied in a file: 5 of 12 read; inside a mark 2 of 7; level 1: 5 of 6 at the worst on the phone, 3 of 6 on the computer's darkest ground.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number; the whole list in pennant_game_faults-c8fa7029.txt): the cure reads: a small pale flag on a pole. What stands: (1) parts pass through each other, THE KNOT: bodies in front lie over the pennants behind, a player counts fewer rallied foes than there are; (2) one thing reads as another: on the computer a pale fleck the size of a hit's glint; the flags of one rally fly left and right and read as a scatter, not one order; on level 5 the banner men's own dark banners outweigh it; (3) flat material, hard edge; the dark staff lost on dark hoods; (4) not judged in a still: its coming and going whole in a step, the cloth still.
+
+MY PICKS (rule 24): (a) three leaves, not four: today's judged ride of level 5 on the computer gives the script no twin; I set that scan aside rather than drop the proof. (b) `--allow-unread`: the covered pictures are the finding itself and the leaf names them. (c) nothing cured before the look sample; after it: the knot first, then one way for the flags of a rally, then a fold in the cloth.
+
+NOT DONE: the palest paving on the computer; the iPad and the sideways phone; the pennant in motion (a strip of the steps it lands and leaves).
+
+THE DISK (fx119 Q1): removed by my hand `out/work/pennant` (scans and stills of this sheet; made anew by the two lines of the RECIPE): 2309 MB free before, 2576 after. Least free while its stills were made: 2,334 MB. Held: `out/work/smite`, `out/work/slowring`, `glint`.
+
 ## Dec 11, 2026, 6:56 PM MT: ROW O3222 (the Outrider's pennant and the gold ribbon, Land 4): MY YES to the knight's painter, with the terms of the folder; the pennant sheet's script takes one page job at a time and a name of its own (before e-pennant on today's main). No take, nothing of the game moved
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

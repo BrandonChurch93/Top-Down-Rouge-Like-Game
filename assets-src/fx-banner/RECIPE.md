@@ -185,3 +185,17 @@ has no rally followed by a clear step today; the leaf says so).
 
 Out: two leaves (a window a leaf, JPG: a PNG of either is over 3,000,000 B), `proof/pennant-barbs-in-game.measures.json`.
 The stills (22 a head, 134 MB a head, MEASURED) are scratch under out/ and are removed after the leaf is looked at.
+
+## O1416, e-pennant OF THE LOOK SAMPLE'S LIST (Dec 11, 2026, 7:02 PM MT): THE PENNANTS ON TODAY'S MAIN, THE GAME'S OWN PAGE; no take, nothing of the game moved
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+Three leaves, `Dusk Knight - Rally pennant in the game, <the darkest floor | the palest paving>, <computer | upright phone> - main c8fa7029 - ...jpg` (the darkest floor in both windows, the palest paving on the upright phone), and `proof/pennant-in-game-c8fa7029.measures.json`, by the script of the section O1683 with its two new words (`--jobs 1`: one page job at a time on this seat; `--stem`: a name of its own for the measures; it writes over nothing that stands):
+
+```
+node assets-src/fx-banner/pennant_scan.mjs --replay judged/la1-1-none-seed-20261202-wide.json --out out/work/pennant/scan     # and la1-1 phone-upright, la1-5 wide, la1-5 phone-upright, one at a time
+python3 assets-src/fx-banner/pennant_game_sheet.py --scan out/work/pennant/scan --stills out/work/pennant/stills --main c8fa7029 --head 5a2752b1 --out out/work/pennant/leaves --jobs 1 --stem pennant-in-game-c8fa7029 --allow-unread
+```
+
+then the leaves and the measures copied into proof/ (no name stood). The page is the build of the clean head 5a2752b1 (its src/, public/, config and tools equal b8368c06's: `git diff --name-only` 0 lines; `dist` built at 5:36 PM of b8368c06 by the measure). TWO THINGS OF THIS MAKING: (1) the scan of level 5 on the computer was set aside: today's judged ride there has no rally followed by a clear step with all its bodies in the view, so the script's twin cannot be made (the script breaks, as it should): the palest paving on the computer is NOT MADE; (2) `--allow-unread`: without it the script breaks, rightly, because on the upright phone 2 of 8 pictures are covered (the fullest file of level 5, 5 of 12 read; inside a mark, 2 of 7): that covering IS the row's finding, the knot, and the leaf says it in its warning ink. `pennant_game_faults-c8fa7029.txt`: my faults, written after the look.
