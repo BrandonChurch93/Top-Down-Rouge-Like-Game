@@ -1431,7 +1431,9 @@ function bossHitSaid(): string { return bossHitNote; }
  * item's id: the lead's ruling of Dec 7, 2026, 9:40 AM MT, "the ONE gate that every drawn picture agrees with the word
  * of its body"): the draws noted, how many carried which `picture` ('none': the item named none) and how many frames
  * were laid of which part; `disagree`: the draws whose picture is not the one the body's word asks (the further
- * picture under the word, none without it); `noBody`: the draws whose item names no body of the state.
+ * picture under the word, none without it); `noBody`: the draws whose item names no body of the state and none
+ * the ride saw living (a body drawn through its death is noted by the word it carried on the last tick it lived:
+ * ./words.ts, wordOfItem; rideToWords keeps the words).
  */
 type WordNote = { draws: number; pictures: Record<string, number>; parts: Record<string, number> };
 type PartsNote = { first: string; further: string; picture: number; plain: WordNote; tougher: WordNote; disagree: number; noBody: number };
@@ -1445,6 +1447,7 @@ function partsOf(): { look: string; form: string; first: string; further: string
   for (const w of partsWas) register('enemy', w.look, w.form, w.was);
   partsWas = [];
   partsNote = {};
+  partsWords.clear();
   wordHeld = null;
   return furtherPictures().map((f) => {
     const was = lookFor('enemy', f.id, f.form);
@@ -1497,6 +1500,8 @@ function rideToWords(untilS: number, sought: Sought[]): { found: (Sought & { tic
     scene.tick(sim.state, report.events);
     follow(sim.state);
     const st = sim.state, v = st.view;
+    // the word of each living regular of a noted look, kept for the draws of its death (./words.ts)
+    for (const e of st.enemies) if (e.form === 'regular' && lives(e) && partsNote[e.body] !== undefined) partsWords.set(e.id, e.tougher === true);
     if (wordHeld === null && st.enemies.some((e) => e.tougher === true && lives(e))) {
       wordHeld = { tick: st.clock.tick, waveS: st.clock.wave / hz, plainHeld: st.enemies.filter((e) => e.form === 'regular' && e.tougher !== true && lives(e)).length };
     }

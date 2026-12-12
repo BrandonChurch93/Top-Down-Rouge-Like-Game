@@ -14,6 +14,5 @@ export type Carrier = { id: number; body: string; tougher?: true };
  */
 export function wordOfItem(enemies: readonly Carrier[], look: string, id: number, kept: ReadonlyMap<number, boolean>): boolean | undefined {
   const body = enemies.find((e) => e.id === id && e.body === look);
-  void kept;
-  return body ? body.tougher === true : undefined;
+  return body ? body.tougher === true : kept.get(id);
 }
