@@ -23,6 +23,8 @@ import { REDUCE_MOTION, RING_LOOKS } from '../../../src/world/effects/rings';
 import { LOOK } from '../../../src/world/effects/steel';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { STONES, STONE_BOUNCE_LOOK, STONE_FLASH, STONE_FRAMES, STONE_LIGHT_FRAMES, STONE_LOOK, STONE_PART, STONE_PART_SETTING, STONE_TRACE, stoneBounce } from '../../../src/world/effects/stones';
+import { FLARE } from '../../../src/world/effects/flare';
+import { expectPaintStays, raised } from './flare-pairs';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
@@ -319,7 +321,9 @@ describe('the trace behind a stone in flight', () => {
       expect(p.tint).toBe(STONE_TRACE.tint);
       expect(p.ax).toBe(f.ax);
       expect(p.ay).toBe(f.ay);
-      expect(near(p.alpha, (i % 2 ? STONE_TRACE.glow : STONE_TRACE.body) * STONE_TRACE.fall[j]!)).toBe(true);
+      // the light at its share with Flashing on, the paint under it raised by what the light gave up, held at 1 (flare.ts, FLARE)
+      const fall = STONE_TRACE.fall[j]!;
+      expect(near(p.alpha, i % 2 ? STONE_TRACE.glow * fall * FLARE.share : raised(STONE_TRACE.body * fall, STONE_TRACE.glow * fall))).toBe(true);
     });
     expect(STONE_TRACE.tint).not.toBe(0xffffff);
     // the strength falls from the stone outward
@@ -379,9 +383,18 @@ describe('the trace behind a stone in flight', () => {
     const left = gone.pics.at(-1)!.alpha;
     expect(left).toBeGreaterThan(0);
     expect(left).toBeLessThan(1);
-    bolts(gone).forEach((p, i) => expect(near(p.alpha, bolts(whole)[i]!.alpha * left)).toBe(true));
+    // the light goes out and dims by the share; so does the paint alone (the light not laid); the paint under a light is raised from that paint, held at 1 (flare.ts, FLARE)
+    const ALONE: Word = { flashing: 'reduced' };
+    const wholeAlone = bolts(fly({}, 60, ALONE)), goneAlone = bolts(fly({ endAt, keptUntil: endAt + 3 }, 62, ALONE));
+    expect(wholeAlone.length).toBe(STONE_TRACE.bits);
+    bolts(gone).forEach((p, i) => { if (p.add) expect(near(p.alpha, bolts(whole)[i]!.alpha * left)).toBe(true); });
+    goneAlone.forEach((p, i) => expect(near(p.alpha, wholeAlone[i]!.alpha * left)).toBe(true));
+    expectPaintStays(bolts(gone), goneAlone, 'let go', 6);
     const half = fly({}, 60, { brightnessPct: 50 });
-    bolts(half).forEach((p, i) => expect(near(p.alpha, bolts(whole)[i]!.alpha * 0.5)).toBe(true));
+    const halfAlone = bolts(fly({}, 60, { ...ALONE, brightnessPct: 50 }));
+    bolts(half).forEach((p, i) => { if (p.add) expect(near(p.alpha, bolts(whole)[i]!.alpha * 0.5)).toBe(true); });
+    halfAlone.forEach((p, i) => expect(near(p.alpha, wholeAlone[i]!.alpha * 0.5)).toBe(true));
+    expectPaintStays(bolts(half), halfAlone, 'half', 6);
     expect(half.pics.at(-1)).toEqual(whole.pics.at(-1));
   });
   it('under Flashing reduced and under off adds no light: the paint of each length alone, as strong as with it on (restated Dec 6, 2026: the lead\'s rulings of 6:44 and 7:09 PM MT, every knight weapon\'s added light is dropped under reduced as under off)', () => {
@@ -390,7 +403,8 @@ describe('the trace behind a stone in flight', () => {
       const laid = bolts(fly({}, 60, { flashing: word }));
       expect(laid.length, word).toBe(STONE_TRACE.bits);
       expect(laid.every((p) => !p.add), word).toBe(true);
-      expect(laid, word).toEqual(bolts(fly()).filter((p) => !p.add));
+      // as strong as its own strength: with `on` the paint under its light is raised from it by what the light gave up, held at 1 (flare.ts, FLARE)
+      expectPaintStays(bolts(fly()), laid, word, 6);
     }
   });
   it('a stone whose pictures the pack holds and the bell\'s it does not is the stone and its shadow, with no trace', () => {
