@@ -239,6 +239,8 @@ let held: number[] = [];
 let stood: { tick: number; shapes: unknown[] } | null = null;
 /** `chargeHere`: the words the sheet's painter of the Unbroken Charge reads (dev/unbroken.ts). */
 let chargeWords: ChargeWords = CHARGE_WORDS;
+/** `blockOn`: the tick of the ride on which the page hands the scene a beat `block` of the Unbroken Charge beside the rules' own events (dev alone; under 0: none). */
+let blockOnTick = -1;
 /** The bodies the last `pulseHere` laid a capsule by (dev alone). */
 let pulsedBodies: { id: number; x: number; y: number; r: number }[] = [];
 
@@ -1807,7 +1809,12 @@ const effectsDev = {
       const shown = spreads.length || burstShapes.length
         ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...burstShapes, ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
         : sim.state;
-      scene.tick(withWingLast(withReachTwins(shown)), reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
+      const told = reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events;
+      // `blockOn`: the fusion's beat `block` as the rules send it (src/sim/weapons/unbroken_charge.ts, block), handed by the page on its tick: the state is not written
+      const blocked = blockOnTick === sim.state.clock.tick
+        ? [...told, { type: 'weaponFired' as const, tick: sim.state.clock.tick, slot: 0, weapon: CHARGE_LOOK, form: 'fusion' as const, beat: 'block' as const, pos: { ...sim.state.rider.pos } }]
+        : told;
+      scene.tick(withWingLast(withReachTwins(shown)), blocked as typeof report.events);
     }
     const v = sim.state.view;
     return { end, tick: sim.state.clock.tick, step: played, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
@@ -3402,6 +3409,15 @@ const effectsDev = {
       shots: q.seen.shots.map((s) => ({ ...s, groundPx: px(s.x, s.y), drawnPx: px(s.drawn.x, s.drawn.y) })),
     };
   },
+  /**
+   * THE UNBROKEN CHARGE'S BLOCK, A STRIP'S STAND-IN (the keeper's row O2951): on the tick `tick` of the ride the
+   * page hands the scene, beside the rules' own events of that step, the beat `block` of the fusion at the
+   * knight's place, as the rules send it when the shield takes a hit. The ITEM is the scene's own
+   * (src/scenes/level/kinds.ts, CHARGE_BLOCK) and its PAINTER the game's own line (unbroken.ts, unbrokenBlock):
+   * the page names no painter. No ride of the page carries the fusion and takes a hit couched in time; the
+   * state of the rules is not written, the knight carries what the ride gave him. Under 0: none.
+   */
+  blockOn(tick: number): number { blockOnTick = Number.isFinite(tick) ? tick : -1; return blockOnTick; },
   /**
    * THE UNBROKEN CHARGE, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the mapper's row O961; dev/unbroken.ts).
    * The scene is shown, in a copy of the list for this tick, the shapes the rules lay for the fusion
