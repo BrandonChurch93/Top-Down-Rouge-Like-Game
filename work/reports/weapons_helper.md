@@ -2,6 +2,288 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## LOT PJ, PIECE 3 OF 3, WITH THE SUM (the keeper's mail of 11:45 PM MT, Dec 11): rows 125 to 187 (O1743 to O3253)
+
+Written 12:10 AM, Dec 12, MT (clock read). A reading for the keeper, by his two files; nothing run, nothing closed. The file mailed to him is LOT-PJ-piece3-weapons_helper.md; the same lines:
+
+HOW READ. Read from the keeper's two files alone: LOT-PJ-rows.txt (md5 781acd58) and INDEX-rev307.txt (md5 d9aa3b03). Nothing run, no fetch, no tree read, nothing closed, no close proposed: every line below is STATED (read), and the counts are MEASURED by a script over these lines.
+The rows' words come cut (the first 900 and the last 2,000 characters): a clause that stands in the cut middle is not seen by me.
+(a) is the wait's first clause, shortened. (b) is found two ways only: by the numbers the row's own words name, else by a search of the index's 110 characters among the rows of the owner waited on; NONE says none was found by those two ways, not that none exists. (c) is the index's second column for the rows named first in (b). (d) opens YES (a line says the other's part is done), IN PART or NO, then quotes the clause between « and »; every quoted clause was checked by script to stand letter for letter in the row's text as the keeper's file gives it; the bracket before a clause says where it stands (the rev and the mail's hour are read by script from the row's own marks; where the head of a reading is cut away the bracket says so).
+(e) is my proposal, one of five. NOW ON NOTHING: a line says the other's part is done and what is left is the row's own owner's (a build, a run, a look, or his one line). NOW THE LEAD'S: what is left is a word, a name, an order or a close met by a look alone, which a reading gives to the lead. STAYS: a part of another owner's is still owed; where the owner waited on has changed by the later lines I say so. A HEAD HOLDS IT: the wait names a head that is not main and holds the thing. UNKNOWN: the lines I hold do not settle it.
+
+O1743 (I capture_replay_builder) | (a) screens_app_builder: the app's half, whether a screen opened at a fixed moment takes a list's place and the focus from the file | (b) NONE | (c) no row | (d) NO, [by its form rev 305, floor reader 2, 4:43 PM; its head is cut away] «OTHER'S PART DONE: NOT DONE: openScreen reads none (the capture's half holds, walk-holds test) / COLUMN: stays / CLOSE NO: left: the app's half, screens_app_builder»; [rev 305, floor reader 8, 5:18 PM] «[screens_app_builder: NOTHING FOUND, capture_replay_builder: BUILT]» | (e) STAYS
+
+O1758 (E cards_chests_builder) | (a) the second screens' helper, who lays `src/ui/layouts/CARRY.json`, and the sheets' builder, who lays the hold of well.art.chosen, as one piece with row O1859; then the cards and chests' builder's own test | (b) O1859 | (c) O1859 OPEN | (d) IN PART, [the wait, rev 298: floor reader 10, 8:06 AM] «read as met on main by floor reader 10»; but [rev 307, floor reader 4, 7:40 PM] «The readers differ: lot HU's YES on two kit files against floor reader 1's NO (two shas not under main; hand-open no file of main). / the keeper's pick between the two readings»; [rev 307, floor reader 4, 9:09 PM] «(e193412b and 3380783f not under c8fa7029, not among the row's commits of the seventh); two stale comments, the app's builder's.» | (e) A HEAD HOLDS IT: e193412b and 3380783f, by floor reader 4's line of rev 307 not under c8fa7029; the readers differ, and the pick between them is the keeper's
+
+O1785 (E cards_chests_builder) | (a) the second screens' helper: the detail on demand of the stage card, named NOT DONE by its builder | (b) NONE | (c) no row | (d) YES, [the wait, rev 298: floor reader 9, 8:23 AM] «read as met on main by floor reader 9»; [rev 307, floor reader 4, 7:10 PM] «IK: stage-told 23 of 23, hand-detail 10 of 10, hand-strip 7 of 7; proposes CLOSE YES for the build / LOOK ALONE / CLOSE NO / left: a look on the built page under a resting finger, made by no one.» | (e) NOW THE LEAD'S: a look alone, on the built page under a resting finger
+
+O1788 (G3 screens_helper_3) | (a) screens_app_builder: the element a screen reader reads for `menu.common.close`, asked of him direct; whether `menu.codex.lands` is retired is the helper's own pick | (b) O1786 (the nearest by the index's words: the app's builder's row of the same line of the data's builder) | (c) O1786 OPEN | (d) IN PART, [rev 306, third screens' helper, 6:54 PM] «two of its three strings are built and under main 567ee9a4 (MEASURED in my store: 88ffbab1, tip of agent/screens-3-strings, is an ancestor)», «What is left is not in my files: (a) nothing CALLS spokenName, the layer a screen reader reads is src/app's (the app builder's), (b) menu.codex.lands is on no carried file and waits on the plan» | (e) STAYS, on the app's builder for the call of `spokenName`; the third string waits on the plan, the lead's
+
+O1789 (G2 screens_helper_2) | (a) the app's builder: the word of the moment; then the second screens' helper's results | (b) O1786 (the nearest by the index's words, as for O1788) | (c) O1786 OPEN | (d) NO, [rev 306, floor reader 4, 5:54 PM] «A THING LEFT: all five words of the moment: no file of src names one», «), screens_app_builder's; no line in the file says CLOSE YES» | (e) STAYS
+
+O1808 (Q bodies_builder) | (a) the sheets' builder's one head, under which the Ogre-Knight's three keys ride: merged (573308e1), packed (0dbcadd2), judged anew; then the lead's landing | (b) NONE | (c) no row | (d) YES, [rev 305, floor reader 2, 4:43 PM] «WHO, WHAT: none for the build: 573308e1 and 0dbcadd2 under main», «COLUMN: Brandon (his eye on the Shield Shove at the phone's size) / CLOSE NO: left: a test that names the takes of the three keys; Brandon's eye» | (e) NOW ON NOTHING, by floor reader 2's line of rev 305; left the bodies' builder's own test that names the takes, then Brandon's eye
+
+O1835 (F scene_builder) | (a) marks_painter: the painting of Crossed Graft's seam, asked of him direct by the scene's builder | (b) NONE | (c) no row | (d) NO, [rev 307, floor reader 4, 7:24 PM] «left: the seam's painting; whose brush, the lot does not say: UNKNOWN. My pick: keep what is built; the painting stays open» | (e) STAYS; the reading does not say whose brush, the wait says the marks' painter's
+
+O1840 (J2 boss_roles_builder) | (a) the interface's builder, with the boss roles' builder: the second half, the fox under the boss's bars | (b) O2652 (the nearest by the index's words: the Runner under the boss bar in the wide window) | (c) O2652 OPEN | (d) IN PART, [rev 305, floor reader 2, 4:43 PM] «OTHER'S PART DONE: PART: the first half held (fox-away test) / COLUMN: stays»; [rev 305, floor reader 8, 5:18 PM] «column: scene_builder: the fox under the bars; a look» | (e) STAYS, and by floor reader 8's line of rev 305 on the scene's builder, no longer the interface's: the fox under the bars, then a look
+
+O1918 (Q knight_painter) | (a) the sheets' builder, in whose 72292c43 the painter's half, b6e80638, lies, and its landing | (b) NONE | (c) no row | (d) YES, [rev 305, floor reader 2, 4:43 PM] «OTHER'S PART DONE: DONE: 72292c43 under main; closer-regulars test / COLUMN: the lead»; [rev 305, floor reader 8, 5:18 PM] «column: the lead: his look at the two sheets» | (e) NOW THE LEAD'S: his look at the two sheets
+
+O1932 (T1 tools_builder) | (a) each owner the list of the guards' rows and of the skips names, by one mail line to the lead or to the tools' builder | (b) O2379 (the one row the readings name beside it: whose its file is waits on the lead's ruling) | (c) O2379 OPEN | (d) IN PART, [a reading whose head is cut away] «left: the lists' headers still say confirmed by none, the owners' lines not all in, O2379's file UNKNOWN until the lead rules; next: the tools' builder»; [rev 307, floor reader 4, 9:09 PM] «waits on the lead: his taking of a53acf9e and the landing, at which it closes for what the sha holds, and his word on the owner of O2379's row» | (e) A HEAD HOLDS IT: a53acf9e, the tools' builder's hand-in, not among the commits of the seventh; beside it the lead's word on the owner of O2379's row
+
+O1977 (G screens_app_builder) | (a) screens_helper_2: the tag's pill in the composed files of the hand; and the lend of the folder of `src/app/inputs/intents.ts`, asked of its owner, whom no line names | (b) NONE | (c) no row | (d) NO, [rev 305, floor reader 2, 4:43 PM] «OTHER'S PART DONE: NOT DONE: the comment stands stale / COLUMN: the lead»; [rev 305, floor reader 8, 5:18 PM] «next: the lead: his word on both, as the row says» | (e) NOW THE LEAD'S: his word on both halves, the lend of the inputs' folder and the pill
+
+O2015 (Q marks_painter) | (a) sheets_builder: the frame of the painted pip in the common pack, asked of him direct (row O2039) | (b) O2100 | (c) O2100 CLOSED | (d) NO, [rev 307, marks' painter, 8:21 PM] «O2015: awaited, the sheets' builder's frame of the painted pip (row O2039): no head named.», «Whether the pack holds the frame on main: NOT READ. Left: mine after the frame.» | (e) UNKNOWN: the owner did not read the pack, and the sheets' row of the frames, O2100, is CLOSED in rev 307; a read of the common pack for the pip's frame settles it
+
+O2096 (A contract_builder) | (a) boss_builder: whether the other way is taken in his file, asked of him direct by the contract's builder | (b) NONE | (c) no row | (d) NO, [rev 307, floor reader 4, 9:09 PM] «LEFT: the boss builder's one word»; «stands at floor reader 10's fe6199f8, not on main» | (e) STAYS, on the boss' builder's one word; the file that holds the stub's way stands at fe6199f8, a head that is not main
+
+O2104 (F scene_builder) | (a) marks_painter: his three steps again on a throwaway union, a report only; the scene's and the contract's parts before it built | (b) NONE | (c) no row | (d) IN PART, [the wait, rev 298: floor reader 9, 8:23 AM] «read on main by floor reader 9: met in part»; [rev 307, floor reader 4, 7:40 PM] «Does a painter's report of a throwaway union stand for the third part? It is no line run on c8fa7029. / the keeper's word: it does not close; stays IN PART» | (e) STAYS IN PART, by the keeper's own word as floor reader 4's line of rev 307 gives it: left a line run on main for the third part; the readers differ (a CLOSE YES is proposed in LOT JH)
+
+O2113 (no owner named) | (a) the marks' painter's one line that a hit on the knight lies in the pulse before step 6219, on which the row closes | (b) NONE | (c) no row | (d) NO, [rev 305, floor reader 4, 5:22 PM] «OWNER: marks_painter for the ONE LINE the lead asks (that a hit lies in the pulse before step 6219 of his own ride); the flash itself is knight_painter's, built and ruled»; [rev 306, scene's builder, 6:01 PM] «LEFT: the marks' painter's one line / CLOSE NO» | (e) STAYS
+
+O2222 (G2 screens_helper_2) | (a) screens_helper_3: his rule of the pill on main (row O2197); then the second screens' helper's own live measure of Buy Confirm | (b) O2197 | (c) O2197 CLOSED | (d) YES, [rev 305, floor reader 2, 4:43 PM] «WHO, WHAT: none: the third helper's rule is on main (3463cb00)», «COLUMN: nothing: G2, the row's own owner, can go on» | (e) NOW ON NOTHING, by floor reader 2's line of rev 305; left G2's live measure of Buy Confirm and the dead move of `layPrice`
+
+O2226 (Q marks_painter) | (a) floors_builder: the painted floors of the pale lands; then the marks' painter's own judging of the gold cue in a still of the game on each | (b) NONE (as O332) | (c) no row | (d) NO, [the wait, rev 298: floors' builder, 8:16 AM] «read on main by the floors' builder: no test of main holds it: NONE»; [rev 307, marks' painter, 8:21 PM] «Whether any is a painted floor: NOT READ.», «Left: the floors' builder's first, then my pairs, my aura, my two stills.» | (e) STAYS
+
+O2227 (Q marks_painter) | (a) floors_builder: the floor pictures of land 4; then the marks' painter's own judging of the solid's bracket in a still of the game | (b) NONE (as O332) | (c) no row | (d) NO, [the wait, rev 298: floors' builder, 8:16 AM] «read on main by the floors' builder: no test of main holds it: NONE»; [rev 307, marks' painter, 8:21 PM] «Whether any is a painted floor: NOT READ.», «Left: the floors' builder's first, then my pairs, my aura, my two stills.» | (e) STAYS
+
+O2296 (the lead) | (a) the third screens' helper: his sha of the group reading and its count (row O2277); then the lead's order of the cures of the Stable's line and the toggle rows | (b) O2277 | (c) O2277 CLOSED | (d) YES, [rev 305, floor reader 2, 4:43 PM] «OTHER'S PART DONE: PART: the group reading stands; the cures none / COLUMN: the lead»; [rev 305, floor reader 8, 5:18 PM] «[screens_helper_3: BUILT]», «column: the lead: the order of the two cures and their owner» | (e) NOW THE LEAD'S: the row is his own; left his order of the two cures and the naming of their owner
+
+O2326 (Q effects_painter) | (a) the sheets' builder: his order D (row O2334), the three parts of the Iron Snares packed | (b) O2334 | (c) O2334 CLOSED | (d) YES, [rev 305, floor reader 2, 4:43 PM] «WHO, WHAT: the lead: his look at the Iron Snares», «OTHER'S PART DONE: DONE for the three parts packed (under main)» | (e) NOW THE LEAD'S: his look at the Iron Snares; beside it `pack --check` run by a named seat
+
+O2370 (F scene_builder) | (a) marks_painter: his yes to `scene_stand_in:level.enemy.health` moved to `fallback`; what of his the row waits on the line does not say | (b) NONE | (c) no row | (d) IN PART, [rev 307, floor reader 4, 7:26 PM] «a737e41b, 94a8769f under main; e05e9f05 not in his store: UNKNOWN»; «left: level.enemy.health; what of the marks' painter's it waits on, no line says: UNKNOWN. My pick: stays; e05e9f05 read at GitHub» | (e) STAYS for `level.enemy.health`; `level.shot` reads done; e05e9f05 is named and read by no reader
+
+O2391 (E cards_chests_builder) | (a) the enemies' builder, whose module answers the call, with the boss' builder's seam and the boss roles' builder's; then the Land 8 team's own (the wait names the owner the cards' builder, the readings the Land 8 team) | (b) NONE | (c) no row | (d) YES for the build, [the wait, rev 298: floor reader 10, 8:06 AM] «read as met on main by floor reader 10»; but [rev 306, floor reader 4, 5:54 PM] «A THING LEFT: the keeper's own hold of rev 303 on the guard `landRuleCalled?.`», [rev 307, floor reader 4, 9:09 PM] «; the readers differ (two say CLOSE YES, one says YES only if the guard is no part of the row).» | (e) NOW THE LEAD'S: the five files read green on main by two readers; left one word, whether the guard `landRuleCalled?.`, the boss' builder's, is a part of this row or a row of its own
+
+O2408 (I capture_replay_builder) | (a) the app's builder, rows O286 and O354: the writer of `account.doors` and a hearer of `mutationStage`; then the capture's builder's own still | (b) O286, O354 | (c) O286 OPEN; O354 CLOSED | (d) YES, [rev 305, floor reader 2, 4:43 PM] «WHO, WHAT: none: the door is written on main (doors-earned test)», «COLUMN: nothing: the capture's builder can go on» | (e) NOW ON NOTHING, by floor reader 2's line of rev 305; left his still of the Stable on a ridden save
+
+O2409 (I capture_replay_builder) | (a) the app's builder, the second half of row O1360 (Save and leave takes a press, `account()` hands a run); then the capture's builder's own still | (b) O1360 (the scaffold's builder's row, not the app's) | (c) O1360 CLOSED | (d) YES, [rev 305, floor reader 2, 4:43 PM] «WHO, WHAT: none: Save and leave is on main by reading (O1360's second half)», «COLUMN: nothing: the capture's builder can go on» | (e) NOW ON NOTHING, by floor reader 2's line of rev 305; left a stored ride left midway and his still of the Resume card
+
+O2492 (G3 screens_helper_3) | (a) the kit's builder: the packing of a picture in strips; then the lead's look at the long runs | (b) NONE | (c) no row | (d) IN PART, [rev 307, floor reader 6, 7:27 PM] «left: the kit builder's packing of a picture in strips, which no row of his holds (a row of its own, or this row moved to him: the keeper's); then the lead's look at the long runs of panel.frame» | (e) STAYS, on the kit's builder; the reading itself says no row of his holds the packing
+
+O2554 (C2 weapons_helper) | (a) screens_app_builder: his word whether the cure moves the rows' box; then the lead (the row is my own) | (b) NONE | (c) no row | (d) NO, [rev 305, floor reader 8, 5:18 PM] «/ next: the app's builder / column: as it stands / CLOSE NO: the cure.»; [rev 306, scene's builder, 6:01 PM] «LEFT: the app's word, then the lead / CLOSE NO» | (e) STAYS; my own row: I hold no word of the app's builder on it; by floor reader 8's reading of the app's record the cure is named there a later head of his
+
+O2592 (G3 screens_helper_3) | (a) the app's builder's painter half, his head dfc3a191, on main; then the same crops drawn out of the whole file, the third helper's own | (b) NONE | (c) no row | (d) YES, [rev 305, floor reader 2, 4:43 PM] «WHO, WHAT: none: dfc3a191 is under main; the cause is found», «COLUMN: the lead (his keeping of the owner's pick: stays as built) / CLOSE NO: left: the lead's word on that pick» | (e) NOW THE LEAD'S: his word on the owner's pick, stays as built
+
+O2614 (Q giants_painter) | (a) the contract's builder's 50f11079 and the scene's builder's head (99df4fe7 in the place of f3cda40c) in a main; then the giants' painter's own read of the dead `angle` and of `diedIn` | (b) O2584, O2599 | (c) O2584 CLOSED; O2599 CLOSED | (d) YES, [the wait, rev 297: floor reader 3, 6:49 AM] «read as met on main by floor reader 3»; [a reading whose head is cut away] «CLOSE 9 (O1166, O2154, O1462, O1575, O2607, O2614, O1226, O2753, O2725)» | (e) NOW ON NOTHING, by the wait's line of rev 297 (floor reader 3); left its owner's one line or the lead's; floor reader 1's lot names it for a close
+
+O2617 (G2 screens_helper_2) | (a) the scaffold's builder: the road cure of the core's half; floor reader 7's b965de97 holds the binder's half and the red | (b) NONE | (c) no row | (d) NO, [by its form rev 305, floor reader 8, 5:18 PM; its head is cut away] «next: floor reader 7 (the two foreign reds, or another sha), then the scaffold's builder / column: floor reader 7 first, then scaffold_builder / CLOSE NO: the whole row.»; [rev 305, floor reader 3, 4:41 PM] «is row O2617, which holds the weapons' helper's red 00ae70e5 and is lent to floor reader 7 by rev 301; I write nothing for it.» | (e) STAYS, on floor reader 7 first and then the scaffold's builder; b965de97 holds the binder and the red, not the cure; 00ae70e5 is my own red, a test alone, on agent/weapons_helper-rows (MEASURED in my store by `git log -1` and `git branch -a --contains`)
+
+O2633 (Q giants_painter) | (a) the contract's builder: the line in `kit/REQUESTS.md` and one optional word of the world contract; then the scene's builder, who writes it; then the giants' painter turns the lean | (b) NONE | (c) no row | (d) YES for the two, [rev 307, floor reader 1, 7:52 PM] «IN PART: tests/world/bodies/big/lean-way.test.ts 17 of 17 (my reading of 5:26 PM on the row); the regular bodies' lean not turned / CLOSE NO: left the lead's sight of the sheet (his pm204) and the regular bodies' lean; b3689925 is not held in my store»; [rev 307, floor reader 4, 8:23 PM] «move-way.test.ts 27 of 27 and lean-way.test.ts 17 of 17 on c8fa7029» | (e) NOW THE LEAD'S: his sight of the sheet; the regular bodies' lean is left too, and whose it is no reading says
+
+O2648 (Q knight_painter) | (a) the giants' painter's layer in the game (`fox.ts`) and the sheets' builder's pack; then the knight's painter's own second and third coin | (b) NONE | (c) no row | (d) YES, [a reading whose head is cut away] «LOT HX: nothing of it run for the tree; both waits over; the cure's files are not on main»; [rev 307, floor reader 4, 9:09 PM] «LEFT, the knight's painter's: the still of the game, then a second and a third coin» | (e) NOW ON NOTHING, by the reading quoted; left the knight's painter's own still and coins; a run of the five files on a seat with the pictures is owed before any close
+
+O2697 (D enemies_builder) | (a) the data's builder's data line, whose landing the swap of `fileBody` follows | (b) NONE | (c) no row | (d) YES, [rev 307, floor reader 6, 7:27 PM] «LOT IE: MOVE YES, out of another owner to its owner's own», «the data line it waited on is UNDER c8fa7029 (67f3bb8f, bb6ccb08, floor reader 9)», «left: the enemies' builder's hand-in of 5cd88457, then the lead's taking and the landing» | (e) NOW ON NOTHING, by floor reader 6's line of rev 307; the swap is named built on 5cd88457, the enemies' builder's own, not handed in
+
+O2700 (Q marks_painter) | (a) the data's builder's 439165c1 on `agent/pipeline_builder-o2545` in a main; then the marks' painter's own header of `slabs.ts` | (b) O2545 (the marks' painter's own row; no row of the data's builder holds the head) | (c) O2545 OPEN | (d) IN PART, [the wait, rev 298: floor reader 9, 8:23 AM] «read on main by floor reader 9: met in part»; [rev 307, marks' painter, 8:43 PM] «Head 4ac4da992fbda00758f20c22e3dcf8fc849f6a85 on agent/world-marks-kinks, not under main. O2700: DONE at 339f1d5c10edf886d675eadf53364945bd128e58, a comment alone in src/world/marks/dev/slabs.ts; slabs 6, slabs-names 4 green on my head, NOT RUN on main.» | (e) A HEAD HOLDS IT: 339f1d5c, in the marks' painter's own 4ac4da99 on agent/world-marks-kinks, not under main
+
+O2730 (G screens_app_builder) | (a) the kit's builder: the reveal painting of row O2616; then the app's builder draws the mount's picture on Mount won | (b) O2616 | (c) O2616 OPEN | (d) NO, [rev 305, floor reader 2, 4:43 PM] «WHO, WHAT: kit_builder: the reveal painting (O2616), on the lead's word for a take», «OTHER'S PART DONE: NOT DONE: no picture of a mount in public/assets/pictures / COLUMN: stays / CLOSE NO: left: all of it» | (e) STAYS
+
+O2733 (Q bodies_builder) | (a) the sheets' builder: his pack of Land 1 (row O1535 waits on the same); then the bodies' builder's baked record anew | (b) NONE (as O1535) | (c) no row | (d) NO, [rev 307, floor reader 6, 7:27 PM] «left: the sheets' builder's pack of Land 1, then the bodies' builder's record anew, at which that line leaves the file» | (e) STAYS
+
+O2754 (G2 screens_helper_2) | (a) the app's builder: his naming of his tip 906f313c to the lead; then the lead's listing and the landing of the cure of part (d) | (b) NONE | (c) no row | (d) YES, [the wait, rev 298: floor reader 1, 7:35 AM] «read as met on main by floor reader 1»; [rev 307, floor reader 1, 7:52 PM] «: none is left, fr2). Left: the lead's close»; but [rev 307, floor reader 4, 7:40 PM] «no built page of c8fa7029 named: I hold it (f), his word anew / fr9's alone» | (e) NOW THE LEAD'S: his close; the row stays open as a fault on a measure of main's built page by his own pm247, and no reading names a built page
+
+O2778 (E cards_chests_builder) | (a) the enemies' builder, who joins the cure to his one head and measures the whole; then the lead's taking and the landing | (b) O2816 | (c) O2816 OPEN | (d) NO, [rev 307, floor reader 6, 7:27 PM] «the cure 4dd79fda with tests/sim/enemies/freeze-crowd-strike.test.ts (26 clauses, no file of main) is on a head that is not main; left: the enemies' builder joins it to his one head, then the lead's taking and the landing» | (e) A HEAD HOLDS IT: 4dd79fda on `agent/land-8-freeze`, the Land 8 builder's cure by loan, not under main
+
+O2780 (the lead) | (a) the contract's builder: one line of his on the freeze of the Stillwater Phial shown one step late; then the lead's ruling | (b) NONE | (c) no row | (d) YES, [rev 305, floor reader 2, 4:43 PM] «OTHER'S PART DONE: PART: his words stand on main (phial-ride test); whether they are the line is the lead's / COLUMN: the lead / CLOSE NO: left: the ruling»; [rev 305, floor reader 8, 5:18 PM] «column: the lead: his ruling» | (e) NOW THE LEAD'S: his ruling; the row is his own
+
+O2791 (E cards_chests_builder) | (a) the enemies' builder, who joins the cure to his one head and measures the whole; then the lead's taking and the landing | (b) O2816 | (c) O2816 OPEN | (d) IN PART, [rev 307, floor reader 4, 7:40 PM] «Close on the judge's clause now (freeze-hold-ride, 83 passed, 2 expected fail), or hold for the owner's own test? / close on the judge's clause, as its owner asks / IU-2 (fr6)»; [rev 307, floor reader 4, 8:23 PM] «CLOSE YES as floor reader 6's pick only, the lead's to say» | (e) NOW THE LEAD'S: a close on the judge's clause, or a hold for the owner's own test, which stands on 4dd79fda
+
+O2816 (D enemies_builder) | (a) the cure of the ruling on `holdGap` by the Land 8 builder on 4dd79fda; the row's own owner, the enemies' builder, joins it to his one head; then the lead's taking | (b) NONE | (c) no row | (d) NO, [rev 305, floor reader 1, 5:26 PM] «LANDED: nothing of the cure: 4dd79fda, 4ad6792b NOT under c8fa7029 (diverged, 32 and 31 ahead); l.905»; [a reading whose head is cut away] «/ COLUMN NOW: another owner (the enemies' builder's head) / CLOSE: NO: left that head; the expected fail stands» | (e) A HEAD HOLDS IT: 4dd79fda on `agent/land-8-freeze`; the join is the row's own owner's
+
+O2836 (G3 screens_helper_3) | (a) the app's builder: a word beyond the lend, on the head at the list's top after the Armoury's jump | (b) O2835 (the nearest by the index's words: the lit chip of the Armoury, named open by the same piece) | (c) O2835 OPEN | (d) NO, [rev 307, floor reader 6, 7:27 PM] «bf1c550a is where the thing was named, not a build of it; left: the app's builder's word beyond the lend, then the third screens' helper's build» | (e) STAYS
+
+O2876 (Q effects_painter) | (a) weapons_builder: his word on the wait a Rune Stone stands before it flies | (b) NONE | (c) no row | (d) NO, [rev 307, floor reader 6, 7:27 PM] «left: the weapons' builder's word on where the stone comes from; MY PICK: his word first; if he keeps what is built it is kind (b) and closes on that test»; but [rev 307, floor reader 4, 7:29 PM] «left: the scene's builder's word (the standing is one tick of the scene's), not the weapons' builder's» | (e) STAYS; the readers differ on whose word is owed, the weapons' builder's by floor reader 6's line of rev 307, the scene's builder's by floor reader 4's line of rev 307
+
+O2877 (Q effects_painter) | (a) scene_builder: the knight's facing mark, over which a Rune Stone reads as a spear's head | (b) NONE (O2865, the scene's row of the stone's trace over the knight's bar, is the nearest by the index's words and is another thing) | (c) no row | (d) YES, [rev 307, floor reader 6, 8:07 PM] «LOT JJ: NO RIDE OF LEVEL 1 HOLDS IT: no stored LA1.1 ride picks the Rune Stones; LA1.8 rides do (iPad from 2508); whether a Level 1 hand offers it: UNKNOWN / LOOK ALONE / CLOSE NO / as LOT KA part 1: no test named, nothing run; the scene's builder's word is in, AS BUILT; left: the look, not judged before the look sample» | (e) NOW THE LEAD'S: a look alone, on a still of an LA1.8 ride; the scene's builder's word is in
+
+O2878 (Q effects_painter) | (a) scene_builder: the order of the layers, the blood and the hit figure over the Thunder Bell's bolt | (b) NONE (O2865 the nearest by the index's words, as for O2877) | (c) no row | (d) IN PART, [rev 307, floor reader 6, 7:27 PM] «LOT HX: the bolt under the knight is the lead's order, the figure over the bolt is as meant; the blood's place is not read / NO RULING ASKED / CLOSE NO / the row names no test file and nothing was run; left: the blood's place, not read by the scene's builder: the scene's builder's one line» | (e) STAYS, on the scene's builder's one line of the blood's place
+
+O2926 (no owner named) | (a) screens_app_builder: his settling, once, of the clash of five files between his line and main; the cure stands on floor reader 4's heads | (b) O2997 (the app's later row the reading names beside it); O2925 is the pair, the cards' builder's | (c) O2997 OPEN | (d) NO, [rev 307, floor reader 6, 7:27 PM] «two readers name two owners: the naming is the lead's», «left: the app's builder's settling and his cure of O2997, then the lead's taking of floor reader 4's heads (6a3a041b, 8ca373a0, c722a735: not under c8fa7029, STATED)» | (e) A HEAD HOLDS IT: 6a3a041b, with 8ca373a0 and c722a735, none under main; before the taking the lead's naming of the row's owner
+
+O2932 (Q marks_painter) | (a) screens_app_builder: his line that lays the level's light in the game; then the marks' painter's own paint checks with the light on | (b) NONE | (c) no row | (d) NO, [the wait, rev 298: floor reader 9, 8:23 AM] «read on main by floor reader 9: no test of main holds it: NONE»; [rev 307, marks' painter, 8:21 PM] «O2932 (my paint checks with the level's light on): no head named; main holds src/world/light (2 entries); whether the app's builder's line lays it in the game: NOT READ. Then mine.» | (e) STAYS; whether the light is laid in the game is read by no one: a read of `src/app` for a call into `src/world/light` settles it
+
+O2951 (Q effects_painter) | (a) the weapons' builder (the rules' list of shapes for the Falcons' circling birds), the scene's builder (two seams for the Unbroken Charge's shield) and the contract's builder, each his part; then the effects' painter's own for the picture | (b) NONE | (c) no row | (d) NO, [rev 305, floor reader 1, 5:26 PM] «LANDED: only the fourth's head of row O2950, 1bc5c293, under c8fa7029 now; this row's three stand as they stood: src/world/effects/falcons.ts l.27», «/ V: CLOSE NO (none of the three built; no test of main)» | (e) STAYS, on all three
+
+O3087 (Q bodies_builder) | (a) sheets_builder: the pack of row O3088, over whose sha the bodies' builder lays one head last | (b) O3088 | (c) O3088 OPEN | (d) NO, [rev 307, floor reader 6, 7:27 PM] «LOT HX: NO: the giants' painter's head is not under main», «3b5ff22b not under c8fa7029 (STATED); left: the sheets' builder's pack (row O3088), then the bodies' builder's one head» | (e) STAYS; and O3088 itself stands behind the giants' painter's 3b5ff22b, not under main
+
+O3102 (Q sheets_builder) | (a) the app's builder's yes, the door being in his file `src/app/game.ts`; and not before the sixth round has landed | (b) NONE | (c) no row | (d) IN PART, [rev 305, floor reader 2, 4:43 PM] «OTHER'S PART DONE: PART: the sixth has landed; the yes is in no line I hold; no switch in game.ts by floor reader 4 / COLUMN: stays / CLOSE NO: left: the app builder's yes, then the switch, sheets_builder»; [rev 305, floor reader 8, 5:18 PM] «next: the app's builder's yes, the door being in src/app/game.ts / column: as it stands / CLOSE NO: the yes, then the switch.» | (e) STAYS, on the app's builder's yes alone; the sixth has landed
+
+O3164 (B rider_field_builder) | (a) the cure of row O3146, the contract's builder's, behind which it stands; then floor reader 7's test; then the rider and field's builder's own cure | (b) O3146 | (c) O3146 OPEN | (d) NO, [rev 307, floor reader 4, 7:31 PM] «left: it stands behind the cure of row O3146; then floor reader 7's test and the rider and field's builder's cure»; [rev 307, floor reader 4, 9:09 PM] «STILL WAITS on O3146's landing» | (e) STAYS
+
+O3202 (B rider_field_builder) | (a) the data's builder's reading of the cause (LOT HZ): whether the test stands on the stored row of the view or the game does a thing a player meets at that row (`tests/sim/field/settle-held.test.ts` l.250) | (b) NONE | (c) no row | (d) YES by the wait's own line, [the wait, rev 306: data's builder, 5:54 PM] «a second reading by the data's builder laid on the row; the column not moved by it»; what it says of the cause lies in the part of the row the lot cuts | (e) UNKNOWN by the lot as cut: his reading is laid and not shown; if it reads as on its siblings O3203, O3207, O3208 and O3209, it is NOW ON NOTHING, the rider and field's builder's own
+
+O3203 (B rider_field_builder) | (a) the data's builder's reading of the cause (LOT HZ), as O3202 (`tests/sim/field/walls.test.ts` l.149) | (b) NONE | (c) no row | (d) YES, [rev 306, floor reader 8, 7:00 PM] «THE TEST: the bed's own line, a count over two seeds of places a pillar moved; l.147, l.148 say so themselves. HZ row 2 (READ), HQ find 2 (run: l.133, l.142, l.143 green) / (b) / YES / the rider and field builder (7945cd6fef); this row.», [rev 307, floor reader 8, 7:17 PM] «/ the rider and field builder / his own, no word.» | (e) NOW ON NOTHING, by floor reader 8's line of rev 306: the cause is read, the test's side; left the rider and field's builder's own mend of the test
+
+O3204 (no owner named) | (a) the data's builder's reading of the cause (LOT HZ), as O3202 (`tests/sim/integration/bed-look.test.ts` l.103); no owner named | (b) NONE | (c) no row | (d) YES, [rev 307, floors' builder, 7:31 PM] «O3204 handed in: ac1c4344259f975fb76cfccb5329555d2ea1d03b (agent/floors_builder-o3204; red 07989c62 then the cure, over c8fa7029, bed-look.test.ts alone)», [rev 307, contract's builder, 7:38 PM] «O3204 (lent): the floors' builder's ac1c4344259f975fb76cfccb5329555d2ea1d03b READ and NAMED to the lead, 7:38 PM.» | (e) A HEAD HOLDS IT: ac1c4344, the floors' builder's, by loan, read by the contract's builder and named to the lead
+
+O3207 (B rider_field_builder) | (a) the data's builder's reading of the cause (LOT HZ), as O3202 (`tests/sim/rider/holed-ride.test.ts` l.243) | (b) NONE | (c) no row | (d) YES, [rev 306, floor reader 8, 7:00 PM] «HZ row 8 MEASURED, HQ find 6 PROBED; the 0.92 is READ by the data's builder in LOT IV, no probe / (b); the edge nearer at 0.67 is Beside (c) / IN PART: one figure NOT MEASURED (whether 0.75 leaves that ride clear by much) / the rider and field builder (fcb5830fa7); this row.» | (e) NOW ON NOTHING, by floor reader 8's line of rev 306: the cause is read, the test's side; one figure is left not measured
+
+O3208 (B rider_field_builder) | (a) the data's builder's reading of the cause (LOT HZ), as O3202 (`tests/sim/rider/ridge-ride.test.ts` l.234) | (b) NONE | (c) no row | (d) YES, [rev 306, floor reader 8, 7:00 PM] «HZ row 9 MEASURED, HQ find 7 PROBED / (b), with (f) for one clause: that the Hook ALONE shuts the door was ridden by neither lot / IN PART / the rider and field builder (7382682fef); this row. A player never meets the door (HZ).» | (e) NOW ON NOTHING, by floor reader 8's line of rev 306: the cause is read, the test's side; one clause is left ridden by neither lot
+
+O3209 (B rider_field_builder) | (a) the data's builder's reading of the cause (LOT HZ), as O3202 (`tests/sim/field/schedule-held.test.ts` l.225) | (b) NONE | (c) no row | (d) YES, [rev 306, floor reader 8, 7:00 PM] «THE LOTS DIFFER IN THE CAUSE'S WORDS: HZ rows 10 and 21, MEASURED: the next finds no legal place off the screen on that tick and all three lie one tick later; HQ find 8, READ and not probed: the ones behind wait on. HZ's is the measured one / (b), with (f): which of two lines of src/sim/field/index.ts holds it back is NOT MEASURED / IN PART / the rider and field builder (93a332f05b); this row.» | (e) NOW ON NOTHING, by floor reader 8's line of rev 306: the cause is read, the test's side; which of two lines holds it back is left not measured
+
+O3210 (no owner named) | (a) the data's builder's reading of the cause (LOT HZ), as O3202 (`tests/sim/integration/chest-lift-ride.test.ts` l.249 and l.268); no owner named | (b) NONE | (c) no row | (d) YES, [rev 307, floors' builder, 8:58 PM] «O3210's 5e1b4af0 was read by the contract builder at 8:51 PM MT, yes to both guards, named to the lead; he put the turn about under a chest to the lead as a question.» | (e) A HEAD HOLDS IT: 5e1b4af0, the floors' builder's, by loan (the wait names ece8b932 before it); beside it the contract's builder's question to the lead on the turn about under a chest
+
+O3211 (no owner named) | (a) the data's builder's reading of the cause (LOT HZ), as O3202 (`tests/sim/integration/director-words-ride.test.ts` l.126); no owner named | (b) NONE | (c) no row | (d) YES, [rev 307, floors' builder, 8:58 PM] «O3211 handed in: c60a700f7876920cfe9252f5e3c3901ae0b61e25 (agent/floors_builder-o3211, one commit over main c8fa7029, director-words-ride.test.ts alone, MANIFEST not moved), sent to the contract builder.» | (e) A HEAD HOLDS IT: c60a700f, the floors' builder's, by loan, sent to the contract's builder
+
+O3212 (no owner named) | (a) the data's builder's reading of the cause (LOT HZ), as O3202 (`tests/sim/integration/ring-walled-ride.test.ts` l.134); no owner named | (b) NONE | (c) no row | (d) YES, [rev 307, floor reader 4, 8:23 PM] «lent to the floors' builder, tests alone, one head over main a row»; [rev 307, floors' builder, 8:58 PM] «O3212 is in hand: its before-runs run now.» | (e) NOW ON NOTHING, by floor reader 4's line of rev 307: lent to the floors' builder and in his hand; no head named yet
+
+O3213 (no owner named) | (a) the data's builder's reading of the cause (LOT HZ), as O3202 (`tests/sim/integration/run-clear.test.ts` l.78, l.91 and l.99); no owner named | (b) NONE | (c) no row | (d) YES, [rev 307, floor reader 4, 8:23 PM] «STOPS: ruled by the lead's ct98, seated anew once on the candidate of the movers' round; struck from the floors' builder's lent rows by the contract builder's word» | (e) NOW THE LEAD'S: by his ct98 it is seated anew once on the candidate of the movers' round, and stops until then
+
+O3231 (J boss_builder) | (a) the enemies' builder's tier, on `agent/enemies-tier`, a head that is not main, and the lead's yes to it | (b) O35, O1772 (the nearest by the index's words: the tougher tier's rows of the enemies' builder) | (c) O35 OPEN; O1772 OPEN | (d) NO, [the wait's first clause] «another owner: the enemies' builder's tier, on `agent/enemies-tier`, a head that is not main, and the lead's yes to it: the test turns where the tier rides»; [a reading whose head is cut away] «all green on main 567ee9a4's src, each a test's ride or reading turned by my movers, none a cure in my folders» | (e) A HEAD HOLDS IT: `agent/enemies-tier`; its sha is not in the part of the row the lot shows; it waits on the lead's yes
+
+O3234 (no owner named) | (a) the owner of `tests/lands/la7/huntsman-snap.test.ts`, named by no line | (b) NONE | (c) no row | (d) NO, [a reading whose head is cut away] «Not done yet; a head only after it is shown red and green.», «THE OWNER IS NOT NAMED BY ANY LINE I HOLD» | (e) NOW THE LEAD'S: the naming of the test's owner; floor reader 5 holds it as a find of the test's side, to narrow with the core math's builder's yes
+
+O3253 (no owner named) | (a) the owners of `src/ui/own-words.ts` and `src/ui/line-break.ts`, named by no line: the cure | (b) NONE (O3236, the second screens' helper's, is the row whose cure the red stands over) | (c) no row | (d) NO, [a mail not in the wait, Land 8 builder, 7:40 PM] «head 8b10910775424969c959e9de0b4d4fc898bdac25 on agent/cards-o3253-red», «The cure is the owners' of src/ui/own-words.ts and src/ui/line-break.ts.» | (e) NOW THE LEAD'S: the naming of the two files' owners; the red alone stands on 8b109107, over 0e7b1ecf, the cure of O3236, a head that is not main
+
+COUNTS OF THIS PIECE BY (e), of 63 rows: STAYS 24; NOW THE LEAD'S 15; NOW ON NOTHING 12; A HEAD HOLDS IT 10; UNKNOWN 2. (b) NONE on 42 rows. THE SUM of the lot follows.
+
+### THE SUM OF LOT PJ (all 187 rows; every count by a script over my 187 lines, MEASURED; the lines themselves are STATED)
+
+1. BY (e), of 187: STAYS 71; NOW ON NOTHING 58; NOW THE LEAD'S 40; A HEAD HOLDS IT 14; UNKNOWN 4.
+   piece 1 (62 rows): STAYS 19; NOW ON NOTHING 28; NOW THE LEAD'S 13; A HEAD HOLDS IT 2.
+   piece 2 (62 rows): STAYS 28; NOW ON NOTHING 18; NOW THE LEAD'S 12; A HEAD HOLDS IT 2; UNKNOWN 2.
+   piece 3 (63 rows): STAYS 24; NOW ON NOTHING 12; NOW THE LEAD'S 15; A HEAD HOLDS IT 10; UNKNOWN 2.
+
+   STAYS (71): O77, O89, O113, O121, O156, O167, O185, O190, O235, O244, O285, O296, O325, O332, O361, O383, O443, O520, O592, O627, O629, O691, O694, O702, O703, O869, O893, O925, O955, O966, O1060, O1098, O1137, O1223, O1250, O1263, O1336, O1352, O1407, O1428, O1473, O1478, O1482, O1525, O1602, O1613, O1724, O1743, O1788, O1789, O1835, O1840, O2096, O2104, O2113, O2226, O2227, O2370, O2492, O2554, O2617, O2730, O2733, O2836, O2876, O2878, O2932, O2951, O3087, O3102, O3164.
+   NOW ON NOTHING (58): O2, O9, O31, O36, O75, O81, O82, O84, O94, O154, O171, O210, O237, O267, O290, O330, O333, O367, O369, O379, O402, O444, O461, O467, O471, O473, O499, O599, O665, O719, O857, O970, O1007, O1132, O1220, O1254, O1317, O1351, O1436, O1437, O1462, O1533, O1536, O1553, O1575, O1586, O1808, O2222, O2408, O2409, O2614, O2648, O2697, O3203, O3207, O3208, O3209, O3212.
+   NOW THE LEAD'S (40): O66, O83, O122, O163, O198, O200, O281, O288, O338, O374, O463, O491, O525, O706, O794, O943, O1205, O1228, O1241, O1303, O1576, O1597, O1666, O1671, O1738, O1785, O1918, O1977, O2296, O2326, O2391, O2592, O2633, O2754, O2780, O2791, O2877, O3213, O3234, O3253.
+   A HEAD HOLDS IT (14): O196, O593, O1182, O1619, O1758, O1932, O2700, O2778, O2816, O2926, O3204, O3210, O3211, O3231.
+   UNKNOWN (4): O1467, O1535, O2015, O3202.
+
+   THE HEADS NAMED by the 14 rows of A HEAD HOLDS IT (each as the row's own words give it, read by me on no tree):
+   O196: 62dc6870
+   O593: 215a36f6
+   O1182: 37f693f7
+   O1619: 989b69c9
+   O1758: e193412b, 3380783f
+   O1932: a53acf9e
+   O2700: 339f1d5c, 4ac4da99
+   O2778: 4dd79fda
+   O2816: 4dd79fda
+   O2926: 6a3a041b, 8ca373a0, c722a735
+   O3204: ac1c4344
+   O3210: 5e1b4af0, ece8b932
+   O3211: c60a700f
+   O3231: `agent/enemies-tier`
+
+2. BY THE OWNER WAITED ON (the wait's first clause; a row that waits on two owners is counted under each, so the column sums to more than 187). For each: rows, then how many of them I propose STAYS, and those rows by number.
+   screens_app_builder: 39 rows (STAYS 20; NOW ON NOTHING 10; NOW THE LEAD'S 6; A HEAD HOLDS IT 3). STAYS: O77, O156, O167, O235, O285, O361, O383, O592, O869, O893, O1407, O1482, O1743, O1788, O1789, O1840, O2554, O2836, O2932, O3102
+   scene_builder: 30 rows (STAYS 11; NOW ON NOTHING 12; NOW THE LEAD'S 5; A HEAD HOLDS IT 1; UNKNOWN 1). STAYS: O121, O235, O361, O592, O955, O1336, O1428, O1473, O1482, O2878, O2951
+   sheets_builder: 19 rows (STAYS 3; NOW ON NOTHING 9; NOW THE LEAD'S 4; A HEAD HOLDS IT 1; UNKNOWN 2). STAYS: O1724, O2733, O3087
+   contract_builder: 18 rows (STAYS 9; NOW ON NOTHING 5; NOW THE LEAD'S 3; A HEAD HOLDS IT 1). STAYS: O113, O190, O627, O925, O1263, O1478, O1525, O2951, O3164
+   boss_builder: 13 rows (STAYS 9; NOW ON NOTHING 3; NOW THE LEAD'S 1). STAYS: O190, O296, O694, O966, O1137, O1250, O1407, O1478, O2096
+   enemies_builder: 12 rows (STAYS 4; NOW ON NOTHING 2; NOW THE LEAD'S 4; A HEAD HOLDS IT 2). STAYS: O113, O925, O1250, O1602
+   pipeline_builder: 12 rows (NOW ON NOTHING 6; NOW THE LEAD'S 1; A HEAD HOLDS IT 4; UNKNOWN 1)
+   boss_roles_builder: 9 rows (STAYS 6; NOW ON NOTHING 1; NOW THE LEAD'S 2). STAYS: O296, O702, O955, O1250, O1407, O1525
+   bodies_builder: 8 rows (STAYS 5; NOW ON NOTHING 1; NOW THE LEAD'S 2). STAYS: O325, O443, O520, O1098, O1602
+   kit_builder: 8 rows (STAYS 2; NOW ON NOTHING 4; NOW THE LEAD'S 2). STAYS: O2492, O2730
+   an owner not named: 7 rows (STAYS 2; NOW ON NOTHING 2; NOW THE LEAD'S 3). STAYS: O694, O703
+   lords_builder: 7 rows (STAYS 3; NOW ON NOTHING 3; NOW THE LEAD'S 1). STAYS: O244, O296, O1250
+   riders_builder: 7 rows (STAYS 1; NOW ON NOTHING 6). STAYS: O1060
+   capture_replay_builder: 6 rows (STAYS 3; NOW ON NOTHING 1; NOW THE LEAD'S 2). STAYS: O167, O185, O1250
+   effects_painter: 6 rows (STAYS 3; NOW ON NOTHING 2; NOW THE LEAD'S 1). STAYS: O627, O691, O1223
+   floors_builder: 6 rows (STAYS 5; NOW ON NOTHING 1). STAYS: O332, O1263, O1352, O2226, O2227
+   marks_painter: 6 rows (STAYS 5; NOW THE LEAD'S 1). STAYS: O1613, O1835, O2104, O2113, O2370
+   the lead: 6 rows (STAYS 2; NOW ON NOTHING 3; NOW THE LEAD'S 1). STAYS: O244, O702
+   cards_chests_builder: 5 rows (NOW ON NOTHING 3; NOW THE LEAD'S 2)
+   scaffold_builder: 5 rows (STAYS 2; NOW ON NOTHING 1; NOW THE LEAD'S 1; A HEAD HOLDS IT 1). STAYS: O1407, O2617
+   screens_helper_3: 5 rows (STAYS 2; NOW ON NOTHING 1; NOW THE LEAD'S 2). STAYS: O156, O629
+   elites_builder: 4 rows (STAYS 1; NOW ON NOTHING 2; NOW THE LEAD'S 1). STAYS: O1250
+   sample_mapper: 4 rows (STAYS 3; NOW ON NOTHING 1). STAYS: O296, O966, O1250
+   screens_helper_2: 4 rows (NOW THE LEAD'S 3; A HEAD HOLDS IT 1)
+   floor reader 7: 3 rows (STAYS 2; A HEAD HOLDS IT 1). STAYS: O2617, O3164
+   a painter not named: 2 rows (NOW THE LEAD'S 2)
+   giants_painter: 2 rows (NOW ON NOTHING 2)
+   rider_field_builder: 2 rows (NOW ON NOTHING 2)
+   the Land 8 team: 2 rows (STAYS 2). STAYS: O694, O703
+   tools_builder: 2 rows (STAYS 1; NOW ON NOTHING 1). STAYS: O89
+   weapons_builder: 2 rows (STAYS 2). STAYS: O2876, O2951
+   weapons_helper: 2 rows (NOW ON NOTHING 1; NOW THE LEAD'S 1)
+   each owner the list names: 1 rows (A HEAD HOLDS IT 1)
+   sandbox_prober: 1 rows (STAYS 1). STAYS: O1602
+   the Land 8 builder: 1 rows (A HEAD HOLDS IT 1)
+   (owner-places counted: 266, over 187 rows; 55 rows wait on more than one owner.)
+
+3. THE ROWS WHERE (b) IS NONE: 98 of 187 (NONE says none was found by the two ways named in HOW READ, not that none exists).
+   (i) A WAIT THAT STILL STANDS WITH NO ROW BEHIND IT (STAYS, A HEAD HOLDS IT or UNKNOWN by my (e)): 53 rows; these are the ones I read as owed a row, by the owner waited on:
+   screens_app_builder (15): O77, O167, O196 (HEAD), O235, O285, O383, O592, O869, O893, O1182 (HEAD), O1407, O1743, O2554, O2932, O3102
+   scene_builder (6): O121, O235, O592, O1182 (HEAD), O2878, O2951
+   marks_painter (5): O1613, O1835, O2104, O2113, O2370
+   boss_builder (4): O296, O1137, O1407, O2096
+   contract_builder (4): O113, O925, O1525, O2951
+   floors_builder (4): O332, O1352, O2226, O2227
+   pipeline_builder (4): O3202 (UNKNOWN), O3204 (HEAD), O3210 (HEAD), O3211 (HEAD)
+   bodies_builder (3): O325, O443, O1098
+   boss_roles_builder (3): O296, O1407, O1525
+   scaffold_builder (3): O196 (HEAD), O1407, O2617
+   enemies_builder (2): O113, O925
+   floor reader 7 (2): O1619 (HEAD), O2617
+   lords_builder (2): O244, O296
+   sheets_builder (2): O1535 (UNKNOWN), O2733
+   weapons_builder (2): O2876, O2951
+   an owner not named (1): O703
+   capture_replay_builder (1): O167
+   effects_painter (1): O1223
+   kit_builder (1): O2492
+   riders_builder (1): O1060
+   sample_mapper (1): O296
+   screens_helper_3 (1): O629
+   the Land 8 builder (1): O2816 (HEAD)
+   the Land 8 team (1): O703
+   the lead (1): O244
+   tools_builder (1): O89
+   (ii) THE OTHER'S PART READS DONE, OR WHAT IS LEFT IS THE LEAD'S (NOW ON NOTHING or NOW THE LEAD'S by my (e)): 45 rows; by my reading no row of another owner is owed for these (the other's part reads done, or the next word is the lead's): O9, O31, O66, O75, O84, O163, O198, O200, O267, O333, O338, O461, O473, O525, O599, O706, O1007, O1205, O1241, O1436, O1437, O1462, O1576, O1597, O1671, O1785, O1808, O1918, O1977, O2391, O2592, O2633, O2648, O2697, O2754, O2780, O2877, O3203, O3207, O3208, O3209, O3212, O3213, O3234, O3253.
+   Beside these, 20 rows give in (b) a row that is only the NEAREST by the index's words or is not the awaited owner's own, and say so in the line: O81, O156, O281, O665, O794, O1220, O1228, O1467, O1478, O1482, O1575, O1788, O1789, O1840, O1932, O2409, O2700, O2836, O2926, O3231.
+
+   (c) OVER THE ROWS NAMED IN (b): 111 rows named in all (a row named by two rows of the lot counted twice): CLOSED 66; OPEN 45.
+   Rows I propose STAYS though every row named in (b) is CLOSED in rev 307 (10): O185, O190, O361, O627, O955, O966, O1250, O1263, O1336, O1602.
+
+4. THE SETS THAT WAIT ON ONE SAME THING.
+   (i) By the thing, named by me from the rows' own words:
+   THE-FOURTEEN-FINDS-AT-A-TURNED-VIEW-ROW (10): O3202, O3203, O3204, O3207, O3208, O3209, O3210, O3211, O3212, O3213
+   A-LINE-NOT-RUN-HOLDS-THE-CLOSE (7): O31, O154, O444, O1254, O1602, O2104, O2648
+   LOOK-ALONE-BY-FLOOR-READER-6 (6): O281, O288, O333, O491, O1263, O2877
+   THE-PACKS-OF-LAND-1 (6): O1533, O1535, O1536, O1602, O2733, O3087
+   O350-THE-RESUME-ROAD (5): O463, O471, O2408, O2409, O2617
+   A-LANDS-PAINTED-FLOOR (4): O332, O1352, O2226, O2227
+   O89-THE-COMMITTED-RIDES (3): O171, O290, O369
+   THE-FREEZE-CURE-4dd79fda (3): O2778, O2791, O2816
+   THE-MARKS-ASKS-OF-THE-SCENE (3): O1428, O1473, O1525
+   THE-SCENE-BUILDERS-MAILS-OF-REV-307 (3): O593, O665, O1525
+   THE-SCENES-WORD-OF-2-20-PM (3): O2876, O2877, O2878
+   THE-SIX-CUES-OF-OWED-JSON (3): O694, O702, O703
+   O132-THE-SOFT-SHOVE (2): O374, O444
+   O84-THE-FIRST-STEER (2): O84, O1436
+   THE-BADGERS-KEGS (2): O1462, O1575
+   THE-KIT-STILLS-OF-DEC-3 (2): O237, O402
+   THE-LANDS-RIDE-OF-PLAYPROOF (2): O330, O379
+   THE-VIEWS-NOT-SET (2): O185, O1250
+   THE-WORDS-NO-SCREEN-SHOWS (2): O1788, O1789
+   THE-GATE-ON-THIS-MAIN (1): O89
+   (ii) By the same row named in (b), two rows of the lot or more:
+   O89 (OPEN, H riders_builder): O171, O290, O369
+   O132 (CLOSED, L2 sample_mapper): O374, O444
+   O350 (CLOSED, G screens_app_builder): O463, O471
+   O703 (OPEN, J2 boss_roles_builder): O694, O702
+   O798 (CLOSED, Q sheets_builder): O237, O402
+   O1315 (CLOSED, F scene_builder): O36, O1317
+   O1525 (OPEN, F scene_builder): O1428, O1473
+   O1602 (OPEN, Q sheets_builder): O1533, O1536
+   O1786 (OPEN, G screens_app_builder): O1788, O1789
+   O2816 (OPEN, D enemies_builder): O2778, O2791
+   (iii) By one same head (a sha of eight letters that stands in (e) of two rows or more):
+   4dd79fda: O2778, O2791, O2816
+   704740de: O1428, O1473
+   e235dfe7: O1428, O1473
+   ebefb26a: O665, O1525
+   (iv) The marks' painter's own mail of 8:21 PM (rev 307), sorted by floor reader 4 as one lot of 16 rows with no close and no move: 12 of them are in this lot: O1317 (NOW ON NOTHING), O1351 (NOW ON NOTHING), O1738 (NOW THE LEAD'S), O2015 (UNKNOWN), O332 (STAYS), O1352 (STAYS), O2226 (STAYS), O2227 (STAYS), O1428 (STAYS), O1473 (STAYS), O1467 (UNKNOWN), O2932 (STAYS).
+
+5. SAID OF MY OWN LINES. (1) O665 was mended between piece 1's mail and piece 2's (UNKNOWN to NOW ON NOTHING, by its owner's mail of 8:37 PM laid whole on O1525); piece 2 says so. (2) O593: the words of (e) were made plainer after piece 1 was mailed (the four later heads are named in the owner's mails of rev 307, which speak of other matters too); the proposal is the same, A HEAD HOLDS IT, 215a36f6. No other line of pieces 1 and 2 differs from what was mailed (MEASURED: the lines made anew by the script and set against the two files, 62 and 62, 1 and 0 differ). (3) Two rows of the lot name my own seat in the wait (O706: my second measure of the solids' helper, once the enemies' builder's callers are cut, no order given; O970: my mend is under a CLOSED row), and one row is my own (O2554: it stays on the app's builder's word). In O2617 the red 00ae70e5 a reader names is mine, a test alone on agent/weapons_helper-rows (MEASURED in my store, no fetch). (4) UNKNOWN stands on 4 rows: O1467 and O1535 (piece 2), O2015 (whether the common pack holds the pip's frame is read by no one, while the sheets' row O2100 is CLOSED) and O3202 (the data's builder's reading is laid on the row and lies in the part the lot cuts).
+6. WHAT I DID NOT DO. Nothing run, no tree read, no fetch, nothing closed; no row's column moved. The 900 and 2,000 cut hides the middle of the long rows: a later line there can turn a STAYS; where a bracket says a reading's head is cut away the rev and the reader are not known to me.
+
+
 ## LOT PJ, PIECE 2 OF 3 (the keeper's mail of 11:45 PM MT, Dec 11): rows 63 to 124 (O627 to O1738)
 
 Written 12:00 AM, Dec 12, MT (clock read). A reading for the keeper, by his two files; nothing run, nothing closed. The file mailed to him is LOT-PJ-piece2-weapons_helper.md; the same lines:
