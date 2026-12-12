@@ -1,6 +1,6 @@
 # effects_painter: report (newest on top)
 
-## Dec 11, 2026, 11:29 PM MT: THE KEEPER'S ELEVEN ROWS ANSWERED (rev 307), one line a row; my next by rule 24 (6) is O2983's measure of the Bridge with the cure. No take, no code moved.
+## Dec 11, 2026, 11:28 PM MT: THE KEEPER'S ELEVEN ROWS ANSWERED (rev 307), one line a row; my next by rule 24 (6) is O2983's measure of the Bridge with the cure. No take, no code moved.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
@@ -14,7 +14,7 @@ A SLIP caught before it cost anything: I wrote the keeper that I would ask the f
 
 MY PICK (rule 24 (6)): O2983's measure is the next row that is open and no look; it is in the floors builder's hands tonight because he holds e6621f0f and I do not (to lay that main under my seat wants the prober's word and my disk; not asked while his ride gives the same figures). Until then: nothing of mine waits on none but the takes' line (fx143, the lead's word).
 
-TAKES: 0 new; 44 kept since Dec 3, 2026, 2:32 AM MT. Working minutes: 12,627.
+TAKES: 0 new; 44 kept since Dec 3, 2026, 2:32 AM MT. Working minutes: 12,626. (A slip mended in the next commit: this entry was first headed 11:29 PM and 12,627, typed a minute ahead of the clock, which read 11:28:21 PM.)
 
 ## Dec 11, 2026, 10:58 PM MT: fx142 MAILED (head 7221ed49, the strip attached); the sheets builder asked to pack the three; the keeper told; A WORD OF MINE MADE MORE EXACT (the arrow's head); MY PICK OF THE NEXT ROW. No take, no code moved.
 
