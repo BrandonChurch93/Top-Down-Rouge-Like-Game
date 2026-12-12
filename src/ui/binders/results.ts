@@ -201,7 +201,10 @@ export const ROWS_WINDOW = 'damage rows list';
 /** The line of a weapon's damage a second (game-plan/GAME-PLAN-text.md, by its key). */
 const RATE = 'run.result.damage_dps';
 const isRow = (el: LayoutElement): boolean => /^damage row [^,]*$/.test(el.name) && kids(el).length > 0;
-const isArt = (el: LayoutElement): boolean => /^damage art /.test(el.name) && el.picture !== undefined;
+/** The head of the kit's rows of the elements' marks (public/assets/ui/kit/register.json; row O1487). */
+const ELEMENT_MARK = 'icon.element.';
+/** A row's picture, or the element's mark a mutation line's row shows in its place (`layMark`). */
+const isArt = (el: LayoutElement): boolean => /^damage art /.test(el.name) && (el.picture !== undefined || el.icon?.startsWith(ELEMENT_MARK) === true);
 const isRate = (el: LayoutElement): boolean => el.text_key === RATE;
 const isName = (el: LayoutElement): boolean => /^damage name /.test(el.name);
 const isRule = (el: LayoutElement): boolean => /^damage rule /.test(el.name);
@@ -566,8 +569,20 @@ function rateText(total: number, heldS: number): string {
  * with the word of the line's element in its blank, both by their keys. The rules count a mutation line's damage
  * under an id of its own (src/sim/weapons/frame.ts, mutationId: the line's id after `mutation_`; src/ui/words.ts
  * reads the same id): the lines are the data's, none typed here.
- * NOT BUILT HERE: the element's mark in the picture's place (the kit's carry row first; K5 stands till then).
+ * THE ELEMENT'S MARK IN THE PICTURE'S PLACE (row O1487; the lead's order of Dec 5, 2026, 6:08 AM MT: "the mark in
+ * the picture's place of the line's row"; the kit's half is met: the register's rows icon.element.<line> are
+ * held over a land and awaited by the two screens of the results, tests/world/kit/ui_kit.element_marks.test.ts).
+ * The row's picture becomes the mark: the kit's own piece, drawn as an icon alone in its box (src/ui/compose.ts),
+ * in the picture's own box, so it stands in the pictures' column and moves with its row as a picture does (`isArt`).
+ * PICK (rule 24, mine; no plan line gives the mark's size in the place): as high as the place is, and no wider:
+ * the place's lesser side, so the mark reads at the weight of the pictures over and under it.
  */
+function layMark(art: LayoutElement, line: string): void {
+  delete art.picture;
+  delete art.fit;
+  art.icon = `${ELEMENT_MARK}${line}`;
+  if (art.box !== undefined) art.icon_h = Math.min(art.box[W]!, art.box[H]!);
+}
 const MOUNT_ROW = 'run.result.damage_mount';
 const MOUNT_LINES = dataTableIds('mutations');
 const mountLineOf = (item: string): string | undefined => (ITEM_IDS.has(item) ? undefined : MOUNT_LINES.find((line) => item === `mutation_${line}`));
@@ -1349,9 +1364,9 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
       // picture for a line): a thing the list counts that is no item with a picture (src/ui/item-art.ts,
       // ITEM_IDS: the rules count a mutation line's damage under an id of its own, src/sim/weapons/frame.ts,
       // mutationId) shows none, as the composing's own row with no picture stands (the rows "–" of the
-      // carried files of Defeat). The kit's mark of the element is not held at the results' time (the register's
-      // rows icon.element.<line> are of hold "menus"): named to the lead, not built.
-      else if (k.picture !== undefined && !ITEM_IDS.has(shown)) k.hidden = true;
+      // carried files of Defeat). A mutation line's row shows the mark of its element there (row O1487, `layMark`):
+      // the kit's piece alone, no dark box, no plate and no ring under it.
+      else if (k.picture !== undefined && !ITEM_IDS.has(shown)) { if (line === undefined) k.hidden = true; else layMark(k, line); }
       // The row's picture is its weapon's own, in the form it was held in (the place's is its sample's).
       else showItem(k, shown);
     }
