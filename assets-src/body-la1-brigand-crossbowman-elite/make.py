@@ -222,9 +222,17 @@ def main():
         derive._cue.update(tool=module('look-sheet').danger_tool(), red=cue['red'],
                            boxes=json.load(open(os.path.join(HERE, cue['boxes'])))['keys'])
     derive.main()
+    # A HOLE OF THE BODY THAT THE ELITE RIM LEAVES NO FLOOR IN is closed by the dark edge (O3370). The rim is this
+    # part's and not its regular's, so the regular's derive.py knows nothing of it: assets-src/body-common/rim-gaps.py
+    # takes edge/ as derive.py left it, before crest.py and bake.py read it, and writes gaps.json. One of the plan's
+    # narrow gaps (BALANCE-feel.md l.214) it leaves as it lies, by derive.py's own measure of them.
+    gaps = importlib.util.spec_from_file_location('rim_gaps', os.path.join(HERE, '..', 'body-common', 'rim-gaps.py'))
+    closer = importlib.util.module_from_spec(gaps)
+    gaps.loader.exec_module(closer)
+    closer.close(HERE, derive.narrow_gaps)
     marks_path = os.path.join(HERE, 'marks.json')
     marks = json.load(open(marks_path))
-    marks['made_by'] = ['make.py', f'assets-src/{regular}/cut-keys.py', f'assets-src/{regular}/derive.py']
+    marks['made_by'] = ['make.py', f'assets-src/{regular}/cut-keys.py', f'assets-src/{regular}/derive.py', 'assets-src/body-common/rim-gaps.py']
     with open(marks_path, 'w') as f:
         json.dump(marks, f, indent=1)
         f.write('\n')

@@ -3,6 +3,7 @@
   "make.py",
   "assets-src/body-la1-gargoyle-hound/cut-keys.py",
   "assets-src/body-la1-gargoyle-hound/derive.py",
+  "assets-src/body-common/rim-gaps.py",
   "crest.py",
   "../body-common/bake.py"
  ],
