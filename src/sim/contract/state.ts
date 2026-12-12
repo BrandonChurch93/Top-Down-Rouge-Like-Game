@@ -4,7 +4,7 @@ import { buildData, parseLevelId } from './data';
 import { STEER_GRID } from './inputs';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
-import { stepSeconds } from './ticks';
+import { stepSeconds, ticksAtRate } from './ticks';
 import type { SimEventBody } from './events';
 import { PART_STANDS } from './types';
 import type { Barrier, BarrierEndHow, BossFight, BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, EntryMarks, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerGiven, PlayerNumbers, PlayerOptions, RunStart, SharedStatus, Solid, State, Tick, ViewSize, Vec } from './types';
@@ -251,6 +251,24 @@ export function wayForward(state: State): Vec {
 function onSteerGrid(v: number | undefined): number {
   if (v === undefined || !Number.isFinite(v)) return 0;
   return Math.max(-STEER_GRID, Math.min(STEER_GRID, Math.round(v)));
+}
+
+/**
+ * O3188 (game-plan/GAME-PLAN-exact-rules.md l.123, H3: "Resume an open hand or chest at its exact decision
+ * state, with fresh input guard"): the loop's write of an open decision's guard, anew. The `inputFrom` of
+ * the hand, the chest or the Revive prompt that stands open becomes what an opening on the gate's tick
+ * `from` would have left: `from` and the data's card_input_delay_s after it, the sentence each of the three
+ * owners writes at an opening (src/sim/cards, src/sim/chests, src/sim/rider; the two builders' yes of
+ * Dec 11, 2026, 3:57 PM MT). No other word of the overlay is written, and with no decision open nothing is.
+ * The loop calls it where the input `resume` closes a Pause, with the tick of that input, and where a ride
+ * is taken up (`resumeSim`), with the last tick of the gate the state has taken: so a state kept at the
+ * checkpoint of an opening, whose guard is whole, is taken up word for word as it was kept.
+ */
+export function guardAnew(state: State, data: SimData, from: Tick): void {
+  const overlay = state.run.overlay;
+  if (overlay === null) return;
+  // The count of steps is `ctx.ticks` of the same seconds (ctx.ts), which the owners call.
+  overlay.inputFrom = from + ticksAtRate(data.number('card_input_delay_s'), data.stepHz);
 }
 
 /**
