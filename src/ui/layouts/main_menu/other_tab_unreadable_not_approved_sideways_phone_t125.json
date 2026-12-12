@@ -1,0 +1,351 @@
+{
+ "screen": "Main menu, other_tab_unreadable_not_approved",
+ "screen_id": "main_menu",
+ "shape": "sideways_phone",
+ "proposals": [
+  "The Title's painting is a marked placeholder and the rider is a layer of his own, whole in the room the lettering and the actions leave him: made smaller where a card stands, as painted (UI68-3_m2), never cut by a card, and not under 0.5 of his size on the shape. Why: no clean painting exists, and Main shows the look that is equipped (M5, M7).",
+  "P2C-81 (a), as ruled: the three doors are one row at the right foot, 418 pt from the rider's region's left to the page's right, each 134 pt; the rider stands whole over them at 0.59 of his size on the shape. ",
+  "On this shape and Text size the lettering stands as the word alone: in the form before it the column does not hold. Why: the lettering is the one thing on the page that is not pressed (P2-45's reasoning); no control changes its size, and the rider stands whole. P2C-147 (e): nothing of the crest lies behind a letter.",
+  "The action column scrolls on this shape and Text size; the rows keep their full sizes. Why: the plan gives the sideways phone a \"shorter scrolling action column\" (SCREENS-menus.md line 495), and a row squeezed under its touch size is worse than a short scroll.",
+  "P2C-147 (j), as ruled: at rest the window's foot would cut `upgrades` showing 9 of its 52 pt, under a third, so the window's foot stands 10 pt higher and shows nothing of it; the scroll bar says the list goes on.",
+  "The card of a saved run this build cannot read (N15, LR390) is the dark card frame, as high as its words need: RESUME, under it the warning icon with the one reason line, and at its right end the kit's small icon box (the one Close wears) with Back's arrow turned round. No land, level, clock or build; no gold, no glow. Why the icon box: it is the kit's one part that is only ever pressed (gear, Back, Close), so the dark card reads as a way in and not as a notice; the whole card is the touch space and opens the panel.",
+  "In a read-only second tab the Resume card, LEVEL SELECT, UPGRADES and STORE are dimmed; STABLE and CODEX stay open and the focus goes to the first open entry (M33 dims starting, resuming and buying; looking is harmless). P2C-111 (b), as ruled: the banner of rule BN is the one reason line of rule DR here; the sentence is not drawn a second time by the doors. P2C-111 (c): with a banner the column may scroll at 100%; what goes under the fold is dimmed and cannot be pressed."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 2556 x 1179 px",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words ART OWED: Title painting, 2556 x 1179 px",
+     "box": [
+      375.0,
+      76.0,
+      233.5,
+      48.0
+     ],
+     "text": "ART OWED: Title painting",
+     "free": true,
+     "style": "small",
+     "size": 12,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "rider layer (knight; Greatsword rider owed)",
+   "box": [
+    493.5,
+    132.0,
+    240.0,
+    164.5
+   ],
+   "picture": "art/cache/knight_1280.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    59.0,
+    76.0,
+    306.0,
+    44.0
+   ],
+   "style": "title",
+   "size": 36.5,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "wallet",
+   "box": [
+    618.5,
+    83.0,
+    118.5,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 22.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "Settings",
+   "box": [
+    745.0,
+    76.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 24.0
+  },
+  {
+   "name": "action column",
+   "clip": "y",
+   "box": [
+    59.0,
+    128.0,
+    306.0,
+    231.0
+   ],
+   "content_h": 291.0,
+   "children": [
+    {
+     "name": "Resume card, unreadable run",
+     "box": [
+      7.0,
+      7.0,
+      282.0,
+      149.0
+     ],
+     "role": "row",
+     "part": "card.frame.dark",
+     "children": [
+      {
+       "name": "Resume card, unreadable run, heading",
+       "box": [
+        10.0,
+        10.0,
+        212.0,
+        29.0
+       ],
+       "style": "heading",
+       "size": 24,
+       "scales": false,
+       "align": "left",
+       "text_key": "menu.title.resume",
+       "state": "disabled"
+      },
+      {
+       "name": "Resume card, unreadable run, reason line",
+       "box": [
+        10.0,
+        43.0,
+        212.0,
+        96.0
+       ],
+       "style": "small_bold",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 8,
+       "icon": "icon.warning",
+       "icon_h": 19.0,
+       "gap": 4.0,
+       "text_key": "menu.resume.incompatible",
+       "state": "disabled"
+      },
+      {
+       "name": "Resume card, unreadable run, open mark",
+       "box": [
+        232.0,
+        54.5,
+        40.0,
+        40.0
+       ],
+       "part": "button.iconbox",
+       "icon": "icon.arrow",
+       "icon_h": 20.0
+      }
+     ],
+     "state": "disabled"
+    },
+    {
+     "name": "LEVEL SELECT",
+     "box": [
+      7.0,
+      164.0,
+      282.0,
+      60.0
+     ],
+     "role": "secondary",
+     "part": "button.disabled",
+     "state": "disabled",
+     "kind": "second2",
+     "children": [
+      {
+       "name": "LEVEL SELECT word",
+       "box": [
+        0.0,
+        4.0,
+        282.0,
+        34.0
+       ],
+       "style": "button_on_iron",
+       "size": 28.0,
+       "scales": false,
+       "icon": "icon.castle",
+       "icon_h": 26.0,
+       "text_key": "menu.main.level_select"
+      },
+      {
+       "name": "LEVEL SELECT helper",
+       "box": [
+        9.5,
+        38.0,
+        263.0,
+        18.0
+       ],
+       "style": "small",
+       "size": 12,
+       "scales": true,
+       "text_key": "menu.main.land_line",
+       "vars": {
+        "land": "Borderland Keep",
+        "level": 4
+       }
+      }
+     ],
+     "note": "STAND-IN on `button.disabled`: the icon `icon.castle` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+    },
+    {
+     "name": "UPGRADES",
+     "box": [
+      7.0,
+      232.0,
+      282.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.disabled",
+     "state": "disabled",
+     "style": "button_on_iron",
+     "size": 28.0,
+     "scales": false,
+     "icon": "icon.crossed_swords",
+     "icon_h": 26.0,
+     "text_key": "menu.main.upgrades",
+     "note": "STAND-IN on `button.disabled`: the icon `icon.crossed_swords` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+    }
+   ]
+  },
+  {
+   "name": "door STORE",
+   "box": [
+    375.0,
+    317.0,
+    134.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "style": "button_on_iron",
+   "size": 18.0,
+   "scales": false,
+   "icon": "icon.coin",
+   "icon_h": 18.5,
+   "kind": "dock",
+   "text_key": "menu.main.store"
+  },
+  {
+   "name": "door STABLE",
+   "box": [
+    517.0,
+    317.0,
+    134.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 18.0,
+   "scales": false,
+   "icon": "icon.horse.gold",
+   "icon_h": 24.5,
+   "kind": "dock",
+   "text_key": "menu.main.stable"
+  },
+  {
+   "name": "door CODEX",
+   "box": [
+    659.0,
+    317.0,
+    134.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 18.0,
+   "scales": false,
+   "icon": "icon.book",
+   "icon_h": 16.0,
+   "kind": "dock",
+   "text_key": "menu.main.codex"
+  },
+  {
+   "name": "banner other_tab",
+   "box": [
+    59.0,
+    12.0,
+    734.0,
+    56.0
+   ],
+   "role": "read",
+   "part": "banner.save",
+   "children": [
+    {
+     "name": "banner other_tab words 1",
+     "box": [
+      10.0,
+      13.5,
+      599.0,
+      29.0
+     ],
+     "style": "label",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "icon": "icon.warning",
+     "icon_h": 23.0,
+     "gap": 4.0,
+     "text_key": "menu.save.other_tab"
+    },
+    {
+     "name": "Take over",
+     "box": [
+      619.0,
+      8.0,
+      105.0,
+      40.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "gold",
+     "style": "button_on_gold",
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.save.take_over"
+    }
+   ]
+  }
+ ]
+}

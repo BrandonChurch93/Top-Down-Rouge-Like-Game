@@ -1,0 +1,541 @@
+{
+ "tree": "TREE: 27d1494bd79b0ce0635e7e57d818033255865830, with 1 uncommitted file(s) of src/ or assets-src/",
+ "main": "main 57b00891",
+ "every": 3,
+ "stepHz": 60,
+ "browser": "159.0.8154.6",
+ "windows": {
+  "ipad": {
+   "pxPerL": 131.37926125559483,
+   "zoom": 0.75,
+   "planPx": {
+    "regular": 137.9,
+    "elite": 177.4
+   },
+   "approvedPx": 138,
+   "footPx": {
+    "regular": 171.1346257115378,
+    "elite": 214.60802326101418
+   },
+   "floor": {
+    "palest": {
+     "atPx": [
+      1404,
+      390
+     ],
+     "sidePx": 312,
+     "luminance": 0.25403915886964423
+    },
+    "darkest": {
+     "atPx": [
+      1638,
+      858
+     ],
+     "sidePx": 312,
+     "luminance": 0.19972083999496115
+    }
+   },
+   "walk": {
+    "regular": [
+     {
+      "tick": 0,
+      "key": "move-1",
+      "heightPx": 138,
+      "widthPx": 133,
+      "pixels": 13344
+     },
+     {
+      "tick": 3,
+      "key": "move-1",
+      "heightPx": 138,
+      "widthPx": 133,
+      "pixels": 13344
+     },
+     {
+      "tick": 6,
+      "key": "move-1",
+      "heightPx": 138,
+      "widthPx": 133,
+      "pixels": 13344
+     },
+     {
+      "tick": 9,
+      "key": "move-2",
+      "heightPx": 137,
+      "widthPx": 135,
+      "pixels": 13113
+     },
+     {
+      "tick": 12,
+      "key": "move-2",
+      "heightPx": 137,
+      "widthPx": 135,
+      "pixels": 13113
+     },
+     {
+      "tick": 15,
+      "key": "move-3",
+      "heightPx": 135,
+      "widthPx": 125,
+      "pixels": 12463
+     },
+     {
+      "tick": 18,
+      "key": "move-3",
+      "heightPx": 135,
+      "widthPx": 125,
+      "pixels": 12463
+     },
+     {
+      "tick": 21,
+      "key": "move-3",
+      "heightPx": 135,
+      "widthPx": 125,
+      "pixels": 12463
+     },
+     {
+      "tick": 24,
+      "key": "move-4",
+      "heightPx": 137,
+      "widthPx": 137,
+      "pixels": 12962
+     },
+     {
+      "tick": 27,
+      "key": "move-4",
+      "heightPx": 137,
+      "widthPx": 137,
+      "pixels": 12962
+     },
+     {
+      "tick": 30,
+      "key": "move-5",
+      "heightPx": 137,
+      "widthPx": 136,
+      "pixels": 13027
+     },
+     {
+      "tick": 33,
+      "key": "move-5",
+      "heightPx": 137,
+      "widthPx": 136,
+      "pixels": 13027
+     },
+     {
+      "tick": 36,
+      "key": "move-5",
+      "heightPx": 137,
+      "widthPx": 136,
+      "pixels": 13027
+     },
+     {
+      "tick": 39,
+      "key": "move-6",
+      "heightPx": 137,
+      "widthPx": 129,
+      "pixels": 12723
+     },
+     {
+      "tick": 42,
+      "key": "move-6",
+      "heightPx": 137,
+      "widthPx": 129,
+      "pixels": 12723
+     },
+     {
+      "tick": 45,
+      "key": "move-1",
+      "heightPx": 138,
+      "widthPx": 133,
+      "pixels": 13344
+     }
+    ],
+    "elite": [
+     {
+      "tick": 0,
+      "key": "move-1",
+      "heightPx": 180,
+      "widthPx": 177,
+      "pixels": 24157
+     },
+     {
+      "tick": 3,
+      "key": "move-1",
+      "heightPx": 180,
+      "widthPx": 178,
+      "pixels": 24058
+     },
+     {
+      "tick": 6,
+      "key": "move-1",
+      "heightPx": 180,
+      "widthPx": 178,
+      "pixels": 24068
+     },
+     {
+      "tick": 9,
+      "key": "move-2",
+      "heightPx": 180,
+      "widthPx": 179,
+      "pixels": 23705
+     },
+     {
+      "tick": 12,
+      "key": "move-2",
+      "heightPx": 180,
+      "widthPx": 179,
+      "pixels": 23809
+     },
+     {
+      "tick": 15,
+      "key": "move-3",
+      "heightPx": 177,
+      "widthPx": 166,
+      "pixels": 22463
+     },
+     {
+      "tick": 18,
+      "key": "move-3",
+      "heightPx": 178,
+      "widthPx": 166,
+      "pixels": 22376
+     },
+     {
+      "tick": 21,
+      "key": "move-3",
+      "heightPx": 178,
+      "widthPx": 166,
+      "pixels": 22408
+     },
+     {
+      "tick": 24,
+      "key": "move-4",
+      "heightPx": 180,
+      "widthPx": 183,
+      "pixels": 23466
+     },
+     {
+      "tick": 27,
+      "key": "move-4",
+      "heightPx": 180,
+      "widthPx": 183,
+      "pixels": 23519
+     },
+     {
+      "tick": 30,
+      "key": "move-5",
+      "heightPx": 179,
+      "widthPx": 179,
+      "pixels": 23609
+     },
+     {
+      "tick": 33,
+      "key": "move-5",
+      "heightPx": 180,
+      "widthPx": 180,
+      "pixels": 23560
+     },
+     {
+      "tick": 36,
+      "key": "move-5",
+      "heightPx": 180,
+      "widthPx": 180,
+      "pixels": 23628
+     },
+     {
+      "tick": 39,
+      "key": "move-6",
+      "heightPx": 179,
+      "widthPx": 172,
+      "pixels": 22861
+     },
+     {
+      "tick": 42,
+      "key": "move-6",
+      "heightPx": 179,
+      "widthPx": 172,
+      "pixels": 22838
+     },
+     {
+      "tick": 45,
+      "key": "move-1",
+      "heightPx": 180,
+      "widthPx": 177,
+      "pixels": 24157
+     }
+    ]
+   }
+  },
+  "phoneSideways": {
+   "pxPerL": 128.58892297204727,
+   "zoom": 0.75,
+   "planPx": {
+    "regular": 135.0,
+    "elite": 173.6
+   },
+   "approvedPx": 135,
+   "footPx": {
+    "regular": 167.49993106338877,
+    "elite": 210.05000567483924
+   },
+   "floor": {
+    "palest": {
+     "atPx": [
+      1672,
+      228
+     ],
+     "sidePx": 305,
+     "luminance": 0.252742693510259
+    },
+    "darkest": {
+     "atPx": [
+      304,
+      0
+     ],
+     "sidePx": 305,
+     "luminance": 0.19988671491692872
+    }
+   },
+   "walk": {
+    "regular": [
+     {
+      "tick": 0,
+      "key": "move-1",
+      "heightPx": 134,
+      "widthPx": 131,
+      "pixels": 12800
+     },
+     {
+      "tick": 3,
+      "key": "move-1",
+      "heightPx": 134,
+      "widthPx": 131,
+      "pixels": 12800
+     },
+     {
+      "tick": 6,
+      "key": "move-1",
+      "heightPx": 134,
+      "widthPx": 131,
+      "pixels": 12800
+     },
+     {
+      "tick": 9,
+      "key": "move-2",
+      "heightPx": 134,
+      "widthPx": 131,
+      "pixels": 12554
+     },
+     {
+      "tick": 12,
+      "key": "move-2",
+      "heightPx": 134,
+      "widthPx": 131,
+      "pixels": 12554
+     },
+     {
+      "tick": 15,
+      "key": "move-3",
+      "heightPx": 132,
+      "widthPx": 122,
+      "pixels": 11931
+     },
+     {
+      "tick": 18,
+      "key": "move-3",
+      "heightPx": 132,
+      "widthPx": 122,
+      "pixels": 11931
+     },
+     {
+      "tick": 21,
+      "key": "move-3",
+      "heightPx": 132,
+      "widthPx": 122,
+      "pixels": 11931
+     },
+     {
+      "tick": 24,
+      "key": "move-4",
+      "heightPx": 134,
+      "widthPx": 135,
+      "pixels": 12418
+     },
+     {
+      "tick": 27,
+      "key": "move-4",
+      "heightPx": 134,
+      "widthPx": 135,
+      "pixels": 12418
+     },
+     {
+      "tick": 30,
+      "key": "move-5",
+      "heightPx": 134,
+      "widthPx": 132,
+      "pixels": 12463
+     },
+     {
+      "tick": 33,
+      "key": "move-5",
+      "heightPx": 134,
+      "widthPx": 132,
+      "pixels": 12463
+     },
+     {
+      "tick": 36,
+      "key": "move-5",
+      "heightPx": 134,
+      "widthPx": 132,
+      "pixels": 12463
+     },
+     {
+      "tick": 39,
+      "key": "move-6",
+      "heightPx": 134,
+      "widthPx": 127,
+      "pixels": 12184
+     },
+     {
+      "tick": 42,
+      "key": "move-6",
+      "heightPx": 134,
+      "widthPx": 127,
+      "pixels": 12184
+     },
+     {
+      "tick": 45,
+      "key": "move-1",
+      "heightPx": 134,
+      "widthPx": 131,
+      "pixels": 12800
+     }
+    ],
+    "elite": [
+     {
+      "tick": 0,
+      "key": "move-1",
+      "heightPx": 176,
+      "widthPx": 174,
+      "pixels": 23183
+     },
+     {
+      "tick": 3,
+      "key": "move-1",
+      "heightPx": 176,
+      "widthPx": 174,
+      "pixels": 23080
+     },
+     {
+      "tick": 6,
+      "key": "move-1",
+      "heightPx": 176,
+      "widthPx": 174,
+      "pixels": 23089
+     },
+     {
+      "tick": 9,
+      "key": "move-2",
+      "heightPx": 176,
+      "widthPx": 175,
+      "pixels": 22766
+     },
+     {
+      "tick": 12,
+      "key": "move-2",
+      "heightPx": 176,
+      "widthPx": 175,
+      "pixels": 22862
+     },
+     {
+      "tick": 15,
+      "key": "move-3",
+      "heightPx": 173,
+      "widthPx": 162,
+      "pixels": 21585
+     },
+     {
+      "tick": 18,
+      "key": "move-3",
+      "heightPx": 174,
+      "widthPx": 162,
+      "pixels": 21489
+     },
+     {
+      "tick": 21,
+      "key": "move-3",
+      "heightPx": 174,
+      "widthPx": 162,
+      "pixels": 21516
+     },
+     {
+      "tick": 24,
+      "key": "move-4",
+      "heightPx": 175,
+      "widthPx": 179,
+      "pixels": 22535
+     },
+     {
+      "tick": 27,
+      "key": "move-4",
+      "heightPx": 175,
+      "widthPx": 179,
+      "pixels": 22585
+     },
+     {
+      "tick": 30,
+      "key": "move-5",
+      "heightPx": 175,
+      "widthPx": 176,
+      "pixels": 22678
+     },
+     {
+      "tick": 33,
+      "key": "move-5",
+      "heightPx": 175,
+      "widthPx": 176,
+      "pixels": 22622
+     },
+     {
+      "tick": 36,
+      "key": "move-5",
+      "heightPx": 175,
+      "widthPx": 176,
+      "pixels": 22692
+     },
+     {
+      "tick": 39,
+      "key": "move-6",
+      "heightPx": 175,
+      "widthPx": 168,
+      "pixels": 21944
+     },
+     {
+      "tick": 42,
+      "key": "move-6",
+      "heightPx": 175,
+      "widthPx": 168,
+      "pixels": 21926
+     },
+     {
+      "tick": 45,
+      "key": "move-1",
+      "heightPx": 176,
+      "widthPx": 174,
+      "pixels": 23183
+     }
+    ]
+   }
+  }
+ },
+ "sheets": [
+  {
+   "name": "Dusk Knight - Ogre-Knight elite, the walk at the Elite's length with the rim beside its regular on land 1's painted floor, iPad at 100 and 300 percent (main 57b00891) - 3723x3282.jpg",
+   "bytes": 2912670
+  },
+  {
+   "name": "Dusk Knight - Ogre-Knight elite, the walk at the Elite's length with the rim beside its regular on land 1's painted floor, sideways phone at 100 and 300 percent (main 57b00891) - 3645x3242.jpg",
+   "bytes": 2859226
+  }
+ ]
+}

@@ -73,3 +73,51 @@ test('bestiary words: the health word of a boss, a giant and a lord is its class
   for (const kind of kinds) fails((a) => { a.balance[prov.healthCaps[kind].line - 1] = '| gone |'; }, /stands 0 times/);
   fails((a) => { a.balance.push(a.balance[prov.healthCaps.Giant.line - 1]); }, /stands 2 times/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('bestiary words: a body of the rosters with no entry or standing twice, a body of the catalogue with no name or no kind, a lord that is not the land\'s, an entry that is empty, a catalogue with no group, a land more than the lords, a capitals line that is no key, a giant on a class of no row and a lords\' word that is not the class row\'s, each by its own name', () => {
+  const ofText = view.order.find((id) => view.entries[id].from === 'text'), ofRoster = view.order.find((id) => view.entries[id].from === 'rosters');
+  const lord = view.order.find((id) => view.entries[id].from === 'lords'), lordLine = prov.entries[lord].line;
+  const bodyOf = (a, id) => a.rosters.lands.flatMap((l) => l.bodies).find((b) => Object.values(b.lines).some((v) => v?.raw === view.entries[id].lore));
+  const groupOf = (a, id) => Object.values(a.groups).find((g) => g.order.includes(id));
+  const landOf = (id) => Number(/\d+/.exec(view.entries[id].land)[0]);
+  // the rosters
+  fails((a) => { const b = bodyOf(a, ofRoster); delete b.lines[Object.keys(b.lines).find((k) => b.lines[k]?.raw === view.entries[ofRoster].lore)]; }, new RegExp(`the Bestiary's ${ofRoster} .* in 0 places \\(none\\)`));
+  fails((a) => { const land = a.rosters.lands.find((l) => l.bodies.includes(bodyOf(a, ofRoster))); land.bodies.push(bodyOf(a, ofRoster)); }, new RegExp(`^the rosters hold ${view.entries[ofRoster].name} twice in land ${landOf(ofRoster)}$`));
+  // the catalogue: the two cells every body bears, found as the ones that hold the view's name and kind
+  const item = catalogue.groups[Object.keys(catalogue.groups).find((g) => catalogue.groups[g].order.includes(ofText))].items[ofText];
+  for (const what of ['name', 'kind']) {
+    const cell = Object.keys(item).find((k) => item[k]?.raw === view.entries[ofText][what]);
+    assert.ok(cell, what);
+    fails((a) => { delete groupOf(a, ofText).items[ofText][cell]; }, new RegExp(`^the catalogue's ${ofText} has no shown name or no kind$`));
+  }
+  const lordItem = catalogue.groups[Object.keys(catalogue.groups).find((g) => catalogue.groups[g].order.includes(lord))].items[lord];
+  const nameCell = Object.keys(lordItem).find((k) => lordItem[k]?.raw === view.entries[lord].name);
+  fails((a) => { groupOf(a, lord).items[lord][nameCell].raw += ' of another land'; }, new RegExp(`^the catalogue's lord ${lord} \\(${view.entries[lord].name} of another land\\) is not the lord of land ${landOf(lord)} in the levels \\(${view.entries[lord].name}\\)$`));
+  fails((a) => { a.lands = a.lands.filter((l) => l.number !== landOf(lord)); }, new RegExp(`^the catalogue's lord ${lord} \\(${view.entries[lord].name}\\) is not the lord of land ${landOf(lord)} in the levels \\(undefined\\)$`));
+  fails((a) => { a.strings[prov.entries[ofText].key] = ' '; }, new RegExp(`: the Bestiary entry of ${ofText} is empty$`));
+  fails((a) => { a.strings[prov.entries[ofText].key] = view.entries[ofText].lore.length; }, new RegExp(`: the Bestiary entry of ${ofText} is empty$`));
+  fails((a) => { a.groups = {}; }, /^the catalogue holds no group /);
+  fails((a) => { a.lands.push({ ...a.lands[0], number: a.lands.length + 1 }); }, new RegExp(`^the Bestiary holds ${levels.lands.length} lords and the levels ${levels.lands.length + 1}$`));
+  // the faults of the lords' file are named with the line they stand on
+  fails((a) => { a.lords[lordLine - 1] = `- ${a.lords[lordLine - 1]}`; }, new RegExp(` line ${lordLine}: no plain lines stand under `));
+  fails((a) => { a.lords[lordLine - 1] = a.lords[lordLine - 1].split(/(?<=[.!?]) (?=[A-Z])/)[0]; }, new RegExp(` line ${lordLine}: the lines under .* are 1 sentence\\(s\\)`));
+  // the lords' class words and the health words
+  const capsLine = prov.lordClassCaps.line, firstCaps = view.lordClassCaps.order[0], word = view.lordClassCaps.words[firstCaps];
+  fails((a) => { delete a.strings[firstCaps]; }, new RegExp(` line ${capsLine}: the capitals line ${firstCaps} is no key of the text file$`));
+  fails((a) => { a.text[capsLine - 1] = a.text[capsLine - 1].replace('`' + word + '`', () => '`X' + word + '`'); }, new RegExp(` line ${capsLine}: the row \`\\{class_caps\\}\` gives the lords X${word} for ${firstCaps} and the class table's row is `));
+  const giant = prov.healthCaps.Giant.line, giantClass = view.healthCaps.Giant, written = new RegExp(`\\b${giantClass} class\\b`, 'i');
+  assert.ok(written.test(balanceLines[giant - 1]));
+  fails((a) => { a.balance[giant - 1] = a.balance[giant - 1].replace(written, (w) => `X${w.toLowerCase()}`); }, /: the class table's row "X\w+ \(`hp_x\w+`\)" stands 0 times; /);
+});
+
+test('bestiary words: a lord\'s heading, the capitals row and a class row that open their files are read; a heading with nothing under it to the end of its file stops the reader by name', () => {
+  const headings = levels.lands.map((land) => lordLines.findIndex((l) => l.startsWith('#') && l.includes(land.name) && l.endsWith(land.lord.name)));
+  assert.ok(headings.every((i) => i >= 0));
+  const first = Math.min(...headings), last = Math.max(...headings);
+  assert.deepEqual(clone(run((a) => { a.lords = a.lords.slice(first); }).value), view);
+  assert.deepEqual(clone(run((a) => { a.text = a.text.slice(prov.lordClassCaps.line - 1); }).value), view);
+  const rows = Object.values(prov.healthCaps).map((p) => p.line);
+  assert.deepEqual(clone(run((a) => { a.balance = a.balance.slice(Math.min(...rows) - 1); }).value), view);
+  fails((a) => { a.lords = [...a.lords.slice(0, last + 1), '']; }, new RegExp(` line ${last + 3}: no plain lines stand under `));
+});

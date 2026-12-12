@@ -13,7 +13,7 @@ import { args, at, ROOT } from '../../../../tools/lib.mjs';
 
 const a = args();
 const rides = ['judged', 'replays'].flatMap((d) => readdirSync(at(d)).filter((n) => n.endsWith('.json')).sort().map((n) => `${d}/${n}`));
-const server = await createServer({ configFile: false, root: ROOT, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true }, cacheDir: at('out/work/sheets/.vite-acts') });
+const server = await createServer({ configFile: false, root: ROOT, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true }, cacheDir: at('out/work/sheets/.vite-acts') });
 let failed = false;
 try {
   const { buildModules, createSim } = await server.ssrLoadModule('/src/sim/index.ts');

@@ -1,0 +1,253 @@
+{
+ "window": "wide",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "before": {
+  "commit": "ec18a4e101d8948137eebdc3fcc75b507b42d949",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 5:02 PM MT",
+  "window": "wide",
+  "starter": "rune_stones",
+  "subject": "grow"
+ },
+ "after": {
+  "commit": "36867a6441d9855c6d8d04ae275479da99cd056b",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 5:12 PM MT",
+  "window": "wide",
+  "starter": "rune_stones",
+  "subject": "grow"
+ },
+ "starter": "rune_stones",
+ "seed": 20261202,
+ "rides": {
+  "with": "the game's painter",
+  "none": "still.mjs --muteshapes rune_stones"
+ },
+ "litFrom": 10,
+ "roomPx": 3,
+ "pxPerL": 106.64910031723167,
+ "picks": {
+  "bits": 3,
+  "bitOfHit": 1.0,
+  "gapOfHit": 0.4,
+  "fromStone": 0.85,
+  "thin": 1.0,
+  "share": 0.6666666666666666,
+  "low": 0.5
+ },
+ "asLaidPx": {
+  "reach": 116.43,
+  "traceWide": 11.26,
+  "lift": 20.26,
+  "stoneRadiusDrawn": 17.77,
+  "stepOfTheDatasSpeed": 12.442,
+  "foot": 15.11,
+  "length": 26.66,
+  "gap": 10.66
+ },
+ "turnTick": 1270,
+ "theRulesCornerOnTheGroundPx": [
+  1006.13,
+  1398.99
+ ],
+ "theCutsMiddleOnTheGroundPx": [
+  991.35,
+  1418.3
+ ],
+ "ticksAfterTheTurnWithNoLengthLit": {
+  "before": [
+   1271,
+   1272,
+   1273,
+   1274
+  ],
+  "after": [
+   1271,
+   1272,
+   1273
+  ]
+ },
+ "risesFromTickToTickPx": {
+  "before": [
+   -0.45,
+   0.77,
+   0.01,
+   24.75,
+   -0.29,
+   0.14,
+   37.32,
+   0.19,
+   -0.2,
+   37.4
+  ],
+  "after": [
+   -0.45,
+   4.26,
+   16.21,
+   5.06,
+   19.82,
+   13.13,
+   4.22,
+   19.89,
+   13.2,
+   4.3
+  ]
+ },
+ "afterShortOfThePicksEndAtMostPx": 4.44,
+ "allowedShortPx": 5.0,
+ "cells": [
+  {
+   "tick": 1267,
+   "pxThatDifferBeforeAndAfter": 0
+  },
+  {
+   "tick": 1268,
+   "pxThatDifferBeforeAndAfter": 0
+  },
+  {
+   "tick": 1269,
+   "pxThatDifferBeforeAndAfter": 0
+  },
+  {
+   "tick": 1270,
+   "pxThatDifferBeforeAndAfter": 0
+  },
+  {
+   "tick": 1271,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theDrawnStoneFromTheCornerPx": 0.0,
+   "lastLitBehind_beforePx": 16.63,
+   "lastLitBehind_afterPx": 16.63,
+   "lengthsBegunByThePicks": 0,
+   "lengthsWholeByThePicks": 0,
+   "farEndByThePicks_afterPx": 17.77,
+   "farEndByThePicks_beforePx": 17.77,
+   "afterShortOfThePicksEndPx": 1.14
+  },
+  {
+   "tick": 1272,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theDrawnStoneFromTheCornerPx": 12.44,
+   "lastLitBehind_beforePx": 16.18,
+   "lastLitBehind_afterPx": 16.18,
+   "lengthsBegunByThePicks": 0,
+   "lengthsWholeByThePicks": 0,
+   "farEndByThePicks_afterPx": 17.77,
+   "farEndByThePicks_beforePx": 17.77,
+   "afterShortOfThePicksEndPx": 1.59
+  },
+  {
+   "tick": 1273,
+   "pxThatDifferBeforeAndAfter": 25,
+   "theDrawnStoneFromTheCornerPx": 24.88,
+   "lastLitBehind_beforePx": 16.95,
+   "lastLitBehind_afterPx": 20.44,
+   "lengthsBegunByThePicks": 1,
+   "lengthsWholeByThePicks": 0,
+   "farEndByThePicks_afterPx": 24.88,
+   "farEndByThePicks_beforePx": 17.77,
+   "afterShortOfThePicksEndPx": 4.44
+  },
+  {
+   "tick": 1274,
+   "pxThatDifferBeforeAndAfter": 130,
+   "theDrawnStoneFromTheCornerPx": 37.33,
+   "lastLitBehind_beforePx": 16.96,
+   "lastLitBehind_afterPx": 36.65,
+   "lengthsBegunByThePicks": 1,
+   "lengthsWholeByThePicks": 0,
+   "farEndByThePicks_afterPx": 37.33,
+   "farEndByThePicks_beforePx": 17.77,
+   "afterShortOfThePicksEndPx": 0.68
+  },
+  {
+   "tick": 1275,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theDrawnStoneFromTheCornerPx": 49.77,
+   "lastLitBehind_beforePx": 41.71,
+   "lastLitBehind_afterPx": 41.71,
+   "lengthsBegunByThePicks": 1,
+   "lengthsWholeByThePicks": 1,
+   "farEndByThePicks_afterPx": 41.77,
+   "farEndByThePicks_beforePx": 41.77,
+   "afterShortOfThePicksEndPx": 0.06
+  },
+  {
+   "tick": 1276,
+   "pxThatDifferBeforeAndAfter": 25,
+   "theDrawnStoneFromTheCornerPx": 62.21,
+   "lastLitBehind_beforePx": 41.42,
+   "lastLitBehind_afterPx": 61.53,
+   "lengthsBegunByThePicks": 2,
+   "lengthsWholeByThePicks": 1,
+   "farEndByThePicks_afterPx": 62.21,
+   "farEndByThePicks_beforePx": 41.77,
+   "afterShortOfThePicksEndPx": 0.68
+  },
+  {
+   "tick": 1277,
+   "pxThatDifferBeforeAndAfter": 133,
+   "theDrawnStoneFromTheCornerPx": 74.65,
+   "lastLitBehind_beforePx": 41.56,
+   "lastLitBehind_afterPx": 74.66,
+   "lengthsBegunByThePicks": 2,
+   "lengthsWholeByThePicks": 1,
+   "farEndByThePicks_afterPx": 74.65,
+   "farEndByThePicks_beforePx": 41.77,
+   "afterShortOfThePicksEndPx": -0.01
+  },
+  {
+   "tick": 1278,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theDrawnStoneFromTheCornerPx": 87.1,
+   "lastLitBehind_beforePx": 78.88,
+   "lastLitBehind_afterPx": 78.88,
+   "lengthsBegunByThePicks": 2,
+   "lengthsWholeByThePicks": 2,
+   "farEndByThePicks_afterPx": 79.1,
+   "farEndByThePicks_beforePx": 79.1,
+   "afterShortOfThePicksEndPx": 0.22
+  },
+  {
+   "tick": 1279,
+   "pxThatDifferBeforeAndAfter": 25,
+   "theDrawnStoneFromTheCornerPx": 99.54,
+   "lastLitBehind_beforePx": 79.07,
+   "lastLitBehind_afterPx": 98.77,
+   "lengthsBegunByThePicks": 3,
+   "lengthsWholeByThePicks": 2,
+   "farEndByThePicks_afterPx": 99.54,
+   "farEndByThePicks_beforePx": 79.1,
+   "afterShortOfThePicksEndPx": 0.77
+  },
+  {
+   "tick": 1280,
+   "pxThatDifferBeforeAndAfter": 135,
+   "theDrawnStoneFromTheCornerPx": 111.98,
+   "lastLitBehind_beforePx": 78.87,
+   "lastLitBehind_afterPx": 111.97,
+   "lengthsBegunByThePicks": 3,
+   "lengthsWholeByThePicks": 2,
+   "farEndByThePicks_afterPx": 111.98,
+   "farEndByThePicks_beforePx": 79.1,
+   "afterShortOfThePicksEndPx": 0.01
+  },
+  {
+   "tick": 1281,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theDrawnStoneFromTheCornerPx": 124.42,
+   "lastLitBehind_beforePx": 116.27,
+   "lastLitBehind_afterPx": 116.27,
+   "lengthsBegunByThePicks": 3,
+   "lengthsWholeByThePicks": 3,
+   "farEndByThePicks_afterPx": 116.43,
+   "farEndByThePicks_beforePx": 116.43,
+   "afterShortOfThePicksEndPx": 0.16
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The Rune Stone's trace grows in after a corner, before and after, in the game, level 1 from tick 1270, the computer, 36867a64 - main 57b00891 - 2664x2745.png",
+  "bytes": 2988147
+ },
+ "faults": "(1) flicker or pop: a growing length begins as a speck of a few px, apart from the stone and from the length before it (the lower row, ticks 1276 and 1279); less than a whole length at once, but a speck that appears. (2) one thing reads as another: on the first four ticks after the turn the line at the stone is the bounce's own blue tick of the new way, drawn in both rows, which runs ahead of the stone as well as behind it; the first growing length lies under it and is not told apart from it (ticks 1273, 1274), so the cure is hardly seen there. (3) motion that stutters or floats: NOT SEEN, a leaf is no film; the far end rises unevenly from tick to tick where a gap is crossed. (4) flicker or pop, not cured here: on the tick an edge sets the stone (1270) the whole trace still lies for one tick, and the trace of the way before the corner is gone at once. (5) does not match the approved picture: no approved picture of the Rune Stones stands (WE3-4 is a draft); not compared."
+}

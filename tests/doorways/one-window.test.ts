@@ -98,7 +98,10 @@ describe('a picture of one window is counted with its window alone', () => {
       // The kept bytes count every file of the menus: a window that changes its family keeps what it fetched.
       const kept = (file: string) => 33 + (PAINTINGS[file]!.tail ?? 0);
       expect(m.keptBytes).toBe(['paint.desk.png', 'paint.slate.png', 'paint.tall.png', 'paint.long.png', 'rider.png'].reduce((n, f) => n + kept(f), 0));
-      expect(m.peakBytes).toBe(loaded('bar.png') + rider + heaviest + m.keptBytes);
+      // The menus' sum by rule (told; no land stands in this tree, so the peak is the base and the kept bytes).
+      const menusBytes = (m as unknown as { menusBytes: number }).menusBytes;
+      expect(menusBytes).toBe(loaded('bar.png') + rider + heaviest + m.keptBytes);
+      expect(m.peakBytes).toBe(loaded('bar.png') + m.keptBytes);
       // Every picture keeps its row; which window is counted, and each window's own, is said.
       expect(m.rows.length).toBe(6);
       expect(windowsIn(m)).toEqual({
@@ -106,7 +109,7 @@ describe('a picture of one window is counted with its window alone', () => {
         of: [
           { window: 'desk', files: 1, bytes: loaded('paint.desk.png'), peakBytes: loaded('bar.png') + rider + loaded('paint.desk.png') + m.keptBytes },
           { window: 'long', files: 1, bytes: loaded('paint.long.png'), peakBytes: loaded('bar.png') + rider + loaded('paint.long.png') + m.keptBytes },
-          { window: 'slate', files: 1, bytes: heaviest, peakBytes: m.peakBytes },
+          { window: 'slate', files: 1, bytes: heaviest, peakBytes: menusBytes },
           { window: 'tall', files: 1, bytes: loaded('paint.tall.png'), peakBytes: loaded('bar.png') + rider + loaded('paint.tall.png') + m.keptBytes },
         ],
       });

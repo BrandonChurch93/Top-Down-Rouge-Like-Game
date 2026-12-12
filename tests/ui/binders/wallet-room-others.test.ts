@@ -19,7 +19,8 @@
 // no word and no control it did not meet as composed, but in the two places wallet-room holds as owed for the
 // ten: the header's title on the upright phone and Main's lettering on the sideways phone (the stand-in of a
 // painting owed). OWED, one expected fail: it meets nothing at all.
-// OWED for two, each an expected fail, so the day it is cured is seen: the Armoury and the Bestiary. MEASURED
+// OWED for two until the cure of Dec 10, 2026 (src/ui/codex-head.ts; the two tests turned with it, see the
+// foot of this file), each then an expected fail: the Armoury and the Bestiary. MEASURED
 // with the same wrap laid on them and taken off again (Dec 10, 2026, in no head): the gold is then drawn at its
 // size, and the pill grown to the left stands on the tab ACHIEVEMENTS from five digits, on the computer and on
 // the sideways phone. Where the pill or the tabs go is a pick of their owner's, not made here.
@@ -211,11 +212,12 @@ describe('the wallet on the Abandon prompt, the Resume panel, the Armoury and th
   it.fails('OWED: on the Abandon prompt and the Resume panel the grown pill meets no word and no control at all', () => {
     expect(CURED.flatMap((screen) => walk(screen).meets).map((meet) => meet.at)).toEqual([]);
   });
-  // OWED (the head of this file): the day a binder sizes its pill its test turns, and its row of tests/tools/skips.list.ts goes out with the cure.
-  it.fails('OWED: the Armoury draws a wallet of one digit up to the most a wallet keeps at the size of its row', () => {
+  // TURNED (Dec 10, 2026, with the cure, by the head of this file; the third screens' helper, the binders' owner): the two tabs wear
+  // the Codex's head (src/ui/codex-head.ts: the pill as wide as its gold, the tabs giving it room; held whole by codex-head.test.ts).
+  it('the Armoury draws a wallet of one digit up to the most a wallet keeps at the size of its row', () => {
     expect(walk('codex_armoury').narrow).toEqual([]);
   });
-  it.fails('OWED: the Bestiary draws a wallet of one digit up to the most a wallet keeps at the size of its row', () => {
+  it('the Bestiary draws a wallet of one digit up to the most a wallet keeps at the size of its row', () => {
     expect(walk('codex_bestiary').narrow).toEqual([]);
   });
 });

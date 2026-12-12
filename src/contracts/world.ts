@@ -68,10 +68,12 @@ export interface WorldFlags {
   /**
    * A named elite in veteran trim (kit/REQUESTS.md R46; game-plan/ENEMIES-elites.md l.24, "Starting on Level 6
    * of each land, named elites appear in veteran trim"; ENEMIES-animation.md l.32, the veteran ring): on a
-   * body's item, living, going off or dead. Optional only until `FLAG` of src/world/index.ts carries the
-   * value too (that file is not the scene's): the scene sets the bit from this rev on.
+   * body's item, living, going off or dead. The scene sets the bit. Owed of every list typed by this
+   * (the keeper's row O408, Dec 11, 2026): `FLAG` of src/world/index.ts carries the value, and the scene's
+   * own list too (src/scenes/level/kinds.ts), so the word that was optional while one of them lacked it is
+   * so no more.
    */
-  readonly veteran?: 2048;
+  readonly veteran: 2048;
   /**
    * Reduce Motion is on (kit/REQUESTS.md R63; kit/addenda/012-sizes-and-lengths.md rule 7, "With Reduce Motion
    * on it holds one strength from its start to its end"; game-plan/GAME-PLAN-settings.md l.97): in every
@@ -148,6 +150,17 @@ export interface WorldItem {
    * To undo: this sentence.
    */
   readonly angle: number;
+  /**
+   * kind enemy (kit/REQUESTS.md R224; asked by the giants' painter for row O2633; the lead's ruling ct70 of
+   * Dec 10, 2026, 2:14 PM MT, YES as a working pick): the way the body moves on the ground on this tick, in
+   * radians as `angle` is: atan2(dy, dx) on the state's ground, 0 to the right of the screen, a quarter turn
+   * down it; not mirrored by `facing`. Written by the scene from the same step of the body it reckons
+   * `facing` from; a reader reads it and never writes it. It is the way of the MOVE, not of the aim:
+   * `angle` stays what it was before the word. Absent: the body stands on this tick, and every other kind.
+   * A move straight to the right is told as 0, so a painter asks whether the word is there, never whether
+   * it is nought. A painter that does not read it lays the body as before the word.
+   */
+  readonly moveAngle?: number | undefined;
   readonly arc: number;
   /**
    * 1: it looks to the right; -1: to the left. On a ring of the look `shuffleDust` (see `look`): the sign of
@@ -337,6 +350,10 @@ export interface WorldItem {
    * `how` 'shattered', src/sim/contract/events.ts; until the field sends it, the scene's own reading: it
    * ended before its time, a Skylord's block by its fight's word) and 'spent' on every other end. `since`,
    * `until`, `stateSince` and `hole` absent.
+   * R181, THE WORDS OF AN END (Dec 10, 2026, 9:51 PM MT; the lead's ruling ct84; the scene's builder's yes,
+   * stamped 9:47 PM MT, not read; corrected 9:51 PM MT, read; BARRIER_ENDS of src/sim/contract/types.ts): where the event tells `how`, `state` is
+   * 'shattered' on `how` 'shattered', 'sunk' on `how` 'sunk', and 'spent' on `how` 'spent' and on 'lowered'
+   * (the barrier's own ending picture); on `how` 'moved' NOTHING ENDED and NO gone item is listed.
    * BUT A ROW (a barrier with a spine: `x2`, `y2` not 0, 0) that ended before its time SINKS WHERE IT
    * STOOD (the scene's builder's words of Dec 5, 2026, 12:02 PM MT, as sent): its kept item is listed as
    * (A) is, `form` '', among the bodies by its ground anchor in the place of the order it stood in, ONLY
@@ -348,6 +365,11 @@ export interface WorldItem {
    * and `hole` absent. A round block that shattered and every barrier whose time ran out lie flat as (C)
    * says. Until the field sends barrierEnded every row that left the field's list before its `until`
    * sinks so; with `how` told, 'shattered' sinks and 'lowered' is drawn as spent.
+   * R181 (the same yes, in the scene's builder's words: "The row that sinks where it stood: 'sunk' where
+   * told so, 'spent' on 'lowered', 'shattered' on 'shattered', as every other row"), IN PLACE OF the last
+   * clause above once the scene reads the two words: a row told 'sunk' SINKS WHERE IT STOOD as this
+   * paragraph says, with `state` 'sunk'; told 'lowered' it says 'spent' and told 'shattered' 'shattered',
+   * as every other barrier; told 'moved' it lists no item.
    * (D) FALLING (the block of a Block Drop, from the strike's first tick to the tick it lands): `form`
    * 'falling' AND `state` 'falling', over every body and the shots, ONLY where a painter answers for
    * (solid, barrier, falling) that is not the look's own. `stateSince` the strike's first tick, `until` the
@@ -407,7 +429,7 @@ export interface WorldItem {
    * length `until` - `stateSince`. On the look `thawed` (listed from the first tick 'frozen' is gone from
    * `shown` on a body still listed): `stateSince` that tick and no `until`. No `state` and no `card` on
    * any status item; `stateSince` and `until` are absent on every other look of status.
-   * On a raised solid (kind solid, the look `barrier`): `state` 'passing', 'shattered', 'spent' or
+   * On a raised solid (kind solid, the look `barrier`): `state` 'passing', 'shattered', 'sunk' (R181), 'spent' or
    * 'falling', with `stateSince` and `until` as the sentence at `lanedAt` says them for each listing.
    * On a dead body (an item with `deadAt`; the scene's ask of Dec 5, 2026, 6:06 PM MT, the lead's row of
    * 6:00 PM MT): `state` 'aloft' where its owner said the body aloft (Enemy.pose 'air') at the last tick
@@ -505,10 +527,13 @@ export interface WorldItem {
    * step's length in L; `size2` 0: not told, and `angle` is then 0, so a painter reads `size2` before
    * `angle`. A circle of no flight carries 0 in both, as before the words.
    * T55 (the lead's loan of Dec 6, 2026, 6:01 PM MT; the effects' painter's pick and the scene builder's,
-   * 5:46 PM MT): on a flown circle `arc` how far it has flown since its way last turned, in L, to its place
-   * on this tick (WeaponShape.sinceTurn of src/sim/contract/types.ts, handed on as the rules say it), so
-   * that a trace behind it lies on no ground past its corner; `arc` 0: not told or nought, as on a circle
-   * of no flight, and the trace is then drawn as before the word.
+   * 5:46 PM MT; restated Dec 10, 2026, by the lead's ct75 on the effects' painter's ask): on a flown circle
+   * `arc` how far it has flown since its way last turned, in L, to its place on this tick
+   * (WeaponShape.sinceTurn of src/sim/contract/types.ts, handed on as the rules say it), so that a trace
+   * behind it lies on no ground past its corner. `arc` 0 on a flown circle: nought, the tick of a turn or of
+   * the release, and no trace is laid behind it on that tick. `arc` below 0 on a flown circle: not told (its
+   * shape says no `sinceTurn`), and the trace is then drawn as before the word; a circle of no flight
+   * carries 0 in `arc`, as before the word.
    * `t` = (now less `from`) over (`until` less `from`), 0 to 1, between two ticks; `state` its phase (tell,
    * armed, live); `stateSince` = `from` and `until` = `until`, the rules' ticks.
    * `facing`: the sense of a sector's sweep, 1 = clockwise as the player sees it, -1 = against the clock
@@ -823,13 +848,25 @@ export interface WorldItem {
    * item is the first with this word: every field of the mark stands on it as on the first, the same
    * numbers of the same picture (its places and sizes, `look`, `form`, `t`, `liveAt`, `endAt`, `mark`,
    * `cut`, `hole`, `paintCut`, `maker`), so a painter keeps no memory of the first to paint the second.
+   * WHAT THE FIRST CARRIES OF THE WALLS (kit/REQUESTS.md R128; the scene's working pick, which the contract
+   * follows by the lead's ruling ct99 of Dec 11, 2026, 3:39 AM MT; the scene builder's words of 3:42 AM
+   * MT): on a mark whose hazard carries the walls' clip and whose shape has a centre (see `paintCut`,
+   * `wedges`), where a solid of the clip stands nearer the item's `x`, `y` than `size` +
+   * `mark_paint_outset_L`, the first carries `wedges` and with them the box of every such solid, and its
+   * paint, the fill too, ends at them. THIS TURNS one sentence of the lead's ruling of Dec 6, 2026, 12:04
+   * AM MT (the map walls as boxes "ON THE LINE'S ITEM ALONE, so no paint moves"): that sentence stands for
+   * the walls the line alone carries, below, and no longer says that a first never ends at a wall: a
+   * clipped mark's first does.
    * ONE THING the second may carry that the first does not (the lead's ruling of Dec 6, 2026, 12:04 AM MT,
    * on the floors' builder's fault of 12:01 AM MT: the pale line ran on over a map wall's face, where the
-   * mark's own paint is hidden): the map's walls, as more boxes of `paintCut.boxes`, each in the form and
-   * the frame of a box there and read by the rule of `paintCut` as it stands, so the line is cut at a map's
-   * wall and no paint of the first moves. Every box of the first stands on the second too. A painter of
-   * the line reads the line's own `paintCut` and still keeps no memory of the first. Which walls of the
-   * map are handed, and in which pictures, is the scene's to say.
+   * mark's own paint is hidden): the map's walls as the scene draws them, as more boxes of `paintCut.boxes`
+   * after the first's, each in the form and the frame of a box there and read by the rule of `paintCut` as
+   * it stands, so the line is cut at a map's wall, and by these boxes no paint of the first moves. Every
+   * box of the first stands on the second too, first in the list; a wall may then stand twice, once as
+   * the rules' solid and once as drawn, and takes no more by it. Where no drawn wall reaches the line, the
+   * second's boxes are the first's. A painter of the line reads the line's own `paintCut` and still keeps
+   * no memory of the first. Which walls of the map are handed, and in which pictures, is the scene's to
+   * say.
    * Absent: on a hazard's first listing, which is painted as it always was, and on every other kind; there
    * is no false. Which hazards are listed a second time, and in which pictures, is the scene's to say by
    * the ruling. A painter of the kind hazard reads the word from the rev that lists a second item: one that
@@ -958,6 +995,24 @@ export interface WorldItem {
    */
   readonly from?: { readonly x: number; readonly y: number } | undefined;
   readonly flown?: number | undefined;
+  /**
+   * kind shot (the lead's ct86 of Dec 10, 2026, 10:04 PM MT; the effects' painter's ask fx88 and his word
+   * of 10:10 PM MT: "on kind `shot` the item says which missile it is"): the id of the data of the body
+   * that loosed the missile, the word that body's own item of the kind enemy says in `look`
+   * (`enemy_la1_brigand_crossbowman`; src/sim/contract/types.ts, Enemy.body). The body is the one the
+   * rules name: `makerOf(hazard)` (src/sim/contract/maker.ts), which is `Hazard.ownerId` wherever it names
+   * a body, whichever module owns the missile: an enemy's, an elite's, a boss's, a lord's, a helper's.
+   * The same word on every tick of the flight. The body may be gone from the state while its missile
+   * flies: the scene keeps the word from the tick it first lists the missile. Absent, never '': where
+   * `makerOf` reads null (the rules tell no shooter), where the scene has seen no body of that id (a state
+   * shown by hand), and on every other kind. By it a painter knows whose missile it lays. Two missiles of
+   * one body are told apart by `card` (see `state`, ON AN ITEM OF A HAZARD: the code its maker wrote on
+   * the hazard), where the maker wrote one. `look` and `form` on a shot stay what the scene wrote before
+   * the word. A painter that does not read it lays the missile as before the word. Written by the scene
+   * from the rev that fills it; before it no shot says one. A reader reads it and never writes it. To
+   * undo: the key and the clause.
+   */
+  readonly by?: string | undefined;
   /**
    * The path of a bolt of several pieces (the round after T53; the lead's ruling of Dec 6, 2026, 1:00 PM
    * MT, point 5, the file lent by name at 1:04 PM MT for this one word; the scene builder's sentence of

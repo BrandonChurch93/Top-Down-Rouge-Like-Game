@@ -54,8 +54,9 @@ import { afterEndSaid, SCROLLS, turnedWords, windowNames, windowsAsked } from '.
 import { committedReplayFiles, configWindows, isCommitted, CONFIG } from './lib/views-read.mjs';
 import { countLine, judgedRows, judgedText } from './lib/judged-list.mjs';
 import { JUDGED_DIR, isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
+import { refuseDataOnDisk } from './lib/judged-data.mjs';
 import { rideReadings } from './lib/judged-ride.mjs';
-import { WORDS as VIEWS_WORDS, clipLength, encoderFound, headlessHashes, heldWords, main as unitViews, writeWindow } from './views.mjs';
+import { WORDS as VIEWS_WORDS, capWords, clipLength, encoderFound, headlessHashes, heldWords, main as unitViews, writeWindow } from './views.mjs';
 
 export const OUT = 'out/work/view';
 export const CLOCKS = ['step', 'world', 'wave'];
@@ -190,6 +191,9 @@ export async function main(a = args()) {
   // knownWords), then a word that does not go with what was asked (the list, a unit's views, a replay's still).
   const head = 'tools/view.mjs';
   knownWords(a, WORDS, { tool: 'npm run view', head });
+  // Then, before a ride is played, drawn or stored: the data on disk is the data set the MANIFEST names, or
+  // the command ends here with NOT JUDGED (row O2013; tools/lib/judged-data.mjs).
+  refuseDataOnDisk();
   if (a.list !== undefined) {
     knownWords(a, LIST_WORDS, { tool: 'npm run view -- --list', head });
     return list(a);
@@ -259,7 +263,7 @@ async function write(a, cfg, ask, rules, hz, found, since) {
     if (r.fault) { console.log(`view:   FAIL  ${r.name} (${r.window}): ${r.fault}`); continue; }
     const own = `; Flashing ${r.flashing}${r.flashingTold === null ? ' (asked; the page does not say what the scene was told)' : ' (the scene was told so)'}${r.ownWindow ? '' : `; NOT this window's own replay: the field's edges are the recording window's`}`;
     if (r.kind === 'still') console.log(`view:   still ${r.file}: ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; step ${r.step} (world tick ${r.run.tick}, second ${r.second.toFixed(2)}), the screen ${r.screen.id}/${r.screen.moment}, ${proofWords(r)}${turnedWords(r)}${afterEndSaid(r)}; cost ${seconds(r.seconds)}${own}`);
-    else console.log(`view:   clip  ${r.file}: ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; ${clipLength(r)}${heldWords(r.held, r.fps)}, steps ${r.firstStep} to ${r.lastStep} (world ticks ${r.firstTick} to ${r.lastTick}), ${proofWords(r)}; cost ${seconds(r.seconds)} (${seconds(r.picturesSeconds / (r.ridePictures ?? r.pictures))} a picture)${own}`);
+    else console.log(`view:   clip  ${r.file}: ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; ${clipLength(r)}${heldWords(r.held, r.fps)}${capWords(r)}, steps ${r.firstStep} to ${r.lastStep} (world ticks ${r.firstTick} to ${r.lastTick}), ${proofWords(r)}; cost ${seconds(r.seconds)} (${seconds(r.picturesSeconds / (r.ridePictures ?? r.pictures))} a picture)${own}`);
   }
   writeJson(`${ask.out}/view.json`, record({
     made: mt(), replay: found.path, replayCommitted: committed, seed: found.replay.seed, level: found.replay.start.level, capRow: found.replay.capRow,

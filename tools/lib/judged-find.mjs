@@ -138,7 +138,8 @@ const listOf = (words) => (typeof words === 'string' && words !== '' ? words.spl
  * The rules, by name. Each takes the trace and gives { step, words } (and `atEnd` where the step is the ride's
  * end): the step whose picture the view is, and what stands there in plain words; it throws, by what the ride lacks, when the ride never shows it.
  * A rule of a clip that lays the clip round a moment also takes `ask.clipSteps`, the clip's length in steps,
- * and its step is the clip's first; one whose clip runs from one moment to another gives `lengthSteps` too.
+ * and its step is the clip's first; one whose clip runs from one moment to another gives `lengthSteps` too
+ * (none does since row O2252 was ruled; the set still takes a length of a rule's own).
  * A rule whose ride shows less than the table's words gives `limit`, the sentence that says so in the view's row.
  * PICK (kit/07-QUALITY-BAR.md l.99 to l.108 says what each view shows and not which of the ride's moments it
  * is; l.97 leaves the second to the Builder): each rule below is the plainest reading of its words, and the
@@ -358,10 +359,14 @@ export const FINDERS = {
   },
   /**
    * "one weapon from its first level to its evolved form across a replay": the first weapon of the ride to
-   * evolve, from the step the knight first holds it to the clip's own length after it has evolved.
-   * PICK (kit/07-QUALITY-BAR.md l.105 says "across a replay" and l.97 leaves a clip's length to the Builder):
-   * this clip's length is found with its start, the road of the weapon and the unit's clip length on, so that
-   * the evolved form is seen at work; it stops at the ride's end when that comes first.
+   * evolve, the step of its turn to the evolved form in the middle of the clip.
+   * RULED (row O2252 of the keeper's list, the lead's pm268 of Dec 11, 2026, 7:54 AM MT: "20 s with the turn in
+   * the middle"; kit/07-QUALITY-BAR.md l.97 leaves a clip's length to the Builder): the clip is as long as the
+   * unit's own clip, as the rider's clip holds its mutation's last rise in its middle. Before the ruling the
+   * clip ran from the step the knight first held the weapon to the clip's length after the turn, ten minutes
+   * and more of a ride, stopped by its maker for the disk when it was drawn; the weapon at its first level is
+   * still4 of the unit.
+   * The words say where the knight first holds the weapon and at which rank.
    */
   firstWeaponEvolves(trace, ask) {
     const clipSteps = clipStepsOf(ask, 'firstWeaponEvolves');
@@ -370,8 +375,7 @@ export const FINDERS = {
     const [item] = evolvedOf(done);
     const from = trace.find((t) => weaponsOf(t).some((w) => w.item === item));
     const rank = weaponsOf(from).find((w) => w.item === item).rank;
-    const end = Math.min(trace.at(-1).step, done.step + clipSteps);
-    return { step: from.step, lengthSteps: end - from.step, words: `${item} from the step the knight first holds it (step ${from.step}, rank ${rank}) to its evolved form (step ${done.step}) and on to step ${end}` };
+    return { step: clipAround(done.step, done.step, clipSteps), words: `${item} turns to its evolved form at step ${done.step}, in the middle of the clip (the knight first holds it at step ${from.step}, rank ${rank})` };
   },
   /**
    * "a chest opening into an evolution": a chest of the ride over which a weapon evolves, its steps in the

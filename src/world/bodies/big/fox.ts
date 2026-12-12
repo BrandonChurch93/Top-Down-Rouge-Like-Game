@@ -26,16 +26,25 @@
 import { runnerKit } from '../../../sim/boss/runner';
 import { buildData } from '../../../sim/contract/data';
 import { ticksOf } from '../../../sim/contract/ticks';
+import type { WorldItem, WorldSink } from '../../../contracts/world';
+// the bits from their own file, not through the world's door (the note at `../regular` below)
+import { FLAG } from '../../sheets/words';
 import type { Clip } from '../clip';
 import { keyAt } from '../clip';
-import { stepHz } from '../plan';
+import { hitLookOf, reducedHitTint, stepHz } from '../plan';
+// of the regular bodies' file the TYPE alone: that file opens the world's door as it loads, and the door reads
+// this file's FOX_PART while it does (./index.ts), so a file that loaded this one first met the door half made
+// (tests/world/bodies/big/big.test.ts, crank-over.test.ts). The shadow's frame is told by the painter.
+import type { FrameBook } from '../regular';
 import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
-import { BIG_SHARES, bigPoseAt, blowMoment, even, holds, recoiled } from './big';
+import { BIG_SHARES, bigPoseAt, blowMoment, even, holds, recoiled, walkKept } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
-import { bigTimes, bossChargePoseRate, bossRunPoseRate, bossShadowShare, codeMotionOfBig, landOf, partKeys } from './plan';
+import { bigTimes, bossChargePoseRate, bossRunPoseRate, bossShadowShare, codeMotionOfBig, hitPulseRgb, landOf, partKeys } from './plan';
 import saddlesJson from './saddles.json';
+import { layShape } from './shape';
+import { leanOf } from './way';
 
 /** The part of assets-src/ that holds his keys. Its id, pack and form are the part's own (keys.json). */
 export const FOX_PART = 'body-la1-fox-plunder-rider' satisfies PartName;
@@ -49,6 +58,12 @@ export interface Saddles {
   readonly ride: readonly string[];
   /** How far the rider's layer is laid from the feet of each key of the mount, in L, above 0 down the screen. */
   readonly down: Readonly<Record<string, number>>;
+  /**
+   * The loose coins, where the part's painter cut them out of its keys (./saddles.mjs, coinsOf): `frame`, the one
+   * coin's key; `at`, for each key that hangs coins, each coin's middle from the part's ground point, `[out, down]`
+   * in L of the picture's own space, `out` above 0 toward the side the key faces, `down` above 0 down the screen.
+   */
+  readonly coins?: { readonly frame: string; readonly at: Readonly<Record<string, readonly (readonly number[])[]>> } | undefined;
 }
 export type SaddledPart = keyof typeof saddlesJson.parts;
 export function saddlesOf(part: SaddledPart): Saddles {
@@ -160,7 +175,11 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
    * The boar's key of the gallop at a moment, and the rider's key over it: `over` undefined is the riding clip,
    * a rider key for each half of the boar's loop (the part's `ridePlay`).
    * PICK (the eight keys hold the trunk's rise and fall as painted, FOX 3: the code adds no bob of its own, which
-   * would fight the painted one): no squash; the lean of a body that goes where it looks, as a walk leans.
+   * would fight the painted one): no squash; the lean of a walk (./big.ts, BIG_SHARES.walkLean).
+   * THE LEAN GOES THE WAY HE RIDES (row O2633; ./way.ts; the lead's ruling gp173 of Dec 10, 2026): by the share
+   * of his way that goes down the screen, so that riding up for the upper gate the boar lifts its head and
+   * riding down it dips it; on a level ride and where the item says no way he rides upright. BEFORE he leaned
+   * to the side he faced, whatever he climbed, and rode up the screen with the boar's head turned down it.
    */
   const riding = (at: BigMoment, now: number, clip: string, key: number, t: number, over?: string): BigPose => {
     const c = at.speed !== undefined && at.speed > fast ? sprint : clips.move;
@@ -168,8 +187,12 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     const u = holds(at) ? 0 : phased(now, at.id, c.ticks), under = keyAt(c, u);
     const ride = saddles.ride[clamp(Math.floor((u / c.ticks) * saddles.ride.length), 0, saddles.ride.length - 1)]!;
     const frame = `${mount}-${under + 1}`;
-    return { frame, clip, key, t, squash: 0, tilt: m.tiltRad * BIG_SHARES.walkLean, alpha: 1, over: { frame: over ?? ride, dy: saddles.down[frame] ?? 0 } };
+    return { frame, clip, key, t, squash: 0, tilt: LEAN * leanOf(at.way), alpha: 1, over: { frame: over ?? ride, dy: saddles.down[frame] ?? 0 } };
   };
+  /** The most the ride leans: the walk's share of the tilt limit. */
+  const LEAN = m.tiltRad * BIG_SHARES.walkLean;
+  /** A ridden pose with a hit's recoil: thrown back no farther than the ride leans (./big.ts, walkKept). */
+  const thrown = (p: BigPose, at: BigMoment, now: number): BigPose => walkKept(recoiled(clips, p, at, now), LEAN);
 
   /** A ridden pose of a card aimed behind him, in its tell and its strike: laid away from the aim (BEHIND above). */
   const back = (p: BigPose, at: BigMoment): BigPose =>
@@ -194,11 +217,11 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
       if (layered) {
         // the rider's key of the card's clip, by the card's own times; the boar gallops on under it
         const p = bigPoseAt(clips, { ...at, hitAt: undefined }, now);
-        return recoiled(clips, back(riding(at, now, p.clip, p.key, p.t, p.frame), at), at, now);
+        return thrown(back(riding(at, now, p.clip, p.key, p.t, p.frame), at), at, now);
       }
       // PICK (Cart Fishtail, R4, is the stronger form's, and the stronger form is not painted): he rides on; the
       // rules' own mark tells the attack. A false tell of another card would be worse than none.
-      return recoiled(clips, back(riding(at, now, 'ride', 0, since), at), at, now);
+      return thrown(back(riding(at, now, 'ride', 0, since), at), at, now);
     }
     // The opening, and its two lead-ins (the head of this file).
     if (word === OPENING || word === GORED || word === SHIED) {
@@ -219,7 +242,7 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     // through. The second key, "the boar's full Sprint", is the gallop itself and is not laid: named in the report.
     if (word === GATE) {
       if (at.stateSince !== undefined && since < times.hold) return recoiled(clips, held('escape-1', 'escape', 0, since), at, now);
-      return recoiled(clips, riding(at, now, 'ride', 0, since), at, now);
+      return thrown(riding(at, now, 'ride', 0, since), at, now);
     }
     if (word === GONE) return held(`escape-${escape}`, 'escape', escape - 1, since);
     // The rest that follows Caltrop Spill: the strike's key and the recovery's three, evenly over the rest.
@@ -232,7 +255,7 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     if (word === SPILLED && at.stateSince !== undefined && at.until !== undefined && at.until > at.stateSince) {
       const c = even(spill, at.until - at.stateSince), key = keyAt(c, clamp(since, 0, c.ticks)), strikes = n(`${rider}-caltrop-strike`);
       const frame = key < strikes ? `${rider}-caltrop-strike-${key + 1}` : `${rider}-caltrop-recovery-${key - strikes + 1}`;
-      return recoiled(clips, riding(at, now, key < strikes ? `${rider}-caltrop-strike` : `${rider}-caltrop-recovery`, key < strikes ? key : key - strikes, since, frame), at, now);
+      return thrown(riding(at, now, key < strikes ? `${rider}-caltrop-strike` : `${rider}-caltrop-recovery`, key < strikes ? key : key - strikes, since, frame), at, now);
     }
     // The flinch's three baked keys (the boar thrown up), only where he STANDS (./big.ts: never over a tell, a
     // strike, a recovery, the opening or the entry). RULED Dec 6, 2026 (the lead, 4:58 AM MT; working, a
@@ -251,10 +274,10 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     // The rest while running: the riding key, the glance back, the chest; a hit recoils it.
     if ((word === REST || word === SPILLED) && left !== undefined) {
       const c = clips.rest, t = (((c.ticks - left) % c.ticks) + c.ticks) % c.ticks, key = keyAt(c, t);
-      return recoiled(clips, riding(at, now, REST, key, t, key === 0 ? undefined : `${rider}-rest-${key}`), at, now);
+      return thrown(riding(at, now, REST, key, t, key === 0 ? undefined : `${rider}-rest-${key}`), at, now);
     }
     // The run (the bag's `run` and `start`, a beat, and a moment that says no state): the riding clip; a hit recoils it.
-    return recoiled(clips, riding(at, now, 'ride', 0, since), at, now);
+    return thrown(riding(at, now, 'ride', 0, since), at, now);
   };
 
   const poseAt = (item: BigMoment, now: number): BigPose => {
@@ -277,7 +300,112 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     if (t < times.deathHitstop) return { ...living(died, at.deadAt), clip: 'hitstop', t };
     return back(bigPoseAt(clips, at, now), died);
   };
-  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt };
+  // his death's last key (game-plan/boss-cards/LA1-borderland-keep.md l.165): "a short spray and a ring of coins, fading";
+  // the ring is his own layer's (layRing below), the spray the effects painter's, called by the big bodies' painter
+  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt, behind: coinsBehind(part, clips.deathKeys), spray: true };
+}
+
+/** The colour a picture is laid in where nothing tints it. */
+const WHITE = 0xffffff;
+/** The clip a falling body's pose names (./big.ts, bigPoseAt): the freeze of the blow names another. */
+const DEATH = 'death';
+
+/**
+ * HIS LOOSE COINS, ONE SMALL LAYER BEHIND THE CHEST (O1497 of work/OWED.md; the card, l.160: "Painted apart: ...
+ * the chest and its spill"; l.162: "Small motion: cloak and tail streaming, coins bouncing"). His part's painter
+ * cut the loose coins out of the keys and left ONE coin, with its edge, and for each key the places its coins
+ * hung at as painted (the part's keys/index.json; ./saddles.json, `coins`, made by ./saddles.mjs). What the big
+ * bodies' painter lays behind his body (./painter.ts, `behind`): the one coin at each place of the key shown,
+ * hung by the coin's own anchor, the middle of its paint.
+ *   WHOSE KEY: the rider's, where two layers are laid (`pose.over`): his coins ride with him, moved down with the
+ *   saddle as his key is; else the one baked key's. The place is from the feet, so it is stretched by the key's
+ *   squash and leaned about the feet with the key, and the coin's own picture is stretched and turned as the key
+ *   is: a coin lies where the key's painting had it, as if it were still paint of the key.
+ *   THE SIDE: the body's as drawn (the painter hands the item on the side it is laid to, ./painter.ts, drawnSide),
+ *   so the coins stay behind the chest where he is laid away from his aim.
+ *   THROUGH AN EASE out of a key (BigPose.ease) the key before keeps its coins at the share the pose's own key has
+ *   not yet grown to, and the pose's key hangs its own at the grown share: the coins change as the keys do.
+ *   A HIT: each coin wears its own shape in the body's colour of the hit, at the body's strength of it, as the
+ *   coins did when they were paint of the key (./painter.ts, the hit); under the player's `flashing` reduced the
+ *   bodies' tint for the tint's own time, under off nothing.
+ *   A KEY THAT KEEPS ITS PAINTED SPRAY names no place and hangs none; the last key of the death names none and
+ *   lays the ring of his death (layRing below).
+ *   A PACK THAT HOLDS NO COIN (the game's until the sheets' builder packs the part anew) hangs none: nothing else
+ *   of the body's picture moves.
+ * PICKS, mine by RULE 24 (no line of the plan says how a coin of the layer moves; the card asks "coins bouncing"
+ * of the painted keys, and the keys' places are that bounce, key by key): the code adds NO motion of its own to a
+ * coin, so the layer is the same under Reduce Motion, where "Body keys ... still play" (game-plan/
+ * ENEMIES-animation.md l.102). NAMED, not cured here (the knight's painter's own fresh eye): the count of coins
+ * changes key to key, so a coin appears or goes at a key's change, as the painted coins did; the one coin is
+ * smaller than the coins the baked keys had painted. To undo: `behind` off the body foxBody returns.
+ */
+function layCoins(part: PartName, coins: NonNullable<Saddles['coins']>, last: string, shadow: string, frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
+  const name = `${part}/${coins.frame}`, f = frames(name);
+  if (!f) return;
+  // the fall's last key, by the pose (a painter told its moment by another than the item says the death there alone)
+  if (pose.clip === DEATH && pose.frame === last) { layRing(part, coins.frame, shadow, frames, item, sink, pose, scale, alpha); return; }
+  const edgeName = `${part}/edge-${coins.frame}`, edge = frames(edgeName);
+  const hit = (item.flags & FLAG.flash) !== 0 ? hitLookOf(sink.flashing) : undefined;
+  const tint = reducedHitTint(), now = sink.now ?? 0;
+  const shown = hit === 'white' || (hit === 'tint' && (item.hitAt === undefined || now - item.hitAt < tint.ticks));
+  const hang = (key: string, dy: number, squash: number, tilt: number, strength: number): void => {
+    const places = coins.at[key];
+    if (places === undefined || !(strength > 0)) return;
+    const tall = 1 + squash, rot = tilt * item.facing;
+    for (const [outL, downL] of places) {
+      const out = (outL ?? 0) * scale * item.facing, up = -((downL ?? 0) + dy) * scale * tall;
+      const x = item.x + out * Math.cos(rot) + up * Math.sin(rot), y = item.y + out * Math.sin(rot) - up * Math.cos(rot);
+      sink.picture(name, x, y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, strength, f.ax, f.ay);
+      if (edge) sink.picture(edgeName, x, y, edge.wL * scale * item.facing, edge.hL * scale * tall, rot, WHITE, strength, edge.ax, edge.ay);
+      if (shown) layShape(sink, frames, part, coins.frame, f, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], x, y, rot, hit === 'tint' ? tint.rgb : hitPulseRgb(), hit === 'tint' ? strength * tint.alpha : strength);
+    }
+  };
+  const ease = pose.ease, under = ease ? frames(`${part}/${ease.frame}`) : undefined;
+  if (ease && under) hang(ease.frame, 0, ease.squash, ease.tilt, alpha * (1 - ease.grown));
+  hang(pose.over?.frame ?? pose.frame, pose.over?.dy ?? 0, pose.squash, pose.tilt, ease && under ? alpha * ease.grown : alpha);
+}
+
+/**
+ * THE RING OF COINS OF HIS DEATH'S LAST KEY (O2607 of work/OWED.md; the card, l.165: "Death: ... 3, the chest
+ * bursts open; 4, a short spray and a ring of coins, fading"). The last key is painted as the still wreck alone
+ * (the part's keys/index.json: its loose paint taken out), so the ring is laid here of the one coin: `coins` of
+ * them evenly round the turn, on an oval about the wreck's middle on the ground, one coin's width clear of the
+ * wreck's sides (the key's own box, as the book answers it) and as flat as the bodies' shadow lies (the shared
+ * shadow's own frame: the game's picture of a round patch of ground), each nearer or farther by a share of
+ * `sway` so that no ruler shows. Behind the wreck: the far coins lie hidden by it. Each at the wreck's own
+ * strength, so the ring fades with the key (./big.ts, deathStrength).
+ * PICKS, mine by RULE 24 where the plan is silent, the code's own and no number of the game: the count; the
+ * sway; the oval's size by the wreck's box. STILL: no coin moves, so the ring is the same under Reduce Motion.
+ * NOT LAID HERE: the card's "short spray" of the same key. It is the effects painter's (the lead's word of
+ * Dec 10, 2026, 5:43 AM MT) and the big bodies' painter calls it over the wreck (./painter.ts, deathSprayOf).
+ * A LOOK NOT YET SEEN BY BRANDON: working, and named so in the report.
+ * To undo: the ring's line off layCoins; the last key then lays none.
+ */
+export const FOX_RING = { coins: 8, sway: 1 / 4 } as const;
+function layRing(part: PartName, coin: string, shadowFrame: string, frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
+  const f = frames(`${part}/${coin}`), wreck = frames(`${part}/${pose.frame}`), shadow = frames(shadowFrame);
+  if (!f || !wreck || !shadow || !(shadow.wL > 0) || !(alpha > 0)) return;
+  const edgeName = `${part}/edge-${coin}`, edge = frames(edgeName);
+  const w = wreck.wL * scale, cx = item.x + (1 / 2 - wreck.ax) * w * item.facing;
+  const rx = w / 2 + f.wL * scale, ry = (rx * shadow.hL) / shadow.wL;
+  for (let k = 0; k < FOX_RING.coins; k++) {
+    const turn = (TURN * (k + 1 / 2)) / FOX_RING.coins, far = 1 + FOX_RING.sway * (((k * APART_SHARE) % 1) - 1 / 2);
+    const x = cx + rx * far * Math.cos(turn) * item.facing, y = item.y + ry * far * Math.sin(turn);
+    sink.picture(`${part}/${coin}`, x, y, f.wL * scale * item.facing, f.hL * scale, 0, WHITE, alpha, f.ax, f.ay);
+    if (edge) sink.picture(edgeName, x, y, edge.wL * scale * item.facing, edge.hL * scale, 0, WHITE, alpha, edge.ax, edge.ay);
+  }
+}
+
+/**
+ * What his body holds behind it (./painter.ts, BigBody.behind): his loose coins, hung where his key names them, by
+ * the big bodies' own painter wherever it paints him. A part that names no coin holds nothing.
+ * The game's line of him (./index.ts) is not touched: it asks the big bodies' painter for his body, as before.
+ */
+function coinsBehind(part: PartName, deathKeys: number): BigBody['behind'] {
+  const coins = saddlesOf(part as SaddledPart).coins;
+  if (coins === undefined) return undefined;
+  const last = `death-${deathKeys}`;
+  return (frames, shadow) => (item, sink, pose, scale, alpha) => layCoins(part, coins, last, shadow, frames, item, sink, pose, scale, alpha);
 }
 
 /**

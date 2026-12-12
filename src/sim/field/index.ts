@@ -5,12 +5,13 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data. Another module is reached only through ctx.modules.
-import { PICKUP_KINDS, enemyById, stepSeconds, takeId } from '../contract/index';
+import { NO_TICK, PICKUP_KINDS, enemyById, stepSeconds, takeId } from '../contract/index';
 import type { BossStage, Bounds, Coin, Ctx, EndRoute, Enemy, FieldModule, Gem, GroundThing, JsonObject, PickupKind, RunPhase, State, Vec } from '../contract/index';
 import { cos, hypot, sin } from '../../core/math';
 import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { barriersStepTold, lowerBarrierTold, raiseBarrier } from './barriers';
+import { bossChestWaitTicks } from './chest-wait';
 import { clearSolids, freePlace, freePlaceAlong, gatesNear, solidsNear, solidsWindow } from './solids';
 import { borderInside, boundsOf, gatesOf, nearestOnBorder, wallGap, wallsOf } from './maps';
 import type { Gate, Walls } from './maps';
@@ -194,9 +195,10 @@ function nearest<T extends { id: number; pos: Vec }>(list: readonly T[], from: V
  * Put a gem on the ground. At the cap of gem_merge_over the new raw XP joins the nearest large gem (tie:
  * older, then id), or promotes the nearest gem if none is large; the source's place is the origin of the
  * distance and nothing moves (BALANCE-build.md l.134; BALANCE.md l.353). No XP is lost.
+ * Given back: the id of the gem laid or joined; null where the XP is not above nothing and no gem is laid.
  */
-function placeGem(state: State, ctx: Ctx, pos: Vec, xp: number): void {
-  if (!(xp > 0)) return;
+function placeGem(state: State, ctx: Ctx, pos: Vec, xp: number): number | null {
+  if (!(xp > 0)) return null;
   const gems = state.field.gems;
   if (gems.length >= ctx.data.number('gem_merge_over')) {
     const large = ctx.data.numbers('gem_tier_breaks').length;
@@ -204,10 +206,37 @@ function placeGem(state: State, ctx: Ctx, pos: Vec, xp: number): void {
     if (into) {
       into.xp += xp;
       into.tier = large;
-      return;
+      return into.id;
     }
   }
-  gems.push({ id: takeId(state, 'gem'), pos: freePlace(state, ctx, pos, 0), xp, tier: gemTier(ctx, xp) });
+  const id = takeId(state, 'gem');
+  gems.push({ id, pos: freePlace(state, ctx, pos, 0), xp, tier: gemTier(ctx, xp) });
+  return id;
+}
+
+/**
+ * A gem laid with the contract's word `flies` (GroundThing, src/sim/contract/modules.ts; R235 of
+ * kit/REQUESTS.md, the lead's rf64 of Dec 11, 2026, 12:27 AM MT; BALANCE.md l.369, a middle boss pays "one
+ * shower of gems that all fly to him"): it is pulled to the rider from the tick it is laid, wherever it lies,
+ * in view or out of it, and is credited on arrival as any gem (exact-rules B1, "Apply XP when collected").
+ * The pull is the Horn's own lines (usePickup): the id stands in flyGems, the ids sorted and the ages read
+ * anew; an id that flies already keeps its age. So it flies as every pulled gem flies, at pullSpeed
+ * (BALANCE-feel.md l.194, l.486), and step 9 is its one reader: nothing flies while the knight is down or the
+ * run is not live, a gem in flight at the Clear is settled with every dropped gem (beginClear, F4), and one
+ * in flight at any other end is not credited (settleRun, G3). These lines were first written by the bosses'
+ * builder (his mail of Dec 11, 2026, 12:31 AM MT) and are taken as mine.
+ * PICK (BALANCE-build.md l.134, "merge new raw XP into the nearest large gem ... No XP is lost", says nothing
+ * of a share that flies and joins a gem at the cap of gem_merge_over): THE GEM JOINED FLIES, with all the XP
+ * it held before, from wherever it lies (BALANCE.md l.369: "gems that all fly to him"). A player sees it: a
+ * large gem far off comes to him with the shower. To undo: `place` pulls the id only where the gem is new.
+ */
+function pullGem(state: State, id: number): void {
+  const own = ownOf(state);
+  const fly = agesOf(own.flyGems, own.flyGemAge);
+  if (fly.has(id)) return;
+  fly.set(id, 0);
+  own.flyGems = [...fly.keys()].sort((a, b) => a - b);
+  own.flyGemAge = own.flyGems.map((flying) => fly.get(flying)!);
 }
 
 /**
@@ -628,7 +657,8 @@ function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at:
     own.flyGemAge = own.flyGems.map((id) => fly.get(id)!);
   } else if (kind === PICKUP.keg) {
     // Kills the visible ordinary enemies, helpers too; an elite, a giant, a boss and a lord take one hit of
-    // min(max health x share, cap) by the pairs of keg_large_hit_by_class (BALANCE-build.md l.124).
+    // min(max health x share, cap) by the pairs of keg_large_hit_by_class, the share raised by the Rot the
+    // body carries and the cap not (BALANCE-build.md l.124).
     const pairs = ctx.data.numbers('keg_large_hit_by_class');
     const largeOrder = ['elite', 'giant', 'boss', 'lord'];
     for (const e of [...state.enemies]) {
@@ -650,7 +680,20 @@ function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at:
       // CONTRACT 2, for a frontal guard: a keg's blast is an area hit and comes from where the keg lay
       // (ENEMIES-behaviours.md l.163, "area hits ... bypass guard"; the manager's ruling of Dec 2, 2026,
       // 10:43 PM MT, Part 1 point 1: "A keg's blast is one too").
-      else ctx.modules.enemies.damage(state, ctx, { enemyId: e.id, amount: Math.min(e.maxHp * pairs[large * 2]!, pairs[large * 2 + 1]!), weapon: PICKUP.keg, crit: false, kind: 'area', from: { x: at.x, y: at.y } });
+      else {
+        // ROW O2883 (BALANCE-build.md l.124, "Rot can amplify up to the same listed HP cap"; l.90, "All
+        // non-scripted damage gains the strongest unexpired bonus"): the share of a body that carries Rot is
+        // raised by its Rot's bonus, and the cap of its class holds the raised hit as it holds the plain one.
+        // The bonus is the weapons' to say (contract, WeaponsModule.rot: "the strongest unexpired bonus of
+        // Rot on this body now ... The door lays no bonus and no cap: the asker does").
+        // PICK (BALANCE-build.md l.90 names the norm, status_rot_damage_taken, and a larger row of the
+        // evolved Flail that only the weapons' bag knows; src/sim/contract/modules.ts, WeaponsModule.rot,
+        // "Absent = the asker's own stand-in"): with a weapons' module that gives no door, a body that shows
+        // Rot (Enemy.shown, E14) takes the norm, which is low under an evolved row and never high. To undo:
+        // the words after `??` below, once every weapons' module gives the door.
+        const bonus = ctx.modules.weapons.rot?.(state, ctx, e.id) ?? ((e.shown ?? []).includes('rot') ? ctx.data.number('status_rot_damage_taken') : 0);
+        ctx.modules.enemies.damage(state, ctx, { enemyId: e.id, amount: Math.min(e.maxHp * pairs[large * 2]! * (1 + bonus), pairs[large * 2 + 1]!), weapon: PICKUP.keg, crit: false, kind: 'area', from: { x: at.x, y: at.y } });
+      }
     }
   } else if (kind === PICKUP.phial) {
     // The Stillwater Phial (BALANCE-build.md l.125; GAME-PLAN-systems.md l.127, "Freezes ordinary enemies on
@@ -795,6 +838,43 @@ type BuiltField = FieldModule & Required<Pick<FieldModule, 'solidsWindow' | 'sol
   /** The escape gates of the run's level whose middle lies within x0 to x1 along x (./maps.ts). A stand-in as walls is. */
   gates(state: State, ctx: Ctx, x0?: number, x1?: number): Gate[];
 };
+
+/**
+ * The id of the chest on the ground that is not yet touched, on this tick: the chest of the boss that died
+ * last, while its death still plays; undefined when none is held.
+ *
+ * PICK (game-plan/GAME-PLAN-systems.md l.68: "each drops a chest when killed", game-plan/BALANCE-build.md
+ * l.118: "Drops stay until taken", and game-plan/BALANCE-feel.md l.193, the touch radius of a chest, name no
+ * tick from which a dropped chest is touched; the lead's sc173 of Dec 10, 2026: "a chest that the knight can
+ * take must be seen", and the scene shows a boss's chest "from the fade of the last death picture; the rules
+ * own moment of the drop unchanged"): the chest of a boss or a war chest is touched from the tick the scene
+ * first shows it and not before: the death's tick, and the hitstop, the fall less one key, and the tick
+ * after, each in whole ticks (game-plan/ENEMIES-bosses.md l.223: "A boss's death plays 0.12 s of hitstop (a
+ * tiny freeze) and a shockwave of dust, then the body falls and fades in 1.0 s"; l.231: "the four keys take
+ * 0.25 s each of the 1.0 s fall and fade"). The figure has one place, ./chest-wait.ts, bossChestWaitTicks,
+ * which the scene reads too (the lead's word of 9:53 AM MT that day). Before it, a knight on a dying boss's place opened its chest on the tick of the
+ * kill, in no picture (MEASURED by the floors' builder, tests/world/floors/giant-chest-after-fall.test.ts).
+ * An elite's chest is touched at once, as before. The reading easiest to undo: this one function; with it
+ * gone the loop of collect is what it was. The other reading: no rule moves and the scene shows the chest
+ * from its drop.
+ *
+ * Nothing new is kept, so no state moves but where a chest was taken early: the death's tick is the boss's
+ * own record (state.stats.bossKillTicks, written by its death on the tick of the drop, before this step 9),
+ * and the held chest is the youngest chest of a fight on the ground (chests are never taken off the list;
+ * ids rise with the drops). An older chest of a fight does not wait again. A Runner that got away leaves no
+ * tick on the record (NO_TICK), and nothing is held after it. The boss that ends a level drops no chest
+ * (ENEMIES-bosses.md l.185) and its death clears the clock (Clock.held, `cleared`): nothing is held after it.
+ */
+function heldChest(state: State, ctx: Ctx): number | undefined {
+  const kills = state.stats.bossKillTicks;
+  const died = kills.length > 0 ? kills[kills.length - 1]! : NO_TICK;
+  if (died <= NO_TICK || state.clock.held === 'cleared') return undefined;
+  const shown = died + bossChestWaitTicks((name) => ctx.data.number(name), (seconds) => ctx.ticks(seconds));
+  if (state.clock.tick >= shown) return undefined;
+  let held: number | undefined;
+  for (const c of state.field.chests) if (c.source !== 'elite') held = c.id;
+  return held;
+}
 
 export const field: BuiltField = {
   init(state, ctx) {
@@ -964,9 +1044,12 @@ export const field: BuiltField = {
       }
     }
 
-    // A touched chest is noted, oldest first; step 13 opens it (exact-rules F1).
+    // A touched chest is noted, oldest first; step 13 opens it (exact-rules F1). A boss's chest waits till
+    // it is shown (heldChest).
+    const held = heldChest(state, ctx);
     for (const c of f.chests) {
       if (c.opened || c.touched || distSq(c.pos, at) > touchSq) continue;
+      if (c.id === held) continue;
       c.touched = true;
       f.touchedChests.push(c.id);
     }
@@ -1056,8 +1139,10 @@ export const field: BuiltField = {
 
   /** For any module: put one thing on the ground. A coin's gold is raw land-1 gold. */
   place(state, ctx, thing: GroundThing) {
-    if (thing.kind === 'gem') placeGem(state, ctx, thing.pos, thing.xp);
-    else if (thing.kind === 'coin') placeCoin(state, ctx, thing.pos, thing.gold, thing.line);
+    if (thing.kind === 'gem') {
+      const id = placeGem(state, ctx, thing.pos, thing.xp);
+      if (id !== null && thing.flies === true) pullGem(state, id);
+    } else if (thing.kind === 'coin') placeCoin(state, ctx, thing.pos, thing.gold, thing.line);
     else placePickup(state, ctx, thing.pos, pickupKind(thing.pickup), thing.amount);
   },
 

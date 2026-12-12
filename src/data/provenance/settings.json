@@ -11687,6 +11687,31 @@
     "source": "table",
     "tableLine": 922
   },
+  "revive_prompt_ring_across_L": {
+    "file": "game-plan/SCREENS-run.md",
+    "line": 1129,
+    "nameIsAPick": "PICK: how wide the red ring round the fallen rider on the Revive prompt is, across (game-plan/SCREENS-run.md l.1129, LR499); the plan gives the value no name (the name is the data agent's, in the manner of revive_aura_across_L, the gold aura after the rise, which is another thing; ruled a fault by the lead Dec 10, 2026, 10:44 AM MT: nothing drew the ring and its width was in no data)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 179
+    },
+    "words": "stands a red ring with four points, 3 L across on every shape"
+  },
+  "revive_prompt_ring_points": {
+    "file": "game-plan/SCREENS-run.md",
+    "line": 1129,
+    "nameIsAPick": "PICK: how many points the red ring round the fallen rider on the Revive prompt has (game-plan/SCREENS-run.md l.1129, LR499); the plan gives the count no name and writes it in a word (the name is the data agent's, beside revive_prompt_ring_across_L of the same line)",
+    "numberInAWord": true,
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 180
+    },
+    "words": "Round the fallen rider stands a red ring with four points"
+  },
   "revive_push_distance_l": {
     "columns": {
       "What it changes": "Enemies inside this radius are pushed this far on a revive."
