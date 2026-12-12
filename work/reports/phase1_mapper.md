@@ -1,5 +1,32 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 4:49 AM MT, Dec 12: lots VA, VD, VE, VH, VI (both halves), VM, UV, US and the tally of packet 3 back; lots VK to VS dealt; rows O3346 and O3347 reserved; picks 1106 to 1119; O3065 SEEN on main's build, sent to the lead in one line; rev 309 NOT DONE
+
+- REV 309 STANDS UNMADE (NOT DONE, mine): its run stopped four times on anchors of my own script (a mail key, two table lines whose cells are all short, a cut that began at the wrong mark, the counter beside the empty number O3329); each is mended in the script and the run rides again now. Whole run NOT RUN.
+- A FAULT OF THE FIRST TEN MINUTES, SENT TO THE LEAD IN ONE LINE AT 4:38 AM: row O3065 (the app's builder's, no mark in rev 308's store, MEASURED): SEEN by floor reader 9 on his standing build of main, the wide window, a new save, a first ride in Level 1, Save and leave: the doors Stable and Codex drawn open behind the Resume panel and Abandon's confirm where Main draws them locked (STATED by him as MEASURED). The mark is the lead's; MY PICK yes.
+- LOTS BACK since 4:21 AM (each saved whole with its sheet; all for rev 310; none a close by its reader):
+  - VA (floor reader 6): the data's half of O3332 red on its red head and green on its tip, as stated; O3334's warning drum red then green; two files red at red and tip alike (pairing, owed), on main NOT RUN by him.
+  - VD (the scaffold's builder): O3065's failing test and O3314's, each on a name at origin; on a shadow that is not main's tip.
+  - VE (floor reader 1), on plain main: 28 files, none failed; of 16 rows GREEN ON MAIN 11, NO TEST OF MAIN 4, NOT RUN FOR THE TREE 1.
+  - VH (floor reader 8), 78 rows by GitHub's compare: heads under the cut 46, in part 5, not 27; a short list of 39 for the landing, four of them to weigh.
+  - VI (a) (floor reader 4), the 59 marked rows that wait on nothing, read by parts: met by a new save in Level 1 YES 54, NO 4, UNKNOWN 1; the cure under main 23 (16 by a sha in main's list, 7 on a reader's or the lead's word), under the cut 14, on a head 12, not built 9, none asked 1; a short list of 19.
+  - VI (b) (floor reader 7), the 33 marked rows that do not wait on nothing, read whole: YES 16, on some seeds 3, only with a thing the player sets 7, in part 2, UNKNOWN 5; the cure under main 15.
+  - VM (the scaffold's builder): a third failing test beside row O3258, red on his shadow, green with the cure's one file laid; on main's tip NOT RUN.
+  - UV (floor reader 2), on main's built page: O1501 and O2114 SEEN DRAWN; O1549 not one still.
+  - US (floor reader 3), on main's built page, four windows: O1906 the crest seen on three windows, not on the sideways phone, the words still low; O1908 and O2417 NOT SEEN, their tests of main green alone.
+  - Packet 3's tally (the floors' builder, with floor reader 7's correction): two dummies found, the seams clean; one new painted thing (row O3346 reserved).
+- PICKS (each by rule 24 and the lead's pm268 (1), pm273 (6), pm288):
+  - 1106: floor reader 7's reading by the text stands as his pick; the SEEN part goes to floor reader 9. 1107: LOT VI to floor reader 4.
+  - 1108: row O3346 reserved (two slabs of paving run together as painted; the floors' builder's; a look); his rows 11 and 13 are lines on O3337; the count of the one short run is the lead's, MY PICK no mark.
+  - 1109: row O3347 reserved (the kiter's ride of the second land's seventh level held by a test; the enemies' builder's; waits a landing); O31 to close at rev 310 if the ride on main holds; O970 a close candidate; O2697 carries its head.
+  - 1110: the doors behind the panel ARE row O3065: no new row. 1111: LOT VK to floor reader 6, LOT VL to floor reader 2, LOT VI (b) to floor reader 7. 1112: the scaffold's own pick named LOT VM.
+  - 1113: the effects' painter answered with his rows that wait on nobody. 1114: LOT VN to floor reader 1 (rides on plain main for the closes).
+  - 1115: LOT VO to floor reader 8: the ninth's list, every head of his two sheets not under the cut. 1116: LOT VP to floor reader 4: what holds open each marked row whose cure is under main.
+  - 1117: O1908 and O2417 to close at rev 310 (not seen on main's page, tests of main green alone, kind (a)); O1906 stays; floor reader 3's three asides go to the lead as a question; the scaffold's third red is laid on O3258.
+  - 1118: LOT VQ to floor reader 3 (the 33 on main's built page); LOT VR to the scaffold's builder. 1119: the scaffold's two reds that need no page go to floor reader 1 on main's tip; LOT VS to floor reader 7 (the rows that wait on another owner).
+- SAID BESIDE, for the large mail: floor reader 10 rides the rider's mend: one known red, one new (the chest's opening after a death, on the mend's head; the cut's own or the mend's UNKNOWN until it rides on the cut): no row by me yet. The kit's builder: O2051 ruled and held on a head that is not main; O3342's line given.
+- NOT DONE: rev 309; the large mail to the lead; the page of rev 310. Whole npm test NOT RUN; tsc NOT RUN; build NOT RUN.
+
 ## 4:21 AM MT, Dec 12: lots UX, UZ, TO whole, UT, TZ, UJ, UD righted and packet 3's blind reading back; lots VA to VG dealt; rows O3344 and O3345 reserved; picks 1094 to 1102; rev 309 NOT DONE
 
 - REV 309 STANDS UNMADE (NOT DONE, mine): its piece 2 (the 27 new rows O3305 to O3332; the number O3329 is empty by the lead's pm307 (1)) is written and its one bad anchor mended; the sweep, the round's row and the run are next. Whole run NOT RUN.
