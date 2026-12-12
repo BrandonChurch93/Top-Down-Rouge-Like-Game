@@ -1,5 +1,20 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 11:51 PM MT: fx145 MAILED (the sheet of eight takes, head d3504313); the head measured; the sheets builder's pick for the three missiles' pack stands; MY PICK FOR O2983 CHANGED, with its reason. No take, no code moved.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+MEASURED at d3504313dae3712c25e9a6a1d6271a50d3c296a3, 11:47 to 11:50 PM: tsc exit 0; vitest (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/tools/parts) 88 files, 1,323 passed / 0 failed / 0 skipped, 5 expected failures; build exit 0. NOT RUN: the whole npm test (the rule). src/data/MANIFEST.json not moved; no stored ride moves (no code of the game moved).
+SENT at 11:51 PM: fx145 rev 1 to the lead, the sheet attached, with Question 1 (which take a missile; my pick: the javelin take 2, the cinder take 1, the lantern bolt take 1, the Cantor's bolt take 2). The keeper told picks TK1 to TK5. I build, cut and keep none of the eight before the lead's word.
+READ: the sheets builder, 11:50 PM: the three missiles (fx-thorn, fx-hexbolt, fx-spit) go NOT into his packs head for the ninth but into a SECOND head atop it, my 7221ed49 joined there; begun when the packs head is pushed; "no answer means my pick stands". MY PICK: his pick stands, no answer sent: my line rides the round after the eighth, and a head that may be called into the eighth must not carry it.
+
+O2983, MY PICK CHANGED (rule 24 (1)); the entry of 11:46 PM said I would ask the prober for main e6621f0f under my seat. READ AGAIN in my own record of Dec 11, 2:16 PM: the Bridge is already measured WITH the cure, on 5fc70025 over main 567ee9a4 (worst second at 60 CSS px: on 1.573, reduced 0.825, off 0.66; under reduced and off the cure moves nothing, every block of every picture equal). What is left is the same measure on the newest main alone. The floors builder's ride on e6621f0f gives the On figure tonight. For reduced and off I do NOT ask for main now: the lead's fx29 ("do not merge main under without need") and the prober's rule (no main laid under a line without his word) weigh more than a second reading of two figures the cure cannot move by its own code; they are read when my line is joined over the new main after the eighth, as fx144 orders that join anyway. UNKNOWN until then: whether anything else of e6621f0f moves the two figures.
+
+WHAT DOES NOT WAIT: nothing of my list tonight. The eight takes wait on the lead's word; the three missiles' pack is the sheets builder's; the eight looks (O400, O690, O2164, O2234, O2703, O2735, O2740, O2950) and O2879 wait on the look sample by the guard; O2983 as above.
+
+DISK: 2684 MB free. TAKES: 0 new since the eight; 44 kept in all since Dec 3, 2026, 2:32 AM MT. Working minutes: 12,649.
+
 ## Dec 11, 2026, 11:46 PM MT: THE SHEET OF EIGHT TAKES for four enemy missiles (the javelin, the cinder, the lantern bolt, the Cantor's bolt), on the lead's GO of 11:36 PM (fx144). NONE KEPT, NONE CUT, NONE BUILT: the sheet goes to the lead first. No code of the game moved.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
