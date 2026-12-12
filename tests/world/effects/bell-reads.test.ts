@@ -24,7 +24,7 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
-import { BELL_PART, BELL_PART_SETTING, bellBolt } from '../../../src/world/effects/open';
+import { BELL_PART, BELL_PART_SETTING, bellBolt, bellStands } from '../../../src/world/effects/open';
 
 /** The time limit of every test of this file, in milliseconds: it reads the data (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least 60,000). */
 const CARRIED_FILE_MS = 60_000;
@@ -39,7 +39,6 @@ const book: FrameBook = (name) => {
   return null;
 };
 const bright = (): EffectSettings => ({ blood: true, brightness: 1 });
-const paint = bellBolt(book, bright, R_BELL);
 function laid(t: number): Laid[] {
   const out: Laid[] = [];
   const item = { kind: 'shape', id: 1, x: 7, y: 8, x2: 0, y2: 0, size: R_BELL, size2: 0, angle: 0, arc: 0, facing: 1, look: 'thunder_bell', form: 'base', t, value: 0, flags: 0 } as WorldItem;
@@ -55,6 +54,8 @@ function laid(t: number): Laid[] {
 const bolt = (t: number): number => laid(t).find((p) => p.frame === `${BELL_PART}/bolt` && !p.add)?.alpha ?? 0;
 /** The ticks the rules list a strike live, and the share the scene says on each: 0 on the first, 1 on the last. */
 const TICKS = ticksOf(settingNumber('w_bell_hit_s'));
+/** The painter as index.ts makes it: handed the span's ticks by name (since the cure of O2879, Dec 12, 2026). */
+const paint = bellBolt(book, bright, R_BELL, TICKS);
 const SHARES = Array.from({ length: TICKS }, (_, i) => i / (TICKS - 1));
 /** All of them but the last, on which the scene says 1. */
 const BEFORE_THE_LAST = SHARES.slice(0, -1);
@@ -103,5 +104,22 @@ describe("the Thunder Bell's bolt, as it leaves", () => {
   });
   it('on the tick before its last it holds one such step of its weight and no more', () => {
     expect(bolt(SHARES[SHARES.length - 2]!)).toBeCloseTo(bolt(0) / leaving().length, 9);
+  });
+  it('holds one weight through a tick: a picture drawn between two ticks of the rules (the scene says a share between the two) shows the earlier tick\'s', () => {
+    SHARES.slice(0, -1).forEach((t, i) => {
+      for (const part of [0.25, 0.5, 0.9]) expect(bolt((i + part) / (TICKS - 1)), `the tick ${i} and ${part} of a tick`).toBe(bolt(t));
+    });
+  });
+  it('and so for a span of any ticks, should the plan\'s span change: whole through the first half, even steps after it, nothing on the last', () => {
+    // counts of ticks, not the game's: every span from the shortest that has a last tick to twice the data's
+    for (let n = 2; n <= TICKS * 2; n++) {
+      const at = Array.from({ length: n }, (_, i) => bellStands(i / (n - 1), n));
+      const half = at.filter((_, i) => i / (n - 1) <= 0.5).length - 1;
+      expect(at[0], `${n} ticks`).toBe(1);
+      expect(at[n - 1], `${n} ticks`).toBe(0);
+      at.forEach((v, i) => { if (n > 2 && i <= half) expect(v, `${n} ticks, tick ${i}`).toBe(1); });
+      const steps = at.slice(Math.min(half, n - 2) + 1).map((v, k) => at[Math.min(half, n - 2) + k]! - v);
+      for (const step of steps) expect(step, `${n} ticks`).toBeCloseTo(1 / steps.length, 9);
+    }
   });
 });

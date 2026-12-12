@@ -3,6 +3,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
+import { ticksOf } from '../../../src/sim/contract/ticks';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import {
   BELL, BELL_PART, BELL_PART_SETTING, BULWARK, BULWARK_PART, BULWARK_PART_SETTING, CENSER, CENSER_PART, CENSER_PART_SETTING, CURSE, CURSE_PART, CURSE_PART_SETTING,
@@ -204,7 +205,8 @@ describe("the Iron Bulwark's wave", () => {
 });
 
 describe("the Thunder Bell's bolt", () => {
-  const paint = bellBolt(book, bright, R_BELL);
+  // the span's ticks by name, as index.ts hands them (since Dec 12, 2026: the keeper's row O2879)
+  const paint = bellBolt(book, bright, R_BELL, ticksOf(settingNumber('w_bell_hit_s')));
   const bolt = (t: number): Laid[] => run(paint, item({ x: 7, y: 8, size: R_BELL, t }));
   it('stands upright with its foot on the place, over its strike on the ground', () => {
     const l = bolt(0);
@@ -213,11 +215,14 @@ describe("the Thunder Bell's bolt", () => {
     expect([b.x, b.y, b.rot, b.ay]).toEqual([7, 8, 0, 1]);
     expect(b.sy).toBeCloseTo(R_BELL * 5.8, 12);
   });
-  it('flickers: the one piece is laid mirrored from the flip on, and is gone before the strike is', () => {
+  // CHANGED Dec 12, 2026 (the keeper's row O2879; tests/world/effects/bell-reads.test.ts holds how the bolt leaves): this
+  // clause said "and is gone before the strike is" by the share BELL.boltGone, which is no more: the bolt leaves in even
+  // steps to the life's last tick and goes out WITH its strike there, never after it.
+  it('flickers: the one piece is laid mirrored from the flip on, and goes out with the strike at the life\'s end', () => {
     expect(of(bolt(0), '/bolt')[0]!.sx).toBeGreaterThan(0);
     expect(of(bolt(BELL.flip), '/bolt')[0]!.sx).toBeLessThan(0);
-    expect(of(bolt(BELL.boltGone), '/bolt')).toEqual([]);
-    expect(of(bolt(BELL.boltGone), '/strike').length).toBe(2);
+    expect(of(bolt(BELL.wholeThrough), '/bolt')[0]!.alpha).toBe(of(bolt(0), '/bolt')[0]!.alpha);
+    expect(of(bolt(1), '/bolt')).toEqual([]);
     expect(of(bolt(1), '/strike')).toEqual([]);
   });
   it('the strike grows from its share to its share of the radius and lies on the place', () => {
