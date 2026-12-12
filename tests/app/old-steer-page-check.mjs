@@ -24,7 +24,9 @@
 // under the held key over a stretch of the clock is the ride's own, measured in case 1; "not carried on" is
 // less than a quarter of it over the same stretch, "moves" is more than a quarter of it.
 // A picture drawn in software may stall and the page then pauses the ride itself; the check resumes it and
-// says how often.
+// says how often. A RIDE'S FIRST HAND OPENS SOME SECONDS IN, whatever the knight does, and a hand stops him: a
+// case whose measure a screen other than the ride's crossed is thrown away and taken again on a fresh page
+// (the check's own tries; each line says how many it took), and each case is begun at the ride's first steps.
 // Last line: `old-steer-page-check: ALL PASS` or `... n FAILED`; exit code 0 only on ALL PASS.
 import { existsSync } from 'node:fs';
 import { launch, serveDist } from '../../tools/browser.mjs';
@@ -46,8 +48,13 @@ const KEY = 'd';
 // The check's own patience and stretches, in ms; no number of the game.
 const TITLE_MS = 60000;
 const RIDE_MS = 120000;
-const SETTLE_MS = 400;
-const STRETCH_MS = 1500;
+const SETTLE_MS = 250;
+const STRETCH_MS = 700;
+/** The rules' ticks a ride has gone before a case begins, and the tries a case has (a hand may cross it). */
+const RIDDEN_TICKS = 20;
+const TRIES = 4;
+/** The screens of a ride with nothing over it, and the prompt the cases lay themselves. */
+const RIDES = ['hud', 'teach_captions'];
 /** The share of the held key's travel under which the knight is "not carried on" and over which he "moves". */
 const SHARE = 0.25;
 
@@ -70,8 +77,10 @@ async function open() {
   const title = await until((id) => window.game.controls().some((c) => c.id === id && c.enabled), TITLE_MS, RIDE);
   const ride = title ? await spotOf(RIDE) : null;
   if (ride !== null) await page.mouse.click(ride.x, ride.y);
-  const riding = ride !== null && await until(() => { const s = window.game.state(); return s !== null && s.run.end === null && window.game.screen().id === 'hud'; }, RIDE_MS);
+  const riding = ride !== null && await until(([ticks, rides]) => { const s = window.game.state(); return s !== null && s.run.end === null && s.clock.tick >= ticks && rides.includes(window.game.screen().id); }, RIDE_MS, [RIDDEN_TICKS, RIDES]);
   let resumed = 0;
+  /** A screen other than the ride's and the prompt's stood at a look: the case is not measured. */
+  let crossed = false;
   /** The knight's place now; a Pause the page laid on itself is resumed and counted. */
   const look = async () => {
     const row = await page.evaluate(() => {
@@ -80,18 +89,30 @@ async function open() {
       return { screen: g.screen().id, x: s.rider.pos.x, y: s.rider.pos.y, paused: s.run.pause !== null, self };
     });
     if (row.self) resumed += 1;
+    if (!RIDES.includes(row.screen) && row.screen !== LOST) crossed = true;
     return row;
   };
   /** The knight's travel over the check's stretch from now. */
   const travel = async () => { const a = await look(); await wait(STRETCH_MS); const b = await look(); return Math.hypot(b.x - a.x, b.y - a.y); };
-  return { context, page, faults, spotOf, until, riding, look, travel, resumedCount: () => resumed };
+  return { context, page, faults, spotOf, until, riding, look, travel, resumedCount: () => resumed, crossed: () => crossed };
 }
 const r3 = (n) => Math.round(n * 1000) / 1000;
+/** One case, taken again on a fresh page while a screen crossed its measure; its line is said once. */
+async function taken(one) {
+  let last = null;
+  for (let n = 1; n <= TRIES; n += 1) {
+    const p = await open();
+    last = await one(p);
+    const crossed = p.crossed();
+    await p.context.close();
+    if (!crossed) { say(last.ok, `${last.text} (tries: ${n})`); return; }
+  }
+  say(false, `${last.text} (NOT MEASURED: a screen crossed the measure in each of ${TRIES} tries)`);
+}
 
 // 1. A MOVE KEY HELD, THE MOUSE CLICKED ON THE FIELD, THE KEY LIFTED.
 let held = 0;
-{
-  const p = await open();
+await taken(async (p) => {
   await p.page.keyboard.down(KEY);
   await wait(SETTLE_MS);
   held = await p.travel();
@@ -108,10 +129,9 @@ let held = 0;
   await wait(SETTLE_MS);
   const after = await p.travel();
   const still = await p.look();
-  say(p.riding && held > 0 && !free.under && still.screen === 'hud' && !still.paused && after < held * SHARE && p.faults.length === 0,
-    `1. a Move key held, the mouse clicked on the field, the key lifted: the knight is not carried on: ${JSON.stringify({ riding: p.riding, heldTravel: r3(held), afterTheLift: r3(after), clickUnderAControl: free.under, screen: still.screen, selfPausesResumed: p.resumedCount(), faults: p.faults.length })}`);
-  await p.context.close();
-}
+  return { ok: p.riding && held > 0 && !free.under && !still.paused && after < held * SHARE && p.faults.length === 0,
+    text: `1. a Move key held, the mouse clicked on the field, the key lifted: the knight is not carried on: ${JSON.stringify({ riding: p.riding, heldTravel: r3(held), afterTheLift: r3(after), clickUnderAControl: free.under, screen: still.screen, selfPausesResumed: p.resumedCount(), faults: p.faults.length })}` };
+});
 
 /** Controller lost laid over the ride, as the page lays it when the controller that steered is gone. */
 async function lost(p) {
@@ -120,8 +140,7 @@ async function lost(p) {
 }
 
 // 2. CONTROLLER LOST PUT AWAY BY A CLICK ON RESUME, NO KEY HELD: A MOVE KEY PRESSED AFTER IT MOVES THE KNIGHT.
-{
-  const p = await open();
+await taken(async (p) => {
   const stood = p.riding && await lost(p);
   const spot = stood ? await p.spotOf(LOST_RESUME) : null;
   if (spot !== null) await p.page.mouse.click(spot.x, spot.y);
@@ -132,14 +151,12 @@ async function lost(p) {
   await wait(SETTLE_MS);
   const moved = await p.travel();
   await p.page.keyboard.up(KEY);
-  say(stood && cleared && held > 0 && rest < held * SHARE && moved > held * SHARE && p.faults.length === 0,
-    `2. Controller lost put away by a click on RESUME, no key held: the knight stands, and a Move key pressed after it moves him at once: ${JSON.stringify({ promptStood: stood, cleared, heldTravelOfCase1: r3(held), atRest: r3(rest), underTheFreshKey: r3(moved), selfPausesResumed: p.resumedCount(), faults: p.faults.length })}`);
-  await p.context.close();
-}
+  return { ok: stood && cleared && held > 0 && rest < held * SHARE && moved > held * SHARE && p.faults.length === 0,
+    text: `2. Controller lost put away by a click on RESUME, no key held: the knight stands, and a Move key pressed after it moves him at once: ${JSON.stringify({ promptStood: stood, cleared, heldTravelOfCase1: r3(held), atRest: r3(rest), underTheFreshKey: r3(moved), selfPausesResumed: p.resumedCount(), faults: p.faults.length })}` };
+});
 
 // 3. CONTROLLER LOST PUT AWAY BY A MOVE KEY'S OWN PRESS, THE KEY KEPT DOWN: NOWHERE; LIFTED AND PRESSED ANEW: HE MOVES.
-{
-  const p = await open();
+await taken(async (p) => {
   const stood = p.riding && await lost(p);
   await p.page.keyboard.down(KEY);
   const cleared = stood && await p.until((id) => window.game.screen().id !== id, RIDE_MS, LOST);
@@ -151,10 +168,9 @@ async function lost(p) {
   await wait(SETTLE_MS);
   const anew = await p.travel();
   await p.page.keyboard.up(KEY);
-  say(stood && cleared && held > 0 && kept < held * SHARE && anew > held * SHARE && p.faults.length === 0,
-    `3. Controller lost put away by a Move key's own press, the key kept down: it moves the knight nowhere; lifted and pressed anew it moves him: ${JSON.stringify({ promptStood: stood, cleared, heldTravelOfCase1: r3(held), keyKeptDown: r3(kept), pressedAnew: r3(anew), selfPausesResumed: p.resumedCount(), faults: p.faults.length })}`);
-  await p.context.close();
-}
+  return { ok: stood && cleared && held > 0 && kept < held * SHARE && anew > held * SHARE && p.faults.length === 0,
+    text: `3. Controller lost put away by a Move key's own press, the key kept down: it moves the knight nowhere; lifted and pressed anew it moves him: ${JSON.stringify({ promptStood: stood, cleared, heldTravelOfCase1: r3(held), keyKeptDown: r3(kept), pressedAnew: r3(anew), selfPausesResumed: p.resumedCount(), faults: p.faults.length })}` };
+});
 
 await browser.close();
 await site.close();
