@@ -310,15 +310,17 @@ describe('the sound triggers', () => {
   // tests of the lands, the keeper's row O3281). Such a cue is told by a moment of its own, once a Chain, for each of
   // its bodies, and holds no beat of the card. The two cues are named here by the keeper's row; the bodies are read
   // from the cue's own name or, for a family's row, from the members of the plan's map, and their ids from the
-  // catalogue. The giants' own snarls (B069 of Land 1) are NOT in this table: whether a snarl is once a Chain is a
-  // question at the lead.
+  // catalogue. A giant's own snarl is the same sound of the same Tell: the Giant Gargoyle Hound's (B069, "warning
+  // (tell) of G2") is RULED once a Chain, at the first lane's tell (the lead, Dec 12, 2026, 12:29 AM MT, pb83 (4);
+  // game-plan/ENEMIES-bosses.md, card G2; game-plan/SOUND.md, the cue's row).
   const ONCE_A_CHAIN: readonly { row: string; id: string }[] = [
     { row: 'O3281', id: 'B344' },
     { row: 'O3281', id: 'B441' },
+    { row: 'pb83 (4)', id: 'B069' },
   ];
   it.each(ONCE_A_CHAIN)('asks the cue $id of a Pounce Chain\'s Tell at a moment told by the cue, once for each of its bodies, and at no beat of the card (row $row)', ({ id }) => {
     const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
-    expect(cue[id]!.plays_when, id).toMatch(/^tell of G2 Pounce Chain\b/);
+    expect(cue[id]!.plays_when, id).toMatch(/^(?:tell of G2 Pounce Chain|warning \(tell\) of G2)\b/);
     // The ids of the bodies, by land and shown name, from the catalogue's bestiary.
     const ids = new Map<string, string>();
     for (const [group, of] of Object.entries(catalogue)) {
@@ -336,6 +338,38 @@ describe('the sound triggers', () => {
     const lines = soundTriggerLines(id);
     expect(lines.map((l) => l.trigger), id).toEqual(bodies.map(() => 'bossBeat'));
     expect(lines.map((l) => l.key), id).toEqual(bodies.map((body) => [body!, id].join(SOUND_KEY_JOIN)));
+  }, READS_MADE_DATA_MS);
+
+  // The landing of a Pounce Chain's lunge. The plan's row says "landing or hit of G2", and a line at the card's
+  // strike beat is said on a lunge's FIRST tick, so the hound is heard landing as it leaves the ground (the core
+  // math's builder's red test of Land 7, the keeper's row O3298). RULED: "the landing sound belongs at the end of
+  // the lunge, where the body lands; the bound at the release" (the lead, Dec 11, 2026, 11:36 PM MT, cm224 (5)).
+  // The simulation tells the landing by the cue, and the cue holds that one line and no beat of the card; the bound
+  // of the same body stays at the strike's beat. The cues are named here by the keeper's row; the body is read
+  // from the cue's own name and the catalogue.
+  const AT_A_LUNGES_END: readonly { row: string; id: string; bound: string }[] = [{ row: 'O3298', id: 'B346', bound: 'B345' }];
+  it.each(AT_A_LUNGES_END)('asks the landing sound $id of a Pounce Chain\'s lunge at a moment told by the cue and at no beat of the card, and the bound $bound at the strike (row $row)', ({ id, bound }) => {
+    const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
+    expect(cue[id]!.plays_when, id).toMatch(/^landing or hit of G2\b/);
+    expect(cue[bound]!.plays_when, bound).toMatch(/^release or travel of G2\b/);
+    // The body both names open with, and its id by land and shown name, from the catalogue's bestiary.
+    const own = /^(.+?) \((LA\d+)\): /.exec(cue[id]!.name);
+    expect(own, `${id}: the body of the cue's name`).not.toBeNull();
+    expect(cue[bound]!.name.startsWith(own![0]!), `${bound}: the same body`).toBe(true);
+    const ids = new Map<string, string>();
+    for (const [group, of] of Object.entries(catalogue)) {
+      const land = /^Bestiary \/ LA(\d+):/.exec(group);
+      if (land) for (const body of of.order) ids.set(`LA${land[1]!}|${of.items[body]!['Shown name']!.raw}`, body);
+    }
+    const body = ids.get(`${own![2]!}|${own![1]!}`);
+    expect(body, `${id}: ${own![1]!} in the catalogue`).toBeDefined();
+    const lines = soundTriggerLines(id);
+    expect(lines.map((l) => l.trigger), id).toEqual(['bossBeat']);
+    expect(lines[0]!.key, id).toBe([body!, id].join(SOUND_KEY_JOIN));
+    expect(prov.cues[id]!.whereLines?.length, `${id}: its hand row`).toBe(1);
+    const stays = soundTriggerLines(bound);
+    expect(stays.map((l) => l.trigger), bound).toEqual(['attackBeat']);
+    expect(stays[0]!.key, bound).toBe([body!, 'Pounce Chain', 'strike'].join(SOUND_KEY_JOIN));
   }, READS_MADE_DATA_MS);
 
   // The shared sound of a boss or giant that comes in through its land's ring wall. The plan gives it to "a body

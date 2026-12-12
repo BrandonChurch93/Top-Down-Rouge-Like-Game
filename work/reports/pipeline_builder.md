@@ -2,6 +2,82 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3298 BUILT: the Giant Gloam Hound's landing, at the end of a lunge (Dec 12, 2026, 1:24 AM MT, clock read)
+
+Same branch `agent/pipeline_builder-b069-chain` (NOT pushed at this writing; the reads go to the prober first), over the cure of B069 (093728a2): the RED bed521c1, then this cure. Asked by the bosses' builder (1:04 AM and 1:12 AM: both lines in ONE head), who took the road the core math's builder's stand-in took.
+
+THE RULING, as the core math's builder's red test of Land 7 writes it (tests/lands/la7/pounce-lunge-sounds.test.ts, f1cff548; read here from the store, the one blob fetched by its id): the lead, Dec 11, 2026, 11:36 PM MT, cm224 (5): "the landing sound belongs at the end of the lunge, where the body lands; the bound at the release." The ruling did not come to this seat by a mail of the lead; it is quoted from that file and from the bosses' builder's mail.
+
+THE RED (bed521c1): tests/data/sound-triggers.test.ts, a table AT_A_LUNGES_END with the row O3298: B346 ("landing or hit of G2") holds one line `bossBeat <its body>|B346` and one hand row; the bound B345 ("release or travel of G2") stays `attackBeat <its body>|Pounce Chain|strike`. 1 failed of 19 before the cure.
+
+THE CURE:
+- `pipeline/sound-triggers.where.tsv`, one hand row after B344's: `hand	B346	Giant Gloam Hound (LA7): gloamhound_land	bossBeat	enemy_la7_giant_gloam_hound|B346`. The derived line `attackBeat enemy_la7_giant_gloam_hound|Pounce Chain|strike` of B346 is gone; B345's stands.
+- `tests/sound/gen/pairing-gen.ts`: one comment and the one row of B346 in BY_HAND after B069's, on the YES of its owner (the core math's builder, 1:09 AM). tests/sound/pairing.json did NOT move.
+- the data made anew: src/data/sound-triggers.json, src/data/provenance/sound-triggers.json, src/data/MANIFEST.json. Data set sha256 begins d70ff627.
+- `pipeline/README.md`: one paragraph, THE LANDING OF A LUNGE.
+
+MEASURED on this tree (one seat, sparse, no pictures): `node pipeline/data.mjs --check` exit 0; node tests 501 of 501 on the worktree (491 on the committed tree); tsc --noEmit exit 0; vitest tests/data tests/sound: 175 files, 1,396 tests, 3 failed, known and none of this piece: tests/sound/pairing.test.ts 2 of 9 (B283 alone) and tests/sound/owed.test.ts 1 of 133, which names 12 lines without a sender on this head, B069's and B346's among them (the senders are the bosses' builder's). tests/data/sound-triggers.test.ts 19 of 19.
+
+NOT RUN: the whole list; tests/lands (not on this seat: the bosses' builder measured floor reader 5's file 6 of 6 and Land 7's 4 of 4 with these two lines and his own, on his seat); the kit's checks. The stored rides are not answered here: the MANIFEST is made anew at the landing.
+
+WHAT A PLAYER HEARS with this head alone: no snarl of the Giant Gargoyle Hound at its Chain and no landing of the Giant Gloam Hound, until the bosses' builder's senders stand; so it lands with his head or after it.
+
+NOT RULED, NOT TOUCHED: the landing sounds of the other giants of a Pounce Chain.
+
+UNDO: drop the one row of the where file and the row of BY_HAND, run `node pipeline/data.mjs`; or revert this commit and its red.
+
+## B069 BUILT: the Giant Gargoyle Hound's snarl, once a Chain (Dec 12, 2026, 1:12 AM MT, clock read)
+
+Branch `agent/pipeline_builder-b069-chain` (the name was said to the lead by the prober at 1:01 AM; NOT pushed at this writing: the reads go to the prober first, the push on his line). Over ff727233 (O3296): the RED 012611c3, then this cure.
+
+THE RULING: the lead's pb83 (4), 12:29 AM: B069 is RULED once a Chain, at the first lane's tell (game-plan/ENEMIES-bosses.md l.638; game-plan/SOUND.md l.652 and l.1024); its pairing with every lane's tell is a fault of the data. The other half is the bosses' builder's (his sender beside B344 and B441; the red of the lands is floor reader 5's clause (D) of tests/lands/la1/pounce-tell-pants.test.ts, ced8ce36, NOT on this seat and NOT RUN here).
+
+THE RED (012611c3): tests/data/sound-triggers.test.ts, B069 laid in the table ONCE_A_CHAIN with the row 'pb83 (4)'; the premise takes the giant's own words too ("warning (tell) of G2"). 1 failed of 18 before the cure.
+
+THE CURE:
+- `pipeline/sound-triggers.where.tsv`, one hand row after B019's: `hand	B069	Giant Gargoyle Hound (LA1): hound_snarl	bossBeat	enemy_la1_giant_gargoyle_hound|B069`. A hand row replaces the cue's derived line, so `attackBeat enemy_la1_giant_gargoyle_hound|Pounce Chain|tell` is gone.
+- `tests/sound/gen/pairing-gen.ts`: one comment and the one row of B069 in BY_HAND beside B344's, on the YES of its owner (the core math's builder, 1:00 AM). tests/sound/pairing.json did NOT move by it.
+- the data made anew by `node pipeline/data.mjs`: src/data/sound-triggers.json, src/data/provenance/sound-triggers.json (the where file's line numbers below the new row move by one), src/data/MANIFEST.json. Data set sha256 begins f1dbf9ed. 2,183 lines as before.
+- `pipeline/README.md`, one sentence: B069 is said as ruled.
+
+MEASURED on this tree (one seat, sparse, no pictures): `node pipeline/data.mjs --check` exit 0; node tests 501 of 501 on the worktree (491 on the committed tree: the uncommitted edit of pipeline/tests/soundtriggers.test.mjs stays out); tsc --noEmit exit 0; vitest tests/data tests/sound: 175 files, 1,395 tests, 3 failed, all three known and none of this piece: tests/sound/pairing.test.ts 2 of 9 (B283 alone, the stack's) and tests/sound/owed.test.ts 1 of 133 (no sender yet). tests/data/sound-triggers.test.ts 18 of 18.
+
+NOT RUN: the whole list; tests/lands (not on this seat); the kit's checks. The stored rides are not answered here: the data set moves, so the MANIFEST is made anew at the landing.
+
+NOT RULED, NOT TOUCHED: seven other cues still hold a line `...|Pounce Chain|tell`, said at every lane: B115, B116, B208, B272, B414, B442, B564. Named to the lead as one point, held.
+
+UNDO: drop the one row of the where file and the row of BY_HAND, run `node pipeline/data.mjs`; or revert this commit and the red.
+
+## O3296 BUILT: the entry key of six sounds, read from the map (Dec 12, 2026, 12:59 AM MT, clock read)
+
+Same branch, over the RED c91514fd (pushed on the prober's line at 12:42 AM, read back at origin, BEFORE the file of pipeline/lib was opened).
+
+THE ONE FILE OF pipeline/lib OPENED AND CHANGED: `pipeline/lib/build.mjs` (the call stands there, as the record below guessed; 38 lines added, 3 changed). No other file of pipeline/lib opened: the reader itself (`elitenumbers.mjs`) is unchanged and unread.
+
+WHAT IT DOES: the build gives every cue one more field beside the columns of its row, `entry_map`: the first cell of each line of game-plan/sound/coverage.tsv that holds " at entry key " (36 lines; `cueEntryMap`). Six rows of `pipeline/cue-numbers.where.tsv` (l.17 to l.22) read it by a pattern that names the cue's sound. After the reader, `holdCueMapReads` sets each such number's record to the map's file, `lines` and `line`, and stops the build by name when a line of the map gives the same words another key.
+
+THE SIX, as made: B292 = 1 (map l.1687), B293 = 2 (l.1687), B322 = 2 (l.1688), B345 = 1 (l.1690), B346 = 2 (l.1690), B430 = 1 (l.1647 and l.1673: the Fox Plunder-Rider's and the Hob Horse-Thief's lines, the same key). They are the core math builder's six of 11:44 PM, number for number. views.cueNumbers: 15 numbers on 14 cues before, 21 on 20 now. Data set sha256 begins 7a476ec3.
+
+A LIMIT, said: the view holds the key a sound plays on, not the card it plays for. A family's sound on two cards holds one number only while the map gives both the same; the build stops when it does not.
+
+FILES: pipeline/lib/build.mjs, pipeline/cue-numbers.where.tsv, pipeline/data.mjs (one log line), pipeline/README.md (one section), pipeline/tests/cuenumbers.test.mjs (the six against the map's own lines; the words gone; another key on a family's second line), tests/data/seam-names.test.ts (l.150 on: a read that names no column of the list is held to the map's lines), src/data/views.json, src/data/views.ts, src/data/provenance/views.json, src/data/MANIFEST.json, this record.
+
+CHECKS on this tree: `node pipeline/data.mjs --check` exit 0; `node --test pipeline/tests/` 0 failed (491 for the committed tree; 501 on my worktree); `tsc --noEmit` exit 0, 0 lines, alone; `tests/data/cue-entry-keys.test.ts` 4 of 4 (red first 2 failed of 4). Vitest `tests/data tests/sound`, ridden once: 175 files, 1,394 tests, 4 failed: the stack's three (tests/sound/pairing.test.ts 2 of 9 on B283; tests/sound/owed.test.ts 1 of 133) and one of mine, tests/data/seam-names.test.ts 1 of 4 (it held every read to a column of the list); that one mended and its file ridden again with its two neighbours: 3 files, 13 of 13. The whole list was NOT ridden again after the mend. NOT RUN: tests/lands (the core math builder's red b192bc65 is not on my seat), tests/sim, tests/world, tests/ui, no build. Free 2946 MB.
+
+THE DATA SET MOVES: stored rides are refused on this head; MANIFEST anew at the landing.
+
+## O3296 BEGUN: the entry key of six sounds, from the map of the shared entry sound (Dec 12, 2026, 12:40 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3296-entry-keys`, over e7950ae7 (my O3293 head, the top of the stack), laid by the switch road (12 blobs proven, no fetch, no merge). The core math builder's row; the lead's yes of pb83 (3).
+
+MEND of the section below: the header of O3293 reads "12:17 AM", typed ahead; the clock read 12:14 AM at its push.
+
+THE ASK: `views.cueNumbers.cues[<cue>].numbers.entryKey` for B292 (vine_arch_grow), B293 (vine_arch_step), B322 (herald_stilt_step), B345 (gloamhound_bound), B346 (gloamhound_land), B430 (family coin_spill). Their own rows of game-plan/sound/cues.tsv name no entry key; the plan writes it in the row of B001 (SOUND.md l.1940), whose lines stand one a card in game-plan/sound/coverage.tsv (l.1673, l.1687, l.1688, l.1690: "<card> with <sound> at entry key <n> (line <l>)"). coin_spill stands on two lines of the map (36 lines hold "at entry key"), both on the same key.
+
+RED FIRST: `tests/data/cue-entry-keys.test.ts`, 2 failed of 4 on e7950ae7 (the view holds none of the six; no record of where). The two that pass are the ground: the map names each of the six on one key, and the cue's own row names none.
+
+THE FILE OF pipeline/lib THIS ROW NEEDS, NOT YET OPENED: `pipeline/lib/build.mjs` (the one file `pipeline/data.mjs` calls to make the data; `pipeline/tests/cuenumbers.test.mjs` l.22 says the view is made by "the reader as the build calls it": a cue for a card, a column of its row for a field). `pipeline/cue-numbers.where.tsv` reads a pattern over a column of the cue's own row alone, so the map's words must be given to the reader where the build calls it. I open that one file after this record stands at origin (pb76 (3)). If the call does not stand in it, I stop and name the path to the lead. NOT opened: nocomment.mjs, soundtriggers.mjs, the scratch copy of the sweep. Free 2948 MB.
+
 ## O3293: the Ogre's maul whirl B019 is told by a moment of its own, the data's half (Dec 12, 2026, 12:17 AM MT)
 
 Row O3293 of the keeper (the lead's bb92 (1); the bosses' builder's ask of Dec 11, 11:52 PM MT; floor reader 5's red `tests/lands/la1/maul-whirl-second-tell.test.ts`, not in my store). Branch `agent/pipeline_builder-o3293-whirl`, over O3297's head 64192e43 (the stack: O3277, O3278, O3281, O3297, this).
