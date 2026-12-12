@@ -1729,6 +1729,44 @@ function remember(r: State['rider'], own: RiderOwn, steered: boolean, back: numb
 }
 
 /**
+ * A lord's death (row O3265 of the keeper's list; game-plan/ENEMIES-lords.md l.847, the Level clear: "Hold
+ * through the visible six-pose death and ring release (`lord_death_s`, 3.0 s), then the `victory_settle_s`
+ * pickup cue, before opening Victory (exact rules F4). The rider does not move during the finish."). The
+ * contract tells it as the fight's stage 'dying' (src/sim/contract/types.ts, BossStage: "'dying' runs for
+ * lord_death_s after victory locks, with damage stopped"), a stage a lord alone has. After it the ring breaks
+ * and the level settles, where no step 5 runs.
+ */
+function lordDying(state: State): boolean {
+  return state.boss !== null && state.boss.stage === 'dying';
+}
+
+/**
+ * Step 5 through a lord's death: the rider does not move (lordDying). His steering is taken in step 1 as ever
+ * and is not read here. He stands at once, where the killing hit found him: his riding speed and his velocity
+ * are nothing, his prev is his pos, and that he stopped is told once (riderMoved, as where his speed runs out).
+ * PICK (ENEMIES-lords.md l.847 says "does not move" and names no time for the stop): at once, and not over
+ * rider_stop_s, in which he would ride on for some ticks of the finish. To undo: let the stop of step 5 run by
+ * a steer read as nothing here.
+ * PICK (ENEMIES-lords.md l.847 does not say whether he turns): he turns no way: his way forward (rider.dir),
+ * the side his picture shows and a told side stand as the hit found them, and the let-go looks back at nothing
+ * across the finish, as across a carry. To undo: take the facing's lines of step 5 in here.
+ * The camera goes on by its own rule.
+ */
+function finishStep(state: State, ctx: Ctx): void {
+  const r = state.rider;
+  const own = ownOf(state);
+  const wasRiding = own.speedUnits > 0;
+  own.speedUnits = 0;
+  delete own.rode;
+  r.vel.x = 0;
+  r.vel.y = 0;
+  r.prev.x = r.pos.x;
+  r.prev.y = r.pos.y;
+  afterStep(state, ctx, false, wasRiding, r.facing);
+  camera(state, ctx);
+}
+
+/**
  * No minus zero is left in the rider's velocity (row O3224 of the keeper's list; the bodies' plainZeros,
  * src/sim/enemies/index.ts, says the same of a body). Step 5 makes one where a direction below zero meets a
  * speed of nothing (every knight who rode left or up and stands), and where a body or a solid takes his whole
@@ -2314,6 +2352,11 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       // first ride after one is kept as built, as a run's first is. To undo: drop this line.
       delete own.rode;
       carriedStep(state, ctx);
+      return;
+    }
+    // The finish of a lord's fight: through his death the step is the finish's alone (finishStep).
+    if (lordDying(state)) {
+      finishStep(state, ctx);
       return;
     }
     const wasRiding = own.speedUnits > 0;

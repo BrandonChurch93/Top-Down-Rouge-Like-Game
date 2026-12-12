@@ -119,8 +119,9 @@ describe('the finish of a lord\'s fight: the rider does not move (ENEMIES-lords.
 
   it.each(WAYS)('(3) ridden ($x, $y): that he stopped is told once, on the first tick of the death, and nothing more of him through it', (way) => {
     const f = atTheHit(way);
-    const first = ofRider(ride(f, 1));
-    expect(first).toEqual([{ type: 'riderMoved', moving: false }]);
+    // An event holds the tick it was sent on beside its own words (the context lays it): the words alone.
+    const first = ofRider(ride(f, 1)).map((e) => (e.type === 'riderMoved' ? `${e.type}, moving ${e.moving}` : e.type));
+    expect(first).toEqual(['riderMoved, moving false']);
     expect(ofRider(ride(f, DEATH - 1))).toEqual([]);
   });
 
