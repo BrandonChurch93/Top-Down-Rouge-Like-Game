@@ -174,13 +174,14 @@ def sheet(a):
     drawn_at = {}
     for m in moments:
         v = m['viewOfTheStepBefore']
-        place = lambda x, y: ((x - v['x'] + v['w'] / 2) * k, (y - v['y'] + v['h'] / 2) * k)   # noqa: E731
+        kt = w / v['w']   # the camera may draw nearer or farther from tick to tick: each still by the width of its own view, never by the first still's
+        place = lambda x, y: (w / 2 + (x - v['x']) * kt, h / 2 + (y - v['y']) * kt)   # noqa: E731
         bx, by = place(sh['x'], sh['y'])
         nx, ny = place(m['knightAStepBefore']['x'], m['knightAStepBefore']['y'])
-        drawn_at[m['tick']] = (bx, by, nx, ny)
-        r = sh['r'] * REACH * k
-        x0, y0 = min(x0, bx - r, nx - ROOM_L[0] * k), min(y0, by - r, ny - ROOM_L[1] * k)
-        x1, y1 = max(x1, bx + r, nx + ROOM_L[0] * k), max(y1, by + r, ny + ROOM_L[2] * k)
+        drawn_at[m['tick']] = (bx, by, nx, ny, kt)
+        r = sh['r'] * REACH * kt
+        x0, y0 = min(x0, bx - r, nx - ROOM_L[0] * kt), min(y0, by - r, ny - ROOM_L[1] * kt)
+        x1, y1 = max(x1, bx + r, nx + ROOM_L[0] * kt), max(y1, by + r, ny + ROOM_L[2] * kt)
     cut = (math.floor(x0), math.floor(y0), math.ceil(x1), math.ceil(y1))
     if cut[0] < 0 or cut[1] < 0 or cut[2] > w or cut[3] > h:
         S.die(f'the cut {cut} runs past the window')
@@ -196,8 +197,8 @@ def sheet(a):
         both = knight & paint
         ch = np.abs(g - nf).max(axis=2)
         over = both & (ch > C.SEEN)
-        bx, by, nx, ny = drawn_at[t]
-        c = {'tick': t, 'theBlastHurts': m['hurts'], 'phaseOfTheCircle': m['phase'], 'theKnightFromTheBlastsPlaceL': m['theKnightFromTheBlastsPlaceL'], 'pxPerL': k,
+        bx, by, nx, ny, kt = drawn_at[t]
+        c = {'tick': t, 'theBlastHurts': m['hurts'], 'phaseOfTheCircle': m['phase'], 'theKnightFromTheBlastsPlaceL': m['theKnightFromTheBlastsPlaceL'], 'pxPerL': round(kt, 3),
              'theBlastsPlaceDrawnAtPx': [round(bx, 1), round(by, 1)], 'theKnightsGroundPointDrawnAtPx': [round(nx, 1), round(ny, 1)],
              'knightPx': int(knight.sum()), 'paintPx': int(paint.sum()), 'knightPxUnderThePaint': int(both.sum()),
              'ofThoseChangedByMoreThanSeen': int(over.sum()), 'ofThoseEqualToTheStillWithoutTheWeapon': int((both & (ch == 0)).sum()),
@@ -213,9 +214,9 @@ def sheet(a):
             whole = np.abs(pics[('norider', t)] - pics[('neither', t)]).max(axis=2) > C.SEEN
             yy, xx = np.nonzero(whole)
             ys, xs = np.mgrid[0:h, 0:w]
-            disc = np.hypot(xs - bx, ys - by) <= sh['r'] * k
+            disc = np.hypot(xs - bx, ys - by) <= sh['r'] * kt
             if len(xx) and disc.any():
-                c['thePaintsFarthestPxFromTheBlastsPlaceL'] = round(float(np.hypot(xx - bx, yy - by).max()) / k, 2)
+                c['thePaintsFarthestPxFromTheBlastsPlaceL'] = round(float(np.hypot(xx - bx, yy - by).max()) / kt, 2)
                 c['thatAsAShareOfTheRadius'] = round(c['thePaintsFarthestPxFromTheBlastsPlaceL'] / sh['r'], 2)
                 c['shareOfTheRoundUnderThePaint'] = round(float((whole & disc).sum()) / float(disc.sum()), 2)
                 c['paintPxOutsideTheRound'] = int((whole & ~disc).sum())
