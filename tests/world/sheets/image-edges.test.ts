@@ -7,7 +7,7 @@
 // own pictures.
 import { describe, expect, it } from 'vitest';
 import {
-  LAYS, alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, layBy, place, resize, shelves, together,
+  LAYS, alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, layBy, place, resize, shaken, shelves, tightest, together,
 } from '../../../pipeline/art/lib/image.mjs';
 
 type Picture = { width: number; height: number; data: Uint8Array };
@@ -666,6 +666,85 @@ describe('the lays: the same frames in the same places, and a word where a lay c
     // each alone is laid, on a sheet of its own
     const alone = pair.map((it, i) => ({ ...it, set: `body${i}` }));
     expect((together(alone, 1, 64) as unknown[]).length).toBe(2);
+  });
+});
+
+describe('the free rectangles: a border of any width, the strips a frame leaves, the least sheet of the tighter lay', () => {
+  type Item = { key: string; w: number; h: number; kind?: string; set?: string };
+  type Sheet = { width: number; height: number; by?: string; at: Map<string, [number, number]> };
+  type Laid = { width: number; height: number; by: string | undefined; at: [string, [number, number]][] } | null;
+  const laid = (s: unknown): Laid => {
+    const one = s as Sheet | null;
+    return one && { width: one.width, height: one.height, by: one.by, at: [...one.at.entries()] };
+  };
+  /** Frames written `key WxH`, each a set of its own. */
+  const frames = (...list: string[]): Item[] => list.map((one) => {
+    const [key, size] = one.split(' ') as [string, string];
+    const [w, h] = size.split('x').map(Number) as [number, number];
+    return { key, w, h, kind: 'part', set: key };
+  });
+  const OLD = (LAYS as string[])[0]!;
+
+  it('lays a frame with a border of three on every side, and the next frame a border on from it', () => {
+    // a is 16 by 12 with its border and lies in the corner; b, 10 by 10, lies in the strip to its right
+    expect(laid(layBy(frames('a 10x6', 'b 4x4'), 3, 64, 64, 'height/low'))).toEqual({ width: 64, height: 12, by: 'height/low', at: [['a', [3, 3]], ['b', [19, 3]]] });
+  });
+
+  it('lays a frame with no border in the very corner, and a sheet of no frames is of no height', () => {
+    expect(laid(layBy(frames('a 10x6'), 0, 64, 64))).toEqual({ width: 64, height: 8, by: OLD, at: [['a', [0, 0]]] });
+    expect(laid(layBy([], 0, 64, 64))).toEqual({ width: 64, height: 0, by: OLD, at: [] });
+  });
+
+  // Three sheets worked out by hand, strip after strip. In each a strip a frame leaves lies whole in an older free
+  // rectangle and is dropped; were it kept, the snug rule would give it the last frame, which fits it tighter.
+  it('drops the strip LEFT of a frame that lies whole in another free rectangle', () => {
+    // after d, e, a, c the strip 3 wide, 1 high at (3, 3) left of c lies in the rectangle 3 by 4 at (3, 0): b goes beside c's foot
+    expect(laid(layBy(frames('a 2x3', 'b 1x1', 'c 2x3', 'd 3x4', 'e 6x3'), 0, 8, 32, 'height/snug')))
+      .toEqual({ width: 8, height: 8, by: 'height/snug', at: [['d', [0, 0]], ['e', [0, 4]], ['a', [6, 0]], ['c', [6, 3]], ['b', [6, 6]]] });
+  });
+
+  it('drops the strip RIGHT of a frame that lies whole in another free rectangle', () => {
+    expect(laid(layBy(frames('a 4x2', 'b 1x5', 'c 1x1', 'd 1x4', 'e 1x1'), 0, 4, 32, 'height/snug')))
+      .toEqual({ width: 4, height: 8, by: 'height/snug', at: [['b', [0, 0]], ['d', [1, 0]], ['a', [0, 5]], ['c', [1, 4]], ['e', [2, 0]]] });
+  });
+
+  it('drops the strip OVER a frame that lies whole in another free rectangle', () => {
+    // after c, b, d, a the strip 1 wide, 6 high at (6, 0) over a lies in the rectangle 2 by 6 at (5, 0): e goes under a's side, at (6, 9)
+    expect(laid(layBy(frames('a 4x3', 'b 3x5', 'c 5x6', 'd 6x2', 'e 1x1'), 0, 7, 32, 'round/snug')))
+      .toEqual({ width: 7, height: 16, by: 'round/snug', at: [['c', [0, 0]], ['b', [0, 6]], ['d', [0, 11]], ['a', [3, 6]], ['e', [6, 9]]] });
+  });
+
+  it('lays the tighter sheet no narrower than its least width, and tries that width itself', () => {
+    // 60 and a border of 2 are the least width to the pixel: the sheet is tried there, and is the fewest pixels
+    expect(laid(tightest(frames('k 60x4'), 2, 128))).toEqual({ width: 64, height: 8, by: OLD, at: [['k', [2, 2]]] });
+    // a small frame alone: no sheet narrower than the least, though one would hold it; with no border too
+    expect(laid(tightest(frames('k 10x10'), 0, 128))).toEqual({ width: 64, height: 12, by: OLD, at: [['k', [0, 0]]] });
+    expect(laid(shaken(frames('k 10x10'), 0, 128))).toEqual({ width: 64, height: 12, by: OLD, at: [['k', [0, 0]]] });
+  });
+
+  it('tries the width of its widest frame with the border, to the step', () => {
+    // 70 and twice 3: the sheet is 76 wide, the frame's own width, and not the next step over a wider border
+    expect(laid(tightest(frames('k 70x4'), 3, 128))).toEqual({ width: 76, height: 12, by: OLD, at: [['k', [3, 3]]] });
+  });
+
+  it('keeps the first lay tried of two of the same pixels: the widest sheet, the old way', () => {
+    // side by side at the full width, or one over the other at the least: the same pixels, and the first stays
+    expect(laid(tightest(frames('a 60x4', 'b 60x4'), 2, 128))).toEqual({ width: 128, height: 8, by: OLD, at: [['a', [2, 2]], ['b', [66, 2]]] });
+  });
+
+  it('lays together a frame that ends on the side with a border of four, wide or tall, and refuses one a pixel over by its key', () => {
+    expect((together(frames('k 56x8'), 4, 64) as unknown[]).map(laid)).toEqual([{ width: 64, height: 16, by: OLD, at: [['k', [4, 4]]] }]);
+    expect((together(frames('k 8x56'), 4, 64) as unknown[]).map(laid)).toEqual([{ width: 64, height: 64, by: OLD, at: [['k', [4, 4]]] }]);
+    expect(() => together(frames('k 57x8'), 4, 64)).toThrow('the frame k is 57 by 8: with its border it is over 64 a side');
+    expect(() => together(frames('k 8x57'), 4, 64)).toThrow('the frame k is 8 by 57: with its border it is over 64 a side');
+  });
+
+  it('gives a sheet the most sets it holds: of three of which two fill a sheet, two lie on the first and one on the next', () => {
+    const sheets = (together(frames('a 30x62', 'b 30x62', 'c 30x62'), 1, 64) as unknown[]).map(laid);
+    expect(sheets).toEqual([
+      { width: 64, height: 64, by: OLD, at: [['a', [1, 1]], ['b', [33, 1]]] },
+      { width: 64, height: 64, by: OLD, at: [['c', [1, 1]]] },
+    ]);
   });
 });
 
