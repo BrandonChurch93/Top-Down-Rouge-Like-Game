@@ -73,9 +73,11 @@ const NONE = 0;
 const ONE = 1;
 
 /**
- * THE SOUNDS OWED (R47; the keeper's rows O3332, and O3345 for the Herald's stilt step): "<card>: <sound>",
- * the map's own words. Each is asked today at another moment than its key, or not in the entry at all
- * (MEASURED by this file, Dec 12, 2026; the record names the tick of each).
+ * THE SOUNDS OWED (R47; the keeper's row O3332): "<card>: <sound>", the map's own words. Each is asked today
+ * at another moment than its key, or not in the entry at all (MEASURED by this file, Dec 12, 2026; the
+ * record names the tick of each). OUT OF THE LIST since the keeper's row O3345 (the lead's br210, "ONCE, ON
+ * ITS KEY"): the Hollow Herald's stilt step, the Treasury Chariot's rail clank and the Drowned Bell-Captain's
+ * boot suction, whose lines of the data now name a moment on their key; they are held by (B).
  */
 const OWED: readonly string[] = [
   'Brigand Quarrelmaster: quarrel_click',
@@ -84,13 +86,10 @@ const OWED: readonly string[] = [
   'Fox Plunder-Rider: boar_hoof_skid',
   'Reliquary Hart: shrine straps',
   'Marsh-Gas Ferryman: jar tick',
-  'Drowned Bell-Captain: boot suction',
   'Icebound Mortarman: stone mortar thump',
   'Marshal of Ruin: iron banner shaft slam',
   'Ember Wyrm: clinking collar chains',
-  'Hollow Herald: herald_stilt_step',
   'Smoke-Chain Bearer: censer_swing_whoosh',
-  'Treasury Chariot: rail_clank',
   'Arbiter of Rays: arbiter_halo_click',
   'Seraph of the Long Watch: seraph_wingbeat_turn',
 ];
