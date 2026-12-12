@@ -20,6 +20,20 @@
 //     the new save's rider was dealt neither the Ray nor the Cathedral of Dawn it fuses to: WHETHER A FIRST
 //     RIDE OF A NEW SAVE MEETS THOSE TWO INSIDE TEN MINUTES IS UNKNOWN, and this ride says only how the rules'
 //     own beams are listed.
+//     THE CATHEDRAL OF DAWN ON THAT RIDE IS PRINTED AND NO LONGER HELD TO BE MET (row O3320 of work/OWED.md,
+//     Dec 12, 2026). On the eighth round's cut the food's ruling of row O1949 turned the ride: it meets the
+//     Ray and not the Cathedral. Why, read in src/sim/weapons/recipes.ts (readyIn) and bots/policy.ts: a
+//     chest lists the evolutions before the fusions and the rider takes the first, so the Cathedral needs
+//     the Censer and the Ray both at the cap and one chest more with no evolution ready; on the turned ride
+//     the last chest of the ten minutes went to an evolution. A probe of mine on that cut met the Cathedral
+//     on none of eight seeds with the Ray his starter and on none of three with the Censer (STATED, held by
+//     no test). "Met inside the ten minutes" was a witness of one ride of the main before and no rule of the
+//     game. What stays held: WHERE a ride of this file meets the beams, they are listed under him. No check
+//     is dropped by it (the lead's term of Dec 12, 2026, 2:25 AM MT): with the fusion GIVEN by a test's own
+//     hand, by no luck of a ride, the rules' own beams and tells are held under the knight and over every
+//     other body in tests/scenes/level/cathedral-ground.test.ts (its clause "(a), (b) the list": the fusion
+//     fired on the weapons' bed, its shapes laid in the scene's own list); that is the scene's list and not
+//     the real loop.
 // Held, one clause a test:
 //   the row: each pair of the seven rows stands in the scene's own row (kinds.ts, SHAPES_UNDER_THE_KNIGHT), each
 //     weapon found in the data's catalogue by the id that is its look;
@@ -29,7 +43,8 @@
 //     of his weapons that is not of the row is listed over him on that ride, so the clause is not held by a
 //     list that puts every shape first;
 //   the rider lives: no end of the run inside the ten minutes;
-//   each pair named for the ride is met inside the ten minutes, and when.
+//   each pair named for the ride is met inside the ten minutes, and when; a pair PRINTED for a ride is held
+//     to be listed under him where the ride meets it, and whether it met it is printed and not held.
 // PRINTED AND NOT JUDGED: every look of shape the ride listed, with its counts under and over him.
 // NOT HELD: anything painted (the painter lays the Flail's chain from his place to the ball with the one
 // item: paint.ts and the page are not read); a page, a window of the game (the view is the fixture's square);
@@ -76,12 +91,12 @@ const NEXT_SEED = SEEDS[SEEDS.length - ONE]! + ONE;
 /** The start of the ride that is not a new save's: the same start, the Saint's Ray his starter. */
 const RAY_START: RunStart = { ...structuredClone(START), loadout: { ...START.loadout, starter: RAY_LOOK as RunStart['loadout']['starter'] } };
 
-/** A ride of this file: its name, its seed, its start, whether it is a new save's first Ride, and the pairs it is to meet. */
-interface Plan { name: string; seed: number; start: RunStart; newSave: boolean; meets: readonly Pair[] }
+/** A ride of this file: its name, its seed, its start, whether it is a new save's first Ride, the pairs it is to meet, and the pairs printed for it (held where met, not held to be met). */
+interface Plan { name: string; seed: number; start: RunStart; newSave: boolean; meets: readonly Pair[]; printed: readonly Pair[] }
 const RIDES: readonly Plan[] = [
-  { name: 'a new save\'s first Ride, the bed\'s second seed', seed: SECOND_SEED, start: START, newSave: true, meets: [FLAIL, COMET, BELL, STORM] },
-  { name: 'a new save\'s first Ride, the seed after the bed\'s', seed: NEXT_SEED, start: START, newSave: true, meets: [CURSE, BELL, STORM] },
-  { name: 'NOT a new save\'s: the Saint\'s Ray his starter, the bed\'s first seed', seed: FIRST_SEED, start: RAY_START, newSave: false, meets: [RAY, CATHEDRAL] },
+  { name: 'a new save\'s first Ride, the bed\'s second seed', seed: SECOND_SEED, start: START, newSave: true, meets: [FLAIL, COMET, BELL, STORM], printed: [] },
+  { name: 'a new save\'s first Ride, the seed after the bed\'s', seed: NEXT_SEED, start: START, newSave: true, meets: [CURSE, BELL, STORM], printed: [] },
+  { name: 'NOT a new save\'s: the Saint\'s Ray his starter, the bed\'s first seed', seed: FIRST_SEED, start: RAY_START, newSave: false, meets: [RAY], printed: [CATHEDRAL] },
 ];
 
 /** What a ride's lists held of one look of shape in one kind and state. */
@@ -150,8 +165,8 @@ describe(`seven weapons' shapes are listed under the knight on the real loop, an
       expect(isShapeUnderTheKnight(pair.look, pair.kind), pair.row).toBe(true);
       if (pair.group !== null) expect(catalogue[pair.group]!.order, `${pair.row}: ${pair.look} in "${pair.group}"`).toContain(pair.look);
     }
-    // Every pair of the seven is asked of a ride.
-    for (const pair of PAIRS) expect(RIDES.some((r) => r.meets.includes(pair)), pair.row).toBe(true);
+    // Every pair of the seven is asked of a ride, to be met or printed.
+    for (const pair of PAIRS) expect(RIDES.some((r) => r.meets.includes(pair) || r.printed.includes(pair)), pair.row).toBe(true);
   }, READ_MS);
 
   for (const plan of RIDES) {
@@ -163,7 +178,7 @@ describe(`seven weapons' shapes are listed under the knight on the real loop, an
         console.log([
           `${plan.name}, seed ${plan.seed}, starter ${plan.start.loadout.starter}: left on the world's tick ${met.ride.tick} (${clockOf(met.ride.tick)}), the run's end ${String(met.ride.end)}, the knight's health ${met.ride.hp} of ${met.ride.maxHp}; lists read ${met.ticks}, without a knight ${met.noKnight}.`,
           ...lines,
-          ...plan.meets.map((pair) => {
+          ...[...plan.meets, ...plan.printed].map((pair) => {
             const s = ofPair(met, pair);
             return s === null ? `  ROW ${pair.row}, ${pair.what}: NOT MET on this ride.` : `  ROW ${pair.row}, ${pair.what}: MET first on the world's tick ${s.first} (${clockOf(s.first)}); listed under him ${s.under} times, over him ${s.over}, under an enemy's body ${s.underAnEnemy}.`;
           }),
@@ -200,6 +215,17 @@ describe(`seven weapons' shapes are listed under the knight on the real loop, an
           expect(s!.row).toBe(true);
           expect(s!.under).toBeGreaterThan(NONE);
           expect(s!.over).toBe(NONE);
+        }, READ_MS);
+      }
+
+      for (const pair of plan.printed) {
+        it(`row ${pair.row}: ${pair.what} are listed under him every time this ride meets them; WHETHER it meets them inside the ten minutes is printed and NOT HELD (row O3320)`, () => {
+          const s = ofPair(met, pair);
+          // Not met on this ride: nothing of the pair was listed, and nothing is held of it here.
+          if (s === null) return;
+          expect(s.row).toBe(true);
+          expect(s.under).toBeGreaterThan(NONE);
+          expect(s.over).toBe(NONE);
         }, READ_MS);
       }
     });
