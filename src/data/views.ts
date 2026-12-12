@@ -809,6 +809,8 @@ export interface EliteNames { heading: EliteNameCard; file: string; caster: stri
 export type CueNumberCue =
   | "B007"
   | "B064"
+  | "B065"
+  | "B071"
   | "B179"
   | "B219"
   | "B262"
@@ -825,6 +827,7 @@ export type CueNumberCue =
   | "B346"
   | "B403"
   | "B430"
+  | "B447"
   | "B612"
   | "B696";
 /** The keys of the cues' numbers: lastSeconds a count of seconds, entryKey and lostInTheDustKey the place of a key pose from one. */

@@ -4946,6 +4946,22 @@
           "entryKey": 3
         }
       },
+      "B065": {
+        "cue": "B065",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Boar Raider (LA1): cleaver_on_shield",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B071": {
+        "cue": "B071",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Gargoyle Hound (LA1): hound_land",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B179": {
         "cue": "B179",
         "file": "game-plan/sound/cues.tsv",
@@ -5075,6 +5091,14 @@
           "entryKey": 1
         }
       },
+      "B447": {
+        "cue": "B447",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "family steps_LA3: heavy steps in the Mire",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B612": {
         "cue": "B612",
         "file": "game-plan/sound/cues.tsv",
@@ -5115,9 +5139,12 @@
       "B292",
       "B293",
       "B322",
+      "B447",
       "B345",
       "B346",
-      "B430"
+      "B430",
+      "B065",
+      "B071"
     ]
   },
   "dropChances": {

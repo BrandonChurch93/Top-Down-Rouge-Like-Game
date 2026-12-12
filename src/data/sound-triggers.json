@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 151,
+      "bossBeat": 159,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -62,7 +62,7 @@
       "enemyKilled.body": 12,
       "enemyKilled.form": 1,
       "enemyKilled.weapon": 6,
-      "enemySpawned.body": 33,
+      "enemySpawned.body": 32,
       "enemySpawned.form": 2,
       "evolved": 1,
       "fieldCleared": 1,
@@ -90,7 +90,7 @@
       "riderMoved": 3,
       "riderMoved.mount": 3,
       "riderTurned": 1,
-      "ringLocked": 14,
+      "ringLocked": 11,
       "ringLocked.land": 10,
       "ringLocked.lord": 2,
       "runBegins": 1,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2189,
+    "lines": 2192,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -1189,12 +1189,20 @@
       {
         "key": "enemy_la1_giant_boar_raider|Warcry Rally|recovery",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_giant_boar_raider|B064",
+        "trigger": "bossBeat"
       }
     ],
     "B065": [
       {
         "key": "enemy_la1_giant_boar_raider|Warcry Rally|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_giant_boar_raider|B065",
+        "trigger": "bossBeat"
       }
     ],
     "B066": [
@@ -1231,6 +1239,10 @@
       {
         "key": "enemy_la1_giant_gargoyle_hound|Pounce Chain|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_giant_gargoyle_hound|B071",
+        "trigger": "bossBeat"
       }
     ],
     "B072": [
@@ -2835,8 +2847,8 @@
     ],
     "B322": [
       {
-        "key": "enemy_la7_hollow_herald",
-        "trigger": "enemySpawned.body"
+        "key": "enemy_la7_hollow_herald|B322",
+        "trigger": "bossBeat"
       }
     ],
     "B323": [
@@ -2947,8 +2959,8 @@
     ],
     "B340": [
       {
-        "key": "Giant Redcap Cutthroat",
-        "trigger": "ringLocked"
+        "key": "enemy_la7_giant_redcap_cutthroat|B340",
+        "trigger": "bossBeat"
       }
     ],
     "B341": [
@@ -3329,8 +3341,8 @@
     ],
     "B403": [
       {
-        "key": "Treasury Chariot",
-        "trigger": "ringLocked"
+        "key": "enemy_la8_treasury_chariot|B403",
+        "trigger": "bossBeat"
       }
     ],
     "B404": [
@@ -3913,11 +3925,11 @@
     ],
     "B447": [
       {
-        "key": "enemy_la3_drowned_colossus",
-        "trigger": "enemySpawned.body"
+        "key": "enemy_la3_drowned_bell_captain|B447",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la3_drowned_bell_captain",
+        "key": "enemy_la3_drowned_colossus",
         "trigger": "enemySpawned.body"
       }
     ],
@@ -5007,8 +5019,8 @@
     ],
     "B612": [
       {
-        "key": "Giant Blackthorn Knight",
-        "trigger": "ringLocked"
+        "key": "enemy_la7_giant_blackthorn_knight|B612",
+        "trigger": "bossBeat"
       }
     ],
     "B613": [

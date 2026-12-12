@@ -363,6 +363,18 @@ const BY_HAND: Record<string, Pair[]> = {
   B430: [pair('bossBeat', key(ANY, 'coins')), pair('bossBeat', key('enemy_la7_hob_horse_thief', 'B430'))],
   B315: [pair('attackBeat', key('enemy_la7_deaths_head_moth', 'Rookery Call', 'strike')), pair('bossBeat', key('enemy_la7_deaths_head_moth', 'B315'))],
   B323: [pair('attackBeat', key('enemy_la7_hollow_herald', 'Call to Arms', 'tell')), pair('bossBeat', key('enemy_la7_hollow_herald', 'B323'))],
+  // Three sounds of a boss's entry heard once, on the key the plan's map gives: the birth line goes out (O3345; the lead's pb90 (2); the data's hand rows).
+  B322: [pair('bossBeat', key('enemy_la7_hollow_herald', 'B322'))],
+  B403: [pair('bossBeat', key('enemy_la8_treasury_chariot', 'B403'))],
+  // A family of two cards (O3345; the lead's pb90 (2)): the Drowned Bell-Captain's at its key; the Drowned Colossus's stays at the body's setting down until its sender stands (the lead's pb92).
+  B447: [pair('bossBeat', key('enemy_la3_drowned_bell_captain', 'B447')), pair('enemySpawned.body', 'enemy_la3_drowned_colossus')],
+  // Three cues of Land 1's two giants heard also at a key of the giant's own entry: the line each had stays (O3332; the data's hand rows).
+  B064: [pair('attackBeat', key('enemy_la1_giant_boar_raider', 'Warcry Rally', 'recovery')), pair('bossBeat', key('enemy_la1_giant_boar_raider', 'B064'))],
+  B065: [pair('attackBeat', key('enemy_la1_giant_boar_raider', 'Warcry Rally', 'tell')), pair('bossBeat', key('enemy_la1_giant_boar_raider', 'B065'))],
+  B071: [pair('attackBeat', key('enemy_la1_giant_gargoyle_hound', 'Pounce Chain', 'strike')), pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B071'))],
+  // Two giants' cues whose whole row is their entry key: RULED on the first step of that key, not on the ring's locking (the lead, pb85 (2); the data's hand rows).
+  B340: [pair('bossBeat', key('enemy_la7_giant_redcap_cutthroat', 'B340'))],
+  B612: [pair('bossBeat', key('enemy_la7_giant_blackthorn_knight', 'B612'))],
   B441: [
     pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B441')),
     pair('bossBeat', key('enemy_la2_giant_dire_wolf', 'B441')),
