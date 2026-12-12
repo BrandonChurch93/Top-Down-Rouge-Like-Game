@@ -1144,6 +1144,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // holds nothing (no `owed`). A tap made before it has come is taken as before: the figure turns, and no
     // control is told until the file is there.
     if (!plated) for (const turnedOf of [TURNED.moment, ...Object.values(STANDS).map((stand) => stand.turned)]) if (hasLayout(screen.id, turnedOf, lay.family, pct)) borrow(screen.id, turnedOf, pct);
+    // THE FORMS A REST MAY BRING ARE ASKED AHEAD TOO (the keeper's row O3256; `Core.restForms`: Main's forms with a
+    // lock tip open): the mouse come onto a locked door opens its tip and the click that follows is the door's
+    // (src/app/lock-tip.ts `held`); asked for at the rest alone the form was on its way at that click, the screen
+    // took no press and the click was lost (tests/app/notice-tap-check.mjs, the door's two taps, MEASURED red on
+    // the built page, Dec 11, 2026). This asking holds nothing, as the one above.
+    if (!plated) for (const form of core.restForms()) borrow(screen.id, form, pct);
     // Whether the widths' table was owed before this screen's binder was called: an asking that stands already
     // is the composer's (below), or another screen's, and is not this binder's.
     const owedBefore = widthsOwed() !== null;

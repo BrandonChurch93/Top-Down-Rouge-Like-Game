@@ -60,6 +60,12 @@ export function restPress(view: MainView, mem: Rested, control: string | null, b
   return { press: null, mem: { at, door } };
 }
 
+/**
+ * Main's view as it would stand with the tip of each locked door open: the forms a rest may bring (`Core.restForms`),
+ * which the page asks for ahead so that the tip is drawn at the rest and a press that follows it meets a laid screen.
+ */
+export const tipViews = (view: MainView): MainView[] => EARNED.filter((d) => !view.doors.includes(d)).map((tip) => ({ ...view, tip }));
+
 /** Whether a press on `control` lands on the locked door whose tip stands by a rest alone: the tip is kept (the first PICK above). */
 export function held(view: MainView, mem: Rested, control: string): boolean {
   return mem.door !== null && view.tip === mem.door && control === doorKey(mem.door);

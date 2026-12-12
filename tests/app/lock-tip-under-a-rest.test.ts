@@ -79,6 +79,18 @@ describe('the lock tip of a locked door of Main under the rest of the mouse (LR2
       expect(under?.id, `${window}: the control under the mouse that has not moved, the tip open`).toBe(id);
     }, TEST_MS);
 
+    it(`${window}, the ${door}: the form the rest brings is one the core named ahead (\`restForms\`), held by this window, and none is named off Main`, () => {
+      const core: Core = makeCore(window);
+      core.openScreen(TITLE, 'returning_main');
+      expect(core.restForms(), `${window}: on the Title no form is named`).toEqual([]);
+      const at = onMain(window);
+      const ahead = at.core.restForms();
+      expect(ahead.length, `${window}: a form for each locked door`).toBe(EARNED.length);
+      expect(ahead, `${window}: none of them the form that stands`).not.toContain(at.core.screen().moment);
+      at.core.restOn(id, MOUSE);
+      expect(ahead, `${window}: the form Main stands on with the tip of the ${door} open`).toContain(at.core.screen().moment);
+    }, TEST_MS);
+
     it(`${window}, the ${door}: Back puts away a tip the rest opened, and the mouse that has not moved opens it no more until it has left and come again`, () => {
       const at = onMain(window);
       at.core.restOn(id, MOUSE);

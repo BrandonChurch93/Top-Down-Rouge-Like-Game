@@ -109,7 +109,7 @@ import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT } from './fault-no-ride';
 import { ABANDONED } from '../ui/binders/main_menu';
 import type { MainView } from '../ui/binders/main_menu';
-import { NO_REST, held as tipHeld, restKey, restPress } from './lock-tip';
+import { NO_REST, held as tipHeld, restKey, restPress, tipViews } from './lock-tip';
 import type { RestBy, Rested } from './lock-tip';
 import { CANCEL as RESUME_CANCEL, UNREADABLE, screens as RESUME_SCREENS } from '../ui/binders/resume_panel';
 import { CANCEL as DELETE_CANCEL, screens as DELETE_SCREENS } from '../ui/binders/delete_save';
@@ -443,6 +443,13 @@ export interface Core {
    * true where the screen changed.
    */
   restOn(control: string | null, by: RestBy): boolean;
+  /**
+   * THE FORMS A REST MAY BRING TO THE SCREEN THAT STANDS (`restOn`): on Main, its form with the lock tip of each
+   * locked door open, where this window's family holds one; none on every other screen. The page asks for their
+   * files as Main is laid (src/app/game.ts `layScreen`), so the tip is drawn at the rest itself and the click
+   * that follows a rest meets a screen that is laid (while a form is on its way a screen takes no press).
+   */
+  restForms(): string[];
   /**
    * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS (`RunFacts.promptCaps`): the page tells the device whose caps
    * are drawn and the control its ring stands on; null for none (a finger). Kept while the prompt stands and
@@ -3242,6 +3249,15 @@ export function createCore(options: CoreOptions): Core {
     const step = road.press(view, asked.press, where(MAIN));
     return step !== null && take(road, step, view) === 'screen';
   }
+  /** `Core.restForms`: Main's forms with a lock tip open, named as `stand` would name them; it changes nothing. */
+  function restForms(): string[] {
+    const road = roads[MAIN];
+    if ((sim !== null && !aside) || menu.id !== MAIN || road === undefined) return [];
+    const here = where(MAIN);
+    const view = (menuView ?? seen(MAIN, road, undefined)) as MainView;
+    const forms = tipViews(view).map((tipped) => road.moment(tipped, here) ?? null);
+    return forms.filter((form): form is string => form !== null && form !== menu.moment && here.moments.includes(form));
+  }
   /**
    * PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, "wherever a card or a tool has the focus",
    * names no part of the moment): the fact of the focus stands where the finger's may, while the hand takes a
@@ -3848,6 +3864,7 @@ export function createCore(options: CoreOptions): Core {
     handLift,
     handFocus,
     restOn,
+    restForms,
     promptCaps,
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback || halted) return;
