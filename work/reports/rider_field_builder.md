@@ -1,3 +1,86 @@
+## Dec 11, 2026, 8:39 PM MT: ROW O3224, THE RIDER KEEPS NO MINUS ZERO: NO STORED RIDE MOVES BY IT (THE ELEVEN OF O1949 BELOW STAND AS THEY STOOD); MANIFEST NOT MOVED
+
+THE HEAD: agent/rider-no-minus-zero, three commits over 79e77589 (the joined food head below, main c8fa7029
+under it):
+- b2b0bb32498b499b217edb4777b359d4672da622: the failing test alone, tests/sim/rider/minus-zero.test.ts.
+- 17e3cf94fd6993672728960cf82830fe19dbcde7: the cure, src/sim/rider/index.ts (+21 −1).
+- f006364ecedc6ef2f29346680227d174d8bfe925: the lift's model follows the cure, tests/sim/rider/lift-measure.test.ts.
+
+STORED RIDES: NONE MOVES BY THIS PIECE. MEASURED: `node tools/replay.mjs --json`, alone, niced, on 17e3cf94,
+5:49:47 to 6:06:58 PM: "12 of 23 replays equal", and its record holds for all 23 rides the same results, field
+for field, as the record of 79e77589's tree (4:04:37 to 4:21:50 PM); the two files differ in the stamp `made`
+alone (read by a walk of both). So the eleven that O1949 moves move as they did, to the same hashes, and the
+twelve stand. The third commit is a test alone and no replay reads it: NOT RUN again on f006364e.
+MANIFEST: not moved.
+
+WHY (the lead's ct108 (3), asked through the contract's builder at 4:57 PM: "can a minus zero in
+state.rider.vel move a hash of the state?"): by itself no, the hash reads it as zero (src/sim/contract/hash.ts,
+rule 4). But two things read the sign of a zero:
+1. The text of a save holds a minus zero as a plain zero, so a state does not come back from its text as it went.
+2. atan2 (src/core/math.ts): a y of minus zero beside an x below zero gives minus PI, a plain zero PI. Readers:
+   the lords' steerOf (src/sim/boss/lords/late.ts, atan2 of rider.steer), the rider's line of travel
+   (baron.ts, pharaoh.ts, atan2 of rider.vel), the director's heading, and every reader of the way forward
+   (rider.dir).
+STATED, by reading, no test of mine rides it: a knight ridden dead left with a thumb a hair above level had
+steer.y of minus zero, so those readers took minus PI where a ride taken up from a save's text would take PI:
+the same line on the ground, another number in the state. With the cure both take PI.
+
+WHERE THE RIDER MADE ONE (MEASURED by the red, 22 of 28 failing on b2b0bb32):
+- `steer`: Math.round of a tilt between a half below zero and zero, and a stick told as a minus zero. The page's
+  own readers DO tell such sticks: tests/sim/rider/lift-measure.test.ts rides the pad's and the touch stick's
+  samples, and two of its clauses ((1), (6)) held `rider.dir = { x: -0, y: -1 }`.
+- step 5: a direction below zero times a speed of nothing (he rode left or up and stands), and a velocity below
+  zero times a share of nothing (a body or a solid takes his whole step). On the real loop: the bed's kiter on
+  level 1, seed 20261203: rider.vel.x first after step 21688, rider.vel.y after step 24957; seed 20261202 none.
+  The bed's FIGHTER on level 1 made none on either seed (my first test rode him), so the test rides the
+  kiter.
+
+THE CURE (17e3cf94), as the bodies have it (plainZeros, src/sim/enemies/index.ts: adding a zero makes a minus
+zero a plain one and leaves every other number as it is):
+- `steer`: the clamped tilt `+ 0`.
+- step 5: `plainVel(r)` once, after the last hold by the solids, where the velocity of the step is final.
+  Nothing of the step before that line reads otherwise than it did.
+MY PICK (rule 24 (1), inside my file): the velocity is laid plain at ONE place and not at each of its writers
+(six of them: the step's own, the bodies' share, the share of a whole step taken, the round of a body, the ring's
+hold, the solids' slide). Reason: one line to undo, and no reader inside the step changes. The camera's fields
+and state.view held none on any ride or stage of the test, so nothing is laid there.
+
+A RED OF MY OWN THAT THE GATE FOUND, AND ITS CURE (f006364e): tests/sim/rider/lift-measure.test.ts, clauses (1)
+and (6), 2 of 7 red on 17e3cf94: the model's `wayOf` kept the sample's minus zero, the rider now keeps a plain
+one (`expected { x: +0, y: -1 } to deeply equal { x: -0, y: -1 }`). The model reads the sample as the step does
+(`+ 0`, two lines); no clause and no toEqual is changed, the test tells the two zeros apart as before. It is my
+own test; no expect of another owner moved.
+
+MEASURED, each alone, niced, on my seat:
+- the red, b2b0bb32: `npx vitest run tests/sim/rider/minus-zero.test.ts`: 22 failed, 6 passed of 28. A second
+  seat (floor reader 1, 7:19 PM, his measure): the same 22 over main c8fa7029 alone, and 28 of 28 with the
+  cure's one file laid over main's own. So the piece stands on main without the food head.
+- on 17e3cf94, 5:49:33 to 8:19:25 PM: plan-values 0; tsc 0; the replay above; the gate list (tests/sim/field,
+  rider, contract, no-clock, engine-math, tools picks, picks-unnamed, skips): 286 files, 1 failed (the lift's
+  two clauses), 3,908 passed, 1 expected fail; build 0. THE WIDE LIST, 6:25:00 to 8:19:25 PM
+  (tests/sim/integration, boss, director, enemies, loop, cards, chests, weapons and tests/scenes/level):
+  1,334 files, 1,329 passed, 5 skipped, 0 failed; 25,612 tests passed, 6 expected fail, 173 skipped, 12 todo.
+  Beside the wide list went mail, file reads and waits; no source or test file of the tree was touched.
+- on f006364e, 8:21:08 to 8:39:06 PM: plan-values 0; tsc 0, no line; the gate list: 286 files passed, 0 failed,
+  3,910 passed, 0 skipped, 1 expected fail; skips PASS, 170 rows; picks exit 1, the same three marks as below
+  (src/sim/field/index.ts l.228, tests/sim/field/gem-flies.test.ts l.14, tests/sim/rider/block-heard-once.test.ts
+  l.31), none new; build 0.
+NOT RUN: tests/sim/weapons-sweep, tests/world, tests/app, tests/bots, tests/lands and the rest outside the lists
+above; the whole `npm test` (a whole list); the replay and the wide list on f006364e (a test file alone lies
+over 17e3cf94). No ride of the bots, no play proof.
+UNKNOWN: whether a ride of the contract's bed still prints a minus zero in another owner's part of the state;
+the contract's builder's eighty rides are his to ride again.
+
+PICKS: none new. One reading written here and in the code: the one place of plainVel (above).
+
+WHAT A PLAYER SEES: nothing new on any stored ride. A ride taken up again from a save now goes on as the ride
+that was never put down where the stick or the knight's speed held a zero below nothing.
+
+NEXT (the keeper's word of 8:21 PM: both are mine, in this order): O3265 (a steer held through a lord's death
+moves the knight, ENEMIES-lords.md l.847; red b9df182e, floor reader 10's) and O3245 (the camera eases to the
+lord from the final hit; red ae9bc2e1). Then O3205, O3206, O3215 (my camera tests at a turned field_zoom_start;
+floor reader 5's probe lines of 7:05 PM are in my mail).
+
 ## Dec 11, 2026, 5:00 PM MT: ELEVEN STORED RIDES MOVE ON THIS HEAD (NAMED BELOW), EVERY ONE BY ROW O1949'S ONE LINE, MEASURED; MAIN c8fa7029 LAID UNDER THE JOINED HEAD (THE LEAD'S rf84 (2) AND rf86)
 
 ELEVEN STORED RIDES MOVE, of main c8fa7029's 23 (`node tools/replay.mjs` on b3b03504, alone, 4:04:37 to
