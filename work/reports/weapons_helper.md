@@ -2,6 +2,15 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## NINE OF MY CLAUSE FILES NAMED NO TIME LIMIT: SET RIGHT, ONE COMMIT OVER THE STACK (Dec 11, 10:49 PM, clock read)
+
+- THE FAULT, MINE, found by the weapons builder (his line of 10:30 PM: "censer_clauses.test.ts names no time limit of its own (T37 (1))"). MEASURED by a search of the 13 files of the stack for `testTimeout`: nine named none and stood on the runner's default limit: blight_curse, cathedral_of_dawn, censer, frame_status, iron_snares, plague_mire, rune_stones, saints_ray and stormward_snares (each `_clauses.test.ts` in tests/sim/weapons/). The four later files (recipes, stats, shape_hits, steel_pulse_fallen) named theirs. Every one of the nine reads the data's files. No test of them failed for it in any run of mine; a whole run on a loaded seat could have ended one of them early.
+- THE HEAD: `agent/weapons_helper-clauses-limits` at 02744a3472f88e4dc77cf68e52c7be9b2f351c6a, ONE commit over 78043dbf1c85acc8e5850c3cd9401ca8398b46a7. Nine files of tests, 54 lines in and 9 out: each takes `vi` from vitest, names `FILE_MS = 60_000` and sets it by `vi.setConfig`, in the words the four later files use. No case is changed, nothing of src, MANIFEST not moved. Pushed and read back by `git ls-remote` (10:49 PM).
+- MEASURED on that tree (between the clock reads of 10:48 PM and 10:49 PM): `npx vitest run` with the 13 files of the stack -> 13 files, 267 of 267 passed; `npx tsc --noEmit -p .` -> exit 0, 0 lines.
+- THE HEADS BELOW IT STILL CARRY THE FAULT: ac10d0ec (in the landing builder's cut of the eighth, STATED by his list of 9:44 PM) holds all nine files without a limit of their own (MEASURED: `git ls-tree` of that head names the nine), and so do 6baa3bdd and 78043dbf. 02744a34 sets all nine right when it lands.
+- sx9, MEASURED (10:29 PM to 10:48 PM, both clock reads): tests/data/gold-gain-in-play.test.ts against the other 19 cuts of stats.ts the new file turns red (3 11 22 36 37 38 39 40 41 66 71 73 76 79 80 82 84 85 87): 0 RED, 19 GREEN; after it `cmp src/sim/weapons/stats.ts` with the kept copy -> the same. With sx8 below: of the 38 cuts the four standing files leave green, that file holds one (88).
+- NOT RUN: the whole `npm test`, the whole build, anything on main e6621f0f (UNKNOWN).
+
 ## AFTER THE LIST: ONE MORE RIDE ON THE STAT ORDER, THE WHOLE STACK RUN TOGETHER, AND A SLIP OF MINE (Dec 11, 10:29 PM, clock read)
 
 - THE LIST OF THE WEAPONS BUILDER IS DONE (his word of 11:50 AM and of 8:52 PM): rune_stones, blight_curse, cathedral_of_dawn, censer, iron_snares, plague_mire, saints_ray, stormward_snares, recipes, stats, shape_hits each have their clauses file by my hand; storm_falcons, the_wild_hunt and shapes.ts are his. The top of my stack is 78043dbf1c85acc8e5850c3cd9401ca8398b46a7 on `agent/weapons_helper-shape-hits-clauses`, 19 commits over main 567ee9a466656a93f6da0c69238ac5473a6f54e5. MEASURED: `git diff --no-renames --name-status 567ee9a4 78043dbf` -> 13 added files of tests/sim/weapons/ and nothing else (nothing of src, MANIFEST not moved).
