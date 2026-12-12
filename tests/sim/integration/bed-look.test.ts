@@ -98,11 +98,12 @@ describe('the bed\'s rider reads the narrower side of the view', () => {
   });
 
   it('the look reads the view after the zoom: at the closest start of the data\'s list he sees that share of what he sees at the window itself', () => {
-    const wide = stateOf(SIDEWAYS);
-    // RED FIRST (row O3204): "at the window itself" is the view of ZOOM_NONE by name. The bed's own start carries the
-    // data's stored start value, a row of the same list the closest is read from: laid so, `wide` is that row and
-    // no window, and with the closest row stored the two are one view (seen red at l.103 on main's file with the
-    // data's start laid at the list's closest row, the bed's first seed).
+    // THE WINDOW ITSELF, BY NAME (row O3204; red first): the bed's own start carries the data's stored start value,
+    // a row of the same list the closest is read from, so `stateOf(SIDEWAYS)` is that row and no window; with the
+    // closest row stored the two were one view (red at the `toBeLessThan` below on the file as it stood, the data's
+    // start laid at the list's closest row, the bed's first seed). The wide view is laid at ZOOM_NONE, as the
+    // title says, whatever the data stores.
+    const wide = stateOf({ ...SIDEWAYS, fieldZoomStart: ZOOM_NONE });
     expect(wide.view.zoom).toBe(ZOOM_NONE);
     const close = stateOf({ ...SIDEWAYS, fieldZoomStart: CLOSER });
     expect(close.view.zoom).toBe(CLOSER);
