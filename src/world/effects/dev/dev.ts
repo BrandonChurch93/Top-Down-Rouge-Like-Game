@@ -1454,12 +1454,16 @@ function reRing(): void {
  * scene lists the bodies by their y, then the knight, then its own marks (src/scenes/level/model.ts, l.2 to l.4),
  * so the page keeps the rot's burst items of one picture and lays them, by the rot's own painter, before the
  * first painted body of the NEXT picture; the death's own burst is then laid without the word, as in 'ground'.
+ * 'none' (the control of a measure, Dec 11, 2026): NOTHING IS STOOD IN. A ride whose starter is the Spiked Flail
+ * carries the line's third stage by itself once the Flail is evolved (assets-src/fx-rot/RECIPE.md), and the scene
+ * then lays the word on the burst of a death the rules spread from. 'none' takes that word off before the painter,
+ * so the game's own splash is painted by nothing: a still of it differs from the game's by the splash alone.
  * A still is drawn twice at one tick and one share (`show`, then `png`), so the second picture lays the items of
  * that very tick: `stale` counts the kept items that were not the ones the scene then listed (0 wanted; said in
  * `rotSeen`). A body the scene lays as a stand-in has no painter to stand before: one listed before the first
  * painted body would lie under the splash (`show` counts the unpainted of a picture).
  */
-type RotMode = 'off' | 'ground' | 'whole' | 'under';
+type RotMode = 'off' | 'ground' | 'whole' | 'under' | 'none';
 let rotMode: RotMode = 'off';
 /**
  * WILDFIRE VOLLEY'S BURST IN A REAL FIGHT, A FILM'S STAND-IN (`burstsRide`; the lead's fx94, Dec 10, 2026). No ride of the page carries the evolved form (a ride begins at
@@ -1494,6 +1498,10 @@ function reRot(): void {
   rotKept = []; rotUsed = []; rotLaid = false; rotStale = 0;
   if (rotMode === 'off') { register('burst', ANY, ANY, deathPainter(frameInfo)); return; }
   const death = deathPainter(frameInfo);
+  if (rotMode === 'none') {
+    register('burst', ANY, ANY, (item, sink) => { death(item.state === MUTATION_BLIGHT ? ({ ...item, state: undefined } as WorldItem) : item, sink); });
+    return;
+  }
   if (rotMode !== 'under') {
     register('burst', ANY, ANY, (item, sink) => {
       const here = rotAt.has(placeKey(item.x, item.y));
@@ -1709,7 +1717,7 @@ const effectsDev = {
       for (const e of report.events) {
         if (e.type === 'enemyKilled') {
           seen.push({ type: 'kill', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false, body: wasOf.get(e.id)?.body ?? '', form: e.form });
-          if (rotMode !== 'off') { const was = wasOf.get(e.id); rotAt.set(placeKey(e.pos.x, e.pos.y), { tick: e.tick, x: e.pos.x, y: e.pos.y, body: was?.body ?? '', form: e.form, r: was?.r ?? 0 }); spreads.push({ x: e.pos.x, y: e.pos.y }); }
+          if (rotMode !== 'off' && rotMode !== 'none') { const was = wasOf.get(e.id); rotAt.set(placeKey(e.pos.x, e.pos.y), { tick: e.tick, x: e.pos.x, y: e.pos.y, body: was?.body ?? '', form: e.form, r: was?.r ?? 0 }); spreads.push({ x: e.pos.x, y: e.pos.y }); }
         }
         else if (e.type === 'enemyHit') {
           seen.push({ type: 'hit', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: e.guarded === true });
