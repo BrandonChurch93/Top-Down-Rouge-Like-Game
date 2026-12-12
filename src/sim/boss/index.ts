@@ -744,6 +744,8 @@ const HOOF_STOMP = 'B246';
 const GREAVE_STOMP = 'B275';
 /** The Giant Blackthorn Knight's `glaive_swing` (LA7, B613), Entry key 3: game-plan/boss-cards/LA7-gloaming-glade.md l.235, "3, it raises the glaive upright". A WORKING PICK OF THE LEAD'S (bb97 (d), Dec 12, 2026, 6:11 AM MT), marked, for the first listening stop: the sound list's row reads UNKNOWN and is not touched. */
 const GLAIVE_RISES = 'B613';
+/** The Gold-Seam Titan's `titan_grind_step` (LA8, B353), Entry key 2: game-plan/boss-cards/LA8-dawnreach-terrace.md l.42, "2, the Titan steps through, the floor inlay flaring under its foot"; the map, game-plan/sound/coverage.tsv l.1675. */
+const GRIND_STEP = 'B353';
 
 /**
  * The sounds of the entry keys of a body the frame plays itself, a giant's and the Breaker's
@@ -772,6 +774,7 @@ function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, 
   if (entryKeyBegins(ctx, HOOF_STOMP, tick, from)) sayMoment(ctx, body, HOOF_STOMP);
   if (entryKeyBegins(ctx, GREAVE_STOMP, tick, from)) sayMoment(ctx, body, GREAVE_STOMP);
   if (entryKeyBegins(ctx, GLAIVE_RISES, tick, from)) sayMoment(ctx, body, GLAIVE_RISES);
+  if (entryKeyBegins(ctx, GRIND_STEP, tick, from)) sayMoment(ctx, body, GRIND_STEP);
 }
 
 // ---------------------------------------------------------------------------------------------------
