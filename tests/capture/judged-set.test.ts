@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import './not-judged.setup';
-import { FIRST_SCREEN, FOLDER, LAST_RECORDED, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, WARLORD_OF_LAND, THROWN_TRIES, TRIES, WARLORD_ROLE, apartLackWords, carriedViews, apartLine, apartOf, apartTriesOf, apartWords, askOf, firstBossRowOf, isRouteRule, isScreenRule, landOf, lastRecordedOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit, viewsOfLine } from '../../tools/judged.mjs';
+import { FIRST_SCREEN, FOLDER, LAST_RECORDED, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, WARLORD_OF_LAND, THROWN_TRIES, TRIES, WARLORD_ROLE, apartLackWords, carriedViews, apartLine, apartOf, apartTriesOf, apartWords, askOf, firstBossRowOf, isRouteRule, isScreenRule, landOf, lastRecordedOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, roadLostWords, roadMovedWords, roadRidesSet, followRoads, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit, viewsOfLine } from '../../tools/judged.mjs';
 import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
 import { CHEST_DROPPED, DEATH_MOMENT, ENEMY_HIT, ENEMY_KILLED, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, dyingOf, endScreen, dropMeasures, factsOf, fallMeasures, fightStruck, fileWord, flashMeasures, firstMomentOf, momentsOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, ROAD_LEFT, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
@@ -497,6 +497,112 @@ describe('a unit\'s views once set', () => {
     next.units[unit]!.views = set;
     expect(replaysNamed(next, FOLDER)).toEqual([ride.name]);
     expect(replaysNamed(next, 'another-folder')).toEqual([]);
+  });
+
+  describe('the ride of a road\'s save when the folder is set again', () => {
+    // A view the config holds by a road is kept as it stands by the set (viewsSet), and its road may name the
+    // ride its save is made by (`road.ridden`). The eighth round's set passed the config's seed over in every
+    // window: the ride four roads named was named by no view's `replay` any longer, was taken out of the folder,
+    // and the set said PASS over a config whose roads named no file. The seeds below are the config's own and
+    // the ones counted on from it: no number of the game.
+    const rider = plan[unit]!.rider;
+    const after = cfg.seed + 1;
+    const later = after + 1;
+    const [ENDS_SO, ENDS_OTHERWISE] = ['clear', 'death'];
+    const rode = (seed: number, window: string, route = ENDS_SO, ofLevel = level, by = rider) => ({ name: replayName(ofLevel, by, seed, window), seed, replay: { end: { route } } });
+    const was = rode(cfg.seed, aWindow);
+    const held = Object.values(real().units).flatMap((u) => Object.values(u.views)).find((v) => v !== null && typeof (v.road as { ridden?: unknown } | undefined)?.ridden === 'string');
+    /** The config with no view set but one of `unit`: a view of the real config that a road holds, its road riding `path`. */
+    const withRoad = (path: string, more: Record<string, View> = {}): Config => {
+      const next: Config = structuredClone(cfg);
+      for (const u of Object.values(next.units)) u.views = Object.fromEntries(Object.keys(u.views).map((name) => [name, null]));
+      next.units[unit]!.views = { aRoad: { ...held!, road: { ...(held!.road as object), ridden: path } }, ...more };
+      return next;
+    };
+    const fileOf = (r: { replay: object }) => (): object => r.replay;
+
+    it('reads a view of the real config that a road holds on a ridden save', () => {
+      expect(held).toBeTruthy();
+      expect(after).not.toBe(cfg.seed);
+      expect(ENDS_SO).not.toBe(ENDS_OTHERWISE);
+    });
+
+    it('names the ride of a road\'s save among the replays the config\'s views name', () => {
+      const next = withRoad(`${FOLDER}/${was.name}`);
+      expect(replaysNamed(next, FOLDER)).toEqual([was.name]);
+      expect(replaysNamed(next, 'another-folder')).toEqual([]);
+    });
+
+    it('leaves a road whose ride was ridden again under its name, and one whose ride a view still names', () => {
+      const next = withRoad(`${FOLDER}/${was.name}`);
+      expect(roadRidesSet(next, FOLDER, [was, rode(after, aWindow)], fileOf(was))).toEqual({ moved: [], lost: [] });
+      const named = withRoad(`${FOLDER}/${was.name}`, { aStill: { window: aWindow, replay: `${FOLDER}/${was.name}` } });
+      expect(roadRidesSet(named, FOLDER, [rode(after, aWindow)], fileOf(was))).toEqual({ moved: [], lost: [] });
+    });
+
+    it('leaves a road whose ride lies in another folder', () => {
+      const next = withRoad(`another-folder/${was.name}`);
+      expect(roadRidesSet(next, FOLDER, [rode(after, aWindow)], fileOf(was))).toEqual({ moved: [], lost: [] });
+    });
+
+    it('moves a road whose ride left to the ride of the set of the same level, rider and window: the lowest seed, however the rides are given', () => {
+      const next = withRoad(`${FOLDER}/${was.name}`);
+      const want = { moved: [{ unit, view: 'aRoad', from: `${FOLDER}/${was.name}`, to: `${FOLDER}/${rode(after, aWindow).name}`, ended: ENDS_SO }], lost: [] };
+      expect(roadRidesSet(next, FOLDER, [rode(after, aWindow), rode(later, aWindow)], fileOf(was))).toEqual(want);
+      expect(roadRidesSet(next, FOLDER, [rode(later, aWindow), rode(after, aWindow)], fileOf(was))).toEqual(want);
+    });
+
+    it('takes no ride of another window, of another rider or of another level', () => {
+      const next = withRoad(`${FOLDER}/${was.name}`);
+      const otherRider = RIDER_NAMES.find((n: string) => n !== rider)!;
+      const otherLevel = everyLevel(data).find((l: string) => l !== level)!;
+      expect(otherRider).toBeTruthy();
+      expect(otherLevel).toBeTruthy();
+      const others = [rode(after, otherWindow), rode(after, aWindow, ENDS_SO, level, otherRider), rode(after, aWindow, ENDS_SO, otherLevel)];
+      const got = roadRidesSet(next, FOLDER, others, fileOf(was));
+      expect(got.moved).toEqual([]);
+      expect(got.lost).toEqual([{ unit, view: 'aRoad', from: `${FOLDER}/${was.name}`, ended: ENDS_SO, passed: [] }]);
+    });
+
+    it('passes a ride that ends another way than the road\'s ride did: its save is another save', () => {
+      const next = withRoad(`${FOLDER}/${was.name}`);
+      const got = roadRidesSet(next, FOLDER, [rode(after, aWindow, ENDS_OTHERWISE), rode(later, aWindow)], fileOf(was));
+      expect(got).toEqual({ moved: [{ unit, view: 'aRoad', from: `${FOLDER}/${was.name}`, to: `${FOLDER}/${rode(later, aWindow).name}`, ended: ENDS_SO }], lost: [] });
+      const none = roadRidesSet(next, FOLDER, [rode(after, aWindow, ENDS_OTHERWISE)], fileOf(was));
+      expect(none).toEqual({ moved: [], lost: [{ unit, view: 'aRoad', from: `${FOLDER}/${was.name}`, ended: ENDS_SO, passed: [`${FOLDER}/${rode(after, aWindow).name}`] }] });
+    });
+
+    it('takes the lowest seed where the road\'s ride is no file any longer, and says its end is not known', () => {
+      const next = withRoad(`${FOLDER}/${was.name}`);
+      const got = roadRidesSet(next, FOLDER, [rode(later, aWindow), rode(after, aWindow, ENDS_OTHERWISE)], () => null);
+      expect(got).toEqual({ moved: [{ unit, view: 'aRoad', from: `${FOLDER}/${was.name}`, to: `${FOLDER}/${rode(after, aWindow).name}`, ended: null }], lost: [] });
+    });
+
+    it('follows the moves in the config: the road rides the new file, and nothing else of the view moves', () => {
+      const next = withRoad(`${FOLDER}/${was.name}`);
+      const before = structuredClone(next);
+      const { moved } = roadRidesSet(next, FOLDER, [rode(after, aWindow)], fileOf(was));
+      expect(next).toEqual(before);
+      followRoads(next, moved);
+      const view = next.units[unit]!.views.aRoad as { road: Record<string, unknown> };
+      expect(view.road.ridden).toBe(`${FOLDER}/${rode(after, aWindow).name}`);
+      const { ridden: _now, ...restNow } = view.road;
+      const { ridden: _then, ...restThen } = (before.units[unit]!.views.aRoad as { road: Record<string, unknown> }).road;
+      expect(restNow).toEqual(restThen);
+      expect({ ...view, road: null }).toEqual({ ...before.units[unit]!.views.aRoad, road: null });
+      expect(replaysNamed(next, FOLDER)).toEqual([rode(after, aWindow).name]);
+      expect(next.units[unit]!.viewsNote).toContain(roadMovedWords(moved[0]));
+    });
+
+    it('says a move and a loss in plain sentences that name the view, the ride that left and the ride that stands in its place', () => {
+      const from = `${FOLDER}/${was.name}`;
+      const to = `${FOLDER}/${rode(after, aWindow).name}`;
+      const moveSaid = roadMovedWords({ unit, view: 'aRoad', from, to, ended: ENDS_SO });
+      for (const word of ['aRoad', from, to, ENDS_SO]) expect(moveSaid).toContain(word);
+      expect(roadMovedWords({ unit, view: 'aRoad', from, to, ended: null })).toContain('not known');
+      const lostSaid = roadLostWords({ unit, view: 'aRoad', from, ended: ENDS_SO, passed: [to] });
+      for (const word of [unit, 'aRoad', from, to, ENDS_SO, 'NOT HELD']) expect(lostSaid).toContain(word);
+    });
   });
 
   describe('what moved when a unit is set again', () => {

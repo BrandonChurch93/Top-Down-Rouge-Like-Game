@@ -1373,15 +1373,87 @@ export function readme(rides, found, hz, buildCommit, dataHash, kept = new Map()
   return lines.join('\n');
 }
 
-/** The replays of `folder` that the views of a config name, as their replay or as the ride of a route's level: the file names, sorted. */
+/**
+ * The replays of `folder` that the views of a config name, as their replay, as the ride of a route's level or as
+ * the ride a road's save is made by (`road.ridden`): the file names, sorted. A ride a road names is a ride the
+ * folder owes the check (screenViews: "the config's road names the ride ..., and there is no such file"), so the
+ * set does not take it out from under its road.
+ */
 export function replaysNamed(cfg, folder) {
   const out = new Set();
   for (const unit of Object.values(cfg.units ?? {})) {
     for (const view of Object.values(unit?.views ?? {})) {
-      for (const path of [view?.replay, view?.ride]) if (typeof path === 'string' && path.startsWith(`${folder}/`)) out.add(path.slice(folder.length + 1));
+      for (const path of [view?.replay, view?.ride, view?.road?.ridden]) if (typeof path === 'string' && path.startsWith(`${folder}/`)) out.add(path.slice(folder.length + 1));
     }
   }
   return [...out].sort();
+}
+
+/** A replay's file name with its seed taken out: the same for two rides of one level, one rider and one window (replayName). */
+const seedless = (name) => name.replace(/-seed-\d+-/, '-seed--');
+
+/**
+ * THE RIDE OF A ROAD'S SAVE WHEN THE FOLDER IS SET AGAIN. A view the config holds by a road is kept as it stands
+ * by the set (viewsSet), and its road may name the ride its save is made by, a file of the folder. Where the set
+ * passes a seed over, that file is ridden under no name any longer and no view's `replay` names it: the eighth
+ * round's set (Dec 11, 2026, on the cut 13e37adf) took judged/la1-1-none-seed-20261202-ipad.json out from under
+ * four roads of screens-menus and said PASS over a config whose check then refused them.
+ *
+ * PICK (the capture builder's own, Dec 12, 2026; rule 24 (1); no ruling names the ride of a road after a seed is
+ * passed over): a road whose ride left the folder rides, of the rides of this set, one of the same level, rider
+ * and window (the file's name but for its seed) that ENDS AS THE ROAD'S RIDE DID (a save after a death is another
+ * save than one after a clear), the lowest seed first: with the one seed in every window that is the one seed's
+ * ride. Where the road's ride is no file any longer its end is not known and is not asked. Where no ride of the
+ * set stands in its place the road and its file are left as they are and the set ends NOT HELD (roadLostWords),
+ * never PASS. The check walks every road on the built page and holds the screen and the moment it reaches
+ * (pageRoads), so a ride taken here that leaves another save is a red there. To undo: take the call out of the
+ * set; the roads are then moved by hand as they were in the eighth round.
+ *
+ * It moves nothing: it says what moves (followRoads does it).
+ * @param {object} cfg the config, the units of this set already set
+ * @param {string} folder the folder of the set's rides
+ * @param {{ name: string, seed: number, replay: { end?: { route?: string } } }[]} rides the rides of this set
+ * @param {(path: string) => (object | null)} fileOf the replay at a path as it lies, or null where there is none
+ * @returns {{ moved: { unit: string, view: string, from: string, to: string, ended: string | null }[], lost: { unit: string, view: string, from: string, ended: string | null, passed: string[] }[] }}
+ */
+export function roadRidesSet(cfg, folder, rides, fileOf) {
+  const moved = [];
+  const lost = [];
+  const named = [];
+  for (const unit of Object.values(cfg.units ?? {})) {
+    for (const view of Object.values(unit?.views ?? {})) for (const path of [view?.replay, view?.ride]) if (typeof path === 'string') named.push(path);
+  }
+  const bySeed = [...rides].sort((a, b) => a.seed - b.seed);
+  for (const [unit, u] of Object.entries(cfg.units ?? {})) {
+    for (const [view, v] of Object.entries(u?.views ?? {})) {
+      const from = v?.road?.ridden;
+      if (typeof from !== 'string' || !from.startsWith(`${folder}/`)) continue;
+      const name = from.slice(folder.length + 1);
+      if (named.includes(from) || rides.some((r) => r.name === name)) continue;
+      const ended = fileOf(from)?.end?.route ?? null;
+      const alike = bySeed.filter((r) => seedless(r.name) === seedless(name));
+      const taken = alike.find((r) => ended === null || r.replay?.end?.route === ended);
+      if (taken) moved.push({ unit, view, from, to: `${folder}/${taken.name}`, ended });
+      else lost.push({ unit, view, from, ended, passed: alike.map((r) => `${folder}/${r.name}`) });
+    }
+  }
+  return { moved, lost };
+}
+
+/** What the set says of a road it moved: in the unit's note (followRoads) and on its own line. */
+export const roadMovedWords = (m) => `The road of ${m.view} rides ${m.to} in the place of ${m.from}, which left the folder with its seed: the same level, rider and window, ${m.ended === null ? 'its end not asked (the end of the ride that left is not known: it is no file any longer)' : `ending as that ride did (${m.ended})`}.`;
+
+/** What the set says of a road whose ride left with none in its place: the reason the set does not end PASS. */
+export const roadLostWords = (l) => `NOT HELD: the road of ${l.unit} ${l.view} names ${l.from}, which no view names and this set did not ride, and no ride of this set stands in its place (the same level, rider and window${l.ended === null ? '' : `, ending as it did: ${l.ended}`})${l.passed.length ? `; passed: ${l.passed.join(', ')}` : ''}. The road and its file are left as they are: name a ride in the config's road by hand, then run \`node tools/judged.mjs --check\`.`;
+
+/** The moves of roadRidesSet done in the config: each road rides its new file, and its unit's note says so. */
+export function followRoads(cfg, moved) {
+  for (const m of moved) {
+    const unit = cfg.units[m.unit];
+    const view = unit.views[m.view];
+    unit.views[m.view] = { ...view, road: { ...view.road, ridden: m.to } };
+    unit.viewsNote = `${typeof unit.viewsNote === 'string' ? `${unit.viewsNote} ` : ''}${roadMovedWords(m)}`;
+  }
 }
 
 async function set(a) {
@@ -1435,6 +1507,12 @@ async function set(a) {
         writeFileSync(at(trial, `${unit}.json`), `${JSON.stringify(views, null, 2)}\n`);
       }
     }
+    // The roads whose ride left with its seed ride the ride of this set that stands in its place (roadRidesSet):
+    // before the folder is read for what the views name. A trial writes into a folder no road names.
+    const roads = roadRidesSet(cfg, folder, made.rides, (path) => (existsSync(at(path)) ? readJson(path) : null));
+    followRoads(cfg, roads.moved);
+    for (const m of roads.moved) console.log(`judged:   ${m.unit}: ${roadMovedWords(m)}`);
+    for (const l of roads.lost) console.log(`judged:   ${roadLostWords(l)}`);
     // The folder after this run: the replays the config's views name, each with its line; the rest go.
     const readmeFile = trial === null ? README : `${trial}/README.md`;
     const named = replaysNamed(cfg, folder);
@@ -1451,7 +1529,14 @@ async function set(a) {
       console.log(`judged:   ${folder}/${file}: no view names it any longer, taken out`);
     }
     if (trial === null) writeFileSync(at(CONFIG), `${JSON.stringify(cfg, null, 2)}\n`);
-    console.log(`judged: PASS  ${units.length} units set from ${made.rides.length} rides; ${trial === null ? `${CONFIG}, ${README} and ${FOLDER}/ are written: read them, then commit them` : `the views are ${units.map((u) => `${trial}/${u}.json`).join(', ')}`}`);
+    const written = trial === null ? `${CONFIG}, ${README} and ${FOLDER}/ are written` : `the views are ${units.map((u) => `${trial}/${u}.json`).join(', ')}`;
+    if (roads.lost.length > 0) {
+      // A road names a ride that left with none in its place: the files are written, so that the rides are not
+      // lost, and the set is no PASS: its config is one the check refuses.
+      console.log(`judged: FAIL  ${units.length} units set from ${made.rides.length} rides, and ${roads.lost.length} ${roads.lost.length === 1 ? 'road names' : 'roads name'} a ride that left with none in its place (NOT HELD above); ${written}: commit nothing before each such road is named a ride`);
+      return 1;
+    }
+    console.log(`judged: PASS  ${units.length} units set from ${made.rides.length} rides; ${written}${trial === null ? ': read them, then commit them' : ''}`);
     return 0;
   } finally {
     pool?.close();
