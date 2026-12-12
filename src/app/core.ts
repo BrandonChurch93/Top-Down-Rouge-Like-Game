@@ -978,6 +978,8 @@ export function createCore(options: CoreOptions): Core {
    * (`RunFacts.handLessonBefore`, said by `handShows`; row O2751).
    */
   let handDue: { handNo: number; op: number; due: LessonNow | null } | null = null;
+  /** The chain of hands that stands: its first hand's number in the ride and its length (`handChains`, row O3228). */
+  let chain: { first: number; length: number } | null = null;
   let handDueBefore: LessonNow | null = null;
   /**
    * After a step: the first hand's lessons (game-plan/SCREENS-run.md, Screen 15 (2), l.889, l.907; row O1054;
@@ -1325,6 +1327,8 @@ export function createCore(options: CoreOptions): Core {
     handLessons = null;
     handDue = null;
     handDueBefore = null;
+    chain = null;
+    ui.handChain = null;
     sim = taken ?? createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     takenUp = taken !== undefined;
     parting = null;
@@ -2961,6 +2965,7 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) ruleStep(state, report.events);
     if (sim !== null) handShows(state);
     if (sim !== null) handOpens(state);
+    if (sim !== null) handChains(state);
     cues.note(state, report.events);
     rowsUnder.note(state, optionsNow().reduceMotion, { lay, textPct: store.textSizePct(), screen: () => runScreen(state, ui) });
     core.onStep?.(state, report.events);
@@ -2998,6 +3003,7 @@ export function createCore(options: CoreOptions): Core {
     if (!answer.hold) return answer.send;
     handShows(state);
     handOpens(state);
+    handChains(state);
     return null;
   }
 
@@ -3040,6 +3046,25 @@ export function createCore(options: CoreOptions): Core {
   function handOn(control: { id: string; name: string }): { card: number } | { tool: string } | null {
     const card = HAND_CARD.exec(control.id);
     return card !== null ? { card: paneAs(Number(card[1])) } : control.id.startsWith(HAND_TOOL) ? { tool: control.name } : null;
+  }
+  /**
+   * THE HAND'S PLACE IN ITS CHAIN (`RunFacts.handChain`; row O3228, the lead's ruling sa107): counted after each
+   * step beside the moment's frame. The rules tell the hand held (`overlay.handNo`, its number in the ride) and
+   * the hands still owed (`xp.handQueue`); the chain's first hand is kept here. A hand whose number lies before
+   * the chain's first begins a chain anew. PICK (the ruling names no growing chain): a level earned while the
+   * chain stands lengthens it, and the hands already shown keep their numbers.
+   */
+  function handChains(state: State): void {
+    const overlay = state.run.overlay;
+    const owed = state.xp.handQueue.length;
+    if (overlay === null || overlay.kind !== 'hand') {
+      // No hand is held: the chain ends once none is owed and the frame lays no hand that went before.
+      if (owed === 0 && (ui.handMoment ?? null) === null) { chain = null; ui.handChain = null; }
+      return;
+    }
+    const at = chain === null ? -1 : overlay.handNo - chain.first;
+    chain = chain === null || at < 0 ? { first: overlay.handNo, length: owed + 1 } : { first: chain.first, length: Math.max(chain.length, at + owed + 1) };
+    ui.handChain = { from: overlay.handNo - chain.first + 1, to: chain.length };
   }
   /**
    * THE OPEN CHOICE OF THE HAND (`RunFacts.handOpen`; RULES.md l.87, ruling 10: "The first choice is open when

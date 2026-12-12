@@ -1057,9 +1057,17 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // holds (row O2754 (d); the second screens helper's src/ui/binders/g2/hand-names.ts; the call lent by the app's builder).
   handNames(elements, file);
   settleTags(form);
-  // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
-  setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
-  if (state.xp.handQueue.length === 0) { for (const el of byKey(elements, QUEUE_KEY)) el.hidden = true; bannerToMiddle(elements); }
+  // THE HAND'S COUNTER, "{from} of {to}" (row O3228; the lead's ruling sa107 of Dec 11, 2026; game-plan/
+  // GAME-PLAN-text.md l.138, "Hand number in a chain and chain length."): the hand's number in its chain and
+  // the chain's length, the app's fact (`RunFacts.handChain`): 1 of 3, 2 of 3, 3 of 3. The pick that stood here
+  // (the hand on show is the first of those still owed) is undone; it is kept only where no chain is told (a
+  // bind with no app behind it). A hand alone shows no counter, as built.
+  // The length is never told shorter than the hand's number and the hands the rules still owe after it.
+  const inChain = (ui as RunUiFacts).handChain ?? null;
+  const from = inChain?.from ?? 1;
+  const chain = { from, to: Math.max(inChain?.to ?? 0, from + state.xp.handQueue.length) };
+  setVars(elements, QUEUE_KEY, chain);
+  if (chain.to === 1) { for (const el of byKey(elements, QUEUE_KEY)) el.hidden = true; bannerToMiddle(elements); }
   const c = state.charges;
   // A TOOL IS OFF WHERE THE RULES' DOOR TELLS ANY WORD BUT READY (the lead's yes of Dec 6, 2026, 6:38 PM MT;
   // src/sim/cards/told.ts `toolTold`: used, noItem, fixed, held): no charge is asked here and no rule worked
