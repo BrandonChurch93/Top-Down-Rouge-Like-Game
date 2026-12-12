@@ -1,6 +1,6 @@
 # Reports of tools (/root/tools_builder), newest on top
 
-## THE WHOLE PAGE CHECK ON c8fa7029 FOR ROW O2716: all passed; and five yeses in tests/tools/skips.list.ts with the terms of the file; my two heads named for the eighth. Dec 11, 2026, 8:18 PM to 9:14 PM MT. No head: a measure and words.
+## THE WHOLE PAGE CHECK ON c8fa7029 FOR ROW O2716: all passed; and four yeses in tests/tools/skips.list.ts with the terms of the file; my two heads named for the eighth. Dec 11, 2026, 8:18 PM to 9:14 PM MT. No head: a measure and words.
 
 ### The whole page check. MEASURED
 
@@ -17,9 +17,9 @@ BESIDE THE RUN, said because a whole run is alone: no other test, build or brows
 
 What it says of O2716: the row's page check is RUN and passes. The time of the first cone stands as I measured it in LOT HF (step 5770 over the middle of its neighbours by 38.0, 113.5 and 60.4 ms in three runs): the page check holds no line of it, so my CLOSE NO for the time is not turned by this run.
 
-### tests/tools/skips.list.ts: five yeses, each with the same terms. STATED (the owners' own measures, not run by me)
+### tests/tools/skips.list.ts: four yeses, each with the same terms. STATED (the owners' own measures, not run by me)
 
-The file is mine; five seats asked before laying a line in it. THE PICK in each: yes, on the terms (a) nothing of the file changed but the rows and the one note asked; (b) the list holds a row exactly where the mark stands in the tree, so a row whose mark is cured goes out in the cure's commit with a TAKEN OUT note, and a row main took out does not come back from a side; (c) at a join both sides' notes stand whole, one `//` line between, no word changed; (d) before the push `node tools/skips.mjs --check` exit 0, last line PASS, and tests/tools/skips.test.ts green, both said to me with the count. Reason: the check itself decides every row, so the owner who knows his marks lays his rows, and I untie the knots among the seats at a join.
+The file is mine; four seats asked before laying a line in it. THE PICK in each: yes, on the terms (a) nothing of the file changed but the rows and the one note asked; (b) the list holds a row exactly where the mark stands in the tree, so a row whose mark is cured goes out in the cure's commit with a TAKEN OUT note, and a row main took out does not come back from a side; (c) at a join both sides' notes stand whole, one `//` line between, no word changed; (d) before the push `node tools/skips.mjs --check` exit 0, last line PASS, and tests/tools/skips.test.ts green, both said to me with the count. Reason: the check itself decides every row, so the owner who knows his marks lays his rows, and I untie the knots among the seats at a join.
 
 | seat | what | his head | his measure (STATED) |
 |---|---|---|---|
@@ -27,7 +27,6 @@ The file is mine; five seats asked before laying a line in it. THE PICK in each:
 | floor reader 10, 8:25 and 8:31 PM | three rows of two measure files under tests/sim/integration (O3245, LOT LG), a note each | ae9bc2e1accad0f5602a1311856373d4f2d186d1 (172 rows), d2ce7bc52f2f666732996d5d8252daf5b20172fc (173 rows) | --check PASS on each; 14 passed |
 | kit's builder, 8:49 and 8:56 PM | three rows of tests/world/kit/ui_kit.lot_O1615.test.ts (two it.skip, one it.fails) and a note | d46230448f52e8b4b637939402d1ca1cf2026742 (agent/world-kit-lands) | --check PASS, 166 rows for 166 places; 14 passed |
 | app's builder, 9:05 PM | his join of main e6621f0f into agent/screens-o3254: main's side whole and the rows his line added | not yet named to me | owed by term (d) |
-| the landing builder, 8:56 PM | my heads for the eighth, below | | |
 
 One thing the enemies' builder met that I had not ruled: git stopped again at his join of the contract builder's 8cec5c74, beside the same two rows of freeze-hold-ride; he left them out by term (b) and laid the one row. That is as I would have it.
 
