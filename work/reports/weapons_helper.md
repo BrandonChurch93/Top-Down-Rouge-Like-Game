@@ -2,6 +2,55 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE IRON SNARES (iron_snares.ts), CLAUSE BY CLAUSE: 149 CUTS, WHAT HOLDS EACH; AND A LONG FILE FOUND (Dec 11, 5:47 PM, clock read)
+
+- THE HEAD: `agent/weapons_helper-iron-snares-clauses` at 770959ccedab869e2f881d8c2b381e2c5f65a713, ONE commit over 90347703a0ff4c2b5a720755bdd9c0e218f04d30 (the Censer head). One new file, tests/sim/weapons/iron_snares_clauses.test.ts (221 lines, 7 cases). No file of src/ moved; MANIFEST not moved.
+- MEASURED on that tree (5:45 PM): `npx vitest run tests/sim/weapons/iron_snares_clauses.test.ts` -> 1 file, 7 of 7 passed; `npx tsc --noEmit -p .` -> exit 0, 0 lines. The whole npm test and the whole build: NOT RUN.
+- THE RIDES, MEASURED, each cut against one list, the greens of a ride passed on to the next (cuts in /tmp/fs/cutsi.py on the seat, numbered from 0):
+  - i1, 149 cuts against iron_snares.test.ts, iron_snares_ring.test.ts, iron_snares_wall.test.ts (80 tests): 90 RED, 59 GREEN.
+  - i2, the 59 against the 23 other quick files of tests/sim/weapons that run the snares' code, their own tick or the Stormward Snares' that calls `dropOnCooldown` and `spring` (the marker run of 3:06 PM): beats_each_line, contract3, facing_turned, fire_beat, launch_values_landed, made_7a_root_mid_travel, made_7b_under_ground, made_7e_hard_slow, plays, reads, recipes, rune_stones_way, shape_hits, shape_show, shape_what, since_turn_keep, steel_pulse_fallen, steel_pulse_landed, steel_pulse_wall, stormward_snares, stormward_snares_ring, stormward_snares_wall, windup_tells (855 tests): 31 RED, 28 GREEN.
+  - i3, the 28 against the long files props_beyond_reach.test.ts and props_edges.test.ts (187 tests): 4 RED (56, 57, 58, 133), 24 GREEN.
+  - i4, the 24 against eight files outside the folder that name the snares: tests/data/anim-scale-all-weapons.test.ts, tests/scenes/level/sprung-snare-over.test.ts, tests/scenes/level/ground-snares-pools.test.ts, tests/scenes/level/shape-what.test.ts, tests/scenes/level/weapon-shapes.test.ts, tests/world/effects/snares.test.ts, tests/world/effects/weapons.test.ts, tests/sim/cards/relics.test.ts (211 tests): 2 RED (79, 83, the anim scale of the wind-up), 22 GREEN.
+  - i5, the 22 against iron_snares_clauses.test.ts: 9 RED, 13 GREEN.
+  - i6, the two of the 13 whose change is not the same code and not the same on the data (37, 74) against the two long rides outside the folder, tests/sim/rider/second-snare-ride.test.ts (5 tests, 54 s) and tests/sim/integration/forward-lift-ride.test.ts (8 tests, 46 s): both GREEN (13 tests each).
+- THE SUM: of 149 cuts, 127 are red by the files that stood, 9 more by the new file, 13 are not held (four the same code, eight the same on the data as it stands, one that no rule settles, 74; STATED with reasons below).
+- NOT MEASURED: tests/sim/weapons/made_7e_grid.test.ts (see the finding below); the two long rides of i6 against any cut but 37 and 74; tests/data/worked-settings-equal.test.ts, tests/tools/after-push.test.ts, tests/lands/la2/finds-app-save.test.ts and tests/world/kit/ui_kit.land_badges.test.ts, which name the snares and do not run iron_snares.ts (STATED from a search of the names, not from a run).
+- A WORD OF MINE SET RIGHT: my notes of 5:19 PM said second-snare-ride.test.ts was in i2's list. It was not: the 23 files of i2 run 855 tests by themselves (MEASURED 5:47 PM), and that file is a 54 s ride. Hence i6.
+- WHAT THE CASES FOUND (no fault of the weapon; every clause was right in iron_snares.ts):
+  - the Bleed's basis: with the build's damage at 1, the hit after the build's damage and the row's damage are one number, so `result.basis -> damage` (cut 68) left every standing file green. The new case doubles the build's damage.
+  - the sprung snare's shape: its radius without Area (96) and its last tick one too late (135) left every standing file green; the new case reads the shape at the Area cap on every tick through `until` and the tick after, for Rank 1 and Evolved.
+  - the Maw's bites: a bite live for ever (124), a tick too long (125), or a whole gap too long (127) left every standing file green, every standing body being on the jaw from the first tick of a bite. The new case lays a body on the jaw one tick after a bite's span.
+  - the cap: counting sprung snares with the waiting ones (44) left every standing file green; the new case springs the oldest on the tick of the thirteenth's attack and counts its bites.
+  - `last`: said by every `end` of a tick with none left after (142) left every standing file green; the new case ends a drop of several on one tick.
+  - a locked ring on a walled map: a jaw held by the map's walls and not by the ring's (29) left every standing file green, iron_snares_ring.test.ts standing on a map with no walls and iron_snares_wall.test.ts with no ring.
+- A FINDING ABOUT A STANDING FILE (MEASURED 4:48 to 5:02 PM): tests/sim/weapons/made_7e_grid.test.ts does not end within 200 s on this seat on the clean tree (alone it did not end in 60 s). Its cells are found while the file is collected, so the "135 ms" the marker run wrote for it is the test time alone. It is a long file, not a hang a cut made. The first start of i2 held it, timed out at 300 s on cuts 8 and 9, was killed, and the source set back from the keep copy (cmp SAME). About 15 minutes of the seat lost. It was left out of every ride after and is NOT MEASURED against any cut. One line to its owner, the weapons builder, in my mail of this rev.
+- A FAULT OF MY OWN, SMALL: the outside ride i4 was started twice with a whole path where the probe takes a name; each died on its first line and was read at once (the lesson of the Censer kept). Under a minute lost.
+
+| cut | line | the change | what holds it |
+|---|---|---|---|
+| 8 | l.42 | `degs[i] ??  -> ` | SAME on the data: with `degs[i] ??` gone the line reads `degs[0] + i x TURN / count / DEG`, the even round from the first angle; the plan's four angles are that even round for the row's count of 4 (w_snares_count_evolved = 4, read). The clause speaks only if the plan's angles are ever uneven. |
+| 9 | l.42 | `degs[i] ?? degs[0]! + (i * TURN) / count / DEG -> degs[i]!` | SAME on the data: the list holds four angles and the row's count is 4; no jaw stands past the list. |
+| 29 | l.91 | `return inRing(f, {...}, r); -> return {...};` | RED by iron_snares_clauses.test.ts (a locked ring on a level with walls of its own) |
+| 34 | l.99 | `Math.max(0, ring.r - r) -> ring.r - r` | SAME on the data: a ring's radius is over the trigger radius (0.4). |
+| 37 | l.101 | `d <= most -> d < most` | SAME code but for a rounding: at d = most the point returned is the point itself either way. |
+| 44 | l.114 | `.filter((s) => s.sprungAt < 0) -> ` | RED by iron_snares_clauses.test.ts (BALANCE-weapons.md l.620, "the oldest unsprung snare") |
+| 67 | l.135 | `if (bleedS > 0)  -> ` | SAME on the data: every row of the snares has a Bleed time over 0 (3, 3, 3, 3.5, 3.5 and 4, read), and the Stormward Snares pass the snares' Bleed time. |
+| 68 | l.135 | `result.basis -> damage` | RED by iron_snares_clauses.test.ts (BALANCE-build.md l.81) |
+| 70 | l.135 | `num('w_snares_bleed_stacks_per_hit') -> 1` | SAME on the data: the setting is 1. No test can tell the setting from its value without a second data. |
+| 74 | l.151 | `.sort(byNearThenOld(at)) -> ` | NOT HELD, no rule found for it: the order in which the Maw's pull is asked of the bodies of one tick. Each pull is of one body toward the jaw; I found no word of the plan that makes the order tell. Left to the weapons builder. |
+| 80 | l.164 | `startAt >= 0 &&  -> ` | SAME code: `dropped` is false only after a cycle has set the start. |
+| 96 | l.192 | `sized(f, row(f, 'snap_radius_L')) -> row(f, 'snap_radius_L')` | RED by iron_snares_clauses.test.ts (the shape's radius at the Area cap) |
+| 117 | l.214 | `maw &&  -> ` | SAME code: a snare that is no Maw has a pull of 0 ticks. |
+| 124 | l.226 | `if (into < (s.bites - 1) * gap + live)  -> ` | RED by iron_snares_clauses.test.ts (a body that comes late onto a jaw) |
+| 125 | l.226 | `+ live) -> + live + 1)` | RED by iron_snares_clauses.test.ts (the same case: one tick after the span) |
+| 127 | l.226 | `(s.bites - 1) * gap -> s.bites * gap` | RED by iron_snares_clauses.test.ts (the same case) |
+| 128 | l.227 | `s.bites < bites ||  -> ` | SAME code: a jaw with a bite to come is before its last bite's span, which the next clause keeps. |
+| 130 | l.227 | ` || into < pullTicks - 1 -> ` | SAME on the data: the three bites outlast the pull ((3 - 1) x 18 + 6 = 42 ticks against 24). |
+| 132 | l.227 | `pullTicks - 1 -> pullTicks` | SAME on the data, as 130. |
+| 135 | l.229 | `pullTicks) - 1 } -> pullTicks) }` | RED by iron_snares_clauses.test.ts (the shape's `until` is its last tick) |
+| 136 | l.229 | `Math.max((bites - 1) * gap + live, pullTicks) -> ((bites - 1) * gap + live)` | SAME on the data, as 130. |
+| 142 | l.234 | ` && i === ended.length - 1 -> ` | RED by iron_snares_clauses.test.ts (contract 3, V8) |
+
 ## THE CENSER (censer.ts), 63 CUTS, AND THE CATHEDRAL OF DAWN (cathedral_of_dawn.ts), 76 CUTS: WHAT HOLDS EACH (Dec 11, 4:34 PM, clock read)
 
 ### THE CENSER (censer.ts): 63 CUTS, WHAT HOLDS EACH
