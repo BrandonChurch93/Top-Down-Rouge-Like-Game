@@ -1128,16 +1128,24 @@ describe('the Runner\'s loop (l.550, l.552)', () => {
     }
   });
 
-  it('at a Rise again spends its marks and its caltrops, closes its opening, rests the seconds given and starts the loop again with plain tells; its clock keeps its count', () => {
+  it('at a Rise again spends its marks and leaves its caltrops that landed lying (l.196 "caltrop patches stay"; row O3173), closes its opening, rests the seconds given and starts the loop again with plain tells; its clock keeps its count', () => {
     const f = fixture();
     reach(f, 'flick');
-    // The caltrops of the first place still lie.
-    expect(standing(f).length).toBeGreaterThan(0);
+    // The caltrops of the first place still lie, and nothing else of it stands.
+    const lay = standing(f);
+    expect(lay.length).toBeGreaterThan(0);
+    expect(lay.every((h) => h.phase === 'live' && !h.once)).toBe(true);
+    expect(own(f).patches.map((p) => p.id)).toEqual(lay.map((h) => h.id));
+    const ends = lay.map((h) => h.endAt);
     const seconds = n(f, 'revive_boss_rest_s');
     const lived = own(f).lived;
     f.role.rest(f.state, f.ctx, f.fight, f.body, seconds);
-    expect(standing(f)).toHaveLength(0);
-    expect(own(f).patches).toHaveLength(0);
+    // They lie on, live, with the end they had, and the bag keeps them (tests/sim/boss/rise-lying-ground.test.ts
+    // holds their end, and a spill still in its tell).
+    expect(standing(f)).toEqual(lay);
+    expect(lay.map((h) => h.phase)).toEqual(lay.map(() => 'live'));
+    expect(lay.map((h) => h.endAt)).toEqual(ends);
+    expect(own(f).patches.map((p) => p.id)).toEqual(lay.map((h) => h.id));
     park(f);
     const log = phaseLog(f, () => own(f).phase !== 'rest');
     expect(log[0]!.ticks).toBe(f.ctx.ticks(seconds));
@@ -1551,16 +1559,30 @@ describe('the Runner\'s moments (game-plan/sound/cues.tsv; SOUND.md l.169)', () 
   it.todo('the escape bar ticks "faster as the bar empties" (game-plan/sound/cues.tsv, the Runner\'s escape bar): the plan names no rate');
 });
 
-// The time out of reach (ENEMIES-bosses.md, LR63): every land's Runner has a setting of its own for it, and
-// the data's view runnerLand names the Runner's word the setting opens with. Two cards (the Hart's, LA2 l.172,
-// and the Smuggler's, LA3 l.173: "unreachable time is zero (LR63)") write no name in their own words; the
-// data names both all the same (`hart.unreachable_max_s`, `smuggler.unreachable_max_s`), and the kit reads
-// every land's by its name.
+// The time out of reach (ENEMIES-bosses.md l.542, LR63: "Every Runner card states the longest time it can be
+// out of reach in one go (`<runner>.unreachable_max_s`, 0 when it is always hittable)"): every land's Runner
+// has a setting of its own for it, and the data's view runnerLand names the Runner's word the setting opens
+// with. Two cards (the Hart's, LA2 l.172, and the Smuggler's, LA3 l.173: "unreachable time is zero (LR63)")
+// write no name in their own words; the data names both all the same (`hart.unreachable_max_s`,
+// `smuggler.unreachable_max_s`).
+// The time is the card's statement and the data's. The role reads none of it: its clock stands on every
+// tick its body is no target, however long (the tests of the escape clock, above), and a cap on the
+// standing bar is written by no line of the plan. So the kit carries no such number (the keeper's row
+// O1553: it was read by the kit and by no line after it); that no Runner breaks its card's statement is
+// asked of the fights themselves, on the real loop (runner-out-of-reach-lands-ride.test.ts, every land;
+// runner-reach-gold-lands-ride.test.ts, the dive).
 describe('the Runner\'s time out of reach, land by land (LR63)', () => {
-  it.each(levels.map((l) => l.number))('in land %i the kit holds the land\'s own unreachable_max_s, read by the name of the data\'s view runnerLand', (land) => {
+  it.each(levels.map((l) => l.number))('in land %i the data names the land\'s own unreachable_max_s by the Runner\'s word of the view runnerLand, and the view holds the same', (land) => {
     const f = roleFixture(runner, 'Runner', true, land);
-    const name = `${runnerLand(`LA${land}`).runner}.unreachable_max_s` as Parameters<typeof f.data.number>[0];
-    expect(f.kit.unreachableMaxS).toBe(f.data.number(name));
+    const view = runnerLand(`LA${land}`);
+    const name = `${view.runner}.unreachable_max_s` as Parameters<typeof f.data.number>[0];
+    expect(f.data.number(name)).toBe(view.unreachable_max_s);
+    expect(f.data.number(name)).toBeGreaterThanOrEqual(0);
+  });
+
+  it.each(levels.map((l) => l.number))('in land %i the kit carries no time out of reach: no number of the kit names one, since the role reads none', (land) => {
+    const f = roleFixture(runner, 'Runner', true, land);
+    expect(Object.keys(f.kit).filter((key) => /unreachable/i.test(key))).toEqual([]);
   });
 });
 

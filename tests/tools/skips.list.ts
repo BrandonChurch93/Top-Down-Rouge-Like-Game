@@ -332,6 +332,10 @@
 // the place of D1 (tests/lands/la4/lessons-order.test.ts), cured in the director by the enemies builder's
 // 807f9be3, merged with its record 28978bd8 under the land's line in this sha: the mark is a plain test and the
 // row is gone. One place of Land 4 stands: D4.
+// LIFTED (Dec 11, 2026, the boss roles' builder, in the sha of D4's cure, src/sim/boss/warlord-la4.ts, which
+// answers the role's seam `guardAt`; the lead's ruling br202 (4) of 3:50 PM MT gave him the cure; the keeper's
+// row O2379): the fails of tests/lands/la4/sandkhan-outriders is gone, and its row is out. No place of
+// tests/lands/la4 is left here.
 //
 // ADDED (Dec 9, 2026, the Land 7 team, core_math_builder, with its piece 5 on agent/land-7; rule R47): 1 place
 // new, the fails EXPECTED FAIL D2 of tests/lands/la7/queen-helpers.test.ts (a lord's helper that is not let go
@@ -742,6 +746,18 @@
 // no sled: the ride takes no fifth of the Draugr Sled-Robber's health in either form, and the stronger sled plays
 // no Runner Fishtail. The cure is the riders' builder's (bots/policy.ts), ordered for the landing after this
 // one; no clause is bent, and each flag turns red by itself on that mend. Each place stands for one test.
+// LIFTED (Dec 12, 2026, the lords' builder, by the lead's words ld208 and ld209, on his one head over the boss
+// roles' builder's joined head 3182a8bf): those 3. The riders' builder's mend (5403845b, bots/policy.ts) is under
+// this head, the test rider stands on the food no more, and the three clauses are plain tests again: their marks
+// are out of boss-cards-ride-1.test.ts and boss-cards-ride-2.test.ts and their rows are out of this list.
+//
+// ADDED (Dec 12, 2026, 4:28 AM MT, the boss roles builder, on agent/boss-2-rows over f9abfc1c, by the keeper's
+// row O3332 and the lead's rule R47, by the rule above, TO ADD A SKIP): 1 place new, the `it.fails` EXPECTED
+// FAIL O3332 of tests/sim/boss/entry-key-sounds-ride.test.ts. The one place stands for 15 tests, a sound a
+// test: the sounds the plan's map writes at an entry key of a role's card (game-plan/sound/coverage.tsv;
+// SOUND.md l.150) that the real loop asks at another moment than the key or not in the entry at all. They are
+// named in the file's list OWED; the owner of a cure takes the sound's name out of OWED in the sha of the cure,
+// and the mark and this row go with the last of them.
 //
 // LIFTED (Dec 12, 2026, the rider and field's builder, the owner of the row, on agent/riders-haunch over the join
 // 47e0590e of the eighth's main 02dfdff0, by the lead's rb36 of Dec 12, 2026, "the mark and the row are yours to
@@ -779,10 +795,6 @@ export const KEPT = [
   { file: 'tests/capture/clip-held.test.ts', how: 'it.skipIf', name: 'holds as many pictures as the source gave before its end, the held ones with them, and plays as long', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/not-judged.setup.ts', how: 'ctx.skip', name: 'ctx.skip(reason);', owner: 'capture_replay_builder', lifts: 'none: it skips only where a file of the data set (src/data) is other bytes on disk than its MANIFEST names; it is ridden on the MANIFEST\\\'s own data, which is every hand-in\\\'s' },
   { file: 'tests/capture/road-land2.test.ts', how: 'describe.runIf', name: 'a player\\\'s own save reaches a run\\\'s start in the land after the first by his own road', owner: 'lords_builder', lifts: 'none: the whole road of a land by the rider with what the gold buys, a measure of twenty and more whole rides; it rides only when asked, by ROAD_LAND2=ride (the head of the file says so); the door into the land after is ridden always by the same file' },
-  { file: 'tests/lands/la4/sandkhan-outriders.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA4-scorched-wastes.md l.157; the cure is of the Land 4 team, src/sim/boss/warlord-la4.ts, once the seam of src/sim/boss/warlord.ts (the boss roles builder) names the helpers of a land card): every Outrider of a fork is a Jackal Raider', owner: 'UNKNOWN', lifts: 'O2379 of the mappers\' list (Land 4, D4)' },
-  { file: 'tests/lands/la5/boss-cards-ride-1.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O3326 (the test rider stands on a food the field leaves lying to a knight who misses no health (O1949) and chases no sled: the ride takes no fifth of its health; the cure is the riders\' builder\'s, in bots/policy.ts): ${title}', owner: 'lords_builder', lifts: 'O3326 of the mappers\' list (the lead\'s ruling ld203 of Dec 12, 2026, 4:04 AM MT: the mend of the test rider, bots/policy.ts, the riders\' builder\'s, comes in with the landing after this one): the flag turns red by itself on that mend, and the mark and this row go out in that sha' },
-  { file: 'tests/lands/la5/boss-cards-ride-2.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O3326 (the test rider stands on a food the field leaves lying to a knight who misses no health (O1949) and chases no sled: the ride shows no Runner Fishtail; the cure is the riders\' builder\'s, in bots/policy.ts): ${title}', owner: 'lords_builder', lifts: 'O3326 of the mappers\' list (the lead\'s ruling ld203 of Dec 12, 2026, 4:04 AM MT: the mend of the test rider, bots/policy.ts, the riders\' builder\'s, comes in with the landing after this one): the flag turns red by itself on that mend, and the mark and this row go out in that sha' },
-  { file: 'tests/lands/la5/boss-cards-ride-2.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O3326 (the test rider stands on a food the field leaves lying to a knight who misses no health (O1949) and chases no sled: the ride takes no fifth of its health; the cure is the riders\' builder\'s, in bots/policy.ts): ${title}', owner: 'lords_builder', lifts: 'O3326 of the mappers\' list (the lead\'s ruling ld203 of Dec 12, 2026, 4:04 AM MT: the mend of the test rider, bots/policy.ts, the riders\' builder\'s, comes in with the landing after this one): the flag turns red by itself on that mend, and the mark and this row go out in that sha' },
   { file: 'tests/lands/look/land-badges-larger-than-cut.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2051 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): no land badge is drawn larger than it is cut in a judged window', owner: 'sample_mapper', lifts: 'O2051' },
   { file: 'tests/lands/look/level-up-card-pieces.test.ts', how: 'it.fails', name: 'EXPECTED FAIL level_up.136 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): the frame of a card of the hand is drawn larger than it is cut in no judged window', owner: 'sample_mapper', lifts: 'O1401 (the kit\\\'s list of the pictures drawn larger than cut: the file stands in the table of assets-src/ui-kit/BASE-TABLE.md as drawn over its cut in a judged window; PICK of the keeper of the look sample, no new row asked)' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
@@ -791,6 +803,7 @@ export const KEPT = [
   { file: 'tests/scenes/level/ring-spot.test.ts', how: 'it.runIf', name: 'in a warning in which the would-be spot jumps at a prop, the drawn ring moves between two ticks by no more than the knight\\\'s own move and the glide\\\'s step, lies on the boss\\\'s shown spot on every tick, and does not step at the lock', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/warning-seen.test.ts', how: 'it.runIf', name: 'MEASURED, written out: the four windows at the views asked, every card, four sides, four ways of riding', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/warning-seen.test.ts', how: 'it.runIf', name: 'MET ON THE STORED RIDES, written out: every mark of an elite, a named elite or a boss at the step it begins to hurt, as the ride was recorded', owner: 'scene_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/boss/entry-key-sounds-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O3332 (C) $card (land $land), `$sound`: $cue is asked once in the entry, on the first tick of entry key $key', owner: 'boss_roles_builder', lifts: 'row O3332 of the mappers\' list, the roles\' share (and row O3345 for the Hollow Herald\'s stilt step): the 15 sounds of the file\'s list OWED, each asked on the first tick of the entry key the plan\'s map writes (the data\'s line of the cue with its key, then the role\'s sender); a name leaves OWED in the sha of its cure, the mark and this row with the last' },
   { file: 'tests/sim/boss/giant-added-in-range.test.ts', how: 'describe.runIf', name: 'MEASURE (GIANT_RANGE_RIDES=1): every fight of the data whose added move has a range, each seed of the bed, on the real loop', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by GIANT_RANGE_RIDES=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/giant-last-resort.test.ts', how: 'it.todo', name: 'pinned with a lane shorter than one tick of the lunge, it still attacks the knight who stands still', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'describe.skipIf', name: 'MEASURE: the places of knight and giant that leave a refused giant no room to back off, land 1', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by GIANT_NO_ROOM=1 (the head of the file says so)' },
