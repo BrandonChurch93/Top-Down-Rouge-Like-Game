@@ -807,6 +807,8 @@ export interface EliteNames { heading: EliteNameCard; file: string; caster: stri
 export type CueNumberCue =
   | "B007"
   | "B064"
+  | "B065"
+  | "B071"
   | "B179"
   | "B219"
   | "B262"

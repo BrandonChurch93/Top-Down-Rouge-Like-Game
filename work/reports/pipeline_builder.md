@@ -2,6 +2,23 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3332 and pb85 (2), the data's half BUILT: five giants' cues at their own entry key (Dec 12, 2026, 3:56 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3332-giant-entry`, over 38b6dba3: the RED 0ce5908f, then this cure. NOT pushed at this writing: the reads go to the prober first. No file of `pipeline/lib` was opened or changed: the cure is rows of the two where files, which the readers as they stand already take.
+
+WHAT IT HOLDS. `pipeline/sound-triggers.where.tsv`, 8 hand rows. B064, B065, B071 (Land 1): the line each had is KEPT (its attackBeat) and a bossBeat line of its own id stands beside it (`enemy_la1_giant_boar_raider|B064`, `enemy_la1_giant_boar_raider|B065`, `enemy_la1_giant_gargoyle_hound|B071`), the bosses' builder's ask of 3:38 AM MT. B340, B612 (Land 7), by the lead's pb85 (2) (game-plan/SOUND.md l.923, l.1185: heard on the first step of the cue's own entry key, not on the ring's lock): one bossBeat line each (`enemy_la7_giant_redcap_cutthroat|B340`, `enemy_la7_giant_blackthorn_knight|B612`) IN THE PLACE of the `ringLocked` line. The second place named in B612's row is a proposal of the plan and is not built. `pipeline/cue-numbers.where.tsv`, 2 rows: `entryKey` of B065 and B071 from the plan's map (game-plan/sound/coverage.tsv l.1648, l.1683), both 2; no number is typed. B064's entry key 3 was already read from its own row. `tests/sound/gen/pairing-gen.ts`, 5 BY_HAND rows (the core math's builder's file; his YES of 3:48 AM MT, he writes none himself). `pipeline/README.md`, 3 paragraphs.
+
+MEASURED on this worktree (the cure uncommitted, each alone): `node pipeline/data.mjs` exit 0, data set sha256 8f51893e...; `--check` 0; node 501 of 501 (pipeline/tests/, with my own uncommitted `pipeline/tests/soundtriggers.test.mjs` in the worktree, which is NOT in this commit; 10 of the 501 are of that file by name; the count without it was not measured again, 491 on the base); tsc 0; tests/data and tests/sound: 175 files, 1,407 tests, 3 failed in 2 files, the same two as on the base: `tests/sound/pairing.test.ts` 2 of 9 on B283 (the core math's builder's row, as before), `tests/sound/owed.test.ts` 1 of 133. The 7 red of 0ce5908f are green. In `src/data/sound-triggers.json`: bossBeat 151 > 156, ringLocked 14 > 12; `src/data/views.json`: entryKey 2 for B065 and B071.
+
+OWED BY THE RULES, said plainly: the list of `tests/sound/owed.test.ts` (lines of a middle boss no ride asks for) GROWS from 18 to 23 by this head: B064, B065, B071, B340, B612, all the bosses' builder's (his senders in `sayEntryKeys`, one line each, follow this head by the keeper's row). Until his senders stand, B340 and B612 are SILENT in Land 7 (their line at the ring's lock is gone); B064, B065, B071 lose nothing (their old line is kept). So this head rides no round without his.
+
+STATED by the core math's builder (3:48 AM MT), not measured by me: three stored rides name the two Land 7 cues (`tests/lands/la7/rides/LA7-rider-all.md` B340 5, B612 4; `LA7-rider-none.md` and `LA7-kept-alive.md` 1 each: these six numbers READ by me in the files); their counts move when this pairing and the rules land together. I move none; it is the lead's and the landing builder's at the join. No test file of tests/, src or pipeline/tests names the three by their file names (searched, 0); tests/lands was NOT run on this head.
+
+NOT IN IT: the family B429 chain_body at the Hound's entry key 2 (coverage.tsv l.1683): one cue holds one entry key in the data and the map gives another member of the family key 1 (l.1697); a row of its own, said to the lead.
+
+UNDO: `git revert` of this commit turns the data back to 38b6dba3's (the red tests of 0ce5908f then fail again); or drop the 8 hand rows and the 2 number rows and run `node pipeline/data.mjs`.
+
+
 ## RED O3332 and pb85 (2): five giants' cues at their own entry key (Dec 12, 2026, 3:44 AM MT, clock read)
 
 Branch `agent/pipeline_builder-o3332-giant-entry`, over 38b6dba3 (the tip of `agent/pipeline_builder-o3318-bound`; the keeper took the base at 3:35 AM MT: the patterns of O3296 and O3318 lie only under it). Tests only; the data is not touched in this commit.
