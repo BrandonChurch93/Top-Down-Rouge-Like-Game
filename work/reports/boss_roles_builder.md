@@ -101,6 +101,163 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 15, THE FIRST OF THE SECOND PASS: 40 CHANGES, 35 CAUGHT, 5 STOOD: 3 HELD NOW BY TESTS (A PLACE ON A LINE OF SIGHT REACHED BY A PART OF A STRIDE; A GIANT'S SPEED ALONG Y; A HIT OF NO AMOUNT TOLD TO NO ROLE), 2 CHANGE NOTHING BY READING; THE LANDING BUILDER'S ASK ANSWERED; THE FLOOR READER'S FINDING OF THE SPARKS READ (the lead's br192 and br184, Dec 11, 2026; written 9:39 PM MT, Dec 11, 2026, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 98 files; list 2,
+262 files. NOT RUN under a change: the slowest files of the folder and every test outside
+`tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept.
+SET RIGHT, of sweep 14's record: it said the tool "is given a second door before sweep 15". It needed
+none: where a file has no line left undrawn the tool as it stood draws a sign not yet laid of a line
+drawn (`left`). No line of the tool was changed.
+A WEAK SIDE NEW WITH THE SECOND PASS: the tool knows a change made by its file, line, column and sign.
+A join that moves the lines of `index.ts` (the boss builder's O3219, pushed 9:09 PM MT, not main, moves
+them "by a few lines") makes that memory wrong from the join on; it is then made anew by the text of
+the lines, or the pass begins again on the new file. Not done; no join is made.
+
+SWEEP 15, MEASURED, 8:39:18 to 9:26:33 PM MT, on the tree of ee0261e7: 40 changes drawn by seed 15
+(index.ts 38, kit.ts 1, beats.ts 1), each a sign not laid before of a line drawn in the first pass;
+CAUGHT 35 (list 1: 28; list 2: 7, index.ts l.283, l.419, l.1050, l.1588, l.2410, l.2661, l.3044); STOOD
+5, all of index.ts; none hung. After every change the file was put back and compared with the kept copy
+(cmp); at the end the three files the same bytes.
+BESIDE THE RUN, said as the rule asks: no test, no tsc, no build, no edit of the tree and no read of the
+three files. Mails: the landing builder's ask read and answered (8:57 PM MT, below); the enemies
+builder's telling, the boss builder's line of O3219 and two mails of the floor reader read, one line
+sent to the floor reader. Reads of my own store by git under the no-fetch flag (rev-parse, merge-base,
+log, the names of a diff, branch --contains, two ls-remote) and of my two records. Calls of the API: the
+pool (4,741 left), four compares against main e6621f0f (ee0261e7 twice, 9ffe2ffd, 2f2cbadb). Tails of
+the sweep's log.
+
+EACH ROW READ AT ITS COLUMN BY A SCRIPT before a verdict was written. And the five were laid again
+exactly as the tool laid them against the twenty-one sweep files (`recheck15.py`, scratch), MEASURED
+alone, 9:34:39 to 9:35:22 PM MT: 3 RED, each in the file named below, 2 green (the two that change
+nothing); the files back by cmp.
+
+THE FIVE THAT STOOD (lines of `src/sim/boss/index.ts`, the boss builder's file, from 1):
+1. l.1460, the nearest clear place, `firstHit(solids, rider.x, rider.y, p.x, p.y, body - EDGE)`, `-` to
+   `+`: HELD NOW BY A TEST. The plan (ENEMIES-bosses.md l.144): the knight gets out "by a path clear of
+   the ring wall, map walls, solid blocks and every mark live then"; the line's own words: "The straight
+   way there, for his body less the arithmetic's own width: a line of sight itself is clear". With the
+   change every place on a line of sight past a prop (a line that touches the prop grown by his body)
+   was counted as one with a solid in its way: the ride to it was slid round the solid and counted in
+   whole strides rounded down, where the straight ride counts his whole reach. PROBED before the test
+   (a scratch file, run on the clean tree and with the change, taken out again and NOT KEPT; its three
+   outputs are kept in scratch and were counted again by a script for this record; no test holds the
+   figures, so STATED): 48 scenes (two ways out, four turns of the prop, three gaps, a small and a
+   medium prop), each asked at 360 steps of the knight's time to ride: on the clean tree the first step
+   with a way is, in all 48, the step worked out by the plan's geometry (the nearer of the two lines
+   that touch the grown prop, to where it leaves the mark grown by half the safe gap, less half the
+   clear width); with the change the way opens later in 30 of the 48 (by one step in 2, two in 14, three
+   in 8, four in 6) and at the same step in 18. The size of a step is not in what was kept; my note of
+   the probe, made when it ran, says the difference lay under a tick of tell and in one scene at a whole
+   tick: STATED, not shown again. So it is no equality of the margin: a player would have met it as a
+   Warcry or a signature swapped for the lesser attack on a tell a little short of what the clean check
+   takes. Why the lists let it stand was not read through (giant-sweep-sight-lines.test.ts stays green
+   under it, MEASURED): UNKNOWN.
+   HELD: `tests/sim/boss/giant-sweep-sight-reach.test.ts`, 2 tests (a small prop, a medium prop), 24
+   scenes each: the place worked out in the test by the geometry above, not taken from the module; its
+   own ground asked (the prop shuts the straight way; the place clear of the prop and inside the ring);
+   with a reach that brings his pivot within half the clear width of the place and an eighth of a
+   stride over, a way; with a stride more, a way. NOT ASKED: that there is none with less (a way round
+   the prop may be shorter; where the module is shy of it is O3090, the boss builder's). RED with the
+   change (2 of 2; giant-sweep-sight-lines.test.ts 2 of 2 green beside it); green without.
+2. l.3908, the end of the giant's step, `boss.vel.y = (boss.pos.y - boss.prev.y) * ctx.data.stepHz;`,
+   `*` to `/`: HELD NOW BY A TEST. The contract's Enemy.vel is in L a second; with the change a giant's
+   speed along y was its movement of the tick over the ticks of a second. A LINE OF THE FIRST LAND, of
+   the Giant of level 1 on every tick it moves off the level line. (The line of x above it was caught in
+   sweep 11; which test of the lists reads a giant's speed along y, if any, was not read: UNKNOWN.) What reads a boss's speed outside the boss (the pictures, the weapons) was not read by me:
+   UNKNOWN what a player would have seen of it.
+   HELD: `tests/sim/boss/giant-sweep-speed-told.test.ts`, 4 tests (the rider at four bearings off both
+   axes, out of the Hook's range): on every tick of the Giant's walk up, from the entry to its first
+   tell, its speed is its movement of the tick by the second in both parts, and it moved in height. RED
+   with the change (4 of 4; giant.test.ts 13 of 13 green beside it); green without.
+3. l.4645, damage, `if (enemy.gone || enemy.hp <= 0 || hit.amount <= 0) return ...`, the LAST `<=` to
+   `<`: HELD NOW BY A TEST. On a giant it changes nothing (a hit of no amount takes nothing, a hit of
+   nothing is not said, a giant has no role; sweep 6's scene stayed green for that). A LINE OF THE
+   ROLES in what it changes, the first of them in LA1.2: role.ts, `hit`: "A hit that lowered the health
+   of a body of the fight ... and left the boss alive"; with the change a role was handed a hit that
+   lowered nothing, on each of the three ways a hit comes to a role. Whether the weapons ever send a hit
+   of no amount was not read (UNKNOWN): the test holds the door's own word and the role's.
+   HELD: `tests/sim/boss/giant-sweep-no-amount-role.test.ts`, 16 tests (the data holds a fight of every
+   role; the five roles the frame holds, each by its three ways): a hit of no amount of each kind deals
+   nothing, says nothing, takes no health and is handed to no role; a hit of an amount is handed once.
+   The roles are the game's own with a `hit` that writes down what it was handed, as
+   role-hit-word.test.ts has them. RED with the change (15 of 16; giant-sweep-cry-marks.test.ts 3 of 3
+   and role-hit-word.test.ts 16 of 16 green beside it); green without.
+4. l.1220, the waits of the way-out check, `if (wait > 0 && !waits.includes(wait)) waits.push(wait);`,
+   `>` to `>=`: CHANGES NOTHING, by reading: the list begins as `[0]`, so a wait of nothing is in it and
+   the second half of the line keeps it out either way. (The line's `&&` stood in sweep 10 for the same
+   list.) No test laid.
+5. l.3372, wayRound, `return { x: (0 - out.y) * own.round, y: out.x * own.round };`, the FIRST `*` to
+   `/`: CHANGES NOTHING, by reading: the line above sets `own.round` to 1 or to -1 and to nothing else,
+   and a number times either is the number over it to the last bit. (The second `*` of the line stood in
+   sweep 2 for the same fact.) No test laid.
+
+THE LANDING BUILDER'S ASK (8:54 PM MT: the seventh is main, e6621f0f; the list of the eighth), ANSWERED
+8:57 PM MT in one mail: my head ee0261e7 on agent/boss-2-rows (3696e4cc STANDS in it, with four heads of
+tests alone over it); by GitHub's compare against e6621f0f, MEASURED 8:56 PM MT: 13 ahead, 1,685 behind,
+merge-base 55a33c3a (my sweep 8, which main holds); no file of MANIFEST, judged/, replays/, public/ or
+a pack among the 27 files of the 13; two of the 13 change the rules (51533712, O3173, a mover by its
+kind, the one stored ride with a rise played equal on MY tree; f74fc1d0, O2379, no stored ride of Land
+4); no test known red on the new main, NOTHING MEASURED on it (e6621f0f is not in my store); the one
+place of the join that asks a hand (skips.list.ts, the Land 4 row). Land 3's 9ffe2ffd is main's (0
+ahead). 2f2cbadb (agent/boss-committed, Role.committed) is NOT main's (3 ahead by the compare): it
+rides in the enemies builder's line (his telling of 8:56 PM MT: his join into agent/enemies-overmain
+carries my lines of bombardier.ts and warlord.ts; he lays no hand on either). This head (sweep 15) is
+over what I named to the landing builder; it is tests alone.
+
+THE BOSS BUILDER'S O3219 (his line of 9:09 PM MT): pushed as 9076a2449d54377cb56765e58c54f7a5cbcb5e8d,
+a mover, not main: a giant's lunge lane from the body's front edge. My two sweep files on his head are
+green in his run; my files of 405c11c0, 3e79956e and ee0261e7 were NOT RUN by him and not by me on his
+head: UNKNOWN whether any reddens. Owed when his head is laid under mine.
+
+THE FLOOR READER'S TEST OF B368's END (row O296, my lend; his a2ea9b2c8f477c84f2faab263a54a2a69f60df22,
+one new file `tests/sim/boss/marksman-sparks-end.test.ts`, green by his measure, no fault of the role),
+AND WHAT HE SAW BESIDE IT, STATED by him: "in land 8 the first Fall Back says 1 end, each later one says
+4 ends on one tick". READ AND PROBED by me on my tree (two scratch files of his scene with a print,
+each run once and taken out again, the second 9:38 PM MT; no test holds it, so STATED): in his scene
+the first Fall Back lays ONE patch and each of the next three FOUR. That is the scene's, not a fault:
+`startFallback` (marksman.ts) lays a ring only where its middle lies inside the ring wall, and at the
+first Fall Back of his scene the Arbiter stands near the wall (by the print 5.4 L from the middle of a
+ring of 6 L) with the scene's stub rider held beyond it, so the three rings toward the rider fall
+outside; at the later ones the Arbiter stands farther in and all four lie inside. And each patch says
+its own tell, its own strike and its own end: four tells on one tick, four strikes on one tick, four
+ends on one tick. AS BUILT: each ring is a hazard and
+a mark of its own (card M3, l.338: "Each ring touched is a Graze"); the rings are one group for the hit
+(l.158), not pieces of one mark (beats.ts, PIECE_OF, which the bolt's pieces carry). The body's cue of
+the caltrops and the loop's begin are said once a Fall Back (marksman.ts l.1042, l.1046;
+marksman.test.ts l.2080). How often a cue keyed to the tell or the strike of the Fall Back sounds for
+four on one tick is the sound's own budget (src/sound/budget.ts), NOT READ THROUGH by me: UNKNOWN.
+MY PICK, nothing built: it stays as built. To make the four rings one mark (one tell, one strike, one
+end) would change what is said for every Marksman of the game and reaches the sounds and the pictures:
+the lead's to say, named to him in the mail of this head.
+ALSO FROM HIM (9:36 PM MT): B358's end (the Breaker's drum roll, breaker-la8.ts) is named by no test;
+he begins `tests/sim/boss/breaker-drum-roll-end.test.ts`. Answered: not built, not in hand, go on; one
+line to the boss builder at his push.
+
+MEASURED on this head's tree, alone: `tsc --noEmit` exit 0, no line (9:35:29 to 9:35:43 PM MT); the
+twenty-one sweep files with `giant.test.ts`, `breaker.test.ts`, `land-rule-ask.test.ts`,
+`kept-turn.test.ts`, `shared-part.test.ts`, `over.test.ts` and `role-hit-word.test.ts`, 28 files, 231
+tests, 231 passed, 0 failed, 0 skipped (9:35:43 to 9:35:59 PM MT); `node tools/skips.mjs --check` exit
+0 (153 rows). NOT RUN on this head: the whole of `tests/sim/boss` (no merge and no line of src; the
+head differs from ee0261e7 by three new test files and this record), the whole `npm test`,
+`npm run build`. `src/data/MANIFEST.json` not moved; no stored ride moved; no line of `src/`. Free
+disk: 3,022 MB.
+
+WHAT A PLAYER SEES: nothing new; tests alone. What the new tests keep from him: a Warcry or a signature
+swapped for the lesser attack where his way out past a prop was his by a part of a stride; a giant
+whose speed is told wrong whenever it moves off the level line; a role that counts a hit that took
+nothing.
+
+THE FIFTEEN SWEEPS TOGETHER: 606 changes; 522 caught (1 more hung, sweep 5); 83 stood: 36 held now by
+tests, 5 by a fact a test holds, 28 equalities and ties, 12 change nothing by reading, 2 no line of the
+first land's bosses.
+
+WHAT IS LEFT of the second pass, by the tool's count: the Giant's set 592 changes on 241 lines
+(index.ts 573 on 231, kit.ts 1 on 1, beats.ts 18 on 9); the Ogre's own 78 on 32.
+
+NEXT: sweep 16; the one test of the pose words (O3162) once fe68830f stands in main and the lead names
+the merge (br205).
+
 ## J2: O3041, SWEEP 14, THE LAST OF THE FIRST PASS: 38 CHANGES, 32 CAUGHT, 6 STOOD: 2 HELD NOW BY TESTS (THE SPEED OF A CARRIED GIANT; A RIDE OUT OF THE BODY THAT LEAVES NO REACH), 4 EQUALITIES AND TIES; EVERY ONE OF THE 480 LINES DRAWN ONCE (the lead's br192 and br184, Dec 11, 2026; written 8:38 PM MT, Dec 11, 2026, clock read)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 98 files (the three
