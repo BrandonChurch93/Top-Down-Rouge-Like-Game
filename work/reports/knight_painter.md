@@ -8,6 +8,38 @@
 - NOT A FAULT, RULED R51 at 4:16 PM MT: the gold ring stands where the plan puts it (GAME-PLAN-systems.md l.347), in front of the rider, not over the helm.
 - A WORKING PICK FOR HIS EYE (added Dec 9, 2026, 10:20 PM MT, kp9, row O1889): HIS FLASH AT A HIT IS LAID IN THE DATA'S `HitFlash_rgb`, the warm white of every foe's pulse (addendum 047), no longer pure white. Brandon's to refuse: one word of `src/world/rider/index.ts` (`riderPlan`, `flashRgb`) sets it back. The sheet: `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, computer and upright phone - 1910x1814.jpg`. Two sheets more (kp12, Dec 9, 2026, 11:10 PM MT): `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, iPad and sideways phone - 1910x1938.jpg` and `assets-src/rider/proof/Dusk Knight - the knight at a hit with Flashing off, the four windows, the same before and after the colour of the data - 2213x1956.jpg`. NAMED WITH THEM: with Flashing on the outline round the shape stays pale white beside the warm fill (does not match: two whites on one figure); with Flashing reduced the two trees are hard to tell apart at the game's size.
 
+## Dec 12, 2026, 1:41 AM MT (clock read in the call that wrote this): THE PLINTH'S TURNED SIDES (the keeper's next of 1:33 AM MT, rows O1568 and O1570): WHAT EACH STOP NEEDS FROM ME, THE WORDS OF A FIRST LOOK, AND A WORD OF MINE SET RIGHT
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+The tree: `agent/fx-outrider` over 6a941bc1684a493b750f4438c51abcf06feac033, which is NOT main (old main c8fa7029 lies under it; main is not on this seat). Every run below is STATED for this tree and closes no row. No take, no picture, no build, no ride, no fetch. Heads: e51ce0ccb2c1952b26c79028b76d78bc79f15904 (the failing test alone), 71a64fc06413a68293b64fe5639c5d8e701b065a (the cure).
+
+A FAULT A PLAYER MEETS IN THE FIRST TEN MINUTES, said to the lead in one line at 1:35 AM MT: by floor reader 2's measure on the built page of main e6621f0f (his LOT RT, the keeper's mail of 1:33 AM; his own scripts, STATED until a test holds it), the Loadout, first met by RETRY after a first Defeat, shows two live arrows that turn nothing: the stills before and after each press are one picture, byte for byte, in each of the four windows.
+
+MY WORD SET RIGHT: at 1:14 AM I wrote in `assets-src/rider/plinth/owed.json` and in `assets-src/rider/RECIPE.md` that the binder turns him by the mirror of his right side. THAT WAS WRONG: no mirror is shown; `src/ui/binders/loadout.ts` says of itself `NOT SHOWN: the turn`. Both files are changed, RECIPE.md says so under SET RIGHT, and a clause of the test now reads the binder's own line, so the words turn red the day the binder shows the turn.
+
+WHAT EACH STOP NEEDS FROM ME (`assets-src/rider/plinth/owed.json`, `stops`):
+- His right side: stands painted (`knight-plinth.png`; with the shade under each hoof on a sheet, O1570 (4)).
+- His left side: a script and no take (`plinth/left.py`, NOT WRITTEN: its run would make a picture), then one take at most (`t13`, words pushed). Waits on the look sample.
+- Every other stop: a take of its own, after ONE take of a first look for Brandon's eye (`t14`, words whole in `assets-src/rider/prompts/t14_turn_first_look.txt`, NOT MADE): the row's own wait is the lead's word for a take and Brandon's eye on a first look. The words of the stops' own takes are NOT WRITTEN: each passes in its figure cut from the first look, which is not made.
+- For the binder: every picture as large as the first, his hooves' middle on the first's column and his lowest hoof on the first's row, so the binder changes the file and moves nothing; the list's order is as he turns to his own right, his face coming toward the viewer first (a PICK); which arrow steps which way is the binder's.
+- WAITS ON BRANDON AND ON A TAKE, in one line: nothing of the seven stops can stand before Brandon's word on the look sample, and the stops by a take wait besides on the lead's word and Brandon's eye on the first look.
+
+MEASURED, each alone, nice 15, nothing beside, free disk read before each (1,857 MB), the list 459 lines md5 e1f7d046961a84902fe62bbb16b2476a:
+- RED FIRST, on the tree of e51ce0cc (the new clauses, the list as it was): `tests/world/rider/plinth-owed.test.ts` exit 1, 1 file, 3 failed, 6 passed, 4 expected fail, 0 skipped.
+- On the tree of 71a64fc0: the same file exit 0, 1 file, 9 passed, 0 failed, 4 expected fail, 0 skipped.
+- `npx tsc --noEmit` alone, on the prober's line, on the tree of 71a64fc0: exit 0, no `error TS` line.
+- `node tools/skips.mjs --check`, on the prober's line: exit 0, 171 places, 171 rows, PASS (my four rows are held by name; the names stand).
+- NOT RUN: the whole npm test, the build, any ride.
+
+TAKES: none made. The rider's keys stand at 8 made, 7 kept. QUESTION, MY PICK: with `t13` (one at most), `t14` (the first look) and a take a stop after it, the rider's takes would pass the count a piece allows (`assets-src/rider/RECIPE.md`, the heading of Takes); I ask the count of the lead with the first look and make none before his word and the sample.
+
+PICKS marked: `assets-src/rider/plinth/owed.json` l.130 (the order of the stops), l.132 to l.163 (the first look: the pictures passed in and what is kept), l.81 to l.123 (each stop's file and how it is made); `tests/world/rider/plinth-owed.test.ts` l.59 (`BY`).
+
+TO THE BINDER'S OWNER (the app's builder), one line at the push: what I hand him is the list of the stops by file, their order and how they fit; today one of them stands; what the arrows do until the others stand is his and the lead's.
+
+NOT DONE: no picture of any stop; `left.py` not written; the words of the stops' own takes not written; O1569 (the weapon in his hand: by the data the starters are four, so three besides the lance, each on every stop) has no recipe yet.
+
 ## Dec 12, 2026, 1:30 AM MT (clock read in the call that wrote this): THE KEEPER'S LOT RU, (3): THE SWEEP OF MY FOLDER, BY MY PICK UNDER RULE 24
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
