@@ -42,6 +42,12 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 253, 8:14 PM MT, Dec 11: LOT LE OF THE KEEPER (8:11 PM): MY OWN 55 OPEN ROWS OF REV 306 READ AGAINST MAIN c8fa7029d88c70e47457b27133c6221084672c38. No branch, no build, no src, no test moved. Row by row, each line pushed (mp202, mp203).
+
+The keeper's order, STATED: (1) the seven on nothing first, each DONE (head by full sha, test and count, under main or not) or OPEN and why; (2) the 24 on another owner or the lead: the thing awaited and whether it is under main; (3) the 12 not owed: still so, or a fact that changes it; (4) the 12 on Brandon or the phase: only where the row is wrong as written. "A marked row closes on no reading; propose a close only on a test of main you name by path, and say NOT RUN where you did not run it." The rows as given: /home/user/.perplexity/attachments/e99c26ad87764eb79203749f8798dcf5/LOT-LE-rows.txt.
+
+- 8:13 PM: the lot named to the lead (one line, low). The prober asked for one fetch of main's sha without blobs and told my count of calls at GitHub (45 at the most); my store does not hold c8fa7029 (MEASURED). I wait for his yes before the fetch.
+
 ## MARKS 252, 6:57 PM MT, Dec 11: QUICK TESTS FOR WHAT ONLY SLOW TESTS REACH OF edge-fade.ts (the sweep with changed copies, O2699), ROW BY ROW, EACH PUSHED (mp202, mp203, mp206). On `agent/world-marks-kinks`, tests alone.
 
 Why: of the 2,209 changed copies of edge-fade.ts, 328 stand at places that only slow tests reach (MEASURED from the sweep's own list of what each test reaches): the quick pass cannot kill them. New file `tests/world/marks/edge-fade-many.test.ts`, scenes of the test's own. One line a row, newest last; another seat can take the rest from the last line. Whole build and whole list NOT RUN.
