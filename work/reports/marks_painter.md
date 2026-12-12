@@ -74,6 +74,8 @@ Why: of the 2,209 changed copies of edge-fade.ts, 328 stand at places that only 
 
 - 8:02 PM: hole.ts, the slow pass ENDED (heavyA.done; MEASURED, hole.ts.heavy.jsonl, 915 copies asked: 434 die by the slow tests, 2 run out of time, 413 live, 66 no slow test reaches). Of the 178 copies that live of the quick tests after the rows of MARKS 251, the slow tests kill NONE: 168 live of both, 10 no slow test reaches. So hole.ts stands at 178 of 1,709 alive; ties not proved one by one.
 
+- 8:06 PM: row 12 PUSHED (51 tests; tsc --noEmit exit 0): two strokes on the whole ring whose sectors there have corners of their own at other ways (the pale one's begun half a step later), a box at two places: the dark stroke whole on that sector only between its own corners inside the pale one's whole steps, at the stretch's beginning and at its end a turn on. Counts MEASURED: row 10 kills 5 of 41 (ef-kill10), row 11 kills 3 of 36 (ef-kill11); whole so far 295 of 328, 33 alive. Count of row 12 NOT RUN yet (running).
+
 ## MARKS 251, 4:53 PM MT, Dec 11: THE SWEEP OF hole.ts WITH CHANGED COPIES (O2699), ROW BY ROW, EACH PUSHED (mp202, mp203, mp206). On `agent/world-marks-kinks`, tests alone.
 - THE PASS (MEASURED at 4:53 PM): the quick pass (the tests under 5 s) has asked 1435 of 1,709 changed copies of hole.ts and runs on. Of the 687 that lived among the first 1,388, hole.test.ts reaches 582 and was NOT asked of them: it is a slow test (14.5 s). A slow pass with hole.test.ts alone is owed when the quick one is through; until then the rows take the copies hole.test.ts does not reach (105 so far).
 - THE NEW FILE: tests/world/marks/hole-many.test.ts, the small answers of hole.ts asked by themselves.

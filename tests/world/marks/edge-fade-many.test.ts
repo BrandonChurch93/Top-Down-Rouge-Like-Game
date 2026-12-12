@@ -1146,5 +1146,57 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
         expect(on.reduce((sum, c) => sum + 2 * c.p0!, 0)).toBeCloseTo(37 * (37 / 38) * STEP, 6);
       }
     });
+    for (const at of [97.6, 20]) {
+      it(`row 12: two strokes on the whole ring, the pale one's sector there begun half a step later (its own corners elsewhere), a box at the step ${at}: the dark one whole on that sector only between its own corners inside the pale one's whole steps`, () => {
+        // The pale stroke's lay: straight pieces to the step 3.5, a sector from 3.5 to 40 (38 own corners, 36.5 / 38 apart), the rest as the dark one's.
+        const DO = 37 / 38;
+        const PO = 36.5 / 38;
+        const darkLay: CutShape[] = [chord(0, 1.5, 0.2), chord(1.5, 3, 0.2), sector(3, 40), sector(40, 90), chord(90, 93, 0.2), chord(93, 96, 0.2)];
+        const paleLay: CutShape[] = [chord(0, 1.5, 0.1), chord(1.5, 3.5, 0.1), { ...sector(3.5, 40), p1: paleShare }, { ...sector(40, 90), p1: paleShare }, chord(90, 93, 0.1), chord(93, 96, 0.1)];
+        const ring = recorded((lay) => lay('annulus', CX, CY, R, R, FROM, SHARE));
+        const paleRing = recorded((lay) => lay('annulus', CX, CY, R, R, FROM, paleShare));
+        const below: Under[] = [];
+        const sink = { add: () => undefined, picture: () => undefined } as unknown as WorldSink;
+        const under = { add: (shape: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number) => { below.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); }, picture: () => undefined } as unknown as WorldSink;
+        const ground: Ground = { under, of: (l) => (l.p0 === paleShare ? paleLay : darkLay) };
+        const m = way(at);
+        const box: LaidBox = { x0: CX + MID * Math.cos(m) - 0.3, y0: CY + MID * Math.sin(m) - 0.3, x1: CX + MID * Math.cos(m) + 0.3, y1: CY + MID * Math.sin(m) + 0.3 };
+        expect(fadedLine(sink, ring, [{ colour: COLOUR, laid: ring }, { colour: PALE, laid: paleRing }], { boxes: [box], length: LENGTH, pad: PAD, lap: LAP, steps: 3 }, ground)).toBe(true);
+        const ends = edgeEnds([ring[0]!.piece!], [box], LENGTH, PAD)[0]!;
+        const steps = (w: number): number => { const s = w / MID / STEP - FROM / STEP; return s > 50 ? s - 96 : s; };
+        const A = steps(ends.cut[0]![0]);
+        const B = steps(ends.cut[0]![1]);
+        const on = (colour: number): Under[] => below.filter((c) => c.colour === colour && c.shape === 'sector' && c.alpha === 1 && c.rot - c.p0! > way(3) - 1e-9 && c.rot + c.p0! < way(40) + 1e-9);
+        /** The spans of a stroke's whole sectors there, in steps, those that touch made one. */
+        const spans = (colour: number): [number, number][] => {
+          const out: [number, number][] = [];
+          for (const [u, v] of on(colour).map((c): [number, number] => [(c.rot - c.p0! - FROM) / STEP, (c.rot + c.p0! - FROM) / STEP]).sort((x, y) => x[0] - y[0])) {
+            const last = out[out.length - 1];
+            if (last && u - last[1] < 1e-9) last[1] = v;
+            else out.push([u, v]);
+          }
+          return out;
+        };
+        const up = (from: number, step: number, w: number): number => from + Math.ceil((w - from) / step - 1e-9) * step;
+        const down = (from: number, step: number, w: number): number => from + Math.floor((w - from) / step + 1e-9) * step;
+        // Beyond the box: the pale stroke whole from its first own corner in the stretch, the dark one from ITS first corner at or beyond that.
+        const paleFrom = up(3.5, PO, B);
+        const darkFrom = up(3, DO, paleFrom);
+        // The scene, checked: a corner of the dark stroke's own lies in the stretch before the pale one's first.
+        expect(up(3, DO, B)).toBeLessThan(darkFrom - 0.5);
+        const near = (n: number): unknown => expect.closeTo(n, 9);
+        if (at > 50) {
+          expect(spans(PALE)).toEqual([[near(paleFrom), near(40)]]);
+          expect(spans(COLOUR)).toEqual([[near(darkFrom), near(40)]]);
+        } else {
+          // Before the box (the stretch's END, a turn on): the pale stroke whole to its last own corner there, the dark one to ITS last corner at or before that.
+          const paleTo = down(3.5, PO, A);
+          const darkTo = down(3, DO, paleTo);
+          expect(down(3, DO, A)).toBeGreaterThan(darkTo + 0.5);
+          expect(spans(PALE)).toEqual([[near(3.5), near(paleTo)], [near(paleFrom), near(40)]]);
+          expect(spans(COLOUR)).toEqual([[near(3), near(darkTo)], [near(darkFrom), near(40)]]);
+        }
+      });
+    }
   });
 });
