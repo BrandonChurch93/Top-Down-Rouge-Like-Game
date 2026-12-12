@@ -127,6 +127,20 @@ describe('the Armoury: the detail of an entry not yet met is its dark form (O326
     }
   });
 
+  it('the hint stands right under the rule, where the lists set the words of an entry that has no material (the fusion\'s files)', () => {
+    const under = (elements: LayoutElement[]): number => {
+      const [rule, body] = [named(elements, 'entry rule')!, named(elements, 'entry words')!];
+      return body.box![Y]! - (rule.box![Y]! + rule.box![H]!);
+    };
+    // The lists' own rule, read off every file composed without a material: one distance, in the four windows.
+    const bare = files.filter((f) => named(f.file.elements, 'entry words') !== null && named(f.file.elements, 'entry material') === null);
+    expect(new Set(bare.map((f) => f.file.shape)).size).toBe(WINDOWS.length);
+    const composed = new Set(bare.map((f) => under(f.file.elements)));
+    expect(composed.size).toBe(1);
+    const off = shown(false).filter(({ elements }) => !composed.has(under(elements))).map(({ where }) => where);
+    expect(off).toEqual([]);
+  });
+
   it('the picture is the silhouette under a padlock, as a tile the file composed dark wears it', () => {
     for (const { id, file, elements, where } of shown(false)) {
       const dark = tilesOf(file.elements).find((t) => isDark(t.tile))!.tile;
