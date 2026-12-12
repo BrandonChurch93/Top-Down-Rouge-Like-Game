@@ -2,6 +2,31 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE READER OF A SHAPE (shape_hits.ts), CLAUSE BY CLAUSE: 52 CUTS, WHAT HOLDS EACH (Dec 11, 10:03 PM, clock read)
+
+- THE HEAD: `agent/weapons_helper-shape-hits-clauses` at 78043dbf1c85acc8e5850c3cd9401ca8398b46a7, ONE commit over 6baa3bdd4f18c958dea9c3f1077425b5aa060710 (the stat order's head). One new file, tests/sim/weapons/shape_hits_clauses.test.ts (82 lines, 3 cases). No file of src/ moved; MANIFEST not moved. With it the weapons builder's list of 11:50 AM is done.
+- MEASURED on that tree (between the clock reads of 10:01 PM and 10:02 PM): `npx vitest run tests/sim/weapons/shape_hits_clauses.test.ts` -> 1 file, 3 of 3 passed; `npx tsc --noEmit -p .` -> exit 0, 0 lines. Pushed and read back by `git ls-remote` at 10:03 PM. The whole npm test and the whole build: NOT RUN.
+- THE RIDES, MEASURED, each cut against one list, the greens of a ride passed on to the next (cuts in /tmp/fs/cutsh.py on the seat, numbered from 0):
+  - sh1 (9:52 PM to 9:58 PM), 52 cuts against the four tests that hold the door: tests/sim/weapons/shape_hits.test.ts, contract3.test.ts and shape_show.test.ts, tests/sim/contract/weapons-shape-hits.test.ts (395 tests): 44 RED, 8 GREEN.
+  - sh2 (ended 9:59 PM), the 8 against seven other files that ask the door or run it: tests/sim/weapons/the_wild_hunt_mark.test.ts and dive_tell.test.ts, tests/sim/enemies/glamour.weapon.test.ts and glamour.giant.loop.test.ts, tests/sim/integration/stub-beside-real.test.ts, tests/scenes/level/hunt-mark-ground.test.ts, tests/world/effects/hunt-mark.test.ts (222 tests): 0 RED, 8 GREEN.
+  - sh4 (ended 10:02 PM), the 8 against shape_hits_clauses.test.ts as committed: 1 RED, 7 GREEN. (sh3, ended 10:01 PM, the same 8 against the file before its head comment was set right: the same 1 and 7.)
+- THE SUM: of 52 cuts, 44 are red by the files that stood, 1 more by the new file, 7 are not held: every one the same outcome on every shape of a list the frame writes (STATED with reasons in the table).
+- NOT MEASURED: every file of tests/ that runs the weapons with a line or a picture weapon on its way and does not name the door (the weapons' own clause files of blight_curse, storm_falcons and the_wild_hunt, the mutation's files, whole_run, the .real files). A cut the new file turns red may be red by one of those too.
+- WHAT THE CASE FOUND (no fault of shape_hits.ts; the standing tests hold the door well):
+  - the guard of l.70 (cut 20): with it gone every file of the two lists stayed green. The frame takes build.own.shapeIds away with the last shape of the list (frame.ts l.388 to l.389, STATED), and the standing case of a stranger asks it while the list holds shapes. Asked of a state whose list holds none, a shape of a weapon that has a picture then THROWS where the door's PICK (l.82 to l.85) says it answers by the word of its phase. No rule of the game asks so today (STATED: the Glamour asks the shapes of the list as it stands, src/sim/enemies/glamour.ts l.412); a rule that kept a shape past its list would.
+- HELD AS BUILT: the door's PICK itself (a shape no name is kept for is answered by the word of its phase), which the builder's own shape_hits.test.ts holds already; the new case holds it where no name is kept at all. NOTHING LEFT TO THE BUILDER.
+
+| cut | line | the change | what holds it |
+|---|---|---|---|
+| 20 | l.70 | `if (ids === null \|\| typeof ids !== 'object' \|\| Array.isArray(ids)) return undefined; -> void 0;` | RED by shape_hits_clauses.test.ts (a shape asked of a state whose list holds no shape is answered by the word of its phase, and no fault) |
+| 21 | l.70 | `ids === null \|\|  -> ` | SAME on every state the frame writes: build.own.shapeIds is an object of names or is not there (frame.ts l.388 to l.389, STATED); the frame writes no null and no list. |
+| 22 | l.70 | ` \|\| Array.isArray(ids) -> ` | SAME on every state the frame writes: build.own.shapeIds is an object of names or is not there (frame.ts l.388 to l.389, STATED); the frame writes no null and no list. |
+| 24 | l.72 | `ids[key] === shape.id && key.startsWith(lead) -> ids[key] === shape.id` | SAME on every shape of a list the frame writes: an id is given once, from one counter, to one name of one weapon (frame.ts l.377 to l.383, STATED), so the name found by the id alone is the name under the shape's own weapon. It differs only for a shape made by hand that borrows the id of another weapon's standing shape. |
+| 28 | l.73 | `return undefined; -> return '';` | SAME outcome: an empty name has an empty first word, which is no picture, as no name is none. |
+| 29 | l.77 | `/^[A-Za-z]*/ -> /^[a-z]*/` | SAME on every name the rides of shape_hits.test.ts showed (MEASURED: sh1 green with every carried weapon and every line ridden): the words of the pictures are small letters and no name said has a capital in its first word. |
+| 39 | l.93 | `if (name === undefined) return true; -> void 0;` | SAME outcome: with no name the first word read is no picture's, so the answer is the same yes. |
+| 47 | l.96 | `shape.flight !== true -> !shape.flight` | SAME outcome: `flight` is true or is not there (WeaponShape.flight), and both lines read the two the same. |
+
 ## THE STAT ORDER (stats.ts), CLAUSE BY CLAUSE: 96 CUTS, WHAT HOLDS EACH (Dec 11, 9:50 PM, clock read)
 
 - THE HEAD: `agent/weapons_helper-stats-clauses` at 6baa3bdd4f18c958dea9c3f1077425b5aa060710, ONE commit over 868fb11c516d9f611fd88b8291fa1639dc4ed57c (the recipes head). One new file, tests/sim/weapons/stats_clauses.test.ts (216 lines, 60 cases). No file of src/ moved; MANIFEST not moved.
