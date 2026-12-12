@@ -101,6 +101,96 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O1467, MOVER: THE CALTROPS OF THE MARKSMAN'S FALL BACK AND OF THE RUNNER'S CALTROP SPILL PRINT THE WORD PATCH. A FAILING TEST FIRST. NO LINE OF THE DATA, NO LINE OF THE CONTRACT. (3:22 PM MT, Dec 12, 2026, clock read)
+
+THE ORDER: the lead's br211 (Dec 12): "the mark of kind patch on the two caltrop patches (marksman.ts
+l.834, runner.ts l.772), ONE head named MOVER, the failing test its own commit first, built over the head
+of the 14 senders ... the stored rides are made anew on the landing, not by you. The look is with the
+painter of the marks". The keeper's row O1467: the caltrops are "drawn as the same generic live circle: no
+stripes, no caltrops", for the marks' painter "paints a patch only where a live round item's `mark` says
+`patch`, and no builder writes that word". Every step on the seat on the prober's lines (K1), each named
+to him first.
+
+THE LINE, three commits over 294c4b806a830e2fa34302a4f82025e33b77ba1c (the record of O3345):
+  336fe775e5469090db4078ce6c637e74b144aebd  THE FAILING TEST, its own commit: one case added to
+    tests/sim/boss/marksman.test.ts (43 lines in, 1 out) and one to tests/sim/boss/runner.test.ts (39 in,
+    1 out). On it the two files: exit 1, 2 failed, 149 passed, 1 todo of 152; the two are the new cases,
+    each at its first reading of the word ("the word of the caltrop 6: expected undefined to be 'patch'",
+    marksman.test.ts l.637; "the word of the caltrop 1: expected undefined to be 'patch'", runner.test.ts
+    l.207). tsc --noEmit exit 0.
+  81918a772e4188a49ca1f2c1b68b283528d9b858  THE CURE, MOVER: src/sim/boss/marksman.ts (12 lines in, 2
+    out) and src/sim/boss/runner.ts (10 in, 2 out).
+  and this record's commit over it, which changes this file alone.
+
+WHAT IS BUILT: the one addHazard call of each role's caltrops gains
+`mark: { kind: 'patch', shape: { ...shape }, from: state.clock.tick }`: the contract's word of lingering
+ground (src/sim/contract/types.ts, DANGER_MARK_KINDS, 'patch': "lingering ground, printed as a disc ...
+Patches that are ONE hit share Hazard.group, and the scene hands a painter those discs together"), the
+ring that hurts as a shape of the mark's own, from the tick the tell begins. The caltrops of one cast were
+one group already (role.ts, lingering). Nothing of what hurts, when or how often is changed; no number of
+the game is typed.
+WHAT THE TEST HOLDS, in both forms of each role: every caltrop of one cast carries the word, a shape equal
+to the ring that hurts and not the same object, `from` the tick of the tell's first, no preview; the
+caltrops of one cast are one group, the first's id; the mark stands unchanged to the last tick they lie.
+
+MOVER: a mark is state, so the state's hash moves in every ride where a Marksman falls back or a Runner
+spills its caltrops. THE DATA SET DOES NOT MOVE (no line of src/data, no MANIFEST). THE STORED RIDES: none
+made anew, none read against this tree (br211: on the landing, by the lead).
+
+PICKS (rule 24, each mine, each inside my files):
+  1. Built over 294c4b80, my head of the three senders that stand: the order says "over the head of the
+     14 senders", and that head is 294c4b80 as far as it is built (3 of the 15 names; the others wait for
+     the data's lines). To undo: none needed; the two lines join any later head of mine.
+  2. The mark's shape is a copy of the ring ({ ...shape }), as the pools of the lands write theirs
+     (src/sim/enemies/lands/la3.ts), not the ring's own object: a later change of what hurts cannot move
+     the print by itself. Held by the test (equal, not the same).
+  3. `from` is the tick the tell begins (state.clock.tick at the lock), as every other mark of a role
+     says it (boltMark, the Gore's lane, the Great Barrel's fuse).
+  4. The cases stand in the two roles' own test files, by their own helpers, not in a new file: the road
+     to a Fall Back and to a Caltrop Spill is written there once.
+  5. A wall a land's signature makes of a spill (RunnerSeams.spill) is no hazard and takes no word, as
+     before; a land that changes how long the patches lie (RunnerSeams.patchLifeS) changes no word.
+
+WHAT A PLAYER SEES (the one sheet):
+  In the tell: nothing new. The Landing rings stand as before (the painter keeps a patch's tell as the
+    mark's own: src/world/marks/paint.ts, patchOf, "a whole round mark in its strike").
+  While the caltrops lie (the Quarrelmaster's Fall Back and every other Marksman's; the Fox's Caltrop
+    Spill and every other Runner's): the marks' painter may now paint them as the striped lingering patch,
+    one wash a cast, where they were the generic live circle. What hurts, where and how often: as before.
+  THE LOOK IS OWED (the lead's ld3o) and is the marks' painter's (br211): NOT SEEN by me; no picture made.
+
+MEASURED on the cure's tree (336fe775 with the two src files as 81918a77 holds them), each alone on the
+seat (no other vitest, tsc or ride alive: counted 0 before each), niced 15, vitest with
+--fsModuleCache=false under a watcher that ends the run under 2,289 MiB free. Free space in MiB (df -BM).
+  The two files of the red: exit 0, 2:41:48 to 2:42:05 PM: 151 passed, 1 todo of 152.
+  tsc --noEmit: exit 0, no line, 2:42:12 to 2:42:48 PM.
+  tests/sim/boss WHOLE (my own rule br193), in two halves by the prober's placing (pr166 (4)):
+    the 354 files at the folder's top: exit 0, 2:46:51 to 3:06:30 PM: 350 files passed, 4 skipped; 6,114
+      passed, 12 expected fail, 138 skipped, 7 todo of 6,271. Free 2,355 before, lowest 2,298, 2,354 after.
+    the 133 files of lords/: exit 0, 3:06:51 to 3:09:59 PM: 132 files passed, 1 skipped; 2,137 passed, 19
+      skipped of 2,156. Lowest free 2,309.
+    SUM: 482 files passed, 5 skipped of 487; 8,251 passed, 12 expected fail, 157 skipped, 7 todo of 8,427:
+      the figures of b24eafbf and the two new cases.
+  50 files of other folders that name these attacks or roles and ride the rules (a list of mine, read by
+    the prober): exit 1, 3:12:53 to 3:15:55 PM: 31 files passed, 449 tests passed, NONE FAILED (tests/app
+    4, tests/bots 1, tests/lands la2 1, la4 1, la7 3, tests/scenes/level 4, tests/sim 7, tests/ui 2,
+    tests/world/marks 8). 19 files NOT RUN FOR THE TREE: they did not load on this seat's lines
+    (research/round8/model/balance_model_corrected_output.txt is not laid; read by tests/bots/files.ts
+    l.19): tests/lands/la5/frostbow-rebound.test.ts and 18 of tests/lands/la7 (arch-graze, boss-loop,
+    boss-size, card-counts, card-lines, card-said-again, fights-ride, first-fight, key-poses, kit-by-land,
+    mirror-lock, open-bonus, revive-rest, runner-copies, runner-loop, runner-spill, shared-rules,
+    signatures). By the prober's word they ride once on a seat that holds that file before the head is
+    named for a round.
+ NOT RUN on this head: `npm test` whole and `npm run build` (the lead's T51); node tools/skips.mjs --check
+  (no mark and no row moves: no it.fails, no skip, no todo is added or taken); tests/data, tests/sound,
+  pipeline/tests; the 21 other files that name the words (pictures of bodies, floors, effects; data, sound
+  and words of the page); the stored rides; tsc on the record's commit (this file alone).
+
+STILL OPEN OF THE ROW, not mine: the stripes and the caltrops themselves are the marks' painter's paint
+and the scene's hand (the row's own owners); this head gives them the word they wait for.
+
+Free at this writing: 2,353 MiB.
+
 ## J2: O3345, THREE SOUNDS OF A ROLE'S ENTRY ARE SAID ONCE, ON THEIR KEY (THE HERALD'S STILT STEP B322, THE BELL-CAPTAIN'S BOOT SUCTION B447, THE CHARIOT'S RAIL CLANK B403), OVER THE JOIN OF MAIN 02dfdff0 AND OF THE DATA'S HEAD 4dd8f2e1 UNDER IT. THE MANIFEST MOVES BY THE DATA'S COMMITS. A FAILING TEST FIRST. (1:41 PM MT, Dec 12, 2026, clock read)
 
 THE ORDERS: the lead's br210 (8:20 AM MT, Dec 12: "ONCE, ON ITS KEY" for B322, B384, B447 and B403; "the
