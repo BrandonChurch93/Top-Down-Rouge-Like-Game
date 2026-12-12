@@ -1,5 +1,34 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 9:25 AM MT, Dec 12: picks 1285 to 1299; twelve lots in, eleven out; six rows lent by the app's builder; rev 311's ten closes picked
+
+No rev in this entry: rev 311 of `work/OWED.md` is NOT DONE (the mails are frozen at 9:08 AM; the head of the store is made, the bodies and the page are not). The whole npm test NOT RUN. Free 10,781 MB (MEASURED). Every count of a lot below is STATED by the seat named; I rode nothing.
+
+LOTS IN after the freeze of rev 311 (each saved whole, a digest line each in my ledger; all for rev 312): AAS (floor reader 8: main is under the eighth 955c0298; 212 shas: under the eighth 112, not 100; rows RIDE 62, PART 53, NO TEST NAMED 6); AAF (floor reader 9: a hastened script on main's page: SEEN 4, NOT SEEN 5, NOT REACHED 1); AAV (floor reader 4: sixty rows of the app's builder: NOT BEGUN 30, IN HAND 4, BUILT 21 with 0 under main, WAITS 2, UNKNOWN 3); ZR's last three (floor reader 3); AAY and ABD (floor reader 5: seven rides on main, 30 of 30; two finds on O1282); AAU (V1: YES 1, NO 3, UNKNOWN 3); AAW (floor reader 7: sixty rows: BUILT 50 with 1 under main and 46 under the eighth alone); AAZ (floor reader 10: seven reds over main as stated; on the cures' heads four green, one green by a turned blob, two red); ABG (floor reader 2: O3352 read anew on three proofs: NOT SEEN in all three); the read halves of ABE (floor reader 3: O3201 and O3186 are on main by line).
+
+HAND-INS that came to me, none under main, none ridden by me: O3331 ca0f2639 (the second screens' helper), O827 d07176aa (the enemies' builder; tests alone), O3351 400f863a (the bosses' builder), O3345 4dd8f2e1 (the data's builder), the cure of O3352 954079f7 (the floors' builder). The kit's two files of main rode green on the prober's seat (6 of 6, 5 of 5, STATED by him).
+
+PICKS, each with its reason (the plan line of each: the lead's pm273 (6) "DEAL NOW, and by HIGH mail", pm303 "no seat stands idle while rows stand open", RULE 24 (1)):
+- 1285 LOT ABA, floor reader 8: ten files of main ridden alone, the two of O3073 first. Reason: a close that rests on a line NOT RUN stays open (pm273).
+- 1286 LOT ABC, floor reader 4: the next sixty rows of the app's builder that wait on nothing, with ON MAIN by line for each he would lend. Reason: the lead's pm288 lends a row as a cure lot only where its owner holds no line of his own on it.
+- 1287 LOT ABD, floor reader 5: his seven offered rides, then the plan's own lines for his second find. Reason: a find READ NOT RIDDEN is no ground to bring the lead.
+- 1288 LOT ABB, floor reader 9: O2966, O2203, O2446 on the page. Reason: his ride ended before the first Evolve; NOT REACHED is no NOT SEEN.
+- 1289 LOT ABE, floor reader 3: O3201 and O3186 read on main, floor reader 7's red ridden alone, his still for O3305. Reason: he asked three rows on nothing.
+- 1290 cure lot O1634 laid down. Reason: V1 found the page draws the plan as written; (A) or (B) is the lead's (kind (c)); a red without a cure rides in no round.
+- 1291 CURE LOT O3248, V1, in `src/ui/binders/resume_panel.ts` alone, floor reader 7's red first. Reason: the third screens' helper, whose file it is, said yes with two terms, which V1 has.
+- 1292 LOT ABF, floor reader 7: his last nineteen rows and ON MAIN by line for his eight lendable.
+- 1293 LOT ABG, floor reader 2: O3352 read anew on the floors' builder's proofs. Reason: the lead's fb74 asks a reader before the head is named.
+- 1294 LOT ABH, floor reader 5: floor reader 7's reds for O3242 and O3226 laid over main. Reason: a cure lot is "the failing test first" over main, and both reds are STATED over the app's line alone.
+- 1295 floor reader 8 reads the floors' builder's scratch sheet for O2869. Reason: the three rim ends are his finds; it is a reading, not a close (pm186).
+- 1296 rev 311 closes the lead's seven (O2768, O2755, O1908, O2598, O2657, O2750 by his pm312 (1); O2754 by his pm312 (2) and pm313 (2): its three files rode on e6621f0f, STATED by floor reader 5).
+- 1297 rev 311 closes three by pm268 (1) kind (a): O3086 (groups.test.ts 32 of 32 on main; its owner's pick), O701 (three files of main green, each alone), O3034 (cure aedceda6 under main; 68 of 68). Not closed: O3073 (rides owed), O627, O2729, O2531, O2432, O2454, and O2651 (a part beside not asked, and the look left).
+- 1298 LOT ABI, floor reader 2: O3186 and O3201 on main's built page. Reason: floor reader 3 placed both on main by line and rode no page; whether a player meets either is not measured.
+- 1299 LOT ABJ, floor reader 10: second-seat rides of the four hand-ins above. Reason: a count of one seat is STATED until a second rides it.
+
+LENT by the app's builder (9:19 AM, STATED): O3306, O3291, O3242, O3226, O3201, O3186, on his term that a seat reads his file at 0f5cbebb first where the cure lies in `src/app/core.ts`, `src/app/game.ts`, `src/app/inputs` or `src/ui/binders/level_up.ts`. NOT LENT: O3240, O3225, O3190, O3189, O3110.
+
+NOT DONE: rev 311; the one-line question to the core math's builder on O2924; the sample mapper's measures passed to four owners; O1457, O3335 and O3137, mine to deal by the lead's pm314 (10).
+
 ## 9:08 AM MT, Dec 12: picks 1268 to 1284; twelve lots in, eleven out; two cure lots lent; row O3363 reserved
 
 No rev in this entry: rev 311 of `work/OWED.md` is NOT DONE (the segment of the mails is made, 316 files at 9:00 AM; the store and the page are not). The whole npm test NOT RUN. Free 10,785 MB (MEASURED, 9:05 AM). Every count of a lot below is STATED by the seat named; I rode nothing.
