@@ -145,9 +145,13 @@ interface Cast { card: string; at: number; pos: Vec; rider: Vec; dir: Vec; phase
  * comes back to the edge with a fresh one (l.18), so the steps of one grace are the steps of one such tick.
  * `pushed`: the length in L of the push that waited on the body as the step began (the contract's
  * SharedStatus.push, "The body's owner applies it whole, in one tick, at the top of its next move"), nought
- * where none waited.
+ * where none waited. `shut`: her way straight back is shut: one stride at Slow directly away from the rider,
+ * from the body's place as the step began, would end with its circle inside a solid of the floor as they
+ * stood at the step's end (the contract's `solidGap` under nought). The module's step goes "the share of the
+ * way that is clear" and does not slide (src/sim/enemies/clip.ts), so on such a step a body told to back off
+ * may stand.
  */
-interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number; pressed: boolean; crowded: boolean; resuming: boolean; edged: boolean; grace: number; pushed: number }
+interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number; pressed: boolean; crowded: boolean; resuming: boolean; edged: boolean; grace: number; pushed: number; shut: boolean }
 /** One stay of an elite on the field: from its arrival or its return to its death, its withdrawal or the ride's end. */
 interface Stay {
   id: number; name: string; from: number; returned: boolean; veteran: boolean; arrived: boolean;
@@ -228,6 +232,10 @@ function ride(level: LevelId): Seen {
   // within a feeler's length of it for as long as it keeps that turn.
   const edged = (state: State, e: Enemy): boolean => solidsOf(state).some((s) => solidGap(s.shape, e.pos.x, e.pos.y, e.radius) <= planNumber('feeler_ahead_L'));
 
+  // `Step.shut`: the stride is the one this file's band tests hold her to (ENEMIES-elites.md l.331, Slow).
+  const slowStride = (landData.number('speed_slow') * landData.number('knight_ride_speed_L_s')) / landData.stepHz;
+  const shut = (state: State, from: Vec, to: Vec, radius: number): boolean => solidsOf(state).some((s) => solidGap(s.shape, from.x - to.x * slowStride, from.y - to.y * slowStride, radius) < 0);
+
   const stayOf = (state: State, e: Enemy, events: readonly SimEvent[]): Stay => {
     let stay = stays.get(e.id);
     if (!stay) {
@@ -275,7 +283,7 @@ function ride(level: LevelId): Seen {
         const away = dist(before.pos, rider);
         const to = away > 0 ? { x: (rider.x - before.pos.x) / away, y: (rider.y - before.pos.y) / away } : { x: 0, y: 0 };
         const step = { x: e.pos.x - before.pos.x, y: e.pos.y - before.pos.y };
-        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult, pressed: pressers(state, e).length > 0, crowded: crowders(state, e).length > 0, resuming: stay.returned && (e.onScreenTick < 0 || tick < e.onScreenTick + grace), edged: edged(state, e), grace: e.onScreenTick, pushed: before.pushed });
+        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult, pressed: pressers(state, e).length > 0, crowded: crowders(state, e).length > 0, resuming: stay.returned && (e.onScreenTick < 0 || tick < e.onScreenTick + grace), edged: edged(state, e), grace: e.onScreenTick, pushed: before.pushed, shut: shut(state, before.pos, to, e.radius) });
       }
       const waits = sharedStatus(e).push;
       was.set(e.id, { pos: { ...e.pos }, acting: act !== null, seen: inView(e.pos), tick, pushed: waits ? Math.hypot(waits.x, waits.y) : 0 });
@@ -705,7 +713,16 @@ function caller(seen: () => Seen): void {
     expect(far.some((s) => !s.crowded), 'steps beyond the band with no body of the crowd by her').toBe(true);
     expect(far.reduce((sum, s) => sum + s.toward, 0), 'the way she made toward the rider beyond the band').toBeGreaterThan(0);
     expect(far.filter((s) => !s.edged && s.toward < -stride / 2).length, 'steps beyond the band straight away from the rider, by no solid\'s edge').toBe(0);
-    expect(near.filter((s) => s.toward >= 0).length, 'steps inside the retreat that did not back off').toBe(0);
+    // THE CALLER AT A WALL (the lead's el57, QUESTION 2 (a); the lords' builder's yes of Dec 12, 8:40 AM MT,
+    // with his two asks). Her hand steps her "directly away" (src/sim/enemies/elites/play.ts, `keepBand`) by
+    // the module's step, which goes the share of the way that is clear and does not slide: with a solid at
+    // her back she stands (MEASURED on LA5.6 at the stored view on 79e77589: 41 steps on one spot, a ground
+    // solid at her body, moved 0, toward 0). So the retreat is held on the steps her way back is open
+    // (`Step.shut`); at least one such step remains; and on the shut ones she takes no step toward him.
+    const open = near.filter((s) => !s.shut);
+    expect(open.length, 'steps inside the retreat with her way back open').toBeGreaterThan(0);
+    expect(open.filter((s) => s.toward >= 0).length, 'steps inside the retreat, her way back open, that did not back off').toBe(0);
+    expect(near.filter((s) => s.shut && s.toward > 0).length, 'steps inside the retreat, her way back shut, toward the rider').toBe(0);
     // In the band she stands. A step of it toward him on which a body of her weight or more may have parted her
     // (`Step.pressed`) is the crowd's parting and none of hers (this file's head, the fifth join, (2)): it is
     // no longer than the parting's most of one step (BALANCE-feel.md l.248), with no stride of hers in it.
