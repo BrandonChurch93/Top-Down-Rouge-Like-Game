@@ -256,6 +256,65 @@ describe('the notch of a turn is filled', () => {
       }
     });
   }
+  // THE TURN OVER A RIGHT ANGLE (the keeper's row O2740, "a sharper turn not seen"). MEASURED on the game's own page
+  // (the wide window, the Fireball's ride, seed 20261202, Dec 12, 2026, 4:55 AM MT): a steer of 90 degrees draws a
+  // joint of 94.9 (the trail is laid behind the rider's middle and swings out as he turns), and at 94.9 and at 138.3
+  // the trail was BROKEN: bare ground from the joint to where the stamp that turns is clear of the other across its
+  // whole width. Such a stamp doubles back under the other: its own seam lies inside the other's picture, so its outer
+  // half was held to share a place from the joint on and nothing of it was laid, and its inner triangle was laid for a
+  // turn under a right angle alone.
+  /**
+   * The places of the band of the stamp that gives way (the one listed second: `second` true the stamp that turns, false
+   * the stamp before it), from the joint to where it is clear of the other stamp's picture across its whole width, that
+   * lie on no place of that picture (a sixteenth of the band off it at the least): what it must carry itself.
+   * `side`: 1 a turn to the right (down the screen), -1 to the left.
+   */
+  function doubledBack(deg: number, side: 1 | -1, second: boolean): [number, number][] {
+    const th = (deg * Math.PI) / 180;
+    const f = FRAMES.get(`${TRAIL_PART}/trail`)!, high = f.hL * (W / BAND), lo = -f.ay * high, hi = (1 - f.ay) * high;
+    // each stamp by its start and its way; a picture lies from its start along its way for LONG and from `lo` to `hi` to the right of it
+    const first = { x: -LONG, y: 0, wx: 1, wy: 0 }, turned = { x: 0, y: 0, wx: Math.cos(th), wy: side * Math.sin(th) };
+    const other = second ? first : turned;
+    const inOther = (x: number, y: number, off: number): boolean => {
+      const along = (x - other.x) * other.wx + (y - other.y) * other.wy, across = -(x - other.x) * other.wy + (y - other.y) * other.wx;
+      return along > -off && along < LONG + off && across > lo - off && across < hi + off;
+    };
+    // the giver's band from the joint: along (gx, gy) away from the joint, across to the right of its own way
+    const g = second ? { x: turned.wx, y: turned.wy, flip: 1 } : { x: -1, y: 0, flip: -1 };
+    const place = (u: number, v: number): [number, number] => [u * g.x - v * g.y * g.flip, u * g.y + v * g.x * g.flip];
+    let clear = 0;
+    for (let i = 1; i <= 400; i++) {
+      const u = (LONG * i) / 400;
+      if ([lo, lo / 2, 0, hi / 2, hi].some((v) => inOther(...place(u, v), 0))) clear = u;
+    }
+    const out: [number, number][] = [];
+    for (let i = 0; i < 24; i++) for (let j = -4; j <= 4; j++) {
+      const [x, y] = place((clear * (i + 0.5)) / 24, 0.15 * half * j + half / 37);
+      if (!inOther(x, y, W / 16)) out.push([x, y]);
+    }
+    return out;
+  }
+  /** Of the places given, the share at which under a tenth of the cap is drawn: bare ground. */
+  const bareShare = (laid: readonly Laid[], places: readonly (readonly [number, number])[]): number => places.filter(([x, y]) => drawnAt(laid, x, y) < 0.1 * CAP).length / places.length;
+  const bentBy = (deg: number, side: 1 | -1): WorldItem[] => bent(deg).map((st) => ({ ...st, y: st.y * side, y2: st.y2 * side }));
+  for (const deg of [94.9, 110, 120, 130, 138.3]) {
+    it(`a turn of ${deg} degrees, over a right angle: the stamp laid second carries fire from the joint on wherever it lies on no place of the other, at no more than one place in twenty bare; in THE CONTROL all of it is bare`, () => {
+      for (const side of [1, -1] as const) for (const second of [true, false]) {
+        const at = doubledBack(deg, side, second), list = second ? bentBy(deg, side) : [...bentBy(deg, side)].reverse();
+        const said = `${side > 0 ? 'to the right' : 'to the left'}, ${second ? 'the oldest first' : 'the newest first'}`;
+        expect(at.length, said).toBeGreaterThan(40);
+        expect(meanAt(picture(before, list), at), `${said}, THE CONTROL`).toBe(0);
+        const laid = picture(cured, list);
+        expect(meanAt(laid, at), `${said}, mean`).toBeGreaterThan(0.5 * CAP);
+        expect(bareShare(laid, at), `${said}, bare`).toBeLessThanOrEqual(0.05);
+      }
+    });
+  }
+  it('a turn of exactly a right angle is laid as it was: no piece of the turn over a right angle', () => {
+    const laid = picture(cured, bent(90));
+    expect(laid.filter((p) => p.frame.startsWith(`${TRAIL_PART}/tri-`)).length).toBe(0);
+    expect(laid.filter((p) => p.frame.startsWith(`${TRAIL_PART}/fan-`) && !p.add).length).toBe(4);
+  });
   it('a turn to the left is filled as a turn to the right is, and so is a turn listed the newest first', () => {
     const flip = (its: WorldItem[]): WorldItem[] => its.map((s) => ({ ...s, y: -s.y, y2: -s.y2 }));
     const at = bare(45);
