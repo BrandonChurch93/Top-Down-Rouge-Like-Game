@@ -658,6 +658,31 @@
 // `playOn`, the look at a Strike's end "lookAt(state, host, e, bag, -1)" with "1": the last word is `fresh`,
 // read by one line of the cards, the When of the Belly Belch, "look.fresh === 0"; a gate and an `again`
 // read none (probed: 7,283 reaches on this folder's tests).
+// THE SIXTY-FIFTH SWEEP (seed 65): nine stood of 36; six are held, at the foot of this file.
+// `clamped`, "floor = d;" dropped: a ring moved back stopped no more at the ring before it (the folder's
+// tests move a ring back 20 times, 4 of them a later ring onto its floor). The rings' own lengths lie on
+// one grid of the step, so the walk back meets the ring before it but for the dust of a sum: held with
+// ground whose edge is as sharp as a number, where the ring went a step behind the one before it.
+// `strikeBegins`, the summon's "bag.spots = [];" dropped: the sites stood in the bag after the births. No
+// rule reads them then; the state's hash does (the probe's hashes read the sites: 216 of 576 differ).
+// `strikeBegins`, "bag.rallyUntil = until;" dropped: the bag's record of the end a rally first laid stood at
+// nought. No rule reads it (play.ts, EliteBag: "kept so that the bag's shape stands"); the state's hash does.
+// `groundZone`, the circle's "once: false" with "true": a mark that says `once` is spent by a hit that lands
+// and cleared by a rise of the rider (src/sim/rider/index.ts); the hand lays the circle of a zone once.
+// `keepBand`, the fallback of the bearing away, "x: -k.fx" with "x: k.fx": a keeper of a band on the rider's
+// very place (7 reaches on this folder's tests, none read where she went) did not step against her facing.
+// `leave`, "bag.first = -1;" dropped: a Champion who left in a linked Finish (of the 356 leavings of this
+// folder's tests none had a link behind it) kept the Rush as the card his link began with, and the next
+// Finish he made alone laid the Rush's cooldown anew at its end.
+// Three change nothing, each STATED by reading and by the probe (the same 576 hashes with each as without).
+// `bodyOf`, "names.set(id, found);" dropped: a memo; the answer is made anew from the catalogue each time.
+// `shatter`, "bag.guard = card.open ? 'down' : 'up';" dropped: the one body that plants a thing holds no
+// card whose Recovery opens him (a fact at the foot), so his guard is up when the thing breaks (probed: up
+// on each of the 12 reaches of this folder's tests).
+// `playOn`, "} else if (bag.st === 'recover'" with "} if (": the branch before it ends in a tell or in a
+// Recovery that is not over on the tick it begins: no Recovery is of no tick ("the forty-eighth sweep") and
+// the Rush's standalone Recovery outlasts its pivot ("the fifth sweep"). Probed: of the 4,804 ends of a
+// Recovery on this folder's tests, none on a tick a branch before it had run.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
@@ -6983,5 +7008,178 @@ describe('the sixty-fourth sweep: the order of the list of whom a zone links (EN
     expect(bed.bag().rallied, 'the list: a later comer last').toEqual([first.id, nearer.id, farther.id, late.id]);
     expect(bed.bag().zone, 'the zone lies still').not.toBeNull();
     expect(bed.unlinks, 'she let nothing go').toEqual([]);
+  }, LIMIT_MS);
+});
+
+// THE SIXTY-FIFTH SWEEP (seed 65).
+
+describe('the sixty-fifth sweep: a ring of the Grasp that is moved back lies on the ring before it, never behind it (ENEMIES-elites.md l.218, "clamped to valid clear ground"; l.224, the veteran\'s third ring; play.ts `clamped`)', () => {
+  const heading = 'Mire Grasp, Coven Mire-Witch';
+  const n = num(heading);
+  type Field = { freePlace?: (s: unknown, c: unknown, p: Vec, r: number) => Vec };
+
+  // The rider rides along the ground's x from its nought, so a place `d` ahead of him lies at x = d with no
+  // sum between: the edge of the ground that is not free is as sharp as a number is. No ground is free past
+  // the place of one ring up to the next ring's own place; the gap beside a ring is free everywhere.
+  it.each([[false, 0], [true, 0], [true, 1]] as const)('a veteran %s, no ground free from past ring %i to the next ring\'s own place: the next lies on it', (veteran, k) => {
+    const bed = makeEliteBed(eliteOf(heading), false, veteran);
+    const own = cardOf(bed, heading).clear!.rings.map((ring) => ring.ahead);
+    expect(own.slice(0, k + 1 + 1).length, 'the card holds the two rings asked').toBe(k + 1 + 1);
+    expect([own[0], own[1]], 'the first two are the card\'s own lengths').toEqual([n('ahead_L'), n('ahead2_L')]);
+    const from = own[k]!;
+    const to = own[k + 1]!;
+    expect(to).toBeGreaterThan(from);
+    const field = bed.ctx.modules.field as Field;
+    const was = field.freePlace;
+    field.freePlace = (_s, _c, p, r) => (r === 0 && p.x > from && p.x <= to ? { x: p.x, y: p.y + to } : p);
+    try {
+      bed.rider(0, half(n('rangeFrom_L') + n('range_L')));
+      bed.state.rider.vel = { x: 1, y: 0 };
+      start(bed, heading);
+      const rings = bed.hazards().filter((h) => h.ownerId === bed.e.id && h.own['form'] === 'disk').map((h) => (h.shape.kind === 'circle' ? h.shape.x : NaN));
+      expect(rings.length, 'each ring of the card is laid').toBe(own.length);
+      own.forEach((d, i) => expect(rings[i], `ring ${i}, how far ahead of him`).toBeCloseTo(i === k + 1 ? from : d, NEAR));
+      expect(rings[k + 1], 'never behind the ring before it').toBeGreaterThanOrEqual(rings[k]!);
+    } finally {
+      if (was) field.freePlace = was;
+      else delete field.freePlace;
+    }
+  }, LIMIT_MS);
+});
+
+describe('the sixty-fifth sweep: what the bag keeps of a summon and of a rally once its Strike has begun (play.ts, EliteBag: "The sites of the summon under way", "the tick it first laid their links to"; ../../../../src/sim/contract/hash.ts: the state\'s hash reads both)', () => {
+  it.each([false, true])('a veteran %s, each card that summons: sites in its tell, none from the tick its bodies are born', (veteran) => {
+    let rode = 0;
+    for (const play of PLAYS) {
+      const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+      if (!cardOf(bed, play.heading).summon) continue;
+      const n = num(play.heading);
+      const rider = play.rider(n);
+      bed.rider(rider.x, rider.y);
+      play.setup?.(bed, n);
+      const at = start(bed, play.heading);
+      expect(bed.bag().spots.length, `${play.heading}: the sites of the summon under way`).toBeGreaterThan(0);
+      expect(bed.children.length, `${play.heading}: no body is born in the tell`).toBe(0);
+      stepWhile(bed, () => bed.bag().card === at && bed.bag().st === 'tell', () => bed.step(), play.heading);
+      expect(bed.bag().card, `${play.heading}: the card is under way still`).toBe(at);
+      expect(bed.children.length, `${play.heading}: its bodies are born`).toBeGreaterThan(0);
+      expect(bed.bag().spots, `${play.heading}: no site is left`).toEqual([]);
+      rode += 1;
+    }
+    expect(rode, 'cards that summon').toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it.each([false, true])('a veteran %s, each card that rallies: the end it first laid is the rally\'s own length after the Strike\'s first tick', (veteran) => {
+    let rode = 0;
+    for (const play of PLAYS) {
+      const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+      const rally = cardOf(bed, play.heading).rally;
+      if (!rally) continue;
+      const n = num(play.heading);
+      const rider = play.rider(n);
+      bed.rider(rider.x, rider.y);
+      play.setup?.(bed, n);
+      const at = start(bed, play.heading);
+      expect(rally.ticks, `${play.heading}: the rally is a length of time`).toBeGreaterThan(0);
+      const began = bed.state.clock.tick;
+      expect(bed.bag().rallyUntil, `${play.heading}: nothing is laid in the tell`).toBeLessThan(began);
+      stepWhile(bed, () => bed.bag().card === at && bed.bag().st === 'tell', () => bed.step(), play.heading);
+      expect(bed.bag().card, `${play.heading}: the card is under way still`).toBe(at);
+      expect(bed.bag().rallyUntil, `${play.heading}: the end as it was first laid`).toBe(bed.state.clock.tick + rally.ticks);
+      rode += 1;
+    }
+    expect(rode, 'cards that rally').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-fifth sweep: the circle of the Solar Standard\'s zone is a mark that stays (ENEMIES-elites.md l.275, "anchoring a fixed ground aura zone"; ../../../../src/sim/contract/seen.ts: "no hit spends a hazard that stays"; ../../../../src/sim/rider/index.ts: a rise clears each live mark that says `once`)', () => {
+  it.each([false, true])('a veteran %s: it says it stays, live from the tick it is laid to the zone\'s own end', (veteran) => {
+    const heading = 'Solar Standard, Sun-Priestess';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading), false, veteran);
+    bed.rider(n('reach_L'), 0);
+    bed.regular(half(n('reach_L')), 0);
+    const at = start(bed, heading);
+    const circles = (): Hazard[] => bed.hazards().filter((h) => h.ownerId === bed.e.id && h.own['form'] === 'zone');
+    stepWhile(bed, () => circles().length === 0 && bed.bag().card === at, () => bed.step(), heading);
+    const zone = bed.bag().zone;
+    expect(zone, 'her zone lies').not.toBeNull();
+    expect(circles().length, 'one circle of it on the ground').toBe(1);
+    const circle = circles()[0]!;
+    expect(circle.once, 'it stays').toBe(false);
+    expect(circle.phase).toBe('live');
+    expect(circle.endAt, 'to the zone\'s own end').toBe(zone!.until);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-fifth sweep: a keeper of a band who stands on the rider\'s very place backs off against her own facing (ENEMIES-elites.md l.331, "retreats at Slow if rider closes inside 2.00 L"; ../../../../src/sim/enemies/hand.ts `bearing`: "the fallback when the two are one place"; play.ts `keepBand`)', () => {
+  it.each([false, true])('a veteran %s, the Blizzard Caller facing up a diagonal of the ground: her step is down it', (veteran) => {
+    const bed = makeEliteBed('Blizzard Caller', false, veteran);
+    expect(eliteBand('Blizzard Caller'), 'she holds a band').not.toBeNull();
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    // A facing off both axes of the ground, of length 1.
+    const facing = { x: Math.SQRT1_2, y: Math.SQRT1_2 };
+    bed.keys().fx = facing.x;
+    bed.keys().fy = facing.y;
+    bed.rider(bed.e.pos.x, bed.e.pos.y);
+    const was = { ...bed.e.pos };
+    bed.step();
+    expect(bed.bag().card, 'no card begins').toBe(-1);
+    const went = { x: bed.e.pos.x - was.x, y: bed.e.pos.y - was.y };
+    const far = Math.hypot(went.x, went.y);
+    expect(far, 'she backs off').toBeGreaterThan(0);
+    expect(went.x / far, 'against her facing, x').toBeCloseTo(-facing.x, NEAR);
+    expect(went.y / far, 'against her facing, y').toBeCloseTo(-facing.y, NEAR);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-fifth sweep: a Champion who leaves in his Finish forgets the Rush it was linked from (ENEMIES-elites.md l.376, "linking straight into X-Cleave Finish"; l.383, "fires standalone when rider is inside 2.20 L while Rush is on cooldown"; play.ts `leave`)', () => {
+  it.each([false, true])('a veteran %s: the Finish he next makes alone lays no cooldown of the Rush anew', (veteran) => {
+    const rush = 'Twin-Blade Rush, Dread Champion';
+    const finish = 'X-Cleave Finish, Dread Champion';
+    const n = num(rush);
+    const bed = makeEliteBed(eliteOf(rush), false, veteran);
+    bed.rider(n('range_L'), 0);
+    const at = start(bed, rush);
+    const to = bed.cards.findIndex((c) => c.heading === finish);
+    expect(bed.cards[at]!.chain?.to, 'the Rush links into the Finish').toBe(to);
+    stepWhile(bed, () => bed.bag().card === at, () => bed.step(), rush);
+    expect(bed.bag().card, 'the Finish is under way, linked').toBe(to);
+    expect(bed.bag().first, 'the card the link began with').toBe(at);
+    bed.leave();
+    expect(bed.bag().card, 'he left: no card').toBe(-1);
+    expect(bed.bag().first, 'and no card a link began with').toBe(-1);
+    // He is back, the rider out past the range of both cards: no card begins, and what was left of each
+    // cooldown is laid from that tick.
+    bed.rider(bed.e.pos.x + n('range_L') + num(finish)('range_L'), bed.e.pos.y);
+    bed.step();
+    expect(bed.bag().card, 'back, and no card yet').toBe(-1);
+    expect(bed.bag().left, 'what was left is laid').toEqual([]);
+    // The Rush on its cooldown: the Finish alone (l.383), the rider at its own range of him.
+    bed.rider(bed.e.pos.x + num(finish)('range_L'), bed.e.pos.y);
+    expect(start(bed, finish)).toBe(to);
+    expect(bed.bag().cds[at], 'the Rush waits').toBe(NEVER);
+    stepWhile(bed, () => bed.bag().card === to, () => bed.step(), finish);
+    expect(bed.bag().card, 'the Finish is over').toBe(-1);
+    expect(bed.bag().cds[at], 'the Rush\'s cooldown as it stood').toBe(NEVER);
+    expect(bed.bag().cds[to], 'the Finish\'s own is laid').toBeLessThan(NEVER);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-fifth sweep: a fact a line that changes nothing leans on (play.ts `shatter`, "bag.guard = card.open ? \'down\' : \'up\';")', () => {
+  it('the one body that plants a thing holds no card whose Recovery opens him: his guard is up when the thing breaks, and stays', () => {
+    const bed = makeEliteBed('Chime Caller');
+    const planters = new Set<string>();
+    for (const veteran of [false, true]) {
+      const cards = eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran);
+      for (const card of cards) {
+        if (!card.prop) continue;
+        planters.add(eliteOf(card.heading));
+        for (const other of cards) {
+          if (eliteOf(other.heading) === eliteOf(card.heading)) expect(other.open, `${other.heading}${veteran ? ', veteran' : ''}`).toBe(false);
+        }
+      }
+    }
+    expect([...planters]).toEqual(['Chime Caller']);
   }, LIMIT_MS);
 });
