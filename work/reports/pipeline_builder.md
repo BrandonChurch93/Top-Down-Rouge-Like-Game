@@ -2,6 +2,16 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## RED O3354: two times of the sound under what covers the whole screen (Dec 12, 2026, 6:20 AM MT, clock read)
+
+The keeper's row O3354 (6:15 AM MT), asked by the core math's builder (his mails of 5:02 and 5:21 AM MT): two numbers of `game-plan/SOUND.md`, the point that begins "Under a full-screen ad the game makes no sound" (l.218), as values of the plan's prose under names of their own: `sound_ad_rise_gate_wait_max_s` ("waits for the gate, <n> s at most") and `sound_purchase_sheet_fade_s` ("they fade out in about <n> seconds and come back the same way"). WORKING names, said to him at 6:13 AM MT; his field `gateWaitS` of `src/sound/budget.ts` waits for the first.
+
+Branch `agent/pipeline_builder-sound-gate-fade`, over 8ffe3f6b (O3335). This commit: the failing test alone, `tests/data/sound-cover-times.test.ts`, and this section.
+
+MEASURED on the worktree, each alone: tsc 0; the test file alone: 3 tests, 2 failed, at l.51 (no row of `pipeline/views.where.tsv` names the first) and l.69 (no value of the prose has the name); 1 passes (each pattern stands once in the plan's file, on the one line). NOT RUN: anything else.
+
+UNDO: `git revert` of this commit; nothing else reads the test.
+
 ## O3335 BUILT: the warning drum's two times, read from the plan's words (Dec 12, 2026, 4:13 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-o3335-drum`, over 9bccd7a2: the RED 90042c1e, then this cure. NOT pushed at this writing: the reads go to the prober first. No file of `pipeline/lib` opened.
