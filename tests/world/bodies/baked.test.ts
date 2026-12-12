@@ -171,9 +171,9 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
  * builder's and holds the cut only once he has packed it. Each line names its row and what is owed; it goes when the
  * record is made anew over his pack (the case under the record's holds it: a line whose part the record counts whole fails).
  */
-const AHEAD: Record<string, string> = {
-  'body-la1-brigand-crossbowman-elite': 'row O1535, Dec 10, 2026: his head on its own layer (109 frames more, crest.py); the record anew over the sheets\' builder\'s pack of this cut is owed by the bodies\' builder',
-};
+// Dec 11, 2026: the record made anew by baked-ledger.sh on c9e07300 counts body-la1-brigand-crossbowman-elite whole
+// (his head on its own layer, row O1535), so his line came off this list.
+const AHEAD: Record<string, string> = {};
 /** The frames the source of a part names (assets-src/<part>/part.json). */
 const framesOfPart = (name: string): number => (JSON.parse(readFileSync(resolve(`assets-src/${name}/part.json`), 'utf8')) as { frames: unknown[] }).frames.length;
 
@@ -206,10 +206,9 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
   const OWED: Record<string, string> = {
   };
   /** Ruled and baked, its line of the ledger's record owed: the record (assets-src/body-common/proof/baked-ledger.json) is made of a pack and holds a part only once the sheets' builder has packed it. A listed part the record names is red: its line goes in the sha that makes the record anew. */
-  const RECORD_OWED: Record<string, string> = {
-    'body-la1-battering-rammer-tougher': 'Dec 11, 2026, 4:17 AM MT, the lead\'s gp195: baked by the giants painter; the record anew over the pack that holds it is owed by the bodies builder',
-    'body-la1-ironclad-captain': 'Dec 11, 2026, 5:28 AM MT, the lead\'s bod193: his edge baked by the giants painter; the record anew over the pack that holds it is owed by the bodies builder',
-  };
+  // Dec 11, 2026 (the bodies builder, over the giants' f98d68dc): the record made anew by baked-ledger.sh on c9e07300 holds
+  // body-la1-battering-rammer-tougher and body-la1-ironclad-captain (18 parts), so both names came off this list.
+  const RECORD_OWED: Record<string, string> = {};
   it('the parts that say the word are the ruled ones, and every ruled part says it but those owed by another owner (OWED)', () => {
     expect(withWordOf.map((p) => p.dir).filter((d) => !RULED.includes(d))).toEqual([]);
     expect(Object.keys(OWED).filter((d) => !RULED.includes(d))).toEqual([]);
