@@ -33,7 +33,7 @@ THE SCRIPT STOPS, and no leaf is written, unless ON THE STILLS THEMSELVES AND TH
      breadth off that place (0 wanted): each within ALLOW_PX, the point alone up to SHORT_PX short. A missile whose
      point stands over its own shadow (it flies down the picture) is counted and its point not measured;
   4. THE MOTION: from each tick to the next the point's end, read on the stills, has gone one step of the rules along
-     its way, within ALLOW_PX.
+     its way, within STEP_PX.
 No number of the game is typed here: the height, the lines and the length's cap are the data's by name, the disk and
 the step the page's facts (read by name there), the frame's size the page's pack's.
 """
@@ -58,6 +58,7 @@ WINDOW = 'wide'
 SEEN = 9          # a pixel is the missile's paint where a channel of it is this far from the twin's (of 255), as assets-src/fx-knife/lane_sheet.py
 ALLOW_PX = 1.5    # the missile is turned and laid on a place that is no whole pixel
 SHORT_PX = 2.5    # the point alone may stand this far short (never long): the lines about a point run out thinner than a pixel
+STEP_PX = 2.0     # a step is the DIFFERENCE of two such readings of a point's end, each on whole pixels of a slanted way: since Dec 12, 2026 (the javelin's thin point read 1.56 px off in 2 steps of 65; the three of fx141 read within 1.24 and stand as they were). The sheet says the worst read
 ROOM = 3          # px beyond the figure a pixel may lie and still be read as that missile's
 STRIP_WAY = 1     # PICK: the flight of the strip, the second of the sixteen (a slant of a sixteenth of a turn: no row and no column of pixels flatters it)
 TIMES = 3         # the strip's enlargement, said in its caption (nearest pixel: no pixel is made up)
@@ -108,7 +109,7 @@ def main(cfg=CFG):
     most, lift = S.setting('shot_body_max_len_L'), S.setting('shot_flight_height_L')
     dark_l, bright_l = S.setting('shot_rim_dark_L'), S.setting('shot_rim_bright_L')
     shots_ts = (ROOT / 'src/world/effects/shots.ts').read_text()
-    rows, record, said = [], {'main': a.main, 'head': head, 'window': WINDOW, 'seenOf255': SEEN, 'allowPx': ALLOW_PX, 'shortPx': SHORT_PX, 'missiles': {}}, []
+    rows, record, said = [], {'main': a.main, 'head': head, 'window': WINDOW, 'seenOf255': SEEN, 'allowPx': ALLOW_PX, 'shortPx': SHORT_PX, 'stepPx': STEP_PX, 'missiles': {}}, []
     for m in thrown:
         tag = m['frame'].split('/')[1]
         if not m['held'] or not m['frameL']:
@@ -186,7 +187,7 @@ def main(cfg=CFG):
             for s in steps[:-1]:
                 if s in at and s + 1 in at:
                     went = at[s + 1] - at[s]
-                    if abs(went - step_px) > ALLOW_PX:
+                    if abs(went - step_px) > STEP_PX:
                         S.die(f'{tag} flight {j}: from step {s} to {s + 1} the point went {went:.2f} px along its way, {step_px:.2f} wanted')
                     worst['stepPx'] = max(worst['stepPx'], abs(went - step_px))
         laid = [round(min(m['frameL'][0], most) * per, 1), round(m['frameL'][1] * per, 1)]
