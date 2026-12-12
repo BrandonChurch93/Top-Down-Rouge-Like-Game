@@ -1636,6 +1636,15 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
   const shift = (word: Text, dy: number): boolean => stand(word, word.rect.y + dy);
   const count = new Map<number, number>();
   for (const on of stands) if (on >= 0) count.set(on, (count.get(on) ?? 0) + 1);
+  // THE WORDS OF A PLATE THAT ITS LIST'S WINDOW LEAVES WHOLLY OUT OF SIGHT ARE THE PLATE'S WORDS STILL (src/ui/compose.ts `hid`; row O3220 of work/OWED.md;
+  // tests/ui/seat-grown-plate.test.ts, red before this). They are not in the list and are never drawn, so a plate of a word and two lines whose last line stood under
+  // its window's foot was read as a block of two and its words moved to the middle of the face (17 px on the computer), and came back as the list brought the line into
+  // sight. PICK (the rule of O2901, a word of a list goes with its list and does not leap on the way): where this pass asks how many words a plate carries to tell a
+  // block of two or a word alone, the hidden ones count, and a block of two with one of them hidden is laid as the block it is. To undo: `hiddenOn` answering none.
+  const hiddenOn = (on: number): Text[] => {
+    const plate = on >= 0 ? items[on] : undefined;
+    return plate !== undefined && plate.kind === 'rect' && plate.hid !== undefined ? plate.hid.filter((word): word is Text => word.kind === 'text' && word.alpha > 0) : [];
+  };
   // A NAME ON MORE LINES THAN ONE WHOSE LAST LINE HOLDS NO TAIL STANDS BY ITS MIDDLE on a plate drawn as its tall kind (`TALL_PARTS`: the chest's ribbon; the lead's word of
   // Dec 6, 2026, 6:44 PM MT on the kit builder's pick, told by him at 8:24 PM MT: "a name of two lines whose last line has no tail, by its middle"; the first line's tail
   // hangs into the gap of the lines). The painter sets the lines' block in the middle of the word's box, so the ink (the first line's capitals' top to the last line's
@@ -1801,8 +1810,8 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
       }
       continue;
     }
-    if (n !== HALF || !STACK_PLATES.has(plate.piece.part)) continue;
-    const [upper, lower] = items.filter((item, i): item is Text => item.kind === 'text' && stands[i] === on).sort((p, q) => p.rect.y - q.rect.y) as [Text, Text];
+    if (n + hiddenOn(on).length !== HALF || !STACK_PLATES.has(plate.piece.part)) continue;
+    const [upper, lower] = [...items.filter((item, i): item is Text => item.kind === 'text' && stands[i] === on), ...hiddenOn(on)].sort((p, q) => p.rect.y - q.rect.y) as [Text, Text];
     if ([upper, lower].some((word) => word.lines !== 1 || (word.told?.length ?? 1) > 1 || word.valign !== 'middle' || (word.fit ?? 1) !== 1) || lower.rect.y < upper.rect.y + upper.rect.height - FILL_HAIR_PX) continue;
     // A BUTTON ITS BINDER TURNED OFF KEEPS ITS BLOCK WHERE IT STOOD: its dead plate's lit face is not the live plate's to the row, and a part of a row is a whole point after
     // the rounding, so the block is laid by the face of the plate it stood as alive (`alive`; tests/ui/dead-words.test.ts "where they stood", tests/ui/stacked-words.test.ts).
@@ -1879,7 +1888,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     if (celled.has(item)) return;
     const on = item.alpha > 0 ? stands[n]! : under(n);
     const plate = on >= 0 ? items[on]! : null;
-    const alone = plate !== null && ((count.get(on) ?? 0) <= (item.alpha > 0 ? 1 : 0) || (item.alpha > 0 && grouped.has(on)));
+    const alone = plate !== null && hiddenOn(on).length === 0 && ((count.get(on) ?? 0) <= (item.alpha > 0 ? 1 : 0) || (item.alpha > 0 && grouped.has(on)));
     // IN THE MIDDLE: the word's middle row on the plate's, or on the middle row of the plate's lit flat face where that stands off the picture's middle
     // (a plate whose top shade is the deeper: the gate clock's strip, src/ui/strip-words.ts `tallPlates`).
     const faced = plate === null || plate.kind === 'text' || plate.piece === undefined ? null : kit.face(plate);
@@ -2062,7 +2071,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     const plate = on >= 0 ? items[on]! : null;
     // A block's ink: the first line's capitals' top to the last line's baseline (the pass of the blocks above set its middle on the box's).
     const caps = blocks.get(word)?.ink ?? capsOf(word.sizePx, word.weight);
-    if (plate === null || plate.kind === 'text' || count.get(on) !== 1 || caps === null || asLaid.has(word) || (!blocks.has(word) && (word.told?.length ?? 1) > 1)) continue;
+    if (plate === null || plate.kind === 'text' || count.get(on) !== 1 || hiddenOn(on).length > 0 || caps === null || asLaid.has(word) || (!blocks.has(word) && (word.told?.length ?? 1) > 1)) continue;
     // The middle of the word's ink: of its box; of a block, the middle its box had before the pass of the blocks moved it.
     const mid = { x: midOf(word.rect).x, y: midOf(word.rect).y - (blocks.get(word)?.over ?? 0) };
     const [top, base] = [mid.y - caps / HALF, mid.y + caps / HALF];
@@ -2185,7 +2194,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
   for (const word of back) {
     if (asLaid.has(word) || word.alpha <= 0 || word.lines !== 1 || word.lift !== undefined) continue;
     const on = stands[items.indexOf(word)] ?? -1;
-    if (on < 0 || (count.get(on) ?? 0) !== 1) continue;
+    if (on < 0 || (count.get(on) ?? 0) !== 1 || hiddenOn(on).length > 0) continue;
     const plate = items[on]!;
     if (plate.kind === 'text' || plate.piece === undefined || !isPlate(plate) || BOXED_PLATES.has(`${kit.screen} ${plate.piece.part}`)) continue;
     const caps = capsOf(word.sizePx, word.weight);

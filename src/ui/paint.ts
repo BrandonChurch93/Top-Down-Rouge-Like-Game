@@ -41,7 +41,7 @@ import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-str
 import { litBands, litRuns, type Lit } from './lit';
 import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellOf, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { wholeBox } from './whole-px';
-import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
+import { GAP_YIELDS, HAIR_PX, iconIn, lineFrom, seatIn, seatOf, seatTall, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
 import { baseUnder, capsOf, faceEnds, inkColumn, inkPlace, inkRow, paintedClear, wordInk } from './strip-words';
@@ -1399,8 +1399,8 @@ type Laid4 = { at: number; a: number; r: number; g: number; b: number };
 
 /** What the painter reads of the seat a word stands by (`ScreenPainter.seatUnder`): the seat, its plate, where it is laid, where the room after its rule ends, and how far the plate's face is clear in a word's rows. */
 /** The lines of a seated plate: each made once; how far they are moved together (`lead`), and of the line that is pushed that far its lean and the middle of its own room. */
-type Stack = { lead: number; lean: number; middle: number; clear: number; texts: Map<Item, Text> };
-type SeatUnder = { of: SeatOf; plate: Item; laid: Seated; to: number | null; clearTo: ((top: number, foot: number) => number) | null };
+type Stack = { lead: number; lean: number; letters: boolean; middle: number; from: number; clear: number; texts: Map<Item, Text> };
+type SeatUnder = { of: SeatOf; plate: Item; laid: Seated; to: number | null; clearTo: ((top: number, foot: number) => number) | null; faceTo: ((top: number, foot: number) => number) | null };
 const laidStops = (stops: Radial['stops']): Laid4[] => stops.map(({ at, paint }) => ({ at, a: paint.alpha, r: ((paint.color >> 16) & BYTE_TOP) * paint.alpha, g: ((paint.color >> 8) & BYTE_TOP) * paint.alpha, b: (paint.color & BYTE_TOP) * paint.alpha }));
 
 /**
@@ -2087,6 +2087,7 @@ export class ScreenPainter {
       else for (const one of drawn) into.addChild(one);
     };
     this.stacks.clear();
+    this.talls.clear();
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i]!;
       // A moved depth ends before the item after its last; one begins at its first, over a guest seated at it.
@@ -2143,6 +2144,7 @@ export class ScreenPainter {
       this.pool.set(text.label, list);
     }
     this.stacks.clear();
+    this.talls.clear();
   }
 
   /**
@@ -2500,7 +2502,7 @@ export class ScreenPainter {
     const drawn = lay(this.kit.register, plate.piece, on);
     const face = paintedClear(drawn, on, { kind: 'plate', left: 0, right: 0 });
     const faceAt = face !== null && face.kind === 'plate' ? face.faceAt : undefined;
-    const laid = seatIn(on, of, HAIR_PX);
+    const laid = seatIn(on, of, HAIR_PX, this.tallOf(plate, items));
     const whole = 'cut' in drawn ? paintedClear({ ...drawn, cut: { left: Number.POSITIVE_INFINITY, right: Number.POSITIVE_INFINITY } }, on, { kind: 'plate', left: 0, right: 0 }) : null;
     const shapeAt = whole !== null && whole.kind === 'plate' && whole.faceAt !== undefined ? whole.faceAt : faceAt;
     const first = Math.floor(on.y);
@@ -2522,7 +2524,46 @@ export class ScreenPainter {
       for (let row = Math.floor(top); row < foot; row += 1) if (rows[row - first] === true) end = Math.min(end, on.x + on.width - faceAt(row - on.y, row + 1 - on.y).right);
       return end;
     };
-    return { of, plate, laid, to: faceEnds(drawn, on)?.right ?? null, clearTo };
+    // `faceTo`: where the face itself ends in EVERY row from `top` to `foot`, its own shape (a cut corner) and what is painted on it alike.
+    const faceTo = faceAt === undefined ? null : (top: number, foot: number): number => {
+      let end = Number.POSITIVE_INFINITY;
+      for (let row = Math.max(first, Math.floor(top)); row < foot && row < on.y + on.height; row += 1) end = Math.min(end, on.x + on.width - faceAt(row - on.y, row + 1 - on.y).right);
+      return end;
+    };
+    return { of, plate, laid, to: faceEnds(drawn, on)?.right ?? null, clearTo, faceTo };
+  }
+
+  /** The height each seated plate of the drawing being laid is reckoned from, by the plate: read once. */
+  private readonly talls = new Map<Item, number>();
+
+  /**
+   * The height a plate's seat is reckoned from (src/ui/seat.ts `seatTall`; the keeper's row O3220): the plate's
+   * own, less what the lines beyond the first under its seated word add to it. The plate's words are those it is
+   * the plate of by the seat's own rule (the last thing drawn before a word that holds the word's middle); the
+   * seated word is the first of them that carries an icon of the seat's, the lines those that carry none.
+   */
+  private tallOf(plate: Exclude<Item, { kind: 'text' }>, items: readonly Item[]): number {
+    const had = this.talls.get(plate);
+    if (had !== undefined) return had;
+    const holds = (rect: Rect, inner: Rect): boolean => { const x = inner.x + inner.width / 2, y = inner.y + inner.height / 2; return x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height; };
+    const from = items.indexOf(plate);
+    let word: Rect | null = null;
+    const lines: Rect[] = [];
+    for (let i = from + 1; i < items.length; i += 1) {
+      const one = items[i]!;
+      if (one.kind !== 'text' || !holds(plate.rect, one.rect)) continue;
+      // Another thing drawn between the plate and the word that holds the word's middle is the word's plate, not this one.
+      let covered = false;
+      for (let k = i - 1; k > from && !covered; k -= 1) covered = items[k]!.kind !== 'text' && holds(items[k]!.rect, one.rect);
+      if (covered) continue;
+      if (one.icon === undefined) lines.push(one.rect);
+      else if (word === null && this.seatFor(one.icon)) word = one.rect;
+    }
+    // The lines a list's window leaves wholly out of sight are the plate's lines still (src/ui/compose.ts `hid`): the seat of a plate so cut is that of the plate whole in sight.
+    if (plate.kind === 'rect' && plate.hid !== undefined) for (const one of plate.hid) if (one.kind === 'text' && one.icon === undefined) lines.push(one.rect);
+    const tall = word === null ? plate.rect.height : seatTall(plate.rect, word, lines);
+    this.talls.set(plate, tall);
+    return tall;
   }
 
   /**
@@ -2558,26 +2599,82 @@ export class ScreenPainter {
     const had = this.stacks.get(on.plate);
     if (had !== undefined) return had;
     const from = on.laid.from;
-    const stack: Stack = { lead: 0, lean: 0, middle: 0, clear: Number.POSITIVE_INFINITY, texts: new Map<Item, Text>() };
+    const stack: Stack = { lead: 0, lean: 0, letters: false, middle: 0, from, clear: Number.POSITIVE_INFINITY, texts: new Map<Item, Text>() };
     const lines: (Item & { kind: 'text' })[] = [];
-    items.forEach((one, i) => {
-      if (one.kind !== 'text' || (one.icon !== undefined && !this.seatFor(one.icon)) || this.seatUnder(one, items, i)?.plate !== on.plate) return;
+    const take = (one: Item & { kind: 'text' }): void => {
       const text = this.word({ ...one, rect: { ...one.rect, x: from, width: Math.max(0, one.rect.x + one.rect.width - from) } }, true);
       stack.texts.set(one, text);
       lines.push(one);
       // THE LINES OF A PLATE STAND IN ONE ROOM (`roomAfter`): it ends at what is painted on the face in the rows of any of them.
       const rows = this.rowsAfter(one, text);
       stack.clear = Math.min(stack.clear, on.clearTo?.(rows.top, rows.foot) ?? Number.POSITIVE_INFINITY);
+    };
+    items.forEach((one, i) => {
+      if (one.kind !== 'text' || (one.icon !== undefined && !this.seatFor(one.icon)) || this.seatUnder(one, items, i)?.plate !== on.plate) return;
+      take(one);
     });
-    for (const one of lines) {
-      const text = stack.texts.get(one)!;
-      const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
-      const room = this.roomAfter(one, on, width, stack.clear, text);
-      const pushed = wordFrom(one.rect, from, width, one.align, room.to, room.lean) - wordFrom(one.rect, Number.NEGATIVE_INFINITY, width, one.align);
-      if (pushed > stack.lead) [stack.lead, stack.lean, stack.middle] = [pushed, room.lean, one.rect.x + one.rect.width / 2];
-    }
+    // THE LINES A LIST'S WINDOW LEAVES WHOLLY OUT OF SIGHT ARE THE PLATE'S LINES STILL (src/ui/compose.ts `hid`; row O3220): they end the room and lead as they do in
+    // sight, so the word does not leap as the window crosses the line under it. They are measured and never drawn.
+    const hid = on.plate.kind === 'rect' ? (on.plate.hid ?? []).filter((one): one is Item & { kind: 'text' } => one.kind === 'text' && one.icon === undefined) : [];
+    for (const one of hid) take(one);
+    this.wordRoom(on, stack, lines);
+    // A LINE THE PLATE'S ROOM DOES NOT HOLD LEADS NO OTHER (row O3220): where the room ends before the face's end (a rivet, the word's own rows), the lines it holds are
+    // set in its middle and go together; one it does not hold fills its own room (a line made smaller by it) and would push them to the room's end. Where it holds none
+    // that the rule pushes, every line may lead, as before.
+    const leads = (heldOnly: boolean): void => {
+      for (const one of lines) {
+        const text = stack.texts.get(one)!;
+        const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
+        if (heldOnly && (on.to === null || stack.clear >= on.to || width > stack.clear - stack.from)) continue;
+        const room = this.roomAfter(one, on, width, stack, text);
+        const pushed = wordFrom(one.rect, stack.from, width, one.align, room.to, room.lean) - wordFrom(one.rect, Number.NEGATIVE_INFINITY, width, one.align);
+        if (pushed > stack.lead) [stack.lead, stack.lean, stack.letters, stack.middle] = [pushed, room.lean, room.letters, one.rect.x + one.rect.width / 2];
+      }
+    };
+    leads(true);
+    if (stack.lead === 0) leads(false);
+    for (const one of hid) { stack.texts.get(one)?.destroy(); stack.texts.delete(one); }
     this.stacks.set(on.plate, stack);
     return stack;
+  }
+
+  /**
+   * THE SEATED WORD'S OWN ROWS END THE ROOM OF ITS PLATE'S LINES (row O3220: a plate grown for a second line under
+   * its word; MEASURED on the second screens' helper's twins of 645d1f08, the sideways phone at Text 150). A
+   * plate's picture is laid by its height, so on the grown plate its ends stand further in, and the word stands
+   * in the upper rows, where the face narrows to a cut corner or bears the upper rivet:
+   * (a) where the word's ink, set in the middle of the room so far, would end past the face's end in the rows of
+   * its own capitals (`faceTo`: the plate's shape and what is painted on it alike), the room ends there, for
+   * every line of the plate (they go together): the second plate, the word 611.9 px wide, 5.5 px of its ink on
+   * the corner's rim, in a room of 625.9 to it;
+   * (b) where the room to that end does not hold the word at its size, THE GAP AFTER THE RULE YIELDS what lacks,
+   * no more than `GAP_YIELDS` of itself: the room begins that much nearer the rule and the word fills it, the
+   * socket and the rule stay where every other button of the column has them, nothing is made smaller and no
+   * ink lies on a rivet: the gold plate, 602.6 px to the rivet for the same word.
+   * Only the seated word is read: no line under a word of main's is moved by this. A word neither holds is laid
+   * as before (`roomAfter`).
+   */
+  private wordRoom(on: SeatUnder, stack: Stack, lines: readonly (Item & { kind: 'text' })[]): void {
+    const word = lines.find((one) => one.icon !== undefined);
+    if (word === undefined || on.to === null || on.faceTo === null || word.align !== 'center' || word.lines !== 1) return;
+    const from = on.laid.from;
+    const text = stack.texts.get(word)!;
+    const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
+    const own = word.rect.x + word.rect.width;
+    if (width > Math.min(own, on.to) - from) return;
+    const ink = wordInk(word.text, word.sizePx * text.scale.y, word.weight);
+    if (ink === null) return;
+    const rows = this.rowsAfter(word, text);
+    const mine = on.faceTo(rows.top, rows.foot);
+    // The room so far: to a rivet in the rows of any line where that holds the word, else to the end of the face.
+    const held = stack.clear < on.to && width <= stack.clear - from;
+    const room = Math.min(own, held ? stack.clear : on.to);
+    const lean = (ink.left - ink.right) / 2;
+    const inkEnd = Math.max(from, from + (room - from - width) / 2 - lean) + width - ink.right;
+    if (inkEnd <= mine) return;
+    const gap = from - (on.laid.rule.x + on.laid.rule.width);
+    if (width <= mine - from) stack.clear = mine;
+    else if (width <= mine - from + gap * GAP_YIELDS) [stack.clear, stack.from] = [mine, mine - width];
   }
 
   /**
@@ -2592,10 +2689,12 @@ export class ScreenPainter {
    * no face of, and a line `width` wide that the room between the rule and that rim does not hold at its size
    * ("where a word would not fit that room at its size: ... make nothing smaller").
    */
-  private roomAfter(item: Item & { kind: 'text' }, on: SeatUnder, width: number, clear: number, text: Text): { to: number; end: number; lean: number } {
+  private roomAfter(item: Item & { kind: 'text' }, on: SeatUnder, width: number, stack: Stack, text: Text): { to: number; end: number; lean: number; letters: boolean } {
     const own = item.rect.x + item.rect.width;
-    const from = on.laid.from;
-    if (on.to === null || width > Math.min(own, on.to) - from) return { to: own, end: own, lean: 0 };
+    // Where the room begins: after the rule's gap, or nearer the rule by what the gap yields to the plate's word (`wordRoom`).
+    const from = stack.from;
+    const clear = stack.clear;
+    if (on.to === null || width > Math.min(own, on.to) - from) return { to: own, end: own, lean: 0, letters: true };
     const size = item.sizePx * text.scale.y;
     const ink = item.lines === 1 ? wordInk(item.text, size, item.weight) : null;
     const lean = ink === null ? 0 : (ink.left - ink.right) / 2;
@@ -2614,9 +2713,9 @@ export class ScreenPainter {
     // it (MEASURED on the built page of 7faa1b4a, iPad, Main Menu at Text 150: "LEVEL SELECT" 6.3 px left on the
     // gold plate, the line under it in a room that ends 8 px before the rivet).
     const end = Math.min(own, face);
-    if (item.align !== 'center') return { to: end, end, lean };
+    if (item.align !== 'center') return { to: end, end, lean, letters: false };
     const most = own + lean + (own + lean - from - width);
-    return { to: Math.min(face, Math.max(own, most)), end, lean };
+    return { to: Math.min(face, Math.max(own, most)), end, lean, letters: false };
   }
 
   /**
@@ -2654,13 +2753,16 @@ export class ScreenPainter {
     const text = stack.texts.get(item) ?? this.word({ ...item, rect: { ...item.rect, x: from, width: Math.max(0, item.rect.x + item.rect.width - from) } }, true);
     const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
     // The lines go together by their ink: a line is moved as far as the one pushed furthest, less what its own ink leans more than that one's.
-    const room = this.roomAfter(item, on, width, stack.clear, text);
+    const room = this.roomAfter(item, on, width, stack, text);
     // A line the layout lays on the middle of that one (within a hair: a line under its word, its box a part of a point aside) stands on it by its ink.
     const aside = item.rect.x + item.rect.width / 2 - stack.middle;
-    const lead = stack.lead > 0 ? stack.lead + stack.lean - room.lean - (item.align === 'center' && Math.abs(aside) <= HAIR_PX ? aside : 0) : 0;
+    // A line that goes with one laid by its letters (`letters`: the room after the rule does not hold that one at its size) goes by its letters too, as the layout lays the two.
+    const lead = stack.lead > 0 ? stack.lead + stack.lean - (stack.letters ? 0 : room.lean) - (item.align === 'center' && Math.abs(aside) <= HAIR_PX ? aside : 0) : 0;
     // No line ends past its own room (`end`), however far it goes with the others: the room it is set in the middle of may end after it (`to`).
-    const at = lineFrom(item.rect, from, width, item.align, lead, room.to, room.lean);
-    text.position.set(Math.round(Math.min(at, Math.max(from, room.end - width))), this.rowsAfter(item, text).y);
+    // Only the plate's word starts nearer the rule than its gap, where the gap yields to it (`wordRoom`): a line under it is set in the same room and starts no nearer than the gap.
+    const least = item.icon !== undefined ? stack.from : from;
+    const at = lineFrom(item.rect, stack.from, width, item.align, lead, room.to, room.lean);
+    text.position.set(Math.round(Math.max(least, Math.min(at, Math.max(least, room.end - width)))), this.rowsAfter(item, text).y);
     return text;
   }
 
