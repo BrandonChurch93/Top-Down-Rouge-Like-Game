@@ -22,8 +22,8 @@
 //   3. after Resume the same screen and moment stand with the same cards, and the ring stands on a control of
 //      it that takes a press; where a hand's own screen stands the fact is told again and names that control
 //      (the page tells the focus before the steps of a picture, off the controls as last laid: the fact is
-//      read once the hand takes a press again after Resume, the fresh guard of O3188 waited out, and one
-//      picture more; what stood inside the guard is said on the line of the wait);
+//      read three pictures after the press of Resume, inside the fresh guard of O3188: the lead's sa123 (3)
+//      of Dec 12, 2026, the fact of a focus stands from the moment's rest, the guard on or off);
 //   4. a focus on the first card (where the focus falls on a hand anyway) stands on the first card.
 //   5. a focus on a card that is not the first, on a tool, or on a card in a pick step stands on the same
 //      control after the turn and Resume, and the fact says the same;
@@ -153,25 +153,7 @@ for (const [from, to] of TURNS) {
     // 3. Resume by the key; the same screen and moment, the same cards; the ring on a control that takes a press.
     await page.keyboard.press('Escape');
     for (let n = 0; n < PICTURES_AFTER; n++) await picture();
-    // O3188 (game-plan/GAME-PLAN-exact-rules.md l.123, H3: "with fresh input guard"): where Resume closes a Pause
-    // over an open hand the loop writes the hand's guard anew, and the fact of the focus stands only while the
-    // hand takes a press (src/app/core.ts `restable`, the PICK written at `handFocus`). What stands inside the
-    // guard is read and said (`guard`, no clause of its own); then the page is read once the hand takes a press
-    // again, as it is read at the hand's opening in 1, and one picture more, in which the page tells the core its
-    // focus (tests/app/turn-keeps-hand-focus.test.ts `resume` does the same under Node). The wait is asked to end.
-    const guard = await stands();
-    const waited = await run(async () => {
-      const g = window.game;
-      const held = () => { const open = g.state()?.run.overlay ?? null; return open !== null && g.state().run.gateTick < open.inputFrom; };
-      const limit = g.handLimitSteps();
-      let n = 0;
-      for (; held() && n < limit; n++) { g.advance(1); await g.draw(); }
-      return { held: held(), pictures: n };
-    });
-    await picture();
     const after = await stands();
-    say(waited.fault === undefined && waited.held === false,
-      `${tag}: 3. after Resume the hand takes a press again (the fresh guard ends): ${JSON.stringify({ waited, inTheGuard: { ring: guard.ring, fact: guard.fact, takes: (guard.takes ?? []).length } })}`);
     const same = after.fault === undefined && JSON.stringify(after.screen) === JSON.stringify(before.screen) && after.cards === before.cards && after.cards !== null && JSON.stringify(after.takes) === JSON.stringify(before.takes);
     say(same && after.family === under.family && after.takes.includes(after.ring) && (!onHand || names(after.fact, after.ring)),
       `${tag}: 3. after Resume the same screen and moment stand in the pair's family with the same cards, the ring on a control that takes a press${onHand ? ', the fact told again and naming it' : ''}: ${JSON.stringify({ screen: after.screen, family: after.family, ring: after.ring, fact: after.fact, sameCards: after.cards === before.cards })}`);

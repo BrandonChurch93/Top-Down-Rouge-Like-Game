@@ -3181,6 +3181,19 @@ export function createCore(options: CoreOptions): Core {
     if (overlay === null || overlay.kind !== 'hand' || overlay.banishAsk !== null) return false;
     return !handShut() && state.run.gateTick >= overlay.inputFrom;
   }
+  /**
+   * Whether the fact of the focus may stand: the hand's own screen stands and its moment is at rest, whether or
+   * not the rules' guard holds a press off yet (game-plan/GAME-PLAN-settings.md l.58, `card_input_delay_s`:
+   * "Focus still moves during the guard"). `restable` without its last clause: a finger's rest waits for the
+   * guard, the focus does not. The lead's sa123 (3) of Dec 12, 2026: the pick that took the strip away inside
+   * the guard is undone, so the strip of a focus stands from the moment's rest, and stands again at once
+   * after Resume closes a Pause over the hand, where the guard is written anew (exact-rules l.123, H3).
+   */
+  function focusable(state: State | null): state is State {
+    if (state === null || state.run.end !== null || state.run.pause !== null || ui.controllerLost || playback) return false;
+    const overlay = state.run.overlay;
+    return overlay !== null && overlay.kind === 'hand' && overlay.banishAsk === null && !handShut();
+  }
   /** What a control of the hand is to the detail on demand: a card by its visible position, a tool by its name in the layout; null for any other. */
   function handOn(control: { id: string; name: string }): { card: number } | { tool: string } | null {
     const card = HAND_CARD.exec(control.id);
@@ -3271,11 +3284,12 @@ export function createCore(options: CoreOptions): Core {
   }
   /**
    * PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, "wherever a card or a tool has the focus",
-   * names no part of the moment): the fact of the focus stands where the finger's may, while the hand takes a
-   * press (`restable`), so the strip comes with the gate and goes with the choice.
+   * names no part of the moment): the fact of the focus stands while the hand's moment is at rest
+   * (`focusable`), inside the rules' guard too, so the strip comes with the rest and goes with the choice.
+   * To undo: `restable` in the place of `focusable`, here and in `restStep`.
    */
   function handFocus(control: { id: string; name: string } | null): void {
-    const on = control === null || !restable(sim === null ? null : sim.state) ? null : handOn(control);
+    const on = control === null || !focusable(sim === null ? null : sim.state) ? null : handOn(control);
     if (on !== null || (ui.handFocus ?? null) !== null) ui.handFocus = on;
     // Ruling 10: "with a controller or keys, moving the focus opens". The mouse's focus is a focus (rule 4 above).
     if (on !== null && 'card' in on && (ui.handOpen ?? null) !== null && ui.handOpen !== on.card) ui.handOpen = on.card;
@@ -3295,7 +3309,7 @@ export function createCore(options: CoreOptions): Core {
   function restStep(): void {
     const open = restable(sim === null ? null : sim.state);
     // The focus's fact goes with the hand, untold.
-    if (!open && (ui.handFocus ?? null) !== null) ui.handFocus = null;
+    if (!focusable(sim === null ? null : sim.state) && (ui.handFocus ?? null) !== null) ui.handFocus = null;
     if (resting === null) return;
     if (!open) { resting = null; ui.handDetail = null; return; }
     resting.steps += 1;
