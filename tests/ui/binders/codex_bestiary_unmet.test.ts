@@ -162,7 +162,6 @@ describe('the Bestiary\'s page of a body not met (the lock\'s detail; the build\
           expect(own.name, at).toBe(`tile unmet ${id}`);
           const lit = tiles.filter((t) => (t.tile as Loose)['effect'] !== undefined);
           expect(lit.map((t) => t.id), at).toEqual([id]);
-          expect(own.part, at).toBe(tilesOf(file.elements).find((t) => isDark(t.tile))!.tile.part);
         }
         // Nothing of the page is hidden: what is not told is not there.
         expect([...showing(pageOf(elements))].length, at).toBe(page.length);
@@ -170,6 +169,45 @@ describe('the Bestiary\'s page of a body not met (the lock\'s detail; the build\
     }
     expect(shown).toBeGreaterThan(plain.length);
     console.log(`bestiary unmet: the lock's detail laid ${shown} times on ${plain.length} files (${[...byFamily].map(([k, n]) => `${k} ${n}`).join(', ')})`);
+  }, patience('bestiaryUnmetEveryFile'));
+
+  // Row O3267's twin (the Armoury's is tests/ui/binders/codex_armoury_unmet.test.ts): rulings/LR487.md point 30
+  // read with LR514's note, what marks a tile is drawn on a locked tile as on any tile. A layout's `effect`
+  // alone is painted by no code, so the mark a player sees is the well of the chosen.
+  it('in the grid beside the lock\'s detail the tile of the body not met wears the well of the chosen, it alone, and stays a silhouette under its padlock', () => {
+    let marked = 0;
+    for (const { file, moment, family, size } of plain) {
+      const carried = tilesOf(file.elements);
+      if (carried.length === 0) continue;
+      // The file's own chosen tile says the well of the chosen and its glow; a dark tile of the file the well of the locked.
+      const chosen = carried.find((t) => t.id === entryIn(file.elements))!.tile as Loose;
+      const locked = carried.find((t) => isDark(t.tile))!.tile;
+      expect(chosen.part, `${moment} ${family}${size}`).toBeDefined();
+      expect(chosen.part, `${moment} ${family}${size}`).not.toBe(locked.part);
+      const was = landIn(file.elements);
+      const of = was === null ? lands : lands.filter((l) => landMoment(l) === landMoment(was));
+      const picks = new Map<string, string>();
+      for (const land of of) for (const id of bodiesOf(land)) if (!picks.has(`${land} ${bestiaryMoment(id)}`)) picks.set(`${land} ${bestiaryMoment(id)}`, id);
+      for (const id of picks.values()) {
+        const at = `${moment} ${family}${size}: ${id}`;
+        const view: BestiaryView = { ...a, met: bodyIds().filter((b) => b !== id), opened: id, ...(was === null ? {} : { land: landOf(id)! }) };
+        const elements = structuredClone(file.elements);
+        show(elements, view, file);
+        const tiles = tilesOf(elements);
+        const own = tiles.find((t) => t.id === id)!.tile as Loose;
+        expect(own.part, at).toBe(chosen.part);
+        expect(own['effect'], at).toBe(chosen['effect']);
+        expect(tiles.filter((t) => t.tile.part === chosen.part).map((t) => t.id), at).toEqual([id]);
+        // Still the unknown: the body's own picture darkened so far, under that padlock.
+        expect(isDark(own), at).toBe(true);
+        expect(kids(own).filter((k) => k.picture !== undefined).map((k) => (k as Loose)['darken']), at).toEqual([SILHOUETTE.darken]);
+        expect(kids(own).filter((k) => k.icon !== undefined).map((k) => k.icon), at).toEqual([SILHOUETTE.icon]);
+        expect(kids(own).filter((k) => k.name_id !== undefined), at).toEqual([]);
+        marked += 1;
+      }
+    }
+    expect(marked).toBeGreaterThan(0);
+    console.log(`bestiary unmet: the chosen tile of a body not met wears the well of the chosen ${marked} times`);
   }, patience('bestiaryUnmetEveryFile'));
 
   it('refuses a body not met on the page of an elite, a lord or a land\'s rule: its attacks, phases and rule are not told', () => {
