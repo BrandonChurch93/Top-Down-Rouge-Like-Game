@@ -300,7 +300,7 @@ type Patterns = ReturnType<typeof patternsOf>;
  * the rank and the element are set as `text` where the card lays no piece of theirs (rule 4 of 037 has them on
  * demand, and the card's face of 037 holds neither).
  */
-function saysOf(p: Patterns, text: LayoutElement, name: string, c: HandCard, told: CardTold, land: number, whole: boolean): LayoutElement[][] {
+function saysOf(p: Patterns, text: LayoutElement, name: string, c: HandCard, told: CardTold, land: number, gain: number, whole: boolean): LayoutElement[][] {
   const fallback = c.kind === 'heal' || c.kind === 'gold';
   const element = c.kind === 'weapon' && c.item !== null ? factsOf(c.item)?.element : undefined;
   // The stage's id is the door's to tell (`MountTold.id`, "the id its card's text keys hold"): none is worked out here.
@@ -316,7 +316,7 @@ function saysOf(p: Patterns, text: LayoutElement, name: string, c: HandCard, tol
       ...(kind === undefined || element === undefined ? [] : [lineOf(kind, `${name} element`, { key: `${ELEMENT_KEY}${element.toLowerCase()}`, vars: {} })]),
     ],
     // Every stat line of the pick (src/ui/card-lines.ts: the plan's own lines of this rank).
-    bodyLines(c.kind, c.item, c.rank, land).map((line, i) => lineOf(text, `${name} line ${i + 1}`, line)),
+    bodyLines(c.kind, c.item, c.rank, land, gain).map((line, i) => lineOf(text, `${name} line ${i + 1}`, line)),
     // THE STAGE CARD, WHOLE (the lead's ruling of Dec 6, 2026, 12:19 PM MT; game-plan/GAME-PLAN-text.md l.981:
     // "the stage name and one line [...], never a health number (LR56). The stage word sits above the name"):
     // under a rule of the card's own, the stage word, the stage's name, its one line.
@@ -334,13 +334,13 @@ function saysOf(p: Patterns, text: LayoutElement, name: string, c: HandCard, tol
 }
 
 /** The sheet over a card: everything the card says, set as the card sets it. */
-function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, told: CardTold, land: number, file: BindContext['file']): LayoutElement | null {
+function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, told: CardTold, land: number, gain: number, file: BindContext['file']): LayoutElement | null {
   if (card.box === undefined) return null;
   const p = patternsOf(card);
   const text = p.stat ?? p.rank ?? p.name;
   if (text === undefined) return null;
   const name = `detail ${card.name}`;
-  const groups = (): LayoutElement[][] => saysOf(p, text, name, c, told, land, true);
+  const groups = (): LayoutElement[][] => saysOf(p, text, name, c, told, land, gain, true);
   // PICK D2 (rule 4, "the sheet over the card"; point 17 of the planning's mail, "the full text opens over it"):
   // the sheet is as wide as its card and each line takes the lines its words need in it; it begins where the
   // card does with its tags (so no half of a tag shows over it) and is as tall as its lines, never shorter than
@@ -437,7 +437,7 @@ export function handDetail(elements: LayoutElement[], ctx: Pick<BindContext, 'st
   if ('card' in detail) {
     const card = elements.filter(isCard)[detail.card];
     const c = overlay.cards[detail.card];
-    if (card !== undefined && c !== undefined) made = cardSheet(elements, card, c, tell(state, c), state.meta.level.land, file);
+    if (card !== undefined && c !== undefined) made = cardSheet(elements, card, c, tell(state, c), state.meta.level.land, state.build.derived.goldMult, file);
   } else {
     const tool = elements.filter(isTool).find((el) => el.name === detail.tool || el.name === `${TOOL}${detail.tool}` || el.control === detail.tool);
     if (tool !== undefined) made = toolPlate(elements, tool, file, tools(state, overlay));
@@ -459,12 +459,12 @@ const STRIP = 'detail strip';
  * left and its width, and is as high as its tallest column asks, never lower than the room.
  * A line is set as the file sets a line of the strip where its room holds one, else as the card sets its own.
  */
-function cardStrip(room: LayoutElement, card: LayoutElement, c: HandCard, told: CardTold, land: number, file: BindContext['file']): boolean {
+function cardStrip(room: LayoutElement, card: LayoutElement, c: HandCard, told: CardTold, land: number, gain: number, file: BindContext['file']): boolean {
   if (room.box === undefined) return false;
   const p = patternsOf(card);
   const text = kids(room).find((el) => says(el) && el.box !== undefined) ?? p.stat ?? p.rank ?? p.name;
   if (text?.box === undefined) return false;
-  const columns = ((groups: LayoutElement[][]): LayoutElement[][] => [groups[0]!, groups[1]!, [...groups[2]!, ...groups[3]!]])(saysOf(p, text, STRIP, c, told, land, false)).filter((column) => column.length > 0);
+  const columns = ((groups: LayoutElement[][]): LayoutElement[][] => [groups[0]!, groups[1]!, [...groups[2]!, ...groups[3]!]])(saysOf(p, text, STRIP, c, told, land, gain, false)).filter((column) => column.length > 0);
   if (columns.length === 0) return false;
   const wide = (room.box[W]! - p.pad * (columns.length + 1)) / columns.length;
   let tall = room.box[H]!;
@@ -504,7 +504,7 @@ export function handStrip(elements: LayoutElement[], ctx: Pick<BindContext, 'sta
   const card = elements.filter(isCard)[focus.card];
   const c = overlay.cards[focus.card];
   const laid = room.box === undefined ? undefined : [...room.box] as Box;
-  if (card === undefined || c === undefined || laid === undefined || !cardStrip(room, card, c, tell(state, c), state.meta.level.land, file)) return null;
+  if (card === undefined || c === undefined || laid === undefined || !cardStrip(room, card, c, tell(state, c), state.meta.level.land, state.build.derived.goldMult, file)) return null;
   delete room.hidden;
   for (const el of elements) if (el !== room && shown(el) && says(el) && el.part === undefined && el.control === undefined && holds(laid, el.box as Box)) el.hidden = true;
   return room;

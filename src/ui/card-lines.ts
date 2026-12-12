@@ -4,7 +4,7 @@
 // - a new weapon: its description (card.weapon.<id>.desc);
 // - a relic: its description, then its stat tags, each the data's figure of its rank (views.relicTagFills);
 // - the partner line: "Evolves with {relic}" on a weapon, "Evolves {weapon}" or "Evolves {a} or {b}" on a relic;
-// - a fallback: its one line, with the share or the gold of the settings.
+// - a fallback: its one line, with the share of the settings, or the whole gold its pick credits (`cardGold`).
 import { rankCards, relicCardDescKey, relicCardLineKeys, relicTagStep, relics, settingNumber, strings, views, weapons } from '../data/index';
 import type { RelicId } from '../data/index';
 
@@ -48,11 +48,35 @@ export function relicTags(item: string, rank: number): Line[] {
   return lines;
 }
 
-/** The lines of the body of a card: what picking it gives at this rank. */
-export function bodyLines(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: string | null, rank: number, land: number): Line[] {
+/** The Gold gain of a build that holds none: the multiplier that changes nothing (a count, not a value of the game). */
+export const NO_GAIN = 1;
+
+/**
+ * The gold the Gold card names: what its pick credits, in whole gold.
+ * - WHAT IT CREDITS: the setting's gold times the land's factor times the build's Gold gain, multiplied in the
+ *   order the field credits it (src/sim/field/index.ts `credit`: raw x the land's factor x the Gold gain;
+ *   game-plan/GAME-PLAN-exact-rules.md B3: "Gold gives `full_build_gold` adjusted for land and Gold gain as
+ *   collected gold"; game-plan/BALANCE.md l.412: "Every amount is multiplied by the land's gold factor [...] Gold
+ *   gain multiplies everything collected in the run"). The lead's ruling of row O3243 (STATED by the keeper):
+ *   the card names the Gold gain too, by BALANCE.md l.412 against game-plan/SCREENS-run.md l.1037, which names
+ *   the land's factor alone.
+ * - WHOLE GOLD (row O3246, the same ruling): game-plan/BALANCE.md l.697, "Gold is in whole gold, rounded down
+ *   per line".
+ * PICK (the plan names no way for a card's own figure; undo: the one `Math.floor`): DOWN, as l.697 and exact
+ * rules G3, l.97 ("round a partial share down") round a line of the settlement, so the card never names gold
+ * the settlement does not pay for that pick.
+ */
+export function cardGold(land: number, gain: number): number {
+  return Math.floor(settingNumber('full_build_gold') * (1 + settingNumber('land_gold_step') * (land - 1)) * gain);
+}
+
+/**
+ * The lines of the body of a card: what picking it gives at this rank. `gain` is the build's Gold gain
+ * (`state.build.derived.goldMult`), which the Gold card alone reads; left out, the build holds none.
+ */
+export function bodyLines(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: string | null, rank: number, land: number, gain: number = NO_GAIN): Line[] {
   if (kind === 'heal') return [{ key: 'run.card.fallback_heal_text', vars: { pct: settingNumber('full_build_heal') * PCT } }];
-  // The gold of a full build is worth the land's factor (SCREENS-run.md l.1037; BALANCE.md l.412).
-  if (kind === 'gold') return [{ key: 'run.card.fallback_gold_text', vars: { amount: settingNumber('full_build_gold') * (1 + settingNumber('land_gold_step') * (land - 1)) } }];
+  if (kind === 'gold') return [{ key: 'run.card.fallback_gold_text', vars: { amount: cardGold(land, gain) } }];
   if (item === null) return [];
   if (kind === 'relic') {
     if (!isRelic(item)) return [];

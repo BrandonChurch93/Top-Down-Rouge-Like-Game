@@ -161,8 +161,10 @@ describe('the lines of a card', () => {
   it('a fallback shows its one line and no partner', () => {
     const land = Object.keys(settings.relic_whetstone.raw).length;
     expect(bodyLines('heal', null, land, land)).toEqual([{ key: 'run.card.fallback_heal_text', vars: { pct: settingNumber('full_build_heal') * PER_CENT } }]);
+    // The Gold card names whole gold, rounded down (game-plan/BALANCE.md l.697; rows O3243 and O3246; the build's
+    // Gold gain is left out here: tests/app/gold-card-names-its-gold.test.ts holds it on the page).
     const [gold] = bodyLines('gold', null, land, land);
-    expect(gold!.vars['amount']).toBe(settingNumber('full_build_gold') * (STEP + settingNumber('land_gold_step') * (land - STEP)));
+    expect(gold!.vars['amount']).toBe(Math.floor(settingNumber('full_build_gold') * (STEP + settingNumber('land_gold_step') * (land - STEP))));
     expect(partnerLine('heal', null)).toBeNull();
     expect(partnerLine('gold', null)).toBeNull();
   });
