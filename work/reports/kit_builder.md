@@ -5,6 +5,37 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 178: THE TWELVE PAINTED STILLS DRAWN AGAIN ON TODAY'S LINE (O237, O402); PROOF PICTURES ONLY, NO ROW OF THE KIT, NO PACK, NO CODE (written Dec 12, 2026, 5:02 AM MT, clock read)
+
+THE LINE: `agent/world-kit-joins`, one commit over 29974fad (KIT 177): the twelve sheets of `assets-src/ui-kit/proof/` and this file. Main under it: e6621f0f; none joined.
+
+WHY. The rows O237 and O402 are met on main by the twelve sheets of 00a236d6 (Dec 3; under main e6621f0f: MEASURED by ancestry, 12 files in main's tree). Those sheets say in their own caption that they show main fc03d98d with KIT 14's kit. The kit has moved through 163 KITs since. THE LOOK (the lead's kt87: "then ... O237 and O402"): I drew the same five moments on today's line and set them beside the sheets of Dec 3. They differ on every screen, so the twelve are drawn again; no other proof is touched.
+
+MEASURED:
+- The stills: `node tests/world/kit/stills.mjs hud/hud_wave level_up/hand_standard chest/chest_lands chest/chest_peak_five chest/chest_summary_no_redraw`, alone, 4:54 AM MT: exit 0, 20 stills, "the kit's 243 files of the family ... answered" in each of the four windows (170 on Dec 3). Tree: 29974fad, `node pipeline/art/ui_kit.mjs --check` whole at KIT 176 and no kit file moved since; dist/ built whole at 4:53 AM (1,047 files).
+- The approved pictures: six fetched by blob id on K1's line (UI2-1, UI18-1, UI18-2, UI13-1 m1, m4, m5; 18,796,301 B, each equal to the listing's bytes), UI3-1 held; laid in scratch outside the clone, never checked out.
+- The sheets: `python3 assets-src/ui-kit/proof_screens.py out/work/stills/kit /tmp/k177/approved "agent/world-kit-joins 29974fad with main e6621f0f"`, exit 0, twelve sheets. `git status --no-renames`: 10 changed in place, 2 gone and 2 new (the sideways phone's Level up and chest: their captions break into two lines now, so the height in the name moves: 2556x1233 to 2556x1267, 2556x3799 to 2556x3833). The twelve weigh 10,403,022 B (10,041,189 before); the largest 1,930,802 B; ten WebP, two PNG as before.
+- EACH SHEET DIFFERS from its sheet of Dec 3, pixels over 24 of 255 in a channel, for the ten whose size did not move: hud wide 36,379; level_up wide 230,322; chest wide 747,519; hud ipad 44,715; level_up ipad 372,397; chest ipad 953,957; hud phoneUpright 36,040; level_up phoneUpright 429,732; chest phoneUpright 912,774; hud phoneSideways 46,108.
+- No test reads these pictures (`rg "kit painted|proof_screens" tests pipeline tools src`: tests/world/kit/stills.mjs's comment, and two files that hold the words for another thing).
+
+LOOKED AT by me, all twelve whole and the captions at 100% (none cut). WHAT DIFFERS FROM DEC 3, SEEN:
+- the item pictures are painted in the slots, on the cards of the hand, on the hand's "Evolves with" lines and in the chest's cards (they were dark squares);
+- the chest is painted, closed at the landing and open after (there was none);
+- the hand's slots stand in a framed strip (it was a plain row);
+- at the chest's peak the five cards lie fanned (they stood upright);
+- behind the chest the HUD is dimmed (it stood bright), and the two stray numbers of the field ("164", "96") are gone;
+- the HUD's pause is the larger gold octagon.
+What I do not claim: the frames, the plates, the seal, the pills and the parchment read the same to my eye on both.
+WHAT A FRESH EYE STILL FAULTS, none of it the kit's to draw, each SEEN on the new sheets:
+- beside the approved pictures the three screens are still another composition: the hand's cards are wide parchment cards of words (UI3-1 shows tall picture cards), the chest's summary shows the item small in a wide dark tile (UI13-1 m5 shows large framed tiles in a glow): the layouts' and the effects';
+- no burst, no glow, no field: the stills' ground is a dark stand-in with black four-pointed marks (the scene's and the effects');
+- THE CHEST BEHIND COLLECT, the summary: in the wide window the button's top lies over the chest's foot by 12 of the layout's units (the chest's box ends at 942, the button begins at 930), as UI13-1 m5 draws it; ON THE IPAD the button lies over the lower fifth of the chest (the box ends at 682, the button begins at 649: 33 of 167.5), and both phones show no chest at the summary. No approved picture of the iPad's chest exists. The layouts are the carry's, byte for byte; said to the keeper in one line, no row asked by me.
+
+NOT RUN: any test (no code, no row, no pack moves); `npm run marks` is named in the hand-in with its last line.
+SLIPS OF MINE IN THIS STRETCH, both said to K1 at once: (1) 4:52 AM, `node tests/world/kit/stills.mjs --help | head -30`: the tool has no such flag, began the build, and `head` ended it half (no dist/replays/, an index.html newer than the sources); cured at 4:53 by one whole `node tools/build.mjs`, exit 0. (2) three mails stamped with a time I had not read off the clock (a minute or two ahead).
+NOT DONE: the 13 other proofs of the folder over 2 MB stay as they are (not asked).
+
+
 ## KIT 177: THE PEAK OF THE PICTURES' MEMORY MEASURED ON MY LINE AND ON MAIN (the lead's kt88 (3), the keeper's row O3342), AND WHAT THE KIT CAN STILL GIVE BACK (O3095); WORDS ALONE, NOTHING BUILT, NO PICTURE MADE (written Dec 12, 2026, 4:50 AM MT, clock read)
 
 THE LINE: `agent/world-kit-joins`, this file alone over e35382ff (KIT 176). Main under it: e6621f0f; none joined.
