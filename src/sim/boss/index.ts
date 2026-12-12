@@ -736,6 +736,8 @@ const HOOK_RASP = 'B563';
 const BELL_LIP = 'B122';
 /** The Giant Snow Stalker's entry sound (LA5, B696), Entry key 2: game-plan/boss-cards/LA5-frostpeak-pass.md l.189, "2. Drops into a wide four-paw braking crouch, snow spraying ahead"; its own row: "Nothing plays on the bound of key 1". */
 const SNOW_BRAKE = 'B696';
+/** The Avalanche Ettin's `twin-voice frost roar` (LA5, B219), Entry key 3: game-plan/boss-cards/LA5-frostpeak-pass.md l.14, "3. ... both heads roaring"; its own row: "Entry pose 3". */
+const TWIN_ROAR = 'B219';
 
 /**
  * The sounds of the entry keys of a body the frame plays itself, a giant's and the Breaker's
@@ -760,6 +762,7 @@ function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, 
   if (entryKeyBegins(ctx, HOOK_RASP, tick, from)) sayMoment(ctx, body, HOOK_RASP);
   if (entryKeyBegins(ctx, BELL_LIP, tick, from)) sayMoment(ctx, body, BELL_LIP);
   if (entryKeyBegins(ctx, SNOW_BRAKE, tick, from)) sayMoment(ctx, body, SNOW_BRAKE);
+  if (entryKeyBegins(ctx, TWIN_ROAR, tick, from)) sayMoment(ctx, body, TWIN_ROAR);
 }
 
 // ---------------------------------------------------------------------------------------------------
