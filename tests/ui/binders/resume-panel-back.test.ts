@@ -30,6 +30,7 @@
 // stands after the first Back; Back over the DISCARD RUN prompt.
 //
 // No number, name or word of the game is typed here.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { BACK } from '../../../src/app/core';
 import type { SavedRun } from '../../../src/ui/binders/fixtures/account';
