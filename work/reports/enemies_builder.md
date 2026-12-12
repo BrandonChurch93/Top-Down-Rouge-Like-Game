@@ -1,5 +1,65 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 11, 2026, 7:58 PM MT (clock read 7:58:57). en75: THE KITER'S NOTE OF en74 MADE WEAKER BY TWO PROBES; the lords' builder's answer; my row (2) closed by pick; a slip of two stamps
+
+NO CODE: the record alone, over ca89cd09. Every figure of this section is a probe's (STATED) unless it says
+MEASURED.
+
+1. THE KITER (en74 B 3, "on every level the kiter fells fewer on my line"). Two probes, alone, 7:52:19 to
+   7:56:42 PM: src/sim/enemies/index.ts edited in the tree for the ride alone (one line each), the two files
+   tests/lands/la2/level-1-kiter.test.ts and level-2-kiter.test.ts ridden at 0.75, HEAD's src laid back, the
+   tree proved clean after each (`?? node_modules`).
+     T1, O969's stop at touch off (l.1609, the chase strides on):   LA2.1 7 kills, 0 hands, no Clear;
+         LA2.2 1,001 kills, 5 hands, clear at step 56,755.
+     T2, O2802's way round the knight off (l.1615, straight):       LA2.1 3 kills, 0 hands, no Clear;
+         LA2.2 1,271 kills, 6 hands, clear at step 49,439.
+     As handed:  LA2.1 2 / 0, no Clear; LA2.2 1,020 / 4, 56,063.  Main 567ee9a4's src: LA2.1 1,229 / 5,
+         52,013; LA2.2 1,218 / 5, 55,967.
+   WHAT IT SAYS: on LA2.2 the spread between my own three variants (1,001 to 1,271) is as wide as the gap to
+   main; on LA2.1 neither mover alone brings the ride back, and main's own ride has 5 kills before tick
+   18,100 and levels only by the gems of the cleared field. One ride a level does not tell a mover from
+   chance. The kiters' share of the bodies that arrived (kills over the waves' ordinary arrivals, the files'
+   own prints, MEASURED lines of the whole run and of main's): LA2.2 1,020 of 2,374 against 1,218 of 2,344;
+   LA2.3 3,350 of 3,744 against 3,631 of 3,942; LA2.5 1,892 of 3,505 against 2,148 of 3,528; LA2.9 2,443 of
+   2,925 against 3,233 of 3,617.
+   MY PICK: no balance row from it; said to the lead (en75, low): the riders' builder's tables of many rides
+   say it, if he wants it asked. The guess of en74 B 3 ("WHY") is withdrawn as a guess: neither mover it
+   named is shown to be the cause.
+
+2. THE LORDS' BUILDER, 7:52 PM (STATED, his): all three red files of tests/lands/la5 are his. frostbow-rebound
+   is turned already on eb0cb64a's line (his 151d81f1, e2d3b332; not on main); elite-cards l.606 likely
+   turned already (his 6b8d5ef5, O3012: a step at whose end a solid stands within the pursuit's feelers of
+   her body is left out); giants-added-move he turns to RunStart.keptAlive ("a true finding of my file").
+   He sends a sha; I ride the three files on 60c9dc4c's src at both views. ANSWERED by me with the gap he
+   asked: at the end of each of the Caller's 12 steps her centre stands 1.007 to 1.010 L from the edge of
+   solid 32 (the capsule as probed), under ground_enemy_feeler_ahead_L 1.2 L.
+
+3. THE FREEZE ON THE LAST TICK OF A MARK (en74 B 7, the question to the lead), read in the code: the Freeze
+   is laid in the weapons' step, after the enemies' move (index.ts, the note "NOT CURED HERE" over
+   holdStrikes, l.2399); on the next tick the mark's end has come before the hand's `hold`
+   (elites/play.ts l.2270) can slide it, so the act is held and the mark is not. What a player sees: the
+   ring ends on its told tick (it had one tick left), he stands frozen, the Snap is told at the thaw. My
+   pick stands as mailed: it stands; the file reads the end off his act.
+
+4. MY ROW (2), THE UNREAD ARGUMENT OF fileGapL AND fileMost (src/sim/director/file.ts l.37, l.45), CLOSED BY
+   PICK (RULE 24 (1)): THE SIGNATURE STANDS. To take the argument out, three files of other owners must
+   change with it or tsc is red (tests/sim/boss/bombardier-la8-files.test.ts l.99, the bosses' builder's;
+   tests/sim/enemies/formation.test.ts l.1232, the formation's owner's; tests/data/seam-names-in-play.test.ts
+   l.71, the data's), for a change no ride and no player sees; tests/sim/director/reads-by-name.test.ts l.104
+   already holds that the argument is not read. To undo: drop the parameter and the three calls' argument on
+   their owners' yes. Rows (3) and (4) wait as before: 8cab9691 stands 1 commit and a46370cf 6 commits over
+   main c8fa7029 (GitHub's compare, MEASURED 7:57 PM), neither on main.
+
+5. THE KEEPER'S rev 307 (his mail of 7:47 PM, STATED): my groups laid as given; L1 and L2 dealt to the cards'
+   builder (her LOT KS, part 4).
+
+SLIPS: the stamps of two mails were written without a reading of the clock: the answer to the lords'
+builder ("7:58 PM") and en75 to the lead ("7:59 PM"); the clock read 7:58:26 PM after both. The clock is
+read before each stamp from here.
+
+NOT DONE, waiting on others: the lords' builder's sha (to ride at both views); the O2253 mark's turn (the
+lead's word); the cards' builder's counts and finding (L1, L2); rows (3) and (4) (the data on a main).
+
 ## Dec 11, 2026, 7:49 PM MT (clock read 7:48:48). en74: tests/lands la2 TO la8 WHOLE AT 0.75 ON THE HANDED HEAD'S src: 14 REDS IN 7 FILES, EACH READ TO ITS CAUSE; the lords' builder's turn eb0cb64a counted; the keeper's 24 rows answered; the contract builder's O2253 ride counted
 
 THE ORDER (the lead's en71 of 6:46 PM MT, (3), STATED): "tests/lands whole at 0.75 on your src: yes, and mail
