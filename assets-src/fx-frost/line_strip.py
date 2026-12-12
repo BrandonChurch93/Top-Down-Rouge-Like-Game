@@ -230,7 +230,11 @@ def sheet(a):
             muted = (st.get('mutedShapes') or {}).get('looks') or []
             if (side == 'without') != (muted == [line['look']]):
                 S.die(f'{dname}, tick {m["tick"]}: the muted looks are {muted}')
-            if line.get('death') and (side == 'without') != ((st.get('rot') or {}).get('mode') == 'none'):
+            # the strip's first still is the page's `--tick` still: the page lays `--rot` at the stills after it (still.mjs, the loop of --more), so that one
+            # bears no word of the rot; it is the tick BEFORE the death, when the death's burst is not yet (and a splash of an earlier death would show as a
+            # difference outside the cut on the ticks after, at which the leaf dies)
+            before_the_death = m['tick'] == min(q['tick'] for q in moments) and not m['listed'] and 'rot' not in st
+            if line.get('death') and not before_the_death and (side == 'without') != ((st.get('rot') or {}).get('mode') == 'none'):
                 S.die(f'{dname}, tick {m["tick"]}: the page\'s rot is {st.get("rot")}')
             if st.get('share') not in (None, 0):
                 S.die(f'{dname}, tick {m["tick"]}: the still is drawn at the share {st.get("share")} of its tick, not at its start')
@@ -334,6 +338,12 @@ def sheet(a):
     word = lambda c: f'tick {c["tick"]}' + (': the rules\' one tick' if c['listedByTheRules'] else (': before' if c['tick'] < first else f': {c["tick"] - first} after'))   # noqa: E731
     note = lambda c: (f'{c["pxSeen"]} px seen, {c["shareOfTheStrongestTick"] * 100:.0f} of 100 of the strongest tick, the greatest change {c["greatestChangeOf255"]} of 255'   # noqa: E731
                       + (f'; reach {c["farthestSeenPxAsAShareOfTheStatedReach"] * 100:.0f} of 100 of the stated; {c["shareOfTheSeenPxInsideTheStatedShape"] * 100:.0f} of 100 inside the stated shape' if c['pxSeen'] else ''))
+    # a death's strip is MADE to the end of the death's burst and SHOWN to AFTER ticks past the last tick that differs from its twin: the ticks beyond are
+    # measured like the others (equal to their twins pixel for pixel, or the leaf had died above) and said in the header, not drawn
+    all_ticks = ticks
+    if line.get('death'):
+        ticks = [t for t in ticks if t <= differs_on[-1]['tick'] + AFTER]
+    unshown = [t for t in all_ticks if t not in ticks]
     bands = [ticks[i:i + PER] for i in range(0, len(ticks), PER)]
     part = ''
     if a.of:
@@ -358,7 +368,7 @@ def sheet(a):
     ints = lambda key: ', '.join(str(c[key]) for c in differs_on)   # noqa: E731
     head = [
         f'WHAT IT IS: a line of the mount\'s mutations, the look `{line["look"]}`, at the stage {m0["stage"]} of the mount. The rules lay its shape for ONE tick ({shape_word}, by the scan of the ride: the rules\' own) and the scene lists it on '
-        f'for {book["keptTicks"]} ticks ({book["keptBy"]}). Here ONE of them, every tick: {BEFORE} before, its tick ({first}), the ticks after to {ticks[-1]}. '
+        f'for {book["keptTicks"]} ticks ({book["keptBy"]}). Here ONE of them, every tick: {BEFORE} before, its tick ({first}), the ticks after to {all_ticks[-1]}' + (f'; DRAWN here to tick {ticks[-1]}: on the ticks {unshown[0]} to {unshown[-1]} ({len(unshown)}) the still and its twin are equal pixel for pixel and they are not drawn' if unshown else '') + '. '
         f'{LEVELS.get(m0["level"], m0["level"])}, {C.WINDOWS[win]}; the ride: the real rules, the riders\' own rider with the weapon `{m0["starter"]}` as his starter, kept alive by the contract\'s switch of a test, seed {m0["seed"]}; NOT a stored ride. '
         f'Of the ride\'s {book["counts"]["shapes"]} shapes of the line {book["fit"]} fit (this stage, a body within its reach, ' + ('a foe\'s danger mark over it or not: it goes off where the knight is hurt' if LINES[m0['line']]['marked'] else 'no foe\'s danger mark over it') + ', whole in the view, no hand open); taken: the earliest' + (', which lies UNDER A FOE\'S DANGER MARK' if m0.get('underADangerMark') else '') + '. '
         f'The stills: the effects\' dev page playing that replay as recorded, of {head_sha[:8]} over main {a.main[:8]} (made {made}); the twin is the same tick with the look\'s shapes painted by nothing. Stills, no film; the other windows are NOT on this leaf.',
