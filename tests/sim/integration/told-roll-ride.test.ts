@@ -39,8 +39,9 @@
 //   and the bed's guards on every such ride.
 // NOT HELD HERE: what his picture shows inside the roll once the telling is taken away (the rider's R102
 // (e), on his fixture); the way forward and the weapon's aim under a telling (told-lift-ride.test.ts); a
-// telling by a bearing with no side; a roll that is kept; a second telling inside one roll; the data's own
-// start; other levels and seeds; a real thumb and a real stick.
+// telling by a bearing with no side; a roll that is kept; the data's own start; other levels and seeds; a
+// real thumb and a real stick. HELD IN A FILE OF ITS OWN: a second telling inside one roll
+// (told-twice-roll-ride.test.ts).
 // No number of the game is typed: the times are settings, the ways are sums of the steer's own grid, the
 // seed is the bed's first, and every count is of what the rides met.
 import { describe, expect, it } from 'vitest';
