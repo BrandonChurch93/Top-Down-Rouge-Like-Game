@@ -4,7 +4,8 @@
 //
 // So each of the four holds, for a card the map gives a key, ONE line: a moment told by the cue for that card's
 // body (`bossBeat <body>|<cue>`), and no line at the body's setting down or at the ring's locking. The simulation
-// says the moment at the key the view of the cues' numbers holds (the boss roles' builder's sender).
+// says the moment at the key the view of the cues' numbers holds (the boss roles' builder's sender; for B447's
+// second card, the bosses' builder's).
 //
 // The cues are named here by the ruling. The card, its land, its sound and its key are read from the plan's sound
 // list and the plan's map; the body from the catalogue. No number is typed.
@@ -12,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SOUND_KEY_JOIN, catalogue, cueNumber, cueNumberHas, soundCues, soundTriggerLines } from '../../src/data/index';
-import type { CueNumberCue } from '../../src/data/index';
+import type { CueNumberCue, CueNumberName } from '../../src/data/index';
 import provenance from '../../src/data/provenance/sound-triggers.json';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. These read the made data and one
@@ -29,12 +30,18 @@ const ONCE_ON_ITS_KEY: readonly { id: string; early: 'enemySpawned.body' | 'ring
   { id: 'B403', early: 'ringLocked' },
 ];
 
-// HELD AS IT STANDS TODAY, the lead's word asked (the data's builder, Dec 12, 2026, 8:26 AM MT): B447 is one id
-// of two cards. The boss roles' builder asked for the Drowned Bell-Captain's; the Drowned Colossus is a body of
-// the bosses' builder and the map gives its sound another key. Its line stays at the body's setting down until
-// the lead says it goes to its key too. When he does, the card comes out of this list and the test below asks
-// the moment for it.
-const HELD: Readonly<Record<string, readonly string[]>> = { B447: ['Drowned Colossus'] };
+// ONE ID OF TWO CARDS (the keeper's row O3379; RULED by the lead, pb92, Dec 12, 2026, 8:28 AM MT: "the second
+// card goes to its key too"). B447 is the family of the heavy steps in the Mire: the Drowned Bell-Captain's boot
+// suction and the Drowned Colossus's stone wade, and the map gives each its own key. The view of the cues'
+// numbers holds one number under a name, so the second card's key stands under a name of its own beside
+// `entryKey`. The name is the one the bosses' builder asked for his sender (Dec 12, 2026, 12:44 PM MT); the key
+// itself is read from the map, as for every other card. It is written here as a word, not as a name of the view:
+// where the view does not hold it yet this file reads red, it does not fail to compile.
+const KEY_NAME_OF_A_SECOND_CARD: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  B447: { 'Drowned Colossus': 'stoneWadeEntryKey' },
+};
+/** The name under which the view holds the key of a card's sound: `entryKey`, or the second card's own. */
+const keyNameOf = (id: string, card: string): CueNumberName => (KEY_NAME_OF_A_SECOND_CARD[id]?.[card] ?? 'entryKey') as CueNumberName;
 
 const map = readFileSync(join(process.cwd(), prov.map), 'utf8').split('\n').map((row) => row.split('\t'));
 
@@ -70,18 +77,23 @@ describe('a sound of a boss\'s entry the map gives a key: once, on its key (O334
   it.each(ONCE_ON_ITS_KEY)('starts $id at a moment told by the cue for each card the map gives a key, and no longer at $early', ({ id, early }) => {
     const cards = cardsOf(id);
     expect(cards.length, `${id}: the cards of the cue`).toBeGreaterThan(0);
-    const held = HELD[id] ?? [];
-    for (const name of held) expect(cards.map((c) => c.card), `${id}: a held card is one of the cue's`).toContain(name);
-    const moved = cards.filter((c) => !held.includes(c.card));
-    expect(moved.length, `${id}: a card that moves`).toBeGreaterThan(0);
+    for (const name of Object.keys(KEY_NAME_OF_A_SECOND_CARD[id] ?? {})) {
+      expect(cards.map((c) => c.card), `${id}: a card with a key name of its own is one of the cue's`).toContain(name);
+    }
+    // Every card moves; none is held at its early line (O3379).
+    const moved = cards;
 
     // The ruling's own condition: the map writes a key for the line. And the view holds that key under the cue's id.
     expect(cueNumberHas(id as CueNumberCue, 'entryKey'), `${id}: an entry key in the view of the cues' numbers`).toBe(true);
     for (const c of moved) {
       const key = keyInMap(c.card, c.land, c.sound);
       expect(key, `${id}: the map writes a key for ${c.sound} of ${c.card}`).toBeDefined();
-      expect(cueNumber(id as CueNumberCue, 'entryKey'), `${id}: the key of ${c.card}`).toBe(key);
+      const name = keyNameOf(id, c.card);
+      expect(cueNumberHas(id as CueNumberCue, name), `${id}: the view holds ${name} for ${c.card}`).toBe(true);
+      expect(cueNumber(id as CueNumberCue, name), `${id}: the key of ${c.card}`).toBe(key);
     }
+    // Two cards of one id hold their keys under two names.
+    expect(new Set(moved.map((c) => keyNameOf(id, c.card))).size, `${id}: a name for each card's key`).toBe(moved.length);
     // Where the cue's own row names a key, it is the same one.
     const written = /\bentry key (\d+)\b/i.exec(String((soundCues as unknown as Record<string, { plays_when: string }>)[id]!.plays_when));
     if (written) expect(cueNumber(id as CueNumberCue, 'entryKey'), `${id}: the key its own row names`).toBe(Number(written[1]));
@@ -91,9 +103,7 @@ describe('a sound of a boss\'s entry the map gives a key: once, on its key (O334
       expect(body, `${id}: ${c.card} in the catalogue`).toBeDefined();
       return body!;
     };
-    const wanted = cards.map((c) => (held.includes(c.card)
-      ? `${early} ${bodyOf(c)}`
-      : `bossBeat ${[bodyOf(c), id].join(SOUND_KEY_JOIN)}`));
+    const wanted = cards.map((c) => `bossBeat ${[bodyOf(c), id].join(SOUND_KEY_JOIN)}`);
     const lines = soundTriggerLines(id).map((l) => `${l.trigger} ${l.key}`);
     expect([...lines].sort(), id).toEqual([...wanted].sort());
     // Nothing of a moved card is asked a key early: not by its body and not by its card's name.
@@ -101,6 +111,7 @@ describe('a sound of a boss\'s entry the map gives a key: once, on its key (O334
       const early2 = soundTriggerLines(id).filter((l) => l.trigger !== 'bossBeat' && (l.key === bodyOf(c) || l.key === c.card));
       expect(early2, `${id}: no line of ${c.card} before its key`).toEqual([]);
     }
+    expect(soundTriggerLines(id).filter((l) => l.trigger === early), `${id}: no line at ${early}`).toEqual([]);
     expect(prov.cues[id]!.whereLines?.length, `${id}: its hand rows`).toBe(wanted.length);
   }, READS_MADE_DATA_MS);
 });
