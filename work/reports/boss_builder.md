@@ -1,5 +1,46 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 172: THE GLOAM HOUND'S BOUND ON ITS ENTRY KEY (THE KEEPER'S ROW O3318, B345): MY HALF OF THE ROW IS WHOLE. NO MOVER
+
+WRITTEN 2:38 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-entry-keys, this
+report's commit, ONE commit over the join 65b67af28fdd1ecf2b7f6bf9bae3e1cde65242c8, whose two parents are my
+a75a0b054ddc609fc8d8d568533e0fb485d48161 (J 171) and the data's builder's
+47dfa391c77cdd009ba410a25310ad2288a12538 (agent/pipeline_builder-o3318-bound: two commits over fd874b5b, his
+red 15c11006 and the cure). The join clashed nowhere (tree 72a91621, as the merge-tree read);
+`src/data/MANIFEST.json` came whole from his side (blob d6b18d69, his), not made by hand. Never rebased,
+never forced.
+
+THE CURE, in two halves. The data's (47dfa391, not mine): B345 `gloamhound_bound` is paired ALSO with the
+moment `enemy_la7_giant_gloam_hound|B345`, its strike beat of the Pounce Chain kept. MINE, in
+`src/sim/boss/index.ts`: `const BOUND = 'B345'` and one line of `sayEntryKeys` (J 171), which says it on the
+first tick of its entry key, the tick the ring locks. The bound of a lunge stays the strike's beat, said by
+the looking (beats.ts), not here.
+
+MEASURED, each file ridden after the last change, niced, one at a time (list 11 lines, md5
+4b213b9f453cd5e726ddcdc5e7538950):
+- RED on the join 65b67af2: Land 7's file 10 failed of 15, (C) B345 among them; `tests/sound/owed.test.ts`
+  1 failed of 133, naming two lines without a sender, B283's and `enemy_la7_giant_gloam_hound|B345`.
+- GREEN at this head: Land 7's file 9 failed, 6 passed: (C) B345 and (C) B346 green. `owed.test.ts` names
+  B283 alone. `tests/sim/boss/beats.test.ts` 38 of 38. `tests/data/sound-triggers.test.ts` 20 of 20. Land
+  7's `tests/lands/la7/pounce-lunge-sounds.test.ts` of f1cff548738bf5e9e6bcde8f0f97203b4545b8f9 (blob
+  75f8e328, by git restore, a ride without a commit, out again): 4 of 4.
+- THE NINE LEFT of Land 7's file, none mine: B292, B293, B322, B430 (bodies of roles: the roles' builder's
+  `entry`, and the data's pairing); B294, B315, B323 (roles' too, of the file's first six); B340 and B612
+  (the two other giants, heard on the ring's lock: the lead's to rule; then a pairing of the data's and a
+  named line of mine each).
+- The 42 files of J 171's list: 39 files passed, 3 failed; 1,210 tests passed, 12 failed: the nine above and
+  the three of B283 (`owed.test.ts` 1, `tests/sound/pairing.test.ts` 2; cured by Land 7's
+  179d70867ea52dff3356343de2d9913f0ad589fb, not under this head).
+- `tsc --noEmit` exit 0 on the join and at this head. `node tools/skips.mjs --check` PASS.
+- NOT RUN: `node pipeline/data.mjs --check` (my 11 lines do not lay research/round7/compose, which
+  pipeline/lib reads: a ride here would be void; the data's builder measured it 0 on 47dfa391). The whole
+  `npm test`: NOT RUN.
+
+NO MOVER, by reading: one `bossBeat` more, on the lock's tick of the Giant Gloam Hound's entry; no field of
+the state is written.
+
+FILES OF ANOTHER HAND: none changed by me. The data's eight paths came by the join, as he wrote them.
+
 ## J 171: THE GLOAM HOUND'S LANDING ON ITS ENTRY KEY (THE KEEPER'S ROW O3318, B346); B345 WAITS FOR ONE LINE OF THE DATA'S. NO MOVER
 
 WRITTEN 2:23 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-entry-keys, this

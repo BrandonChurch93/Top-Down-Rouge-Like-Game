@@ -690,16 +690,26 @@ function sayLanding(ctx: Ctx, body: { id: number; body: DataId }): void {
 }
 
 /**
+ * The Giant Gloam Hound's bound at its entry (game-plan/sound/cues.tsv, B345 `gloamhound_bound`; the map of
+ * the shared entry sound, game-plan/sound/coverage.tsv: "gloamhound_bound at entry key" of the hound's
+ * line). The bound of a lunge is the strike's beat of the Pounce Chain, which the data pairs beside this
+ * moment and the looking says (beats.ts): it is not said here.
+ */
+const BOUND = 'B345';
+
+/**
  * The sounds of the entry keys of a body the frame plays itself, a giant's and the Breaker's
  * (game-plan/SOUND.md l.150: "A prop that a card's Entry line draws sounds at entry, with its key pose";
  * ENEMIES-bosses.md l.227: "each entry key is held `boss_entry_key_s`", one after another from the tick the
  * ring locks): a cue the data names an entry key for (views.cueNumbers) is said on the first tick of that
  * key (role.ts, `entryKeyBegins`) of an entry begun on `from`, once, for the body the data pairs it with
  * and for no other (beats.ts). Asked on every tick of the entry. A role says its own in its `entry`
- * (role.ts). The landing: game-plan/sound/coverage.tsv, the map of the shared entry sound, "gloamhound_land
- * at entry key" of the Giant Gloam Hound's line (the keeper's row O3318). To undo: its line here.
+ * (role.ts). The bound and the landing: game-plan/sound/coverage.tsv, the map of the shared entry sound,
+ * "gloamhound_bound at entry key" and "gloamhound_land at entry key" of the Giant Gloam Hound's line (the
+ * keeper's row O3318). To undo: its line here.
  */
 function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, from: Tick): void {
+  if (entryKeyBegins(ctx, BOUND, tick, from)) sayMoment(ctx, body, BOUND);
   if (entryKeyBegins(ctx, LANDING, tick, from)) sayLanding(ctx, body);
 }
 
