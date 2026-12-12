@@ -1,5 +1,25 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 3:38 AM MT, Dec 12: the cut of rev 309 set (3:25 AM); lots UD, UA, UH and RT's windows back; lots UJ, UK, UL dealt; picks 1071 to 1075; rev 309 NOT DONE
+
+- THE CUT OF REV 309: the mails by 3:25 AM MT, Dec 12 (515 files of /tmp/o, 213 of them mails that name a row at a line's head: 4,707 row-lines on 1,199 rows, MEASURED by my script). The heads of origin read at 3:26 AM. What came after is laid in rev 310.
+- BACK since 3:25 AM (each saved whole under /tmp/o, STATED by its sender unless said):
+  - the rider and field's builder, 3:27 AM: row O9, his part built and under main; a new head 34c83a2ff223b768ff7045194ce13d0c109adb67 on `agent/field-lands-whole-level`, one over main: the first level of every land ridden whole to its Clear, eight files each alone, 2 passed each; his pick: the row stays open on the scene alone once the head is under main. At 3:33 AM: row O3202 built, ddc2d9be0b94ad1ba01c1ec606eacf83512b4434 on `agent/field-o3202-settle-row`, two over main; the cause is the test's, no fault of the game.
+  - the giants' painter, 3:28 AM: row O3327 built and pushed, not landed, 183d56d6eb04778a58dd623becdf4ff9882e1861 on `agent/world-giants-faint-edge`; row O3330's cause read: the maker `assets-src/body-la1-houndmaster/derive.py` lacks the rule (edge 42 of 42 files, rim 42 of 42 files); nothing made anew; his pick is with the lead.
+  - floor reader 10, 3:29 AM: LOT UD whole, 130 rows: RULED SINCE 20; BUILT, WAITS A LANDING 51 (every sha under main 26; under the cut 7; some under neither 18); WAITS HIS LOOK OR TRIAL 7; STILL ASKED 39; NAMES BRANDON 7; UNKNOWN 6. Shas by GitHub's compare, 128 calls. Nothing run.
+  - floor reader 6, 3:29 AM: LOT UA, ten rows ridden on the common 12: row O3290 red on its own head and green over main; rows O3285 and O3293 red as their owners say; rows O3296, O3297, O3302, O3304 green on their heads and red over main, where the cure is not; row O3294 green on its head; row O3283 green at the stored row; row O3300 VOID on the 12, NOT RUN.
+  - the core math's builder, 3:31 AM: the plan reads two ways on the war horn before a lord (`game-plan/SOUND.md` l.186 against l.2303), his working pick 12 on head d1c74bfc751d116b876608ef75c13af2afe7b537; and the warning's drum fires once where the plan asks two beats: his next piece, a failing test first.
+  - the data's builder, 3:32 AM: the ride for row O3326, his four files of `tests/data` on 5403845b, each alone: 32 of 32. At 3:35 AM: he takes the data's half of row O3332 over his own tip 38b6dba3 (his pick), and asks a row for the names of the drum's two times.
+  - floor reader 2, 3:33 AM: the six rows of LOT RT in the three other windows on main's built page: each same as wide in 3 of 3; none closed.
+  - floor reader 4, 3:36 AM: LOT UH, 55 rows, a pick each: (a) 4; (b) 12; (c) 14; (d) 10; (e) 4; (f) 11; eight of the sixteen (a) and (b) are marked rows, the lead's; four hold a part NOT RUN on main.
+- PICK 1071: LOT UJ to floor reader 6: rides of four new heads (row O9's 34c83a2f, row O3332's 17e59606, row O2432's c510e027, row O3327's 183d56d6). Reason: a head handed in is STATED until a second seat rides it; no close before main holds it.
+- PICK 1072: the data's builder's next row is the data's half of row O3332, a failing test first, and beside it his four files on plain main. Reason: his rows that wait on nothing are all built; the bosses' builder's red waits on the pairing.
+- PICK 1073: LOT UK to floor reader 2: the three FAILs of row O2474 read to their cause; the page check of rows O2662 and O2663 in one run; row O1856's page scripts in the three other windows; row O3110 after a first clear; row O2619's door. Reason: each is the one line a close or an owner hangs on. His by-the-way (the first ride's caption on the finger windows) was measured by floor reader 3 at 1:32 AM: no new row.
+- PICK 1074: rows O3333, O3334 and O3335 reserved for rev 310 (the war horn before a lord; the drum fired once; the data's names of the drum's two times). The ledger and the store read first: no row names them.
+- PICK 1075: LOT UL to floor reader 4: the 39 STILL ASKED and 6 UNKNOWN of LOT UD, a pick each by the lead's pm268 (1), as in LOT UH.
+- THE CLOSES OF REV 309, MY PICK, sixteen: by the lead's word rows O1687, O1795, O1829, O1450, O2194, O1414, O2338; by his rule of the lots, kind (a), rows O1110, O2722, O154, O2851, O2789, O1254, O1958, O2375, O3077. Held back, though named as candidates before: rows O2003 (a look left), O2585 (ancestry alone), O2545 and O2540 to O2544 (the owner's half not read by me), O1856 (three windows left), O1802 (marked: the lead's), O3119, O2514, O2896, O3092, O1103, O695 (a line not run or not read by me). Reason: a row I am not sure of stays open.
+- NOT DONE: rev 309 (its chain is in the making); the mail to the lead with the lots' sums.
+
 ## 3:23 AM MT, Dec 12: lots UE, UF and UC back; lots UH and UI dealt; row O3332's red measured by its owner; picks 1066 to 1070; rev 309 NOT DONE
 
 - BACK since 3:16 AM (each saved whole under /tmp/o, STATED by its sender unless said):
