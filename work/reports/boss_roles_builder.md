@@ -101,6 +101,99 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3357, THE OWED TEST IS LAID: THE BOMBARDIER WALKS IN TO ITS BAND AFTER A FLIGHT THE WALL TURNED ABOUT AT A PROP; 0 HELD OF 156,288 RIDES ON ITS OWN MOVE; NO FAULT FOUND, NO CURE. THE LEAD'S RULINGS br210 TO br213. (9:36 AM MT, Dec 12, 2026)
+
+THE ROW: the keeper's O3357 (6:50 AM MT, Dec 12): "the Marksman and the Bombardier ride with own.round
+after a flight and may meet a turned round kept from it". My record of 8:11 AM owed one test that holds
+the count on the role's own move. The prober's yes to make it: 8:29 AM.
+
+THE TEST, 8cc8ea0e1e234942bfa2339902936c6e0dc3bee2: A
+tests/sim/boss/bombardier-walk-after-flight.test.ts, tests alone, no line of src or data. THE PLAN: game-plan/ENEMIES-bosses.md l.362 ("keeps 3 to 4 L away at Walk; when the rider comes
+within 2 L it waddles away at Run") and l.144 (`way_out_clear_L`: a prop may stand nearer the wall than a
+Bombardier is wide). THE GROUND, made from the plan's names, no number of the game typed: the land's
+Bombardier in its ring (the role's fixture), one long prop on the ring's wall, the body on the wall beside
+it, a rider standing still close behind it inside the wall, so that the body flees along the wall into
+the prop on the role's own move. When the body keeps a round the wall has turned about, and at some waits
+after, the rider leaves: laid at once at each place of a lattice in the ring, or riding there at his own
+speed. Held: (A) not idle; (B) the measure bites (a body that cannot stride is called held); (C) in every
+ride the Bombardier comes to the far end of its band from the rider and lies over the prop and outside
+the wall on no tick. 129 tests: 1 of the ground, and for each of the 16 Bombardiers of the data (8 lands,
+2 forms) and each hand 4.
+
+PICK, mine, marked in the file (ENEMIES-bosses.md l.362 names no time for the walk in): the rests of two
+whole rounds of the wall at Walk. A body that is held never comes; one that walks comes in less than one.
+PICK (rule 24, a choice of the test, not of the game): the lattice is thin in `npm test` (4 grounds, 2
+waits, 12 places a hand of a form; about 45 s the file) and wide with BOMBARDIER_WALK_WIDE=1 (80 grounds
+less those whose rider would stand outside the wall, 4 waits, 24 places; about 24 minutes). No test is
+skipped either way.
+
+MEASURED, each alone, niced, --fsModuleCache=false, no other vitest or tsc alive, 2,479 MB free before
+each:
+  tsc --noEmit: exit 0, 9:33:44 to 9:34:07 AM.
+  The file as `npm test` rides it: 129 passed of 129, 9:34:07 to 9:34:54 AM (44.83 s).
+  The file with BOMBARDIER_WALK_WIDE=1: 129 passed of 129, 9:09:40 to 9:33:13 AM. Over the 16 Bombardiers,
+    both hands, both leaves: 814 grounds with a turned round, 156,288 rides, 99,212 with a walk in, 67,702
+    of them begun on a round the wall had turned, 0 HELD. (One comment line was reworded after this ride;
+    the tsc and the thin ride above are on the committed bytes.)
+  tests/tools/picks.test.ts: 24 passed of 24, 9:35:55 to 9:35:58 AM; tests/tools/picks-unnamed.test.ts: 24 passed of 24, 9:35:58 to 9:36:00 AM.
+  THROWN AWAY, said plainly: the first wide ride, 8:41:47 to 9:07:29 AM, 1 failed of 129: the file's own
+    ground check (A): in some wide grounds the still rider stood outside the wall (6.177 from the ring's
+    middle against its 6). A fault of the test's ground, none of the game: such grounds are now left out
+    and (A) asks that some stand. Its 128 others passed, 0 held of 174,720.
+  THE RIDES OF THE WRITING (STATED, of scaffolding that stands in no commit): a rider who CHASES the body
+    brought a turned round in 1 of 16 land-forms only (Land 1's stronger form, at tick 34,133); leaning
+    chasers brought no more; a rider who stands STILL close behind brings one in 34 of 80 grounds (Land 1)
+    and 27 of 80 (its stronger form), mostly within 200 to 530 ticks, alike on both hands. So the test
+    stands on the still rider.
+
+WHAT THIS SAYS OF O3357: the 24 of 17,504 of my probe by the rule alone (STATED, record of 8:11 AM) are
+states the Bombardier's own move does not reach in these rides: on its own move, 0 held (MEASURED, held
+by the test from now). No cure. No fault of the game found. UNKNOWN still: a ride I did not think of;
+the Marksman's circling is held by no test of its own (0 of 31,248 by the rule, STATED). The row is the
+keeper's to close or keep.
+
+THE DATA SET: not moved. THE STORED RIDES: not moved (no line of src or data). WHAT A PLAYER SEES:
+nothing changes. No look owed.
+
+NOT RUN: the whole of tests/sim/boss (no line of src moves; my own rule asks it of a merge or a change of
+a role's src), the build, the whole `npm test`.
+
+THE LEAD'S RULINGS SINCE THE LAST ENTRY (his words kept short; each is his):
+  br210 (8:20 AM): 7658cbaa goes on the list of the ninth. The look of O3338: my pick stands, unseen until
+    a ride of Land 2 on a join. B322 RULED "ONCE, ON ITS KEY": where the map writes an entry key for a
+    line, the birth line of that id goes out: B322, B384, B447 (by enemySpawned), B403 (by ringLocked).
+    The other 14 senders by the order of O3318: the data's lines first, his head under mine, ONE sha.
+  br211 (8:25 AM), YES to my three picks: O1467: the mark of kind patch on the two caltrop patches
+    (marksman.ts l.834, runner.ts l.772), ONE head named MOVER, the failing test its own commit first, over
+    the head of the 14 senders; the stored rides made anew on the landing, not by me; the look is the
+    painter's. B668: stays with the scene, no sender of mine. O3263: NOTHING built until the painter of the
+    knight names a picture he cannot draw from the moments the beats already send.
+  br212 (8:33 AM): the lords' builder's scratch join of 955c029849de90dbad18fc4d772598aed80ee689 with
+    7658cbaa knots at three paths (src/data/MANIFEST.json, tests/tools/skips.list.ts,
+    work/reports/pipeline_builder.md). Mine to untie ONCE, for the ninth: once he says THE EIGHTH IS MAIN,
+    main is merged into my line on my seat, the prober's word first; MANIFEST.json never by hand but made
+    anew by its maker on the joined tree (the data's builder says how); skips.list.ts the rows of both, the
+    tools' builder says their order; pipeline_builder.md the lines of both, the data's builder says them.
+    Then the head named to the lords' builder, and one sha to the lead.
+  br213 (8:40 AM): the data's builder's cure of O3345 comes only under my ONE head: laid into my line
+    after main, the MANIFEST made anew once on the joined tree, and there the seven stored rides that name
+    those ids ridden (tests/lands/la7/rides 3, la8/rides 1, la3/rides 3): which move, the first unequal
+    step of each; none stored anew without the word of the owner of its file.
+  THE DATA'S BUILDER (9:09 AM): his head for mine is 4dd8f2e16d65e230d3226d93bdd50930261f02dc
+    (agent/pipeline_builder-o3345-entry-once). It turns B322, B403 and the first card of B447 to bossBeat
+    on their keys (three senders mine to add: enemy_la3_drowned_bell_captain|B447,
+    enemy_la7_hollow_herald|B322, enemy_la8_treasury_chariot|B403); B384 is HELD with the lead. Red on it
+    by his word: tests/sound/owed.test.ts l.344 (26 lines by name), tests/data/once-on-entry-key.test.ts
+    l.79, tests/sound/pairing.test.ts l.27 and l.37. NOT FETCHED by me: nothing before the lead's THE
+    EIGHTH IS MAIN and the prober's line.
+
+SLIPS OF MINE: (1) a mail to the prober was stamped "8:31 AM" with no clock read; the clock stood at
+8:28. (2) A scratch file tests/sim/boss/zz-o3357-look.test.ts was laid and taken out by its whole path,
+never ridden, on no line of the prober's; from now no scratch file is laid in the tree without his line.
+(3) The file's first ride ran 3 min 26 s (8:29:14 to 8:32:40 AM) against the two minutes I had named.
+
+DISK: 2,478 MB free at this writing.
+
 ## J2: O3338, "OTHER GUARDS HOLD OFF": WHILE THE WOLFMOTHER'S BROKEN HUNT COUNT RUNS, HER GUARDS BEGIN NO ATTACK. O1407: A STALE COMMENT MENDED. O3357 COUNTED, NO CURE. (8:11 AM MT, Dec 12, 2026)
 
 THE ROW: the keeper's O3338, brought by the signs' builder (SIGNS A, cards_chests_builder; his mail of
