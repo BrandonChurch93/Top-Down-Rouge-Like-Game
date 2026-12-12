@@ -1,3 +1,75 @@
+## Dec 12, 2026, 3:33 AM MT: ROW O3202: settle-held's COIN CLAUSE HELD AT EVERY ROW OF THE VIEW: ddc2d9be. THE TEST STOOD ON THE STORED ROW; NO FAULT OF THE GAME. ONE TEST FILE; NO src, NO STORED RIDE, NO MANIFEST MOVED
+
+THE HEAD: ddc2d9be0b94ad1ba01c1ec606eacf83512b4434, branch agent/field-o3202-settle-row, TWO commits over
+main e6621f0fdf6f2c4562263d43346b18fddb1ead77, ONE path, tests/sim/field/settle-held.test.ts (a file of
+mine): (1) the failing test, 43aa1968fb1f403b614b5904f3f3b3c6a0c50536 (tree d4003f1c, +16 -14), its own
+commit by the prober's word; (2) the mend, ddc2d9be (tree d35b9683e2f85c0a35dffd197b132c74abaceb92, +30 -3;
+over main +42 -13). Not on this record's stack: made in the third tree /tmp/rf-main by the prober's road.
+Pushed on the prober's GO at 3:33:17 AM, read back at origin 3:33:17 AM (main e6621f0f).
+Taken by rule 24 (6), by my own pick: the next open row of my unit in the keeper's list (rev 305). A PLAYER
+SEES NOTHING: no file of the game is touched. MANIFEST not moved; no stored ride moved.
+
+### THE ROW
+O3202: tests/sim/field/settle-held.test.ts l.250, green at the stored row of the view (field_zoom_start),
+red where the row is turned to 0.67; found by floor reader 5, the same on main by the Land 8 builder's run;
+the cause not read.
+
+### THE CAUSE (MEASURED by a probe, removed; and held by the mended test)
+The clause is "a coin on the ground is told once, where it lay, on its own line, with the gold credited for
+it" (the exact rules F4, F5). Its fixture is the plan's gold fixture (game-plan/model/check_build_output.txt
+l.7: land 4, a rank 2 gold upgrade). The hand asks the coin at a corner of the window, (-view.w, view.h),
+and where that corner is hangs on the view. On land 4 with the fixture's seed a rock (a medium prop, a
+circle) stands by the corner of the closest window: at 0.67 the place asked lies 0.25 L from its edge, nearer
+than a coin may lie, and field.place lays the coin at the nearest free place (solids.ts, freePlace), 0.58 L
+from the rock. At 0.75, 0.83 and 1.00 the corner is clear of it and the coin lies where asked; on land 1 it
+lies where asked at every row. The event tells where the coin LAY (its pos = the coin's own pos, once, the
+amount the gold credited), which is what the plan asks. NO FAULT OF THE GAME: the test stood on the stored
+row by asking the tell at the place the hand named. A coin moved off a rock at its laying is the field's own
+law (the enemies' builder's law of freePlace is not touched).
+
+### THE MEND
+- The clause rides once at each row of field_zoom_start_choices, the start giving the row
+  (RunStart.fieldZoomStart), and asks first that the view stands at that row.
+- It reads the coin's place off the field before the Clear (one coin lies) and asks the tell THERE.
+- Where the coin was moved it asks that a rock stands near the place asked (solidsNear at a cell's side) and
+  that the coin lies farther from it than the place asked: a coin moved for no rock is red.
+- A last test, the bed: every row was ridden, and at one at least the coin lay at the very place asked (so
+  the clause cannot pass by the moved branch alone).
+No number is typed: the rows, the coin, the factor and the cell's side are read from the data.
+
+### MEASURED (each ride alone, niced, nothing beside; /tmp/rf-main on e6621f0f, 20 sparse lines md5
+32d5d63cf6ce5b713816b124fe7d9fc7; --fsModuleCache=false; the one file)
+| form | row | exit | tests |
+|---|---|---|---|
+| main's file | stored 0.75 | 0 | 16 passed |
+| main's file | 0.67 on disk | 1 | 15 passed, 1 failed, l.250 |
+| the failing test (43aa1968's bytes) | stored | 1 | 18 passed, 1 failed, l.251 (the row 0.67's test) |
+| the mend (ddc2d9be's bytes) | stored | 0 | 20 passed |
+| the mend | 0.67 on disk | 0 | 20 passed |
+| the mend | 0.83 on disk | 0 | 20 passed |
+| the mend | 1.00 on disk | 0 | 20 passed |
+The row laid back by git restore; settings.json hash ddd3431b = HEAD's. Scoped tsc of the file (302 files):
+exit 0 on both forms. The rides were of the worktree's bytes before the commits; the committed blobs are the
+same bytes (md5 a13e24dc and 5c9c12d2).
+
+### NOT RUN
+npm test whole, npm run build, the whole tsc (VOID on the narrow lines of /tmp/rf-main, the prober's ruling
+of 3:25 AM), any other file. No ride on the commit after it was made (the bytes are the ridden ones).
+
+### UNKNOWN
+Whether another land's fixture or another seed lays a rock at the asked corner at another row: the mended
+clause holds either way.
+
+### PICKS
+None of the game. Of the test, with the reason of each: the reach of the rock's search is a cell's side
+(cellSide: one solid stands in each cell, and a cell is wider than a coin's radius and the way's clearance,
+within which freePlace looks); the bed asks one row unmoved and not a count, since which rows are moved
+hangs on the land's map and not on a setting.
+
+### THE SPARSE LINE
+/tmp/rf-main gained one line on the prober's yes (3:29 AM): /game-plan/model/check_build_output.txt (the
+file's helper reads it; blob 5d6596b1, local, no fetch). 20 lines, md5 32d5d63cf6ce5b713816b124fe7d9fc7.
+
 ## Dec 12, 2026, 3:26 AM MT: ROW O9: THE FIELD'S CLAUSES AT EVERY TICK OF THE WHOLE FIRST LEVEL OF EVERY LAND, AT THE VIEW A PLAYER HAS: 34c83a2f. TESTS ALONE (NINE NEW FILES); NO src, NO STORED RIDE, NO MANIFEST MOVED
 
 THE HEAD: 34c83a2ff223b768ff7045194ce13d0c109adb67, branch agent/field-lands-whole-level, parent main
