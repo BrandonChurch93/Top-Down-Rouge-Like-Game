@@ -16,6 +16,59 @@ frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md
 - `src/data/MANIFEST.json`: MOVED ON THIS HEAD BY THE MERGES OF THE DATA'S LINE, by no commit of mine; MEASURED: the file is byte for byte bb6ccb08's (sha256 begins ccb835e688a6b04a; main's begins f5ca914022190707).
 - PICKS: none of the game. Of the build (rule 24): the test now holds the frame's deed for my lords' cards, by the lead's word; to undo, the mend of 7:53 (`f9540d41`) is the file with the frame left free. No number of the game is typed.
 
+## LOT LB, A LENT LOT OF THE ENEMIES' BUILDER, A MEASURE AND NO SRC: the elite Boar Raider's tells, strikes and touches counted on the real loop of the first Ride's level, each miss read to its cause (Dec 11, 2026, 8:22 PM MT, clock read now)
+
+This entry stands below the entry of Dec 10 and not on top, by purpose: the head it lies on holds this file
+as main holds it, and my entry of row O3161 (2f6dd86c) is laid on top there; two entries at one place would
+knot the join. It is the newest entry of this file on this head.
+
+- WHERE EVERY RESULT BELOW STANDS: ON `60c9dc4c9277c67eebe060bb33afae319d6e6e4c` (the enemies' builder's
+  `agent/enemies-filebody`, with his chase that ends at touch of O969) and my one commit over it, branch
+  `agent/sample-mapper-lb-elite-touch`; 623 BEHIND MAIN; ON MY LIST OF 13 LINES, md5
+  `ae2aea16938565e39e6cd4ba14efba34`. It says nothing for main `c8fa7029` by itself. No join by me.
+- ORDER, STATED: the keeper's LOT LB (8:05 PM); the prober's yes (8:07 PM); named to the lead (sm138).
+- THE FILE, new, the only file of the lot beside this entry: `tests/sim/enemies/elite-boar-strikes-read.test.ts`.
+  No file of src and no standing test is edited. It rides the real loop (createSim over buildModules) of the
+  first level at two views (the data's own `field_zoom_start`, read by name, and the bed's view of one), with
+  three of the integration bed's riders (who steers, who fights, who stands) and two of the bed's seeds
+  (20261202, 20261203): 12 rides, each its own test with the driver's named limit of a ride, every loop
+  bound, no number of the game typed, no ride stored, nothing written (no fs in the file, in bed.ts or in
+  driver.ts, read before the run). What it HOLDS are books and no figure: an elite of the name came; the cuts
+  that went live are those that landed and those that missed; no miss and no tick of touch is unread; his
+  hits by touch are the ticks read as a hit; his hits by his marks are no fewer than the cuts that landed.
+- MEASURED, the file alone, niced, GIT_NO_LAZY_FETCH=1 exported in the shell of the test: 13 passed of 13,
+  exit 0, 199 s (a first run before the two columns of range: 13 of 13, exit 0, 198 s, the same figures).
+- MEASURED, `tsc --noEmit` once, alone, under the flag: exit 0, no line.
+- MEASURED, AT THE DATA'S VIEW (0.75), 6 rides: tells 21, strikes 20. Cuts that went live 20: landed 5 (all
+  five the second cut), missed 15: the fan was on the knight's hurt circle on a live tick and his safety
+  after a hit stood on every such tick, the hit before it the elite's OWN in 13 (first cut 9, second 4),
+  another body's in 2 (first cut); left the fan 0; laid wide 0; unread 0. One cut never went live (he was
+  felled in its tell). Ticks of touch 2,319: a hit 71; his touch off through his strike 96; his touch on and
+  a timer of the rider standing after his own hit 2,013, after another body's 139; unread 0. He came onto
+  the hurt circle 14 times, 12 of them with a hit of his touch. Hits on the knight: touch 71, Raking Pair 5.
+- MEASURED, AT THE VIEW OF ONE (1.00), 6 rides: tells 22, strikes 19. Cuts that went live 19: landed 7
+  (first cut 2, second 5), missed 12, ALL under the safety after his own hit (first cut 9, second 3); left
+  0; wide 0; unread 0. Three cuts never went live (felled in the tell). Ticks of touch 2,333: a hit 75; off
+  through his strike 90; a timer standing after his own hit 2,127, after another body's 41; unread 0. He
+  came onto the hurt circle 13 times, 12 with a hit of his touch. Hits: touch 75, Raking Pair 7.
+- MEASURED, BY THE KNIGHT: the knight who steers (4 rides, both seeds, both views) is never reached: 0 ticks
+  within the range of his first card, 0 tells, 0 touches, from his coming at tick 10,800 to tick 18,000; the
+  nearest the two centres came is 1.701 and 3.369 at 0.75, 4.790 and 2.920 at 1.00. All 43 tells, 39 strikes
+  and 4,652 ticks of touch are on the knight who fights and the knight who stands (8 rides).
+- THE FINDING, in one line, STATED from the figures above: no cut of his missed because the knight left the
+  fan or because the fan was laid off him; 25 of the 27 misses fell inside the safety that his OWN touch had
+  just given the knight (he stands on the knight since the chase ends at touch, his touch lands first, and
+  the cut that follows is turned away); of 4,652 ticks of touch 146 are a hit. Whether that is the wish of
+  the plan is not mine to say: the finding goes to the enemies' builder; a cure in index.ts is his, one in
+  src/sim/enemies/elites/ the elites' builder's. I cure nothing.
+- NOT RUN: the whole `npm test`; any other test file on this head but `elite-boar-reach.test.ts` (alone,
+  before I wrote, 5 passed, 91 s); `tools/plan-values.mjs --check`; any build; the browser; any ride on main
+  or on a join; other seeds, other levels, other elites.
+- UNKNOWN: what the same counts read on main or after the join; a moving knight who is caught otherwise than
+  by steering at the nearest body.
+- BLOBS, by the prober's road alone (ids on stdin of the fetch, the flag exported): 95 held, 0 missing, pack
+  `pack-51883c22821515975c1aba71bd61db8f4fa6217e` with its .promisor. Nothing written into the store by hand.
+
 ## THE KNOT WITH THE LORDS' BUILDER'S O397, MENDED IN MY TEST: the by-name test holds the four hands' own and leaves the frame free; two heads move, each by a test alone (Dec 10, 2026, 7:54 AM MT, clock read)
 
 - THE KNOT, STATED by the pipeline builder (7:46 AM) and then MEASURED by me: over the lords' builder's `agent/lords-nine` `5acc37a85a9dd0f1d921f25cf3ced0c214b22c39` (O397), which turns the frame to the name too (`cards.ts` `timesOf` asks `open_s` by name and reads no raw words of a Recovery; `numbers.ts` `lordKit` asks the five numbers of the two shared cards by name), `tests/sim/boss/lords/late-lords-by-name.test.ts` was red: as pushed on `76e2b79d`, 2 failed of 6 ("expected [ ...(160) ] to deeply equal [ ...(143) ]"; "expected [] to deeply equal [ 'Recovery' ]"); as on my LISTED head `ad939708`, 1 failed of 3 (the first of the two). The fault was my test's: it held what the frame does, and the frame is not these hands'.
