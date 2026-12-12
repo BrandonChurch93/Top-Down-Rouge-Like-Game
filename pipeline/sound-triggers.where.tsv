@@ -190,6 +190,8 @@ hand	B219	Avalanche Ettin (LA5): twin-voice frost roar	attackBeat	enemy_la5_aval
 hand	B219	Avalanche Ettin (LA5): twin-voice frost roar	bossBeat	enemy_la5_avalanche_ettin|B219
 hand	B246	Giant Glacial Ram (LA5): Heavy cloven-hoof stomp	attackBeat	enemy_la5_giant_glacial_ram|Wall Breaker|tell
 hand	B246	Giant Glacial Ram (LA5): Heavy cloven-hoof stomp	bossBeat	enemy_la5_giant_glacial_ram|B246
+hand	B275	Giant Iron Juggernaut (LA6): Heavy iron-greave stomp	attackBeat	enemy_la6_giant_iron_juggernaut|Wall Breaker|tell
+hand	B275	Giant Iron Juggernaut (LA6): Heavy iron-greave stomp	bossBeat	enemy_la6_giant_iron_juggernaut|B275
 hand	B281	Briar Boggart (LA7): boggart_moss_tear	attackBeat	enemy_la7_briar_boggart|Breaker Charge|tell
 hand	B281	Briar Boggart (LA7): boggart_moss_tear	bossBeat	enemy_la7_briar_boggart|B281
 hand	B283	Briar Boggart (LA7): stone_plant_thud	attackBeat	enemy_la7_briar_boggart|Overhead Smash|strike

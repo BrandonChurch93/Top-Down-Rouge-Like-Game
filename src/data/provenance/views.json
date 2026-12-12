@@ -7610,8 +7610,8 @@
   },
   "cueNumbers": {
     "counts": {
-      "cues": 25,
-      "numbers": 26
+      "cues": 26,
+      "numbers": 27
     },
     "cues": {
       "B007": {
@@ -7775,6 +7775,26 @@
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
               "line": 9
+            }
+          }
+        }
+      },
+      "B275": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 587,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\bHeavy iron-greave stomp at entry key (\\d+)/",
+            "line": 1671,
+            "lines": [
+              1671
+            ],
+            "read": "entry_map/\\bHeavy iron-greave stomp at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 28
             }
           }
         }

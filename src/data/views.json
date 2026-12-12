@@ -5002,6 +5002,14 @@
           "entryKey": 2
         }
       },
+      "B275": {
+        "cue": "B275",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Iron Juggernaut (LA6): Heavy iron-greave stomp",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
       "B292": {
         "cue": "B292",
         "file": "game-plan/sound/cues.tsv",
@@ -5162,7 +5170,8 @@
       "B071",
       "B563",
       "B122",
-      "B246"
+      "B246",
+      "B275"
     ]
   },
   "dropChances": {

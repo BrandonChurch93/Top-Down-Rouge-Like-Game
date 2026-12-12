@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 161,
+      "bossBeat": 162,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2196,
+    "lines": 2197,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -2547,6 +2547,10 @@
       {
         "key": "enemy_la6_giant_iron_juggernaut|Wall Breaker|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la6_giant_iron_juggernaut|B275",
+        "trigger": "bossBeat"
       }
     ],
     "B276": [
