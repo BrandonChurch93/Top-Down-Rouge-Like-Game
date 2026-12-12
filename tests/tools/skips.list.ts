@@ -803,7 +803,4 @@ export const KEPT = [
   { file: 'tests/world/marks/field.test.ts', how: 'it.skipIf', name: 'the part and its unit are part.json\\\'s', owner: 'marks_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/marks/field.test.ts', how: 'it.skipIf', name: 'the pack `common` holds every frame, and its part\\\'s unit is the setting\\\'s', owner: 'marks_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/marks/ice-judge.test.ts', how: 'describe.skipIf', name: 'test (a), held against free: the held pack hides no patch of the mark that the free pack shows', owner: 'marks_painter', lifts: 'UNKNOWN' },
-  { file: 'tests/world/rider/double-turn.test.ts', how: 'ctx.skip', name: 'if (given(step(model, state)) === undefined) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
-  { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if ((item.flags & bit) === 0) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
-  { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if (item.endAt === undefined) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
 ];
