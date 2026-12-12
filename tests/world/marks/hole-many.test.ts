@@ -57,6 +57,12 @@
 //   a corner of a triangle so sharp that it would is moved out by `most` along the line that halves it, and
 //   the sides that meet there lie out by less than `lap` at that end (by `lap` at their other end, where that
 //   corner is not sharp too). Gives the place and the two scales to lay it with; the turn stays."
+//   cut: "One unit shape less what `cutter` takes, laid through `whole`. A shape this file has no cut for (the
+//   marks lay none) is laid whole: more than hurts, never less." The header: "a round piece (a disc, half a
+//   disc, a ring, a sector) is parted by angle about its own middle into slices ... what is not true is the
+//   round rim of a met slice alone, which lies off its circle by no more than `tol`". The contract's unit
+//   shapes: "disc: a round of radius 1. annulus: outer radius 1, `p0` its inner share. sector: outer radius 1
+//   towards angle 0, `p0` its half angle in radians, `p1` its inner share."
 //   holeOf: "The hole of an item, or null where it has none that cuts: no word, a hole with no length or no
 //   width ..., or numbers that are no numbers". Hole: "its middle, the way of its length, half its length and
 //   half its width"; the contract's hole: `size` half its width, `size2` half its length, `angle` its way.
@@ -66,7 +72,7 @@
 // the square asked, and LEAST, an area under which a piece is nothing; the place, the sizes and the turn of
 // the triangle and the box of row 2 (AT), and HAIR, the digits a sum of areas is held to.
 import { describe, expect, it } from 'vitest';
-import { allOf, area, away, bandsOf, boxHole, cutParts, cutSink, cutting, holeOf, keepOf, lapped, lessOf, minus, partIn, side, sideLines, type Cutter, type Hole, type Poly } from '../../../src/world/marks/hole';
+import { allOf, area, away, bandsOf, boxHole, cutParts, cutSink, cutting, holedSink, holeOf, keepOf, lapped, lessOf, minus, partIn, side, sideLines, type Cutter, type Hole, type Poly } from '../../../src/world/marks/hole';
 import type { Card, Lay } from '../../../src/world/marks/shapes';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 
@@ -1291,5 +1297,123 @@ describe('row 15 of the sweep of hole.ts: a straight piece laid over its neighbo
   it('a triangle of no height or no width is laid as it came', () => {
     expect(lapped('tri', PX, PY, 0, 1, 0.7, 0.01, 0.03)).toEqual([PX, PY, 0, 1]);
     expect(lapped('tri', PX, PY, 1, 0, 0.7, 0.01, 0.03)).toEqual([PX, PY, 1, 0]);
+  });
+});
+
+describe('row 16 of the sweep of hole.ts: each round unit shape cut, by its own name', () => {
+  /** The test's own round piece, and what cuts it: all of the ground from `c` to the right of its middle on. */
+  const X = 3;
+  const Y = -2;
+  const R = 2;
+  const TOL = 0.002;
+  const taking = (c: number): Cutter => lessOf([[-1, 0, -(X + c)]]);
+  /** The ground of a circle of radius `r` beyond a straight line `c` from its middle. */
+  const beyondLine = (r: number, c: number): number => r * r * Math.acos(c / r) - c * Math.sqrt(r * r - c * c);
+  type Piece = NonNullable<ReturnType<typeof cutParts>>[number];
+  const groundOf = (pieces: readonly Piece[]): number => pieces.reduce((sum, q) => {
+    if (q.shape === 'tri') return sum + Math.abs(q.sx * q.sy) / 2;
+    if (q.shape === 'box') return sum + Math.abs(q.sx * q.sy);
+    if (q.shape === 'sector') return sum + Math.abs(q.sx * q.sy) * q.p0! * (1 - q.p1! * q.p1!);
+    throw new Error(`a piece of a cut that is no triangle, no box and no sector: ${q.shape}`);
+  }, 0);
+  /** The laid ground is the true one, less no more than the rim of the met slices may lie off the circle. */
+  const holdsGround = (pieces: readonly Piece[] | null, truly: number, inner = false): void => {
+    expect(pieces).not.toBeNull();
+    const got = groundOf(pieces!);
+    // And where it has an inner side, more by no more than that side, laid straight, may lie off the inner circle.
+    expect(got).toBeLessThan(truly + (inner ? TOL * R * Math.PI : 1e-9));
+    expect(got).toBeGreaterThan(truly - TOL * R * Math.PI);
+  };
+
+  it('a disc, and the big disc: the whole round less what is taken', () => {
+    const truly = Math.PI * R * R - beyondLine(R, R / 2);
+    for (const rot of [0, 0.7]) {
+      const disc = cutParts(taking(R / 2), TOL, 'disc', X, Y, R, R, rot);
+      holdsGround(disc, truly);
+      expect(cutParts(taking(R / 2), TOL, 'discBig', X, Y, R, R, rot)).toEqual(disc);
+    }
+  });
+
+  it('half a disc: the half towards its own way, less what is taken; and not met where it points away', () => {
+    holdsGround(cutParts(taking(R / 2), TOL, 'half', X, Y, R, R, 0), (Math.PI * R * R) / 2 - beyondLine(R, R / 2));
+    expect(cutParts(taking(R / 2), TOL, 'half', X, Y, R, R, Math.PI)).toBeNull();
+    // Turned a quarter: the upper half, of which the line takes half of what it takes of the whole.
+    holdsGround(cutParts(taking(R / 2), TOL, 'half', X, Y, R, R, Math.PI / 2), (Math.PI * R * R) / 2 - beyondLine(R, R / 2) / 2);
+    expect(cutParts(taking(R / 2), TOL, 'half', X, Y, R, R, 0)).toEqual(cutParts(taking(R / 2), TOL, 'sector', X, Y, R, R, 0, Math.PI / 2, 0));
+  });
+
+  it('a ring: its inner share is left out; a share under nothing is none, one over the whole is the whole', () => {
+    const ring = cutParts(taking(R * 0.75), TOL, 'annulus', X, Y, R, R, 0.7, 0.5);
+    holdsGround(ring, Math.PI * (R * R - (R / 2) * (R / 2)) - beyondLine(R, R * 0.75), true);
+    const disc = cutParts(taking(R * 0.75), TOL, 'disc', X, Y, R, R, 0.7);
+    expect(cutParts(taking(R * 0.75), TOL, 'annulus', X, Y, R, R, 0.7, 0)).toEqual(disc);
+    expect(cutParts(taking(R * 0.75), TOL, 'annulus', X, Y, R, R, 0.7, -0.5)).toEqual(disc);
+    expect(cutParts(taking(R * 0.75), TOL, 'annulus', X, Y, R, R, 0.7)).toEqual(disc);
+    const none = cutParts(taking(R * 0.75), TOL, 'annulus', X, Y, R, R, 0.7, 1);
+    expect(cutParts(taking(R * 0.75), TOL, 'annulus', X, Y, R, R, 0.7, 1.5)).toEqual(none);
+    if (none) expect(groundOf(none)).toBeLessThan(1e-9);
+  });
+
+  it('a sector: towards its own way, its half angle to each side, its inner share left out', () => {
+    // A quarter of the round to each side of its way is half a disc; with an inner share, half a ring.
+    const half = cutParts(taking(R * 0.75), TOL, 'sector', X, Y, R, R, 0, Math.PI / 2, 0.5);
+    holdsGround(half, (Math.PI * (R * R - (R / 2) * (R / 2))) / 2 - beyondLine(R, R * 0.75), true);
+    // A half angle of half a turn and more is the whole ring; of nothing and less, no piece that can be met.
+    const ring = cutParts(taking(R * 0.75), TOL, 'annulus', X, Y, R, R, 0.7, 0.5);
+    expect(cutParts(taking(R * 0.75), TOL, 'sector', X, Y, R, R, 0.7, Math.PI, 0.5)).toEqual(ring);
+    expect(cutParts(taking(R * 0.75), TOL, 'sector', X, Y, R, R, 0.7, 4, 0.5)).toEqual(ring);
+    expect(cutParts(taking(R * 0.75), TOL, 'sector', X, Y, R, R, 0, 0, 0.5)).toBeNull();
+    expect(cutParts(taking(R * 0.75), TOL, 'sector', X, Y, R, R, 0, -1, 0.5)).toBeNull();
+    // Its inner share: under nothing is none, over the whole is the whole, left unsaid is none.
+    const full = cutParts(taking(R * 0.75), TOL, 'sector', X, Y, R, R, 0, 0.6, 0);
+    // The line crosses both its sides inside the round: what is left is the triangle from its middle to the line.
+    holdsGround(full, R * 0.75 * R * 0.75 * Math.tan(0.6));
+    expect(cutParts(taking(R * 0.75), TOL, 'sector', X, Y, R, R, 0, 0.6, -0.2)).toEqual(full);
+    expect(cutParts(taking(R * 0.75), TOL, 'sector', X, Y, R, R, 0, 0.6)).toEqual(full);
+    expect(cutParts(taking(R * 0.75), TOL, 'sector', X, Y, R, R, 0, 0.6, 1.7)).toEqual(cutParts(taking(R * 0.75), TOL, 'sector', X, Y, R, R, 0, 0.6, 1));
+    // A narrow sector that points away is not met.
+    expect(cutParts(taking(R * 0.75), TOL, 'sector', X, Y, R, R, Math.PI, 0.6, 0)).toBeNull();
+  });
+
+  it('a shape this file has no cut for is not cut, and is laid whole through a sink that cuts', () => {
+    const calls: unknown[][] = [];
+    const sink = { add: (...words: unknown[]) => { calls.push(words); }, picture: () => undefined } as unknown as WorldSink;
+    const cut = cutSink(sink, taking(-10), TOL, 0.02, 0.05, 0.5);
+    for (const shape of ['edge', 'edgeThin', 'dash', 'arena', 'diamond', 'tile0', 'd3', 'fade'] as const) {
+      expect(cutParts(taking(-10), TOL, shape, X, Y, R, R, 0.7), shape).toBeNull();
+      calls.length = 0;
+      cut.add(shape, X, Y, R, R * 0.5, 0.7, 0xabcdef, 1, 0.25, 0.75);
+      expect(calls, shape).toEqual([[shape, X, Y, R, R * 0.5, 0.7, 0xabcdef, 1, 0.25, 0.75]]);
+    }
+  });
+
+  it('the lengths left unsaid are none: no lap, no most a corner may move, no bar; and a hole\'s sink is the sink that cuts by the hole\'s four sides', () => {
+    const c = taking(0.5);
+    expect(cutParts(c, TOL, 'box', X, Y, 4, 0.2, 0.3)).toEqual(cutParts(c, TOL, 'box', X, Y, 4, 0.2, 0.3, 0, 0, 0, 0, 0));
+    expect(cutParts(c, TOL, 'box', X, Y, 4, 0.2, 0.3, 0, 0, 0.02)).toEqual(cutParts(c, TOL, 'box', X, Y, 4, 0.2, 0.3, 0, 0, 0.02, 0, 0));
+    expect(cutParts(c, TOL, 'box', X, Y, 4, 0.2, 0.3, 0, 0, 0.02, 0.05)).toEqual(cutParts(c, TOL, 'box', X, Y, 4, 0.2, 0.3, 0, 0, 0.02, 0.05, 0));
+    expect(cutParts(c, TOL, 'box', X, Y, 4, 0.2, 0.3, 0, 0, 0.02, 0.05)).not.toEqual(cutParts(c, TOL, 'box', X, Y, 4, 0.2, 0.3, 0, 0, 0.02, 0.05, 0.5));
+    expect(cutParts(c, TOL, 'tri', X, Y, 4, 2, 0.3, 0, 0, 0.02, 0.05)).not.toEqual(cutParts(c, TOL, 'tri', X, Y, 4, 2, 0.3, 0, 0, 0.02, 0));
+    const hole: Hole = { x: X + 1, y: Y, ux: Math.cos(0.4), uy: Math.sin(0.4), half: 3, wide: 0.3 };
+    const laidBy = (make: (sink: WorldSink) => WorldSink): unknown[][] => {
+      const calls: unknown[][] = [];
+      const sink = { add: (...words: unknown[]) => { calls.push(words); }, picture: () => undefined } as unknown as WorldSink;
+      const through = make(sink);
+      through.add('box', X, Y, 4, 0.2, 0.3, 0xabcdef, 1);
+      through.add('tri', X, Y, 4, 2, 0.3, 0xabcdef, 1);
+      through.add('disc', X, Y, R, R, 0.3, 0xabcdef, 1);
+      return calls;
+    };
+    const sides: [number, number, number][] = [
+      [-hole.uy, hole.ux, -hole.uy * hole.x + hole.ux * hole.y + hole.wide],
+      [hole.uy, -hole.ux, hole.uy * hole.x - hole.ux * hole.y + hole.wide],
+      [hole.ux, hole.uy, hole.ux * hole.x + hole.uy * hole.y + hole.half],
+      [-hole.ux, -hole.uy, -hole.ux * hole.x - hole.uy * hole.y + hole.half],
+    ];
+    const plain = laidBy((sink) => holedSink(sink, hole, TOL));
+    expect(plain.length).toBeGreaterThan(3);
+    expect(plain).toEqual(laidBy((sink) => cutSink(sink, lessOf(sides), TOL, 0, 0, 0)));
+    expect(laidBy((sink) => holedSink(sink, hole, TOL, 0.02, 0.05, 0.5))).toEqual(laidBy((sink) => cutSink(sink, lessOf(sides), TOL, 0.02, 0.05, 0.5)));
+    expect(laidBy((sink) => holedSink(sink, hole, TOL, 0.02, 0.05, 0.5))).not.toEqual(plain);
   });
 });
