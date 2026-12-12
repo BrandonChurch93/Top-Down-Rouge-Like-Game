@@ -3,6 +3,539 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CA: THE ENEMIES' BUILDER'S ASK (the lead's en75 (3)): THE BED'S KITER THROUGH LAND 2 IN MANY RIDES, ON HIS HEAD 60c9dc4c AND ON MAIN 567ee9a4'S SRC (Dec 11, 2026, 10:24 PM MT)
+
+The enemies' builder's mail of 8:06 PM MT Dec 11, by the lead's en75 (3) of 8:02 PM ("ask the riders builder
+direct to ride the kiter through Land 2 in his many rides on your head and on mains src and to set both beside
+the bands of his tables"): for each level of Land 2 the kiter on (a) his handed head
+60c9dc4c9277c67eebe060bb33afae319d6e6e4c and on (b) main 567ee9a466656a93f6da0c69238ac5473a6f54e5: how many
+rides, how many end by a Clear, the spread of kills and hands, and where each stands against the bands of my
+tables. His own STATED figures were one ride a level on the bed's first seed.
+
+### 1. The answer in short (all MEASURED, 320 rides, 8:27:32 to 10:21:23 PM MT, exit 0 in all eight parts, 0 rides threw)
+
+- THE KITER DOES NOT TELL HIS MOVERS FROM CHANCE. On the same 80 pairs of level and seed at a view of 1: Clear
+  on (a) 9 of 80, on (b) 13 of 80; (b) Clear where (a) is not in 6 pairs, (a) Clear where (b) is not in 2
+  (sign test, two sides: 0.289); (a) kills more in 37 pairs, (b) in 36, alike in 7 (1.000). At the data's view
+  (0.75): Clear 10 of 80 against 12 of 80; 4 pairs against 2 (0.688); kills 40 against 33, alike 7 (0.483).
+- THE WHOLE GAP OF HIS ONE RIDE A LEVEL IS THE BED'S FIRST SEED. At a view of 1 on seed 20261202: Clear on (a)
+  4 of 10 levels, on (b) 7 of 10. On seeds 0 to 6: (a) 5 of 70, (b) 6 of 70; the kills of all 70 rides summed
+  are 49,098 on (a) and 44,073 on (b). At the data's view the bed's seed gives 4 of 10 on both.
+- HIS FOURTEEN STATED FIGURES ARE RIDDEN AT A VIEW OF 1, NOT AT 0.75 AS HIS MAIL SAYS. At ZOOM_NONE by name (as
+  tests/lands/la2/ride.ts startOf rides) all fourteen come out to the digit on my seat (LA2.1, 2, 3, 5, 6, 7, 9
+  on both srcs: steps, end, kills, hands). With no fieldZoomStart in the start (the data's field_zoom_start,
+  0.75, read from the data: 0.75) the same seed on LA2.1 gives (a) 72,000 none 10 / 0 and (b) 65,199 clear
+  1,112 / 5. Both views are ridden and each table names its own.
+- THE KITER IS NO RIDER THAT ENDS LAND 2, ON MAIN EITHER. Of 160 rides on (b), 25 end by a Clear; of 160 on
+  (a), 19. He is kept alive and cannot die: a ride with no Clear is a ride that stood at the cap of twice the
+  level's length. LA2.4, LA2.8 and LA2.10 are cleared by none of their 32 rides each, on either src at either
+  view.
+  Where the rides with no end stood (section 4): the most stand in the level's first fight with no fight won
+  (37 of 71 on (a) and 37 of 67 on (b) at a view of 1), the wave clock held at the fight's minute.
+- THE TWO LEVELS WHOSE KITER TESTS ARE RED ON HIS HEAD. LA2.1 at a view of 1: (a) 0 of 8 Clear, (b) 3 of 8
+  (seeds 0, 3 and the bed's); on (b) five of eight rides stand in the first fight too. LA2.7: (a) 0 of 8,
+  (b) 1 of 8 (the bed's seed alone). The two tests ride the one seed on which main's kiter happens to come
+  through; on main's own other seven seeds the same test would not have its ride either, 5 of 7 times on
+  LA2.1 and 7 of 7 on LA2.7. That is a word about the tests' ride (one seed of a rider who clears a level in
+  one ride of six), not about a mover. I change nothing of tests/lands/la2: it is not my folder.
+
+### 2. What was ridden, and on what
+
+- THE TWO SRCS. (a) src of 60c9dc4c: a hard-linked copy of my worktree (/tmp/t87/a) with his 33 changed files
+  of src written from their blobs (18 fetched by id in ONE fetch under GIT_NO_LAZY_FETCH=1, df 2,045 to 2,044);
+  proved by `git hash-object` of every file against `git ls-tree -r 60c9dc4c -- src`: 5,348 files, 0 differ,
+  5,348 on disk. (b) my worktree at c059647d, whose src, tests/sim, tests/lands, config, game-plan and tools
+  equal 567ee9a4's (`git diff-tree -r` empty). 567ee9a4 lies under his head, 129 commits; his head changes no
+  file of tests/lands and not tests/sim/integration/bed.ts, so the rider, the watcher, the bed and the data are
+  the same on both and only his 33 files of src part the two. Data set d04f2961....
+- THE RIDE. His own, by the tree's own code: the bed's kiter (tests/sim/integration/bed.ts, EveryTickRider,
+  seeded with the ride's seed) under the la2 Watcher (tests/lands/la2/ride.ts), the bed's start with the
+  level's id, no first run, kept alive, the level's loan (src/sim/cards, loanAt), the cap row `computer`, the
+  cap twice the level's length (72,000 steps; 108,000 on LA2.10), in a plain loop of sim.step with none of the
+  bed's guards (they write nothing into the state: the fourteen figures above say the loop rides as bedRun).
+  A ride's end: the route of state.run.end, or `none` at the cap. Kills: state.stats.kills. Hands: the hands
+  the watcher saw open.
+- THE SEEDS, MY PICK: the bed's first (20261202, so that his figures prove the harness) and 0 to 6: 8 a level,
+  10 levels, 2 views, 2 srcs = 320 rides, four abreast, nothing else in memory. Free disk 2,041 MB before and
+  1,935 after (the fall is the fetch of the seventh main and one `gh api` call beside it, not the rides).
+- No ride is stored, no table of bots/out moves, no file of his or of tests/lands is touched. The harness is
+  scratch (/tmp/t87/kiter.mjs), printed whole in section 6 so that the measure can be made again.
+
+### 3. THE BANDS: what my tables hold, and where the kiter stands
+
+- MY TABLES HOLD NO KITER. The riders of bots/ are the plan's (game-plan/BALANCE.md, section 1) and the test
+  rider kept-alive of the levels ride; the bed's kiter is a rider of the tests, who turns away from the bodies
+  that come near and seeks no gem. So no band of mine is a band FOR him; the two set beside him here are:
+- THE CAMPAIGN'S RIDER `own` ON MAIN 567ee9a4 (RIDERS-BZ, the working record of land 2, 8 seeds an attempt):
+  the last columns of the tables below give his rides, Clears, kills (least to most) and run level (least to
+  most) on the level, and how many of the kiter's 8 rides have kills inside, under or over that span. The
+  kiter at a view of 1 stands UNDER it in all 8 rides on LA2.1, LA2.4 and LA2.7 on both srcs (and in 7 or 8
+  of 8 on LA2.2), and mostly INSIDE it on LA2.3, LA2.5, LA2.6 and LA2.9, on both srcs alike; the data's view
+  reads the same but for one ride of (a) on LA2.7 inside it. No ride of the 320 stands over it.
+- THE PLAN'S BANDS (BALANCE.md l.45 to l.48) are rates of Clear at a first attempt for the plan's three riders,
+  who can die. The kiter cannot (kept alive), and his Clear is "ended inside twice the level's length": his
+  0 to 5 of 8 a level is not a rate of that table, and I set no word of `met` or `not met` on it.
+- WHAT TELLS A MOVER FROM CHANCE is (a) against (b) on the same seeds (the last table of section 4): it does
+  not, at either view. And main's own spread over its 8 seeds holds most of his head's: the kills of a ride on
+  (a) lie inside the least to the most of (b)'s 8 rides of the level in 71 of 80 rides at a view of 1 and in
+  69 of 80 at the data's view. Of the 20 outside, 16 are OVER main's most ((a) kills more) and 4 under its
+  least; 5 of the 16 are LA2.4 at the data's view, where (b)'s 8 rides kill 0 or 1 and (a)'s kill 0, 0, 0, 2,
+  241, 252, 512 and 1,526, and neither src clears.
+- NOT SAID BY THIS MEASURE: that his movers change nothing. Every pair of rides differs past its first ticks
+  (kills alike in 7 pairs of 80 at each view, all of them rides of 0 to 6 kills; no pair is the same ride by
+  steps, kills, hands and hits). What the measure says is that the
+  kiter's ends, kills and hands do not lean one way by his movers more than they swing by the seed.
+- The riders of this measure are kept alive and no table here counts harm; the test rider is blind to a
+  wind-up with no mark.
+
+### 4. The tables (MEASURED; "middle" is the median of the 8 rides; the minutes of the wave clock are its ticks at the data's 60 steps a second)
+
+### The kiter at a view of 1 (ZOOM_NONE by name, as tests/lands/la2/ride.ts rides)
+
+| Level | Src | Rides | Clear | No end at the cap | Kills, least / middle / most | Hands, least / middle / most | Run level, least / middle / most | Seeds where (a) ends and (b) ends alike | The campaign's `own` on main: rides, Clear, kills least to most, run level least to most | The kiter's kills against that band |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA2.1 | (a) | 8 | 0 | 8 | 2 / 4 / 1122 | 0 / 1 / 5 | 1 / 2 / 6 | 5 of 8 | 8, 8, 2913 to 7234, 24 to 33 | 0 inside, 8 under, 0 over |
+| LA2.1 | (b) | 8 | 3 | 5 | 1 / 5 / 1229 | 0 / 2 / 7 | 1 / 3 / 17 | 5 of 8 | 8, 8, 2913 to 7234, 24 to 33 | 0 inside, 8 under, 0 over |
+| LA2.2 | (a) | 8 | 2 | 6 | 3 / 273 / 1072 | 0 / 3 / 6 | 1 / 4 / 15 | 7 of 8 | 16, 15, 1091 to 6244, 18 to 36 | 0 inside, 8 under, 0 over |
+| LA2.2 | (b) | 8 | 3 | 5 | 2 / 572 / 1218 | 0 / 4 / 8 | 1 / 7 / 16 | 7 of 8 | 16, 15, 1091 to 6244, 18 to 36 | 1 inside, 7 under, 0 over |
+| LA2.3 | (a) | 8 | 4 | 4 | 796 / 2437 / 3477 | 12 / 17 / 21 | 13 / 22 / 27 | 7 of 8 | 24, 18, 607 to 6128, 13 to 35 | 8 inside, 0 under, 0 over |
+| LA2.3 | (b) | 8 | 3 | 5 | 1164 / 2046 / 3677 | 15 / 17 / 23 | 16 / 19 / 29 | 7 of 8 | 24, 18, 607 to 6128, 13 to 35 | 8 inside, 0 under, 0 over |
+| LA2.4 | (a) | 8 | 0 | 8 | 0 / 1 / 320 | 0 / 0 / 7 | 1 / 1 / 8 | 8 of 8 | 8, 8, 2363 to 7203, 25 to 36 | 0 inside, 8 under, 0 over |
+| LA2.4 | (b) | 8 | 0 | 8 | 0 / 1 / 527 | 0 / 1 / 6 | 1 / 2 / 7 | 8 of 8 | 8, 8, 2363 to 7203, 25 to 36 | 0 inside, 8 under, 0 over |
+| LA2.5 | (a) | 8 | 1 | 7 | 269 / 887 / 2499 | 3 / 7 / 12 | 4 / 8 / 21 | 8 of 8 | 24, 18, 324 to 6354, 10 to 35 | 7 inside, 1 under, 0 over |
+| LA2.5 | (b) | 8 | 1 | 7 | 259 / 855 / 2148 | 2 / 9 / 16 | 3 / 10 / 21 | 8 of 8 | 24, 18, 324 to 6354, 10 to 35 | 5 inside, 3 under, 0 over |
+| LA2.6 | (a) | 8 | 0 | 8 | 56 / 1087 / 2529 | 3 / 12 / 19 | 4 / 13 / 20 | 7 of 8 | 48, 22, 177 to 6994, 6 to 36 | 7 inside, 1 under, 0 over |
+| LA2.6 | (b) | 8 | 1 | 7 | 294 / 896 / 4056 | 3 / 10 / 24 | 4 / 11 / 29 | 7 of 8 | 48, 22, 177 to 6994, 6 to 36 | 8 inside, 0 under, 0 over |
+| LA2.7 | (a) | 8 | 0 | 8 | 0 / 0 / 936 | 0 / 0 / 9 | 1 / 1 / 10 | 7 of 8 | 16, 14, 1224 to 6324, 17 to 34 | 0 inside, 8 under, 0 over |
+| LA2.7 | (b) | 8 | 1 | 7 | 0 / 0 / 1078 | 0 / 1 / 6 | 1 / 2 / 17 | 7 of 8 | 16, 14, 1224 to 6324, 17 to 34 | 0 inside, 8 under, 0 over |
+| LA2.8 | (a) | 8 | 0 | 8 | 13 / 64 / 1979 | 1 / 4 / 11 | 2 / 5 / 12 | 8 of 8 | 40, 21, 85 to 6020, 6 to 34 | 3 inside, 5 under, 0 over |
+| LA2.8 | (b) | 8 | 0 | 8 | 10 / 145 / 1919 | 2 / 4 / 13 | 3 / 5 / 14 | 8 of 8 | 40, 21, 85 to 6020, 6 to 34 | 5 inside, 3 under, 0 over |
+| LA2.9 | (a) | 8 | 2 | 6 | 15 / 1150 / 2464 | 1 / 16 / 21 | 2 / 17 / 24 | 7 of 8 | 48, 25, 98 to 6142, 6 to 34 | 7 inside, 1 under, 0 over |
+| LA2.9 | (b) | 8 | 1 | 7 | 64 / 1097 / 3233 | 4 / 15 / 21 | 5 / 16 / 27 | 7 of 8 | 48, 25, 98 to 6142, 6 to 34 | 7 inside, 1 under, 0 over |
+| LA2.10 | (a) | 8 | 0 | 8 | 30 / 408 / 953 | 1 / 2 / 7 | 2 / 3 / 8 | 8 of 8 | 32, 21, 312 to 12192, 9 to 44 | 5 inside, 3 under, 0 over |
+| LA2.10 | (b) | 8 | 0 | 8 | 5 / 73 / 481 | 0 / 1 / 4 | 1 / 2 / 5 | 8 of 8 | 32, 21, 312 to 12192, 9 to 44 | 3 inside, 5 under, 0 over |
+
+#### The same seed side by side at a view of 1 (ZOOM_NONE by name, as tests/lands/la2/ride.ts rides): steps, end, kills / hands; (a) then (b)
+
+| Level | seed 0 | seed 1 | seed 2 | seed 3 | seed 4 | seed 5 | seed 6 | the bed's |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA2.1 | 72000 none 1122 / 5; 70074 clear 1202 / 7 | 72000 none 6 / 2; 72000 none 6 / 3 | 72000 none 2 / 1; 72000 none 3 / 1 | 72000 none 4 / 0; 68644 clear 280 / 7 | 72000 none 2 / 3; 72000 none 3 / 0 | 72000 none 942 / 5; 72000 none 4 / 1 | 72000 none 4 / 1; 72000 none 1 / 0 | 72000 none 2 / 0; 52013 clear 1229 / 5 |
+| LA2.2 | 70337 clear 1072 / 6; 70178 clear 957 / 5 | 72000 none 3 / 1; 72000 none 93 / 2 | 72000 none 533 / 5; 72000 none 544 / 4 | 72000 none 8 / 0; 71642 clear 600 / 7 | 72000 none 13 / 2; 72000 none 2 / 0 | 72000 none 1034 / 6; 72000 none 128 / 1 | 72000 none 11 / 0; 72000 none 606 / 8 | 56063 clear 1020 / 4; 55967 clear 1218 / 5 |
+| LA2.3 | 72000 none 1732 / 16; 72000 none 1663 / 18 | 67085 clear 2804 / 21; 63083 clear 2064 / 17 | 72000 none 796 / 12; 72000 none 1924 / 16 | 72000 none 1193 / 12; 72000 none 1164 / 16 | 71665 clear 2856 / 21; 72000 none 2029 / 18 | 58943 clear 3477 / 18; 61258 clear 3677 / 20 | 72000 none 2071 / 17; 72000 none 2089 / 15 | 57389 clear 3350 / 18; 58694 clear 3631 / 23 |
+| LA2.4 | 72000 none 82 / 0; 72000 none 0 / 0 | 72000 none 2 / 0; 72000 none 1 / 2 | 72000 none 2 / 0; 72000 none 1 / 0 | 72000 none 320 / 7; 72000 none 1 / 0 | 72000 none 1 / 1; 72000 none 1 / 2 | 72000 none 1 / 0; 72000 none 527 / 5 | 72000 none 0 / 0; 72000 none 356 / 6 | 72000 none 1 / 0; 72000 none 1 / 0 |
+| LA2.5 | 72000 none 2196 / 12; 72000 none 1915 / 13 | 72000 none 329 / 4; 72000 none 276 / 4 | 72000 none 354 / 3; 72000 none 269 / 2 | 72000 none 877 / 7; 72000 none 624 / 7 | 72000 none 269 / 3; 72000 none 259 / 3 | 72000 none 2499 / 8; 72000 none 2098 / 16 | 72000 none 898 / 8; 72000 none 1087 / 12 | 56634 clear 1892 / 11; 55515 clear 2148 / 11 |
+| LA2.6 | 72000 none 2394 / 19; 72000 none 2423 / 19 | 72000 none 298 / 8; 72000 none 493 / 10 | 72000 none 1366 / 15; 72000 none 534 / 5 | 72000 none 1185 / 15; 72000 none 1143 / 11 | 72000 none 56 / 3; 72000 none 294 / 6 | 72000 none 2529 / 18; 72000 none 3177 / 20 | 72000 none 990 / 9; 72000 none 650 / 3 | 72000 none 688 / 3; 70596 clear 4056 / 24 |
+| LA2.7 | 72000 none 0 / 0; 72000 none 0 / 1 | 72000 none 0 / 0; 72000 none 0 / 1 | 72000 none 0 / 0; 72000 none 0 / 2 | 72000 none 0 / 0; 72000 none 1 / 0 | 72000 none 0 / 1; 72000 none 0 / 1 | 72000 none 936 / 4; 72000 none 1 / 0 | 72000 none 394 / 9; 72000 none 352 / 6 | 72000 none 768 / 5; 71142 clear 1078 / 5 |
+| LA2.8 | 72000 none 13 / 1; 72000 none 115 / 3 | 72000 none 45 / 3; 72000 none 10 / 4 | 72000 none 49 / 4; 72000 none 51 / 3 | 72000 none 866 / 11; 72000 none 828 / 13 | 72000 none 43 / 2; 72000 none 67 / 2 | 72000 none 80 / 4; 72000 none 359 / 9 | 72000 none 394 / 9; 72000 none 176 / 5 | 72000 none 1979 / 10; 72000 none 1919 / 13 |
+| LA2.9 | 72000 none 2464 / 21; 72000 none 1052 / 14 | 72000 none 15 / 1; 72000 none 64 / 4 | 72000 none 1050 / 17; 72000 none 1142 / 16 | 66759 clear 1251 / 17; 72000 none 1163 / 16 | 72000 none 204 / 6; 72000 none 107 / 5 | 72000 none 1689 / 16; 72000 none 1941 / 19 | 72000 none 633 / 13; 72000 none 417 / 10 | 57933 clear 2443 / 18; 62036 clear 3233 / 21 |
+| LA2.10 | 108000 none 816 / 7; 108000 none 28 / 1 | 108000 none 59 / 3; 108000 none 119 / 3 | 108000 none 353 / 2; 108000 none 393 / 4 | 108000 none 463 / 1; 108000 none 5 / 0 | 108000 none 30 / 2; 108000 none 15 / 2 | 108000 none 772 / 5; 108000 none 18 / 1 | 108000 none 146 / 1; 108000 none 481 / 2 | 108000 none 953 / 6; 108000 none 401 / 1 |
+
+#### Where a ride with no end stood at the cap, at a view of 1 (ZOOM_NONE by name, as tests/lands/la2/ride.ts rides)
+
+| Level | Src | Seed | The wave clock at the cap | Fights won | The fight's stage | Kills by the minute |
+| --- | --- | --- | --- | --- | --- | --- |
+| LA2.1 | (a) | 0 | 10:00 | 1 | fight | 4 1 0 0 2 129 206 243 247 285 5 |
+| LA2.1 | (a) | 1 | 5:00 | 0 | fight | 4 2 |
+| LA2.1 | (a) | 2 | 5:00 | 0 | fight | 0 0 0 1 1 |
+| LA2.1 | (a) | 3 | 5:00 | 0 | fight | 1 1 0 0 2 |
+| LA2.1 | (a) | 4 | 5:00 | 0 | fight | 1 0 0 0 1 |
+| LA2.1 | (a) | 5 | 10:00 | 1 | fight | 1 3 0 0 2 127 152 225 197 227 8 |
+| LA2.1 | (a) | 6 | 5:00 | 0 | fight | 0 3 0 0 1 |
+| LA2.1 | (a) | 20261202 | 5:00 | 0 | fight | 2 |
+| LA2.1 | (b) | 1 | 5:00 | 0 | fight | 4 2 |
+| LA2.1 | (b) | 2 | 5:00 | 0 | fight | 0 0 0 1 2 |
+| LA2.1 | (b) | 4 | 5:00 | 0 | fight | 1 1 0 0 1 |
+| LA2.1 | (b) | 5 | 5:00 | 0 | fight | 1 1 0 0 2 |
+| LA2.1 | (b) | 6 | 5:00 | 0 | fight | 0 0 0 0 1 |
+| LA2.2 | (a) | 1 | 5:00 | 0 | fight | 0 0 1 1 0 1 |
+| LA2.2 | (a) | 2 | 7:55 | 1 | None | 0 1 0 0 2 438 46 46 |
+| LA2.2 | (a) | 3 | 5:00 | 0 | fight | 0 0 0 0 1 7 |
+| LA2.2 | (a) | 4 | 5:00 | 0 | fight | 0 0 1 0 8 4 |
+| LA2.2 | (a) | 5 | 10:00 | 1 | fight | 1 0 0 0 1 262 184 212 207 166 1 |
+| LA2.2 | (a) | 6 | 5:00 | 0 | fight | 0 11 |
+| LA2.2 | (b) | 1 | 5:00 | 0 | fight | 0 0 0 0 1 92 |
+| LA2.2 | (b) | 2 | 6:47 | 1 | None | 0 1 1 0 1 509 32 |
+| LA2.2 | (b) | 4 | 5:00 | 0 | fight | 0 0 1 0 0 1 |
+| LA2.2 | (b) | 5 | 5:00 | 0 | fight | 1 0 0 0 0 127 |
+| LA2.2 | (b) | 6 | 10:00 | 1 | fight | 0 0 0 0 1 271 85 65 97 87 |
+| LA2.3 | (a) | 0 | 10:00 | 2 | warning | 3 45 114 79 152 107 184 691 150 204 3 |
+| LA2.3 | (a) | 2 | 7:43 | 2 | None | 10 40 6 31 50 43 122 494 |
+| LA2.3 | (a) | 3 | 7:00 | 1 | fight | 14 11 126 187 133 63 87 572 |
+| LA2.3 | (a) | 6 | 10:00 | 2 | fight | 9 91 192 124 181 142 249 700 143 223 17 |
+| LA2.3 | (b) | 0 | 10:00 | 2 | fight | 3 80 103 89 139 274 160 509 140 129 37 |
+| LA2.3 | (b) | 2 | 10:00 | 2 | fight | 5 50 27 68 84 134 57 599 518 336 46 |
+| LA2.3 | (b) | 3 | 10:00 | 2 | fight | 6 26 58 176 52 91 193 374 54 96 38 |
+| LA2.3 | (b) | 4 | 10:00 | 2 | fight | 10 71 18 40 101 244 326 505 273 384 57 |
+| LA2.3 | (b) | 6 | 9:48 | 2 | None | 7 63 167 89 160 131 175 792 215 290 |
+| LA2.4 | (a) | 0 | 3:30 | 0 | fight | 0 0 0 82 |
+| LA2.4 | (a) | 1 | 3:30 | 0 | fight | 0 0 2 |
+| LA2.4 | (a) | 2 | 3:30 | 0 | fight | 1 0 1 |
+| LA2.4 | (a) | 3 | 8:47 | 2 | None | 0 1 0 11 54 26 21 154 53 |
+| LA2.4 | (a) | 4 | 3:30 | 0 | fight | 0 0 1 |
+| LA2.4 | (a) | 5 | 3:30 | 0 | fight | 1 |
+| LA2.4 | (a) | 6 | 3:30 | 0 | fight |  |
+| LA2.4 | (a) | 20261202 | 3:30 | 0 | fight | 0 0 0 1 |
+| LA2.4 | (b) | 0 | 3:30 | 0 | fight |  |
+| LA2.4 | (b) | 1 | 3:30 | 0 | fight | 0 0 1 |
+| LA2.4 | (b) | 2 | 3:30 | 0 | fight | 1 |
+| LA2.4 | (b) | 3 | 3:30 | 0 | fight | 0 1 |
+| LA2.4 | (b) | 4 | 3:30 | 0 | fight | 0 0 0 1 |
+| LA2.4 | (b) | 5 | 7:00 | 1 | fight | 1 0 0 44 128 136 140 78 |
+| LA2.4 | (b) | 6 | 7:00 | 1 | fight | 0 0 0 22 149 58 43 84 |
+| LA2.4 | (b) | 20261202 | 3:30 | 0 | fight | 0 0 1 |
+| LA2.5 | (a) | 0 | 10:00 | 2 | fight | 10 10 38 209 201 238 292 421 438 338 1 |
+| LA2.5 | (a) | 1 | 3:30 | 0 | fight | 11 42 9 267 |
+| LA2.5 | (a) | 2 | 3:30 | 0 | fight | 5 3 96 250 |
+| LA2.5 | (a) | 3 | 10:00 | 2 | fight | 10 29 38 101 82 110 80 131 206 88 2 |
+| LA2.5 | (a) | 4 | 3:30 | 0 | fight | 21 23 3 222 |
+| LA2.5 | (a) | 5 | 10:00 | 2 | fight | 34 62 74 149 186 381 436 309 432 429 7 |
+| LA2.5 | (a) | 6 | 10:00 | 2 | fight | 47 28 60 158 102 80 90 98 155 77 3 |
+| LA2.5 | (b) | 0 | 10:00 | 2 | fight | 2 10 4 131 172 175 356 275 434 353 3 |
+| LA2.5 | (b) | 1 | 3:30 | 0 | fight | 6 17 23 230 |
+| LA2.5 | (b) | 2 | 3:30 | 0 | fight | 2 6 19 242 |
+| LA2.5 | (b) | 3 | 10:00 | 2 | fight | 35 35 38 80 54 88 61 88 59 86 |
+| LA2.5 | (b) | 4 | 3:30 | 0 | fight | 13 15 6 225 |
+| LA2.5 | (b) | 5 | 10:00 | 2 | fight | 23 74 93 227 192 194 247 271 403 365 9 |
+| LA2.5 | (b) | 6 | 10:00 | 2 | fight | 29 25 46 163 147 77 101 148 273 76 2 |
+| LA2.6 | (a) | 0 | 9:45 | 2 | None | 1 0 12 260 241 262 285 469 604 260 |
+| LA2.6 | (a) | 1 | 5:57 | 1 | None | 16 42 103 100 21 16 |
+| LA2.6 | (a) | 2 | 7:48 | 2 | None | 3 81 148 447 232 137 134 184 |
+| LA2.6 | (a) | 3 | 7:14 | 2 | None | 4 37 51 453 221 214 135 70 |
+| LA2.6 | (a) | 4 | 3:30 | 0 | fight | 10 1 30 15 |
+| LA2.6 | (a) | 5 | 10:00 | 2 | fight | 6 136 147 283 200 244 430 412 303 361 7 |
+| LA2.6 | (a) | 6 | 6:09 | 1 | None | 1 102 52 569 104 149 13 |
+| LA2.6 | (a) | 20261202 | 3:42 | 1 | None | 3 2 16 667 |
+| LA2.6 | (b) | 0 | 9:18 | 2 | None | 1 1 16 312 223 324 386 480 413 267 |
+| LA2.6 | (b) | 1 | 7:00 | 1 | fight | 4 0 11 97 141 32 172 36 |
+| LA2.6 | (b) | 2 | 3:49 | 1 | None | 3 2 64 465 |
+| LA2.6 | (b) | 3 | 7:00 | 1 | fight | 4 13 33 515 84 250 238 6 |
+| LA2.6 | (b) | 4 | 3:51 | 1 | None | 20 18 84 172 |
+| LA2.6 | (b) | 5 | 10:00 | 2 | fight | 81 95 91 320 186 261 553 440 520 618 12 |
+| LA2.6 | (b) | 6 | 3:30 | 0 | fight | 1 12 54 583 |
+| LA2.7 | (a) | 0 | 3:30 | 0 | fight |  |
+| LA2.7 | (a) | 1 | 3:30 | 0 | fight |  |
+| LA2.7 | (a) | 2 | 3:30 | 0 | fight |  |
+| LA2.7 | (a) | 3 | 3:30 | 0 | fight |  |
+| LA2.7 | (a) | 4 | 3:30 | 0 | fight |  |
+| LA2.7 | (a) | 5 | 10:00 | 2 | fight | 1 0 0 11 98 92 100 101 389 134 10 |
+| LA2.7 | (a) | 6 | 10:00 | 2 | fight | 0 0 0 4 65 50 35 113 52 62 13 |
+| LA2.7 | (a) | 20261202 | 9:02 | 2 | None | 0 1 0 16 61 181 185 163 153 8 |
+| LA2.7 | (b) | 0 | 3:30 | 0 | fight |  |
+| LA2.7 | (b) | 1 | 3:30 | 0 | fight |  |
+| LA2.7 | (b) | 2 | 3:30 | 0 | fight |  |
+| LA2.7 | (b) | 3 | 3:30 | 0 | fight | 0 0 1 |
+| LA2.7 | (b) | 4 | 3:30 | 0 | fight |  |
+| LA2.7 | (b) | 5 | 3:30 | 0 | fight | 1 |
+| LA2.7 | (b) | 6 | 9:55 | 2 | None | 0 0 0 8 47 56 34 83 69 55 |
+| LA2.8 | (a) | 0 | 3:30 | 0 | fight | 6 1 5 1 |
+| LA2.8 | (a) | 1 | 3:30 | 0 | fight | 4 4 17 20 |
+| LA2.8 | (a) | 2 | 3:30 | 0 | fight | 7 15 18 9 |
+| LA2.8 | (a) | 3 | 9:24 | 2 | None | 24 34 39 36 109 126 87 189 152 70 |
+| LA2.8 | (a) | 4 | 3:30 | 0 | fight | 4 27 11 1 |
+| LA2.8 | (a) | 5 | 4:10 | 1 | None | 7 2 0 50 21 |
+| LA2.8 | (a) | 6 | 7:00 | 1 | fight | 20 18 27 38 95 91 93 12 |
+| LA2.8 | (a) | 20261202 | 10:00 | 2 | fight | 4 3 2 41 214 205 284 378 341 431 76 |
+| LA2.8 | (b) | 0 | 3:30 | 0 | fight | 4 17 54 40 |
+| LA2.8 | (b) | 1 | 3:30 | 0 | fight | 4 1 4 1 |
+| LA2.8 | (b) | 2 | 3:30 | 0 | fight | 18 9 16 8 |
+| LA2.8 | (b) | 3 | 10:00 | 2 | fight | 23 48 38 27 87 110 75 149 165 98 8 |
+| LA2.8 | (b) | 4 | 3:30 | 0 | fight | 7 50 9 1 |
+| LA2.8 | (b) | 5 | 5:35 | 1 | None | 10 3 0 42 211 93 |
+| LA2.8 | (b) | 6 | 4:02 | 1 | None | 59 41 38 35 3 |
+| LA2.8 | (b) | 20261202 | 10:00 | 2 | fight | 4 0 76 52 189 198 313 335 322 336 94 |
+| LA2.9 | (a) | 0 | 10:00 | 2 | fight | 11 50 155 123 238 208 243 489 380 546 21 |
+| LA2.9 | (a) | 1 | 3:30 | 0 | fight | 6 1 5 3 |
+| LA2.9 | (a) | 2 | 10:00 | 2 | fight | 20 32 75 78 226 126 82 235 91 70 15 |
+| LA2.9 | (a) | 4 | 3:30 | 0 | fight | 2 74 121 7 |
+| LA2.9 | (a) | 5 | 8:37 | 2 | None | 4 105 210 55 148 214 214 447 292 |
+| LA2.9 | (a) | 6 | 7:00 | 1 | fight | 10 85 30 24 238 157 62 27 |
+| LA2.9 | (b) | 0 | 7:00 | 1 | fight | 10 10 99 95 237 256 319 26 |
+| LA2.9 | (b) | 1 | 3:30 | 0 | fight | 8 19 30 7 |
+| LA2.9 | (b) | 2 | 10:00 | 2 | fight | 20 34 27 83 174 86 80 271 137 205 25 |
+| LA2.9 | (b) | 3 | 10:00 | 2 | fight | 2 6 43 39 145 113 106 332 180 178 19 |
+| LA2.9 | (b) | 4 | 3:30 | 0 | fight | 12 85 9 1 |
+| LA2.9 | (b) | 5 | 8:57 | 2 | None | 4 1 2 272 194 230 440 317 481 |
+| LA2.9 | (b) | 6 | 7:00 | 1 | fight | 24 0 59 40 61 71 132 30 |
+| LA2.10 | (a) | 0 | 10:38 | 2 | None | 0 0 2 0 0 254 124 110 120 128 78 |
+| LA2.10 | (a) | 1 | 5:00 | 0 | fight | 0 0 0 0 0 59 |
+| LA2.10 | (a) | 2 | 5:00 | 0 | fight | 0 0 0 0 16 337 |
+| LA2.10 | (a) | 3 | 5:00 | 0 | fight | 0 0 0 0 0 463 |
+| LA2.10 | (a) | 4 | 5:00 | 0 | fight | 0 0 0 0 0 30 |
+| LA2.10 | (a) | 5 | 10:00 | 1 | fight | 0 0 0 0 0 304 111 96 143 112 6 |
+| LA2.10 | (a) | 6 | 5:00 | 0 | fight | 0 0 0 0 1 145 |
+| LA2.10 | (a) | 20261202 | 10:03 | 2 | None | 0 0 0 0 2 421 82 146 146 151 5 |
+| LA2.10 | (b) | 0 | 5:00 | 0 | fight | 0 0 0 0 0 28 |
+| LA2.10 | (b) | 1 | 5:00 | 0 | fight | 0 0 0 0 0 119 |
+| LA2.10 | (b) | 2 | 7:31 | 1 | None | 0 0 0 0 0 377 13 3 |
+| LA2.10 | (b) | 3 | 5:00 | 0 | fight | 0 0 0 0 0 5 |
+| LA2.10 | (b) | 4 | 5:00 | 0 | fight | 0 0 0 0 0 15 |
+| LA2.10 | (b) | 5 | 5:00 | 0 | fight | 0 0 0 0 0 18 |
+| LA2.10 | (b) | 6 | 5:00 | 0 | fight | 0 0 0 0 17 464 |
+| LA2.10 | (b) | 20261202 | 5:00 | 0 | fight | 0 0 0 0 1 400 |
+
+### The kiter at the data's field_zoom_start (0.75)
+
+| Level | Src | Rides | Clear | No end at the cap | Kills, least / middle / most | Hands, least / middle / most | Run level, least / middle / most | Seeds where (a) ends and (b) ends alike | The campaign's `own` on main: rides, Clear, kills least to most, run level least to most | The kiter's kills against that band |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA2.1 | (a) | 8 | 1 | 7 | 3 / 9 / 869 | 0 / 1 / 6 | 1 / 2 / 10 | 7 of 8 | 8, 8, 2913 to 7234, 24 to 33 | 0 inside, 8 under, 0 over |
+| LA2.1 | (b) | 8 | 2 | 6 | 3 / 13 / 1112 | 0 / 3 / 7 | 1 / 4 / 16 | 7 of 8 | 8, 8, 2913 to 7234, 24 to 33 | 0 inside, 8 under, 0 over |
+| LA2.2 | (a) | 8 | 1 | 7 | 2 / 362 / 1039 | 0 / 5 / 7 | 1 / 6 / 12 | 6 of 8 | 16, 15, 1091 to 6244, 18 to 36 | 0 inside, 8 under, 0 over |
+| LA2.2 | (b) | 8 | 1 | 7 | 10 / 30 / 1116 | 0 / 1 / 5 | 1 / 2 / 16 | 6 of 8 | 16, 15, 1091 to 6244, 18 to 36 | 1 inside, 7 under, 0 over |
+| LA2.3 | (a) | 8 | 5 | 3 | 1094 / 2094 / 4008 | 14 / 17 / 20 | 15 / 23 / 29 | 7 of 8 | 24, 18, 607 to 6128, 13 to 35 | 8 inside, 0 under, 0 over |
+| LA2.3 | (b) | 8 | 6 | 2 | 976 / 2440 / 3779 | 10 / 18 / 22 | 11 / 24 / 29 | 7 of 8 | 24, 18, 607 to 6128, 13 to 35 | 8 inside, 0 under, 0 over |
+| LA2.4 | (a) | 8 | 0 | 8 | 0 / 121 / 1526 | 0 / 3 / 8 | 1 / 4 / 9 | 8 of 8 | 8, 8, 2363 to 7203, 25 to 36 | 0 inside, 8 under, 0 over |
+| LA2.4 | (b) | 8 | 0 | 8 | 0 / 0 / 1 | 0 / 0 / 2 | 1 / 1 / 3 | 8 of 8 | 8, 8, 2363 to 7203, 25 to 36 | 0 inside, 8 under, 0 over |
+| LA2.5 | (a) | 8 | 1 | 7 | 246 / 962 / 2362 | 2 / 8 / 14 | 3 / 9 / 22 | 7 of 8 | 24, 18, 324 to 6354, 10 to 35 | 5 inside, 3 under, 0 over |
+| LA2.5 | (b) | 8 | 2 | 6 | 245 / 530 / 2313 | 1 / 5 / 10 | 2 / 6 / 22 | 7 of 8 | 24, 18, 324 to 6354, 10 to 35 | 6 inside, 2 under, 0 over |
+| LA2.6 | (a) | 8 | 0 | 8 | 77 / 882 / 3204 | 4 / 10 / 21 | 5 / 11 / 22 | 8 of 8 | 48, 22, 177 to 6994, 6 to 36 | 7 inside, 1 under, 0 over |
+| LA2.6 | (b) | 8 | 0 | 8 | 29 / 960 / 3006 | 3 / 10 / 21 | 4 / 11 / 22 | 8 of 8 | 48, 22, 177 to 6994, 6 to 36 | 7 inside, 1 under, 0 over |
+| LA2.7 | (a) | 8 | 1 | 7 | 0 / 0 / 1339 | 0 / 2 / 7 | 1 / 3 / 18 | 7 of 8 | 16, 14, 1224 to 6324, 17 to 34 | 1 inside, 7 under, 0 over |
+| LA2.7 | (b) | 8 | 0 | 8 | 0 / 0 / 924 | 0 / 1 / 5 | 1 / 2 / 6 | 7 of 8 | 16, 14, 1224 to 6324, 17 to 34 | 0 inside, 8 under, 0 over |
+| LA2.8 | (a) | 8 | 0 | 8 | 27 / 266 / 1943 | 2 / 7 / 18 | 3 / 8 / 19 | 8 of 8 | 40, 21, 85 to 6020, 6 to 34 | 6 inside, 2 under, 0 over |
+| LA2.8 | (b) | 8 | 0 | 8 | 18 / 408 / 1985 | 2 / 9 / 10 | 3 / 10 / 11 | 8 of 8 | 40, 21, 85 to 6020, 6 to 34 | 5 inside, 3 under, 0 over |
+| LA2.9 | (a) | 8 | 1 | 7 | 50 / 1057 / 2530 | 3 / 14 / 22 | 4 / 15 / 25 | 8 of 8 | 48, 25, 98 to 6142, 6 to 34 | 6 inside, 2 under, 0 over |
+| LA2.9 | (b) | 8 | 1 | 7 | 15 / 1251 / 2977 | 5 / 14 / 22 | 6 / 15 / 27 | 8 of 8 | 48, 25, 98 to 6142, 6 to 34 | 7 inside, 1 under, 0 over |
+| LA2.10 | (a) | 8 | 0 | 8 | 26 / 94 / 1112 | 0 / 3 / 6 | 1 / 4 / 7 | 8 of 8 | 32, 21, 312 to 12192, 9 to 44 | 3 inside, 5 under, 0 over |
+| LA2.10 | (b) | 8 | 0 | 8 | 16 / 434 / 956 | 0 / 2 / 5 | 1 / 3 / 6 | 8 of 8 | 32, 21, 312 to 12192, 9 to 44 | 5 inside, 3 under, 0 over |
+
+#### The same seed side by side at the data's field_zoom_start (0.75): steps, end, kills / hands; (a) then (b)
+
+| Level | seed 0 | seed 1 | seed 2 | seed 3 | seed 4 | seed 5 | seed 6 | the bed's |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA2.1 | 72000 none 9 / 1; 72000 none 10 / 1 | 72000 none 38 / 2; 72000 none 10 / 2 | 72000 none 6 / 2; 72000 none 8 / 3 | 65195 clear 295 / 6; 65593 clear 299 / 7 | 72000 none 5 / 1; 72000 none 3 / 3 | 72000 none 869 / 5; 72000 none 930 / 5 | 72000 none 3 / 0; 72000 none 17 / 0 | 72000 none 10 / 0; 65199 clear 1112 / 5 |
+| LA2.2 | 72000 none 1026 / 5; 71507 clear 1116 / 5 | 72000 none 80 / 2; 72000 none 69 / 2 | 72000 none 2 / 0; 72000 none 571 / 5 | 63235 clear 414 / 7; 72000 none 29 / 0 | 72000 none 310 / 5; 72000 none 13 / 1 | 72000 none 10 / 1; 72000 none 31 / 1 | 72000 none 567 / 6; 72000 none 15 / 0 | 72000 none 1039 / 5; 72000 none 10 / 0 |
+| LA2.3 | 72000 none 1735 / 17; 67756 clear 1715 / 17 | 61122 clear 2319 / 16; 60294 clear 2158 / 16 | 72000 none 2032 / 17; 72000 none 2676 / 20 | 72000 none 1094 / 14; 72000 none 976 / 10 | 66651 clear 2156 / 19; 66499 clear 2712 / 19 | 59207 clear 4008 / 20; 63598 clear 3779 / 16 | 63798 clear 1925 / 17; 64229 clear 2205 / 21 | 61226 clear 3283 / 19; 51899 clear 3378 / 22 |
+| LA2.4 | 72000 none 1526 / 8; 72000 none 0 / 0 | 72000 none 0 / 3; 72000 none 1 / 0 | 72000 none 0 / 3; 72000 none 0 / 2 | 72000 none 241 / 3; 72000 none 1 / 0 | 72000 none 0 / 2; 72000 none 0 / 2 | 72000 none 512 / 7; 72000 none 1 / 0 | 72000 none 252 / 5; 72000 none 0 / 0 | 72000 none 2 / 0; 72000 none 0 / 0 |
+| LA2.5 | 72000 none 1824 / 7; 72000 none 1506 / 6 | 72000 none 289 / 4; 72000 none 353 / 5 | 72000 none 289 / 2; 72000 none 353 / 4 | 72000 none 1000 / 9; 71426 clear 707 / 10 | 72000 none 246 / 2; 72000 none 258 / 3 | 72000 none 2362 / 14; 72000 none 245 / 1 | 72000 none 925 / 12; 72000 none 869 / 10 | 55251 clear 2285 / 9; 56996 clear 2313 / 9 |
+| LA2.6 | 72000 none 3204 / 21; 72000 none 3006 / 21 | 72000 none 279 / 10; 72000 none 397 / 10 | 72000 none 595 / 6; 72000 none 1158 / 11 | 72000 none 1066 / 10; 72000 none 1285 / 15 | 72000 none 77 / 4; 72000 none 29 / 3 | 72000 none 2218 / 16; 72000 none 2541 / 18 | 72000 none 1000 / 13; 72000 none 762 / 7 | 72000 none 765 / 5; 72000 none 742 / 5 |
+| LA2.7 | 72000 none 1 / 0; 72000 none 1 / 1 | 72000 none 0 / 2; 72000 none 0 / 1 | 72000 none 0 / 0; 72000 none 0 / 2 | 72000 none 0 / 0; 72000 none 0 / 0 | 72000 none 0 / 2; 72000 none 0 / 3 | 72000 none 639 / 3; 72000 none 615 / 4 | 72000 none 392 / 7; 72000 none 4 / 1 | 69186 clear 1339 / 6; 72000 none 924 / 5 |
+| LA2.8 | 72000 none 388 / 9; 72000 none 320 / 9 | 72000 none 89 / 4; 72000 none 59 / 3 | 72000 none 44 / 2; 72000 none 61 / 2 | 72000 none 953 / 10; 72000 none 1096 / 10 | 72000 none 27 / 2; 72000 none 18 / 2 | 72000 none 145 / 6; 72000 none 674 / 10 | 72000 none 605 / 10; 72000 none 497 / 10 | 72000 none 1943 / 18; 72000 none 1985 / 10 |
+| LA2.9 | 72000 none 916 / 13; 72000 none 1270 / 14 | 72000 none 50 / 4; 72000 none 137 / 6 | 72000 none 1198 / 17; 72000 none 1558 / 17 | 72000 none 1640 / 16; 72000 none 1343 / 17 | 72000 none 51 / 3; 72000 none 15 / 5 | 72000 none 1686 / 17; 72000 none 1233 / 14 | 72000 none 668 / 13; 72000 none 625 / 13 | 62948 clear 2530 / 22; 59178 clear 2977 / 22 |
+| LA2.10 | 108000 none 26 / 0; 108000 none 583 / 4 | 108000 none 82 / 4; 108000 none 28 / 2 | 108000 none 422 / 5; 108000 none 370 / 2 | 108000 none 29 / 0; 108000 none 498 / 3 | 108000 none 62 / 3; 108000 none 16 / 1 | 108000 none 106 / 1; 108000 none 756 / 5 | 108000 none 557 / 5; 108000 none 29 / 0 | 108000 none 1112 / 6; 108000 none 956 / 5 |
+
+#### Where a ride with no end stood at the cap, at the data's field_zoom_start (0.75)
+
+| Level | Src | Seed | The wave clock at the cap | Fights won | The fight's stage | Kills by the minute |
+| --- | --- | --- | --- | --- | --- | --- |
+| LA2.1 | (a) | 0 | 5:00 | 0 | fight | 6 1 0 2 |
+| LA2.1 | (a) | 1 | 5:00 | 0 | fight | 4 1 1 0 32 |
+| LA2.1 | (a) | 2 | 5:00 | 0 | fight | 3 1 0 2 |
+| LA2.1 | (a) | 4 | 5:00 | 0 | fight | 1 2 1 0 1 |
+| LA2.1 | (a) | 5 | 10:00 | 1 | fight | 1 2 0 0 4 131 166 165 186 207 7 |
+| LA2.1 | (a) | 6 | 5:00 | 0 | fight | 1 0 0 0 2 |
+| LA2.1 | (a) | 20261202 | 5:00 | 0 | fight | 3 2 0 2 3 |
+| LA2.1 | (b) | 0 | 5:00 | 0 | fight | 6 3 0 1 |
+| LA2.1 | (b) | 1 | 5:00 | 0 | fight | 4 1 0 4 1 |
+| LA2.1 | (b) | 2 | 5:00 | 0 | fight | 3 2 0 0 3 |
+| LA2.1 | (b) | 4 | 5:00 | 0 | fight | 1 1 0 0 1 |
+| LA2.1 | (b) | 5 | 10:00 | 1 | fight | 1 0 0 0 0 122 204 203 195 197 8 |
+| LA2.1 | (b) | 6 | 5:00 | 0 | fight | 1 14 0 0 2 |
+| LA2.2 | (a) | 0 | 10:00 | 1 | fight | 1 0 0 0 3 256 186 225 198 156 1 |
+| LA2.2 | (a) | 1 | 5:00 | 0 | fight | 0 0 0 1 11 68 |
+| LA2.2 | (a) | 2 | 5:00 | 0 | fight | 0 0 0 0 2 |
+| LA2.2 | (a) | 4 | 5:00 | 0 | fight | 0 56 18 0 14 222 |
+| LA2.2 | (a) | 5 | 5:00 | 0 | fight | 1 0 0 0 3 6 |
+| LA2.2 | (a) | 6 | 10:00 | 1 | fight | 0 0 0 0 4 322 44 63 65 67 2 |
+| LA2.2 | (a) | 20261202 | 10:00 | 1 | fight | 0 0 1 0 3 386 76 106 231 236 |
+| LA2.2 | (b) | 1 | 5:57 | 1 | None | 0 0 1 0 1 67 |
+| LA2.2 | (b) | 2 | 7:27 | 1 | None | 0 0 0 0 1 485 52 33 |
+| LA2.2 | (b) | 3 | 5:00 | 0 | fight | 0 0 0 0 0 29 |
+| LA2.2 | (b) | 4 | 5:00 | 0 | fight | 0 9 0 0 0 4 |
+| LA2.2 | (b) | 5 | 5:00 | 0 | fight | 1 0 0 0 1 29 |
+| LA2.2 | (b) | 6 | 5:00 | 0 | fight | 0 0 0 0 1 14 |
+| LA2.2 | (b) | 20261202 | 5:00 | 0 | fight | 0 0 0 0 0 10 |
+| LA2.3 | (a) | 0 | 8:56 | 2 | None | 3 49 176 167 177 215 171 654 123 |
+| LA2.3 | (a) | 2 | 10:00 | 2 | fight | 53 29 70 43 69 129 191 667 482 281 18 |
+| LA2.3 | (a) | 3 | 9:14 | 2 | None | 64 81 57 16 50 35 70 528 145 48 |
+| LA2.3 | (b) | 2 | 10:00 | 2 | fight | 35 59 35 51 195 198 349 682 700 346 26 |
+| LA2.3 | (b) | 3 | 7:00 | 1 | fight | 7 27 44 53 174 72 172 427 |
+| LA2.4 | (a) | 0 | 10:00 | 2 | fight | 0 0 0 55 190 212 242 312 204 307 4 |
+| LA2.4 | (a) | 1 | 3:30 | 0 | fight |  |
+| LA2.4 | (a) | 2 | 3:30 | 0 | fight |  |
+| LA2.4 | (a) | 3 | 7:00 | 1 | fight | 0 0 1 14 48 52 24 102 |
+| LA2.4 | (a) | 4 | 3:30 | 0 | fight |  |
+| LA2.4 | (a) | 5 | 7:00 | 1 | fight | 1 0 0 34 120 129 135 93 |
+| LA2.4 | (a) | 6 | 7:00 | 1 | fight | 0 0 0 16 60 57 32 87 |
+| LA2.4 | (a) | 20261202 | 3:30 | 0 | fight | 0 0 2 |
+| LA2.4 | (b) | 0 | 3:30 | 0 | fight |  |
+| LA2.4 | (b) | 1 | 3:30 | 0 | fight | 0 0 1 |
+| LA2.4 | (b) | 2 | 3:30 | 0 | fight |  |
+| LA2.4 | (b) | 3 | 3:30 | 0 | fight | 0 0 1 |
+| LA2.4 | (b) | 4 | 3:30 | 0 | fight |  |
+| LA2.4 | (b) | 5 | 3:30 | 0 | fight | 1 |
+| LA2.4 | (b) | 6 | 3:30 | 0 | fight |  |
+| LA2.4 | (b) | 20261202 | 3:30 | 0 | fight |  |
+| LA2.5 | (a) | 0 | 10:00 | 2 | fight | 7 5 47 199 179 234 319 233 320 273 8 |
+| LA2.5 | (a) | 1 | 3:30 | 0 | fight | 6 32 15 236 |
+| LA2.5 | (a) | 2 | 3:30 | 0 | fight | 0 7 23 259 |
+| LA2.5 | (a) | 3 | 10:00 | 2 | fight | 9 17 38 87 107 167 92 178 215 88 2 |
+| LA2.5 | (a) | 4 | 3:30 | 0 | fight | 6 0 12 228 |
+| LA2.5 | (a) | 5 | 10:00 | 2 | fight | 11 5 37 156 167 253 390 363 544 435 1 |
+| LA2.5 | (a) | 6 | 10:00 | 2 | fight | 18 22 72 170 129 101 87 134 107 84 1 |
+| LA2.5 | (b) | 0 | 10:00 | 2 | fight | 21 5 10 126 153 181 282 265 259 195 9 |
+| LA2.5 | (b) | 1 | 3:30 | 0 | fight | 4 63 47 239 |
+| LA2.5 | (b) | 2 | 3:30 | 0 | fight | 21 41 40 251 |
+| LA2.5 | (b) | 4 | 3:30 | 0 | fight | 6 13 6 233 |
+| LA2.5 | (b) | 5 | 3:30 | 0 | fight | 5 11 4 225 |
+| LA2.5 | (b) | 6 | 10:00 | 2 | fight | 25 63 44 162 83 110 68 138 96 80 |
+| LA2.6 | (a) | 0 | 10:00 | 2 | fight | 13 65 146 417 273 286 404 363 774 457 6 |
+| LA2.6 | (a) | 1 | 7:00 | 1 | fight | 23 13 33 58 47 30 37 38 |
+| LA2.6 | (a) | 2 | 3:51 | 1 | None | 3 35 51 506 |
+| LA2.6 | (a) | 3 | 5:52 | 1 | None | 49 55 56 591 160 155 |
+| LA2.6 | (a) | 4 | 3:30 | 0 | fight | 21 0 18 38 |
+| LA2.6 | (a) | 5 | 9:02 | 2 | None | 2 82 68 258 188 288 354 472 488 18 |
+| LA2.6 | (a) | 6 | 7:00 | 1 | fight | 4 53 24 497 254 67 81 20 |
+| LA2.6 | (a) | 20261202 | 3:37 | 1 | None | 4 8 54 699 |
+| LA2.6 | (b) | 0 | 9:22 | 2 | None | 2 132 184 506 286 417 302 448 505 224 |
+| LA2.6 | (b) | 1 | 7:00 | 1 | fight | 59 18 51 94 49 58 68 |
+| LA2.6 | (b) | 2 | 6:42 | 1 | None | 3 4 94 579 209 136 133 |
+| LA2.6 | (b) | 3 | 7:01 | 2 | None | 42 79 88 485 251 153 163 24 |
+| LA2.6 | (b) | 4 | 3:30 | 0 | fight | 5 3 11 10 |
+| LA2.6 | (b) | 5 | 10:00 | 2 | fight | 2 1 7 206 201 280 287 472 601 475 9 |
+| LA2.6 | (b) | 6 | 4:14 | 1 | None | 0 58 70 586 48 |
+| LA2.6 | (b) | 20261202 | 3:34 | 1 | None | 4 2 29 707 |
+| LA2.7 | (a) | 0 | 3:30 | 0 | fight | 1 |
+| LA2.7 | (a) | 1 | 3:30 | 0 | fight |  |
+| LA2.7 | (a) | 2 | 3:30 | 0 | fight |  |
+| LA2.7 | (a) | 3 | 3:30 | 0 | fight |  |
+| LA2.7 | (a) | 4 | 3:30 | 0 | fight |  |
+| LA2.7 | (a) | 5 | 9:56 | 2 | None | 1 0 0 5 76 98 114 113 123 109 |
+| LA2.7 | (a) | 6 | 10:00 | 2 | fight | 3 0 0 8 60 47 42 79 75 68 10 |
+| LA2.7 | (b) | 0 | 3:30 | 0 | fight | 1 |
+| LA2.7 | (b) | 1 | 3:30 | 0 | fight |  |
+| LA2.7 | (b) | 2 | 3:30 | 0 | fight |  |
+| LA2.7 | (b) | 3 | 3:30 | 0 | fight |  |
+| LA2.7 | (b) | 4 | 3:30 | 0 | fight |  |
+| LA2.7 | (b) | 5 | 9:31 | 2 | None | 1 0 0 9 88 86 115 138 112 66 |
+| LA2.7 | (b) | 6 | 3:30 | 0 | fight | 3 0 0 1 |
+| LA2.7 | (b) | 20261202 | 10:00 | 2 | fight | 0 0 0 25 62 72 170 230 148 201 16 |
+| LA2.8 | (a) | 0 | 5:48 | 1 | None | 6 6 6 18 141 211 |
+| LA2.8 | (a) | 1 | 3:30 | 0 | fight | 11 48 22 8 |
+| LA2.8 | (a) | 2 | 3:30 | 0 | fight | 1 11 24 8 |
+| LA2.8 | (a) | 3 | 9:46 | 2 | None | 64 36 36 36 107 128 92 170 125 159 |
+| LA2.8 | (a) | 4 | 3:30 | 0 | fight | 12 4 6 5 |
+| LA2.8 | (a) | 5 | 4:44 | 1 | None | 19 2 6 58 60 |
+| LA2.8 | (a) | 6 | 6:44 | 1 | None | 38 50 40 48 187 170 72 |
+| LA2.8 | (a) | 20261202 | 10:00 | 2 | fight | 4 1 15 78 147 261 272 338 320 465 42 |
+| LA2.8 | (b) | 0 | 5:30 | 1 | None | 10 4 2 27 132 145 |
+| LA2.8 | (b) | 1 | 3:30 | 0 | fight | 8 5 36 10 |
+| LA2.8 | (b) | 2 | 3:30 | 0 | fight | 5 37 17 2 |
+| LA2.8 | (b) | 3 | 10:00 | 2 | fight | 47 33 43 74 91 141 93 139 325 99 11 |
+| LA2.8 | (b) | 4 | 3:30 | 0 | fight | 9 4 4 1 |
+| LA2.8 | (b) | 5 | 6:08 | 1 | None | 22 4 61 59 115 341 72 |
+| LA2.8 | (b) | 6 | 7:00 | 1 | fight | 34 95 43 38 130 102 55 |
+| LA2.8 | (b) | 20261202 | 10:00 | 2 | fight | 4 12 30 53 188 224 280 302 409 407 76 |
+| LA2.9 | (a) | 0 | 7:00 | 1 | fight | 3 3 1 53 281 250 297 28 |
+| LA2.9 | (a) | 1 | 3:30 | 0 | fight | 16 10 17 7 |
+| LA2.9 | (a) | 2 | 10:00 | 2 | fight | 79 86 51 44 226 202 82 179 82 149 18 |
+| LA2.9 | (a) | 3 | 10:00 | 2 | fight | 30 44 56 45 220 196 151 316 269 296 17 |
+| LA2.9 | (a) | 4 | 3:30 | 0 | fight | 5 41 1 4 |
+| LA2.9 | (a) | 5 | 8:14 | 2 | None | 5 12 172 125 223 241 352 348 208 |
+| LA2.9 | (a) | 6 | 7:00 | 1 | fight | 19 180 68 59 127 116 65 34 |
+| LA2.9 | (b) | 0 | 8:13 | 2 | None | 6 1 0 33 215 232 375 368 40 |
+| LA2.9 | (b) | 1 | 3:30 | 0 | fight | 17 81 24 15 |
+| LA2.9 | (b) | 2 | 10:00 | 2 | fight | 53 59 129 80 191 193 110 280 143 298 22 |
+| LA2.9 | (b) | 3 | 10:00 | 2 | fight | 17 53 51 30 186 190 140 321 199 139 17 |
+| LA2.9 | (b) | 4 | 3:30 | 0 | fight | 5 6 1 3 |
+| LA2.9 | (b) | 5 | 7:00 | 1 | fight | 4 2 126 54 221 327 473 26 |
+| LA2.9 | (b) | 6 | 7:00 | 1 | fight | 13 28 23 44 117 304 67 29 |
+| LA2.10 | (a) | 0 | 5:00 | 0 | fight | 0 0 0 0 1 25 |
+| LA2.10 | (a) | 1 | 8:26 | 1 | None | 0 0 0 0 0 65 13 3 1 |
+| LA2.10 | (a) | 2 | 10:00 | 1 | fight | 0 0 0 0 0 326 22 17 31 24 2 |
+| LA2.10 | (a) | 3 | 5:00 | 0 | fight | 0 0 0 0 1 28 |
+| LA2.10 | (a) | 4 | 5:00 | 0 | fight | 0 0 0 0 15 47 |
+| LA2.10 | (a) | 5 | 5:00 | 0 | fight | 0 0 0 0 6 100 |
+| LA2.10 | (a) | 6 | 5:50 | 1 | None | 0 0 0 0 2 555 |
+| LA2.10 | (a) | 20261202 | 10:10 | 2 | None | 0 0 0 0 0 475 149 154 155 156 23 |
+| LA2.10 | (b) | 0 | 10:00 | 1 | fight | 0 1 0 0 0 174 99 146 61 101 1 |
+| LA2.10 | (b) | 1 | 5:00 | 0 | fight | 0 0 0 0 1 27 |
+| LA2.10 | (b) | 2 | 5:00 | 0 | fight | 0 0 0 0 1 369 |
+| LA2.10 | (b) | 3 | 7:01 | 1 | None | 0 0 0 0 0 458 40 |
+| LA2.10 | (b) | 4 | 5:00 | 0 | fight | 0 0 0 0 0 16 |
+| LA2.10 | (b) | 5 | 10:00 | 1 | fight | 0 0 1 0 0 324 92 139 84 110 6 |
+| LA2.10 | (b) | 6 | 5:00 | 0 | fight | 0 0 0 0 0 29 |
+| LA2.10 | (b) | 20261202 | 10:00 | 1 | fight | 0 0 0 0 6 444 37 171 159 133 6 |
+
+### The two srcs on the same seeds, all ten levels together
+
+| View | Pairs | Clear on (a) | Clear on (b) | (b) Clear where (a) is not | (a) Clear where (b) is not | Sign test of those, two sides | Pairs where (a) kills more | Pairs where (b) kills more | Alike | Sign test, two sides | Pairs where (a) opens more hands | (b) more | Alike | Sign test, two sides |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| one | 80 | 9 | 13 | 6 | 2 | 0.289 | 37 | 36 | 7 | 1.000 | 28 | 37 | 15 | 0.321 |
+| data | 80 | 10 | 12 | 4 | 2 | 0.688 | 40 | 33 | 7 | 0.483 | 28 | 27 | 25 | 1.000 |
+
+### 5. NOT RUN, and what stands open
+
+- NOT RUN: the fighter (the bed's FightRider) on either src; any land but the second; more than 8 seeds a
+  level; the whole `npm test`; any test of his head (his own word stands for those).
+- NOT RUN BESIDE A RIDE: the checks of this head (vitest of tests/bots, picks, skips, tsc) are run alone after
+  the check of the seventh main (the lead's rb32) and named in the hand-in mail, not here.
+- RIDES_WITH is empty; no lever pulled; no ride stored; no number of the game typed in a file of the repo
+  (the scratch harness types the cap's two lengths, as the bed's CAP_STEPS and ride.ts's CAP_LENGTHS do).
+
+### 6. The harness, whole (scratch, /tmp/t87/kiter.mjs; `node kiter.mjs ROOT --seeds bed,0,1,2,3,4,5,6 --view one|data --part k/2 --out FILE`)
+
+```js
+// SCRATCH (never committed as it lies): the bed's kiter through the levels of Land 2, many seeds, on the
+// tree named by ROOT. The rider, the start, the cap and the watcher are the tree's own (tests/lands/la2/ride.ts,
+// tests/sim/integration/bed.ts); the view is the data's own field_zoom_start (no fieldZoomStart in the start).
+// node kiter.mjs ROOT --levels 0,1,.. --seeds bed,0,1,.. --part k/n --out FILE
+import path from 'node:path';
+import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+const args = process.argv.slice(2);
+const ROOT = path.resolve(args[0]);
+const opt = (name, def) => { const i = args.indexOf(`--${name}`); return i < 0 ? def : args[i + 1]; };
+const places = opt('levels', '0,1,2,3,4,5,6,7,8,9').split(',').map(Number);
+const seedWords = opt('seeds', 'bed').split(',');
+const [part, parts] = opt('part', '0/1').split('/').map(Number);
+const out = opt('out', null);
+const view = opt('view', 'data'); // data: the data's field_zoom_start; one: the tree's own ZOOM_NONE by name
+
+const { openTs } = await import(pathToFileURL(path.join(ROOT, 'tools/load-ts.mjs')).href);
+const ts = await openTs();
+try {
+  const sim = await ts.load('src/sim/index.ts');
+  const bed = await ts.load('tests/sim/integration/bed.ts');
+  const la2 = await ts.load('tests/lands/la2/ride.ts');
+  const cards = await ts.load('src/sim/cards/index.ts');
+  const { createSim, ticksOf, buildModules } = sim;
+  const { EveryTickRider, start, data, BED_SEEDS } = bed;
+  const { Watcher, levelAt } = la2;
+  const zoom = data.number('field_zoom_start');
+  const jobs = [];
+  for (const place of places) for (const word of seedWords) jobs.push({ place, seed: word === 'bed' ? BED_SEEDS[0] : Number(word), word });
+  let n = -1;
+  for (const job of jobs) {
+    n += 1;
+    if (n % parts !== part) continue;
+    const level = levelAt(job.place);
+    const cap = 2 * ticksOf(level.lengthS);
+    const st = { ...start, level: level.id, firstRun: false, keptAlive: true, loan: cards.loanAt(level.id, start.poolUnlocks) };
+    if (view === 'one') st.fieldZoomStart = sim.ZOOM_NONE;
+    const watcher = new Watcher(new EveryTickRider(job.seed));
+    const s = createSim(st, job.seed, 'computer', buildModules());
+    const state = s.state;
+    let steps = 0;
+    let threw = null;
+    try {
+      while (state.run.end === null && steps < cap) { s.step(watcher.inputs(state)); steps += 1; }
+    } catch (error) { threw = String(error && error.message).slice(0, 200); }
+    const line = {
+      root: ROOT, level: level.id, seed: job.seed, seedWord: job.word, view, zoom, given: st.fieldZoomStart ?? null, viewZoom: state.view && state.view.zoom, cap, steps,
+      end: threw !== null ? 'threw' : state.run.end === null ? 'none' : state.run.end.route,
+      threw, kills: state.stats.kills, hands: watcher.seen.hands.length, runLevel: state.xp.level, hits: state.stats.hitsTaken,
+      wave: state.clock.wave, fightsDone: state.fightsDone.length, bossStage: state.boss === null ? null : state.boss.stage,
+      killsByMinute: state.stats.killsByMinute, weapons: state.build.weapons.map((w) => w.id ?? w.item ?? null),
+    };
+    const text = JSON.stringify(line);
+    if (out !== null) fs.appendFileSync(out, text + '\n'); else console.log(text);
+  }
+} finally {
+  await ts.close();
+}
+```
+
 ## RIDERS-BZ: THE LEAD'S rb25: THE RIDERS' OWN CAMPAIGN ANEW ON THE FIFTH MAIN (567ee9a4): LANDS 1 AND 2, WORKING TABLES; AND THE DAY'S THREE ORDERS BESIDE IT: rb26 (THE TABLE OF THE SIXTH), rb29 (THE LEVELS RIDE ON THE SIXTH MAIN), rb30 (bots/out/levels.md COMMITTED ALONE) (Dec 11, 2026, 8:15 PM MT)
 
 The lead's rb25 of 11:57 AM MT Dec 11: "NEXT: go on with the campaign on main 567ee9a4 as it stands, the next
