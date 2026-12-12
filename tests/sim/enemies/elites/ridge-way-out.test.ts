@@ -60,10 +60,16 @@ const ridgeBeats = (bed: EliteBed): string[] => beatsOf(bed).filter((b) => b.att
 type Field = { raise?: unknown; lower?: unknown };
 type Side = { wayOut?: unknown; tellWayOut?: unknown };
 
-/** What a test wrote on the modules the beds share: put back after each test. */
+/**
+ * What a test wrote on the modules the beds share: put back after each test, the last written first. A test
+ * that lays two beds writes the field's two calls twice, and the second writing keeps the first's as what
+ * stood: taken off in the order they were laid, the second put the first's back and left them standing for
+ * every test after (row O3282, MEASURED under tests/tools/modules-watch.setup.ts of 6cf4a0cb: 6 of this
+ * file's 12 red for `stub field.raise` and `stub field.lower`).
+ */
 const undo: (() => void)[] = [];
 afterEach(() => {
-  for (const back of undo.splice(0)) back();
+  for (const back of undo.splice(0).reverse()) back();
 });
 
 /** The rider's real reader in the rider's place, for this test. */
