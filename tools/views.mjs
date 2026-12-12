@@ -767,12 +767,13 @@ export async function roadWalk(ask) {
  * road of a save that has ridden, the ride the save was made by; of a screen with no road, that it was opened
  * from outside (the app lays such a screen as the planning's composed file stands, but for the Title, which it
  * lays live: src/app/core.ts, openScreen), and where the view says so itself, that it is COMPOSED and why.
- * @param {{ route: string, first: string, passed: { pressed: string, from: string, to: string }[], ridden?: { ride: string, window: string, seed: number, level: string, steps: number } } | undefined} road
+ * @param {{ route: string, first: string, passed: { pressed: string, from: string, to: string }[], ridden?: { ride: string, window: string, seed: number, level: string, steps: number, left?: { way: string, of: number, step: number, pressed: string[] } } } | undefined} road
  * @param {string} [composed] the view's own word of why it is kept composed
  */
 export function roadWords(road, composed = undefined) {
   if (road === undefined || road === null) return `, opened from outside at that moment, by no road${typeof composed === 'string' ? `: COMPOSED, a look no player meets (${composed})` : ''}`;
-  const save = road.ridden ? `, on a save that has ridden ${road.ridden.ride} on the page itself (${road.ridden.level}, seed ${road.ridden.seed}, ${road.ridden.steps} steps, in the window ${road.ridden.window})` : '';
+  const left = road.ridden?.left ? `left ${road.ridden.left.way} at step ${road.ridden.left.step} of its ${road.ridden.left.of} by ${road.ridden.left.pressed.join(', ')}` : null;
+  const save = road.ridden ? `, on a save that has ridden ${road.ridden.ride} on the page itself (${road.ridden.level}, seed ${road.ridden.seed}, ${left ?? `${road.ridden.steps} steps`}, in the window ${road.ridden.window})` : '';
   return `, as a player meets it by the road ${road.route}${save}: ${road.first}${road.passed.map((p) => `, ${p.pressed} pressed: ${p.to}`).join('')}`;
 }
 
@@ -860,6 +861,33 @@ function heldApart(file, here, name, found = { apart: [], beside: [] }) {
 }
 
 /**
+ * THE STEP AT WHICH A RIDE IS LEFT, for each way a road may say it is left (tools/lib/views-read.mjs, ROAD_LEFT;
+ * tests/capture/view-ridden.test.ts holds the two lists to each other): given the steps of the ride's file.
+ * `midway`: the half of them, a whole step. No number of the game: the word's own meaning.
+ */
+export const LEFT_AT = { midway: (steps) => Math.floor(steps / 2) };
+
+/**
+ * The inputs a page's run took held against a stored ride's (`inputs`: the file's, or its first part): each of
+ * the file's in its place and none beside, but for one the page's own run made at the tick where the file
+ * holds the same one (rideOnPage's pick of `twice`), which is given back. Refused by name otherwise.
+ */
+function tapeHeld(took, inputs, path) {
+  const words = (value) => JSON.stringify(value, (_name, held) => (held !== null && typeof held === 'object' && !Array.isArray(held) ? Object.fromEntries(Object.keys(held).sort().map((k) => [k, held[k]])) : held));
+  const ofTick = new Map();
+  for (const input of inputs) ofTick.set(input.tick, [...(ofTick.get(input.tick) ?? []), words(input)]);
+  const twice = [];
+  let next = 0;
+  for (const input of took) {
+    if (next < inputs.length && words(input) === words(inputs[next])) next += 1;
+    else if ((ofTick.get(input.tick) ?? []).includes(words(input))) twice.push(input);
+    else throw new Error(`the page's ride took other inputs than those of ${path}: ${words(input)} is none of the file's in its place (the file's next is ${next < inputs.length ? words(inputs[next]) : 'none'})`);
+  }
+  if (next < inputs.length) throw new Error(`the page's ride took other inputs than those of ${path}: ${next} of the file's ${inputs.length}, and not ${words(inputs[next])}`);
+  return twice;
+}
+
+/**
  * A STORED RIDE RIDDEN ON THE GAME'S OWN PAGE, for the save it leaves (the lead's word of Dec 9, 2026,
  * 1:51 PM MT: "The five stills are of a save that has ridden, made by riding on the page itself: ... level 1
  * cleared by the tape of the judged ride, nothing bought"). The page is one that keeps its save and holds none
@@ -877,7 +905,22 @@ function heldApart(file, here, name, found = { apart: [], beside: [] }) {
  * a ride that took an input the file does not hold at that tick, or not every input of the file in its order.
  * Gives { first, pressed, steps, end, stands, beside, twice }: `twice`, the inputs the page's own run made at
  * the tick where the file holds the same one (see the pick below).
- * @param {{ replay: any, path: string, first: { screen: string, moment: string }, results: readonly string[], lead: (screen: { id: string, moment: string }) => string | null, screen: () => Promise<{ id: string, moment: string }>, controls: () => Promise<{ id: string, enabled: boolean }[]>, draw: () => Promise<unknown>, press: (control: any) => Promise<unknown>, seed: (seed: number) => Promise<unknown>, clock: () => Promise<{ step: number } | null>, begun: () => Promise<any>, queue: (inputs: unknown[]) => Promise<unknown>, step: (steps: number) => Promise<{ screen: { id: string, moment: string }, clock: { step: number } | null }>, run: () => Promise<any> }} ask
+ * A RIDE LEFT BEFORE ITS END (`left`: { way, pause, presses }, row O2409; none: the ride is ridden whole, as
+ * above): the ride is ridden to the step LEFT_AT gives the way, with the file's inputs before that step and no
+ * other; from there on a step at a time, each with its own inputs, to the first step at which the control
+ * `pause` shows and takes a press; the page's run must then have taken the file's inputs so far and no other;
+ * then the ride is left as a player leaves it: `pause` is pressed, then each control of `presses` in its order
+ * (Leave, Save and leave), each by the window's device, each on a control the page shows and that takes a
+ * press, with one call of the loop after it. The page must then hold no ride. Gives the same, with `steps` the
+ * step the ride was left at, `end` null, and `left`: { way, of (the file's steps), half (LEFT_AT's step), step,
+ * tick and wave (the page's clocks there, where it tells them), from (the screen Pause was pressed on),
+ * pressed, added (what the page's own run took at the player's presses, read before the last of them) }.
+ * Refused, by name: a ride over before that step; Pause taking no press from there to the file's end; a
+ * control of the leaving that is not shown or takes no press (Save and leave shows dim on a ride the page
+ * cannot keep: src/ui/binders/pause.ts); a press that moves nothing; a page that still holds the ride after
+ * the last press (its store refused the write: exact-rules l.103, G6).
+ * @param {{ left?: { way: string, pause: string, presses: string[] } | null, replay: any, path: string, first: { screen: string, moment: string }, results: readonly string[], lead: (screen: { id: string, moment: string }) => string | null, screen: () => Promise<{ id: string, moment: string }>, controls: () => Promise<{ id: string, enabled: boolean }[]>, draw: () => Promise<unknown>, press: (control: any) => Promise<unknown>, seed: (seed: number) => Promise<unknown>, clock: () => Promise<{ step: number } | null>, begun: () => Promise<any>, queue: (inputs: unknown[]) => Promise<unknown>, step: (steps: number) => Promise<{ screen: { id: string, moment: string }, clock: { step: number } | null }>, run: () => Promise<any> }} ask
+ * @returns {Promise<{ first: string, pressed: string[], steps: number, end: any, stands: { id: string, moment: string }, beside: any[], twice: any[], left?: { way: string, of: number, half: number, step: number, tick?: number, wave?: number, from: string, pressed: string[], added: any[] } }>}
  */
 export async function rideOnPage(ask) {
   const { replay, path, first, results } = ask;
@@ -919,6 +962,7 @@ export async function rideOnPage(ask) {
   const at = (await ask.clock())?.step ?? 0;
   const late = replay.inputs.find((input) => input.tick < at) ?? null;
   if (late !== null) throw new Error(`the page's ride stood at step ${at} before the inputs of ${path} could be handed, and the file holds an input of tick ${late.tick}`);
+  if (ask.left) return { first: said(opened), pressed, beside, ...(await leaveOnPage(ask, stands)) };
   await ask.queue(replay.inputs);
   let clock = await ask.clock();
   for (;;) {
@@ -943,27 +987,100 @@ export async function rideOnPage(ask) {
   // 2026, MT, on the iPad's judged ride of LA1.1: one such, the Skip of tick 27,185, and the ride ends as the
   // file. Every other input beside the file's is refused. To undo: refuse `twice` as well.
   const took = (await ask.begun())?.inputs;
-  const twice = [];
-  if (took !== undefined) {
-    const words = (value) => JSON.stringify(value, (_name, held) => (held !== null && typeof held === 'object' && !Array.isArray(held) ? Object.fromEntries(Object.keys(held).sort().map((k) => [k, held[k]])) : held));
-    const ofTick = new Map();
-    for (const input of replay.inputs) ofTick.set(input.tick, [...(ofTick.get(input.tick) ?? []), words(input)]);
-    let next = 0;
-    for (const input of took) {
-      if (next < replay.inputs.length && words(input) === words(replay.inputs[next])) next += 1;
-      else if ((ofTick.get(input.tick) ?? []).includes(words(input))) twice.push(input);
-      else throw new Error(`the page's ride took other inputs than those of ${path}: ${words(input)} is none of the file's in its place (the file's next is ${next < replay.inputs.length ? words(replay.inputs[next]) : 'none'})`);
-    }
-    if (next < replay.inputs.length) throw new Error(`the page's ride took other inputs than those of ${path}: ${next} of the file's ${replay.inputs.length}, and not ${words(replay.inputs[next])}`);
-  }
+  const twice = took === undefined ? [] : tapeHeld(took, replay.inputs, path);
   return { first: said(opened), pressed, steps: run.step, end: run.end, stands, beside, twice };
+}
+
+/**
+ * rideOnPage's second half for a ride that is left (see there): the ride stands begun and as the file's, no
+ * input handed yet. Gives { steps, end, stands, twice, left }.
+ */
+async function leaveOnPage(ask, begunOn) {
+  const { replay, path, left, results } = ask;
+  const said = (screen) => `${screen.id}/${screen.moment}`;
+  const stepOf = LEFT_AT[left.way];
+  if (typeof stepOf !== 'function') throw new Error(`a ride is left in no way "${String(left.way)}" (the ways are ${Object.keys(LEFT_AT).join(', ')})`);
+  const half = stepOf(replay.steps);
+  // The file's inputs are handed as far as the ride goes, and no further: one handed for a later tick would be
+  // taken by the rules while they stand paused (the steps are counted on under Pause).
+  let handed = 0;
+  const hand = async (below) => {
+    let to = handed;
+    while (to < replay.inputs.length && replay.inputs[to].tick < below) to += 1;
+    if (to > handed) await ask.queue(replay.inputs.slice(handed, to));
+    handed = to;
+  };
+  let stands = begunOn;
+  let clock = await ask.clock();
+  const over = () => clock === null || results.includes(stands.id);
+  const stepOn = async (steps) => {
+    const before = clock.step;
+    const now = await ask.step(steps);
+    stands = now.screen;
+    clock = now.clock;
+    if (clock !== null && clock.step === before && !results.includes(stands.id)) throw new Error(`the page takes no step: ${said(stands)} stands at step ${before} of ${replay.steps}`);
+  };
+  await hand(half);
+  while (!over() && clock.step < half) await stepOn(half - clock.step);
+  if (over()) throw new Error(`the page's ride is over at ${said(stands)}${clock === null ? '' : `, step ${clock.step},`} before the step ${half} at which ${path} is left ${left.way}`);
+  // The control as the page shows it, drawn once where it shows none of that name.
+  const shown = async (id) => {
+    let controls = await ask.controls();
+    if (!controls.some((c) => c.id === id)) { await ask.draw(); controls = await ask.controls(); }
+    return { control: controls.find((c) => c.id === id) ?? null, controls };
+  };
+  let pause = (await shown(left.pause)).control;
+  while (pause === null || pause.enabled !== true) {
+    if (clock.step >= replay.steps) break;
+    await hand(clock.step + 1);
+    await stepOn(1);
+    if (over()) break;
+    pause = (await shown(left.pause)).control;
+  }
+  if (over() || pause === null || pause.enabled !== true) throw new Error(`Pause takes no press from step ${half} to the end of ${path}: the control ${left.pause} is not shown, or shows dim, at every step of them (${said(stands)} stands)`);
+  // What the page's run took so far is the file's so far, before a thing is pressed.
+  const took = (await ask.begun())?.inputs;
+  const twice = took === undefined ? [] : tapeHeld(took, replay.inputs.slice(0, handed), path);
+  const at = { step: clock.step, ...(Number.isInteger(clock.tick) ? { tick: clock.tick } : {}), ...(Number.isInteger(clock.wave) ? { wave: clock.wave } : {}) };
+  const from = said(stands);
+  const leaving = [left.pause, ...left.presses];
+  const leftBy = [];
+  let added = [];
+  for (const id of leaving) {
+    const { control, controls } = await shown(id);
+    if (control === null) throw new Error(`${said(stands)} shows no control ${id}, the press ${leftBy.length + 1} of ${leaving.length} by which a ride is left; it shows ${controls.map((c) => c.id).join(', ') || 'none'}`);
+    if (control.enabled !== true) throw new Error(`the control ${id} of ${said(stands)} takes no press: no player can leave the ride there and keep it`);
+    // Before the last press the ride is still on hand: what the page's own run took at the presses is read.
+    if (leftBy.length === leaving.length - 1) added = ((await ask.begun())?.inputs ?? []).filter((input) => input.tick >= at.step);
+    const before = stands;
+    await ask.press(control);
+    leftBy.push(id);
+    const now = await ask.step(1);
+    stands = now.screen;
+    clock = now.clock;
+    if (leftBy.length < leaving.length) {
+      if (clock === null) throw new Error(`the page's ride is gone at ${said(stands)} after the press of ${id}, before it was kept (pressed so far: ${leftBy.join(', ')})`);
+      if (stands.id === before.id && stands.moment === before.moment) throw new Error(`${said(before)} still stands after the press of ${id}: the press ${leftBy.length} of the leaving moves nothing`);
+    }
+  }
+  // The page leaves at the step that finds its store took the ride (src/app/core.ts, saveAndLeave): a picture
+  // and a call of the loop, RIDE_WAITS_MOST times at most, while the ride is still on hand.
+  for (let waits = 0; waits < RIDE_WAITS_MOST && clock !== null; waits++) {
+    await ask.draw();
+    const now = await ask.step(1);
+    stands = now.screen;
+    clock = now.clock;
+  }
+  if (clock !== null) throw new Error(`the page still holds the ride after ${leftBy.join(', ')}: ${said(stands)} stands at step ${clock.step}; it did not keep the ride and leave`);
+  return { steps: at.step, end: null, stands, twice, left: { way: left.way, of: replay.steps, half, ...at, from, pressed: leftBy, added } };
 }
 
 /** The saves made in this run, each a promise: one ride serves every still that names it. */
 const SAVES = new Map();
 
 /**
- * THE SAVE A STORED RIDE LEAVES, made once a run for each ride named (by the site, the file and its bytes): a
+ * THE SAVE A STORED RIDE LEAVES, made once a run for each ride named (by the site, the file, its bytes and the
+ * way it is left, where the road says one: a ride left midway leaves another save than the ride ridden whole): a
  * browser of its own is launched (`own`), the page that keeps its save opened in the window of the config the
  * ride was recorded in, the ride ridden (rideOnPage), the page's storage read, the browser closed. Gives
  * { entries, record }: what the storage held, a name to its words, for openGamePage's `save`, and what a still's
@@ -972,15 +1089,16 @@ const SAVES = new Map();
  * @param {string} named the ride as the view names it
  * @param {{ path: string, replay: any }} found readReplay's
  * @param {() => Promise<{ browser: any }>} own
+ * @param {string | null} [left] the road's word of how the ride is left (ROAD_LEFT); none: it is ridden whole
  */
-function riddenSave(baseUrl, named, found, own) {
+function riddenSave(baseUrl, named, found, own, left = null) {
   const rideSha256 = fileHash(found.path);
-  const key = [baseUrl, found.path, rideSha256].join('\n');
-  if (!SAVES.has(key)) SAVES.set(key, makeSave(baseUrl, named, found, rideSha256, own));
+  const key = [baseUrl, found.path, rideSha256, left ?? ''].join('\n');
+  if (!SAVES.has(key)) SAVES.set(key, makeSave(baseUrl, named, found, rideSha256, own, left));
   return SAVES.get(key);
 }
 
-async function makeSave(baseUrl, named, found, rideSha256, own) {
+async function makeSave(baseUrl, named, found, rideSha256, own, left) {
   const { replay } = found;
   if (replay?.start === null || typeof replay?.start !== 'object' || !Array.isArray(replay.inputs)) throw new Error(`${named} holds no ride (a start and its inputs)`);
   const window = windowsAsked(null).find((w) => replayFitsWindow(replay, w)) ?? null;
@@ -997,6 +1115,7 @@ async function makeSave(baseUrl, named, found, rideSha256, own) {
       if (replay.capRow !== layout.capRow) throw new Error(`${named} was recorded on the cap row ${replay.capRow}; the window ${window.name} plays on ${layout.capRow}`);
       const cdp = window.touch === true ? await opened.context.newCDPSession(page) : null;
       const rode = await rideOnPage({
+        left: left === null ? null : { way: left, pause: SEAM.controls.pause, presses: [SEAM.controls.leave, SEAM.controls.saveAndLeave] },
         replay, path: named, first, results: SEAM.screens.results,
         lead: (screen) => SEAM.lead(screen),
         screen: () => call(page, 'screen'),
@@ -1016,7 +1135,7 @@ async function makeSave(baseUrl, named, found, rideSha256, own) {
       if (opened.faults.length) throw new Error(`the page that rode ${named} said: ${opened.faults.join('; ')}`);
       return {
         entries,
-        record: { ride: named, rideSha256, window: window.name, seed: replay.seed, level: replay.start.level, first: rode.first, pressed: rode.pressed, steps: rode.steps, end: rode.end, stands: `${rode.stands.id}/${rode.stands.moment}`, beside: rode.beside, twice: rode.twice, entries: names.length, seconds: secondsSince(startedAt) },
+        record: { ride: named, rideSha256, window: window.name, seed: replay.seed, level: replay.start.level, first: rode.first, pressed: rode.pressed, steps: rode.steps, end: rode.end, stands: `${rode.stands.id}/${rode.stands.moment}`, beside: rode.beside, twice: rode.twice, ...(rode.left ? { left: rode.left } : {}), entries: names.length, seconds: secondsSince(startedAt) },
       };
     } finally {
       await opened.close();
@@ -1061,7 +1180,7 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
         const lacks = roadLacks(road);
         if (lacks.length) throw new Error(`the view's road lacks ${lacks.join('; ')}`);
         if (own === null) throw new Error('no browser of its own was given to the engine (writeWindow, own)');
-        save = await riddenSave(baseUrl, road.ridden, page[0].ridden ?? readReplay(road.ridden), own);
+        save = await riddenSave(baseUrl, road.ridden, page[0].ridden ?? readReplay(road.ridden), own, road.left ?? null);
       } catch (e) {
         done.push(...fault(`the save of the view's road was not made: ${String(e.message ?? e).split('\n')[0]}`));
         continue;

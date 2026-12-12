@@ -170,6 +170,14 @@ export const SEAM = {
     pause: 'pause',
     /** PICK: G named no Resume control; the first control of Pause whose id holds the word. */
     resume: (controls) => controls.find((c) => /resume/.test(c.id))?.id ?? null,
+    /**
+     * A player's leaving of a ride that is kept (row O2409): Leave on Pause, then Save and leave on the screen
+     * that Leave opens. The two names are the data's keys of the buttons' words (src/data/text.json),
+     * by which the app names the controls; tests/capture/view-ridden.test.ts holds them to the data and to
+     * the layouts. The play proof presses neither: the views' tool does (tools/views.mjs, rideOnPage).
+     */
+    leave: 'run.pause.leave',
+    saveAndLeave: 'run.pause.leave_save_btn',
   },
   /** The controls a key or a controller's focus does not stand on. */
   noFocus: ['pause'],

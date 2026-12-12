@@ -9,7 +9,7 @@ import './not-judged.setup';
 import { FIRST_SCREEN, FOLDER, LAST_RECORDED, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, WARLORD_OF_LAND, THROWN_TRIES, TRIES, WARLORD_ROLE, apartLackWords, carriedViews, apartLine, apartOf, apartTriesOf, apartWords, askOf, firstBossRowOf, isRouteRule, isScreenRule, landOf, lastRecordedOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit, viewsOfLine } from '../../tools/judged.mjs';
 import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
 import { CHEST_DROPPED, DEATH_MOMENT, ENEMY_HIT, ENEMY_KILLED, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, dyingOf, endScreen, dropMeasures, factsOf, fallMeasures, fightStruck, fileWord, flashMeasures, firstMomentOf, momentsOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
-import { CLIP, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
+import { CLIP, ROAD_LEFT, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
 import * as sim from '../../src/sim/index';
 import * as windowRule from '../../src/ui/window-rule';
@@ -1346,6 +1346,28 @@ describe('the views of a screen that the check opens on the built page', () => {
     }
     for (const [unit, u] of Object.entries(cfg.units)) {
       for (const [name, view] of Object.entries(u.views)) expect(view !== null && Object.hasOwn(view, 'composed'), `${unit}.${name}`).toBe(false);
+    }
+  });
+
+  // MAIN'S RESUME CARD (the keeper's row O2409: "MAIN'S RESUME CARD IS SHOWN BY NO RIDDEN SAVE: IT NEEDS A RIDE
+  // LEFT MIDWAY BY SAVE AND LEAVE"). A save that has ridden a ride to its end keeps no ride, and its Main shows
+  // no card; the plan's still of Main is the Main a player meets after Save and leave: by a road whose ride is
+  // left before its end (tools/lib/views-read.mjs, ROAD_LEFT), on the moment the binder gives a Main that keeps
+  // a ride and nothing beside, which is the first moment the plan's lists give Main. The check walks it.
+  it('hold Main where a ride is kept, the first moment of the plan\'s list, by a road on a ridden save whose ride is left before its end', () => {
+    const [main] = mainMenu.screens;
+    const ofMain = list.filter((v) => v.screen === main);
+    expect(ofMain.length).toBeGreaterThan(0);
+    // A Main that keeps a ride: the three other fields are read by no moment, and hold nothing of the game.
+    const keeps: mainMenu.MainView = { gold: 0, open: { land: '', level: 0 }, run: true, doors: [], tip: null };
+    const kept = mainMenu.momentOf(keeps);
+    expect(kept).toBe(firstMomentOf(io, main));
+    expect(mainMenu.momentOf({ ...keeps, run: false })).not.toBe(kept);
+    for (const v of ofMain) {
+      expect(v.moment, `${v.unit}.${v.view}`).toBe(kept);
+      expect(typeof v.road?.ridden, `${v.unit}.${v.view}`).toBe('string');
+      expect(ROAD_LEFT as string[], `${v.unit}.${v.view}`).toContain((v.road as { left?: string }).left);
+      expect(v.fault, `${v.unit}.${v.view}`).toBeNull();
     }
   });
 

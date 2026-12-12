@@ -15,15 +15,26 @@
 // start says a first ride); begun by Ride on the Title of a first launch it ends as its file, clear at tick
 // 47,352 with 844 gold; the storage laid into a fresh browser gives Main the same picture as Main in the
 // ride's own page, and 844 gold in every window.
+// A RIDE LEFT MIDWAY (the mapper's row O2409; the lead's R59 of Dec 9, 2026, 5:12 PM MT: "a ride left midway by
+// Save and leave"): a ridden road may say `left`, a word of ROAD_LEFT. The stored ride is then ridden on the
+// page to the half of its file's steps with the file's inputs before that step, and left there as a player
+// leaves a ride: Pause, Leave, Save and leave, each a press of the window's device on the control the page
+// shows. What the page then keeps is a save with a ride kept in it, and Main meets it with its Resume card.
+// MEASURED Dec 12, 2026, MT, on the build of the cut 13e37adf with the eighth's rides, by a scout (STATED until
+// the tool draws it): the iPad's judged ride of LA1.1 ridden to step 19,818 of 39,636 stands in the first
+// boss's fight with Pause live; after the three presses the page stands on main_menu/saved with no ride on
+// hand; a page of the wide window that meets that storage stands on title/returning_main and its Main on
+// main_menu/saved.
 // The pages here are made up, a few bytes a picture: nothing of the game is typed.
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import './not-judged.setup';
 import { at } from '../../tools/lib.mjs';
 import { SAVE_WORD, windowsAsked } from '../../tools/lib/game-page.mjs';
 import { SEAM } from '../../tools/playproof.mjs';
-import { RIDDEN_ROUTE, RIDE_ROUTE, ROAD_ROUTES, roadLacks, viewLacks } from '../../tools/lib/views-read.mjs';
-import { rideOnPage, roadWords, writeWindow } from '../../tools/views.mjs';
+import { RIDDEN_ROUTE, RIDE_ROUTE, ROAD_LEFT, ROAD_ROUTES, roadLacks, viewLacks } from '../../tools/lib/views-read.mjs';
+import { LEFT_AT, rideOnPage, roadWords, writeWindow } from '../../tools/views.mjs';
+import { screens as pauseScreens } from '../../src/ui/binders/pause';
 
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
@@ -50,6 +61,15 @@ const RIDE = SEAM.lead({ id: NEW.screen, moment: NEW.moment }) as string;
 const ON = SEAM.lead({ id: KNOWN.screen, moment: KNOWN.moment }) as string;
 /** The screen a ride that ended well stands on, by the play proof's list. */
 const ENDED = SEAM.screens.results[0] as string;
+/** The three presses a player leaves a ride by and the Pause's screen, as the play proof names them. */
+const PAUSE = SEAM.controls.pause as string;
+const LEAVE = SEAM.controls.leave as string;
+const SAVE_AND_LEAVE = SEAM.controls.saveAndLeave as string;
+const PAUSED = SEAM.screens.pause as string;
+/** The screen Leave opens in the made-up game: the tool reads no name of it, it presses what the page shows. */
+const LEAVING = 'a leaving';
+/** What rideOnPage is told of a leaving, as the tool tells it (tools/views.mjs, makeSave). */
+const leftBy = (way: string) => ({ way, pause: PAUSE, presses: [LEAVE, SAVE_AND_LEAVE] });
 
 /**
  * A stored ride made up for the test, recorded in the window given: a seed, a start, a few inputs, its steps
@@ -83,6 +103,30 @@ describe('the words of a ridden road', () => {
     expect(roadLacks({ route: RIDE_ROUTE, ridden: 'a/ride.json', presses: [] }).join(' ')).toMatch(new RegExp(`the route ${RIDDEN_ROUTE}`));
   });
 
+  it('may say how its ride is left, by a word of the list, and only where it names a ride', () => {
+    expect(ROAD_LEFT.length).toBeGreaterThan(0);
+    for (const way of ROAD_LEFT) {
+      expect(roadLacks({ route: RIDDEN_ROUTE, ridden: 'a/ride.json', left: way, presses: [ON] })).toEqual([]);
+      expect(roadLacks({ route: RIDDEN_ROUTE, left: way, presses: [ON] }).join(' ')).toMatch(/left.*names no ride/);
+      // Every way of the list is a way the tool can find the step of.
+      expect(typeof (LEFT_AT as Record<string, unknown>)[way]).toBe('function');
+    }
+    expect(Object.keys(LEFT_AT).sort()).toEqual([...ROAD_LEFT].sort());
+    expect(roadLacks({ route: RIDDEN_ROUTE, ridden: 'a/ride.json', left: 'somewhere', presses: [] }).join(' ')).toMatch(new RegExp(`left as a word of the list.*somewhere.*${ROAD_LEFT.join(', ')}`));
+    expect(roadLacks({ route: RIDDEN_ROUTE, ridden: 'a/ride.json', left: true, presses: [] }).join(' ')).toMatch(/left as a word of the list/);
+  });
+
+  it('leaves a ride by names the app holds: the two controls are keys of the data\'s text, Leave stands in every layout of Pause and Save and leave in every layout of one other screen of the Pause binder', () => {
+    const strings = (JSON.parse(readFileSync(at('src/data/text.json'), 'utf8')) as { strings: Record<string, unknown> }).strings;
+    const laid = (screen: string, key: string): boolean => readdirSync(at(`src/ui/layouts/${screen}`)).filter((f) => f.endsWith('.json')).every((f) => readFileSync(at(`src/ui/layouts/${screen}/${f}`), 'utf8').includes(`"${key}"`));
+    expect(typeof strings[LEAVE]).toBe('string');
+    expect(typeof strings[SAVE_AND_LEAVE]).toBe('string');
+    expect(pauseScreens as readonly string[]).toContain(PAUSED);
+    expect(laid(PAUSED, LEAVE)).toBe(true);
+    expect((pauseScreens as readonly string[]).filter((screen) => screen !== PAUSED && laid(screen, SAVE_AND_LEAVE)).length).toBe(1);
+    expect(new Set([PAUSE, LEAVE, SAVE_AND_LEAVE]).size).toBe(3);
+  });
+
   it('lets a screen with no road say that it is kept composed, in words, and never beside a road', () => {
     const view = { window: 'any', seed: null, level: null, second: null, screen: 'hall' };
     expect(viewLacks({ name: 'still', kind: 'still', view: { ...view, composed: 'no save of a ride shows it' } }, ['any'])).toEqual([]);
@@ -105,16 +149,28 @@ describe('the words of a ridden road', () => {
  * The game made up for the ride's own tests, asked as rideOnPage asks a page. `start`: what the page's ride
  * begins with; `ends`: its end; `stopsAt`: the step it ends at; `opensOn`: the screen it stands on first.
  */
-function gameOf(file: Record<string, unknown>, options: { start?: unknown; ends?: unknown; stopsAt?: number; opensOn?: Screen; noWay?: boolean; stuck?: boolean; more?: unknown[]; drops?: number; beginsAt?: number; loads?: number } = {}) {
+/** Where the made-up game stands when a ride was kept and left: no screen of a ride. */
+const KEPT_HALL: Screen = { id: 'hall', moment: 'kept' };
+
+/**
+ * For a ride that is left: `left`, what rideOnPage is told of the leaving; `pauseFrom`, the first step at which
+ * Pause takes a press (none: every step); `dim`, Save and leave shows and takes no press; `holds`, the page
+ * keeps the ride on hand after Save and leave (its store refused the write).
+ */
+function gameOf(file: Record<string, unknown>, options: { start?: unknown; ends?: unknown; stopsAt?: number; opensOn?: Screen; noWay?: boolean; stuck?: boolean; more?: unknown[]; drops?: number; beginsAt?: number; loads?: number; left?: ReturnType<typeof leftBy>; pauseFrom?: number; dim?: boolean; holds?: boolean } = {}) {
   let stands: Screen = options.opensOn ?? { id: NEW.screen, moment: NEW.moment };
   let clock: { step: number } | null = null;
   let pending: string | null = null;
   let loading: number | null = null;
   let seeded: number | null = null;
   let queued: unknown[] = [];
+  /** What the page's own run adds to its tape at a player's press: the Pause and the prompt's question. */
+  const own: unknown[] = [];
   const pressed: string[] = [];
   const stopsAt = options.stopsAt ?? (file.steps as number);
+  const box = (id: string, enabled = true): Control => ({ id, enabled, x: 0, y: 0, width: 1, height: 1 });
   const ask = {
+    ...(options.left === undefined ? {} : { left: options.left }),
     replay: file,
     path: 'a/ride.json',
     first: { screen: NEW.screen, moment: NEW.moment },
@@ -122,15 +178,31 @@ function gameOf(file: Record<string, unknown>, options: { start?: unknown; ends?
     lead: (screen: Screen): string | null => (options.noWay ? null : SEAM.lead(screen)),
     screen: async (): Promise<Screen> => stands,
     // While the field loads the Title's name still stands and its controls are gone, as on the app's page.
-    controls: async (): Promise<Control[]> => (clock === null && loading === null ? [{ id: RIDE, enabled: true, x: 0, y: 0, width: 1, height: 1 }] : []),
+    controls: async (): Promise<Control[]> => {
+      if (stands.id === PAUSED) return [box(LEAVE)];
+      if (stands.id === LEAVING) return [box(SAVE_AND_LEAVE, options.dim !== true)];
+      if (clock !== null) return stands.id === ENDED ? [] : [box(PAUSE, clock.step >= (options.pauseFrom ?? 0))];
+      return loading === null && stands.id === NEW.screen ? [box(RIDE)] : [];
+    },
     draw: async (): Promise<void> => undefined,
     press: async (control: Control): Promise<void> => { pressed.push(control.id); pending = control.id; },
     seed: async (seed: number): Promise<void> => { seeded = seed; },
     clock: async (): Promise<{ step: number } | null> => clock,
-    begun: async (): Promise<unknown> => ({ seed: seeded, capRow: file.capRow, start: options.start ?? { ...(file.start as object), told: 'more' }, inputs: [...queued.slice(0, queued.length - (options.drops ?? 0)), ...(options.more ?? [])] }),
-    queue: async (inputs: unknown[]): Promise<void> => { queued = inputs; },
+    begun: async (): Promise<unknown> => (clock === null ? null : { seed: seeded, capRow: file.capRow, start: options.start ?? { ...(file.start as object), told: 'more' }, inputs: [...queued.slice(0, queued.length - (options.drops ?? 0)), ...(options.more ?? []), ...own] }),
+    // The page's queue takes what it is handed after what it holds, as the app's does (src/app/core.ts, queueInputs).
+    queue: async (inputs: unknown[]): Promise<void> => { queued = [...queued, ...inputs]; },
     step: async (steps: number): Promise<{ screen: Screen; clock: { step: number } | null }> => {
       if (pending === RIDE) { loading = options.loads ?? 0; pending = null; }
+      // A player's leaving: each press is taken in the step after it, and the rules count that step while they stand paused.
+      if (clock !== null && (pending === PAUSE || pending === LEAVE || pending === SAVE_AND_LEAVE)) {
+        if (pending === PAUSE) { own.push({ type: 'pause', tick: clock.step }); stands = { id: PAUSED, moment: 'first' }; }
+        else if (pending === LEAVE) { own.push({ type: 'prompt', prompt: 'leave', answer: 'ask', tick: clock.step }); stands = { id: LEAVING, moment: 'first' }; }
+        clock = pending === SAVE_AND_LEAVE && options.holds !== true ? null : { step: clock.step + 1 };
+        if (clock === null) stands = KEPT_HALL;
+        pending = null;
+        return { screen: stands, clock };
+      }
+      if (clock !== null && (stands.id === PAUSED || stands.id === LEAVING)) return { screen: stands, clock: (clock = { step: clock.step + 1 }) };
       if (loading !== null && loading > 0) loading -= 1;
       else if (loading === 0) { loading = null; clock = { step: options.beginsAt ?? 0 }; stands = { id: 'field', moment: 'live' }; }
       else if (clock !== null && !options.stuck) {
@@ -224,6 +296,81 @@ describe('a stored ride ridden on the page that keeps the save', () => {
   });
 });
 
+describe('a stored ride left midway on the page that keeps the save', () => {
+  const window = (windowsAsked(null) as Window[])[0]!;
+  const file = rideOf(window);
+  const steps = file.steps as number;
+  const inputs = file.inputs as { tick: number }[];
+  const half = LEFT_AT.midway(steps) as number;
+  const left = leftBy('midway');
+
+  it('finds the step of a ride left midway at the half of the file\'s steps, a whole step', () => {
+    for (const n of [steps, steps + 1, steps * steps]) {
+      const at = LEFT_AT.midway(n) as number;
+      expect(Number.isInteger(at)).toBe(true);
+      expect(at + at === n || at + at + 1 === n).toBe(true);
+    }
+    // The made-up ride holds an input before its half and one after it: the test's own premise.
+    expect(inputs.some((i) => i.tick < half)).toBe(true);
+    expect(inputs.some((i) => i.tick >= half)).toBe(true);
+  });
+
+  it('rides to the half with the file\'s inputs before it and no other, and leaves as a player leaves: Pause, Leave, Save and leave', async () => {
+    const game = gameOf(file, { left });
+    const rode = await rideOnPage(game.ask);
+    expect(game.pressed).toEqual([RIDE, PAUSE, LEAVE, SAVE_AND_LEAVE]);
+    expect(game.seeded()).toBe(file.seed);
+    expect(game.queued()).toEqual(inputs.filter((i) => i.tick < half));
+    expect(rode.pressed).toEqual([RIDE]);
+    expect(rode.steps).toBe(half);
+    expect(rode.end).toBeNull();
+    expect(rode.stands).toEqual(KEPT_HALL);
+    expect(rode.left).toMatchObject({ way: 'midway', of: steps, half, step: half, from: 'field/live', pressed: [PAUSE, LEAVE, SAVE_AND_LEAVE] });
+    // What the page's own run took at the player's presses is said, each by its type.
+    expect((rode.left!.added as { type: string }[]).map((i) => i.type)).toEqual(['pause', 'prompt']);
+    expect(rode.beside).toEqual(['told']);
+    expect(rode.twice).toEqual([]);
+  });
+
+  it('rides on from the half a step at a time, with each step\'s inputs, to the first step at which Pause takes a press', async () => {
+    const later = inputs.find((i) => i.tick >= half)!.tick + 1;
+    const game = gameOf(file, { left, pauseFrom: later });
+    const rode = await rideOnPage(game.ask);
+    expect(rode.left).toMatchObject({ half, step: later });
+    expect(rode.steps).toBe(later);
+    expect(game.queued()).toEqual(inputs.filter((i) => i.tick < later));
+    expect(game.pressed).toEqual([RIDE, PAUSE, LEAVE, SAVE_AND_LEAVE]);
+  });
+
+  it('refuses a ride in which Pause takes no press from the half to the file\'s end', async () => {
+    await expect(rideOnPage(gameOf(file, { left, pauseFrom: steps + 1 }).ask)).rejects.toThrow(new RegExp(`Pause takes no press from step ${half}`));
+  });
+
+  it('refuses a ride that is over before its half', async () => {
+    await expect(rideOnPage(gameOf(file, { left, stopsAt: half - 1 }).ask)).rejects.toThrow(/is over .* before the step/);
+  });
+
+  it('refuses a Leave whose Save and leave takes no press, and a page that holds the ride after it', async () => {
+    const dim = gameOf(file, { left, dim: true });
+    await expect(rideOnPage(dim.ask)).rejects.toThrow(new RegExp(`the control ${SAVE_AND_LEAVE.replaceAll('.', '\\.')} of ${LEAVING}/first takes no press`));
+    expect(dim.pressed).toEqual([RIDE, PAUSE, LEAVE]);
+    await expect(rideOnPage(gameOf(file, { left, holds: true }).ask)).rejects.toThrow(/still holds the ride/);
+  });
+
+  it('refuses a page that took another input than the file\'s before the ride was left, or lacks one of them', async () => {
+    const other = gameOf(file, { left, more: [{ type: 'halt', tick: 1 }] });
+    await expect(rideOnPage(other.ask)).rejects.toThrow(/took other inputs than those of a\/ride\.json/);
+    // Nothing was pressed to leave a ride that is not the file's.
+    expect(other.pressed).toEqual([RIDE]);
+    await expect(rideOnPage(gameOf(file, { left, drops: 1 }).ask)).rejects.toThrow(/took other inputs than those of a\/ride\.json/);
+  });
+
+  it('rides a ride with no word of a leaving to its end, as before', async () => {
+    await expect(rideOnPage(gameOf(file).ask)).resolves.toMatchObject({ steps, end: file.end });
+    expect((await rideOnPage(gameOf(file).ask)).left).toBeUndefined();
+  });
+});
+
 /** The eight bytes a PNG begins with, and its first chunk's name: the file format's, no number of the game. */
 const PNG_HEAD = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 const FIRST_CHUNK = 'IHDR';
@@ -239,6 +386,8 @@ function pngUrl(width: number, height: number, words: string): string {
 
 /** The name the made-up game keeps its save under, and the hall a save's Title leads to. */
 const KEPT = 'made-up.purse';
+/** What the made-up game keeps of a ride that was kept and left: no purse, a ride. */
+const LEFT_PURSE = 'a ride kept';
 const CELL = 10;
 
 /**
@@ -265,7 +414,7 @@ function gamesOf(file: Record<string, unknown>, options: { apart?: boolean } = {
       let end: unknown = null;
       const purse = (): string => (keeps ? storage.get(KEPT) ?? 'none' : 'none');
       const controlsOf = (): Control[] => {
-        const ids = said(stands) === `${NEW.screen}/${NEW.moment}` ? [RIDE] : said(stands) === `${KNOWN.screen}/${KNOWN.moment}` ? [ON] : stands.id === 'hall' ? ['shop'] : [];
+        const ids = said(stands) === `${NEW.screen}/${NEW.moment}` ? [RIDE] : said(stands) === `${KNOWN.screen}/${KNOWN.moment}` ? [ON] : stands.id === 'hall' ? ['shop'] : stands.id === 'field' ? [PAUSE] : stands.id === PAUSED ? [LEAVE] : stands.id === LEAVING ? [SAVE_AND_LEAVE] : [];
         return ids.map((id, i) => ({ id, enabled: true, x: i * CELL, y: 0, width: CELL, height: CELL }));
       };
       const under = (x: number, y: number): string | null => controlsOf().find((c) => x >= c.x && x < c.x + c.width && y >= c.y && y < c.y + c.height)?.id ?? null;
@@ -280,11 +429,20 @@ function gamesOf(file: Record<string, unknown>, options: { apart?: boolean } = {
         run: () => (clock === null ? null : { step: clock.step, end }),
         clock: () => clock,
         seedNextRun: (seed: number) => { seeded = seed; },
-        gameReplay: () => ({ seed: seeded, capRow: file.capRow, start: { ...(file.start as object), told: 'more' }, inputs: queued }),
-        queueInputs: (inputs: unknown[]) => { queued = inputs; },
+        gameReplay: () => (clock === null ? null : { seed: seeded, capRow: file.capRow, start: { ...(file.start as object), told: 'more' }, inputs: queued }),
+        queueInputs: (inputs: unknown[]) => { queued = [...queued, ...inputs]; },
         advanceUntil: (steps: number) => {
           if (pending === RIDE) { count.rides += 1; clock = { step: 0, ended: false }; stands = { id: 'field', moment: 'live' }; }
-          else if (pending === ON) stands = { id: 'hall', moment: purse() === 'none' ? 'bare' : 'rich' };
+          else if (pending === ON) stands = { id: 'hall', moment: purse() === 'none' ? 'bare' : purse() === LEFT_PURSE ? KEPT_HALL.moment : 'rich' };
+          // A player's leaving: Pause, Leave, and Save and leave, which keeps the ride and stands in the hall.
+          else if (pending === PAUSE && clock !== null) stands = { id: PAUSED, moment: 'first' };
+          else if (pending === LEAVE && clock !== null) stands = { id: LEAVING, moment: 'first' };
+          else if (pending === SAVE_AND_LEAVE && clock !== null) {
+            if (keeps) storage.set(KEPT, LEFT_PURSE);
+            clock = null;
+            stands = KEPT_HALL;
+          }
+          else if (stands.id === PAUSED || stands.id === LEAVING) { /* the rules stand paused */ }
           else if (pending === 'shop') stands = { id: 'shop', moment: 'first' };
           else if (clock !== null && !clock.ended) {
             clock = { step: Math.min(clock.step + steps, file.steps as number), ended: false };
@@ -348,7 +506,7 @@ function gamesOf(file: Record<string, unknown>, options: { apart?: boolean } = {
   return { count, browserOf };
 }
 
-type Done = { name: string; sha256?: string; fault?: string; screen?: Screen; road?: { route: string; first: string; passed: { pressed: string; from: string; to: string }[]; ridden?: { ride: string; window: string; seed: number; level: string; steps: number; end: unknown; beside: string[]; entries: number } } };
+type Done = { name: string; sha256?: string; fault?: string; screen?: Screen; road?: { route: string; first: string; passed: { pressed: string; from: string; to: string }[]; ridden?: { ride: string; window: string; seed: number; level: string; steps: number; end: unknown; beside: string[]; entries: number; left?: { way: string; of: number; half: number; step: number; from: string; pressed: string[] } } } };
 
 describe('a still of a screen on a road of a save that has ridden', () => {
   const all = windowsAsked(null) as Window[];
@@ -400,6 +558,34 @@ describe('a still of a screen on a road of a save that has ridden', () => {
     expect(games.count.rides).toBe(1);
     // The ride is made in the window it was recorded in, whichever window the still is of.
     expect(second[0]!.road!.ridden!.window).toBe(rode.name);
+  });
+
+  it('is the picture of the save a ride left midway leaves, says how it was left, and is another save than the ride ridden whole', async () => {
+    const file = rideOf(rode);
+    const path = stored('left', file);
+    const games = gamesOf(file);
+    const half = LEFT_AT.midway(file.steps as number) as number;
+    const leftRoad = { route: RIDDEN_ROUTE, ridden: path, left: 'midway', presses: [ON] };
+    const done = await write(games, rode, [job('kept', { screen: 'hall', moment: KEPT_HALL.moment, road: leftRoad })], `${OUT}/left`);
+    expect(done.map((d) => d.fault)).toEqual([undefined]);
+    expect(done[0]!.screen).toEqual(KEPT_HALL);
+    expect(done[0]!.road!.ridden).toMatchObject({ ride: path, window: rode.name, steps: half, end: null, left: { way: 'midway', of: file.steps, half, step: half, from: 'field/live', pressed: [PAUSE, LEAVE, SAVE_AND_LEAVE] } });
+    expect(roadWords(done[0]!.road)).toMatch(new RegExp(`a save that has ridden ${path}.*left midway at step ${half} of its ${String(file.steps)}`));
+    expect(games.count.rides).toBe(1);
+    // The same ride ridden whole is another save, made by a ride of its own; a second still of each makes none.
+    const whole = await write(games, rode, [job('rich', { screen: 'hall', moment: 'rich', road: { route: RIDDEN_ROUTE, ridden: path, presses: [ON] } })], `${OUT}/left-whole`);
+    expect(whole[0]!.fault).toBeUndefined();
+    expect(whole[0]!.road!.ridden!.left).toBeUndefined();
+    expect(roadWords(whole[0]!.road)).not.toMatch(/left midway/);
+    expect(games.count.rides).toBe(2);
+    expect(whole[0]!.sha256).not.toBe(done[0]!.sha256);
+    const again = await write(games, other, [job('kept', { screen: 'hall', moment: KEPT_HALL.moment, road: leftRoad }), job('rich', { screen: 'hall', moment: 'rich', road: { route: RIDDEN_ROUTE, ridden: path, presses: [ON] } })], `${OUT}/left-again`);
+    expect(again.map((d) => d.fault)).toEqual([undefined, undefined]);
+    expect(games.count.rides).toBe(2);
+    // A road that ends on the hall of the whole ride's save is refused of the left ride's, by name.
+    const wrong = await write(games, rode, [job('wrong', { screen: 'hall', moment: 'rich', road: leftRoad })], `${OUT}/left-wrong`);
+    expect(wrong[0]!.fault).toMatch(new RegExp(`hall/${KEPT_HALL.moment}.*stands after the road`));
+    expect(wrong[0]!.sha256).toBeUndefined();
   });
 
   it('is a fault by name, and no picture, where the ride is not there, fits no window, or ends apart from its file', async () => {

@@ -863,10 +863,11 @@
           "level": null,
           "second": null,
           "screen": "main_menu",
-          "moment": "early_locked",
+          "moment": "saved",
           "road": {
             "route": "returning",
             "ridden": "judged/la1-1-none-seed-20261203-ipad.json",
+            "left": "midway",
             "presses": [
               "menu.title.main_menu"
             ]
@@ -937,7 +938,7 @@
           "route": "returning"
         }
       },
-      "viewsNote": "Set Dec 11, 2026, 11:43 PM MT on the data set bfd6a73f2a82 by `node tools/judged.mjs --set screens-menus`. Of clip, the route returning: its level LA1.1 is steered by no ride: no view of a ride names one of LA1.1 in phoneUpright on the seed 20261202. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 11, 2026, 11:43 PM MT on the data set bfd6a73f2a82 by `node tools/judged.mjs --set screens-menus`. Of clip, the route returning: its level LA1.1 is steered by no ride: no view of a ride names one of LA1.1 in phoneUpright on the seed 20261202. First values: they may move until the unit's first round, not after. still1 stands on Main's first moment now, the Resume card (the keeper's row O2409): the ride of its road is left midway, at the half of its file's steps, by a player's presses on the page (Pause, Leave, Save and leave), so the save its Main meets has a ride kept in it; `node tools/judged.mjs --check` walks it."
     },
     "game": {
       "name": "The whole game",
