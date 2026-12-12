@@ -1,5 +1,189 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 11, 2026, 7:49 PM MT (clock read 7:48:48). en74: tests/lands la2 TO la8 WHOLE AT 0.75 ON THE HANDED HEAD'S src: 14 REDS IN 7 FILES, EACH READ TO ITS CAUSE; the lords' builder's turn eb0cb64a counted; the keeper's 24 rows answered; the contract builder's O2253 ride counted
+
+THE ORDER (the lead's en71 of 6:46 PM MT, (3), STATED): "tests/lands whole at 0.75 on your src: yes, and mail
+only what is red." And (2): the lords' builder's three files of eb0cb64a laid on my head, the count "at 0.75
+and at 1.00 ... to him and to me".
+
+NO CODE IN THIS SECTION: no file of src and no test is changed; this commit is the record alone, over
+8ad31510 (agent/enemies-holdgap). THE TREE OF EVERY MEASURE BELOW: 8ad31510a78e4217f88501b341177feabf1b1276,
+whose src is that of the handed 60c9dc4c9277c67eebe060bb33afae319d6e6e4c byte for byte (9f08e403 and
+8ad31510 add one test file and the record). Main c8fa7029 is NOT laid under it.
+
+### A. THE MEASURE
+
+ALONE, niced, one foreground command, 6:28:11 to 7:00:31 PM MT, 3,763 MB free at its start: tests/lands/la2
+to tests/lands/la8 at the view 0.75: 93 files, 7 failed, 86 passed; 1,639 clauses, 1,624 passed, 14 failed,
+1 expected fail. Beside it: mails read and written, one `git rev-parse --is-shallow-repository` (K1's look).
+THE SAME SIX FILES (all the red ones but the twin's) ON MAIN 567ee9a4's src, the tests as they stand on my
+head, 0.75, alone, 7:04 to 7:09 PM: 6 files, 132 of 132. So every one of the 12 is moved by my line.
+NOT RUN, by name: tests/lands/look (18 files); tests/lands at the view 1.00; tests/lands on main c8fa7029.
+
+### B. THE 14, word for word, a file a block, and the cause of each
+
+FIGURES OF A PROBE BELOW ARE STATED (throwaway test files of mine, removed, committed nowhere; the tree
+proved clean after: `?? node_modules` alone); what is MEASURED is the red and its message.
+
+1. tests/lands/la5/twin-second-lane.test.ts, 2 of 28: named in en72 (row O3231); the lords' builder's reading,
+   turned by him in eb0cb64a (C below). Not said again here.
+
+2. tests/lands/la2/level-1-kiter.test.ts, 5 of 13:
+   `the kiter's ride of LA2.1: the whole level on the real modules, kept alive, a view of 1 > the ride ends by
+   a Clear before the cap`: "expected true to be false" (level.ts l.164);
+   `... > every fight of the level's own row began, and each ended by a kill or by the escape of a boss whose
+   card is a Runner's: each end after its start, each start after the end before it`: "expected [ …(3) ] to
+   deeply equal []" (level.ts l.173: 2 fights of the row, 1 begun; fight 0, the Giant Pack Flanker, never
+   ended; fight 1, the Marksman, never began);
+   `the plan against the kiter's ride of the first level: the Briar Huntmistress's Fan Volley (card M1) and
+   Thorn Stakes > the Fan Volley: every volley is the card's count of lines laid on one tick, ...`: "she drew
+   her Fan Volley on this ride: expected 0 to be greater than 0" (l.210);
+   `... > Thorn Stakes: the stakes rise in sets of the card's count, ...` and `... > Thorn Stakes: every stake
+   says what it is, ...`: "her stakes rose on this ride: expected 0 to be greater than 0" (l.231, l.255).
+   CAUSE: the kiter (kept alive, the greatsword alone) earns no level before the giant and cannot fell it in
+   the cap. On mine: 2 kills, 0 hands, the cap's 72,000 steps, the Giant Dire Wolf at 1,830 of 1,918 hp at
+   the end. On main's src he has 5 kills before tick 18,100 too; at the field's clearing (tick about 18,060)
+   he rides into the gems of the cleared bodies (64 gems; pickups 7 to 18; level 2 at tick 18,247, Blight
+   Curse, then the longbow) and fells the giant by tick 23,264. On mine 36 gems lie and his way leads off
+   them (gems within 8 L: 29, then 0). No clause of the game is read broken: the four later reds are the one
+   ride that never came to the Huntmistress.
+
+3. tests/lands/la2/level-7-kiter.test.ts, 3 of 11:
+   `the kiter's ride of LA2.7: ... > the ride ends by a Clear before the cap`: "expected true to be false";
+   `... > every fight of the level's own row began, ...`: "expected [ …(2) ] to deeply equal []";
+   `the plan against the kiter's ride of the seventh level: the Hollowmoon Owl's Bare-Wing Volley > every
+   volley is the card's count of lines on one tick, ...`: "Hollowmoon Owl's fight began on this ride:
+   expected -1 not to be -1" (l.68).
+   CAUSE: the same, later. Mine: the Hollow Sentinel begun at tick 12,780 and felled at 49,650, the cap's
+   72,000 steps reached before the Owl; main's src: felled at 22,668, the Clear at step 71,142 of 72,000
+   (858 under the cap: the file stood on a thin margin there). At step 24,000 (a probe of both, capped):
+   mine 1 hand earned, the greatsword and Blight Curse, the Sentinel at 3,009 of 3,218; main's src 4 hands,
+   the longbow from tick 14,400 and the fireball, the Sentinel at 425.
+
+   THE KITER ON ALL SEVEN OF LAND 2's LEVELS THAT HAVE HIS RIDE (mine against main 567ee9a4's src; steps,
+   end, kills, hands; STATED, one ride each, the bed's first seed):
+     LA2.1  72,000 none   2 / 0     against  52,013 clear 1,229 / 5
+     LA2.2  56,063 clear  1,020 / 4  against  55,967 clear 1,218 / 5
+     LA2.3  57,389 clear  3,350 / 18 against  58,694 clear 3,631 / 23
+     LA2.5  56,634 clear  1,892 / 11 against  55,515 clear 2,148 / 11
+     LA2.6  72,000 none (the Thane felled at 71,194) 688 / 3 against 70,596 clear 4,056 / 24 (its file asks
+            no Clear, so it is green)
+     LA2.7  72,000 none   768 / 5    against  71,142 clear 1,078 / 5
+     LA2.9  57,933 clear  2,443 / 18 against  62,036 clear 3,233 / 21
+   On every level the kiter fells fewer on my line. The fighter's ride of every level of Land 2 is green.
+   WHY: NOT TRACED. A guess of mine, measured by nothing: the movers of 60c9dc4c change where bodies stand
+   about a knight who rides off (the chase that ends at touch, O969; the Flanker that goes round him,
+   O2802), so fewer stand in the greatsword's arc. Which mover it is, and whether it is one, is UNKNOWN.
+   THIS REACHES BEYOND MY PIECE (a player who keeps his distance may level more slowly): named to the lead
+   for the riders' builder's tables.
+
+4. tests/lands/la5/giants-added-move.test.ts, 1 of 5:
+   `Land 5: a giant tells its added move at a rider who stands in its range (ENEMIES-bosses.md l.637, l.648) >
+   LA5.2, the giant made of the Pack Flanker, seed 20261203: its added move is told, the rider in the range
+   of its When`: "the ride never came to the fight 0 of LA5.2; it ended {"route":"death","tick":14815,
+   "bankedGold":73,"runLevel":1,"kills":1} at tick 14815: expected -1 to be greater than 0" (l.97).
+   CAUSE: this file's kiter is NOT kept alive and he dies before the giant. On mine: 3 touches at ticks
+   10,869 to 10,946, three Single Bolts of Rime Javelineers (13,545; 13,929; 14,475), into the ring event
+   (begun 14,400) at 22.2 hp, three Grazes of the ring's Frost Draugr (14,752; 14,782; 14,815), bumped among
+   bodies that are solid (bumps 4 to 7). On main's src: one Graze in the ring, the warning reached at tick
+   18,000 with 92 hp. A LEVEL-1 KNIGHT OF A NEW SAVE ON LAND 5's SECOND LEVEL WHO KITES: one ride, one seed;
+   whether it is a balance fault is the riders' builder's table to say, not this one death.
+
+5. tests/lands/la5/elite-cards.test.ts, 1 of 56:
+   `Land 5, LA5.2: the two named elites in plain trim, on the real loop (ENEMIES-elites.md l.296 to l.356) >
+   the Caller, her band: beyond its far edge she walks on at Slow and nears him; ...`: "steps beyond the band
+   straight away from the rider: expected 12 to be +0" (l.606).
+   CAUSE: the Caller (id 273), ticks 8,204 to 8,215, 5.04 to 5.16 L from the knight, walks full strides
+   (0.03 L) along a KEPT TURN (ai.round -1) round the solid 32 (a long prop: capsule centre (-22.413,
+   22.871), half vector (-0.789, 0.132), radius 0.5), the long way round its east end while the knight is
+   west of it; each step 0.0198 to 0.0214 L farther from him, more than half a stride, the file's own line.
+   `wayRound` (src/sim/enemies/index.ts, about l.1107) is byte the same on main 567ee9a4: the ride turned
+   onto a case main has too. A ROW FOR THE KEEPER, NOT BUILT: a kept turn that leads the long way round a
+   long solid while the goal moves to the other side.
+
+6. tests/lands/la5/frostbow-rebound.test.ts, 1 of 29:
+   `LAND 5, the Frostbow's rebound stagger (O2497): a steered ride of LA5.7 > Dread Frostbow Draugr: O2527,
+   l.55, the converse on this ride: every shard whose flown line surely reaches him begins a stagger before
+   its flight is over, or finds him in the string-mend stagger already; the ride shows both`: "shards that
+   reached him in a stagger already begun: expected 0 to be greater than 0" (boss-cards.ts l.1242, the
+   file's l.183).
+   CAUSE: a showing of a steered ride. The clause of each shard holds; this ride shows no second pair in a
+   stagger already begun. The same kind as floor reader 5's line of 9:31 AM (O3144).
+
+7. tests/lands/la7/huntsman-snap.test.ts, 1 of 18:
+   `the veteran Huntsman's Inward Chain Snap on the real loop, LA7.6, LA7.7, LA7.8, LA7.9, LA7.10
+   (ENEMIES-elites.md l.457, l.448 to l.456, l.24) > the knight who dives into the hollow and stays (STAY), on
+   every level of the veteran's that holds him > a Snap is told on the tick the Orbit ends ("after S4"), with
+   the trim's fresh tell and strike, whole in the window`: "expected 262 to be 240" (l.371).
+   CAUSE, by a probe of each tick (LA7.8, seed 20261202, STAY): the Orbit is told at 168 and struck at 225,
+   its mark to end at 240. On tick 239 the knight's longbow lays a Freeze on the Huntsman
+   (`statusLaid ... freeze ... longbow`, `stunUntil` 262). His act stays `strike` with its `until` one step
+   on at every tick from 240 to 262; the Orbit's mark is gone at 240 as laid; at 262 the act is the Snap's
+   tell (until 313). So the Snap IS told on the tick his held strike ends; the file reads the Orbit's end off
+   the mark (l.259 to l.261, while it stands) and so reads 240. A FREEZE LAID ON THE LAST TICK BEFORE A
+   MARK'S END HOLDS THE ACT AND NOT THE MARK: the elites' `hold` (src/sim/enemies/elites/play.ts, not my
+   folder) and the Land 7 file's reading. The other rides with a hold show the Snap at the slid end
+   (LA7.6 and LA7.10, seed 20261202: slid 22).
+
+MY PICKS (each a test's ride or reading turned by the movers; none is a cure in my folders):
+ (a) la2 kiter LA2.1 and LA2.7: the files' owner (Land 2's team, not live; the lead's to turn) asks no Clear
+     of those two rides, as level-6-kiter does, and holds the Huntmistress's and the Owl's cards on a ride
+     that reaches them (another seed, or the fighter's). Reason: the ride's end is a chance of where gems
+     lie, and LA2.7 stood 858 steps under the cap on main already. Beside it, the balance note above.
+ (b) la5 giants-added-move: the knight kept alive (the clause is about the giant's tell, not his life).
+ (c) la5 elite-cards l.606: the steps of a kept turn round a solid excused as the file excuses a body the
+     pack leaves no room; the long way round is the keeper's new row.
+ (d) la5 frostbow-rebound: the lords' builder's, as his twin: "the ride shows both" narrowed or another seed.
+ (e) la7 huntsman-snap l.371: the Orbit's end read off his act; or, if the lead rules that a mark is held
+     with its act from the Freeze's own tick, a cure in the elites' `hold` (the elites' builder's).
+ They land with 60c9dc4c or are named known reds to the landing builder, as the twin's two.
+
+### C. THE LORDS' BUILDER'S TURN eb0cb64a, COUNTED (en73, said to him and to the lead at 7:04 PM)
+
+eb0cb64a91c33ff4987b0c15a83fbe46500c0d1a (agent/la5-lane-along-aim): tests/lands/la5/boss-cards.ts (new
+`laneRun`), twin-second-lane.test.ts, lane-run.test.ts (new), laid as copies over this tree (committed
+nowhere, laid back, the tree proved clean). ALONE: 0.75, 7:01:15 to 7:02:27 PM: 2 files, 33 of 33
+("4 casts played out, 4 with a second lane; second runs into the wall 3, into the skid 1"); 1.00, 7:02:28 to
+7:03:41 PM: 2 files, 33 of 33 ("4 casts played out, 3 with a second lane; second runs into the wall 1, into
+the skid 2"). His boss-cards.ts l.877 to l.879 reads `a.began` of main c8fa7029's boss-watch.ts: it fits once
+that main lies under. Floor reader 5, MEASURED by him on 60c9dc4c (his mails of 7:04 to 7:09 PM, STATED
+here): eb0cb64a 28 of 28 at 1.00 and 0.75 on his tree; warlord-la7-ride of 83aa0ce2 16 of 16 and
+helper-told-cut of f3db28b9 6 of 6 at 0.75, 0.67, 0.83 and 1.00.
+
+### D. THE CONTRACT BUILDER'S O2253 RIDE, COUNTED (his mail of 7:38 PM)
+
+tests/sim/integration/flanker-sides-ride.test.ts of 8cec5c74371a9fd0bc4cfc4dbd16f748c385dfc0 (blob
+5913ff22), a copy over this tree (laid back, clean), ALONE, 7:47:06 to 7:47:29 PM: 6 clauses, 4 passed, 2
+failed, both "Error: Expect test to fail" (his it.fails l.163, each seed). "SIDES seed 20261202: 237 Pack
+Flankers arrived, 88 pairs of neighbours both crouched, 0 of them on one half"; "SIDES seed 20261203: 248 ...,
+74 pairs ..., 0 of them on one half" (on main, his measure: 48 of 75 and 45 of 72). So `packSide` (7f986ea2)
+meets his clause as written. AT THE LAYING of 60c9dc4c over a main that holds his file the mark must turn in
+the same head (R53): it.fails to `it`, its row out of tests/tools/skips.list.ts; his yes for the two edits is
+given; NOT MADE (60c9dc4c is handed and is not touched; made on the lead's word, by me or at the laying).
+Told to him at 7:48 PM with what a pack is in my cure (the living Pack Flankers of one body and one form;
+the side other than the youngest living member's).
+
+### E. THE KEEPER'S ASK OF 7:43 PM (24 rows held open on nothing), answered 7:46 PM; laid in his rev 307
+
+BUILT on 60c9dc4c (ancestry MEASURED in my store): O708, O748, O778, O780, O969, O1957, O2253, O2670, O2704,
+O2706, O2718, O2724, O2802, O2807, O2991, O2992, O3046, O3047. In part, the rest the lead's word: O2014 (the
+second owed runner 20142d99), O559 (the reservation). HELD on agent/enemies-tier 66091cc9: O35, O2004. No
+cure of mine left: O575 (floor reader 3's 47d0fbc0), O2916 (floor reader 10's d7432038).
+LENT, two measures and no src, dealt by the keeper to the cards' builder (her LOT KS, part 4): L1, those two
+files ridden as copies over 60c9dc4c at both views; L2, one new test under tests/sim/enemies/ that counts the
+elite Boar Raider's tells, strikes and touches on the first Ride's level and reads each miss to its cause,
+on 60c9dc4c's src. THE TERMS OF MY FOLDER as mailed: new files only, a new name each; no src and no standing
+test edited without my yes by name; both views; a named limit; every loop bound; no number typed; no ride
+stored; the path named to me at the push.
+
+OTHER: K1's rule of 6:47 PM (no fetch with a depth): my seat is not shallow (`git rev-parse
+--is-shallow-repository` false, no shallow file), nothing to do. The keeper's number for the twin's row:
+O3231. Free at this writing: 3,758 MB.
+
+PICKS NEW IN src: 0. MANIFEST: not moved. STORED RIDES: none made, none moved by this section.
+NOT DONE: my named rows (2) the unread argument of fileGapL/fileMost, (3) O3161's two bounds, (4) the tier's
+swap to tougherTierClasses; the O2253 mark's turn; a trace of which mover costs the kiter his kills.
+
 ## Dec 11, 2026, 6:26 PM MT (clock read). en72: ROW O2873 MEASURED ON THE REAL LOOP (a test alone); AND A RED OF THE HANDED HEAD NOT NAMED IN en69, READ TO ITS CAUSE: tests/lands/la5/twin-second-lane.test.ts at 0.75
 
 THE ORDER (the lead's en70 of 5:22 PM MT, STATED): "Until the lot: a lot from the keeper, or your own open
