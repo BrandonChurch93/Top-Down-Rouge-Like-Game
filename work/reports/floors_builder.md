@@ -2,6 +2,19 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 5:14 PM MT: ROW O1158's RUN MADE BY ITS OWNER ON MAIN's src (3 files, 15 passed): YES TO CLOSE FOR LAND 1; AN OWNER'S LINE ON O1225, O2819, O3127 AND O2869, WITH TWO FAULTS OF MINE IN IT CORRECTED; THE REPORT ALONE MOVES
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHY: the lead's fb29 (take the next open thing of my own record or of the keeper's list under my name). My 26 open rows read in work/OWED.md at rev 303: one waited on a run its owner could make now (O1158), three name a sha whose standing I can read in my own store.
+- O1158 (a wall laid as the plain flat of grey), MEASURED 5:07 to 5:13 PM MT, alone, niced, a file at a time, on head f0932547 (src, replays and judged are main c8fa7029's own by `git diff --quiet`; the three files are main's own): tests/world/floors/plain-wall.test.ts: 1 file, 11 passed, 0 failed, 0 skipped; tests/world/floors/land1-rides-painted.test.ts: 1 file, 2 passed, 0 failed, 0 skipped; tests/world/floors/land1-late-rides-painted.test.ts: 1 file, 2 passed, 0 failed, 0 skipped. Said to the keeper at 5:14 PM MT: YES TO CLOSE for Land 1; the other lands stay under row O1628. (At 1:34 PM MT I had called this run NOT RUN "my tree is cut"; the three files and the stored rides they read are in my sparse lines.)
+- ANCESTRY, MEASURED 5:06 PM MT in my own store under the flag, no API (`git merge-base --is-ancestor <sha> c8fa7029`): 0e8ffa72 (O1225) and 643d31c2 (O2819) ARE under main; red 5fbfda3d and cure 2cc0d628 (O2869) ARE under main; 6cbf39cb and its red 8d1c8674 (O3127) are NOT, they lie under 133f0bf5, and tests/world/floors/wear-parts-twice.test.ts is no file of c8fa7029.
+- TWO FAULTS OF MINE IN THAT LINE, both corrected to the keeper: (1) its two times were typed, not read (corrected 5:07 PM MT); (2) it said YES TO CLOSE on O1225 and O2819, against my own reading of 1:34 PM MT, which stands (corrected 5:14 PM MT): O1225 NO (left, mine: the look called finished and the unbarred gate in the two later looks, the palest and the darkest floor; waits on the look sample); O2819 NO (left: Brandon's own eye on a ride; Brandon's column). O3127 stays in the lead's column for the landing of the lot after the seventh; O2869 YES (paving-cut-end 2 passed at 4:54 PM MT).
+- THREE ONE-LINE ASKS OF THE LEAD STAND UNANSWERED on my rows, each with my pick (they go in my next mail to him): O743, did the three fresh readers find a plain line on the mend (my pick NO: none came back to me); O1311, must the two cut gates be shown on a built site of main besides the fifty-first sheet (my pick NO); O1671, are stored rides of LA1.4, LA1.7 and LA1.9 still owed (my pick NO: each stands on the forty-seventh sheet at its raise).
+- NOT RUN: npm test whole, tsc, build (no file but this report moves).
+- src/data/MANIFEST.json does not move; no stored ride moves; no file of src or tests moves.
+- DISK, MEASURED 5:14 PM MT: 2,123 MB free.
+
 ## Dec 11, 2026, 5:06 PM MT: THE KEEPER'S LOT HD2 READ AND HANDED TO HIM (120 rows, ONE file); THE BOSS BUILDER'S NEW SHA 03c17d88 MOVES NO FILE OF src, SO MY THREE RING FILES' MEASURE STANDS BY READING; NO FILE OF MINE BUT THIS REPORT MOVES
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
