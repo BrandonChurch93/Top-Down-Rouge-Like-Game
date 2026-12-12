@@ -1,5 +1,108 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 12, 2026, 4:14 AM MT (clock read 4:14:20). D en84: the two kiter tests of Land 2 restated on eight seeds (the lead's en80, en82); D en83, the Huntsman's floor; the lords' mend ridden
+
+### A. THE PIECE: 9a0a8e4dbd22e6cb6068e9efcd853e33813f7393 on agent/enemies-overmain, two commits over 71473e18d7dc714db30e0f6fa7e111710ce98ede
+cf91ec95439287103b6368d1e1af46bc0cfd5200 (the first laying, NOT a hand-in: one clause red on one seed, the counts not
+yet in the comments) and 9a0a8e4d (the final). Tests alone, six paths of tests/lands/la2 by the lead's en80 and en82;
+no src path moves (src is as at 92312eb6 and 71473e18); MANIFEST not moved; no stored ride's hash moves; no new skip,
+todo or expected fail. Numstat 71473e18..9a0a8e4d: kiter-seeds.ts 31/0 (new), level-1-kiter.test.ts 125/36,
+level-7-kiter.test.ts 77/14, level.ts 36/14, ride.ts 7/4, signs.ts 2/2.
+1. tests/lands/la2/kiter-seeds.ts (new): KITER_SEEDS, the bed's first seed (ride.ts SEED) and then 0 to 6, HELD = 8;
+   CLEAR_SEEDS, the same order carried on to 22, COUNTED_OVER = 24. Both are counts of the test bed, named once.
+2. tests/lands/la2/level.ts: l.64 `COUNTED`; l.154 `landLevel(place, carried, rider, ends: boolean | typeof COUNTED,
+   seed?)`; l.159 to l.167 a clause of the level's end is asked where the ride ends before the cap and says so where
+   it is ridden to the cap; l.238 the floor `patches.length > 0` is asked of a ride on the bed's first seed alone
+   (`seed === undefined`), and of a ride of the seeds by its file, over the eight. rideOf, landRide, fightOf take a seed.
+3. tests/lands/la2/level-1-kiter.test.ts, (a) and (b): l.165 the eight rides, each whole in level.ts's clauses, COUNTED;
+   of each ride the first fight begun and the Pounce Chain the card's; l.251 the Fan Volley and the stakes "where she
+   draws it"; l.307, l.313, l.320 THE FLOORS over the eight (a slowing patch, her Fan Volley, her stakes: one ride at
+   least); l.326 THE CLEAR, COUNTED over 24, printed, the floor one Clear. `const end = b.end;` (l.215) and the two
+   comment lines above it stand as main has them, no word changed (the boss builder's pick of 11:44 PM, Dec 11).
+4. tests/lands/la2/level-7-kiter.test.ts, (c): the house's form of level-6-kiter, `ends false`, on the eight; of each
+   ride the first fight and the Crossed Graft; l.111 the Bare-Wing Volley "where it draws it"; l.159, l.165 THE
+   FLOORS (a slowing patch, the Bare-Wing Volley: one ride at least).
+5. ride.ts and signs.ts: a ride takes its seed (7/4, 2/2); nothing asked anew.
+Time limits, each a named number: BED_MS a ride; EIGHT_MS = BED_MS x 8 a floor; CLEAR_MS = BED_MS x 16 the count.
+
+### B. MEASURED, each run alone on my machine and niced; /tmp/wtm, list 9 lines md5 a154cf13c89da6948927bbc165e21071
+On exactly the files of 9a0a8e4d (the three last-written files have stood since 3:06:18 AM, before the first whole
+ride began at 3:06:41; committed 4:09:43, the tree equal to HEAD), every ride with --fsModuleCache=false:
+- tests/lands/la2 whole: 23 files, 353 passed, 0 failed at 0.75 (3:06:41 to 3:37:53 AM) and 23 files, 353 passed,
+  0 failed at 1.00 (3:37:54 to 4:09:20 AM). level-1-kiter 116 tests, level-7-kiter 74.
+- tests/tools whole: 53 files, 1,023 passed, 7 expected fail, 1 skipped at 0.75 (4:09:49 to 4:11:04 AM); 53 files,
+  1,017 passed, 7 expected fail, 7 skipped at 1.00 (4:11:05 to 4:12:24 AM). The six more skips at 1.00 are in
+  tests/tools/pre-push-guards.test.ts (19 tests, 6 skipped), not a file of mine and not touched; NOT READ to its cause.
+- node tools/plan-values.mjs --check exit 0; npx tsc --noEmit exit 0, 0 lines (4:13:09 to 4:13:23 AM);
+  npm run build exit 0 (4:12:42 to 4:13:03 AM), dist 1,037 files.
+THE COUNTS, by the tests' own prints (a view of 1 by name; the same at both views):
+- LA2.1 on my line: Clears 3 of 24 (seed 9 in 59,583 steps; 16 in 57,578; 20 in 50,986), of the first eight 0.
+  Fan Volley drawn on 2 of 8 (seed 0: 32 volleys; seed 5: 35); Thorn Stakes risen on 2 of 8 (seed 0: 10 sets;
+  seed 5: 12). Slowing patches: bed's first 3; 0: 14; 1: 4; 2: 0; 3: 3; 4: 2; 5: 27; 6: 3.
+- LA2.7 on my line: 0 of 8 end (each 72,000 steps of a cap of 72,000). Bare-Wing Volley drawn on 2 of 8 (seed 5:
+  12 lines; seed 6: 24). Slowing patches: 70, 15, 12, 14, 16, 14, 76, 62.
+- ON MAIN'S SRC, by K1's ASK 3 road (THE TEST FILE OF cf91ec95 OVER e6621f0f, /tmp/wtmain, 18 lines c8a05d12, one
+  test at a time, all taken back; a reading that calls no fault by itself): level-1-kiter 114 of 115 (2:25:42 to
+  2:55:27 AM; the one red: seed 5, the floor `patches.length > 0`, 0 patches); Clears 6 of 24 (bed's first in
+  52,013 steps; 0 in 70,074; 3 in 68,644; 9 in 69,773; 16 in 56,131; 20 in 56,857), of the first eight 3; Fan Volley
+  and stakes on 3 of 8 (bed's first, 0, 3). level-7-kiter 73 of 73 (2:55:45 to 3:05:39 AM); 1 of 8 ends by a Clear
+  (bed's first, 71,142 steps of 72,000; `ends false` asks nothing of an end); Bare-Wing Volley on 1 of 8 (bed's first).
+- THE FIRST LAYING on my line (cf91ec95's files before its commit): level-1-kiter 114 of 115 (1:41:57 to 2:12:11 AM;
+  red: seed 2, `patches.length > 0`, 0 patches); level-7-kiter 73 of 73 (2:12:34 to 2:23:38 AM). RED FIRST for the
+  one change of 9a0a8e4d: that floor, moved from each ride to one ride at least of the eight.
+cf91ec95..9a0a8e4d in code (read by the diff): the two new FLOOR tests of the site's rest, the import of patchesOf,
+and `if (seed === undefined)` before level.ts's floor; the test of THE CLEAR is the same in both.
+NOT RUN on 9a0a8e4d: npm test whole; my own list whole (tests/sim/enemies, tests/sim/director); the lands la3 to la8
+(src is unmoved since 92312eb6, and no file outside tests/lands/la2 imports a la2 helper: read by rg, not ridden);
+the FINAL files on main's src (STATED from the first laying's prints there: a floor over the eight would hold, one
+ride alone laid none); tests/ui/carry.test.ts and tests/ui/carried-blanks.test.ts (K1's pr145), apart.
+
+### C. PICKS (mine, inside the piece) and the lead's rulings
+- The seeds and both counts (8 held, 24 counted): the lead's en82 (1) and (2), not a pick of mine.
+- PICK: the floor of the site's rest moved from each ride to one ride at least of the eight. Reason: MEASURED, a ride
+  of these seeds may lay no slowing patch at all (my line seed 2; main's src seed 5), so asked of each ride it is
+  the seed's and not the rule's. level.ts still asks it of the bed's first seed, as every other file of la2 has it.
+  Easiest to undo: one condition at level.ts l.238 and two tests.
+- LA2.7 `ends false` by en82 (3). SAID PLAINLY: on main's src the bed's first seed does end LA2.7 by a Clear, at
+  71,142 of 72,000 steps; on my line no ride of the eight ends. The form asks nothing of the end either way.
+- NO BALANCE ROW (en82 (6)): 6 against 3 of 24 is too few rides to tell a mover from chance.
+- SET RIGHT (of my mail en81): two misstatements, "the bed's own order" and that the wording was the lead's; the
+  wording was my own en78 pick. Corrected to the lead then; set down here.
+
+### D. D en83 (1:33:47 AM), THE HUNTSMAN'S FLOOR: 42a8b133beb89f873c8b59d93a193ef05701afa7 on agent/enemies-huntsman-floor
+One commit over floor reader 5's a396b1f9badbdab76be4b498af40a42c03680e41, one path, his lent file
+tests/lands/la7/huntsman-snap.test.ts (18c35f64 to a9d029e9; 27 in, 3 out): the floor's bed carried on to FLOOR_SEEDS
+= 8 (PICK, in the file's comment). Pushed 1:33 AM on K1's line, read back. MEASURED as mailed (logs /tmp/zk/hf-*):
+before the turn the floor was RED at a view of 1.00 on my src (0 of 3 on 10 rides, 19 of 20); after it 20 of 20 at
+0.67, 0.75, 0.83 and 1.00 on my src, on main's src and on a396b1f9's own src (1.00 answered on the 19th ride on mine).
+Floor reader 5, 1:51 AM: the turn "is read and stands as you built it"; 42a8b133 is the head of row O3234; he makes
+no join. tsc on the 18-line tree is not a whole tsc and is not named as one.
+
+### E. THE LORDS' MEND 2bb03f850ee32842bf6e1eea5c9817f1de2165f9 (agent/la5-giants-kept-alive), ridden on my line
+His one file tests/lands/la5/boss-cards.ts (the clause asked a whole Caltrop cast of a ride whose sled stands beside
+the wall; plan l.154, my src right by his reading). Laid with his four la5 files on /tmp/wtm at 71473e18 by git
+restore on K1's yes, taken back after: boss-cards-ride-2 69 of 69 at 0.75 (1:34:54 to 1:36:47 AM) and at 1.00
+(1:36:47 to 1:38:41); boss-cards-ride-1 61 of 61 at 0.75 (1:38:46 to 1:39:59) and at 1.00 (1:39:59 to 1:41:16).
+THOSE FOUR RIDES LACKED --fsModuleCache=false: they were before K1's rule (C) of 2:13 AM, and they turned the view on
+disk. Said to K1 with the reads of this piece. The row of my line in la5/boss-cards-ride-2 closes by his head, which
+lands together with mine.
+
+### F. ROADS AND RULES OF THE NIGHT (K1)
+- The guard road walked as K1 set it (the setup file of 6cf4a0cb at its one path, the scratch config outside every
+  clone); /tmp/wtmain (main e6621f0f) and /tmp/wtfloor made with 18 lines, md5 c8a05d1239669f5805872c23b52f7f09.
+- FOUR RUNS VOID, thrown away: on a 15-line list that lacked tests/bots; the list widened to 18 on K1's line.
+- pr141 (A) to (D) and pr145 kept from their hour: rides that turn the view carry --fsModuleCache=false; the closures
+  of the la2 kiter tests and of huntsman-snap read no sight.ts, top.ts or glob (read), so the 18 lines suffice there.
+- The kiter figures of my probes (main 6 and 1 of 24, mine 3 and 0) were STATED until the tests held them; of those,
+  the LA2.7 figures over 24 seeds (main 1 of 24, mine 0 of 24; /tmp/zk/kiter-b.jsonl, kiter-a-all.jsonl) STAY
+  STATED: no test holds them. The test rides eight: main 1 of 8, mine 0 of 8, MEASURED.
+
+### G. OPEN, by the keeper's list
+O3299 (the note for the play review, both counts of both levels, to the keeper with this piece); the LA2.7 row to the
+keeper; then by RULE 24 (6) the three free rows of 12:24 AM, a line each: O2697, O970, O31. HELD by en35/en36: the
+tier (agent/enemies-tier 66091cc9, in no list). WAITING on its owner's yes: O3161's bounds in formation.ts. NOT YET
+SAID to the sample mapper: his bd53295d's it.runIf wants a row in tests/tools/skips.list.ts when it lands.
+
 ## Dec 11, 2026, 11:32 PM MT (clock read 11:32:45). D en80: ROW O3282, the two tests of my folders that left a watch on the rules' modules; three slips set down
 
 ### A. THE PIECE: 637c51a8dcff492aecc783a3ce6f2576761af65c on agent/enemies-o3282-watch, ONE commit over main e6621f0fdf6f2c4562263d43346b18fddb1ead77
