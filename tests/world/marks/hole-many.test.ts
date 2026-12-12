@@ -52,6 +52,11 @@
 //   before." barIn: "no wider than `bar` and longer than `LONG` of its widths [2] ... null for any other, and
 //   for one too thin to be moved in." halved: "what the cutter does not reach is laid as rectangles, their
 //   long sides the bar's own".
+//   lapped: "A straight piece laid over its neighbours: every side of a `tri` or a `box` moved out by `lap`,
+//   so the piece as it was lies wholly inside the piece as it is laid. No corner moves further than `most`:
+//   a corner of a triangle so sharp that it would is moved out by `most` along the line that halves it, and
+//   the sides that meet there lie out by less than `lap` at that end (by `lap` at their other end, where that
+//   corner is not sharp too). Gives the place and the two scales to lay it with; the turn stays."
 //   holeOf: "The hole of an item, or null where it has none that cuts: no word, a hole with no length or no
 //   width ..., or numbers that are no numbers". Hole: "its middle, the way of its length, half its length and
 //   half its width"; the contract's hole: `size` half its width, `size2` half its length, `angle` its way.
@@ -61,7 +66,7 @@
 // the square asked, and LEAST, an area under which a piece is nothing; the place, the sizes and the turn of
 // the triangle and the box of row 2 (AT), and HAIR, the digits a sum of areas is held to.
 import { describe, expect, it } from 'vitest';
-import { allOf, area, away, bandsOf, boxHole, cutParts, cutSink, cutting, holeOf, keepOf, lessOf, minus, partIn, side, sideLines, type Cutter, type Hole, type Poly } from '../../../src/world/marks/hole';
+import { allOf, area, away, bandsOf, boxHole, cutParts, cutSink, cutting, holeOf, keepOf, lapped, lessOf, minus, partIn, side, sideLines, type Cutter, type Hole, type Poly } from '../../../src/world/marks/hole';
 import type { Card, Lay } from '../../../src/world/marks/shapes';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 
@@ -1211,5 +1216,80 @@ describe('row 14 of the sweep of hole.ts: a bar of a line, whichever of its side
     const tall = sizes(piecesOf(4, 0.2, true, 0.5));
     expect(tall).toHaveLength(long.length);
     tall.forEach((size, i) => expect(size).toBeCloseTo(long[i]!, 9));
+  });
+});
+
+describe('row 15 of the sweep of hole.ts: a straight piece laid over its neighbours', () => {
+  const PX = 3;
+  const PY = -2;
+  type P = [number, number];
+  /** How far the place `p` lies outside the line from `a` to `b`, the third corner `c` being inside. */
+  const outside = (p: P, a: P, b: P, c: P): number => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const of = (q: P): number => ((b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0])) / len;
+    return -of(p) * Math.sign(of(c));
+  };
+  /** The corners of a triangle as it came and as it is laid. */
+  const both = (sx: number, sy: number, rot: number, lap: number, most: number): { was: P[]; now: P[] } => {
+    const [x, y, gx, gy] = lapped('tri', PX, PY, sx, sy, rot, lap, most);
+    return { was: cornersOf('tri', PX, PY, sx, sy, rot) as P[], now: cornersOf('tri', x, y, gx, gy, rot) as P[] };
+  };
+
+  it('with no lap a piece is laid as it came', () => {
+    for (const lap of [0, -0.01, Number.NaN]) {
+      expect(lapped('box', PX, PY, 2, 1, 0.7, lap, 1)).toEqual([PX, PY, 2, 1]);
+      expect(lapped('tri', PX, PY, 2, 1, 0.7, lap, 1)).toEqual([PX, PY, 2, 1]);
+    }
+  });
+
+  it('a box: its place stays, each of its sides lies out by the lap, whichever way its scales point', () => {
+    expect(lapped('box', PX, PY, 2, 1, 0.7, 0.01, 0.03)).toEqual([PX, PY, 2.02, 1.02]);
+    expect(lapped('box', PX, PY, -2, 1, 0.7, 0.01, 0.03)).toEqual([PX, PY, -2.02, 1.02]);
+    expect(lapped('box', PX, PY, 2, -1, 0.7, 0.01, 0.03)).toEqual([PX, PY, 2.02, -1.02]);
+  });
+
+  it('a triangle with no sharp corner: every side lies out by the lap, at both its ends', () => {
+    for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [0.5, 1.5], [-0.8, -0.6]] as const) for (const rot of [0, 0.7, -2.5]) {
+      const { was, now } = both(sx, sy, rot, 0.01, 1);
+      for (let i = 0; i < 3; i++) {
+        const [a, b, c] = [now[i]!, now[(i + 1) % 3]!, now[(i + 2) % 3]!];
+        expect(outside(was[i]!, a, b, c), `${sx}, ${sy} turned ${rot}: side ${i}`).toBeCloseTo(-0.01, 12);
+        expect(outside(was[(i + 1) % 3]!, a, b, c), `${sx}, ${sy} turned ${rot}: side ${i}`).toBeCloseTo(-0.01, 12);
+      }
+    }
+  });
+
+  it('a triangle with a sharp point: the point moves out by the most a corner may, along its middle line; the base lies out by the lap; the long sides by the lap at the base and by less at the point', () => {
+    for (const rot of [0, 0.7, -2.5]) for (const way of [1, -1]) {
+      const { was, now } = both(4 * way, 0.2, rot, 0.01, 0.03);
+      // The point: the first corner of the unit triangle.
+      expect(Math.hypot(now[0]![0] - was[0]![0], now[0]![1] - was[0]![1])).toBeCloseTo(0.03, 12);
+      expect((now[0]![0] - was[0]![0]) * Math.cos(rot) * way + (now[0]![1] - was[0]![1]) * Math.sin(rot) * way).toBeCloseTo(0.03, 12);
+      // The base, across from the point: its two ends as laid stand out of the base as it came by the lap.
+      expect(outside(now[1]!, was[1]!, was[2]!, was[0]!)).toBeCloseTo(0.01, 12);
+      expect(outside(now[2]!, was[1]!, was[2]!, was[0]!)).toBeCloseTo(0.01, 12);
+      // The long sides: out of the side as it came by the lap at the base's end, by less at the point, and nowhere inside it.
+      expect(outside(now[1]!, was[0]!, was[1]!, was[2]!)).toBeCloseTo(0.01, 12);
+      expect(outside(now[2]!, was[2]!, was[0]!, was[1]!)).toBeCloseTo(0.01, 12);
+      const atPoint = outside(now[0]!, was[0]!, was[1]!, was[2]!);
+      expect(atPoint).toBeGreaterThan(0);
+      expect(atPoint).toBeLessThan(0.01 - 1e-4);
+      expect(outside(now[0]!, was[2]!, was[0]!, was[1]!)).toBeCloseTo(atPoint, 12);
+    }
+  });
+
+  it('a triangle with sharp corners at its base: they move out by the most a corner may, and the point\'s sides lie out by the lap at the point', () => {
+    const { was, now } = both(0.1, 4, 0.7, 0.01, 0.03);
+    expect(Math.hypot(now[1]![0] - was[1]![0], now[1]![1] - was[1]![1])).toBeCloseTo(0.03, 12);
+    expect(Math.hypot(now[2]![0] - was[2]![0], now[2]![1] - was[2]![1])).toBeCloseTo(0.03, 12);
+    expect(outside(now[0]!, was[0]!, was[1]!, was[2]!)).toBeCloseTo(0.01, 12);
+    expect(outside(now[0]!, was[2]!, was[0]!, was[1]!)).toBeCloseTo(0.01, 12);
+    // The piece as it came lies wholly inside the piece as it is laid.
+    for (const p of was) for (let i = 0; i < 3; i++) expect(outside(p, now[i]!, now[(i + 1) % 3]!, now[(i + 2) % 3]!)).toBeLessThan(1e-12);
+  });
+
+  it('a triangle of no height or no width is laid as it came', () => {
+    expect(lapped('tri', PX, PY, 0, 1, 0.7, 0.01, 0.03)).toEqual([PX, PY, 0, 1]);
+    expect(lapped('tri', PX, PY, 1, 0, 0.7, 0.01, 0.03)).toEqual([PX, PY, 1, 0]);
   });
 });
