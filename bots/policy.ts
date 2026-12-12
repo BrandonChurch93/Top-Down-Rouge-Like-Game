@@ -18,6 +18,7 @@ import type { SettingName } from '../src/data/index';
 import type { CardScore } from './plan';
 import { atan2, cos, hypot, sin } from '../src/core/math';
 import { bossOwn } from '../src/sim/boss/index';
+import { PICKUP } from '../src/sim/field/index';
 import { giantOf, kitOf } from '../src/sim/boss/kit';
 import { slideTo, solidsWithin, wayRound } from './solids';
 import type { Stop } from './solids';
@@ -738,6 +739,29 @@ export function inReach(state: State, senses: Senses, v: Vec, at: number): boole
   return dist(v.x, v.y, ring.x, ring.y) < ring.r - senses.bodyR - Math.max(0, ahead - at);
 }
 
+/**
+ * The pickups that are things to take for him now: all that lie, but a food while he misses no health.
+ *
+ * RULED (row O3326; the lead's rb33 of Dec 12, 2026, 2:42 AM MT): "a food that the rules leave lying is no
+ * goal to a knight who misses no health; he rides on to his next goal, and the food is a goal again when he
+ * misses health." The rule of the field is row O1949 (src/sim/field/index.ts, usePickup; the plan's line is
+ * game-plan/GAME-PLAN-systems.md l.132, "Pickups stay on the ground until taken; they never time out, so a
+ * heal can be saved for later"): a Roast Haunch in the touch of a knight whom the heal gives nothing is not
+ * taken. With it as his goal till he touched it he rode to it and stood by it, in the touch no goal and a
+ * step out of the touch his goal again, for whole fights (MEASURED by the lords' builder on the cut 13e37adf:
+ * LA5.3 and LA5.7, rides 0 and 1, at 160 of 160, 0.28 to 0.48 L off it, the sled not chased).
+ * PICK (the lead left the reading to the rider: "his health against its top, or the rules own heal"): his
+ * health against its top, state.rider.hp under state.rider.maxHp. It is where the rules' own heal gives back
+ * more than nothing to a living knight (src/sim/rider/index.ts, heal: the lesser of the amount and what he
+ * misses), read from the state alone and with no call into the rules. Both the goal (goalOf) and the pull of
+ * what lies near a heading (steerOf) read this one list, so a haunch left lying draws him nowhere.
+ * To undo: give back `state.field.pickups`.
+ */
+export function pickupsToTake(state: State): State['field']['pickups'] {
+  if (state.rider.hp < state.rider.maxHp) return state.field.pickups;
+  return state.field.pickups.filter((t) => t.kind !== PICKUP.food);
+}
+
 /** Where the rider wants to go when nothing threatens: a chest, then what lies in sight, then round the boss, then the nearest body. Null: nowhere. */
 export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
   const p = state.rider.pos;
@@ -796,7 +820,8 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
   const reach = state.build.derived.pickupRadius;
   // A gem and gold fly to him from his pickup radius; a food, a horn, a keg and a phial are taken only at the
   // touch (game-plan/BALANCE-build.md l.118, "Non-gold, non-gem items use the 0.40 L `pickup_collect_radius_L`
-  // ... rather than Lodestone pickup radius"): each is his goal until he is that near it.
+  // ... rather than Lodestone pickup radius"): each is his goal until he is that near it, but a food that the
+  // rules leave lying for a knight who misses no health (pickupsToTake, row O3326).
   const touch = mind.senses.touchR;
   // PICK (no order of goals in the plan; the ring's wall is game-plan/ENEMIES-bosses.md l.78): inside a locked ring a thing is his goal only where he can come to it. He judges a heading by
   // the place one look ahead on (steerOf), and a place past the ring's wall is charged (placeCost): a thing
@@ -806,7 +831,7 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
   // with nothing else loose he rides round the boss. To undo: `takeable` back to `reachable(v)`.
   const takeable = (v: Vec, at: number) => inReach(state, mind.senses, v, at) && inWhen(v, at);
   const lying = [
-    ...state.field.pickups.map((t) => ({ pos: t.pos, d: dist(p.x, p.y, t.pos.x, t.pos.y), at: touch })),
+    ...pickupsToTake(state).map((t) => ({ pos: t.pos, d: dist(p.x, p.y, t.pos.x, t.pos.y), at: touch })),
     ...[...state.field.gems, ...state.field.coins].map((t) => ({ pos: t.pos, d: dist(p.x, p.y, t.pos.x, t.pos.y), at: reach })),
   ]
     .filter((t) => t.d > t.at && takeable(t.pos, t.at))
@@ -1161,7 +1186,9 @@ export function steerOf(state: State, mind: Mind): Vec {
   for (const list of [state.field.gems, state.field.coins] as { pos: Vec }[][]) {
     for (const t of list) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + draw && pulls(t.pos, draw)) loose.push({ x: t.pos.x, y: t.pos.y, at: draw });
   }
-  for (const t of state.field.pickups) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + senses.touchR && pulls(t.pos, senses.touchR)) loose.push({ x: t.pos.x, y: t.pos.y, at: senses.touchR });
+  // A food that the rules leave lying pulls no heading (pickupsToTake, row O3326).
+  const pickups = pickupsToTake(state);
+  for (const t of pickups) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + senses.touchR && pulls(t.pos, senses.touchR)) loose.push({ x: t.pos.x, y: t.pos.y, at: senses.touchR });
   // What lies farther off, as far as a pile pulls.
   const pile = draw * OWN.pileReach;
   const far: Vec[] = [];
@@ -1169,7 +1196,7 @@ export function steerOf(state: State, mind: Mind): Vec {
     for (const list of [state.field.gems, state.field.coins] as { pos: Vec }[][]) {
       for (const t of list) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + pile && pulls(t.pos, draw)) far.push(t.pos);
     }
-    for (const t of state.field.pickups) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + pile && pulls(t.pos, senses.touchR)) far.push(t.pos);
+    for (const t of pickups) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + pile && pulls(t.pos, senses.touchR)) far.push(t.pos);
   }
   // THE KEPT ARC (the switch Mind.keptArc, off in every stored, judged and table ride; the lead's ruling of
   // Dec 7, 2026, 4:11 AM MT): while a side cut of his first weapon stands, the bodies he fights are the ones

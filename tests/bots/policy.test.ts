@@ -6,6 +6,7 @@ import { PICKUP_KINDS, RULE_STREAMS, STEER_GRID, addEnemy, addHazard, hashState,
 import type { AnyShape, Enemy, Hazard, HandCard, HandOverlay, Shape, State } from '../../src/sim/contract/index';
 import { ATTACK_KINDS, ELITE_CLASS, OWN, SKILL_STREAM, bestCard, boxDistance, decide, goalOf, graceLeftS, makeMind, scoreCard, see, shapeDistance, steerOf, threatShape } from '../../bots/policy';
 import type { Mind } from '../../bots/policy';
+import { PICKUP } from '../../src/sim/field/index';
 import { readCardScore, readRecipes } from '../../bots/plan';
 import { weaponIdsByName } from '../../bots/command';
 import { rateInterval } from '../../bots/stats';
@@ -129,6 +130,9 @@ describe('steering by a plain rule', () => {
       // Inside the reach that draws a gem to him, and outside the touch.
       const near = state.build.derived.pickupRadius / 2;
       expect(near).toBeGreaterThan(touch);
+      // Row O3326: a food is a thing to take for a knight who misses health (the least he can miss); the knight
+      // who misses none is held by tests/bots/haunch.test.ts.
+      if (kind === PICKUP.food) state.rider.hp = state.rider.maxHp - 1;
       state.field.pickups.push({ id: 1, pos: { x: near, y: 0 }, kind, amount: 0 });
       expect(goalOf(state, mind)).toEqual({ x: near, y: 0 });
       // The control: a gem at the same place is his already, and no goal.
@@ -361,6 +365,8 @@ describe('steering by a plain rule', () => {
         const state = fresh();
         const mind = mindOf();
         const at = { x: far * Math.cos(1), y: far * Math.sin(1) };
+        // Row O3326: a food is a thing to take for a knight who misses health (tests/bots/haunch.test.ts).
+        if (kind === PICKUP.food) state.rider.hp = state.rider.maxHp - 1;
         state.field.pickups.push({ id: 1, pos: at, kind, amount: 0 });
         let touched = false;
         // The time to ride there twice over, and a second.
@@ -439,7 +445,9 @@ describe('steering by a plain rule', () => {
       const mind = mindOf();
       const boss = body(state, -(r - 2 * bodyR), 0, { owner: 'boss', radius: 2 * bodyR });
       state.boss = { fight: 0, last: false, card: 'test', enemyId: boss.id, stage: 'fight', warningUntil: 0, ring: { x: 0, y: 0, r, locked: true }, open: false, openUntil: 0, own: {} };
-      state.field.pickups.push({ id: 1, pos: { x: hornAt, y: 0 }, kind: PICKUP_KINDS[0]!, amount: 0 });
+      // A horn, as the ride of LA4.9 held: the first kind of the list is the food, which is no goal to the whole
+      // knight of this scene since row O3326 (tests/bots/haunch.test.ts).
+      state.field.pickups.push({ id: 1, pos: { x: hornAt, y: 0 }, kind: PICKUP.horn, amount: 0 });
       return { state, mind, boss };
     };
     // He rides as the rules move him: his steering at his speed, held at the ring's wall, a thing taken at the touch.
