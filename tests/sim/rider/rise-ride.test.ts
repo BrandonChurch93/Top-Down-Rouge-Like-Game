@@ -21,6 +21,11 @@
 //    `revive_boss_rest_s` ... Resume safety and boss rest only with live simulation, after any pending cards
 //    or touched chest. Fall or another lethal hit without a charge leads to Defeat."
 //  - l.101, G5: "A revive does not terminally record anything."
+//  - l.216, J10, "Revive during a tell": "Boss wind-up visible, shots in air, a live pool, a helper and one
+//    revive; boss partly hurt | Take lethal hit and select Rise again | Clear tell and shots; pool remains
+//    harmless during rider safety; heal to 50%, push nearby enemies and spend the charge. Boss keeps its HP
+//    and phase, rests 2 s and starts the first attack in that phase's loop; helper stays."
+//    And game-plan/ENEMIES-bosses.md l.196, of the same rise: "The fight continues."
 //  - l.121, H2: a checkpoint "immediately after a ... revive prompt or choice".
 //  - l.123, H3: an open decision has a "fresh input guard". The plan names no time of its own for the
 //    prompt's; the rider uses the guard of a hand, `card_input_delay_s` (its pick, src/sim/rider/index.ts,
@@ -36,8 +41,12 @@
 //    kiter (EveryTickRider) till the first tick a live hazard is on the field, a shot in flight or a pool, or
 //    half the level is gone, and from then the rider at the nearest body. So he lives till the shooters and
 //    the layers of pools are on the field and falls among them: on the bed's level and on every level of the
-//    land after it, both seeds.
-// Under the prompt the two who own the Revive try the door first: both answers while the guard stands, then
+//    land after it, both seeds;
+//  - `dueller` (clauses (19) to (23)): the Revive owned and Rise again answered as the riser's, but the bed's
+//    kiter till the first tick a mark of the boss is on the field, and from then the rider at the nearest
+//    body. So he lives to the level's first fight, rides in at the Giant's first attack, wounds it and falls
+//    in its ring: on the bed's level, both seeds.
+// Under the prompt the knights who own the Revive try the door first: both answers while the guard stands, then
 // every input that is no answer of the prompt, one a call (Cancel, the page's Back, among them), and only
 // then their answer.
 // The watch reads the state before and after each step, the step's events and checkpoints, and, around the
@@ -56,6 +65,15 @@
 // on none a pool lies; clause (17) follows each pool of a fall to its own end; clause (18) holds the safety
 // on his rides, among them.
 //
+// THE FIGHT AT A FALL (J10): the dueller's two rides meet J10's givens on the real loop and clause (19) is
+// red when they no longer do: he falls inside the first fight with the boss partly hurt and a mark of the
+// boss on the field (in its tell on one seed, with helpers alive; a strike under way on the other).
+// Clauses (20) to (23) hold J10's outcome there, read from the state and the events alone: the boss
+// module's own bag is never read, so "the first attack in that phase's loop" is read as the attack of the
+// fight's first mark. tests/sim/boss/rest.test.ts (its owner's) holds the rest on the boss's own words, the
+// real rider and the real boss among stubs, the fall a stand-in's; here every module is the real one and
+// the fall is the fight's own.
+//
 // NOT HELD HERE, and said so that no clause is read for more than it holds:
 //  - a pool THAT CAN HURT, at a fall or inside the safety ("harmless to the rider during
 //    `revive_safety_s`", and J10 of the same file, l.216): the pools the turner's rides meet are the waves'
@@ -68,8 +86,15 @@
 //    tests/sim/loop/gate.test.ts holds the order (the revive, then the touched chest, then the hands) on
 //    its stage;
 //  - how far each body is moved by the push (the enemies' own table; tests/sim/integration/
-//    push-table-ride.test.ts); a boss's rest and its first attack after it (no fight is reached by these
-//    knights); the Runner's clock; the gold of the Defeat (./../field/settle.test.ts and its ride).
+//    push-table-ride.test.ts); the Runner's clock; the gold of the Defeat (./../field/settle.test.ts and
+//    its ride);
+//  - of J10, in a fight: "shots in air, a live pool" (the dueller's falls meet a mark of the Giant and none
+//    of a shooter; clauses (16) to (18) hold the shots and the pools among the waves); a boss with a role, a
+//    lord and his phases (the Giant has one phase: clause (21) holds that the fight's phase and count are
+//    unmoved, absent as they are); and a boss's own lying ground at a rise (caltrops, pools, clouds: rows
+//    O3173 and O3182 of the keeper's list, with the boss's builders). A strike of the Giant that is under
+//    way at the fall is `live` and not `once`, as a pool is: the boss's rest spends it, so the dueller's
+//    rides are never read by the clauses of the pools.
 //
 // No number of the game is typed here: the charge, the share of his most, the safety, the radius, the
 // distance, the rest and the guard are read from the data.
@@ -97,7 +122,7 @@ const BOSS_REST_S = settingNumber('revive_boss_rest_s');
 /** The prompt's guard, in calls of step(): the guard of a hand (the rider's pick; the header says where). */
 const GUARD = ticksOf(settingNumber('card_input_delay_s'));
 
-type Who = 'none' | 'riser' | 'faller' | 'turner';
+type Who = 'none' | 'riser' | 'faller' | 'turner' | 'dueller';
 const WHO: readonly Who[] = ['none', 'riser', 'faller'];
 const OWNERS: readonly Who[] = ['riser', 'faller'];
 
@@ -142,7 +167,26 @@ interface Seen {
   tells: number[];
   shots: number[];
   pools: string[];
+  /** The fight, with its boss's body; null where no fight is, or its boss does not stand. */
+  fight: FightSeen | null;
+  /** The helpers alive: the id and the health of each. */
+  helpers: string[];
+  /** The marks of the boss that are not spent. */
+  bossMarks: Mark[];
 }
+
+/** What the watch reads of a fight: what a rise must not move. An opening is no part of it (the rest closes one). */
+interface FightSeen { fight: number; card: string; stage: string; phase: number | null; phases: number | null; body: number; hp: number; maxHp: number }
+interface Mark { id: number; attack: string; phase: string }
+
+function fightOf(state: State): FightSeen | null {
+  const f = state.boss;
+  const body = f === null ? undefined : state.enemies.find((e) => e.id === f.enemyId && !e.gone);
+  if (f === null || body === undefined) return null;
+  return { fight: f.fight, card: f.card, stage: f.stage, phase: f.phase ?? null, phases: f.phases ?? null, body: body.id, hp: body.hp, maxHp: body.maxHp };
+}
+
+const bossMarksOf = (state: State): Mark[] => state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent').map((h) => ({ id: h.id, attack: h.attack, phase: h.phase }));
 
 function read(state: State): Seen {
   const r = state.rider;
@@ -155,6 +199,9 @@ function read(state: State): Seen {
     tells: state.hazards.filter((h) => h.phase === 'tell').map((h) => h.id),
     shots: state.hazards.filter((h) => h.phase === 'live' && h.once).map((h) => h.id),
     pools: state.hazards.filter((h) => h.phase === 'live' && !h.once).map((h) => `${h.id} till ${h.endAt}`),
+    fight: fightOf(state),
+    helpers: state.enemies.filter((e) => e.form === 'helper' && !e.gone).map((e) => `${e.id}: ${e.hp}`),
+    bossMarks: bossMarksOf(state),
   };
 }
 
@@ -181,6 +228,8 @@ interface Step {
   still: boolean | null;
   /** The pools on the field after the call, as the watch reads them (Seen.pools). */
   pools: string[];
+  /** The marks of the boss on the field after the call (Seen.bossMarks). */
+  bossMarks: Mark[];
 }
 
 interface Asked { gate: number; tick: number; from: { x: number; y: number }; radius: number; distance: number }
@@ -261,6 +310,27 @@ class TurnRider {
   }
 }
 
+/**
+ * THE KNIGHT WHO LIVES TO THE FIGHT: the bed's kiter (EveryTickRider, the same seed) until the first tick a
+ * mark of the boss is on the field, and from then the knight who rides at the nearest body (AtRider). A
+ * rider's reckoning and no rule, as the turner's: he turns once and under no overlay.
+ */
+class DuelRider {
+  private readonly kiter: EveryTickRider;
+  private readonly at: AtRider;
+  private turned = false;
+
+  constructor(seed: number) {
+    this.kiter = new EveryTickRider(seed);
+    this.at = new AtRider(seed);
+  }
+
+  inputs(state: State): InputBody[] {
+    if (!this.turned && state.run.overlay === null) this.turned = state.hazards.some((h) => h.owner === 'boss' && h.phase !== 'spent');
+    return this.turned ? this.at.inputs(state) : this.kiter.inputs(state);
+  }
+}
+
 function ride(who: Who, seed: number, id: LevelId): RiseRide {
   // A level after the bed's own is ridden by a save that has ridden before (tests/sim/integration/level-ride.ts).
   const on: RunStart = id === start.level ? start : { ...start, level: id, firstRun: false };
@@ -268,7 +338,7 @@ function ride(who: Who, seed: number, id: LevelId): RiseRide {
   const out: RiseRide = { steps: [], rises: [], pushes: [], rests: [], last: undefined as unknown as Seen };
   const sim = createSim(begun, seed, 'computer', watched(out));
   const length = ticksOf(data.level(id).lengthS);
-  const rider = who === 'turner' ? new TurnRider(seed, length) : new AtRider(seed);
+  const rider = who === 'turner' ? new TurnRider(seed, length) : who === 'dueller' ? new DuelRider(seed) : new AtRider(seed);
   const tried = { n: NONE };
   // A ride ends with its run (or at one of its two stops below); the cap is the bed's own, twice the level's
   // length, and is never met by a run that ends.
@@ -292,6 +362,7 @@ function ride(who: Who, seed: number, id: LevelId): RiseRide {
       end: state.run.end === null ? null : state.run.end.route,
       still: frame0 === null ? null : frame(state) === frame0,
       pools: state.hazards.filter((h) => h.phase === 'live' && !h.once).map((h) => `${h.id} till ${h.endAt}`),
+      bossMarks: bossMarksOf(state),
     });
     // THE RIDE'S TWO STOPS, which a right game never meets: a knight at no health whom the world rides on
     // without (no prompt and no end), and a rise beyond the data's charges. Under such a fault the ride
@@ -630,6 +701,132 @@ describe('the fall and the rise on the real loop (GAME-PLAN-exact-rules.md l.93,
       for (const s of lived) {
         if (s.tick < until && (s.hits.length > NONE || s.hp1 < s.hp0)) faults.push(`${name}: world tick ${s.tick}, ${until - s.tick} before the safety's end: ${s.hits.map((h) => h.attack).join(', ')}, ${s.hp0} to ${s.hp1}`);
       }
+    }
+    expect(faults, shown(faults)).toEqual([]);
+  });
+
+  /**
+   * The dueller's rides: the bed's own level, both seeds, to its first fight.
+   * PICK (game-plan/GAME-PLAN-exact-rules.md l.216, J10, names no level and no boss): this level and its
+   * first fight, the Giant's, because there his rides meet J10's givens (the builder's probes of Dec 12,
+   * 2026, STATED in work/reports/rider_field_builder.md; clause (19) is red when they no longer do). To undo:
+   * another level here.
+   */
+  function duellerRides(): { name: string; r: RiseRide; rise: { before: Seen; after: Seen } | undefined }[] {
+    return BED_SEEDS.map((seed) => {
+      const r = rideOf('dueller', seed);
+      return { name: `${start.level}, seed ${seed}`, r, rise: r.rises.length === ONCE ? r.rises[NONE] : undefined };
+    });
+  }
+
+  it('(19) dueller, the bed\'s level, both seeds: J10\'s givens are met on the real loop, "Boss wind-up visible ... a helper and one revive; boss partly hurt": on every ride he rises once, from a fall inside the fight, with the boss alive and partly hurt and a mark of the boss on the field; on one ride at least that mark is in its tell, and on one at least a helper lives', () => {
+    const told: string[] = [];
+    const helped: string[] = [];
+    const faults: string[] = [];
+    for (const { name, r, rise } of duellerRides()) {
+      if (rise === undefined) {
+        faults.push(`${name}: he rose ${r.rises.length} times`);
+        continue;
+      }
+      const { before } = rise;
+      if (before.left !== CHARGES) faults.push(`${name}: ${before.left} charge(s) at his fall, not ${CHARGES}`);
+      const f = before.fight;
+      if (f === null || f.stage !== 'fight') {
+        faults.push(`${name}: he fell outside a fight (${f === null ? 'no boss stands' : f.stage})`);
+        continue;
+      }
+      if (!(f.hp > NONE && f.hp < f.maxHp)) faults.push(`${name}: the boss is not partly hurt at his fall: ${f.hp} of ${f.maxHp}`);
+      if (before.bossMarks.length === NONE) faults.push(`${name}: no mark of the boss is on the field at his fall`);
+      if (before.bossMarks.some((m) => m.phase === 'tell')) told.push(name);
+      if (before.helpers.length > NONE) helped.push(name);
+    }
+    expect(faults, shown(faults)).toEqual([]);
+    expect(told.length, 'no knight fell under a tell of the boss: J10\'s "wind-up visible" is held by nothing').toBeGreaterThan(NONE);
+    expect(helped.length, 'no knight fell with a helper alive: J10\'s "helper stays" is held by nothing').toBeGreaterThan(NONE);
+  });
+
+  it('(20) dueller: J10, "Clear tell and shots ... heal to 50%, push nearby enemies and spend the charge": after the rise no mark of the boss stands, no mark is in its tell and no shot flies; he has revive_health of his most and a charge less; the push is asked once, from where he fell, with the data\'s radius and distance', () => {
+    const faults: string[] = [];
+    for (const { name, r, rise } of duellerRides()) {
+      if (rise === undefined) continue; // Clause (19)'s fault.
+      const { before, after } = rise;
+      if (after.bossMarks.length > NONE) faults.push(`${name}: of ${before.bossMarks.length} mark(s) of the boss at his fall ${after.bossMarks.length} stand after the rise`);
+      if (after.tells.length > NONE) faults.push(`${name}: ${after.tells.length} mark(s) stand in their tell after the rise`);
+      if (after.shots.length > NONE) faults.push(`${name}: ${after.shots.length} shot(s) fly after the rise`);
+      if (after.hp !== after.maxHp * SHARE || after.maxHp !== before.maxHp) faults.push(`${name}: his health after the rise is ${after.hp} of ${after.maxHp}`);
+      if (after.left !== before.left - ONCE) faults.push(`${name}: ${after.left} charge(s) after the rise, of ${before.left}`);
+      const under = promptOf(r);
+      const gates = new Set(under.map((s) => s.gate));
+      const answer = under[under.length - ONCE]!;
+      const asked = r.pushes.filter((p) => gates.has(p.gate) && p.tick === before.tick && p.radius === PUSH_RADIUS && p.distance === PUSH_DISTANCE);
+      const owed = [{ gate: answer.gate, tick: before.tick, from: before.at, radius: PUSH_RADIUS, distance: PUSH_DISTANCE }];
+      if (JSON.stringify(asked) !== JSON.stringify(owed)) faults.push(`${name}: the push was asked ${asked.length} time(s) under the prompt: ${JSON.stringify(asked)}`);
+    }
+    expect(faults, shown(faults)).toEqual([]);
+  });
+
+  it('(21) dueller: J10, "Boss keeps its HP and phase ... helper stays": the rise moves nothing of the fight (its place in the level, its card, its stage, its phase and their count, its boss\'s body, health and most), no helper and no helper\'s health, and takes no body from the list', () => {
+    const faults: string[] = [];
+    for (const { name, rise } of duellerRides()) {
+      if (rise === undefined) continue; // Clause (19)'s fault.
+      const { before, after } = rise;
+      if (JSON.stringify(after.fight) !== JSON.stringify(before.fight)) faults.push(`${name}: the fight was ${JSON.stringify(before.fight)} and is ${JSON.stringify(after.fight)}`);
+      if (JSON.stringify(after.helpers) !== JSON.stringify(before.helpers)) faults.push(`${name}: the helpers were ${before.helpers.join(', ')} and are ${after.helpers.join(', ')}`);
+      if (JSON.stringify(after.bodies) !== JSON.stringify(before.bodies)) faults.push(`${name}: the bodies were ${before.bodies.join(', ')} and are ${after.bodies.join(', ')}`);
+    }
+    expect(faults, shown(faults)).toEqual([]);
+  });
+
+  it('(22) dueller: J10, "rests 2 s and starts the first attack in that phase\'s loop": the rest is asked once, on the call of his answer, with revive_boss_rest_s; on no world tick sooner than that after the tick of the rise does a mark of the boss stand; on that tick the boss tells again, and what it tells is the attack of the fight\'s first mark', () => {
+    const rest = ticksOf(BOSS_REST_S);
+    const faults: string[] = [];
+    for (const { name, r, rise } of duellerRides()) {
+      if (rise === undefined) continue; // Clause (19)'s fault.
+      const under = promptOf(r);
+      const gates = new Set(under.map((s) => s.gate));
+      const answer = under[under.length - ONCE]!;
+      const rests = r.rests.filter((x) => gates.has(x.gate));
+      if (JSON.stringify(rests) !== JSON.stringify([{ gate: answer.gate, seconds: BOSS_REST_S }])) faults.push(`${name}: the rest was asked ${rests.length} time(s) under the prompt: ${JSON.stringify(rests)}`);
+      // The loop's first attack, as the ride itself shows it: the first mark of the boss on the field.
+      const first = r.steps.find((s) => s.bossMarks.length > NONE)!.bossMarks[NONE]!;
+      // The world's clock stood under the prompt: the rest is counted from the tick he fell on, in world ticks.
+      const until = rise.after.tick + rest;
+      const lived = afterRise(r).filter((s) => s.worldTick);
+      const again = lived.find((s) => s.bossMarks.length > NONE);
+      if (again === undefined) {
+        faults.push(`${name}: the boss laid no mark after the rise, in ${lived.length} world tick(s)`);
+        continue;
+      }
+      if (again.tick !== until) faults.push(`${name}: the boss's first mark after the rise stands at world tick ${again.tick}, ${again.tick - rise.after.tick} after it, not ${rest}`);
+      const begun = again.bossMarks.map((m) => `${m.attack}, ${m.phase}`);
+      if (JSON.stringify(begun) !== JSON.stringify([`${first.attack}, tell`])) faults.push(`${name}: after its rest the boss shows ${begun.join('; ')}, not the tell of ${first.attack}`);
+      if (rise.before.bossMarks.some((m) => m.id === again.bossMarks[NONE]!.id)) faults.push(`${name}: the mark after the rest is a mark of his fall, ${again.bossMarks[NONE]!.id}`);
+    }
+    expect(faults, shown(faults)).toEqual([]);
+  });
+
+  it('(23) dueller: J10, "harmless during rider safety"; ENEMIES-bosses.md l.196, "The fight continues": the safety ends revive_safety_s after the tick of the rise and on no world tick before it does a hit land or his health fall; after it a mark of the boss lands on him, his arms have worn the boss further, and his second fall ends the run by death, in the same fight', () => {
+    const faults: string[] = [];
+    for (const { name, r, rise } of duellerRides()) {
+      if (rise === undefined || rise.after.fight === null) continue; // Clause (19)'s fault.
+      const { after } = rise;
+      const boss = rise.after.fight;
+      const until = after.tick + SAFE;
+      if (after.reviveSafetyUntil !== until || after.safetyUntil < until) faults.push(`${name}: the safety ends at ${after.reviveSafetyUntil} (${after.safetyUntil}), not ${until}`);
+      const lived = afterRise(r).filter((s) => s.worldTick);
+      for (const s of lived) {
+        if (s.tick < until && (s.hits.length > NONE || s.hp1 < s.hp0)) faults.push(`${name}: world tick ${s.tick}, ${until - s.tick} before the safety's end: ${s.hits.map((h) => h.attack).join(', ')}, ${s.hp0} to ${s.hp1}`);
+      }
+      // The names of the boss's attacks, as the ride's own marks give them.
+      const attacks = new Set(r.steps.flatMap((s) => s.bossMarks.map((m) => m.attack)));
+      const struck = lived.filter((s) => s.tick >= until && s.hits.some((h) => h.from === boss.body && attacks.has(h.attack)));
+      if (struck.length === NONE) faults.push(`${name}: no mark of the boss landed on him after the safety`);
+      const last = r.last.fight;
+      if (last === null || JSON.stringify({ ...last, hp: NONE }) !== JSON.stringify({ ...boss, hp: NONE })) faults.push(`${name}: the fight at his second fall is ${JSON.stringify(last)}, and was ${JSON.stringify(boss)}`);
+      else if (!(last.hp < boss.hp && last.hp > NONE)) faults.push(`${name}: the boss's health is ${last.hp} at his second fall and was ${boss.hp} at the rise`);
+      const falls = fallsOf(r);
+      const second = falls[falls.length - ONCE]!;
+      if (falls.length !== CHARGES + ONCE || r.steps[r.steps.length - ONCE] !== second || second.end !== 'death') faults.push(`${name}: ${falls.length} fall(s), the ride's end ${String(r.last.end)}`);
     }
     expect(faults, shown(faults)).toEqual([]);
   });
