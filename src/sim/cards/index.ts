@@ -38,14 +38,21 @@ function guard(state: State, ctx: Ctx): number {
   return state.run.gateTick + ctx.ticks(ctx.data.number('card_input_delay_s'));
 }
 
-/** Exact-rules C3: a reserve that is no longer a legal pick is released and its charge comes back. */
-function checkHold(state: State): void {
+/**
+ * Exact-rules C3 (l.37): a reserve that is no longer a legal pick is released and its charge comes back, and
+ * the rules say so ("release and refund the charge, show why"): the event names the item let go and the Hold
+ * charges the knight has with the one returned (row O3218; the lead's order cch210 of Dec 11, 2026). The
+ * knight's own two ways of letting a reserve go (the pick of the very item, the Banish of it) are not this
+ * door and send none.
+ */
+function checkHold(state: State, ctx: Ctx): void {
   const held = state.xp.held;
   if (held === null || legalPicks(state).includes(held)) return;
   state.xp.held = null;
   state.charges.hold += 1;
   const open = hand(state);
   if (open) for (const card of open.cards) if (card.item === held) card.held = false;
+  ctx.emit({ type: 'holdReleased', item: held, charges: state.charges.hold });
 }
 
 function close(state: State): void {
@@ -117,7 +124,7 @@ function grant(state: State, ctx: Ctx, item: DataId): void {
   ctx.modules.weapons.rebuild(state, ctx);
   // The knight's most follows the build at the pick, not at the world's next tick (the lead's ruling of Dec 8, 2026; BALANCE-build.md l.40).
   ctx.modules.rider.follow(state, ctx);
-  checkHold(state);
+  checkHold(state, ctx);
 }
 
 function openHand(state: State, ctx: Ctx): void {
@@ -125,7 +132,7 @@ function openHand(state: State, ctx: Ctx): void {
   const entry = state.xp.handQueue.shift();
   if (!entry) return;
   // Exact-rules B1, C3: the build, the Hold and the pool are read at opening; a reserve is validated just before.
-  checkHold(state);
+  checkHold(state, ctx);
   const handNo = state.xp.handsShown + 1;
   state.xp.handsShown = handNo;
   const deal = ctx.draw<Deal>('levelUp', handNo, 0, (stream) => dealHand(state, stream, handNo));
