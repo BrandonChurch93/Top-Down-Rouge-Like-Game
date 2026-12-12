@@ -2,6 +2,104 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+STANDING AT THE HEAD (the lead's el53 of Dec 11, 2026, 4:33 PM MT): the stored rides that move with the cure
+of the Captain's false snap, agent/elites-snap-not-his-red 9f5c899de4d21fc7280a34de56499da49663997f, a mover
+for the lot after the seventh, 17 of 23, MEASURED in ELITES 136, each by its path:
+replays/la1-1-all-seed-0.json, replays/la1-1-death-revive.json, replays/la1-1-death.json,
+replays/la1-1-none-seed-0.json, replays/la1-5-all-seed-0.json, judged/la1-1-none-seed-20261202-ipad.json,
+judged/la1-1-none-seed-20261202-phone-sideways.json, judged/la1-1-none-seed-20261202-phone-upright.json,
+judged/la1-1-none-seed-20261202-wide.json, judged/la1-1-none-seed-20261203-phone-upright.json,
+judged/la1-1-none-seed-20261203-wide.json, judged/la1-10-all-seed-20261203-ipad.json,
+judged/la1-5-none-seed-20261202-phone-upright.json, judged/la1-5-none-seed-20261202-wide.json,
+judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.json,
+judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
+that lot.
+
+## ELITES 139: the fifty-ninth sweep: 6 of 36 stand, one held, five change nothing; two tests of mine stood on the cards' memo, mended (Dec 11, 2026, 6:12 PM MT, clock read)
+
+THE STORED RIDES THAT MOVE WITH THE CURE (the lead's el53): from this record on the 17 paths stand at the
+head of this file, above every record, so that they are its first lines whatever is written after; unchanged
+since ELITES 136; the cure's head is unchanged, agent/elites-snap-not-his-red
+9f5c899de4d21fc7280a34de56499da49663997f.
+
+THE FIFTY-NINTH SWEEP. Head: agent/elites-sweep f42a0f630e3898cb112017da7a581f9cacfa7d20 (tree 43f13242,
+parent 22edb363; three files of tests/sim/enemies/elites: patches.test.ts +7 and -0,
+second-card-after-first.test.ts +2 and -2, sweep-edges.test.ts +19 and -0; no file of src; the cure is not
+on this line). Pushed and read back by git ls-remote. Free disk 6260 MB.
+
+MEASURED on that head (6:07:00 PM to 6:07:51 PM): the fast folder with tests/engine-math.test.ts (real-loop
+and soak files left out) 67 files, 3345 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node
+tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak
+files, the whole npm test, the build, tests/lands.
+
+THE SWEEP. Seed 59, the third set, 5:27:31 PM to 5:50:42 PM, alone: 36 changes (30 of play.ts, 6 of
+cards.ts); by the tool 31 caught and 5 stood, none without an end. One of the 31 was caught by a fault of
+two tests and by nothing else (the memo, below): with the mend 30 are caught and 6 stand, and the tally
+takes those. Caught, by operator, the memo's row counted as standing: ": false" to ": true" 1 of 1; the
+statement after an "if (...)" dropped 5 of 5; ": true" to ": false" 5 of 5; a whole statement dropped 13 of
+15; "return;" to ";" 2 of 3; "else if (" to "if (" 0 of 1; "continue;" to ";" 1 of 1; a minus dropped 2 of
+4; "break;" to ";" 1 of 1. The four files equal to the kept copies by cmp after it and after each run below,
+no vitest left running.
+
+A FAULT OF TWO TESTS OF MINE, MENDED. cards.ts l.1580, `eliteCards`, "built.set(key, cards);" dropped (a
+memo of the cards a step rate and a trim) took 182 s in the sweep and was called caught. Run alone and whole
+(5:51:18 PM to 5:55:18 PM, 238.69 s): 3329 passed, 2 failed, both in
+tests/sim/enemies/elites/second-card-after-first.test.ts, both "TypeError: Cannot read properties of
+undefined (reading 'data')": the two handed `bed.ctx.ticks` on unbound, and stood only because the bed had
+made the cards before, so the clock was never asked. Mended: the clock is handed on as a function of its
+own, as every other test of the folder does. With the mend and the memo dropped that file is 37 passed of 37
+(47.60 s), and the probe's 384 hashes are the same: the change is caught by nothing and changes nothing but
+the time. NOT RUN: the whole folder again with the memo dropped after the mend; the two runs together cover
+it.
+
+HELD, one (red with the change, MEASURED 6:05 PM; green without):
+- play.ts l.1518, `ruleSiteFree`, "} else if (h.phase === 'tell'" with "} if (": a claim or a rest of a
+  land's rule that names no effect would be read as a mark in its tell too, and hold the site. The regulars'
+  hand names 'none' on both (src/sim/enemies/lands/shared.ts `restSite`, src/sim/enemies/skirmisher.ts
+  `reservePool`), so no ride of the game parts the two (0 of 384 plays differ): STATED, no state the game is
+  known to reach. Held as the hand's own word, "read here by those words": two clauses in
+  tests/sim/enemies/elites/patches.test.ts, "the site beside the regulars'": "a claim in its tell that names
+  no effect: expected +0 to be 1" and, with the first taken out for that run and put back by cmp, "a rest in
+  its tell that names no effect, its own shape on the site and its footprint clear of it: expected +0 to be
+  1".
+
+CHANGE NOTHING, five: the memo above, and four, each STATED by reading and by the probe (no test; the plays
+of the fifty-eighth sweep, and each card again on a bed whose knight takes its hits, left as its first group
+lands; the zone hashed beside the rest):
+- play.ts l.974, `groundZone`, "if (z.hz >= 0) return;" with ";": the line under it asks the ground for the
+  zone's own hazard and returns the same. The same 384 hashes.
+- play.ts l.2031, `think`, "let fresh = -1;" with "1", and play.ts l.2080, the pivot's "lookAt(state, host,
+  e, bag, -1)" with "1": `fresh` is read by one card's When alone, as nought or not (cards.ts, "look.fresh
+  === 0"). The same 384 hashes with each.
+- play.ts l.2467, `leave`, "bag.landed = [];" dropped: 3 of 384 hashes differ, and by the hand's list of
+  what landed alone: MEASURED on two of the three plays, tick by tick (327 ticks compared), everything else
+  the probe prints is the same. A group that landed is kept under the number of its cast; every read of it
+  is by the number of the cast under way or of a mark the hand still holds; `leave` ends both, and the
+  numbers only rise (`beginCard`, "bag.cast += 1"). So a key that no rule reads stays in the bag until the
+  next card. Its neighbour of the fifty-eighth sweep ("bag.hz = [];") is of the same kind.
+
+TALLY, sweeps 8 to 59 (ELITES 138's figures and this sweep's): 1,422 changes, 1,148 caught, 2 did not end,
+272 stood: 99 held, 165 change nothing, 8 named and not held; beside them 2 made by hand, held. 1,678 rows.
+
+THE TOOL'S COUNT at seed 60, read on agent/elites-sweep: play.ts 329 changes on 288 lines; cards.ts 26
+changes on 23 lines; none of reads.ts or way.ts.
+
+A WORD ON THE TOOL: it runs the folder with a bail at the first failure, and its column of the first failure
+then names the first file of the list and not the test that failed; the verdict is the run's exit alone.
+That is how a catch by a fault of a test passed for a catch here. From now a row called caught that takes
+more than twice the folder's time is run again alone and whole before its verdict is taken. Of all the rows
+of all the sweeps, three called caught took more than 100 s: the memo above; play.ts l.720 of this sweep,
+`tend`, "bag.hz = [];" dropped (126 s in the sweep), run again alone and whole (6:09:41 PM to 6:11:41 PM):
+exit 1, 63 of the files' workers ended on "Fatal JavaScript invalid size error", for the hand then pushes
+onto the list it walks and the list grows without end: caught by a crash and not by an expect, for its own
+reason; and play.ts l.1440 of the forty-ninth sweep, the ridge's spine, "d += r" with "d -= r" (155 s), not
+run again: STATED by reading, a loop that pushes without end, the same kind. The 2 rows of the tally that
+did not end within the tool's time stand in it as they were.
+
+MAILS: el110 (5:27 PM) to the lead. The prober's lines of 5:36 PM (the pool of the API) are read: I made no
+call of the API between 5:14 PM and now. Every git of this head and of this record ran under
+GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 138: the Sun-Priestess's list is held by a test, green with the cure and without; the fifty-eighth sweep: 7 of 36 stood, one held, six change nothing (Dec 11, 2026, 5:27 PM MT, clock read)
 
 THE STORED RIDES THAT MOVE WITH THE CURE, 17 of 23, kept in the first lines of this record by the lead's
