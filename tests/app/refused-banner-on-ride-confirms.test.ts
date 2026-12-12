@@ -1,4 +1,4 @@
-// THE BANNER OF A STORE THAT REFUSES STANDS OVER THE OTHER TWO PROMPTS OF A RIDE: A FAILING TEST, NO CURE.
+// THE BANNER OF A STORE THAT REFUSES STANDS OVER THE OTHER TWO PROMPTS OF A RIDE AND OVER THE PAUSE: A FAILING TEST, NO CURE.
 // Floor reader 7, Dec 11, 2026, 11:08 PM MT, on 9fa3fcf9, for the keeper's lot OJ (save notices under a prompt
 // on a ride).
 //
@@ -15,8 +15,14 @@
 //
 // WHY, by reading. src/app/leave-banner.ts lays the banner on the Leave prompt alone (`bannerStands` asks for
 // the screen `leave_prompt`), and says so itself: "NOT DONE HERE: the banner over the End the run confirm, the
-// Restart confirm and the Pause". The Pause is NOT judged here: whether it is a prompt in H7's sense is the
-// lead's to say. THE CURE LIES IN FILES THAT ARE NOT FLOOR READER 7's: this file is the measure alone.
+// Restart confirm and the Pause". THE CURE LIES IN FILES THAT ARE NOT FLOOR READER 7's: this file is the measure
+// alone.
+//
+// THE PAUSE, added Dec 11, 2026, 11:40 PM MT, by the lead's ruling fr7r12 of 11:36 PM MT: "THE PAUSE TAKES THE
+// BANNER. ... the exact rule H7 says that over a prompt it stands outside the prompt, and that it is not drawn
+// over live play; the rule BN ... sets it at the top of the design box and says the same of live play; the Pause
+// is not live play. So it stands there over the Pause too, outside the Pauses panel." This file measures that
+// the Pause SAYS the banner while the store refuses; where it stands on the Pause is not measured here.
 //
 // THE WAY TO THE PROMPTS is that of tests/app/leave-refused.ts (`leaveRefused`): a ride begun on a store that
 // keeps, the store shut, the Pause, the Leave prompt.
@@ -69,6 +75,19 @@ describe('a store that refuses in the middle of a ride: the banner stands over e
       expect(core.screen().id).toBe(prompt.id);
       expect(saves.status(), 'the store still refuses').toBe('cannotSave');
       expect(said(core, BANNER()), `${prompt.name} says "${BANNER()}"`).toBeGreaterThan(NONE);
+    }, RIDES_REAL_LOOP_MS);
+  }
+});
+
+describe('a store that refuses in the middle of a ride: the banner stands over the Pause (H7; rule BN; the lead\'s ruling fr7r12)', () => {
+  for (const window of WINDOWS) {
+    it(`${window}: the Pause says the banner while the store refuses`, async () => {
+      const { core, saves } = await leaveRefused(window);
+      core.act(CANCEL); stepTo(core, PAUSED);
+      await settled(saves);
+      expect(core.screen().id).toBe(PAUSED);
+      expect(saves.status(), 'the store still refuses').toBe('cannotSave');
+      expect(said(core, BANNER()), `the Pause says "${BANNER()}"`).toBeGreaterThan(NONE);
     }, RIDES_REAL_LOOP_MS);
   }
 });
