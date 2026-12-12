@@ -42,7 +42,7 @@
  */
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
-import { flareLaid } from './flare';
+import { flareShare, paintUnder } from './flare';
 import { eased, layShotShadow } from './hatchets';
 import { BELL } from './open';
 import { ringLeft } from './pyre';
@@ -211,8 +211,9 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
   /** A picture as paint at `body`, then, where the player's `flashing` lays a blow's light, as light added at `glow`. */
   const twice = (sink: WorldSink, name: string, f: Frame, x: number, y: number, sx: number, sy: number, rot: number, alpha: number): void => {
     if (!(alpha > 0)) return;
-    sink.picture(name, x, y, sx, sy, rot, WHITE, alpha * FALCONS.body, f.ax, f.ay, false);
-    if (flareLaid(sink)) sink.picture(name, x, y, sx, sy, rot, WHITE, alpha * FALCONS.glow, f.ax, f.ay, true);
+    const share = flareShare(sink);
+    sink.picture(name, x, y, sx, sy, rot, WHITE, paintUnder(alpha * FALCONS.body, alpha * FALCONS.glow, share), f.ax, f.ay, false);
+    if (share > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, alpha * FALCONS.glow * share, f.ax, f.ay, true);
   };
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'circle' || !(item.size > 0) || !(facts.partRadiusL > 0)) return;
@@ -253,10 +254,15 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
     if (item.size2 > 0) {
       // IN FLIGHT: at the rules' place of this tick, lifted; whole once it has flown the ease from its perch
       const way = item.angle;
-      const on = item.arc > 0 ? eased(item.arc / (FALCONS.easeR * r)) : 1;
+      // THE WORD OF `arc` ON A FLOWN CIRCLE (src/contracts/world.ts at `shape`, T55, restated by kit/REQUESTS.md R228, Dec 10, 2026): 0 is NOUGHT,
+      // the tick of a turn or of the release: it has flown nothing, so it stands at the start of its ease and lays no trace; BELOW 0 is NOT TOLD
+      // (its shape says no `sinceTurn`), "and the trace is then drawn as before the word": the bird whole and the trace at its whole length (PICK:
+      // this painter was written after the word, so "before the word" is the form that reads no corner).
+      const told = item.arc >= 0;
+      const on = told ? eased(item.arc / (FALCONS.easeR * r)) : 1;
       const bx = item.x, by = item.y - height * FALCONS.low;
       layShotShadow(sink, item.x, item.y, r, left * on, shadow(), FALCONS.shadowDiscs);
-      const long = Math.min(item.arc, FALCONS.traceR * r);
+      const long = told ? Math.min(item.arc, FALCONS.traceR * r) : FALCONS.traceR * r;
       const alpha = FALCONS.traceAlpha * left * on * bright;
       if (long > 0 && alpha > 0) {
         // the shape `fade` falls from its near end to nothing at its far end: the near end on the bird, the far

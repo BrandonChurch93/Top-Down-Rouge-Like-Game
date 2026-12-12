@@ -86,6 +86,7 @@ import { CHEST_SHOW_SEATS, chestShowLayers, chestShowPaint, chestShowShares, che
 import type { ChestShowLayers } from './chest-show-paint';
 import { HAND_DEPTHS, RANK_WORDS } from '../ui/hand-moment';
 import { revivePatch } from '../ui/revive-patch';
+import { underSaveBanner } from '../ui/save-banner';
 import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
 import { TapWatch } from './inputs/tap';
@@ -1057,6 +1058,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The review door of the play copy lays its line, and on a fresh save's Title the way to Main, after the
     // screen's binder (src/app/review-door.ts); never on a screen opened from outside with its fixed state.
     if (!plated && !core.fixed() && core.review !== null) laid = core.review.lay(laid, screen, sibling);
+    // THE SAVE'S BANNER ON A SCREEN WHOSE FILE HOLDS NONE (rule BN, game-plan/SCREENS-menus.md l.511; the tools
+    // builder's faults 1b and 2b; src/ui/save-banner.ts, where the three ways it is laid are written): the banner
+    // the core names for the screen showing (`Core.banner`: none over live play), from the notices' own composed
+    // form of this window's family and Text size, last of all that is laid. Until that form has come the screen
+    // is not laid, as with a sibling's file.
+    const troubled = plated ? null : core.banner();
+    const changedState = troubled !== null && core.saveChanged();
+    const bannerForm = (id: string, from: string): LayoutFile | null => { const held = borrow(id, from, pct); if (held === null) owed = true; return held; };
+    if (troubled !== null) laid = underSaveBanner(laid, troubled, bannerForm, changedState) ?? laid;
     if (owed) { stale = true; return; }
     // A binder that measures its own words asked for the widths' table before it had come (src/ui/own-words.ts,
     // G3's seam): the screen is not laid until it has, as with a sibling's file, and is laid again then.
@@ -1154,6 +1164,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       risen = () => {
         let rest = bound(screen.id, whole, state, resting, true, sibling, view, flashing);
         if (review !== null) rest = review.lay(rest, screen, sibling);
+        // The save's banner stands on the results at rest as on their rise (above).
+        rest = underSaveBanner(rest, troubled, bannerForm, changedState) ?? rest;
         composed = compose(rest, lay, { overScene: over, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
         // The key of no screen: the screen that comes is composed as any other.
         composedKey = `${key}${AT_REST}`;

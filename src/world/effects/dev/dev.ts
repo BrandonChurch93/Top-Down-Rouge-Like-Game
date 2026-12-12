@@ -34,6 +34,7 @@ import { CAP_SHOWN } from '../../../scenes/level/ground-step';
 import * as groundStep from '../../../scenes/level/ground-step';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
+import { shapeBox } from '../../../sim/contract/state';
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../../contracts/world';
 import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unregister } from '../../index';
 import type { WorldDoor } from '../../index';
@@ -47,12 +48,14 @@ import type { BigWords } from '../steel';
 import { bigDeathSprayWith } from '../index';
 import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, WINGS, flashOf, rotBurst, trailFire, wingsOf } from '../mutations';
 import { SWING, greatswordCut, lightAt } from '../greatsword';
-import { flareLaid } from '../flare';
+import { FLARE_DROPPED, flareLaid } from '../flare';
 import { installRider } from '../../rider/index';
 import { sparkTrial } from './sparks';
 import type { SparkFoe, SparkWords } from './sparks';
 import { WING_ROOTED as WING_ROOTED_FRAMES, wingOffer, wingRooted } from './wings';
 import { censerDrift as censerDriftPainter } from './drift';
+import { busiestOf } from './busiest';
+import type { StepEvents } from './busiest';
 import type { DriftCurl, DriftOffer } from './drift';
 import riderRigOfWing from '../../rider/rig.json';
 import { REDUCE_MOTION, RING_LOOKS } from '../rings';
@@ -72,10 +75,10 @@ import { laidOnBareFloor } from './measure';
 import { CHARGE_LOOK, CHARGE_WORDS, chargePainter } from './unbroken';
 import type { ChargeWords } from './unbroken';
 import { lanceTimes } from '../../../sim/weapons/knight_lance';
-import { drawnAt, quarrelPainter, sightGlint } from './quarrel';
+import { GLINT, drawnAt, quarrelPainter, sightGlint } from './quarrel';
 import type { QuarrelFacts, QuarrelLook } from './quarrel';
 import { MUSTER_TRIAL, musterBandTrial } from './muster';
-import { musterRow } from './muster-row';
+import { musterBandCapsule, musterRow } from './muster-row';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK } from '../muster';
 import type { MusterLook } from './muster';
 import { KEG as KEG_LOOK, KEG2 as KEG2_LOOK, KEG_FRAME, kegAt, kegBlast, kegFlight, kegRoll, kegSize, kegView, kegViewAt, rollFrame } from './kegs';
@@ -103,14 +106,14 @@ import { greatBurst, greatBurstLife } from './great';
 import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
 import { FALCON_CUT } from '../falcons';
 import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
-import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
+import { HATCHET_BURST_SETTING, HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
 import { REACH, REACH_STATE, greatswordReach, tellFill } from '../reach';
 import { lightLeft, listed } from '../weapons';
 import { HUNT_MARK as HUNT_MARK_WORD, MARK as MARK_LOOK, huntMark } from '../hunt';
 import { SHUFFLE_DUST_LOOK, shuffleBoot, shuffleDust } from '../ogre';
 import { shuffleDustTicks } from '../../../scenes/level/kinds';
 import { STONE_BOUNCE_LOOK, STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from '../stones';
-import { pyreRing } from '../pyre';
+import { isOver, pyreRing } from '../pyre';
 import { BELL_PART_SETTING, CENSER_PART_SETTING, FIREBALL_PART_SETTING } from '../open';
 import type { PyreWords } from './pyre';
 import { bandAt as pyreBandAt } from '../../../sim/weapons/pyre_nova';
@@ -119,6 +122,7 @@ import { DEG, LEFT, TURN, facingAngle, wayForward } from '../../../sim/weapons/f
 import { GREAT_BARREL_PART, greatBarrel, greatBarrelFuse } from '../great';
 import { KEG_PUFFS } from '../kegs';
 import { CHAIN as CHAIN_LOOKS, haulChain } from '../haulchain';
+import { ARROW as ARROW_LOOKS, arrowAt, arrowDark, cutoffArrow } from '../cutoff';
 import { DEAD_FUSE_CARD, deadFusePainter } from '../deadfuse';
 import { deadFuseFacts, deadFuseLifeTicks } from '../index';
 import { swingPaintedForL, wingArcDeg } from '../index';
@@ -214,6 +218,11 @@ function inputs(state: State, hz: number): InputBody[] {
 /** The inputs of a replay on hand, by the tick of the gate each was taken at; null while the page's own rider rides. */
 let replayInputs: Map<number, InputBody[]> | null = null;
 let played = 0;
+/** For a measure alone (`busiest`): by step played, how many events the rules reported on it, by the event's own name. Read only; nothing of the ride reads it. */
+const eventsOfSteps: StepEvents[] = [];
+/** For a measure alone (`guideBlocks`): the pad the drawn picture is read back through, and the sRGB bytes made linear once. */
+let guidePad: HTMLCanvasElement | null = null;
+let guideLinear: Float64Array | null = null;
 /** `rideOn`: the count of steps the ride stops at, or -1 (rideToTick stops at its tick alone). */
 let stepStop = -1;
 
@@ -410,9 +419,9 @@ let quarrelled: Quarrelled | null = null;
  * THE MUSTER LINE'S ROW, A SHEET'S STAND-IN, NOTHING OF IT IN THE GAME (dev/muster.ts; `musterHere`). No main lists the
  * band yet (the scene's row of Dec 6, 2026, 3:24 PM MT), and this page rides a level, not a boss's fight: the two sides
  * of the row are stand-in hazards laid in a copy of the state as the rules lay them on a marching tick (a copy of
- * src/sim/boss/warlord.ts, rowReach and rowOf, AS THEY STAND SINCE de73a091: the capsule's far tip ON the wall on the
- * row's middle line, by the lead's ruling of Dec 8, 2026, 6:12 AM MT; dev/muster-row.ts, moved after the rules by his
- * order of 9:04 AM MT and held to them by a check), read by name from the card W4 and `boss_arena_radius_L`; the ring is the page's own,
+ * src/sim/boss/warlord.ts, rowReach and rowOf, AS THEY STAND SINCE 822b148c: each side the contract's BOX from the
+ * aisle's edge to the wall, by the lead's order br196 of Dec 11, 2026, 7:54 AM MT; dev/muster-row.ts, moved after the
+ * rules and held to them by a check; the band's own capsule is the scene's working from that box, musterBandCapsule there), read by name from the card W4 and `boss_arena_radius_L`; the ring is the page's own,
  * round the knight, and NO WALL is drawn), each with a printed mark of the family `stampede`: the floor still to be
  * struck on its side, from the row's back to the far wall (square at the page's wall, where the game's is cut round).
  * The marks' painter draws them. The band is the item the scene will list (kind `burst`, look 'muster.band', form
@@ -451,6 +460,8 @@ type Kegged = {
   game?: Map<number, { look: GameKegLook; item: KegItemOfScene }>;
 };
 let kegged: Kegged | null = null;
+/** What `arrowView` asked of the game's painter on the picture last shown (see `arrowSeen`). */
+let arrowSaid: Record<string, unknown>[] = [];
 /**
  * THE KEGS BY THE GAME'S OWN PAINTERS (src/world/effects/kegs.ts, kegPainter; the lead's order of Dec 5, 2026, 9:10 AM
  * MT: "lob and blast built at T49"): `kegsAs('game')` and the stills of `kegsHere` and `kegsRide` are laid by the
@@ -463,9 +474,12 @@ let kegsBy: 'draft' | 'game' = 'draft';
 let pyreWords: PyreWords = PYRE_WORDS;
 function pyreBy(by: 'band' | 'embers' | 'rule' | 'built'): void {
   // `built`: the game's own painter (src/world/effects/pyre.ts), named as index.ts names it
-  if (by === 'built') { register('shape', PYRE_LOOK, ANY, pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING))); return; }
-  if (by === 'band') register('shape', PYRE_LOOK, ANY, pyreBand(frameInfo, effects, () => pyreWords, trailBandL(), settingNumber(FIREBALL_PART_SETTING)));
-  else if (by === 'embers') register('shape', PYRE_LOOK, ANY, pyreEmbers(frameInfo, effects, () => pyreWords));
+  // R192: the scene lists the ring twice (the contract's word `over` on the second). The game's painter lays its two halves (`twice`); a draft of this
+  // page is laid whole on the first listing alone.
+  if (by === 'built') { register('shape', PYRE_LOOK, ANY, pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING), true)); return; }
+  const once = (p: WorldPainter): WorldPainter => (item, sink) => { if (!isOver(item)) p(item, sink); };
+  if (by === 'band') register('shape', PYRE_LOOK, ANY, once(pyreBand(frameInfo, effects, () => pyreWords, trailBandL(), settingNumber(FIREBALL_PART_SETTING))));
+  else if (by === 'embers') register('shape', PYRE_LOOK, ANY, once(pyreEmbers(frameInfo, effects, () => pyreWords)));
   else unregister('shape', PYRE_LOOK, ANY);
 }
 const GAME_FLASH_BY = GAME_KEG_FLASH.by;
@@ -1240,11 +1254,116 @@ let raysNone = false;
 /** For a sheet alone (`muteShapes`): the weapons' shapes of these looks are painted by nothing, so that a still with and a still without tell what such a painter drew and where. */
 const shapesMuted = new Set<string>();
 /**
- * For a sheet alone (`stonesNoCorner`): the Rune Stone is painted as if the scene told no word of its last corner (`arc` 0 on the item it is handed: "not told",
- * src/contracts/world.ts at `shape`, T55), by the game's own line of weaponLines; the state and the scene's list are not touched. The still with the word set
- * beside the still without tells what reading the word changed (the cure of Dec 10, 2026, stones.ts, layTrace).
+ * For a measure alone (`unlightShapes`; the flashes of a ride, the lead's fx95): the weapons' and mutations' shapes of these looks are painted by the game's
+ * own line, handed a sink whose `flashing` reads `reduced`, so that their ADDED LIGHT is not laid (flare.ts) while every other painter lays its own. The
+ * run with the word set beside the run without tells whose light a flash was. The state, the scene's list and the player's setting are not touched.
+ */
+const shapesUnlit = new Set<string>();
+/**
+ * ONE copy a sink, kept (the cure of Dec 11, 2026, 11:21 AM MT): the fire trail caps the stamps of one picture as one BY THE SINK it is handed (mutations.ts,
+ * passOf), so a new copy for every item gave every stamp a picture of its own and the trail was laid uncapped. MEASURED by it: a trial's run under Flashing
+ * reduced did not equal the build's own run block for block. A run made with the word before this cure drew the fire trail so; its figure is of that.
+ */
+/**
+ * A painter of a trial SAYS WHAT THE GAME'S PAINTER SAYS (the words a painter carries for the scene, src/contracts/world.ts: `dimInMark`, `wholeOverFoes`),
+ * and a form with a painter of its own is wrapped as its look is (the cure of Dec 11, 2026, 11:27 AM MT). MEASURED before it: a wrapped Censer said no
+ * word, so the scene held its smoke to another cap (weapon_ground_alpha_max, not censer_smoke_alpha_max_outside_mark), and a trial's run under Flashing
+ * reduced did not equal the build's own run block for block round the knight. A run made with `unlightShapes` or `dimShapes` before this cure drew so.
+ */
+function sayingAs(game: WorldPainter, trial: WorldPainter): WorldPainter {
+  return Object.assign(trial, { ...game });
+}
+const unlitOf = new WeakMap<WorldSink, WorldSink>();
+function unlit(sink: WorldSink): WorldSink {
+  let out = unlitOf.get(sink);
+  if (!out) {
+    out = Object.create(sink) as WorldSink;
+    Object.defineProperty(out, 'flashing', { value: FLARE_DROPPED[0], enumerable: true });
+    unlitOf.set(sink, out);
+  }
+  return out;
+}
+/**
+ * For a trial alone (`dimShapes`; the cure of the flashes of level 5, the lead's fx115 of Dec 11, 2026, 7:27 AM MT, and fx119 of 10:42 AM MT: the weapons'
+ * added light under Flashing on at about a third with the paint raised, THE SHEET FIRST, nothing built into the game before he has seen it): the weapons'
+ * and mutations' shapes of these looks are painted by the game's own line, handed a sink that lays every ADDED picture at `share` of its strength, and the
+ * paint laid just before it (the same frame at the same place: a painter lays a piece as paint and then as light, flare.ts) raised by `raise` of what the
+ * light gave up, held at 1. Nothing else of a call is changed, no call is added, dropped or put in another order. The state, the scene's list and the
+ * player's setting are not touched; no painter's file is. What the trial shows is what a painter WOULD lay: the game lays none of it.
+ */
+const shapesDim = new Set<string>();
+const dimWay = { share: 1, raise: 0 };
+type PictureCall = Parameters<WorldSink['picture']>;
+const ALPHA_AT = 7, ADD_AT = 10;
+const dimmedOf = new WeakMap<WorldSink, { sink: WorldSink; flush: () => void }>();
+/** One copy a sink, kept, as `unlit` keeps its own and for its reason. */
+function dimmed(sink: WorldSink): { sink: WorldSink; flush: () => void } {
+  let made = dimmedOf.get(sink);
+  if (!made) { made = dimmedNew(sink); dimmedOf.set(sink, made); }
+  return made;
+}
+function dimmedNew(sink: WorldSink): { sink: WorldSink; flush: () => void } {
+  let held: PictureCall | null = null;
+  const flush = (): void => { if (held) { const h = held; held = null; sink.picture(...h); } };
+  const picture = (...call: PictureCall): void => {
+    if (call[ADD_AT] !== true) { flush(); held = call; return; }
+    if (held && held[0] === call[0] && held[1] === call[1] && held[2] === call[2]) {
+      const paint = [...held] as PictureCall;
+      paint[ALPHA_AT] = Math.min(1, held[ALPHA_AT] + dimWay.raise * (1 - dimWay.share) * call[ALPHA_AT]);
+      held = null;
+      sink.picture(...paint);
+    } else flush();
+    const light = [...call] as PictureCall;
+    light[ALPHA_AT] = call[ALPHA_AT] * dimWay.share;
+    sink.picture(...light);
+  };
+  const out = new Proxy(sink, {
+    get(target, key): unknown {
+      if (key === 'picture') return picture;
+      const v = Reflect.get(target, key) as unknown;
+      return typeof v === 'function' ? (...args: unknown[]): unknown => { flush(); return (v as (...x: unknown[]) => unknown).apply(target, args); } : v;
+    },
+  });
+  return { sink: out, flush };
+}
+/**
+ * For a measure alone (`calmKinds`; the lead's fx115 of Dec 11, 2026, 7:27 AM MT: "If a light that carries the count lies in a file that is not yours, name
+ * its owner to me"): every thing of the KINDS named that the scene lists is painted by the game's own painter of it, handed a sink whose `flashing` reads
+ * `reduced` (how `reduced`: what that painter itself does with the word, all else at the player's own), or by nothing (how `mute`), or, a body, as if no
+ * hit had just landed on it (how `noflash`: the bits FLAG.flash and FLAG.hitTint taken off a copy of its item). The run with a kind calmed set beside the run
+ * without tells whose paint a count was. The state, the scene's list and the player's setting are not touched; no painter's file is.
+ */
+const kindsCalm = new Map<string, string>();
+const CALM_HOWS: readonly string[] = ['reduced', 'mute', 'noflash'];
+const calmPainters = new WeakSet<WorldPainter>();
+/** The painters of the things listed for the picture last drawn, of the kinds to calm, wrapped where they are not yet: how many were wrapped now. */
+function calmListed(): number {
+  if (kindsCalm.size === 0) return 0;
+  const out = (scene as unknown as { model: { out: WorldItem[] } }).model.out;
+  let wrapped = 0;
+  for (const it of out) {
+    const how = kindsCalm.get(String(it.kind));
+    if (!how) continue;
+    const game = lookFor(it.kind, it.look, it.form);
+    if (!game || calmPainters.has(game)) continue;
+    const calm: WorldPainter = how === 'mute' ? () => undefined
+      : how === 'noflash' ? sayingAs(game, (item, sink) => game({ ...item, flags: item.flags & ~(FLAG.flash | FLAG.hitTint) }, sink))
+        : sayingAs(game, (item, sink) => game(item, unlit(sink)));
+    calmPainters.add(calm);
+    register(it.kind, it.look, it.form, calm);
+    wrapped += 1;
+  }
+  return wrapped;
+}
+/**
+ * For a sheet alone (`stonesNoCorner`): the Rune Stone is painted as if the scene told no word of its last corner (`arc` below 0 on the item it is handed: "not
+ * told", src/contracts/world.ts at `shape`, T55 as kit/REQUESTS.md R228 restates it; 0 is nought there and lays no trace), by the game's own line of weaponLines;
+ * the state and the scene's list are not touched. The still with the word set beside the still without tells what reading the word changed (the cure of Dec 10,
+ * 2026, stones.ts, layTrace).
  */
 let stonesCornerOff = false;
+/** `arc` on a flown circle whose shape says no `sinceTurn`: any length below 0 (the contract at `shape`, T55). No length of the game. */
+const NOT_TOLD = -1;
 function reRing(): void {
   if (raysStill) {
     const rays = smiteSparkPainter(frameInfo);
@@ -1261,7 +1380,27 @@ function reRing(): void {
   for (const look of ringsMuted) register('ring', look, ANY, () => undefined);
   if (stonesCornerOff) {
     const game = weaponLines(frameInfo).find((l) => l.look === STONE_LOOK)!.painter;
-    register('shape', STONE_LOOK, ANY, (item, sink) => game({ ...item, arc: 0 }, sink));
+    register('shape', STONE_LOOK, ANY, (item, sink) => game({ ...item, arc: NOT_TOLD }, sink));
+  }
+  if (shapesUnlit.size) {
+    const lines = new Map([...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => [l.look, l]));
+    for (const look of shapesUnlit) {
+      const line = lines.get(look);
+      if (!line) throw new Error(`effects dev: no line of the game paints the look ${look}`);
+      const un = (game: WorldPainter): WorldPainter => sayingAs(game, (item, sink) => game(item, unlit(sink)));
+      register('shape', look, ANY, un(line.painter));
+      for (const [form, painter] of Object.entries(line.forms ?? {})) register('shape', look, form, un(painter));
+    }
+  }
+  if (shapesDim.size) {
+    const lines = new Map([...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => [l.look, l]));
+    for (const look of shapesDim) {
+      const line = lines.get(look);
+      if (!line) throw new Error(`effects dev: no line of the game paints the look ${look}`);
+      const dim = (game: WorldPainter): WorldPainter => sayingAs(game, (item, sink) => { const d = dimmed(sink); game(item, d.sink); d.flush(); });
+      register('shape', look, ANY, dim(line.painter));
+      for (const [form, painter] of Object.entries(line.forms ?? {})) register('shape', look, form, dim(painter));
+    }
   }
   for (const look of shapesMuted) register('shape', look, ANY, () => undefined);
   if (smiteMode === 'off') return;
@@ -1290,6 +1429,23 @@ function reRing(): void {
  */
 type RotMode = 'off' | 'ground' | 'whole' | 'under';
 let rotMode: RotMode = 'off';
+/**
+ * WILDFIRE VOLLEY'S BURST IN A REAL FIGHT, A FILM'S STAND-IN (`burstsRide`; the lead's fx94, Dec 10, 2026). No ride of the page carries the evolved form (a ride begins at
+ * the first rank of the base form: src/sim/weapons/index.ts l.43). While it is on, the page follows the ride's own hatchets in the state (the weapon's `own.hatchets`,
+ * read, never written) and, on the step one of them ENDS that has hit a body, shows the scene, in a copy of the list of shapes, the rules' circle of one tick where the
+ * body it hit last stood, as the evolved row's rule lays it (src/sim/weapons/cinder_hatchets.ts l.75, l.79, l.148), its radius the evolved row's by name times `area`.
+ * So the bursts fall when and where the rule would burst THESE hatchets: the base row's volley, not the evolved row's wider and quicker one. A hatchet thrown and ended
+ * on one step is not followed (`missed` counts the hits of such hatchets). The scene keeps and lists the circle by its own code; the burst hurts nobody.
+ */
+let burstRide: { area: number } | null = null;
+let burstCount = 0;
+const burstsLaid: { tick: number; x: number; y: number; r: number; hatchet: number; onItsLastHit: boolean; inView: boolean }[] = [];
+let burstMissed = 0;
+type HatchetNow = { n: number; x: number; y: number; dx: number; dy: number; left: number; step: number; radius: number; hits: number; taken: number[]; lastX: number; lastY: number };
+function hatchetsNow(st: State): HatchetNow[] {
+  const slot = (st.build.weapons as unknown as { item: string; own: Record<string, unknown> }[]).find((w) => w.item === HATCHET_LOOK);
+  return ((slot?.own['hatchets'] as HatchetNow[] | undefined) ?? []).map((h) => ({ n: h.n, x: h.x, y: h.y, dx: h.dx, dy: h.dy, left: h.left, step: h.step, radius: h.radius, hits: h.hits, taken: [...h.taken], lastX: h.lastX, lastY: h.lastY }));
+}
 const rotAt = new Map<string, { tick: number; x: number; y: number; body: string; form: string; r: number }>();
 /** 'under': the rot's burst items the scene listed in the picture before (kept), those laid under this picture's bodies (used), whether they are laid yet, and how many of them were not this picture's own. */
 let rotKept: WorldItem[] = [];
@@ -1343,10 +1499,18 @@ function reRot(): void {
   });
 }
 
+/** The game's own look of the sight's glint (../shots.ts, GLINT.look), kept to set it back after a page's word (glintAs). */
+const GLINT_LOOK: string = GLINT.look;
+
 const effectsDev = {
   width, height,
   /** See `RotMode`. Answers the mode that stands. */
   rot(mode: RotMode): RotMode { rotMode = mode; reRot(); return rotMode; },
+  /** `burstsRide` (see above): on at that share of the evolved row's radius (1: no Area), or off with null. Says what it laid so far and the hits it could not follow. */
+  burstsRide(area: number | null): { on: boolean; laid: typeof burstsLaid; missed: number } {
+    burstRide = area === null ? null : { area };
+    return { on: burstRide !== null, laid: [...burstsLaid], missed: burstMissed };
+  },
   /**
    * The deaths the page stood the rot in for whose burst the scene still shows at this tick (src/scenes/level/kinds.ts, deathBurstTicks: the rot itself is laid for the death's share of it, index.ts, deathClipShare), each with its place
    * as a point of this window, the body's radius in pixels and THE BOX the burst is held in, in pixels of this
@@ -1450,6 +1614,7 @@ const effectsDev = {
     run = createSim(asRecorded ? file.start : { ...file.start, view: viewOf(fieldAspect ?? width / height) }, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
     replayInputs = byTick;
     played = 0;
+    eventsOfSteps.length = 0;
     scene.reset();
     seen = [];
     return { w: run.state.view.w, h: run.state.view.h, steps: file.steps, seed: file.seed, asRecorded };
@@ -1494,8 +1659,14 @@ const effectsDev = {
       const formOf = new Map<number, string>();
       const wasOf = new Map<number, { body: string; r: number }>();
       for (const e of sim.state.enemies) { formOf.set(e.id, e.form); wasOf.set(e.id, { body: String(e.body), r: e.radius }); }
+      const hatchetsWere = burstRide ? hatchetsNow(sim.state) : [];
       const report = sim.step(replayInputs ? replayInputs.get(played) ?? [] : inputs(sim.state, hz));
       played += 1;
+      if (report.events.length > 0) {
+        const byName: Record<string, number> = {};
+        for (const e of report.events) byName[e.type] = (byName[e.type] ?? 0) + 1;
+        eventsOfSteps[played - 1] = byName;
+      } else eventsOfSteps[played - 1] = undefined;
       watchKegs(sim.state);
       watchPops(sim.state);
       watchSteps(sim.state, report.events);
@@ -1551,11 +1722,45 @@ const effectsDev = {
           lastStamp = { ...c, way };
         }
       }
+      // Wildfire Volley's bursts of this step (`burstsRide`): each followed hatchet that is gone and had hit a body, where the body of its last hit stood
+      const bursts: { x: number; y: number; r: number }[] = [];
+      if (burstRide) {
+        const are = hatchetsNow(sim.state);
+        const live = new Set(are.map((h) => h.n));
+        const hits = report.events.filter((e): e is Extract<typeof e, { type: 'enemyHit' }> => e.type === 'enemyHit' && e.weapon === HATCHET_LOOK && e.kind !== 'status');
+        const r = settingNumber(HATCHET_BURST_SETTING) * burstRide.area;
+        // the hits of this step by the hatchets that fly on are theirs (what each took anew); what is left is the hits of the hatchets that ended on it
+        const left = hits.map((e) => ({ e, used: false }));
+        for (const h of are) {
+          const before = hatchetsWere.find((w) => w.n === h.n)?.taken ?? [];
+          for (const id of h.taken.filter((t) => !before.includes(t))) { const mine = left.find((l) => !l.used && l.e.id === id); if (mine) mine.used = true; }
+        }
+        for (const h of hatchetsWere) {
+          if (live.has(h.n)) continue;
+          // an ended hatchet's hits of the step, as the rule takes them (cinder_hatchets.ts l.129 to l.142): the bodies not yet taken that stood in the stretch it flew,
+          // the nearest to where it was first, as many as it had hits left; a wall or a barrier may have ended the stretch sooner, so its whole step is the widest reading
+          const go = Math.min(h.step, h.left);
+          const near = (p: { x: number; y: number }): number => { const t = Math.max(0, Math.min(go, (p.x - h.x) * h.dx + (p.y - h.y) * h.dy)); return Math.hypot(p.x - (h.x + h.dx * t), p.y - (h.y + h.dy * t)); };
+          const mine = left.filter((l) => !l.used && !h.taken.includes(l.e.id) && near(l.e.pos) <= h.radius + (wasOf.get(l.e.id)?.r ?? 0))
+            .sort((p, q) => Math.hypot(p.e.pos.x - h.x, p.e.pos.y - h.y) - Math.hypot(q.e.pos.x - h.x, q.e.pos.y - h.y)).slice(0, h.hits);
+          for (const m of mine) m.used = true;
+          const last = mine.length ? mine[mine.length - 1]!.e.pos : h.taken.length ? { x: h.lastX, y: h.lastY } : null;
+          if (!last) continue;
+          bursts.push({ x: last.x, y: last.y, r });
+          const v = sim.state.view;
+          burstsLaid.push({ tick: sim.state.clock.tick, x: last.x, y: last.y, r, hatchet: h.n, onItsLastHit: mine.length > 0, inView: Math.abs(last.x - v.x) <= v.w / 2 - r && Math.abs(last.y - v.y) <= v.h / 2 - r });
+        }
+        // the hits no followed hatchet owns: those of hatchets thrown and ended on one step
+        burstMissed += left.filter((l) => !l.used).length;
+      }
       // the rot at these deaths (`rot`): the circles the rules would lay about the fallen bodies, in a copy of the list
       const now = sim.state.clock.tick;
       const rotR = settingNumbers('mutation_blight_blightborn')[1] ?? 0;
-      const shown = spreads.length
-        ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
+      const burstShapes = bursts.map((p) => ({ id: Number.MAX_SAFE_INTEGER - 20000 - burstCount++, slot: 0, weapon: HATCHET_LOOK, form: 'evolved', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: p.r } }));
+      // the picture of this tick is drawn from the state anew (`shownState0`): the bursts stand in it for their one tick as a stand-in of `flashHere` does
+      if (burstShapes.length) stood = { tick: now, shapes: [...(sim.state.shapes ?? []), ...burstShapes] };
+      const shown = spreads.length || burstShapes.length
+        ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...burstShapes, ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
         : sim.state;
       scene.tick(withWingLast(withReachTwins(shown)), reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
     }
@@ -1824,8 +2029,9 @@ const effectsDev = {
   tellAhead(way: 'whole' | 'half' | 'rim' | 'rimTrial' | null): { way: string | null; shown: typeof tellAheadSaid } {
     tellAheadWay = way;
     if (way) {
-      const built = pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING));
-      register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = tellTwins.get(item.id); if (w) paintTwin(item, sink, w); else built(item, sink); });
+      const built = pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING), true);
+      // a twin of this page is laid once, on the first listing (R192: the scene lists a ring of this look twice)
+      register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = tellTwins.get(item.id); if (w) { if (!isOver(item)) paintTwin(item, sink, w); } else built(item, sink); });
     } else unregister('shape', PYRE_LOOK, ANY);
     return { way, shown: tellAheadSaid };
   },
@@ -1939,6 +2145,7 @@ const effectsDev = {
     if (!way) { if (before) register('shape', PYRE_LOOK, ANY, before); return; }
     register('shape', PYRE_LOOK, ANY, Object.assign((item: WorldItem, sink: WorldSink): void => {
       if (!isHuntMark(item.id)) { before?.(item, sink); return; }
+      if (isOver(item)) return;   // a stand-in of this page is laid once, on the first listing (R192)
       if (huntMarkWay === 'cap') paintHuntMark(item, sink, settingNumber('weapon_ground_alpha_max'));
       else if (huntMarkWay === 'firm') paintHuntMark(item, sink, HUNT_MARK.firm);
       else if (huntMarkWay === 'game') { huntMarkDrawn = sink.now === undefined ? null : sink.now - need().state.clock.tick; gameHuntMark({ ...item, what: HUNT_MARK_WORD }, sink); }
@@ -1978,6 +2185,7 @@ const effectsDev = {
     const game = shuffleDust(frameInfo), life = shuffleDustTicks();
     register('shape', PYRE_LOOK, ANY, (item, sink) => {
       if (item.id !== SHUFFLE_STAND_ID) { before?.(item, sink); return; }
+      if (isOver(item)) return;   // a stand-in of this page is laid once, on the first listing (R192)
       const stood = shuffleStood;
       if (!stood || !shuffleStoodOn) return;
       game({ ...item, kind: 'ring', look: SHUFFLE_DUST_LOOK, x: stood.x, y: stood.y, size: stood.r, angle: stood.angle, facing: stood.facing, stateSince: stood.since, t: (stood.at - stood.since + stood.share) / life, flags: 0 }, sink);
@@ -2134,6 +2342,11 @@ const effectsDev = {
           const way = facing + (count > 1 ? ((-deg / 2 + (i * deg) / (count - 1)) * Math.PI) / 180 : 0);
           lay(what, HATCHET_LOOK, { kind: 'capsule', x0: at.x + Math.cos(way) * step * age, y0: at.y + Math.sin(way) * step * age, x1: at.x + Math.cos(way) * step * (age + 1), y1: at.y + Math.sin(way) * step * (age + 1), r: settingNumber(HATCHET_PART_SETTING) }, { from: now - age, until: now });
         }
+      }
+      // WILDFIRE VOLLEY'S BURST (../weapons.ts, hatchetsOf, the game's painter): `hatchetBurst` the rules' circle of one tick (src/sim/weapons/cinder_hatchets.ts, burst)
+      // at the nearest living body, the evolved row's radius by name, no Area; `hatchetBurstWide` the same at the cap of Area. The scene lists it on by its own code.
+      if (what === 'hatchetBurst' || what === 'hatchetBurstWide') {
+        lay(what, HATCHET_LOOK, { kind: 'circle', x: near.x, y: near.y, r: settingNumber(HATCHET_BURST_SETTING) * (what === 'hatchetBurstWide' ? settingNumber('area_mult_cap') : 1) }, { from: now, until: now }, 'evolved');
       }
       // THE RIME GLAIVE (../glaive.ts, the game's painter): `glaiveOt12R` one glaive 12 ticks after its throw on its way OUT to the knight's right (`L`: his left), its way
       // told as the scene will tell it in T52; `glaiveBt40R` the same on its way BACK, the first rank's throw behind it; `glaiveNt12R` on its way out with NO way told, as the
@@ -2709,6 +2922,61 @@ const effectsDev = {
     });
     return { tick: now, pxPerL: k, chains: said };
   },
+  /**
+   * THE HART'S PALE ARROW AT THE INSIDE END OF BRAMBLE CUTOFF, A SHEET'S STAND-IN, NOTHING OF IT LISTED BY THE SCENE OF THIS MAIN (../cutoff.ts; kit/REQUESTS.md
+   * R45; the scene's half is the scene builder's 784f7eb9). Each arrow is laid by the GAME's painter (cutoffArrow, the one `installEffects()` names) on a stand-in
+   * shot shown to the scene in a copy of the state: dx, dy the inside end's middle, dx2, dy2 the gap's middle, in L from the middle of the window; `t` the share of
+   * its life spent; `still`: the item carries the bit of Reduce Motion. The item's size is the radius the scene reads (the card of R1, Tell, radius_L).
+   * `disc`: the wall's disc at the inside end, laid by the GAME's neutral cue (the marks' row `warning`, look `neutral`) on a circle of that radius: a STAND-IN of
+   * the wall's inside end, whose own item no ride of this main lists. `arrow` false: the disc alone, the twin the arrow is measured against.
+   * A stand-in shot is laid by the scene where it lays a shot, NOT where it will lay the arrow (the scene's 784f7eb9: over every body). Read `arrowSeen` after `show`.
+   */
+  arrowView(opts: null | { arrow: boolean; disc: boolean; arrows: { dx: number; dy: number; dx2: number; dy2: number; t: number; still?: boolean }[] }): Record<string, unknown> {
+    if (kegged) { if (kegged.shotWas) register('shot', ANY, ANY, kegged.shotWas); else unregister('shot', ANY, ANY); }
+    kegged = null; arrowSaid = [];
+    if (!opts) return {};
+    const st = need().state;
+    const now = st.clock.tick, v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const px = (x: number, y: number): [number, number] => [Math.round((width / 2 + (x - v.x) * k) * 100) / 100, Math.round((height / 2 + (y - v.y) * k) * 100) / 100];
+    const r2 = (n: number): number => Math.round(n * k * 100) / 100;
+    const q: Kegged = { tick: now, hazards: [], shotWas: lookFor('shot', '', ''), kegs: true, flights: new Map(), blasts: new Map(), rolls: new Map(), strays: new Map() };
+    const r = behaviourAttackNumber(BOLT_CARD, 'shotDiameter_L') / 2;
+    const ticks = ticksOf(behaviourAttackNumber(BOLT_CARD, 'shotTravel_s'));
+    const step = behaviourAttackNumber(BOLT_CARD, 'shotReach_L') / ticks;
+    const size = kitCardNumber('R1', 'Tell', 'radius_L');
+    const arrow = cutoffArrow(), disc = lookFor('warning', NEUTRAL_LOOK, '') ?? marksWarning;
+    const said: Record<string, unknown>[] = [];
+    opts.arrows.forEach((c, i) => {
+      const at = { x: v.x + c.dx, y: v.y + c.dy }, gap = { x: v.x + c.dx2, y: v.y + c.dy2 };
+      const id = Number.MAX_SAFE_INTEGER - 950 - i;
+      q.hazards.push({
+        id, ownerId: -1, owner: 'enemies', attack: BOLT_CARD.split(',')[0]!.trim(), class: 'Hit', phase: 'live',
+        shape: { kind: 'capsule', x0: at.x - step, y0: at.y, x1: at.x, y1: at.y, r }, liveAt: now, endAt: now + ticks, once: true, raw: 0,
+        prev: { x: at.x - step, y: at.y }, own: { hand: BOLT_HAND, vx: step, vy: 0, group: id, rays: 1, stays: false, free: true, ox: at.x - step, oy: at.y },
+      });
+      const item = { x: at.x, y: at.y, x2: gap.x, y2: gap.y, size, t: c.t, flags: c.still ? REDUCE_MOTION : 0 };
+      const row: Record<string, unknown> = { i, endPx: px(at.x, at.y), gapPx: px(gap.x, gap.y), radiusPx: r2(size), t: c.t, flags: item.flags, laid: null };
+      q.strays!.set(id, (sink) => {
+        if (opts.disc) disc({ kind: 'warning', id, x: at.x, y: at.y, size, look: NEUTRAL_LOOK, form: 'live', shape: 'circle', t: 0, flags: 0 } as never, sink);
+        if (!opts.arrow) return;
+        // what the painter is asked for on THIS picture: the sheet's WANTED, to hold against what is counted on the still itself
+        const dark = arrowDark(sink), a = arrowAt(item, dark);
+        row['laid'] = a === null ? null : { darkPx: r2(dark), footPx: r2(a.from), paleFootPx: r2(a.from + dark), paleTipPx: r2(a.from + dark + a.long), longPx: r2(a.long), headLongPx: r2(a.headLong), headWidePx: r2(a.headWide), shaftPx: r2(a.shaft), alpha: a.alpha, way: a.way };
+        arrow(item, sink);
+      });
+      said.push(row);
+    });
+    kegged = q; arrowSaid = said;
+    register('shot', ANY, ANY, (item, sink) => {
+      const f = q.strays!.get(item.id);
+      if (!f) { q.shotWas?.(item, sink); return; }
+      f(sink);
+    });
+    return { tick: now, pxPerL: k, radiusL: size, lifeTicks: ticksOf(settingNumber('hart.bramble.life_s')), looks: ARROW_LOOKS, arrows: said };
+  },
+  /** What `arrowView` asked of the game's painter on the picture last shown (read after `show`): each arrow's wanted places and sizes in px of this window. */
+  arrowSeen(): Record<string, unknown>[] { return arrowSaid; },
   /** By whose painters the stills of `kegsHere` and `kegsRide` are laid from the next call on: `draft` (dev/kegs.ts, sheets 1 to 4) or `game` (src/world/effects/kegs.ts, the painters `installEffects()` names). */
   kegsAs(by: 'draft' | 'game'): string { kegsBy = by === 'game' ? 'game' : 'draft'; return kegsBy; },
   /**
@@ -2953,6 +3221,11 @@ const effectsDev = {
   /** What the scene's own item of the stand-in spark said of the struck body in the picture last shown under `sparkAs('scene')`: read after `show`. */
   sparkSeen(): { form: string; size2: number } | null { return sparkSeen; },
   /** The living regular Crossbowmen of the window at this tick, nearest the knight first, with the act each is in, and how many of their shots fly: for finding a still's tick. Reads only. */
+  /** A sheet's word: the look of the sight's glint (../shots.ts, GLINT.look) for the pictures of this page until the next call; null: the game's own again. Answers the look in force. */
+  glintAs(look: string | null): string {
+    (GLINT as { look: string }).look = look === null ? GLINT_LOOK : look;
+    return GLINT.look;
+  },
   bowmenNow(): { tick: number; men: { id: number; state: string; card: string; dL: number }[]; shots: number } {
     const st = need().state;
     const at = st.rider.pos, v = st.view;
@@ -2985,21 +3258,26 @@ const effectsDev = {
     const front = -R + (R + R) * opts.share;
     const hazards: unknown[] = [], items: WorldItem[] = [], sides: Record<string, unknown>[] = [];
     [1, -1].forEach((side, n) => {
-      // src/sim/boss/warlord.ts, rowReach and rowOf, line for line as they stand since de73a091 (dev/muster-row.ts; its check holds the copy to the rules)
-      const { from, along, aisle: edge, r, near, far } = musterRow(R, deep, gapL, opts.gap, side, front);
+      // src/sim/boss/warlord.ts, rowReach and rowOf, line for line as they stand since 822b148c (dev/muster-row.ts; its check holds the copy to the rules):
+      // the side's BOX from the aisle's edge to the wall, or a point without size where the side has no floor
+      const row = musterRow(R, deep, gapL, opts.gap, side, front);
+      const { from, along, aisle: edge } = row;
+      const boxA = at(along, side * row.near), boxB = at(along, side * row.far);
+      // the band's capsule, the picture's (dev/muster-row.ts, musterBandCapsule: the scene builder's working for a box, his mail of Dec 11, 2026, 10:34 AM MT)
+      const { r, near, far } = musterBandCapsule(row);
       const a = at(along, side * near), b = at(along, side * far);
       const id = MUSTER_STAND_IN_ID - n;
       const times = { tellAt: now - gone - tellTicks, liveAt: now - gone, endAt: now - gone + marchTicks, once: false, raw: 1, own: {} };
       const who = { ownerId: -1, owner: 'boss', attack: kitCard('W4').name, class: 'Hit', phase: 'live' };
-      const shape = { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
+      const shape = row.half > 0 ? shapeBox(boxA.x, boxA.y, boxB.x, boxB.y, row.half) : { kind: 'capsule', x0: boxA.x, y0: boxA.y, x1: boxA.x, y1: boxA.y, r: 0 };
       // the side's printed mark: the floor still to be struck, from the row's back to the far wall, from the aisle's edge to the page's wall
       const mid = at((from + R) / 2, side * (edge + R) / 2);
       const box = R > edge && R > from ? { kind: 'box', x: mid.x, y: mid.y, hx: (ux * (R - from)) / 2, hy: (uy * (R - from)) / 2, w: (R - edge) / 2 } : null;
       if (box) hazards.push({ id, ...who, shape, ...times, mark: { kind: 'stampede', shape: box, from: times.tellAt } });
-      if (opts.show === 'today' && r > 0) hazards.push({ id: id - 10, ...who, shape, ...times });
+      if (opts.show === 'today' && row.half > 0) hazards.push({ id: id - 10, ...who, shape, ...times });
       if (r > 0) items.push({ kind: 'burst', look: 'muster.band', form: 'live', id, x: a.x, y: a.y, x2: b.x, y2: b.y, size: r, angle: opts.way, t: opts.share, value: side } as unknown as WorldItem);
       const e0 = at(along, side * edge);
-      sides.push({ side, id, r, rPx: Math.round(r * k * 100) / 100, firstPx: px(a.x, a.y), secondPx: px(b.x, b.y), aisleEdgePx: px(e0.x, e0.y), longL: far - near, markBox: box, markBoxMidPx: box ? px(box.x, box.y) : null });
+      sides.push({ side, id, r, rPx: Math.round(r * k * 100) / 100, firstPx: px(a.x, a.y), secondPx: px(b.x, b.y), aisleEdgePx: px(e0.x, e0.y), longL: far - near, rowBox: row.half > 0 ? { half: row.half, halfPx: Math.round(row.half * k * 100) / 100, firstPx: px(boxA.x, boxA.y), secondPx: px(boxB.x, boxB.y), widestL: row.widest } : null, markBox: box, markBoxMidPx: box ? px(box.x, box.y) : null });
     });
     const m: Mustered = { tick: now, hazards, items, show: opts.show, was: [] };
     mustered = m;
@@ -3023,7 +3301,7 @@ const effectsDev = {
       if (band) register(kind, it.look, it.form, (item, sink) => { painter(item, sink); if (item.id === last) for (const b of m.items) band(b, sink); });
     }
     return {
-      by: "the dev page: a stand-in row of the Muster Line on open floor (no ring's wall), the rules' own capsules a side and a printed Stampede box a side; the band is the item the scene will list, handed to a trial of dev/muster.ts",
+      by: "the dev page: a stand-in row of the Muster Line on open floor (no ring's wall), the rules' own box a side (822b148c) and a printed Stampede box a side; the band is an item of the scene's words as the scene works it from that box (its first middle the half width out from the aisle's edge, its second the box's far end; no wall here, nothing cut), handed to a trial of dev/muster.ts",
       pxPerL: k, way: opts.way, gapL: opts.gap, share: opts.share, show: opts.show, frontL: front, ringL: R, deepL: deep, aisleL: gapL, ringPx: px(ring.x, ring.y), marchTicks, tellTicks,
       // what the register answers the scene for a burst (read here, in the page, where the packs are entered): the death's line answers a look no one names, in the
       // form `live` too, so `lookFor` is never null for a burst; the band's own line is a painter other than that one
@@ -3169,6 +3447,31 @@ const effectsDev = {
    */
   muteRings(looks: RingLook[]): string[] { ringsMuted.clear(); for (const l of looks) ringsMuted.add(l); installEffects(); reRing(); return [...ringsMuted]; },
   /** The weapons' shapes of these looks painted by nothing (a control of a measure: the still with them set beside the still without). */
+  /** `all`: every look a line of the game paints for a weapon or a mutation (the list is the lines' own, none typed here). */
+  unlightShapes(looks: string[]): string[] {
+    shapesUnlit.clear();
+    const every = looks.includes('all') ? [...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => l.look) : looks;
+    for (const l of every) shapesUnlit.add(l);
+    installEffects(); reRing(); return [...shapesUnlit];
+  },
+  /** A trial alone (dimmed above): the looks whose added light is laid at `share` of itself (0 to 1) with the paint under it raised by `raise` (0 to 1) of what the light gave up. `all` as in unlightShapes; an empty list: all as the game lays them. */
+  dimShapes(looks: string[], share: number, raise: number): { looks: string[]; share: number; raise: number } {
+    if (!(share >= 0 && share <= 1) || !(raise >= 0 && raise <= 1)) throw new Error('effects dev: dimShapes wants a share and a raise of 0 to 1');
+    shapesDim.clear();
+    const every = looks.includes('all') ? [...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => l.look) : looks;
+    for (const l of every) shapesDim.add(l);
+    dimWay.share = share; dimWay.raise = raise;
+    installEffects(); reRing(); return { looks: [...shapesDim], share, raise };
+  },
+  /** The kinds to calm and how, as `kind:how` (calmListed above; how: reduced, mute, noflash). Said once, before the stretch is drawn: a run is of one saying. */
+  calmKinds(list: string[]): string[] {
+    for (const word of list) {
+      const [kind, how] = word.split(':');
+      if (!kind || !how || !CALM_HOWS.includes(how)) throw new Error(`effects dev: calmKinds wants kind:how, how one of ${CALM_HOWS.join(', ')}; got ${word}`);
+      kindsCalm.set(kind, how);
+    }
+    return [...kindsCalm].map(([k, h]) => `${k}:${h}`);
+  },
   muteShapes(looks: string[]): string[] { shapesMuted.clear(); for (const l of looks) shapesMuted.add(l); installEffects(); reRing(); return [...shapesMuted]; },
   /** The Rune Stone painted as with no word of its last corner (a control of a measure; `stonesCornerOff` above). */
   stonesNoCorner(on: boolean): boolean { stonesCornerOff = on; installEffects(); reRing(); return stonesCornerOff; },
@@ -3403,6 +3706,87 @@ const effectsDev = {
     // has flown since its way last turned (`arc`, T55; 0: not told or nought), so that a sheet's script can set what was drawn beside what the rules said
     const flown = (it: WorldItem): { stepL?: number; wayRad?: number; sinceTurnL?: number } => (it.kind === 'shape' && it.shape === 'circle' && it.size2 > 0 ? { stepL: it.size2, wayRad: it.angle, sinceTurnL: it.arc } : {});
     return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}), ...flown(it) }));
+  },
+  /**
+   * FOR THE ONE METHOD OF MEASURING FLASHES (the lead's fx99 of Dec 11, 2026, 12:27 AM MT): the drawn picture read back and brought to blocks of `blockPx`
+   * device px, for assets-src/fx-flare/flash_guide.py, whose terms are the web guide's (WCAG 2.2, "relative luminance", "general flash and red flash
+   * thresholds"; the tool names each with its source). By block, four numbers: the means of R, G and B made linear as the guide's "relative luminance"
+   * defines them (a byte over 255; at or under 0.04045 divided by 12.92, else ((c + 0.055) / 1.055) to the power 2.4), and the count of its px whose
+   * R / (R + G + B) is 0.8 or more (the guide's saturated red, its Note 3). Blocks that would hang over the right or the lower edge are left out, as the
+   * tool leaves them out. The tool proves this reading equal to its own reading of the same picture stored as a PNG (its stage `control`). Read only.
+   */
+  guideBlocks(alpha: number, blockPx: number, png = false): { rows: number; cols: number; b64: string; url: string | null } {
+    effectsDev.show(alpha);
+    // a kind to calm (calmKinds) whose painter was first listed for this very picture: wrapped now, and the picture drawn once more
+    if (calmListed() > 0) effectsDev.show(alpha);
+    if (!guidePad) { guidePad = document.createElement('canvas'); guidePad.width = width; guidePad.height = height; }
+    if (!guideLinear) {
+      guideLinear = new Float64Array(256);
+      for (let i = 0; i < 256; i++) { const c = i / 255; guideLinear[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    }
+    const to = guidePad.getContext('2d', { willReadFrequently: true });
+    if (!to) throw new Error('effects dev: no pad to read the picture back through');
+    to.clearRect(0, 0, width, height);
+    to.drawImage(canvas, 0, 0);
+    const px = to.getImageData(0, 0, width, height).data;
+    const lin = guideLinear;
+    const rows = Math.floor(height / blockPx), cols = Math.floor(width / blockPx);
+    const out = new Float32Array(rows * cols * 4);
+    const sums = new Float64Array(cols * 4);
+    for (let r = 0; r < rows; r++) {
+      sums.fill(0);
+      for (let y = r * blockPx; y < (r + 1) * blockPx; y++) {
+        let at = y * width * 4;
+        for (let c = 0; c < cols; c++) {
+          let sr = 0, sg = 0, sb = 0, red = 0;
+          for (let x = 0; x < blockPx; x++, at += 4) {
+            const R = lin[px[at]!]!, G = lin[px[at + 1]!]!, B = lin[px[at + 2]!]!;
+            sr += R; sg += G; sb += B;
+            if (R >= 0.8 * (R + G + B) && R > 0) red += 1;
+          }
+          const k = c * 4;
+          sums[k] = sums[k]! + sr; sums[k + 1] = sums[k + 1]! + sg; sums[k + 2] = sums[k + 2]! + sb; sums[k + 3] = sums[k + 3]! + red;
+        }
+      }
+      const n = blockPx * blockPx;
+      for (let c = 0; c < cols; c++) {
+        const k = c * 4, o = (r * cols + c) * 4;
+        out[o] = sums[k]! / n; out[o + 1] = sums[k + 1]! / n; out[o + 2] = sums[k + 2]! / n; out[o + 3] = sums[k + 3]!;
+      }
+    }
+    const bytes = new Uint8Array(out.buffer);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    // `png`: the same drawn picture, not drawn again, as a PNG: the tool's control reads it by its own way and wants these very numbers
+    return { rows, cols, b64: btoa(bin), url: png ? canvas.toDataURL('image/png') : null };
+  },
+  /**
+   * FOR THE SAME MEASURE: of the steps played so far, the first step of the `span` steps in a row on which the rules reported the most events (hits,
+   * deaths and the rest of `report.events`), the earliest where two tie: the stretch of a ride is so chosen by the ride and by no eye. Read only.
+   * `by`: the ONE event counted, by the rules' own name for it (`riderHit`: a hit on the knight); '' or left out, every event (busiest.ts).
+   */
+  busiest(span: number, by = ''): { first: number; events: number; played: number; eventsOfTheRide: number; by: string } {
+    return { ...busiestOf(eventsOfSteps, span, by), played };
+  },
+  /**
+   * FOR A MEASURE OF THE FLASHES OF A RIDE (the lead's fx95 of Dec 10, 2026, 11:11 PM MT): every item the scene lists for the picture last drawn, by its kind
+   * and look, where it stands on the picture (px) and its size in px, a second place where the scene names one. Read only: a script lays what flashed on the
+   * drawn picture beside what stood there. The ground's own items are left out (they fill the view and tell nothing).
+   */
+  allListed(): { kind: string; look: string; shape: string; px: number; py: number; sizePx: number; p2x: number; p2y: number; id: number; t: number; arc: number; angle: number; facing: number }[] {
+    const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
+    const cam = model.camera;
+    const k = Math.max(width / cam.w, height / cam.h);
+    const shake = (scene as LevelView).shake();
+    const cos = Math.cos(shake.roll), sin = Math.sin(shake.roll);
+    const place = (x: number, y: number): { px: number; py: number } => {
+      const dx = (x - cam.x - shake.x) * k, dy = (y - cam.y - shake.y) * k;
+      return { px: Math.round(width / 2 + dx * cos - dy * sin), py: Math.round(height / 2 + dx * sin + dy * cos) };
+    };
+    return model.out.filter((it) => it.kind !== 'ground').map((it) => {
+      const q = place(it.x2, it.y2);
+      return { kind: String(it.kind), look: String(it.look), shape: String(it.shape), ...place(it.x, it.y), sizePx: Math.round(it.size * k), p2x: q.px, p2y: q.py, id: it.id, t: it.t, arc: it.arc, angle: it.angle, facing: it.facing };
+    });
   },
   /**
    * FOR A SHEET OF WHERE A WEAPON OF HIS STRIKES (the lead's order of Dec 6, 2026, 9:28 AM MT): the shapes of that weapon the RULES list on this tick (the state's

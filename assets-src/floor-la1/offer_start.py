@@ -55,7 +55,7 @@ def parted(name, big, game):
     """The pieces of a group at any size, by the game's own parting: each px of `big` that holds paint takes the piece
     that pieces.py gives the game's group (`game`) at its place; a px of paint the game's parting leaves bare takes
     the nearest piece's, as pieces.py does."""
-    piece_g, _, _ = pc.part_group(game, pc.PICK['pieces'][name])
+    piece_g, _, _, _ = pc.part_group(game, pc.PICK['pieces'][name])
     (H, W), (h, w) = big.shape[:2], game.shape[:2]
     ys = np.minimum(h - 1, ((np.arange(H) + 0.5) * h / H).astype(int))
     xs = np.minimum(w - 1, ((np.arange(W) + 0.5) * w / W).astype(int))

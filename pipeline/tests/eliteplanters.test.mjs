@@ -41,3 +41,36 @@ test('a card that plants a part with no row, words that are gone, a caster that 
   const stray = { cards: [...cards.cards.slice(0, 3), card('Bell-Staff, Stranger', { Tell: cards.cards[3].fields.Tell.raw }), cards.cards[4]] };
   fails(['Bell-Staff, Stranger\tTell/non-solid (breakable support prop)/'], /is no named elite/, stray);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('a table with another header, a row with one cell empty, a card that stands twice, a read that is no read by a pattern, a field the card has not, a pattern that does not compile or holds no group each stop the read by its own name', () => {
+  const fails = (rows, re, c = cards, w = where(rows)) => assert.throws(() => readElitePlanters(c, prov, file, w), (e) => e instanceof ElitePlanterError && re.test(e.message), String(re));
+  const [heading, read] = ROW.split('\t'), field = read.slice(0, read.indexOf('/'));
+  fails([ROW], /^w\.tsv: the header must be card, read$/, cards, { path: 'w.tsv', text: `${HEAD.trimEnd()}\tmore\n${ROW}\n` });
+  fails([`\t${read}`], /line 2: two columns are needed$/);
+  fails([`${heading}\t`], /line 2: two columns are needed$/);
+  const twice = { cards: [...cards.cards, cards.cards.find((c) => c.heading === heading)] };
+  fails([ROW], new RegExp(`holds the card "${heading}" twice$`), twice);
+  // the read: no field before the pattern, no closing mark, no pattern between the marks
+  for (const how of [read.slice(field.length), read.slice(0, -1), `${field}//`]) fails([`${heading}\t${how}`], /is no read by a pattern \(Field\/pattern\/\)$/);
+  fails([`${heading}\tx${field}/(x)/`], new RegExp(`the card "${heading}" has no field x${field}$`));
+  fails([`${heading}\t${field}/(/`], /the pattern of the read ".*" does not compile: /);
+  // the shortest read that is a read by a pattern: its fault is the pattern's, which holds no group; and two groups
+  fails([`${heading}\t${field}/x/`], /must hold one group, the words of the part$/);
+  fails([`${heading}\t${field}/(x)(y)/`], /must hold one group, the words of the part$/);
+});
+
+test('a card of another file under the same heading, the row\'s card as the first of the cards and a heading that opens with the mark of its parts are read', () => {
+  const [heading] = ROW.split('\t'), want = readElitePlanters(cards, prov, file, where([ROW]));
+  const other = { cards: [...cards.cards, { ...cards.cards.find((c) => c.heading === heading), file: `other/${file}` }] };
+  assert.deepEqual(readElitePlanters(other, prov, file, where([ROW])), want);
+  // the row's card first: the cards and their lines turned together
+  const n = cards.cards.findIndex((c) => c.heading === heading), turn = (list) => [list[n], ...list.filter((_, i) => i !== n)];
+  assert.deepEqual(readElitePlanters({ cards: turn(cards.cards) }, { cards: turn(prov.cards) }, file, where([ROW])), want);
+  // a heading that is the mark and the caster alone
+  const caster = want.value.order[0], bare = heading.slice(heading.lastIndexOf(', '));
+  assert.equal(bare.slice(', '.length), caster);
+  const r = readElitePlanters({ cards: cards.cards.map((c) => (c.heading === heading ? { ...c, heading: bare } : c)) }, prov, file, where([ROW.replace(heading, bare)]));
+  assert.deepEqual(r.value.order, [caster]);
+  assert.equal(r.value.elites[caster].card, bare);
+});

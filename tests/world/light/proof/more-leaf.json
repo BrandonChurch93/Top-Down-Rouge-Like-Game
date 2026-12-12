@@ -1,0 +1,45 @@
+{
+ "made": "python3 tests/world/light/dev/more-leaf.py out/work/light/m-on out/work/light/m-off",
+ "stillsWith": "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-death.json --to 8400 --cost 15 --look tests/world/light/dev/shadow-way-3-pool-and-thrown.json --out out/work/light/m-on",
+ "stillsWithout": "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-1-death.json --to 8400 --cost 15 --look tests/world/light/dev/shadow-way-3-pool-and-thrown.json --more off --out out/work/light/m-off",
+ "ride": "replays/la1-1-death.json",
+ "toStep": 8400,
+ "tick": 8220,
+ "window": [
+  1920,
+  1080
+ ],
+ "r2": "the page's stand-in",
+ "picturesLaidAgain": 95,
+ "pxBrighter": 42758,
+ "mostBrighterOf255": 33,
+ "liveShapes": [
+  "mutation_fire live capsule",
+  "mutation_fire live capsule",
+  "mutation_fire live capsule",
+  "mutation_fire live capsule"
+ ],
+ "costMedianMs": {
+  "with": {
+   "today": 223.70000004768372,
+   "light": 278.89999997615814,
+   "fallback": 225.09999990463257
+  },
+  "without": {
+   "today": 230.79999995231628,
+   "light": 261.2999999523163,
+   "fallback": 226.10000002384186
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - the bodies near a weapon lit by an added laying, with and without, and its cost - 2424x1380.jpg",
+   "bytes": 1023150,
+   "quality": 90,
+   "size": [
+    2424,
+    1380
+   ]
+  }
+ ]
+}

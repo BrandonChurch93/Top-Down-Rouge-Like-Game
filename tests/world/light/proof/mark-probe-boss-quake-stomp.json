@@ -1,0 +1,164 @@
+{
+ "made": "python3 tests/world/light/dev/mark-probe.py out/work/light/boss41620 --as a boss's danger mark, the Quake Stomp live, --slug boss-quake-stomp --see tests/world/light/dev/see-boss-quake-stomp.txt",
+ "stills": "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-5-all-seed-0.json --to 41620 --cost 0 --out out/work/light/boss41620",
+ "ride": "replays/la1-5-all-seed-0.json",
+ "toStep": 41620,
+ "tick": 40506,
+ "window": [
+  1920,
+  1080
+ ],
+ "look": {
+  "ambient": [
+   1,
+   1,
+   1
+  ],
+  "grade": [
+   1,
+   1,
+   1
+  ],
+  "keyTo": {
+   "x": 0.352,
+   "y": 0.936
+  },
+  "weapon": {
+   "colour": [
+    1,
+    0.78,
+    0.5
+   ],
+   "reachL": 3,
+   "gain": 0.3
+  },
+  "gem": {
+   "colour": [
+    0.6,
+    0.85,
+    1
+   ],
+   "reachL": 0.9,
+   "gain": 0
+  },
+  "most": 0.3,
+  "glow": 0.5,
+  "shadow": {
+   "longR": 1.8,
+   "wideR": 1,
+   "offR": 0.8,
+   "ofContact": 1.2,
+   "pool": {
+    "wideR": 1.9,
+    "deepR": 0.85,
+    "ofContact": 2.4
+   },
+   "together": {
+    "reachR": 1
+   }
+  },
+  "cellL": 0.5,
+  "reducedShare": 0.35
+ },
+ "more": true,
+ "r2": "the page's stand-in",
+ "bandL": 0.5,
+ "marks": [
+  {
+   "mark": "boss Quake Stomp live",
+   "kind": "sector",
+   "footprintPx": 12483,
+   "bandPx": 33282,
+   "bandTheSameInAllThree": 3534,
+   "ofThoseDark": 2353,
+   "ofThoseBright": 1181,
+   "against the game as it is": {
+    "light": {
+     "footprint": {
+      "moved": 12483,
+      "darker": 0,
+      "brighter": 12483,
+      "mostDarkerOf255": 0,
+      "mostBrighterOf255": 33
+     }
+    },
+    "fallback": {
+     "footprint": {
+      "moved": 253,
+      "darker": 253,
+      "brighter": 0,
+      "mostDarkerOf255": 6,
+      "mostBrighterOf255": 0
+     }
+    }
+   },
+   "rimAgainstTheBand": {
+    "the game as it is": 4.45,
+    "light": 5.28,
+    "fallback": 4.43
+   },
+   "lineAgainstTheBand": {
+    "the game as it is": 2.17,
+    "light": 1.83,
+    "fallback": 2.18
+   },
+   "fillAgainstTheGroundBeside": {
+    "the game as it is": {
+     "fill": [
+      200,
+      84,
+      76
+     ],
+     "ground": [
+      189,
+      127,
+      71
+     ],
+     "dE76": 30.7,
+     "chromaOfTheFill": 53.6
+    },
+    "light": {
+     "fill": [
+      216,
+      97,
+      84
+     ],
+     "ground": [
+      217,
+      149,
+      84
+     ],
+     "dE76": 32.1,
+     "chromaOfTheFill": 54.9
+    },
+    "fallback": {
+     "fill": [
+      200,
+      84,
+      76
+     ],
+     "ground": [
+      188,
+      124,
+      70
+     ],
+     "dE76": 29.2,
+     "chromaOfTheFill": 53.6
+    }
+   }
+  }
+ ],
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - a boss's danger mark, the Quake Stomp live, under the light, as it is, lit and in the fallback, and what moves - 2424x1471.jpg",
+   "bytes": 1171107,
+   "quality": 90,
+   "size": [
+    2424,
+    1471
+   ]
+  }
+ ],
+ "label": "MEASURED on these stills by their px: one state of one ride, one window, software drawing. Not the marks' paint checks (the marks' painter's). A body, its bar or an effect standing in the footprint is counted with it.",
+ "foundBy": "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-5-all-seed-0.json --to 41988 --scan on: the boss's marks stand in the steps 41010 to 41147 (Breaker Charge, a capsule: not read by the probe), 41238 to 41318 (Overhead Smash, a circle), 41538 to 41669 (Quake Stomp, a sector), 41766 to 41876 (Twin Charge, a capsule: not read)"
+}

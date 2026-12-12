@@ -75,7 +75,11 @@ export function awayFrom(shape: HazardShape, p: Vec): number {
     case 'box': {
       // Its middle, its half length along (hx, hy) and its half width across (types.ts, BoxShape).
       const half = Math.hypot(s.hx, s.hy);
-      if (half === 0) return Math.hypot(p.x - s.x, p.y - s.y) - s.w;
+      // A box of no length is its middle point alone, with no width: its width has no side to lie along. So
+      // every reader of the rules reads it (src/sim/rider/geometry.ts, boxTouchesRider's pick and shapeAway;
+      // src/sim/boss/lords/geometry.ts, inShape), and a test's reader reads a shape as the rules do
+      // (tests/sim/boss/role-helpers-box.test.ts).
+      if (half === 0) return Math.hypot(p.x - s.x, p.y - s.y);
       const along = Math.abs(((p.x - s.x) * s.hx + (p.y - s.y) * s.hy) / half) - half;
       const across = Math.abs(((p.x - s.x) * -s.hy + (p.y - s.y) * s.hx) / half) - s.w;
       return along <= 0 && across <= 0 ? Math.max(along, across) : Math.hypot(Math.max(along, 0), Math.max(across, 0));

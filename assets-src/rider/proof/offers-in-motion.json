@@ -1,0 +1,592 @@
+{
+ "note": "MADE BY assets-src/rider/offers-in-motion.py of the cuts of flash-offers.mjs and of halt-gallop-halt.mjs --wingover (scratch, never committed); no ride was made for it. `lightOfTodayOn`: THE FLASH'S LIGHT: over the steps of the flash, the mean of the cut's luminance (in light) less that of the steps cut after the flash, where the hurt's outline stands and no flash lies, as a share of today's flash with Flashing on; `stepsOfTodayOn`: the same step by step, each as a share of today's mean step; `noiseOfTodayOn`: what that measure moves by between the steps cut after the flash, times the flash's steps. `from`, `to`: of the flash, steps after the hit; of the wing, ticks of the ride. `inRun`: the ticks of a sum on which the wing's offer lays anything. `pxFromToday`: the pixels of the summed picture that differ from today's.",
+ "model": "A MODEL, NOT A LOOK AT THE GAME IN MOTION: a cell is the mean of the light of the game's own stills over a run of steps; the lengths are the painter's pick and no measure of any eye.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "quality": 92,
+ "eyeMs": [
+  50,
+  100
+ ],
+ "windows": [
+  {
+   "window": "wide",
+   "name": "wide screen",
+   "width": 1920,
+   "height": 1080,
+   "hz": 60,
+   "flashPainterSha256": "f207e8319bdbab96f64c610eb561f64ed48efe0cbf610843461d2882f05b4c97",
+   "wingPainterSha256": "f207e8319bdbab96f64c610eb561f64ed48efe0cbf610843461d2882f05b4c97",
+   "flashTicks": 3,
+   "hitStep": 4384,
+   "noiseOfTodayOn": 0.022401349209336844,
+   "flash": [
+    {
+     "flashing": "on",
+     "lay": "today",
+     "lightOfTodayOn": 1.0,
+     "stepsOfTodayOn": [
+      0.9931235806929671,
+      0.9704621804550392,
+      1.0364142388519937
+     ],
+     "sums": [
+      {
+       "ms": 50,
+       "steps": 3,
+       "from": 0,
+       "to": 2,
+       "pxFromToday": 0
+      },
+      {
+       "ms": 100,
+       "steps": 6,
+       "from": -1,
+       "to": 4,
+       "pxFromToday": 0
+      }
+     ]
+    },
+    {
+     "flashing": "on",
+     "lay": "falls",
+     "lightOfTodayOn": 0.4783015129896076,
+     "stepsOfTodayOn": [
+      0.8579210990072051,
+      0.395705754065599,
+      0.18127768589601864
+     ],
+     "sums": [
+      {
+       "ms": 50,
+       "steps": 3,
+       "from": 0,
+       "to": 2,
+       "pxFromToday": 19641
+      },
+      {
+       "ms": 100,
+       "steps": 6,
+       "from": -1,
+       "to": 4,
+       "pxFromToday": 19496
+      }
+     ]
+    },
+    {
+     "flashing": "on",
+     "lay": "light",
+     "lightOfTodayOn": 0.21274321589603482,
+     "stepsOfTodayOn": [
+      0.38375827183609723,
+      0.18307540847107207,
+      0.07139596738093518
+     ],
+     "sums": [
+      {
+       "ms": 50,
+       "steps": 3,
+       "from": 0,
+       "to": 2,
+       "pxFromToday": 16478
+      },
+      {
+       "ms": 100,
+       "steps": 6,
+       "from": -1,
+       "to": 4,
+       "pxFromToday": 16366
+      }
+     ]
+    },
+    {
+     "flashing": "reduced",
+     "lay": "today",
+     "lightOfTodayOn": 0.3038596420302817,
+     "stepsOfTodayOn": [
+      0.31520091832106123,
+      0.29259178339512015,
+      0.30378622437466374
+     ],
+     "sums": [
+      {
+       "ms": 50,
+       "steps": 3,
+       "from": 0,
+       "to": 2,
+       "pxFromToday": 0
+      },
+      {
+       "ms": 100,
+       "steps": 6,
+       "from": -1,
+       "to": 4,
+       "pxFromToday": 0
+      }
+     ]
+    },
+    {
+     "flashing": "reduced",
+     "lay": "falls",
+     "lightOfTodayOn": 0.18559362372920157,
+     "stepsOfTodayOn": [
+      0.28585930501532064,
+      0.16359844317681155,
+      0.10732312299547252
+     ],
+     "sums": [
+      {
+       "ms": 50,
+       "steps": 3,
+       "from": 0,
+       "to": 2,
+       "pxFromToday": 19641
+      },
+      {
+       "ms": 100,
+       "steps": 6,
+       "from": -1,
+       "to": 4,
+       "pxFromToday": 19494
+      }
+     ]
+    },
+    {
+     "flashing": "reduced",
+     "lay": "light",
+     "lightOfTodayOn": 0.08751603312220772,
+     "stepsOfTodayOn": [
+      0.15228784168442358,
+      0.07529608773142019,
+      0.034964169950779396
+     ],
+     "sums": [
+      {
+       "ms": 50,
+       "steps": 3,
+       "from": 0,
+       "to": 2,
+       "pxFromToday": 16471
+      },
+      {
+       "ms": 100,
+       "steps": 6,
+       "from": -1,
+       "to": 4,
+       "pxFromToday": 16351
+      }
+     ]
+    }
+   ],
+   "run": [
+    136,
+    159
+   ],
+   "wing": [
+    {
+     "ms": 50,
+     "ticks": 3,
+     "cells": [
+      {
+       "from": 133,
+       "to": 135,
+       "inRun": 0,
+       "pxFromToday": 0
+      },
+      {
+       "from": 136,
+       "to": 138,
+       "inRun": 3,
+       "pxFromToday": 2046
+      },
+      {
+       "from": 139,
+       "to": 141,
+       "inRun": 3,
+       "pxFromToday": 2191
+      },
+      {
+       "from": 142,
+       "to": 144,
+       "inRun": 3,
+       "pxFromToday": 1988
+      },
+      {
+       "from": 145,
+       "to": 147,
+       "inRun": 3,
+       "pxFromToday": 2187
+      },
+      {
+       "from": 148,
+       "to": 150,
+       "inRun": 3,
+       "pxFromToday": 2177
+      },
+      {
+       "from": 151,
+       "to": 153,
+       "inRun": 3,
+       "pxFromToday": 1990
+      },
+      {
+       "from": 154,
+       "to": 156,
+       "inRun": 3,
+       "pxFromToday": 1797
+      },
+      {
+       "from": 157,
+       "to": 159,
+       "inRun": 3,
+       "pxFromToday": 1489
+      },
+      {
+       "from": 160,
+       "to": 162,
+       "inRun": 0,
+       "pxFromToday": 0
+      }
+     ]
+    },
+    {
+     "ms": 100,
+     "ticks": 6,
+     "cells": [
+      {
+       "from": 130,
+       "to": 135,
+       "inRun": 0,
+       "pxFromToday": 0
+      },
+      {
+       "from": 136,
+       "to": 141,
+       "inRun": 6,
+       "pxFromToday": 2364
+      },
+      {
+       "from": 142,
+       "to": 147,
+       "inRun": 6,
+       "pxFromToday": 2436
+      },
+      {
+       "from": 148,
+       "to": 153,
+       "inRun": 6,
+       "pxFromToday": 2397
+      },
+      {
+       "from": 154,
+       "to": 159,
+       "inRun": 6,
+       "pxFromToday": 1725
+      },
+      {
+       "from": 160,
+       "to": 165,
+       "inRun": 0,
+       "pxFromToday": 0
+      }
+     ]
+    }
+   ],
+   "sheet": {
+    "file": "Dusk Knight - the two offers of the flash at a hit and the wing's one offer as an eye that sums the game's steps would see them, a model, computer at 100 percent - 2258x2558.jpg",
+    "bytes": 1900633,
+    "percent": 100,
+    "sha256": "b69582f9147f5a5a4697ba25aa372384b0f31a2e57698df9b859c7276cb6dc87"
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "name": "upright phone",
+   "width": 1179,
+   "height": 2556,
+   "hz": 60,
+   "flashPainterSha256": "f207e8319bdbab96f64c610eb561f64ed48efe0cbf610843461d2882f05b4c97",
+   "wingPainterSha256": "f207e8319bdbab96f64c610eb561f64ed48efe0cbf610843461d2882f05b4c97",
+   "flashTicks": 3,
+   "hitStep": 196,
+   "noiseOfTodayOn": 0.03496069448286805,
+   "flash": [
+    {
+     "flashing": "on",
+     "lay": "today",
+     "lightOfTodayOn": 1.0,
+     "stepsOfTodayOn": [
+      0.9713901805170991,
+      0.9672397001235694,
+      1.061370119359331
+     ],
+     "sums": [
+      {
+       "ms": 50,
+       "steps": 3,
+       "from": 0,
+       "to": 2,
+       "pxFromToday": 0
+      },
+      {
+       "ms": 100,
+       "steps": 6,
+       "from": -1,
+       "to": 4,
+       "pxFromToday": 0
+      }
+     ]
+    },
+    {
+     "flashing": "on",
+     "lay": "falls",
+     "lightOfTodayOn": 0.45212645875929197,
+     "stepsOfTodayOn": [
+      0.8303895564083952,
+      0.3730009843127975,
+      0.1529888355566832
+     ],
+     "sums": [
+      {
+       "ms": 50,
+       "steps": 3,
+       "from": 0,
+       "to": 2,
+       "pxFromToday": 29925
+      },
+      {
+       "ms": 100,
+       "steps": 6,
+       "from": -1,
+       "to": 4,
+       "pxFromToday": 29689
+      }
+     ]
+    },
+    {
+     "flashing": "on",
+     "lay": "light",
+     "lightOfTodayOn": 0.1731032073053159,
+     "stepsOfTodayOn": [
+      0.33381361837003987,
+      0.14684133496286364,
+      0.03865466858304421
+     ],
+     "sums": [
+      {
+       "ms": 50,
+       "steps": 3,
+       "from": 0,
+       "to": 2,
+       "pxFromToday": 24631
+      },
+      {
+       "ms": 100,
+       "steps": 6,
+       "from": -1,
+       "to": 4,
+       "pxFromToday": 24479
+      }
+     ]
+    },
+    {
+     "flashing": "reduced",
+     "lay": "today",
+     "lightOfTodayOn": 0.27029399414014876,
+     "stepsOfTodayOn": [
+      0.2674777984165844,
+      0.26254044546348976,
+      0.28086373854037205
+     ],
+     "sums": [
+      {
+       "ms": 50,
+       "steps": 3,
+       "from": 0,
+       "to": 2,
+       "pxFromToday": 0
+      },
+      {
+       "ms": 100,
+       "steps": 6,
+       "from": -1,
+       "to": 4,
+       "pxFromToday": 0
+      }
+     ]
+    },
+    {
+     "flashing": "reduced",
+     "lay": "falls",
+     "lightOfTodayOn": 0.1499306635627529,
+     "stepsOfTodayOn": [
+      0.24072339147926075,
+      0.13428968192907664,
+      0.07477891727992125
+     ],
+     "sums": [
+      {
+       "ms": 50,
+       "steps": 3,
+       "from": 0,
+       "to": 2,
+       "pxFromToday": 29923
+      },
+      {
+       "ms": 100,
+       "steps": 6,
+       "from": -1,
+       "to": 4,
+       "pxFromToday": 29682
+      }
+     ]
+    },
+    {
+     "flashing": "reduced",
+     "lay": "light",
+     "lightOfTodayOn": 0.04435630496351283,
+     "stepsOfTodayOn": [
+      0.09699199548490649,
+      0.036772971047811395,
+      -0.0006960516421793913
+     ],
+     "sums": [
+      {
+       "ms": 50,
+       "steps": 3,
+       "from": 0,
+       "to": 2,
+       "pxFromToday": 24625
+      },
+      {
+       "ms": 100,
+       "steps": 6,
+       "from": -1,
+       "to": 4,
+       "pxFromToday": 24457
+      }
+     ]
+    }
+   ],
+   "run": [
+    136,
+    159
+   ],
+   "wing": [
+    {
+     "ms": 50,
+     "ticks": 3,
+     "cells": [
+      {
+       "from": 133,
+       "to": 135,
+       "inRun": 0,
+       "pxFromToday": 0
+      },
+      {
+       "from": 136,
+       "to": 138,
+       "inRun": 3,
+       "pxFromToday": 2930
+      },
+      {
+       "from": 139,
+       "to": 141,
+       "inRun": 3,
+       "pxFromToday": 3226
+      },
+      {
+       "from": 142,
+       "to": 144,
+       "inRun": 3,
+       "pxFromToday": 2886
+      },
+      {
+       "from": 145,
+       "to": 147,
+       "inRun": 3,
+       "pxFromToday": 3164
+      },
+      {
+       "from": 148,
+       "to": 150,
+       "inRun": 3,
+       "pxFromToday": 3144
+      },
+      {
+       "from": 151,
+       "to": 153,
+       "inRun": 3,
+       "pxFromToday": 2852
+      },
+      {
+       "from": 154,
+       "to": 156,
+       "inRun": 3,
+       "pxFromToday": 2605
+      },
+      {
+       "from": 157,
+       "to": 159,
+       "inRun": 3,
+       "pxFromToday": 2144
+      },
+      {
+       "from": 160,
+       "to": 162,
+       "inRun": 0,
+       "pxFromToday": 0
+      }
+     ]
+    },
+    {
+     "ms": 100,
+     "ticks": 6,
+     "cells": [
+      {
+       "from": 130,
+       "to": 135,
+       "inRun": 0,
+       "pxFromToday": 0
+      },
+      {
+       "from": 136,
+       "to": 141,
+       "inRun": 6,
+       "pxFromToday": 3362
+      },
+      {
+       "from": 142,
+       "to": 147,
+       "inRun": 6,
+       "pxFromToday": 3555
+      },
+      {
+       "from": 148,
+       "to": 153,
+       "inRun": 6,
+       "pxFromToday": 3410
+      },
+      {
+       "from": 154,
+       "to": 159,
+       "inRun": 6,
+       "pxFromToday": 2518
+      },
+      {
+       "from": 160,
+       "to": 165,
+       "inRun": 0,
+       "pxFromToday": 0
+      }
+     ]
+    }
+   ],
+   "sheet": {
+    "file": "Dusk Knight - the two offers of the flash at a hit and the wing's one offer as an eye that sums the game's steps would see them, a model, upright phone at 100 percent - 2708x2886.jpg",
+    "bytes": 2274527,
+    "percent": 100,
+    "sha256": "3c21f5b0ee471b4fa8b9444ec1dace94635075617d0f7894eede2cec966252df"
+   }
+  }
+ ]
+}

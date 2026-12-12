@@ -38,6 +38,7 @@ import type { AbandonView } from '../../src/ui/binders/abandon_confirm';
 import type { SavedRun } from '../../src/ui/binders/fixtures/account';
 import { emptyKept } from '../../src/ui/binders/g2/account';
 import { RIDE_OUT } from '../../src/ui/binders/loadout';
+import type { LoadoutView } from '../../src/ui/binders/loadout';
 import { ABANDONED, RESUME_CARD, READ_ONLY } from '../../src/ui/binders/main_menu';
 import type { MainView } from '../../src/ui/binders/main_menu';
 import { ABANDON, CANCEL, CLOSE, DISCARD, DISCARD_GO, RESUME, UNREADABLE } from '../../src/ui/binders/resume_panel';
@@ -567,20 +568,57 @@ describe('OWED O1360, H9 l.135, SCREENS-menus.md l.578: a saved ride this build 
     return core.view() as ResumeView;
   }
 
-  // SCREENS-menus.md l.578 (LR390) asks the card kept on Main, drawn dark, with its reason and no value of the
-  // ride. NOT BUILT: no file of Main composes that card, and Main's file of a saved ride would show the ride of
-  // its own composing, which is no ride of the player's (SEEN on the built page, Dec 10, 2026). PICK: until the
-  // dark card is composed Main tells no ride where the ride cannot be read, and the panel with its reason and
-  // its DISCARD RUN opens at the press that would replace the ride (the test after this one).
-  it('H9, "no invented run value": Main tells no ride and no value of one, and holds no card to press', async () => {
+  // SCREENS-menus.md l.578 (LR390 with LR490 (15)) asks the card kept on Main, drawn dark, with its reason and
+  // no value of the ride; "it can be pressed ... Opening it shows the panel with `RESUME` dimmed and one reason
+  // line under it". BUILT (the keeper's row O2618): Main's files compose the dark card (the second screens'
+  // helper's a3f292e8) and the core tells Main the ride by the panel's own word (src/app/core.ts `accountAt`).
+  // The card as drawn is held in tests/app/main-dark-card.test.ts (floor reader 3's). Until Dec 11, 2026 this
+  // test asked the PICK of the time before the card was composed ("Main tells no ride ... and holds no card to
+  // press"); it is turned in the sha of the cure. The PICK stands for every other screen (the tests after this).
+  it('H9, "no invented run value": Main is told the ride as one it cannot read and no value of one; its card opens the panel on its reason, and the way back is Main with the card', async () => {
     const at = await unread();
+    const before = await bytes(at);
+    const main = at.core.view() as MainView;
+    expect(main.run).toBe(true);
+    expect(main.unread).toBe(true);
+    expect(main.ride).toBeUndefined();
+    const stood = at.core.screen();
+    expect(shown(at.core)).toContain(RESUME_CARD);
+    expect(at.core.act(RESUME_CARD)).toBe('screen');
+    expect(at.core.screen()).toEqual({ id: 'resume_panel', moment: 'incompatible' });
+    expect((at.core.view() as ResumeView).run).toBe(UNREADABLE);
+    expect(at.core.act(RESUME)).toBe('none');
+    expect(at.core.act(ABANDON)).toBe('none');
+    expect(live(at.core)).toContain(DISCARD);
+    expect(at.core.act(CLOSE)).toBe('screen');
+    expect(at.core.screen()).toEqual(stood);
+    expect((at.core.view() as MainView).unread).toBe(true);
+    expect(at.saves.run().kind).toBe('newer');
+    expect(await bytes(at)).toBe(before);
+  });
+
+  it('O2618, "After DISCARD the card is gone": DISCARD RUN confirmed on the panel the card opened leaves Main with no card and no ride told, the wallet and the receipts as they were', async () => {
+    const at = await unread();
+    const gold = at.saves.account().gold;
+    expect(at.core.act(RESUME_CARD)).toBe('screen');
+    expect(at.core.act(DISCARD)).toBe('screen');
+    expect(at.core.act(DISCARD_GO)).toBe('screen');
+    expect(at.core.screen().id).toBe('main_menu');
     const main = at.core.view() as MainView;
     expect(main.run).toBe(false);
-    expect(main.ride).toBeUndefined();
+    expect(main.unread).toBeUndefined();
     expect(shown(at.core)).not.toContain(RESUME_CARD);
-    expect(at.core.act(RESUME_CARD)).toBe('none');
-    expect(at.core.screen().id).toBe('main_menu');
-    expect(at.saves.run().kind).toBe('newer');
+    expect(at.saves.hasRun()).toBe(false);
+    expect(at.saves.account().gold).toBe(gold);
+    expect(at.saves.account().receipts).toEqual({});
+  });
+
+  it('O2618, the PICK that stands: the Loadout is told no ride where the ride cannot be read (its binder reads any ride kept as one that can be abandoned), and holds no word of it', async () => {
+    const at = await unread();
+    for (const id of TO_LOADOUT) expect(at.core.act(id), id).toBe('screen');
+    expect(at.core.screen().id).toBe('loadout');
+    expect((at.core.view() as LoadoutView).run, 'the Loadout is told no ride').toBe(false);
+    expect(JSON.stringify(at.core.view()), 'and holds no word of the ride that cannot be read').not.toContain(`"${UNREADABLE}"`);
   });
 
   it('G6, "Any saved-run discard needs that confirmation instead of silently overwriting": RIDE OUT over a ride that cannot be read begins nothing; the panel opens on its reason, RESUME and ABANDON take no press, DISCARD RUN stands, the store holds what it held, and the X returns to the Loadout', async () => {
@@ -667,6 +705,27 @@ describe('OWED O1360, H6 l.129: "starting, resuming ... is disabled there"; "Aft
     expect(b.core.act(RESUME_CARD)).toBe('none');
     expect(b.core.state()).toBeNull();
     expect(b.saves.run().kind).toBe('ready');
+  });
+
+  it('O2618 with H6: on the page that reads only, of a build that cannot read the stored ride, the dark card stands and takes no press; no panel opens and the store holds the ride', async () => {
+    const map = new Map<string, string>();
+    const web = browser();
+    const a = await page(map, { tabs: web.tab() });
+    await paused(a);
+    await saveAndLeave(a);
+    const rules = readSaveRules();
+    const b = await page(map, { tabs: web.tab(), rules: { ...rules, runVersion: rules.runVersion - 1 } });
+    expect(b.saves.status()).toBe('elsewhere');
+    expect(b.saves.run().kind).toBe('newer');
+    expect(b.core.act(TO_MAIN)).toBe('screen');
+    const main = b.core.view() as MainView;
+    expect(main.trouble).toBe(READ_ONLY);
+    expect(main.unread).toBe(true);
+    expect(shown(b.core), 'the card is kept where it was').toContain(RESUME_CARD);
+    expect(live(b.core)).not.toContain(RESUME_CARD);
+    expect(b.core.act(RESUME_CARD)).toBe('none');
+    expect(b.core.screen().id).toBe('main_menu');
+    expect(b.saves.run().kind).toBe('newer');
   });
 
   it('after its Take over the card is live, and RESUME takes up the ride the store holds', async () => {
