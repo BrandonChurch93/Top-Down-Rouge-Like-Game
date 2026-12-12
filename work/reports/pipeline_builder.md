@@ -2,6 +2,17 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## RED O3341: the true peak of the mix as a value of the prose (Dec 12, 2026, 4:18 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3341-peak`, over 8ffe3f6b (the tip of `agent/pipeline_builder-o3335-drum`; the keeper's row of 4:00 AM MT, behind O3335). This commit is the test only; the data is as on 8ffe3f6b.
+
+THE ASK. The core math's builder (3:56 AM MT) builds the limiter on the master and wants the peak it holds by name, no number typed in src. The plan writes it once, `game-plan/SOUND.md` l.176, a PROPOSAL line of the part on loudness: "with the true peak not above ... dB", a number written below nought. THE NAME: `sound_true_peak_max_dB`. I first gave him the end `_db` with a small b (3:58 AM MT): MY FAULT, corrected at 4:17 AM MT before any commit; the three names of that unit in the data end `_dB` as the plan writes it, and he reads the unit from the name's end. He builds on `_dB` (his word of 4:16 AM MT).
+
+RED, MEASURED (`tests/data/sound-true-peak.test.ts` alone, on this tree): 2 failed of 3, at l.47 (no row of `pipeline/views.where.tsv` names it) and l.63 (the prose holds no value of that name). The third (the plan writes the peak once, in a list line under the heading of the loudness, with a minus) is green. Nothing else was run for this commit.
+
+UNKNOWN at this commit: whether the reader of the plan's words takes a number written with a minus; no row of the where file reads one today. The test holds the value to the plan's number WITH its sign.
+
+
 ## O3335 BUILT: the warning drum's two times, read from the plan's words (Dec 12, 2026, 4:13 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-o3335-drum`, over 9bccd7a2: the RED 90042c1e, then this cure. NOT pushed at this writing: the reads go to the prober first. No file of `pipeline/lib` opened.
