@@ -17,6 +17,9 @@ import { describe, expect, it } from 'vitest';
 import {
   OPTION_NAMES, OPTION_NUMBERS, hashState, makeFixture, optionNumber, optionOn, setOptions,
 } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 /** Counts of the test, no number of the game. */
 const NONE = 0;
