@@ -220,6 +220,10 @@ class Loop implements Sim {
         // Resume is a row of Pause itself (game-plan/GAME-PLAN-exact-rules.md l.103, G6). PICK: it is taken
         // from Pause's own rows only, so a prompt is cancelled first; `ask` is taken from any stage, for End the
         // run stands inside the Leave prompt.
+        // O3187 (exact-rules l.167, "Resumes; clears old input"): the loop moves no stick and no told side here;
+        // the page lets them go and tells a `steer` at rest and a `face` of none (src/app/core.ts,
+        // `run.pause.resume`), as at a focus lost below. MEASURED by a probe: cleared here instead, the page's
+        // last sent steer stood and a steer told anew was not sent.
         if (run.pause !== null && run.pause.stage === 'menu') run.pause = null;
         return;
       case 'background':

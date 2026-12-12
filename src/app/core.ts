@@ -1945,7 +1945,11 @@ export function createCore(options: CoreOptions): Core {
       if (RIDES_ON.includes(control) && rideHeld()) return 'none';
       if (stage === 'menu') {
         switch (control) {
-          case 'run.pause.resume': sounds.app('resume'); return send({ type: 'resume' });
+          // O3187 (exact rules I4, l.167: "Pause | Same live ride | Resumes; clears old input"): what the devices
+          // told before the Pause is let go here, the one place the press of RESUME, the Pause's word and Back all
+          // pass: steering at rest and no facing side, as the RESUME of the Controller lost prompt does (I5). The
+          // rules are told by a `steer` and a `face` of the next step, so a replay holds it.
+          case 'run.pause.resume': sounds.app('resume'); steering = { x: 0, y: 0 }; facing = undefined; return send({ type: 'resume' });
           case 'run.pause.tab_build': ui.pauseTab = 'build'; return 'screen';
           case 'run.pause.tab_stats': ui.pauseTab = 'stats'; return 'screen';
           case PAUSE_SETTINGS: {
