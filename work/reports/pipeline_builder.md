@@ -2,6 +2,100 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3354 BUILT: two times of the sound under what covers the whole screen, read from the plan's words (Dec 12, 2026, 6:35 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-sound-gate-fade`, over 8ffe3f6b (O3335): the RED b760fe1b, then this cure. NOT pushed at this writing: the reads go to the prober first. No file of `pipeline/lib` opened.
+
+THE ROWS: two rows at the end of `pipeline/views.where.tsv` (l.160, l.161), both of `game-plan/SOUND.md` l.218: `sound_ad_rise_gate_wait_max_s` ("waits for the gate, <n> s at most"; unit s) and `sound_purchase_sheet_fade_s` ("they fade out in about <n> seconds and come back the same way"; the plan writes the word out, so the data holds no unit and the name's end says it, as `sound_music_drop_recover_s`). `pipeline/README.md`: one paragraph. No number is typed anywhere. WORKING names (pb66): the core math's builder reads them; a new name later is one row here and one in his budget.
+
+A TEST OF MINE MENDED in this commit: `tests/data/sound-voice-budget.test.ts` took every row of the sound file whose line of the plan does not open on a dash as "no line of a list", and so took the two new rows of the numbered point (and failed at its l.75 on the second, a time without a unit that is no whole number). A line of a list opens on a dash or on a number and a point (its `LIST_LINE`); the names it holds are the 10 it held before (counted both ways). The two new names are held by `tests/data/sound-cover-times.test.ts`.
+
+MEASURED on the worktree (the cure uncommitted, each alone): `node pipeline/data.mjs` exit 0, data set sha256 begins ef02dfe3; `--check` 0; node 501 of 501 (pipeline/tests/, with my own uncommitted `pipeline/tests/soundtriggers.test.mjs` in the worktree, not in this commit); tsc 0. tests/data and tests/sound, the whole list BEFORE the mend of the one test: 178 files, 1,398 tests, 2 failed (the one mended, and `tests/sound/plan-budget.test.ts` 1 of 7 at l.104). AFTER the mend: tsc 0 again; four files alone (`tests/data/sound-voice-budget.test.ts` 3 of 3, `tests/data/sound-cover-times.test.ts` 3 of 3, `tests/data/sound-typed-numbers.test.ts` 5 of 5, `tests/sound/plan-budget.test.ts` 1 failed of 7); the whole list NOT run again after the mend.
+
+A RED THAT CHANGED, said to the prober before the push: `tests/sound/plan-budget.test.ts` l.104 stays 1 failed of 7 (on 8ffe3f6b too), but the first name it stops on is now `sound_ad_rise_gate_wait_max_s` (it was `sound_music_drop_dB`): the test wants every `sound_` value read by the budget or named as waiting, and the two new names are neither until the core math's builder lays his rows (his word of 6:15 AM MT: after this sha stands at origin). His l.95 wants a unit of time under a field whose name ends on S: `sound_purchase_sheet_fade_s` has none (said to him).
+
+NOT RUN: tests/lands, tests/sim, tests/app, tests/ui, tests/world; the kit's checks. This head is over O3335 beside the stack of O3296, O3318, O3332: all move `src/data/views.json` and the MANIFEST; at a join the data is made anew (`node pipeline/data.mjs`), never merged by hand.
+
+UNDO: `git revert` of this commit takes the two rows, the paragraph, the mend and the made data out together; then `node pipeline/data.mjs --check` reads 0.
+
+## RED O3354: two times of the sound under what covers the whole screen (Dec 12, 2026, 6:20 AM MT, clock read)
+
+The keeper's row O3354 (6:15 AM MT), asked by the core math's builder (his mails of 5:02 and 5:21 AM MT): two numbers of `game-plan/SOUND.md`, the point that begins "Under a full-screen ad the game makes no sound" (l.218), as values of the plan's prose under names of their own: `sound_ad_rise_gate_wait_max_s` ("waits for the gate, <n> s at most") and `sound_purchase_sheet_fade_s` ("they fade out in about <n> seconds and come back the same way"). WORKING names, said to him at 6:13 AM MT; his field `gateWaitS` of `src/sound/budget.ts` waits for the first.
+
+Branch `agent/pipeline_builder-sound-gate-fade`, over 8ffe3f6b (O3335). This commit: the failing test alone, `tests/data/sound-cover-times.test.ts`, and this section.
+
+MEASURED on the worktree, each alone: tsc 0; the test file alone: 3 tests, 2 failed, at l.51 (no row of `pipeline/views.where.tsv` names the first) and l.69 (no value of the prose has the name); 1 passes (each pattern stands once in the plan's file, on the one line). NOT RUN: anything else.
+
+UNDO: `git revert` of this commit; nothing else reads the test.
+
+## O3335 BUILT: the warning drum's two times, read from the plan's words (Dec 12, 2026, 4:13 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3335-drum`, over 9bccd7a2: the RED 90042c1e, then this cure. NOT pushed at this writing: the reads go to the prober first. No file of `pipeline/lib` opened.
+
+THE ROW: one row of `pipeline/views.where.tsv` (its l.4, beside the row of the time the field clears), two names: `boss_warning_drum_first_at_s`, `boss_warning_drum_second_at_s`, of `game-plan/ENEMIES-bosses.md`, "then two drum beats at <n> s and <n> s" (l.59; the words stand once in that file, counted): 1 and 2, unit s. `pipeline/README.md`: one paragraph. No number is typed anywhere.
+
+MEASURED on the worktree (the cure uncommitted, each alone): `node pipeline/data.mjs` exit 0, data set sha256 begins 7e3353b0; `--check` 0; node 501 of 501 (pipeline/tests/, with my own uncommitted `pipeline/tests/soundtriggers.test.mjs` in the worktree, not in this commit); tsc 0; tests/data and tests/sound: 177 files, 1,395 tests, 1 failed: `tests/sound/plan-budget.test.ts` 1 of 7 at l.104, the SAME red as on 9bccd7a2 (176 files, 1,392 tests, 1 failed; it fails on `sound_music_drop_dB`, the first of Q7's six, the core math's builder's to cure). `tests/data/warning-drum-times.test.ts` 3 of 3.
+
+NOT RUN: tests/lands, tests/sim, tests/app, tests/ui, tests/world; the kit's checks. This head is over main beside the stack of O3296, O3318, O3332: all move `src/data/views.json` and the MANIFEST; made anew at the landing, never chosen by hand.
+
+UNDO: take the one row out of `pipeline/views.where.tsv`, run `node pipeline/data.mjs`; or revert this commit and its red.
+
+
+## RED O3335: the warning drum's two times as values of the prose (Dec 12, 2026, 4:02 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3335-drum`, over 9bccd7a2 (the tip of `agent/pipeline_builder-q7-sound-values`, 4 over main e6621f0f; the keeper's row of 3:35 AM MT, behind O3332). This commit is the test only; the data is as on 9bccd7a2.
+
+THE ASK. The core math's builder (3:31 AM MT) sends the warning drum and wants its two times by name, no number typed in src. The plan writes them in `game-plan/ENEMIES-bosses.md` l.59 ("then two drum beats at ... s and ... s") and again in the sound list's row of the drum (`game-plan/sound/cues.tsv` l.1341, S017). The names told to him at 3:34 AM MT as a working pick: `boss_warning_drum_first_at_s`, `boss_warning_drum_second_at_s`.
+
+RED, MEASURED (`tests/data/warning-drum-times.test.ts` alone, on this tree): 2 failed of 3, at l.44 (no row of `pipeline/views.where.tsv` names the two) and l.69 (the prose holds no value of the first name). The third (the plan writes the two times once, the first before the second) is green. Nothing else was run for this commit.
+
+
+## Q7 BUILT: six numbers of the sound's mix, read from the plan's words (Dec 12, 2026, 1:38 AM MT, clock read)
+
+Branch `agent/pipeline_builder-q7-sound-values` (the name said to the lead by the prober at 1:27 AM; NOT pushed at this writing: the reads go to the prober first), over 9a5fda18 (O3303): the RED 1c5e4c9e, then this cure. Asked by the core math's builder (his Q7, 1:01 AM; the lead's pb83 (5): "no number is typed in src"). No file of pipeline/lib opened.
+
+THE ROWS: five rows at the end of `pipeline/views.where.tsv`, all of game-plan/SOUND.md, six names:
+- `sound_varied_rate_min`, `sound_varied_rate_max`: "play at a random rate between <n> and <n>" (l.136): 0.94, 1.06.
+- `sound_varied_loudness_dB`: "and within about <n> dB of loudness" (l.136): 2.
+- `sound_music_drop_dB`: "the music drops <n> dB under a warning and the level-up hand" (l.187): 6.
+- `sound_music_drop_recover_s`: "with <w> second to recover" (l.187): 1.
+- `sound_music_pause_drop_dB`: "The drop is <n> dB, the value under the level-up hand" (l.188): 6, `agrees_with` sound_music_drop_dB: the pipeline stops when the two differ.
+Each pattern stands once in the plan's file (counted). The names are mine, taken by the asker (1:09 AM, and again at 1:29 AM with the opening `sound_`).
+
+THE UNIT: the reader of the plan's words knows no dB, so `unit` is empty for all six in the data; the unit stands in the name. Teaching it a unit would be a file of pipeline/lib: not asked, not done. The asker reads the unit from the name's end (his pick).
+
+NOT IN THE DATA, the plan gives no number: "and further under the chest" (l.187); the dulling on Pause (l.188). NOT IN THE DATA, the list has no column: WHICH cues are the "hits, shots and footfalls" of l.136 (MEASURED on game-plan/sound/cues.tsv, 1,356 cues: takes 1 on 932, over 1 on 424, of which 404 one-shots; `takes` and `loop` are in the data for every cue today). The asker takes the column's reading as his own pick inside src/sound, named to the lead.
+
+TESTS: `tests/data/sound-typed-numbers.test.ts` (new; 5 failed of 5 at the red, 5 of 5 now; at the cure its three lines on the unit were changed to hold the plan's words, since the data holds no dB). `tests/data/sound-voice-budget.test.ts` MENDED: it took every row of the where file that reads the sound file for a rule of the part on how many sounds play at once (2 failed of 3 with the new rows); it now takes the rows whose line stands under that part's heading and the rows whose line is no list line. 3 of 3.
+
+MEASURED on this tree (one seat, sparse, no pictures): `node pipeline/data.mjs --check` exit 0; node tests 501 of 501 on the worktree (491 committed); tsc --noEmit exit 0; vitest tests/data tests/sound: 176 files, 1,392 tests, 1 failed: `tests/sound/plan-budget.test.ts` 1 of 7 (l.99 to l.107: every value whose name begins `sound_` is read by the budget or named as waiting; the six are in neither). That file and src/sound/budget.ts are the core math's builder's; he keeps the opening and takes this red as the one he writes his cure to (his mail of 1:29 AM). Data set sha256 begins 5ab7310e.
+
+NOT RUN: the whole list; tests/lands; tests/world; the kit's checks. The stored rides are not answered here: the MANIFEST is made anew at the landing. This head and the stack of O3296 both move views.json and the MANIFEST: made anew, never chosen by hand.
+
+UNDO: take the five rows out of `pipeline/views.where.tsv`, run `node pipeline/data.mjs`; or revert this commit and its red.
+
+## O3303: three numbers of the weapons the plan writes only in its words (Dec 12, 2026, 12:36 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3303-weapon-keys`, over main e6621f0f, laid by the switch road (6 blobs proven, no fetch, no merge). The keeper's row of 11:56 PM.
+
+THE READING. None of the three stood in the made data under another name. Settings: `w_bulwark_bleed_evolved` (yes) and `w_bulwark_bleed` (five no) hold no count; `w_glaive_chill` (no, no, yes, yes, yes) and `w_glaive_chill_evolved` (yes) hold no count; the starter has `price_starter_weapon` alone. Views held `w_bulwark_wave_*` and `mutation_ranked_stage_rank`, none of the three. Each is a number of the game, not a unit: the plan writes it (BALANCE-weapons.md l.575, l.528; GAME-PLAN-systems.md l.66), a hand at the plan could write another, and the neighbours hold the same kind as a setting (`w_greatsword_bleed_stacks_per_hit`, `w_snares_bleed_stacks_per_hit`, `w_horn_chill_stacks`, `w_longbow_chill_stacks`); a rank the plan names is held the same way already (`mutation_ranked_stage_rank`).
+
+THE KEYS (three rows of `pipeline/views.where.tsv`, l.151 to l.153; read by `proseNumber(name)`):
+- `w_bulwark_bleed_stacks_per_hit_evolved` = 1, BALANCE-weapons.md l.575, "Evolved Bleed: <n> stack per wave hit."
+- `w_glaive_chill_from_rank` = 3 and `w_glaive_chill_stacks` = 1, BALANCE-weapons.md l.528, "Chill from rank <n>: <n> stack per hit." The first is the second place of what `w_glaive_chill` holds (a row may type no number); the test holds it to the first yes of the setting.
+- `starter_weapon_rank` = 1, GAME-PLAN-systems.md l.66, "with the starter weapon at rank <n>."
+The unit of each is empty (the words give "stack", which the reader of units does not take). No file of pipeline/lib was opened.
+
+WHERE THE CODE TYPES THEM (main; the weapons' builder's files, not touched): src/sim/weapons/frame.ts l.1013 (`addBleed`, stacks = 1), l.1221 (`addChill`, stacks = 1; the keeper's l.1294 is `push` on main), src/sim/weapons/index.ts l.43 (rank: 1).
+
+RED FIRST: a46ce895, `tests/data/weapon-typed-numbers.test.ts`, 4 failed of 4 on main. GREEN: 4 of 4.
+
+FILES: pipeline/views.where.tsv (3 rows), pipeline/README.md (one section), src/data/views.json, src/data/views.ts, src/data/provenance/views.json, src/data/MANIFEST.json (made anew by `node pipeline/data.mjs`; views.prose 202 to 206 names; data set sha256 begins e9b1796b), tests/data/weapon-typed-numbers.test.ts, this record. The data set moves: stored rides are refused on this head and answered at the landing, with the MANIFEST made anew by the landing builder.
+
+CHECKS on this tree: `node pipeline/data.mjs --check` exit 0; `node --test pipeline/tests/` 0 failed (491 for the committed tree; my worktree reads 501 by the uncommitted file); `tsc --noEmit` exit 0, alone; vitest `tests/data tests/sound`: 175 files, 1,387 tests, 0 failed. NOT RUN: whole list, tests/sim, tests/world, tests/ui, no build. Free 2949 MB.
+
+OWED AFTER: the weapons' builder reads the three by name. Not begun: O3296 (the lead's yes of pb83 (3)), B069 (pb83 (4)), the core math builder's Q7, O1254.
+
 ## O3318, two more of the boss roles BUILT: B315 and B323 (Dec 12, 2026, 2:36 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-o3318-bound`, over 13505d36: the RED 5c2d1335, then this cure. NOT pushed at this writing: the reads go to the prober first. The boss roles' builder's yes of 2:26 AM (both are said by the role's entry at their keys). The same form as the three before: two hand rows each, the line the cue had first: B315 (`attackBeat enemy_la7_deaths_head_moth|Rookery Call|strike`, `bossBeat enemy_la7_deaths_head_moth|B315`), B323 (`attackBeat enemy_la7_hollow_herald|Call to Arms|tell`, `bossBeat enemy_la7_hollow_herald|B323`). Two rows of `BY_HAND` in `tests/sound/gen/pairing-gen.ts` by the core math's builder's yes (2:24 AM, given for the case of the roles' builder's yes). The made data: 2,189 lines (2,187 on 13505d36), bossBeat 151 (149), attackBeat 610 as before; data set sha256 begins 708462c8. `tests/data/sound-triggers.test.ts`: red first 2 failed of 25, now 25 of 25. ONE ID FOR EACH BODY: the stronger form is the same body (STATED by the roles' builder, not measured). B322 stays HELD for the lead's word and is laid nowhere. No file of pipeline/lib opened.
