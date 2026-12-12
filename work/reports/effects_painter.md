@@ -1,5 +1,47 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 5:38 PM MT: THE RUNNER'S KNIFE IN ITS LANE: the Fox's own knife where the game drew the Crossbowman's arrow (fx133, the first of the enemy shots that are no quarrel); a strip of every tick of one flight, before and after. No take
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+THE ROW (the lead's fx133, 5:08 PM: "Your next (the enemy shots that are no quarrel, the Runners knives first): go on, a line before any take as you say"). No take was needed: the kept take 1 of assets-src/fx-knife is in the common pack and the leg lays it already. The whole way: assets-src/fx-knife/RECIPE.md, its last section.
+
+WHAT IS BUILT (src/world/effects/shots.ts, tests/world/effects/shot-knife.test.ts, src/world/effects/dev/; nothing of the scene, the rules or the contract):
+- RED 3d9bab98: tests/world/effects/shot-knife.test.ts, new, 13 clauses: 8 passed / 5 failed (the Runner's shot lays fx-quarrel/quarrel where the leg lays fx-knife/knife; the two lines stand about an arrow's head and vanes, 0.156 L broad where the knife is 0.098 L).
+- GREEN 6c134ae5: shotPainter reads the scene's word `by` (WorldItem.by, ct86): THROWN names the body and its missile's frame (the Fox alone), knifeShot lays the shadow, the tail (one helper, layTail, with the arrow's), the plan's two lines about the knife's own figure (KNIFE) and the painted knife at its frame's size, untinted, point first. Every other body, a shot without `by`, and a pack without the frame: the arrow as before (held by the test).
+- The tool 54c1c716: still.mjs --shotscan (finds every missile of a ride by its shooter), --keepshots (writes the missiles beside each still as the scene lists them), --noshots.
+- 3a73c2c7: words alone (two claims of mine set right, below).
+- The sheet's script, the leaf and its record: this commit.
+
+MEASURED on the stills by the sheet's script (assets-src/fx-knife/lane_sheet.py; three pages of one ride, the dev page's own rider on the Fox's level, seed 20261202, the computer's window; NOT the build, NOT a stored ride; AFTER 3a73c2c7, BEFORE cf2fc7a2 and NONE 715efb8e local trials never pushed): knives listed on ticks 14527 to 14541 (15 ticks, the card's 0.25 s); on each of them BEFORE is NOT equal to AFTER and neither is equal to NONE; on the two ticks before and the three after the three stills are equal pixel for pixel. THE PLACE AND SIZE on 32 drawn knives (13 counted and not measured: 9 within a figure's length of another on the first three ticks, 2 off the window's lower edge, 2 with a neighbouring lane's edge lines drawn over them): the middle of the breadth at most +0.10 px off the place the scene lists, lifted by the data's flight height (0 wanted); the butt at most -0.51 px and the point at most -2.16 px off the frame's own length with the two lines (40.0 px); the breadth at most 15.21 px, 14.27 wanted. Allowed: 1.5 px, the point 2.5 px short (STATED reason: the lines about a point run out thinner than a pixel and a code shape colours only a pixel whose middle it holds). The knife is laid 32.0x6.3 px (64 px a L in the Fox's ring) for a frame of 49x10 px: no larger than its file. The fit of the plan (l.203) by the test's own geometry on sixteen ways: worst 0.0245 L of 0.04 allowed.
+
+MEASURED on the tree of this commit's code (3a73c2c7 with the script beside it), 5:34 to 5:36 PM (`bash /dev/shm/held/measure.sh`; no whole npm test): tsc exit 0 (0 lines); `npx vitest run tests/world/effects tests/engine-math.test.ts tests/no-clock.test.ts tests/tools/parts`: 87 files, 1,294 passed / 0 failed / 0 skipped, 5 expected failures; build exit 0. src/data/MANIFEST.json not moved. No stored ride moves by my reading (the painter reads the item and writes nothing of the state); I store none.
+
+TWO CLAIMS OF MINE SET RIGHT (3a73c2c7, pushed 5:29 PM):
+- knifeShot's words said "so nothing pops where the knife begins to hurt". The piece and the size are the leg's; THE WAY IS NOT: seen on the strip, ticks 14526 and 14527. The leg carries the knife from the hand to the lanes' locked root; on the release it lies along its lane; the Fox had ridden on through the tell (about 260 px from the root), so the knife turns in one tick.
+- The tool's --noshots is no twin for a missile that carries its own lane: it takes the hazard out of the copy the scene is shown and the lane goes with it (about 199,000 px of each flight still). The first NONE set was made so and thrown away; the twin is a local trial whose painter lays nothing.
+
+MY PICKS (rule 24 (1)), each with its reason:
+1. THROWN is a table in shots.ts: body of the data to the pack's frame. One row today. Reason: the plan gives each shooter a missile in words (kit card R2, "the knives fly"), no table of pieces; the pieces are takes of mine, so their table is mine. A body not named looses the arrow, as every shot did.
+2. K1: the knife's figure for the two lines is five parts measured on the kept piece (ring, grip, guard, blade, point), typed once in KNIFE as shares of the piece's own length and breadth: facts of a picture, not numbers of the game (BALANCE-feel.md l.200, "Both lie outside the missile's own outline").
+3. K2: the knife is laid no longer than `shot_body_max_len_L` and as broad as its frame; nothing of it is a share of the disk. The fit holds for the Runner's disk; a thrower of a broader disk is measured when it is built.
+4. K3: one dark iron under the picture (the arrow's head's own), seen only where the picture's outline stands inside the parts.
+5. K4: the knife does not turn over in flight (l.202, "Nothing in the shot pulses or flashes"; the card says no more than "the knives fly"). To undo: a turn by the way flown in knifeParts.
+6. Code shapes for the figure, not the sink's shapeOf: they work on every sink and the test reads them.
+7. The tail is as broad as the knife and in the palette's core colour, as the arrow's (one helper for both).
+8. The turn at the root is LEFT AS BUILT: the root is the rules' (src/sim/boss/runner.ts, startFlick; the lead's pick of Dec 5, 2026, 12:39 PM, which keeps the look open). A cure by paint (the leg turning into the lane over its last ticks) would be a look that moves, for after the look sample.
+9. One window, the computer's; one flight (the first of the page's ride).
+10. The point's allowance of 2.5 px short, typed in the script with its reason; every other measure 1.5 px.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, no number; on the leaf, whole): flicker or pop: the knife turns in one tick at the root, and on the tell's last tick three knives with their streak read as one long pale thing. Parts pass through each other: on the release tick the three knives lie over each other; near the root the edge lines of a neighbouring lane are drawn OVER a knife (the scene's order); a knife hides a gem for a tick. One thing reads as another: 32 by 6 px at the window's size, a pale dart; the grip and guard are read at 3 times its size. Does not match the approved picture: EN5-3 shows the Fox with no knife. Empty: the knives leave the locked root, away from the Fox.
+
+NOT DONE: the other three windows; a film (how it reads at speed is not seen); a pale floor; a shot with no way told (roundShot is the disk as before, for the knife too); EVERY OTHER SHOOTER of Lands 2 to 8 is still drawn as the Crossbowman's arrow (each needs a take: a line to the lead before any).
+
+THE DISK: free 3,005 MB at 5:36 PM; least while stills were made 2,819 MB. Removed by my own hand between 5:29 and 5:31 PM, by the lead's fx119 Q1 (my own closed scratch, made anew by a script): out/work/knife/{after,before,none,nopaint} of the first try, about 440 MB; 2,896 MB free before, 3,332 MB after. No call of GitHub's API in this piece (pushes and ls-remote alone).
+
+LOCAL BRANCHES, PUSHED NOWHERE and built on by no one: trial-knife-before (f9fc5415), trial-knife-none (f9351b90), trial-knife-before-2 (cf2fc7a2), trial-knife-none-2 (715efb8e); the earlier ones stand.
+
 ## Dec 11, 2026, 5:01 PM MT: THE FIREBALL'S OWN BLAST within a tenth of the circle that hurts (fx92), and its ring thinning to nothing on the kept ticks; a strip of every tick, before and after. The star over a named elite's fall answered (fx130 (3))
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
