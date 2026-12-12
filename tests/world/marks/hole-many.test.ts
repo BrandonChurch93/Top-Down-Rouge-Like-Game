@@ -1691,3 +1691,87 @@ describe('row 19 of the sweep of hole.ts: the pieces of a cut laid over their ne
     expect(Math.max(...thin('box', 0)!.flatMap((q) => cornersOf(q.shape as 'box' | 'tri', q.x, q.y, q.sx, q.sy, q.rot).map(([, cy]) => Math.abs(cy - Y))))).toBeCloseTo(0.27, 9);
   });
 });
+
+describe('row 20 of the sweep of hole.ts: a lane on a slant, and a hole\'s side lines off the middle of the paint', () => {
+  const CX = 3;
+  const CY = -2;
+
+  it('a lane with square ends on a slant: the way to its rectangle along and across its own way', () => {
+    // From its first end three right and four up: five long, its way (0.6, 0.8), one to each side and one beyond each end.
+    const lane: Card = { kind: 'lane', x: CX, y: CY, x2: CX + 3, y2: CY + 4, r: 1, square: true };
+    const far = (along: number, across: number): number => away(lane, CX + 1.5 + 0.6 * along - 0.8 * across, CY + 2 + 0.8 * along + 0.6 * across);
+    expect(far(0, 0)).toBe(0);
+    expect(far(3.4, -0.9)).toBe(0);
+    expect(far(-3.4, 0.9)).toBe(0);
+    expect(far(5.5, 0)).toBeCloseTo(2, 12);
+    expect(far(-5.5, 0.5)).toBeCloseTo(2, 12);
+    expect(far(0, 3)).toBeCloseTo(2, 12);
+    expect(far(2, -3)).toBeCloseTo(2, 12);
+    expect(far(6.5, 5)).toBeCloseTo(5, 12);
+    expect(far(-6.5, -5)).toBeCloseTo(5, 12);
+    expect(far(6.5, -5)).toBeCloseTo(5, 12);
+  });
+
+  /** A hole of the test's own, off the card's middle and on a slant: 5 to each side along its way, half a length to each side across. */
+  const TURN = 0.6;
+  const HOLE: Hole = { x: CX + 1, y: CY - 0.5, ux: Math.cos(TURN), uy: Math.sin(TURN), half: 5, wide: 0.5 };
+  /** A round card whose middle stands on the hole's middle line, `t` along it from the hole's middle. */
+  const discAt = (t: number, r: number): Card => ({ kind: 'round', x: HOLE.x + HOLE.ux * t, y: HOLE.y + HOLE.uy * t, r, hole: 0 });
+  /** The lines laid, each as where it begins and ends along the hole's way, how far its middle lies to the side, and its width. */
+  const lines = (card: Card, grown: number, wide: number): { from: number; to: number; side: number; wide: number }[] => {
+    const got: { from: number; to: number; side: number; wide: number }[] = [];
+    sideLines((shape, x, y, sx, sy, rot) => {
+      expect(shape).toBe('box');
+      expect(rot).toBeCloseTo(TURN, 12);
+      const along = (x - HOLE.x) * HOLE.ux + (y - HOLE.y) * HOLE.uy;
+      got.push({ from: along - sx / 2, to: along + sx / 2, side: -(x - HOLE.x) * HOLE.uy + (y - HOLE.y) * HOLE.ux, wide: sy });
+    }, HOLE, card, grown, wide);
+    return got;
+  };
+  /** Half the length of a side that lies in the paint of a disc of radius `r` grown by `grown`: the side stands half a length off the disc's middle. */
+  const reachOf = (r: number, grown: number): number => Math.sqrt((r + grown) * (r + grown) - 0.25);
+
+  it('the paint over one end of the hole alone: each line runs from that end of the side to where the paint ends', () => {
+    const q = reachOf(2, 0.1);
+    const first = lines(discAt(-4, 2), 0.1, 0.2);
+    expect(first.map((b) => b.side)).toEqual([expect.closeTo(-0.4, 12), expect.closeTo(0.4, 12)]);
+    for (const b of first) {
+      expect(b.from).toBeCloseTo(-5, 9);
+      expect(b.to).toBeCloseTo(-4 + q, 6);
+      expect(b.wide).toBe(0.2);
+    }
+    const last = lines(discAt(4, 2), 0.1, 0.2);
+    expect(last.map((b) => b.side)).toEqual([expect.closeTo(-0.4, 12), expect.closeTo(0.4, 12)]);
+    for (const b of last) {
+      expect(b.from).toBeCloseTo(4 - q, 6);
+      expect(b.to).toBeCloseTo(5, 9);
+    }
+  });
+
+  it('the paint between the hole\'s ends and off its middle: each line begins and ends where the paint does', () => {
+    const q = reachOf(1, 0);
+    const got = lines(discAt(1.5, 1), 0, 0.2);
+    expect(got).toHaveLength(2);
+    for (const b of got) {
+      expect(b.from).toBeCloseTo(1.5 - q, 6);
+      expect(b.to).toBeCloseTo(1.5 + q, 6);
+    }
+  });
+
+  it('the paint that ends short of the hole\'s end by less than one place of the asking: the line ends with the paint, not with the side', () => {
+    const q = reachOf(2, 0.1);
+    const short = 10 / 256 / 2;
+    const got = lines(discAt(5 - short - q, 2), 0.1, 0.2);
+    expect(got).toHaveLength(2);
+    for (const b of got) {
+      expect(b.from).toBeCloseTo(5 - short - q * 2, 6);
+      expect(b.to).toBeCloseTo(5 - short, 6);
+    }
+  });
+
+  it('the paint that lies beyond the hole\'s end alone: no line', () => {
+    expect(lines(discAt(7.5, 1), 0, 0.2)).toEqual([]);
+    expect(lines(discAt(-7.5, 1), 0, 0.2)).toEqual([]);
+    expect(lines(discAt(9.5, 1), 0, 0.2)).toEqual([]);
+  });
+});
