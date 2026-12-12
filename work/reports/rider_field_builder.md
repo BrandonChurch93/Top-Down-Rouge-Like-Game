@@ -1,3 +1,76 @@
+## Dec 12, 2026, 4:24 AM MT: THE SWEEP: MY TWO FOLDERS ON MAIN e6621f0f AT EVERY ROW OF THE VIEW. 137 OF 138 FILES HOLD; ONE FILE OF MINE, food-held-ride, IS RED AT EACH TURNED ROW IN ITS THREE CLAUSES OF WHAT THE RIDES SHOW OF PLAY. A FINDING, MAILED BEFORE ANY CURE (rf101). NOTHING COMMITTED BUT THIS RECORD
+
+Taken by rule 24 (6), by my own pick, after O3202: the keeper's list holds no open row of my unit that waits
+on me alone, and the floor reader's and the Land 8 builder's sweeps of the view's rows were of older mains.
+The piece: every test file of tests/sim/rider and tests/sim/field on main e6621f0f's src at the stored row
+and with field_zoom_start turned on disk to each other choice.
+
+### HOW IT WAS RIDDEN
+/tmp/rf-main at ddc2d9be0b94ad1ba01c1ec606eacf83512b4434 (O3202's head: main e6621f0f and the mended
+settle-held), the tree widened on the prober's yes by five sparse lines so that no file of the list is VOID
+(/game-plan/, /bots/, /tests/bots/files.ts, /kit/addenda/018-the-knights-room-above-a-ring.md,
+/research/round8/model/balance_model_corrected_output.txt; 0 ids lacking, no fetch; 25 lines, md5
+29cdeff494e37d61502cce1133c6ac70). THE LIST: 138 files (md5 6c03d31c45fc94625d54ae8fa48ee144): the 146 of the
+two folders less the EIGHT whose mends lie on my other heads and were ridden there at all four rows (field:
+walls, schedule-held; rider: holed-ride, ridge-ride, walls-clip, camera-foot-ease, camera-foot-ease-clauses,
+camera-tray-windows). Four whole runs, one after another, each alone on the machine (0 other vitest at each
+start), niced, --fsModuleCache=false; the row laid back by git restore after each, hash ddd3431b = HEAD's and
+status 0 at the end. No file of the list writes, starts a process or opens a port (lift-measure writes only
+under the word LIFT_TABLE, unset).
+
+### MEASURED
+| row | begun | ended | exit | files | tests |
+|---|---|---|---|---|---|
+| stored 0.75 | 3:38:52 AM | 3:54:45 AM | 0 | 138 passed | 2,528 passed, 1 expected fail, 0 skipped (951 s) |
+| 0.67 on disk | 3:54:45 AM | 4:03:43 AM | 1 | 137 passed, 1 failed | 2,446 passed, 1 failed, 1 expected fail, 81 skipped (536 s) |
+| 0.83 on disk | 4:03:43 AM | 4:12:56 AM | 1 | 137 passed, 1 failed | 2,444 passed, 3 failed, 1 expected fail, 81 skipped (550 s) |
+| 1.00 on disk | 4:12:56 AM | 4:21:21 AM | 1 | 137 passed, 1 failed | 2,446 passed, 1 failed, 1 expected fail, 81 skipped (503 s) |
+
+THE 81 SKIPPED at each turned row are NOT JUDGED, not green: eight files that play stored rides, each skipped
+whole by tests/capture/not-judged.setup.ts where the data is other bytes than the MANIFEST names:
+field-zoom-level-wide, -ipad, -phone-sideways, -phone-upright (5 each), field-zoom-ring-ride (4),
+field-zoom-ring-sum (31), field-zoom-ridden (6), camera-warning-aim (20).
+
+THE ONE RED FILE, MINE: tests/sim/field/food-held-ride.test.ts (36 of 36 at the stored row, so not VOID):
+| row | line | clause | what was received |
+|---|---|---|---|
+| 0.67 | l.529 | (29) seed 20261203, "no opportunity of his is skipped" | one skipped: n 8, tick 44467, wave 33600, made "none", 3 held before |
+| 0.83 | l.429 | (23) kiter, seed 20261202, "a later roll of that kind is lost" | none lost to a left breakable ("expected 0 to be greater than 0") |
+| 0.83 | l.474 | (25) "over the whole level each rides to food" | the one who sees, seed 20261202, rode to a food on 0 ticks |
+| 0.83 | l.526 | (29) seed 20261202, "the same count of breakables laid for both" | 3 against 4 |
+| 1.00 | l.526 | (29) seed 20261203, the same | 2 against 4 |
+
+### THE READING (STATED, not measured further: the prober's line of 4:22 AM holds the probe until the lead's word)
+The three clauses are the ones headed WHAT THE RIDES SHOW OF PLAY: they tell what the rides of the food
+finding (rf69, Dec 11) showed, and they are true of the stored row's rides alone. No fault of the build is
+seen: a skipped opportunity is the plan's own line (BALANCE-build.md l.132, "Food due while its limit is full
+skips that scheduled opportunity"), and l.118 and l.130 stand as built. But the showing told to Brandon, "in
+this level it is not the limit that keeps them from him", holds at 0.75 alone; at every other row the knight
+who rides by what he sees is fed less than that. It weighs on his food question if the row is ever turned. A
+player at the stored row meets none of it.
+
+### MY PICK (rule 24 (1); mailed with the finding, built on the lead's word or silence, the prober asked first)
+(1) A probe first: at each row, by the ride's own start (no row turned on disk), what each of the six rides
+shows (the kiter, the one who sees, the one who knows, two seeds). (2) The three clauses re-told so that each
+asks, at whatever row the data holds, what the PLAN makes true (the same count of opportunities for both
+riders; a skipped one found the field at food_field_cap; a lost roll found its kind's places full; who is fed
+less), the header telling the showing row by row as measured. No ride added, no src. The failing form first.
+Why not ride the three clauses at all four rows: 24 more whole-level rides, about half an hour of a core,
+for a showing and not for a rule.
+
+### NOT RUN
+The eight files left out (ridden on their own heads at all four rows: f5c33f7d, 55f7a3de, eda1766b). The nine
+files of O9 (34c83a2f) at the turned rows: a probe of lands 4 and 8 at 0.67 and 1.00 alone, STATED. Anything
+outside the two folders. npm test whole, the whole tsc, the build.
+
+### ROW O9, THE TIME LIMIT EACH FILE CARRIES (the lead's word, his mail of 3:37 AM)
+Each of tests/sim/field/lands-level-1.test.ts to lands-level-8.test.ts (34c83a2f) sets its tests' limit by
+name in lands-level.ts l.169: `vi.setConfig({ testTimeout: LEVEL_LIMIT_MS })`, the level's limit of
+tests/sim/rider/ride-limit.ts l.20 (LEVEL_LIMIT_S x MS_PER_S: 900,000 ms a test). Each file holds two tests
+and one ride, made by the first; my measure was 81 to 110 s a file on a machine with nothing beside it, so
+the limit leaves a loaded machine about eight times that. STATED from the files; the limit was never reached.
+The lead's ruling: all eight stay; if a quarter overruns at the landing, land 1 goes first.
+
 ## Dec 12, 2026, 3:33 AM MT: ROW O3202: settle-held's COIN CLAUSE HELD AT EVERY ROW OF THE VIEW: ddc2d9be. THE TEST STOOD ON THE STORED ROW; NO FAULT OF THE GAME. ONE TEST FILE; NO src, NO STORED RIDE, NO MANIFEST MOVED
 
 THE HEAD: ddc2d9be0b94ad1ba01c1ec606eacf83512b4434, branch agent/field-o3202-settle-row, TWO commits over
