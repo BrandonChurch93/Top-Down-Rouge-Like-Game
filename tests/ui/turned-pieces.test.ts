@@ -91,8 +91,12 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * src/ui/carry/teach_captions.json `build.moments`): they hold 48 more (the four corner tiles of the field in
  * the twelve files of the iPad and the sideways phone, as the keys' lesson of the same windows holds them), none
  * with children.
+ * Counted anew by G2 on Dec 12, 2026 with the build's own 48 files of those two moments of the Pause in the room
+ * under each of the save's two banners (the keeper's row O3019; `cannot_save_` and `other_tab_` of
+ * `pause_key_caps_not_approved` and `pause_focus_tab_not_approved`, CARRY.json `build.pause`): they hold 144 more
+ * (the four corner tiles of the field in nine files of each of the four moments), none with children.
  */
-const TURNED = 7314;
+const TURNED = 7458;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 
