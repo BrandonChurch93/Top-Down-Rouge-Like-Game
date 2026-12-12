@@ -15,6 +15,87 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 149: the sixty-ninth sweep, six of 54 stand: three held, three change nothing (Dec 12, 2026, 12:57 AM MT, clock read)
+
+THE SIXTY-NINTH SWEEP. Head: agent/elites-sweep fdde3ab99900d9c353f71b3050424f5c806ad494 (tree 37bad0d4; one
+commit over f60406ee, the head of the sixty-eighth; one file, tests/sim/enemies/elites/sweep-edges.test.ts
++113 and -0; no file of src; the cure is not on this line, its head unchanged, agent/elites-snap-not-his-red
+9f5c899de4d21fc7280a34de56499da49663997f). Pushed and read back by git ls-remote. Free disk 5759 MB (read).
+
+MEASURED on that head: the fast folder with tests/engine-math.test.ts (real-loop and soak files left out) 67
+files, 3,430 passed, 0 failed, 1 skipped (12:48:14 AM to 12:49:04 AM); the same UNDER THE GUARD'S SETUP FILE
+BY A SCRATCH CONFIG (tests/tools/modules-watch.setup.ts of 6cf4a0cb, blob 107e0e0a, laid for the run by git
+restore, its hash read, taken out after; the SETUP FILES line names it) exit 0, 67 files, 3,430 passed, 0
+failed, 1 skipped (12:49:10 AM to 12:50:03 AM); tsc --noEmit exit 0; node tools/skips.mjs --check exit 0;
+node tools/plan-values.mjs --check exit 0. NOT RUN: real-loop, soak, the whole npm test, build, tests/lands.
+
+THE SWEEP. Seed 69, 12:10:58 AM to 12:35:32 AM, alone: the count before it read play.ts 57 changes on 47
+lines; cards.ts 7 changes on 7 lines, and one change a line was made: 54 changes (47 of play.ts, 7 of
+cards.ts); 48 caught and 6 stood, none without an end. No row called caught took more than twice the
+folder's time (the longest 45 s). Caught, by operator: a minus dropped 9 of 10; ": false" to ": true" 2 of
+2; a whole statement dropped 16 of 17; ".push(" to ".unshift(" 5 of 9; ": true" to ": false" 6 of 6;
+".pop()" to ".shift()" 1 of 1; "[0]" to "[1]" 5 of 5; "return;" to ";" 1 of 1; the statement after an "if
+(...)" dropped 2 of 2; "break;" to ";" 1 of 1.
+
+THE PROBE (12:36:05 AM to 12:42:45 AM, alone; the sixty-seventh's with three ways more: a body held once in
+each act's tell, in each act's strike, in each card's recovery, 64 plays each and 944 holds in all; 832
+plays over 13 ways, two hashes a play, one of the whole state and one with the key `hz` left out): a figure
+of it is STATED until a test holds it.
+
+HELD, three (each red with its change alone and for its own reason, MEASURED 12:46:41 AM to 12:47:01 AM on
+the head's tests, the 6 tests of this sweep run with each change: 2, 2 and 2 failed, in the order below, the
+rest green; all 6 green without, and all 6 green with each of the three changes of nothing):
+- play.ts l.767, `beginAct`, "k.hz = -1;" dropped. In an act after a card's first the key went on naming the
+  first mark of the act before: 1,350 of the 2,113 later acts of the folder's tests began with a mark named
+  still, and no test read the key there. The probe: 249 plays differ with the key hashed and none without
+  it, the held ways among them (the module moves the mark of the key on a held tick and the hand's `hold`
+  the rest, so each mark is moved once either way): nothing but the key differs. Held as
+  src/sim/enemies/frame.ts words the key, on each of the 32 cards, plain and veteran: on every tick of a
+  card the key is -1 or the number of a mark laid on the first tick of the act under way.
+- play.ts l.925, `strikeBegins`, "bag.adds.push(born.id);" with "unshift(". The children of a call stood in
+  the bag in another order: 1,547 of the 2,209 births of the folder's tests came with a child in the list
+  before; 312 plays differ. No rule of the hand reads the order (its count at l.243 and a filter at l.746
+  alone, by reading; cards.ts reads the count); the state's hash walks the list. PICK of the tests, as the
+  sixty-fourth's and the sixty-sixth's: the order they came in. Held on each card that summons, plain and
+  veteran: on every tick from the birth on the bag's list is the children's numbers in the order the host
+  bore them.
+- cards.ts l.966, `build`, the Elder Briar Witch's Briar Ring Call, "[AHEAD, -side, side]" with "[AHEAD,
+  side, side]". Two of her three sites lay to one side of her bearing and none to the other
+  (ENEMIES-elites.md l.151: centre, left, right); 52 plays differ, and no test read to which side a site
+  lay. Held on every bearing, plain and veteran: the three bearings off her own, in shares of the card's
+  angle, are one to one side, none, and one to the other. The sites' length from her is the forty-seventh's
+  test, `summonOf` being one for every card that summons (STATED by reading).
+
+CHANGE NOTHING, three (each STATED by reading and by the probe: the same 832 hashes of both kinds with each
+as without):
+- play.ts l.569, `hiddenLate`, "hid.push(l.cast)" with "unshift(": the list is the function's own, read by
+  `includes` alone, and it was empty before each of the 144 pushes of the folder's tests.
+- play.ts l.1141, `boxRound`, a sector's "ys.push(" with "unshift(": the list is read by its least and its
+  most alone, as the sixty-third said of its "xs.push(" (14,087 reaches).
+- play.ts l.1440, `seedRidge`, the loop's "spine.push(" with "unshift(": the spine is asked whole and any
+  refusal ends it, in whatever order, as the fifty-sixth said of "spine.push(tips[1]!)" (502 reaches).
+
+None of the six is a fault of the game as it stands: src is unchanged and right on each. No PICK in src. The
+marks (console.log lines in play.ts for one run, 12:45:38 AM to 12:46:29 AM, on the tests as they stood
+before this sweep's: 67 files, 3,424 passed) were put back by the kept copy, equal by cmp; nothing of them
+is committed.
+
+WHAT IS LEFT OF THE THIRD SET: the tool's count at seed 70, read on the sweep's branch after this pass was
+named ended: play.ts 10 changes on 8 lines; none of cards.ts, reads.ts or way.ts. Sweep 70 makes every one
+of them, each alone; it began at 12:52:15 AM.
+
+THE LANDING BUILDER: one line at 12:51 AM, the sweep line's new head. MEASURED, this head's tree with the
+cure's two files laid over it in my checkout for one run and put back clean (play.ts equal by cmp, status 0
+lines), 12:50:38 AM to 12:51:28 AM: 68 files, 3,438 passed, 0 failed, 1 skipped. The mend of row O3282,
+agent/elites-o3282 5c3916a45a87cc88cdb241b43eb19e57bd0d2977, was taken by the lead (his el54, 12:29 AM:
+green on two seats, named for the ninth).
+
+TALLY, sweeps 8 to 69 (ELITES 148's figures and this sweep's): 1,787 changes, 1,448 caught, 2 did not end,
+337 stood: 138 held, 191 change nothing, 8 named and not held; beside them 4 made by hand, held. 2,043 rows.
+
+MAILS: el122 (12:52 AM) to the lead; one line to the landing builder (12:51 AM). Every git of this head and
+of this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 148: the sixty-eighth sweep, five of 24 stand and all five are held; row O3282 mended (Dec 12, 2026, 12:10 AM MT, clock read)
 
 THE SIXTY-EIGHTH SWEEP. Head: agent/elites-sweep f60406ee2a38f75e951f7ef9840338e744ebd399 (tree 86dff73e;
