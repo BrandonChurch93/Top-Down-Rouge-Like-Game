@@ -58,7 +58,7 @@ const helpOf = (tool: string): string => `run.card.help_${tool}`;
  */
 const dimOf = (tool: string): string => `run.card.tool_dim_${tool}`;
 const USED = 'run.card.tool_dim_used';
-const REASON: Record<ToolWord, (tool: string) => string | null> = {
+export const REASON: Record<ToolWord, (tool: string) => string | null> = {
   ready: () => null,
   used: () => USED,
   noItem: dimOf,

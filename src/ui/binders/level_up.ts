@@ -21,7 +21,7 @@ import { bodyLines, partnerItems, partnerLine } from '../card-lines';
 import { showItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
-import { handDetail, handPane, handStrip } from './hand-detail';
+import { REASON, handDetail, handPane, handStrip } from './hand-detail';
 import { handNames } from './g2/hand-names';
 import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
@@ -841,6 +841,21 @@ function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContex
 
 /** The word the rules' door tells of a tool that takes its press (src/sim/cards/told.ts `ToolWord`). */
 const TOOL_READY: ToolWord = 'ready';
+/**
+ * THE LINE BESIDE A TOOL (row O3226): what lies in the tool's own list and is named by its name, as
+ * ./hand-parts.ts `handTools` reads it ("whatever lies beside a tool and is named by its name (its helper
+ * line)"), where it says words. Each with its tool. A file that lays no such line gives none (the two phones,
+ * and the larger Text sizes that draw no caption: game-plan/LEAD-RULINGS.md LR493).
+ */
+function toolLines(list: readonly LayoutElement[], found: { tool: LayoutElement; line: LayoutElement }[] = []): { tool: LayoutElement; line: LayoutElement }[] {
+  const tools = list.filter((el) => el.kind === 'tool');
+  for (const el of list) {
+    const tool = tools.find((t) => t !== el && el.name.startsWith(`${t.name} `));
+    if (tool !== undefined && el.text_key !== undefined) found.push({ tool, line: el });
+    toolLines(kids(el), found);
+  }
+  return found;
+}
 
 /** The counter of the hands still owed and the words of the hand, by their keys (game-plan/GAME-PLAN-text.md). */
 const QUEUE_KEY = 'run.card.queue';
@@ -924,6 +939,19 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   const tools = toolTold(state, overlay);
   for (const [tool, left] of [['reroll', c.reroll], ['hold', c.hold], ['banish', c.banish]] as const) {
     for (const el of byKey(elements, `run.card.tool_${tool}`)) { el.vars = { charges: left }; if (tools[tool] !== TOOL_READY) el.off = true; }
+  }
+  // A DIM TOOL SAYS WHY IN ITS HELPER'S PLACE (row O3226, floor reader 7's find; game-plan/LEAD-RULINGS.md
+  // LR350: "A dimmed tool shows its reason in the helper's place"; game-plan/SCREENS-run.md l.1049; exact-rules
+  // C1: "Show a reason when a tool has a charge but no target or alternative"): where the file lays a line
+  // beside a tool, the line of a tool the rules tell any word but ready is its reason, by the lead's mapping
+  // of Dec 6, 2026 (./hand-detail.ts `REASON`, the caption on demand's own); a ready tool keeps the line the
+  // file lays. Skip too: it is never dimmed here, and the rules tell it all the same (noItem on a hand of
+  // supplies alone). The reasons some files type under a tool were composed for one hand each; here the
+  // rules' word is asked on every hand.
+  for (const { tool, line } of toolLines(elements)) {
+    const word = (Object.keys(tools) as (keyof typeof tools)[]).find((name) => tool.name.endsWith(` ${name}`));
+    const reason = word === undefined ? null : REASON[tools[word]](word);
+    if (reason !== null) line.text_key = reason;
   }
   // Exact-rules C5, LR234, as the cards module pays it: the hand's cost times skip_xp_share, rounded down, never under its floor.
   setVars(elements, 'run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
