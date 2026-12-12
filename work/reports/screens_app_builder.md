@@ -1,3 +1,30 @@
+## Dec 12, 2026, 4:34 AM MT. THE WHOLE PAGE CHECK ON d5d3993d: 4 FAIL, THE REVIEW DOOR'S WALK OF THE MAP; TURNED HERE, on agent/screens-map-check over d5d3993d
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ is touched: tests/app/page-check.mjs alone.
+
+MEASURED, the whole `node tests/app/page-check.mjs` on d5d3993d, built here (build exit 0), alone and niced,
+3:38 to 4:30 AM MT: 918 PASS, 4 FAIL, exit 1.
+- PASS by part: bar 8; cut 87; defeat 3; devices 11; fights 140; landrule 144; list 2; live 30; locks 4; map 36;
+  menus 6; mouse 7; net 40; parts 9; review 31; save 13; stick 9; taken 28; taps 19; teach 33; turn 2; the
+  windows' own first lines (opens, family, screens shown, Title to a hand, the scene's doors) 213; the pages by
+  the clock 43. Two lines STALLS are said and are no FAIL (one picture of 28 and one of 4 over the plan's stall
+  line, 833 and 883 ms, on this seat).
+- FAIL, one in each window, the review part: "every land's plaque comes in sight by the arrows": LA1 not seen.
+  The walk pressed Right before it looked, so the land picked as the map opens was left at once and, the stops
+  resting at the ends now (fr7za), never came round again. The same rule withdrawn that the map part asked; I
+  missed this clause at 3:11 AM because I ran the map part alone. My miss.
+
+THE TURN (this head): the walk looks where the focus stands before it presses (the land picked as the map opens
+is reached by no arrow, read by the page's door `placed`), then Right for each land after it. The clause asks
+what it asked: every land's plaque in focus and in sight, ENTER taking a press on the listed lands and no other.
+MEASURED on this head's file over the same built page: only=review 35 PASS, 0 FAIL, exit 0.
+
+THE CLAUSES, counted over a5003e5a: the map part 32 stood, 36 stand; 16 turned (four arrows in four windows,
+each still asks its arrow, now the ruled rule), 4 new (one a window: the arrows together stood on every land and
+on nothing else); the review part 35 stood, 35 stand, 4 turned (the walk, one a window). None dropped.
+
+NOT RUN: the whole page check on this head (begun after this commit; said by mail when it ends); the whole npm
+test; the quick list.
 ## Dec 12, 2026, 3:16 AM MT. THE LOCK TIP'S LINE AND THE WHOLE PAGE CHECK: the check's locks part opens Main as the road names it, on agent/screens-lock-tip over 9ea454c7
 
 src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ is touched since 9ea454c7:
