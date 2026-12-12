@@ -1,0 +1,116 @@
+{
+ "say": "WHAT THE KNIGHT ON THE LOADOUT'S PLINTH STILL LACKS, AND THE RECIPE OF HIS SECOND PAINTED SIDE (the keeper's LOT RU of Dec 12, 2026, 1:08 AM MT, on the rows O1568 and O1570; written Dec 12, 2026, 1:14 AM MT, the clock read). A LIST AND A RECIPE, NO TAKE AND NO PICTURE: under the guard nothing new is painted before Brandon has approved the look sample. `tests/world/rider/plinth-owed.test.ts` reads this file and is red on purpose (marked to fail, with its rows in the kept list) for each thing named here that does not stand yet.",
+ "rows": [
+  "O1568",
+  "O1570"
+ ],
+ "waits": "Brandon's word on the look sample (the guard); for the pack and the binding, the sheets' builder's recipe and the app's builder's binder, which are theirs",
+ "pack": {
+  "file": "public/assets/pictures/pack.json",
+  "recipe": "assets-src/pictures/recipe.json",
+  "name": "picture.knight"
+ },
+ "shade": {
+  "row": "O1570 (4)",
+  "file": "knight-plinth-hooves.png",
+  "facts": "plinth-hooves.json",
+  "replaces": "knight-plinth.png",
+  "lacks": "the pack holds the picture with the one ellipse; the picture with the shade under each hoof stands in no pack and is bound nowhere (the lead's kp25: it goes to Brandon with the look sample beside the old; the pack holds the old one)"
+ },
+ "secondSide": {
+  "row": "O1570 (5)",
+  "looks": "left",
+  "file": "knight-plinth-left.png",
+  "facts": "plinth-left.json",
+  "script": "left.py",
+  "lacks": "his left side is the binder's mirror of his right side: in it the lance changes hands; no picture of his left side is painted",
+  "byScript": {
+   "take": "none",
+   "mirrored": [
+    "tail-1",
+    "horse-halt-1",
+    "mane-1",
+    "cape-hang-1"
+   ],
+   "knight": {
+    "file": "assets-src/rider/original/t8_nolance.png",
+    "sha256": "bbfaae6dd24d75cfc717a183bc4471407d4c885e51b54da9bc5e508f39385f4b",
+    "marks": "assets-src/rider/lance-turn.json"
+   },
+   "lance": {
+    "cutFrom": "assets-src/rider/keys/knight.png",
+    "sha256": "1b72ac8e7f3c582f33074b7a131adc901125a700fff68b065b74ce08ea699b6c",
+    "laid": "under every other layer, on his far side"
+   }
+  },
+  "byTake": {
+   "take": "t13",
+   "prompt": "assets-src/rider/prompts/t13_left_side.txt",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent",
+   "aspectRatio": "16:9",
+   "passedIn": [
+    {
+     "file": "assets-src/rider/passed-in/KN1-1-crop.png",
+     "sha256": "5374b93917a1356042d350f3d68bb9163a08314bbbf76e37773724ace4e52bee"
+    },
+    {
+     "file": "references/approved/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png",
+     "gitBlob": "62959c111a1496ab6febb7bbfb618de1f684630b"
+    },
+    {
+     "file": "assets-src/mount-destrier/passed-in/MO1-1-crop.png",
+     "sha256": "544aebcae246c2eb4f6b5d85f798653ee2d3da6ab073f8ac5238c4731285ec12"
+    },
+    {
+     "file": "assets-src/rider/passed-in/plinth-left-on-white.png",
+     "made": "by left.py from the script's own picture, the hour the take is made; not in the tree today"
+    }
+   ],
+   "kept": "only the knight's layer of it (the knight with his far lance and his rein hand), and only if at the windows' size it reads better than the script's picture"
+  }
+ },
+ "stops": {
+  "row": "O1568",
+  "source": {
+   "file": "src/data/ui/screens_menus.json",
+   "reads": "The plinth turned (\\d+) degrees by an arrow tap"
+  },
+  "lacks": "the turn shows two of its stops, his right side and its mirror; the others have no picture, and the binder turns him by the mirror alone",
+  "list": [
+   {
+    "stop": "his right side",
+    "file": "knight-plinth.png"
+   },
+   {
+    "stop": "three-quarter front, looking right",
+    "file": "knight-plinth-front-quarter-right.png"
+   },
+   {
+    "stop": "head-on",
+    "file": "knight-plinth-front.png"
+   },
+   {
+    "stop": "three-quarter front, looking left",
+    "file": "knight-plinth-front-quarter-left.png"
+   },
+   {
+    "stop": "his left side",
+    "file": "knight-plinth-left.png"
+   },
+   {
+    "stop": "three-quarter back, looking left",
+    "file": "knight-plinth-back-quarter-left.png"
+   },
+   {
+    "stop": "back",
+    "file": "knight-plinth-back.png"
+   },
+   {
+    "stop": "three-quarter back, looking right",
+    "file": "knight-plinth-back-quarter-right.png"
+   }
+  ]
+ }
+}
