@@ -119,7 +119,8 @@ try {
     const mine = state.shapes.filter((s) => s.weapon === lookOf);
     if (mine.length === 0) {
       // with --look every step has its line (a lean one where the look lays nothing): a strip of a shape of ONE tick needs the view and the knight on the ticks about it
-      if (lookOf !== weapon) lines.push({ step: steps, tick: state.clock.tick, phase: state.run.phase, overlay: state.run.overlay ? state.run.overlay.kind ?? true : null, shapes: [], x: state.rider.pos.x, y: state.rider.pos.y, view: { x: state.view.x, y: state.view.y, w: state.view.w, h: state.view.h } });
+      // --every: the same for the starter's own look (assets-src/fx-fireball/over_knight.py: the ticks after the blast, when the weapon lists nothing)
+      if (lookOf !== weapon || a.every !== undefined) lines.push({ step: steps, tick: state.clock.tick, phase: state.run.phase, overlay: state.run.overlay ? state.run.overlay.kind ?? true : null, shapes: [], x: state.rider.pos.x, y: state.rider.pos.y, view: { x: state.view.x, y: state.view.y, w: state.view.w, h: state.view.h } });
       continue;
     }
     const rider = state.rider;
