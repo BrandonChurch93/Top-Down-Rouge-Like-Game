@@ -2,6 +2,15 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 6:41 PM MT: LOT IL GOES ON: 92 OF 125 FILES RUN ALONE ON c8fa7029, NO RED SO FAR; THE REPORT ALONE MOVES
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- MEASURED so far, 5:40 PM to 6:41 PM MT: 92 files, each alone, niced, one after another, nothing heavy beside them: 2485 passed, 0 failed, 43 skipped or todo; files with an exit other than 0: 0. The lot is not whole; the long rides of tests/sim/integration and the Steel Pulse's witness are in the rest.
+- NOT RUN: no whole npm test, no tsc (no .ts of mine moves), no build. No mail to the lead in this stretch (nothing holds the seat; his fb68).
+- MANIFEST: src/data/MANIFEST.json does not move. No stored ride moves. No file of src or tests moves.
+- DISK: 2090 MB free at 6:41 PM MT (2,135 MB before the lot's first run).
+
 ## Dec 11, 2026, 6:15 PM MT: LOT IL GOES ON: 64 OF 125 FILES RUN ALONE ON c8fa7029, NO RED SO FAR; ONE READING THAT DIFFERS (ROW O2712); THE REPORT ALONE MOVES
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
