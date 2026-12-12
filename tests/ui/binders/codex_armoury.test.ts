@@ -128,8 +128,8 @@ describe('the binder of the Armoury', () => {
       // A recipe taken back closes its tile again, to the file's own dark look.
       for (const id of view.made) {
         const less = { ...view, made: view.made.filter((m) => m !== id) };
-        if (id === chosenIn(file.elements)) expect(() => laid(file.elements, less)).toThrow();
-        else expect(tilesOf(laid(file.elements, less)).find((t) => t.id === id)!.tile.name).toBe(`tile not met ${id}`);
+        // The file's own chosen entry too (row O3267): it stands as an entry not met, its detail the dark form (codex_armoury_unmet.test.ts).
+        expect(tilesOf(laid(file.elements, less)).find((t) => t.id === id)!.tile.name).toBe(`tile not met ${id}`);
       }
       // A dark fusion of the detail, once made, is named with its recipe.
       const dark = [...each(elements)].find((el) => /^fuse \w+ line 1$/.test(el.name) && el.name_id === undefined);
@@ -145,7 +145,7 @@ describe('the binder of the Armoury', () => {
     }
   });
 
-  it('the notice of a revealed weapon shows while it is not bought; an entry not met has no detail', () => {
+  it('the notice of a revealed weapon shows while it is not bought; the entry not met stands as its dark form, with no notice (row O3267)', () => {
     const noticed = files.filter((f) => named(f.file.elements, 'revealed') !== null);
     expect(noticed.length).toBeGreaterThan(0);
     for (const { file } of noticed) {
@@ -154,7 +154,9 @@ describe('the binder of the Armoury', () => {
       expect(view.revealed).toContain(chosen);
       expect(named(laid(file.elements, view), 'revealed')!.hidden).toBeUndefined();
       expect(named(laid(file.elements, { ...view, bought: [chosen] }), 'revealed')!.hidden).toBe(true);
-      expect(() => laid(file.elements, { ...view, revealed: view.revealed.filter((id) => id !== chosen) })).toThrow();
+      const dark = laid(file.elements, { ...view, revealed: view.revealed.filter((id) => id !== chosen) });
+      expect(named(dark, 'revealed')!.hidden).toBe(true);
+      expect(named(dark, 'entry name')!.text_key).toBe('menu.codex.unmet');
       // Until the save exists the account is Save A, which has not met this entry: the file stays as composed.
       // O2928: but for the section row, at rest with a cut chip at its edge (src/ui/chips-rest.ts), as `rested` lays it.
       expect(boundBy(bind, SCREEN, file)).toEqual(ruled(rested(asCarried(file.elements), file)));
@@ -254,12 +256,12 @@ describe('every entry of the Armoury on the composed detail of its shape (the le
     }
   });
 
-  it('refuses an entry on a file of another moment, and an entry the account has not met', () => {
+  it('refuses an entry on a file of another moment; an entry the account has not met is shown, as its dark form (row O3267)', () => {
     const file = fileOf(SCREEN, SHAPES.evolve);
     const other = entries().find((id) => armouryMoment(id) === SHAPES.fuse)!;
     expect(() => show(structuredClone(file.elements), whole(other))).toThrow();
     const dark = entries().find((id) => armouryMoment(id) === SHAPES.evolve && sectionOf(id) === 'evolved')!;
-    expect(() => show(structuredClone(file.elements), { ...whole(dark), made: [] })).toThrow();
+    expect(() => show(structuredClone(file.elements), { ...whole(dark), made: [] })).not.toThrow();
   });
 
   it('PICKED: every word of every entry fits its detail; the pills whose word the composed pill did not hold, by name, at each Text size', () => {
@@ -567,9 +569,8 @@ describe('a relic\'s recipe of a found weapon not yet revealed says the hint of 
 });
 
 describe('the Armoury\'s reducer', () => {
-  const dead = (view: ArmouryView): Dead[] => [
-    { is: (id) => id.startsWith(controlOf('tile not met ')), why: 'an entry not met is a silhouette with a padlock and has no detail (SCREENS-menus.md l.246)' },
-    { is: (id) => linkOf(id) !== null && !isMet(view, linkOf(id)!), why: 'a link of a recipe to an entry not met: it leads to a silhouette, which has no detail (SCREENS-menus.md l.246)' },
+  // Row O3267 (the lead's ruling fr7r7 of Dec 11, 2026, 7:44 PM MT): an entry not met answers, by its tile and by a link of a recipe; neither is dead.
+  const dead = (_view: ArmouryView): Dead[] => [
     { is: (id) => id === controlOf('row next to find'), why: 'a line to read (the next weapon to find and its level), composed with the role row; the plan gives it no press' },
   ];
 
@@ -582,7 +583,7 @@ describe('the Armoury\'s reducer', () => {
     }
   });
 
-  it('a tab stays or opens its sibling, a chip goes to its section, a tile met opens its detail, a tile not met does nothing', () => {
+  it('a tab stays or opens its sibling, a chip goes to its section, a tile opens its detail: the tile the view shows, met or not met (row O3267)', () => {
     for (const [tab, screen] of Object.entries(TAB_SCREENS)) {
       const step = press(a, tab)!;
       if (screen === SCREEN) expect(step).toEqual({ kind: 'stay', view: a });
@@ -598,15 +599,18 @@ describe('the Armoury\'s reducer', () => {
       expect(armouryMoment(id), id).not.toBeNull();
     }
     expect(press(a, SCREEN)).toBeNull();
-    expect(press(a, controlOf(`tile not met ${entries().find((id) => !isMet(a, id))!}`))).toBeNull();
-    // A link of a recipe's box leads to the entry it pictures, where that entry is met.
+    const unmet = entries().find((id) => !isMet(a, id))!;
+    expect(press(a, controlOf(`tile not met ${unmet}`))).toEqual({ kind: 'stay', view: { ...a, chosen: unmet } });
+    // The tile of an entry met is not the tile of that entry not met: a control the view does not show answers nothing.
+    expect(press({ ...a, revealed: foundWeapons(), made: entries() }, controlOf(`tile not met ${unmet}`))).toBeNull();
+    // A link of a recipe's box leads to the entry it pictures, met or not.
     for (const id of entries()) {
       for (const recipe of recipesOf(id)) {
         const ends = recipe.kind === 'evolve' ? [recipe.id, relicOf(recipe.id), evolvedOf(recipe.id)] : [...fusions[recipe.id]!.parents, recipe.id];
         ends.forEach((end, at) => {
           const control = controlOf(`tile ${recipe.kind} ${recipe.id} link ${at + 1}`);
           expect(linkOf(control), control).toBe(end);
-          expect(press({ ...b, chosen: id }, control), control).toEqual(isMet(b, end) ? { kind: 'stay', view: { ...b, chosen: end } } : null);
+          expect(press({ ...b, chosen: id }, control), control).toEqual({ kind: 'stay', view: { ...b, chosen: end } });
         });
       }
     }
