@@ -260,6 +260,14 @@ describe('a page whose storage refuses (GAME-PLAN-systems.md l.576; LEAD-RULINGS
       on.core.step();
       expect(on.core.screen().id).not.toBe(leave);
       ask();
+      // game-plan/GAME-PLAN-exact-rules.md l.169: "| End the run or Restart confirm | Leave or Pause respectively |
+      // Cancels without banking or restarting |": the Cancel of the End the run confirm stands on the Leave prompt
+      // (row O2960). The prompt's own Cancel is the road back to Pause (l.168: "| Leave | Pause | Cancels and
+      // returns to Pause; no banking or saved-leave action |"), and Leave is pressed from there as before.
+      expect(on.core.act(CANCEL)).not.toBe('none');
+      on.core.step();
+      expect(on.core.screen().id).toBe(leave);
+      ask();
       expect(on.core.act(CANCEL)).not.toBe('none');
       on.core.step();
       expect(on.core.screen().id).toBe(PAUSE);

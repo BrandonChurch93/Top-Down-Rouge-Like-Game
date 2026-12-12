@@ -93,10 +93,12 @@ describe('the prompts that end a ride draw the gold the end banks, at every Text
         core.step();
         expect(core.screen().id, at).toBe('end_run_confirm');
         const atConfirm = drawn(core);
-        // Cancel (exact-rules G6: "no payout effect on Cancel"): Pause stands again and nothing was paid or ended.
+        // Cancel (exact-rules G6: "no payout effect on Cancel"): nothing was paid or ended, and the Leave prompt
+        // stands again (game-plan/GAME-PLAN-exact-rules.md l.169: "| End the run or Restart confirm | Leave or
+        // Pause respectively | Cancels without banking or restarting |"; row O2960).
         core.act('run.pause.leave_cancel');
         core.step();
-        expect(core.screen().id, `${at}: Cancel leads back`).toBe('pause');
+        expect(core.screen().id, `${at}: Cancel leads back to the Leave prompt`).toBe('leave_prompt');
         expect(ends(seen), `${at}: Cancel ends nothing`).toEqual([]);
         expect(Math.floor(core.state()!.gold.collected), `${at}: and the ride's gold stands`).toBe(collected);
         for (const id of ['run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { core.act(id); core.step(); }
