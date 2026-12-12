@@ -10,6 +10,7 @@
 // effect. The numbers are handed to the engine (src/sound/engine.ts) as a SoundBudget; a thing left out is not held.
 import { musicList, proseNumber, soundCues, views } from '../data/index';
 import type { ProseValueName } from '../data/index';
+import { beatNames } from './beats';
 import { isLoop } from './loops';
 import { pairing } from './pairing';
 import { TRIGGERS } from './triggers';
@@ -58,10 +59,19 @@ export interface SoundBudget {
    * nothing is dulled (src/sound/engine.ts).
    */
   musicPauseDullHz?: number;
+  /**
+   * "One beat per file; code plays it twice", "At 1.0 s and 2.0 s of every boss warning" (l.1636): for each cue
+   * that beats (src/sound/beats.ts), the seconds after its moment at which each of its voices starts, in order.
+   * The data holds no name for them yet (the data's builder's mail of Dec 12, 2026, 3:34 AM MT); with none for a
+   * cue it sounds once, at its moment (src/sound/engine.ts).
+   */
+  beatsAtS?: Readonly<Record<string, readonly number[]>>;
 }
 
 /** The things of the budget the plan gives no number yet: the data owes each, under a name its builder has given. */
 export type OwedBudget = 'musicChestDropDb' | 'musicPauseDullHz';
+/** The thing of the budget that is no one number: the times of the cues that beat, whose names are src/sound/beats.json's. */
+export type BeatBudget = 'beatsAtS';
 
 /**
  * The name of the plan's value each thing of the budget is read by: the values of the plan's prose the data holds
@@ -87,7 +97,7 @@ export const BUDGET_NAMES = {
   musicDropDb: 'sound_music_drop_dB',
   musicRecoverS: 'sound_music_drop_recover_s',
   musicPauseDropDb: 'sound_music_pause_drop_dB',
-} as const satisfies Record<Exclude<keyof SoundBudget, OwedBudget>, ProseValueName>;
+} as const satisfies Record<Exclude<keyof SoundBudget, OwedBudget | BeatBudget>, ProseValueName>;
 
 /**
  * The values of the plan for the sound that no rule of the sound reads yet: the fade of the sounds of skipped
@@ -132,6 +142,13 @@ export function planBudget(): SoundBudget {
   for (const [field, name] of Object.entries(BUDGET_OWED) as [OwedBudget, string][]) {
     const value = prose[name]?.value;
     if (value !== undefined) budget[field] = value; // PICK
+  }
+  // PICK (the names of a cue's times are the data's builder's working pick and no value of the data today): a
+  // cue is handed its times the day the data holds every one of its names, with no turn of this file, and none
+  // before: a cue with one time of two would beat once at the wrong time. To undo: this loop.
+  for (const [cue, names] of Object.entries(beatNames)) {
+    const times = names.map((name) => prose[name]?.value).filter((value): value is number => value !== undefined);
+    if (times.length === names.length) budget.beatsAtS = { ...budget.beatsAtS, [cue]: times };
   }
   return budget;
 }

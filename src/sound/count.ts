@@ -2,6 +2,7 @@
 // code and is counted, silent until a file exists"). It imports nothing of the app or the browser: the riders
 // count a run headless under Node with it, and the app counts with the same table.
 import type { RunStart, SimEvent } from '../sim/contract/index';
+import { hushOf } from './beats';
 import { cutsOf, isCut } from './cuts';
 import { dropsOf } from './drop';
 import type { Drop } from './drop';
@@ -42,6 +43,11 @@ export interface Moves {
   drop?: Drop[];
   /** The drops of the music that end, each once. Absent where none ends. */
   lift?: Drop[];
+  /**
+   * The cues whose beats still to come are let go (game-plan/SOUND.md l.1636; src/sound/beats.ts), each once.
+   * Absent where none is.
+   */
+  hush?: string[];
 }
 
 /** A list with nothing in it: a count, not a number of the game. */
@@ -68,6 +74,8 @@ export function movesOf(signals: readonly Signal[], supplied: ReadonlySet<string
   const { drop, lift } = dropsOf(signals);
   if (drop.length > NO_MOVE) moves.drop = drop;
   if (lift.length > NO_MOVE) moves.lift = lift;
+  const hush = hushOf(signals);
+  if (hush.length > NO_MOVE) moves.hush = hush;
   return moves;
 }
 

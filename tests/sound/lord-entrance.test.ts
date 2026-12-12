@@ -46,10 +46,11 @@
 //  15. THE MUSIC COMES BACK AT THE LOCK as from any drop (pick 4): over the time to recover, from silence, while
 //      the lord's own track begins (S020, "From ring lock"). To undo: `take` of MusicDrop.
 //
-// NOT HELD HERE, each said: "the two drum beats sound, THEN the lord's own entrance sound" (l.186) and the drum's
-// row (l.1636: "At 1.0 s and 2.0 s of every boss warning ...; One beat per file; code plays it twice") are NOT
-// BUILT: the count fires the drum once and the entrance with it, both at the warning's first tick (the last test
-// writes the count it measured); what a real browser sounds like (no file exists; ElevenLabs is 0).
+// NOT HELD HERE, each said: the drum's two beats at their times (l.1636: "At 1.0 s and 2.0 s of every boss warning
+// ...; One beat per file; code plays it twice") are the engine's and are held by tests/sound/warning-drum.test.ts,
+// with the "THEN" of l.186 (its pick 20: the entrance stays at the warning's first tick); the count fires the
+// drum once and the entrance with it, both at that tick (the last test writes the count it measured); what a real
+// browser sounds like (no file exists; ElevenLabs is 0).
 //
 // No number of the game is typed here: each is asked of the data by its name or read from the plan's own line.
 import { readFileSync } from 'node:fs';
@@ -460,13 +461,13 @@ describe('no music under a lord\'s entrance', () => {
   });
 });
 
-describe('what is not built, measured', () => {
-  it('the drum is fired once at a warning and the entrance with it: the two beats and the "then" of l.186 are owed', () => {
+describe('what the count holds of a lord\'s warning, measured', () => {
+  it('the count fires the drum once at a warning and the entrance with it: the two beats are the engine\'s (tests/sound/warning-drum.test.ts)', () => {
     const drum = DRUMS[NONE]!.cue;
     const entrance = ENTRANCES[NONE]!;
     const counts = cueCounts([warning(entrance.keys[NONE]!, { role: LORD })], first);
-    console.log(`NOT BUILT (l.186 "The two drum beats sound, then ..."; l.1636 "code plays it twice"): at a lord's warning the count fires the drum ${drum} ${counts[drum]} time(s) and the entrance ${entrance.cue} ${counts[entrance.cue]} time(s), both at the warning's first tick`);
-    expect(counts[drum]).toBeGreaterThanOrEqual(ONE);
+    console.log(`at a lord's warning the count fires the drum ${drum} ${counts[drum]} time(s) and the entrance ${entrance.cue} ${counts[entrance.cue]} time(s), both at the warning's first tick; the drum's two beats (l.1636 "code plays it twice") are told their times by the engine`);
+    expect(counts[drum]).toBe(ONE);
     expect(counts[entrance.cue]).toBe(ONE);
   });
 });

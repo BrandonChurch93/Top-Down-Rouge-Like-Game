@@ -46,7 +46,8 @@ export interface SourceLike {
   buffer: unknown;
   loop: boolean;
   connect(to: unknown): unknown;
-  start(): void;
+  /** Starts the voice: at once, or at a time of the context. */
+  start(at?: number): void;
   /** Stops the voice: at once, or at a time of the context. */
   stop(at?: number): void;
   /**
@@ -111,6 +112,17 @@ interface Shot {
   facts: CueFacts;
 }
 
+/**
+ * A beat of a cue that beats (src/sound/beats.ts) which is not over: its voice, told the time of the context it
+ * starts at; or, while the Pause holds it, no voice and the seconds it had left to that time.
+ */
+interface Beat {
+  cue: string;
+  source: SourceLike | null;
+  at: number;
+  left: number;
+}
+
 interface Buses {
   context: ContextLike;
   master: GainLike;
@@ -142,6 +154,8 @@ export class SoundEngine {
   private readonly varier: Varier;
   /** The drops of the music that are on (game-plan/SOUND.md l.187, l.188; src/sound/drop.ts). */
   private readonly drops: MusicDrop;
+  /** The beats that are not over, in the order they were asked for (src/sound/beats.ts). */
+  private beats: Beat[] = [];
   /** True while the music is dulled (src/sound/engine.ts, `dull`). */
   private dulled = false;
   private levels: SoundLevels;
@@ -282,6 +296,7 @@ export class SoundEngine {
   /** Something covers the whole screen: the game's sound is silent until every cover is off again. */
   cover(why: string = COVER.fullScreen): void {
     this.covers.add(why);
+    this.go();
     this.set();
   }
 
@@ -312,7 +327,7 @@ export class SoundEngine {
   // PICK (l.157 writes the elite form's sound "one fixed step lower, set once here: a playback rate of 0.89", and
   // the top of a lowered range of rates would reach into the bottom of the regular's): a low voice takes no rate of
   // the draw and keeps the elite's one; its loudness varies as the regular's does. To undo: the line of `!low`.
-  private voice(cue: string, loop: boolean, low = false): SourceLike | null {
+  private voice(cue: string, loop: boolean, low = false, at?: number): SourceLike | null {
     const buses = this.buses;
     if (!buses || !this.buffers.has(cue)) return null;
     const source = buses.context.createBufferSource();
@@ -331,7 +346,9 @@ export class SoundEngine {
       own.connect(volume);
       this.owns.set(source, own);
     } else source.connect(volume);
-    source.start();
+    // A voice told no time starts at once; a beat is told the time of the context it starts at.
+    if (at === undefined) source.start();
+    else source.start(at);
     return source;
   }
 
@@ -500,6 +517,10 @@ export class SoundEngine {
       return this.fill().includes(cue);
     }
     if (this.covered || !this.buses || !this.buffers.has(cue)) return false;
+    // A cue the budget hands times beats: its voices start at those times after this moment, none at once.
+    const times = this.budget.beatsAtS?.[cue];
+    const moment = this.now();
+    if (times !== undefined && moment !== undefined) return this.ahead(cue, times, moment);
     // With no budget handed a cue is asked nothing: every firing is a voice, as it was.
     const facts = this.counted || this.timed ? factsOf(cue) : null;
     if (facts && (this.underFlood(facts) || this.tooSoon(cue, facts) || (this.counted && !this.room(cue, facts)))) return false;
@@ -507,6 +528,85 @@ export class SoundEngine {
     if (voice === null) return false;
     this.keep(cue, voice, facts);
     return true;
+  }
+
+  /**
+   * A cue that beats fires ("One beat per file; code plays it twice", "At 1.0 s and 2.0 s of every boss warning",
+   * game-plan/SOUND.md l.1636): a voice for each time the budget hands it, told the time of the audio context
+   * that lies so many seconds after this moment. True when a beat was asked for.
+   */
+  // PICK (the plan names the two times of the warning; the count reads no clock and the rules send no event at
+  // the second): the beats ride the audio context's own time from the moment the warning is heard, each voice
+  // told its time ahead, which a browser starts to the sample. To undo: this method and its line in `fire`.
+  // PICK (l.164 to l.171 say nothing of a voice that does not sound yet): a beat holds no place among the voices
+  // the budget counts, takes no voice and is taken by none; it is of the highest group. To undo: a `keep` of its
+  // voice in `strike`.
+  private ahead(cue: string, times: readonly number[], moment: number): boolean {
+    const held = this.drops.has(PAUSE_DROP);
+    for (const left of times) {
+      const beat: Beat = { cue, source: null, at: moment + left, left };
+      this.beats.push(beat);
+      if (!held) this.strike(beat, moment);
+    }
+    return times.length > SILENT;
+  }
+
+  /** A beat gets its voice, told its time: as far after `moment` as the beat has left. It is over when the browser says its voice is. */
+  private strike(beat: Beat, moment: number): void {
+    beat.at = moment + beat.left;
+    beat.source = this.voice(beat.cue, false, false, beat.at);
+    if (beat.source === null) {
+      this.drop(beat);
+      return;
+    }
+    beat.source.onended = () => this.drop(beat);
+  }
+
+  /** A beat is over or let go: it is held no longer. */
+  private drop(beat: Beat): void {
+    this.beats = this.beats.filter((other) => other !== beat);
+  }
+
+  /** The voice of a beat that has not begun is stopped unheard; true when it was. A beat that has begun plays out. */
+  private unheard(beat: Beat, now: number): boolean {
+    const source = beat.source;
+    if (source === null || beat.at <= now) return false;
+    // The browser will say the stopped voice is over: that is no end of the beat.
+    source.onended = null;
+    source.stop();
+    beat.source = null;
+    beat.left = beat.at - now;
+    return true;
+  }
+
+  /**
+   * The Pause begins: a beat that is still to come is stopped unheard and keeps the time it had left. The Pause
+   * ends: each beat held gets a new voice, told a time as far ahead as it had left.
+   */
+  // PICK (the plan counts the beats' times "of every boss warning", and the warning's time stands while the game
+  // is paused): the Pause holds the beats to come. To undo: the line of `stay` in `hear`.
+  private stay(held: boolean): void {
+    const now = this.now();
+    if (now === undefined) return;
+    for (const beat of [...this.beats]) {
+      if (held) this.unheard(beat, now);
+      else if (beat.source === null) this.strike(beat, now);
+    }
+  }
+
+  /**
+   * The beats still to come are let go, all of them or those of some cues: each voice that has not begun is
+   * stopped unheard, each beat the Pause holds is forgotten. A beat that has begun plays out.
+   */
+  // PICK (the plan says not what a cover or the run's end does to a beat still to come): a cover lets them go, as
+  // it drops every cue played once, whose moment is past when the cover is off; a run that ends or begins lets them
+  // go (src/sound/beats.ts, hushOf). To undo: the line of `go` in `cover`, and that of `hush` in `hear`.
+  private go(cues?: readonly string[]): void {
+    const now = this.now();
+    for (const beat of [...this.beats]) {
+      if (cues !== undefined && !cues.includes(beat.cue)) continue;
+      if (beat.source === null || (now !== undefined && this.unheard(beat, now))) this.drop(beat);
+    }
   }
 
   /**
@@ -566,12 +666,16 @@ export class SoundEngine {
    * The moves of one moment (SoundCounter.eventMoves): the loops that end stop and the cues cut short lose a
    * voice, then the cues fire, those the moment names low at the rate of an elite form's move. The drops of the
    * music the moment ends and begins are taken first (src/sound/drop.ts): before the tap and under a cover too,
-   * so that the music stands where it should when it is heard.
+   * so that the music stands where it should when it is heard. Before them the beats still to come that the
+   * moment lets go are let go; with the Pause's drop the beats to come are held, and struck anew when it ends.
    */
-  hear(moves: { end: readonly string[]; cut?: readonly string[]; fire: readonly string[]; low?: readonly string[]; drop?: readonly Drop[]; lift?: readonly Drop[] }): void {
+  hear(moves: { end: readonly string[]; cut?: readonly string[]; fire: readonly string[]; low?: readonly string[]; drop?: readonly Drop[]; lift?: readonly Drop[]; hush?: readonly string[] }): void {
+    if (moves.hush) this.go(moves.hush);
     if (moves.drop || moves.lift) {
+      const held = this.drops.has(PAUSE_DROP);
       if (this.drops.take(moves.drop ?? [], moves.lift ?? [], this.now())) this.music();
       this.dull();
+      if (this.drops.has(PAUSE_DROP) !== held) this.stay(!held);
     }
     for (const cue of moves.end) this.stop(cue);
     for (const cue of moves.cut ?? []) this.cut(cue);

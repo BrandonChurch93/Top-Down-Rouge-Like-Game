@@ -16,4 +16,5 @@ export * from './loops';
 export * from './budget';
 export * from './vary';
 export * from './drop';
+export * from './beats';
 export * from './engine';
