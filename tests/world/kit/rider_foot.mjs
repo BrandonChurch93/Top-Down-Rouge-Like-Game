@@ -95,3 +95,25 @@ export function readFoot(mask, foot, shown, place, hooves, within) {
   const hangs = high && (off > 0 || bare > 0 || at - place.foot > within);
   return { over, off, bare, covered: high && !hangs, hangs };
 }
+
+/**
+ * THE STILLS IN GROUPS, SO THAT FEW STAND ON THE DISK AT A TIME (KIT 184, Dec 12, 2026; as KIT 144 did for the lay
+ * test, the keeper's row O2862). `asked` are the cells of ONE Text size, each `{ window, ... }`; `windows` the
+ * judged windows in their order; `most` the most cells a group may hold; `first(cell)` says whether a cell is of
+ * the Title. A group is `{ window, cells }`: cells of one window, at most `most`, in the order asked but the
+ * Title's first. HIS PLACE in a window is read from ALL the Title's cells of that window before any other cell is
+ * read, so they must stand in the window's first group together: where they would not, this throws and nothing is
+ * drawn. Every cell of a named window is in one group and no other; a cell of a window that is not named is in none.
+ */
+export function groupsOf(asked, windows, most, first) {
+  if (!(most >= 1)) throw new Error(`a group of stills holds one cell at the least: ${most} is asked`);
+  const out = [];
+  for (const window of windows) {
+    const mine = asked.filter((c) => c.window === window);
+    const own = mine.filter((c) => first(c));
+    if (own.length > most) throw new Error(`${window}: ${own.length} cells of the Title and a group of ${most}: his place is read from all of them before any other cell`);
+    const list = [...own, ...mine.filter((c) => !first(c))];
+    for (let i = 0; i < list.length; i += most) out.push({ window, cells: list.slice(i, i + most) });
+  }
+  return out;
+}

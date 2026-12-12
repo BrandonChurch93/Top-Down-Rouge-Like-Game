@@ -1,0 +1,126 @@
+BEGIN 11:54:15 AM
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+stdout | tests/world/kit/ui_kit.lot_O1615.test.ts > row O1615: the Title's rider stands on the ground of the painting, on the painted still, in the four windows > O1615 is measured in the 487 cells that hold his layer: his paint is found on the Title in each window, and every cell is either read or shows none of it
+O1615, his place, wide: 279764 px of his paint on title/first_ride_cannot_save, rows 271 to 940, columns 938 to 1846; the place of his hooves 939.7 of 1080
+O1615, his place, ipad: 282774 px of his paint on title/first_ride_cannot_save, rows 682 to 1354, columns 1062 to 1974; the place of his hooves 1353.6 of 1536
+O1615, his place, phoneUpright: 271632 px of his paint on title/first_ride_cannot_save, rows 1136 to 1795, columns 141 to 1036; the place of his hooves 1794.9 of 2556
+O1615, his place, phoneSideways: 513822 px of his paint on title/first_ride_cannot_save, rows 231 to 1137, columns 1225 to 2455; the place of his hooves 1136.6 of 1179
+O1615, Text as the page opens, wide: 42 cells, 39 stand, 0 covered, 0 HANG, 3 unseen
+O1615, Text as the page opens, ipad: 42 cells, 37 stand, 0 covered, 0 HANG, 5 unseen
+O1615, Text as the page opens, phoneUpright: 40 cells, 20 stand, 14 covered, 0 HANG, 6 unseen
+O1615, Text as the page opens, phoneSideways: 43 cells, 43 stand, 0 covered, 0 HANG, 0 unseen
+O1615, Text t125, wide: 42 cells, 37 stand, 0 covered, 0 HANG, 5 unseen
+O1615, Text t125, ipad: 42 cells, 42 stand, 0 covered, 0 HANG, 0 unseen
+O1615, Text t125, phoneUpright: 34 cells, 20 stand, 11 covered, 0 HANG, 3 unseen
+O1615, Text t125, phoneSideways: 43 cells, 43 stand, 0 covered, 0 HANG, 0 unseen
+O1615, Text t150, wide: 42 cells, 42 stand, 0 covered, 0 HANG, 0 unseen
+O1615, Text t150, ipad: 42 cells, 37 stand, 5 covered, 0 HANG, 0 unseen
+O1615, Text t150, phoneUpright: 32 cells, 19 stand, 10 covered, 0 HANG, 3 unseen
+O1615, Text t150, phoneSideways: 43 cells, 43 stand, 0 covered, 0 HANG, 0 unseen
+covered main_menu/cannot_save_new_not_approved phoneUpright: his paint is seen in rows 1136 to 1788, columns 141 to 1036: his foot 6.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1788.0 to 2004.0)
+covered main_menu/cannot_save_tooltip_codex_new_not_approved phoneUpright: his paint is seen in rows 1136 to 1788, columns 141 to 1036: his foot 6.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1788.0 to 2004.0)
+covered main_menu/cannot_save_tooltip_new_not_approved phoneUpright: his paint is seen in rows 1136 to 1788, columns 141 to 1036: his foot 6.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1788.0 to 2004.0)
+covered main_menu/cannot_save_unreadable_not_approved phoneUpright: his paint is seen in rows 1136 to 1788, columns 163 to 1036: his foot 6.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1788.0 to 2004.0)
+covered main_menu/cannot_save_view_victory_not_approved phoneUpright: his paint is seen in rows 1136 to 1789, columns 141 to 1036: his foot 5.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1788.0 to 2004.0)
+covered main_menu/early_new_not_approved phoneUpright: his paint is seen in rows 1136 to 1788, columns 141 to 1036: his foot 6.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1788.0 to 2004.0)
+covered main_menu/saved_unreadable phoneUpright: his paint is seen in rows 1136 to 1788, columns 163 to 1036: his foot 6.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1788.0 to 2004.0)
+covered main_menu/saved phoneUpright: his paint is seen in rows 1763 to 1789, columns 402 to 973: his foot 5.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1788.0 to 2004.0)
+covered main_menu/tooltip_codex_new_not_approved phoneUpright: his paint is seen in rows 1136 to 1788, columns 141 to 1036: his foot 6.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1788.0 to 2004.0)
+covered main_menu/tooltip_new_not_approved phoneUpright: his paint is seen in rows 1136 to 1788, columns 141 to 1036: his foot 6.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1788.0 to 2004.0)
+covered main_menu/view_victory_not_approved phoneUpright: his paint is seen in rows 1136 to 1789, columns 141 to 1036: his foot 5.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1788.0 to 2004.0)
+covered main_menu/view_victory phoneUpright: his paint is seen in rows 1136 to 1789, columns 141 to 1036: his foot 5.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1788.0 to 2004.0)
+covered resume_panel/discard_prompt phoneUpright: his paint is seen in rows 1764 to 1788, columns 404 to 971: his foot 6.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1788.0 to 2004.0)
+covered resume_panel/incompatible phoneUpright: his paint is seen in rows 1764 to 1788, columns 402 to 972: his foot 6.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1788.0 to 2004.0)
+covered main_menu/cannot_save_new_not_approved phoneUpright t125: his paint is seen in rows 1136 to 1781, columns 141 to 1036: his foot 13.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1780.5 to 1996.5)
+covered main_menu/cannot_save_tooltip_codex_new_not_approved phoneUpright t125: his paint is seen in rows 1136 to 1781, columns 141 to 1036: his foot 13.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1780.5 to 1996.5)
+covered main_menu/cannot_save_tooltip_new_not_approved phoneUpright t125: his paint is seen in rows 1136 to 1781, columns 141 to 1036: his foot 13.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1780.5 to 1996.5)
+covered main_menu/cannot_save_unreadable_not_approved phoneUpright t125: his paint is seen in rows 1136 to 1781, columns 171 to 1036: his foot 13.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1780.5 to 1996.5)
+covered main_menu/cannot_save_view_victory_not_approved phoneUpright t125: his paint is seen in rows 1136 to 1782, columns 141 to 1036: his foot 12.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1780.5 to 1996.5)
+covered main_menu/early_new_not_approved phoneUpright t125: his paint is seen in rows 1136 to 1781, columns 141 to 1036: his foot 13.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1780.5 to 1996.5)
+covered main_menu/saved_unreadable phoneUpright t125: his paint is seen in rows 1136 to 1781, columns 171 to 1036: his foot 13.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1780.5 to 1996.5)
+covered main_menu/tooltip_codex_new_not_approved phoneUpright t125: his paint is seen in rows 1136 to 1781, columns 141 to 1036: his foot 13.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1780.5 to 1996.5)
+covered main_menu/tooltip_new_not_approved phoneUpright t125: his paint is seen in rows 1136 to 1781, columns 141 to 1036: his foot 13.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1780.5 to 1996.5)
+covered main_menu/view_victory_not_approved phoneUpright t125: his paint is seen in rows 1136 to 1782, columns 141 to 1036: his foot 12.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1780.5 to 1996.5)
+covered main_menu/view_victory phoneUpright t125: his paint is seen in rows 1136 to 1782, columns 141 to 1036: his foot 12.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1780.5 to 1996.5)
+covered abandon_confirm/abandon ipad t150: his paint is seen in rows 858 to 876, columns 1916 to 1973: his foot 477.6 px over the place of his hooves (1353.6 of 1536); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: menu.resume.resume (rows 1225.0 to 1385.0), menu.abandon.action (rows 874.0 to 1034.0)
+covered abandon_confirm/focus_cancel ipad t150: his paint is seen in rows 858 to 876, columns 1916 to 1973: his foot 477.6 px over the place of his hooves (1353.6 of 1536); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: menu.resume.resume (rows 1225.0 to 1385.0), menu.abandon.action (rows 874.0 to 1034.0)
+covered resume_panel/boss_note ipad t150: his paint is seen in rows 857 to 876, columns 1916 to 1974: his foot 477.6 px over the place of his hooves (1353.6 of 1536); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: menu.resume.resume (rows 1229.0 to 1389.0)
+covered resume_panel/focus_resume ipad t150: his paint is seen in rows 857 to 876, columns 1916 to 1974: his foot 477.6 px over the place of his hooves (1353.6 of 1536); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: menu.resume.resume (rows 1225.0 to 1385.0)
+covered resume_panel/panel ipad t150: his paint is seen in rows 857 to 876, columns 1916 to 1974: his foot 477.6 px over the place of his hooves (1353.6 of 1536); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: menu.resume.resume (rows 1225.0 to 1385.0)
+covered main_menu/cannot_save_new_not_approved phoneUpright t150: his paint is seen in rows 1136 to 1773, columns 141 to 1036: his foot 21.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1773.0 to 1989.0)
+covered main_menu/cannot_save_tooltip_codex_new_not_approved phoneUpright t150: his paint is seen in rows 1136 to 1773, columns 141 to 1036: his foot 21.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1773.0 to 1989.0)
+covered main_menu/cannot_save_tooltip_new_not_approved phoneUpright t150: his paint is seen in rows 1136 to 1773, columns 141 to 1036: his foot 21.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1773.0 to 1989.0)
+covered main_menu/cannot_save_view_victory_not_approved phoneUpright t150: his paint is seen in rows 1136 to 1776, columns 141 to 1036: his foot 18.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1773.0 to 1989.0)
+covered main_menu/early_new_not_approved phoneUpright t150: his paint is seen in rows 1136 to 1773, columns 141 to 1036: his foot 21.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1773.0 to 1989.0)
+covered main_menu/saved_unreadable phoneUpright t150: his paint is seen in rows 1136 to 1773, columns 408 to 949: his foot 21.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1773.0 to 1989.0)
+covered main_menu/tooltip_codex_new_not_approved phoneUpright t150: his paint is seen in rows 1136 to 1773, columns 141 to 1036: his foot 21.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1773.0 to 1989.0)
+covered main_menu/tooltip_new_not_approved phoneUpright t150: his paint is seen in rows 1136 to 1773, columns 141 to 1036: his foot 21.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1773.0 to 1989.0)
+covered main_menu/view_victory_not_approved phoneUpright t150: his paint is seen in rows 1136 to 1776, columns 141 to 1036: his foot 18.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1773.0 to 1989.0)
+covered main_menu/view_victory phoneUpright t150: his paint is seen in rows 1136 to 1776, columns 141 to 1036: his foot 18.9 px over the place of his hooves (1794.9 of 2556); on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: level_select (rows 1773.0 to 1989.0)
+
+stdout | tests/world/kit/ui_kit.lot_O1615.test.ts > row O1615: the Title's rider stands on the ground of the painting, on the painted still, in the four windows > at no time the folder of the stills holds more than one group of one window's cells, with him and without, and never more than the named bytes (with no browser nothing is drawn and nothing is held)
+O1615, held, Text as the page opens, wide: 1 groups, the largest 319.4 MB (42 cells 319.4)
+O1615, held, Text as the page opens, ipad: 1 groups, the largest 367.9 MB (42 cells 367.9)
+O1615, held, Text as the page opens, phoneUpright: 1 groups, the largest 315.3 MB (40 cells 315.3)
+O1615, held, Text as the page opens, phoneSideways: 1 groups, the largest 399.6 MB (43 cells 399.6)
+O1615, held, Text t125, wide: 1 groups, the largest 320.6 MB (42 cells 320.6)
+O1615, held, Text t125, ipad: 1 groups, the largest 366.4 MB (42 cells 366.4)
+O1615, held, Text t125, phoneUpright: 1 groups, the largest 265.0 MB (34 cells 265.0)
+O1615, held, Text t125, phoneSideways: 1 groups, the largest 401.0 MB (43 cells 401.0)
+O1615, held, Text t150, wide: 1 groups, the largest 318.9 MB (42 cells 318.9)
+O1615, held, Text t150, ipad: 1 groups, the largest 368.9 MB (42 cells 368.9)
+O1615, held, Text t150, phoneUpright: 1 groups, the largest 248.9 MB (32 cells 248.9)
+O1615, held, Text t150, phoneSideways: 1 groups, the largest 400.5 MB (43 cells 400.5)
+O1615, held: 12 groups, the largest 401.0 MB of 268.4 named
+
+ ❯ tests/world/kit/ui_kit.lot_O1615.test.ts (5 tests | 1 failed) 1916588ms
+   ❯ row O1615: the Title's rider stands on the ground of the painting, on the painted still, in the four windows (5)
+     ✓ his row says where his hooves stand in each family's painting, and carried layouts of each family hold his layer on the Title and beyond it 4ms
+     ✓ O1615 is measured in the 487 cells that hold his layer: his paint is found on the Title in each window, and every cell is either read or shows none of it 12ms
+     × at no time the folder of the stills holds more than one group of one window's cells, with him and without, and never more than the named bytes (with no browser nothing is drawn and nothing is held) 19ms
+     ✓ O1615 holds: in no cell his hooves are seen more than 2 px over the place his row gives them unless he stands on his pin with something drawn over them 1ms
+     ✓ O1615, the Title itself: on no moment of the screen `title`, in no window, his foot is seen more than 2 px over the place of his hooves 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lot_O1615.test.ts > row O1615: the Title's rider stands on the ground of the painting, on the painted still, in the four windows > at no time the folder of the stills holds more than one group of one window's cells, with him and without, and never more than the named bytes (with no browser nothing is drawn and nothing is held)
+AssertionError: expected [ …(10) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Text as the page opens, wide, 42 cells: 84 stills, 319.4 MB",
++   "Text as the page opens, ipad, 42 cells: 84 stills, 367.9 MB",
++   "Text as the page opens, phoneUpright, 40 cells: 80 stills, 315.3 MB",
++   "Text as the page opens, phoneSideways, 43 cells: 86 stills, 399.6 MB",
++   "Text t125, wide, 42 cells: 84 stills, 320.6 MB",
++   "Text t125, ipad, 42 cells: 84 stills, 366.4 MB",
++   "Text t125, phoneSideways, 43 cells: 86 stills, 401.0 MB",
++   "Text t150, wide, 42 cells: 84 stills, 318.9 MB",
++   "Text t150, ipad, 42 cells: 84 stills, 368.9 MB",
++   "Text t150, phoneSideways, 43 cells: 86 stills, 400.5 MB",
++ ]
+
+ ❯ tests/world/kit/ui_kit.lot_O1615.test.ts:333:67
+    331|     expect(held.map((h) => [h.text, h.window, h.cells])).toEqual(SIZES…
+    332|     expect(held.filter((h) => h.stills !== 2 * h.cells).map(of)).toEqu…
+    333|     expect(held.filter((h) => h.bytes > HOLD_MOST_BYTES).map(of)).toEq…
+       |                                                                   ^
+    334|     expect(existsSync(DIR)).toBe(false);
+    335|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  18:54:26
+   Duration  1929.67s (tests 99%, import 1%)
+
+EXIT 1
+END 12:26:36 PM
+/dev/root          25189 19850      5069  80% /

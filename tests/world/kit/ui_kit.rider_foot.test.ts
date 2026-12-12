@@ -19,7 +19,7 @@
 // (`WITHIN_PX`, tests/world/kit/lay_measure.mjs) and the step the rule's own (`STEP`, rider_foot.mjs).
 import { describe, expect, it } from 'vitest';
 import { WITHIN_PX } from './lay_measure.mjs';
-import { STEP, paintOf, placeOf, readFoot } from './rider_foot.mjs';
+import { STEP, groupsOf, paintOf, placeOf, readFoot } from './rider_foot.mjs';
 
 /** The named limit of a test of this folder (the lead's rule of Dec 4, 2026); nothing here decodes a picture. */
 const READS_MS = 60_000;
@@ -174,5 +174,59 @@ describe('row O1615, the rule by which a still is read: each clause on stills ma
     const hole: Box = { left: RIDER.left, right: RIDER.left + 1, top: plate.top, foot: plate.top + 1 };
     const read = cell(over(over(over(painting(), RIDER, INK), plate, PLATE), hole, 0), over(over(painting(), plate, PLATE), hole, 0), TITLE);
     expect([read.bare, read.hangs, read.covered]).toEqual([1, true, false]);
+  });
+});
+
+// KIT 184 (Dec 12, 2026): THE STILLS OF THE LOT'S TEST IN GROUPS, so that few stand on the disk at a time. The
+// lot's test draws a group, reads it and removes it; which cells make a group is `groupsOf` of rider_foot.mjs, and
+// is held here with no browser, on cells made by hand. The names below are of this file's own cells, none of the game.
+describe('the stills of row O1615 are drawn a group of one window\'s cells at a time (rider_foot.mjs `groupsOf`)', { timeout: READS_MS }, () => {
+  type Asked = { window: string; moment: string };
+  type Group = { window: string; cells: Asked[] };
+  const NEAR = 'near', FAR = 'far', NONE = 'none';
+  const OWN = 'own/';
+  const first = (c: Asked): boolean => c.moment.startsWith(OWN);
+  /** Seven cells of one window and three of another, as the files would be found: the Title's in their midst. */
+  const ASKED: Asked[] = [
+    ...['a/1', 'a/2', `${OWN}1`, `${OWN}2`, 'z/1', 'z/2', 'z/3'].map((moment) => ({ window: NEAR, moment })),
+    ...['a/1', `${OWN}1`, 'z/1'].map((moment) => ({ window: FAR, moment })),
+  ];
+  const groups = (most: number, windows: string[] = [NEAR, FAR]): Group[] => groupsOf(ASKED, windows, most, first) as Group[];
+  const said = (g: Group): string => `${g.window}: ${g.cells.map((c) => c.moment).join(' ')}`;
+
+  it('EVERY CELL IS OF ONE GROUP AND NO OTHER; a group is of one window and holds no more than the count asked; the windows come in the order named', () => {
+    for (const most of [2, 3, 4, ASKED.length, Number.POSITIVE_INFINITY]) {
+      const all = groups(most);
+      expect(all.flatMap((g) => g.cells).length, String(most)).toBe(ASKED.length);
+      for (const c of ASKED) expect(all.filter((g) => g.cells.includes(c)).length, `${most}: ${c.window} ${c.moment}`).toBe(1);
+      for (const g of all) {
+        expect(g.cells.every((c) => c.window === g.window), said(g)).toBe(true);
+        expect(g.cells.length > 0 && g.cells.length <= most, said(g)).toBe(true);
+      }
+      expect([...new Set(all.map((g) => g.window))], String(most)).toEqual([NEAR, FAR]);
+    }
+    expect(groups(3).map(said)).toEqual([`${NEAR}: ${OWN}1 ${OWN}2 a/1`, `${NEAR}: a/2 z/1 z/2`, `${NEAR}: z/3`, `${FAR}: ${OWN}1 a/1 z/1`]);
+    expect(groups(Number.POSITIVE_INFINITY).map((g) => [g.window, g.cells.length])).toEqual([[NEAR, 7], [FAR, 3]]);
+    expect(groups(3, [FAR, NEAR]).map((g) => g.window)).toEqual([FAR, NEAR, NEAR, NEAR]);
+  });
+
+  it('THE TITLE\'S CELLS OF A WINDOW STAND TOGETHER IN ITS FIRST GROUP, before any other cell, the others after them in the order asked; where they would not stand in one group nothing is grouped', () => {
+    for (const most of [2, 3, 5]) for (const window of [NEAR, FAR]) {
+      const mine = groups(most).filter((g) => g.window === window);
+      const own = ASKED.filter((c) => c.window === window && first(c));
+      expect(mine[0]!.cells.slice(0, own.length), `${most} ${window}`).toEqual(own);
+      expect(mine.slice(1).flatMap((g) => g.cells).filter(first), `${most} ${window}`).toEqual([]);
+      expect(mine.flatMap((g) => g.cells).filter((c) => !first(c)), `${most} ${window}`).toEqual(ASKED.filter((c) => c.window === window && !first(c)));
+    }
+    // Two cells of the Title in the near window: a group of one cannot hold his place's cells together.
+    expect(() => groups(1)).toThrow(/his place is read from all of them/);
+    expect(() => groups(1, [FAR])).not.toThrow();
+    for (const none of [0, -1, Number.NaN]) expect(() => groups(none), String(none)).toThrow(/one cell at the least/);
+  });
+
+  it('a window that is not named is drawn in no group, and a named window with no cell makes none', () => {
+    expect(groups(4, [FAR]).map(said)).toEqual([`${FAR}: ${OWN}1 a/1 z/1`]);
+    expect(groups(4, [NONE])).toEqual([]);
+    expect(groups(4, [NEAR, NONE, FAR]).map((g) => g.window)).toEqual([NEAR, NEAR, FAR]);
   });
 });

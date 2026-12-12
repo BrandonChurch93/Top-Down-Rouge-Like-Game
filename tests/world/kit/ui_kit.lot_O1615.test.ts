@@ -59,7 +59,8 @@
 // THE ROW NAMES THE UPRIGHT PHONE; the other three windows are read by the same rule (KIT 170,
 // assets-src/ui-kit/RECIPE.md). EVERY TEXT SIZE the carried layouts hold for a moment with his layer is read (the
 // sizes are found in the files' names, none is typed; the lead's kt82: "Text 125 and 150; let the changed test
-// say them"), one size after the other, the stills of a size removed before the next is drawn.
+// say them"), one size after the other, A GROUP OF ONE WINDOW'S CELLS AT A TIME (KIT 184, below): drawn, read,
+// removed before the next is drawn.
 // WHAT THE RULE DOES NOT SAY: a rider whose foot stands UNDER the place stands lower on the window than the
 // painter set him; whether the painting holds ground for him there is printed for the eye (how far under) and
 // judged by no line here: a look.
@@ -78,7 +79,7 @@
 // SKIPPED BY NAME, never green, and the plain test of the Title is red. The stills are this file's own: drawn
 // before the tests, removed after them.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
@@ -88,7 +89,7 @@ import { FAMILY, ROOT, WINDOWS, WITHIN_PX } from './lay_measure.mjs';
 // THE RULE ITSELF (his paint, his place, what is read of a cell) is the code of rider_foot.mjs since KIT 183, moved
 // there letter for letter so that ui_kit.rider_foot.test.ts holds each clause of it on stills made by hand, with no
 // browser. `STEP` is said there: how far two runs of the tool at one time paint one px apart (MEASURED, above).
-import { STEP, grown, paintOf, readFoot } from './rider_foot.mjs';
+import { STEP, groupsOf, grown, paintOf, readFoot } from './rider_foot.mjs';
 
 /** Every test here decodes pictures: the named limit of a test that does (the lead's rule of Dec 4, 2026). */
 const READS_MS = 60_000;
@@ -101,6 +102,19 @@ const READS_MS = 60_000;
 const ROUND_MS = 2_400_000;
 /** The screen that is the Title itself, by its folder's name: the plain test holds its moments. */
 const TITLE = 'title';
+
+/**
+ * THE HOLD OF DISK (KIT 184, Dec 12, 2026; the same cure as KIT 144 gave the lay test, the keeper's row O2862).
+ * Until KIT 184 the stills of a whole Text size stood in the folder at one time, all four windows, with him and
+ * without: STATED by the seat's watcher on two rides of Dec 12, 2026 (8:53 and 9:43 AM MT, alone): free disk from
+ * 5,071 down to 3,764 MB, about 1,307 MB held, three times a run. It is why this file was not begun under 3,000 MB
+ * free. Now a group of ONE WINDOW's cells at a time, at most CELLS_AT_A_TIME of them (rider_foot.mjs `groupsOf`):
+ * the Title's cells first, since his place in a window is read from all of them before any other cell is. The
+ * folder is read after each group is drawn and before it is removed; a test below holds every reading under
+ * HOLD_MOST_BYTES, the figure the lay test names for its own folder. Figures of this test's own, none of the game.
+ */
+const CELLS_AT_A_TIME: number = Number.POSITIVE_INFINITY;
+const HOLD_MOST_BYTES = 256 * 1024 * 1024;
 
 const browser = (() => { try { return findBrowser() as { path: string; from: string }; } catch { return null; } })();
 const DIR = join(ROOT, 'out', 'work', 'tests', 'lot_O1615');
@@ -118,6 +132,10 @@ type Place = { moment: string; count: number; mask: Uint8Array; near: Uint8Array
 type Read = { over: number; off: number; bare: number; covered: boolean; hangs: boolean };
 type Cell = Asked & Read & { says: string };
 type Control = { id: string; x: number; y: number; width: number; height: number };
+/** A group of stills: cells of one window at one Text size, drawn, read and removed together. */
+type Group = { window: string; cells: Asked[] };
+/** What stood in the folder when a group was drawn: its stills (`.png`) and the bytes of every file. */
+type Held = { text: string; window: string; cells: number; stills: number; bytes: number };
 
 const FAMILIES = FAMILY as Record<string, string>;
 /** Whether a carried layout names his layer, at any depth. */
@@ -140,6 +158,17 @@ const SIZES = ['', ...[...new Set(ASKED.map((c) => c.text))].filter((t) => t !==
 const DRAWS_MS = ROUND_MS * SIZES.length;
 const onTitle = (c: Asked): boolean => c.moment.startsWith(`${TITLE}/`);
 const label = (c: Asked): string => `${c.moment} ${c.window}${c.text === '' ? '' : ` ${c.text}`}`;
+/** The order the cells are told in: a size after the other, in each the order the files are found in. A group
+ * reads the Title's cells first; what a run prints does not move by it. */
+const TOLD_AT = new Map(SIZES.flatMap((size) => ASKED.filter((c) => c.text === size)).map((c, i) => [label(c), i]));
+const asTold = (a: Asked, b: Asked): number => TOLD_AT.get(label(a))! - TOLD_AT.get(label(b))!;
+/** The groups of a Text size, in the order they are drawn. */
+const groupsAt = (size: string): Group[] => groupsOf(ASKED.filter((c) => c.text === size), WINDOWS as string[], CELLS_AT_A_TIME, onTitle) as Group[];
+/** What stands under a folder: its stills and the bytes of all its files. */
+const standing = (dir: string): { stills: number; bytes: number } => readdirSync(dir, { withFileTypes: true }).reduce((sum, d) => {
+  const at = d.isDirectory() ? standing(join(dir, d.name)) : { stills: d.name.endsWith('.png') ? 1 : 0, bytes: statSync(join(dir, d.name)).size };
+  return { stills: sum.stills + at.stills, bytes: sum.bytes + at.bytes };
+}, { stills: 0, bytes: 0 });
 
 /** Where his row says his hooves stand in the painting of a family: a share of the painting's height, from its top. */
 const row = (JSON.parse(readFileSync(join(ROOT, 'public/assets/ui/kit/register.json'), 'utf8')) as { parts: Record<string, { on_painting?: Record<string, { hooves: number }> }> }).parts[TITLE_RIDER as string];
@@ -178,6 +207,8 @@ describe('row O1615: the Title\'s rider stands on the ground of the painting, on
   const places = new Map<string, Place>();
   /** THE CONTROL's readings, a window each: his Title's paint unmoved, and moved up out of the rule's reach. */
   const control: { window: string; still: Read; lifted: Read }[] = [];
+  /** What stood in the folder, a reading a group, in the order drawn (KIT 184). */
+  const held: Held[] = [];
   let broke: unknown = null;
 
   /** The controls of a still whose boxes cross the rows between his foot as seen and the foot of his place. */
@@ -192,26 +223,28 @@ describe('row O1615: the Title\'s rider stands on the ground of the painting, on
   beforeAll(async () => {
     if (!browser) return;
     try {
-      for (const size of SIZES) {
-        const asked = ASKED.filter((c) => c.text === size);
+      for (const size of SIZES) for (const group of groupsAt(size)) {
+        const asked = group.cells;
         rmSync(DIR, { recursive: true, force: true });
         mkdirSync(DIR, { recursive: true });
         const file = join(DIR, 'cells.json');
-        writeFileSync(file, JSON.stringify(Object.fromEntries((WINDOWS as string[]).map((w) => [w, asked.filter((c) => c.window === w).map((c) => c.moment)]))));
-        const args = [...(size === '' ? [] : ['--text', size.slice(1), '--text-only']), '--windows', (WINDOWS as string[]).join(','), '--cells', file];
+        writeFileSync(file, JSON.stringify({ [group.window]: asked.map((c) => c.moment) }));
+        const args = [...(size === '' ? [] : ['--text', size.slice(1), '--text-only']), '--windows', group.window, '--cells', file];
         const moments = [...new Set(asked.map((c) => c.moment))];
         // ONE RUN OF THE TOOL AFTER THE OTHER, never the two at one time (K1's term of Dec 11, 2026, 11:06 PM MT, on
         // this file's own finding: see STEP).
         await draw([...args, '--out', join(DIR, 'with'), ...moments]);
         await draw(['--without', TITLE_RIDER_AT as string, ...args, '--out', join(DIR, 'bare'), ...moments]);
+        held.push({ text: size, window: group.window, cells: asked.length, ...standing(DIR) });
         // HIS PLACE, a window each: on the plain Title at the page's own size, the moment that shows the most of him.
-        if (size === '') for (const window of WINDOWS as string[]) {
-          let most: { c: Asked; seen: Seen; bare: Still } | null = null;
-          for (const c of asked.filter((x) => x.window === window && onTitle(x))) {
-            const s = seenIn(c);
-            if (s !== null && (most === null || s.seen.count > most.seen.count)) most = { c, ...s };
-          }
-          if (most === null) continue;
+        // The Title's cells of a window all stand in its first group (`groupsOf` throws where they would not).
+        const window = group.window;
+        let most: { c: Asked; seen: Seen; bare: Still } | null = null;
+        if (size === '' && !places.has(window)) for (const c of asked.filter(onTitle)) {
+          const s = seenIn(c);
+          if (s !== null && (most === null || s.seen.count > most.seen.count)) most = { c, ...s };
+        }
+        if (most !== null) {
           const { seen, bare, c } = most;
           const place: Place = { moment: c.moment, count: seen.count, mask: seen.mask, near: grown(seen.mask, seen.width, seen.height, WITHIN), top: seen.top, foot: seen.foot, left: seen.left, right: seen.right, width: seen.width, height: seen.height, bare };
           places.set(window, place);
@@ -237,6 +270,8 @@ describe('row O1615: the Title\'s rider stands on the ground of the painting, on
           cells.push({ ...c, ...r, says });
         }
       }
+      cells.sort(asTold);
+      hidden.sort(asTold);
     } catch (e) { broke = e; }
     rmSync(DIR, { recursive: true, force: true });
   }, DRAWS_MS);
@@ -277,6 +312,26 @@ describe('row O1615: the Title\'s rider stands on the ground of the painting, on
       expect(k.still.hangs || k.still.covered || k.still.off !== 0 || k.still.bare !== 0, `${k.window}: his paint on the Title, unmoved, is read as ${JSON.stringify(k.still)}`).toBe(false);
       expect(k.lifted.hangs && k.lifted.off > 0, `${k.window}: his paint on the Title moved up by ${WITHIN + 1} px is read as ${JSON.stringify(k.lifted)}`).toBe(true);
     }
+  });
+
+  // KIT 184: THE HOLD OF DISK. Plain: with no browser nothing is drawn and nothing is held, and that is read.
+  it('at no time the folder of the stills holds more than one group of one window\'s cells, with him and without, and never more than the named bytes (with no browser nothing is drawn and nothing is held)', () => {
+    if (!browser) { expect(held).toEqual([]); expect(existsSync(DIR)).toBe(false); return; }
+    if (broke) throw broke;
+    const mb = (n: number): string => (n / 1e6).toFixed(1);
+    const of = (h: Held): string => `Text ${h.text === '' ? 'as the page opens' : h.text}, ${h.window}, ${h.cells} cells: ${h.stills} stills, ${mb(h.bytes)} MB`;
+    console.log([
+      ...SIZES.flatMap((size) => (WINDOWS as string[]).map((w) => {
+        const mine = held.filter((h) => h.text === size && h.window === w);
+        return `O1615, held, Text ${size === '' ? 'as the page opens' : size}, ${w}: ${mine.length} groups, the largest ${mb(Math.max(0, ...mine.map((h) => h.bytes)))} MB (${mine.map((h) => `${h.cells} cells ${mb(h.bytes)}`).join(', ')})`;
+      })),
+      `O1615, held: ${held.length} groups, the largest ${mb(Math.max(0, ...held.map((h) => h.bytes)))} MB of ${mb(HOLD_MOST_BYTES)} named`,
+    ].join('\n'));
+    // Every group was read, in the order drawn, and the folder held that group's stills and no other.
+    expect(held.map((h) => [h.text, h.window, h.cells])).toEqual(SIZES.flatMap((size) => groupsAt(size).map((g) => [size, g.window, g.cells.length])));
+    expect(held.filter((h) => h.stills !== 2 * h.cells).map(of)).toEqual([]);
+    expect(held.filter((h) => h.bytes > HOLD_MOST_BYTES).map(of)).toEqual([]);
+    expect(existsSync(DIR)).toBe(false);
   });
 
   (browser ? it : it.skip)(`O1615 holds: in no cell his hooves are seen more than ${WITHIN} px over the place his row gives them unless he stands on his pin with something drawn over them`, () => {
