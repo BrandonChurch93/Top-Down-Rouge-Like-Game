@@ -1,5 +1,66 @@
 # effects_painter: report (newest on top)
 
+## Dec 12, 2026, 9:32 AM MT: THE FIRE TRAIL'S TURNS, THE SLIT AT A JOINT: a triangle of a turn is laid larger about its right angle, so no line of bare ground runs through the trail along its long side (row O2740; rule 24 (6), my own next pick: what the sheet of fx156 named itself). A failing test first. fx158. No take.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1. It rides in no round before the lead's compare and his word (fx150).
+
+THE KEEPER'S MAIL (8:39 AM MT, "your seat stands idle and rows stand open"): answered at 8:40 AM a line a row, all ten BUILT (O400, O690, O2164, O2234, O2703, O2735, O2950 under main c8fa7029; O2740 at 3c09f237 and O2879 at e1d80490 and 89ca2552, not under main; O2983 left with the lead). With no row NOT BEGUN, my next pick by rule 24 (6): the faults I named myself on the sheet of fx156, the step at 94.9 first.
+
+THE HEADS, over 3c09f237 (fx157) on agent/world-effects-trail-turns, no merge of main:
+- 94034b6956064b9a808610e886b5745a338393fb: THE FAILING TEST, alone (tests/world/effects/trail-ends.test.ts +41). MEASURED on it: the file alone 76 clauses, 75 passed, 1 FAILED, 0 skipped; red at the new clause alone; tsc --noEmit exit 0.
+- e51c214ed69b4d4b3075c57178a8d400ae13d41b: THE CURE (src/world/effects/mutations.ts +39 -10; tests/world/effects/trail-ends.test.ts +30 -1).
+- e8b3ee7ac7c78adefdc5da59ff052a2efb758c74: THE SHEET, its record and its two scripts (four paths of assets-src/fx-trail/ alone; tree d41a52aa), then this entry.
+src/data/MANIFEST.json does not move. No picture, pack or json of the pieces moves. No stored ride moves (a painter changes nothing in the state). No it.fails: no row of the skips list.
+
+THE FAULT (kit/FAULTS.md: visible seam or edge). FOUND on the drawn stills of the second cure (out/work/trail-turn2, tick 1170, the still with the trail against the still without, the difference made strong): a line of bare ground about 1 px wide through the trail at the joint of 48.7 degrees (about 25 px long, along the other length's end line) and at 94.9 (about 30 px, from the joint out between the head's last wedge and the corner's triangle); none at 138.3, which is laid whole.
+THE CAUSE: every triangle of a turn (tri-a, tri-b and their narrow fellows) is cut with its fire beginning 2.5 px of the picture INSIDE its own long side and rising over 2 px more (assets-src/fx-trail/cut_ends.py l.53-54, TRI_ZERO and TRI_RAMP; pieces/ends.json `triZeroPx`, `triRampPx`). That margin was set on Dec 10, 2026 so that the painter alone held the cap where the triangle meets the piece beside it. Since the lead's word of Dec 12, 6:20 AM MT the cap is the scene's layer's. The painter laid the triangle with its long side ON the hard edge of its neighbour, so the margin showed as ground.
+MEASURED by the new clause before the cure (with no layer, on the pack's own px; six circles round the joint, from three tenths to eight tenths of the half band; both turns, both listings; bare: under a tenth of the cap; the widest run on any circle, in widths of the band): 0.007 at 5 degrees, 0.013 at 10, 0.022 at 20, 0.030 at 30, 0.012 at 45, 0.011 at 48.7, 0.010 at 60, 0.008 at 70, 0.012 at 94.9, 110 and 120, 0.011 at 125, 130 and 134; under the pick at 0, 80 and 90.
+
+THE CURE (src/world/effects/mutations.ts): `triGrow`. A triangle is laid larger about its right angle by 1 / (1 - z * hypot(1 / long, 1 / high)), z the margin and long, high its two short sides, all in px of the picture: its two short sides stay on their lines, and the first of its fire lies ON the line of its long side; nothing of it is drawn past that line. Both places in `layTurn` that lay a triangle (the inner triangle; the corner's triangle of a turn over a right angle). The lengths counted under later pieces stay the triangle as wanted. Two numbers of the picture stand in TRAIL_ENDS, `triZeroPx` and `bandPx`, as `fanDeg` and `thinBy` do; the test holds them equal to pieces/ends.json, pieces/index.json and part.json `size.px`.
+A RED ON THE WAY, said as it is: the cure as first laid turned three clauses red ("a turn of 30 degrees to the right / to the left / listed the newest first: every square, triangle and wedge of its fill is drawn between half and twice its own shape": the narrow triangle 2.124 of its own length). The cause was mine: the painter chose the triangle nearest its own shape by its size BEFORE the growth. Now the choice counts the growth. Because the six joints of those clauses miss the turn at which the choice changes, ONE NEW CLAUSE reads the inner triangle at every quarter of a degree from 8 to 45.
+
+MEASURED ON ONE TREE (94034b69 with the blobs 5adfec3c of mutations.ts and 107facc0 of the test, which e51c214e holds; each run alone, by the prober's word before each):
+- tests/world/effects/trail-ends.test.ts alone (--fsModuleCache=false): 1 file, 77 clauses: 77 passed, 0 failed, 0 skipped. The red clause of 94034b69 is green.
+- npx tsc --noEmit: exit 0.
+- the list (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/tools/parts, tests/tools/skips.test.ts): 94 files, 1,437 passed, 0 failed, 9 expected failures, 0 skipped.
+- node tools/skips.mjs --check: exit 0 (174 rows).
+- npm run build: exit 0.
+- the list ONCE MORE, alone, with the four paths of the sheet in the tree as e8b3ee7a holds them (begun 9:33:00 AM MT): 94 files, 1,437 passed, 0 failed, 9 expected failures, exit 0.
+NOT RUN: the whole npm test (the lead's rule). tests/ui/carry.test.ts and tests/ui/carried-blanks.test.ts (the prober's word).
+
+THE SHEET (the lead's fx92: a look that moves goes with a strip of every step): assets-src/fx-trail/proof/Dusk Knight - The mounts fire trail at sharp turns of 45 90 135 degrees, the slit at a joint, the second cure, the third and without, in motion, Borderland Keep level 1, the computer, the page of e51c214e - main c8fa7029 - 2184x6411.png (2,505,341 B), and its record slit-strip-wide-e51c214e.measures.json. Made by assets-src/fx-trail/slit_strip.py (new), which reads by turn_strip.py (the set's name and the rule of the commits made settings there: +14 -6; its own leaf as before).
+- THE STILLS: the dev page's own rider on Borderland Keep level 1 with a Fire starter, seed 20261202, the computer's window, steers of 45, 90 and 135 degrees. The second cure's sets (of ebdb7256) and the sets without the trail (of c2af9d40) are those of fx156, not made again; three new sets of e51c214e (out/work/trail-turn2/45-slit, 90-slit, 135-slit; twelve stills each, made 9:23 to 9:26 AM MT). NOT a stored ride, NOT the build.
+- PROVED BY THE SCRIPT, which stops otherwise: from ebdb7256 to e51c214e, of all that is not a test, a record or a part's script, the painter's file alone moves; from c2af9d40 to ebdb7256 the second cure's paths alone; three sets of one ride (tick for tick the knight at the same pixel, the bodies as many); every pixel that differs between two of the three lies in the trail's own box; in the cut shown the third and the still without are NOT equal pixel for pixel on 10 of 12 ticks at each angle (on the first two no length is laid in the cut yet: said under the cell), the last tick among them; at 45 and 90 the second cure and the third are NOT equal in the cut of the last tick (390 and 638 px differ).
+- MEASURED ON THE STILLS THEMSELVES (tick 1170; within 0.8 of half the trail's width about the corner, 1,576 px; a pixel is bare where it differs from the still without the trail by under 12 of 765): BARE PX INSIDE THE TRAIL, the second cure to the third: 45 degrees (a joint of 48.7) 14 to 3; 90 degrees (94.9) 21 to 6; 0 wanted. THE CONTROL, 135 degrees (138.3, laid whole, no triangle): 4 and 4, 0 px differ at its corner (109 px of the whole still differ, at the gentler joints of the trail behind).
+- STATED, not measured: the corner's place and the trail's width (the scene's list in the stills' facts): they say where to look.
+- The sheet's runs, said as they were: three stopped (my script split a proof's name at its spaces; the first two ticks hold no trail in the cut, and the claim "on every tick" was narrowed and said; the leaf was over 3,000,000 B, so the cut is smaller and the control's strip is not drawn), one look, then the leaf.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number):
+- visible seam or edge: the slit along the triangle's long side is closed, but a few px of bare ground still stand at the joint itself (45 degrees: 3 px, a dark dot at the wedges' point just above the joint; 90 degrees: 6 px beside it), where a wedge's point is cut bare (cut_ends.py, FAN_TIP).
+- one thing reads as another: the white-hot middles of the two lengths do not run on as one line through the joint; at 90 degrees the newer length's vein begins beside the older's with a bend and a short darker strip. Named on the sheet of fx156; not moved here.
+- empty or unfinished area: at 135 degrees nothing moves; the flat patch at the joint and the vein that ends there stand as before.
+- SAID AS IT IS: the slit was about 1 px wide. At the window's own size this cure is small to the eye; the sheet shows it at 3 and 8 times.
+- NOT SEEN: it at speed (stills every 3 ticks, no film); the other three windows; the later stages of the Fire line.
+
+MY PICKS (rule 24 (1)), each with its reason; each is a bound of a test or a number of the picture, none a number of the game:
+1. THE GROWTH BRINGS THE FIRST OF THE FIRE ON THE LINE, no farther (mutations.ts `triGrow`; cut_ends.py l.53). Reason, MEASURED in the scratch with the growth emulated: so the widest bare run on any circle falls to 0.002 of the band at the most; half way up the rise on the line the two pieces read 0.622 with no layer where the test's bound TWO_STAMPS is 0.608; on the line the most stays 0.6078 and the ground over the cap at the worst joint goes from 0.162 to 0.174 of a band's square (bound FEW 0.2).
+2. SLIT = half a px of the pack's own picture (trail-ends.test.ts, the clause "round a joint"; no line of the plan gives a width; kit/FAULTS.md "visible seam or edge"). Reason: under that the screen's own reading between two px closes it; the slit read 0.007 to 0.030 of the band, the pick is about 0.005.
+3. THE JOINTS LAID WHOLE are not claimed by the slit's clause (they lay no triangle; the readings of the run of four hold them). The control: the pack without the pieces of a turn, at 30, 45, 60, 90, 94.9, 120 and 130 degrees.
+4. BEYOND = a twentieth past half and twice for the inner triangle along the stamp (the new clause of the shallow turn). Reason: grown, the narrow triangle and the whole one leave a gap between about 28 and 30 degrees where neither is within half and twice; MEASURED 0.495 at the least and 2.027 at the most over every quarter of a degree from 8 to 45. Said as it is: before the cure both were within (0.50 and 1.99 at the change).
+5. `triZeroPx` and `bandPx` typed in TRAIL_ENDS and held by the test to the cut's own json, as `fanDeg` and `thinBy` are. Reason: a frame's facts hold no px (steel.ts, FrameFacts), and the margin is a number of the picture, not of the game.
+6. THE SHEET'S RING: 0.8 of half the width about the corner; bare under 12 of 765 as turn_strip.py reads it. The sheet's own frame.
+
+NOT DONE, and what stands open:
+- The dot of bare ground at the wedges' point (3 and 6 px above): the next thing of this row by my pick.
+- The vein's break at a joint over a right angle, and the flat patch at 138.3: the lead's word on the three faults of fx156 is still to come.
+- No film (none asked before the lead's look). The other three windows NOT SEEN.
+- Still open with the lead: fx150 Q1, fx151's question, fx153 Q1, fx154 Q1 (my picks stand and I build on them).
+
+THE DISK, said as it was: free 1,938 MB at the start, 1,931 MB now. Removed on the prober's word, each by its whole path: out/work/trail-turn2/45, /90, /135 (the first cure's stills of c2af9d40, 67 MB each; their leaf is committed at 36ac85ce). Scratch under /tmp/gs/sh stays until he names it.
+
+TAKES: 0 new; 48 kept since Dec 3, 2026, 2:32 AM MT. Working minutes: 13,230 at 9:32 AM MT.
+
 ## Dec 12, 2026, 8:07 AM MT: THE FIRE TRAIL'S TURNS, THE CAP: each of the twenty rides held by a reading with no layer and a named bound, a control that breaks every bound, a bound above for a joint laid whole, 138.3 and 150 named where they are held (the lead's word of 7:38 AM, his fx151). Tests alone. fx157. No take.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
