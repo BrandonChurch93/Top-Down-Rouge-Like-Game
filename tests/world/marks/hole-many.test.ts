@@ -1874,3 +1874,19 @@ describe('row 22 of the sweep of hole.ts: written from what lived rows 14 to 19'
     expect((sectors[0]![5] as number) + (sectors[2]![5] as number)).toBeCloseTo(0, 9);
   });
 });
+
+describe('row 23 of the sweep of hole.ts: the shorter way of a cutter, for a small circle too', () => {
+  it('a true circle of half a length is asked the shorter way as a larger one is: once, by its own radius', () => {
+    const X = 3;
+    const Y = -2;
+    const R = 0.5;
+    const asked: number[][] = [];
+    const given: Poly = [X - 0.2, Y - 0.1, X + 0.1, Y - 0.1, X + 0.1, Y + 0.1, X - 0.2, Y + 0.1];
+    const cutter: Cutter = { ...lessOf([[-1, 0, -(X + R / 2)]]), slices: (x, y, r, inner) => (asked.push([x, y, r, inner]), [given.slice()]) };
+    const got = cutParts(cutter, 0.01, 'disc', X, Y, R, R, 0)!;
+    expect(asked).toEqual([[X, Y, R, 0]]);
+    expect(got.map((q) => q.shape).sort()).toEqual(['box', 'sector']);
+    const box = got.find((q) => q.shape === 'box')!;
+    expect([box.x, box.y]).toEqual([expect.closeTo(X - 0.05, 12), expect.closeTo(Y, 12)]);
+  });
+});
