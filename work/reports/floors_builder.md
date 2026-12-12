@@ -2,6 +2,20 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 7:13 PM MT: LOT JX PART 1, ROW O2869: THE PACK READ, ONE PIECE OVER BY ONE PX, A RED LAID FIRST
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE WORDS (the keeper, 7:06 PM MT, LOT JX part 1): "settle by a measure whether it is the slab's own cut; a fault gets the failing test first, then the cure, one head over main inside your own files; no fault gets one line with the measure." The row stood open because "the pack the row names is NOT READ".
+- WHAT STOOD: the fault was the cut's (pieces.py's knife at a parted joint), red 5fbfda3d2a0d31cda472b0a039482dab47a3f147, cure 2cc0d6286631df5a98bb2984f1779e8c3dc0e9c8, both UNDER main c8fa7029d88c70e47457b27133c6221084672c38 (`git merge-base --is-ancestor`, exit 0 each, in my own store). MEASURED 7:07 PM MT, alone, niced: `tests/world/floors/paving-cut-end.test.ts` 2 passed, 0 failed, 0 skipped (the pieces' files; my tree's are main's by `git diff --quiet c8fa7029 HEAD`).
+- THE PACK READ, MEASURED on main's own committed pack (`public/assets/la1`, equal to c8fa7029's by `git diff --quiet`, clean by `git status --no-renames`): its `pack.json` names the sha256 of 47 files of the paving under assets-src/floor-la1 (35 pieces among them); 47 of 47 equal the files of the tree. Main's pack IS cut from the cured pieces.
+- THE FAULT LEFT, MEASURED by a new test (`tests/world/floors/paving-cut-end-pack.test.ts`, the same rule read on the px of the pack as it ships; 7:11 PM MT, alone, niced: 1 passed, 1 FAILED): of 35 pieces 34 end no straighter than their group in the pack; `paving_c_p3` shows an upright end of 3 px where its group's longest is 2.
+- WHY (read, the lines named): the cure lays paint that touches a neighbour's top "at half" (pieces.py l.88, l.167 to 168: 126 of 255 in the file, a hair under the test's half line); the packer's `cleanAlpha` (pipeline/art/lib/image.mjs l.15 to 23, not my file) stretches alpha and makes it 130, over the line. My cure of Dec 10 held its test at the threshold; my fault. STATED by a probe of mine (/tmp/jx_sweep.py, no test holds it): with the line a hair lower the pieces' own files show the same end.
+- THE CURE I PICK, NOT LAID: that paint lies at the fade's own last step (one part in FADE_PX and one) in place of half; pieces.py alone, the pieces cut again by code, no take. It moves picture files and the lays kept from them, and main's pack must be cut again by the sheets' builder: asked of the lead in one line before a picture moves.
+- tsc --noEmit: exit 0, alone, 7:12 to 7:13 PM MT. No whole list, no build.
+- MANIFEST: src/data/MANIFEST.json does not move. No stored ride moves (a test file alone).
+- DISK: 2,086 MB free at 7:12 PM MT.
+
 ## Dec 11, 2026, 7:05 PM MT: LOT IL DONE: 125 FILES RUN ALONE ON c8fa7029 (3,416 PASSED, 0 FAILED, 48 SKIPPED), 45 ROWS JUDGED, ONE FILE SENT TO THE KEEPER; THE PROBER'S LOOK: MY CLONE IS SHALLOW; THE REPORT ALONE MOVES
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
