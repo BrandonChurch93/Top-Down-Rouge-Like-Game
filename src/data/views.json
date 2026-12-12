@@ -14420,6 +14420,24 @@
       "unit": "",
       "value": 3
     },
+    "sound_music_drop_dB": {
+      "raw": "the music drops 6 dB under a warning and the level-up hand",
+      "readFromProse": true,
+      "unit": "",
+      "value": 6
+    },
+    "sound_music_drop_recover_s": {
+      "raw": "with one second to recover",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
+    },
+    "sound_music_pause_drop_dB": {
+      "raw": "The drop is 6 dB, the value under the level-up hand",
+      "readFromProse": true,
+      "unit": "",
+      "value": 6
+    },
     "sound_same_enemy_family_voices_max": {
       "raw": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound",
       "readFromProse": true,
@@ -14443,6 +14461,24 @@
       "readFromProse": true,
       "unit": "ms",
       "value": 80
+    },
+    "sound_varied_loudness_dB": {
+      "raw": "and within about 2 dB of loudness",
+      "readFromProse": true,
+      "unit": "",
+      "value": 2
+    },
+    "sound_varied_rate_max": {
+      "raw": "play at a random rate between 0.94 and 1.06",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1.06
+    },
+    "sound_varied_rate_min": {
+      "raw": "play at a random rate between 0.94 and 1.06",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.94
     },
     "stampede_lane_wide_L": {
       "raw": "Fodder or Light, lane 2 L wide",

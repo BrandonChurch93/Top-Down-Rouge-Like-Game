@@ -19,8 +19,21 @@ const prose = views.prose as unknown as Record<string, { raw: string; unit: stri
 const prov = (viewsProvenance as unknown as { prose: { values: Record<string, { file: string; line: number; words: string; how: string } | undefined> } }).prose.values;
 // the file of the sound's plan, as the where file names it: the one plan file of the folder whose name says sound
 const rows = read(WHERE).filter((l) => l !== '').slice(1).map((l) => l.split('\t'));
-const soundRows = rows.filter((r) => /^sound\.md$/i.test(r[1]!));
-const names = soundRows.flatMap((r) => r[0]!.split(',').map((n) => n.trim()));
+const namesOf = (r: string[]): string[] => r[0]!.split(',').map((n) => n.trim());
+const lineOf = (n: string): string => read(prov[n]!.file)[prov[n]!.line - 1]!;
+const headingAbove = (n: string): string => {
+  const text = read(prov[n]!.file);
+  for (let i = prov[n]!.line - 1; i >= 0; i--) if (/^#{1,6} /.test(text[i]!)) return text[i]!;
+  return '';
+};
+// The rows of this file: of the where file's rows that read the sound file, those whose line of the plan stands
+// under the heading of the part on how many sounds play at once, and those whose line is no line of a list (the
+// row of the sound list). The sound file's rows of its other parts (the takes, the music) are held by
+// ./sound-typed-numbers.test.ts. A row whose value the data does not hold stays, so that it fails below.
+const PART = /how many sounds play at once/i;
+const soundRows = rows.filter((r) => /^sound\.md$/i.test(r[1]!))
+  .filter((r) => !prov[namesOf(r)[0]!] || !/^- /.test(lineOf(namesOf(r)[0]!)) || PART.test(headingAbove(namesOf(r)[0]!)));
+const names = soundRows.flatMap(namesOf);
 // the numbers English writes as words, as the plan does ("about ten a second"): a word's number is its place in the row, counted from one
 const WORDS = 'one two three four five six seven eight nine ten eleven twelve'.split(' ');
 const numbersOf = (text: string): number[] => [
@@ -71,11 +84,6 @@ describe('how many sounds play at once: the numbers of the sound file\'s rules a
   it('reads the rules of the part on how many sounds play at once from lines the plan marks a proposal, all under one heading', () => {
     const listed = names.filter((n) => /^- /.test(read(prov[n]!.file)[prov[n]!.line - 1]!));
     expect(listed.length).toBeGreaterThan(0);
-    const headingAbove = (n: string): string => {
-      const text = read(prov[n]!.file);
-      for (let i = prov[n]!.line - 1; i >= 0; i--) if (/^#{1,6} /.test(text[i]!)) return text[i]!;
-      return '';
-    };
     const headings = [...new Set(listed.map(headingAbove))];
     expect(headings, 'the heading above each list line').toHaveLength(1);
     expect(headings[0]).not.toBe('');

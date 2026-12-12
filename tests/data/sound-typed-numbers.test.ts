@@ -8,6 +8,9 @@
 // NOT HELD, each said: WHICH sounds are varied ("hits, shots and footfalls": the list has no column for it; a pick
 // for the lead); "and further under the chest" and the dulling on Pause (the plan gives no number); the pitch steps
 // of chained pickups and a family's pitch by body size (not asked).
+//
+// THE UNIT: the reader of the plan's words knows no dB, so `views.prose[name].unit` is empty for the three drops and
+// moves; the unit stands in the name and in the plan's words, and is held here by the words.
 import { describe, expect, it } from 'vitest';
 import { proseNumber, views } from '../../src/data/index';
 import type { ProseValueName } from '../../src/data/index';
@@ -58,14 +61,14 @@ describe('the numbers of the sound\'s mix the plan writes only in its words (Q7 
     expect(p.line).toBe(provenance[RATE_MIN]!.line);
     expect(p.words).toMatch(/of loudness/);
     expect(numbersOf(p.words)).toEqual([proseNumber(LOUDNESS)]);
-    expect(views.prose[LOUDNESS].unit).toBe('dB');
+    expect(p.words).toContain(`${proseNumber(LOUDNESS)} dB`);
   }, READS_MADE_DATA_MS);
 
   it('gives the drop of the music under a warning and the level-up hand, in dB, and the time it takes to come back, from one line', () => {
     const drop = provenance[DROP]!, back = provenance[RECOVER]!;
     expect(drop.words).toMatch(/under a warning and the level-up hand/);
     expect(numbersOf(drop.words)).toEqual([proseNumber(DROP)]);
-    expect(views.prose[DROP].unit).toBe('dB');
+    expect(drop.words).toContain(`${proseNumber(DROP)} dB`);
     expect(back.line).toBe(drop.line);
     expect(back.words).toMatch(/second to recover/);
   }, READS_MADE_DATA_MS);
@@ -75,7 +78,7 @@ describe('the numbers of the sound\'s mix the plan writes only in its words (Q7 
     expect(pause.line).not.toBe(provenance[DROP]!.line);
     expect(pause.words).toMatch(/the value under the level-up hand/);
     expect(numbersOf(pause.words)).toEqual([proseNumber(PAUSE_DROP)]);
-    expect(views.prose[PAUSE_DROP].unit).toBe('dB');
+    expect(pause.words).toContain(`${proseNumber(PAUSE_DROP)} dB`);
     expect(pause.agreesWith).toBe(DROP);
     expect(proseNumber(PAUSE_DROP)).toBe(proseNumber(DROP));
   }, READS_MADE_DATA_MS);

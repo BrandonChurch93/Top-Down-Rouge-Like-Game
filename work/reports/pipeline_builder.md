@@ -2,6 +2,30 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Q7 BUILT: six numbers of the sound's mix, read from the plan's words (Dec 12, 2026, 1:38 AM MT, clock read)
+
+Branch `agent/pipeline_builder-q7-sound-values` (the name said to the lead by the prober at 1:27 AM; NOT pushed at this writing: the reads go to the prober first), over 9a5fda18 (O3303): the RED 1c5e4c9e, then this cure. Asked by the core math's builder (his Q7, 1:01 AM; the lead's pb83 (5): "no number is typed in src"). No file of pipeline/lib opened.
+
+THE ROWS: five rows at the end of `pipeline/views.where.tsv`, all of game-plan/SOUND.md, six names:
+- `sound_varied_rate_min`, `sound_varied_rate_max`: "play at a random rate between <n> and <n>" (l.136): 0.94, 1.06.
+- `sound_varied_loudness_dB`: "and within about <n> dB of loudness" (l.136): 2.
+- `sound_music_drop_dB`: "the music drops <n> dB under a warning and the level-up hand" (l.187): 6.
+- `sound_music_drop_recover_s`: "with <w> second to recover" (l.187): 1.
+- `sound_music_pause_drop_dB`: "The drop is <n> dB, the value under the level-up hand" (l.188): 6, `agrees_with` sound_music_drop_dB: the pipeline stops when the two differ.
+Each pattern stands once in the plan's file (counted). The names are mine, taken by the asker (1:09 AM, and again at 1:29 AM with the opening `sound_`).
+
+THE UNIT: the reader of the plan's words knows no dB, so `unit` is empty for all six in the data; the unit stands in the name. Teaching it a unit would be a file of pipeline/lib: not asked, not done. The asker reads the unit from the name's end (his pick).
+
+NOT IN THE DATA, the plan gives no number: "and further under the chest" (l.187); the dulling on Pause (l.188). NOT IN THE DATA, the list has no column: WHICH cues are the "hits, shots and footfalls" of l.136 (MEASURED on game-plan/sound/cues.tsv, 1,356 cues: takes 1 on 932, over 1 on 424, of which 404 one-shots; `takes` and `loop` are in the data for every cue today). The asker takes the column's reading as his own pick inside src/sound, named to the lead.
+
+TESTS: `tests/data/sound-typed-numbers.test.ts` (new; 5 failed of 5 at the red, 5 of 5 now; at the cure its three lines on the unit were changed to hold the plan's words, since the data holds no dB). `tests/data/sound-voice-budget.test.ts` MENDED: it took every row of the where file that reads the sound file for a rule of the part on how many sounds play at once (2 failed of 3 with the new rows); it now takes the rows whose line stands under that part's heading and the rows whose line is no list line. 3 of 3.
+
+MEASURED on this tree (one seat, sparse, no pictures): `node pipeline/data.mjs --check` exit 0; node tests 501 of 501 on the worktree (491 committed); tsc --noEmit exit 0; vitest tests/data tests/sound: 176 files, 1,392 tests, 1 failed: `tests/sound/plan-budget.test.ts` 1 of 7 (l.99 to l.107: every value whose name begins `sound_` is read by the budget or named as waiting; the six are in neither). That file and src/sound/budget.ts are the core math's builder's; he keeps the opening and takes this red as the one he writes his cure to (his mail of 1:29 AM). Data set sha256 begins 5ab7310e.
+
+NOT RUN: the whole list; tests/lands; tests/world; the kit's checks. The stored rides are not answered here: the MANIFEST is made anew at the landing. This head and the stack of O3296 both move views.json and the MANIFEST: made anew, never chosen by hand.
+
+UNDO: take the five rows out of `pipeline/views.where.tsv`, run `node pipeline/data.mjs`; or revert this commit and its red.
+
 ## O3303: three numbers of the weapons the plan writes only in its words (Dec 12, 2026, 12:36 AM MT, clock read)
 
 Branch `agent/pipeline_builder-o3303-weapon-keys`, over main e6621f0f, laid by the switch road (6 blobs proven, no fetch, no merge). The keeper's row of 11:56 PM.

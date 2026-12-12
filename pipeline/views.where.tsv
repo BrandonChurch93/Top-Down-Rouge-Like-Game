@@ -151,3 +151,8 @@ titan.quake_gaps, titan.quake_gap_deg	boss-cards/LA8-dawnreach-terrace.md	`break
 w_bulwark_bleed_stacks_per_hit_evolved	BALANCE-weapons.md	Evolved Bleed: <n> stack per wave hit.	
 w_glaive_chill_from_rank, w_glaive_chill_stacks	BALANCE-weapons.md	Chill from rank <n>: <n> stack per hit.	
 starter_weapon_rank	GAME-PLAN-systems.md	with the starter weapon at rank <n>.	
+sound_varied_rate_min, sound_varied_rate_max	SOUND.md	play at a random rate between <n> and <n>	
+sound_varied_loudness_dB	SOUND.md	and within about <n> dB of loudness	
+sound_music_drop_dB	SOUND.md	the music drops <n> dB under a warning and the level-up hand	
+sound_music_drop_recover_s	SOUND.md	with <w> second to recover	
+sound_music_pause_drop_dB	SOUND.md	The drop is <n> dB, the value under the level-up hand	sound_music_drop_dB

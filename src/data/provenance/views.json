@@ -19675,6 +19675,25 @@
         "line": 170,
         "words": "About three mount effects sound at once"
       },
+      "sound_music_drop_dB": {
+        "file": "game-plan/SOUND.md",
+        "how": "the plan's words \"the music drops <n> dB under a warning and the level-up hand\" (pipeline/views.where.tsv line 156)",
+        "line": 187,
+        "words": "the music drops 6 dB under a warning and the level-up hand"
+      },
+      "sound_music_drop_recover_s": {
+        "file": "game-plan/SOUND.md",
+        "how": "the plan's words \"with <w> second to recover\" (pipeline/views.where.tsv line 157)",
+        "line": 187,
+        "words": "with one second to recover"
+      },
+      "sound_music_pause_drop_dB": {
+        "agreesWith": "sound_music_drop_dB",
+        "file": "game-plan/SOUND.md",
+        "how": "the plan's words \"The drop is <n> dB, the value under the level-up hand\" (pipeline/views.where.tsv line 158)",
+        "line": 188,
+        "words": "The drop is 6 dB, the value under the level-up hand"
+      },
       "sound_same_enemy_family_voices_max": {
         "file": "game-plan/SOUND.md",
         "how": "number 2 of 3 of the plan's words \"of the same sound at once, at most <n> for a weapon, <n> for an enemy family, <n> for an interface sound\" (pipeline/views.where.tsv line 133)",
@@ -19698,6 +19717,24 @@
         "how": "the plan's words \"the sounds of the Moments skipped fade out in about <n> ms and are not cut\" (pipeline/views.where.tsv line 139)",
         "line": 1543,
         "words": "the sounds of the Moments skipped fade out in about 80 ms and are not cut"
+      },
+      "sound_varied_loudness_dB": {
+        "file": "game-plan/SOUND.md",
+        "how": "the plan's words \"and within about <n> dB of loudness\" (pipeline/views.where.tsv line 155)",
+        "line": 136,
+        "words": "and within about 2 dB of loudness"
+      },
+      "sound_varied_rate_max": {
+        "file": "game-plan/SOUND.md",
+        "how": "number 2 of 2 of the plan's words \"play at a random rate between <n> and <n>\" (pipeline/views.where.tsv line 154)",
+        "line": 136,
+        "words": "play at a random rate between 0.94 and 1.06"
+      },
+      "sound_varied_rate_min": {
+        "file": "game-plan/SOUND.md",
+        "how": "number 1 of 2 of the plan's words \"play at a random rate between <n> and <n>\" (pipeline/views.where.tsv line 154)",
+        "line": 136,
+        "words": "play at a random rate between 0.94 and 1.06"
       },
       "stampede_lane_wide_L": {
         "file": "game-plan/BALANCE.md",
