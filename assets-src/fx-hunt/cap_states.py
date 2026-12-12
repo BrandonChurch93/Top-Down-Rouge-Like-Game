@@ -17,8 +17,11 @@ WHICH MOMENTS (`pick`; none is chosen by the eye). Of a step: no hand of cards o
 lengths inside the view. THE MARK IN A CROWD: the tick on which a mark that stands whole (not yet in its fade:
 hunt.ts, MARK.fadeLast, read by name) with no hazard over its middle has the most bodies within an eighth of
 the view's height; of equals the first. INSIDE A DANGER MARK (the mark whole; the snare armed and waiting): the
-longest unbroken run of ticks on which one shape's middle lies in one foe's danger mark; its MIDDLE tick and its
-LAST (a tell's paint stands fullest at its end); of equal runs the first.
+unbroken run of ticks on which one shape's middle lies in one foe's danger mark that holds the most ticks alone
+in its zone (see below); its MIDDLE tick and its LAST (a tell's paint stands fullest at its end); of equal runs the first. EVERY MOMENT IS ONE ON WHICH THE SHAPE
+STANDS ALONE IN ITS ZONE: no other shape of the weapon (an arrow, a dive, another snare, a bolt) within CLEAR
+lengths of the zone measured, so that what differs there from the twin is this look's alone; of a stay, the
+tick alone in its zone nearest its middle, and its last such tick.
 THE STILLS, on a clean tree of one commit, by the effects' dev page playing THAT replay as it was recorded
 (src/world/effects/dev/still.mjs --replay <ride> --windows <w> --tick <t> --more <t,...>), into
 <dir>/<word>-<window>-with, and the same with `--muteshapes <weapon>` (the weapon's shapes painted by nothing)
@@ -26,11 +29,13 @@ into <dir>/<word>-<window>-without: the twin of the same ride and tick.
 
 THE SCRIPT STOPS, and no leaf is written, unless ON THE STILLS THEMSELVES AND THEIR OWN RECORDS:
   1. the tree was clean when each set was made and src/ of this tree is that commit's (git);
-  2. each pair is of one replay, window and tick, the twin alone names the muted look, and the knight stands on
-     the still where the scan puts him to within 1.5 px (the page's ride IS the scan's);
-  3. the still with the look and its twin are NOT equal pixel for pixel inside the zone measured.
+  2. each pair is of one replay, window and tick, the twin alone names the muted look, the page draws the view
+     at the scan's own px a length on that tick, and the knight stands where the scan puts him (his ground point
+     to NEAR px where the still's record names it, else his picture to PICTURE px): the page's ride IS the scan's;
+  3. the page drew no kind as a stand-in on either still (its own count: the pack was whole);
+  4. the still with the look and its twin are NOT equal pixel for pixel inside the zone measured.
 THE LOOK IS READ BACK FROM THE DRAWN PICTURE: it is the pixels of the ZONE (a disc about the place the scan states,
-ZONE times the look's drawn radius) in which the still differs from its twin. MEASURED there: its pixels; of
+ZONE times the look's drawn radius: the mark's ring stands at MARK.over of its foe's circle, the trap within its own) in which the still differs from its twin. MEASURED there: its pixels; of
 SECTORS equal slices about the stated place, those that hold one; the greatest and the mean change of a pixel
 (the greatest channel, of 255); the pixels a fresh eye could find (changed by more than SEEN of 255); THE CAP ON
 THE STILL: paint at the cap can move a channel by no more than the cap times its way to black or to white, so
@@ -58,11 +63,14 @@ sys.path.insert(0, str(HERE.parent / 'fx-pyre'))   # last, so `sheet` is fx-pyre
 import sheet as S  # noqa: E402
 import stone_reads_sheet as R  # noqa: E402
 
+CLEAR = 0.0     # PICK, lengths: no other shape of the weapon nearer the zone than this (0: its rules' shape stays out of the zone itself)
 EDGE = 1.5      # PICK, lengths: the shape stands this far inside the view on a moment (the cut is whole)
 CUT = 240       # PICK, px: the cell at the window's own size, about the stated place
-ZONE = 1.6      # PICK: the disc measured, times the look's drawn radius (the ring's whole line and what stands about it)
+ZONE = {'the_wild_hunt': 1.3, 'stormward_snares': 1.15}   # PICK: the disc measured, times the look's drawn radius (the ring's whole line; the trap within its circle)
 SEEN = 12       # PICK, of 255: a pixel a fresh eye could find (the Stormward sheet's own, stormward_sheet.py)
 SECTORS = 36
+NEAR = 0.2      # px: the knight's ground point on the still's record against the scan's
+PICTURE = 9     # px: the knight's picture against the scan's ground point, where the still names the picture alone
 TIMES = 3       # the zone drawn that many times the window's size, not smoothed
 WINDOWS = {'wide': 'the computer', 'phoneUpright': 'the upright phone'}
 LEVELS = {'LA1.2': 'Borderland Keep level 2', 'LA1.5': 'Borderland Keep level 5 (the palest paving)'}
@@ -80,6 +88,18 @@ def mark_picks():
     return over, float(m.group(1)) / float(m.group(2))
 
 
+def gap_to(o, x, y):
+    """The least distance from a point to another shape of the weapon as the rules hold it (a circle, or a capsule by its two ends)."""
+    if o['kind'] == 'capsule':
+        ax, ay, bx, by = o['x0'], o['y0'], o['x1'], o['y1']
+        dx, dy = bx - ax, by - ay
+        q = 0 if dx == 0 and dy == 0 else max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
+        return math.hypot(x - ax - q * dx, y - ay - q * dy) - o['r']
+    if o['kind'] != 'circle':
+        S.die(f'a shape of the kind {o["kind"]}: this script reads circles and capsules alone')
+    return math.hypot(x - o['x'], y - o['y']) - o['r']
+
+
 def pick(paths, out):
     over, fade_share = mark_picks()
     moments = []
@@ -90,7 +110,7 @@ def pick(paths, out):
         for l in s['lines']:
             if l['overlay'] is None and l['phase'] == 'live':
                 steps.setdefault(l['tick'], l)
-        best, stays = None, defaultdict(list)
+        best, stays, clear = None, defaultdict(list), set()
         for t in sorted(steps):
             l = steps[t]
             v = l['view']
@@ -101,8 +121,13 @@ def pick(paths, out):
                     continue
                 if hunt and sh['until'] - t + 1 <= round((sh['until'] - sh['from'] + 1) * fade_share):
                     continue   # in its fade: not the whole mark
-                if hunt and sh['under'] == 0 and (best is None or len(sh['gaps']) > best[0]):
-                    best = (len(sh['gaps']), t, sh['id'])
+                # ALONE IN ITS ZONE: no other shape of the weapon (an arrow, a dive, another snare, a bolt) reaches within CLEAR lengths of the
+                # zone measured, so that what differs there from the twin is this look's alone
+                reach = sh['r'] * (over if hunt else 1) * ZONE[weapon] + CLEAR
+                if all(gap_to(o, sh['x'], sh['y']) > reach for o in l['shapes'] if o['id'] != sh['id']):
+                    clear.add((sh['id'], t))
+                    if hunt and sh['under'] == 0 and (best is None or len(sh['gaps']) > best[0]):
+                        best = (len(sh['gaps']), t, sh['id'])
                 for m in sh['marks']:
                     stays[(sh['id'], m['id'], m['attack'], m['mark'])].append(t)
         runs = []
@@ -115,18 +140,21 @@ def pick(paths, out):
                     runs.append((key, run))
                     run = [t]
             runs.append((key, run))
-        runs.sort(key=lambda kr: (-len(kr[1]), kr[1][0]))
+        runs = [(key, run, [t for t in run if (key[0], t) in clear]) for key, run in runs]
+        runs = [r for r in runs if r[2]]
+        runs.sort(key=lambda kr: (-len(kr[2]), kr[1][0]))
         chosen = []
         if hunt:
             if best is None:
-                S.die(f'{p}: no whole mark with no hazard over it stands inside the view')
+                S.die(f'{p}: no whole mark alone in its zone with no hazard over it stands inside the view')
             chosen.append(('crowd', best[1], best[2], {'bodiesWithinAnEighthOfTheViewsHeight': best[0]}))
         if not runs:
-            S.die(f'{p}: no {"mark" if hunt else "armed snare"} of this ride lies inside a foe\'s danger mark')
-        (sid, did, attack, kind), run = runs[0]
+            S.die(f'{p}: no {"mark" if hunt else "armed snare"} of this ride lies inside a foe\'s danger mark alone in its zone')
+        (sid, did, attack, kind), run, free = runs[0]
         word = 'mark' if hunt else 'snare'
-        for name, t in ((f'{word}-mid', run[len(run) // 2]), (f'{word}-last', run[-1])):
-            chosen.append((name, t, sid, {'dangerMark': {'id': did, 'attack': attack, 'kind': kind}, 'theStay': [run[0], run[-1]], 'ticksOfIt': len(run)}))
+        middle = run[len(run) // 2]
+        for name, t in ((f'{word}-mid', min(free, key=lambda x: (abs(x - middle), x))), (f'{word}-last', free[-1])):
+            chosen.append((name, t, sid, {'dangerMark': {'id': did, 'attack': attack, 'kind': kind}, 'theStay': [run[0], run[-1]], 'ticksOfIt': len(run), 'ticksOfItAloneInItsZone': len(free)}))
         for name, t, sid, more in chosen:
             l = steps[t]
             v = l['view']
@@ -162,6 +190,8 @@ def sheet(a):
             if book is None:
                 S.die(f'{d.name}: no painted still of tick {m["tick"]}')
             fj, st = book
+            if st['counts']['standIns'] != 0:
+                S.die(f'{d.name}, tick {m["tick"]}: the page drew {st["counts"]["standIns"]} kinds as stand-ins: the pack was not whole under it, the still is not the game\'s look')
             if fj.get('replay') != m['replay'] or not str(fj['rideAs'].get(m['window'], '')).startswith('as recorded'):
                 S.die(f'{d.name}: the still is not of the replay {m["replay"]} as it was recorded')
             muted = (st.get('mutedShapes') or {}).get('looks') or []
@@ -177,13 +207,18 @@ def sheet(a):
             S.die(f'tick {m["tick"]}: the page draws {k:.3f} px a L and the scan\'s view says {st["width"] / v["w"]:.3f}')
         place = lambda x, y: ((x - v['x'] + v['w'] / 2) * k, (y - v['y'] + v['h'] / 2) * k)   # noqa: E731
         kx, ky = place(m['knight']['x'], m['knight']['y'])
-        at = st.get('riderAt') or {'px': st['knight'][0]['px'], 'py': st['knight'][0]['py']}
-        # the page names the knight's picture by its own anchor; the scan his ground point: across is the proof
-        if abs(at['px'] - kx) > 1.5:
-            S.die(f'tick {m["tick"]}, {m["window"]}: the knight stands {at["px"]:.1f} px across on the still\'s record and {kx:.1f} by the scan: not one ride')
+        # the page's own record of the ride: where a still names the knight's ground point (`riderAt`, the stills of --more) it is the scan's to
+        # NEAR px; the still of --tick names his PICTURE alone (it leans and bobs about his ground point), held to PICTURE px of the scan's place
+        at = st.get('riderAt')
+        if at is not None:
+            if math.hypot(at['px'] - kx, at['py'] - ky) > NEAR:
+                S.die(f'tick {m["tick"]}, {m["window"]}: the knight stands at {at["px"]:.1f}, {at["py"]:.1f} px by the still\'s record and {kx:.1f}, {ky:.1f} by the scan: not one ride')
+        elif math.hypot(st['knight'][0]['px'] - kx, st['knight'][0]['py'] - ky) > PICTURE:
+            S.die(f'tick {m["tick"]}, {m["window"]}: the knight\'s picture stands {st["knight"][0]["px"]}, {st["knight"][0]["py"]} px and the scan puts him at {kx:.1f}, {ky:.1f}: not one ride')
+        proof = 'the ground point' if at is not None else 'the picture'
         gx, gy = place(m['shape']['x'], m['shape']['y'])
         rad = m['drawnRadiusL'] * k
-        zone = rad * ZONE
+        zone = rad * ZONE[m['weapon']]
         h, w = pics['with'].shape[:2]
         yy, xx = np.mgrid[0:h, 0:w]
         disc = (xx + 0.5 - gx) ** 2 + (yy + 0.5 - gy) ** 2 <= zone ** 2
@@ -208,7 +243,7 @@ def sheet(a):
         diff = np.where(dz[near[1]:near[3], near[0]:near[2], None] > SEEN, 255, np.where(dz[near[1]:near[3], near[0]:near[2], None] > 0, 110, 0)).astype(np.uint8).repeat(3, axis=2)
         shown[key] = (wi, wo, cut, near, diff)
         cells.append({'state': m['state'], 'weapon': m['weapon'], 'level': m['level'], 'window': m['window'], 'tick': m['tick'], 'bodiesNear': m['bodiesNear'], 'dangerMarksOverIt': m['dangerMarksOverIt'],
-                      'statedPlacePx': [round(gx, 1), round(gy, 1)], 'drawnRadiusPx': round(rad, 1), 'zoneRadiusPx': round(zone, 1), 'pxPerL': k,
+                      'oneRideProvedBy': proof, 'statedPlacePx': [round(gx, 1), round(gy, 1)], 'drawnRadiusPx': round(rad, 1), 'zoneRadiusPx': round(zone, 1), 'pxPerL': k,
                       'pxThatDiffer': int(len(xs)), 'pxChangedMoreThanSEEN': int((dz > SEEN).sum()), 'sectorsThatHoldOne': len(seen), 'ofSectors': SECTORS,
                       'greatestChangeOf255': int(dz.max()), 'meanChangeOf255': round(float(dz[dz > 0].mean()), 1), 'pxOverTheCapsBound': int(over_cap.sum()), 'greatestShareOfTheWay': round(share, 3),
                       'boxPx': [box[2] - box[0], box[3] - box[1]], 'offsetFromTheStatedPlacePx': [round((box[0] + box[2]) / 2 - gx, 1), round((box[1] + box[3]) / 2 - gy, 1)],
