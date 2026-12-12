@@ -94,6 +94,8 @@ The order: the keeper, 8:22 PM (HIGH): LOT LE taken whole; O2610, O2612, O2700 m
 
 - 1:24 AM: O2686/O2699, hole.ts group 3 (cutting), MEASURED on 183902fa: new tests/world/marks/hole-cutting.test.ts 6 of 6; the 7 passing copies of cutting (n 1397, 1398, 1399, 1401, 1417, 1418, 1419) each laid on the seat's hole.ts for one run: 7 fail, 0 the same; file put back. With limits and hole-many 3 files 299 of 299 (limits 182); tsc 0. LEFT of hole.ts: 381 not judged, 66 not reached. No look is called finished.
 
+- 1:28 AM: O2686/O2699, hole.ts group 4 (right), MEASURED on 7eb2b1a0: new tests/world/marks/hole-right.test.ts 3 of 3; the 10 passing copies of right (n 394, 395, 397, 399 to 405) each laid on the seat's hole.ts for one run: 10 fail, 0 the same; file put back. With limits and hole-many 3 files 297 of 297 (limits 183); tsc 0. LEFT of hole.ts: 371 not judged, 66 not reached. No look is called finished.
+
 ## MARKS 253, 8:14 PM MT, Dec 11: LOT LE OF THE KEEPER (8:11 PM): MY OWN 55 OPEN ROWS OF REV 306 READ AGAINST MAIN c8fa7029d88c70e47457b27133c6221084672c38. No branch, no build, no src, no test moved. Row by row, each line pushed (mp202, mp203).
 
 The keeper's order, STATED: (1) the seven on nothing first, each DONE (head by full sha, test and count, under main or not) or OPEN and why; (2) the 24 on another owner or the lead: the thing awaited and whether it is under main; (3) the 12 not owed: still so, or a fact that changes it; (4) the 12 on Brandon or the phase: only where the row is wrong as written. "A marked row closes on no reading; propose a close only on a test of main you name by path, and say NOT RUN where you did not run it." The rows as given: /home/user/.perplexity/attachments/e99c26ad87764eb79203749f8798dcf5/LOT-LE-rows.txt.
