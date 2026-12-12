@@ -92,6 +92,7 @@ OUTLINE_GREY = 12  # and its channels stand no farther apart than this
 OUTLINE_PAD = 2    # px the outline is grown by before a line is stopped at it
 CORNER = 0.75      # the corner's cut reaches so much of a length to every side of the corner
 STRIP = 1.15       # and the cut of the strip in motion so much
+OVER_MUST_DIFFER = True   # at a joint over a right angle CURED is not equal to BEFORE on the last still, or no leaf (slit_strip.py reads a joint laid whole, which its cure leaves as it was, and says so itself)
 NEAR = 1.5         # px within which a length listed on two ticks is the same length (the window's picture of the field sways a little from tick to tick: MEASURED on the lists, a length's own px change by up to 0.6)
 
 
@@ -113,7 +114,9 @@ def folder(deg, kind):
 def make_stills(a):
     if a.mute and a.cured:
         S.die('--mute or --cured, not both')
-    out = folder(a.degrees, 'mute' if a.mute else 'cured' if a.cured else '')
+    # `kind`: a set of another name, asked by a script that reads its own three (slit_strip.py)
+    kind = getattr(a, 'kind', None)
+    out = folder(a.degrees, kind or ('mute' if a.mute else 'cured' if a.cured else ''))
     commit = R.git('rev-parse', a.commit).stdout.strip()
     if len(commit) != 40:
         S.die(f'{a.commit}: no commit')
@@ -136,7 +139,7 @@ def make_stills(a):
     if r.returncode != 0:
         S.die(f'still.mjs: exit {r.returncode}: {r.stderr[-400:]}')
     (ROOT / out / 'HEAD.json').write_text(json.dumps({'commit': commit, 'srcOfTheTreeIsTheCommits': True, 'made': R.made_when(commit), 'window': WINDOW, 'starter': STARTER,
-                                                      'veer': {'fromTick': FROM, 'degreesALeg': a.degrees, 'stampsALeg': LEG}, 'theTrailPainted': not a.mute, 'set': 'without' if a.mute else 'cured' if a.cured else 'before', 'ticks': ticks}, indent=1) + '\n')
+                                                      'veer': {'fromTick': FROM, 'degreesALeg': a.degrees, 'stampsALeg': LEG}, 'theTrailPainted': not a.mute, 'set': kind or ('without' if a.mute else 'cured' if a.cured else 'before'), 'ticks': ticks}, indent=1) + '\n')
     print(f'{out}: {len(ticks)} stills of {commit[:8]}, a turn of {a.degrees} degrees, the trail {"muted" if a.mute else "painted"}; {shutil.disk_usage(ROOT).free // (1024 * 1024)} MB free')
 
 
@@ -258,14 +261,19 @@ def read_turn(change, lengths, px_per_l):
             'halfWidthStatedPx': round(after['sizeL'] * px_per_l, 1), '_lengths': (before, after)}
 
 
-def one_angle(deg):
-    pages = {kind: page(deg, kind) for kind in KINDS}
-    heads = {kind: pages[kind][0] for kind in KINDS}
+def commits_rule(deg, heads):
+    """Rule 1 of this script's leaf: BEFORE and WITHOUT of one commit, and from it to CURED's the cure's paths alone move."""
     if heads['before']['commit'] != heads['without']['commit']:
         S.die(f'{deg}: BEFORE and WITHOUT are of two commits')
     moved_paths = R.git('diff', '--name-only', '--no-renames', heads['before']['commit'], heads['cured']['commit']).stdout.split()
     if moved_paths != CURE_PATHS:
         S.die(f'{deg}: from the commit of BEFORE to that of CURED these paths move: {moved_paths}; wanted {CURE_PATHS} alone')
+
+
+def one_angle(deg):
+    pages = {kind: page(deg, kind) for kind in KINDS}
+    heads = {kind: pages[kind][0] for kind in KINDS}
+    commits_rule(deg, heads)
     if R.git('diff', '--quiet', heads['cured']['commit'], '--', 'src').returncode != 0:
         S.die(f'src/ of this tree is not that of {heads["cured"]["commit"][:8]}')
     stills = {kind: pages[kind][2] for kind in KINDS}
@@ -349,7 +357,7 @@ def one_angle(deg):
         beyond[t] = (int((outside > 0).sum()), int(outside.max()))
     whole = (max(0, boxes[last][0] - PAD), max(0, boxes[last][1] - PAD), min(w, boxes[last][2] + PAD), min(h, boxes[last][3] + PAD))
     same = [t for t in ticks if moved_px[t] == 0]
-    if over and moved_px[last] == 0:
+    if OVER_MUST_DIFFER and over and moved_px[last] == 0:
         S.die(f'{deg}: a joint of {turn["turnStatedDeg"]} degrees, and CURED equals BEFORE pixel for pixel on the last still: the cure draws nothing')
     return {'deg': deg, 'heads': heads, 'seed': pages['cured'][1]['seed'], 'pxPerL': stills['cured'][last]['pxPerL'], 'ticks': ticks, 'cut': cut, 'strip': strip, 'whole': whole, 'window': (w, h), 'pics': pics, 'over': over,
             'turn': turn, 'knight': [stills['cured'][last]['knight'][0]['px'], stills['cured'][last]['knight'][0]['py']], 'ticksCuredEqualsBefore': same,
