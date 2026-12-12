@@ -1,0 +1,1179 @@
+{
+ "window": "wide",
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "pageCured": {
+  "commit": "d275e39b3973c81ca42ccfc22d4c8f99764adb4d",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 12, 2026, 5:41 AM MT",
+  "window": "wide",
+  "starter": "fireball",
+  "veer": {
+   "fromTick": 1107,
+   "degreesALeg": 45,
+   "stampsALeg": 2
+  },
+  "theTrailPainted": true,
+  "set": "cured",
+  "ticks": [
+   1137,
+   1140,
+   1143,
+   1146,
+   1149,
+   1152,
+   1155,
+   1158,
+   1161,
+   1164,
+   1167,
+   1170
+  ]
+ },
+ "pageBeforeAndWithout": {
+  "commit": "159788fd72af95056accfdb78301095d6418fb3e",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 12, 2026, 4:44 AM MT",
+  "window": "wide",
+  "starter": "fireball",
+  "veer": {
+   "fromTick": 1107,
+   "degreesALeg": 45,
+   "stampsALeg": 2
+  },
+  "theTrailPainted": true,
+  "ticks": [
+   1137,
+   1140,
+   1143,
+   1146,
+   1149,
+   1152,
+   1155,
+   1158,
+   1161,
+   1164,
+   1167,
+   1170
+  ]
+ },
+ "thePathsThatMoveBetweenTheTwo": [
+  "src/world/effects/mutations.ts",
+  "tests/world/effects/trail-ends.test.ts"
+ ],
+ "made": "Dec 12, 2026, 5:41 AM MT",
+ "seed": 20261202,
+ "pxPerL": 106.66666666666667,
+ "veerFromTickStated": 1107,
+ "stampsALegStated": 2,
+ "ticksOfAStamp": 15,
+ "aPixelIsBareUnderThisChangeOf765": 12,
+ "theBareRunsAreReadToThisShareOfTheLength": 0.8,
+ "aSliceIsReadWhereItsCrestIsThisShareOfTheStrongestChange": 0.45,
+ "angles": [
+  {
+   "degreesSteered": 45,
+   "ticks": [
+    1137,
+    1140,
+    1143,
+    1146,
+    1149,
+    1152,
+    1155,
+    1158,
+    1161,
+    1164,
+    1167,
+    1170
+   ],
+   "theTrailsOwnBoxInTheWindowPx": [
+    408,
+    234,
+    960,
+    591
+   ],
+   "stripCutInTheWindowPxByTick": {
+    "1137": [
+     830,
+     448,
+     1082,
+     700
+    ],
+    "1140": [
+     817,
+     433,
+     1069,
+     685
+    ],
+    "1143": [
+     808,
+     413,
+     1060,
+     665
+    ],
+    "1146": [
+     799,
+     394,
+     1051,
+     646
+    ],
+    "1149": [
+     790,
+     374,
+     1042,
+     626
+    ],
+    "1152": [
+     780,
+     355,
+     1032,
+     607
+    ],
+    "1155": [
+     771,
+     336,
+     1023,
+     588
+    ],
+    "1158": [
+     761,
+     316,
+     1013,
+     568
+    ],
+    "1161": [
+     752,
+     297,
+     1004,
+     549
+    ],
+    "1164": [
+     742,
+     278,
+     994,
+     530
+    ],
+    "1167": [
+     732,
+     259,
+     984,
+     511
+    ],
+    "1170": [
+     734,
+     239,
+     986,
+     491
+    ]
+   },
+   "cornerCutInTheWindowPx": [
+    778,
+    283,
+    942,
+    447
+   ],
+   "knightPlacePxOnTheLastTick": [
+    960,
+    571
+   ],
+   "theTurnReadOnTheLastStill": {
+    "cornerStatedPx": [
+     860.9,
+     365.6
+    ],
+    "turnStatedDeg": 48.7,
+    "turnDrawnDeg": 46.7,
+    "legs": [
+     {
+      "wayStatedDeg": 14.3,
+      "wayDrawnDeg": 16.7,
+      "slicesRead": 88,
+      "drawnMiddleFromTheStatedLinePx": 0.2,
+      "lengthStatedPx": 109.8
+     },
+     {
+      "wayStatedDeg": 63.0,
+      "wayDrawnDeg": 63.4,
+      "slicesRead": 81,
+      "drawnMiddleFromTheStatedLinePx": 0.9,
+      "lengthStatedPx": 106.7
+     }
+    ],
+    "halfWidthStatedPx": 28.0,
+    "overARightAngle": false,
+    "bareRunsAlongTheNewLengthPx": {
+     "before": {
+      "outside": 0,
+      "middle": 0,
+      "inside": 0
+     },
+     "cured": {
+      "outside": 0,
+      "middle": 0,
+      "inside": 0
+     }
+    },
+    "bareRunsAlongTheOlderLengthPx": {
+     "outside": 0,
+     "middle": 0,
+     "inside": 1
+    }
+   },
+   "ticksOnWhichCuredEqualsBeforePixelForPixel": [
+    1137,
+    1140,
+    1143,
+    1146,
+    1149,
+    1152,
+    1155,
+    1158,
+    1161,
+    1164,
+    1167,
+    1170
+   ],
+   "perTick": [
+    {
+     "tick": 1137,
+     "pxOfTheTrailCured": 27678,
+     "pxOfTheTrailBefore": 27678,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      435,
+      444,
+      851,
+      577
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      956.6,
+      574.7
+     ]
+    },
+    {
+     "tick": 1140,
+     "pxOfTheTrailCured": 27922,
+     "pxOfTheTrailBefore": 27922,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      422,
+      427,
+      838,
+      561
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      943.9,
+      559.3
+     ]
+    },
+    {
+     "tick": 1143,
+     "pxOfTheTrailCured": 27175,
+     "pxOfTheTrailBefore": 27175,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      519,
+      410,
+      933,
+      571
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      934.8,
+      539.6
+     ]
+    },
+    {
+     "tick": 1146,
+     "pxOfTheTrailCured": 27121,
+     "pxOfTheTrailBefore": 27121,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      509,
+      390,
+      925,
+      552
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      925.5,
+      520.0
+     ]
+    },
+    {
+     "tick": 1149,
+     "pxOfTheTrailCured": 27547,
+     "pxOfTheTrailBefore": 27547,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      500,
+      371,
+      912,
+      533
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      916.2,
+      500.6
+     ]
+    },
+    {
+     "tick": 1152,
+     "pxOfTheTrailCured": 28660,
+     "pxOfTheTrailBefore": 28660,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      490,
+      352,
+      906,
+      513
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      906.8,
+      481.3
+     ]
+    },
+    {
+     "tick": 1155,
+     "pxOfTheTrailCured": 29347,
+     "pxOfTheTrailBefore": 29347,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      481,
+      333,
+      897,
+      494
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      897.3,
+      462.1
+     ]
+    },
+    {
+     "tick": 1158,
+     "pxOfTheTrailCured": 25858,
+     "pxOfTheTrailBefore": 25858,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      577,
+      325,
+      943,
+      543
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      887.7,
+      442.9
+     ]
+    },
+    {
+     "tick": 1161,
+     "pxOfTheTrailCured": 27123,
+     "pxOfTheTrailBefore": 27123,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      568,
+      306,
+      946,
+      524
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      878.2,
+      423.7
+     ]
+    },
+    {
+     "tick": 1164,
+     "pxOfTheTrailCured": 28158,
+     "pxOfTheTrailBefore": 28158,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      558,
+      287,
+      946,
+      504
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      868.6,
+      404.6
+     ]
+    },
+    {
+     "tick": 1167,
+     "pxOfTheTrailCured": 29631,
+     "pxOfTheTrailBefore": 29631,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      549,
+      268,
+      936,
+      485
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      859.0,
+      385.6
+     ]
+    },
+    {
+     "tick": 1170,
+     "pxOfTheTrailCured": 30014,
+     "pxOfTheTrailBefore": 30014,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      551,
+      248,
+      938,
+      466
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      860.9,
+      365.6
+     ]
+    }
+   ]
+  },
+  {
+   "degreesSteered": 90,
+   "ticks": [
+    1137,
+    1140,
+    1143,
+    1146,
+    1149,
+    1152,
+    1155,
+    1158,
+    1161,
+    1164,
+    1167,
+    1170
+   ],
+   "theTrailsOwnBoxInTheWindowPx": [
+    420,
+    241,
+    1097,
+    591
+   ],
+   "stripCutInTheWindowPxByTick": {
+    "1137": [
+     830,
+     440,
+     1098,
+     708
+    ],
+    "1140": [
+     829,
+     423,
+     1097,
+     691
+    ],
+    "1143": [
+     837,
+     402,
+     1105,
+     670
+    ],
+    "1146": [
+     844,
+     381,
+     1112,
+     649
+    ],
+    "1149": [
+     852,
+     361,
+     1120,
+     629
+    ],
+    "1152": [
+     859,
+     340,
+     1127,
+     608
+    ],
+    "1155": [
+     866,
+     319,
+     1134,
+     587
+    ],
+    "1158": [
+     873,
+     299,
+     1141,
+     567
+    ],
+    "1161": [
+     880,
+     279,
+     1148,
+     547
+    ],
+    "1164": [
+     887,
+     258,
+     1155,
+     526
+    ],
+    "1167": [
+     894,
+     238,
+     1162,
+     506
+    ],
+    "1170": [
+     906,
+     241,
+     1174,
+     509
+    ]
+   },
+   "cornerCutInTheWindowPx": [
+    953,
+    288,
+    1127,
+    462
+   ],
+   "knightPlacePxOnTheLastTick": [
+    969,
+    582
+   ],
+   "theTurnReadOnTheLastStill": {
+    "cornerStatedPx": [
+     1040.4,
+     375.9
+    ],
+    "turnStatedDeg": 94.9,
+    "turnDrawnDeg": 96.5,
+    "legs": [
+     {
+      "wayStatedDeg": 13.6,
+      "wayDrawnDeg": 15.7,
+      "slicesRead": 94,
+      "drawnMiddleFromTheStatedLinePx": 0.4,
+      "lengthStatedPx": 117.0
+     },
+     {
+      "wayStatedDeg": 108.5,
+      "wayDrawnDeg": 112.2,
+      "slicesRead": 64,
+      "drawnMiddleFromTheStatedLinePx": 1.3,
+      "lengthStatedPx": 106.7
+     }
+    ],
+    "halfWidthStatedPx": 28.0,
+    "overARightAngle": true,
+    "bareRunsAlongTheNewLengthPx": {
+     "before": {
+      "outside": 41,
+      "middle": 7,
+      "inside": 10
+     },
+     "cured": {
+      "outside": 12,
+      "middle": 7,
+      "inside": 10
+     }
+    },
+    "bareRunsAlongTheOlderLengthPx": {
+     "outside": 0,
+     "middle": 1,
+     "inside": 0
+    }
+   },
+   "ticksOnWhichCuredEqualsBeforePixelForPixel": [
+    1137,
+    1140,
+    1143,
+    1146,
+    1149,
+    1152,
+    1155
+   ],
+   "perTick": [
+    {
+     "tick": 1137,
+     "pxOfTheTrailCured": 27678,
+     "pxOfTheTrailBefore": 27678,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      435,
+      444,
+      851,
+      577
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      964.2,
+      574.2
+     ]
+    },
+    {
+     "tick": 1140,
+     "pxOfTheTrailCured": 28009,
+     "pxOfTheTrailBefore": 28009,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      434,
+      428,
+      850,
+      560
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      963.1,
+      557.8
+     ]
+    },
+    {
+     "tick": 1143,
+     "pxOfTheTrailCured": 27161,
+     "pxOfTheTrailBefore": 27161,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      548,
+      408,
+      957,
+      569
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      971.2,
+      536.7
+     ]
+    },
+    {
+     "tick": 1146,
+     "pxOfTheTrailCured": 26244,
+     "pxOfTheTrailBefore": 26244,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      555,
+      387,
+      978,
+      548
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      978.9,
+      515.8
+     ]
+    },
+    {
+     "tick": 1149,
+     "pxOfTheTrailCured": 26401,
+     "pxOfTheTrailBefore": 26401,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      562,
+      366,
+      984,
+      522
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      986.4,
+      495.1
+     ]
+    },
+    {
+     "tick": 1152,
+     "pxOfTheTrailCured": 27431,
+     "pxOfTheTrailBefore": 27431,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      570,
+      346,
+      993,
+      496
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      993.6,
+      474.5
+     ]
+    },
+    {
+     "tick": 1155,
+     "pxOfTheTrailCured": 28857,
+     "pxOfTheTrailBefore": 28857,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      577,
+      325,
+      1000,
+      481
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      1000.7,
+      453.9
+     ]
+    },
+    {
+     "tick": 1158,
+     "pxOfTheTrailCured": 25406,
+     "pxOfTheTrailBefore": 24576,
+     "pxCuredDiffersFromBefore": 830,
+     "boxInTheWindowPx": [
+      690,
+      316,
+      1050,
+      537
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      1007.7,
+      433.5
+     ]
+    },
+    {
+     "tick": 1161,
+     "pxOfTheTrailCured": 26948,
+     "pxOfTheTrailBefore": 25534,
+     "pxCuredDiffersFromBefore": 1415,
+     "boxInTheWindowPx": [
+      697,
+      296,
+      1057,
+      508
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      1014.5,
+      413.0
+     ]
+    },
+    {
+     "tick": 1164,
+     "pxOfTheTrailCured": 28167,
+     "pxOfTheTrailBefore": 26702,
+     "pxCuredDiffersFromBefore": 1466,
+     "boxInTheWindowPx": [
+      704,
+      275,
+      1064,
+      496
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      1021.4,
+      392.6
+     ]
+    },
+    {
+     "tick": 1167,
+     "pxOfTheTrailCured": 27979,
+     "pxOfTheTrailBefore": 26518,
+     "pxCuredDiffersFromBefore": 1461,
+     "boxInTheWindowPx": [
+      711,
+      255,
+      1071,
+      455
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      1028.1,
+      372.2
+     ]
+    },
+    {
+     "tick": 1170,
+     "pxOfTheTrailCured": 28589,
+     "pxOfTheTrailBefore": 27115,
+     "pxCuredDiffersFromBefore": 1474,
+     "boxInTheWindowPx": [
+      723,
+      256,
+      1083,
+      473
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      1040.4,
+      375.9
+     ]
+    }
+   ]
+  },
+  {
+   "degreesSteered": 135,
+   "ticks": [
+    1137,
+    1140,
+    1143,
+    1146,
+    1149,
+    1152,
+    1155,
+    1158,
+    1161,
+    1164,
+    1167,
+    1170
+   ],
+   "theTrailsOwnBoxInTheWindowPx": [
+    421,
+    347,
+    1212,
+    619
+   ],
+   "stripCutInTheWindowPxByTick": {
+    "1137": [
+     827,
+     437,
+     1111,
+     721
+    ],
+    "1140": [
+     835,
+     428,
+     1119,
+     712
+    ],
+    "1143": [
+     856,
+     418,
+     1140,
+     702
+    ],
+    "1146": [
+     877,
+     408,
+     1161,
+     692
+    ],
+    "1149": [
+     897,
+     398,
+     1181,
+     682
+    ],
+    "1152": [
+     917,
+     389,
+     1201,
+     673
+    ],
+    "1155": [
+     937,
+     379,
+     1221,
+     663
+    ],
+    "1158": [
+     948,
+     377,
+     1232,
+     661
+    ],
+    "1161": [
+     968,
+     361,
+     1252,
+     645
+    ],
+    "1164": [
+     991,
+     353,
+     1275,
+     637
+    ],
+    "1167": [
+     1011,
+     342,
+     1295,
+     626
+    ],
+    "1170": [
+     1013,
+     354,
+     1297,
+     638
+    ]
+   },
+   "cornerCutInTheWindowPx": [
+    1063,
+    404,
+    1247,
+    588
+   ],
+   "knightPlacePxOnTheLastTick": [
+    961,
+    589
+   ],
+   "theTurnReadOnTheLastStill": {
+    "cornerStatedPx": [
+     1155.7,
+     496.7
+    ],
+    "turnStatedDeg": 138.3,
+    "turnDrawnDeg": 138.8,
+    "legs": [
+     {
+      "wayStatedDeg": 15.0,
+      "wayDrawnDeg": 17.1,
+      "slicesRead": 100,
+      "drawnMiddleFromTheStatedLinePx": 0.4,
+      "lengthStatedPx": 123.9
+     },
+     {
+      "wayStatedDeg": 153.2,
+      "wayDrawnDeg": 155.8,
+      "slicesRead": 41,
+      "drawnMiddleFromTheStatedLinePx": 0.8,
+      "lengthStatedPx": 106.7
+     }
+    ],
+    "halfWidthStatedPx": 28.0,
+    "overARightAngle": true,
+    "bareRunsAlongTheNewLengthPx": {
+     "before": {
+      "outside": 20,
+      "middle": 13,
+      "inside": 26
+     },
+     "cured": {
+      "outside": 3,
+      "middle": 13,
+      "inside": 20
+     }
+    },
+    "bareRunsAlongTheOlderLengthPx": {
+     "outside": 0,
+     "middle": 1,
+     "inside": 0
+    }
+   },
+   "ticksOnWhichCuredEqualsBeforePixelForPixel": [
+    1137,
+    1140,
+    1143,
+    1146,
+    1149,
+    1152,
+    1155
+   ],
+   "perTick": [
+    {
+     "tick": 1137,
+     "pxOfTheTrailCured": 27678,
+     "pxOfTheTrailBefore": 27678,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      435,
+      444,
+      851,
+      577
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      970.0,
+      579.1
+     ]
+    },
+    {
+     "tick": 1140,
+     "pxOfTheTrailCured": 27909,
+     "pxOfTheTrailBefore": 27909,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      443,
+      436,
+      859,
+      568
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      977.7,
+      570.3
+     ]
+    },
+    {
+     "tick": 1143,
+     "pxOfTheTrailCured": 26815,
+     "pxOfTheTrailBefore": 26815,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      571,
+      427,
+      995,
+      591
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      998.9,
+      560.4
+     ]
+    },
+    {
+     "tick": 1146,
+     "pxOfTheTrailCured": 25317,
+     "pxOfTheTrailBefore": 25317,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      590,
+      417,
+      1019,
+      581
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      1019.6,
+      550.6
+     ]
+    },
+    {
+     "tick": 1149,
+     "pxOfTheTrailCured": 23604,
+     "pxOfTheTrailBefore": 23604,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      610,
+      407,
+      1039,
+      571
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      1039.9,
+      540.8
+     ]
+    },
+    {
+     "tick": 1152,
+     "pxOfTheTrailCured": 23159,
+     "pxOfTheTrailBefore": 23159,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      630,
+      397,
+      1059,
+      561
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      1059.8,
+      531.0
+     ]
+    },
+    {
+     "tick": 1155,
+     "pxOfTheTrailCured": 23655,
+     "pxOfTheTrailBefore": 23655,
+     "pxCuredDiffersFromBefore": 0,
+     "boxInTheWindowPx": [
+      650,
+      387,
+      1079,
+      552
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      1079.6,
+      521.3
+     ]
+    },
+    {
+     "tick": 1158,
+     "pxOfTheTrailCured": 18343,
+     "pxOfTheTrailBefore": 16962,
+     "pxCuredDiffersFromBefore": 1383,
+     "boxInTheWindowPx": [
+      766,
+      399,
+      1133,
+      605
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      1090.7,
+      519.5
+     ]
+    },
+    {
+     "tick": 1161,
+     "pxOfTheTrailCured": 21501,
+     "pxOfTheTrailBefore": 19704,
+     "pxCuredDiffersFromBefore": 1799,
+     "boxInTheWindowPx": [
+      787,
+      383,
+      1153,
+      590
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      1110.8,
+      503.8
+     ]
+    },
+    {
+     "tick": 1164,
+     "pxOfTheTrailCured": 24575,
+     "pxOfTheTrailBefore": 22694,
+     "pxCuredDiffersFromBefore": 1881,
+     "boxInTheWindowPx": [
+      809,
+      375,
+      1176,
+      581
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      1133.4,
+      495.2
+     ]
+    },
+    {
+     "tick": 1167,
+     "pxOfTheTrailCured": 27149,
+     "pxOfTheTrailBefore": 25110,
+     "pxCuredDiffersFromBefore": 2039,
+     "boxInTheWindowPx": [
+      831,
+      361,
+      1196,
+      569
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      1153.8,
+      484.1
+     ]
+    },
+    {
+     "tick": 1170,
+     "pxOfTheTrailCured": 26889,
+     "pxOfTheTrailBefore": 24745,
+     "pxCuredDiffersFromBefore": 2144,
+     "boxInTheWindowPx": [
+      833,
+      373,
+      1198,
+      582
+     ],
+     "lengthsLivingStated": 4,
+     "cornerPlaceInTheWindowStatedPx": [
+      1155.7,
+      496.7
+     ]
+    }
+   ]
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The mounts fire trail at sharp turns of 45 90 135 degrees, before the cure, cured and without, in motion, Borderland Keep level 1, the computer, the page of d275e39b - main c8fa7029 - 1818x4845.jpg",
+  "bytes": 2197925
+ },
+ "faults": "VISIBLE SEAM OR EDGE: at 90 and 135, cured, the piece laid again from the corner ends in a hard straight edge against bare ground (the line running down from the corner in the CURED cuts), and a dark line about a pixel wide runs along the corner's long side; at 45 a thin pale line crosses the trail at the joint (as before the cure: that joint is not touched). EMPTY OR UNFINISHED AREA: THE CURE IS PARTIAL. After a turn over a right angle a strip of bare ground still crosses the new length's middle and its inner half where it runs under the old length's faint rim (the bare runs measured above); the outside of the turn is joined at 135 and shorter at 90, not closed. ONE THING READS AS ANOTHER: at 135 the new length doubles back beside the old one and the two read as one broad scorched patch, not as a path that turned; the white-hot middle does not run on through the corner at 90 or 135. FLAT OR PLASTIC MATERIAL: the pieces of the fan show stepped edges at 3 times; at the game's own size I do not see them. MOTION: on stills three ticks apart the corner comes whole on one still (tick 1158) and I see no pop after it; whether it pops or floats at speed is NOT SEEN (no film). NOT MINE and not judged: the rider stands as a pale shape with a white rim on the last stills of 90 and 135 (a body's own state, the bodies' painter's). MY PICK: left as built until the look sample; the gap can be closed only by drawing the whole trail as one layer at the cap (the scene's) or by a new piece cut of the kept picture (the pack's): asked of the lead, not built."
+}

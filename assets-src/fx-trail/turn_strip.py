@@ -1,33 +1,39 @@
 #!/usr/bin/env python3
 """
-THE MOUNT'S FIRE TRAIL AT A SHARP TURN, AS THE GAME DRAWS IT, IN MOTION, WITH IT AND WITHOUT (the keeper's row O2740:
-"THE MOUNT'S FIRE TRAIL UNDER A FIRE STARTER SHOWS FLAT BROWN PATCHES WITH STRAIGHT HARD EDGES AND A NOTCH AT EACH
-TURN"; cured on main and seen on a turn of 10 degrees a length alone: fade_strip.py; "a sharper turn NOT SEEN").
-NOTHING OF THE GAME MOVES HERE: no painter's file, no take. The turn is the dev page's own rider's (dev.ts, `veer`:
-straight legs, each turned so many degrees from the leg before, a new leg every so many stamps of the trail): NOT a
-stored ride, NOT the build, and said so on the leaf.
+THE MOUNT'S FIRE TRAIL AT A SHARP TURN, AS THE GAME DRAWS IT, IN MOTION: BEFORE THE CURE, CURED, AND WITHOUT IT (the
+keeper's row O2740: "THE MOUNT'S FIRE TRAIL UNDER A FIRE STARTER SHOWS FLAT BROWN PATCHES WITH STRAIGHT HARD EDGES AND
+A NOTCH AT EACH TURN"; cured on main and seen on a turn of 10 degrees a length alone: fade_strip.py; "a sharper turn
+NOT SEEN"). FOUND by this script's first stills: at a joint over a right angle the trail was broken.
+The turn is the dev page's own rider's (dev.ts, `veer`: straight legs, each turned so many degrees from the leg
+before, a new leg every so many stamps of the trail): NOT a stored ride, NOT the build, and said so on the leaf.
 
-  python3 assets-src/fx-trail/turn_strip.py stills <degrees> --as <commit> [--mute]
-      one set of stills of the computer's window under out/work/trail-turn/<degrees>[-mute]: the page's rider with a
-      Fire starter on Borderland Keep level 1, veering from tick FROM, a still every STEP ticks from the tick he
+  python3 assets-src/fx-trail/turn_strip.py stills <degrees> --as <commit> [--mute | --cured]
+      one set of stills of the computer's window under out/work/trail-turn/<degrees>[-mute | -cured]: the page's rider
+      with a Fire starter on Borderland Keep level 1, veering from tick FROM, a still every STEP ticks from the tick he
       turns to one step past the tick he turns again; --mute: the same with the trail painted by nothing
-      (--muteshapes mutation_fire). Refuses a tree whose src/ is not the commit's, and under FREE_MB.
+      (--muteshapes mutation_fire); --cured: the set of the cure's commit. Refuses a tree whose src/ is not the
+      commit's, and under FREE_MB.
   python3 assets-src/fx-trail/turn_strip.py sheet --main <sha> [--look] [--faults "..."]
-      the leaf of every angle whose two sets stand.
+      the leaf of every angle whose three sets stand.
 
 THE SCRIPT STOPS, and no leaf is written, unless ON THE STILLS THEMSELVES AND THEIR OWN RECORDS, for each angle:
-  1. both sets are of one commit and src/ of this tree is that commit's (git);
-  2. every still is the file its facts name (sha256), of the computer's window; both sets say the same veer and the
-     angle of their folder; WITHOUT says the trail muted and WITH says nothing muted; tick for tick the knight
-     stands at the same pixel in the two and the bodies are as many (one ride);
-  3. on every tick the two stills are NOT equal pixel for pixel, and every pixel that differs lies inside the cut shown;
-  4. THE TURN IS READ BACK FROM THE DRAWN PICTURE, not from the state: on the last still the trail is what differs
-     from the still without it; the way of each leg is the long axis of its drawn pixels about the leg's middle,
-     and the turn drawn (the angle between the two) stands within TURN_OFF degrees of the angle asked.
-MEASURED beside it on the same still: the band's breadth as drawn in the middle of each leg, and HOW MUCH OF A DISC OF
-THAT BREADTH ABOUT THE CORNER IS PAINTED (a notch is an unpainted bite of that disc; the same disc in the middle
-of a leg is the measure's own control). STATED beside it, from the scene's list in the facts (used to find the corner
-and the legs' middles, never for the proof of the angle): the ends of each length in the window.
+  1. BEFORE and WITHOUT are of one commit, CURED of another; from the one to the other CURE_PATHS move and nothing
+     else (git), and src/ of this tree is the cure's;
+  2. every still is the file its facts name (sha256), of the computer's window; the three sets say the same veer and
+     the angle of their folder; WITHOUT alone says the trail muted; tick for tick the knight stands at the same pixel
+     in the three and the bodies are as many (one ride);
+  3. on every tick CURED and WITHOUT, and BEFORE and WITHOUT, are NOT equal pixel for pixel, in the cuts shown too;
+     every pixel that differs between any two of the three lies inside the trail's own box, and every pixel in
+     which CURED differs from BEFORE inside the cut shown in the strip;
+  4. at a joint over a right angle CURED is NOT equal to BEFORE on the last still; at a joint under one CURED IS equal
+     to BEFORE on every still (the cure moves nothing there), and BEFORE is then not shown;
+  5. THE TURN IS READ BACK FROM THE DRAWN PICTURE, not from the state: the way of each of the two lengths at the
+     corner is the line through its white-hot middle as drawn (`ridge`), and the turn drawn stands within TURN_OFF
+     degrees of the joint the scene lists (which is not the steer asked: the trail is laid behind the rider's middle).
+MEASURED beside it on the same still: how far the drawn middles lie from the lines the scene lists (0 wanted), and
+THE BARE GROUND ALONG THE NEW LENGTH on three lines, before the cure and cured (`bare_runs`; the same lines along the
+older length are the measure's own control). STATED, from the scene's list in the facts (used to find the corner and
+where to look, never for the proof of the angle): the ends of each length in the window and half the trail's width.
 No number of the game is typed here: the ticks, the pad and the times drawn are the sheet's own frame.
 """
 import argparse
@@ -61,8 +67,16 @@ PAD = 14           # px of the still left about the trail's own box in the cut
 TIMES = 3          # the corner's cut drawn so many times its size, not smoothed
 A_ROW = 6          # cells in one row of the strip
 FREE_MB = 1750     # no still job under so much free disk (the prober's line)
-TURN_OFF = 6.0     # degrees the drawn turn may stand from the angle asked
-STRONG = 0.25      # a pixel is the band's where it differs at least so much of the strongest change in the legs' middles
+TURN_OFF = 6.0     # degrees the drawn turn may stand from the joint the scene lists
+KINDS = {'before': '', 'cured': 'cured', 'without': 'mute'}   # the three sets of an angle and the ends of their folders' names
+CURE_PATHS = ['src/world/effects/mutations.ts', 'tests/world/effects/trail-ends.test.ts']   # all that moves from the commit of BEFORE to that of CURED
+RIDGE = 9          # px to either side of a length's stated line in which its white-hot middle is looked for
+CREST = 0.45       # a slice is read where its strongest change is at least so much of the strongest in the still
+BARE = 12          # of 765: a pixel is bare where the still differs by less from the still without the trail
+TO = 0.8           # the bare runs are read from the corner to this share of the new length (its newest end is soft)
+CORNER = 0.75      # the corner's cut reaches so much of a length to every side of the corner
+STRIP = 1.15       # and the cut of the strip in motion so much
+NEAR = 1.5         # px within which a length listed on two ticks is the same length (the window's picture of the field sways a little from tick to tick: MEASURED on the lists, a length's own px change by up to 0.6)
 
 
 def stamp_ticks():
@@ -75,12 +89,15 @@ def stamp_ticks():
     return int(r.stdout.strip())
 
 
-def folder(deg, painted):
-    return Path('out/work') / SCRATCH / (str(deg) + ('' if painted else '-mute'))
+def folder(deg, kind):
+    """`kind`: '' (the trail as the commit of the set draws it), 'mute' (painted by nothing) or 'cured' (the trail of the cure's commit)."""
+    return Path('out/work') / SCRATCH / (str(deg) + ('-' + kind if kind else ''))
 
 
 def make_stills(a):
-    out = folder(a.degrees, not a.mute)
+    if a.mute and a.cured:
+        S.die('--mute or --cured, not both')
+    out = folder(a.degrees, 'mute' if a.mute else 'cured' if a.cured else '')
     commit = R.git('rev-parse', a.commit).stdout.strip()
     if len(commit) != 40:
         S.die(f'{a.commit}: no commit')
@@ -103,12 +120,12 @@ def make_stills(a):
     if r.returncode != 0:
         S.die(f'still.mjs: exit {r.returncode}: {r.stderr[-400:]}')
     (ROOT / out / 'HEAD.json').write_text(json.dumps({'commit': commit, 'srcOfTheTreeIsTheCommits': True, 'made': R.made_when(commit), 'window': WINDOW, 'starter': STARTER,
-                                                      'veer': {'fromTick': FROM, 'degreesALeg': a.degrees, 'stampsALeg': LEG}, 'theTrailPainted': not a.mute, 'ticks': ticks}, indent=1) + '\n')
+                                                      'veer': {'fromTick': FROM, 'degreesALeg': a.degrees, 'stampsALeg': LEG}, 'theTrailPainted': not a.mute, 'set': 'without' if a.mute else 'cured' if a.cured else 'before', 'ticks': ticks}, indent=1) + '\n')
     print(f'{out}: {len(ticks)} stills of {commit[:8]}, a turn of {a.degrees} degrees, the trail {"muted" if a.mute else "painted"}; {shutil.disk_usage(ROOT).free // (1024 * 1024)} MB free')
 
 
-def page(deg, painted):
-    d = ROOT / folder(deg, painted)
+def page(deg, kind):
+    d = ROOT / folder(deg, KINDS[kind])
     h = json.load(open(d / 'HEAD.json'))
     facts = [json.load(open(p)) for p in sorted(d.glob('FACTS-t*.json'))]
     if len(facts) != 1:
@@ -116,69 +133,111 @@ def page(deg, painted):
     return h, facts[0], {s['tick']: s for s in facts[0]['stills'] if s['mode'] == 'painted'}
 
 
-def axis(xs, ys):
-    """The long axis of a cloud of pixels: its middle and its way as a unit vector."""
-    mx, my = xs.mean(), ys.mean()
-    c = np.cov(np.vstack([xs - mx, ys - my]))
-    w, v = np.linalg.eigh(c)
-    return (mx, my), v[:, int(np.argmax(w))]
+def frame_of(s):
+    """A length's own frame, STATED (the scene's list): its start, its unit way, the unit line across it, how long it is."""
+    long = math.hypot(s['p2x'] - s['px'], s['p2y'] - s['py'])
+    ux, uy = (s['p2x'] - s['px']) / long, (s['p2y'] - s['py']) / long
+    return (s['px'], s['py']), (ux, uy), (-uy, ux), long
 
 
-def read_turn(strong, lengths):
-    """The turn as drawn, read on the pixels of the band (`strong`, a mask): the corner is where the scene says the sharpest
-    joint of its lengths (STATED: it only finds where to look); the way of each leg is the long axis of the band's drawn
-    pixels about the leg's middle; the breadth is twice the farthest of those pixels from that axis, by their 98th in a hundred."""
+def ridge(change, s):
+    """The way of a length AS DRAWN: the trail's white-hot middle is its strongest change; in every slice across the
+    length's stated line (which only says where to look, RIDGE px to either side) the middle of that crest is taken, and
+    the line through those middles is the drawn way (the median slope of every two of them, eight slices apart or more).
+    Returns the way in degrees, the slices read, and how far the drawn middle lies from the stated line (median, px)."""
+    (ax, ay), (ux, uy), (nx, ny), long = frame_of(s)
+    top = change.max()
+    pts = []
+    for i in np.arange(0.1 * long, 0.9 * long, 1.0):
+        vals = []
+        for j in range(-RIDGE, RIDGE + 1):
+            xi, yi = int(round(ax + ux * i + nx * j)), int(round(ay + uy * i + ny * j))
+            vals.append(change[yi - 1:yi + 2, xi - 1:xi + 2].mean())
+        vals = np.array(vals)
+        if vals.max() >= CREST * top:
+            w = np.clip(vals - 0.7 * vals.max(), 0, None)
+            pts.append((i, float((w * np.arange(-RIDGE, RIDGE + 1)).sum() / w.sum())))
+    if len(pts) < 12:
+        S.die(f'the white-hot middle of a length is read in {len(pts)} slices: too few for its way')
+    slopes = [(pts[b][1] - pts[a][1]) / (pts[b][0] - pts[a][0]) for a in range(len(pts)) for b in range(a + 8, len(pts))]
+    return math.degrees(math.atan2(uy, ux)) + math.degrees(math.atan(float(np.median(slopes)))), len(pts), float(np.median([p[1] for p in pts]))
+
+
+def bare_runs(change, s, other, half):
+    """The longest run of bare pixels (the still differs from the still without the trail by under BARE) along three lines
+    of a length, from its start to TO of its length: its middle, and half way to its edge on the outside of the turn and
+    on the inside (`other`: the length it is joined to at its start; `half`: half the trail's width, STATED)."""
+    (ax, ay), (ux, uy), (nx, ny), long = frame_of(s)
+    (ox, oy), _, _, _ = frame_of(other)
+    # the far end of the length it is joined to lies on the inside of the turn
+    inside = 1 if (ox - ax) * nx + (oy - ay) * ny > 0 else -1
+    out = {}
+    for name, off in (('outside', -inside * half / 2), ('middle', 0.0), ('inside', inside * half / 2)):
+        best = run = 0
+        for i in range(int(TO * long)):
+            if change[int(round(ay + uy * i + ny * off)), int(round(ax + ux * i + nx * off))] < BARE:
+                run += 1
+                best = max(best, run)
+            else:
+                run = 0
+        out[name] = best
+    return out
+
+
+def living(still):
+    return [s for s in still['shapes'] if s['look'] == LOOK and 'endAt' not in s]
+
+
+def moved_by(here, there, where):
+    """How far the window's picture of the field has moved from one tick's list of lengths to another's (px, STATED): the
+    one shift by which the most lengths of `here` lie, both ends, within NEAR px of a length of `there`. Stops where no
+    length does."""
+    best = (0, None)
+    for a in here:
+        for b in there:
+            dx, dy = b['px'] - a['px'], b['py'] - a['py']
+            n = sum(1 for p in here if any(abs(p['px'] + dx - q['px']) < NEAR and abs(p['py'] + dy - q['py']) < NEAR and abs(p['p2x'] + dx - q['p2x']) < NEAR and abs(p['p2y'] + dy - q['p2y']) < NEAR for q in there))
+            if n > best[0]:
+                best = (n, (dx, dy))
+    if best[0] < 1:
+        S.die(f'{where}: no length is listed on both ticks: the window\'s move is not read')
+    return best[1]
+
+
+def read_turn(change, lengths, px_per_l):
+    """The turn as drawn. The corner is where the scene says the sharpest joint of its lengths (STATED: it only finds where
+    to look); the two ways are read on the drawn picture (`ridge`)."""
     ways = [math.atan2(s['p2y'] - s['py'], s['p2x'] - s['px']) for s in lengths]
     joints = [abs((ways[i + 1] - ways[i] + math.pi) % (2 * math.pi) - math.pi) for i in range(len(ways) - 1)]
     k = int(np.argmax(joints))
     before, after = lengths[k], lengths[k + 1]
-    corner = ((before['p2x'] + after['px']) / 2, (before['p2y'] + after['py']) / 2)
-    ys, xs = np.nonzero(strong)
-    out = {'cornerStatedPx': [round(c, 1) for c in corner], 'turnStatedDeg': round(math.degrees(joints[k]), 1), 'legs': []}
-    for s in (before, after):
-        mid = ((s['px'] + s['p2x']) / 2, (s['py'] + s['p2y']) / 2)
-        long = math.hypot(s['p2x'] - s['px'], s['p2y'] - s['py'])
-        near = (xs - mid[0]) ** 2 + (ys - mid[1]) ** 2 <= (long * 0.3) ** 2
-        if near.sum() < 50:
-            S.die('too few of the band\'s pixels about a leg\'s middle to read its way')
-        (mx, my), v = axis(xs[near].astype(float), ys[near].astype(float))
-        st = (math.cos(math.atan2(s['p2y'] - s['py'], s['p2x'] - s['px'])), math.sin(math.atan2(s['p2y'] - s['py'], s['p2x'] - s['px'])))
-        if v[0] * st[0] + v[1] * st[1] < 0:
-            v = -v   # an axis has no sense: his is taken (the way he rode), the line itself is the picture's
-        across = np.abs((xs[near] - mx) * -v[1] + (ys[near] - my) * v[0])
-        out['legs'].append({'middleStatedPx': [round(m, 1) for m in mid], 'middleDrawnPx': [round(float(mx), 1), round(float(my), 1)], 'wayDrawnDeg': round(math.degrees(math.atan2(v[1], v[0])), 1),
-                            'lengthStatedPx': round(long, 1), 'breadthDrawnPx': round(2 * float(np.percentile(across, 98)), 1), '_v': v, '_mid': (float(mx), float(my))})
-    a, b = out['legs'][0]['_v'], out['legs'][1]['_v']
-    out['turnDrawnDeg'] = round(math.degrees(math.acos(max(-1.0, min(1.0, float(a[0] * b[0] + a[1] * b[1]))))), 1)
-    r = min(leg['breadthDrawnPx'] for leg in out['legs']) / 2
-    out['discRadiusPx'] = round(r, 1)
-
-    def painted(cx, cy):
-        yy, xx = np.ogrid[:strong.shape[0], :strong.shape[1]]
-        disc = (xx - cx) ** 2 + (yy - cy) ** 2 <= r * r
-        return round(float(strong[disc].mean()), 3)
-
-    out['discAboutTheCornerPainted'] = painted(*corner)
-    out['discInALegsMiddlePainted'] = [painted(*leg['_mid']) for leg in out['legs']]
-    for leg in out['legs']:
-        del leg['_v'], leg['_mid']
-    return out
+    read = [ridge(change, s) for s in (before, after)]
+    return {'cornerStatedPx': [round((before['p2x'] + after['px']) / 2, 1), round((before['p2y'] + after['py']) / 2, 1)], 'turnStatedDeg': round(math.degrees(joints[k]), 1),
+            'turnDrawnDeg': round(abs((read[1][0] - read[0][0] + 180) % 360 - 180), 1),
+            'legs': [{'wayStatedDeg': round(math.degrees(w), 1), 'wayDrawnDeg': round(r[0], 1), 'slicesRead': r[1], 'drawnMiddleFromTheStatedLinePx': round(r[2], 1),
+                      'lengthStatedPx': round(frame_of(s)[3], 1)} for s, w, r in zip((before, after), (ways[k], ways[k + 1]), read)],
+            'halfWidthStatedPx': round(after['sizeL'] * px_per_l, 1), '_lengths': (before, after)}
 
 
 def one_angle(deg):
-    hg, jg, sg = page(deg, True)
-    hn, jn, sn = page(deg, False)
-    if hg['commit'] != hn['commit']:
-        S.die(f'{deg}: the two sets are of two commits')
-    if R.git('diff', '--quiet', hg['commit'], '--', 'src').returncode != 0:
-        S.die(f'src/ of this tree is not that of {hg["commit"][:8]}')
-    if sorted(sg) != sorted(sn) or sorted(sg) != hg['ticks'] or jg['seed'] != jn['seed'] or jg['replay'] is not None or jn['replay'] is not None:
-        S.die(f'{deg}: the two sets are not the same ticks of the page\'s own ride of one seed')
-    ticks = sorted(sg)
-    pics, differs = {}, {}
+    pages = {kind: page(deg, kind) for kind in KINDS}
+    heads = {kind: pages[kind][0] for kind in KINDS}
+    if heads['before']['commit'] != heads['without']['commit']:
+        S.die(f'{deg}: BEFORE and WITHOUT are of two commits')
+    moved_paths = R.git('diff', '--name-only', '--no-renames', heads['before']['commit'], heads['cured']['commit']).stdout.split()
+    if moved_paths != CURE_PATHS:
+        S.die(f'{deg}: from the commit of BEFORE to that of CURED these paths move: {moved_paths}; wanted {CURE_PATHS} alone')
+    if R.git('diff', '--quiet', heads['cured']['commit'], '--', 'src').returncode != 0:
+        S.die(f'src/ of this tree is not that of {heads["cured"]["commit"][:8]}')
+    stills = {kind: pages[kind][2] for kind in KINDS}
+    ticks = sorted(stills['cured'])
+    for kind in KINDS:
+        if sorted(stills[kind]) != ticks or ticks != heads[kind]['ticks'] or pages[kind][1]['seed'] != pages['cured'][1]['seed'] or pages[kind][1]['replay'] is not None:
+            S.die(f'{deg}: the three sets are not the same ticks of the page\'s own ride of one seed')
+    pics, change, trail_px, moved_px = {}, {}, {}, {}
     for t in ticks:
-        g, n = sg[t], sn[t]
-        for f in (g, n):
+        three = {kind: stills[kind][t] for kind in KINDS}
+        for kind, f in three.items():
             path = ROOT / f['file']
             if hashlib.sha256(path.read_bytes()).hexdigest() != f['sha256']:
                 S.die(f'{path} is not the file its facts name')
@@ -187,106 +246,155 @@ def one_angle(deg):
             v = f.get('veer') or {}
             if (v.get('fromTick'), v.get('degreesALeg'), v.get('stampsALeg')) != (FROM, deg, LEG):
                 S.die(f'{path}: its facts do not say the veer of {deg} degrees from tick {FROM}')
-        if 'mutedShapes' in g or LOOK not in json.dumps(n.get('mutedShapes', {})):
-            S.die(f'{deg}, tick {t}: WITH names a muted shape, or WITHOUT does not name the trail muted')
-        if json.dumps(g['knight'], sort_keys=True) != json.dumps(n['knight'], sort_keys=True) or g['bodies'] != n['bodies'] or g['pxPerL'] != n['pxPerL']:
-            S.die(f'{deg}, tick {t}: the knight or the bodies do not stand alike in the two: not one ride')
-        pics[t] = tuple(np.asarray(Image.open(ROOT / f['file']).convert('RGB')).astype(np.int16) for f in (g, n))
-        differs[t] = np.abs(pics[t][0] - pics[t][1]).sum(axis=2)
-        if not differs[t].any():
-            S.die(f'{deg}, tick {t}: the two stills are equal pixel for pixel: no trail is drawn')
-    h, w = pics[ticks[0]][0].shape[:2]
+            if (kind == 'without') != (LOOK in json.dumps(f.get('mutedShapes', {}))) or (kind != 'without' and 'mutedShapes' in f):
+                S.die(f'{deg}, tick {t}, {kind}: WITHOUT alone names the trail muted')
+            if json.dumps(f['knight'], sort_keys=True) != json.dumps(three['cured']['knight'], sort_keys=True) or f['bodies'] != three['cured']['bodies'] or f['pxPerL'] != three['cured']['pxPerL']:
+                S.die(f'{deg}, tick {t}: the knight or the bodies do not stand alike in the three: not one ride')
+        pics[t] = {kind: np.asarray(Image.open(ROOT / three[kind]['file']).convert('RGB')).astype(np.int16) for kind in KINDS}
+        change[t] = {kind: np.abs(pics[t][kind] - pics[t]['without']).sum(axis=2) for kind in ('before', 'cured')}
+        for kind in ('before', 'cured'):
+            if not change[t][kind].any():
+                S.die(f'{deg}, tick {t}: {kind} and WITHOUT are equal pixel for pixel: no trail is drawn')
+        trail_px[t] = {kind: int((change[t][kind] > 0).sum()) for kind in ('before', 'cured')}
+        moved_px[t] = int((np.abs(pics[t]['cured'] - pics[t]['before']).sum(axis=2) > 0).sum())
+    h, w = pics[ticks[0]]['cured'].shape[:2]
     boxes = {}
     for t in ticks:
-        ys, xs = np.nonzero(differs[t])
+        ys, xs = np.nonzero(change[t]['before'] + change[t]['cured'])
         boxes[t] = [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
     cut = (max(0, min(b[0] for b in boxes.values()) - PAD), max(0, min(b[1] for b in boxes.values()) - PAD), min(w, max(b[2] for b in boxes.values()) + PAD), min(h, max(b[3] for b in boxes.values()) + PAD))
     for t in ticks:
-        outside = differs[t].copy()
-        outside[cut[1]:cut[3], cut[0]:cut[2]] = 0
-        if outside.any():
-            S.die(f'{deg}, tick {t}: pixels differ outside the cut shown')
+        for a, b in (('before', 'without'), ('cured', 'without'), ('cured', 'before')):
+            outside = np.abs(pics[t][a] - pics[t][b]).sum(axis=2)
+            outside[cut[1]:cut[3], cut[0]:cut[2]] = 0
+            if outside.any():
+                S.die(f'{deg}, tick {t}: {a} and {b} differ outside the trail\'s own box')
     last = ticks[-1]
-    lengths = [s for s in sg[last]['shapes'] if s['look'] == LOOK and 'endAt' not in s]
+    lengths = living(stills['cured'][last])
     if len(lengths) < 2:
         S.die(f'{deg}: under two living lengths on the last still')
-    # the band: where the trail is at least STRONG of its strongest change in the still
-    strong = differs[last] >= STRONG * differs[last].max()
-    turn = read_turn(strong, lengths)
-    if abs(turn['turnDrawnDeg'] - deg) > TURN_OFF:
-        S.die(f'{deg}: the turn read on the drawn trail is {turn["turnDrawnDeg"]} degrees: not within {TURN_OFF} of the angle asked')
-    return {'deg': deg, 'page': hg, 'pageWithout': hn, 'seed': jg['seed'], 'pxPerL': sg[last]['pxPerL'], 'ticks': ticks, 'cut': cut, 'window': (w, h), 'pics': pics, 'differs': differs,
-            'turn': turn, 'knight': [sg[last]['knight'][0]['px'], sg[last]['knight'][0]['py']],
-            'perTick': [{'tick': t, 'pxOfTheTrail': int((differs[t] > 0).sum()), 'greatestChangeOf765': int(differs[t].max()), 'boxInTheWindowPx': boxes[t],
-                         'lengthsLivingStated': sum(1 for s in sg[t]['shapes'] if s['look'] == LOOK and 'endAt' not in s)} for t in ticks]}
+    turn = read_turn(change[last]['cured'].astype(float), lengths, stills['cured'][last]['pxPerL'])
+    if abs(turn['turnDrawnDeg'] - turn['turnStatedDeg']) > TURN_OFF:
+        S.die(f'{deg}: the turn read on the drawn trail is {turn["turnDrawnDeg"]} degrees: not within {TURN_OFF} of the joint the scene lists, {turn["turnStatedDeg"]}')
+    before, after = turn.pop('_lengths')
+    over = turn['turnStatedDeg'] > 90
+    turn['overARightAngle'] = over
+    turn['bareRunsAlongTheNewLengthPx'] = {kind: bare_runs(change[last][kind], after, before, turn['halfWidthStatedPx']) for kind in ('before', 'cured')}
+    # the measure's own control: the same three lines along the older length, read from the corner back
+    turned = dict(before, px=before['p2x'], py=before['p2y'], p2x=before['px'], p2y=before['py'])
+    back = dict(after, px=after['p2x'], py=after['p2y'], p2x=after['px'], p2y=after['py'])
+    turn['bareRunsAlongTheOlderLengthPx'] = bare_runs(change[last]['cured'], turned, back, turn['halfWidthStatedPx'])
+    # the cut of the strip: about the corner; all that the cure moves lies inside it, and the trail is drawn in it on every tick
+    # The window follows the rider: the corner's place in it on another tick is STATED (it only says where to cut), by
+    # how far the lengths the scene lists on two ticks next to each other have moved in the window (`moved_by`).
+    reach = int(max(leg['lengthStatedPx'] for leg in turn['legs']) * STRIP)
+    place = {last: tuple(turn['cornerStatedPx'])}
+    for i in range(len(ticks) - 2, -1, -1):
+        dx, dy = moved_by(living(stills['cured'][ticks[i + 1]]), living(stills['cured'][ticks[i]]), f'{deg}, ticks {ticks[i + 1]} and {ticks[i]}')
+        x, y = place[ticks[i + 1]][0] + dx, place[ticks[i + 1]][1] + dy
+        # where a length listed on this tick ends there, its end is the corner's place
+        ends = sorted((math.hypot(q['p2x'] - x, q['p2y'] - y), q['p2x'], q['p2y']) for q in living(stills['cured'][ticks[i]]))
+        place[ticks[i]] = (ends[0][1], ends[0][2]) if ends and ends[0][0] < NEAR else (x, y)
+    strip = {t: (max(0, int(place[t][0]) - reach), max(0, int(place[t][1]) - reach), min(w, int(place[t][0]) + reach), min(h, int(place[t][1]) + reach)) for t in ticks}
+    for t in ticks:
+        outside = np.abs(pics[t]['cured'] - pics[t]['before']).sum(axis=2)
+        outside[strip[t][1]:strip[t][3], strip[t][0]:strip[t][2]] = 0
+        if outside.any():
+            S.die(f'{deg}, tick {t}: CURED and BEFORE differ outside the cut shown in the strip')
+    same = [t for t in ticks if moved_px[t] == 0]
+    if over and moved_px[last] == 0:
+        S.die(f'{deg}: a joint of {turn["turnStatedDeg"]} degrees, and CURED equals BEFORE pixel for pixel on the last still: the cure draws nothing')
+    if not over and len(same) != len(ticks):
+        S.die(f'{deg}: a joint of {turn["turnStatedDeg"]} degrees, under a right angle, and CURED differs from BEFORE on ticks {[t for t in ticks if t not in same]}')
+    return {'deg': deg, 'heads': heads, 'seed': pages['cured'][1]['seed'], 'pxPerL': stills['cured'][last]['pxPerL'], 'ticks': ticks, 'cut': cut, 'strip': strip, 'window': (w, h), 'pics': pics, 'over': over,
+            'turn': turn, 'knight': [stills['cured'][last]['knight'][0]['px'], stills['cured'][last]['knight'][0]['py']], 'ticksCuredEqualsBefore': same,
+            'perTick': [{'tick': t, 'pxOfTheTrailCured': trail_px[t]['cured'], 'pxOfTheTrailBefore': trail_px[t]['before'], 'pxCuredDiffersFromBefore': moved_px[t], 'boxInTheWindowPx': boxes[t],
+                         'lengthsLivingStated': len(living(stills['cured'][t])), 'cornerPlaceInTheWindowStatedPx': [round(place[t][0], 1), round(place[t][1], 1)]} for t in ticks]}
 
 
 def sheet(a):
-    degs = sorted(int(p.name) for p in (ROOT / 'out/work' / SCRATCH).iterdir() if p.name.isdigit() and (p.parent / f'{p.name}-mute').is_dir())
+    here = ROOT / 'out/work' / SCRATCH
+    degs = sorted(int(p.name) for p in here.iterdir() if p.name.isdigit() and all((here / (p.name + ('-' + k if k else ''))).is_dir() for k in KINDS.values()))
     if not degs:
-        S.die('no angle stands with its two sets')
+        S.die('no angle stands with its three sets')
     sets = [one_angle(d) for d in degs]
-    if len({s['page']['commit'] for s in sets}) != 1:
-        S.die('the angles are not of one commit')
-    commit = sets[0]['page']['commit']
+    if len({s['heads']['cured']['commit'] for s in sets}) != 1 or len({s['heads']['before']['commit'] for s in sets}) != 1:
+        S.die('the angles are not of one commit before the cure and one after')
+    commit, was = sets[0]['heads']['cured']['commit'], sets[0]['heads']['before']['commit']
     rows, record = [], []
     for s in sets:
         last = s['ticks'][-1]
         t = s['turn']
         cx, cy = t['cornerStatedPx']
-        half = int(max(leg['lengthStatedPx'] for leg in t['legs']) * 0.9)
+        half = int(max(leg['lengthStatedPx'] for leg in t['legs']) * CORNER)
         box = (max(0, int(cx) - half), max(0, int(cy) - half), min(s['window'][0], int(cx) + half), min(s['window'][1], int(cy) + half))
 
-        def close(i, tick, times=1, b=s['cut'], s=s):
-            c = s['pics'][tick][i][b[1]:b[3], b[0]:b[2]].astype(np.uint8)
+        def close(kind, tick, times=1, b=None, s=s):
+            b = b or s['strip'][tick]
+            c = s['pics'][tick][kind][b[1]:b[3], b[0]:b[2]].astype(np.uint8)
             return np.repeat(np.repeat(c, times, axis=0), times, axis=1) if times > 1 else c
 
-        S.differ([('with', close(0, last, TIMES, box)), ('without', close(1, last, TIMES, box))], f'{s["deg"]}: the corner\'s cut')
+        shown = (['before'] if s['over'] else []) + ['cured', 'without']
+        S.differ([(kind, close(kind, last, TIMES, box)) for kind in shown], f'{s["deg"]}: the corner\'s cuts')
         for tick in s['ticks']:
-            S.differ([('with', close(0, tick)), ('without', close(1, tick))], f'{s["deg"]}: the cuts of tick {tick}')
-        legs = t['legs']
-        rows.append((f'A TURN OF {s["deg"]} DEGREES. THE CORNER, tick {last}, {box[2] - box[0]}x{box[3] - box[1]} px of the still drawn {TIMES} times its size, NOT smoothed (an edge here is an edge of the game\'s own picture): '
-                     f'WITH the trail (the game) and the same moment WITHOUT it. MEASURED on the drawn trail: the turn {t["turnDrawnDeg"]} degrees ({s["deg"]} asked; the scene\'s list says {t["turnStatedDeg"]}); '
-                     f'the band {legs[0]["breadthDrawnPx"]} and {legs[1]["breadthDrawnPx"]} px broad in the two legs\' middles; a disc of that breadth about the corner is painted to {t["discAboutTheCornerPainted"]} of its pixels '
-                     f'(the same disc in the legs\' middles: {t["discInALegsMiddlePainted"][0]} and {t["discInALegsMiddlePainted"][1]}).',
-                     [(f'WITH, {s["deg"]} degrees, tick {last}, {TIMES} times', close(0, last, TIMES, box)), (f'WITHOUT, tick {last}, {TIMES} times', close(1, last, TIMES, box))]))
+            S.differ([('cured', close('cured', tick)), ('without', close('without', tick))], f'{s["deg"]}: the cuts of tick {tick}')
+        legs, runs, older = t['legs'], t['bareRunsAlongTheNewLengthPx'], t['bareRunsAlongTheOlderLengthPx']
+        said = {'before': f'BEFORE THE CURE ({was[:8]})', 'cured': f'CURED ({commit[:8]}, the game)', 'without': 'the same moment WITHOUT the trail'}
+        how = (f'BARE GROUND ALONG THE NEW LENGTH, from the corner to {TO} of its length, the longest run of pixels that differ from the still without the trail by under {BARE} of 765, '
+               f'on three lines (half way to its edge on the outside of the turn | its middle | half way on the inside): before the cure {runs["before"]["outside"]} | {runs["before"]["middle"]} | {runs["before"]["inside"]} px, '
+               f'CURED {runs["cured"]["outside"]} | {runs["cured"]["middle"]} | {runs["cured"]["inside"]} px (0 wanted; the same three lines along the older length, the measure\'s control: {older["outside"]} | {older["middle"]} | {older["inside"]}). ') if s['over'] else (
+               f'A JOINT UNDER A RIGHT ANGLE: CURED EQUALS BEFORE THE CURE PIXEL FOR PIXEL on {len(s["ticksCuredEqualsBefore"])} of {len(s["ticks"])} stills (so BEFORE is not shown: it is the same picture). '
+               f'Bare ground along the new length, the longest run on three lines (outside | middle | inside): {runs["cured"]["outside"]} | {runs["cured"]["middle"]} | {runs["cured"]["inside"]} px. ')
+        rows.append((f'A STEER OF {s["deg"]} DEGREES. THE CORNER, tick {last}, {box[2] - box[0]}x{box[3] - box[1]} px of the still drawn {TIMES} times its size, NOT smoothed (an edge here is an edge of the game\'s own picture): '
+                     + ', '.join(said[k] for k in shown) + f'. MEASURED on the drawn trail (CURED): the turn {t["turnDrawnDeg"]} degrees, read on the white-hot middles of the two lengths '
+                     f'(the scene lists a joint of {t["turnStatedDeg"]}: off {abs(round(t["turnDrawnDeg"] - t["turnStatedDeg"], 1))}, 0 wanted; the steer asked was {s["deg"]}: the trail is laid behind the rider\'s middle); '
+                     f'the drawn middles lie {abs(legs[0]["drawnMiddleFromTheStatedLinePx"])} and {abs(legs[1]["drawnMiddleFromTheStatedLinePx"])} px from the lines the scene lists (0 wanted). ' + how,
+                     [(f'{k.upper()}, {s["deg"]} degrees, tick {last}, {TIMES} times', close(k, last, TIMES, box)) for k in shown]))
         by = {p['tick']: p for p in s['perTick']}
         for k in range(0, len(s['ticks']), A_ROW):
             part = s['ticks'][k:k + A_ROW]
-            rows.append(((f'{s["deg"]} DEGREES IN MOTION, WITH THE TRAIL (the game): a still every {STEP} ticks, ticks {s["ticks"][0]} to {last}, from the tick the rider turns to the tick he turns again; '
-                          f'{s["cut"][2] - s["cut"][0]}x{s["cut"][3] - s["cut"][1]} px of the still at the window\'s own size (100 percent). Under each: the trail\'s pixels and the lengths the scene lists living (STATED).') if k == 0 else '',
-                         [(f'tick {tick}: {by[tick]["pxOfTheTrail"]} px, {by[tick]["lengthsLivingStated"]} lengths', close(0, tick)) for tick in part]))
-        record.append({'degreesAsked': s['deg'], 'ticks': s['ticks'], 'cutInTheWindowPx': s['cut'], 'cornerCutInTheWindowPx': box, 'knightPlacePxOnTheLastTick': s['knight'], 'theTurnReadOnTheLastStill': t, 'perTick': s['perTick']})
+            rows.append(((f'{s["deg"]} DEGREES IN MOTION, CURED (the game): a still every {STEP} ticks, ticks {s["ticks"][0]} to {last}, from the tick the rider turns to the tick he turns again; '
+                          f'{s["strip"][last][2] - s["strip"][last][0]}x{s["strip"][last][3] - s["strip"][last][1]} px of the still about the corner at the window\'s own size (100 percent; the window follows the rider, the cut stays on the corner: its place on each tick STATED, by the lengths the scene lists on that tick and the next; the older lengths run out of the cut). Under each: the trail\'s pixels (before the cure in brackets) and the lengths the scene lists living (STATED).') if k == 0 else '',
+                         [(f'tick {tick}: {by[tick]["pxOfTheTrailCured"]} px ({by[tick]["pxOfTheTrailBefore"]}), {by[tick]["lengthsLivingStated"]} lengths', close('cured', tick)) for tick in part]))
+        record.append({'degreesSteered': s['deg'], 'ticks': s['ticks'], 'theTrailsOwnBoxInTheWindowPx': s['cut'], 'stripCutInTheWindowPxByTick': {str(k): v for k, v in s['strip'].items()}, 'cornerCutInTheWindowPx': box, 'knightPlacePxOnTheLastTick': s['knight'], 'theTurnReadOnTheLastStill': t,
+                       'ticksOnWhichCuredEqualsBeforePixelForPixel': s['ticksCuredEqualsBefore'], 'perTick': s['perTick']})
     made = R.made_when(commit)
     w, h = sets[0]['window']
     stamp = stamp_ticks()
     head = [
-        f'WHAT IT IS: with the Fire line the horse leaves a trail of fire behind his rear hooves; the game lays it length by length, a length every {stamp} ticks (src/world/effects/mutations.ts, as built; nothing of the game moves here). '
-        f'Row O2740 (flat patches with hard edges and a notch at each turn) was cured on main and seen on a turn of 10 degrees a length alone. HERE: SHARP TURNS, {", ".join(str(d) for d in degs)} degrees. '
+        f'WHAT IT IS: with the Fire line the horse leaves a trail of fire behind his rear hooves; the game lays it length by length, a length every {stamp} ticks (src/world/effects/mutations.ts). '
+        f'Row O2740 (flat patches with hard edges and a notch at each turn) was cured on main and seen on a turn of 10 degrees a length alone. HERE: SHARP TURNS, steers of {", ".join(str(d) for d in degs)} degrees. '
+        f'FOUND on these stills: at a joint over a right angle the new length doubles back under the old one and the trail was BROKEN there. THE CURE ({commit[:8]}; a failing test first): the outer half of the new length is laid again '
+        f'from the corner on, of the pack\'s own pieces, no new picture, no take; a joint of a right angle or under is drawn as it was. '
         f'THE STILLS: the dev page\'s own rider on Borderland Keep level 1 with a Fire starter (--starter {STARTER}; seed {sets[0]["seed"]}, the computer\'s window {w}x{h}, {sets[0]["pxPerL"]:.2f} px a L, the pack as it stands on main {a.main[:8]}); '
         f'from tick {FROM} the page steers him in straight legs of {LEG} lengths, each turned the angle from the leg before (STATED: the dev page\'s --veer; a player turns so with one push of the stick). '
-        f'NOT a stored ride, NOT the build. Each angle twice: as the game draws it, and with the trail painted by nothing (--muteshapes {LOOK}). All of {commit[:8]} (made {made}). '
+        f'NOT a stored ride, NOT the build. Each angle three times: before the cure and without the trail (--muteshapes {LOOK}), both of {was[:8]}; cured, of {commit[:8]} (made {made}). '
         f'It is no film: how it reads at speed is NOT SEEN here. The first stage of the Fire line alone, the computer\'s window alone.',
-        f'MEASURED on the stills themselves, for each angle (the script stops otherwise): two sets of one ride (tick for tick the knight at the same pixel, the bodies as many); on every tick the two are NOT equal pixel for pixel '
-        f'and every pixel that differs lies inside the cut shown; THE TURN IS READ BACK FROM THE DRAWN TRAIL (the long axis of the band\'s pixels about each leg\'s middle, the band being where the still differs from its twin by at least '
-        f'{STRONG} of the strongest change): ' + '; '.join(f'{s["deg"]} asked, {s["turn"]["turnDrawnDeg"]} drawn (off {abs(round(s["turn"]["turnDrawnDeg"] - s["deg"], 1))}; 0 wanted)' for s in sets) + '. '
-        f'A NOTCH would be an unpainted bite of the disc about the corner: painted ' + ', '.join(f'{s["turn"]["discAboutTheCornerPainted"]} at {s["deg"]}' for s in sets) + ' of the disc\'s pixels.',
+        f'MEASURED on the stills themselves, for each angle (the script stops otherwise): from {was[:8]} to {commit[:8]} the painter\'s file and its test move and nothing else; three sets of one ride (tick for tick the knight at the same pixel, the bodies as many); '
+        f'on every tick CURED and WITHOUT, and BEFORE and WITHOUT, are NOT equal pixel for pixel (the cuts shown too), and every pixel in which CURED differs from BEFORE lies inside the cut shown in the strip; '
+        f'at a joint over a right angle CURED is NOT equal to BEFORE on the last still (' + ', '.join(f'{s["deg"]}: {s["perTick"][-1]["pxCuredDiffersFromBefore"]} px differ' for s in sets if s['over']) + '), and at a joint under one it IS equal on every still ('
+        + ', '.join(f'{s["deg"]}: {len(s["ticksCuredEqualsBefore"])} of {len(s["ticks"])}' for s in sets if not s['over']) + '). '
+        f'THE TURN IS READ BACK FROM THE DRAWN TRAIL (the white-hot middle of each length: the crest of what differs from the still without, in slices across the line the scene lists): '
+        + '; '.join(f'{s["turn"]["turnStatedDeg"]} listed, {s["turn"]["turnDrawnDeg"]} drawn (off {abs(round(s["turn"]["turnDrawnDeg"] - s["turn"]["turnStatedDeg"], 1))}; 0 wanted)' for s in sets) + '.',
         S.LINE,
         R.GUARD,
     ]
-    im = S.build_sheet('DUSK KNIGHT. THE MOUNT\'S FIRE TRAIL AT A SHARP TURN, IN MOTION, AS THE GAME DRAWS IT, WITH IT AND WITHOUT, a working look (row O2740)', head, rows,
+    im = S.build_sheet('DUSK KNIGHT. THE MOUNT\'S FIRE TRAIL AT A SHARP TURN: BEFORE THE CURE, CURED, AND WITHOUT IT, IN MOTION, a working look (row O2740)', head, rows,
                        ['WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number): ' + a.faults])
     S.OUT = ROOT / 'out/work' / SCRATCH / 'leaves' if a.look else HERE / 'proof'
     S.OUT.mkdir(parents=True, exist_ok=True)
-    name, size = S.save(im, f'Dusk Knight - The mounts fire trail at sharp turns of {" ".join(str(d) for d in degs)} degrees in motion, with it and without, a Fire starter, the dev pages rider, Borderland Keep level 1 from tick {FROM}, the computer, the page of {commit[:8]} - main {a.main[:8]}')
-    out = {'window': WINDOW, 'main': a.main, 'page': sets[0]['page'], 'made': made, 'seed': sets[0]['seed'], 'pxPerL': sets[0]['pxPerL'], 'veerFromTickStated': FROM, 'stampsALegStated': LEG, 'ticksOfAStamp': stamp,
-           'aPixelIsTheBandsFromThisShareOfTheStrongestChange': STRONG, 'angles': record, 'leaf': {'file': name, 'bytes': size}, 'faults': a.faults}
+    # a look's leaf is never written over: each is named by how many stand
+    look = f', look {len(list(S.OUT.iterdir())) + 1}' if a.look else ''
+    name, size = S.save(im, f'Dusk Knight - The mounts fire trail at sharp turns of {" ".join(str(d) for d in degs)} degrees, before the cure, cured and without, in motion, Borderland Keep level 1, the computer, the page of {commit[:8]}{look} - main {a.main[:8]}')
+    out = {'window': WINDOW, 'main': a.main, 'pageCured': sets[0]['heads']['cured'], 'pageBeforeAndWithout': sets[0]['heads']['before'], 'thePathsThatMoveBetweenTheTwo': CURE_PATHS, 'made': made, 'seed': sets[0]['seed'], 'pxPerL': sets[0]['pxPerL'],
+           'veerFromTickStated': FROM, 'stampsALegStated': LEG, 'ticksOfAStamp': stamp, 'aPixelIsBareUnderThisChangeOf765': BARE, 'theBareRunsAreReadToThisShareOfTheLength': TO,
+           'aSliceIsReadWhereItsCrestIsThisShareOfTheStrongestChange': CREST, 'angles': record, 'leaf': {'file': name, 'bytes': size}, 'faults': a.faults}
     if not a.look:
         path = S.OUT / f'turn-strip-wide-{commit[:8]}.measures.json'
         if path.exists():
             S.die(f'{path} stands: a record of a leaf is not written over')
         path.write_text(json.dumps(out, indent=1) + '\n')
-    print(json.dumps({'angles': [{'deg': r['degreesAsked'], 'turn': r['theTurnReadOnTheLastStill']} for r in record], 'leaf': out['leaf']}))
+    print(json.dumps({'angles': [{'deg': r['degreesSteered'], 'turn': r['theTurnReadOnTheLastStill'], 'same': len(r['ticksOnWhichCuredEqualsBeforePixelForPixel'])} for r in record], 'leaf': out['leaf']}))
 
 
 def main():
@@ -296,6 +404,7 @@ def main():
     st.add_argument('degrees', type=int)
     st.add_argument('--as', dest='commit', required=True)
     st.add_argument('--mute', action='store_true')
+    st.add_argument('--cured', action='store_true', help='the set of the cure\'s commit: its folder is <degrees>-cured')
     sh = sub.add_parser('sheet')
     sh.add_argument('--main', required=True)
     sh.add_argument('--look', action='store_true', help='a look for the maker: the leaf goes under out/work, no record')
