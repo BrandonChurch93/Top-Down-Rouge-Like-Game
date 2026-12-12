@@ -652,6 +652,13 @@ export function createSaves(options: SavesOptions): Saves {
     const holder = await door.read(KEY.claim);
     const found = await accountShown(holder);
     if ((found.kept === null ? null : found.kept.body) !== (accountKept === null ? null : accountKept.body)) return true;
+    // A text that does not read whole where no record does, on a page that did not find the store so at its
+    // last reading (`held`): the profile there is another than the one this page knew, were it none (row
+    // O3130; exact-rules l.135, H9: "Invalid or future-version local data is not auto-replaced"). Without this
+    // line a page that knew no profile read "none" on both sides, took the store, and its next write of the
+    // account lay over a damaged copy. The return to the saved profile then reads it and shows its view.
+    // UNDO: this one line; tests/app/unread-save-turned-damaged.test.ts turns red in its second clause.
+    if (found.kept === null && found.torn && !held) return true;
     // PICK (exact-rules l.131, H7, with addendum 015, rule 8): the ride that account names, as a taking
     // asks for it (`seize`): a record of another ride that lies beside it is no change of the profile.
     const ride = await rideUnder(rideName(holder), rideNamed({ kept: found.kept, torn: [] }) ?? null);
