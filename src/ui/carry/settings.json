@@ -6,6 +6,7 @@
    "focus_group_tab_forced_zero_not_approved",
    "focus_rail_and_row_forced_zero_not_approved",
    "group_controls_computer_not_approved",
+   "group_controls_keys_only_not_approved",
    "group_controls_touch_remap_not_approved"
   ]
  },
@@ -311,6 +312,21 @@
   "group_controls_computer_not_approved_upright_phone_t150.json": {
    "sha256": "73a242339bfaaeb98fa7648db3f7f8a558d518546ae00d9566ec7c11480aec48",
    "bytes": 11713,
+   "notApproved": true
+  },
+  "group_controls_keys_only_not_approved_computer.json": {
+   "sha256": "1b8b21976b18a612e3e80f8805b1cff8505d9e1d18aff8cfba9dcc4c3594e770",
+   "bytes": 11863,
+   "notApproved": true
+  },
+  "group_controls_keys_only_not_approved_computer_t125.json": {
+   "sha256": "2e6e16f4a9bd688b5b85c03fc4661a64d0cfd02f0a40b41519fb7474aff75dde",
+   "bytes": 11863,
+   "notApproved": true
+  },
+  "group_controls_keys_only_not_approved_computer_t150.json": {
+   "sha256": "45ddf21c14012a451394a51a476aa8916c92a3e0a42713c046d0d75b3f634521",
+   "bytes": 11862,
    "notApproved": true
   },
   "group_controls_touch_ipad.json": {
