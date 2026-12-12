@@ -1,7 +1,7 @@
 // The clip of the menus in `node tools/judged.mjs`: a view the plan gives a route (tools/lib/views-read.mjs,
 // CLIP_ROUTES) and no ride. Its rule, its window, the view as the config holds it once set, what the check
 // holds the config and the built page's answer against, and its row in the list. No browser is opened here.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import './not-judged.setup';
@@ -140,6 +140,55 @@ describe('the check of a route\'s clip', () => {
     const gone = routeFault(rowOf({ ...good, ride: path }), stands, [elsewhere]);
     expect(gone).toContain(path);
     expect(gone).toMatch(/no view/);
+  });
+  it('holds the seed against the rule: the seed of the ride a view names for the level the page enters, in the clip\'s window', () => {
+    const passes = rowOf(good).passes;
+    const later = `a-folder/${replayName('A1.1', one.p.rider, 9, second)}`;
+    // The config holds the seed 7 and the page enters on it; the views name a ride of that level on the seed 9
+    // alone: on 7 no ride steers the level, and the clip would show a rider standing.
+    const apart = routeFault(rowOf(good), { walked: [...passes], level: 'A1.1', seed: 7 }, [later]);
+    expect(apart).toMatch(/seed 9/);
+    expect(apart).toMatch(/seed 7/);
+    expect(apart).toMatch(new RegExp(`set ${one.unit} again`));
+    // On the ride's seed, with the ride, the clip is whole.
+    expect(routeFault(rowOf({ ...good, seed: 9, ride: later }), { walked: [...passes], level: 'A1.1', seed: 9 }, [later])).toBeNull();
+    // On the ride's seed without the ride, the ride is asked as before.
+    expect(routeFault(rowOf({ ...good, seed: 9 }), { walked: [...passes], level: 'A1.1', seed: 9 }, [later])).toContain(later);
+    // A ride of another level, or of that level in another window, moves no seed.
+    const elsewhere = [`a-folder/${replayName('A1.2', one.p.rider, 9, second)}`, `a-folder/${replayName('A1.1', one.p.rider, 9, first)}`];
+    expect(routeFault(rowOf(good), { walked: [...passes], level: 'A1.1', seed: 7 }, elsewhere)).toBeNull();
+  });
+});
+
+describe('the clips of a route as the config holds them', () => {
+  type Row = { unit: string; view: string; window: string; seed: number; level: string; ride: string | null; fault: string | null };
+  const cfg = real();
+  const rows = routeViews(cfg, () => true) as Row[];
+  const named = ridesNamed(cfg) as string[];
+  /** The seeds of the rides the views name for a clip's level, in its window, by its unit's rider: read from the names. */
+  const seedsOf = (r: Row): number[] => named.flatMap((path) => {
+    const name = path.slice(path.lastIndexOf('/') + 1);
+    const seed = Number(/-seed-([0-9]+)-/.exec(name)?.[1] ?? Number.NaN);
+    return Number.isInteger(seed) && replayName(r.level, plan[r.unit]!.rider, seed, r.window) === name ? [seed] : [];
+  });
+
+  it('are the plan\'s, each whole', () => {
+    expect(rows.map((r) => `${r.unit} ${r.view}`)).toEqual(routed.map((r) => `${r.unit} ${r.view}`));
+    for (const r of rows) expect(r.fault, `${r.unit} ${r.view}`).toBeNull();
+  });
+  it('each enter their level on the seed of a ride the views name for it in the clip\'s window, the lowest, and hold that ride, its file in the tree: no clip shows a rider that stands', () => {
+    for (const r of rows) {
+      const said = `${r.unit} ${r.view}: the level ${r.level} in ${r.window}`;
+      const seeds = seedsOf(r);
+      if (seeds.length === 0) {
+        expect(r.ride, `${said}: no view names a ride of it, and the clip holds none`).toBeNull();
+        continue;
+      }
+      expect(r.seed, `${said}: the views name rides of it on the seeds ${seeds.join(', ')}`).toBe(Math.min(...seeds));
+      expect(r.ride, `${said}: the ride of that seed`).toBe(routeRideOf(r, r.level, named));
+      expect(r.ride, said).not.toBeNull();
+      expect(existsSync(join(ROOT, r.ride as string)), r.ride as string).toBe(true);
+    }
   });
 });
 
