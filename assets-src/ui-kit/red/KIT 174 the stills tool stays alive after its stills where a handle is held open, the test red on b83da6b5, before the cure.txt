@@ -1,0 +1,50 @@
+KIT 174. THE RED BEFORE THE CURE (the second screens helper's note of Dec 11, 2026, 11:32 PM MT; the lead's kt84).
+Written Dec 12, 2026, 1:59 AM MT (clock read).
+ON: b83da6b542cc2be85f4a582fd1891a13c661745f with ONE file more, not yet committed: tests/world/kit/ui_kit.stills_end.test.ts.
+tests/world/kit/stills.mjs as it stood: no exit of its own after its last line.
+
+FIRST, A PROBE BY HAND (K1's yes of 1:53 AM MT), two runs of the tool one after the other, each under timeout 180 s,
+one moment (abandon_confirm/abandon_and_ride), one window (wide), stills under /tmp/k174/s:
+  as it is:            last line "stills: 1 made" at 01:55:07.788, ended by itself with 0 at 01:55:07.917.
+  with a watcher held (node --import of a file that opens fs.watch on a folder and never closes it):
+                       last line "stills: 1 made" at 01:55:21.331, STILL ALIVE at the timeout, ended by it at 01:58:08.431 (exit 124).
+
+THEN THE TEST, alone on the seat (stills 0, chrome 0, vitest 0 before and after), 1:58:15 to 1:58:53 AM MT:
+npx vitest run tests/world/kit/ui_kit.stills_end.test.ts. Its output, the tool's own config lines left out:
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.stills_end.test.ts (2 tests | 1 failed) 35110ms
+   ❯ the stills tool ends when its stills are written, whatever handle is left open (2)
+     ✓ the run held a handle open from before its first line and wrote its still 3ms
+     × the run ended by itself with 0 soon after its last line: nobody had to stop it 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.stills_end.test.ts > the stills tool ends when its stills are written, whatever handle is left open > the run ended by itself with 0 soon after its last line: nobody had to stop it
+AssertionError: the tool was still alive 20000 ms after it said its stills are made, and was stopped: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/world/kit/ui_kit.stills_end.test.ts:119:118
+    117|   it('the run ended by itself with 0 soon after its last line: nobody …
+    118|     expect(end, 'the tool was not run').toBeDefined();
+    119|     expect(end!.stopped, `the tool was still alive ${END_MS} ms after …
+       |                                                                                                                      ^
+    120|     expect(end!.code).toBe(0);
+    121|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  08:58:17
+   Duration  35.45s (tests 100%)
+
+EXIT 1
