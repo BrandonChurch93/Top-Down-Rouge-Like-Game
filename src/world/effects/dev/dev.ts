@@ -40,7 +40,7 @@ import type { WorldDoor } from '../../index';
 import { PAINTED, bodyLines } from '../../bodies/index';
 import { momentOf, regularBody, regularPainter } from '../../bodies/regular';
 import { bodyBoxOf, deathClipShare, deathPainter, greatFacts, kegFacts, pennantFacts, pulseRadiusL } from '../index';
-import { QUARREL as GAME_QUARREL } from '../shots';
+import { HEXBOLT, QUARREL as GAME_QUARREL, SPIT, THORN, THROWN } from '../shots';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects, censerTurnTicks, CENSER_MOST_SETTING } from '../index';
 import { guardSpark, hitSpark, steelDeath, BIG, BIG_FORMS } from '../steel';
 import type { BigWords } from '../steel';
@@ -68,7 +68,9 @@ import { NEUTRAL_LOOK, warning as marksWarning } from '../../marks/paint';
 import { aura as bannerAura, pennant as bannerPennant, pennantWith, unfolded as bannerUnfolded, type PennantWords } from './banner';
 import { AURA, AURA_LIFTED, RALLY_LOOK, RALLY_OCTAGON, rallyAura, unfolded as rallyUnfolded } from '../banner';
 import type { BoneWord, PulseWord } from './banner';
-import { behaviourAttackNumber, enemyAttackNumber } from '../../../data/index';
+import { behaviourAttackNumber, eliteAttackNumber, enemyAttackNumber, enemyCardNumber } from '../../../data/index';
+/** The cards of two thrown missiles' disks (`thrownFacts`): the Elder Briar Witch's and the Venom Toad's. */
+const HEX_CARD = 'Crossed Hex-Wands, Elder Briar Witch', ACID_CARD = 'Acid Glob and Puddle, LA3 Venom Toad';
 import type { RingLook } from '../rings';
 import { laidOnBareFloor } from './measure';
 import { CHARGE_LOOK, CHARGE_WORDS, chargePainter } from './unbroken';
@@ -2486,9 +2488,13 @@ const effectsDev = {
    * window nearest the knight is SHOWN (in a copy of the state) in the act `state` (`tell`, `strike`) of his
    * Single Bolt, `share` of it gone, aimed along `way`. `flights`: stand-in shots of his, each a copy of what
    * the rules lay at a release (src/sim/enemies/skirmisher.ts, release), flown `travelled` L along `way`
-   * from his ground point. The state of the rules is not written. Answers who was posed and what was laid.
+   * from his ground point. `by` (with `shots: 'game'`): THE PAGE'S STAND-IN FOR THE SCENE'S WORD OF WHOSE MISSILE
+   * IT IS (src/contracts/world.ts, WorldItem.by): each stand-in flight's item is handed to the game's own painter
+   * of the kind `shot` with that body's id, as the scene will hand the shot of a body this page's level does not
+   * hold (shots.ts, THROWN: the Thorn Archer, the Elder Briar Witch, the Venom Toad); the place, the way and the
+   * disk stay as the scene lists them. The state of the rules is not written. Answers who was posed and what was laid.
    */
-  quarrelsHere(points: QuarrelPoints | null, opts: { shots?: 'sheet' | 'none' | 'game'; look?: QuarrelLook; bodies?: boolean; glint?: boolean; pose?: { state: string; share: number; way: number } | null; flights?: { way: number; travelled: number; at?: { dx: number; dy: number } }[]; shaft?: number; radius?: number; bolt?: BoltStandIn } = {}): { bowman: number | null; at: { x: number; y: number } | null; flights: number; stepL: number; settleL: number; bolt?: Record<string, unknown> } {
+  quarrelsHere(points: QuarrelPoints | null, opts: { shots?: 'sheet' | 'none' | 'game'; look?: QuarrelLook; bodies?: boolean; glint?: boolean; pose?: { state: string; share: number; way: number } | null; flights?: { way: number; travelled: number; at?: { dx: number; dy: number } }[]; shaft?: number; radius?: number; bolt?: BoltStandIn; by?: string } = {}): { bowman: number | null; at: { x: number; y: number } | null; flights: number; stepL: number; settleL: number; bolt?: Record<string, unknown> } {
     const was = quarrelled as Quarrelled | null;
     // `shaft` (a sheet's word, the lead's ruling of Dec 5, 2026, 9:29 AM MT: "the shaft at 0.7 to 0.8 of the disks radius, a sheet and a
     // drawn test on sixteen ways first"): the game's painter's own `shaftWide` set for the pictures of THIS page until the next call, and
@@ -2623,6 +2629,16 @@ const effectsDev = {
       q.seen.shots.push({ id: item.id, x: it.x, y: it.y, r: it.size, travelled: b0.flown, way: bolt.way, drawn: drawnAt(it.x, it.y, { travelled: b0.flown, way: bolt.way }) });
       shot(it, sink);
     });
+    // `by`: the stand-in flights handed to the game's own painter as the missile of the body named (the page's word alone is `by`)
+    if (opts.by && !bolt && q.shots === 'game' && shot) {
+      const whose = opts.by, mine = new Set(flights.map((f) => f.id));
+      register('shot', ANY, ANY, (item, sink) => {
+        if (!mine.has(item.id)) { shot(item, sink); return; }
+        const f = facts(item);
+        if (f) q.seen.shots.push({ id: item.id, x: item.x, y: item.y, r: item.size, travelled: f.travelled, way: f.way, drawn: drawnAt(item.x, item.y, f) });
+        shot({ ...item, by: whose } as WorldItem, sink);
+      });
+    }
     const pxOf = (x: number, y: number): [number, number] => [Math.round((width / 2 + (x - v.x) * k) * 100) / 100, Math.round((height / 2 + (y - v.y) * k) * 100) / 100];
     const boltSaid = bolt && b0 ? {
       by: 'the dev page: a stand-in bolt of several pieces, the item the scene will list handed to the game\'s own painter of the kind shot; its lengths and bends are the page\'s own',
@@ -3349,6 +3365,26 @@ const effectsDev = {
       bandsLineIsItsOwn: lookFor(MUSTER_BAND_KIND as WorldKind, MUSTER_BAND_LOOK, MUSTER_BAND_FORM) !== lookFor('burst' as WorldKind, 'no such look', MUSTER_BAND_FORM),
       sides, marksListed: mine.map((it) => ({ kind: it.kind, id: it.id, look: it.look, form: it.form, mark: (it as unknown as { mark?: string }).mark ?? null })), trial: MUSTER_TRIAL,
     };
+  },
+  /**
+   * A SHEET'S FACTS OF THE THROWN MISSILES (shots.ts, THROWN), read by name and typed nowhere: for each body its
+   * frame, whether THIS PAGE'S pack holds it and at what size, its disk's radius and how far it flies in one tick
+   * of the rules. The thorn's by the Skirmisher's Single Bolt (the Thorn Archer is a Skirmisher); the hex bolt's by
+   * the Elder Briar Witch's own card; the spit's disk by the Toad's own card and its step the Single Bolt's (the
+   * Toad's card is "the Bolt's band, aim, cooldown and cap": src/sim/enemies/skirmisher.ts l.2 to l.3; A STAND-IN
+   * where the rules fly it otherwise). The knife's are not said here (its own sheet: assets-src/fx-knife).
+   */
+  thrownFacts(): { by: string; frame: string; held: boolean; frameL: [number, number] | null; rL: number; stepL: number }[] {
+    const bolt = { rL: behaviourAttackNumber(BOLT_CARD, 'shotDiameter_L') / 2, stepL: behaviourAttackNumber(BOLT_CARD, 'shotReach_L') / ticksOf(behaviourAttackNumber(BOLT_CARD, 'shotTravel_s')) };
+    const of: Record<string, { rL: number; stepL: number }> = {
+      [THORN]: bolt,
+      [HEXBOLT]: { rL: eliteAttackNumber(HEX_CARD, 'shot_L') / 2, stepL: eliteAttackNumber(HEX_CARD, 'travel_L') / ticksOf(eliteAttackNumber(HEX_CARD, 'travel_s')) },
+      [SPIT]: { rL: enemyCardNumber(ACID_CARD, 'Strike', 'wide_L') / 2, stepL: bolt.stepL },
+    };
+    return Object.entries(THROWN).filter(([, frame]) => of[frame]).map(([by, frame]) => {
+      const f = frameInfo(frame);
+      return { by, frame, held: !!f, frameL: f ? [f.wL, f.hL] : null, ...of[frame]! };
+    });
   },
   /** What the quarrel's wraps laid in the picture last shown (`quarrelsHere`), each place also as a point of this window: read after `show`. */
   quarrelsSeen(): { pxPerL: number; bodies: unknown[]; shots: unknown[] } {

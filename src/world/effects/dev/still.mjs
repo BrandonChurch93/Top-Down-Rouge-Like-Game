@@ -1778,6 +1778,25 @@ try {
               flights.forEach((f, j) => { f.way = (j % n) * 2 * Math.PI / n; });
               // --quarrelrfrom <a measured json holding "radiusL">: the flights' disk is that shot's (the Quarrelmaster's bolt of bolt-measured.json), typed nowhere
               const radius = typeof a.quarrelrfrom === 'string' ? Number(/"radiusL":\s*([0-9.]+)/.exec(readFileSync(a.quarrelrfrom, 'utf8'))[1]) : undefined;
+              // --thrown <steps>: THE THROWN MISSILES IN MOTION (shots.ts, THROWN; the lead's fx141): for each body the page's facts name
+              // (dev.ts, thrownFacts: the disk and the step of a tick read by name there) the grid's flights with that body's disk, at
+              // <steps> ticks one after another, each flown one step of the rules farther than the tick before; at every tick three
+              // stills: `none` (no shot laid: the twin), `before` (the game's painter with no word of whose missile: the quarrel) and
+              // `after` (the same items handed over with the page's word `by`, quarrelsHere). Each flight stands on its own way.
+              if (typeof a.thrown === 'string') {
+                const steps = Number(a.thrown), thrown = await w.page.evaluate(() => window.effectsDev.thrownFacts());
+                facts.push({ ...base, what: 'thrown-facts', thrown });
+                for (const m of thrown) {
+                  const tag = m.frame.split('/')[1];
+                  for (let s = 0; s < steps; s++) {
+                    const moved = flights.map((f) => ({ ...f, travelled: f.travelled + s * m.stepL, at: { dx: f.at.dx + Math.cos(f.way) * s * m.stepL, dy: f.at.dy + Math.sin(f.way) * s * m.stepL } }));
+                    await shoot(`${tag}-s${s}-none`, { shots: 'none', glint: false, flights: moved, radius: m.rL });
+                    await shoot(`${tag}-s${s}-before`, { shots: 'game', glint: false, flights: moved, radius: m.rL });
+                    await shoot(`${tag}-s${s}-after`, { shots: 'game', glint: false, flights: moved, radius: m.rL, by: m.by });
+                  }
+                }
+                continue;
+              }
               await shoot('bare', { shots: 'none', glint: false, flights, radius });
               for (const shaft of String(a.shafts ?? '0').split(',').map(Number)) await shoot(`game-shaft-${shaft}`, { shots: 'game', glint: false, flights, shaft, radius });
               continue;

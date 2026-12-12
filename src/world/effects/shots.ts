@@ -299,9 +299,12 @@ export interface Figure { dark: number; tail: number; parts: readonly FigurePart
  * missile (l.203), so the glob's head leads the disk by a quarter of the length; the rule of the fit holds by the
  * tail's breadth and the lines there (held on sixteen ways by the test). To undo: an anchor of the glob's own
  * middle in the part.json, and the plan's word first (a missile no longer under its disk's middle).
- * T5, THE DARK under each picture: the thorn's the arrow's own shaft (QUARREL.shaft); the bolt's and the bile's
- * the mean of the darkest fifth of the kept piece's own paint (MEASURED Dec 11, 2026, 10:30 PM MT, alpha over
- * 127): paint of the missile, of no palette of danger.
+ * T5, THE PAINT under each picture, MEASURED on the kept piece's own paint (Dec 11, 2026, 10:30 PM MT, alpha over
+ * 127): the bolt's and the bile's the mean of the darkest fifth of it; the thorn's the mean of ALL of it, its
+ * bark. Why the thorn's is not dark: its shaft is laid broader than painted (T2), and SEEN on the first stills
+ * (10:45 PM MT) under the arrow's dark ash (QUARREL.shaft) the whole thorn read as one black bar with the painted
+ * shaft lost in it; in its own bark the bar is the thorn's wood and the painted lines show on it. Paint of the
+ * missile, of no palette of danger (held by the test for every palette of the marks).
  */
 export const FIGURES: Readonly<Record<string, Figure>> = {
   [LEG_KNIFE]: {
@@ -309,7 +312,7 @@ export const FIGURES: Readonly<Record<string, Figure>> = {
     parts: ([['box', KNIFE.ring], ['box', KNIFE.grip], ['box', KNIFE.guard], ['box', KNIFE.blade], ['tri', KNIFE.point]] as const).map(([shape, p]) => ({ shape, from: p[0], to: p[1], wide: p[2] })),
   },
   [THORN]: {
-    dark: QUARREL.shaft, tail: 1,
+    dark: 0x6a4220, tail: 1,
     parts: [
       { shape: 'box', from: 0, to: 0.2, wide: 1 },
       { shape: 'tri', from: 0.2, to: 0.35, wide: 0.9 },
