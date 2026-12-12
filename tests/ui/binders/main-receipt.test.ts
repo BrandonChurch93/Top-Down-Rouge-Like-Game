@@ -34,8 +34,14 @@ const SCREEN = screens[0];
 /** The files that say the record of the open level are read apart, each with a view that holds one: tests/ui/binders/g2-main-longest.test.ts. */
 const FILES = carried(SCREEN).filter((f) => !f.moment.endsWith(WITH_RECORD));
 const NONE = [].length;
-/** The receipt's key (game-plan/GAME-PLAN-text.md, the table of the Abandon prompt). */
-const KEY = 'menu.abandon.receipt';
+/**
+ * The receipts' keys. The first: game-plan/GAME-PLAN-text.md, the table of the Abandon prompt. The second: the
+ * line of a ride ended by End the run (exact rules l.113: "Main menu with terminal receipt"), a marked pick of
+ * the words in src/data/text.json (the data builder's; the keeper's row O2351, Dec 11, 2026). Laying it on the
+ * view is the app's (src/app/core.ts, the route `endRun`, not this builder's): what is held here is that Main's
+ * binder shows a receipt of either key whole, in the same room, in every carried file.
+ */
+const KEYS = ['menu.abandon.receipt', 'menu.end_run.receipt'] as const;
 /** The Resume card's name in every file that holds one (tests/ui/binders/main_menu.test.ts reads it so too). */
 const CARD = 'Resume card';
 /** The gold the fixture's saved ride keeps when it is abandoned (SCREENS-menus.md l.483, the Abandon proof). */
@@ -45,15 +51,7 @@ const [X, Y, W, H] = [NONE, NONE + 1, NONE + 2, NONE + 3] as const;
 const HAIR = 1e-6;
 
 type Receipted = MainView & { receipt?: { key: string; amount: number } };
-/** A Main with no ride kept, with the wallet a file shows (so the wallet's pill is the file's own). */
-const viewOn = (of: Carried, amount: number | null, trouble?: Banner): Receipted => ({
-  gold: plain(named(of.file.elements, 'wallet')!.text!), open: openLevel(emptyKept()), run: false, doors: [], tip: null,
-  ...(trouble === undefined ? {} : { trouble }), ...(amount === null ? {} : { receipt: { key: KEY, amount } }),
-});
 const PLAIN: Receipted = { gold: NONE, open: openLevel(emptyKept()), run: false, doors: [], tip: null };
-const WITH: Receipted = { ...PLAIN, receipt: { key: KEY, amount: KEPT } };
-/** A receipt of nothing kept: none is shown (the lead's sa20 (2)). */
-const EMPTY: Receipted = { ...PLAIN, receipt: { key: KEY, amount: NONE } };
 
 /** Another moment's file of the same family and Text size, as the page hands it to a binder. */
 const siblingOf = (of: Carried) => (moment: string): LayoutFile | null => FILES.find((f) => f.moment === moment && f.family === of.family && f.size === of.size)?.file ?? null;
@@ -75,7 +73,16 @@ const inside = (box: number[], room: number[]): boolean =>
 /** What the composer says of a drawn word (src/ui/compose.ts `Item`, the kind `text`): its room, its size, the lines it is told, and the share of its size where it is drawn smaller. */
 interface Drawn { rect: { height: number }; sizePx: number; lineHeight: number; told?: readonly string[] | null; fit?: number }
 
-describe('the receipt of an abandoned ride on Main', () => {
+describe.each(KEYS)('the receipt of a ride left on Main, %s', (KEY) => {
+  /** A Main with no ride kept, with the wallet a file shows (so the wallet's pill is the file's own). */
+  const viewOn = (of: Carried, amount: number | null, trouble?: Banner): Receipted => ({
+    gold: plain(named(of.file.elements, 'wallet')!.text!), open: openLevel(emptyKept()), run: false, doors: [], tip: null,
+    ...(trouble === undefined ? {} : { trouble }), ...(amount === null ? {} : { receipt: { key: KEY, amount } }),
+  });
+  const WITH: Receipted = { ...PLAIN, receipt: { key: KEY, amount: KEPT } };
+  /** A receipt of nothing kept: none is shown (the lead's sa20 (2)). */
+  const EMPTY: Receipted = { ...PLAIN, receipt: { key: KEY, amount: NONE } };
+
   beforeAll(async () => { await widths(); });
 
   it('stands on the file that holds the Resume card, under every banner and under none', () => {
