@@ -20,6 +20,11 @@
 //   (F) BESIDE A DROP both are heard, the drop on the music's one volume and the dip on the track's own; the end
 //       of one leaves the other; a run that begins, which ends every drop, leaves the dip to the stinger's own end.
 //   (G) A BUDGET WITH NO DECIBELS OF A DROP dips nothing; one with decibels and no time to recover is back at once.
+//   (H) A TRACK THAT IS NOT SETTLED, by the plan's budget (which hands no fade in today) and by one with made
+//       fades: one that gets its voice while such a stinger sounds begins under the dip and comes back when the
+//       stinger is over; one still on its way in stands no higher for the dip than it stood and no higher than
+//       the dip; one ended while the dip is on runs out its fade and is not raised again; one the list puts after
+//       a stinger waits for this stinger as for any, and is not dipped when it comes.
 //
 // THE PICKS, each marked in src and in the report (work/reports/land-7.md): which stingers (the list's words, no
 // id typed); how deep (the plan says "dips" and no number: as under the level-up hand); from when to when (the
@@ -427,6 +432,123 @@ describe('the dip beside the drops of the music', () => {
         of.pass(STEP_S);
         of.over(stinger);
         near(of.levelOf(voice), base, `${what}: back at once as the stinger is over`);
+      }
+    }
+  });
+});
+
+/** Made times of a fade in and a fade out, in seconds: the data hands none today; a test's own, not numbers of the game. */
+const MADE_IN_S = 4;
+const MADE_OUT_S = 2;
+
+describe('the dip and a track that is not settled', () => {
+  it('(H) voiced under the dip a track begins under it; on its way in it stands no higher; ended meanwhile it is not raised; put after a stinger it waits, undipped', () => {
+    /** The plan's budget as it is, and the same with made fades. */
+    const faded: SoundBudget = { ...planBudget(), musicFadeInS: MADE_IN_S, musicFadeOutS: MADE_OUT_S };
+    const budgets: [string, SoundBudget][] = [['the plan\'s budget', planBudget()], ['made fades', faded]];
+    /** A quarter and three quarters of a way: shares of a test. */
+    const QUARTER = HALF * HALF;
+    const MOST = ONE - QUARTER;
+    /** How loud a track is heard, settled, with nothing over it: asked of an engine of its own. */
+    const baseOf = (track: string, budget: SoundBudget): number => engine(budget).settled(track).base;
+    const waiting = tracks.filter((track) => door.afterStinger(track) && isLoop(track));
+    const free = tracks.filter((track) => !door.afterStinger(track));
+    const looped = free.filter((track) => isLoop(track));
+    expect(waiting.length).toBeGreaterThan(NONE);
+    expect(free.length).toBeGreaterThan(NONE);
+    expect(looped.length).toBeGreaterThan(NONE);
+    for (const dipper of dippers) {
+      for (const [name, budget] of budgets) {
+        /** The fade in of this budget, none with none handed; its fade out, the ramp where no fade out is handed. */
+        const IN_S = budget.musicFadeInS ?? NONE;
+        const OUT_S = budget.musicFadeOutS ?? budget.rampS ?? NONE;
+        expect(OUT_S, `${name}: a time for a track to end over`).toBeGreaterThan(NONE);
+        /** The share of its level a track stands at, half its way in: half with a fade in, all of it with none. */
+        const HALF_IN = IN_S > NONE ? HALF : ONE;
+        // A track that gets its voice while the stinger sounds: its way in ends under the dip.
+        for (const track of free) {
+          const what = `${name}: ${track} voiced under ${dipper}`;
+          const base = baseOf(track, budget);
+          const low = base * under(DROP_DB);
+          const of = engine(budget);
+          const stinger = of.stings(dipper);
+          const began = of.context.clock;
+          expect(of.sound.fire(track), `${what}: the track has a voice`).toBe(true);
+          const voice = of.voiceOf(track);
+          near(of.levelOf(voice, began + IN_S * HALF), low * HALF_IN, `${what}: half its way in`);
+          of.pass(IN_S + STEP_S);
+          near(of.levelOf(voice), low, `${what}: in, under the dip`);
+          const ended = of.context.clock;
+          of.over(stinger);
+          near(of.levelOf(voice), low, `${what}: as the stinger is over, where it stood`);
+          near(of.levelOf(voice, ended + RECOVER_S * HALF), low + (base - low) * HALF, `${what}: half the time to recover later`);
+          near(of.levelOf(voice, ended + RECOVER_S), base, `${what}: the time to recover later`);
+        }
+        // A track ended while the dip is on: it runs out its fade from under the dip, is told its one stop, and
+        // the stinger's end raises it no more.
+        for (const track of looped) {
+          const what = `${name}: ${track} ended under ${dipper}`;
+          const of = engine(budget);
+          const { voice, base } = of.settled(track);
+          const low = base * under(DROP_DB);
+          const stinger = of.stings(dipper);
+          of.pass(STEP_S);
+          near(of.levelOf(voice), low, `${what}: under the dip`);
+          const left = of.context.clock;
+          of.sound.hear({ ...moment([]), end: [track] });
+          expect(voice.stops, `${what}: told its one stop, at the fade's end`).toEqual([left + OUT_S]);
+          near(of.levelOf(voice), low, `${what}: as it is ended, where it stood`);
+          near(of.levelOf(voice, left + OUT_S * HALF), low * HALF, `${what}: half its way out`);
+          of.pass(OUT_S * HALF);
+          of.over(stinger);
+          near(of.levelOf(voice), low * HALF, `${what}: as the stinger is over`);
+          near(of.levelOf(voice, left + OUT_S * MOST), low * QUARTER, `${what}: most of its way out, the stinger over`);
+          expect(of.levelOf(voice, left + OUT_S), `${what}: out`).toBe(NONE);
+          expect(of.levelOf(voice, left + OUT_S + RECOVER_S), `${what}: later`).toBe(NONE);
+          expect(voice.stops, `${what}: no stop more`).toEqual([left + OUT_S]);
+        }
+        // A track the list puts after a stinger: asked for while this stinger sounds it has no voice; it gets one
+        // as the stinger is over, and comes in whole.
+        for (const track of waiting) {
+          const what = `${name}: ${track} asked under ${dipper}`;
+          const base = baseOf(track, budget);
+          const of = engine(budget);
+          const stinger = of.stings(dipper);
+          expect(of.sound.fire(track), `${what}: no voice yet`).toBe(false);
+          expect(of.context.sources.filter((source) => cueOf(source) === track).length, `${what}: no voice made`).toBe(NONE);
+          of.pass(STEP_S);
+          const ended = of.context.clock;
+          of.over(stinger);
+          const voice = of.voiceOf(track);
+          near(of.levelOf(voice, ended + IN_S * HALF), base * HALF_IN, `${what}: half its way in`);
+          of.pass(IN_S + STEP_S);
+          near(of.levelOf(voice), base, `${what}: in, whole`);
+        }
+      }
+      // A track on its way in as the stinger starts, by the made fades: lower than the dip it stays where it
+      // stood, higher it falls to the dip; either way it is whole again the time to recover after the stinger.
+      for (const share of [QUARTER, MOST]) {
+        const track = free[NONE]!;
+        const what = `${track}, ${share} of its way in, under ${dipper}`;
+        const base = baseOf(track, faded);
+        const low = base * under(DROP_DB);
+        const of = engine(faded);
+        expect(of.sound.fire(track), `${what}: the track has a voice`).toBe(true);
+        const voice = of.voiceOf(track);
+        of.pass(MADE_IN_S * share);
+        const stood = of.levelOf(voice);
+        near(stood, base * share, `${what}: where it stood`);
+        const stinger = of.stings(dipper);
+        const held = Math.min(stood, low);
+        near(of.levelOf(voice), held, `${what}: at once`);
+        of.pass(MADE_IN_S + STEP_S);
+        near(of.levelOf(voice), held, `${what}: while the stinger sounds`);
+        const ended = of.context.clock;
+        of.over(stinger);
+        near(of.levelOf(voice), held, `${what}: as the stinger is over, where it stood`);
+        near(of.levelOf(voice, ended + RECOVER_S), base, `${what}: the time to recover later`);
+        of.pass(RECOVER_S + STEP_S);
+        near(of.levelOf(voice), base, `${what}: later still`);
       }
     }
   });
