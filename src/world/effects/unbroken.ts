@@ -16,9 +16,18 @@
 //   game-plan/SOUND.md l.346 (W072): "the lance lands and the shield answers ... a deep plate-backed boom
 //     leaving on all sides with a warm ring of bronze inside it".
 //
-// THE SHIELD (ready while couched, and its flash on a block) is NOT here: the rules lay no shape for it and
-// the scene lists none; the lead asked the scene's builder for the two seams on Dec 5, 2026, 2:05 AM MT. The
-// sheet's painter of it stays under dev/ (dev/unbroken.ts) until the seams stand.
+// THE SHIELD'S FLASH ON A BLOCK is here since Dec 12, 2026 (the keeper's row O2951): the scene lists one item
+// for it from the rules' beat `block` (src/scenes/level/kinds.ts, CHARGE_BLOCK: the fusion's look, a sector,
+// the state `block`, at the knight, `angle` his facing, `t` the share of its life gone), and `unbrokenBlock`
+// below lays the sheet's crescent on it (the sheet's U4 and U7).
+// THE SHIELD READY WHILE COUCHED is NOT here: the rules lay no shape that says the block would take the next
+// hit (that lies in the weapon's own bag: the ride clock and the block's own wait). What they lay in the
+// phase `armed` is the couched LANE, a capsule on the couch clock (src/sim/weapons/unbroken_charge.ts l.53 to
+// l.71): a shield drawn on it would promise a block that does not come and hide one that does. The sheet's
+// painter of the ready shield stays under dev/ (dev/unbroken.ts) until the rules say it.
+// THE COUCHED LANE LAYS NOTHING (CHARGE_ARMED; weapons.ts, chargeOf): the plan gives the couch no look
+// (game-plan/BALANCE-weapons.md l.193, l.1099 to l.1101: a clock and a longer thrust), and a thrust drawn on
+// a lane that hits nothing is one thing read as another (tests/world/effects/unbroken-couched.test.ts).
 // NO FOE'S MARK is drawn by the wave's piece: its soft outer edge lies past the circle that hits (measured
 // on the sheet: 1.09 to 1.12 of it; the rim itself on the circle), which on the rider's own weapon is the
 // rim's claim and on a foe's mark would be a fault (the lead's word of the same mail).
@@ -26,11 +35,14 @@
 // A function of its item and of the sink: no clock of the wall, no random number, no memory. No length, speed
 // or time of the game is typed here: every figure below is a share.
 import type { WorldItem, WorldPainter } from '../../contracts/world';
+import { edgeAndShadow } from '../bodies/plan';
 import { flareShare, paintUnder } from './flare';
-import { WINGS } from './mutations';
+import { PULSE_PART, WINGS } from './mutations';
 import { BULWARK, BULWARK_PART, bulwarkWave } from './open';
 import type { EffectSettings, FrameBook, SettingsOf } from './steel';
-import { UNBROKEN_CHARGE, lightLeft } from './weapons';
+import { CHARGE_ARMED, CHARGE_BLOCK, UNBROKEN_CHARGE, lightLeft } from './weapons';
+
+export { CHARGE_ARMED, CHARGE_BLOCK };
 
 /** The look: the fusion's id of the data, as the rules name its shapes (src/sim/weapons/unbroken_charge.ts). */
 export const CHARGE_LOOK = UNBROKEN_CHARGE;
@@ -47,7 +59,86 @@ export const CHARGE_WAVE = {
   warmGlow: 0.5,
 } as const;
 
+const TURN = Math.PI * 2;
+const WHITE = 0xffffff;
+
+// PICKS of the block's flash (the sheet's U3, U4 and U7; src/world/effects/dev/unbroken.ts, CHARGE, holds the
+// same numbers for the sheet and tests/world/effects/unbroken.test.ts holds the two equal). Every one a share.
+export const CHARGE_SHIELD = {
+  /**
+   * U3 (BALANCE-weapons.md l.1100 "While couched, the shield blocks ... (Shielded while galloping)"): ONE
+   * crescent of the steel line's pulse before the knight on his facing: its farthest paint this many of the
+   * knight's body radii from his middle, lifted this many of them over his feet (the shield is at his chest,
+   * not on the floor). A broken arc that touches him, no closed loop (game-plan/LEAD-RULINGS.md l.377).
+   */
+  at: 3.1,
+  lift: 1.5,
+  /** U4 (the same line; SOUND.md l.346 "the shield also blocks"): on a block the crescent stands at its whole paint with its light added at this share, thrown out by this share of its radius by the flash's middle and back by its end. */
+  blockOut: 0.18,
+  blockGlow: 0.9,
+  /**
+   * U7 (the lead's order of Dec 5, 2026, 2:05 AM MT: "give it the dark edge the game's bodies have"): under the
+   * crescent the same piece this many times in the bodies' dark edge colour, each pushed out by this share of
+   * the bodies' whole dark edge (game-plan/BALANCE-feel.md l.214, read by src/world/bodies/plan.ts), evenly
+   * round a turn, at this share of the crescent's own paint. Paint, never light.
+   */
+  edgeCopies: 12,
+  edgeOut: 1,
+  edgeAlpha: 1,
+  /** The middle of the pulse's first crescent as it was cut, a share of a turn clockwise on the screen from the right (assets-src/fx-pulse/pieces/index.json, firstMiddleDeg): a fact of the piece. */
+  crescentAt: 47 / 360,
+} as const;
+
 function clamp01(v: number): number { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+/**
+ * How much of the block's flash stands at the share `t` of its life (1 whole, 0 nothing): it leaves evenly, so
+ * the last picture the scene lists it on holds the least a life of that many ticks allows and no tick takes
+ * more of it than another (kit/FAULTS.md, flicker or pop; the Thunder Bell's bolt, O2879, went the other way
+ * first). PICK: the sheet's flash fell back to a READY crescent at its rest; no ready crescent is laid yet
+ * (the head of this file), so the flash goes out whole. To undo once the rules say the shield ready: this
+ * function and the weights in `unbrokenBlock`.
+ */
+export function blockStands(t: number): number {
+  return 1 - clamp01(t);
+}
+
+/**
+ * The shield's flash on a block: the scene's item (kinds.ts, CHARGE_BLOCK): x, y the knight's shown place,
+ * `angle` his facing in radians, `t` the share of the flash's life gone (0 on the block's tick). One crescent
+ * of the steel line's pulse before him on his facing over its dark edge, as paint; its light added over it
+ * with Flashing on, at the light's share with the paint raised (flare.ts), NOT LAID under reduced and off,
+ * where the paint stays. The weight of the leaving is laid after the paint's hold at 1 (open.ts, `twice`,
+ * `stands`). NO SPARK of its own: the scene lists the spark of the guarded hit itself for the same ticks
+ * (kinds.ts, CHARGE_BLOCK, "so the two end on one picture"), and the steel line's painter lays it; the sheet
+ * laid one at the crescent's middle because its page listed none (PICK: one spark for one block).
+ * `bodyL`: the knight's body radius (`rider_body_radius_L`); `pulseL`: the radius the crescents were laid for.
+ */
+export function unbrokenBlock(book: FrameBook, settings: SettingsOf, bodyL: number, pulseL: number): WorldPainter {
+  const crescent = `${PULSE_PART}/crescent-1`;
+  return (item: WorldItem, sink): void => {
+    const f = book(crescent);
+    if (!f || !(bodyL > 0) || !(pulseL > 0)) return;
+    const t = clamp01(item.t);
+    const left = blockStands(t);
+    const bright = clamp01(settings(sink).brightness);
+    if (!(left > 0) || !(bright > 0)) return;
+    // out and back over the flash: thrown out by its middle, where it began by its end
+    const out = CHARGE_SHIELD.blockOut * 4 * t * (1 - t);
+    const k = (bodyL * CHARGE_SHIELD.at * (1 + out)) / pulseL;
+    const y = item.y - bodyL * CHARGE_SHIELD.lift;
+    const rot = item.angle - CHARGE_SHIELD.crescentAt * TURN;
+    const e = edgeAndShadow();
+    const push = (e.darkInsideL + e.darkOutsideL) * CHARGE_SHIELD.edgeOut;
+    for (let i = 0; i < CHARGE_SHIELD.edgeCopies; i++) {
+      const at = (i / CHARGE_SHIELD.edgeCopies) * TURN;
+      sink.picture(crescent, item.x + Math.cos(at) * push, y + Math.sin(at) * push, f.wL * k, f.hL * k, rot, e.darkRgb, left * bright * CHARGE_SHIELD.edgeAlpha, f.ax, f.ay, false);
+    }
+    const share = flareShare(sink);
+    sink.picture(crescent, item.x, y, f.wL * k, f.hL * k, rot, WHITE, left * paintUnder(bright, bright * CHARGE_SHIELD.blockGlow, share), f.ax, f.ay, false);
+    if (share > 0) sink.picture(crescent, item.x, y, f.wL * k, f.hL * k, rot, WHITE, left * bright * CHARGE_SHIELD.blockGlow * share, f.ax, f.ay, true);
+  };
+}
 
 /**
  * The fusion's wave: a circle of the rules at the knight (x, y), `size` the WHOLE radius the wave reaches,

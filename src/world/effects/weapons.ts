@@ -65,6 +65,8 @@ export interface ShapePainters {
   curse(settings: SettingsOf): WorldPainter;
   /** The Unbroken Charge's wave (unbroken.ts): it reads what is left of its shape's light itself. */
   unbrokenWave(settings: SettingsOf): WorldPainter;
+  /** The Unbroken Charge's flash on a block (unbroken.ts): the scene's item of the state `block`. */
+  unbrokenBlock(settings: SettingsOf): WorldPainter;
   /**
    * The Pyre Nova's ring of flame (pyre.ts): it reads what is left of its shape's light itself. `twice` (R192): the ring of a look the scene lists
    * twice, laid in two halves by the contract's word `over`; absent, the ring whole.
@@ -216,6 +218,9 @@ function cathedralOf(smoke: WorldPainter, beam: WorldPainter): WorldPainter {
 
 /** The phase of a shape that cannot hit yet (src/sim/contract/types.ts, WeaponShape.phase; the item's `state`). */
 export const TELL = 'tell';
+/** The scene's two words of the Unbroken Charge's seams, as a painter reads them in `state` (src/scenes/level/kinds.ts, CHARGE_ARMED: the rules' phase of a shape that waits; CHARGE_BLOCK: the scene's item of the shield's flash). tests/world/effects/unbroken.test.ts holds them one with the scene's. */
+export const CHARGE_ARMED = 'armed';
+export const CHARGE_BLOCK = 'block';
 
 /**
  * The shape of a wind-up is not drawn at all. The rules lay the Lance's thrust and the Bulwark's wave as a
@@ -428,10 +433,12 @@ export const MAELSTROM_SHATTER = 'shatter';
 export const THE_WILD_HUNT = 'the_wild_hunt';
 
 /** The Unbroken Charge's two shapes, each to its painter: the thrust's capsule, the wave's circle; no other shape is drawn. */
-function chargeOf(thrust: WorldPainter, wave: WorldPainter): WorldPainter {
+function chargeOf(thrust: WorldPainter, wave: WorldPainter, block: WorldPainter): WorldPainter {
   return (item, sink): void => {
-    if (item.shape === 'capsule') thrust(item, sink);
+    // the couched lane (the rules' capsule in the phase `armed`) is no thrust: it lays nothing (unbroken.ts)
+    if (item.shape === 'capsule') { if (item.state !== CHARGE_ARMED) thrust(item, sink); }
     else if (item.shape === 'circle') wave(item, sink);
+    else if (item.shape === 'sector' && item.state === CHARGE_BLOCK) block(item, sink);
   };
 }
 
@@ -515,8 +522,9 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // THE UNBROKEN CHARGE (the fusion of the Lance and the Bulwark; the mapper's row O961; the lead's rulings of
     // Dec 5, 2026, 2:05 AM MT on the look's sheet): a capsule a thrust, THE LANCE'S OWN, untinted; a circle the
     // wave, its front run out by the painter with the warm ring inside it (unbroken.ts); a wind-up lays nothing.
-    // The shield has no shape of the rules yet (the two seams asked of the scene by the lead on that day).
-    { look: UNBROKEN_CHARGE, painter: notTell(chargeOf(fading(settings, of.lance), of.unbrokenWave(settings))) },
+    // The shield's flash on a block is the scene's item of the state `block` (unbroken.ts, unbrokenBlock); the
+    // couched lane (phase `armed`) lays nothing; the shield ready has no shape of the rules yet.
+    { look: UNBROKEN_CHARGE, painter: notTell(chargeOf(fading(settings, of.lance), of.unbrokenWave(settings), of.unbrokenBlock(settings))) },
     // THE COMET FLAIL (the fusion of the Flail and the Fireball; game-plan/BALANCE-weapons.md l.1134; the lead's
     // order of Dec 9, 2026, 3:57 AM MT): the ball's circle the comet on its chain with its tail (comet.ts); the
     // circle of each fireball hurled THE FIREBALL'S OWN, laid as the look `fireball` lays it (fireballOf).

@@ -11,7 +11,12 @@ import { WINGS } from '../../../src/world/effects/mutations';
 import { BULWARK_PART, BULWARK_PART_SETTING, bulwarkWave } from '../../../src/world/effects/open';
 import { LANCE_PART_SETTING, lanceThrust } from '../../../src/world/effects/starters';
 import type { FrameBook } from '../../../src/world/effects/steel';
-import { CHARGE_LOOK, CHARGE_WAVE, unbrokenWave } from '../../../src/world/effects/unbroken';
+import { CHARGE_ARMED, CHARGE_BLOCK, CHARGE_LOOK, CHARGE_SHIELD, CHARGE_WAVE, blockStands, unbrokenWave } from '../../../src/world/effects/unbroken';
+import { CHARGE_ARMED as SCENE_ARMED, CHARGE_BLOCK as SCENE_BLOCK, CHARGE_LOOK as SCENE_LOOK, CHARGE_SHIELD_SHAPE } from '../../../src/scenes/level/kinds';
+import { FLARE } from '../../../src/world/effects/flare';
+import { PULSE_PART } from '../../../src/world/effects/mutations';
+import { pulseRadiusL } from '../../../src/world/effects/index';
+import { edgeAndShadow } from '../../../src/world/bodies/plan';
 import { AFTER, DIM_IN_MARK, TELL } from '../../../src/world/effects/weapons';
 import { raised, wholeLight } from './flare-pairs';
 
@@ -161,3 +166,116 @@ describe('the Unbroken Charge in the weapons\' register (O961)', () => {
     for (const shape of ['capsule', 'circle']) line(none)(item({ shape, size: R, x2: 9 }), { ...s.sink, picture: () => { throw new Error('laid a picture without a frame'); } });
   });
 });
+
+// THE SHIELD'S FLASH ON A BLOCK (the keeper's row O2951, Dec 12, 2026): the scene's item of the state `block`
+// (src/scenes/level/kinds.ts, CHARGE_BLOCK; tests/scenes/level/charge-seams.test.ts holds the scene's side) is laid as the
+// sheet's crescent over its dark edge (the sheet's U4 and U7), leaving evenly; the couched lane and a shield the rules do
+// not say ready lay nothing. No number of the game is typed: the shares are the painter's, read by name.
+describe('the Unbroken Charge\'s shield: the flash on a block (O2951)', () => {
+  const CRESCENT = `${PULSE_PART}/crescent-1`;
+  const BODY = settingNumber('rider_body_radius_L');
+  /** The shares the scene says over a flash of this many ticks, 0 on the block's tick: the test's own count, no number of the game. */
+  const LIFE = 9;
+  const SAID = Array.from({ length: LIFE }, (_, i) => i / LIFE);
+  type Word = 'on' | 'reduced' | 'off' | undefined;
+  const flash = (over: Partial<WorldItem>, word?: Word, book: FrameBook = every): Laid[] => {
+    const s = sink(103);
+    line(book)(item({ shape: CHARGE_SHIELD_SHAPE, state: CHARGE_BLOCK, angle: 0, ...over }), word === undefined ? s.sink : { ...s.sink, flashing: word });
+    return s.laid;
+  };
+  const paintOf = (l: Laid[]): Laid | undefined => l.find((c) => !c.add && c.tint === 0xffffff);
+  const lightOf = (l: Laid[]): Laid | undefined => l.find((c) => c.add);
+  const edgeOf = (l: Laid[]): Laid[] => l.filter((c) => !c.add && c.tint !== 0xffffff);
+
+  it('reads the scene\'s own words: the fusion\'s look, the states `armed` and `block`', () => {
+    expect({ CHARGE_LOOK, CHARGE_ARMED, CHARGE_BLOCK }).toEqual({ CHARGE_LOOK: SCENE_LOOK, CHARGE_ARMED: SCENE_ARMED, CHARGE_BLOCK: SCENE_BLOCK });
+  });
+
+  it('its shares are the sheet\'s (dev/unbroken.ts, U3, U4 and U7)', () => {
+    expect({ ...CHARGE_SHIELD }).toEqual({
+      at: CHARGE.shieldAt, lift: CHARGE.shieldLift, blockOut: CHARGE.blockOut, blockGlow: CHARGE.blockGlow,
+      edgeCopies: CHARGE.edgeCopies, edgeOut: CHARGE.edgeOut, edgeAlpha: CHARGE.edgeAlpha, crescentAt: CHARGE.crescentAt,
+    });
+  });
+
+  it('on the block\'s tick: the dark edge first, the crescent\'s paint over it at its whole strength, its light added last; one frame, the steel line\'s crescent', () => {
+    const l = flash({ t: 0 });
+    expect(l.length).toBe(CHARGE_SHIELD.edgeCopies + 2);
+    expect(new Set(l.map((c) => c.frame))).toEqual(new Set([CRESCENT]));
+    expect(l.slice(0, CHARGE_SHIELD.edgeCopies).every((c) => !c.add && c.tint === edgeAndShadow().darkRgb)).toBe(true);
+    expect(l[CHARGE_SHIELD.edgeCopies]).toMatchObject({ add: false, tint: 0xffffff, alpha: 1 });
+    expect(l[CHARGE_SHIELD.edgeCopies + 1]).toMatchObject({ add: true, tint: 0xffffff });
+    expect(l[CHARGE_SHIELD.edgeCopies + 1]!.alpha).toBeCloseTo(CHARGE_SHIELD.blockGlow * FLARE.share, 12);
+  });
+
+  it('stands before the knight on his facing, lifted to his chest, its farthest paint the shield\'s share of his body from his middle', () => {
+    for (const angle of [0, 1.1, -2.4]) {
+      const p = paintOf(flash({ t: 0, angle }))!;
+      expect([p.x, p.y]).toEqual([5, 6 - BODY * CHARGE_SHIELD.lift]);
+      expect(p.rot).toBeCloseTo(angle - CHARGE_SHIELD.crescentAt * Math.PI * 2, 12);
+      // the book's frame is 2 L wide: the piece was laid for the pulse's radius
+      expect(p.sx).toBeCloseTo((2 * BODY * CHARGE_SHIELD.at) / pulseRadiusL(), 12);
+    }
+  });
+
+  it('is thrown out by the flash\'s middle and is back where it began by its end; the edge goes with it', () => {
+    const at = (t: number): number => paintOf(flash({ t }))!.sx;
+    expect(at(0.5)).toBeCloseTo(at(0) * (1 + CHARGE_SHIELD.blockOut), 12);
+    expect(at(0.25)).toBeGreaterThan(at(0));
+    expect(at(0.25)).toBeCloseTo(at(0.75), 12);
+    for (const t of SAID) for (const e of edgeOf(flash({ t }))) expect(e.sx).toBeCloseTo(at(t), 12);
+  });
+
+  it('the dark edge is the bodies\' own, pushed out evenly round a turn', () => {
+    const e = edgeAndShadow(), push = (e.darkInsideL + e.darkOutsideL) * CHARGE_SHIELD.edgeOut;
+    const l = flash({ t: 0 }), p = paintOf(l)!;
+    edgeOf(l).forEach((c) => expect(Math.hypot(c.x - p.x, c.y - p.y)).toBeCloseTo(push, 12));
+    expect(new Set(edgeOf(l).map((c) => `${(c.x - p.x).toFixed(9)},${(c.y - p.y).toFixed(9)}`)).size).toBe(CHARGE_SHIELD.edgeCopies);
+  });
+
+  it('leaves in even steps, one for every share the scene says, under every word of Flashing: the paint, the edge and the light alike, and nothing at the end', () => {
+    for (const word of [undefined, 'on', 'reduced', 'off'] as const) {
+      for (const pick of [paintOf, lightOf, (l: Laid[]) => edgeOf(l)[0]]) {
+        const at = (t: number): number => pick(flash({ t }, word))?.alpha ?? 0;
+        const whole = at(0);
+        if (pick === lightOf && (word === 'reduced' || word === 'off')) { expect(whole, `${word}: the light is not laid`).toBe(0); continue; }
+        expect(whole, String(word)).toBeGreaterThan(0);
+        SAID.forEach((t, i) => { if (i > 0) expect(at(SAID[i - 1]!) - at(t), `${word}, the step to the share ${t}`).toBeCloseTo(whole / LIFE, 12); });
+        expect(at(SAID[LIFE - 1]!)).toBeCloseTo(whole / LIFE, 12);
+      }
+      expect(flash({ t: 1 }, word)).toEqual([]);
+      expect(blockStands(1)).toBe(0);
+    }
+  });
+
+  it('under `reduced` and `off` the light is not laid and the paint stays; with `on` and with no word the light is laid at its share and the paint is held at 1', () => {
+    for (const t of SAID) {
+      const on = flash({ t }, 'on');
+      expect(flash({ t })).toEqual(on);
+      for (const word of ['reduced', 'off'] as const) {
+        const alone = flash({ t }, word);
+        expect(alone.some((c) => c.add)).toBe(false);
+        expect(alone).toEqual(on.filter((c) => !c.add));
+      }
+      const light = lightOf(on)!, paint = paintOf(on)!;
+      expect(on.indexOf(light)).toBe(on.indexOf(paint) + 1);
+      expect([light.frame, light.x, light.y, light.sx, light.sy, light.rot]).toEqual([paint.frame, paint.x, paint.y, paint.sx, paint.sy, paint.rot]);
+      expect(light.alpha).toBeCloseTo(blockStands(t) * CHARGE_SHIELD.blockGlow * FLARE.share, 12);
+      expect(paint.alpha).toBeCloseTo(blockStands(t), 12);
+    }
+  });
+
+  it('the couched lane (a capsule in the phase `armed`) lays nothing; a shield the rules do not say ready (a sector `armed`, or live) lays nothing; a wind-up nothing', () => {
+    for (const t of SHARES) {
+      expect(lay({ shape: 'capsule', state: CHARGE_ARMED, t, x2: 11, y2: 6, size: 0.4 })).toEqual([]);
+      expect(lay({ shape: CHARGE_SHIELD_SHAPE, state: CHARGE_ARMED, t })).toEqual([]);
+      expect(lay({ shape: CHARGE_SHIELD_SHAPE, state: 'live', t })).toEqual([]);
+      expect(lay({ shape: CHARGE_SHIELD_SHAPE, state: TELL, t })).toEqual([]);
+    }
+  });
+
+  it('over a book with no crescent it lays nothing and throws nothing', () => {
+    expect(flash({ t: 0 }, undefined, () => null)).toEqual([]);
+  });
+});
+

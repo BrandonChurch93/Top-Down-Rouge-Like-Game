@@ -63,7 +63,7 @@ function ride(): Picture[] {
   if (!line) throw new Error('no line for the Unbroken Charge');
   const out: Picture[] = [];
   for (let n = 0; n < PATIENCE; n++) {
-    const report = sim.step(n === 0 ? [{ ...WAY, tick: sim.state.clock.tick }] : []);
+    const report = sim.step(n === 0 ? [WAY] : []);
     model.tick(sim.state, report.events);
     const tick = sim.state.clock.tick;
     const items = model.list(sim.state, 0).filter((d) => d.kind === 'shape' && d.look === CHARGE_LOOK).map((d) => {
