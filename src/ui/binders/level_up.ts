@@ -228,7 +228,12 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
       const copy = structuredClone(pattern);
       const size = (copy.size ?? 0) * share;
       const may = isDesc ? form.descLines ?? copy.lines ?? 1 : copy.lines ?? 1;
-      const takes = linesIn(wide(line, form.drawn(copy, size)), width, may);
+      // THE LINES A LINE'S WORDS TAKE (row O3316): as the face's own widths break them in the line's width
+      // (src/ui/own-words.ts `needOf`, the breaking the fit's judge uses), wherever the table of widths has come:
+      // a line is as high as the lines its words take, and the sample's count of lines is no cap on them (a
+      // line laid with fewer was a word over its own box). Until the table has come, the stand-in as before.
+      const told = form.need({ ...copy, box: [x, y, width, lineH], lines: may, size, text: undefined, text_key: line.key, vars: line.vars })?.lines;
+      const takes = told ?? linesIn(wide(line, form.drawn(copy, size)), width, may);
       // A description that stands alone has the whole room of the sample's lines, and every line it may take.
       const alone = isDesc && lines.length === 1;
       // Risen, it gives up the room of the sample's lines its own words do not fill (as the face measures them
@@ -237,7 +242,7 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
       const own = !alone || rise <= 0 || !footsUnderBody(p) ? 0 : Math.max(lineH * takes, form.need({ ...copy, box: [x, y, width, lineH * takes], lines: may, size, text: undefined, text_key: line.key, vars: line.vars })?.height ?? 0);
       const h = alone ? Math.max(lineH * takes, sampleEnd - top - (footsUnderBody(p) ? rise : 0), own) : lineH * takes;
       copy.box = [x, y, width, h];
-      copy.lines = alone ? may : takes;
+      copy.lines = alone ? Math.max(may, takes) : takes;
       if (copy.size !== undefined) copy.size = size;
       copy.name = `${card.name} line ${i + 1}`;
       copy.text_key = line.key;
@@ -469,11 +474,19 @@ function settleTags(form: CardForm): void {
 
 /**
  * How wide a tag is: as the cards of this hand's file draw that tag; else as any card of the file draws it; else
- * as wide as the place's own tag (the tag of a word the file draws nowhere: `Found`, and `Mutation` or `Evolve
- * Ready` on a short hand's file, which composes neither).
+ * the tag of a word the file draws nowhere (`Found`, and `Mutation`, `Evolve Ready` or `Supplies` on a hand's
+ * file that composes none), which is as wide as the place's own tag until the faces' widths have come.
  */
 function tagWidth(key: string, place: LayoutElement, form: CardForm): number {
-  return form.tagWidths[key] ?? form.tags[key]?.box?.[WIDTH] ?? place.box![WIDTH]!;
+  const drawn = form.tagWidths[key] ?? form.tags[key]?.box?.[WIDTH];
+  if (drawn !== undefined) return drawn;
+  // A WORD THE FILE DRAWS NOWHERE IS NOT LAID OVER ITS OWN BOX (row O3316: `Supplies` on a hand of the standard
+  // file, which composes no fallback card): where the faces' widths have come the tag keeps the room the
+  // place's own tag leaves beside its own word, and is never narrower than the place's. PICK (no line names a
+  // rounding): up to the next whole unit, as a ribbon's width is. To undo: answer `own`.
+  const own = place.box![WIDTH]!;
+  const [was, now] = [form.told(place), form.told({ ...place, text_key: key, text: undefined, vars: undefined })];
+  return was === null || now === null ? own : Math.max(own, Math.ceil(own - was + now - HAIR));
 }
 
 /** The key of the mount's line (game-plan/GAME-PLAN-text.md l.151, "Your mount gains {stage}."). */
