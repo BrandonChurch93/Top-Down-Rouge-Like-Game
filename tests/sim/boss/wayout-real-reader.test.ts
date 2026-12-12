@@ -83,8 +83,13 @@ vi.setConfig({ testTimeout: REAL_RIDE_MS });
  * moved with it and met no such lock any more; of the 30 seeds from the bed's first, each ridden beside its
  * twin, the stronger Warlord's lock is turned at 4, 18 and 23 on, a Muster Line each. The step is found by
  * the test as before; no clause is moved.
+ * NEW AGAIN (Dec 12, 2026, 12:40 to 12:48 AM MT; the bosses' builder's record J 169; the lead's bb93 and
+ * bb94): on the cut of the eighth round (13e37adf) a mover joined after this file's head moved the ride of
+ * the seed 18 on, which met no such lock any more. The same scan on the cut's own files, the 30 seeds from
+ * the bed's first, each ridden beside its twin with every line of the clause asked: the lock is turned at
+ * 0, 4, 23 and 29 on. Taken: 4 on, which turns before those movers and after them. No clause is moved.
  */
-const MUSTER_SEEDS_ON = 18;
+const MUSTER_SEEDS_ON = 4;
 
 /** The bed of the Reave's clause: the state of a ride the real fight reached, and the inputs of its next step (the header says whose). */
 interface ReaveBed { level: LevelId; fight: number; seed: number; inputs: InputBody[]; state: State }
