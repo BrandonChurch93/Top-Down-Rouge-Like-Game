@@ -15,6 +15,70 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 140: the sixtieth sweep: 5 of 36 stand, one held (the Solar Standard's When, "no zone is already planted"), four change nothing (Dec 11, 2026, 6:46 PM MT, clock read)
+
+THE SIXTIETH SWEEP. Head: agent/elites-sweep 6bdf756489f04b96c7eca5f0afbda6ef24be824c (tree 412ea7f3; two
+commits over f42a0f63, the head of the fifty-ninth: 2b646570, the tests and the note, and the head, one word
+of the note alone, the band's hand named by its name; one file of tests/sim/enemies/elites:
+sweep-edges.test.ts +69 and -0; no file of src; the cure is not on this line, its head unchanged,
+agent/elites-snap-not-his-red 9f5c899de4d21fc7280a34de56499da49663997f). Pushed and read back by git
+ls-remote. Free disk 6244 MB.
+
+MEASURED on that head (6:44:16 PM to 6:45:07 PM): the fast folder with tests/engine-math.test.ts (real-loop
+and soak files left out) 67 files, 3347 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node
+tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak
+files, the whole npm test, the build, tests/lands.
+
+THE SWEEP. Seed 60, the third set, 6:13:01 PM to 6:29:26 PM, alone: 36 changes (30 of play.ts, 6 of
+cards.ts); 31 caught and 5 stood, none without an end. No row called caught took more than twice the
+folder's time (the longest 46 s), so none was owed a run alone. Caught, by operator: a whole statement
+dropped 16 of 17; "continue;" to ";" 2 of 3; the statement after an "if (...)" dropped 4 of 4; ": true" to
+": false" 2 of 3; a minus dropped 5 of 5; ".push(" to ".unshift(" 0 of 1; "else if (" to "if (" 0 of 1;
+"[0]" to "[1]" 2 of 2. The four files equal to the kept copies by cmp after it and after each run below, no
+vitest left running.
+
+HELD, one (red with the change, MEASURED 6:38 PM on 2b646570, whose tests are the head's: 2 failed, the
+plain card and the veteran's; green without):
+- play.ts l.983, `groundZone`, the zone's own hazard, "own: { elite: true" with "false". The card's When,
+  "no Solar Standard zone is already planted" (ENEMIES-elites.md l.272), is held in the hand by that word
+  alone (`inPlay`: a thing of the card's last cast that lies holds its next cast), beside her cooldown,
+  which the card's end counts from the zone's end and is always the later. So no ride of the game parts the
+  two: STATED by reading, and by the probe (the same 384 hashes with the word itself left out of them; with
+  it in, 12 differ, the plays of that card, by the word alone). Held on a bed whose cooldown the test lays
+  to nothing on every tick of the zone, as many walkers again as the zone links standing between her and the
+  staff, so that one in her reach holds no link, as the When asks: the card does not begin while the zone
+  lies, and on the same field with the zone over it does. With the change: "tick 95: no card begins while
+  the zone is planted: expected 0 to be less than 0". At the foot of
+  tests/sim/enemies/elites/sweep-edges.test.ts, "the sixtieth sweep".
+
+CHANGE NOTHING, four, each STATED by reading and by the probe (no test; the same 384 hashes with each as
+without: the plays of the fifty-ninth sweep, the knight then brought in to the body and out again, the bag's
+sites and its backing off hashed beside the rest):
+- play.ts l.568, `hiddenLate`, "continue;" with ";" (a mark due later that is no tell, one whose cast is
+  hidden already, one spent before, would be asked of the window all the same and could hide its cast).
+  MEASURED on the cards of the sixteen, plain and veteran: every neutral mark is laid from the tell's first
+  tick and none later; no mark has no tell of its own; the 16 kinds of mark the probe saw wait in the bag
+  all hurt and have a tell. A cast named twice is hidden once. A mark spent before is not laid whatever the
+  window shows; the marks that may be spent are of Sunburst Split-Orb and Tri-Orb Barrage, each later mark
+  of its act is spent by the same word with it, and none of them asks for itself. NOT PROBED: a window that
+  hides a spent mark's paint; by reading alone.
+- play.ts l.1633, `seedPatch`, "bag.sites.push(" with "unshift(": the list is read by `some` and `filter`
+  alone.
+- play.ts l.1815, `leastOf`, "leasts.set(card.heading, least);" dropped: a memo; the answer is read anew
+  each time.
+- play.ts l.1923, `keepBand`, "else if (d < begin)" with "if (": the two lines both hold only where the
+  backing off begins farther out than it ends. MEASURED on the 5 bands of the data: none does (Blizzard
+  Caller begins nearer in than the band's near edge, the others at it); with no band the two are one figure.
+
+TALLY, sweeps 8 to 60 (ELITES 139's figures and this sweep's): 1,458 changes, 1,179 caught, 2 did not end,
+277 stood: 100 held, 169 change nothing, 8 named and not held; beside them 2 made by hand, held. 1,714 rows.
+
+THE TOOL'S COUNT at seed 61, read on agent/elites-sweep: play.ts 293 changes on 258 lines; cards.ts 20
+changes on 17 lines; none of reads.ts or way.ts.
+
+MAILS: el111 (6:13 PM) to the lead. No call of the API by me since 5:14 PM. Every git of this head and of
+this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 139: the fifty-ninth sweep: 6 of 36 stand, one held, five change nothing; two tests of mine stood on the cards' memo, mended (Dec 11, 2026, 6:12 PM MT, clock read)
 
 THE STORED RIDES THAT MOVE WITH THE CURE (the lead's el53): from this record on the 17 paths stand at the
