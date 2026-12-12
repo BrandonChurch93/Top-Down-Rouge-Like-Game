@@ -1,5 +1,45 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 178: NO MOVER, A TEST ALONE, RED ON PURPOSE, NO CURE. THE ENTRY SOUNDS OF THE FRAME'S BODIES OF EVERY LAND: TEN ROWS ARE NOT ASKED ON THEIR ENTRY KEY
+
+WRITTEN 5:52 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-entry-keys-all, this
+report's commit, two over ddcad76a3237650a3876b675b04728a982c63ba2 (agent/boss_builder-o3332, J 177). MY PICK
+by rule 24, said to the lead at 5:47 AM; TO UNDO: the head is not joined. It rides in no round by itself.
+
+- THE COMMIT: b00a054f50b29ceca6edd7647cdefb2a990baf47, ONE path, new, in my folder:
+  `tests/sim/boss/frame-entry-key-sounds-every-land.test.ts`. No file of src touched.
+- WHAT IT HOLDS: every fight of every land the frame plays itself (`kindOf`: a giant or a Breaker); of each
+  card, the rows of the sound list of its own name for which the data names an entry key or the map
+  (game-plan/sound/coverage.tsv) writes "<sound> at entry key <n>" on its line; each asked once in the
+  entry, on the first tick of its key, both seeds of the bed.
+- MEASURED (one run, alone, niced, --fsModuleCache=false): 18 rows of 14 cards in 26 fights, 52 rides. 20
+  tests: 10 passed, 10 failed, exit 1. (A), (B) green. GREEN ROWS: B064, B065, B071 (land 1), B340, B345,
+  B346, B612 (land 7), B415 (the Giant Brazen Eye-Wheel's eyewheel_roll, key 1).
+- THE TEN RED, in every ride of each.
+  Asked on NO tick of the entry: B563 Giant Bog Drowned, wet hook rasp, key 1; B122 Drowned Colossus, bell
+  lip rasp, key 2; B219 Avalanche Ettin, twin-voice frost roar, key 3; B246 Giant Glacial Ram, Heavy
+  cloven-hoof stomp, key 1; B275 Giant Iron Juggernaut, Heavy iron-greave stomp, key 1; B414
+  eyewheel_spin_up and B417 rim_sparks of the Giant Brazen Eye-Wheel, key 2; B420 Giant Dawn Lancer,
+  lancer_stamp, key 2.
+  Asked A KEY EARLY, on the lock's tick, for key 2: B696 Giant Snow Stalker's entry sound; B353 Gold-Seam
+  Titan, titan_grind_step.
+- NOT HELD (the map's sound has no row of the card's own name): the Giant Gargoyle Hound's chain_clatter
+  (the lead's bb96), the Drowned Colossus's stone wade, the Giant Frost Draugr's heavy snow crunch, the
+  Avalanche Ettin's Heavy snow crunch footsteps.
+- `tsc --noEmit` exit 0 before the commit. `node tools/skips.mjs --check` PASS. No other file ridden for
+  this record; the whole `npm test` NOT RUN.
+- A FAULT OF MY OWN IN THE FIRST RUN, mended before the commit: the test read a row's own words of a key
+  by their capitals alone and so failed (A) on B696 ("entry key 2"); the letters' case is set aside now,
+  and a key the data alone names (B219, "Entry pose 3") stands by the data.
+- THE READ OF 4:26 TO 4:34 AM (no commit, no join): the enemies' builder's f80c9c4a against my 815ef2e9 by
+  merge-tree: the kiter file merges without a knot; two knots, tests/sim/boss/wayout-real-reader.test.ts
+  (the seeds) and tests/tools/skips.list.ts (words). A FAULT OF MINE THERE, said at 4:32 AM to the prober
+  and the lead: one `git cat-file --batch-check` typed without GIT_NO_LAZY_FETCH=1 drew four small packs
+  unasked (164,803 B); killed at once, nothing removed.
+
+FILES OF ANOTHER HAND: none changed. The test loads tests/lands/la7/elite-ride.ts (`begin`, `hands`), by its
+owner's word of 3:27 AM.
+
 ## J 177: THE ENTRY SOUNDS OF THE FIRST LAND'S GIANTS (THE KEEPER'S ROW O3332) AND OF TWO GIANTS OF LAND 7 (B340, B612, THE LEAD'S bb95 (2)): CURED. MY COMMIT NO MOVER; THE HEAD CARRIES THE DATA'S, WHICH MOVES MANIFEST
 
 WRITTEN 4:15 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3332, this
