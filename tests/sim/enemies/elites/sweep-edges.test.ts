@@ -624,6 +624,21 @@
 // no reach on this folder's tests).
 // `hold`, "if (cards.length === 0) return;" with ";": the module asks `hold` of a body its hand `has`, and
 // `has` is that the body's cards are more than none (probed: no reach with none on this folder's tests).
+// THE SIXTY-THIRD SWEEP (seed 63): five stood; one is held, at the foot of this file.
+// `shatter`, "k.hz = -1;" dropped: with his staff broken the key went on naming the arc of the cancelled
+// tell through the staff's Recovery (the key named a hazard on each of the 10 reaches of this folder's
+// tests, and none read it after). Held: no hazard from the tick the staff breaks to the card's end.
+// Four change nothing, each STATED by reading and by the probe (the same 576 hashes with each as without).
+// `moved`, a sweep's "if (m.walls === true) open = Math.min(open, shotOpen(state, m));" dropped: `tick` has
+// written how far such a sweep is open before this is read, the twenty-third sweep's fact at its foot, where
+// "Math.min(" stood against "Math.max(" (probed: 238,249 reaches on this folder's tests, the line shortens
+// what is open on none).
+// `layPools`, "laid += 1;" dropped: the count of one cast ends the laying of no site. The wake names no
+// count (231 of the 340 reaches) and the veteran's spill names no more sites than its count (the rest), a
+// fact held at the foot.
+// `boxRound`, a sector's "xs.push(" with "unshift(": the list is read by its least and its most alone.
+// The veteran's Crystal Hail Fan, "acts.push({...}, {...})" with "unshift(": the two acts are laid in one
+// call onto a list that holds none, in the same order either way.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
@@ -6793,5 +6808,58 @@ describe('the sixty-second sweep: the bearings of a fan, each side of the lock (
     expect(n('inner_deg'), 'the arch is open').toBeGreaterThan(0);
     expect(n('outer_deg'), 'the outer of a pair lies outside the inner').toBeGreaterThan(n('inner_deg'));
     same(turnsOf(cardOf(makeEliteBed(eliteOf(heading), false, veteran), heading), () => true), [-n('outer_deg'), -n('inner_deg'), n('inner_deg'), n('outer_deg')], heading);
+  }, LIMIT_MS);
+});
+
+// THE SIXTY-THIRD SWEEP (seed 63).
+
+describe('the sixty-third sweep: a staff broken in its tell, and the key of the card\'s first hazard (ENEMIES-elites.md l.542, "cancels immediately"; ../../../../src/sim/enemies/frame.ts CardKeys, `hz`)', () => {
+  it.each([false, true])('a veteran %s: the key names the arc while it is told, and no hazard from the tick the staff breaks', (veteran) => {
+    const heading = 'Resonant Chime-Staff, Chime Caller';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading), false, veteran);
+    const spot = PLAYS.find((p) => p.heading === heading)!.rider(n);
+    bed.rider(spot.x, spot.y);
+    const card = bed.cards[start(bed, heading)]!;
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    bed.step(half(card.acts[0]!.tell));
+    expect(bed.keys().st).toBe('tell');
+    const staff = bed.state.enemies.find((o) => o.form === 'part' && o.parent === bed.e.id && !o.gone);
+    expect(staff, 'the staff is planted').toBeDefined();
+    const told = bed.keys().hz;
+    expect(bed.hazards().some((h) => h.id === told && h.phase !== 'spent'), 'the key names a mark of the tell that stands').toBe(true);
+    const hit: EnemyHit = { enemyId: staff!.id, amount: staff!.maxHp, crit: false, weapon: 'test.weapon' as DataId };
+    expect(elites.partHit!(bed.state, bed.ctx, bed.e, staff!, staff!.maxHp, hit, bed.host)).toBe(staff!.maxHp);
+    expect(bed.keys().st, 'into the staff\'s own Recovery on that tick').toBe('recover');
+    expect(bed.keys().hz, 'the key names no hazard').toBe(-1);
+    // And through the Recovery, to the card's end.
+    const at = bed.bag().card;
+    stepWhile(bed, () => bed.bag().card === at, () => {
+      expect(bed.keys().hz, `tick ${bed.state.clock.tick} of the Recovery: the key names no hazard`).toBe(-1);
+      bed.step();
+    }, heading);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-third sweep: what the count of a spill leans on (ENEMIES-elites.md l.192, "attempts up to `min(2, TrollBilePoolCap - live_troll_pools, legal_sites)`"; play.ts `layPools`)', () => {
+  it('a card that spills names no more sites than its count of one cast, so the count cuts no site short; the one card that spills is the veteran\'s Belly Belch', () => {
+    // ../../../../src/sim/enemies/elites/play.ts `layPools`: "if (poolsInPlay(state, pool) >= cap || laid ===
+    // most) return;". The wake of a Stampede names no count; the spill names one, and as many sites. Were a
+    // spill to name more sites than its count, the count would end the laying, and its owner then holds that.
+    const spills: string[] = [];
+    const lock = lockOf({ x: 0, y: 0 }, off(1));
+    for (const veteran of [false, true]) {
+      for (const name of [...new Set(PLAYS.map((p) => eliteOf(p.heading)))]) {
+        for (const card of makeEliteBed(name, false, veteran).cards) {
+          if (!card.spill) continue;
+          expect(veteran, `${card.heading}: a spill is a veteran's`).toBe(true);
+          spills.push(card.heading);
+          const sites = card.spill.sites({ x: lock.ox, y: lock.oy }, lock.ux, lock.uy);
+          expect(sites.length, `${card.heading}: it names a site`).toBeGreaterThan(0);
+          expect(sites.length, `${card.heading}: its sites against its count`).toBeLessThanOrEqual(card.spill.most);
+        }
+      }
+    }
+    expect(spills).toEqual(['Belly Belch, Bile-Belly Troll']);
   }, LIMIT_MS);
 });
