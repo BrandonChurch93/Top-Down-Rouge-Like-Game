@@ -136,7 +136,8 @@ try {
       console.log(`bodies tougher level: ${WINDOW}, ${level}: ${f.look} ${f.word.toUpperCase()}: first well inside the view at tick ${f.tick} (the wave's clock at ${now.waveS.toFixed(1)} s), id ${f.id}; regulars in the view then: ${now.inView.plain} plain, ${now.inView.tougher} tougher`);
       // and the steps after it, a picture each, for the note (the same ride: the word's first tick is still watched)
       for (let k = 1; k <= AFTER; k++) {
-        const on = await say('rideToWords', (f.tick + k) / HZ, []);
+        // half a tick short of the tick sought: a tick over the rate times the rate is not always that tick in a float (tests/world/bodies/ride-to-tick.test.ts)
+        const on = await say('rideToWords', (f.tick + k - 0.5) / HZ, []);
         await say('show', 0);
         if (on.end) break;
       }
