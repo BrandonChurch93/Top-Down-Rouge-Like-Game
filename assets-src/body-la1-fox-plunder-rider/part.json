@@ -1,6 +1,7 @@
 {
   "part": "body-la1-fox-plunder-rider",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 521,
     "L": 1.85,

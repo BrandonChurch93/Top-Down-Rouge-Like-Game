@@ -1,6 +1,7 @@
 {
   "part": "body-la1-brigand-crossbowman",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 405,
     "L": 0.7,
@@ -20,6 +21,14 @@
       "of": [
         "keys/move-1.png",
         "edge/move-1.png"
+      ],
+      "dangerExclude": [
+        [
+          585,
+          285,
+          623,
+          314
+        ]
       ]
     },
     {
@@ -29,6 +38,14 @@
       "of": [
         "keys/move-2.png",
         "edge/move-2.png"
+      ],
+      "dangerExclude": [
+        [
+          588,
+          284,
+          625,
+          313
+        ]
       ]
     },
     {
@@ -38,6 +55,14 @@
       "of": [
         "keys/move-3.png",
         "edge/move-3.png"
+      ],
+      "dangerExclude": [
+        [
+          587,
+          296,
+          622,
+          325
+        ]
       ]
     },
     {
@@ -47,6 +72,14 @@
       "of": [
         "keys/move-4.png",
         "edge/move-4.png"
+      ],
+      "dangerExclude": [
+        [
+          577,
+          284,
+          614,
+          312
+        ]
       ]
     },
     {
@@ -56,6 +89,14 @@
       "of": [
         "keys/idle-1.png",
         "edge/idle-1.png"
+      ],
+      "dangerExclude": [
+        [
+          593,
+          280,
+          630,
+          310
+        ]
       ]
     },
     {
@@ -65,6 +106,14 @@
       "of": [
         "keys/idle-2.png",
         "edge/idle-2.png"
+      ],
+      "dangerExclude": [
+        [
+          587,
+          256,
+          623,
+          285
+        ]
       ]
     },
     {
@@ -74,6 +123,14 @@
       "of": [
         "keys/hit-1.png",
         "edge/hit-1.png"
+      ],
+      "dangerExclude": [
+        [
+          539,
+          170,
+          577,
+          201
+        ]
       ]
     },
     {
@@ -83,6 +140,14 @@
       "of": [
         "keys/hit-2.png",
         "edge/hit-2.png"
+      ],
+      "dangerExclude": [
+        [
+          593,
+          281,
+          628,
+          309
+        ]
       ]
     },
     {
@@ -92,6 +157,14 @@
       "of": [
         "keys/arrival-1.png",
         "edge/arrival-1.png"
+      ],
+      "dangerExclude": [
+        [
+          563,
+          352,
+          609,
+          380
+        ]
       ]
     },
     {
@@ -101,6 +174,14 @@
       "of": [
         "keys/arrival-2.png",
         "edge/arrival-2.png"
+      ],
+      "dangerExclude": [
+        [
+          576,
+          306,
+          621,
+          334
+        ]
       ]
     },
     {
@@ -110,6 +191,14 @@
       "of": [
         "keys/arrival-3.png",
         "edge/arrival-3.png"
+      ],
+      "dangerExclude": [
+        [
+          592,
+          283,
+          632,
+          311
+        ]
       ]
     },
     {
@@ -119,6 +208,14 @@
       "of": [
         "keys/windup-1.png",
         "edge/windup-1.png"
+      ],
+      "dangerExclude": [
+        [
+          576,
+          337,
+          611,
+          367
+        ]
       ]
     },
     {
@@ -128,6 +225,14 @@
       "of": [
         "keys/windup-2.png",
         "edge/windup-2.png"
+      ],
+      "dangerExclude": [
+        [
+          574,
+          377,
+          611,
+          407
+        ]
       ]
     },
     {
@@ -137,6 +242,14 @@
       "of": [
         "keys/windup-3.png",
         "edge/windup-3.png"
+      ],
+      "dangerExclude": [
+        [
+          558,
+          383,
+          593,
+          413
+        ]
       ]
     },
     {
@@ -191,6 +304,14 @@
       "of": [
         "keys/recovery-3.png",
         "edge/recovery-3.png"
+      ],
+      "dangerExclude": [
+        [
+          581,
+          281,
+          624,
+          309
+        ]
       ]
     },
     {
@@ -200,6 +321,14 @@
       "of": [
         "keys/death-1.png",
         "edge/death-1.png"
+      ],
+      "dangerExclude": [
+        [
+          590,
+          290,
+          626,
+          319
+        ]
       ]
     },
     {

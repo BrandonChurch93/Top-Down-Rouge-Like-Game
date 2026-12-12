@@ -305,3 +305,10 @@ The banner, in every figure: a large ragged burnt-orange cloth, as wide as his t
 
 COLOUR RULE: no magenta, pink, rose or crimson anywhere on the figure; warm glows are amber, orange or gold.
 ```
+
+## The body test at the game's cut size: the word `dangerTest` (Dec 12, 2026, 2:41 AM MT, the clock read; the keeper's row O3229). NO PICTURE MADE OR CHANGED, NO TAKE
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- `part.json` says `"dangerTest": true` at its top (the sheets' builder's form, his word of 2:18 AM MT): the body test (`game-plan/GAME-PLAN-settings.md`, the line `Body test, the one measure`) is measured and cured at the game's cut size by his packer on every part that says it; the owner of a part says the word (the bodies' builder's line of 2:13 AM MT). The Herald carries no danger source of his card: no frame names a box to leave out. The word is laid by hand (no script writes this part whole). Held by `tests/world/rider/danger-word.test.ts`.
+- THE SHEETS' CHECK IS RED ON THIS CHANGE UNTIL HE PACKS ANEW, SAID IN PLAIN WORDS: `public/assets/la1/pack.json` keeps the sha256 of every `part.json` (its `sources`), so `node pipeline/art/pack.mjs --check` is red on a tree that holds this `part.json` and the pack as it stood (the sheets' builder's word of 2:18 AM MT, STATED; the check is not on this seat's lines and was NOT RUN by me). The change stands on a name of its own (`agent/knight-danger-word`, the lead's pr142 (5)), rides in no round and no join by itself, and lands only under the sheets' builder's head that packs it.

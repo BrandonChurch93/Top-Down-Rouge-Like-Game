@@ -90,3 +90,15 @@ flat or plastic material (in black the quiver, the belt and the gloves sink into
 - NOT DONE: no sheet WITHOUT the glint exists for this form (no tree of this branch draws him so any more); the place stands on the measure of his own keys (the section above) and on the first step's red here.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+## The body test at the game's cut size: the word `dangerTest` and the quarrel's box on each frame (Dec 12, 2026, 2:41 AM MT, the clock read; the keeper's row O3229). NO PICTURE MADE OR CHANGED, NO TAKE
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- The whole account is the regular's (`assets-src/body-la1-brigand-crossbowman/RECIPE.md`, the section of the same name). This part says `"dangerTest": true` as the regular does, and each frame whose key carries the quarrel names ITS OWN box, from this folder's `keys/quarrel.json`.
+- A STEP AFTER `make.py`, AND WHY: `make.py` lays the regular's `part.json` down again under this part's name, the word and the regular's boxes with it. They are not this form's boxes (its keys are other takes). After `make.py`, run
+
+      python3 assets-src/body-la1-brigand-crossbowman/danger-word.py assets-src/body-la1-brigand-crossbowman-tougher
+
+  `tests/world/rider/danger-word.test.ts` is red until then. `make.py` was NOT ridden for this change, and nothing in it was changed.
+- THE SHEETS' CHECK IS RED ON THIS CHANGE UNTIL HE PACKS ANEW, SAID IN PLAIN WORDS: `public/assets/la1/pack.json` keeps the sha256 of every `part.json` (its `sources`), so `node pipeline/art/pack.mjs --check` is red on a tree that holds this `part.json` and the pack as it stood (the sheets' builder's word of 2:18 AM MT, STATED; the check is not on this seat's lines and was NOT RUN by me). The change stands on a name of its own (`agent/knight-danger-word`, the lead's pr142 (5)), rides in no round and no join by itself, and lands only under the sheets' builder's head that packs it.
