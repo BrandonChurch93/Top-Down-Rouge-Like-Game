@@ -1,5 +1,44 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 12:02 PM MT, Dec 12: the lead's kp65 of 11:38 AM is in and is being laid into rev 312; picks 1366 to 1379; two deals of mine withdrawn
+
+No rev in this entry: rev 312 of `work/OWED.md`, THE LANDING REV OF THE EIGHTH ROUND (T68), is NOT DONE: its store is being made again with the lead's mail of 11:38 AM MT (his kp65) folded in; its page is not made; nothing of it is pushed or handed in. The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN. Free 10,486 MB (MEASURED, `df`). Every count of a lot below is STATED by the seat named; I rode nothing. Main is `02dfdff035c829feb1a1b9021385ca3a125d15e6` by the prober's word of 10:22 AM MT; I read of it ancestry and file names alone.
+
+THE LEAD'S kp65 (STATED, his mail of 11:38 AM MT), as I lay it in rev 312:
+- CLOSE by his word, seven: O3259, O3073, O3100, O1634 (it bore the mark of the first ten minutes), O2955, O2832, O1856. Their grounds are not run or read anew by me.
+- STAY, his two exceptions: O3255 (cure 3c6fabe0 not under main by his compare) and O2796 (test of 53bac50e not under main by his compare). His compares are not made by me.
+- MARKS: O2969 set, his yes; O2577, O3007, O1280 lose the mark and stay, his yes; O2804 holds none by his rule (c) of 7:38 AM (MEASURED: it bore none in the store of rev 311, nothing is struck).
+- O2673 stays for its second half. O3253: he asks its owner; the row names none; by the head's name (`agent/screens-3-o3253`) it is the third screens' helper's: my reading of the name alone, to be said to him in the hand-in.
+- NEW ROWS, none marked: O3372 the page that pauses itself (opened by him, kind UNKNOWN, under him until the prober's measure); O3373 and O3374 the gold fleck of O3370 asked of the knight's painter's and the giants' painter's rim pictures; O3375 `src/world/sheets/dev/tells.mjs` writes into a tracked folder (the sheets' builder's); O3376 no line of `src` sets the kind of the audio session (the phone tests).
+- PICK: his row to open of the tool that fetches by itself (his (11)(a)) is open row O3328 since rev 310 (MEASURED in the store): no second row; his line of the places and the cure is laid on it.
+- PICK: rows O3373 and O3374 are written with the bodies' builder's correction of 11:52 AM MT (STATED: the rim laid by code is on his own four parts alone; the painters' rims are made pictures, how made NOT READ by him), so each row asks the painter's own count and names no cure.
+- PICK: O3372 names the open rows O794, O1365 and O2009, each another case of a pause the ride lays on itself by its own words; it joins none (read in the store before numbering).
+
+O3295, MY PICK, said to the lead at 11:40 AM MT to stand unless he says no: it closes in rev 312 by his ruling of 2:11 AM MT (pm304 (1)) on the scene's builder's second measure, made on main 02dfdff0 (STATED by him: 5 of 5 falls of a middle boss, no screen in the fall's ticks 0 to 67, first screen at fall tick 68). Floor reader 3 saw the fault on the built page of e6621f0f that morning (STATED), the tree before. Left and named on the row: the measure file is of no head; the built page of 02dfdff0 is NOT RUN; floor reader 1 rides it (pick 1370).
+
+TWO DEALS OF MINE WITHDRAWN, my faults of dealing:
+- CURE LOT O2762 (pick 1366): its Resume half is row O2617's; withdrawn before a commit.
+- PICK 1368 (floor reader 3): the head I named, b965de97, diverged from e6621f0f (STATED by him: 21 ahead, 2,950 behind); withdrawn; O2617's core half went back to V1.
+
+PICKS of the keeper since 11:34 AM MT (RULE 24 (1); each by HIGH mail, the lead's pm273 (6)):
+- 1367, the contract's builder: read of O3188, O3187, O3146, O1436 against his cut 13e37adf. IN 11:46 AM (STATED): cured under the cut, which is under 02dfdff0 by GitHub's compare; left 360ae0d0 (O3187) and 5034bedc (O2633) not under; O1436's binder still reads hasSteered; NOT RUN on 02dfdff0. I close none on it (pm273).
+- 1369, LOT ADJ, floor reader 5: a second reading of LOT ADE's 77. IN 11:52 AM (STATED): agree on all four fields 63, differ on any 14; both readers agree on a move of kind (a) or (b) on 9 rows (O211, O582, O1182, O1871, O2051, O2084, O2952, O3069, O3277).
+- 1370, LOT ADK, floor reader 1: O3295 with O2979 first on the built page of 02dfdff0, then first hand 3 and behind a Defeat 11.
+- 1371, the giants' painter: O3374's count; one-line answers on O1477, O1779, O1292, O1212, O2403. IN 11:44 AM (STATED).
+- 1372, LOT ADL, the sample mapper: the one sheet of the rows that stand on Brandon, a line a row in plain words, for the lead's kp65 (9).
+- 1373, LOT ADM, the scene's builder: 40 rows that name 30 files of tests/sim new on 02dfdff0.
+- 1374, LOT ADN, floor reader 9: 18 marked rows on or behind the Defeat.
+- 1375, the tools' builder: three entries of the skips list that name a closed row, ridden on 02dfdff0; a test that the rows a lift names are open; O3119, O3282, O3294, O3300.
+- 1376, CURE LOT O2283, the contract's builder, lent file `src/ui/bind.ts`. STOPPED by him at 11:56 AM (STATED, MEASURED by him on the cut 13e37adf): the cure needs `src/ui/strip-words.ts` too and a ruling on which way a plate of the strip grows; no head. The ruling goes to the lead in the hand-in.
+- 1377, LOT ADP, floor reader 4: 113 rows on another owner. FIRST 40 IN 11:56 AM (STATED): the column fits 14, does not fit 26; owner could build now 3 (O75, O461, O171 with a doubt).
+- 1378, LOT ADQ, floor reader 2: Pause 4, Settings and Remap 14, Codex 4, controller lost 3, phone turned 1.
+- 1379, LOT ADR, floor reader 5: a second reading of the 36 rows of LOT ADH that quote floor reader 4 alone; O1281 and O2967 first.
+
+IN SINCE 11:34 AM, kept for rev 313 (each STATED by its seat): LOT ACS on the built page of 02dfdff0 (floor reader 1: SEEN STILL O2968, O2969, O3316, O3261; GONE ON THE LIVE PAGE O3112, a marked row, the lead's to close; DID NOT STAND O2911, O3249, O2954's Defeat half); LOT ADF (V1); LOT ADG (the sample mapper: 86 marked rows, 7 with no ground for the mark: O1733, O2577, O2635, O2636, O3007, O3065, O3228); LOT ADH (floor reader 4); LOT ACB (floor reader 9: O2966 reached on a new save's Level 1; O3366 NOT SEEN in 16 pairs); LOT ABI (floor reader 2: O3201 NOT SEEN on a first ride, SEEN 4 of 4 on the second); the tools' builder's hand-in da0b93a5 of pick 1333; the data's builder's hand-in 7a03a065 of O3063; the weapons' helper's sixth file of LOT SG (16 of 16 caught, no commit).
+A RED A SECOND SEAT MET, NOT A NEW FAULT: floor reader 10 (LOT ACN), `tests/sim/enemies/rally-under-strip-count.test.ts` l.187 on c66fa501, 1 failed twice (STATED). Its owner, the enemies' builder, at 12:00 PM MT: of the stored kind, known and said to the lead (en85, en90); it comes with the movers under f80c9c4a, not with O706's own code; cured by the one recording of the stored rides after the movers are joined. I laid no row; it goes on O1035 in rev 313.
+
+NOT DONE, mine: rev 312's page, push and hand-in; the lead's three words owed to floor reader 10 (O3274, O3245 under Reduce motion, O2978), one line each, in the hand-in; a row for Brandon's pick of a start under `field_zoom_start` if the store holds none (the tools' builder's line); O1436's binder half; the tools' builder's lifts with the head da0b93a5 on each row.
+
 ## 11:34 AM MT, Dec 12: rev 312's store is made (no close, 8 new rows, O407 open again); picks 1362 to 1365; five more lots in
 
 No rev in this entry: rev 312 of `work/OWED.md`, THE LANDING REV OF THE EIGHTH ROUND (T68), is NOT DONE: its store is made in my scratch, its page is not, nothing of it is pushed or handed in. The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN. Free 10,500 MB (MEASURED, `df`). Every count of a lot below is STATED by the seat named; I rode nothing.
