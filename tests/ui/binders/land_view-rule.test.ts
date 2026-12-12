@@ -21,7 +21,7 @@ import { needOf, widths } from '../../../src/ui/own-words';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
 import { layPointedRules } from '../../../src/ui/pointed-rule';
-import { G2_READS_FILES_MS, boundOf, carried, said, rulesClosed } from './g2-kit';
+import { G2_READS_FILES_MS, boundOf, carried, g2Patience, said, rulesClosed } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
@@ -181,7 +181,7 @@ describe('the land rule\'s name on the level panel', () => {
     // Some panel holds a found weapon's row its level does not show, and some holds none.
     expect(closed).toBeGreaterThan(NONE);
     expect(closed).toBeLessThan(seen);
-  });
+  }, g2Patience('landRuleNames'));
 
   it('as the page lays it, a level that shows another event stands down to its bosses as it stood without the rule of own words: its event and all over the bosses keep their boxes', () => {
     // A level that shows no event shows no block of it, and the boss rows are composed to the level's own names:

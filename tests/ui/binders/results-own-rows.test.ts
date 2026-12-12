@@ -45,7 +45,7 @@ import { bind as bindResults, screens } from '../../../src/ui/binders/results';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { needOf, over, panesOf, widestPiece, widths, wordWidth } from '../../../src/ui/own-words';
 import type { State } from '../../../src/sim/contract/index';
-import { carried, G2_READS_FILES_MS, plain } from './g2-kit';
+import { carried, G2_READS_FILES_MS, plain, calmOf, inRoomOf } from './g2-kit';
 
 /** The moment of a defeat inside a boss's or a giant's ring, and of a defeat outside one, the form of its rows (src/ui/flow.ts). */
 const RING = 'defeat_boss_ring';
@@ -248,7 +248,7 @@ describe('Victory and Defeat outside a ring: the rows of Damage by weapon laid a
     for (const screen of screens) for (const { name, moment, family, size, file } of carried(screen)) {
       const places = rowsOf(file.elements).length;
       if (places === 0) continue;
-      const form = moment === RING ? fileOf(ROWS_FORM, family, size) : null;
+      const form = calmOf(moment) === RING ? fileOf(inRoomOf(moment, ROWS_FORM), family, size) : null;
       for (let from = 0; from < IDS.length; from += places) {
         const ids = IDS.slice(from, from + places);
         const elements = mixed(state, ui, screen, file, ids, form === null ? undefined : (m) => (m === ROWS_FORM ? form : null));

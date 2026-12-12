@@ -103,8 +103,11 @@ const READS_MS = 60_000;
  * KIT 144; six before it). MEASURED Dec 6, 2026, 10:23 AM MT, with rows
  * (u), (v) and (w) and their four moments at the largest Text size: this file whole in 530,285 ms beside the 40
  * other files of the kit's list (it was about 400,000 before them). Twice that and more, so a slower machine or a
- * whole run beside it is no red of time. */
-const DRAWS_MS = 1_200_000;
+ * whole run beside it is no red of time.
+ * SINCE KIT 150 A RUN OF THE TOOL WAITS ITS TURN (stills_turn.mjs: two runs at one time on a seat), so this limit
+ * holds the wait behind the four other files of the folder that draw as well as the drawing: the five files' own
+ * drawing, one after another, is the most a file can wait. */
+const DRAWS_MS = 2_400_000;
 /** The most bytes that may stand in the folder of the stills at one time (KIT 144, row O2862). A figure of this
  * test's own and none of the game: 256 MiB. The folder held 777 MB on Dec 6 and 704 MB on Dec 10 by two readers'
  * measures, all the stills until the last row was measured. MEASURED Dec 10, 2026, alone, by `du -sb` of the folder

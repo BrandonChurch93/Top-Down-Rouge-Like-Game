@@ -15,6 +15,7 @@ import { at, config, ROOT } from '../../../tools/lib.mjs';
 import { ensureBuilt, launch, openPage, pngBytes, serveDist } from '../../../tools/browser.mjs';
 import { windowsOf } from '../../../src/core/config.mjs';
 import { SCREENS } from '../../../pipeline/art/ui_kit.mjs';
+import { takeTurn } from './stills_turn.mjs';
 
 // An asking of `<screen>/<moment>` draws that moment alone of that screen (more than one may be asked of a screen).
 // `--wordless` draws the same moments with no word on them, into out/work/stills/kit-wordless/: the page's
@@ -282,6 +283,11 @@ function between(screen, end) {
 }
 
 if (!FROM_SOURCE) ensureBuilt();
+// THE TURN (KIT 150, stills_turn.mjs): a run is a server and a browser of its own, and no more than a named number
+// of runs draw at one time on a seat. It waits here, before the page is served, and gives its turn back when it
+// ends, however it ends; a run that is told to stop ends by its own `exit`, so that the turn goes with it.
+for (const sign of ['SIGINT', 'SIGTERM']) process.once(sign, () => process.exit(1));
+const turn = await takeTurn();
 const site = !FROM_SOURCE ? await serveDist() : await serveWhole();
 const { browser } = await launch();
 let made = 0;
@@ -371,6 +377,7 @@ try {
 } finally {
   await browser.close();
   await site.close?.();
+  turn.release();
 }
 console.log(`stills: ${made} made in ${OUT}/`);
 if (OTHER !== null) console.log(`stills: ${otherRead} readings of a file of src/ answered from ${OTHER} (${otherRead === 0 ? 'NONE: these stills are the tree\'s own' : 'the tool\'s trial, not a moment of the game'})`);

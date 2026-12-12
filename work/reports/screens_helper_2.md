@@ -4,6 +4,969 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE LINE JOINED OVER MAIN c8fa7029 AND CUT AS ONE COMMIT FOR THE LANDING (5:09 PM Dec 11, 2026 MT, clock read)
+
+WHY: the seventh's cut left my head 29af4d00dd out (the landing builder, 2:51 PM): ec5dee1ee282cd991fdf8ab726f548e73dc9e86b,
+a merge made AT GITHUB, lay under it. MEASURED: it came under my line by my merge f64c9e5596acbef03870e5c62a123a71ff6f54b0
+of the scaffold builder's dff142b66da635ed343607a3f65a91f02646ca24 (the save's banner line); no commit of mine was made
+at GitHub. Main c8fa7029d88c70e47457b27133c6221084672c38 (read by `git ls-remote` at 5:08 PM) holds none of this line:
+91 commits of the first parent, 161 in all, since 0a8927511c (Dec 11, 12:19 AM).
+
+THE FORM, by the lead's g2s179 of 3:50 PM (his lb163): ONE commit over main, one parent c8fa7029, its tree the
+tree of the old line's tip (this record's commit on agent/screens-2-chest-show), on a NEW branch
+agent/screens-2-seventh. No rebase, no force; the old line stays pushed, every red-first sha readable on it; the
+one commit's message lists the 91 by full sha.
+
+THE JOIN: f9fffad3f15ba0fd6eeff7cf138dc38c7e4803b8, parents ee44c045ab963b5c3cef24c89d7e2503a76e5636 (mine, first) and
+c8fa7029; on K1's word, every git under GIT_NO_LAZY_FETCH=1, merge.renames=false; the two heads have two merge bases
+(567ee9a4 and floor reader 8's 3654f138). Fetched: main without blobs, 759 blobs by id in one fetch, 2 blobs of the
+second base. df 4128 MB before, 3775 lowest. SIX KNOTS, each untied on its owner's word, none by a pick of mine:
+- src/app/game.ts: as my head has it (the app builder, 3:22 PM).
+- tests/app/legend-pair-roads.test.ts: as my head has it (the scaffold builder, 3:19 PM).
+- work/reports/scaffold_builder.md, work/reports/pipeline_builder.md: main's bytes whole (their owners, 3:19, 3:20 PM).
+- tests/tools/skips.list.ts: the tools builder's yes (3:19 PM): main's notes and mine kept, main's rows less the two
+  it.fails of banner-over-frame and banner-over-victory-frame that this line's cures turned to plain tests.
+- pipeline/PICTURE-MEMORY.tsv: by no hand (K1): written whole by its maker on the joined tree, exit 0, `--check`
+  exit 0, tests/doorways/picture-memory.test.ts 13 passed; against main's side 25 lines in, 14 out (my six rows and
+  the sums that follow); its peak line reads 294.6 MB of 300 MB.
+ONE WRONG JOIN WITH NO KNOT (found by tsc, TS2451): src/app/core.ts. Both sides held the scaffold builder's banner
+lines with no common base and git laid a block of 14 lines twice. Cured on his yes of 3:29 PM by `git merge-file`
+over his dff142b6 file: main's bytes with the twelve lines of `exported` of my 28695746ec, the block once. The lead
+ruled from it (pr108): after a join of main, tsc once before the push.
+
+MOVED: src/data/MANIFEST.json not moved by me (the join brings main's). No stored ride moved by me. Of mine since the
+last hand-in (29af4d00): src/ui/layouts/MANIFEST.json and CARRY.json (the 144 files of the Victory and the Defeat
+under a banner), the made files and pack.json by the makers' own run, PICTURE-MEMORY.tsv by its maker in the join.
+
+### MEASURED on the join's tree 736a29bb0ee2bd9ea48c52f83f500d9cea4f60ce (3:35 to 5:08 PM MT)
+MY LIST, NOT THE WHOLE `npm test`: tests/app, tests/ui, tests/world/kit, tests/packs, tests/sim/cards,
+tests/sim/chests, tests/tools/parts*, and twelve files by name (git-reads, skips and gate2 among them;
+/tmp/one/list17.sh on my seat):
+799 files: 798 passed, 0 failed, 1 skipped; tests 9378 passed, 0 failed, 61 expected fail, 7 skipped, 1 todo;
+4044 s. The 18 reds of the keeper's row O3092 and the 2 time limits of road-walk that the head before the join
+showed are gone on this tree. NOT RUN: every other folder of tests/ (sim but cards and chests, world but kit, data,
+doorways but two files, page but one).
+GATES, each exit 0: `npx tsc --noEmit`; `node tools/plan-values.mjs --check`; `npm run build`;
+`node src/ui/carry-layouts.mjs --check` (1824 layouts, 890 the build's own, 0 copies differ); panel_rules --check;
+frame-faces --check; the makers' five checks; `npm run parts -- --check`; parts-screens; `node tools/skips.mjs
+--check` (176 rows). tests/world/kit ran inside the list (ui_kit.lay.test.ts, 46 tests, passed); a second run of it
+after the gates was a repeat and I ended it.
+The record's commit adds this one file to that tree; nothing was run again on it.
+
+### PICKS OF THE JOIN
+None of the game. The form of the head was asked of the lead (2:54 PM) and is his word.
+
+### NOT DONE, next on agent/screens-2-seventh, red first each
+- O3076 (the legend under a prompt over the Pause reads the prompt's Cancel): floor reader 8's red
+  e3fc47ba71d83c5f150d9382288380b18d597726 goes under the line by a merge (his yes 3:40 PM, K1's and the lead's
+  3:39 and 3:50 PM); the cure is the composer's (pipeline/compose/legend.py, drafted, not in the tree).
+- O1487: floor reader 3's red a7c888d79c78988285cf05a9a75d918cfd8737ad (his yes 3:42 PM).
+- O196, the Loadout's half: floor reader 10's red 62dc687089fa632be9b1815cdd74bb47d1c9fb00 (his yes 3:41 PM).
+- Named to me today and NOT in hand: O1789's results side (floor reader 3's reds 519f91732a, dfc6322fdd, 7d13bbf283),
+  Main's `menu.main.longest` (his 54b24adb2c, no row yet), O1786 (floor reader 8's 779ae8176b: the Level Up's hint;
+  the Level Up's binder is not mine, to be said to him).
+- The pipeline builder's heads 62eab43db3 and 013697aa45 (the caps' twins) will redden outfitter.test.ts,
+  stable.test.ts, store-turn-caps.test.ts, turned-groups and turned-pieces when they stand under this line: counts
+  and walks of mine to turn then.
+
+## THE VICTORY AND THE DEFEAT IN THE ROOM UNDER THE SAVE'S BANNER (O3042, and the Victory's half of O3019) (5:09 PM Dec 11, 2026 MT, clock read)
+
+THE LOOKS ARE NOT APPROVED: 144 composed files named `_not_approved`; no look is called finished.
+Built over my 29af4d00dd69f77906a04210d3d4e0f5aea97cc0 (O3043) as seven commits, bde09ec5bc to ee44c045ab; joined
+over main c8fa7029 and handed in as the section above says.
+src/data/MANIFEST.json: not moved. No stored ride moved. MOVED BY THE CARRY: src/ui/layouts/MANIFEST.json and
+CARRY.json (144 files more; `carry-layouts --check`: 1824 layouts, 890 of them the build's own, 0 copies differ, read on the joined tree).
+MADE, each by its maker's own run and committed alone: BASE-TABLE.md, ICONS-OWED.md, parts/SCREENS.md and the
+kit's register.json (a0bd2b5d1d); the pack's pack.json (91040296eb). PICTURE-MEMORY.tsv: its maker run, `--check`
+exit 0, the file not moved.
+
+### THE FAULT (the floor reader's tests of the page, red with their rows)
+The banner the law lays over a prompt (src/ui/save-banner.ts `overPrompt`, PICK C) lay over the frame of the
+Victory's panel in all four windows under both troubles (row O3042), over its crest in all four and over the word
+VICTORY on both phones (row O3019). The Defeat is the same form and had the same fault, held by no test.
+
+### THE CURE
+- THE COMPOSER (bde09ec5bc, the red-first commit). pipeline/compose/moments/victory.py and defeat.py: every calm
+  moment of the two results a second and a third time, once under each banner, composed by the planning's own
+  module (research/round7/compose/screens/, read and never written) handed the room under the banner
+  (pipeline/compose/banner_room.py `build(..., holds, short)`). 72 + 72 files, the four families at Text 100, 125
+  and 150. CARRY.json `build.victory` and `build.defeat` name the twelve; the carry run.
+  src/ui/binders/g2/banner-room.ts `ROOMED` gains `victory` and `defeat`: the page lays the screen under a
+  trouble from that file (the app's line is not touched; it reads `ROOMED`).
+- THE BINDER (1e99630056, the cure). src/ui/binders/results.ts lays the lists in the lower room as in the calm
+  one. MEASURED: the hash of what the binder gives for all 432 looks (the six moments, their twelve of the room,
+  the four families, the three sizes, two run lengths) against the head before: 64 rows differ, every one of the
+  room; of the calm files 0 differ.
+- THE FLOOR READER'S TESTS, by his yes of 12:20 PM MT: banner-over-victory-frame OWED and banner-over-head OWED 1
+  and OWED 2 are plain tests; the three rows out of tests/tools/skips.list.ts; `node tools/skips.mjs --check`
+  exit 0 (173 places, 173 rows then; 176 after the join of main).
+
+### RED FIRST (MEASURED)
+On bde09ec5bc (the composed files in, the binder as on 29af4d00): tests/ui/binders/results* with
+g2-banner-room.test.ts: 22 files, 2 failed; 83 tests, 4 failed: results-sum-in-view (THE THREE STATS STAND
+APART, new: 18 faults of 216 files, the Defeat in a ring on the sideways phone at the three sizes under both
+banners; NO ROW CUT THROUGH ITS WORDS; THE SUM ALWAYS IN VIEW) and results-figures. On 1e99630056: the same
+with tests/app/banner-over* and tests/tools/skips: 26 files, 153 tests, 151 passed, 2 expected fail, 0 failed.
+MUTATION of the new clause 8 (the Defeat on the page): `defeat` taken out of `ROOMED`: 5 of 15 red (clause 1
+and the four windows of clause 8); put back.
+
+### PICKS (rule 24; each inside my files; the reason and the undo beside it)
+1. THE COMPOSER'S LAST STEP (victory.py, defeat.py `STEP`, `holds`): where the room under the banner does not
+   hold the panel by the module's own give-way order, the head pays first in the library's own order (the rule,
+   then the seal); where the three stats then stand in the one list of the two boxes whatever the head gives, the
+   head stays given up and the room is the list's. 22 of the 144 files (all of the sideways phone: 6 of the
+   Victory, 16 of the Defeat) say so in their `proposals`. Why: the module's own order ends there, and a panel
+   that does not fit is no file. Undo: the two words `holds` and `short` in pipeline/compose/moments/.
+2. AS MANY ROWS ACROSS STAY ON THE PAGE AS LEAVE THE SUM ITS ROOM (results.ts `sumOutside`, `rowTops`): the
+   lead's word of Dec 6 names two rows across and no more; under the banner more stands across (a ring's name
+   and its bar over the stats). Counted from the top; the rest heads the list. Where the calm files stood built
+   nothing changes (their one row under the first is the first tried). Undo: `rowTops` back to the one top.
+3. THE THREE STATS THAT HEAD A LIST STAND ONE UNDER ANOTHER, each as wide as the list (same place), as the
+   upright phone's own files lay stats: three plates side by side in a list a third as wide lapped each other
+   (the red). The picture and the rule at the plate's left, the label and the value about the middle of the
+   room beside them, the file's own room between the plates; each value fitted anew (`roomForStat`). No size
+   changes. Undo: with pick 2.
+4. WORDS SIDE BY SIDE IN THEIR PLATE ARE ONE THING, THE PLATE (`thingsOf`, `beside`): a stat's label and its
+   value were read as two things one over another and pushed apart. Undo: the `beside` clause.
+5. A GROUND WITH NO WORDS BEHIND THINGS GROWS BY WHAT THEY GREW (`growThings`), and the list's end counts its
+   tail under the last thing (`restWhole`): the damage's box in the one list (the computer and the iPad at the
+   larger sizes under the banner). Undo: the two clauses named `tail`.
+6. IN THE TESTS (each with its undo at its line): results-end-band: the rim of a box in the list is no bare
+   band, held no higher than the file lays it; results-revealed-lines: a row the fold parts at rest is read with
+   the list moved and not held to the middle (MEASURED 44 such rows, the furthest 2.19 px, where the same row of
+   the calm file stands 1.44 px off; of the 664 others none over the rule), under the banner alone;
+   results-near-fold: a row whose word box is as high as the row gives nothing; results-amounts: the right edge
+   stands unless the lines' width moved, under the banner alone.
+7. THE PRESENCE ON A PAGE WHOSE LIST SCROLLS (tests/app/banner-over-head.test.ts CONTROL, by the floor reader's
+   yes with his (a), (b), (c); my g2-banner-room clause 8 the same): where a list of either page scrolls, the
+   words of both pages are read with every list run in steps of its window to its end, the unions compared;
+   where none scrolls, each word as often, as before. Why: a word under the fold of the planning's own list is
+   on the screen for a player who scrolls. Undo: `said` back to the first view's words.
+9. THE DAMAGE'S BOX IN ONE LIST IS AS HIGH AS ITS ROWS (results.ts `boxBehindRows`; ee44c045ab): met on the
+   built page (the iPad, a defeat inside a ring under the banner, Text 125 and 150: the box's foot across a row,
+   the mount's row under it). No line says how high a box in a list that scrolls stands: where the sum is out
+   of the list and the damage's things stand alone in it, the box ends as far under the last row shown as the
+   file keeps it under its sample's rows. Where the binder takes the rows into a window of their own (THE TWO
+   BOXES) the damage's box takes the gold's foot (it stood 280 px lower, under the buttons, on the iPad at Text
+   150 outside a ring). Red first: 3b1ece3c67 and c389d90390 (54 faults of 60 looks in 20 files). MEASURED after:
+   0 faults; of the 432 looks 28 differ from the binder before, none calm. Undo: the function and its calls.
+10. THE TOTAL UNDER THE FOLD ON THE UPRIGHT PHONE AT TEXT 100 UNDER A BANNER (the composer's files as the
+   planning's module lays them in the lower room): in 4 of the 6 moments (victory_weapon_revealed,
+   defeat_boss_ring, defeat_standard, defeat_weapon_revealed; under both banners, 8 files) the total gold
+   stands under the fold of the list, where all 6 calm files show it in the first view. It STANDS as the module
+   lays it: the room is lower by the banner and the module's own order keeps the stats and the lines over the
+   sum. QUESTION to the lead with this pick. Undo: a second `holds` step in pipeline/compose/moments/.
+8. Said to floor reader 6 at 12:10 PM (his (2) and (3)): stand as said; his answer of 1:07 PM names LR511 (c)
+   and settles nothing: no row laid.
+
+### WHAT A PLAYER SEES (the built page, the storage refusing from the first ride; real rides, the rider kept alive)
+One sheet of thirteen stills of the built page (/tmp/o42/sheet-o3042.jpg on my seat, 920,943 B, made by a script
+that proves the stills differ; NOT committed; made on ee44c045ab, BEFORE the join of main, and not made anew after
+it). In each still the banner `Progress cannot be saved` with RETRY SAVE and EXPORT CODE stands at the top of the
+window, the panel whole under it, the seal on the panel's head clear of the banner, the buttons at the panel's foot:
+- the computer: a defeat in a ring at Text 100 (the gold's box and Damage by weapon side by side, the purse line
+  under the gold); the Victory at Text 100 (five gold lines, three weapons and the mount's row); the defeat at Text 150 with the list at
+  its end (the purse line, then Fireball and the mount's row in the damage's box).
+- the iPad: the ring at Text 125 with the list at its end (the cured box of pick 9: the box ends under the mount's
+  row); a defeat outside a ring at Text 150 (the two boxes end on one line); the Victory at Text 100.
+- the sideways phone at Text 100: the defeat in a ring (the head given up to the seal, pick 1: the purse line at
+  the left, the stats one under another at the right) and the Victory (the three stats across, the purse line at
+  the left, the gold's lines in the list at the right).
+- the upright phone: the ring at Text 100 (the gold's list scrolls, the total under the fold: pick 10) and at
+  Text 125 (the three stats one under another, pick 3); the Victory at Text 100 (whole) and at Text 150 (the
+  banner on two lines, the stats one under another, the gold's list under the fold).
+
+### MEASURED BEFORE THE MAIL
+On ee44c045ab (before the join; 2:05 to 3:10 PM): my list, 791 files: 785 passed, 5 failed, 1 skipped; tests 9253
+passed, 20 failed (18 of the keeper's row O3092 in small-bar-ride, hand-pictures-played, ride-list and words-made,
+2 time limits of road-walk inside the list), 48 expected fail, 7 skipped, 1 todo. On the joined tree: the section
+above (0 failed).
+
+### SEEN AND NOT CHANGED (each stands as built; none is called a fault here)
+- A gold line on two lines that rests on the list's foot (the computer, Text 150, a ring: "Survival bonus, 2
+  quarters") stands whole in the window with its second line under the fade of the foot: the fade's own PICK
+  (a third of the row). The same rule as in the calm files.
+- At a list's end the window shows whole things alone: in the lower room the bare band over the last line is
+  larger than in the calm one (the iPad, Text 150, outside a ring: one line of the gold under a band).
+- The mount's row shows no picture and no damage a second (K5; O1487 is next).
+
+### NOT DONE
+- The moments with a weapon revealed (Victory and Defeat) were not ridden on the page: held on the binder alone.
+- The Victory and the Defeat under a trouble with the controller lost, and Settings opened over them: not looked at.
+- The 48 twins of the room of `pause_key_caps`/`pause_focus_tab` (O3043's moments): wait on K1's word (157b7fa4).
+- O1487 (the element's mark in a mutation line's row; floor reader 3's red a7c888d79c): next, with the K5 clause.
+- Line 5 of parts/struck/screens_helper_2.tsv; O2729, O2755, O2768.
+
+## THE STATS TAB OF THE PAUSE WITH THE CAPS OF A KEYBOARD OR A CONTROLLER, ON EVERY SHAPE (O3043) (12:04 PM Dec 11, 2026 MT, clock read)
+
+THE LOOKS ARE NOT APPROVED: 72 composed files named `_not_approved`; no look is called finished. NO PAGE OF THE
+GAME LAYS THEM YET: the binding is the app builder's (the lead's mail of 6:33 AM). The files and their carry alone.
+ONE head over main 567ee9a466656a93f6da0c69238ac5473a6f54e5 (read by `git ls-remote` at 12:04 PM MT Dec 11); no
+merge in it: it stands on my 1bbb667c4f17d54aa5650bcd512893946dd04752, which holds that main by ONE merge.
+src/data/MANIFEST.json: not moved. No stored ride moved. MOVED BY THE CARRY: src/ui/layouts/MANIFEST.json and
+CARRY.json (72 files more; `carry-layouts --check`: 1680 layouts, 746 of them the build's own, 0 copies differ).
+MADE, each by its maker's own run and committed alone: BASE-TABLE.md, ICONS-OWED.md, parts/SCREENS.md and the
+kit's register.json (3eb9db0169); the pack's pack.json (fc261215d5). pipeline/PICTURE-MEMORY.tsv: its maker run,
+`--check` PASS, the file not moved.
+
+### THE FAULT (the lead's ruling of 6:20 AM MT, LR402)
+Caps on the Stats tab of the Pause on EVERY shape whenever a keyboard or a controller was last used. The planning
+composed the Stats tab once (`pause_stats`), each shape with its own device: the keyboard's caps stood in the
+computer's file alone, the controller's in no file of the Stats tab.
+
+### THE CURE: COMPOSED FILES OF THE BUILD (d47d60da71e7842af15b78489b456e8bb418f483)
+- pipeline/compose/moments/pause.py `caps`: the planning's module as it stands (research/round7/compose/screens/
+  pause.py, read and never written), handed the state of `pause_stats` with the device of `pause_key_caps` or of
+  `pause_focus_tab`: `pause_stats_key_caps_not_approved` and `pause_stats_focus_tab_not_approved`, the four
+  families at Text 100, 125 and 150 (24 files), and each again under each banner of the save
+  (`cannot_save_…`, `other_tab_…`, 48 files): 72 files under pipeline/compose/layouts/pause/. The lint
+  (dk.measure --fit-layout) PASS on all 120 files of the folder; nothing failed to fit at any Text size, so no
+  name is listed as not fitting (Decision 144). The 48 files that lay there are not moved (git status).
+- Four caps in every file: the two of the tabs and the two of the legend. Keyboard: Q, E, Esc, Enter on
+  `key.square` and `key.wide`. Controller: LB, RB, B, A on `cap.bumper` and `cap.round`.
+- src/ui/layouts/CARRY.json `build.pause` names the six; the carry run (`node src/ui/carry-layouts.mjs`).
+- src/ui/binders/g2/banner-room.ts `roomedMoment`: a moment that ends in `_not_approved` is marked once.
+- tests/ui/binders/g2-pause-stats-caps.test.ts (4 clauses; RED FIRST, 4 of 4, before the files);
+  tests/ui/binders/g2-banner-room.test.ts (the calm file found by `roomedMoment`); tests/ui/turned-pieces.test.ts
+  (the count told anew: 5668, 216 more).
+
+### PICKS (rule 24; each inside my files; the reason and the undo beside it)
+1. THE KEYBOARD'S MOMENT IS LAID ON THE COMPUTER TOO, though the planning's own `pause_stats` holds those caps
+   there. Reason: the carried frame asks a file of every family at every Text size for a moment CARRY.json names
+   (tests/ui/carry.test.ts: 6 red with three shapes), and a binder then reads one name on every shape. The
+   computer's file holds the planning's elements, not one moved (clause 1 of the test; the two stills hold the
+   same bytes). UNDO: `shapes` on the keys moment of `caps`, its twelve files off, and the carry's rule moved by
+   its owner.
+2. THE NAMES: `pause_stats_key_caps_not_approved`, `pause_stats_focus_tab_not_approved`: the planning's moment of
+   the state, then the planning's moment of the device, then the mark (Decision 194). UNDO: a rename in
+   pause.py, a re-lay, a carry.
+3. THE TWINS UNDER EACH BANNER ARE IN THIS HEAD (48 files). Reason: the Pause is `ROOMED`; a keyboard under a
+   refused save would else fall back to a file without the room. UNDO: `more` of pause.py without them.
+4. `roomedMoment` MARKS ONCE. Reason: `cannot_save_pause_stats_key_caps_not_approved_not_approved` is a name no
+   one should read. UNDO: the one line of banner-room.ts.
+5. I NAME THE SIX IN `build.pause` AND RUN THE CARRY, with the pipeline builder's yes of 9:59 AM MT (pb69 had the
+   carry his). UNDO: the six names out, a carry.
+6. NOT IN THIS HEAD: the pipeline builder's 157b7fa45ec76e0daf6e4e8e3750f5794291bf40 (the carry of
+   `pause_key_caps` and `pause_focus_tab`; not in the sixth, K1's word of 10:00 AM: merge nothing), and so not
+   the 48 roomed twins of those two moments, and not his tests/ui/pause-caps-carried.test.ts.
+
+### MEASURED on fc261215d50e129077a7bd950b330d4f6860f447 (the tree of this head but for this record)
+- MY LIST, NOT THE WHOLE `npm test` (vitest over tests/app, tests/ui, tests/packs, tests/world/kit,
+  tests/tools/parts, tests/sim/cards, tests/sim/chests and twelve named files; nothing run beside it but small
+  reads): 790 files: 5 failed, 784 passed, 1 skipped; 9323 tests: 20 failed, 9233 passed, 62 expected fail,
+  7 skipped, 1 todo (3947 s).
+  - 18 of the 20 are the keeper's row O3092, as on 9084e8df (stored rides of other data; not mine):
+    tests/app/small-bar-ride.test.ts 4, tests/ui/hand-pictures-played.test.ts 2, tests/ui/ride-list.test.ts 6,
+    tests/ui/words-made.test.ts 6.
+  - 2 are tests/app/road-walk.test.ts (wide and ipad, "gold and the earned doors"): TestTimeoutError at
+    120,000 ms inside the list, as on 9084e8df. ALONE after the list: 16 of 16 passed (388 s).
+- GATES (/tmp/one/nh/final.sh), every one exit 0: tsc --noEmit, plan-values --check, `npm run build`,
+  carry-layouts --check, panel_rules, frame-faces, the makers' five checks, `npm run parts -- --check`,
+  tests/tools/parts-screens.test.ts, `node tools/skips.mjs --check`; the kit's run (tests/world/kit,
+  parts-screens, tests/tools/git-reads.test.ts): 69 files passed; 492 passed, 18 expected fail, 1 skipped (1086 s).
+- THE PIPELINE BUILDER'S FOUR (his mail of 9:59 AM), run after the list:
+  1. `node src/ui/carry-layouts.mjs --check`: 1680 layouts, 0 copies differ; parts/SCREENS.md made by
+     `PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts` and in 3eb9db0169 (pause: 144 files).
+  2. `node pipeline/art/ui_kit.trim.mjs --check` exit 0 (no fault; my Stats files hold no evolved weapon's slot);
+     `node pipeline/art/ui_kit.mjs --check` exit 0 ("whole"); `node pipeline/art/ui_kit.base_table.mjs --check`
+     exit 0 ("whole").
+  3. tests/ui/pause-caps-carried.test.ts: NOT RUN: the file is his, on 157b7fa4, not in this tree.
+  4. tests/ui/turned-pieces.test.ts `TURNED`: 5452 to 5668 on my line. New cases with a limit of 60,000 ms: the
+     four of tests/ui/binders/g2-pause-stats-caps.test.ts (`G2_READS_FILES_MS`); tests/ui/patience.test.ts passed.
+- RED FIRST: the four clauses, 4 of 4 red before the files (/tmp/o43/red-kept.txt, not committed).
+- MUTATIONS, each restored: one box of the computer's keyboard file moved by 1: clause 1 red. On the three-shape
+  draft before it: a tab's state swapped: clause 3 red; a twin removed: clause 4 red.
+- WHAT A PLAYER SEES: nothing new yet (no page lays them). The sheet /tmp/o43/sheet-o3043.jpg (14 stills of the
+  built page through `openLive`, each unlike every other by the sheet's script; 1,016,787 bytes; not committed):
+  the four windows with the keyboard's and the controller's caps, and under a banner. STATED from the stills:
+  the caps stand beside the tabs and in the legend's row on every shape; on the wide window the keyboard's still
+  holds the same bytes as the planning's `pause_stats`.
+
+### NOT DONE
+- The binding (G's lent key-cap lines of pause.ts): which file the Pause lays by the device used last.
+- The 48 roomed twins of `pause_key_caps` and `pause_focus_tab`: after 157b7fa4 lies under main.
+- Floor reader 8's O3034 red (his 229aa1258af860b41ff2f9e904f508c981922f8b, not under my line): under a banner
+  at Text 150 on the wide window with two build rows the cap Esc and RESUME stand 7 px low. Owner: me. READ: the
+  list's pane ends 13 px over the legend in the roomed file, 20 px in the calm one. Next piece.
+- Floor reader 6's (2) and (3) on the Save group with no ride; line 5 of parts/struck/screens_helper_2.tsv
+  (settings.172 is struck in the sample mapper's file, not under my line yet).
+- O3042 and the Victory half of O3019 (Victory and Defeat under the banner).
+
+### WORDS TAKEN SINCE THE LAST RECORD (each a lend or a wait)
+- G3's 83b25d78c0b126f60abe7122c7ac21e98d10f77d (agent/screens-3-p22): one import and one call of
+  `bindDeviceCaps` in src/ui/binders/settings.ts, by my yes of 10:48 AM (O3150). It lies under my line before I
+  next touch settings.ts.
+- The pipeline builder's 4ee57b0fbb6cb42b970b3451457033e198697e1a: a section 3 in pipeline/compose/moments/
+  settings.py (twins by device), no line of mine changed; JOIN on CARRY.json `build`, MANIFEST.json,
+  parts/SCREENS.md and `TURNED`. The chest's caps: his twins come later, named to me.
+- The lead's s2av: the chest show draws no cap and its files hold none (READ; said to G3 by mail).
+
+## THE PAUSE AND ITS THREE PROMPTS IN THE ROOM UNDER THE SAVE'S BANNER (O3033, O2870 (b), THE PAUSE'S HALF OF O3019) (9:56 AM Dec 11, 2026 MT, clock read)
+
+THE LOOKS ARE NOT APPROVED: 120 composed files named `_not_approved`; no look is called finished.
+ONE head over main 567ee9a466656a93f6da0c69238ac5473a6f54e5 (read by `git ls-remote` at 9:56 AM MT Dec 11) by ONE
+merge of main (b965eb836b). It also holds, by merges made before it: the scaffold builder's
+dff142b66da635ed343607a3f65a91f02646ca24 (the banner's line), floor reader 8's
+3654f138d7e65fdd1df2fa64d2a22b84b18887a7 and 4a899a2f7daba4799358738109850365b650ac6a (the reds, as written), and
+under them my b4c9fb49760a46c7a3959b6fcb93be350cdd3911 with the kit builder's b01bd1f92406c1ae5bdaa872060179e79e9d0d8e.
+src/data/MANIFEST.json: moved by the merges alone, not by a line of mine. No stored ride moved. MOVED BY THE CARRY:
+src/ui/layouts/MANIFEST.json and CARRY.json (120 files more; `carry-layouts --check`: 1608 layouts, 674 of them the
+build's own). MADE, each by its maker's own run and committed alone: BASE-TABLE.md, ICONS-OWED.md, parts/SCREENS.md
+and the kit's register.json (7408904fea); the pack's pack.json (93dd8aa870); pipeline/PICTURE-MEMORY.tsv (0bcc9bb60a).
+
+### THE FAULT (a player meets it in the first ten minutes where his storage refuses or a second tab is open)
+The Pause is composed in the middle of its design box with no room kept for the banner of rule BN. The banner's law
+(src/ui/save-banner.ts, the scaffold builder's) laid the banner in the place of its form: over the crest of the
+panel in every window, over the panel's frame, and over the head's word on the sideways phone. The same under each
+prompt that opens from the Pause.
+
+### THE CURE: COMPOSED FILES; THE LAW IS NOT TOUCHED
+- Every carried moment of the Pause (Build, Stats) and of the Leave prompt, End the run and Restart over it stands
+  again under each banner (`cannot_save_<moment>_not_approved`, `other_tab_<moment>_not_approved`), in the four
+  families at Text 100, 125 and 150: pause 48 files, the three prompts 24 each, 120 in all. The banner is in the
+  file (`banner.save`, its words by their keys), the panel laid in the room under it.
+- The composer's side: pipeline/compose/banner_room.py (`moments`, `build`, `held`, `over_pause`, `top_under`),
+  pipeline/compose/moments/pause.py, end_run_confirm.py, restart_confirm.py (new), leave_prompt.py (extended),
+  two rows of pipeline/compose/README.md. The planning's modules are read, never written.
+- The page's side: src/ui/binders/g2/banner-room.ts (`ROOMED`, `BANNER_FORM`, `roomedMoment`, `roomUnderBanner`).
+  A screen of `ROOMED` under a trouble is laid from its roomed file and the siblings of the same room; with no
+  trouble, on any other screen, or where no roomed file has come, the calm file as before.
+- G's LENT LINES (his word of 3:49 AM: whatever line it needs, said in one line): src/app/game.ts, the line
+  `const troubled = plated ? null : core.banner();` moved before `bound(`, then
+  `const room = roomUnderBanner(screen.id, whole, screen.moment, troubled, sibling);` and
+  `bound(screen.id, room.file, ..., room.sibling, ...)` in the main laying and in the `risen` closure;
+  tests/app/helpers.ts `composedAs` the same with `core.banner()`.
+
+### PICKS (rule 24; each inside my files; the reason beside it)
+1. THE CURE IS COMPOSED FILES that hold `banner.save` themselves; the law leaves such a file as it is
+   (`standBanner` returns `own`). Reason: the room is the composer's to give by the module's own order; a page
+   that pushes a panel down by arithmetic would cut what the module would have given way.
+2. WHERE THE BANNER STANDS: under the HUD's row of level, health and gold, S.gap lower, as on the planning's Leave
+   prompt that opens from this Pause (P2C-193 (d); P2C-188 (b)); at the page's top on the sideways phone, where the
+   Pause takes the HUD's place whole. MEASURED at Text 100 under `cannot_save`: computer [48, 148, 1824, 94], iPad
+   [24, 109, 976, 64], upright [16, 116, 361, 84], sideways [59, 12, 734, 56].
+3. WHAT GIVES WAY: the module's own order run for the shorter room, then the head's rule, then the seal. STATED by
+   the planning's module (research/round7/compose/screens/pause.py `_acts_plan`): the four actions keep every
+   icon while their words stand at the ladder's first three steps, else the words alone on all four. So on the
+   computer and the iPad the roomed Pause lays RESUME, SETTINGS, then RESTART beside LEAVE, with words alone
+   (SEEN on the sheet); the phones keep their icons.
+4. NO ROOM IS KEPT ON THE CALM PAUSE: the calm files are untouched; the panel moves only while a banner stands.
+5. THE KILLS ARE LEFT OUT ON THE UPRIGHT PHONE UNDER THE BANNER, as under the planning's Leave prompt (the banner
+   may cover them).
+6. THE ROOMED SIBLING FIRST: a tab or a prompt opened under a banner takes the sibling of the same room, so
+   nothing hops.
+7. SPLIT: the Victory and the Defeat (O3042, the Victory's half of O3019) are my NEXT piece. MEASURED when I
+   first laid them in this piece: the Defeat's roomed files on the two phones fail the banner's own page test and
+   six sideways files put the sum in a window that scrolls (results-sum-in-view); their cure is the results'
+   lists, not the room. The work is kept aside, not in this head.
+8. THE PROMPTS ARE COMPOSED UNDER BOTH BANNERS. A prompt open when the profile is lost stays open and shuts onto
+   the roomed Pause (the scaffold builder's legend-pair-roads shows that road). `over_pause` gives the prompt the
+   roomed Pause without its banner as its parent and lays the banner last at the Pause's own place.
+9. THE PLATE OF THE RIDE SO FAR STANDS ON THE SAME PART OF A UNIT AS IN THE CALM FILE: the room begins lower by
+   the part of a unit that differs (half a unit in 20 of the 48 Pause files, MEASURED). Reason, MEASURED on the
+   sideways phone at Text 150 before it: the plate's words 2.91 px off the middle of the face against the rule of
+   2 px (tests/ui/binders/pause-stat-lines.test.ts), because the page lays that block by whole units. No edit of
+   row-lines.ts, pause.ts or strip-words.ts (lent away).
+10. A PROMPT'S ROOMED FILE MAY REGAIN A WORD OF THE PAUSE (clause 4 of my test): `run.pause.title` stands on the
+    Leave prompt's sideways file at Text 150, left out of the calm in-place file by O2659.
+ON THE COMPUTER the roomed Pause's key legend stands under the list (its RESUME word at x 928, MEASURED in the
+file at Text 100, against 466.5 in the calm file's left column):
+the module's own order where the left column is short. A working look.
+
+### TESTS
+- NEW: tests/ui/binders/g2-banner-room.test.ts, 11 tests: (1) every calm moment has its file under each banner
+  and no other stands; (2) the banner is the file's own, the law leaves the file as it is, the storage banner
+  takes its changed state; (3a, 3b) nothing but a ground, a dim layer and the banner stands where the banner
+  does, composed and after the binder's work; (4) nothing of the panel is lost; (5) the page's choice; (6) no hop
+  in the files when a prompt opens; (7) no hop on the page, the real core with the storage refusing, in the four
+  windows, from the Pause through Leave, End the run and Restart. MUTATION CHECKS, MEASURED: `ROOMED = ['pause']`
+  turns clauses 1, 6 and the four of 7 red; `roomUnderBanner` returning the calm file turns five of floor reader
+  8's Pause tests and clause 5 red; the file restored and compared.
+- FLOOR READER 8'S FILES, with his yes of 4:56 AM and 5:38 AM: banner-over-head, banner-over-frame (its expected
+  fail lifted; the row out of tests/tools/skips.list.ts), old-tab-pause (d).
+- THE SCAFFOLD BUILDER'S tests/app/legend-pair-roads.test.ts l.161-162, MOVED WITH HIS YES OF 6:06 AM MT Dec 11,
+  on his bounds: only on a screen of `ROOMED` (imported) while core.banner() is not null, the two lines hold that
+  the pairs still drawn keep their order across and are drawn as often; everywhere else x by x as before; the
+  counts and the refused keys untouched. NOT HELD there, and said in the test's comment: that nothing is moved
+  into the place of a pair left out.
+- THREE LINES OF OTHER OWNERS THAT THE ROOM MOVES, EACH WITH ITS OWNER'S YES (commit 9084e8dffa5f79d773b6b0ac9767ac48bd3e8581;
+  each was red on 0bcc9bb60a in my list before it, MEASURED: banner-laid 8, save-banner 1, settings-save-status 2):
+  (a) tests/app/banner-laid.test.ts, the line that held each control's hit equal to the calm one (the scaffold
+  builder's yes of 7:41 AM MT Dec 11, on his bounds). THIS LINE CHANGES WHAT IT HOLDS ON THE SCREENS OF `ROOMED`
+  (imported, none typed), BY THE ROOM AND WITH HIS YES: no longer the same box as with no trouble; in its stead,
+  for every control of the screen, its hit has area and lies whole inside the window wherever the calm one does,
+  and no two live controls of the screen meet. Everywhere else to the letter, the `dead` branch too; the lines
+  around it and the two focus lines untouched; two titles say "where a press reaches it". MUTATION CHECK,
+  MEASURED: the window's foot drawn in turns 5 tests of the file red on that line; restored and compared.
+  (b) tests/ui/save-banner.test.ts, the Pause-and-prompts line (the same yes): `'over'` or `'own'`; `'none'` and
+  `'under'` stay red; the count above it untouched.
+  (c) tests/app/settings-save-status.test.ts: FLOOR READER 6'S hunk of 40da474626d2bea53f8d6856db9b06dfb8fe856c
+  (his yes of 7:42 AM MT), for the composed moment alone: the moment `saveForm` names, not the one whose list
+  says the trouble's word (my forms of no ride and of the tip say it too). Not his PLAIN_MOMENTS lines.
+- tests/ui/turned-pieces: `TURNED = 5452` (MEASURED by the count; 360 more in the 120 files).
+
+### MEASURED ON THIS HEAD'S TREE (Dec 11, 2026)
+MY LIST (vitest over tests/app, tests/ui, tests/packs, tests/world/kit, tests/tools/parts, tests/sim/cards,
+tests/sim/chests and twelve named files; not the whole of `npm test`) on 9084e8dffa, 4165 s:
+789 files: 5 failed, 783 passed, 1 skipped; 9319 tests: 20 failed, 9229 passed, 62 expected fail, 7 skipped, 1 todo.
+- 18 of the 20 in 4 files are row O3092 (below), not mine.
+- 2 are tests/app/road-walk.test.ts (wide and ipad, gold and the earned doors): each timed out at its 120 s. A
+  composer run of mine (the trial of O3043, outside the repo) ran beside the list at its start: STATED as the
+  cause, not proven. ALONE after it, MEASURED: 1 file, 16 passed of 16, 390 s. Green in the list on 0bcc9bb60a.
+The same list on 0bcc9bb60a (the head before the three test lines): 7 files failed, 29 tests: those 18, and
+banner-laid 8, save-banner 1, settings-save-status 2, each cured by its owner's yes in 9084e8dffa.
+GATES on 9084e8dffa, each exit 0: tsc --noEmit, plan-values --check, npm run build, carry-layouts --check,
+panel_rules --check, frame-faces --check, the kit's five checks, parts, parts-screens, skips --check.
+THE KIT'S RUN (tests/world/kit, tests/tools/parts-screens.test.ts, tests/tools/git-reads.test.ts): 69 files: 1
+failed, 68 passed; 489 passed, 17 expected fail, 5 skipped: tests/world/kit/ui_kit.lot_O1921.test.ts, its hook
+timed out at 2400 s, the stills tool asleep with no child (cause UNKNOWN; I ended the tool). ALONE after it,
+MEASURED: 1 file passed, 3 passed and 1 expected fail, 112 s. The same run on 0bcc9bb60a: 69 files passed, 492
+passed, 18 expected fail, 1 skipped, 1130 s.
+The three files of 9084e8dffa with g2-banner-room and legend-pair-roads, run alone: 5 files, 86 passed.
+STILLS of the built page of 0bcc9bb60a (no file of the page differs in 9084e8dffa: three tests alone), 48 in
+the four windows, LOOKED AT: no overlap and nothing cut seen. One sheet of 20, each still unlike every other.
+
+### THE MERGE OF MAIN (b965eb836b), SAID TO K1
+Made before K1's word on merges reached me (his mail of 5:37 AM names it: no harm). Six knots:
+tests/tools/skips.list.ts and work/reports/kit_builder.md keep this side's lines (main's side of the hunk was
+empty); ICONS-OWED.md, parts/SCREENS.md, pipeline/PICTURE-MEMORY.tsv and public/assets/ui/pack.json are made
+files, kept as this side's in the merge and made again by their makers in the commits named above.
+
+### RED IN MY LIST AND NOT MINE: ROW O3092 (18 tests in 4 files)
+tests/app/small-bar-ride (4), tests/ui/hand-pictures-played (2), tests/ui/ride-list (6), tests/ui/words-made (6):
+each reads a stored ride of other data (the rides name c21d8cf6, this tree's data d04f2961: the data builder's
+change stands under my line by the scaffold builder's dff142b66d). The scaffold builder, 7:41 AM MT: it is row
+O3092, the capture builder stores the rides anew in the round that lands the data, and no one mends them. I
+stored no ride and moved none.
+
+### JOINS AND WORDS OF OTHERS
+- THE PIPELINE BUILDER carried pause_key_caps and pause_focus_tab on agent/pipeline_builder-o3043-carry
+  157b7fa45ec76e0daf6e4e8e3750f5794291bf40 (over main 567ee9a4; his word of 7:46 AM MT: that sha, not 1f79efc3
+  alone). NOT under my line. When it is, each of the two calm moments owes its roomed twins (24 each, 48 files)
+  by `python3 -B pipeline/compose/lay.py pause`, then `build.pause` and the carry: mine, with O3043.
+- FLOOR READER 6, 6:41 AM MT, on my 30a866cf (STATED by him, not yet looked at by me): the tip's plate of
+  `save_no_run_export_done_not_approved` lies on the letters of "No saved run." on the two phones; on the
+  sideways phone at Text 150 with no ride kept EXPORT is cut by the list's foot and the tap moves two buttons.
+  Rows of mine after this head.
+- THE SAMPLE MAPPER, 7:35 AM MT: settings.172 is struck in his file; the head of parts/struck/screens_helper_2.tsv
+  still names it a stand-in: mine to mend, after this head.
+- NEXT BY THE LEAD'S s2au: O3043, the files of the Stats tab with the caps for the shapes that lack them.
+
+### NOT DONE
+- O3042 and the Victory's half of O3019, and the Defeat: my next piece (pick 7).
+- Controller lost and Settings opened over a roomed Pause: not looked at.
+- The welcome extra of the scaffold builder (nothing moved into a left-out pair's place on a roomed screen).
+- QUESTION TO THE LEAD (my pick stands meanwhile): floor reader 8 writes that O2999's driven-page test no longer
+  turns on my cure "by the lead's ruling ((m) allows the plate on words that are no control)". I have no such
+  word from the lead. PICK: my O2999 cure stays as built.
+
+## THE HEAD PORTRAITS COVER THE TILE'S WELL (the lead's s2aq); FLOOR READER 1'S TWO REDS OF REV 278: (a) THE LOCK TIP BESIDE VIEW VICTORY, (d) THE LOADOUT'S FIGURE TURNED; O3005 AS A GUARD (4:27 AM MT, clock read)
+
+THE LOOKS ARE NOT APPROVED: no look is called finished; the lay of the portraits is a working look.
+One head over dbbc53375847944f51b64936774d28a34da8fc81 (listed by the lead, s2as), over main caf5e0f3 (read by
+`git ls-remote` at 4:27 AM MT Dec 11; no merge of main was needed). IT HOLDS THE KIT BUILDER'S
+b01bd1f92406c1ae5bdaa872060179e79e9d0d8e by one merge (the lead's YES of s2as), so it lands with that head or
+after it. src/data/MANIFEST.json NOT moved; no stored ride moved. MOVED: the layouts' MANIFEST and CARRY.json
+(84 carried files more: 72 of main_menu, 12 of loadout); the kit's made files (BASE-TABLE.md, ICONS-OWED.md,
+parts/SCREENS.md, pipeline/PICTURE-MEMORY.tsv, the pack's pack.json), each by its maker's own run, committed alone.
+ONE LINE OF ANOTHER OWNER'S FILE: src/ui/compose.ts, one condition, lent by G at 2:24 AM MT Dec 11.
+
+### MEASURED ON THIS HEAD'S TREE (Dec 11, 2026)
+- THE WHOLE LIST (the hand-in's list: tests/app WHOLE, tests/ui WHOLE, the kit's, the tools', the cards' and
+  chests' and the others it names), run once on the tree of 7b3a9b5a04 (this head less its four JOIN commits and this record): 726 files, 3 failed,
+  722 passed, 1 skipped; 8,270 tests, 4 failed, 8,230 passed, 27 expected fail, 7 skipped, 2 todo. THE FOUR REDS
+  ARE THE JOIN'S, each cured in this head (the section THE JOIN below); after the cures, on this head's tree, the
+  three red files with their neighbours (patience, prompt-over-dialog, g2-hand-names-made, tests/tools/parts,
+  parts-rule, parts-screens, pause-stalled): 13 files, 89 passed, 0 failed. NOT RUN AGAIN WHOLE after the four
+  JOIN commits: they move three test files and one made file (parts/PARTS.json, now main's own blob).
+- THE GATES on the same tree: tsc 0, plan-values --check 0, build 0, carry --check 0, panel_rules 0, frame-faces 0, the
+  kit's five checks 0, parts --check 0, parts-screens 0, skips --check 0, the kit's tests with parts-screens and
+  git-reads 69 files, 492 passed, 18 expected fail, 1 skipped. After the JOIN commits: tsc 0 and the makers' checks
+  (the kit's five, parts --check, parts-screens) 0 again, build 0.
+- FLOOR READER 6'S TWO PAGE CHECKS (main_menu and settings moved by the merges), on the built page: settings-save-status PASS, main-menu-land-line PASS (its 2 lines of
+  O2902 stand red with their row and are not counted), run on this head's tree after the JOIN commits.
+- A CLONE'S, not main's: tests/ui/carry.test.ts skips 3 clauses and three more files one clause each where research/ and
+  the planning's layouts are not checked out (the 7 skipped of the list); tests/data/mutation-pictures.test.ts is
+  not in the hand-in's list.
+- A FINDING FOR THE LEAD (MEASURED by the ledger's own maker, `node src/app/doorways/picture-memory.mjs`, a
+  maker outside my usual ones, run because the kit's merge knotted pipeline/PICTURE-MEMORY.tsv): the peak of
+  the pictures' memory is 297.5 MB of the 300 MB line on this tree (main caf5e0f3's ledger: 291.4 MB; the kit's
+  b01bd1f9 alone: 298.6 MB). PASS, with 2.5 MB of room.
+
+
+### THE JOIN: THREE REDS OF MAIN + MY LINE + THE KIT'S b01bd1f9, NONE OF s2aq, EACH CURED HERE
+The kit's head brought 356 commits of other lines under mine; the whole list on that tree was red in three files,
+each a test of one line meeting the work of another for the first time:
+- tests/ui/patience.test.ts (the tools builder's guard of the tests' limits, row O884): its kept list named 16
+  files that main had since cured (14 by my 62385046, 2 by G3), and my tests/ui/binders/g2-hand-names-made.test.ts
+  held 2 tests under the least. CURE: my file takes the least limit by name; his file is laid in the bytes of his
+  3a7a32f2 as the fifth's candidate 69dfa397 holds it (blob da0e2d78, his word of 4:14 AM MT: lay the bytes, merge
+  nothing of a trial's branch).
+- tests/app/prompt-over-dialog.test.ts (the app builder's, row O1720) against my pick (c)/(e) of the seal-clear
+  row (O2659): on the sideways phone at Text 150 the Leave prompt's own file lays the Pause less its head's word
+  and rule. CURE: his file in the bytes the candidate 69dfa397 holds (blob c544adc5; his YES of 4:17 AM MT lends
+  the expects): the word may be out only in a file whose row of the layouts' MANIFEST says `inPlaceOf`.
+- tests/tools/parts-rule.test.ts: my merge took the kit's side of the made file parts/PARTS.json, which lacked four
+  parts main holds built (the two fusions and their effects). CURE: the register's own tool with the command the
+  test names; the file is main's own blob again (7a3768c4). MY FAULT in the knot: a made file with states kept by
+  hand is not made whole by its maker's plain run. LESSON kept.
+PICK (rule 24): the candidate's bytes rather than a form of my own, in all three files. Reason: the fifth lands
+first; two forms of one cure would knot at the next merge of main.
+### s2aq: A HEAD PORTRAIT COVERS ITS TILE'S WELL AND IS CUT TO THE WELL'S SHAPE
+- WHAT IT WAS: the binder named the kit's portrait as a PART of the tile's picture place. The painter lays a
+  part whole and centred, as large as its box holds, and the place's box stands well inside the tile (8 units
+  in, where the kit's rim is under 2): a square picture with the well's brown round it.
+- RED first: tests/ui/binders/tile-portraits-in-well.test.ts (dcfde0fb: 2 failed, 1 passed). On every carried
+  file of the Loadout and the Buy prompt, bound by the page's binder and composed with the kit's wells told:
+  a portrait on a tile of the kit FILLS (`cover`) the rect `wellOf` gives (all the room inside the rims) and
+  its item names the tile's well, for which the register holds a shape (`wellShape`: the kit's `well_mask`,
+  slanted corners and all), which the painter cuts every such item to (src/ui/paint.ts `wellOver`, held by
+  tests/ui/paint-well.test.ts). Those are the two halves of the lead's test: no pixel outside the shape, no
+  brown beside the body. On a tile drawn by code it fills its own box. Every family meets a kit tile.
+  Mutation checks: the composer's condition taken out, red; the binder's lay taken out, red.
+- THE LAY (src/ui/binders/g2/portraits.ts `wearPortraits`): the place keeps its picture, its cut and its fit
+  as carried ("no picture moved"); the painter is told the portrait's file for such a place and fills it
+  (the app builder's src/ui/menu-pictures.ts `menuFilling`, the layout's `crop` not applied since the portrait
+  IS that cut). Under a tile of the kit whose row holds a `well_mask` the place is said to lie in the well
+  (`well: true`): the composer gives it the well's rect and tells the item its tile.
+- THE ONE CONDITION OF src/ui/compose.ts (G's; asked 2:20 AM, lent 2:24 AM MT Dec 11: "that one condition of
+  the item's well ... and no other line of the file"): an item that shows a picture of its own (art) is told
+  its well as a part's fill is. Before, only a part was. No carried file holds a picture with `well` and no
+  part (MEASURED by a walk of the 3,963 files of src/ui/layouts before the Loadout's twelve): nothing else moves.
+- MIRRORED: tests/ui/binders/loadout.test.ts (`worn`), loadout-portraits.test.ts, g2-bodies.test.ts.
+- PICK (rule 24) THE LOW TILES: on the iPad at Text 100 (and one moment of it at 150), on the sideways phone
+  at every Text size and on the upright phone at Text 125 (MEASURED by a walk of the carried files) the mounts'
+  tiles are drawn by code (their own note: a STAND-IN until the kit's tile is a nine-slice): no kit row, so no well
+  and no shape. There the portrait fills the box its layout gives it, inside the tile's own brown plate. Why:
+  the lead's rule is of the kit's well; the code tile's plate and cut corners are the composer's stand-in.
+  SEEN: on the iPad the box is far wider than the portrait, so the portrait is cut above and below (the
+  destrier's ears, the stag's body); before, it stood whole with broad brown at both sides. NOT DONE: a kit
+  tile, or a wider cut of the kit's, for those windows.
+- PICK (rule 24) THE STABLE: its tiles hold the mount's BODY WHOLE (a picture with no cut, laid `contain`;
+  the kit: "THE BODY IS OFFERED FOR THE STABLE ALONE"), a figure cut clear of any ground: the well's brown IS
+  its ground, not a border beside a picture with a ground of its own, and a whole body cannot cover a well
+  without being cut. They stay as they are; the test holds that each lies inside its tile's well (`wellOf`).
+  To show heads on the Stable's tiles instead is a change of what the tile shows: the lead's to say.
+- SEEN on stills of the built page (the sheet): the four windows, before and after, the Loadout and the Buy
+  prompt over it. On the kit's tiles the portrait fills the well to its slanted corners.
+
+### FLOOR READER 1'S RED (d): THE LOADOUT SHOWS ITS FIGURE TURNED
+- RED first: his tests/ui/binders/loadout-turn-shown.test.ts (90697b46, merged as written; 1 of 5 red).
+- COMPOSED (pipeline/compose/moments/loadout.py, mine by the lend of pipeline/compose): the moment
+  `ride_turned_not_approved`, the Loadout as `save_a` lays it with the library's placeholder TURNED in the
+  figure's own box, as moments/stable.py lays the mount's. 12 files; lay.py lint PASS; each differs from its
+  `save_a` file by that one element in the same box (MEASURED). Carried by `node src/ui/carry-layouts.mjs`
+  (CARRY.json `build.loadout`): 1488 layouts, 554 the build's own, --check 0.
+- THE CURE: src/ui/binders/g2/turn.ts `STANDS.loadout`; src/ui/binders/loadout.ts `show` lays it by
+  `standTurned` with the page's sibling, as the Stable's and the Outfitter's.
+- PICK (rule 24): the stand-in is the same placeholder the Store, the Outfitter and the Stable show for a
+  turned figure (no rider is painted turned: ART OWED). Why: one look for one owed thing on the four screens.
+  SEEN: it is the library's purple box over the plinth; a player meets it at the first press of an arrow.
+- NOT DONE: under a Buy prompt the Loadout's figure stands at its front (buy_confirm.ts has no sibling of
+  the Loadout at hand).
+
+### FLOOR READER 1'S RED (a): WITH A SHOW OWED ON MAIN, THE OPEN TIP OF A LOCKED DOOR DRAWS ITS LOCK LINE
+- RED first: his test at 6ba83a56 (merged as written; 2 of 7 red).
+- COMPOSED (pipeline/compose/moments/main_menu.py): six moments, `view_victory_tooltip{,_codex}_not_approved`
+  and the same under `cannot_save_` and `other_tab_`; 72 files; lay.py lint PASS; `--prove` 207 equal, 12 but
+  for the root, 0 differ. Five iPad files under a banner take the module's notice beside the column (the tip
+  met the painting's owed words). Carried (CARRY.json `build.main_menu`).
+- THE CURE: src/ui/binders/main_menu.ts `listed` names the moment of the tip beside VIEW VICTORY; no fallback
+  (all twelve windows hold the file). tests/ui/binders/main_menu.test.ts mirrored; TURNED 5064 to 5092.
+
+### O3005 (floor reader 3's 0631dce2): a guard, green here, merged as written.
+
+### THE MERGE OF THE KIT'S b01bd1f9 (273fd588)
+Ten knots. settings.ts: both kept (`layLinedWells(elements)`, then `clearTips(elements, ctx.file)`);
+settings.test.ts: `left` is `asLaid` then `clearTips`; abandon_confirm.ts: both kept;
+work/reports/weapons_helper.md: main's whole; six made files: his side, then made anew by the makers' own run
+(8cf4d174) and the pack alone (3e0c935a).
+
+### LENT AND SAID THIS STRETCH (Dec 11, 2026)
+- TO G (3:50 AM MT), row O3043: the lines of src/ui/binders/pause.ts that the key caps of `pause_key_caps` need,
+  no line of `bindPrompt`; his full sha must lie under my line before I next touch pause.ts.
+- TO THE SCAFFOLD BUILDER (3:40 AM MT), row O2618: the head that holds my a3f292e8 is dbbc5337. With `Kept.run`
+  told as the Resume panel's `UNREADABLE`, main_menu.ts bears it; title.ts, loadout.ts and refund_confirm.ts read
+  it through `hasRun` and would treat an unreadable ride as a ride saved (ABANDON AND RIDE? and the Refund's
+  saved-run line): I asked him to keep null there. STATED, no test of mine holds the three with the word.
+  PICK (rule 24): null until a row says what RIDE OUT does over a ride the build cannot read.
+- OWNER (with G, 3:50 AM MT; the keeper's rev 293): O3019 with O3033, O3042 and O2870 (b) are mine, whole.
+
+### NEXT: O3019 with O3033, O3042 and O2870 (b) (the room under the save's banner on the Pause, the Victory and
+the prompts), by the lead's order of s2as.
+
+## THE BUY PROMPT WITH A SHORT WALLET (O2968), THE LOADOUT UNDER IT (O2969), THE NOTICE OVER EXPORT ON NO WORDS (O2999); FLOOR READER 6'S TWO PAGE CHECKS MARKED (1:48 AM Dec 11, 2026 MT, clock read)
+
+THE LOOKS ARE NOT APPROVED: no look is called finished.
+One head over 23e3b37a6825a0a4dc4014623052ea9cf4d87c74 (listed by the lead, s2ar), over main caf5e0f3 (read
+by `git ls-remote` at 1:47 AM Dec 11; no merge of main was needed); its full sha is in the mail. src/data/MANIFEST.json
+NOT moved; no stored ride moved; public/assets/ui (the pack) NOT moved; no carried layout moved; no made file of
+the kit moved; no file of src/app touched. 13 files against 23e3b37a: 4 of src/ui/binders, 9 of tests (4 of them
+floor readers' own, merged as they wrote them).
+
+### MEASURED ON THIS HEAD'S TREE (Dec 11, 2026)
+- THE WHOLE LIST (the hand-in's list: tests/app WHOLE, tests/ui WHOLE, the kit's, the tools', the cards' and
+  chests' and the others it names), run once on the tree of 6a6dd8396e (every commit of this head but this
+  record's): 612 files, 611 passed, 0 failed, 1 skipped; 7227 tests, 7195 passed, 0 failed,
+  24 expected fail, 7 skipped, 1 todo; exit 0.
+- THE GATES on the same tree: tsc 0; plan-values --check 0; npm run build 0; carry-layouts --check 0;
+  panel_rules --check 0; frame-faces --check 0; the makers' five checks, parts and parts-screens 0; skips
+  --check 0 (155 rows); tests/world/kit with parts-screens and git-reads: 56 files passed, 426 passed, 15 expected
+  fail, 1 skipped.
+- FLOOR READER 6'S TWO PAGE CHECKS (no vitest list holds them), on the built page of the same tree, as he wrote
+  them (the sideways phone): the save status' check PASS, exit 0 (30 lines PASS,
+  none FAIL); the land line's check PASS, exit 0 (22 lines PASS, 2 OWED with O2902 and not counted, none FAIL).
+- A CLONE'S, not main's: none met in this run.
+
+### O2968 (a fault of the first ten minutes; RULED by the lead 10:39 PM Dec 10): BUY DEAD, THE GOLD SHORT SAID
+- RED first: floor reader 3's tests/app/loadout-buy-short.test.ts (9009908d, merged as written), and mine at the
+  binder, tests/ui/binders/g2-buy-short.test.ts (8 tests; taken out, the guard fails: checked).
+- buy_confirm.ts: `shortOf(view)` (the price over the wallet, both read from the view); `showPrompt` turns BUY
+  off (`off = true`: the dead plate, state and label, by compose) and the prompt's line says the Store's own
+  `menu.store.short` with the gold lacking; `press` takes no BUY where short; the focus stands on CANCEL.
+- PICK (rule 24): the line of the gold short stands in the place of the prompt's own line of the refund
+  (`menu.upgrades.buy_final`). Why: the prompt composes one line under its rule and no room for a second; a
+  buy that cannot be made has no refund to speak of; the Store says the same words in the same case.
+- SEEN on stills of the built page (the sheet, row 1; 10 gold, the Knight's Lance at 200): the four windows.
+
+### O2969: THE LOADOUT UNDER THE PROMPT IS THE LOADOUT THAT WAS
+- RED first: floor reader 3's tests/app/loadout-under-buy.test.ts (33c9a369, merged as written).
+- loadout.ts hands its own view with the prompt (`loadout` in `with`); buy_confirm.ts lays the part under the
+  dim by the Loadout's own `show` where the view is given, and `viewOf` remakes it of the account after a buy.
+  tests/ui/binders/loadout-road.test.ts: the expected `with` gains the view.
+
+### O2999 (the lead's finding of 11:40 PM Dec 10): THE NOTICE `Save code copied.` LAY ON WORDS
+- WHAT IT WAS: the planning lays a tip over its button and reads nothing above it (its `tip_over`), so the
+  tip's plate cut the lines under the save status in the planning's own approved files too, the feet of the
+  status' value on the iPad, the end of its label on the sideways phone at Text 125.
+- RED first: tests/ui/binders/g2-tip-clear.test.ts over every carried file with a tip (102 faults of clause 1,
+  12 of clause 2); then by the row, 6 faults on the three sideways files; 6 of 6 with the hand. The guard taken
+  out (`clearTips` not called): clauses 1, 2 and 4 fail: checked.
+- THE HAND: src/ui/binders/g2/tip-clear.ts `clearTips`, called by settings.ts `bind` (three lines there).
+- PICKS (rule 24; the plan keeps the tip over its button, PACKS.md l.183, and names no place for what it
+  covers):
+  (a) the lines of the list on no plate whose row the tip's plate crosses, and the lines that stand with them,
+      are not drawn while the tip stands. Why: the notice then takes the room of the small print whole, in
+      every window alike; a line half under a plate is the fault itself, and one line left alone beside the
+      plate reads as a broken sentence. They are back with the next press.
+  (b) the save status' own label and value are kept whole: the tip moves the least that clears their ink,
+      across along its button (its pointer staying where it points), else down (its pointer's foot no lower
+      than the head of the button's words). Why: the status is what the player came to read.
+  (c) where no move clears it (the reason over the dead Import save code of the sideways phone: a plate as
+      wide as its button under a status as wide as the list) the word gives way as a line does.
+  (d) on the sideways phone at the first Text size the plate stands on the status' row between its label and
+      its value, on no ink: it stays. Why: the room between the row and the button is lower than the plate,
+      and the plan keeps the tip over the button.
+- tests/ui/binders/settings.test.ts and g2-save-forms.test.ts say what the binder leaves of a tip: composed as
+  in the planning's own form; bound, no higher than composed.
+- SEEN on stills of the built page by the road (the sheet, rows 2 and 3: before and after; over a paused
+  ride, the four windows and the sideways phone at Text 150), and from the Title's gear (wide, iPad, sideways
+  phone; not on the sheet): no word under the plate, no line cut.
+- A FINDING, NOT MINE (src/app/core.ts `exported`): the tip stands until the next press. The planning's own
+  note says "a tap or three seconds put it away" (research/round7/compose/screens/settings.py l.733); READ:
+  `exported` sets the moment and I found no clock that takes it back. No line of game-plan/ names the three
+  seconds that I found: UNKNOWN whether it is owed.
+
+### FLOOR READER 6'S TWO PAGE CHECKS (the lead's s2ar: not unmarked into a landing)
+- O2902: marked by its writer, 22642883aab4119fa2e3e4acd758fd62201687e5 (merged as written): the two red lines
+  print OWED with their row and are not counted; green, they fail the check so the mark cannot outlive the cure.
+- O2908: TURNED by its writer, e454341f9e7c36116c8366529331dce128bf699c (merged as written): the tip's own words
+  are left out of the reading of the status' row. His finding: the 6.5 px were the tip's capitals read as the
+  value's ink; the label and the value stand on the same rows before and after Export.
+
+### NOT DONE, AND THE ORDER
+- s2aq (O2977, the head portraits in the tiles' wells): waits on the lead's word naming the kit's head
+  (b01bd1f92406c1ae5bdaa872060179e79e9d0d8e by the kit builder's mail; not on main).
+- Floor reader 1's reds 6ba83a56 (the lock tip beside VIEW VICTORY) and 90697b46 (the Loadout's turned figure);
+  floor reader 3's O3005 (0631dce2): ALREADY CURED on this line by row O2838 (a lock tip beside the Resume card;
+  a head listed and not landed, his red was run on main). MEASURED by a scratch copy of his file on this tree,
+  not committed: 24 of 24. His sha is merged as a guard in my next head.
+- O3019 (floor reader 8's red 4a899a2f, the save's banner over PAUSED and the crest): said yes to the red; the
+  Pause's and the prompts' lines are mine, Victory's to be read.
+
+## THE STABLE'S BODIES, BUY CONFIRM'S PORTRAITS, EXPORT'S LINE OVER PAUSE CURED; O2902, O2908, O2913 SAID (11:29 PM Dec 10, 2026 MT, clock read)
+
+THE LOOKS ARE NOT APPROVED: the bodies and the head portraits are the kit's working pictures; the paused Save
+form with the tip ends `_not_approved`; no look is called finished.
+One head over 257d68fc926c79d051c7fb78a2f0f1ebf744a8db (my lot, on the lead's sixth round's list), over main
+caf5e0f3; its full sha is in the mail. src/data/MANIFEST.json NOT moved; no stored ride moved; public/assets/ui
+(the pack) NOT moved; src/ui/layouts/MANIFEST.json NOT moved; src/ui/carry/settings.json MOVED (one moment, 12
+files); three made files of the kit moved by the makers' own run, in a commit of their own.
+43 files against 257d68fc: 24 composed and carried files of one moment, 19 others (5 of them floor readers' tests
+merged as they wrote them).
+
+### MEASURED ON THIS HEAD'S TREE (Dec 10, 2026)
+- THE WHOLE LIST (/tmp list of the hand-in: tests/app WHOLE, tests/ui WHOLE, the kit's, the tools', the cards' and
+  chests' and the others it names), run once on the tree of 687c4f1c18 (every commit of this head but this
+  record's): 608 files, 607 passed, 0 failed, 1 skipped; 7185 tests, 7153 passed, 0 failed, 24 expected fail,
+  7 skipped, 1 todo; exit 0.
+- THE GATES on the same tree: tsc 0; plan-values --check 0; npm run build 0; carry-layouts --check 0;
+  panel_rules --check 0; frame-faces --check 0; the makers' five checks, parts and parts-screens 0; skips
+  --check 0; tests/world/kit with parts-screens and git-reads: 56 files passed, 426 passed, 15 expected fail,
+  1 skipped.
+- THE TWO PAGE CHECKS of floor reader 6 (no vitest list holds them), --window=phoneSideways, on the tree before
+  the Stable's cure: both red as on main (O2902 the painter's, O2908 my pick below). NOT run again after.
+- A CLONE'S, not main's: none met in this run.
+
+### THE STABLE'S NINE BODIES AND BUY CONFIRM'S PORTRAITS (CURED; the lead's s2ap)
+- RED first: tests/ui/binders/g2-bodies.test.ts, 2 failed and 3 passed of 5 before the cure; 5 of 5 after.
+- `wearBodies` (src/ui/binders/g2/portraits.ts): the stall and the nine tiles of the Stable name the kit's
+  `picture.mount_<stem>`; stable.ts `laid` calls it after `show`. buy_confirm.ts `laid` calls `wearPortraits`
+  after `show`: the knight's and the mounts' head portraits under the prompt over the Loadout.
+- tests/ui/binders/g2-view.test.ts mirrors the two hands (`BODIED`, `PORTRAITED`).
+- PICK (rule 24): bodies for the Stable alone. Why: the kit's register offers the body to the Stable alone
+  (`awaited_by`); Mount won keeps its stand-in until the kit offers it one.
+- SEEN on stills through the binder (the sheet): the stall's body and nine unlike tiles in the four windows;
+  portraits under Buy Confirm over the Loadout. NOT MEASURED: no figure of a still.
+- NOT DONE: abandon_confirm awaits the same portraits; it is G3's file (said to him by mail).
+
+### 64f0c237 (CURED): over a paused ride a press of Export says `Save code copied.`
+- RED first: floor reader 3's tests/app/export-tip-over-pause.test.ts (merged as written): 4 failed of 8 before,
+  8 of 8 after. My own red, tests/ui/binders/g2-save-forms.test.ts with the paused ways: 6 failed of 6 before the
+  form was composed, 6 of 6 after.
+- COMPOSED (pipeline/compose/moments/settings.py part 4; the planning's module is not changed):
+  `save_from_pause_export_done_not_approved`, the module's own state of the paused group (`opener` pause) with
+  `export_done` on, the list brought to Export as the other forms with the tip. 12 files; lint PASS; carried by
+  `node src/ui/carry-screen.mjs settings` (35 moments, 356 layouts; --check 0). TURNED counted anew, 5028 to 5064.
+- src/ui/binders/g2/save-forms.ts: `SaveStands.paused` names the paused group and its form with the tip.
+- src/app/core.ts, the body of `exported` alone: twelve lines before its first line, none of its own changed.
+  The app builder's YES (10:10 PM MT) and the scaffold builder's (10:12 PM MT) with five bounds, each held:
+  (1) under a trouble's banner over Pause the press copies and shows nothing (`troubleNow() === undefined`; his
+  line `if (saveForm() !== null) return;` is on a head of his not under this line: at the join it goes above
+  both ways); (2) no name typed (GROUP, FROM_PAUSE, EXPORT_DONE, BUILT); (3) only where the menu's moment is the
+  paused group's own and the family holds the form, never the form outside a run; (4) `sync`, `settingsMoment`,
+  `bannerHere` not touched; (5) `rg -c "slot " src/app/core.ts` prints 1 here and 1 on main caf5e0f3 itself (a
+  comment at l.1047), none added; tests/app and tests/ui were run whole (the measures above).
+  tests/app/banner-door.test.ts and tests/app/banner-grounds.test.ts are not on this tree (his head's): NOT RUN.
+- tests/app/export-tip-over-pause-bounds.test.ts (NEW, in the app's folder, named to the app builder): the form
+  after the press is named from the moment before it, a second press keeps it; with the store refused the press
+  copies and the page stays. With the trouble's clause taken out of core.ts 4 of its 8 fail (tried, put back).
+- PICK (rule 24): one paused form, under no banner and with no line of "no ride". Why: over a paused ride the
+  ride is the one ridden; under a trouble nothing is ruled (row O2812 names it not asked).
+- SEEN on the sheet (the built page with a save, by the road: Title's Ride, Pause, Settings, Save, Export; the
+  clipboard's answer given by hand, a headless page has none): in the four windows and at Text 150 on the
+  sideways phone Export stays live, Import and Delete dim with their reason, the tip stands over Export, the
+  frozen ride under the dim.
+
+### O2902 (NOT MINE: the painter's), O2908 (NO CURE, my pick), O2913 (NO CURE, a question to the lead)
+- Floor reader 6's two page checks are merged as written (tests/ui/main-menu-land-line-page-check.mjs,
+  tests/ui/settings-save-status-page-check.mjs); both are page checks, in no vitest list. MEASURED on my line
+  with --window=phoneSideways: both red as on main.
+- O2902 (the land's line left of its button's word, sideways phone, Text 150). READ: main_menu.ts sets vars
+  only (l.229); the place is the painter's `roomAfter` (src/ui/paint.ts l.2241 on): a line the room after the
+  seat's rule does not hold at its size is laid to its own room's end while the word stands in the middle of
+  the room to the rim. Said to the app builder (his file; in his queue, 10:10 PM MT) and to floor reader 6.
+- O2908 (the save's status low on its row after Export). SEEN on a still: the tip `Save code copied.` stands on
+  the Save status row between its label and its value, over no letter; the judge reads the tip's ink with the
+  row's. The tip's place is the planning's file (LR508 (g)); it is row O2773. PICK: it stays (3 s a press).
+- O2913 (Defeat's stat plates high, sideways phone, Text 150): the merge of floor reader 1's red is TAKEN BACK
+  from this line by a revert (a red test is not handed in); the test stays whole on his branch. PICK: no cure.
+  Why: the words are set by G3's `statWords` (called by compose.ts), and inside a list they move across only by
+  the lead's own order of Dec 8, 2026, 9:26 PM MT on this very plate ("the UP AND DOWN of that plate [...]
+  STAYS"); the rule the test holds names Text 100; the reading is 2.05 px by the lit face (0.05 past) and 1.44
+  by the painter's sums. If the lead rules a cure the revert is reverted first, then the cure.
+
+### QUESTIONS TO THE LEAD (each with my pick; I build on the pick)
+- O2913: cure against the order of Dec 8, or not. My pick: not.
+- O2773 / O2908: the tip's place over the Save status row. My pick: it stays.
+- O2218 (floor reader 1's red 5cea121a, not merged): LR502 (4) "edges give". My pick: where the list scrolls the
+  window's foot edge does not give.
+
+### SAID AND TAKEN, not in this head
+- The kit builder: O1501 needs no binder line (the app's menu-pictures.ts tells picture.knight); the Loadout's
+  portraits' hard left edge: a still sent to him 10:21 PM MT; bar.bestlord.track awaited.
+- Floor reader 2 (10:21 PM MT): my lot 257d68fc clashes with the fifth round in ONE made file,
+  assets-src/ui-kit/owed/ICONS-OWED.md; this head moves that file again (the makers' run). At the merge of main
+  the makers are run anew and the made files committed alone.
+- NEXT (rule 24 (6), my pick of order): floor reader 3's O2969 (33c9a369, the Loadout under the Buy prompt
+  tells the sample's level and prices: a player meets it at his first Retry), then floor reader 1's two reds
+  (6ba83a56 the lock tip beside VIEW VICTORY; 90697b46 the Loadout's turned figure).
+
+## G'S LOT: O2838, O72, O2012 (THE BINDER'S HALF), O1502 CURED; O2474, O1501 SAID; O2871 HELD (8:40 PM Dec 10, 2026 MT, clock read)
+
+THE LOOKS ARE NOT APPROVED: every file the build composed here ends `_not_approved`; no look is called finished.
+One head over 30a866cf87c9cd4f0b673b046c72b10a96fdbbe3 (my O2812 hand-in), over main caf5e0f3; its full sha is in
+the mail. src/data/MANIFEST.json NOT moved; no stored ride moved; public/assets/ui (the pack) NOT moved; the
+layouts' MANIFEST.json (src/ui/layouts/) MOVED twice (main_menu 144 files, land_view 36 files).
+
+### MEASURED ON THIS HEAD'S TREE (Dec 10, 2026)
+- THE WHOLE LIST (/tmp list of the hand-in: tests/app, tests/ui, the kit's, the tools', the cards' and chests' and
+  the others it names): 605 files, 603 passed, 1 failed, 1 skipped; 7163 tests, 7129 passed, 2 failed, 24
+  expected fail, 7 skipped, 1 todo. THE ONE RED was tests/ui/turned-pieces.test.ts (the count of turned elements
+  of the carried files, 4339 held, 5028 met: the lot's three carries); counted anew in a commit of its own and
+  RUN AGAIN ALONE with turned-groups.test.ts: 2 files, 106 passed. The whole list was NOT run a second time.
+- THE GATES after that commit: tsc 0; plan-values --check 0; npm run build 0; carry-layouts --check 0;
+  panel_rules --check 0; frame-faces --check 0; the makers' five checks, parts and parts-screens 0; skips
+  --check 0; tests/world/kit with parts-screens and git-reads: 56 files passed, 426 passed, 15 expected fail,
+  1 skipped.
+- A CLONE'S, not main's: none met in this run.
+
+### O2838 (CURED): with a ride kept on Main the open tip of a locked STABLE or CODEX draws its lock line
+- RED: floor reader 6's tests/ui/binders/main-tip-beside-card.test.ts (his bf0266f2), laid on my line: 6 failed,
+  3 passed of 9 before the cure; 9 of 9 after.
+- COMPOSED (pipeline/compose/moments/main_menu.py; the planning's module is not changed): 12 moments, 144 files,
+  the tip beside the card on Main's forms with a ride kept. Carried: CARRY.json `build.main_menu` (12 names).
+- CURE (src/ui/binders/main_menu.ts): the binder names the tip's file where a ride is kept and a locked door's
+  tip is open; tests/ui/binders/main*: 6 files, 49 passed.
+- PICKS (rule 24, inside my files): (a) the notice stands BESIDE the doors' row on the computer, the iPad and the
+  sideways phone, and ABOVE the card on the upright phone (the card keeps its place; the tip is the thing that
+  came later). (b) On the upright phone at the larger Text sizes the card gives a step under the storage banner
+  (the banner outranks: it says a save cannot be written). (c) The receipt and the tip may stand at once on the
+  card's tip file (two things a press each brought). SEEN AND NOT CURED: a lock tip beside VIEW VICTORY (no
+  file composes it; a save that has won and has a locked door open is rare: a row for the keeper).
+- LOOKED AT: 45 stills of the built page (four windows, Text 100, 125, 150), two sheets; nothing overlapping seen.
+
+### O72: Turn left and Turn right (WHAT STANDS, and one cure)
+- STANDS (MEASURED by a read and by tests/ui/binders/g2-turn.test.ts, loadout-road, the binders' own tests): on
+  the Store, the Outfitter and the Stable a press of Turn left or Turn right moves the view's `turn` by one step
+  (the data's `reduce_motion_plinth_snap_deg`) and the figure on the plinth shows the build's composed stand-in
+  of a turned look (not approved: no look is painted turned). On the Store's Found tab the press is refused.
+- THE LOADOUT keeps the turn in its view and SHOWS NONE: no file of the Loadout is composed with a turned figure
+  (src/ui/binders/loadout.ts l.168). That half of O72 is open; it waits on a turned picture or a composed file.
+- CURE (floor reader 4 asked it for O2723, my YES 7:07 PM): `turned` (src/ui/binders/g2/turn.ts) sends a tap from
+  BETWEEN two steps to the NEXT WHOLE STEP that way, not one step on from where a drag left the figure.
+  PICK: a tap is a step of the dial; a drag may leave any angle; the tap after it lands on a mark (the rule a
+  player reads off the arrows). RED first: 1 failed, 8 passed of 9; then 9 of 9.
+
+### O2012, THE BINDER'S HALF (CURED): Longest survived and Best lord fight on the Land view
+- RED: tests/ui/binders/land_view-records.test.ts (mine, new; through `viewOf(account)`): 3 failed, 3 passed of 6.
+  Floor reader 7's red of clause (3) (5dcc8a31) needs BOTH halves: the app's half, the two records in the
+  account, is his 78f7e7cf442db0af3dc59a69f99978d91768caa5 (settle.ts `recordsOf`: `longest` in the wave clock's
+  ticks by the level's id; `lord_best` the share of the lord's health left, by the land's code): NOT on main.
+- WHAT IT WAITED ON: no carried file of land_view held either key. Now: `level_after_abandon` (the planning's own,
+  save A after an Abandon: its lane is the lane of the three carried before) is carried under `screens.land_view`
+  of CARRY.json (THE CARRY FRAME'S FILE: said to the app builder); and two moments of the build's own over save
+  A's lane (pipeline/compose/moments/land_view.py): `level_open_found_longest_not_approved` (a level that holds a
+  weapon, with its found row and the line) and `level_open_lord_best_not_approved` (the lord's level: the line,
+  Best lord fight and its bar). 24 composed, 36 carried. NOT CARRIED: the planning's `lord_level_best_bar` and
+  `lord_level_no_bar`: their lane is another save's (another land won to its ninth level).
+- THE BINDER (src/ui/binders/land_view.ts): the view holds `longest` (by level, ticks) and `lordBest` (a share);
+  `viewOf` reads the account's `records.longest[levelId]` and `records.lord_best[landCode]`; a level ridden and
+  not won is shown on the files that hold its rows; a row with no record is hidden and its room closed.
+- PICKS (rule 24, inside my files): (a) NONE ON A LEVEL WON OR LOCKED: GAME-PLAN-text.md l.424 ("left off until a
+  run on that level has ended") and LR14 (the record until the first clear, then the tick), as the planning's
+  module lays it. (b) THE LORD'S BAR ON THE LORD'S LEVEL ALONE, and only once a fall in his ring is kept.
+  (c) THE MARKS stay the file's (the thirds, LR41, as the boss bar leaves them). (d) THE PORT of the planning's
+  rules of the panel (src/ui/binders/g2/level-panel.ts) gains what the bar asks, by the module's own lines
+  (`_lord_bar`, `BAR_WHOLE`): the bar and its marks are one thing, whole or not there; the line over it does not
+  stand at the window's foot without its bar. Held on the 96 files: 0 misses, allowance 0.
+  (e) STAND-IN (K): the bar is laid on `bar.boss.track`, the track the lord wears in his fight. The planning's
+  module names `bar.bestlord.track` (pointed steel ends, kit entry 3.27) and the build's register holds no row
+  of that name (tests/world/kit/ui_kit.caps_asked.test.ts was red on it): ASKED of the kit's builder; when the
+  row stands, LORD_TRACK goes from the moments' file and the 12 files are laid again.
+- FOUND ON THE WAY (STATED until a test of the game holds it apart): the planning's rule of the rest reads the
+  letters' ink, and a figure may stand over a letter (a `5` is higher than a `d` in the face's table), so one
+  clock may ask half a unit more of a rule row than another. The port follows the planning in it.
+- NOT BUILT: `menu.main.longest` on Main (no row asks it of me).
+
+- THE TESTS' PATIENCE: with 96 carried files (60 before) the hook of land_view-panel.test.ts ran out of the 60,000
+  ms of a test that reads files inside one run of all the binders' tests (1 failed of 214 files; alone 23,879
+  ms). The four long walks of the screen have their own limits by name now (tests/ui/binders/g2-kit.ts
+  `G2_WALK_TOOK_MS`, the lead's ruling of Dec 3); no expectation changed.
+
+### O2474: the prices of Upgrades at Text 125 on the computer (WHAT STANDS)
+- ON THE ROAD THE PRICES STAND IN THE MIDDLE: `layStack` (src/ui/binders/upgrades.ts l.238, ./g2/row-ink.ts) sets
+  a price under its pips in the middle of the room the pips leave, to the foot of the row's painted face; held
+  by tests/ui/binders/upgrades-stack.test.ts on main. The finder's own correction (the keeper's rev 226): the
+  road shows the prices none off.
+- WHAT IS LEFT: the same 48 prices in the FIXED LOOKS (`window.showcase.openScreen`), which show a carried file
+  as the planning composed it, with no binder. No player meets a fixed look. NOT IN A FILE OF MINE: the files
+  are the planning's composed files (carried byte for byte by the carry frame) and the door that shows them is
+  the app's. MY PICK: no cure by me; the row is the app builder's to strike or to keep as a row of the showcase.
+
+### O1501 and O1502: the Loadout's plinth and tiles (WHAT STANDS TODAY)
+- LOOKED AT (a still of the built page, the fixed look `focus_ride_out`, wide and upright phone): the plinth
+  stands with NO FIGURE on it; the rider's tile and the nine mounts' tiles are EMPTY dark plates (a tick on the
+  ridden one, padlocks on the eight locked); the four starter weapons ARE painted, with names and prices.
+- O1502, THE TILES (CURED on the road, a find of this read): the kit HOLDS a head portrait for the rider and for
+  each of the nine mounts (public/assets/ui/kit/register.json: `portrait.knight`, `portrait.mount_<stem>`, kind
+  `piece`, hold `menus`, awaited by the Loadout; working pictures cut from approved ones by the lead's ruling of
+  Dec 5, 9:19 AM MT; NOT APPROVED), and NO BINDER NAMED THEM: the carried files lay in those places a cut of a
+  picture of the planning's cache, which the game does not hold, so compose drew the plain plate.
+  RED: tests/ui/binders/loadout-portraits.test.ts (1 failed, 3 passed of 4). CURE: src/ui/binders/g2/
+  portraits.ts (`portraitOf`, `wearPortraits`) and one call in src/ui/binders/loadout.ts: a place that cuts a
+  head names the kit's portrait of the same thing where the register holds it; nothing changes where it holds
+  none. The name is read from the place's own picture: no list of riders or mounts is typed.
+  PICK (rule 24): the Loadout alone in this head. The same rows are awaited by `buy_confirm` (mine: next) and by
+  `abandon_confirm` (the third screens' helper's: said to him). THE FIXED LOOKS show the carried file with no
+  binder and keep the empty plates.
+  LOOKED AT AFTER (stills of the built page with the binder, `window.game.openLive`, the four windows and the
+  upright phone at Text 150): the rider's tile and the nine mounts' tiles each show their head; the tick, the
+  gold rim and the padlocks lie over them as before. SEEN, the kit's: a portrait is a square cut of its body and
+  shows a hard edge at its left where the body leaves the square (told to no one yet; the pictures are working
+  pictures, not approved).
+- O1501, THE PLINTH (NOT CURED; what it waits on): the file lays `preview rider, mount and weapon` as
+  `art/cache/knight.webp`, whole. The picture IS MADE: public/assets/pictures/knight.webp (`picture.knight`, 710
+  by 501, the knight's painter's plinth cut; a working pick, not approved; held by tests/world/sheets/
+  pictures.test.ts). NO LINE OF src READS THAT PACK (MEASURED by a search of src for its folder and its names:
+  none), and the kit's register holds no row `picture.knight` (pipeline/art/ui_kit.mjs l.400: "not built: nobody
+  asked it"), so the painter has nothing to lay. It waits on ONE of two things outside my files: a row of the
+  register for the body (ASKED of the kit's builder with the track), or the page loading the menus' pictures
+  pack (the app's). With either, the binder names it in one line, as the portraits.
+  ALSO SEEN: the Stable's bodies (`picture.mount_<stem>`, nine rows, awaited by the Stable) are named by no
+  binder either: mine (stable.ts), next after this head.
+
+### O2871: HELD
+The keeper's word of 5:27 PM: held until the scaffold builder's head d5fa5006 is in main. Not touched.
+
+### NOT IN THIS HEAD, NOTED
+- O2913 (floor reader 1's red 679d6261, the Defeat's stat groups 2.05 to 2.50 px high on the sideways phone at
+  Text 150): next, with the third screens' helper's word on whether the row over the capitals counts.
+- O1487 (the kit builder's note of 7:38 PM: results.ts l.1204 to l.1211 hides a mutation line's picture for a
+  reason no longer true): mine when the lead orders the laying.
+- The cards/chests builder's pick on the first chest's Collect lesson (the plate not laid where it meets a thing
+  of the chest): mine to rule when his 240b0731 lies under my line.
+- LENT: hand-detail.ts to the sound's builder (cm192; my YES 7:47 PM); evolve_fuse_choice.ts l.150 to l.164 to
+  floor reader 4 for O2926 (my YES 8:08 PM for my part; the file's owner is the cards/chests builder).
+
+## O2812: THE SAVE GROUP'S FORMS OF TWO THINGS AT ONCE; THE APP BUILDER'S LOT TAKEN (5:53 PM Dec 10, 2026 MT, clock read)
+
+THE FORMS ARE CARRIED AND NOT APPROVED: the build composed them (moments ending `_not_approved`); no look of
+them is called finished. One head over 58cce96d745be9e4d732624d2b4036254587253d; its full sha is in the mail.
+src/data/MANIFEST.json NOT moved; no stored ride moved; public/assets/ui (the pack) NOT moved.
+- ASKED (the keeper, 5:17 PM, O2812; plan line game-plan/SCREENS-menus.md l.544): two forms the planning did not
+  compose: the tip "Save code copied." together with the no-ride line, and the tip under a trouble's banner.
+- COMPOSED (pipeline/compose/moments/settings.py, part 3; no code of the planning's module is changed): five
+  moments, twelve windows each, 60 files: `save_no_run_export_done`, `save_cannot_save_export_done`,
+  `save_no_run_cannot_save_export_done`, and the two of the second tab with no ride. Carried by
+  `node src/ui/carry-screen.mjs settings` (34 moments, 344 layouts).
+- THE FUNCTION (src/ui/binders/g2/save-forms.ts): `saveForm({kept, trouble, copied}, held)` names the carried
+  moment of a way, `saveFormName` the name alone, `tipStands` whether the tip shows. The app builder's YES to the
+  shape (5:36 PM). THE LINE THAT OPENS A FORM (src/app/core.ts `settingsMoment`) IS NOT MINE and I wrote none:
+  floor reader 6 lays the call with its test, or the app builder.
+- THE TEST (tests/ui/binders/g2-save-forms.test.ts, 5 clauses, RED FIRST twice): every way has its form; a form
+  says what its way asks and nothing else; the tip stands only where Export takes a press; the tip stands over
+  Export in the page as it is; a form the build composed is named so. MEASURED red: 4 of 4 before the carry
+  (72, 72, 48, 72 faults); then 1 of 5 (10 faults in 6 files) before the second cure. Green: 5 of 5.
+- PICKS (rule 24, mine, inside my files):
+  (d) the tip stands under the storage banner with a ride and without (Export takes a press there); under the
+      second tab's banner Export is dimmed, so no tip and no form of its own (clause 3 holds it).
+  (e) THE FORM STANDS WHERE THE PAGE STANDS AFTER THE PRESS. The page begins a list at its top on a new moment
+      and brings the pressed row whole into view by the least move (src/ui/compose.ts `reach`). The planning's
+      module keeps a focus ring's room under a named row and so stood further down; at Text 125 and 150 under
+      the storage banner on the sideways phone the tip then lay on the tabs (SEEN in my own stills, MEASURED by
+      clause 5). build() of the moments file lays each such form at the page's own place. No line of the page
+      is asked for: the app builder's word of 5:43 PM (floor reader 6 measures first whether the tip stands
+      over Export with the list begun at its top) is met by the files themselves; clause 5 holds it.
+  (f) the tip is NOT laid inside the list (the app builder's word, 5:36 PM).
+- THE FILES THAT BEAR `scroll` (7 of the 48 with the tip, all of the sideways phone, list `save rows`, points,
+  read from the carried files): save_cannot_save_export_done_not_approved 1.5, 11 (Text 125), 52 (Text 150);
+  save_no_run_cannot_save_export_done_not_approved 23.5, 52, 83.5; save_no_run_export_done_not_approved 16.5
+  (Text 150). Each is the page's own `reach` of Export from the list's top in that file.
+- SEEN, NOT CURED HERE: the forms of `save_browser_scope` are not combined with a banner or the tip (no row asks
+  it). The forms cannot be met in the page until the call in core.ts is laid.
+- MADE FILES by the makers' own run, a commit alone: parts/SCREENS.md and assets-src/ui-kit/owed/ICONS-OWED.md
+  (3699 carried files), assets-src/ui-kit-hand/well.lined (510 wells). The run again after the second cure
+  moved no made file (its five checks 0).
+- STILLS (scratch, none committed): the seven forms on the built page, the list wheeled until the page's own
+  figure of the list (`window.game.lists()`) stood at the file's `scroll`: in each the tip stands on Export
+  alone and Export is whole. The forms are opened by the tools' door (`showcase.openScreen`), not by a press.
+- THE APP BUILDER'S LOT (his mail of 5:18 PM): O2838, O2871, O2012 (the binder's half), O2474, O1501, O1502, O72,
+  taken on a line of my own over this head (his tip 46b9d954 lies 637 behind main). O2871 is HELD by the keeper's
+  pick and the app builder's word until the scaffold builder's head is in main. Lent away this round: remap_keys.ts
+  and revive_prompt.ts (floor reader 9); src/ui/binders/g2/row-lines.ts and tests/ui/binders/g2-row-lines.ts to
+  G3 for one cure (O2487, my YES of 5:44 PM: the row's line is the lowest line of all its words).
+
 ## THAT HEAD OVER MAIN caf5e0f3 BY ONE MERGE: THE KNOT OF abandon_confirm.ts CURED, G3'S LENT LINE (4:12 PM Dec 10, 2026 MT, clock read)
 
 The head of the section below (O2659, O2373, the names' made table) now stands over main

@@ -3114,6 +3114,18 @@ export function createCore(options: CoreOptions): Core {
       if (!stand(menu.id, road, view, menu.moment)) menuView = view;
     },
     exported(made) {
+      // OVER A PAUSED RIDE (GAME-PLAN-settings.md l.68: Export is "Allowed from Title, Main and Pause"; rulings/LR508.md
+      // (g) and (h); floor reader 3's failing test, tests/app/export-tip-over-pause.test.ts): the line stands on the
+      // paused group's own form with the tip, where the Save group shown is the paused one and the family holds
+      // that form (the planning's name, or the build's with its mark). Nowhere else: a family without it and a
+      // save under a trouble's banner copy and say nothing, as before, and the form outside a run is never shown
+      // over a ride (Import and Delete would go live there).
+      if (made && menu.id === SETTINGS && aside) {
+        const paused = `${SETTINGS_SAVE.slice(GROUP.length)}${FROM_PAUSE}`, forms = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
+        const form = [`${paused}${EXPORT_DONE}`, `${paused}${EXPORT_DONE}${BUILT}`].find((m) => forms.includes(m));
+        if (troubleNow() === undefined && menu.moment === paused && menu.moment === settingsMoment(SETTINGS_SAVE) && form !== undefined) menu = at(SETTINGS, form);
+        return;
+      }
       if (!made || menu.id !== SETTINGS || aside) return;
       const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
       const group = SETTINGS_SAVE.slice(GROUP.length);

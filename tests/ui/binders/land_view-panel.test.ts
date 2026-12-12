@@ -40,7 +40,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import styles from '../../../src/data/ui/styles.json';
 import { levels } from '../../../src/data/index';
 import { REVEAL_SCHEDULE } from '../../../src/sim/cards/pool';
-import { each, kids, named } from '../../../src/ui/bind';
+import { clockText, each, kids, named } from '../../../src/ui/bind';
 import { levelName } from '../../../src/ui/binders/g2/account';
 import rulesOf from '../../../src/ui/binders/g2/level-panel.json';
 import { bind, momentOf, screens } from '../../../src/ui/binders/land_view';
@@ -51,7 +51,7 @@ import { linesTold } from '../../../src/ui/line-break';
 import { LINE_HEIGHT, needOf, widths } from '../../../src/ui/own-words';
 import { ascentOf, baseUnder, capsOf, hangOf } from '../../../src/ui/strip-words';
 import { sizeAt } from '../fit/measure';
-import { G2_READS_FILES_MS, boundOf, carried, said } from './g2-kit';
+import { G2_READS_FILES_MS, boundOf, carried, g2Patience, said } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -77,6 +77,12 @@ const HEAD = / head$/;
 const REWARD = /^first clear (coins|rule|reward)$/;
 const CLOCK = /^boss (\d+) clock$/;
 const BOSS = /^boss (\d+)$/;
+/** The marks of the best lord fight bar, the line of a level's record and the bar's fill, as the files name them (row O2012). */
+const NOTCH = /^phase notch/;
+const LONGEST = 'menu.land.longest';
+const LORD_FILL = 'best lord fight bar fill';
+const LORD_BAR = 'best lord fight bar';
+const LORD_LINE = 'best lord fight';
 
 interface Figures { gap: number; pip: number; pad: number; tap: number; head: number; most: number[]; as_rows: boolean }
 const RULES = rulesOf as unknown as { edge: number; gap_most: number; rule_most: number; shown_part: number; give: string[]; share: string[]; shapes: Record<string, Record<string, Figures>> };
@@ -113,10 +119,13 @@ function thingsOf(pane: Pane, of: Carried): Thing[] {
   const out: Thing[] = [];
   const reward = shown(pane).filter((k) => REWARD.test(k.name));
   if (reward.length > NONE) out.push({ top: Math.min(...reward.map(topOf)), foot: Math.max(...reward.map(footOf)), kind: 'words', els: reward, head: false });
+  // The lord's bar and its marks are one thing, whole or not there, and the line over it its head (the planning's `BAR_WHOLE`; row O2012).
+  const lord = shown(pane).filter((k) => k.name === LORD_BAR || NOTCH.test(k.name));
+  if (lord.length > NONE) out.push({ top: Math.min(...lord.map(topOf)), foot: Math.max(...lord.map(footOf)), kind: 'words', els: lord, head: false });
   for (const k of shown(pane)) {
-    if (REWARD.test(k.name)) continue;
+    if (REWARD.test(k.name) || lord.includes(k)) continue;
     if (k.name === RULE) out.push({ top: topOf(k) - HALF, foot: footOf(k) + HALF, kind: 'rule', els: [k], head: false });
-    else if (isWords(k)) { const [top, foot] = inkOf(k, of); out.push({ top, foot, kind: 'words', els: [k], head: HEAD.test(k.name) }); }
+    else if (isWords(k)) { const [top, foot] = inkOf(k, of); out.push({ top, foot, kind: 'words', els: [k], head: HEAD.test(k.name) || k.name === LORD_LINE }); }
     else if (k.box[TALL]! > ONE + HAIR) out.push({ top: topOf(k), foot: footOf(k), kind: 'thing', els: [k], head: false });
   }
   return out;
@@ -143,7 +152,8 @@ function read(elements: LayoutElement[], of: Carried): Read {
   const end = Math.max(NONE, ...seen.map(footOf));
   const content = pane.content_h ?? end;
   const rules = seen.filter((k) => k.name === RULE).map((r) => {
-    const over = Math.max(NONE, ...seen.filter((k) => k !== r && topOf(k) < topOf(r)).map(footOf));
+    // The best lord fight bar's row ends half the small pad under its marks (the planning's `_lord_bar`; row O2012).
+    const over = Math.max(NONE, ...seen.filter((k) => k !== r && topOf(k) < topOf(r)).map((k) => footOf(k) + (NOTCH.test(k.name) ? f.pad * HALF : NONE)));
     const under = Math.min(end, ...seen.filter((k) => k !== r && topOf(k) > topOf(r)).map(topOf));
     return under - over;
   });
@@ -239,6 +249,12 @@ const REVEALED_IN: readonly State[] = ['to win', 'won'];
 function viewOf(land: string, all: number[], level: number, state: State): LandView {
   return { gold: NONE, land, level, cleared: state === 'locked' ? [] : all.filter((n) => (state === 'won' ? n <= level : n < level)) };
 }
+/**
+ * The records of a level ridden and not won (row O2012; ./land_view-records.test.ts holds what they say): a
+ * longest ride of the level, and on a land's last level a fall in its lord's ring. The figures are the test's own:
+ * the rows are as high whatever clock and share they show.
+ */
+const ridden = (view: LandView, lord: boolean): LandView => ({ ...view, longest: { [view.level]: ONE }, ...(lord ? { lordBest: HALF } : {}) });
 const stateOfMoment = (moment: string): State => (/locked/.test(moment) ? 'locked' : /cleared/.test(moment) ? 'won' : 'to win');
 
 const BEYOND = ' (beyond the gives)';
@@ -269,6 +285,17 @@ describe('the level panel laid by the plan\'s own rules, every level of the game
             FAULTS.push(...faultsOf(boundOf(bind, SCREEN, of, view), of, state, level === all[all.length - ONE], `${of.name}, ${land.code} level ${level} ${state}`));
           }
         }
+        // A level ridden and not won (row O2012): its longest ride under its length; a land's last level once more with the lord's bar.
+        const last = level === all[all.length - ONE];
+        for (const lord of last ? [false, true] : [false]) {
+          const view = ridden(viewOf(land.code!, all, level, 'to win'), lord);
+          const files = FILES.filter((x) => x.moment === momentOf(view));
+          expect(files.length, `${land.code} level ${level} ridden${lord ? ', the lord\'s bar' : ''}`).toBeGreaterThan(NONE);
+          for (const of of files) {
+            PANELS += ONE;
+            FAULTS.push(...faultsOf(boundOf(bind, SCREEN, of, view), of, 'to win', last, `${of.name}, ${land.code} level ${level} ridden${lord ? ', the lord\'s bar' : ''}`));
+          }
+        }
         // A level whose found weapon is revealed (LR418): its row names the weapon by its own words and wears its icon; to win and won.
         const lent = REVEAL_SCHEDULE.find((r) => String(r.level) === levelName(land.code!, level));
         if (lent === undefined) continue;
@@ -281,7 +308,7 @@ describe('the level panel laid by the plan\'s own rules, every level of the game
         }
       }
     }
-  }, G2_READS_FILES_MS);
+  }, g2Patience('landPanelsLaid'));
 
   it('reads every level in each state it can stand in, on a file of each window at each Text size, and the planning\'s own files hold every sentence by this reading', () => {
     const all = levels.reduce((sum, land) => sum + land.levels.length, NONE);
@@ -289,7 +316,8 @@ describe('the level panel laid by the plan\'s own rules, every level of the game
     expect(windows).toBe(Object.values(RULES.shapes).reduce((sum, sizes) => sum + Object.keys(sizes).length, NONE));
     // Every level to win and won; every level but a land's first locked.
     // And every level of the rules' schedule once more to win and won, its weapon revealed.
-    expect(PANELS).toBe((all * STATES.length - levels.length + REVEAL_SCHEDULE.length * REVEALED_IN.length) * windows);
+    // And every level once more ridden and not won, and every land's last level with its lord's bar (row O2012).
+    expect(PANELS).toBe((all * STATES.length - levels.length + REVEAL_SCHEDULE.length * REVEALED_IN.length + all + levels.length) * windows);
     // The files as composed, each for its own sample level: the planning's composer laid them by these rules.
     const own = FILES.flatMap((of) => faultsOf(structuredClone(of.file.elements), of, stateOfMoment(of.moment), false, `${of.name} as composed`));
     console.log(`the level panel: ${PANELS} panels laid; the ${FILES.length} files as composed: ${own.length} faults by this reading`);
@@ -326,7 +354,15 @@ describe('the level panel\'s rules are the planning\'s own: the port held to the
     const land = levels.find((x) => x.name.toUpperCase() === title)!;
     const level = Number(of.file.elements.find((el) => /^selected ring/.test(el.name))!.name.match(/\d+/)![NONE]);
     const state = stateOfMoment(of.moment);
-    return { view: viewOf(land.code!, land.levels.map((l) => l.level), level, state), what: `${of.name}, ${land.code} level ${level} ${state}` };
+    const view = viewOf(land.code!, land.levels.map((l) => l.level), level, state);
+    // The records the file was composed with (row O2012): a line of the longest ride, a bar of the lord's best.
+    const all = [...each(of.file.elements)];
+    const fill = all.find((el) => el.name === LORD_FILL);
+    // The clock the file composes, in the wave clock's ticks: the rule of the rest reads the letters' ink, and a figure may stand over a letter.
+    const clock = all.find((el) => el.text_key === LONGEST)?.vars?.['clock'];
+    let ticks = NONE;
+    if (clock !== undefined) while (clockText(ticks) !== clock) ticks += ONE;
+    return { view: { ...view, ...(clock === undefined ? {} : { longest: { [level]: ticks } }), ...(fill?.amount === undefined ? {} : { lordBest: fill.amount }) }, what: `${of.name}, ${land.code} level ${level} ${state}` };
   }
 
   it('the binder lays each of the files, for the level it was composed for, as the planning\'s composer laid it: the panel, its window, its fixed foot, the lock, every row and rule at the same place and height, the same rows hidden, the list as long', () => {

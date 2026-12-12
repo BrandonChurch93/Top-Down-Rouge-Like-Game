@@ -1,0 +1,65 @@
+// THE ROOM UNDER THE SAVE'S BANNER, ON THE PANELS OF A RIDE (the keeper's rows O3033 and O2870 (b), and the
+// Pause's half of O3019; the lead's sb43: the banner's law, src/ui/save-banner.ts, "ruled to stay as built for
+// the round, the room under it owed by the composer of those panels").
+//
+// THE FAULT. The Pause is composed in the middle of its design box, with no room kept for the banner of rule BN
+// (game-plan/SCREENS-menus.md l.511; LR365: "stands at the top of the design box, outside the prompt"). A file
+// that holds no banner is given one by the banner's law, in the place of its form, and that place met the
+// panel's crest in every window, the panel's frame, and the head's word on the sideways phone.
+//
+// THE CURE is composed files, not a move in the game: each carried moment of a screen of `ROOMED` is composed
+// a second and a third time, for each trouble that has a banner, with the banner in it and the panel laid in
+// the room under it by its own module's give-way order (pipeline/compose/banner_room.py; the files
+// `<the banner's form>_<the moment>_not_approved` of src/ui/layouts/<screen>/). Such a file holds the kit's
+// `banner.save` itself, so the banner's law leaves it as it is (its way OWN). Here is only which file a screen
+// under a trouble is laid from, before its binder is called: the binders are the screens' own, and bind these
+// files as they bind the calm ones.
+//
+// THE PROMPTS OVER THE PAUSE (the Leave prompt, End the run, Restart) hold the Pause whole under their dim
+// layer. Left as composed for a calm page they would show the Pause back in its calm place and the banner in the
+// place of its form the moment one opened: both would hop. So each is composed again over the Pause as it stands
+// in the room under the banner, the banner where the Pause holds it (banner_room.py `over_pause`). Under the
+// storage's banner a prompt opens from the Pause; on a page that lost the profile to another page none opens
+// (row O2870 (a), (c)), but one that stood open stays and shuts onto the Pause of that room.
+//
+// THE VICTORY AND THE DEFEAT (row O3042 and the Victory's half of O3019) stand in `ROOMED` too: their files of
+// that room are composed by the planning's own module, handed the lower room (pipeline/compose/moments/
+// victory.py, defeat.py), and their lists are laid by their binder in it as in the calm room
+// (src/ui/binders/results.ts `sumOutside`, `restWhole`).
+//
+// No word and no number of the game is typed here: the moments are named of the files' own names.
+import type { LayoutFile } from '../../layouts';
+import type { Banner } from './trouble';
+
+/** The screens whose carried moments are composed again under each banner (src/ui/layouts/CARRY.json `build`): the Pause, then the prompts over it. */
+export const ROOMED = ['pause', 'leave_prompt', 'end_run_confirm', 'restart_confirm', 'victory', 'defeat'] as const;
+/** The name of a banner's form in the composed files (research/round7/compose/dk/chrome.py `_BANNERS`), by its trouble. */
+export const BANNER_FORM: Readonly<Record<Banner, string>> = { storage: 'cannot_save', other_tab: 'other_tab' };
+/** How a moment composed by the build and not yet approved ends its name (pipeline/compose/README.md). */
+const NOT_APPROVED = '_not_approved';
+
+/**
+ * The moment of a screen composed with the room under a trouble's banner, by the calm moment's name. A calm
+ * moment that is the build's own and says so in its name (row O3043: the Stats tab with the caps) keeps that
+ * one saying: the name is not ended twice.
+ */
+export const roomedMoment = (moment: string, trouble: Banner): string => `${BANNER_FORM[trouble]}_${moment.endsWith(NOT_APPROVED) ? moment.slice(0, -NOT_APPROVED.length) : moment}${NOT_APPROVED}`;
+
+/** A screen's file and the way to its siblings, as its binder is to be given them. */
+export interface Roomed { file: LayoutFile; sibling: (moment: string) => LayoutFile | null }
+
+/**
+ * The file a screen is laid from under a trouble, and its siblings: the calm file and its siblings where no
+ * trouble stands, where the screen is not one of `ROOMED`, and where no file with the room is carried for the
+ * moment (`sibling` then answers null; the banner's law lays the banner on the calm file as before). A sibling
+ * asked for by the binder is the one composed with the same room, where there is one, so that a row taken
+ * from another moment's file is the row of the panel as it stands under the banner.
+ * `sibling` is the page's own (src/app/game.ts): null where the screen holds no such moment or while its file
+ * has not come; the page lays the screen again when it has.
+ */
+export function roomUnderBanner(screen: string, file: LayoutFile, moment: string | null, trouble: Banner | null, sibling: (moment: string) => LayoutFile | null): Roomed {
+  if (trouble === null || !(ROOMED as readonly string[]).includes(screen)) return { file, sibling };
+  const held = sibling(roomedMoment(moment ?? screen, trouble));
+  if (held === null) return { file, sibling };
+  return { file: held, sibling: (from) => sibling(roomedMoment(from, trouble)) ?? sibling(from) };
+}

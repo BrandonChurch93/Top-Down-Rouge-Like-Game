@@ -135,9 +135,28 @@ export const UNSAVED: Banner = 'storage';
  * 3, 2026, by G's mail of 10:42): the build's copy is shown in the planning's place; the planning's stays as it is.
  */
 export const VICTORY_BUILT = 'view_victory_not_approved';
+/**
+ * The heads of the files that hold the card of a ride kept, by the card (the gold card of a ride the build
+ * reads, the dark card of one it cannot: row O2618) and by the save's trouble (none, the storage banner, the
+ * other tab's). Each names the file of the card alone (`CARD_FILE`) and, with a lock tip open, the build's own
+ * file of the card and the tip together (row O2838; pipeline/compose/moments/main_menu.py, not approved).
+ */
+type CardHead = 'saved' | 'cannot_save_saved' | 'second_tab' | 'saved_unreadable' | 'cannot_save_unreadable' | 'other_tab_unreadable';
+/**
+ * The heads of the files that hold VIEW VICTORY, by the save's trouble (none, the storage banner, the other
+ * tab's). With a lock tip open each names the build's own file of VIEW VICTORY and the tip together (the keeper's
+ * row of rev 278, thing (a); pipeline/compose/moments/main_menu.py, not approved).
+ */
+type VictoryHead = 'view_victory' | 'cannot_save_view_victory' | 'other_tab_view_victory';
+const CARD_FILE: Readonly<Record<CardHead, MainMoment>> = {
+  saved: 'saved', cannot_save_saved: 'cannot_save_saved_not_approved', second_tab: 'second_tab',
+  saved_unreadable: 'saved_unreadable', cannot_save_unreadable: 'cannot_save_unreadable_not_approved', other_tab_unreadable: 'other_tab_unreadable_not_approved',
+};
 export type MainMoment =
   | 'saved' | 'second_tab' | 'cannot_save_saved_not_approved'
   | 'saved_unreadable' | 'cannot_save_unreadable_not_approved' | 'other_tab_unreadable_not_approved'
+  | `${CardHead}_tooltip${'' | '_codex'}_not_approved`
+  | `${VictoryHead}_tooltip${'' | '_codex'}_not_approved`
   | 'view_victory' | typeof VICTORY_BUILT | `locked_row_tooltip${'' | '_codex'}` | 'early_locked'
   | 'other_tab_not_approved' | `other_tab_tooltip${'' | '_codex'}_not_approved` | 'other_tab_view_victory_not_approved'
   | 'cannot_save_not_approved' | `cannot_save_tooltip${'' | '_codex'}_not_approved` | 'cannot_save_view_victory_not_approved'
@@ -163,11 +182,14 @@ export const WITH_NEW: Readonly<Partial<Record<MainMoment, MainMoment>>> = {
  * The composed moment of a view. With a ride saved the Resume card stands: read-only under the other tab's
  * banner, whole under the storage banner. With none saved, under each banner and under none: VIEW VICTORY
  * where a presentation is owed, else a lock tip that is open, else the menu alone. A banner and what else
- * Main shows stand together, so no order between them is picked. NOT SHOWN, for no file of Main is composed
- * with them: a lock tip or VIEW VICTORY beside the Resume card, and a lock tip beside VIEW VICTORY (there
- * VIEW VICTORY is shown, as the gold control, and the tip is not). A receipt of an abandoned ride stands on
- * the Resume card's file, in the card's room (`layReceipt`), and what is not shown beside the card is not
- * shown beside it. Where the planning's `view_victory` is
+ * Main shows stand together, so no order between them is picked. A lock tip that is open stands beside the
+ * Resume card too, the gold card and the dark one, under each banner and under none (row O2838;
+ * game-plan/SCREENS-menus.md l.576 and exact rules I3 except no Main that holds a ride): the build's own files,
+ * not approved. So it stands beside VIEW VICTORY, under each banner and under none (the keeper's row of rev 278,
+ * thing (a); the same two lines except no Main with a show owed): the build's own files, not approved. NOT
+ * SHOWN, for no file of Main is composed with it: VIEW VICTORY beside the Resume card. A
+ * receipt of an abandoned ride stands on the Resume card's file, in the card's room (`layReceipt`), with the
+ * lock tip that file holds, and what is not shown beside the card is not shown beside it. Where the planning's `view_victory` is
  * asked for and `moments`, the moments the screen holds in this window, has the build's copy of it
  * (`VICTORY_BUILT`), the copy is taken in its place. While the Store holds a new thing (`fresh`), a Main at
  * rest is the file composed with the gold `NEW` over STORE (`WITH_NEW`).
@@ -183,11 +205,16 @@ export function momentOf(view: MainView, moments: readonly string[] = []): MainM
 function listed(view: MainView): MainMoment {
   // A ride the build cannot read: the dark card's own files (row O2618). The planning composes it under no banner
   // (`saved_unreadable`); under each banner the build's own, not approved (pipeline/compose/moments/main_menu.py).
-  // PICK (rule 24; no file composes a lock tip or VIEW VICTORY beside the dark card): as beside the gold card, neither is shown.
-  if (view.run && view.unread === true) return readOnly(view) ? 'other_tab_unreadable_not_approved' : view.trouble === UNSAVED ? 'cannot_save_unreadable_not_approved' : 'saved_unreadable';
+  // PICK (rule 24; no file composes VIEW VICTORY beside the dark card): as beside the gold card, it is not shown.
   // A receipt stands in the Resume card's room on the card's own file, so that nothing else moves (LR385).
-  if (view.run || receiptOf(view) !== null) return readOnly(view) ? 'second_tab' : view.trouble === UNSAVED ? 'cannot_save_saved_not_approved' : 'saved';
   const tip = view.tip === null ? null : TIP_END[view.tip];
+  const card: CardHead | null = view.run && view.unread === true
+    ? (readOnly(view) ? 'other_tab_unreadable' : view.trouble === UNSAVED ? 'cannot_save_unreadable' : 'saved_unreadable')
+    : view.run || receiptOf(view) !== null ? (readOnly(view) ? 'second_tab' : view.trouble === UNSAVED ? 'cannot_save_saved' : 'saved') : null;
+  // The card and an open lock tip together: the build's own file of the two (row O2838).
+  if (card !== null) return tip !== null ? `${card}_tooltip${tip}_not_approved` : CARD_FILE[card];
+  // VIEW VICTORY and an open lock tip together: the build's own file of the two (rev 278 (a)).
+  if (view.victory !== undefined && tip !== null) return `${readOnly(view) ? 'other_tab_view_victory' : view.trouble === UNSAVED ? 'cannot_save_view_victory' : 'view_victory'}_tooltip${tip}_not_approved`;
   if (readOnly(view)) return view.victory !== undefined ? 'other_tab_view_victory_not_approved' : tip !== null ? `other_tab_tooltip${tip}_not_approved` : 'other_tab_not_approved';
   if (view.trouble === UNSAVED) return view.victory !== undefined ? 'cannot_save_view_victory_not_approved' : tip !== null ? `cannot_save_tooltip${tip}_not_approved` : 'cannot_save_not_approved';
   return view.victory !== undefined ? 'view_victory' : tip !== null ? `locked_row_tooltip${tip}` : 'early_locked';

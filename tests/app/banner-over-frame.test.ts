@@ -24,8 +24,11 @@
 //     sideways phone 204 over 87;
 //   the page that lost the profile: computer 142 over 118.5, iPad 220 over 176, upright phone 504 over 429,
 //     sideways phone 204 over 87.
-// So OWED is red in all four windows under both troubles: an expected fail with its row in
-// tests/tools/skips.list.ts.
+// So OWED was red in all four windows under both troubles.
+// CURED (Dec 11, 2026, the second screens' helper, by the floor reader's yes of 4:56 AM MT): the Pause under a
+// trouble is laid from a file composed with the room under the banner and the banner in it
+// (src/ui/binders/g2/banner-room.ts; pipeline/compose/banner_room.py). The clause is a plain test, named HELD,
+// and its row is out of tests/tools/skips.list.ts.
 // NOT HELD HERE: the panel's crest and words under the banner (row O3019, tests/app/banner-over-head.test.ts);
 // the Victory, whose panel's frame lies under the plate too (MEASURED in all four windows under the storage
 // that refuses; the row names the Pause); the built page. No number of the game is typed here.
@@ -114,7 +117,7 @@ describe('row O3033: the save banner\'s plate and the frame of the Pause\'s pane
         expect(read(calm).frames.length).toBeGreaterThan(0);
       }, RIDES_LOOP_MS);
 
-      it.fails(`${window}: under "${words(SAYS[trouble]!)}": OWED (row O3033): the banner stands outside the panel: its plate meets no piece of the panel's frame`, async () => {
+      it(`${window}: under "${words(SAYS[trouble]!)}": HELD (row O3033): the banner stands outside the panel: its plate meets no piece of the panel's frame`, async () => {
         const { banner, frames } = read(await pauseUnder(window, trouble));
         expect(banner, 'the banner stands').not.toBeNull();
         expect(frames.length, 'the Pause has a panel').toBeGreaterThan(0);

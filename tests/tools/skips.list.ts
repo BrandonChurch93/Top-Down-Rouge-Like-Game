@@ -568,6 +568,15 @@
 // O2764): src/world/bodies/big/tops.json stands on older frames in two values no player sees. The cure, the file
 // as its tool writes it, leads the round after and takes the mark and the row out.
 //
+// ADDED (Dec 10, 2026, screens helper 2, by the lead's rule R47): 1 place new, the expected fail of
+// tests/ui/binders/prompt-and-head-in-box.test.ts (floor reader 3's red of the keeper's row O2659, merged under
+// his 292d4e79): twelve carried prompts stand with the head dimmed under them higher than the design box; the
+// cure is a lower composed prompt in files of the planning's own, asked of the lead. The owner of the cure takes
+// the mark and the row out in the sha of the cure.
+// TAKEN OUT (Dec 10, 2026, screens helper 2, in the sha of the cure of O2659): that mark and its row. ADDED in the
+// same hand-in: 1 place new, a clause of tests/ui/carry.test.ts skipped where research/ is not checked out (the
+// planning's file under a copy that stands in place).
+//
 // ADDED (Dec 11, 2026, floor reader 8, on agent/floor_reader_8-o2870 over the scaffold builder's 249cff96, by the
 // lead's fr8r191 and fr8r192 and the keeper's rows O2870 and O3033): 2 places new. (1) The `it.fails` of
 // tests/app/old-tab-pause.test.ts, row O2870, the Pause of a page that lost the profile to another page: LEAVE
@@ -613,6 +622,30 @@
 // tests/app/old-tab-pause.test.ts is a plain test and its row is out: the key legend's pair of a control the
 // app refuses is not drawn. One place, one test.
 //
+// ADDED (Dec 11, 2026, floor reader 8, on agent/floor_reader_8-o3019 over the scaffold builder's 42bdfe3a, by
+// the keeper's row O3019 and the app builder's yes of 12:42 AM MT): 2 places new, the two `it.fails` of
+// tests/app/banner-over-head.test.ts (the save's banner lies over the head word of the Victory on both phones
+// and of the Pause on the sideways phone, and over the prompt's crest in every window; the banner's law is
+// ruled to stay, the lead's sb43). The first place is three tests, the second eight: the name is made for each
+// screen and window it stands on. THE OWNER, by screens helper 2's own word (Dec 11, 2026, 12:46 AM MT): the
+// tests of the Pause are his (the binders of the Pause and of the prompts' lines); for the Victory "G2 or G3,
+// to be read on the red" (screens helper 2 or 3). The room under the banner takes the marks and the rows out.
+//
+// LIFTED (Dec 11, 2026, 5:43 AM MT, screens helper 2, in the sha of the cure of rows O3033 and O2870 (b) and of the
+// Pause's half of O3019: the Pause under a trouble is laid from a file composed with the room under the banner,
+// src/ui/binders/g2/banner-room.ts and pipeline/compose/banner_room.py; by floor reader 8's yes of 4:56 AM MT):
+// the `it.fails` of tests/app/banner-over-frame.test.ts is a plain test and its row is out. One place, eight
+// tests. Of tests/app/banner-over-head.test.ts the two places STAY, each for the Victory alone now (the first two
+// tests, the second four): on the Pause both clauses are plain tests. The Victory's (and the place of
+// tests/app/banner-over-victory-frame.test.ts, row O3042) are screens helper 2's next piece.
+//
+// LIFTED (Dec 11, 2026, screens helper 2, in the sha of the cure of row O3042 and of the Victory's half of O3019:
+// the Victory and the Defeat under a trouble are laid from files composed with the room under the banner,
+// src/ui/binders/g2/banner-room.ts `ROOMED`, pipeline/compose/moments/victory.py and defeat.py; by floor reader
+// 8's yes of 12:20 PM MT): the two `it.fails` of tests/app/banner-over-head.test.ts and the one of
+// tests/app/banner-over-victory-frame.test.ts are plain tests and their three rows are out. Three places,
+// fourteen tests (two, four and eight).
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 //
@@ -638,8 +671,6 @@
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
-  { file: 'tests/app/banner-over-frame.test.ts', how: 'it.fails', name: '${window}: under "${words(SAYS[trouble]!)}": OWED (row O3033): the banner stands outside the panel: its plate meets no piece of the panel\'s frame', owner: 'screens_app_builder', lifts: 'row O3033, with row O3019: the room under the banner is owed by the composer of the Pause\'s panel (the lead\'s sb43 and fr8r192; rule BN, SCREENS-menus.md l.511); the cure takes the mark and the row out in its sha' },
-  { file: 'tests/app/banner-over-victory-frame.test.ts', how: 'it.fails', name: '${window}: under "${words(SAYS[trouble]!)}": OWED (row O3042): the banner stands outside the panel: its plate meets no piece of the Victory\'s frame', owner: 'screens_app_builder', lifts: 'row O3042, beside rows O3033 and O3019: the room under the banner is owed by the composer of the Victory\'s panel (the lead\'s sb43; rule BN, SCREENS-menus.md l.511); the cure takes the mark and the row out in its sha' },
   { file: 'tests/app/export-notice-list-moved.test.ts', how: 'it.fails', name: 'OWED (O3106; LR511 (m), its second clause): in the window ${window}, wherever a list is moved to, the plate lies on no ink of EXPORT SAVE CODE\'s own words, at every Text size', owner: 'weapons_helper', lifts: 'O3106 of the mappers\' list (the notice of EXPORT SAVE CODE lies on its own button\'s words once the list is moved under it; game-plan/rulings/LR511.md l.155, (m)): the cure turns the `it.fails` to `it` and takes this row out; the owner of the cure is not yet named' },
   { file: 'tests/app/first-hand-lesson-windows.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2673 (${no}. ${cell}: ${owed}): ${title}', owner: 'screens_app_builder', lifts: 'O2747 of the mappers\' list (KNOWN-ITEMS l.89 cannot hold by the shift alone: the cells the shift of O2673 cannot hold; the lead\'s ruling of Dec 10, 2026, 11:08 AM MT): a cell is lifted when the hand\'s composing gives the room (the composing of level_up.py carried into the build, not ordered) or when the planning carries a file that holds the plate (teach_second_hand_* with a tools\' plate); its name then goes out of OWED in the test, and this row with the last of them' },
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
@@ -791,6 +822,14 @@ export const KEPT = [
   { file: 'tests/world/kit/ui_kit.lay.test.ts', how: 'it.skip', name: '(${row.row}) is measured in its ${row.cells.length} cells: ${row.what}', owner: 'kit_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/kit/ui_kit.lay.test.ts', how: 'it.fails', name: '(${row.row}) ${row.rule}: holds in every cell. ${held ? \'CURED; before the rule\' : \'TODAY\'}: ${TODAY[row.row]}', owner: 'kit_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/kit/ui_kit.lay.test.ts', how: 'it.skip', name: '(${row.row}) ${row.rule}: holds in every cell. ${held ? \'CURED; before the rule\' : \'TODAY\'}: ${TODAY[row.row]}', owner: 'kit_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/world/kit/ui_kit.lot_O1794.test.ts', how: 'it.skip', name: '${row.row} is measured in its ${row.cells.length} cells: ${row.what}', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
+  { file: 'tests/world/kit/ui_kit.lot_O1794.test.ts', how: 'it.fails', name: '${row.row} ${row.rule}: holds in every cell. ${open ? `TODAY: ${OPEN[row.row]}` : \'MET\'}', owner: 'kit_builder', lifts: 'the mappers\' list, row O1794: a rule of the composer that gives the two lines of "Skip" two clear rows of the face on the computer (C24); the row\'s name then comes out of OPEN in the file' },
+  { file: 'tests/world/kit/ui_kit.lot_O1794.test.ts', how: 'it.skip', name: '${row.row} ${row.rule}: holds in every cell. ${open ? `TODAY: ${OPEN[row.row]}` : \'MET\'}', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
+  { file: 'tests/world/kit/ui_kit.lot_O1921.test.ts', how: 'it.skip', name: 'O1921 is measured at Text ${TEXT} in its ${CELLS.length} cells: ${row.what}', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
+  { file: 'tests/world/kit/ui_kit.lot_O1921.test.ts', how: 'it.fails', name: 'O1921 holds at Text ${TEXT}: ${row.rule.split(\';\')[0]}: in every cell. ${OPEN ? `TODAY: ${TODAY}` : \'MET\'}', owner: 'kit_builder', lifts: 'the mappers\' list, row O1921: a rule of the composer that holds the tall ribbon\'s words at Text 125; OPEN then turns false in the file' },
+  { file: 'tests/world/kit/ui_kit.lot_O1921.test.ts', how: 'it.skip', name: 'O1921 holds at Text ${TEXT}: ${row.rule.split(\';\')[0]}: in every cell. ${OPEN ? `TODAY: ${TODAY}` : \'MET\'}', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
+  { file: 'tests/world/kit/ui_kit.lot_O1922.test.ts', how: 'it.skip', name: 'O1922 is measured: the lines of the name of a boss are found in every cell', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
+  { file: 'tests/world/kit/ui_kit.lot_O1922.test.ts', how: 'it.skip', name: 'O1922 holds: the name of a boss stands on one line in every carried moment, in the four windows, at Text 100 and at the largest', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
   { file: 'tests/world/kit/ui_kit.proof.test.ts', how: 'it.runIf', name: 'cut out of a made page, a part holds every pixel of its box and not one of the page beside it', owner: 'kit_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/kit/ui_kit.redrawn.test.ts', how: 'it.skipIf', name: 'the kit\\\'s own script finds every made picture and mask whole, pixel for pixel, where python3 with Pillow answers', owner: 'kit_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/kit/ui_kit.rims.test.ts', how: 'it.skipIf', name: 'the kit\\\'s own script finds every rim and shape whole, pixel for pixel, where python3 with Pillow answers', owner: 'kit_builder', lifts: 'UNKNOWN' },

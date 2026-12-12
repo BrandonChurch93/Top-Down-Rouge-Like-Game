@@ -7,6 +7,7 @@ import rules from '../../../src/data/ui/rules.json';
 import type { SettingName } from '../../../src/data/index';
 import { each, find, kids } from '../../../src/ui/bind';
 import type { BindContext } from '../../../src/ui/bind';
+import { clearTips } from '../../../src/ui/binders/g2/tip-clear';
 import { NEEDS, SET, SHAKE, bind, choiceWords, isCalm, isDim, lessControl, moreControl, press, rowsOn, screens, settingControl, shakePairs, viewOf } from '../../../src/ui/binders/settings';
 import type { SettingsView } from '../../../src/ui/binders/settings';
 import { BINDERS } from '../../../src/ui/bound';
@@ -52,6 +53,12 @@ function shown(of: Carried, view?: SettingsView, alone = false): LayoutElement[]
   bind(elements, { screen: screens[0], state: null, ui: freshRunUi(), file: { ...of.file, elements }, ...(alone ? {} : { sibling: sibling(of) }), ...(view ? { view } : {}) } as BindContext);
   return elements;
 }
+/**
+ * A carried file's elements as the binder leaves what is no row's: its rules pointed, and a tip over a button laid
+ * clear of the words it lay on (src/ui/binders/g2/tip-clear.ts; tests/ui/binders/g2-tip-clear.test.ts holds where
+ * it stands and which lines give way; row O2999). A copy; the file stays.
+ */
+const left = (of: Carried): LayoutElement[] => { const copy = asLaid(of.file.elements); clearTips(copy, of.file); return copy; };
 const part = (row: LayoutElement, role: string): RowPart | null => kids(row).find((k) => k.role === role) ?? null;
 const rowOf = (elements: LayoutElement[], setting: string): LayoutElement | null => rowsOn(elements).find((r) => r.setting === setting)?.row ?? null;
 const numberIn = (text: string): number => Number(/\d+(?:\.\d+)?/.exec(text)?.[0]);
@@ -163,7 +170,7 @@ describe('the binder of the Settings\' rows', () => {
     const held = new Set<string>();
     for (const c of FILES) {
       const view = viewOn(c.file.elements);
-      expect(uncontrolled(shown(c, view)), c.name).toEqual(asLaid(c.file.elements));
+      expect(uncontrolled(shown(c, view)), c.name).toEqual(left(c));
       for (const { setting } of rowsOn(c.file.elements)) held.add(setting);
     }
     // Every row of the plan's table but the hidden one stands in a composed file.
@@ -171,6 +178,7 @@ describe('the binder of the Settings\' rows', () => {
   });
 
   it('a file that holds no row of a setting (the Save group) leaves the binder as it came, whatever the view', () => {
+    // (But for a tip over a button, laid clear of the words under it: `left` above.)
     // The Save group's rows are laid before this binder: none is moved here. So it is with the packs' files
     // (the restore row's state laid by the packs' pages), which are held here wherever this folder carries them;
     // where they are carried by the packs alone (src/packs/layouts/settings) they are not this test's to read.
@@ -178,8 +186,8 @@ describe('the binder of the Settings\' rows', () => {
     expect(bare.length).toBeGreaterThan([].length);
     const calm = viewOf({ [SHAKE.by]: ON }), other = viewOf({ [NEEDS.by]: NEEDS.choice });
     for (const c of bare) for (const view of [viewOf({}), calm, other, { ...viewOf({}), calm: true }]) {
-      expect(shown(c, view), c.name).toEqual(asLaid(c.file.elements));
-      expect(shown(c, view, true), c.name).toEqual(asLaid(c.file.elements));
+      expect(shown(c, view), c.name).toEqual(left(c));
+      expect(shown(c, view, true), c.name).toEqual(left(c));
     }
     // And the row's control is not this reducer's: a press on it is handed on by the app.
     expect(press(viewOf({}), RESTORE_ROW)).toBeNull();
@@ -197,7 +205,7 @@ describe('the binder of the Settings\' rows', () => {
       for (const setting of named) (differing[c.moment] ??= new Set()).add(setting);
       for (const r of mine) { const plan = settingRow(r.setting)!; if (plan.kind !== 'other') expect(reading(r.row, plan), `${c.name} ${r.setting}`).toBe(plan.default); }
       // Nothing but those rows is changed. (The forced moment takes the plain moment's whole list: see Reduce Motion below.)
-      if (!FORCED_MOMENTS.has(c.moment)) expect(cut(uncontrolled(made), named), c.name).toEqual(cut(asLaid(c.file.elements), named));
+      if (!FORCED_MOMENTS.has(c.moment)) expect(cut(uncontrolled(made), named), c.name).toEqual(cut(left(c), named));
     }
     expect(Object.fromEntries(Object.entries(differing).map(([m, s]) => [m, [...s].sort()]))).toEqual(Object.fromEntries(Object.entries(NOT_DEFAULT).map(([m, s]) => [m, [...s].sort()])));
   });

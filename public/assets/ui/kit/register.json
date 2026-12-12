@@ -63,6 +63,7 @@
     "assets-src/ui-kit/original/redraw/badge.gold.png": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987",
     "assets-src/ui-kit/original/redraw/banner.danger.plate.png": "9e600d4f3352dd37c7b22c856a5d748f33d67677b9a41f20a4da7e1b5ffce131",
     "assets-src/ui-kit/original/redraw/banner.save.plate.png": "ab3f3ccfa1d2c8a3f2c23a4fa325fc2a7be129781e47d3953623a30e531ba5e0",
+    "assets-src/ui-kit/original/redraw/bar.bestlord.track.track.png": "54d0a19bda05f5b7124e9210fbac3b12abe619ab21bbcf8706490e546dbdc069",
     "assets-src/ui-kit/original/redraw/bar.boss.dread.png": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
     "assets-src/ui-kit/original/redraw/bar.boss.track.track.png": "43a6c26b76bb40e6351c451f73b636985180ee54a18decb309d612c808a68b28",
     "assets-src/ui-kit/original/redraw/bar.boss.twin.pin.png": "beab44c4619b9c280be50f23ecbc4fdae37950224a04d93e77c57f7f5f44a0e4",
@@ -841,12 +842,66 @@
       ],
       "from": "assets-src/ui-kit/original/redraw/banner.save.plate.png",
       "asked_by": [
+        "victory",
+        "defeat",
+        "pause",
+        "end_run_confirm",
+        "leave_prompt",
         "main_menu",
+        "restart_confirm",
         "save_notices",
         "settings",
         "title"
       ],
       "hold": "run"
+    },
+    "bar.bestlord.track": {
+      "file": "kit/bar.bestlord.track.webp",
+      "size": [
+        2048,
+        95
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 2048,
+        "h": 95
+      },
+      "kind": "plate",
+      "caps": [
+        66,
+        51
+      ],
+      "run": 1931,
+      "well": [
+        26,
+        16,
+        25,
+        17
+      ],
+      "clear_from": [
+        32,
+        31
+      ],
+      "status": "not judged",
+      "narrowed": {
+        "from": [
+          2076,
+          95
+        ],
+        "by": 28,
+        "original": "assets-src/ui-kit/original/redraw/bar.bestlord.track.track.png",
+        "says": "narrowed by 28 px of 2076 to 2048: the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
+      "rim": "kit/bar.bestlord.track.rim.webp",
+      "well_under": "kit/bar.bestlord.track.well.under.webp",
+      "under": 1,
+      "from": "assets-src/ui-kit/original/redraw/bar.bestlord.track.track.png",
+      "asked_by": [],
+      "awaited_by": [
+        "land_view"
+      ],
+      "hold": "menus"
     },
     "bar.boss.dread": {
       "file": "kit/bar.boss.dread.png",
@@ -1862,7 +1917,10 @@
       },
       "default_state": "iron",
       "asked_by": [
-        "chest"
+        "chest",
+        "victory",
+        "defeat",
+        "pause"
       ],
       "hold": "run"
     },
@@ -2031,6 +2089,7 @@
       },
       "from": "assets-src/ui-kit/original/cap.bumper.cap.webp",
       "asked_by": [
+        "pause",
         "buy_confirm",
         "controller_lost",
         "outfitter",
@@ -2071,6 +2130,7 @@
       },
       "from": "assets-src/ui-kit/original/cap.round.cap.webp",
       "asked_by": [
+        "pause",
         "banish_confirm",
         "buy_confirm",
         "controller_lost",
@@ -4423,7 +4483,7 @@
       },
       "kind": "piece",
       "status": "not approved",
-      "bound": "KIT 118. THE LAND BADGE OF RIME GLAIVE, THE WEAPON FOUND AT THE THIRD LEVEL OF LA5: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/rime_glaive.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118. KIT 139 (Dec 10, 2026; O2050, the lead's line of Dec 8, 2026, 6:27 AM MT: \"the hatchet and the glaive badges alike at a glance on the phones\"): THIS ONE'S SHAPE IS LAID LEFT FOR RIGHT (badges/make.py `MIRRORED`): the icon's own px, none redrawn, thickened, thinned or turned, its head now at the upper left, since the two icons are painted in one pose; on the coin the glaive leans the other way than its icon does in the hand. A PICK of the kit's builder, a working picture as before, NOT APPROVED.",
+      "bound": "KIT 118. THE LAND BADGE OF RIME GLAIVE, THE WEAPON FOUND AT THE THIRD LEVEL OF LA5: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/rime_glaive.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118.",
       "take": "original/redraw/icon.land_badge.flame.png",
       "from": "assets-src/ui-kit/original/redraw/icon.land_badge.flame.png",
       "asked_by": [],
@@ -5520,8 +5580,14 @@
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/icon.warning.png",
       "asked_by": [
+        "victory",
+        "defeat",
+        "pause",
+        "end_run_confirm",
         "import_save",
+        "leave_prompt",
         "main_menu",
+        "restart_confirm",
         "resume_panel",
         "save_notices",
         "settings",
@@ -9187,6 +9253,7 @@
       ],
       "fixed": true,
       "status": "not judged",
+      "well_mask": "kit/well.art.well.png",
       "from": "assets-src/ui-kit/original/redraw/well.art.normal.png",
       "asked_by": [
         "level_up",
@@ -9214,6 +9281,7 @@
         13
       ],
       "status": "not judged",
+      "well_mask": "kit/well.art.chosen.well.webp",
       "from": "assets-src/ui-kit/original/redraw/well.art.chosen.png",
       "asked_by": [
         "chest",
@@ -9407,6 +9475,7 @@
         13
       ],
       "status": "not judged",
+      "well_mask": "kit/well.art.locked.well.webp",
       "from": "assets-src/ui-kit/original/redraw/well.art.locked.png",
       "asked_by": [
         "abandon_confirm",

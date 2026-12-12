@@ -14,6 +14,7 @@ import { MOUNTS, mountOf, openWell } from '../../../src/ui/binders/stable';
 import { emptyKept, levelName } from '../../../src/ui/binders/g2/account';
 import { change } from '../../../src/ui/binders/g2/change';
 import { DEED, OPENS } from '../../../src/ui/binders/g2/deeds';
+import { wearPortraits } from '../../../src/ui/binders/g2/portraits';
 import { ABANDON, RIDE_SCREEN, firstRide, rideDeed } from '../../../src/ui/binders/g2/ride';
 import { TURN, turnStepDeg } from '../../../src/ui/binders/g2/turn';
 import { nameOf, words } from '../../../src/ui/words';
@@ -68,7 +69,10 @@ describe('the Loadout shown from a view of the road', () => {
     for (const of of FILES) {
       expect(tilesOf(of.file.elements, 'starter').map(starterOn), of.name).toEqual(STARTERS);
       expect(tilesOf(of.file.elements, 'mount').map(mountOn), of.name).toEqual(MOUNTS.map((m) => m.id));
-      expect(look(boundOf(bind, SCREEN, of, viewOn(of.file.elements))), of.name).toEqual(look(ruled(of.file.elements)));
+      // The file as carried, with the kit's head portraits on its tiles (row O1502; ./g2/portraits.ts).
+      const carriedWorn = structuredClone(of.file.elements);
+      wearPortraits(carriedWorn);
+      expect(look(boundOf(bind, SCREEN, of, viewOn(of.file.elements))), of.name).toEqual(look(ruled(carriedWorn)));
     }
   });
   it('a starter owned and not equipped says Owned on the line of Equipped, with no price; the one equipped moves with the pick; the others keep their price', () => {
@@ -137,7 +141,7 @@ describe('the road of the Loadout', () => {
     expect(press(view, tileControl('starter', BOUGHT))).toEqual({ kind: 'deed', view: { ...view, starter: BOUGHT }, deed: { type: DEED.equipStarter, starter: BOUGHT }, then: 'stay' });
     expect(press(view, tileControl('starter', FIRST.starter))).toEqual({ kind: 'stay', view });
     const step = press({ ...view, starters: [FIRST.starter] }, tileControl('starter', BOUGHT));
-    expect(step).toEqual({ kind: 'open', view: { ...view, starters: [FIRST.starter] }, screen: OPENS.buy, with: { over: 'loadout', gold: view.gold, mount: view.mount, starter: view.starter, thing: BOUGHT } });
+    expect(step).toEqual({ kind: 'open', view: { ...view, starters: [FIRST.starter] }, screen: OPENS.buy, with: { over: 'loadout', gold: view.gold, mount: view.mount, starter: view.starter, thing: BOUGHT, loadout: { ...view, starters: [FIRST.starter] } } });
     // The prompt takes what the Loadout hands it: the thing is the one bought, at its price.
     const prompt = buy.viewOf({ ...emptyKept(), gold: view.gold }, (step as { with: buy.BuyView }).with);
     expect(buy.momentOf(prompt)).toBe('starter_weapon');

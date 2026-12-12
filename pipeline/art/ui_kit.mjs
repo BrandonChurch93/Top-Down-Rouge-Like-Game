@@ -288,11 +288,20 @@ export function roledOf(e) {
  * (bar.boss.dread.floor, the floor under the Dread bar's clear well: the record calls it "a stand-in"; its row
  * of the register says `not_a_part`), and one a ramp by code the record calls a PROPOSAL (bar.fill.steel; its
  * row of `by_code` keeps the record's words, `proposal`, as bar.fill.gold's does).
+ * KIT 152, the track of the best lord's bar on the Land view (work/OWED.md row O2012; asked by the second
+ * screens helper by mail of Dec 10, 2026, 8:38 PM MT: his binder lays the bar on `bar.boss.track` as a stand-in,
+ * "the planning's module names `bar.bestlord.track` ... and the build's register holds no row of that name";
+ * asked of the lead with my pick at 9:47 PM MT). The record's own row and picture
+ * (references/kit/parts/redraw/bar.bestlord.track.track.png, status "not judged"), carried as the seven were:
+ * nothing generated. The record's layout names beside it two marks at the thirds as `bar.boss.notch` with the
+ * note "STAND-IN (K): bar.bestlord, the diamond mark at a third of the bar; it is not loaded": that mark has no
+ * row of the record and is NOT taken here.
  */
 const BOSS_BAR = 'research/round7/compose/layouts/boss_bar/';
 export const AWAITED = {
   'bar.boss.dread': `${BOSS_BAR}bar_dread_computer.json`,
   'bar.boss.dread.floor': `${BOSS_BAR}bar_dread_computer.json`,
+  'bar.bestlord.track': 'research/round7/compose/layouts/land_view/lord_level_best_bar_computer.json',
   'bar.boss.twin': `${BOSS_BAR}bar_twin_computer.json`,
   'bar.escape.track': `${BOSS_BAR}bar_runner_escaping_computer.json`,
   'bar.fill.steel': `${BOSS_BAR}bar_runner_paused_computer.json`,
@@ -961,6 +970,13 @@ const MADE = 'made/part.json';
  * own measure and lie in that folder; this script ships each beside its track as kit/<name>.well.png, names it
  * on the track's row and gives the row the mask's own bounds as `well` (where they are not the record's, the
  * record's stay beside them as `well_record`).
+ *
+ * THREE TILES HAVE A SHAPE TOO (KIT 154; the lead's ruling of Dec 10, 2026, 10:57 PM MT: "the row of the tiles
+ * well shape with its slanted corners (well.art, well.art.chosen, well.art.locked) ..., no picture moved"): the
+ * same word on the row, the same file name beside the tile, made by the same script (its head, THE THREE TILES).
+ * A picture laid to cover a tile's well is shown inside the shape and so stays off the rim at the four slanted
+ * corners. The shape's bounds are the row's own `well`, so `well` does not move; a tile has no rim picture
+ * (assets-src/ui-kit/rims/rims.json, `none`, says why by name).
  */
 export const WELLS = 'wells/wells.json';
 export const WELL_FILE = (name) => `kit/${name}.well.png`;

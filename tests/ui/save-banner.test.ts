@@ -139,7 +139,10 @@ describe('over a prompt (LR365: "at the top of the design box, outside the promp
     expect(victory.length).toBeGreaterThan(0);
     const owed = CASES.filter((c) => [...PAUSE_SCREENS, ...victory].includes(c.screen as never));
     expect(new Set(owed.map((c) => `${c.file.shape} ${c.file.text_scale}`)).size).toBe(FAMILIES.length * textScales().length);
-    expect(owed.filter((c) => c.stood.how !== 'over').map((c) => c.at)).toEqual([]);
+    // 'own': the screen's own file is composed with the banner in it and the room it takes (the roomed moments
+    // of src/ui/binders/g2/banner-room.ts, row O3019; the scaffold builder's yes of Dec 11, 2026, 7:41 AM MT), so
+    // the banner stands there too. 'none' and 'under' stay red here.
+    expect(owed.filter((c) => c.stood.how !== 'over' && c.stood.how !== 'own').map((c) => c.at)).toEqual([]);
   });
 });
 

@@ -106,6 +106,20 @@ export function firstClearReward(level: LevelData): number {
 }
 
 /** The found weapon's row of the level panel: its line and its badge (the files of the locked moment hold them). */
+/** The line of a level's record (game-plan/GAME-PLAN-text.md l.424) and the lord's block under it (l.428), as the files name them. */
+const LONGEST = 'menu.land.longest';
+const isLongest = (el: LayoutElement): boolean => el.text_key === LONGEST;
+const LORD_BAR = 'best lord fight bar';
+const LORD_FILL = 'best lord fight bar fill';
+const inLord = (el: LayoutElement): boolean => el.text_key === 'menu.land.best_lord' || el.name === LORD_BAR || el.name.startsWith('phase notch');
+/** The hairline the files lay over a fact of the panel that stands under another. */
+const FACT_HAIR = 'fact hairline';
+/**
+ * The records a panel shows of its level (row O2012): the longest a ride of it stood, in the wave clock's ticks,
+ * and the share of the lord's health left at the knight's best fall in his ring; each undefined where the save
+ * keeps none or the plan shows none (a level won: SCREENS-menus.md l.188, LR14).
+ */
+interface Records { longest?: number; lordBest?: number }
 const isFoundBadge = (el: LayoutElement): boolean => el.name === 'found weapon badge';
 const inFound = (el: LayoutElement): boolean => isFoundBadge(el) || el.name === 'found weapon line';
 
@@ -295,7 +309,7 @@ function bindLane(elements: LayoutElement[], selected: number, frontier: number,
 }
 
 /** Lay a level of the data over a copy of a file of the Land view: the wallet as written, the panel of the level, the lane with the level to win next. */
-function lay(elements: LayoutElement[], level: LevelData, wallet: string, frontier: number, revealed: readonly string[] = []): void {
+function lay(elements: LayoutElement[], level: LevelData, wallet: string, frontier: number, revealed: readonly string[] = [], records: Records | null = null): void {
   const land = levels.find((l) => l.number === level.land);
   if (land !== undefined) setVars(elements, 'menu.map.land_name', { land_caps: land.name.toUpperCase() });
   setText(named(elements, 'wallet'), wallet);
@@ -356,6 +370,19 @@ function lay(elements: LayoutElement[], level: LevelData, wallet: string, fronti
     else el.vars = { clock: clockText(fight.atS * stepHz()) };
   }
   setVars(elements, 'menu.land.length', { clock: clockText(level.lengthS * stepHz()) });
+  // THE RECORDS OF THE LEVEL (row O2012; game-plan/GAME-PLAN-text.md l.424: "Best time on an uncleared level; left
+  // off until a run on that level has ended"; l.428; SCREENS-menus.md l.188, LR14; l.18, LR68): the line says the
+  // clock of the save's own record and the bar is filled to the share of the lord's health the save keeps; a row
+  // the save has no record for is hidden, whatever its file composed (the lead's word s2ak: no figure of a file
+  // is shown to a player as his own), and its room is closed in `ownPane`. With no view of the road (`records`
+  // null) the file's own sample stands, as its level's does.
+  if (records !== null) {
+    for (const el of each(elements)) {
+      if (isLongest(el)) { if (records.longest === undefined) el.hidden = true; else el.vars = { clock: clockText(records.longest) }; }
+      else if (inLord(el)) { if (records.lordBest === undefined) el.hidden = true; }
+      else if (el.name === LORD_FILL && records.lordBest !== undefined) el.amount = records.lordBest;
+    }
+  }
   setVars(elements, 'menu.land.first_clear_value', { amount: count(firstClearReward(level)) });
   bindLane(elements, level.level, frontier, (n) => (land?.code === undefined ? undefined : findBadge(levelName(land.code, n))), (n) => (land?.code === undefined ? undefined : revealedOn(levelName(land.code, n), revealed)));
 }
@@ -389,6 +416,16 @@ export interface LandView {
    * with none revealed is so the view it was. Read by `revealedIn`. Undone by naming the key always.
    */
   revealed?: readonly string[];
+  /**
+   * THE RECORDS OF THE LAND (row O2012, the binder's half; the app's half, the records written at a ride's end,
+   * is src/app/settle.ts): `longest`, the longest a ride of each level stood, by the level's number, in the wave
+   * clock's own ticks (the save's `records.longest`, by the level's id); `lordBest`, the share of the lord's
+   * health left at the knight's best fall in his ring (the save's `records.lord_best`, by the land's code).
+   * PICK (as `revealed`): a key stands only where the save keeps a record of the land; a view of an account
+   * with none is so the view it was. Undone by naming the keys always.
+   */
+  longest?: Readonly<Record<number, number>>;
+  lordBest?: number;
 }
 
 /** The found weapons a view holds as revealed, by id; none where the view names none. */
@@ -407,7 +444,20 @@ export const isOpenLevel = (view: LandView, level: number): boolean => levelsOf(
 /** Whether the level a view shows has a featured event (`featuredKey`: the plan's own table). */
 const featuredOn = (view: LandView): boolean => featuredKey(buildData().level(levelName(view.land, view.level) as LevelData['id'])) !== null;
 /** The composed moments of the Land view: the three of the planning, and the build's two of a level that holds a weapon. */
-export type LandMoment = 'level_cleared' | 'level_open' | 'level_locked' | 'level_cleared_found_not_approved' | 'level_open_found_not_approved';
+export type LandMoment = 'level_cleared' | 'level_open' | 'level_locked' | 'level_cleared_found_not_approved' | 'level_open_found_not_approved'
+  | 'level_after_abandon' | 'level_open_found_longest_not_approved' | 'level_open_lord_best_not_approved';
+/** The lord's level of a land: the level one of whose fights is the lord's (the level's own rows). */
+const isLordLevel = (land: string, level: number): boolean => buildData().level(levelName(land, level) as LevelData['id']).fights.some((f) => f.row.lord === true);
+/**
+ * The records a view's panel shows: none on a level won (LR14: "after first clear, a tick and `Cleared`") and
+ * none under a lock; the lord's on the lord's level alone (LR68).
+ */
+function recordsOf(view: LandView): Records {
+  if (view.cleared.includes(view.level) || !isOpenLevel(view, view.level)) return {};
+  const longest = view.longest?.[view.level];
+  const lordBest = isLordLevel(view.land, view.level) ? view.lordBest : undefined;
+  return { ...(longest === undefined ? {} : { longest }), ...(lordBest === undefined ? {} : { lordBest }) };
+}
 /**
  * The composed moment of a view: a level won shows `menu.land.cleared`; the level to win next does not; a
  * level past it shows the lock line in START's place (game-plan/SCREENS-menus.md l.581, LR243).
@@ -426,6 +476,15 @@ export function momentOf(view: LandView): LandMoment {
   // lead's ruling of Dec 8, 2026, 7:49 AM MT; not approved.
   if (view.cleared.includes(view.level)) return holds || featuredOn(view) ? 'level_cleared_found_not_approved' : 'level_cleared';
   if (!isOpenLevel(view, view.level)) return 'level_locked';
+  // A LEVEL RIDDEN AND NOT WON (row O2012; GAME-PLAN-text.md l.424, l.428): the files that hold its record's rows.
+  // The lord's level with a fall in his ring: the build's own, over save A's lane (the planning's
+  // `lord_level_best_bar` lays another save's lane, pipeline/compose/moments/land_view.py; not approved); a
+  // level with its longest ride alone: the planning's `level_after_abandon`, and where the level holds a weapon
+  // to find the build's own file with the found row (not approved). A row a file holds and the save has no
+  // record for is closed (`lay`, `ownPane`).
+  const records = recordsOf(view);
+  if (records.lordBest !== undefined) return 'level_open_lord_best_not_approved';
+  if (records.longest !== undefined) return holds ? 'level_open_found_longest_not_approved' : 'level_after_abandon';
   return holds ? 'level_open_found_not_approved' : 'level_open';
 }
 
@@ -435,7 +494,7 @@ export const START = 'menu.land.start';
 
 /** Lay a view over a copy of a file of the Land view. */
 export function show(elements: LayoutElement[], view: LandView): void {
-  lay(elements, buildData().level(levelName(view.land, view.level) as LevelData['id']), count(view.gold), frontierOf(view), revealedIn(view));
+  lay(elements, buildData().level(levelName(view.land, view.level) as LevelData['id']), count(view.gold), frontierOf(view), revealedIn(view), recordsOf(view));
 }
 
 /** The pane of the level panel's rows (a `clip: "y"` box of the file: it scrolls by its `content_h`). */
@@ -505,6 +564,24 @@ function closeBlock(pane: LayoutElement, of: (el: LayoutElement) => boolean): vo
   if (!Number.isFinite(next)) return;
   rule.hidden = true;
   moveAfter(pane, null, next, top - next);
+}
+
+/**
+ * A FACT THE SAVE HAS NO RECORD FOR TAKES NO ROOM (row O2012): where every box of it is hidden (`lay`), the
+ * hairline the file lays over it is hidden with it, and what stands under moves up to stand under the fact
+ * before it as it stood under this one. From the foot up, as `closeBlock`: a fact is closed while what stands
+ * over it is still where the file composed it.
+ */
+function closeFact(pane: LayoutElement, of: (el: LayoutElement) => boolean): void {
+  const block = kids(pane).filter((k) => k.box !== undefined && of(k));
+  if (block.length === 0 || block.some((k) => k.hidden !== true)) return;
+  const [top, foot] = [Math.min(...block.map(topOf)), Math.max(...block.map(footOf))];
+  const hair = kids(pane).filter((k) => k.name === FACT_HAIR && k.box !== undefined && k.hidden !== true && footOf(k) <= top).sort((a, b) => topOf(b) - topOf(a))[0];
+  const from = hair === undefined ? top : topOf(hair);
+  // What stands over it is read as the file composed it, shown or not: a fact closed before this one stands under it.
+  const over = Math.max(0, ...kids(pane).filter((k) => k.box !== undefined && k !== hair && topOf(k) < from).map(footOf));
+  if (hair !== undefined) hair.hidden = true;
+  moveAfter(pane, null, foot, over - foot);
 }
 
 /**
@@ -583,6 +660,8 @@ function ownPane(elements: LayoutElement[], file: BindContext['file'], spare: nu
   const pane = named(elements, ROWS) as Pane | null;
   if (pane === null || pane.box === undefined) return;
   // From the foot up: a block is closed while what stands over it is still where the file composed it.
+  closeFact(pane, inLord);
+  closeFact(pane, isLongest);
   closeBlock(pane, inEvent);
   closeBlock(pane, inFound);
   ownFound(pane, file);
@@ -621,7 +700,15 @@ export function viewOf(account: Kept, was?: Partial<LandView>): LandView {
   const cleared = clearsOf(account, land), all = levelsOf(land);
   // The reveal flags are the account's as it stands now: a view that was hands on its land and its pick, never its flags.
   const revealed = account.revealed ?? [];
-  const made: LandView = { gold: account.gold, land, cleared, level: Math.min(frontierOf({ land, cleared }), all[all.length - 1]!), ...(revealed.length > 0 ? { revealed: [...revealed] } : {}) };
+  // The records are the account's as it stands now too (row O2012): the longest ride of each level of the land, the lord's best.
+  const longest = Object.fromEntries(all.flatMap((n) => { const ticks = account.records.longest?.[levelName(land, n)]; return ticks === undefined ? [] : [[n, ticks]]; }));
+  const lordBest = account.records.lord_best?.[land];
+  const made: LandView = {
+    gold: account.gold, land, cleared, level: Math.min(frontierOf({ land, cleared }), all[all.length - 1]!),
+    ...(revealed.length > 0 ? { revealed: [...revealed] } : {}),
+    ...(Object.keys(longest).length > 0 ? { longest } : {}),
+    ...(lordBest === undefined ? {} : { lordBest }),
+  };
   return was?.level !== undefined && all.includes(was.level) ? { ...made, level: was.level } : made;
 }
 

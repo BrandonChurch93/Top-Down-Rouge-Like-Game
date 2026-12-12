@@ -5,6 +5,8 @@ import type { BindContext, Binder } from '../../../src/ui/bind';
 import { freshRunUi } from '../../../src/ui/flow';
 import { deedTarget, idOn, itemOf, stateOn, tabOn, tilesOf } from '../../../src/ui/binders/store';
 import type { StoreView } from '../../../src/ui/binders/store';
+import { BANNER_FORM, roomedMoment } from '../../../src/ui/binders/g2/banner-room';
+import type { Banner } from '../../../src/ui/binders/g2/trouble';
 import { layStack } from '../../../src/ui/binders/g2/row-ink';
 import { turnStepDeg, turnedOn } from '../../../src/ui/binders/g2/turn';
 import { endCell, isKind, isSingle, rowsOf } from '../../../src/ui/binders/upgrades';
@@ -34,6 +36,21 @@ export const G2_WALK_TOOK_MS = {
   remapSlotListens: 1_909,
   /** settings: the forced Screen shake row on every file that has a sibling. */
   shakeForcedRow: 1_676,
+  /**
+   * land_view (row O2012: the Land view's carried files went from 60 to 96). Each of these is the time of its
+   * test FILE by vitest's own line, inside one run of all of tests/ui/binders with tests/ui/carry.test.ts,
+   * tests/world/kit and tests/tools/parts-screens.test.ts on this machine's four cores (Dec 10, 2026, about 8:20
+   * to 8:31 PM MT); the walk named is the most of its file. landPanelsLaid ran out of the limit of a test that
+   * reads files there (its file alone: 23,879).
+   */
+  /** land_view-panel: every level of the game in each state on every file, laid once before the tests. */
+  landPanelsLaid: 65_486,
+  /** land_view-rows: every level of every land on every file, laid once before the tests. */
+  landRowsLaid: 54_418,
+  /** land_view-records: every level of every land in four stands on every file of its moment. */
+  landRecordsLaid: 47_797,
+  /** land_view-rule: the event with every rule's name, as the page lays it, in every window at every Text size. */
+  landRuleNames: 57_207,
 } as const;
 /** The time limit of a walk, in ms, for the last argument of its `it`: its measured time, as many times over as tests/ui/fit/patience.ts gives its own, and never under the limit of a test that reads files (G2_READS_FILES_MS below). */
 export const g2Patience = (walk: keyof typeof G2_WALK_TOOK_MS): number => Math.max(G2_READS_FILES_MS, G2_WALK_TOOK_MS[walk] * TIMES_OVER);
@@ -57,6 +74,22 @@ export function carried(screen: string): Carried[] {
     return { name, moment: m[1]!, family: m[2]!, size: m[3] ?? '', file: JSON.parse(readFileSync(new URL(name, folder), 'utf8')) as LayoutFile };
   });
 }
+/**
+ * A moment composed with the room under the save's banner (src/ui/binders/g2/banner-room.ts; rows O3019, O3033,
+ * O3042, O2870 (b)): its trouble and the calm moment it is of, by its own name; null of a calm moment. The
+ * name's two ends are `roomedMoment`'s own, read by composing one, none typed here.
+ */
+const ENDS = (Object.keys(BANNER_FORM) as Banner[]).map((trouble) => ({ trouble, ends: roomedMoment('\n', trouble).split('\n') as [string, string] }));
+export function roomOf(moment: string): { trouble: Banner; calm: string } | null {
+  for (const { trouble, ends: [head, tail] } of ENDS) if (moment.startsWith(head) && moment.endsWith(tail) && moment.length > head.length + tail.length) return { trouble, calm: moment.slice(head.length, moment.length - tail.length) };
+  return null;
+}
+/** In how many rooms a moment of a screen in `ROOMED` is carried: the calm one, and one under each of the save's banners that take room. */
+export const ROOMS = ['calm', ...ENDS].length;
+/** The calm moment a carried file is of: a test that asks "is this the ring's file" asks it of this, so a file with the room under a banner is bound as the page binds it. */
+export const calmOf = (moment: string): string => roomOf(moment)?.calm ?? moment;
+/** The moment named `calm` as it is carried in the same room as `like`: under the same banner, or calm (the page's own way, `roomUnderBanner`'s sibling). */
+export const inRoomOf = (like: string, calm: string): string => { const room = roomOf(like); return room === null ? calm : roomedMoment(calm, room.trouble); };
 /** Every file the build composed of a screen (pipeline/compose/layouts/<screen>/, not approved), read where it is laid: the carry into src/ui/layouts is not a binder's. */
 export function laid(screen: string): Carried[] {
   const folder = new URL(`../../../pipeline/compose/layouts/${screen}/`, import.meta.url);

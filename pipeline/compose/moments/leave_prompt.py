@@ -19,10 +19,37 @@ WHY = ('the module\'s own order (the spare padding, then the width, then the hea
        'room under the banner\'s place.')
 
 
-def more(mod): return lower.moments(mod, WHY)
+# UNDER A BANNER OF THE SAVE (rows O3019, O3033, O2870 (b); pipeline/compose/banner_room.py `over_pause`), laid Dec 11,
+# 2026: the prompt over the Pause as the Pause stands in the room under that banner, so nothing hops when the prompt
+# opens or shuts. The module's own state `banner` lays the prompt in the room under the banner's place (its own rule: "sized
+# and placed for the room under the banner"); its own banner is taken out and the one the Pause holds is laid last,
+# in the same place (P2C-193 (d)). Where the prompt's seal then lies on the Pause's head longer than the design box
+# leaves room (lower.read), the module's leave_panel() is handed the room under that head, as above.
+BANNER_WHY = ('the Pause under the prompt as it stands under that banner, the prompt by the module\'s own order in the room under the '
+              'banner\'s place; the banner where the Pause holds it (P2C-193 (d)).')
+
+
+def more(mod):
+    import banner_room
+    return lower.moments(mod, WHY) + [dict(m, state=dict(m['state'], banner=m['banner'])) for m in banner_room.moments(mod, BANNER_WHY)]
+
+
+def under_banner(mod, S, m):
+    """The module's layout over the Pause as it stands under the banner, the module's own banner taken out (the
+    Pause's is laid last by banner_room.over_pause, in the same place)."""
+    import banner_room
+    def own(s, mm):
+        lay = build(mod, s, mm) if 'lower' in mm else mod.build(s, mm)
+        lay['elements'] = [e for e in lay['elements'] if e.get('part') != banner_room.BANNER]
+        return lay
+    lay = banner_room.over_pause(mod, S, m, own)
+    got = lower.read(lay, S.box)
+    if got is None or got[0] <= got[1] + lower.HAIR or got[2] is None: return lay
+    return banner_room.over_pause(mod, S, dict(m, lower=got[2]), own)
 
 
 def build(mod, S, m):
+    if 'banner' in m and 'under' not in m: return under_banner(mod, S, dict(m, under=True))
     if 'lower' not in m: return mod.build(S, m)
     from dk.el import LayoutError
     panel = mod.leave_panel

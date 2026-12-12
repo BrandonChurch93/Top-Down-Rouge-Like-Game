@@ -6,7 +6,9 @@ import { NO_VALUE, count, each, find, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { nameOf, words } from '../words';
-import { shownStart, showMount, showStarter } from './loadout';
+import { shownStart, show as showLoadout, showMount, showStarter, viewOf as loadoutOf } from './loadout';
+import type { LoadoutView } from './loadout';
+import { wearPortraits } from './g2/portraits';
 import { FOUND_TAB, ITEMS, LORD_TAB, itemOf, newSaveView as newStore, pickedOf, show as showStore, stateOf, tabOn, viewOf as storeOf } from './store';
 import type { StoreView } from './store';
 import { isSingle, newSaveView as newForge, priceOf as forgePrice, rankOf, rowsOf, show as showForge, valueOf, varsOf, viewOf as forgeOf } from './upgrades';
@@ -26,14 +28,22 @@ export const screens = ['buy_confirm'] as const;
 export type BuyView =
   /** Over the Store: the thing is the Store's picked thing. */
   | { over: 'store'; store: StoreView }
-  /** Over the Loadout: a weapon bought from its tile there, by id; the mount and the starter of the Loadout under it. */
-  | { over: 'loadout'; gold: number | null; mount: string; starter: string; thing: string }
+  /**
+   * Over the Loadout: a weapon bought from its tile there, by id; the mount and the starter of the Loadout under
+   * it. `loadout`: the Loadout's own view as it stood at the press, handed by the Loadout's press (row O2969:
+   * the screen under the prompt is the Loadout as it stood: its level, and a starter owned told as owned);
+   * without it (a file shown by no road) the wallet, the mount and the starter alone are laid.
+   */
+  | { over: 'loadout'; gold: number | null; mount: string; starter: string; thing: string; loadout?: LoadoutView }
   /** Over the forge: the thing is the forge's picked row, a kind's next rank or a single purchase. */
   | { over: 'upgrades'; forge: ForgeView };
 
 const UP = 'menu.upgrades.';
 const PRICE = 'menu.store.price';
 const FOUND_NOTE = 'menu.store.found_note';
+/** The prompt's own line of the purchase (`Weapons and looks cannot be refunded.`), and the Store's line of the gold that is short. */
+const FINAL = `${UP}buy_final`;
+const SHORT = 'menu.store.short';
 /** The control of the prompt's BUY: the purchase done. Its word is the BUY of the screen under it, so it is named apart. */
 export const CONFIRM = 'menu.store.buy.confirm';
 /** The control of CANCEL: its own text key (src/ui/compose.ts, controlId). */
@@ -54,6 +64,14 @@ export function capsOf(view: BuyView): string {
   const id = thingOf(view);
   if (id === undefined) return NO_VALUE;
   return (view.over === 'upgrades' ? words(`${UP}${id}`) : nameOf(id)).toUpperCase();
+}
+/**
+ * The gold a view's wallet is short of the thing's price, or null where it pays it (or no price or no wallet is
+ * told). One check for the prompt and for its press, over the Store, the Loadout and the forge.
+ */
+export function shortOf(view: BuyView): number | null {
+  const price = priceOf(view), purse = gold(view);
+  return price === null || purse === null || purse >= price ? null : price - purse;
 }
 const gold = (view: BuyView): number | null => (view.over === 'store' ? view.store.gold : view.over === 'loadout' ? view.gold : view.forge.gold);
 const isFound = (id: string | undefined): boolean => id !== undefined && itemOf(id)?.lock.kind === 'reveal';
@@ -130,6 +148,21 @@ export function showPrompt(over: LayoutElement[], view: BuyView): void {
   }
   const confirm = find(over, (el) => el.role === 'primary');
   if (confirm !== null) confirm.control = CONFIRM;
+  // A WALLET SHORT OF THE PRICE (row O2968; the lead's working pick of Dec 10, 2026, 10:39 PM MT: "the Buy prompt
+  // for a starter the wallet does not cover opens with BUY dead and the Stores line of the gold that is short";
+  // game-plan/GAME-PLAN-exact-rules.md l.199, I8: "the same weapon purchase confirmation and wallet check
+  // whether the entry is in Store or Loadout"): BUY is turned off (`off`: the composer draws it on the kit's dead
+  // plate with the dead label, src/ui/compose.ts DEAD_PLATE), as `press` takes none there, and the Store's
+  // own line tells the gold that is short.
+  // PICK (rule 24; the prompt is composed with one line under its rule and no room for a second): the line
+  // stands where the prompt's own line of the purchase stands (`Weapons and looks cannot be refunded.`), in its
+  // place: no purchase can be made, so that line says nothing there.
+  const lacks = shortOf(view);
+  if (lacks !== null) {
+    if (confirm !== null) confirm.off = true;
+    const line = find(over, (el) => el.text_key === FINAL);
+    if (line !== null) say(line, SHORT, { amount: count(lacks) });
+  }
 }
 
 /** Show the prompt and the screen under it on a file's elements, in place. */
@@ -137,6 +170,7 @@ export function show(elements: LayoutElement[], view: BuyView): void {
   const { under, over } = split(elements);
   if (view.over === 'store') showStore(under, view.store);
   else if (view.over === 'upgrades') showForge(under, view.forge);
+  else if (view.loadout !== undefined) showLoadout(under, view.loadout);
   else {
     setText(named(under, 'wallet'), view.gold === null ? NO_VALUE : count(view.gold));
     showMount(under, view.mount);
@@ -163,6 +197,8 @@ export function newSaveView(over: BuyView['over'], tab?: string): BuyView {
 const laid: Binder = (elements, ctx) => {
   const given = viewIn<BuyView>(ctx), over = overOn(elements);
   show(elements, given ?? newSaveView(over, over === 'store' ? tabOn(split(elements).under) : undefined));
+  // The rider's and the mounts' head portraits of the Loadout under the prompt, from the kit (./g2/portraits.ts).
+  wearPortraits(elements);
 };
 /** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), the head's row and the price set by their ink (./g2/row-ink.ts), and the prompt set clear of the head of the panel dimmed under it (./g2/prompt-clear.ts). */
 // The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
@@ -178,7 +214,10 @@ export const bind: Binder = pointed(cleared(priced(headed(walleted(laid)))));
 export function viewOf(account: Kept, was?: BuyView): BuyView {
   if (was === undefined || was.over === 'store') return { over: 'store', store: storeOf(account, was?.store) };
   if (was.over === 'upgrades') return { over: 'upgrades', forge: forgeOf(account, was.forge) };
-  return { ...was, gold: account.gold };
+  // The Loadout under the prompt is made again of the account, as the Store and the forge are.
+  if (was.loadout === undefined) return { ...was, gold: account.gold };
+  const loadout = loadoutOf(account, was.loadout);
+  return { ...was, gold: account.gold, mount: loadout.mount, starter: loadout.starter, loadout };
 }
 
 /** Where the account keeps the thing once bought. */
@@ -197,7 +236,7 @@ export function press(view: BuyView, control: string): Step<BuyView> | null {
   if (control === CANCEL) return { kind: 'back', view };
   if (control !== CONFIRM) return null;
   const id = thingOf(view), price = priceOf(view), purse = gold(view);
-  if (id === undefined || price === null || purse === null || purse < price) return null;
+  if (id === undefined || price === null || purse === null || shortOf(view) !== null) return null;
   const deed: Deed = { type: DEED.buy, thing: id, price, into: into(view, id) };
   if (view.over === 'upgrades' && !isSingle(id)) deed['rank'] = rankOf(view.forge, id) + 1;
   return { kind: 'deed', view, deed, then: 'back' };

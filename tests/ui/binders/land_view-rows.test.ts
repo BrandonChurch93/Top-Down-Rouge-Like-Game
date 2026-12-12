@@ -16,10 +16,10 @@ import { levels } from '../../../src/data/index';
 import { bind, screens } from '../../../src/ui/binders/land_view';
 import type { LandView } from '../../../src/ui/binders/land_view';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { kids, named } from '../../../src/ui/bind';
+import { each, kids, named } from '../../../src/ui/bind';
 import { needOf, widths, wordWidth } from '../../../src/ui/own-words';
 import { judge } from '../fit/measure';
-import { G2_READS_FILES_MS, boundOf, carried, rulesClosed, said } from './g2-kit';
+import { G2_READS_FILES_MS, boundOf, carried, g2Patience, rulesClosed, said } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
@@ -68,6 +68,15 @@ const clockFrom = (name: Boxed, clock: Boxed, under: boolean): number => clock.b
 // panel (src/ui/binders/g2/level-panel.ts; held by ./land_view-panel.test.ts). What this file holds, the rows'
 // own composition, is read with the rule rows closed (g2-kit.ts `rulesClosed`), in the page's rows and in the
 // file's alike; `whole` is the pane as the page lays it.
+/**
+ * The records a file composes rows for (row O2012; ./land_view-records.test.ts holds what they say): a line of the
+ * longest ride, and the lord's best with its bar. A file is laid here with the records its rows are composed for:
+ * a row with no record is closed, which that file holds. A file of the lord's bar is laid for a land's last
+ * level alone: the binder shows it for no other.
+ */
+const hasLongest = (of: Carried): boolean => [...each(of.file.elements)].some((el) => el.text_key === 'menu.land.longest');
+const lordShare = (of: Carried): number | undefined => [...each(of.file.elements)].find((el) => el.name === 'best lord fight bar fill')?.amount;
+const LORDS = FILES.filter((of) => lordShare(of) !== undefined);
 interface Laid { of: Carried; what: string; land: string; level: number; pane: Pane; was: Pane; whole: Pane }
 const LAID: Laid[] = [];
 /** The files whose composer left room past their last row, each with how much. */
@@ -78,19 +87,25 @@ describe('the level panel\'s rows composed to the level\'s own words', () => {
   beforeAll(async () => {
     await widths();
     for (const of of FILES) {
+      // The file's own rows are read once, and the page's rows are laid once a level: both readings copy what they read (`rulesClosed`).
+      const was = rulesClosed(paneOf(of.file.elements));
       for (const land of levels) {
         const all = land.levels.map((l) => l.level);
         for (const level of all) {
-          const view: LandView = { gold: NONE, land: land.code!, level, cleared: all.filter((n) => n < level) };
-          LAID.push({ of, what: `${of.name}, ${land.code} level ${level}`, land: land.code!, level, whole: paneOf(boundOf(bind, SCREEN, of, view)), pane: rulesClosed(paneOf(boundOf(bind, SCREEN, of, view))), was: rulesClosed(paneOf(of.file.elements)) });
+          const share = lordShare(of);
+          if (share !== undefined && level !== all[all.length - ONE]) continue;
+          const view: LandView = { gold: NONE, land: land.code!, level, cleared: all.filter((n) => n < level), ...(hasLongest(of) ? { longest: { [level]: ONE } } : {}), ...(share === undefined ? {} : { lordBest: share }) };
+          const whole = paneOf(boundOf(bind, SCREEN, of, view));
+          LAID.push({ of, what: `${of.name}, ${land.code} level ${level}`, land: land.code!, level, whole, pane: rulesClosed(whole), was });
         }
       }
     }
-  }, G2_READS_FILES_MS);
+  }, g2Patience('landRowsLaid'));
 
   it('reads files whose panes end where their rows end or at their own foot, whose boss rows hold their sample names with less than a line over, and levels of fewer bosses than the rows', () => {
     expect(FILES.length).toBeGreaterThan(NONE);
-    expect(LAID.length).toBe(FILES.length * levels.reduce((sum, land) => sum + land.levels.length, NONE));
+    const every = levels.reduce((sum, land) => sum + land.levels.length, NONE);
+    expect(LAID.length).toBe(FILES.length * every - LORDS.length * (every - levels.length));
     for (const of of FILES) {
       const pane = paneOf(of.file.elements);
       // A file's pane ends where its rows end or at its own foot; the composer may leave a few points past the

@@ -47,6 +47,7 @@ import { lordSection } from '../../src/sim/boss/lords/numbers';
 import { levelId } from '../../src/sim/contract/data';
 import { CONTINUE as ENDING_CONTINUE, CREDITS, screens as ENDING_SCREENS } from '../../src/ui/binders/campaign_ending';
 import { TO_MAP, WORLD_MAP } from '../../src/ui/binders/credits';
+import { ROOMED } from '../../src/ui/binders/g2/banner-room';
 import { CONTINUE as MOUNT_CONTINUE } from '../../src/ui/binders/mount_won';
 import { CONTINUE } from '../../src/ui/binders/results';
 import { LANDS } from '../../src/ui/binders/world_map';
@@ -146,9 +147,17 @@ async function takeBack(at: Two): Promise<void> {
  * THE RULE on the screen showing, with what the page that held the claim drew of each pair (`before`): a pair
  * whose control the app refuses is drawn once less, word and cap, and one that is not refused as before; every
  * other pair stands as far across as it stood. Returns the keys the app refuses.
+ * UNDER A TROUBLE, ON A SCREEN LAID FROM ANOTHER COMPOSED FILE (the second screens' helper's lines, Dec 11, 2026,
+ * with the scaffold builder's yes of 6:06 AM MT): a screen of `ROOMED` is laid, while a banner of the save
+ * stands, from its file composed with the room under the banner (src/ui/binders/g2/banner-room.ts), whose x is
+ * its own: the page before the trouble was laid from the calm file. There the pairs still drawn are held to
+ * keep their ORDER across (the first x of each, before against after) and to be drawn as often (the counts,
+ * as everywhere). NOT HELD there, and held x by x everywhere else: that nothing is moved into the place of a
+ * pair left out.
  */
 function holdsRule(core: Core, before: Map<Pair, { word: number[]; cap: number[] }>, at: string): string[] {
   const refused: string[] = [];
+  const roomed = (ROOMED as readonly string[]).includes(core.screen().id) && core.banner() !== null;
   for (const [pair, was] of before) {
     const now = shows(core, pair);
     const named = controlsOf(carried(core)).has(pair.key);
@@ -158,8 +167,16 @@ function holdsRule(core: Core, before: Map<Pair, { word: number[]; cap: number[]
     expect(now.word.length, `${at}: the word "${words(pair.key)}" of the pair is drawn ${shut ? 'once less' : 'as before'}`).toBe(was.word.length - less);
     expect(now.cap.length, `${at}: the cap "${pair.cap.text}" of the pair is drawn ${shut ? 'once less' : 'as before'}`).toBe(was.cap.length - less);
     // What still stands, stands where it stood across: nothing is moved into the place of a pair left out.
+    if (roomed) continue;
     for (const x of now.word) expect(was.word, `${at}: "${words(pair.key)}" stands as far across as before`).toContain(x);
     for (const x of now.cap) expect(was.cap, `${at}: the cap "${pair.cap.text}" stands as far across as before`).toContain(x);
+  }
+  if (roomed) {
+    // The page is laid from another composed file under the trouble, whose x is its own: the pairs still drawn keep their order across.
+    const kept = [...before.keys()].filter((pair) => !refused.includes(pair.key));
+    const ordered = (first: (pair: Pair) => number): string[] => [...kept].sort((p, q) => first(p) - first(q)).map((pair) => pair.key);
+    expect(ordered((pair) => shows(core, pair).word[0]!), `${at}: every word of a pair still drawn keeps its place in the order across`).toEqual(ordered((pair) => before.get(pair)!.word[0]!));
+    expect(ordered((pair) => shows(core, pair).cap[0]!), `${at}: every cap of a pair still drawn keeps its place in the order across`).toEqual(ordered((pair) => before.get(pair)!.cap[0]!));
   }
   return refused;
 }

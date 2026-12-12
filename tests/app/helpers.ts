@@ -19,6 +19,7 @@ import type { RunUi, ScreenNow } from '../../src/ui/flow';
 import { LAND_REFUSED, PLATE_FORM, plateView } from '../../src/ui/land-refused';
 import type { LayoutFile } from '../../src/ui/layouts';
 import { revivePatch } from '../../src/ui/revive-patch';
+import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
 import { underSaveBanner } from '../../src/ui/save-banner';
 import { referenceWindow, textScales } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
@@ -60,7 +61,10 @@ function composedAs(core: Core, screen: ScreenNow, state: State | null, ui: RunU
   // The chest's summary takes Redraw and the overflow's note from other composed files, as the page does (src/app/game.ts).
   const file = screen.id === 'chest' ? chestFile(own, state, (moment, scale) => layoutFile(screen.id, moment, lay.family, scale))! : own;
   const sibling = (moment: string): LayoutFile | null => { try { return layoutFile(screen.id, moment, lay.family, scale); } catch { return null; } };
-  const bare = bound(screen.id, file, state, ui, !core.fixed(), sibling, core.view());
+  // Under a trouble of the save a screen of `ROOMED` is laid from its file composed with the room under the
+  // banner, as the page lays it (src/app/game.ts; src/ui/binders/g2/banner-room.ts).
+  const room = roomUnderBanner(screen.id, file, screen.moment, core.banner(), sibling);
+  const bare = bound(screen.id, room.file, state, ui, !core.fixed(), room.sibling, core.view());
   // The review door of the play copy lays over the binder's work, as the page does (src/app/game.ts).
   // The clear patch under the fallen prompt stands on the rider, as the page lays it (src/app/game.ts; O1381).
   const patched = (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null ? { ...bare, elements: revivePatch(bare.elements, state.rider.pos, state.view, lay) } : bare;
