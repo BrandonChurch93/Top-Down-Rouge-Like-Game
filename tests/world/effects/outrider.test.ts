@@ -160,19 +160,48 @@ describe('the Outrider\'s pennant and the gold ribbon to the standard (O3222)', 
     }
   });
 
-  it('A SMALL PENNANT (l.157; PR15-2 "pennant art"): one cloth at the pennant\'s tie, as long and as high as the row says, flying away from the standard', () => {
+  it('A SMALL PENNANT (l.157; PR15-2 "pennant art"): one cloth hung from the staff\'s top, as broad at its foot and as high as the row says, its point down the screen, the same to whichever side the standard stands', () => {
     for (const item of [ITEM, { ...RIDER, x2: 30, y2: 7 }]) {
       const { parts } = lay(outriderRibbon(), { ...item, t: 1 });
       const ties = outriderTies(item as never);
       const cloth = parts.filter((p) => p.shape === 'tri' && p.colour !== DARK);
       expect(cloth.length).toBe(1);
-      expect(cloth[0]!.sx).toBeCloseTo(FACTS.pennantLongL, 12);
-      expect(cloth[0]!.sy).toBeCloseTo(FACTS.pennantHighL, 12);
-      const away = Math.sign(RIDER.x - item.x2);
-      // its foot on the staff's top, its point on the side away from the standard
-      expect(cloth[0]!.x - (Math.cos(cloth[0]!.rot) * cloth[0]!.sx) / 2).toBeCloseTo(ties.pennant.x, 12);
-      expect(Math.sign(Math.cos(cloth[0]!.rot))).toBe(away);
+      // a `tri` is as long as its `sx` from its foot to its point and as broad as its `sy` at its foot
+      expect(cloth[0]!.sy).toBeCloseTo(FACTS.pennantLongL, 12);
+      expect(cloth[0]!.sx).toBeCloseTo(FACTS.pennantHighL, 12);
+      expect(Math.sin(cloth[0]!.rot)).toBeCloseTo(1, 12);
+      expect(cloth[0]!.x).toBeCloseTo(ties.pennant.x, 12);
+      expect(cloth[0]!.y - cloth[0]!.sx / 2).toBeCloseTo(ties.pennant.y, 12);
     }
+  });
+
+  it('NO ARROW (kit/FAULTS.md, one thing reads as another): no pointed part lies in the ribbon\'s own line at its end; the cloth\'s point is turned a quarter from a level ribbon', () => {
+    const level = { ...RIDER, x2: RIDER.x + 4, y2: RIDER.y };
+    const { parts } = lay(outriderRibbon(), { ...level, t: 1 });
+    const g = gold(parts);
+    for (const p of parts.filter((q) => q.shape === 'tri')) expect(Math.abs(Math.cos(p.rot - g[0]!.rot))).toBeLessThan(1e-9);
+  });
+
+  it('THE STAFF STANDS ON THE BODY: one dark staff, upright, from the body\'s upper rim to the pennant\'s tie', () => {
+    const { parts } = lay(outriderRibbon(), { ...ITEM, t: 1 });
+    const ties = outriderTies(ITEM as never);
+    const staff = parts.filter((p) => p.shape === 'box' && p.colour === DARK && Math.abs(Math.cos(p.rot)) < 1e-9);
+    expect(staff.length).toBe(1);
+    expect(staff[0]!.x).toBe(RIDER.x);
+    expect(staff[0]!.y - staff[0]!.sx / 2).toBeCloseTo(ties.pennant.y, 12);
+    expect(staff[0]!.y + staff[0]!.sx / 2).toBeCloseTo(RIDER.y - RIDER.size, 12);
+  });
+
+  it('THE SHARDS ARE NO RULED ROW (kit/FAULTS.md, one thing reads as another: a hatched mark): half way through, they have not all turned alike nor fallen alike', () => {
+    const ties = outriderTies(ITEM as never);
+    const g = gold(lay(outriderSnap(), { ...ITEM, t: 0.5 }).parts);
+    const way = Math.atan2(ties.pennant.y - ties.standard.y, ties.pennant.x - ties.standard.x);
+    const turns = new Set(g.map((p) => Math.abs(p.rot - way).toFixed(6)));
+    const falls = new Set(g.map((p) => below(p, ties.standard, ties.pennant).toFixed(6)));
+    const longs = new Set(g.map((p) => p.sx.toFixed(6)));
+    expect(turns.size).toBeGreaterThan(g.length / 2);
+    expect(falls.size).toBeGreaterThan(g.length / 2);
+    expect(longs.size).toBeGreaterThan(g.length / 2);
   });
 
   it('PAINT BY CODE, HARMLESS AND STILL: no picture of a pack and no wash, whole paint, and the same parts at every moment of the rules\' clock (it moves as the bodies move and by nothing else)', () => {
