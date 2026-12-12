@@ -484,7 +484,7 @@ The lead's yes of Dec 9, 2026, 11:04 PM MT, on the data builder's own pick: "a n
 
 Tests: `pipeline/tests/cuenumbers.test.mjs`, `pipeline/tests/lordnumbers.test.mjs` (the word a pattern finds is held beside the number), `tests/data/seam-names.test.ts` (red first, Dec 9, 2026, 11:11 PM MT: 4 failed of 4), `tests/data/lord-numbers.test.ts`.
 
-## A boss cue that starts, beside the beat of a card or in place of it, at a moment of its own (O3277, O3278)
+## A boss cue that starts, beside the beat of a card or in place of it, at a moment of its own (O3277, O3278, O3281)
 
 Some rows of the sound list name, after the beat of a card, a SECOND moment in their brackets that is no beat of any card ("also at the end of the second Charge lane ..."). The reader takes the card's beat from the row's words and does not read the brackets. Such a cue gets `hand` rows in `pipeline/sound-triggers.where.tsv`, and a cue's `hand` rows stand IN PLACE OF what the reader takes from its words (measured Dec 11, 2026: one `hand` row alone left the cue that one line), so the card's beat is written again as the first row and the moment as the second: `bossBeat <body>|<cue>`, told by the simulation by the cue's own id, as every `bossBeat` is. The lines stand in the made file in the order of the rows.
 
@@ -494,6 +494,13 @@ Some rows of the sound list name, after the beat of a card, a SECOND moment in t
 
 WHAT A PLAYER HEARS UNTIL THE MOMENTS ARE SAID: with these rows alone, B281 no longer plays at the Twin Charge's tell and B288 plays nowhere. The two moments are the bosses' builder's to say in `src/sim/boss/index.ts` (his word of Dec 11, 2026, 10:06 PM MT), so the head with these rows lands WITH his lines or after them, never before.
 
+A SOUND OF A POUNCE CHAIN'S TELL (the keeper's row O3281). The card G2 writes one sound for the Tell ("a snarl, then three panting breaths", `game-plan/ENEMIES-bosses.md` l.638), and the loop says the card's tell beat as EACH lane of the Chain is shown, so a cue paired with `attackBeat <body>|Pounce Chain|tell` is asked once a lane: nine breaths for a Chain of three lanes (the core math's builder's red test of land 7 and floor reader 5's of land 1). Two cues leave that beat for a moment of their own, said once a Chain where its first lane is told:
+
+- B344, the Giant Gloam Hound's growl (l.656, "tell of G2 Pounce Chain, first lane"): `bossBeat enemy_la7_giant_gloam_hound|B344`.
+- B441, the family's three panting breaths (l.753; five giants by the plan's map, `game-plan/sound/coverage.tsv` l.2282 to l.2286): `bossBeat <body>|B441` for each of the five, in the map's order. A cue's `hand` rows stand in place of its lines, so all five bodies are written; a sixth giant the map gains later needs a sixth row, and `tests/data/sound-triggers.test.ts` goes red until it has one.
+
+NOT TOUCHED: the giants' own snarls (B069 of Land 1 and its like), which stay on the card's tell beat; whether a snarl is once a Chain is a question at the lead. That the growl and the pants are once a Chain is the core math's builder's marked pick, the lead's word on it not yet given (Dec 11, 2026, 11:15 PM MT). WHAT A PLAYER HEARS UNTIL THE MOMENT IS SAID: with these rows alone, no growl and no pants at a Pounce Chain on any of the five giants; the sender is the bosses' builder's (`src/sim/boss/index.ts`), so these rows land with it or after it. To undo: take the six rows out and run `node pipeline/data.mjs`.
+
 The sound keeps a maker of its own (`tests/sound/gen/pairing-gen.ts`) and lays its lines over the view wherever the two differ (`src/sound/pairing-ahead.json`), so a line laid here plays only once that maker makes the same lines: one row of its `BY_HAND` table for each cue. B283's is its owner's to write, over this line; B281's and B288's stand in this line by the owner's yes (the core math's builder, Dec 11, 2026, 10:53 PM MT): those two rows alone.
 
-To undo: take the cue's `hand` rows out and run `node pipeline/data.mjs`; the cue goes back to the one line of its words. Test: `tests/data/sound-triggers.test.ts` (red first: 1 failed of 11 on main e6621f0f for O3277; 2 failed of 13 for O3278), which reads the body from the cue's name and the card from its words and types neither.
+To undo: take the cue's `hand` rows out and run `node pipeline/data.mjs`; the cue goes back to the one line of its words. Test: `tests/data/sound-triggers.test.ts` (red first: 1 failed of 11 on main e6621f0f for O3277; 2 failed of 13 for O3278; 2 failed of 15 for O3281), which reads the body from the cue's name and the card from its words and types neither.
