@@ -186,6 +186,8 @@ hand	B071	Giant Gargoyle Hound (LA1): hound_land	attackBeat	enemy_la1_giant_garg
 hand	B071	Giant Gargoyle Hound (LA1): hound_land	bossBeat	enemy_la1_giant_gargoyle_hound|B071
 hand	B122	Drowned Colossus (LA3): bell lip rasp	attackBeat	enemy_la3_drowned_colossus|Breaker Charge|tell
 hand	B122	Drowned Colossus (LA3): bell lip rasp	bossBeat	enemy_la3_drowned_colossus|B122
+hand	B219	Avalanche Ettin (LA5): twin-voice frost roar	attackBeat	enemy_la5_avalanche_ettin|Quake Stomp|tell
+hand	B219	Avalanche Ettin (LA5): twin-voice frost roar	bossBeat	enemy_la5_avalanche_ettin|B219
 hand	B281	Briar Boggart (LA7): boggart_moss_tear	attackBeat	enemy_la7_briar_boggart|Breaker Charge|tell
 hand	B281	Briar Boggart (LA7): boggart_moss_tear	bossBeat	enemy_la7_briar_boggart|B281
 hand	B283	Briar Boggart (LA7): stone_plant_thud	attackBeat	enemy_la7_briar_boggart|Overhead Smash|strike
