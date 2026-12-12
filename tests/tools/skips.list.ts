@@ -651,6 +651,12 @@
 // afdbda1a with aab567c1, by R47, R53 and the lead's br175 and br182): the place of Land 3's D6 (tests/lands/la3/level.ts, the
 // helpers of a fight), its mark and its row. The cure is ea3ee94d (src/sim/boss/warlord.ts, entryMarks), which
 // that join holds; on it the expected fail was red on the three levels it stood on.
+//
+// LIFTED (Dec 12, 2026, 12:32 AM MT, the screens' app builder, the owner of the cure, on agent/screens-join-8 over
+// 8fcf9460, by the list's own word "the owner of the cure takes the mark and the row out" and the keeper's word
+// of 12:28 AM MT): the `it.fails` of tests/world/floors/playback-weapon-revealed.test.ts (row O2690) and its
+// row. The cure is c9024708 (src/app/core.ts), which that head holds beside main e6621f0f; on it the expected
+// fail was red ("Expect test to fail"), MEASURED. The mark should have gone in the sha of the cure and did not.
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
@@ -794,7 +800,6 @@ export const KEPT = [
   { file: 'tests/world/effects/mutations.test.ts', how: 'it.fails', name: 'THE CONTROL: with every stamp laid whole the same reading at the same place is over the cap, and the same assertion is red', owner: 'effects_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/effects/strays-order.test.ts', how: 'it.fails', name: 'EXPECTED FAIL UNTIL THE SCENE HANDS IT (kit/REQUESTS.md, the burst look coin_stray): while a Camp Looter sprints in his burst a list of the scene holds a stray coin', owner: 'effects_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/floors/ipad-lord-ring-plan.test.ts', how: 'it.fails', name: 'O1374, the plan (BALANCE-feel.md l.144, the iPad\\\'s lord: 1.21x, fits, no markers; l.176): under the block the app tells the rules for a lord\\\'s fight on the iPad the whole outer ring fits, at the zoom of the plan\\\'s row, and no marker is owed', owner: 'lords_builder', lifts: 'O1374' },
-  { file: 'tests/world/floors/playback-weapon-revealed.test.ts', how: 'it.fails', name: 'O2690, the plan (GAME-PLAN-exact-rules.md l.71, E3: "The first revealing run\\\'s results list `Weapon revealed: {weapon}`"): the first revealing run played back from its own file ends on the results the live ride ended on, and they say the weapon revealed', owner: 'screens_app_builder', lifts: 'O2690' },
   { file: 'tests/world/floors/runner-gate-under-bar.test.ts', how: 'it.fails', name: 'O2652, the plan (SCREENS-run.md l.993, "never covers ... arena floor"): on no tick of his ride for the gate does a piece of the boss\\\'s block lie over the Runner\\\'s body or over the open gate\\\'s point, in any window', owner: 'screens_app_builder', lifts: 'O2652' },
   { file: 'tests/world/kit/ui_kit.bare.test.ts', how: 'it.skipIf', name: 'the kit\\\'s own script finds the picture what the tall ribbon gives now, with no free stud, where python3 with Pillow answers', owner: 'kit_builder', lifts: 'UNKNOWN' },
   { file: 'tests/world/kit/ui_kit.grounds.test.ts', how: 'it.fails', name: 'ships the World Map\\\'s copy of each land as a row `map.<code>` held with the menus: WAITS on the rule of picture memory for the menus\\\' side (the seven lift the ledger over its danger line)', owner: 'kit_builder', lifts: 'the ledger\'s rule for the menus\' side (the prober\'s mail of Dec 10, 2:30 PM MT; the lead\'s to rule)' },
