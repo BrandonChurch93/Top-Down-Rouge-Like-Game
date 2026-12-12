@@ -3781,3 +3781,10 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - HEARD from him: `limits.test.ts`, `freeze-hold-ride` and `shield-shove-ride` 3 files, 148 passed at 0.75 and at 1.00; `flanker-sides-ride` 6 of 6 at both (0 of 88 and 0 of 74 pairs on one half); skips PASS, 168; tsc exit 0.
 - OWED BY ME after his head lands, in a head of my own: `freeze-hold-ride.test.ts` l.99 still says two clauses stand as expected failures; the name of the turned clause of `flanker-sides-ride.test.ts` still begins "EXPECTED FAIL O2253".
 - NOT RUN here: anything on `92312eb6`.
+
+### The last lent row of LOT KI cured by the floors' builder, read here: the walled ride's kill (row O3212; `tests/sim/integration/ring-walled-ride.test.ts`; Dec 11, 2026, 9:23 PM MT; the lead's pm288 (1))
+- THE HEAD, HIS: `83029525` on `agent/floors_builder-o3212`, one commit over main `c8fa7029`, the one test file alone (22 tests where it had 21), trailer once. READ, YES; named to the lead.
+- THE CURE: where the bed's kiter has not killed the boss by the ride's end, NOT KILLED is printed and the watch is asked from the lock to the ride's last tick; where he has, l.134 and l.136 stand word for word. One test beyond the reader's line, kept: THE WHOLE FIGHT, red where no ride of the first window killed the boss.
+- MEASURED, 9:17 to 9:23 PM MT: main's file at 0.83, 1 failed, 20 passed (l.134); the cure at 0.83, 22 of 22, killed in 1 of 2 (NOT KILLED on the Computer's window, seed 20261203); the cure at the stored row with `limits.test.ts`, 2 files, 25 passed, killed in 2 of 2; skips PASS, 170 rows.
+- THIN: a seed that stops killing at the stored row is printed and stays green while the other seed kills.
+- NOT RUN here: 1.00 and 0.67 (HEARD from him: 22 of 22 at each), tsc, the whole npm test.
