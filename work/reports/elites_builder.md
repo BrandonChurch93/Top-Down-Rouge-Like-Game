@@ -15,6 +15,91 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 144: the sixty-fourth sweep: 3 of 36 stand, one held (the order of the list of whom a zone links), two change nothing; and my answer to the landing builder for the eighth (Dec 11, 2026, 9:13 PM MT, clock read)
+
+THE SIXTY-FOURTH SWEEP. Head: agent/elites-sweep 259b942ad4128fe15720a893eaaf37b5c2c0fc07 (tree 5fd31d63;
+one commit over 560c7ccb, the head of the sixty-third; one file of tests/sim/enemies/elites:
+sweep-edges.test.ts +46 and -0; no file of src; the cure is not on this line, its head unchanged,
+agent/elites-snap-not-his-red 9f5c899de4d21fc7280a34de56499da49663997f). Pushed and read back by git
+ls-remote. Free disk 6164 MB.
+
+MEASURED on that head (9:08:33 PM to 9:09:23 PM): the fast folder with tests/engine-math.test.ts (real-loop
+and soak files left out) 67 files, 3373 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node
+tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak
+files, the whole npm test, the build, tests/lands.
+
+THE SWEEP. Seed 64, the third set, 8:44:21 PM to 9:01:11 PM, alone: 36 changes (36 of play.ts); 33 caught
+and 3 stood, none without an end. No row called caught took more than twice the folder's time (the longest
+46 s), so none was owed a run alone. Caught, by operator: a whole statement dropped 18 of 19; the statement
+after an "if (...)" dropped 5 of 5; ".push(" to ".unshift(" 0 of 1; "[0]" to "[1]" 1 of 1; ": true" to ":
+false" 4 of 4; "return;" to ";" 3 of 3; a minus dropped 0 of 1; "continue;" to ";" 2 of 2. The four files
+equal to the kept copies by cmp after it and after each run below, no vitest left.
+
+THE PROBE (576 plays, the nine ways of the sixty-first sweep's probe): the same hashes with each of the
+three changes as without. The probe's hash does not hold the list of whom a rally linked, so it is blind to
+the first row; the marks and the reading below are what class it.
+
+HELD, one (red with the change alone, MEASURED 9:08 PM on the head's tests: 2 failed of the 2 of this sweep,
+the plain card and the veteran's; green without):
+- play.ts l.1027, `tendZone`, a comer's "bag.rallied.push(o.id)" with "unshift(". The list of whom the Solar
+  Standard's zone links stood in another order. The folder's tests reach the line 13 times, each with a body
+  in the list before or two comers on one tick, and none read the order. No rule of the hand reads the order
+  of the list (the bodies that stand out are let go as a set, src/sim/enemies/index.ts `unlink`; the snap
+  asks whether any is linked; the zone's card names no refresh). The state does: a list of numbers is hashed
+  in its order (src/sim/contract/hash.ts `walk`), so a ride's hash hangs on it, and a change of the order
+  would move stored rides with nothing a player sees. Held, the hand's own word and no line of the plan
+  beyond whom the zone links (ENEMIES-elites.md l.275) and who is nearest (l.42): the body of the Strike
+  first, then two comers of one tick the nearer first, in one call of the host, then a later comer last.
+  Red: "the list: the first, then the two as they were linked: expected [ 3, 4, 2 ] to deeply equal [ 2, 4,
+  3 ]".
+
+CHANGE NOTHING, two, each STATED by reading and by a probe (no test):
+- play.ts l.1797, `keepOf`, "keep = null;" dropped: a body the catalogue does not name would be kept as
+  undefined in place of null, and the one reader asks "if (!keep)". Probed: named on each of the 344 reaches
+  of the folder's tests; the land makes no body the catalogue does not name.
+- play.ts l.2049, `playOn`, the look at a Strike's end, "lookAt(state, host, e, bag, -1)" with "1": the last
+  word is the look's `fresh`, read by one line of the cards, the When of the Belly Belch, "look.fresh === 0"
+  (cards.ts l.1029); no gate and no `again` reads it (read: every `gate:` and `again:` of cards.ts), and
+  neither -1 nor 1 is 0. Probed: 7,283 reaches on the folder's tests.
+
+The marks of the probes (a line of console.log on l.1027, l.1798 and l.2049 for one run of the fast folder,
+67 files passed with them) were put back by the kept copy, equal by cmp; the probe's file was removed from
+the folder, its copy kept outside the clone; nothing of them is committed.
+
+THE LANDING BUILDER'S LIST OF THE EIGHTH (his mail of 8:54 PM: the seventh is main
+e6621f0fdf6f2c4562263d43346b18fddb1ead77, STATED by him, not fetched here; he held a3b82842 of me). My
+answer, 8:57 PM, 9:02 PM and 9:11 PM, each figure read in my own store or run:
+- A, the sweep line: agent/elites-sweep, then 560c7ccbbab72346649f9a953e4e4e526bf2fa96 and now
+  259b942ad4128fe15720a893eaaf37b5c2c0fc07; a3b82842440f8e67c3125a9312dfc2f1b3f1491e is its ancestor; tests
+  alone since, in tests/sim/enemies/elites.
+- B, the cure, a mover (the lead's el53): agent/elites-snap-not-his-red
+  9f5c899de4d21fc7280a34de56499da49663997f, two commits over a3b82842 (play.ts and snap-not-his.test.ts). A
+  and B fork there and share no changed path.
+- C, my records, one file and no line: work/reports/elites_builder.md as it stands on agent/elites-o2449.
+  PICK (the lead's el16, "Your record goes on the next head of your own line"; the records line stands far
+  behind on an old line and holds old files of src): the file is taken whole by its path and the branch is
+  not joined. The file on A is the tail of this file byte for byte (compared at 1,012,689 bytes of this file
+  before this record), so nothing is lost. To undo: join the line.
+- Both A and B stand over main caf5e0f39584da7758476ae93e2bed3e05424660, the last main merged into the line.
+  Neither changes src/data/MANIFEST.json, judged/, replays/, a pack or a file under public/ (diff by names
+  against that main). B moves 17 of the 23 stored rides (ELITES 136); I store none.
+- MEASURED, A's tree with B's two files laid over it in my checkout for one run and put back clean (play.ts
+  equal by cmp, status 0 lines), the fast folder with tests/engine-math.test.ts: on 560c7ccb (9:01:23 PM to
+  9:02:13 PM) 68 files, 3379 passed, 0 failed, 1 skipped; on this head (9:09:54 PM to 9:10:45 PM) 68 files,
+  3381 passed, 0 failed, 1 skipped. NOT RUN on the two together: the real-loop and soak files, tsc, the
+  whole npm test, the build, the stored rides. UNKNOWN: every test of mine on the new main. STATED, not run:
+  if the seventh holds agent/enemies-tier, the two pins of
+  tests/sim/integration/houndmaster-withdrawal-ride.test.ts move and are mine to set anew.
+
+TALLY, sweeps 8 to 64 (ELITES 143's figures and this sweep's): 1,601 changes, 1,297 caught, 2 did not end,
+302 stood: 113 held, 181 change nothing, 8 named and not held; beside them 2 made by hand, held. 1,857 rows.
+
+THE TOOL'S COUNT at seed 65, read on agent/elites-sweep: play.ts 146 changes on 132 lines; none of cards.ts,
+reads.ts, way.ts: every line of those three is drawn for this set.
+
+MAILS: el115 (8:44 PM) to the lead; three to the landing builder (8:57 PM, 9:02 PM, 9:11 PM). No call of the
+API by me since 5:14 PM. Every git of this head and of this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 143: the sixty-third sweep: 5 of 35 stand, two held (the key of the first hazard when the staff breaks; a shot at a solid that rises between the hand's tick and the body's thought), three change nothing; a row I first read as changing nothing is SET RIGHT, and with it the twenty-third sweep's (Dec 11, 2026, 8:44 PM MT, clock read)
 
 THE SIXTY-THIRD SWEEP. Head: agent/elites-sweep 560c7ccbbab72346649f9a953e4e4e526bf2fa96 (tree f498b446;
