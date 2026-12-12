@@ -1,5 +1,55 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 177: THE ENTRY SOUNDS OF THE FIRST LAND'S GIANTS (THE KEEPER'S ROW O3332) AND OF TWO GIANTS OF LAND 7 (B340, B612, THE LEAD'S bb95 (2)): CURED. MY COMMIT NO MOVER; THE HEAD CARRIES THE DATA'S, WHICH MOVES MANIFEST
+
+WRITTEN 4:15 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3332, this
+report's commit, over my cure ebb27a1b2f4a3c7e0d983e1b9976269cd7fe619f, over the join
+01950c20670b9022cb8d2b27b1ee64574432fb16, whose two parents are my b726705be41423faf93d4dcbd18a858de26fdc8e
+(J 176) and the data's builder's 41f2e014792aea446e9d07bce519e44d56923809
+(agent/pipeline_builder-o3332-giant-entry, two commits over his 38b6dba3649200a77877b2d4fe0b33dc0599d59a).
+The join clashed nowhere (tree fe025fcf, as the merge-tree read); MANIFEST came whole from his side. Never
+rebased, never forced.
+
+THE CURE, in two halves. THE DATA'S (41f2e014, not mine): B064, B065, B071 paired ALSO with a moment of the
+body's own id, the attack's beat kept; entry key 2 named for B065 and B071 (B064 held 3); B340 and B612 a
+moment of their own id IN THE PLACE of the ring's lock. MINE (ebb27a1b, `src/sim/boss/index.ts`): five named
+cues (`CLEAVER`, `SNORT`, `HOUND_LANDS`, `WHET`, `SLAB`) and one line each in `sayEntryKeys`; each is said on
+the first tick of its own entry key, counted from the tick the ring locks, to the body the data keys it to
+and to no other (`sayMoment`). The beat of an attack stays the looking's (beats.ts).
+
+MY PICK OF THE COUNT (the lead's bb95 (2): "your pick of the count"): the same as every other entry key
+(`entryKeyBegins`): key n begins (n - 1) holds of `boss_entry_key_s` after the lock's tick. TO UNDO: another
+reader in the five lines.
+
+MEASURED, niced, one at a time (list 11 lines, md5 4b213b9f453cd5e726ddcdc5e7538950):
+- RED on the join 01950c20: `tests/sim/boss/giant-entry-key-sounds-first-land.test.ts` 3 failed of 5 (B064,
+  B065, B071, both runs of the bed); `tests/lands/la7/entry-key-sounds.test.ts` 9 failed of 15, (C) B340 and
+  (C) B612 among them; `tests/sound/owed.test.ts` l.344 names 11 lines without a sender.
+- GREEN at ebb27a1b: my file 5 of 5; (C) B340 and (C) B612 green; `tests/sim/boss/beats.test.ts` 38 of 38;
+  `tests/data/sound-triggers.test.ts` 30 of 30; `tests/data/cue-entry-keys.test.ts` 4 of 4.
+- `tests/sound/owed.test.ts` l.344 AT THIS HEAD: 6 LINES, none mine: B283 (as before; cured by Land 7's
+  179d7086, not under this head) and five that came with the data's 38b6dba3, whose senders are the roles'
+  builder's and not under this head: B292, B293 (Lantern Courtier), B315 (Death's-Head Moth), B323 (Hollow
+  Herald), B430 (Hob Horse-Thief).
+- THE WIDER LIST, 97 files: 93 passed, 3 failed, 1 skipped; 2,438 tests passed, 10 failed. THE 10, none
+  mine: seven of Land 7's file (B292, B293, B294, B315, B322, B323, B430: the roles' `entry`), two of
+  `tests/sound/pairing.test.ts` (B283), the one of `owed.test.ts` above. They were 12 before: B340 and B612
+  are gone.
+- `tsc --noEmit` exit 0 on the join and before my commit. `node tools/skips.mjs --check` PASS.
+- NOT RUN: tests/app/small-bar-ride.test.ts (of the stored kind on a line that moves the data's hash, the
+  prober's rule (D)); tests/ui/carry.test.ts, tests/ui/carried-blanks.test.ts (my lines lack what they
+  read); `node pipeline/data.mjs --check` (the same); the whole `npm test`.
+
+NO MOVER, MY COMMIT, BY READING, NOT BY A STORED RIDE: `sayMoment` emits an event and nothing else; no field
+of the state is written and no number drawn (as J 167, J 172). THE HEAD carries the data's 41f2e014, which
+moves MANIFEST (his word): stored rides are of another data set on it.
+
+NOT HERE: the Gargoyle Hound's `chain_clatter` (family B429 `chain_body`): the lead's bb96, a row of its own
+with the keeper (one cue holds one entry key today; the family has two). The second place B612's row names:
+a proposal, not built.
+
+FILES OF ANOTHER HAND: none changed by me. The data's paths came by the join, as he wrote them.
+
 ## J 176: NO MOVER, A COMMENT ALONE. THE UNWRITTEN PICK OF callMarks IS NAMED (THE LEAD'S bb95 (4))
 
 WRITTEN 3:40 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3332, this
