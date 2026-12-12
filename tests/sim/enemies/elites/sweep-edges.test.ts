@@ -154,7 +154,9 @@
 // lean each on a fact held at the foot: the printed footprint "m.cls !== null && long(laid.shape)" with
 // "||" (a form that prints hurts and is long); a shot's reach "Math.min(open, shotOpen(state, m))" with
 // "Math.max(" (every sweep a wall ends bears a printed line, so `tick` has written what is open before it is
-// read, and none is clipped as a lane is); and `show`, "!bag || !card" with "&&" (between cards the bag is
+// read, and none is clipped as a lane is; SET RIGHT at the sixty-third sweep: not so of a solid that rises
+// between the hand's tick and the body's thought, held there); and `show`, "!bag || !card" with "&&"
+// (between cards the bag is
 // idle). Two are STATED by reading and by a probe that is no test: `named`, "if (!body) return false" with
 // "true" (a body the catalogue does not name: the land makes none), and the box round a box of no length,
 // "len > 0 ? (s.hx / len) * s.w : s.w" with ">=" (its twin of the line above stood in the twentieth; this
@@ -624,15 +626,20 @@
 // no reach on this folder's tests).
 // `hold`, "if (cards.length === 0) return;" with ";": the module asks `hold` of a body its hand `has`, and
 // `has` is that the body's cards are more than none (probed: no reach with none on this folder's tests).
-// THE SIXTY-THIRD SWEEP (seed 63): five stood; one is held, at the foot of this file.
+// THE SIXTY-THIRD SWEEP (seed 63): five stood; two are held, at the foot of this file.
 // `shatter`, "k.hz = -1;" dropped: with his staff broken the key went on naming the arc of the cancelled
 // tell through the staff's Recovery (the key named a hazard on each of the 10 reaches of this folder's
 // tests, and none read it after). Held: no hazard from the tick the staff breaks to the card's end.
-// Four change nothing, each STATED by reading and by the probe (the same 576 hashes with each as without).
 // `moved`, a sweep's "if (m.walls === true) open = Math.min(open, shotOpen(state, m));" dropped: `tick` has
 // written how far such a sweep is open before this is read, the twenty-third sweep's fact at its foot, where
 // "Math.min(" stood against "Math.max(" (probed: 238,249 reaches on this folder's tests, the line shortens
-// what is open on none).
+// what is open on none). That fact is the bed's, whose step lays nothing between the hand's tick and the
+// body's thought; the module's does (../../../../src/sim/enemies/index.ts `move`: the land rules' tick, where
+// a Sand Ridge's crest rises, stands between the two). A second probe raised a solid that stops shots there,
+// on each of the six cards that loose a shot, plain and veteran: with the line the shot's ground of that
+// tick ends at the solid, without it the shot flies its whole step past it. Held: it ends there on that tick.
+// The twenty-third sweep's "Math.max(" is caught by the same test (run, not read).
+// Three change nothing, each STATED by reading and by the probe (the same 576 hashes with each as without).
 // `layPools`, "laid += 1;" dropped: the count of one cast ends the laying of no site. The wake names no
 // count (231 of the 340 reaches) and the veteran's spill names no more sites than its count (the rest), a
 // fact held at the foot.
@@ -6838,6 +6845,72 @@ describe('the sixty-third sweep: a staff broken in its tell, and the key of the 
       expect(bed.keys().hz, `tick ${bed.state.clock.tick} of the Recovery: the key names no hazard`).toBe(-1);
       bed.step();
     }, heading);
+  }, LIMIT_MS);
+});
+
+describe('the sixty-third sweep: a solid that stops shots and rises after the hand\'s tick, before the body\'s thought (ENEMIES-behaviours.md l.564, "an already warned Bolt or Ram can only become shorter, never change direction"; ENEMIES-elites.md l.20, "plus LA4 Sand Ridges for floor-level shots"; play.ts `moved`)', () => {
+  it.each([false, true])('a veteran %s: a shot in flight ends at the solid on the tick it rose, on every card that looses a shot', (veteran) => {
+    // The module's tick (../../../../src/sim/enemies/index.ts `move`): its hazards flip by the clock, each
+    // hand's `tick`, the land rules' tick (../../../../src/sim/enemies/ridges.ts `tick`: a Sand Ridge's crest
+    // is raised here, "stopsShots: true"), then the bodies think. The bed's step (./bed.ts `step`) lays
+    // nothing between the hand's tick and the thought, so that one tick is stepped here by hand, in the
+    // bed's own order, with the solid raised between the two.
+    const asked: string[] = [];
+    for (const play of PLAYS) {
+      const n = num(play.heading);
+      const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+      if (!bed.cards.find((c) => c.heading === play.heading)!.acts.some((a) => a.marks.some((k) => k.form === 'shot'))) continue;
+      asked.push(play.heading);
+      // No wall of the bed's own field stands on the shot's line.
+      bed.state.field.solids = [];
+      delete bed.state.field.barriers;
+      const spot = play.rider(n);
+      bed.rider(spot.x, spot.y);
+      play.setup?.(bed, n);
+      const at = start(bed, play.heading);
+      bed.bag().cds = bed.bag().cds.map(() => NEVER);
+      const flying = (): Hazard | undefined => bed.hazards().find((h) => h.own['form'] === 'shot' && h.phase === 'live' && h.shape.kind === 'capsule');
+      stepWhile(bed, () => flying() === undefined && bed.bag().card === at, () => bed.step(), play.heading);
+      expect(flying(), `${play.heading}: a shot flies`).toBeDefined();
+      // One tick more: the shot is past its first step and tended by the hand's tick.
+      const id = flying()!.id;
+      bed.step();
+      const shot = bed.hazards().find((h) => h.id === id)!;
+      expect(shot, `${play.heading}: the shot flies on`).toBeDefined();
+      const m = shot.own['m'] as unknown as { x: number; y: number; ux: number; uy: number; r: number };
+      /** The two ends of the ground the shot sweeps on this tick, along its own line from its start. */
+      const ends = (): { back: number; front: number } => {
+        const s = shot.shape;
+        if (s.kind !== 'capsule') throw new Error(`${play.heading}: a shot in flight is a capsule`);
+        const a = (s.x0 - m.x) * m.ux + (s.y0 - m.y) * m.uy;
+        const b = (s.x1 - m.x) * m.ux + (s.y1 - m.y) * m.uy;
+        return { back: Math.min(a, b), front: Math.max(a, b) };
+      };
+      const before = ends();
+      // Where the shot's middle will be half way through its next step; the solid, as wide as the shot, stands
+      // where the shot's disk first meets it with its middle there.
+      const cut = before.front + half(before.front - before.back);
+      const ridge: Barrier = { id: 0, class: 'barrier', shape: { kind: 'circle', x: m.x + m.ux * (cut + m.r + m.r), y: m.y + m.uy * (cut + m.r + m.r), r: m.r }, until: NEVER, owner: 'field', stopsShots: true };
+      const state = bed.state;
+      state.clock.tick += 1;
+      for (const h of state.hazards) {
+        if (h.owner !== 'enemies') continue;
+        if (h.phase === 'tell' && state.clock.tick >= h.liveAt) h.phase = 'live';
+        if (h.phase !== 'spent' && state.clock.tick >= h.endAt) h.phase = 'spent';
+      }
+      elites.tick!(state, bed.ctx, bed.host);
+      // The hand's tick met no solid: the shot is laid its whole step on, past where the solid will stand.
+      expect(shot.phase, `${play.heading}: live after the hand's tick`).toBe('live');
+      expect(ends().front, `${play.heading}: the hand's tick, with no solid`).toBeGreaterThan(cut);
+      state.field.barriers = [ridge];
+      expect(state.clock.tick < bed.e.stunUntil, `${play.heading}: the body is not held`).toBe(false);
+      bed.e.prev = { x: bed.e.pos.x, y: bed.e.pos.y };
+      elites.think(state, bed.ctx, bed.e, bed.host);
+      expect(shot.phase, `${play.heading}: live after the thought`).toBe('live');
+      expect(ends().front, `${play.heading}: the shot's ground of the tick the solid rose ends at it`).toBeCloseTo(cut, NEAR);
+      expect(ends().back, `${play.heading}: and begins where the tick before ended`).toBeCloseTo(before.front, NEAR);
+    }
+    expect(asked.length).toBeGreaterThan(0);
   }, LIMIT_MS);
 });
 
