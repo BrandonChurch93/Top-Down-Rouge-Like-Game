@@ -23,7 +23,7 @@ import { Loops, isLoop } from './loops';
 import type { Stoppable } from './loops';
 import { waitsForGate } from './gate';
 import { isTrack } from './tracks';
-import { Varier } from './vary';
+import { Varier, oneAThing } from './vary';
 
 /** The faces of Web Audio the engine uses. An AudioContext, a GainNode and an AudioBufferSourceNode fit them. */
 export interface ParamLike {
@@ -98,6 +98,15 @@ export interface LoopPoints {
   startS: number;
   endS: number;
 }
+/**
+ * A take of a cue (game-plan/SOUND.md l.135: "A take is a different recording of the same sound, and every take is
+ * kept"): a decoded buffer and, beside it, the two loop points of its file where it has them. No file of the game
+ * holds one today.
+ */
+export interface Take {
+  buffer: unknown;
+  points?: LoopPoints;
+}
 export interface ContextLike {
   readonly state: string;
   /** The context's own time in seconds, which runs with the sound it plays (an AudioContext has it). */
@@ -147,6 +156,11 @@ const ONE_TICK = 1;
 /** Where a buffer begins, in its own seconds: a place, not a number of the game. */
 const BUFFER_BEGINS_S = 0;
 
+/** No takes, the place of the first take among those handed, and the step to the take after one: counts, not numbers of the game. */
+const NO_TAKES = 0;
+const FIRST_TAKE = 0;
+const NEXT_TAKE = 1;
+
 /** True where two points make a loop: each a number with an end, the start not before the buffer begins, the end after the start. */
 // PICK (l.215 says not what two points that make no loop do): they are told to no voice and the whole buffer
 // loops, as before; nothing is thrown. To undo: this test, where `hold` asks it.
@@ -182,9 +196,15 @@ interface Buses {
 
 export class SoundEngine {
   private buses: Buses | null = null;
-  private readonly buffers = new Map<string, unknown>();
-  /** The two loop points that came beside a cue's buffer, where they came and make a loop. */
-  private readonly points = new Map<string, LoopPoints>();
+  /**
+   * The takes of each cue, in the order they were handed (game-plan/SOUND.md l.135), each a buffer and beside it
+   * the two loop points that came with it, where they came and make a loop.
+   */
+  private readonly takes = new Map<string, Take[]>();
+  /** The buffer of the take each cue's last voice played (`nextTake`). */
+  private readonly played = new Map<string, unknown>();
+  /** Whether a cue's takes are one a thing (src/sound/vary.ts, `oneAThing`), asked of the list once a cue. */
+  private readonly things = new Map<string, boolean>();
   private readonly covers = new Set<string>();
   private readonly loops = new Loops<Stoppable>();
   /** The voices that sound of each cue played once that a moment can cut short (src/sound/cuts.ts), oldest first. */
@@ -474,30 +494,75 @@ export class SoundEngine {
 
   /**
    * A decoded buffer for a cue, and beside it the two loop points of its file where it has them (game-plan/
-   * SOUND.md l.215). No file of the game holds one today.
+   * SOUND.md l.215): the cue's one take, which takes the place of every take it held (`holdTakes` lays in more
+   * than one). No file of the game holds one today.
    */
   // PICK (l.215: "a build script measures and writes beside the file"; the engine reads no file): the points are
   // handed with the buffer by whoever holds the file, in seconds of the buffer, and go with it: a buffer laid in
   // again brings its own or none. With none handed the whole buffer loops, as before. To undo: the third thing
   // handed here and its two lines of `voice`.
   hold(cue: string, buffer: unknown, points?: LoopPoints): void {
-    this.buffers.set(cue, buffer);
-    if (points !== undefined && makesLoop(points)) this.points.set(cue, points);
-    else this.points.delete(cue);
+    this.holdTakes(cue, [points === undefined ? { buffer } : { buffer, points }]);
+  }
+
+  /**
+   * The takes of a cue, laid in whole (game-plan/SOUND.md l.135: "A take is a different recording of the same
+   * sound, and every take is kept"): each a decoded buffer and beside it its two loop points where its file has
+   * them. They take the place of what the cue held; a laying of none leaves it none.
+   */
+  // PICK (l.135 and l.136 say not how the takes reach the engine): by a call of their own, whole. `hold` keeps
+  // its reading, one buffer that takes the place of what was held, so that a buffer decoded anew (l.215: "Only
+  // the playing music track is held decoded") piles up no take. To undo: this method, and `hold` holds the one.
+  // PICK (a take is told by its buffer): the same buffer twice in one laying is one take.
+  // PICK (the plan says nothing of takes laid in anew between two voices): the round goes on: where the take last
+  // played is among those laid in, the next voice plays the one after it there; where it is not, the first.
+  holdTakes(cue: string, takes: readonly Take[]): void {
+    const held: Take[] = [];
+    for (const { buffer, points } of takes) {
+      if (held.some((take) => take.buffer === buffer)) continue;
+      held.push(points !== undefined && makesLoop(points) ? { buffer, points } : { buffer });
+    }
+    if (held.length === NO_TAKES) this.takes.delete(cue);
+    else this.takes.set(cue, held);
+    if (!held.some((take) => take.buffer === this.played.get(cue))) this.played.delete(cue);
     // A loop asked for before it had a buffer gets its voice now.
     this.fill();
   }
 
   /** True when the cue has a buffer to play. */
   has(cue: string): boolean {
-    return this.buffers.has(cue);
+    return this.takes.has(cue);
+  }
+
+  /**
+   * The take a new voice of a cue plays: "the same take never plays twice in a row" (game-plan/SOUND.md l.136).
+   * It is asked only where a voice starts, so a firing that starts none moves no take on.
+   */
+  // PICK (l.136 says what never happens, not how the next take is found, and the engine reads no chance of the
+  // machine): the takes go round in the order they were handed, the first take first; where no take of the cue
+  // was played yet, `findIndex` tells the place before the first. A cue of one take plays it every time. To undo:
+  // the line of `before`; a draw that leaves out the last take fits the same place.
+  // PICK (l.133: a set's "take is the only take of its surface, so it is a first take and not a further take";
+  // l.138; the bell of two banks, "one take for each of the TWO banks, so that the ear knows the bank"): a row
+  // whose takes are one a thing (src/sound/vary.ts) is not sent round: it plays the take handed first, which
+  // whoever holds the files hands for the place (the land's wall, the land's ground, the bank); the engine is
+  // told no land and no bank. To undo: the line of `thing`.
+  private nextTake(cue: string, takes: readonly Take[]): Take {
+    let thing = this.things.get(cue);
+    if (thing === undefined) this.things.set(cue, (thing = oneAThing(cue)));
+    if (thing) return takes[FIRST_TAKE]!; // PICK
+    const before = takes.findIndex((take) => take.buffer === this.played.get(cue));
+    const take = takes[(before + NEXT_TAKE) % takes.length]!; // PICK
+    this.played.set(cue, take.buffer);
+    return take;
   }
 
   /**
    * A voice for a cue, joined to its volume and started; null before the tap or with no buffer for it. A low
    * voice is started at the rate of an elite form's move (game-plan/SOUND.md l.157; src/sound/elite.ts). A voice
    * of a row that varies (l.136; src/sound/vary.ts) is started at a rate and a loudness of its own draw. A gem's
-   * voice is started at the rate of its place in the chain (l.109, l.136; src/sound/chain.ts).
+   * voice is started at the rate of its place in the chain (l.109, l.136; src/sound/chain.ts). A voice of a cue
+   * of more than one take plays another take than the voice before it (l.136; `nextTake`).
    */
   // PICK (l.157 writes the elite form's sound "one fixed step lower, set once here: a playback rate of 0.89", and
   // the top of a lowered range of rates would reach into the bottom of the regular's): a low voice takes no rate of
@@ -508,15 +573,17 @@ export class SoundEngine {
   // listening stop. To undo: the line of `step`.
   private voice(cue: string, loop: boolean, low = false, at?: number): SourceLike | null {
     const buses = this.buses;
-    if (!buses || !this.buffers.has(cue)) return null;
+    const takes = this.takes.get(cue);
+    if (!buses || takes === undefined) return null;
     const track = isTrack(cue);
     // One track plays at a time: the others end as this one gets its voice.
     if (track) this.only();
     const source = buses.context.createBufferSource();
-    source.buffer = this.buffers.get(cue);
+    const take = this.nextTake(cue, takes);
+    source.buffer = take.buffer;
     source.loop = loop;
-    // A loop is looped between its two loop points (l.215); a cue played once is told none. PICK.
-    const points = loop ? this.points.get(cue) : undefined;
+    // A loop is looped between the two loop points of the take it plays (l.215); a cue played once is told none. PICK.
+    const points = loop ? take.points : undefined;
     if (points !== undefined) {
       source.loopStart = points.startS;
       source.loopEnd = points.endS;
@@ -770,7 +837,7 @@ export class SoundEngine {
     // PICK (l.218 names the ad; the engine is told a cover, not what covers): the rise waits under any cover,
     // the page in the background too; before the tap nothing waits. To undo: a test of the cover's name here.
     if (this.covered && this.buses && waitsForGate(cue)) this.waiting.set(cue, { at: this.now(), low });
-    if (this.covered || !this.buses || !this.buffers.has(cue)) return false;
+    if (this.covered || !this.buses || !this.takes.has(cue)) return false;
     // A cue the budget hands times beats: its voices start at those times after this moment, none at once.
     const times = this.budget.beatsAtS?.[cue];
     const moment = this.now();
