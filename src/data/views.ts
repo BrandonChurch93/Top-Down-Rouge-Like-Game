@@ -825,6 +825,7 @@ export type CueNumberCue =
   | "B346"
   | "B403"
   | "B430"
+  | "B447"
   | "B612"
   | "B696";
 /** The keys of the cues' numbers: lastSeconds a count of seconds, entryKey and lostInTheDustKey the place of a key pose from one. */

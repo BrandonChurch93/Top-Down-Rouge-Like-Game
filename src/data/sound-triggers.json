@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 156,
+      "bossBeat": 159,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -62,7 +62,7 @@
       "enemyKilled.body": 12,
       "enemyKilled.form": 1,
       "enemyKilled.weapon": 6,
-      "enemySpawned.body": 33,
+      "enemySpawned.body": 32,
       "enemySpawned.form": 2,
       "evolved": 1,
       "fieldCleared": 1,
@@ -90,7 +90,7 @@
       "riderMoved": 3,
       "riderMoved.mount": 3,
       "riderTurned": 1,
-      "ringLocked": 12,
+      "ringLocked": 11,
       "ringLocked.land": 10,
       "ringLocked.lord": 2,
       "runBegins": 1,
@@ -2847,8 +2847,8 @@
     ],
     "B322": [
       {
-        "key": "enemy_la7_hollow_herald",
-        "trigger": "enemySpawned.body"
+        "key": "enemy_la7_hollow_herald|B322",
+        "trigger": "bossBeat"
       }
     ],
     "B323": [
@@ -3341,8 +3341,8 @@
     ],
     "B403": [
       {
-        "key": "Treasury Chariot",
-        "trigger": "ringLocked"
+        "key": "enemy_la8_treasury_chariot|B403",
+        "trigger": "bossBeat"
       }
     ],
     "B404": [
@@ -3925,11 +3925,11 @@
     ],
     "B447": [
       {
-        "key": "enemy_la3_drowned_colossus",
-        "trigger": "enemySpawned.body"
+        "key": "enemy_la3_drowned_bell_captain|B447",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la3_drowned_bell_captain",
+        "key": "enemy_la3_drowned_colossus",
         "trigger": "enemySpawned.body"
       }
     ],

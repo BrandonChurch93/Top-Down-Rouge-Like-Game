@@ -5091,6 +5091,14 @@
           "entryKey": 1
         }
       },
+      "B447": {
+        "cue": "B447",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "family steps_LA3: heavy steps in the Mire",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B612": {
         "cue": "B612",
         "file": "game-plan/sound/cues.tsv",
@@ -5131,6 +5139,7 @@
       "B292",
       "B293",
       "B322",
+      "B447",
       "B345",
       "B346",
       "B430",
