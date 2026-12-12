@@ -1,3 +1,60 @@
+## THE CLAUSES OF src/sim/weapons/storm_falcons.ts l.67 to l.285 HELD BY NO TEST SEEN, EACH HELD NOW (one new test file, no file of src; my pick by rule 24 (6))
+
+Written at 19:44:06 MT, Dec 11, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone; `git hash-object src/sim/weapons/storm_falcons.ts` = dea642385fe6f96871e867a046860f480a22babb = the blob of 31986d41).
+
+- THE HEAD: this commit, on agent/weapons-o3162, over 31986d41e28f6611c5d977b797c8fef515fa08b5 (the clauses of frame.ts l.951 to l.1491, wb86). It stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c; the main of today, c8fa7029d88c70e47457b27133c6221084672c38, is NOT laid under it (no merge asked of this seat while its disk is short).
+- THE FILE: tests/sim/weapons/storm_falcons_clauses.test.ts, new, 29 tests, 579 lines. storm_falcons.ts and the_wild_hunt.ts are not touched. `FILE_MS` 120,000; every bed at view 1 by name (`BED_VIEW`, through weaponFixture); every loop is a count of ticks, rows or dives, or a wait under the helper's bound (`runWhile`); no number of the game typed.
+- THE ROW: none of the keeper's list; my own pick, the next weapon file after frame.ts.
+
+THE PROBE (STATED: a builder's own probe, /tmp/reads/fr/mut4.py with cuts_sf.py; storm_falcons.ts cut by hand one place at a time and put back after each; one test file a vitest call, alone on the seat, df read before each; the prober's word of 6:16 PM and 6:37 PM): 134 cuts of l.67 to l.285.
+- Leg sf1, 18:21:06 to 18:36:31, against storm_falcons.test.ts, the_wild_hunt.test.ts, dive_tell.test.ts, falcon_dive_since_turn.test.ts: 80 red, 54 green.
+- Leg sf2, 18:39:44 to 19:34:05, the 54 against 18 files more of tests/sim/weapons, one file a call, the next only while the cut was green (beats_each_line, fire_beat, launch_values_landed, launch_values, guard, the_wild_hunt_mark, shape_show, aim_hold_windup, crest_rises_on_shot, since_turn_keep, hunt_rise_cut, hits_before, stops_shots, part_aim, shape_what, contract3, facing_turned, props_beyond_reach): 16 red, 38 green.
+- One of the 38 was green by the form of the cut alone: l.140 `strikeProps(f, inStrike);` cut to `void 0;` (cut 43) took away the name props_beyond_reach.test.ts finds the weapon by in the file's text. Formed again as `strikeProps(f, () => false);` it is red by props_beyond_reach.test.ts (leg sf5, 19:38:36). l.140 is held there.
+- Legs sf3 to sf7, 19:34:59 to 19:41:46, the 37 left against this file alone: 32 red, 5 green. The 5 are named under AG7.
+- NOT RUN: storm_falcons.real.test.ts (87 s a call) against any cut; any cut against a file outside the 23 named. A cut called green here may be red there. UNKNOWN.
+- So of 134: 80 + 16 + 1 held by files that stood, 32 held by this file, 5 of the same outcome.
+
+WHAT THE FILE HOLDS, by line of storm_falcons.ts (the test's own title names the line; the cut it turns red in brackets):
+- l.67, l.116, l.269: a target that is gone, or that cannot be struck, still listed and moved away: the tell lies and the dive strikes where it last stood (0, 1, 27, 127).
+- l.77: a foe at `aim_reach_strongest_L` to the bit is dived at (2).
+- l.103: the knight rides during the rise; the falcon is at its perch of each tick, and flies one step from its perch of the tick its flight begins (20). l.109: on a slanted way the shape's `sinceTurn` on the first tick of the flight is the one step (24).
+- l.121: a dive one step from its target to the bit lands on that tick (29). l.126, l.127, l.144, l.157: the hit's `from` is the falcon's place of the tick before it struck, on both axes (32, 33, 44, 59). l.130, l.138: the strike is live ticks(`w_falcons_hit_s`) ticks; a body that comes on the last is hit, one on the tick after is not (36, 37).
+- the_wild_hunt.ts l.163 to l.166 with storm_falcons.ts l.134: a dive whose target does not stand when it lands lays no mark (40).
+- l.149: the target first, then the nearer, the younger before the older where it is nearer (48, 49); a body older than the target at the target's very place is hit after it (47). l.167: the lightning hits the nearer first (67).
+- l.153: Quiver's cap is of one foe (53) and of one round (52).
+- l.189: the beat `summon` at each new bird's perch, every row (80).
+- l.199: a falcon gained on the tick after a round's last dive first dives in the round that follows (84). l.206: a flock grown smaller starts its next round (87). l.209: no falcon in two dives (91). l.214: a held flock keeps its spacing (94).
+- l.207, l.239: `aimed` and `quiver` keep no pair older than the last round (88, 116). l.231, l.232: `attackNo`, `startAt` (113).
+- l.215, l.222: the rise and the strike scaled by the cooldown over `w_falcons_anim_s` (95, 100, 102).
+
+THE PICKS (rule 24 (1); each a test of a thing AS BUILT, with the way back: the test's own expect):
+- AG1, l.67 with l.113 to l.119 and l.263 to l.269: the PICK of the file (BALANCE-weapons.md l.137 has no word of a target gone before the falcon comes) is held for both ways a listed body stops standing: `gone`, and `targetable` false. The dive keeps the place of the last tick the target stood.
+- AG2, l.209 with l.136: a falcon whose turn comes while it is in its dive starts its next dive on the tick AFTER the tick its strike ends (`until + 1`): `busy` (l.209) is read before `advance` drops the dive (l.138, l.240). The PICK at l.136 says the falcon is free "when its strike ends"; as built it is one tick later. Met only where a dive outlasts the cooldown (the test lays the rate by hand to `cooldown_min_s`). Held as built; to undo, the last expect of the test.
+- AG3, l.149, l.167: the order of the hits of one tick: the target first by name, then the nearer to the strike's centre, ties to the older (frame.ts, byNearThenOld). The plan names no order; the order is the order the crits are rolled in.
+- AG4, l.153: with two falcons of Quiver (BY HAND, a count `extra_projectile_cap` allows) the first of a round lands Quiver's one hit on the foe, on the tick it lands, and the second none.
+- AG5, l.199, l.206: a round ends on the tick its last falcon starts its dive. A falcon gained on the tick after dives in the next round; a flock grown smaller than the place its round had come to starts its next round (laid by hand: no rule seen takes a falcon away).
+- AG6, l.207, l.231, l.232, l.239: the slot's own words `aimed`, `quiver`, `attackNo`, `startAt`, held as the file writes them. No file of src outside src/sim/weapons reads `aimed` or `quiver`.
+- AG7, THE 5 GREEN CUTS LEFT, NOT HELD, each THE SAME OUTCOME (STATED by reading, not measured beyond the probe):
+  - l.79 `a[0] === round &&` (cut 9): `aimed` comes to `choose` already cut to the round at l.207. Either of the two lines alone gives the count; l.207 is held (cut 88).
+  - l.168 `d.share *` (68): the lightning is called only where `d.bolt > 0`, which l.219 gives only to a falcon that is not Quiver's, whose share is 1 (l.226). The Wild Hunt calls `flock` with bolt 0 (the_wild_hunt.ts l.162).
+  - l.169 `if (!struck.includes(e))` (73): a foe twice in `struck` takes `addShock` twice on one tick; the second finds the charge of the first and lays the same one (frame.ts l.1116 to l.1127), with no second `statusLaid`.
+  - l.194 the first `roundAt` (82): the first dive is due at once in both, and l.214 moves `roundAt` to the tick of the first dive.
+  - l.225 `boltRadius` where there is no lightning (107): read at l.166 and l.167 alone, under `d.bolt > 0`.
+- AG8: I read cuts 47 and 52 as the same outcome first and was wrong on both (a body at the target's own place; two falcons of Quiver in one round: the hit comes two ticks late or from the other falcon). Each has its test now. The five of AG7 were read again after it.
+
+A THING SEEN, NOT CURED (STATED): AG2's one tick. A cure would be one word of l.209 or the order of l.209 and l.240; it would move a dive by one tick only where a dive outlasts its cooldown, which no row of the data does at its own rate (the first row's dive is 1.4 s). No ask: inside my piece, held as built.
+
+MEASURED on this commit's tree:
+- `npx tsc --noEmit`, alone, niced, 19:43:26 to 19:43:40: exit 0, 0 lines, 14 s; df 1,772 before and after.
+- `npx vitest run tests/sim/weapons/storm_falcons_clauses.test.ts`, alone, as the data stands (`field_zoom_start` 0.75), 19:43:48 to 19:43:51: exit 0, 29 passed of 29; df 1,772 before, 1,771 after.
+- The same call WITH `field_zoom_start` LAID TO 1 (l.2812 of src/data/settings.json, committed nowhere), 19:43:51 to 19:43:53: exit 0, 29 passed of 29; df 1,771 before and after. Then `git checkout -- src/data/settings.json`: `git hash-object` 991104364bf4b115748944837ef6e7de83fc4f0c before the laying and after the putting back; `git status --short --no-renames` one line, this test file.
+- `git hash-object src/sim/weapons/storm_falcons.ts` after all of it: dea642385fe6f96871e867a046860f480a22babb = `git rev-parse HEAD:src/sim/weapons/storm_falcons.ts`.
+- Nothing ran beside any of these on the seat (`pgrep` for vitest, tsc and the probe empty before each).
+
+NOT RUN, and why: the whole of tests/sim/weapons (wb36), `npm test`, `npm run build`, the 1.00 row of the other files: the prober's word for this seat bars a whole list and a build under 1,800 MB free (it stands at 1,771 MB). The change is one new file of tests; no file of src, of the data or of another test moves, so no other test's outcome can move by it (STATED). The last whole measure is fe68830f's (the record of row O3162 below).
+
+WHAT A PLAYER SEES: nothing. No rule moves.
+
 ## THE CLAUSES OF src/sim/weapons/frame.ts l.951 to l.1491 (the marks a weapon lays, the holds, the push and its end, a tick of a status) HELD BY NO TEST SEEN, EACH HELD NOW (one test file, no file of src; my pick by rule 24 (6))
 
 Written at 18:12:41 MT, Dec 11, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone; `git hash-object src/sim/weapons/frame.ts` = 11a2d03450986cfffd875df4f35a678025cf91a8 = the blob of fe68830f).
