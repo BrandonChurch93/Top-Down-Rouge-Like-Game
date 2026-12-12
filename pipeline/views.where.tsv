@@ -154,6 +154,7 @@ w_glaive_chill_from_rank, w_glaive_chill_stacks	BALANCE-weapons.md	Chill from ra
 starter_weapon_rank	GAME-PLAN-systems.md	with the starter weapon at rank <n>.	
 sound_varied_rate_min, sound_varied_rate_max	SOUND.md	play at a random rate between <n> and <n>	
 sound_varied_loudness_dB	SOUND.md	and within about <n> dB of loudness	
+sound_true_peak_max_dB	SOUND.md	with the true peak not above -<n> dB	
 sound_music_drop_dB	SOUND.md	the music drops <n> dB under a warning and the level-up hand	
 sound_music_drop_recover_s	SOUND.md	with <w> second to recover	
 sound_music_pause_drop_dB	SOUND.md	The drop is <n> dB, the value under the level-up hand	sound_music_drop_dB

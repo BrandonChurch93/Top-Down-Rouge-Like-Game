@@ -273,6 +273,9 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
   // <list> where numbers stand apart by commas (<_> stands for one word that is not read, <cells> for any words of
   // the same line between, so that a value of a table is bound to its row). The words must stand once in the file. The unit is the one
   // the words give right after the first number (s, L, "degrees" or "-degree" among them), or none.
+  // A WRITTEN MINUS (O3341): where the row's words write a minus before <n>, at their start or after a space, the
+  // minus is the number's and the value is below nought. <n> alone takes none, and a hyphen that stands after a
+  // letter, a figure or another place is the plan's own word, as before.
   const rows = parseTsv(where.text);
   if (rows.header.join('\t') !== 'view\tplan_file\tpattern\tagrees_with') throw new ViewError(`${where.path}: the header must be view, plan_file, pattern, agrees_with`);
   const prose = {}, proseProv = {}, agrees = [], tablesAt = {};
@@ -294,7 +297,7 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
     const kinds = [...pattern.matchAll(PLACE)].map((m) => m[0]);
     if (!kinds.length) throw new ViewError(`${at}: the words name no place of a number (<n>, <w>, <list> or <items%>)`);
     const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-      .replace(/<n>/g, `(${NUM})`).replace(/<w>/g, `(${Object.keys(NUMBER_WORDS).join('|')})`).replace(/<list>/g, `(${NUM}(?:, ${NUM})+)`)
+      .replace(/(^| )-<n>/g, `$1(-${NUM})`).replace(/<n>/g, `(${NUM})`).replace(/<w>/g, `(${Object.keys(NUMBER_WORDS).join('|')})`).replace(/<list>/g, `(${NUM}(?:, ${NUM})+)`)
       .replace(/<items%>/g, `(${ITEM}(?:, ${ITEM})+)`)
       .replace(/<_>/g, '[a-z]+');
     // <cells>: any words of the same line between; the words after the last of them are the plan's words quoted

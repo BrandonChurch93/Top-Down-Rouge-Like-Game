@@ -13,6 +13,8 @@ import viewsProvenance from '../../src/data/provenance/views.json';
 import settingsProvenance from '../../src/data/provenance/settings.json';
 
 const numbersOf = (text: string): number[] => (text.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+// the figures words write below nought (O3341): a minus before a figure, at the words' start or after a space
+const belowNought = (text: string): number[] => [...text.matchAll(/(?:^| )-(\d+(?:\.\d+)?)/g)].map((m) => -Number(m[1]));
 
 const names = Object.keys(settings) as SettingName[];
 
@@ -168,7 +170,7 @@ describe('the numbers the plan writes only in its prose, by name', () => {
       expect(views.prose[n].raw.includes(p.words), n).toBe(true);
       // a number changed by a line of pipeline/OVERRIDES.tsv: its words hold the plan's number, which its record keeps
       const inPlan = (): number => (p.overridden ? Number(p.overridden.plan_value) : proseNumber(n));
-      if (views.prose[n].value !== undefined && numbersOf(p.words).length > 0 && !/\b(half|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/.test(p.words)) expect(numbersOf(p.words), n).toContain(inPlan());
+      if (views.prose[n].value !== undefined && numbersOf(p.words).length > 0 && !/\b(half|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/.test(p.words)) expect([...numbersOf(p.words), ...belowNought(p.words)], n).toContain(inPlan());
     }
   }, READS_MADE_DATA_MS);
   it('gives the windows of the weapons\' attacks in the order the plan writes them: a hit opens before it closes, and ends no later than its attack', () => {

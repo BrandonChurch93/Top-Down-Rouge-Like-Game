@@ -14474,6 +14474,12 @@
       "unit": "ms",
       "value": 80
     },
+    "sound_true_peak_max_dB": {
+      "raw": "with the true peak not above -1 dB",
+      "readFromProse": true,
+      "unit": "",
+      "value": -1
+    },
     "sound_varied_loudness_dB": {
       "raw": "and within about 2 dB of loudness",
       "readFromProse": true,

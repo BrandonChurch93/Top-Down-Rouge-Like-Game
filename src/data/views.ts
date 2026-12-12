@@ -152,6 +152,7 @@ export type ProseValueName =
   | "sound_same_interface_voices_max"
   | "sound_same_weapon_voices_max"
   | "sound_skipped_fade_ms"
+  | "sound_true_peak_max_dB"
   | "sound_varied_loudness_dB"
   | "sound_varied_rate_max"
   | "sound_varied_rate_min"

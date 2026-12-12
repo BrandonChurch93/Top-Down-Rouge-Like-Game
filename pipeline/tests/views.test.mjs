@@ -26,6 +26,8 @@ for (const [name, p] of Object.entries(prov.prose.values)) {
 const planLine = (file, n) => recordText(file).split('\n')[n - 1];
 const readPlan = (dir, byPath) => { for (const f of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) { if (f.isDirectory()) readPlan(`${dir}/${f.name}`, byPath); else if (f.name.endsWith('.md')) byPath.set(`${dir}/${f.name}`, parseMd(fs.readFileSync(path.join(ROOT, dir, f.name), 'utf8'))); } };
 const flat = (rows) => rows.flatMap((r) => r.times_s);
+// the figures words write below nought (O3341): a minus before a figure, at the words' start or after a space
+const belowNought = (words) => [...words.matchAll(/(?:^| )-(\d+(?:\.\d+)?)/g)].map((m) => -Number(m[1]));
 // The views readViews makes: every view but the ones made over the enemy cards (lib/attacks.mjs), the boss cards,
 // the text file's rows and the type roles (lib/extras.mjs; their tests are in extras.test.mjs) and the defaults of the composed keys (lib/composedefaults.mjs) and the children of the roster bodies (lib/rosterchildren.mjs) and the targets of the land rules (lib/landruletargets.mjs) and the two lists of the line rule (lib/linebreakrules.mjs) and the minute pattern inside a level (lib/minutepattern.mjs) and the fixed place of the touch stick (lib/touchstickplace.mjs; its test is touchstickplace.test.mjs) and the most flashes of a body in a second (lib/hitflashmost.mjs; its test is hitflashmost.test.mjs) and the pose rates of a regular's walk (lib/regularmoveposerate.mjs; its test is regularmoveposerate.test.mjs) and the key of the name of a land's rule (lib/landrulenames.mjs; its test is landrulenames.test.mjs) and the words of the land rules' own cards (lib/landrulewords.mjs; its test is landrulewords.test.mjs) and the words of the lords' cards (lib/lordwords.mjs; its test is lordwords.test.mjs) and the lists of bodies of the elites' cards (lib/elitenames.mjs; its test is elitenames.test.mjs) and the bodies and the giants that carry a land's rule (lib/landrulecarriers.mjs; its test is landrulecarriers.test.mjs).
 const { enemyAttacks: attacks, eliteAttacks: _eliteAttacks, behaviourAttacks: _behaviourAttacks, inheritedAttacks: _inheritedAttacks, landRuleAttacks: _landRuleAttacks, landRuleWords: _landRuleWords, lordNumbers: _lordNumbers, lordWords: _lordWords, eliteNames: _eliteNames, elitePlanters: _elitePlanters, cueNumbers: _cueNumbers, firstMeetings: _firstMeetings, tougherTierStart: _tougherTierStart, oneBarBosses: _oneBarBosses, relicTagFills: _relicTagFills, eliteSummons: _eliteSummons, bossSignatures: _bossSignatures, cardOverrides: _cardOverrides, roleCaps: _roleCaps, touchStickPlace: _touchStickPlace, hitFlashMostPerS: _hitFlashMostPerS, regularMovePoseRate: _regularMovePoseRate, landRuleNames: _landRuleNames, kitNumbers: _kitNumbers, courtyardPillars: _courtyardPillars, lordFights: _lordFights, eliteBodies: _eliteBodies, landMults: _landMults, lordRules: _lordRules, eliteTrims: _eliteTrims, eliteTrimNumbers: _eliteTrimNumbers, bestiaryWords: _bestiaryWords, bestiaryClasses: _bestiaryClasses, runnerLands: _runnerLands, runnerStrongerSpill: _runnerStrongerSpill, rosterRaises: _rosterRaises, eliteMoveSounds: _eliteMoveSounds, unlocks: _unlocks, picks: _picks, bossHelperCaps: helperCaps, relicCardLines: _cardLines, fieldNumberSizes: _numberSizes, composeDefaults: _composeDefaults, rosterChildren: _rosterChildren, landRuleTargets: _landRuleTargets, landRuleCarriers: _landRuleCarriers, lineBreakRules: _lineBreakRules, handNames: _handNames, minutePattern: _minutePattern, ...viewsOfThePlan } = views;
@@ -144,7 +146,7 @@ test('views: every value of the prose stands once in the plan, on the line its r
     const got = v.values ?? [v.value];
     // a span in code marks that begins with a number is a number of the plan (`0.00 L`); any other is a name
     const digits = numbersIn(v.raw.replace(/`([^`]*)`/g, (m, span) => (/^\d/.test(span) ? span : '')));
-    const inWords = got.filter((n) => !digits.includes(n));
+    const inWords = got.filter((n) => !digits.includes(n) && !belowNought(v.raw).includes(n));
     // a number that is no figure of the words stands in them as a number word (a row of several names keeps
     // the same words for each, so the figures of the other names say nothing of this one), or the words hold
     // fewer figures than numbers (a figure inside a name's code marks, a list)
@@ -502,7 +504,7 @@ test('views: every value of the prose has the plan\'s words quoted in its record
     assert.ok(planLine(p.file, p.line).includes(p.words) && v.raw.includes(p.words), `${name}: ${p.file}:${p.line}`);
     if (v.items) continue;
     const digits = numbersIn(p.words);
-    for (const n of v.values ?? [v.value]) assert.ok(digits.includes(n) || Object.entries(NUMBER_WORDS).some(([w, k]) => k === n && new RegExp(`\\b${w}\\b`).test(p.words)), `${name}: ${n} of "${p.words}"`);
+    for (const n of v.values ?? [v.value]) assert.ok(digits.includes(n) || belowNought(p.words).includes(n) || Object.entries(NUMBER_WORDS).some(([w, k]) => k === n && new RegExp(`\\b${w}\\b`).test(p.words)), `${name}: ${n} of "${p.words}"`);
   }
 });
 
@@ -859,4 +861,55 @@ test('boss helper caps, made-up: the record is the one the line\'s own section n
   stopsWith(() => caps(at(10, (l) => l.replace('(1, 2)', '(1, 3)'))), `${F}:8 says Alpha 1, Beta 2 and D2 of ${F}:10 says 1, 3: the two lines of ${name} differ`);
   stopsWith(() => caps(at(8, (l) => l.replace(' A stronger form keeps the same cap.', ''))), `${F}:8: the line of ${name} no longer says "A stronger form keeps the same cap."`);
   stopsWith(() => caps(at(8, (l) => l.replace(`(\`${name}\`)`, '(made)'))), `view: 0 lines of the plan name ${name} in brackets and list "<Role> <n>; ..."; one is needed`);
+});
+
+// A number the plan writes below nought (O3341; the lead's ruling of Dec 12, 2026, 7:38 AM MT: the reader learns a
+// written minus and nothing else, and every other row stays the same). The reader takes a minus where the row's own
+// words write it before <n>, at the words' start or after a space, and nowhere else. The lines put after the plan's
+// last line are made here and said so; their figures are read from the plan's line and the made data.
+test('views: a written minus: where a row\'s words write it before <n> the value is below nought; <n> alone takes none, a hyphen between two numbers is none, and every other row reads as before', () => {
+  const NAME = 'sound_true_peak_max_dB';
+  const MINUS = /(?:^| )-<n>/;
+  const FIGURE = '(\\d+(?:\\.\\d+)?)';
+  // the one row of the where file whose words write a minus before a place is the peak's
+  const signed = whereRows.map((r) => r.split('\t')).filter((r) => MINUS.test(r[2]));
+  assert.deepEqual(signed.map((r) => r[0]), [NAME]);
+  const [, planFile, pattern] = signed[0];
+  assert.equal([...pattern.matchAll(/<n>/g)].length, [NAME].length);
+  // the plan's own line read again here: the figure that stands after the minus
+  const p = prov.prose.values[NAME], line = planLine(p.file, p.line);
+  const m = new RegExp(pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace('-<n>', `-${FIGURE}`)).exec(line);
+  assert.ok(m, `${p.file}:${p.line}`);
+  const lo = m[1];
+  assert.equal(views.prose[NAME].value, -Number(lo));
+  assert.ok(views.prose[NAME].value < Number(lo));
+  assert.equal(views.prose[NAME].raw, m[0]);
+  assert.ok(p.words.includes(`-${lo}`));
+  // the reader run again gives the made data whole
+  sameValues(runViews());
+  // every other row reads as before: without the peak's row the reader gives the made data less that one name
+  const less = runViews({ where: whereWithout(NAME) });
+  assert.deepEqual(JSON.parse(JSON.stringify(less.values)), { ...viewsOfThePlan, prose: without(viewsOfThePlan.prose, NAME) });
+  // <n> alone takes no minus: the peak's row without the minus in its words finds the plan's words nowhere
+  const bare = pattern.replace(MINUS, (all) => all.replace('-', ''));
+  assert.notEqual(bare, pattern);
+  const at = whereRows.findIndex((r) => r.split('\t')[0] === NAME);
+  stopsWith(() => runViews({ where: `${whereRows.map((r, i) => (i === at ? r.replace(pattern, bare) : r)).join('\n')}\n` }), `${sweepWherePath} line ${at + 1}: the words "${bare}" stand 0 times in ${p.file}; once is needed`);
+  // made here, after the plan's last line: a reach from a figure to a figure with a hyphen between, and a floor below nought
+  const hi = String(views.frameStallPause.value_s);
+  const reach = 'made here: a reach of <n>-<n> L', floor = 'a floor of -<n> L', floorBare = floor.replace('-', '');
+  const tail = planWithTail(p.file, [`made here: a reach of ${lo}-${hi} L, a floor of -${lo} L`]);
+  const got = runViews({ plan: tail, where: whereWith(['madeFrom, madeTo', planFile, reach, ''], ['madeFloor', planFile, floor, '']) });
+  // the hyphen between two numbers is no minus: both are read as they stand
+  assert.equal(got.values.prose.madeFrom.value, Number(lo));
+  assert.equal(got.values.prose.madeTo.value, Number(hi));
+  // the minus the row's words write is the number's: the value is below nought, the unit the words give, the minus in the words kept
+  assert.deepEqual(got.values.prose.madeFloor, { unit: 'L', raw: `a floor of -${lo} L`, readFromProse: true, value: -Number(lo) });
+  assert.equal(got.provenance.prose.values.madeFloor.words, `a floor of -${lo} L`);
+  // the same made line read by words without the minus: nothing is found, the number is not read without its sign
+  stopsWith(() => runViews({ plan: tail, where: whereWith(['madeFloor', planFile, floorBare, '']) }), `${lastWhere}: the words "${floorBare}" stand 0 times in ${p.file}; once is needed`);
+  // and a minus the plan does not write is not found either
+  const plain = planWithTail(p.file, [`made here: a floor of ${lo} L`]);
+  stopsWith(() => runViews({ plan: plain, where: whereWith(['madeFloor', planFile, floor, '']) }), `${lastWhere}: the words "${floor}" stand 0 times in ${p.file}; once is needed`);
+  assert.equal(runViews({ plan: plain, where: whereWith(['madeFloor', planFile, floorBare, '']) }).values.prose.madeFloor.value, Number(lo));
 });
