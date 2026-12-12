@@ -1,5 +1,19 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE THREE ROWS THE KEEPER'S STORE HELD ON NOTHING (O2789, O2897, O3119): each is met on main e6621f0f; asked closed. Dec 11, 2026, 11:24 PM to 11:28 PM MT. No head
+
+THE ORDER. The keeper, 11:17 PM: "YOUR NEXT by rule 24 (6): your open rows on nothing by my store are O2789, O2897 and O3119".
+
+MEASURED, alone, on my list of 22 lines (md5 d44cde70), the tree e6621f0f with the guard's head 6cf4a0cb over it: `npx vitest run tests/ui/O573-held.test.ts tests/capture/playproof-choice-rider.test.ts tests/tools/playproof-bring.test.ts tests/tools/playproof-chest-choice.test.ts tests/world/sheets/two-loads.test.ts tests/app/two-rides-one-land.test.ts`: exit 0, 44 s, 6 files, 41 passed (1, 2, 17, 16, 4, 1).
+
+| row | what stands on main e6621f0f | label |
+|---|---|---|
+| O2897 | tests/ui/O573-held.test.ts is blob a0f6752a, the blob of my cure 79d86f6b (`git ls-tree` of both); landed with the seventh as e8a5e6a9. The commit 79d86f6b itself is not under main (`git merge-base --is-ancestor`, exit 1); agent/screens-o3254 a8037782 holds it (the API's compare: ahead 1,829, behind 0) | MEASURED; the mutation not run again on e6621f0f (STATED from the entry of Dec 10, 8:19 PM) |
+| O3119 | d3c551bd is under main (`git merge-base --is-ancestor`, exit 0); its three test files are files of main (94898f32, d47b7743, eda4ccd5), green | MEASURED; no live ride of the proof on e6621f0f |
+| O2789 | the cure 1b49b243 is under main (exit 0); src/world/sheets/load.ts is blob dcfbfd92, the one I rode; tests/world/sheets/two-loads.test.ts and tests/app/two-rides-one-land.test.ts green. The measure the row asked was made Dec 10 (before the cure) and Dec 11, 2:14 PM (after it, on 567ee9a4) | MEASURED; no ride in a real browser on e6621f0f (no build of it on my seat) |
+
+One call of the API was refused ("this diff is taking too long to generate", the compare of 79d86f6b with agent/screens-join-8 5ba1fedb): UNKNOWN, never a no. The pool stood at 4,902 before. Mailed to the keeper 11:28 PM. Also this hour: 11:03 PM YES to the app's builder for the one row of tests/app/export-notice-list-moved.test.ts out of tests/tools/skips.list.ts with its mark (he owes the two last lines, the count and the sha); G3's term line of 10:35 PM received (join bfbd367e, not pushed then: --check PASS 167 rows, skips.test.ts 14 passed, parts/SCREENS.md made anew then plain 6 passed: STATED, his).
+
 ## ROW O3282, after the head: the reading of the watches laid another way, and a second ride: A TWELFTH FILE leaves a watch on (12 files, 63 tests in 79 files ridden). Dec 11, 2026, 11:17 PM to 11:24 PM MT. No new head: 6cf4a0cb stands
 
 THE ORDER. The keeper, 11:17 PM: "for O3282 itself, the UNKNOWN you name: a count of the test files outside the 38 that lay a watch another way (vi.mock of a module of src with no restore, a prototype patched), by a reading script, no ride." He named the owners of the 11 files himself (the owner of tests/lands asked of the lead).
