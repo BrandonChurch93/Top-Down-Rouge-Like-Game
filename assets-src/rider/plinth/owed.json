@@ -23,7 +23,7 @@
   "file": "knight-plinth-left.png",
   "facts": "plinth-left.json",
   "script": "left.py",
-  "lacks": "his left side is the binder's mirror of his right side: in it the lance changes hands; no picture of his left side is painted",
+  "lacks": "no picture of his left side is painted, and the binder shows no turn today (see stops.today); a plain mirror of his right side would put the lance in his other hand, so his left side is a picture of its own",
   "byScript": {
    "take": "none",
    "mirrored": [
@@ -77,40 +77,96 @@
    "file": "src/data/ui/screens_menus.json",
    "reads": "The plinth turned (\\d+) degrees by an arrow tap"
   },
-  "lacks": "the turn shows two of its stops, his right side and its mirror; the others have no picture, and the binder turns him by the mirror alone",
+  "lacks": "of the stops of a whole turn one has a picture, his right side; the others have none, and the arrows of the Loadout turn nothing today",
   "list": [
    {
     "stop": "his right side",
-    "file": "knight-plinth.png"
+    "file": "knight-plinth.png",
+    "by": "painted"
    },
    {
     "stop": "three-quarter front, looking right",
-    "file": "knight-plinth-front-quarter-right.png"
+    "file": "knight-plinth-front-quarter-right.png",
+    "by": "take"
    },
    {
     "stop": "head-on",
-    "file": "knight-plinth-front.png"
+    "file": "knight-plinth-front.png",
+    "by": "take"
    },
    {
     "stop": "three-quarter front, looking left",
-    "file": "knight-plinth-front-quarter-left.png"
+    "file": "knight-plinth-front-quarter-left.png",
+    "by": "take"
    },
    {
     "stop": "his left side",
-    "file": "knight-plinth-left.png"
+    "file": "knight-plinth-left.png",
+    "by": "script",
+    "script": "left.py"
    },
    {
     "stop": "three-quarter back, looking left",
-    "file": "knight-plinth-back-quarter-left.png"
+    "file": "knight-plinth-back-quarter-left.png",
+    "by": "take"
    },
    {
     "stop": "back",
-    "file": "knight-plinth-back.png"
+    "file": "knight-plinth-back.png",
+    "by": "take"
    },
    {
     "stop": "three-quarter back, looking right",
-    "file": "knight-plinth-back-quarter-right.png"
+    "file": "knight-plinth-back-quarter-right.png",
+    "by": "take"
    }
-  ]
+  ],
+  "today": {
+   "file": "src/ui/binders/loadout.ts",
+   "says": "NOT SHOWN: the turn",
+   "measured": "floor reader 2 on the built page of main e6621f0f (his LOT RT of Dec 12, 2026, 1:29 AM MT, by the keeper's mail of 1:33 AM; his own scripts, STATED until a test holds it): the Loadout is first met by RETRY after a first Defeat; in each of the four windows the two arrows are there and enabled, and the stills before and after each press are one picture byte for byte",
+   "setRight": "my words of 1:14 AM MT in this file and in RECIPE.md, that the binder turns him by the mirror, were wrong: no mirror is shown"
+  },
+  "order": "PICK: the list runs as he turns to his own right from the side painted today, his face coming toward the viewer first; which arrow steps which way along it is the binder's",
+  "fit": "every picture as large as the first, his hooves' middle on the first's column and his lowest hoof on the first's row, so a binder changes the file and moves nothing",
+  "firstLook": {
+   "why": "the row's own wait (the lead's ruling of Dec 5, 9:22 AM MT): no take for the stops without the lead's word and Brandon's eye on a first look. One take shows him from the six sides no picture holds, small, on one sheet; nothing of it goes into the game",
+   "take": "t14",
+   "prompt": "assets-src/rider/prompts/t14_turn_first_look.txt",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent",
+   "aspectRatio": "16:9",
+   "passedIn": [
+    {
+     "file": "assets-src/rider/passed-in/KN1-1-crop.png",
+     "sha256": "5374b93917a1356042d350f3d68bb9163a08314bbbf76e37773724ace4e52bee"
+    },
+    {
+     "file": "references/approved/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png",
+     "gitBlob": "62959c111a1496ab6febb7bbfb618de1f684630b"
+    },
+    {
+     "file": "assets-src/mount-destrier/passed-in/MO1-1-crop.png",
+     "sha256": "544aebcae246c2eb4f6b5d85f798653ee2d3da6ab073f8ac5238c4731285ec12"
+    },
+    {
+     "file": "assets-src/rider/original/t6_toward.png",
+     "sha256": "474b707a84648ee247d62f42b8ca45209ca02eb6e4aba5dc73726f15b996c233"
+    },
+    {
+     "file": "assets-src/rider/original/t5_away.png",
+     "sha256": "cb21d2052d5afe5b9ee70f63556d4889a798a54ce4c2e5555c1fd152ecc6f031"
+    }
+   ],
+   "kept": "as a sheet for Brandon's eye beside the two painted sides, laid on the plinth's stone at the size of the four windows; no figure of it is cut into a pack"
+  },
+  "takes": {
+   "after": "Brandon's word on the first look",
+   "each": "one take a stop that is made by a take, with the tool, the model and the clear ground of the first look, passing in the approved pictures of the first look and that stop's own figure cut from the first look",
+   "words": "NOT WRITTEN: each passes in a figure of the first look, which is not made",
+   "count": "with the left side's one take at most and the first look, the rider's takes would pass the count a piece allows (RECIPE.md, Takes): asked of the lead with the first look"
+  },
+  "waits": "the lead's word for the first look's take; Brandon's eye on it; and before any of it, Brandon's word on the look sample (the guard)"
  }
 }
