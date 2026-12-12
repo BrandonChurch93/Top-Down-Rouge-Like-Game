@@ -3,7 +3,7 @@
 # sheet side at most	4096 px
 # danger line	300 MB
 group	file	width_px	height_px	bytes_loaded	bytes_kept
-base	assets/common/common-0.webp	1852	1768	13097344	0
+base	assets/common/common-0.webp	1724	1900	13102400	0
 base	assets/common/common-1.webp	524	520	1089920	0
 base	assets/common/common-10.webp	64	52	13312	0
 base	assets/common/common-11.webp	327	1492	1951536	0
