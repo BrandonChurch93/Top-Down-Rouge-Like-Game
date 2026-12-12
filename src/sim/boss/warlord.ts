@@ -1944,6 +1944,10 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * no further, which held nothing at that step: a sent guard began its cards on the way (MEASURED in the
    * real loop, tests/sim/boss/warlord-sent-ride.test.ts, red before). On the tick the Warlord leaves its
    * beats the hold is written no more, so the guards' step after that tick is free.
+   * A beat that says `guardsHold` (Beat.guardsHold) runs the same hold with no place: MEASURED before it
+   * (tests/sim/boss/warlord-la2-count-others-hold.test.ts, the signs' builder's, red first, row O3338): in
+   * a beat that named no place only the turn stood, and the guard whose turn it was began its card inside
+   * the Broken Hunt Count.
    */
   function sendGuards(state: State, own: WarlordOwn): void {
     if (own.phase !== 'beat') {
@@ -1952,7 +1956,10 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     }
     const to = own.inter?.guardsTo ?? null;
     if (to) own.guardsTo = { x: to.x, y: to.y };
-    if (own.guardsTo) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, state.clock.tick + AHEAD + AHEAD);
+    // A beat that holds the guards off (Beat.guardsHold; LA2-blackwood-weald.md l.141 "Other guards hold
+    // off"): the same hold, tick for tick, with no place and no walk. It stands while that beat is under
+    // way: a beat that follows it and does not say the word leaves the guards' next step free.
+    if (own.guardsTo || own.inter?.guardsHold === true) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, state.clock.tick + AHEAD + AHEAD);
   }
 
   /** What the body does in its phase on this tick. */

@@ -143,6 +143,8 @@ export function brokenHuntCount(): Signature<WarlordSeams> {
             by: wolf.id,
             face: null,
             helpers: null,
+            // "Other guards hold off" (l.141): the role holds her guards through the beat (Beat.guardsHold).
+            guardsHold: true,
           };
         }
         return null;

@@ -99,6 +99,18 @@ export interface Beat {
    */
   guardsTo?: Vec | null;
   /**
+   * The Warlord's alone (LA2-blackwood-weald.md l.141 "Other guards hold off"): true, and from the beat's
+   * first tick its living guards begin no attack until the beat ends; a beat that follows it holds them
+   * on only where it says the word itself. They are sent nowhere and stand or walk as they do; a card a
+   * guard had under way runs out (the hold refuses the BEGINNING of a card only, as the hold of the
+   * Warlord's own tells does, ENEMIES-bosses.md l.485). Left out: the guards go on as they are. Another
+   * role does nothing with it.
+   * PICK (LA2-blackwood-weald.md l.141 says "Other guards hold off" and is silent on a card of the guard
+   * the beat is by): every guard is held, the one the marks belong to (`by`) among them. Its lunge is the
+   * beat's own mark ("no additive body hit", l.141), so its body begins no card of its own beside it.
+   */
+  guardsHold?: true;
+  /**
    * True: nothing of this beat is laid or played, and what the joint was about to begin is left out: the loop
    * goes on with what follows it on this very tick, with no tick of a beat between (a beat of no seconds is
    * laid on one tick and first stepped on the next). Read at a joint's own asking only, and only of a beat
@@ -332,6 +344,8 @@ export type Interlude = {
   instead: boolean;
   /** Where a beat sends the Warlord's guards (Beat.guardsTo); null: nowhere. */
   guardsTo: { x: number; y: number } | null;
+  /** True while a beat holds the Warlord's guards off (Beat.guardsHold). Left out of every other beat's bag. */
+  guardsHold?: true;
   /** True while a beat holds the body on the ground (Beat.ground), and through the stand it ends in. */
   ground: boolean;
   /**
@@ -567,6 +581,8 @@ export function beats(host: BeatHost) {
       openS: 0, to: null, helpers: beat.helpers ? helpersOf(beat.helpers) : null,
       next, instead, guardsTo: beat.guardsTo ? { x: beat.guardsTo.x + 0, y: beat.guardsTo.y + 0 } : null, ground, under,
     };
+    // The word of a beat that holds the guards off stands in the bag of that beat alone (Beat.guardsHold).
+    if (beat.guardsHold === true) own.inter.guardsHold = true;
     own.played[beat.name] = (own.played[beat.name] ?? 0) + 1;
     own.last = beat.name;
     own.phase = 'beat';
