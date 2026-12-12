@@ -57,8 +57,9 @@
 //      `music` of the engine.
 //
 // NOT HELD HERE, each said: a Pause the app opens with no press and the dulling on Pause (l.188) are held in
-// tests/sound/pause.test.ts; "the lord's own entrance sound alone, with no music under it" (l.186): NOT BUILT; what
-// a real browser sounds like (no file exists; ElevenLabs is 0).
+// tests/sound/pause.test.ts; "the lord's own entrance sound alone, with no music under it" (l.186), the music's
+// fifth drop, which has no number, in tests/sound/lord-entrance.test.ts; what a real browser sounds like (no file
+// exists; ElevenLabs is 0).
 //
 // No number of the game is typed here: each is asked of the data by its name or read from the plan's own line.
 import { readFileSync } from 'node:fs';
@@ -105,15 +106,19 @@ const BEGINS: Readonly<Record<Drop, readonly TriggerName[]>> = {
   hand: ['handOpened'],
   chest: ['chestOpened'],
   pause: ['app.pause'],
+  entrance: ['bossWarning.lord'],
 };
 const ENDS: Readonly<Record<Drop, readonly TriggerName[]>> = {
   warning: ['ringLocked.land'],
   hand: ['handPicked', 'handSkipped'],
   chest: ['chestCollected'],
   pause: ['app.resume'],
+  entrance: ['ringLocked.lord'],
 };
 const OVER: readonly TriggerName[] = ['runBegins', 'runEnded'];
-const ALL: readonly Drop[] = ['warning', 'hand', 'chest', 'pause'];
+const ALL: readonly Drop[] = ['warning', 'hand', 'chest', 'pause', 'entrance'];
+/** The drops the plan gives decibels: under a lord's entrance the music is silent and no budget is asked (tests/sound/lord-entrance.test.ts). */
+const NUMBERED: readonly Drop[] = ALL.filter((drop) => drop !== 'entrance');
 /** A key that is no land of the game: no cue of a land is fired by it. */
 const NO_LAND = 'no land of the game';
 
@@ -264,7 +269,7 @@ describe('the plan\'s words of the music\'s drop, and the numbers under their na
 });
 
 describe('which moments begin and end a drop of the music', () => {
-  it('(B) the drops are the plan\'s four, each begins and ends with its own moments, and a run that begins or ends ends all', () => {
+  it('(B) the drops are the plan\'s five, each begins and ends with its own moments, and a run that begins or ends ends all', () => {
     expect([...DROPS]).toEqual(ALL);
     expect(DROP_BEGINS).toEqual(BEGINS);
     expect(DROP_ENDS).toEqual(ENDS);
@@ -595,10 +600,11 @@ describe('the music under a drop, by a made budget', () => {
     }
   });
 
-  it('(K) a budget that hands no drop changes nothing', () => {
+  it('(K) a budget that hands no drop changes nothing under the drops that have a number', () => {
     const { begin, end, music, param, pass } = engine(without());
     const before = param().steps.length;
-    for (const drop of ALL) {
+    expect(NUMBERED.length).toBe(ALL.length - ONE);
+    for (const drop of NUMBERED) {
       begin(drop);
       near(music(), LEVEL, drop);
       pass(LONG_S);
