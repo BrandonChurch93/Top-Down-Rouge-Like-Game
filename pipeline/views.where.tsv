@@ -1,6 +1,7 @@
 view	plan_file	pattern	agrees_with
 frameStallPause	BALANCE-feel.md	Any single frame stall longer than `<n> s`	
 boss_warning_field_clears_at_s	ENEMIES-bosses.md	At <n> s: the field clears	
+boss_warning_drum_first_at_s, boss_warning_drum_second_at_s	ENEMIES-bosses.md	then two drum beats at <n> s and <n> s	
 travelling_band_thick_L	ENEMIES-bosses.md	Travelling bands are <n> L thick unless the card says otherwise	
 flank_near_L	ENEMIES-behaviours.md	Run until `flank_near_L` <n> L	
 flanker_lead_time_s	ENEMIES-behaviours.md	`flanker_lead_time_s` <n> s	

@@ -2,6 +2,19 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3335 BUILT: the warning drum's two times, read from the plan's words (Dec 12, 2026, 4:13 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3335-drum`, over 9bccd7a2: the RED 90042c1e, then this cure. NOT pushed at this writing: the reads go to the prober first. No file of `pipeline/lib` opened.
+
+THE ROW: one row of `pipeline/views.where.tsv` (its l.4, beside the row of the time the field clears), two names: `boss_warning_drum_first_at_s`, `boss_warning_drum_second_at_s`, of `game-plan/ENEMIES-bosses.md`, "then two drum beats at <n> s and <n> s" (l.59; the words stand once in that file, counted): 1 and 2, unit s. `pipeline/README.md`: one paragraph. No number is typed anywhere.
+
+MEASURED on the worktree (the cure uncommitted, each alone): `node pipeline/data.mjs` exit 0, data set sha256 begins 7e3353b0; `--check` 0; node 501 of 501 (pipeline/tests/, with my own uncommitted `pipeline/tests/soundtriggers.test.mjs` in the worktree, not in this commit); tsc 0; tests/data and tests/sound: 177 files, 1,395 tests, 1 failed: `tests/sound/plan-budget.test.ts` 1 of 7 at l.104, the SAME red as on 9bccd7a2 (176 files, 1,392 tests, 1 failed; it fails on `sound_music_drop_dB`, the first of Q7's six, the core math's builder's to cure). `tests/data/warning-drum-times.test.ts` 3 of 3.
+
+NOT RUN: tests/lands, tests/sim, tests/app, tests/ui, tests/world; the kit's checks. This head is over main beside the stack of O3296, O3318, O3332: all move `src/data/views.json` and the MANIFEST; made anew at the landing, never chosen by hand.
+
+UNDO: take the one row out of `pipeline/views.where.tsv`, run `node pipeline/data.mjs`; or revert this commit and its red.
+
+
 ## RED O3335: the warning drum's two times as values of the prose (Dec 12, 2026, 4:02 AM MT, clock read)
 
 Branch `agent/pipeline_builder-o3335-drum`, over 9bccd7a2 (the tip of `agent/pipeline_builder-q7-sound-values`, 4 over main e6621f0f; the keeper's row of 3:35 AM MT, behind O3332). This commit is the test only; the data is as on 9bccd7a2.
