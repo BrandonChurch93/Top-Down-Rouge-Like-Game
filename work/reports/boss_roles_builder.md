@@ -101,6 +101,142 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3287, MOVER BY KIND: TWO DRUMS OF THE GOLD-SEAM TITAN CAN ROLL AT ONCE, AND THE RUMBLE NOW LASTS AS LONG AS A DRUM ROLLS. A FAILING TEST FIRST. AND THE CORNERS' MEASURE READS W4'S ROW AS THE BOX IT IS. NO LINE OF THE DATA. (4:39 PM MT, Dec 12, 2026, clock read)
+
+THE ORDER: the keeper's row O3287 (rev 312): "a reading of his own, NOT READ YET; a test is owed only if
+the reading finds a fault"; the floor reader's question in tests/sim/boss/breaker-drum-roll-end.test.ts
+("NOT HELD HERE: two drums that roll at once"). The lead's br217 of Dec 12 (4:09 PM): "(1) ... the measure
+is stale ... the cure in that file alone, a commit of its own after the cure of O3287, ridden with the
+word green before it is named; from now a measure file is ridden with its word after each change of what
+it reads. (2) O3287 ...: the red and its cure in your own file ride together in one head: a MOVER BY KIND
+until you have measured which stored rides move; for a round after the ninth, with bd9df8ae." Every step
+on the seat on the prober's lines (K1), each named to him first.
+
+THE LINE, four commits over bd9df8aece45782863a879ef85049ffd1d92d20d (the record of O1467):
+  be435e2259e2906d4e8a0c704312603cbd1d4a58  THE FAILING TEST, its own commit: a new file,
+    tests/sim/boss/breaker-la8-two-drums.test.ts (334 lines), two cases. On it: exit 1; case 1 passed,
+    case 2 FAILED at l.332, twice: "the ticks that ended with a drum rolling and the loop off: expected
+    [ 1141, 1142, 1143, 1144, 1145, ...(44) ] to deeply equal []" (49 ticks, 1141 to 1189). tsc exit 0.
+  c9c545f8d1fd85248c6ed11ead4fa0f3f5ff3252  THE CURE, MOVER BY KIND: src/sim/boss/breaker-la8.ts (14
+    lines in, 3 out).
+  cb5c958487973c749b21950177cf676f507629d2  THE CORNERS' MEASURE: tests/sim/boss/role-corners.measure.test.ts
+    (29 lines in, 13 out).
+  and this record's commit over it, which changes this file alone.
+
+THE READING (src/sim/boss/breaker-la8.ts, src/sim/boss/index.ts; the plan's card
+game-plan/boss-cards/LA8-dawnreach-terrace.md l.56, l.57; game-plan/ENEMIES-bosses.md l.196):
+  A drum lies for `titan.drum_life_s`; in a loop that is not cut short the next Smash ends later than
+    that, so no two drums LIE at once. STATED, by reading.
+  But a drum pushed late in its time still rolls when the next Smash leaves its drum; and after a Rise
+    again the loop starts anew from its first attack, so the next Smash comes sooner. Then two drums roll
+    on one tick. MEASURED (case 1 of the new file): the first drum lay; the knight died under the Quake
+    3.02 s later and rose; the first drum was pushed 7.22 s after it lay; the second lay at 9.77 s and was
+    pushed at 9.78 s while the first still rolled. The window in a loop that is not cut short is there
+    too by the reading, and narrow: STATED, held by no test.
+  THE FAULT: the loop "drum_roll_rumble: release or travel of Loose Drum" (game-plan/sound/cues.tsv) was
+    said at the push alone; the data ends it at the moment of either break of a drum, and a loop has one
+    voice (src/sound/loops.ts). So the first break silenced the drum that rolled on: 49 ticks in the
+    test's ride, from the first drum's break on the ring of light to the second's on the Titan.
+
+WHAT IS BUILT: one helper of the signature, `rumbles`, holds the one sayMoment of the loop's moment
+(tests/sim/boss/beats.test.ts: no moment is named at two places). The push calls it as before ("release");
+`breaks` calls it after the break's own moment where another drum still rolls ("travel"), so the loop is
+begun anew behind its end. With one drum, nothing is said that was not said before. No state is changed;
+no number of the game is typed.
+WHAT THE TEST HOLDS, on the whole boss module, with no sound engine and no page; no id of a cue and no
+number of the game typed (the cue is found by the plan's words, its ends by the data): 1. with a knight
+who moves by his legs alone (no farther in a tick than a knight rides), dies under the Titan's last
+attack and rises by the door the rider's module calls, there is a tick on which two drums roll; on every
+tick he stands in the ring of light, in no drum that lies, not in the Titan's body and in no live mark
+of the Titan but for the tick of his death. 2. read by the data's lines of its begin and its ends, in the
+order the moments are said, the loop is on at the end of every tick on which a drum rolls.
+STAGES OF THE TEST, said in its head: the Titan and the knight are set on their places before the first
+Smash; the knight's death and rise are the test's hand (the fixture's knight is a stub with no health).
+
+MOVER BY KIND: one more bossBeat event on the tick a drum breaks while another rolls, and on no other
+tick. Whether any stored ride holds such a tick is UNKNOWN: none was read against this tree, none is made
+anew here (the lead's br217: "until you have measured which stored rides move"; the stored rides' own
+test has not ridden on this head). THE DATA SET DOES NOT MOVE (no line of src/data, no MANIFEST).
+
+THE CORNERS' MEASURE (cb5c9584): the floor reader rode tests/sim/boss/role-corners.measure.test.ts with
+the word LANE_CORNERS=1 on the tree 02dfdff0 (Dec 12, 3:44:47 and 3:47:30 PM, each alone): red twice at
+l.350, "expected 0 to be greater than 0" (live.ticks), printing "LIVE: 0 ticks of a row that hurts". By
+reading: since my own O2045 (822b148c, Dec 11) the Muster Line's marching row is the contract's box
+(src/sim/boss/warlord.ts, rowOf), and the measure's W4 part counted capsules alone on a tick the row
+hurts. The game is not at fault (tests/sim/boss/warlord-muster-row.test.ts holds that the row hurts). MY
+SLIP: I did not ride the measure with its word after O2045; the lead's rule of br217 stands from now.
+Turned: the W4 part reads a row's box as the lanes' part reads theirs (its half width, its own four
+corners, those of the box grown by the paint's outset); the rows' backs are read from the box; the file's
+head says what W4 is. The red stood in the tree already, so no commit of a red goes before it.
+NOT TURNED, and old: the scene's list on a marching tick says of a row's item "along the march from ..
+to .." by the item's half length, which lies across the march for a row: that span is no span along the
+march. The rows' backs beside it are right.
+
+PICKS (rule 24, each mine, each inside my files):
+  1. The rumble is said again by the signature (breaker-la8.ts), not cured in the data's ends or in the
+     sound's engine: the plan's words "release or travel of Loose Drum" hold both sayings, and the ends
+     are moments of the Titan that name no drum. Written as a PICK in the file. To undo: drop the one
+     line of `breaks`; the test is the new file.
+  2. The moment keeps ONE place in the file (the helper `rumbles`), as beats.test.ts asks.
+  3. The proof rides a Rise again, where the window is wide, and not the loop that is not cut short,
+     where it is narrow: one scene, both cases. The narrow window is said NOT HELD.
+  4. The test is a new file of the folder, not a case of breaker-drum-roll-end.test.ts (the floor
+     reader's file, untouched).
+  5. The corners' cure rides in this head as a commit of its own (the lead's br217).
+  6. What I saw of the scene's list in the measure (the span "along the march" of a row's item) is named
+     and not turned: outside the red.
+
+WHAT A PLAYER HEARS AND SEES (the one sheet):
+  Seen: nothing new. No mark, no body, no drum moves otherwise.
+  Heard: only where he has two drums of the Gold-Seam Titan (land 8, both forms) rolling at once, which
+    asks a first drum pushed late in its time and a second pushed before the first breaks (the sooner
+    after a Rise again): when one of the two breaks, the rumble goes on until the last drum breaks, where
+    it stopped at the first break. The sound's engine ends the loop and begins it again on that tick
+    (src/sound: each event ends loops first, then fires); how that join sounds is NOT HEARD by me
+    (UNKNOWN). A LOOK is not owed: nothing seen changes.
+  The corners' measure is a tool of the bench: a player meets nothing of it.
+
+MEASURED, each alone on the seat (no other vitest, tsc or ride alive: counted 0 before each), niced 15,
+vitest with --fsModuleCache=false under a watcher that ends the run under 2,289 MiB free. Free space in
+MiB (df -BM). Dec 12, 2026, MT.
+  THE RED'S PROOF, on the tree of bd9df8ae with the new file: 5 rides of at most 8 the prober gave. Rides
+    1 to 3 (3:49:09, 3:49:56, 3:50:46 PM) were red at a step of the scene itself (the test's places, not
+    the game; the knight stood inside the inner edge of the Quake's band). Ride 4 (3:51:28 to 3:51:36 PM)
+    and ride 5 (3:51:59 to 3:52:07 PM, the file as committed): exit 1, 1 FAILED, 1 passed of 2, at
+    l.332. tsc --noEmit exit 0, no line (3:52:14 to 3:52:43 PM).
+  ON THE CURE'S TREE (c9c545f8's): the new file: exit 0, 2 passed of 2 (4:00:36 to 4:00:44 PM). 14 files
+    of tests/sim/boss (the 13 others that read breaker-la8 or its drum, and beats.test.ts): exit 0, 14
+    files passed; 291 passed, 1 skipped of 292 (4:00:50 to 4:01:35 PM). tsc --noEmit exit 0, no line
+    (4:01:41 to 4:02:16 PM). tests/sound/ends.test.ts: exit 0, 12 passed of 12 (4:02:38 to 4:02:48 PM).
+    tests/lands/la8/card-overrides-ride.test.ts: exit 0, 8 passed of 8 (4:02:56 to 4:03:12 PM).
+  ON THE CORNERS' TREE (cb5c9584's): the measure with LANE_CORNERS=1: exit 0, 6 passed of 6 (4:06:42 to
+    4:06:52 PM); it printed for W4, LIVE: "5136 ticks of a row that hurts; its radius 0.600 L; 0 ticks
+    hurt with the told sides' own shape; the corners of the rectangle that holds a row -4.550 to 0.997 L
+    beyond the wall (grown by the paint's outset: -4.080 to 1.644 L); hazards of the card still told on a
+    tick a row hurts: 0". tsc --noEmit exit 0, no line (4:07:06 to 4:07:32 PM).
+  tests/sim/boss WHOLE (my own rule br193), on the tree of cb5c9584, in two halves by the prober's placing:
+    the 355 files at the folder's top: exit 0, 4:12:33 to 4:31:36 PM: 351 files passed, 4 skipped; 6,116
+      passed, 12 expected fail, 138 skipped, 7 todo of 6,273. Free 2,354 before, lowest 2,291 (2 over the
+      watcher's line), 2,347 after.
+    the 133 files of lords/: exit 0, 4:31:53 to 4:34:59 PM: 132 files passed, 1 skipped; 2,137 passed, 19
+      skipped of 2,156. Lowest free 2,305.
+    SUM: 483 files passed, 5 skipped of 488; 8,253 passed, 12 expected fail, 157 skipped, 7 todo of 8,429:
+      the figures of bd9df8ae and the two new cases. NONE FAILED.
+ NOT RUN on this head: `npm test` whole and `npm run build` (the lead's T51); node tools/skips.mjs --check
+  (no mark and no row moves: no it.fails, no skip, no todo is added or taken); the stored rides and their
+  own test; tests/data, pipeline/tests and every folder not named above; tsc on the record's commit (this
+  file alone).
+
+SET RIGHT, of the record of O1467 below (the lead's br216: "the line on the 19 is set right in the record
+of your next head"): the 19 files it says NOT RUN FOR THE TREE rode on bd9df8ae after the prober gave the
+seat its 13th sparse line (research/round8/model/balance_model_corrected_output.txt, no fetch): exit 0,
+19 files passed of 19, 1,035 tests passed, none failed (3:29:49 to 3:31:50 PM). So the list of 50 is
+whole: 50 files, 1,484 passed, none failed.
+MY SLIP of this piece: the new test file was laid on the tree at 3:45 PM BEFORE it was named to the
+prober (my own rule: a new file is named first). Said to him at once; he read it whole before any ride.
+
+Free at this writing: 2,347 MiB.
+
 ## J2: O1467, MOVER: THE CALTROPS OF THE MARKSMAN'S FALL BACK AND OF THE RUNNER'S CALTROP SPILL PRINT THE WORD PATCH. A FAILING TEST FIRST. NO LINE OF THE DATA, NO LINE OF THE CONTRACT. (3:22 PM MT, Dec 12, 2026, clock read)
 
 THE ORDER: the lead's br211 (Dec 12): "the mark of kind patch on the two caltrop patches (marksman.ts
