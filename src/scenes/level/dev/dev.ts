@@ -41,6 +41,7 @@ import { PHASE_1_BODIES, capScene, demoScene, devMarkTicks, placeBody } from './
 import { rideInputs, rideUntil } from './ride';
 import { foxOn, foxPerL, foxRideOf } from './fox-ride';
 import { blastsAtKnight, deathFireRideOf } from './death-fire';
+import { helperRideOf, helperRows, helperStrikesSeen } from './helper-ride';
 import { atRing } from './ring-reach';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -1904,6 +1905,29 @@ function deathFireRide(row: string, seed: number, seeds: number, most: number, h
 }
 
 /**
+ * THE HELPERS' PAGE RIDE (the mapper's row O665; helper-ride-page.mjs): a run of the real rules on `level`, a
+ * level whose fight calls helpers, not a first run, the knight kept alive (RunStart.keptAlive) and standing
+ * (death-fire.ts, standInputs), to the first step on which `enough` strikes of helpers were seen with their
+ * tell in the picture, the run's end, or `most` steps (0: `lengths` times the level's own length). The list
+ * read is this page's scene's own, the model the view draws from. What it gives: how the ride ended, its
+ * steps and tick, the strikes, the tells left unwarned, and the rows by body and card (helper-ride.ts, helperRows). A page's ride for
+ * a measure: nothing of it is the game's, and no picture is drawn.
+ */
+function helperRide(row: string, level: string, seed: number, most: number, lengths: number, enough: number): Record<string, unknown> {
+  const lv = level as ReturnType<typeof firstRideStart>['level'];
+  replayInputs = null;
+  run = createSim({ ...firstRideStart(), level: lv, firstRun: false, view: viewOf(width / height), keptAlive: true }, seed, capRow(row), buildModules());
+  scene.reset();
+  shown = run.state;
+  const steps = most > 0 ? most : lengths * run.ctx.ticks(run.data.level(lv).lengthS);
+  const model = (scene as unknown as { model: { list(state: State, alpha: number): readonly DrawItem[] } }).model;
+  const out = helperRideOf(run, { most: steps, enough, hz: settingNumber('sim_step_hz') }, (st, a) => model.list(st, a), (st, events) => scene.tick(st, events));
+  // A tell the picture held with neither a mark on the floor nor the wind-up: the fault of O665, counted for the script.
+  const unwarned = out.strikes.filter((s) => s.tell !== null && s.tell.listed && !s.tell.marked && !s.tell.wound).length;
+  return { level, seed, most: steps, enough, end: out.end, steps: out.steps, tick: out.tick, strikes: out.strikes.length, seen: helperStrikesSeen(out.strikes), unwarned, rows: helperRows(out.strikes) };
+}
+
+/**
  * The RED CONTROL of deathFireRide's stills: `under` false takes the Fireball's circle out of the list of the
  * shapes under the knight on this page alone (kinds.ts, SHAPES_UNDER_THE_KNIGHT; the list's own way back), so
  * the blast is listed over him as before the row stood there; true gives the list back whole.
@@ -2884,6 +2908,7 @@ const sceneDev = {
   aimRide,
   foxRide,
   deathFireRide,
+  helperRide,
   deathFireUnder,
   deathFireOn,
   foxTrailProof,
