@@ -209,6 +209,12 @@ export function madeUpOf(layout, notInPlan = false) {
  * whose one difference from another is one of these two draws the other's picture. The walk says of each still
  * what its file holds (`holds`) and, measured, which earlier still of its window and text size it equals byte
  * for byte (`sameAs`): the two together name a moment that shows nothing of its own.
+ * SINCE Dec 12, 2026 THE WALK BRINGS A LIST TO THE PLACE ITS FILE ASKS, by the wheel as a player's hand turns it
+ * (listAsksOf, placeAsked, bringLists, putBack below; the hand of a real page is tools/lib/game-page.mjs
+ * `wheelDoor`), keeps its still, and turns the list back. By a probe of that day on the tree of ceb5ff6b (STATED,
+ * no test holds it): opened at such a moment the page stands the list at its top in every window, the World Map
+ * apart, which keeps its own place. The focus stays the app's: a moment whose one difference is a focus still
+ * shows nothing of its own.
  */
 export const FILE_HOLDS = Object.freeze({ scroll: 'a list moved', focus: 'a focus' });
 export const SCROLL_KEYS = Object.freeze(['scroll', 'scroll_x']);
@@ -227,6 +233,114 @@ export function fileHoldsOf(layout) {
 /** What a layout file of the tree holds of FILE_HOLDS (a path from the repo's root). */
 export function fileHolds(file) {
   return fileHoldsOf(readJson(file));
+}
+
+/**
+ * The lists a layout moves, in the file's order: each element whose `scroll` or `scroll_x` is a figure other
+ * than nothing, by its name, the key and the figure as the file has it (the layout's own units: the page lays
+ * it by the window's scale, src/ui/compose.ts). One line a key: an element that holds both gives two.
+ * @param {{ elements?: unknown }} layout a layout file, read
+ * @returns {{ name: string, key: string, units: number }[]}
+ */
+export function listAsksOf(layout) {
+  const asks = [];
+  eachElement(layout?.elements, (element) => {
+    for (const key of SCROLL_KEYS) if (typeof element[key] === 'number' && element[key] !== 0) asks.push({ name: element.name, key, units: element[key] });
+  });
+  return asks;
+}
+
+/** The lists a layout file of the tree moves (a path from the repo's root). */
+export function listAsks(file) {
+  return listAsksOf(readJson(file));
+}
+
+/**
+ * How near its asked place a list must stand to be called there, in the canvas's pixels: a bound of this
+ * tool, no number of the game (the page keeps a place as a figure of 32 bits and gave 646.00003 for 646).
+ */
+export const PLACE_NEAR_PX = 1 / 100;
+
+/**
+ * Where a file's figure stands a list of the page, in the list's own pixels: the figure by the window's scale,
+ * never before the list's top and never past its end, as the page itself would lay it (src/ui/compose.ts: "the
+ * file's own place of the list, never past the list's end"). `end` where the file asks more than the list can
+ * move, so that the still shows the list's end and its line says so.
+ * @param {{ over: number }} list a list as the page names it (window.game.lists())
+ */
+export function placeAsked(list, units, scale) {
+  const asked = units * scale;
+  const want = Math.min(list.over, Math.max(0, asked));
+  return { want, end: asked > list.over };
+}
+
+/** Whether a list stands at a place, within PLACE_NEAR_PX. */
+const standsAt = (list, place) => list !== undefined && Math.abs(list.at - place) < PLACE_NEAR_PX;
+
+/**
+ * Bring the lists a file asks to their places through a door of the page: `lists()` names the page's lists as
+ * they stand (name, at, over, axis and the box), `turn(list, by)` turns the wheel over a list by so many of its
+ * own pixels. The lists are read anew before each turn, and a list that stands where the file asks gets none:
+ * windows of one map move together, and one turn brings them all. Gives, in the order asked:
+ * `brought` (a turn brought it: name, from, to, and `end` where the file asks more than it can move), `stood`
+ * (it stood there with no turn of its own), `absent` (the page names no such list: it is whole in its box, or
+ * the screen holds none), `missed` (a turn was made and the list does not stand there: name, the place asked and
+ * where it stands). Nothing here knows a browser.
+ * @param {{ lists(): Promise<{ name: string, at: number, over: number }[]>, turn(list: object, by: number): Promise<unknown> }} door
+ * @param {{ name: string, units: number }[]} asks listAsksOf's
+ * @param {number} scale the window's scale (the page's layout())
+ */
+export async function bringLists(door, asks, scale) {
+  const hand = { brought: [], stood: [], absent: [], missed: [] };
+  for (const ask of asks) {
+    const list = (await door.lists()).find((l) => l.name === ask.name);
+    if (list === undefined) { hand.absent.push(ask.name); continue; }
+    const { want, end } = placeAsked(list, ask.units, scale);
+    const line = { name: ask.name, from: list.at, to: want, ...(end ? { end: true } : {}) };
+    if (standsAt(list, want)) { hand.stood.push(line); continue; }
+    await door.turn(list, want - list.at);
+    const now = (await door.lists()).find((l) => l.name === ask.name);
+    if (standsAt(now, want)) hand.brought.push(line);
+    else hand.missed.push({ name: ask.name, to: want, at: now === undefined ? null : now.at, from: list.at });
+  }
+  return hand;
+}
+
+/**
+ * Turn back what bringLists turned, the last first, each list to where it stood (a list missed too: its turn
+ * may have moved it part of the way). Gives the names of the lists that do not stand where they stood: none,
+ * where the hand left nothing behind.
+ * @param {{ lists(): Promise<{ name: string, at: number }[]>, turn(list: object, by: number): Promise<unknown> }} door
+ * @param {{ brought: { name: string, from: number }[], missed: { name: string, from: number }[] }} hand bringLists'
+ */
+export async function putBack(door, hand) {
+  const turned = [...hand.brought, ...hand.missed].reverse();
+  for (const line of turned) {
+    const list = (await door.lists()).find((l) => l.name === line.name);
+    if (list !== undefined && !standsAt(list, line.from)) await door.turn(list, line.from - list.at);
+  }
+  const after = await door.lists();
+  return turned.filter((line) => !standsAt(after.find((l) => l.name === line.name), line.from)).map((line) => line.name);
+}
+
+/**
+ * What a still's line says of the walk's hand, from bringLists': `lists`, the lists that stood at their file's
+ * place under the picture (name, to, `end`); `listsAbsent`, the names the page did not give. Each only where
+ * there is one. (A list a turn did not bring has no line: the walk fails that still.)
+ */
+export function handLine(hand) {
+  const there = [...hand.brought, ...hand.stood].map(({ name, to, end }) => ({ name, to, ...(end ? { end: true } : {}) }));
+  return { ...(there.length ? { lists: there } : {}), ...(hand.absent.length ? { listsAbsent: [...hand.absent] } : {}) };
+}
+
+/**
+ * The stills of a walk by what the hand did: those with a list stood at its file's place, and those whose file
+ * moves a list the page does not name.
+ * @param {{ lists?: unknown[], listsAbsent?: unknown[] }[]} stills
+ */
+export function handCounts(stills) {
+  const count = (key) => stills.filter((s) => (s[key] ?? []).length > 0).length;
+  return { brought: count('lists'), absent: count('listsAbsent') };
 }
 
 /**

@@ -283,6 +283,43 @@ export async function turnBack(hand, turned) {
   if (now !== turned.first) throw new Error(`the list did not come back to where it stood: after ${turned.turns} turns up the picture is ${now.slice(0, 12)}, and it was ${turned.first.slice(0, 12)} before the list was turned`);
 }
 
+/**
+ * The door by which the walk's hand reaches the lists of a real page (tools/lib/walk-list.mjs, bringLists and
+ * putBack): `lists()` is the page's own word of its lists (window.game.lists(), src/app/list-boxes.ts: each by
+ * its name, its box in the canvas's pixels, how far it can move and has), `turn(list, by)` one turn of the wheel
+ * over the list's middle by so many of the list's own pixels, heard by the page as a player's wheel is (src/app/
+ * game.ts, onWheel: the list under the pointer), and two pictures of the page's clock awaited after it.
+ * THE WHEEL IS SENT WITH NO MOVE OF THE POINTER (the browser's own door, Input.dispatchMouseEvent of a
+ * mouseWheel at the place): a pointer laid over a list could light a control under it, in this still and in
+ * the ones after it. The place is the list's middle brought from the canvas's pixels to the page's by the
+ * canvas's own box (as tools/playproof.mjs `pagePoint` does); the turn is the list's pixels over the window's
+ * device scale, since the page takes a turn in the page's pixels and lays it by that scale. No number of the
+ * game is typed here. Gives null where the page has no such word of its lists: the hand then does nothing.
+ * @param {{ evaluate(f: unknown, given?: unknown): Promise<unknown> }} page
+ * @param {{ send(method: string, params: object): Promise<unknown> }} session the page's session (context.newCDPSession(page))
+ */
+export async function wheelDoor(page, session) {
+  const has = await page.evaluate(() => typeof window.game?.lists === 'function' && typeof window.game?.core?.window === 'function');
+  if (has !== true) return null;
+  return {
+    lists: () => page.evaluate(() => window.game.lists()),
+    turn: async (list, by) => {
+      const on = await page.evaluate(() => {
+        const box = document.querySelector('canvas').getBoundingClientRect();
+        const layout = window.showcase.layout();
+        return { left: box.left, top: box.top, perX: box.width / layout.widthPx, perY: box.height / layout.heightPx, deviceScale: window.game.core.window().deviceScale };
+      });
+      const sideways = list.axis === 'x';
+      await session.send('Input.dispatchMouseEvent', {
+        type: 'mouseWheel', pointerType: 'mouse',
+        x: on.left + (list.x + list.width / 2) * on.perX, y: on.top + (list.y + list.height / 2) * on.perY,
+        deltaX: sideways ? by / on.deviceScale : 0, deltaY: sideways ? 0 : by / on.deviceScale,
+      });
+      await page.evaluate(() => new Promise((drawn) => requestAnimationFrame(() => requestAnimationFrame(drawn))));
+    },
+  };
+}
+
 /** A still's record in words, where its list was turned: how far, in how many turns, and the picture it was before. */
 export const turnedWords = (r) => (typeof r.scroll === 'string' ? `; its list turned to its ${r.scroll} by ${r.turns} ${r.turns === 1 ? 'turn' : 'turns'} of the wheel at ${typeof r.wheelAt === 'string' ? r.wheelAt : 'the window\'s middle'} (the picture before the wheel: sha256 ${String(r.plainSha256).slice(0, 12)})` : '');
 
