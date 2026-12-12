@@ -722,6 +722,18 @@ const WHET = 'B340';
 const SLAB = 'B612';
 
 /**
+ * The entry sounds of the frame's bodies of the other lands (the keeper's row O3351, kin of O3332; the
+ * lead's bb97 (c) and bb98 of Dec 12, 2026; tests/sim/boss/frame-entry-key-sounds-every-land.test.ts): a
+ * prop or a move that its card's Entry line draws, said on the first tick of the key the data names under
+ * the cue's id (views.cueNumbers `entryKey`; the data's builder's a8b88a02, whose map of the keys is
+ * game-plan/sound/coverage.tsv). Where the sound is the beat of an attack besides, the data pairs it
+ * beside this moment and the looking says it (beats.ts): it is not said here. One name a row, each with
+ * the line of its card (game-plan/boss-cards). To undo a row: its name and its line in sayEntryKeys.
+ */
+/** The Giant Bog Drowned's `wet hook rasp` (LA3, B563), Entry key 1: game-plan/boss-cards/LA3-blighted-mire.md l.189, "entry, hook noses out". */
+const HOOK_RASP = 'B563';
+
+/**
  * The sounds of the entry keys of a body the frame plays itself, a giant's and the Breaker's
  * (game-plan/SOUND.md l.150: "A prop that a card's Entry line draws sounds at entry, with its key pose";
  * ENEMIES-bosses.md l.227: "each entry key is held `boss_entry_key_s`", one after another from the tick the
@@ -731,7 +743,7 @@ const SLAB = 'B612';
  * (role.ts). The bound and the landing: game-plan/sound/coverage.tsv, the map of the shared entry sound,
  * "gloamhound_bound at entry key" and "gloamhound_land at entry key" of the Giant Gloam Hound's line (the
  * keeper's row O3318). The first land's giants: row O3332. The Cutthroat's and the Blackthorn Knight's: the
- * lead's bb95. To undo: its line here.
+ * lead's bb95. The other lands': row O3351. To undo: its line here.
  */
 function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, from: Tick): void {
   if (entryKeyBegins(ctx, BOUND, tick, from)) sayMoment(ctx, body, BOUND);
@@ -741,6 +753,7 @@ function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, 
   if (entryKeyBegins(ctx, HOUND_LANDS, tick, from)) sayMoment(ctx, body, HOUND_LANDS);
   if (entryKeyBegins(ctx, WHET, tick, from)) sayMoment(ctx, body, WHET);
   if (entryKeyBegins(ctx, SLAB, tick, from)) sayMoment(ctx, body, SLAB);
+  if (entryKeyBegins(ctx, HOOK_RASP, tick, from)) sayMoment(ctx, body, HOOK_RASP);
 }
 
 // ---------------------------------------------------------------------------------------------------
