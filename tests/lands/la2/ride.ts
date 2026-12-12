@@ -433,12 +433,15 @@ export function startOf(level: LevelData): RunStart {
 /** The two riders of the land's rides: the bed's fighter and the bed's kiter. */
 export type LandRider = 'fighter' | 'kiter';
 
-/** One whole ride of the level at a place of the land's list, watched; by the fighter unless the kiter is named. */
-export function landRide(place: number, rider: LandRider = 'fighter'): LandRide {
+/**
+ * One whole ride of the level at a place of the land's list, watched; by the fighter unless the kiter is
+ * named; on the bed's first seed unless another is named (kiter-seeds.ts: the kiter's rides on more seeds).
+ */
+export function landRide(place: number, rider: LandRider = 'fighter', seed: number = SEED): LandRide {
   const level = levelAt(place);
   const cap = CAP_LENGTHS * ticksOf(level.lengthS);
-  const watcher = rider === 'kiter' ? new Watcher(new EveryTickRider(SEED)) : new Watcher();
-  const run = bedRun(`the ${rider} on ${level.id}, seed ${SEED}, a view of 1, watched`, SEED, watcher, { start: startOf(level), capSteps: cap });
+  const watcher = rider === 'kiter' ? new Watcher(new EveryTickRider(seed)) : new Watcher();
+  const run = bedRun(`the ${rider} on ${level.id}, seed ${seed}, a view of 1, watched`, seed, watcher, { start: startOf(level), capSteps: cap });
   return { level, run, seen: watcher.seen, cap };
 }
 
