@@ -33,6 +33,9 @@ import { trueWindow } from './true-window.mjs';
 
 // The check's own patience, in ms (no number of the game): each wait's far limit.
 const PATIENCE_MS = 240000;
+/** The bed's own road (no number of the game): how often Esc is tried for the Pause, and the wait after each try, in ms. */
+const BED_TRIES = 5;
+const BED_WAIT_MS = 20000;
 const RIDE = 'menu.title.ride';
 const PAUSE = 'pause';
 const BUILD = 'pause_build';
@@ -104,13 +107,21 @@ try {
       const l = g.lists().find((b) => b.name === list) ?? null;
       return { screen: g.screen().id, moment: g.screen().moment ?? null, at: l?.at ?? null, over: l?.over ?? null };
     }, LIST);
-    const paused = () => wait(([pause, build, list]) => window.game.screen().id === pause && window.game.screen().moment === build && window.game.lists().some((b) => b.name === list), [PAUSE, BUILD, LIST]);
-    // A page that paused itself (a window out of focus) stands on the Pause already: Esc there would ride on.
-    if (riding && (await read()).screen !== PAUSE) await page.keyboard.press('Escape');
-    const stood = riding && await paused();
+    const paused = (within) => page.waitForFunction(([pause, build, list]) => window.game.screen().id === pause && window.game.screen().moment === build && window.game.lists().some((b) => b.name === list), [PAUSE, BUILD, LIST], { timeout: within }).then(() => true, () => false);
+    // A page that paused itself (a window out of focus, a stall) stands on the Pause already: Esc there would ride
+    // on. The page may also pause itself between the reading and the key, and the key then rides on (MEASURED once,
+    // Dec 12, 2026, on the first window of a ride of this check after a whole page check: the bed was not reached;
+    // alone it was). So the key is pressed again where the Pause does not stand after it, a few times, each with
+    // its own short wait, and the bed's line says how many presses it took. The check's own road, no rule held by it.
+    let stood = false;
+    let escapes = 0;
+    for (let n = 0; riding && !stood && n < BED_TRIES; n += 1) {
+      if ((await read()).screen !== PAUSE) { await page.keyboard.press('Escape'); escapes += 1; }
+      stood = await paused(BED_WAIT_MS);
+    }
     const bed = stood ? await read() : null;
     say(bed !== null && rows === WEAPON_SLOTS + RELIC_SLOTS && bed.over > 0 && bed.at === 0,
-      `${name}: THE BED: the Pause stands at its Build tab with a full build of ${rows} rows, its list longer than its window and at its top: ${JSON.stringify(bed)}${stood ? '' : ` (NOT REACHED: the Title ${title ? 'stood' : 'did not stand'}, the ride ${riding ? 'began' : 'did not begin'})`}`);
+      `${name}: THE BED: the Pause stands at its Build tab with a full build of ${rows} rows, its list longer than its window and at its top: ${JSON.stringify(bed)} (Esc pressed ${escapes} time${escapes === 1 ? '' : 's'})${stood ? '' : ` (NOT REACHED: the Title ${title ? 'stood' : 'did not stand'}, the ride ${riding ? 'began' : 'did not begin'})`}`);
     if (bed === null || !(bed.over > 0)) { await context.close(); continue; }
 
     /** A key pressed until the list stands where `end` says, or a press moves it nothing: every place it stood, and the screens. */
