@@ -2,6 +2,28 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## B069 BUILT: the Giant Gargoyle Hound's snarl, once a Chain (Dec 12, 2026, 1:12 AM MT, clock read)
+
+Branch `agent/pipeline_builder-b069-chain` (the name was said to the lead by the prober at 1:01 AM; NOT pushed at this writing: the reads go to the prober first, the push on his line). Over ff727233 (O3296): the RED 012611c3, then this cure.
+
+THE RULING: the lead's pb83 (4), 12:29 AM: B069 is RULED once a Chain, at the first lane's tell (game-plan/ENEMIES-bosses.md l.638; game-plan/SOUND.md l.652 and l.1024); its pairing with every lane's tell is a fault of the data. The other half is the bosses' builder's (his sender beside B344 and B441; the red of the lands is floor reader 5's clause (D) of tests/lands/la1/pounce-tell-pants.test.ts, ced8ce36, NOT on this seat and NOT RUN here).
+
+THE RED (012611c3): tests/data/sound-triggers.test.ts, B069 laid in the table ONCE_A_CHAIN with the row 'pb83 (4)'; the premise takes the giant's own words too ("warning (tell) of G2"). 1 failed of 18 before the cure.
+
+THE CURE:
+- `pipeline/sound-triggers.where.tsv`, one hand row after B019's: `hand	B069	Giant Gargoyle Hound (LA1): hound_snarl	bossBeat	enemy_la1_giant_gargoyle_hound|B069`. A hand row replaces the cue's derived line, so `attackBeat enemy_la1_giant_gargoyle_hound|Pounce Chain|tell` is gone.
+- `tests/sound/gen/pairing-gen.ts`: one comment and the one row of B069 in BY_HAND beside B344's, on the YES of its owner (the core math's builder, 1:00 AM). tests/sound/pairing.json did NOT move by it.
+- the data made anew by `node pipeline/data.mjs`: src/data/sound-triggers.json, src/data/provenance/sound-triggers.json (the where file's line numbers below the new row move by one), src/data/MANIFEST.json. Data set sha256 begins f1dbf9ed. 2,183 lines as before.
+- `pipeline/README.md`, one sentence: B069 is said as ruled.
+
+MEASURED on this tree (one seat, sparse, no pictures): `node pipeline/data.mjs --check` exit 0; node tests 501 of 501 on the worktree (491 on the committed tree: the uncommitted edit of pipeline/tests/soundtriggers.test.mjs stays out); tsc --noEmit exit 0; vitest tests/data tests/sound: 175 files, 1,395 tests, 3 failed, all three known and none of this piece: tests/sound/pairing.test.ts 2 of 9 (B283 alone, the stack's) and tests/sound/owed.test.ts 1 of 133 (no sender yet). tests/data/sound-triggers.test.ts 18 of 18.
+
+NOT RUN: the whole list; tests/lands (not on this seat); the kit's checks. The stored rides are not answered here: the data set moves, so the MANIFEST is made anew at the landing.
+
+NOT RULED, NOT TOUCHED: seven other cues still hold a line `...|Pounce Chain|tell`, said at every lane: B115, B116, B208, B272, B414, B442, B564. Named to the lead as one point, held.
+
+UNDO: drop the one row of the where file and the row of BY_HAND, run `node pipeline/data.mjs`; or revert this commit and the red.
+
 ## O3296 BUILT: the entry key of six sounds, read from the map (Dec 12, 2026, 12:59 AM MT, clock read)
 
 Same branch, over the RED c91514fd (pushed on the prober's line at 12:42 AM, read back at origin, BEFORE the file of pipeline/lib was opened).

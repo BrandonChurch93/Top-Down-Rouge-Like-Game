@@ -351,6 +351,8 @@ const BY_HAND: Record<string, Pair[]> = {
   // card writes one sound for the Tell and the loop says its tell beat at every lane, so the simulation tells each by the cue,
   // once a Chain. The family's three pants (B441) on the five giants the plan's map names, in the map's order.
   B344: [pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B344'))],
+  // The Giant Gargoyle Hound's snarl of the same Tell: RULED once a Chain (the lead, pb83 (4); the data's hand row).
+  B069: [pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B069'))],
   B441: [
     pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B441')),
     pair('bossBeat', key('enemy_la2_giant_dire_wolf', 'B441')),

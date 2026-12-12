@@ -33,9 +33,9 @@
       "app.stablePick": 9,
       "app.taskDone": 1,
       "app.weaponRevealed": 1,
-      "attackBeat": 612,
+      "attackBeat": 611,
       "auraEnded": 1,
-      "bossBeat": 144,
+      "bossBeat": 145,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -1217,8 +1217,8 @@
     ],
     "B069": [
       {
-        "key": "enemy_la1_giant_gargoyle_hound|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la1_giant_gargoyle_hound|B069",
+        "trigger": "bossBeat"
       }
     ],
     "B070": [
