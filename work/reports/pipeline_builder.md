@@ -2,6 +2,23 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## RED O3351: eleven entry-key sounds of the bosses and giants of Lands 3, 5, 6, 7 and 8 (Dec 12, 2026, 6:50 AM MT, clock read)
+
+The keeper's row O3351 (owners: the bosses' builder and I; kin of O3332). The lead's bb97 (c) and bb98 to the bosses' builder (6:11 and 6:20 AM MT), which reached me through his mails of 6:14, 6:15 and 6:21 AM MT only: "each row is held to its own words in the plan. Where the plans row names a key of the entry, the sound is heard on the first step of that key and the DATA is cured"; and for the seven whose row names a tell or a strike: "cured like B219: the key added, the tells pairing kept". My half: the data's line and the key under the cue; his half: the sender (`sayEntryKeys`), over this head.
+
+Branch `agent/pipeline_builder-o3351-entry-keys`, over 41f2e014 (O3332). This commit: the failing tests alone, in two files of mine, and this section.
+
+THE ELEVEN, Land by Land:
+- IN THE PLACE of the line the data had (a key early): B696 (Giant Snow Stalker, LA5; its row names entry key 2; the line at the ring's locking goes), B353 (Gold-Seam Titan, LA8; the map names its key; the line at the body's setting down goes).
+- BESIDE the line the data had, which stays: B219 (Avalanche Ettin, LA5; its own row names the entry pose), and seven whose key the map names: B563, B122 (LA3), B246 (LA5), B275 (LA6), B414, B417, B420 (LA8).
+- THE KEY ALONE: B613 (Giant Blackthorn Knight, LA7): the lead's WORKING PICK, marked, for the first listening stop; its line stands already, the key is read from its own row's words; the plan's file is not touched.
+
+MEASURED on the worktree, each alone: tsc 0; the two files alone: 45 tests, 13 failed. `tests/data/sound-triggers.test.ts` 11 failed of 41, one a cue: the seven of the map at l.422 (no entry key in the view), B219 at l.435 (one line, not two), B696 at l.504 (its line is the ring's locking), B353 and B613 at l.488 (no entry key in the view). `tests/data/cue-entry-keys.test.ts` 2 failed of 4, at l.54 and l.63 (the eight of the map are not in the view); its two others pass: the map names every one of the eight, on one key. NOT RUN: anything else.
+
+ALSO, by the prober's word of 6:36 AM MT: on `agent/pipeline_builder-sound-gate-fade` (18dc5821, O3354, another line of mine, not under this one) `tests/sound/plan-budget.test.ts` is red, 1 of 7 at l.104: the two new names of that row are neither read by the budget nor named as waiting until the core math's builder lays his two rows over it; that head rides in no round and no join by itself until then. The whole of tests/data and tests/sound on it, run after the push: 178 files, 1,398 tests, that 1 failed.
+
+UNDO: `git revert` of this commit; nothing else reads the new rows of the two tests.
+
 ## O3332 and pb85 (2), the data's half BUILT: five giants' cues at their own entry key (Dec 12, 2026, 3:56 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-o3332-giant-entry`, over 38b6dba3: the RED 0ce5908f, then this cure. NOT pushed at this writing: the reads go to the prober first. No file of `pipeline/lib` was opened or changed: the cure is rows of the two where files, which the readers as they stand already take.
