@@ -12,6 +12,65 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a tree whose packs are of its sources.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## Dec 12, 2026, 12:51 PM MT: THE EIGHTH'S ROW (wsb209): each body told or not told on the rides stored anew, on main 02dfdff035c829feb1a1b9021385ca3a125d15e6
+
+The tree: main `02dfdff035c829feb1a1b9021385ca3a125d15e6` (tree `96936bf2063fac71f997e80711d4142ae7f3422b`), laid on my seat by K1's switch at 11:13:14 AM, status 0. Nothing built, no test set ridden, tsc NOT RUN, `npm test` NOT RUN, `npm run marks` NOT RUN on it. Chromium 156.0.8078.48.
+
+RUN 1, MEASURED: `node src/world/sheets/dev/acts.mjs --out out/work/sheets/acts-02dfdff0.json`, 11:15:48 to 11:32:53 AM, **EXIT 1**. All 23 stored rides (17 of `judged/`, 6 of `replays/`) were played whole by the rules, every checkpoint of each run the file's own (23 of 23); the red is the table's write alone (ENOENT at acts.mjs l.60). MY FAULT twice: the folder `out/work/sheets` did not stand and the tool makes none for its table; and I told K1 of a Vite cache the tool never wrote. The run is RED BY ITS EXIT CODE and is nowhere called green; its 283 lines of bodies stand in the log.
+
+The sum of those lines for Land 1 (rides holding the body in that form / of them with a tell / with a strike / bodies summed over the rides), MEASURED by awk on the log:
+
+| body, form | rides | with a tell | with a strike | bodies |
+|---|---|---|---|---|
+| battering_rammer, helper | 1 | 0 | 0 | 6 |
+| battering_rammer, regular | 2 | 2 | 2 | 1320 |
+| battlement_gargoyle, boss | 1 | 1 | 1 | 1 |
+| boar_raider, elite | 18 | 6 | 6 | 27 |
+| boar_raider, event | 18 | 2 | 0 | 1797 |
+| boar_raider, helper | 20 | 4 | 2 | 247 |
+| boar_raider, regular | 22 | 22 | 22 | 45874 |
+| brigand_crossbowman, elite | 1 | 0 | 0 | 1 |
+| brigand_crossbowman, regular | 12 | 12 | 12 | 2447 |
+| camp_looter, regular | 5 | 0 | 0 | 7 |
+| carrion_crow_swarm, event | 12 | 12 | 12 | 536 |
+| castellan_vane, boss | 1 | 1 | 1 | 1 |
+| gargoyle_hound, elite | 19 | 18 | 17 | 27 |
+| gargoyle_hound, event | 14 | 6 | 1 | 654 |
+| gargoyle_hound, helper | 5 | 5 | 5 | 53 |
+| gargoyle_hound, regular | 22 | 22 | 22 | 22944 |
+| giant_boar_raider, giant | 8 | 8 | 8 | 8 |
+| houndmaster, namedElite | 6 | 6 | 6 | 6 |
+| ironclad_captain, namedElite | 18 | 18 | 18 | 31 |
+| ogre_knight, elite | 1 | 1 | 1 | 1 |
+| ogre_knight, helper | 5 | 5 | 4 | 18 |
+| ogre_knight, regular | 7 | 7 | 7 | 922 |
+| powder_badger, boss | 7 | 7 | 7 | 7 |
+| rookery_gargoyle, helper | 1 | 1 | 0 | 3 |
+| rookery_gargoyle, regular | 1 | 1 | 1 | 839 |
+| siege_breaker_ogre, boss | 10 | 10 | 10 | 10 |
+| siege_sapper, regular | 7 | 7 | 0 | 808 |
+| skull_banner_warchief, boss | 5 | 5 | 5 | 5 |
+| skull_banner_warchief, part | 5 | 0 | 0 | 5 |
+| warhorn_herald, event | 5 | 5 | 5 | 70 |
+| warhorn_herald, regular | 2 | 2 | 2 | 1060 |
+
+NOT TOLD on any stored ride, MEASURED: Battering Rammer helper (one ride), Brigand Crossbowman elite (one ride), Camp Looter (five rides), the Warchief's part (five rides). Whether each of the four ought to tell is UNKNOWN to me: the rules are not mine.
+
+RUN 2, MEASURED: the rows of `src/world/sheets/dev/tells.mjs` typed one by one through `tell.mjs` with `--out out/work/sheets/tells-02dfdff0` (K1's leave: the tool's own folder `pipeline/art/proof` is tracked and not laid on my seat), each alone:
+
+| row | ride | exit | the tell | the sheet's tick |
+|---|---|---|---|---|
+| Boar Raider | la1-1 wide, seed 20261203 | 0 | "Hook, Swarmer", ticks 271 to 313 | 292 |
+| Gargoyle Hound | the same | 0 | "Cut-in, Pack Flanker", 3766 to 3810 | 3788 |
+| Gargoyle Hound elite | the same | 0 | "Crossing Pair, elite Pack Flanker", 24124 to 24175 | 24149 |
+| Boar Raider elite | la1-5 wide, seed 20261203 | **1** | none: "no Boar Raider elite said tell ... before the ride stopped at tick 22768" | none |
+| Ironclad Captain | la1-1 wide, seed 20261203 | 0 | "Heavy Cleave", 6826 to 6883 | 6822 and 6854 |
+| Ironclad Captain rally | the same | 0 | "Shield-Wall Rally", 6395 to 6449 | 6390 and 6422 |
+| Siege-Breaker Ogre | the same | 0 | "B1", 37914 to 37992 | 37818 and 37953 |
+| Boar Raider elite, an eighth row | la1-5 wide, seed 20261205 | 0 | "Raking Pair, elite Swarmer", 5856 to 5902 | 5879 |
+
+THE FINDING: `tells.mjs` l.14 names a ride on which the elite Boar Raider no longer tells since the rides were stored anew; its proof row is stale. The cure (the ride of l.14 to `judged/la1-5-none-seed-20261205-wide.json`, the comment of l.13, and the seven proofs made anew into `pipeline/art/proof`) is a head of mine over 02dfdff0, NOT DONE, on the lead's word. `tests/world/sheets/tools.test.ts` did not catch it: it holds that the rides named exist, not that the body tells on them. The seven sheets under `out/work/sheets/tells-02dfdff0` are working looks under the guard, not looked at by me, judged by no one.
+
 ## THE HEAD FOR O3229 BY wsb204 AND THE LEAD'S 4:10 AM: THE BODY TEST AT THE CUT, IN THE PACKER (4:31 AM to 5:57 AM MT Dec 12, written at minute 13,264)
 
 - WHAT IT IS: on `agent/world-sheets-danger`, over the floors' head 06a8cd3544a09d778e0160906d28587ebee6ee87: the bodies' builder's row for O3229 (867b058d7edbaa546b0a6af5b8f3024c19226ee6, 4 commits over main: the lead's term (d), checked by me in git), the knight's painter's line 28c062ff as it stands (54 commits; term (a): nothing of his written over) and then his one cure tip over it, 63a0866c10bfecb2cfc037076e59da8fc4a846d5 (the lead's word of 5:15 AM: term (a) reads 28c062ff or that one tip over it, no other), my failing test, my cure in the packer, and one pack of Land 1. The order is the lead's: the floors' head, this one over it, the giants' tip over this, each with its own pack.
