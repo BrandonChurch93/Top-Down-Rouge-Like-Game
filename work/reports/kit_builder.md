@@ -5,6 +5,39 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 167 BUILT: SIX LONG PLATES WITH A PLAIN RUN SHIP WITH A SHORT RUN OF 64 PX (the keeper's row O3095), CUT BY CODE, NOTHING GENERATED; THE PEAK FALLS FROM 296.5 TO 291.8 MB OF 300; A SEVENTH, THE BOSS'S NAME PLATE, TRIED AND TAKEN OUT AGAIN BECAUSE IT MOVED THE PAGE; EACH RIDES ONLY ON THE LEAD'S LOOK (written 5:46 PM MT by the clock, Dec 11, 2026; the whole run is not yet made when this is written: its figures go in the block of the hand-in, above this one)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WHOSE WORD. Named to the lead at 3:29 PM MT in one line before it was begun; his kt79 of 3:50 PM MT: "KIT 167 (O3095) AS YOU NAME IT: YES, by the bound of Dec 6 as it stands (one picture a commit, the failing test first, a sheet each, riding only where 0 px differ or I have looked). It is wanted". No picture was generated and no model called. The whole of it: `assets-src/ui-kit/RECIPE.md`, section KIT 167.
+
+THE LINE: over KIT 166's report (1f8d5725), on `agent/world-kit-lands`, no main merged; THE MAIN IT HOLDS IS 57b00891, as KIT 164, 165 and 166 do. A plate is four commits: the red (the test names it, the output under `assets-src/ui-kit/red/`), the cure, the pack alone (public/assets/ui), the sheet.
+
+| plate | whole | short | given back | red, cure, pack, sheet |
+|---|---|---|---|---|
+| header.plate | 1390 x 240 | 304 x 240 | 1,042,560 B | 94b372c87, 2140347f3, 2ed58b9cf, 2124405e1 |
+| banner.save | 1337 x 285 | 124 x 285 | 1,382,820 B | 99e374333, dfc0a353d, 254437e96, da8ffea7c |
+| button.small.iron (the rows button.small and button.small.iron) | 1115 x 192 | 256 x 192 | 659,712 B | 1d1ae42b1, 4a4dc7193, 89c7d9611, 328ff9289 |
+| button.gold | 842 x 300 | 244 x 300 | 717,600 B | e236425fe, df064ac60, 7d7d7c471, 96eb63b65 |
+| button.small.gold | 1146 x 172 as it shipped | 262 x 172 | 608,192 B | f6132c774, 976bac8ff, d4481c3d2, 666cf384c |
+| section.pill | 800 x 120 | 168 x 120 | 303,360 B | ec5a7d870, c31ac3439, d805589b8, 8f53167df |
+
+MEASURED: the pictures' ledger (`node src/app/doorways/picture-memory.mjs --check`, which ends "picture-ledger: FAIL" as before, the ledger's file being its keeper's) read peak 296.5 MB of 300 before and 291.8 after. The sha256 of each file and the px each sheet counted are in the recipe's table.
+
+NOT 0 PX DIFFER on any sheet (a run stretched from 64 px is not the run stretched from its painted length, px for px), so by the bound EACH RIDES ONLY ON THE LEAD'S LOOK. The script compared every px before it wrote each sheet. The largest difference on the six sheets, of 255: header.plate 23; banner.save 44; button.small.iron 63; button.gold 22; button.small.gold 48; section.pill 5. In the other moments counted (three to nine a plate, named in the recipe's table) 4 px differ by more than 64 levels, all of button.small.iron (2 in level_up/hand_held_card, 2 in teach_captions/teach_first_hand, the four windows together).
+
+THE FAULT I MADE AND FOUND: kit/plate.boss_name.png (9d8bd9ede, fc2592b89, cbbaf8aec put it in; e548e9e3e, 8cedc99dd, c75f08127 are the red, the cure and the pack that take it out; nothing rewritten). Its sheet showed its box and its name moved (up to 5,034 px by more than 24 levels in a window). Two causes, both said in the recipe: its standing row of the plan was planned anew at a smaller draw (147 px high became 106), and, held at 147, the helper's table still read its lit face 2 px further in on the short file. It ships as it shipped, byte for byte. No sheet of it is kept and it was never handed in.
+
+WHAT HOLDS IT NOW. (a) `tests/world/kit/ui_kit.short.test.ts`: a plate named for its plain run ships as high as the ledger holds it. (b) `tests/world/kit/lay_dump.mjs`, a tool: every item the composer lays on every layout in every window. MEASURED with it: the pack of 1f8d5725 against this head's: 6,073 pages, 488,672 items, 0 differ. STATED of (b): no test of npm test holds it, for the pack before is in no tree. `node pipeline/art/ui_kit.trim.mjs --check` does not see a box the pack itself moves, and said "whole" on the faulty pack: I had leaned on it for the first five, and (b) is the proof I owed them.
+
+FOR G3 (rule 24, his table): what `src/ui/part-edges.json` reads anew on the short files, beyond `size`, is listed in the recipe (banner.save loses `flat_ends`; button.small, button.small.iron, button.small.gold and section.pill a px in `face` or `face_rows`). The table is written by his helper alone at each cure.
+
+G3'S ROWS OF O3097, ANSWERED BY RULE 24 (4:43 and 4:49 PM MT). Q1 YES: 'v' goes into `CURED` of `tests/world/kit/ui_kit.lay.test.ts` by my commit at the join that lays his head (840d5067 or its child) under my line, after I have run that test on the joined tree; he names (v) as a known red that lands with my join. Q2 YES in kind: row (x) is held as (w) by the lead's ruling of Dec 6, 9:11 AM (a word that hangs no tail on the still by its middle, a tailed word by a tail's room). That is KIT 168, red first, after this hand-in; UNKNOWN today which cells hold; he builds nothing on (x) before I send him the cells.
+
+NOT DONE: the join of main (no word of the prober or the landing builder yet); KIT 168; the form of `in_word_box` (the app builder has not answered); the fog and the grounds stay as ruled.
+
+MEASURED BEFORE THE WHOLE RUN, on 46da153ec: `bash assets-src/ui-kit/join/checks.sh` 43 of 44 (the one: picture-ledger FAIL, known, the ledger's file is its keeper's); tsc exit 0, 0 lines; the quick list at each plate 12 files, 129 passed, 1 expected fail.
+
 ## KIT 166 HANDED IN: 080ea1c3, MEASURED ALONE; THE NOTE'S PLATE PAINTED AGAIN AT ITS WIDEST JUDGED DRAW WITH A SHORT RUN, ITS TAKE ON A FLAT GROUND AND CUT FREE BY CODE (O1401, the last of its three long plates); THE PEAK FALLS TO 296.5 MB OF 300; A WORKING LOOK, NOT APPROVED (written 3:25 PM MT by the clock, Dec 11, 2026); five commits over KIT 165's report (dfd70620), no main merged; THE MAIN IT HOLDS IS 57b00891 (today's main by the lead's kt78: c8fa7029)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
