@@ -37,6 +37,14 @@ export type { Piece } from './kit-register';
 /**
  * `clip`: a word or a mark that is kept in a window that cuts (a list, a pane) and reaches past it carries the
  * part of itself inside the window; the painter draws no more of it than that. An item whole in sight has none.
+ * `hid` on a part of the kit that a window cuts: its own words that the window leaves WHOLLY out of sight, as
+ * they were laid, carried with the part (row O3220 of work/OWED.md). Such a word is dropped from the list (`cut`)
+ * and never drawn; but a rule that reads a plate by the words it carries (src/ui/seat.ts `seatTall`: a plate
+ * grown for a further line under its word; src/ui/strip-words.ts `capsOnPlates`: two words alone on a button
+ * are one block) read a cut plate as another plate than the same one whole in sight, and the seat and the words
+ * leapt as the window crossed a line. A word is a part's own where the part is the last thing drawn before it
+ * that holds its middle, as the seat reads a word's plate. A part whole in sight, and one whose words are all
+ * in sight, has none.
  */
 /**
  * An icon that stands beside words (research/round7/compose/SCHEMA.md l.122 to l.124, l.136; compose.py l.1373 to
@@ -160,7 +168,7 @@ export interface Highlit { words: readonly string[]; color: Paint }
 export interface Line { from: { x: number; y: number }; to: { x: number; y: number }; cap: 'butt' | 'round'; dash?: readonly number[] }
 
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; ends?: SoftEnds; line?: Line }
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; ends?: SoftEnds; line?: Line; hid?: Item[] }
   | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** How many pixels to the right the painter moves a word and the icon beside it, as one group, so that their ink has its middle at the middle of `rect` (src/ui/strip-words.ts `besideInk`). */ across?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; /** How many pixels higher than the middle of `rect` the painter stands the picture beside a one-line word that is not set by its capitals, so that the picture's middle is on the middle of the word's capitals (src/ui/strip-words.ts `besideRows`). */ iconRise?: number; fade?: Fade; ends?: SoftEnds; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
@@ -1169,6 +1177,7 @@ function carry(item: Item, dx: number, dy: number): void {
   if (item.clip !== undefined) item.clip = moved(item.clip);
   if (item.about !== undefined) item.about = moved(item.about);
   if (item.kind === 'text') return;
+  if (item.hid !== undefined) for (const word of item.hid) carry(word, dx, dy);
   if (item.line !== undefined) item.line = { ...item.line, from: moved(item.line.from), to: moved(item.line.to) };
   if (item.well !== undefined) item.well = { ...item.well, rect: moved(item.well.rect) };
   if (item.glow !== undefined) item.glow = { ...item.glow, centre: moved(item.glow.centre), ...(item.glow.hold === undefined ? {} : { hold: { ...item.glow.hold, centre: moved(item.glow.hold.centre) } }) };
@@ -1230,13 +1239,27 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
   // the two lengths in the two places below that ask this.
   const lost = (r: Rect, top: number, bottom: number, left: number, right: number): boolean => r.height - (bottom - top) > HAIR || r.width - (right - left) > HAIR;
   const kept: Item[] = [];
+  // THE WORDS OF A CUT PART THAT THE WINDOW HIDES (`hid`, row O3220): every thing of the window that is no word, in the order drawn, each with its box as it
+  // came; a word that is dropped whole is told to the last of them that holds its middle, where that is a part of the kit that stays.
+  const things: { item: Item; rect: Rect }[] = [];
+  const hidden = (word: Item): void => {
+    if (word.kind !== 'text') return;
+    const [midX, midY] = [word.rect.x + word.rect.width / 2, word.rect.y + word.rect.height / 2];
+    for (let i = things.length - 1; i >= 0; i -= 1) {
+      const { item: on, rect } = things[i]!;
+      if (!(midX >= rect.x && midX <= rect.x + rect.width && midY >= rect.y && midY <= rect.y + rect.height)) continue;
+      if (on.kind === 'rect' && on.piece !== undefined && kept.includes(on)) on.hid = [...(on.hid ?? []), word];
+      return;
+    }
+  };
   for (const item of items.splice(from)) {
     const r = item.rect;
+    if (item.kind !== 'text') things.push({ item, rect: r });
     const top = y ? Math.max(r.y, box.y) : r.y;
     const bottom = y ? Math.min(r.y + r.height, box.y + box.height) : r.y + r.height;
     const left = x ? Math.max(r.x, box.x) : r.x;
     const right = x ? Math.min(r.x + r.width, box.x + box.width) : r.x + r.width;
-    if (bottom <= top || right <= left) continue;
+    if (bottom <= top || right <= left) { hidden(item); continue; }
     // A plain plate with no edge of its own is the same picture cut or shrunk: it is cut to the window. One with a
     // border or rounded corners is not (shrunk, its border is drawn along the cut and half across it, and the
     // plate looks closed where it is only cut: work/OWED.md O876): it keeps its box and carries the part in sight
@@ -1278,7 +1301,7 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
     // the part in sight goes with it, inside any window that cut it before.
     if (lost(r, top, bottom, left, right)) {
       const seen = sight(item.clip ?? r, box, y, x);
-      if (seen === null) continue;
+      if (seen === null) { hidden(item); continue; }
       item.clip = seen;
     }
     kept.push(item);

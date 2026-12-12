@@ -2750,6 +2750,8 @@ export class ScreenPainter {
       if (one.icon === undefined) lines.push(one.rect);
       else if (word === null && this.seatFor(one.icon)) word = one.rect;
     }
+    // The lines a list's window leaves wholly out of sight are the plate's lines still (src/ui/compose.ts `hid`): the seat of a plate so cut is that of the plate whole in sight.
+    if (plate.kind === 'rect' && plate.hid !== undefined) for (const one of plate.hid) if (one.kind === 'text' && one.icon === undefined) lines.push(one.rect);
     const tall = word === null ? plate.rect.height : seatTall(plate.rect, word, lines);
     this.talls.set(plate, tall);
     return tall;
@@ -2790,15 +2792,22 @@ export class ScreenPainter {
     const from = on.laid.from;
     const stack: Stack = { lead: 0, lean: 0, letters: false, middle: 0, from, clear: Number.POSITIVE_INFINITY, texts: new Map<Item, Text>() };
     const lines: (Item & { kind: 'text' })[] = [];
-    items.forEach((one, i) => {
-      if (one.kind !== 'text' || (one.icon !== undefined && !this.seatFor(one.icon)) || this.seatUnder(one, items, i)?.plate !== on.plate) return;
+    const take = (one: Item & { kind: 'text' }): void => {
       const text = this.word({ ...one, rect: { ...one.rect, x: from, width: Math.max(0, one.rect.x + one.rect.width - from) } }, true);
       stack.texts.set(one, text);
       lines.push(one);
       // THE LINES OF A PLATE STAND IN ONE ROOM (`roomAfter`): it ends at what is painted on the face in the rows of any of them.
       const rows = this.rowsAfter(one, text);
       stack.clear = Math.min(stack.clear, on.clearTo?.(rows.top, rows.foot) ?? Number.POSITIVE_INFINITY);
+    };
+    items.forEach((one, i) => {
+      if (one.kind !== 'text' || (one.icon !== undefined && !this.seatFor(one.icon)) || this.seatUnder(one, items, i)?.plate !== on.plate) return;
+      take(one);
     });
+    // THE LINES A LIST'S WINDOW LEAVES WHOLLY OUT OF SIGHT ARE THE PLATE'S LINES STILL (src/ui/compose.ts `hid`; row O3220): they end the room and lead as they do in
+    // sight, so the word does not leap as the window crosses the line under it. They are measured and never drawn.
+    const hid = on.plate.kind === 'rect' ? (on.plate.hid ?? []).filter((one): one is Item & { kind: 'text' } => one.kind === 'text' && one.icon === undefined) : [];
+    for (const one of hid) take(one);
     this.wordRoom(on, stack, lines);
     // A LINE THE PLATE'S ROOM DOES NOT HOLD LEADS NO OTHER (row O3220): where the room ends before the face's end (a rivet, the word's own rows), the lines it holds are
     // set in its middle and go together; one it does not hold fills its own room (a line made smaller by it) and would push them to the room's end. Where it holds none
@@ -2815,6 +2824,7 @@ export class ScreenPainter {
     };
     leads(true);
     if (stack.lead === 0) leads(false);
+    for (const one of hid) { stack.texts.get(one)?.destroy(); stack.texts.delete(one); }
     this.stacks.set(on.plate, stack);
     return stack;
   }
