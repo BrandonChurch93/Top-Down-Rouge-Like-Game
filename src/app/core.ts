@@ -108,6 +108,9 @@ import type { SaveScope, SaveScopeView } from '../ui/save-status-row';
 import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT } from './fault-no-ride';
 import { ABANDONED } from '../ui/binders/main_menu';
+import type { MainView } from '../ui/binders/main_menu';
+import { NO_REST, held as tipHeld, restKey, restPress } from './lock-tip';
+import type { RestBy, Rested } from './lock-tip';
 import { CANCEL as RESUME_CANCEL, UNREADABLE, screens as RESUME_SCREENS } from '../ui/binders/resume_panel';
 import { CANCEL as DELETE_CANCEL, screens as DELETE_SCREENS } from '../ui/binders/delete_save';
 import type { SavedRun } from '../ui/binders/fixtures/account';
@@ -431,6 +434,16 @@ export interface Core {
    */
   handFocus(control: { id: string; name: string } | null): void;
   /**
+   * WHERE A REST STANDS ON A MENU (the keeper's rows O3256 and O3232; game-plan/LEAD-RULINGS.md l.330, LR243 (3):
+   * "With a mouse it also shows on hover; with a controller, on focus"; the lead's ruling fr7r6 (c): "the tip opens
+   * on focus and closes when the focus leaves"): the page tells the control its mouse rests on, the taker of the
+   * keys' and the controller's words the control the focus came onto (src/app/inputs/intents.ts); null for none.
+   * On Main a rest come onto a locked door opens its lock tip, and a rest gone from it puts the tip away
+   * (src/app/lock-tip.ts, with its picks); on every other screen nothing. It presses no control of the player's:
+   * true where the screen changed.
+   */
+  restOn(control: string | null, by: RestBy): boolean;
+  /**
    * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS (`RunFacts.promptCaps`): the page tells the device whose caps
    * are drawn and the control its ring stands on; null for none (a finger). Kept while the prompt stands and
    * dropped with it, whatever is told. It presses nothing.
@@ -634,6 +647,8 @@ const RIDES_ON: readonly string[] = ['run.pause.resume', 'run.pause.restart', 'r
 const BOSS_ON_HAND: readonly string[] = ['warning', 'fight'];
 /** The id the way back is pressed by: the Back arrow of a screen (src/ui/compose.ts gives an icon box its name), Escape and the controller's B. */
 export const BACK = 'back';
+/** Main, as the road names it (src/app/roads.ts). */
+const MAIN = 'main_menu';
 /** The gear of the Title and of Main, and the screen it opens. */
 export const SETTINGS = 'settings';
 /** A tab of the Settings' rail by its text key, and the moment of its group: `group_<name>`, or `group_<name>_<kind of device>`. */
@@ -708,6 +723,8 @@ export function createCore(options: CoreOptions): Core {
   let trail: Stop[] = [];
   /** The view of the screen showing, as its reducer left it (src/ui/road.ts); undefined where the road holds none yet. */
   let menuView: unknown = undefined;
+  /** Main's rests as told (`restOn`; src/app/lock-tip.ts): the rest last told and the door whose tip stands by a rest alone. */
+  let tipRests: Rested = NO_REST;
   /**
    * The account the screens read where no save is given (a test, the capture's page): kept in memory and gone
    * with the page; no ride is settled into it, so its wallet holds what a test gave it.
@@ -1786,7 +1803,15 @@ export function createCore(options: CoreOptions): Core {
   function openSettings(): Taken {
     const first = settingsMoment(SETTINGS_FIRST);
     if (first === null) return 'none';
-    trail.push({ at: { ...menu }, view: menuView });
+    // MAIN IS LEFT BY ITS GEAR WITH ITS LOCK TIP SHUT (the keeper's row O3181; game-plan/SCREENS-menus.md l.587: a
+    // lock `tooltip` "closes on the next tap or by Back, Escape or B"; floor reader 3's
+    // tests/app/lock-tip-closes-on-settings.test.ts): the gear is no control of Main's reducer, so the view was
+    // kept as it stood, the tip in it, and stood again after the Settings; a first Back then only shut it.
+    // PICK (LR385: the receipt "stays until the player leaves Main"; PACKS.md l.170; no line counts the
+    // Settings as leaving Main): the tip alone is shut, the receipt and the packs' notice stand on the return.
+    // To undo: `menuView` on this line again.
+    const left = menu.id === MAIN && menuView !== undefined && (menuView as MainView).tip !== null ? { ...(menuView as MainView), tip: null } : menuView;
+    trail.push({ at: { ...menu }, view: left });
     menu = at(SETTINGS, first);
     menuView = undefined;
     return 'screen';
@@ -2829,6 +2854,9 @@ export function createCore(options: CoreOptions): Core {
     if (road === undefined) return control === BACK ? back() : 'none';
     sync();
     const view = menuView ?? seen(menu.id, road, undefined);
+    // A press on the locked door of Main whose tip stands by a rest alone keeps the tip (src/app/lock-tip.ts, the
+    // first PICK): the press is taken, the tip stands as one a press opened, and Main's reducer is not asked.
+    if (menu.id === MAIN && tipHeld(view as MainView, tipRests, control)) { tipRests = { ...tipRests, door: null }; return 'screen'; }
     const step = road.press(view, control, where(menu.id));
     if (step !== null) return take(road, step, view);
     // Back on a prompt is pressed as its CANCEL (`PROMPT_CANCEL`); where the prompt has none standing (the
@@ -3200,6 +3228,19 @@ export function createCore(options: CoreOptions): Core {
     const overlay = sim === null ? null : sim.state.run.overlay;
     const open = ui.handOpen ?? null;
     return overlay !== null && overlay.kind === 'hand' && open !== null && position >= overlay.cards.length ? open : position;
+  }
+  /** `Core.restOn`: Main alone answers a rest, by the presses its own reducer takes (src/app/lock-tip.ts). */
+  function restOn(control: string | null, by: RestBy): boolean {
+    const road = roads[MAIN];
+    if ((sim !== null && !aside) || menu.id !== MAIN || road === undefined) { tipRests = NO_REST; return false; }
+    if (tipRests.at === restKey(control, by)) return false;
+    sync();
+    const view = (menuView ?? seen(MAIN, road, undefined)) as MainView;
+    const asked = restPress(view, tipRests, control, by, BACK);
+    tipRests = asked.mem;
+    if (asked.press === null) return false;
+    const step = road.press(view, asked.press, where(MAIN));
+    return step !== null && take(road, step, view) === 'screen';
   }
   /**
    * PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, "wherever a card or a tool has the focus",
@@ -3806,6 +3847,7 @@ export function createCore(options: CoreOptions): Core {
     handRested,
     handLift,
     handFocus,
+    restOn,
     promptCaps,
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback || halted) return;

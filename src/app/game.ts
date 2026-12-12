@@ -2049,7 +2049,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // drag of a list, no hold of the mouse, no waiting stick begins by it.
     // PICK (LR500 (3) names no device): the mouse's click counts as the finger's tap; the left button only.
     // To undo: `!byMouse` in the condition.
-    if (noticeOpen() && (!byMouse || e.button === MOUSE_LEFT)) { core.act(BACK); e.preventDefault(); return; }
+    // NOT WHILE THE FORM WITH THE NOTICE IS STILL ON ITS WAY (`stale`; the keeper's row O3256; floor reader 3's
+    // tests/app/main-lock-tip-hover-check.mjs, clause 2, MEASURED red on the built page, Dec 11, 2026): the mouse
+    // come onto a locked door opens its notice (`tellMouseRest`), the form is asked for, and until it has come
+    // the page tells no control; the click of that same mouse on that door was then "under no control" and shut
+    // the notice it had come to read, before it was ever drawn. A screen not yet laid takes no press, as on
+    // every other screen (`layScreen`: "nothing of it can be pressed"). To undo: `!stale` out of the condition.
+    if (!stale && noticeOpen() && (!byMouse || e.button === MOUSE_LEFT)) { core.act(BACK); e.preventDefault(); return; }
     if (list !== null) {
       // A second finger on a list drags nothing (row O1523); the mouse presses as it did.
       if (!byMouse && secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) { e.preventDefault(); return; }
@@ -2103,8 +2109,34 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const groove = grooveOf(slide.id);
     if (groove !== null) core.act(slide.id, travelOf(groove, x - slide.caught));
   };
+  /**
+   * WHERE THE MOUSE RESTS, TOLD TO THE CORE (the keeper's row O3256; game-plan/LEAD-RULINGS.md l.330, LR243 (3):
+   * "With a mouse it also shows on hover"; floor reader 3's tests/app/main-lock-tip-hover-check.mjs): the control
+   * under the mouse's pointer, of the controls as last laid (as `tellHandFocus` reads them), at each move of the
+   * mouse and as it leaves the window; none while it is off every control or gone. What a rest does is the
+   * core's (`Core.restOn`: Main's lock tip, nothing on any other screen, and nothing where the rest has not
+   * changed). A finger has no rest of this kind: its tap is its word.
+   * WHILE THE SCREEN THAT STANDS IS NOT LAID (its file still on its way, a frame that fades: `stale`), NOTHING IS
+   * TOLD: the controls are none then, and "off every control" would be told of a mouse that has not left its
+   * door; the tip its rest had just opened (a form of Main whose file is asked for at that moment) was put away
+   * at the next move and opened at the one after, turn about (MEASURED on the built page, Dec 11, 2026).
+   */
+  function tellMouseRest(): void {
+    if (composed === null || stale || core.halted() || core.fading() !== null) return;
+    let on: string | null = null;
+    if (mouse.at !== null && !mouse.out) {
+      const p = mouse.at;
+      const list = controlsNow();
+      // The inner control wins where two lie over each other, as under a press (`controlAt`).
+      for (let i = list.length - 1; i >= 0 && on === null; i--) {
+        const c = list[i]!;
+        if (c.enabled && !c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) on = c.id;
+      }
+    }
+    core.restOn(on, 'mouse');
+  }
   const onPointerMove = caught((e: PointerEvent): void => {
-    if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; fingerLast = false; }
+    if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; fingerLast = false; tellMouseRest(); }
     if (rest === e.pointerId) {
       // PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, names the rest and the lift, and no finger
       // that slides): a finger that leaves its landing, by the stick's dead zone as a tap in a list is told,
@@ -2154,7 +2186,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     steerFromTouch();
   });
   /** The mouse's pointer left the window: it tells no facing side until it is back (R101: "the pointer gone"). */
-  const onPointerLeave = caught((e: PointerEvent): void => { if (e.pointerType === 'mouse') mouse.out = true; });
+  const onPointerLeave = caught((e: PointerEvent): void => { if (e.pointerType === 'mouse') { mouse.out = true; tellMouseRest(); } });
   const onWheel = caught((e: WheelEvent): void => {
     // The wheel's rest (`wheelRest`): every turn is told, over a list or not; a turn refused moves nothing.
     const rested = wheelRest === null || wheelRest.turned(e.timeStamp);

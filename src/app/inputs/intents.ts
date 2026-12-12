@@ -889,7 +889,17 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
           return 'screen';
         }
       }
-      return focus.move(screen, controls, intent.step) ? 'screen' : 'none';
+      // THE CORE IS TOLD WHERE THE FOCUS CAME TO REST (the keeper's rows O3232 and O3256; the lead's ruling fr7r6
+      // (c) of Dec 11, 2026, 6:05 PM MT: "the ring of the keys is read as the controllers ... the tip opens on
+      // focus and closes when the focus leaves"; LR243 (3); floor reader 7's
+      // tests/app/main-lock-tip-opens-on-focus.test.ts and main-lock-tip-leaves-with-the-focus.test.ts): the ring
+      // moved and no word went to the core, so a locked door of Main in focus showed no condition and a tip
+      // stayed beside a door the ring had left. What a rest does is the core's (`Core.restOn`: Main's lock tip,
+      // and nothing on any other screen). Told on the moves of this last line alone: the steps the screens above
+      // take in their own ways (the maps, the rails, the lists) are theirs. To undo: `moved` straight to its answer.
+      const moved = focus.move(screen, controls, intent.step);
+      if (moved) core.restOn(focus.peek(screen, controls), 'focus');
+      return moved ? 'screen' : 'none';
     }
     case 'quick': return HAND.includes(screen.id) ? core.act(`card:${intent.position}`) : 'none';
     case 'reroll':
