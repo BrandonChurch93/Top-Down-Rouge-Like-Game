@@ -78,7 +78,11 @@ describe('the Armoury: an entry not yet met answers (O3267)', () => {
 });
 
 describe('the Armoury: the detail of an entry not yet met is its dark form (O3267)', () => {
-  it('each is shown on every file of its moment; its tile is the chosen one and a silhouette still, with the glow the file\'s chosen tile wears', () => {
+  // SEEN on a still of the first form of the cure (the well of the locked kept, the glow alone taken): no tile of
+  // the list was marked, since a layout's `effect` is painted by no one; the gold rim of the chosen well is what
+  // says which entry the detail shows. LR487 point 30 with LR514's note: what marks a tile is drawn on a locked
+  // tile as on any tile; the silhouette and the padlock stay.
+  it('each is shown on every file of its moment; its tile is a silhouette under its padlock still, in the well of the chosen tile, with its glow', () => {
     for (const id of DARK) for (const file of filesOf(id)) {
       const sample = tilesOf(file.elements).find((t) => t.id === chosenIn(file.elements))!.tile as LayoutElement & { effect?: string };
       const dark = tilesOf(file.elements).find((t) => isDark(t.tile))!.tile;
@@ -88,8 +92,14 @@ describe('the Armoury: the detail of an entry not yet met is its dark form (O326
       const tile = tilesOf(elements).find((t) => t.id === id)!.tile as LayoutElement & { effect?: string };
       expect(tile.name, at(id, file)).toBe(`tile not met ${id}`);
       expect(isDark(tile), at(id, file)).toBe(true);
-      expect(tile.part, at(id, file)).toBe(dark.part);
+      expect(tile.part, at(id, file)).toBe(sample.part);
+      expect(tile.part, at(id, file)).not.toBe(dark.part);
       expect(tile.effect, at(id, file)).toBe(sample.effect);
+      const [picture, darkPicture] = [tile.children!.find((k) => k.picture !== undefined)! as LayoutElement & { darken?: number }, dark.children!.find((k) => k.picture !== undefined)! as LayoutElement & { darken?: number }];
+      expect(picture.darken, at(id, file)).toBe(darkPicture.darken);
+      // One tile alone wears the chosen well, and every other tile not met keeps the well of the locked.
+      expect(tilesOf(elements).filter((t) => t.tile.part === sample.part).map((t) => t.id), at(id, file)).toEqual([id]);
+      expect(tilesOf(elements).filter((t) => isDark(t.tile) && t.id !== id && t.tile.part !== dark.part).map((t) => t.id), at(id, file)).toEqual([]);
       expect(tilesOf(elements).filter((t) => (t.tile as LayoutElement & { effect?: string }).effect !== undefined).map((t) => t.id), at(id, file)).toEqual([id]);
     }
   });
