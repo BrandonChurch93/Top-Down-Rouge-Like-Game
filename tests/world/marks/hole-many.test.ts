@@ -25,6 +25,8 @@
 //   side: "The part of a shape with no dent on one side of a line: where `nx * x + ny * y` is at most `c`
 //   (`keep` 1) or at least `c` (`keep` -1)." minus: "A shape with no dent less the one inside these lines:
 //   shapes with no dent that touch and do not lie over one another."
+//   allOf: "Several that cut, as one: it meets what any of them meets, and takes what each takes, in their
+//   order." "The shorter way of the first of them, where it has one: what it gives is cut by the others."
 //   holeOf: "The hole of an item, or null where it has none that cuts: no word, a hole with no length or no
 //   width ..., or numbers that are no numbers". Hole: "its middle, the way of its length, half its length and
 //   half its width"; the contract's hole: `size` half its width, `size2` half its length, `angle` its way.
@@ -34,7 +36,7 @@
 // the square asked, and LEAST, an area under which a piece is nothing; the place, the sizes and the turn of
 // the triangle and the box of row 2 (AT), and HAIR, the digits a sum of areas is held to.
 import { describe, expect, it } from 'vitest';
-import { area, boxHole, cutParts, holeOf, keepOf, lessOf, minus, partIn, side, type Cutter, type Poly } from '../../../src/world/marks/hole';
+import { allOf, area, boxHole, cutParts, holeOf, keepOf, lessOf, minus, partIn, side, type Cutter, type Poly } from '../../../src/world/marks/hole';
 import type { Lay } from '../../../src/world/marks/shapes';
 import type { WorldItem } from '../../../src/contracts/world';
 
@@ -514,5 +516,42 @@ describe('row 7 of the sweep of hole.ts: a line through the corners of a shape, 
     // Nothing beyond at all: the line along the square's own side leaves a side, no shape.
     expect(minus(SQUARE, [leftOf(1)], 0)).toEqual([]);
     expect(minus(SQUARE, [leftOf(2)], 0)).toEqual([]);
+  });
+});
+
+describe('row 8 of the sweep of hole.ts: several that cut, as one', () => {
+  /** A cutter of the test's own: it takes everything by `parts`, and by its shorter way gives the square whole (none where the radius is nothing). */
+  const greedy: Cutter = {
+    meets: () => true,
+    parts: () => [],
+    slices: (_x, _y, r) => (r > 0 ? [SQUARE.slice()] : null),
+  };
+  const strip = lessOf([leftOf(0.25)]);
+
+  it('none that cut meet nothing and leave the shape as it came', () => {
+    const none = allOf([]);
+    expect(none.meets(SQUARE, LEAST)).toBe(false);
+    expect(none.parts(SQUARE, LEAST)).toEqual([SQUARE]);
+    expect(none.slices).toBeUndefined();
+  });
+
+  it('one that cuts answers as itself', () => {
+    const one = allOf([strip]);
+    expect(one.meets(SQUARE, LEAST)).toBe(true);
+    expect(one.parts(SQUARE, LEAST)).toEqual([[0.25, 0, 1, 0, 1, 1, 0.25, 1]]);
+    expect(one.slices).toBeUndefined();
+  });
+
+  it('what the shorter way of the first gives is cut by the others, and not by the first again', () => {
+    const both = allOf([greedy, strip]);
+    expect(both.slices!(0, 0, 1, 0, 0, 1, 0.01, LEAST)).toEqual([[0.25, 0, 1, 0, 1, 1, 0.25, 1]]);
+    expect(both.slices!(0, 0, 0, 0, 0, 1, 0.01, LEAST)).toBeNull();
+    // By `parts` the first takes everything, and nothing is left for the second.
+    expect(both.parts(SQUARE, LEAST)).toEqual([]);
+  });
+
+  it('there is no shorter way where the first has none, though a later one has', () => {
+    expect(allOf([strip, greedy]).slices).toBeUndefined();
+    expect(allOf([greedy, strip]).slices).toBeDefined();
   });
 });
