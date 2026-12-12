@@ -1,5 +1,33 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 2:54 PM MT, Dec 12: picks 1441 to 1446; pick 1440 taken back; seven lots in; rev 314 still in build
+
+PICK 1440 TAKEN BACK (2:39 PM MT, one HIGH line to the lead): floor reader 3 read the table, the code and the plan on 02dfdff035c829feb1a1b9021385ca3a125d15e6 and found the figure to be the data's and the plan's (`src/data/tables.json` row up_mount_speed; `src/ui/binders/upgrades.ts` l.47 to l.51; `game-plan/BALANCE.md` l.107, l.113; STATED by him, not read by me). No fault, no row numbered. My fault: I mailed the lead a candidate before its read was back. From now a candidate of the first ten minutes goes to him after its read, unless a reader has measured the fault itself.
+
+PICKS of the keeper since 2:39 PM MT (RULE 24 (1); each lot by HIGH mail with its file attached):
+- 1441, the sample mapper: LOT AFE, fifteen owner mails of 2:28 PM to 2:35 PM MT: the new wait cell a row, the rows asked new, and whether the two expected fails under O2779 are rows O2778 and O2816. Plan line: the OWED order, "every thing an owner says is not done or stands in ... one line each". Reason: the answers set columns in rev 315 and a second pen writes the cells while I build rev 314.
+- 1442, floor reader 5: LOT AFF, the 21 rows of class C and the 4 of class Bx of floor reader 8's LOT ACY: lendable as cure lots or not. Plan line: the lead's pm288, "one head over main a row, the failing test first, inside the lent files alone". IN at 2:51 PM MT.
+- 1443, floor reader 8: LOT AFG, the 18 rows of class Bo and the 11 of class D of his LOT ACY: what is left, and the new cell. IN at 2:50 PM MT.
+- 1444, floor reader 6: LOT AFH, the 90 plain test files of LOT ACY's list, to ride on 02dfdff0 in three chains of 30, each named to the prober first. Plan line: the lead's pm273, "a close that rests on a line NOT RUN stays open until it is run". Reason: the prober's own line of 2:46 PM MT names his seat. The 12 page checks of that list the prober placed on floor reader 9; one path of the 103 is a list and no test.
+- 1445, floor reader 5: LOT AFI, the five of the lead's nine of LOT AEO that floor reader 6 read (O440, O636, O2656, O2677, O2751): do his green files hold each row's own clause, and the proposal. Plan line: the lead's kp67, "a reader shows by a compare that the cure lies under 02dfdff0 and that its test ran green there, then it closes". Reason: the rider is not the judge of his own ride; floor reader 5 judged the first four the same way.
+- 1446, floor reader 8: LOT AFJ, six finds that ask a number in rev 315 (the third screens' helper's glued line; the tools' builder's child runner; the capture's builder's two rows; B429; the slider of O3159; the two expected fails under O2779): is each held by an open row, and if not, its draft. Plan line: the lead's word, "READ THE LEDGER OF THE ROUND FIRST". Reason: I number nothing before a second reader has looked.
+
+LOTS AND ANSWERS IN since 2:39 PM MT, each STATED by its sender, none laid yet (rev 315):
+- LOT AFC, the sample mapper: 30 closed rows: SOUND 19, RESTS ON A FILE NOT RIDDEN 5 (O701, O1254, O1450, O1900, O2338), RESTS ON A LINE THAT IS NO TEST 5 (O1836, O2375, O2779, O2897, O3022), UNKNOWN 1 (O1829).
+- LOT AEX part 1, floor reader 5: CLOSE (a) 7 (O2934, O3039, O3139, O2683, O3250, O2811, O1365), CLOSE (b) 1 (O1357), STAYS 2 (O72, O2954). O3250: the second screens' helper's 16 of 16 rode his own blob of `src/ui/binders/results.ts`, not main's; the proposal rests on the rider's ride of 02dfdff0.
+- LOT ACY, floor reader 8: 110 rows: A 0, B+ 49, Bo 18, Bx 4, T 7, C 21, D 11; 103 files to ride.
+- LOT AFB, floor reader 6, on 02dfdff0: O440, O2656 (for the order), O2677, O2751 UNDER AND GREEN; O636 UNKNOWN; 9 files, 413 passed, 0 failed.
+- LOT AFG, floor reader 8: 29 rows: the column should show nothing 15, a reader's ride 6, the lead 6, the capture's builder 1, the painters 1; nine lines for the lead.
+- LOT AFF, floor reader 5: 25 rows: lendable YES 2 (O2762, O2835), ASK THE OWNER 8, NO 15.
+- LOT ADK, floor reader 1, session D19 (sideways phone): O3011's fact stood at one Text size; the stepper's half NOT REACHED.
+- The tools' builder handed in 08ccf3ef2d315b0b7cada9e673cec0185aaf371b on `agent/tools-o1375-rows-open`; whole run NOT RUN, by him.
+- The prober, MEASURED BY HIM in his store: eight shas of floor reader 8's sheets NOT under 02dfdff0 (e35382ff, 6e9057fd, 82c8795a, 696a545f, 179d7086, 723f2d98, b55a9a99, 9865c834).
+- The marks' painter named two new test files in his own folder (fe93f27e, d506220a on `agent/world-marks-join8`); no look called finished.
+
+SENT at 2:49 PM MT to the tools' builder and the prober: the app's builder's own words of 12:56 PM MT that lend `tests/app/tap.test.ts` for row O884, cut from the saved mail, not typed anew.
+
+REV 314, where it stands (nothing pushed): the store's pieces 0, 1, 2 and 4 are written and compile; the ten NOT SOUND closes open again, four of the nine close, six marks of the first ten minutes, 17 new rows O3381 to O3397. NOT DONE: the pieces 9, the run, the page, the hand-in. No whole npm test is run for a rev of the list (the lead's rule): NOT RUN.
+
 ## 2:39 PM MT, Dec 12: picks 1436 to 1440; five lots in; the owners' answers; rev 314 in build
 
 PICKS of the keeper since 2:28 PM MT (RULE 24 (1); each lot by HIGH mail with its file attached):
