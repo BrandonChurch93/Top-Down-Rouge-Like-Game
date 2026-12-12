@@ -390,6 +390,8 @@ export const CLOSE = 'close';
 export const ABANDON_CONFIRM = 'abandon_confirm';
 /** The ride's own screen in the composed lists: where a resumed run goes. */
 export const RIDE = 'hud';
+/** Back as the road names it: the Back arrow, Escape and the controller's B are one control (src/ui/road.ts; src/app/core.ts, `BACK`). */
+export const BACK = 'back';
 const STRIP_TILE = /^tile_(weapons|relics)_tile_\d+_(\w+)$/;
 /**
  * A press on the Resume panel (src/ui/road.ts; game-plan/GAME-PLAN-exact-rules.md H9 for a run this build
@@ -399,6 +401,14 @@ const STRIP_TILE = /^tile_(weapons|relics)_tile_\d+_(\w+)$/;
  * names its item (`named`, the moment `tile_name`); any other press, and a press on the tile named, puts the
  * name away (research/round7/compose/screens/resume_panel.py l.51: "Any tap or a move of the focus puts it
  * away").
+ * BACK WITH A TILE'S NAME OPEN puts the name away and the panel stays; Back once more returns to the opener
+ * (game-plan/GAME-PLAN-exact-rules.md I4, l.147: "On a menu press once to close the deepest open detail
+ * first"; game-plan/LEAD-RULINGS.md LR243 (3), of the `tooltip` part: "It closes on the next tap, or by Back,
+ * Escape or B"; the keeper's row O3248). The road gives Back to this reducer first and returns to the opener
+ * where it answers null (src/ui/road.ts). A name is open where the panel draws its plate (`resumeMoment`):
+ * none is drawn over the restart note of a boss fight, so Back is not spent on a tile named there. The
+ * reducer is not told the window: asked with the plate's own moment, since where a family holds none no
+ * tile takes a press (the sideways phone alone has such tiles, `TILE_NAME`).
  */
 export function press(given: ResumeView, control: string): Step<ResumeView> | null {
   const { named: was, ...view } = given;
@@ -409,6 +419,7 @@ export function press(given: ResumeView, control: string): Step<ResumeView> | nu
     return null;
   }
   if (control === CLOSE) return { kind: 'back', view };
+  if (control === BACK && resumeMoment(given, false, [TILE_NAME]) === TILE_NAME) return { kind: 'stay', view };
   if (control === RESUME && readable) return { kind: 'deed', view, deed: { type: 'resume' }, then: { screen: RIDE } };
   if (control === ABANDON && readable) return { kind: 'open', view, screen: ABANDON_CONFIRM, with: { road: 'resume' } };
   if (control === DISCARD && !readable) return { kind: 'stay', view: { ...view, discarding: true } };
