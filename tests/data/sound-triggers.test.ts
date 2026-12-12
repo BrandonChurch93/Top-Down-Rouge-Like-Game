@@ -263,6 +263,7 @@ describe('the sound triggers', () => {
   // keeper's rows; every key is read from the plan's row and the made data.
   const ALSO_AT_A_MOMENT_OF_ITS_OWN: readonly { row: string; id: string; beat: string }[] = [
     { row: 'O3277', id: 'B283', beat: 'strike' },
+    { row: 'O3278', id: 'B281', beat: 'tell' },
   ];
   it.each(ALSO_AT_A_MOMENT_OF_ITS_OWN)('starts the boss cue $id at the $beat of the card its row names first and, beside it, at a moment of its own told by the cue (row $row)', ({ id, beat }) => {
     const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
@@ -279,5 +280,24 @@ describe('the sound triggers', () => {
     expect(lines[0]!.key, id).toBe([bodies[0]!, named![1]!.trim(), beat].join(SOUND_KEY_JOIN));
     expect(lines[1]!.key, id).toBe([bodies[0]!, id].join(SOUND_KEY_JOIN));
     expect(prov.cues[id]!.whereLines?.length, `${id}: its hand rows`).toBe(lines.length);
+  }, READS_MADE_DATA_MS);
+
+  // A boss cue whose row names ONE LANE of a card that has more than one ("tell of the second lane of B4 Twin
+  // Charge"): the card's own tell comes once for the whole card, at its first lane, so no beat of the card is the
+  // cue's moment. The simulation tells the lane's moment by the cue, and the cue holds that one line and no beat of
+  // the card (the same ask, the keeper's row O3278). Until the simulation says the moment, the cue is silent there.
+  const AT_ONE_LANE_OF_A_CARD: readonly { row: string; id: string }[] = [
+    { row: 'O3278', id: 'B288' },
+  ];
+  it.each(AT_ONE_LANE_OF_A_CARD)('starts the boss cue $id, whose row names one lane of a card, at that moment told by the cue and at no beat of the card (row $row)', ({ id }) => {
+    const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
+    const bosses = (views as unknown as { bossSignatures: { bosses: Record<string, { shown: string }> } }).bossSignatures.bosses;
+    const bodies = Object.keys(bosses).filter((body) => cue[id]!.name.startsWith(`${bosses[body]!.shown} (`));
+    expect(bodies.length, `${id}: the boss of the cue's name`).toBe(1);
+    expect(cue[id]!.plays_when, `${id}: one lane of a card`).toMatch(/\btell of the (?:first|second) lane of (?:B|M|Bo|S|W|R|G)\d /);
+    const lines = soundTriggerLines(id);
+    expect(lines.map((l) => l.trigger), id).toEqual(['bossBeat']);
+    expect(lines[0]!.key, id).toBe([bodies[0]!, id].join(SOUND_KEY_JOIN));
+    expect(prov.cues[id]!.whereLines?.length, `${id}: its hand row`).toBe(1);
   }, READS_MADE_DATA_MS);
 });
