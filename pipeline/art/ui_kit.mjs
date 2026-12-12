@@ -831,7 +831,12 @@ const A_RULED = 'the lead\'s ruling of Dec 7, 2026, 1:33 PM MT ("A: YES, by the 
 export const NOT_DRAWN_YET = {
   'plate.boss_name.tall': { by: A_RULED, proof: 'src/ui/strip-words.ts namePlates lays a name of two lines on the kept plate on a higher box ("PICK ...: the kept plate on the higher box ...; the kit\'s taller picture is not approved (KIT 53)"); no row of the register names it and no file of code under src does', until: 'the composer lays a boss\'s name of two lines on this picture' },
   'light.ray.not_approved': { by: A_RULED, proof: 'the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "the show\'s lights are meshes filled in code, no kit picture"; no row of the register names it and no file of code under src does', until: 'the Treasure show draws its rays from this picture' },
-  'icon.chevrons.danger': { by: A_RULED, proof: 'src/ui/edge-marker.ts lays the attack-entry chevron from the composed marker of the carried HUD, not from this row; the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "named in src/ui/part-edges.json alone"; no row of the register names it and no file of code under src does', until: 'the HUD\'s painter lays the chevron from this picture' },
+  // KIT 107 held the attack-entry chevrons (icon.chevrons.danger) here, "not drawn yet": src/ui/edge-marker.ts laid the chevron from the
+  // composed marker of the carried HUD, not from the row. KIT 169 takes it off BEFORE the painter's piece joins (the scene builder's ask
+  // of Dec 11, 2026, 6:56 PM MT, for the keeper's row O1371, lent to him by the app's builder: his cure lays the lane's entry chevron
+  // from the row, "the page hands the row to src/ui/lane-entry.ts chevronsInKitLook", and the lanes are entered in a ride; the lead's
+  // precedent of KIT 111, 120c, 121 and 127: "YES, the child first"). The row's word goes back to `run` by itself, and the base of a
+  // ride grows by it (assets-src/ui-kit/BASE-TABLE.md counts it). It lands TOGETHER with his head, neither alone.
   // KIT 107 held the elite's arrow (icon.guide_arrow.elite) here, "not drawn yet". KIT 120c takes it off BEFORE the painter's piece
   // joins (the screens app builder's ask of Dec 9, 2026, 3:25 PM MT: his src/ui/edge-marker.ts `guideMarkers` and `withdrawCues` lay
   // the row whole, by the lead's order of 3:17 PM MT on hud.160, "the elites marker is that gold arrow alone, no box", and his chain
