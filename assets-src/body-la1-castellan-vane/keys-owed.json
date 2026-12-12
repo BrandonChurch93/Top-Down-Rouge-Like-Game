@@ -1,8 +1,12 @@
 {
- "row": "O1565 (2)",
+ "rows": [
+  "O1565 (2)",
+  "O1565 (5)"
+ ],
  "plan": "game-plan/ENEMIES-lords.md",
  "part": "assets-src/body-la1-castellan-vane/part.json",
- "said": "made by tests/world/rider/vane-keys-owed.test.ts from the plan's lines `Keys` and the part's sets; `cardNames` null: the card names no count of that kind; `short`: keys the card names more than the part holds",
+ "keys": "assets-src/body-la1-castellan-vane/keys.json",
+ "said": "made by tests/world/rider/vane-keys-owed.test.ts from the plan's lines `Keys`, the part's sets and the sheets of keys.json; `cardNames` null: the card names no count of that kind; `short`: keys the card names more than the part holds; `sheets`: the sheets the picture tool returned that the set's keys were cut from; `ofMoreThanOneSheet`: the sets whose keys are of more than one sheet, by kind",
  "sets": [
   {
    "set": "p1-v1-tell",
@@ -10,7 +14,11 @@
    "kind": "tell",
    "cardNames": 5,
    "holds": 4,
-   "short": 1
+   "short": 1,
+   "sheets": [
+    "t1_p1sweepmid.png",
+    "t1_p1sweeptell.png"
+   ]
   },
   {
    "set": "p1-v1-strike",
@@ -18,7 +26,10 @@
    "kind": "strike",
    "cardNames": null,
    "holds": 2,
-   "short": 0
+   "short": 0,
+   "sheets": [
+    "t2_p1sweep.png"
+   ]
   },
   {
    "set": "p1-v1-rec",
@@ -26,7 +37,10 @@
    "kind": "rec",
    "cardNames": 3,
    "holds": 1,
-   "short": 2
+   "short": 2,
+   "sheets": [
+    "t2_p1sweep.png"
+   ]
   },
   {
    "set": "p1-v2-tell",
@@ -34,7 +48,11 @@
    "kind": "tell",
    "cardNames": 4,
    "holds": 3,
-   "short": 1
+   "short": 1,
+   "sheets": [
+    "t1_p1thrusttell.png",
+    "t2_p1thrust.png"
+   ]
   },
   {
    "set": "p1-v2-strike",
@@ -42,7 +60,11 @@
    "kind": "strike",
    "cardNames": 4,
    "holds": 2,
-   "short": 2
+   "short": 2,
+   "sheets": [
+    "t1_p1thrust.png",
+    "t2_p1thrust.png"
+   ]
   },
   {
    "set": "p1-v2-recopen",
@@ -50,7 +72,10 @@
    "kind": "recopen",
    "cardNames": 3,
    "holds": 1,
-   "short": 2
+   "short": 2,
+   "sheets": [
+    "t2_p1thrust.png"
+   ]
   },
   {
    "set": "p1-v2-rec",
@@ -58,7 +83,10 @@
    "kind": "rec",
    "cardNames": 3,
    "holds": 1,
-   "short": 2
+   "short": 2,
+   "sheets": [
+    "t1_p1thrust.png"
+   ]
   },
   {
    "set": "p2-v3-tell",
@@ -66,7 +94,11 @@
    "kind": "tell",
    "cardNames": 5,
    "holds": 4,
-   "short": 1
+   "short": 1,
+   "sheets": [
+    "t1_p2seam.png",
+    "t2_p2piketell.png"
+   ]
   },
   {
    "set": "p2-v2-tell",
@@ -74,7 +106,12 @@
    "kind": "tell",
    "cardNames": 4,
    "holds": 3,
-   "short": 1
+   "short": 1,
+   "sheets": [
+    "t1_p2seam.png",
+    "t1_p2thrusttell.png",
+    "t2_p2heads.png"
+   ]
   },
   {
    "set": "p2-v3-strike",
@@ -82,7 +119,10 @@
    "kind": "strike",
    "cardNames": null,
    "holds": 1,
-   "short": 0
+   "short": 0,
+   "sheets": [
+    "t2_p2pike.png"
+   ]
   },
   {
    "set": "p2-v3-rec",
@@ -90,7 +130,10 @@
    "kind": "rec",
    "cardNames": 3,
    "holds": 2,
-   "short": 1
+   "short": 1,
+   "sheets": [
+    "t2_p2pike.png"
+   ]
   },
   {
    "set": "p2-v6-rec",
@@ -98,7 +141,10 @@
    "kind": "rec",
    "cardNames": 3,
    "holds": 1,
-   "short": 2
+   "short": 2,
+   "sheets": [
+    "t1_p2banner.png"
+   ]
   },
   {
    "set": "p2-v6-tell",
@@ -106,7 +152,11 @@
    "kind": "tell",
    "cardNames": 4,
    "holds": 4,
-   "short": 0
+   "short": 0,
+   "sheets": [
+    "t1_p2bannerside.png",
+    "t1_p2bannertell.png"
+   ]
   },
   {
    "set": "p2-v2-strike",
@@ -114,7 +164,11 @@
    "kind": "strike",
    "cardNames": 4,
    "holds": 2,
-   "short": 2
+   "short": 2,
+   "sheets": [
+    "t1_p2thrust.png",
+    "t1_p2thrusttell.png"
+   ]
   },
   {
    "set": "p2-v2-rec",
@@ -122,7 +176,10 @@
    "kind": "rec",
    "cardNames": 3,
    "holds": 1,
-   "short": 2
+   "short": 2,
+   "sheets": [
+    "t1_p2thrust.png"
+   ]
   },
   {
    "set": "p2-v2-recopen",
@@ -130,7 +187,10 @@
    "kind": "recopen",
    "cardNames": 3,
    "holds": 1,
-   "short": 2
+   "short": 2,
+   "sheets": [
+    "t1_p2thrust.png"
+   ]
   },
   {
    "set": "p3-v5-tell",
@@ -138,7 +198,11 @@
    "kind": "tell",
    "cardNames": 4,
    "holds": 4,
-   "short": 0
+   "short": 0,
+   "sheets": [
+    "t1_p3hooktell.png",
+    "t1_p3tells.png"
+   ]
   },
   {
    "set": "p3-v5-strike",
@@ -146,7 +210,10 @@
    "kind": "strike",
    "cardNames": null,
    "holds": 2,
-   "short": 0
+   "short": 0,
+   "sheets": [
+    "t1_p3hook.png"
+   ]
   },
   {
    "set": "p3-v5-rec",
@@ -154,7 +221,10 @@
    "kind": "rec",
    "cardNames": 3,
    "holds": 1,
-   "short": 2
+   "short": 2,
+   "sheets": [
+    "t1_p3hook.png"
+   ]
   },
   {
    "set": "p3-v4-tell",
@@ -162,7 +232,11 @@
    "kind": "tell",
    "cardNames": 5,
    "holds": 5,
-   "short": 0
+   "short": 0,
+   "sheets": [
+    "t1_p3lasttell.png",
+    "t1_p3tells.png"
+   ]
   },
   {
    "set": "p3-v4-strike",
@@ -170,7 +244,10 @@
    "kind": "strike",
    "cardNames": null,
    "holds": 3,
-   "short": 0
+   "short": 0,
+   "sheets": [
+    "t2_p3last.png"
+   ]
   },
   {
    "set": "p3-v4-rec",
@@ -178,7 +255,10 @@
    "kind": "rec",
    "cardNames": 3,
    "holds": 1,
-   "short": 2
+   "short": 2,
+   "sheets": [
+    "t2_p3lastrec.png"
+   ]
   },
   {
    "set": "p3-v4-recopen",
@@ -186,7 +266,10 @@
    "kind": "recopen",
    "cardNames": 3,
    "holds": 2,
-   "short": 1
+   "short": 1,
+   "sheets": [
+    "t2_p3lastrec.png"
+   ]
   },
   {
    "set": "p3-v2-tell",
@@ -194,7 +277,11 @@
    "kind": "tell",
    "cardNames": 4,
    "holds": 3,
-   "short": 1
+   "short": 1,
+   "sheets": [
+    "t1_p3tellhead.png",
+    "t1_p3thrusttell.png"
+   ]
   },
   {
    "set": "p3-v2-strike",
@@ -202,7 +289,11 @@
    "kind": "strike",
    "cardNames": 4,
    "holds": 2,
-   "short": 2
+   "short": 2,
+   "sheets": [
+    "t1_p3thrust.png",
+    "t1_p3thrusttell.png"
+   ]
   },
   {
    "set": "p3-v2-rec",
@@ -210,7 +301,10 @@
    "kind": "rec",
    "cardNames": 3,
    "holds": 1,
-   "short": 2
+   "short": 2,
+   "sheets": [
+    "t1_p3thrust.png"
+   ]
   },
   {
    "set": "p2-v6-strike",
@@ -218,7 +312,10 @@
    "kind": "strike",
    "cardNames": null,
    "holds": 1,
-   "short": 0
+   "short": 0,
+   "sheets": [
+    "t2_p2bannerside.png"
+   ]
   },
   {
    "set": "p3-v2-recopen",
@@ -226,7 +323,10 @@
    "kind": "recopen",
    "cardNames": 3,
    "holds": 1,
-   "short": 2
+   "short": 2,
+   "sheets": [
+    "t1_p3gasp.png"
+   ]
   }
  ],
  "short": {
@@ -235,5 +335,24 @@
   "rec": 15,
   "recopen": 7
  },
- "shortInAll": 33
+ "shortInAll": 33,
+ "ofMoreThanOneSheet": {
+  "tell": [
+   "p1-v1-tell",
+   "p1-v2-tell",
+   "p2-v3-tell",
+   "p2-v2-tell",
+   "p2-v6-tell",
+   "p3-v5-tell",
+   "p3-v4-tell",
+   "p3-v2-tell"
+  ],
+  "strike": [
+   "p1-v2-strike",
+   "p2-v2-strike",
+   "p3-v2-strike"
+  ],
+  "rec": [],
+  "recopen": []
+ }
 }
