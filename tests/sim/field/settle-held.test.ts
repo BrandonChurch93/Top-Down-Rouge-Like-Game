@@ -23,9 +23,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
-import { buildData, fieldZoomChoices, levelId, ticksOf } from '../../../src/sim/contract/index';
+import { buildData, fieldZoomChoices, levelId, solidGap, ticksOf } from '../../../src/sim/contract/index';
 import type { EndRoute, State } from '../../../src/sim/contract/index';
 import { LINE, field, landGoldFactor, receiptOf } from '../../../src/sim/field/index';
+import { cellSide, solidsNear } from '../../../src/sim/field/solids';
 import { ROOT, body } from '../rider/helpers';
 import { TEST_LIMIT_MS } from '../rider/ride-limit';
 import { fieldFixture } from './helpers';
@@ -45,6 +46,9 @@ const SHARE = settingNumber('gold_kept_on_death');
 const SETTLE = ticksOf(settingNumber('victory_settle_s'));
 /** The test's own: a run level, a count of kills, a world tick and a wave tick that differ. No number of the game. */
 const OWN = { level: 3, kills: 12, tick: 9, wave: 4 } as const;
+
+/** The rows of the field's view a ride may start at, as the data lists them. */
+const ROWS: readonly number[] = fieldZoomChoices(buildData());
 
 type Loss = Exclude<EndRoute, 'clear'>;
 const LOSSES: readonly Loss[] = ['death', 'endRun', 'restart', 'leave'];
@@ -237,21 +241,44 @@ describe('the receipt and the run\'s end carry the run as it stood (exact-rules 
 
 describe('at Clear (exact-rules F4, F5)', () => {
   // The changes: the coin's pickupCollected not sent; sent with the raw gold in place of the gold credited.
-  for (const row of fieldZoomChoices(buildData())) {
+  // RIDDEN AT EVERY ROW of field_zoom_start_choices, the start giving the row (row O3202 of the keeper's list,
+  // found by floor reader 5 on Dec 11, 2026). The hand asks the coin at a corner of the window, and where
+  // that corner is hangs on the view. "Where it lay" is where the FIELD laid it: the place asked, or, where
+  // a rock of the fixture's land stands at that place, the nearest place free of it (src/sim/field/solids.ts,
+  // freePlace). At the closest row a rock of the land stands at the corner, and a clause that asked the tell
+  // at the place the hand named stood on the stored row.
+  const laidAs = { asked: 0, moved: 0 };
+  for (const row of ROWS) {
     it(`a coin on the ground is told once, where it lay, on its own line, with the gold credited for it (the view's row ${row})`, () => {
       const { f, factor } = earned({ fieldZoomStart: row });
+      expect(f.state.view.zoom).toBe(row);
       const at = { x: -f.state.view.w, y: f.state.view.h };
       field.place(f.state, f.ctx, { kind: 'coin', pos: { ...at }, gold: settingNumber('coin'), line: LINE.coin });
+      // One coin lies, where the field laid it.
+      expect(f.state.field.coins.length).toBe(1);
+      const lay = { ...f.state.field.coins[0]!.pos };
+      if (lay.x === at.x && lay.y === at.y) laidAs.asked += 1;
+      else {
+        // Not at the place asked: a rock of the land stands there, and the coin lies farther from it.
+        const rocks = solidsNear(f.state, f.ctx, at, cellSide(f.ctx));
+        expect(rocks.some((s) => solidGap(s.shape, lay.x, lay.y) > solidGap(s.shape, at.x, at.y))).toBe(true);
+        laidAs.moved += 1;
+      }
       f.ctx.takeEvents();
       field.beginClear(f.state, f.ctx);
       const told = f.ctx.takeEvents().filter((e) => e.type === 'pickupCollected');
       const credited = settingNumber('coin') * factor * GAIN;
       expect(credited).not.toBe(settingNumber('coin'));
       expect(told.length).toBe(1);
-      expect(told[0]).toMatchObject({ type: 'pickupCollected', kind: LINE.coin, amount: credited, pos: at });
+      expect(told[0]).toMatchObject({ type: 'pickupCollected', kind: LINE.coin, amount: credited, pos: lay });
       expect(f.state.gold.lines[LINE.coin]).toBe(credited);
     });
   }
+
+  it('the bed: every row was ridden, and at one of them at least the coin lay at the very place asked', () => {
+    expect(laidAs.asked + laidAs.moved).toBe(ROWS.length);
+    expect(laidAs.asked).toBeGreaterThan(0);
+  });
 
   // The change: the fly-in's step up the screen taken toward the rider's x.
   it('the fly-in goes to where the rider stands, nearer on each axis every tick, and is with him as it ends', () => {
