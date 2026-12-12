@@ -2,6 +2,24 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3296 BUILT: the entry key of six sounds, read from the map (Dec 12, 2026, 12:59 AM MT, clock read)
+
+Same branch, over the RED c91514fd (pushed on the prober's line at 12:42 AM, read back at origin, BEFORE the file of pipeline/lib was opened).
+
+THE ONE FILE OF pipeline/lib OPENED AND CHANGED: `pipeline/lib/build.mjs` (the call stands there, as the record below guessed; 38 lines added, 3 changed). No other file of pipeline/lib opened: the reader itself (`elitenumbers.mjs`) is unchanged and unread.
+
+WHAT IT DOES: the build gives every cue one more field beside the columns of its row, `entry_map`: the first cell of each line of game-plan/sound/coverage.tsv that holds " at entry key " (36 lines; `cueEntryMap`). Six rows of `pipeline/cue-numbers.where.tsv` (l.17 to l.22) read it by a pattern that names the cue's sound. After the reader, `holdCueMapReads` sets each such number's record to the map's file, `lines` and `line`, and stops the build by name when a line of the map gives the same words another key.
+
+THE SIX, as made: B292 = 1 (map l.1687), B293 = 2 (l.1687), B322 = 2 (l.1688), B345 = 1 (l.1690), B346 = 2 (l.1690), B430 = 1 (l.1647 and l.1673: the Fox Plunder-Rider's and the Hob Horse-Thief's lines, the same key). They are the core math builder's six of 11:44 PM, number for number. views.cueNumbers: 15 numbers on 14 cues before, 21 on 20 now. Data set sha256 begins 7a476ec3.
+
+A LIMIT, said: the view holds the key a sound plays on, not the card it plays for. A family's sound on two cards holds one number only while the map gives both the same; the build stops when it does not.
+
+FILES: pipeline/lib/build.mjs, pipeline/cue-numbers.where.tsv, pipeline/data.mjs (one log line), pipeline/README.md (one section), pipeline/tests/cuenumbers.test.mjs (the six against the map's own lines; the words gone; another key on a family's second line), tests/data/seam-names.test.ts (l.150 on: a read that names no column of the list is held to the map's lines), src/data/views.json, src/data/views.ts, src/data/provenance/views.json, src/data/MANIFEST.json, this record.
+
+CHECKS on this tree: `node pipeline/data.mjs --check` exit 0; `node --test pipeline/tests/` 0 failed (491 for the committed tree; 501 on my worktree); `tsc --noEmit` exit 0, 0 lines, alone; `tests/data/cue-entry-keys.test.ts` 4 of 4 (red first 2 failed of 4). Vitest `tests/data tests/sound`, ridden once: 175 files, 1,394 tests, 4 failed: the stack's three (tests/sound/pairing.test.ts 2 of 9 on B283; tests/sound/owed.test.ts 1 of 133) and one of mine, tests/data/seam-names.test.ts 1 of 4 (it held every read to a column of the list); that one mended and its file ridden again with its two neighbours: 3 files, 13 of 13. The whole list was NOT ridden again after the mend. NOT RUN: tests/lands (the core math builder's red b192bc65 is not on my seat), tests/sim, tests/world, tests/ui, no build. Free 2946 MB.
+
+THE DATA SET MOVES: stored rides are refused on this head; MANIFEST anew at the landing.
+
 ## O3296 BEGUN: the entry key of six sounds, from the map of the shared entry sound (Dec 12, 2026, 12:40 AM MT, clock read)
 
 Branch `agent/pipeline_builder-o3296-entry-keys`, over e7950ae7 (my O3293 head, the top of the stack), laid by the switch road (12 blobs proven, no fetch, no merge). The core math builder's row; the lead's yes of pb83 (3).
