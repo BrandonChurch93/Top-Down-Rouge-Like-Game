@@ -58,10 +58,9 @@
 // is turned: it says so rather than hold "no hit lands" among no hits.
 //
 // NOT HELD HERE, and said so that no clause is read for more than it holds:
-//  - A QUEUED HAND AT A FALL (G2, "and queued hands"; "after any pending cards"): no ride meets one. A
-//    level's hand is queued under the prompt only where the level comes on the one tick of the lethal hit.
-//    A knight who tried nine steady courses on copies on every tick of low health (368 looks, 87,550 ticks
-//    of copies, both seeds; probe p20) found none. tests/sim/loop/gate.test.ts holds it among stubs;
+//  - A QUEUED HAND AT A FALL (G2, "and queued hands"; "after any pending cards"): no ride of this file
+//    meets one. A level's hand is queued under the prompt only where the level comes on the one tick of
+//    the lethal hit. ./rise-hand-ride.test.ts holds it, on rides of its own (the bed's bare save);
 //  - the boss's rest after a chest under the prompt ("Resume ... boss rest only with live simulation"): no
 //    fight stands at these falls (./rise-ride.test.ts, clauses (19) to (23), holds the rest with nothing
 //    waiting);
