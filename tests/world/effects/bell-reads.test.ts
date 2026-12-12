@@ -39,11 +39,12 @@ const book: FrameBook = (name) => {
   return null;
 };
 const bright = (): EffectSettings => ({ blood: true, brightness: 1 });
-function laid(t: number): Laid[] {
+function laid(t: number, flashing?: WorldSink['flashing']): Laid[] {
   const out: Laid[] = [];
   const item = { kind: 'shape', id: 1, x: 7, y: 8, x2: 0, y2: 0, size: R_BELL, size2: 0, angle: 0, arc: 0, facing: 1, look: 'thunder_bell', form: 'base', t, value: 0, flags: 0 } as WorldItem;
   const sink: WorldSink = {
     now: 0,
+    ...(flashing === undefined ? {} : { flashing }),
     add: () => { throw new Error("the Bell's look lays no stand-in shape"); },
     picture: (frame, _x, _y, _sx, _sy, _rot, _tint, alpha, _ax, _ay, add) => { out.push({ frame, alpha, add: add === true }); },
   };
@@ -104,6 +105,22 @@ describe("the Thunder Bell's bolt, as it leaves", () => {
   });
   it('on the tick before its last it holds one such step of its weight and no more', () => {
     expect(bolt(SHARES[SHARES.length - 2]!)).toBeCloseTo(bolt(0) / leaving().length, 9);
+  });
+  // THE SAME UNDER EVERY WORD OF FLASHING, AND OF THE LIGHT (the sheets' builder's join of Dec 12, 2026, 2:07 AM MT; the lead's
+  // order fx147 of 2:11 AM MT: "the steps even under the raised paint"). With Flashing on the paint under the light is raised
+  // and held at 1 (flare.ts, paintUnder): a leaving weight laid BEFORE that hold was cut off at its top (MEASURED on the two
+  // cures joined: steps of 0.232, 0.384 and 0.384 of the paint). The weight is laid after the hold (open.ts, `twice`, `stands`).
+  it('leaves in even steps under every word of Flashing the player can set, the paint and the light alike', () => {
+    for (const word of [undefined, 'on', 'reduced', 'off'] as const) {
+      for (const add of [false, true]) {
+        const at = (t: number): number => laid(t, word).find((p) => p.frame === `${BELL_PART}/bolt` && p.add === add)?.alpha ?? 0;
+        const whole = at(0);
+        if (add && (word === 'reduced' || word === 'off')) { expect(whole, `${word}: the light is not laid`).toBe(0); continue; }
+        expect(whole, `${word}, ${add ? 'light' : 'paint'}`).toBeGreaterThan(0);
+        const n = leaving().length;
+        SHARES.slice(HALF + 1).forEach((t, k) => expect(at(SHARES[HALF + k]!) - at(t), `${word}, ${add ? 'light' : 'paint'}, the step to the share ${t}`).toBeCloseTo(whole / n, 9));
+      }
+    }
   });
   it('holds one weight through a tick: a picture drawn between two ticks of the rules (the scene says a share between the two) shows the earlier tick\'s', () => {
     SHARES.slice(0, -1).forEach((t, i) => {

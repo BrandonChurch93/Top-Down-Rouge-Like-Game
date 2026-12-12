@@ -46,13 +46,20 @@ function thrown(t: number): number {
  * Under the player's `flashing` reduced and off the light is NOT LAID and the paint stays at its strength
  * (game-plan/GAME-PLAN-settings.md l.36; the lead's rulings of Dec 6, 2026, 6:44 and 7:09 PM MT; flare.ts).
  * With `on` the light is laid at its share and the paint raised by what the light gave up (flare.ts, FLARE).
+ * `stands` (absent: whole): how much of the piece is still there, for a piece that LEAVES by a count of its own (the
+ * Thunder Bell's bolt, bellStands). It weighs the paint and the light alike AFTER the paint was raised and held at 1:
+ * the raised paint of a strong piece is held at 1, and a leaving weight laid before that hold is cut off at its top,
+ * so the piece would stand nearly whole a tick longer and go the faster after (MEASURED Dec 12, 2026, 2:10 AM MT on
+ * the two cures joined, tests/world/effects/bell-reads.test.ts: steps of 0.232, 0.384 and 0.384 of the bolt's paint
+ * where a third each was built; the sheets' builder's mail of 2:07 AM MT).
  */
-export function twice(sink: WorldSink, name: string, f: Frame, x: number, y: number, sx: number, sy: number, rot: number, alpha: number, body: number, glow: number): void {
-  if (alpha <= 0) return;
+export function twice(sink: WorldSink, name: string, f: Frame, x: number, y: number, sx: number, sy: number, rot: number, alpha: number, body: number, glow: number, stands = 1): void {
+  if (alpha <= 0 || stands <= 0) return;
   const a = alpha > 1 ? 1 : alpha;
+  const left = stands > 1 ? 1 : stands;
   const share = glow > 0 ? flareShare(sink) : 0;
-  if (body > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, paintUnder(a * body, a * glow, share), f.ax, f.ay, false);
-  if (share > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, a * glow * share, f.ax, f.ay, true);
+  if (body > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, left * paintUnder(a * body, a * glow, share), f.ax, f.ay, false);
+  if (share > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, left * a * glow * share, f.ax, f.ay, true);
 }
 /** A turn that is the place's own: two blasts side by side do not show one picture the same way up. The numbers are a hash's, not the game's. */
 export function turnOf(x: number, y: number): number {
@@ -282,7 +289,7 @@ export function bellBolt(book: FrameBook, settings: SettingsOf, radiusL: number,
     const k = item.size / radiusL;
     const s = k * (BELL.from + (BELL.to - BELL.from) * t);
     twice(sink, `${BELL_PART}/strike`, strike, item.x, item.y, strike.wL * s, strike.hL * s, turnOf(item.x, item.y), (1 - clamp01((t - BELL.fadeFrom) / (1 - BELL.fadeFrom))) * brightness, BELL.body, BELL.glow);
-    twice(sink, `${BELL_PART}/bolt`, bolt, item.x, item.y, bolt.wL * k * (t < BELL.flip ? 1 : -1), bolt.hL * k, 0, bellStands(t, lifeTicks) * brightness, BELL.body, BELL.glow);
+    twice(sink, `${BELL_PART}/bolt`, bolt, item.x, item.y, bolt.wL * k * (t < BELL.flip ? 1 : -1), bolt.hL * k, 0, brightness, BELL.body, BELL.glow, bellStands(t, lifeTicks));
   };
 }
 
