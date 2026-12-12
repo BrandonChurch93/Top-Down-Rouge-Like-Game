@@ -327,6 +327,49 @@ describe('the notch of a turn is filled', () => {
       for (const [key, signs] of sets) expect(signs.reduce((a, b) => a + b, 0), `${deg} ${side}: ${key}`).toBe(0);
     }
   });
+  /**
+   * THE LONGEST RUN OF BARE GROUND along the stamp laid second (`second`: the stamp that turns; else the stamp before
+   * it), in widths of the band: from the joint to four fifths of its length, on three lines (half way to either edge,
+   * and its middle, a thirty-seventh of the half band off the seam of its two halves as `doubledBack` reads), UNDER THE
+   * OTHER STAMP'S PICTURE TOO, which `doubledBack` leaves out. Bare as `bareShare` says it: under a tenth of the cap.
+   */
+  function longestBare(deg: number, side: 1 | -1, second: boolean): number {
+    const th = (deg * Math.PI) / 180;
+    const f = FRAMES.get(`${TRAIL_PART}/trail`)!, high = f.hL * (W / BAND), lo = -f.ay * high, hi = (1 - f.ay) * high;
+    const g = second ? { x: Math.cos(th), y: side * Math.sin(th), flip: 1 } : { x: -1, y: 0, flip: -1 };
+    const laid = picture(cured, second ? bentBy(deg, side) : [...bentBy(deg, side)].reverse());
+    const STEPS = 400, to = 0.8 * LONG;
+    let most = 0;
+    for (const v of [lo / 2, half / 37, hi / 2]) {
+      let now = 0;
+      for (let i = 0; i < STEPS; i++) {
+        const u = (to * (i + 0.5)) / STEPS;
+        now = drawnAt(laid, u * g.x - v * g.y * g.flip, u * g.y + v * g.x * g.flip) < 0.1 * CAP ? now + 1 : 0;
+        if (now > most) most = now;
+      }
+    }
+    return (most * to) / STEPS / W;
+  }
+  /** Every turn and listing of a joint of `deg` degrees: the longest of their longest bare runs. */
+  const longestBareOf = (deg: number): number => Math.max(...([1, -1] as const).flatMap((side) => [true, false].map((second) => longestBare(deg, side, second))));
+  // PICK (no line of the plan gives a width; kit/FAULTS.md, "visible seam or edge", "empty or unfinished area"): a run
+  // of bare ground across the trail is a break where it is longer than a tenth of the band. MEASURED by this reading
+  // on Dec 12, 2026: 0.06 of the band at the most at the joints of 50 degrees and under, 0.14 to 0.38 at those of 55
+  // and over; on the stills of the game at joints of 94.9 and 138.3 degrees the same runs stand in the drawn picture
+  // (assets-src/fx-trail/proof/turn-strip-wide-d275e39b.measures.json).
+  const BREAK = W / 10;
+  it('a joint of 50 degrees and under: the stamp laid second shows no run of bare ground longer than a tenth of the band, under the other stamp\'s picture or beside it; a straight run none at all', () => {
+    expect(longestBareOf(0)).toBe(0);
+    for (const deg of [10, 20, 30, 40, 45, 48.7, 50]) expect(longestBareOf(deg) * W, `${deg}`).toBeLessThanOrEqual(BREAK);
+  });
+  // RED UNTIL THE CURE (the keeper's row O2740, what fx155 left open): a stamp gave way to the other stamp's WHOLE
+  // picture, the thin flames outside its band included, so where the stamp laid second came out from under them the
+  // ground showed between them.
+  it('a joint of 55 degrees and over, under a right angle and over it: the stamp laid second shows no run of bare ground longer than a tenth of the band', () => {
+    // every joint read, and the broken ones said together: the joint's degrees and its longest run in widths of the band
+    const broken = [55, 60, 70, 80, 90, 94.9, 110, 120, 130, 138.3, 150, 160].map((deg) => [deg, Number(longestBareOf(deg).toFixed(3))] as const).filter(([, run]) => run * W > BREAK);
+    expect(broken).toEqual([]);
+  });
   it('a turn of exactly a right angle is laid as it was: no piece of the turn over a right angle', () => {
     const laid = picture(cured, bent(90));
     expect(laid.filter((p) => p.frame.startsWith(`${TRAIL_PART}/tri-`)).length).toBe(0);
