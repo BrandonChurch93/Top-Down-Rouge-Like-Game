@@ -1,0 +1,21 @@
+{
+ "window": "wide",
+ "replay": "replays/la1-5-all-seed-0.json",
+ "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+ "seed": 0,
+ "span": 180,
+ "first": 37876,
+ "events": 673,
+ "eventsOfTheRide": 58257,
+ "by": "",
+ "played": 41995,
+ "rideEnd": {
+  "end": "reached",
+  "tick": 40882,
+  "step": 41995,
+  "hz": 60,
+  "enemies": 0,
+  "pxPerL": 77.97270955165692
+ },
+ "theFilesSteps": 41995
+}

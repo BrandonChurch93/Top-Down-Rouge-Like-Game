@@ -548,7 +548,7 @@ export const GIT_READERS = [
   { file: 'tools/marks.mjs', calls: 2, held: ['marks'] },
   // The built page opened for a head that moves a read (the lead's row of mail tb174, Dec 10, 2026): the call
   // stands in `main`, past its refusal, which is all a test starts of it.
-  { file: 'tools/page-opens.mjs', not: 'started by hand with the landed main named; its test starts it to its refusal alone, before any call of git. It reads a changed file\'s text at main by its blob (`cat-file blob <sha>`, with GIT_NO_LAZY_FETCH=1), fetches nothing, and counts a text the clone lacks as a moved read' },
+  { file: 'tools/page-opens.mjs', not: 'started by hand, by its own words or by its script of package.json (npm run page-opens -- <main>), always with the landed main named: the bare script refuses and builds nothing; its test starts it to its refusal alone, before any call of git. It reads a changed file\'s text at main by its blob (`cat-file blob <sha>`, with GIT_NO_LAZY_FETCH=1), fetches nothing, and counts a text the clone lacks as a moved read' },
   { file: 'tools/review.mjs', not: 'npm run review, the reviewers\' page, started by hand: no test and no step starts it' },
 ];
 

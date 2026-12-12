@@ -36,6 +36,16 @@ export const OUT = 'out/work/quarters';
  * read his tools. Read anew from the tree each time: "on the joined tree of round B make it anew".
  */
 const NAMES_A_RIDE = /replays\/|judged\/|bodies\/dev\/rides/;
+/**
+ * A folder of the stored rides named as a path's part of its own, with no slash after it: an argument of a
+ * `join(` or a `resolve(` on one line (row O3126; the capture builder's find of Dec 11, 2026, 6:51 AM MT:
+ * tests/ui/hand-pictures-played.test.ts plays every stored ride of the folder and names it so, and the list
+ * left it out, so the fourth check did not ride it).
+ * PICK (his mail of Dec 9 names the folders and the helpers, no form of a path): the two calls that put a path
+ * together, and not the folder's name wherever it stands quoted, which a test may say for another reason (a
+ * word it expects). MEASURED on main 567ee9a4: it adds that one file to the 90 listed. To undo: this pattern.
+ */
+const JOINS_A_RIDE = /\b(?:join|resolve)\((?:[^\n]*?,\s*)?['"`](?:replays|judged)['"`]\s*[,)]/;
 const READS_A_RIDE = /stored-ride'|word-watch'|outside-rides\.list|field-zoom-level'|boss-row-rides|committedReplays|judged-list\.mjs|walk-list\.mjs|readReplay|playFile\(/;
 const READ_HIS_TOOLS = ['tests/tools/review.test.ts', 'tests/world/rider/ride-view.test.ts'];
 
@@ -51,7 +61,7 @@ export function rideTests(root) {
       if (entry.isDirectory()) walk(path);
       else if (entry.name.endsWith('.test.ts')) {
         const text = readFileSync(path, 'utf8');
-        if (NAMES_A_RIDE.test(text) || READS_A_RIDE.test(text)) found.add(relative(root, path).split('\\').join('/'));
+        if (NAMES_A_RIDE.test(text) || JOINS_A_RIDE.test(text) || READS_A_RIDE.test(text)) found.add(relative(root, path).split('\\').join('/'));
       }
     }
   };
