@@ -2,6 +2,354 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## LOT QH, ONE FILE, THREE PARTS, to the keeper (clock read 12:21 AM MT, Dec 12): the owners' lines of the 58, the 53 waits with no row behind them, the 21 rows of LOT QG2 on the phase
+
+HOW READ. From my three LOT PJ files and the attached LOT-QG2-rows.txt (md5 5cfad75a) alone. No fetch, nothing built, nothing run, no row closed, no row moved. Every figure of a row below (a sha, a row id, a line number, a path in ticks, a count) was checked by script to stand in that row's own words as the lot gave them; every text in « » was checked by script to stand letter for letter in its row. The counts are by script. All of it is STATED: read, not run.
+
+THE CUT. LOT PJ gave me each row as its first 900 and its last 2,000 characters. ALL 58 rows of part (1) are longer than that: the middle of every one was hidden from me. So every line of part (1) carries the mark, and under each block stands the count of characters hidden, row by row, the largest first, so you can read the worst first. LOT QG2 is cut harder (320 first, 260 last, the wait at 600): part (3) says per row whether the last reading's own column was SHOWN to me, shown in PART, or HID.
+
+THREE ROWS A PLAYER MEETS IN THE FIRST TEN MINUTES, one in each part: O82 (part 1, the lessons' plate, marked so in LOT PJ), O443 (part 2, the Hound's cut-in, marked by the wait's line of rev 275), O1842 (part 3, the floor soft at the closer start, by the row's own head).
+
+### THE SUMS
+
+- Part (1): 58 rows in 21 blocks, none over 9 rows, so no block needs the bare list. HOLD? stands on 3 lines (O81, O1533, O1536): the readers differ there, read them before you send.
+- Part (2): 53 rows: A ROW IS OWED 32, A WORD IS OWED 14, A LANDING 7.
+- Part (3): 21 rows: STAYS ON THE PHASE 20, UNKNOWN 1, NOW ON NOTHING 0, NOW THE LEAD'S 0. The last reading's column was SHOWN on 6, shown in PART on 4, HID on 11.
+
+### PART (1): THE OWNERS' LINES (58 rows, NOW ON NOTHING)
+
+Each block is written to be mailed as it stands. The order inside a block is MY PICK of what a player meets first. The line FOR THE KEEPER under a block is not for the mail. O36 is the enemies' builder's row, but what is left is the effects' painter's, so it stands in his block.
+
+#### G3 screens_helper_3 (8)
+
+```
+To G3 screens_helper_3: 8 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O82. FREE NOW: your one line (or the lead's) that the lessons' plate over `level_up` and `chest` and the marking in the save are wired on a live run. FREED BY: read as met on main by floor reader 6 (rev 299).
+O84. FREE NOW: PICK 10 can go: `hasSteered` still stands in for the tick. FREED BY: `stats.firstSteerTick` is written and under main (contract3.test holds the tick; it came with CONTRACT 3, 4d7e88cd).
+O1436. FREE NOW: the same deed as O84, one matter in two rows: the lessons' binder reads the tick of the first steer. FREED BY: the contract holds the tick (floor reader 2, rev 305).
+O1437. FREE NOW: your own line on the PICK `shownFacts`. FREED BY: the save and the app's settings reach the binder: read as met on main by floor reader 3 (rev 298).
+O267. FREE NOW: a look on the page at the land rule's caption and the post-revive screen. FREED BY: both fields come, by two tests of main (land-rule-ride, post_revive).
+O81. FREE NOW: one line whether the hold of `teach_first_chest_reveal` at CARRY.json l.174 is your pick. FREED BY: five of the six moments are carried (floor reader 2, rev 305); nearest row O963.
+O471. FREE NOW: your one line (or the lead's) on the Resume tile's name plate. FREED BY: the Resume road's row O350; read as met on main by floor reader 6 (rev 299).
+O210. FREE NOW: a run of the four ui_kit files (hold, dead, floors, let_go) on a seat that holds assets-src, then your line. FREED BY: the kit's builder reads it MET on main (rev 298); rows O236 and O207.
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O210 9,722, O82 5,546, O1437 4,577, O267 2,276, O471 1,832, O1436 1,769, O81 1,153, O84 975.
+- O82: SEND FIRST: MARKED for the first ten minutes; the app's row O1054 still stands open on the lead.
+- O1437: the readers differ on the close (two say CLOSE YES, one CLOSE NO).
+- O81: HOLD?: floor readers 2 and 8 differ whether the row still waits on the app.
+- O210: he names 67db5d93 and 41f7d2c2, read on no tree by me.
+
+#### B rider_field_builder (5)
+
+```
+To B rider_field_builder: 5 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O9. FREE NOW: your one line on B1 of the map (the fields of lands 2 to 8, a whole level ridden on each land). FREED BY: the scene's and the riders' parts read BUILT (floor reader 8, rev 305).
+O3203. FREE NOW: the mend of `tests/sim/field/walls.test.ts` l.149: seek on through more seeds until a pillar moves one, or draw one place beside a pillar by hand. FREED BY: the data's builder's reading of the cause (LOT HZ row 2): the test's side, not the game's.
+O3207. FREE NOW: the mend of `tests/sim/rider/holed-ride.test.ts` l.243: at 0.67 the twin with no patch stops being a measure; one figure is left NOT MEASURED (whether 0.75 leaves that ride clear by much). FREED BY: the cause is read (LOT HZ row 8, MEASURED): the test's side.
+O3208. FREE NOW: the mend of `tests/sim/rider/ridge-ride.test.ts` l.234: the test's own door has no word for a second live attack; one clause was ridden by neither lot (that the Hook ALONE shuts the door). FREED BY: the cause is read (LOT HZ row 9, MEASURED): the test's side; a player never meets the door.
+O3209. FREE NOW: the mend of `tests/sim/field/schedule-held.test.ts` l.225: it asks all that waited laid on one tick; which of two lines of src/sim/field/index.ts holds it back is NOT MEASURED. FREED BY: the cause is read (LOT HZ rows 10 and 21, MEASURED): the test's side.
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O3207 7,347, O3203 6,289, O3208 5,920, O3209 5,079, O9 3,424.
+- O9: the keeper reads whether levels.md is the record the row asks.
+
+#### Q bodies_builder (5)
+
+```
+To Q bodies_builder: 5 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O1007. FREE NOW: the still of a body inside a ring's zoom, and its sheet. FREED BY: the bodies' ride rides at a ring (read by the knight's painter; floor reader 2, rev 305).
+O1808. FREE NOW: a test that names the takes of the Ogre-Knight's three wind-up keys; then Brandon's eye on the Shield Shove at the phone's size. FREED BY: 573308e1 (merged) and 0dbcadd2 (packed) are under main.
+O171. FREE NOW: a test of tests/world/bodies that reads a committed ride (the proof from the replay file). FREED BY: the view tool takes --replay (capture/view 13 of 13 on c8fa7029, floor reader 4's lot); the riders' row O89.
+O1132. FREE NOW: three files run on a seat that holds the originals: a run, no build. FREED BY: the pack of land 1 holds the Ogre-Knight's frames (356 keys in la1 pack.json), row O1210.
+O1533. FREE NOW: rammer-line and world/bodies/top run on a seat with the pictures, then a look, the still made again. FREED BY: floor reader 4 (rev 307) names no other owner for what is left.
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O1533 10,355, O1132 9,111, O1808 7,190, O171 3,326, O1007 577.
+- O1132: a run and no build.
+- O1533: HOLD?: both rows waited on, O1602 and O1161, are OPEN, and O1161 was not read by the reader: the keeper may hold STAYS.
+
+#### Q effects_painter (5)
+
+```
+To Q effects_painter: 5 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O36. FREE NOW: a still of the Banner's pennant on a real body, and the hand-in of FX 33, 5a47cf74. FREED BY: the scene's R129 and the contract's R130, rows O1315 and O1316.
+O1462. FREE NOW: your one line (or the lead's) on the Badger's kegs; a still can be made of a Level 5 ride (Keg Lob tell and live, then Fuse Roll). FREED BY: the scene's items: read as met on main by floor reader 3 (rev 298).
+O1575. FREE NOW: the same line as O1462, for the rolling keg. FREED BY: read as met on main by floor reader 10 (rev 298); nearest row O1585.
+O599. FREE NOW: the stars of `stunned` can go; left a ride that reaches Steel 3, named by no test. FREED BY: a frozen body wears its ice (the bodies' part), by tests of main (frozen, freeze-hold-ride).
+O473. FREE NOW: your own NOT DONE list of FX 13 (the Censer's smoke). FREED BY: the scene's two asks and the sheets' pack read as met (floor reader 2, rev 305).
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O1575 22,844, O1462 19,738, O36 9,364, O473 3,515, O599 1,791.
+- O36: the row is the enemies' builder's; what is left is the effects' painter's, so the line stands in his block (MY PICK); one line to D.
+
+#### D enemies_builder (3)
+
+```
+To D enemies_builder: 3 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O2697. FREE NOW: the hand-in of 5cd88457, the swap of `fileBody`, with one word so that it is not built twice. FREED BY: the data line is under main (67f3bb8f, bb6ccb08).
+O970. FREE NOW: your one line on the whole run the row asks (no record of it is shown); the entry edge stands on main again. FREED BY: the three mends, rows O1085, O771 and O1090.
+O31. FREE NOW: nothing to build: your one line for the close; M9 and the plays are a line not run (pm273 holds the close). FREED BY: the four inherited giant moves read MET (floor reader 8, rev 298).
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O970 14,361, O2697 9,917, O31 6,431.
+- O2697: built on 5cd88457, not handed in.
+- O31: nothing of the build is left; pm273 holds the close.
+
+#### J boss_builder (3)
+
+```
+To J boss_builder: 3 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O290. FREE NOW: the six no-upgrades rides beside their lines (BUILD-22, C.1). FREED BY: the riders' half reads BUILT (a committed replay not refused); row O89.
+O379. FREE NOW: the one run of `node tools/playproof.mjs --lands` on a built site. FREED BY: the tool is on main (tools/playproof.mjs l.36 and l.1708); row O330.
+O1220. FREE NOW: whether your lock reads the drawn gap's width by its name. FREED BY: the floors' builder's width name is on main (look.ts names it; ring-gate.test.ts); nearest row O1225.
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O1220 10,235, O379 1,810, O290 1,103.
+
+#### I capture_replay_builder (3)
+
+```
+To I capture_replay_builder: 3 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O2408. FREE NOW: your still of the Stable with a mount shown, on a ridden save. FREED BY: the door is written on main (doors-earned test); rows O286 and O354.
+O2409. FREE NOW: a stored ride left midway by Save and leave, and your still of Main's Resume card. FREED BY: Save and leave is on main by reading (the second half of O1360).
+O330. FREE NOW: the nine pairs of `--gate 2` and the lands ridden. FREED BY: floor reader 8 (rev 305) reads the column yours: the boss' part HELD in his record, the saves' NOTHING FOUND; row O379.
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O2408 7,538, O2409 5,568, O330 2,984.
+- O330: what stands of the five giants of the `--lands` ride is NOT READ by the reader.
+
+#### Q knight_painter (3)
+
+```
+To Q knight_painter: 3 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O367. FREE NOW: your two takes of the death moment and a look; a still can be made of a stored ride (the computer alone). FREED BY: addendum 012's rule 4, row O521; read as met on main by yourself (rev 298).
+O369. FREE NOW: your one line on the stills of the rider on a committed replay (hand-set is not run for the tree). FREED BY: replays/ holds six rides on main; the riders' row O89.
+O2648. FREE NOW: the still of the game, then a second and a third coin; a run of the five files on a seat with the pictures is owed before any close. FREED BY: both waits are over by lot HX (the giants' layer `fox.ts`, the sheets' pack).
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O369 13,636, O367 12,623, O2648 9,823.
+- O2648: the two files that were not on main come with 17df4397 (STATED); a run of the five files on a seat with the pictures is owed before any close.
+
+#### Q giants_painter (3)
+
+```
+To Q giants_painter: 3 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O2614. FREE NOW: your one line (or the lead's) for the close: the read of the dead `angle` and of `diedIn`. FREED BY: read as met on main by floor reader 3 (rev 297); rows O2584 and O2599.
+O719. FREE NOW: a run of world/bodies/top and big/top on a seat that holds the originals. FREED BY: the giants' half read as met on main (rev 298).
+O1536. FREE NOW: go on with the Quarrelmaster's painter; your own test of him wants the pictures. FREED BY: both waits read met by floor reader 2 (rev 305, five shas under main).
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O719 12,949, O2614 7,932, O1536 3,366.
+- O719: the scene's half stands in O721, which waits on Brandon.
+- O1536: HOLD?: the scene's builder (rev 306) still names land 1's pack with his frames as left: the two differ; row O1602.
+
+#### J2 boss_roles_builder (3)
+
+```
+To J2 boss_roles_builder: 3 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O1553. FREE NOW: a caller for `unreachableMaxS`, or its removal. FREED BY: the Hart's wall is drawn as a barrier (barrier tests) and the comment is mended; rows O1547 and O1427.
+O1586. FREE NOW: your word that it changes no fight of today. FREED BY: 5da759ce and fbc8af8b are under main (warlord-la8-live-mark test); row O1594.
+O857. FREE NOW: a stale comment to mend and your one line. FREED BY: both doors built and asked, by tests of main (bombardier-la2, -la3, marksman-la3, beat-ground-tell); row O858.
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O857 7,850, O1553 1,987, O1586 1,813.
+
+#### G2 screens_helper_2 (2)
+
+```
+To G2 screens_helper_2: 2 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O2222. FREE NOW: your live measure of the price on Buy Confirm, and the dead move of `layPrice`. FREED BY: the third helper's rule of the pill is on main (3463cb00), row O2197.
+O75. FREE NOW: a run of `stills bound` and a look at a still of a view opened by `openLive` (floor reader 2 offers the run if it is dealt to him). FREED BY: `window.game.openLive(id, moment)` lays a view with no press (floor reader 6, rev 299).
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O75 4,150, O2222 3,449.
+
+#### V1 scaffold_builder (2)
+
+```
+To V1 scaffold_builder: 2 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O467. FREE NOW: one test, not begun: that a rift lands at most once in lingering_ground_every_s. FREED BY: the 3B line held (floor reader 4, rev 307); row O250.
+O154. FREE NOW: M11, a line not run (pm273 holds the close). FREED BY: the wiring into `src/app/store.ts` reads MET (floor reader 8, rev 298); row O64.
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O467 8,214, O154 4,227.
+- O154: who runs M11 is not said.
+
+#### Q kit_builder (2)
+
+```
+To Q kit_builder: 2 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O237. FREE NOW: a look at the twelve painted stills of Dec 3's kit, then your one line or the lead's. FREED BY: WORLD 15, row O798; the twelve sheets of 00a236d6 under c8fa7029 (STATED).
+O402. FREE NOW: one thing with O237, the same twelve stills (the reader's pick: lay it into O237). FREED BY: WORLD 15, row O798.
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O237 4,297, O402 3,048.
+
+#### F scene_builder (2)
+
+```
+To F scene_builder: 2 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O665. FREE NOW: the helpers' page ride (a whole build with a browser); the Hook and Cut-in stills wait on the look sample. FREED BY: your own mail of 8:37 PM (rev 307) names nothing left of the contract's; nearest rows O632 and O839.
+O333. FREE NOW: a look alone (a still can be made of a stored ride), then your one line or the lead's. FREED BY: the effects' painter reads x2, y2 (model.ts l.5500, l.5548): MET by floor reader 10 (rev 298).
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O333 14,215, O665 10,092.
+
+#### G screens_app_builder (2)
+
+```
+To G screens_app_builder: 2 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O499. FREE NOW: a look: no still of Pause was looked at. FREED BY: the kit's icons are on main (791638a5), row O497.
+O461. FREE NOW: the app's side of CHEVRONS 1 and HUD SLOTS 1. FREED BY: the kit's side is met (register), by floor reader 2 (rev 305).
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O461 3,109, O499 2,980.
+
+#### Q marks_painter (2)
+
+```
+To Q marks_painter: 2 of your rows now wait on nothing but you (read from the rows of rev 307; nothing run).
+O1317. FREE NOW: your look and a still: whether today's plain harmless cue of the War Banner is gone under the outline. FREED BY: R129 is on main by log, 72f5b52c; row O1315.
+O1351. FREE NOW: forms B and C of the Dawn Archon's slabs, a failing test first, at the hour the lead names for Land 8's unit. FREED BY: rows O2228 and O2229: on main by log, 91be8a11 (the board) and 9ebb8d3f (the beat's sentence).
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O1351 6,397, O1317 3,517.
+
+#### A contract_builder (1)
+
+```
+To A contract_builder: one row now waits on nothing but you (read from the rows of rev 307; nothing run).
+O2. FREE NOW: the 63 levels with no file and the NOT HELDs of rev 168 (the bed over every level). FREED BY: the riders' part stands on main, row O2355.
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O2 8,622.
+- O2: f507d2e0 is named by his word of rev 305, read on no tree by me.
+
+#### H riders_builder (1)
+
+```
+To H riders_builder: one row now waits on nothing but you (read from the rows of rev 307; nothing run).
+O94. FREE NOW: the figures under SIX_RIDES=1, a command you can run. FREED BY: the boss' six rides of addendum 007's rule 9 read BUILT; row O2005.
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O94 6,504.
+
+#### L2 sample_mapper (1)
+
+```
+To L2 sample_mapper: one row now waits on nothing but you (read from the rows of rev 307; nothing run).
+O444. FREE NOW: the plays of the row's last column, a line not run; your yes to the close is given. FREED BY: the frame's soft shove, row O132.
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O444 10,259.
+- O444: a line not run.
+
+#### DATA pipeline_builder (1)
+
+```
+To DATA pipeline_builder: one row now waits on nothing but you (read from the rows of rev 307; nothing run).
+O1254. FREE NOW: the three halves run on one seat (ui_kit.side ran 11 of 11 on a copy of c8fa7029 with the pictures; pm273 holds the close). FREED BY: the sheets' and the kit's reads are BUILT; rows O1238 and O1255.
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O1254 11,477.
+- O1254: pm273 holds the close.
+
+#### Q floors_builder (1)
+
+```
+To Q floors_builder: one row now waits on nothing but you (read from the rows of rev 307; nothing run).
+O3212. FREE NOW: the test's mend at `tests/sim/integration/ring-walled-ride.test.ts` l.134, lent to you, tests alone, one head over main; in your hand by your word of 8:58 PM. FREED BY: the data's builder's reading of the cause (LOT HZ) is laid on the row.
+```
+FOR THE KEEPER: CUT, the middle hidden, on every line; characters hidden: O3212 7,103.
+- O3212: the row names no owner; lent to the floors' builder, in his hand by his word of 8:58 PM; no head named yet.
+
+### PART (2): THE 53 WAITS WITH NO ROW BEHIND THEM
+
+A line each: the row | the owner waited on, as the latest reading has it | the thing awaited, in the row's own words | the one word | a note where one is needed. The word is MY JUDGEMENT by this rule: a piece of work that no row holds is A ROW IS OWED; a yes, a line or a reading is A WORD IS OWED; a named head that is not main is A LANDING.
+
+#### A ROW IS OWED (32)
+
+- O77 | screens_app_builder | «name pill, BUY word and price: no test» | A ROW IS OWED
+- O89 | tools_builder | «the gate M4, M5 not run on this main» | A ROW IS OWED | a run and no build; one reader lays it on the lead's order, one on the tools' builder
+- O113 | contract_builder, then enemies_builder | «`Enemy.rallyUntil` is the enemies' to read» | A ROW IS OWED | still it.todo in warlord.test.ts by the reading
+- O121 | scene_builder | «left: the bar of the standard, scene_builder's, then the giants' painter's, red first; no red stands for it» | A ROW IS OWED | SEE O1525, whose owner's line says the standard's health item is built and under main: the two want one look together
+- O167 | screens_app_builder | «post_revive has no test through the app» | A ROW IS OWED | the capture's half reads BUILT
+- O235 | scene_builder (no longer the app's builder) | «The blow's direction stands in in SCENE 16 (R15)» | A ROW IS OWED | the state's part is named CONTRACT 4's in the same line
+- O285 | screens_app_builder | «the app's call of `settingsLayout` and `pressRestoreRow`» | A ROW IS OWED
+- O296 | boss_roles_builder alone | «column: boss_roles_builder: a test of B368's end; the gate's M10» | A ROW IS OWED | the three other owners read BUILT or NOTHING FOUND
+- O332 | floors_builder | «a pair for each land not in the list is Q6's, and it waits on floors_builder» | A ROW IS OWED | the painted floors of the lands after the first; one thing with O1352, O2226, O2227 (and see O1628 of LOT QG2, the same lands' walls, on the phase)
+- O383 | screens_app_builder | «either an account given at the door (G's) or a save that has met them» | A ROW IS OWED
+- O443 | bodies_builder | «the Hound's picture is owed first, then the play review judges» | A ROW IS OWED | MARKED for the first ten minutes by the wait's line of rev 275
+- O592 | screens_app_builder, then scene_builder | «the app fills the field in the start and in every input's view» | A ROW IS OWED | the row names no owner of its own
+- O703 | the Land 8 team; for five lines no owner | «for the five lines of giants (B114, B247, B347, B611, B613) an owner his line does not name» | A ROW IS OWED | and before it the lead's naming of an owner for the five
+- O869 | screens_app_builder | «left: the gates' and lanes' markers as a table» | A ROW IS OWED
+- O893 | screens_app_builder | «Left: the app's builder's one line in src/app/game.ts.» | A ROW IS OWED | a line of code, not a word: setCovered is called in no file of src/app or src/ui
+- O925 | contract_builder (the stick); enemies_builder (the crowd's cards) | «contract_builder: the stick (the contract holds no place of it)» | A ROW IS OWED | the crowd's cards are left by the enemies' builder's pick: for those a word
+- O1060 | riders_builder | «the rider who chases, ordered by the lead after the rides on T44» | A ROW IS OWED | no such rider in bots/ or src/sim/rider by the reading
+- O1098 | bodies_builder | «its export reads the giants' box, so that a dying big body answers» | A ROW IS OWED
+- O1223 | effects_painter | «rotBurst (the Rot's splash NOT listed)» | A ROW IS OWED | this row itself serves, once laid under the effects' painter: it names no owner
+- O1352 | floors_builder | «a land's painted floor landed, for each land after the first» | A ROW IS OWED | one thing with O332, O2226, O2227
+- O1407 | scaffold_builder and the boss' side | «left: the two comments.» | A ROW IS OWED | two stale comments, one each; the reader offers the row cut in two
+- O1525 | boss_roles_builder and contract_builder | «a field of the fight the scene may read, and a hazard with an effect and a new neutral word» | A ROW IS OWED | floor reader 4's word of 8:51 PM stands in the cut middle
+- O1613 | marks_painter | «Left: the marks' painter's proof.» | A ROW IS OWED | this row itself serves, once moved to the marks' painter
+- O1743 | screens_app_builder | «CLOSE NO: left: the app's half, screens_app_builder» | A ROW IS OWED
+- O1835 | marks_painter (by the wait; the reading does not say whose brush) | «the painting of the seam, asked of him direct by the scene's builder» | A ROW IS OWED
+- O2226 | floors_builder | «the painted floors of the pale lands its owner names» | A ROW IS OWED | one thing with O332, O1352, O2227
+- O2227 | floors_builder | «the floor pictures of land 4» | A ROW IS OWED | one thing with O332, O1352, O2226
+- O2492 | kit_builder | «left: the kit builder's packing of a picture in strips, which no row of his holds» | A ROW IS OWED | the reading itself asks a row
+- O2617 | floor reader 7, then scaffold_builder | «the road cure of the core's half» | A ROW IS OWED | b965de97 holds the binder and the red, not the cure; it is a head that is not main
+- O2733 | sheets_builder | «left: the sheets' builder's pack of Land 1» | A ROW IS OWED | the same pack as O1535: if the pack of the sixth holds his layers it is a word and no row
+- O2932 | screens_app_builder | «his line that lays the level's light in the game» | A ROW IS OWED | whether that line stands is read by no one: a read of src/app settles it, and then it is a word
+- O2951 | weapons_builder, scene_builder, contract_builder | «each his part first, then the effects' painter's own for the picture» | A ROW IS OWED | three pieces, none built by the reading
+
+#### A WORD IS OWED (14)
+
+- O244 | the floors' painter (no longer the lords' builder) | «left: the floors' painter's one line: whether the decals he draws are rule 5's» | A WORD IS OWED
+- O325 | bodies_builder | «until the painted elite gives the hand» | A WORD IS OWED | the painted elite is on main; his word of the hand, by a look
+- O629 | screens_helper_3 | «next: screens_helper_3: one line» | A WORD IS OWED | the still of level_up is not made; a look or his line
+- O1137 | boss_builder | «his one word on the reads of the Breaker's files» | A WORD IS OWED | a word of his of 1:30 PM is named by the wait and stands in the cut middle: if it is his answer the row is on nothing
+- O1535 | sheets_builder | «whether the sheets' builder's pack of the sixth holds his layers» | A WORD IS OWED | a reading, settled by a run of keys, held and passed on a seat with the pictures
+- O2096 | boss_builder | «LEFT: the boss builder's one word» | A WORD IS OWED | the file that holds the stub's way stands at fe6199f8, a head that is not main
+- O2104 | marks_painter | «his three steps again on a throwaway union, a report only» | A WORD IS OWED | the readers differ whether his report closes it; by the keeper's word a line run on main is left
+- O2113 | marks_painter | «the marks' painter's one line that a hit on the knight lies in the pulse before step 6219» | A WORD IS OWED
+- O2370 | marks_painter | «what of his it waits on the line does not say» | A WORD IS OWED | his word, or the scene's builder's, of what is awaited; left `level.enemy.health`
+- O2554 | screens_app_builder | «his word whether the cure moves the rows' box» | A WORD IS OWED | my own row
+- O2876 | weapons_builder by one reader, scene_builder by another | «his word on the wait a Rune Stone stands before it flies» | A WORD IS OWED | the readers differ whose word
+- O2878 | scene_builder | «left: the blood's place, not read by the scene's builder: the scene's builder's one line» | A WORD IS OWED
+- O3102 | screens_app_builder | «the app's builder's yes, the door being in his file» | A WORD IS OWED | the sixth has landed
+- O3202 | pipeline_builder | «a second reading by the data's builder laid on the row; the column not moved by it» | A WORD IS OWED | his reading is laid and stands in the cut: read whole, it may free the row as it freed O3203, O3207, O3208, O3209
+
+#### A LANDING (7)
+
+- O196 | the second screens' helper, over floor reader 10's head | «over 62dc6870 on `agent/floor_reader_10-o196`, a head that is not main» | A LANDING | after it the Loadout's found row and its test, a row owed to the second screens' helper
+- O1182 | scene_builder (of the app's builder's words no line speaks) | «37f693f7, a head that is not main, in place of 4d57db06, is named for the lot after the seventh» | A LANDING
+- O1619 | floor reader 7 | «his measure 989b69c9, a head not landed and not in the line a8fdf2c9» | A LANDING | whether it lands is asked of the lead
+- O2816 | the Land 8 builder's head; the join is the enemies' builder's own | «cured by the Land 8 builder on 4dd79fda on `agent/land-8-freeze`, a head that is not main» | A LANDING
+- O3204 | the floors' builder's head, by loan | «O3204 handed in: ac1c4344259f975fb76cfccb5329555d2ea1d03b» | A LANDING
+- O3210 | the floors' builder's head, by loan | «O3210's 5e1b4af0 was read by the contract builder at 8:51 PM MT, yes to both guards, named to the lead» | A LANDING
+- O3211 | the floors' builder's head, by loan | «O3211 handed in: c60a700f7876920cfe9252f5e3c3901ae0b61e25» | A LANDING
+
+Four of the rows owed are one thing: O332, O1352, O2226 and O2227 all await the painted floors of the lands after the first, the floors' builder's. One row for those floors would stand behind all four; and by O1628 and O1735 of part (3) the same lands' walls and rims already stand as rows on the phase, so the floors may be the phase's too: yours to say.
+
+### PART (3): LOT QG2, THE 21 ROWS ON THE PHASE
+
+THE GROUND OF EVERY STAYS. No word shown to me in the 21 blocks, and no line of my three files, says the look sample is made or the tuning of a land is called. One line of rev 307 says the sample is still awaited: the scene's builder, on his own row O665 (LOT PJ): «the Hook and Cut-in stills, which wait on the look sample». If you hold a line that the sample is made, the rows of the look sample below go free at once and the count changes; I hold none.
+
+A line each: the row | its owner | which phase, by the row's own words | the words | my word | the last reading's column SHOWN, PART or HID | a note.
+
+- O95 | H riders_builder | Phase 4, the tuning of land 1 | «the lead's call of the tuning of land 1 (Phase 4); then H's own, once, on land 1» | STAYS ON THE PHASE | HID | the call of the tuning is the lead's own, so the phase here is his call; the frames half is the capture's and built
+- O1139 | Q floors_builder | the look sample (no number in the shown words) | «the look sample, under whose guard the Bridge's look is a working look» | STAYS ON THE PHASE | HID | both waits read met on main 817cc4b7 by its owner; «what is left is the Bridge's look», his own, one take, to the lead before any keys: free at the sample and not before
+- O1306 | no owner named | Phase 4, the tuning of land 4 | «the lead's call of the tuning of land 4 (Phase 4); then cards_chests_builder» | STAYS ON THE PHASE | HID | the wait itself names who measures: cards_chests_builder, on the riders' builder's test riders; the keeper may lay him as its owner
+- O1367 | H riders_builder | the tuning (no number in the shown words) | «the tuning, for which the finding waits by its word of 12:41 AM MT, Dec 5» | STAYS ON THE PHASE | SHOWN | «COLUMN: stays the phase / CLOSE: NO»; «no work now»
+- O1377 | Q floors_builder | Phase 3, the look sample | «the look sample of Phase 3, by his ruling of 2:36 PM MT, Dec 7» | STAYS ON THE PHASE | HID | «no third take, no shade laid by script, nothing more built on the row now»
+- O1411 | H riders_builder | Phase 3, by this row's words: «the tuning of Phase 3» (O95 and O1306 name the tuning Phase 4: the rows differ on the number) | «the tuning of Phase 3, for which the finding waits with the pack mend as its first lever» | STAYS ON THE PHASE | PART | one part reads THE LEAD'S: «the line to Brandon is the lead's / CLOSE: NO»; whether that line is written, no shown word says
+- O1485 | F scene_builder | Phase 3 | «Phase 3, by its owner's word (the scene's builder's mail of 8:59 AM MT, Dec 10) and the lead's pm180 (1)» | STAYS ON THE PHASE | HID | «on Phase 3's list», a row in the lead's words alone
+- O1628 | Q floors_builder | each later land's own unit; no number in the shown words | «owed with each land's wall and not before, its painter's own» | STAYS ON THE PHASE | HID | the last reading ends «and a test, the floors' builder's / -»; the same lands' floors are awaited by O332, O1352, O2226, O2227 of part (2)
+- O1735 | Q floors_builder | Phase 4's unit (land 2) | «Phase 4's unit, the floors' builder's / -» | STAYS ON THE PHASE | HID | the number stands in the last reading laid on the row, not in its wait; a row of land 2 on the lead's ruling to its owner
+- O1736 | Q floors_builder | land 2's unit; no number in the shown words (its sibling O1735 says Phase 4's unit) | «A row of land 2 named to me by the floors' builder on the lead's ruling to him» | STAYS ON THE PHASE | HID | the last reading ends «no part.json in its list; no test»
+- O1737 | F scene_builder | the look sample (no number in the shown words) | «the look sample, by its owner's word (the scene's builder's mail of 8:59 AM MT, Dec 10) and the lead's pm180 (1)» | STAYS ON THE PHASE | SHOWN | «COLUMN: stays the phase / CLOSE: NO»
+- O1741 | F scene_builder | the look sample (no number in the shown words) | «the look sample, by its owner's word (the scene's builder's mail of 8:59 AM MT, Dec 10) and the lead's pm180 (1)» | STAYS ON THE PHASE | SHOWN | «COLUMN: stays the phase / CLOSE: NO»
+- O1742 | F scene_builder | the look sample (no number in the shown words) | «the look sample, by its owner's word (the scene's builder's mail of 8:59 AM MT, Dec 10) and the lead's pm180 (1)» | STAYS ON THE PHASE | SHOWN | «COLUMN: stays the phase / CLOSE: NO»
+- O1842 | Q floors_builder | the look sample (no number in the shown words) | «the look sample, by the floors' builder's mail of 10:23 PM MT, Dec 9: the mild step taken (c4cf3f5a) and packed by the sheets' builder (95c99a0e, his word); left: the earth still softer than the grass» | STAYS ON THE PHASE | HID | A PLAYER MEETS IT AT THE START: «THE FLOOR IS SOFT AT THE CLOSER START», «A FAULT OF THE GAME THAT LANDED WITH T54»; the mild step is taken, the rest is held for the sample
+- O2150 | F scene_builder | Phase 3, through row O1485 | «left as it is and taken into row O1485 (the dim's hard edge, on Phase 3's list)» | STAYS ON THE PHASE | HID | one matter with O1485 by its owner's word: the keeper's pick whether it is laid into that row
+- O2360 | no owner named | no numbered phase: the play review | «a finding for the play review, the Sapper's lesson minute of level 3; the Land 3 team's pick, no test and no tuning, stands as a working pick, by the lead» | STAYS ON THE PHASE | PART | the lead's word is given (pm262), so it is no longer his for a word; the last reading ends «is the lead's to say) / RED: NONE / CLOSE: NO»: the hour of the review is his
+- O2634 | Q floors_builder | the look sample (no number in the shown words) | «the look sample, his pick, asked of the lead» | STAYS ON THE PHASE | SHOWN | its owner's own last line: «The row stays a thing of the look that waits on the phase; I write no new test for it and close nothing.»
+- O2667 | Q floors_builder | Phase 3, the look sample | «the look sample of Phase 3, by the floors' builder's mail of 7:29 AM MT, Dec 10: the two gates: his pick stands until the look sample» | STAYS ON THE PHASE | HID | taken so by the lead (his fb22), as its owner states it
+- O2678 | Q floors_builder | Phase 3, the look sample | «the look sample of Phase 3, by the guard, as its owner states it» | STAYS ON THE PHASE | PART | the last reading ends «a change to build after the sample / -»
+- O2865 | F scene_builder | Phase 3, the look sample, by its finder's word and not by its owner's or the lead's | «the look sample of Phase 3, by its finder's word (the effects' painter's mails of 3:42 PM and 4:14 PM MT, Dec 10)» | UNKNOWN | PART | the last reading ends «it is code, no take / CLOSE: NO»: if the sample's guard binds takes alone, this is NOW ON NOTHING, the scene's builder's own; its sibling of the same mail, O2878 (the blood and the figure over the bolt), stands on the scene's builder and not on the phase
+- O2893 | G2 screens_helper_2 | Phase 3, the look sample | «the look sample of Phase 3, MY PICK (the second screens' helper's mail of 5:11 PM MT, Dec 10)» | STAYS ON THE PHASE | SHOWN | «COLUMN: stays the phase / CLOSE: NO»; «whose the rule's place in the planning's windows is, UNKNOWN»; the pick stands by the lead (rev 268)
+
+BY PHASE. The look sample or Phase 3's list (13): O1139, O1377, O1485, O1737, O1741, O1742, O1842, O2150, O2634, O2667, O2678, O2865, O2893. The tuning or a later land's unit (7): O95, O1306, O1367, O1411, O1628, O1735, O1736. The play review (1): O2360.
+
+THREE THINGS FOR YOUR EYE. (a) The rows differ on the number of the tuning: O95 and O1306 say Phase 4, O1411 says «the tuning of Phase 3». (b) O2865 is my one UNKNOWN: the phase stands on it by its finder's word alone, and its last reading ends «it is code, no take». (c) O1306 and O2360 name no owner; O1306's own wait names cards_chests_builder as the one who measures.
+
+### NOT DONE, AND WHY
+
+- No row of the 132 was read whole: the cuts are as given. Nothing was fetched, so no sha was checked against a tree.
+- No owner was mailed; the blocks are for you to send or to hold.
+- In part (2) the word is one per row; where a row holds two things (a word and a piece of work) the note says so and the word is the heavier of the two.
+
 ## LOT PJ, PIECE 3 OF 3, WITH THE SUM (the keeper's mail of 11:45 PM MT, Dec 11): rows 125 to 187 (O1743 to O3253)
 
 Written 12:10 AM, Dec 12, MT (clock read). A reading for the keeper, by his two files; nothing run, nothing closed. The file mailed to him is LOT-PJ-piece3-weapons_helper.md; the same lines:
