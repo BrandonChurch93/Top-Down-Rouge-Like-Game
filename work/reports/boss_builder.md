@@ -1,5 +1,116 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 180: A MOVER (BY THE DATA UNDER IT AND BY MY ELEVEN SENDERS). THE KEEPER'S ROW O3351: THE ENTRY SOUNDS OF THE FRAME'S BODIES OF EVERY LAND ARE SAID ON THEIR KEYS. AND ONE LINE OF J 179 SET RIGHT
+
+WRITTEN 9:15 AM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-entry-keys-all`, over 18dd98e9
+(J 178, the red test). J 179 does not lie on this line: it is on `agent/boss_builder-o3143-enemies`.
+
+THE RULINGS: the lead's bb97 (c) (6:11 AM): each row is held to its own words in the plan; where the row
+names a key of the entry the sound is heard on the first step of that key and the data is cured, the data's
+builder adding the pairing and the key and I the one line in `sayEntryKeys`, the failing test first, a row at
+a time, Land by Land. bb98 (6:20 AM): `game-plan/SOUND.md` l.150 is the plan's own word and governs ("A prop
+that a card's Entry line draws sounds at entry, with its key pose, whether or not the same sound is a tell
+later"), so the seven rows that are a tell besides are cured too, the tell's pairing kept, ON ONE TERM: this
+record names the line of the card whose Entry draws that prop at that key.
+
+THE DATA'S HALF: the data's builder's ONE sha a8b88a025e6f547cdc54a077d78eabf3b9bdb804
+(`agent/pipeline_builder-o3351-entry-keys`), joined here as c42f2ded (no knot: my side had changed none of
+his 13 paths). The keys ride with THAT head: `views.cueNumbers` `entryKey` under each cue's id, read by him
+from the map `game-plan/sound/coverage.tsv` and the rows' own words. On main the map's keys are not in the
+data (the lead's bb98).
+
+MY HALF, a row a commit, each one name and one line of `sayEntryKeys` (`src/sim/boss/index.ts`), each said to
+the body the data pairs it with and to no other (`sayMoment`), on the first tick of its key counted from the
+tick the ring locks (`entryKeyBegins`). THE CARD'S ENTRY LINE of each (game-plan/boss-cards):
+- 94293942, B563, Giant Bog Drowned (LA3), `wet hook rasp`, key 1: LA3-blighted-mire.md l.189, "entry, hook
+  noses out".
+- 5a0acb65, B122, Drowned Colossus (LA3), `bell lip rasp`, key 2: LA3-blighted-mire.md l.18, "bell lip rises
+  side-on".
+- ee27e51b, B696, Giant Snow Stalker (LA5), its entry sound, key 2: LA5-frostpeak-pass.md l.189, "2. Drops
+  into a wide four-paw braking crouch, snow spraying ahead"; the row's own words: "Nothing plays on the bound
+  of key 1". It was asked a key early (on the lock's tick); now on its key.
+- 11573cee, B219, Avalanche Ettin (LA5), `twin-voice frost roar`, key 3: LA5-frostpeak-pass.md l.14, "3. ...
+  both heads roaring"; the row's own words: "Entry pose 3".
+- 4d1b0eaf, B246, Giant Glacial Ram (LA5), `Heavy cloven-hoof stomp`, key 1: LA5-frostpeak-pass.md l.203, "1.
+  Stomps out of the snowdrift".
+- 94706557, B275, Giant Iron Juggernaut (LA6), `Heavy iron-greave stomp`, key 1: LA6-ashen-citadel.md l.202,
+  "1. Stomps into the ring".
+- 511b2374, B613, Giant Blackthorn Knight (LA7), `glaive_swing`, key 3: LA7-gloaming-glade.md l.235, "3, it
+  raises the glaive upright". THE ROW OF THE SOUND LIST READS UNKNOWN ("no attack on the card swings the
+  glaive. It moves only at Entry key 3 ... and Death key 1"). It is built as A WORKING PICK OF THE LEAD'S
+  (bb97 (d), his ruling of 6:11 AM MT Dec 12), marked, for the first listening stop; the plan's file is not
+  touched. TO UNDO: the name `GLAIVE_RISES` and its line, and the data's key and pairing of B613.
+- ef881070, B353, Gold-Seam Titan (LA8), `titan_grind_step`, key 2: LA8-dawnreach-terrace.md l.42, "2, the
+  Titan steps through, the floor inlay flaring under its foot"; the map, coverage.tsv l.1675. It was asked a
+  key early; now on its key.
+- 7bfc0210, B414, Giant Brazen Eye-Wheel (LA8), `eyewheel_spin_up`, key 2: LA8-dawnreach-terrace.md l.227,
+  "2, it spins in place, sparks flying".
+- 0718ae6c, B417, Giant Brazen Eye-Wheel (LA8), `rim_sparks`, key 2: the same line l.227, "sparks flying".
+- 8fea775a, B420, Giant Dawn Lancer (LA8), `lancer_stamp`, key 2: LA8-dawnreach-terrace.md l.240, "2, it
+  stamps to attention".
+NO ROW STAYED OUT: every one of the eleven has a line of its card's Entry that draws the prop or the move.
+TO UNDO a row: its name and its line in `sayEntryKeys` (and the data's key and pairing, the data's builder's).
+
+TWO COMMITS MORE:
+- 8d26ec65, NO MOVER: `tests/sound/owed.json` (the sounds' file, the core maths builder's seat) falls by one
+  line BY HAND: the entry "LA7 Giant Blackthorn Knight" with its one line B613, three lines of the file. The
+  list's own rule (a line goes out in the rev that brings its sender); the file's tool cannot write on this
+  head (it refuses while six lines not mine are silent). HIS YES 8:33 AM, the lead's in bb102. HIS TERM: at
+  the join that holds every sender the file is made anew by its own road (SOUND_OWED_WRITE=1) and must come
+  out the same.
+- 2e09ffb7, NO MOVER, a comment alone: my test's head says it is cured since.
+
+THE FAILING TEST FIRST: `tests/sim/boss/frame-entry-key-sounds-every-land.test.ts` (18dd98e9) on the join
+c42f2ded, before any sender: 11 failed of 21 (the ten of J 178 and B613, a row of the file since the data
+names its key). After each sender, one run each: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0 failed; the row of that
+commit green in that run.
+
+MEASURED (my 11 lines, md5 4b213b9f453cd5e726ddcdc5e7538950; lowest free disk 2,260 MB), each run alone, niced:
+- `tsc --noEmit`: exit 0 after the join, and alone before each of the eleven commits and before 2e09ffb7 (13
+  runs; each log's 1 line is my wrapper's `ENDED 0`; tsc wrote none).
+- On 8fea775a (the eleven senders): `tests/sim/boss` whole: 442 files, 437 passed, 5 skipped whole, 0 failed;
+  7,528 tests passed, 139 skipped, 7 todo; exit 0. `tests/sim/boss/beats.test.ts` 38 of 38,
+  `tests/data/sound-triggers.test.ts` 41 of 41, `tests/data/cue-entry-keys.test.ts` 4 of 4,
+  `tests/sim/boss/giant-entry-key-sounds-first-land.test.ts` 5 of 5.
+- On 8d26ec65: `tests/sound/owed.test.ts` alone: 132 passed, 1 failed of 133. l.362 GREEN (it was red on
+  8fea775a by B613 alone). l.344 RED BY SIX LINES, NONE MINE AND NONE OF THIS ROW: B283 (Briar Boggart; cured
+  by Land 7's 179d7086, STATED, not under this head) and B292, B293 (Lantern Courtier), B315 (Death's-Head
+  Moth), B323 (Hollow Herald), B430 (Hob Horse-Thief), the roles' builder's. The ten lines of O3351 that the
+  data's head added at l.344 are gone.
+- On 8d26ec65: the Lands' tests of Lands 3, 5, 6, 7, 8 (`tests/lands/la3 la5 la6 la7 la8`): 71 files, 70
+  passed, 1 failed; 1,813 tests passed, 7 failed; exit 1. THE SEVEN RED, ALL OF
+  `tests/lands/la7/entry-key-sounds.test.ts` l.259 (16 tests there), THE ROLES' BUILDER'S ENTRIES, NONE MINE:
+  B292, B293, B294 (Lantern Courtier), B315 (Death's-Head Moth), B322, B323 (Hollow Herald), B430 (Hob
+  Horse-Thief). The lead's bb100: six said on their keys by the roles' builder's f9abfc1c (STATED by him, not
+  measured by me); B322 ruled in br210.
+- On 2e09ffb7: my test alone, 21 of 21.
+
+THE STORED RIDES OF THE LANDS (the data's builder, 7:24 AM: 11 stored rides of Lands 2 to 8 name each cue
+once; "if your join moves one, say so"): the files `tests/lands/la*/rides/*.md` that name these cues hold counts of askings
+by cue. I FOUND NO TEST THAT COMPARES THEM (none of the 71 files above failed on one); they move only when
+their own writers write them anew, and then the counts of these cues may differ (an asking more an entry;
+NOT MEASURED). NOT WRITTEN ANEW BY ME: they are not my files.
+
+NOT RUN: `tests/app`, `tests/capture`, `tests/sim` outside `tests/sim/boss`, the Lands' tests of Lands 1, 2
+and 4, the whole list, the build. NOT LAID on this head and so not ridden:
+`tests/sim/boss/entry-key-sounds-ride.test.ts` (the roles' builder's, on his heads).
+
+J 179'S LINE SET RIGHT (a fault of my words, named to the lead 8:14 AM; no amend): J 179 l.47 and my mails of
+8:05 and 8:08 said of the join 7527523c "9 of `tests/lands/la7/entry-key-sounds.test.ts`: the nine entry keys
+that are not mine". THAT IS WRONG. Read again in that run's log: SEVEN are the roles' builder's (B292, B293,
+B294, B315, B322, B323, B430) and TWO ARE MINE: B340 (Giant Redcap Cutthroat, `sickle_whet`) and B612 (Giant
+Blackthorn Knight, `slab_shield_thud`), cured in J 177 on ddcad76a, which lies under THIS head and not under
+the join's. "None new by the join" stands: the same nine were red on 815ef2e9. The lead's bb99 and bb100:
+that head comes into a round only with its red cured in the same round; ONE head of mine is to be made by a
+merge of that head with this one.
+
+FILES OF ANOTHER HAND IN THESE COMMITS: `tests/sound/owed.json` (the sounds', his YES in hand before the
+commit). By the join, the data's 13 paths as he made them.
+
+OWED, not in this head: B447, the Drowned Colossus's stone wade on Entry key 1 (the lead's bb101 and bb102):
+a head after the ONE head, the data's line first (his pick: a second number `stoneWadeEntryKey` under B447),
+my failing test first. The map's sounds without a row of the card's own name stay out until a row names them.
+
 ## J 179: A MOVER (BY BOTH SIDES UNDER IT; THE JOIN'S OWN HAND MOVES NO RIDE OF THE GAME): THE ENEMIES' BUILDER'S f80c9c4a JOINED INTO ROW O3143'S HEAD, BY THE LEAD'S bb97 (a)
 
 WRITTEN 8:03 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3143-enemies, this
@@ -68,6 +179,159 @@ over `tests/lands/la2/level-1-kiter.test.ts`: it is, by git (my 8 lines stand in
 
 None changed by my hand. `tests/tools/skips.list.ts` is the tools' file that every seat writes its own block
 in; I wrote no row, only kept both blocks. The enemies' builder's files came in by the join, as he made them.
+
+## J 178: NO MOVER, A TEST ALONE, RED ON PURPOSE, NO CURE. THE ENTRY SOUNDS OF THE FRAME'S BODIES OF EVERY LAND: TEN ROWS ARE NOT ASKED ON THEIR ENTRY KEY
+
+WRITTEN 5:52 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-entry-keys-all, this
+report's commit, two over ddcad76a3237650a3876b675b04728a982c63ba2 (agent/boss_builder-o3332, J 177). MY PICK
+by rule 24, said to the lead at 5:47 AM; TO UNDO: the head is not joined. It rides in no round by itself.
+
+- THE COMMIT: b00a054f50b29ceca6edd7647cdefb2a990baf47, ONE path, new, in my folder:
+  `tests/sim/boss/frame-entry-key-sounds-every-land.test.ts`. No file of src touched.
+- WHAT IT HOLDS: every fight of every land the frame plays itself (`kindOf`: a giant or a Breaker); of each
+  card, the rows of the sound list of its own name for which the data names an entry key or the map
+  (game-plan/sound/coverage.tsv) writes "<sound> at entry key <n>" on its line; each asked once in the
+  entry, on the first tick of its key, both seeds of the bed.
+- MEASURED (one run, alone, niced, --fsModuleCache=false): 18 rows of 14 cards in 26 fights, 52 rides. 20
+  tests: 10 passed, 10 failed, exit 1. (A), (B) green. GREEN ROWS: B064, B065, B071 (land 1), B340, B345,
+  B346, B612 (land 7), B415 (the Giant Brazen Eye-Wheel's eyewheel_roll, key 1).
+- THE TEN RED, in every ride of each.
+  Asked on NO tick of the entry: B563 Giant Bog Drowned, wet hook rasp, key 1; B122 Drowned Colossus, bell
+  lip rasp, key 2; B219 Avalanche Ettin, twin-voice frost roar, key 3; B246 Giant Glacial Ram, Heavy
+  cloven-hoof stomp, key 1; B275 Giant Iron Juggernaut, Heavy iron-greave stomp, key 1; B414
+  eyewheel_spin_up and B417 rim_sparks of the Giant Brazen Eye-Wheel, key 2; B420 Giant Dawn Lancer,
+  lancer_stamp, key 2.
+  Asked A KEY EARLY, on the lock's tick, for key 2: B696 Giant Snow Stalker's entry sound; B353 Gold-Seam
+  Titan, titan_grind_step.
+- NOT HELD (the map's sound has no row of the card's own name): the Giant Gargoyle Hound's chain_clatter
+  (the lead's bb96), the Drowned Colossus's stone wade, the Giant Frost Draugr's heavy snow crunch, the
+  Avalanche Ettin's Heavy snow crunch footsteps.
+- `tsc --noEmit` exit 0 before the commit. `node tools/skips.mjs --check` PASS. No other file ridden for
+  this record; the whole `npm test` NOT RUN.
+- A FAULT OF MY OWN IN THE FIRST RUN, mended before the commit: the test read a row's own words of a key
+  by their capitals alone and so failed (A) on B696 ("entry key 2"); the letters' case is set aside now,
+  and a key the data alone names (B219, "Entry pose 3") stands by the data.
+- THE READ OF 4:26 TO 4:34 AM (no commit, no join): the enemies' builder's f80c9c4a against my 815ef2e9 by
+  merge-tree: the kiter file merges without a knot; two knots, tests/sim/boss/wayout-real-reader.test.ts
+  (the seeds) and tests/tools/skips.list.ts (words). A FAULT OF MINE THERE, said at 4:32 AM to the prober
+  and the lead: one `git cat-file --batch-check` typed without GIT_NO_LAZY_FETCH=1 drew four small packs
+  unasked (164,803 B); killed at once, nothing removed.
+
+FILES OF ANOTHER HAND: none changed. The test loads tests/lands/la7/elite-ride.ts (`begin`, `hands`), by its
+owner's word of 3:27 AM.
+
+## J 177: THE ENTRY SOUNDS OF THE FIRST LAND'S GIANTS (THE KEEPER'S ROW O3332) AND OF TWO GIANTS OF LAND 7 (B340, B612, THE LEAD'S bb95 (2)): CURED. MY COMMIT NO MOVER; THE HEAD CARRIES THE DATA'S, WHICH MOVES MANIFEST
+
+WRITTEN 4:15 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3332, this
+report's commit, over my cure ebb27a1b2f4a3c7e0d983e1b9976269cd7fe619f, over the join
+01950c20670b9022cb8d2b27b1ee64574432fb16, whose two parents are my b726705be41423faf93d4dcbd18a858de26fdc8e
+(J 176) and the data's builder's 41f2e014792aea446e9d07bce519e44d56923809
+(agent/pipeline_builder-o3332-giant-entry, two commits over his 38b6dba3649200a77877b2d4fe0b33dc0599d59a).
+The join clashed nowhere (tree fe025fcf, as the merge-tree read); MANIFEST came whole from his side. Never
+rebased, never forced.
+
+THE CURE, in two halves. THE DATA'S (41f2e014, not mine): B064, B065, B071 paired ALSO with a moment of the
+body's own id, the attack's beat kept; entry key 2 named for B065 and B071 (B064 held 3); B340 and B612 a
+moment of their own id IN THE PLACE of the ring's lock. MINE (ebb27a1b, `src/sim/boss/index.ts`): five named
+cues (`CLEAVER`, `SNORT`, `HOUND_LANDS`, `WHET`, `SLAB`) and one line each in `sayEntryKeys`; each is said on
+the first tick of its own entry key, counted from the tick the ring locks, to the body the data keys it to
+and to no other (`sayMoment`). The beat of an attack stays the looking's (beats.ts).
+
+MY PICK OF THE COUNT (the lead's bb95 (2): "your pick of the count"): the same as every other entry key
+(`entryKeyBegins`): key n begins (n - 1) holds of `boss_entry_key_s` after the lock's tick. TO UNDO: another
+reader in the five lines.
+
+MEASURED, niced, one at a time (list 11 lines, md5 4b213b9f453cd5e726ddcdc5e7538950):
+- RED on the join 01950c20: `tests/sim/boss/giant-entry-key-sounds-first-land.test.ts` 3 failed of 5 (B064,
+  B065, B071, both runs of the bed); `tests/lands/la7/entry-key-sounds.test.ts` 9 failed of 15, (C) B340 and
+  (C) B612 among them; `tests/sound/owed.test.ts` l.344 names 11 lines without a sender.
+- GREEN at ebb27a1b: my file 5 of 5; (C) B340 and (C) B612 green; `tests/sim/boss/beats.test.ts` 38 of 38;
+  `tests/data/sound-triggers.test.ts` 30 of 30; `tests/data/cue-entry-keys.test.ts` 4 of 4.
+- `tests/sound/owed.test.ts` l.344 AT THIS HEAD: 6 LINES, none mine: B283 (as before; cured by Land 7's
+  179d7086, not under this head) and five that came with the data's 38b6dba3, whose senders are the roles'
+  builder's and not under this head: B292, B293 (Lantern Courtier), B315 (Death's-Head Moth), B323 (Hollow
+  Herald), B430 (Hob Horse-Thief).
+- THE WIDER LIST, 97 files: 93 passed, 3 failed, 1 skipped; 2,438 tests passed, 10 failed. THE 10, none
+  mine: seven of Land 7's file (B292, B293, B294, B315, B322, B323, B430: the roles' `entry`), two of
+  `tests/sound/pairing.test.ts` (B283), the one of `owed.test.ts` above. They were 12 before: B340 and B612
+  are gone.
+- `tsc --noEmit` exit 0 on the join and before my commit. `node tools/skips.mjs --check` PASS.
+- NOT RUN: tests/app/small-bar-ride.test.ts (of the stored kind on a line that moves the data's hash, the
+  prober's rule (D)); tests/ui/carry.test.ts, tests/ui/carried-blanks.test.ts (my lines lack what they
+  read); `node pipeline/data.mjs --check` (the same); the whole `npm test`.
+
+NO MOVER, MY COMMIT, BY READING, NOT BY A STORED RIDE: `sayMoment` emits an event and nothing else; no field
+of the state is written and no number drawn (as J 167, J 172). THE HEAD carries the data's 41f2e014, which
+moves MANIFEST (his word): stored rides are of another data set on it.
+
+NOT HERE: the Gargoyle Hound's `chain_clatter` (family B429 `chain_body`): the lead's bb96, a row of its own
+with the keeper (one cue holds one entry key today; the family has two). The second place B612's row names:
+a proposal, not built.
+
+FILES OF ANOTHER HAND: none changed by me. The data's paths came by the join, as he wrote them.
+
+## J 176: NO MOVER, A COMMENT ALONE. THE UNWRITTEN PICK OF callMarks IS NAMED (THE LEAD'S bb95 (4))
+
+WRITTEN 3:40 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3332, this
+report's commit, two over 17e59606523793bac38b8977f67989a9f93d134f (J 175).
+
+- THE COMMIT: 2985d34a6c19bf5dd158a700c5c5e5e3311ed5f5, src/sim/boss/index.ts, four lines of words over
+  `callMarks`, no line of code. THE PICK IT NAMES: at each step out from a mark's point, the side the angle
+  grows to is tried first, then the other (`[m, -m]`). No word of the plan names a side. TO UNDO: `[-m, m]`.
+- WHO FOUND IT: the roles' builder (3:10 AM), whose test tests/sim/boss/giant-sweep-call-marks.test.ts stands
+  in my folder on his head agent/boss-2-rows under my folder's terms. MY PICK OF THE PLACE (the lead left it
+  to me): this head, since it holds the file and is my next to push.
+- PROVEN: tsc --noEmit exit 0 before the commit (tsc writes no line; the log's one line is my wrapper's).
+  tests/sim/boss/giant-marks-free.test.ts and tests/sim/boss/beats.test.ts: 2 files, 57 tests, exit 0.
+  The red test of J 175 stands red as before, by intent, until the data's head is joined.
+- NOT DONE HERE: the cure of O3332 and of B340, B612 (the data's builder builds his one head now, over
+  38b6dba3649200a77877b2d4fe0b33dc0599d59a); B429's chain_clatter is left out by his pick and goes to the lead.
+
+## J 175: NO MOVER, A TEST ALONE, RED BY INTENT. THE KEEPER'S ROW O3332: THE ENTRY SOUNDS OF THE FIRST LAND'S GIANTS ARE ASKED ON NO TICK OF THEIR ENTRY
+
+WRITTEN 3:23 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3332, this
+report's commit, two over cc8e176a1e13912a092ad589a76ff23fcac2c9e0 (agent/boss_builder-entry-keys, J 172):
+the test aa3d39a708adc622ffcc917b38ca10df77e3121c, then this record. PICK (mine, rule 24): the base is
+cc8e176a, where the frame's sender of an entry key stands and nothing moves; not my later heads, which carry
+O3219's mover. J 173 and J 174 are on those heads (agent/boss_builder-o3219, -o3143), not under this one.
+THE UNDO: the head is left. Never rebased, never forced.
+
+THE ROW (the keeper, 3:17 AM, the roles' builder's reading, not ridden before): "a test like Land 7's for
+the Giant Boar Raider's entry, on a head of its own: is each of the two sounds asked on the first tick of
+its key today". THE ANSWER, MEASURED: NO.
+
+THE FILE: `tests/sim/boss/giant-entry-key-sounds-first-land.test.ts` (new, mine, in my folder). It is
+Land 7's `tests/lands/la7/entry-key-sounds.test.ts` laid on the giants of the land a new save starts in:
+his rows, his reading of a key's tick, his hand of a ride (it reads `begin` and `hands` of his
+`tests/lands/la7/elite-ride.ts`; nothing of his is changed). The land is read from the bed's first level,
+the giants from the levels' fights, each key from the row's own words, the data, or the map's line of the
+card (game-plan/sound/coverage.tsv): no number of the game typed; its limit is its own, 240,000 ms.
+
+MEASURED on the real loop, the bed's two seeds, on this head (free disk 2,300 MB, my 11 lines):
+- (A) the plan's words: green. (B) not idle: green (2 fights, 4 rides: the ring locks, the giant stands,
+  the entry is ridden through, no beat of his own before its end).
+- (C) THREE ROWS, EACH RED IN EVERY RIDE, the sound asked on no tick of the entry:
+  - B065, Giant Boar Raider, level 1: `cleaver_on_shield`, entry key 2 (the map's line; the data names no
+    key for it).
+  - B064, Giant Boar Raider, level 1: `giant_boar_snort`, entry key 3 (its own row's words and the data's).
+  - B071, Giant Gargoyle Hound, level 2: `hound_land`, entry key 2 (the map's line; the data names none).
+- `npx tsc --noEmit -p .`: exit 0, no line written. `node tools/skips.mjs --check`: PASS.
+5 tests: 2 passed, 3 failed, exit 1, as meant.
+
+NOT HELD, said: the Hound's `chain_clatter` (the map writes it at key 2; the list holds no row of his own
+name for it, only the family's B429 `chain_body`: whose it is to say on a key is not mine to pick; with the
+lead). The roles' bodies of the land (the Warchief, the Plunder-Rider, the Quarrelmaster) are not mine.
+
+THE CURE, NOT BUILT, its shape as row O3318's: the data's builder pairs each of the three with a moment of
+the body's own besides its beat (and names the map's key for B065 and B071 if the lead would have the data
+hold it); then one named line each in my `sayEntryKeys` (src/sim/boss/index.ts), as J 171 and J 172 did.
+I build my half when his sha stands.
+
+NOT RUN: any other file (nothing of src is touched); `node pipeline/data.mjs --check`; the whole `npm test`.
+
+### FILES OF ANOTHER HAND
+
+None changed. Read, not changed: Land 7's `tests/lands/la7/elite-ride.ts` (one line to its builder).
 
 ## J 174: ROW O3143'S HEAD BROUGHT UP TO MAIN AND TO J 173. THE ROW'S OWN THREE COMMITS ARE TESTS ALONE, NO MOVER; THE HEAD IS A MOVER BY WHAT NOW LIES UNDER IT (O3219, J 163)
 

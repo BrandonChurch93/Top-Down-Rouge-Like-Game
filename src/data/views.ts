@@ -807,9 +807,14 @@ export interface EliteNames { heading: EliteNameCard; file: string; caster: stri
 export type CueNumberCue =
   | "B007"
   | "B064"
+  | "B065"
+  | "B071"
+  | "B122"
   | "B179"
   | "B219"
+  | "B246"
   | "B262"
+  | "B275"
   | "B292"
   | "B293"
   | "B294"
@@ -821,9 +826,15 @@ export type CueNumberCue =
   | "B340"
   | "B345"
   | "B346"
+  | "B353"
   | "B403"
+  | "B414"
+  | "B417"
+  | "B420"
   | "B430"
+  | "B563"
   | "B612"
+  | "B613"
   | "B696";
 /** The keys of the cues' numbers: lastSeconds a count of seconds, entryKey and lostInTheDustKey the place of a key pose from one. */
 export type CueNumberName =

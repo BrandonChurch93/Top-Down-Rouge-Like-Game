@@ -868,6 +868,62 @@ function sayLanding(ctx: Ctx, body: { id: number; body: DataId }): void {
 const BOUND = 'B345';
 
 /**
+ * The entry sounds of the first land's giants (the keeper's row O3332, the lead's bb95 of Dec 12, 2026:
+ * "a fault a player meets in the first ten minutes"; tests/sim/boss/giant-entry-key-sounds-first-land.test.ts):
+ * the Giant Boar Raider's `cleaver_on_shield` (game-plan/sound/cues.tsv, B065; boss card "Entry: ... 2, it
+ * bangs the cleaver on the shield once"; the map, game-plan/sound/coverage.tsv: "cleaver_on_shield at entry
+ * key" of his line) and `giant_boar_snort` (B064: "also Entry key 3"; "3, it snorts, tusks up"), and the
+ * Giant Gargoyle Hound's `hound_land` (B071; "2, lands low"; the map: "hound_land at entry key" of his line).
+ * Each stays the beat of an attack besides, which the data pairs beside this moment and the looking says
+ * (beats.ts): it is not said here.
+ */
+const CLEAVER = 'B065';
+const SNORT = 'B064';
+const HOUND_LANDS = 'B071';
+
+/**
+ * Two giants of land 7 whose rows name an entry key and nothing else of the frame's (the lead's bb95 (2),
+ * RULED BY THE PLAN: "a player hears each on the first step of its own entry key, counted from the step the
+ * ring locks ...; not on the ring's lock itself"): the Giant Redcap Cutthroat's `sickle_whet` (B340, "Entry
+ * key 2") and the Giant Blackthorn Knight's `slab_shield_thud` (B612, "Entry key 2 (STATED)"). The second
+ * place B612's row names is a PROPOSAL of the plan and is not built.
+ */
+const WHET = 'B340';
+const SLAB = 'B612';
+
+/**
+ * The entry sounds of the frame's bodies of the other lands (the keeper's row O3351, kin of O3332; the
+ * lead's bb97 (c) and bb98 of Dec 12, 2026; tests/sim/boss/frame-entry-key-sounds-every-land.test.ts): a
+ * prop or a move that its card's Entry line draws, said on the first tick of the key the data names under
+ * the cue's id (views.cueNumbers `entryKey`; the data's builder's a8b88a02, whose map of the keys is
+ * game-plan/sound/coverage.tsv). Where the sound is the beat of an attack besides, the data pairs it
+ * beside this moment and the looking says it (beats.ts): it is not said here. One name a row, each with
+ * the line of its card (game-plan/boss-cards). To undo a row: its name and its line in sayEntryKeys.
+ */
+/** The Giant Bog Drowned's `wet hook rasp` (LA3, B563), Entry key 1: game-plan/boss-cards/LA3-blighted-mire.md l.189, "entry, hook noses out". */
+const HOOK_RASP = 'B563';
+/** The Drowned Colossus's `bell lip rasp` (LA3, B122), Entry key 2: game-plan/boss-cards/LA3-blighted-mire.md l.18, "bell lip rises side-on". */
+const BELL_LIP = 'B122';
+/** The Giant Snow Stalker's entry sound (LA5, B696), Entry key 2: game-plan/boss-cards/LA5-frostpeak-pass.md l.189, "2. Drops into a wide four-paw braking crouch, snow spraying ahead"; its own row: "Nothing plays on the bound of key 1". */
+const SNOW_BRAKE = 'B696';
+/** The Avalanche Ettin's `twin-voice frost roar` (LA5, B219), Entry key 3: game-plan/boss-cards/LA5-frostpeak-pass.md l.14, "3. ... both heads roaring"; its own row: "Entry pose 3". */
+const TWIN_ROAR = 'B219';
+/** The Giant Glacial Ram's `Heavy cloven-hoof stomp` (LA5, B246), Entry key 1: game-plan/boss-cards/LA5-frostpeak-pass.md l.203, "1. Stomps out of the snowdrift". */
+const HOOF_STOMP = 'B246';
+/** The Giant Iron Juggernaut's `Heavy iron-greave stomp` (LA6, B275), Entry key 1: game-plan/boss-cards/LA6-ashen-citadel.md l.202, "1. Stomps into the ring". */
+const GREAVE_STOMP = 'B275';
+/** The Giant Blackthorn Knight's `glaive_swing` (LA7, B613), Entry key 3: game-plan/boss-cards/LA7-gloaming-glade.md l.235, "3, it raises the glaive upright". A WORKING PICK OF THE LEAD'S (bb97 (d), Dec 12, 2026, 6:11 AM MT), marked, for the first listening stop: the sound list's row reads UNKNOWN and is not touched. */
+const GLAIVE_RISES = 'B613';
+/** The Gold-Seam Titan's `titan_grind_step` (LA8, B353), Entry key 2: game-plan/boss-cards/LA8-dawnreach-terrace.md l.42, "2, the Titan steps through, the floor inlay flaring under its foot"; the map, game-plan/sound/coverage.tsv l.1675. */
+const GRIND_STEP = 'B353';
+/** The Giant Brazen Eye-Wheel's `eyewheel_spin_up` (LA8, B414), Entry key 2: game-plan/boss-cards/LA8-dawnreach-terrace.md l.227, "2, it spins in place, sparks flying". */
+const SPIN_UP = 'B414';
+/** The Giant Brazen Eye-Wheel's `rim_sparks` (LA8, B417), Entry key 2: game-plan/boss-cards/LA8-dawnreach-terrace.md l.227, "2, it spins in place, sparks flying". */
+const RIM_SPARKS = 'B417';
+/** The Giant Dawn Lancer's `lancer_stamp` (LA8, B420), Entry key 2: game-plan/boss-cards/LA8-dawnreach-terrace.md l.240, "2, it stamps to attention". */
+const LANCER_STAMP = 'B420';
+
+/**
  * The sounds of the entry keys of a body the frame plays itself, a giant's and the Breaker's
  * (game-plan/SOUND.md l.150: "A prop that a card's Entry line draws sounds at entry, with its key pose";
  * ENEMIES-bosses.md l.227: "each entry key is held `boss_entry_key_s`", one after another from the tick the
@@ -876,11 +932,28 @@ const BOUND = 'B345';
  * and for no other (beats.ts). Asked on every tick of the entry. A role says its own in its `entry`
  * (role.ts). The bound and the landing: game-plan/sound/coverage.tsv, the map of the shared entry sound,
  * "gloamhound_bound at entry key" and "gloamhound_land at entry key" of the Giant Gloam Hound's line (the
- * keeper's row O3318). To undo: its line here.
+ * keeper's row O3318). The first land's giants: row O3332. The Cutthroat's and the Blackthorn Knight's: the
+ * lead's bb95. The other lands': row O3351. To undo: its line here.
  */
 function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, from: Tick): void {
   if (entryKeyBegins(ctx, BOUND, tick, from)) sayMoment(ctx, body, BOUND);
   if (entryKeyBegins(ctx, LANDING, tick, from)) sayLanding(ctx, body);
+  if (entryKeyBegins(ctx, CLEAVER, tick, from)) sayMoment(ctx, body, CLEAVER);
+  if (entryKeyBegins(ctx, SNORT, tick, from)) sayMoment(ctx, body, SNORT);
+  if (entryKeyBegins(ctx, HOUND_LANDS, tick, from)) sayMoment(ctx, body, HOUND_LANDS);
+  if (entryKeyBegins(ctx, WHET, tick, from)) sayMoment(ctx, body, WHET);
+  if (entryKeyBegins(ctx, SLAB, tick, from)) sayMoment(ctx, body, SLAB);
+  if (entryKeyBegins(ctx, HOOK_RASP, tick, from)) sayMoment(ctx, body, HOOK_RASP);
+  if (entryKeyBegins(ctx, BELL_LIP, tick, from)) sayMoment(ctx, body, BELL_LIP);
+  if (entryKeyBegins(ctx, SNOW_BRAKE, tick, from)) sayMoment(ctx, body, SNOW_BRAKE);
+  if (entryKeyBegins(ctx, TWIN_ROAR, tick, from)) sayMoment(ctx, body, TWIN_ROAR);
+  if (entryKeyBegins(ctx, HOOF_STOMP, tick, from)) sayMoment(ctx, body, HOOF_STOMP);
+  if (entryKeyBegins(ctx, GREAVE_STOMP, tick, from)) sayMoment(ctx, body, GREAVE_STOMP);
+  if (entryKeyBegins(ctx, GLAIVE_RISES, tick, from)) sayMoment(ctx, body, GLAIVE_RISES);
+  if (entryKeyBegins(ctx, GRIND_STEP, tick, from)) sayMoment(ctx, body, GRIND_STEP);
+  if (entryKeyBegins(ctx, SPIN_UP, tick, from)) sayMoment(ctx, body, SPIN_UP);
+  if (entryKeyBegins(ctx, RIM_SPARKS, tick, from)) sayMoment(ctx, body, RIM_SPARKS);
+  if (entryKeyBegins(ctx, LANCER_STAMP, tick, from)) sayMoment(ctx, body, LANCER_STAMP);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -3398,6 +3471,10 @@ function afterAttack(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, skip
  * answers no freePlace, or a land whose regular has no radius by the data, has no solid to answer for: the
  * marks stand on their points. The rider's clearance is asked at the birth as before (entryOf), not here.
  * To undo: lay every mark on its point again.
+ * PICK (which of the two sides is tried first at a step; no word of the plan or of this module named it,
+ * found by the roles' builder's sweep of Dec 12, 2026, 3:10 AM MT, who measured every test of the folder
+ * green with the other side first; the lead's bb95 (4): "name it in a comment"): the side the angle grows
+ * to, then the other (`[m, -m]` below). To undo: `[-m, m]`.
  */
 function callMarks(state: State, ctx: Ctx, fight: BossFight, kit: Kit, aim: number): Vec[] {
   const ring = fight.ring!;

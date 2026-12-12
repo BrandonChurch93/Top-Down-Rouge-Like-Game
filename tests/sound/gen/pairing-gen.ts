@@ -357,6 +357,39 @@ const BY_HAND: Record<string, Pair[]> = {
   B346: [pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B346'))],
   // The Giant Gloam Hound's bound: the strike of its card stays, and it is heard also at the key of the giant's own entry (O3318; the data's two hand rows).
   B345: [pair('attackBeat', key('enemy_la7_giant_gloam_hound', 'Pounce Chain', 'strike')), pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B345'))],
+  // Five cues of the boss roles heard also at a key of the body's own entry: the line each had stays (O3318; the data's hand rows).
+  B292: [pair('attackBeat', key('enemy_la7_lantern_courtier', 'Follow Her Through', 'tell')), pair('bossBeat', key('enemy_la7_lantern_courtier', 'B292'))],
+  B293: [pair('attackBeat', key('enemy_la7_lantern_courtier', 'Fall Back', 'strike')), pair('bossBeat', key('enemy_la7_lantern_courtier', 'B293'))],
+  B430: [pair('bossBeat', key(ANY, 'coins')), pair('bossBeat', key('enemy_la7_hob_horse_thief', 'B430'))],
+  B315: [pair('attackBeat', key('enemy_la7_deaths_head_moth', 'Rookery Call', 'strike')), pair('bossBeat', key('enemy_la7_deaths_head_moth', 'B315'))],
+  B323: [pair('attackBeat', key('enemy_la7_hollow_herald', 'Call to Arms', 'tell')), pair('bossBeat', key('enemy_la7_hollow_herald', 'B323'))],
+  // Three cues of Land 1's two giants heard also at a key of the giant's own entry: the line each had stays (O3332; the data's hand rows).
+  B064: [pair('attackBeat', key('enemy_la1_giant_boar_raider', 'Warcry Rally', 'recovery')), pair('bossBeat', key('enemy_la1_giant_boar_raider', 'B064'))],
+  B065: [pair('attackBeat', key('enemy_la1_giant_boar_raider', 'Warcry Rally', 'tell')), pair('bossBeat', key('enemy_la1_giant_boar_raider', 'B065'))],
+  B071: [pair('attackBeat', key('enemy_la1_giant_gargoyle_hound', 'Pounce Chain', 'strike')), pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B071'))],
+  // Two giants' cues whose whole row is their entry key: RULED on the first step of that key, not on the ring's locking (the lead, pb85 (2); the data's hand rows).
+  B340: [pair('bossBeat', key('enemy_la7_giant_redcap_cutthroat', 'B340'))],
+  B612: [pair('bossBeat', key('enemy_la7_giant_blackthorn_knight', 'B612'))],
+  // The Giant Bog Drowned's wet hook rasp: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B563: [pair('attackBeat', key('enemy_la3_giant_bog_drowned', 'Giant Hook', 'tell')), pair('bossBeat', key('enemy_la3_giant_bog_drowned', 'B563'))],
+  // The Drowned Colossus's bell lip rasp: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B122: [pair('attackBeat', key('enemy_la3_drowned_colossus', 'Breaker Charge', 'tell')), pair('bossBeat', key('enemy_la3_drowned_colossus', 'B122'))],
+  // The Giant Snow Stalker's own entry sound: its row names a key of the entry, so it is heard on the first step of that key, not on the ring's locking (O3351; the lead's bb97 (c); the data's hand row).
+  B696: [pair('bossBeat', key('enemy_la5_giant_snow_stalker', 'B696'))],
+  // The Avalanche Ettin's roar of two heads: the tell of its attack stays, and it is heard also at the pose of its own entry the row names (O3351; the lead's bb97 (c); the data's two hand rows).
+  B219: [pair('attackBeat', key('enemy_la5_avalanche_ettin', 'Quake Stomp', 'tell')), pair('bossBeat', key('enemy_la5_avalanche_ettin', 'B219'))],
+  // The Giant Glacial Ram's hoof stomp: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B246: [pair('attackBeat', key('enemy_la5_giant_glacial_ram', 'Wall Breaker', 'tell')), pair('bossBeat', key('enemy_la5_giant_glacial_ram', 'B246'))],
+  // The Giant Iron Juggernaut's greave stomp: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B275: [pair('attackBeat', key('enemy_la6_giant_iron_juggernaut', 'Wall Breaker', 'tell')), pair('bossBeat', key('enemy_la6_giant_iron_juggernaut', 'B275'))],
+  // The Gold-Seam Titan's grinding step: the plan's map gives it a key of the entry, so it is heard on the first step of that key, not when the body is set down (O3351; the lead's bb97 (c); the data's hand row).
+  B353: [pair('bossBeat', key('enemy_la8_gold_seam_titan', 'B353'))],
+  // The Giant Brazen Eye-Wheel's spin-up: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B414: [pair('attackBeat', key('enemy_la8_giant_brazen_eye_wheel', 'Pounce Chain', 'tell')), pair('bossBeat', key('enemy_la8_giant_brazen_eye_wheel', 'B414'))],
+  // The Giant Brazen Eye-Wheel's rim sparks: the strike of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B417: [pair('attackBeat', key('enemy_la8_giant_brazen_eye_wheel', 'Pounce Chain', 'strike')), pair('bossBeat', key('enemy_la8_giant_brazen_eye_wheel', 'B417'))],
+  // The Giant Dawn Lancer's stamp: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B420: [pair('attackBeat', key('enemy_la8_giant_dawn_lancer', 'Wall Breaker', 'tell')), pair('bossBeat', key('enemy_la8_giant_dawn_lancer', 'B420'))],
   B441: [
     pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B441')),
     pair('bossBeat', key('enemy_la2_giant_dire_wolf', 'B441')),

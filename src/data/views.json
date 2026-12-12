@@ -4946,6 +4946,30 @@
           "entryKey": 3
         }
       },
+      "B065": {
+        "cue": "B065",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Boar Raider (LA1): cleaver_on_shield",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B071": {
+        "cue": "B071",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Gargoyle Hound (LA1): hound_land",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B122": {
+        "cue": "B122",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Drowned Colossus (LA3): bell lip rasp",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B179": {
         "cue": "B179",
         "file": "game-plan/sound/cues.tsv",
@@ -4962,12 +4986,28 @@
           "entryKey": 3
         }
       },
+      "B246": {
+        "cue": "B246",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Glacial Ram (LA5): Heavy cloven-hoof stomp",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
       "B262": {
         "cue": "B262",
         "file": "game-plan/sound/cues.tsv",
         "name": "Marshal of Ruin (LA6): iron banner shaft slam",
         "numbers": {
           "entryKey": 2
+        }
+      },
+      "B275": {
+        "cue": "B275",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Iron Juggernaut (LA6): Heavy iron-greave stomp",
+        "numbers": {
+          "entryKey": 1
         }
       },
       "B292": {
@@ -5059,12 +5099,44 @@
           "entryKey": 2
         }
       },
+      "B353": {
+        "cue": "B353",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Gold-Seam Titan (LA8): titan_grind_step",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B403": {
         "cue": "B403",
         "file": "game-plan/sound/cues.tsv",
         "name": "Treasury Chariot (LA8): rail_clank",
         "numbers": {
           "entryKey": 4
+        }
+      },
+      "B414": {
+        "cue": "B414",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Brazen Eye-Wheel (LA8): eyewheel_spin_up",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B417": {
+        "cue": "B417",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Brazen Eye-Wheel (LA8): rim_sparks",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B420": {
+        "cue": "B420",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Dawn Lancer (LA8): lancer_stamp",
+        "numbers": {
+          "entryKey": 2
         }
       },
       "B430": {
@@ -5075,12 +5147,28 @@
           "entryKey": 1
         }
       },
+      "B563": {
+        "cue": "B563",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Bog Drowned (LA3): wet hook rasp",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
       "B612": {
         "cue": "B612",
         "file": "game-plan/sound/cues.tsv",
         "name": "Giant Blackthorn Knight (LA7): slab_shield_thud",
         "numbers": {
           "entryKey": 2
+        }
+      },
+      "B613": {
+        "cue": "B613",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Blackthorn Knight (LA7): glaive_swing",
+        "numbers": {
+          "entryKey": 3
         }
       },
       "B696": {
@@ -5117,7 +5205,18 @@
       "B322",
       "B345",
       "B346",
-      "B430"
+      "B430",
+      "B065",
+      "B071",
+      "B563",
+      "B122",
+      "B246",
+      "B275",
+      "B613",
+      "B353",
+      "B414",
+      "B417",
+      "B420"
     ]
   },
   "dropChances": {
