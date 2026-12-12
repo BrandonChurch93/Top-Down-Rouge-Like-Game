@@ -1,0 +1,201 @@
+// THE SEAT ON A PLATE THAT GROWS FOR A SECOND LINE UNDER ITS WORD (my ruling as the seat's owner, Dec 11, 2026,
+// 8:23 PM MT, on the second screens' helper's ask; the keeper's row O3220, marked for the first ten minutes).
+// UI5-1 paints the seat on a plate of a word and one line. The planning's LEVEL SELECT takes a second line under
+// the land's once a ride on the open level has ended (`menu.main.longest`; its module: "the plate grows; no word
+// is set smaller"). The seat's lengths are shares of the plate's HEIGHT, so on the grown plate the socket, the
+// rule's place and the gap grew with it and the room after the rule shrank: on the sideways phone LEVEL SELECT
+// ended on the plate's rivet (the second helper's measure on his twins of 645d1f08: 54.9 px of room lost, ink
+// 37.1 px on the rivet).
+// THE RULING: the seat's lengths along the plate are reckoned from the plate's height WITHOUT what the lines
+// beyond the first under its word add to it; socket and rule stay on the grown plate's middle line; the rule
+// stays as tall as its share of the grown plate (it parts the whole plate).
+// HELD HERE on plates made in the test (the planning's own twins are the second helper's files and lie on his
+// line): for every window and Text size where Main seats its first button (the upright phone's carries no icon),
+// the first carried moment of Main whose seated plate carries a word and
+// one line is painted as carried, and again with the plate grown by that line's room and a second line, a copy
+// of the first, laid under it. No number of the game is typed: every length is the carried file's own.
+import './fit/limit-files';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { compose, type Composed, type Item } from '../../src/ui/compose';
+import { COMMITTED, wellOf, type KitRegister, type Piece } from '../../src/ui/kit-register';
+import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import type { Kit } from '../../src/ui/paint';
+import { seatOf } from '../../src/ui/seat';
+import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
+import type { Family, Rect } from '../../src/ui/window-rule';
+import { nameOf, words } from '../../src/ui/words';
+import { lineWidth } from './fit/measure';
+import { READS_FILES_MS } from './fit/patience';
+import { everyElement, layoutsOf, type Held } from './fit/walk';
+
+/** The screen whose first button carries a line under its word. */
+const SCREEN = 'main_menu';
+/** The note of a plate whose icon has no seat (tests/ui/seat-moments.test.ts reads the same). */
+const NOTE = /STAND-IN on `([^`]+)`: the icon `([^`]+)` has no seat at the plate's left end with a rule after it/;
+/** What a drawn place may differ by from another drawing of it, in px: a sum of the same numbers made twice. */
+const FINE = 1e-6;
+/** The name the made line bears, told from the carried one's. */
+const MADE = ' made second line';
+
+const textOf = (el: LayoutElement): string | null => (el.text !== undefined ? el.text : el.text_key !== undefined ? words(el.text_key, el.vars) : el.name_id !== undefined ? nameOf(el.name_id) : null);
+/** The first seated plate of a file that carries a word with its icon and lines without: the plate, the word, the lines. */
+function plateOf(file: LayoutFile): { plate: LayoutElement; word: LayoutElement; lines: LayoutElement[] } | null {
+  for (const { el } of everyElement(file)) {
+    if (!NOTE.test((el as unknown as { note?: string }).note ?? '')) continue;
+    const kids = el.children ?? [];
+    const word = kids.find((kid) => kid.icon !== undefined && textOf(kid) !== null);
+    const lines = kids.filter((kid) => kid.icon === undefined && textOf(kid) !== null);
+    if (word !== undefined && lines.length > 0 && kids.length === lines.length + 1) return { plate: el, word, lines };
+  }
+  return null;
+}
+/** The first file with ONE line on such a plate, of each window and Text size. */
+const cases: Held[] = [];
+for (const held of layoutsOf(SCREEN)) {
+  if (plateOf(held.file)?.lines.length !== 1) continue;
+  if (!cases.some((had) => had.file.shape === held.file.shape && had.file.text_scale === held.file.text_scale)) cases.push(held);
+}
+/** The same file with the plate grown by its line's room and a copy of the line laid under the line. */
+function grown(held: Held): Held {
+  const file = structuredClone(held.file);
+  const { plate, lines } = plateOf(file)!;
+  const line = lines[0]!;
+  const [x, y, width, height] = line.box as [number, number, number, number];
+  plate.box = [plate.box![0]!, plate.box![1]!, plate.box![2]!, plate.box![3]! + height];
+  plate.children!.push({ ...structuredClone(line), name: `${line.name}${MADE}`, box: [x, y + height, width, height] });
+  return { ...held, file };
+}
+
+describe('the seat on a plate grown for a second line under its word (O3220)', () => {
+  type Pixi = typeof import('pixi.js');
+  type Paint = typeof import('../../src/ui/paint');
+  let pixi: Pixi;
+  let paint: Paint;
+  let Painter: Paint['ScreenPainter'];
+  let styleOf = new Map<string, string>();
+
+  beforeAll(async () => {
+    // PixiJS reads the browser's name when it is loaded; the test runs in node, which has none.
+    if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
+    pixi = await import('pixi.js');
+    paint = await import('../../src/ui/paint');
+    pixi.DOMAdapter.set({ ...pixi.DOMAdapter.get(), createCanvas: () => ({ getContext: () => null }) as unknown as ReturnType<ReturnType<typeof pixi.DOMAdapter.get>['createCanvas']> });
+    Painter = class extends paint.ScreenPainter {
+      // The word unmeasured, told the width of the plan's typeface and fitted in its room as the painter fits it (tests/ui/seat-moments.test.ts).
+      protected override word(item: Item & { kind: 'text' }) {
+        const style = styleOf.get(item.text);
+        const natural = style !== undefined ? Math.max(...item.text.split('\n').map((line) => lineWidth(line, style, item.sizePx))) : 0;
+        const fit = item.lines > 1 ? 1 : Math.min(1, item.rect.width > 0 && natural > 0 ? item.rect.width / natural : 1);
+        const made = new pixi.Text({ text: item.text });
+        made.label = `word:${item.text}`;
+        const width = item.lines > 1 ? Math.min(natural, item.rect.width) : natural * fit;
+        const height = item.sizePx * Math.max(item.lineHeight, 1) * fit;
+        Object.defineProperties(made, { width: { value: width }, height: { value: height } });
+        made.scale.set(fit);
+        made.position.set(item.rect.x + (item.rect.width - width) / 2, item.rect.y + (item.rect.height - height) / 2);
+        return made;
+      }
+    };
+  });
+
+  const kitOf = (register: KitRegister): Kit => ({ register, texture: () => pixi.Texture.WHITE, face: () => paint.STAND_IN_FACE, stamp: () => 1, ready: Promise.resolve(), faults: () => [] });
+  type Node = { label: string; x: number; y: number; width: number; height: number; scale: { x: number; y: number }; children?: Node[] };
+  const isA = (node: Node, kind: unknown): boolean => (node as { constructor: unknown }).constructor === kind;
+  const drawnOf = (node: Node, into: Node[] = []): Node[] => {
+    for (const kid of node.children ?? []) {
+      into.push(kid);
+      if (!isA(kid, pixi.Sprite) && !isA(kid, pixi.Text) && !isA(kid, pixi.Graphics)) drawnOf(kid, into);
+    }
+    return into;
+  };
+  function composed(held: Held): Composed {
+    const family = held.file.shape as Family;
+    const ref = referenceSize(family);
+    const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
+    styleOf = new Map();
+    for (const { el } of everyElement(held.file)) {
+      const text = textOf(el);
+      if (text !== null && el.style !== undefined) styleOf.set(text, el.style);
+    }
+    return compose(held.file, layoutWindow(win), {
+      overScene: false, words, nameOf, deviceScale: win.deviceScale,
+      cut: (part: string): boolean => COMMITTED.parts[part] !== undefined,
+      well: (piece: Piece, rect: Rect): Rect => wellOf(COMMITTED, piece, rect),
+    });
+  }
+  /** The seat of a file's plate as painted: the socket, the rule, the word (its place and how it is fitted), the plate's box. */
+  function seatOn(held: Held): { socket: Node; rule: Node; word: Node; plate: Rect } {
+    const of = seatOf(COMMITTED)!;
+    const made = composed(held);
+    const { plate, word } = plateOf(held.file)!;
+    const said = textOf(word)!;
+    const at = made.items.findIndex((item) => item.kind === 'text' && item.text === said && item.icon !== undefined);
+    const item = made.items[at]!;
+    let on: Rect | null = null;
+    for (let i = at - 1; i >= 0 && on === null; i -= 1) {
+      const one = made.items[i]!;
+      const [x, y] = [item.rect.x + item.rect.width / 2, item.rect.y + item.rect.height / 2];
+      if (one.kind !== 'text' && x >= one.rect.x && x <= one.rect.x + one.rect.width && y >= one.rect.y && y <= one.rect.y + one.rect.height) on = one.rect;
+    }
+    expect(plate.box).toBeDefined();
+    const painter = new Painter(kitOf(COMMITTED));
+    painter.show(made, null, null);
+    const drawn = drawnOf(painter.root as unknown as Node);
+    const inPlate = (node: Node): boolean => node.x >= on!.x - FINE && node.x <= on!.x + on!.width && node.y >= on!.y - FINE && node.y <= on!.y + on!.height;
+    const socket = drawn.find((node) => node.label === of.part && inPlate(node))!;
+    const rule = drawn.find((node) => node.label === `${of.part}:rule` && inPlate(node))!;
+    const text = drawn.find((node, i) => i > drawn.indexOf(socket) && node.label === `word:${said}`)!;
+    const out = { socket: { label: socket.label, x: socket.x, y: socket.y, width: socket.width, height: socket.height, scale: { x: 1, y: 1 } }, rule: { label: rule.label, x: rule.x, y: rule.y, width: rule.width, height: rule.height, scale: { x: 1, y: 1 } }, word: { label: text.label, x: text.x, y: text.y, width: text.width, height: text.height, scale: { x: text.scale.x, y: text.scale.y } }, plate: on! };
+    painter.destroy();
+    return out;
+  }
+  const who = (held: Held): string => `${held.screen}/${held.name}`;
+
+  it('the kit holds a seat, and a carried moment of Main with a word and one line on a seated plate is found for every window and Text size where Main seats such a plate', () => {
+    expect(seatOf(COMMITTED)).not.toBeNull();
+    const seats = layoutsOf(SCREEN).filter((held) => plateOf(held.file) !== null);
+    const pairOf = (held: Held): string => `${held.file.shape} ${held.file.text_scale}`;
+    expect(cases.length).toBeGreaterThan(0);
+    expect(cases.map(pairOf).sort()).toEqual([...new Set(seats.map(pairOf))].sort());
+  }, READS_FILES_MS);
+
+  it('the socket is no larger and stands no further in on the grown plate: its width, its height and its place across are those of the plate without the line', () => {
+    const faults: string[] = [];
+    for (const held of cases) {
+      const [was, now] = [seatOn(held), seatOn(grown(held))];
+      expect(now.plate.height).toBeGreaterThan(was.plate.height);
+      for (const key of ['x', 'width', 'height'] as const) if (Math.abs(now.socket[key] - was.socket[key]) > FINE) faults.push(`${who(held)}: the socket's ${key} ${was.socket[key].toFixed(2)} becomes ${now.socket[key].toFixed(2)}`);
+    }
+    expect(faults).toEqual([]);
+  }, READS_FILES_MS);
+
+  it('the rule stands where it stood and as thick: the room after the rule is that of the plate without the line', () => {
+    const faults: string[] = [];
+    for (const held of cases) {
+      const [was, now] = [seatOn(held), seatOn(grown(held))];
+      for (const key of ['x', 'width'] as const) if (Math.abs(now.rule[key] - was.rule[key]) > FINE) faults.push(`${who(held)}: the rule's ${key} ${was.rule[key].toFixed(2)} becomes ${now.rule[key].toFixed(2)}`);
+    }
+    expect(faults).toEqual([]);
+  }, READS_FILES_MS);
+
+  it('the word keeps its place across and is fitted no smaller', () => {
+    const faults: string[] = [];
+    for (const held of cases) {
+      const [was, now] = [seatOn(held), seatOn(grown(held))];
+      if (Math.abs(now.word.x - was.word.x) > FINE) faults.push(`${who(held)}: the word starts at ${was.word.x.toFixed(2)}, on the grown plate at ${now.word.x.toFixed(2)}`);
+      if (now.word.scale.x < was.word.scale.x - FINE) faults.push(`${who(held)}: the word is fitted at ${was.word.scale.x.toFixed(3)}, on the grown plate at ${now.word.scale.x.toFixed(3)}`);
+    }
+    expect(faults).toEqual([]);
+  }, READS_FILES_MS);
+
+  it('GUARD: socket and rule stand on the grown plate\'s middle line, and the rule is as tall as its share of the grown plate', () => {
+    const of = seatOf(COMMITTED)!;
+    for (const held of cases) {
+      const now = seatOn(grown(held));
+      const middle = now.plate.y + now.plate.height / 2;
+      expect(Math.abs(now.socket.y + now.socket.height / 2 - middle), who(held)).toBeLessThan(FINE);
+      expect(Math.abs(now.rule.y + now.rule.height / 2 - middle), who(held)).toBeLessThan(FINE);
+      expect(Math.abs(now.rule.height - of.seat.rule_tall * now.plate.height), who(held)).toBeLessThan(FINE);
+    }
+  }, READS_FILES_MS);
+});
