@@ -35,6 +35,7 @@ import { settingNumber } from '../../data/index';
 import { paintNumbers } from '../marks/numbers';
 import { edgeAndShadow } from '../bodies/plan';
 import type { FrameBook } from './steel';
+import { LEG_KNIFE } from './strays';
 
 const TURN = Math.PI * 2;
 
@@ -215,6 +216,50 @@ export const STOUT = 'fx-quarrel-stout/quarrel', STOUT_MASK = 'fx-quarrel-stout/
  * missile's own outline").
  */
 const isArrowed = (l: QuarrelLook): boolean => l === 'arrowed' || l === 'arrowedwide';
+
+/**
+ * WHOSE MISSILE IS WHICH PIECE (src/contracts/world.ts, WorldItem.by, the lead's ct86 of Dec 10, 2026: "on kind
+ * `shot` the item says which missile it is ... the id of the data of the body that loosed the missile"): the body's
+ * id of the data, as the scene writes it, and the pack's frame its missile is. A body that is not named here
+ * looses the quarrel, as every shot did before the word (the Crossbowman's own; for any other shooter a stand-in,
+ * said: kit/FAULTS.md, "one thing reads as another").
+ * The Fox Plunder-Rider, the Runner of land 1's level 6 (kit card R2, Knife Flick: "three knives fanned between
+ * its fingers ... the knives fly"): the painted knife the leg lays before the release (strays.ts, LEG_KNIFE; the
+ * kept take 1 of assets-src/fx-knife), so that the knife of the leg is the knife of the lane.
+ */
+export const THROWN: Readonly<Record<string, string>> = { enemy_la1_fox_plunder_rider: LEG_KNIFE };
+
+/**
+ * THE KNIFE'S OWN FIGURE, for the two lines (PICKS K1 to K4; BALANCE-feel.md l.200, "Both lie outside the
+ * missile's own outline"). The lines are laid about these parts, as about the arrow's, and the painted knife lies
+ * over them at its own size.
+ * K1: each part is a stretch of the knife's length and a share of its breadth, tip at 1, MEASURED on the kept
+ * piece (assets-src/fx-knife/pieces/knife.png, its painted box 1878 by 366 px, Dec 11, 2026, between 5:08 and 5:11 PM MT): the
+ * pommel's ring to 0.115 of the length and 0.71 of the breadth; the grip to 0.38 at 0.59; the guard to 0.425 at
+ * 0.98; the blade broad (0.99) to about 0.62, and from there narrowing to its point. The blade's small notch behind
+ * its shoulders (0.43 to 0.47, 0.70 broad) is laid as blade: the knife's own dark paint shows in it, a pixel and a
+ * half in the wide window. The point is one triangle: the painted blade bellies out of it by at most 0.08 of the
+ * breadth a side (under a pixel in the wide window), and the picture lies over the line there.
+ * K2: the pieces are laid no longer than the plan's most (l.203, `shot_body_max_len_L`) and as broad as the
+ * frame says the knife is; nothing of them is a share of the disk. THE FIT (l.203) then holds for the Runner's
+ * disk (kit card R2, `wide_L`, halved) by the knife's own breadth and the two lines; held by
+ * tests/world/effects/shot-knife.test.ts on sixteen ways. A ROW FOR THE DAY IT COMES: a thrower of a broader disk
+ * than the Runner's would fail it and is measured when such a body is built.
+ * K3: one dark iron under the picture (the arrow's head's own): paint of the missile, of no palette of danger,
+ * seen only where the picture's outline stands inside these parts.
+ * K4: THE KNIFE DOES NOT TURN OVER IN FLIGHT. It flies point first along its way, as the leg lays it before the
+ * release (strays.ts) and as the plan's shot does (l.202, "Nothing in the shot pulses or flashes"); the card says
+ * "the knives fly" and no more. To undo: a turn by the way flown, in `knifeParts`.
+ */
+export const KNIFE = {
+  steel: 0x565c64,
+  /** from, to (shares of the length, the butt at 0, the point at 1), breadth (a share of the knife's own). */
+  ring: [0, 0.115, 0.71],
+  grip: [0.115, 0.38, 0.59],
+  guard: [0.38, 0.425, 0.98],
+  blade: [0.425, 0.62, 0.99],
+  point: [0.62, 1, 0.99],
+} as const;
 const isStout = (l: QuarrelLook): boolean => l === 'stout' || l === 'stoutfitted';
 
 function clamp01(v: number): number { return v < 0 ? 0 : v > 1 ? 1 : v; }
