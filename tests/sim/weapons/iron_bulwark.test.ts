@@ -4,7 +4,7 @@
 // contract's revision 1, and this weapon's own answer `bulwarkBlock`). Every expected number is read from
 // the data or computed from settings.
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import { ZOOM_NONE, setViewBase } from '../../../src/sim/contract/index';
 import type { Fixture, RiderHit } from '../../../src/sim/contract/index';
 import { weapons } from '../../../src/sim/weapons/index';
@@ -22,6 +22,8 @@ const recharge = (r: CheckRow) => rowSetting('w_bulwark_recharge_s', r);
 const charges = (r: CheckRow) => rowSetting('w_bulwark_charges', r);
 const pushL = (r: CheckRow) => rowSetting('w_bulwark_push_L', r);
 const bleeds = (r: CheckRow) => rowSetting('w_bulwark_bleed', r) as unknown as boolean;
+/** The data's name of the Bleed stacks one wave hit lays where the row says Bleed (the evolved form's). */
+const BLEED_STACKS_NAME = 'w_bulwark_bleed_stacks_per_hit_evolved';
 
 /**
  * The check's waves a second over the pulse's own (check_weapons.py l.259; BALANCE-weapons.md l.574): under
@@ -113,11 +115,12 @@ describe('the Iron Bulwark: the wave', () => {
       expect(direct(fx, r).map((h) => h.enemyId).sort((a, b) => a - b)).toEqual([foe.id, elite.id, boss.id]);
     });
 
-    it(`${r.label}: the wave ${bleeds(r) ? 'lays one Bleed stack a hit' : 'lays no Bleed'}`, () => {
+    it(`${r.label}: the wave ${bleeds(r) ? `lays the Bleed stacks of its name a hit (${BLEED_STACKS_NAME})` : 'lays no Bleed'}`, () => {
       const fx = weaponFixture(ID, r.rank, r.form);
       const foe = still(fx, radius(r) / 2, 0);
       run(fx, waveTicks(fx));
-      expect(((foe.status['bleed'] as unknown[] | undefined) ?? []).length).toBe(bleeds(r) ? 1 : 0);
+      // The count by its name in the data (ROW O3303), typed nowhere here.
+      expect(((foe.status['bleed'] as unknown[] | undefined) ?? []).length).toBe(bleeds(r) ? proseNumber(BLEED_STACKS_NAME) : 0);
     });
   }
 
