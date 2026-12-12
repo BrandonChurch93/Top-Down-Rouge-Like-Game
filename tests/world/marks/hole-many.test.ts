@@ -1794,3 +1794,83 @@ describe('row 21 of the sweep of hole.ts: a sink that cuts, its lengths not said
     }
   });
 });
+
+describe('row 22 of the sweep of hole.ts: written from what lived rows 14 to 19', () => {
+  const X = 3;
+  const Y = -2;
+  /** All of the ground from `c` to the right of X on is taken. */
+  const beyondX = (c: number): Cutter => lessOf([[-1, 0, -(X + c)]]);
+  /** A level box about X, Y less its right quarter, laid over its neighbours by `lap` with the bar said. */
+  const boxCut = (sx: number, sy: number, lap: number, bar: number): ReturnType<typeof cutParts> => cutParts(beyondX(sx / 4), 0.01, 'box', X, Y, sx, sy, 0, 0, 0, lap, 4, bar);
+
+  it('a box no longer than two of its widths is no bar, along either of its sides: it is cut as with no bar said', () => {
+    for (const [sx, sy] of [[4, 2], [2, 4], [2, 2]] as const) {
+      const plain = boxCut(sx, sy, 0.02, 0)!;
+      expect(plain.length).toBeGreaterThan(0);
+      expect(boxCut(sx, sy, 0.02, 5), `${sx} by ${sy}`).toEqual(plain);
+    }
+    // One a little longer is a bar, along either side.
+    expect(boxCut(4.5, 2, 0.02, 5)).not.toEqual(boxCut(4.5, 2, 0.02, 0));
+    expect(boxCut(2, 4.5, 0.02, 5)).not.toEqual(boxCut(2, 4.5, 0.02, 0));
+  });
+
+  it('a box no wider than two laps is too thin to be moved in, along either of its sides: it is cut as with no bar said', () => {
+    for (const [sx, sy] of [[4, 0.5], [0.5, 4]] as const) {
+      for (const lap of [0.25, 0.3]) {
+        const plain = boxCut(sx, sy, lap, 0)!;
+        expect(plain.length).toBeGreaterThan(0);
+        expect(boxCut(sx, sy, lap, 1), `${sx} by ${sy}, lap ${lap}`).toEqual(plain);
+      }
+      // One a little wider than two laps is a bar.
+      expect(boxCut(sx, sy, 0.24, 1)).not.toEqual(boxCut(sx, sy, 0.24, 0));
+    }
+  });
+
+  it('a thin box with a bar said and no lap is cut as with no bar said', () => {
+    const plain = boxCut(4, 0.5, 0, 0)!;
+    expect(plain.map((q) => q.shape)).toEqual(['box']);
+    expect(boxCut(4, 0.5, 0, 1)).toEqual(plain);
+    expect(boxCut(4, 0.5, -0.1, 1)).toEqual(plain);
+  });
+
+  it('a part of a disc the cutter meets only beside it, within one slice of its side, is not cut', () => {
+    // A sector of 1 to each side of its way, radius 2; a small square 1.5 from its middle, 1.2 from its way.
+    const hx = X + 1.5 * Math.cos(1.2);
+    const hy = Y + 1.5 * Math.sin(1.2);
+    const beside = lessOf([[1, 0, hx + 0.1], [-1, 0, -(hx - 0.1)], [0, 1, hy + 0.1], [0, -1, -(hy - 0.1)]]);
+    expect(cutParts(beside, 0, 'sector', X, Y, 2, 2, 0, 1, 0)).toBeNull();
+    // The same square turned to within the sector cuts it.
+    const hx2 = X + 1.5 * Math.cos(0.8);
+    const hy2 = Y + 1.5 * Math.sin(0.8);
+    expect(cutParts(lessOf([[1, 0, hx2 + 0.1], [-1, 0, -(hx2 - 0.1)], [0, 1, hy2 + 0.1], [0, -1, -(hy2 - 0.1)]]), 0, 'sector', X, Y, 2, 2, 0, 1, 0)).not.toBeNull();
+  });
+
+  it('a wide cone\'s pieces cut as one: the slices the cutter does not meet are laid as one true sector for each piece, and no other', () => {
+    const calls: unknown[][] = [];
+    const sink = { add: (...words: unknown[]) => { calls.push(words); }, picture: () => undefined } as unknown as WorldSink;
+    // Towards its right, 2.5 to each side; all of the ground from 0.3 to the right of its middle on is taken.
+    const bands = bandsOf(cutSink(sink, beyondX(0.3), 0.01), 0x123456, 1)!;
+    expect(bands(X, Y, 0, 2.5, [0.2, 0.6, 1])).toBe(true);
+    const sectors = calls.filter((c) => c[0] === 'sector');
+    // Two runs, one at each side of the cone; for each the piece from 0.2 to 0.6, then the piece from 0.6 to 1.
+    expect(sectors).toHaveLength(4);
+    // With 0.01 named a slice of a circle of radius 1 is a sixteenth of half a turn at the widest: 26 even slices.
+    const each = 5 / 26;
+    for (const run of [sectors.slice(0, 2), sectors.slice(2)]) {
+      const [low, high] = run as [unknown[], unknown[]];
+      expect(low.slice(1, 5)).toEqual([X, Y, 0.6, 0.6]);
+      expect(high.slice(1, 5)).toEqual([X, Y, 1, 1]);
+      expect(low[9]).toBeCloseTo(0.2 / 0.6, 12);
+      expect(high[9]).toBeCloseTo(0.6, 12);
+      expect(low.slice(5, 9)).toEqual(high.slice(5, 9));
+      const way = Math.abs(high[5] as number);
+      const half = high[8] as number;
+      // It runs from the cone's side to the first slice whose outer side, moved out to the circle, the cutter meets.
+      expect(way + half).toBeCloseTo(2.5, 9);
+      const near = way - half;
+      expect(Math.cos(near) / Math.cos(each / 2)).toBeLessThanOrEqual(0.3 + 1e-9);
+      expect(Math.cos(near - each) / Math.cos(each / 2)).toBeGreaterThan(0.3);
+    }
+    expect((sectors[0]![5] as number) + (sectors[2]![5] as number)).toBeCloseTo(0, 9);
+  });
+});
