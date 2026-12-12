@@ -5,6 +5,27 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 167 HANDED IN: 68001db7, MEASURED ALONE (written 6:18 PM MT by the clock, Dec 11, 2026); the mail went to the lead at 6:18 PM with the six sheets; THE MAIN IT HOLDS IS 57b00891
+
+THE HANDED SHA: `68001db753acc1f177b30411698799e9422c0489` on `agent/world-kit-lands`. This block is in a child over it (a report alone; no code). What it holds is the block under this one.
+
+MEASURED ALONE on exactly that sha, nothing beside it on this seat, 5:47:04 to 6:17:40 PM MT by the run's own clock reads (`/tmp/k167/run1/times.txt`; free 5,038 MB before, 5,027 after):
+- `npx tsc --noEmit -p .`: exit 0, 0 lines.
+- `bash assets-src/ui-kit/join/checks.sh`: 43 of 44; the one is `picture-memory --check :: picture-ledger: FAIL` (known: the ledger's file is its keeper's and is made anew at the join).
+- The kit's list (tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts): 73 files passed; 503 passed, 17 expected fail, 0 failed; 1,069.80 s. It holds tests/world/kit/ui_kit.lay.test.ts, which rides the real loop.
+- The focus list (the same 53 files as KIT 166's): 51 files passed, 1 failed, 1 skipped; 813 passed, 3 failed, 3 skipped. The three, as on KIT 166, are of tests/ui/paint-title.test.ts: "a turn lets go and takes the paintings alone: no other picture of the menus moves", "the menus of a family hold what a kit told no family holds, less the three paintings of the other families", "the pixels the menus of a family hold are every window's less the other three paintings'".
+- `npm run marks`: exit 1; its last line: "marks: FAIL  1244 pictures read of this tree (1202 named by a row of ASSETS.md, 42 with no row); ... 7 faults; record: out/work/marks/marks.json". The seven are rows of ASSETS.md owed by the lead's pen, as on KIT 166.
+- `npm run build`: exit 0.
+- `git status --short --no-renames` after the run: nothing.
+
+NOT RUN: the whole `npm test`; anything on a tree joined with main c8fa7029.
+
+OUTSIDE MY FOLDERS in 1f8d5725..68001db7: `src/ui/part-edges.json` alone, written by `tests/ui/fit/part-edges.py`. `src/data/MANIFEST.json` and no ride's hash move. `pipeline/PICTURE-MEMORY.tsv` is untouched.
+
+TO G3 at 6:19 PM (low): the sha, what his table reads anew on the short files, and that no item of the page moves.
+
+NEXT, named to the lead in the hand-in: KIT 168, row (x) of the lay test held by the word's middle as (w), red first.
+
 ## KIT 167 BUILT: SIX LONG PLATES WITH A PLAIN RUN SHIP WITH A SHORT RUN OF 64 PX (the keeper's row O3095), CUT BY CODE, NOTHING GENERATED; THE PEAK FALLS FROM 296.5 TO 291.8 MB OF 300; A SEVENTH, THE BOSS'S NAME PLATE, TRIED AND TAKEN OUT AGAIN BECAUSE IT MOVED THE PAGE; EACH RIDES ONLY ON THE LEAD'S LOOK (written 5:46 PM MT by the clock, Dec 11, 2026; the whole run is not yet made when this is written: its figures go in the block of the hand-in, above this one)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
