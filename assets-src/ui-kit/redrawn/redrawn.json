@@ -1,5 +1,5 @@
 {
-  "note": "Written by `python3 assets-src/ui-kit/redrawn/make.py`; never by hand. Every picture of trim/asked.json `redrawn` painted again larger: `file` in this folder with its sha256, made of the kept take `take` (the tool's file, untouched) for the record's picture `of` (untouched). `box`: the drawn box of the take, in its px. `stretch`: the take's width over its height against the record's. `tone`: where the made picture's colours were set to the record's, the one rule laid on every pixel (`rule`: for each channel of the record, the weights of the made picture's red, green and blue and a constant), the mean of the shape before and after and the record's, and the mean difference from the record before and after, of 255. `same`: how near the made picture stands to the record's, laid on it at the record's size: `shape`, the px both draw over the px either draws; `colour`, the mean difference of a channel where both are whole, of 255. `mask`: the well of a track, read on the made picture by the record's measure (wells/wells.json `measure`), with its bounds. `rows` are the numbers of each row that draws the picture, in the made file's px. A row with no `take` (`by_code`) is made of the record's own picture by code and of nothing else: `gain`, how far its enlarged edge was steepened about its half; `soft`, the px neither clear nor whole of the record's and of the made picture. The rest is the plan's own (pipeline/art/ui_kit.trim.mjs).",
+  "note": "Written by `python3 assets-src/ui-kit/redrawn/make.py`; never by hand. Every picture of trim/asked.json `redrawn` painted again larger: `file` in this folder with its sha256, made of the kept take `take` (the tool's file, untouched) for the record's picture `of` (untouched). `box`: the drawn box of the take, in its px. `stretch`: the take's width over its height against the record's. `tone`: where the made picture's colours were set to the record's, the one rule laid on every pixel (`rule`: for each channel of the record, the weights of the made picture's red, green and blue and a constant), the mean of the shape before and after and the record's, and the mean difference from the record before and after, of 255. `same`: how near the made picture stands to the record's, laid on it at the record's size: `shape`, the px both draw over the px either draws; `colour`, the mean difference of a channel where both are whole, of 255. `mask`: the well of a track, read on the made picture by the record's measure (wells/wells.json `measure`), with its bounds. `rows` are the numbers of each row that draws the picture, in the made file's px. A row with no `take` (`by_code`) is made of the record's own picture by code and of nothing else: `gain`, how far its enlarged edge was steepened about its half; `soft`, the px neither clear nor whole of the record's and of the made picture. A plate with `short` is painted again with a short run: its caps and its height at its draw, its run `short` px; `take_run`, the px of the record's run its take was painted of; its `stretch` is against that picture, and it is laid on the record's block for block. The rest is the plan's own (pipeline/art/ui_kit.trim.mjs).",
   "rows": {
     "kit/bar.escape.track.png": {
       "take": "original/takes/bar_escape_track_t1.png",
@@ -542,6 +542,63 @@
       "file": "redrawn/icon.crossed_swords.png",
       "sha256": "44352afd2dacaa0a2ec18e9b67669c5440bd777e378726df33ce96085288ad20"
     },
+    "kit/icon.hits_taken.png": {
+      "take": "original/takes/icon_hits_taken_t1.png",
+      "take_sha256": "1c433cc52e7e9da286c1bc21aecbb924cc0f24dc13af4c970e04cb12ca8032c6",
+      "of": "assets-src/ui-kit/original/redraw/icon.stat.hits_taken.png",
+      "of_sha256": "9982ce3034ea148027e2b96e9c623519a8660741a9dde2edd8ff4c50afbc2905",
+      "from": [
+        33,
+        36
+      ],
+      "scale": 2.0416666666666665,
+      "widest": {
+        "window": "2556 x 1179",
+        "layout": "controller_lost/ctrl_lost_over_overlay_sideways_phone_t150",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          33,
+          68
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          36,
+          74
+        ]
+      ],
+      "size": [
+        68,
+        74
+      ],
+      "rows": {
+        "icon.hits_taken": {}
+      },
+      "box": [
+        1,
+        0,
+        1200,
+        1293
+      ],
+      "stretch": 1.0116,
+      "same": {
+        "shape": 0.981,
+        "colour": 9.31
+      },
+      "file": "redrawn/icon.hits_taken.png",
+      "sha256": "9972128417b06b24a4b3632f0378fc0d3427c686a5f9dbce1a313bdf5e26d19b"
+    },
     "kit/icon.hold.png": {
       "by_code": "made again larger by code of the record's own picture, its edge brought back to the record's sharpness; no take, nothing generated",
       "of": "assets-src/ui-kit/original/redraw/icon.hold.png",
@@ -665,6 +722,428 @@
       },
       "file": "redrawn/icon.reroll.png",
       "sha256": "4acd48e2457d73388cc148d0b4842c168b8972f8110caa185e55bd174a3b70ca"
+    },
+    "kit/icon.warning.png": {
+      "take": "original/takes/icon_warning_t1.png",
+      "take_sha256": "cfd901d45931c4b53c8f3e18b092d39ac3498aba78d0e40c095d11013bf4343b",
+      "of": "assets-src/ui-kit/original/redraw/icon.warning.png",
+      "of_sha256": "dcddfc1aef954613cb7ceebf98d632869ae4a67f2e1bbb41bf39e5c187e32615",
+      "from": [
+        99,
+        86
+      ],
+      "scale": 1.7575757575757576,
+      "widest": {
+        "window": "2556 x 1179",
+        "layout": "resume_panel/boss_note_sideways_phone_t150",
+        "how": "composed"
+      },
+      "by": "the height of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          99,
+          175
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          86,
+          152
+        ]
+      ],
+      "size": [
+        175,
+        152
+      ],
+      "rows": {
+        "icon.warning": {}
+      },
+      "box": [
+        0,
+        0,
+        1346,
+        1155
+      ],
+      "stretch": 1.0123,
+      "same": {
+        "shape": 0.9378,
+        "colour": 16.57
+      },
+      "file": "redrawn/icon.warning.png",
+      "sha256": "f52f1e5a6b9a5a449c662dbfc5581ee17eb1e161543e1dccb90d3e22cf4d2b05"
+    },
+    "kit/pill.dark.plain.h160.png": {
+      "take": "original/takes/pill_dark_plain_h160_t2.png",
+      "take_sha256": "166af2fcaef9def87a5709560acd5c243e75e4c391fbbbb846fb376f2bc482f5",
+      "of": "assets-src/ui-kit/original/redraw/pill.dark.plain_h160.png",
+      "of_sha256": "6c8e74252fb38fefc84e1eb9602d99c440fb85848996aa2a995481bffa90d67f",
+      "from": [
+        847,
+        160
+      ],
+      "scale": 2.7,
+      "widest": {
+        "window": "1179 x 2556",
+        "layout": "fusion/fusion_m4_upright_phone_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          98,
+          265
+        ],
+        [
+          749,
+          329
+        ],
+        [
+          847,
+          594
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          160,
+          432
+        ]
+      ],
+      "size": [
+        594,
+        432
+      ],
+      "short": 64,
+      "take_run": 24,
+      "rows": {
+        "pill.dark.plain.h160": {
+          "caps": [
+            265,
+            265
+          ],
+          "clear_from": [
+            54,
+            54
+          ],
+          "run": 64
+        }
+      },
+      "box": [
+        2,
+        1,
+        1469,
+        1036
+      ],
+      "stretch": 1.0308,
+      "tone": {
+        "rule": [
+          [
+            0.668316,
+            0.396917,
+            -0.124469,
+            6.473771
+          ],
+          [
+            -0.359331,
+            1.434746,
+            -0.255335,
+            6.976668
+          ],
+          [
+            -0.419291,
+            0.727551,
+            0.345624,
+            6.901782
+          ]
+        ],
+        "before": [
+          88.9,
+          60.5,
+          19.5
+        ],
+        "after": [
+          87.5,
+          56.9,
+          20.7
+        ],
+        "record": [
+          70.3,
+          47.9,
+          20.6
+        ],
+        "off_before": 5.89,
+        "off_after": 3.78
+      },
+      "same": {
+        "shape": 0.9984,
+        "colour": 3.73
+      },
+      "file": "redrawn/pill.dark.plain.h160.png",
+      "sha256": "4f4d98e89adc11881c76222d1b8d5e95c15a30ca1750734afb99ab3ce337ecf8"
+    },
+    "kit/plate.note.png": {
+      "take": "original/takes/plate_note_t5.png",
+      "take_sha256": "8c4e125aa0f9a69548bcb5b35133817fd5d307f6a61ae7f2ec7e66c7cfed737f",
+      "of": "assets-src/ui-kit/original/redraw/plate.note.plate.png",
+      "of_sha256": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf",
+      "from": [
+        1066,
+        150
+      ],
+      "scale": 2.63,
+      "widest": {
+        "window": "1179 x 2556",
+        "layout": "import_save/focus_cancel_upright_phone_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          28,
+          74
+        ],
+        [
+          1046,
+          138
+        ],
+        [
+          1066,
+          191
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          150,
+          395
+        ]
+      ],
+      "size": [
+        191,
+        395
+      ],
+      "short": 64,
+      "take_run": 24,
+      "ground": [
+        0,
+        0,
+        255
+      ],
+      "tone_by": "channel",
+      "rows": {
+        "plate.note": {
+          "caps": [
+            74,
+            53
+          ],
+          "clear_from": [
+            16,
+            16
+          ],
+          "run": 64
+        }
+      },
+      "box": [
+        117,
+        115,
+        815,
+        1562
+      ],
+      "cut_free": {
+        "ground": [
+          1,
+          2,
+          252
+        ],
+        "near": 24,
+        "band": 3,
+        "clear_px": 613199,
+        "edge_px": 9380
+      },
+      "stretch": 1.005,
+      "tone": {
+        "rule": [
+          [
+            0.9549,
+            0.0,
+            0.0,
+            0.922007
+          ],
+          [
+            0.0,
+            0.910942,
+            0.0,
+            5.191439
+          ],
+          [
+            0.0,
+            0.0,
+            0.800141,
+            7.570934
+          ]
+        ],
+        "before": [
+          77.2,
+          60.2,
+          28.3
+        ],
+        "after": [
+          74.5,
+          60.1,
+          30.2
+        ],
+        "record": [
+          52.2,
+          42.1,
+          25.8
+        ],
+        "off_before": 4.83,
+        "off_after": 2.68
+      },
+      "same": {
+        "shape": 0.9935,
+        "colour": 2.61
+      },
+      "file": "redrawn/plate.note.png",
+      "sha256": "9c88dee87f306544a4158e22f0abefa3ca22a63ce19b29e5d4bcc6135c8f2ba0"
+    },
+    "kit/strip.parchment.png": {
+      "take": "original/takes/strip_parchment_t1.png",
+      "take_sha256": "aee01cbacd8578705717d4dd17b4ff291e791ced9bd921bba090f63ddea8e492",
+      "of": "assets-src/ui-kit/original/redraw/strip.parchment.strip.png",
+      "of_sha256": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
+      "from": [
+        771,
+        93
+      ],
+      "scale": 2.806451612903226,
+      "widest": {
+        "window": "1179 x 2556",
+        "layout": "evolution/evolution_m4_upright_phone_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          210,
+          590
+        ],
+        [
+          734,
+          654
+        ],
+        [
+          771,
+          758
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          93,
+          261
+        ]
+      ],
+      "size": [
+        758,
+        261
+      ],
+      "short": 64,
+      "take_run": 24,
+      "rows": {
+        "strip.parchment": {
+          "caps": [
+            590,
+            104
+          ],
+          "clear_from": [
+            17,
+            17
+          ],
+          "run": 64
+        }
+      },
+      "box": [
+        5,
+        6,
+        2137,
+        696
+      ],
+      "stretch": 1.0604,
+      "tone": {
+        "rule": [
+          [
+            0.876698,
+            0.106765,
+            0.073063,
+            -6.550086
+          ],
+          [
+            -0.730396,
+            1.314082,
+            0.100632,
+            90.04592
+          ],
+          [
+            -0.031294,
+            -0.190965,
+            1.09852,
+            36.372057
+          ]
+        ],
+        "before": [
+          244.9,
+          220.0,
+          163.9
+        ],
+        "after": [
+          243.7,
+          216.8,
+          166.9
+        ],
+        "record": [
+          245.5,
+          219.1,
+          172.0
+        ],
+        "off_before": 4.04,
+        "off_after": 2.89
+      },
+      "same": {
+        "shape": 0.998,
+        "colour": 2.78
+      },
+      "file": "redrawn/strip.parchment.png",
+      "sha256": "34e37cc4c24ba2dfb63a56fcd4e168fa9fd8c2dbfe4b1ffc1678071a5a793bf5"
     }
   }
 }

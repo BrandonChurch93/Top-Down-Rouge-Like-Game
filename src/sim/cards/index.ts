@@ -10,6 +10,7 @@ import { optionNumber } from '../contract/index';
 import type { CardsModule, Ctx, DataId, HandCard, HandOverlay, InputEvent, State } from '../contract/index';
 import { dealHand, isRankTarget, itemCard, legalPicks, place, refillItem, rerollItems, slotOf, withFallbacks } from './hand';
 import type { Deal } from './hand';
+import { PERCENT } from '../weapons/frame';
 import { toolTold } from './told';
 import { xpNeed } from './xp';
 
@@ -29,6 +30,24 @@ export const SKIP_SOURCE = 'skip';
  */
 export const SKIP_FLOOR_XP = proseNumber('skip_credit_least_xp');
 
+/**
+ * The parts of one XP in which the run's experience is summed (OWED O2181; the lead's order of Dec 11, 2026,
+ * 2:14 PM MT: "the sum made without drift, in whole small parts of an XP"). Summed as the machine's own
+ * fraction, a credit of the Experience gain left a hair in the sum, and a level whose need was met exactly
+ * came one gem late (found by the contract's builder).
+ * PICK (the plan names no part: game-plan/GAME-PLAN-exact-rules.md l.41, C5, names "the smallest XP unit" for
+ * Skip alone, and that is one whole XP by LR234, game-plan/LEAD-RULINGS.md l.321): a hundredth of a hundredth
+ * of an XP. Every credit the data makes is a whole count of XP (xp_fodder to xp_elite; the needs of the
+ * curve) times multipliers that are whole in hundredths, at the most two of them: the fight's payout in
+ * level-ups (boss_payout_levels, last_boss_payout_levels, lord_payout_levels, runner.escape_payout_levels)
+ * and the Experience gain (up_xp a rank and the percent of relic_scholars_crown, under xp_mult_cap). So each
+ * is whole in these parts, and a need met exactly is met (tests/sim/cards/xp-parts.test.ts holds the data to
+ * it). A credit that is not whole in them (the gems of a Runner's ring share its worth by their count) is
+ * summed to the nearest part. Skip's credit is whole XP and untouched; the event tells the credit as it was.
+ * To undo: the sum as it was, `xp.current += credit` and `xp.current -= cost`.
+ */
+export const XP_PARTS = PERCENT * PERCENT;
+
 function hand(state: State): HandOverlay | null {
   const overlay = state.run.overlay;
   return overlay !== null && overlay.kind === 'hand' ? overlay : null;
@@ -47,14 +66,21 @@ function guard(state: State, ctx: Ctx): number {
   return state.run.gateTick + ctx.ticks(optionNumber(state, ctx.data, 'cardInputDelayS'));
 }
 
-/** Exact-rules C3: a reserve that is no longer a legal pick is released and its charge comes back. */
-function checkHold(state: State): void {
+/**
+ * Exact-rules C3 (l.37): a reserve that is no longer a legal pick is released and its charge comes back, and
+ * the rules say so ("release and refund the charge, show why"): the event names the item let go and the Hold
+ * charges the knight has with the one returned (row O3218; the lead's order cch210 of Dec 11, 2026). The
+ * knight's own two ways of letting a reserve go (the pick of the very item, the Banish of it) are not this
+ * door and send none.
+ */
+function checkHold(state: State, ctx: Ctx): void {
   const held = state.xp.held;
   if (held === null || legalPicks(state).includes(held)) return;
   state.xp.held = null;
   state.charges.hold += 1;
   const open = hand(state);
   if (open) for (const card of open.cards) if (card.item === held) card.held = false;
+  ctx.emit({ type: 'holdReleased', item: held, charges: state.charges.hold });
 }
 
 function close(state: State): void {
@@ -93,12 +119,15 @@ function gainXp(state: State, ctx: Ctx, amount: number, source: string): void {
   // The Experience gain upgrade and Scholar's Crown apply to every source but Skip (BALANCE.md l.370; exact-rules C5).
   const credit = source === SKIP_SOURCE ? amount : amount * state.build.derived.xpMult;
   const xp = state.xp;
-  xp.current += credit;
+  // Summed in whole parts of an XP (XP_PARTS): whole numbers, so no fraction of the machine stays in the sum.
+  let parts = Math.round((xp.current + credit) * XP_PARTS);
+  xp.current = parts / XP_PARTS;
   ctx.emit({ type: 'xpGained', amount: credit, source });
   // Exact-rules F4: after Clear the level still advances, but no hand is queued and pending ones are discarded.
-  while (xp.current >= xpNeed(xp.level)) {
+  while (parts >= xpNeed(xp.level) * XP_PARTS) {
     const cost = xpNeed(xp.level);
-    xp.current -= cost;
+    parts -= cost * XP_PARTS;
+    xp.current = parts / XP_PARTS;
     xp.level += 1;
     // PICK (exact-rules A4, B1: a queued hand "stores its level and the XP cost paid"): the level stored is the run level reached.
     if (!afterClear) xp.handQueue.push({ level: xp.level, cost });
@@ -126,7 +155,7 @@ function grant(state: State, ctx: Ctx, item: DataId): void {
   ctx.modules.weapons.rebuild(state, ctx);
   // The knight's most follows the build at the pick, not at the world's next tick (the lead's ruling of Dec 8, 2026; BALANCE-build.md l.40).
   ctx.modules.rider.follow(state, ctx);
-  checkHold(state);
+  checkHold(state, ctx);
 }
 
 function openHand(state: State, ctx: Ctx): void {
@@ -134,7 +163,7 @@ function openHand(state: State, ctx: Ctx): void {
   const entry = state.xp.handQueue.shift();
   if (!entry) return;
   // Exact-rules B1, C3: the build, the Hold and the pool are read at opening; a reserve is validated just before.
-  checkHold(state);
+  checkHold(state, ctx);
   const handNo = state.xp.handsShown + 1;
   state.xp.handsShown = handNo;
   const deal = ctx.draw<Deal>('levelUp', handNo, 0, (stream) => dealHand(state, stream, handNo));

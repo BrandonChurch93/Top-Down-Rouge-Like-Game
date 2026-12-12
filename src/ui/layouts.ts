@@ -12,6 +12,13 @@ export interface LayoutElement {
   role?: string;
   part?: string;
   state?: string;
+  /**
+   * The element is the one PICKED of its kind though its state says something else. No file carries it: a
+   * binder says it where the look of the one picked is laid beside it and not in it (the Land view's seal,
+   * whose state is its lane's and whose ring is its neighbour: src/ui/binders/land_view.ts `bindLane`). The
+   * composer reads it as it reads the state `selected` (src/ui/compose.ts `Control.picked`); nothing is painted by it.
+   */
+  picked?: true;
   kind?: string;
   fill?: string;
   shape?: string;

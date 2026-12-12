@@ -14,7 +14,14 @@
 // to try (its mail of 4:39 PM MT: on its two giants the kept-alive rider stood nearer than the move's range at
 // every slot of it). THIS FILE tries it for Land 5: the same levels, ridden from their first step on every
 // real module by the bed's every-tick rider (tests/sim/integration/bed.ts, EveryTickRider: a kiter, who keeps
-// off a body), with no switch of a test: no clock is set, no health is filled, no body is placed.
+// off a body), with the rules' one switch of a test and no other (RunStart.keptAlive, contract 3, R11: a hit
+// lands and is counted, and his health does not fall under the rider module's floor by it): no clock is set,
+// no health is written from outside the modules, no body is placed.
+// WHY THE SWITCH (Dec 11, 2026; the enemies' builder's count on his line 60c9dc4c, STATED to this file): the
+// kiter of one seed died in LA5.2's ring event before the giant came. Whether the kiter lives to the fight is
+// the ride's and not the card's; what is held is the giant's tell. Until his health would fall under the floor
+// the switch moves nothing. The test rider's rides are kept alive by the same switch: what parts the two is
+// the rider, who there stands near a body and here keeps off it.
 //
 // Held, each giant of the land whose added move has a range, each seed of the bed: the ride comes to the
 // fight; the giant tells its added move; and on the step its first mark stands the rider is in the range of
@@ -71,7 +78,7 @@ describe('Land 5: a giant tells its added move at a rider who stands in its rang
 
   for (const where of FIGHTS) {
     it.each(BED_SEEDS)(`${where.level}, the giant made of the ${where.kind}, seed %i: its added move is told, the rider in the range of its When`, (seed) => {
-      const sim = createSim({ ...start, level: where.level, firstRun: false }, seed, 'computer', buildModules());
+      const sim = createSim({ ...start, level: where.level, firstRun: false, keptAlive: true }, seed, 'computer', buildModules());
       const state = sim.state;
       const rider = new EveryTickRider(seed);
       const row = sim.data.level(where.level);

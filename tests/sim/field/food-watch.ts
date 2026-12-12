@@ -101,8 +101,14 @@ export interface Broken {
   before: number;
   after: number;
 }
-/** A loose food as it was taken. */
-export interface Taken { tick: number; hp: number; maxHp: number; after: number }
+/** A loose food as it was taken: its id, his health before the field's step and after it. */
+export interface Taken { id: number; tick: number; hp: number; maxHp: number; after: number }
+/**
+ * A loose food that lay before a step of the field and lay in his touch when that step was done (row O1949: a
+ * knight who misses nothing leaves the Roast Haunch lying), with his health as the step left it. The touch is the field's own reckoning
+ * (src/sim/field/index.ts, collect: the square of the way against the square of `pickup_collect_radius_L`).
+ */
+export interface Waited { id: number; tick: number; hp: number; maxHp: number }
 
 /** The tactical items of the plan (BALANCE-build.md l.123 to l.125), by the field's own kind words. */
 export const TACTICS: readonly PickupKind[] = [PICKUP.horn, PICKUP.keg, PICKUP.phial];
@@ -202,6 +208,8 @@ export interface FoodRide {
   ended: Ended[];
   broken: Broken[];
   taken: Taken[];
+  /** Every loose food left in his touch by a step of the field that ran (the run live, the knight alive), tick by tick. */
+  waited: Waited[];
   /** The most food the field held at the end of any tick, and the first tick it held so much. */
   most: number;
   mostTick: number;
@@ -257,7 +265,7 @@ export function foodRide(name: string, seed: number, rider: BedRider, from: RunS
   const modules: Modules = buildModules();
   const real = modules.field;
   const out: FoodRide = {
-    name, seed, steps: 0, hash: '', end: null, wave: 0, dues: [], laid: [], given: [], ended: [], broken: [], taken: [],
+    name, seed, steps: 0, hash: '', end: null, wave: 0, dues: [], laid: [], given: [], ended: [], broken: [], taken: [], waited: [],
     most: 0, mostTick: 0, standing: [], lying: 0, nearest: Infinity, viewed: [],
     std: { dues: [], laid: [], broken: [], carried: [], ended: [], marks: [], taken: [], carrying: {}, lying: [], most: Object.fromEntries(TACTICS.map((k) => [k, 0])), standing: [] },
   };
@@ -309,6 +317,7 @@ export function foodRide(name: string, seed: number, rider: BedRider, from: RunS
       const had = idsOf(foods(state));
       const before = foodOn(state);
       const hp = state.rider.hp;
+      const live = state.run.phase === 'live';
       const std = stdStood(state);
       const coins = idsOf(state.field.coins);
       const picks = idsOf(state.field.pickups);
@@ -321,7 +330,20 @@ export function foodRide(name: string, seed: number, rider: BedRider, from: RunS
       const left = idsOf(state.field.pickups);
       for (const p of lay) if (!left.includes(p.id)) out.std.taken.push({ kind: p.kind, tick: state.clock.tick });
       const now = idsOf(foods(state));
-      for (const id of had) if (!now.includes(id)) out.taken.push({ tick: state.clock.tick, hp, maxHp: state.rider.maxHp, after: state.rider.hp });
+      for (const id of had) if (!now.includes(id)) out.taken.push({ id, tick: state.clock.tick, hp, maxHp: state.rider.maxHp, after: state.rider.hp });
+      // The field's step takes nothing where the run is not live or the knight is down: a food in his touch
+      // then is none it left him. Nor is one the step itself laid (a breakable he broke by his touch, after
+      // the pickups had their turn): only a food that lay before the step was weighed by it.
+      if (live && hp > 0) {
+        const at = state.rider.pos;
+        const reach = settingNumber('pickup_collect_radius_L');
+        for (const p of foods(state)) {
+          if (!had.includes(p.id)) continue;
+          const dx = p.pos.x - at.x;
+          const dy = p.pos.y - at.y;
+          if (dx * dx + dy * dy <= reach * reach) out.waited.push({ id: p.id, tick: state.clock.tick, hp: state.rider.hp, maxHp: state.rider.maxHp });
+        }
+      }
     },
     hitProp(state, ctx, propId, by) {
       const stood = foodProps(state).filter((p) => p.id === propId).map((p) => ({ ...p, pos: { ...p.pos } }));

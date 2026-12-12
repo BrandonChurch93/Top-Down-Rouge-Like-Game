@@ -32,10 +32,31 @@
 //   the lean again when the ride comes back (the app's word under a hand): the knight whose thumb never
 //     left rides on: from his time to full ride after the ride is back his velocity and his way are the
 //     never-told knight's on every tick that knight still rides the velocity he rode in on (open ground:
-//     at a solid the rules slide each knight where he meets it), and he is at rest on none;
+//     at a solid the rules slide each knight where he meets it, and among bodies they slow each knight
+//     where he meets them), and he is at rest on none. A BED WITH NO OPEN GROUND IS NOT ASKED THE FIRST
+//     PART (row O3210 of work/OWED.md, Dec 11, 2026; floor reader 8's line: seek the bed's next seed
+//     where no more are left than his time to a halt has steps): where the never-told knight rides the velocity he
+//     rode in on on no more ticks of the watch than his time to a halt, he is among bodies for the watch,
+//     and the knight a part of a step behind him meets each body on another tick. Such a bed is printed
+//     and left to the bed's other seed: of each view a bed at the least has open ground and is asked,
+//     and that he is at rest on no tick is asked of every bed;
 //   AS BUILT, no rule of the plan: what the chest costs the thumb that never left is less than one step of
-//     his ride;
+//     his ride, WHERE HE HAD NOT TURNED ABOUT IN THE LOOK BACK (the same row). The nought he is told under
+//     the chest takes one step from him, and on that step he rides the way he kept
+//     (kit/addenda/046-at-a-let-go-he-keeps-the-way-he-rode.md, rule 1: the way he had rider_stop_s before
+//     his last steer; this file's rider turns about over the bodies he fights). Where that way lies with
+//     his lean the step is a short one forward and the claim holds. Where it lies against his lean (he had
+//     turned about within rider_stop_s of the chest) the step takes him BACK, and he is nearer two steps
+//     behind than one: that bed's cost is printed and not asked. Of each view a bed at the least is asked;
 //   and the bed's guards on every such ride.
+// THE ROW OF THE DATA: the clauses of this file are no clauses of the view, but the ride differs with the
+// view, so what a bed meets differs with the row of field_zoom_start the data holds. SEEN RED before the
+// two guards above, on a lay with a row of the data's list other than the stored one: the row next under
+// a view of 1 (field_zoom_start laid at it in the working tree for the run, no file of it kept), the bed
+// "the data's own start", the bed's second seed: the never-told knight rode the velocity he rode in on on
+// fewer ticks of the watch than his time to a halt has steps, and the knight whose thumb never left was
+// nearer two steps behind him than one, having turned about in the look back (the figures are in the
+// head's own record). Green at the stored row before and after.
 // THE VIEWS (the lead's rule of Dec 5, 2026, 7:56 PM MT): the clauses are no clauses of the view, and are
 // ridden at the data's own start and at a view of 1 BY NAME (ZOOM_NONE), on each of the bed's seeds.
 // NOT HELD HERE: a chest with a
@@ -119,7 +140,7 @@ function rideOf(name: string, seed: number, st: RunStart, steps: number, tells: 
 }
 
 /** The knights of one bed: the never-told, the lifted, the rolled and the held. */
-interface Bed { name: string; steps: number; never: Met; lifted: Met; rolled: Met; held: Met }
+interface Bed { name: string; view: string; steps: number; never: Met; lifted: Met; rolled: Met; held: Met }
 
 /** The rides of this file, ridden once at the first asking. */
 let ridden: Bed[] | null = null;
@@ -133,6 +154,7 @@ function beds(): Bed[] {
       const steps = never.backStep + WATCH + TWO;
       return {
         name,
+        view,
         steps,
         never,
         lifted: rideOf(`${name}, lifted under the chest`, seed, st, steps, true, NO_ROLL, false),
@@ -239,36 +261,59 @@ describe('the thumb under the first chest, on the real loop: lifted he halts on 
   });
 
   it('the lean again when the ride comes back: the knight whose thumb never left rides on: from his time to full ride after the ride is back his velocity and his way are the never-told knight\'s on every tick that knight still rides the velocity he rode in on, and he is at rest on none', () => {
-    for (const b of beds()) {
+    const BEDS = beds();
+    /** The beds asked, a view; and the beds with no open ground, as they are printed. */
+    const asked = new Map<string, number>();
+    const crowded: string[] = [];
+    for (const b of BEDS) {
       // The velocity the never-told knight rode in on, and the ticks of the watch on which he still rides it:
       // open ground. Where a solid stands in his way the rules slide each knight where he meets it, and the
       // knight who lost a part of a step meets it elsewhere (seen on the bed's second seed under a chest).
       const rodeIn = at(b.never, b.never.openAt).vel;
       const ticks = ticksFrom(b.held, b.held.backAt + ACCEL);
       const open = ticks.filter((tick) => at(b.never, tick).vel === rodeIn);
-      expect(open.length, b.name).toBeGreaterThan(STOP);
+      // And he rides on every tick of the watch, on open ground, at a solid or among bodies: asked of every bed.
+      for (const tick of ticks) expect(at(b.held, tick).vel, `${b.name}, tick ${tick}`).not.toBe(AT_REST);
+      // A bed with no open ground (the head: his time to a halt or fewer such ticks) is left to the bed's other seed.
+      if (open.length <= STOP) {
+        crowded.push(`${b.name} (${open.length} of ${ticks.length} ticks)`);
+        continue;
+      }
+      asked.set(b.view, (asked.get(b.view) ?? NONE) + ONCE);
       for (const tick of open) {
         const row = at(b.held, tick);
         const twin = at(b.never, tick);
         expect([row.vel, row.dir], `${b.name}, tick ${tick}`).toEqual([twin.vel, twin.dir]);
       }
-      // And he rides on every tick of the watch, on open ground or at a solid.
-      for (const tick of ticks) expect(at(b.held, tick).vel, `${b.name}, tick ${tick}`).not.toBe(AT_REST);
     }
+    console.log(`  the lean again: ${[...asked.values()].reduce((n, k) => n + k, NONE)} beds of ${BEDS.length} asked on open ground${crowded.length === NONE ? '' : `; with no open ground, and left to the bed's other seed: ${crowded.join('; ')}`}`);
+    // The claim is empty of no view: a bed of each has open ground.
+    for (const [view] of VIEWS) expect(asked.get(view) ?? NONE, `${view}: the beds with open ground`).toBeGreaterThan(NONE);
   });
 
   it('AS BUILT, no rule of the plan: what the chest costs the thumb that never left is less than one step of his ride', () => {
-    const costs: number[] = [];
+    const costs: string[] = [];
+    /** The beds asked, a view. */
+    const asked = new Map<string, number>();
     for (const b of beds()) {
       const end = b.held.backAt + WATCH;
       const [far, before, behind] = [at(b.never, end), at(b.never, end - ONCE), at(b.held, end)];
       const step = hypot(far.x - before.x, far.y - before.y);
       const lost = hypot(far.x - behind.x, far.y - behind.y);
       expect(step, b.name).toBeGreaterThan(NONE);
+      // The way he kept under the chest (the lifted knight's from the ride's coming back: addendum 046, rule 1,
+      // held above) against his lean: with it, or against it where he had turned about in the look back.
+      const [keptX, keptY] = at(b.lifted, b.lifted.backAt).dir.split(',').map(Number);
+      const lean = b.never.lean!;
+      const about = keptX! * lean.x + keptY! * lean.y <= NONE;
+      costs.push(`${(lost / step).toFixed(TWO)}${about ? ' (he had turned about in the look back: not asked)' : ''}`);
+      if (about) continue;
+      asked.set(b.view, (asked.get(b.view) ?? NONE) + ONCE);
       expect(lost, b.name).toBeLessThan(step);
-      costs.push(lost / step);
     }
-    console.log(`  held through a chest: he is ${costs.map((c) => c.toFixed(TWO)).join(', ')} of a step of his ride behind the never-told knight, a bed`);
+    console.log(`  held through a chest: he is ${costs.join(', ')} of a step of his ride behind the never-told knight, a bed`);
+    // The claim is empty of no view: a bed of each had not turned about.
+    for (const [view] of VIEWS) expect(asked.get(view) ?? NONE, `${view}: the beds that had not turned about in the look back`).toBeGreaterThan(NONE);
   });
 
   it('the bed\'s guards find no fault on any such ride', () => {

@@ -109,7 +109,7 @@ import { rideFetch } from './ride-fetch';
 import { ridePictures, startPictures } from './ride-list';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
 import type { PressTaken, Tally } from '../ui/press-taken';
-import { barsSeen, cuedOf, failedPacks, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
+import { barsSeen, cuedOf, failedPacks, tellCovered, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
 import { screenStandIns } from './screen-stand-ins';
 import type { ListsBars, NamesCued, TakesFieldHalted, TakesFlashing, TakesGuideArrows, TakesQuality, TakesSinceEnd, WorldReport } from './world';
 
@@ -1407,6 +1407,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The lost-controller prompt over live play halts the field (O1734, the sixth screen; src/app/world.ts
     // `tellFieldHalted`): told before each drawing, so no run begun anew keeps a word of the last.
     tellFieldHalted(scene as TakesFieldHalted, core.state(), core.ui());
+    tellCovered(scene, laidNow, core.layout()); // O2577: the box of the run's clock, so that the scene draws what stands under it thin (src/app/world.ts `tellCovered`).
     // (After a lost card's return the world waits for the land's sheets to be loaded again: `world.returning`.)
     const shown = state !== null && !world.entering() && !world.returning();
     scene.root.visible = shown;

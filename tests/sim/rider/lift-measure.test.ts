@@ -134,10 +134,16 @@ const degOf = (rad: number): number => (rad * HALF_TURN_DEG) / PI;
 const unit = (deg: number): Vec => ({ x: cos(radOf(deg)), y: sin(radOf(deg)) });
 const tiltOf = (s: Vec): number => hypot(s.x / STEER_GRID, s.y / STEER_GRID);
 const atRest = (s: Vec): boolean => s.x === 0 && s.y === 0;
-/** A steering's own direction, as the step makes it: the tilt over the grid, over its length. */
+/**
+ * A steering's own direction, as the step makes it: the tilt over the grid, over its length.
+ * `+ 0` (row O3224, tests/sim/rider/minus-zero.test.ts): the page's readers give a part that rounds to nothing
+ * below zero as a minus zero, and the rider stores the stick with a plain zero, so the way he keeps holds a
+ * plain zero where the sample held a minus one. The clauses below compare with toEqual, which tells the two
+ * apart: this model is the step's, to the sign of a zero.
+ */
 function wayOf(s: Vec): Vec {
-  const tx = s.x / STEER_GRID;
-  const ty = s.y / STEER_GRID;
+  const tx = (s.x + 0) / STEER_GRID;
+  const ty = (s.y + 0) / STEER_GRID;
   const len = hypot(tx, ty);
   return { x: tx / len, y: ty / len };
 }

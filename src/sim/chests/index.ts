@@ -70,6 +70,23 @@ export function dropOdds(state: State, source: GroundChest['source']): { count: 
 }
 
 /**
+ * The chest luck of a build, as the Pause's Stats tab reads it (game-plan/SCREENS-run.md l.765: "Chest luck bonus
+ * (percentage-point shift from eligible one-item rolls, not a generic Luck number)"): the percentage points the
+ * build moves away from a chest's smaller counts at its drop, by `dropOdds` itself: each count's points with no
+ * such relic carried, less its points as the build stands, where that is more than nothing. Nothing with no
+ * relic that moves a chest.
+ * PICK (game-plan/SCREENS-run.md l.765 says "eligible one-item rolls" and not which table of odds, where the
+ * rules hold more than one): the table of an elite's chest, `chest_odds`, the one every level rolls from; a
+ * later middle boss's own table and the Runner's are not read. To undo: the source named here.
+ */
+export function chestLuckShift(state: State): number {
+  const source: GroundChest['source'] = 'elite';
+  const bare = dropOdds({ ...state, build: { ...state.build, relics: state.build.relics.filter((slot) => slot.item !== BONES) } }, source);
+  const held = dropOdds(state, source);
+  return bare.reduce((sum, o, at) => sum + Math.max(0, o.points - held[at]!.points), 0);
+}
+
+/**
  * True on a level whose Runner is the stronger one (exact-rules D1: "The stronger Runner always uses
  * runner.dread_chest").
  * PICK (the contract's ChestSource says `war` and not which Runner was caught): read from the level ridden, by

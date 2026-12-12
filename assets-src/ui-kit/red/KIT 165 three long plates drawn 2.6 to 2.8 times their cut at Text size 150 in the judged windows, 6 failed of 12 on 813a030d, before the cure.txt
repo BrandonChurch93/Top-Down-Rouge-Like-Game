@@ -1,0 +1,46 @@
+KIT 165. Written 12:47 PM MT by the clock, Dec 11, 2026, on the kit's seat, head 813a030dace56a75abf0625ce792d3bcfde2e9a6 with the red test alone laid over it.
+
+THE MEASURE (node pipeline/art/ui_kit.trim.mjs --where, the game's composer, on 813a030d): the widest draw of each plate in a judged window, in times its cut, by the Text size of the layout (100 is the size the page opens at), and the layout of the widest of all.
+strip.parchment (kit/strip.parchment.png, cut 771 x 93): Text 100: 1.3548, Text 125: 2.2903, Text 150: 2.8065; the widest: 1179 x 2556, evolution/evolution_m4_upright_phone_t150, in a box of 825 x 261 px
+pill.dark.plain.h160 (kit/pill.dark.plain.h160.png, cut 847 x 160): Text 100: 1.3781, Text 125: 2.2125, Text 150: 2.7000; the widest: 1179 x 2556, fusion/fusion_m4_upright_phone_t150, in a box of 825 x 432 px
+plate.note (kit/plate.note.png, cut 1066 x 150): Text 100: 1.4800, Text 125: 1.7600, Text 150: 2.6300; the widest: 1179 x 2556, import_save/focus_cancel_upright_phone_t150, in a box of 969 x 394.5 px
+
+npx vitest run tests/world/kit/ui_kit.redrawn.test.ts
+
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts (12 tests | 6 failed) 1337ms
+   ❯ the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the three long plates of KIT 165) (8)
+     × have a plan, written from the measure: the five the lead names, the two of KIT 163, the three long plates of KIT 165 and no other, each with its kept take 10ms
+     ✓ the kit builds with no fault, with them and without 1ms
+     × each is asked at its widest judged draw and no wider: every stretch between two cuts holds its draw on whole px, and at most a px more 5ms
+     × each ships at the size the plan asks, the made file byte for byte, made of its take: and the index holds the plan as it stands 5ms
+     × each is the same design by measure: one silhouette and one colouring with the record's, from a take of the record's proportions 1ms
+     × every row of them gives its size and its cuts in the made file's px, each cut where the plan lays it, says what the record's row held, and is a working picture 40ms
+     × a track of them ships the mask of its well read on the made picture, of the made picture's size, and its row gives that mask's bounds 2ms
+     ✓ the kit's own script finds every made picture and mask whole, pixel for pixel, where python3 with Pillow answers 1264ms
+   ✓ the three tools of the hand a judged window draws larger than they were cut, made again larger by code (4)
+     ✓ have a plan, written from the measure, of the record's own picture and of no take 2ms
+     ✓ each ships at the size the plan asks, the made file byte for byte, where the record's file shipped before 2ms
+     ✓ each is the record's own design by measure, canvas on canvas, and as sharp at its size as the record's at its own 1ms
+     ✓ every row of them gives its size in the made file's px, is traced to the record's file alone, keeps its ink, and is a working picture 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the three long plates of KIT 165) > have a plan, written from the measure: the five the lead names, the two of KIT 163, the three long plates of KIT 165 and no other, each with its kept take
+AssertionError: the plates painted again with a short run: expected [] to deeply equal [ 'pill.dark.plain.h160', …(2) ]
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:120:91
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the three long plates of KIT 165) > each is asked at its widest judged draw and no wider: every stretch between two cuts holds its draw on whole px, and at most a px more
+TypeError: Cannot read properties of undefined (reading 'scale')
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:153:16
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the three long plates of KIT 165) > each ships at the size the plan asks, the made file byte for byte, made of its take: and the index holds the plan as it stands
+TypeError: Cannot convert undefined or null to object
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:186:30
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the three long plates of KIT 165) > each is the same design by measure: one silhouette and one colouring with the record's, from a take of the record's proportions
+TypeError: Cannot read properties of undefined (reading 'same')
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:209:16
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the three long plates of KIT 165) > every row of them gives its size and its cuts in the made file's px, each cut where the plan lays it, says what the record's row held, and is a working picture
+AssertionError: pill.dark.plain.h160: caps as it was: expected undefined to deeply equal [ 98, 98 ]
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:238:67
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the three long plates of KIT 165) > a track of them ships the mask of its well read on the made picture, of the made picture's size, and its row gives that mask's bounds
+TypeError: Cannot read properties of undefined (reading 'mask')
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:283:16
+ Test Files  1 failed (1)
+      Tests  6 failed | 6 passed (12)
+   Duration  9.30s (import 84%, tests 15%, transform 1%)

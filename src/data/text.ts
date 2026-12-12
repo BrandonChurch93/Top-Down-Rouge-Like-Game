@@ -658,6 +658,7 @@ export type TextKey =
   | "run.card.help_reroll"
   | "run.card.help_skip"
   | "run.card.hint_read_all"
+  | "run.card.hold_released"
   | "run.card.mutation_line"
   | "run.card.partner_evolve"
   | "run.card.partner_evolves_one"

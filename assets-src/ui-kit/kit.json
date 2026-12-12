@@ -35,6 +35,12 @@
       "screen": "boss_bar",
       "as": "part"
     },
+    "bar.bestlord.track": {
+      "layout": "research/round7/compose/layouts/land_view/lord_level_best_bar_computer.json",
+      "blob": "4d7902be334e7ba760efa372ba0e418db2625509",
+      "screen": "land_view",
+      "as": "part"
+    },
     "bar.boss.twin": {
       "layout": "research/round7/compose/layouts/boss_bar/bar_twin_computer.json",
       "blob": "3b2ce25400cbd037d1323c99aadcc9b4c9c38551",
@@ -192,6 +198,32 @@
       "source": "references/kit/parts/redraw/banner.save.plate.png",
       "original": "original/redraw/banner.save.plate.png",
       "sha256": "ab3f3ccfa1d2c8a3f2c23a4fa325fc2a7be129781e47d3953623a30e531ba5e0"
+    },
+    "bar.bestlord.track": {
+      "kind": "plate",
+      "size": [
+        2076,
+        95
+      ],
+      "caps": [
+        66,
+        51
+      ],
+      "run": 1959,
+      "status": "not judged",
+      "clear_from": [
+        32,
+        31
+      ],
+      "well": [
+        26,
+        16,
+        25,
+        17
+      ],
+      "source": "references/kit/parts/redraw/bar.bestlord.track.track.png",
+      "original": "original/redraw/bar.bestlord.track.track.png",
+      "sha256": "54d0a19bda05f5b7124e9210fbac3b12abe619ab21bbcf8706490e546dbdc069"
     },
     "bar.boss.dread": {
       "kind": "plate",
@@ -3982,7 +4014,7 @@
     "section.strip.iron.tall": {
       "kind": "plate",
       "status": "not approved",
-      "bound": "KIT 71. THE TALL CHEST RIBBON: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:17 AM MT: \"EVERY CHEST RIBBON IS TOO LOW FOR A NAME WITH A TAIL ... THE FACE GROWS, THE WORD DOES NOT SHRINK: a tall kind of the chest ribbon whose flat face holds capitals + tail + 2 clear rows on both sides in the four windows at Text 100 and 150\"; his word of 10:42 AM MT: \"Q1 THE TALL CHEST RIBBON WHOLE: YES, build it now, the kept ribbon staying until the third helper has wired every place ... lay the rows un-mirrored from another stretch of the same ribbon ... no wiring before I have looked. Q2 the name section.strip.iron.tall, a working picture NOT APPROVED, bound like plate.boss_name.tall: YES\"). No tool's take and nothing generated, painted, blended, stretched or mirrored: the kept ribbon as the kit ships it (`trim/section.strip.iron.webp`, 1896 x 198, the trimmed copy of its `take` here, the kit's own picture under original/, which stays as it came) made 32 rows higher by assets-src/ui-kit/tall/ribbon.py (run by tall/make.py): every px is one px of the kept ribbon moved whole rows down and whole columns along, the pieces joined along the cut on which they differ least; the head and the foot are the kept ribbon's own where they stood, both studs stand with their shade as far from the middle row as they stood, and the rows laid in are the field of another stretch of the same ribbon; its caps are the kept ribbon's (held by the make). No layout names it and no code lays it yet: the kept ribbon stays in every place until the third screens helper has wired it, and nothing is wired before the lead has looked (his word above). It is to be laid in the place of `section.strip.iron` at the kept ribbon's own scale (its box as high as the kept ribbon's box times 230 over 198), so rim and studs are alike (pipeline/art/ui_kit.mjs `LAID_BY_CODE`).",
+      "bound": "KIT 71. THE TALL CHEST RIBBON: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:17 AM MT: \"EVERY CHEST RIBBON IS TOO LOW FOR A NAME WITH A TAIL ... THE FACE GROWS, THE WORD DOES NOT SHRINK: a tall kind of the chest ribbon whose flat face holds capitals + tail + 2 clear rows on both sides in the four windows at Text 100 and 150\"; his word of 10:42 AM MT: \"Q1 THE TALL CHEST RIBBON WHOLE: YES, build it now, the kept ribbon staying until the third helper has wired every place ... lay the rows un-mirrored from another stretch of the same ribbon ... no wiring before I have looked. Q2 the name section.strip.iron.tall, a working picture NOT APPROVED, bound like plate.boss_name.tall: YES\"). No tool's take and nothing generated, painted, blended, stretched or mirrored: the kept ribbon as the kit ships it (`trim/section.strip.iron.webp`, 1896 x 198, the trimmed copy of its `take` here, the kit's own picture under original/, which stays as it came) made 52 rows higher (KIT 155; 32 until then) by assets-src/ui-kit/tall/ribbon.py (run by tall/make.py): every px is one px of the kept ribbon moved whole rows down and whole columns along, the pieces joined along the cut on which they differ least; the head and the foot are the kept ribbon's own where they stood, both studs stand with their shade as far from the middle row as they stood, and the rows laid in are the field of another stretch of the same ribbon; its caps are the kept ribbon's (held by the make). No layout names it and no code lays it yet: the kept ribbon stays in every place until the third screens helper has wired it, and nothing is wired before the lead has looked (his word above). It is to be laid in the place of `section.strip.iron` at the kept ribbon's own scale (its box as high as the kept ribbon's box times 250 over 198), so rim and studs are alike (pipeline/art/ui_kit.mjs `LAID_BY_CODE`). KIT 155 (Dec 11, 2026; row O1921 of the keeper's list): 250 rows high for 230, by the same maker and nothing else (`high` and `band` of tall/ribbon.json). The composer's lift for a tail is capped at 2 px since the lead's ruling (B) of Dec 7, 2026, 1:05 PM MT (a tail that then keeps fewer than 2 clear rows \"is LISTED as a row of the kit (plate too low for its letters, D2), not lifted further\"), and on a face of 230 rows a tail's room kept fewer than 2 rows under it on the computer at Text 100, 125 and 150 and on the iPad at Text 150. At 250 rows every name asked a tail's room keeps its 2 rows in the four windows at the three sizes, on the computer at Text 150 exactly 2 (held by tests/world/kit/ui_kit.lay.test.ts and ui_kit.lot_O1921.test.ts). The plate grows upward alone; the item's picture over it gives the rows (the composer's `tallKinds`).",
       "caps": [
         153,
         153
@@ -3992,14 +4024,14 @@
       "take_sha256": "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713",
       "size": [
         1896,
-        230
+        250
       ],
-      "sha256": "0bb599ca5aac6125212900acb68114316243771b0b633c8943e2cf522cba7b63"
+      "sha256": "0e4773bc06f2539d8d01ee4b787931d8d894d244c90f68e6325f3ac57a603bcf"
     },
     "section.strip.iron.tall.bare": {
       "kind": "plate",
       "status": "not approved",
-      "bound": "KIT 120. THE CHEST'S RIBBON WITH NO RIVETS: a WORKING PICTURE, NOT APPROVED (the look sample's line chest.282, the second screens helper's ask of Dec 9, 2026, 2:09 PM MT: the approved picture of the chest shows its ribbons with no rivets, and the kit's three ribbons all carry two; the lead's yes of 2:15 PM MT, (B): \"a working picture by script, marked not approved, no generated take ... It stays a working look under the guard until Brandon approves the look sample\"). No tool's take and nothing generated, painted, blended, stretched or mirrored: the tall chest ribbon `section.strip.iron.tall` (KIT 71: the kept ribbon made higher of its own px; its `take` is this row's, the kit's own picture under original/, which stays as it came) with the field of another stretch of itself, in its own rows, laid over each stud and its shade by assets-src/ui-kit/bare/make.py, joined along the cut on which the two differ least (the tall ribbon's own first step, tall/ribbon.py); every px outside the two ends is the tall ribbon's where it stood, no alpha moves, and its caps are the tall ribbon's (held by the make). No layout names it and no code lays it yet: the chest's binder or the composer's table of tall kinds is to lay it in the place of `section.strip.iron.tall` on the chest (pipeline/art/ui_kit.mjs `LAID_BY_CODE`), and until that rev it is let go at a land's load (`NOT_DRAWN_YET`). Its face is measured on its own picture (faces/faces.json, faces/insets.json).",
+      "bound": "KIT 120. THE CHEST'S RIBBON WITH NO RIVETS: a WORKING PICTURE, NOT APPROVED (the look sample's line chest.282, the second screens helper's ask of Dec 9, 2026, 2:09 PM MT: the approved picture of the chest shows its ribbons with no rivets, and the kit's three ribbons all carry two; the lead's yes of 2:15 PM MT, (B): \"a working picture by script, marked not approved, no generated take ... It stays a working look under the guard until Brandon approves the look sample\"). No tool's take and nothing generated, painted, blended, stretched or mirrored: the tall chest ribbon `section.strip.iron.tall` (KIT 71: the kept ribbon made higher of its own px; its `take` is this row's, the kit's own picture under original/, which stays as it came) with the field of another stretch of itself, in its own rows, laid over each stud and its shade by assets-src/ui-kit/bare/make.py, joined along the cut on which the two differ least (the tall ribbon's own first step, tall/ribbon.py); every px outside the two ends is the tall ribbon's where it stood, no alpha moves, and its caps are the tall ribbon's (held by the make). No layout names it and no code lays it yet: the chest's binder or the composer's table of tall kinds is to lay it in the place of `section.strip.iron.tall` on the chest (pipeline/art/ui_kit.mjs `LAID_BY_CODE`), and until that rev it is let go at a land's load (`NOT_DRAWN_YET`). Its face is measured on its own picture (faces/faces.json, faces/insets.json). KIT 155 (Dec 11, 2026): made anew over the tall ribbon of 250 rows; `field` of bare/bare.json follows it, nothing else moved.",
       "caps": [
         153,
         153
@@ -4009,9 +4041,9 @@
       "take_sha256": "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713",
       "size": [
         1896,
-        230
+        250
       ],
-      "sha256": "6ac84852596f6ab202d963271dfefd146d7bdb08dbb9b6b0b3089192331345c9"
+      "sha256": "35acc843e9c8b581907a55173f39b3cd17f78655a1abec34baecafc9538daeaa"
     },
     "icon.status.bleed": {
       "kind": "piece",
@@ -4125,7 +4157,7 @@
     "icon.land_badge.glaive": {
       "kind": "piece",
       "status": "not approved",
-      "bound": "KIT 118. THE LAND BADGE OF RIME GLAIVE, THE WEAPON FOUND AT THE THIRD LEVEL OF LA5: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/rime_glaive.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118. KIT 139 (Dec 10, 2026; O2050, the lead's line of Dec 8, 2026, 6:27 AM MT: \"the hatchet and the glaive badges alike at a glance on the phones\"): THIS ONE'S SHAPE IS LAID LEFT FOR RIGHT (badges/make.py `MIRRORED`): the icon's own px, none redrawn, thickened, thinned or turned, its head now at the upper left, since the two icons are painted in one pose; on the coin the glaive leans the other way than its icon does in the hand. A PICK of the kit's builder, a working picture as before, NOT APPROVED.",
+      "bound": "KIT 118. THE LAND BADGE OF RIME GLAIVE, THE WEAPON FOUND AT THE THIRD LEVEL OF LA5: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/rime_glaive.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118.",
       "original": "badges/glaive.png",
       "take": "original/redraw/icon.land_badge.flame.png",
       "take_sha256": "cb07f444df7d128b2900138d05d700d8317350265b5b6f966d41a7f7b0722bc8",
@@ -4296,6 +4328,94 @@
         278
       ],
       "sha256": "f95651e3f3ba2432f4ef49c5f8a70661f346d4c7c1b82a8047e841ef5d26061d"
+    },
+    "art.title.lettering.computer": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 164 (the keeper's row O2371; the kit builder's pick, mailed to the lead on Dec 11, 2026, 10:30 AM MT). THE TITLE'S PAINTED LETTERING, the words DUSK KNIGHT, for the computer family: a WORKING LOOK, NOT APPROVED IN ITS PLACE. The take is Brandon's pick (take 1, the capitals of one height; his words of Dec 9, 2026, 5:23 PM MT, relayed by Partner and by the lead, gp5; game-plan/LEAD-RULINGS.md LR246 (3): \"The game's own title lettering stays painted art and stays Brandon's to choose\"); the cut as it lies in the game he has not seen, so the row says not approved. The piece is the giants' painter's cut, byte for byte (lettering/make.py; his record, copied beside it as lettering/cuts.json, says its sha256, its size and its place): the take's letters with their soft edge whole, made smaller in one step to the px of the family's judged window, no px painted or mended. The kit paints, cuts and scales nothing of it. The take is his file under references/working/, the tool's file untouched, taken byte for byte to original/picked/ (take_from); its row of ASSETS.md is his and names its model, gpt_image_2_6_flare. The name is the screens app builder's word of Dec 9, 2026, 5:30 PM MT, and the hold is the menus', as the paintings' (the painter's record, `names`). The row carries `window`: a window of another family neither fetches nor decodes it (the lead's ruling of Dec 4, 2026, 11:30 PM MT). It carries the cut's place in the box `lettering word` (`in_word_box`: left, top, width, height in the layout's own units), read from the record by the kit's script (`cuts`) and typed nowhere: the place is the one of the carried files of the Title, where a px of the cut is a px of the judged window; in the smaller box of the Main menu and of the save's screens the record says no place, and the laying there is the screens app builder's pick. No carried layout names the row (the files hold the words set by code in that box, the stand-in): it stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, awaited by the screens whose files hold the game's name in the box, and the laying is the screens app builder's line in src/app/title-art.ts. UNTIL THAT LINE LANDS THE TITLE SHOWS THE WORDS SET BY CODE AND NO PX OF THIS ROW. A box of the same name on the Campaign ending holds other words and is no place of it.",
+      "window": "computer",
+      "original": "lettering/art.title.lettering.computer.png",
+      "take": "original/picked/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "take_from": "references/working/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "take_sha256": "8d4c7cfdaf7c5b0372c72edb1e3871b51f191f063654051b6cef7749944090c7",
+      "size": [
+        796,
+        99
+      ],
+      "sha256": "785a13067f095cb0b3b0f229759f816653c5a9011134e123c14b34edca9f8ab2",
+      "in_word_box": [
+        0,
+        12,
+        796,
+        99
+      ],
+      "cuts": "lettering/cuts.json"
+    },
+    "art.title.lettering.ipad": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 164 (the keeper's row O2371; the kit builder's pick, mailed to the lead on Dec 11, 2026, 10:30 AM MT). THE TITLE'S PAINTED LETTERING, the words DUSK KNIGHT, for the ipad family: a WORKING LOOK, NOT APPROVED IN ITS PLACE. The take is Brandon's pick (take 1, the capitals of one height; his words of Dec 9, 2026, 5:23 PM MT, relayed by Partner and by the lead, gp5; game-plan/LEAD-RULINGS.md LR246 (3): \"The game's own title lettering stays painted art and stays Brandon's to choose\"); the cut as it lies in the game he has not seen, so the row says not approved. The piece is the giants' painter's cut, byte for byte (lettering/make.py; his record, copied beside it as lettering/cuts.json, says its sha256, its size and its place): the take's letters with their soft edge whole, made smaller in one step to the px of the family's judged window, no px painted or mended. The kit paints, cuts and scales nothing of it. The take is his file under references/working/, the tool's file untouched, taken byte for byte to original/picked/ (take_from); its row of ASSETS.md is his and names its model, gpt_image_2_6_flare. The name is the screens app builder's word of Dec 9, 2026, 5:30 PM MT, and the hold is the menus', as the paintings' (the painter's record, `names`). The row carries `window`: a window of another family neither fetches nor decodes it (the lead's ruling of Dec 4, 2026, 11:30 PM MT). It carries the cut's place in the box `lettering word` (`in_word_box`: left, top, width, height in the layout's own units), read from the record by the kit's script (`cuts`) and typed nowhere: the place is the one of the carried files of the Title, where a px of the cut is a px of the judged window; in the smaller box of the Main menu and of the save's screens the record says no place, and the laying there is the screens app builder's pick. No carried layout names the row (the files hold the words set by code in that box, the stand-in): it stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, awaited by the screens whose files hold the game's name in the box, and the laying is the screens app builder's line in src/app/title-art.ts. UNTIL THAT LINE LANDS THE TITLE SHOWS THE WORDS SET BY CODE AND NO PX OF THIS ROW. A box of the same name on the Campaign ending holds other words and is no place of it.",
+      "window": "ipad",
+      "original": "lettering/art.title.lettering.ipad.png",
+      "take": "original/picked/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "take_from": "references/working/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "take_sha256": "8d4c7cfdaf7c5b0372c72edb1e3871b51f191f063654051b6cef7749944090c7",
+      "size": [
+        1741,
+        216
+      ],
+      "sha256": "0b6c97957d4f2f928d0bdcc54d78e63f2f961fa8c2f0a0b3b690c83c3b27ab5b",
+      "in_word_box": [
+        53,
+        0,
+        870.5,
+        108
+      ],
+      "cuts": "lettering/cuts.json"
+    },
+    "art.title.lettering.sideways_phone": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 164 (the keeper's row O2371; the kit builder's pick, mailed to the lead on Dec 11, 2026, 10:30 AM MT). THE TITLE'S PAINTED LETTERING, the words DUSK KNIGHT, for the sideways_phone family: a WORKING LOOK, NOT APPROVED IN ITS PLACE. The take is Brandon's pick (take 1, the capitals of one height; his words of Dec 9, 2026, 5:23 PM MT, relayed by Partner and by the lead, gp5; game-plan/LEAD-RULINGS.md LR246 (3): \"The game's own title lettering stays painted art and stays Brandon's to choose\"); the cut as it lies in the game he has not seen, so the row says not approved. The piece is the giants' painter's cut, byte for byte (lettering/make.py; his record, copied beside it as lettering/cuts.json, says its sha256, its size and its place): the take's letters with their soft edge whole, made smaller in one step to the px of the family's judged window, no px painted or mended. The kit paints, cuts and scales nothing of it. The take is his file under references/working/, the tool's file untouched, taken byte for byte to original/picked/ (take_from); its row of ASSETS.md is his and names its model, gpt_image_2_6_flare. The name is the screens app builder's word of Dec 9, 2026, 5:30 PM MT, and the hold is the menus', as the paintings' (the painter's record, `names`). The row carries `window`: a window of another family neither fetches nor decodes it (the lead's ruling of Dec 4, 2026, 11:30 PM MT). It carries the cut's place in the box `lettering word` (`in_word_box`: left, top, width, height in the layout's own units), read from the record by the kit's script (`cuts`) and typed nowhere: the place is the one of the carried files of the Title, where a px of the cut is a px of the judged window; in the smaller box of the Main menu and of the save's screens the record says no place, and the laying there is the screens app builder's pick. No carried layout names the row (the files hold the words set by code in that box, the stand-in): it stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, awaited by the screens whose files hold the game's name in the box, and the laying is the screens app builder's line in src/app/title-art.ts. UNTIL THAT LINE LANDS THE TITLE SHOWS THE WORDS SET BY CODE AND NO PX OF THIS ROW. A box of the same name on the Campaign ending holds other words and is no place of it.",
+      "window": "sideways_phone",
+      "original": "lettering/art.title.lettering.sideways_phone.png",
+      "take": "original/picked/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "take_from": "references/working/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "take_sha256": "8d4c7cfdaf7c5b0372c72edb1e3871b51f191f063654051b6cef7749944090c7",
+      "size": [
+        903,
+        112
+      ],
+      "sha256": "5d8b17e2db3fc8e41ac845ccf1298e8ee52fcb7fedda81f64bb42e1c74104cc3",
+      "in_word_box": [
+        2.666667,
+        4,
+        301,
+        37.333333
+      ],
+      "cuts": "lettering/cuts.json"
+    },
+    "art.title.lettering.upright_phone": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 164 (the keeper's row O2371; the kit builder's pick, mailed to the lead on Dec 11, 2026, 10:30 AM MT). THE TITLE'S PAINTED LETTERING, the words DUSK KNIGHT, for the upright_phone family: a WORKING LOOK, NOT APPROVED IN ITS PLACE. The take is Brandon's pick (take 1, the capitals of one height; his words of Dec 9, 2026, 5:23 PM MT, relayed by Partner and by the lead, gp5; game-plan/LEAD-RULINGS.md LR246 (3): \"The game's own title lettering stays painted art and stays Brandon's to choose\"); the cut as it lies in the game he has not seen, so the row says not approved. The piece is the giants' painter's cut, byte for byte (lettering/make.py; his record, copied beside it as lettering/cuts.json, says its sha256, its size and its place): the take's letters with their soft edge whole, made smaller in one step to the px of the family's judged window, no px painted or mended. The kit paints, cuts and scales nothing of it. The take is his file under references/working/, the tool's file untouched, taken byte for byte to original/picked/ (take_from); its row of ASSETS.md is his and names its model, gpt_image_2_6_flare. The name is the screens app builder's word of Dec 9, 2026, 5:30 PM MT, and the hold is the menus', as the paintings' (the painter's record, `names`). The row carries `window`: a window of another family neither fetches nor decodes it (the lead's ruling of Dec 4, 2026, 11:30 PM MT). It carries the cut's place in the box `lettering word` (`in_word_box`: left, top, width, height in the layout's own units), read from the record by the kit's script (`cuts`) and typed nowhere: the place is the one of the carried files of the Title, where a px of the cut is a px of the judged window; in the smaller box of the Main menu and of the save's screens the record says no place, and the laying there is the screens app builder's pick. No carried layout names the row (the files hold the words set by code in that box, the stand-in): it stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, awaited by the screens whose files hold the game's name in the box, and the laying is the screens app builder's line in src/app/title-art.ts. UNTIL THAT LINE LANDS THE TITLE SHOWS THE WORDS SET BY CODE AND NO PX OF THIS ROW. A box of the same name on the Campaign ending holds other words and is no place of it.",
+      "window": "upright_phone",
+      "original": "lettering/art.title.lettering.upright_phone.png",
+      "take": "original/picked/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "take_from": "references/working/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "take_sha256": "8d4c7cfdaf7c5b0372c72edb1e3871b51f191f063654051b6cef7749944090c7",
+      "size": [
+        992,
+        123
+      ],
+      "sha256": "e51ddb2b1da71999cd35ff7584fc2357fd2d6c6add7515da2765b0cb3fe63040",
+      "in_word_box": [
+        15.333333,
+        5,
+        330.666667,
+        41
+      ],
+      "cuts": "lettering/cuts.json"
     },
     "icon.arrow": {
       "kind": "glyph",

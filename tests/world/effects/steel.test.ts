@@ -11,6 +11,7 @@ import { ANY, lookFor } from '../../../src/world/index';
 import { DEATH_AND_HIT_LINES, GUARD, PACK, STONE, deathFacts, dustKept, effects, installEffects, packedUpToL, paintedForL, setEffects, settingsAtStart } from '../../../src/world/effects/index';
 import { KEG_KIND, KEG_LOOKS } from '../../../src/world/effects/kegs';
 import { CHAIN_KIND, CHAIN_LOOK } from '../../../src/world/effects/haulchain';
+import { OUTRIDER_KIND, RIBBON_LOOK, SNAP_LOOK } from '../../../src/world/effects/outrider';
 import { DEAD_FUSE_KIND, DEAD_FUSE_LOOKS } from '../../../src/world/effects/deadfuse';
 import { GREAT_KIND, GREAT_LOOKS } from '../../../src/world/effects/great';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK } from '../../../src/world/effects/muster';
@@ -497,7 +498,8 @@ describe('installEffects', () => {
     // RESTATED Dec 7, 2026 for the Badger's hoof-dust (hoof-dust.test.ts; the lead's order of 11:53 AM MT): one line on the kind `ring` after his kegs' four, counted with this run
     // RESTATED Dec 10, 2026 for the chain of the censer hauled back (haulchain.test.ts; the keeper's row O2857): one line on the kind `burst` straight after the kegs' four, counted with this run
     // RESTATED Dec 11, 2026 for the Hart's pale arrow (cutoff.test.ts; kit/REQUESTS.md R45): one line on the kind `burst` straight after the strays' two, counted with this run
-    const kegs = [...KEG_LOOKS.map((look) => `${PACK}|${KEG_KIND}|${look}|${ANY}`), `${PACK}|${CHAIN_KIND}|${CHAIN_LOOK}|${ANY}`, `${PACK}|ring|${HOOF_DUST_LOOK}|${ANY}`, ...DEAD_FUSE_LOOKS.map((look) => `${PACK}|${DEAD_FUSE_KIND}|${look}|${ANY}`), ...STRAY_LOOKS.map((look) => `${PACK}|${STRAY_KIND}|${look}|${ANY}`), `${PACK}|${CUTOFF_ARROW_KIND}|${CUTOFF_ARROW_LOOK}|${ANY}`, ...GREAT_LOOKS.map((look) => `${PACK}|${GREAT_KIND}|${look}|${ANY}`),
+    // RESTATED Dec 11, 2026 for the Outrider's ribbon and its snap (outrider.test.ts; the keeper's row O3222; the folder owner's yes of 7:20 PM MT): two lines on the kind `burst` straight after the chain's, counted with this run
+    const kegs = [...KEG_LOOKS.map((look) => `${PACK}|${KEG_KIND}|${look}|${ANY}`), `${PACK}|${CHAIN_KIND}|${CHAIN_LOOK}|${ANY}`, `${PACK}|${OUTRIDER_KIND}|${RIBBON_LOOK}|${ANY}`, `${PACK}|${OUTRIDER_KIND}|${SNAP_LOOK}|${ANY}`, `${PACK}|ring|${HOOF_DUST_LOOK}|${ANY}`, ...DEAD_FUSE_LOOKS.map((look) => `${PACK}|${DEAD_FUSE_KIND}|${look}|${ANY}`), ...STRAY_LOOKS.map((look) => `${PACK}|${STRAY_KIND}|${look}|${ANY}`), `${PACK}|${CUTOFF_ARROW_KIND}|${CUTOFF_ARROW_LOOK}|${ANY}`, ...GREAT_LOOKS.map((look) => `${PACK}|${GREAT_KIND}|${look}|${ANY}`),
       // RESTATED Dec 6, 2026 for the Muster Line's pale band (muster.test.ts; the lead's ruling of 4:51 PM MT): one line more at the end of the run on `burst`, in the form `live` alone
       `${PACK}|${MUSTER_BAND_KIND}|${MUSTER_BAND_LOOK}|${MUSTER_BAND_FORM}`];
     const tail = rings.length + kegs.length + marks.length + 1 + 1 + 1 + 1;

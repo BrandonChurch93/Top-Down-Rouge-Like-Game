@@ -1079,6 +1079,23 @@ function snap(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, cut?: readonly En
   if (live.length > 0) ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'linksSnap' });
 }
 
+/**
+ * His list holds his living links and no more: a body whose link is over, run out in its own time, is taken off
+ * it, as is one that is gone. The list is what tells his links from another's (`linked` of ../hand.ts is true
+ * "whoever laid it"): were a body left on it past its link, a link the War Banner of his land lays on that body
+ * afterwards would be read as his, and his next Recovery would say a snap that cuts nothing (l.57, "active
+ * Shield-Wall Rally links snap immediately"; the lead's line el52 of Dec 11, 2026, 3:50 PM MT).
+ * Asked in the hand's own tick, before any body thinks, and not in his think: a held body does not think while
+ * its links run on, and a Banner that thinks before him on the tick his link ends would link the body first.
+ * A rally links only a body with no link, so none lays one between the end of his and this.
+ */
+function shed(state: State, bag: EliteBag): void {
+  bag.rallied = bag.rallied.filter((id) => {
+    const o = enemyById(state, id);
+    return o !== undefined && !o.gone && linked(state, o);
+  });
+}
+
 /** The links this body laid are ended: none is left to refresh. */
 function forget(state: State, bag: EliteBag): void {
   bag.rallied = [];
@@ -2308,6 +2325,8 @@ export const elites: Hand = {
     // The planted zones, whether their bodies think on this tick or are held.
     for (const e of state.enemies) {
       const bag = e.ai['elite'] as unknown as EliteBag | undefined;
+      // The links that are over, whether their caster thinks on this tick or is held.
+      if (bag && bag.rallied.length > 0) shed(state, bag);
       if (bag && bag.zone && !e.gone) tendZone(state, ctx, e, host, bag);
       // A held body does not think: its place is given back here when its last shot in flight is gone.
       if (bag && bag.place && !e.gone && state.clock.tick < e.stunUntil) givePlace(state, e, host, bag, cardsFor(state, ctx, e));

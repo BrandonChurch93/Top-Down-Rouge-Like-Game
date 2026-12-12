@@ -1,3 +1,52 @@
+## Dec 12, 2026, 4:34 AM MT. THE WHOLE PAGE CHECK ON d5d3993d: 4 FAIL, THE REVIEW DOOR'S WALK OF THE MAP; TURNED HERE, on agent/screens-map-check over d5d3993d
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ is touched: tests/app/page-check.mjs alone.
+
+MEASURED, the whole `node tests/app/page-check.mjs` on d5d3993d, built here (build exit 0), alone and niced,
+3:38 to 4:30 AM MT: 918 PASS, 4 FAIL, exit 1.
+- PASS by part: bar 8; cut 87; defeat 3; devices 11; fights 140; landrule 144; list 2; live 30; locks 4; map 36;
+  menus 6; mouse 7; net 40; parts 9; review 31; save 13; stick 9; taken 28; taps 19; teach 33; turn 2; the
+  windows' own first lines (opens, family, screens shown, Title to a hand, the scene's doors) 213; the pages by
+  the clock 43. Two lines STALLS are said and are no FAIL (one picture of 28 and one of 4 over the plan's stall
+  line, 833 and 883 ms, on this seat).
+- FAIL, one in each window, the review part: "every land's plaque comes in sight by the arrows": LA1 not seen.
+  The walk pressed Right before it looked, so the land picked as the map opens was left at once and, the stops
+  resting at the ends now (fr7za), never came round again. The same rule withdrawn that the map part asked; I
+  missed this clause at 3:11 AM because I ran the map part alone. My miss.
+
+THE TURN (this head): the walk looks where the focus stands before it presses (the land picked as the map opens
+is reached by no arrow, read by the page's door `placed`), then Right for each land after it. The clause asks
+what it asked: every land's plaque in focus and in sight, ENTER taking a press on the listed lands and no other.
+MEASURED on this head's file over the same built page: only=review 35 PASS, 0 FAIL, exit 0.
+
+THE CLAUSES, counted over a5003e5a: the map part 32 stood, 36 stand; 16 turned (four arrows in four windows,
+each still asks its arrow, now the ruled rule), 4 new (one a window: the arrows together stood on every land and
+on nothing else); the review part 35 stood, 35 stand, 4 turned (the walk, one a window). None dropped.
+
+NOT RUN: the whole page check on this head (begun after this commit; said by mail when it ends); the whole npm
+test; the quick list.
+
+## Dec 12, 2026, 3:11 AM MT. THE PAGE CHECK'S MAP PART TURNED TO THE RULED FOCUS (fr7za), on agent/screens-map-check over the eighth's a5003e5a
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ is touched: tests/app/page-check.mjs alone.
+
+WHAT A PLAYER SEES: nothing new. On the World Map the arrows walk the lands and rest at the ends, the ring on
+plaques alone, as the lead ruled (fr7za, Dec 11) and as the game does since the map cut. The page check's map
+part still asked the rule withdrawn (each arrow pressed once for each control stands on every control once,
+ENTER and Back too), so the WHOLE page check was red on every line that holds the map cut.
+
+MEASURED on a5003e5a, built here, each run alone:
+- the part as it stood (only=map): 16 FAIL, 16 PASS, exit 1 (four arrows in four windows);
+- the part turned: 36 PASS, 0 FAIL, exit 0. It asks: from the land in focus (the land picked where no key has
+  moved the focus yet) Right and Down come to the next land of the page's own list and rest on the last, Left
+  and Up to the one before and rest on the first, each in sight; together they stand on every land and on
+  nothing else. Nothing is typed: the lands are the page's list.
+- only=locks on a5003e5a: 12 PASS, exit 0.
+NOT RUN: the whole page check on this head; tsc (no .ts file moves); the lists.
+
+MY MISS, said plainly: the map cut and the lock tip line were handed in with only=live, taken and refused of
+the page check run, never the whole of it. The whole page check runs alone before each hand-in from here.
+
 ## Dec 12, 2026, 12:52 AM MT. O2949 UNDER THE CONTRACT'S B (O3188): the test waits the fresh guard out (the test alone), on agent/screens-join-8 over 8cbd6044
 
 src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ moves.

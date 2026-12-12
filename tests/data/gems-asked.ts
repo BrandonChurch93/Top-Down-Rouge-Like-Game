@@ -21,8 +21,13 @@
 //
 // WHAT IS ASKED (askGems): at every step of live play the experience that lies on the ground after the step
 // less before it, with what the step told collected, is the sum of the settings of the bodies the step told
-// killed with the rider's credit, and nothing else, whatever the merge (`gem_merge_over`) joins. Four kinds
+// killed with the rider's credit, and nothing else, whatever the merge (`gem_merge_over`) joins. Five kinds
 // of step are asked otherwise:
+//   the step that tells a boss killed that is not its level's last (the event `bossKilled`, `last` false;
+//     the keeper's row O2979, laid here by the bosses' builder with the cure, Dec 11, 2026; game-plan/
+//     BALANCE.md l.369, "paid as one shower of gems that all fly to him"): over the kills it lays the setting
+//     `boss_payout_levels` times the cost of the level the rider stood at on that step, and no more over
+//     that than the settings of the bodies that left with it;
 //   a step in which a body left the field by no kill of the rider's (a blast's dead and one taken off far
 //     away, of which no event tells; a helper taken off with its boss, told as a kill with no credit): over
 //     the kills it lays no less than nothing and no more than the settings of the bodies that so left;
@@ -45,6 +50,8 @@ export const MODEL_OUTPUT = 'game-plan/model/balance_model_output.txt';
 export const NEEDS_LINE = 'XP needed for each level-up';
 /** The setting of the gems a Runner's ring breaks into, in level-ups (game-plan/BALANCE.md l.1069). */
 const ESCAPE_PAYOUT = 'runner.escape_payout_levels';
+/** The setting of the shower of gems a middle boss's death lays, in level-ups (game-plan/BALANCE.md l.369). */
+const BOSS_PAYOUT = 'boss_payout_levels';
 /** The contract's word for play that goes on (src/sim/contract/types.ts, RunPhase): tsc holds it to that list. */
 export const LIVE: RunPhase = 'live';
 /**
@@ -75,6 +82,8 @@ export interface GemStep {
   left: Body[];
   /** True on a step that told a boss escaped; the rider's run level before the step and after it. */
   escaped: boolean;
+  /** True on a step that told a boss killed that is not its level's last: its payment is laid as gems (row O2979). */
+  showered: boolean;
   levelBefore: number;
   levelAfter: number;
   /** True when play no longer goes on after the step (the settling and the end). */
@@ -132,7 +141,7 @@ export class GemWatch {
     const state = this.state;
     const step: GemStep = {
       tick: state.clock.tick, moved: this.onGround() - this.lay, killed: [], uncredited: [], unknown: 0, cleared: false, left: [],
-      escaped: false, levelBefore: this.level, levelAfter: state.xp.level, settling: state.run.phase !== LIVE,
+      escaped: false, showered: false, levelBefore: this.level, levelAfter: state.xp.level, settling: state.run.phase !== LIVE,
     };
     const told = new Set<number>();
     for (const e of events) {
@@ -140,6 +149,7 @@ export class GemWatch {
       if (e.type === 'pickupCollected' && e.size !== undefined) step.moved += e.amount;
       if (e.type === 'fieldCleared') step.cleared = true;
       if (e.type === 'bossEscaped') step.escaped = true;
+      if (e.type === 'bossKilled' && !e.last) step.showered = true;
       if (e.type === 'enemyKilled') {
         const body = this.stood.get(e.id);
         told.add(e.id);
@@ -147,7 +157,7 @@ export class GemWatch {
         else (e.credit ? step.killed : step.uncredited).push(body);
       }
     }
-    const kept = step.moved !== 0 || step.cleared || step.escaped || step.unknown > 0 || step.killed.length + step.uncredited.length > 0;
+    const kept = step.moved !== 0 || step.cleared || step.escaped || step.showered || step.unknown > 0 || step.killed.length + step.uncredited.length > 0;
     if (!kept) return;
     const stands = new Set(state.enemies.map((e) => e.id));
     for (const [id, body] of this.stood) if (!stands.has(id) && !told.has(id)) step.left.push(body);
@@ -169,6 +179,8 @@ export interface GemTally {
   laidByClearings: number;
   /** Escapes asked, and what each laid. */
   escapes: number[];
+  /** Deaths of a boss that is not its level's last asked, and what each laid (row O2979). */
+  showers: number[];
   settlingSteps: number;
   settled: number;
   /** Steps left unasked: a kill of a body that did not stand before the step or of a kind this file does not name, or an escape at a level past the model's list. */
@@ -177,7 +189,7 @@ export interface GemTally {
 
 /** Asks every kept step as the head of this file says, and gives the tally. */
 export function askGems(steps: readonly GemStep[]): GemTally {
-  const tally: GemTally = { exact: 0, names: new Map(), between: 0, laidWithNoKill: 0, called: 0, clearings: 0, laidByClearings: 0, escapes: [], settlingSteps: 0, settled: 0, notAsked: 0 };
+  const tally: GemTally = { exact: 0, names: new Map(), between: 0, laidWithNoKill: 0, called: 0, clearings: 0, laidByClearings: 0, escapes: [], showers: [], settlingSteps: 0, settled: 0, notAsked: 0 };
   const number = (name: string, why: string): number => {
     const value = S[name]?.value;
     if (typeof value !== 'number') throw new Error(`${why} and the data holds no number \`${name}\``);
@@ -216,6 +228,20 @@ export function askGems(steps: readonly GemStep[]): GemTally {
       expect(step.uncredited.length, at).toBe(0);
       tally.settled += step.moved - due;
       tally.settlingSteps += 1;
+    } else if (step.showered) {
+      // Asked ahead of a clearing: a boss's death that clears the field lays the shower over what the cleared bodies are worth.
+      // "the payment is fixed when the boss dies" (BALANCE.md l.373): the level may move inside the step (a
+      // gem of another body taken on it), so the cost is the one of the level before the step or after it.
+      costs ??= levelCosts();
+      const { from, to, needs } = costs;
+      if (step.levelBefore < from || step.levelAfter > to) { tally.notAsked += 1; continue; }
+      const most = sum([...step.uncredited, ...step.left]);
+      if (most === null) { tally.notAsked += 1; continue; }
+      const payout = number(BOSS_PAYOUT, 'a boss that is not its level\'s last was killed');
+      const laid = step.moved - due;
+      const asked = [step.levelBefore, step.levelAfter].map((level) => payout * needs[level - from]!);
+      expect(asked.some((a) => laid > a - 1e-6 && laid < a + most + 1e-6), `${at}: the death laid ${laid}; ${BOSS_PAYOUT} ${payout} times the cost of level ${step.levelBefore} or ${step.levelAfter} is ${asked.join(' or ')}, and the bodies that left with it are worth ${most} at the most`).toBe(true);
+      tally.showers.push(laid);
     } else if (step.cleared) {
       const most = sum([...step.uncredited, ...step.left]);
       if (most === null) { tally.notAsked += 1; continue; }
@@ -253,5 +279,5 @@ export function askGems(steps: readonly GemStep[]): GemTally {
 
 /** The tally in words, for a test's print. */
 export function gemsTold(t: GemTally): string {
-  return `${t.exact} steps of live play asked to the setting (${[...t.names].map(([name, n]) => `\`${name}\` ${n}`).join(', ')}); ${t.called} kills of a called body paid nothing; ${t.between} steps with a body gone by no kill of his laid ${t.laidWithNoKill.toFixed(1)} in all; ${t.clearings} clearings of the field laid ${t.laidByClearings.toFixed(1)} in all; ${t.escapes.length} escapes laid ${t.escapes.map((e) => e.toFixed(2)).join(', ') || 'nothing'}; ${t.settlingSteps} steps of the settling, ${t.settled.toFixed(6)} made or lost in them; ${t.notAsked} steps not asked`;
+  return `${t.exact} steps of live play asked to the setting (${[...t.names].map(([name, n]) => `\`${name}\` ${n}`).join(', ')}); ${t.called} kills of a called body paid nothing; ${t.between} steps with a body gone by no kill of his laid ${t.laidWithNoKill.toFixed(1)} in all; ${t.clearings} clearings of the field laid ${t.laidByClearings.toFixed(1)} in all; ${t.escapes.length} escapes laid ${t.escapes.map((e) => e.toFixed(2)).join(', ') || 'nothing'}; ${t.showers.length} deaths of a middle boss laid ${t.showers.map((e) => e.toFixed(2)).join(', ') || 'nothing'}; ${t.settlingSteps} steps of the settling, ${t.settled.toFixed(6)} made or lost in them; ${t.notAsked} steps not asked`;
 }

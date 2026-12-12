@@ -2,7 +2,9 @@
 // the bed's stander and kiter (tests/sim/integration/bed.ts), who never turn to a food. He is the bed's kiter
 // (EveryTickRider, the same seed, the same draws) while there is no food for him to ride to; while there is
 // he rides to the nearest at full tilt, round a solid in his way (the bed's clearSteer), whatever bodies
-// stand about: a player who wants his food and rides through for it.
+// stand about: a player who wants his food and rides through for it. He rides to it whatever his health:
+// since a knight who misses nothing leaves the Roast Haunch lying (row O1949), a whole one waits by his food
+// and eats it on the first tick he is hurt.
 // Two of him: the one who SEES (`knows` false) rides only to a food breakable or a loose food that reaches
 // the view, as a player who reads the screen; the one who KNOWS (`knows` true) rides to any on the field,
 // seen or not, as no player can: the most the food of a level can give.
