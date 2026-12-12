@@ -1,5 +1,35 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 12:38 PM MT, Dec 12: picks 1384 to 1390; lots ADW, ADX, ADY, ACW, ACZ back whole; a wrong word of mine in the store of rev 312 set right
+
+No rev in this entry: rev 312 of `work/OWED.md`, THE LANDING REV OF THE EIGHTH ROUND (T68), is NOT DONE: its store stands built (MEASURED, a read of the store file: 3,374 rows, 1,323 open), the texts of its page are written and pass their own script (MEASURED, exit 0), the page is not made, nothing of it is pushed or handed in. The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN. Free 10,376 MB (MEASURED, `df`, 12:38 PM MT). Every count of a lot below is STATED by the seat named. Every tree named "02dfdff0" is main 02dfdff035c829feb1a1b9021385ca3a125d15e6.
+
+A WRONG WORD OF MINE, SET RIGHT (12:31 PM MT): the new row O3366 in the store of rev 312 called row O65 a closed row. O65 stands open (MEASURED in the store). The row now says "ROW O65, WHICH STANDS OPEN (A SLIDER SET BY A TAP, NOT A DRAG, AMONG ITS CLAUSES), IS ANOTHER MATTER". Nothing else of the store moved; no count moved.
+
+PICKS of the keeper since 12:15 PM MT (RULE 24 (1); each by HIGH mail, the lead's pm273 (6)):
+- 1384, LOT ADW, floor reader 4: 64 open rows of the app's builder that wait on nothing, O65 to O2947: does the column fit, is it buildable now, is it built, is it of the first ten minutes. Reason: the widest column of one owner on nothing; no lot had read it whole since the eighth became main.
+- 1385, LOT ADX, floor reader 3: the other 64 rows of the same owner, O2957 to O3328, the same fields. Reason: a second seat so neither lot is over 80 rows.
+- 1386, LOT ADY, floor reader 5: 117 open rows of every other owner that wait on nothing, the same fields. Reason: with ADW and ADX the whole "nothing" column is read once against 02dfdff0.
+- 1387, LOT ADZ, floor reader 6: 52 open rows under the lead of the sweep that name a sha of the eighth and a test file of 02dfdff0 and stand in no ride lot of today; rides on his one tree of 02dfdff0. Reason: his lots ACW and ACZ came back whole and his tree is the one tree that rides on 02dfdff0 on the prober's line; a close needs a line run (pm273).
+- 1388, LOT AEA, floor reader 4: 62 open rows on another owner that name a sha of the eighth; reads alone; the shas under 02dfdff0 listed a row (MEASURED by ancestry under the flag). Reason: the sweep of rev 312 closed nothing (rule G2), and a row that waits on a head now under 02dfdff0 may wait on nothing more.
+- 1389, LOT AEB, floor reader 3: 107 rows of ADX and ADW that name a test file of 02dfdff0, a line a row with shas and files; rides on 02dfdff0 on the prober's line for his seat, asked of the prober first (pr141 (B)). Reason: his own lot named 19 rows that one ride would settle, and floor reader 4's lot named 45 BUILT.
+- 1390, LOT AEC, floor reader 5: 28 rows doubted or left UNKNOWN by today's readers, groups A to E (C = floor reader 3's twelve candidates for the mark of the look). Reason: pm268 (1)(f): a row doubted by its reader goes to the lead; a second reading first, so fewer go.
+
+LOTS BACK WHOLE since 12:15 PM MT (STATED by each seat; sheets kept beside the ledger; all for rev 313):
+- LOT ACW, floor reader 6, on 02dfdff0: 15 of 18 files ridden exit 0; 233 tests, passed 203, failed 0, skipped 26, expected fail 4. Ridden green O1992, O3183, O3311, O3180; in part O3249, O2610; NOT RUN O1921, O1922, O3147, O2612.
+- LOT ACZ, floor reader 6, on 02dfdff0: 66 of 66 files, 1,375 of 1,375 tests; 51 rows: HOLDS 43, IN PART 5 (O3091, O3104, O3109, O3111, O3134), BESIDE 2 (O3011, O3095), no file 1 (O3267).
+- LOT ADW, floor reader 4: 64 rows: column FITS 26, NOT 38; buildable 14, UNKNOWN 3; BUILT 45; first ten minutes 2 (O573, O2911).
+- LOT ADX, floor reader 3: 64 rows: FITS 28, IN PART 2, NOT 34; buildable 27; BUILT 30; first ten minutes among the buildable 3 (O3264, O3268, O3242).
+- LOT ADY, floor reader 5: 117 rows: FITS 22, NOT 95; buildable 16; first ten minutes 3 (O1794, O2482, O3323); doubts O2924, O3182, O3263.
+- The scene's builder on O407 (12:22 PM): clauses (1) to (3) NOT OWED of him; (4) in part his, one test on one head over 02dfdff0, its sha to come by mail.
+- The scaffold's builder on O2617 (12:23 PM): the red test reads names that stand on neither c8fa7029 nor e6621f0f; a ride there is VOID (pr141 (A)); which tree is the lead's word.
+- Floor reader 10 on LOT ACN (12:27 and 12:28 PM): tests/sim/integration/ram-ride.test.ts 13 failed of 60 on c66fa501; the owner says KNOWN, the test's reading; the cure is the contract builder's 2dbc0ff6; row O1940.
+- Floor reader 1 (12:19 PM): O3295 DID NOT STAND in his driven sessions on the built page of 02dfdff0. The close of O3295 in the store of rev 312 rests on pm304 (1); I name this to the lead in the hand-in and open it again in rev 313 unless he rules otherwise.
+
+LOTS OUT at 12:38 PM MT: ACN floor reader 10; ACY floor reader 8; ADK floor reader 1; ADQ floor reader 2; ADZ floor reader 6; AEA floor reader 4; AEB floor reader 3; AEC floor reader 5; ADV the scene's builder (answered in part); the sheet of the rows that stand on Brandon, the sample mapper (pick 1372). Next pick 1391; next free row number O3378.
+
+NOT DONE: the page of rev 312 and its hand-in; one HIGH line each to the owners of the rows the readers found buildable (lots ADP, ADU, ADW, ADX, ADY); rev 313 (everything since the store closed at 12:08 PM MT).
+
 ## 12:15 PM MT, Dec 12: the store of rev 312 is built with kp65 in it; picks 1380 to 1383; lots ADP and ADM back whole
 
 No rev in this entry: rev 312 of `work/OWED.md`, THE LANDING REV OF THE EIGHTH ROUND (T68), is NOT DONE: its store is built (MEASURED by its script, exit 0; its text says it closed at 12:08 PM MT), its page is not made, nothing of it is pushed or handed in. The whole npm test NOT RUN, tsc NOT RUN, the build NOT RUN. Free 10,436 MB (MEASURED, `df`). Every count of a lot below is STATED by the seat named.
