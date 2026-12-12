@@ -5,6 +5,986 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 170 HANDED IN: d46230448f52e8b4b637939402d1ca1cf2026742, AND A CORRECTION OF ITS CAUSE: TODAY'S MAIN ALREADY HOLDS A PIN OF THE RIDER (floor reader 6's d550e7fd), SO THE 46 HANGING CELLS ARE THE COUNT OF MAIN 57b00891's TREE, NOT OF TODAY'S (written 9:35 PM MT by the clock, Dec 11, 2026); this file alone over the handed sha
+
+HANDED to the lead by mail at 9:32 PM MT with the sheet; the correction by a second mail at 9:34 PM MT.
+
+MEASURED alone on exactly d4623044 (nothing else on the seat; the logs under /tmp/k170/run1), 8:55:20 to 9:31:24 PM MT:
+- `npx tsc --noEmit -p .`: exit 0, 0 lines (ended 8:55:32).
+- `bash assets-src/ui-kit/join/checks.sh`: 43 of 44 exit 0; `picture-memory --check` "picture-ledger: FAIL" (known, the keeper's file made anew at the join); `node tools/skips.mjs --check` PASS (ended 9:00:44).
+- the kit list (tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts): 74 files passed, 508 passed, 17 expected fail, 0 failed, 1,415.40 s (ended 9:24:21). The new file beside the others: 935.9 s by vitest's own line, of which the wait for its turn behind the lay test's drawing (alone it was 419.68 s).
+- the focus list of 53 files: 51 passed, 1 failed, 1 skipped; 813 passed, 3 failed, 3 skipped, 222.82 s; the three are tests/ui/paint-title.test.ts's known ones, word for word as in KIT 168's block.
+- `npm run marks`: exit 1, 7 FAULT, last line "marks: FAIL  1244 pictures read of this tree (1202 named by a row of ASSETS.md, 42 with no row) ...".
+- `npm run build`: exit 0, dist/ 1030 files, 160,649,727 bytes.
+- `git status --short --no-renames`: 0 lines. Free 5,426 MB before, 5,420 MB after.
+NOT RUN: the whole npm test; Text 125 and 150; anything on main e6621f0f; the scene builder's ebefb26a with KIT 169.
+
+THE CORRECTION. KIT 170 BUILT (below) says "WHOSE THE CURE IS: a rule of the app's or the composer's ... `src/app/title-art.ts` `withPaintings` lays him in the layer's own box" and names floor reader 6's b22cf787 as not in my tree and UNKNOWN. STATED by the scaffold builder at 9:31 PM MT from his store (the keeper gave him O1615 as a cure lot; he asked me at 9:24 PM for the test's blob and measure, answered 9:29 PM), NOT MEASURED by me, main e6621f0f not being in my store: d550e7fd4d34fe84ebfcbd06756b5c3d3a538448 ("O1615, the cure: the Title's rider is pinned to the painting, one place a family", floor reader 6, Dec 10, src/app/title-art.ts alone) is under main c8fa7029 and e6621f0f and under neither 57b00891 nor 8d5ac29f; title-art.ts is blob 7503c75f8e61 on my tree and 1a7d8b1607b0 on main; on a shadow of c8fa7029 tests/world/sheets/title-rider-stands.test.ts is 14 of 14. What follows: my table is true of my tree and says nothing of today's main; whether a player of today's main meets the fault is UNKNOWN until this test rides over main (floor reader 9 rides it over e6621f0f, STATED; I count it on the joined tree). MY FAULT: I named the fault to the lead at 8:32 PM as a first-ten-minutes fault of the game without saying that my tree is two mains old; I knew a head of floor reader 6's was named for it and wrote UNKNOWN in place of asking.
+MY TERMS to the scaffold builder for the test (rule 24, my folder): no copy of my file committed on another line; the word `OPEN` is set false by my own commit the day the cure lies under my line, or by the cure's builder in his own commit if main holds my file first; the it.fails row of tests/tools/skips.list.ts goes out by the tools builder's term (c).
+
+THE LEAD'S kt81 (9:17 PM MT), TAKEN: the rows of ASSETS.md for the kit's pictures are MINE to write (l.7 of ASSETS.md: a row is added by the agent that keeps the picture); his kt39, kt42, kt77, kt78 and kt80 that took them to his pen are withdrawn. THE ORDER: after KIT 170's whole run and my join of main, ONE commit of ASSETS.md alone over the joined head, a row for every original that `npm run marks` faults on that tree, each at the end of the table Pictures in the ledger's own form, no row of another owner moved or sorted; then `npm run marks` and tests/doorways/rights.test.ts on it; the head, the marks' last line and the count of the rights file to him; the head to the second screens helper. A fact that is not mine to know is named to him in one line, never guessed.
+
+K1'S ROAD OF 9:00 PM MT (the lead's pr127 (4) and (5), carried by him), TAKEN: main e6621f0fdf6f2c4562263d43346b18fddb1ead77 joined INTO a NEW line made at my tip, steps (0) to (9), each said to him as it ends; four names clash by his trial join (assets-src/ui-kit/BASE-TABLE.md, assets-src/ui-kit/owed/ICONS-OWED.md, public/assets/ui/pack.json, tests/tools/skips.list.ts); out/work/k170 stays until the piece of O1615 is taken. Begun after this commit is pushed.
+
+## KIT 170 BUILT: ROW O1615, THE TITLE'S RIDER HANGS CLEAR OF THE GROUND ON THE MAIN MENU OF BOTH PHONES AND THE IPAD; A FAILING TEST ON THE PAINTED STILL HOLDS HIS FOOT TO THE PLACE HIS OWN ROW GIVES; NO PICTURE, NO PACK, NOTHING OF src/ (written 8:55 PM MT by the clock, Dec 11, 2026; the whole run is not yet made when this is written)
+
+THE ORDER: the lead's kt67 and kt77 ("go on with your list"); the keeper's line of 8:22 PM MT, rev 306: O1615 first of my rows that wait on nothing, MARKED first ten minutes: "A failing test that holds his foot to the ground is yours to write; whether it is cured is a look after it." Named to the lead at 8:23 PM MT before beginning; the fault's place named to him in one line at 8:32 PM MT with a probe's picture.
+
+WHAT IS BUILT, on agent/world-kit-lands over e96cdfc5 (KIT 169), main 57b00891 held:
+- 3434546e, RED FIRST: `tests/world/kit/ui_kit.lot_O1615.test.ts` as a plain test, and its output whole under `assets-src/ui-kit/red/KIT 170 row O1615, ... not cured by me.txt`. MEASURED alone 8:41 to 8:48 PM MT: 1 failed, 3 passed of 4, 419.68 s; free 5,569 MB before and after.
+- its child: the row as the expected fail it is until the cure (`OPEN`, `TODAY` with the measured figures), three rows of tests/tools/skips.list.ts and one ADDED note (the tools builder's yes of 8:51 PM MT, his terms (a) to (d) below), the sheet's script `assets-src/ui-kit/proof_rider_stands.py`, the sheet under proof/, RECIPE.md's section KIT 170.
+
+THE MEASURE AND THE TABLE: RECIPE.md, KIT 170 (131 cells; 119 show him; 46 hang: the computer 0, the iPad 8, the upright phone 13, the sideways phone 25; on the Title he stands in the four windows, held by a plain test). The first figures I mailed at 8:32 PM were a probe's at a threshold of 8 levels of 255 (STATED: 169.9, 280.9); the test reads every px that differs and says 168.9 and 279.9: the test's are the figures.
+
+WHOSE THE CURE IS: a rule of the app's or the composer's that lays him by his row's `on_painting` wherever his layer stands; the carried layouts of Main give the layer a box higher on the window, and `src/app/title-art.ts` `withPaintings` lays him in the layer's own box. Not a picture's (the knight painter's holds on the Title), not the kit's row. Floor reader 6's b22cf787 ("the Title's rider pinned", named in the app builder's record) is not in my tree; whether it serves Main is UNKNOWN to me.
+
+PICKS, mine, each a figure of the test and none of the game: the bound is `WITHIN_PX` (tests/world/kit/lay_measure.mjs l.44, the lead's "within 2 px" of Dec 6, 1:50 AM MT, borrowed); the rule is one-sided (a foot UNDER the place is printed and not judged: a look); the four windows though the row names the upright phone (one fault, one rule, one test); the page's own Text size alone (125 and 150 NOT MEASURED).
+
+THE TOOLS BUILDER'S TERMS for his file (8:51 PM MT): (a) nothing but the three rows and one ADDED note; (b) `node tools/skips.mjs --check` exit 0, last line PASS, and tests/tools/skips.test.ts green before the push, both last lines and the count to him in one line (MEASURED 8:53 PM: "skips: PASS: the kept list holds every one, and every row of it stands in the code", 166 rows; 14 passed of 14); (c) when the cure lands the it.fails row goes out in the cure's own commit with a TAKEN OUT note, the two it.skip stay; (d) a knot at a later join is his to untie.
+
+A FAULT OF MY OWN HAND, said to K1 at 8:41 PM MT: I typed `rm -rf out/work/k170b` (236 stills of my probe of the three other windows, written by my seat at 8:33 to 8:39 PM, INSIDE the clone under out/work, ignored by git) WITHOUT HIS YES. His answer of 8:42 PM: written whole, the lead told; out/work/k170 (309 MB, same kind) is the lead's to give, not his: NOT TOUCHED, as out/work/k168 and out/work/short167; "A probe that writes stills: from now give it a folder under /tmp". The sheet's stills are under /tmp/rider170. In my own folder I removed one sheet my script had just written with a caption that overran its still (assets-src/ui-kit/proof/, never committed) and wrote it again.
+K1's leave of 8:24 PM for the six scratch files of /tmp/k167: removed each by its whole path at 8:25 PM, free 4,941 MB before, 5,836 MB after.
+
+MAILS READ SINCE KIT 169, for the record:
+- The app builder, 8:21 PM: he takes my pick on his two reds of the kit (the pack's red falls at the join by my commit; the trim's FAULT of kit/slot.hud.final.png, his O3043, is mine on the joined tree after the landing builder's call). `in_word_box`: "the key and the shape stand as you named them at 11:56 AM, [left, top, width, height] from the corner of the lettering's box; I ask no other. No line of mine reads it yet." CLOSED. My correction to him of 8:23 PM: the "144 px widest draw" I named was the base table's figure for carried layouts; the trim's plan already names the Pause moment composed at 349.
+- The scene builder, 8:36 PM: KIT 169 e96cdfc5 taken and passed to the app builder with his head; his head is now agent/scene-lane-chevron-pulse ebefb26a5b5e4f1ede0b6bd5d420e0f3257c357c over 4f7a3ba4; his code asks the row by its name alone. The two together NOT RUN by him, nor by me.
+- The data's builder, 7:39 PM (O3191): answered 7:41 PM; the makers run with --check at the join.
+- The keeper, 7:57 PM (O2862, the lay test on plain main c8fa7029): NOT RUN as asked (no main is laid on my seat by a checkout); asked of the lead as QUESTION 2 of KIT 169's hand-in, my pick the joined tree at the join.
+
+NOT DONE: no cure (not mine); Text 125 and 150; O1982, O2051, O3095's next measure (next).
+
+## KIT 169 HANDED IN: e96cdfc5, MEASURED ALONE (written 8:21 PM MT by the clock, Dec 11, 2026)
+
+HANDED IN by mail to the lead at 8:20 PM MT: `e96cdfc5483841e9215455f012741f1d62d5180f` on agent/world-kit-lands, read back by ls-remote. Child of KIT 168 `5cb3b907`. Holds main 57b00891, not c8fa7029. Lands in one lot with the scene builder's head (O1371; the lead's pm290 through the keeper, 8:14 PM MT: "the picture his cure names leaves the kits list of pictures let go, by the hand of that lists owner, in the same lot"), and with KIT 165 to 168 and G3's 422e36ac.
+
+THE WHOLE RUN on exactly that sha, ALONE on this seat (nothing beside it but reads of its own times file), 7:49:33 to 8:20:03 PM MT, the outputs in /tmp/k169/run1/ (scratch, not committed):
+- tsc --noEmit: exit 0, 0 lines (ended 7:49:45).
+- assets-src/ui-kit/join/checks.sh: 43 of 44 lines with exit 0; the one: picture-memory --check, "picture-ledger: FAIL" (known) (ended 7:54:53).
+- the kit's list: 73 files, 505 passed, 16 expected fail, 0 failed, 1,075.51 s (ended 8:12:51).
+- the focus list: 53 files, 813 passed, 3 failed, 3 skipped; 232.66 s; the three are tests/ui/paint-title.test.ts, the same names as on 68001db7 (compared line by line).
+- npm run marks: exit 1, 7 faults, "marks: FAIL  1244 pictures read of this tree (1202 named by a row of ASSETS.md, 42 with no row) ...".
+- npm run build: exit 0. git status: clean. Free 4,995 MB before, 4,990 MB after.
+
+NOT RUN: anything with the scene builder's code; the whole npm test; anything on a tree joined with c8fa7029 or with 422e36ac.
+
+THE LEAD'S kt80 (7:44 PM MT) on KIT 168: "YES, (x) stands cured by the measure and the pill is not made higher"; the 42 pictures with no row of ASSETS.md are owed by his pen, and his look at the five sheets is owed; neither holds me.
+
+ASKED OF THE LEAD in this hand-in, each with my pick, and I go by my pick unless he says no:
+1. The app builder's two reds of the kit on his line 6dc74c7b over old main 567ee9a4 (his mail of 8:15 PM MT; his measure, not mine): `ui_kit.trim.mjs --check` faults kit/slot.hud.final.png drawn at 2.4236 times its cut on pause/pause_key_caps_computer_t150 (his O3043); `ui_kit.test.ts` says register.json and pack.json are not what the sources give. MY PICK: the second falls at the join (the pack made anew by the kit's script, my commit); the first is a true ask and mine, KIT 170, built on the joined tree once his carried files lie under my line by the landing builder's call and the prober's road; no child over his head by my own hand. Said to him at 8:20 PM MT, with one question (the box at which his Pause lays the slot).
+2. The keeper's ask of 7:57 PM MT (O2862: the lay test once on plain main c8fa7029 on my seat). MY PICK: not by a checkout of main; I run it on the joined tree at the join and send him the counts. Said to the keeper at 8:20 PM MT.
+
+SAID TO THE SCENE BUILDER at 8:20 PM MT: the sha; the two facts that move (hold run, the file's name .png); the two heads land in one lot by two merges, neither laid on the other by our hands.
+
+## KIT 169 BUILT: icon.chevrons.danger IS OFF `NOT_DRAWN_YET` AND HELD FOR A RUN, THE CHILD FIRST, FOR THE SCENE BUILDER'S O1371 (written 7:49 PM MT by the clock, Dec 11, 2026; the whole run is not yet made when this is written)
+
+BY WHOSE WORD: the scene builder's ask of 6:56 PM MT; my yes in kind to him at 7:01 PM MT (the list is the kit's, rule 24); named to the lead in the hand-in of KIT 168; the lead's kt80 of 7:44 PM MT: "YES, KIT 169 next". The same kt80 on KIT 168: "(x) stands cured by the measure and the pill is not made higher"; "Your head for the lot after the seventh is now 5cb3b907".
+
+THE COMMITS, on agent/world-kit-lands over the report child e444991d of KIT 168 (main 57b00891 held):
+- be81b0698 RED: `ui_kit.let_go.test.ts` and `ui_kit.chevrons.test.ts` ask the row off the list and held for a run. MEASURED, the two alone: 2 failed, 13 passed (15). Output under assets-src/ui-kit/red/, KIT 169.
+- 263aafb7a CURE: `pipeline/art/ui_kit.mjs` (the row leaves the list); `assets-src/ui-kit/lossless/` by its maker (the WebP and its row go).
+- a7dc7a859 PACK, public/assets/ui alone: `kit/icon.chevrons.danger.png` in (11,729 B, sha256 7a485ce4a2f54037638030e04fc24d7a031953d8dc6bd28848b2432d8a59c0e2), the .webp out, register.json (file, hold), pack.json. `--check`: 269 parts on 272 pictures, 277 files, 29,318,590 bytes, whole. MEASURED with Pillow: the same RGBA bytes as the WebP.
+- c677779d2 the table of a ride's base by its maker: 135 files, 57,849,604 B loaded.
+- this commit: the RECIPE's section and this block.
+
+MEASURED on the tree of c677779d2: tsc exit 0; checks.sh 43 of 44 (picture-ledger FAIL, known); the keeper's tool: peak 291.9 MB of 300 (291.8 on KIT 167); 11 files alone (ui_kit.let_go, chevrons, lossless, hold, floors, hands, short, ui_kit.test, engine-math, no-clock, tests/data/assets-rows): 100 passed, 1 expected fail, 0 failed.
+
+WHAT IS NOT MINE AND NOT READ BY ME: the scene builder's head agent/scene-lane-chevron 4f7a3ba4c8fd4f6ed018a36f2885d80ab22ea1fb over main c8fa7029, its file src/ui/lane-entry.ts and its drawer src/ui/border-danger.ts: his words of 7:37 PM MT. NOTHING JOINED: no test of mine has run with his code. Mine alone leaves a picture held for a run that nothing draws (54,672 B of the base); his alone turns ui_kit.let_go red.
+
+ANSWERED TO OTHERS, no work of theirs taken: the data's builder (O3191, 7:39 PM MT) asked a run of three kit tests and the trim's check on his tip fd1a1524 over c8fa7029, my seat holding the originals: NOT RUN and said so at 7:41 PM MT (no main under my line without the lead's and the prober's word; no second tree on my seat); his making of owed/ICONS-OWED.md by its maker on his head: yes, by kt56 it takes the trial's side at the cut.
+
+## KIT 168 HANDED IN: 5cb3b907, MEASURED ALONE (written 7:33 PM MT by the clock, Dec 11, 2026)
+
+HANDED IN by mail to the lead at 7:33 PM MT: `5cb3b9071110c3ec247cd1980fed20df9c2dd0ee` on agent/world-kit-lands, read back by ls-remote. Child of KIT 167 `68001db7`. Holds main 57b00891, not c8fa7029. Lands with KIT 165, 166, 167 and G3's 422e36ac.
+
+THE WHOLE RUN on exactly that sha, ALONE on this seat (nothing beside it but reads of its own times file), 7:02:52 to 7:32:42 PM MT, the outputs in /tmp/k168/run2/ (scratch, not committed):
+- tsc --noEmit: exit 0, 0 lines (ended 7:03:05).
+- assets-src/ui-kit/join/checks.sh: 43 of 44 lines with exit 0; the one: picture-memory --check, "picture-ledger: FAIL" (known; the table is its keeper's at the join) (ended 7:08:13).
+- the kit's list (tests/world/kit, engine-math, no-clock, tests/data/assets-rows, tests/tools/skips): 73 files, 505 passed, 16 expected fail, 0 failed, 1,042.47 s (ended 7:25:38). On KIT 167 it was 503 passed and 17 expected fail: row (x) is a plain test now, and its second plain test is new.
+- the focus list (53 files of tests/app, tests/packs, tests/ui): 813 passed, 3 failed, 3 skipped; 1 file failed, 51 passed, 1 skipped; 227.98 s. The three are tests/ui/paint-title.test.ts, the same three names as on 68001db7 (compared line by line).
+- npm run marks: exit 1, 7 faults, the last line "marks: FAIL  1244 pictures read of this tree (1202 named by a row of ASSETS.md, 42 with no row) ..." (rows of ASSETS.md, the lead's pen).
+- npm run build: exit 0. git status: clean. Free 4,999 MB before, 4,998 MB after.
+
+THE RUN THROWN AWAY: on 8345f6d0, alone, 6:35:06 PM MT, stopped by my hand at 7:01 PM MT in the focus list after the kit's list said 1 failed (the paragraph below).
+
+NOT RUN: the whole npm test; anything on a tree joined with c8fa7029 or with 422e36ac.
+
+ASKED OF THE LEAD with my pick: (x) stands cured by the measure, the pill not made higher (YES). NAMED AS NEXT: KIT 169, the scene builder's ask of 6:56 PM MT (row O1371; the lead's sa110 by his word): icon.chevrons.danger off NOT_DRAWN_YET, the child first on my own line as KIT 121 was for divider.plain, landing together with his head. Answered to him YES in kind at 7:01 PM MT (my mail bore 7:03 by a stamp typed ahead; corrected to him in one line).
+
+OTHERS' MAIL IN THIS HOUR, nothing owed: K1's of 6:47 PM MT (no fetch with a depth; looked once: `git rev-parse --is-shallow-repository` says false, no shallow file). The keeper's of 6:54 PM MT (a new test file in another owner's folder is said to that owner at the push): I set none.
+
+## KIT 168 BUILT: ROW (x) OF THE LAY TEST, THE PILL UNDER A BOSS'S BAR, IS READ AS ROW (w) IS: A WORD WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead's ruling of Dec 6, 9:11 AM MT); ALL 16 CELLS HOLD AND THE ROW IS A PLAIN TEST FROM NOW ON; NO PICTURE, NO PACK, NO RULE OF THE COMPOSER (written 6:34 PM MT by the clock, Dec 11, 2026; the whole run is not yet made when this is written)
+
+WHOSE QUESTION. G3, on row (x) of the keeper's O3097 (4:41 PM MT): is (x) judged by the middle like (w)? Mine to answer by rule 24 (the test is the kit's). Named to the lead in the hand-in of KIT 167 as my next, my pick unless he says no.
+
+THE RULING IT RESTS ON (the lead, Dec 6, 2026, 9:11 AM MT, over (iii) of 6:41 AM): "line (ii) binds a plate only where the word carries a letter with a tail; capitals with no tail are held by the middle alone". Row (w) has been read so since KIT 97. Row (x) was written the same morning (KIT 72, on his row of 10:42 AM: "section.pill on the sideways phone (reader 7, short by 1): a row of yours after the ribbon") and was not: none of its four words hangs a tail (Level clear, One health for both, Guarded, a lord's phase tag), and each was asked the room of the deepest tail among the chest's names, 8 rows on the computer.
+
+RED FIRST (e304a4c71): a plain test of row (x) in `tests/world/kit/ui_kit.lay.test.ts`: every cell tells it was held by its middle, with 2 rows of the face clear over its capital and under its letters. MEASURED, the file run alone: 1 failed, 34 passed, 13 expected fail (48), 552.52 s. The output: `assets-src/ui-kit/red/KIT 168 row x, ... before the cure.txt`.
+
+THE CURE: `tests/world/kit/lay_measure.mjs`, row (x) calls `plateHolds` by the middle, as row (w) does; a tail's room there is the row's own ink (the word's tail and its mates' on the same still), so the chest's names are no cells of it. `ui_kit.lay.test.ts`: 'x' goes into `CURED` with the note that it is held by THE MEASURE and not by a rule of the composer, as (h) is; its line of today says the figures of before and of now.
+
+COUNTED by my probe with this measure (`node tests/world/kit/lay_measure.mjs --from`, on stills of this tree drawn by the stills tool; STATED until the whole run holds it): all 16 cells hold. Rows of the face clear over the capital and under the letters: the computer 3 and 6 (the face 33 rows); the iPad 8 or 9 and 10 (56 rows); the upright phone 7 and 10 (52 rows); the sideways phone 4 and 7 (46 rows); 1 to 3 apart, where 4 are allowed.
+
+WHAT IS NOT SAID BY THIS. The pill is not made higher. For a word WITH a tail it is, by the figures of before, 3 rows too low on the computer and 5 on the phone held sideways. No such word stands on it today; the day one does, its cell tells a tail's room and the plain test of (x) names it. QUESTION to the lead, with my pick: does the seventh reader's "short by 1" on the sideways phone ask more than the ruling of 9:11 AM gives? MY PICK: no, the ruling stands as written and the row is held by it.
+
+A RED OF MY OWN CURE, FOUND BY THE WHOLE RUN AND CURED IN A CHILD (written 7:02 PM MT by the clock). The cure 8345f6d0 was pushed with tsc alone measured on it: I did not run the two small tests of the measure before the commit, and should have. The whole run on 8345f6d0, alone, begun 6:35:06 PM MT: tsc exit 0; checks.sh exit 0; the kit's list (73 files) 6:40:32 to 6:57:48 PM MT: 1 failed, 504 passed, 16 expected fail (521), 1,034.07 s. The one: `tests/world/kit/ui_kit.lay_share.test.ts`, "the rows of the table that give a tail's room say in their rule whose tail it is": it still named row (x) among the rows that give a word with no tail the room of the window's deepest tail. The lay test itself passed in that run with (x) a plain test (16 expected fail where 17 stood). I stopped the run by hand at 7:01 PM MT, in the focus list: NO FIGURE OF THAT RUN IS KEPT but the kit's list, and the hand-in rests on a new whole run on the child. The red's output: `assets-src/ui-kit/red/KIT 168 the test of whose tail a room is still named row x, 1 failed of 521 on 8345f6d0, before the cure.txt`. THE CURE: that test names (u) and (v) as the rows of a window's tail, and (w) and (x) as the rows that say "with no tail by its middle" and name no window's tail; the file's head says since when. MEASURED after it: tsc exit 0; ui_kit.lay_share, ui_kit.lay_middle, engine-math, no-clock: 4 files, 27 passed, 0 failed.
+
+FOR G3: (x) asks no rule of him. (v) goes into `CURED` by my commit at the join that lays his head under my line, after the lay test is run on the joined tree.
+
+## KIT 167 HANDED IN: 68001db7, MEASURED ALONE (written 6:18 PM MT by the clock, Dec 11, 2026); the mail went to the lead at 6:18 PM with the six sheets; THE MAIN IT HOLDS IS 57b00891
+
+THE HANDED SHA: `68001db753acc1f177b30411698799e9422c0489` on `agent/world-kit-lands`. This block is in a child over it (a report alone; no code). What it holds is the block under this one.
+
+MEASURED ALONE on exactly that sha, nothing beside it on this seat, 5:47:04 to 6:17:40 PM MT by the run's own clock reads (`/tmp/k167/run1/times.txt`; free 5,038 MB before, 5,027 after):
+- `npx tsc --noEmit -p .`: exit 0, 0 lines.
+- `bash assets-src/ui-kit/join/checks.sh`: 43 of 44; the one is `picture-memory --check :: picture-ledger: FAIL` (known: the ledger's file is its keeper's and is made anew at the join).
+- The kit's list (tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts): 73 files passed; 503 passed, 17 expected fail, 0 failed; 1,069.80 s. It holds tests/world/kit/ui_kit.lay.test.ts, which rides the real loop.
+- The focus list (the same 53 files as KIT 166's): 51 files passed, 1 failed, 1 skipped; 813 passed, 3 failed, 3 skipped. The three, as on KIT 166, are of tests/ui/paint-title.test.ts: "a turn lets go and takes the paintings alone: no other picture of the menus moves", "the menus of a family hold what a kit told no family holds, less the three paintings of the other families", "the pixels the menus of a family hold are every window's less the other three paintings'".
+- `npm run marks`: exit 1; its last line: "marks: FAIL  1244 pictures read of this tree (1202 named by a row of ASSETS.md, 42 with no row); ... 7 faults; record: out/work/marks/marks.json". The seven are rows of ASSETS.md owed by the lead's pen, as on KIT 166.
+- `npm run build`: exit 0.
+- `git status --short --no-renames` after the run: nothing.
+
+NOT RUN: the whole `npm test`; anything on a tree joined with main c8fa7029.
+
+OUTSIDE MY FOLDERS in 1f8d5725..68001db7: `src/ui/part-edges.json` alone, written by `tests/ui/fit/part-edges.py`. `src/data/MANIFEST.json` and no ride's hash move. `pipeline/PICTURE-MEMORY.tsv` is untouched.
+
+TO G3 at 6:19 PM (low): the sha, what his table reads anew on the short files, and that no item of the page moves.
+
+NEXT, named to the lead in the hand-in: KIT 168, row (x) of the lay test held by the word's middle as (w), red first.
+
+## KIT 167 BUILT: SIX LONG PLATES WITH A PLAIN RUN SHIP WITH A SHORT RUN OF 64 PX (the keeper's row O3095), CUT BY CODE, NOTHING GENERATED; THE PEAK FALLS FROM 296.5 TO 291.8 MB OF 300; A SEVENTH, THE BOSS'S NAME PLATE, TRIED AND TAKEN OUT AGAIN BECAUSE IT MOVED THE PAGE; EACH RIDES ONLY ON THE LEAD'S LOOK (written 5:46 PM MT by the clock, Dec 11, 2026; the whole run is not yet made when this is written: its figures go in the block of the hand-in, above this one)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WHOSE WORD. Named to the lead at 3:29 PM MT in one line before it was begun; his kt79 of 3:50 PM MT: "KIT 167 (O3095) AS YOU NAME IT: YES, by the bound of Dec 6 as it stands (one picture a commit, the failing test first, a sheet each, riding only where 0 px differ or I have looked). It is wanted". No picture was generated and no model called. The whole of it: `assets-src/ui-kit/RECIPE.md`, section KIT 167.
+
+THE LINE: over KIT 166's report (1f8d5725), on `agent/world-kit-lands`, no main merged; THE MAIN IT HOLDS IS 57b00891, as KIT 164, 165 and 166 do. A plate is four commits: the red (the test names it, the output under `assets-src/ui-kit/red/`), the cure, the pack alone (public/assets/ui), the sheet.
+
+| plate | whole | short | given back | red, cure, pack, sheet |
+|---|---|---|---|---|
+| header.plate | 1390 x 240 | 304 x 240 | 1,042,560 B | 94b372c87, 2140347f3, 2ed58b9cf, 2124405e1 |
+| banner.save | 1337 x 285 | 124 x 285 | 1,382,820 B | 99e374333, dfc0a353d, 254437e96, da8ffea7c |
+| button.small.iron (the rows button.small and button.small.iron) | 1115 x 192 | 256 x 192 | 659,712 B | 1d1ae42b1, 4a4dc7193, 89c7d9611, 328ff9289 |
+| button.gold | 842 x 300 | 244 x 300 | 717,600 B | e236425fe, df064ac60, 7d7d7c471, 96eb63b65 |
+| button.small.gold | 1146 x 172 as it shipped | 262 x 172 | 608,192 B | f6132c774, 976bac8ff, d4481c3d2, 666cf384c |
+| section.pill | 800 x 120 | 168 x 120 | 303,360 B | ec5a7d870, c31ac3439, d805589b8, 8f53167df |
+
+MEASURED: the pictures' ledger (`node src/app/doorways/picture-memory.mjs --check`, which ends "picture-ledger: FAIL" as before, the ledger's file being its keeper's) read peak 296.5 MB of 300 before and 291.8 after. The sha256 of each file and the px each sheet counted are in the recipe's table.
+
+NOT 0 PX DIFFER on any sheet (a run stretched from 64 px is not the run stretched from its painted length, px for px), so by the bound EACH RIDES ONLY ON THE LEAD'S LOOK. The script compared every px before it wrote each sheet. The largest difference on the six sheets, of 255: header.plate 23; banner.save 44; button.small.iron 63; button.gold 22; button.small.gold 48; section.pill 5. In the other moments counted (three to nine a plate, named in the recipe's table) 4 px differ by more than 64 levels, all of button.small.iron (2 in level_up/hand_held_card, 2 in teach_captions/teach_first_hand, the four windows together).
+
+THE FAULT I MADE AND FOUND: kit/plate.boss_name.png (9d8bd9ede, fc2592b89, cbbaf8aec put it in; e548e9e3e, 8cedc99dd, c75f08127 are the red, the cure and the pack that take it out; nothing rewritten). Its sheet showed its box and its name moved (up to 5,034 px by more than 24 levels in a window). Two causes, both said in the recipe: its standing row of the plan was planned anew at a smaller draw (147 px high became 106), and, held at 147, the helper's table still read its lit face 2 px further in on the short file. It ships as it shipped, byte for byte. No sheet of it is kept and it was never handed in.
+
+WHAT HOLDS IT NOW. (a) `tests/world/kit/ui_kit.short.test.ts`: a plate named for its plain run ships as high as the ledger holds it. (b) `tests/world/kit/lay_dump.mjs`, a tool: every item the composer lays on every layout in every window. MEASURED with it: the pack of 1f8d5725 against this head's: 6,073 pages, 488,672 items, 0 differ. STATED of (b): no test of npm test holds it, for the pack before is in no tree. `node pipeline/art/ui_kit.trim.mjs --check` does not see a box the pack itself moves, and said "whole" on the faulty pack: I had leaned on it for the first five, and (b) is the proof I owed them.
+
+FOR G3 (rule 24, his table): what `src/ui/part-edges.json` reads anew on the short files, beyond `size`, is listed in the recipe (banner.save loses `flat_ends`; button.small, button.small.iron, button.small.gold and section.pill a px in `face` or `face_rows`). The table is written by his helper alone at each cure.
+
+G3'S ROWS OF O3097, ANSWERED BY RULE 24 (4:43 and 4:49 PM MT). Q1 YES: 'v' goes into `CURED` of `tests/world/kit/ui_kit.lay.test.ts` by my commit at the join that lays his head (840d5067 or its child) under my line, after I have run that test on the joined tree; he names (v) as a known red that lands with my join. Q2 YES in kind: row (x) is held as (w) by the lead's ruling of Dec 6, 9:11 AM (a word that hangs no tail on the still by its middle, a tailed word by a tail's room). That is KIT 168, red first, after this hand-in; UNKNOWN today which cells hold; he builds nothing on (x) before I send him the cells.
+
+NOT DONE: the join of main (no word of the prober or the landing builder yet); KIT 168; the form of `in_word_box` (the app builder has not answered); the fog and the grounds stay as ruled.
+
+MEASURED BEFORE THE WHOLE RUN, on 46da153ec: `bash assets-src/ui-kit/join/checks.sh` 43 of 44 (the one: picture-ledger FAIL, known, the ledger's file is its keeper's); tsc exit 0, 0 lines; the quick list at each plate 12 files, 129 passed, 1 expected fail.
+
+## KIT 166 HANDED IN: 080ea1c3, MEASURED ALONE; THE NOTE'S PLATE PAINTED AGAIN AT ITS WIDEST JUDGED DRAW WITH A SHORT RUN, ITS TAKE ON A FLAT GROUND AND CUT FREE BY CODE (O1401, the last of its three long plates); THE PEAK FALLS TO 296.5 MB OF 300; A WORKING LOOK, NOT APPROVED (written 3:25 PM MT by the clock, Dec 11, 2026); five commits over KIT 165's report (dfd70620), no main merged; THE MAIN IT HOLDS IS 57b00891 (today's main by the lead's kt78: c8fa7029)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE HANDED SHA: `080ea1c3320511834e093d33cd212165d6767c5e` on `agent/world-kit-lands`. This block is in a child over it (a report alone; no code). It holds KIT 165 (41f7d2c2) and KIT 164 (67db5d93). The whole of the making, the words of the call and the take with its sha256: `assets-src/ui-kit/RECIPE.md`, section KIT 166 and "KIT 166, after the call".
+
+WHOSE WORD: kt77 ("NEXT: go on with your list"), kt75 (O1401 first, rule 24); named to the lead at 2:29 PM MT; kt78 (2:36 PM): "KIT 166, plate.note by another method: no NO from me."
+
+ITS COMMITS, in order: `211e30e00` red first (the test names plate.note, its take on a ground and whole; 7 failed of 13, saved to `assets-src/ui-kit/red/KIT 166 the note's plate named as painted again on a flat ground and whole of face, 7 failed of 13 on dfd70620, before the cure.txt`); `5f5414356` the words of the call, before the call; `674daac16` the cure; `49b8f8a98` the pack alone (public/assets/ui); `080ea1c33` the sheet, its script, RECIPE after the call.
+
+WHAT IT HOLDS:
+- `plate.note`: 1066 x 150 as the record cut it, drawn 2.63 times its cut at Text size 150 on the upright phone (`import_save/focus_cancel_upright_phone_t150`, `refund_confirm/refund_with_saved_run_upright_phone_t150`); now 191 x 395, caps [74, 53], clear_from [16, 16], run 64; 55,777 B, sha256 `9c88dee87f306544a4158e22f0abefa3ca22a63ce19b29e5d4bcc6135c8f2ba0`.
+- THE TAKE: `assets-src/ui-kit/original/takes/plate_note_t5.png`, `gpt_image_2_6_flare`, ONE call, 932 x 1688, whole (no alpha), 1,129,040 B, sha256 `8c4e125aa0f9a69548bcb5b35133817fd5d307f6a61ae7f2ec7e66c7cfed737f`. Its row of ASSETS.md is the lead's pen.
+- THE METHOD (a pick of mine, rule 24, easy to undo: an empty `REDRAW_HOW` and the row of `REDRAW` out): the take stands on a flat ground of [0, 0, 255] and `redrawn/make.py` (head (9)) cuts it free by code: the ground's px joined to the border are cleared and none inside the plate, so no hole can be torn; the edge's alpha is the plate's share between the ground and the colour just inside, its colour unmixed. No net; no alpha of a tool's in the tree. Its colours by one line a channel found twice (`tone_by: 'channel'`).
+- The twelve older rows of the plan are made byte for byte as they were (`make.py --check`: 13 pictures, whole).
+
+MEASURED ALONE on exactly 080ea1c3 (nothing beside it on my seat; 2:53:35 to 3:24:46 PM MT; `/tmp/k166/run1/`):
+- tsc: exit 0.
+- `bash assets-src/ui-kit/join/checks.sh`: 43 of 44; the one: `picture-memory --check :: picture-ledger: FAIL` (known since KIT 164: the doorway's ledger is the keeper's, made anew at the join), its line: peak 296.5 MB of 300 MB.
+- the kit list (tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts): 73 files passed; 501 passed, 17 expected fail, 0 failed, 0 skipped; 1,068 s.
+- the focus list (53 files, as KIT 165's): 51 passed, 1 failed, 1 skipped; 813 passed, 3 failed, 3 skipped. The three are the known reds of tests/ui/paint-title.test.ts (G3's cure 422e36ac on agent/screens-3-p22), word for word now: "computer to ipad: expected [ …(2) ] to deeply equal [ Array(1) ]"; "computer: expected [ …(260) ] to deeply equal [ …(263) ]"; "computer: expected 32092714 to be 32691922" (KIT 165: 32177169 to be 32776377; both sides fall by 84,455 px, which is 1066 x 150 less 191 x 395).
+- `npm run marks`: exit 1, 7 faults: KIT 165's six and `assets-src/ui-kit/original/takes/plate_note_t5.png: an original of public/assets/ui/kit/plate.note.png has no row in the table Pictures of ASSETS.md`. Its last line begins: "marks: FAIL  1244 pictures read of this tree (1202 named by a row of ASSETS.md, 42 with no row)".
+- `npm run build`: exit 0; dist 1,030 files, 161,543,631 B.
+- `git status --short --no-renames` after: clean.
+- The makers, before the run: `ui_kit.trim.mjs --check` "no box moved, whole"; pack 277 files, 30,216,450 B (30,288,155); base table 134 files, 62,509,176 B loaded (62,846,996).
+
+NOT RUN: the whole `npm test`; any ride; the tests outside the two lists; nothing on main c8fa7029 (my line holds 57b00891).
+
+THE SHEET (made by `assets-src/ui-kit/proof_note_plate.py`, which proves the stills differ before it writes; viewed by me): `assets-src/ui-kit/proof/Dusk Knight - Working look - the plate of a note on the Import Save screen, before and after in the four windows, 100 and 400 percent, not approved - 4876x3811.webp` (1,143,314 B). MEASURED by the script: 8 pairs of stills shown, each differing in the plate's place and in 0 px outside it; 24 more pairs counted (`import_save/preview_valid`, `refund_confirm/refund_with_saved_run`, `chest/chest_overflow`), 0 px outside the plate's places.
+
+MOVES: src/data/MANIFEST.json no; no ride's hash read. FILES OUTSIDE MY FOLDERS: `src/ui/part-edges.json` (by tests/ui/fit/part-edges.py, no hand in it). LANDS TOGETHER WITH: KIT 164's partner (422e36ac) as before; nothing new.
+
+O1401 AFTER THIS: its three long plates are painted again. The peak stands 0.5 MB under the lead's line of 297.
+
+STILL OPEN: the app builder has not answered on the form of `in_word_box` (kt77: one line to the lead when I next write: said in the hand-in).
+
+## KIT 165 HANDED IN: 41f7d2c2, MEASURED ALONE; TWO LONG PLATES PAINTED AGAIN AT THEIR WIDEST JUDGED DRAW WITH A SHORT RUN (O1401), THE NOTE'S PLATE TRIED AND LEFT; THE PEAK 296.9 MB OF 300, 0.1 UNDER THE LEAD'S LINE; WORKING LOOKS, NOT APPROVED (written 2:27 PM MT by the clock, Dec 11, 2026); six commits over the record of KIT 164 (813a030d), no main merged; THE MAIN IT HOLDS IS 57b00891 (merge base with today's main 567ee9a4: 8d5ac29f)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE HANDED SHA: `41f7d2c2f3ebd0a37773e5f3e8becfea95079a65` on `agent/world-kit-lands`. This block is in a child over it (a report alone; no code). It holds KIT 164 (67db5d93) and KIT 163 (fb5f975f). The whole of the making, the words of every call and every take with its sha256: `assets-src/ui-kit/RECIPE.md`, section KIT 165 and "KIT 165, after the calls".
+
+WHOSE WORD: kt77 (12:37 PM MT), "NEXT: go on with your list"; kt75's fifteen rows, O1401 first, rule 24. Named to the lead in one line at 12:43 PM before the work; no no came.
+
+WHAT IT HOLDS, a line a thing:
+- `strip.parchment` (the Evolution screen's strip; also on Fusion, the war chest and a lesson) painted again: 771 x 93 as cut, drawn 2.81 times its cut at Text size 150 on the upright phone; now 758 x 261, its two ends and its height at that draw, its run 64 px. Take `original/takes/strip_parchment_t1.png`, model `gpt_image_2_6_flare`.
+- `pill.dark.plain.h160` (the Fusion screen's dark pill; also on Evolution) painted again: 847 x 160 as cut, drawn 2.70 times; now 594 x 432, its run 64 px. Take `original/takes/pill_dark_plain_h160_t2.png`, the same model.
+- THE RULE THE PLAN LACKED (`pipeline/art/ui_kit.trim.mjs`, `REDRAW_SHORT`): a plate is two caps and a run, and the painter stretches the run along every box; so the caps and the height at the widest judged draw, the run 64 px of the made file (the figure of the card frames' short run). `assets-src/ui-kit/redrawn/make.py` lays such a row block for block; `pipeline/art/ui_kit.mjs` lets a row with `short` be less wide than the record's cut, never less high, and its `says` names the short run.
+- `plate.note` TRIED AND LEFT: four takes, none can be laid (one with a flat thin rim, three with holes in the dark face). It ships as the record cut it, 1066 x 150, still drawn up to 2.63 times its cut. No take of it is in the tree; the test holds that it is not counted as done (`TRIED_AND_LEFT`).
+- Two reds first, each saved before its cure: `assets-src/ui-kit/red/KIT 165 three long plates drawn 2.6 to 2.8 times their cut at Text size 150 in the judged windows, 6 failed of 12 on 813a030d, before the cure.txt`; and one the first whole run found, `assets-src/ui-kit/red/KIT 165 the no_run test still asks the record's size of the tall dark pill, 1 failed of 517 in the kit list run alone on ceac0bbc, before the cure.txt` (my own test of the pills' equal caps held the record's size; it now holds the pill as painted again: equal caps at the plan's scale, the same share of its height, the plan's run).
+- The pack as a commit of its own (9ee63fb8): 277 files, 30,288,155 bytes (before 30,042,726).
+- Two sheets and the script that proves them (below).
+
+THE TAKES OF KIT 165, ALL: seven calls of `gpt_image_2_6_flare`, each with `background: 'transparent'` and one picture passed in (the record's own plate, its run reduced, enlarged). KEPT, two; NOT KEPT and not in the tree, five. For the lead's pen of ASSETS.md, the two kept:
+- `assets-src/ui-kit/original/takes/strip_parchment_t1.png`, 2140 x 735, 1,720,234 B, sha256 `aee01cbacd8578705717d4dd17b4ff291e791ced9bd921bba090f63ddea8e492`; ships as `public/assets/ui/kit/strip.parchment.png`, 758 x 261, 200,264 B, sha256 `34e37cc4c24ba2dfb63a56fcd4e168fa9fd8c2dbfe4b1ffc1678071a5a793bf5`.
+- `assets-src/ui-kit/original/takes/pill_dark_plain_h160_t2.png`, 1470 x 1070, 1,439,944 B, sha256 `166af2fcaef9def87a5709560acd5c243e75e4c391fbbbb846fb376f2bc482f5`; ships as `public/assets/ui/kit/pill.dark.plain.h160.png`, 594 x 432, 220,234 B, sha256 `4f4d98e89adc11881c76222d1b8d5e95c15a30ca1750734afb99ab3ce337ecf8`.
+The five not kept, with their sha256: the RECIPE's table.
+
+MEASURED ALONE ON EXACTLY 41f7d2c2, 1:54:38 PM to 2:25:39 PM MT, nothing beside it on this seat (the outputs: /tmp/k165/run2/ on the seat; free 8,347 MB before, 8,344 MB after):
+
+- `npx tsc --noEmit -p .`: exit 0.
+- `bash assets-src/ui-kit/join/checks.sh`: 44 checks, 43 exit 0, 1 exit 1 (`picture-memory --check :: picture-ledger: FAIL`, the known one: pipeline/PICTURE-MEMORY.tsv is its keeper's, made anew at the join). Among them `ui_kit.mjs --check`: "269 parts on 272 pictures, 7 by code, 0 lacking, 277 files, 30288155 bytes, whole"; the base table: "134 files, 62846996 bytes loaded, whole"; `ui_kit.trim.mjs --check`: "65 trimmed pictures and 7 pieces cut again, the largest drawn at 1.0000 times its cut; 12 painted again larger, the largest drawn at 1.0000 times its cut in a judged window; 115908 places ... no box moved, whole".
+- `tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts tests/data/assets-rows.test.ts tests/tools/skips.test.ts`: 73 files passed, 500 passed, 17 expected fail, 0 failed, 1,048 s.
+- The focus list (tests/app, tests/packs, tests/ui by name, as in /tmp/k165/run2/run.sh, KIT 164's list): 53 files: 51 passed, 1 failed, 1 skipped; 813 passed, 3 failed, 3 skipped. THE KNOWN RED, word for word: `tests/ui/paint-title.test.ts` (28 tests, 3 failed): "computer to ipad: expected [ …(2) ] to deeply equal [ Array(1) ]"; "computer: expected [ …(260) ] to deeply equal [ …(263) ]"; "computer: expected 32177169 to be 32776377 // Object.is equality". They are KIT 164's three, green with the third screens' helper's 422e36ac (shown at KIT 164; NOT run again here).
+- `npm run marks`: exit 1, last line "marks: FAIL  1243 pictures read of this tree (1202 named by a row of ASSETS.md, 41 with no row); ... 418 files under public/assets/, 0 pictures that ship from elsewhere, 418 traced to marked originals or to code; 6 faults". Four are those of KIT 164's hand-in; the two new are the two kept takes above, each "an original of ... has no row in the table Pictures of ASSETS.md". The rows are the lead's pen.
+- `npm run build`: exit 0, "dist/ holds 1030 files, 161614186 bytes (154.13 MiB)".
+- `git status --short --no-renames` after: empty.
+
+THE RUN BEFORE IT, THROWN AWAY AS A MEASURE OF THE HAND-IN AND KEPT AS THE RED: alone on ceac0bbc, 1:20:39 PM to 1:52:36 PM MT (/tmp/k165/run1/): the kit list 1 failed of 517 (the no_run clause above), all else as in the run on 41f7d2c2. The one commit between the two is the test's cure and the red's file.
+
+THE PEAK OF A RIDE, MEASURED by `node src/app/doorways/picture-memory.mjs --check` in both runs: "peak 296.9 MB of 300 MB (the base 85.2 MB, the kept bytes of the let-go files 19.6 MB, the pictures marked over 17.5 MB, the pictures marked asked 37.6 MB, the page's own textures 9.4 MB and LA1 by its heaviest level LA1.10 127.5 MB ...)". On KIT 164 it was 295.9. The two plates cost 988,892 B of loaded pictures (the base table: the strip 286,812 to 791,352, the pill 542,080 to 1,026,432). THE LEAD'S LINE OF 297 HOLDS, BY THE TOOL'S ONE DECIMAL, WITH 0.1 MB OF ROOM. So no further picture of the kit's base is painted larger by me under the line as it stands (QUESTION to the lead, with my pick: I stop the larger paintings here; the rest of O1401 waits on his word on the line, or on a hold for what opens only from a chest: the base table names 6 such files, 2,345,392 B).
+
+THE SHEETS, working looks, not approved, by `assets-src/ui-kit/proof_two_plates.py`. MEASURED by the script before it wrote: in every window and at both Text sizes the two stills differ; a pair of equal stills with the plate in it, or a place with no px that differs, stops it.
+- `assets-src/ui-kit/proof/Dusk Knight - Working look - the parchment strip of the Evolution screen, before and after in the four windows, 100 and 400 percent, not approved - 3304x3810.webp` (947,590 B): eight pairs; px that differ outside the two plates' places: 0 in all eight.
+- `assets-src/ui-kit/proof/Dusk Knight - Working look - the dark pill of the Fusion screen, before and after in the four windows, 100 and 400 percent, not approved - 3722x3008.webp` (989,140 B): six pairs; px outside: 0 in all six. The layout of `fusion/fusion_m4` holds no such pill on the computer and on the sideways phone at Text size 150, said on the sheet.
+- The other moments a plate stands in, counted and not shown: `fusion/fusion_m3` 46,028 px outside the composer's place of 570,974 (the strip stands on a card the layout turns); `chest/chest_war_chest` 362,700 of 461,489 (the strip is drawn again on every row of the list). SEEN by eye old beside new: the px lie on the strip as drawn, nothing else of the screen moves. NOT MEASURED beyond the eye.
+- A word on a plate: STATED by a probe of the stills (not kept): the ink's box on the strip moved 0 px in eight pairs, on the pill 0 to 3 px in six (the probe reads the face's grain with the ink).
+- SEEN on the strip's sheet, not of this head: on the sideways phone at Text size 150 the strip stands half under the foot of its panel; that is the panel's own scroll, the same before and after.
+
+THE LEAD'S BOUND (Dec 6, 5:18 AM MT, "a short cut rides only where the pixels that differ are 0, or I have looked and said yes"): a picture painted again differs in every px, so NOTHING OF THIS RIDES WITHOUT HIS LOOK, and what Brandon has not seen is not approved. The status of both rows is `not approved`.
+
+WHAT MOVES AND WHAT DOES NOT (813a030d to 41f7d2c2, 24 files): no file of `src/data/`, so `src/data/MANIFEST.json` and every ride's hash do not move. Outside my folders: `src/ui/part-edges.json` (two rows, by the helper's own `tests/ui/fit/part-edges.py`, no hand in it), and this report. `pipeline/PICTURE-MEMORY.tsv` is not current with it (its keeper's, at the join).
+
+IT MUST LAND TOGETHER WITH: what KIT 164 must (the helper's 422e36ac, in the round of the app builder's laying or the one before), since it holds KIT 164. At the join: `git merge --no-ff 41f7d2c2f3ebd0a37773e5f3e8becfea95079a65`, then the kit's makers with --check (kt36, kt56), and the ledger made anew by its keeper.
+
+NOT RUN: the whole `npm test` (the lead's rule); `tests/world/sheets/`, `tests/lands/`; no device; nothing on main 567ee9a4 (no main is laid under this line without the prober's word); the helper's 422e36ac over this head.
+
+NOT DONE: `plate.note` (above); `box.block`, `well.art`, `pill.pale` (as KIT 163 ruled them); the thirteen other rows of kt75's fifteen not closed by KIT 163 to 165.
+
+ANSWERED TO OTHERS in this hour, no work of theirs taken: the keeper's O210 (the three tests of hold, floors and let_go each alone and niced on 41f7d2c2: 15, 3 and 10 passed, 0 failed; 2:26 PM MT) and O485 (yes to close for what was the kit's in it; 1:14 PM MT). NOT ANSWERED YET: my notice of 11:56 AM to the screens app builder (the shape of `in_word_box`).
+
+
+## KIT 164 HANDED IN: 67db5d93, MEASURED ALONE; THE PEAK OF A RIDE WITH IT IS 295.9 MB OF 300 BY THE LEDGER'S OWN TOOL, NOT THE 0.48 MB MORE I STATED; AND A SENTENCE OF MINE ABOUT KIT 163 CORRECTED (written 12:31 PM MT by the clock, Dec 11, 2026); five commits over KIT 163's fb5f975f, no main merged; THE MAIN IT HOLDS IS 57b00891 (merge base with today's main 567ee9a4: 8d5ac29f); nothing generated, no model called
+
+THE HANDED SHA: `67db5d93722502bc93ccf7228f9938f8011ee63d` on `agent/world-kit-lands`. This block and one file under `assets-src/ui-kit/red/` are in a child over it (a report, an output and one paragraph added to the RECIPE; no code). What the rows are and how they were built: the block below, and `assets-src/ui-kit/RECIPE.md`, section KIT 164.
+
+THE LEAD'S WORD (kt76, 11:57 AM MT): KIT 164 lands in the round of the laying in `src/app/title-art.ts` or the one before, never earlier; I measure the tip alone when the cure of the tests exists. The cure exists since 12:23 PM MT: the third screens' helper's `422e36ac388b98aa7b3044d1dbc3b12aa36edd0c` on `agent/screens-3-p22` (his file, his commit; the three clauses hold every row that carries `window`).
+
+MEASURED ALONE ON EXACTLY 67db5d93, 11:55:22 AM to 12:28:30 PM MT, nothing beside it on this seat (the outputs: /tmp/k164/run2/ on the seat; free 8,555 MB before, 8,551 MB after):
+
+- `npx tsc --noEmit -p .`: exit 0.
+- `bash assets-src/ui-kit/join/checks.sh`: 44 checks, 43 exit 0, 1 exit 1 (`picture-memory --check :: picture-ledger: FAIL`, the known one: pipeline/PICTURE-MEMORY.tsv is its keeper's, made anew at the join). Among them `ui_kit.mjs --check`: "269 parts on 272 pictures, 7 by code, 0 lacking, 277 files, 30042726 bytes, whole"; the base table: "134 files, 61858104 bytes loaded, whole".
+- `tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts tests/data/assets-rows.test.ts tests/tools/skips.test.ts`: 73 files passed, 500 passed, 17 expected fail, 0 failed, 1,081 s.
+- The focus list (tests/app, tests/packs, tests/ui by name, as in /tmp/k164/run2/run.sh): 53 files: 51 passed, 1 failed, 1 skipped (tests/ui/boxed-plates.test.ts, 3 tests); 813 passed, 3 failed, 3 skipped. THE KNOWN RED, word for word: `tests/ui/paint-title.test.ts` (28 tests, 3 failed): "computer to ipad: expected [ …(2) ] to deeply equal [ Array(1) ]"; "computer: expected [ …(260) ] to deeply equal [ …(263) ]"; "computer: expected 31929946 to be 32529154 // Object.is equality".
+- `npm run marks`: exit 1, last line "marks: FAIL  1241 pictures read of this tree (1202 named by a row of ASSETS.md, 39 with no row); ... 418 files under public/assets/, 0 pictures that ship from elsewhere, 418 traced to marked originals or to code; 4 faults". Three are KIT 163's (the two takes) and KIT 162's; the fourth is new: `assets-src/ui-kit/original/picked/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png` (835,724 B, sha256 8d4c7cfdaf7c5b0372c72edb1e3871b51f191f063654051b6cef7749944090c7; a byte copy of the giants' painter's picked take, model `gpt_image_2_6_flare` by his record) has no row of ASSETS.md. The row is the lead's pen.
+- `npm run build`: exit 0, "dist/ holds 1030 files, 161366540 bytes (153.89 MiB)".
+- `git status --short --no-renames` after: empty.
+
+THE CURE RIDDEN, NOT COMMITTED (12:29 PM MT, after the run, alone): the helper's file of 422e36ac read by `gh api` (sha256 a7ca494fce523b49d6db174d73eea6277233ce431db0d77caea87e3685a0d9c5), laid over the working tree of 67db5d93, `npx vitest run tests/ui/paint-title.test.ts tests/app/title-art.test.ts tests/ui/paint-window.test.ts`: 3 files passed, 76 passed, 0 failed; the file put back, the tree clean. So the three clauses are shown red on my rows with main's file and green with his. Both outputs: `assets-src/ui-kit/red/KIT 164 the three reds of tests-ui paint-title on 67db5d93 ... 76 passed.txt`.
+
+THE PEAK OF A RIDE, MEASURED by `node src/app/doorways/picture-memory.mjs --check` (the keeper's tool, which writes nothing so; its line in the two runs' own outputs):
+
+- on fb5f975f (KIT 163): "peak 294.9 MB of 300 MB (the base 84.2 MB, the kept bytes of the let-go files 18.7 MB, ... the menus 110 pictures, 107.2 MB ...; 3 of another window in no sum, 23.8 MB)".
+- on 67db5d93 (KIT 164): "peak 295.9 MB of 300 MB (the base 84.2 MB, the kept bytes of the let-go files 19.6 MB, ... the menus 111 pictures, 108.7 MB ...; 6 of another window in no sum, 25.0 MB)".
+
+So the lettering costs the peak 0.92 MB, the bytes of ALL FOUR files (131,734 + 483,230 + 161,520 + 187,272 = 963,756 B), not of the iPad's one. WHY: the ledger counts the kept bytes of every file whatever its window (`src/app/doorways/picture-memory.mjs` l.359 to l.362, its keeper's pick: "a window that changes its family ... keeps what it fetched, so the sure worst is all of them"). MY STATED FIGURE OF 11:53 AM ("about 0.48 MB", the block below) WAS WRONG: I read the rule of the loaded bytes as the rule of the kept bytes. The measured figure stands: 295.9 of 300, 1.1 MB under the lead's line of 297 (the keeper's row O1954). The decoded side: the menus grow 1.5 MB (the iPad's cut), and the menus are not the peak's side. Nothing of the kit can make the four files smaller without moving painted pixels (they are lossless).
+
+A SENTENCE OF MINE ABOUT KIT 163 CORRECTED: the block KIT 163 says the peak "294.8 MB of 300 MB, is the figure STATED at KIT 162 and is NOT measured again here", and my mail of 11:54 AM said the peak was not run. The run alone on fb5f975f did run the tool with --check inside `join/checks.sh`, and its line says 294.9 MB (above). I had not read it. The figure of KIT 163 is 294.9, MEASURED.
+
+WHAT MOVES AND WHAT DOES NOT (fb5f975f to 67db5d93, 32 files): no file of `src/data/`, so `src/data/MANIFEST.json` and every ride's hash do not move. Outside my folders: `src/ui/part-edges.json` (four rows, by the helper's own `tests/ui/fit/part-edges.py`), this report. The pack alone is 6e797304.
+
+IT MUST LAND TOGETHER WITH: the helper's 422e36ac (or the three clauses are red), and in the round of the app builder's laying or the one before (the lead's word). It holds KIT 163 (fb5f975f is its ancestor). At the join: `git merge --no-ff 67db5d93...`, then the kit's makers with --check, and the ledger made anew by its keeper.
+
+NOT RUN: the whole `npm test` (the lead's rule); `tests/world/sheets/`, `tests/lands/` (not under this head); no browser and no device: NO STILL OF THE LETTERING ON A SCREEN EXISTS FROM ME, because no code of this head draws it (the laying is the app builder's); so there is no sheet of this look, and the status of the four rows is `not approved`.
+
+NOT ANSWERED YET: my notice of 11:56 AM to the screens app builder (the shape of `in_word_box`); if he asks another key, it is a child over this sha.
+
+
+## KIT 164, THE TITLE'S PAINTED LETTERING AS FOUR ROWS OF THE KIT (O2371): BUILT AND PUSHED, NOT HANDED IN; it waits on two things that are not mine (written 11:53 AM MT by the clock, Dec 11, 2026); commits over KIT 163's fb5f975f, no main merged
+
+WHY IT IS BUILT: Brandon picked take 1 of the lettering on Dec 9; the giants' painter cut it for the four families and left "the rows of the kit and public/assets/" to me in his record. My pick to build the rows went to the lead at 10:30 AM MT, Dec 11; no word against it came. The whole of it is in `assets-src/ui-kit/RECIPE.md`, section KIT 164.
+
+THE COMMITS (the tip is named in the mail that hands KIT 163 in):
+
+- `8f83d781` red first: `tests/world/kit/ui_kit.lettering.test.ts`, 5 failed of 5 on fb5f975f (the output under `assets-src/ui-kit/red/`).
+- `0e50277c` the cure: `assets-src/ui-kit/lettering/` (the painter's four cuts and his record, byte for byte, by `make.py`), four rows of `binds.json`, four of `LAID_BY_CODE`, `CUTS_KEY` and `IN_WORD_BOX` in `pipeline/art/ui_kit.mjs`, `kit.json` by `--take`, the take under `original/picked/`, `lossless/` by its maker, `owed/ICONS-OWED.md` and `BASE-TABLE.md` by their makers, `src/ui/part-edges.json` by the helper's own script (four rows).
+- `6e797304` THE PACK ALONE: 269 parts on 272 pictures, 277 files, 30,042,726 B (273 files, 29,063,877 B before): four lossless WebP, `kit/register.json`, `pack.json`.
+- `fa7a2cc6` the kit's own tests say what the rows now are (`ui_kit.test.ts`, `ui_kit.title.test.ts`): 3 files, 41 passed, 1 expected fail, 0 failed.
+
+WHAT THE ROWS ARE: `art.title.lettering.<family>`, a piece, `not approved` in its place, `hold: menus`, `window: <family>`, `in_word_box` (the cut's place in the box `lettering word`, the layout's units), `asked_by` none, `awaited_by` abandon_confirm, main_menu, resume_panel, save_notices, title. No picture was made and no call of the picture tool: the take is Brandon's pick, model `gpt_image_2_6_flare` by the painter's record.
+
+MEASURED: `ui_kit.lettering.test.ts` 5 passed; `node pipeline/art/ui_kit.trim.mjs --check` whole; the base of a ride does not move (134 files, 61,858,104 B, by the base table's maker).
+
+WHAT IT WAITS ON, AND WHY IT IS NOT HANDED:
+
+1. A KNOWN RED THAT MY ROWS MAKE IN A FILE THAT IS NOT MINE. `tests/ui/paint-title.test.ts`, 3 failed (MEASURED on 6e797304; the output under `assets-src/ui-kit/red/`): l.277 "a turn lets go and takes the paintings alone: no other picture of the menus moves" (`computer to ipad: expected [ …(2) ] to deeply equal [ Array(1) ]`); l.317 "the menus of a family hold what a kit told no family holds, less the three paintings of the other families" (`computer: expected [ …(260) ] to deeply equal [ …(263) ]`); l.331 "the pixels the menus of a family hold are every window's less the other three paintings'" (`computer: expected 31929946 to be 32529154`). The painter does what the row asks (a window holds its own family's lettering and no other); the three tests say the paintings ALONE are rows of one window. The cure is their owner's: the three to hold "the rows of a window". Asked of the lead in one line for kit/REQUESTS.md.
+2. THE LAYING, the screens app builder's line in `src/app/title-art.ts`. Until it lands the Title shows the words set by code, and a window would fetch its family's cut (131,734 to 483,230 B) and draw no px of it. MY PICK: the rows land in the round of the laying or the one before it, not earlier.
+
+NOT MEASURED: the whole kit list and the focus list on the tip; the peak of a ride with the cut (the menus' count grows by one cut a window, 796 x 99 to 1741 x 216 px decoded; the kept bytes of a let-go file are part of a ride's peak as the ledger counts it, so the iPad's peak would grow by about 0.48 MB: STATED, my reading, held by no test; I own the room, O3095, and name it before it lands).
+
+
+## KIT 163, THE FIFTEEN ROWS OF kt75: TWO ICONS PAINTED AGAIN AT THEIR WIDEST JUDGED DRAW (O1401), THE LOCK'S WORD HELD BY A TEST (O1982), AND MY RULING ROW BY ROW (written 11:53 AM MT by the clock, Dec 11, 2026); six commits over KIT 162's ef55a95f, no main merged; THE MAIN IT HOLDS IS 57b00891 (merge base with today's main 567ee9a4: 8d5ac29f)
+
+THE HANDED SHA IS `fb5f975f7e1a92ce6de140ff1693c51171270fbf` on `agent/world-kit-lands`. IT IS NOT THE BRANCH'S TIP: the tip holds KIT 164 over it (the block above this one), which is NOT handed. This block is committed at the tip; fb5f975f itself does not hold it.
+
+WHOSE WORD: the lead's kt75 (Dec 11, 10:27 AM MT): "NEXT, your rows that wait on nothing, by the keepers list rev 298, section 2.1: fifteen, O1401 first; rule 24: you decide inside the kit, a sheet when a look is whole, ONE head named to me. By Partners guard no painted look of the screens is called finished before the look sample is approved, so call yours working looks."
+
+THE SIX COMMITS:
+
+- `7a0e647b` red first: `tests/world/kit/ui_kit.redrawn.test.ts` names the two (`TWO`); 6 failed, 6 passed of 12 on ef55a95f (`assets-src/ui-kit/red/KIT 163 the cracked shield of Hits taken and the warning triangle drawn larger than cut in the judged windows, on ef55a95f, before the cure.txt`).
+- `39611d1e` `assets-src/ui-kit/RECIPE.md`, section KIT 163: the measure, my ruling on O1401, the model, and the words of both calls, BEFORE the calls.
+- `97dc773b` the cure: `REDRAW` in `pipeline/art/ui_kit.trim.mjs` (two names), `trim/asked.json` by `--only`, `redrawn/redrawn.json`, `redrawn/icon.hits_taken.png` (68 x 74, 8,637 B), `redrawn/icon.warning.png` (175 x 152, 29,646 B), the two takes, `BASE-TABLE.md` by its maker, `src/ui/part-edges.json` by the helper's own script (two rows; the one file outside my folders).
+- `eca163b0` THE PACK ALONE: 273 files, 29,063,877 B (29,038,400 B before); `kit/icon.hits_taken.png`, `kit/icon.warning.png`, `kit/register.json`, `pack.json` move, nothing else.
+- `10cf843b` `assets-src/ui-kit/proof_two_icons.py` and the two sheets under `assets-src/ui-kit/proof/`.
+- `fb5f975f` O1982: two clauses in `tests/world/kit/ui_kit.lock.test.ts`.
+
+THE TAKES: 2 made, 2 kept, 0 dropped, 0 approved. Both by `gpt_image_2_6_flare` (named in each call), 10:41 AM MT, clear ground, 1:1, one picture passed in: the record's own icon enlarged 16 times.
+
+- `assets-src/ui-kit/original/takes/icon_hits_taken_t1.png`, 1200 x 1310, 1,443,980 B, sha256 `1c433cc52e7e9da286c1bc21aecbb924cc0f24dc13af4c970e04cb12ca8032c6`.
+- `assets-src/ui-kit/original/takes/icon_warning_t1.png`, 1346 x 1169, 1,259,148 B, sha256 `cfd901d45931c4b53c8f3e18b092d39ac3498aba78d0e40c095d11013bf4343b`.
+
+MEASURED (by `redrawn/make.py`, each new picture laid on the record's): the shield's shape 0.981, colour 9.31; the triangle's shape 0.9378, colour 16.57 (the script's floors: shape 0.9, colour 40). `tests/world/kit/ui_kit.redrawn.test.ts`: 12 passed after the cure.
+
+THE SHEETS (both WORKING LOOKS, NOT APPROVED; made by `proof_two_icons.py`, which PROVES the stills differ before it writes): MEASURED: sixteen pairs of stills (Pause and its stats; the saved ride's panel and the boss's note; the four windows; Text 100 and 150), every pair differs, and 0 px differ outside the icon's place.
+
+- `assets-src/ui-kit/proof/Dusk Knight - Working look - the cracked shield of Hits taken on the Pause, before and after in the four windows, 100 and 400 percent, not approved - 2048x2787.webp` (498,980 B, sha256 `2fd5c4280bead14142a889d151b50f7d34aa0e629bb9b708d996d2a08b18bfb5`).
+- `assets-src/ui-kit/proof/Dusk Knight - Working look - the warning triangle on the saved ride's panel, before and after in the four windows, 100 and 400 percent, not approved - 2536x3754.webp` (645,042 B, sha256 `42156c2f2edd4d2c5754c1c4b8ed2b769d15df50b37c083ac453232e56f321f3`).
+- SEEN (STATED, my eye): the same two icons, crisper; the shield's top rises to a low point and its crack is a hair wider; the triangle's bar is slimmer at its foot and its bottom rim lighter.
+
+THE BASE OF A RIDE (by `node pipeline/art/ui_kit.base_table.mjs`): 134 files, 61,858,104 B loaded; before KIT 163: 61,770,384 B; so +87,720 B (+0.084 MB). The peak of a ride, 294.8 MB of 300 MB, is the figure STATED at KIT 162 and is NOT measured again here (the ledger is its keeper's, made anew at the join).
+
+### MY RULING ROW BY ROW (rule 24; each is my word as owner, nothing more)
+
+- O1401 (the pictures drawn larger than cut). THE BAR is the lead's of Dec 5: at least 1.5 times its cut in a judged window at a carried Text size. TWO PAINTED NOW (above). SIX OVER THE BAR NOT PAINTED, each with its reason: `strip.parchment`, `pill.dark.plain.h160`, `plate.note` need a rule of the plan that scales caps, which I did not run, and would cost about 9.5 MB of the base (STATED, my probe) against about 5.2 MB of room under the line; `box.block` is a frame with no path in the trim's plan; `well.art` with its two states would cost about 2.0 MB (STATED) and its shape waits on KIT 154's sheet; `pill.pale` is cheap and waits on Brandon's word on KIT 156's sheet. EVERYTHING UNDER THE BAR STANDS AS DRAWN: 21 files, the widest `card.frame.default` at 1.279 times its cut. So main's expected fail `tests/lands/look/level-up-card-pieces.test.ts` l.243 is not lifted by me; no test is loosened.
+- O1982 (the lock). The word was right from KIT 116 and no test said it: the large lock's hold is `menus`, in the built register and in the shipped one. Two clauses added; GREEN AT THEIR FIRST RUN, so no red of it exists and none is claimed. The row is met at the landing of fb5f975f.
+- O1450 (two faults of KIT 31). THE FIRST (a kit told no family loaded all four paintings) is held by tests: MEASURED on 10cf843b, the parent of fb5f975f: `tests/ui/paint-title.test.ts`, `tests/world/kit/ui_kit.title.test.ts`, `tests/app/title-art.test.ts`: 3 files, 48 passed, 0 failed. THE SECOND (the rider drawn 1.55 times larger than his picture's px): the row holds the knight painter's larger picture since KIT 122 (1382 x 1050 px in the shipped register, MEASURED); whether a window still draws him larger than cut is held by main's own tests, NOT RUN by me: `tests/world/sheets/title-rider-stands.test.ts`, `tests/lands/look/title-rider-px.test.ts` (not under my head; they need main laid, which waits on the prober's word). UNKNOWN until then.
+- O2051 (the land badges). The two a layout lays are drawn at most 1.222 times their cut (the iPad): under my bar, they STAND AS DRAWN. Main's expected fail `tests/lands/look/land-badges-larger-than-cut.test.ts` l.150 is the sample mapper's and stays with him; I lift nothing.
+- O1755 (the 32 owed icons). NOT BUILT until a layout or a binder asks one: an icon nobody lays is a picture a player never sees and bytes he pays for. `assets-src/ui-kit/owed/ICONS-OWED.md` is made by its script and held by `--check`.
+- O1794 (the lay of the parts). Thirteen expected fails of `tests/world/kit/ui_kit.lay.test.ts` stand (rows b, d, f, g, n, p, q, s, t, u, v, w, x). Every cure is a rule of the composer, the third screens helper's code; the red test and the face rows are mine and are there. C19, C12, C11, C24 and the lesson plate are named by no row of `tests/world/kit/lay_measure.mjs`.
+- O2862 (the disk of the lay test). Built, under main 8d5ac29f. What is left is not mine to do alone: one run alone above 2,400 MB free with a browser, and the lead's word lifting his bound.
+- O1615 (the Title's rider on the upright phone). The picture is the knight painter's (KIT 122), bound as it lies in his folder; where he stands is his record's shares (`on_painting`), laid by the app builder's line. I have nothing to build in it without a word; it is A LOOK for Brandon.
+- O1651 (the icon's seat close after the studs). STANDS: the seat's place is UI5-1's, not moved; a LOOK, no cure ordered.
+- O1924, O2977, O2616. Each waits on a look or on another seat as its row says: O1924 on the eye of the one who approves the sheet; O2977 on the well's shape (KIT 154's sheet) and then the second screens helper's laying; O2616 on the paintings at full size, the sheets builder's seat. Nothing of mine to build.
+- O1425 (the map's paintings). The fog is handed as a working picture (KIT 143; no row, nothing in the pack, by kt58). The crown's ground and the road: NOT BEGUN, and not begun here: each is a painting and a look, not a row that waits on nothing.
+- O2470 (the frame's rim). BUILD NOTHING: the rim waits on Brandon, by the lead's word.
+- O3095 (the room under the line). KIT 163 costs +0.084 MB of the base. I keep the room: no picture of a ride is made larger without its bytes named here first.
+
+READ AND ANSWERED before this work, each in one mail to the keeper: LOT CG (9:56 AM), CP (10:02 AM), CQ (10:07 AM), CV (10:14 AM).
+
+### MEASURED ALONE ON EXACTLY fb5f975f (Dec 11, 2026, 11:18 to 11:52 AM MT)
+
+THE RUN WAS ALONE: nothing beside it on this seat from its first second to its last (11:18:32 to 11:52:33 AM MT; I wrote text meanwhile and ran nothing). Free before and after: 8,563 MB and 8,560 MB. The tree was the sha's own, checked out detached; `git status --short --no-renames` after: empty.
+
+- `npx tsc --noEmit -p .`: exit 0, no line of output.
+- `bash assets-src/ui-kit/join/checks.sh`: 43 checks, 42 exit 0, 1 exit 1: `picture-memory --check :: picture-ledger: FAIL` (the known red of the ledger, its keeper's, made anew at the join; the same at KIT 162).
+- `npx vitest run tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts tests/data/assets-rows.test.ts tests/tools/skips.test.ts`: 72 files passed, 0 failed; 495 tests passed, 17 expected fail, 0 failed, 0 skipped; 1,066 s (the list holds `tests/world/kit/ui_kit.lay.test.ts`, 47 tests, 1,065 s; free space above the keeper's 2,400 MB).
+- The focus list (49 files of tests/app, tests/packs, tests/ui named in `/tmp/k164/run/run.sh`, `tests/ui/fit`, and `tests/app/title-art.test.ts`, `tests/ui/paint-title.test.ts`, `tests/ui/paint-window.test.ts`): 52 files passed, 1 skipped (`tests/ui/boxed-plates.test.ts`, 3 tests, skipped by its own word), 0 failed; 816 tests passed, 3 skipped; 233 s.
+- `npm run marks`: exit 1; its last line: "marks: FAIL  1240 pictures read of this tree (1202 named by a row of ASSETS.md, 38 with no row); ... 414 files under public/assets/, 0 pictures that ship from elsewhere, 414 traced to marked originals or to code; 3 faults". Two of the three are new and are the two takes of this rev, word for word: "assets-src/ui-kit/original/takes/icon_hits_taken_t1.png: an original of public/assets/ui/kit/icon.hits_taken.png has no row in the table Pictures of ASSETS.md" and the same of `icon_warning_t1.png` and `icon.warning.png`. The rows of ASSETS.md are the lead's pen; both files are named above with their sha256. The third stood at KIT 162.
+- `npm run build`: exit 0; "build: dist/ holds 1026 files, 160370644 bytes (152.94 MiB)".
+
+NOT RUN: the whole `npm test` (by the lead's rule); `tests/world/sheets/`, `tests/lands/` (not under this head); no browser, no device; no still beyond the sixteen pairs of the two sheets; the peak of a ride (the ledger).
+
+`src/data/MANIFEST.json`: does not move. No ride's hash moves (no file of src/ but `src/ui/part-edges.json`, by its helper). Files outside my folders: `src/ui/part-edges.json` alone.
+
+
+## KIT 162, THE EVOLVED SLOT (kit/slot.hud.final.png) CUT ANEW AT 349 PX FOR THE PAUSE OF O3043, FROM THE KIT'S OWN 440 PX ORIGINAL; NO TAKE, NOTHING GENERATED; PAINTED PIXELS MOVE, NOT JUDGED (written 9:45 AM MT by the clock, Dec 11, 2026); three commits over KIT 161's 4f6ef295, no main merged; THE MAIN IT HOLDS IS 57b00891
+
+WHY: the sheets builder (8:50 AM MT) and the landing builder (lb-145, 9:00 AM MT) found the kit's checks red on the cut of the sixth (trial/t66-cut-2 c9b66ccb), which carried 24 new layouts of the Pause (O3043: pause_key_caps, pause_focus_tab). My pick (a) to the lead at 8:59 AM: the carry lands together with my head, and KIT 162 is built meanwhile. The lead's kt74 (9:12 AM MT): "YOUR PICK (a) STANDS ... THE CARRY LANDS IN THE SEVENTH TOGETHER WITH YOUR HEAD, not ahead of it and not after it ... KIT 162 takes its place when it stands."
+
+WHAT WAS FOUND, MEASURED on my head with the 24 layouts laid uncommitted over it (read at GitHub from c9b66ccb, removed again, in no commit): four of the kit's checks exit 1. The one fault of a picture: `kit/slot.hud.final.png`, shipped at 144 x 144, is drawn at 349 px (2.4236 times its cut) in pause/pause_key_caps_computer_t150, 3840 x 2160. The other three (ui_kit.mjs, base_table, owed/make.py) are made lists that count the layouts (register.json's `asked_by` of cap.bumper, cap.round and slot.hud.final gains `pause`; no hold moves). My head's layouts differ from the cut's in other files, so what my seat says of the cut is STATED.
+
+A SENTENCE OF MINE CORRECTED: my mail of 8:54 AM said the slot "waits with O1401". Not so: it is a trimmed picture of the kit with a 440 px original in assets-src/ui-kit/original/drafts/, and the cure is a cut of it anew. Corrected to the lead at 8:59 AM; taken by his kt74.
+
+THE COMMITS, over 4f6ef29591167d6cb610665fb2b463be94f627fc:
+- fcf46a90bcbcd7341b2b97eeb1f43ba670ebb4b1: THE RED. trim/asked.json's one row (144 x 144 to 349 x 349, widest pause/pause_key_caps_computer_t150), by `node pipeline/art/ui_kit.trim.mjs --only kit/slot.hud.final.png` over the laid layouts. The outputs before the cure, two files under assets-src/ui-kit/red/: `KIT 162 the kit's four checks on my head with the 24 Pause layouts of O3043 laid, three exit 1 and the trim's fault of slot.hud.final, before the cure.txt` and `KIT 162 the trim's test with the plan's row of slot.hud.final asking 349 px and the picture still 144, 3 failed of 11, and the trim's check beside it.txt`.
+- 8d66c6714260de5351f0cb53db3886cb835a9bad: THE CURE. trim/slot.hud.final.png and trim/trim.json by `python3 assets-src/ui-kit/trim/make.py`; BASE-TABLE.md by `node pipeline/art/ui_kit.base_table.mjs`; src/ui/part-edges.json by the helper's own `python3 tests/ui/fit/part-edges.py` (one row, no hand in it); proof_slot_final.py and its sheet.
+- ad121e9811c162c6f046df21c61b48614b22fcda: THE PACK, public/assets/ui alone (kit/slot.hud.final.png, kit/register.json, pack.json), by `node pipeline/art/ui_kit.mjs`. THE MEASURED SHA.
+- this report, the commit after it.
+
+THE FIGURES (MEASURED on this tree unless marked): the pack 273 files, 28,935,298 to 29,038,400 B; kit/slot.hud.final.png 21,911 to 125,055 B; the base table 61,366,124 to 61,770,384 B loaded (404,260 B more, hold `run`, so on every played page). `node src/app/doorways/picture-memory.mjs --check` on ad121e98 (the ledger's file is not made anew by me, so its last line is FAIL as before): peak 294.8 MB of 300 (KIT 160: 294.4); played 254.8 MB of the tripwire of 290. THAT PEAK IS STATED for the seventh until the ledger measures it on the laid tree (kt73, kt74).
+On a tree WITHOUT the carry the picture is cut larger than any layout draws it (its widest draw there is 144 px): the trim's check says so as a NOTE, not a fault ("would now ask another size of 3 pictures (plate.boss_name.png, slot.hud.final.png, panel.frame.webp); none is a fault"). So this head costs its 0.39 MB with no gain until O3043's carry stands beside it: it lands TOGETHER with the carry.
+
+SHA256 OF EACH MOVED FILE (the rows of ASSETS.md are the lead's pen):
+- public/assets/ui/kit/slot.hud.final.png and assets-src/ui-kit/trim/slot.hud.final.png: 25d1abc3f7f9793fd1f195787c791aa69dfaa7b1893228f074c727a475a5b0be (was b77cf7612661103153bdfe530ae78a58f743ddc96a5d9085c4cf37aecfbcbdb7)
+- public/assets/ui/kit/register.json: c5c4658bc787e4767a0ae64377e6c794bedadaf9616e6464a6a57a2e770b74d0
+- public/assets/ui/pack.json: 187910a20298252879aa2ecbd43c08d20cc002c4d95749e7635e5c56bbd1f49d
+- assets-src/ui-kit/trim/trim.json: 4fca42f12fec974ac53b0d157d57cd2527970a7835865e3280b8017d1ae50c48
+- assets-src/ui-kit/trim/asked.json: 71cdb01082508f536f8b8dbf23644ae4fa1c78f3b03fdd5e010d3527190fa96c
+- assets-src/ui-kit/BASE-TABLE.md: d1578d5347a76306105256f1eff8163d6b4d8f4e4b1b151d4806be64df3868a2
+- src/ui/part-edges.json: 9a4ad9619e7b960ac9db3c613a0eb5d11d9d6f0ec9ea853d1621626ce717fbf3
+- the proof sheet: 7ee634e80338e852abbfb103a81bb027429173560fd2592d4a9213cd6d672ee2
+
+THE PROOF: `assets-src/ui-kit/proof/Dusk Knight - the evolved slot as cut before and as cut now at the size the Pause draws it, not judged - 796x541.png`, by `python3 assets-src/ui-kit/proof_slot_final.py`. Left: the picture as 4f6ef295 ships it, enlarged to 349; right: as it ships now. MEASURED by the script before it writes: 100,809 px of 121,801 differ, the largest step 255 of 255. NOT A STILL OF THE PAGE (the layout that draws it so large is no file of this tree), and judged by no one.
+
+MEASURED ALONE on ad121e9811c162c6f046df21c61b48614b22fcda, 9:10 to 9:44 AM MT, nothing beside it on the seat (outputs in /tmp/k162/run on my seat, not committed):
+- `npx tsc --noEmit -p .` exit 0, 17 s.
+- `bash assets-src/ui-kit/join/checks.sh`: 43 checks, 42 exit 0, 1 exit 1 (picture-memory --check: "picture-ledger: FAIL  pipeline/PICTURE-MEMORY.tsv is not current: make it again", the keeper's file, known). Among the 42: ui_kit.mjs --check whole, trim --check ("the largest drawn at 1.0000 times its cut"), base_table --check whole, lossless --check whole, part-edges --check "243 parts, as carried".
+- vitest of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts: 72 files passed; 495 passed, 17 expected fail, 0 failed; 1,168.68 s (KIT 160: 492 passed; the three of the red are green).
+- the focus list, the same as KIT 160's (48 test files of tests/ui, tests/app and tests/packs, and tests/ui/fit): 49 files passed, 1 skipped (tests/ui/boxed-plates.test.ts, 3 tests skipped by its own l.64); 740 passed, 3 skipped, 0 failed; 228.80 s.
+- `npm run marks` exit 1, its last line: "marks: FAIL  1238 pictures read of this tree (1202 named by a row of ASSETS.md, 36 with no row); ... 1 fault" (the one fault: assets-src/ui-kit/original/redraw/bar.bestlord.track.track.png has no row in ASSETS.md, as before; the lead's pen).
+- `git status --short --no-renames` empty after the run. Free 8,819 MB before, 8,816 MB after.
+MEASURED BEFORE THE COMMITS, with the 24 layouts laid over the cure: `node pipeline/art/ui_kit.trim.mjs --check` exit 0 ("the largest drawn at 1.0000 times its cut ... 117143 places"). And without them: exit 0 with the NOTE above.
+NOT RUN: with the 24 layouts laid over the cure, ui_kit.mjs --check, base_table --check, owed/make.py --check and any test (those lists are made anew by their makers on the seat that holds the cut of the seventh, kt56 and kt74); the whole npm test; the build; any ride; a still of the Pause with the new picture; nothing on main 567ee9a4 (not in my clone).
+KNOWN RED, not mine: as KIT 160 names them.
+FILES OUTSIDE MY FOLDERS: src/ui/part-edges.json, by its helper alone. src/data/MANIFEST.json untouched; no ride's hash read.
+AT THE CUT OF THE SEVENTH, the steps in order, nothing by hand: `node pipeline/art/ui_kit.trim.mjs --check` (if it faults: `--only kit/<file>` and `python3 assets-src/ui-kit/trim/make.py`), `node pipeline/art/ui_kit.lossless.mjs`, `node pipeline/art/ui_kit.mjs`, `node pipeline/art/ui_kit.base_table.mjs`, `python3 assets-src/ui-kit/owed/make.py`, `python3 tests/ui/fit/part-edges.py`, then `bash assets-src/ui-kit/join/checks.sh`.
+
+LOT AO OF THE KEEPER (8:09 AM MT) was read against main 567ee9a4 at GitHub and answered at 8:16 AM, one line a row, no file written and no test run on main: O210, O461, O1228, O1531, O237, O402 MET; O1597, O1425, O1755 PART; O2730, O2977 NONE.
+
+
+## KIT 161, THE MEMORY TEST'S CLAUSE OF A SIDE PROVED TO BITE, AND A SENTENCE OF MINE ABOUT KIT 160 CORRECTED; tests/world/kit ALONE, NO PICTURE AND NO PACK MOVED (written 8:08 AM MT by the clock, Dec 11, 2026); a child of KIT 160's cb840aba, no main merged; THE MAIN IT HOLDS IS 57b00891; nothing generated
+
+WHY: KIT 160 left "NOT PROVED TO BITE by a mutation" on a clause it had moved. Named to the lead at 8:03 AM MT before it was begun (kt67); his kt73 (8:07 AM MT): "KIT 161 as you named it."
+
+WHAT IT HOLDS, one commit and this block:
+- tests/world/kit/ui_kit.memory.test.ts: the clause of a side is one function, `sideFaults`, which says in words what it refuses (under its widest draw; a px a stretch, or more, over the plan's one scale; the plan's last line not the side). The three lists call it as before. A new suite of three tests hands it each side of each of the ten pictures with one thing moved: one px under the least whole px not under its widest draw (refused for that alone); the least whole px a stretch over the one scale (refused for that alone) and one px under it (stands); the plan's last line one px off the side (refused for that alone). 15 tests in the file, 12 before.
+- THE PROOF THAT THESE BITE, kept as a file: `assets-src/ui-kit/red/KIT 161 the memory test's clause of a side with one line moved four ways, 1, 1, 1 and 3 failed of 15, the proof that its mutations bite.txt`. The file run alone four times, each with ONE line of `sideFaults` moved by a script and put back (cmp after each): the over clause off, 1 failed of 15; the under clause off, 1 failed; the over clause one px wider, 1 failed; the bound as it stood before KIT 160, 3 failed (the two of the new suite, and the row of the parchment frame, which is KIT 160's red again).
+
+A SENTENCE OF MINE CORRECTED. In KIT 160's block and in my mail of 7:59 AM MT I wrote that the clause is "wider for frames only, the old bound for the rest". THAT WAS NOT MEASURED AND IS NOT SO. Counted now on the plan's rows of the ten pictures (a scratch of mine, no test: STATED; the count stands in the test's head): the most px a side may stand at under the clause as it is now, against the bound before KIT 160, is FEWER on 14 of the 20 sides, THE SAME on 2 (the shorter sides of cap.small and of the plinth) and MORE on 4: both sides of the parchment frame by 2 px (556 for 554, 555 for 553), the tooltip's width by 1 (503 for 502) and the danger button's length by 1 (972 for 971; a plate, not a frame). Every one of the ten ships at or under both.
+
+MEASURED on this tree, 8:07 AM MT, nothing beside: `npx tsc --noEmit -p .` exit 0; vitest of tests/world/kit/ui_kit.memory.test.ts, tests/world/kit/ui_kit.test.ts (which reads every suite's line and limit), tests/engine-math.test.ts, tests/no-clock.test.ts: 4 files passed; 59 passed, 1 expected fail, 0 failed; 25.78 s.
+NOT RUN: the rest of the kit's list (the tree differs from 71443f23, measured whole at 7:27 AM, by this one test file, the red's file and words); the checks; marks; the whole npm test; the build; any ride.
+KNOWN RED, not mine: as KIT 160 names them.
+FILES OUTSIDE MY FOLDERS: none. src/data/MANIFEST.json untouched.
+
+ROW O1629 IS STALE AT THE KEEPER (read today): his line still waits on "the lead: his word for one take". It was built as KIT 46 on the lead's ruling of Dec 5, 4:08 PM MT (no take; the row `icon.guide_arrow.elite`). MEASURED today: main 567ee9a4 holds tests/world/kit/ui_kit.elite_arrow.test.ts as blob b4eb6feb, the same as this head's, and src/ui/edge-marker.ts of main lays `ELITE_PIECE = 'icon.guide_arrow.elite'` (l.388, l.401; read by `gh api`). The test passed in this head's run of 7:27 AM. NOT RUN on main by me. What is left is Brandon's look at a working picture.
+
+
+## KIT 160, THE PICTURES' MEMORY (row O3095): THREE MORE PICTURES HELD OVER A RIDE CUT ONCE TO THEIR WIDEST DRAW; THE PEAK 296.0 TO 294.4 MB OF 300 ON THIS HEAD; PAINTED PIXELS MOVE, NOT JUDGED (written 7:59 AM MT by the clock, Dec 11, 2026); over KIT 159's 265245a0, no main merged; THE MAIN IT HOLDS IS 57b00891; nothing generated, no take, no model called
+
+WHY: the lead's kt67 and kt44 (the next open row of the kit, named in one line before it is begun): named at 7:07 AM MT, built on my pick; no word against it read by the time of this hand-in. The row is the keeper's O3095, mine by his pick (5:33 AM MT).
+
+WHAT WAS FOUND. After KIT 159 the peak is Land 1's side (296.0 MB of 300), and a picture held `over` counts whole in it. By the trim's own measure over every picture the kit ships with the hold `run` or `over`, three are cut larger than any of the seven windows draws them: the parchment panel's frame (0.763), its corner ornament (0.501) and the tooltip's plate (0.656). The steps, the table, what was left alone with its reason and every figure: assets-src/ui-kit/RECIPE.md, KIT 160.
+
+THE COMMITS, over 265245a0e6aaa0d4a69ff0be7258ab8197327d05:
+- 53430a627c7d634cbdfe6fbb272adca4d65e2fa4: THE RED. tests/world/kit/ui_kit.memory.test.ts, a third list by the same function; its output before the cure in `assets-src/ui-kit/red/KIT 160 three more pictures held over a ride ship as cut and not at their widest draw, 3 failed of 12 on 265245a0, before the cure.txt`. tsc exit 0 on it (MEASURED when it was made).
+- b18bd26a213a0782b74d53e462cefa7bcfa20055: THE CURE. pipeline/art/ui_kit.trim.mjs `HELD_OVER_MORE`; trim/asked.json (192 lines more, none fewer) and trim/trim.json (198 more, none fewer), by `--only`; trim/panel.parchment.frame.webp 556 x 553 (was 721 x 720), trim/panel.parchment.ornament.png 109 x 82 (was 216 x 162), trim/tooltip.webp 501 x 208 (was 759 x 314); lossless/index.json and lossless/kit/panel.parchment.ornament.webp by `ui_kit.lossless.mjs` (the ornament's alone moves); src/ui/part-edges.json by its helper's own tool (the ornament's row alone moves, no hand in it); THE TEST'S CLAUSE OF A SIDE SET RIGHT (below) with its red's output; proof_memory_menus.py (three lines of words made names) and proof_memory_over.py with its sheet; RECIPE.md. SAID PLAINLY, STATED and not run on this commit alone: the pack is the next commit, so on this one `ui_kit.mjs --check` and the memory test are red.
+- 71443f23bd3410bdc70d811efb1769b5506c5ffe: THE PACK, public/assets/ui alone (the three pictures, kit/register.json, pack.json). THE MEASURED SHA.
+- this report, the commit after it.
+
+A RED OF MY OWN TEST, SET RIGHT BEFORE ANY RUN WAS CALLED MEASURED. With the cure laid the memory test failed 1 of 12 on the parchment frame: "expected 5.618320610687078 to be less than 4". The clause of KIT 132 held every side under one px a cut line over its widest draw. That is the plan's rule of a whole picture and of a plate; a frame's top slice is made a whole px, rounded up, and every stretch goes by that one scale (the plan's `by`), so a frame stands a few px over. The output is kept, written before the clause moved: `assets-src/ui-kit/red/KIT 160 the memory test's clause of a side reads a frame's plan wrongly, 1 failed of 12 with the cure laid, before the clause is set right.txt`. The clause now: no side under its widest draw, and each side under one px a stretch over the plan's one scale. A CLAUSE WAS MADE WIDER FOR FRAMES, said so that it is not read as a test loosened in silence: for a whole picture and a plate the bound is the old one. NOT PROVED TO BITE by a mutation. (BOTH SENTENCES CORRECTED BY KIT 161, above: the bound is not "the old one" for the rest, and it is proved to bite there.)
+
+THE FIGURES:
+- MEASURED by tests/world/kit/ui_kit.memory.test.ts (its printed line): "3 pictures more held over a ride, 3169752 bytes loaded as cut, 1682456 at their widest draw, 1487296 fewer".
+- MEASURED by `node src/app/doorways/picture-memory.mjs --check` (the keeper's tool, which writes nothing so): before, on 265245a0, "peak 296.0 MB of 300 MB" (the pictures marked over 19.0 MB, the kept bytes 18.8 MB); after, "peak 294.4 MB of 300 MB (the base 83.7 MB, the kept bytes of the let-go files 18.7 MB, the pictures marked over 17.5 MB, the pictures marked asked 37.6 MB, the page's own textures 9.4 MB and LA1 by its heaviest level LA1.10 127.5 MB"; the menus 107.2 MB; played 254.8 MB of the tripwire of 290, unmoved. The tool says FAIL before and after for the keeper's file, which I do not make. This head's figures, not main's.
+- MEASURED by `node pipeline/art/ui_kit.trim.mjs --check`: 65 trimmed pictures and 7 pieces cut again, the largest drawn at 1.0000 times its cut; 115,908 places compared, no box moved, whole.
+- THE SHEET, `assets-src/ui-kit/proof/Dusk Knight - three more pictures held over a ride as cut and at their widest draw, judged windows, not judged - 3000x1350.png` (923,680 B, sha256 3898153d4c32b0a6fd09ff86fca56ef698103fffdd25a68049a1e28a5cd3e402): MEASURED by its script, which stops where a pair is one still twice: 8 pairs laid, every one differs, 179,049 px in all (buying an upgrade 4,298, 35,446, 33,472, 25,389 px, the largest step of a channel 67 of 255; the tooltip 6,214, 16,781, 26,814, 30,635 px, the largest step 109). KIT 159's sheet made again by the changed script is its committed bytes (MEASURED: git status showed no change). STATED (a scratch of mine on the twelve pairs of stills, no test): no px differs outside the box of the changed pixels' own element; the upright phone's main menu, which lays no tooltip, is one still twice.
+- WHAT I SEE on the sheet and at twice its size on two cells: the same shapes in the same places; no difference by eye. NOT JUDGED: the look is the lead's.
+- THE FILES THAT SHIP, sha256: public/assets/ui/kit/panel.parchment.frame.webp ae5865a67dcd6f9b753077c28700610b1f18123956d03b0d910a947034c8400e (42,192 B, was 55,198); kit/panel.parchment.ornament.webp 9ee71d95e04e2517475824d2f96dcf6f3355b595e6e7b4fd4126d6d929524bbf (7,936 B, was 23,242); kit/tooltip.webp 52a81ff631a9c65a2d09443a6d9d44b60320fb9c624ff44f24b543d16dd38aa2 (52,378 B, was 111,940); kit/register.json ea74b741034663bd39f0398714febf5379ed4a0a86734daf2469386e2732729e; pack.json 2d61dd42de73da07cf53cf10239ca1bc97aa6f09153e91cdb38335d952197003. Their originals are untouched (the record's own sha256, held by the test); no row of ASSETS.md is asked: no original is new.
+
+MEASURED on 71443f23bd3410bdc70d811efb1769b5506c5ffe (7:27:09 to 7:57:29 AM MT). BESIDE IT ON THIS MACHINE, said as it was: no test, no build, no maker, no stills; readings only (six calls of `gh api` for the keeper's list, main's head and four files' ids, greps of that list and of my report, one `git log` of my line's authors for the prober's mail of 7:43 AM, the waiting on the run's done file). No time limit ran red, so no time is at stake; if the lead calls that a run worked beside, it is his to throw away and mine to run again.
+- tsc: exit 0.
+- assets-src/ui-kit/join/checks.sh: 42 lines exit 0, one exit 1 (picture-memory --check, "picture-ledger: FAIL": the keeper's table). Among them `ui kit: 265 parts on 268 pictures, 7 by code, 0 lacking, 273 files, 28935247 bytes, whole`; `ui kit, lossless: 110 WebP, each px for px its PNG, whole`; `base table: 134 files, 61366124 bytes loaded, whole`; `owed icons: whole`; `part-edges: 243 parts, as carried`.
+- vitest of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts: 72 files passed; 492 passed, 17 expected fail, 0 failed, 0 skipped; 1,057.03 s.
+- vitest of 48 test files of tests/ui, tests/app and tests/packs and of tests/ui/fit: 49 files passed, 1 skipped (tests/ui/boxed-plates.test.ts, 3 tests skipped by its own l.64); 740 passed, 3 skipped, 0 failed; 227.38 s. The list: KIT 159's 34, and 14 more: the test files that name the part edges, the parchment panel or the tooltip, or that read a helper file that does (g2-row-lines, name-ink, words-middle.mjs, frame-faces, strips.py, words-middle-looks, record-lines); /tmp/k160/focus.txt on this machine.
+- npm run marks: exit 1; its last line the same bytes as KIT 159's run (MEASURED by cmp; 1 fault: KIT 152's original with no row of ASSETS.md).
+- git status after the run: clean.
+THE RUN THROWN AWAY: none.
+
+NOT RUN: the whole npm test; the rest of tests/ui, tests/app (among them every test that rides tests/app/page-check.mjs, which opens the main menu's tooltip moments), tests/packs; tests/doorways, tests/lands, tests/sim, tests/capture; the build; any ride. No figure of today's main: this head holds 57b00891.
+KNOWN RED, not mine, word for word as before: picture-memory --check "picture-ledger: FAIL"; one-window.test.ts l.214; picture-forecast.test.ts l.294 and picture-memory.test.ts l.47; rights.test.ts l.22; marks exit 1.
+src/data/MANIFEST.json: not touched. A ride's hash: UNKNOWN, no ride run.
+FILES OUTSIDE MY FOLDERS: src/ui/part-edges.json (its helper's tool); public/assets/ui (the pack). pipeline/PICTURE-MEMORY.tsv: not touched; made anew by its keeper at the join.
+LANDS TOGETHER WITH: nothing but its own parents (KIT 159 and under). To join: `git merge --no-ff <the handed sha>`; then the kit's makers with --check on the joined tree.
+
+THE KEEPER'S THREE ROWS THAT WAIT ON NOTHING (his mail of 7:18 AM MT), READ, NOTHING BUILT:
+- O2862: main 567ee9a4 holds tests/world/kit/ui_kit.lay.test.ts, lay_measure.mjs and stills.mjs as blobs 12c0801c, 699bcad8 and f47fc692, the same as KIT 144's 8d5ac29f (MEASURED: `gh api` of main's ids against `git rev-parse` of 8d5ac29f's). NOT RUN on main by me (this seat does not lay main but by the prober's road). On this head the later file passed alone today, 47 tests.
+- O1450: main 567ee9a4 holds tests/lands/look/title-rider-px.test.ts (blob 25c74572, MEASURED by `gh api`); it is the sample mapper's and not checked out on this seat: NOT RUN by me.
+- O1924: nothing left to build; the look of the one who approves the stick cap's sheet is its true wait.
+
+
+## KIT 159, THE PICTURES' MEMORY (rows O1954 and O3095): TWO PICTURES HELD FOR THE MENUS CUT ONCE TO THEIR WIDEST DRAW; THE PEAK 297.8 TO 296.0 MB OF 300 ON THIS HEAD; PAINTED PIXELS MOVE, NOT JUDGED (written 6:55 AM MT by the clock, Dec 11, 2026); over KIT 158's bb6e0308, no main merged; THE MAIN IT HOLDS IS 57b00891; nothing generated, no take, no model called
+
+WHY: the lead's kt67 and kt44 (the next open row of the kit, named in one line before it is begun): named at 5:30 AM MT, built on my pick; no word against it read by the time of this hand-in. At 5:33 AM MT the keeper laid row O3095 (a named owner keeps room under the 300 MB line of the pictures' memory) on me by his pick.
+
+WHAT WAS FOUND. On bb6e0308 the ledger's own tool says the peak is the menus' side, 297.8 MB of 300, over the lead's line of 297 (the keeper's row O1954). The trim of Dec 5 never read a picture held `menus`. By its own measure two of them are cut far larger than any of the seven windows draws them. The steps, the table and every figure: assets-src/ui-kit/RECIPE.md, KIT 159.
+
+THE COMMITS, over bb6e0308256e481a93d24e09f201a95121492915:
+- d9ea6af33aee2f4e2c08ac08b2c8681a2a668d31: THE RED. tests/world/kit/ui_kit.memory.test.ts holds of `plinth` and `button.danger.c.t1` what KIT 132 holds of its five, by one function; its output before the cure in `assets-src/ui-kit/red/KIT 159 two pictures held for the menus ship as cut and not at their widest draw, 3 failed of 8 on bb6e0308, before the cure.txt` (5:33 AM MT). SAID PLAINLY: this commit fails tsc at l.68 of that file (my function typed void gave back describe's value); vitest ran it all the same; cured in the next.
+- 1e1a54c8509412ee1ceb6d89c06fb03ac5329d19: THE CURE. pipeline/art/ui_kit.trim.mjs `HELD_FOR_MENUS`; trim/asked.json and trim/trim.json (the rows of the two alone, by `--only`); trim/plinth.webp 1034 x 251 (was 1712 x 414) and trim/button.danger.c.t1.webp 971 x 183 (was 1589 x 300); src/ui/part-edges.json by its helper's own tool (two rows move, no hand in it); proof_memory_menus.py and its sheet; RECIPE.md.
+- 75b94d01e7b506f9e083c614f37838f1e99fc132: THE PACK, public/assets/ui alone (the two pictures, kit/register.json, pack.json).
+- c82d1579a16c0dce2d1e07c6f070976417992ae6: A RED OF MY OWN RUN SET RIGHT. My first measured run alone, on 75b94d01 (5:52:44 to 6:22:50 AM MT), was RED: 1 failed of 505, tests/world/kit/ui_kit.test.ts "every suite of the kit's other test files names the same limit, and no test of them one of its own": "ui_kit.memory.test.ts: expected 0 to be greater than 0". My function had its suite after an arrow on one line, and that test reads a suite only on a line that begins with describe(. The output is kept in `assets-src/ui-kit/red/KIT 159 the memory test's suite line is not one the kit's limit test reads, 1 failed of 505 on 75b94d01 in my own run alone, before the line is set right.txt`, written before the cure. The suite's line stands by itself now; no clause moved. 75b94d01 is handed to no one.
+- this report, the commit after it.
+
+THE FIGURES:
+- MEASURED by tests/world/kit/ui_kit.memory.test.ts (its printed line): the two load 4,741,872 B as cut, 1,748,908 B at their widest draw, 2,992,964 fewer.
+- MEASURED by `node src/app/doorways/picture-memory.mjs --check` (the keeper's tool, which writes nothing so): before, on bb6e0308, "peak 297.8 MB of 300 MB" by the menus' side (the menus 110.2 MB, the kept bytes 19.5 MB); after, "peak 296.0 MB of 300 MB" by Land 1's side again (LA1.10 127.5 MB; the menus 107.2 MB, the kept bytes 18.8 MB); played 254.8 MB of the tripwire of 290, unmoved. The tool says FAIL before and after for the keeper's file, which I do not make.
+- MEASURED by `node pipeline/art/ui_kit.trim.mjs --check`: 62 trimmed pictures and 7 pieces cut again, the largest drawn at 1.0000 times its cut; 115,908 places compared, no box moved, whole.
+- THE SHEET, `assets-src/ui-kit/proof/Dusk Knight - two pictures held for the menus as cut and at their widest draw, judged windows, not judged - 3000x1350.png` (1,317,080 B, sha256 64488ea5dae494c22b77499fb13831acf7245b82f6d3cf4bab60931529305c75): MEASURED by its script, which stops where a pair is one still twice: 7 pairs laid, every one differs, 361,809 px in all; the upright phone's still of the last step of deleting a save is one px for px (it lays another button). STATED (a scratch of mine on the same stills, no test): outside the picture's own box no px differs in any pair; of the plinth's steps on the computer 80 px step by more than 120 of 255.
+- THE FILES THAT SHIP, sha256: public/assets/ui/kit/plinth.webp 191593b7d9b8e3807a967f22fdef95a152d30e0affa359bd38088ab8f14b9d79 (347,668 B); public/assets/ui/kit/button.danger.c.t1.webp 6fb021a88675f9dfac53ccefa74a469938fe452b30cb5d63d180b3f6fe6f3e56 (119,766 B); kit/register.json 454f207d70a80bf095d6751d7033b89e2c74efeb599c5e4f1e6ac2e99163f270; pack.json 61b5481bc79a874ccc908a884ceb1d03b8dd9e1e69a4f9f95c6692286cf370ec. Their originals are untouched (the record's own sha256, held by the test); no row of ASSETS.md is asked: no original is new.
+
+MEASURED, ALONE on c82d1579a16c0dce2d1e07c6f070976417992ae6 (6:23:58 to 6:53:53 AM MT; nothing beside it on this machine but the waiting on its own done file):
+- tsc: exit 0.
+- assets-src/ui-kit/join/checks.sh: 42 lines exit 0, one exit 1 (picture-memory --check, "picture-ledger: FAIL": the keeper's table).
+- vitest of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts: 72 files passed; 488 passed, 17 expected fail, 0 failed, 0 skipped; 1,058.74 s.
+- vitest of the 34 test files of tests/ui, tests/app and tests/packs that name the part edges, the plinth or a danger button, and tests/ui/fit: 35 files passed, 1 skipped (tests/ui/boxed-plates.test.ts, 3 tests skipped by its own l.64: the table of boxed plates is empty); 596 passed, 3 skipped, 0 failed; 206.07 s. The list: /tmp/k159/focus.list on this machine, the files `rg -l "part-edges|partEdges|plinth|button\.danger"` gives under those folders, less tests/world/rider/plinth.test.ts.
+- npm run marks: exit 1; its last line the same bytes as KIT 158's run (1 fault: KIT 152's original with no row of ASSETS.md).
+- git status after the run: clean.
+THE RUN THROWN AWAY: none worked beside. THE RED RUN on 75b94d01 is named above with its times.
+
+NOT RUN: the whole npm test; the rest of tests/ui, tests/app, tests/packs; tests/doorways, tests/lands, tests/sim; tests/world/rider/plinth.test.ts (a clone's red on this seat: assets-src/rider/ is not checked out; read: it names nothing of the kit); the build; any ride. No figure of today's main: this head holds 57b00891.
+KNOWN RED, not mine, word for word as before: picture-memory --check "picture-ledger: FAIL"; one-window.test.ts l.214; picture-forecast.test.ts l.294 and picture-memory.test.ts l.47; rights.test.ts l.22; marks exit 1.
+src/data/MANIFEST.json: not touched, and it names no file of public/assets/ui (read). A ride's hash: UNKNOWN, no ride run.
+FILES OUTSIDE MY FOLDERS: src/ui/part-edges.json (its helper's tool); public/assets/ui (the pack). pipeline/PICTURE-MEMORY.tsv: once, at 5:27 AM MT, I ran its tool without --check to read the peak, and it wrote the file; I put it back by git checkout at once; nothing of it is in any commit (said to the lead at 5:30 AM MT).
+LANDS TOGETHER WITH: nothing of another's. The keeper's PICTURE-MEMORY.tsv is made anew at the join, as it is today.
+
+NOT BUILT, measured (RECIPE.md, KIT 159): panel.gold, the two nodes, field.text, button.dock, button.danger, eight of the achievements' icons, about 2.8 MB together by my arithmetic (STATED); scroll.track, which the plan leaves. They would lower the menus' side, which is no longer the peak: by the tool's line the peak is now Land 1's level 10 with the base, the pictures marked over and asked, and the page's own textures, and of those the kit holds the base.
+
+FOR THE LAYING OF MAIN (the lead's kt71): the prober's road is read (his mails of 5:35, 5:37, 5:41, 5:56 and 6:51 AM MT); nothing fetched, nothing merged; it waits on the landing builder's call.
+
+## KIT 158, THE MEASURE OF ROWS (u), (v), (x): A TAIL'S ROOM IS THE DEEPEST TAIL OF THE CELL'S OWN WINDOW, NOT THE FIRST WINDOW'S KEPT; THE THREE ROWS' NAMES SAY TODAY'S FIGURES; TESTS ALONE (written 5:24 AM MT by the clock, Dec 11, 2026); over KIT 157's f29f7879, no main merged; THE MAIN IT HOLDS IS 57b00891
+
+WHY: found while reading row (x) for the lead's kt70 (1). Asked of the lead at 4:45 AM MT with my pick YES ("built as KIT 158 unless you say no"); no word against it read by the time of this hand-in; rule 24 (a question inside my own piece, my pick standing).
+
+A CORRECTION OF KIT 157'S SECTION AND OF MY MAIL OF 4:45 AM MT: I wrote that the share touches "rows (x) and (w)" and that "no cell changes its verdict". BOTH WRONG. Row (w) reads no share at all (since KIT 97 it asks the ink that is there). The rows that read it are (u), (v) and (x). And in row (u) TWO CELLS DID CHANGE: see the figures.
+
+THE FAULT. `plateHolds` gives a word with no tail the room of a tail: the greatest share a tail takes of its capital among the row's cells. It read that share among the cells of EVERY window whose stills lay in the folder, swallowed a still that was not there, and kept the first figure. Since KIT 144 (row O2862, the stills drawn a window at a time, the computer first) the figure kept was the computer's, for all four windows.
+
+THE COMMITS, over f29f78791b9d4453d8699ddc380d979aba659594:
+- 508924822544bcab16bc13ee270894e6a755c0a9: THE RED. tests/world/kit/ui_kit.lay_share.test.ts (new, 5 tests, on stills the file makes: two windows, a shallow tail and a deeper one; no browser, no still of the game) and its output written before the cure: `assets-src/ui-kit/red/KIT 158 a tail's room is kept from the first window read, 4 failed of 5 on made stills, before the share is read in the cell's own window.txt` (4:52 AM MT, on f29f7879 with the test file alone added: 4 failed, 1 passed).
+- 93b4ffe5d0c5821028bc7e8c21e8ad023048893b: THE CURE. tests/world/kit/lay_measure.mjs: `tails` reads the share among the row's cells of the cell's own window and Text size, kept by window; the rules of (u), (v), (x) say "(the deepest tail of the cell's own window)". tests/world/kit/ui_kit.lay.test.ts: TODAY.u, TODAY.v, TODAY.x written to today's figures (they were of Dec 6 and no longer true). No row is loosened, no letter added to CURED, awaited_by of nothing moves, tests/tools/skips.list.ts not touched.
+- this report, the commit after it.
+
+THE FIGURES (COUNTED by my probes on 2c4eeec2's and this rev's tree, stills drawn between 4:45 and 4:56 AM MT; STATED: the tests hold only that each row does not hold; kept in /tmp/k157/keep/ on this machine, not committed):
+- (u), the boss's name plate, 20 cells. Before, as the test measured it (a window at a time): 1 does not hold. Before, with the four windows in one folder: 3. WITH THE CURE: 3, all on the upright phone, the name on one line in bar_level_clear, bar_runner_escaping and bar_twin: 10 rows clear over the capital, 1 under a tail's room of 12 rows (the twin's own tail there is 12 rows; the computer's share gave the two others a room of 11, and they held by it). The face is high enough; the word stands off its line.
+- (v), the pale pill, 16 cells: 12 do not hold, before and after. ONE FIGURE MOVES: the computer at Text 150, "Knight's Lance": 2 rows too low, where KIT 156's section says 3 (its room was 10 rows by another window's share; its own tail is 9). So on the computer the face is 2 rows too low at Text 100 and 2 and 1 at Text 150.
+- (x), the pill under a boss's bar, 16 cells: none holds, before and after: 3 rows too low on the computer, 5 on the sideways phone; the iPad and the upright phone high enough, the word off its line. On the iPad a figure moves by a row (3 rows of the room under the foot in each of its four cells; three of them read 2 before, as the test measured it).
+- (w): not touched; KIT 157's figures stand.
+
+MEASURED, ALONE on 93b4ffe5d0c5821028bc7e8c21e8ad023048893b (4:57:35 to 5:23:31 AM MT; nothing beside it on this machine but the waiting on its own done file):
+- tsc: exit 0.
+- assets-src/ui-kit/join/checks.sh: 42 lines exit 0, one exit 1 (picture-memory --check, "picture-ledger: FAIL": the keeper's table, KIT 155's two ribbons).
+- vitest of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts: 72 files passed; 484 passed, 17 expected fail, 0 failed, 0 skipped; 1,042.81 s. (One file and 5 tests more than KIT 157's run: the new file.)
+- npm run marks: exit 1, its last line the same bytes as in KIT 157's run (1 fault, KIT 152's, the lead's pen).
+- git status after the run: clean.
+NOT RUN on this sha: the whole npm test; tests/ui; tests/doorways; tests/app; tests/lands; tests/sim; the build; any ride. No code of the game, no file of the pack: src/data/MANIFEST.json and the rides' hashes do not move.
+
+KNOWN RED, NOT MINE, as in KIT 155: picture-memory --check; tests/app/one-window.test.ts l.214; tests/data/picture-forecast.test.ts l.294 and tests/data/picture-memory.test.ts l.47; tests/data/rights.test.ts l.22; npm run marks.
+
+LANDS WITH: nothing new; it stands over KIT 155, 156 and 157. Files outside my folders: this report alone.
+
+NOTED, NOT BUILT (I did not propose it): `node tests/world/kit/lay_measure.mjs --from <dir> --text 125` reads the share among cells that carry that Text size in the table, and none does at 125, so by hand at 125 the rows (u), (v), (x) are given no room beyond a word's own tail. No test rides that path.
+
+NOT DONE: no rule of the composer; no picture; no row of the kit; nothing in the pack; which commit made (x) fail on the iPad and the upright phone since Dec 6 was not looked for.
+
+
+## KIT 157, ROW (w): A NAME WITH NO TAIL IS HELD TO THE LEAD'S RULE IN ITS OWN WORDS, THE MIDDLE WITHIN 2 PX, IN THE TESTS ALONE; ROW O1921 HOLDS AT TEXT 125 AND IS A PLAIN TEST (written 4:44 AM MT by the clock, Dec 11, 2026); over KIT 156's a503610d, no main merged; THE MAIN IT HOLDS IS 57b00891
+
+CORRECTED by KIT 158 (above): the find at the foot of this section names the wrong rows. Row (w) reads no share; the rows that do are (u), (v) and (x), and in (u) two cells changed their verdict.
+
+WHY: the lead's kt69 (3:39 AM MT: "YES, your pick") and kt70 (4:17 AM MT: "ROW (w): YES, your pick: turn alike within 2 rows into the middle within 2 px, in the tests alone, as KIT 157 ... The measure of row (w) follows my ruling of Dec 6, 9:11 AM ... The clause of l.119 (one baseline in a row) stays as it is."). Until now the clause for a name with no tail asked the two clear heights (over the capital, under the letters) ALIKE WITHIN 2 ROWS; the rule's own words ask the capitals' middle within 2 px of the face's middle, which is the two clear heights no more than 4 rows apart.
+
+THE COMMITS, over a503610d6b7f0831f0811c84f9ae9342f459c4ce:
+- 1414aa0d4b6cd77fb5ec3a65bce5fe6f8cd1dcd1: tests/world/kit/lay_measure.mjs: a named `MIDDLE_APART = 2 * WITHIN_PX` (no number typed); row (w)'s clause for a name with no tail holds where the two clear heights are no more than MIDDLE_APART rows apart; the rule's words and what a cell says follow. tests/world/kit/ui_kit.lay.test.ts: the words of TODAY.w and a comment. The clause of one baseline in a row is not touched.
+- f329905d25d88cd6563e7d7f7d8a0dcfb59a29ce: THE RED, written to a file before the cure: `assets-src/ui-kit/red/KIT 157 row O1921 at Text 125 goes red by Expect test to fail when row (w)'s clause for a name with no tail is turned to the middle within 2 px, 1 failed of 11, before OPEN is set false.txt` (the run of 4:02:47 to 4:04:35 AM MT on a503610d with lay_measure.mjs alone edited: 1 failed, 10 passed).
+- 2c4eeec2f29f01e48fe500c6cb34c652496fa598: tests/world/kit/ui_kit.lot_O1921.test.ts: OPEN is false, the row at Text 125 is a plain test. tests/tools/skips.list.ts is NOT touched (the text its rows read is as it was).
+- this report, the commit after it.
+
+WHAT STANDS AFTER IT:
+- Row O1921 (the chest's name plate at Text 125): HOLDS, a plain test, green in the measured run below.
+- Row (w) of ui_kit.lay.test.ts stays an EXPECTED FAIL for 2 of its 48 cells (COUNTED by my probe 4:04 to 4:08 AM MT with the turned clause; STATED, the test holds only that the row does not hold): chest/chest_peak_one at Text 150, "Greatsword name", on the upright phone and on the sideways phone: 23 rows clear over the capital, 28 under the letters, 5 apart, where 4 are let. The composer lays the line on a whole point; that is the composer's, not the plate's.
+
+MEASURED, ALONE on 2c4eeec2f29f01e48fe500c6cb34c652496fa598 (4:09:37 to 4:35:43 AM MT; nothing beside it on this machine but the reading of two mails, kt70 and the second screens helper's of 4:29 AM MT, and of the run's own files):
+- tsc: exit 0.
+- assets-src/ui-kit/join/checks.sh: 42 lines exit 0, one exit 1 (picture-memory --check, "picture-ledger: FAIL": the keeper's table, KIT 155's two ribbons).
+- vitest of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts: 71 files passed; 479 passed, 17 expected fail, 0 failed, 0 skipped; 1,051.16 s.
+- npm run marks: exit 1, its last line word for word KIT 155's (1238 pictures read, 1 fault: KIT 152's original of bar.bestlord.track has no row of ASSETS.md, the lead's pen).
+- git status after the run: clean.
+NOT RUN on this sha: the whole npm test; tests/ui; tests/doorways; tests/app; tests/lands; tests/sim; the build; any ride. This rev holds no code of the game and no file of the pack: src/data/MANIFEST.json and the rides' hashes do not move.
+
+KNOWN RED, NOT MINE, as in KIT 155: picture-memory --check; tests/app/one-window.test.ts l.214; tests/data/picture-forecast.test.ts l.294 and tests/data/picture-memory.test.ts l.47; tests/data/rights.test.ts l.22; npm run marks (1 fault).
+
+LANDS WITH: nothing new; it stands over KIT 155 and KIT 156 and lands with them. Files outside my folders: this report alone.
+
+NOTED, NOT MINE: tests/ui/list-fade.test.ts l.355 names "lay_measure.mjs l.703" in a comment; KIT 157 moved the lines of that file down by 9.
+
+### ROW (x), THE PILL UNDER A BOSS'S BAR: WHO HOLDS IT AND ON WHICH HEAD (the lead's kt70 (1))
+
+- WHO: the owner of the composer, the third screens helper, by the box rule: my mail of Dec 6, 2026, 11:45 AM MT ("ROW (x) IS YOURS BY THE BOX, red first, no new picture"), quoted at tests/ui/boxed-plates.test.ts l.4 to 5; the lead's order of 12:03 PM MT that day gave row (v) the same way ("the pill's box by your rule, as his (x); no new picture").
+- ON WHICH HEAD: NONE. READ between 4:38 and 4:43 AM MT, the file src/ui/tail-plates.json at the head of every branch of origin whose name holds "screens-3" (48 branches): the key `boxed` is `{}` on 28 and is not in the file on 20; on none does it name a plate. It is `{}` on main and on trial/t65b by the lead's own measure of 4:06 AM MT, and on my head. So the rule's test (tests/ui/boxed-plates.test.ts) is on main and binds no plate. A head of his under another name is UNKNOWN to me.
+- ON MY HEAD: row (x) is an expected fail of ui_kit.lay.test.ts (its letter is not in CURED), and it failed as expected in the measured run above.
+- TODAY'S FIGURES (COUNTED between 4:38 and 4:43 AM MT on 2c4eeec2 by a probe that measures as the test does, a window's stills at a time; STATED; kept in /tmp/k157/keep/emu_x.txt on this machine, not committed): none of the 16 cells holds. The computer: the face is 3 rows too low for each of the four words (3 rows clear over the capital, 2 rows of a tail's room under the face's foot). The sideways phone: 5 rows too low (4 over, 5 under the foot). The iPad and the upright phone: "the face is high enough and the word stands off its line" (9 or 8 rows over on the iPad, 7 on the upright phone; 2 or 3 rows of a tail's room under the foot).
+- SO THE NAME OF THE ROW IS STALE. TODAY.x says, of Dec 6: 3 rows on the computer, 4 on the sideways phone, and that the iPad and the upright phone hold. They do not hold today. I do not know which commit moved it; I did not look.
+
+FOUND IN MY OWN MEASURE WHILE READING (x), NOT CURED IN THIS REV: `plateHolds` reads "the greatest share a tail takes of its capital among the row's cells" on the stills that lie in the folder, and keeps the first figure it reads. Since KIT 144 the stills at the page's own Text size are drawn a window at a time, the computer first: so for the rows (x) and (w) at Text 100 the share is the computer's cells' alone, and the other three windows are judged by it. On the same stills, all four windows in the folder at once, the iPad's "Level clear" reads 3 rows of a tail's room under the foot; a window at a time it reads 2. No cell changed between holding and not holding in (x) (16 of 16 do not hold either way) nor in (w) at Text 100 (26 of 26 hold either way); the Text 150 cells are drawn all windows at once and are not touched by it. STATED, by my probes between 4:38 and 4:43 AM MT.
+
+NEXT, AS KIT 158 (my pick, in tests/world/kit alone; built unless the lead says no): the share is read among the cells of the cell's OWN window, so that it does not hang on what else lies in the folder, and the words of the measure say so; TODAY.x is written to today's figures. Red first, a measured run of its own.
+
+NOT DONE: no rule of the composer; no picture; no row of the kit; nothing in the pack; nothing shown to Brandon.
+
+
+## KIT 156, ROW (v), THE PALE PILL OF A LEVEL UP CARD: A PROPOSAL AND ONE SHEET, NOTHING BUILT, NOT APPROVED (written 3:59 AM MT by the clock, Dec 11, 2026); over KIT 155's be25818b, no main merged; THE MAIN IT HOLDS IS 57b00891
+
+ONE FIGURE OF THIS SECTION MOVED WITH KIT 158's MEASURE (above): the computer at Text 150, "Knight's Lance", is 2 rows too low, not 3. The counts (12 of 16, 6 too low) stand.
+
+RULED by the lead, kt70, Dec 11, 2026, 4:17 AM MT: NO new picture. "My order of Dec 6, 12:03 PM stands ... the pills box by your rule, as his (x); no new picture; a plate too low grows about its own middle". His reasons, on this section's own figures: it is small to the eye; the picture alone does not turn the row, and the word off its line is the composer's; the placings in the carried layouts would be drawn with thinner rims. The sheet is A PROPOSAL NOT TAKEN: it stays in this record, it is NOT carried to Brandon, and the question at the foot of this section is answered NO. Row (v) waits on a rule of the composer (a line to the keeper for a row for its owner goes out with KIT 157).
+
+WHY: the lead's kt67 ("your pick of the next open row of the kit at the keeper") and kt44. My pick, mailed 3:13 AM MT, was what is left of O1794 (the readers' C24 and C21, row (v)); CORRECTED at 3:15 AM MT, because the lead's order of Dec 6, 2026, 12:03 PM MT on this very pill says "no new picture": one sheet as a proposal, no picture of the kit, no row, nothing in the pack. The lead's kt69 (3:39 AM MT): "ROW (v), your ONE SHEET as a proposal: no word against it."
+
+THE COMMITS, over be25818b:
+- 9e20e0ede46da03ddfe1d6c749ed84e19dce8a1c: assets-src/ui-kit/proof_pale_pill.py, the sheet, the record, RECIPE.md (section KIT 156). Nothing outside assets-src/ui-kit/.
+- this report, the commit after it.
+
+WHAT IT SHOWS. The pill as it stands beside the same pill drawn by the composer in the SAME box from a trial picture: pill.pale with 14 rows of its own straight body standing twice (206x54 made 206x68; kept px moved, nothing generated; no model called, no take). The computer and the iPad at Text 100 and 150, the cards at 100 percent and the two pills the measure reads at 300.
+
+THE FIGURES (COUNTED by row (v)'s measure on a probe's stills; STATED, held by no test; the record: `assets-src/ui-kit/red/KIT 156 row (v), the pale pill of a Level Up card by the measure, 12 of 16 cells do not hold on be25818b as it stands and 8 of 16 with a trial picture of a higher face, nothing cured.txt`):
+- As it stands, on be25818b: 12 of 16 cells do not hold. In 6 the face is too low for its word: the computer at Text 100 (2 rows, both cards), the iPad at Text 100 (1 row, both cards), the computer at Text 150 (3 rows and 1 row). In the other 6 (the two phones at Text 100, the iPad at Text 150) the face is high enough and the word stands off its line.
+- With the trial picture: 8 of 16 do not hold, and in none is the face too low. The two phones hold at both sizes. On the computer and the iPad at both sizes "the face is high enough and the word stands off its line" (3 rows over and 1 under, 5 and 0, 5 and 1 of the room under the foot, 7 and 1; 2 are asked of each).
+- SO THE PICTURE ALONE DOES NOT MAKE THE ROW HOLD: the word's line is the composer's. And at 14 rows the computer's face fits its word with no row to spare (27 rows of 27 at Text 100, 41 of 41 at Text 150): the composer must land the word on the row. 14 was reckoned as the least; no other number was run.
+- THE COST (counted by the script in src/ui/layouts): pill.pale is laid 355 times in 210 carried layouts of 4 screens (banish_confirm 48 files, codex_armoury 54, level_up 84, teach_captions 24); in the same box every rim and both round ends are drawn at 54/68 of their size today. The three screens other than Level Up: NOT MEASURED.
+
+HOW THE STILLS WERE MADE (not a measured run of a sha): the first set on be25818b, clean (ended 3:19 AM MT by the files' times); the second with the trial picture laid in the WORKING TREE alone (public/assets/ui/kit/pill.pale.png, the two heights of its row in the register, its row of src/ui/part-edges.json by the helper's own tests/ui/fit/part-edges.py; ended 3:25 AM MT), then taken out by `git checkout --` of the three files; `git status --short` empty after. The trial picture is committed nowhere; `proof_pale_pill.py pill 14 <out.png>` makes it anew (sha256 on this seat ae7d3865e7eec0d00cb165d379e0ce52dd8ed3c363b71ee051aff6ef1d14d029).
+
+THE SHEET (made by a script that proves the two states differ before it writes): `assets-src/ui-kit/proof/Dusk Knight - the pale pill of a Level Up card as it stands beside the same pill with a higher face, the computer and the iPad at Text 100 and 150, 100 and 300 percent, a proposal, not approved, KIT 156, main 57b00891 - 2288x2974.webp`, 1,069,384 B, sha256 72a3123bc9ce3e9ae865d2355c420bb326636cc0f95f6a273c0cce74ee30f9ec. MEASURED by the script: the two stills differ in every cut (the computer at Text 100: the cards 4,969 px, the pills 2,542 and 2,427; the iPad at Text 100: 8,649, 4,423 and 4,226; the computer at Text 150: 9,925, 5,031 and 4,894; the iPad at Text 150: 25,587, 8,632 and 8,323). SEEN by me on the sheet: the difference is small to the eye; the face is a little higher and the rims a little thinner; the word does not move on the computer or the iPad.
+
+MEASURED, ALONE on 9e20e0ede46da03ddfe1d6c749ed84e19dce8a1c (3:32:05 to 3:58:18 AM MT; nothing beside it on this machine but the reading of one mail, kt69, and of the run's own files):
+- tsc: exit 0.
+- assets-src/ui-kit/join/checks.sh: 42 lines exit 0, one exit 1 (picture-memory --check, "picture-ledger: FAIL": the keeper's table, KIT 155's two ribbons).
+- vitest of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts: 71 files passed; 478 passed, 18 expected fail, 0 failed, 0 skipped; 1,056.53 s.
+- npm run marks: exit 1, its last line word for word KIT 155's: "marks: FAIL  1238 pictures read of this tree (1202 named by a row of ASSETS.md, 36 with no row); 1 typeface named by a row; 1 licence text beside a font held by sha256; 1048 with a block, 190 with none, 0 not read; the refused model: `seedream_5` (ByteDance (BytePlus Pte. Ltd.)); 414 files under public/assets/, 0 pictures that ship from elsewhere, 414 traced to marked originals or to code; 1 fault; record: out/work/marks/marks.json". The one fault is KIT 152's.
+- git status after the run: clean.
+NOT RUN on this sha: the whole npm test; tests/ui; tests/doorways; tests/app; tests/lands; tests/sim; the build; any ride. This rev holds no code of the game, no test and no file of the pack: KIT 155's figures for those stand for be25818b, not for this sha. src/data/MANIFEST.json and the rides' hashes do not move (nothing they read is touched).
+
+LANDS WITH: nothing; it may land or stay out. Files outside my folders: this report alone.
+
+QUESTION (my pick YES, NOT BUILT before the lead's word and Brandon's on the sheet): shall the higher face become pill.pale itself? Why the picture itself and not a twin for Level Up alone: the four screens draw the same card's pill, and a twin needs a wire of the composer. What it would be: the kit's picture made anew by this script's maker (kept px), the register's row, the helper's row of part-edges, the pack as a commit of its own, the lay rows red first. What it would NOT do: turn row (v); that needs the composer's line for the word on this pill (G3's), on a face with no row to spare on the computer.
+
+NOT DONE: no picture of the kit, no row, nothing in the pack; no measure of the pill on Banish, the armoury or the lessons; no trial of another number of rows; nothing shown to Brandon.
+
+## KIT 155, ROW O1921: THE CHEST'S TALL NAME RIBBON IS 250 ROWS HIGH FOR 230, SO THE PLATE IS HIGH ENOUGH FOR ITS NAME AT TEXT 100, 125 AND 150; THE PICTURE IS NOT APPROVED (Brandon has not seen it); THE ROW STAYS OPEN FOR WHAT IS NOT THE PLATE'S (written 3:05 AM MT by the clock, Dec 11, 2026); over KIT 154's b01bd1f9, no main merged; THE MAIN IT HOLDS IS 57b00891
+
+WHY: the lead's kt67 (12:06 AM MT), "your pick of the next open row of the kit at the keeper"; my pick, mailed 12:12 AM MT, was O1921 (the chest's name plate too low for its name). No "no" came; built on my pick. A CORRECTION OF THAT MAIL, made to the lead at 1:21 AM MT: its clause "Text 100 and 150 hold" was false.
+
+THE COMMITS, over b01bd1f9:
+- f2fa68edb9bf07099be6f5dc30c72a511510444f, THE RED OF THE ROW, written before any cure: `assets-src/ui-kit/red/KIT 155 row O1921, the chest's name ribbon by the measure of row (w) at Text 100, 125 and 150, 6 of 26, 7 of 22 and 17 of 22 cells do not hold on b01bd1f9, before the cure.txt`.
+- 46035aa1a8384de8494297f652ab84579c7b4310, THE TESTS (tests/world/kit alone): lay_measure.mjs exports TAIL_CLEAR and a cell of row (w) tells how it was held (`by`: room or middle; `over`, `under`), no rule of the measure moved; ui_kit.lay.test.ts gains a plain test of (w)'s plate at Text 100 and 150; ui_kit.lot_O1921.test.ts gains the same at Text 125. Both are red where no browser stands (no skip without a row of tests/tools/skips.list.ts). The two rows stay expected fails that ask what they asked; only their TODAY words are new.
+- 0ff5fe565a074543840c9df2fec3b6b3a272b823, THE CURE: tall/ribbon.json (`high` 250, `band` 98 to 151), bare/bare.json (`field` 44 to 208), the two working pictures, binds.json (the `why` of the two rows), kit.json, faces/faces.json, faces/insets.json, BASE-TABLE.md, RECIPE.md (section KIT 155), proof_taller_ribbon.py and its sheet. OUTSIDE MY FOLDERS: src/ui/part-edges.json, two rows, by the helper's own tests/ui/fit/part-edges.py, no hand in it.
+- 5516cbcea8fb3787c94c775b6219bacf47f54b75, THE PACK, public/assets/ui alone: the two pictures, kit/register.json, pack.json.
+- af7b2966dde4d13d35773f53758b3e7f38a3ab6c, THE RED OF THE TWO NEW PLAIN TESTS on a checkout of 46035aa1 (the ribbon still 230 rows high): MEASURED 1:58:02 to 2:08:42 AM MT, 2 failed, 36 passed, 14 expected fail; the two that fail are the two new tests, each by its list of cells. The file: `assets-src/ui-kit/red/KIT 155 the two plain tests of the plate, 2 failed of 52 on 46035aa1, the tests' commit with the ribbon still 230 rows high.txt`. This run was made after the cure's commit existed, on a tree without it; the file says so.
+
+WHAT THE CURE IS: the working picture section.strip.iron.tall made higher by the kit's own maker (tall/ribbon.py): every px is a px of the kept ribbon moved; nothing generated, painted, stretched or mirrored. The bare ribbon follows by bare/make.py. It grows upward alone; the item's picture over it gives the rows. NO NEW PICTURE WAS GENERATED; no model was called.
+
+THE FILES, each with its sha256:
+- public/assets/ui/kit/section.strip.iron.tall.webp, 1896 x 250, 509,958 B, 0e4773bc06f2539d8d01ee4b787931d8d894d244c90f68e6325f3ac57a603bcf (the same bytes as assets-src/ui-kit/tall/section.strip.iron.tall.webp)
+- public/assets/ui/kit/section.strip.iron.tall.bare.webp, 1896 x 250, 499,024 B, 35acc843e9c8b581907a55173f39b3cd17f78655a1abec34baecafc9538daeaa (the same bytes as assets-src/ui-kit/bare/section.strip.iron.tall.bare.webp)
+- the sheet, 884,498 B, 067f6062fed7b1f7b8af51c9b22bb65a6c396c7e35a15166635e86a4ded26e6e
+
+THE FIGURES OF THE ROW. Before, on b01bd1f9 (the red's file): 6 of 26 cells do not hold at Text 100, 7 of 22 at Text 125, 17 of 22 at Text 150. After, COUNTED by my probe on the working tree with the cure (STATED; the tests below hold the plate's part of it, MEASURED): 2 of 26 (the one-item chest on the iPad 4 rows apart, on the sideways phone 3), 3 of 22 (iPad 3, the two phones 4 and 4), 3 of 22 (the one-item chest on the two phones 5 and 5; the summary's Greatsword on the upright phone 3). Every one that remains is a name with no tail, held by its middle, on a face that is high enough. In every cell asked a tail's room the room holds (on the computer at Text 150 by exactly the 2 rows asked).
+WHY THE REMAINDER IS NOT THE PLATE'S (READ, not cured by me): the composer sets a word on a whole point (G3's src/ui/strip-words.ts) and lifts it by no more than TAIL_LIFT_MOST_PX (the lead's ruling (B), Dec 7, 1:05 PM MT). And row (w) asks the two clear heights "alike within 2" rows, which is the middle within 1 px of the still, while the lead's rule of Dec 6, 1:50 AM MT says "the capitals' and figures' height middle on the face's middle within 2 px", which is 4 rows apart. By the rule's words 0 of 26, 0 of 22 and 2 of 22 would remain (COUNTED from the same probe, STATED). NOT BUILT: a loosening is the lead's to rule (QUESTION below).
+
+THE COST (COUNTED by the probe, STATED): the lit face grows from 48 to 54 rows of the still on the computer at Text 100, from 62 to 70 at Text 150, from 86 to 98 on the upright phone at Text 150; A CORRECTION (written 3:59 AM MT, Dec 11, 2026; mailed to the lead after the hand-in): the greatest growth is 14 rows, not 12, on the upright phone at Text 100, from 108 to 122 ("Gilded Spurs name", the probe's two records); the hand-in mail's "6 to 12 rows" was short of it; the item's picture over the ribbon gives about as many rows. In memory: both ribbons are held in a ride, BASE-TABLE.md's base 134 files, 61,062,764 B to 134 files, 61,366,124 B (MEASURED by ui_kit.base_table.mjs: 303,360 B more).
+
+MEASURED ALONE on exactly af7b2966 (2:09:35 AM to 3:04:23 AM MT; nothing beside it on this seat, I only polled):
+- npx tsc --noEmit: exit 0.
+- assets-src/ui-kit/join/checks.sh: 42 lines exit 0, one exit 1 (picture-memory --check, "picture-ledger: FAIL": the keeper's table, made anew at the join; its rows of the two ribbons hold 1896 x 230).
+- vitest of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts: 71 files passed; 478 passed, 18 expected fail, 0 failed, 0 skipped; 1,069.72 s.
+- vitest of tests/ui whole: 369 files, 368 passed, 1 skipped (tests/ui/boxed-plates.test.ts, as on the trial before); 3,735 passed, 8 expected fail, 6 skipped, 0 failed; 1,654.98 s.
+- vitest of tests/doorways: 27 files, 23 passed, 4 failed; 189 passed, 4 failed. The four are KIT 154's four, word for word: one-window.test.ts l.214 "expected 391 to be 404"; picture-forecast.test.ts l.294 and picture-memory.test.ts l.47 "pipeline/PICTURE-MEMORY.tsv is current ..."; rights.test.ts l.22 "411 files ship: expected [ ...(3) ] to deeply equal []" (the three files of bar.bestlord.track; no file of KIT 155 among them).
+- npm run build: exit 0.
+- npm run marks: exit 1, its last line: "marks: FAIL  1238 pictures read of this tree (1202 named by a row of ASSETS.md, 36 with no row); 1 typeface named by a row; 1 licence text beside a font held by sha256; 1048 with a block, 190 with none, 0 not read; the refused model: `seedream_5` (ByteDance (BytePlus Pte. Ltd.)); 414 files under public/assets/, 0 pictures that ship from elsewhere, 414 traced to marked originals or to code; 1 fault; record: out/work/marks/marks.json". The one fault is KIT 152's; KIT 155 adds none.
+- git status after the run: clean.
+A TRIAL BEFORE IT, not a measured run of a sha (the working tree with the cure, before the tests' edits; light editing beside it): tests/ui whole, 12:49:28 to 1:17:42 AM MT, 368 files passed, 1 skipped; 3,734 passed, 8 expected fail, 7 skipped. One test that skipped there ran and passed in the measured run; which one: UNKNOWN, not looked for.
+NOT RUN: the whole npm test; tests/app; tests/lands; tests/sim; any ride; a ride's hash (NOT MEASURED: the chest's lay moves by the ribbon's height, so a ride that hashes a painted chest would move; I know of no such hash and did not look). src/data/MANIFEST.json does not move (it names nothing of assets/ui).
+
+THE SHEET (made by a script that proves the two states differ before it writes): `assets-src/ui-kit/proof/Dusk Knight - the chest's name ribbon as it stands beside the same ribbon made higher, the computer at Text 100, 125 and 150, 100 and 300 percent, not approved, KIT 155, main 57b00891 - 2484x2782.webp`, by proof_taller_ribbon.py. MEASURED by the script: the two stills differ in every cut (Text 100: the cards 67,955 px, the name 23,496 px; Text 125: 103,428 and 32,115; Text 150: 117,798 and 37,891). SEEN by me: at Text 150 the tail of "Gilded Spurs" stands on the face with the higher ribbon and under its foot without; the higher ribbon shows no seam I could find at 300 percent (my probe of the field between the studs: no step greater than the kept ribbon's own, STATED).
+
+LANDS WITH: the keeper's pipeline/PICTURE-MEMORY.tsv made anew (the two ribbons 1896 x 250). Files outside my folders: src/ui/part-edges.json (by its helper) and this report.
+
+NOT DONE: the remainder of the row (the composer's whole point and the row's own measure, above); no row of ASSETS.md (the lead's pen: the two pictures are the kept ribbon's px, their rows stand); nothing shown to Brandon.
+
+QUESTION to the lead, with my pick: turn row (w)'s clause for a name with no tail to the rule's own words, the middle within 2 px (4 rows apart for 2)? MY PICK: YES. It is a loosening of a test, so it is not built before his yes. What then remains on the two phones at Text 150 is the composer's (one line for kit/REQUESTS.md, his to write).
+
+
+## KIT 154, THE SHAPE OF A TILE'S WELL WITH ITS SLANTED CORNERS: `well_mask` ON `well.art`, `well.art.chosen`, `well.art.locked`; A WORKING LOOK BY THE LEAD'S RULING, NOT APPROVED; NO PICTURE MOVED (written 11:56 PM MT by the clock, Dec 10, 2026); over KIT 153's de9dc247; THE MAIN IT HOLDS IS 57b00891
+
+ORDERED by the lead, 10:57 PM MT (kt66 (2)): "RULED ..., A WORKING PICK: B. ... YOURS: the row of the tiles well shape with its slanted corners (well.art, well.art.chosen, well.art.locked), failing test first, no picture moved; name the head to the second screens helper, whose lay it is ... A stays unbuilt."
+
+THE COMMITS, over de9dc247:
+- b1d14728a01081cf6ef10369e18e0137a81fa12d, THE RED: tests/world/kit/ui_kit.tile_wells.test.ts (5 tests, each with a named limit of 60,000 ms). MEASURED before the cure: 5 failed of 5, each for its own reason ("well.art: the row names no shape of its well (`well_mask`): expected 'undefined' to be 'string'"). The output, written before the cure was made: `assets-src/ui-kit/red/KIT 154 the three tiles name no shape of their well, 5 failed of 5, before the cure.txt`.
+- 99beb1b59990baafc300bfd4ac1b6d4088d19b57, THE CURE: wells/make.py (THE THREE TILES), three masks and their rows of wells.json; rims/make.py (a tile has neither rim nor narrow shape, rims.json `none` says why); words in pipeline/art/ui_kit.mjs; two lines of tests/world/kit/ui_kit.wells.test.ts; lossless/ and BASE-TABLE.md made anew by their makers; RECIPE.md; proof_kit154.py and its sheet.
+- deb53896036465198331a49acdf37f1f404781b8, THE PACK, public/assets/ui alone: the three shapes, register.json (three lines), pack.json.
+
+THE PICK INSIDE THE ORDER (mine; RECIPE.md says it whole): the shape is the row's own `well` box less four STRAIGHT corners, each by the slant of the tile's own outline, set as far in as the record's measure reads floor. Not the measure's own edge: SEEN on my probe, that edge steps in and out by a px or two at well.art.locked's upper left, and its nearest px to the tile's outside was 8.49 px there against the 9 the red test asks (STATED, a probe); the straight shape stands 7.81, 11.0 and 10.63 px off on the three (STATED, the same probe) and the test of the bound passes (MEASURED). The red test was not touched after the red.
+
+THE FILES, each with its sha256:
+- public/assets/ui/kit/well.art.well.png, 2,256 B, e9df1aa0415ba0b9c10f48e104116a8388101c2c4d3f7bba99081139ac09dda1 (the same bytes as assets-src/ui-kit/wells/well.art.well.png)
+- public/assets/ui/kit/well.art.chosen.well.webp, 226 B, 8a3dc11d4a3cdc8a20b6620386fb9fdec39991e7a2bb563118fdabd8528b27ab (of assets-src/ui-kit/wells/well.art.chosen.well.png, 75497e1710e07ad5e68a2d6430f7973e213c13083847f2642ad8c759893c55ac)
+- public/assets/ui/kit/well.art.locked.well.webp, 228 B, 9c72c8501b051a411b676cc427677a7e4692e192175218b6162c0780615a166a (of assets-src/ui-kit/wells/well.art.locked.well.png, b81bef55ecec41fd26ecab9395362563aff1359e851f2ce6125ed3117799bcb7)
+- the sheet, 624,743 B, d6e6bc78519e8b773292d2001660be4765dcfafe07097fb6dbb29ed2b6021a78
+
+NO PICTURE MOVED (MEASURED by git: `git diff --name-status de9dc247 deb53896` names no picture of public/ but the three new shapes): well.art.png 686a369c..., well.art.chosen.webp bf0bab28..., well.art.locked.webp 31b4ce83... stand as they stood. register.json differs by three lines, the three `well_mask`. No file of src/ moved; src/ui/part-edges.json was made by its helper and came out as carried. src/data/MANIFEST.json does not move. A ride's hash: NOT MEASURED; READ: the painter asks a shape only for a child with `well: true` or an amount, and my scan of the carried layouts found none under the three tiles (STATED, my probe).
+
+MEASURED ALONE on exactly deb53896 (11:27:54 PM to 11:56:02 PM MT; nothing beside it on this seat, I only polled; a mail of the second screens helper came in and was left unanswered until the run ended):
+- npx tsc --noEmit: exit 0.
+- assets-src/ui-kit/join/checks.sh: 42 lines exit 0, one exit 1 (picture-memory --check, "picture-ledger: FAIL": the keeper's table, made anew at the join).
+- vitest of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts: 71 files passed; 476 passed, 18 expected fail, 0 failed, 0 skipped; 1,048 s.
+- vitest of the eleven files of tests/ui that read `well_mask` (fill-whole-px, bar-well-kept, paint-ink, paint-well, paint-hold-ride, paint-rims, paint-window, paint-over, kit-two-parts, lay-units, paint-hold): 11 files, 153 passed, 0 failed.
+- vitest of tests/doorways and tests/ui/fit: 29 files, 25 passed, 4 failed; 240 passed, 4 failed. The four are the four of KIT 152's run, word for word but for two counts: one-window.test.ts l.214 "expected 391 to be 404" (was 401: three more pictures); picture-forecast.test.ts l.294 and picture-memory.test.ts l.47 "pipeline/PICTURE-MEMORY.tsv is current ..."; rights.test.ts l.22 "411 files ship: expected [ ...(3) ] to deeply equal []", the three files of bar.bestlord.track whose original has no row in ASSETS.md (KIT 152; no file of KIT 154 among them). The first three are the keeper's table, the fourth the lead's row (kt66 (4)).
+- npm run build: exit 0.
+- npm run marks: exit 1, its last line: "marks: FAIL  1238 pictures read of this tree (1202 named by a row of ASSETS.md, 36 with no row); ... 414 files under public/assets/, 0 pictures that ship from elsewhere, 414 traced to marked originals or to code; 1 fault; record: out/work/marks/marks.json". The one fault is KIT 152's bar.bestlord.track original with no row of ASSETS.md; KIT 154 adds none.
+NOT RUN: the whole npm test; tests/ui but the eleven files and fit; tests/app; tests/lands; any ride; a browser. The shape laid by the game's painter on a tile: NOT MEASURED, no binder lays it on this tree.
+
+THE SHEET (made by a script that proves the two states differ before it writes): `assets-src/ui-kit/proof/Dusk Knight - kit the shape of a tile's well with its slanted corners, a portrait shown to the well's box and inside the shape, the three tiles - 2060x1357.png`, by proof_kit154.py. SEEN by me: shown to the box the portrait lies over the rim at the corners; inside the shape it ends on the floor. MEASURED by the script:
+- well.art at 290 x 278 with portrait.knight: BOX and SHAPE differ in 1,285 px, 391 of them in the four corners shown close and the rest along the shape's edge where the scaled shape is neither whole nor clear, none where it is whole; SHAPE leaves the tile's own px wherever the shape is clear; 0 px of the shown picture on a px the tile paints by less than half
+- well.art.chosen at 290 x 278 with portrait.mount_aurochs: BOX and SHAPE differ in 819 px, 312 of them in the four corners shown close and the rest along the shape's edge where the scaled shape is neither whole nor clear, none where it is whole; SHAPE leaves the tile's own px wherever the shape is clear; 0 px of the shown picture on a px the tile paints by less than half
+- well.art.locked at 290 x 278 with portrait.mount_destrier: BOX and SHAPE differ in 937 px, 390 of them in the four corners shown close and the rest along the shape's edge where the scaled shape is neither whole nor clear, none where it is whole; SHAPE leaves the tile's own px wherever the shape is clear; 0 px of the shown picture on a px the tile paints by less than half
+
+THE COST, FOR THE LEAD'S CUT (my pick: built as ordered): each shape decodes to 1,218,240 B. `well.art`'s hold is `run`, so its shape is held in a ride: BASE-TABLE.md's base 133 files, 59,844,524 B to 134 files, 61,062,764 B (MEASURED by ui_kit.base_table.mjs). The other two hold `menus`.
+
+LANDS WITH: the keeper's pipeline/PICTURE-MEMORY.tsv made anew (three more pictures). Files outside my folders: this report alone.
+
+NOT DONE: A (unbuilt, as ruled); the lay (the second screens helper's and the composer's); shapes for `well.art.field*` and `well.art.chosen.lock` (not asked).
+
+
+## KIT 153, THE HEAD PORTRAITS' STRAIGHT CUT ON THE LOADOUT'S TILES: ONE SHEET FOR BRANDON, A PROPOSAL; NO ROW OF THE KIT, NO PICTURE OF THE KIT AND NOTHING IN THE PACK CHANGED (written 10:49 PM MT by the clock, Dec 10, 2026); over KIT 152's 01f99268; THE MAIN IT HOLDS IS 57b00891
+
+WHY: the second screens helper's mail of 10:21 PM MT with a still of his head 257d68fc (not on main, not handed in to me): on the Loadout's Mount tiles each `portrait.<id>` "ends in a straight upright cut at the picture's left edge, some px inside the tile's well". SEEN on his still by me. A fault a player would meet on the Loadout once that head lands; told to the lead at 10:45 PM MT with my pick (a sheet first).
+
+WHAT THE FAULT IS (READ, not measured in the game): portraits/make.py cuts a square of the body round the head; where the body goes on past the square the square's side is opaque (the share of opaque px on the left side of the ten: 0.67 to 1.00, my own probe of this evening, STATED). The carried file lays the picture's box INSIDE the tile's well (src/ui/layouts/loadout/focus_ride_out_computer.json: the tile 96.5 x 92.5, its picture 80.5 x 76.5 at 8, 8), so the square's side stands in the well with the well's brown beside it.
+
+THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - kit the head portraits on the Loadout's tiles, the straight cut of today and two ways to be rid of it, a proposal - 1586x3427.webp` (865,906 B, sha256 e559eb4861b2b6f2e2c40f4423217f0c8d38296b9cc92c1378af1ede975f1f57; WebP because the PNG passed 2 MB), by `assets-src/ui-kit/proof_portrait_edge.py` (new). The ten tiles of the carried file, three ways, and a close cut of the Destrier's left side:
+- TODAY: the portrait whole in the picture's box of the carried file.
+- A, THE KIT'S: the same box; the portrait's outer tenth fades to clear on its four sides. The tenth is portraits.json `outer`, the share the maker already keeps free of the head, so no px of a head is touched. It would be one rule of portraits/make.py; the painted px of ten working pictures move and the pack is made again.
+- B, THE BINDER'S OR THE COMPOSER'S: the portrait as it is, laid to cover the tile's well (the row's `well`), under the tile's rim. No picture moves.
+
+A FINDING OF THE FIRST TAKE OF THE SHEET (SEEN, thrown away, not committed): laid to the well's box alone, B's picture lies over the rim at the four corners, because the box is square and the tile's corners are cut aslant. B needs the picture cut to the well's SHAPE; the kit holds no such picture of a tile (the tracks have `well_mask`). On the sheet the shape is the sheet's own stand-in (the tile's outline drawn in by the well's bounds), said on the sheet. If B is ruled, the shape of the three tiles (well.art, well.art.chosen, well.art.locked) is a row of the kit to build, on the lead's word.
+
+MEASURED by the script before it wrote (it writes no sheet where a way is equal to TODAY), px of a tile that differ from TODAY:
+- knight: A differs from TODAY in 5,740 px, B in 28,694 px
+- mount_destrier: A differs from TODAY in 8,585 px, B in 54,682 px
+- mount_giant_boar: A differs from TODAY in 9,853 px, B in 50,527 px
+- mount_war_wolf: A differs from TODAY in 9,511 px, B in 45,419 px
+- mount_aurochs: A differs from TODAY in 8,217 px, B in 48,436 px
+- mount_sabre_cat: A differs from TODAY in 8,685 px, B in 45,311 px
+- mount_war_bear: A differs from TODAY in 5,332 px, B in 36,615 px
+- mount_wingless_drake: A differs from TODAY in 5,258 px, B in 33,866 px
+- mount_ninth: A differs from TODAY in 2,993 px, B in 22,728 px
+- mount_gryphon: A differs from TODAY in 10,873 px, B in 52,861 px
+
+LAID BY THE SHEET, NOT BY THE GAME'S PAINTER: the binder that lays the portraits is not on this tree. The tick and the padlocks are left out. NOT MEASURED: either way in the game; the other windows; the Stable and Buy Confirm (his next head names the portraits there).
+
+NOT RUN for this commit: no test, no tsc, no build (a script and a picture under assets-src/ui-kit/, the report; no code of the game, no test, no row, no pack). `node pipeline/art/ui_kit.mjs --check`: whole, 265 parts, 270 files (after the commit, see the hand-in).
+
+MY PICK: B where the tile is the kit's plate (the heads read larger and the tile reads as a frame), if the lead gives the shape's row to me and the lay to G2 or G3; A if no one's lay may move tonight, since A is the kit's alone. Nothing of either is built before Brandon's word.
+
+
+## KIT 152, THE TRACK OF THE BEST LORD'S BAR (O2012): ONE ROW OF THE KIT, THE RECORD'S OWN PICTURE CARRIED, NOTHING GENERATED; BUILT ON MY PICK OF 9:47 PM MT, THE LEAD'S WORD NOT YET READ (written 10:44 PM MT by the clock, Dec 10, 2026); head c925eaa73c243529a58046f726e0889b5b0ba317 and its child with this block; THE MAIN IT HOLDS IS 57b00891
+
+WHAT IT HOLDS, a commit a line (over KIT 150's 973718c3):
+- aec8162d, the red: tests/world/kit/ui_kit.bestlord.test.ts, 4 failed of 4; its output: `assets-src/ui-kit/red/KIT 152 the register holds no row of the best lord's track, 4 failed of 4, before the cure.txt`.
+- b5f025d8, the cure: one line of `AWAITED` in pipeline/art/ui_kit.mjs and the kit's makers by their rules (take, wells, narrow, rims, lossless, base table, owed icons), src/ui/part-edges.json by its helper, RECIPE.md, the sheet and its script.
+- c925eaa7, the pack, public/assets/ui alone: 265 parts on 265 pictures, 270 files, 29,629,829 B; three pictures more.
+- this child: one line of RECIPE.md (the words `tools/marks.mjs` reads for a file with no block) and this block.
+
+THE ROW, for the second screens helper: `bar.bestlord.track`, a plate, `kit/bar.bestlord.track.webp`, 2048 x 95, caps [66, 51], run 1931, well [26, 16, 25, 17], `rim`, `well_under`, `under` 1, "not judged", awaited by land_view, hold `menus`. The record's row holds no `way`: my mail of 9:47 PM said "way 3" of it and that was WRONG; it is carried as the record holds it.
+
+THE FILES THAT SHIP, each with its sha256:
+- public/assets/ui/kit/bar.bestlord.track.webp, 93,184 B, `108ed1c71fa7ed68c8a3e8ade0428ae5c3cfdfe24e50cb0b1db06c7123a8fef0`
+- public/assets/ui/kit/bar.bestlord.track.rim.webp, 48,970 B, `3c87fcf93c67400a7381df8831f0c359acded27b1ec64721000c41ed2361205a`
+- public/assets/ui/kit/bar.bestlord.track.well.under.webp, 124 B, `229abcd21691d02c254d65ad14f4e5b46d3c5563f9cb99fc8fee0ff0e53d0a38`
+- their one original: assets-src/ui-kit/original/redraw/bar.bestlord.track.track.png, 2076 x 95, `54d0a19bda05f5b7124e9210fbac3b12abe619ab21bbcf8706490e546dbdc069`, a byte copy of references/kit/parts/redraw/bar.bestlord.track.track.png; no content credentials (a PNG with no `caBX` chunk, MEASURED).
+
+MEASURED ON EXACTLY c925eaa7, ALONE, 10:14:14 TO 10:40:26 PM MT (nothing beside it on the seat: I polled and did nothing else; two mails came during it, and I answered neither and opened no file for them before its end; outputs in /tmp/k152b):
+- tsc: exit 0.
+- assets-src/ui-kit/join/checks.sh: every maker's --check whole BUT ONE, "picture-memory --check :: picture-ledger: FAIL" (pipeline/PICTURE-MEMORY.tsv is not current: its keeper's, not touched).
+- `npx vitest run tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts tests/data/assets-rows.test.ts tests/tools/skips.test.ts`: exit 0: 70 files passed, 471 passed, 18 expected fail, 0 failed, 1027.40 s.
+- `npx vitest run tests/doorways tests/ui/fit`: exit 1: 4 failed, 25 passed (29 files); 4 failed, 240 passed. THE FOUR, WORD FOR WORD, none in my folders:
+  - tests/doorways/picture-memory.test.ts l.47: "pipeline/PICTURE-MEMORY.tsv is current (node src/app/doorways/picture-memory.mjs makes it)".
+  - tests/doorways/picture-forecast.test.ts l.294: the same file not current.
+  - tests/doorways/one-window.test.ts l.214: "expected 391 to be 401".
+  - tests/doorways/rights.test.ts l.22: "408 files ship: expected [ ...(3) ] to deeply equal []": the three pictures above, "its original assets-src/ui-kit/original/redraw/bar.bestlord.track.track.png has no row in ASSETS.md".
+  The first three turn when the keeper makes the table anew; the fourth when the row of ASSETS.md is written (the lead's pen). NOT MEASURED: that they then turn; I made neither file.
+- npm run build: exit 0.
+- npm run marks: exit 1, 2 faults, both of the one original: "carries no block and no line says why" and "has no row in the table Pictures of ASSETS.md". The first is CURED in this child (one line of RECIPE.md that names the file and says "no content credentials"); marks run again on that tree after the run's end (not alone: I opened one picture of a mail beside it; no test, no build): exit 1, 1 fault, its last line begins "marks: FAIL  1238 pictures read of this tree (1202 named by a row of ASSETS.md, 36 with no row)" and ends "1 fault". The one left is the row of ASSETS.md.
+- git status after the run: empty.
+NOT RUN: the whole npm test; a fresh clone; on the child itself only marks.
+
+A ROW OFFERED FOR ASSETS.md, THE LEAD'S PEN, not written by me: "The interface kit of KIT 152 (row O2012; asked by the second screens helper, Dec 10, 2026, 8:38 PM MT). One part more, a byte copy of the planning record's cut by its own name: `assets-src/ui-kit/original/redraw/bar.bestlord.track.track.png` (`bar.bestlord.track`, of `references/kit/parts/redraw/`, sha256 `54d0a19bda05f5b7124e9210fbac3b12abe619ab21bbcf8706490e546dbdc069`); it ships narrowed to 2048 px as `kit/bar.bestlord.track.webp` with its rim and the shape of its well, made by code" and the cells of the row of KIT 6 rev 4 (l.290) for the rest: no take of this build; tool and model UNKNOWN, STATED by the planning record; MEASURED no content credentials; Dec 10, 2026 (copied); kit_builder (Q8).
+
+LANDS WITH: the keeper's `pipeline/PICTURE-MEMORY.tsv` made anew and the row of ASSETS.md. OUTSIDE MY FOLDERS: src/ui/part-edges.json (by `python3 tests/ui/fit/part-edges.py`, one row more) and this file. src/data/MANIFEST.json and the rides' hashes do not move.
+
+THE PICTURE BRANDON MUST SEE: `assets-src/ui-kit/proof/Dusk Knight - kit the track of the best lord's bar carried from the record, whole, as it ships, its two ends, and at the Land view's box under the boss's track that stands in today - 2148x1360.png`. MEASURED by its script before it wrote: the two bars of its last part differ in 130,627 px. They are laid by the sheet, NOT by the game's painter.
+
+NOT BUILT: the diamond mark at the thirds (no row of the record). The binder's line that reads the row (the second screens helper's).
+
+THE PORTRAITS' HARD LEFT EDGE, SEEN NOW on the second screens helper's still (his mail of 10:21 PM MT; the Loadout's Mount tiles on his head 257d68fc): each head is laid whole in a box smaller than the tile's well, and where the body leaves the square it ends in a straight upright cut with the well's brown left of it; the lance is cut on the same line. A FAULT A PLAYER WOULD SEE on the Loadout once that head lands. NOT CURED. Two ways: the picture laid to the well's own edge under the rim (the binder's or the composer's), or a soft edge on the sides the body leaves (the kit's maker, painted px move). A sheet of the second is mine to make for Brandon; no row and no pack before his word.
+
+
+## KIT 151, THE FIFTH ROUND'S RED AT THE KIT'S HEAD (kt62 TO kt65): THE LINE AT SIGHT, THE TESTS COMMIT FOR THE RESUME CARD (A, HANDED TO THE LANDING BUILDER), THE SEVEN ROWS OUT OF THE PACK AS A HEDGE (B, BUILT AND HELD), AND THE TWO ASKS OF THE SECOND SCREENS HELPER (written 9:48 PM MT by the clock, Dec 10, 2026)
+
+THE RED (the lead's kt62, 9:01 PM MT): the round's join aab567c12d10895effef722df300c27f1e3c8214, which holds my KIT 144 head 8d5ac29f, is red at tests/ui/menu-pictures-fill.test.ts l.200 (the row picture.LA3's `awaited_by` lacks mount_won) and at tests/ui/resume-card-land-bound.test.ts l.146.
+
+MY LINE AT SIGHT (9:07 PM MT, to the lead and the landing builder), READ on aab567c1 by the contents path: the rows are right. picture.LA2 to picture.LA8 are the Resume card's pictures, made at the card's size (KIT 134, O2616), awaited by the card's screens alone. src/ui/menu-pictures.ts `rowAddress` falls from the menus' pack to the kit, so the ground of Mount won, a box of the whole window, was told the card's small picture. l.146 is the same root the other way: that test read the menus' pack alone and called a land the kit holds lacking.
+
+THE RULINGS: kt63 (9:10 PM): l.200 a true fault of the page, cured by the app builder (f762e659a7a4fa8fbb304ca478d1acfdf7e3a246, the ground of Mount won reads the menus' pack alone); `awaited_by` does not move; l.146 by a tests-alone commit of mine with the yes of the file's owner, floor reader 7 (his yes, 9:08 PM MT, with three asks). kt64 (9:21 PM): my fallback built as a hedge and HELD. kt65 (9:41 PM): A owed at once; B stays held.
+
+A, THE TESTS COMMIT: ee3457951cfbbc7999bb95f8b30acc3dc1a128af, ONE child of aab567c1, branch agent/world-kit-card-test, one file, tests/ui/resume-card-land-bound.test.ts. Handed to the landing builder direct, 9:45 PM MT.
+- `landAddress` asks the page's own rule, imported (`menuPicture`, the exported face of `rowAddress`, which is not exported), of the card's picture as the binder names it for a ride on that land. No second copy of the rule.
+- `PACK` and `packTold` know the addresses that rule answers, so case 1 holds all eight lands and the ride's list is held to name none of them.
+- Case 2 keeps its NOT MEASURED line by name. No assertion of cases 1, 3 or 4 is loosened; 3 and 4 ride LA1 as before.
+- RED FIRST, on aab567c1: 1 failed of 5, "cannot_save_saved_not_approved_computer.json, a ride on LA2: expected { ...(3) } to be undefined" at l.146. The output is kept: `assets-src/ui-kit/red/KIT 151 the Resume card's land test reads the menus' pack alone where the page reads the kit too, 1 failed of 5 on aab567c1, before the cure.txt`.
+- MEASURED on ee345795: the file 5 of 5 (case 1: 31 files for each of LA1 to LA8); tsc 0; `node tools/skips.mjs --check` PASS; tests/ui/menu-pictures-laid 5 of 5; tests/lands/look/resume-card-land-picture 5 of 5. On it alone tests/ui/menu-pictures-fill is 1 failed of 8 at l.200: the app builder's cure is not under it.
+- MEASURED on a local merge of ee345795 and f762e659 (02e2b035, not pushed; the join is the landing builder's): no conflict; resume-card-land-bound 5 of 5, menu-pictures-fill 8 of 8, mount-won-land-picture 12 of 12, tests/world/kit/ui_kit.lands 5 of 5; tsc 0.
+- NOT RUN: build; marks; the rest of npm test. NOT MEASURED: case 2 with a land lacking (none lacks on this tree).
+- READ BY ITS OWNER (floor reader 7, 9:48 PM MT): YES to ee345795 by the contents path, his three asks met; NOT RUN by him. ONE THING HE NAMES AS LOST, NOT HELD BY A: the expected address of a land is now the page's own answer, so a register that named another land's file under a land's row would pass that test. His two lines for it (the addresses of HELD are as many as HELD; the row of each is the land's own) are NOT BUILT: A is handed in and is not touched; MY PICK, a child of tests alone after the round lands.
+
+B, THE HEDGE, BUILT AND HELD, HANDED TO NO ONE: 6cd163ceee942f05121a4e7f0972383bec7381af, ONE child of aab567c1, branch agent/world-kit-seven-wait. It is laid only on the lead's word.
+- What it does: the one line of `LAID_BY_CODE` for picture.LA2 to picture.LA8 leaves pipeline/art/ui_kit.mjs; the binds, the rows of kit.json, the takes and the copies stay in assets-src/ui-kit/lands/. The pack is made anew by the script: 257 parts on 255 pictures, 260 files (264 parts and 267 files before); the seven `public/assets/ui/kit/picture.land<2..8>.webp` and their rows are gone. tests/world/kit/ui_kit.lands.test.ts holds the wait; tests/world/kit/ui_kit.test.ts traces a bound land with no row to its take and no further; src/ui/part-edges.json by its helper (235 parts); BASE-TABLE.md and owed/ICONS-OWED.md by their makers.
+- MEASURED on its tree: menu-pictures-fill 8 of 8 and resume-card-land-bound 5 of 5 AS THEY STAND; mount-won-land-picture 12, menu-pictures-laid 5, menu-pictures 7; tsc 0; skips --check PASS; assets-src/ui-kit/join/checks.sh whole after the two made files.
+- MEASURED before the fix of ui_kit.test.ts, 122 files that read the register (tests/world/kit but the lay test and stills_alone, tests/doorways, tests/ui/fit, tests/ui/kit-register and the readers of register.json), 9:36 to 9:39 PM MT: 4 failed, 118 passed. One was ui_kit.test.ts, cured in the commit. THREE are of tests/doorways (picture-memory.test.ts l.47, picture-forecast.test.ts l.294, one-window.test.ts l.217, "expected 415 to be 408"): pipeline/PICTURE-MEMORY.tsv is not current once seven pictures leave. That file is its keeper's and is NOT in my commit. With the file made on my seat by `node src/app/doorways/picture-memory.mjs` and not committed, tests/doorways with ui_kit.test and the lands' test is 33 files, 262 passed, 1 expected fail. SO B LANDS ONLY WITH THE KEEPER'S TABLE MADE ANEW.
+- NOT RUN on B: ui_kit.lay.test.ts, ui_kit.stills_alone.test.ts, build, marks, the whole npm test. The 122 files were NOT run again on exactly the committed sha: a second run, begun 9:41:45 PM, was stopped by me at 9:42:23 PM for kt65 and is thrown away.
+
+THE TWO ASKS OF THE SECOND SCREENS HELPER (to the lead in one mail, 9:47 PM MT, each with my pick):
+- O1501, a row `picture.knight` for the Loadout's plinth. MY PICK: no row of the kit, nothing built. On aab567c1 the menus' pack holds that name (public/assets/pictures/pack.json, knight.webp, 710 by 501, not approved), src/ui/menu-pictures.ts tells the plinth that row, and tests/ui/menu-pictures.test.ts l.148 asks that the address lies in the pack's folder. A kit row of the same name would be read by nothing.
+- O2012, `bar.bestlord.track`. MY PICK: one row of the kit of `bar.boss.track`'s sort from the kept redraw in the tree (references/kit/parts/redraw/bar.bestlord.track.track.png, 2076 by 95, sha256 54d0a19bda05f5b7124e9210fbac3b12abe619ab21bbcf8706490e546dbdc069, MEASURED), no new take, the pack in a commit of its own. NOT BUILT YET.
+- SEEN BY HIM, MINE TO WEIGH: a hard edge at the left of each head portrait on the Loadout's tiles in his head 257d68fc (not on main). MEASURED on the ten pieces of assets-src/ui-kit/portraits/: the body crosses the left edge of the square on 67 to 100 in 100 of its height. NOT LOOKED AT by me on a still; nothing made.
+
+
+## KIT 150, FLOOR READER 2'S LOT OF THREE JOINED UNDER THE KIT'S LINE (O1922 MET, O1921 OPEN, THE REST OF O1794), TWO OF ITS ROWS JUDGED BY RULE 24, AND THE STILLS TOOL MADE TO WAIT ITS TURN (written 9:48 PM MT by the clock, Dec 10, 2026); the head of the code is 1dfd91c18e53346541db8faefd110501f245f26d, over KIT 149's 7e9ae8a4; THE MAIN IT HOLDS IS 57b00891, NOT caf5e0f3
+
+WHAT IT HOLDS, a commit a line:
+- 427c2dc6: the merge of floor reader 2's one head 6ec2ea64a5e93ab52988e97f4939707f03e05a3f: three test files of tests/world/kit (ui_kit.lot_O1921, ui_kit.lot_O1922, ui_kit.lot_O1794), tests alone, measured on the painted still.
+- 4cbc29e6: my ruling on two of its rows and eight rows of tests/tools/skips.list.ts for the three files.
+- 1dfd91c1: the stills tool waits its turn (tests/world/kit/stills_turn.mjs, wired into stills.mjs; ui_kit.stills_turn.test.ts).
+
+THE LOT, THE READER'S FIGURES (his, STATED until my run below held them): O1922, the name of a boss on one line in every carried moment, the four windows, Text 100 and the largest: 4 of 4, MET. O1921 at Text 125: 3 passed and 1 expected fail, 7 of 22 cells not holding, OPEN. O1794: its parts, as its file names them.
+
+MY RULING BY RULE 24 (the questions lie inside my piece):
+- C12 and "the lesson plate" are MET by the lead's own words, "the middle within 2 px": `HALVES = 2`, the measure is |T - B| / 2. PROVED TO BITE: with HALVES = 1 the file fails twice (`/tmp/k146/lot1794_halves1.txt`, a scratch file, not committed). The lay test's own stricter bound, |T - B| at most 2, is not changed.
+- C24 stays OPEN: on the computer the Level Up's "Skip" stands 1 row clear. That is a screen of the first ten minutes; said to the lead.
+- The reader's probe of the sideways phone (left 37, right 41) is STATED and makes no row.
+
+THE RED OF THE FIRST WHOLE RUN, on 4cbc29e6, 8:20 to 8:51 PM MT: the lay test's stills tool "ended with 1". Eight runs of the stills tool stood at one time on a seat of 4 cores and 7,957 MB (load 50, memory full): the lot's three files draw beside the lay test. The output is kept: `assets-src/ui-kit/red/KIT 150 the stills tool dies in the lay test where the lot's three files draw beside it on one seat, before the cure.txt`.
+
+THE CURE (1dfd91c1): tests/world/kit/stills_turn.mjs, `TURNS = 2`, the turns kept under out/work/stills-turn; stills.mjs takes its turn before it serves and gives it back at its end. tests/world/kit/ui_kit.stills_turn.test.ts, 4 tests, proved to bite twice. The five drawing files name `DRAWS_MS` / `RIDES_MS` of 2,400,000, since a run may now wait for its turn. SEEN: three runs at one time hold two browsers.
+
+MEASURED ON EXACTLY 1dfd91c1, 8:58:19 TO 9:24:21 PM MT (outputs in /tmp/k151b):
+- tsc: exit 0 (8:58:32).
+- assets-src/ui-kit/join/checks.sh: exit 0 (9:03:49).
+- `npx vitest run tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts tests/data/assets-rows.test.ts tests/tools/skips.test.ts`: exit 0 (9:21:05): 69 files passed, 467 passed, 18 expected fail, 0 failed, 1034.34 s. The long ones: the lay test 1033 s, O1922 422 s, O1794 297 s, O1921 162 s, stills_alone 135 s.
+- npm run build: exit 0 (9:21:23).
+- npm run marks: exit 0 (9:24:21); its last line begins "marks: PASS  1237 pictures read of this tree (1202 named by a row of ASSETS.md, 35 with no row)".
+- git status after: empty.
+BESIDE THE RUN, said as it was: no test and no build, but light reads (sed, rg, git log, the contents path) and the mails of kt62 and kt63 were done on the seat while it ran. If that is not "alone" by your rule, the run is yours to throw away and I run it again.
+NOT RUN: the whole npm test; the trial in a fresh clone.
+
+OUTSIDE MY FOLDERS: tests/tools/skips.list.ts (eight rows; the tools builder was told at 8:16 PM MT and had not answered when this was written) and this file. src/data/MANIFEST.json and the rides' hashes do not move.
+
+NOT JOINED, NAMED: the reader's second head e8bc695f574bdb6a2395258acb46ef026cdc9770 (O1982, over main caf5e0f3). The row is already held by tests/world/kit/ui_kit.lock.test.ts on my line (KIT 148); his head stays his.
+
+
+## KIT 149, O1487 (THE HOLD OF THE SIX ELEMENT MARKS): THE KIT'S HALF IS MET ON MAIN 57b00891 SINCE KIT 64; THE BINDER'S HALF IS NOT BUILT AND IS NOT MINE; WORDS ALONE (written 7:38 PM MT by the clock, Dec 10, 2026); a child of KIT 148's 93b6109e1042070edf50468da0f51744e049cb0f, this file alone; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, NOT caf5e0f3
+
+THE ROW, in the second screens helper's words as the keeper holds them: "The six rows `icon.element.<line>` of the kit's register are of hold `menus` (asked_by `stable`); Victory and Defeat are drawn at the time `over` ... To show the mark, the kit's builder moves those six rows' hold so that they are held at `over`; the results' binder (src/ui/binders/results.ts) then shows the mark in the picture's place of the line's row. Judged with the screens' unit of Phase 4." KIT 147 called it "Phase 4's screens unit" and read no further; my record of Dec 5 says "not begun". Both are behind the tree.
+
+THE KIT'S HALF, MET (built as KIT 64, Dec 6, on the lead's row of that day, 7:25 AM MT). MEASURED now:
+- READ in public/assets/ui/kit/register.json AS IT STANDS ON MAIN 57b00891 (`git show`): the six rows icon.element.blight, .fire, .frost, .holy, .steel, .storm are each of hold `over`, `awaited_by` victory and defeat;
+- `npx vitest run tests/world/kit/ui_kit.element_marks.test.ts` alone on this tree at 7:38 PM MT: 1 file, 3 passed, 0 failed; the file is of main 57b00891 (`git ls-tree`) and no commit of my line touches it (`git diff --stat`, empty for it).
+
+THE BINDER'S HALF, NOT BUILT, NOT MINE. READ in src/ui/binders/results.ts of main 57b00891, l.1204 to l.1211: on a row of "Damage by weapon" that is no item with a picture the picture is hidden, and the reason written there is "The kit's mark of the element is not held at the results' time (the register's rows icon.element.<line> are of hold \"menus\"): named to the lead, not built". THAT REASON IS NO LONGER TRUE: the rows are held at `over`. No line of that file names `icon.element` but that comment. So a mutation line's row on Victory and Defeat shows its name and total and an empty place, as the lead ruled on Dec 5 at 5:35 AM MT for a row with no picture; it is no fault a player meets, it is a mark not yet shown. The laying is the second screens' helper's (his binder); one line goes to him. Not seen: no still of Victory or Defeat with a mutation line was drawn.
+
+MY PICK FOR THE ROW: the kit owes nothing more to it; it moves from me to the binder's owner, judged with Phase 4's screens unit as it says.
+
+MEASURED: the one test file above, alone. NOT RUN: tsc, every other test, the checks, build, marks. This head changes this file alone.
+
+
+## KIT 148, A CORRECTION OF KIT 147 AND TWO ROWS READ AS MET ON MAIN 57b00891: O1982 (THE TREASURE'S CHOSEN WELL, THE SECOND CHILD) AND O1923 (THE LOCK'S KIT ROW WITH THE CARRY); WORDS ALONE (written 7:37 PM MT by the clock, Dec 10, 2026); a child of KIT 147's 9ec238446c5a70ebb6d61fa974ea195d175fea44, this file alone; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, NOT caf5e0f3
+
+THE CORRECTION: KIT 147's block and my two mails of 7:35 PM MT say "O1923 and O1982 wait on the carry of `chest_lock_in` and on the lead's look". THAT WAS WRONG, written from the rows' old words without reading my own record. Both were built on Dec 8 and are under main.
+
+O1982, MET. The row asks the second child: "the large well.art.chosen back to the menus once the binder names the tiles". It is KIT 116 (this file, the block that names its red 85991f3b0, its cure c6b19bc54 and its pack 0c8844872), built after the lead's look at KIT 110's sheet (his word of 1:59 AM MT, Dec 8, as that block quotes it: the cut of 400 x 383 stands, the cut of 270 x 258 is dropped). MEASURED now, 7:37 PM MT:
+- by ancestry (`git merge-base --is-ancestor`): 85991f3b081d0bc95236fb5c3630d72a2cb88399, c6b19bc549f7b337e912bafaa679a1acf8e50f8b, 0c8844872429a6922eaaa1033a9a2b9995073866 and the lock's cut db650dbdc4078a73e8d0ac3d890b999e9a371334 are each under main 57b00891;
+- READ in public/assets/ui/pack.json on this tree: `kit/well.art.chosen.webp` hold `menus`, `kit/well.art.chosen.lock.png` hold `run`;
+- `npx vitest run tests/world/kit/ui_kit.lock.test.ts` alone on this tree: 1 file, 5 passed, 0 failed (7.67 s), its first clause "the game's own binder, on every carried file of the locks ... leaves the large picture's name on no element that is shown and in no piece the composer lays, and every framed tile wears the cut's name".
+NOT HELD by these: nothing was seen; no still of chest_lock_in was drawn today.
+
+O1923, MET. The question was mine ("the lock's kit row lands WITH the carry of chest_lock_in, not before"). READ on this tree: twelve files `src/ui/layouts/chest/chest_lock_in_*` are carried, the register holds the row `well.art.chosen.lock`, and `src/ui/binders/chest.ts` l.1079 and l.1087 (`LOCK_WELL`) lays it where the register holds the row. The same test holds it. Row and carry are on one main; the question has no object left.
+
+MEASURED: the one test file above, alone, nothing beside it. NOT RUN: tsc, every other test, the checks, build, marks. This head changes this file alone.
+
+
+## KIT 147, THREE LOOK ROWS OF THE KEPT LIST READ ON TODAY'S TREE AND JUDGED BY RULE 24: O1651 STANDS, O2051 STANDS, O1401 HOLDS NOTHING NEW; WORDS ALONE, NOTHING BUILT, NO PICTURE MADE (written 7:35 PM MT by the clock, Dec 10, 2026); a child of KIT 146's de48db0fc608381d4a77c01d8dedbe358e5366e2, this file alone; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, NOT caf5e0f3
+
+THE ORDER: kt44 ("take the next open row of the kit from the keepers list on your own line ... One line to me when a row is done") and RULE 24 as the keeper lays it on these rows (the lead's k192 of Dec 9, 1:51 PM MT: "a row under the lead that is a question inside an owners piece moves to that owner, his pick standing"). The stills below are the game's own, drawn by `node tests/world/kit/stills.mjs --source` on this tree; none is committed.
+
+O1651 (on `button.iron` the icon's seat stands close after the plate's two left studs, crowded on the sideways phone; a row for the look list, no cure ordered): SEEN by me today at 200 percent with no smoothing, main_menu/early_locked (UPGRADES) on the computer, the iPad and the sideways phone, and pause/pause_stats (SETTINGS, RESTART) beside: after the two studs the round seat begins about 20 px on (computer), about 11 (iPad), about 7 (sideways phone), read off the enlarged cuts, NOT measured by a script; it touches nowhere. MY PICK: IT STANDS. Studs, seat, rule and word read as one made plate in all three; on the sideways phone the seat is close, not crowded to my eye; the seat's `in` is UI5-1's. What a fresh eye might fault: the gap on the sideways phone is a third of the computer's.
+
+O2051 (the six land badges of KIT 118 are drawn larger than cut on the iPad and both phones, as the two that stand are): MEASURED on the carried files (156 elements of land_view lay `icon.land_badge.flame` and `.tower`, by `icon_h` and the rules' px of a unit; none lays one of the six): 88 px on the iPad, 81 on the sideways phone, 75 on the upright phone, 61.5 on the computer, of a picture 72 px high: 1.22, 1.13, 1.04 and 0.85 times its cut. SEEN by me, land_view/level_cleared on the iPad and the sideways phone at true size and at 300 percent: the flame and the tower read clean at 88 and 81 px, rim and glyph. MY PICK: THEY STAND, the six as the two. A larger coin is a take of the flame's coin (the six are made of that coin by code, `badges/make.py`), for Brandon's eye with the look of the lane; not proposed now.
+
+O1401 (the pictures of the base drawn larger than cut), READ AGAIN: `python3 assets-src/ui-kit/proof_enlarged.py` on this tree (132 stills of 11 moments at the three Text sizes) finds TEN pictures a judged window draws at 1.5 times their cut or more, and its proof stands ("PROVED: the two stills of every row are two cuts that differ (10 rows"). They are, by my reading of the Dec 5 sheet in the tree beside the script's lines: the eight left of that sheet's fourteen after the five painted again (strip.parchment 2.81, pill.dark.plain.h160 2.70, plate.note 2.63, box.block 1.97, icon.hits_taken 1.81 where no dim lies over it, icon.warning 1.76, pill.pale 1.67, well.art 1.65) and the two floors (floor.parchment 1.51, floor.iron 1.50). NOTHING NEW IS ON IT. ONE HAS GROWN: pill.dark.plain.h160, 1.77 on the Dec 5 sheet, 2.70 today (fusion/fusion_m4, the upright phone at Text 150); SEEN at true size: its gold rim reads thick and soft there. The largest draw of seven of the ten is at Text 125 or 150 (Phase 3 by the ruling of Dec 5); at the Text size the page opens at stand well.art (the Bestiary, the sideways phone) and the two floors (the chest and the Banish prompt on the sideways phone; "the floors stay" by the same ruling). The sheet of today was made (2314 x 4178) and is NOT committed: it shows nothing the sheet of Dec 5 and BASE-TABLE.md do not. The row stays open as it stood, for Phase 3.
+
+THE KEPT LIST AFTER THIS: O1425 handed (KIT 146); O1615 judged (KIT 138); O1651 and O2051 judged here; O1755 a list with a pick an icon (owed/ICONS-OWED.md, held by its test); O1401 waits for Phase 3; O1487 Phase 4's screens unit; O1923 and O1982 wait on the carry of `chest_lock_in` and on the lead's look; O2470 waits on Brandon's pick of the rim; O2616 waits on the hold by screen and on room (kt38). The lot of three (O1921, O1922, the rest of O1794) is floor reader 2's, second after a reading he owes (his word of 6:57 PM MT).
+
+MEASURED: nothing new. No test, no build and no check was run for this block: it changes this file alone. NOT RUN: everything.
+
+
+## KIT 146, THE WORLD MAP'S ROAD (row O1425, its last piece): ONE STRIP THAT REPEATS, OF ONE TAKE, A WORKING PICTURE, NOT APPROVED; A FILE OF THE FOLDER, NO ROW OF THE KIT, NOTHING IN THE PACK, NO FILE OF src (written 7:22 PM MT by the clock, Dec 10, 2026); measured sha ab171f6145ecdefb1ce136b5f057422cae276127; it holds main 57b00891ece29f0883179de1aeb3f2093a1a3a6c (NOT main caf5e0f3) and KIT 145's 35e6396c6c5c4f7c8a02aa2e082083e6d23de297, one child over it and this block, no merge
+
+THE ORDER: the keeper's row O1425 (the lead, Dec 5, 3:56 AM MT: "the map's paintings (the realm painting with its road, the fog layer, the lord flags and the pole, the crown's ground) are the kit's builder's"); kt60 of 7:00 PM MT: "Next: the road of O1425, as you said." Of the row: the look KIT 48, the grounds KIT 140, the flags KIT 142, the fog layer KIT 143, the crown's ground KIT 145, THIS the road. With it the row is whole on the kit's side: each a working picture, none approved, none laid by the page.
+
+WHAT IT IS (READ and MEASURED on this tree): all 78 carried files of src/ui/layouts/world_map hold 84 lines `road piece <n> (STAND-IN by code)`, the last children of `realm (the painted map, edge to edge)`, straight lines of one flat sand with round ends, end to end one line through the eight lands; the note "STAND-IN, art owed (road): drawn by code in pieces; it belongs to the realm painting". The line is 20, 28, 36 and 30 px wide in the four judged windows, and runs in 14 different courses over the 78 files (by family and Text size). MY PICK, written in RECIPE.md before the call: therefore ONE STRAIGHT STRIP that repeats along its length, which a rule of the page lays along the line of any file; not one painting of the whole map with its road in one place.
+
+WHAT WAS MADE, one commit ab171f61 (the whole of it in assets-src/ui-kit/RECIPE.md "KIT 146", the words written 6:52 PM MT BEFORE the call):
+- ONE take, model `gpt_image_2_6_flare` named in the call, 16:9, a clear ground asked; passed in: the approved UI12-1 (sha256 32c67db59a18b156be3eb75b12a8f1baa00d96ed5268284b96f9438dc35d6252). `assets-src/ui-kit/original/takes/road_strip_t1.png`, 1672 x 941, 511,963 B, sha256 1e95e45a8e5ed6771be3ef21ca30dc15bbc60f822c0c381d52ea4dc41626d0d3. NOT AS ASKED in one thing: the band is 1 part in 8 of the height (118 rows), not a fifth. What it costs: UNKNOWN (the tool reports none). No second take.
+- `assets-src/ui-kit/road/make.py` (sha256 bfc0bdd43501e8c47571b5c73661f5b13654a02599a68052f06a841544b9f9bc): the take's band, its last 1 part in 8 of the length faded into its first so that it repeats; its alpha alone set (250 or more whole, 8 or less clear; a row of the road proper that the tool left at 240 or more in every px made whole); no px painted by hand, none scaled, no net. `road/road.strip.png`, 1463 x 118 RGBA, 332,245 B, sha256 2d6435b68f96d4a4edf1c8a0401fb40213d3af17814b7a3b75cd4de66eb539bc; `road/road.json` (sha256 3caa36171065f7c6e6aaab585fc735c16afd3fd106c17a6ceb63e22f7fce1abe): rows 11 to 107 whole from side to side. THAT IT REPEATS, MEASURED by the script and held by `--check`: the step over the seam 4.494 levels against 4.591 between columns inside (refused over 2.0 times). `--check` joined to assets-src/ui-kit/join/checks.sh (43 checks now). A FIRST RUN OF THE SCRIPT REFUSED ("no one band of rows whole in every column"): the tool leaves a few px of the road's inside a few levels under 250 of 255 (none under 240 in the rows kept); the rule of `FIRM` (240) is the cure, said in the script's head.
+- `tests/world/kit/ui_kit.road.test.ts` (sha256 065d9a84fe51057a288dadd61f159e90f6ed38e1a6c6a43206ef1cb4ad93de57), 4 tests, `READS_MS` 60,000: the folder holds the strip, its record and its script alone; the strip is the file its record says, of the take in the tree, the road proper inside a ragged edge above and below; the strip is at least as high as the widest line of the road any carried file draws (36 px, the upright phone's, READ from the files and the window rule); no row of the kit and no file of the pack is the road's. No `it.skip`, no `it.fails`.
+- `assets-src/ui-kit/proof_road.py` (sha256 c2f85d025c2f7b3e08c0226a4437de278e255c8d10661d6a3a092815a6301440) and its sheet, `assets-src/ui-kit/proof/Dusk Knight - the World Map as it stands, with the paintings and flags under the road by code, and with the road strip of one take laid along its line, computer and upright phone at true size, fully_open, not approved, over 35e6396c - 3195x7338.webp` (2,704,550 B, sha256 984ac0ec2d3e37b21a2438ffec4d8f27c460c420a91c938848123f7b34a3dc85). THE TOOL'S TRIAL, not a moment of the game: the 84 lines answered as ONE picture, the strip made smaller once to the line's width and run along the middle of the carried line, repeating (the trial's rule, mine and the sheet's alone; it ends square where the code's line ends round). MEASURED by the script before it wrote: the computer, 64,375 of 71,503 px differ inside the code's line, 0 of 2,002,097 outside it; the upright phone, 48,927 of 74,828 inside, 0 of 2,938,696 outside.
+
+SEEN by me on the sheet (not judged; Brandon has not seen it): the strip follows the line through its bends with no break and no seam seen; at 20 px on the computer a thin tan path with a darker edge, narrower in sight than the code's flat line (its ragged edges are part of its width); at 36 px on the upright phone the ruts and the pebbly edge can be seen. WHAT A FRESH EYE MIGHT FAULT: on the computer the road is thin against the paintings and the detail is lost; the ruts are short dark dashes that come again at an even step (the take's own); the square ends; the road passes straight over the border of two paintings with no change (as the code's line does).
+
+MEASURED, ALONE on ab171f61 (nothing beside it on this machine but a mail read and one grep of work/OWED.md; 7:01:40 to 7:21:26 PM MT, 0.33 h):
+- `npx tsc --noEmit -p .`: exit 0.
+- `bash assets-src/ui-kit/join/checks.sh`: 43 checks, 42 exit 0, 1 exit 1. KNOWN RED, word for word: "picture-ledger: FAIL  pipeline/PICTURE-MEMORY.tsv is not current: make it again" (the keeper's file, made anew at the join).
+- `npx vitest run tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts tests/data/assets-rows.test.ts tests/tools/skips.test.ts`: 65 files passed, 447 tests passed, 16 expected fail, 0 failed, 664.75 s.
+- `npm run build`: exit 0. `npm run marks`, last line: "marks: PASS  1237 pictures read of this tree ... 0 faults". `git status --short` after it: empty.
+NOT RUN: the whole `npm test`; the whole page check; tests/ui, tests/app, tests/lands; no run in a fresh clone; the sideways phone and the iPad are not on the sheet (no still of them made). No red was written first: this is a new picture, not a fault cured.
+
+WHAT IT MOVES: src/data/MANIFEST.json and every ride's hash: NOT moved (no file of src, of public or of the pack; 9 files, all in assets-src/ui-kit and tests/world/kit). It must land together with nothing. Files outside my folders: none.
+
+QUESTION, with my pick: ONE line of kit/REQUESTS.md for the laying (a rule of the page that runs a strip along the carried line, in place of the 84 lines), written by the lead after Brandon has seen the sheet, as the fog's and the crown's; until then no row and nothing in the pack. My pick: yes, so.
+
+JOIN: fetch the head the hand-in's mail names by its full sha (this block's commit, the one child of ab171f61); over main by one merge of main on the lead's word only; BASE-TABLE.md and owed/ICONS-OWED.md take the trial's side at the cut and are made anew by the kit's step, proved by `--check`.
+
+
+## KIT 145, THE CROWN'S GROUND OF THE LAND VIEW (row O1425): ONE TAKE, A WORKING PICTURE, NOT APPROVED; A FILE OF THE FOLDER, NO ROW OF THE KIT, NOTHING IN THE PACK, NO FILE OF src (written 6:49 PM MT by the clock, Dec 10, 2026); measured sha 6042e2611a852eee905d114fb9fe3aa0f3bcd5b3; it holds main 57b00891ece29f0883179de1aeb3f2093a1a3a6c and KIT 144's 8d5ac29f8949d2f7a1ae0fb663632383a93a5ccf (named to the landing builder by kt59), one child over it and this block, no merge
+
+THE ORDER: the keeper's row O1425 (the lead, Dec 5, 3:56 AM MT: "the map's paintings (the realm painting with its road, the fog layer, the lord flags and the pole, the crown's ground) are the kit's builder's"); kt59 of 6:35 PM MT: "Next as you say". Of the row: the look KIT 48, the grounds KIT 140, the flags KIT 142, the fog layer KIT 143, THIS the crown's ground. NOT BEGUN: the road.
+
+WHAT IT IS (READ): all 60 carried files of src/ui/layouts/land_view hold ONE element `seal 10 badge`, a square box at the upper right of a land's tenth seal, `"part": "seal", "icon": "icon.crown"`, its note "STAND-IN (K): icon.crown, its ground: painted on a dark red disc with a gold rim, not in the kit; the wax `seal` stands in (P2C-147 (i))". No approved picture and no draft paints a crown on a seal (LEAD-ADDITIONS.md point 9, read; the draft UI12-2 opened by me); the one painted crown is the emblem of `Unbroken Oath` on UI79, a gold crown on a round dark red ground in a gold ring.
+
+WHAT WAS MADE, one commit 6042e261 (the whole of it in assets-src/ui-kit/RECIPE.md "KIT 145", the words written 6:20 PM MT BEFORE the call):
+- ONE take, model `gpt_image_2_6_flare` named in the call, 1:1, a clear ground asked; passed in: the kit's `node.badge` (status passed) and the UI79 emblem's cut enlarged four times. `assets-src/ui-kit/original/takes/crown_ground_t1.png`, 1254 x 1254, 1,825,010 B, sha256 fc41e959f1f33f5b5d36fa58716878c9d6d8315949308526a456554df9d7b610. What it costs: UNKNOWN (the tool reports none). No second take.
+- `assets-src/ui-kit/crown/make.py` (sha256 4fb50e48ec17791c938f5d632f0a041c2543904b61a5514e6f3932ed3ab1a71a): the take's one figure in its drawn box, its alpha alone set (250 or more whole, 8 or less clear), no px painted, scaled or moved, no net; it refuses a take with gold on the face (MEASURED 0 px) or a face not whole. `crown/ground.crown.png`, 1204 x 1184 RGBA, 1,654,913 B, sha256 357fc9726c47b5000a3ffbfd9c6ae4c909c0ef20d715fbbc2f62421beb05ea35; `crown/crown.json` (sha256 982fe65363f13c211cf3f45c5e35b21b8ba64e77f810c2717d03a35d06c73dbf): the face 1084 x 1059 at 60, 62. `--check` joined to assets-src/ui-kit/join/checks.sh (42 checks now).
+- `tests/world/kit/ui_kit.crown.test.ts` (sha256 bc213b5c433fd752d01a222e36db2907a4faf3c2701a301a3c9b76b352cf9032), 4 tests, `READS_MS` 60,000: the folder holds the piece, its record and its script alone; the piece is the file its record says, of the take in the tree, its face inside a rim on every side; the piece is at least as wide and as high as the badge's widest judged draw (88 px, the iPad's, READ from the 60 files and the window rule); no row of the kit and no file of the pack is the ground's. No `it.skip`, no `it.fails`.
+- `assets-src/ui-kit/proof_crown.py` (sha256 5fea3ed5383af8961f836ebd2388fc402e6f49fa31594444e050b6b3e3866a06) and its sheet, `assets-src/ui-kit/proof/Dusk Knight - the Land view as it stands and with the crown's ground of one take laid under the crown of seal 10, computer and upright phone at true size, level_locked, not approved, over 8d5ac29f - 2496x7520.webp` (2,202,040 B, sha256 50c01f3ff2e6a2c05df7cd9f43e1ea79702feb9c1d86d133dd413d2f75216b3f). THE TOOL'S TRIAL, not a moment of the game: one word of the carried file (the `part` of `seal 10 badge`) answered as the piece made smaller once to its widest judged draw (88 x 87); the box, the crown and the crown's height stay the file's. MEASURED by the script before it wrote: the computer, 2,986 of 3,844 px differ inside the badge's box, 0 of 2,069,756 outside it; the upright phone, 4,473 of 5,625 inside, 0 of 3,007,899 outside.
+
+SEEN by me on the trial's stills (not judged; Brandon has not seen it): a dark red disc in a fine gold rim with the kit's crown clear on it; darker and plainer than the scalloped wax, so the crown stands out more and the badge no longer reads as one more level seal. WHAT A FRESH EYE MIGHT FAULT: the rim is fine at this size (about 3 px on the computer); the take is wider than high by 1.7 in 100 and is drawn in a square box (not seen at this size); the face's mottle and highlight are lost at 62 px.
+
+MEASURED, ALONE on 6042e261 (nothing beside it on this machine but mails read and one grep of a carried file; 6:28:35 to 6:48:34 PM MT, 0.33 h):
+- `npx tsc --noEmit -p .`: exit 0.
+- `bash assets-src/ui-kit/join/checks.sh`: 42 checks, 41 exit 0, 1 exit 1. KNOWN RED, word for word: "picture-ledger: FAIL  pipeline/PICTURE-MEMORY.tsv is not current: make it again" (the keeper's file, made anew at the join).
+- `npx vitest run tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts tests/data/assets-rows.test.ts tests/tools/skips.test.ts`: 64 files passed, 443 tests passed, 16 expected fail, 0 failed, 661.82 s.
+- `npm run build`: exit 0. `npm run marks`, last line: "marks: PASS  1236 pictures read of this tree ... 0 faults". `git status --short` after it: empty.
+NOT RUN: the whole `npm test`; the whole page check; tests/ui, tests/app, tests/lands; no run in a fresh clone. No red was written first: this is a new picture, not a fault cured.
+
+WHAT IT MOVES: src/data/MANIFEST.json and every ride's hash: NOT moved (no file of src, of public or of the pack; 9 files, all in assets-src/ui-kit and tests/world/kit). It must land together with nothing. Files outside my folders: none.
+
+QUESTION, with my pick: ONE line of kit/REQUESTS.md for the laying (the `part` of `seal 10 badge` in the 60 files of land_view, and a row of the kit behind it), written by the lead after Brandon has seen the sheet, as the flags' R227 and the fog's line; until then no row and nothing in the pack. My pick: yes, so.
+
+JOIN: fetch the head the hand-in's mail names by its full sha (this block's commit, the one child of 6042e261); over main by one merge of main on the lead's word only; BASE-TABLE.md and owed/ICONS-OWED.md take the trial's side at the cut and are made anew by the kit's step, proved by `--check`.
+
 ## KIT 144, THE FAULTS OF LAY HOLD ONE GROUP OF STILLS ON THE DISK AT A TIME (row O2862): 968,252,272 BYTES AT THE MOST BEFORE, 148,732,825 AFTER, BOTH MEASURED; A RED FIRST (written 6:14 PM MT by the clock, Dec 10, 2026); measured sha ca4fe509696acc5b3802dd3a88aecef29e40f3de; it holds main 57b00891ece29f0883179de1aeb3f2093a1a3a6c and KIT 143's 3b2ee05d45edf3d5906a4776584cc38e5da54f0b (named to the landing builder by kt58), one child over it and this block, no merge
 
 THE ORDER: row O2862 of the keeper's list (rev 265, his line to me of 5:19 PM MT), the lead's pm212 as the keeper has it, STATED: "the hold of disk of tests/world/kit/ui_kit.lay.test.ts is made smaller, the kit builders; until it is, by my ruling of today on the probers ask, no list that holds that test is begun under 2,400 MB free on any helpers machine". Taken before the rest of O1425 (the crown's ground, the road, NOT BEGUN) because it binds every helper's machine: my pick.

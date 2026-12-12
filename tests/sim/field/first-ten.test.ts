@@ -98,12 +98,17 @@ describe('drops stay until taken (BALANCE-build.md l.118; ENEMIES-bosses.md l.70
     f.state.rider.pos = { ...f.state.field.coins[0]!.pos };
     tick(f);
     expect(f.state.gold.lines[LINE.coin]).toBe(settingNumber('coin'));
+    // TURNED Dec 11, 2026 (row O1949, the lead's ruling of 8:00 AM MT: "a knight who misses nothing leaves the
+    // Roast Haunch lying"): he comes missing food_heal, as a hit would leave him, so the haunch is his too and
+    // makes him whole; the whole knight's haunch is held in tests/sim/field/food-whole.test.ts.
+    f.state.rider.hp = f.state.rider.maxHp - settingNumber('food_heal');
     for (const kind of PICKUP_KINDS) {
       const p = f.state.field.pickups.find((x) => x.kind === kind)!;
       f.state.rider.pos = { ...p.pos };
       tick(f);
       expect(f.state.field.pickups.some((x) => x.kind === kind)).toBe(false);
     }
+    expect(f.state.rider.hp).toBe(f.state.rider.maxHp);
     expect(f.state.field.gems).toEqual([]);
     expect(f.state.field.coins).toEqual([]);
     expect(f.state.field.pickups).toEqual([]);

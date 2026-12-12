@@ -63,12 +63,42 @@ const PIECE = 700_000;
 /** The families of the layouts, the longest name first (a name may end as a shorter one does): the kit's rules name them. */
 const FAMILIES = Object.keys(JSON.parse(readFileSync(new URL('../../src/data/ui/rules.json', import.meta.url), 'utf8')).shapes).sort((a, b) => b.length - a.length);
 /** A layout of the tree: src/ui/layouts/<screen>/<moment>_<family>[_tNNN].json (src/ui/layouts.ts `layoutPath`). */
-const LAYOUT = new RegExp(`[\\\\/]src[\\\\/]ui[\\\\/]layouts[\\\\/]([^\\\\/]+)[\\\\/][^\\\\/]+_(${FAMILIES.join('|')})(_t\\d+)?\\.json$`);
+const LAYOUT = new RegExp(`[\\\\/]src[\\\\/]ui[\\\\/]layouts[\\\\/]([^\\\\/]+)[\\\\/]([^\\\\/]+)_(${FAMILIES.join('|')})(_t\\d+)?\\.json$`);
+/**
+ * THE DEVICES A MOMENT MAY BE THE TWIN OF, and the build's mark a twin's name ends with: the composer's own
+ * words (the data's builder's pipeline/compose/device_twins.py `DEVICES`, `END`, on his head 62eab43d: a twin is
+ * `<moment>_keys_not_approved`, the keyboard used last, or `<moment>_pad_not_approved`, a controller). Words of
+ * the files' names, no number of the game; tests/page/boot-mark-scripts.test.ts holds them against that file
+ * where the tree has it, and against the tree's own files.
+ */
+export const TWIN_DEVICES = ['keys', 'pad'];
+export const TWIN_END = '_not_approved';
+/**
+ * A twin's moment: a name, then a device, then the mark or nothing.
+ * PICK (the ruling names the device, not the mark): the mark may be absent. The mark falls when a moment is
+ * approved, and a script should not move by that; and main holds such a moment today
+ * (src/ui/layouts/remap_keys/capture_pad_*.json, the controller's prompt). Easiest to undo: the `?` of this line.
+ * PICK (the data's builder's mail of Dec 11, 2026, 4:48 PM MT names two that end so and are no twins of his
+ * maker: remap_keys/capture_pad_not_approved and teach_captions/teach_ride_keys_not_approved): they lie with
+ * their device as well, being a controller's prompt and a keyboard's caption; the rule reads the name alone.
+ * NOT CUT (the same mail): the planning's own moments of a device bear no such ending (pause_key_caps,
+ * remap_keys key_caps and controller_caps, and others) and stay with the files of no device.
+ */
+const TWIN = new RegExp(`^.+_(${TWIN_DEVICES.join('|')})(?:${TWIN_END})?$`);
 
 /**
  * The script a layout lies in: one for each family, Text size and screen (the lead's ruling of Dec 6, 2026,
- * 9:29 AM MT: "BY SCREEN [...] one for each family, Text size and screen"), `layouts-<family>[_tNNN]-<screen>`.
+ * 9:29 AM MT: "BY SCREEN [...] one for each family, Text size and screen"), `layouts-<family>[_tNNN]-<screen>`,
+ * and one more for each device that has twins on that screen, `layouts-<family>[_tNNN]-<screen>-<device>` (the
+ * lead's ruling of Dec 11, 2026, 4:30 PM MT, wsb197: BY SCREEN "is widened, as a working pick: a layouts script
+ * is named by family, Text size, screen and, where the moments of a screen are twins by device, the device, so
+ * that a touch player loads no twin of a keyboard or a controller").
  * Null for a file that is no layout.
+ * WHY BY DEVICE: the twins lay a screen's every moment two or three times, and a player holds one device at a
+ * time. MEASURED Dec 11, 2026 on the data's builder's head 62eab43d (5,980 layouts; a build of its tree with this
+ * file alone changed): by screen alone 546 scripts of layouts, the Store's twelve between 1,047,990 and
+ * 1,891,707 B, each over `SCRIPT_MOST`; by device 741 scripts, the largest 639,992 B (the Bestiary's on the
+ * computer, of no device) and the Store's largest 639,852 B.
  * WHY NOT ONE A FAMILY AND SIZE (the first ruling, 8:52 AM, 24 files): the app holds every bar of every family
  * and Text size (src/app/game.ts `everyBar`), so each family's whole file, 3.7 to 4.5 MB, was asked for by the
  * time the Title's line was quiet: 49 MB (MEASURED, pipeline/art/dev/files-asked-probe.mjs).
@@ -77,7 +107,9 @@ const LAYOUT = new RegExp(`[\\\\/]src[\\\\/]ui[\\\\/]layouts[\\\\/]([^\\\\/]+)[\
  */
 export function layoutScript(id) {
   const m = LAYOUT.exec(id);
-  return m === null ? null : `layouts-${m[2]}${m[3] ?? ''}-${m[1]}`;
+  if (m === null) return null;
+  const device = TWIN.exec(m[2])?.[1];
+  return `layouts-${m[3]}${m[4] ?? ''}-${m[1]}${device === undefined ? '' : `-${device}`}`;
 }
 
 /**
@@ -85,7 +117,7 @@ export function layoutScript(id) {
  * `build.rollupOptions.output` (the lend of that word, the lead's mail of Dec 6, 2026, 8:28 AM MT). Without it
  * the bundler writes one script for each file a line asks for later (3,411 layouts, one each) and one for all
  * that the game's first lines share (2,235,442 B on T52's joined head 797e7172). The groups, the first that takes a file has it:
- *   layouts   each layout, by `layoutScript`;
+ *   layouts   each layout, by `layoutScript` (a family, a Text size, a screen and, for a twin, its device);
  *   library   the engine and what else comes from node_modules, kept apart by which entries ask for it (what a
  *             line asks for later stays later), each part with the files it asks for (the bundler's own way:
  *             MEASURED without it, the engine's first script asked at once for the parts that are for later);

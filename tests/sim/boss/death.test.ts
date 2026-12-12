@@ -1,5 +1,5 @@
 // S6 of work/PHASE-1-MAP.md, 3.8: what the death of each boss does.
-// The middle boss: the payout (boss_payout_levels), the pile (boss_gold_pile), its chest through chests.drop,
+// The middle boss: the payout (boss_payout_levels, laid as gems that fly: row O2979), the pile (boss_gold_pile), its chest through chests.drop,
 // the helpers faded, director.resume, the wave clock released.
 // The last boss: clock.held is 'cleared' at the hit (the last kill wins before pending enemy damage); no hand
 // opens; no chest drops, and a ground chest is left as it lies, to pay its base gold only (exact-rules F1, J7).
@@ -8,7 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { enemyById, hashState, noteDeparture, takeId } from '../../../src/sim/contract/index';
 import type { SettingName } from '../../../src/data/index';
 import { TELLS_NEW_EVENTS, boss } from '../../../src/sim/boss/index';
-import { TEST_WEAPON, bossBody, bossFixture, enter, events, hit, hookMeasure, own, planNumber, rideRound, tick, ticks, until, untilPhase, warn } from './helpers';
+import { TEST_WEAPON, bossBody, bossFixture, enter, events, hit, hookMeasure, own, planNumber, rideRound, showerWorth, tick, ticks, until, untilPhase, warn } from './helpers';
 import type { BossFixture } from './helpers';
 
 /**
@@ -104,10 +104,13 @@ describe('damage to the boss', () => {
 });
 
 describe('the death of the middle boss', () => {
-  it('pays boss_payout_levels of the level-ups the rider needs, once, through cards.gainXp', () => {
+  // Row O2979 (BALANCE.md l.369; exact-rules B1): the payment is laid as gems that fly and is credited by the
+  // field as each arrives, not here. How many and where: middle-boss-shower.test.ts.
+  it('pays boss_payout_levels of the level-ups the rider needs, once, as gems that fly: nothing is credited through cards.gainXp on the tick of the kill', () => {
     const f = middle();
     hit(f, bossBody(f).maxHp);
-    expect(f.calls.xp).toEqual([{ amount: f.data.number('boss_payout_levels') * f.xpNeed, source: 'boss' }]);
+    expect(f.calls.xp).toEqual([]);
+    expect(showerWorth(f)).toBeCloseTo(f.data.number('boss_payout_levels') * f.xpNeed);
   });
 
   it('leaves the pile where it fell: one coin of boss_gold_pile, raw, on its own gold line', () => {
@@ -115,7 +118,9 @@ describe('the death of the middle boss', () => {
     const b = bossBody(f);
     const where = { ...b.pos };
     hit(f, b.maxHp);
-    expect(f.calls.placed).toEqual([{ kind: 'coin', pos: where, gold: f.data.number('boss_gold_pile'), line: 'boss_gold_pile' }]);
+    expect(f.calls.placed.filter((t) => t.kind === 'coin')).toEqual([{ kind: 'coin', pos: where, gold: f.data.number('boss_gold_pile'), line: 'boss_gold_pile' }]);
+    // Nothing but the pile and the shower's gems is laid (row O2979).
+    expect(f.calls.placed.every((t) => t.kind === 'coin' || t.kind === 'gem')).toBe(true);
     // Nothing is credited at once: the field credits the coin when the rider takes it.
     expect(f.calls.gold).toEqual([]);
   });

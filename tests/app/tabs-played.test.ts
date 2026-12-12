@@ -179,8 +179,12 @@ describe('Previous tab and Next tab switch the tabs of the Store, the Outfitter 
         expect(core.screen(), `${told}: the screen is the tap's`).toEqual(twin.screen());
         expect(core.view(), `${told}: the view is the tap's`).toEqual(twin.view());
         expect(tabsOf(core), `${told}: the tabs stand as they stood`).toEqual(tabs);
-        // The press is on no control in focus: on a screen that stays, a control in focus that still takes a press keeps it.
-        if (core.screen().id === was.screen.id && controlsOf(core).some((c) => c.id === was.focus && c.enabled)) expect(focus.on(core.screen(), controlsOf(core)), `${told}: the focus`).toBe(was.focus);
+        // TURNED Dec 11, 2026 by the lead's rulings fr7zw and fr7zy (a) (the keeper's row O3165), in the place of
+        // the pick this line held ("the press is on no control in focus ... a control in focus that still takes
+        // a press keeps it"): on a screen that stays, the plate of a tab in focus gives the focus to the plate of
+        // the tab now open; a control that is no tab and still takes a press keeps it
+        // (tests/app/tab-change-focus-on-open-tab.test.ts holds the rule whole).
+        if (core.screen().id === was.screen.id && controlsOf(core).some((c) => c.id === was.focus && c.enabled)) expect(focus.on(core.screen(), controlsOf(core)), `${told}: the focus`).toBe(tabs.some((tab) => tab === was.focus) ? tabs[to] : was.focus);
       };
       const last = tabs.length - 1;
       press('previous', 0, 0);

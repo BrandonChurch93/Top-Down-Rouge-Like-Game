@@ -35,8 +35,6 @@ export function notHeldCount(held: EventsHeld, kind: string, why?: NotHeldWhy): 
 export interface LevelAsk {
   /** A walled level: Field.bounds is no null. */
   walled: boolean;
-  /** The word the director says for the gold runner's event (its own; the contract names no kind). */
-  runner: string;
 }
 
 /** The whys that are the walls': said on a walled level alone. The third, 'noRoom', is the cap's and is said on any level. */
@@ -47,19 +45,23 @@ const WALLS_WHYS = ['noPlace', 'walled'] as const satisfies readonly NotHeldWhy[
  *  - an open level holds every event its caps have room for: nothing is not held there for the walls
  *    ('noPlace', 'walled'); an event not held for no room under its cap ('noRoom', the manager's BUILD-47
  *    (b)) is no fault, there or on a walled level;
- *  - on a walled level the gold runner's event never starts, and it is said not held, for the walls;
- *  - 'walled' is said of the gold runner's event alone; any other event not held had no place or no room.
+ *  - on a walled level an event with no place inside the walls through its whole window is not held
+ *    ('noPlace') and is no fault, the gold runner's as any other;
+ *  - 'walled' is said of no event on any level. It was the gold runner's on a walled level "until the escape
+ *    gates ride with him" (src/sim/contract/events.ts, eventNotHeld; game-plan/BALANCE-feel.md l.307): since
+ *    THE GATE'S REV they do, on every walled level (gates.test.ts), he is sent there
+ *    (game-plan/ENEMIES-behaviours.md l.488) and no rule of the director sends the word
+ *    (src/sim/director/index.ts, NOT_HELD). PICK (Dec 11, 2026, rule 24): the word said is read as a fault,
+ *    and the gold runner's event started on a walled level as none. To undo: the reading of the walls' rev
+ *    (a `runner` in LevelAsk; started there a fault, 'walled' his why), as on main c8fa7029.
  */
 export function heldFaults(ask: LevelAsk, held: EventsHeld): string[] {
   const faults: string[] = [];
   for (const kind of Object.keys(held.notHeld).sort()) {
     const forWalls = WALLS_WHYS.reduce((n, w) => n + notHeldCount(held, kind, w), 0);
     if (!ask.walled && forWalls > 0) faults.push(`${kind}: not held for the walls on an open level (${forWalls})`);
-    if (kind !== ask.runner && notHeldCount(held, kind, 'walled') > 0) faults.push(`${kind}: said 'walled', which is the gold runner's alone`);
+    if (notHeldCount(held, kind, 'walled') > 0) faults.push(`${kind}: said 'walled', which no rule says since the gates ride with the gold runner`);
   }
-  if (ask.walled && (held.started[ask.runner] ?? 0) > 0) faults.push(`${ask.runner}: started on a walled level (${held.started[ask.runner]})`);
-  if (ask.walled && notHeldCount(held, ask.runner, 'noPlace') > 0) faults.push(`${ask.runner}: said 'noPlace' on a walled level, where its why is 'walled'`);
-  if (ask.walled && notHeldCount(held, ask.runner, 'noRoom') > 0) faults.push(`${ask.runner}: said 'noRoom' on a walled level, where its why is 'walled'`);
   return faults;
 }
 

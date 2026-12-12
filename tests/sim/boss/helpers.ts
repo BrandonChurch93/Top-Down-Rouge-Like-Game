@@ -346,6 +346,14 @@ export function hazard(f: BossFixture): Hazard {
 }
 
 /** A hit of a weapon on the boss, as the enemies module would pass it on. */
+/**
+ * The whole worth of the gems laid with the contract's word `flies` (GroundThing): the shower a middle boss's
+ * death pays as (row O2979; BALANCE.md l.369). Nothing where none was laid.
+ */
+export function showerWorth(f: BossFixture): number {
+  return f.calls.placed.reduce((sum, t) => sum + (t.kind === 'gem' && t.flies === true ? t.xp : 0), 0);
+}
+
 export function hit(f: BossFixture, amount: number): { dealt: number; killed: boolean } {
   const body = bossBody(f);
   const h: EnemyHit = { enemyId: body.id, amount, weapon: TEST_WEAPON, crit: false };

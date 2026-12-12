@@ -39,6 +39,8 @@ const mine = lists as unknown as {
   sliderOf?: (items: readonly Item[], control: Control) => Rect | null;
   slides?: (dx: number, dy: number) => boolean;
   alongOf?: (groove: Rect, x: number) => number;
+  /** A CARRY'S READING (the lead's rule sa99 of Dec 11, 2026, on fault 50, row O3159: a press on the knob keeps the value, so a press and a carry are two readings; tests/app/slider-knob-caught.test.ts). */
+  travelOf?: (groove: Rect, x: number) => number;
   carriedFrom?: (items: readonly Item[], control: Control, finger: boolean) => Rect | null;
 };
 /** The pointer that pressed: a finger, or the mouse. */
@@ -144,9 +146,9 @@ describe('a finger drags a slider that lies in a list (O1523)', () => {
         if (groove === null) { off.push(`${at}: a finger that pressed it carries nothing`); continue; }
         if (Math.abs(groove.x - c.drawn.x) > 1 / HALF || Math.abs(groove.width - c.drawn.width) > 1 / HALF) off.push(`${at}: the groove carried is not as wide as it`);
         // Carried past each end it stands at the end; under the finger where it pressed, as the press set it.
-        if (mine.alongOf!(groove, groove.x - groove.height) !== 0 || mine.alongOf!(groove, groove.x + groove.width + groove.height) !== 1) off.push(`${at}: carried past an end it does not stand at the end`);
+        if (mine.travelOf!(groove, groove.x - groove.height) !== 0 || mine.travelOf!(groove, groove.x + groove.width + groove.height) !== 1) off.push(`${at}: carried past an end it does not stand at the end`);
         const mid = c.drawn.x + c.drawn.width / HALF;
-        if (mine.alongOf!(groove, mid) !== (mid - c.drawn.x) / c.drawn.width) off.push(`${at}: carried to where it was pressed it is not where the press set it`);
+        if (mine.travelOf!(groove, mid) !== (mid - c.drawn.x) / c.drawn.width) off.push(`${at}: carried to where it was pressed it is not where the press set it`);
       }
     }
     console.log(`slider-drag: ${whole} sliders stand in sight in a list that is whole in its window (the first: ${held[0] ?? 'none'}): a finger that pressed one carries it; ${others} other controls are carried by no finger; ${off.length} lines off`);
@@ -157,7 +159,7 @@ describe('a finger drags a slider that lies in a list (O1523)', () => {
   for (const window of WINDOWS) {
     it(`${window}: on the Settings, a finger carried along each slider in sight from its left end past its right end and back sets every step of its row on the way, stands at the row's ends past the groove's, and moves no list`, { timeout: SLIDER_ROAD_MS }, () => {
       expect(mine.sliderOf, 'src/app/inputs/lists.ts gives no `sliderOf`').toBeTypeOf('function');
-      expect(mine.alongOf, 'src/app/inputs/lists.ts gives no `alongOf`').toBeTypeOf('function');
+      expect(mine.travelOf, 'src/app/inputs/lists.ts gives no `travelOf`').toBeTypeOf('function');
       const core: Core = makeCore(window);
       core.openScreen('title', 'returning_main');
       expect(core.act(GEAR)).toBe('screen');
@@ -184,7 +186,8 @@ describe('a finger drags a slider that lies in a list (O1523)', () => {
             const live = now.controls.find((k) => k.id === id)!;
             const g = mine.sliderOf!(now.items, live)!;
             expect(g, `${id} at x${x}: the slider keeps its groove while it is dragged`).not.toBeNull();
-            const along = mine.alongOf!(g, x);
+            // TURNED WITH THE CURE OF FAULT 50: a carry is read by `travelOf` (the finger landed before the groove's end, off the knob: nothing caught); `alongOf` is a press's, which keeps the value on the knob.
+            const along = mine.travelOf!(g, x);
             core.act(id, along);
             const value = Number(core.store.setting(row.setting));
             expect(value, `${id} at x${x}`).toBe(atShare(row, along));

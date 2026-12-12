@@ -2,8 +2,9 @@ import '../ui/fit/limit-loop';
 // THE DEAF MOMENT BY ITSELF (src/app/deaf-moment.ts; the keeper's row O1365; the ruling and the three PICKs are
 // said in that file's head). No core and no ride: what the moment is told and what it answers, case by case.
 // Through the core it is held by tests/app/deaf-moment-core.test.ts, red until the core's lines are laid.
-// HELD: it begins only where a step opened a Pause that was owed and not asked for; it is one press long; it
-// is deaf to a finger's landing in the stick's zone alone; it is gone with its Pause; what a step was told is
+// HELD: it begins only where a step opened a Pause that was owed and not asked for; it is bound in time (the
+// lead's sa90 of Dec 11, 2026: TURNED from one press long), counted from the picture after the one that opened
+// it; it is deaf to a finger's landing in the stick's zone alone; it is gone with its Pause; what a step was told is
 // forgotten with the step; the zone is the stick's own, in every window of config/showcase.json.
 // No number of the game is typed: the zone's top is read of src/app/inputs/touch.ts.
 import { describe, expect, it } from 'vitest';
@@ -21,6 +22,11 @@ const OUT: Place = { x: HEIGHT / HALVES, y: stickZoneTop(HEIGHT) / HALVES };
 /** A press with no finger's place: a key, a button of the controller, the mouse. */
 const KEY = undefined;
 const STANDS = true, NONE = false;
+/** The moment's length on this bed and a picture of it: no number of the game, the window's height serves as a length of time. */
+const LENGTH = HEIGHT;
+const PICTURE = LENGTH / HALVES;
+/** One picture's time told to the moment. */
+const pictured = (m: DeafMoment): void => m.pictured(PICTURE, LENGTH);
 /** A step that opened a Pause; one under a Pause that stands; one that ended it; one of a ride that runs. */
 const opened = (m: DeafMoment): void => m.stepped(NONE, STANDS);
 const under = (m: DeafMoment): void => m.stepped(STANDS, STANDS);
@@ -44,33 +50,65 @@ describe('the deaf moment', () => {
     expect(m.hears(IN, HEIGHT, STANDS)).toBe(true);
   }, READS_FILES_MS);
 
-  it('a Pause the page laid on the ride: the first landing in the stick\'s zone is dropped, the second is heard', () => {
+  it('TURNED (sa90): a Pause the page laid on the ride: every landing in the stick\'s zone is dropped until the length has passed after its first picture; then the first is heard', () => {
     const m = standing();
     expect(m.hears(IN, HEIGHT, STANDS)).toBe(false);
-    expect(m.deaf()).toBe(false);
+    expect(m.hears(IN, HEIGHT, STANDS)).toBe(false);
+    // The picture after the one that opened the Pause: the first picture is drawn, nothing is counted yet.
+    pictured(m);
+    expect(m.hears(IN, HEIGHT, STANDS)).toBe(false);
+    pictured(m);
+    expect(m.deaf(), 'half the length after the first picture').toBe(true);
+    expect(m.hears(IN, HEIGHT, STANDS)).toBe(false);
+    pictured(m);
+    expect(m.deaf(), 'the length after the first picture').toBe(false);
     expect(m.hears(IN, HEIGHT, STANDS)).toBe(true);
   }, READS_FILES_MS);
 
-  it('it stands through the steps under its Pause until a press comes', () => {
+  it('TURNED (sa90): it stands through the steps under its Pause, and no step ends it: the pictures\' time alone does', () => {
     const m = standing();
     under(m);
     under(m);
     expect(m.deaf()).toBe(true);
     expect(m.hears(IN, HEIGHT, STANDS)).toBe(false);
+    pictured(m);
+    pictured(m);
+    pictured(m);
+    expect(m.deaf()).toBe(false);
   }, READS_FILES_MS);
 
-  it('a key, a button of the controller and the mouse are heard at once and end it', () => {
+  it('TURNED (sa90): a key, a button of the controller and the mouse are heard at once and end nothing', () => {
     const m = standing();
     expect(m.hears(KEY, HEIGHT, STANDS)).toBe(true);
-    expect(m.deaf()).toBe(false);
-    expect(m.hears(IN, HEIGHT, STANDS)).toBe(true);
+    expect(m.deaf()).toBe(true);
+    expect(m.hears(IN, HEIGHT, STANDS)).toBe(false);
   }, READS_FILES_MS);
 
-  it('a finger outside the stick\'s zone is heard at once and ends it', () => {
+  it('TURNED (sa90): a finger outside the stick\'s zone is heard at once and ends nothing', () => {
     const m = standing();
     expect(m.hears(OUT, HEIGHT, STANDS)).toBe(true);
+    expect(m.deaf()).toBe(true);
+    expect(m.hears(IN, HEIGHT, STANDS)).toBe(false);
+  }, READS_FILES_MS);
+
+  it('the time of a moment that does not stand is counted for nothing: a Pause laid later is deaf for its whole length', () => {
+    const m = deafMoment();
+    pictured(m);
+    pictured(m);
+    pictured(m);
+    m.owed();
+    opened(m);
+    pictured(m);
+    pictured(m);
+    expect(m.deaf()).toBe(true);
+    ended(m);
+    m.owed();
+    opened(m);
+    pictured(m);
+    pictured(m);
+    expect(m.deaf(), 'the second Pause counts its own time').toBe(true);
+    pictured(m);
     expect(m.deaf()).toBe(false);
-    expect(m.hears(IN, HEIGHT, STANDS)).toBe(true);
   }, READS_FILES_MS);
 
   it('the Pause the player asked for is not deaf, though the page told one of its own in the same step', () => {
@@ -136,10 +174,9 @@ describe('the deaf moment', () => {
     expect(m.hears(IN, HEIGHT, STANDS)).toBe(false);
   }, READS_FILES_MS);
 
-  it('where no Pause stands as the press comes the press is heard, and the moment is over', () => {
+  it('TURNED (sa90): where no Pause stands as the press comes the press is heard', () => {
     const m = standing();
     expect(m.hears(IN, HEIGHT, NONE)).toBe(true);
-    expect(m.deaf()).toBe(false);
   }, READS_FILES_MS);
 
   it('the zone is the stick\'s own in every window: its top is in, as the page begins the stick there, and the window\'s top is out', () => {

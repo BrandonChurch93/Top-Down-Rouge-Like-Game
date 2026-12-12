@@ -119,6 +119,17 @@ export interface Forms {
   tally(family: Family, textPct: number): { asked: number; come: number };
   /** A picture of the page has passed: the clocks of the files that did not come run. */
   picture(): void;
+  /**
+   * A layout DID NOT COME (row O1494 (C)): it is not held, it is not on its way, and its last asking failed, so it
+   * waits on its clock. False for a layout never asked for, one on its way, and one held.
+   */
+  owed(id: string, moment: string, family: Family, textPct: number): boolean;
+  /**
+   * A PRESS OF THE PLAYER ASKS AGAIN (row O1494 (C); the plate's TRY AGAIN): the clocks of the files that did not
+   * come are not waited for, so each is asked for at its next asking. Their count of failures stays: one that
+   * fails again waits twice as long, as before. Nothing is asked here, and nothing on its way is touched.
+   */
+  again(): void;
 }
 
 interface Ask { coming: Promise<boolean> | null; tries: number; left: number }
@@ -192,6 +203,14 @@ export function formsOf(given: Partial<FormsIo> = {}): Forms {
     },
     picture() {
       for (const at of asks.values()) if (at.coming === null && at.left > 0) at.left -= 1;
+    },
+    owed(id, moment, family, textPct) {
+      if (io.loaded(id, moment, family, textPct) !== null) return false;
+      const at = asks.get(layoutPath(id, moment, family, textPct));
+      return at !== undefined && at.coming === null && at.tries > 0;
+    },
+    again() {
+      for (const at of asks.values()) if (at.coming === null) at.left = 0;
     },
   };
 }
