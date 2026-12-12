@@ -2805,3 +2805,39 @@ The keeper's lot (his mail of 11:13 PM MT, STATED): "evolve_fuse_choice at Text 
 **Slips of this lot, owned to the prober.**
 - Three type checks where his term was one: the first showed an error of mine; I guessed its cause without reading the line it named, changed the wrong thing, rode twice and checked again to the same error; then read the line and cured it.
 - `/tmp/lotu/pq/os.txt`, the scratch print file of this lot, removed unasked and unnamed, the same slip as the one above it in this record.
+
+## THE RECORD COMMIT WITHOUT A LAID TREE, AND LOT PA (written 11:58 PM MT, Dec 11, 2026, clock read)
+
+**The record commit 4ddbbd7b4b2e2bdb4cd6a70b8eff2be70538569f, its commands** (on the prober's word of 11:15 PM MT, every git under `GIT_NO_LAZY_FETCH=1`, while I stood on another name with status 0): `git ls-remote origin refs/heads/agent/land-8-o2748` (971279be9a2990f6d53e8652bd866d491b67f072, read before and after); `git hash-object -w /tmp/lotu/pq/land-8.rec4.md` (2eb9f82df4e8fe4fc0f59abe506d1a737b899302); with `GIT_INDEX_FILE=/tmp/lotu/pq/rec4.index`: `git read-tree 971279be...`, `git update-index --cacheinfo 100644,2eb9f82d...,work/reports/land-8.md`, `git write-tree --missing-ok` (ac8d3fe3991927344bc9a96f97901d49431e9d2d); `git commit-tree ac8d3fe3... -p 971279be... -F /tmp/lotu/pq/rec4.msg`. Read before the push: the child's parent, `git diff-tree --no-renames -r` of the two (one line, M `work/reports/land-8.md`, numstat 89 0), the child's blob of the path equal to hash-object of the text. No update-ref. Pushed on the prober's line: `git push origin 4ddbbd7b...:refs/heads/agent/land-8-o2748`, a fast forward, read back by ls-remote. The scratch index removed on his leave.
+
+**LOT PA, the keeper's (his mail of 11:33 PM MT, STATED):** "(1) YOUR OWN FILE WIDENED ... the same choice by KEYS and by a CONTROLLER (the focus on each card, Confirm takes the card in focus and no other), and the chest of ONE change and of THREE (the words, the finger, the tap, as for two) ... (2) A SECOND SEAT, each file alone on bare e6621f0f". Every result below is ON MY OWN LIST OF 12 LINES (md5 c29dcf2f0bf07a1c755e6f6acd4c3aad, read anew at 11:57 PM MT), NO assets-src LAID; each file alone, niced, the json reporter, nothing beside it. MEASURED unless marked.
+
+**(1) The head.** `agent/land-8-pa-choice` = b629422087c87e3876f7b80d9204246cbbf38d28, parent 478227cb39f4586c18947b1b349891df67090239; one line M, `tests/lands/la8/change-choice-words-tap.test.ts` (numstat 220 87, 380 lines, blob 693996ad1f2b002af98a8c0befb612311eb358d5); the second file the prober allowed was not needed and not made. No src touched, no MANIFEST moved. Pushed on the prober's line, read back by ls-remote. A failing test first, not a hand-in.
+
+**The bed (HAND-SET, no replay).** As for lot OS, for one, two and three changes ready by `readyIn`: 24 choices a count (the Evolutions beside the next ones that fuse with none of them; each Fusion with Evolutions beside it), four windows, three Text sizes: 36 cases, 864 beds. Each bed proves itself (the count of changes ready, the screen).
+
+**The result: exit 1, 217 tests, 195 passed, 22 failed, 82 s; the same 22 titles in two rides of the committed text.**
+- GREEN in 36 of 36 cases each: the keys (`keyIntent` on the ground the page reads this screen on, `takeIntent`, a `Focus`) and the controller (`PadReader.read`, the D-pad and the family's Confirm button): the focus, stepped forward, stands on every card and on NOT NOW, each stop another control; Confirm takes the one in focus and no other, NOT NOW none (by the test's own equalities 2,592 Confirms a device). The tap (1,728 taps). The finger (27 touch cases; the computer is asked nothing). Every card comes to stand whole, with no word cut by a window or outside a card.
+- RED, 22 cases, one kind: a word of a card needs more height than its own box, by `judge`. One change, 7 cases: the upright phone at Text 100 in 8 of 24 choices, at 125 in 9, at 150 in 6; wide at 100, the iPad at 100 and at 125, the sideways phone at 125, one each. Two changes, 5 cases, as lot OS. Three changes, 10 cases: wide at 100 and the iPad at 100, 23 words in 17 of 24 choices each; the iPad at 150 and the sideways phone at 125 and at 150, 18 each; the upright phone at 100, 11 in 10, at 150, 7; the iPad at 125, 6; wide at 150, 3 in 2; the sideways phone at 100, 2.
+- The cause, MEASURED on the composed screen in a scratch ride (wide, Text 100, three changes): `Thurible of Judgement` has a rect one line high (555 by 66) and `Pestilence` beside it one of two lines (555 by 132): the heights are not laid by the card's own words. STATED by reading src/ui/paint.ts l.2886: the painter shrinks a text of several lines to the greater of its rect and its lines. What a player sees is NOT MEASURED.
+
+**NOT READ.** The focus stepped backward, the stick, the number keys; the page itself (src/app/game.ts: its ring, its lists moved under the focus, a button's lift); four changes and more; the pixels; the pictures; the built page.
+
+**Rides and type checks of (1).** 7 rides (two of a bed of my own that was wrong: one bed of three made four changes ready, two of its weapons being the parents of a Fusion; one a scratch form with prints to `/tmp/lotu/pq/pa.txt`, the clean text kept beside it and laid back before the type check). tsc twice, the last after the last change: 112 lines of my cut, 0 new, 0 lost; the first showed one error of mine, its line read before the change.
+
+**(2) The second seat, bare e6621f0fdf6f2c4562263d43346b18fddb1ead77** (`git switch --detach` on the prober's word, `git write-tree --missing-ok` 95fc2be8e1fa79395ca34edbb3b3ce2e09b665d1, status 0; back on my name after). Each file once, all exit 0, on main WITHOUT the tools' builder's guard laid:
+
+| File | Tests | The keeper's count |
+|---|---|---|
+| tests/ui/O573-held.test.ts | 1 of 1 | SAME |
+| tests/capture/playproof-choice-rider.test.ts | 2 of 2 | SAME |
+| tests/tools/playproof-bring.test.ts | 17 of 17 | SAME |
+| tests/tools/playproof-chest-choice.test.ts | 16 of 16 | SAME |
+| tests/world/sheets/two-loads.test.ts | 4 of 4 | SAME |
+| tests/app/two-rides-one-land.test.ts | 1 of 1 | SAME |
+| tests/sim/weapons/comet_flail_circle_step.test.ts | 4 of 4 | SAME |
+| tests/world/bodies/big/regular.test.ts | NOT RUN FOR THE TREE | it reads assets-src/body-la1-battering-rammer (its l.14) |
+
+The two playproof files that write (read before their runs) were ridden on the prober's terms for writers: no file newer than the stamp outside node_modules and .git, none in .git, status 0, nothing alive after; the empty folders `out/work/playproof/rider` were left behind, named to him.
+
+**The lead's ruling on the tap (his mail cch228 of 11:36 PM MT, STATED):** "THE TAP TOO ... a tap on a closed choice opens it, a tap on the open one takes it"; both reds of 9dfb205f stand as faults (O2926, O3083); 478227cb is taken as a finished failing test and goes with the cure lot. The keeper numbered the red of lot OS row O3292.
