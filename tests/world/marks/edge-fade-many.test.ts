@@ -15,9 +15,14 @@
 //   triOff: "How far a triangle lies from a box: 0 where they meet or touch".
 //   the head: "A run that does not end in nothing ... is a flat box of its lower strength and a `fade` of
 //   the rest over it."
+//   fadeOn: "One run of a fade: the strength `s0` at its first end and `s1` at its last, even between. Through
+//   a sink that cuts so near, flat steps; else one `fade`".
+//   hole.ts, cutting: "Whether what is laid through this sink within `reach` of x, y is cut (`cutSink`, and its
+//   cutter meets the square about that place)."
 import { describe, expect, it } from 'vitest';
 import type { LaidBox, WorldSink } from '../../../src/contracts/world';
 import { fadedLine, recorded, type FadeAsk, type FadeStroke, type Laid } from '../../../src/world/marks/edge-fade';
+import { cutSink, lessOf, type Cutter } from '../../../src/world/marks/hole';
 
 /** What a sink of the test's own was asked to add: shape, x, y, sx, sy, rot, colour, strength, p0, p1. */
 type Call = readonly [string, number, number, number, number, number, number, number, number | undefined, number | undefined];
@@ -186,5 +191,129 @@ describe('row 1 of the sweep of edge-fade.ts: a join of one triangle between two
         expect(u + half > 11.5 - 1e-9 ? u - half : 11.5).toBeGreaterThanOrEqual(11.5 - 1e-9);
       }
     });
+  });
+});
+
+describe('row 2 of the sweep of edge-fade.ts: a fade through a sink that cuts near it is flat steps', () => {
+  // THE SCENE: an upright bar about x = 5 from y = 0 to 12, 0.4 broad: the dark stroke the whole breadth, the
+  // pale one its right half (x from 5 to 5.2). A box over its middle, y from 5 to 7. The fade is 2 long: one
+  // falls from y = 3 to 5, one rises from y = 7 to 9; of each stroke's fade the part no later stroke covers
+  // (the dark one's about x = 4.9, the pale one's about 5.1), 0.2 broad.
+  const UP = Math.PI / 2;
+  const DARK = 0x111111;
+  const PALE = 0xeeeeee;
+  const BAND = recorded((lay) => lay('box', 5, 6, 12, 0.4, UP));
+  const PALE_LAID = recorded((lay) => lay('box', 5.1, 6, 12, 0.2, UP));
+  const TWO: FadeStroke[] = [{ colour: DARK, laid: BAND }, { colour: PALE, laid: PALE_LAID }];
+  const BOX: LaidBox = { x0: 4, y0: 5, x1: 6, y1: 7 };
+  /** The line laid through a sink that cuts by `sides` (hole.ts, lessOf: it takes where every side holds); what came under it, and every shape the cutter was asked of. */
+  const through = (sides: [number, number, number][], strokes: readonly FadeStroke[] = TWO, steps = 3, band: readonly Laid[] = BAND, boxes: LaidBox[] = [BOX], length = 2): { calls: Call[]; asked: number[][] } => {
+    const calls: Call[] = [];
+    const asked: number[][] = [];
+    const under = { add: (...words: unknown[]) => { calls.push(words as unknown as Call); }, picture: () => undefined } as unknown as WorldSink;
+    const real = lessOf(sides);
+    const cutter: Cutter = { meets: (p, least) => { asked.push([...p]); return real.meets(p, least); }, parts: real.parts };
+    expect(fadedLine(cutSink(under, cutter, 0.01), band, strokes, { boxes, length, pad: 0, lap: 0, steps })).toBe(true);
+    return { calls, asked };
+  };
+  /** The square about a place, `reach` to each side, as `cutting` asks it of a cutter. */
+  const square = (x: number, y: number, reach: number): unknown[] => [x - reach, y - reach, x + reach, y - reach, x + reach, y + reach, x - reach, y + reach].map((n) => expect.closeTo(n, 9));
+  /** What was laid within the fades' stretch (y from 3 to 9), in a colour: shape, x, y, length, breadth, strength. */
+  const fades = (calls: Call[], colour: number): unknown[][] => calls.filter((c) => c[6] === colour && c[2] > 3 && c[2] < 9).map((c) => [c[0], c[1], c[2], c[3], c[4], c[7]]);
+  const one = (x: number, y: number, long: number): unknown[] => ['fade', expect.closeTo(x, 9), expect.closeTo(y, 9), expect.closeTo(long, 9), expect.closeTo(0.2, 9), 1];
+  const flat = (x: number, y0: number, strengths: number[], wide = 0.2, long = 2): unknown[][] =>
+    strengths.map((a, k) => ['box', expect.closeTo(x, 9), expect.closeTo(y0 + (long * (k + 0.5)) / strengths.length, 9), expect.closeTo(long / strengths.length, 9), expect.closeTo(wide, 9), expect.closeTo(a, 9)]);
+  const WHOLE = (c: Call): boolean => c[2] < 3 || c[2] > 9;
+
+  it('a cutter far from the fades: each fade one `fade`, as through a sink that cuts nothing; the cutter was asked of the square about each fade\'s middle, half its length to each side', () => {
+    const { calls, asked } = through([[-1, 0, -7]]);
+    expect(fades(calls, DARK)).toEqual([one(4.9, 4, 2), one(4.9, 8, -2)]);
+    expect(fades(calls, PALE)).toEqual([one(5.1, 4, 2), one(5.1, 8, -2)]);
+    for (const [x, y] of [[4.9, 4], [5.1, 4], [4.9, 8], [5.1, 8]] as const) expect(asked).toContainEqual(square(x, y, 1));
+    const plain = laying(BAND, TWO, { boxes: [BOX], length: 2, pad: 0, lap: 0, steps: 3 });
+    // (the cut hands on ten words a shape, the last two unsaid: the eight said are asked)
+    expect(calls.map((c) => c.slice(0, 8))).toEqual(plain.calls.map((c) => c.slice(0, 8)));
+  });
+
+  it('a cutter that meets the square about the pale fades alone (it takes x from 5.95 on): the pale fades are three flat steps each, the dark ones a `fade` each', () => {
+    const { calls } = through([[-1, 0, -5.95]]);
+    expect(fades(calls, DARK)).toEqual([one(4.9, 4, 2), one(4.9, 8, -2)]);
+    // The steps: thirds of the fade, each at the strength of its middle (5/6, 1/2, 1/6 falling; and rising).
+    expect(fades(calls, PALE)).toEqual([...flat(5.1, 3, [5 / 6, 1 / 2, 1 / 6]), ...flat(5.1, 7, [1 / 6, 1 / 2, 5 / 6])]);
+    // The whole stretches as through no cut.
+    const plain = laying(BAND, TWO, { boxes: [BOX], length: 2, pad: 0, lap: 0, steps: 3 });
+    expect(calls.filter(WHOLE).map((c) => c.slice(0, 8))).toEqual(plain.calls.filter(WHOLE).map((c) => c.slice(0, 8)));
+  });
+
+  it('a cutter that meets the square about the dark fades alone (it takes x up to 4.05): the dark fades are the steps', () => {
+    const { calls } = through([[1, 0, 4.05]]);
+    expect(fades(calls, DARK)).toEqual([...flat(4.9, 3, [5 / 6, 1 / 2, 1 / 6]), ...flat(4.9, 7, [1 / 6, 1 / 2, 5 / 6])]);
+    expect(fades(calls, PALE)).toEqual([one(5.1, 4, 2), one(5.1, 8, -2)]);
+  });
+
+  it('the squares\' other sides: a cutter below y = 2.95 or above y = 9.05 meets none of them; one that takes the bar\'s first 3.05, or all from 8.95, meets the fade there', () => {
+    // (these cutters take of the whole stretches too: the fades alone are asked here)
+    const kinds = (calls: Call[], y0: number, y1: number): string[] => [...new Set(calls.filter((c) => c[2] > y0 && c[2] < y1 && c[7] < 1 - 1e-9 || (c[0] === 'fade' && c[2] > y0 && c[2] < y1)).map((c) => c[0]))];
+    const low = through([[0, 1, 2.95]]).calls;
+    expect([kinds(low, 3, 5), kinds(low, 7, 9)]).toEqual([['fade'], ['fade']]);
+    const high = through([[0, -1, -9.05]]).calls;
+    expect([kinds(high, 3, 5), kinds(high, 7, 9)]).toEqual([['fade'], ['fade']]);
+    const lowOn = through([[0, 1, 3.05]]).calls;
+    expect(kinds(lowOn, 7, 9)).toEqual(['fade']);
+    expect(lowOn.filter((c) => c[0] === 'fade' && c[2] < 5)).toEqual([]);
+    const highOn = through([[0, -1, -8.95]]).calls;
+    expect(kinds(highOn, 3, 5)).toEqual(['fade']);
+    expect(highOn.filter((c) => c[0] === 'fade' && c[2] > 7)).toEqual([]);
+  });
+
+  it('the number of steps: the whole number in what is said, one at the least', () => {
+    const ONE: FadeStroke[] = [{ colour: DARK, laid: BAND }];
+    const cut: [number, number, number][] = [[-1, 0, -5.85]];
+    expect(fades(through(cut, ONE, 3.7).calls, DARK)).toEqual([...flat(5, 3, [5 / 6, 1 / 2, 1 / 6], 0.4), ...flat(5, 7, [1 / 6, 1 / 2, 5 / 6], 0.4)]);
+    expect(fades(through(cut, ONE, 4).calls, DARK)).toEqual([...flat(5, 3, [7 / 8, 5 / 8, 3 / 8, 1 / 8], 0.4), ...flat(5, 7, [1 / 8, 3 / 8, 5 / 8, 7 / 8], 0.4)]);
+    for (const steps of [1, 0.4, 0, -2]) expect(fades(through(cut, ONE, steps).calls, DARK)).toEqual([...flat(5, 3, [1 / 2], 0.4), ...flat(5, 7, [1 / 2], 0.4)]);
+  });
+
+  it('a fade shorter than its line is broad: the square is half the BREADTH to each side', () => {
+    // One stroke 1 broad (x from 4.5 to 5.5), a fade 0.4 long: y from 4.6 to 5 and from 7 to 7.4.
+    const broad = recorded((lay) => lay('box', 5, 6, 12, 1, UP));
+    const ONE: FadeStroke[] = [{ colour: DARK, laid: broad }];
+    const far = through([[-1, 0, -5.55]], ONE, 2, broad, [BOX], 0.4);
+    for (const y of [4.8, 7.2]) expect(far.asked).toContainEqual(square(5, y, 0.5));
+    // A cutter that takes the box's own stretch (y from 5.25 to 6.75: nothing of the line is laid there) meets those squares and no square of half the fade's length.
+    const { calls } = through([[0, -1, -5.25], [0, 1, 6.75]], ONE, 2, broad, [BOX], 0.4);
+    const near = calls.filter((c) => c[2] > 4.6 && c[2] < 7.4).map((c) => [c[0], c[1], c[2], c[3], c[4], c[7]]);
+    expect(near).toEqual([...flat(5, 4.6, [3 / 4, 1 / 4], 1, 0.4), ...flat(5, 7, [1 / 4, 3 / 4], 1, 0.4)]);
+  });
+
+  it('a fade that does not end in nothing (from a join a box stands beside): through a cut so near, steps from the join\'s strength to the whole', () => {
+    // A level line: a bar from x = 0 to 9.5, the join (base at x = 9.5 from y = -1 to 1, point at 11.5, 0), a bar from 11.5 to 21; 0.2 broad.
+    const band = recorded((lay) => {
+      lay('box', 4.75, 0, 9.5, 0.2, 0);
+      lay('tri', 10.5, 0, 2, 2, 0);
+      lay('box', 16.25, 0, 9.5, 0.2, 0);
+    });
+    // A square box 0.1 to each side, its middle 0.5 out from the middle of the join's upper side (whose way out is (1, 2) / root 5).
+    const out = [1 / Math.sqrt(5), 2 / Math.sqrt(5)] as const;
+    const mid = [10.5 + 0.5 * out[0], 0.5 + 0.5 * out[1]] as const;
+    const gap = 0.5 - 0.1 * (out[0] + out[1]);
+    const strength = gap / 2;
+    const long = 2 - gap;
+    // The cutter takes a corner below and before the join (x up to 9.4, y up to -0.5): nothing of the line, and it meets the square about the first bar's fade alone.
+    const { calls, asked } = through([[1, 0, 9.4], [0, 1, -0.5]], [{ colour: DARK, laid: band }], 3, band, [{ x0: mid[0] - 0.1, y0: mid[1] - 0.1, x1: mid[0] + 0.1, y1: mid[1] + 0.1 }]);
+    expect(asked).toContainEqual(square(9.5 - long / 2, 0, long / 2));
+    expect(asked).toContainEqual(square(11.5 + long / 2, 0, long / 2));
+    const got = calls.map((c) => [c[0], c[1], c[2], c[3], c[4], c[7]]);
+    const near = (n: number): unknown => expect.closeTo(n, 9);
+    expect(got).toEqual([
+      ['tri', 10.5, 0, 2, 2, near(strength)],
+      // The first bar's fade, from the whole (at x = 9.5 - long) down to the join's strength: three steps, each at its middle's strength.
+      ...[0, 1, 2].map((k) => ['box', near(9.5 - long + (long * (k + 0.5)) / 3), near(0), near(long / 3), near(0.2), near(1 + ((strength - 1) * (k + 0.5)) / 3)]),
+      // The second bar's, not cut so near: a flat box of the join's strength and a `fade` of the rest over it.
+      ['box', near(11.5 + long / 2), near(0), near(long), near(0.2), near(strength)],
+      ['fade', near(11.5 + long / 2), near(0), near(-long), near(0.2), near(1)],
+      ['box', near((9.5 - long) / 2), near(0), near(9.5 - long), near(0.2), 1],
+      ['box', near((11.5 + long + 21) / 2), near(0), near(9.5 - long), near(0.2), 1],
+    ]);
   });
 });
