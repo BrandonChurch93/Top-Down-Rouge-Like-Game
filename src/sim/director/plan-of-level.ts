@@ -339,7 +339,7 @@ export function minutePlan(data: SimData, level: LevelData, minute: number): Min
 /** The lesson's one companion (l.646, "with a familiar Swarmer as its only companion"; l.648). */
 export const LESSON_COMPANION = 'Swarmer';
 
-/** What stands on the field on a tick, as far as the rows and their rule ask (l.645 to l.648, l.668). */
+/** What stands on the field on a tick, as far as the rows and their rule ask (l.645 to l.648, l.667). */
 export interface LiveNow {
   /** A lesson's beat runs. */
   lessonBeat: boolean;
@@ -351,7 +351,7 @@ export interface LiveNow {
   scripted: boolean;
   /** The event-only flock is active (l.649): a body of a Crow Sweep lives, from its forming outside an edge. */
   flock: boolean;
-  /** The row's last quiet seconds run (l.668). */
+  /** The row's last quiet seconds run (l.667). */
   quiet: boolean;
   /**
    * The knight has no way out on this tick (l.39, "Keep a way out"; l.645, "An optional slot with no safe
@@ -370,11 +370,11 @@ export const LIVE_NONE: LiveNow = { lessonBeat: false, eventLesson: false, gold:
  * into an earlier weight. If no slot remains, pause ordinary arrivals until a legal slot opens"). A slot at
  * nought sends nothing; every other keeps its own weight, scaled so that they add to one; all at nought is
  * the pause. The slots at nought:
- *  - l.668 (the row's `quietLastS`): every slot, while the row's last quiet seconds run ("No new behaviour,
+ *  - l.667 (the row's `quietLastS`): every slot, while the row's last quiet seconds run ("No new behaviour,
  *    surge or mark in last `final_wave_quiet_s` 3 s before the lord cue").
  *  - l.648 ("At that time reserve the same isolated `lesson_beat_s` and only familiar Swarmer pressure"):
  *    every slot but the companion's, while an event-only lesson's beat runs.
- *  - l.658 (the slot's `afterLessonBeat`, "optional Skirmisher or Sapper after the lesson beat"): that slot,
+ *  - l.657 (the slot's `afterLessonBeat`, "optional Skirmisher or Sapper after the lesson beat"): that slot,
  *    while a lesson's beat runs.
  *  - l.661, l.666 (the row's `event`): the slot the row's event takes, while that event is in play: a gold
  *    event's is "the last occupied non-Swarmer slot", a scripted event's the slot of the row's number.
@@ -393,7 +393,7 @@ export const LIVE_NONE: LiveNow = { lessonBeat: false, eventLesson: false, gold:
  *    (l.645)": each slot the row writes as optional, while the knight has no way out (`live.noWayOut`). It
  *    stands before the flock's clause, so a slot it empties has made the flock's room.
  *
- * PICK (l.658 says "after the lesson beat" and names no beat): no beat of a lesson runs, whichever lesson's.
+ * PICK (l.657 says "after the lesson beat" and names no beat): no beat of a lesson runs, whichever lesson's.
  * To undo: drop the line of `afterLessonBeat`.
  * PICK (l.661, "if it has a safe exit", and l.667, "subject to the safe gap": the plan gives no test of
  * "safe" an event's slot could be asked): nothing more is asked of the event than that it is in play. To
@@ -487,10 +487,10 @@ export function mixOf(shares: readonly number[]): string {
 }
 
 /**
- * Whether the row's last quiet seconds run at this second of the wave clock (l.668, "No new behaviour, surge
+ * Whether the row's last quiet seconds run at this second of the wave clock (l.667, "No new behaviour, surge
  * or mark in last `final_wave_quiet_s` 3 s before the lord cue"): the row of the second writes them
  * (`quietLastS`), and they are its last.
- * PICK (l.668 says "before the lord cue" and the row holds no time of a cue): the row's own end, the start of
+ * PICK (l.667 says "before the lord cue" and the row holds no time of a cue): the row's own end, the start of
  * the row that follows it in the level's run (the row of the lord's duel). To undo: the fight's own second.
  * What it holds back is the waves' arrivals (liveShares). The events need nothing of it: none starts in the
  * seconds before a fight's warning (BALANCE.md l.330, `ev_boss_clear_s`), which hold these.
