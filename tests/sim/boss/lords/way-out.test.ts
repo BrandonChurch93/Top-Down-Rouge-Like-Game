@@ -1,7 +1,7 @@
 // Room to answer (game-plan/ENEMIES-lords.md l.30) as the lords' frame checks it: the clear disk, the reach,
 // the ring's wall, and the lord's own body as a block (the lead's ruling of Dec 3, 2026, 12:13 AM MT, as the
 // boss agent's frame has it). No number of the game is typed: every length is a setting or a share of one.
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import type { RiderModule, Shape, ShoveWay, Vec } from '../../../../src/sim/contract/index';
 import { lordOf, lordOwn, wayOut } from '../../../../src/sim/boss/lords/frame';
 import type { CardCtx } from '../../../../src/sim/boss/lords/frame';
@@ -220,10 +220,27 @@ describe('the way out of a lord\'s card', () => {
 // (rule 6 on the real shove, B SHOVE on main since t22) is in over-ride.test.ts.
 type Way = ShoveWay;
 
-/** The contract's own method (contract 3, R12: RiderModule.shoveWay, optional), set or taken off the bed's rider. */
+/** What each rider's module had for a shoveWay before a test of this file laid its own: given back at the test's end. */
+const hadWay = new Map<RiderModule, RiderModule['shoveWay']>();
+
+/**
+ * The contract's own method (contract 3, R12: RiderModule.shoveWay, optional), set or taken off the bed's rider.
+ * A module may be handed to more than one bed, so the test that lays a way takes it off again when it ends
+ * (the keeper's row O3282): the module is left as the test found it.
+ */
 function shoveWayIs(f: LordFixture, way: RiderModule['shoveWay']): void {
-  if (way === undefined) delete f.ctx.modules.rider.shoveWay;
-  else f.ctx.modules.rider.shoveWay = way;
+  const rider = f.ctx.modules.rider;
+  if (!hadWay.has(rider)) {
+    hadWay.set(rider, rider.shoveWay);
+    onTestFinished(() => {
+      const had = hadWay.get(rider);
+      hadWay.delete(rider);
+      if (had === undefined) delete rider.shoveWay;
+      else rider.shoveWay = had;
+    });
+  }
+  if (way === undefined) delete rider.shoveWay;
+  else rider.shoveWay = way;
 }
 
 describe('the way out with the knight over the lord\'s body (addendum 008, rules 3 and 4)', () => {

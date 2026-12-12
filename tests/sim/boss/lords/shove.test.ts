@@ -126,7 +126,10 @@ function ride(land: number, mode: Mode): Ride {
   const ticks: Tick[] = [];
   let now: Partial<Tick> | null = null;
   let named: { x: number; y: number } | null = null;
-  const riderMove = m.rider.move.bind(m.rider);
+  // Every sim is handed the same module objects: the watch of a ride is taken off at the ride's end, below.
+  const riderHad = m.rider.move;
+  const bossHad = m.boss.move;
+  const riderMove = riderHad.bind(m.rider);
   m.rider.move = (state, ctx) => {
     const b = lord();
     if (!b || state.boss === null) return riderMove(state, ctx);
@@ -139,7 +142,7 @@ function ride(land: number, mode: Mode): Ride {
     now.atRest = state.rider.vel.x === 0 && state.rider.vel.y === 0;
     now.lordMoved = b.pos.x !== at.x || b.pos.y !== at.y;
   };
-  const bossMove = m.boss.move.bind(m.boss);
+  const bossMove = bossHad.bind(m.boss);
   m.boss.move = (state, ctx) => {
     const b = lord();
     if (!b || state.boss === null || now === null) return bossMove(state, ctx);
@@ -204,6 +207,8 @@ function ride(land: number, mode: Mode): Ride {
   }
   } finally {
     cards.forEach((card, i) => { card.ready = readies[i]!; });
+    m.rider.move = riderHad;
+    m.boss.move = bossHad;
   }
   const contactOfLord = r.events.filter((e) => e.type === 'riderHit' && e.attack === 'contact' && e.from === lordId).length;
   const made: Ride = { ticks, lordId, lordR, contactOfLord };
