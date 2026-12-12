@@ -162,7 +162,7 @@ const more: Clause[] = [
     },
   },
   {
-    name: 'O2527, l.55, the converse on this ride: every shard whose flown line surely reaches him begins a stagger before its flight is over, or finds him in the string-mend stagger already; the ride shows both',
+    name: 'O2527, l.55, the converse on this ride: every shard whose flown line surely reaches him begins a stagger before its flight is over, or finds him in the string-mend stagger already, or in an opening that outlasts its flight (the role\'s WAITS, not held); the ride shows a shard that reaches him, and each kind where it shows it',
     hold: (f) => {
       let began = 0;
       let within = 0;
@@ -175,15 +175,32 @@ const more: Clause[] = [
         if (f.hits.some((h) => h.attack === RICOCHET && h.at >= m.liveAt && h.at <= hit)) continue;
         const starts = staggers(f).some((a) => a.at >= hit && a.at <= m.endAt);
         const inside = staggers(f).find((a) => a.at < hit && hit < a.until);
+        // NOT HELD HERE, the keeper's row O2527 (src/sim/boss/marksman-la5.ts, WAITS: "the role asks `staggers`
+        // on no tick of an opening ..., so a shard that reaches him then staggers him only if it is still in
+        // flight when he is asked"; src/sim/boss/marksman.ts, `move`: he is asked first on the tick after the
+        // one his opening ends on). A shard that reaches him open in an opening that ends no sooner than a
+        // tick before its flight does is never asked of: no claim. Seen over the enemies builder's line
+        // f6d80445 with the view at 0.67 (floor reader 5's probe, STATED to this file at Dec 11, 2026, 10:28 AM MT):
+        // shard 754 reached him on tick 13738 in the loop's end opening of 13727 to 13847, its flight over
+        // on 13757. An opening that ends sooner is the claim as before: the stagger begins before the flight
+        // is over.
+        const waits = starts || inside ? undefined : f.acts.find((a) => a.open && a.state === 'move' && a.at <= hit && hit < a.until && a.until + 1 >= m.endAt);
         if (starts) began += 1;
         else if (inside) within += 1;
         const at = tockAt(f, hit)!;
-        expect(starts || inside !== undefined, `the shard ${m.id} reached him on tick ${hit} (open ${at.open}, his pose ${at.pose}): a stagger begun by its flight's end, or the stagger he stood in`).toBe(true);
+        expect(starts || inside !== undefined || waits !== undefined, `the shard ${m.id} reached him on tick ${hit} (open ${at.open}, his pose ${at.pose}): a stagger begun by its flight's end, or the stagger he stood in, or an opening that outlasts its flight`).toBe(true);
+        // In the opening he is open on the tick the shard reaches him.
+        if (waits) expect(at.open, `the shard ${m.id} on tick ${hit}, in the opening of tick ${waits.at}`).toBe(true);
         // In the stagger he is open on the tick the later shard reaches him: nothing is lost of the window.
         if (!starts && inside) expect(at.open, `the shard ${m.id} on tick ${hit}, in the stagger of tick ${inside.at}`).toBe(true);
       }
-      expect(began, 'shards that reached him and began a stagger').toBeGreaterThan(0);
-      expect(within, 'shards that reached him in a stagger already begun').toBeGreaterThan(0);
+      // What the ride shows is the ride's, not the card's: over the enemies builder's line f6d80445 the ride
+      // had 58 shards and no one of them reached him in a stagger already begun, and the rule above stood on
+      // every shard (floor reader 5's count of Dec 11, 2026, 9:31 AM MT, STATED to this file). So the ride is
+      // asked for a shard that reaches him at all, and each kind is held where the ride shows it. A shard
+      // that reaches him in a stagger already begun, whatever a ride shows, is tests/sim/boss/
+      // marksman-la5.test.ts: "a shard that reaches him in a stagger already begun".
+      expect(began + within, 'shards that reached him: began a stagger, or found him in one').toBeGreaterThan(0);
     },
   },
 ];

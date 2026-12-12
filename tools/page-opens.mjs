@@ -1,4 +1,5 @@
-// node tools/page-opens.mjs <main> [--always]: for a head that moves a read of the page, the site is built
+// node tools/page-opens.mjs <main> [--always] (npm run page-opens -- <main> [--always]):
+// for a head that moves a read of the page, the site is built
 // and the built page is opened three ways; a head that moves none is said so and nothing is built.
 //
 // The case (Dec 10, 2026, the giants' painter's report, work/reports/giants_painter.md): a hand-in whose
@@ -20,6 +21,14 @@ import { freeMbOf, hostOf } from './lib/gate-host.mjs';
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 export const PAGE_OPENS = {
+  /**
+   * The step's name among the scripts of package.json: `npm run page-opens -- <main>`.
+   * PICK (the lead's tb194, Dec 10, 2026, 9:58 PM MT, row O2895: "the scripts name is your pick"): the tool's
+   * own name, as mark-floor and check-config are named. Easy to undo: one word here and one in package.json.
+   */
+  script: 'page-opens',
+  /** What the script runs, word for word. */
+  command: 'node tools/page-opens.mjs',
   /** The word that builds and opens whatever the head moved. */
   always: '--always',
   /** The folder whose files of code are the page's. */

@@ -42,7 +42,7 @@
  */
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
-import { flareLaid } from './flare';
+import { flareShare, paintUnder } from './flare';
 import { eased, layShotShadow } from './hatchets';
 import { BELL } from './open';
 import { ringLeft } from './pyre';
@@ -211,8 +211,9 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
   /** A picture as paint at `body`, then, where the player's `flashing` lays a blow's light, as light added at `glow`. */
   const twice = (sink: WorldSink, name: string, f: Frame, x: number, y: number, sx: number, sy: number, rot: number, alpha: number): void => {
     if (!(alpha > 0)) return;
-    sink.picture(name, x, y, sx, sy, rot, WHITE, alpha * FALCONS.body, f.ax, f.ay, false);
-    if (flareLaid(sink)) sink.picture(name, x, y, sx, sy, rot, WHITE, alpha * FALCONS.glow, f.ax, f.ay, true);
+    const share = flareShare(sink);
+    sink.picture(name, x, y, sx, sy, rot, WHITE, paintUnder(alpha * FALCONS.body, alpha * FALCONS.glow, share), f.ax, f.ay, false);
+    if (share > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, alpha * FALCONS.glow * share, f.ax, f.ay, true);
   };
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'circle' || !(item.size > 0) || !(facts.partRadiusL > 0)) return;
