@@ -13,7 +13,10 @@
 // its own detail under its press, once a settled ride evolved the weapon or made the fusion; (2) over all the
 // settled rides each form opens once, and no other form opens; (3) a receipt of before the evidence, a name the
 // data does not hold, a fusion named among the weapons and a weapon among the fusions open nothing; (4) the road
-// whole: a ride on the page that hears the rules tell an evolution and a fusion, ended by End run, opens both.
+// whole: a ride on the page that hears the rules tell an evolution and a fusion, ended by End run, opens both;
+// (5) the names every object carries (`constructor` and its like: found by the third screens' helper reading the
+// cure, Dec 11, 2026), which the save takes as it takes any name that is not empty, open nothing and break
+// nothing: the page stands, and the form a ride did make is open.
 // PICK, said to the keeper and through him to the lead (Dec 11, 2026): a form is made once a ride that made it
 // is settled, by whatever end; the account keeps no second list.
 // No number of the game is typed: the weapons, the fusions, the level and the mount are the data's own first; the
@@ -132,6 +135,15 @@ describe('O2710: the Codex\'s Armoury opens the evolved forms and the fusions th
       const core = await armouryOf(window, [undefined, { evolved: ['a weapon of no rack', F], fused: ['a fusion of no recipe', A], ...NO_RISE }, { evolved: [], fused: [], ...NO_RISE }]);
       expect(core.screen().id).toBe(ARMOURY);
       expect(openForms(core)).toEqual([]);
+    });
+
+    it(`${window}: the names every object carries, named among the weapons evolved and among the fusions made, open nothing and break nothing: the page stands, and the form a ride did make is open, it alone`, async () => {
+      /** The names of the language's own, not the game's: what `in` finds on every object. */
+      const carried = Object.getOwnPropertyNames(Object.prototype);
+      expect(carried.length, 'the language carries such names').toBeGreaterThan(0);
+      const core = await armouryOf(window, [{ evolved: [...carried], fused: [...carried], ...NO_RISE }, { evolved: [A], fused: [], ...NO_RISE }]);
+      expect(core.screen().id).toBe(ARMOURY);
+      expect(openForms(core)).toEqual([evolvedOf(A)]);
     });
   }
 
