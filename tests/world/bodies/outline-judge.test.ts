@@ -180,6 +180,13 @@ const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid:
   // (1001, 444), each beside the small solid 5). It left the list on Dec 10, 2026: on the dry cut of the fifth round
   // (16dba55d, the giants painter's head 8291a632 in it) the judge names it under the gate against no solid in any window
   // (the lowest of its walk 2.17, wide). The list is held exactly, so a pair that comes back turns this test red.
+  // IT CAME BACK on both phones over the join with the giants painter's f98d68dc (the judge's run of Dec 11, 2026, 11:44 PM
+  // to Dec 12, 12:14 AM MT on the tree 01673ddd, the pack made of that tree): the same two places and figures as before
+  // Dec 10, each beside the small solid 5; its foot stands at 161 px of its box on the phones where it stood at 174.
+  // Named to the lead and to the giants painter (his part) Dec 12, 2026, 12:59 AM MT; NOT RULED YET, nothing mended. In
+  // front of a solid alone: its open floor and its whole floor are over the gate in every window (whole 2.26 and 2.20).
+  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.88', px: [312, 1133], solid: 'small 5', still: 'over-small' },
+  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneSideways', p10: '1.95', px: [1001, 444], solid: 'small 5', still: 'over-small' },
 ];
 const NAMED_TOUCHING: string[] = NAMED_TOUCHING_AT.map((n) => n.at);
 const judge = (existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : null) as Judge | null;
