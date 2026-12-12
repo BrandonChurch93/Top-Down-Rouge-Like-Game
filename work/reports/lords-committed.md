@@ -584,3 +584,9 @@ Next lot: late.ts and by-name.ts.
   - LENT at 2:22 PM to the enemies builder for his one head: the line OWN_DEATH of src/sim/enemies/shards.ts (the list asked of the data by behaviour). Terms: his clause red once, the counts of six files, "no stored ride moves" only after the players' ride. His line with counts and head is owed.
   - NOT RUN: the whole npm test, the build, the rest of tests/capture, tests/lands/la5.
   - Free disk 4847 MB.
+- Dec 11, 2026, 5:53 PM MT. JOURNAL. Lot 14 (src/sim/boss/lords/archon.ts) over agent/lords-o3163 8436c025508bf90361d30c1a08856e8e9cc5a9ff is on its third batch.
+  - MEASURED so far: 144 changes laid; batch one 48 run, 5 stood (A13, A17, A45, A48, A49); batch two 48 run, 0 stood; batch three 23 of 48 run, 4 stood so far (A118, A120, A122, A123).
+  - A draft test file holds A13, A17, A48, A49 (4 passed on the true file, each of the four changes turns it red). A45 changes nothing a state can show. The draft is outside the tree while the batch runs.
+  - LEND CLOSED: the enemies builder mailed at 5:22 PM that the OWN_DEATH line is done on my four terms, head 60c9dc4c9277c67eebe060bb33afae319d6e6e4c on agent/enemies-filebody. STATED by him: his clause red once; 10 files 70 of 70; players' ride 12 passed, 23 failed on his movers, so "no stored ride moves" is NOT said. I ran nothing on his head.
+  - NEW ROW O3222 (the Outrider's pennant and the gold ribbon are drawn by nothing) is named mine by the keeper at 5:12 PM. No path of it is mine. It goes to the lead as a question with the lot's mail.
+  - Free disk 4814 MB.
