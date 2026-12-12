@@ -1,5 +1,56 @@
 # effects_painter: report (newest on top)
 
+## Dec 12, 2026, 8:07 AM MT: THE FIRE TRAIL'S TURNS, THE CAP: each of the twenty rides held by a reading with no layer and a named bound, a control that breaks every bound, a bound above for a joint laid whole, 138.3 and 150 named where they are held (the lead's word of 7:38 AM, his fx151). Tests alone. fx157. No take.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1. It rides in no round before the lead's compare and his word.
+
+THE LEAD'S WORD (7:38 AM MT): "YES, e2304ce6 may go up on a name of your own, as no hand-in, in no round ... BEFORE A HAND-IN: each of the twenty rides is held by a clause that can fail (a reading with no layer, or a named bound), since by your own word (1) a reading through the layer cannot pass the cap whatever is laid; laid whole has a named bound (you measured 19 to 25 in a hundred); the angles 138.3 and 150 are named where they are held."
+
+THE PUSH OF fx156: e2304ce60299d1303735d8d37e7ea72d69b618bc went up at 7:47 AM MT on the prober's GO to a NEW name, agent/world-effects-trail-turns (the prober read "a name of your own" as a name apart, so that c2af9d40 stays on agent/world-effects-looks where a list may hold it). It is no hand-in and rides in no round.
+
+THE HEAD: 32f88d7ed0019ddc10b09d00b135194b9946a15c (one file: tests/world/effects/trail-ends.test.ts +156 -24; parent e2304ce6), then this entry. No src path moves, no it.fails, src/data/MANIFEST.json does not move, no stored ride moves.
+
+WHAT HELD A RIDE BEFORE, said as it is: of the twenty, nineteen were held only by the reading through the layer (which cannot fail) and, for the rides with a joint laid whole, by "more than the cap is laid without the layer" (a floor, no bound above). The straight run alone had a reading with no layer that could fail.
+
+WHAT HOLDS A RIDE NOW (tests/world/effects/trail-ends.test.ts, the describe 'the ends and the turns hold the cap', l.560-745), read with no layer (`drawnAt`) on the pack's own px, new stamps and old, listed either way. A ride's kind is read off its own way and the painter's own rule (`kindOf`, l.596-600), typed for no ride; a clause of its own holds the kinds of the twenty by name (l.693):
+- straight (1): nothing passes the cap.
+- of pieces (13: every joint laid of the pieces of a turn, no two stamps on each other): the ground over the cap is no more than FEW, a fifth of a band's square a joint, and no place reads more than TWO_STAMPS.
+- doubled back (2: the about turn, the hairpin of 160; a joint sharper than `TRAIL_ENDS.wholeOverDeg`, laid whole): the ground over the cap is more than FEW (band lies on band, said as it is) and less than HALF of the ground the trail draws on, and no place reads more than TWO_STAMPS.
+- on itself (4: the square back onto itself, the tight ring, 150 and back, three of 140; two stamps that do not join pass within a band of each other): more than FEW, less than HALF.
+- THE CONTROL (l.701): the same twenty rides with every stamp laid twice over, read the same way, break EVERY bound that holds them (one for the straight run and for a trail on itself, two for the others). So each of the twenty is held by a clause that can fail, and the test shows it failing.
+- THE JOINT'S CLAUSE (l.735; moved here from the describe of the carried pack, where I had set it by mistake): of the places within a band of a joint of two stamps, to either side: laid of pieces, over the cap at no more than one in twenty; laid whole, at more than one in ten AND NOW at no more than three in ten (WHOLE_MOST); its control: the joints of 138.3 and 150 with every stamp laid twice pass three in ten.
+
+MEASURED Dec 12, 2026 (the scratch reader, the test's own reading; grid of a thirty-second of the band, the most read at a sixty-fourth round every joint):
+- TWO_STAMPS (a straight run laid twice, read in the test itself): 0.6080.
+- of pieces: ground over the cap 0.015 to 0.122 of a band's square a joint (the most: 45 and back, old stamps); the most at a place 0.5505 to 0.6077. The control: 1.68 to 2.52 a joint; 0.931 to 0.950 at a place.
+- doubled back: share of the drawn ground over the cap 0.429 to 0.444 (about turn), 0.350 to 0.360 (hairpin); the most at a place 0.5690 to 0.6081. The control: 0.741 and 0.667; 0.950.
+- on itself: share 0.164 to 0.196 (square), 0.283 to 0.308 (tight ring), 0.372 to 0.384 (150 and back), 0.411 to 0.426 (three of 140); the most at a place 0.708 to 0.950 (three and four stamps deep: no bound on it). The control: 0.717 to 0.777.
+- a joint laid whole, within a band of it: 0.194 (136 degrees) to 0.2525 (180), new stamps; old stamps 0.186 to 0.244. The control at 138.3: 0.452 and 0.454; at 150: 0.431.
+- FOUND ON THE WAY, said as it is: with no layer the cured painter lays MORE ground over the cap at a gentle joint than the trail as it was before the cure (a slow curve 0.015 to 0.020 against 0.001; 45 and back 0.095 to 0.122 against 0.012): the pieces of a turn lay thin flames and a wedge's slant on a band. The player does not see it: the scene's one layer holds the cap (R70). It is why the bound of pieces is a bound and not nought.
+
+WHERE 138.3 AND 150 ARE HELD (tests/world/effects/trail-ends.test.ts):
+- l.347-348, both: "a turn of ${deg} degrees, sharper than the pick: each stamp is laid whole from end to end, with the outer wedge alone".
+- l.404-406, both: "a joint of 55 degrees and over ...: the stamp laid second shows no run of bare ground longer than a tenth of the band".
+- l.443-444, both (JOINTS): "on a run of four stamps, short stamps and long, at every joint from a straight run to the about turn: no run of bare ground longer than a tenth of the band".
+- l.572, 150: the ride '150 and back', of the kind on itself (its third stamp lies within three quarters of a band of its first).
+- l.735-744, both, NAMED IN THE TITLE: the joint's clause, with no layer, the floor of one in ten, the bound above of three in ten, and the control.
+138.3 is the joint an eight-way steer of 135 draws on the game's own page (assets-src/fx-trail/proof/turn-strip-wide-ebdb7256.measures.json, turnStatedDeg); 150 is an angle of the test's own choosing.
+
+MY PICKS (rule 24 (1)), each with its reason; none is a number of the game, each is a bound of a test:
+- FEW = a fifth of a band's square a joint (l.632). It is the standing pick of the joint's clause (one place in twenty within a band of the joint: the square of two bands) said as ground, so that a ride of many joints is read by one measure. Measured 0.122 at the most; the control 1.68 at the least.
+- HALF of the ground the trail draws on (l.639). An about turn lays its second stamp wholly on its first and a trail of two stamps can lie on itself no further: it reads 0.444. The control reads 0.667 at the least. Half lies between.
+- TWO_STAMPS (l.646): not typed, read in the test from a straight run laid twice; the bound says a joint never lays three deep. Held on the fifteen rides that do not lie on themselves by stamps that do not join.
+- WHOLE_MOST = three places in ten (l.727): two bands wholly on each other cover a quarter of the square of two bands round a joint (0.2525 at 180); the next tenth over the quarter. The control reads 0.43 to 0.45.
+- THE CONTROL IS A DOUBLED RUN, not the trail as it was before the cure: the trail before the cure lays LESS over the cap at a gentle joint (above), so it would break no bound of the pieces. What the bounds guard against is more laid at a place than the painter means to lay: every stamp laid twice is that fault made whole.
+- NOT BUILT: a bound on the most at a place for a trail on itself (it lies three and four deep by its own way; the layer holds it); a ride of 138.3 among the twenty (the lead's count is twenty; the joint's clause holds 138.3 to either side).
+
+MEASURED on the tree of 32f88d7ed0019ddc10b09d00b135194b9946a15c (the file's blob e5e54d65): the file alone, 74 passed of 74 (72 before); npx tsc --noEmit exit 0; the list (tests/world/effects, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/tools/parts, tests/tools/skips.test.ts, with --fsModuleCache=false) exit 0: 94 files, 1,434 passed, 0 failed, 9 expected failures; node tools/skips.mjs --check exit 0, 174 rows. NOT RUN: npm run build (no src path moves; the build of 6:54 AM stands for ebdb7256's src), the whole npm test (the lead's rule). SAID AS IT IS: the first measure of this lot was of a tree three comment lines older (a comment of mine called 150 an angle of the game's own page, which it is not); the three ran again on the tree as committed.
+
+NOT DONE: the lead's look at the sheet of fx156 and his word on its three faults (the step at 94.9, the paler wedge, the flat patch at 138.3) stand open; no film; the other three windows; the cure is not judged.
+
+TAKES: none new; 48 kept since Dec 3, 2026, 2:32 AM MT. WORKING MINUTES: 13,145 at this stamp.
+
 ## Dec 12, 2026, 7:19 AM MT: THE FIRE TRAIL'S BARE RUNS AT A JOINT, THE SECOND CURE (the keeper's row O2740, its remainder; the lead's word of 6:20 AM, fx150): a failing test first, the cure in my own painter, the three steers on stills beside the first cure and without. fx156. No take.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
