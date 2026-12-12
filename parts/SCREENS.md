@@ -4,7 +4,7 @@ BUILT here means "every listed piece is a painted piece of the pack": every item
 
 THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 46. TWO, not built by by-code rows not judged final alone: 0 (none); the rows: none. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
 
-Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 4935 carried files, 189540 pieces listed, 189540 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
+Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 5079 carried files, 192968 pieces listed, 192968 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
 
 | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | revive_prompt | 12 | 450 of 450 | 0 | 0 | every listed piece painted | - |
 | post_revive | 12 | 378 of 378 | 0 | 0 | every listed piece painted | - |
 | controller_lost | 24 | 1405 of 1405 | 0 | 0 | every listed piece painted | - |
-| victory | 108 | 2827 of 2827 | 0 | 0 | every listed piece painted | - |
+| victory | 252 | 6255 of 6255 | 0 | 0 | every listed piece painted | - |
 | defeat | 132 | 3343 of 3343 | 0 | 0 | every listed piece painted | - |
 | title | 96 | 1218 of 1218 | 0 | 0 | every listed piece painted | - |
 | main_menu | 1020 | 27590 of 27590 | 0 | 0 | every listed piece painted | - |
