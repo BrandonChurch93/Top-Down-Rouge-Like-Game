@@ -81,12 +81,14 @@ describe('the Bestiary reads the account (O2687)', () => {
 describe('the Achievements read the account (O2687)', () => {
   const [one, two] = achievements.achievementIds() as [string, string];
   const account = (done: Record<string, number>): Kept => ({ ...poor(), records: { ...poor().records, achievements: done } });
+  /** Every task of the catalogue at the count of a thing that has not happened (O3257: an account's missing record reads so). */
+  const NOUGHTS: Record<string, number> = Object.fromEntries(achievements.achievementIds().map((id) => [id, 0]));
   it('its purse is the account\'s gold', () => {
     expect(achievements.viewOf(poor()).wallet).toBe(GOLD);
   });
-  it('how far each task has got is the account\'s record of it', () => {
+  it('how far each task has got is the account\'s record of it, a task with no record standing at nought (O3257)', () => {
     const done = { [one]: achievements.targetOf(one) - 1 };
-    expect(achievements.viewOf(account(done)).done).toEqual(done);
+    expect(achievements.viewOf(account(done)).done).toEqual({ ...NOUGHTS, ...done });
   });
   it('a task at its target is granted, and one short of it is not', () => {
     const view = achievements.viewOf(account({ [one]: achievements.targetOf(one), [two]: achievements.targetOf(two) - 1 }));
@@ -96,7 +98,7 @@ describe('the Achievements read the account (O2687)', () => {
     const was: achievements.AchievementsView = { ...achievements.shownView(), chosen: two };
     const view = achievements.viewOf(poor(), was);
     expect(view.chosen).toBe(two);
-    expect([view.wallet, view.done, view.granted]).toEqual([GOLD, {}, []]);
+    expect([view.wallet, view.done, view.granted]).toEqual([GOLD, NOUGHTS, []]);
   });
   it('the binder lays the view it is handed, in every file: the purse says the view\'s gold', () => {
     const view = achievements.viewOf(poor());
