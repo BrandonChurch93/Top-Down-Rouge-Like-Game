@@ -8,7 +8,12 @@
 // hold the faint ring, so today's build.py does not make them as they stand. This file holds every part
 // build.py makes (a part of the unit that holds a prepared.json) to the maker's rule, on the files on disk.
 // The floor is asked of the pack's own cleaner, alpha by alpha; nothing here is a number of the game.
-// A part cut by hand (its own derive.py) is not held here: its row is O3330.
+// Row O3330 (Dec 12, 2026): a part cut by hand has a derive.py of its own, and none of those read the pack's
+// floor. The Houndmaster's made his edge and rim files as they stood, with the faint ring in every one (his
+// outline's outermost soft step comes out there at his size; the other eight held none). So the last two clauses
+// hold EVERY part of the unit, in edge/ and in rim/, and ask of each maker that it reads the floor from the
+// pack's cleaner. The Fox Plunder-Rider's derive.py is not this painter's to edit (his folder is read only to
+// this seat): his files are held, his maker is not asked.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -36,10 +41,19 @@ function faintOf(p: Picture): number {
   for (let i = 3; i < p.rgba.length; i += 4) if (FAINT[p.rgba[i]!]) n += 1;
   return n;
 }
-const edgesOf = (part: string): string[] => {
-  const dir = join(ROOT, 'assets-src', part, 'edge');
+const madeOf = (part: string, sub: string): string[] => {
+  const dir = join(ROOT, 'assets-src', part, sub);
   return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.png')).sort() : [];
 };
+const edgesOf = (part: string): string[] => madeOf(part, 'edge');
+/** The folders of a part whose pictures a maker lays round a key: the outline pair and, for an elite, its rim. */
+const LAID = ['edge', 'rim'];
+/** The part whose maker this seat may not edit. */
+const NOT_MINE = 'body-la1-fox-plunder-rider';
+/** The makers that lay an edge: build.py for the parts it makes, a hand-cut part's own derive.py. */
+const MAKERS = ['src/world/bodies/big/dev/build.py', ...PARTS.filter((p) => !BUILT.includes(p) && p !== NOT_MINE).map((p) => `assets-src/${p}/derive.py`)];
+/** What a maker that reads the floor names: the pack's cleaner, by its file and by its name. */
+const CLEANER = ['pipeline/art/lib/image.mjs', 'cleanAlpha'];
 
 describe('the edge files of the parts build.py makes, and what the pack clears', () => {
   it('reads the unit\'s list and the pack\'s cleaner: some alpha above none is cleared, and a solid pixel is not', () => {
@@ -83,5 +97,29 @@ describe('the edge files of the parts build.py makes, and what the pack clears',
       if (files > 0) holding.push(`${part}: ${files} of its ${edges.length} edge files hold ${pixels} pixels the pack clears`);
     }
     expect(holding).toEqual([]);
+  });
+
+  it('finds no pixel the pack clears in any edge or rim file of ANY part of the unit, cut by hand or not', () => {
+    const holding: string[] = [];
+    for (const part of PARTS) {
+      for (const sub of LAID) {
+        let files = 0, pixels = 0;
+        const made = madeOf(part, sub);
+        for (const f of made) {
+          const n = faintOf(readPng(join(ROOT, 'assets-src', part, sub, f)));
+          if (n > 0) { files += 1; pixels += n; }
+        }
+        if (files > 0) holding.push(`${part}: ${files} of its ${made.length} ${sub} files hold ${pixels} pixels the pack clears`);
+      }
+      expect(madeOf(part, LAID[0]!).length, part).toBeGreaterThan(0);
+    }
+    expect(holding).toEqual([]);
+  });
+
+  it('finds that every maker of an edge reads the floor from the pack\'s cleaner', () => {
+    // build.py and the derive.py of each hand-cut part of this seat: more than the one
+    expect(MAKERS.length).toBeGreaterThan(['src/world/bodies/big/dev/build.py'].length);
+    const deaf = MAKERS.filter((m) => { const text = readFileSync(join(ROOT, m), 'utf8'); return !CLEANER.every((w) => text.includes(w)); });
+    expect(deaf).toEqual([]);
   });
 });
