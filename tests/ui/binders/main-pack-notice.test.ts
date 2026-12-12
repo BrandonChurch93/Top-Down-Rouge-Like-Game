@@ -27,7 +27,7 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { NOTICE_ADDED, NOTICE_REMOVED } from '../../../src/packs/owned';
 import { emptyKept, openLevel } from '../../../src/ui/binders/g2/account';
-import { ABANDONED, EARNED, LEVEL_SELECT, RESUME_CARD, UPGRADES, bind, doorKey, leftMain, press, screens, viewOf } from '../../../src/ui/binders/main_menu';
+import { ABANDONED, EARNED, LEVEL_SELECT, RESUME_CARD, UPGRADES, WITH_RECORD, bind, doorKey, leftMain, press, screens, viewOf } from '../../../src/ui/binders/main_menu';
 import type { MainView, Receipt, Said } from '../../../src/ui/binders/main_menu';
 import type { Composed, Item } from '../../../src/ui/compose';
 import type { Rect } from '../../../src/ui/window-rule';
@@ -43,7 +43,8 @@ const SCREEN = screens[0];
 const [NONE, ONE] = [[].length, [SCREEN].length];
 /** The moments of a lock tip, by the word their names hold (src/ui/binders/main_menu.ts, `MainMoment`). */
 const TIP = 'tooltip';
-const FILES = carried(SCREEN).filter((c) => !c.moment.includes(TIP));
+/** And none that says the record of the open level: while a notice stands the binder takes no such file (`momentOf`; tests/ui/binders/g2-main-longest.test.ts holds it). */
+const FILES = carried(SCREEN).filter((c) => !c.moment.includes(TIP) && !c.moment.endsWith(WITH_RECORD));
 const REST: MainView = { gold: NONE, open: openLevel(emptyKept()), run: false, doors: [], tip: null };
 /** The reason line of a ride the build cannot read, by its key in the data's text: the dark card alone holds it (row O2618). */
 const UNREAD_REASON = 'menu.resume.incompatible';

@@ -69,7 +69,39 @@ clean place there stops the lay.
 """
 
 
+# THE RECORD OF THE OPEN LEVEL ON LEVEL SELECT (the keeper's row O3220, marked for the first ten minutes; floor reader
+# 3's failing test tests/app/main-longest-line.test.ts; RULE 24, my pick inside the lent composer), laid Dec 11, 2026:
+# game-plan/GAME-PLAN-text.md l.346, `menu.main.longest`, "Longest survived {clock}", "Best time on an uncleared
+# level; left off until a run on that level has ended"; game-plan/SCREENS-menus.md l.191: "Use the same words wherever
+# the menu repeats a stage record". The planning lays the line once, in `after_abandon` (its view `left`), with the
+# receipt of that ride; the game shows a Main after a ride lost or ended with no receipt, with a ride kept, with a
+# lock tip, under a banner. So every moment the game carries of Main is laid once more with the module's own second
+# line under LEVEL SELECT (its ls_lines() and ls_h(): the plate grows by the line and the column over it is the
+# module's own), named `<moment>_longest_not_approved`. The view is the module's own, told `longest` as its `left`
+# is, handed to it for the build and taken back: no code of the module is changed.
+LONGEST = '_longest'
+PLANNING_COPY = {'view_victory'}        # carried, and the build's own copy of it stands for it (`view_victory_not_approved`)
+
+
 def more(mod):
+    own = _own(mod)
+    return own + _with_record(mod, own)
+
+
+def _with_record(mod, own):
+    import json, banner_room
+    carried = json.load(open(banner_room.CARRY, encoding='utf-8'))['screens'][mod.ID]
+    plan = [m for m in mod.moments() if m['id'] in carried and m['id'] not in PLANNING_COPY]
+    return [{'id': f"{m['id'][:-len(MARK)] if m['id'].endswith(MARK) else m['id']}{LONGEST}{MARK}",
+             'entry': f"{m['entry']}; a ride on the open level has ended (GAME-PLAN-text.md l.346; row O3220)",
+             'state': dict(m['state'], longest=True),
+             'note': f"NOT APPROVED. PROPOSAL moment (not in the list): `{m['id']}` with `Longest survived` as the second line of LEVEL "
+                     'SELECT, as the planning\'s `after_abandon` lays it: the plate grows by the line (the module\'s ls_h) and the '
+                     'column over it stands as the module lays it then. Nothing else differs.'}
+            for m in plan + own]
+
+
+def _own(mod):
     return [
         {'id': 'cannot_save_not_approved', 'entry': 'The early menu, storage refuses a write (exact rules H7; OWED O88)',
          'state': {'view': 'early', 'banner': 'cannot_save'},
@@ -260,6 +292,7 @@ def build(mod, S, m):
     """_build; then, for a lock tip beside the Resume card whose place by the module lies on a word, a control or a
     banner, the place of the PICKS in the head of this file (`_settle`). Every other moment is _build's, untouched."""
     lay = _build(mod, S, m)
+    if m['state'].get('longest') and not any(_holds(e, {'menu.main.longest'}) for e in lay['elements']): raise mod.LayoutError(f"{m['id']}: the module laid no line of the record")
     if m['state']['view'] not in (SAVED_LOCKED, UNREAD_LOCKED, VICTORY_LOCKED) or not m['state'].get('tip') or not _lies_on(mod, lay): return lay
     if S.is_upright and m['state']['view'] != VICTORY_LOCKED:                       # the card gives its next step, then the one after
         real = mod.P.card_plan
@@ -297,6 +330,10 @@ def _build(mod, S, m):
     (rule 24) where it lies on one: the tooltip is asked for in the page's room beside the badge, S.gap clear of
     it, so that it stays by its door; where the library holds none there, the module's own answer follows: the
     other side, else the notice of P2C-147 (g)."""
+    if m['state'].get('longest') and not all(v.get('longest') for v in mod.VIEWS.values()):      # every view of the module told the record, for this build alone
+        views = mod.VIEWS; mod.VIEWS = {k: dict(v, longest=mod.A['clock']) for k, v in views.items()}
+        try: return _build(mod, S, m)
+        finally: mod.VIEWS = views
     view = m['state']['view']
     if view in HANDED and view not in mod.VIEWS:      # the module's own view, told one thing more, for this build alone
         mod.VIEWS[view] = dict(mod.VIEWS[HANDED[view][0]], **HANDED[view][1])

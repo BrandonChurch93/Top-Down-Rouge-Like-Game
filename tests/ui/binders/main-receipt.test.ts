@@ -18,7 +18,7 @@ import { count, each, named } from '../../../src/ui/bind';
 import type { BindContext } from '../../../src/ui/bind';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { widths } from '../../../src/ui/own-words';
-import { EARNED, LEVEL_SELECT, STORE, UPGRADES, bind, doorKey, momentOf, press, screens, viewOf } from '../../../src/ui/binders/main_menu';
+import { EARNED, LEVEL_SELECT, STORE, UPGRADES, WITH_RECORD, bind, doorKey, momentOf, press, screens, viewOf } from '../../../src/ui/binders/main_menu';
 import type { MainView } from '../../../src/ui/binders/main_menu';
 import { emptyKept, openLevel } from '../../../src/ui/binders/g2/account';
 import { saveA } from '../../../src/ui/binders/fixtures/account';
@@ -31,7 +31,8 @@ import type { Carried } from './g2-kit';
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const SCREEN = screens[0];
-const FILES = carried(SCREEN);
+/** The files that say the record of the open level are read apart, each with a view that holds one: tests/ui/binders/g2-main-longest.test.ts. */
+const FILES = carried(SCREEN).filter((f) => !f.moment.endsWith(WITH_RECORD));
 const NONE = [].length;
 /** The receipt's key (game-plan/GAME-PLAN-text.md, the table of the Abandon prompt). */
 const KEY = 'menu.abandon.receipt';

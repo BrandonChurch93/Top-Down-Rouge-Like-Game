@@ -6,7 +6,7 @@ import { levels } from '../../../src/data/index';
 import { clockText, each, kids, named } from '../../../src/ui/bind';
 import { BINDERS } from '../../../src/ui/bound';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { EARNED, LEVEL_SELECT, READ_ONLY, RESUME_CARD, SHUT_READ_ONLY, STORE, UNSAVED, UPGRADES, VICTORY_BUILT, VIEW_VICTORY, bind, doorKey, lockKey, momentOf, press, readOnly, screens, show, viewOf } from '../../../src/ui/binders/main_menu';
+import { EARNED, LEVEL_SELECT, READ_ONLY, RESUME_CARD, SHUT_READ_ONLY, STORE, UNSAVED, UPGRADES, VICTORY_BUILT, VIEW_VICTORY, WITH_RECORD, bind, doorKey, lockKey, momentOf, press, readOnly, screens, show, viewOf } from '../../../src/ui/binders/main_menu';
 import type { Door, MainView, Pending } from '../../../src/ui/binders/main_menu';
 import { TABS } from '../../../src/ui/binders/codex_armoury';
 import { emptyKept, openLevel, rideOf } from '../../../src/ui/binders/g2/account';
@@ -23,7 +23,8 @@ vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const SCREEN = screens[0];
 /** The build's copy of the planning's VIEW VICTORY (not approved) is read apart, from where it is laid: carried or not, the tests of the others stand. */
-const FILES = carried(SCREEN).filter((f) => f.moment !== VICTORY_BUILT);
+/** The moments that say the record of the open level (row O3220) are read apart too, each against the moment it is laid from: tests/ui/binders/g2-main-longest.test.ts. */
+const FILES = carried(SCREEN).filter((f) => f.moment !== VICTORY_BUILT && !f.moment.endsWith(WITH_RECORD));
 const COPIES = laid(SCREEN).filter((f) => f.moment === VICTORY_BUILT);
 const NONE = [].length;
 const doorOn = (elements: LayoutElement[], door: Door): LayoutElement | undefined => [...each(elements)].find((el) => el.text_key === doorKey(door));
