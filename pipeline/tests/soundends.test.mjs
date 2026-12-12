@@ -194,3 +194,81 @@ test('sound ends: no trigger of the list waits (each is named by a line that sta
   assert.ok(onlyEnds.length > 0);
   for (const n of onlyEnds) assert.ok(n in made.counts.byTrigger, n);
 });
+
+test('sound ends: a loop that starts as a body goes under the ground ends when the last body of its kind under the ground comes up, not when the first one does', () => {
+  // The sound's builder's finding of Dec 10, 2026, 7:46 AM MT (MEASURED by him on main 57b00891): such a loop is
+  // one voice a kind, and an end at one body's coming up cuts it while others of the kind are still under.
+  const W = Object.fromEntries(rows.filter((r) => r.cells[0] === 'word').map((r) => [r.cells[2], r.cells[3]]));
+  const JOIN = triggers.join;
+  const startsUnder = (id) => triggers.cues[id].filter((p) => p.trigger === 'enemyBeat' && p.key.split(JOIN)[1] === W.under);
+  const under = made.loops.filter((id) => startsUnder(id).length > 0);
+  assert.ok(under.length > 1, 'more than one loop starts as a body goes under');
+  const LAST_UP = 'lastUp.body';
+  const listed = triggers.triggers.find((t) => t.name === LAST_UP);
+  assert.ok(listed, `the list of triggers holds ${LAST_UP}`);
+  // told from more than one event of the rules, as the trigger of a weapon laid down is: no one event stands on its row
+  assert.equal(listed.source, 'rules');
+  assert.ok(!('event' in listed));
+  assert.equal(listed.key, triggers.triggers.find((t) => t.name === 'lastGone.body').key);
+  for (const id of under) {
+    const body = startsUnder(id)[0].key.split(JOIN)[0], ends = made.ends[id];
+    assert.deepEqual(ends[0], { trigger: LAST_UP, key: body }, id);
+    assert.ok(!ends.some((l) => l.trigger === 'enemyBeat'), `${id}: no end at one body's own beat`);
+    assert.ok(ends.some((l) => l.trigger === 'lastGone.body' && l.key === body), id);
+    assert.equal(ends[ends.length - 1].trigger, 'runEnded', id);
+  }
+  // no other loop ends at it, and no word row is left that the ends no longer read
+  for (const id of made.loops) if (!under.includes(id)) assert.ok(!made.ends[id].some((l) => l.trigger === LAST_UP), id);
+  const read = fs.readFileSync(path.join(ROOT, 'pipeline/lib/soundends.mjs'), 'utf8');
+  for (const w of Object.keys(W)) assert.ok(read.includes(`W.${w}`), `the word row "${w}" is read by the ends`);
+});
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('sound ends: a header of other columns, a word row of no word or no value, a row of no cue, a plan line of a row that is no cue, a cue taken by none and an end of no trigger each stop the build by name', () => {
+  const fails = (o, re) => assert.throws(() => run(o), (e) => e instanceof SoundEndError && re.test(e.message), String(re));
+  const lines = whereText.split('\n');
+  const text = (list) => `${lines[0]}\n${list.map((r) => r.cells.join('\t')).join('\n')}\n`;
+  // the header: a column more, a column fewer
+  fails({ where: [`${lines[0]}\tx`, ...lines.slice(1)].join('\n') }, /: the header must be /);
+  fails({ where: [lines[0].split('\t').slice(0, -1).join('\t'), ...lines.slice(1)].join('\n') }, /: the header must be /);
+  // a word row: a name the ends do not read, with a value; a name they read, with none
+  const word = rows.find((r) => r.cells[0] === 'word');
+  fails({ where: text([...rows, { cells: [word.cells[0], '', `${word.cells[2]}x`, word.cells[3], ''] }]) }, new RegExp(`:${rows.length + 2}: "${word.cells[2]}x" is no word the ends read$`));
+  fails({ where: text(rows.map((r) => (r === word ? { cells: [word.cells[0], '', word.cells[2], '', ''] } : r))) }, new RegExp(`:${word.line}: "${word.cells[2]}" is no word the ends read$`));
+  // a row of a cue the list does not hold
+  const first = hand[0];
+  assert.ok(!(`${first.cells[1]}x` in sound.cues));
+  fails({ where: text(rows.map((r) => (r === first ? { cells: [first.cells[0], `${first.cells[1]}x`, ...first.cells.slice(2)] } : r))) }, new RegExp(`:${first.line}: "${first.cells[1]}x" is no cue of the plan's sound list$`));
+  // the plan's line is a row still, of a name that is no cue of the list
+  const taken = hand.find((r) => r.cells[0] === 'takenBy');
+  assert.ok(taken, 'a row of a cue taken by another');
+  const at = Number(taken.cells[4]) - 1, planLines = planText.split('\n'), id = /^\| ([A-Z]\d+) \|/.exec(planLines[at])[1];
+  assert.ok(!(`${id}0` in sound.cues));
+  fails({ plan: planLines.map((l, i) => (i === at ? l.replace(id, `${id}0`) : l)).join('\n') }, new RegExp(`:${taken.line}: line ${taken.cells[4]} of .* is no row of the sound list any more`));
+  // the cue that takes it is no cue of the list
+  fails({ where: text(rows.map((r) => (r === taken ? { cells: [...taken.cells.slice(0, 3), `${taken.cells[3]}x`, taken.cells[4]] } : r))) }, new RegExp(`:${taken.line}: "${taken.cells[3]}x" is no cue of the plan's sound list$`));
+  // an end the rules name stands on a trigger the list no longer holds
+  const loop = made.loops[0], last = made.ends[loop][made.ends[loop].length - 1].trigger;
+  const fewer = clone(triggers); fewer.triggers = fewer.triggers.filter((t) => t.name !== last);
+  fails({ triggers: fewer }, new RegExp(`^"${last.replace('.', '\\.')}" is no trigger of the sound triggers: the ends name it$`));
+});
+
+test('sound ends: a loop with no start has no end, and is named; a piece of music does not end at a screen where it starts, though another piece starts there too', () => {
+  const fails = (o, re) => assert.throws(() => run(o), (e) => e instanceof SoundEndError && re.test(e.message), String(re));
+  // a loop no row by hand speaks of, with its starts gone
+  const bare = made.loops.find((id) => !hand.some((r) => r.cells[1] === id || r.cells[3] === id));
+  assert.ok(bare, 'a loop no row by hand speaks of');
+  const none = clone(triggers); none.cues[bare] = [];
+  fails({ triggers: none }, new RegExp(`^The loop ${bare} has no end: its starts name none$`));
+  // two pieces of music at one screen: the piece that starts there does not end there
+  const music = new Set(sound.musicOrder);
+  const screenOf = (id) => (triggers.cues[id] ?? []).filter((l) => l.trigger.endsWith('.screen'));
+  const piece = made.loops.find((id) => music.has(id) && screenOf(id).length > 0);
+  assert.ok(piece, 'a piece of music that loops and starts at a screen');
+  const own = screenOf(piece), other = sound.musicOrder.find((id) => id !== piece && screenOf(id).length > 0 && !screenOf(id).some((l) => own.some((o) => o.key === l.key)));
+  assert.ok(other, 'another piece of music, of other screens');
+  const both = clone(triggers); both.cues[other] = [...both.cues[other], clone(own[0])];
+  const r = run({ triggers: both });
+  for (const o of own) assert.ok(!r.value.ends[piece].some((l) => l.trigger === o.trigger && l.key === o.key), `${piece} ends at its own screen ${o.key}`);
+  assert.deepEqual(r.value.ends[piece], made.ends[piece]);
+});

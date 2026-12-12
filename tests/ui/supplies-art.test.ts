@@ -11,6 +11,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { fallbackCard } from '../../src/sim/cards/hand';
 import type { HandCard, State } from '../../src/sim/contract/index';
+import { PANE } from '../../src/ui/binders/hand-detail';
 import { bound } from '../../src/ui/bound';
 import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
@@ -40,7 +41,8 @@ const kidsOf = (el: LayoutElement): LayoutElement[] => el.children ?? [];
 function* each(elements: readonly LayoutElement[]): Generator<LayoutElement> {
   for (const el of elements) { yield el; yield* each(kidsOf(el)); }
 }
-const cardsOf = (elements: readonly LayoutElement[]): LayoutElement[] => [...each(elements)].filter((el) => el.role === 'row' && el.name.startsWith('card ') && el.hidden !== true);
+// A whole choice laid a second time, beside its list, is no card of the hand: the hand names it as a pane (src/ui/binders/hand-detail.ts, `PANE`; the keeper's row O2768).
+const cardsOf = (elements: readonly LayoutElement[]): LayoutElement[] => [...each(elements)].filter((el) => el.role === 'row' && el.name.startsWith('card ') && el.name !== PANE && el.hidden !== true);
 /** The card's own picture: the place the binder lays it in (src/ui/binders/level_up.ts, `art`). */
 const artOf = (card: LayoutElement): LayoutElement | undefined => [...each(kidsOf(card))].find((el) => / art$/.test(el.name) && el.picture !== undefined && el.hidden !== true);
 
@@ -104,7 +106,10 @@ describe('O1456: the pictures of Heal and Gold', () => {
         // What the painter is told: one file a card, each its own (the strip over the hand shows the ride's items by theirs).
         const told = composedOf(laid, family).items.flatMap((item: Item) => (item.kind !== 'text' && item.art !== undefined ? [item.art] : []));
         const arts = told.filter((art) => !ITEM_ADDRESSES.has(art.address));
-        expect(arts.map((art) => art.address)).toEqual(cards.map((card) => itemAddress(supplyOf(card.kind as (typeof SUPPLY_KINDS)[number]))));
+        // A whole choice laid a second time says one card of the hand again, after them, by that card's own file (the keeper's row O2768).
+        const pane = [...each(laid.elements)].find((el) => el.role === 'row' && el.name === PANE && el.hidden !== true);
+        const twice = pane === undefined ? [] : cards.filter((_, i) => shown[i]!.state !== undefined && shown[i]!.state === pane.state);
+        expect(arts.map((art) => art.address)).toEqual([...cards, ...twice].map((card) => itemAddress(supplyOf(card.kind as (typeof SUPPLY_KINDS)[number]))));
         for (const art of arts) expect(art.fit).toBe(WHOLE);
       });
     }

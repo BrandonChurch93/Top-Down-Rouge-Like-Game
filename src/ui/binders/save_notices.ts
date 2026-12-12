@@ -7,6 +7,8 @@ import type { LayoutElement } from '../layouts';
 import { saveA } from './fixtures/account';
 import { UNREADABLE, show as showResume } from './resume_panel';
 import type { ResumeView } from './resume_panel';
+import { viewIn } from './g2/view';
+import { layOwnPointedRules } from '../own-rules';
 import type { Step } from '../road';
 
 export const screens = ['save_notices'] as const;
@@ -48,6 +50,14 @@ export const OFFERS: Record<Trouble, readonly string[]> = {
   damaged: ['menu.save.export_code', 'menu.save.play_unsaved', 'menu.save.delete_btn'],
   controller_lost: [],
 };
+/**
+ * The storage banner where a Retry found the stored profile changed while this page could not save (exact rules
+ * H7, l.131; the lead's ruling sb47 of Dec 11, 2026, with the keeper's rows O2851 and O2978): its one sentence
+ * and its two ways on, Export code first and the return to the saved profile after it. Retry save is none of
+ * them. The words are marked picks of the data (pipeline/words.picks.tsv), working words until approved.
+ */
+export const CHANGED_SAYS = 'menu.save.changed';
+export const CHANGED_OFFERS = ['menu.save.export_btn', 'menu.save.load_saved'] as const;
 
 /** Lay the menu's own values under a notice: the wallet, the open level and the saved run's card, where the file holds them. */
 export function show(elements: LayoutElement[], menu: ResumeView): void {
@@ -63,10 +73,21 @@ export function shownView(): ResumeView {
   return { wallet: a.wallet, open: a.open, run: a.run ?? UNREADABLE };
 }
 
-export const bind: Binder = (elements) => show(elements, shownView());
+export const bind: Binder = (elements, ctx) => {
+  // The view the road hands (the menu's own, behind the notice), or Save A where it hands none (the keeper's row O2687).
+  show(elements, viewIn<ResumeView>(ctx) ?? shownView());
+  // Every stand-in of the pointed rule that is this screen's own is laid from the kit (src/ui/pointed-rule.ts:
+  // arm, star, arm mirrored in the rule's own box), after the view; a rule of the screen copied behind it stays
+  // as that screen's own binder leaves it (src/ui/own-rules.ts).
+  layOwnPointedRules(elements);
+};
 
 /** What a notice is: the trouble, and the view it lies on. */
-export interface NoticeView { trouble: Trouble; ground: Ground }
+export interface NoticeView {
+  trouble: Trouble; ground: Ground;
+  /** The storage banner alone: the stored profile changed while this page could not save (`CHANGED_OFFERS`). */
+  changed?: boolean;
+}
 export const DELETE_SAVE = 'delete_save';
 export const TITLE = 'title';
 /** What each offer of a notice asks: a deed of the save and what follows, or the screen it opens. */
@@ -75,6 +96,7 @@ const ASKS: Readonly<Record<string, { deed: string; then: 'stay' | { screen: str
   'menu.save.export_btn': { deed: 'export', then: 'stay' },
   'menu.save.export_code': { deed: 'export', then: 'stay' },
   'menu.save.take_over': { deed: 'take_over', then: 'stay' },
+  'menu.save.load_saved': { deed: 'load_saved', then: 'stay' },
   'menu.save.play_unsaved': { deed: 'play_unsaved', then: { screen: TITLE } },
   'menu.save.delete_btn': { open: DELETE_SAVE, with: { step: 'first' } },
 };
@@ -83,7 +105,8 @@ const ASKS: Readonly<Record<string, { deed: string; then: 'stay' | { screen: str
  * Null for a control of the view under the notice: that view's own reducer takes it.
  */
 export function press(view: NoticeView, control: string): Step<NoticeView> | null {
-  const ask = OFFERS[view.trouble].includes(control) ? ASKS[control] : undefined;
+  const offers: readonly string[] = view.trouble === 'storage' && view.changed === true ? CHANGED_OFFERS : OFFERS[view.trouble];
+  const ask = offers.includes(control) ? ASKS[control] : undefined;
   if (ask === undefined) return null;
   return 'open' in ask ? { kind: 'open', view, screen: ask.open, with: ask.with } : { kind: 'deed', view, deed: { type: ask.deed }, then: ask.then };
 }

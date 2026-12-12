@@ -1,10 +1,10 @@
-// The command of the riders: `node bots/run.mjs --level LA1.1 --seeds N [--rider none|expected|all] [--model-way]`.
+// The command of the riders: `node bots/run.mjs --level LA1.1 --seeds N [--seed-from K] [--rider none|expected|all] [--model-way]`.
 // It plays every seed of every rider to an end through the loop of the rules, by logged inputs only, writes
 // each run's replay file and prints the table. All reading and writing of files goes through `io`, which
 // bots/run.mjs gives; nothing here reads the machine.
 import type * as SimModule from '../src/sim/index';
 import type { CapRowName, InputBody, LevelId, Modules, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../src/sim/contract/index';
-import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, FEEL_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readBuyOrder, readCardScore, readLandArrival, readModelOutput, readModelSeeds, readPickupShare, readRecipes, readTopHudShare } from './plan';
+import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, FEEL_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readBuyOrder, readCardScore, readModelOutput, readModelSeeds, readPickupShare, readRecipes, readTopHudShare } from './plan';
 import { readTargetsMore } from './bands';
 import { barViewOf, owedRule } from './bar-view';
 import type { BarKind, BarRule } from './bar-view';
@@ -12,7 +12,7 @@ import type { LevelFacts, RiderName } from './plan';
 import { playRun } from './play';
 import type { RunRecord, SimLike } from './play';
 import { RIDER_NOTE, RIDES_WITH, makeMind } from './policy';
-import { ownsRevive, ranksBought, riderStart } from './riders';
+import { expectedGoldOf, ownsRevive, ranksBought, riderStart } from './riders';
 import { NOT_THE_PLANS_EXPECTED, NO_CELL_NOTE, harmNotes, holdsElites, printTable, show, withoutElites } from './table';
 import type { RiderRuns, TableInput } from './table';
 
@@ -43,6 +43,15 @@ export interface Args {
    * riders start as a new save's first Ride, and no ride of the gate holds it (it is refused beside --check).
    */
   unlock?: string[];
+  /**
+   * `--seed-from K`: the first seed each rider rides, in place of the model's first (bots/plan.ts,
+   * readModelSeeds): the rides are of seeds K to K + N - 1 and the table's head says so; nothing else moves (row
+   * O2938 of work/OWED.md, the riders' table of a level the lead names, floor reader 1 the hand; his word of
+   * Dec 10, 2026, 10:39 PM MT: "riding seeds K to K+N-1 of each rider, the head saying the seeds, nothing else
+   * moving"). Absent unless asked: every committed table and every ride of the gate is of the model's seeds,
+   * and the word is refused beside --check and without a level.
+   */
+  seedFrom?: number;
 }
 
 /**
@@ -58,7 +67,7 @@ export const runRecordPath = (level: LevelId): string => `${REPLAY_FOLDER}/${lev
 
 /** The words after the command, read. Throws with the usage on a word it does not know. */
 export function parseArgs(argv: readonly string[]): Args {
-  const usage = 'Usage: node bots/run.mjs [--level LA1.1 --seeds N] [--rider none|expected|all] [--model-way] [--unlock ITEM] [--out FILE] [--check]';
+  const usage = 'Usage: node bots/run.mjs [--level LA1.1 --seeds N] [--seed-from K] [--rider none|expected|all] [--model-way] [--unlock ITEM] [--out FILE] [--check]';
   let level: LevelId | null = null;
   const args: Args = { level: 'LA0.0', seeds: null, riders: [...RIDER_NAMES], modelWay: false, out: null, check: false };
   for (let i = 0; i < argv.length; i++) {
@@ -77,6 +86,10 @@ export function parseArgs(argv: readonly string[]): Args {
       const v = value();
       if (!/^[1-9]\d*$/.test(v)) throw new Error(`--seeds takes a whole number above 0, not "${v}". ${usage}`);
       args.seeds = Number(v);
+    } else if (word === '--seed-from') {
+      const v = value();
+      if (!/^(0|[1-9]\d*)$/.test(v)) throw new Error(`--seed-from takes a whole number, 0 or above, not "${v}". ${usage}`);
+      args.seedFrom = Number(v);
     } else if (word === '--rider') {
       const v = value();
       if (!(RIDER_NAMES as readonly string[]).includes(v)) throw new Error(`--rider takes none, expected or all, not "${v}". ${usage}`);
@@ -91,8 +104,9 @@ export function parseArgs(argv: readonly string[]): Args {
     else throw new Error(`"${word}" is no word of this command. ${usage}`);
   }
   if (args.check && args.unlock) throw new Error(`--unlock is no ride of the gate: it does not go with --check. ${usage}`);
+  if (args.check && args.seedFrom !== undefined) throw new Error(`--seed-from rides other seeds than the committed table's: it does not go with --check. ${usage}`);
   // Neither a level nor a count named: the gate's ride.
-  if (level === null && args.seeds === null) return { ...args, level: GATE_LEVEL, seeds: GATE_SEEDS };
+  if (level === null && args.seeds === null && args.seedFrom === undefined) return { ...args, level: GATE_LEVEL, seeds: GATE_SEEDS };
   if (level === null) throw new Error(`--level is needed. ${usage}`);
   return { ...args, level };
 }
@@ -168,6 +182,13 @@ export interface Ride {
   /** The hash of the state at its end; '' when the sim gives none. */
   hash: string;
   error: string | null;
+  /**
+   * The wave clock at its end, in seconds, and the gold it banked (RunRecord.waveS, goldBanked of bots/play.ts):
+   * what the table gives in its medians alone, here for each ride (floor reader 1's word of Dec 10, 2026,
+   * 10:39 PM MT, met on row O2964). On a ride that reached an end only: a ride that threw holds neither.
+   */
+  waveS?: number;
+  goldBanked?: number;
 }
 
 /** The record of a run for the gate: which commit and tree, which data, every ride, and the table compared with. */
@@ -396,9 +417,8 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit: 
   // The model's reading for the riders is the corrected copy's output; the plan's own is printed beside a row that differs.
   const correctedText = io.read(CORRECTED_OUTPUT_FILE);
   const model = readModelOutput(correctedText, level);
-  // The gold the expected rider comes into the level's land with (bots/plan.ts, readLandArrival, the PICK there): nothing at the first land.
-  const arrival = readLandArrival(correctedText, CORRECTED_OUTPUT_FILE, data.tables.levels.map((l) => l.number), level.land);
-  const expectedGold = arrival.after === null ? {} : { banked: arrival.banked, buyOrder: readBuyOrder(modelText).value, rodeBefore: true };
+  // The gold the expected rider comes into the level's land with (bots/riders.ts, expectedGoldOf; bots/plan.ts, readLandArrival, the PICK there): nothing at the first land.
+  const { arrival, gold: expectedGold } = expectedGoldOf(correctedText, modelText, data, level.land);
   const plan = readModelOutput(io.read(MODEL_OUTPUT_FILE), level);
   const score = readCardScore(modelText).value;
   const modelSeeds = readModelSeeds(modelText).value;
@@ -411,6 +431,8 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit: 
   const barView = barViewOf(strip.bar, data, args.level, viewOfKind);
   const view = barView.start;
   const seeds = args.seeds ?? modelSeeds.seeds;
+  // The first seed of each rider: the model's, or the one --seed-from names (Args.seedFrom).
+  const seedFrom = args.seedFrom ?? modelSeeds.from;
   const aliveAtS = model.opening?.value.alive.map((a) => a.atS) ?? [];
   const ways = args.modelWay ? [false, true] : [false];
   const total = ways.length * args.riders.length * seeds;
@@ -431,12 +453,12 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit: 
       const startKey = JSON.stringify(start);
       let reused = 0;
       const riderWords = `${rider}${modelWay ? '.model-way' : ''}`;
-      for (let seed = modelSeeds.from; seed < modelSeeds.from + seeds; seed++) {
+      for (let seed = seedFrom; seed < seedFrom + seeds; seed++) {
         let record: RunRecord | null = played.get(`${startKey}|${seed}`) ?? null;
         if (record) {
           records.push(record);
           io.write(replayPath(args.level, rider, modelWay, seed), `${JSON.stringify(record.replay)}\n`);
-          rides.push({ rider: riderWords, seed, end: record.route, steps: record.steps, hash: hashes.get(`${startKey}|${seed}`) ?? '', error: null });
+          rides.push({ rider: riderWords, seed, end: record.route, steps: record.steps, hash: hashes.get(`${startKey}|${seed}`) ?? '', error: null, waveS: record.waveS, goldBanked: record.goldBanked });
           reused++;
           done++;
           io.progress?.(done, total, record);
@@ -451,10 +473,10 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit: 
           played.set(`${startKey}|${seed}`, record);
           const hash = run.hash?.() ?? '';
           hashes.set(`${startKey}|${seed}`, hash);
-          rides.push({ rider: riderWords, seed, end: record.route, steps: record.steps, hash, error: null });
+          rides.push({ rider: riderWords, seed, end: record.route, steps: record.steps, hash, error: null, waveS: record.waveS, goldBanked: record.goldBanked });
           io.write(replayPath(args.level, rider, modelWay, seed), `${JSON.stringify(record.replay)}\n`);
           // PICK (work/PHASE-1-MAP.md 5.4 says "a sample of the replays" and not which): the first run of each rider is played again from its file.
-          if (seed === modelSeeds.from && sim.checkReplay) {
+          if (seed === seedFrom && sim.checkReplay) {
             const check = sim.checkReplay(record.replay, sim.buildModules(), { data });
             replays.push(`${rider}${modelWay ? ", the model's way" : ''}, seed ${seed}: ${check.equal ? 'equal' : 'NOT EQUAL'} at ${check.matched} of ${check.checkpoints} checkpoints and at the end`);
             if (!check.equal) {
@@ -507,7 +529,7 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit: 
     ? `The rules under the riders: every module of src/sim/ is the real one.${rules ? ` ${rules}` : ''}${sameNote}`
     : `STAND-IN RULES: ${standIns.length} of the ${sim.MODULE_NAMES.length} modules of src/sim/ are the contract's stubs in this build (${standIns.join(', ')}). The riders' readings below are of those stand-ins, not of the game, and no row of them says anything of the balance.`);
   const input: TableInput = {
-    levelId: args.level, level, seedFrom: modelSeeds.from, seeds, dataHash: data.hash, buildCommit,
+    levelId: args.level, level, seedFrom, seeds, dataHash: data.hash, buildCommit,
     capRow: data.capRow(CAP_ROW), targets, model, plan, balanceText, runs, note, gemCap: data.number('gem_merge_over'), pickupShare: readPickupShare(modelText, balanceText),
   };
   let text = printTable(input, sim.EVENT_TYPES);

@@ -7,8 +7,8 @@
 // reads it, each held by its own tests. The one length is a setting of the plan; the ids and ticks are counts.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { BARRIER_WHATS } from '../../../src/sim/contract/index';
-import type { Barrier } from '../../../src/sim/contract/index';
+import { BARRIER_ENDS, BARRIER_WHATS } from '../../../src/sim/contract/index';
+import type { Barrier, BarrierEndHow } from '../../../src/sim/contract/index';
 import type { WorldItem } from '../../../src/contracts/world';
 import { readLimit } from '../integration/limits';
 
@@ -44,6 +44,35 @@ describe('a raised solid\'s item: four listings, told apart by form, state and b
     expect(which({ ...standing, state: 'passing' })).toBe('standing');
     // One that is gone says how it went by `state`: either word, and it is gone by its tick alone.
     expect(which({ ...gone, state: 'spent' })).toBe('gone');
+  });
+});
+
+describe('a raised solid\'s item, R181: the gone listing says how it went, by the end\'s own word', () => {
+  /**
+   * The sentence of (C) at `lanedAt` (src/contracts/world.ts; the lead's ruling ct84 of Dec 10, 2026, 9:41 PM
+   * MT; the scene's builder's yes, stamped 9:47 PM MT, not read; corrected 9:51 PM MT, read): what a gone item's `state` says on each word of the event
+   * barrierEnded; null where no gone item is listed. Every word of BARRIER_ENDS has a line here (held by tsc).
+   */
+  const GONE_SAYS: Record<BarrierEndHow, 'spent' | 'shattered' | 'sunk' | null> = {
+    spent: 'spent', lowered: 'spent', shattered: 'shattered', sunk: 'sunk', moved: null,
+  };
+
+  it('every word of an end has its line, and the lines hold no word but the three of a gone item', () => {
+    expect(Object.keys(GONE_SAYS).sort()).toEqual([...BARRIER_ENDS].sort());
+    const said = new Set(Object.values(GONE_SAYS).filter((word) => word !== null));
+    expect([...said].sort()).toEqual(['shattered', 'spent', 'sunk']);
+  });
+
+  it('a gone item of each word is gone by its tick alone, and is told from the other words by `state`; where nothing ended there is no item', () => {
+    const { until: _until, ...lies } = standing;
+    const gone = BARRIER_ENDS.flatMap((how): WorldItem[] => {
+      const state = GONE_SAYS[how];
+      return state === null ? [] : [{ ...lies, brokenAt: WENT, state }];
+    });
+    expect(gone.map(which)).toEqual(gone.map(() => 'gone'));
+    expect(gone).toHaveLength(BARRIER_ENDS.filter((how) => GONE_SAYS[how] !== null).length);
+    expect(BARRIER_ENDS.filter((how) => GONE_SAYS[how] === null)).toEqual(['moved']);
+    expect(gone.some((item) => item.state === 'sunk')).toBe(true);
   });
 });
 

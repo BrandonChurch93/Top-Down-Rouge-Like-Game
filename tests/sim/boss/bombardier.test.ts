@@ -18,11 +18,10 @@ import type { AnyShape, Bounds, Enemy, Hazard, Shape, Solid, Vec } from '../../.
 import type { Ground } from '../../../src/sim/boss/beat';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierAttack, BombardierKit, BombardierSeams, Burst, Keg } from '../../../src/sim/boss/bombardier';
-import { at, boxOfLane, cueTicksNamed, fightOf, hazardById, HEALTH, inside, momentNamed, momentsNamed, momentsSince, NEAR, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, tickSaid, ticks, timesSaid, until, untilPhase } from './role-helpers';
+import { at, boxOfLane, cueTicksNamed, fightOf, hazardById, HEALTH, inside, momentNamed, momentsNamed, momentsSince, NEAR, phaseLog, rawOfClass, rideTo, roleFixture, sameLaneBox, standing, tick, tickSaid, ticks, timesSaid, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture<BombardierKit>;
-type Capsule = Shape & { kind: 'capsule' };
 type Circle = Shape & { kind: 'circle' };
 
 /** The test's own seconds and lengths: stand-ins, no number of the game. */
@@ -473,17 +472,21 @@ describe('Bo2 Fuse Roll (l.383 to l.392)', () => {
     const travel = Math.max(1, t(long / run(f)));
     // The lane: from the front edge of its body (l.153), the card's length, the card's width.
     const lane = hazardById(f, own(f).roll.id);
-    const mark = lane.shape as Capsule;
-    expect(mark.kind).toBe('capsule');
-    expect(mark.r).toBe(wide / 2);
-    near({ x: mark.x0, y: mark.y0 }, at(s.from, s.aim, wide / 2));
-    near({ x: mark.x1, y: mark.y1 }, at(s.end, s.aim, -wide / 2));
+    // What is told is the card's rectangle, the contract's box (role.ts, laneTold; the keeper's row O783).
+    const mark = lane.shape;
+    expect(mark.kind).toBe('box');
+    expect(sameLaneBox(mark, { kind: 'capsule', x0: s.from.x, y0: s.from.y, x1: s.end.x, y1: s.end.y, r: wide / 2 })).toBe(true);
+    // Its four corners are in it, each a hair inside: a lane hurts to its corners.
+    for (const [from, along] of [[s.from, NEAR], [s.end, -NEAR]] as const) for (const side of [-1, 1]) {
+      expect(inside(mark, at(at(from, s.aim, along), s.aim + (side * Math.PI) / 2, wide / 2 - NEAR))).toBe(true);
+      expect(inside(mark, at(at(from, s.aim, along), s.aim + (side * Math.PI) / 2, wide / 2 + NEAR))).toBe(false);
+    }
     expect(inside(mark, at(s.from, s.aim, NEAR))).toBe(true);
     expect(inside(mark, at(s.from, s.aim, -NEAR))).toBe(false);
     expect(inside(mark, at(s.end, s.aim, -NEAR))).toBe(true);
     expect(inside(mark, at(s.end, s.aim, NEAR))).toBe(false);
-    // The card's rectangle rides in the hazard's mark as a box for the paint (BUILD-36 1 (e)): from the
-    // lane's start to its end, the card's width; what is told above is the STAND-IN inside it.
+    // The card's rectangle rides in the hazard's mark as a box of its own for the paint (BUILD-36 1 (e)):
+    // from the lane's start to its end, the card's width; what is told above is the same rectangle.
     expect(lane.mark).toEqual({ kind: 'lane', shape: boxOfLane({ kind: 'capsule', x0: s.from.x, y0: s.from.y, x1: s.end.x, y1: s.end.y, r: wide / 2 }), from: f.state.clock.tick });
     expect(lane).toMatchObject({ attack: kitCard('Bo2').name, class: 'Hit', phase: 'tell', once: false, raw: rawOfClass(f, 'Hit') });
     expect(lane.liveAt - f.state.clock.tick).toBe(tell);
@@ -565,7 +568,7 @@ describe('Bo2 Fuse Roll (l.383 to l.392)', () => {
   it('with no way out it throws its Keg Lob in the Fuse Roll\'s place (l.144, l.145)', () => {
     const f = fixture();
     before(f, 1);
-    f.answer = (marks) => (marks.some((m) => m.kind === 'capsule') ? false : undefined);
+    f.answer = (marks) => (marks.some((m) => m.kind === 'box') ? false : undefined);
     tick(f);
     expect(own(f)).toMatchObject({ phase: 'windup', attack: 'lob', step: 1 });
     expect(standing(f)).toHaveLength(0);
@@ -1225,6 +1228,136 @@ describe('"Its blasts hurt its own side" (l.362)', () => {
     expect(own(f).blasted).toBe(1);
     expect(own(f).phase).not.toBe('beat');
     expect(f.fight.open).toBe(false);
+  });
+});
+
+describe('the word of the stun of its own blast, for its body\'s painter (the keeper\'s row O1558; role.ts, LoopOwn.pose)', () => {
+  // The giants' painter's line (src/world/bodies/big/badger.ts, his head): "A `beat` of his is the singed paw of
+  // Hold Still OR the stun of a blast of his own ... The self-blast's four keys are in the part and play under
+  // a word of their own (`blasted`, the word the role's stand already carries, bombardier.ts selfBlast), which
+  // no item says today." The door stands (the contract builder's line of Dec 11, 2026, 7:30 AM MT:
+  // BossFight.pose with LoopOwn.pose, "the word is yours to write"): the role says the word in its bag while
+  // that stand stands and takes the key away when it ends; the phase's word, its ticks and the open flag stay
+  // as they were, and no rule reads a pose. The word is the stand's own, a word and no number of the game.
+  const BLASTED = 'blasted';
+  /** The pose the role's bag says now, or null where it says none (the phase is the pose then). */
+  const pose = (f: F): string | null => ('pose' in own(f) ? (own(f) as { pose?: string }).pose ?? null : null);
+  /** True while the stand of its own blast stands. */
+  const stunned = (f: F): boolean => own(f).phase === 'beat' && own(f).inter !== null && own(f).inter!.next === BLASTED;
+  /** The rider rides where its first Keg Lob bursts on it: played to the tick the blast catches it. */
+  const caught = (f: F): void => {
+    rideTo(f, at(f.body.pos, bearing(f.body.pos, middle(f)), kitCardNumber('Bo1', 'Tell', 'radius_L')));
+    untilPhase(f, 'tell', 'lob');
+    const first = ringsOf(f, 'lob')[0]!.hazard;
+    park(f);
+    until(f, () => {
+      expect(pose(f)).toBeNull();
+      return f.state.clock.tick >= first.liveAt - 1;
+    }, 'the tick before the burst');
+    tick(f);
+    expect(own(f).blasted).toBe(1);
+  };
+
+  it.each<[string, BombardierSeams | undefined, (f: F) => number]>([
+    ['the kit\'s seconds, no signature', undefined, (f) => f.kit.stunS!],
+    ['the seconds a signature gives (the seam `blasted`)', { blasted: () => ({ openS: T.open }) }, () => T.open],
+  ])('says `blasted` from the tick the stun begins to its last and no word after it: %s', (_name, seams, seconds) => {
+    // The seconds of the kit: the data's where it names them, the test's own where it names none.
+    const stunS = fixture(false, undefined, 'data').kit.stunS ?? T.open;
+    const f = fixture(false, seams, { stunS });
+    caught(f);
+    const ends = f.state.clock.tick + f.ctx.ticks(seconds(f));
+    expect(f.fight.openUntil).toBe(ends);
+    let said = 0;
+    until(f, () => {
+      if (f.state.clock.tick < ends) {
+        expect(stunned(f)).toBe(true);
+        expect(pose(f)).toBe(BLASTED);
+        // Nothing else of the stand is moved by the word: its phase, its part and the open flag.
+        expect(own(f)).toMatchObject({ phase: 'beat', attack: '' });
+        expect(own(f).inter).toMatchObject({ part: 'stand', next: BLASTED, instead: true });
+        expect(f.fight.open).toBe(true);
+        // The bag stays plain data (the state is hashed and stored).
+        expect(JSON.parse(JSON.stringify(own(f)))).toEqual(own(f));
+        said += 1;
+      }
+      return f.state.clock.tick >= ends;
+    }, 'the stun\'s end');
+    expect(said).toBe(f.ctx.ticks(seconds(f)));
+    // The loop's next attack follows: the word left with the stand, key and all.
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'roll', step: 1 });
+    expect(pose(f)).toBeNull();
+    expect('pose' in own(f)).toBe(false);
+    lastTickOf(f, 'tell', 'roll');
+    expect('pose' in own(f)).toBe(false);
+  });
+
+  it('a blast of its own that stuns it not says no word: with no seconds of a stun in its kit its loop goes on wordless', () => {
+    const f = fixture();
+    caught(f);
+    expect(own(f).phase).not.toBe('beat');
+    for (let i = 0; i < f.ctx.ticks(T.open); i += 1) {
+      expect(pose(f)).toBeNull();
+      tick(f);
+    }
+  });
+
+  it('on every tick of a loop and its opening, a rider who rides at it before every attack: the word is said where the stand of its own blast stands and on no other tick', () => {
+    const stunS = fixture(false, undefined, 'data').kit.stunS ?? T.open;
+    const f = fixture(false, undefined, { stunS });
+    const seen = { said: 0, stands: 0, open: 0 };
+    let was = false;
+    until(f, () => {
+      // The rider rides at it, a Keg Lob's radius off, before every attack (its start, a rest, a wind-up), and
+      // to the ring's middle else.
+      if (own(f).phase === 'rest' || own(f).phase === 'start' || own(f).phase === 'windup') rideTo(f, at(f.body.pos, bearing(f.body.pos, middle(f)), kitCardNumber('Bo1', 'Tell', 'radius_L')));
+      else park(f);
+      const now = stunned(f);
+      expect(pose(f)).toBe(now ? BLASTED : null);
+      if (!now) expect('pose' in own(f)).toBe(false);
+      if (now) seen.said += 1;
+      if (now && !was) seen.stands += 1;
+      if (own(f).phase === 'opening') seen.open += 1;
+      was = now;
+      return own(f).loop >= 1 && own(f).phase !== 'opening' && own(f).phase !== 'start';
+    }, 'the second loop\'s first attack');
+    // The ride met what it asks of: a stun of its own blast, and the loop's own opening, which says none.
+    expect(seen.stands).toBeGreaterThan(0);
+    expect(seen.said).toBe(seen.stands * f.ctx.ticks(stunS));
+    expect(seen.open).toBeGreaterThan(0);
+  });
+
+  it('a stand that is not the stun of its own blast says no word: the stagger of a land\'s signature (the seam `staggers`), with a blast\'s share and without', () => {
+    for (const blast of [false, true]) {
+      let asked = 0;
+      const f = fixture(false, { staggers: () => ((asked += 1) === 1 ? { openS: T.open, blast } : null) });
+      park(f);
+      until(f, () => own(f).phase === 'beat', 'the stagger\'s stand');
+      expect(own(f).inter).toMatchObject({ part: 'stand' });
+      expect(own(f).inter!.next).not.toBe(BLASTED);
+      expect(own(f).blasted).toBe(blast ? 1 : 0);
+      until(f, () => {
+        expect(pose(f)).toBeNull();
+        return own(f).phase !== 'beat';
+      }, 'the stand\'s end');
+      expect('pose' in own(f)).toBe(false);
+    }
+  });
+
+  it('a Rise again inside the stun ends the word with the stand (l.196)', () => {
+    const f = fixture(false, undefined, { stunS: T.open });
+    caught(f);
+    tick(f);
+    expect(pose(f)).toBe(BLASTED);
+    f.role.rest(f.state, f.ctx, f.fight, f.body, T.life);
+    expect(own(f).phase).toBe('rest');
+    expect(pose(f)).toBeNull();
+    expect('pose' in own(f)).toBe(false);
+    until(f, () => {
+      expect(pose(f)).toBeNull();
+      park(f);
+      return own(f).phase !== 'rest';
+    }, 'the rest\'s end');
   });
 });
 
@@ -2060,9 +2193,7 @@ describe('the seams of a land\'s signature (BombardierSeams)', () => {
       const end = at(start, aim, long);
       expect(far(end, middle(f))).toBeLessThan(f.fight.ring!.r);
       const lane = hazardById(f, own(f).roll.id);
-      const mark = lane.shape as Capsule;
-      near({ x: mark.x0, y: mark.y0 }, at(start, aim, wide / 2));
-      near({ x: mark.x1, y: mark.y1 }, at(end, aim, -wide / 2));
+      expect(sameLaneBox(lane.shape, { kind: 'capsule', x0: start.x, y0: start.y, x1: end.x, y1: end.y, r: wide / 2 })).toBe(true);
       near({ x: own(f).roll.x0, y: own(f).roll.y0 }, start);
       near({ x: own(f).roll.x1, y: own(f).roll.y1 }, end);
       const rings = ringsOf(f, 'roll');

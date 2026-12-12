@@ -1,0 +1,505 @@
+{
+ "window": "wide",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "commit": "9010bdb639e171a9bb84950222569e76f33c0be0",
+ "made": "Dec 10, 2026, 10:35 PM MT",
+ "seed": 20261202,
+ "seenFrom": 9,
+ "allowPx": 2.0,
+ "roomPx": 3,
+ "ticksTheSceneKeepsAShape": 6,
+ "frames": {
+  "fx-fireball/blast": {
+   "sheet": 0,
+   "x": 1,
+   "y": 1115,
+   "w": 324,
+   "h": 327,
+   "wL": 3.289,
+   "hL": 3.315,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-fireball/original/t1_fireball.png"
+   ]
+  },
+  "fx-fireball/embers": {
+   "sheet": 0,
+   "x": 1325,
+   "y": 1290,
+   "w": 289,
+   "h": 306,
+   "wL": 2.9315,
+   "hL": 3.107,
+   "ax": 0.501109,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-fireball/original/t1_fireball.png"
+   ]
+  }
+ },
+ "theFramesCornerOverTheCirclesRadius": 1.7961,
+ "tenth": 0.1,
+ "endStep": 0.3,
+ "theFirstLeaf": {
+  "record": "hatchet-burst-wide.measures.json",
+  "commit": "6784b65d26397364d301e0fc99ea89a9eecac764",
+  "farthestPaintOverTheCirclesRadius": [
+   1.475,
+   1.419
+  ]
+ },
+ "theLeafBefore": {
+  "record": "hatchet-burst-wide-5f668708.measures.json",
+  "commit": "5f668708d4f2e60985ca6d021e562924af997450",
+  "farthestPaintOverTheCirclesRadius": [
+   1.033,
+   0.98
+  ],
+  "pxOfPaintOnItsLastTickOverItsMost": [
+   0.939,
+   0.935
+  ]
+ },
+ "pxOfPaintOnTheLastTickOverTheMost": [
+  0.348,
+  0.338
+ ],
+ "keys": {
+  "hatchetBurst": {
+   "area": "no Area",
+   "circle": {
+    "kind": "circle",
+    "x": 3.880975809024787,
+    "y": 8.435300056229183,
+    "r": 0.6
+   },
+   "radiusPx": 64.0,
+   "ticks": [
+    {
+     "tick": 1270,
+     "ticksAfterTheLay": 0,
+     "pxOfPaint": 1656,
+     "paintWeighed": 339656,
+     "pxPerL": 106.66007483823441,
+     "thePlaceLaidAtPx": [
+      895.16,
+      504.74
+     ],
+     "paintBoxPx": [
+      870,
+      480,
+      918,
+      529
+     ],
+     "paintBoxSizePx": [
+      49,
+      50
+     ],
+     "farthestPaintPx": 26.32,
+     "farthestPaintOverTheCirclesRadius": 0.411,
+     "middleOfThePaintOffThePlaceLaidAtPx": [
+      -1.16,
+      -0.24
+     ],
+     "paintOverTheStrongestTicks": 0.218
+    },
+    {
+     "tick": 1271,
+     "ticksAfterTheLay": 1,
+     "pxOfPaint": 6773,
+     "paintWeighed": 1325401,
+     "pxPerL": 106.65974768213452,
+     "thePlaceLaidAtPx": [
+      899.47,
+      499.07
+     ],
+     "paintBoxPx": [
+      844,
+      453,
+      944,
+      555
+     ],
+     "paintBoxSizePx": [
+      101,
+      103
+     ],
+     "farthestPaintPx": 60.94,
+     "farthestPaintOverTheCirclesRadius": 0.952,
+     "paintOverTheStrongestTicks": 0.85
+    },
+    {
+     "tick": 1272,
+     "ticksAfterTheLay": 2,
+     "pxOfPaint": 7947,
+     "paintWeighed": 1558594,
+     "pxPerL": 106.65941452660539,
+     "thePlaceLaidAtPx": [
+      903.84,
+      493.45
+     ],
+     "paintBoxPx": [
+      844,
+      443,
+      953,
+      554
+     ],
+     "paintBoxSizePx": [
+      110,
+      112
+     ],
+     "farthestPaintPx": 66.11,
+     "farthestPaintOverTheCirclesRadius": 1.033,
+     "paintOverTheStrongestTicks": 1.0
+    },
+    {
+     "tick": 1273,
+     "ticksAfterTheLay": 3,
+     "pxOfPaint": 7821,
+     "paintWeighed": 1310465,
+     "pxPerL": 106.6590754943753,
+     "thePlaceLaidAtPx": [
+      908.28,
+      487.88
+     ],
+     "paintBoxPx": [
+      848,
+      439,
+      957,
+      548
+     ],
+     "paintBoxSizePx": [
+      110,
+      110
+     ],
+     "farthestPaintPx": 65.99,
+     "farthestPaintOverTheCirclesRadius": 1.031,
+     "paintOverTheStrongestTicks": 0.841
+    },
+    {
+     "tick": 1274,
+     "ticksAfterTheLay": 4,
+     "pxOfPaint": 7923,
+     "paintWeighed": 958821,
+     "pxPerL": 106.65873070645453,
+     "thePlaceLaidAtPx": [
+      912.78,
+      482.37
+     ],
+     "paintBoxPx": [
+      854,
+      432,
+      961,
+      542
+     ],
+     "paintBoxSizePx": [
+      108,
+      111
+     ],
+     "farthestPaintPx": 65.31,
+     "farthestPaintOverTheCirclesRadius": 1.021,
+     "paintOverTheStrongestTicks": 0.615
+    },
+    {
+     "tick": 1275,
+     "ticksAfterTheLay": 5,
+     "pxOfPaint": 7628,
+     "paintWeighed": 534764,
+     "pxPerL": 106.65838028215722,
+     "thePlaceLaidAtPx": [
+      917.35,
+      476.9
+     ],
+     "paintBoxPx": [
+      858,
+      426,
+      966,
+      537
+     ],
+     "paintBoxSizePx": [
+      109,
+      112
+     ],
+     "farthestPaintPx": 64.62,
+     "farthestPaintOverTheCirclesRadius": 1.01,
+     "paintOverTheStrongestTicks": 0.343
+    },
+    {
+     "tick": 1276,
+     "ticksAfterTheLay": 6,
+     "pxOfPaint": 2766,
+     "paintWeighed": 149121,
+     "pxPerL": 106.65802433912265,
+     "thePlaceLaidAtPx": [
+      921.98,
+      471.5
+     ],
+     "paintBoxPx": [
+      862,
+      421,
+      971,
+      532
+     ],
+     "paintBoxSizePx": [
+      110,
+      112
+     ],
+     "farthestPaintPx": 63.88,
+     "farthestPaintOverTheCirclesRadius": 0.998,
+     "paintOverTheStrongestTicks": 0.096
+    },
+    {
+     "tick": 1277,
+     "ticksAfterTheLay": 7,
+     "pxOfPaint": 0,
+     "paintWeighed": 0,
+     "pxPerL": 106.65766299333656,
+     "thePlaceLaidAtPx": [
+      926.67,
+      466.14
+     ]
+    },
+    {
+     "tick": 1278,
+     "ticksAfterTheLay": 8,
+     "pxOfPaint": 0,
+     "paintWeighed": 0,
+     "pxPerL": 106.65729635915207,
+     "thePlaceLaidAtPx": [
+      931.42,
+      460.84
+     ]
+    }
+   ],
+   "theTickItsPaintReachesFarthest": 2,
+   "theTickItsPaintIsStrongest": 2,
+   "whatGoesBetweenTwoTicksFromTheStrongestOverTheStrongest": [
+    0.159,
+    0.226,
+    0.272,
+    0.247,
+    0.096
+   ]
+  },
+  "hatchetBurstWide": {
+   "area": "at the cap of Area",
+   "circle": {
+    "kind": "circle",
+    "x": 3.4932380583751583,
+    "y": 9.841415744315682,
+    "r": 0.9899999999999999
+   },
+   "radiusPx": 105.58,
+   "ticks": [
+    {
+     "tick": 1310,
+     "ticksAfterTheLay": 0,
+     "pxOfPaint": 4485,
+     "paintWeighed": 937129,
+     "pxPerL": 106.64337792342744,
+     "thePlaceLaidAtPx": [
+      1070.66,
+      474.11
+     ],
+     "paintBoxPx": [
+      1028,
+      430,
+      1114,
+      515
+     ],
+     "paintBoxSizePx": [
+      87,
+      86
+     ],
+     "farthestPaintPx": 45.09,
+     "farthestPaintOverTheCirclesRadius": 0.427,
+     "middleOfThePaintOffThePlaceLaidAtPx": [
+      0.34,
+      -1.61
+     ],
+     "paintOverTheStrongestTicks": 0.24
+    },
+    {
+     "tick": 1311,
+     "ticksAfterTheLay": 1,
+     "pxOfPaint": 18441,
+     "paintWeighed": 3378355,
+     "pxPerL": 106.64289136709552,
+     "thePlaceLaidAtPx": [
+      1077.05,
+      470.98
+     ],
+     "paintBoxPx": [
+      982,
+      384,
+      1159,
+      560
+     ],
+     "paintBoxSizePx": [
+      178,
+      177
+     ],
+     "farthestPaintPx": 95.81,
+     "farthestPaintOverTheCirclesRadius": 0.907,
+     "paintOverTheStrongestTicks": 0.866
+    },
+    {
+     "tick": 1312,
+     "ticksAfterTheLay": 2,
+     "pxOfPaint": 21576,
+     "paintWeighed": 3899223,
+     "pxPerL": 106.64240257279693,
+     "thePlaceLaidAtPx": [
+      1083.48,
+      467.93
+     ],
+     "paintBoxPx": [
+      981,
+      373,
+      1174,
+      564
+     ],
+     "paintBoxSizePx": [
+      194,
+      192
+     ],
+     "farthestPaintPx": 103.3,
+     "farthestPaintOverTheCirclesRadius": 0.978,
+     "paintOverTheStrongestTicks": 1.0
+    },
+    {
+     "tick": 1313,
+     "ticksAfterTheLay": 3,
+     "pxOfPaint": 21309,
+     "paintWeighed": 3302476,
+     "pxPerL": 106.64191160913212,
+     "thePlaceLaidAtPx": [
+      1089.95,
+      464.94
+     ],
+     "paintBoxPx": [
+      988,
+      370,
+      1180,
+      561
+     ],
+     "paintBoxSizePx": [
+      193,
+      192
+     ],
+     "farthestPaintPx": 102.76,
+     "farthestPaintOverTheCirclesRadius": 0.973,
+     "paintOverTheStrongestTicks": 0.847
+    },
+    {
+     "tick": 1314,
+     "ticksAfterTheLay": 4,
+     "pxOfPaint": 21532,
+     "paintWeighed": 2416868,
+     "pxPerL": 106.64141854367385,
+     "thePlaceLaidAtPx": [
+      1096.44,
+      462.04
+     ],
+     "paintBoxPx": [
+      994,
+      368,
+      1186,
+      558
+     ],
+     "paintBoxSizePx": [
+      193,
+      191
+     ],
+     "farthestPaintPx": 103.04,
+     "farthestPaintOverTheCirclesRadius": 0.976,
+     "paintOverTheStrongestTicks": 0.62
+    },
+    {
+     "tick": 1315,
+     "ticksAfterTheLay": 5,
+     "pxOfPaint": 20791,
+     "paintWeighed": 1352141,
+     "pxPerL": 106.64092344298054,
+     "thePlaceLaidAtPx": [
+      1102.97,
+      459.2
+     ],
+     "paintBoxPx": [
+      1001,
+      366,
+      1192,
+      555
+     ],
+     "paintBoxSizePx": [
+      192,
+      190
+     ],
+     "farthestPaintPx": 104.68,
+     "farthestPaintOverTheCirclesRadius": 0.992,
+     "paintOverTheStrongestTicks": 0.347
+    },
+    {
+     "tick": 1316,
+     "ticksAfterTheLay": 6,
+     "pxOfPaint": 7287,
+     "paintWeighed": 379337,
+     "pxPerL": 106.6404263726091,
+     "thePlaceLaidAtPx": [
+      1109.54,
+      456.45
+     ],
+     "paintBoxPx": [
+      1010,
+      366,
+      1194,
+      551
+     ],
+     "paintBoxSizePx": [
+      185,
+      186
+     ],
+     "farthestPaintPx": 105.62,
+     "farthestPaintOverTheCirclesRadius": 1.0,
+     "paintOverTheStrongestTicks": 0.097
+    },
+    {
+     "tick": 1317,
+     "ticksAfterTheLay": 7,
+     "pxOfPaint": 0,
+     "paintWeighed": 0,
+     "pxPerL": 106.63992739712818,
+     "thePlaceLaidAtPx": [
+      1116.13,
+      453.77
+     ]
+    },
+    {
+     "tick": 1318,
+     "ticksAfterTheLay": 8,
+     "pxOfPaint": 0,
+     "paintWeighed": 0,
+     "pxPerL": 106.63942658013072,
+     "thePlaceLaidAtPx": [
+      1122.75,
+      451.16
+     ]
+    }
+   ],
+   "theTickItsPaintReachesFarthest": 6,
+   "theTickItsPaintIsStrongest": 2,
+   "whatGoesBetweenTwoTicksFromTheStrongestOverTheStrongest": [
+    0.153,
+    0.227,
+    0.273,
+    0.249,
+    0.097
+   ]
+  }
+ },
+ "leaf": {
+  "file": "Dusk Knight - Wildfire Volley's burst with a soft end and a ring riding out to the circle that hurts, every tick, beside nothing laid, level 1, the computer, 9010bdb6 - main 57b00891 - 2222x1950.png",
+  "bytes": 2998818
+ },
+ "faults": "(1) ONE THING READS AS ANOTHER: it is the Fireball's two pictures, small; with no Area it is still no larger than the body it strikes, and on seven ticks the ring's ride may not be seen at speed (NOT SEEN here: no film). (2) FLICKER OR POP at its start: on the tick it is laid it is a small bright ball, on the next nearly the whole flame. (3) PARTS PASS THROUGH EACH OTHER: the flame covers the body it struck on two ticks; the rider is drawn over it where he stands near. (4) EMPTY OR UNFINISHED: on its last tick so little is left that its life reads as six ticks. (5) FLAT OR PLASTIC MATERIAL: the ring's strands, drawn this small with no Area, read as loose scratches of flame, not as one ring. (6) DOES NOT MATCH THE APPROVED PICTURE: there is none for it; the plan names no picture. MY PICK: a working look; a picture of its own waits for after the look sample; a longer life (the scene's own time of a burst in place of its short time) is asked of the scene's builder, whose file it is."
+}

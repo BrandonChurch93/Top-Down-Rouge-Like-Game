@@ -461,6 +461,45 @@ const blockDev = {
     return { ids: [...worn.by.keys(), ...worn.rows.keys()], r, marks: hazards.length };
   },
   /** The view the next picture is drawn in. Read only. */
+  /**
+   * A STAND-IN (the scene's builder's row O1264, "a head shows over a small stone", on loan, Dec 10, 2026; see
+   * behind-still.mjs): the scene is shown a COPY of the state that holds, of what moves, at most ONE body, and
+   * beside the level's own solids at most ONE more: a solid of the land's own class `cls` at `at`, of the rules'
+   * own radius, which the game's own painter draws. The body is the run's own living body of the plan's health
+   * class `hpClass` that is nearest the knight (its id, its picture and its radius are the rules'), MOVED to
+   * stand straight behind the solid, up the screen from it on its middle line, its round `gapL` from the solid's
+   * (0: the two rounds touch, the nearest the rules leave a ground body by a solid: src/sim/contract/solids.ts,
+   * solidGap, "Zero when they touch"), standing (no speed). `stone` false: no solid is added. `body` false: no
+   * body is shown. `plus`: so many more than the first free id the solid gets. The copy holds no hazard and no boss. What it shows is read back from the drawn picture by
+   * the script, never from this state. The scene looks at a list of solids it was not ticked with as it stands
+   * (src/scenes/level/give-way.ts, stepGive: "it stands at its want at once"): the still shows the solid as it
+   * is once its giving way has run, not a step of it.
+   */
+  behind(at: { x: number; y: number }, cls: 'small' | 'medium', hpClass: string, gapL: number, stone: boolean, body: boolean, plus = 0): { solid: { id: number; class: string; x: number; y: number; r: number }; body: { id: number; body: string; hpClass: string; form: string; x: number; y: number; radius: number }; tick: number } {
+    const st = need().state;
+    worn.by.clear();
+    worn.rows.clear();
+    const own = st.field.solids ?? [];
+    // ONE id at every call of one `plus`: the land's painter picks the solid's picture by the solid's id
+    // (src/world/floors/solids.ts: the pillar, the stone, the stump), so `plus` walks the land's pictures.
+    const id = own.reduce((m, o) => Math.max(m, o.id), 0) + 1 + plus;
+    const r = settingNumber(cls === 'small' ? 'prop_small_radius_L' : 'prop_medium_radius_L');
+    const solid = { id, class: cls, shape: { kind: 'circle', x: at.x, y: at.y, r } } as Solid;
+    const p = st.rider.pos;
+    const living = st.enemies.filter((e) => !e.gone && e.hpClass === hpClass).sort((a, b) => Math.hypot(a.pos.x - p.x, a.pos.y - p.y) - Math.hypot(b.pos.x - p.x, b.pos.y - p.y));
+    const he = living[0];
+    if (he === undefined) throw new Error(`No living body of the class ${hpClass} is in the run at tick ${st.clock.tick}`);
+    const place = { x: at.x, y: at.y - (r + he.radius + gapL) };
+    const moved = { ...he, pos: { ...place }, prev: { ...place }, vel: { x: 0, y: 0 } };
+    const copy = { ...st, field: { ...st.field, solids: stone ? [...own, solid] : [...own] }, enemies: body ? [moved] : [], hazards: [], boss: null } as unknown as State;
+    scene.tick(copy, []);
+    // The picture is asked of a list of solids the scene was NOT ticked with (the same solids in a new list), so
+    // that each stands at its want at once (src/scenes/level/model.ts, list: `givesSolids !== state.field.solids`,
+    // decideGives as it stands). Ticked with it alone, a solid would move one step of its giving way a call, at
+    // the one tick, and a still would show whatever the call before had left of it.
+    shown = { ...copy, field: { ...copy.field, solids: [...(copy.field.solids ?? [])] } } as State;
+    return { solid: { id, class: cls, x: at.x, y: at.y, r }, body: { id: he.id, body: he.body, hpClass: he.hpClass, form: String(he.form), x: place.x, y: place.y, radius: he.radius }, tick: st.clock.tick };
+  },
   viewNow(): { x: number; y: number; w: number; h: number; zoom: number; pxPerL: number } {
     const v = now().view;
     return { x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom, pxPerL: Math.max(width / v.w, height / v.h) };

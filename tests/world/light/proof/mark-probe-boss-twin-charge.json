@@ -1,0 +1,163 @@
+{
+ "made": "python3 tests/world/light/dev/mark-probe.py out/work/light/tc --as a boss's danger mark, the Twin Charge told, --slug boss-twin-charge --see tests/world/light/dev/see-boss-twin-charge.txt",
+ "stills": "node tests/world/light/dev/light-still.mjs --windows wide --ride replays/la1-5-all-seed-0.json --to 41820 --cost 0 --out out/work/light/tc",
+ "ride": "replays/la1-5-all-seed-0.json",
+ "toStep": 41820,
+ "tick": 40706,
+ "window": [
+  1920,
+  1080
+ ],
+ "look": {
+  "ambient": [
+   1,
+   1,
+   1
+  ],
+  "grade": [
+   1,
+   1,
+   1
+  ],
+  "keyTo": {
+   "x": 0.352,
+   "y": 0.936
+  },
+  "weapon": {
+   "colour": [
+    1,
+    0.78,
+    0.5
+   ],
+   "reachL": 3,
+   "gain": 0.3
+  },
+  "gem": {
+   "colour": [
+    0.6,
+    0.85,
+    1
+   ],
+   "reachL": 0.9,
+   "gain": 0
+  },
+  "most": 0.3,
+  "glow": 0.5,
+  "shadow": {
+   "longR": 1.8,
+   "wideR": 1,
+   "offR": 0.8,
+   "ofContact": 1.2,
+   "pool": {
+    "wideR": 1.9,
+    "deepR": 0.85,
+    "ofContact": 2.4
+   },
+   "together": {
+    "reachR": 1
+   }
+  },
+  "cellL": 0.5,
+  "reducedShare": 0.35
+ },
+ "more": true,
+ "r2": "the page's stand-in",
+ "bandL": 0.5,
+ "marks": [
+  {
+   "mark": "boss Twin Charge tell",
+   "kind": "box",
+   "footprintPx": 28418,
+   "bandPx": 48627,
+   "bandTheSameInAllThree": 7304,
+   "ofThoseDark": 3074,
+   "ofThoseBright": 1934,
+   "against the game as it is": {
+    "light": {
+     "footprint": {
+      "moved": 27368,
+      "darker": 0,
+      "brighter": 27368,
+      "mostDarkerOf255": 0,
+      "mostBrighterOf255": 32
+     }
+    },
+    "fallback": {
+     "footprint": {
+      "moved": 247,
+      "darker": 247,
+      "brighter": 0,
+      "mostDarkerOf255": 6,
+      "mostBrighterOf255": 0
+     }
+    }
+   },
+   "rimAgainstTheBand": {
+    "the game as it is": 4.66,
+    "light": 5.49,
+    "fallback": 4.65
+   },
+   "lineAgainstTheBand": {
+    "the game as it is": 2.07,
+    "light": 1.76,
+    "fallback": 2.08
+   },
+   "fillAgainstTheGroundBeside": {
+    "the game as it is": {
+     "fill": [
+      201,
+      93,
+      82
+     ],
+     "ground": [
+      182,
+      128,
+      72
+     ],
+     "dE76": 29.9,
+     "chromaOfTheFill": 50.0
+    },
+    "light": {
+     "fill": [
+      217,
+      106,
+      90
+     ],
+     "ground": [
+      207,
+      148,
+      84
+     ],
+     "dE76": 30.7,
+     "chromaOfTheFill": 51.4
+    },
+    "fallback": {
+     "fill": [
+      201,
+      93,
+      82
+     ],
+     "ground": [
+      180,
+      127,
+      72
+     ],
+     "dE76": 29.9,
+     "chromaOfTheFill": 50.0
+    }
+   }
+  }
+ ],
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - a boss's danger mark, the Twin Charge told, under the light, as it is, lit and in the fallback, and what moves - 2424x1494.jpg",
+   "bytes": 1164310,
+   "quality": 90,
+   "size": [
+    2424,
+    1494
+   ]
+  }
+ ],
+ "label": "MEASURED on these stills by their px: one state of one ride, one window, software drawing. Not the marks' paint checks (the marks' painter's). A body, its bar or an effect standing in the footprint is counted with it."
+}

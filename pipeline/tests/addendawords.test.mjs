@@ -125,3 +125,14 @@ test('addenda words: the reader stops by name when the plan, a rank card or a ma
   const planKey = Object.keys(others)[0];
   refuses(() => made({ 'k/001-a.md': addendum(tableHead + wordRow({ key: `\`${planKey}\`` })) }, whereOne, others), /the plan holds the key/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('addenda words: a row with no file or no heading, an older file that bears no number and a second file of the same number each stop the reader by their own name', () => {
+  refuses(() => made(one, head + '\t## The words\twhy\n'), /three columns are needed/);
+  refuses(() => made(one, head + '001-a.md\t\twhy\n'), /three columns are needed/);
+  const again = addendum('Addendum 001 said otherwise; see addendum 001.\n\n' + tableHead + wordRow({ words: '`Other words`' }), 'newer');
+  // the older file bears no number: nothing is newer than it
+  refuses(() => made({ 'k/a.md': addendum(tableHead + wordRow()), 'k/002-b.md': again }, head + 'a.md\t## The words\twhy\n002-b.md\t## The words\twhy\n'), /is not newer than k\/a\.md/);
+  // two files of one number: neither is the newer, though the second names the number
+  refuses(() => made({ ...one, 'k/001-b.md': again }, whereOne + '001-b.md\t## The words\twhy\n'), /is not newer than k\/001-a\.md/);
+});

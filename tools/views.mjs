@@ -30,6 +30,7 @@ import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
 import { SCROLLS, afterEndSaid, call, keepStill, loadRide, openGamePage, pageStorage, pngSize, sha256, stillBytes, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from './lib/game-page.mjs';
 import { isRefusal, knownWords, openRules, readReplay } from './lib/replay-run.mjs';
+import { refuseDataOnDisk } from './lib/judged-data.mjs';
 import { raiseBook, raiseWords } from './lib/judged-ride.mjs';
 import { SEAM, fingerDevice, fingerPress, stickRules, tapeOf } from './playproof.mjs';
 import {
@@ -48,6 +49,52 @@ const FRAMES = 'clip-frames';
  */
 export const ENCODER = { program: 'ffmpeg', codec: 'libx264', pixels: 'yuv420p', quality: '18', even: 'pad=ceil(iw/2)*2:ceil(ih/2)*2', picture: 'png', door: 'image2pipe' };
 
+/**
+ * A clip is made to be kept, and no file as large as repo.maxFileMb of the config is kept (tools/keep.mjs,
+ * tooLarge). The quality word alone names no size: the clip of the look sample on the upright phone, 20 s of
+ * a crowded field, came to 60,012,201 bytes where 52,428,800 is refused (the capture report of Dec 10, 2026).
+ * So the encoder is also given the most bits a second it may spend (clipCap): where the pictures are cheap the
+ * quality word rules as before, where they are dear the rate does, and the clip stays under the limit.
+ * PICK (no line of the kit names how a clip is held under the limit): the rate, since it leaves the clip's
+ * length, its pictures a second and its window as the config holds them. To undo: give writeClip no `under`.
+ * `share` is the part of the limit the rate aims at (the rest is the file's own table and the encoder's slack);
+ * `bufferSeconds` is the time over which the encoder may even its rate out. Both are bounds of this tool and
+ * no number of the game.
+ */
+export const CLIP_CAP = { share: 0.9, bufferSeconds: 1, rate: '-maxrate', buffer: '-bufsize' };
+
+/** The bytes at which a file is as large as `maxFileMb` (MiB, as tools/keep.mjs reads it). */
+export function fileLimit(maxFileMb) {
+  if (!(maxFileMb > 0)) throw new Error(`repo.maxFileMb is a size above 0, got ${maxFileMb}.`);
+  return maxFileMb * 2 ** 20;
+}
+
+/**
+ * The cap of a clip that must stay under `bytes` and whose ride takes `seconds`: { bytes, bitsASecond,
+ * bufferBits }. The encoder spends at most its rate times the clip's time, and its buffer once more, so the
+ * rate is reckoned over the ride's seconds and the buffer's together. A hand held by the recorder (HAND_HELD)
+ * adds pictures that are the same picture again and cost next to nothing; a clip that comes out as large as
+ * the limit all the same is refused by writeClip, by name.
+ * @param {number} bytes @param {number} seconds
+ */
+export function clipCap(bytes, seconds) {
+  if (!(bytes > 0)) throw new Error(`A clip's limit is a size above 0, got ${bytes}.`);
+  if (!(seconds > 0)) throw new Error(`A clip's length is above 0, got ${seconds}.`);
+  const bitsASecond = Math.floor((CLIP_CAP.share * bytes * 8) / (seconds + CLIP_CAP.bufferSeconds));
+  if (bitsASecond < 1) throw new Error(`A clip of ${seconds} s cannot be held under ${bytes} bytes.`);
+  return { bytes, bitsASecond, bufferBits: Math.max(1, Math.floor(bitsASecond * CLIP_CAP.bufferSeconds)) };
+}
+
+/** The cap of a clip of `seconds` of a ride under the config's own limit of a kept file. */
+export function keptClipCap(seconds) {
+  return clipCap(fileLimit(readJson(CONFIG).repo.maxFileMb), seconds);
+}
+
+/** What a clip says of its cap; nothing where it had none. */
+export function capWords(r) {
+  return Number.isInteger(r?.capBitsASecond) ? `, held to ${r.capBitsASecond} bits a second at most so that it stays under the ${r.capBytes} bytes of repo.maxFileMb` : '';
+}
+
 const list = (value) => (typeof value === 'string' ? value.split(',').map((s) => s.trim()).filter(Boolean) : null);
 const fileHash = (path) => sha256(readFileSync(at(path)));
 /** The name of a clip's picture in its folder, by its place in the clip from 0. */
@@ -64,14 +111,17 @@ export function encoderFound() {
  * The encoder's words for a clip. `from` is where its pictures come from: `{ folder }`, the files of a folder
  * under the names above, or `{ door: true }`, one picture after another through the encoder's own door (its
  * standard input). After the source the words are the same, so the clip is the same (held by
- * tests/capture/clip-encode.test.ts).
+ * tests/capture/clip-encode.test.ts). `cap` (none: the quality word alone): the most bits a second (clipCap).
+ * @param {{ folder?: string, door?: boolean }} from @param {number} fps @param {string} file
+ * @param {{ bitsASecond: number, bufferBits: number } | null} [cap]
  */
-export function encoderWords(from, fps, file) {
+export function encoderWords(from, fps, file, cap = null) {
   const source = typeof from?.folder === 'string' ? ['-start_number', '0', '-i', at(from.folder, FRAME_NAMES)]
     : from?.door === true ? ['-f', ENCODER.door, '-c:v', ENCODER.picture, '-i', '-'] : null;
   if (source === null) throw new Error('The encoder\'s pictures come from a folder or the door.');
   return ['-y', '-loglevel', 'error', '-framerate', String(fps), ...source,
-    '-vf', ENCODER.even, '-c:v', ENCODER.codec, '-pix_fmt', ENCODER.pixels, '-crf', ENCODER.quality, '-movflags', '+faststart', at(file)];
+    '-vf', ENCODER.even, '-c:v', ENCODER.codec, '-pix_fmt', ENCODER.pixels, '-crf', ENCODER.quality,
+    ...(cap === null ? [] : [CLIP_CAP.rate, String(cap.bitsASecond), CLIP_CAP.buffer, String(cap.bufferBits)]), '-movflags', '+faststart', at(file)];
 }
 
 /**
@@ -318,7 +368,9 @@ export function heldWords(held, fps) {
  * A clip written as its pictures come. `picture(k)` gives the k-th picture's PNG bytes; each is handed to the
  * encoder before the next is asked for, and none is kept on the disk unless `framesDir` names a folder (then
  * each lies there as it was given). Gives { width, height, pictures }. When a picture cannot be drawn or the
- * encoder refuses, the half clip is taken away and the fault is thrown on.
+ * encoder refuses, the half clip is taken away and the fault is thrown on. `under` (none: no limit) is the
+ * clip's cap (clipCap): the encoder is held to its rate, and a clip that is as large as its bytes all the same
+ * is taken away and refused, for it could be kept nowhere.
  *
  * Why not a folder first, as before: a picture of the upright phone is a PNG of several megabytes and a clip
  * holds one a step, so the folder of one clip outgrew the disk of the machine that records (the capture
@@ -330,6 +382,7 @@ export async function writeClip(ask) {
   // knows its length only as the ride is played.
   const count = ask.count === undefined ? null : ask.count;
   const framesDir = typeof ask.framesDir === 'string' ? ask.framesDir : null;
+  const under = ask.under ?? null;
   if (count !== null && !(count > 0)) throw new Error('a clip that holds no picture is not written');
   mkdirSync(dirname(at(file)), { recursive: true });
   rmSync(at(file), { force: true });
@@ -337,7 +390,7 @@ export async function writeClip(ask) {
     rmSync(at(framesDir), { recursive: true, force: true });
     mkdirSync(at(framesDir), { recursive: true });
   }
-  const child = spawn(ENCODER.program, encoderWords({ door: true }, fps, file), { stdio: ['pipe', 'ignore', 'pipe'] });
+  const child = spawn(ENCODER.program, encoderWords({ door: true }, fps, file, under), { stdio: ['pipe', 'ignore', 'pipe'] });
   let said = '';
   child.stderr.setEncoding('utf8');
   child.stderr.on('data', (words) => { said = (said + words).slice(-ENCODER_SAID_MOST); });
@@ -372,6 +425,8 @@ export async function writeClip(ask) {
     child.stdin.end();
     const end = await ended;
     if (end.code !== 0) throw new Error(end.fault === null ? refusal() : `the encoder failed: ${end.fault}`);
+    const bytes = statSync(at(file)).size;
+    if (under !== null && bytes >= under.bytes) throw new Error(`the clip is ${bytes} bytes, as large as its limit of ${under.bytes} bytes or larger, though the encoder was held to ${under.bitsASecond} bits a second: it could not be kept, and is not written`);
     return { ...size, pictures: given };
   } catch (e) {
     child.stdin.destroy();
@@ -545,7 +600,8 @@ async function routeClip(opened, window, view, { hz, fps, file, framesDir, pictu
       },
     },
   });
-  const written = await writeClip({ fps, file, framesDir, picture: source.picture });
+  const cap = keptClipCap(count / fps);
+  const written = await writeClip({ fps, file, framesDir, picture: source.picture, under: cap });
   if (device !== null) await device.rest();
   const level = source.level();
   if (level === null || written.pictures !== count) throw new Error(`the clip holds ${written.pictures} of its ${count} pictures and ${level === null ? 'no level' : 'a level'}`);
@@ -575,6 +631,7 @@ async function routeClip(opened, window, view, { hz, fps, file, framesDir, pictu
     before: { screen: first, pressed: before }, walked: source.walked, stillMenus, levelPart: level, heldSeconds: HAND_HELD.seconds,
     ...(tape === null ? {} : { ride: ride.path, rideCommitted: ride.committed ?? null, ridden, rideTaken: taken(tape, replay, level.lastStep), rideEqual, startApart }),
     stateEqual: 'headless', stateHash: hash, width: written.width, height: written.height, bytes: statSync(at(file)).size, sha256: fileHash(file), frames: framesDir,
+    capBitsASecond: cap.bitsASecond, capBytes: cap.bytes,
   };
 }
 
@@ -1210,7 +1267,8 @@ async function writePage(browser, baseUrl, window, order, hz, fps, out, keepFram
             return { png, hand: Number.isInteger(clock?.handNo) ? `hand ${clock.handNo}` : null, step: pictures[j].step };
           },
         });
-        const written = await writeClip({ fps, file, framesDir: keepFrames ? framesDir : null, picture: source.picture });
+        const cap = keptClipCap(pictures.length / fps);
+        const written = await writeClip({ fps, file, framesDir: keepFrames ? framesDir : null, picture: source.picture, under: cap });
         if (source.drawn() !== pictures.length) throw new Error(`the clip ended after ${source.drawn()} of the ${pictures.length} pictures of its stretch`);
         const size = { width: written.width, height: written.height };
         const picturesSeconds = secondsSince(startedAt);
@@ -1220,7 +1278,7 @@ async function writePage(browser, baseUrl, window, order, hz, fps, out, keepFram
           ...base, ...from, flashingTold, lengthSeconds: view.lengthSeconds, fps, pictures: written.pictures, ridePictures: pictures.length,
           playsSeconds: Number((written.pictures / fps).toFixed(3)), held: source.held, heldSeconds: HAND_HELD.seconds, firstStep: pictures[0].step, lastStep: last.step,
           firstTick: first.tick, lastTick: end.tick, ...proof, ...size, bytes: statSync(at(file)).size, sha256: fileHash(file),
-          frames: keepFrames ? framesDir : null, seconds: secondsSince(startedAt), picturesSeconds,
+          frames: keepFrames ? framesDir : null, seconds: secondsSince(startedAt), picturesSeconds, capBitsASecond: cap.bitsASecond, capBytes: cap.bytes,
         });
       } catch (e) {
         const more = opened.faults.length > faultsBefore ? ` (the page faulted: ${opened.faults.slice(faultsBefore).join('; ')})` : '';
@@ -1244,6 +1302,9 @@ const MOMENTS_WORDS = { moments: WORDS.moments };
 export async function main(a = args()) {
   // Before anything is read or built: a word that is not the command's is refused (tools/lib/replay-run.mjs, knownWords).
   knownWords(a, WORDS, { tool: 'node tools/views.mjs', bare: 1, head: 'tools/views.mjs' });
+  // Then, before a ride is played, drawn or stored: the data on disk is the data set the MANIFEST names, or
+  // the command ends here with NOT JUDGED (row O2013; tools/lib/judged-data.mjs).
+  refuseDataOnDisk();
   if (a.moments !== undefined) {
     knownWords(a, MOMENTS_WORDS, { tool: 'node tools/views.mjs --moments <replay>', head: 'tools/views.mjs' });
     return moments(a.moments);
@@ -1367,8 +1428,8 @@ export async function main(a = args()) {
   const pass = results.length > 0 && written.length === results.length;
   for (const r of results) {
     if (r.fault) console.log(`views:   FAIL  ${r.name}${r.window ? ` (${r.window})` : ''}: ${r.fault}`);
-    else if (r.replay) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; seed ${r.seed} of ${r.level} at second ${r.second} (step ${r.step})${r.kind === 'clip' ? `, ${clipLength(r)}${heldWords(r.held, r.fps)}` : `, the screen ${r.screen.id}/${r.screen.moment}`}; ${r.stateEqual === 'headless' ? 'the state equal to the rules played headless to that step' : `${r.checkpointsMet} checkpoints met`}${turnedWords(r)}${afterEndSaid(r)}; from ${r.replay}${r.replayCommitted === true ? '' : ' (NOT committed)'}`);
-    else if (r.route) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; ${r.lengthSeconds} s as ${r.pictures} pictures at ${r.fps} a second; ${routeWords({ route: r.route, fps: r.fps, walked: r.walked, level: r.levelPart, levelId: r.level, seed: r.seed, ride: r.ride, ridden: r.ridden })}${rideTakenWords(r)}; before its first picture ${r.before.screen.id}/${r.before.screen.moment} was pressed on by ${r.before.pressed}; each menu held ${r.heldSeconds} s; the state of its last step equal to the rules played headless from the run's own replay`);
+    else if (r.replay) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; seed ${r.seed} of ${r.level} at second ${r.second} (step ${r.step})${r.kind === 'clip' ? `, ${clipLength(r)}${heldWords(r.held, r.fps)}${capWords(r)}` : `, the screen ${r.screen.id}/${r.screen.moment}`}; ${r.stateEqual === 'headless' ? 'the state equal to the rules played headless to that step' : `${r.checkpointsMet} checkpoints met`}${turnedWords(r)}${afterEndSaid(r)}; from ${r.replay}${r.replayCommitted === true ? '' : ' (NOT committed)'}`);
+    else if (r.route) console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; ${r.lengthSeconds} s as ${r.pictures} pictures at ${r.fps} a second${capWords(r)}; ${routeWords({ route: r.route, fps: r.fps, walked: r.walked, level: r.levelPart, levelId: r.level, seed: r.seed, ride: r.ride, ridden: r.ridden })}${rideTakenWords(r)}; before its first picture ${r.before.screen.id}/${r.before.screen.moment} was pressed on by ${r.before.pressed}; each menu held ${r.heldSeconds} s; the state of its last step equal to the rules played headless from the run's own replay`);
     else console.log(`views:   pass  ${r.name} (${r.window}): ${r.file}, ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; the screen ${r.screen.id}/${r.screen.moment}${roadWords(r.road, r.composed)}`);
   }
   writeJson(`${out}/views.json`, record({ made: mt(), unit, from: where, trial, stepHz: hz, clipFps: fps, encoder, browser: launched?.version ?? null, drawing: launched?.drawing ?? null, pass, views: results }));

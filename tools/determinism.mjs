@@ -27,6 +27,7 @@ import {
   REPLAY_DIR, committedReplays, comparePlay, differenceWords, gatherParts, isRefusal, jobsAsked, knownWords, openRules, partAsked, partRecord, partsOf, playFile,
   playParts, readReplay, ridesWithSteps,
 } from './lib/replay-run.mjs';
+import { refuseDataOnDisk } from './lib/judged-data.mjs';
 import { configWindows, isCommitted, rideWindow, twicePlaces, twiceVerdict, twiceWords } from './lib/views-read.mjs';
 
 /** The command's words: the ones that take a value, and the ones that are said alone. */
@@ -38,6 +39,9 @@ let jobs = 1;
 // Before anything is read, built or played: a word that is not the command's is refused.
 try {
   knownWords(a, WORDS, { tool: 'npm run determinism', head: 'tools/determinism.mjs' });
+  // Then, before a ride is played, drawn or stored: the data on disk is the data set the MANIFEST names, or
+  // the command ends here with NOT JUDGED (row O2013; tools/lib/judged-data.mjs).
+  refuseDataOnDisk();
   part = partAsked(a.part);
   jobs = jobsAsked(a.jobs, part);
   if ((part !== null || a.jobs !== undefined) && !a['replays-only']) throw new Error('--part and --jobs are of --replays-only: the stored rides played twice, in parts (tools/lib/replay-run.mjs).');

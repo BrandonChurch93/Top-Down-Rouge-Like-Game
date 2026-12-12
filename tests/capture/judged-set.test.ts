@@ -5,7 +5,8 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { FIRST_SCREEN, FOLDER, LAST_RECORDED, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, WARLORD_OF_LAND, THROWN_TRIES, TRIES, WARLORD_ROLE, apartLackWords, apartLine, apartOf, apartTriesOf, apartWords, askOf, firstBossRowOf, isRouteRule, isScreenRule, landOf, lastRecordedOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
+import './not-judged.setup';
+import { FIRST_SCREEN, FOLDER, LAST_RECORDED, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, WARLORD_OF_LAND, THROWN_TRIES, TRIES, WARLORD_ROLE, apartLackWords, carriedViews, apartLine, apartOf, apartTriesOf, apartWords, askOf, firstBossRowOf, isRouteRule, isScreenRule, landOf, lastRecordedOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit, viewsOfLine } from '../../tools/judged.mjs';
 import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
 import { CHEST_DROPPED, DEATH_MOMENT, ENEMY_HIT, ENEMY_KILLED, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, dyingOf, endScreen, dropMeasures, factsOf, fallMeasures, fightStruck, fileWord, flashMeasures, firstMomentOf, momentsOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
@@ -659,6 +660,57 @@ describe('the folder\'s README', () => {
     expect(entries.get(a.name)![0]).toContain('unitA still1 at second 0.25');
     expect(next).toContain('build def5678');
     expect(next).not.toContain('build abc1234');
+  });
+
+  // THE FAULT (found Dec 11, 2026 on `node tools/judged.mjs --set arsenal`, row O2252): a run that set one unit
+  // alone wrote the line of every replay it rode with that unit's views only, so the views of the other units
+  // that come from the same replay fell out of the folder's list.
+  describe('a replay ridden again by a run that set one unit of several', () => {
+    const again = rideOf(aWindow);
+    const second = { ride: a, second: 0.75, step: (hz * 3) / 4, rule: 'lastBossMarks', words: 'marks; 1 hand, the most' };
+    const whole = readme([a, b], { unitA: found.unitA, unitB: { still2: second } }, hz, 'abc1234', data.hash) as string;
+    const before = readmeEntries(whole) as Map<string, string[]>;
+    const ofB = `unitB still2 at second ${second.second} (step ${second.step}; ${second.rule}: ${second.words})`;
+    const setAgain = { unitA: { still1: { ride: again, second: 0.25, step: hz / 4, rule: 'densestCrowd', words: 'most' } } };
+    const cfg = { units: { unitA: { views: { still1: { replay: `${FOLDER}/${a.name}` } } }, unitB: { views: { still2: { replay: `${FOLDER}/${a.name}` } } } } };
+
+    it('keeps in its line the views of the units the run did not set, after the views it set, as they stood', () => {
+      const carried = new Map([[a.name, [{ unit: 'unitB', view: 'still2', text: ofB }]]]);
+      const next = readme([again], setAgain, hz, 'def5678', data.hash, new Map([[b.name, before.get(b.name)!]]), null, carried) as string;
+      const [line] = (readmeEntries(next) as Map<string, string[]>).get(a.name)!;
+      expect(line).toContain('unitA still1 at second 0.25');
+      expect(line).toContain(ofB);
+      expect(line!.indexOf('unitA still1')).toBeLessThan(line!.indexOf('unitB still2'));
+      expect(line!.endsWith(`${ofB}.`)).toBe(true);
+    });
+
+    it('reads the views of a line back, each with its unit and its name, though a view\'s words hold the mark that parts two views', () => {
+      const read = viewsOfLine(before.get(a.name)![0], ['unitA', 'unitB']) as { unit: string, view: string, text: string }[];
+      expect(read.map((v) => `${v.unit} ${v.view}`)).toEqual(['unitA still1', 'unitB still2']);
+      expect(read[1]!.text).toBe(ofB);
+      expect(viewsOfLine(before.get(b.name)![0], ['unitA', 'unitB'])).toEqual([{ unit: 'unitA', view: 'clip', text: 'unitA clip at second 0 (step 0; opening: start)' }]);
+      expect(viewsOfLine('no line of a replay', ['unitA'])).toEqual([]);
+    });
+
+    it('carries a view only of a replay ridden again, of a unit not set in the run, that the config still names from that replay', () => {
+      const ridden = new Set([a.name]);
+      expect(carriedViews(before, cfg, ['unitA'], FOLDER, ridden)).toEqual(new Map([[a.name, [{ unit: 'unitB', view: 'still2', text: ofB }]]]));
+      // Set in the run: found anew, not carried. Not ridden: its whole line is kept elsewhere. No longer named: gone.
+      expect(carriedViews(before, cfg, ['unitA', 'unitB'], FOLDER, ridden)).toEqual(new Map());
+      expect(carriedViews(before, cfg, ['unitA'], FOLDER, new Set([b.name]))).toEqual(new Map());
+      const moved = { units: { ...cfg.units, unitB: { views: { still2: { replay: `${FOLDER}/${b.name}` } } } } };
+      expect(carriedViews(before, moved, ['unitA'], FOLDER, ridden)).toEqual(new Map());
+      // A view of a route names its level's ride by `ride`: carried as well.
+      const byRide = { units: { ...cfg.units, unitB: { views: { still2: { replay: null, ride: `${FOLDER}/${a.name}` } } } } };
+      expect(carriedViews(before, byRide, ['unitA'], FOLDER, ridden).get(a.name)).toHaveLength(1);
+    });
+
+    it('writes the whole line again as it stood when the run finds the set unit\'s views where they were', () => {
+      const asBefore = { ...again, passedOver: a.passedOver, end: a.end };
+      const same = { unitA: { still1: { ...found.unitA.still1, ride: asBefore } } };
+      const next = readme([asBefore], same, hz, 'abc1234', data.hash, new Map([[b.name, before.get(b.name)!]]), null, carriedViews(before, cfg, ['unitA'], FOLDER, new Set([a.name]))) as string;
+      expect((readmeEntries(next) as Map<string, string[]>).get(a.name)).toEqual(before.get(a.name));
+    });
   });
 
   it('leaves the line of the last recording as it stood where a run rode nothing: a set of screens and routes alone records no replay', () => {

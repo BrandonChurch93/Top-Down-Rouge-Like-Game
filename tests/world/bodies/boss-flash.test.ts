@@ -24,6 +24,7 @@ const M = JSON.parse(readFileSync(resolve('assets-src/body-common/proof/boss-fla
   tree: string; sources: Record<string, string>; ride: string; window: string; stepHz: number;
   boss: { id: number; body: string; hits: number; first: number; last: number; thickFrom: number; thickHits: number };
   flag: { steps: number; flagged: number; plain: number; notListed: number; flashes: number; flashStepsLeast: number; flashStepsMost: number; wholeFlashStepsLeast: number; short: { from: number; steps: number; where: string }[]; startToStartLeast: number; share: number; fullestSecond: number };
+  seen: number; whiteNotOfTheFlash: { besideTheFlag: { shareMost: number; steps: number[] } };
   plan: Record<string, number>; theSecond: Record<'built' | 'white' | 'reduced' | 'off', string>; ways: Record<'built' | 'white' | 'reduced' | 'off', Way>; sheet: string;
 };
 const HZ = settingNumber('sim_step_hz');
@@ -81,6 +82,12 @@ describe('A BOSS WHEN HIT, THE CAPPED PULSE AND THE WHOLE WHITE MEASURED IN THE 
 
   it('AS IT STOOD, the whole white: the pixels say what the flag says, white in the flagged frames of the thickest second and in no other, a flat cutout', () => {
     expect(M.ways.white.secondFramesWhite).toBe(count(M.theSecond.white));
+    // WHITE BESIDE THE FLAG (boss-flash-proof.py, Dec 10, 2026): another painter's white with Flashing on, counted to no
+    // way, stands only in frames of this second the scene does not flag, and far under the whole white's share
+    const beside = M.whiteNotOfTheFlash.besideTheFlag;
+    for (const step of beside.steps) expect(`step ${step}: ${M.theSecond.white[step - M.boss.thickFrom]}`).toBe(`step ${step}: 0`);
+    expect(beside.steps.length === 0 ? 0 : beside.shareMost).toBeGreaterThanOrEqual(beside.steps.length === 0 ? 0 : M.seen);
+    expect(beside.shareMost).toBeLessThan(M.ways.white.whiteShareMost);
     // nothing of his picture is left inside his shape
     expect(M.ways.white.spreadInShapeMost).toBeLessThan(M.ways.built.spreadInShapeLeast);
   });

@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { COLUMNS, NOT_SET, PHASE_COLUMN, SETTER, WAY_OUT_COLUMNS, afterEndWords, countLine, endWords, judgedRows, judgedText, rowCells, scrollWords, viewWord, wayOutLines } from '../../tools/lib/judged-list.mjs';
 import { SCROLLS, configWindows, viewLacks, kindOf } from '../../tools/lib/views-read.mjs';
 
