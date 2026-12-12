@@ -183,8 +183,9 @@ export type BossOwn = {
 };
 
 /**
- * A lane of a giant's lunge, told: where it starts (the body's feet), its locked aim, how far the body
- * travels along it, the id of its hazard and the tick its lunge starts.
+ * A lane of a giant's lunge, told: where the body stands at its start (its feet), its locked aim, how far
+ * the body travels along it, the id of its hazard and the tick its lunge starts. The lane's mark and the
+ * ground it hurts on start at the body's front edge, its hurt radius farther along the aim (lungeLane).
  */
 export type LungeTold = { x: number; y: number; aim: number; travel: number; hazard: number; liveAt: Tick };
 
@@ -2188,9 +2189,19 @@ function lungeTicks(ctx: Ctx, card: AttackTimes & LungeLane, travel: number): nu
  * straight ... S3 lands at the endpoint or earlier blocked stop. Stop on solid terrain; no separate endpoint
  * hit"; card G2, ENEMIES-bosses.md l.638): the body travels the lane's length, or as far as the ring wall or
  * a solid lets it. Null where that leaves no run.
- * PICK (ENEMIES-behaviours.md l.127 "clipping its feet-side edge at the locked origin" for the regular; the
- * giant's card names no origin): the lane starts at the body's feet, its centre, and not at its front as a
- * Breaker's does.
+ * RULED (the lead, Dec 11, 2026, 4:36 PM MT, the keeper's row O3219, his word of 6:52 PM: "a giants lane
+ * starts at the front edge of his body, by ENEMIES-bosses.md l.153 ... with l.601 (a giant runs every boss
+ * rule of section 1); the pick ... the centre, falls"): the lane starts at the body's front edge, as a
+ * Breaker's does, and is as long as the body travels; the body's own travel is not changed by it (lungeLane).
+ * What is given back here is where the BODY starts, its feet, and how far it travels. My PICK of the centre
+ * (from ENEMIES-behaviours.md l.127, the regular's "feet-side edge at the locked origin") is ended. The
+ * Giant Shield Shove keeps its fan at the body's feet: its own card says so (fanOf), and "a cards own word
+ * of place stands before the general line" (the same word of the lead).
+ * CARDS OF A LANE THAT SAY A WORD OF PLACE (the same word: "say such a case in your record"; J 163):
+ * card G2 "each next one from the end of the last" (showNextLane, RULED there); card G3 "ending in a
+ * Landing ring" (layEndRing, RULED there); the Giant Ram's tell "bright sweep from the lead foot to far
+ * rim" (ENEMIES-behaviours.md l.228) is the paint's sweep and gives no measure: the lane is the general
+ * line's.
  * PICK (l.155 names no measure of the stop): the lunge ends where the body's front meets the ring wall, as a
  * Charge's lane does, and where its body, by its own radius as every ground body's, meets a solid.
  * PICK (l.152 "on a clear flank"; no line says how clear): a lane cut shorter than one tick of the lunge at
@@ -2262,10 +2273,15 @@ function lungeCutHere(state: State, kit: Kit, own: BossOwn, boss: Enemy): boolea
   return cutUnderWidth(lungeMeets(state, boss, card, boss.pos, lungeAim(state, kit, own, boss, move)), card);
 }
 
-/** A lunge's lane as its card draws it: square-ended from the feet to the lunge's end, as wide as the card says. */
-function lungeLane(card: LungeLane, l: { x: number; y: number; aim: number; travel: number }): Lane {
-  const end = along(l, l.travel);
-  return { x0: l.x, y0: l.y, x1: end.x, y1: end.y, r: card.wideL / 2 };
+/**
+ * A lunge's lane as its card draws it: square-ended, as wide as the card says, from the body's front edge
+ * (ENEMIES-bosses.md l.153; the ruling of row O3219, lungeFrom) to where its front stops: as long as the body
+ * travels. `front` is the body's front edge from its centre, its hurt radius (the PICK of `front`).
+ */
+function lungeLane(card: LungeLane, l: { x: number; y: number; aim: number; travel: number }, front: number): Lane {
+  const start = along(l, front);
+  const end = along(l, front + l.travel);
+  return { x0: start.x, y0: start.y, x1: end.x, y1: end.y, r: card.wideL / 2 };
 }
 
 /**
@@ -2273,24 +2289,30 @@ function lungeLane(card: LungeLane, l: { x: number; y: number; aim: number; trav
  * contract's box, long or short (lane.ts, laneTold; the stand-in capsule of the ruling BUILD-36 is ended, the
  * keeper's rows O779 and O842).
  */
-function lungeTold(card: LungeLane, l: { x: number; y: number; aim: number; travel: number }): HazardShape {
-  return laneTold(lungeLane(card, l));
+function lungeTold(card: LungeLane, l: { x: number; y: number; aim: number; travel: number }, front: number): HazardShape {
+  return laneTold(lungeLane(card, l, front));
 }
 
 /**
  * What hurts in a tick of a lunge, the body having gone from `s0` to `s1` along its lane (l.155 "Leading
  * body 1.30 L deep, clipped inside lane, Hit once on overlap during travel").
- * PICK (the same line gives the depth and no shape): a round body, half the depth its radius, on the body's
- * own centre and kept inside the lane's two ends; a tick hurts on the ground it swept. With the card's
- * numbers the depth is the lane's width, so it fills the lane and never leaves the shape that was told.
+ * PICK (the same line gives the depth and no shape): a round body, half the depth its radius, kept inside
+ * the lane's two ends; a tick hurts on the ground it swept. With the card's numbers the depth is the lane's
+ * width, so it fills the lane and never leaves the shape that was told.
+ * PICK (row O3219: the lane starts at the body's front edge, lungeLane; "Leading body", and ENEMIES-bosses.md
+ * l.155 "a travelling body hurts only with its leading edge ... at its front"): the round body is the
+ * giant's LEADING part: its foremost point is the body's front edge, so its middle lies half the depth
+ * behind the front. Until the front has gone the depth from the lane's start it is held at the lane's near
+ * end, inside the told lane. At the lunge's end it reaches the lane's far end, where the front stops.
+ * To undo: `s0` and `s1` in the place of `s0 - r` and `s1 - r` (the round body on the front edge itself).
  */
-function lungeBody(card: LungeLane, l: LungeTold, s0: number, s1: number): HazardShape {
+function lungeBody(card: LungeLane, l: LungeTold, front: number, s0: number, s1: number): HazardShape {
   const r = card.deepL / 2;
   // A lane shorter than the body is deep holds no such body: the whole of the lane's told shape hurts, and
   // nothing beyond the lane's two ends (GAME-PLAN-settings.md l.133; the ruling's point one).
-  if (l.travel < r + r) return lungeTold(card, l);
-  const a = along(l, inLane(l.travel, r, s0));
-  const b = along(l, inLane(l.travel, r, s1));
+  if (l.travel < r + r) return lungeTold(card, l, front);
+  const a = along(l, front + inLane(l.travel, r, s0 - r));
+  const b = along(l, front + inLane(l.travel, r, s1 - r));
   return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
 }
 
@@ -2310,18 +2332,18 @@ const WAY_B: LungeWord = 'lane';
 /**
  * A lane of a lunge is told: its mark is laid for the tell and its lunge follows. The hazard is spent by its
  * first landed hit ("Hit once on overlap during travel"; card G2 "Hit each"), and carries the lane as the
- * plan draws it, square-ended from the feet to the lunge's end, as its printed footprint, under the word of
+ * plan draws it, square-ended from the body's front edge to where its front stops, as its printed footprint, under the word of
  * its way (LungeWord).
  */
 function layLunge(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes & LungeLane, l: { x: number; y: number; aim: number; travel: number }, tellS: number, word: LungeWord): LungeTold {
   const own = bossOwn(fight);
   const tick = state.clock.tick;
   const liveAt = tick + ctx.ticks(tellS);
-  const end = along(l, l.travel);
+  const lane = lungeLane(card, l, boss.hurtRadius);
   const hazard = addHazard(state, {
-    ownerId: boss.id, owner: 'boss', attack: card.name, card: card.code, class: card.class, phase: 'tell', shape: lungeTold(card, l),
+    ownerId: boss.id, owner: 'boss', attack: card.name, card: card.code, class: card.class, phase: 'tell', shape: lungeTold(card, l, boss.hurtRadius),
     liveAt, endAt: liveAt + lungeTicks(ctx, card, l.travel), once: true, raw: rawOf(state, ctx, card.class), own: {},
-    tellAt: tick, mark: { kind: word, shape: shapeBox(l.x, l.y, end.x, end.y, card.wideL / 2), from: tick },
+    tellAt: tick, mark: { kind: word, shape: shapeBox(lane.x0, lane.y0, lane.x1, lane.y1, lane.r), from: tick },
   });
   const told: LungeTold = { ...l, hazard: hazard.id, liveAt };
   own.chain.push(told);
@@ -2429,7 +2451,7 @@ function inheritedMark(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, mo
   if (move === 'cutin' || move === 'ram') {
     const c = move === 'cutin' ? kit.giant.cutin : kit.giant.ram;
     const l = lungeFrom(state, ctx, fight, boss, c, boss.pos, aim);
-    return l === null ? null : { shape: lungeTold(c, l), mark: laneMark(lungeLane(c, l)), strike: lungeTicks(ctx, c, l.travel) };
+    return l === null ? null : { shape: lungeTold(c, l, boss.hurtRadius), mark: laneMark(lungeLane(c, l, boss.hurtRadius)), strike: lungeTicks(ctx, c, l.travel) };
   }
   const fan = fanOf(boss, move, kit, aim);
   return { shape: fan, mark: fanMark(fan), strike: Math.max(1, ctx.ticks(attackOf(kit, move).strikeS ?? 0)) };
@@ -2617,8 +2639,11 @@ function endRingOf(kit: Kit, l: { x: number; y: number; aim: number; travel: num
 /**
  * A Wall Breaker's end ring is told with its lane (card G3, l.648 "both fill together over 1.1 s") and hurts
  * when the run is over (l.650 "drives the ram into the ground at the end: the end ring hurts, Heavy, 0.15 s").
- * PICK (the card names no place of the ring but the lane's end): its centre is where the body stops, the end
- * of the lane as it was told, cut by the wall or a solid where the lane is.
+ * PICK (the card names no place of the ring but the lane's end): its centre is where the BODY stops, its
+ * feet at the end of its travel, cut by the wall or a solid where the lane is. Since row O3219 the lane's
+ * mark ends the body's hurt radius farther on, where its front stops, so the lane's end lies that far past
+ * the ring's middle. RULED AGAINST (the lead, Dec 11, 2026, 7:44 PM MT, his bb86 (c)): "NOT as built. Its
+ * middle is THE LANES END". The failing test and the cure follow this commit, each in a commit of its own.
  * PICK (Hazard.liveAt is the tick a hazard first hurts, and the ring hurts a run's time after its fill is
  * whole): `tellAt` is the tell's first tick and `liveAt` the run's last; the tick its fill is whole, the
  * lane's `liveAt`, is in its own bag under `fullAt` for the drawer.
@@ -2708,6 +2733,12 @@ function tooFar(state: State, ctx: Ctx, boss: Enemy, move: AttackName): boolean 
  * first loop's longer tells too.
  * PICK (the card names a later lane that leaves no way out, and none that the wall or a solid leaves no run
  * of): that lane is cancelled the same way.
+ * RULED (the lead, Dec 11, 2026, 7:44 PM MT, his bb86 (a), on my pick named to him at 7:23 PM; row O3219;
+ * ENEMIES-bosses.md l.153 with l.638 "each next one from the end of the last toward the rider"): "YOUR PICK
+ * STANDS. Each later lane starts at the landed bodys front edge toward its new aim, the aim is read from the
+ * landed middle, the bodys travel is unchanged." Where the giant does not turn, that start IS the end of the last lane; where it turns, the two
+ * lie on the same body edge, a chord apart. The other reading, the lane from the very end point of the last,
+ * would lay the lane beside the body's run by up to its hurt radius.
  */
 function showNextLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const kit = kitFor(state, ctx);
@@ -2722,7 +2753,7 @@ function showNextLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): vo
   const aim = dist(rider, from) > 0 ? atan2(rider.y - from.y, rider.x - from.x) : last.aim;
   const tellS = tellOf(kit, own, p);
   const l = lungeFrom(state, ctx, fight, boss, p, from, aim);
-  if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(p, l)))) {
+  if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(p, l, boss.hurtRadius)))) {
     own.chainOff = true;
     return;
   }
@@ -2852,7 +2883,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // The way-out check on the plain attack itself (l.145): no run, or no place clear of the lane in reach,
       // and the giant rests. A lunge of an inherited slot comes here checked, on this tick and for this lane
       // (inheritedHolds).
-      if (l === null || (!checked && !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(c, l))))) return restInstead(state, ctx, fight);
+      if (l === null || (!checked && !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(c, l, boss.hurtRadius))))) return restInstead(state, ctx, fight);
       return startLunges(state, ctx, fight, boss, c, l, tellS, attack === 'cutin' ? WAY_A : WAY_B);
     }
     case 'pounce': {
@@ -2862,7 +2893,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // attack, which is checked in its turn.
       // PICK (LR29 names a mark that leaves no way out, and no line a first lane that the wall or a solid
       // leaves no run of): the same, the plain attack in its place.
-      if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(p, l)))) return startTell(state, ctx, fight, boss, plainOf(own));
+      if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(p, l, boss.hurtRadius)))) return startTell(state, ctx, fight, boss, plainOf(own));
       return startLunges(state, ctx, fight, boss, p, l, tellS, WAY_A);
     }
     case 'wallbreaker': {
@@ -2871,7 +2902,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // The way-out check (LR29) of the lane and its end ring as one mark: no place clear of both in reach,
       // and the giant plays its plain attack, which is checked in its turn.
       // PICK (as for card G2's first lane): a lane that the wall or a solid leaves no run of is the same.
-      if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, marksAsOne([laneMark(lungeLane(w, l)), shapeMark(endRingOf(kit, l))], true))) return startTell(state, ctx, fight, boss, plainOf(own));
+      if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, marksAsOne([laneMark(lungeLane(w, l, boss.hurtRadius)), shapeMark(endRingOf(kit, l))], true))) return startTell(state, ctx, fight, boss, plainOf(own));
       startLunges(state, ctx, fight, boss, w, l, tellS, WAY_B);
       return layEndRing(state, ctx, fight, boss, own.chain[0]!);
     }
@@ -4169,7 +4200,7 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
           const at = along(l, s1);
           boss.pos.x = at.x;
           boss.pos.y = at.y;
-          if (hazard && hazard.phase === 'live') hazard.shape = lungeBody(attackOf(kit, own.attack) as AttackTimes & LungeLane, l, s0, s1);
+          if (hazard && hazard.phase === 'live') hazard.shape = lungeBody(attackOf(kit, own.attack) as AttackTimes & LungeLane, l, boss.hurtRadius, s0, s1);
           if (tick + 1 >= own.until) endOnRim(solidsOf(state), boss);
         }
       } else if (own.attack === 'quake') {

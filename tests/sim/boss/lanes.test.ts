@@ -286,10 +286,13 @@ describe('a giant\'s lunge the ring\'s wall cuts shorter than it is wide hurts n
           if (h && (word === 'lane' || word === CHEVRONS)) {
             // T50: a lunge of way A says chevrons, every other lunge says lane.
             expect(word, `${own(f).attack} at tick ${f.state.clock.tick}`).toBe(WAY_A.includes(own(f).attack) ? CHEVRONS : 'lane');
-            // The lane's rectangle: from the feet, the lunge's length long, as wide as its mark says.
+            // The lane's rectangle: from the body's front edge, its hurt radius from its feet along the aim
+            // (ENEMIES-bosses.md l.153; the ruling of row O3219), the lunge's length long, as wide as its
+            // mark says.
             const half = laneOf(h).r;
-            const to = at(feet, own(f).aim, own(f).lane);
-            const card: Lane = { x0: feet.x, y0: feet.y, x1: to.x, y1: to.y, r: half };
+            const edge = at(feet, own(f).aim, b.hurtRadius);
+            const to = at(edge, own(f).aim, own(f).lane);
+            const card: Lane = { x0: edge.x, y0: edge.y, x1: to.x, y1: to.y, r: half };
             expectBox(h, card, `${own(f).attack} at tick ${f.state.clock.tick}`, word);
             // The told shape is the lane's rectangle itself, long or short.
             expectIsCard(h.shape, card, `${own(f).attack} at tick ${f.state.clock.tick}, told`);

@@ -405,16 +405,22 @@ describe(`the ${P.name} (card ${P.code}) of the ${WHERE.card}, ${AT.level}, the 
     });
 
     it.each(SEEDS)('$name, l.638: the first lane runs from the giant at the knight, each next from the end of the last at the knight where he then is', ({ seed }) => {
+      // THE EXPECTED START TURNED (the lead's ruling of Dec 11, 2026, 7:44 PM MT, the keeper's row O3219, by the
+      // bosses' builder on the lead's word; ENEMIES-bosses.md l.153 with l.638): a lane starts at the FRONT
+      // EDGE of the giant's body, its hurt radius from its middle along the lane's own aim; the aim is read
+      // from the body's middle; each next lane starts so from the middle the last lunge lands it on, the last
+      // lane's length on from the middle before. Until that ruling: the first lane from the giant's middle,
+      // each next from the very end of the last.
       for (const c of ridden(seed, way).chains) {
         let from = c.lanes[0]!.giant;
         for (const l of c.lanes) {
           const at = `the lane told at tick ${l.told}`;
-          expect(dist(l.from, from), at).toBeLessThanOrEqual(EPS);
           const along = unit(l.from, l.to);
           const aim = unit(from, l.knight);
+          expect(dist(l.from, { x: from.x + aim.x * KIT.giant.hurtR, y: from.y + aim.y * KIT.giant.hurtR }), at).toBeLessThanOrEqual(EPS);
           expect(Math.abs(along.x * aim.y - along.y * aim.x), at).toBeLessThanOrEqual(EPS);
           expect(along.x * aim.x + along.y * aim.y, at).toBeGreaterThan(0);
-          from = l.to;
+          from = { x: from.x + along.x * long(l), y: from.y + along.y * long(l) };
         }
       }
     });

@@ -172,7 +172,14 @@ describe('the plan against the kiter\'s ride of the first level: the Giant Pack 
         if (!full || Math.abs(b.long - p.longL) > EPS) return;
         // The end of the whole lane before it, and the start of this one (runOf: a capsule's a radius beyond
         // its spine, a box's the middle of its short side).
-        const end = b.end;
+        // THE EXPECTED START TURNED (the lead's ruling of Dec 11, 2026, 7:44 PM MT, the keeper's row O3219, by
+        // the bosses' builder on the lead's word; ENEMIES-bosses.md l.153 with l.638): a lane starts at the
+        // front edge of the giant's body along the lane's own aim, so the end of the lane before it and the
+        // start of this one lie on the one landed body's edge, each the giant's hurt radius from its middle
+        // along its own lane: the same place where the giant does not turn. Until that ruling: the very end
+        // of the lane before it.
+        const turn = (r: Run): { x: number; y: number } => ({ x: (r.end.x - r.from.x) / r.long * kit.giant.hurtR, y: (r.end.y - r.from.y) / r.long * kit.giant.hurtR });
+        const end = { x: b.end.x - turn(b).x + turn(c).x, y: b.end.y - turn(b).y + turn(c).y };
         const from = c.from;
         expect(Math.hypot(from.x - end.x, from.y - end.y), `the whole lane laid on tick ${lane.tick}: its start from the end of the lane before it`).toBeLessThanOrEqual(EPS);
         joined += ONE;

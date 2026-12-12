@@ -253,7 +253,7 @@ describe('the Giant Ram', () => {
     expect(range.fromL).toBe(proseNumber('giant_ram_from_L'));
   });
 
-  it('tells a lane from its feet at the rider, as long and as wide as its card, locked at the tell; Heavy, once', () => {
+  it('tells a lane from its front edge at the rider, as long and as wide as its card, locked at the tell; Heavy, once', () => {
     const f = rammer();
     const b = bossBody(f);
     const d = bothRange();
@@ -285,13 +285,16 @@ describe('the Giant Ram', () => {
     const mark = h.mark!;
     expect(mark.kind).toBe('lane');
     const side = aim + Math.PI / 2;
+    // The lane from the body's front edge to where its front stops (ENEMIES-bosses.md l.153; the ruling of
+    // row O3219). The body's own start stays its feet (above).
+    const edge = at(b.pos, aim, b.hurtRadius);
     for (const shape of [mark.shape, h.shape]) {
-      expect(inside(shape, at(b.pos, aim, NEAR))).toBe(true);
-      expect(inside(shape, at(b.pos, aim, long() - NEAR))).toBe(true);
-      expect(inside(shape, at(b.pos, aim, -NEAR))).toBe(false);
-      expect(inside(shape, at(b.pos, aim, long() + NEAR))).toBe(false);
-      expect(inside(shape, at(at(b.pos, aim, long() / 2), side, half - NEAR))).toBe(true);
-      expect(inside(shape, at(at(b.pos, aim, long() / 2), side, half + NEAR))).toBe(false);
+      expect(inside(shape, at(edge, aim, NEAR))).toBe(true);
+      expect(inside(shape, at(edge, aim, long() - NEAR))).toBe(true);
+      expect(inside(shape, at(edge, aim, -NEAR))).toBe(false);
+      expect(inside(shape, at(edge, aim, long() + NEAR))).toBe(false);
+      expect(inside(shape, at(at(edge, aim, long() / 2), side, half - NEAR))).toBe(true);
+      expect(inside(shape, at(at(edge, aim, long() / 2), side, half + NEAR))).toBe(false);
     }
     // The mark never follows the rider after it appears.
     const locked = structuredClone(h.shape);
@@ -321,7 +324,9 @@ describe('the Giant Ram', () => {
       const gone = (long() * i) / strike;
       expect(Math.hypot(b.pos.x - l.x, b.pos.y - l.y)).toBeCloseTo(gone);
       expect(Math.hypot(b.vel.x, b.vel.y)).toBeCloseTo(long() / ram('Strike', 'in_s'));
-      const middle = Math.min(Math.max(gone, deep / 2), long() - deep / 2);
+      // The leading body is the giant's leading part: its foremost point the body's front edge (the ruling
+      // of row O3219: the lane starts at the front edge; the body's own travel, above, is not changed).
+      const middle = b.hurtRadius + Math.min(Math.max(gone - deep / 2, deep / 2), long() - deep / 2);
       expect(inside(h.shape, at(l, l.aim, middle + deep / 2 - NEAR))).toBe(true);
       expect(inside(h.shape, at(l, l.aim, middle + deep / 2 + NEAR))).toBe(false);
       for (const turn of [0, 1, 2, 3]) {
