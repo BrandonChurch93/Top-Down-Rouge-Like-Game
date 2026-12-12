@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 158,
+      "bossBeat": 159,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -90,7 +90,7 @@
       "riderMoved": 3,
       "riderMoved.mount": 3,
       "riderTurned": 1,
-      "ringLocked": 12,
+      "ringLocked": 11,
       "ringLocked.land": 10,
       "ringLocked.lord": 2,
       "runBegins": 1,
@@ -5627,8 +5627,8 @@
     ],
     "B696": [
       {
-        "key": "Giant Snow Stalker",
-        "trigger": "ringLocked"
+        "key": "enemy_la5_giant_snow_stalker|B696",
+        "trigger": "bossBeat"
       }
     ],
     "B697": [

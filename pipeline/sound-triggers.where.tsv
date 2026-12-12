@@ -214,6 +214,7 @@ hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chai
 hand	B563	Giant Bog Drowned (LA3): wet hook rasp	attackBeat	enemy_la3_giant_bog_drowned|Giant Hook|tell
 hand	B563	Giant Bog Drowned (LA3): wet hook rasp	bossBeat	enemy_la3_giant_bog_drowned|B563
 hand	B612	Giant Blackthorn Knight (LA7): slab_shield_thud	bossBeat	enemy_la7_giant_blackthorn_knight|B612
+hand	B696	Giant Snow Stalker (LA5): entry, its own sound (added row)	bossBeat	enemy_la5_giant_snow_stalker|B696
 hand	D001	A phase gate is reached	lordPhase	*|*
 hand	D002	The opening begins: strike now (bosses, giants and lords)	bossOpen	*
 hand	D006	A called helper is removed	enemyBeat	*|helperRemoved
