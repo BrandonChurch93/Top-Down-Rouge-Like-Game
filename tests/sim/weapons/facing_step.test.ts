@@ -12,6 +12,13 @@
 // is live; the lance is in his hand), the Unbroken Charge (he rides it), the Frost Horn (l.131: the cone is a
 // breath from his front, each foe once a gust)": each reads the facing on every step, held below so that the
 // choice is held and is no accident.
+// THE LANCE SINCE DEC 12, 2026 (the lead's wb101 of 12:41 PM MT, his row O1940, the keeper's row O3378; kit/addenda/051, rule 5:
+// "a weapon fires on the tick its tell is born. What that firing brings, the cut and every shape of it, falls
+// where the tell lay and goes the way he had on the tell's tick"; rule 7: "nothing is turned after its firing"):
+// "the lance takes the way once on the first tick of the tell and keeps it for the tell, the lane and the burst,
+// as the greatsword does; its place still follows the knight (game-plan/BALANCE-weapons.md l.125)". The Lance's
+// block below is TURNED to hold that: what it held before (a half turn on a step turns the shape on that step)
+// is what the order ends. The Unbroken Charge and the Frost Horn stand as they stood.
 //
 // THE BED: the knight stands; the direction he last rode is laid by the test's hand (helper.ts, `ridden`) and
 // turned half a turn before the fire of one step. No rider module rides, so nothing else turns him. The bed is
@@ -308,9 +315,98 @@ function everyStep(id: string, r: CheckRow, behind: number): void {
   });
 }
 
-describe('the Knight\'s Lance reads the facing on every step (BALANCE-weapons.md l.125; as built, the lead, Dec 7, 2026)', () => {
+/**
+ * THE LANCE: THE WAY IS TAKEN ONCE, on the first step of the thrust's tell, and kept for the tell and the lane
+ * (the lead's wb101 of Dec 12, 2026, 12:41 PM MT, his row O1940; addendum 051, rules 5 and 7). One body stands behind the
+ * knight and none ahead of him: with no turn the thrust hits nothing. A half turn before the fire of any step
+ * after the tell's first moves no shape and no hit; a half turn before the fire of the tell's first step turns
+ * the whole thrust; the lane's place is the knight's on every step; the next thrust takes the way anew.
+ */
+function takenOnce(id: string, r: CheckRow, behind: number): void {
+  /** The thrust's own shape, a lane: the kind asked of a step that may list another thing beside it (the Charge's wave). */
+  const LANE = 'capsule';
+  const bed = (): { fx: WeaponFixture; body: number } => {
+    const fx = weaponFixture(id, r.rank, r.form);
+    const way = forward(fx);
+    return { fx, body: still(fx, -way.x * behind, -way.y * behind).id };
+  };
+  /** The thrust's two spans in the ride with no turn: its tell and its hit span. */
+  const plain = (): { ride: Ride; tell: { from: number; until: number }; live: { from: number; until: number } } => {
+    const p = ride(bed().fx);
+    return { ride: p, tell: spans(p, 'tell')[0]!, live: spans(p, 'live')[0]! };
+  };
+
+  it(`${r.label}: with no turn the body behind him is never hit; one tell is listed from the attack's first step to the step before the one hit span`, () => {
+    const p = ride(bed().fx);
+    expect(spans(p, 'tell').length).toBe(1);
+    expect(spans(p, 'live').length).toBe(1);
+    const { tell, live } = plain();
+    expect(tell.from).toBe(0);
+    expect(tell.until + 1).toBe(live.from);
+    expect(live.until).toBeGreaterThan(live.from);
+    expect(p.steps.flatMap((s) => s.hits)).toEqual([]);
+  });
+
+  it(`${r.label}: a half turn on any step after the first of the tell, to the last of the hit span, moves no shape and no hit: the body behind him is never hit`, () => {
+    const { ride: p, tell, live } = plain();
+    for (let on = tell.from + 1; on <= live.until; on++) {
+      const t = ride(bed().fx, turnOn(on));
+      // Everything the weapon lists and every hit, on every step of the attack, is the unturned ride's.
+      expect(t.steps, `a half turn before the fire of step ${on}`).toEqual(p.steps);
+    }
+  });
+
+  it(`${r.label}: a half turn on the first step of the tell turns the whole thrust: the tell and the lane on every step, and the body behind him is hit as the hit span opens`, () => {
+    const { ride: p, tell, live } = plain();
+    const { fx, body } = bed();
+    const t = ride(fx, turnOn(tell.from));
+    for (let s = tell.from; s <= tell.until; s++) expect(turnedHalf(listed(p, s, 'tell', LANE), listed(t, s, 'tell', LANE), t.steps[s]!.at), `step ${s}`).toBe(true);
+    for (let s = live.from; s <= live.until; s++) expect(turnedHalf(listed(p, s, 'live', LANE), listed(t, s, 'live', LANE), t.steps[s]!.at), `step ${s}`).toBe(true);
+    expect(t.steps.findIndex((s) => s.hits.includes(body))).toBe(live.from);
+  });
+
+  it(`${r.label}: the lane's place is the knight's on every step of the tell and of the hit span, on the way it holds`, () => {
+    const { ride: p, tell, live } = plain();
+    // On the step after the tell's first he turns about, and from it he rides back the way he came, a step's
+    // ride a step (the build's mount speed over the data's step); no body rides with him.
+    const t = ride(weaponFixture(id, r.rank, r.form), (step, f) => {
+      if (step <= tell.from) return;
+      if (step === tell.from + 1) halfTurn(f);
+      const way = forward(f);
+      const far = f.state.build.derived.mountSpeed * stepSeconds();
+      f.state.rider.prev = { ...f.state.rider.pos };
+      f.state.rider.pos.x += way.x * far;
+      f.state.rider.pos.y += way.y * far;
+    });
+    for (let s = tell.from + 1; s <= live.until; s++) {
+      const phase = s < live.from ? 'tell' : 'live';
+      const was = listed(p, s, phase, LANE);
+      const lane = listed(t, s, phase, LANE);
+      if (was.kind !== LANE || lane.kind !== LANE) throw new Error(`${id} lists a lane that is no capsule`);
+      const at = t.steps[s]!.at;
+      expect(at.x === p.steps[s]!.at.x && at.y === p.steps[s]!.at.y, `step ${s}: the knight has moved`).toBe(false);
+      expect([lane.x0, lane.y0], `step ${s}`).toEqual([at.x, at.y]);
+      // From his place the lane runs as the unturned ride's runs from his place there.
+      expect(near(lane.x1 - lane.x0, was.x1 - was.x0) && near(lane.y1 - lane.y0, was.y1 - was.y0), `step ${s}`).toBe(true);
+      expect(lane.r).toBe(was.r);
+    }
+  });
+
+  it(`${r.label}: the next thrust takes the way anew`, () => {
+    const { live } = plain();
+    const two = 1 + 1;
+    const p = ride(bed().fx, undefined, two);
+    const t = ride(bed().fx, turnOn(live.from), two);
+    const next = spans(p, 'live')[1]!;
+    // The first thrust's lane is held; the second thrust's lies on the turned way.
+    expect(listed(t, live.from, 'live', LANE)).toEqual(listed(p, live.from, 'live', LANE));
+    for (let s = next.from; s <= next.until; s++) expect(turnedHalf(listed(p, s, 'live', LANE), listed(t, s, 'live', LANE), t.steps[s]!.at), `step ${s}`).toBe(true);
+  });
+}
+
+describe('the Knight\'s Lance takes the way once, on the first step of its tell (the lead\'s wb101, Dec 12, 2026, 12:41 PM MT, his row O1940, the keeper\'s row O3378; kit/addenda/051, rules 5 and 7; BALANCE-weapons.md l.125 is his place alone)', () => {
   // The knight stands: every attack is a jab. The body stands at half the jab's length behind him.
-  for (const r of checkRows('knight_lance')) everyStep('knight_lance', r, rowSetting('w_lance_jab_length_L', r) / 2);
+  for (const r of checkRows('knight_lance')) takenOnce('knight_lance', r, rowSetting('w_lance_jab_length_L', r) / 2);
 });
 
 describe('the Unbroken Charge reads the facing on every step (he rides it; as built, the lead, Dec 7, 2026)', () => {
