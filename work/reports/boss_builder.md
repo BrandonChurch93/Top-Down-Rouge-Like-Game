@@ -1,5 +1,43 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 173: A MOVER (BY J 163 UNDER IT; THE JOIN MOVES NOTHING MORE): ROW O3219'S HEAD BROUGHT UP TO MAIN AND TO MY LATER LINE
+
+WRITTEN 3:00 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3219, this
+report's commit, ONE commit over the join d193c8dc1a012d7ec79c62a1889815a303660d3b, whose two parents are
+9076a2449d54377cb56765e58c54f7a5cbcb5e8d (the row's head, J 163) and
+cc8e176a1e13912a092ad589a76ff23fcac2c9e0 (agent/boss_builder-entry-keys, J 172; main
+e6621f0fdf6f2c4562263d43346b18fddb1ead77 lies under it). By the keeper's lot SX (3), the lead's pr144 (4)
+("stands; the merge-tree print first") and the prober's terms. Never rebased, never forced.
+
+TWO KNOTS, both in files of my own, each mended with both sides kept whole and no third thing written:
+- `src/sim/boss/index.ts`, startTell's Pounce Chain: both sides changed about one line. O3219's line stands
+  (`lungeLane(p, l, boss.hurtRadius)`, the lane from the body's front edge), and under it the later line's
+  comment and `sayMoment(ctx, boss, 'B344', 'B441', 'B069');` (J 167, J 170).
+- this report: J 172 down to J 166 on top, then J 163 down to J 132; no line of either changed (proven by
+  `cmp` against both sides).
+No third path touched. The join's tree: d23406035e88e0e52245be1d4fcc711954282970.
+
+SAID PLAINLY, A THING I HAD WRONG: my head for the seventh, 03c17d88af54e21e779f8bac6ba41261ab6cbcc7, lies
+under the eighth's cut 13e37adf and under this row's head, NOT under main e6621f0f (40 commits of it are not
+in main). So the join is 77 over main and 37 over the cut (this record's commit one more: 78 and 38), and
+it is the first place where main, those 40
+and my records J 166 to J 172 stand together. Said to the prober before the join; with the lead.
+
+MEASURED on the join (lowest free disk 2,310 MB):
+- `npx tsc --noEmit -p .`: exit 0, no line written.
+- The row's own eight files and `tests/sim/boss/beats.test.ts`: 9 files passed, 209 tests passed.
+- 46 files (the 42 of J 172 and the row's four that list lacked): 43 passed, 3 failed; 1,280 passed,
+  12 failed. THE 12 ARE THE SAME 12 AS AT cc8e176a, line for line (J 172): the nine entry keys of
+  `tests/lands/la7/entry-key-sounds.test.ts` that are not mine (B292, B293, B322, B430, B294, B315, B323 of
+  the roles' bodies; B340, B612 the lead's to rule) and B283's three (`tests/sound/owed.test.ts` one,
+  `tests/sound/pairing.test.ts` two; cured by Land 7's 179d7086, not under this head). NO NEW RED LINE.
+- `node tools/skips.mjs --check`: PASS.
+NOT RUN: `node pipeline/data.mjs --check` (my tree does not lay research/round7/compose); the whole
+`npm test`.
+
+THE UNDO: this head is left and 9076a244 stands as the row's head again; nothing of the row's cure is in the
+join itself.
+
 ## J 172: THE GLOAM HOUND'S BOUND ON ITS ENTRY KEY (THE KEEPER'S ROW O3318, B345): MY HALF OF THE ROW IS WHOLE. NO MOVER
 
 WRITTEN 2:38 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-entry-keys, this
