@@ -23,7 +23,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
 import { edgeAndShadow } from '../bodies/plan';
 import RIG from '../rider/rig.json';
-import { turnOf, twice } from './open';
+import { FIREBALL_PAINT_REACH, FIREBALL_RING_REACH, turnOf, twice } from './open';
 import { ringLeft } from './pyre';
 import type { FrameBook, SettingsOf } from './steel';
 import { planShadow } from './stones';
@@ -47,10 +47,11 @@ export const HATCHET_BURST_FRAMES: readonly string[] = ['fx-fireball/blast', 'fx
  * THE PICTURES' OWN FACTS, MEASURED on the packer's frames (tests/world/effects/hatchet-burst.test.ts holds them
  * to the frames): the Fireball's blast, and its ring of embers, each laid whole on a circle, paint to this many
  * times that circle's radius, where a player still sees paint (the picture's alpha times the opacity laid, body
- * and glow together, 9 of 255 or more). No length of the game: shares of a radius.
+ * and glow together, 9 of 255 or more). No length of the game: shares of a radius. The numbers stand once, with
+ * the pictures' own painter (open.ts), which is sized by them too since the lead's fx92.
  */
-export const HATCHET_BURST_PAINT_REACH = 1.404;
-export const HATCHET_BURST_RING_REACH = 1.248;
+export const HATCHET_BURST_PAINT_REACH = FIREBALL_PAINT_REACH;
+export const HATCHET_BURST_RING_REACH = FIREBALL_RING_REACH;
 /**
  * PICK (a share): the frames' farthest paint is laid to end at this share of the burst's radius, a twentieth
  * inside the circle the rules hurt in. Reason, MEASURED on the stills of 2b8a077a, where it was laid to end ON

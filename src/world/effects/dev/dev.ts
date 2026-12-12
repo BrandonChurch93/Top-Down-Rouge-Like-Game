@@ -572,6 +572,26 @@ function watchPops(st: State): void {
   }
 }
 /**
+ * THE MISSILES OF A RIDE BY THEIR SHOOTER (a strip of a shot that is no quarrel; ../shots.ts, THROWN): what the page saw
+ * of the rules' missiles while it rode, read after each step and never written: the tick each hazard the scene lists as
+ * a shot (isShot) first stood live, the body of the data that loosed it (the rules' `ownerId`, the body of that id on that
+ * tick) and its disk's radius. `shotsBegun` hands them to a search of still.mjs (--shotscan).
+ */
+type ShotSeen = { id: number; tick: number; body: string; r: number };
+const shotsSeen = new Map<number, ShotSeen>();
+let shotsWatchedAt = -1;
+function watchShots(st: State): void {
+  const now = st.clock.tick;
+  if (now < shotsWatchedAt) shotsSeen.clear();
+  shotsWatchedAt = now;
+  for (const h of st.hazards) {
+    if (h.phase !== 'live' || shotsSeen.has(h.id) || !isShot(h)) continue;
+    const owner = (h as unknown as { ownerId?: number }).ownerId;
+    const body = owner === undefined ? '' : String(st.enemies.find((e) => e.id === owner)?.body ?? '');
+    shotsSeen.set(h.id, { id: h.id, tick: now, body, r: h.shape.kind === 'capsule' ? h.shape.r : 0 });
+  }
+}
+/**
  * THE OGRE'S SHUFFLE STEPS OF A REAL FIGHT (the mapper's row O1459; game-plan/boss-cards/LA1-borderland-keep.md l.37: "It turns to face the rider on heavy
  * shuffle steps, one step for every 30 degrees ... Every step kicks a puff of dust"): what the page heard of the rules' beat B016 while it rode (src/sim/boss/
  * breaker-la1.ts, `sayMoment(ctx, boss, 'B016')`: one each time his turn since the last step reaches `ogre.turn_step_deg`), read from each step's events and
@@ -1283,6 +1303,17 @@ function unlit(sink: WorldSink): WorldSink {
   }
   return out;
 }
+/** As `unlit`, the word handed being `off` (calmKinds, how `off`: what a kind's own painter does with that word while all else has the player's own). */
+const saidOffOf = new WeakMap<WorldSink, WorldSink>();
+function saidOff(sink: WorldSink): WorldSink {
+  let out = saidOffOf.get(sink);
+  if (!out) {
+    out = Object.create(sink) as WorldSink;
+    Object.defineProperty(out, 'flashing', { value: FLARE_DROPPED[1], enumerable: true });
+    saidOffOf.set(sink, out);
+  }
+  return out;
+}
 /**
  * For a trial alone (`dimShapes`; the cure of the flashes of level 5, the lead's fx115 of Dec 11, 2026, 7:27 AM MT, and fx119 of 10:42 AM MT: the weapons'
  * added light under Flashing on at about a third with the paint raised, THE SHEET FIRST, nothing built into the game before he has seen it): the weapons'
@@ -1329,12 +1360,13 @@ function dimmedNew(sink: WorldSink): { sink: WorldSink; flush: () => void } {
 /**
  * For a measure alone (`calmKinds`; the lead's fx115 of Dec 11, 2026, 7:27 AM MT: "If a light that carries the count lies in a file that is not yours, name
  * its owner to me"): every thing of the KINDS named that the scene lists is painted by the game's own painter of it, handed a sink whose `flashing` reads
- * `reduced` (how `reduced`: what that painter itself does with the word, all else at the player's own), or by nothing (how `mute`), or, a body, as if no
+ * `reduced` (how `reduced`: what that painter itself does with the word, all else at the player's own), or `off` (how `off`: the same of that word; the
+ * search between reduced and off, the lead's (4) of Dec 11, 2026, 1:12 PM MT), or by nothing (how `mute`), or, a body, as if no
  * hit had just landed on it (how `noflash`: the bits FLAG.flash and FLAG.hitTint taken off a copy of its item). The run with a kind calmed set beside the run
  * without tells whose paint a count was. The state, the scene's list and the player's setting are not touched; no painter's file is.
  */
 const kindsCalm = new Map<string, string>();
-const CALM_HOWS: readonly string[] = ['reduced', 'mute', 'noflash'];
+const CALM_HOWS: readonly string[] = ['reduced', 'off', 'mute', 'noflash'];
 const calmPainters = new WeakSet<WorldPainter>();
 /** The painters of the things listed for the picture last drawn, of the kinds to calm, wrapped where they are not yet: how many were wrapped now. */
 function calmListed(): number {
@@ -1348,7 +1380,8 @@ function calmListed(): number {
     if (!game || calmPainters.has(game)) continue;
     const calm: WorldPainter = how === 'mute' ? () => undefined
       : how === 'noflash' ? sayingAs(game, (item, sink) => game({ ...item, flags: item.flags & ~(FLAG.flash | FLAG.hitTint) }, sink))
-        : sayingAs(game, (item, sink) => game(item, unlit(sink)));
+        : how === 'off' ? sayingAs(game, (item, sink) => game(item, saidOff(sink)))
+          : sayingAs(game, (item, sink) => game(item, unlit(sink)));
     calmPainters.add(calm);
     register(it.kind, it.look, it.form, calm);
     wrapped += 1;
@@ -1669,6 +1702,7 @@ const effectsDev = {
       } else eventsOfSteps[played - 1] = undefined;
       watchKegs(sim.state);
       watchPops(sim.state);
+      watchShots(sim.state);
       watchSteps(sim.state, report.events);
       watchCrank(sim.state);
       watchStrides(sim.state);
@@ -3463,7 +3497,7 @@ const effectsDev = {
     dimWay.share = share; dimWay.raise = raise;
     installEffects(); reRing(); return { looks: [...shapesDim], share, raise };
   },
-  /** The kinds to calm and how, as `kind:how` (calmListed above; how: reduced, mute, noflash). Said once, before the stretch is drawn: a run is of one saying. */
+  /** The kinds to calm and how, as `kind:how` (calmListed above; how: reduced, off, mute, noflash). Said once, before the stretch is drawn: a run is of one saying. */
   calmKinds(list: string[]): string[] {
     for (const word of list) {
       const [kind, how] = word.split(':');
@@ -4045,7 +4079,7 @@ const effectsDev = {
    * place of each head and the place it was, in px of the picture, its radius in L and its way. A sheet's script
    * reads the DRAWN shot against these places.
    */
-  shotsListed(): { id: number; groundPx: [number, number]; wasPx: [number, number]; r: number; way: number | null }[] {
+  shotsListed(): { id: number; groundPx: [number, number]; wasPx: [number, number]; r: number; way: number | null; by: string | null; angle: number; flown: number | null }[] {
     const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
     const cam = model.camera;
     const k = Math.max(width / cam.w, height / cam.h);
@@ -4058,7 +4092,13 @@ const effectsDev = {
     return model.out.filter((it) => it.kind === 'shot').map((it) => ({
       id: it.id, groundPx: place(it.x, it.y), wasPx: place(it.x2, it.y2), r: it.size,
       way: it.x !== it.x2 || it.y !== it.y2 ? Math.atan2(it.y - it.y2, it.x - it.x2) + shake.roll : null,
+      // whose missile the scene says it is (WorldItem.by), its way as the scene says it (with the picture's roll) and the way it has flown, in L
+      by: it.by ?? null, angle: it.angle + shake.roll, flown: it.flown ?? null,
     }));
+  },
+  /** The missiles the page saw begin while it rode (watchShots): each one's first live tick, its shooter's body of the data, its disk's radius in L. Read only. */
+  shotsBegun(): { id: number; tick: number; body: string; r: number }[] {
+    return [...shotsSeen.values()];
   },
   listed(kind: string): Record<string, number> {
     const v = need().state.view;
