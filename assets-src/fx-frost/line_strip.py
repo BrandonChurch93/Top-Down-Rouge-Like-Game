@@ -63,7 +63,11 @@ KNIGHT = 0.1    # PICK, lengths: where a still names the knight's picture alone 
 POINTS = 24     # PICK: the shape is tried against the foes' danger marks on a grid of this many points each way
 LINES = {
     'frost': {'look': 'mutation_frost', 'element': 'Frost', 'kind': 'sector', 'part': 'fx-frost', 'what': "THE FROST'S BREATH", 'name': 'The frosts breath', 'it': 'the breath', 'id': 'e-frost', 'marked': False},
-    'steel': {'look': 'mutation_steel', 'element': 'Steel', 'kind': 'circle', 'part': 'fx-pulse', 'what': 'THE STEEL PULSE', 'name': 'The steel pulse', 'it': 'the pulse', 'id': 'e-pulse', 'marked': True},
+    'steel': {'look': 'mutation_steel', 'element': 'Steel', 'kind': 'circle', 'part': 'fx-pulse', 'what': 'THE STEEL PULSE', 'name': 'The steel pulse', 'it': 'the pulse', 'id': 'e-pulse', 'marked': True, 'streaks': True},
+    # the rot at a death: the circle of the spread about the fallen body (the stain on the ground) AND the splash on that death's burst, which is no
+    # shape: its twin wants the dev page's `--rot none` beside the muted look (src/world/effects/dev/dev.ts, RotMode)
+    'blight': {'look': 'mutation_blight', 'element': 'Blight', 'kind': 'circle', 'part': 'fx-rot', 'what': 'THE ROT AT A DEATH', 'name': 'The rot at a death', 'it': 'the rot', 'id': 'e-rot', 'marked': False,
+               'death': True, 'twin': ['--rot', 'none']},
 }
 # PICK, `marked`: the pulse goes off on the tick the knight is HURT (src/sim/weapons/mutation.ts, steel: `m.hurt`), so a foe's danger mark
 # lies under it more often than not (all four of the ride of Dec 11): for that line a shape under a mark is taken too and the leaf says so.
@@ -71,7 +75,7 @@ LINES = {
 LEVELS = {**C.LEVELS, 'LA1.1': 'Borderland Keep level 1'}
 
 
-def kept_ticks(kind):
+def kept_ticks(kind, death=False):
     """The ticks the scene lists a shape of one tick after that tick, by the scene's own names."""
     hz = S.setting('sim_step_hz')
     if kind == 'circle':
@@ -84,7 +88,12 @@ def kept_ticks(kind):
         name = 'kinds.ts SHAPE_KEPT_S'
     if not m:
         S.die(f'{name} is not read')
-    return round(float(m.group(1)) * hz), f'{name} {m.group(1)} s at {hz:g} steps a second'
+    kept, by = round(float(m.group(1)) * hz), f'{name} {m.group(1)} s at {hz:g} steps a second'
+    if death:
+        # the splash rides the death's own burst, which the scene lists for the ticks of `steel_blood_fade_s` (src/scenes/level/kinds.ts, deathBurstTicks)
+        burst = round(S.setting('steel_blood_fade_s') * hz)
+        return max(kept, burst), f'the circle: {by}; the death\'s burst, which bears the splash: {burst} ticks, kinds.ts deathBurstTicks, the setting steel_blood_fade_s'
+    return kept, by
 
 
 def in_shape(s, px, py):
@@ -128,7 +137,7 @@ def pick(a):
     s = json.load(open(a.scan))
     if s.get('look') != line['look']:
         S.die(f'{a.scan}: a scan of the look {s.get("look")}')
-    kept, kept_by = kept_ticks(line['kind'])
+    kept, kept_by = kept_ticks(line['kind'], line.get('death', False))
     steps = {}
     for ln in s['lines']:
         steps.setdefault(ln['tick'], []).append(ln)
@@ -144,11 +153,13 @@ def pick(a):
             counts['ofAnotherStage'] += 1
             continue
         ticks = list(range(t - BEFORE, t + kept + AFTER + 1))
+        if line.get('death') and (abs(sh['x'] - ln['x']) < 1e-9 and abs(sh['y'] - ln['y']) < 1e-9):
+            continue   # the line's other circle, at the knight where he is hurt: not a death's
         if any(q not in plain for q in ticks + [t - BEFORE - 1]):
             counts['aHandOpenOnATickOfTheStrip'] += 1
             continue
         # the pulse's own streaks are of its strip: the rules list one capsule a pushed body on the pulse's tick (src/sim/weapons/mutation.ts, R114)
-        own = {o['id'] for o in ln['shapes'] if o['kind'] == 'capsule' and o['from'] == sh['from']} if line['kind'] == 'circle' else set()
+        own = {o['id'] for o in ln['shapes'] if o['kind'] == 'capsule' and o['from'] == sh['from']} if line.get('streaks') else set()
         if any(o['id'] != sh['id'] and o['id'] not in own for q in ticks for o in plain[q]['shapes']):
             counts['anotherShapeOfTheLineOnTheStrip'] += 1
             continue
@@ -172,7 +183,7 @@ def pick(a):
     for q in ticks:
         ln, pl = plain[q], plain[q - 1]
         moments.append({'line': a.line, 'look': line['look'], 'stage': a.stage, 'starter': s['weapon'], 'level': s['level'], 'window': s['window'], 'seed': s['seed'], 'scan': str(a.scan), 'replay': str(a.scan).replace('.scan.json', '.json'),
-                        'tick': q, 'step': ln['step'], 'listed': q == t, 'underADangerMark': marked, 'bodiesThrown': len(streaks), 'streaks': streaks, 'shape': {k: sh[k] for k in ('id', 'kind', 'x', 'y', 'r', 'dir', 'halfAngle', 'from', 'until') if k in sh}, 'bodiesWithinItsReach': sum(1 for g in sh['gaps'] if g <= sh['r']),
+                        'tick': q, 'step': ln['step'], 'listed': q == t, 'underADangerMark': marked, 'twin': ['--muteshapes', line['look']] + line.get('twin', []), 'bodiesThrown': len(streaks), 'streaks': streaks, 'shape': {k: sh[k] for k in ('id', 'kind', 'x', 'y', 'r', 'dir', 'halfAngle', 'from', 'until') if k in sh}, 'bodiesWithinItsReach': sum(1 for g in sh['gaps'] if g <= sh['r']),
                         'view': ln['view'], 'knight': {'x': ln['x'], 'y': ln['y']}, 'cameraStepL': [ln['view']['x'] - pl['view']['x'], ln['view']['y'] - pl['view']['y']], 'knightStepL': [ln['x'] - pl['x'], ln['y'] - pl['y']]})
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps({'counts': counts, 'fit': len(found), 'keptTicks': kept, 'keptBy': kept_by, 'moments': moments}, indent=1) + '\n')
@@ -219,6 +230,8 @@ def sheet(a):
             muted = (st.get('mutedShapes') or {}).get('looks') or []
             if (side == 'without') != (muted == [line['look']]):
                 S.die(f'{dname}, tick {m["tick"]}: the muted looks are {muted}')
+            if line.get('death') and (side == 'without') != ((st.get('rot') or {}).get('mode') == 'none'):
+                S.die(f'{dname}, tick {m["tick"]}: the page\'s rot is {st.get("rot")}')
             if st.get('share') not in (None, 0):
                 S.die(f'{dname}, tick {m["tick"]}: the still is drawn at the share {st.get("share")} of its tick, not at its start')
             facts[side] = st
@@ -338,10 +351,10 @@ def sheet(a):
     for band in bands:
         of = '' if len(bands) == 1 else f' Ticks {band[0]} to {band[-1]}.'
         rows.append((f'WHAT A PLAYER SEES, {size_word}, {cw}x{ch} px about the shape the rules state for {line["it"]}, every tick. WITH the look: THE GAME AS IT IS.{of}', [(word(by[t]) + '; ' + note(by[t]), close(t, 0, times)) for t in band]))
-        rows.append((f'THE SAME, WITHOUT (the dev page paints the shapes of the look `{line["look"]}` by nothing)' + (', at HALF the size' if lesser else '') + f'.{of}', [(f'tick {t}', close(t, 1, lesser or times)) for t in band]))
+        rows.append((f'THE SAME, WITHOUT (the dev page paints the shapes of the look `{line["look"]}` by nothing' + (' and takes the rot\'s word off the death\'s burst, so the splash is painted by nothing too' if line.get('death') else '') + ')' + (', at HALF the size' if lesser else '') + f'.{of}', [(f'tick {t}', close(t, 1, lesser or times)) for t in band]))
         rows.append((f'WHERE THE TWO DIFFER: white = changed by more than {C.SEEN} of 255 inside the shape the rules state; pale grey = so changed outside it; dark grey = changed by less; the thin line = the edge of the stated shape; black = equal' + (' (at HALF the size)' if lesser else '') + f'.{of}',
                      [(f'tick {t}; {by[t]["pxThatDifferAtAll"]} px differ' if lesser else f'tick {t}; {by[t]["pxThatDifferAtAll"]} px differ at all', close(t, 2, lesser or times)) for t in band]))
-    shape_word = (f'a sector at the knight, {sh["r"]:.2f} L long, {math.degrees(2 * sh["halfAngle"]):.0f} degrees wide' if sh['kind'] == 'sector' else f'a circle at the knight, {sh["r"]:.2f} L in radius' + (f', and one capsule a body it throws, {m0["bodiesThrown"]} here: the streaks' if m0.get('bodiesThrown') else ', no body thrown by this one'))
+    shape_word = (f'a sector at the knight, {sh["r"]:.2f} L long, {math.degrees(2 * sh["halfAngle"]):.0f} degrees wide' if sh['kind'] == 'sector' else (f'a circle about the fallen body, {sh["r"]:.2f} L in radius: the spread; the splash is laid on that death\'s own burst' if line.get('death') else f'a circle at the knight, {sh["r"]:.2f} L in radius') + ('' if line.get('death') else f', and one capsule a body it throws, {m0["bodiesThrown"]} here: the streaks' if m0.get('bodiesThrown') else ', no body thrown by this one'))
     ints = lambda key: ', '.join(str(c[key]) for c in differs_on)   # noqa: E731
     head = [
         f'WHAT IT IS: a line of the mount\'s mutations, the look `{line["look"]}`, at the stage {m0["stage"]} of the mount. The rules lay its shape for ONE tick ({shape_word}, by the scan of the ride: the rules\' own) and the scene lists it on '
@@ -355,7 +368,7 @@ def sheet(a):
         f'{", ONE RUN" if one_run else ", NOT one run"}) and are equal pixel for pixel on the others' + ('' if by[first]['pxThatDifferAtAll'] else f" (THE RULES' OWN TICK, {first}, AMONG THEM: at its start nothing of the look is drawn yet)") + f'; no pixel differs outside the cut on any tick. Tick by tick over that run: seen pixels ' + ints('pxSeen')
         + '; THE STRENGTH (their sum of change as a share of the strongest tick): ' + ', '.join(f'{c["shareOfTheStrongestTick"] * 100:.0f}' for c in differs_on) + ' of 100; the greatest change of 255: ' + ints('greatestChangeOf255')
         + f'. THE REACH (the farthest seen pixel from the stated place, as a share of the stated reach, {by[first]["statedReachPx"]:g} px): ' + ', '.join(f'{c["farthestSeenPxAsAShareOfTheStatedReach"] * 100:.0f}' for c in seen_on)
-        + ' of 100. THE NEAR END (the gap from the stated place under which a twentieth of the seen pixels lie, as a share of the stated reach; 0 = at the knight\'s ground point): ' + ', '.join(f'{c["nearEndOfItsBodyAsAShareOfTheStatedReach"] * 100:.0f}' for c in seen_on)
+        + ' of 100. THE NEAR END (the gap from the stated place under which a twentieth of the seen pixels lie, as a share of the stated reach; 0 = at the stated place): ' + ', '.join(f'{c["nearEndOfItsBodyAsAShareOfTheStatedReach"] * 100:.0f}' for c in seen_on)
         + ' of 100. The share of the seen pixels inside the stated shape: ' + ', '.join(f'{c["shareOfTheSeenPxInsideTheStatedShape"] * 100:.0f}' for c in seen_on)
         + ' of 100. THE PLACE (the middle of the change from the stated place, px across and down): ' + '; '.join(f'{c["middleOfTheChangeFromTheStatedPlacePx"][0]:+.1f}, {c["middleOfTheChangeFromTheStatedPlacePx"][1]:+.1f}' for c in seen_on)
         + '; the knight\'s drawn ground point from it: ' + '; '.join(f'{c["theKnightsGroundPointFromTheStatedPlacePx"][0]:+.1f}, {c["theKnightsGroundPointFromTheStatedPlacePx"][1]:+.1f}' for c in seen_on) + '. '
