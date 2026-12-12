@@ -28,12 +28,12 @@ stills of the game's own ride and measures the look on the stills. Nothing of th
       MEASURED on each still (read from the drawn picture, not from the state): the pixels in which the still
       differs from its twin by more than SEEN of 255; their sum of change as a share of the strongest tick's;
       the greatest change; THE REACH: how far the farthest seen pixel lies from the stated place, as a share of
-      the stated reach (1 = the edge of the shape that acts); the share of the seen pixels inside the stated
-      shape; THE PLACE: the middle of the change from the stated place, beside the knight's drawn ground point.
+      the stated reach (1 = the edge of the shape that acts); THE NEAR END: the gap from the stated place under
+      which a twentieth of the seen pixels lie; the share of the seen pixels inside the stated shape; THE PLACE: the middle of the change from the stated place, beside the knight's drawn ground point.
 
 No number of the game is typed here: the shape, its reach and its angle are the scan's (the rules' own), the kept
 time is read by name from the scene's files, the step rate from src/data/settings.json. BEFORE, AFTER, PAD,
-TIMES, PER, ROOM, POINTS are this sheet's own frame; SEEN, EDGE, NEAR, PICTURE are cap_states.py's.
+TIMES, SMALL, PER, ROOM, KNIGHT, POINTS are this sheet's own frame; SEEN, EDGE, NEAR are cap_states.py's.
 """
 import argparse
 import json
@@ -53,10 +53,12 @@ S, R = C.S, C.R
 
 BEFORE = 1      # PICK, ticks shown before the shape's one tick
 AFTER = 3       # PICK, ticks shown after the last tick the scene keeps it (the strip must hold its end)
-PAD = 40        # PICK, px: the cut reaches this far past the stated reach each way (the knight's picture stands up from his ground point)
-TIMES = 2       # the cell drawn that many times the window's size, not smoothed
+PAD = 1.5       # PICK, lengths: the cut is the box about the stated shape, this much wider each way (the mount's picture stands about his ground point and is to be whole in it)
+TIMES = 2       # a cell is drawn that many times the window's size, not smoothed, where the cut is no wider than SMALL; a wider cut is set at the window's own size alone
+SMALL = 300     # PICK, px: see TIMES (a leaf holds to its cap of bytes)
 PER = 11        # PICK: at most this many ticks in one band of the leaf; a longer strip is set in bands, one under the other
 ROOM = 3        # PICK, px: the stated shape is taken this much wider before a pixel is said to lie outside it (a frame drawn at a part of a pixel)
+KNIGHT = 0.1    # PICK, lengths: where a still names the knight's picture alone (the first of a job), it stands within this of the scan's ground point as drawn (the picture's own point is not his ground point; cap_states.py's PICTURE is the same in px of one window)
 POINTS = 24     # PICK: the shape is tried against the foes' danger marks on a grid of this many points each way
 LINES = {
     'frost': {'look': 'mutation_frost', 'element': 'Frost', 'kind': 'sector', 'part': 'fx-frost', 'what': "THE FROST'S BREATH", 'name': 'The frosts breath', 'it': 'the breath', 'id': 'e-frost'},
@@ -195,7 +197,8 @@ def sheet(a):
         S.die(f'src/ of this tree is not that of {head_sha[:8]}')
     sh = m0['shape']
     cells, shown = [], {}
-    for m in moments:
+    # the rules' own tick first: it sets the cut for every tick
+    for m in sorted(moments, key=lambda q: not q['listed']):
         pics, facts = {}, {}
         for side in ('with', 'without'):
             if (side, m['tick']) not in stills:
@@ -224,11 +227,11 @@ def sheet(a):
         if at is not None:
             if math.hypot(at['px'] - kx, at['py'] - ky) > C.NEAR:
                 S.die(f'tick {m["tick"]}: the knight stands at {at["px"]:.1f}, {at["py"]:.1f} px by the still\'s record and {kx:.1f}, {ky:.1f} by the scan: not one ride')
-        elif math.hypot(st['knight'][0]['px'] - kx, st['knight'][0]['py'] - ky) > C.PICTURE:
-            S.die(f'tick {m["tick"]}: the knight\'s picture stands {st["knight"][0]["px"]}, {st["knight"][0]["py"]} px and the scan puts him at {kx:.1f}, {ky:.1f}: not one ride')
-        gx, gy = drawn(sh['x'], sh['y'])
         # the knight's ground point as drawn at the share 0: where he stood a step before, through the view of the step before
         nx, ny = drawn(m['knight']['x'] - m['knightStepL'][0], m['knight']['y'] - m['knightStepL'][1])
+        if at is None and math.hypot(st['knight'][0]['px'] - nx, st['knight'][0]['py'] - ny) > KNIGHT * k:
+            S.die(f'tick {m["tick"]}: the knight\'s picture stands {st["knight"][0]["px"]}, {st["knight"][0]["py"]} px and the scan puts him at {nx:.1f}, {ny:.1f} as drawn: not one ride')
+        gx, gy = drawn(sh['x'], sh['y'])
         wi, wo = pics['with'], pics['without']
         h, w = wi.shape[:2]
         yy, xx = np.mgrid[0:h, 0:w]
@@ -240,8 +243,12 @@ def sheet(a):
             t = np.arctan2(py - gy, px - gx) - sh['dir']
             t = np.abs(np.arctan2(np.sin(t), np.cos(t)))
             inside &= (t <= sh['halfAngle']) | (far * np.sin(np.minimum(t - sh['halfAngle'], math.pi / 2)) <= ROOM)
-        half = math.ceil(sh['r'] * k) + PAD
-        cut = (round(gx) - half, round(gy) - half, round(gx) + half, round(gy) + half)
+        # the cut: the box about the stated shape on the rules' own tick, PAD wider, set on every tick by the stated place as drawn (one size for the strip)
+        if m['listed']:
+            ys, xs = np.nonzero(inside)
+            pad = round(PAD * k)
+            reach_box = (round(xs.min() - gx) - pad, round(ys.min() - gy) - pad, round(xs.max() + 1 - gx) + pad, round(ys.max() + 1 - gy) + pad)
+        cut = (round(gx) + reach_box[0], round(gy) + reach_box[1], round(gx) + reach_box[2], round(gy) + reach_box[3])
         if cut[0] < 0 or cut[1] < 0 or cut[2] > w or cut[3] > h:
             S.die(f'tick {m["tick"]}: the cut runs past the window')
         in_cut = np.zeros((h, w), bool)
@@ -259,9 +266,13 @@ def sheet(a):
         if seen.any():
             wsum = d[seen].sum()
             c['farthestSeenPxAsAShareOfTheStatedReach'] = round(float(far[seen].max() / (sh['r'] * k)), 3)
+            c['nearestSeenPxAsAShareOfTheStatedReach'] = round(float(far[seen].min() / (sh['r'] * k)), 3)
+            # the nearest end of the BODY of the look: the gap from the stated place under which a twentieth of the seen pixels lie (a stray speck does not set it)
+            c['nearEndOfItsBodyAsAShareOfTheStatedReach'] = round(float(np.quantile(far[seen], 0.05) / (sh['r'] * k)), 3)
             c['shareOfTheSeenPxInsideTheStatedShape'] = round(c['pxSeenInsideTheStatedShape'] / c['pxSeen'], 3)
             c['middleOfTheChangeFromTheStatedPlacePx'] = [round(float((d[seen] * px[seen]).sum() / wsum - gx), 1), round(float((d[seen] * py[seen]).sum() / wsum - gy), 1)]
         cells.append(c)
+        c['cutPx'] = list(cut)
         crop = lambda arr: arr[cut[1]:cut[3], cut[0]:cut[2]]   # noqa: E731
         # the stated shape's edge, one pixel wide, for the row of where the two differ
         edge = inside & ~(np.roll(inside, 1, 0) & np.roll(inside, -1, 0) & np.roll(inside, 1, 1) & np.roll(inside, -1, 1))
@@ -273,6 +284,7 @@ def sheet(a):
         c = shown[tick][i]
         return c if times == 1 else np.repeat(np.repeat(c, times, axis=0), times, axis=1)
 
+    cells.sort(key=lambda c: c['tick'])
     ticks = [c['tick'] for c in cells]
     by = {c['tick']: c for c in cells}
     seen_on = [c for c in cells if c['pxSeen'] > 0]
@@ -295,16 +307,18 @@ def sheet(a):
     note = lambda c: (f'{c["pxSeen"]} px seen, {c["shareOfTheStrongestTick"] * 100:.0f} of 100 of the strongest tick, the greatest change {c["greatestChangeOf255"]} of 255'   # noqa: E731
                       + (f'; reach {c["farthestSeenPxAsAShareOfTheStatedReach"] * 100:.0f} of 100 of the stated; {c["shareOfTheSeenPxInsideTheStatedShape"] * 100:.0f} of 100 inside the stated shape' if c['pxSeen'] else ''))
     bands = [ticks[i:i + PER] for i in range(0, len(ticks), PER)]
-    side = shown[ticks[0]][0].shape[0]
+    cw, ch = shown[ticks[0]][0].shape[1], shown[ticks[0]][0].shape[0]
+    times = TIMES if max(cw, ch) <= SMALL else 1
+    size_word = 'the window\'s own size (100 percent)' if times == 1 else f'{times} times the window\'s size, NOT smoothed'
     rows = []
-    if len(bands) == 1:
-        rows.append((f'WHAT A PLAYER SEES, the window\'s own size (100 percent), {side}x{side} px about the place the rules state for {line["it"]}, every tick. THE GAME AS IT IS.', [(word(by[t]), close(t, 0, 1)) for t in ticks]))
-    for n, band in enumerate(bands):
+    if len(bands) == 1 and times > 1:
+        rows.append((f'WHAT A PLAYER SEES, the window\'s own size (100 percent), {cw}x{ch} px about the shape the rules state for {line["it"]}, every tick. THE GAME AS IT IS.', [(word(by[t]), close(t, 0, 1)) for t in ticks]))
+    for band in bands:
         of = '' if len(bands) == 1 else f' Ticks {band[0]} to {band[-1]}.'
-        rows.append((f'{"THE SAME" if len(bands) == 1 else "WHAT A PLAYER SEES"}, {TIMES} times the window\'s size, NOT smoothed. WITH the look.{of}' + ('' if len(bands) == 1 else ' THE GAME AS IT IS.'), [((word(by[t]) + '; ' if len(bands) > 1 else '') + note(by[t]), close(t, 0, TIMES)) for t in band]))
-        rows.append((f'THE SAME, WITHOUT (the dev page paints the shapes of the look `{line["look"]}` by nothing).{of}', [(f'tick {t}', close(t, 1, TIMES)) for t in band]))
-        rows.append((f'WHERE THE TWO DIFFER, {TIMES} times: white = changed by more than {C.SEEN} of 255 inside the shape the rules state; pale grey = so changed outside it; dark grey = changed by less; the thin line = the edge of the stated shape; black = equal.{of}',
-                     [(f'tick {t}; {by[t]["pxThatDifferAtAll"]} px differ at all', close(t, 2, TIMES)) for t in band]))
+        rows.append((f'WHAT A PLAYER SEES, {size_word}, {cw}x{ch} px about the shape the rules state for {line["it"]}, every tick. WITH the look: THE GAME AS IT IS.{of}', [(word(by[t]) + '; ' + note(by[t]), close(t, 0, times)) for t in band]))
+        rows.append((f'THE SAME, WITHOUT (the dev page paints the shapes of the look `{line["look"]}` by nothing).{of}', [(f'tick {t}', close(t, 1, times)) for t in band]))
+        rows.append((f'WHERE THE TWO DIFFER: white = changed by more than {C.SEEN} of 255 inside the shape the rules state; pale grey = so changed outside it; dark grey = changed by less; the thin line = the edge of the stated shape; black = equal.{of}',
+                     [(f'tick {t}; {by[t]["pxThatDifferAtAll"]} px differ at all', close(t, 2, times)) for t in band]))
     shape_word = (f'a sector at the knight, {sh["r"]:.2f} L long, {math.degrees(2 * sh["halfAngle"]):.0f} degrees wide' if sh['kind'] == 'sector' else f'a circle at the knight, {sh["r"]:.2f} L in radius')
     ints = lambda key: ', '.join(str(c[key]) for c in differs_on)   # noqa: E731
     head = [
@@ -319,6 +333,7 @@ def sheet(a):
         f'{", ONE RUN" if one_run else ", NOT one run"}) and are equal pixel for pixel on the others; no pixel differs outside the cut on any tick. Tick by tick over that run: seen pixels ' + ints('pxSeen')
         + '; THE STRENGTH (their sum of change as a share of the strongest tick): ' + ', '.join(f'{c["shareOfTheStrongestTick"] * 100:.0f}' for c in differs_on) + ' of 100; the greatest change of 255: ' + ints('greatestChangeOf255')
         + f'. THE REACH (the farthest seen pixel from the stated place, as a share of the stated reach, {by[first]["statedReachPx"]:g} px): ' + ', '.join(f'{c["farthestSeenPxAsAShareOfTheStatedReach"] * 100:.0f}' for c in seen_on)
+        + ' of 100. THE NEAR END (the gap from the stated place under which a twentieth of the seen pixels lie, as a share of the stated reach; 0 = at the knight\'s ground point): ' + ', '.join(f'{c["nearEndOfItsBodyAsAShareOfTheStatedReach"] * 100:.0f}' for c in seen_on)
         + ' of 100. The share of the seen pixels inside the stated shape: ' + ', '.join(f'{c["shareOfTheSeenPxInsideTheStatedShape"] * 100:.0f}' for c in seen_on)
         + ' of 100. THE PLACE (the middle of the change from the stated place, px across and down): ' + '; '.join(f'{c["middleOfTheChangeFromTheStatedPlacePx"][0]:+.1f}, {c["middleOfTheChangeFromTheStatedPlacePx"][1]:+.1f}' for c in seen_on)
         + '; the knight\'s drawn ground point from it: ' + '; '.join(f'{c["theKnightsGroundPointFromTheStatedPlacePx"][0]:+.1f}, {c["theKnightsGroundPointFromTheStatedPlacePx"][1]:+.1f}' for c in seen_on) + '. '
@@ -331,7 +346,7 @@ def sheet(a):
     S.OUT = folder / 'leaves' if a.look else ROOT / 'assets-src' / line['part'] / 'proof'
     S.OUT.mkdir(parents=True, exist_ok=True)
     name, size = S.save(im, f'Dusk Knight - {line["name"]} at stage {m0["stage"]}, every tick of one from {ticks[0]}, with and without, {LEVELS.get(m0["level"], m0["level"]).split(" (")[0]}, {C.WINDOWS[win]}, the page of {head_sha[:8]} - main {a.main[:8]}')
-    out = {'main': a.main, 'page': head_sha, 'made': made, 'picks': {'BEFORE': BEFORE, 'AFTER': AFTER, 'PAD': PAD, 'TIMES': TIMES, 'PER': PER, 'ROOM': ROOM, 'POINTS': POINTS, 'SEEN': C.SEEN, 'EDGE': C.EDGE},
+    out = {'main': a.main, 'page': head_sha, 'made': made, 'picks': {'BEFORE': BEFORE, 'AFTER': AFTER, 'PAD': PAD, 'TIMES': TIMES, 'SMALL': SMALL, 'PER': PER, 'ROOM': ROOM, 'KNIGHT': KNIGHT, 'POINTS': POINTS, 'SEEN': C.SEEN, 'EDGE': C.EDGE},
            'ride': {k: book[k] for k in ('counts', 'fit', 'keptTicks', 'keptBy')}, 'moments': moments, 'cells': cells, 'theTwoDifferOnTicks': run, 'oneRun': one_run, 'leastPxBetweenTwoCutsWith': least,
            'leaf': {'file': name, 'bytes': size}, 'faults': a.faults}
     if not a.look:
