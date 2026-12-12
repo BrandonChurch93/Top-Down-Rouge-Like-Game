@@ -158,6 +158,12 @@ let weaveFrom = -1;
 /** From this tick the page's rider stands still (`halt`); -1: never. */
 let haltFrom = -1;
 const WEAVE_TURN = (4 * Math.PI) / 5;
+/**
+ * From this tick the page's rider rides straight legs, each turned `veerDeg` degrees from the leg before, a new leg every
+ * `veerLegStamps` stamps of the fire line's trail (`veer`); -1: never. For a still of the trail at a sharp turn with a
+ * length of trail on either side of it (`weave` turns at every stamp and lays next to no trail).
+ */
+let veerFrom = -1, veerDeg = 0, veerLegStamps = 1;
 /** From this tick the page's rider rides at the bodies nearest him (`meet`); -1: never. The bodies whose middle he steers at: his way of riding. */
 let meetFrom = -1;
 /** Where the living bodies stood at the last `blowNow`, each with its radius. */
@@ -193,6 +199,13 @@ function inputs(state: State, hz: number): InputBody[] {
   if (weaveFrom >= 0 && state.clock.tick >= weaveFrom) {
     const leg = Math.floor((state.clock.tick - weaveFrom) / Math.max(1, trailStampTicks()));
     const a = (weaveFrom / (ROUND_S * hz)) * 2 * Math.PI + leg * WEAVE_TURN;
+    return [{ type: 'steer', x: Math.round(Math.cos(a) * STEER_GRID) + 0, y: Math.round(Math.sin(a) * STEER_GRID) + 0 }];
+  }
+  // `veer`: from that tick the rider rides straight legs, each turned by the degrees asked from the leg before, a new
+  // leg every so many stamps of the fire line's trail (another ride than without from that tick on; said in the facts).
+  if (veerFrom >= 0 && state.clock.tick >= veerFrom) {
+    const leg = Math.floor((state.clock.tick - veerFrom) / Math.max(1, trailStampTicks() * veerLegStamps));
+    const a = (veerFrom / (ROUND_S * hz)) * 2 * Math.PI + (leg * veerDeg * Math.PI) / 180;
     return [{ type: 'steer', x: Math.round(Math.cos(a) * STEER_GRID) + 0, y: Math.round(Math.sin(a) * STEER_GRID) + 0 }];
   }
   // `meet`: from that tick the rider steers at the middle of the living bodies nearest him (MEET_BODIES of them): he rides INTO the crowd in place of round it, so
@@ -3676,6 +3689,8 @@ const effectsDev = {
   },
   /** From this tick the page's rider weaves across his own way (`inputs`); -1: never. Said before the run is ridden. */
   weave(fromTick: number): number { weaveFrom = fromTick; return weaveFrom; },
+  /** From this tick the page's rider rides straight legs, each turned `deg` degrees from the leg before, a new leg every `legStamps` stamps of the fire line's trail (`inputs`); -1: never. Said before the run is ridden. */
+  veer(fromTick: number, deg: number, legStamps: number): number { veerFrom = fromTick; veerDeg = deg; veerLegStamps = Math.max(1, Math.floor(legStamps)); return veerFrom; },
   /** From this tick the page's rider stands still (`inputs`); -1: never. Said before the run is ridden. */
   halt(fromTick: number): number { haltFrom = fromTick; return haltFrom; },
   /** From this tick the page's rider rides at the bodies nearest him (`inputs`); -1: never. Said before the run is ridden. */
