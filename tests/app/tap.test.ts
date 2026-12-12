@@ -1,6 +1,7 @@
 // A finger on a control inside a list that scrolls (the lead's ruling of Dec 5, 2026, 4:14 AM MT;
 // src/app/inputs/tap.ts): the press waits for the lift, and a finger that leaves the stick's dead zone of its
 // landing has begun a drag and picks nothing. The page's half is tests/app/page-check.mjs, the case `taps`.
+import '../ui/fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import * as lists from '../../src/app/inputs/lists';
 import { TapWatch } from '../../src/app/inputs/tap';

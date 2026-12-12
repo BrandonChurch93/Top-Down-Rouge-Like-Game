@@ -32,10 +32,12 @@ const NO_TEST = 'the name of no test (tests/ui/patience.test.ts asks the limits 
 /** What opens the one line of the answer among what else the asked process says. */
 const MARK = 'HELD ';
 /**
- * What the asking took, in ms: alone on four cores, on main 817cc4b7, Dec 10, 2026, 2:03 to 2:05 AM MT (427
- * files, 5,217 tests). A number of this test's own patience, none of the game's.
+ * What the asking took, in ms: alone on four cores, with no module cache, on main 02dfdff0 under this file's
+ * commit that gave the asked vitest that word, Dec 12, 2026, 2:47 to 2:54 PM MT (828 files, 10,860 tests). It
+ * was 111,634 on main 817cc4b7, Dec 10, 2026 (427 files, 5,217 tests, vitest's module cache as it found it). A
+ * number of this test's own patience, none of the game's.
  */
-const ASK_TOOK_MS = 111_634;
+const ASK_TOOK_MS = 420_933;
 /** The limit of each test here: the asking's time so many times over, as a walk's, and never under a ride's. */
 const ASK_LIMIT_MS = Math.max(RIDES_LOOP_MS, ASK_TOOK_MS * TIMES_OVER);
 /** The room for the answer's one line, in bytes. */
