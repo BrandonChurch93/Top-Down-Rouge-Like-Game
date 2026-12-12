@@ -378,24 +378,35 @@ describe('the sound triggers', () => {
   // and the frame says, for a giant, each cue the data pairs with a moment told by the cue on the first tick of that
   // key (the bosses' builder, Dec 12, 2026, 2:07 AM MT; the core math's builder's red test of Land 7,
   // tests/lands/la7/entry-key-sounds.test.ts; the keeper's row O3318). So the bound holds two lines for the one
-  // body: the beat of its card, which stays, and a moment told by the cue. The cue, its attack and its beat are
-  // named here by the keeper's row; the body is read from the cue's own name and the catalogue.
-  const ALSO_AT_ITS_ENTRY_KEY: readonly { row: string; id: string; attack: string; beat: string }[] = [{ row: 'O3318', id: 'B345', attack: 'Pounce Chain', beat: 'strike' }];
-  it.each(ALSO_AT_ITS_ENTRY_KEY)('asks the cue $id at the $beat of $attack and also at a moment told by the cue, for the one body, where the plan gives it an entry key (row $row)', ({ id, attack, beat }) => {
+  // body: the line it had, which stays, and a moment told by the cue. The cue and the line it had are named here by
+  // the keeper's row; the body is read from the cue's own name and the catalogue.
+  // A family's row names no body, so its card is named beside it; the lines a cue had stand first, `<body>` for the
+  // body's id. The Lantern Courtier's two arches and the Hob Horse-Thief's coins are the boss roles' builder's keys
+  // of the same row (Dec 12, 2026, 2:14 AM MT); the family's line of the coins stays for every Runner.
+  const BODY = '<body>';
+  const ALSO_AT_ITS_ENTRY_KEY: readonly { row: string; id: string; stands: readonly string[]; card?: string }[] = [
+    { row: 'O3318', id: 'B345', stands: ['attackBeat', BODY, 'Pounce Chain', 'strike'] },
+    { row: 'O3318', id: 'B292', stands: ['attackBeat', BODY, 'Follow Her Through', 'tell'] },
+    { row: 'O3318', id: 'B293', stands: ['attackBeat', BODY, 'Fall Back', 'strike'] },
+    { row: 'O3318', id: 'B430', stands: ['bossBeat', SOUND_KEY_ANY, 'coins'], card: 'LA7|Hob Horse-Thief' },
+  ];
+  it.each(ALSO_AT_ITS_ENTRY_KEY)('asks the cue $id at the line it had and also at a moment told by the cue, for the one body, where the plan gives it an entry key (row $row)', ({ id, stands, card }) => {
     const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
     expect(cueNumberHas(id as CueNumberCue, 'entryKey'), `${id}: an entry key in the view of the cues' numbers`).toBe(true);
     const own = /^(.+?) \((LA\d+)\): /.exec(cue[id]!.name);
-    expect(own, `${id}: the body of the cue's name`).not.toBeNull();
+    const named = card ?? (own ? `${own[2]!}|${own[1]!}` : undefined);
+    expect(named, `${id}: the body of the cue's name, or the card named beside a family's row`).toBeDefined();
     const ids = new Map<string, string>();
     for (const [group, of] of Object.entries(catalogue)) {
       const land = /^Bestiary \/ LA(\d+):/.exec(group);
       if (land) for (const body of of.order) ids.set(`LA${land[1]!}|${of.items[body]!['Shown name']!.raw}`, body);
     }
-    const body = ids.get(`${own![2]!}|${own![1]!}`);
-    expect(body, `${id}: ${own![1]!} in the catalogue`).toBeDefined();
+    const body = ids.get(named!);
+    expect(body, `${id}: ${named!} in the catalogue`).toBeDefined();
+    const [trigger, ...parts] = stands;
     const lines = soundTriggerLines(id);
     expect(lines.map((l) => `${l.trigger} ${l.key}`), id).toEqual([
-      `attackBeat ${[body!, attack, beat].join(SOUND_KEY_JOIN)}`,
+      `${trigger!} ${parts.map((part) => (part === BODY ? body! : part)).join(SOUND_KEY_JOIN)}`,
       `bossBeat ${[body!, id].join(SOUND_KEY_JOIN)}`,
     ]);
     expect(prov.cues[id]!.whereLines?.length, `${id}: its two hand rows`).toBe(2);
