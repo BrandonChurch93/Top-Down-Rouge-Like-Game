@@ -5,6 +5,19 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O3289: stood-cut.test.ts AT EVERY START ROW, AND A JOINT OF THE LINE IS NO GAP (the lead's sc83 and sc84; written Saturday Dec 12, 12:48 AM, 2026 MT)
+
+Main e6621f0fdf6f2c4562263d43346b18fddb1ead77. Local line stood-hair, ONE commit (the lead's sc84: "one commit over main"). The test alone; no file of src.
+
+- THE ROW: tests/scenes/level/stood-cut.test.ts was green at the merged start row 0.75 and red at 0.83 alone (floor reader 5's whole run). THE CAUSE (my mail of Dec 11, 11:43 PM; sheet out/work/scene/O3289-stood-cut-cause.md): the test's own choice of place. Place 75 of the ring's 600 lies exactly on the joint of two pieces of the line (src/scenes/level/stood-cut.ts l.280 to l.282) and is held by neither piece as the test reads a node.
+- MEASURED, RED FIRST (the file with the data's start rows ridden and no hair; not committed so, by the one commit): exit 1, 1 failed and 2 passed of 3: "stand-in, long, start view 0.83: no line at ... clear of every whole part of a solid: expected 0 to be greater than 0". The first clause passed at all four rows.
+- MEASURED, THE CURE (the file as committed): exit 0, 3 passed of 3; 40 beds counted (24 of the first clause, 16 of the second), 1 place on a joint in all: "stand-in, long, start view 0.83: 79 deep, 514 clear, 0 over a fainter part, 1 on a joint". tsc exit 0, 0 lines. My list 122 lines, md5 ed67a0133a3ac766a8091c4f980ef6f4. 2415 MB free.
+- MEASURED, A PROBE NOT KEPT (the lead's term: "a gap a player could see still reads against"): judge asked of a made line with a gap about a place. A gap of a pixel, a half, an 8th, a 64th, a 127th, a 128th: AGAINST, with the place in its middle or at either end. A 129th and a 256th: a joint with the place in the middle, AGAINST at either end. A 1024th: a joint. No width: a joint. No hairs given: AGAINST.
+- NOT RUN: any other file, the whole list, a build, a page.
+- MANIFEST not touched. Stored rides not moved (no file of src moves). No picture made.
+- PICKS: (1) both clauses that lay a bed ride every row of the data's field_zoom_start_choices; undo: the row left out of bed(). (2) the hair is a 256th of a pixel either side ALONG the line (along the row in the first clause, along the ring in the second); a clear place with no line and the line at both hairs is counted a joint; undo: beside left out of a call of drawn(). (3) the count of joints is printed with STOOD_COUNTS and not judged; undo: the word out of the two lines.
+- WHAT A PLAYER SEES: nothing new; no file of the game moves. A gap in the line of a 128th of a pixel or wider about a place the test asks still fails it.
+
 ## R181'S CURE, THREE WORKING PICTURES, TWO ROWS TO CLOSE (the lead's sc70, sc71, sc72; rule 24; written Friday Dec 11, 1:26 PM, 2026 MT)
 
 Main 567ee9a4. This head brings the record alone, over b3c4ac56.
