@@ -5,6 +5,22 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O665'S LEFTOVER: A HELPER'S AND AN EVENT BODY'S TELL IS WARNED AS A REGULAR'S (rule 24 (6), the keeper's LOT NI; written Friday Dec 11, 11:19 PM, 2026 MT)
+
+Main e6621f0fdf6f2c4562263d43346b18fddb1ead77. Local line helper-strike: RED 25f9efa78bf92b255fbb9ad31f579fbbaac6e46c, CURE 0f64cf9a33bff92c3ec868fcbf36c2bbc471f4af, then this record.
+
+- THE ROW: the helpers' page ride was owed on a main that holds T33. The old page-ride script is gone; the ride was made in memory by the real rules first (PICK below).
+- MEASURED, RED on main: tests/scenes/level/helper-tell-warned.test.ts alone, exit 1, 2 of 2 failed. LA1.8, seed 20261202: helper Shield Shove 2 and Cut-in 1, tell in the picture, a mark on the floor 0, the wind-up 0; a regular's Hook 7, the wind-up 7. LA1.1, same seed: event Hook 1 and Cut-in 2, mark 0, wind-up 0; a regular's Hook 4, the wind-up 4.
+- MEASURED, a longer ride of LA1.8 to its end (the run cleared at tick 61524, before the test took its final form): helper strikes 31 (Shield Shove 17, tell 51 ticks; Cut-in 13, tell 44; Hook 1, tell 42), every one with its tell, a mark 0, the wind-up 0.
+- THE FAULT: src/scenes/level/kinds.ts l.1008, WIND_UP_FORMS held regular, elite, namedElite. A helper or an event body on a plain card lays no mark (the plan: game-plan/ENEMIES-bosses.md l.110; game-plan/ENEMIES-behaviours.md l.81, l.82), and its stand-in showed no wind-up: nothing warned.
+- MEASURED, CURE: the same file exit 0, 2 of 2 passed (the wind-up said 3 of 3 helper tells, 3 of 3 event tells). 14 further files of tests/scenes/level each once alone, each exit 0, 114 passed (wind-up, helper-act, model, picture, solid-anchor, keg-roll, kegs-lob-set, great-barrel, event-mark-thins, hidden-mark, tougher-word, part-stand, spark-body, crossing-herd-side). tsc exit 0, 0 lines. My list 122 lines, md5 ed67a0133a3ac766a8091c4f980ef6f4. 2261 MB free.
+- NOT RUN: the whole list, a build, the page ride and its stills (the stills wait on the look sample; a page ride would be named to the prober apart). A child's tell. The helpers of a Bombardier, a Skylord, a Runner and of the Giant Swarmer beyond LA1.5's Dive (3 of 3 with a floor mark, measured before the test took its final form).
+- UNKNOWN: why the Carrion Crow-Swarm's item is in the picture on no tick of its tell (15 of 15 on LA1.8); not asked by the test.
+- MANIFEST not touched. Stored rides not moved: WIND_UP_FORMS is read by src/scenes/level/model.ts and src/scenes/level/dev/dev.ts alone. No picture made.
+- PICKS: (1) a ride in memory before a page ride; reason: the same rules, no disk for a build; undo: remove the test file. (2) helper and event join WIND_UP_FORMS; reason: the plan's lines above, no new look; undo: the two words out. (3) a tell the picture never held, and a boss's, a giant's, an elite's tell, are not asked by the test; undo: the two lines named in the red's commit.
+- WHAT A PLAYER SEES: a helper a Warlord calls, and a raider or a hound of an event, now lean back before they strike, as the same body does as a regular; before, they struck from a still stand. A painted body is not changed.
+- MAY CLASH AT LANDING: src/scenes/level/kinds.ts is moved over their base by two of my unlanded heads too (37f693f7, 4d57db06; measured by numstat against each merge base); mine to settle.
+
 ## R181'S CURE, THREE WORKING PICTURES, TWO ROWS TO CLOSE (the lead's sc70, sc71, sc72; rule 24; written Friday Dec 11, 1:26 PM, 2026 MT)
 
 Main 567ee9a4. This head brings the record alone, over b3c4ac56.
