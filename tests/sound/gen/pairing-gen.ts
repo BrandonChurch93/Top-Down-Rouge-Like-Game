@@ -370,6 +370,8 @@ const BY_HAND: Record<string, Pair[]> = {
   // Two giants' cues whose whole row is their entry key: RULED on the first step of that key, not on the ring's locking (the lead, pb85 (2); the data's hand rows).
   B340: [pair('bossBeat', key('enemy_la7_giant_redcap_cutthroat', 'B340'))],
   B612: [pair('bossBeat', key('enemy_la7_giant_blackthorn_knight', 'B612'))],
+  // The Giant Bog Drowned's wet hook rasp: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B563: [pair('attackBeat', key('enemy_la3_giant_bog_drowned', 'Giant Hook', 'tell')), pair('bossBeat', key('enemy_la3_giant_bog_drowned', 'B563'))],
   B441: [
     pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B441')),
     pair('bossBeat', key('enemy_la2_giant_dire_wolf', 'B441')),

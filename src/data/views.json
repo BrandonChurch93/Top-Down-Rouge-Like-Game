@@ -5091,6 +5091,14 @@
           "entryKey": 1
         }
       },
+      "B563": {
+        "cue": "B563",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Bog Drowned (LA3): wet hook rasp",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
       "B612": {
         "cue": "B612",
         "file": "game-plan/sound/cues.tsv",
@@ -5135,7 +5143,8 @@
       "B346",
       "B430",
       "B065",
-      "B071"
+      "B071",
+      "B563"
     ]
   },
   "dropChances": {

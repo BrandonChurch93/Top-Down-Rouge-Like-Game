@@ -7610,8 +7610,8 @@
   },
   "cueNumbers": {
     "counts": {
-      "cues": 22,
-      "numbers": 23
+      "cues": 23,
+      "numbers": 24
     },
     "cues": {
       "B007": {
@@ -7986,6 +7986,26 @@
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
               "line": 22
+            }
+          }
+        }
+      },
+      "B563": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 865,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\bwet hook rasp at entry key (\\d+)/",
+            "line": 1657,
+            "lines": [
+              1657
+            ],
+            "read": "entry_map/\\bwet hook rasp at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 25
             }
           }
         }

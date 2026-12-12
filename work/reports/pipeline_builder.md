@@ -2,6 +2,14 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3351, row 1 of 11: B563, Giant Bog Drowned (LA3) (Dec 12, 2026, 6:53 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3351-entry-keys`. One line of the cue's own, a moment told by the cue for its body (bossBeat `<body>|B563`), BESIDE the line it had (Giant Hook, tell), which stays: two hand rows of `pipeline/sound-triggers.where.tsv`. One row of BY_HAND in `tests/sound/gen/pairing-gen.ts` (the core math's builder's yes of 6:15 and 6:22 AM MT). The entry key: one row of `pipeline/cue-numbers.where.tsv`, read from the plan's map (`game-plan/sound/coverage.tsv`). The new line has no sender until the bosses' builder lays his over this head: SILENT until then; the line that stays is heard as before. No file of `pipeline/lib` opened; no number typed.
+
+MEASURED on the worktree before the commit, each alone: `node pipeline/data.mjs` exit 0, data set sha256 begins 5d922930; `--check` 0; four files alone: `tests/data/sound-triggers.test.ts` 10 failed of 41 (the cues of this row not yet cured), `tests/data/cue-entry-keys.test.ts` 2 failed of 4, `tests/sound/pairing.test.ts` 2 failed of 9 (B283 at l.27 and l.37, as on 41f2e014), `tests/sound/owed.test.ts` 1 failed of 133 at l.344 with 24 lines (23 on 41f2e014). NOT RUN in this commit: node --test pipeline/tests/, tsc, the whole lists (once, at the last row).
+
+UNDO: `git revert` of this commit alone takes the row out with its made data; then `node pipeline/data.mjs --check` reads 0.
+
 ## RED O3351: eleven entry-key sounds of the bosses and giants of Lands 3, 5, 6, 7 and 8 (Dec 12, 2026, 6:50 AM MT, clock read)
 
 The keeper's row O3351 (owners: the bosses' builder and I; kin of O3332). The lead's bb97 (c) and bb98 to the bosses' builder (6:11 and 6:20 AM MT), which reached me through his mails of 6:14, 6:15 and 6:21 AM MT only: "each row is held to its own words in the plan. Where the plans row names a key of the entry, the sound is heard on the first step of that key and the DATA is cured"; and for the seven whose row names a tell or a strike: "cured like B219: the key added, the tells pairing kept". My half: the data's line and the key under the cue; his half: the sender (`sayEntryKeys`), over this head.
