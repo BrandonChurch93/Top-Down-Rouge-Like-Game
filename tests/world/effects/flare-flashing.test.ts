@@ -14,7 +14,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/
 import { mutationLines, weaponLines } from '../../../src/world/effects/index';
 import { PULSE_PART, SPARKS } from '../../../src/world/effects/mutations';
 import type { FrameBook } from '../../../src/world/effects/steel';
-import { flareLaid } from '../../../src/world/effects/flare';
+import { FLARE, flareLaid, paintUnder } from '../../../src/world/effects/flare';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
@@ -131,14 +131,23 @@ describe('the added light of a knight\'s blow under the player\'s Flashing', () 
   it('under `off` no line of a weapon or of a mutation lays a picture added', () => {
     expect(cases().filter((c) => all(c.painter, c.look, 'off').light.length > 0).map((c) => c.name)).toEqual([]);
   });
-  it('under `reduced` and under `off` the paint stays whole: every picture laid over is laid as with `on`, call for call, at its own strength (but for the lines named whose paint is laid STRONGER when it stands alone)', () => {
+  it('under `reduced` and under `off` the paint stays whole: every picture laid over is laid as with `on`, call for call, in everything but its strength; its strength is the same under the two words and never more than with `on`, where the paint under a light is raised (but for the lines named whose paint is laid at another strength of its own when it stands alone)', () => {
     for (const c of cases()) {
       if (PAINT_STRONGER_ALONE.includes(c.look)) continue;
-      const on = all(c.painter, c.look, 'on');
-      for (const word of ['reduced', 'off']) expect(all(c.painter, c.look, word).paint, `${c.name} under ${word}`).toEqual(on.paint);
+      const on = all(c.painter, c.look, 'on').paint, alone = all(c.painter, c.look, 'reduced').paint;
+      expect(all(c.painter, c.look, 'off').paint, `${c.name} under off`).toEqual(alone);
+      // with `on` the paint under a light is raised by what the light gave up (flare.ts, FLARE; by how much, tests/world/effects/flare-share.test.ts):
+      // the paint alone is the same call in everything but its strength, and never stronger than with `on`
+      expect(alone.length, c.name).toBe(on.length);
+      alone.forEach((call, i) => {
+        const was = on[i]!;
+        expect(call.frame, `${c.name}, call ${i}`).toBe(was.frame);
+        expect(call.rest.filter((_, at) => at !== ALPHA_AT), `${c.name}, call ${i}`).toEqual(was.rest.filter((_, at) => at !== ALPHA_AT));
+        expect(call.rest[ALPHA_AT] as number, `${c.name}, call ${i}`).toBeLessThanOrEqual((was.rest[ALPHA_AT] as number) + 1e-12);
+      });
     }
   });
-  it('the storm line\'s sparks under `reduced` and under `off`: every crackle is laid as with `on`, call for call, in its place, its size and its turn, and its paint alone is stronger by the share of the two named strengths (SPARKS.bodyAlone over SPARKS.body), no stronger than whole', () => {
+  it('the storm line\'s sparks under `reduced` and under `off`: every crackle is laid as with `on`, call for call, in its place, its size and its turn; its paint alone stands at SPARKS.bodyAlone of the crackle\'s strength, more than SPARKS.body of it and no stronger than whole, and with `on` at SPARKS.body of it raised by what its light gave up', () => {
     const alone = (SPARKS as Record<string, number>)['bodyAlone'] ?? Number.NaN;
     expect(alone).toBeGreaterThan(SPARKS.body);
     expect(alone).toBeLessThanOrEqual(1);
@@ -154,7 +163,9 @@ describe('the added light of a knight\'s blow under the player\'s Flashing', () 
           const was = on[i]!;
           expect(call.frame, `${c.name} under ${word}, call ${i}`).toBe(was.frame);
           expect(call.rest.filter((_, at) => at !== ALPHA_AT), `${c.name} under ${word}, call ${i}`).toEqual(was.rest.filter((_, at) => at !== ALPHA_AT));
-          expect(call.rest[ALPHA_AT] as number, `${c.name} under ${word}, call ${i}`).toBeCloseTo(((was.rest[ALPHA_AT] as number) * alone) / SPARKS.body, 9);
+          // the crackle's own strength is its paint alone over `bodyAlone`; with `on` its paint stands at `body` of it, raised by what its light gave up (flare.ts, FLARE)
+          const own = (call.rest[ALPHA_AT] as number) / alone;
+          expect(was.rest[ALPHA_AT] as number, `${c.name} under ${word}, call ${i}`).toBeCloseTo(paintUnder(own * SPARKS.body, own * SPARKS.glow, FLARE.share), 9);
           seen++;
         });
       }

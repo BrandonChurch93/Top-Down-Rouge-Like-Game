@@ -42,6 +42,117 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 248, 12:06 PM MT, Dec 11: edge-ends-many.test.ts IS COMMITTED AND PUSHED, 52 ROWS (TESTS ALONE). OF THE 375, 310 STILL PASS. THE SWEEP GOES ON ROW BY ROW, EACH ROW WRITTEN HERE AS IT IS MADE.
+
+Clock reads: 12:04:25 PM (the file run), 12:05:03 PM (before the commit), 12:06:38 PM (this block).
+
+THE COMMIT: 503d175115, `tests/world/marks/edge-ends-many.test.ts` alone, 562 lines. No src changed.
+
+MEASURED: the file alone, 52 rows green, 2.6 s (12:04 PM, the real tree); `tsc --noEmit` clean. The kill measure of 10:53 AM (`out/work/marks/a20/results/edge-ends.ts.kill-many2.jsonl`, `a41/kill-many2.log`, the same file as committed: last written 10:25 AM): of the 375 that pass every quick test, 65 fail on it and 310 pass. By function (`a41/ctx-run2.txt`): rampsOf 68, stretchesOf 54, linesOf 44, frameOf 37, edgeEnds 33, apart 18, covered 11, roomsOf 10, through 9, wayAt 9, the rest 17.
+
+MY OWN FAULT: at 12:05 PM I ran `node tools/clock.mjs` for the hour; it wrote `kit/CLOCK.json`. I put the file back (`git checkout`) before the commit; nothing of it is pushed. The hour is read by `date` from here on.
+
+STILL RUNNING: the quick pass of hole.ts (`sweep6.sh`), started before this block; not read here.
+
+THE ROWS OF THE SWEEP (newest last; each line is written when its row is green):
+
+- 12:08 PM: ROW 1, pieceOf: "a box broader than tall is a bar along its own turn, a square one too; a taller one is a bar a quarter turn on". Catches n71 (l.76, `>` to `>=`) and n73 (l.76, `+` to `-`): MEASURED, `ONLY=71,73 node kill.mjs`, 2 of 2 fail. STATED: which end of an upright bar is first is the file's own choice; a joint names ends by number, so the row holds it as it stands. 308 left.
+
+- 12:10 PM: ROW 2, covered: "a bar one L broad, level and laid a quarter turn back: a small box within its breadth covers it". Catches n129 (l.112, `dx === 0` to `dx === 1`) and n152 (l.121, the same of dy): MEASURED, 2 of 9 of `through` fail. The other 7 of `through` LAY THE SAME PICTURE (STATED, by reading; not run past this row): n127, n150 (a division by nothing gives the same yes and no as the test it replaces: within, both ends infinite; on a side, no number, and no number is never greater); n133, n135, n156, n158, n171 (the breadth lying on a side or touching at one place: `covered` asks only half way between two marks and never there, and `apart` says nothing for a touch by its corners all the same). 299 left to read.
+
+- 12:14 PM: ROWS 3, 4, 5. ROW 3, own: "a box that stops a hair short of a bar's last end, or begins a hair after its first: the bar is taken to that very end". Catches n605, n608 (l.339). ROW 4: "a bar 2 L long, a fade a quarter L long, a box across it 0.2 L before its last end". Catches n945, n946 (l.482, the last room's number; the changed copies throw). My first form of row 4 set the box over the end and caught neither (the end was covered and never asked); set again. ROW 5: "three bars in a row, 1 L, 0.2 L and 1 L, both joints taken: the short one rises to its middle and falls again". Catches n976 (l.491: the second joint's reach was named as nothing near, and the place where two reaches meet was not sought). MEASURED: 5 of 16 fail (`a42/kill-rows3-5.jsonl`, then `ONLY=945,946`). The other 11 LAY THE SAME PICTURE (STATED, by reading): n601, n606 (one number's equal alone); n906, n908, n916, n952 (`within` is an economy: a box outside its stretch stands the length off or more, so the place is whole either way; more places are asked, the law is the same); n942, n943, n961, n972, n978 (which box is NAMED the nearest, never the way itself; the name is in no answer, it steers only which places between two are asked more; NOT MEASURED that every answer is the same to the last digit). 283 left to read.
+
+- 12:19 PM: ROWS 6 TO 9. ROW 6: "two quarter rings whose ends lie 0.05 L apart, a box over the end of the first: each answers as it does alone". Catches n87 (l.90, a ring's breadth said as outer plus inner: ends far apart were joined). ROW 7: "a bar of no breadth and no pad, a box across it". Catches n682, n684 (l.356, a division by nothing). ROW 8: "a bar of no length under a box, beside a bar with a length". Catches n882 (l.437, no room at all; the copy throws). ROW 9: "a fade 2 L long on a bar 10 L long, a box across it". Catches n894 (l.442, the first room reckoned by times in place of over). ROW 4 catches also n886, n887, n888 (l.441). MEASURED: 8 of 47 fail (`a42/kill-rows6-9.jsonl`). MY OWN FAULT: row 6 was red at its first run by a figure of mine (I took the pad off the gap along the line; the pad lies across it). The other 39 LAY THE SAME PICTURE (STATED, by reading, each seen to pass): n2, n3, n4, n8 (a finer hair, a halving more, a round more, a nearer law: within the law all); n90, n354, n387, n590, n601-kind equals; n359, n360, n362, n378, n380, n381, n385, n389 (`covered`: a stretch of no length or past the list's end is asked and gives nothing); n368, n889, n891, n897, n900, n901 (economies: more boxes asked, the same answer); n610, n611 (a covered place is answered before `apart` is asked); n614 to n652, eight (an equal gives nothing either way); n669, n671, n674, n676, n679 (the four corners all the same, one twice or in another order); n697 (an across of no length: either end is the one place); n924 (a covered stretch's very end: the box touches there, the way is nothing either way). NOT pieces the game makes: `pieceOf` gives no bar without breadth or length (rows 7, 8). 236 left to read.
+
+- 12:23 PM: ROWS 10, 11 (frameOf, 37 read). ROW 10: "a whole ring 1.5 L out ... a narrow box along a spoke covers the ring that far each side of the spoke", four boxes on two rings, the stretch reckoned by the inner rim and the box's long sides. Catches n197, n198, n199, n201, n202 (l.156, l.157: the box's farthest corner from the ring's middle said wrongly, so a box that covers was said not to reach). ROW 11: "a bar 3 L broad, upright and level, a small box within its breadth 1 L off its middle line". Catches n293 (l.195); n288 (l.194) fails on row 7 and here. MEASURED: 7 of 37 fail (`a42/kill-rows10-11.jsonl`). The other 30 LAY THE SAME PICTURE (STATED, by reading, each seen to pass): n203, n286, n291, n294, n295, n296 (`reaches` says yes more often: an economy); n204, n206, n231, n235, n246, n250, n297, n300, n303, n306 (an equal alone); n211, n214 (a mark before the part's first end, or its last end once more: both are dropped or doubled); n221, n223, n228, n230, n243, n245, n311, n320 (a division by nothing or an angle of no number gives a mark that is no number, and such a mark is dropped); n314, n323 (a level or upright bar: the corners' marks are the same places); n317, n326 (both sides of the breadth are asked, so the sign gives the same two). 199 left to read.
+
+- 12:32 PM: ROWS 12 TO 16 (stretchesOf, 54 read), and row 10 asked with a length too. ROW 12: "beside a level bar: one flat run along the box at OFF over the length" (a broad pad, a box nearly the length off). Catches n755 (l.389). ROW 13: "outside a whole ring: the ring facing the box is OFF over the length strong". Catches n796 (l.399). ROW 14: "within a whole ring, a square about its middle ...: the ring is weakest toward a corner". Catches n803 (l.399). ROW 15: "a long box within a whole ring about (4, 4) that crosses the ring at both its ends, on each side of the middle: between the two covered stretches the ring rises to 0.1 L over the length". Catches n810 to n817, eight (l.403: the way toward the box's middle said wrongly, so the stretch ran the long way round and left the box's own front out). ROW 16: "a part of a ring counted from more than a turn back of the start answers as the same part counted a turn on". Catches n860 (l.417). ROW 10 with a length catches n785, n788 (l.398). MEASURED: 14 of 54 fail (`a42/kill-rows12-16.jsonl`, then `ONLY=810,...,817`: 8 of 8). MY OWN FAULT: the first form of row 15 (a box 0.7 L broad) caught none of the eight: the front left out was narrow and a straight run between its two ends said the same; the box was made long. The other 40 LAY THE SAME PICTURE (STATED, by reading, each seen to pass): n722, n723, n756, n759, n760, n766, n769, n771, n790, n791, n801, n837, n838, n840, n853, n872 (the stretch comes out longer, or a void one is kept: an economy lost, no answer changed); n725, n727, n731, n733, n737, n821, n823, n828, n834, n836 (the four corners all the same); n761, n763, n773, n793, n798, n807, n857, n866, n874 (an equal alone); n818, n819 (the way to a box's middle lies between its corners, so one corner is under nothing and one over); n855, n859 (l.415 is never reached: a box seen from outside spans under half a turn and the reach under a quarter each side); n862 (a turn earlier: a void stretch, dropped). 145 left to read.
+
+- 12:37 PM: ROW 17 (linesOf, 44 read): "five bars, the third and the fifth joined by name and the joint taken, the others far off". Catches n537, n538 (l.300: the end a line is entered at reckoned wrongly, so a line that begins at a later piece was never made). MEASURED: 2 of 44 fail (`a42/kill-row17.jsonl`). The other 42 LAY THE SAME PICTURE on every setting these rows may ask (STATED, by reading, each seen to pass): n399, n407, n464, n467, n479, n482, n426, n430, n423, n427 (a longer list, or a number past its end: the end found there is none and is passed over); n410, n411, n412 (a joint with one number out of the list still finds no end and is passed over); n504, n511 (an equal alone); n515, n517, n519, n545, n547 (the first end of the first piece is never the one sought: the first piece is walked first); n523, n527, n529, n531 to n536 (a piece alone or a whole ring is a line with no joint, and such a line gives nothing); n539, n540 (a step fewer or more back: enough either way); n549, n558, n559, n561 (not reached, or the same round). LEFT OPEN, NOT ASKED: n463, n473, n475, n478, n492, n494, n514 change which two of THREE ends in one place are joined; the file's head says these rows do not ask three ends in one place, and the law for it is not mine to pick. 101 left to read: edgeEnds 33, rampsOf 68.
+
+- 12:40 PM: ROW 18 (edgeEnds, 33 read): "a pad that is no number, or under nothing: every answer is that of no pad", with a length. Catches n1239, n1241 (l.598). MEASURED: 2 of 33 fail (`a42/kill-row18.jsonl`). The other 31 LAY THE SAME PICTURE within the law (STATED, by reading, each seen to pass): n1235, n1242, n1275, n1289, n1299, n1302, n1344 (an equal alone); n1256, n1258, n1263, n1269, n1270, n1314, n1317, n1320 (the early way out is not taken, or a box with no stretch is kept: the long way gives the same nothing); n1287, n1291, n1297, n1298 (a joint's reach is laid on pieces it does not reach: its way there is the length or more, whole); n1324, n1329, n1330, n1331, n1332 (more places asked); n1337 to n1341 (the marks of a joint's reach left out or set elsewhere: the reach is straight along the piece, so the place where it comes whole is found from the two asked ends all the same, and where two reaches or a reach and a box meet is found by halving: rows 5 and the joint rows pass); n1342, n1346 (a ramp of no length kept: NOT MEASURED whether one ever arises). 68 left to read: rampsOf.
+
+## MARKS 247, 10:06 AM MT, Dec 11: A JOURNAL LINE. A NEW TEST FILE FOR edge-ends.ts STANDS ON MY DISK, NOT COMMITTED: 22 ROWS, AND ONLY 30 OF THE 375 FAIL ON IT. SHARPER ROWS COME NEXT.
+
+Clock reads: 9:20:57 AM, 9:22:25 AM (the measure started), 9:36:26 AM, 9:41:07 AM, 9:54:22 AM, 10:03:18 AM, 10:03:54 AM (the measure ended, its own print), 10:05:16 AM, 10:06:52 AM (this block).
+
+This record alone is in this commit.
+
+MEASURED (`out/work/marks/a20/results/edge-ends.ts.kill-many1.jsonl`, `out/work/marks/a41/kill-many1.log`): `tests/world/marks/edge-ends-many.test.ts` (on disk only; 22 rows, green in the shadow s4, `a41/many2.txt`) holds edge-ends.ts against the oracle of `edge-walk.ts` on 15 lines with 14 settings of boxes each, and asks `pieceOf`, `covered` and a fade of no length by themselves. Of the 375 changes that pass every quick test, 30 fail on it and 345 pass. What still passes, by function (`a41/edge-ends-ctx-live.tsv`): rampsOf 75, linesOf 63, stretchesOf 56, frameOf 41, edgeEnds 36, apart 18, covered 11, the rest 45.
+
+WHY SO FEW (STATED, by reading): the oracle walks in steps and the rows allow 4 steps (0.059 of a strength). Most of what passes moves a strength by less than that: a place asked between two others, a search halved once more, a hair at an end. Such rows cannot see them.
+
+A DIFFERENCE BETWEEN THE ORACLE AND edge-ends.ts ON A TIGHT RING (MEASURED, `a41/many1.txt`): a whole ring 0.3 L out with a line 0.09 broad, one box 0.074 high across its top. At the ring's start edge-ends.ts says a strength of 0.981, the oracle 0.912. STATED, reckoned by hand: edge-ends.ts takes the gap at the place itself (0.265 L); the oracle finds a nearer way through a place 0.5 round, where the outer rim lies 0.119 L from the box and the way along the middle is 0.128 L. The oracle's head says the two are one on a piece; on a ring they are not, since the rim runs farther round than the middle (19 in 100 here, 9 in 100 on a ring 0.6 L out, where the two agree within the slack). UNKNOWN: how tight a ring with lines the game lays; I did not read it. No src changed; named to the keeper below.
+
+PICK 199: the next rows ask exact places, not walked strengths. WHY: a ramp's ends are places the file asked, so the strength there is the law's own to a hair; a row can ask that, and where a fade comes whole, and where the line is strongest between two boxes. Also rows for joints said wrongly, and for ends that lie a breadth apart. To undo: drop those rows; the 22 stand alone.
+
+A TOOL (not committed): `out/work/marks/a41/ctx.py <file.ts> [results]` lists what passes with its place and function. Lists made: `a41/status-ctx.tsv` (172), `a41/sweep-ctx.tsv` (571), read in part.
+
+MY OWN FAULTS: two rows of the new file were red at the first run (`a41/many1.txt`): one by a figure of my own (48 whole places where I asked more than 50), one the tight ring above. I polled the measure many times where a few would do.
+
+LOOKED AT: `a41/many1.txt`, `a41/many2.txt`, the live lists of rampsOf, linesOf, frameOf and edgeEnds. NOT: stretchesOf, apart and the rest; the quick passes of hole.ts (254 rows done at 9:50 AM), edge-fade.ts and paint.ts, still running.
+
+OWED: to the keeper, one row: edge-ends.ts and the oracle differ on a tight ring (above); whose law holds is not mine to say.
+
+## MARKS 246, 9:18 AM MT, Dec 11: A JOURNAL LINE. THE QUICK PASS OF edge-ends.ts IS THROUGH: 375 OF 1,351 PASS. ITS TWO CHEAPEST SLOW TESTS CAUGHT NONE OF THE FIRST 55.
+
+Clock reads: 8:28:14 AM, 9:01:06 AM (the quick pass of edge-ends.ts ended), 9:02:34 AM, 9:17:24 AM, 9:17:47 AM (the sweep started again), 9:18:01 AM (this block).
+
+This record alone is in this commit.
+
+MEASURED (`out/work/marks/a20/sweep.log`, `results/edge-ends.ts.jsonl`): edge-ends.ts, 1,351 wrong changes: 962 fail a quick test, 14 run past the limit, 375 pass; 1,992 s. By function (`out/work/marks/a41/edge-ends-ctx.tsv`): rampsOf 77, linesOf 68, stretchesOf 57, frameOf 47, edgeEnds 38, apart 18, covered 13, the rest 57. Every one of the 375 is reached by a slow test; 342 by five of them, `box-fade-reach.test.ts` (460 s) among them.
+
+A TRY THAT GAVE NOTHING (`results/edge-ends.ts.heavy-two.jsonl`): the 375 on the two cheapest slow tests alone (`bolt-one.test.ts`, `edges.test.ts`), 9:02 to 9:17 AM: 55 run, 0 fail, 51 pass, 4 not reached by the two; 46 s each. Stopped.
+
+PICK 198: edge-ends.ts gets no slow pass now. WHY: the cheap slow tests catch nothing, and the three dear ones cost 77, 101 and 460 s a change. As with shapes.ts I read the 375 and write rows that run in seconds. The sweep runs the quick passes of hole.ts, edge-fade.ts and paint.ts meanwhile (`sweep6.sh`). To undo: `node run.mjs edge-ends.ts heavy` in `out/work/marks/a20/`.
+
+OWED: nothing new.
+
+## MARKS 245, 8:27 AM MT, Dec 11: A NEW TEST FILE FOR shapes.ts: 61 ROWS THAT ASK THE FORMS WHOLE. OF THE 166 DEAR CHANGES 100 FAIL NOW, 66 LAY THE SAME PICTURE. NO src CHANGED.
+
+Clock reads: 8:18:21 AM (the sweep stopped, the chain started), 8:27:22 AM (the chain ended), 8:27:51 AM (the sweep started again; this block).
+
+WHAT IS IN THIS COMMIT: `tests/world/marks/shapes-whole.test.ts` (new, 61 rows), this record. No src. (O2699, the sweep, tests alone.) The chain's list has 293 files now (`out/work/marks/a32/list-files.txt`, not committed).
+
+THE ROWS, each form asked on a grid of 0.013 L by how far a place lies outside the card's own shape:
+- The fill of a form grown: nine forms (a small pie, a band, a pie of a half turn, a ring, a small disc, a short round-ended lane, one of no length, two square-ended lanes), a cone wider than a half turn with no hole, a band drawn in: once on every place nearer than the growth, on none farther, no part that shows nothing. 11 rows.
+- The line of a form grown, no wider than the growth: the nine forms, lines 0.06 to 0.2 L wide: on every place within the line's width of the grown outline, on no other. 16 rows, and one for a wedge not grown.
+- A wedge that is a round (a whole turn; a gap the growth shuts at the rim): its fill and its line are the ring's own parts. 4 rows.
+- A form drawn in to nothing, a line of no width: nothing is laid. 13 rows.
+- `padOf` (2 rows), `squareAcross` (8), a part of a square-ended lane that ends at the card's own end (3), `arcOff` and `arcLine` (3).
+
+MEASURED
+- On the true file: 61 of 61 pass at the first run (`out/work/marks/a41/whole1.log`).
+- Of the 166 dear changes: 100 fail the two files of mine, 66 pass (`out/work/marks/a20/results/shapes.ts.kill-166b.jsonl`, `a41/kill166b.log`, `a41/shapes-dear-live2.tsv`).
+- The chain, 8:18:21 to 8:27:22 AM: tsc exit 0; THE LIST 293 files, 5,067 rows pass, 504 s; skips PASS; build exit 0, dist removed (`out/work/marks/a36/chk/`).
+
+STATED (my own read of each, not run): the 66 lay the same picture. 14 put `/` for `*` by a side or an end that is 1 or -1. 7 put `- pi` for `+ pi` in a turn. 27 put `>` for `>=` or the like where a hairline case differs or none. 12 change a test already settled, or one that only a form no card has would meet. 6 change a number: three of these are tuning figures moved by a hair (a cut corner in 33 slices for 32; two slacks of a sum doubled): there the picture is a hair other, and no words of the file give the figure.
+
+A PLACE NO CARD REACHES, for the keeper's list (no cure asked): shapes.ts l.311, the `else` of `fill` for a wedge whose reach is not beyond where its sides' strips begin. It is met only by a wedge whose hole is not within its reach. The same test stands at l.320 and at l.587 of `stroke`. I built no such card; UNKNOWN whether a card is refused before it comes here.
+
+WHERE shapes.ts STANDS (O2699): 1,568 changes. 1,084 fail a quick test, 14 run past the limit. Of the 470 that passed: 32 + 37 + 100 fail rows of mine written tonight, 192 fail a cheap slow test, 7 + 36 + 66 are read as the same picture. 0 wait. The dear slow tests were NOT run on the 166 (PICK 197).
+
+LOOKED AT: each of the 66 in the code. NOT: whether the dear slow tests would catch what my rows catch; `printFill` and `printStroke` beyond the rows of MARKS 243.
+
+OWED: one line to the keeper, the place no card reaches.
+
+## MARKS 244, 8:17 AM MT, Dec 11: A JOURNAL LINE. THE ORDER OF THE SWEEP TURNED: THE QUICK PASSES FIRST, THE 166 DEAR CHANGES OF shapes.ts ASKED BY CHEAP ROWS OF MY OWN.
+
+Clock reads: 7:21:22 AM (the sweep started again), 7:22:02 AM (the order turned), 7:43:28 AM, 7:53:53 AM, 8:02:44 AM, 8:17:01 AM, 8:17:46 AM (this block).
+
+This record alone is in this commit.
+
+PICK 197: the 166 dear changes of shapes.ts are not run on the dear slow tests now. WHY: MEASURED 878 s a change (MARKS 242): about 14 hours for the 166, with four files waiting behind. Instead the sweep runs the quick passes of edge-ends.ts, hole.ts, edge-fade.ts and paint.ts first (`out/work/marks/a20/sweep4.sh`, since 7:22 AM), and I ask the 166 by rows of my own that run in seconds. To undo: `./sweep3.sh` in place of `./sweep4.sh`.
+
+MEASURED so far (`out/work/marks/a41/kill166.log`, `kill166b.log`; lists `a41/shapes-dear-ctx.tsv`, `a41/shapes-dear-live2.tsv`):
+- The 49 rows of shapes-room.test.ts alone: 7 of the 166 fail them.
+- With a new file of mine, `tests/world/marks/shapes-whole.test.ts` (61 rows, not committed yet; 61 pass on the true code, `a41/whole1.log`): 100 of the 166 fail, 66 pass.
+- The 66, each read in the code: STATED the same picture by my read; three of them move a tuning figure by a hair. Figures by kind come with the commit of the file.
+
+NOT YET: the chain with the new file; the commit of it (MARKS 245).
+
+MAILS READ (all the sandbox prober's, none owing an answer from me): 7:29 AM, `git status` under the no-fetch flag takes `--no-renames`. 7:43 AM, no merge and no commit is made at GitHub itself: READ in my clone: all 17,481 commits under my head carry Brandon Church and the noreply address as author and as committer; I have made none at GitHub. 8:02 AM, the two idents read once: both begin with that name and address (8:02:44 AM).
+
 ## MARKS 243, 7:19 AM MT, Dec 11: THE SECOND BATCH OF ROWS FOR shapes.ts: 25 ROWS MORE, 37 OF THE 73 THAT PASSED THE CHEAP SLOW TESTS FAIL THEM, 36 LAY THE SAME PICTURE. NO src CHANGED.
 
 Clock reads: 6:39:04 AM, 6:56:04 AM, 6:59:38 AM (the measure started), 7:07:31 AM (it ended), 7:09:59 AM (the sweep stopped, the chain started), 7:19:11 AM (the chain ended), 7:19:48 AM (this block).

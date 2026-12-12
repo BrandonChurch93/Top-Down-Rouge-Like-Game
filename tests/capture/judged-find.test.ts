@@ -309,11 +309,20 @@ describe('pickups and statuses in view', () => {
 });
 
 describe('one weapon from its first level to its evolved form', () => {
-  it('runs from the step the knight first holds the first weapon to evolve to the clip\'s length after it has evolved', () => {
+  // RULED (row O2252, the lead's pm268 of Dec 11, 2026, 7:54 AM MT): "20 s with the turn in the middle". The
+  // clip is the unit's own length, as every other clip of the list, with the step of the turn in its middle.
+  it('lays the step at which the first weapon to evolve turns to its evolved form in the middle of a clip of the unit\'s own length', () => {
     const trace = traceOf([3, {}], [4, { held: `${ONE},a_bow:1:base` }], [5, { held: `${ONE},a_bow:4:base,a_horn:1:base` }], [6, { held: `${ONE},a_bow:5:evolved,a_horn:2:base` }], [9, { held: 'a_sword:5:evolved,a_bow:5:evolved' }]);
-    expect(findMoment('firstWeaponEvolves', trace, { clipSteps: 4 })).toEqual({ step: 3, lengthSteps: 13, words: 'a_bow from the step the knight first holds it (step 3, rank 1) to its evolved form (step 12) and on to step 16' });
-    // The ride's end stops the clip.
-    expect(findMoment('firstWeaponEvolves', trace, { clipSteps: 100 })).toMatchObject({ step: 3, lengthSteps: 23 });
+    const turn = trace.findIndex((t) => String(t.held).includes('a_bow:5:evolved'));
+    const held = trace.findIndex((t) => String(t.held).includes('a_bow'));
+    const found = findMoment('firstWeaponEvolves', trace, { clipSteps: 4 }) as { step: number, lengthSteps?: number, words: string };
+    // No length of its own: the clip is as long as the unit's clip, and the turn lies in its middle.
+    expect(found.lengthSteps).toBeUndefined();
+    expect(found.step).toBeLessThanOrEqual(trace[turn].step);
+    expect(trace[turn].step - found.step).toBe(Math.floor((4 - 1) / 2));
+    expect(found.words).toBe(`a_bow turns to its evolved form at step ${trace[turn].step}, in the middle of the clip (the knight first holds it at step ${trace[held].step}, rank 1)`);
+    // A clip longer than the ride before the turn begins at the ride's start, with no length of its own either.
+    expect(findMoment('firstWeaponEvolves', trace, { clipSteps: 100 })).toEqual({ step: 0, words: found.words });
   });
 
   it('asks for the clip\'s length, and says so when no weapon evolves', () => {

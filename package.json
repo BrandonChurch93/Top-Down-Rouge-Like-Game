@@ -48,6 +48,7 @@
     "skips": "node tools/skips.mjs",
     "parts": "node pipeline/parts.mjs",
     "walk": "node tools/walk.mjs",
+    "page-opens": "node tools/page-opens.mjs",
     "view": "node tools/view.mjs"
   },
   "dependencies": {
