@@ -3,7 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { SOUND_KEY_ANY, SOUND_KEY_JOIN, catalogue, soundCues, soundCueIsLoose, soundEnds, soundTrigger, soundTriggerLines, soundTriggers } from '../../src/data/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, catalogue, cueNumberHas, soundCues, soundCueIsLoose, soundEnds, soundTrigger, soundTriggerLines, soundTriggers } from '../../src/data/index';
+import type { CueNumberCue } from '../../src/data/index';
 import provenance from '../../src/data/provenance/sound-triggers.json';
 import views from '../../src/data/views.json';
 
@@ -367,9 +368,37 @@ describe('the sound triggers', () => {
     expect(lines.map((l) => l.trigger), id).toEqual(['bossBeat']);
     expect(lines[0]!.key, id).toBe([body!, id].join(SOUND_KEY_JOIN));
     expect(prov.cues[id]!.whereLines?.length, `${id}: its hand row`).toBe(1);
-    const stays = soundTriggerLines(bound);
-    expect(stays.map((l) => l.trigger), bound).toEqual(['attackBeat']);
+    const stays = soundTriggerLines(bound).filter((l) => l.trigger === 'attackBeat');
+    expect(stays.length, `${bound}: one beat of the card`).toBe(1);
     expect(stays[0]!.key, bound).toBe([body!, 'Pounce Chain', 'strike'].join(SOUND_KEY_JOIN));
+  }, READS_MADE_DATA_MS);
+
+  // The bound of a giant's Pounce Chain, heard also as the giant comes in. The plan's map of the shared entry sound
+  // gives the bound a key of the giant's own entry ("<card> with <sound> at entry key <n>", the keeper's row O3296),
+  // and the frame says, for a giant, each cue the data pairs with a moment told by the cue on the first tick of that
+  // key (the bosses' builder, Dec 12, 2026, 2:07 AM MT; the core math's builder's red test of Land 7,
+  // tests/lands/la7/entry-key-sounds.test.ts; the keeper's row O3318). So the bound holds two lines for the one
+  // body: the beat of its card, which stays, and a moment told by the cue. The cue, its attack and its beat are
+  // named here by the keeper's row; the body is read from the cue's own name and the catalogue.
+  const ALSO_AT_ITS_ENTRY_KEY: readonly { row: string; id: string; attack: string; beat: string }[] = [{ row: 'O3318', id: 'B345', attack: 'Pounce Chain', beat: 'strike' }];
+  it.each(ALSO_AT_ITS_ENTRY_KEY)('asks the cue $id at the $beat of $attack and also at a moment told by the cue, for the one body, where the plan gives it an entry key (row $row)', ({ id, attack, beat }) => {
+    const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
+    expect(cueNumberHas(id as CueNumberCue, 'entryKey'), `${id}: an entry key in the view of the cues' numbers`).toBe(true);
+    const own = /^(.+?) \((LA\d+)\): /.exec(cue[id]!.name);
+    expect(own, `${id}: the body of the cue's name`).not.toBeNull();
+    const ids = new Map<string, string>();
+    for (const [group, of] of Object.entries(catalogue)) {
+      const land = /^Bestiary \/ LA(\d+):/.exec(group);
+      if (land) for (const body of of.order) ids.set(`LA${land[1]!}|${of.items[body]!['Shown name']!.raw}`, body);
+    }
+    const body = ids.get(`${own![2]!}|${own![1]!}`);
+    expect(body, `${id}: ${own![1]!} in the catalogue`).toBeDefined();
+    const lines = soundTriggerLines(id);
+    expect(lines.map((l) => `${l.trigger} ${l.key}`), id).toEqual([
+      `attackBeat ${[body!, attack, beat].join(SOUND_KEY_JOIN)}`,
+      `bossBeat ${[body!, id].join(SOUND_KEY_JOIN)}`,
+    ]);
+    expect(prov.cues[id]!.whereLines?.length, `${id}: its two hand rows`).toBe(2);
   }, READS_MADE_DATA_MS);
 
   // The shared sound of a boss or giant that comes in through its land's ring wall. The plan gives it to "a body
