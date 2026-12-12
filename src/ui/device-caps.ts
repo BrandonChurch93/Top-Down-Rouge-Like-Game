@@ -33,11 +33,15 @@
 //     Confirm's lines); else its own name (`cap previous tab` is the row previous_tab); else its button's name
 //     (`tool reroll` is the row reroll); else, on a card, its number (`key cap 2` is the second quick pick).
 //     A cap that says none of these keeps the letters of its file.
+//     The two caps of the turn (`turn cap ...`, named by the letters their file was laid with) say the turn
+//     by where they stand: the one to the left the turn to the left, the other the turn to the right
+//     (`TURN_ROWS`; l.264, l.265). To undo: the three lines of `lettersOf` that read `TURN`.
 //  3. A row that holds two keys shows the first (a cap is one key's room). A row that holds none shows no cap.
 //  4. A cap keeps the part and the box its file gives it; only where another cap of the same moment bears the
 //     very letters asked (a row the player set on another button of the same family) it takes that cap's part
 //     and width, its far edge kept. Letters no composed cap bears stand on the cap as laid: whether they fit
 //     is OWED to a fit test of every button a slot may take (the Remap list's own pick, remap_keys.ts l.223).
+import type { TextKey } from '../data/index';
 import { each } from './bind';
 import type { BindContext } from './bind';
 import { KEY_CAPS } from './cap-lines';
@@ -69,6 +73,11 @@ const REMAP = 'menu.remap.';
 const CAP = 'cap ';
 const TOOL = 'tool ';
 const CARD_CAP = /^key cap (\d+)$/;
+const TURN = 'turn cap ';
+/** The lines of the Remap list that name the two ways of the turn, the left one first: text keys the data holds. */
+const TURN_LINES: readonly TextKey[] = ['menu.remap.turn_plinth_left', 'menu.remap.turn_plinth_right'];
+/** The rows the two caps of the turn say (pick 2), the left one first: the app's two ways of the turn (src/app/inputs/keyboard.ts `TURN_WAYS`; held by tests/ui/root-caps.test.ts). */
+export const TURN_ROWS: readonly string[] = TURN_LINES.map((line) => line.slice(REMAP.length));
 const quick = (n: string): string => `quick_pick_${n}`;
 const X = 0, Y = 1, W = 2, H = 3, HALF = 2, NONE = 0;
 
@@ -90,6 +99,10 @@ function lettersOf(cap: LayoutElement, holder: LayoutElement, next: LayoutElemen
     if (fixed !== undefined) return said[fixed] ?? undefined;
   }
   if (cap.name.startsWith(CAP)) { const own = row(cap.name.slice(CAP.length).split(' ').join('_')); if (own !== undefined) return own; }
+  if (cap.name.startsWith(TURN)) {
+    const pair = (holder.children ?? []).filter((kid) => isCap(kid) && kid.name.startsWith(TURN) && kid.box !== undefined).sort((a, b) => a.box![X]! - b.box![X]!);
+    if (pair.length === TURN_ROWS.length && pair.includes(cap)) return row(TURN_ROWS[pair.indexOf(cap)]!);
+  }
   if (holder.name.startsWith(TOOL)) { const tool = row(holder.name.slice(TOOL.length)); if (tool !== undefined) return tool; }
   const card = CARD_CAP.exec(cap.name)?.[1];
   return card === undefined ? undefined : row(quick(card));
@@ -195,9 +208,16 @@ export function screenElements(file: LayoutFile, ctx: Pick<BindContext, 'ui' | '
  * device is carried (`screenElements` binds that moment whole where it is), and there the screen stands as
  * before the device was read; a binder that names a moment of its own to take the device's caps from (the
  * hand, the Settings: `bindDeviceCaps`) has done so before this line.
+ * THE FILE'S OWN LEVEL IS A HOLDER TOO (tests/ui/root-caps.test.ts): the composed files lay the two caps of
+ * the tabs beside the tabs and the two caps of the turn beside the plinth, children of no element. They are
+ * handed as the children of a holder with no name, no box and no room of its own, the caps of the other
+ * device left out of it (the pick above).
  */
 export function bindScreenCaps(elements: LayoutElement[], ctx: Pick<BindContext, 'ui'>): void {
   const said = capsSaid(ctx.ui);
   if (said === null) return;
-  deviceCaps(capHolders(elements).filter((holder) => (holder.children ?? []).some((kid) => isCap(kid) && of(kid, said.by))), said);
+  const mine = (kid: LayoutElement): boolean => isCap(kid) && of(kid, said.by);
+  const holders = capHolders(elements).filter((holder) => (holder.children ?? []).some(mine));
+  if (elements.some(mine)) holders.push({ name: '', children: elements.filter((el) => !isCap(el) || mine(el)) });
+  deviceCaps(holders, said);
 }
