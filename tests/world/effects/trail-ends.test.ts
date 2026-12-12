@@ -288,8 +288,8 @@ describe('the notch of a turn is filled', () => {
       if ([lo, lo / 2, 0, hi / 2, hi].some((v) => inOther(...place(u, v), 0))) clear = u;
     }
     const out: [number, number][] = [];
-    for (let i = 0; i < 24; i++) for (let j = -4; j <= 4; j++) {
-      const [x, y] = place((clear * (i + 0.5)) / 24, 0.15 * half * j + half / 37);
+    for (let i = 0; i < 36; i++) for (let j = -4; j <= 4; j++) {
+      const [x, y] = place((clear * (i + 0.5)) / 36, 0.15 * half * j + half / 37);
       if (!inOther(x, y, W / 16)) out.push([x, y]);
     }
     return out;
@@ -310,6 +310,23 @@ describe('the notch of a turn is filled', () => {
       }
     });
   }
+  // A wedge's slant is cut to lie on its mirrored self: it falls to nothing over a few px to EITHER side of its line
+  // (cut_ends.py, FAN_FADE), so against any other piece it lies over that piece and the two pass the cap there. TRIED
+  // (Dec 12, 2026) and left: one wedge drawn as wide as the head, its slant on the corner's triangle; MEASURED by the
+  // rides below, 0.3738 drawn at a turn of 135 degrees where the cap is 0.35.
+  it('of a turn over a right angle every wedge is laid with its mirrored fellow, at the same point, as large and as wide', () => {
+    for (const deg of [94.9, 110, 120, 130, 138.3, 150]) for (const side of [1, -1] as const) for (const list of [bentBy(deg, side), [...bentBy(deg, side)].reverse()]) {
+      const fans = picture(cured, list).filter((p) => p.frame.startsWith(`${TRAIL_PART}/fan-`) && !p.add);
+      const sets = new Map<string, number[]>();
+      for (const p of fans) {
+        const key = [p.frame, p.x.toFixed(9), p.y.toFixed(9), Math.abs(p.sx).toFixed(9), p.sy.toFixed(9)].join(' ');
+        sets.set(key, [...(sets.get(key) ?? []), Math.sign(p.sx)]);
+      }
+      // more wedges than the outer wedge alone lays: the head's
+      expect(sets.size, `${deg} ${side}`).toBeGreaterThan(1);
+      for (const [key, signs] of sets) expect(signs.reduce((a, b) => a + b, 0), `${deg} ${side}: ${key}`).toBe(0);
+    }
+  });
   it('a turn of exactly a right angle is laid as it was: no piece of the turn over a right angle', () => {
     const laid = picture(cured, bent(90));
     expect(laid.filter((p) => p.frame.startsWith(`${TRAIL_PART}/tri-`)).length).toBe(0);
@@ -412,6 +429,9 @@ describe('the ends and the turns hold the cap', () => {
   const rides: [string, readonly number[]][] = [
     ['straight', [0, 0]], ['a slow curve', [10, 10, 10]], ['45 and back', [45, -45]], ['two right angles', [90, 90]], ['a square, back onto itself', [90, 90, 90, 90]],
     ['135', [135]], ['about turn', [180]], ['a zigzag', [60, -120, 120, -60]], ['a tight ring', [72, 72, 72, 72, 72, 72]],
+    // the turns over a right angle (the keeper's row O2740): the stamp that turns doubles back under the other
+    ['just over a right angle', [94.9]], ['just over a right angle, to the left', [-94.9]], ['100 and back', [100, -100]], ['115 to the left and 125 back', [-115, 125]],
+    ['150 and back', [150, -150]], ['three of 140', [140, 140, 140]], ['a hairpin', [160]],
     // the shallow turns, laid of the narrow pieces (the fourth cut)
     ['a shallow weave', [14, -14, 8, -20]], ['a curve that tightens', [6, 12, 18, 24, 30]], ['a wide ring', [22, 22, 22, 22, 22, 22, 22, 22]], ['a weave of thirteen', [13, -13, 13]],
   ];

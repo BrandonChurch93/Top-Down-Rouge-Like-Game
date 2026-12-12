@@ -320,6 +320,32 @@ interface Mine {
  * THE SHALLOW TURN: its three pieces are slivers, and a whole square, triangle or wedge drawn as short as a
  * sliver shows the fire's cracks as fine hatching (seen on the game's own page at a turn of 14 degrees). So
  * each piece is laid of the frame, whole or narrow, that is nearest its own shape there (`nearest`).
+ * THE TURN OVER A RIGHT ANGLE (the keeper's row O2740; MEASURED on the game's own page, where a steer of 90
+ * degrees draws a joint of 94.9, the trail being laid behind the rider's middle: the trail was broken there).
+ * This stamp doubles back under the other: its seam lies inside the other's picture until the other's inner
+ * edge crosses it (`kAt` along its way), so the free half above finds its outer half free from there alone.
+ * Its outer half, from the joint to that crossing, is bare of the other but for the right triangle joint,
+ * the other's inner end corner, crossing. What is left is laid of three pieces more, each cut to the other's
+ * lines so that none shares a place with it, and no slant of a wedge against anything but its mirrored self
+ * (a wedge's slant falls to nothing to either side of its line, cut_ends.py: against another piece it would
+ * lie over it):
+ *   the head: from this stamp's end line on, wedges of the `fan` frame in pairs as the outer wedge is laid,
+ *     as far round as the line from the joint to where the other's inner edge leaves this stamp's outer edge;
+ *   the corner: between that line and the other's end line, a right triangle of the `tri` frame, its seam on
+ *     the other's end line from the joint to the other's inner end corner, its long side on that line;
+ *   the wedge where it comes out: round the crossing, from this stamp's own line across it back to the
+ *     other's inner edge, wedges in pairs again;
+ *   and the inner triangle is laid from the crossing in place of from the joint, to where the stamp is whole.
+ * A wedge fades from its point outward and a stamp from its seam outward: so a pair of the head or of the
+ * wedge where it comes out is drawn larger by as much as its middle leans from the line across the stamp,
+ * and its fire fades along its edges where the stamp's own would.
+ * NOT CLAIMED: a stamp too short to cross the other's inner edge within its own length (the crossing lies
+ * past its end: a hairpin, or a slow rider's short stamps) lays of the head what lies within its own length
+ * and nothing where it comes out; the far corners of the head and of the wedge where it comes out, on this
+ * stamp's outer edge where its fire is faint, are left bare (a pair is a kite, not the triangle it lies in);
+ * the corner's triangle is whole along the other's end line, where the stamp's own fire has begun to fade
+ * for a turn over about 130 degrees; a pair drawn larger is drawn over its own px, by a half more at a turn
+ * of 150 degrees.
  * `end`: +1 at this stamp's start, -1 at its end. `other`: the end it joins. Returns the lengths the triangle
  * and the wedges fill, for the picture's own count: they are added to it when the turn is done, so that no
  * piece of this turn takes a neighbour of the same turn for a length under it.
@@ -359,17 +385,31 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
   // the inner triangle: the other stamp's inner end corner lies `u` along this stamp's way and `v` across it
   const otherEnd = other.ox * other.dx + other.oy * other.dy > 0 ? 1 : -1;
   const hOther = s * otherEnd > 0 ? other.hi : -other.lo;
+  // over a right angle (`back`): the other stamp's inner edge crosses this stamp's seam so far from the joint
+  const back = cos < -SLACK && sin > SLACK;
+  const kAt = back ? hOther / sin : 0;
+  // the triangle: from `at` along this stamp's way, `u` long and `v` high at its far end
+  let inside: { at: number; u: number; v: number } | null = null;
   if (cos > SLACK && sin > SLACK && hIn > SLACK) {
     let v = Math.min(hOther * cos, hIn), u = (v * sin) / cos;
     if (u > me.way) { v *= me.way / u; u = me.way; }
-    const poly: [number, number][] = [[jx, jy], [jx + ox * u, jy + oy * u], [jx + ox * u + inX * v, jy + oy * u + inY * v]];
+    inside = { at: 0, u, v };
+  } else if (back && hIn > SLACK && kAt < me.way) {
+    // from the crossing to where the stamp is clear of the other across its whole inner half: the other's inner edge is its long side
+    let v = hIn, u = (v * -cos) / sin;
+    if (kAt + u > me.way) { v *= (me.way - kAt) / u; u = me.way - kAt; }
+    inside = { at: kAt, u, v };
+  }
+  if (inside) {
+    const { u, v } = inside, tx = jx + ox * inside.at, ty = jy + oy * inside.at;
+    const poly: [number, number][] = [[tx, ty], [tx + ox * u, ty + oy * u], [tx + ox * u + inX * v, ty + oy * u + inY * v]];
     const alpha = Math.max(0, me.alpha - underOf(laid, poly));
     if (alpha > SLACK && u > SLACK && v > SLACK) {
       // the triangle is half of the strip it is cut of (the square its `side` frame is, or the thin strip): as long
       // as that strip is and as high as the square, it is drawn `u` long and `v` high
       const piece = nearest(inner.tris, (p) => u / (p.longL * me.scale)), tri = piece.f;
-      layTrail(sink, piece.name, jx, jy, end * u * (tri.wL / piece.longL), v * (tri.hL / inner.square), me.rot, alpha, tri.ax, tri.ay);
-      out.push({ cx: jx + (ox * u + inX * v) / 2, cy: jy + (oy * u + inY * v) / 2, dx: ox, dy: oy, halfLong: u / 2, halfHigh: v / 2, alpha });
+      layTrail(sink, piece.name, tx, ty, end * u * (tri.wL / piece.longL), v * (tri.hL / inner.square), me.rot, alpha, tri.ax, tri.ay);
+      out.push({ cx: tx + (ox * u + inX * v) / 2, cy: ty + (oy * u + inY * v) / 2, dx: ox, dy: oy, halfLong: u / 2, halfHigh: v / 2, alpha });
     }
   }
 
@@ -380,25 +420,76 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
   const reach = outer.square * me.scale;
   if (reach > SLACK && hOut > SLACK) {
     const cut = TRAIL_ENDS.fanDeg * DEG;
-    const n = 2 * Math.max(1, Math.ceil(theta / (2 * cut) - SLACK));
-    const each = theta / n;
-    const wedge = nearest(outer.fans, (p) => Math.tan(each) / p.tan), fan = wedge.f, wide = Math.tan(each) / wedge.tan;
+    /**
+     * One right triangle of the `fan` frame: its point at (ax, ay), its edge from there `far` long the way `edge`
+     * (an angle), then `across` a quarter turn from the edge the way it `opens` (-s: the way the wedge is swept;
+     * s: against it). Laid at what the lengths under it leave of `own`.
+     */
+    const wedgeAt = (ax: number, ay: number, edge: number, opens: number, far: number, across: number, own: number): void => {
+      if (!(far > SLACK && across > SLACK)) return;
+      const tan = across / far;
+      const wedge = nearest(outer.fans, (p) => tan / p.tan), fan = wedge.f, wide = tan / wedge.tan;
+      const ex = Math.cos(edge), ey = Math.sin(edge);
+      const px = -ey * opens, py = ex * opens;
+      const poly: [number, number][] = [[ax, ay], [ax + ex * far, ay + ey * far], [ax + ex * far + px * across, ay + ey * far + py * across]];
+      const alpha = Math.max(0, own - underOf(laid, poly));
+      if (!(alpha > SLACK)) return;
+      // the frame's point is on its foot (`a`, the upper half: its edge runs up the frame) or on its head (`b`: down)
+      layTrail(sink, wedge.name, ax, ay, (innerB ? opens : -opens) * fan.wL * me.scale * wide * (far / reach), fan.hL * me.scale * (far / reach), edge + (innerB ? Math.PI / 2 : -Math.PI / 2), alpha, fan.ax, fan.ay);
+      out.push({ cx: ax + (ex * far + px * across) / 2, cy: ay + (ey * far + py * across) / 2, dx: ex, dy: ey, halfLong: far / 2, halfHigh: across / 2, alpha });
+    };
+    /**
+     * Wedges in pairs round a point, from the angle `from` on for `turn`, the way `dir`: each second one mirrored,
+     * a slant on its mirrored self, an edge on a stamp's line or on the next pair's edge.
+     * `lean`: the sweep starts on the line across this stamp, and each pair is drawn larger by as much as its
+     * middle leans from that line (1 / cos), so that it fades as the stamp does; without it every wedge reaches
+     * as far as the outer half's square is high.
+     */
+    const sweep = (ax: number, ay: number, from: number, turn: number, dir: number, own: number, lean: boolean): void => {
+      if (!(turn > SLACK)) return;
+      // as many pairs as keep every wedge no wider than it is cut; of a leaning sweep the nearest count of pairs, a wedge
+      // then up to a half wider than it is cut: fewer points, and a wedge's point is left bare (cut_ends.py, FAN_TIP)
+      const n = 2 * Math.max(1, lean ? Math.round(turn / (2 * cut)) : Math.ceil(turn / (2 * cut) - SLACK));
+      const each = turn / n;
+      for (let i = 0; i < n; i++) {
+        // its edge is its first side (an even one) or its last, and it opens from its edge the way the wedge is swept or against it
+        const even = i % 2 === 0;
+        const far = lean ? reach / Math.cos((even ? i + 1 : i) * each) : reach;
+        wedgeAt(ax, ay, from + dir * (even ? i : i + 1) * each, even ? dir : -dir, far, far * Math.tan(each), own);
+      }
+    };
     const first = Math.atan2(-s * other.ox, s * other.oy);
     // never brighter than either of the two stamps it lies between (a PICK: the weaker of the two)
     const own = Math.min(me.alpha, other.alpha);
-    for (let i = 0; i < n; i++) {
-      // its edge is its first side (an even one) or its last, and it opens from its edge the way the wedge is swept (-s) or against it
-      const even = i % 2 === 0;
-      const edge = first - s * (even ? i : i + 1) * each, opens = even ? -s : s;
-      const ex = Math.cos(edge), ey = Math.sin(edge);
-      // across, at the edge's far end: a quarter turn from the edge the way it opens
-      const px = -ey * opens, py = ex * opens, across = reach * Math.tan(each);
-      const poly: [number, number][] = [[jx, jy], [jx + ex * reach, jy + ey * reach], [jx + ex * reach + px * across, jy + ey * reach + py * across]];
-      const alpha = Math.max(0, own - underOf(laid, poly));
-      if (!(alpha > SLACK)) continue;
-      // the frame's point is on its foot (`a`, the upper half: its edge runs up the frame) or on its head (`b`: down)
-      layTrail(sink, wedge.name, jx, jy, (innerB ? opens : -opens) * fan.wL * me.scale * wide, fan.hL * me.scale, edge + (innerB ? Math.PI / 2 : -Math.PI / 2), alpha, fan.ax, fan.ay);
-      out.push({ cx: jx + (ex * reach + px * across) / 2, cy: jy + (ey * reach + py * across) / 2, dx: ex, dy: ey, halfLong: reach / 2, halfHigh: across / 2, alpha });
+    sweep(jx, jy, first, theta, -s, own, false);
+    if (back) {
+      // where the other's inner edge leaves this stamp's outer edge, along this stamp's way from the joint (behind the
+      // joint: it does not)
+      const leaves = (hOther + reach * cos) / sin;
+      // from the other's inner end corner its inner edge, drawn on past its end, reaches this stamp's outer edge after
+      // `cornerTo` (not at all: the corner lies outside this stamp's outer half)
+      const cornerTo = (reach + hOther * cos) / sin, cornerIn = cornerTo > SLACK;
+      // the corner's triangle: its seam the other's end line, joint to corner; its far side on the other's inner edge
+      // drawn on, as far as this stamp's outer edge, or as far as this stamp's end line where that comes first
+      const triHigh = !cornerIn ? 0 : leaves > SLACK ? cornerTo : (hOther * sin) / -cos;
+      if (triHigh > SLACK && hOther * sin <= me.way) {
+        const lineAt = first - s * Math.PI, ex = Math.cos(lineAt), ey = Math.sin(lineAt);
+        const poly: [number, number][] = [[jx, jy], [jx + ex * hOther, jy + ey * hOther], [jx + ex * hOther - ey * s * triHigh, jy + ey * hOther + ex * s * triHigh]];
+        const alpha = Math.max(0, own - underOf(laid, poly));
+        if (alpha > SLACK) {
+          // the whole triangle of this stamp's outer half; its far side lies to the left of its seam or to the right: mirrored or not
+          const piece = outer.tris[0]!, tri = piece.f, mirrored = (innerB ? -s : s) < 0;
+          layTrail(sink, piece.name, jx, jy, (mirrored ? -hOther : hOther) * (tri.wL / piece.longL), triHigh * (tri.hL / outer.square), lineAt + (mirrored ? Math.PI : 0), alpha, tri.ax, tri.ay);
+          out.push({ cx: jx + (ex * hOther - ey * s * triHigh) / 2, cy: jy + (ey * hOther + ex * s * triHigh) / 2, dx: ex, dy: ey, halfLong: hOther / 2, halfHigh: triHigh / 2, alpha });
+        }
+      }
+      // the head: from this stamp's end line round to the triangle's long side; with no triangle (the corner outside)
+      // round to the other's end line itself
+      const head = !(leaves > SLACK) ? 0 : cornerIn ? leaves : (reach * sin) / -cos;
+      if (head > SLACK && head <= me.way) sweep(jx, jy, first - s * theta, Math.atan2(head, reach), -s, own, true);
+      // where it comes out: round the crossing, from this stamp's own line across it back to the other's inner edge (to
+      // this stamp's end line where the other's inner edge leaves it behind the joint)
+      if (kAt <= me.way) sweep(jx + ox * kAt, jy + oy * kAt, first - s * theta, Math.atan2(leaves > SLACK ? kAt - leaves : kAt, reach), s, me.alpha, true);
     }
   }
   return out;
