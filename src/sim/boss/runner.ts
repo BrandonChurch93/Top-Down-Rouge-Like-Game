@@ -17,7 +17,11 @@
 // Named by the data since DV47 (main 739c642a): what the stronger form's cart spills as it thumps down, land
 // by land (the view `runnerStrongerSpill`; `runnerKit`, the cart).
 // Named by the data for every land (src/data/settings.json on main 739c642a holds the eight): the time out of
-// reach, `<runner>.unreachable_max_s`, read by the Runner's word of the view `runnerLand` (`runnerKit`).
+// reach, `<runner>.unreachable_max_s`, under the Runner's word of the view `runnerLand`. It is the card's
+// statement (l.542 "Every Runner card states the longest time it can be out of reach in one go") and no
+// number of this role: the clock stands on every tick the body is no target, however long (LR63), and the
+// plan writes no cap on the standing bar, so the kit carries none (the keeper's row O1553). That no Runner
+// breaks its card's statement is held on the real loop (tests/sim/boss/runner-out-of-reach-lands-ride.test.ts).
 // The names once asked for here are all held; nothing of this role waits for a name.
 //
 // ON CONTRACT 3:
@@ -60,8 +64,7 @@
 // - The weapon point of the body card (l.153): the data names none; the knives leave the edge of its body
 //   (`startFlick`) and the cart is hitched at its back edge (`startCart`).
 import { TAU } from '../../core/math';
-import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, runnerLand, runnerStrongerSpill } from '../../data/index';
-import type { SettingName } from '../../data/index';
+import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, runnerStrongerSpill } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
@@ -126,14 +129,6 @@ export interface RunnerKit extends RoleKit {
   burstS: number;
   /** The live seconds of the fight after which it leaves (l.542). */
   escapeS: number;
-  /**
-   * The longest it can be out of reach in one go; nothing when it is always hittable (LR63): the land's own
-   * `<runner>.unreachable_max_s`, where `<runner>` is the word the data's view runnerLand gives for the
-   * land's Runner. Every land has one: the two cards that write no name of it in their own words
-   * (boss-cards/LA2-blackwood-weald.md l.172 and boss-cards/LA3-blighted-mire.md l.173, "unreachable time is
-   * zero (LR63)") are named by the data all the same (`hart.unreachable_max_s`, `smuggler.unreachable_max_s`).
-   */
-  unreachableMaxS: number;
   helperCap: number;
   helper: string;
   /** The live seconds of the fight at which the helpers are let loose. */
@@ -410,7 +405,6 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
     burstEveryS: data.number('runner.burst_every_s'),
     burstS: data.number('runner.burst_s'),
     escapeS: data.number('runner.escape_s'),
-    unreachableMaxS: data.number(`${runnerLand(`LA${land}`).runner}.unreachable_max_s` as SettingName),
     helperCap: bossHelperCap('Runner'),
     helper: HELPER,
     helpersAtS: data.number('runner.helpers_at_s'),

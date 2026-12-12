@@ -447,10 +447,11 @@ describe('a land\'s Runner out of reach and its spilled gold on the real loop (t
         expect(name.startsWith(`${word}.`), `${line.cited}: ${name}`).toBe(true);
       }
       // The line names what the stronger form spills, the data's view of it; and its most out of reach is
-      // the role's own reading of this land.
+      // the data's own number of this land, the same in the view (the kit carries none: the keeper's row
+      // O1553; runner.test.ts, "the Runner's time out of reach").
       expect(line.names, line.cited).toContain(line.thump);
       expect(line.names, line.cited).toContain(`${word}.unreachable_max_s`);
-      expect(runnerKit(data, line.land).unreachableMaxS, line.cited).toBe(numberOf(`${word}.unreachable_max_s`));
+      expect(runnerLand(`LA${line.land}`).unreachable_max_s, line.cited).toBe(numberOf(`${word}.unreachable_max_s`));
       if (line.most === null) expect(numberOf(`${word}.unreachable_max_s`), line.cited).toBe(0);
       else expect(line.most, line.cited).toBe(`${word}.unreachable_max_s`);
       // "15 gold before the land factor; pickups ...: coin 1, pouch 10".
