@@ -14432,13 +14432,13 @@
       },
       "on": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the number of the plan's words named flashes_max_per_s: the plan's words \"avoid ><n> flashes/s over\" (pipeline/views.where.tsv line 130)",
+        "how": "the number of the plan's words named flashes_max_per_s: the plan's words \"avoid ><n> flashes/s over\" (pipeline/views.where.tsv line 131)",
         "line": 353,
         "prose": "flashes_max_per_s"
       },
       "reduced": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the number of the plan's words named flash_vignette_pulse_max_per_s: the plan's words \"boss warning edge vignette pulse (up to <n>/s)\" (pipeline/views.where.tsv line 67)",
+        "how": "the number of the plan's words named flash_vignette_pulse_max_per_s: the plan's words \"boss warning edge vignette pulse (up to <n>/s)\" (pipeline/views.where.tsv line 68)",
         "line": 96,
         "prose": "flash_vignette_pulse_max_per_s"
       }
@@ -18847,155 +18847,167 @@
     "values": {
       "CaptainBraceKnockback": {
         "file": "game-plan/ENEMIES-elites.md",
-        "how": "the plan's words \"`CaptainBraceKnockback` (<n>x push cap on linked regulars while linked\" (pipeline/views.where.tsv line 115)",
+        "how": "the plan's words \"`CaptainBraceKnockback` (<n>x push cap on linked regulars while linked\" (pipeline/views.where.tsv line 116)",
         "line": 45,
         "words": "`CaptainBraceKnockback` (0.50x push cap on linked regulars while linked"
       },
       "CaptainRallyTargets": {
         "file": "game-plan/ENEMIES-elites.md",
-        "how": "the plan's words \"Selects up to `CaptainRallyTargets` <n> nearest walking regulars\" (pipeline/views.where.tsv line 17)",
+        "how": "the plan's words \"Selects up to `CaptainRallyTargets` <n> nearest walking regulars\" (pipeline/views.where.tsv line 18)",
         "line": 42,
         "words": "Selects up to `CaptainRallyTargets` 6 nearest walking regulars"
       },
       "GlamourAppear": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"A thin teal-white outline threads in over `GlamourAppear` <n> s, then matches the carrier's approach gait\" (pipeline/views.where.tsv line 145)",
+        "how": "the plan's words \"A thin teal-white outline threads in over `GlamourAppear` <n> s, then matches the carrier's approach gait\" (pipeline/views.where.tsv line 146)",
         "line": 595,
         "words": "A thin teal-white outline threads in over `GlamourAppear` 0.25 s, then matches the carrier's approach gait"
       },
       "GlamourClearance": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"twice the carrier's body radius plus `GlamourClearance` <n> L.\" (pipeline/views.where.tsv line 144)",
+        "how": "the plan's words \"twice the carrier's body radius plus `GlamourClearance` <n> L.\" (pipeline/views.where.tsv line 145)",
         "line": 594,
         "words": "twice the carrier's body radius plus `GlamourClearance` 0.10 L."
       },
       "GlamourDissolve": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"release its cap place immediately. For `GlamourDissolve` <n> s,\" (pipeline/views.where.tsv line 147)",
+        "how": "the plan's words \"release its cap place immediately. For `GlamourDissolve` <n> s,\" (pipeline/views.where.tsv line 148)",
         "line": 598,
         "words": "release its cap place immediately. For `GlamourDissolve` 0.20 s,"
       },
       "GlamourOffset": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"Offset is the greater of `GlamourOffset` <n> L or twice the carrier's body radius\" (pipeline/views.where.tsv line 143)",
+        "how": "the plan's words \"Offset is the greater of `GlamourOffset` <n> L or twice the carrier's body radius\" (pipeline/views.where.tsv line 144)",
         "line": 594,
         "words": "Offset is the greater of `GlamourOffset` 0.75 L or twice the carrier's body radius"
       },
       "GlamourStep": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"lock the copy's current ground point for a separate `GlamourStep` <n> s.\" (pipeline/views.where.tsv line 146)",
+        "how": "the plan's words \"lock the copy's current ground point for a separate `GlamourStep` <n> s.\" (pipeline/views.where.tsv line 147)",
         "line": 595,
         "words": "lock the copy's current ground point for a separate `GlamourStep` 0.22 s."
       },
       "GuardMultiplier": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"reduces eligible direct frontal damage to <w> (`GuardMultiplier`)\" (pipeline/views.where.tsv line 14)",
+        "how": "the plan's words \"reduces eligible direct frontal damage to <w> (`GuardMultiplier`)\" (pipeline/views.where.tsv line 15)",
         "line": 163,
         "words": "reduces eligible direct frontal damage to half (`GuardMultiplier`)"
       },
       "HeavyTellFloor": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"`HeavyTellFloor` is at least <n> s for this file's Heavy-class hazards\" (pipeline/views.where.tsv line 149)",
+        "how": "the plan's words \"`HeavyTellFloor` is at least <n> s for this file's Heavy-class hazards\" (pipeline/views.where.tsv line 150)",
         "line": 723,
         "words": "`HeavyTellFloor` is at least 0.80 s for this file's Heavy-class hazards"
       },
       "HitFlash_lasts_s": {
         "agreesWith": "HitFlash_s",
         "file": "game-plan/ENEMIES-animation.md",
-        "how": "the plan's words \"`HitFlash` lasts <n> s; no global freeze\" (pipeline/views.where.tsv line 65)",
+        "how": "the plan's words \"`HitFlash` lasts <n> s; no global freeze\" (pipeline/views.where.tsv line 66)",
         "line": 112,
         "words": "`HitFlash` lasts 0.05 s; no global freeze"
       },
       "HitFlash_s": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"enemies play <n> s `HitFlash` and recoil\" (pipeline/views.where.tsv line 64)",
+        "how": "the plan's words \"enemies play <n> s `HitFlash` and recoil\" (pipeline/views.where.tsv line 65)",
         "line": 97,
         "words": "enemies play 0.05 s `HitFlash` and recoil"
       },
       "LandRule.SiteRest": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"use `LandRule.SiteRest` <n> s from the end of the live phase before the same footprint may host another instance\" (pipeline/views.where.tsv line 118)",
+        "how": "the plan's words \"use `LandRule.SiteRest` <n> s from the end of the live phase before the same footprint may host another instance\" (pipeline/views.where.tsv line 119)",
         "line": 523,
         "words": "use `LandRule.SiteRest` 1.50 s from the end of the live phase before the same footprint may host another instance"
       },
       "StartGap": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"`StartGap` is <n> s between starts of different enemies in the same behaviour\" (pipeline/views.where.tsv line 113)",
+        "how": "the plan's words \"`StartGap` is <n> s between starts of different enemies in the same behaviour\" (pipeline/views.where.tsv line 114)",
         "line": 38,
         "words": "`StartGap` is 0.25 s between starts of different enemies in the same behaviour"
       },
       "TellFloor": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"`TellFloor` is at least <n> s regular and <n> s elite\" (pipeline/views.where.tsv line 148)",
+        "how": "the plan's words \"`TellFloor` is at least <n> s regular and <n> s elite\" (pipeline/views.where.tsv line 149)",
         "line": 723,
         "words": "`TellFloor` is at least 0.60 s regular and 0.70 s elite"
       },
       "WarningBudget": {
         "file": "game-plan/BALANCE.md",
-        "how": "the plan's words \"`WarningBudget` (<list> by land)\" (pipeline/views.where.tsv line 15)",
+        "how": "the plan's words \"`WarningBudget` (<list> by land)\" (pipeline/views.where.tsv line 16)",
         "line": 331,
         "words": "`WarningBudget` (2, 2, 2, 3, 3, 3, 3, 4 by land)"
       },
       "bell_chain_jump_gap_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "the plan's words \"<n> s for the Bell chain and Stormward bolts\" (pipeline/views.where.tsv line 25)",
+        "how": "the plan's words \"<n> s for the Bell chain and Stormward bolts\" (pipeline/views.where.tsv line 26)",
         "line": 102,
         "words": "0.08 s for the Bell chain and Stormward bolts"
       },
       "boss_arena_band_L": {
         "agreesWith": "boss_arena_band_wide_L",
         "file": "game-plan/BALANCE-feel.md",
-        "how": "the plan's words \"plus a `<n> L` outer stake/wall band on each side\" (pipeline/views.where.tsv line 53)",
+        "how": "the plan's words \"plus a `<n> L` outer stake/wall band on each side\" (pipeline/views.where.tsv line 54)",
         "line": 132,
         "words": "plus a `0.40 L` outer stake/wall band on each side"
       },
       "boss_arena_band_fades_s": {
         "file": "game-plan/ENEMIES-bosses.md",
-        "how": "the plan's words \"and the band fades in <n> s.\" (pipeline/views.where.tsv line 58)",
+        "how": "the plan's words \"and the band fades in <n> s.\" (pipeline/views.where.tsv line 59)",
         "line": 86,
         "words": "and the band fades in 0.8 s."
       },
       "boss_arena_band_wide_L": {
         "file": "game-plan/ENEMIES-bosses.md",
-        "how": "the plan's words \"a band <n> L wide with the dark border on both edges\" (pipeline/views.where.tsv line 52)",
+        "how": "the plan's words \"a band <n> L wide with the dark border on both edges\" (pipeline/views.where.tsv line 53)",
         "line": 83,
         "words": "a band 0.4 L wide with the dark border on both edges"
       },
       "boss_arena_outer_plus_L": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 2 of 2 of the plan's words \"(`outer = <n> * radius + <n> L`)\" (pipeline/views.where.tsv line 54)",
+        "how": "number 2 of 2 of the plan's words \"(`outer = <n> * radius + <n> L`)\" (pipeline/views.where.tsv line 55)",
         "line": 132,
         "words": "(`outer = 2 * radius + 0.80 L`)"
       },
       "boss_arena_outer_radius_times": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 1 of 2 of the plan's words \"(`outer = <n> * radius + <n> L`)\" (pipeline/views.where.tsv line 54)",
+        "how": "number 1 of 2 of the plan's words \"(`outer = <n> * radius + <n> L`)\" (pipeline/views.where.tsv line 55)",
         "line": 132,
         "words": "(`outer = 2 * radius + 0.80 L`)"
       },
       "boss_arena_wall_rises_s": {
         "file": "game-plan/ENEMIES-bosses.md",
-        "how": "the plan's words \"a low wall of the land's own material rises in <n> s at the end of the warning\" (pipeline/views.where.tsv line 57)",
+        "how": "the plan's words \"a low wall of the land's own material rises in <n> s at the end of the warning\" (pipeline/views.where.tsv line 58)",
         "line": 83,
         "words": "a low wall of the land's own material rises in 0.5 s at the end of the warning"
       },
       "boss_arena_warning_band_strength_share": {
         "file": "game-plan/ENEMIES-bosses.md",
-        "how": "the plan's words \"the band at a <w> of its strength\" (pipeline/views.where.tsv line 59)",
+        "how": "the plan's words \"the band at a <w> of its strength\" (pipeline/views.where.tsv line 60)",
         "line": 78,
         "words": "the band at a third of its strength"
       },
       "boss_entry_keys": {
         "file": "game-plan/LEAD-RULINGS.md",
-        "how": "the plan's words \"so a boss's <w> keys take\" (pipeline/views.where.tsv line 28)",
+        "how": "the plan's words \"so a boss's <w> keys take\" (pipeline/views.where.tsv line 29)",
         "line": 165,
         "words": "so a boss's four keys take"
       },
       "boss_entry_s": {
         "file": "game-plan/LEAD-RULINGS.md",
-        "how": "the plan's words \"keys take <n> s and a giant's\" (pipeline/views.where.tsv line 29)",
+        "how": "the plan's words \"keys take <n> s and a giant's\" (pipeline/views.where.tsv line 30)",
         "line": 165,
         "words": "keys take 1.0 s and a giant's"
+      },
+      "boss_warning_drum_first_at_s": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "how": "number 1 of 2 of the plan's words \"then two drum beats at <n> s and <n> s\" (pipeline/views.where.tsv line 4)",
+        "line": 59,
+        "words": "then two drum beats at 1.0 s and 2.0 s"
+      },
+      "boss_warning_drum_second_at_s": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "how": "number 2 of 2 of the plan's words \"then two drum beats at <n> s and <n> s\" (pipeline/views.where.tsv line 4)",
+        "line": 59,
+        "words": "then two drum beats at 1.0 s and 2.0 s"
       },
       "boss_warning_field_clears_at_s": {
         "file": "game-plan/ENEMIES-bosses.md",
@@ -19005,37 +19017,37 @@
       },
       "breaker.quake.gap_turn_step_deg": {
         "file": "game-plan/ENEMIES-bosses.md",
-        "how": "the plan's words \"the gap turns toward the rider in <n> degree steps until it is in reach\" (pipeline/views.where.tsv line 38)",
+        "how": "the plan's words \"the gap turns toward the rider in <n> degree steps until it is in reach\" (pipeline/views.where.tsv line 39)",
         "line": 280,
         "words": "the gap turns toward the rider in 15 degree steps until it is in reach"
       },
       "camera_ring_centre_weight": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 1 of 2 of the plan's words \"knight position, `<n>` ring centre, never letting the knight get closer than `<n> L` to the edge\" (pipeline/views.where.tsv line 56)",
+        "how": "number 1 of 2 of the plan's words \"knight position, `<n>` ring centre, never letting the knight get closer than `<n> L` to the edge\" (pipeline/views.where.tsv line 57)",
         "line": 176,
         "words": "knight position, `0.35` ring centre, never letting the knight get closer than `3.0 L` to the edge"
       },
       "camera_ring_knight_min_edge_L": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 2 of 2 of the plan's words \"knight position, `<n>` ring centre, never letting the knight get closer than `<n> L` to the edge\" (pipeline/views.where.tsv line 56)",
+        "how": "number 2 of 2 of the plan's words \"knight position, `<n>` ring centre, never letting the knight get closer than `<n> L` to the edge\" (pipeline/views.where.tsv line 57)",
         "line": 176,
         "words": "knight position, `0.35` ring centre, never letting the knight get closer than `3.0 L` to the edge"
       },
       "camera_shake_boss_slam_max_L": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 2 of 2 of the plan's words \"boss slams and crushes apply `<n> to <n> L`\" (pipeline/views.where.tsv line 62)",
+        "how": "number 2 of 2 of the plan's words \"boss slams and crushes apply `<n> to <n> L`\" (pipeline/views.where.tsv line 63)",
         "line": 177,
         "words": "boss slams and crushes apply `0.20 to 0.28 L`"
       },
       "camera_shake_boss_slam_min_L": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 1 of 2 of the plan's words \"boss slams and crushes apply `<n> to <n> L`\" (pipeline/views.where.tsv line 62)",
+        "how": "number 1 of 2 of the plan's words \"boss slams and crushes apply `<n> to <n> L`\" (pipeline/views.where.tsv line 63)",
         "line": 177,
         "words": "boss slams and crushes apply `0.20 to 0.28 L`"
       },
       "camera_shake_light_hit_max_L": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 2 of 2 of the plan's words \"Light weapon hits apply `<n> to <n> L`\" (pipeline/views.where.tsv line 60)",
+        "how": "number 2 of 2 of the plan's words \"Light weapon hits apply `<n> to <n> L`\" (pipeline/views.where.tsv line 61)",
         "line": 177,
         "overridden": {
           "date": "2026-12-02",
@@ -19049,7 +19061,7 @@
       },
       "camera_shake_light_hit_min_L": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 1 of 2 of the plan's words \"Light weapon hits apply `<n> to <n> L`\" (pipeline/views.where.tsv line 60)",
+        "how": "number 1 of 2 of the plan's words \"Light weapon hits apply `<n> to <n> L`\" (pipeline/views.where.tsv line 61)",
         "line": 177,
         "overridden": {
           "date": "2026-12-02",
@@ -19063,221 +19075,221 @@
       },
       "camera_shake_rider_hit_L": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "the plan's words \"rider hit applies `<n> L`\" (pipeline/views.where.tsv line 61)",
+        "how": "the plan's words \"rider hit applies `<n> L`\" (pipeline/views.where.tsv line 62)",
         "line": 177,
         "words": "rider hit applies `0.14 L`"
       },
       "camera_shake_trauma_max": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "the plan's words \"trauma clamped at `<n>` so stacked weapon procs never blur danger marks\" (pipeline/views.where.tsv line 63)",
+        "how": "the plan's words \"trauma clamped at `<n>` so stacked weapon procs never blur danger marks\" (pipeline/views.where.tsv line 64)",
         "line": 177,
         "words": "trauma clamped at `1.0` so stacked weapon procs never blur danger marks"
       },
       "cardinal_bastion_march_recovery_push_share_front": {
         "file": "game-plan/ENEMIES-elites.md",
-        "how": "number 1 of 2 of the plan's words \"<n>x guarded push front / <n>x elite recovery push rear per\" (pipeline/views.where.tsv line 89)",
+        "how": "number 1 of 2 of the plan's words \"<n>x guarded push front / <n>x elite recovery push rear per\" (pipeline/views.where.tsv line 90)",
         "line": 511,
         "words": "0.25x guarded push front / 0.50x elite recovery push rear per"
       },
       "cardinal_bastion_march_recovery_push_share_rear": {
         "file": "game-plan/ENEMIES-elites.md",
-        "how": "number 2 of 2 of the plan's words \"<n>x guarded push front / <n>x elite recovery push rear per\" (pipeline/views.where.tsv line 89)",
+        "how": "number 2 of 2 of the plan's words \"<n>x guarded push front / <n>x elite recovery push rear per\" (pipeline/views.where.tsv line 90)",
         "line": 511,
         "words": "0.25x guarded push front / 0.50x elite recovery push rear per"
       },
       "cone_arc_side_deg": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"spanning the card's angle less <n> degrees at each side\" (pipeline/views.where.tsv line 110)",
+        "how": "the plan's words \"spanning the card's angle less <n> degrees at each side\" (pipeline/views.where.tsv line 111)",
         "line": 135,
         "words": "spanning the card's angle less 1.5 degrees at each side"
       },
       "cone_front_from": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "number 1 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the distance from the apex\" (pipeline/views.where.tsv line 111)",
+        "how": "number 1 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the distance from the apex\" (pipeline/views.where.tsv line 112)",
         "line": 135,
         "words": "its radius is (0.25 + 0.46 x progress) / 0.71 of the distance from the apex"
       },
       "cone_front_of": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "number 3 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the distance from the apex\" (pipeline/views.where.tsv line 111)",
+        "how": "number 3 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the distance from the apex\" (pipeline/views.where.tsv line 112)",
         "line": 135,
         "words": "its radius is (0.25 + 0.46 x progress) / 0.71 of the distance from the apex"
       },
       "cone_front_run": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "number 2 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the distance from the apex\" (pipeline/views.where.tsv line 111)",
+        "how": "number 2 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the distance from the apex\" (pipeline/views.where.tsv line 112)",
         "line": 135,
         "words": "its radius is (0.25 + 0.46 x progress) / 0.71 of the distance from the apex"
       },
       "core_stroke_strength": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"are `Core stroke` at <n> strength\" (pipeline/views.where.tsv line 105)",
+        "how": "the plan's words \"are `Core stroke` at <n> strength\" (pipeline/views.where.tsv line 106)",
         "line": 137,
         "words": "are `Core stroke` at 0.82 strength"
       },
       "courtier_arch_exit_behind_L_at_the_check": {
         "agreesWith": "setting:courtier.arch_exit_behind_L",
         "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
-        "how": "the plan's words \"on his exact exit point <n> L behind her\" (pipeline/views.where.tsv line 122)",
+        "how": "the plan's words \"on his exact exit point <n> L behind her\" (pipeline/views.where.tsv line 123)",
         "line": 84,
         "words": "on his exact exit point 1.0 L behind her"
       },
       "courtier_arch_exit_behind_L_at_the_pass": {
         "agreesWith": "setting:courtier.arch_exit_behind_L",
         "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
-        "how": "the plan's words \"s later, <n> L behind her\" (pipeline/views.where.tsv line 121)",
+        "how": "the plan's words \"s later, <n> L behind her\" (pipeline/views.where.tsv line 122)",
         "line": 82,
         "words": "s later, 1.0 L behind her"
       },
       "courtier_arch_exit_behind_L_at_the_picture": {
         "agreesWith": "setting:courtier.arch_exit_behind_L",
         "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
-        "how": "the plan's words \"hoof-mark on the moss <n> L behind her\" (pipeline/views.where.tsv line 123)",
+        "how": "the plan's words \"hoof-mark on the moss <n> L behind her\" (pipeline/views.where.tsv line 124)",
         "line": 257,
         "words": "hoof-mark on the moss 1.0 L behind her"
       },
       "cut_in_range_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"- **When**: From <n> to <n> L, after approaching the assigned half\" (pipeline/views.where.tsv line 9)",
+        "how": "the plan's words \"- **When**: From <n> to <n> L, after approaching the assigned half\" (pipeline/views.where.tsv line 10)",
         "line": 129,
         "words": "- **When**: From 0.70 to 1.60 L, after approaching the assigned half"
       },
       "cut_ins_active_max": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"<w> active Cut-ins, <w> if this is the first lesson beat\" (pipeline/views.where.tsv line 10)",
+        "how": "the plan's words \"<w> active Cut-ins, <w> if this is the first lesson beat\" (pipeline/views.where.tsv line 11)",
         "line": 129,
         "words": "two active Cut-ins, one if this is the first lesson beat"
       },
       "danger_border_L": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "the plan's words \"| Danger mark dark outer border | <n> L (min\" (pipeline/views.where.tsv line 106)",
+        "how": "the plan's words \"| Danger mark dark outer border | <n> L (min\" (pipeline/views.where.tsv line 107)",
         "line": 160,
         "words": "| Danger mark dark outer border | 0.06 L (min"
       },
       "disk_front_from": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "number 1 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the painted radius\" (pipeline/views.where.tsv line 112)",
+        "how": "number 1 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the painted radius\" (pipeline/views.where.tsv line 113)",
         "line": 135,
         "words": "its radius is (0.17 + 1.10 x progress) / 1.35 of the painted radius"
       },
       "disk_front_of": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "number 3 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the painted radius\" (pipeline/views.where.tsv line 112)",
+        "how": "number 3 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the painted radius\" (pipeline/views.where.tsv line 113)",
         "line": 135,
         "words": "its radius is (0.17 + 1.10 x progress) / 1.35 of the painted radius"
       },
       "disk_front_run": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "number 2 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the painted radius\" (pipeline/views.where.tsv line 112)",
+        "how": "number 2 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the painted radius\" (pipeline/views.where.tsv line 113)",
         "line": 135,
         "words": "its radius is (0.17 + 1.10 x progress) / 1.35 of the painted radius"
       },
       "edge_marker_inset_below_top_hud_L": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 2 of 2 of the plan's words \"an inner rectangle inset `<n> L` from left, right, and bottom edges and `<n> L` below the bottom of the top HUD strip\" (pipeline/views.where.tsv line 55)",
+        "how": "number 2 of 2 of the plan's words \"an inner rectangle inset `<n> L` from left, right, and bottom edges and `<n> L` below the bottom of the top HUD strip\" (pipeline/views.where.tsv line 56)",
         "line": 405,
         "words": "an inner rectangle inset `0.50 L` from left, right, and bottom edges and `0.30 L` below the bottom of the top HUD strip"
       },
       "edge_marker_inset_sides_bottom_L": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 1 of 2 of the plan's words \"an inner rectangle inset `<n> L` from left, right, and bottom edges and `<n> L` below the bottom of the top HUD strip\" (pipeline/views.where.tsv line 55)",
+        "how": "number 1 of 2 of the plan's words \"an inner rectangle inset `<n> L` from left, right, and bottom edges and `<n> L` below the bottom of the top HUD strip\" (pipeline/views.where.tsv line 56)",
         "line": 405,
         "words": "an inner rectangle inset `0.50 L` from left, right, and bottom edges and `0.30 L` below the bottom of the top HUD strip"
       },
       "elite_due_in_fight_arrives_after_s": {
         "file": "game-plan/ENEMIES-bosses.md",
-        "how": "the plan's words \"the elite arrives <n> s after the waves resume. All five elites of a level stay scheduled.\" (pipeline/views.where.tsv line 85)",
+        "how": "the plan's words \"the elite arrives <n> s after the waves resume. All five elites of a level stay scheduled.\" (pipeline/views.where.tsv line 86)",
         "line": 71,
         "words": "the elite arrives 0.50 s after the waves resume. All five elites of a level stay scheduled."
       },
       "elite_due_in_fight_arrives_after_s_spine": {
         "agreesWith": "elite_due_in_fight_arrives_after_s",
         "file": "game-plan/ENEMIES-bosses.md",
-        "how": "the plan's words \"If play moves a time so that an elite falls due during a fight, the boss goes first and the elite arrives <n> s after the waves resume\" (pipeline/views.where.tsv line 86)",
+        "how": "the plan's words \"If play moves a time so that an elite falls due during a fight, the boss goes first and the elite arrives <n> s after the waves resume\" (pipeline/views.where.tsv line 87)",
         "line": 1172,
         "words": "If play moves a time so that an elite falls due during a fight, the boss goes first and the elite arrives 0.50 s after the waves resume"
       },
       "elite_return_wait_s": {
         "file": "game-plan/ENEMIES-bosses.md",
-        "how": "the plan's words \"and each waits <n> s before it may attack\" (pipeline/views.where.tsv line 84)",
+        "how": "the plan's words \"and each waits <n> s before it may attack\" (pipeline/views.where.tsv line 85)",
         "line": 71,
         "words": "and each waits 0.40 s before it may attack"
       },
       "f_unbroken_couched_lane_L": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 1 of 2 of the plan's words \"Couched lane <n> L, half damage past <n> L, pierce all.\" (pipeline/views.where.tsv line 47)",
+        "how": "number 1 of 2 of the plan's words \"Couched lane <n> L, half damage past <n> L, pierce all.\" (pipeline/views.where.tsv line 48)",
         "line": 1101,
         "words": "Couched lane 6.0 L, half damage past 4.5 L, pierce all."
       },
       "f_unbroken_far_past_L": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 2 of 2 of the plan's words \"Couched lane <n> L, half damage past <n> L, pierce all.\" (pipeline/views.where.tsv line 47)",
+        "how": "number 2 of 2 of the plan's words \"Couched lane <n> L, half damage past <n> L, pierce all.\" (pipeline/views.where.tsv line 48)",
         "line": 1101,
         "words": "Couched lane 6.0 L, half damage past 4.5 L, pierce all."
       },
       "field_clearing_ash_fade_s": {
         "file": "game-plan/ENEMIES-bosses.md",
-        "how": "the plan's words \"each crumples and fades to grey ash in <n> s\" (pipeline/views.where.tsv line 87)",
+        "how": "the plan's words \"each crumples and fades to grey ash in <n> s\" (pipeline/views.where.tsv line 88)",
         "line": 67,
         "words": "each crumples and fades to grey ash in 0.4 s"
       },
       "flank_near_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"Run until `flank_near_L` <n> L\" (pipeline/views.where.tsv line 5)",
+        "how": "the plan's words \"Run until `flank_near_L` <n> L\" (pipeline/views.where.tsv line 6)",
         "line": 125,
         "words": "Run until `flank_near_L` 1.70 L"
       },
       "flanker_lead_cap_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"`flanker_lead_cap_L` <n> L\" (pipeline/views.where.tsv line 7)",
+        "how": "the plan's words \"`flanker_lead_cap_L` <n> L\" (pipeline/views.where.tsv line 8)",
         "line": 125,
         "words": "`flanker_lead_cap_L` 1.25 L"
       },
       "flanker_lead_time_s": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"`flanker_lead_time_s` <n> s\" (pipeline/views.where.tsv line 6)",
+        "how": "the plan's words \"`flanker_lead_time_s` <n> s\" (pipeline/views.where.tsv line 7)",
         "line": 125,
         "words": "`flanker_lead_time_s` 0.40 s"
       },
       "flanker_side_offset_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"`flanker_side_offset_L` <n> L\" (pipeline/views.where.tsv line 8)",
+        "how": "the plan's words \"`flanker_side_offset_L` <n> L\" (pipeline/views.where.tsv line 9)",
         "line": 125,
         "words": "`flanker_side_offset_L` 0.85 L"
       },
       "flanker_tougher_tier_lead_time_s": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"Tougher tier Light to Medium, lead time <n> s with the same cap\" (pipeline/views.where.tsv line 142)",
+        "how": "the plan's words \"Tougher tier Light to Medium, lead time <n> s with the same cap\" (pipeline/views.where.tsv line 143)",
         "line": 137,
         "words": "Tougher tier Light to Medium, lead time 0.52 s with the same cap"
       },
       "flash_hit_pulse_s": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"<n> s local warm-white hit pulse\" (pipeline/views.where.tsv line 66)",
+        "how": "the plan's words \"<n> s local warm-white hit pulse\" (pipeline/views.where.tsv line 67)",
         "line": 96,
         "words": "0.05 s local warm-white hit pulse"
       },
       "flash_vignette_pulse_max_per_s": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"boss warning edge vignette pulse (up to <n>/s)\" (pipeline/views.where.tsv line 67)",
+        "how": "the plan's words \"boss warning edge vignette pulse (up to <n>/s)\" (pipeline/views.where.tsv line 68)",
         "line": 96,
         "words": "boss warning edge vignette pulse (up to 1/s)"
       },
       "flashes_max_per_s": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"avoid ><n> flashes/s over\" (pipeline/views.where.tsv line 130)",
+        "how": "the plan's words \"avoid ><n> flashes/s over\" (pipeline/views.where.tsv line 131)",
         "line": 353,
         "words": "avoid >3 flashes/s over"
       },
       "front_surround_min_px": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"never under <n> px, written as a width in L\" (pipeline/views.where.tsv line 109)",
+        "how": "the plan's words \"never under <n> px, written as a width in L\" (pipeline/views.where.tsv line 110)",
         "line": 144,
         "words": "never under 2 px, written as a width in L"
       },
       "giant_cut_in_from_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "number 1 of 2 of the plan's words \"Try from <n> to <n> L on a clear flank with a safe route\" (pipeline/views.where.tsv line 116)",
+        "how": "number 1 of 2 of the plan's words \"Try from <n> to <n> L on a clear flank with a safe route\" (pipeline/views.where.tsv line 117)",
         "line": 152,
         "overridden": {
           "date": "2026-12-03",
@@ -19291,25 +19303,25 @@
       },
       "giant_cut_in_to_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "number 2 of 2 of the plan's words \"Try from <n> to <n> L on a clear flank with a safe route\" (pipeline/views.where.tsv line 116)",
+        "how": "number 2 of 2 of the plan's words \"Try from <n> to <n> L on a clear flank with a safe route\" (pipeline/views.where.tsv line 117)",
         "line": 152,
         "words": "Try from 1.05 to 2.40 L on a clear flank with a safe route"
       },
       "giant_entry_keys": {
         "file": "game-plan/LEAD-RULINGS.md",
-        "how": "the plan's words \"s and a giant's <w> take\" (pipeline/views.where.tsv line 30)",
+        "how": "the plan's words \"s and a giant's <w> take\" (pipeline/views.where.tsv line 31)",
         "line": 165,
         "words": "s and a giant's three take"
       },
       "giant_entry_s": {
         "file": "game-plan/LEAD-RULINGS.md",
-        "how": "the plan's words \"and a giant's <_> take <n> s\" (pipeline/views.where.tsv line 31)",
+        "how": "the plan's words \"and a giant's <_> take <n> s\" (pipeline/views.where.tsv line 32)",
         "line": 165,
         "words": "and a giant's three take 0.75 s"
       },
       "giant_ram_from_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "number 1 of 2 of the plan's words \"from <n> to <n> L with a passable straight path and safe route\" (pipeline/views.where.tsv line 117)",
+        "how": "number 1 of 2 of the plan's words \"from <n> to <n> L with a passable straight path and safe route\" (pipeline/views.where.tsv line 118)",
         "line": 227,
         "overridden": {
           "date": "2026-12-03",
@@ -19323,849 +19335,849 @@
       },
       "giant_ram_to_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "number 2 of 2 of the plan's words \"from <n> to <n> L with a passable straight path and safe route\" (pipeline/views.where.tsv line 117)",
+        "how": "number 2 of 2 of the plan's words \"from <n> to <n> L with a passable straight path and safe route\" (pipeline/views.where.tsv line 118)",
         "line": 227,
         "words": "from 1.65 to 4.50 L with a passable straight path and safe route"
       },
       "ground_enemy_feeler_ahead_L": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "the plan's words \"forward feeler rays at `<n> L` ahead, steering toward the clearer side\" (pipeline/views.where.tsv line 83)",
+        "how": "the plan's words \"forward feeler rays at `<n> L` ahead, steering toward the clearer side\" (pipeline/views.where.tsv line 84)",
         "line": 331,
         "words": "forward feeler rays at `1.2 L` ahead, steering toward the clearer side"
       },
       "ground_enemy_feeler_rays": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "the plan's words \"tangent slide plus <w> forward feeler rays at\" (pipeline/views.where.tsv line 82)",
+        "how": "the plan's words \"tangent slide plus <w> forward feeler rays at\" (pipeline/views.where.tsv line 83)",
         "line": 331,
         "words": "tangent slide plus two forward feeler rays at"
       },
       "heavy_regular_push_share": {
         "agreesWith": "setting:elite_push_root_share",
         "file": "game-plan/BALANCE-build.md",
-        "how": "the plan's words \"| Heavy regular |<cells>| <n> x requested distance |\" (pipeline/views.where.tsv line 32)",
+        "how": "the plan's words \"| Heavy regular |<cells>| <n> x requested distance |\" (pipeline/views.where.tsv line 33)",
         "line": 101,
         "words": "| 0.50 x requested distance |"
       },
       "heavy_shieldbearer_GuardArc_deg": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"`GuardArc` <n> degrees full centred on its facing\" (pipeline/views.where.tsv line 90)",
+        "how": "the plan's words \"`GuardArc` <n> degrees full centred on its facing\" (pipeline/views.where.tsv line 91)",
         "line": 163,
         "words": "`GuardArc` 100 degrees full centred on its facing"
       },
       "heavy_shieldbearer_tougher_tier_GuardArc_deg": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"Tougher tier stays Heavy and uses a <n>-degree `GuardArc`\" (pipeline/views.where.tsv line 91)",
+        "how": "the plan's words \"Tougher tier stays Heavy and uses a <n>-degree `GuardArc`\" (pipeline/views.where.tsv line 92)",
         "line": 175,
         "words": "Tougher tier stays Heavy and uses a 120-degree `GuardArc`"
       },
       "highlight_dark_rim_add_pt": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"dark outer rim by +<n> pt above\" (pipeline/views.where.tsv line 103)",
+        "how": "the plan's words \"dark outer rim by +<n> pt above\" (pipeline/views.where.tsv line 104)",
         "line": 44,
         "words": "dark outer rim by +1.0 pt above"
       },
       "highlight_mark_fill_add_pct": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"raises `MarkFill` opacity by +<n> percentage points\" (pipeline/views.where.tsv line 104)",
+        "how": "the plan's words \"raises `MarkFill` opacity by +<n> percentage points\" (pipeline/views.where.tsv line 105)",
         "line": 44,
         "words": "raises `MarkFill` opacity by +10 percentage points"
       },
       "land_rule_cap_setting_from_level": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "number 1 of 2 of the plan's words \"The table gives starting settings for levels <n> to <n>\" (pipeline/views.where.tsv line 120)",
+        "how": "number 1 of 2 of the plan's words \"The table gives starting settings for levels <n> to <n>\" (pipeline/views.where.tsv line 121)",
         "line": 523,
         "words": "The table gives starting settings for levels 4 to 10"
       },
       "land_rule_cap_setting_to_level": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "number 2 of 2 of the plan's words \"The table gives starting settings for levels <n> to <n>\" (pipeline/views.where.tsv line 120)",
+        "how": "number 2 of 2 of the plan's words \"The table gives starting settings for levels <n> to <n>\" (pipeline/views.where.tsv line 121)",
         "line": 523,
         "words": "The table gives starting settings for levels 4 to 10"
       },
       "land_rule_early_cap": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "number 3 of 3 of the plan's words \"Levels <n> to <n> use a cap of <w> across the land\" (pipeline/views.where.tsv line 119)",
+        "how": "number 3 of 3 of the plan's words \"Levels <n> to <n> use a cap of <w> across the land\" (pipeline/views.where.tsv line 120)",
         "line": 523,
         "words": "Levels 1 to 3 use a cap of one across the land"
       },
       "land_rule_early_from_level": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "number 1 of 3 of the plan's words \"Levels <n> to <n> use a cap of <w> across the land\" (pipeline/views.where.tsv line 119)",
+        "how": "number 1 of 3 of the plan's words \"Levels <n> to <n> use a cap of <w> across the land\" (pipeline/views.where.tsv line 120)",
         "line": 523,
         "words": "Levels 1 to 3 use a cap of one across the land"
       },
       "land_rule_early_to_level": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "number 2 of 3 of the plan's words \"Levels <n> to <n> use a cap of <w> across the land\" (pipeline/views.where.tsv line 119)",
+        "how": "number 2 of 3 of the plan's words \"Levels <n> to <n> use a cap of <w> across the land\" (pipeline/views.where.tsv line 120)",
         "line": 523,
         "words": "Levels 1 to 3 use a cap of one across the land"
       },
       "lesson_beat_s": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"The <n> s `lesson_beat_s` reserves\" (pipeline/views.where.tsv line 13)",
+        "how": "the plan's words \"The <n> s `lesson_beat_s` reserves\" (pipeline/views.where.tsv line 14)",
         "line": 646,
         "words": "The 18 s `lesson_beat_s` reserves"
       },
       "mark_fill_from_pct": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "number 1 of 2 of the plan's words \"a translucent `MarkFill` (<n>% climbing to <n>% at release)\" (pipeline/views.where.tsv line 102)",
+        "how": "number 1 of 2 of the plan's words \"a translucent `MarkFill` (<n>% climbing to <n>% at release)\" (pipeline/views.where.tsv line 103)",
         "line": 118,
         "words": "a translucent `MarkFill` (25% climbing to 35% at release)"
       },
       "mark_fill_release_pct": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "number 2 of 2 of the plan's words \"a translucent `MarkFill` (<n>% climbing to <n>% at release)\" (pipeline/views.where.tsv line 102)",
+        "how": "number 2 of 2 of the plan's words \"a translucent `MarkFill` (<n>% climbing to <n>% at release)\" (pipeline/views.where.tsv line 103)",
         "line": 118,
         "words": "a translucent `MarkFill` (25% climbing to 35% at release)"
       },
       "mutation_carried_stage": {
         "file": "game-plan/BALANCE-build.md",
-        "how": "the plan's words \"Carry one matching weapon to show stage <n>,\" (pipeline/views.where.tsv line 50)",
+        "how": "the plan's words \"Carry one matching weapon to show stage <n>,\" (pipeline/views.where.tsv line 51)",
         "line": 140,
         "words": "Carry one matching weapon to show stage 1,"
       },
       "mutation_final_stage": {
         "file": "game-plan/BALANCE-build.md",
-        "how": "the plan's words \"fuse matching parent element(s) for stage <n>.\" (pipeline/views.where.tsv line 51)",
+        "how": "the plan's words \"fuse matching parent element(s) for stage <n>.\" (pipeline/views.where.tsv line 52)",
         "line": 140,
         "words": "fuse matching parent element(s) for stage 3."
       },
       "mutation_ranked_stage": {
         "file": "game-plan/BALANCE-build.md",
-        "how": "number 2 of 2 of the plan's words \"take a matching weapon to rank <n> for stage <n>,\" (pipeline/views.where.tsv line 48)",
+        "how": "number 2 of 2 of the plan's words \"take a matching weapon to rank <n> for stage <n>,\" (pipeline/views.where.tsv line 49)",
         "line": 140,
         "words": "take a matching weapon to rank 3 for stage 2,"
       },
       "mutation_ranked_stage_rank": {
         "file": "game-plan/BALANCE-build.md",
-        "how": "number 1 of 2 of the plan's words \"take a matching weapon to rank <n> for stage <n>,\" (pipeline/views.where.tsv line 48)",
+        "how": "number 1 of 2 of the plan's words \"take a matching weapon to rank <n> for stage <n>,\" (pipeline/views.where.tsv line 49)",
         "line": 140,
         "words": "take a matching weapon to rank 3 for stage 2,"
       },
       "named_elite_push_share_moving": {
         "file": "game-plan/BALANCE-build.md",
-        "how": "the plan's words \"| Named elite |<cells>| <n> x while moving;\" (pipeline/views.where.tsv line 33)",
+        "how": "the plan's words \"| Named elite |<cells>| <n> x while moving;\" (pipeline/views.where.tsv line 34)",
         "line": 102,
         "words": "| 0.25 x while moving;"
       },
       "named_elite_push_share_named_recovery": {
         "agreesWith": "setting:elite_push_root_share",
         "file": "game-plan/BALANCE-build.md",
-        "how": "the plan's words \"| Named elite |<cells>; <n> x in a named recovery;\" (pipeline/views.where.tsv line 34)",
+        "how": "the plan's words \"| Named elite |<cells>; <n> x in a named recovery;\" (pipeline/views.where.tsv line 35)",
         "line": 102,
         "words": "; 0.50 x in a named recovery;"
       },
       "named_elite_push_share_planted": {
         "file": "game-plan/BALANCE-build.md",
-        "how": "the plan's words \"| Named elite |<cells>; <n> x in a planted tell or strike |\" (pipeline/views.where.tsv line 35)",
+        "how": "the plan's words \"| Named elite |<cells>; <n> x in a planted tell or strike |\" (pipeline/views.where.tsv line 36)",
         "line": 102,
         "words": "; 0 x in a planted tell or strike |"
       },
       "obsidian_lance_charge_recovery_push_share_flanks_or_rear": {
         "file": "game-plan/ENEMIES-elites.md",
-        "how": "number 2 of 2 of the plan's words \"(<n>x guarded push front) while rear bronze wing-cases flare open and take <n>x elite recovery push from flanks or rear\" (pipeline/views.where.tsv line 88)",
+        "how": "number 2 of 2 of the plan's words \"(<n>x guarded push front) while rear bronze wing-cases flare open and take <n>x elite recovery push from flanks or rear\" (pipeline/views.where.tsv line 89)",
         "line": 244,
         "words": "(0.25x guarded push front) while rear bronze wing-cases flare open and take 0.50x elite recovery push from flanks or rear"
       },
       "obsidian_lance_charge_recovery_push_share_front": {
         "file": "game-plan/ENEMIES-elites.md",
-        "how": "number 1 of 2 of the plan's words \"(<n>x guarded push front) while rear bronze wing-cases flare open and take <n>x elite recovery push from flanks or rear\" (pipeline/views.where.tsv line 88)",
+        "how": "number 1 of 2 of the plan's words \"(<n>x guarded push front) while rear bronze wing-cases flare open and take <n>x elite recovery push from flanks or rear\" (pipeline/views.where.tsv line 89)",
         "line": 244,
         "words": "(0.25x guarded push front) while rear bronze wing-cases flare open and take 0.50x elite recovery push from flanks or rear"
       },
       "other_elite_push_share_most": {
         "agreesWith": "setting:elite_push_root_share",
         "file": "game-plan/BALANCE-build.md",
-        "how": "the plan's words \"| Other elite |<cells>| At most <n> x,\" (pipeline/views.where.tsv line 36)",
+        "how": "the plan's words \"| Other elite |<cells>| At most <n> x,\" (pipeline/views.where.tsv line 37)",
         "line": 103,
         "words": "| At most 0.50 x,"
       },
       "other_elite_push_share_planted": {
         "file": "game-plan/BALANCE-build.md",
-        "how": "the plan's words \"| Other elite |<cells>, <n> x during a planted tell or strike |\" (pipeline/views.where.tsv line 37)",
+        "how": "the plan's words \"| Other elite |<cells>, <n> x during a planted tell or strike |\" (pipeline/views.where.tsv line 38)",
         "line": 103,
         "words": ", 0 x during a planted tell or strike |"
       },
       "pale_edge_dark_share": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"the pale edge and the front are <w> the dark edge's width\" (pipeline/views.where.tsv line 107)",
+        "how": "the plan's words \"the pale edge and the front are <w> the dark edge's width\" (pipeline/views.where.tsv line 108)",
         "line": 144,
         "words": "the pale edge and the front are half the dark edge's width"
       },
       "pale_edge_min_pt": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"the dark edge's width and never under <n> pt\" (pipeline/views.where.tsv line 108)",
+        "how": "the plan's words \"the dark edge's width and never under <n> pt\" (pipeline/views.where.tsv line 109)",
         "line": 144,
         "words": "the dark edge's width and never under 1.0 pt"
       },
       "pickup_pull_ramp_after_s": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "the plan's words \"L/s` after `<n> s` of flight\" (pipeline/views.where.tsv line 20)",
+        "how": "the plan's words \"L/s` after `<n> s` of flight\" (pipeline/views.where.tsv line 21)",
         "line": 194,
         "words": "L/s` after `0.25 s` of flight"
       },
       "pickup_pull_ramp_speed_L_s": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "the plan's words \"accelerating to `<n> L/s` after\" (pipeline/views.where.tsv line 19)",
+        "how": "the plan's words \"accelerating to `<n> L/s` after\" (pipeline/views.where.tsv line 20)",
         "line": 194,
         "words": "accelerating to `16.0 L/s` after"
       },
       "pickup_pull_ramps_to_L_s": {
         "agreesWith": "pickup_pull_ramp_speed_L_s",
         "file": "game-plan/BALANCE-feel.md",
-        "how": "the plan's words \"(ramps to <n> L/s)\" (pipeline/views.where.tsv line 21)",
+        "how": "the plan's words \"(ramps to <n> L/s)\" (pipeline/views.where.tsv line 22)",
         "line": 486,
         "words": "(ramps to 16.0 L/s)"
       },
       "plinth_turn_deg_per_s": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"Smooth <n> deg/s continuous turn on drag or stick hold\" (pipeline/views.where.tsv line 79)",
+        "how": "the plan's words \"Smooth <n> deg/s continuous turn on drag or stick hold\" (pipeline/views.where.tsv line 80)",
         "line": 105,
         "words": "Smooth 90 deg/s continuous turn on drag or stick hold"
       },
       "prop_density_per_100L2_bridge": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "the plan's words \"`<n>` per `100 L^2` on Bridge\" (pipeline/views.where.tsv line 80)",
+        "how": "the plan's words \"`<n>` per `100 L^2` on Bridge\" (pipeline/views.where.tsv line 81)",
         "line": 323,
         "words": "`0.40` per `100 L^2` on Bridge"
       },
       "prop_long_depth_L": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 2 of 2 of the plan's words \"| Long solid |<cells>`<n> L` long x `<n> L` deep\" (pipeline/views.where.tsv line 81)",
+        "how": "number 2 of 2 of the plan's words \"| Long solid |<cells>`<n> L` long x `<n> L` deep\" (pipeline/views.where.tsv line 82)",
         "line": 318,
         "words": "`2.60 L` long x `1.00 L` deep"
       },
       "prop_long_length_L": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 1 of 2 of the plan's words \"| Long solid |<cells>`<n> L` long x `<n> L` deep\" (pipeline/views.where.tsv line 81)",
+        "how": "number 1 of 2 of the plan's words \"| Long solid |<cells>`<n> L` long x `<n> L` deep\" (pipeline/views.where.tsv line 82)",
         "line": 318,
         "words": "`2.60 L` long x `1.00 L` deep"
       },
       "reduce_motion_HitFlash_tint_s": {
         "agreesWith": "HitFlash_s",
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"enemy `HitFlash` becomes a gentle <n> s opacity tint with no bright pulse\" (pipeline/views.where.tsv line 70)",
+        "how": "the plan's words \"enemy `HitFlash` becomes a gentle <n> s opacity tint with no bright pulse\" (pipeline/views.where.tsv line 71)",
         "line": 97,
         "words": "enemy `HitFlash` becomes a gentle 0.05 s opacity tint with no bright pulse"
       },
       "reduce_motion_boss_camera_crossfade_s": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"Replaces zoom swoop with a <n> s opacity cross-fade (or single step cut) to the framed ring view\" (pipeline/views.where.tsv line 73)",
+        "how": "the plan's words \"Replaces zoom swoop with a <n> s opacity cross-fade (or single step cut) to the framed ring view\" (pipeline/views.where.tsv line 74)",
         "line": 101,
         "words": "Replaces zoom swoop with a 0.20 s opacity cross-fade (or single step cut) to the framed ring view"
       },
       "reduce_motion_camera_lead_s": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"sets `camera_lead_s` = <n> s so camera never drifts ahead of movement\" (pipeline/views.where.tsv line 74)",
+        "how": "the plan's words \"sets `camera_lead_s` = <n> s so camera never drifts ahead of movement\" (pipeline/views.where.tsv line 75)",
         "line": 101,
         "words": "sets `camera_lead_s` = 0.0 s so camera never drifts ahead of movement"
       },
       "reduce_motion_card_fade_s": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"Steady golden glow border and crisp <n> s opacity fade\" (pipeline/views.where.tsv line 72)",
+        "how": "the plan's words \"Steady golden glow border and crisp <n> s opacity fade\" (pipeline/views.where.tsv line 73)",
         "line": 100,
         "words": "Steady golden glow border and crisp 0.15 s opacity fade"
       },
       "reduce_motion_chest_fade_s": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"a calm open-chest frame and a <n> s opacity fade straight into the chest summary\" (pipeline/views.where.tsv line 71)",
+        "how": "the plan's words \"a calm open-chest frame and a <n> s opacity fade straight into the chest summary\" (pipeline/views.where.tsv line 72)",
         "line": 98,
         "words": "a calm open-chest frame and a 0.20 s opacity fade straight into the chest summary"
       },
       "reduce_motion_facing_flip_s": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"<n> s crisp instant mirror flip.\" (pipeline/views.where.tsv line 75)",
+        "how": "the plan's words \"<n> s crisp instant mirror flip.\" (pipeline/views.where.tsv line 76)",
         "line": 102,
         "words": "0.00 s crisp instant mirror flip."
       },
       "reduce_motion_mark_preview_fade_s": {
         "agreesWith": "setting:mark_preview_close_s",
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"The missing pieces of the edge fade in over the same <n> s without growing along the outline\" (pipeline/views.where.tsv line 77)",
+        "how": "the plan's words \"The missing pieces of the edge fade in over the same <n> s without growing along the outline\" (pipeline/views.where.tsv line 78)",
         "line": 104,
         "words": "The missing pieces of the edge fade in over the same 0.15 s without growing along the outline"
       },
       "reduce_motion_mark_step1_pct": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "number 1 of 3 of the plan's words \"a steady positional step at <n>%, <n>% and <n>% of the authored tell\" (pipeline/views.where.tsv line 76)",
+        "how": "number 1 of 3 of the plan's words \"a steady positional step at <n>%, <n>% and <n>% of the authored tell\" (pipeline/views.where.tsv line 77)",
         "line": 103,
         "words": "a steady positional step at 0%, 50% and 90% of the authored tell"
       },
       "reduce_motion_mark_step2_pct": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "number 2 of 3 of the plan's words \"a steady positional step at <n>%, <n>% and <n>% of the authored tell\" (pipeline/views.where.tsv line 76)",
+        "how": "number 2 of 3 of the plan's words \"a steady positional step at <n>%, <n>% and <n>% of the authored tell\" (pipeline/views.where.tsv line 77)",
         "line": 103,
         "words": "a steady positional step at 0%, 50% and 90% of the authored tell"
       },
       "reduce_motion_mark_step3_pct": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "number 3 of 3 of the plan's words \"a steady positional step at <n>%, <n>% and <n>% of the authored tell\" (pipeline/views.where.tsv line 76)",
+        "how": "number 3 of 3 of the plan's words \"a steady positional step at <n>%, <n>% and <n>% of the authored tell\" (pipeline/views.where.tsv line 77)",
         "line": 103,
         "words": "a steady positional step at 0%, 50% and 90% of the authored tell"
       },
       "reduce_motion_plinth_snap_deg": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"Crisp <n> deg angle snaps on button press\" (pipeline/views.where.tsv line 78)",
+        "how": "the plan's words \"Crisp <n> deg angle snaps on button press\" (pipeline/views.where.tsv line 79)",
         "line": 105,
         "words": "Crisp 45 deg angle snaps on button press"
       },
       "reduce_motion_rider_hit_jolt_L": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "number 2 of 2 of the plan's words \"rider hit recoil becomes a steady <n> s outline tint with `<n> L` sprite jolt\" (pipeline/views.where.tsv line 69)",
+        "how": "number 2 of 2 of the plan's words \"rider hit recoil becomes a steady <n> s outline tint with `<n> L` sprite jolt\" (pipeline/views.where.tsv line 70)",
         "line": 97,
         "words": "rider hit recoil becomes a steady 0.15 s outline tint with `0.00 L` sprite jolt"
       },
       "reduce_motion_rider_hit_tint_s": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "number 1 of 2 of the plan's words \"rider hit recoil becomes a steady <n> s outline tint with `<n> L` sprite jolt\" (pipeline/views.where.tsv line 69)",
+        "how": "number 1 of 2 of the plan's words \"rider hit recoil becomes a steady <n> s outline tint with `<n> L` sprite jolt\" (pipeline/views.where.tsv line 70)",
         "line": 97,
         "words": "rider hit recoil becomes a steady 0.15 s outline tint with `0.00 L` sprite jolt"
       },
       "reduce_motion_screen_shake_pct": {
         "file": "game-plan/GAME-PLAN-settings.md",
-        "how": "the plan's words \"Forced to `<n>` (zero camera translation and zero roll).\" (pipeline/views.where.tsv line 68)",
+        "how": "the plan's words \"Forced to `<n>` (zero camera translation and zero roll).\" (pipeline/views.where.tsv line 69)",
         "line": 95,
         "words": "Forced to `0` (zero camera translation and zero roll)."
       },
       "rune_stone_jump_gap_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "the plan's words \"a Rune Stone uses <n> s too\" (pipeline/views.where.tsv line 26)",
+        "how": "the plan's words \"a Rune Stone uses <n> s too\" (pipeline/views.where.tsv line 27)",
         "line": 102,
         "words": "a Rune Stone uses 0.08 s too"
       },
       "skip_credit_least_xp": {
         "file": "game-plan/GAME-PLAN-exact-rules.md",
-        "how": "the plan's words \"rounded down in the smallest XP unit and never less than <n> (LR\" (pipeline/views.where.tsv line 24)",
+        "how": "the plan's words \"rounded down in the smallest XP unit and never less than <n> (LR\" (pipeline/views.where.tsv line 25)",
         "line": 41,
         "words": "rounded down in the smallest XP unit and never less than 1 (LR"
       },
       "sound_attack_once_window_s": {
         "file": "game-plan/SOUND.md",
-        "how": "the plan's words \"one play for an attack inside <n> s however many bodies it strikes\" (pipeline/views.where.tsv line 135)",
+        "how": "the plan's words \"one play for an attack inside <n> s however many bodies it strikes\" (pipeline/views.where.tsv line 136)",
         "line": 166,
         "words": "one play for an attack inside 0.05 s however many bodies it strikes"
       },
       "sound_cleared_fade_ms": {
         "file": "game-plan/SOUND.md",
-        "how": "the plan's words \"a tell sound whose attack is cleared fades out in about <n> ms and is not cut\" (pipeline/views.where.tsv line 136)",
+        "how": "the plan's words \"a tell sound whose attack is cleared fades out in about <n> ms and is not cut\" (pipeline/views.where.tsv line 137)",
         "line": 167,
         "words": "a tell sound whose attack is cleared fades out in about 80 ms and is not cut"
       },
       "sound_effect_voices_max": {
         "file": "game-plan/SOUND.md",
-        "how": "the plan's words \"at most <n> effect voices beside the music and one ambience bed\" (pipeline/views.where.tsv line 132)",
+        "how": "the plan's words \"at most <n> effect voices beside the music and one ambience bed\" (pipeline/views.where.tsv line 133)",
         "line": 164,
         "words": "at most 16 effect voices beside the music and one ambience bed"
       },
       "sound_gem_ticks_per_s_max": {
         "file": "game-plan/SOUND.md",
-        "how": "the plan's words \"the gem tick is held to about <w> a second\" (pipeline/views.where.tsv line 137)",
+        "how": "the plan's words \"the gem tick is held to about <w> a second\" (pipeline/views.where.tsv line 138)",
         "line": 170,
         "words": "the gem tick is held to about ten a second"
       },
       "sound_hit_row_voices_max": {
         "file": "game-plan/SOUND.md",
-        "how": "the plan's words \"at most <n> voices for a hit row\" (pipeline/views.where.tsv line 134)",
+        "how": "the plan's words \"at most <n> voices for a hit row\" (pipeline/views.where.tsv line 135)",
         "line": 166,
         "words": "at most 3 voices for a hit row"
       },
       "sound_mount_effects_max": {
         "file": "game-plan/SOUND.md",
-        "how": "the plan's words \"About <w> mount effects sound at once\" (pipeline/views.where.tsv line 138)",
+        "how": "the plan's words \"About <w> mount effects sound at once\" (pipeline/views.where.tsv line 139)",
         "line": 170,
         "words": "About three mount effects sound at once"
       },
       "sound_music_drop_dB": {
         "file": "game-plan/SOUND.md",
-        "how": "the plan's words \"the music drops <n> dB under a warning and the level-up hand\" (pipeline/views.where.tsv line 156)",
+        "how": "the plan's words \"the music drops <n> dB under a warning and the level-up hand\" (pipeline/views.where.tsv line 157)",
         "line": 187,
         "words": "the music drops 6 dB under a warning and the level-up hand"
       },
       "sound_music_drop_recover_s": {
         "file": "game-plan/SOUND.md",
-        "how": "the plan's words \"with <w> second to recover\" (pipeline/views.where.tsv line 157)",
+        "how": "the plan's words \"with <w> second to recover\" (pipeline/views.where.tsv line 158)",
         "line": 187,
         "words": "with one second to recover"
       },
       "sound_music_pause_drop_dB": {
         "agreesWith": "sound_music_drop_dB",
         "file": "game-plan/SOUND.md",
-        "how": "the plan's words \"The drop is <n> dB, the value under the level-up hand\" (pipeline/views.where.tsv line 158)",
+        "how": "the plan's words \"The drop is <n> dB, the value under the level-up hand\" (pipeline/views.where.tsv line 159)",
         "line": 188,
         "words": "The drop is 6 dB, the value under the level-up hand"
       },
       "sound_same_enemy_family_voices_max": {
         "file": "game-plan/SOUND.md",
-        "how": "number 2 of 3 of the plan's words \"of the same sound at once, at most <n> for a weapon, <n> for an enemy family, <n> for an interface sound\" (pipeline/views.where.tsv line 133)",
+        "how": "number 2 of 3 of the plan's words \"of the same sound at once, at most <n> for a weapon, <n> for an enemy family, <n> for an interface sound\" (pipeline/views.where.tsv line 134)",
         "line": 165,
         "words": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound"
       },
       "sound_same_interface_voices_max": {
         "file": "game-plan/SOUND.md",
-        "how": "number 3 of 3 of the plan's words \"of the same sound at once, at most <n> for a weapon, <n> for an enemy family, <n> for an interface sound\" (pipeline/views.where.tsv line 133)",
+        "how": "number 3 of 3 of the plan's words \"of the same sound at once, at most <n> for a weapon, <n> for an enemy family, <n> for an interface sound\" (pipeline/views.where.tsv line 134)",
         "line": 165,
         "words": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound"
       },
       "sound_same_weapon_voices_max": {
         "file": "game-plan/SOUND.md",
-        "how": "number 1 of 3 of the plan's words \"of the same sound at once, at most <n> for a weapon, <n> for an enemy family, <n> for an interface sound\" (pipeline/views.where.tsv line 133)",
+        "how": "number 1 of 3 of the plan's words \"of the same sound at once, at most <n> for a weapon, <n> for an enemy family, <n> for an interface sound\" (pipeline/views.where.tsv line 134)",
         "line": 165,
         "words": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound"
       },
       "sound_skipped_fade_ms": {
         "file": "game-plan/SOUND.md",
-        "how": "the plan's words \"the sounds of the Moments skipped fade out in about <n> ms and are not cut\" (pipeline/views.where.tsv line 139)",
+        "how": "the plan's words \"the sounds of the Moments skipped fade out in about <n> ms and are not cut\" (pipeline/views.where.tsv line 140)",
         "line": 1543,
         "words": "the sounds of the Moments skipped fade out in about 80 ms and are not cut"
       },
       "sound_varied_loudness_dB": {
         "file": "game-plan/SOUND.md",
-        "how": "the plan's words \"and within about <n> dB of loudness\" (pipeline/views.where.tsv line 155)",
+        "how": "the plan's words \"and within about <n> dB of loudness\" (pipeline/views.where.tsv line 156)",
         "line": 136,
         "words": "and within about 2 dB of loudness"
       },
       "sound_varied_rate_max": {
         "file": "game-plan/SOUND.md",
-        "how": "number 2 of 2 of the plan's words \"play at a random rate between <n> and <n>\" (pipeline/views.where.tsv line 154)",
+        "how": "number 2 of 2 of the plan's words \"play at a random rate between <n> and <n>\" (pipeline/views.where.tsv line 155)",
         "line": 136,
         "words": "play at a random rate between 0.94 and 1.06"
       },
       "sound_varied_rate_min": {
         "file": "game-plan/SOUND.md",
-        "how": "number 1 of 2 of the plan's words \"play at a random rate between <n> and <n>\" (pipeline/views.where.tsv line 154)",
+        "how": "number 1 of 2 of the plan's words \"play at a random rate between <n> and <n>\" (pipeline/views.where.tsv line 155)",
         "line": 136,
         "words": "play at a random rate between 0.94 and 1.06"
       },
       "stampede_lane_wide_L": {
         "file": "game-plan/BALANCE.md",
-        "how": "the plan's words \"Fodder or Light, lane <n> L wide\" (pipeline/views.where.tsv line 16)",
+        "how": "the plan's words \"Fodder or Light, lane <n> L wide\" (pipeline/views.where.tsv line 17)",
         "line": 325,
         "words": "Fodder or Light, lane 2 L wide"
       },
       "starter_weapon_rank": {
         "file": "game-plan/GAME-PLAN-systems.md",
-        "how": "the plan's words \"with the starter weapon at rank <n>.\" (pipeline/views.where.tsv line 153)",
+        "how": "the plan's words \"with the starter weapon at rank <n>.\" (pipeline/views.where.tsv line 154)",
         "line": 66,
         "words": "with the starter weapon at rank 1."
       },
       "status_icon_L": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "the plan's words \"| Overhead enemy status icon | <n> L (min\" (pipeline/views.where.tsv line 114)",
+        "how": "the plan's words \"| Overhead enemy status icon | <n> L (min\" (pipeline/views.where.tsv line 115)",
         "line": 161,
         "words": "| Overhead enemy status icon | 0.40 L (min"
       },
       "sunarcher_mirror_offset_L_at_the_entry": {
         "agreesWith": "setting:sunarcher.mirror_offset_L",
         "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
-        "how": "the plan's words \"sun-mirrors rise cleanly from the sand <n> L left and right of arena centre\" (pipeline/views.where.tsv line 126)",
+        "how": "the plan's words \"sun-mirrors rise cleanly from the sand <n> L left and right of arena centre\" (pipeline/views.where.tsv line 127)",
         "line": 56,
         "words": "sun-mirrors rise cleanly from the sand 3.5 L left and right of arena centre"
       },
       "sunarcher_mirror_offset_at_the_prop_footprints": {
         "agreesWith": "setting:sunarcher.mirror_offset_L",
         "file": "game-plan/BALANCE-feel.md",
-        "how": "the plan's words \"each, centres <n> either side of arena centre\" (pipeline/views.where.tsv line 129)",
+        "how": "the plan's words \"each, centres <n> either side of arena centre\" (pipeline/views.where.tsv line 130)",
         "line": 362,
         "words": "each, centres 3.50 either side of arena centre"
       },
       "sunarcher_mirror_thick_L_at_the_look": {
         "agreesWith": "setting:sunarcher.mirror_thick_L",
         "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
-        "how": "the plan's words \"<n> L thick, polished gold front face and dark matte slate back\" (pipeline/views.where.tsv line 125)",
+        "how": "the plan's words \"<n> L thick, polished gold front face and dark matte slate back\" (pipeline/views.where.tsv line 126)",
         "line": 53,
         "words": "0.3 L thick, polished gold front face and dark matte slate back"
       },
       "sunarcher_mirror_thick_at_the_prop_footprints": {
         "agreesWith": "setting:sunarcher.mirror_thick_L",
         "file": "game-plan/BALANCE-feel.md",
-        "how": "the plan's words \"× <n> each, centres\" (pipeline/views.where.tsv line 128)",
+        "how": "the plan's words \"× <n> each, centres\" (pipeline/views.where.tsv line 129)",
         "line": 362,
         "words": "× 0.30 each, centres"
       },
       "sunarcher_mirror_width_L_at_the_look": {
         "agreesWith": "setting:sunarcher.mirror_width_L",
         "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
-        "how": "the plan's words \"desert sun-mirrors (<n> L wide,\" (pipeline/views.where.tsv line 124)",
+        "how": "the plan's words \"desert sun-mirrors (<n> L wide,\" (pipeline/views.where.tsv line 125)",
         "line": 53,
         "words": "desert sun-mirrors (1.0 L wide,"
       },
       "sunarcher_mirror_width_at_the_prop_footprints": {
         "agreesWith": "setting:sunarcher.mirror_width_L",
         "file": "game-plan/BALANCE-feel.md",
-        "how": "the plan's words \"Two bronze sun-mirrors | <n> ×\" (pipeline/views.where.tsv line 127)",
+        "how": "the plan's words \"Two bronze sun-mirrors | <n> ×\" (pipeline/views.where.tsv line 128)",
         "line": 362,
         "words": "Two bronze sun-mirrors | 1.00 ×"
       },
       "swarmer_hooks_in_progress_max": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"At most <w> Swarmer Hooks in progress\" (pipeline/views.where.tsv line 11)",
+        "how": "the plan's words \"At most <w> Swarmer Hooks in progress\" (pipeline/views.where.tsv line 12)",
         "line": 80,
         "words": "At most two Swarmer Hooks in progress"
       },
       "swarmer_hooks_in_progress_max_from_land": {
         "file": "game-plan/ENEMIES-behaviours.md",
-        "how": "the plan's words \"Swarmer Hooks in progress; at most <w> from LA<n> onward\" (pipeline/views.where.tsv line 12)",
+        "how": "the plan's words \"Swarmer Hooks in progress; at most <w> from LA<n> onward\" (pipeline/views.where.tsv line 13)",
         "line": 80,
         "words": "Swarmer Hooks in progress; at most three from LA6 onward"
       },
       "tell_key_curve_x1": {
         "file": "game-plan/ENEMIES-animation.md",
-        "how": "number 1 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 100)",
+        "how": "number 1 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
         "line": 49,
         "words": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)"
       },
       "tell_key_curve_x2": {
         "file": "game-plan/ENEMIES-animation.md",
-        "how": "number 3 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 100)",
+        "how": "number 3 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
         "line": 49,
         "words": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)"
       },
       "tell_key_curve_y1": {
         "file": "game-plan/ENEMIES-animation.md",
-        "how": "number 2 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 100)",
+        "how": "number 2 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
         "line": 49,
         "words": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)"
       },
       "tell_key_curve_y2": {
         "file": "game-plan/ENEMIES-animation.md",
-        "how": "number 4 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 100)",
+        "how": "number 4 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
         "line": 49,
         "words": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)"
       },
       "tell_last_key_curve_x1": {
         "file": "game-plan/ENEMIES-animation.md",
-        "how": "number 1 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
+        "how": "number 1 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 102)",
         "line": 49,
         "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
       },
       "tell_last_key_curve_x2": {
         "file": "game-plan/ENEMIES-animation.md",
-        "how": "number 3 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
+        "how": "number 3 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 102)",
         "line": 49,
         "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
       },
       "tell_last_key_curve_y1": {
         "file": "game-plan/ENEMIES-animation.md",
-        "how": "number 2 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
+        "how": "number 2 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 102)",
         "line": 49,
         "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
       },
       "tell_last_key_curve_y2": {
         "file": "game-plan/ENEMIES-animation.md",
-        "how": "number 4 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
+        "how": "number 4 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 102)",
         "line": 49,
         "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
       },
       "titan.quake_gap_deg": {
         "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
-        "how": "number 2 of 2 of the plan's words \"`breaker.quake.gaps` = <w>, <n> degrees each, on the compass points\" (pipeline/views.where.tsv line 150)",
+        "how": "number 2 of 2 of the plan's words \"`breaker.quake.gaps` = <w>, <n> degrees each, on the compass points\" (pipeline/views.where.tsv line 151)",
         "line": 52,
         "words": "`breaker.quake.gaps` = four, 40 degrees each, on the compass points"
       },
       "titan.quake_gaps": {
         "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
-        "how": "number 1 of 2 of the plan's words \"`breaker.quake.gaps` = <w>, <n> degrees each, on the compass points\" (pipeline/views.where.tsv line 150)",
+        "how": "number 1 of 2 of the plan's words \"`breaker.quake.gaps` = <w>, <n> degrees each, on the compass points\" (pipeline/views.where.tsv line 151)",
         "line": 52,
         "words": "`breaker.quake.gaps` = four, 40 degrees each, on the compass points"
       },
       "touch_knob_diameter_large_pt": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 6 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "how": "number 6 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 142)",
         "line": 275,
         "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
       },
       "touch_knob_diameter_medium_pt": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 5 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "how": "number 5 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 142)",
         "line": 275,
         "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
       },
       "touch_knob_diameter_small_pt": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 4 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "how": "number 4 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 142)",
         "line": 275,
         "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
       },
       "touch_knob_disc_pct": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 1 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "how": "number 1 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 142)",
         "line": 275,
         "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
       },
       "touch_knob_of_ring_pct": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 3 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "how": "number 3 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 142)",
         "line": 275,
         "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
       },
       "touch_knob_rim_pt": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 2 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 141)",
+        "how": "number 2 of 6 of the plan's words \"a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)\" (pipeline/views.where.tsv line 142)",
         "line": 275,
         "words": "a dark iron disc at about 75% with a pale cream rim 2 pt wide, 40% of the ring's diameter (46, 58 and 70 pt)"
       },
       "touch_ring_diameter_large_pt": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 8 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "how": "number 8 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 141)",
         "line": 274,
         "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
       },
       "touch_ring_diameter_medium_pt": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 7 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "how": "number 7 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 141)",
         "line": 274,
         "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
       },
       "touch_ring_diameter_small_pt": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 6 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "how": "number 6 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 141)",
         "line": 274,
         "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
       },
       "touch_ring_inside_pct": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 5 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "how": "number 5 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 141)",
         "line": 274,
         "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
       },
       "touch_ring_line_pct": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 2 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "how": "number 2 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 141)",
         "line": 274,
         "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
       },
       "touch_ring_line_pt": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 1 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "how": "number 1 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 141)",
         "line": 274,
         "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
       },
       "touch_ring_outer_line_pct": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 4 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "how": "number 4 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 141)",
         "line": 274,
         "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
       },
       "touch_ring_outer_line_pt": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "number 3 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 140)",
+        "how": "number 3 of 8 of the plan's words \"A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`\" (pipeline/views.where.tsv line 141)",
         "line": 274,
         "words": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%, the inside black at 10%; diameters 116, 145 and 174 pt for `small`, `medium` and `large`"
       },
       "touch_stick_chase_beyond_radii": {
         "file": "game-plan/BALANCE-feel.md",
-        "how": "the plan's words \"the anchor softly chases the thumb if dragged beyond `<n>x` radius\" (pipeline/views.where.tsv line 131)",
+        "how": "the plan's words \"the anchor softly chases the thumb if dragged beyond `<n>x` radius\" (pipeline/views.where.tsv line 132)",
         "line": 270,
         "words": "the anchor softly chases the thumb if dragged beyond `1.35x` radius"
       },
       "travelling_band_thick_L": {
         "file": "game-plan/ENEMIES-bosses.md",
-        "how": "the plan's words \"Travelling bands are <n> L thick unless the card says otherwise\" (pipeline/views.where.tsv line 4)",
+        "how": "the plan's words \"Travelling bands are <n> L thick unless the card says otherwise\" (pipeline/views.where.tsv line 5)",
         "line": 157,
         "words": "Travelling bands are 0.6 L thick unless the card says otherwise"
       },
       "w_bell_chain_jump_later_s": {
         "agreesWith": "setting:w_curse_jump_gap_s",
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "the plan's words \"| bell |<cells>Evolved chain jumps land <n> s later.\" (pipeline/views.where.tsv line 49)",
+        "how": "the plan's words \"| bell |<cells>Evolved chain jumps land <n> s later.\" (pipeline/views.where.tsv line 50)",
         "line": 135,
         "words": "Evolved chain jumps land 0.08 s later."
       },
       "w_bulwark_bleed_stacks_per_hit_evolved": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "the plan's words \"Evolved Bleed: <n> stack per wave hit.\" (pipeline/views.where.tsv line 151)",
+        "how": "the plan's words \"Evolved Bleed: <n> stack per wave hit.\" (pipeline/views.where.tsv line 152)",
         "line": 575,
         "words": "Evolved Bleed: 1 stack per wave hit."
       },
       "w_bulwark_wave_from_L": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 1 of 3 of the plan's words \"| bulwark |<cells>The wave grows from <n> L to its radius between <n> and <n> s;\" (pipeline/views.where.tsv line 46)",
+        "how": "number 1 of 3 of the plan's words \"| bulwark |<cells>The wave grows from <n> L to its radius between <n> and <n> s;\" (pipeline/views.where.tsv line 47)",
         "line": 133,
         "words": "The wave grows from 0.3 L to its radius between 0.10 and 0.40 s;"
       },
       "w_bulwark_wave_grows_from_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 2 of 3 of the plan's words \"| bulwark |<cells>The wave grows from <n> L to its radius between <n> and <n> s;\" (pipeline/views.where.tsv line 46)",
+        "how": "number 2 of 3 of the plan's words \"| bulwark |<cells>The wave grows from <n> L to its radius between <n> and <n> s;\" (pipeline/views.where.tsv line 47)",
         "line": 133,
         "words": "The wave grows from 0.3 L to its radius between 0.10 and 0.40 s;"
       },
       "w_bulwark_wave_grows_to_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 3 of 3 of the plan's words \"| bulwark |<cells>The wave grows from <n> L to its radius between <n> and <n> s;\" (pipeline/views.where.tsv line 46)",
+        "how": "number 3 of 3 of the plan's words \"| bulwark |<cells>The wave grows from <n> L to its radius between <n> and <n> s;\" (pipeline/views.where.tsv line 47)",
         "line": 133,
         "words": "The wave grows from 0.3 L to its radius between 0.10 and 0.40 s;"
       },
       "w_glaive_chill_from_rank": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 1 of 2 of the plan's words \"Chill from rank <n>: <n> stack per hit.\" (pipeline/views.where.tsv line 152)",
+        "how": "number 1 of 2 of the plan's words \"Chill from rank <n>: <n> stack per hit.\" (pipeline/views.where.tsv line 153)",
         "line": 528,
         "words": "Chill from rank 3: 1 stack per hit."
       },
       "w_glaive_chill_stacks": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 2 of 2 of the plan's words \"Chill from rank <n>: <n> stack per hit.\" (pipeline/views.where.tsv line 152)",
+        "how": "number 2 of 2 of the plan's words \"Chill from rank <n>: <n> stack per hit.\" (pipeline/views.where.tsv line 153)",
         "line": 528,
         "words": "Chill from rank 3: 1 stack per hit."
       },
       "w_greatsword_cut1_arc_minus_deg": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 1 of 2 of the plan's words \"| greatsword |<cells>sweeps from (arc minus <n>) deg left of facing to <n> deg right\" (pipeline/views.where.tsv line 39)",
+        "how": "number 1 of 2 of the plan's words \"| greatsword |<cells>sweeps from (arc minus <n>) deg left of facing to <n> deg right\" (pipeline/views.where.tsv line 40)",
         "line": 124,
         "words": "sweeps from (arc minus 10) deg left of facing to 10 deg right"
       },
       "w_greatsword_cut1_hit_from_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 1 of 2 of the plan's words \"| greatsword |<cells>deg right, hit from <n> to <n> s;\" (pipeline/views.where.tsv line 40)",
+        "how": "number 1 of 2 of the plan's words \"| greatsword |<cells>deg right, hit from <n> to <n> s;\" (pipeline/views.where.tsv line 41)",
         "line": 124,
         "words": "deg right, hit from 0.12 to 0.27 s;"
       },
       "w_greatsword_cut1_hit_to_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 2 of 2 of the plan's words \"| greatsword |<cells>deg right, hit from <n> to <n> s;\" (pipeline/views.where.tsv line 40)",
+        "how": "number 2 of 2 of the plan's words \"| greatsword |<cells>deg right, hit from <n> to <n> s;\" (pipeline/views.where.tsv line 41)",
         "line": 124,
         "words": "deg right, hit from 0.12 to 0.27 s;"
       },
       "w_greatsword_cut1_to_right_deg": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 2 of 2 of the plan's words \"| greatsword |<cells>sweeps from (arc minus <n>) deg left of facing to <n> deg right\" (pipeline/views.where.tsv line 39)",
+        "how": "number 2 of 2 of the plan's words \"| greatsword |<cells>sweeps from (arc minus <n>) deg left of facing to <n> deg right\" (pipeline/views.where.tsv line 40)",
         "line": 124,
         "words": "sweeps from (arc minus 10) deg left of facing to 10 deg right"
       },
       "w_greatsword_cut2_hit_from_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 1 of 2 of the plan's words \"| greatsword |<cells>mirrors it, hit from <n> to <n> s.\" (pipeline/views.where.tsv line 41)",
+        "how": "number 1 of 2 of the plan's words \"| greatsword |<cells>mirrors it, hit from <n> to <n> s.\" (pipeline/views.where.tsv line 42)",
         "line": 124,
         "words": "mirrors it, hit from 0.40 to 0.55 s."
       },
       "w_greatsword_cut2_hit_to_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 2 of 2 of the plan's words \"| greatsword |<cells>mirrors it, hit from <n> to <n> s.\" (pipeline/views.where.tsv line 41)",
+        "how": "number 2 of 2 of the plan's words \"| greatsword |<cells>mirrors it, hit from <n> to <n> s.\" (pipeline/views.where.tsv line 42)",
         "line": 124,
         "words": "mirrors it, hit from 0.40 to 0.55 s."
       },
       "w_greatsword_cut3_end_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 3 of 3 of the plan's words \"| greatsword |<cells>turning clockwise, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 42)",
+        "how": "number 3 of 3 of the plan's words \"| greatsword |<cells>turning clockwise, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 43)",
         "line": 124,
         "words": "turning clockwise, hit from 0.70 to 0.95 s, end 1.05 s."
       },
       "w_greatsword_cut3_hit_from_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 1 of 3 of the plan's words \"| greatsword |<cells>turning clockwise, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 42)",
+        "how": "number 1 of 3 of the plan's words \"| greatsword |<cells>turning clockwise, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 43)",
         "line": 124,
         "words": "turning clockwise, hit from 0.70 to 0.95 s, end 1.05 s."
       },
       "w_greatsword_cut3_hit_to_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 2 of 3 of the plan's words \"| greatsword |<cells>turning clockwise, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 42)",
+        "how": "number 2 of 3 of the plan's words \"| greatsword |<cells>turning clockwise, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 43)",
         "line": 124,
         "words": "turning clockwise, hit from 0.70 to 0.95 s, end 1.05 s."
       },
       "w_lance_couched_end_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 4 of 4 of the plan's words \"| lance |<cells>Couched thrust: wind-up <n> s, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 44)",
+        "how": "number 4 of 4 of the plan's words \"| lance |<cells>Couched thrust: wind-up <n> s, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 45)",
         "line": 125,
         "words": "Couched thrust: wind-up 0.08 s, hit from 0.08 to 0.23 s, end 0.40 s."
       },
       "w_lance_couched_hit_from_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 2 of 4 of the plan's words \"| lance |<cells>Couched thrust: wind-up <n> s, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 44)",
+        "how": "number 2 of 4 of the plan's words \"| lance |<cells>Couched thrust: wind-up <n> s, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 45)",
         "line": 125,
         "words": "Couched thrust: wind-up 0.08 s, hit from 0.08 to 0.23 s, end 0.40 s."
       },
       "w_lance_couched_hit_to_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 3 of 4 of the plan's words \"| lance |<cells>Couched thrust: wind-up <n> s, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 44)",
+        "how": "number 3 of 4 of the plan's words \"| lance |<cells>Couched thrust: wind-up <n> s, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 45)",
         "line": 125,
         "words": "Couched thrust: wind-up 0.08 s, hit from 0.08 to 0.23 s, end 0.40 s."
       },
       "w_lance_couched_windup_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 1 of 4 of the plan's words \"| lance |<cells>Couched thrust: wind-up <n> s, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 44)",
+        "how": "number 1 of 4 of the plan's words \"| lance |<cells>Couched thrust: wind-up <n> s, hit from <n> to <n> s, end <n> s.\" (pipeline/views.where.tsv line 45)",
         "line": 125,
         "words": "Couched thrust: wind-up 0.08 s, hit from 0.08 to 0.23 s, end 0.40 s."
       },
       "w_lance_far_past_L_evolved": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "the plan's words \"(share): Sunderlance's line past <n> L from the knight\" (pipeline/views.where.tsv line 45)",
+        "how": "the plan's words \"(share): Sunderlance's line past <n> L from the knight\" (pipeline/views.where.tsv line 46)",
         "line": 209,
         "words": "(share): Sunderlance's line past 4.5 L from the knight"
       },
       "w_lance_jab_hit_from_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 1 of 2 of the plan's words \"| lance |<cells>Jab: a straight lane on the facing, hit from <n> to <n> s.\" (pipeline/views.where.tsv line 43)",
+        "how": "number 1 of 2 of the plan's words \"| lance |<cells>Jab: a straight lane on the facing, hit from <n> to <n> s.\" (pipeline/views.where.tsv line 44)",
         "line": 125,
         "words": "Jab: a straight lane on the facing, hit from 0.10 to 0.22 s."
       },
       "w_lance_jab_hit_to_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 2 of 2 of the plan's words \"| lance |<cells>Jab: a straight lane on the facing, hit from <n> to <n> s.\" (pipeline/views.where.tsv line 43)",
+        "how": "number 2 of 2 of the plan's words \"| lance |<cells>Jab: a straight lane on the facing, hit from <n> to <n> s.\" (pipeline/views.where.tsv line 44)",
         "line": 125,
         "words": "Jab: a straight lane on the facing, hit from 0.10 to 0.22 s."
       },
       "w_mire_place_gap_radii": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "the plan's words \"| `w_mire_place_rule` | next densest spot at least <n> x radius from the others\" (pipeline/views.where.tsv line 99)",
+        "how": "the plan's words \"| `w_mire_place_rule` | next densest spot at least <n> x radius from the others\" (pipeline/views.where.tsv line 100)",
         "line": 1329,
         "words": "| `w_mire_place_rule` | next densest spot at least 1.5 x radius from the others"
       },
       "w_pyre_ring_from_L": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "the plan's words \"| pyre |<cells>The ring grows from <n> L to its last radius\" (pipeline/views.where.tsv line 92)",
+        "how": "the plan's words \"| pyre |<cells>The ring grows from <n> L to its last radius\" (pipeline/views.where.tsv line 93)",
         "line": 130,
         "words": "The ring grows from 0.5 L to its last radius"
       },
       "w_pyre_second_ring_after_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "the plan's words \"| pyre |<cells>Evolved: the second ring starts <n> s after the first\" (pipeline/views.where.tsv line 93)",
+        "how": "the plan's words \"| pyre |<cells>Evolved: the second ring starts <n> s after the first\" (pipeline/views.where.tsv line 94)",
         "line": 130,
         "words": "Evolved: the second ring starts 0.50 s after the first"
       },
       "w_snares_armed_after_s": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "the plan's words \"| snares |<cells>armed <n> s after landing\" (pipeline/views.where.tsv line 94)",
+        "how": "the plan's words \"| snares |<cells>armed <n> s after landing\" (pipeline/views.where.tsv line 95)",
         "line": 134,
         "words": "armed 0.30 s after landing"
       },
       "w_snares_line_first_L": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 1 of 2 of the plan's words \"| snares |<cells>first snare <n> L behind, then every <n> L\" (pipeline/views.where.tsv line 95)",
+        "how": "number 1 of 2 of the plan's words \"| snares |<cells>first snare <n> L behind, then every <n> L\" (pipeline/views.where.tsv line 96)",
         "line": 134,
         "words": "first snare 0.8 L behind, then every 0.9 L"
       },
       "w_snares_line_gap_L": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "number 2 of 2 of the plan's words \"| snares |<cells>first snare <n> L behind, then every <n> L\" (pipeline/views.where.tsv line 95)",
+        "how": "number 2 of 2 of the plan's words \"| snares |<cells>first snare <n> L behind, then every <n> L\" (pipeline/views.where.tsv line 96)",
         "line": 134,
         "words": "first snare 0.8 L behind, then every 0.9 L"
       },
       "w_snares_pull_s_evolved": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "the plan's words \"| `w_snares_pull_L_evolved` |<cells>pull distance over <n> s toward the jaw\" (pipeline/views.where.tsv line 98)",
+        "how": "the plan's words \"| `w_snares_pull_L_evolved` |<cells>pull distance over <n> s toward the jaw\" (pipeline/views.where.tsv line 99)",
         "line": 1304,
         "words": "pull distance over 0.40 s toward the jaw"
       },
       "w_snares_ring_L_evolved": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "the plan's words \"| snares |<cells>Evolved: four snares at <n> L round the knight\" (pipeline/views.where.tsv line 96)",
+        "how": "the plan's words \"| snares |<cells>Evolved: four snares at <n> L round the knight\" (pipeline/views.where.tsv line 97)",
         "line": 134,
         "words": "Evolved: four snares at 2.2 L round the knight"
       },
       "w_snares_ring_deg_evolved": {
         "file": "game-plan/BALANCE-weapons.md",
-        "how": "the plan's words \"| snares |<cells>round the knight at <list> and <n> deg from the facing\" (pipeline/views.where.tsv line 97)",
+        "how": "the plan's words \"| snares |<cells>round the knight at <list> and <n> deg from the facing\" (pipeline/views.where.tsv line 98)",
         "line": 134,
         "words": "round the knight at 45, 135, 225 and 315 deg from the facing"
       },
       "window_rest_ms": {
         "file": "game-plan/rulings/LR515.md",
-        "how": "the plan's words \"When the size has rested for <n> ms\" (pipeline/views.where.tsv line 22)",
+        "how": "the plan's words \"When the size has rested for <n> ms\" (pipeline/views.where.tsv line 23)",
         "line": 21,
         "words": "When the size has rested for 200 ms"
       },
       "window_side_change_pct": {
         "file": "game-plan/rulings/LR515.md",
-        "how": "the plan's words \"either side of the window changed by more than <n>% since the last layout\" (pipeline/views.where.tsv line 23)",
+        "how": "the plan's words \"either side of the window changed by more than <n>% since the last layout\" (pipeline/views.where.tsv line 24)",
         "line": 21,
         "words": "either side of the window changed by more than 15% since the last layout"
       }

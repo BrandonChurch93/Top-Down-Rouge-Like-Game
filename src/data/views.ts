@@ -37,6 +37,8 @@ export type ProseValueName =
   | "boss_arena_warning_band_strength_share"
   | "boss_entry_keys"
   | "boss_entry_s"
+  | "boss_warning_drum_first_at_s"
+  | "boss_warning_drum_second_at_s"
   | "boss_warning_field_clears_at_s"
   | "breaker.quake.gap_turn_step_deg"
   | "camera_ring_centre_weight"
