@@ -599,3 +599,12 @@ Next lot: late.ts and by-name.ts.
   - NOT RUN: the whole npm test, the build, tests/capture, tests/lands/la5.
   - LATER: the R8 tie for a rider exactly across the axis has no width where its sister ties have one.
   - Free disk 4811 MB.
+- Dec 11, 2026, 6:43 PM MT. LAND 5, THE LANE READ ALONG ITS AIM, on agent/la5-lane-along-aim eb0cb64a91c33ff4987b0c15a83fbe46500c0d1a (one commit over 29298fd5). The enemies' builder asked at 6:28 PM (his en72); floor reader 5 had sent the same red at 5:48 PM.
+  - STATED by them: tests/lands/la5/twin-second-lane.test.ts 2 failed of 28 on 60c9dc4c at 0.75 and on 7ec1a75e at 1.00, the clauses of plan l.292 and l.294; 28 of 28 on main's src.
+  - CAUSE, read in my own file: laneLine of tests/lands/la5/boss-cards.ts lays a box shorter than it is wide across. A pillar cut a second lane shorter than the body is wide. The fault was in my reading, not in his movers.
+  - HOLDS, tests alone, three paths: boss-cards.ts (a new reading, laneRun: a box along its half vector, a capsule along its ends), twin-second-lane.test.ts (the two clauses, the two measures and the steer read through it), lane-run.test.ts (new, the reading on shapes made by hand).
+  - MEASURED on my head: lane-run red first, 5 failed of 5; then 2 files, 33 passed, 0 failed. The ride's line is the same before and after (10 casts played out, 7 with a second lane; into the wall 3, into the skid 4). tsc alone exit 1, 112 lines, 0 new, none under tests/lands. The counts went to the prober before the push; read back by ls-remote.
+  - PICK (my own piece): the Bolt lines of boss-cards.ts keep their reading by the capsule; they are the stand-in's own rule and not this fault.
+  - NOT RUN: 60c9dc4c, the setting 0.75, f6d80445, the rest of tests/lands/la5, the whole npm test, the build, tests/capture. NOT PLAYED.
+  - UNKNOWN: whether the two clauses stand on his short lane. I asked him and floor reader 5 to ride the three files on their heads. Copies went to the lead (LA5-LANE), the keeper and the prober.
+- Dec 11, 2026, 6:43 PM MT. JOURNAL. The sweep of lot 15 (src/sim/boss/lords/queen.ts, 233 one-line changes laid) was stopped at its sixth change for the turn above and runs again since 6:43 PM. So far 6 killed, 3 stood. Free disk 4806 MB.
