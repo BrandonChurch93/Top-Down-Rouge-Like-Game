@@ -29,8 +29,10 @@
 // second sweep comes after its cooldown, so its rides are of the whole first caption.
 // THE VIEWS (the lead's rule of Dec 5, 2026, 7:56 PM MT): the clauses are no clauses of the view, and are
 // ridden at the data's own start and at a view of 1 BY NAME (ZOOM_NONE).
-// NOT HELD HERE: the Flail's first place (the table's l.124: "the ball starts on the facing when the weapon
-// is taken", which for a starter is the run's first tick, before any let-go); the evolved forms and the
+// HELD IN A FILE OF ITS OWN: the Flail's first place (the table's l.126: "the ball starts on the facing when
+// the weapon is taken", which for a starter is the run's first tick, before any let-go: the Flail taken in
+// the middle of a ride, about a let-go, flail-taken-lift-ride.test.ts).
+// NOT HELD HERE: the evolved forms and the
 // fusions; a second snare of a drop (the first rank drops one); a shape born inside the roll
 // (roll-strike-ride.test.ts, for two weapons); a stone's way after its first bounce; a real thumb.
 // No number of the game is typed: the times are settings, the ways are sums of the steer's own grid, the
