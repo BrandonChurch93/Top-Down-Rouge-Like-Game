@@ -15,6 +15,94 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 142: the sixty-second sweep: 8 of 36 stand, five held (the pace of a body whose card begins; the Captain's Rally waits on no card; which Recovery opens him; the bearings of two fans), three change nothing (Dec 11, 2026, 8:05 PM MT, clock read)
+
+THE SIXTY-SECOND SWEEP. Head: agent/elites-sweep b00aa64b86b32d0ecafa6ef72cc07bbd19ba6f36 (tree 2d77781a;
+one commit over df736788, the head of the sixty-first; one file of tests/sim/enemies/elites:
+sweep-edges.test.ts +146 and -0; no file of src; the cure is not on this line, its head unchanged,
+agent/elites-snap-not-his-red 9f5c899de4d21fc7280a34de56499da49663997f). Pushed and read back by git
+ls-remote. Free disk 6208 MB.
+
+MEASURED on that head (8:01:57 PM to 8:02:47 PM): the fast folder with tests/engine-math.test.ts (real-loop
+and soak files left out) 67 files, 3366 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node
+tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak
+files, the whole npm test, the build, tests/lands.
+
+THE SWEEP. Seed 62, the third set, 7:27:55 PM to 7:47:00 PM, alone: 36 changes (30 of play.ts, 6 of
+cards.ts); 28 caught and 8 stood, none without an end. No row called caught took more than twice the
+folder's time (the longest 45 s), so none was owed a run alone. Caught, by operator: a whole statement
+dropped 14 of 16; ".push(" to ".unshift(" 1 of 1; the statement after an "if (...)" dropped 2 of 2;
+"continue;" to ";" 1 of 2; a minus dropped 3 of 6; "return;" to ";" 3 of 4; an "else" dropped 1 of 1; "else
+if (" to "if (" 1 of 1; ": false" to ": true" 1 of 1; ": true" to ": false" 1 of 2. The four files equal to
+the kept copies by cmp after it and after each run below, no vitest left.
+
+THE PROBE (576 plays, the nine ways of the sixty-first sweep's probe; in the hash beside the rest the keys,
+the body's pace, the pose of his guard and the lists asked of the way out).
+
+HELD, five in four places, 11 tests (red with each change alone, MEASURED 8:03 PM on the head's tests, each
+for its own reason; green without):
+- play.ts l.768, `beginAct`, "e.vel = { x: 0, y: 0 };" dropped. A body that walked on the tick before its
+  card kept that pace through the tell: the pace is the body's word on the contract, and no line of a tell
+  lays it again (115 of the 576 hashes differ; the folder's tests reach the line with a pace on the body 406
+  times, on each of the 32 cards, and none read the pace after). Held on each card, plain and veteran: the
+  cards of the five who hold a band begin on the tick after a step of their own backing off; the cards of
+  the eleven who hold none begin on a body handed a pace, as the module's pursuit leaves one (the bed has no
+  pursuit; the pace handed is a figure of the test, not of the game). Red: 4 of the 11, "Kennel Call,
+  Houndmaster: the pace of a body whose card begins (3.2 before): expected { x: 3.2, y: +0 } to deeply equal
+  { x: +0, y: +0 }".
+- cards.ts l.820, `build`, the Captain's Shield-Wall Rally, the minus of its `other` -1 dropped: the Rally
+  would begin only while his second card cools. The plan's When names no card (ENEMIES-elites.md l.42, "At
+  least one eligible unlinked walking regular is inside 3.00 L"). The bed's `start` lays every other card's
+  cooldown out of reach, so no test met a hand whose cards are all ready (18 of the 576 hashes differ, the
+  Rally's plays, plain and veteran, in each way: the probe lays every cooldown to nothing after the card).
+  Held on the three rallies whose When names no other card (l.42; l.272, Solar Standard; l.551, Harmonic
+  Cadence): every card ready, a walker in reach, the knight past every range: the rally begins. The fourth
+  of the rallies names one (l.119, Pack Snarl), held by the fifteenth sweep. Red: 2 of the 11, "Shield-Wall
+  Rally, Ironclad Captain: begins with every card ready: expected -1 to be +0 // Object.is equality".
+- cards.ts l.1133, `build`, Horn-Toss Fissure, "open: true" with "false". The fifty-seventh sweep holds the
+  pose of his guard by the card's own word, and the word by the Captain's Cleave alone (36 of the 576
+  differ: Horn-Toss Fissure, Obsidian Scarab-Guard and Obsidian Lance-Charge, Obsidian Scarab-Guard). Held
+  by the plan's six Recovery lines that name the frontal GuardArc: three drop it (l.57 Heavy Cleave, "drops
+  completely"; l.255 Horn-Toss Fissure and l.522 Judgement Halberd-Cross, "completely off"), three keep it
+  (l.46 Shield-Wall Rally, "remains active"; l.244 Obsidian Lance-Charge, "remains on its brow only"; l.511
+  Cardinal Bastion March, "stays on the front shield face only"), and no other card of the sixteen hands
+  bears the word, plain or veteran. Red: 2 of the 11, "the cards that open him: expected [ …(2) ] to deeply
+  equal [ …(3) ]".
+- cards.ts l.1203, `build`, the Jarl's Glacial Cleave, the plain fan "[AHEAD, -side, side]" with "[AHEAD,
+  side, side]", and cards.ts l.1429, `build`, the Countess's Ring-Volley, "-m('inner_deg')" with
+  "m('inner_deg')": two shots on one bearing and none on the one that went, where no test of the folder
+  tried a place (18 and 36 of the 576 differ: the Jarl's two cards plain, the Countess's two plain and
+  veteran). Held by the turn of every shot from the lock, the lock off both axes: the Jarl's three, one
+  ahead and one each side (l.309, "facing forward and 35 degrees left and right"), and his veteran's five
+  (l.313); the Countess's four, two each side of the arch (l.483). Red: 1 and 2 of the 11, "Glacial Cleave,
+  Frost Giant Jarl: shot 0 of 3, least turn first: expected +0 to be close to -35, received difference is
+  35, but ex" and "Armillary Ring-Volley, Armillary Countess: shot 1 of 4, least turn first: expected
+  21.999999999999996 to be close to -22, received".
+
+CHANGE NOTHING, three, each STATED by reading and by a probe (no test):
+- play.ts l.181, `gaitOf`, "gaits.set(id, found);" dropped: a memo; the answer is read anew each time (0 of
+  the 576 hashes differ).
+- play.ts l.730, `tend`, the "continue;" of "if (tick >= h.endAt) { ...; continue; }" with ";": that branch
+  is reached by no mark, since the module's pass spends every mark of the enemies by the clock before any
+  hand is asked (the fifth sweep's fact at the foot of the file; the forty-sixth read the same of the line
+  against "break;"). Probed: 0 of the 576 differ, and the folder's tests reach the branch 0 times.
+- play.ts l.2272, `hold`, "if (cards.length === 0) return;" with ";": the module asks `hold` of a body its
+  hand `has` (src/sim/enemies/index.ts), and `has` is that the body's cards are more than none. Probed: 0 of
+  the 576 differ, and the folder's tests reach the line with no card 0 times.
+
+The marks of the probes (a line of console.log on l.730, l.768 and l.2272 for one run of the fast folder, 67
+files passed with them) were put back by the kept copy, equal by cmp; the probe's file was removed from the
+folder, its copy kept outside the clone; nothing of them is committed.
+
+TALLY, sweeps 8 to 62 (ELITES 141's figures and this sweep's): 1,530 changes, 1,234 caught, 2 did not end,
+294 stood: 109 held, 177 change nothing, 8 named and not held; beside them 2 made by hand, held. 1,786 rows.
+
+THE TOOL'S COUNT at seed 63, read on agent/elites-sweep: play.ts 223 changes on 198 lines; cards.ts 6
+changes on 5 lines; none of reads.ts or way.ts.
+
+MAILS: el113 (7:28 PM) to the lead. No call of the API by me since 5:14 PM. Every git of this head and of
+this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 141: the sixty-first sweep: 9 of 36 stand, four held (the keys' bearing off the x axis; a rooted rush's pace and its key; the card the Belly Belch's When is handed), five change nothing (Dec 11, 2026, 7:27 PM MT, clock read)
 
 THE SIXTY-FIRST SWEEP. Head: agent/elites-sweep df7367881160cfe4544b18014d1232bd52ce4949 (tree 5decac97; one
