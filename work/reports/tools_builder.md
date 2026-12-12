@@ -1,5 +1,50 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THREE HEADS MADE AND PUSHED ON DEC 12, 2026, 1:44 TO 3:12 PM MT: THE O3359 CURE 96420ef246c730ffe1acc50069f7977c5aedfa35; C2 OF PICK 1375 08ccf3ef2d315b0b7cada9e673cec0185aaf371b; PICK 1400 (THE LAST OF O884) 9ea5f3313ba038f551d92128f14a2dce846e8e67. THE KNOTS AT THE HEAD OF THE KEPT LIST. THE CACHE THE GUARD'S CHILD WRITES
+
+Every hour read by `TZ=America/Boise date`. Every ride alone, niced, `--fsModuleCache=false` on the vitest rides, nothing beside it on the seat, on my list of sparse lines (26 lines, md5 f4229a06, as it reads at 3:13 PM), each on the prober's line. Main is named by its sha: 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b). Not run on any of the three heads: the whole `npm test`, `npm run build`.
+
+### 1. O3359, THE CURE (the knight painter's, laid and ridden on my seat by the prober's order of 1:46 PM)
+- HEAD 96420ef246c730ffe1acc50069f7977c5aedfa35, tree 907c16d36feee1cf4c24028cbe69b062f48ed4a8, origin agent/knight-o3359-cure (pushed 1:55:38 PM on the prober's GO, read back by ls-remote). Three commits over 02dfdff0: d6743a5f… (the red clause), 6c07fff4… (the makers), 96420ef2… (the two sheets made anew, the flag lifted). Twelve paths against 02dfdff0 (numstat): nine in the last commit; the one of mine is tests/tools/skips.list.ts, 0 in and 1 out, the row of O3359 struck.
+- MEASURED, 1:46 to 1:50 PM, on the tree of the last commit before it was made: tests/world/rider/tell-after.test.ts exit 0, 84 s, 20 passed (20); tests/tools/skips.test.ts exit 0, 105 s, 16 passed (16); `node tools/skips.mjs --check` exit 0, 183 rows, PASS; `npx tsc --noEmit` exit 0, 42 s.
+- MEASURED on a step of the cure, 1:35 to 1:36 PM: tell-after.test.ts exit 1, 84 s, 1 failed | 19 passed (20). Which files of the cure lay on disk at that ride is not read again for this entry: STATED a tree between d6743a5f and the last commit.
+- Handed in to the keeper, the lead and the painter. Listed by the lead for the ninth (tl28, 2:23 PM).
+- The local name agent/knight-o3359-cure still reads 6c07fff4: the last commit was pushed by its sha and no update-ref was typed.
+
+### 2. PICK 1375, ITEM 2, C2: THE TEST THAT EVERY ROW A `lifts` NAMES IS OPEN, GREEN OVER THE RIDERS' HEAD
+- HEAD 08ccf3ef2d315b0b7cada9e673cec0185aaf371b, tree 8423754d68c4b3303b3806d91c267c50915a3481, origin agent/tools-o1375-rows-open (pushed 2:41:44 PM on the prober's GO). A merge of two: C1 47de1754e40f329389926f1821ebf2d9735dcb0e (mine, red by intent, never pushed alone) and 35c1fbed03aa02d103a072154c17961d0c152420 (agent/riders-haunch, where the riders' builder lifts the mark and the row of O1370). The join took no hand: no path of the two sides met. The trailer once and last.
+- Two fetches on the prober's bounds: the commit 35c1fbed (pack-51dcde58…, 14,015 B) and ten ids of its paths on my lines (pack-79fa59b7…, 132,020 B). Packs 103 after them (read 3:13 PM).
+- MEASURED on the joined tree, 2:36 to 2:37 PM: `node tools/skips-rows.mjs` exit 0, PASS, 26 namings of a row in 22 entries of 182, NOT JUDGED (later than the list's last row) O3326 and O3359; tests/tools/skips-rows.test.ts exit 0, 8 passed (8); tests/tools/skips.test.ts exit 0, 16 passed (16); `node tools/skips.mjs --check` exit 0, 182 rows, PASS; `npx tsc --noEmit` exit 0, 19 s.
+- MEASURED on C1 alone, 12:39 PM (the entry below): tests/tools/skips-rows.test.ts exit 1, the one naming of O1370.
+- NOT RUN: tests/tools whole; the riders' own tests of 35c1fbed (theirs).
+- Handed in to the keeper and the lead, 2:41 PM.
+
+### 3. PICK 1400 (the keeper, 12:57 PM): THE LAST FILE OF ROW O884 TAKES THE FOLDERS' LEAST
+- HEAD 9ea5f3313ba038f551d92128f14a2dce846e8e67, tree c238bbbf73d9b0695f7ec35a158e068065a7ba83, origin agent/tools-o884-tap-limit (pushed 3:11:41 PM on the prober's GO, the name absent before by his read and by mine). Two commits over 02dfdff0, two paths.
+- tests/app/tap.test.ts is the screens' app builder's, lent for this row alone by his mail to the keeper of 12:56 PM ("O884 (tests/app/tap.test.ts alone)", "the red first", "I read each cure"). The cure is named to him (3:13 PM); his word goes to the lead.
+- COMMIT 1, 3d19124b0de2d6c7e518b3432892d55c3ae0db6b (tree 8e032e8d16c33422046cf7968c7bf3b3f6be7821), RED BY INTENT, never pushed alone, tests/ui/patience.test.ts 20 in and 5 out: the guard's kept list loses tap.test.ts; the vitest the guard asks gets `fsModuleCache: false`, and a clause holds that it reads so. MEASURED 2:47:06 to 2:54:12 PM: exit 1, 426 s, 1 failed | 5 passed (6), the red the kept list's one clause; lowest free 6,057 MB.
+- COMMIT 2, the cure: tests/app/tap.test.ts takes `import '../ui/fit/limit-files';` as its first import (1 in, 0 out; no expect, no test, no name touched); the guard's named time ASK_TOOK_MS 111_634 to 420_933 with where it was read (5 in, 3 out). PICK, none of the game's: 420,933 ms is the guard's own measured asking, alone on four cores, of the two folders as they stand (828 test files; 427 on Dec 10).
+- MEASURED on the tree of commit 2 before it was made, 3:00 to 3:08 PM: the guard exit 0, 428 s, 6 passed (6), "828 test files, 10860 tests asked; 0 tests in 0 files hold less than 60000 ms; the kept list names 0 files", the asking 399,929 ms, lowest free 6,056 MB; tests/app/tap.test.ts exit 0, 38 s, 6 passed (6); `npx tsc --noEmit` exit 0, 56 s. node_modules/.vitest-cache untouched by all three (10 files, 3,473 KiB, none newer than a start).
+- STATED: the guard starts a runner of its own; its limit is eight times its named time; beside a whole list its time is UNKNOWN.
+- NOT RUN: tsc on commit 1's tree alone (the prober's slip, said by him 2:59 PM; the two trees differ by one import of a test and one number with its note).
+- Whether O884 closes is the keeper's.
+
+### 4. THE KNOTS AT THE HEAD OF tests/tools/skips.list.ts
+- Three heads add comment lines after the same line of the list's head (l.753 of 02dfdff0's, blob d956d7e9…, 939 lines, 184 rows): the riders' 35c1fbed (16 lines), the lords' 3dc88ecf (12 lines), my da0b93a56170dc13d73a9892f79140280e5f4ad1 (19 lines, which also turns rows l.774 to l.870).
+- The landing builder asked (2:58 PM) which of two orders for the lords' against the riders'; answered A. Told him and the lead (2:59 PM): mine go LAST, after the lords' 12 and the riders' 16; the knot of da0b93a5 is mine to untie on his call.
+- 96420ef2 strikes one row of the list and da0b93a5 turns rows: STATED no knot between the two, not tried.
+- The scaffold builder's cure of O2941 takes the one row of tests/app/muster-line-chevron.test.ts (l.762 of 02dfdff0's) out of the list in his own commit, by my yes of 3:04 PM: that line alone, no comment block. The LIFTED word for it is mine to write from his commit's sha, NOT DONE.
+
+### 5. THE MODULE CACHE WRITTEN BY THE CHILD OF tests/tools/modules-watch.test.ts (floor reader 10, 2:26 PM)
+- STATED from his mail: on a second seat, 287 files and 15,816,938 B were written under node_modules/.vitest-cache during that test, on a ride told `--fsModuleCache=false`. Read in the file: the child is started by execFile with every VITEST word taken from its env and no word of the cache on its command, so the outer run's word never reaches it. NOT MEANT. The fault is mine (head 34bb51c15e581652a0ac317aef76e91de652d392, not landed; the guard's three files are absent from 02dfdff0).
+- THE CURE, drafted outside the clone and named to the prober at 3:16 PM, NOT LAID: the cases' settings (tests/tools/modules-watch/cases.config.ts) say `fsModuleCache: false` and the test holds it by a clause, one commit over 34bb51c1 on a new name. Nothing of it is measured.
+
+### 6. WAITS ON OTHERS, AND NOT DONE
+- The lead's ninth compare for 34bb51c1…, 4ae86f32518dde2aef416b52e43925ebc0fd189e, e9727e84ec0f11d54ba20844426055dd6d2a4a4d, da0b93a5…, 96420ef2… (listed), 08ccf3ef…, 9ea5f331….
+- The prober asked (3:11 PM) whether floor reader 4's lot O3110 (the keeper's pick 1452) can be laid, ridden and committed on my seat over 02dfdff0: answered by reads at 3:13 PM (free 6,128 MB; a second tree needs no fetch but is against the one-clone line; my one tree stands two test files from 02dfdff0). Nothing done toward it.
+- One row for tests/world/bodies/keys.test.ts l.259 (O3336), when the bodies' builder asks.
+- /tmp/g/o3294/n22 and n24 stand until the prober names them.
+
 ## O3359 (THE KNIGHT PAINTER'S CLAUSE, RED BY INTENT): HEAD d6743a5f74278eba901e81e63e7cecd258f042a0 on agent/knight-o3359-ride-sha256. PICK 1375: THE THREE ENTRIES RIDDEN, C1 OF ITEM 2 MADE (47de1754e40f329389926f1821ebf2d9735dcb0e, local, red by intent). THE CONTRACT BUILDER'S 12 FILES: GREEN. Dec 12, 2026, 11:46 AM to 12:51 PM MT
 
 Every hour read by `TZ=America/Boise date`. Every ride on the tree of 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b) or on a commit over it named below, each alone, niced, `--fsModuleCache=false`, each on the prober's line. Until 12:25 PM on my list of 22 lines (md5 d44cde70), from 12:25 PM on my list of 24 lines (md5 4ec9124a3f02deab832e3cd3c1f88880).
