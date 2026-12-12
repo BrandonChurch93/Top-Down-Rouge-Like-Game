@@ -138,12 +138,14 @@ describe('row O3294: the runner asks a newer Node than the build runs; what that
     const open: string[] = [];
     const met = new Set<Read>();
     THINGS.forEach((thing, i) => {
-      if (node.bare[i] || node.given[i]) return;
+      // A Node that has the thing leaves nothing open; the lines of READ are met all the same, so the list
+      // of hand-read calls is held on every Node and not on Node 20 alone.
+      const there = node.bare[i] || node.given[i];
       for (const one of files) {
         if (!thing.call.test(one.text) || thing.guard.test(one.text)) continue;
         const read = READ.find((line) => line.thing === thing.name && line.mark.test(one.text));
         if (read) met.add(read);
-        if (!read?.holds()) open.push(`${thing.name} in ${one.file}${read ? ` (read by hand, and what held it is gone: ${read.why})` : ''}`);
+        if (!there && !read?.holds()) open.push(`${thing.name} in ${one.file}${read ? ` (read by hand, and what held it is gone: ${read.why})` : ''}`);
       }
     });
     expect(open, `Node ${node.version} lacks these, the runner (vitest ${versionOf('node_modules/vitest/package.json').version}) calls them with no guard, and ${SHIM} does not give them`).toEqual([]);
