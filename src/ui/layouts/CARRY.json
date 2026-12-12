@@ -259,7 +259,19 @@
       "cannot_save_victory_unopened_chests_not_approved",
       "other_tab_victory_unopened_chests_not_approved",
       "cannot_save_victory_weapon_revealed_not_approved",
-      "other_tab_victory_weapon_revealed_not_approved"
+      "other_tab_victory_weapon_revealed_not_approved",
+      "victory_deed_lines_not_approved",
+      "victory_first_clear_won_1_not_approved",
+      "victory_first_clear_won_2_not_approved",
+      "victory_first_clear_won_3_not_approved",
+      "victory_first_clear_won_4_not_approved",
+      "victory_unopened_chests_won_1_not_approved",
+      "victory_unopened_chests_won_2_not_approved",
+      "victory_unopened_chests_won_3_not_approved",
+      "victory_unopened_chests_won_4_not_approved",
+      "victory_weapon_revealed_won_1_not_approved",
+      "victory_weapon_revealed_won_2_not_approved",
+      "victory_weapon_revealed_won_3_not_approved"
     ],
     "defeat": [
       "cannot_save_defeat_standard_not_approved",
