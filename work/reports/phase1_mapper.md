@@ -1,5 +1,37 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 4:35 PM MT, Dec 12: rev 315 frozen at 4:15 PM MT and in the making; picks 1492 to 1498; lots AGZ to AHE dealt by HIGH mail; nine sheets in after the freeze
+
+REV 315, WHERE IT STANDS: FROZEN at 4:15 PM MT (the mails it lays are fixed: those of 2:18 PM to 4:12 PM MT and the lead's kp69 to kp72), NOT BUILT yet: its head piece is made (78 mails cut into 1,461 parts; a table of 173 row-lines out of 60 mails), its body is not written. The store is still that of rev 314 (`5eadb8b7a242e5c9371fd06e0613ff771b532fc6`). Every mail after the freeze goes to rev 316. Whole npm test NOT RUN (no whole run for a rev of the list alone). Free disk 9895 MB (MEASURED, `df -m`, 4:35 PM MT).
+
+ONE FAULT OF MINE (STATED by floor reader 6, his mails of 4:19 PM and 4:26 PM MT; not measured by me): my script that listed the test files of 02dfdff035c829feb1a1b9021385ca3a125d15e6 no reader had ridden did not see 42 files as ridden that floor reader 6 had ridden in earlier lots. His LOT AGU is whole in spite of it: 48 of 49 files with counts, 864 passed, 0 failed, 8 expected fails; 1 NOT RUN FOR THE TREE (`menu-turn-page-check.mjs`). My file of unridden tests is not to be relied on; LOT AGZ asks him for the ride book of that tree instead.
+
+PICKS of the keeper since 4:15 PM MT (RULE 24 (1); each by HIGH mail with its file; plan line of all: the lead's pm303, no seat stands idle while rows stand open, and his pm273 (6)):
+- 1492: rev 315 lays NO NEW ROW; the new rows (about 25 to 31, from the lead's kp69 to kp72 and the sheets) are numbered in rev 316, after floor reader 7 has drafted each in six fields (LOT AHC). Reason: a row numbered from a half sentence of a mail is the fault the lead's READ THE LEDGER FIRST guards against.
+- 1493, floor reader 6: LOT AGZ, the ride book of 02dfdff0 (every test file of the tree, the ride that holds it, the files no ride holds) and then the rides it lacks, each named to the prober first.
+- 1494, floor reader 4: LOT AHA, part 2 first: an audit of my 28 closes of rev 314 (does each close name the line that was run, or the lead's word by its tag); part 1: his LOT AGO brought to rev 314.
+- 1495, floor reader 3: LOT AHB, the 91 open rows that wait on nothing and that LOT AGN did not read: is the work done on 02dfdff0.
+- 1496, floor reader 7: LOT AHC, the new rows made ready to number: his 31 things of LOT AGW, the six unresolved, what came after; each new thing drafted in six fields; the ledger read first for each.
+- 1497, floor reader 10: LOT AHD, part 1 the ride of the ten files his LOT AGR names for a close of kind (a), on the prober's line; part 2 THE STATE OF THE FIRST TEN MINUTES: the 91 open rows that bear the mark (89 of rev 314, and O1795 and O1829 marked again by the lead's kp72), one table for the lead's eye: does a new save meet it on Level 1, is it cured on 02dfdff0, what is left and whose. Reason: the lead's word that such a fault outranks every other row; nobody has read the 91 as one list.
+- 1498, the scaffold's builder: LOT AHE, reads and drafts alone (he asked for such a lot; every build lot of his waits on the ninth): the key of the lifetime kills (the lead's kp71 (2), row O2722), a save that fails at `Save and leave`, the vitest drafts of O388 and O1167, the windows test of O3130, the two blobs of saves.ts.
+- O3398 RESERVED at 4:20 PM MT for the data's builder's row of B384 (`seraph_wingbeat_turn`; the lead's kp69: a row); O3399 RESERVED at 4:29 PM MT for the marks' painter's row of the neutral wedge's cue (the lead's kp72: a new row through me). Both are laid in rev 316. Next free: O3400.
+- O3274's cure: named to the rider and field's builder at 4:33 PM MT (my pick 823 of its owner stands; the lead's YES, one rule, as floor reader 10 gives it; the red a013db0efda255fe85c66d79c8896b964ef936cd exists).
+- The scene's builder named to the lead at 4:33 PM MT as a seat with no row to build (pm185); I lent him nothing of another owner's file (pm288).
+- For rev 315 (each said again in its hand-in): O1958 and O1900, closed in revs 309 and 310, open again for their look alone, so that the look-sample mark the lead's kp71 (4) sets can stand on them (a mark stands only on an open row); the undo is one line. O2773 stays open (the sha its close named is not under the tree; its carrier is UNKNOWN until the prober names it; the lead's pm288 (9)). No first-ten mark on O2951, O1467, O1536 (floor reader 10's reading of the data: no, no, and UNKNOWN in the rules).
+
+IN AFTER THE FREEZE, each STATED by its seat, read by me, laid in rev 316, nothing closed by it:
+- floor reader 6, LOT AGU whole (above). O3106's clause is a plain `it` (l.265), 13 of 13.
+- floor reader 3, LOT AGQ whole (174 rows of the lead's column): the wait over 15; stands 158; a double 1.
+- floor reader 4, LOT AGO whole (111 rows that wait on another owner): stands 60; the wait over 31; close once ridden 7; to the lead 9; doubles 4.
+- floor reader 7, LOT AGW whole (31 things): a double 3; part of a row 5; new 17; unresolved 6.
+- floor reader 10, LOT AGR whole: part 1 the first level's table of five bodies; part 2 the 125 rows that are not owed: close (a) 9, close (b) 36, stays 17, to the lead 55, a double 8; by the titles of the tree's tests: the whole 6, a part 34, none 85.
+- floor reader 8, LOT AGS, the first half (57 of 116 rows that wait on Brandon, read on e6621f0f): stands 36; waits on the look sample 6; the wait over 1; a double 14.
+- the sample mapper, LOT AGY part 1 (O2320): three sheets looked at; the dim patch SEEN on the upright phone, a new row by the lead's word; no look called finished.
+- the scene's builder, LOT AGX (37 rows); the scaffold's builder, LOT AGV (his line 3a73378a6d33bd35fd0f6ab9ea6d8290d880b248 under 02dfdff0 by the prober's read: STATED).
+- the effects' painter: his faults 4 and 5 of the fresh eye on b8fb29b9 are of row O2814. The weapons' helper: LOT SG's eighth file, cc2e70e9142233165795e8a216e768b12cffa5b8, 14 changes left as ONE ROW. The floors' builder: O244 ruled by the lead (a working pick), a row of its own asked for the bed inside a lord's ring. The app's builder: 3252a41cd0873faaab163b1afc648bf2cf72f72e handed to the lead; two things for rows.
+
+NOT DONE: rev 315 (body, store, page, push, hand-in). OWED BY ME TO THE LEAD, not yet sent: the two lines of O2635 and O2636; the line of O2437; the owner picks of O3390 to O3393; O3397's words and my pick; O1265; floor reader 7's point on his kp71 (3)(c) (a head may hold the opposite). OWED TO THE PROBER: the shas for his store.
+
 ## 4:15 PM MT, Dec 12: picks 1480 to 1491; twelve lots dealt by HIGH mail; ten sheets in; the lead's kp69 to kp72; rev 315 not built
 
 REV 315, WHERE IT STANDS: NOT BUILT. A freeze set at 4:07 PM MT was lifted one minute later (my pick: six sheets and the lead's four mails of 4:09 PM came in inside five minutes, and a rev without them would be stale at its push). The store is still that of rev 314 (`5eadb8b7a242e5c9371fd06e0613ff771b532fc6`). Whole npm test NOT RUN (no whole run for a rev of the list alone). Free disk 9,909 MB (MEASURED, `df -m`, 4:15 PM MT).
