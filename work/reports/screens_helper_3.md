@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## Dec 11, 2026, 8:22 PM MT: PIECE 26: ON A PLAYER'S OWN SAVE THE ACHIEVEMENTS READ 0 FOR A TASK NOT YET MOVED, NOT A DASH (O3257); head 25a5c0c4b703526b4d879c297ddb9dc28e10486b over piece 25's 2fc50d3e; WRITTEN BEFORE ITS WHOLE RUN, whose measures stand in the entry over this one when it is made
+## Dec 11, 2026, 8:20 PM MT (clock read; first stamped 8:22 PM before the clock was read, which said 8:20 PM): PIECE 26: ON A PLAYER'S OWN SAVE THE ACHIEVEMENTS READ 0 FOR A TASK NOT YET MOVED, NOT A DASH (O3257); head 25a5c0c4b703526b4d879c297ddb9dc28e10486b over piece 25's 2fc50d3e; WRITTEN BEFORE ITS WHOLE RUN, whose measures stand in the entry over this one when it is made
 
 BY WHOSE WORD. Rule 24 (1) and (6); the keeper's row O3257, floor reader 3's find (his red head 75229cbdc5e06af3a0cfbba647eb4011ee960b56, tests/app/achievements-unmoved-task-reads-nought.test.ts, 16 failed and 12 passed of 28): after a new save's first ride the Codex's Achievements read `– of 80`, `– of 9`, `– of 18` for every task the ride did not move, where the plan reads 0 (game-plan/GAME-PLAN-exact-rules.md I3, "When Codex opens, Achievements shows tasks and progress before the first achievement"; LEAD-RULINGS.md LR139, "Every count shown to the player reads `{done} of {count}`"; game-plan/SCREENS-menus.md, "Rider of Every Beast is 0 of 9 in A"). The Store and the Outfitter read the same record of the same account as 0: two pages of one game said two things of one task.
 
