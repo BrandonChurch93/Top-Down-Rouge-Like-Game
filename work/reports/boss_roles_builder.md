@@ -101,6 +101,104 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 18, ON A REACH MADE ANEW AFTER THE JOIN: 27 CHANGES (THE GIANT 24, THE OGRE 3), 22 CAUGHT (20 BY THE TOOL, 2 BY A TEST OF THE FOLDER THE TOOL'S LISTS LACKED), 1 WITH NO END, 4 STOOD: 2 HELD NOW BY A TEST (HOW FAR ROUND THE WALL A CALL MARK IS TRIED; WHOSE BODY THE FIELD IS ASKED FOR), 1 THE SAME NUMBER BY THE DATA, 1 A TIE (the lead's br192 and br184; written 3:08 AM MT, Dec 12, 2026, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below). NOT RUN under a change by
+the tool: the slowest files of the folder and every test outside `tests/sim/boss`.
+
+THE REACH MADE ANEW, 1:10 to 1:11 AM MT, Dec 12, on the tree of 18ec553c (main e6621f0f under it): the
+probe laid, ridden and taken out, src back by cmp (the probe is committed nowhere). Counted by a script,
+no test holds it: STATED. The Giant of LA1.1: `index.ts` 1,551 lines (58 of them new since the reach
+before the join), `kit.ts` 286, `beats.ts` 76. The Ogre's own lines beyond the Giant's: `index.ts` 252
+(2 new), `breaker.ts` 2, `breaker-la1.ts` 79. The sets before are kept beside them.
+
+SWEEP 18, MEASURED. THE GIANT: 1:12:52 to 1:54:41 AM MT, 24 changes by seed 18: the 16 that the new
+lines of `index.ts` take (callMarks, calledRadius, the marks kept at the birth, the keg's opening, the
+shield's bonus) and 8 of `beats.ts`, second signs of lines drawn in the first pass. BY THE TOOL: caught
+17 (list 1: 16; list 2: 1, beats.ts l.241), 1 ran out of the tool's 300 s, 6 stood. THE OGRE: 3:05:46 to
+3:06:34 AM MT, 3 changes by seed 3 (index.ts l.758, l.759; breaker-la1.ts l.89): caught 3, list 1.
+After every change the file was put back and compared with the kept copy; at the end the five files
+(index, kit, beats, breaker, breaker-la1) the same bytes, and `git status` shows the one new test file.
+BESIDE THE RUNS: nothing run. Mails read and answered (the data's builder, the keeper, the bosses'
+builder, the prober: row O3318, below); the new test file written, not run until the runs had ended.
+
+THE SEVEN OF THE GIANT THAT THE TOOL DID NOT CATCH, each laid again exactly as the tool laid it
+(`recheck18.py`, scratch), MEASURED alone, src back by cmp after each:
+ (a) against `tests/sim/boss/giant-marks-free.test.ts`, which NEITHER LIST HELD (it came with main at
+     the join; clean 19 of 19, 1:55:06 to 1:55:20 AM MT), 1:55:24 to 1:58:45 AM MT;
+ (b) the four still green, against the 45 files of the folder's top level outside both lists (the slow
+     rides), 1:59:10 to 3:01:28 AM MT: 4 green, 932 to 939 s each;
+ (c) all seven against the new file, 3:01:55 to 3:04:11 AM MT.
+Lines of `src/sim/boss/index.ts`, the boss builder's file, from 1:
+1. l.3134, `stands`, `if (!free || bodyR <= 0) return true;` to `return false;`: NO END. In the tool
+   300 s, alone 120 s twice, no result. BY READING: where the field answers no freePlace, or the body
+   has no radius, no point stands, the step is nothing, and `(m + 1) * step <= share / 2` is true for
+   every m: the search never ends. The fixture's field answers no freePlace, so the first call of every
+   fixture ride hangs. No run can pass under it; counted apart, as sweep 5's.
+2. l.3136, `return to.x === p.x && to.y === p.y;`, `&&` to `||`: CAUGHT by giant-marks-free, 2 of 19
+   (a place moved along one axis alone was taken for free).
+3. l.3171, calledRadius, `if (behaviour === undefined) return 0;` to `!==`: CAUGHT by giant-marks-free,
+   10 of 19; and by the new file, 20 of 22.
+4. l.3148, `for (let m = 1; found === null && (m + 1) * step <= share / 2; m++)`, `+` to `-`: A REAL
+   CHANGE THAT NO TEST HELD. The module's words: a mark "leaves its own share of the wall at no step,
+   and stays a step short of the share's end, so that two marks never stand nearer than two helpers
+   side by side". giant-marks-free covers a whole share with a post far wider than the share, so
+   nothing asked WHERE the search stops: under the change a mark was tried two steps farther, to the
+   share's very end and a step past, where a helper born on it stands inside its neighbour's. HELD NOW:
+   clause 1 of the new file. RED PROOF: 6 of 22 (the six marks, "one mark fewer").
+5. l.3173, calledRadius, `b.fields['Behaviour']?.raw === behaviour` to `!==`: A REAL CHANGE THAT NO
+   TEST HELD: the field was asked for the radius of the land's first body of ANOTHER behaviour, of
+   another health class. HELD NOW: clause 3 of the new file. RED PROOF: 8 of 22 (the eight fights of a
+   giant that calls, one a land).
+6. l.3172, calledRadius, `l.number === level.land` to `!==`: THE SAME NUMBER BY THE DATA. It reads
+   another land's body of the same behaviour; by the data of today every land's Swarmer is of the one
+   health class (Fodder: read from the eight rosters by a probe, STATED; no test holds the fact as a
+   fact), so the radius is the same number. Clause 3 holds the line from the day two lands differ and
+   is green under the change until then. No fault; nothing asked of the data.
+7. l.3150, `const p = at(point + way * step);`, `+` to `-`: A TIE. It turns which side of its point a
+   mark is tried on first. The module's words say "to the one side and the other by turns" and name no
+   side; the plan names none. Where both sides are free at the same step the mark stands a step to the
+   other side: a bit of a ride moves, no word is broken. No test laid; said to the file's owner in one
+   line, his to name a side or not.
+
+THE NEW FILE: `tests/sim/boss/giant-sweep-call-marks.test.ts`, 22 tests, in the boss builder's folder,
+mine to mend; the boss's fixture with a field of the test's own, the field's word laid from the tick
+before the first call's tell so that nothing before the call reads it. (1) six tests, one a mark: its
+wall no free place out to a step short of the share's end and free beyond: the mark is left out, the
+others stand. (2) six, the weight of 1: the same wall free from two steps short: the mark is told, on
+the wall, on a free place, a step or more short of its share's end, two helpers or more from every
+other. (3) eight, one for each fight of the data of a giant that calls: every radius the call asks of
+the field is the radius of that land's regular. Two more hold that the tests are not idle. Its time
+limit is its own named 240,000 ms. No number of the game typed; no PICK.
+
+THE LISTS SET RIGHT: `giant-marks-free.test.ts` stood in neither list of the tool nor in the list of
+the slow files: the join brought it and the lists were not read again. It is in list 2 now, the new
+file in list 1 (109 and 263 files). Rows 2 and 3 above are the cost: caught by a test that stood.
+TWO SLIPS OF MINE, kept: (1) I read `index.ts` while a change lay in it and took the `||` of row 2 for
+the source's own; found before a word of it left this seat; a file under a change is not read. (2) a
+probe of the rosters started with a root outside the tree did not end and was killed (3:05 AM MT); no
+measure ran beside it.
+
+MEASURED on this head's tree, each alone, Dec 12: the new file 22 of 22 (3:06:50 to 3:06:53 AM MT); the
+twenty-two `giant-sweep*` files with `giant-marks-free.test.ts`, 23 files, 136 tests, 136 passed, 0
+failed, 0 skipped (3:06:58 to 3:07:13 AM MT); `tsc --noEmit` exit 0, no line (3:07:18 to 3:07:32 AM
+MT); `node tools/skips.mjs --check` exit 0 (169 rows). NOT RUN on this head: the whole of
+`tests/sim/boss` (measured whole on 18ec553c, below; this head adds one test file and this record: no
+merge, no line of src), the whole `npm test`, `npm run build`. NOT LAID on this thin seat, and read by
+none of the files run here: game-plan/, research/, assets-src/ (the prober's rule A).
+`src/data/MANIFEST.json` not moved; no stored ride moved; no line of `src/` or of the data.
+Free disk: 2,501 MB.
+
+WHAT A PLAYER SEES: nothing new; tests alone.
+
+THE EIGHTEEN SWEEPS TOGETHER: 713 changes; 615 caught (613 by the tool, 2 by a test the lists lacked),
+2 with no end (sweeps 5 and 18), 96 stood; of the 96: 42 held by tests (the two of the ring wall's hold
+among them, laid in e4d6df85), 5 by a fact a test holds, 33 equalities and ties, 14 change nothing by
+reading, 2 no line of the first land's bosses.
+
+NEXT: row O3318 (the keeper's of 2:10 and 2:14 AM MT): the roles' `entry` for the seven sounds of Land
+7's entry keys, a failing test of mine first, the data's rows in memory.
+
 ## J2: THE KEEPER'S THREE ROWS: O1553, THE RUNNER'S KIT CARRIES NO TIME OUT OF REACH AND EVERY LAND'S RIDES ARE ASKED THE CARD'S STATEMENT; O1586 AND O857 BY MY WORD (the keeper's mail of 12:24 AM MT, Dec 12, 2026, rule 24; written 1:08 AM MT, Dec 12, 2026, clock read)
 
 THE ROWS, as the keeper wrote them: "O1553. FREE NOW: a caller for `unreachableMaxS`, or its removal."
