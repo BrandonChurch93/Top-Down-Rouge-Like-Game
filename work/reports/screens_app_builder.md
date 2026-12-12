@@ -1,3 +1,66 @@
+## Dec 12, 2026, 1:57 PM MT. O3264, O3268, O3271, O3272, O3237: the thing in focus is the thing picked, on four screens of the menus
+
+Branch agent/screens-focus-picks, over 08c45b19 (agent/screens-o3226), which is over e6621f0fdf6f2c4562263d43346b18fddb1ead77
+and NOT over 02dfdff035c829feb1a1b9021385ca3a125d15e6. src/data/MANIFEST.json and the stored rides: NOT MOVED.
+
+WHAT A PLAYER SEES. With a keyboard or a controller, in the Store, on the Upgrades, in the Outfitter and in the
+Armoury, the detail area (the price and the words, the row's now and next, the knight on the plinth and the word
+of how a look is had, the entry) shows the thing the focus stands on, as the focus moves. Before, it showed the
+thing last confirmed, so the ring stood on one thing and the detail told another. Enter (or the controller's
+confirm) on the thing in focus then buys it or wears it: the Buy prompt opens for that thing, EQUIP puts it on.
+
+THE COMMITS:
+- 645c5163, 24ee4995, 0a59d560, 64488667, f6a5d964: floor reader 7's five reds merged (tests/app/upgrades-detail-,
+  store-detail-, outfitter-preview-, armoury-detail-follows-the-focus.test.ts; outfitter-word-follows-the-focus.test.ts).
+- 4ff6e62a: my red, tests/app/confirm-on-tile-does-the-deed.test.ts (new).
+- c2f61a0e: the cure, src/app/inputs/intents.ts alone of src/ (`pickInFocus`, `tileIn`, and the Confirm block), with
+  three test files of mine TURNED: tests/app/forge-page.ts (the shared rig), upgrades-pick-keeps-focus.test.ts,
+  store-first-visit-focus.test.ts.
+
+MEASURED (logs in scratch /tmp/t60/tips/focus/):
+- BEFORE any cure: floor reader 7's first four files 64 failed, 19 passed of 83 (1:05 PM); his O3237 file 24 failed,
+  4 passed of 28; my red 28 failed, 7 passed of 35 (1:54 PM).
+- With the pick alone and no Confirm deed (1:22 PM): of the 170 near files, 5 failed, 60 tests: the focus on its way
+  to BUY picked each tile it passed, so the rigs bought the wrong thing or none. That is why the Confirm deed is in
+  the cure; with the pick in and the Confirm deed out my red is 21 failed, 14 passed of 35.
+- AFTER, at c2f61a0e's tree (1:40 to 1:50 PM): the 171 test files of tests/app and tests/ui that name the intents,
+  the four binders or the rig, one list: 171 passed; 3322 tests passed, 6 expected fail, 0 failed. Type check 0.
+- NOT RUN: the quick list, npm test, tests/capture. The build, the hostcheck and the whole page check: in the block
+  above this one once ridden.
+
+WHY CONFIRM ON THE TILE DOES THE DEED. The focus steps through ONE list (the arrows are one step on or back). From a
+tile to BUY or EQUIP it passes every tile between, and by the ruling each is picked as it is passed: with the ruling
+built and nothing more, only the last thing of a list could be bought or worn by the keys alone. Grounds: the
+ruling fr7za (a) for the Land view, "Confirm on the thing in focus does its deed ...; on a locked thing it opens
+nothing"; GAME-PLAN-settings.md l.293, l.314, l.316.
+
+PICKS (each marked PICK with its undo in src/app/inputs/intents.ts):
+1. A pick by the focus sounds as a tap's press does, beside the sound of the focus's move (as the Land view's seal
+   has since O3261).
+2. Confirm on the tile of the thing picked is the press on BUY (Store, Upgrades) or EQUIP (Outfitter) where that
+   button takes a press; where it takes none (owned, worn, locked, past the wallet) it is the tile's own press as
+   before, which opens nothing and changes nothing. The Armoury's entries have no deed.
+3. After the Buy prompt closes the focus stands on BUY, as after a press on BUY today. l.316 also names "the grid
+   tile that opened it": NOT built, an open offer.
+4. A tile in focus that is not the thing picked (the first landing; a thing tapped while the focus stood elsewhere)
+   is picked by Confirm, as before.
+5. REFUND on the Upgrades is one step back from BUY (MEASURED, the order of the controls in wide, ipad and
+   phoneUpright; the sideways phone not read), so it is reached from BUY without a row being passed.
+
+NOT IN THIS PIECE: where the focus first lands as these screens open, and the Stable (O3239); the Loadout's line
+(O3235); a pointer's hover; the 2D step of l.315 (the focus is one list, as built).
+
+LENT CURES READ BY ME, NOT RIDDEN BY ME, since the last block (each named by its owner to the keeper):
+- E, O3201: e0435f13622639b97fc95e56da42e1c42ade86e9 (src/ui/bind.ts `coins`); 0 knots with my line by merge-tree.
+- floor reader 7, O3225 (src/app/core.ts: Hold and Banish open their step where `toolTold` says ready) and O3328
+  (src/ui/carry-screen.mjs, `--fetch` left out; new tests/ui/carry-asks-no-remote.test.ts): as FILES, right by read.
+- floor reader 4, O2936 (the Flashing row under Reduce Motion: settings.ts and core.ts): as FILES, right by read;
+  whether the marked words fit is UNKNOWN. K1 asked at 1:55 PM where it is laid: not on my seat (it holds no 02dfdff0).
+- the data's builder, O3081: 781c8bbd5a822def791c15b8aa107fa82b5f6282 (over 02dfdff0): three src hunks right by read.
+- G2, 1:53 PM: the two banners over the Leave prompt on his join of 02dfdff0 (O2619 against O3033): my word, ONE
+  banner, the roomed file's; one line of `underBanner` in src/app/leave-banner.ts LENT to him. Not built yet.
+- E, O65 with O470: my yes to his bounds at 1:24 and 1:34 PM; his red 18888c0ec95e89f6db37ff3257d34df6becbb405, cure not handed.
+
 ## Dec 12, 2026, 1:04 PM MT. O3226's join on the built page: the whole page check at 9c700d50
 
 MEASURED on the page built from 9c700d50 (72f47541 and the record over it; 12:04 to 1:04 PM MT; logs in scratch
