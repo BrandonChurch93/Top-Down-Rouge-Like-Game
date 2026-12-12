@@ -645,6 +645,8 @@
 // ADDED (Dec 12, 2026, the knight's painter, on agent/fx-outrider over 16608a14, by the same rule): 1 place new,
 // of tests/world/rider/vane-keys-owed.test.ts, marked to fail: row O1565 (2), the keys Castellan Vane's cards name
 // and his part does not hold.
+// ADDED (Dec 12, 2026, the knight's painter, on agent/fx-outrider over 605baeea, by the same rule): 1 place new,
+// of the same file, marked to fail: row O1565 (5), the tells of Castellan Vane whose keys are of more than one sheet.
 //
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
@@ -820,4 +822,5 @@ export const KEPT = [
   { file: 'tests/world/rider/plinth-owed.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY (O1568; waits on the look sample): every stop of the turn has a picture of its own', owner: 'knight_painter', lifts: 'O1568 of the mappers\' list: lifted when every stop of the plinth\'s turn has a picture (assets-src/rider/plinth/owed.json, stops), after Brandon\'s word on the look sample' },
   { file: 'tests/world/rider/plinth-owed.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY (O1569; waits on the look sample): he has a picture with every starter that is not the lance', owner: 'knight_painter', lifts: 'O1569 of the mappers\' list: lifted when the knight on the plinth has a picture with every starter that is not the lance (assets-src/rider/plinth/owed.json, weapons), after the lead\'s word for a take and Brandon\'s word on the look sample' },
   { file: 'tests/world/rider/vane-keys-owed.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY (O1565 (2); waits on the look sample): every set of an attack holds as many keys as its card names', owner: 'knight_painter', lifts: 'O1565 (2) of the mappers\' list: lifted when every set of an attack of Castellan Vane holds the keys its card names (assets-src/body-la1-castellan-vane/keys-owed.json), by takes after Brandon\'s word on the look sample' },
+  { file: 'tests/world/rider/vane-keys-owed.test.ts', how: 'it.fails', name: 'WANTED, NOT SO TODAY (O1565 (5); waits on the look sample): the keys of every tell were cut from one sheet', owner: 'knight_painter', lifts: 'O1565 (5) of the mappers\' list: lifted when the keys of every tell of Castellan Vane are cut from one sheet (assets-src/body-la1-castellan-vane/keys-owed.json, `ofMoreThanOneSheet`), by a retake of each tell as one sheet after Brandon\'s word on the look sample' },
 ];

@@ -14,6 +14,11 @@
 // RECIPE.md); `<count> wind-up keys` is the tell's; `<count> strike keys` the strike's, and a card that names no
 // count of strike keys owes none here; `<count> recovery keys` is the plain recovery's; `<count> keys for each
 // distinct recovery pose set` is owed by the plain and by the open recovery, each where the part has the set.
+// THE SHEETS A SET'S KEYS WERE CUT FROM (the keeper's row O1565 (5): `flicker between a tell's keys of two takes
+// (plume, cloak folds differ); cure: a retake of each tell as one sheet`; my record held as UNKNOWN which tells those
+// are): keys.json names, sheet by sheet as the picture tool returned it, the key each figure is. This file reads from
+// it the sheets of every set of an attack and writes them in the same record. WHAT IT DOES NOT MEASURE: whether two
+// sheets' keys flicker to the eye; that is a look, judged at the size of the game, and no count holds it.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -27,7 +32,9 @@ const ROOT = join(__dirname, '..', '..', '..');
 const AT = 'assets-src/body-la1-castellan-vane';
 const PLAN = 'game-plan/ENEMIES-lords.md';
 const RECORD = `${AT}/keys-owed.json`;
-const ROW = 'O1565 (2)';
+const ROWS = ['O1565 (2)', 'O1565 (5)'];
+/** Figures of a sheet that are no key (keys.json, its note): the passed-in figure and a pose not kept. */
+const NO_KEY = ['yardstick', 'unused'];
 const LORD = 'Castellan Vane';
 const read = (rel: string): string => readFileSync(join(ROOT, rel), 'utf8');
 
@@ -66,10 +73,15 @@ function named(line: string, kind: Kind): number | null {
   return null;
 }
 
-interface Owes { set: string; card: string; kind: Kind; cardNames: number | null; holds: number; short: number }
-interface Record_ { row: string; plan: string; part: string; said: string; sets: Owes[]; short: Record<string, number>; shortInAll: number }
+interface Owes { set: string; card: string; kind: Kind; cardNames: number | null; holds: number; short: number; sheets: string[] }
+interface Record_ { rows: string[]; plan: string; part: string; keys: string; said: string; sets: Owes[]; short: Record<string, number>; shortInAll: number; ofMoreThanOneSheet: Record<string, string[]> }
+type Sheets = Record<string, { figures: string[] }>;
+/** The sheets a key stands on, by keys.json: one for a key that was cut from a take. */
+function sheetsOfKey(key: string, sheets: Sheets): string[] {
+  return Object.entries(sheets).filter(([, s]) => s.figures.includes(key)).map(([name]) => name);
+}
 /** Every set of an attack in his look, with what its card names and what it holds, in the part's order. */
-function owedOf(sets: Record<string, string[]>, cards: Map<string, string>): Owes[] {
+function owedOf(sets: Record<string, string[]>, cards: Map<string, string>, sheets: Sheets): Owes[] {
   const out: Owes[] = [];
   for (const [set, keys] of Object.entries(sets)) {
     const m = new RegExp(`^p\\d+-(v\\d+)-(${KINDS.join('|')})$`).exec(set);
@@ -78,48 +90,67 @@ function owedOf(sets: Record<string, string[]>, cards: Map<string, string>): Owe
     const line = cards.get(card);
     if (line === undefined) throw new Error(`the plan holds no card ${card} of ${LORD} with a line of keys`);
     const cardNames = named(line, kind);
-    out.push({ set, card, kind, cardNames, holds: keys.length, short: cardNames === null ? 0 : cardNames - keys.length });
+    const from = [...new Set(keys.flatMap((key) => sheetsOfKey(key, sheets)))].sort();
+    out.push({ set, card, kind, cardNames, holds: keys.length, short: cardNames === null ? 0 : cardNames - keys.length, sheets: from });
   }
   return out;
 }
 /** The record as this file reads the plan and the part today. */
-function recordOf(sets: Record<string, string[]>, cards: Map<string, string>): Record_ {
-  const owed = owedOf(sets, cards);
+function recordOf(sets: Record<string, string[]>, cards: Map<string, string>, sheets: Sheets): Record_ {
+  const owed = owedOf(sets, cards, sheets);
   const short: Record<string, number> = {};
+  const more: Record<string, string[]> = {};
   for (const kind of KINDS) short[kind] = owed.filter((o) => o.kind === kind).reduce((n, o) => n + Math.max(o.short, 0), 0);
+  for (const kind of KINDS) more[kind] = owed.filter((o) => o.kind === kind && o.sheets.length > 1).map((o) => o.set);
   return {
-    row: ROW, plan: PLAN, part: `${AT}/part.json`,
-    said: 'made by tests/world/rider/vane-keys-owed.test.ts from the plan\'s lines `Keys` and the part\'s sets; `cardNames` null: the card names no count of that kind; `short`: keys the card names more than the part holds',
-    sets: owed, short, shortInAll: Object.values(short).reduce((n, x) => n + x, 0),
+    rows: ROWS, plan: PLAN, part: `${AT}/part.json`, keys: `${AT}/keys.json`,
+    said: 'made by tests/world/rider/vane-keys-owed.test.ts from the plan\'s lines `Keys`, the part\'s sets and the sheets of keys.json; `cardNames` null: the card names no count of that kind; `short`: keys the card names more than the part holds; `sheets`: the sheets the picture tool returned that the set\'s keys were cut from; `ofMoreThanOneSheet`: the sets whose keys are of more than one sheet, by kind',
+    sets: owed, short, shortInAll: Object.values(short).reduce((n, x) => n + x, 0), ofMoreThanOneSheet: more,
   };
 }
 
 const part = JSON.parse(read(`${AT}/part.json`)) as { looks: { sets: Record<string, string[]> }[] };
 const sets = part.looks[0]!.sets;
 const cards = cardsOf(read(PLAN));
+const sheets = (JSON.parse(read(`${AT}/keys.json`)) as { sheets: Sheets }).sheets;
 
 describe('Castellan Vane, the keys his cards name and his part does not hold: counted from the plan and the part', () => {
   it('finds a line of keys for every card a set of an attack is named after, and every count it reads is a word it knows', () => {
-    const owed = owedOf(sets, cards);
+    const owed = owedOf(sets, cards, sheets);
     expect(owed.length).toBeGreaterThan(0);
     for (const o of owed) expect(cards.has(o.card), o.set).toBe(true);
     for (const kind of ['tell', 'rec'] as const) for (const o of owed.filter((x) => x.kind === kind)) expect(o.cardNames, o.set).not.toBeNull();
   });
 
   it('holds in no set more keys than its card names: the tells were brought to the plan\'s count and no further (the lead, Dec 5, 2026, 8:18 AM MT)', () => {
-    expect(owedOf(sets, cards).filter((o) => o.cardNames !== null && o.short < 0).map((o) => o.set)).toEqual([]);
+    expect(owedOf(sets, cards, sheets).filter((o) => o.cardNames !== null && o.short < 0).map((o) => o.set)).toEqual([]);
   });
 
   it('is not blind: a key taken out of a set is one key more short, and a set of a card the plan does not hold is refused', () => {
     const fewer = structuredClone(sets);
-    const first = owedOf(sets, cards).find((o) => o.cardNames !== null && o.holds > 0)!;
+    const first = owedOf(sets, cards, sheets).find((o) => o.cardNames !== null && o.holds > 0)!;
     fewer[first.set]!.pop();
-    expect(recordOf(fewer, cards).shortInAll).toBe(recordOf(sets, cards).shortInAll + 1);
-    expect(() => owedOf({ 'p1-v0-tell': [] }, cards)).toThrow();
+    expect(recordOf(fewer, cards, sheets).shortInAll).toBe(recordOf(sets, cards, sheets).shortInAll + 1);
+    expect(() => owedOf({ 'p1-v0-tell': [] }, cards, sheets)).toThrow();
   });
 
-  it('the record keys-owed.json says, set by set, what the card names, what the part holds and what is short, as this file reads them today', () => {
-    const now = recordOf(sets, cards);
+  it('finds every key of an attack on one sheet of keys.json and no more, and no figure that is no key among them', () => {
+    const keys = owedOf(sets, cards, sheets).flatMap((o) => sets[o.set]!);
+    expect(keys.filter((key) => sheetsOfKey(key, sheets).length !== 1)).toEqual([]);
+    expect(keys.filter((key) => NO_KEY.includes(key))).toEqual([]);
+  });
+
+  it('is not blind to the sheets: a key that stood on another sheet makes its set a set of one sheet more', () => {
+    const one = owedOf(sets, cards, sheets).find((o) => o.sheets.length === 1 && o.holds > 1)!;
+    const key = sets[one.set]![0]!;
+    const moved: Sheets = { ...structuredClone(sheets), 'a-sheet-of-this-test.png': { figures: [key] } };
+    moved[one.sheets[0]!]!.figures = moved[one.sheets[0]!]!.figures.filter((f) => f !== key);
+    const after = owedOf(sets, cards, moved).find((o) => o.set === one.set)!;
+    expect(after.sheets).toEqual(['a-sheet-of-this-test.png', one.sheets[0]].sort());
+  });
+
+  it('the record keys-owed.json says, set by set, what the card names, what the part holds, what is short and the sheets its keys were cut from, as this file reads them today', () => {
+    const now = recordOf(sets, cards, sheets);
     if (process.env.VANE_KEYS_OWED === 'write') writeFileSync(join(ROOT, RECORD), `${JSON.stringify(now, null, 1)}\n`);
     expect(existsSync(join(ROOT, RECORD)), RECORD).toBe(true);
     expect(JSON.parse(read(RECORD))).toEqual(now);
@@ -128,6 +159,10 @@ describe('Castellan Vane, the keys his cards name and his part does not hold: co
 
 describe('Castellan Vane, the keys his cards name: WANTED, NOT SO TODAY', () => {
   it.fails('WANTED, NOT SO TODAY (O1565 (2); waits on the look sample): every set of an attack holds as many keys as its card names', () => {
-    expect(owedOf(sets, cards).filter((o) => o.short > 0).map((o) => `${o.set}: ${o.short} short`)).toEqual([]);
+    expect(owedOf(sets, cards, sheets).filter((o) => o.short > 0).map((o) => `${o.set}: ${o.short} short`)).toEqual([]);
+  });
+
+  it.fails('WANTED, NOT SO TODAY (O1565 (5); waits on the look sample): the keys of every tell were cut from one sheet', () => {
+    expect(owedOf(sets, cards, sheets).filter((o) => o.kind === 'tell' && o.sheets.length > 1).map((o) => `${o.set}: ${o.sheets.join(', ')}`)).toEqual([]);
   });
 });
