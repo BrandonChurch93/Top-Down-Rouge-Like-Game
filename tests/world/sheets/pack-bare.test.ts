@@ -55,7 +55,7 @@ const takeIn = (rel: string): void => {
   taken.add(rel);
   const text = readFileSync(join(ROOT, rel), 'utf8');
   lay(rel, text);
-  for (const m of text.matchAll(/^import\s[^'"]*['"](\.{1,2}\/[^'"]+)['"]/gm)) takeIn(posix(relative(ROOT, resolve(dirname(join(ROOT, rel)), m[1]!))));
+  for (const m of text.matchAll(/(?:^|;[ \t]*)import\s[^'"]*['"](\.{1,2}\/[^'"]+)['"]/gm)) takeIn(posix(relative(ROOT, resolve(dirname(join(ROOT, rel)), m[1]!))));
 };
 
 // the test's one original of a single picture and its one menus' picture: a few px each, painted by the test
