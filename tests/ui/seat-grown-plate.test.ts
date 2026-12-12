@@ -75,10 +75,11 @@ const LIST = 'made list';
  * that line are out of sight (src/ui/compose.ts `cut`: a word wholly out of sight is dropped), as on a list scrolled so, or at rest where the planning's own list ends
  * in the middle of the plate (the second helper's twins of the save that cannot be read, on the sideways phone at the larger Text sizes).
  */
-function cutAtLine(held: Held): Held {
-  const out = grown(held);
-  const { plate } = plateOf(out.file)!;
-  const second = plate.children!.find((kid) => kid.name.endsWith(MADE))!;
+function cutAtLine(held: Held, whole = false): Held {
+  const out = whole ? { ...held, file: structuredClone(held.file) } : grown(held);
+  const { plate, lines } = plateOf(out.file)!;
+  // `whole`: the plate as carried, of a word and one line, the window ending where that line begins.
+  const second = whole ? lines[0]! : plate.children!.find((kid) => kid.name.endsWith(MADE))!;
   const [x, y, width, height] = plate.box as [number, number, number, number];
   const homeOf = (list: LayoutElement[]): LayoutElement[] | null => {
     if (list.includes(plate)) return list;
@@ -251,6 +252,20 @@ describe('the seat on a plate grown for a second line under its word (O3220)', (
     const faults: string[] = [];
     for (const held of cases) {
       const [whole, cut] = [seatOn(grown(held)), seatOn(cutAtLine(held))];
+      expect(cut.plate, who(held)).toEqual(whole.plate);
+      for (const thing of ['socket', 'rule', 'word'] as const) for (const side of ['x', 'y', 'width', 'height'] as const) {
+        if (Math.abs(cut[thing][side] - whole[thing][side]) > FINE) faults.push(`${who(held)}: the ${thing}'s ${side} ${whole[thing][side].toFixed(2)} becomes ${cut[thing][side].toFixed(2)}`);
+      }
+    }
+    expect(faults).toEqual([]);
+  }, READS_FILES_MS);
+
+  // THE SAME ON THE PLATE AS CARRIED, of a word and one line (the two are one block in the middle of the plate's face, src/ui/strip-words.ts `capsOnPlates`): with the
+  // line under the window's foot the word was read as alone on its plate and set in the plate's middle, and came back as the list brought the line into sight.
+  it('a list\'s window that leaves the one line of a carried plate out of sight changes nothing of the seat either, and the word stands where it stands over its line', () => {
+    const faults: string[] = [];
+    for (const held of cases) {
+      const [whole, cut] = [seatOn(held), seatOn(cutAtLine(held, true))];
       expect(cut.plate, who(held)).toEqual(whole.plate);
       for (const thing of ['socket', 'rule', 'word'] as const) for (const side of ['x', 'y', 'width', 'height'] as const) {
         if (Math.abs(cut[thing][side] - whole[thing][side]) > FINE) faults.push(`${who(held)}: the ${thing}'s ${side} ${whole[thing][side].toFixed(2)} becomes ${cut[thing][side].toFixed(2)}`);
