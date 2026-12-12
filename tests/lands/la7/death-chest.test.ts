@@ -48,13 +48,27 @@
 //         its death, the tick the boss's own record keeps; of source `boss`, a giant's too, and `war` for a
 //         Runner. On every tick from that one until the wait has run the chest is not touched, not opened
 //         and not on the list of the touched, though the knight is inside its touch radius; it opens on the
-//         tick the wait has run, no tick sooner or later. A Runner's opens with no fewer places than
-//         `runner_chest_min`, the stronger Runner's with `runner.dread_chest`.
+//         first tick on which the wait has run AND the fall is over (THE FALL, below), no tick sooner or
+//         later, and in the ticks between it is not opened and its screen is not up. A Runner's opens with
+//         no fewer places than `runner_chest_min`, the stronger Runner's with `runner.dread_chest`.
 //       - THE BODY THAT ENDS A LEVEL drops no chest: none is dropped, none lies on the ground, the run ends
 //         by the route `clear` and the clock is held `cleared`.
 //   (C) THE RUNNER THAT GETS AWAY (the body's health filled each tick, the bed's far rider): the loop says
 //       `bossEscaped`, no chest is dropped then or in the wait after, none lies on the ground, and the
 //       boss's record keeps no tick of a death (NO_TICK).
+//
+// THE FALL (the lead's bb66 and ct96 of Dec 11, 2026, 1:24 AM MT, his working pick by rule 24, the keeper's
+// row O3029: "a chest touched inside the fall of a middle boss does not open inside it. It is queued and
+// opens on the step the fall ends, before any queued hand"; the contract's BossModule.falling, asked by the
+// loop ahead of the chest's arm): the chest's own wait is shorter than the fall by a key less a tick, so a
+// knight who stands on it touches it inside the fall, and it opens on the step the fall ends. This file
+// asks the word of the tree's own bosses' module on every tick from the death's (THE TURN of Dec 12, 2026,
+// asked by the landing builder: on the cut of the eighth round, 13e37adf, the file as it stood held the
+// wait alone and read 68 ticks for its 54, 36 failed of 108, STATED by him). Where the word stands, its
+// ticks are held to be the data's two times together, the hitstop and the fall.
+// PICK (a tree whose bosses' module has no such word, as main e6621f0f): the fall holds nothing there, and
+// the chest opens on the tick the wait has run, as this file held it before. To undo once the word is on
+// main: `fallen` below is asked without its `?`, and the condition of (the fall's ticks) goes.
 //
 // NOT HELD: the picture of a death, its dust ring, its spray, "no pools, no dismemberment", "never blood"
 // (the scene's and the painted look: NOT NOW); "pays 1, 3 or 5" and the odds of a chest (the chests' own
@@ -71,6 +85,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { warChestOdds } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import { NO_TICK, levelId, ticksOf } from '../../../src/sim/contract/index';
+import type { Ctx } from '../../../src/sim/contract/index';
 import type { LevelId, State } from '../../../src/sim/contract/types';
 import { bossChestWaitTicks } from '../../../src/sim/field/chest-wait';
 import { data } from '../../sim/integration/bed';
@@ -189,6 +204,12 @@ interface Ride {
   within: number;
   /** Steps before the wait had run on which the chest was touched, opened, on the list of the touched, or its screen was up. */
   early: number;
+  /** Whether the tree's bosses' module has the word `falling` (THE FALL). */
+  word: boolean;
+  /** Ticks of the world from the death's tick on which the bosses' module said `falling`; 0 where it has no such word. */
+  fall: number;
+  /** Steps from the tick the wait had run, while the module said `falling`, on which the chest was opened or its screen was up. */
+  inFall: number;
   /** The tick the chest opened and its count of places; the tick it was collected; NO_TICK where none. */
   opened: number;
   count: number;
@@ -208,13 +229,18 @@ function ride(where: Where, seed: number, strike: boolean): Ride {
   const touch = data.number(TOUCH);
   const out: Ride = {
     form: '', struck: NO_TICK, died: NO_TICK, escaped: NO_TICK, saidLast: null, record: [], drops: [], waited: 0, within: 0, early: 0,
+    word: false, fall: 0, inFall: 0,
     opened: NO_TICK, count: 0, collected: NO_TICK, after: 0, onGround: 0, ended: '', route: '', clock: '',
   };
   let id = -1;
   let came = NO_TICK;
   let steps = 0;
   let counted = NO_TICK;
+  let fell = NO_TICK;
   let chest: { id: number; x: number; y: number } | undefined;
+  // THE FALL: the word of the tree's own bosses' module, asked as the loop asks it; absent on a tree without it (the PICK).
+  const fallen = (sim.modules.boss as { falling?: (state: State, ctx: Ctx) => boolean }).falling;
+  out.word = fallen !== undefined;
   while (state.run.end === null && steps < cap && out.ended === '') {
     const body = id < 0 ? undefined : state.enemies.find((e) => e.id === id && !e.gone);
     hands(state, strike ? -1 : id);
@@ -263,6 +289,14 @@ function ride(where: Where, seed: number, strike: boolean): Ride {
         if (dx * dx + dy * dy <= touch * touch) out.within += 1;
       }
       if (lies === undefined || lies.touched || lies.opened || state.field.touchedChests.includes(chest.id) || state.run.overlay?.kind === 'chest') out.early += 1;
+    }
+    if (out.died !== NO_TICK && fallen?.(state, sim.ctx) === true) {
+      if (tick !== fell) {
+        fell = tick;
+        out.fall += 1;
+      }
+      const lies = chest === undefined ? undefined : state.field.chests.find((c) => c.id === chest!.id);
+      if (tick >= out.died + WAIT && (lies === undefined || lies.opened || state.run.overlay?.kind === 'chest')) out.inFall += 1;
     }
     if (out.collected !== NO_TICK) out.ended = 'the chest is collected';
     if (out.escaped !== NO_TICK) {
@@ -319,12 +353,15 @@ describe('l.19 on the real loop: the death of each body of the land and what it 
       expect(r.drops.map((d) => [d.tick, d.source]), 'the chests dropped: the tick and the source').toEqual([[r.died, where.runner ? 'war' : 'boss']]);
     });
 
-    it.each(SEEDS)('$name: the chest is not touched while the wait runs, though the knight is on it, and opens on the tick the wait has run', ({ seed }) => {
+    it.each(SEEDS)('$name: the chest is not touched while the wait runs, though the knight is on it, and opens on the first tick the wait has run and the fall is over', ({ seed }) => {
       const r = rideOf(where, seed, true);
       expect(r.waited, 'ticks from the death\'s on which the chest lay before the wait had run').toBe(WAIT);
       expect(r.within, 'of them, ticks the knight was inside its touch radius').toBeGreaterThan(0);
       expect(r.early, 'steps on which it was touched, opened, listed or on the screen before the wait had run').toBe(0);
-      expect(r.opened - r.died, 'ticks from the death to the opening').toBe(WAIT);
+      if (r.word) expect(r.fall, 'the fall\'s ticks: the hitstop and the fall together').toBe(ticksOf(data.number(HITSTOP) + data.number(FALL)));
+      else expect(r.fall, 'the fall\'s ticks on a tree without the word').toBe(0);
+      expect(r.inFall, 'steps after the wait, inside the fall, on which it was opened or on the screen').toBe(0);
+      expect(r.opened - r.died, 'ticks from the death to the opening').toBe(Math.max(WAIT, r.fall));
       expect(r.ended, `the ride's end, collected at ${r.collected}`).toBe('the chest is collected');
       expect(r.onGround, 'chests the field holds').toBe(r.drops.length);
     });
