@@ -15,6 +15,261 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 157: the 358 rows that stood in sweeps 2 and 8 to 72, each ridden again alone with the word and the bail: 142 held and red, 210 stand, 3 that stood are red now, 3 without an end; two heads of mine that never landed, found by reading (Dec 12, 2026, 1:29 PM MT, clock read)
+
+NO HEAD OF TESTS OR SRC IN THIS RECORD: nothing was written but this file. The sweep's head is unchanged,
+agent/elites-sweep 4591004595eb2afc1d8996105516f2c5afc62669 (a head over main
+e6621f0fdf6f2c4562263d43346b18fddb1ead77; the eighth round's main 02dfdff035c829feb1a1b9021385ca3a125d15e6
+is not in my store, and nothing is fetched before the prober's line). Free disk 7151 MB (read). Every git of
+this stretch ran under GIT_NO_LAZY_FETCH=1.
+
+THE ORDER (the lead's el59, 8:40 AM): "all 358 rows ride again, each alone with the word and the bail ... a
+row that the record calls standing and that reads red does not stop the run; write it down and ride on ...
+Bring me the sheet at its end in four lots: held and red, standing and still standing, standing and now red,
+without an end." The prober's GO of 8:42:07 AM: one row at a time, alone, niced, 300 s a row, the file
+written back whole after each, the tool stopping under 4,000 MB.
+
+THE RIDE, MEASURED. 8:42:33 AM to 1:18:50 PM (the tool's own stamps), on the tree of 45910045; the list
+/tmp/m3/f213/list.txt, md5 8e24de48923c446201b09c0f339308ce: every row of sweeps 8 to 72 the sweep tool did
+not call caught (355 that stood and the 2 without an end of sweeps 27 and 47) and the row without an end of
+sweep 2. The tool (/tmp/m3/sweep/rerun2.py) lays the row's change ON DISK in the one file of src, rides the
+folder's fast tests (the real-loop and soak files left out) with --fsModuleCache=false and --bail=1, niced,
+kills the group at 300 s, and writes the file back; the rows' own seconds sum to 16,576. No row STOPPED
+under the disk's line, none LINE MOVED, none NOT APPLIED. After it the four files of src are the kept copies
+by hash (play.ts c380dc1561ddae0b17c3edbfb5f222154a95422c, cards.ts
+52e391e4ea1ed8899a616fa7c2989ac6abc0fb58, reads.ts 3538a1c596ea7f027959b530f95ead2d01d8458f, way.ts
+976c73ba60bf6a248fe81da821149521f9d8c2cf), git status --short --no-renames 0 lines, no vitest alive.
+
+THE FIRST PASS BY KIND, 358 rows: 210 exit 0; 146 red by a failed test, 145 by a failed clause and 1 by a
+throw; 1 exit 1 with no red read (sweep 47 row 11); 1 VOID (sweep 48 row 17, exit 143). Each red row that
+was not red by its own sweep's test was read in this record before it was put in a lot.
+
+LOT 1, HELD AND RED: 142, the record's own count of held to sweep 72 (142); every sweep's reds sum to the
+record's held of that sweep and its greens to its "change nothing" and "named", so no held row stands and
+none is lost. 133 are red by a clause of their own sweep's test. Eight are red by a test of another name and
+held by the record's own word:
+- sweep 23 row 8 (play.ts l.669 `moved`, "Math.min(" to "Math.max("): moved to held at the sixty-third's
+  tally; red by the sixty-third's test.
+- sweep 28 row 14 (play.ts l.1231 `shown`, ">" to ">="): ELITES 112: held in cards-window.test.ts.
+- sweep 31 row 14 (play.ts l.1229 `shown`, ">" to ">="): ELITES 115: held in cards-window.test.ts.
+- sweep 31 row 24 (play.ts l.1931 `keepBand`, ">=" to ">"): ELITES 115: held in bands.test.ts.
+- sweep 32 row 18 (play.ts l.1494 `unrest`, "&&" to "||"): ELITES 116: held in ridge-crest.test.ts.
+- sweep 35 row 8 (play.ts l.1231 `shown`, "<" to "<="): ELITES 120: held in cards-window.test.ts.
+- sweep 59 row 14 (play.ts l.1518 `ruleSiteFree`, "else if (" to "if ("): ELITES 139: held in
+  patches.test.ts (`ruleSiteFree`).
+- sweep 60 row 15 (play.ts l.1633 `seedPatch`, ".push(" to ".unshift("): moved to held at the sixty-sixth's
+  tally (ELITES 146, `seedPatch`); red by the sixty-sixth's test.
+The last of the 142 is sweep 48 row 17 (play.ts l.1733 `packRidges`, "continue;" to "break;"), held by
+ELITES 127. Its first ride is VOID: exit 143 after 4 s with no json written, a SIGTERM, where the tool kills
+by SIGKILL alone and only at 300 s; by the sheet's seconds it began 10:46:52 AM. In the same minute a plain
+read of mine (grep, sed and cat; no git, no vitest) came back exit 143 with no output. What sent the signal
+is UNKNOWN; the prober wrote it down as a fault of the seat, not of the tool, and said it to the lead. No
+second exit 143 in any sheet. Ridden again alone, 1:19:22 PM to 1:19:43 PM: exit 1, 1 failed test, a clause
+of the forty-eighth sweep's own test ("the second ridge's crest is asked on its tick: expected +0 to be 1"),
+21 s.
+
+LOT 2, STANDING AND STILL STANDING: 210: 202 of the record's "change nothing" and its 8 named and not held
+(sweeps 9, 26, 31, 33, 34, 46, 52 and 54, one each, by the record's counts). SLOW AND GREEN, the two rows
+that drop the cards' memo: sweep 59 row 35 (cards.ts l.1580 `eliteCards`, "built.set(key, cards);" to ""),
+253 s and sweep 72 row 54 (cards.ts l.1578 `eliteCards`, "if (" to "if (true ||"), 257 s; exit 0 under the
+300 s, and near it.
+
+LOT 3, STANDING AND NOW RED: 3, a gain. Each was ruled a change of nothing on the cards as they stand, and
+is caught now by a later sweep's made case:
+- sweep 12 row 16 (play.ts l.2238 `show`, "&&" to "||"), the line "const card = bag && bag.card >= 0 ?
+  cards[bag.card] : undefined;": by the seventy-first sweep's test (a throw); 32 s. The record, ELITES 97:
+  "changes nothing, STATED by reading".
+- sweep 14 row 16 (play.ts l.2237 `show`, ">" to ">="), the line "const bag = cards.length > 0 ? bagOf(e,
+  cards.length) : null;": by the seventy-first sweep's test; 31 s. The record, ELITES 99: "changes nothing,
+  STATED by reading".
+- sweep 19 row 13 (play.ts l.1111 `inSight`, "return true;" to "return false;"), the line "if (!(d > 0))
+  return true;": by the fifty-first sweep's test; 32 s. The record, ELITES 103: STATED by a probe that is no
+  test, "the change could only keep a card from beginning".
+In the tally the three move from "change nothing" to "held".
+
+LOT 4, WITHOUT AN END: 3.
+- sweep 2 row 22 (cards.ts l.522 `turn`, "*" to "/"), the record's row without an end of sweep 2: red by a
+  clause AT THE BAIL, 8 s (trims-marks.test.ts, the veteran Double-X Volley).
+- sweep 27 row 34 (cards.ts l.522 `turn`, "*" to "/"), the record's DID NOT END of sweep 27: red by a clause
+  AT THE BAIL, 5 s (the third sweep's test). Without the bail the record has both without an end in 300 s;
+  no ride without it was made here, so what they read without it now is UNKNOWN.
+- sweep 47 row 11 (play.ts l.1291 `seedPools`, "+=" to "-="), the line "for (let d = pool.spot; d < len; d
+  += pool.spot) spots.push({ x: stop.x - lock.ux * (len - d), y: stop.y - loc", the record's DID NOT END of
+  sweep 47: exit 1 after 211 s with no red read, its log overwritten by the next row. Ridden again alone on
+  the prober's line with its log and json kept (/tmp/m3/f213/s47r11.log and .json), 1:19:50 PM to 1:21:59
+  PM: exit 1 after 129 s. NO TEST ENDED RED: the json reads 0 failed tests and 907 passed, 66 files of which
+  16 failed with no failed test in them; the log holds 14 times "JavaScript heap out of memory". So the
+  change is a loop with no end that fills a worker's heap until node kills the worker; the run ends by the
+  workers' death and by no clause. Named apart, never counted caught. No test can end such a loop but by its
+  own time limit; none is written.
+
+THE WHOLE SHEET, a line a sweep (row, file and line:column of the change as the tool's files have them; the
+changes themselves are in /tmp/m3/sweep/res-N.tsv, in no commit):
+- sweep 2: without an end 1: row 22 cards:522:45.
+- sweep 8: held and red 2: row 4 play:680:42, row 5 play:848:13; stands 2: row 1 play:372:34, row 17
+  play:2344:16.
+- sweep 9: held and red 6: row 1 play:325:141, row 3 play:669:15, row 6 play:1016:61, row 13 play:1905:9,
+  row 16 play:2330:12, row 17 play:2365:70; stands 1: row 12 play:1739:91.
+- sweep 10: held and red 2: row 0 play:219:46, row 17 play:2350:46; stands 2: row 6 play:974:10, row 16
+  play:2324:15.
+- sweep 11: held and red 1: row 4 play:675:26; stands 2: row 6 play:991:15, row 7 play:1208:34.
+- sweep 12: held and red 2: row 12 play:1897:54, row 17 play:2458:55; stood and now red 1: row 16
+  play:2238:18.
+- sweep 13: stands 2: row 4 play:701:22, row 11 play:1663:16.
+- sweep 14: stood and now red 1: row 16 play:2237:26.
+- sweep 15: held and red 2: row 2 play:228:24, row 34 play:2278:16; stands 2: row 4 play:472:9, row 6
+  play:621:22.
+- sweep 16: held and red 3: row 20 play:1440:61, row 22 play:1577:83, row 33 play:2132:29; stands 4: row 11
+  play:883:9, row 12 play:949:34, row 14 play:1111:9, row 35 play:2282:21.
+- sweep 17: held and red 3: row 3 play:451:46, row 12 play:1052:141, row 32 play:2280:46; stands 4: row 8
+  play:727:34, row 31 play:2239:32, row 33 play:2340:18, row 35 play:2498:53.
+- sweep 18: stands 3: row 5 play:1443:50, row 6 play:1516:70, row 7 play:1580:50.
+- sweep 19: held and red 1: row 29 play:2136:77; stands 1: row 16 play:1291:27; stood and now red 1: row 13
+  play:1111:16.
+- sweep 20: held and red 3: row 12 play:1016:46, row 30 play:2280:35, row 33 play:2458:82; stands 6: row 4
+  play:471:12, row 13 play:1128:18, row 14 play:1144:19, row 22 play:1663:25, row 32 play:2340:26, row 39
+  reads:119:40.
+- sweep 21: held and red 2: row 21 play:1588:29, row 33 play:2456:12; stands 3: row 6 play:568:32, row 10
+  play:723:13, row 32 play:2353:17.
+- sweep 22: held and red 3: row 7 play:657:69, row 20 play:1583:64, row 23 play:1830:49; stands 3: row 10
+  play:727:15, row 28 play:2128:15, row 32 play:2337:25.
+- sweep 23: held and red 5: row 5 play:535:36, row 8 play:669:33, row 10 play:734:13, row 12 play:1054:68,
+  row 18 play:1454:28; stands 4: row 0 play:197:13, row 6 play:585:32, row 13 play:1129:18, row 30
+  play:2239:10.
+- sweep 24: held and red 1: row 2 play:276:34; stands 1: row 10 play:745:23.
+- sweep 25: held and red 2: row 16 play:2123:18, row 18 play:2344:74; stands 2: row 2 play:543:14, row 22
+  cards:1460:39.
+- sweep 26: held and red 2: row 27 play:2063:37, row 33 play:2346:75; stands 2: row 32 play:2313:57, row 37
+  cards:1247:50.
+- sweep 27: held and red 1: row 14 play:1239:48; stands 2: row 3 play:372:25, row 13 play:1150:91; without
+  an end 1: row 34 cards:522:16.
+- sweep 28: held and red 5: row 4 play:453:64, row 14 play:1231:20, row 19 play:1530:52, row 31
+  play:2296:22, row 39 cards:1461:32; stands 2: row 10 play:745:149, row 11 play:1037:19.
+- sweep 29: held and red 1: row 6 play:628:51; stands 1: row 30 play:2239:19.
+- sweep 30: held and red 2: row 5 play:1577:56, row 13 cards:1568:70; stands 2: row 1 play:568:61, row 6
+  play:1663:7.
+- sweep 31: held and red 3: row 14 play:1229:104, row 24 play:1931:18, row 27 play:2132:25; stands 4: row 5
+  play:499:25, row 7 play:568:22, row 22 play:1663:11, row 38 cards:1247:92.
+- sweep 32: held and red 3: row 1 play:220:73, row 18 play:1494:96, row 32 play:2498:44; stands 1: row 31
+  play:2346:181.
+- sweep 33: stands 4: row 2 play:418:50, row 12 play:1274:56, row 13 play:1440:23, row 19 play:1740:126.
+- sweep 34: held and red 2: row 24 play:1897:78, row 38 cards:1029:77; stands 1: row 37 cards:862:68.
+- sweep 35: held and red 1: row 8 play:1231:42; stands 1: row 15 play:1663:50.
+- sweep 36: held and red 1: row 19 play:1590:47.
+- sweep 37: stands 2: row 2 play:220:134, row 16 play:2458:109.
+- sweep 46: held and red 4: row 18 play:1735:44, row 24 play:2207:91, row 35 cards:1073:62, row 37
+  cards:1328:40; stands 14: row 1 play:242:87, row 3 play:596:88, row 5 play:714:35, row 6 play:730:6, row 7
+  play:923:83, row 10 play:1188:57, row 17 play:1663:35, row 19 play:1835:41, row 22 play:2123:59, row 28
+  play:2356:103, row 32 cards:687:50, row 33 cards:761:162, row 36 cards:1247:15, row 39 way:42:40.
+- sweep 47: held and red 7: row 5 play:725:6, row 17 play:1729:30, row 18 play:1748:6, row 24 play:2201:29,
+  row 27 play:2326:8, row 28 play:2362:10, row 30 cards:535:24; stands 7: row 3 play:629:66, row 6
+  play:736:8, row 9 play:1078:18, row 15 play:1580:24, row 23 play:2173:106, row 32 cards:689:119, row 38
+  reads:33:57; without an end 1: row 11 play:1291:36.
+- sweep 48: held and red 6: row 14 play:1455:79, row 16 play:1589:77, row 17 play:1733:6, row 33
+  cards:725:97, row 35 cards:1063:97, row 37 cards:1575:64; stands 10: row 0 play:228:41, row 3 play:569:36,
+  row 12 play:1317:24, row 18 play:1767:50, row 23 play:2167:29, row 27 play:2324:42, row 29 play:2365:105,
+  row 32 cards:688:73, row 38 reads:75:104, row 39 reads:132:28.
+- sweep 49: held and red 7: row 2 play:383:24, row 7 play:906:14, row 9 play:977:19, row 11 play:1269:29,
+  row 18 play:1662:35, row 25 play:2197:10, row 36 cards:1120:151; stands 9: row 3 play:568:94, row 8
+  play:944:75, row 10 play:1112:35, row 21 play:2027:64, row 22 play:2060:37, row 28 play:2317:88, row 29
+  play:2340:36, row 32 cards:621:70, row 39 reads:140:36.
+- sweep 50: held and red 2: row 16 play:1513:54, row 36 cards:901:138; stands 11: row 6 play:715:46, row 7
+  play:811:17, row 8 play:812:10, row 9 play:1024:72, row 11 play:1189:34, row 14 play:1443:24, row 19
+  play:1740:53, row 20 play:1830:43, row 21 play:1915:14, row 35 cards:690:231, row 37 cards:1072:30.
+- sweep 51: held and red 5: row 1 play:666:21, row 5 play:1328:75, row 6 play:1482:57, row 8 play:1906:14,
+  row 11 play:2288:13; stands 2: row 2 play:806:39, row 12 play:2331:27.
+- sweep 52: held and red 3: row 5 play:461:111, row 14 play:1113:67, row 37 cards:638:53; stands 11: row 3
+  play:217:65, row 10 play:745:109, row 12 play:811:65, row 18 play:1274:20, row 24 play:1663:60, row 36
+  cards:621:143, row 38 cards:687:84, row 39 cards:689:144, row 40 cards:690:62, row 45 cards:1247:102, row
+  46 reads:132:57.
+- sweep 53: held and red 1: row 9 cards:689:199; stands 3: row 8 cards:621:51, row 10 cards:690:209, row 11
+  cards:1229:17.
+- sweep 54: stands 3: row 1 cards:621:162, row 2 cards:689:169, row 3 cards:690:303.
+- sweep 55: stands 14: row 0 cards:621:92, row 1 cards:689:75, row 2 cards:689:94, row 3 cards:689:179, row
+  4 cards:689:248, row 6 cards:690:91, row 7 cards:690:116, row 8 cards:690:159, row 9 cards:690:185, row 10
+  cards:690:255, row 11 cards:690:279, row 12 cards:690:327, row 13 cards:690:349, row 14 cards:690:371.
+- sweep 56: held and red 2: row 17 play:1762:4, row 30 cards:227:79; stands 6: row 3 play:736:8, row 9
+  play:976:13, row 13 play:1442:7, row 18 play:1915:6, row 23 play:2116:6, row 36 way:20:55.
+- sweep 57: held and red 2: row 17 play:1768:2, row 29 play:2474:4; stands 4: row 3 play:727:48, row 4
+  play:760:2, row 26 play:2331:27, row 33 cards:1260:10.
+- sweep 58: held and red 1: row 4 play:759:2; stands 6: row 3 play:729:6, row 5 play:782:54, row 8
+  play:928:10, row 22 play:2094:6, row 25 play:2259:6, row 28 play:2465:4.
+- sweep 59: held and red 1: row 14 play:1518:6; stands 5: row 8 play:974:17, row 19 play:2031:11, row 21
+  play:2080:45, row 28 play:2467:4, row 35 cards:1580:4.
+- sweep 60: held and red 2: row 9 play:983:16, row 15 play:1633:16; stands 3: row 1 play:568:94, row 18
+  play:1815:4, row 19 play:1923:2.
+- sweep 61: held and red 4: row 4 play:764:2, row 17 play:1771:2, row 22 play:2112:6, row 23 play:2130:12;
+  stands 5: row 1 play:536:7, row 7 play:898:2, row 11 play:1128:25, row 21 play:2089:35, row 27
+  play:2362:10.
+- sweep 62: held and red 5: row 5 play:768:2, row 31 cards:820:113, row 32 cards:1133:77, row 33
+  cards:1203:138, row 34 cards:1429:34; stands 3: row 0 play:181:2, row 3 play:730:6, row 25 play:2272:28.
+- sweep 63: held and red 2: row 2 play:669:26, row 6 play:887:2; stands 3: row 11 play:1140:6, row 12
+  play:1334:4, row 32 cards:1250:10.
+- sweep 64: held and red 1: row 12 play:1027:35; stands 2: row 21 play:1797:4, row 24 play:2049:45.
+- sweep 65: held and red 6: row 1 play:477:4, row 9 play:936:4, row 10 play:948:4, row 11 play:981:38, row
+  23 play:1925:52, row 35 play:2473:4; stands 3: row 0 play:100:2, row 8 play:895:2, row 27 play:2106:6.
+- sweep 66: held and red 6: row 6 play:773:18, row 14 play:1272:6, row 16 play:1482:16, row 24 play:2050:6,
+  row 33 play:2351:97, row 34 play:2466:4; stands 2: row 9 play:941:46, row 21 play:1804:4.
+- sweep 67: held and red 4: row 1 play:503:19, row 16 play:1465:45, row 32 play:2326:8, row 34 play:2468:4;
+  stands 3: row 6 play:776:2, row 11 play:1007:10, row 12 play:1023:17.
+- sweep 68: held and red 5: row 4 play:832:113, row 9 play:1422:34, row 12 play:1674:33, row 18 play:2142:6,
+  row 22 play:2432:28.
+- sweep 69: held and red 3: row 10 play:767:2, row 12 play:925:18, row 50 cards:966:29; stands 3: row 5
+  play:569:84, row 19 play:1141:6, row 24 play:1440:45.
+- sweep 70: held and red 2: row 0 play:136:43, row 8 play:2418:18.
+- sweep 71: held and red 1: row 32 play:2014:18; stands 6: row 3 play:324:56, row 10 play:790:85, row 36
+  play:2128:10, row 45 cards:606:18, row 46 cards:769:119, row 56 way:18:2.
+- sweep 72: held and red 1: row 38 play:2214:27; stands 8: row 1 play:178:2, row 13 play:954:25, row 14
+  play:1007:2, row 16 play:1185:2, row 35 play:2089:8, row 39 play:2258:72, row 50 cards:1247:6, row 54
+  cards:1578:2.
+
+TALLY, sweeps 8 to 74 (ELITES 156's figures with the three of lot 3 moved): 2,022 changes, 1,649 caught, 2
+did not end, 371 stood: 149 held, 214 change nothing, 8 named and not held. The two that did not end stay so
+in the tally: one is red at the bail and without an end without it (sweep 27), one ends by no clause (sweep
+47).
+
+TWO HEADS OF MINE THAT NEVER LANDED, found by reading my own store under the flag for the prober's ask of
+10:33 AM (his list of all seats for the lead's ninth; my answer to him 10:44 AM, heads a to i):
+- agent/elites-band-when 8d66f8d457d507da17af7243aebd3993f9ebb4ab (ELITES 77, Dec 10; "for the round after",
+  the lead's el25 to el28). The data's half, 258ee611b993eb3b024f3250253ee457640ff743, IS under e6621f0f; my
+  half (the red 27defdcc, the cure 47362401) IS NOT: e6621f0f's src/sim/enemies/elites/play.ts l.1792 types
+  a name of the game, "const ON_COOLDOWN: readonly string[] = ['Houndmaster'];", where the cure asks the
+  data's word bandWhen.
+- agent/elites-o2796-acolyte 53bac50e797a4501d332a13d5d2ef9a1b795a8f8 (ELITES 118, Dec 11; row O2796's
+  rest): tests/sim/boss/giant-death-land-rule-la6-la8.test.ts, blob ca3956ed there; e6621f0f holds the older
+  text, blob 851d25f4.
+THE LEAD'S el60 (11:38 AM), MEASURED BY HIM on main 02dfdff0 and STATED to me: play.ts l.1809 still types
+the name there and the file holds no bandWhen; the Acolyte's file is blob 851d25f4 there. "YOUR PICK YES,
+both: (1) a new head for the swap over 02dfdff0, the failing test first, then the cure; (2) the Acolytes
+file as one commit, tests alone, over the same base. The base and its fetch are the probers line." Neither
+is begun. Why they never landed is UNKNOWN to me; I did not read my heads against main after each round, and
+I do now.
+
+THE KEEPER (rev 312, 12:50 PM): O2796 stays open until that commit lands; floor reader 5 reads O3067 as
+buildable now. Answered: its failing test stands since Dec 11 (agent/elites-o3067-red
+1ad2c7517988a71f86e40da346cef324028ac989); the cure is a mover and waits on the lead's line. Asked of the
+lead in el138 with my pick (the cure of ELITES 116, a name of its own over 02dfdff0, after the two heads of
+el60).
+
+BREACHES OF MY OWN RULES, each mended in the next mail: (1) 9:41 AM, a claim about a row sent before it was
+read in the record; (2) 12:52 PM, a stamp on a line to the keeper typed without a read of the clock; (3)
+1:23 PM, in the end's mail to the prober "144 red by a failed clause" typed and not computed; computed, the
+first pass reads 146 red by a failed test, 145 by a clause and 1 by a throw. (4) In the same mails the three
+rows of lot 3 were each called "STATED by reading" in the record; the third (sweep 19 row 13) is STATED
+there by a probe; said right here and to the lead and the prober with this record's sha.
+
+NOT RUN in this stretch: the whole npm test, the build, the real-loop and soak files, tests/ui/carry.test.ts
+and tests/ui/carried-blanks.test.ts, a ride of any row without the bail, a longer ride of sweep 73 row 4
+(the lead orders none), anything on main 02dfdff0.
+
+MAILS: the sandbox prober (the begin, a line each hour, the void row, the end and its mend; his list of
+heads); the lead el137 (the two heads) and el138 (the sheet); the keeper (O2796, O3067).
+
+NEXT, in this order, each named to the prober before it begins: the swap of bandWhen and the Acolyte's file
+over 02dfdff0 (el60); the Caller's clause in tests/lands/la5/elite-cards.test.ts over bb459ffc (the lords'
+builder's yes of 8:40 AM with his two asks) and the made case in my folder; O1738, the four aura words (the
+lead's yes of el57: the failing test first, each outside owner told before the cure commits); sweep 75.
+
 ## ELITES 156: the seventy-fourth sweep, eleven of 56 stand: four held by eight new tests, tsc refuses two, five change nothing (head 45910045); O2499's one test (a67f4a46); a second fault of the sweep tool, mended; the 201 caught rows of sweeps 70 to 74 ridden again and read by their own red (Dec 12, 2026, 8:38 AM MT, clock read)
 
 HEADS. agent/elites-sweep 4591004595eb2afc1d8996105516f2c5afc62669 (numstat 298 1
