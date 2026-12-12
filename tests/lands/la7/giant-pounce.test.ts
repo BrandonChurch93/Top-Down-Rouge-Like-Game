@@ -92,6 +92,17 @@ const APART = LUNGE + ticksOf(P.crouchS);
 const STRIDE = P.longL / LUNGE;
 /** The measure's own slack, no number of the game: a length's rounding. */
 const EPS = 1e-9;
+/**
+ * The contract's slack of a cut lane, on the upper bound alone (the lead's ruling of Dec 11, 2026, 8:21 PM MT,
+ * the keeper's row O3219, by the bosses' builder on the lead's word). The rounding is the contract's: its one
+ * door of a time (src/sim/contract/ticks.ts, ticksAtRate, l.19) reads a time to the nearest thousandth of a
+ * second before it rounds it up to a whole tick. So a lane may be longer than its live ticks' run by the run
+ * of half of one such rounding step at the card's pace (l.640), and no shorter for it.
+ * THOUSANDTHS is the contract's MS_PER_S (src/sim/contract/ticks.ts l.5; not exported today): a unit of the
+ * clock, no number of the game.
+ */
+const THOUSANDTHS = 1000;
+const SLACK_RUN_L = P.longL / (P.strikeS ?? Number.POSITIVE_INFINITY) / THOUSANDTHS / 2;
 /** Where the knight holds: the middle of the When's band; how near is near enough: a part of the lane's width. */
 const HOLD_L = (P.fromL + P.toL) / 2;
 const SLACK_L = P.wideL / 8;
@@ -431,7 +442,9 @@ describe(`the ${P.name} (card ${P.code}) of the ${WHERE.card}, ${AT.level}, the 
           const at = `the lane told at tick ${l.told}, ${long(l)} L long`;
           expect(l.live, at).toBeGreaterThanOrEqual(1);
           expect(l.live, at).toBeLessThanOrEqual(LUNGE);
-          expect(long(l), at).toBeLessThanOrEqual(l.live * STRIDE + EPS);
+          // THE UPPER BOUND TAKES THE CONTRACT'S SLACK (SLACK_RUN_L, the ruling said there). Until that ruling:
+          // no longer than its live ticks times a stride. The lower bound is as it was.
+          expect(long(l), at).toBeLessThanOrEqual(l.live * STRIDE + SLACK_RUN_L + EPS);
           if (l.live > 1) expect(long(l), at).toBeGreaterThan((l.live - 1) * STRIDE - EPS);
         }
         expect(c.rest).toBe(c.lanes[c.lanes.length - 1]!.endAt);

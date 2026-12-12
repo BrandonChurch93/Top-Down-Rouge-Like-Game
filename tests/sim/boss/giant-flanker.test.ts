@@ -335,13 +335,16 @@ describe('the Giant Cut-in', () => {
       // The leading body: as deep as the card says, the giant's leading part, its foremost point the body's
       // front edge, where the lane has room for it (the ruling of row O3219: the lane starts at the front
       // edge; the body's own travel, above, is not changed by it).
+      // It hurts only where the front has come (the lead's ruling of Dec 11, 2026, 8:21 PM MT, the same row):
+      // until the front has gone the depth it is as deep as the front has gone.
       const front = b.hurtRadius;
-      const middle = front + Math.min(Math.max(gone - deep / 2, deep / 2), long - deep / 2);
-      expect(inside(h.shape, at(l, l.aim, middle + deep / 2 - NEAR))).toBe(true);
-      expect(inside(h.shape, at(l, l.aim, middle + deep / 2 + NEAR))).toBe(false);
+      const half = Math.min(deep, gone) / 2;
+      const middle = front + gone - half;
+      expect(inside(h.shape, at(l, l.aim, middle + half - NEAR))).toBe(true);
+      expect(inside(h.shape, at(l, l.aim, middle + half + NEAR))).toBe(false);
       // Nothing of it outside the lane that was told.
       for (const turn of [0, 1, 2, 3]) {
-        const edge = at(at(l, l.aim, middle), l.aim + (turn * Math.PI) / 2, deep / 2 + NEAR);
+        const edge = at(at(l, l.aim, middle), l.aim + (turn * Math.PI) / 2, half + NEAR);
         if (!inside(told, edge)) expect(inside(h.shape, edge)).toBe(false);
       }
       expect(inside(h.shape, at(l, l.aim, front - NEAR))).toBe(false);

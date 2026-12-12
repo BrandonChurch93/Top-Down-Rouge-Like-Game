@@ -2166,14 +2166,6 @@ function along(l: { x: number; y: number; aim: number }, s: number): Vec {
   return { x: l.x + cos(l.aim) * s, y: l.y + sin(l.aim) * s };
 }
 
-/**
- * Where the middle of a round body of radius `r` lies when it has gone `s` along a lane `travel` long and is
- * kept inside the lane: no nearer either end than its radius; in a lane shorter than the body, its middle.
- */
-function inLane(travel: number, r: number, s: number): number {
-  return travel >= r + r ? Math.min(Math.max(s, r), travel - r) : travel / 2;
-}
-
 /** How far a lunge goes in one tick at its card's pace: the lane's length over the ticks of a whole lunge. */
 function lungeStride(ctx: Ctx, card: AttackTimes & LungeLane): number {
   return card.longL / Math.max(1, ctx.ticks(card.strikeS ?? 0));
@@ -2302,18 +2294,32 @@ function lungeTold(card: LungeLane, l: { x: number; y: number; aim: number; trav
  * PICK (row O3219: the lane starts at the body's front edge, lungeLane; "Leading body", and ENEMIES-bosses.md
  * l.155 "a travelling body hurts only with its leading edge ... at its front"): the round body is the
  * giant's LEADING part: its foremost point is the body's front edge, so its middle lies half the depth
- * behind the front. Until the front has gone the depth from the lane's start it is held at the lane's near
- * end, inside the told lane. At the lunge's end it reaches the lane's far end, where the front stops.
- * To undo: `s0` and `s1` in the place of `s0 - r` and `s1 - r` (the round body on the front edge itself).
+ * behind the front. At the lunge's end it reaches the lane's far end, where the front stops.
+ * To undo: `s0` and `s1` in the place of `s0 - rho` and `s1 - rho` (the round body on the front edge itself).
+ * RULED (the lead, Dec 11, 2026, 8:21 PM MT, his bb88 (2), on the ten rides of the report's J 163): "the
+ * round body is not held ahead of the front; it hurts only where the front has come. Your probe becomes
+ * your pick of the leading body". Until then the round body was held whole at the lane's near end from the
+ * first tick, and a lane shorter than the body is deep hurt whole from its first tick: both reached the
+ * body's depth ahead of the front at once.
+ * PICK (how the ruling is built; the card: "clipped inside lane", and the ruling of BUILD-36, point one, of
+ * the Charge's band: it "hurts nowhere behind ... the lane's start", leadingEdge): until the front has gone
+ * the body's depth from the lane's start, the round body is as deep as the front has gone: it lies between
+ * the lane's start and the front, and grows to its whole depth. Nothing hurts behind the lane's start,
+ * under the giant. The probe let the round body lie whole behind the front, its back under the giant's own
+ * body and outside the told lane. To undo: `r` in the place of `rho`, and no lower bound of the two middles.
+ * PICK (a lane shorter than the body is deep holds no such body; GAME-PLAN-settings.md l.133; the ruling's
+ * point one): the lane's told shape hurts, from its start as far as the front has come, and whole at the
+ * lunge's end; nothing beyond the lane's two ends. To undo: `lungeTold(card, l, front)`, the whole lane
+ * from the first tick.
  */
 function lungeBody(card: LungeLane, l: LungeTold, front: number, s0: number, s1: number): HazardShape {
   const r = card.deepL / 2;
-  // A lane shorter than the body is deep holds no such body: the whole of the lane's told shape hurts, and
-  // nothing beyond the lane's two ends (GAME-PLAN-settings.md l.133; the ruling's point one).
-  if (l.travel < r + r) return lungeTold(card, l, front);
-  const a = along(l, front + inLane(l.travel, r, s0 - r));
-  const b = along(l, front + inLane(l.travel, r, s1 - r));
-  return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
+  const come = Math.min(l.travel, Math.max(0, s1));
+  if (l.travel < r + r) return lungeTold(card, { ...l, travel: come }, front);
+  const rho = Math.min(r, come / 2);
+  const a = along(l, front + Math.max(rho, s0 - rho));
+  const b = along(l, front + Math.max(rho, come - rho));
+  return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r: rho };
 }
 
 /**

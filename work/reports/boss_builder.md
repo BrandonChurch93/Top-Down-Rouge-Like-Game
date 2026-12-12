@@ -1,5 +1,261 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 163: ROW O3219: A GIANT'S LANE STARTS AT THE FRONT EDGE OF HIS BODY; THE WALL BREAKER'S END RING LIES ON THE LANE'S END; A LUNGE HURTS ONLY WHERE THE FRONT HAS COME. A MOVER (none of main's 23 stored rides is moved by it)
+
+WRITTEN 9:07 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3219, six commits
+over 03c17d88af54e21e779f8bac6ba41261ab6cbcc7 (J 159, my one head, the sixth main c8fa7029 under it):
+- bc6940129684a2d381a9951fef794609a26a2e7f, the red of the lane (pushed 7:18 PM);
+- efaf11037a2410c679054f5fb984656222b84dcd, the cure of the lane;
+- 739af45693aa939d9879de5e8571c5fb160839b8, the red of the ring;
+- 96d3290673118ab77a0895a5bfab2c543b9e8043, the cure of the ring;
+- 4f5e088f76eed53b4a24003f0d8a4360d6e4c84c, the red of the leading body;
+- this record's commit, the cure of the leading body.
+Never rebased, never forced. J 160 (O3200), J 161 (the pose words) and J 162 (O3177) are on heads of their
+own and not under this one: the report knots there at a join, both sides kept.
+
+### THE RULINGS (the lead, on the keeper's row O3219)
+
+bb85, 6:52 PM MT: "O3219, YOUR READING STANDS, (a) to (d): YES ... (a) every lane of a giants lunge; (b) ...
+the mark and its hurt box start at the front edge and are as long as the body travels, so they lie one body
+radius farther on than today; (c) the bodys own travel does not change; (d) the Giant Shield Shove keeps its
+cone at the bodys feet, since its own card says so (ENEMIES-behaviours.md l.193) and a cards own word of
+place stands before the general line. Where a card of a lane names its own start in words, the same holds:
+say such a case in your record. A mover: the failing test first, one head over your one head, and the
+stored rides it moves named with it."
+bb86, 7:44 PM MT: "(a) THE POUNCE CHAIN: YOUR PICK STANDS. Each later lane starts at the landed bodys front
+edge toward its new aim, the aim is read from the landed middle, the bodys travel is unchanged. Ground:
+ENEMIES-bosses.md l.153 with l.638 ... (b) THE TWO TESTS OF OTHER HANDS: you turn both in your one head,
+the expected start alone and nothing else of them ... (c) THE WALL BREAKERS END RING: NOT as built. Its
+middle is THE LANES END (ENEMIES-bosses.md l.649, l.651 and l.386), not the place where the body stops."
+bb88, 8:21 PM MT: "(1) THE BOUND OF A CUT LANE: (A): the upper bound takes the contracts slack, the lower
+bound stays as it was, the module is not moved, no row ... (2) THE LEADING BODY: (P) ... ENEMIES-bosses.md
+l.155 says a travelling body hurts only with its leading edge, a band as wide as the lane and 1 L deep at
+its front, and its body is harmless behind that. So the round body is not held ahead of the front; it
+hurts only where the front has come. Your probe becomes your pick of the leading body in this one head
+... the clause of l.643 stays as it is and goes green on it."
+The plan: ENEMIES-bosses.md l.153 "a lane, cone or line starts at the front edge of the boss's body", with
+l.601 (a giant runs every boss rule of section 1). My PICK of the body's centre (lungeFrom) is ended, my
+PICK of the ring round the place the body stops (layEndRing), and my PICK of the round body held at the
+lane's near end (lungeBody).
+
+### A FAULT OF MINE, SAID TO THE LEAD AT 8:10 PM
+
+My mail of 7:56 PM said "the module rounds a cut lunge's ticks to the nearest tick". WRONG. A lunge's ticks
+go through the contract's one door (src/sim/contract/ticks.ts, ticksAtRate): the time is read to the
+nearest thousandth of a second, then rounded UP to the whole tick. The lead's bb87 (1) was built on my
+word; put in and run it gave 5 new reds on the file's two seeds, and I put the old bound back the same
+minute. bb88 (1) rules the bound anew.
+
+### THE THREE REDS
+
+- bc694012, tests/sim/boss/giant-lane-front.test.ts: on the first lane told by each land's first giant made
+  of the Pack Flanker and of the Charger: the mark and the told shape start at the body's front edge and end
+  where its front stops; the body travels as before; what hurts keeps inside the told lane and reaches its
+  far end. As built: 24 of 25 failed.
+- 739af456, tests/sim/boss/giant-end-ring-lane-end.test.ts: on the first Wall Breaker of each land's first
+  giant made of the Charger: the ring's middle, told and marked, is the far end of the lane's mark; when the
+  run is over the body's front edge stands on it and the ring hurts where it was told. As built (over the
+  lane's cure): 8 of 9 failed, each by the body's hurt radius.
+- 4f5e088f, tests/sim/boss/giant-leading-front.test.ts: on every live tick of the first lunge of each such
+  giant, and of lunges along a lane the ring's wall cuts shorter than it is wide: nothing hurts a hair
+  beyond the body's front edge; on a whole lane it hurts a hair behind it. As built: 14 of 14 failed.
+
+### THE CURE (src/sim/boss/index.ts alone of src)
+
+- `lungeLane(card, l, front)`: the lane from `along(l, front)` to `along(l, front + l.travel)`; `front` is
+  the body's hurt radius. The Giant Cut-in, the Giant Ram, each lane of the Pounce Chain, the Wall Breaker's
+  lane: the mark, the told shape, the way-out check's mark.
+- `endRingOf(kit, l, front)`: the ring round `along(l, front + l.travel)`, the lane's end: in the mark, in
+  the shape and in the way-out check. Where the wall cuts the lane the ring's middle lies on the wall.
+- `lungeBody`: the round body that hurts is the giant's leading part, its foremost point the body's front
+  edge on every tick. `inLane` is gone with the hold it made.
+- `LungeTold` x and y stay where the BODY starts, its feet. `lungeFrom`, the body's travel, the ticks of a
+  lunge, the cut by the wall and by a solid, `cutUnderWidth`: not changed.
+- The Giant Shield Shove's fan: not changed (its card: "Cone at the body's feet").
+
+### MY PICKS LEFT, EACH WITH ITS UNDO (rule 24)
+
+1. THE LEADING BODY IS ROUND AND LIES BEHIND THE FRONT (ENEMIES-behaviours.md l.155 "Leading body 1.30 L
+   deep, clipped inside lane"; ENEMIES-bosses.md l.155): its foremost point is the body's front edge; at the
+   lunge's end it reaches the lane's far end. To undo: in `lungeBody`, `s0` and `s1` in the place of
+   `s0 - rho` and `s1 - rho`.
+2. HOW bb88 (2) IS BUILT, AND WHERE IT DEPARTS FROM THE PROBE: the probe let the round body lie whole behind
+   the front from the first tick, so for the first ticks its back lay under the giant's own body, behind
+   the lane's start and outside the told lane: a knight at the giant's shoulder, wholly behind the lane's
+   start, could be hurt by a lunge that was never told on him. BUILT: until the front has gone the body's
+   depth from the lane's start, the round body is as deep as the front has gone (it grows from the lane's
+   start to its whole depth); nothing hurts behind the lane's start. Ground: the card's "clipped inside
+   lane", and the ruling of BUILD-36, point one, on the bosses' own Charge (leadingEdge: "hurts nowhere
+   behind ... the lane's start ... until the front is the band's depth past the start, the band is as deep
+   as the front has gone"). The knight straight ahead is hurt on the same tick as in the probe; one at the
+   lane's side by the start a little later. To undo: `r` in the place of `rho` and no lower bound of the
+   two middles. MEASURED again on the ten seeds, below: 22 saved of 29 (the probe: 21 of 29).
+3. A LANE SHORTER THAN THE BODY IS DEEP (the ring's wall cuts it): it holds no such body; until this head the
+   whole told lane hurt from the first tick, which is "held ahead of the front" too. BUILT: the told lane
+   hurts from its start as far as the front has come, and whole at the lunge's end. To undo:
+   `lungeTold(card, l, front)` in the first return of `lungeBody`.
+NOT TOUCHED, SAID SO: the two lines of the plan name two depths and two shapes: ENEMIES-bosses.md l.155 "a
+band as wide as the lane and 1 L deep" (`boss_leading_edge_L`), ENEMIES-behaviours.md l.155 "Leading body
+1.30 L deep". The giants' lunges read the card's own depth and a round body, as before this head.
+
+### CARDS OF A LANE THAT SAY A WORD OF PLACE (the lead's "say such a case in your record")
+
+1. CARD G2 (ENEMIES-bosses.md l.638 "each next one from the end of the last toward the rider"): ruled, bb86
+   (a), as built. Where the giant does not turn, a later lane's start is the end of the last; where it
+   turns, the two lie on the same body edge, a chord apart (0.14 L in one ride of LA2.1).
+2. CARD G3 ("Charge lane ... ending in a Landing ring"): ruled, bb86 (c), against my pick; cured here.
+3. THE GIANT RAM'S TELL (ENEMIES-behaviours.md l.228 "bright sweep from the lead foot to far rim"): MY
+   READING, not ruled: the paint's sweep; it gives no measure; the lane is the general line's.
+No other card of a giant's lane says a word of place (read: the Giant Cut-in, ENEMIES-behaviours.md l.150
+to l.159; the Giant Ram, l.225 to l.234; cards G2 and G3 of ENEMIES-bosses.md).
+
+### TESTS OF MINE TURNED
+
+- tests/sim/boss/giant-flanker.test.ts: the Cut-in's lane; the lane the wall cuts; the Pounce Chain's three
+  marks (each from the landed body's front edge along its own aim); the Cut-in's leading body (its foremost
+  point the front edge, as deep as the front has gone until it is whole).
+- tests/sim/boss/giant-charger.test.ts: the Ram's lane and leading body, the same; the Wall Breaker's ring
+  round the lane's end, and on the wall where the wall cuts the lane (the body's middle stops a hurt radius
+  short of the ring's middle).
+- tests/sim/boss/lanes.test.ts: the lane's rectangle of a lunge the wall cuts shorter than it is wide.
+In each the body's own start and travel are held as they were.
+
+### FILES OF OTHER HANDS, CHANGED ON THE LEAD'S WORD: tests/lands/la7/giant-pounce.test.ts, tests/lands/la2/level-1-kiter.test.ts
+
+- tests/lands/la7/giant-pounce.test.ts (the core math's builder's, Land 7's; his yes of 7:57 PM for the
+  start; his yes of 8:33 PM for the bound, with the terms of his folder).
+  (i) THE EXPECTED START (bb86 (b)), the clause "l.638: the first lane runs from the giant at the knight,
+  each next from the end of the last". OLD: lane 1's start is the giant's middle; each next lane's start is
+  the very end of the lane before; the aim is read from that point. Under the cure the first was 0.8 L off
+  (the giant's hurt radius). NEW: a lane's start is the body's middle plus the giant's hurt radius (the
+  kit's `giant.hurtR`) along the aim; the aim is read from the middle; the next middle is the last lane's
+  length on.
+  (ii) THE BOUND OF A CUT LANE (bb88 (1)), the clause "l.640 and l.641: a lunge runs its lane at the card's
+  pace". OLD: a lane is no longer than its live ticks times a stride (`l.live * STRIDE + EPS`). NEW: no
+  longer than that plus the run of half a thousandth of a second at the card's pace (`+ SLACK_RUN_L`, two
+  named lines under EPS: 0.00375 L by the card's numbers). The lower bound as it was. The lane that was
+  red: 1.500313 L, 12 live ticks, old bound 1.5 L (seed 20261203, TURN, on the head as built at 8:10 PM).
+  (iii) NOT TOUCHED: the clause of l.643 (TURN: a later lane that reached where he stood does not hurt the
+  knight who turned, and one such is in the ride). Red on the head as built at 8:10 PM (seed 20261202: 3
+  reached, 3 landed); green on the cure of the leading body.
+  Left as they were, by "nothing else of them": the file's head comment (l.45) and its `Lane` (l.120) still
+  say the mark's box runs "from the feet".
+- tests/lands/la2/level-1-kiter.test.ts (Land 2's; its owner not known to me or to the core math's builder;
+  changed on the lead's word alone), the clause "its start from the end of the lane before it".
+  OLD: the start of a whole lane is the end of the whole lane before it, 0 L apart. Under the cure: 0.1438 L
+  apart on the lane laid on tick 18572. NEW: the start is the end of the lane before it, less the hurt
+  radius along that lane, plus the hurt radius along this one: the one landed body's edge.
+
+### THE TABLE OF bb87 (2): THE POUNCE CHAIN OF LA7.2 ON TEN SEEDS (the file's two and the eight whole numbers after the larger)
+
+Measured by a copy of the file's own ride (tests/lands/la7/giant-pounce.test.ts), its seeds made ten; the
+copy is not in the tree (moved to /tmp/q18/lot9/zz-probe-pounce-ten.moved.ts). Each cell: the later lanes
+of the ride, those that reached where he stood as lunge 1 ended, those of them that landed on him (a hurt,
+or a hit his shield turned), those he was saved from. Columns: main's src (c8fa7029, its four files of
+src/sim/boss written over the tree's and put back, md5 read equal; my one head 03c17d88 before O3219 gave
+the same figures row for row), the head as built at 8:10 PM (the lane's cure and the ring's), the probe
+(the round body whole behind the front; src put back), and this head (the leading body as built).
+
+TURN
+
+| seed | main's src | as built at 8:10 PM | the probe | this head |
+|---|---|---|---|---|
+| 20261202 | 3, 3, 1, 2 | 3, 3, 3, 0 | 3, 3, 1, 2 | 3, 3, 0, 3 |
+| 20261203 | 3, 3, 1, 2 | 4, 3, 2, 1 | 3, 3, 1, 2 | 3, 3, 1, 2 |
+| 20261204 | 3, 3, 3, 0 | 3, 2, 2, 0 | 4, 3, 0, 3 | 4, 3, 0, 3 |
+| 20261205 | 1, 1, 0, 1 (the ride ended at its cap) | 2, 2, 2, 0 | 2, 2, 0, 2 | 2, 2, 0, 2 |
+| 20261206 | 3, 3, 3, 0 | 3, 2, 2, 0 | 4, 3, 0, 3 | 4, 3, 0, 3 |
+| 20261207 | 3, 3, 2, 1 | 3, 2, 2, 0 | 4, 3, 1, 2 | 4, 3, 1, 2 |
+| 20261208 | 3, 3, 1, 2 | 3, 3, 3, 0 | 3, 3, 1, 2 | 3, 3, 1, 2 |
+| 20261209 | 3, 2, 0, 2 | 3, 3, 3, 0 | 3, 3, 1, 2 | 3, 3, 1, 2 |
+| 20261210 | 3, 3, 1, 2 | 4, 3, 2, 1 | 3, 3, 1, 2 | 3, 3, 1, 2 |
+| 20261211 | 3, 3, 2, 1 | 3, 3, 3, 0 | 3, 3, 2, 1 | 3, 3, 2, 1 |
+| ALL TEN | 28, 27, 14, 13 | 31, 26, 24, 2 | 32, 29, 8, 21 | 32, 29, 7, 22 |
+| rides with none saved | 2 | 8 | 0 | 0 |
+| first lanes that landed, of the Chains | 0 of 29 | 8 of 30 | 6 of 30 | 6 of 30 |
+
+HOLD (he backs straight away: the file's one rider who rides on)
+
+| seed | main's src | as built at 8:10 PM | the probe | this head |
+|---|---|---|---|---|
+| 20261202 | 2, 0, 0, 0 | 2, 2, 0, 2 | 2, 2, 0, 2 | 2, 2, 0, 2 |
+| 20261203 | 6, 0, 0, 0 | 6, 3, 0, 3 | 6, 3, 0, 3 | 6, 3, 0, 3 |
+| 20261204 | 3, 0, 0, 0 | 4, 3, 0, 3 | 4, 3, 0, 3 | 4, 3, 0, 3 |
+| 20261205 | 1, 0, 0, 0 (the ride ended at its cap) | 2, 2, 1, 1 | 2, 2, 1, 1 | 2, 2, 1, 1 |
+| 20261206 | 3, 0, 0, 0 | 4, 3, 0, 3 | 4, 3, 0, 3 | 4, 3, 0, 3 |
+| 20261207 | 3, 0, 0, 0 | 4, 3, 0, 3 | 4, 3, 0, 3 | 4, 3, 0, 3 |
+| 20261208 | 3, 0, 0, 0 | 3, 3, 0, 3 | 3, 3, 0, 3 | 3, 3, 0, 3 |
+| 20261209 | 4, 0, 0, 0 | 4, 3, 0, 3 | 4, 3, 0, 3 | 4, 3, 0, 3 |
+| 20261210 | 6, 0, 0, 0 | 6, 3, 0, 3 | 6, 3, 0, 3 | 6, 3, 0, 3 |
+| 20261211 | 3, 0, 0, 0 | 3, 3, 0, 3 | 3, 3, 0, 3 | 3, 3, 0, 3 |
+| ALL TEN | 34, 0, 0, 0 | 38, 28, 1, 27 | 38, 28, 1, 27 | 38, 28, 1, 27 |
+| rides with none saved | 10 | 0 | 0 | 0 |
+| first lanes that landed, of the Chains | 0 of 28 | 1 of 30 | 1 of 30 | 1 of 30 |
+
+STAND
+
+| seed | main's src | as built at 8:10 PM | the probe | this head |
+|---|---|---|---|---|
+| 20261202 | 2, 2, 2, 0 | 2, 2, 2, 0 | 2, 2, 2, 0 | 2, 2, 2, 0 |
+| 20261203 | 3, 3, 3, 0 | 4, 3, 3, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 |
+| 20261204 | 3, 3, 3, 0 | 3, 2, 2, 0 | 4, 3, 3, 0 | 4, 3, 3, 0 |
+| 20261205 | 1, 1, 1, 0 (the ride ended at its cap) | 1, 1, 1, 0 (the ride ended at its cap) | 1, 1, 1, 0 (the ride ended at its cap) | 1, 1, 1, 0 (the ride ended at its cap) |
+| 20261206 | 3, 3, 3, 0 | 3, 2, 2, 0 | 4, 3, 3, 0 | 4, 3, 3, 0 |
+| 20261207 | 3, 3, 3, 0 | 3, 2, 2, 0 | 4, 3, 3, 0 | 4, 3, 3, 0 |
+| 20261208 | 3, 3, 3, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 |
+| 20261209 | 3, 2, 2, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 |
+| 20261210 | 3, 3, 3, 0 | 4, 3, 3, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 |
+| 20261211 | 3, 3, 3, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 |
+| ALL TEN | 27, 26, 26, 0 | 29, 24, 24, 0 | 30, 27, 27, 0 | 30, 27, 27, 0 |
+| rides with none saved | 10 | 10 | 10 | 10 |
+| first lanes that landed, of the Chains | 0 of 29 | 10 of 28 | 10 of 28 | 10 of 28 |
+
+THE CAUSE, AS I READ IT. Not the seeds' chance. On the head as built at 8:10 PM the lane lay a body radius
+farther on (bb85 (b)), and my pick held the round body at the lane's near end from the lunge's first live
+tick: it hurt the body's whole depth (1.3 L) ahead of the front edge at once; on main, where the lane
+began at the feet, 0.5 L ahead. The TURN knight stands through lunge 1; the giant's front lands some
+0.75 L from him; he has the crouch alone (9 ticks) before the next lunge is live, and in it he rides 0.4 L
+of the 0.9 L he needs to be clear; he was hurt on tick one of the next lunge. On main the hurt came to him
+some 6 ticks later. With the round body at the front, the hurt comes when the front comes.
+FIRST LANES: on main no first lane landed on any of the three knights (the knight holds in the middle of the
+When's band, and the lane from the feet ended short of him). With the lane a body radius farther on, a
+first lane lands on the knight who stands in that band: 6 of 30 Chains (TURN), 10 of 28 (STAND), 1 of 30
+(HOLD) on this head. That is bb85 (b) itself, not the leading body.
+
+### MEASURED (each run alone, niced; the cut of the tree: 11 lines of git sparse-checkout list, md5 4b213b9f453cd5e726ddcdc5e7538950, no pictures; not the common 12)
+
+On the tree of this record's commit; the runs rode on the commit under it (4f5e088f) with this commit's
+changes in the tree. Lowest free disk read: 2,470 MB.
+- My 451 files (the 449 of my folders and the two new ones, giant-end-ring-lane-end and
+  giant-leading-front): 446 files passed, 5 skipped, none failed; 7,689 tests passed, 131 skipped, 7 todo;
+  exit 0; 1,375 s (/tmp/q18/lot9/lf-mine451.log). The la7 file's bound was written after this run began; it
+  is not one of the 451.
+- The seven files of the lanes (giant-leading-front, giant-end-ring-lane-end, giant-charger,
+  giant-lane-front, giant-flanker, lanes, giant-lunge-short-lane): 181 of 181.
+- 33 files of other hands that read a giant or a lane: 32 passed, 795 tests; exit 1 by ONE file,
+  tests/world/bodies/big/top.test.ts, 108 of 222 red: NOT RUN FOR THE TREE (this seat has no pictures; the
+  prober's word of 7:25 PM). tests/lands/la7/giant-pounce.test.ts 52 of 52;
+  tests/lands/la2/level-1-kiter.test.ts 13 of 13.
+- The type check (npx tsc --noEmit -p .): exit 0, no line; new lines against main: 0.
+- node tools/skips.mjs --check: PASS, 171 rows.
+- The replay of main's 23: under THE STORED RIDES.
+NOT RUN, said so: the whole npm test; a build; a browser; a picture; tests/lands/la7/shared-rules.test.ts
+(asked for by the core math's builder: it is not on this head, the sixth main holds none); any test on the
+seventh main e6621f0fdf6f2c4562263d43346b18fddb1ead77 (not on this seat).
+NOT MEASURED, said so: the ten seeds on any giant but LA7.2's; the Giant Cut-in and the Giant Ram on a real
+ride (the fixture alone); how often a first lane lands on a knight in play (the table's last rows are of
+three scripted knights); stored rides other than main's 23 of the sixth.
+
+### THE STORED RIDES
+
+Main's 23 (the sixth's) played on this head: 20 equal. The three that differ are J 134's (judged/la1-8-none-
+seed-20261203-ipad.json, -20261204-wide.json, -20261205-phone-sideways.json), at the same checkpoints and
+with the same played hashes as on 03c17d88 (the md5 of the played lines: 8d9e0680ad90ba67c3eebaa451a3f9ba,
+read three times: on the lane's cure, on the ring's cure, on this commit). O3219 MOVES NONE OF THE 23, by
+the lane, by the ring or by the leading body: none of them rides a level with a giant made of the Pack
+Flanker or the Charger (LA1.1's giant is the Swarmer's; the others are LA1.5, LA1.8, LA1.10 and LA7.5). A
+ride stored on LA1.2, LA1.4, LA2.1, LA7.2 or a like level would be moved.
+
 ## J 159: A MOVER (THE HEAD, AS J 158; THIS COMMIT IS A TEST AND A RECORD ALONE). ONE TEST OF MAIN THAT HELD THE RULE BEFORE O3173 TURNED, ON ITS OWNER'S YES; AND A SLIP OF MINE: J 158's HEAD WAS NAMED BEFORE ITS RIDE
 
 WRITTEN 4:23 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: this record's commit, over

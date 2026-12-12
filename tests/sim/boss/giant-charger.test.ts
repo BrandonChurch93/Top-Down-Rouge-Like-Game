@@ -326,11 +326,14 @@ describe('the Giant Ram', () => {
       expect(Math.hypot(b.vel.x, b.vel.y)).toBeCloseTo(long() / ram('Strike', 'in_s'));
       // The leading body is the giant's leading part: its foremost point the body's front edge (the ruling
       // of row O3219: the lane starts at the front edge; the body's own travel, above, is not changed).
-      const middle = b.hurtRadius + Math.min(Math.max(gone - deep / 2, deep / 2), long() - deep / 2);
-      expect(inside(h.shape, at(l, l.aim, middle + deep / 2 - NEAR))).toBe(true);
-      expect(inside(h.shape, at(l, l.aim, middle + deep / 2 + NEAR))).toBe(false);
+      // It hurts only where the front has come (the lead's ruling of Dec 11, 2026, 8:21 PM MT, the same row):
+      // until the front has gone the depth it is as deep as the front has gone.
+      const half = Math.min(deep, gone) / 2;
+      const middle = b.hurtRadius + gone - half;
+      expect(inside(h.shape, at(l, l.aim, middle + half - NEAR))).toBe(true);
+      expect(inside(h.shape, at(l, l.aim, middle + half + NEAR))).toBe(false);
       for (const turn of [0, 1, 2, 3]) {
-        const edge = at(at(l, l.aim, middle), l.aim + (turn * Math.PI) / 2, deep / 2 + NEAR);
+        const edge = at(at(l, l.aim, middle), l.aim + (turn * Math.PI) / 2, half + NEAR);
         if (!inside(told, edge)) expect(inside(h.shape, edge)).toBe(false);
       }
     }
