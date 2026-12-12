@@ -1,5 +1,32 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## LOT OY OF ROW O3282 HANDED IN: the two files of tests/lands/la4 take their wrap off (49f84273, 560c5a7b); the enemies' builder's mend 637c51a8 ridden under the guard, green. Dec 11, 2026, 11:30 PM to 11:36 PM MT
+
+THE ORDER. The keeper, 11:30 PM: "CURE LOT OY, tests alone, on MY PICK (the owner of tests/lands is UNKNOWN ... pick: lent to you; if he rules otherwise I tell you at once and the heads stand unlanded): the two files of tests/lands/la4 among your twelve that leave a watch on, giants-ridges and ridge-refusals ... One head over main e6621f0f a file, inside that file alone; your guard's red on the file is the failing test (name the count before and after); no clause of the file loosened, no line of src; hand each in by its full sha to me and say the path to the lead in your hand-in line."
+
+| head | branch | the one file | under the guard, before | after |
+|---|---|---|---|---|
+| 49f84273522f3e92ec674d8bd5833e919b9edae8 | agent/tools-o3282-la4-giants-ridges | tests/lands/la4/giants-ridges.test.ts (blob ee4e9cf9) | 2 failed of 2 | 2 passed of 2 |
+| 560c5a7b26b1488337736d96f4c921496eeb5029 | agent/tools-o3282-la4-ridge-refusals | tests/lands/la4/ridge-refusals.test.ts (blob 0f5cacb8) | 2 failed of 4 | 4 passed of 4 |
+
+Each is one commit over main e6621f0fdf6f2c4562263d43346b18fddb1ead77 (made by a tree of its own without a checkout, `git write-tree --missing-ok`; `git diff-tree -r --no-renames --name-status`: one M line each; trailer once each).
+
+THE MEND, the same in both. `ride()` wrapped `modules.enemies.landRuleEnded` on the object `buildModules()` hands, which is the rules' own module, the same to every file of a worker, and never set the door back. Now the ride stands in a `try` and `modules.enemies.landRuleEnded = door` in its `finally`. In ridge-refusals the line `out.cap = ruleCap(state, ctx, CAP)` moved inside the `try` (it reads the ride's `state` and `ctx`); nothing else moved but the step of the lines. No expect, no clause, no step of a ride, no line of src.
+
+MEASURED, each alone, on my list of 22 lines (md5 d44cde70): `npx vitest run tests/lands/la4/giants-ridges.test.ts tests/lands/la4/ridge-refusals.test.ts`
+
+| tree | exit | seconds | result |
+|---|---|---|---|
+| 6cf4a0cb (e6621f0f and the guard), before | 1 | 29 | 4 failed, 2 passed; all four "enemies.landRuleEnded (not what stood there at the start)" |
+| the same with the two mended files | 0 | 26 | 6 passed |
+| the same with vite.config.ts of e6621f0f laid (no guard: as the heads' own trees ride) | 0 | 28 | 6 passed |
+
+The printed lines of the rides are the same word for word before and after: Giant Jackal Raider on LA4.1, 20 ends, 14 ridges, 6 told none (cap 6); Giant Sandstone Golem on LA4.4, 20 ends, 11 ridges, 9 told none (site 3, solids 6). `npx tsc --noEmit` with both mends: exit 0, 25 s. NOT RUN: any other file of tests/lands, the whole npm test, a build, page-opens (no file of src changed), the gate. The two files rode in one call of two files, not each in a call of its own.
+
+THE FIRST OWNER'S MEND UNDER THE GUARD. The enemies' builder, 11:32 PM: 637c51a8dcff492aecc783a3ce6f2576761af65c on agent/enemies-o3282-watch, one over main e6621f0f (the API: one parent e6621f0f; two files modified, +5 −1 and +7 −1; trailer). MEASURED: his two files laid over my tree 6cf4a0cb by the API's raw read, each proven by `git hash-object` against the API's blob id (eb0e8917, 4a92abb9); `npx vitest run tests/sim/director/elite-return-gap.test.ts tests/sim/enemies/formation.giant.loop.test.ts`: exit 0, 32 s, 2 files, 8 passed (4 and 4); HEAD's files laid back, status 0. The road is /tmp/g/o3282/ride-mend.sh (four calls of the API a head of two files). Of the twelve files, four are mended and green under the guard: the two of la4 (mine by the keeper's pick) and his two. Eight wait: lords' shove, gate-dots, way-out; walls-clip; escape-gems-ride; the two runner files; elites' ridge-way-out.
+
+A FIND OF MY OWN UNIT, MEASURED, 11:29 PM: the 23 seconds every start of the runner costs on my seat are `approvedCheck` of tools/config-env.mjs, called by `loadConfig()` at line 16 of vite.config.ts: it reads the sha256 of every picture of references/approved that is on disk at EVERY start of vitest and of vite. `node /tmp/g/o3282/time-config.mjs`: loadConfig 24,237 ms, of which approvedCheck 22,519 ms; the git calls are 25 to 116 ms each. The folder is 184 files, 410 MB; `sha256sum references/approved/*` takes 21,306 ms on this machine and `cat` of the same 70 ms: it is the hash, not the disk. A seat whose clone does not hold the folder pays nothing; every seat that holds it pays it at each start.
+
 ## THE THREE ROWS THE KEEPER'S STORE HELD ON NOTHING (O2789, O2897, O3119): each is met on main e6621f0f; asked closed. Dec 11, 2026, 11:24 PM to 11:28 PM MT. No head
 
 THE ORDER. The keeper, 11:17 PM: "YOUR NEXT by rule 24 (6): your open rows on nothing by my store are O2789, O2897 and O3119".
