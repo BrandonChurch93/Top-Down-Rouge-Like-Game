@@ -60,13 +60,21 @@
 // BUILD-28, 2e, "a shot ends where its disk first meets a wall" (src/sim/enemies/elites/play.ts, `shaped`).
 // The clause now: a splinter is splinter_L long, or it is shorter and its end's disk stands at a wall; no
 // splinter has a wall before its end; one of the ride at least is whole (`Mark.wall`, `Mark.met`).
+//
+// THE NINTH ROUND (the lead's word of Dec 12, 2026, 4:04 AM MT), no value of the game changed and no line of
+// src: on the riders' head that opens the ninth the two rides lay no splinter short, so the short arm of that
+// clause rested on the cut's ride alone. The clause is drawn into `splinterLength` and the watch's reading
+// of a mark into `markOf` and `lineRead`, word for word, and a made floor at this file's foot lays a Cleave
+// beside a wall of its own and asks the same clause of it (the elites' builder; the lords' builder's yes of
+// Dec 12, 2026, 4:17 AM MT).
 import { beforeAll, describe, expect, it } from 'vitest';
 import { sharedStatus } from '../../../src/sim/contract/index';
-import type { DamageClass, Enemy, HazardShape, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
+import type { DamageClass, Enemy, Hazard, HazardShape, LevelId, SimEvent, Solid, State, Vec } from '../../../src/sim/contract/index';
 import { firstHit, solidGap, solidsOf, stopsShot } from '../../../src/sim/contract/index';
 import { eliteBand, eliteClass, eliteNumber, eliteTrimOf } from '../../../src/sim/enemies/elites/reads';
 import { planNumber } from '../../../src/sim/enemies/index';
 import { ticksOf } from '../../../src/sim/index';
+import { makeEliteBed, NEVER, runOut } from '../../sim/enemies/elites/bed';
 import { RIDE_LIMIT_MS, landData, rideLevel } from './ride';
 
 const LAND = 5;
@@ -157,6 +165,24 @@ interface Seen { stays: Stay[]; came: { at: number; id: number; slot: number }[]
  * is read through that return (the veteran ride of the rider and field's builder's f3fb1df8 under this
  * head: the Caller withdrawn at both warnings, the second time beside two others).
  */
+/**
+ * What the watch reads of a line against the solids that stop a shot as they stand in `state` (see `Mark`):
+ * the gap between the disk at its end and the nearest of them, and how far along it its disk first meets one.
+ */
+function lineRead(state: State, line: Capsule): Pick<Mark, 'wall' | 'met'> {
+  const walls = solidsOf(state).filter(stopsShot);
+  let wall = Infinity;
+  for (const w of walls) wall = Math.min(wall, solidGap(w.shape, line.x1, line.y1, line.r));
+  const hit = firstHit(walls, line.x0, line.y0, line.x1, line.y1, line.r);
+  return { wall, met: hit ? hit.t * lengthOfLine(line) : null };
+}
+
+/** A mark as the watch writes it down at the end of the step it was laid on: the ride's, and the made floor's below. */
+function markOf(state: State, h: Hazard): Mark {
+  const read = h.shape.kind === 'capsule' ? lineRead(state, h.shape) : { wall: Infinity, met: null };
+  return { id: h.id, at: state.clock.tick, cls: h.class, liveAt: h.liveAt, endAt: h.endAt, group: h.group ?? null, effect: h.effect ?? null, shape: structuredClone(h.shape), ...read };
+}
+
 function arrivalSlot(seen: Pick<Seen, 'came' | 'left' | 'back'>, b: Seen['back'][number]): number {
   const left = seen.left.filter((l) => l.body === b.body && l.at < b.at).at(-1)!;
   const first = seen.came.find((c) => c.id === left.id);
@@ -261,16 +287,7 @@ function ride(level: LevelId): Seen {
       if (!stay) continue;
       marks.add(h.id);
       const cast = stay.casts.filter((c) => c.card === `${h.attack}, ${stay.name}`).at(-1);
-      let wall = Infinity;
-      let met: number | null = null;
-      if (h.shape.kind === 'capsule') {
-        const line = h.shape;
-        const walls = solidsOf(state).filter(stopsShot);
-        for (const w of walls) wall = Math.min(wall, solidGap(w.shape, line.x1, line.y1, line.r));
-        const hit = firstHit(walls, line.x0, line.y0, line.x1, line.y1, line.r);
-        if (hit) met = hit.t * lengthOfLine(line);
-      }
-      cast?.marks.push({ id: h.id, at: tick, cls: h.class, liveAt: h.liveAt, endAt: h.endAt, group: h.group ?? null, effect: h.effect ?? null, shape: structuredClone(h.shape), wall, met });
+      cast?.marks.push(markOf(state, h));
     }
     for (const c of state.enemies) {
       if (c.parent === undefined) continue;
@@ -367,6 +384,23 @@ const lengthOfLine = (s: Capsule): number => Math.hypot(s.x1 - s.x0, s.y1 - s.y0
 /** The bearings of a cast's lines from the cast's own, in degrees, rounded to a thousandth, in order (the + 0: a minus zero is a zero). */
 const bearings = (c: Cast, list: (Mark & { shape: Capsule })[]): number[] => sorted(list.map((m) => Math.round((turnOf(c.dir, { x: m.shape.x1 - m.shape.x0, y: m.shape.y1 - m.shape.y0 }) * 180000) / Math.PI) / 1000 + 0));
 const groupsOf = (list: Mark[]): (number | null)[] => [...new Set(list.map((m) => m.group))];
+/**
+ * THE CLAUSE OF A JARL FROST-SPLINTER'S LENGTH (ENEMIES-elites.md l.309, `splinter_L`; l.20, "danger marks and
+ * projectiles clip strictly at solid boundary walls"; the manager's BUILD-28, 2e, "a shot ends where its disk
+ * first meets a wall"), asked of one splinter as the watch wrote it down: it is `full` long, or it is shorter
+ * and the disk at its end stands at a wall; its end does not lie in a wall; no wall stands before its end.
+ * True: it is whole. The rides' test asks it of every splinter of a ride, and the made floor at this file's
+ * foot of splinters it lays at a wall of its own, so that the short arm does not wait on a ride to show one.
+ */
+function splinterLength(m: Mark & { shape: Capsule }, full: number): boolean {
+  const long = lengthOfLine(m.shape);
+  const whole = !(long < full - SLACK);
+  if (!whole) expect(Math.abs(m.wall), `the gap between a wall and the end's disk of a splinter ${long} L long`).toBeLessThanOrEqual(SLACK);
+  else expect(long).toBeCloseTo(full, 6);
+  expect(m.wall, 'the gap between a wall and the disk at a splinter\'s end').toBeGreaterThanOrEqual(-SLACK);
+  expect(m.met ?? long, 'how far a splinter\'s disk goes before it first meets a wall').toBeGreaterThanOrEqual(long - SLACK);
+  return whole;
+}
 
 /** What every stay of a named elite of the land holds, plain or veteran (l.19, l.20). */
 function body(seen: () => Seen, name: string, veteran: boolean): void {
@@ -463,14 +497,7 @@ function jarl(seen: () => Seen): void {
         expect(m.at).toBe(phase(c, 'strike')!.until);
         expect(m.at).toBeGreaterThanOrEqual(ring.endAt);
         expect(dist({ x: m.shape.x0, y: m.shape.y0 }, spot)).toBeLessThanOrEqual(SLACK);
-        const long = lengthOfLine(m.shape);
-        if (long < full - SLACK) expect(Math.abs(m.wall), `the gap between a wall and the end's disk of a splinter ${long} L long`).toBeLessThanOrEqual(SLACK);
-        else {
-          expect(long).toBeCloseTo(full, 6);
-          whole += 1;
-        }
-        expect(m.wall, 'the gap between a wall and the disk at a splinter\'s end').toBeGreaterThanOrEqual(-SLACK);
-        expect(m.met ?? long, 'how far a splinter\'s disk goes before it first meets a wall').toBeGreaterThanOrEqual(long - SLACK);
+        if (splinterLength(m, full)) whole += 1;
         expect(m.shape.r).toBe(n(CLEAVE, 'splinterShot_L') / 2);
         expect(m.endAt - m.liveAt).toBe(ticksOf(n(CLEAVE, 'splinter_s')));
       }
@@ -875,4 +902,119 @@ describe('the place in the arrivals of a body that came back (the watch\'s own r
   it('a body withdrawn a second time, after it came back, keeps the place of its first arrival', () => {
     expect(arrivalSlot({ came, left, back }, back[1]!)).toBe(1);
   });
+});
+
+// A MADE FLOOR, no ride of the real loop (the lead's word of Dec 12, 2026, 4:04 AM MT: "a made case of its own
+// for the short clause, a splinter cut short laid by the test itself ..., so that the clause does not rest on a
+// ride that may turn"). On the eighth round's cut one Cleave of the veteran ride stood beside a wall and two of
+// its splinters were laid short; on the riders' head that opens the ninth the rides lay no splinter short (the
+// elites' builder's probe of 3:35 AM MT: 35 splinters, all whole), so the short arm of `splinterLength` was run
+// by no test there. Here the Jarl stands on the elites' builder's bed (tests/sim/enemies/elites/bed.ts: one
+// placed body, the real hand of the elites, the window itself by name, no wall but the test's own) and plays
+// his Cleave once beside a straight wall the test lays along his bearing, through the middle of the first
+// splinter to one side: the game lays the splinters, the watch's own `markOf` writes them down, and the rides'
+// own clause is asked of each. The wall is made of what the Cleave itself laid on the same bed with no wall: no
+// size is typed. How far each splinter may go is summed by the test itself (a disk on a straight line to a
+// straight wall), not asked of the contract's `firstHit`, which the game and the watch both read.
+const MADE_LIMIT_MS = 60_000;
+
+describe('the Jarl Frost-Splinters at a wall, on a made floor: the game\'s lay, the watch\'s reading and the rides\' clause (ENEMIES-elites.md l.309, l.20)', () => {
+  type Ray = Mark & { shape: Capsule };
+  const full = n(CLEAVE, 'splinter_L');
+  const way = (m: Ray): Vec => ({ x: m.shape.x1 - m.shape.x0, y: m.shape.y1 - m.shape.y0 });
+
+  /** One Cleave of a Jarl placed on the bed, played to its end on a floor of `walls` alone; its splinters as the watch writes them. */
+  function cleave(veteran: boolean, walls: Solid[]): { rays: Ray[]; state: State; dir: Vec } {
+    const bed = makeEliteBed(JARL, false, veteran);
+    bed.state.field.solids = walls;
+    delete bed.state.field.barriers;
+    bed.rider(n(CLEAVE, 'range_L') / 2, 0);
+    const at = bed.cards.findIndex((c) => c.heading === CLEAVE);
+    const bag = bed.bag();
+    bag.cds = bag.cds.map((_, i) => (i === at ? 0 : NEVER));
+    bed.step();
+    expect(bag.card, 'the Cleave begins').toBe(at);
+    bag.cds = bag.cds.map(() => NEVER);
+    const away = dist(bed.e.pos, bed.state.rider.pos);
+    const dir = { x: (bed.state.rider.pos.x - bed.e.pos.x) / away, y: (bed.state.rider.pos.y - bed.e.pos.y) / away };
+    const rays = new Map<number, Ray>();
+    const note = (): void => {
+      for (const h of bed.hazards()) if (!rays.has(h.id) && h.shape.kind === 'capsule') rays.set(h.id, markOf(bed.state, h) as Ray);
+    };
+    note();
+    runOut(bed, at, note);
+    return { rays: [...rays.values()], state: bed.state, dir };
+  }
+
+  /** The made floor of a trim: the Cleave with no wall, the wall made of it, and the Cleave beside that wall. */
+  function floor(veteran: boolean): { open: ReturnType<typeof cleave>; walled: ReturnType<typeof cleave>; side: Ray; off: number } {
+    const open = cleave(veteran, []);
+    expect(open.rays.length, 'splinters of the Cleave with no wall').toBeGreaterThan(0);
+    // The first splinter to one side of his bearing: the one of the least turn among those that turn that way.
+    const side = open.rays.filter((m) => turnOf(open.dir, way(m)) > SLACK).sort((a, b) => turnOf(open.dir, way(a)) - turnOf(open.dir, way(b)))[0]!;
+    expect(side, 'a splinter to one side of his bearing').toBeDefined();
+    // A straight wall along his bearing through that splinter's middle, as thick as the splinter, a whole
+    // splinter long to each side of the middle; `off`: how far its middle line lies off the strike spot.
+    const mid = { x: (side.shape.x0 + side.shape.x1) / 2, y: (side.shape.y0 + side.shape.y1) / 2 };
+    const wall: Solid = { id: 0, class: 'wall', shape: { kind: 'capsule', x: mid.x, y: mid.y, hx: open.dir.x * full, hy: open.dir.y * full, r: side.shape.r } };
+    const off = (lengthOfLine(side.shape) / 2) * Math.sin(turnOf(open.dir, way(side)));
+    return { open, walled: cleave(veteran, [wall]), side, off };
+  }
+
+  /** The test's own sum: how far a splinter that turns `turn` off his bearing goes before its disk meets that wall's face. */
+  const reach = (f: ReturnType<typeof floor>, m: Ray): number => {
+    const turn = turnOf(f.open.dir, way(m));
+    return turn > SLACK ? Math.min(full, (f.off - f.side.shape.r - m.shape.r) / Math.sin(turn)) : full;
+  };
+
+  it.each([false, true])('veteran %s: with no wall every splinter is whole; beside the wall each splinter that turns to it is laid short, as far as its disk goes to the wall\'s face, and the clause holds each: the short as short, the others as whole', (veteran) => {
+    const f = floor(veteran);
+    for (const m of f.open.rays) expect(splinterLength(m, full), 'whole, with no wall').toBe(true);
+    expect(f.walled.rays).toHaveLength(f.open.rays.length);
+    let short = 0;
+    let whole = 0;
+    for (const m of f.walled.rays) {
+      const is = splinterLength(m, full);
+      expect(lengthOfLine(m.shape), 'the splinter\'s length by the test\'s own sum').toBeCloseTo(reach(f, m), 6);
+      expect(is, 'whole by the clause where the sum says whole').toBe(reach(f, m) >= full - SLACK);
+      if (is) whole += 1;
+      else short += 1;
+    }
+    expect(short, 'splinters laid short at the wall').toBeGreaterThan(0);
+    expect(whole, 'splinters of the same Cleave that are whole').toBeGreaterThan(0);
+  }, MADE_LIMIT_MS);
+
+  it.each([false, true])('veteran %s: the clause refuses a short splinter where no wall stands, one that ends short of the wall, one that ends in it, a whole one whose end lies in a wall, and a whole one with a wall before its end, on its middle line or beside it in its disk\'s way', (veteran) => {
+    const f = floor(veteran);
+    const cut = f.walled.rays.find((m) => lengthOfLine(m.shape) < full - SLACK)!;
+    expect(cut, 'a splinter laid short at the wall').toBeDefined();
+    const long = lengthOfLine(cut.shape);
+    /** The same splinter drawn `to` long, read by the watch on a floor. */
+    const drawn = (m: Ray, to: number, state: State): Ray => {
+      const had = lengthOfLine(m.shape);
+      const shape: Capsule = { ...m.shape, x1: m.shape.x0 + ((m.shape.x1 - m.shape.x0) * to) / had, y1: m.shape.y0 + ((m.shape.y1 - m.shape.y0) * to) / had };
+      return { ...m, shape, ...lineRead(state, shape) };
+    };
+    const SHORT = 'the gap between a wall and the end\'s disk';
+    const BEFORE = 'how far a splinter\'s disk goes before it first meets a wall';
+    // As the game laid it, it is held (the control of the four below).
+    expect(splinterLength(drawn(cut, long, f.walled.state), full)).toBe(false);
+    // Short on a floor with no wall.
+    expect(() => splinterLength(drawn(cut, long, f.open.state), full)).toThrow(SHORT);
+    // Its own radius short of where its disk meets the wall, and its own radius past it.
+    expect(() => splinterLength(drawn(cut, long - cut.shape.r, f.walled.state), full)).toThrow(SHORT);
+    expect(() => splinterLength(drawn(cut, long + cut.shape.r, f.walled.state), full)).toThrow(SHORT);
+    // The same splinter laid whole through that wall: a wall before its end.
+    expect(() => splinterLength(drawn(cut, full, f.walled.state), full)).toThrow(BEFORE);
+    // A whole splinter of the open Cleave on a floor whose one wall stands on its end.
+    const whole = f.open.rays[0]!;
+    const ended: State = { ...f.open.state, field: { ...f.open.state.field, solids: [{ id: 0, class: 'wall', shape: { kind: 'circle', x: whole.shape.x1, y: whole.shape.y1, r: whole.shape.r } }] } };
+    expect(() => splinterLength(drawn(whole, lengthOfLine(whole.shape), ended), full)).toThrow('the gap between a wall and the disk at a splinter\'s end');
+    // The same whole splinter on a floor whose one wall stands beside its middle, half the splinter's radius
+    // clear of its middle line: its disk meets the wall, its middle line does not.
+    const u = { x: way(whole).x / lengthOfLine(whole.shape), y: way(whole).y / lengthOfLine(whole.shape) };
+    const beside = whole.shape.r + whole.shape.r / 2;
+    const grazed: State = { ...f.open.state, field: { ...f.open.state.field, solids: [{ id: 0, class: 'wall', shape: { kind: 'circle', x: (whole.shape.x0 + whole.shape.x1) / 2 - u.y * beside, y: (whole.shape.y0 + whole.shape.y1) / 2 + u.x * beside, r: whole.shape.r } }] } };
+    expect(() => splinterLength(drawn(whole, lengthOfLine(whole.shape), grazed), full)).toThrow(BEFORE);
+  }, MADE_LIMIT_MS);
 });
