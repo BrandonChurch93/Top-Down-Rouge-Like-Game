@@ -794,10 +794,18 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const liveAt = tell(state, ctx, own, 'caltrop', tellS);
     const endAt = liveAt + Math.max(1, ctx.ticks(seams?.patchLifeS?.(state, ctx, fight) ?? c.lifeS));
     const raw = frame.raw(state, ctx, c.class);
+    // The word of each caltrop's footprint is its maker's to write (the keeper's row O1467; the contract's
+    // types.ts, DANGER_MARK_KINDS, 'patch': "lingering ground, printed as a disc"): the ring itself, a thing of
+    // the mark's own, from the tick its tell begins. The marks' painter paints a patch only where the word
+    // stands; without it the caltrops were the generic live circle.
     const patches = marks.map((shape) =>
-      addHazard(state, { ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {} }),
+      addHazard(state, {
+        ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {},
+        mark: { kind: 'patch', shape: { ...shape }, from: state.clock.tick },
+      }),
     );
-    // The patches of one spill are lingering ground on one shared clock (l.158).
+    // The patches of one spill are lingering ground on one shared clock (l.158): one cast, which the scene
+    // hands a painter together (Hazard.group).
     lingering(ctx, patches);
     own.hazards = patches.map((h) => h.id);
   }

@@ -831,8 +831,18 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const liveAt = tell(state, ctx, fight, own, 'fallback', tellS);
     const endAt = liveAt + Math.max(1, ctx.ticks(c.lifeS));
     const raw = frame.raw(state, ctx, c.class);
-    const patches = marks.map((shape) => addHazard(state, { ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {} }));
-    // The caltrops of one Fall Back are lingering ground on one shared clock (l.158, l.338).
+    // The word of each caltrop's footprint is its maker's to write (the keeper's row O1467; the contract's
+    // types.ts, DANGER_MARK_KINDS, 'patch': "lingering ground, printed as a disc"): the ring itself, a thing of
+    // the mark's own, from the tick its tell begins. The marks' painter paints a patch only where the word
+    // stands; without it the caltrops were the generic live circle.
+    const patches = marks.map((shape) =>
+      addHazard(state, {
+        ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {},
+        mark: { kind: 'patch', shape: { ...shape }, from: state.clock.tick },
+      }),
+    );
+    // The caltrops of one Fall Back are lingering ground on one shared clock (l.158, l.338): one cast, which
+    // the scene hands a painter together (Hazard.group).
     lingering(ctx, patches);
     for (const hazard of patches) own.patches.push({ id: hazard.id, liveAt, endAt });
     const leapt = seams?.leaps?.(state, ctx, fight, body, {
