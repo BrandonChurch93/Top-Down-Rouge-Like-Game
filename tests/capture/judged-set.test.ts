@@ -16,6 +16,7 @@ import * as windowRule from '../../src/ui/window-rule';
 import * as hudTop from '../../src/ui/hud-top';
 import * as dataIndex from '../../src/data/index';
 import * as flow from '../../src/ui/flow';
+import * as mainMenu from '../../src/ui/binders/main_menu';
 import { CAP_ROW, WINDOW_NAME, levelFactsOf } from '../../bots/command';
 import { RIDER_NAMES } from '../../bots/plan';
 import { everyLevel } from '../../bots/levels-ride';
@@ -1254,6 +1255,18 @@ describe('the views of a screen that the check opens on the built page', () => {
   type ScreenView = { unit: string; view: string; rule: string; window: string | null; screen: string | null; moment: string | null; open: { id: string; moment: string } | null; fault: string | null; road?: { route: string; presses: string[]; ridden?: string }; held?: object };
   const cfg = real();
   const list = screenViews(cfg, io) as ScreenView[];
+  // A VIEW OPENED FROM OUTSIDE at its screen's first moment. The real config holds none since the Stable's still
+  // is met by a road (the keeper's row O2408): the sample is the first view the config holds by a road, its road
+  // taken off and its moment the list's first, in a copy of the config. The command still opens such a view so
+  // (a screen no save of a ride shows may be kept at its composed look again, in words: `composed`).
+  const outside = ((): { cfg: Config; list: ScreenView[] } => {
+    const copy = structuredClone(cfg);
+    const held = list.find((v) => v.road !== undefined)!;
+    const view = copy.units[held.unit]!.views[held.view] as Record<string, unknown>;
+    delete view.road;
+    view.moment = firstMomentOf(io, screenOfRule(held.rule) as string);
+    return { cfg: copy, list: screenViews(copy, io) as ScreenView[] };
+  })();
 
   it('are every planned view of a screen, in the plan\'s order, each with the window, the screen and the moment the config holds', () => {
     const planned = Object.entries(plan).flatMap(([unit, p]) => Object.entries(p.views).filter(([, rule]) => isScreenRule(rule)).map(([view, rule]) => ({ unit, view, rule })));
@@ -1268,26 +1281,29 @@ describe('the views of a screen that the check opens on the built page', () => {
   });
 
   it('are opened by the screen\'s id at the first moment the plan\'s lists give it, the first screen as the page opens with nothing asked, and a view held by a road by nothing from outside', () => {
-    for (const v of list) {
+    for (const v of [...list, ...outside.list]) {
       const id = screenOfRule(v.rule) as string | null;
       if (id === null || v.road !== undefined) expect(v.open, `${v.unit}.${v.view}`).toBeNull();
       else expect(v.open).toEqual({ id, moment: firstMomentOf(io, id) });
     }
     expect(list.some((v) => v.open === null)).toBe(true);
-    expect(list.some((v) => v.open !== null)).toBe(true);
+    // The one view of the copy whose road was taken off, and no other: it is opened from outside, with no fault.
+    const opened = outside.list.filter((v) => v.open !== null);
+    expect(opened.length).toBe(list.filter((v) => v.open !== null).length + 1);
+    for (const v of opened) expect(v.fault, `${v.unit}.${v.view}`).toBeNull();
   });
 
   // The mapper's row O2324; the lead's word of Dec 9, 2026, 1:51 PM MT: "The five stills are of a save that has
   // ridden, made by riding on the page itself". A view the config holds by a road is the screen as a player
   // meets it: it stands on the moment its road reaches, which need not be the list's first.
   it('take a view held by a road as the config holds it: the plan\'s screen, a moment of the plan\'s lists, a whole road, a ride that is a file', () => {
-    const [named] = list.filter((v) => v.open !== null) as [ScreenView];
+    const [named] = outside.list.filter((v) => v.open !== null) as [ScreenView];
     const id = named.open!.id;
     const moments = momentsOf(io, id) as string[];
     expect(moments[0]).toBe(firstMomentOf(io, id));
     const later = moments.at(-1)!;
     const withRoad = (road: unknown, more: Record<string, unknown> = {}, has: (file: string) => boolean = () => true): ScreenView => {
-      const changed = structuredClone(cfg);
+      const changed = structuredClone(outside.cfg);
       Object.assign(changed.units[named.unit]!.views[named.view] as Record<string, unknown>, { road, ...more });
       return (screenViews(changed, { ...io, has }) as ScreenView[]).find((v) => v.unit === named.unit && v.view === named.view)!;
     };
@@ -1313,10 +1329,30 @@ describe('the views of a screen that the check opens on the built page', () => {
     }
   });
 
+  // THE SCREENS BEHIND MAIN'S EARNED DOORS (the keeper's row O2408: "your still of the Stable with a mount shown,
+  // on a ridden save"). While nothing wrote a door the Stable's still was kept at its composed look (`composed`).
+  // The app writes a door at the step that earns it now (src/app/earned-doors.ts; src/app/core.ts, earnDoors),
+  // so a save that has ridden a stored ride shows the door open, and the still is the screen as a player meets
+  // it: by a road on a ridden save, whose last press is the door's own control on Main. The check walks it.
+  it('hold every screen behind an earned door of Main by a road on a ridden save, its last press the door\'s own; and keep no view of the config at a composed look', () => {
+    const behind = list.filter((v) => (mainMenu.EARNED as readonly string[]).includes(v.screen ?? ''));
+    expect(behind.length).toBeGreaterThan(0);
+    for (const v of behind) {
+      const door = mainMenu.EARNED.find((d) => d === v.screen)!;
+      expect(v.road, `${v.unit}.${v.view}`).toBeDefined();
+      expect(typeof v.road!.ridden, `${v.unit}.${v.view}`).toBe('string');
+      expect(v.road!.presses.at(-1), `${v.unit}.${v.view}`).toBe(mainMenu.doorKey(door));
+      expect(v.fault, `${v.unit}.${v.view}`).toBeNull();
+    }
+    for (const [unit, u] of Object.entries(cfg.units)) {
+      for (const [name, view] of Object.entries(u.views)) expect(view !== null && Object.hasOwn(view, 'composed'), `${unit}.${name}`).toBe(false);
+    }
+  });
+
   it('say so of a planned view the config holds no screen, no moment or no window of the config for, and of a moment that is not the list\'s first', () => {
-    const [named] = list.filter((v) => v.open !== null) as [ScreenView];
+    const [named] = outside.list.filter((v) => v.open !== null) as [ScreenView];
     const without = (field: string, value?: unknown): ScreenView => {
-      const changed = structuredClone(cfg);
+      const changed = structuredClone(outside.cfg);
       const view = changed.units[named.unit]!.views[named.view] as Record<string, unknown>;
       if (value === undefined) delete view[field];
       else view[field] = value;

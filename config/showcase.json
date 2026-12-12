@@ -614,7 +614,14 @@
           "second": null,
           "screen": "stable",
           "moment": "stall_save_a",
-          "composed": "the save that has ridden level 1 keeps the Stable locked (Main says: Trigger your first mutation), so no press reaches it; a save whose ride has triggered a first mutation would show it, the keeper's row"
+          "road": {
+            "route": "returning",
+            "ridden": "judged/la1-1-none-seed-20261203-ipad.json",
+            "presses": [
+              "menu.title.main_menu",
+              "menu.main.stable"
+            ]
+          }
         },
         "still3": {
           "window": "phoneUpright",
@@ -642,7 +649,7 @@
           "replay": "judged/la1-1-none-seed-20261203-wide.json"
         }
       },
-      "viewsNote": "Set Dec 11, 2026, 11:43 PM MT on the data set bfd6a73f2a82 by `node tools/judged.mjs --set rider`, recorded again: the data set moved from c21d8cf6681d to bfd6a73f2a82, the build moved from a4b1bcea60 to 13e37adf6c; views moved: still1: seed 20261202 to 20261203, second 614.517 to 584.033, replay judged/la1-1-none-seed-20261202-wide.json to judged/la1-1-none-seed-20261203-wide.json; still3: seed 20261202 to 20261203, second 723.583 to 575.95, replay judged/la1-1-none-seed-20261202-phone-upright.json to judged/la1-1-none-seed-20261203-phone-upright.json; clip: seed 20261202 to 20261203, second 608.15 to 323.817, replay judged/la1-1-none-seed-20261202-wide.json to judged/la1-1-none-seed-20261203-wide.json. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 11, 2026, 11:43 PM MT on the data set bfd6a73f2a82 by `node tools/judged.mjs --set rider`, recorded again: the data set moved from c21d8cf6681d to bfd6a73f2a82, the build moved from a4b1bcea60 to 13e37adf6c; views moved: still1: seed 20261202 to 20261203, second 614.517 to 584.033, replay judged/la1-1-none-seed-20261202-wide.json to judged/la1-1-none-seed-20261203-wide.json; still3: seed 20261202 to 20261203, second 723.583 to 575.95, replay judged/la1-1-none-seed-20261202-phone-upright.json to judged/la1-1-none-seed-20261203-phone-upright.json; clip: seed 20261202 to 20261203, second 608.15 to 323.817, replay judged/la1-1-none-seed-20261202-wide.json to judged/la1-1-none-seed-20261203-wide.json. First values: they may move until the unit's first round, not after. still2 is no longer kept at its composed look (the keeper's row O2408): the app writes Main's earned doors now, so it is the Stable as a player meets it, by a road on the save that the ride of its road leaves, its last press the Stable's own door on Main; `node tools/judged.mjs --check` walks it."
     },
     "arsenal": {
       "name": "The arsenal",
