@@ -746,6 +746,8 @@ const GREAVE_STOMP = 'B275';
 const GLAIVE_RISES = 'B613';
 /** The Gold-Seam Titan's `titan_grind_step` (LA8, B353), Entry key 2: game-plan/boss-cards/LA8-dawnreach-terrace.md l.42, "2, the Titan steps through, the floor inlay flaring under its foot"; the map, game-plan/sound/coverage.tsv l.1675. */
 const GRIND_STEP = 'B353';
+/** The Giant Brazen Eye-Wheel's `eyewheel_spin_up` (LA8, B414), Entry key 2: game-plan/boss-cards/LA8-dawnreach-terrace.md l.227, "2, it spins in place, sparks flying". */
+const SPIN_UP = 'B414';
 
 /**
  * The sounds of the entry keys of a body the frame plays itself, a giant's and the Breaker's
@@ -775,6 +777,7 @@ function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, 
   if (entryKeyBegins(ctx, GREAVE_STOMP, tick, from)) sayMoment(ctx, body, GREAVE_STOMP);
   if (entryKeyBegins(ctx, GLAIVE_RISES, tick, from)) sayMoment(ctx, body, GLAIVE_RISES);
   if (entryKeyBegins(ctx, GRIND_STEP, tick, from)) sayMoment(ctx, body, GRIND_STEP);
+  if (entryKeyBegins(ctx, SPIN_UP, tick, from)) sayMoment(ctx, body, SPIN_UP);
 }
 
 // ---------------------------------------------------------------------------------------------------
