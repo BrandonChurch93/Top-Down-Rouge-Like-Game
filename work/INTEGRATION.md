@@ -3834,3 +3834,9 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - THIN: the one stored ride that walks S3 on real stakes is the land team's, not the bed's own. NOT HELD: the count of any other kind of barrier (the stone, the drum, the disk, the block, the mirrors, the clusters, the bramble, the ridge, the pikes): a word of its card and no key of the data; where the stakes stand; the one tether.
 - THE ROW'S OTHER PARTS: the first thing (a barrier with no end that outlives its maker) stands on main, S2. The sweep of the later lands stands built behind a switch at `cba8ffbf` (`bed-every-level.test.ts`); over `e6621f0f` NOT RUN (the lead's ct108).
 - NOT RUN: the whole npm test, the build. Sent to the lead and the keeper, 11:14 PM MT.
+
+### Four yeses to the floors' builder's lent heads, and what two marks wait on (rows O3204, O3210, O3211, O3212; `tests/sim/integration/freeze-hold-ride.test.ts` l.897, l.905; Dec 11, 2026, 11:20 PM MT; the keeper's mail of 11:17 PM)
+- YES to each, said to him and to the keeper: `ac1c4344` (`bed-look.test.ts`), `5e1b4af0` (`chest-lift-ride.test.ts`), `c60a700f` (`director-words-ride.test.ts`), `83029525` (`ring-walled-ride.test.ts`). The readings and measures are the entries above, over `c8fa7029`.
+- MEASURED now: the four files are the same blobs on main `e6621f0f` as on `c8fa7029`; each head joins by `git merge-tree` clean with `e6621f0f` and with my eleven pushed heads, 12 of 12 each. NOT RUN over `e6621f0f`: the four files, tsc.
+- THE TWO MARKS of `freeze-hold-ride.test.ts` (the skips list's l.720, l.721): both wait on the landing of the enemies' builder's `92312eb6`. MEASURED by git: his cures `ec6494e19c` and `4ad6792b96` and his turn `3bb9f6c371` are ancestors of that head and not of `e6621f0f`; on his head the two are plain `it` and both rows are out of the list. NOT RUN: his head.
+- O3187 and O3188 stand on heads (`dbbae404`, `f507d2e0`), said so to the keeper in one line each.
