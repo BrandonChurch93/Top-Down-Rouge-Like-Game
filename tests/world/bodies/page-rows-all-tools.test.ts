@@ -122,6 +122,14 @@ function faultsOf(name: string, source: string): string[] {
 const TOOLS = readdirSync(DIR).filter((f) => f.endsWith('.mjs') && f !== TABLE).sort()
   .map((name) => ({ name, source: readFileSync(`${DIR}/${name}`, 'utf8') }));
 const STARTERS = TOOLS.filter((t) => code(t.source).includes('startRun'));
+/**
+ * The tools that start no run, which the clause of the typed cap row reads.
+ * ROW O3353 (the lead's pm308 (6) of Dec 12, 2026, 4:04 AM MT: "a test that finds nothing to look at says so and
+ * fails"; his bod215 of 6:11 AM MT): with no such tool read, that clause passed having looked at 0 tools.
+ */
+function othersOf<T>(tools: readonly T[], starters: readonly T[]): T[] {
+  return tools.filter((t) => !starters.includes(t));
+}
 
 describe('every tool of the bodies\' dev page starts its run in the cap row of its window (row O789)', () => {
   it('reads more tools than the one `page-rows.test.ts` holds, and that one among them', () => {
@@ -139,10 +147,15 @@ describe('every tool of the bodies\' dev page starts its run in the cap row of i
     expect(STARTERS.flatMap((t) => faultsOf(t.name, t.source))).toEqual([]);
   });
   it('types no cap row in a tool that starts no run either', () => {
-    const others = TOOLS.filter((t) => !STARTERS.includes(t));
+    const others = othersOf(TOOLS, STARTERS);
     const typed = CAP_ROW_NAMES.filter((row) => !WINDOWS.includes(row));
     expect(typed.length).toBeGreaterThan(0);
     expect(others.flatMap((t) => typed.filter((row) => new RegExp(`['"\`]${row}['"\`]\\s*[,)\\]]`).test(code(t.source))).map((row) => `${t.name}: '${row}'`))).toEqual([]);
+  });
+  it('is NOT RUN FOR THE TREE where no tool that starts no run is read (row O3353), and gives those tools where there are some', () => {
+    expect(othersOf(['a.mjs', 'b.mjs'], ['a.mjs'])).toEqual(['b.mjs']);
+    expect(() => othersOf(['a.mjs'], ['a.mjs'])).toThrow(`NOT RUN FOR THE TREE: no tool of ${DIR} that starts no run is read`);
+    expect(() => othersOf([], [])).toThrow(`NOT RUN FOR THE TREE: no tool of ${DIR} that starts no run is read`);
   });
   it('refuses a made tool that goes round the table (red controls, each by the same reading)', () => {
     const head = 'import { pageRowOf } from \'./rows.mjs\';\n';

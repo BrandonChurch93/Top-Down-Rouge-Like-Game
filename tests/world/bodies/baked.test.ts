@@ -6,7 +6,8 @@
 // This file holds: what the painter lays of a baked body and of any other; where the lines by code stand round a
 // baked elite; and, on the sources, that a part with the word names no `edge-` frame and that each of its keys is
 // its edge laid over its plain key (assets-src/body-common/bake.py), pixel for pixel.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
@@ -177,6 +178,40 @@ const AHEAD: Record<string, string> = {
 /** The frames the source of a part names (assets-src/<part>/part.json). */
 const framesOfPart = (name: string): number => (JSON.parse(readFileSync(resolve(`assets-src/${name}/part.json`), 'utf8')) as { frames: unknown[] }).frames.length;
 
+/**
+ * The ruled parts a tree lays (each with its part.json under `src`), for the clauses of the sources below.
+ * ROW O3353 (the lead's pm308 (6) of Dec 12, 2026, 4:04 AM MT: "a test that finds nothing to look at says so and
+ * fails"; his bod215 of 6:11 AM MT): on a tree that lays no part.json those clauses passed having asked 0 parts.
+ */
+function ruledLaid(src: string, ruled: readonly string[]): string[] {
+  return ruled.filter((d) => existsSync(join(src, d, 'part.json')));
+}
+
+describe('the ruled parts a tree lays for the clauses of the baked sources to look at (row O3353)', () => {
+  /** A folder under the system's temp place, made and removed here, with a part.json for each name given. */
+  const tree = (laid: readonly string[], ask: (src: string) => void): void => {
+    const src = mkdtempSync(join(tmpdir(), 'dusk-baked-laid-'));
+    try {
+      for (const d of laid) {
+        mkdirSync(join(src, d));
+        writeFileSync(join(src, d, 'part.json'), '{}');
+      }
+      ask(src);
+    } finally {
+      rmSync(src, { recursive: true, force: true });
+    }
+  };
+  it('a tree that lays every ruled part gives them all', () => {
+    tree(['a', 'b'], (src) => expect(ruledLaid(src, ['a', 'b'])).toEqual(['a', 'b']));
+  });
+  it('a tree that lays no ruled part is NOT RUN FOR THE TREE, and the words name the first part.json not laid', () => {
+    tree([], (src) => expect(() => ruledLaid(src, ['a', 'b'])).toThrow(`NOT RUN FOR THE TREE: ${join(src, 'a', 'part.json')} is not laid`));
+  });
+  it('a tree that lays some of the ruled parts is NOT RUN FOR THE TREE too', () => {
+    tree(['a'], (src) => expect(() => ruledLaid(src, ['a', 'b'])).toThrow(`NOT RUN FOR THE TREE: ${join(src, 'b', 'part.json')} is not laid`));
+  });
+});
+
 describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
   const SRC = resolve('assets-src');
   type Frame = { name: string; file: string; of?: [string, string] };
@@ -184,6 +219,7 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
   const withWordOf = parts.filter((p) => p.json.edge !== undefined);
 
   it('the word is `baked` or it is not there', () => {
+    ruledLaid(SRC, RULED);
     for (const p of withWordOf) expect(`${p.dir} ${p.json.edge}`).toBe(`${p.dir} baked`);
   });
 
@@ -207,7 +243,7 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     for (const why of Object.values(OWED)) expect(why).toMatch(/^[A-Z][a-z]{2} \d{1,2}, \d{4}, \d{1,2}:\d{2} [AP]M MT, \S/);
     const said = new Set(withWordOf.map((p) => p.dir));
     // a part of another owner is in a whole tree and may be outside a sparse one: only a folder that is here is asked
-    const here = RULED.filter((d) => existsSync(join(SRC, d, 'part.json')));
+    const here = ruledLaid(SRC, RULED);
     expect(here.filter((d) => !said.has(d) && OWED[d] === undefined), 'ruled, here, and not baked: python3 assets-src/body-common/bake.py --again <folder>').toEqual([]);
     expect(here.filter((d) => said.has(d) && OWED[d] !== undefined), 'baked and still on OWED').toEqual([]);
   });
