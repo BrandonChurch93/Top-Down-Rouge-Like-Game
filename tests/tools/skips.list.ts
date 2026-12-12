@@ -600,6 +600,13 @@
 // afdbda1a with aab567c1, by R47, R53 and the lead's br175 and br182): the place of Land 3's D6 (tests/lands/la3/level.ts, the
 // helpers of a fight), its mark and its row. The cure is ea3ee94d (src/sim/boss/warlord.ts, entryMarks), which
 // that join holds; on it the expected fail was red on the three levels it stood on.
+//
+// ADDED (Dec 12, 2026, the keeper of the look sample, sample_mapper, on agent/sample-mapper-lb-elite-touch over
+// bd53295d, by the rule above, TO ADD A SKIP; the row was left out of the hand-in that laid the skip and was
+// found by the enemies' builder, his mail of 4:25 AM MT): 1 place new, the `it.runIf` of
+// tests/sim/enemies/elite-boar-strikes-read.test.ts. The one place stands for one test, "the two views are
+// two", asked only where the data's start of the field's view is not the view of one: at such a start the
+// clause has nothing to ask. Nothing lifts it.
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: Retry save does its work from each of them: once the storage takes writes the store holds what the page held, and the banner goes with no press', owner: 'floor_reader_6', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
@@ -670,6 +677,7 @@ export const KEPT = [
   { file: 'tests/sim/cards/told.test.ts', how: 'it.skipIf', name: 'a second weapon of an element already shown shows none; of an element at its ranked stage, none', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/chests/fusions.real.test.ts', how: 'it.skipIf', name: '${name}: with ${parents.join(\' and \')} at rank_cap the chest offers it beside Not now; chosen, it takes the first place; Collect fuses, into the earlier parent slot, and both parents close', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/chests/fusions.real.test.ts', how: 'it.skipIf', name: '${name}: Not now keeps every place for ranks and the recipe for a later chest; an evolved parent still counts; the choices stand in the weapons\' list order', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/enemies/elite-boar-strikes-read.test.ts', how: 'it.runIf', name: 'the two views are two: the data\\\'s own start of the field\\\'s view is closer than the view of one (asked only where the data\\\'s start is not the view of one)', owner: 'sample_mapper', lifts: 'none: the clause is asked only where the data\'s start of the field\'s view is not the view of one; at a start that is the view of one the two views are one and there is nothing to ask (the enemies\' builder\'s finding at that row, LOT LB)' },
   { file: 'tests/sim/enemies/elites/glamour-pair.test.ts', how: 'describe.runIf', name: 'the pair: the Huntsman carries the land\\\'s Fae Glamour (ENEMIES-elites.md l.437 to l.441)', owner: 'enemies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/enemies/elites/glamour-pair.test.ts', how: 'describe.runIf', name: 'until the rule names him (src/sim/enemies/glamour.ts, its owner\\\'s list): the Spear-Vault is the plain rush', owner: 'enemies_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/enemies/glamour-reservation.test.ts', how: 'it.fails', name: 'O559 OWED: through a Glamour step that a Freeze holds past StartGap no other body of the card begins a tell, and the true tell starts when the step ends (l.595, l.597)', owner: 'enemies_builder', lifts: 'O559' },
