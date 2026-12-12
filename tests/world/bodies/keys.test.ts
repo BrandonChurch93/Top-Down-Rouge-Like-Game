@@ -256,6 +256,23 @@ describe(`the ${B.name}'s keys`, () => {
     expect(said.sort()).toEqual(Object.entries(want).sort());
   });
 
+  it.skipIf(B.of === '' || HEAD_OWED[B.part] !== undefined)('sets the head\'s oval of a key cut to another\'s height on the box that key is cut to (crest.json, setOn; ROW O3336)', () => {
+    // THE SECOND FAULT OF ROW O3336 (seen Dec 12, 2026, 4:50 AM MT, on the stills of the makers' cure): crest.json
+    // names a key's head as an oval, and what stays with the body as polygons, in pixels of the canvas AS THE KEY
+    // WAS CUT when they were set. A key under `toHeightOf` is scaled once more at the cut and stands in another
+    // box: by the oval set before, the head's layer of the elite Ogre-Knight's windup-1 took the pauldron and left
+    // the iron cap on the body. So crest.json says, for each such key, the box its oval and polygons stand on
+    // (`setOn`, written by assets-src/<part>/crest-height.py, which moves them with the key), and that box is the
+    // index's. A key cut anew to another box is red here until the step is run again.
+    const regular = JSON.parse(readFileSync(join('assets-src', B.of, 'keys.json'), 'utf8')) as Spec;
+    const want = Object.keys(regular.toHeightOf?.keys ?? {}).sort();
+    const crest = read<{ setOn?: { keys: Record<string, [number, number, number, number]> } }>('crest.json');
+    for (const k of want) {
+      expect(crest.setOn?.keys[k], `${B.part}/crest.json, setOn: the box the head's oval of ${k} stands on, beside the box of keys/index.json`).toEqual(index.keys[k]?.box);
+    }
+    expect(Object.keys(crest.setOn?.keys ?? {}).sort(), `${B.part}/crest.json, setOn names the keys under toHeightOf and no other`).toEqual(want);
+  });
+
   it('has the count of keys the plan gives a regular for each clip, and an elite for a clip of its own', () => {
     const set = part.looks[0]!.sets;
     // a clip of the part's own sheets is counted by the column Elite, every other by the column Regular; a
