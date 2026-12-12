@@ -8,10 +8,17 @@
 // the folders are found by reading the files, none is typed), at the page's own Text size, in each of the four
 // judged windows, is drawn twice by the kit's own tool (tests/world/kit/stills.mjs --source): as the game draws
 // it, and with that one layer left out (`--without`: the tool's trial; the painting, the lettering and every
-// control stand as they were). HIS PAINT is every px in which the two stills are not the same: the stills are
-// lossless and the page draws by no clock, so nothing else differs (a moment in which nothing differs shows no
-// paint of his: he is under something, and the cell is counted and not judged). HIS FOOT AS SEEN is the row under
-// the lowest row that holds his paint.
+// control stand as they were). HIS PAINT is every px in which the two stills differ by more than STEP in a channel.
+// The stills are lossless and the page draws by no clock, but two runs of the tool at one time do not paint every
+// px alike: MEASURED Dec 11, 2026, 10:50 to 10:58 PM MT, the 167 cells of the page's own Text size drawn as this
+// file drew them then, the run with him and the run without him at one time: in 3 of the 8 stills of the Title on
+// the upright phone 22 px of the button RIDE, 446 rows and more under him, differ between the two runs by one
+// step of one channel, none by more; the same 8 drawn one window alone, one run after the other, differ in no px
+// outside him (work/reports/kit_builder.md names the stills). From KIT 171 the two runs are drawn one after the
+// other, and STEP stays. Read without STEP those px were his foot (the first run of this rule, 10:22 PM MT, red
+// by its own control: assets-src/ui-kit/red/). A moment in which no px differs by more shows no paint of his: he
+// is under something, and the cell is counted and not judged. HIS FOOT AS SEEN is the row under the lowest row
+// that holds his paint.
 //
 // THE GROUND is where his row says his hooves stand in the painting of the window's family: the register's row
 // `art.title.rider`, `on_painting.<family>.hooves`, a share of the painting's height from its top, read by the
@@ -21,31 +28,57 @@
 // window's shape (ui_kit.title.test.ts), so the place in the still is that share of the still's height. No size
 // of the game is typed here.
 //
-// THE RULE. HE HANGS where his foot as seen stands more than WITHIN_PX over that place (the lead's figure of
-// Dec 6, 2026, 1:50 AM MT, "within 2 px", borrowed from the measure of a word in its box, lay_measure.mjs: a PICK
-// of this test; on the plain Title the measure and the record lie under 2 px apart in the four windows). There
-// the painting under him is the valley's mist or the sky, not the bank. THE ROW NAMES THE UPRIGHT PHONE; the
-// other three windows are read by the same rule because the first measure found the same fault in two of them
-// (KIT 170, assets-src/ui-kit/RECIPE.md): one fault, one rule to cure it, one test to judge the cure.
+// THE RULE (KIT 171; the lead's kt82 of Dec 11, 2026, 10:05 PM MT: "change the rule of your test so that it tells
+// covered from hanging: it must still turn red when he is lifted off his pin ... and must pass where a drawn
+// button covers his feet on his pin. How you read it is your pick"). Three things are read of a cell:
+//   (1) HIS FOOT AS SEEN against the place of his hooves, as before: more than WITHIN_PX over it (the lead's figure
+//       of Dec 6, 2026, 1:50 AM MT, "within 2 px", borrowed from the measure of a word in its box, lay_measure.mjs:
+//       a PICK of this test) his hooves are not seen on the ground;
+//   (2) WHETHER HE IS ON HIS PIN: HIS PLACE in a window is the px of his paint on the plain Title of that window
+//       at the page's own Text size (the Title's moment that shows the most of him). He is on his pin where no px
+//       of his paint lies farther than WITHIN_PX from his place, AND his place itself stands: on that Title his
+//       foot is seen no more than WITHIN_PX over the place of his hooves;
+//   (3) WHAT STANDS UNDER HIS FOOT AS SEEN: a px of his place in the rows under it that shows the painting just as
+//       the plain Title has it without him is BARE: neither he nor anything else is drawn there.
+// HE STANDS where his foot is seen within WITHIN_PX of the place or under it. HE IS COVERED, and stands, where his
+// foot is seen higher, he is on his pin and no px of his place under his foot is bare: something drawn (a button,
+// a tile, a panel with its shade) lies over his last rows; the controls of the still whose boxes cross those rows
+// are named in the table for the eye (stills.mjs writes them beside the still), and judged by no line here: the
+// look of a button over his hooves is the lead's (kt82: "stays as built, a working pick for the look sample").
+// HE HANGS where his foot is seen higher and he is OFF HIS PIN (lifted: px of his paint lie outside his place; or
+// the pin itself is lifted), or his place is bare under him (cut off with the painting in sight).
+// WHY (2) IS ASKED ONLY WHERE HIS FOOT IS SEEN HIGHER: leaving his layer out moves other things in some cells (on
+// the sideways phone with the notice of another tab the lettering DUSK KNIGHT lies 14 px higher without him,
+// MEASURED on the same stills), and those px are read as his paint though they are none of his; where his foot
+// is seen on the ground the cell stands by (1) alone, as it did under the rule of KIT 170.
+// THE CONTROL, in every run and with no file of src touched: the Title's own paint of each window moved up by
+// WITHIN_PX and one px more is read by the same rule and must be called hanging; unmoved it must stand.
+// WHAT THE RULE CANNOT SEE, said and not cured: a px drawn over him that is by chance the very colour of the
+// painting under it is read as bare (none in the 40 covered cells of today); a stray px of the tool's two runs
+// that differs by more than STEP under a lifted rider would be read as his foot.
+// THE ROW NAMES THE UPRIGHT PHONE; the other three windows are read by the same rule (KIT 170,
+// assets-src/ui-kit/RECIPE.md). EVERY TEXT SIZE the carried layouts hold for a moment with his layer is read (the
+// sizes are found in the files' names, none is typed; the lead's kt82: "Text 125 and 150; let the changed test
+// say them"), one size after the other, the stills of a size removed before the next is drawn.
 // WHAT THE RULE DOES NOT SAY: a rider whose foot stands UNDER the place stands lower on the window than the
 // painter set him; whether the painting holds ground for him there is printed for the eye (how far under) and
-// judged by no line here: a look. A foot that a control or the window's edge covers is read where it is cut: a
-// rider cut off over the valley by a button or a tile hangs to the eye as one whose hooves are seen there.
+// judged by no line here: a look.
 //
-// WHOSE THE CURE IS: NOT A PICTURE'S AND NOT THE KIT'S ROW. The picture is the knight painter's, the place is his
-// record's, and both hold on the plain Title. Where he hangs, the carried layout gives his layer a box higher on
-// the window than the place (the files of src/ui/layouts stay byte for byte the carry's), and the game lays him
-// in that box (src/app/title-art.ts `withPaintings`: "the layer becomes the rider's part in the layer's own
-// box"). A rule of the app's or of the composer's that lays him by his row's `on_painting` wherever his layer
-// stands cures it; then OPEN is set false here in the commit that brings the rule under the kit's line.
+// WHOSE THE CURE WAS: NOT A PICTURE'S AND NOT THE KIT'S ROW. On the tree of KIT 170 (main 57b00891) the game laid
+// him in his layer's box, higher than the place, and 46 cells hung. Main holds since Dec 10 the pin of floor
+// reader 6 (d550e7fd, "the Title's rider is pinned to the painting", src/app/title-art.ts); with it under the
+// kit's line (the join ee11b6c2 of main e6621f0f) the rule of KIT 170 still called 14 cells of the upright phone
+// hanging, in each of which a button is drawn over his last rows (the scaffold builder's measure of Dec 11, 9:44
+// PM MT; read again on the kit's own tree, the red of KIT 171 in assets-src/ui-kit/red/). The row is a plain
+// test from KIT 171 on.
 //
-// NOT HELD HERE: Text 125 and 150; whether he reads well where he stands lower; a window that is none of the four.
+// NOT HELD HERE: whether he reads well where he stands lower; a window that is none of the four.
 //
 // A BROWSER STANDS BEHIND THIS FILE. No build is asked. Where no browser is found the measure and the row are
 // SKIPPED BY NAME, never green, and the plain test of the Title is red. The stills are this file's own: drawn
 // before the tests, removed after them.
 import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
@@ -55,38 +88,56 @@ import { FAMILY, ROOT, WINDOWS, WITHIN_PX } from './lay_measure.mjs';
 
 /** Every test here decodes pictures: the named limit of a test that does (the lead's rule of Dec 4, 2026). */
 const READS_MS = 60_000;
-/** The drawing before the tests: two runs of the stills tool at one time, each the four windows. A RUN OF THE TOOL
- * WAITS ITS TURN (stills_turn.mjs: two runs at one time on a seat), so the limit is the one the folder's other
- * files that draw give themselves: it holds the wait behind their drawing as well as this file's own. MEASURED
- * Dec 11, 2026, 8:41 PM MT, alone: this file whole in 419.68 s. */
-const DRAWS_MS = 2_400_000;
+/** The drawing of ONE Text size before the tests: two runs of the stills tool, one after the other, each the four
+ * windows. A RUN OF THE TOOL WAITS ITS TURN (stills_turn.mjs: two runs at one time on a seat), so the limit of a
+ * size is the one the folder's other files that draw give themselves: it holds the wait behind their drawing as
+ * well as this file's own. MEASURED Dec 11, 2026, alone, the two runs at one time: one size, 167 cells, this file
+ * whole in 508.08 s (10:11 PM MT); three sizes, 487 cells, in 1513.38 s (10:22 PM MT). */
+const ROUND_MS = 2_400_000;
+/** How far two runs of the tool at one time paint one px apart, in a channel: MEASURED, see the head of this file.
+ * A px is his paint where the two stills differ by MORE than this. A number of the measure, none of the game. */
+const STEP = 1;
 /** The screen that is the Title itself, by its folder's name: the plain test holds its moments. */
 const TITLE = 'title';
 
 const browser = (() => { try { return findBrowser() as { path: string; from: string }; } catch { return null; } })();
 const DIR = join(ROOT, 'out', 'work', 'tests', 'lot_O1615');
 const TOOL = join('tests', 'world', 'kit', 'stills.mjs');
+const WITHIN = WITHIN_PX as number;
 
 type El = { name?: string; children?: El[] };
-type Asked = { window: string; moment: string };
-type Seen = Asked & { top: number; foot: number; left: number; right: number; height: number };
-type Cell = Seen & { over: number; hangs: boolean; says: string };
+/** A cell: a moment in a window at a Text size (`text` is the end of its files' names: none at the page's own size). */
+type Asked = { window: string; moment: string; text: string };
+type Still = { width: number; height: number; data: Uint8Array };
+/** His paint in a cell: where the two stills differ (one byte a px), its box, and the still that shows him. */
+type Seen = { mask: Uint8Array; count: number; top: number; foot: number; left: number; right: number; width: number; height: number; shown: Still };
+/** His place in a window: his paint on the plain Title, the same grown by WITHIN_PX, the Title's still without him. */
+type Place = { moment: string; count: number; mask: Uint8Array; near: Uint8Array; top: number; foot: number; left: number; right: number; width: number; height: number; bare: Still };
+type Read = { over: number; off: number; bare: number; covered: boolean; hangs: boolean };
+type Cell = Asked & Read & { says: string };
+type Control = { id: string; x: number; y: number; width: number; height: number };
 
 const FAMILIES = FAMILY as Record<string, string>;
 /** Whether a carried layout names his layer, at any depth. */
 const holdsLayer = (list: El[]): boolean => list.some((el) => el.name === TITLE_RIDER_AT || holdsLayer(el.children ?? []));
-/** The moments of a window's family, at the page's own Text size, whose carried layout holds his layer. */
-const momentsOf = (window: string): string[] => {
-  const end = `_${FAMILIES[window]!}.json`;
+/** The cells of a window: every moment of its family, at every Text size its folder holds a file for (the size is
+ * the end of the file's name, read and not typed), whose carried layout holds his layer. */
+const cellsOf = (window: string): Asked[] => {
+  const file = new RegExp(`^(.+)_${FAMILIES[window]!}(?:_(t\\d+))?\\.json$`);
   return readdirSync(join(ROOT, LAYOUTS as string), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort().flatMap((screen) =>
-    readdirSync(join(ROOT, LAYOUTS as string, screen)).filter((f) => f.endsWith(end)).sort()
-      .filter((f) => holdsLayer((JSON.parse(readFileSync(join(ROOT, LAYOUTS as string, screen, f), 'utf8')) as { elements: El[] }).elements))
-      .map((f) => `${screen}/${f.slice(0, -end.length)}`));
+    readdirSync(join(ROOT, LAYOUTS as string, screen)).sort().flatMap((f) => {
+      const m = file.exec(f);
+      if (m === null || !holdsLayer((JSON.parse(readFileSync(join(ROOT, LAYOUTS as string, screen, f), 'utf8')) as { elements: El[] }).elements)) return [];
+      return [{ window, moment: `${screen}/${m[1]!}`, text: m[2] ?? '' }];
+    }));
 };
-const ASKED: Asked[] = (WINDOWS as string[]).flatMap((window) => momentsOf(window).map((moment) => ({ window, moment })));
-const MOMENTS = [...new Set(ASKED.map((c) => c.moment))];
+const ASKED: Asked[] = (WINDOWS as string[]).flatMap(cellsOf);
+/** The Text sizes read: the page's own first, then each the files name, in the order of their names. */
+const SIZES = ['', ...[...new Set(ASKED.map((c) => c.text))].filter((t) => t !== '').sort()];
+/** The drawing before the tests: one size after the other. */
+const DRAWS_MS = ROUND_MS * SIZES.length;
 const onTitle = (c: Asked): boolean => c.moment.startsWith(`${TITLE}/`);
-const label = (c: Asked): string => `${c.moment} ${c.window}`;
+const label = (c: Asked): string => `${c.moment} ${c.window}${c.text === '' ? '' : ` ${c.text}`}`;
 
 /** Where his row says his hooves stand in the painting of a family: a share of the painting's height, from its top. */
 const row = (JSON.parse(readFileSync(join(ROOT, 'public/assets/ui/kit/register.json'), 'utf8')) as { parts: Record<string, { on_painting?: Record<string, { hooves: number }> }> }).parts[TITLE_RIDER as string];
@@ -101,60 +152,136 @@ const draw = (args: string[]): Promise<void> => new Promise((resolve, reject) =>
   run.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`stills.mjs ${args.join(' ')} ended with ${code}: ${said.split('\n').slice(-6).join(' | ')}`))));
 });
 
-type Still = { width: number; height: number; data: Uint8Array };
+const fileOf = (kind: string, c: Asked, end: string): string => join(DIR, kind, `${c.moment}_${c.window}${c.text === '' ? '' : `_${c.text}`}${end}`);
 const still = (kind: string, c: Asked): Still => {
-  const path = join(DIR, kind, `${c.moment}_${c.window}.png`);
+  const path = fileOf(kind, c, '.png');
   return decodePng(readFileSync(path), path) as Still;
 };
+const bytesOf = (s: Still): number => s.data.length / (s.width * s.height);
 
-/** His paint in a cell: the box of the px in which the two stills differ, with the still's height; null where none differs. */
-function seenIn(c: Asked): Seen | null {
+/** His paint in a cell: the px in which the two stills differ by more than STEP in a channel; null where none does. */
+function seenIn(c: Asked): { seen: Seen; bare: Still } | null {
   const a = still('with', c), b = still('bare', c);
   if (a.width !== b.width || a.height !== b.height || a.data.length !== b.data.length) throw new Error(`${label(c)}: the two stills are not of one size`);
-  const bytes = a.data.length / (a.width * a.height);
-  let top = -1, low = -1, left = a.width, right = -1;
+  const bytes = bytesOf(a);
+  const mask = new Uint8Array(a.width * a.height);
+  let count = 0, top = -1, low = -1, left = a.width, right = -1;
   for (let y = 0; y < a.height; y++) {
-    const from = y * a.width * bytes;
-    let first = -1, last = -1;
-    for (let i = 0; i < a.width * bytes; i++) if (a.data[from + i] !== b.data[from + i]) { if (first < 0) first = i; last = i; }
-    if (first < 0) continue;
-    if (top < 0) top = y;
-    low = y;
-    left = Math.min(left, Math.floor(first / bytes));
-    right = Math.max(right, Math.floor(last / bytes));
+    for (let x = 0; x < a.width; x++) {
+      const at = (y * a.width + x) * bytes;
+      let differs = false;
+      for (let k = 0; k < bytes; k++) if (Math.abs(a.data[at + k]! - b.data[at + k]!) > STEP) { differs = true; break; }
+      if (!differs) continue;
+      mask[y * a.width + x] = 1;
+      count += 1;
+      if (top < 0) top = y;
+      low = y;
+      if (x < left) left = x;
+      if (x > right) right = x;
+    }
   }
-  return top < 0 ? null : { ...c, top, foot: low + 1, left, right: right + 1, height: a.height };
+  return count === 0 ? null : { seen: { mask, count, top, foot: low + 1, left, right: right + 1, width: a.width, height: a.height, shown: a }, bare: b };
+}
+
+/** A paint grown by `by` px to every side (a px is near where a px of the paint lies within `by` of it both ways). */
+function grown(mask: Uint8Array, width: number, height: number, by: number): Uint8Array {
+  const across = new Uint8Array(mask.length), out = new Uint8Array(mask.length);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    if (mask[y * width + x] !== 1) continue;
+    for (let d = Math.max(0, x - by); d <= Math.min(width - 1, x + by); d++) across[y * width + d] = 1;
+  }
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    if (across[y * width + x] !== 1) continue;
+    for (let d = Math.max(0, y - by); d <= Math.min(height - 1, y + by); d++) out[d * width + x] = 1;
+  }
+  return out;
+}
+
+/** THE RULE, on a paint read in a window whose place is known: see the head of this file. */
+function read(mask: Uint8Array, foot: number, shown: Still, place: Place, hooves: number): Read {
+  const bytes = bytesOf(shown);
+  const under = foot * place.width;
+  let off = 0, bare = 0;
+  for (let i = 0; i < mask.length; i++) {
+    if (mask[i] === 1) { if (place.near[i] !== 1) off += 1; continue; }
+    if (i < under || place.mask[i] !== 1) continue;
+    let same = true;
+    for (let k = 0; k < bytes; k++) if (shown.data[i * bytes + k] !== place.bare.data[i * bytes + k]) { same = false; break; }
+    if (same) bare += 1;
+  }
+  const at = hooves * place.height;
+  const over = at - foot;
+  const high = over > WITHIN;
+  const hangs = high && (off > 0 || bare > 0 || at - place.foot > WITHIN);
+  return { over, off, bare, covered: high && !hangs, hangs };
 }
 
 const round = (n: number): string => (Math.round(n * 10) / 10).toFixed(1);
 
-/** THE ROW STANDS OPEN TODAY: an expected fail that names its row and fails for its own reason. The day every cell
- * holds it goes red: OPEN is set false in the commit that cures it, and the row is a plain test from then on. */
-const OPEN = true;
-/** MEASURED Dec 11, 2026, 8:41 to 8:48 PM MT, alone, by this file as a plain test on the tree of KIT 170 (main
- * 57b00891; the red that said so: assets-src/ui-kit/red/, KIT 170). */
-const TODAY = 'of the 131 cells 119 show him and 46 of those hang, none on the Title and none in the wide window, each on the Main menu or under a panel that stands over it: the upright phone 13 (168.9 px on early_locked and the two locked_row_tooltip, 279.9 on the two view_victory, 732.9 on saved, over the Resume tile, 30.9 to 198.9 under a notice, 850.9 under the Resume panel), the iPad 8 (27.6 px, on saved 135.6), the sideways phone 25 (171.6 to 185.6 px)';
-
 describe('row O1615: the Title\'s rider stands on the ground of the painting, on the painted still, in the four windows', { timeout: READS_MS }, () => {
   const cells: Cell[] = [];
   const hidden: Asked[] = [];
+  const places = new Map<string, Place>();
+  /** THE CONTROL's readings, a window each: his Title's paint unmoved, and moved up out of the rule's reach. */
+  const control: { window: string; still: Read; lifted: Read }[] = [];
   let broke: unknown = null;
+
+  /** The controls of a still whose boxes cross the rows between his foot as seen and the foot of his place. */
+  const drawnOver = (c: Asked, foot: number, place: Place): string => {
+    const path = fileOf('with', c, '.controls.json');
+    if (!existsSync(path)) return 'the still names no control';
+    const all = (JSON.parse(readFileSync(path, 'utf8')) as { controls: Control[] }).controls;
+    const hit = all.filter((k) => k.y < place.foot && k.y + k.height > foot && k.x < place.right && k.x + k.width > place.left);
+    return hit.length === 0 ? 'no control of the still crosses those rows: a plate, a tile or a panel' : hit.map((k) => `${k.id} (rows ${round(k.y)} to ${round(k.y + k.height)})`).join(', ');
+  };
 
   beforeAll(async () => {
     if (!browser) return;
-    rmSync(DIR, { recursive: true, force: true });
-    mkdirSync(DIR, { recursive: true });
-    const file = join(DIR, 'cells.json');
-    writeFileSync(file, JSON.stringify(Object.fromEntries((WINDOWS as string[]).map((w) => [w, ASKED.filter((c) => c.window === w).map((c) => c.moment)]))));
-    const args = ['--windows', (WINDOWS as string[]).join(','), '--cells', file];
     try {
-      await Promise.all([draw([...args, '--out', join(DIR, 'with'), ...MOMENTS]), draw(['--without', TITLE_RIDER_AT as string, ...args, '--out', join(DIR, 'bare'), ...MOMENTS])]);
-      for (const c of ASKED) {
-        const s = seenIn(c);
-        if (s === null) { hidden.push(c); continue; }
-        const place = hoovesOf(c.window) * s.height;
-        const over = place - s.foot;
-        cells.push({ ...s, over, hangs: over > (WITHIN_PX as number), says: `his paint is seen in rows ${s.top} to ${s.foot}, columns ${s.left} to ${s.right}: his foot ${over >= 0 ? `${round(over)} px over` : `${round(-over)} px under`} the place of his hooves (${round(place)} of ${s.height})` });
+      for (const size of SIZES) {
+        const asked = ASKED.filter((c) => c.text === size);
+        rmSync(DIR, { recursive: true, force: true });
+        mkdirSync(DIR, { recursive: true });
+        const file = join(DIR, 'cells.json');
+        writeFileSync(file, JSON.stringify(Object.fromEntries((WINDOWS as string[]).map((w) => [w, asked.filter((c) => c.window === w).map((c) => c.moment)]))));
+        const args = [...(size === '' ? [] : ['--text', size.slice(1), '--text-only']), '--windows', (WINDOWS as string[]).join(','), '--cells', file];
+        const moments = [...new Set(asked.map((c) => c.moment))];
+        // ONE RUN OF THE TOOL AFTER THE OTHER, never the two at one time (K1's term of Dec 11, 2026, 11:06 PM MT, on
+        // this file's own finding: see STEP).
+        await draw([...args, '--out', join(DIR, 'with'), ...moments]);
+        await draw(['--without', TITLE_RIDER_AT as string, ...args, '--out', join(DIR, 'bare'), ...moments]);
+        // HIS PLACE, a window each: on the plain Title at the page's own size, the moment that shows the most of him.
+        if (size === '') for (const window of WINDOWS as string[]) {
+          let most: { c: Asked; seen: Seen; bare: Still } | null = null;
+          for (const c of asked.filter((x) => x.window === window && onTitle(x))) {
+            const s = seenIn(c);
+            if (s !== null && (most === null || s.seen.count > most.seen.count)) most = { c, ...s };
+          }
+          if (most === null) continue;
+          const { seen, bare, c } = most;
+          const place: Place = { moment: c.moment, count: seen.count, mask: seen.mask, near: grown(seen.mask, seen.width, seen.height, WITHIN), top: seen.top, foot: seen.foot, left: seen.left, right: seen.right, width: seen.width, height: seen.height, bare };
+          places.set(window, place);
+          // THE CONTROL: the same paint by the same rule, unmoved and moved up by one px more than the rule lets pass.
+          const up = WITHIN + 1;
+          const moved = new Uint8Array(seen.mask.length);
+          moved.set(seen.mask.subarray(up * seen.width));
+          control.push({ window, still: read(seen.mask, seen.foot, seen.shown, place, hoovesOf(window)), lifted: read(moved, seen.foot - up, seen.shown, place, hoovesOf(window)) });
+        }
+        for (const c of asked) {
+          const s = seenIn(c);
+          if (s === null) { hidden.push(c); continue; }
+          const place = places.get(c.window);
+          if (place === undefined) throw new Error(`${label(c)}: no moment of the Title shows him in this window, so his place is not known`);
+          if (s.seen.width !== place.width || s.seen.height !== place.height) throw new Error(`${label(c)}: the still is not of the size of the Title's`);
+          const r = read(s.seen.mask, s.seen.foot, s.seen.shown, place, hoovesOf(c.window));
+          const at = hoovesOf(c.window) * place.height;
+          const says = `his paint is seen in rows ${s.seen.top} to ${s.seen.foot}, columns ${s.seen.left} to ${s.seen.right}: his foot ${r.over >= 0 ? `${round(r.over)} px over` : `${round(-r.over)} px under`} the place of his hooves (${round(at)} of ${place.height})`
+            + (r.covered ? `; on his pin (no px of his paint off his place, no px of his place bare under his foot), his last rows under what is drawn over him: ${drawnOver(c, s.seen.foot, place)}` : '')
+            + (r.hangs && at - place.foot > WITHIN ? `; HIS PIN ITSELF IS LIFTED: on the Title (${place.moment}) his foot is seen ${round(at - place.foot)} px over the place` : '')
+            + (r.hangs && r.off > 0 ? `; OFF HIS PIN: ${r.off} px of his paint lie more than ${WITHIN} px from his place on the Title (${place.moment})` : '')
+            + (r.hangs && r.bare > 0 ? `; BARE: ${r.bare} px of his place under his foot show the painting with nothing drawn on it` : '');
+          cells.push({ ...c, ...r, says });
+        }
       }
     } catch (e) { broke = e; }
     rmSync(DIR, { recursive: true, force: true });
@@ -162,7 +289,17 @@ describe('row O1615: the Title\'s rider stands on the ground of the painting, on
 
   afterAll(() => rmSync(DIR, { recursive: true, force: true }));
 
-  const table = (): string => [...cells.map((c) => `${c.hangs ? 'HANGS' : 'stands'} ${label(c)}: ${c.says}`), ...hidden.map((c) => `unseen ${label(c)}: no px of his paint is seen`)].join('\n');
+  const word = (c: Cell): string => (c.hangs ? 'HANGS' : c.covered ? 'covered' : 'stands');
+  const table = (): string => [...cells.map((c) => `${word(c)} ${label(c)}: ${c.says}`), ...hidden.map((c) => `unseen ${label(c)}: no px of his paint is seen`)].join('\n');
+  /** What a run says of itself whether it is green or red: his place in each window, the counts by Text size and window, and every cell that does not simply stand. */
+  const told = (): string => [
+    ...[...places].map(([window, p]) => `O1615, his place, ${window}: ${p.count} px of his paint on ${p.moment}, rows ${p.top} to ${p.foot}, columns ${p.left} to ${p.right}; the place of his hooves ${round(hoovesOf(window) * p.height)} of ${p.height}`),
+    ...SIZES.flatMap((size) => (WINDOWS as string[]).map((window) => {
+      const of = cells.filter((c) => c.text === size && c.window === window);
+      return `O1615, Text ${size === '' ? 'as the page opens' : size}, ${window}: ${of.length + hidden.filter((c) => c.text === size && c.window === window).length} cells, ${of.filter((c) => !c.hangs && !c.covered).length} stand, ${of.filter((c) => c.covered).length} covered, ${of.filter((c) => c.hangs).length} HANG, ${hidden.filter((c) => c.text === size && c.window === window).length} unseen`;
+    })),
+    ...cells.filter((c) => c.hangs || c.covered).map((c) => `${word(c)} ${label(c)}: ${c.says}`),
+  ].join('\n');
 
   it('his row says where his hooves stand in each family\'s painting, and carried layouts of each family hold his layer on the Title and beyond it', () => {
     for (const window of WINDOWS as string[]) {
@@ -171,28 +308,36 @@ describe('row O1615: the Title\'s rider stands on the ground of the painting, on
       expect(ASKED.filter((c) => c.window === window && onTitle(c)).length, window).toBeGreaterThan(0);
       expect(ASKED.filter((c) => c.window === window && !onTitle(c)).length, window).toBeGreaterThan(0);
     }
+    expect(SIZES[0]).toBe('');
   });
 
   (browser ? it : it.skip)(`O1615 is measured in the ${ASKED.length} cells that hold his layer: his paint is found on the Title in each window, and every cell is either read or shows none of it`, () => {
     if (broke) throw broke;
+    console.log(told());
     expect(cells.length + hidden.length).toBe(ASKED.length);
     for (const window of WINDOWS as string[]) expect(cells.filter((c) => c.window === window && onTitle(c)).length, `${window}\n${table()}`).toBeGreaterThan(0);
-    for (const c of cells) expect(Number.isFinite(c.over) && c.foot > c.top && c.right > c.left, `${label(c)}: ${c.says}`).toBe(true);
+    for (const c of cells) expect(Number.isFinite(c.over) && c.off >= 0 && c.bare >= 0, `${label(c)}: ${c.says}`).toBe(true);
+    // THE CONTROL: the rule reads the Title's own paint as standing, and the same paint lifted as hanging.
+    expect(control.map((k) => k.window)).toEqual(WINDOWS as string[]);
+    for (const k of control) {
+      expect(k.still.hangs || k.still.covered || k.still.off !== 0 || k.still.bare !== 0, `${k.window}: his paint on the Title, unmoved, is read as ${JSON.stringify(k.still)}`).toBe(false);
+      expect(k.lifted.hangs && k.lifted.off > 0, `${k.window}: his paint on the Title moved up by ${WITHIN + 1} px is read as ${JSON.stringify(k.lifted)}`).toBe(true);
+    }
   });
 
-  (browser ? (OPEN ? it.fails : it) : it.skip)(`O1615 holds: in no cell his foot is seen more than ${WITHIN_PX as number} px over the place his row gives his hooves. ${OPEN ? `TODAY: ${TODAY}` : 'MET'}`, () => {
+  (browser ? it : it.skip)(`O1615 holds: in no cell his hooves are seen more than ${WITHIN} px over the place his row gives them unless he stands on his pin with something drawn over them`, () => {
     // Nothing here can fail but the rule: the measure is green in the test above, on the same stills.
     if (broke) throw broke;
     expect(cells.filter((c) => c.hangs).map(label), table()).toEqual([]);
   });
 
-  // THE TITLE ITSELF, held apart from the row. Plain, and red where no browser stands (no skip without a row of
-  // tests/tools/skips.list.ts).
-  it(`O1615, the Title itself: on no moment of the screen \`${TITLE}\`, in no window, his foot is seen more than ${WITHIN_PX as number} px over the place of his hooves`, () => {
+  // THE TITLE ITSELF, held apart from the row and more strictly: there nothing may cover his hooves. Plain, and red
+  // where no browser stands (no skip without a row of tests/tools/skips.list.ts).
+  it(`O1615, the Title itself: on no moment of the screen \`${TITLE}\`, in no window, his foot is seen more than ${WITHIN} px over the place of his hooves`, () => {
     if (!browser) throw new Error('no browser is found on this host (tools/browser.mjs): the rider is not measured on the painted still, and his stand on the Title is not held');
     if (broke) throw broke;
     const own = cells.filter(onTitle);
     for (const window of WINDOWS as string[]) expect(own.filter((c) => c.window === window).length, `${window}\n${table()}`).toBeGreaterThan(0);
-    expect(own.filter((c) => c.hangs).map(label), table()).toEqual([]);
+    expect(own.filter((c) => c.over > WITHIN).map(label), table()).toEqual([]);
   });
 });

@@ -619,6 +619,12 @@
 // itself, on the painted still; its cure is a rule of the app's or the composer's, not the kit's, and takes the
 // it.fails row out in its own commit. The two it.skip stand only where no browser is found on the host.
 //
+// TAKEN OUT (Dec 11, 2026, the kit's builder, KIT 171, with the tools builder's yes of 9:37 PM MT): the `it.fails`
+// of tests/world/kit/ui_kit.lot_O1615.test.ts is a plain test and its row is out. Main holds the pin of the rider
+// to the painting (d550e7fd), and the test's rule now tells a rider covered on his pin from a hanging one (the
+// lead's kt82): no cell hangs. The file's two it.skip stay, the second under its new name; they stand only where
+// no browser is found on the host. One place less, one test more that is ridden.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 //
@@ -801,8 +807,7 @@ export const KEPT = [
   { file: 'tests/world/kit/ui_kit.lot_O1794.test.ts', how: 'it.fails', name: '${row.row} ${row.rule}: holds in every cell. ${open ? `TODAY: ${OPEN[row.row]}` : \'MET\'}', owner: 'kit_builder', lifts: 'the mappers\' list, row O1794: a rule of the composer that gives the two lines of "Skip" two clear rows of the face on the computer (C24); the row\'s name then comes out of OPEN in the file' },
   { file: 'tests/world/kit/ui_kit.lot_O1794.test.ts', how: 'it.skip', name: '${row.row} ${row.rule}: holds in every cell. ${open ? `TODAY: ${OPEN[row.row]}` : \'MET\'}', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
   { file: 'tests/world/kit/ui_kit.lot_O1615.test.ts', how: 'it.skip', name: 'O1615 is measured in the ${ASKED.length} cells that hold his layer: his paint is found on the Title in each window, and every cell is either read or shows none of it', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
-  { file: 'tests/world/kit/ui_kit.lot_O1615.test.ts', how: 'it.fails', name: 'O1615 holds: in no cell his foot is seen more than ${WITHIN_PX as number} px over the place his row gives his hooves. ${OPEN ? `TODAY: ${TODAY}` : \'MET\'}', owner: 'kit_builder', lifts: 'the mappers\' list, row O1615: a rule of the app\'s or the composer\'s that lays the rider by his row\'s on_painting wherever his layer stands (the Main menu); OPEN then turns false in the file' },
-  { file: 'tests/world/kit/ui_kit.lot_O1615.test.ts', how: 'it.skip', name: 'O1615 holds: in no cell his foot is seen more than ${WITHIN_PX as number} px over the place his row gives his hooves. ${OPEN ? `TODAY: ${TODAY}` : \'MET\'}', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
+  { file: 'tests/world/kit/ui_kit.lot_O1615.test.ts', how: 'it.skip', name: 'O1615 holds: in no cell his hooves are seen more than ${WITHIN} px over the place his row gives them unless he stands on his pin with something drawn over them', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
   { file: 'tests/world/kit/ui_kit.lot_O1921.test.ts', how: 'it.skip', name: 'O1921 is measured at Text ${TEXT} in its ${CELLS.length} cells: ${row.what}', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
   { file: 'tests/world/kit/ui_kit.lot_O1921.test.ts', how: 'it.fails', name: 'O1921 holds at Text ${TEXT}: ${row.rule.split(\';\')[0]}: in every cell. ${OPEN ? `TODAY: ${TODAY}` : \'MET\'}', owner: 'kit_builder', lifts: 'the mappers\' list, row O1921: a rule of the composer that holds the tall ribbon\'s words at Text 125; OPEN then turns false in the file' },
   { file: 'tests/world/kit/ui_kit.lot_O1921.test.ts', how: 'it.skip', name: 'O1921 holds at Text ${TEXT}: ${row.rule.split(\';\')[0]}: in every cell. ${OPEN ? `TODAY: ${TODAY}` : \'MET\'}', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
