@@ -8,6 +8,7 @@ import {
   ATTACK_BEATS, CONTRACT_3_EVENTS, ENEMY_BEATS, LAID_STATUSES, NO_TICK, PROP_CLASSES, WEAPON_BEATS, killKind,
 } from '../../../src/sim/index';
 import type { SimEvent, State } from '../../../src/sim/index';
+import { settingNumber } from '../../../src/data/index';
 
 /** What the watch keeps from one tick to the next. */
 export interface FillWatch {
@@ -39,6 +40,12 @@ export function newFillFacts(): FillFacts {
  * number: the thing the guard S2 watches). Read by the rides of no-end-ride.ts.
  */
 export const NO_END_FACT = 'a barrier with no end';
+
+/**
+ * The name, in `written`, of the ticks on which a Thorn Stake stood (a barrier that says the word 'stake':
+ * the thing the guard S3 counts). Read by barrier-stakes.test.ts.
+ */
+export const STAKES_FACT = 'a Thorn Stake';
 
 const NEW_EVENTS: readonly string[] = CONTRACT_3_EVENTS;
 
@@ -170,6 +177,24 @@ export function fillFaults(events: readonly SimEvent[], state: State, worldTick:
       // ('boss', 'enemies') names the body that will lower it; one of the field's or the director's has
       // no body to name and is not asked for. To undo: the one line below.
       if (barrier.until === Number.MAX_SAFE_INTEGER && barrier.ownerId === undefined && (barrier.owner === 'boss' || barrier.owner === 'enemies')) faults.push(`the barrier ${barrier.id} of the module ${barrier.owner} has no end and names no maker`);
+    }
+    // S3 (row O1991, "a second barrier where one should stand"): S1 and S2 count nothing, so a maker that
+    // raised its solids twice over, the first not yet down, would stand a second wall and no line above
+    // would speak. The plan names one count that the data holds, and the watch holds that one: the Briar
+    // Huntmistress's Thorn Stakes (game-plan/boss-cards/LA2-blackwood-weald.md l.60:
+    // "`huntmistress.stake_count` = 2 max ... Only one tether can exist"). A stake is a barrier that says
+    // the word (Barrier.what, T49). Asked on every tick, the settling too.
+    // PICK (the card names one Huntmistress and no second): the count is of the stakes that name one maker;
+    // those that name none are counted together. To undo: count every stake of the field.
+    // NOT HELD: the count of any other kind: a word of its card and no key of the data.
+    const stakes = new Map<number | undefined, number>();
+    for (const barrier of barriers) if (barrier.what === 'stake') stakes.set(barrier.ownerId, (stakes.get(barrier.ownerId) ?? 0) + 1);
+    if (stakes.size > 0) {
+      bump(facts.written, STAKES_FACT);
+      const most = settingNumber('huntmistress.stake_count');
+      for (const [maker, count] of stakes) {
+        if (count > most) faults.push(`${maker === undefined ? 'no maker is named by' : `the body ${maker} is named by`} ${count} stakes that stand at the tick ${tick}, and the plan's count of them is ${most}`);
+      }
     }
   }
 
