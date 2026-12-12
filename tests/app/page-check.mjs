@@ -340,14 +340,20 @@ try {
       await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
       const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
       // A screen as the road shows it, opened on a composed moment of this window that is not `not` (the lock's own moment is to be reached by the press, not opened).
-      const open = (id, not) => run(async ([i, n]) => {
+      // THE MOMENT OPENED IS THE ONE THE ROAD ITSELF NAMES WHERE THE WINDOW HOLDS IT (`first`; Dec 12, 2026): since
+      // Main's lock tip opens under the mouse's rest (rows O3256, O3232; src/app/lock-tip.ts) the tip stands as
+      // the pointer comes to the door, before the press. Opened on the first moment of the list (a Main under the
+      // storage banner, which this page's core is not under) the tip's own form laid the doors elsewhere, the
+      // press fell beside the door and put the tip away (MEASURED on the built page: 2 FAIL, wide and ipad).
+      const open = (id, not, first) => run(async ([i, n, f]) => {
         await window.showcase.ready;
-        const moment = window.game.moments().map((m) => m.split('/')).find(([s, mo]) => s === i && !mo.startsWith(n))?.[1];
+        const of = window.game.moments().map((m) => m.split('/')).filter(([s, mo]) => s === i && !mo.startsWith(n)).map(([, mo]) => mo);
+        const moment = of.includes(f) ? f : of[0];
         if (moment === undefined) return { fault: `no moment of ${i} for this window` };
         window.game.openLive(i, moment);
         await window.game.draw();
         return window.game.screen();
-      }, [id, not]);
+      }, [id, not, first ?? null]);
       // The pointer goes down on the canvas where the control's box lies, as shares of the canvas.
       const point = async (id) => {
         const at = await run((i) => {
@@ -361,7 +367,7 @@ try {
         await page.mouse.click(at.x, at.y);
         return run(async () => { await window.game.draw(); return window.game.screen(); });
       };
-      const main = await open('main_menu', 'locked_row_tooltip');
+      const main = await open('main_menu', 'locked_row_tooltip', 'early_locked');
       const doors = (await run(() => window.game.controls().map((b) => b.id))).filter?.((id) => id.startsWith('menu.main.') && ['stable', 'codex'].some((d) => id.endsWith(`.${d}`))) ?? [];
       const tips = [];
       for (const door of doors) tips.push({ door, after: await point(door) });

@@ -1,3 +1,29 @@
+## Dec 12, 2026, 3:16 AM MT. THE LOCK TIP'S LINE AND THE WHOLE PAGE CHECK: the check's locks part opens Main as the road names it, on agent/screens-lock-tip over 9ea454c7
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ is touched since 9ea454c7:
+tests/app/page-check.mjs alone (the map part by the merge of d5d3993d, the locks part here).
+
+WHAT I FOUND, MEASURED on the built page of 9ea454c7: the page check's part "a locked door of Main takes the
+pointer and shows its own lock tip" FAILED in the wide and the ipad windows (PASS on a5003e5a). THE CAUSE, by a
+probe of the seat (the moment after the move, the press and the lift, and the controls under the pointer): the
+part opened Main on the first composed moment of the list, `cannot_save_new_not_approved` (a Main under the
+storage banner; this page's core is under no banner). The mouse comes to STABLE, the tip opens under its rest
+(O3256) as the plain `locked_row_tooltip`, whose doors lie where a Main without the banner holds them; in the
+wide and ipad files no control is under the pointer any more, so the press falls beside the door and puts the
+tip away ("any tap puts it away"). On the phones the door stays under the pointer and the press keeps the tip.
+NOT A FAULT A PLAYER MEETS, BY READING: under a true storage banner the road names the banner's own tip files
+(main_menu.ts `listed`: cannot_save_tooltip..._not_approved), composed beside the banner's Main. NOT MEASURED:
+a hover on a door under a true storage banner on the built page.
+
+THE TURN: the part opens Main on `early_locked` where the window holds it (the moment the road itself names
+for a Main with no ride, no banner and no tip), else the first as before. Then the pointer comes to the door,
+the tip opens under its rest, the press keeps it (my first pick of src/app/lock-tip.ts), and the next door's
+tip opens in its turn.
+
+MEASURED on this head's built page, each alone: only=locks 12 PASS, 0 FAIL (2 FAIL before); only=map 36 PASS,
+0 FAIL; tests/app/main-lock-tip-hover-check.mjs ALL PASS. THE WHOLE PAGE CHECK: run on the head of
+agent/screens-o3316 that holds this line (the next block), alone.
+
 ## Dec 12, 2026, 3:11 AM MT. THE PAGE CHECK'S MAP PART TURNED TO THE RULED FOCUS (fr7za), on agent/screens-map-check over the eighth's a5003e5a
 
 src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ is touched: tests/app/page-check.mjs alone.
