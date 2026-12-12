@@ -32,10 +32,16 @@ import type { Core } from '../../src/app/core';
 import type { Saves } from '../../src/app/save/index';
 import { RIDES_REAL_LOOP_MS, WINDOWS } from './hand-head';
 import { stepTo } from './helpers';
-import { BANNER, CANCEL, LEAVE_SCREEN, PAUSED, RESUME, leaveRefused, said, settled } from './leave-refused';
+import { BANNER, CANCEL, LEAVE_SCREEN, PAUSED, leaveRefused, said, settled } from './leave-refused';
 
 /** The count of nothing. */
 const NONE = [].length;
+/**
+ * The press that ends the Pause, by its id. Named here and not taken from './leave-refused' (Dec 11, 2026,
+ * 11:55 PM MT, by the keeper's word of 11:54 PM MT): that file on main e6621f0f exports no RESUME, so the control
+ * of this file pressed nothing there and never left the Pause. With the id here the file reads the same on both.
+ */
+const RESUME = 'run.pause.resume';
 /** The live ride, by its screen's id. */
 const HUD = 'hud';
 /** The two prompts of a ride that the Leave prompt is not, each with the press that opens it and where that press stands. */
@@ -59,7 +65,8 @@ describe('a store that refuses in the middle of a ride: the banner on the Leave 
       expect(saves.status()).toBe('cannotSave');
       expect(said(core, BANNER()), `the Leave prompt says "${BANNER()}"`).toBeGreaterThan(NONE);
       core.act(CANCEL); stepTo(core, PAUSED);
-      core.act(RESUME); stepTo(core, HUD);
+      expect(core.act(RESUME), 'the press that ends the Pause').not.toBe('none');
+      stepTo(core, HUD);
       await settled(saves);
       expect(saves.status(), 'the store still refuses').toBe('cannotSave');
       expect(said(core, BANNER()), 'the banner over live play').toBe(NONE);
