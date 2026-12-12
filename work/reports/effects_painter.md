@@ -1,5 +1,21 @@
 # effects_painter: report (newest on top)
 
+## Dec 12, 2026, 3:47 AM MT: fx151 handed in at 3:41 AM (2ab07059). THE BLOCK FLASH'S WORDS READ OVER EQUAL CONTROLS: the claim of fx150 that I took back in part now STANDS, MEASURED. No take.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+DONE SINCE 3:09 AM: the lead's yes to X and to my tip (his fx148, 3:37 AM); pushed 2ab070591c06d766771be74963dd827298164fd4 at 3:40:22 AM on the prober's GO; X d8b2ebeeb177323dd3ce1a510729e0d2719fb62a named to the sheets' builder; fx151 rev 1 to the lead with the Bell's leaf; the keeper told. out/work/bell-words removed on the prober's yes by its one whole path (2,345 to 2,625 MB).
+
+THE CHECK OWED (entry of 3:03 AM, 1): assets-src/fx-unbroken/block_strip.py now sets the words of Flashing side by side ONLY where the controls of on and of reduced are equal pixel for pixel, stops where no pixel of the flash stands there, and has a hand `sheet --check` that proves and writes a record and NO leaf (a sheet already made is not made again). Six rides of ONE commit made anew (2ab07059, whose src/ is that of 6f5dfb16 and 1c293998: the script refuses another tree), the Lance as the starter, the beat handed on tick 300 by the dev page, the computer's window, ticks 299 to 309.
+MEASURED on the stills (assets-src/fx-unbroken/proof/block-words-check-wide.measures.json, 12,461 B): the controls of on and of reduced are EQUAL over the WHOLE still on each of the flash's nine ticks (0 px apart), so every pixel of the flash is read; with Flashing on the flash is the LIGHTER on every tick: 162.01 against 139.55 of 255 on the first (3,922 px), 177 / 149, 172 / 144, 164 / 138, 155 / 134, 146 / 129, 139 / 126, 131 / 122, 126.05 / 121.55 on the ninth (3,601 px). Reduced and off: the same paint, 0 px apart. Every proof of the first strip holds again on the new stills (equal before and after; every differing pixel within the reach as laid; what differs falls tick by tick).
+SO: the line of fx150 "lighter with Flashing on (162 against 140 of 255)" stands as MEASURED and its cause is no longer unproven: nothing but the flash answers the words in that still. In fx151 I wrote that the check costs "two control stills"; it cost SIX jobs, since the first stills were removed and the script's proofs read all six.
+
+MEASURED: no file under src/, tests/ or package.json moves (the script, its record, this report): the measures of 1c293998 and of the join stand. The whole npm test NOT RUN. MANIFEST and the stored rides unmoved; no main fetched or laid.
+THE DISK, six jobs, one at a time, on the prober's yes (none begun under 1,750 MB, a job stopped under 1,650; df read every 2 s): MB before / lowest / after: on 2,625 / 2,464 / 2,563; on-none 2,563 / 2,408 / 2,502; reduced 2,502 / 2,341 / 2,440; reduced-none 2,440 / 2,280 / 2,379; off 2,379 / 2,218 / 2,318; off-none 2,318 / 2,157 / 2,256. The twelve named paths removed by the script, each after its own job. One thing said to the prober: my runner typed rm -f on a table file that was not there; nothing was removed.
+NOT DONE: the other three windows of both strips; the waiting shield and the falcons' perch (wait on the weapons' builder's heads on main); the new flashing place (waits on the lead).
+TAKES: 0 new; 48 made and kept since Dec 3, 2026, 2:32 AM MT; 12,885 working minutes at 3:47 AM.
+
 ## Dec 12, 2026, 3:09 AM MT: A RED OF MY LINE CURED: the three rows of the kept list of skips owed with c820fabb. X d8b2ebee over 76fbc9ed, joined into my line as 496dc320.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

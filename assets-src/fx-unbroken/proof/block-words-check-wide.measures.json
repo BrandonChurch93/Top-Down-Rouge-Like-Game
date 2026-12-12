@@ -1,0 +1,689 @@
+{
+ "window": "wide",
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "commit": "2ab070591c06d766771be74963dd827298164fd4",
+ "made": "Dec 12, 2026, 3:09 AM MT",
+ "starter": "knight_lance",
+ "pxPerL": 106.66666666666667,
+ "theBeatHandedOnTick": 300,
+ "what": "the words of Flashing read over the pixels that differ under on and under reduced AND where the two controls are equal pixel for pixel",
+ "onLighterThanReduced": [
+  {
+   "tick": 300,
+   "pxUnderBoth": 3922,
+   "pxWhereTheControlsAreEqual": 3922,
+   "controlsApartPxInTheWholeStill": 0,
+   "onOf255": 162.01,
+   "reducedOf255": 139.55
+  },
+  {
+   "tick": 301,
+   "pxUnderBoth": 4193,
+   "pxWhereTheControlsAreEqual": 4193,
+   "controlsApartPxInTheWholeStill": 0,
+   "onOf255": 177.03,
+   "reducedOf255": 148.88
+  },
+  {
+   "tick": 302,
+   "pxUnderBoth": 4547,
+   "pxWhereTheControlsAreEqual": 4547,
+   "controlsApartPxInTheWholeStill": 0,
+   "onOf255": 172.44,
+   "reducedOf255": 144.26
+  },
+  {
+   "tick": 303,
+   "pxUnderBoth": 4751,
+   "pxWhereTheControlsAreEqual": 4751,
+   "controlsApartPxInTheWholeStill": 0,
+   "onOf255": 163.55,
+   "reducedOf255": 138.46
+  },
+  {
+   "tick": 304,
+   "pxUnderBoth": 4822,
+   "pxWhereTheControlsAreEqual": 4822,
+   "controlsApartPxInTheWholeStill": 0,
+   "onOf255": 155.33,
+   "reducedOf255": 133.92
+  },
+  {
+   "tick": 305,
+   "pxUnderBoth": 4772,
+   "pxWhereTheControlsAreEqual": 4772,
+   "controlsApartPxInTheWholeStill": 0,
+   "onOf255": 146.19,
+   "reducedOf255": 129.19
+  },
+  {
+   "tick": 306,
+   "pxUnderBoth": 4540,
+   "pxWhereTheControlsAreEqual": 4540,
+   "controlsApartPxInTheWholeStill": 0,
+   "onOf255": 138.8,
+   "reducedOf255": 125.67
+  },
+  {
+   "tick": 307,
+   "pxUnderBoth": 4184,
+   "pxWhereTheControlsAreEqual": 4184,
+   "controlsApartPxInTheWholeStill": 0,
+   "onOf255": 130.5,
+   "reducedOf255": 121.92
+  },
+  {
+   "tick": 308,
+   "pxUnderBoth": 3601,
+   "pxWhereTheControlsAreEqual": 3601,
+   "controlsApartPxInTheWholeStill": 0,
+   "onOf255": 126.05,
+   "reducedOf255": 121.55
+  }
+ ],
+ "reducedAndOffApartPx": 0,
+ "cells": {
+  "on": [
+   {
+    "tick": 300,
+    "tickOfTheFlash": 1,
+    "pxThatDiffer": 3922,
+    "apartSummedOf255": 530779,
+    "apartMostOf255": 255,
+    "farthestPxFromTheChest": 121.32,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -89.58,
+     -28.97
+    ],
+    "boxOfWhatDiffers": [
+     846,
+     449,
+     911,
+     548
+    ],
+    "chestPx": [
+     965.75,
+     526.8
+    ]
+   },
+   {
+    "tick": 301,
+    "tickOfTheFlash": 2,
+    "pxThatDiffer": 4195,
+    "apartSummedOf255": 478836,
+    "apartMostOf255": 254,
+    "farthestPxFromTheChest": 128.96,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -95.64,
+     -32.04
+    ],
+    "boxOfWhatDiffers": [
+     839,
+     444,
+     907,
+     547
+    ],
+    "chestPx": [
+     965.74,
+     526.87
+    ]
+   },
+   {
+    "tick": 302,
+    "tickOfTheFlash": 3,
+    "pxThatDiffer": 4548,
+    "apartSummedOf255": 461545,
+    "apartMostOf255": 224,
+    "farthestPxFromTheChest": 135.25,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -100.19,
+     -34.44
+    ],
+    "boxOfWhatDiffers": [
+     833,
+     440,
+     904,
+     548
+    ],
+    "chestPx": [
+     965.73,
+     526.93
+    ]
+   },
+   {
+    "tick": 303,
+    "tickOfTheFlash": 4,
+    "pxThatDiffer": 4752,
+    "apartSummedOf255": 412909,
+    "apartMostOf255": 196,
+    "farthestPxFromTheChest": 139.16,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -102.93,
+     -36.82
+    ],
+    "boxOfWhatDiffers": [
+     829,
+     437,
+     903,
+     546
+    ],
+    "chestPx": [
+     965.71,
+     527.0
+    ]
+   },
+   {
+    "tick": 304,
+    "tickOfTheFlash": 5,
+    "pxThatDiffer": 4822,
+    "apartSummedOf255": 357787,
+    "apartMostOf255": 165,
+    "farthestPxFromTheChest": 141.24,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -104.09,
+     -38.61
+    ],
+    "boxOfWhatDiffers": [
+     828,
+     435,
+     903,
+     545
+    ],
+    "chestPx": [
+     965.69,
+     527.06
+    ]
+   },
+   {
+    "tick": 305,
+    "tickOfTheFlash": 6,
+    "pxThatDiffer": 4773,
+    "apartSummedOf255": 282432,
+    "apartMostOf255": 134,
+    "farthestPxFromTheChest": 141.02,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -103.74,
+     -39.7
+    ],
+    "boxOfWhatDiffers": [
+     828,
+     434,
+     903,
+     543
+    ],
+    "chestPx": [
+     965.68,
+     527.13
+    ]
+   },
+   {
+    "tick": 306,
+    "tickOfTheFlash": 7,
+    "pxThatDiffer": 4540,
+    "apartSummedOf255": 204178,
+    "apartMostOf255": 100,
+    "farthestPxFromTheChest": 138.83,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -101.82,
+     -40.29
+    ],
+    "boxOfWhatDiffers": [
+     831,
+     435,
+     904,
+     541
+    ],
+    "chestPx": [
+     965.66,
+     527.2
+    ]
+   },
+   {
+    "tick": 307,
+    "tickOfTheFlash": 8,
+    "pxThatDiffer": 4184,
+    "apartSummedOf255": 123722,
+    "apartMostOf255": 66,
+    "farthestPxFromTheChest": 134.17,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -98.17,
+     -40.06
+    ],
+    "boxOfWhatDiffers": [
+     836,
+     438,
+     907,
+     540
+    ],
+    "chestPx": [
+     965.64,
+     527.26
+    ]
+   },
+   {
+    "tick": 308,
+    "tickOfTheFlash": 9,
+    "pxThatDiffer": 3604,
+    "apartSummedOf255": 62176,
+    "apartMostOf255": 33,
+    "farthestPxFromTheChest": 127.27,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -93.2,
+     -39.01
+    ],
+    "boxOfWhatDiffers": [
+     843,
+     442,
+     910,
+     538
+    ],
+    "chestPx": [
+     965.62,
+     527.33
+    ]
+   }
+  ],
+  "reduced": [
+   {
+    "tick": 300,
+    "tickOfTheFlash": 1,
+    "pxThatDiffer": 3922,
+    "apartSummedOf255": 470943,
+    "apartMostOf255": 246,
+    "farthestPxFromTheChest": 121.32,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -89.58,
+     -28.97
+    ],
+    "boxOfWhatDiffers": [
+     846,
+     449,
+     911,
+     548
+    ],
+    "chestPx": [
+     965.75,
+     526.8
+    ]
+   },
+   {
+    "tick": 301,
+    "tickOfTheFlash": 2,
+    "pxThatDiffer": 4196,
+    "apartSummedOf255": 373966,
+    "apartMostOf255": 206,
+    "farthestPxFromTheChest": 128.96,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -95.65,
+     -32.03
+    ],
+    "boxOfWhatDiffers": [
+     839,
+     444,
+     907,
+     547
+    ],
+    "chestPx": [
+     965.74,
+     526.87
+    ]
+   },
+   {
+    "tick": 302,
+    "tickOfTheFlash": 3,
+    "pxThatDiffer": 4547,
+    "apartSummedOf255": 338612,
+    "apartMostOf255": 169,
+    "farthestPxFromTheChest": 135.25,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -100.19,
+     -34.45
+    ],
+    "boxOfWhatDiffers": [
+     833,
+     440,
+     904,
+     548
+    ],
+    "chestPx": [
+     965.73,
+     526.93
+    ]
+   },
+   {
+    "tick": 303,
+    "tickOfTheFlash": 4,
+    "pxThatDiffer": 4751,
+    "apartSummedOf255": 299494,
+    "apartMostOf255": 147,
+    "farthestPxFromTheChest": 139.16,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -102.93,
+     -36.83
+    ],
+    "boxOfWhatDiffers": [
+     829,
+     437,
+     903,
+     546
+    ],
+    "chestPx": [
+     965.71,
+     527.0
+    ]
+   },
+   {
+    "tick": 304,
+    "tickOfTheFlash": 5,
+    "pxThatDiffer": 4824,
+    "apartSummedOf255": 259548,
+    "apartMostOf255": 124,
+    "farthestPxFromTheChest": 141.24,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -104.1,
+     -38.59
+    ],
+    "boxOfWhatDiffers": [
+     828,
+     435,
+     903,
+     545
+    ],
+    "chestPx": [
+     965.69,
+     527.06
+    ]
+   },
+   {
+    "tick": 305,
+    "tickOfTheFlash": 6,
+    "pxThatDiffer": 4772,
+    "apartSummedOf255": 205560,
+    "apartMostOf255": 102,
+    "farthestPxFromTheChest": 141.02,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -103.74,
+     -39.71
+    ],
+    "boxOfWhatDiffers": [
+     828,
+     434,
+     903,
+     543
+    ],
+    "chestPx": [
+     965.68,
+     527.13
+    ]
+   },
+   {
+    "tick": 306,
+    "tickOfTheFlash": 7,
+    "pxThatDiffer": 4543,
+    "apartSummedOf255": 148940,
+    "apartMostOf255": 76,
+    "farthestPxFromTheChest": 138.83,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -101.82,
+     -40.25
+    ],
+    "boxOfWhatDiffers": [
+     831,
+     435,
+     904,
+     541
+    ],
+    "chestPx": [
+     965.66,
+     527.2
+    ]
+   },
+   {
+    "tick": 307,
+    "tickOfTheFlash": 8,
+    "pxThatDiffer": 4184,
+    "apartSummedOf255": 92373,
+    "apartMostOf255": 50,
+    "farthestPxFromTheChest": 134.17,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -98.17,
+     -40.06
+    ],
+    "boxOfWhatDiffers": [
+     836,
+     438,
+     907,
+     540
+    ],
+    "chestPx": [
+     965.64,
+     527.26
+    ]
+   },
+   {
+    "tick": 308,
+    "tickOfTheFlash": 9,
+    "pxThatDiffer": 3601,
+    "apartSummedOf255": 46190,
+    "apartMostOf255": 28,
+    "farthestPxFromTheChest": 127.27,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -93.19,
+     -39.04
+    ],
+    "boxOfWhatDiffers": [
+     843,
+     442,
+     910,
+     538
+    ],
+    "chestPx": [
+     965.62,
+     527.33
+    ]
+   }
+  ],
+  "off": [
+   {
+    "tick": 300,
+    "tickOfTheFlash": 1,
+    "pxThatDiffer": 3922,
+    "apartSummedOf255": 470943,
+    "apartMostOf255": 246,
+    "farthestPxFromTheChest": 121.32,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -89.58,
+     -28.97
+    ],
+    "boxOfWhatDiffers": [
+     846,
+     449,
+     911,
+     548
+    ],
+    "chestPx": [
+     965.75,
+     526.8
+    ]
+   },
+   {
+    "tick": 301,
+    "tickOfTheFlash": 2,
+    "pxThatDiffer": 4196,
+    "apartSummedOf255": 373966,
+    "apartMostOf255": 206,
+    "farthestPxFromTheChest": 128.96,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -95.65,
+     -32.03
+    ],
+    "boxOfWhatDiffers": [
+     839,
+     444,
+     907,
+     547
+    ],
+    "chestPx": [
+     965.74,
+     526.87
+    ]
+   },
+   {
+    "tick": 302,
+    "tickOfTheFlash": 3,
+    "pxThatDiffer": 4547,
+    "apartSummedOf255": 338612,
+    "apartMostOf255": 169,
+    "farthestPxFromTheChest": 135.25,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -100.19,
+     -34.45
+    ],
+    "boxOfWhatDiffers": [
+     833,
+     440,
+     904,
+     548
+    ],
+    "chestPx": [
+     965.73,
+     526.93
+    ]
+   },
+   {
+    "tick": 303,
+    "tickOfTheFlash": 4,
+    "pxThatDiffer": 4751,
+    "apartSummedOf255": 299494,
+    "apartMostOf255": 147,
+    "farthestPxFromTheChest": 139.16,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -102.93,
+     -36.83
+    ],
+    "boxOfWhatDiffers": [
+     829,
+     437,
+     903,
+     546
+    ],
+    "chestPx": [
+     965.71,
+     527.0
+    ]
+   },
+   {
+    "tick": 304,
+    "tickOfTheFlash": 5,
+    "pxThatDiffer": 4824,
+    "apartSummedOf255": 259548,
+    "apartMostOf255": 124,
+    "farthestPxFromTheChest": 141.24,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -104.1,
+     -38.59
+    ],
+    "boxOfWhatDiffers": [
+     828,
+     435,
+     903,
+     545
+    ],
+    "chestPx": [
+     965.69,
+     527.06
+    ]
+   },
+   {
+    "tick": 305,
+    "tickOfTheFlash": 6,
+    "pxThatDiffer": 4772,
+    "apartSummedOf255": 205560,
+    "apartMostOf255": 102,
+    "farthestPxFromTheChest": 141.02,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -103.74,
+     -39.71
+    ],
+    "boxOfWhatDiffers": [
+     828,
+     434,
+     903,
+     543
+    ],
+    "chestPx": [
+     965.68,
+     527.13
+    ]
+   },
+   {
+    "tick": 306,
+    "tickOfTheFlash": 7,
+    "pxThatDiffer": 4543,
+    "apartSummedOf255": 148940,
+    "apartMostOf255": 76,
+    "farthestPxFromTheChest": 138.83,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -101.82,
+     -40.25
+    ],
+    "boxOfWhatDiffers": [
+     831,
+     435,
+     904,
+     541
+    ],
+    "chestPx": [
+     965.66,
+     527.2
+    ]
+   },
+   {
+    "tick": 307,
+    "tickOfTheFlash": 8,
+    "pxThatDiffer": 4184,
+    "apartSummedOf255": 92373,
+    "apartMostOf255": 50,
+    "farthestPxFromTheChest": 134.17,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -98.17,
+     -40.06
+    ],
+    "boxOfWhatDiffers": [
+     836,
+     438,
+     907,
+     540
+    ],
+    "chestPx": [
+     965.64,
+     527.26
+    ]
+   },
+   {
+    "tick": 308,
+    "tickOfTheFlash": 9,
+    "pxThatDiffer": 3601,
+    "apartSummedOf255": 46190,
+    "apartMostOf255": 28,
+    "farthestPxFromTheChest": 127.27,
+    "middleOfWhatDiffersFromTheChestPx": [
+     -93.19,
+     -39.04
+    ],
+    "boxOfWhatDiffers": [
+     843,
+     442,
+     910,
+     538
+    ],
+    "chestPx": [
+     965.62,
+     527.33
+    ]
+   }
+  ]
+ },
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1."
+}

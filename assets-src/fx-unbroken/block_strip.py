@@ -204,7 +204,12 @@ def sheet(a):
     # THE WORDS, on the stills: on is the lighter over the pixels that differ under both; reduced and off the same paint
     lighter = []
     for i, t in enumerate(ticks):
-        both = (np.abs(pics['on', True, t] - pics['on', False, t]).max(axis=2) > 0) & (np.abs(pics['reduced', True, t] - pics['reduced', False, t]).max(axis=2) > 0)
+        under = (np.abs(pics['on', True, t] - pics['on', False, t]).max(axis=2) > 0) & (np.abs(pics['reduced', True, t] - pics['reduced', False, t]).max(axis=2) > 0)
+        # the words are set side by side ONLY where their controls are equal pixel for pixel: other paint than the flash's may answer the words too
+        same = (pics['on', False, t] == pics['reduced', False, t]).all(axis=2)
+        both = under & same
+        if not both.any():
+            S.die(f'tick {t}: no pixel of the flash stands where the controls of on and of reduced are equal: the words cannot be read here')
         lo, lr = float(pics['on', True, t][both].mean()), float(pics['reduced', True, t][both].mean())
         if not lo > lr:
             S.die(f'tick {t}: with Flashing on the flash is not the lighter ({lo:.2f} against {lr:.2f} of 255)')
@@ -212,7 +217,17 @@ def sheet(a):
         do = pics['off', True, t] - pics['off', False, t]
         if (dr != do).any():
             S.die(f'tick {t}: under reduced and under off the flash is not the same paint')
-        lighter.append({'tick': t, 'pxUnderBoth': int(both.sum()), 'onOf255': round(lo, 2), 'reducedOf255': round(lr, 2)})
+        lighter.append({'tick': t, 'pxUnderBoth': int(under.sum()), 'pxWhereTheControlsAreEqual': int(both.sum()), 'controlsApartPxInTheWholeStill': int((~same).sum()),
+                        'onOf255': round(lo, 2), 'reducedOf255': round(lr, 2)})
+    if a.check:
+        # no leaf: the proofs above, and the words' reading, into a record of its own (a sheet already made is not made again)
+        commit = heads['on', True]['commit']
+        (HERE / 'proof' / 'block-words-check-wide.measures.json').write_text(json.dumps({
+            'window': WINDOW, 'main': a.main, 'commit': commit, 'made': made_when(commit), 'starter': STARTER, 'pxPerL': per, 'theBeatHandedOnTick': BEAT,
+            'what': 'the words of Flashing read over the pixels that differ under on and under reduced AND where the two controls are equal pixel for pixel',
+            'onLighterThanReduced': lighter, 'reducedAndOffApartPx': 0, 'cells': cells, 'line': S.LINE, 'guard': GUARD}, indent=1) + '\n')
+        print(json.dumps(lighter))
+        return
     # the leaf
     kx, ky = first['knight'][0]['px'], first['knight'][0]['py']
     box = (max(kx - CUT[0], 0), max(ky - CUT[2], 0), min(kx + CUT[1], Wd), min(ky + CUT[3], H))
@@ -301,6 +316,7 @@ def main():
     t.add_argument('--at', required=True, help='the stem of the six folders under out/work')
     t.add_argument('--main', required=True)
     t.add_argument('--faults', default='NOT YET LOOKED AT: a first leaf into scratch.')
+    t.add_argument('--check', action='store_true', help='the proofs alone and the record block-words-check-wide.measures.json: no leaf')
     t.add_argument('--look', action='store_true', help='a first leaf into out/work/charge-block/leaves, no record: to be looked at before the faults are written')
     a = ap.parse_args()
     (make_stills if a.hand == 'stills' else sheet)(a)
