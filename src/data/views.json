@@ -14396,6 +14396,12 @@
       "unit": "",
       "value": 1
     },
+    "sound_ad_rise_gate_wait_max_s": {
+      "raw": "waits for the gate, 0.3 s at most",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.3
+    },
     "sound_attack_once_window_s": {
       "raw": "one play for an attack inside 0.05 s however many bodies it strikes",
       "readFromProse": true,
@@ -14449,6 +14455,12 @@
       "readFromProse": true,
       "unit": "",
       "value": 6
+    },
+    "sound_purchase_sheet_fade_s": {
+      "raw": "they fade out in about 0.2 seconds and come back the same way",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.2
     },
     "sound_same_enemy_family_voices_max": {
       "raw": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound",
