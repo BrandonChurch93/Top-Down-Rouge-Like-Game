@@ -2,6 +2,38 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## LOT SU: a MEASURE of my data heads joined over main, for the landing's builder, for no round (Dec 12, 2026, 2:04 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-su-measure` (the name said to the lead by the prober at 1:50 AM; NOT pushed at this writing: the reads go to the prober first). Asked by the keeper (1:48 AM), on the prober's terms (1:50 AM). It is a measure and rides in no round; nothing of it is laid anywhere.
+
+OWED FROM THE Q7 HEAD (the prober's word of 1:40 AM): 9bccd7a2 on `agent/pipeline_builder-q7-sound-values` CARRIES ONE NEW RED, tests/sound/plan-budget.test.ts 1 of 7, and rides in no round without the core math's builder's cure unless the lead says otherwise.
+
+THE THREE JOINS, each one commit, by `git -c merge.renames=false merge -X no-renames --no-ff --no-stat --no-commit`, over 9bccd7a2 (Q7 over O3303 9a5fda18, 4 over main e6621f0f):
+
+| join | sha | other side | merge-base --all | settled by hand, both sides whole | made anew by node pipeline/data.mjs |
+|---|---|---|---|---|---|
+| 1 | c55187a5b2d9776a2f1f0e110630343cbd838406 | O3161 8cab9691 | c8fa7029 | work/reports/pipeline_builder.md | src/data/MANIFEST.json |
+| 2 | 0e612253b8f4c9eb3cf8d02c49c34bf9867dd6fc | O3153 50316dcf | 567ee9a4 | pipeline/views.where.tsv, work/reports/pipeline_builder.md | src/data/MANIFEST.json, src/data/provenance/views.json |
+| 3 | 7e03233882fc6772211d01b54af27992a568ac23 | O3296 with B069 and O3298, fd874b5b | e6621f0f | pipeline/README.md, work/reports/pipeline_builder.md | src/data/MANIFEST.json |
+
+Every other path that met was joined by git without a stop (pipeline/README.md in joins 1 and 2, pipeline/landrule-numbers.where.tsv, src/data/views.json, src/data/views.ts, src/data/provenance/views.json in joins 1 and 3, tests/data/seam-names.test.ts in joins 1 and 3, pipeline/lib/build.mjs in join 3, not opened). The data set's sha256 after each join begins d9a33eb7, b785a404, 03c9a78e. No file of pipeline/lib opened.
+
+MEASURED on 7e032338 (25 commits over main), each check alone, free 2,936 MB before and 2,934 MB after:
+- `node pipeline/data.mjs --check`: exit 0.
+- `node --test pipeline/tests/`: 501 of 501 ON THE WORKTREE, which holds my uncommitted lines of pipeline/tests/soundtriggers.test.mjs; the committed tree's own count NOT MEASURED apart.
+- `npx tsc --noEmit`, once: exit 0.
+- vitest, niced, one run: tests/data, tests/sound and tests/tools/plan-values.test.ts: 179 files (153, 25, 1; the list's md5 aeb3b78f709e4f41c955980f56114be5), 1,411 tests, 1,407 passed, 4 FAILED in 3 files, the same four when ridden once more:
+  - tests/sound/plan-budget.test.ts 1 of 7: the Q7 head's own red, the core math's builder's to cure, NAMED APART.
+  - tests/sound/pairing.test.ts 2 of 9: B283 alone, as on fd874b5b before the join.
+  - tests/sound/owed.test.ts 1 of 133: 12 lines without a sender, as on fd874b5b before the join (the bosses' builder's senders).
+  None of the four is new by a join.
+
+LEFT OUT, and why: 62eab43d and 013697aa (held by the lead's rule C); a46370cf (O35, not in the keeper's list). CARRIED BY ANOTHER OWNER'S LINE ALSO: fd874b5b by the bosses' builder's 9b492a15 on `agent/boss_builder-hound-sounds`; 50316dcf by the cap builder's 1d79db6c (STATED by him at 1:57 AM, not in my store).
+
+NOT MEASURED: the whole list; tests/lands, tests/world, tests/ui, tests/app and every other folder; the whole build; the kit's five checks; the committed tree's node count; the join with any other owner's line.
+
+UNDO: the branch is laid nowhere; nothing rests on it. The six heads stand untouched on their own branches.
+
 ## Q7 BUILT: six numbers of the sound's mix, read from the plan's words (Dec 12, 2026, 1:38 AM MT, clock read)
 
 Branch `agent/pipeline_builder-q7-sound-values` (the name said to the lead by the prober at 1:27 AM; NOT pushed at this writing: the reads go to the prober first), over 9a5fda18 (O3303): the RED 1c5e4c9e, then this cure. Asked by the core math's builder (his Q7, 1:01 AM; the lead's pb83 (5): "no number is typed in src"). No file of pipeline/lib opened.
