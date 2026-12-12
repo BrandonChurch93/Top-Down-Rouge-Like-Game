@@ -1775,3 +1775,22 @@ describe('row 20 of the sweep of hole.ts: a lane on a slant, and a hole\'s side 
     expect(lines(discAt(9.5, 1), 0, 0.2)).toEqual([]);
   });
 });
+
+describe('row 21 of the sweep of hole.ts: a sink that cuts, its lengths not said', () => {
+  it('with no lap said the pieces lie side by side, at full strength too, by add and by wash: as with a lap of nothing said', () => {
+    const lay = (way: 'add' | 'wash', ...lengths: number[]): unknown[][] => {
+      const calls: unknown[][] = [];
+      const sink = { add: (...words: unknown[]) => { calls.push(words); }, picture: () => undefined, wash: (...words: unknown[]) => { calls.push(words); } } as unknown as WorldSink;
+      // All of the ground from x = 4 on is taken: of a box about 3, -2 of 4 by 1 the part from x = 1 to x = 4 is left.
+      cutSink(sink, lessOf([[-1, 0, -4]]), 0.01, ...(lengths as []))[way]!('box', 3, -2, 4, 1, 0, 0x654321, 1);
+      return calls;
+    };
+    for (const way of ['add', 'wash'] as const) {
+      const unsaid = lay(way);
+      expect(unsaid.length).toBeGreaterThan(0);
+      expect(unsaid.reduce((sum, c) => sum + Math.abs((c[3] as number) * (c[4] as number)) * (c[0] === 'tri' ? 0.5 : 1), 0)).toBeCloseTo(3, 12);
+      expect(unsaid).toEqual(lay(way, 0, 0, 0));
+      expect(unsaid).not.toEqual(lay(way, 0.02, 0.05));
+    }
+  });
+});
