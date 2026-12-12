@@ -32,8 +32,12 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS, hookTimeout: READ_LIMIT_MS });
 /** The runner's settings, from the repo's top; this file, from the repo's top. */
 const RUNNER = 'vite.config.ts';
 const SELF = 'tests/capture/setup-for-all.test.ts';
-/** The line of the runner's settings that names the setup, as the lead ruled it: one line, the setup alone. */
-const LINE = `setupFiles: ['${NOT_JUDGED_SETUP_FILE}'],`;
+/** How the line of the runner's settings that names the setups begins: the capture's setup FIRST (the lead's cap67: one line; his ct112 and tb223 for a second name on it: "the first name stays as it is and first"). */
+const LINE_BEGINS = `setupFiles: ['${NOT_JUDGED_SETUP_FILE}'`;
+/** How that line ends: one list, on one line. */
+const LINE_ENDS = '],';
+/** True for a line that names the capture's setup first: alone, or with another name after a comma. */
+const namesItFirst = (line: string): boolean => line.startsWith(LINE_BEGINS) && line.endsWith(LINE_ENDS) && (line.length === LINE_BEGINS.length + LINE_ENDS.length || line.slice(LINE_BEGINS.length).startsWith(", '"));
 /** The setup's name as a test file of its folder would load it: without its folder and its ending. */
 const LOADED_AS = `./${NOT_JUDGED_SETUP_FILE.split('/').pop()!.replace(/\.ts$/, '')}'`;
 
@@ -49,9 +53,9 @@ function testBlock(text: string): string[] {
 }
 
 describe('the setup that says NOT JUDGED, read by the runner before every test file', () => {
-  it('is named in the test block of vite.config.ts, once, and nowhere else in the file', () => {
+  it('is named FIRST in the one setupFiles line of the test block of vite.config.ts, once, and nowhere else in the file', () => {
     const text = readFileSync(at(RUNNER), 'utf8');
-    expect(testBlock(text).filter((line) => line === LINE), `the test block of ${RUNNER} holds the line "${LINE}"`).toHaveLength(1);
+    expect(testBlock(text).filter(namesItFirst), `the test block of ${RUNNER} holds one line that begins "${LINE_BEGINS}" and ends "${LINE_ENDS}"`).toHaveLength(1);
     expect(text.split(NOT_JUDGED_SETUP_FILE)).toHaveLength(2);
     expect(text.split('setupFiles')).toHaveLength(2);
   });
