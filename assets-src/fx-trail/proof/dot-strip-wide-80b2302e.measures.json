@@ -1,0 +1,900 @@
+{
+ "window": "wide",
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "mainReadAt": "Dec 12, 2026, 1:02 PM MT",
+ "pageCured": {
+  "commit": "80b2302e0e9703be5dadff06606f527af2871d4e",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 12, 2026, 12:01 PM MT",
+  "window": "wide",
+  "starter": "fireball",
+  "veer": {
+   "fromTick": 1107,
+   "degreesALeg": 45,
+   "stampsALeg": 2
+  },
+  "theTrailPainted": true,
+  "set": "dot",
+  "ticks": [
+   1137,
+   1140,
+   1143,
+   1146,
+   1149,
+   1152,
+   1155,
+   1158,
+   1161,
+   1164,
+   1167,
+   1170
+  ]
+ },
+ "pageBefore": {
+  "commit": "e51c214ed69b4d4b3075c57178a8d400ae13d41b",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 12, 2026, 9:18 AM MT",
+  "window": "wide",
+  "starter": "fireball",
+  "veer": {
+   "fromTick": 1107,
+   "degreesALeg": 45,
+   "stampsALeg": 2
+  },
+  "theTrailPainted": true,
+  "set": "slit",
+  "ticks": [
+   1137,
+   1140,
+   1143,
+   1146,
+   1149,
+   1152,
+   1155,
+   1158,
+   1161,
+   1164,
+   1167,
+   1170
+  ]
+ },
+ "pageWithout": {
+  "commit": "c2af9d40af6125afdd8d34412f2df8c7822dba87",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 12, 2026, 6:02 AM MT",
+  "window": "wide",
+  "starter": "fireball",
+  "veer": {
+   "fromTick": 1107,
+   "degreesALeg": 45,
+   "stampsALeg": 2
+  },
+  "theTrailPainted": false,
+  "set": "without",
+  "ticks": [
+   1137,
+   1140,
+   1143,
+   1146,
+   1149,
+   1152,
+   1155,
+   1158,
+   1161,
+   1164,
+   1167,
+   1170
+  ]
+ },
+ "thePathOfThePageThatMovesFromBeforeToCured": "src/world/effects/mutations.ts",
+ "made": "Dec 12, 2026, 12:01 PM MT",
+ "seed": 20261202,
+ "pxPerL": 106.66666666666667,
+ "veerFromTickStated": 1107,
+ "stampsALegStated": 2,
+ "ticksOfAStamp": 15,
+ "aPixelIsBareUnderThisChangeOf765": 12,
+ "theRingIsThisShareOfHalfTheTrailsWidth": 0.3,
+ "angles": [
+  {
+   "degreesSteered": 45,
+   "jointListedDeg": 48.7,
+   "theHoleClaimedClosed": false,
+   "ticks": [
+    1137,
+    1140,
+    1143,
+    1146,
+    1149,
+    1152,
+    1155,
+    1158,
+    1161,
+    1164,
+    1167,
+    1170
+   ],
+   "cornerPlaceInTheWindowStatedPxByTick": {
+    "1137": [
+     956.6,
+     574.7
+    ],
+    "1140": [
+     943.9,
+     559.3
+    ],
+    "1143": [
+     934.8,
+     539.6
+    ],
+    "1146": [
+     925.5,
+     520.0
+    ],
+    "1149": [
+     916.2,
+     500.6
+    ],
+    "1152": [
+     906.8,
+     481.3
+    ],
+    "1155": [
+     897.3,
+     462.1
+    ],
+    "1158": [
+     887.7,
+     442.9
+    ],
+    "1161": [
+     878.2,
+     423.7
+    ],
+    "1164": [
+     868.6,
+     404.6
+    ],
+    "1167": [
+     859.0,
+     385.6
+    ],
+    "1170": [
+     860.9,
+     365.6
+    ]
+   },
+   "halfWidthStatedPx": 28.0,
+   "ringPx": 222,
+   "cornerCutInTheWindowPx": [
+    838,
+    343,
+    882,
+    387
+   ],
+   "stripCutOnTheLastTickPx": [
+    832,
+    337,
+    888,
+    393
+   ],
+   "theTurnReadOnTheLastStill": {
+    "cornerStatedPx": [
+     860.9,
+     365.6
+    ],
+    "turnStatedDeg": 48.7,
+    "turnDrawnDeg": 46.9,
+    "legs": [
+     {
+      "wayStatedDeg": 14.3,
+      "wayDrawnDeg": 16.5,
+      "slicesRead": 88,
+      "drawnMiddleFromTheStatedLinePx": 0.1,
+      "lengthStatedPx": 109.8,
+      "wayDrawnFromTheStatedDeg": 2.2
+     },
+     {
+      "wayStatedDeg": 63.0,
+      "wayDrawnDeg": 63.4,
+      "slicesRead": 79,
+      "drawnMiddleFromTheStatedLinePx": 0.8,
+      "lengthStatedPx": 106.7,
+      "wayDrawnFromTheStatedDeg": 0.4
+     }
+    ],
+    "halfWidthStatedPx": 28.0,
+    "overARightAngle": false,
+    "bareRunsAlongTheNewLengthPx": {
+     "before": {
+      "readPx": {
+       "outside": 85,
+       "middle": 85,
+       "inside": 85
+      },
+      "outside": 0,
+      "middle": 0,
+      "inside": 0
+     },
+     "cured": {
+      "readPx": {
+       "outside": 85,
+       "middle": 85,
+       "inside": 85
+      },
+      "outside": 0,
+      "middle": 0,
+      "inside": 0
+     }
+    },
+    "bareRunsAlongTheOlderLengthPx": {
+     "readPx": {
+      "outside": 87,
+      "middle": 87,
+      "inside": 87
+     },
+     "outside": 0,
+     "middle": 0,
+     "inside": 0
+    }
+   },
+   "perTick": [
+    {
+     "tick": 1137,
+     "barePxInTheRingBefore": 217,
+     "barePxInTheRingCured": 217,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 0,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 19
+    },
+    {
+     "tick": 1140,
+     "barePxInTheRingBefore": 225,
+     "barePxInTheRingCured": 225,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 0,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 19
+    },
+    {
+     "tick": 1143,
+     "barePxInTheRingBefore": 220,
+     "barePxInTheRingCured": 220,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 172,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 19
+    },
+    {
+     "tick": 1146,
+     "barePxInTheRingBefore": 224,
+     "barePxInTheRingCured": 224,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 318,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 16
+    },
+    {
+     "tick": 1149,
+     "barePxInTheRingBefore": 220,
+     "barePxInTheRingCured": 220,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 168,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 23
+    },
+    {
+     "tick": 1152,
+     "barePxInTheRingBefore": 223,
+     "barePxInTheRingCured": 223,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 533,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 19
+    },
+    {
+     "tick": 1155,
+     "barePxInTheRingBefore": 222,
+     "barePxInTheRingCured": 222,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 971,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 22
+    },
+    {
+     "tick": 1158,
+     "barePxInTheRingBefore": 1,
+     "barePxInTheRingCured": 0,
+     "weakestPxInTheRingBeforeOf765": 3,
+     "weakestPxInTheRingCuredOf765": 24,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 3,
+     "pxOfTheTrailInTheStripsCutCured": 2851,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 12
+    },
+    {
+     "tick": 1161,
+     "barePxInTheRingBefore": 3,
+     "barePxInTheRingCured": 1,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 10,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 4,
+     "pxOfTheTrailInTheStripsCutCured": 3087,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 13
+    },
+    {
+     "tick": 1164,
+     "barePxInTheRingBefore": 1,
+     "barePxInTheRingCured": 0,
+     "weakestPxInTheRingBeforeOf765": 4,
+     "weakestPxInTheRingCuredOf765": 32,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 2,
+     "pxOfTheTrailInTheStripsCutCured": 3092,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 10
+    },
+    {
+     "tick": 1167,
+     "barePxInTheRingBefore": 3,
+     "barePxInTheRingCured": 2,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 2,
+     "pxOfTheTrailInTheStripsCutCured": 3089,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 7
+    },
+    {
+     "tick": 1170,
+     "barePxInTheRingBefore": 1,
+     "barePxInTheRingCured": 0,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 13,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 3,
+     "pxOfTheTrailInTheStripsCutCured": 3100,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 10
+    }
+   ]
+  },
+  {
+   "degreesSteered": 90,
+   "jointListedDeg": 94.9,
+   "theHoleClaimedClosed": true,
+   "ticks": [
+    1137,
+    1140,
+    1143,
+    1146,
+    1149,
+    1152,
+    1155,
+    1158,
+    1161,
+    1164,
+    1167,
+    1170
+   ],
+   "cornerPlaceInTheWindowStatedPxByTick": {
+    "1137": [
+     964.2,
+     574.2
+    ],
+    "1140": [
+     963.1,
+     557.8
+    ],
+    "1143": [
+     971.2,
+     536.7
+    ],
+    "1146": [
+     978.9,
+     515.8
+    ],
+    "1149": [
+     986.4,
+     495.1
+    ],
+    "1152": [
+     993.6,
+     474.5
+    ],
+    "1155": [
+     1000.7,
+     453.9
+    ],
+    "1158": [
+     1007.7,
+     433.5
+    ],
+    "1161": [
+     1014.5,
+     413.0
+    ],
+    "1164": [
+     1021.4,
+     392.6
+    ],
+    "1167": [
+     1028.1,
+     372.2
+    ],
+    "1170": [
+     1040.4,
+     375.9
+    ]
+   },
+   "halfWidthStatedPx": 28.0,
+   "ringPx": 222,
+   "cornerCutInTheWindowPx": [
+    1018,
+    353,
+    1062,
+    397
+   ],
+   "stripCutOnTheLastTickPx": [
+    1012,
+    347,
+    1068,
+    403
+   ],
+   "theTurnReadOnTheLastStill": {
+    "cornerStatedPx": [
+     1040.4,
+     375.9
+    ],
+    "turnStatedDeg": 94.9,
+    "turnDrawnDeg": 94.4,
+    "legs": [
+     {
+      "wayStatedDeg": 13.6,
+      "wayDrawnDeg": 15.8,
+      "slicesRead": 94,
+      "drawnMiddleFromTheStatedLinePx": 0.4,
+      "lengthStatedPx": 117.0,
+      "wayDrawnFromTheStatedDeg": 2.2
+     },
+     {
+      "wayStatedDeg": 108.5,
+      "wayDrawnDeg": 110.2,
+      "slicesRead": 67,
+      "drawnMiddleFromTheStatedLinePx": 1.3,
+      "lengthStatedPx": 106.7,
+      "wayDrawnFromTheStatedDeg": 1.7
+     }
+    ],
+    "halfWidthStatedPx": 28.0,
+    "overARightAngle": true,
+    "bareRunsAlongTheNewLengthPx": {
+     "before": {
+      "readPx": {
+       "outside": 73,
+       "middle": 83,
+       "inside": 73
+      },
+      "outside": 0,
+      "middle": 0,
+      "inside": 0
+     },
+     "cured": {
+      "readPx": {
+       "outside": 73,
+       "middle": 83,
+       "inside": 73
+      },
+      "outside": 0,
+      "middle": 0,
+      "inside": 0
+     }
+    },
+    "bareRunsAlongTheOlderLengthPx": {
+     "readPx": {
+      "outside": 93,
+      "middle": 93,
+      "inside": 93
+     },
+     "outside": 0,
+     "middle": 0,
+     "inside": 0
+    }
+   },
+   "perTick": [
+    {
+     "tick": 1137,
+     "barePxInTheRingBefore": 224,
+     "barePxInTheRingCured": 224,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 0,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 19
+    },
+    {
+     "tick": 1140,
+     "barePxInTheRingBefore": 224,
+     "barePxInTheRingCured": 224,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 0,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 20
+    },
+    {
+     "tick": 1143,
+     "barePxInTheRingBefore": 223,
+     "barePxInTheRingCured": 223,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 74,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 19
+    },
+    {
+     "tick": 1146,
+     "barePxInTheRingBefore": 224,
+     "barePxInTheRingCured": 224,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 32,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 21
+    },
+    {
+     "tick": 1149,
+     "barePxInTheRingBefore": 220,
+     "barePxInTheRingCured": 220,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 105,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 19
+    },
+    {
+     "tick": 1152,
+     "barePxInTheRingBefore": 216,
+     "barePxInTheRingCured": 216,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 328,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 23
+    },
+    {
+     "tick": 1155,
+     "barePxInTheRingBefore": 225,
+     "barePxInTheRingCured": 225,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 728,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 23
+    },
+    {
+     "tick": 1158,
+     "barePxInTheRingBefore": 2,
+     "barePxInTheRingCured": 0,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 15,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 6,
+     "pxOfTheTrailInTheStripsCutCured": 2879,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 18
+    },
+    {
+     "tick": 1161,
+     "barePxInTheRingBefore": 3,
+     "barePxInTheRingCured": 0,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 28,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 8,
+     "pxOfTheTrailInTheStripsCutCured": 3086,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 16
+    },
+    {
+     "tick": 1164,
+     "barePxInTheRingBefore": 4,
+     "barePxInTheRingCured": 0,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 19,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 6,
+     "pxOfTheTrailInTheStripsCutCured": 3084,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 15
+    },
+    {
+     "tick": 1167,
+     "barePxInTheRingBefore": 3,
+     "barePxInTheRingCured": 0,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 12,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 7,
+     "pxOfTheTrailInTheStripsCutCured": 3082,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 16
+    },
+    {
+     "tick": 1170,
+     "barePxInTheRingBefore": 4,
+     "barePxInTheRingCured": 1,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 8,
+     "pxOfTheTrailInTheStripsCutCured": 3078,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 19
+    }
+   ]
+  },
+  {
+   "degreesSteered": 135,
+   "jointListedDeg": 138.3,
+   "theHoleClaimedClosed": false,
+   "ticks": [
+    1137,
+    1140,
+    1143,
+    1146,
+    1149,
+    1152,
+    1155,
+    1158,
+    1161,
+    1164,
+    1167,
+    1170
+   ],
+   "cornerPlaceInTheWindowStatedPxByTick": {
+    "1137": [
+     970.0,
+     579.1
+    ],
+    "1140": [
+     977.7,
+     570.3
+    ],
+    "1143": [
+     998.9,
+     560.4
+    ],
+    "1146": [
+     1019.6,
+     550.6
+    ],
+    "1149": [
+     1039.9,
+     540.8
+    ],
+    "1152": [
+     1059.8,
+     531.0
+    ],
+    "1155": [
+     1079.6,
+     521.3
+    ],
+    "1158": [
+     1090.7,
+     519.5
+    ],
+    "1161": [
+     1110.8,
+     503.8
+    ],
+    "1164": [
+     1133.4,
+     495.2
+    ],
+    "1167": [
+     1153.8,
+     484.1
+    ],
+    "1170": [
+     1155.7,
+     496.7
+    ]
+   },
+   "halfWidthStatedPx": 28.0,
+   "ringPx": 220,
+   "cornerCutInTheWindowPx": [
+    1133,
+    474,
+    1177,
+    518
+   ],
+   "stripCutOnTheLastTickPx": [
+    1127,
+    468,
+    1183,
+    524
+   ],
+   "theTurnReadOnTheLastStill": {
+    "cornerStatedPx": [
+     1155.7,
+     496.7
+    ],
+    "turnStatedDeg": 138.3,
+    "turnDrawnDeg": 131.3,
+    "legs": [
+     {
+      "wayStatedDeg": 15.0,
+      "wayDrawnDeg": 19.6,
+      "slicesRead": 80,
+      "drawnMiddleFromTheStatedLinePx": 0.2,
+      "lengthStatedPx": 123.9,
+      "wayDrawnFromTheStatedDeg": 4.6
+     },
+     {
+      "wayStatedDeg": 153.2,
+      "wayDrawnDeg": 150.9,
+      "slicesRead": 77,
+      "drawnMiddleFromTheStatedLinePx": 1.5,
+      "lengthStatedPx": 106.7,
+      "wayDrawnFromTheStatedDeg": 2.3
+     }
+    ],
+    "halfWidthStatedPx": 28.0,
+    "overARightAngle": true,
+    "bareRunsAlongTheNewLengthPx": {
+     "before": {
+      "readPx": {
+       "outside": 85,
+       "middle": 85,
+       "inside": 85
+      },
+      "outside": 0,
+      "middle": 1,
+      "inside": 0
+     },
+     "cured": {
+      "readPx": {
+       "outside": 85,
+       "middle": 85,
+       "inside": 85
+      },
+      "outside": 0,
+      "middle": 0,
+      "inside": 0
+     }
+    },
+    "bareRunsAlongTheOlderLengthPx": {
+     "readPx": {
+      "outside": 99,
+      "middle": 99,
+      "inside": 99
+     },
+     "outside": 0,
+     "middle": 0,
+     "inside": 0
+    }
+   },
+   "perTick": [
+    {
+     "tick": 1137,
+     "barePxInTheRingBefore": 221,
+     "barePxInTheRingCured": 221,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 0,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 19
+    },
+    {
+     "tick": 1140,
+     "barePxInTheRingBefore": 220,
+     "barePxInTheRingCured": 220,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 0,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 19
+    },
+    {
+     "tick": 1143,
+     "barePxInTheRingBefore": 222,
+     "barePxInTheRingCured": 222,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 593,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 16
+    },
+    {
+     "tick": 1146,
+     "barePxInTheRingBefore": 216,
+     "barePxInTheRingCured": 216,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 492,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 23
+    },
+    {
+     "tick": 1149,
+     "barePxInTheRingBefore": 221,
+     "barePxInTheRingCured": 221,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 581,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 15
+    },
+    {
+     "tick": 1152,
+     "barePxInTheRingBefore": 221,
+     "barePxInTheRingCured": 221,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 999,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 17
+    },
+    {
+     "tick": 1155,
+     "barePxInTheRingBefore": 216,
+     "barePxInTheRingCured": 216,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 0,
+     "pxOfTheTrailInTheStripsCutCured": 1223,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 19
+    },
+    {
+     "tick": 1158,
+     "barePxInTheRingBefore": 3,
+     "barePxInTheRingCured": 0,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 14,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 7,
+     "pxOfTheTrailInTheStripsCutCured": 2988,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 14
+    },
+    {
+     "tick": 1161,
+     "barePxInTheRingBefore": 4,
+     "barePxInTheRingCured": 0,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 17,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 8,
+     "pxOfTheTrailInTheStripsCutCured": 3065,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 14
+    },
+    {
+     "tick": 1164,
+     "barePxInTheRingBefore": 3,
+     "barePxInTheRingCured": 0,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 22,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 5,
+     "pxOfTheTrailInTheStripsCutCured": 3064,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 11
+    },
+    {
+     "tick": 1167,
+     "barePxInTheRingBefore": 8,
+     "barePxInTheRingCured": 2,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 0,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 7,
+     "pxOfTheTrailInTheStripsCutCured": 3062,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 15
+    },
+    {
+     "tick": 1170,
+     "barePxInTheRingBefore": 4,
+     "barePxInTheRingCured": 0,
+     "weakestPxInTheRingBeforeOf765": 0,
+     "weakestPxInTheRingCuredOf765": 18,
+     "pxCuredDiffersFromBeforeInTheStripsCut": 8,
+     "pxOfTheTrailInTheStripsCutCured": 3069,
+     "pxCuredDiffersFromBeforeInTheWholeStill": 17
+    }
+   ]
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The mounts fire trail at turns of 45 90 135 degrees, the hole at a joints point, the third cure, the fourth and without, in motion, Borderland Keep level 1, the computer, the page of 80b2302e - main c8fa7029 - 2184x8229.png",
+  "bytes": 1469576
+ },
+ "faults": "visible seam or edge: at 16 times the joint still shows a paler, weaker spot where the hole was: the px the cure fills stand at about a fifth to under a half of the trail's strength beside them (read by me on the last stills of 90 and 135 degrees, not printed here: 33 to 70 of 765 where the trail beside stands at about 160 to 170); at 90 degrees one px of bare ground stays, 4 px from the joint, the same in the third cure and the fourth: not the hole of the points, its cause UNKNOWN (my reading, STATED: the picture is drawn at about four tenths of its size, and a sliver thinner than a px can fall between two px); at 135 degrees on tick 1167 two px stay bare. empty or unfinished area: none at the size the game draws: the whole matter is 1 to 4 px of a trail 56 px wide, and BEFORE and CURED are hard to tell apart by eye without the count under them. does not match the approved picture: no approved picture of a turn stands. flicker or pop, motion that stutters or floats: NOT SEEN, stills alone, no film. MY PICK: the fourth cure stands as a working look; the paler spot and the px at 90 degrees go on my own list behind the white-hot middles."
+}
