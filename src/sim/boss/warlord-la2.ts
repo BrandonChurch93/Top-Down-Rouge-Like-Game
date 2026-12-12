@@ -28,10 +28,13 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
-// WAITS:
-// - The wolf's body down its lane, and "Other guards hold off" (l.141): the role's, with `Beat.by` and
-//   `Enemy.holdAttackUntil` (warlord.ts, WAITS FOR CONTRACT 3). A beat's time is not her own tell: the role's
-//   hold of the guards in her tells (l.143 "No guard bite while her own tell runs") is the role's as it is.
+// WAITS (the role's, warlord.ts. CONTRACT 3 is no wait any more: `Enemy.holdAttackUntil` stands and the role
+// writes it on her guards, `writeGuards`):
+// - The wolf's body down its lane, and "Other guards hold off" (l.141): the count's beat lays the lane with
+//   the wolf as its owner (`Beat.by`) and no more. A beat's time is not her own tell: the role holds the
+//   guards in her tells (l.143 "No guard bite while her own tell runs"), where a beat sends them, in a
+//   stagger's pause, in a beat's grace and by the turn of one guard at a time; a beat by a guard is none of
+//   these.
 // - A counted wolf that falls inside its own tell: the role's, by `Beat.by` (the mark of a body that is gone).
 import { enemyCardNumber } from '../../data/index';
 import type { BossFight, Json, Vec } from '../contract/index';

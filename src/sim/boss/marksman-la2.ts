@@ -34,10 +34,12 @@
 // stands inside the ring with its edge at its line's end, its centre `STAKE_CENTRE_IN` radii of its own in
 // from the end along the line. The other reading (the centre on the wall) is that one number's change, to none.
 //
-// WAITS (asked of the frame's owner through the roles' owner, SIGNS A's list of Dec 3, 2026, A1: a way-out
-// check that counts a solid not yet raised): "a legal aiming and exit route fits at lock" (l.61) and "Keep
-// the reachable gap away from the stakes" (l.60) are not checked here; the stakes are raised so that a body
-// they rise under passes until it is clear (kit/addenda/008: no body is pinned), and they stand at the wall.
+// WAITS (the roles' owner's; SIGNS A's list of Dec 3, 2026, A1: a way-out check that counts a solid not yet
+// raised. The frame's half is built: `Frame.wayOut` takes the solids a mark will raise, `raised`, role.ts.
+// The Marksman's role hands it none and has no seam by which a signature names them, as the Bombardier's
+// `raises` is): "a legal aiming and exit route fits at lock" (l.61) and "Keep the reachable gap away from
+// the stakes" (l.60) are not checked here; the stakes are raised so that a body they rise under passes
+// until it is clear (kit/addenda/008: no body is pinned), and they stand at the wall.
 // The fight's end and a Rise again (the roles' owner's door `ended`, marksman.ts; A7 of the same list): the
 // stakes are lowered and the tether is gone on that tick (`ended`).
 //

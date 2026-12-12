@@ -29,9 +29,10 @@
 // THE PLACE OF A HIT (l.115 "A hit on that side"): the seam `hit` is told the hit itself (beat.ts, BeatSeams.hit),
 // and the side is read from the place the blow comes from, by the contract's word (hits.ts, hitOrigin).
 //
-// WAITS:
-// - The Owl's 2 L deadfall log as a solid (`owl.drop.obstacle_length_L`, l.109): the kit's block and the
-//   contract's solids (skylord.ts, WAITS FOR CONTRACT 3); a log is not counted in the front wedge here.
+// WAITS: nothing of the contract's any more.
+// - The Owl's 2 L deadfall log as a solid (`owl.drop.obstacle_length_L`, l.108) is built, and it is the
+//   role's: the kit's block at the land's length (skylord.ts, the kit's `drop.logL`), a barrier of the field
+//   since CONTRACT 3 (the bag's `blocks`). A log is not counted in the front wedge here.
 import { TAU } from '../../core/math';
 import { kitCardNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
