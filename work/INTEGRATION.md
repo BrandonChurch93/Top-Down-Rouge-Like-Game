@@ -3902,3 +3902,21 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - CHANGED IN THE DRAFTS BY WHAT THE RIDES SHOWED: a chest's own places may quicken him (a rank of the Gilded Spurs), so the held thumb's clause in three files asks the velocity the never-told knight rides as the watch begins, not the one he rode in on; the fusion's stage had its two parents side by side, where the earlier slot and the later cannot be told apart: a weapon was laid between them.
 - NOT HELD, said in each file: the next chest's offer of a recipe refused or left; three recipes and more; a fusion of an evolved parent; a second Redraw, a dim Redraw, a Redraw after a recipe's choice; what the fall pays; Back and Cancel at the prompt; what the app says; a real thumb. The line of thing 8's file that names these NOT HELD turns once the ninth is on main.
 - NOT RUN: the whole suite over any of the five; Fall over the cut (the cut lacks its bed).
+
+### The Horn's ride knows the contract's word `flies` (the landing builder's finding in his mail of 4:32 AM MT on the join of the eighth; `tests/sim/integration/horn-ride.test.ts`; Dec 12, 2026, 4:57 AM MT; a cure of my own test, tests alone, ct116)
+- THE RED, MEASURED on a lay of the cut `13e37adf`, the file alone: 1 failed, 14 passed of 15, the clause of l.123 "No ... outside-screen gems": six gems in an arc, ids in a row, moved out of the knight's reach with no touch, on the ride (seed 20261203, the step 16543) and on the stage (the step 15241).
+- THE CAUSE IS THE TEST, stale against a mover by the rule; no source at fault. The gems are a middle boss's payment, laid by `field.place` with the word `flies: true` (`src/sim/boss/index.ts` l.4568, the bosses' `de8389056d0ec41c04eef238419c90910e1b428e`, O2979; R235; `game-plan/BALANCE.md` l.369); the field pulls such a gem from the tick it is laid. The watch knew two leaves for a gem to move, his reach and a Horn's touch.
+- FIRST GUESS, WRONG, MEASURED SO: a barrier raised over the gems (`src/sim/field/barriers.ts` l.102). A logging line there wrote 0 rows in the red ride; restored.
+- THE HEAD: `22ccbda47e3bfb9dfb7af84b428b5cfcd01dc866` on `agent/contract-horn-flies-cure`, one over main `e6621f0f`, one file, 46 lines in and 9 out. The watch reads `field.place` too and writes nothing: a gem new after a call with the word, or grown by it, is a gem of the word and no stray; one new clause asks that it moves in the first live call after it is laid. 16 clauses, was 15. No count of them is asked.
+- MEASURED, the file with `limits.test.ts`: on main 19 of 19 (0 gems of the word on either ride: no caller lays with it there); on the cut 19 of 19 (24 gems of the word on each ride). `npx tsc --noEmit` 0 lines on main; `tools/skips.mjs` exit 0.
+- KILLED on the cut, by hand, restored, never committed: the field does not pull a gem of the word (`src/sim/field/index.ts` l.1161): the new clause red alone, 1 of 16; the field pulls every gem laid by `place`: the clause of l.123 red alone, 1 of 16, on the stage's own gems.
+- JOINS clean by merge-tree with main, the cut and my 27 other pushed heads.
+- NOT HELD: the way and the speed of a gem of the word, its wait with the knight down (`tests/sim/field/gem-flies.test.ts`, `gem-flies-held.test.ts`).
+- NOT RUN: the join `8457fcd4` itself (not fetched on this seat); any other test.
+- `run-clear.test.ts` on that join (l.78, 91, 99) is the AWAITED kind of ct98; the lead's word on its new seat was asked at 4:41 AM MT.
+
+### The sweep of the later lands on the cut, so far (row O1991; `tests/sim/integration/bed-every-level.test.ts`; Dec 12, 2026, 4:57 AM MT; the keeper's lot RL (3))
+- A FINDER, not the close of O2 (ct108): on a lay of the cut `13e37adf`, a level a run (`BED_SWEEP`), the bed's first seed 20261202, this seat's sparse lay.
+- MEASURED: Land 2, 10 of 10 levels; Land 3, 10 of 10; Land 4, LA4.1 and LA4.2. Each: exit 0, a Clear before the cap, 0 faults, the replay equal at every checkpoint, no minus zero. 22 levels, 0 faults.
+- Stopped by me at 4:35 AM MT for the finding above; begun again at 4:56 AM MT from LA4.3.
+- NOT RUN: the second seed; lands 4 (from its third level) to 8 as this is written.
