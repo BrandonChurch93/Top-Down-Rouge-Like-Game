@@ -79,11 +79,6 @@ function held<V>(first: (where: Where) => V, press: (view: V, control: string, w
  */
 export type AbandonAsked = abandon.AbandonView & { ride?: Ride };
 
-/**
- * The moment the Loadout stands on. STAND-IN: the Loadout's file names no moment of a view (its two composed
- * moments are one screen, with the focus on RIDE OUT in the second), so the road shows the one it showed before.
- */
-const LOADOUT_MOMENT = 'save_a';
 /** The moment Remap keys open on: the keyboard's list at rest, the device its view opens on (src/ui/binders/remap_keys.ts lays every other form over it from its siblings). */
 const REMAP_MOMENT = 'list';
 
@@ -115,7 +110,7 @@ export const ROADS: Readonly<Record<string, RoadScreen>> = {
   main_menu: row(main, (view, where) => main.momentOf(view, where.moments)),
   world_map: row(map, (view) => map.momentOf(view)),
   land_view: row(land, (view) => land.momentOf(view)),
-  loadout: row(loadout, () => LOADOUT_MOMENT),
+  loadout: row(loadout, (view, where) => loadout.momentOf(view, where.moments)),
   outfitter: row(outfitter, (view, where) => outfitter.momentOf(view, where.moments)),
   store: row(store, (view, where) => store.momentOf(view, where.moments)),
   stable: row(stable, (view, where) => stable.momentOf(view, where.moments)),

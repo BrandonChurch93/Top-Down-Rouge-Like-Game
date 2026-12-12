@@ -219,7 +219,15 @@
       "level_open_lord_best_not_approved"
     ],
     "loadout": [
-      "ride_turned_not_approved"
+      "ride_turned_not_approved",
+      "found_1_not_approved",
+      "found_2_not_approved",
+      "found_3_not_approved",
+      "found_4_not_approved",
+      "found_5_not_approved",
+      "found_6_not_approved",
+      "found_7_not_approved",
+      "found_8_not_approved"
     ],
     "pause": [
       "cannot_save_pause_build_not_approved",

@@ -4,9 +4,10 @@
 import { buildData, firstRideStart } from '../../sim/contract/index';
 import type { RunStart } from '../../sim/contract/index';
 import { catalogue, levels, unlockOf } from '../../data/index';
-import { NO_VALUE, count, each, kids, named, setText, setVars } from '../bind';
+import { NO_VALUE, count, each, find, kids, named, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement, LayoutFile } from '../layouts';
+import { showItem } from '../item-art';
 import { nameOf, words } from '../words';
 import type { Step } from '../road';
 import type { Kept } from './g2/account';
@@ -139,12 +140,79 @@ export interface LoadoutView {
   run: boolean;
   /** The turn of the figure on its plinth (./g2/turn). */
   turn?: number;
+  /** The found weapons for sale: revealed and not bought, by id, in the catalogue's order (`FOUND`). None where it is not told. */
+  found?: readonly string[];
 }
 
 /** The starters of the Loadout: the weapons of the Store the data tells are starters (`unlockOf(id).starter`), in the catalogue's order. */
 export const STARTERS: readonly string[] = (catalogue['Store and Outfitter / Weapons']?.order ?? []).filter((id) => unlockOf(id).starter);
 /** The control of a tile: the id its name gives it (src/ui/compose.ts, controlId). */
 export const tileControl = (kind: 'mount' | 'starter', id: string): string => `tile ${kind} ${nameOf(id)}`.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+/**
+ * The weapons a level reveals and the Store then sells: the catalogue's weapons that are no starters, in its
+ * order (research/round7/compose/screens/loadout.py, `findable`, reads them so).
+ */
+export const FOUND: readonly string[] = (catalogue['Store and Outfitter / Weapons']?.order ?? []).filter((id) => !unlockOf(id).starter);
+/** The found weapons a view has for sale. */
+export const foundOf = (view: LoadoutView): readonly string[] => view.found ?? [];
+/** The control of a found weapon's BUY. Every BUY says the same word, so each is named by its weapon (src/ui/compose.ts, controlId). */
+export const buyControl = (id: string): string => `BUY ${nameOf(id)}`.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+const FOUND_TILE = 'tile found ';
+const FOUND_NONE = 'menu.store.found_none';
+/** The moment of the Loadout at rest: the planning's, with no found weapon for sale (game-plan/SCREENS-menus.md l.501, Save A). */
+const REST = 'save_a';
+/** The build's moment of the Loadout with `n` found weapons for sale (pipeline/compose/moments/loadout.py, `_found`; not approved). */
+export const foundMoment = (n: number): string => `found_${n}_not_approved`;
+/**
+ * The moment whose file shows a view (the keeper's row O196, the Loadout's half): the build's moment of as many
+ * found weapons as the view has for sale, where `moments`, the moments the screen holds in this window, has
+ * it; else the planning's Loadout, whose Found weapons say that none is revealed.
+ * PICK (rule 24; SCREENS-menus.md l.501: "For Save A the found-weapon section has nothing revealed to buy";
+ * GAME-PLAN-text.md l.518 holds one line of an empty section and no other): an account that has bought every
+ * weapon it has found has nothing revealed to buy, and reads the same line.
+ */
+export function momentOf(view: LoadoutView, moments: readonly string[] = []): string {
+  const n = foundOf(view).length, own = foundMoment(n);
+  return n > 0 && moments.includes(own) ? own : REST;
+}
+const hide = (el: LayoutElement, hidden: boolean): void => { if (hidden) el.hidden = true; else delete el.hidden; };
+/**
+ * The found weapons for sale, on the file's own tiles (row O196; exact-rules l.71, E3: "add the weapon to the
+ * Armoury and Store and Loadout sale"; SCREENS-menus.md l.21: "found weapons show a separate `BUY` outside that
+ * tray"; l.582: "The starters and the found weapons carry their names and prices on their tiles"). A file lays
+ * a weapon as its tile (its picture; its name and its price inside it, or beside it where the names ask the
+ * room) and its BUY beside the tile; every piece is named by the weapon it was composed with. The k-th tile
+ * shows the k-th weapon for sale: its pieces take the weapon's name in their own, its picture, its name, its
+ * price at the Store, and its BUY the control of that weapon. `first`, the weapon a prompt over the screen is
+ * buying, stands on the first tile.
+ * PICK (rule 24; a prompt's file holds the Loadout of Save B, two found weapons, and of Save A, none: one
+ * composed Loadout under every prompt): under a prompt the weapons beyond the file's tiles are not shown, a
+ * tile beyond the weapons for sale is hidden, and the line that none is revealed is hidden where one is.
+ */
+function showFound(elements: LayoutElement[], found: readonly string[], first?: string): void {
+  const all = [...each(elements)];
+  const none = find(elements, (el) => el.text_key === FOUND_NONE);
+  if (none !== null) hide(none, found.length > 0);
+  const order = first !== undefined && found.includes(first) ? [first, ...found.filter((id) => id !== first)] : found;
+  // Every tile's pieces are found by the sample's name before any is renamed: a weapon may take the tile of another that is shown as well.
+  const sets = all.filter((el) => el.name.startsWith(FOUND_TILE)).map((tile) => {
+    const was = tile.name.slice(FOUND_TILE.length);
+    const whole = new Set([tile.name, `BUY ${was}`, `found name ${was}`, `found price ${was}`]);
+    return { was, pieces: all.filter((el) => whole.has(el.name) || el.name.startsWith(`found ${was} `)) };
+  });
+  sets.forEach(({ was, pieces }, k) => {
+    const id = order[k];
+    for (const el of pieces) {
+      hide(el, id === undefined);
+      if (id === undefined) continue;
+      el.name = el.name.replace(was, nameOf(id));
+      showItem(el, id);
+      if (el.name_id !== undefined) el.name_id = id;
+      if (el.text_key === PRICE) { const price = priceOf(id); el.vars = { ...el.vars, price: price === null ? NO_VALUE : count(price) }; }
+      if (el.name === `BUY ${nameOf(id)}`) el.control = buyControl(id);
+    }
+  });
+}
 export const RIDE_OUT = 'menu.loadout.ride_out';
 export const OUTFITTER = 'menu.loadout.outfitter';
 const OWNED = 'menu.loadout.owned';
@@ -171,10 +239,12 @@ function mountState(view: LoadoutView, id: string): { key: string; vars?: Record
  * `ride_turned_not_approved`, not approved: no rider is painted turned) in its own box; at the front, its
  * picture. `sibling` hands a moment's file of the same window; with none at hand (the Loadout under a prompt,
  * ./buy_confirm.ts) the figure stays as its file lays it.
- * NOT SHOWN: the found weapons row.
+ * THE FOUND WEAPONS for sale stand on the file's own tiles (`showFound`); `first` is the weapon a prompt over
+ * the screen is buying.
  */
-export function show(elements: LayoutElement[], view: LoadoutView, sibling: (moment: string) => LayoutFile | null = () => null): void {
+export function show(elements: LayoutElement[], view: LoadoutView, sibling: (moment: string) => LayoutFile | null = () => null, first?: string): void {
   standTurned(elements, turnOf(view), sibling, STANDS.loadout);
+  showFound(elements, foundOf(view), first);
   setText(named(elements, 'wallet'), count(view.gold));
   const land = levels.find((l) => l.code === landOfLevel(view.level));
   if (land !== undefined) setVars(elements, 'menu.main.land_line', { land: land.name, level: numberOfLevel(view.level) });
@@ -228,7 +298,8 @@ export const bind: Binder = pointed(walleted(laid));
  * that was keeps its level, its focus and its turn; with neither, the level to win next. The starter and
  * the mount are the account's loadout; an account with none rides the first ride's (GAME-PLAN-exact-rules.md
  * l.143, I2). The first ride's starter is owned from the start, as the mount of no land; a starter bought is
- * in `unlocks.weapons`; a mount is won when the account holds it or the lord of its land has fallen.
+ * in `unlocks.weapons`; a mount is won when the account holds it or the lord of its land has fallen. The found
+ * weapons for sale are the ones revealed (the reveal flag, exact-rules l.71, E3) and not bought.
  */
 export function viewOf(account: Kept, was?: Partial<LoadoutView>): LoadoutView {
   const first = firstRide(), next = openLevel(account), cleared = clearedOf(account);
@@ -237,7 +308,9 @@ export function viewOf(account: Kept, was?: Partial<LoadoutView>): LoadoutView {
   const starter = account.loadout !== null && starters.includes(account.loadout.starter) ? account.loadout.starter : first.starter;
   const mount = account.loadout !== null && mounts.includes(account.loadout.mount) ? account.loadout.mount : first.mount;
   const focus = was?.focus !== undefined && was.focus !== null && was.focus !== mount && mountOf(was.focus) !== undefined ? was.focus : null;
-  const view: LoadoutView = { gold: account.gold, level: was?.level ?? levelName(next.land, next.level), starter, mount, starters, mounts, focus, run: hasRun(account) === true };
+  const revealed = account.revealed ?? [];
+  const found = FOUND.filter((id) => revealed.includes(id) && !account.unlocks.weapons.includes(id));
+  const view: LoadoutView = { gold: account.gold, level: was?.level ?? levelName(next.land, next.level), starter, mount, starters, mounts, focus, run: hasRun(account) === true, found };
   return was?.turn === undefined ? view : { ...view, turn: was.turn };
 }
 
@@ -246,7 +319,9 @@ export function viewOf(account: Kept, was?: Partial<LoadoutView>): LoadoutView {
  * `RIDE OUT`"). RIDE OUT asks for the ride of the level, the starter and the mount shown (where a ride is
  * saved, the prompt of ./g2/ride first). A starter owned is equipped, one not owned opens Buy over the
  * Loadout; a mount won is equipped, a locked one takes the focus, so its lock sentence stands in the focus
- * line and nothing opens (l.587). The arrows turn the figure; OUTFITTER opens the Outfitter. Back leaves.
+ * line and nothing opens (l.587). A found weapon's BUY opens Buy over the Loadout for that weapon (l.21, l.501;
+ * the prompt's own found note is ./buy_confirm.ts's). The arrows turn the figure; OUTFITTER opens the Outfitter.
+ * Back leaves.
  * PICK (l.583 says "choose" and shows `Equipped` on the choice; the save keeps one chosen starter and mount,
  * its `loadout`; the Stable's row: "A change applies from the next ride started", LR441): a choice here is
  * the deed that equips, as on the Stable, and the screen stays.
@@ -262,6 +337,11 @@ export function press(view: LoadoutView, control: string): Step<LoadoutView> | n
     if (starter === view.starter) return { kind: 'stay', view: unfocused };
     if (view.starters.includes(starter)) return { kind: 'deed', view: { ...unfocused, starter }, deed: { type: DEED.equipStarter, starter }, then: 'stay' };
     return { kind: 'open', view: unfocused, screen: OPENS.buy, with: { over: 'loadout', gold: view.gold, mount: view.mount, starter: view.starter, thing: starter, loadout: unfocused } };
+  }
+  const bought = foundOf(view).find((id) => control === buyControl(id));
+  if (bought !== undefined) {
+    const unfocused = { ...view, focus: null };
+    return { kind: 'open', view: unfocused, screen: OPENS.buy, with: { over: 'loadout', gold: view.gold, mount: view.mount, starter: view.starter, thing: bought, loadout: unfocused } };
   }
   const mount = MOUNTS.find((m) => control === tileControl('mount', m.id))?.id;
   if (mount !== undefined) {

@@ -170,7 +170,7 @@ export function show(elements: LayoutElement[], view: BuyView): void {
   const { under, over } = split(elements);
   if (view.over === 'store') showStore(under, view.store);
   else if (view.over === 'upgrades') showForge(under, view.forge);
-  else if (view.loadout !== undefined) showLoadout(under, view.loadout);
+  else if (view.loadout !== undefined) showLoadout(under, view.loadout, undefined, view.thing);
   else {
     setText(named(under, 'wallet'), view.gold === null ? NO_VALUE : count(view.gold));
     showMount(under, view.mount);
