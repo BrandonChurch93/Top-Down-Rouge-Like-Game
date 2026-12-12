@@ -2,6 +2,410 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## LOT QN, PART (2) MADE READY TO LAY, to the keeper (clock read 12:32 AM MT, Dec 12)
+
+One file: (a) a draft a row for the 32 rows where a row is owed, (b) the 14 words owed, a line each, (c) O121 beside O1525. None closed, none moved, none laid by me.
+
+### HOW READ
+
+- STATED throughout: from the files I hold of LOT PJ and LOT QH (each row cut to its first 900 and last 2,000 characters) and the index of rev 307 (3,276 rows, the first 110 characters of each). Nothing fetched, no test run, no git typed for this lot.
+- HELD ALREADY is searched in that index and in the whole shown text of the rows of LOT PJ: so "none seen" means none by a row's first 110 characters, never a proof that none stands.
+- Every « » stands letter for letter in the shown text of a row that waits on the draft, or of the row named in [ ] after it; every sha, path in ticks and line number outside a « » stands in a row the draft names. Held by script (`qn_chk.py`, `qn_bchk.py`): 0 faults.
+- A middle of a row that I do not hold is called the cut. A word that may stand there is UNKNOWN, and said so.
+- One section, MY OWN TREE, is MEASURED: reads of files of my checked-out head by rg and ls, no test run. It is older than the readers' main and is labelled so.
+
+### THE SUMS (by script, `mk_qn.py`)
+
+- (a) rows of part (2) where a row is owed: 32, and O1535 drawn in beside O2733 (one cut of one pack). Waiting groups, the four painted floors as one: 29. Drafts: 36 (a group cut by owner gives more than one: A3, A12, A13, A16, A20, A29).
+- By what I propose: NEW ROW 25; NO NEW ROW 4 (the row itself does, moved or cut); HOLD 7 (a look, a word or a ruling comes before any row). Sum 36.
+- HELD ALREADY by an open row of rev 307: YES 5; UNKNOWN 3; none seen 28. Sum 36.
+- WAITS ON: nothing 28; the lead 3; another owner by name 3; UNKNOWN 1; nothing or the lead: UNKNOWN which 1. Sum 36.
+- FILE: the wait names none in 25 drafts (UNKNOWN, with what the reading names beside it); named in 11.
+- Drafts by the owner first named: screens_app_builder 9; UNKNOWN 3; bodies_builder 2; contract_builder 2; enemies_builder 2; marks_painter 2; scaffold_builder 2; scene_builder 2; boss_roles_builder 1; boss_roles_builder and contract_builder 1; contract_builder, then scene_builder 1; effects_painter 1; floors_builder 1; kit_builder 1; riders_builder 1; scene_builder, then giants_painter 1; sheets_builder 1; the Land 8 team 1; tools_builder 1; weapons_builder 1. Sum 36.
+- (b) words owed: 14 lines. (c) one section.
+
+### WHAT YOU MAY WANT FIRST
+
+- O443 is the one draft MARKED for the first ten minutes (the Hound's cut-in picture, bodies_builder). O2617 is met by a returning player at the Title.
+- O2951 (b): on the tree I hold, the scene's two seams for the Unbroken Charge's shield stand already. If that reads so on main, no row is owed there, only a word. See MY OWN TREE.
+- O121: no new row. Two open rows of the marks' painter, O1428 and O1473, hold the same bar; and the scene's builder says his half is under main. See (c).
+- O235: each of the two readers names the other owner's half as left and his own as met. It may be that nothing is left.
+
+### (a) THE DRAFTS, A ROW EACH
+
+#### A1. From O77: NEW ROW
+
+- OWNER: screens_app_builder
+- WHAT: A test that the name pill and the BUY word and price follow their word's width, as the wallet plate now does: «left: the name pill and the BUY word and price, screens_app_builder».
+- FILE AND LINE: UNKNOWN; the wait names none («screens_app_builder (ask 2)»). The reading names only the wallet's test beside it, `tests/ui/binders/wallet-room.test.ts` l.192.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O77
+- HELD ALREADY: none seen. Nearest: O2474 (screens_app_builder, on nothing), the prices of upgrades at TEXT 125: another matter.
+
+#### A2. From O89: NEW ROW
+
+- OWNER: tools_builder by one reader («column: tools_builder: M4, M5, M12.6 on main c8fa7029»); the lead by the other («COLUMN: the lead»). The two differ: UNKNOWN which.
+- WHAT: The gate's three lines read again on this main, a run and no build: «left: the gate on this main, the lead's order or the tools builder».
+- FILE AND LINE: UNKNOWN; the wait names no file of the gate.
+- WAITS ON: the lead, if the gate is run on his order alone; else nothing. UNKNOWN which.
+- ROWS THAT WAIT ON IT: O89
+- HELD ALREADY: none seen. Nearest: O1557 (tools_builder, not owed), the whole npm test before a closing gate: another matter.
+
+#### A3a. From O113: NEW ROW
+
+- OWNER: contract_builder
+- WHAT: A word of the contract by which a boss lays haste on a guard: «next: contract_builder (a word for haste), then enemies_builder»; today «the contract has no word by which a boss lays it».
+- FILE AND LINE: UNKNOWN in the wait. The reading names `src/sim/contract/types.ts` l.861-l.862 and `src/sim/boss/warlord.ts` l.28-l.30.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O113
+- HELD ALREADY: none seen.
+
+#### A3b. From O113: NEW ROW
+
+- OWNER: enemies_builder
+- WHAT: The hasted guard moves one speed step faster, read by the enemies' own bag: «`Enemy.rallyUntil` is the enemies' to read (README l.454)»; then the todo leaves the boss roles' test.
+- FILE AND LINE: README l.454 (the wait). The todo stands at `tests/sim/boss/warlord.test.ts` l.758 (the reading).
+- WAITS ON: another owner: contract_builder (draft A3a)
+- ROWS THAT WAIT ON IT: O113
+- HELD ALREADY: none seen. Nearest: O1035 (enemies_builder, on the lead), the Rally begun under the strip: another matter.
+
+#### A4. From O121: HOLD
+
+- OWNER: scene_builder, then giants_painter
+- WHAT: The bar of the Warchief's standard: «left: the bar of the standard, scene_builder's, then the giants' painter's, red first; no red stands for it».
+- FILE AND LINE: UNKNOWN in the wait («scene_builder» is all it says). The reading names `src/scenes/level/kinds.ts` l.1142.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O121
+- HELD ALREADY: YES, it seems: O1473 (marks_painter, on another owner) is the same bar from the marks' side, «The Warchief's standard has no target bar: the bar is drawn by nothing» [O1473], and it names itself «one thing with O1428 and the fifth of O1525» [O1473].
+- NOTE: HOLD until the look of part (c): the scene's builder says his half is built and under main. No new row before that look.
+
+#### A5. From O167: NEW ROW
+
+- OWNER: screens_app_builder
+- WHAT: A test through the app for post_revive: «column: screens_app_builder: a test through the app for post_revive».
+- FILE AND LINE: UNKNOWN in the wait. The reading names the two tests that stand today, `tests/app/teach-flow.test.ts` and `tests/ui/binders/post_revive.test.ts`.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O167
+- HELD ALREADY: none seen. O267 (screens_helper_3) is the look of the post-revive screen: another matter.
+
+#### A6. From O235: HOLD
+
+- OWNER: UNKNOWN between scene_builder and screens_app_builder: each reader names the other half as left.
+- WHAT: Either the direction of the blow on the spark's and the burst's item, «next: scene_builder: the blow's direction is still the stand-in (model.ts l.6590, floor reader's line, STATED)»; or the app's calls of the two settings, «LEFT: the app's calls of the two settings, by rev 303». The scene's builder says his half of the direction stands («the scene's half of the direction»); floor reader 10 says the app's half stands («the app tells them by its display doors, src/app/display-doors.ts l.53-54»).
+- FILE AND LINE: `screens_app_builder.md` l.38 (the wait, of the app's record). By the readings: model.ts l.6590; src/app/display-doors.ts l.53-54.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O235
+- HELD ALREADY: none seen.
+- NOTE: HOLD: if both readers' MET lines are right, nothing is left and no row is owed. One look at model.ts l.6590 on main settles which.
+
+#### A7. From O285: NEW ROW
+
+- OWNER: screens_app_builder
+- WHAT: The app's two calls of the packs' seam for the Settings: «the two calls: src/app/doorways/pack-pages.ts l.66 and l.76 declare them and no other file of src/app or src/ui names them».
+- FILE AND LINE: `src/app` (the wait, no line). By the reading: src/app/doorways/pack-pages.ts l.66 and l.76.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O285
+- HELD ALREADY: none seen.
+
+#### A8. From O296: NEW ROW
+
+- OWNER: boss_roles_builder
+- WHAT: A test of the end of the loop B368, so that the sound hears it: «column: boss_roles_builder: a test of B368's end; the gate's M10».
+- FILE AND LINE: UNKNOWN in the wait. The reading says «skylord-la7.test.ts keeps a todo (STATED)», no line.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O296
+- HELD ALREADY: none seen. His own open row O703 names B368 («B368 is J2's» [O703]); whether it holds this test its shown words do not say: UNKNOWN.
+
+#### A9. From O332, O1352, O2226, O2227: NEW ROW
+
+- OWNER: floors_builder
+- WHAT: The painted floors of the lands after the first, one row for the four that wait: «a land's painted floor landed, for each land after the first» [O1352]; «the painted floors of the pale lands its owner names» [O2226]; «the floor pictures of land 4» [O2227]; «a pair for each land not in the list is Q6's, and it waits on floors_builder» [O332].
+- FILE AND LINE: `public/assets/` (the wait of O332, no line). The marks' painter's later reading: «Whether any is a painted floor: NOT READ.» [O332]
+- WAITS ON: UNKNOWN between nothing and the phase: the same lands' walls and rims stand as rows on the phase (O1628, O1735, O1736 of LOT QG2).
+- ROWS THAT WAIT ON IT: O332, O1352, O2226, O2227
+- HELD ALREADY: none seen holds the floors. Nearest: O1628 (the walls, on the phase), O1658 (the painted gate, not owed), O1735 and O1736 (land 2's rim and the ground under it, on the phase).
+
+#### A10. From O383: NEW ROW
+
+- OWNER: screens_app_builder
+- WHAT: A door that gives an account, so that the pages of a met save can be stilled: «CLOSE NO: a door that gives an account, or a save that has met them.»; today «`window.game` has no call that gives an account».
+- FILE AND LINE: UNKNOWN; the wait names none.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O383
+- HELD ALREADY: none seen. Nearest: O353 (screens_app_builder, on nothing), what the account bought does not reach the ride: another matter.
+
+#### A11. From O443: NEW ROW
+
+- OWNER: bodies_builder
+- WHAT: The picture of the Hound's cut-in, told by its crouch alone: «the Hound's picture is owed first, then the play review judges». MARKED for the first ten minutes.
+- FILE AND LINE: UNKNOWN in the wait. The reading names the measure that stands, `tests/lands/look/hound-cut-in-in-ten-minutes.test.ts`.
+- WAITS ON: nothing; after it the play review judges.
+- ROWS THAT WAIT ON IT: O443
+- HELD ALREADY: none seen. Nearest: O228 (bodies_builder, on Brandon), no elite hound in the run of one seed: another matter.
+
+#### A12a. From O592: NEW ROW
+
+- OWNER: screens_app_builder by the row and two readers («screens_app_builder FIRST (the app fills the field, by the row and two readers)»); but whose the file is, is «UNKNOWN between the app's builder and the third screens' helper».
+- WHAT: The app fills the field of the HUD row's height: «the app fills the field in the start and in every input's view»; today «viewInputOf l.243 to l.249 sends hudTop, hudOver, hudTray and no hudRow».
+- FILE AND LINE: UNKNOWN in the wait. By the reading: src/ui/hud-top.ts l.243 to l.249.
+- WAITS ON: nothing; one line is asked of the third screens' helper whether hud-top.ts is his.
+- ROWS THAT WAIT ON IT: O592
+- HELD ALREADY: none seen.
+
+#### A12b. From O592: NEW ROW
+
+- OWNER: scene_builder
+- WHAT: The scene reads the field to hold a coming cue clear of the top strip: «then scene_builder reads it for the far end of a coming cue».
+- FILE AND LINE: UNKNOWN in the wait. The reading says «then src/scenes/level for the cue's far end», no line.
+- WAITS ON: another owner: screens_app_builder (draft A12a)
+- ROWS THAT WAIT ON IT: O592
+- HELD ALREADY: none seen.
+
+#### A13a. From O703: NEW ROW
+
+- OWNER: the Land 8 team (so the row names the seat; its record is land-8.md by the reading)
+- WHAT: The beat B668 of the Smoke-Chain Bearer: «the Land 8 team for B668, the beat of the Smoke-Chain Bearer of land 8, by its owner's pick».
+- FILE AND LINE: `tests/sound/owed.json` (the wait, no line).
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O703
+- HELD ALREADY: UNKNOWN. Floor reader 8 calls the matter «one row with O694 and O702 by their matter: your pick»: O694 (core_math_builder) and O702 (boss_builder) are open rows on the middle bosses' beats; whether either names B668 their first words do not say.
+
+#### A13b. From O703: HOLD
+
+- OWNER: UNKNOWN: «for the five lines of giants (B114, B247, B347, B611, B613) an owner his line does not name».
+- WHAT: The five beats of giants that still stand in the owed list: «NOT DONE: all six stand in owed.json».
+- FILE AND LINE: `tests/sound/owed.json` (the wait, no line).
+- WAITS ON: the lead: «an owner for the giants' five, the lead's».
+- ROWS THAT WAIT ON IT: O703
+- HELD ALREADY: UNKNOWN, as A13a: O694 and O702.
+- NOTE: HOLD until the lead names an owner.
+
+#### A14. From O869: NEW ROW
+
+- OWNER: screens_app_builder
+- WHAT: The gates' and lanes' markers of the plan's ring table, as built, a line a row: «left: the gates' and lanes' markers as a table (BALANCE-feel.md l.141 to l.149, not read by JH): the app's builder's». By the row it is the manager's ASK and «none holds work»: a table to write, nothing to build.
+- FILE AND LINE: `game-plan/BALANCE-feel.md` l.141 to l.149 (the plan's table, by the row; the wait names no file).
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O869
+- HELD ALREADY: none seen holds the table. The app's open rows on markers (O878, O1371, O1829, O2375) are of a marker's look: another matter.
+
+#### A15. From O893: NEW ROW
+
+- OWNER: screens_app_builder
+- WHAT: The one line that tells the scene the banner's box, so that no damage figure stands under the boss bar: «left, screens_app_builder's: the one line in src/app/game.ts that tells the scene the banner's box; then the count on the landed rides».
+- FILE AND LINE: UNKNOWN in the wait. By the reading: src/app/game.ts, no line; «setCovered in 0 files of src/app and src/ui».
+- WAITS ON: nothing; by the wait he «brings the cure to the lead».
+- ROWS THAT WAIT ON IT: O893
+- HELD ALREADY: none seen. Nearest: O2652 (screens_app_builder, on nothing), the Runner under the boss bar: another matter.
+
+#### A16a. From O925: NEW ROW
+
+- OWNER: contract_builder
+- WHAT: A place for the stick in the contract, so that a card can be bound by its whole painted fan: «contract_builder: the stick (the contract holds no place of it)».
+- FILE AND LINE: UNKNOWN; the wait names none.
+- WAITS ON: nothing, or the lead: one reader writes «the stick's place», the other names «contract_builder or the lead (the stick)». UNKNOWN which.
+- ROWS THAT WAIT ON IT: O925
+- HELD ALREADY: none seen. O1685 (the lead), the stick round, is a round and not this place.
+
+#### A16b. From O925: HOLD
+
+- OWNER: enemies_builder
+- WHAT: The crowd's cards bound by their whole painted shape: «CLOSE NO: the crowd's cards by their whole painted shape; the stick's place.»
+- FILE AND LINE: UNKNOWN in the wait. The reading names his record: «`underHud` judges by the body's BOX».
+- WAITS ON: the lead: it is «LEFT BY HIS PICK», so a ruling comes before any row.
+- ROWS THAT WAIT ON IT: O925
+- HELD ALREADY: none seen.
+- NOTE: HOLD: a pick stands against it; no row unless the pick is overruled.
+
+#### A17. From O1060: NEW ROW
+
+- OWNER: riders_builder
+- WHAT: The rider who chases, handed in: «the rider who chases, ordered by the lead after the rides on T44». He holds it: «the chaser (local branch riders-chase, not handed in)».
+- FILE AND LINE: UNKNOWN; the wait names none. The reading: «no such rider in bots/ or src/sim/rider».
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O1060
+- HELD ALREADY: none seen.
+
+#### A18. From O1098: NEW ROW
+
+- OWNER: bodies_builder
+- WHAT: His export answers for a dying big body by reading the giants' box: «CLOSE NO: deathBoxL reading bigDeathBoxL.»
+- FILE AND LINE: UNKNOWN in the wait. By the reading: «the giants' `bigDeathBoxL` merged into big/index.ts», no line.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O1098
+- HELD ALREADY: none seen.
+
+#### A19. From O1223: NO NEW ROW
+
+- OWNER: effects_painter
+- WHAT: The Rot's splash drawn at the listed share inside a danger mark: «COLUMN: nothing, under effects_painter (the Rot's splash, red first with one still)».
+- FILE AND LINE: UNKNOWN in the wait. By the reading: src/world/effects/mutations.ts l.1164 to l.1177 and rotBurst; the test `tests/world/effects/weapons.test.ts` l.248.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O1223
+- HELD ALREADY: YES: this row itself. It names no owner; laid under effects_painter it is the row owed. He carries it in his record already: «the carried rows O400, O401, O690, O776, O1221, O1223, O1462».
+
+#### A20a. From O1407: NO NEW ROW
+
+- OWNER: scaffold_builder
+- WHAT: One stale comment that still calls a name of the data asked-for: «src/app/save/numbers.ts l.2 to l.3 and l.19 (scaffold_builder's)».
+- FILE AND LINE: src/app/save/numbers.ts l.2 to l.3 and l.19 (the reading; the wait names «the save's numbers»).
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O1407
+- HELD ALREADY: YES: this row itself, cut in two as the reader offers: «Either the row stays with both named or it is cut in two: the keeper's pick».
+
+#### A20b. From O1407: NO NEW ROW
+
+- OWNER: UNKNOWN between boss_builder and boss_roles_builder: the wait names both for «the boss's files», the reading says only «the boss' side's».
+- WHAT: The other stale comment: «src/sim/boss/bombardier-la7.ts l.35 (the boss' side's)».
+- FILE AND LINE: src/sim/boss/bombardier-la7.ts l.35 (the reading).
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O1407
+- HELD ALREADY: YES: this row itself, the other half of the cut.
+
+#### A21. From O1525: NEW ROW
+
+- OWNER: boss_roles_builder and contract_builder; which of the two first, the shown words do not say: UNKNOWN.
+- WHAT: The seam the scene awaits for a role's entry marks and the Roar's gust: «a field of the fight the scene may read, and a hazard with an effect and a new neutral word». The third thing the wait names, the Fox's trail, reads met elsewhere: «Trail MET: tests/scenes/level/fox-trail l.134 2 of 2» [O121].
+- FILE AND LINE: UNKNOWN; the wait names none.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O1525
+- HELD ALREADY: none seen for the two builders. O1471 (marks_painter, not owed) holds the entry marks from the painter's side; the wait names it.
+- NOTE: floor reader 4's word of 8:51 PM on this row stands in the cut middle: read it before the row is laid.
+
+#### A22. From O1613: NO NEW ROW
+
+- OWNER: marks_painter
+- WHAT: The proof of a cast of four read from the drawn picture: «Left: the marks' painter's proof.»
+- FILE AND LINE: UNKNOWN in the wait. The scene's side is held by `tests/scenes/level/wash.test.ts` (the reading).
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O1613
+- HELD ALREADY: YES: this row itself, once moved: «O1613 / another owner / nothing; THE OWNER to Q marks_painter / IE, in IU-1».
+
+#### A23. From O1743: NEW ROW
+
+- OWNER: screens_app_builder
+- WHAT: The app's half of a still that differs by a scroll or a focus alone: «whether a screen opened at a fixed moment takes a list's place and the focus from the file»; today «NOT DONE: openScreen reads none».
+- FILE AND LINE: UNKNOWN; the wait names only the capture's test, `tests/capture/walk-holds.test.ts`.
+- WAITS ON: nothing; it was asked of him direct, and first comes his word whether it is to be so.
+- ROWS THAT WAIT ON IT: O1743
+- HELD ALREADY: none seen. O2474 «is another row» by floor reader 8.
+
+#### A24. From O1835: NEW ROW
+
+- OWNER: marks_painter by the wait; UNKNOWN by the reading («whose brush, the lot does not say: UNKNOWN»).
+- WHAT: The painting of Crossed Graft's seam: «the painting of the seam, asked of him direct by the scene's builder». After it one line more is the scene's builder's own: «a test of the item's place in the list».
+- FILE AND LINE: UNKNOWN; the wait names none.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O1835
+- HELD ALREADY: none seen.
+
+#### A25. From O2492: NEW ROW
+
+- OWNER: kit_builder
+- WHAT: The packing of a picture in strips: «left: the kit builder's packing of a picture in strips, which no row of his holds (a row of its own, or this row moved to him: the keeper's)».
+- FILE AND LINE: UNKNOWN; the wait names only the three tests that stand.
+- WAITS ON: nothing; after it «the lead's look at the long runs of panel.frame».
+- ROWS THAT WAIT ON IT: O2492
+- HELD ALREADY: none: the reading itself says so.
+
+#### A26. From O2617: NEW ROW
+
+- OWNER: scaffold_builder
+- WHAT: The road cure of the core's half, so that the returning Title offers Resume: «the road cure of the core's half (`tests/app/title-resume-road.test.ts`, 2 failed of 3 by design at b965de97 on `agent/floor_reader_7-rows`)».
+- FILE AND LINE: `tests/app/title-resume-road.test.ts` (the wait: the red that the cure turns; no line).
+- WAITS ON: another owner: floor reader 7 first: «next: floor reader 7 (the two foreign reds, or another sha), then the scaffold's builder».
+- ROWS THAT WAIT ON IT: O2617
+- HELD ALREADY: none seen. Nearest: O156 (scaffold_builder, on another owner), the screens and banners of saving: another matter.
+- NOTE: a returning player meets it at the Title: «moment returning_main, MAIN MENU alone».
+
+#### A27. From O2733, O1535: HOLD
+
+- OWNER: sheets_builder
+- WHAT: His pack of Land 1 with the bodies' builder's layers in it: «left: the sheets' builder's pack of Land 1, then the bodies' builder's record anew, at which that line leaves the file» [O2733].
+- FILE AND LINE: UNKNOWN for the pack. What follows it is named: `tests/world/bodies/baked.test.ts` l.174.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O2733, O1535
+- HELD ALREADY: UNKNOWN. Three open rows of the sheets' builder are of the pack of Land 1: O1602 (on another owner), O2892 and O3088 (on the lead); whether one holds this cut their first words do not say.
+- NOTE: HOLD: O1535 leaves open «whether the sheets' builder's pack of the sixth holds his layers» [O1535]. If it does, no row is owed, only the run.
+
+#### A28. From O2932: HOLD
+
+- OWNER: screens_app_builder
+- WHAT: The line that lays the level's light in the game: «his line that lays the level's light in the game».
+- FILE AND LINE: `src/world/light` (the wait: the light's own folder; the file of the app's line is not named).
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O2932
+- HELD ALREADY: none seen. Nearest: O2858 (floors_builder, on nothing), the light and the grade, piece P6: the light itself, not the app's line.
+- NOTE: HOLD: «whether the app's builder's line lays it in the game: NOT READ.» A read of the app's files on main comes before a row.
+
+#### A29a. From O2951: NEW ROW
+
+- OWNER: weapons_builder
+- WHAT: A shape in the rules' list for a falcon that circles: «the Falcons' circling birds (the weapons' builder: the rules' list of shapes)».
+- FILE AND LINE: UNKNOWN in the wait. The reading names the painter's line that says it is not laid, src/world/effects/falcons.ts l.27.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O2951
+- HELD ALREADY: none seen. O2326 (effects_painter) is a finding on a taken sha of the Storm Falcons' edge: another matter.
+
+#### A29b. From O2951: HOLD
+
+- OWNER: scene_builder
+- WHAT: Two seams for the Unbroken Charge's shield: «the Unbroken Charge's shield ready and its flash on a block (the scene's builder: two seams)».
+- FILE AND LINE: UNKNOWN in the wait. The reading names the painter's line, unbroken.ts l.19.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O2951
+- HELD ALREADY: none seen.
+- NOTE: HOLD: on the tree I hold both seams read BUILT (see MY OWN TREE below): then no row is owed, only the scene's builder's one word and the painter's own picture.
+
+#### A29c. From O2951: NEW ROW
+
+- OWNER: contract_builder, then scene_builder
+- WHAT: A word on the shot's item, so that an enemy's shot that is no quarrel is not drawn as one: «every enemy's shot that is no quarrel, drawn as another thing (the contract's builder: a word on the shot's item; then the scene's builder)».
+- FILE AND LINE: UNKNOWN; the wait names none.
+- WAITS ON: nothing
+- ROWS THAT WAIT ON IT: O2951
+- HELD ALREADY: none seen.
+
+### (b) THE 14 WORDS OWED, A LINE EACH
+
+Each line: the row; who owes the word; to whom; the question; then the row's own words. "To whom" is the row's owner by the index of rev 307.
+
+- O244. FROM floors_builder (the row says «the floors' painter»; that this is his seat is my reading). TO scene_builder, the row's owner. Are the decals you draw (src/world/floors/look.ts l.1, l.31) the decals of rule 5 of addendum 009, yes or no? «Nothing to build unless he says yes»
+- O325. FROM bodies_builder. TO enemies_builder, the row's owner. The painted elite is on main: which is its weapon hand, by a look at the picture? «left: the bodies builder's word of the hand, a look» NOTE: the pick reads `pickWord('elite_boar_raider_weapon_hand')` until then.
+- O629. FROM screens_helper_3. TO screens_app_builder, the row's owner. Is the still of level_up against the record made, and where, in one line? «next: screens_helper_3: one line» NOTE: by the other reader a look does as well: «CLOSE NO: a look (level_up's still against the record).».
+- O1137. FROM boss_builder. TO boss_roles_builder, the row's owner. Do the Breaker's five reads of solidsOf count a map's wall where a prop was meant, yes or no? «boss_builder: his one word on the reads of the Breaker's files» NOTE: «asked of the bosses' builder by fr10 at 1:29 PM, no answer on the row»; a word of his of 1:30 PM may stand in the cut middle of what I hold: UNKNOWN.
+- O1535. FROM sheets_builder. TO bodies_builder, the row's owner. Does your pack of the sixth, fe0f9c32, hold the elite Crossbowman's layers, yes or no? «whether the sheets' builder's pack of the sixth holds his layers (fe0f9c32 is the one pack of the sixth)» NOTE: the run of keys, held and passed on a seat with the pictures is left beside it.
+- O2096. FROM boss_builder. TO contract_builder, the row's owner. Is the other way, your file, taken, or does the stub's way stand, in one word? «LEFT: the boss builder's one word» NOTE: the holding file «stands at floor reader 10's fe6199f8, not on main».
+- O2104. FROM marks_painter. TO scene_builder, the row's owner; the keeper reads it. Your three steps again, as a line run on main: does no status row stand over a body while the revive prompt is up? «his three steps again on a throwaway union, a report only» NOTE: the readers differ; the keeper's word stands: «it does not close; stays IN PART».
+- O2113. FROM marks_painter. TO the lead (the row names no owner; the question is the lead's). Does a hit on the knight lie in the pulse before step 6219 of your second ride, yes or no, in one line? «OWNER: marks_painter for the ONE LINE the lead asks (that a hit lies in the pulse before step 6219 of his own ride)» NOTE: the flash itself is knight_painter's, built and ruled.
+- O2370. FROM marks_painter, or scene_builder for him: UNKNOWN which. TO scene_builder, the row's owner; the keeper reads it. What of the marks' painter's does `scene_stand_in:level.enemy.health` wait on before it moves to `fallback`? «left: level.enemy.health; what of the marks' painter's it waits on, no line says: UNKNOWN» NOTE: e05e9f05 was not in the reader's store.
+- O2554. FROM screens_app_builder. TO weapons_helper (this seat, the row's owner), then the lead. Does the cure of R48 (c) move the rows' box, yes or no? «LEFT: the app's word, then the lead» NOTE: he holds it: «HELD: screens_app_builder.md l.380».
+- O2876. FROM weapons_builder by the row and one reader; scene_builder by floor reader 4: UNKNOWN which. TO effects_painter, the row's owner. Is the while a Rune Stone stands under the horse before it flies the rules' or one tick of the scene's, and is it kept? «left: the scene's builder's word (the standing is one tick of the scene's), not the weapons' builder's» NOTE: the other reader: «left: the weapons' builder's word on where the stone comes from».
+- O2878. FROM scene_builder. TO effects_painter, the row's owner. Thunder Bell: is the blood's place over the bolt as meant, in one line? «left: the blood's place, not read by the scene's builder: the scene's builder's one line» NOTE: his word on the bolt and the figure is in (2:20 PM).
+- O3102. FROM screens_app_builder. TO sheets_builder, the row's owner. Your yes to a switch of the played check at the door in `src/app/game.ts`? «next: the app's builder's yes, the door being in src/app/game.ts» NOTE: the sixth has landed; after the yes the switch is the sheets' builder's.
+- O3202. FROM pipeline_builder. TO rider_field_builder, the row's owner. Does `tests/sim/field/settle-held.test.ts` l.250 stand on the stored row, or does the game do a thing a player meets at 0.67? «from rev 306, by the data's builder's mail of 5:54 PM MT, Dec 11: a second reading by the data's builder laid on the row» NOTE: his reading is laid and stands in the cut of what I hold: read whole it may be the answer; then no word is owed.
+
+### (c) O121 BESIDE O1525, ON THE STANDARD'S BAR
+
+The rows as the index holds them: O121, J2 boss_roles_builder, on another owner; O1525, F scene_builder, on another owner; O1428 and O1473, both Q marks_painter, on another owner. All four OPEN.
+
+- O121, the row says the bar is not there. Floor reader 8, 8:37 AM MT, Dec 11: «its BAR NONE: src/scenes/level/kinds.ts l.1142 FORMS_WITH_HEALTH holds no `part`, and no line of src/scenes, src/world or their tests names a bar of the standard» [O121]; the plan asks for «its own small bar under the skull» [O121]. Floor reader 4, 6:54 PM MT, Dec 11, lot HX: «the standard's bar does not» [O121], and «left: the bar of the standard, scene_builder's, then the giants' painter's, red first; no red stands for it» [O121].
+- O1525, the row says the scene's half of it is built. The scene's builder, 8:37 PM MT, Dec 11, against main c8fa7029: «the fifth, the standard's health item, is built and UNDER MAIN (704740de and e235dfe7, by git merge-base --is-ancestor); tests/scenes/level/standard-bar.test.ts alone, on my head ebefb26a over c8fa7029, 4 of 4. Nothing of it is left in my hands.» [O1525]
+- WHERE THEY PART, three things. (i) The hour: the scene's builder's word is the latest of the three (8:37 PM after 6:54 PM and 8:37 AM), and names two shas where the readers name none for the bar. (ii) The place looked at: both readers of O121 read the list of enemy forms, kinds.ts l.1142; the row O1525 speaks of «prop's id where the rules give the standard a health» [O1525], and a standard is a prop, so a health item of the standard need not stand in that list at all. (iii) The thing meant: the scene's builder speaks of a health ITEM the scene lays; O121 and O1473 speak of the BAR that is drawn, «the bar is drawn by nothing» [O1473]. Both can be true at once: the item laid, and no painter drawing it.
+- THE COUNT DIFFERS TOO: O1525 calls it «the fifth» [O1525], O1428 «the standard's health item (the sixth ask)» [O1428], O1473 «one thing with O1428 and the fifth of O1525» [O1473]. One thing under two numbers, by O1473's own word.
+- WHAT ONE LOOK WOULD SETTLE, on the main of the hour, by a seat that holds it: (1) are 704740de and e235dfe7 under it (two lines of git merge-base --is-ancestor); (2) is tests/scenes/level/standard-bar.test.ts a file of it, and does it pass alone; the scene's builder ran it on his head ebefb26a, he does not say it is a file of main; (3) does a line of src/world draw a bar for the item the scene lays.
+- THEN: (1) and (2) yes: the scene's half of O121 is met, the fifth of O1525 with it, and O1428 and O1473 go to nothing on the painter's own bar; what is left of O121 is the picture alone, the giants' painter's by O121 and the marks' painter's by O1473: WHOSE, UNKNOWN, a word of the two. (3) yes as well: the three rows O121, O1428, O1473 are met in the bar together. (1) or (2) no: O121 stands as it reads, on scene_builder, and O1525's line is STATED on a head that is not main. In no case is a new row owed: O1428 and O1473 hold the bar already.
+- ON MY OWN TREE (see below; older than the readers' main, so absence proves nothing): kinds.ts l.1142 reads as floor reader 8 has it, and tests/scenes/level/standard-bar.test.ts is no file of it. It does not settle the look.
+
+### MY OWN TREE (MEASURED, reads alone)
+
+The tree: my head 02744a34 over main 567ee9a4. It is OLDER than the readers' main: c8fa7029, e6621f0f, 704740de, e235dfe7 and ebefb26a are not in my store. So a thing absent here proves nothing; a thing present here is worth a line. Commands: `rg -n` and `ls` in the checked-out tree; no test run, no git.
+
+- For A29b (O2951, the Charge's shield): `rg -n "CHARGE_SHIELD_SHAPE\s*=|CHARGE_ARMED\s*=|CHARGE_BLOCK\s*=|export function isChargeShield" src/scenes/level/kinds.ts` gives l.1383, l.1384, l.1385 and l.1410; `rg -c "CHARGE_ARMED|CHARGE_BLOCK|isChargeShield" src/scenes/level/model.ts` gives 9; `ls tests/scenes/level/charge-seams.test.ts` finds the file. The painter's comment in src/world/effects/unbroken.ts (l.19 to l.21) still says the shield "is NOT here" and that his sheet's painter "stays under dev/ (dev/unbroken.ts) until the seams stand". So the scene's two seams read BUILT here, and what is left reads as the effects' painter's own picture. The test was not run by me.
+- For A29a (O2951, the Falcons' birds): src/world/effects/falcons.ts l.27 to l.28 reads as the row has it ("The rules list no shape for a falcon that is not in a dive"); src/sim/weapons/storm_falcons.ts l.92 holds a function `perch` under a PICK (l.88). No shape for a circling bird found: still owed, as far as this tree shows.
+- For A29c (O2951, the shot): `rg -n quarrel src/sim/contract/types.ts` gives 0 lines here. Proves nothing of main.
+- For (c): `rg -n FORMS_WITH_HEALTH src/scenes/level/kinds.ts` gives l.1142, `['elite', 'namedElite', 'giant', 'boss']`; l.1876 `PROP_LOOKS = ['standard', 'food']`; `ls tests/scenes/level/standard-bar.test.ts`: no such file; `ls src/world/light`: no such folder (so A28 cannot be read here either).
+
 ## LOT QH, ONE FILE, THREE PARTS, to the keeper (clock read 12:21 AM MT, Dec 12): the owners' lines of the 58, the 53 waits with no row behind them, the 21 rows of LOT QG2 on the phase
 
 HOW READ. From my three LOT PJ files and the attached LOT-QG2-rows.txt (md5 5cfad75a) alone. No fetch, nothing built, nothing run, no row closed, no row moved. Every figure of a row below (a sha, a row id, a line number, a path in ticks, a count) was checked by script to stand in that row's own words as the lot gave them; every text in « » was checked by script to stand letter for letter in its row. The counts are by script. All of it is STATED: read, not run.
