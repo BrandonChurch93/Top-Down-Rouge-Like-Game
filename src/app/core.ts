@@ -77,6 +77,7 @@ import { screens as ENDING_SCREENS } from '../ui/binders/campaign_ending';
 import { OPENS } from '../ui/binders/g2/deeds';
 import { knownIds, landCode } from './save/index';
 import type { RunRead, Saves } from './save/index';
+import { SEEN_NEW } from '../ui/binders/store';
 import { savedStore } from './saved-store';
 import { doorsEarned } from './earned-doors';
 import type { Stages } from './earned-doors';
@@ -1699,6 +1700,17 @@ export function createCore(options: CoreOptions): Core {
       // ride goes from the store, and nothing is paid. A page that reads only discards nothing (l.129, H6).
       if (saves === null || readsOnly() || !saves.hasRun() || (ours && sim !== null)) return false;
       void saves.discardRun();
+      return true;
+    }
+    if (deed.type === SEEN_NEW) {
+      // A new thing tapped on its tile is seen (LEAD-RULINGS.md LR430 (1) as LR511 (17)(ae) amends it: "a focus
+      // or a tap on it counts as that"; src/ui/binders/store.ts, `SEEN_NEW`; the keeper's row O3063): its id
+      // leaves the account's list of the new at once (src/app/save/account.ts, `fresh`: "who shows a thing takes
+      // its id out"). The tile is picked where nothing is written too: a page that reads only writes nothing
+      // (exact-rules l.129, H6).
+      const thing = String(deed.thing);
+      if (saves === null) kept = { ...kept, fresh: (kept.fresh ?? []).filter((id) => id !== thing) };
+      else if (!readsOnly()) void saves.changeAccount((draft) => { draft.fresh = draft.fresh.filter((id) => id !== thing); });
       return true;
     }
     if (deed.type === BIND_KEY) {
