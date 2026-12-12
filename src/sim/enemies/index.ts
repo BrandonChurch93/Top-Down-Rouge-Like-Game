@@ -9,7 +9,7 @@
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
 import { GATE_PASSER, addEnemy, addHazard, crossingAt, enemyById, firstHit, fliersSolids, hitGuarded, hitKindTold, hudOverGround, insideBounds, lessonOf, moveRound, noteDeparture, pausedAt, promisedBodies, ringGapAt, sentTo, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
-import type { AnyShape, BoxShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Solid, SolidHit, SpawnRequest, State, ToldBlow, Vec } from '../contract/index';
+import type { AnyShape, BoxShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Solid, SpawnRequest, State, ToldBlow, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
 import { burrower, underground } from './burrower';
@@ -31,6 +31,7 @@ import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesCalled, rulesDi
 import { SHOVE_CARD, SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, shoveCap, startGapS, warningBudget } from './plan';
 import { escapes, escaping, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
+import { feel, stepRound } from './near';
 import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
 import type { Pack } from './pack';
 import { keptOut, onPost, outward, postOf, roundShare, wayPast } from './post';
@@ -1119,15 +1120,9 @@ function wayRound(solids: readonly Solid[], e: Enemy, ai: Ai, to: Vec, ux: numbe
   if (met === null) {
     const ahead = Math.min(planNumber('feeler_ahead_L'), d);
     const rays = planNumber('feeler_rays');
-    // The side +1 of the straight way is (-uy, ux); the rays stand from the body's one side to the other.
-    let near: SolidHit | null = null;
-    for (let i = 0; i < rays; i++) {
-      const off = rays > 1 ? e.radius * ((2 * i) / (rays - 1) - 1) : 0;
-      const x0 = e.pos.x - uy * off;
-      const y0 = e.pos.y + ux * off;
-      const hit = firstHit(solids, x0, y0, x0 + ux * ahead, y0 + uy * ahead);
-      if (hit !== null && (near === null || hit.t < near.t)) near = hit;
-    }
+    // The rays stand from the body's one side to the other (./near.ts, feel: the helper is asked of no solid
+    // the body is far from, row O706, and of the others as before).
+    const near = feel(solids, e.pos.x, e.pos.y, e.radius, ux, uy, ahead, rays);
     if (near === null || goalIn(solids, near.solid, to, e.radius)) return { x: ux, y: uy };
     met = near.solid;
     // Which side of the straight way the solid's middle lies on: over 0 the side +1.
@@ -1619,7 +1614,7 @@ function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
     const ux = way.x;
     const uy = way.y;
     const was = e.pos;
-    const laid = moveRound(solids, was.x, was.y, e.radius, ux * stepLen, uy * stepLen);
+    const laid = stepRound(solids, was.x, was.y, e.radius, ux * stepLen, uy * stepLen);
     // The room of the crowd (./pack.ts): the stride as it was laid where it comes under no body's distance,
     // else turned along the body ahead, or not taken where the turn has no room.
     const held = pack ? packStep(pack, was, laid, solids, ux === straight.x && uy === straight.y ? to : null, way) : laid;
@@ -2631,7 +2626,7 @@ export const enemies: EnemiesModule = {
       for (const e of mine) {
         const def = bodyDef(ctx.data, e.body, e.form);
         const solids = solidsFor(state, ctx, e, def);
-        if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
+        if (solids.length > 0) e.pos = stepRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
         plainZeros(e);
         const hand = handOf(e);
         const ai = aiOf(e);
