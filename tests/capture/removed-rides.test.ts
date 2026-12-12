@@ -8,15 +8,22 @@
 //
 // It reads the text files git holds (from the disk, or from git's own store for a file a narrowed tree does
 // not lay, fetching nothing) and the list. It reads no stored ride and writes nothing.
+// It loads the setup by its own line, as every file of this folder that names a command of the capture
+// (tests/capture/data-on-disk.test.ts): where the data on disk is turned it says NOT JUDGED, though no name
+// hangs on the data (PICK: the folder's rule kept whole; to undo, the list's two cases in a file that names
+// no command).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { RIDE_FOLDERS } from '../../tools/lib/judged-data.mjs';
 import { LIST_WORDS, NAMES_LIST, NAMES_WRITE, NOT_WALKED, TEXT_ENDINGS, isWalked, kindOfFile, listFaults, listOf, namesOf, namesWords, removedNames, rideNamesIn, storedNow } from '../../tools/lib/judged-names.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 /** The whole tree is walked and git asked twice: seconds on a quiet machine, held far under this beside others. */
 const TREE_TIME_LIMIT_MS = 120_000;
+// Every case and hook of this file stands on it, never on the runner's own limit (tests/capture/time-limits.test.ts).
+vi.setConfig({ testTimeout: TREE_TIME_LIMIT_MS, hookTimeout: TREE_TIME_LIMIT_MS });
 
 type Row = { file: string; kind: string; rides: string[] };
 type FileOf = { path: string; id: string | null };
