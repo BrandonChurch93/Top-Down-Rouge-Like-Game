@@ -15,6 +15,164 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 154: a made case of its own for the Jarl's splinter cut short, for the ninth; the 41 steps of l.637 read: a Caller with a wall at her back stands (Dec 12, 2026, 4:49 AM MT, clock read)
+
+THE LEAD'S el56 (4:04 AM MT): "FOR THE NINTH: a made case of its own for the short clause, a splinter cut
+short laid by the test itself, the failing test first, so that the clause does not rest on a ride that may
+turn. ... The 41 steps of l.637 stay UNKNOWN until you read them." Both are done here, tests alone; no line
+of src moved, no value of the game typed, no pick in src.
+
+THE MADE CASE. Head: agent/elites-o3320 bb459ffc0c5c6837c7f045b491c4128be033de2a (tree 62e5f98c; one commit
+over 4fae53db, the mend the lead took for the eighth; one file, tests/lands/la5/elite-cards.test.ts, +161
+and -19, blob 13ade0ae, 1,020 lines), pushed 4:35 AM MT on the sandbox prober's line and read back. The file
+is the lords' builder's; his yes of 4:17 AM MT: "one commit over 4fae53db in
+tests/lands/la5/elite-cards.test.ts alone, the clause drawn into a function both call, the made case at the
+foot on your bed; no expect of another clause moved."
+- The clause of a splinter's length is drawn into `splinterLength`, and the watch's reading of a mark into
+  `markOf` and `lineRead`; the rides' test calls the clause as before.
+- At the file's foot, on my bed (one placed Jarl, the real hand of the elites, the window itself by name):
+  his Cleave once on a floor with no wall, where every splinter is whole, and once beside a straight wall
+  the test lays along his bearing through the middle of the first splinter to one side, made of what the
+  Cleave itself laid (no size typed). Each splinter that turns to the wall is laid short; its length is
+  equal to the test's own sum (a disk on a straight line to a straight wall, not asked of the contract's
+  `firstHit`, which the game and the watch both read); the clause calls it short and the others whole; one
+  short and one whole at least. Then the clause is asked to refuse six drawn splinters, each by its own
+  words: a short one on a floor with no wall, one a radius short of the wall, one a radius past it, the cut
+  one drawn whole through the wall, a whole one with a wall on its end, a whole one with a wall beside its
+  middle in its disk's way. Plain and veteran trim: 4 tests; a limit of its own by name.
+
+MEASURED in the second tree (narrow lines), each ride alone, niced, with --fsModuleCache=false: THE WHOLE
+FILE on the committed bytes, 4:30:56 AM to 4:34:13 AM: 1 file, 60 passed, 0 failed, 0 skipped, exit 0 (the
+56 of 4fae53db and the 4 new). The made case alone by -t on the committed bytes, 4:27:32 AM to 4:27:39 AM: 4
+passed, 56 skipped. The made case was ridden by -t 25 times in all of the prober's 30 (the first at 4:17:49
+AM, green at once; 20 of the 25 were proof rides).
+
+ONE COMMENT LINE moved after the first whole ride: that ride, 4:22:55 AM to 4:26:17 AM, 60 passed, was on
+blob fc6e5b28; then l.388, in the doc of `splinterLength`, was changed (a quote "2.3 L" that is not the
+plan's words, which are "2.30 L"; now the data's name `splinter_L`): diff of the two, that one line. I named
+it to the prober and rode the whole file again on the final bytes before the commit (the figures above).
+
+PROOF RIDES WITH A CHANGE BY HAND, the made case by -t, one path at a time, each put back (play.ts by git
+restore --source=HEAD, the test file by its kept copy; hashes equal and status of 2 lines before the next),
+on blob fc6e5b28, one comment line before the committed bytes: 10 of 10 red, each for its own words.
+- P1, the made case on the clause as the cut had it (every splinter splinter_L long) (the test file),
+  4:21:26 AM to 4:21:33 AM: 4 failed, 0 passed: "expected 0.836... to be close to 2.3, received difference
+  is 1.463..., but expected 5e-7".
+- P2, play.ts `shaped` never cuts a shot (src/sim/enemies/elites/play.ts), 4:21:33 AM to 4:21:39 AM: 4
+  failed, 0 passed: "how far a splinter's disk goes before it first meets a wall: expected 0.836... to be
+  greater than or equal to 2.299..." and "a splinter laid short at the wall: expected undefined to be
+  defined".
+- P3, play.ts `wallsOf` hands a shot no wall (src/sim/enemies/elites/play.ts), 4:21:40 AM to 4:21:46 AM: 4
+  failed, 0 passed: "how far a splinter's disk goes before it first meets a wall: expected 0.836... to be
+  greater than or equal to 2.299..." and "a splinter laid short at the wall: expected undefined to be
+  defined".
+- P4, play.ts `shaped` cuts a shot by its middle line (no radius handed in)
+  (src/sim/enemies/elites/play.ts), 4:21:47 AM to 4:21:53 AM: 4 failed, 0 passed: "the gap between a wall
+  and the end's disk of a splinter 0.993... L long: expected 0.090... to be less than or equal to 0.000001".
+- P5, play.ts `shaped` lays every shot its radius short of where it is open to
+  (src/sim/enemies/elites/play.ts), 4:21:53 AM to 4:22:00 AM: 4 failed, 0 passed: "the gap between a wall
+  and the end's disk of a splinter 2.21 L long: expected Infinity to be less than or equal to 0.000001" and
+  "the gap between a wall and the end's disk of a splinter 2.21 L long: expected 0.453... to be less than or
+  equal to 0.000001".
+- P6, the clause without its short arm (a short splinter asked nothing of the wall) (the test file), 4:22:09
+  AM to 4:22:16 AM: 2 failed, 2 passed: "expected [Function] to throw an error".
+- P7, the clause without "its end does not lie in a wall" (the test file), 4:22:16 AM to 4:22:22 AM: 2
+  failed, 2 passed: "expected [Function] to throw error including 'the gap between a wall and the disk a…'
+  but got 'how far a splinter\'s disk goes befor…'".
+- P8, the clause without "no wall before its end" (the test file), 4:22:23 AM to 4:22:29 AM: 2 failed, 2
+  passed: "expected [Function] to throw an error".
+- P9, the watch reads the gap of the end's middle, not of its disk (the test file), 4:22:29 AM to 4:22:36
+  AM: 4 failed, 0 passed: "the gap between a wall and the end's disk of a splinter 0.836... L long: expected
+  0.089... to be less than or equal to 0.000001".
+- P10, the watch reads where the middle line first meets a wall, not the disk (the test file), 4:22:36 AM to
+  4:22:42 AM: 2 failed, 2 passed: "expected [Function] to throw an error".
+
+A FIRST ROUND of the same proofs, 4:18:49 AM to 4:20:39 AM, on the foot as first typed (five drawn
+splinters): P1 to P9 red, and P10 GREEN, 4 passed: the made case did not catch a watch that reads where the
+splinter's middle line first meets a wall and not its disk. So the sixth drawn splinter was added (a wall
+beside its middle, half its radius clear of its middle line), and P10 is red above. In that round P5's tag
+said "a cut shot"; the change shortens every shot, and the tag was mended before the second round.
+
+"THE FAILING TEST FIRST": the made case is green at once, since src is right and the clause was mended in
+4fae53db; so there is no red commit. Its red is P1, the made case on the clause as the cut had it. Named so
+to the lead in el129, with my pick that the one green commit stands.
+
+NOT RUN on that head: tsc, skips --check, the carry tests, the whole npm test, the build (the second tree's
+lines are narrow: VOID if run there). No it.fails; no row of tests/tools/skips.list.ts moved.
+
+THE 41 STEPS OF l.637 (the cut's blob 0777bf3f; l.681 on bb459ffc): "steps inside the retreat that did not
+back off".
+
+STATED by the rider and field builder (4:19 AM MT): red on his stack over main c8fa7029 (ceeddcae, which I
+do not hold), LA5.6, the stored view; green with main's field; red again with his O1949 in, on
+79e7758982933a4f6d44a47fd44987df8a0bfe1f (agent/field-food-joined); green twice on the cut.
+
+MEASURED by reads on my seat: 79e77589 is an ancestor of the cut 13e37adf, of the riders' head 5403845b and
+of 4fae53db (1,356 commits under it); its la5 file is the cut's blob. In the second tree's lines it lacked
+34 ids; the file's own graph there is 312 files.
+
+THE ROAD, each step on the prober's line: one fetch of the 34 ids by --stdin (4:36:07 AM to 4:36:09 AM, exit
+0, not killed; one pack of 1,015,957 bytes; free 5,572 MB before; lacking 0 after); the second tree laid at
+79e77589 detached (graph files not laid: none); a probe copy of the cut's blob, 15 lines of prints, in no
+commit, its first print naming the head and the blob and calling no fault; ONE ride alone, niced,
+--fsModuleCache=false, -t "the Caller, her band", 4:38:20 AM to 4:41:31 AM: 1 failed, 1 passed, 54 skipped:
+"steps inside the retreat that did not back off: expected 41 to be +0". His red, MEASURED on my seat. The
+probe out by its whole path; the tree home at bb459ffc, status "?? node_modules" alone.
+
+WHAT THEY ARE (parsed from the probe's file, 43 prints, 41 of them the clause's own): one Caller, body 743,
+on LA5.6, ticks 21818 to 21851 and 21869 to 21875, on ONE spot (-17.57, -10.4745), moved 0 and toward 0 on
+each; a ground solid at gap -2.8e-16 of her body (which solid, and on which side of her, the probe did not
+print: that it is at her back is read from her standing where her step away is asked, STATED; her x is her
+radius from -18); the rider 1.29 to 1.94 L from her, 1.08 to 1.91 L from her along x and from 0.09 L under
+to 1.29 L over her along y; in view, in no grace, not rooted, not frozen, not pressed, not crowded (the
+nearest body 1.39 L off), in no card, her hand saying "back"; slowed on 17 of them. She backs off into a
+wall and stands.
+
+WHY: the hand steps her "directly away" (src/sim/enemies/elites/play.ts, `keepBand`) by the module's step,
+which goes the share of the way that is clear, "with no slide" (src/sim/enemies/index.ts, `host.way` and
+`host.step`; src/sim/enemies/clip.ts). MEASURED by compare: `keepBand`, `host.way` with `host.step`, and
+clip.ts are the same text at 79e77589, the cut 13e37adf, 5403845b, bb459ffc and the sweep's head 84a67d81.
+So nothing between c8fa7029 and the cut cured it. That the cut's ride does not walk her to a wall is STATED
+(0 such steps in my probes of the cut and of 5403845b, ELITES 152 and 153); why O1949 turns the ride so is
+UNKNOWN to me, not probed.
+
+A SCRATCH PROBE on the present src (84a67d81, the first tree; tests/sim/enemies/elites/zz-l637-made.test.ts,
+in no commit, out by its whole path, status 0; kept copy /tmp/m3/l637/made.ts), the Caller in the real
+enemies module, 2 rides of the prober's 10, alone and niced. Ride 1 (4:44:14 AM to 4:44:19 AM) is VOID as a
+reading: she was in a card on every step, my probe's fault. Ride 2 (4:44:28 AM to 4:44:31 AM, the card
+played out first), in no card, her hand saying "back", the rider at half her retreat distance, 60 ticks
+each: no wall, she steps away on 60; a wall at her back, the rider straight before her, she stands on 59
+(one step of 4e-16 L); a wall at her back, the rider 0.5 L off that line, she stands on 59; no wall, the
+rider 0.5 L off, she steps away on 60. These are a probe's figures: STATED until a test holds them.
+
+HELD ALREADY on my bed's stand-in host: tests/sim/enemies/elites/bands.test.ts l.106, "a solid behind him
+stops the step (the host's rule)", for each of the five who hold a band.
+
+MY READING: l.637 is a second clause that rests on a ride that may turn: it goes red on any ride that walks
+her to a wall. By the plan's words it is no fault of the game (ENEMIES-elites.md l.331, "retreats at Slow if
+rider closes inside 2.00 L", names no wall). To the lead as el130, two questions with my picks: (1) she
+stands at a wall, as built (a rider who pins her there is inside the least range of her Fan, l.338, and has
+her harmless but for her Summon): a slide would be a mover in src on the lead's line; (2) for the ninth,
+tests alone: the la5 clause leaves out the steps with a ground solid at her back at gap 0 (the lords'
+builder's file, his yes asked), and a made case in my folder in the real module. NOT BEGUN: the prober's
+word and mine, a cure is the lead's line.
+
+BREACHES OF MY OWN RULES in this stretch. (1) The stamp: el129 and the three one-line mails after the push
+(the lords' builder, the landing builder, the keeper) say "4:36 AM MT" and no clock was read for them; the
+reads on either side are 4:35:38 AM (after the push) and 4:36:07 AM (the fetch's start). (2) In the stretch
+of ELITES 153 (my notes do not hold the minute; that record does not name it) a mail was addressed to a seat
+that does not exist ("/root/lead"): refused, nothing delivered; the lead is "/root". (3) In my line to the
+prober of 4:42:44 AM MT I wrote the rider "straight before her", which he sent on to the lead; the probe's
+file has him up to 1.29 L off that line along y; mended to the prober in my next mail; el130 says "on her
+open side". (4) My mails say the solid is "at her back": the probe did not print where the solid stands (see
+above).
+
+MAILS: the sandbox prober (each ride, commit, push, fetch, lay and probe, before and after); the lead, el129
+(the made case's head) and el130 (the 41 steps, two questions); the lords' builder (the ask, his yes, the
+sha and counts, the reading of l.637); the rider and field builder (the ask, the reading); the landing
+builder and the keeper, one line each (the new head of row O3320). Every git of this stretch under
+GIT_NO_LAZY_FETCH=1; nothing removed but the two probe files, each by its whole path. Free disk 5,597 MB.
+
 ## ELITES 153: the seventy-second sweep, nine of 56 stand, each ruled: one held, eight change nothing in a run; the la5 elite cards on the riders' head; the lead's word for the ninth (Dec 12, 2026, 4:12 AM MT, clock read)
 
 THE SEVENTY-SECOND SWEEP. Head: agent/elites-sweep 84a67d8102354ea36ff8b5825718235a642b08e0 (tree 7b50d540;
