@@ -1,101 +1,97 @@
 {
- "tree": "46f9412a86ebdf711d861f8489fa269e2a1faf09, no uncommitted file of src/ or assets-src/",
+ "tree": "6fdf1393e09f51539625adac9f053e461a51b9d6, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "page": "Vite's dev server, not the built site",
- "kept": [
-  "out/work/bodies/thin-src",
-  "out/work/bodies/pack",
-  "out/work/bodies/pack-thin"
- ],
- "ride": "judged/la1-5-none-seed-20261202-phone-upright.json",
+ "kept": [],
+ "ride": "judged/la1-5-none-seed-20261203-phone-upright.json",
  "window": "phoneUpright",
  "width": 1179,
  "height": 2556,
- "pxPerL": 106.7419,
- "steps": 17984,
+ "pxPerL": 96.4417,
+ "steps": 21867,
  "found": {
   "from": 0,
-  "to": 17984,
-  "step": 11923,
-  "inView": 73
+  "to": 21867,
+  "step": 17272,
+  "inView": 77
  },
  "edge": {
   "darkL": 0.0207,
   "insideL": 0.0104,
   "darkRgb": "#141516",
-  "darkPx": 2.21,
-  "insidePx": 1.11
+  "darkPx": 1.996,
+  "insidePx": 1.003
  },
  "thin": {
-  "parts": 41,
-  "files": 1369,
-  "coverageKept": 0.5005,
+  "parts": 51,
+  "files": 1679,
+  "coverageKept": 0.4997,
   "script": "assets-src/body-common/edge-thin-trial.py",
   "sha256": "41a977fdfd3011160d22ae6287835bdebfe04de7017e76fccbc46c536f632190"
  },
  "rulesHash": {
-  "built": "ad5ecfef2bb0f27b",
-  "thin": "ad5ecfef2bb0f27b"
+  "built": "3de0adfca3a0af6a",
+  "thin": "3de0adfca3a0af6a"
  },
  "stills": {
-  "built": "0bbcc1c7f40d051fe71503377fafabcac41557e4fddaf25674b8b140c9c087bf",
-  "built-again": "0bbcc1c7f40d051fe71503377fafabcac41557e4fddaf25674b8b140c9c087bf",
-  "thin": "599ddb896748a971043380cdabc0478404e8f4b892abc3c1dba708ef00339b44"
+  "built": "d4f64e19acce766f3e975cc4b281137eb4a9b3a591633ec395a0568a43061853",
+  "built-again": "d4f64e19acce766f3e975cc4b281137eb4a9b3a591633ec395a0568a43061853",
+  "thin": "e222179e4225d71964084a368c9c8c39da1775f5ad04828378df30bbed529264"
  },
- "inView": 73,
+ "inView": 77,
  "band": {
-  "y": 538,
+  "y": 742,
   "height": 1278,
-  "bodies": 73
+  "bodies": 75
  },
  "square": {
-  "x": 481,
-  "y": 1365,
-  "side": 374,
-  "bodies": 49
+  "x": 696,
+  "y": 864,
+  "side": 338,
+  "bodies": 17
  },
  "near": 24,
  "figures": {
   "window": {
    "px": 3013524,
-   "differPx": 140399,
-   "seenPx": 33601,
+   "differPx": 152731,
+   "seenPx": 36042,
    "built": {
-    "edgeDarkPx": 230583,
-    "luminance": 0.2009
+    "edgeDarkPx": 224731,
+    "luminance": 0.2062
    },
    "thin": {
-    "edgeDarkPx": 214941,
-    "luminance": 0.202
+    "edgeDarkPx": 210176,
+    "luminance": 0.2074
    }
   },
   "band": {
    "px": 1506762,
-   "differPx": 140321,
-   "seenPx": 33565,
+   "differPx": 139743,
+   "seenPx": 34014,
    "built": {
-    "edgeDarkPx": 111134,
-    "luminance": 0.2263
+    "edgeDarkPx": 46309,
+    "luminance": 0.2648
    },
    "thin": {
-    "edgeDarkPx": 95518,
-    "luminance": 0.2284
+    "edgeDarkPx": 32818,
+    "luminance": 0.2671
    }
   },
   "square": {
-   "px": 139876,
-   "differPx": 86026,
-   "seenPx": 19290,
+   "px": 114244,
+   "differPx": 30910,
+   "seenPx": 7333,
    "built": {
-    "edgeDarkPx": 25398,
-    "luminance": 0.1462
+    "edgeDarkPx": 10032,
+    "luminance": 0.2512
    },
    "thin": {
-    "edgeDarkPx": 15544,
-    "luminance": 0.1591
+    "edgeDarkPx": 7231,
+    "luminance": 0.2561
    }
   }
  },
- "sheet": "Dusk Knight - The crowd as built beside the dark edge one step thinner, the real level at its fullest view, upright phone, main 7e5612b0 - 2400x3016.jpg"
+ "sheet": "Dusk Knight - The crowd as built beside the dark edge one step thinner, the real level at its fullest view, upright phone, main e6621f0f - 2400x2908.jpg"
 }
