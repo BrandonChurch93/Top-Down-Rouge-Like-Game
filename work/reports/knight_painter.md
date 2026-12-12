@@ -8,6 +8,36 @@
 - NOT A FAULT, RULED R51 at 4:16 PM MT: the gold ring stands where the plan puts it (GAME-PLAN-systems.md l.347), in front of the rider, not over the helm.
 - A WORKING PICK FOR HIS EYE (added Dec 9, 2026, 10:20 PM MT, kp9, row O1889): HIS FLASH AT A HIT IS LAID IN THE DATA'S `HitFlash_rgb`, the warm white of every foe's pulse (addendum 047), no longer pure white. Brandon's to refuse: one word of `src/world/rider/index.ts` (`riderPlan`, `flashRgb`) sets it back. The sheet: `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, computer and upright phone - 1910x1814.jpg`. Two sheets more (kp12, Dec 9, 2026, 11:10 PM MT): `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, iPad and sideways phone - 1910x1938.jpg` and `assets-src/rider/proof/Dusk Knight - the knight at a hit with Flashing off, the four windows, the same before and after the colour of the data - 2213x1956.jpg`. NAMED WITH THEM: with Flashing on the outline round the shape stays pale white beside the warm fill (does not match: two whites on one figure); with Flashing reduced the two trees are hard to tell apart at the game's size.
 
+## Dec 12, 2026, 1:30 AM MT (clock read in the call that wrote this): THE KEEPER'S LOT RU, (3): THE SWEEP OF MY FOLDER, BY MY PICK UNDER RULE 24
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+The tree: `agent/fx-outrider` over e7df5673616211085aa856d9fd65be47fe01162b, which is NOT main (old main c8fa7029 lies under it; main is not on this seat). By the keeper's rule every run below is STATED for this tree and closes no row. No take, no picture, no build, no ride, no fetch. Head of the code: cd8f7393159563f7bc243e2e58351f41daf5a050.
+
+WHAT THE SWEEP ASKED, and what holds it now (`tests/world/rider/pack-holds.ts`, two clauses more a part, no new test file):
+- THE SETS (`lookFaults`): the pack plays each look of a part once with the part's own sets, name for name and key for key; every set plays frames the part names; every key of a part with a look is in some set; a part laid by a rig (the knight, the Destrier) has no look in the pack. MEASURED: no fault in any of my nine parts.
+- THE PICTURES MADE FROM A KEY (`madeFaults`): under edge/, flash/, baked/ and rim/ no picture is of no key of the part. MEASURED: no fault in any of my nine parts.
+- THE READER NOT BLIND: two spoils more on a copy of the pack (the last key popped from every set of the part's looks is said once a set; a look put in is said once).
+
+MEASURED, each file alone, nice 15, nothing beside, free disk read before each, the list 459 lines md5 e1f7d046961a84902fe62bbb16b2476a:
+- `tests/world/rider/pack-knight.test.ts`: exit 0, 1 file, 18 passed, 0 failed, 0 skipped.
+- `tests/world/rider/pack-regulars.test.ts`: exit 0, 1 file, 36 passed, 0 failed, 0 skipped.
+- `tests/world/rider/pack-vane.test.ts`: exit 0, 1 file, 18 passed, 0 failed, 0 skipped.
+- `tests/world/rider/pack-fox.test.ts`: exit 0, 1 file, 9 passed, 0 failed, 0 skipped.
+- `npx tsc --noEmit` alone, on the prober's line: exit 0, no `error TS` line.
+- NOT RUN: the whole npm test, the build, any ride.
+- Green at first writing: the sweep found no fault to show red. What shows the clauses bite is the not-blind clause.
+
+A FINDING OF THE SWEEP, MEASURED by a count of the files, held by no test: the flash/ folders of my parts hold a picture a key that no frame of a part.json names and no pack holds.
+- Counted by one script over the eight flash/ folders: 265 pictures, 13,825,894 bytes together (the knight 9, the Destrier 16, the Crossbowman, the Herald and their two tougher forms 23 each, the Fox 55, Vane 93; the pikes have no flash/). Frames of a part.json that name a file under flash/: 0 in each.
+- They are not dead: the parts' derive scripts make them, and the sheets' scripts, `src/world/rider/index.ts`, `src/world/rider/dev/` and tests of `tests/world/rider/` name them.
+- The Fox's `beside/` holds 12 pictures (1,406,321 bytes) no frame names and no file under tests/, src/ or tools/ names by `beside/`; her own `cut-keys.py`, `look.json`, RECIPE.md and `proof/layers-sheet-record.json` name the folder.
+- QUESTION, MY PICK: nothing is removed. A picture that a script of the recipe makes and reads is part of the recipe; taking them out is a change of the recipe and not a sweep. I build on this pick unless the lead says no.
+
+PICKS marked in this piece: `tests/world/rider/pack-holds.ts` l.21 (`MADE`, the folders of the pictures a script makes from a key).
+
+NOT DONE: no paint under the guard; O1568 and O1570 stay red by the register until the look sample is back; the keeper's line of floor reader 2's measure of the plinth on main's built page is not yet here.
+
 ## Dec 12, 2026, 1:23 AM MT (clock read in the call that wrote this): THE KEEPER'S LOT RU, (1) AND (2): THE PLINTH'S OWED LIST WITH THE RECIPE OF HIS SECOND PAINTED SIDE, AND MY PAINTED PARTS HELD AGAINST THE PACKS
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
