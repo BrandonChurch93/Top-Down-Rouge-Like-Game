@@ -10,6 +10,7 @@ import { REDUCE_MOTION, REVIVE_FLOOR, RINGS, RINGS_PART, RINGS_PART_SETTING, RIN
 import type { RingLook } from '../../../src/world/effects/rings';
 import { HOOF_DUST_LOOK } from '../../../src/world/effects/hoof';
 import { PACK, installEffects } from '../../../src/world/effects/index';
+import { DUST_CLOUD_LOOK } from '../../../src/world/effects/cloud';
 import { SHUFFLE_DUST_LOOK } from '../../../src/world/effects/ogre';
 import { STONE_BOUNCE_LOOK } from '../../../src/world/effects/stones';
 import { RING_LOOKS as SCENE_RING_LOOKS } from '../../../src/scenes/level/kinds';
@@ -87,7 +88,9 @@ describe('the part and its pieces', () => {
     // RESTATED Dec 7, 2026 for the Badger's hoof-dust (hoof-dust.test.ts; the lead's order of 11:53 AM MT): one line more on the kind `ring`, after his kegs' lines,
     // of the look proposed to the scene, none of RING_LOOKS on either side either
     // (the two joined where main d84a114e, which holds the shuffle dust, was merged under the hoof dust: the scene builder's join, both lines kept)
-    expect(named).toEqual([...RING_LOOKS.map((l) => `${PACK}|${l}|*`), `${PACK}|${STONE_BOUNCE_LOOK}|*`, `${PACK}|${SHUFFLE_DUST_LOOK}|*`, `${PACK}|${HOOF_DUST_LOOK}|*`]);
+    // RESTATED Dec 13, 2026 for the Deathshead's dust cloud (dust-cloud.test.ts; the keeper's row O3531; the lead's sm113 of Dec 12, 2026, 11:50 PM MT): one line
+    // more on the kind `ring`, after the shuffle dust's, of the scene's look RING_DUST_CLOUD (his row O338), none of RING_LOOKS on either side either
+    expect(named).toEqual([...RING_LOOKS.map((l) => `${PACK}|${l}|*`), `${PACK}|${STONE_BOUNCE_LOOK}|*`, `${PACK}|${SHUFFLE_DUST_LOOK}|*`, `${PACK}|${DUST_CLOUD_LOOK}|*`, `${PACK}|${HOOF_DUST_LOOK}|*`]);
   });
 });
 
