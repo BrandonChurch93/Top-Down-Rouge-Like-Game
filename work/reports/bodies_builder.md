@@ -8,6 +8,37 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 12:49 AM MT, THE MARK OF ROW O1815 RESTS ON THE TRUE LINES OF THE PLAN (a mend over 1164d821, by floor reader 2's read of 12:46 AM MT; a comment and this entry alone)
+
+WHAT WAS WRONG, MINE: the mark of pick 2 in 1164d821e47e5b88f7264d1433c6be1b9f3e8656 (tests/world/bodies/tougher.test.ts
+l.13 to l.14) and the entry below (its l.25 to l.26 when written) say the plan "asks a darker form and gives no measure".
+It gives one. I named l.985, the research table, and had not read the rule over it. Floor reader 2 named the lines:
+game-plan/ENEMIES-rosters.md l.23 (DR-4) and game-plan/LEAD-RULINGS.md l.255 (LR198): every tougher regular must pass
+two gates by research/round6/tools/tougher_check.py, the second of them against the median lightness of its own land's
+floor picture. Both lines read by me on this tree after his mail. The words of the entry below are left as written
+and are WRONG in that one clause; this entry is the mend.
+
+THE PICK ITSELF STANDS, on these lines: the plan measures the tougher form by its two gates and asks no lift of a
+painted form that clears them; so no lift by a script. The mark now names rosters l.23, LR198 gate (2), the figure
+and what is unknown (tougher.test.ts l.13 to l.22).
+- By gate (2) his 23 keys AS CUT read 82.9 to 87.9 against the line of 10.0; by gate (1) 36.8 to 50.0 against 34.6.
+  These are the knight's painter's measure (assets-src/body-la1-brigand-crossbowman-tougher/gates.json, his make.py
+  with the plan's tool), READ by me in that file and its RECIPE.md l.24; STATED as his, not run by me.
+- MEASURED by me: tests/world/rider/bodies-tougher.test.ts alone, 12:47:49 to 12:48:07 AM MT, 1 file, 22 passed,
+  exit 0: it holds gates.json to the keys as they lie, here and in the regular's folder.
+- UNKNOWN: the gate on the frames as packed and baked. Nobody's measure of it is known to me.
+- Not yet read by floor reader 2 as mended: asked with this head.
+
+MEASURED after the last turn, each alone, niced, no module cache (12:48 to 12:49 AM MT): tests/world/bodies/tougher.test.ts
+1 file, 11 passed, exit 0; tsc exit 0, once. NOT RUN, by name: the whole npm test; the build; `npm run picks -- --check`;
+tests/tools/picks.test.ts; tests/world/bodies/keys.test.ts on this head (not turned by it; 84 passed, 23 skipped on
+1164d821); every other file of tests/world/bodies; tests/ui/carry.test.ts; tests/ui/carried-blanks.test.ts.
+STILL RED, untouched: tests/world/sheets/passed.test.ts, tests/world/sheets/held.test.ts,
+tests/world/bodies/outline-judge.test.ts, as below.
+
+A SLIP OF MINE, NAMED: at 12:47 AM MT I printed the whole of that gates.json (10,660 B) into my own tool's print where
+a few lines were owed.
+
 ## Dec 13, 2026, 12:45 AM MT, TWO PICK MARKS AND THREE WORDS SET RIGHT, OVER 157f5336 (comments and this report alone; local, not pushed when this was written)
 
 WHAT THIS HEAD HOLDS: comments in two test files of mine and this entry. No line of code, no clause of a test, no
