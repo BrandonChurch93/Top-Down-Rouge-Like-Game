@@ -1,6 +1,9 @@
-// node tests/app/self-pause-probe.mjs [--gpu] [window=<name>] [minutes=<n>]
-// A DRAFT, NOT RUN (floor reader 4, Dec 12, 2026, by the lead's fr4t9 and floor reader 9's reading, text (d), row O3441).
-// A MEASURE, not a test, in the form of tests/app/stall-measure.mjs: on the BUILT page, by the clock (mode=live),
+// node tests/app/self-pause-probe.mjs [--gpu] [window=<name>] [minutes=<n>] [dist=<folder>]
+// WRITTEN BY floor reader 4 (Dec 12, 2026, by the lead's fr4t9 and floor reader 9's reading, text (d), row O3441); laid in
+// the repo and turned to the opener of a live ride by the capture builder, Dec 13, 2026 (the lead's cap102 (4); the apps
+// builder's YES BY PATH of 4:53 AM MT for this one file): see THE WINDOW below. What a browser says of this text is in the
+// record of the head that brought it, and nowhere here.
+// A MEASURE, not a test, in the form of tests/app/stall-measure.mjs: on the BUILT page, by the clock (the live page),
 // a new browser context each window (a new save), RIDE pressed from the Title, then the first MINUTES of Level 1
 // BY THE PAGE'S CLOCK from the ride's first step (not by the ride's timer, which stands under a Pause and a hand;
 // the tick the ride had reached at the end is printed),
@@ -16,18 +19,25 @@
 // takes; the knight is steered in a square by the four ARROW keys, real keys, STEER_MS each (on a hand an arrow moves
 // the focus alone; the letter S would skip a hand, so no letter is pressed). Which card is picked changes the ride:
 // the first is the probe's own pick. Where the tick stands STAND_MS the window is ended there and not ridden again.
-// THE WINDOW (v4, A DRAFT, NOT RUN; the lead's kp108 (5), row O3484): each window is opened AS ITS DEVICE OPENS IT, by
-// `openedAs` of tests/doorways/window-opened.mjs (the size in points, the device's scale, touch: the data's numbers,
-// none typed here), not by pixels: in the mode live the page drops the window's name (src/app/mode.ts) and lays a
-// family by the window's points and its touch alone. Before RIDE the probe prints the family and the scale the page
-// laid (window.game.layout()). Where that family is not the named window's own, the window is NOT RIDDEN, the probe
-// says so, and it ends with exit 3 after the other windows. The arrows steer as before: whether a touch family is
-// steered by keys is NOT MEASURED by this file; the tick at the end and the stand watch tell if the ride went on.
-// WHAT IT DOES NOT DO: it builds nothing. Where dist/index.html is missing it says so and ends (exit 2).
+// THE WINDOW (row O3484; the lead's kp108 (5) and cap102 (4)): each window is opened by the ONE opener of a live ride,
+// openLivePage of tools/lib/game-page.mjs, as the driver tools/live-ride.mjs opens it: AS ITS DEVICE OPENS IT (the size in
+// points, the device's scale, touch: the data's numbers, none typed here), on the PLAIN address, which is the page by the
+// clock: the live page drops a window's name (src/app/mode.ts) and lays a family by the window's points and its touch
+// alone, so this file names no mode and no window in its address and opens no context of its own. The opener reads the
+// family and the scale the page laid after the page says ready and says them in ONE line (laidLine), which stands in this
+// probe's log for every window before RIDE. Where that family is not the named window's own, the opener closes what it
+// opened, the line carries the word, the window is NOT RIDDEN, and the probe ends with exit 3 after the other windows; a
+// page that does not open is said NOT RIDDEN the same way. Every request that would leave this machine is refused by the
+// opener and counted in the window's last line. The arrows steer as before: whether a touch family is steered by keys is
+// NOT MEASURED by this file; the tick at the end and the stand watch tell if the ride went on.
+// dist=<folder>: the built site to serve where it is not this tree's own dist/ (a tree laid without a build may measure
+// the page of another: the first line then names the folder and says so).
+// WHAT IT DOES NOT DO: it builds nothing. Where the folder holds no index.html it says so and ends (exit 2).
 import { existsSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { openedAs } from '../doorways/window-opened.mjs';
+import { NOT_OWN_FAMILY, openLivePage } from '../../tools/lib/game-page.mjs';
 
 const arg = (k) => process.argv.find((a) => a.startsWith(`${k}=`))?.slice(k.length + 1) ?? null;
 /** The probe's own spans, patience and nearness: no number of the game. STALL_MS only counts; the page's word is selfPause. */
@@ -43,11 +53,13 @@ const watch = (grew, now, at) => (now.tick !== grew.tick || now.over !== null ? 
 const gpu = process.argv.includes('--gpu');
 const oneWindow = arg('window');
 const say = (s) => console.log(`self-pause-probe: ${s}`);
-if (!existsSync(at('dist', 'index.html'))) { say('NO BUILT PAGE: dist/index.html is missing; nothing is built by this file; ended'); process.exit(2); }
-say(`dist/index.html written ${statSync(at('dist', 'index.html')).mtime.toISOString()}; of which head the page was built is NOT read by this file`);
+const DIST = arg('dist') === null ? at('dist') : at(arg('dist'));
+const INDEX = join(DIST, 'index.html');
+if (!existsSync(INDEX)) { say(`NO BUILT PAGE: ${INDEX} is missing; nothing is built by this file; ended`); process.exit(2); }
+say(`${INDEX}${DIST === at('dist') ? '' : ' (NOT this tree\'s own dist/)'} written ${statSync(INDEX).mtime.toISOString()}; of which head the page was built is NOT read by this file`);
 const windows = Object.entries(config().windows).filter(([n, w]) => typeof w === 'object' && (oneWindow === null || n === oneWindow));
 if (windows.length === 0) { say(`NO SUCH WINDOW: ${oneWindow}; the config has ${Object.keys(config().windows).join(', ')}; ended`); process.exit(2); }
-const site = await serveDist();
+const site = await serveDist(DIST);
 const { browser, drawing, version } = await launch({ gpu });
 say(`the browser ${version}, asked to draw with ${drawing}; ${MINUTES} minutes a window, ${windows.length} windows; at each hand the first card (card:0); steered in a square by ${KEYS.join(', ')}, ${STEER_MS} ms each`);
 
@@ -183,23 +195,19 @@ const report = ({ RIDE_MS, STALL_MS, NEAR_TICKS, FEW_PICTURES, BEFORE_MS }) => {
 
 try {
   for (const [name, size] of windows) {
-    let own;
-    try { own = openedAs(name); } catch (e) { say(`${name}: NOT RIDDEN: the window cannot be opened as its device: ${String(e.message ?? e).slice(0, 200)}`); process.exitCode = 3; continue; }
-    say(`${name}: OPENED AS ITS DEVICE: ${JSON.stringify(own.context)}; the window's own family is ${own.family}`);
-    const context = await browser.newContext(own.context);
-    const page = await context.newPage();
-    const faults = [];
-    page.on('pageerror', (e) => faults.push(String(e.message).slice(0, 160)));
-    await page.addInitScript(readings);
+    // The opener's own line says how the window was opened, the family and the scale the page laid, and the window's own.
+    let opened;
+    try { opened = await openLivePage(browser, site.url, name, { say, script: readings }); } catch (e) {
+      const why = String(e.message ?? e).split('\n')[0];
+      if (!why.includes(NOT_OWN_FAMILY)) say(`${name}: NOT RIDDEN: ${why.slice(0, 300)}`);
+      process.exitCode = 3;
+      continue;
+    }
+    const { page, context, faults, outside, laid } = opened;
     const run = (fn, a) => page.evaluate(fn, a).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
     const until = (fn, ms, a = null) => page.waitForFunction(fn, a, { timeout: ms }).then(() => true, () => false);
-    await page.goto(`${site.url}?mode=live&window=${name}`);
-    await run(async () => { await window.showcase.ready; });
     const titled = await until(() => window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride' && c.enabled), TITLE_MS);
     if (!titled) { say(`${name}: the Title did not stand with RIDE; faults ${JSON.stringify(faults)}`); await context.close(); continue; }
-    const laid = await run(() => { const l = window.game.layout(); return { family: l?.family ?? null, scale: l?.scale ?? null, devicePixelRatio: window.devicePixelRatio, pointerFine: window.matchMedia('(pointer: fine)').matches, points: [window.innerWidth, window.innerHeight] }; });
-    say(`${name}: THE PAGE LAID the family ${laid.family} at scale ${laid.scale}: ${JSON.stringify(laid)}; the window's own family is ${own.family}`);
-    if (laid.family !== own.family) { say(`${name}: NOT THE WINDOW'S OWN FAMILY: this window is NOT RIDDEN and nothing of it is measured`); process.exitCode = 3; await context.close(); continue; }
     await run(() => { window.game.pressControl('menu.title.ride'); });
     const riding = await until(() => window.__p.t0 !== null, START_MS);
     if (!riding) { say(`${name}: no ride began; screens ${JSON.stringify(await run(() => window.__p.s)).slice(0, 400)}; faults ${JSON.stringify(faults)}`); await context.close(); continue; }
@@ -234,7 +242,7 @@ try {
     for (const line of out.lines) say(`${name}: SELF-PAUSE ${JSON.stringify(line)}`);
     if (out.lines.length === 0) say(`${name}: NO SELF-PAUSE in ${MINUTES} minutes`);
     say(`${name}: EVERY LONG PICTURE OF THE RIDE: ${JSON.stringify(out.longPictures)}`);
-    say(`${name}: the screens by the clock [ms, id, tick]: ${JSON.stringify(out.screens)}; lessons seen [ms, count, tick]: ${JSON.stringify(out.lessons)}; hands left by the first card [ms, tick]: ${JSON.stringify(out.hands)}; page faults ${faults.length}${faults.length ? ': ' + faults.slice(0, 3).join(' | ') : ''}`);
+    say(`${name}: the screens by the clock [ms, id, tick]: ${JSON.stringify(out.screens)}; lessons seen [ms, count, tick]: ${JSON.stringify(out.lessons)}; hands left by the first card [ms, tick]: ${JSON.stringify(out.hands)}; page faults ${faults.length}${faults.length ? ': ' + faults.slice(0, 3).map((f) => f.slice(0, 160)).join(' | ') : ''}; requests that would have left this machine, all refused: ${outside.length}${outside.length ? ': ' + outside.slice(0, 3).join(', ') : ''}`);
     await context.close();
   }
 } finally {
