@@ -32,9 +32,29 @@
 // I5 STANDS (exact rules l.193; row O3221): after Controller lost is put away every device steers only after
 // it was at rest once and moves anew. A key held through THAT clearing is not told by the new reading, whatever
 // put the prompt away: the last test holds it.
-// NOT HELD HERE: the page itself (tests/app/held-key-page-check.mjs holds the built page); a thumb on the
-// touch stick held through a hand (rows O1874 and O1929 hold the stick's own rule: named to the keeper, not
-// turned here); a chest's show.
+// NOT HELD HERE: the page itself (tests/app/held-key-page-check.mjs holds the built page); a chest's show.
+//
+// THE THUMB ON THE TOUCH STICK (the lead's sa142, Dec 12, 2026, 9:57 PM MT; the second `describe`):
+// "(a) THE THUMB HELD THROUGH THE HAND. A steering thumb that was anchored BEFORE the hand opened and is still
+// down when live play starts again KEEPS ITS ANCHOR. It steers from the first live step by its offset from
+// that anchor, with the Floating stick and with the fixed one, as a held key does. ... (b) A FINGER THAT CAME
+// DOWN INSIDE THE HAND and is still down at the first live step, with no steering thumb down: it holds no
+// anchor. In the lower 40 percent it becomes the sticks thumb at that step: a Floating stick anchors where it
+// rests, so it gives no direction until it moves; a fixed stick reads its offset at once. Above the 40 percent
+// it steers nothing until a new touch lands there (l.279). ... (c) AS BUILT at 985e4fac (a thumb held through a
+// hand stays at rest until it moves) is A FAULT of the kind of O3400 ... A failing test first: a thumb anchored
+// and dragged to one side, held through a hand that a second fingers tap takes; the knight moves at the first
+// live step in the held direction, Floating and fixed."
+// WHAT A PLAYER MEETS WHERE CLAUSE (a) FAILS. On the iPad he rides with his thumb leaning right on the Floating
+// stick. The first hand opens; the thumb stays down and a second finger taps a card. The ride goes on and the
+// knight STANDS in the swarm under his leaning thumb, until the thumb moves.
+// WHY, by reading src/app/inputs/touch.ts `anew` (rows O1874 and O1929, the pick of Dec 6): when the ride goes
+// on, a thumb that held the stick through the screen has the stick begun anew where it rests, so its lean is
+// nothing. sa142 narrows that pick to case (b).
+// HOW IT IS HELD: the real stick (`playerStick` on the core's own settings), told as the page tells it; the
+// page's lines of the finger (`steerFromTouch`, and `onPointerDown`'s question of which finger waits) are
+// MIRRORED in `thumbRide` from src/app/game.ts as it stands on this head. The built page's hold of them is
+// tests/app/stick-anew-check.mjs.
 //
 // No number of the game is typed: the key is the DOM's code of the Move row's own key, read back through the
 // game's reader; the shares below are the test's own.
@@ -45,13 +65,17 @@ import type { Core } from '../../src/app/core';
 import { MOUSE_MODE, MOUSE_STEER } from '../../src/app/inputs/mouse';
 import { KeySteer, steerOn } from '../../src/app/inputs/keyboard';
 import type { KeyGround } from '../../src/app/inputs/keyboard';
+import { playerStick, stickZoneTop } from '../../src/app/inputs/touch';
+import { stickRest } from '../../src/app/stick-look';
 import { SteerRest } from '../../src/app/steer-rest';
 import type { Held } from '../../src/app/steer-rest';
 import { stepHz } from '../../src/sim/index';
 import { RIDE } from '../../src/ui/binders/title';
 import { LIVE_SCREENS } from '../../src/ui/flow';
+import { settingRow } from '../../src/ui/settings-rows';
+import type { ChoiceRow } from '../../src/ui/settings-rows';
 import { RIDES_REAL_LOOP_MS } from './hand-head';
-import { SEED, handLimit, windowOf } from './helpers';
+import { SEED, composed, handLimit, windowOf } from './helpers';
 
 /** The limit of a test of this file: one ride on the real loop to the first hand and a second past it. */
 const TEST_MS = RIDES_REAL_LOOP_MS;
@@ -248,5 +272,164 @@ describe('a Move key held through a Level up hand steers from the first live ste
     at.last = 'keys';
     second();
     expect(steerX(), 'pressed anew it steers').toBeGreaterThan(0);
+  }, TEST_MS);
+});
+
+/** The stick's mode: the setting and its two choices, in the row's own order (as tests/app/stick-anew.test.ts reads them). */
+const STICK_MODE = 'touch_stick_mode';
+const [FLOATING, FIXED] = (settingRow(STICK_MODE) as ChoiceRow).choices as [string, string];
+/** The touched window of the thumb's rides: the iPad's, as the showcase names it. */
+const TOUCHED = 'ipad';
+/** The finger of the stick, as the browser numbers pointers. */
+const THUMB = 1;
+const HALF = 2;
+type Point = { x: number; y: number };
+
+interface ThumbRide extends Ride {
+  /** A finger holds the stick at the first live step. */
+  held: boolean;
+  /** The stick's middle before the hand opened (null: no thumb was down then) and at the first live step. */
+  middleBefore: Point | null;
+  middleAtLive: Point | null;
+  /** The steer the rules hold a step after the finger, still down, has moved a reach to the right on the ride. */
+  steerMoved: number;
+}
+
+/**
+ * One ride in the iPad's window to the first hand and a second past it, the stick in `mode`, a second finger's
+ * tap taking the card (the pointer is the device used last throughout). `way`:
+ * `through`: the thumb lands on the stick's place at the ride's first step, is dragged a reach to the right
+ *   and stays down through the hand;
+ * `lifted`: the same thumb, lifted while the hand stands at its rest (the control);
+ * `inside`: no thumb; a finger lands while the hand stands at its rest, in the stick's zone, on no control, to
+ *   the right of the stick's place, and stays down;
+ * `above`: no thumb; a finger lands while the hand stands at its rest, above the stick's zone, on no control,
+ *   and stays down.
+ */
+function thumbRide(mode: string, way: 'through' | 'lifted' | 'inside' | 'above'): ThumbRide {
+  const core = createCore({ window: windowOf(TOUCHED), seed: SEED, handMoment: true });
+  core.store.setSetting(STICK_MODE, mode);
+  const stick = playerStick((name) => core.store.setting(name));
+  const rest = (): Point => stickRest(core.window(), core.layout());
+  const fit = (): void => stick.fit(core.layout().scale * core.window().deviceScale);
+  /** The page's `steerFromTouch`, the pointer being the device used last. */
+  const page = (): void => {
+    if (stick.turns(ground(core) === 'ride')) { fit(); stick.anew(rest()); }
+    if (stick.pointer === null) return;
+    const s = steerOn(ground(core), stick.steer());
+    core.steer(s.x, s.y);
+  };
+  /** The page's `onPointerDown` for a finger that lands off the ride: which finger waits for the ride. */
+  const lands = (p: Point): void => {
+    expect(ground(core), 'the finger lands while the hand stands').not.toBe('ride');
+    const under = composed(core).controls.find((c) => !c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height);
+    expect(under, `the finger lands on no control at ${JSON.stringify(p)}`).toBeUndefined();
+    if (p.y >= stickZoneTop(core.window().height)) stick.waits(THUMB, p.x, p.y);
+  };
+  core.act(RIDE);
+  const thumbed = way === 'through' || way === 'lifted';
+  if (thumbed) {
+    // `onPointerDown` on the ride, in the zone, on no control: the stick is begun, and a rest is told.
+    const m = rest();
+    expect(m.y).toBeGreaterThanOrEqual(stickZoneTop(core.window().height));
+    fit();
+    stick.begin(THUMB, m.x, m.y, m);
+    core.steer(REST.x, REST.y);
+    stick.move(m.x + stick.reach(), m.y);
+  }
+  const x0 = xOf(core);
+  let n = 0;
+  while (core.screen().id !== HAND) {
+    page();
+    if (n >= handLimit() || !core.step()) throw new Error(`no hand in ${n} steps: ${JSON.stringify(core.screen())}`);
+    n += 1;
+  }
+  const before = xOf(core) - x0;
+  const middleBefore = stick.middle();
+  while (core.ui().handMoment?.name !== 'rest') { page(); expect(core.step()).toBe(true); }
+  // `onPointerUp` of the stick's finger: the stick ends, and a rest is told.
+  if (way === 'lifted') { stick.end(); core.steer(REST.x, REST.y); }
+  /** Where the finger of `inside` and of `above` lands, and rests. */
+  let down: Point | null = null;
+  if (way === 'inside' || way === 'above') {
+    // The stick's reach is the player's size in this window (the page fits it as a finger lands).
+    fit();
+    // A reach to the right of the stick's place, in the column of the hand's controls there: under the lowest
+    // of them (the hand's cards and tools lie over most of the zone), or over the uppermost.
+    const x = rest().x + stick.reach();
+    const column = composed(core).controls.filter((c) => !c.unseen && x >= c.hit.x && x < c.hit.x + c.hit.width);
+    const lowest = Math.max(...column.map((c) => c.hit.y + c.hit.height));
+    const uppermost = Math.min(...column.map((c) => c.hit.y));
+    down = way === 'inside' ? { x, y: (lowest + core.window().height) / HALF } : { x, y: uppermost / HALF };
+    expect(down.y >= stickZoneTop(core.window().height), `${way}: the finger's place by the stick's zone`).toBe(way === 'inside');
+    lands(down);
+  }
+  // The second finger's tap takes the card: the pointer stays the device used last.
+  const take = (): void => { expect(core.act(FIRST_CARD)).not.toBe('none'); };
+  take();
+  let steerAtLive = NaN;
+  for (let i = 0; ; i += 1) {
+    const tick = tickOf(core);
+    const stood = core.screen().id;
+    if (stood === HAND && core.ui().handMoment?.name === 'rest') take();
+    page();
+    if (i >= handLimit() || !core.step()) throw new Error(`no live step in ${i} steps: ${JSON.stringify(core.screen())}`);
+    if (tickOf(core) !== tick && LIVE_SCREENS.includes(stood)) { steerAtLive = core.state()!.rider.steer.x; break; }
+  }
+  const held = stick.pointer !== null;
+  const middleAtLive = stick.middle();
+  const x1 = xOf(core);
+  for (let i = 0; i < stepHz() && LIVE_SCREENS.includes(core.screen().id); i += 1) { page(); core.step(); }
+  const after = xOf(core) - x1;
+  // The finger, still down, moves a reach to the right (`onPointerMove`: the stick's finger moves the stick, another slides).
+  let steerMoved = NaN;
+  if (LIVE_SCREENS.includes(core.screen().id)) {
+    const from = down ?? rest();
+    const to = { x: from.x + stick.reach() + stick.reach(), y: from.y };
+    if (stick.pointer === THUMB) stick.move(to.x, to.y); else stick.slid(THUMB, to.x, to.y);
+    page();
+    core.step();
+    steerMoved = core.state()!.rider.steer.x;
+  }
+  return { before, steerAtLive, after, held, middleBefore, middleAtLive, steerMoved };
+}
+
+describe('a thumb on the touch stick and a Level up hand taken by a second finger\'s tap (sa142, O3400)', () => {
+  /** The travel of a second under a full steer to the right: the keys' own ride of this file. */
+  let yard: Ride | null = null;
+  const yardRide = (): Ride => (yard ??= ride('keys'));
+
+  it('(a) a thumb anchored and dragged to one side before the hand, held through it: it keeps its anchor and the knight moves at the first live step in the held direction, Floating and fixed', () => {
+    const on = yardRide();
+    for (const mode of [FLOATING, FIXED]) {
+      const held = thumbRide(mode, 'through');
+      expect(held.before, `${mode}: the thumb moves him before the hand`).toBeGreaterThan(0);
+      expect(held.middleBefore, `${mode}: the thumb is anchored before the hand`).not.toBeNull();
+      expect(held.held, `${mode}: the thumb holds the stick at the first live step`).toBe(true);
+      expect(held.middleAtLive, `${mode}: the thumb keeps its anchor`).toEqual(held.middleBefore);
+      expect(held.steerAtLive, `${mode}: the rules hold the thumb's steer at the first live step`).toBeGreaterThan(0);
+      expect(held.after, `${mode}: his travel over the first second after the hand`).toBeGreaterThan(on.after * SHARE);
+      // The control: the same thumb lifted while the hand stands: no stick, and he stands.
+      const off = thumbRide(mode, 'lifted');
+      expect(off.held, `${mode}, lifted`).toBe(false);
+      expect(off.steerAtLive, `${mode}, lifted`).toBe(0);
+      expect(off.after, `${mode}, lifted`).toBeLessThan(on.after * SHARE);
+    }
+  }, TEST_MS);
+
+  it('(b) a finger that came down inside the hand, no thumb on the stick: in the stick\'s zone it is the stick\'s thumb at the first live step (Floating: anchored where it rests, no direction until it moves; fixed: its offset at once); above the zone it steers nothing', () => {
+    const floating = thumbRide(FLOATING, 'inside');
+    expect(floating.held, 'Floating: it is the stick\'s thumb').toBe(true);
+    expect(floating.steerAtLive, 'Floating: no direction where it rests').toBe(0);
+    expect(floating.steerMoved, 'Floating: moved, it steers from where it rested').toBeGreaterThan(0);
+    const fixed = thumbRide(FIXED, 'inside');
+    expect(fixed.held, 'fixed: it is the stick\'s thumb').toBe(true);
+    expect(fixed.steerAtLive, 'fixed: its offset from the stick\'s place steers at once').toBeGreaterThan(0);
+    for (const mode of [FLOATING, FIXED]) {
+      const above = thumbRide(mode, 'above');
+      expect(above.held, `${mode}, above the zone: no stick`).toBe(false);
+      expect(above.steerAtLive, `${mode}, above the zone`).toBe(0);
+      expect(above.steerMoved, `${mode}, above the zone: moved, it steers nothing`).toBe(0);
+    }
   }, TEST_MS);
 });
