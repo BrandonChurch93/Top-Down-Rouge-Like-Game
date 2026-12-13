@@ -49,8 +49,9 @@ const M = (existsSync(resolve(RECORD)) ? JSON.parse(readFileSync(resolve(RECORD)
   sheets: string[];
 };
 const WINDOWS = ['ipad', 'phoneSideways', 'phoneUpright', 'wide'];
-/** A proof sheet is a JPEG of at most 3 MB a file (the lead's standing ruling on proof sheets). Not a number of the game. */
-const PROOF_SHEET_BYTES = 3 * 1024 * 1024;
+/** A proof sheet is a JPEG of at most its limit a file: the bytes are read by their name out of the sheets' own script (assets-src/body-common/sheet.py, LIMIT: "no proof over 3 MB"), as ring-zoom.test.ts reads them; no figure is typed here. Not a number of the game. */
+const LIMIT_LINE = /^LIMIT = ([\d_]+)\b/m.exec(readFileSync(resolve('assets-src/body-common/sheet.py'), 'utf8'));
+const PROOF_SHEET_BYTES = LIMIT_LINE === null ? NaN : Number(LIMIT_LINE[1]!.split('_').join(''));
 const ALL = furtherPictures();
 /**
  * A JPEG's own width and height as `<W>x<H>`, read from its frame header: the first segment whose marker opens a

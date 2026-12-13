@@ -33,8 +33,9 @@ import { withWord } from './made';
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 const ROOT = join(__dirname, '..', '..', '..');
-/** A proof sheet is a JPEG of at most 3 MB a file (the lead's standing ruling on proof sheets). Not a number of the game. */
-const PROOF_SHEET_BYTES = 3 * 1024 * 1024;
+/** A proof sheet is a JPEG of at most its limit a file: the bytes are read by their name out of the sheets' own script (assets-src/body-common/sheet.py, LIMIT: "no proof over 3 MB"), as ring-zoom.test.ts reads them; no figure is typed here. Not a number of the game. */
+const LIMIT_LINE = /^LIMIT = ([\d_]+)\b/m.exec(readFileSync(join('assets-src', 'body-common', 'sheet.py'), 'utf8'));
+const PROOF_SHEET_BYTES = LIMIT_LINE === null ? NaN : Number(LIMIT_LINE[1]!.split('_').join(''));
 interface Row { readonly id: string; readonly form: string; readonly picture: number; readonly part: string }
 const byName = (a: Row, b: Row): number => `${a.id} ${a.form} ${a.picture}`.localeCompare(`${b.id} ${b.form} ${b.picture}`);
 

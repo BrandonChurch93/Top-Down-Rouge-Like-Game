@@ -161,8 +161,9 @@ const WINDOWS = ['ipad', 'phoneSideways', 'phoneUpright', 'wide'];
 const SHEETS = ['the computer and the upright phone', 'the iPad and the sideways phone'];
 const WORDS = ['on', 'reduced', 'off'];
 const FROM = settingNumber('tier2_from_level');
-/** A proof sheet is a JPEG of at most 3 MB a file (the lead's standing ruling on proof sheets). Not a number of the game. */
-const PROOF_SHEET_BYTES = 3 * 1024 * 1024;
+/** A proof sheet is a JPEG of at most its limit a file: the bytes are read by their name out of the sheets' own script (assets-src/body-common/sheet.py, LIMIT: "no proof over 3 MB"), as ring-zoom.test.ts reads them; no figure is typed here. Not a number of the game. */
+const LIMIT_LINE = /^LIMIT = ([\d_]+)\b/m.exec(readFileSync(resolve('assets-src/body-common/sheet.py'), 'utf8'));
+const PROOF_SHEET_BYTES = LIMIT_LINE === null ? NaN : Number(LIMIT_LINE[1]!.split('_').join(''));
 /** The states the order names, as an item says them: a hit by its flag (under Flashing off the scene sets none: there by its hit clip), the hold, the death. */
 const ORDERED: readonly (readonly [string, Tag])[] = [['on', 'flash'], ['reduced', 'flash'], ['off', 'hit'], ['on', 'held'], ['on', 'dying']];
 const each = (): { name: string; w: Window }[] => WINDOWS.map((name) => ({ name, w: M!.windows[name]! }));
