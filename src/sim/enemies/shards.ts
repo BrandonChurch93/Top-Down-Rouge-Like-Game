@@ -1,5 +1,5 @@
 // Shatter Shards, the land rule of LA5 (ENEMIES-behaviours.md l.570 to l.579; the table of l.512; the cap of
-// l.530; the shared placement of l.519; the caps of l.524). Three thin lines from the point where a carrier's
+// l.530; the shared placement of l.519; the caps of l.523). Three thin lines from the point where a carrier's
 // attack ended, then three small disks thrown along them: one Graze for the cast.
 // The frame is the enemies' builder's (landrule.ts: the cap, the site, the land's place, the way out, the
 // rest of the site; frame.ts: LandRule and the calls). This file holds the rule alone: who carries it, the
@@ -122,7 +122,7 @@ function stretch(at: Vec, dir: Vec, a: number, b: number, r: number): AnyShape {
  *    no length is not laid and the others are; with none left, or when the frame refuses the cast (the cap,
  *    the site, the land's place, the way out: of all the rays laid, as one), the plain endpoint. To undo: the
  *    filter below.
- *  - one instance, one place, one Graze (l.524, "A cast with multiple rays ... counts as one instance";
+ *  - one instance, one place, one Graze (l.523, "A cast with multiple rays ... counts as one instance";
  *    l.575, "Graze once for the group, not once per shard"): the frame counts the first ray alone; the three
  *    share one group. The first is the longest (the centre where they are equal), so that the place it holds
  *    is held "to the last possible harmful hit" (l.519).

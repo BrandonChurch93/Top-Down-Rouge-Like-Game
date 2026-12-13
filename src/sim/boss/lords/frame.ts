@@ -1687,8 +1687,10 @@ function gate(c: CardCtx): void {
   // inside the hit that reached the gate and after he is no target, so that what the weapons lay on a body
   // that is no target (nothing, by their own rule) is not of the old phase either.
   // PICK (l.38 names the gate; l.43's lines of the death and of a Rise again name no damage over time; said
-  // to the weapons' builder on Dec 4, 2026, 12:24 PM MT): called at a gate alone. To undo: the same line in
-  // `die` and in `restLord`.
+  // to the weapons' builder on Dec 4, 2026, 12:24 PM MT): called at a gate, and not at the death or at a Rise
+  // again. A second caller stands beside it: lordResumed, at a take-up (row O158; the lead's pr279 (a) of
+  // Dec 13, 2026, 3:39 AM MT: YES, on his ruling ld219 (D5)). To undo: the same line in `die` and in
+  // `restLord`.
   ctx.modules.weapons.endDots?.(state, ctx, body.id);
   owe(state, ctx, own, { type: 'lordPhase', tick, fight: c.fight.fight, card: c.fight.card, phase: own.phase });
   moment(ctx, body, 'gateReached');
@@ -1708,7 +1710,8 @@ function lock(c: CardCtx, weapon: DataId | null): void {
   own.killer = weapon;
   state.stats.bossKillTicks.push(tick);
   // Row O3526 (the lead's ct141 of Dec 12, 2026, 11:38 PM MT: "The lords frame may call the cards atClear in
-  // lock, on the tick a lords victory locks, as a second caller beside beginClear"; l.43: "On final victory,
+  // lock, on the tick a lords victory locks, as a second caller beside beginClear"; game-plan/ENEMIES-lords.md
+  // l.43: "On final victory,
   // cancel any offered hand"; game-plan/GAME-PLAN-exact-rules.md F4: "discard any pending entitlements"): the
   // hands owed are dropped here, inside the killing hit, by the cards' own word (the contract's
   // CardsModule.atClear: "The cards empty xp.handQueue in it and do nothing else"; absent = nothing is

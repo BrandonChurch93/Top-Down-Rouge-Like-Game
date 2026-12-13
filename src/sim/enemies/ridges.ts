@@ -1,5 +1,5 @@
 // Sand Ridges, the land rule of LA4 (game-plan/ENEMIES-behaviours.md l.559 to l.568; the table of l.511; the
-// cap of l.529; the shared placement of l.519; the caps of l.524). A broken bracket across the bearing where
+// cap of l.529; the shared placement of l.519; the caps of l.523). A broken bracket across the bearing where
 // a carrier's attack ended, then a short solid that blocks and never hurts, then nothing.
 // The frame is the enemies' builder's (landrule.ts: the cap, the site, the land's place, the way out, the
 // rest of the site; frame.ts: LandRule and the calls). This file holds the rule alone: who carries it, where

@@ -21,7 +21,7 @@
 // calls it for a gem), so that one entry stands on xp.handQueue when the lock falls.
 // THE TEST'S HANDS, none a player's: the knight stands and his health is set whole before every tick; his
 // weapons are taken away at the lock of the ring (union-ride.ts).
-// AS BUILT, before the cure (MEASURED Dec 13, 2026, 12:53 AM MT, on e4bab793): the first clause and the
+// AS BUILT, before the cure (MEASURED Dec 13, 2026, 12:54 AM MT, on e4bab793): the first clause and the
 // clause of the second call are red in every land (the entry stands on the queue through his death, and the
 // call the test makes is the first to empty it); the three named `holding` are green.
 // NOT ASKED HERE: what opens in his death (death-no-reward.test.ts); what the cards' own drafting says of a
