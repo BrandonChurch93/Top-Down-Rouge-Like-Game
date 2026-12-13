@@ -392,6 +392,16 @@ export interface LandRule {
    */
   called?(state: State, ctx: Ctx, host: Host, body: Enemy, born: readonly Enemy[]): void;
   /**
+   * A giant's arrival (the contract's EnemiesModule.landRuleArrival, src/sim/contract/modules.ts; the
+   * keeper's row O3141; game-plan/boss-cards/LA8-dawnreach-terrace.md l.220: the Giant Marble Acolyte
+   * "enters as a file"): asked by the boss once a tick for a giant it owns, first on the tick of its birth
+   * and on each tick after while the answer before was true. True: the rule holds `body` in its entrance
+   * on this tick, moved it, and keeps its own note of it; false: it does not, and the first false is for
+   * good. Every giant asked of is passed: the rule answers for its own, and false for any other. The door
+   * keeps no state.
+   */
+  arrival?(state: State, ctx: Ctx, host: Host, body: Enemy): boolean;
+  /**
    * A body was killed (by the rider, or by another body's strike), after it let its own hazards go: never
    * on a clear, a despawn or a helper's removal.
    */

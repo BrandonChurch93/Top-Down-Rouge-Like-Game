@@ -62,6 +62,15 @@ export function rulesCalled(state: State, ctx: Ctx, host: Host, body: Enemy, bor
   for (const r of RULES) r.called?.(state, ctx, host, body, born);
 }
 
+/**
+ * A giant's arrival (LandRule.arrival): true where a rule of the list answers true, the first that does in
+ * the list's order; false where none does.
+ */
+export function rulesArrival(state: State, ctx: Ctx, host: Host, body: Enemy): boolean {
+  for (const r of RULES) if (r.arrival?.(state, ctx, host, body) === true) return true;
+  return false;
+}
+
 /** A body was killed (LandRule.died). */
 export function rulesDied(state: State, ctx: Ctx, host: Host, e: Enemy): void {
   for (const r of RULES) r.died?.(state, ctx, host, e);

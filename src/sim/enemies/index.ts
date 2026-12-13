@@ -27,7 +27,7 @@ import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { cardBox, insideRing, ringWall, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { arenaOver, carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
-import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesCalled, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
+import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesArrival, rulesCalled, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { escapes, escaping, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
@@ -2773,5 +2773,10 @@ export const enemies: EnemiesModule = {
   // The fifth word: the helpers of one call of a giant, handed on as the boss gave them, once.
   landRuleCalled(state: State, ctx: Ctx, body: Enemy, born: readonly Enemy[]): void {
     rulesCalled(state, ctx, hostOf(state, ctx), body, born);
+  },
+
+  // The sixth word: a giant's arrival, asked by the boss each tick while a rule holds the body in its entrance.
+  landRuleArrival(state: State, ctx: Ctx, body: Enemy): boolean {
+    return rulesArrival(state, ctx, hostOf(state, ctx), body);
   },
 };

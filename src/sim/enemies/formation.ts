@@ -30,11 +30,12 @@
 // THE GIANTS OF LA8 (R89; ENEMIES-bosses.md l.612) carry the rule as the body of a fight (FORMATION_GIANTS):
 // the Giant Dawn Lancer's Giant Ram takes the grid's axis by this file's `aim`, asked by the boss through
 // the contract's seam (EnemiesModule.landRuleAim), which the module's door hands on to the list of rules.
-import { CLOCKWISE, addHazard } from '../contract/index';
+import { CLOCKWISE, addHazard, solidsOf } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { hypot } from '../../core/math';
 import { enemyCardNumber, landRuleAttackNumber, proseNumber } from '../../data/index';
 import { rosterBody } from './bodies';
+import { clipShare } from './clip';
 import type { Gait, Host, LandRule } from './frame';
 import { bagOf, inLesson, keysOf } from './hand';
 import { inView, ruleCap } from './landrule';
@@ -61,14 +62,14 @@ const CARRIER_NAMES: readonly string[] = Object.values(FORMATION_CARRIERS);
  * own of it (ruleland.ts, isGiant), and keeps its note in the giant's bag under the rule's own name, the
  * one key of that bag it reads or writes (the PICK of glamour.ts, GLAMOUR_GIANTS, THE NOTE).
  * THE GIANT DAWN LANCER (`ram`): its Giant Ram goes down a floor axis as its regular's Ram does (gridAim).
- * THE GIANT MARBLE ACOLYTE (`file`). PICK (l.605 gives the Acolyte a file, "the waves' rostered column
- * budget", sent by the waves and taken at its bodies' arrival; l.608 lets each member go "to its usual
- * chase", so that its Hook is the plain one; the seam of R89 asks a rule at an inherited attack and at no
- * arrival): the rule has no say at the giant's Giant Hook, and a giant marches in no file. NOT BUILT: a
- * file of one giant at its entrance; it would be the boss's own entrance and a call the seam does not hold.
- * To undo: a part for it in `gridPart` and the call that asks it.
- * What the giant does carry of the file is its call: the Acolytes its Warcry Rally calls come in files
- * (`called`, below; LA8-dawnreach-terrace.md l.219).
+ * THE GIANT MARBLE ACOLYTE (`file`): a file of one giant at its entrance (`arrival`, below), by the boss
+ * card's own words (game-plan/boss-cards/LA8-dawnreach-terrace.md l.220) and the lead's ruling of Dec 13,
+ * 2026, on the map's row O3141: the card "stands as written and is OWED". The boss asks it through the
+ * sixth word of the seam of R89 (EnemiesModule.landRuleArrival, handed on by the module's door). Once the
+ * rule let the giant go it has no say at its Giant Hook (l.608 lets each member go "to its usual chase",
+ * so that its Hook is the plain one).
+ * What the giant carries of the file besides is its call: the Acolytes its Warcry Rally calls come in
+ * files (`called`, below; LA8-dawnreach-terrace.md l.219).
  */
 export const FORMATION_GIANTS = { file: 'Giant Marble Acolyte', ram: 'Giant Dawn Lancer' } as const;
 /** The land first: on a level of another land no call of the rule asks anything of a body. */
@@ -140,8 +141,14 @@ const parts = new WeakMap<Ctx['data'], Map<Enemy['body'], 'file' | 'bolt' | 'ram
 
 /** What a body does in the grid: an Acolyte's file, a Cantor's bolt, a Lancer's ram; null for a body that carries none. */
 export function gridPart(ctx: Ctx, e: Enemy): 'file' | 'bolt' | 'ram' | null {
-  // A giant of a fight: the Lancer's part for the Giant Dawn Lancer, none for another (FORMATION_GIANTS).
-  if (isGiant(e)) return giantName(ctx, e) === FORMATION_GIANTS.ram ? 'ram' : null;
+  // A giant of a fight (FORMATION_GIANTS): the Lancer's part for the Giant Dawn Lancer; the file's part for
+  // the Giant Marble Acolyte while the rule holds it in its entrance (`arrival`, below), and none before
+  // the rule's first answer or after it let the giant go; none for another.
+  if (isGiant(e)) {
+    const name = giantName(ctx, e);
+    if (name === FORMATION_GIANTS.ram) return 'ram';
+    return name === FORMATION_GIANTS.file && inEntrance(e) ? 'file' : null;
+  }
   // A helper a fight called to a file (l.517; THE FILE A FIGHT CALLS, above): the file's part, for the
   // Acolyte's body with the file's word in its bag; no part for any other helper.
   const helper = e.owner === 'enemies' && e.form === 'helper' && fileWord(e) !== null;
@@ -243,10 +250,23 @@ export const BRACKET = 'landrule.formation';
 
 /** A body's file word as the bag holds it; null for a body with none, or with a word that is not whole. */
 function fileWord(e: Enemy): { id: number; x: number; y: number } | null {
-  const w = e.ai[FILE_KEY];
+  // A giant's bag is the boss's: its word stands inside the rule's own note (ENTRANCE_KEY), the one key of
+  // that bag the rule reads or writes.
+  const w = isGiant(e) ? (e.ai[KEY] as Note | undefined)?.[ENTRANCE_KEY] : e.ai[FILE_KEY];
   if (w === undefined || w === null || typeof w !== 'object' || Array.isArray(w)) return null;
   const { id, x, y } = w;
   return typeof id === 'number' && typeof x === 'number' && typeof y === 'number' ? { id, x, y } : null;
+}
+
+/**
+ * A giant's file word, kept in its note (the Giant Marble Acolyte's entrance, `arrival`): the same three
+ * as a body's own under FILE_KEY, written by the rule at its first answer and never taken away.
+ */
+const ENTRANCE_KEY = 'entrance';
+
+/** True while the rule holds a giant in its entrance: it has its word, and its note does not say free. */
+function inEntrance(e: Enemy): boolean {
+  return fileWord(e) !== null && (e.ai[KEY] as Note).file !== stageAt('free');
 }
 
 /** The file a body marches in: its id; -1 for a body that marches in none. */
@@ -846,10 +866,105 @@ function called(state: State, ctx: Ctx, _host: Host, body: Enemy, born: readonly
 }
 
 /**
+ * The axis of the floor that leads from a place most toward another; the first of GRID_AXES where two lead
+ * alike, and null where none leads toward it (the two stand on one point).
+ */
+function axisToward(from: Vec, to: Vec): Vec | null {
+  let best: Vec | null = null;
+  let most = 0;
+  for (const a of GRID_AXES) {
+    const toward = (to.x - from.x) * a.x + (to.y - from.y) * a.y;
+    if (toward > most) {
+      best = a;
+      most = toward;
+    }
+  }
+  return best;
+}
+
+/**
+ * The Giant Marble Acolyte's entrance (LandRule.arrival; the contract's seam EnemiesModule.landRuleArrival,
+ * the sixth word of R89, asked by the boss once a tick for a giant it owns, first on the tick of its birth
+ * and on each tick after while the answer before was true; the lead's ruling of Dec 13, 2026, on the map's
+ * row O3141). game-plan/boss-cards/LA8-dawnreach-terrace.md l.220: "the Giant Marble Acolyte carries
+ * Geometric Formation, as its regular Marble Acolyte does ... with the card's caps, timing and lesson
+ * handling. It enters as a file under the neutral broken ivory file bracket for its full ... arrival
+ * grace, marches at Walk straight along the grid bearing with no attack, and is released to its loop
+ * within 2.00 L of the rider, when it is hit, or when its footing is blocked. Its file counts in
+ * `LandRule.GeometricFormationCap`".
+ * TRUE: the rule holds the giant in its entrance on this tick and moved it: a stride of the file's gait
+ * (fileGait) down its bearing. The boss runs nothing of its own for it and starts no card. FALSE: the rule
+ * holds it no longer; the first false is for good (the note says free, and no later asking takes it
+ * again). A body that is not the Giant Marble Acolyte, or on a land without the rule, is answered false
+ * and nothing is written.
+ * A FILE OF ONE, in the files' own machinery: the giant's word stands in its note (ENTRANCE_KEY; a giant's
+ * bag is the boss's, the note is the rule's one key of it), and from there `tick` reads it as any file: it
+ * lays the bracket from the first tick the giant is in view until its grace is over (Host.graceOver, the
+ * frame's one reading), counts it (filesInPlay, formationInPlay), and lets it go where the rider came
+ * within the release length (fileRelease, the card's `release_L`, by its name), where its health fell, or
+ * where its march can bring it no nearer (`tick`, 'past').
+ * TAKEN AT THE FIRST ASKING, by the test `tick` holds a file of the waves to: a place of the rule's cap is
+ * free, and no other file marches while a lesson's beat runs. A giant that is not taken is noted free at
+ * once (l.609, "a denied formation may fall back to the ... plain parent move"): the answer is false on
+ * the tick of its birth, no bracket is laid and it is moved by nothing.
+ * PICK (l.220 says "straight along the grid bearing" and names none of the four; a file of the waves is
+ * born with its bearing, a file a fight calls takes the way through the ring, `called`): the giant's
+ * bearing is the floor axis that leads most toward the rider at the first asking, and it keeps it. To
+ * undo: `axisToward`'s line below.
+ * PICK (l.220 releases it "within 2.00 L of the rider" and names no giant born inside that length): such
+ * a giant is never held; false at the first asking. To undo: the line of `near` below.
+ * PICK (l.220, "when its footing is blocked", names no footing; the enemies' own step, Host.step, reads a
+ * roster body's kind and writes the gates' note on the body, which a giant has not and the boss owns): the
+ * giant's stride is clipped as a push is (./clip.ts, clipShare): by the solids of the field that stand and
+ * by the wall of a locked ring. A stride cut short lets it go; it moved what it could on this tick (the
+ * answer is still true) and the answer is false from the next. To undo: the two lines of `share` below.
+ * The rule writes the giant's `pos` and `vel`, and nothing else of the body but its note: no `prev`, no
+ * act, no touch (the body stays hittable, and its touch is the boss's as before).
+ */
+function arrival(state: State, ctx: Ctx, host: Host, body: Enemy): boolean {
+  if (!onLand(state, ctx) || !isGiant(body) || body.gone || giantName(ctx, body) !== FORMATION_GIANTS.file) return false;
+  const rider = state.rider.pos;
+  const release = fileRelease();
+  const near = (): boolean => hypot(rider.x - body.pos.x, rider.y - body.pos.y) <= release;
+  if (fileWord(body) === null) {
+    const note = noteOf(body);
+    if (note.file !== stageAt('new')) return false;
+    const way = axisToward(body.pos, rider);
+    const taken = way !== null && !near()
+      && formationInPlay(state) < ruleCap(state, ctx, 'LandRule.GeometricFormationCap')
+      && !(inLesson(state) && filesInPlay(state).size > 0);
+    if (!taken) {
+      note.file = stageAt('free');
+      return false;
+    }
+    note[ENTRANCE_KEY] = { id: Number.MAX_SAFE_INTEGER - body.id, x: way.x, y: way.y };
+    note.file = stageAt('march');
+    note.hp = body.hp;
+  }
+  const note = noteOf(body);
+  if (note.file !== stageAt('march')) return false;
+  const w = fileWord(body)!;
+  // The releases the rule's tick looks for, looked for here as well: the answer is false on the tick the
+  // boss asks, whichever of the two ran first on it.
+  if (body.hp < note.hp || near()) {
+    letGo(state, ctx, w.id, body.hp < note.hp ? 'hit' : 'near');
+    return false;
+  }
+  const d = host.stride(body, fileGait());
+  const share = clipShare(state, body, { x: w.x * d, y: w.y * d }, solidsOf(state));
+  // `+ 0`: no negative zero in a place.
+  body.pos = { x: body.pos.x + w.x * d * share + 0, y: body.pos.y + w.y * d * share + 0 };
+  body.vel = { x: w.x * d * share * ctx.data.stepHz + 0, y: w.y * d * share * ctx.data.stepHz + 0 };
+  if (share < 1) letGo(state, ctx, w.id, 'blocked');
+  return true;
+}
+
+/**
  * The rule as the module's list holds it (rules.ts): its name, and the calls it answers. `aim`: asked by
  * the Skirmisher's hand and the Charger's where a card takes its aim, before the land's place; `heading` is
  * the card that would begin. `tick`, `march`, `died`, `spent`: the Acolytes' file; `tick` and
- * `ended`: a giant's lane (LANE_STAGES); `called`: the files a giant calls. Each call is the frame's,
+ * `ended`: a giant's lane (LANE_STAGES); `called`: the files a giant calls; `arrival`: the Giant Marble
+ * Acolyte's entrance. Each call is the frame's,
  * placed by its owner.
  */
 export const formation: LandRule & { aim(state: State, ctx: Ctx, host: Host, e: Enemy, heading: string, plain: Vec): Vec | null } = {
@@ -859,6 +974,7 @@ export const formation: LandRule & { aim(state: State, ctx: Ctx, host: Host, e: 
   march,
   ended,
   called,
+  arrival,
   died,
   spent,
 };

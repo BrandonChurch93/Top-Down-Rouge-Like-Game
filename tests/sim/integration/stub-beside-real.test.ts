@@ -1543,6 +1543,7 @@ const ABSENT: Readonly<Record<keyof Modules, Readonly<Record<string, string>>>> 
     landRuleCarry: 'no land rule has a say (THE READ, E4)',
     landRuleEnded: 'no land rule has a say (THE READ, E4)',
     landRuleCalled: 'no land rule has a say (THE READ, E4): the boss tells it of a giant\'s helpers where the door is there, and tells no one where it is not (src/sim/contract/modules.ts, EnemiesModule.landRuleCalled; the row O2391)',
+    landRuleArrival: 'no land rule has a say (THE READ, E4): the boss asks it at a giant\'s arrival where the door is there, and goes on as before where it is not (src/sim/contract/modules.ts, EnemiesModule.landRuleArrival; the row O3141; tests/sim/contract/land-rule-arrival.test.ts holds it)',
     toldBlows: 'no body of the stub tells a blow: absent is an empty list (src/sim/contract/modules.ts, EnemiesModule.toldBlows; tests/sim/contract/enemies-told-blows.test.ts holds it)',
   },
   director: {},
