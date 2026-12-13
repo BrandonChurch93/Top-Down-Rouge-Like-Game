@@ -11,9 +11,10 @@
 // progress or deleting is disabled there".
 //
 // WHAT THE CARRIED FILES HOLD (READ, src/ui/layouts): a legend pair whose word names a control of its own file
-// stands on the Pause, on the three prompts over it (Restart, Leave, End the run) and on the controller-lost
-// panel over them (each lays the Pause under itself, its legend with it), and on Mount won, the ending, the
-// first viewing of the Credits and the World Map.
+// stands on the Pause and on the three prompts over it (Restart, Leave, End the run) in a window that has its
+// keyboard, and on Mount won, the ending, the first viewing of the Credits and the World Map. The file of the
+// controller-lost panel over them lays a SAMPLE of a Pause under itself, its legend with it, in every family;
+// the page lays that sample no more (the keeper's row O2639, src/app/lost-over.ts; see (2)).
 //
 // HELD HERE, on the real core and the screens composed as the page composes them (tests/app/helpers.ts
 // `composed`), on two pages of one browser over one store: page A stands on the screen holding the claim, page
@@ -24,8 +25,19 @@
 //        opened by its presses before the claim is lost. CONTROL: the page stays on the prompt, reads only, and
 //        the app refuses RESUME there. The pair of RESUME is gone and the other pair stands as far across as
 //        on the page that held the claim; RESUME takes no press and the ride's clock stands.
-//   (2)  the controller-lost panel over the Pause and over each prompt, in every window (its files carry the
-//        caps in every family): the same.
+//   (2)  the controller-lost panel over the Pause and over each prompt, in every window.
+//        A CLAUSE TURNED (the lead's sa163 of Dec 13, 2026, 4:31 PM MT; the keeper's row O2639; the scaffold
+//        builder's YES BY PATH of 4:31:54 PM MT; written by the screens and app builder). WHAT IT ASKED: the
+//        pairs of the panel's own carried file, the SAMPLE of a Pause that file lays under itself ("its files
+//        carry the caps in every family"). WHAT IT ASKS NOW: the pairs of THE PAGE THAT STOOD, as the page
+//        lays it under the panel (src/app/lost-over.ts `stoodUnder`, `underLost`; game-plan/LEAD-RULINGS.md
+//        l.493, LR370: "What is under it keeps its choices, its focus and its layout and is drawn dimmed as a
+//        whole, as any screen under a prompt"), and of them all it asked of the sample: the pair of RESUME is
+//        gone and the other pair stands as far across as on the page that held the claim; RESUME takes no
+//        press and the ride's clock stands. In a window that has its keyboard the page that stood carries the
+//        pair, as in (1). In a window that has none its file carries no legend pair: the case asks THAT by
+//        name, and there the app refuses RESUME all the same and the word of RESUME (its control's) stands as
+//        often and as far across as before. The rule above is not turned, nor (1), nor (3).
 //   (3)  the road after the last lord's first Victory (tests/app/ending-road.test.ts, the same making): Mount
 //        won, the ending, the first viewing of the Credits, the World Map, each lost while it stands and taken
 //        back after. The rule above; which side of it a screen stands on is logged, not held.
@@ -42,6 +54,7 @@ import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
+import { stoodUnder, underLost } from '../../src/app/lost-over';
 import { CLEAR } from '../../src/app/settle';
 import { lordSection } from '../../src/sim/boss/lords/numbers';
 import { levelId } from '../../src/sim/contract/data';
@@ -52,6 +65,7 @@ import { CONTINUE } from '../../src/ui/binders/results';
 import { LANDS } from '../../src/ui/binders/world_map';
 import { controlId, takesPress } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
+import type { ScreenNow } from '../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { words } from '../../src/ui/words';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
@@ -105,8 +119,18 @@ function controlsOf(file: LayoutFile): Set<string> {
   })(file.elements);
   return out;
 }
-/** The carried file of the screen showing, at the first Text size (no page here sets another). */
-const carried = (core: Core): LayoutFile => layoutFile(core.screen().id, core.screen().moment ?? core.screen().id, core.layout().family);
+/**
+ * The file the page lays on the screen showing, at the first Text size (no page here sets another): its carried
+ * file. A CLAUSE TURNED (row O2639, the lead's sa163; see (2) above): under the lost controller's panel over a
+ * page that halts the ride the page lays THE PAGE THAT STOOD with the panel's own layer over it
+ * (src/app/lost-over.ts `stoodUnder`, `underLost`, as tests/app/helpers.ts `composed` lays it), not the panel's
+ * carried file whole, whose legend is its sample of a Pause. The pairs are read off what is laid.
+ */
+const carried = (core: Core): LayoutFile => {
+  const file = (screen: ScreenNow): LayoutFile => layoutFile(screen.id, screen.moment ?? screen.id, core.layout().family);
+  const stood = stoodUnder(core.screen(), core.state(), core.ui());
+  return stood === null ? file(core.screen()) : underLost(file(stood.screen), file(core.screen()));
+};
 /** The pairs of the screen showing whose word names a control of its file, and the rest. */
 function legendOf(core: Core): { named: Pair[]; rest: Pair[] } {
   const file = carried(core);
@@ -194,16 +218,27 @@ describe('row O3034, the measure on the other screens: a legend pair is drawn if
       const { core } = at;
       const screen = core.screen();
       const { named, rest, before } = all(core);
+      // (2), A CLAUSE TURNED: the page that stood under the panel carries no legend pair in a window without its keyboard, asked by name.
+      const bare = lost && !KEYED.includes(window);
+      const label = drawn(core, words(RESUME));
+      if (bare) {
+        expect([...named, ...rest].map((pair) => pair.key), 'the page that stood carries no legend pair in a window that has no keyboard').toEqual([]);
+        expect(label.length, 'the word of RESUME is drawn there, its control\'s').toBeGreaterThan(0);
+      }
       // CONTROL: the file carries the pair of RESUME and one pair more, and the page that holds the claim draws them.
-      expect(named.map((pair) => pair.key)).toEqual([RESUME]);
-      expect(rest.length).toBeGreaterThan(0);
+      if (!bare) expect(named.map((pair) => pair.key)).toEqual([RESUME]);
+      if (!bare) expect(rest.length).toBeGreaterThan(0);
       for (const [pair, was] of before) { expect(was.word.length, `"${words(pair.key)}" is drawn`).toBeGreaterThan(0); expect(was.cap.length, `the cap "${pair.cap.text}" is drawn`).toBeGreaterThan(0); }
       expect(core.shut(RESUME), 'the page that holds the claim is refused no RESUME').toBe(false);
 
       await lose(at);
       expect(core.screen(), 'the page stays where it stood').toEqual(screen);
       // CONTROL: the app refuses RESUME there, so the rule is asked on its refusing side.
-      expect(holdsRule(core, before, `${window}, ${where}`)).toEqual([RESUME]);
+      expect(holdsRule(core, before, `${window}, ${where}`)).toEqual(bare ? [] : [RESUME]);
+      if (bare) {
+        expect(core.shut(RESUME), 'the app refuses RESUME there all the same').toBe(true);
+        expect(drawn(core, words(RESUME)), 'the word of RESUME stands as often and as far across as before').toEqual(label);
+      }
       const tick = core.state()!.clock.tick;
       expect(core.act(RESUME), 'RESUME takes no press').toBe('none');
       for (let n = 0; n < core.data.stepHz; n += 1) core.step();
