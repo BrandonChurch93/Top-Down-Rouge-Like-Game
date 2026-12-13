@@ -3,20 +3,20 @@
  "part": "pictures",
  "note": "The menus' pictures: single pictures a screen of the menus places by the `name` on its row of `sheets[]`, made by pipeline/art/pictures.mjs inside npm run art from assets-src/pictures/recipe.json; never by hand. Each is its picture whole, at its own size; nothing is cut, scaled or repainted. `frames{}` traces each to its originals (tools/marks.mjs); `pictures{}` holds the sha256 of the PNG each was read from.",
  "sources": {
-  "assets-src/pictures/recipe.json": "71cbb5ef7eb32f596334ea524ac69361ad6901172014f653f6ddfbc7e10e65de"
+  "assets-src/pictures/recipe.json": "e172ca6eafc39c5458cbcf5ce92cea15f4914a93182d1dba2ff88f22d55bfa7a"
  },
  "pictures": {
   "assets-src/pictures/tiles/enemy_land1_battering_rammer.png": "28804ef588a0c7efe0a4c803e9b7880ff559c44eba00a99c7d4973b6285c4901",
   "assets-src/pictures/tiles/enemy_land1_battlement_gargoyle.png": "a407be53d755672eca4cc3f6f0c7235c6e4660a4bcbb85ab4d6cdc30132b24da",
   "assets-src/pictures/tiles/enemy_land1_boar_raider.png": "2418cb9778414a8075a5933d853edabe83188af6ab704b3d14e5f516956da8e9",
   "assets-src/pictures/tiles/enemy_land1_brigand_crossbowman.png": "4b3b679be799aacb8b709011d756fa1964538e118d4acbb86e13d75ac1b1a340",
-  "assets-src/pictures/tiles/enemy_land1_brigand_quarrelmaster.png": "21819cebb339e1bbaae0d6fc16c92bc50cd9a7fa455f15d8098b77618cd36f99",
+  "assets-src/pictures/tiles/enemy_land1_brigand_quarrelmaster.png": "9e0ea847a625282d24aa73fbf612f9f14a99b4cccbd27ee00ae9e56c4cb2234d",
   "assets-src/pictures/tiles/enemy_land1_camp_looter.png": "aa2795895f972b1d98e9dafcd44a6f5248e3696868b839acefe4b30caf55c688",
   "assets-src/pictures/tiles/enemy_land1_carrion_crow_swarm.png": "48a79d6393b8fed695d9dc18f799e9b3c5170987ead9b870798ae48fd8f056c9",
   "assets-src/pictures/tiles/enemy_land1_castellan_vane.png": "9c84f6e3d5fa502b543cd4c5a62346d1996bb6dba76c15ea4a7f217aa0947c28",
   "assets-src/pictures/tiles/enemy_land1_castellan_vane_phase2.png": "af6da8a605aa01cc50d81f282ba04700d81e25e91aa61b9aa46e98c471ccdacf",
   "assets-src/pictures/tiles/enemy_land1_castellan_vane_phase3.png": "2b9d127cb77047aadb9546a552d5927021b7c603eb8b34c7c11ba06dbb313a59",
-  "assets-src/pictures/tiles/enemy_land1_fox_plunder_rider.png": "81da912bc515d018c1ea967a3848cfe2c604aa3e8b403ae5f3e4e1f87546dc0b",
+  "assets-src/pictures/tiles/enemy_land1_fox_plunder_rider.png": "8331e5c197d09ec8d88cf89df4c021e74de37c3ce9c1f39c0cf65460818de525",
   "assets-src/pictures/tiles/enemy_land1_gargoyle_hound.png": "c58e3d712905462581daf5d073fbc4e12670c84262a28bbffb8f113d611d7fcd",
   "assets-src/pictures/tiles/enemy_land1_giant_battering_rammer.png": "39a0e04fb180e82ca5fed046d21119f7a3a562a7d3a9df4bb3eb29defe7f22d4",
   "assets-src/pictures/tiles/enemy_land1_giant_boar_raider.png": "9b3c0cd316c604107aa95ffa87d17519f4f6db769ed89404bc85bbdcc1903dd3",
@@ -38,13 +38,13 @@
   "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png": "05ad75510ef22d956759929c7bfd30226474ecadd29f5d61fa25b65e977133fd",
   "assets-src/body-la1-boar-raider/original/t2_idlehit.png": "17780fad2e9f63e1d41b29d3df05827a6435bd887f8dc62320549c4a0b8a55b0",
   "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png": "9399514ce6470ed592599b17f771561a2081d0b281a69cf28f569853cd770946",
-  "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png": "232fb13e53dfaf9fb5aea750256e043cf1823b6c54d23ad6615f3ac5428087f8",
+  "assets-src/body-la1-brigand-quarrelmaster/original/t1_open.png": "b88d9a860cea52e18bbf87a6d93d868c512045a00a401f1c2ef1f074ac44a87f",
   "assets-src/body-la1-camp-looter/original/t1_idlehit.png": "881218265cc7c1a9d810ae732efb4b3a417d618a2186365f803f226bbd82d16e",
   "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04",
   "assets-src/body-la1-castellan-vane/original/t1_p1march.png": "1559e4dc5ead1e4c295256af61ac178d99154119072ace4c83ff38ce75186619",
   "assets-src/body-la1-castellan-vane/original/t2_p2flinch.png": "b5997a16f5cd9244f9450b329d32b634b5658d6616bbb53f52078facc9093333",
   "assets-src/body-la1-castellan-vane/original/t5_p3rest.png": "9456b2a8b73ad804e5d4f081470210201cef116d34e82189d1a7ce5e059a9d25",
-  "assets-src/body-la1-fox-plunder-rider/original/t1_boar.png": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
+  "assets-src/body-la1-fox-plunder-rider/original/t1_breath.png": "781c4100498357ef7b9915dc984c6e0fe06feb91f6dec1a040ad94b83dd1bb59",
   "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png": "5569bfe9eb97166c624a7734fb39c0341b2976e69e39b78bf9c641688e1dc6c7",
   "assets-src/body-la1-giant-battering-rammer/original/t1_move.png": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4",
   "assets-src/body-la1-giant-boar-raider/original/t3_move.png": "08cacb4a4e9d6e08519029524343e5b8b95e033c57c910eaaf1378f469c9e4ff",
@@ -113,10 +113,10 @@
   {
    "file": "enemy_land1_brigand_quarrelmaster.webp",
    "name": "picture.enemy_la1_brigand_quarrelmaster",
-   "width": 347,
-   "height": 510,
-   "bytes": 63530,
-   "sha256": "1415462c53e6bdc717e9c8beec77179a7d1511dbb7b4b1a5d66e67384178fd4c",
+   "width": 430,
+   "height": 482,
+   "bytes": 93798,
+   "sha256": "5141d87fcd505d30e757a5665346eca52c4fcb24abb513946fd12a90f268ae44",
    "lossy": 90,
    "method": 4,
    "hold": "menus"
@@ -179,10 +179,10 @@
   {
    "file": "enemy_land1_fox_plunder_rider.webp",
    "name": "picture.enemy_la1_fox_plunder_rider",
-   "width": 490,
-   "height": 312,
-   "bytes": 48080,
-   "sha256": "f439fe918aaf326112e5e36aea68d14c9a702dbc02bf401546f1d45b2c8f5c38",
+   "width": 472,
+   "height": 484,
+   "bytes": 64386,
+   "sha256": "bcf1a4527baeebdbdca0aa1a49240b46684e884e0496c22852a2ba2c2a43d882",
    "lossy": 90,
    "method": 4,
    "hold": "menus"
@@ -378,7 +378,7 @@
   "enemy_land1_brigand_quarrelmaster/whole": {
    "sheet": 4,
    "from": [
-    "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png"
+    "assets-src/body-la1-brigand-quarrelmaster/original/t1_open.png"
    ]
   },
   "enemy_land1_camp_looter/whole": {
@@ -414,7 +414,7 @@
   "enemy_land1_fox_plunder_rider/whole": {
    "sheet": 10,
    "from": [
-    "assets-src/body-la1-fox-plunder-rider/original/t1_boar.png"
+    "assets-src/body-la1-fox-plunder-rider/original/t1_breath.png"
    ]
   },
   "enemy_land1_gargoyle_hound/whole": {
@@ -512,5 +512,5 @@
    ]
   }
  },
- "memoryBytes": 25739724
+ "memoryBytes": 26163156
 }

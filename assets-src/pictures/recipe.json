@@ -98,12 +98,12 @@
   {
    "id": "enemy_land1_brigand_quarrelmaster",
    "name": "picture.enemy_la1_brigand_quarrelmaster",
-   "what": "the Bestiary's picture of enemy_la1_brigand_quarrelmaster: the frame move-1 of body-la1-brigand-quarrelmaster (keys/move-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "what": "the Bestiary's picture of enemy_la1_brigand_quarrelmaster: the frame open-1 of body-la1-brigand-quarrelmaster (keys/open-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
    "picture": "assets-src/pictures/tiles/enemy_land1_brigand_quarrelmaster.png",
-   "sha256": "21819cebb339e1bbaae0d6fc16c92bc50cd9a7fa455f15d8098b77618cd36f99",
+   "sha256": "9e0ea847a625282d24aa73fbf612f9f14a99b4cccbd27ee00ae9e56c4cb2234d",
    "made": "assets-src/pictures/tiles.json",
    "from": [
-    "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png"
+    "assets-src/body-la1-brigand-quarrelmaster/original/t1_open.png"
    ],
    "lossless": false,
    "quality": 90,
@@ -188,12 +188,12 @@
   {
    "id": "enemy_land1_fox_plunder_rider",
    "name": "picture.enemy_la1_fox_plunder_rider",
-   "what": "the Bestiary's picture of enemy_la1_fox_plunder_rider: the frame move-1 of body-la1-fox-plunder-rider (keys/move-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "what": "the Bestiary's picture of enemy_la1_fox_plunder_rider: the frame open-1 of body-la1-fox-plunder-rider (keys/open-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
    "picture": "assets-src/pictures/tiles/enemy_land1_fox_plunder_rider.png",
-   "sha256": "81da912bc515d018c1ea967a3848cfe2c604aa3e8b403ae5f3e4e1f87546dc0b",
+   "sha256": "8331e5c197d09ec8d88cf89df4c021e74de37c3ce9c1f39c0cf65460818de525",
    "made": "assets-src/pictures/tiles.json",
    "from": [
-    "assets-src/body-la1-fox-plunder-rider/original/t1_boar.png"
+    "assets-src/body-la1-fox-plunder-rider/original/t1_breath.png"
    ],
    "lossless": false,
    "quality": 90,

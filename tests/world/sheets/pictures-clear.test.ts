@@ -13,7 +13,7 @@ import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { blank } from '../../../pipeline/art/lib/image.mjs';
 import { encodePng } from '../../../pipeline/art/lib/png.mjs';
-import { decodeWebp } from '../../../pipeline/art/lib/webp.mjs';
+import { decodeWebp, encodeWebp, encodeWebpAlpha, encodeWebpLossy } from '../../../pipeline/art/lib/webp.mjs';
 import { PICTURES, buildPictures, readRecipe } from '../../../pipeline/art/pictures.mjs';
 import { HOLD_FIELD, MENUS } from '../../../src/app/doorways/picture-memory.mjs';
 
@@ -40,14 +40,17 @@ const QUALITY = 70;
 const METHOD = 4;
 /** One step over the writer's highest method (pipeline/art/lib/webp.mjs: "the writer's method (0 to 6"). */
 const NO_METHOD = 7;
+/** Another quality and another method of the test's own, to tell that the row's two words reach the writer. */
+const OTHER_QUALITY = QUALITY - 1;
+const OTHER_METHOD = 0;
 const ROW = { id: 'clear', name: 'picture.clear', picture: AT, sha256: sha(PNG), from: [ORIGINAL], lossless: false, quality: QUALITY, method: METHOD, status: 'made by a test' };
 
 let made = 0;
-const rootOf = (row: Record<string, unknown>): string => {
+const rootOf = (row: Record<string, unknown>, png: Buffer = PNG): string => {
   const root = join(WORK, `root-${made += 1}`);
   const lay = (path: string, bytes: Uint8Array | string): void => { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), bytes); };
   lay(PICTURES.recipe, JSON.stringify({ part: 'pictures', pictures: [row] }));
-  lay(AT, PNG);
+  lay(AT, png);
   lay(ORIGINAL, 'the first original');
   return root;
 };
@@ -69,6 +72,32 @@ describe('a picture with a clear ground, written lossy with its alpha kept whole
     const row = built.json!.sheets[0];
     expect(row).toMatchObject({ file: 'clear.webp', name: 'picture.clear', width: W, height: H, bytes: file.length, lossy: QUALITY, method: METHOD, [HOLD_FIELD]: MENUS });
     expect(built.json!.memoryBytes).toBe(W * H * 4);
+  }, SLOW_MS);
+
+  it('the file is the writer\'s own of the row\'s quality and method, and of no other: not the lossless one, not the opaque one', () => {
+    // FOUND by reading the script against this file (Dec 12, 2026, 8:50 PM MT): the clause above held the alpha
+    // and the row's words, and would have passed a file written lossless, or at another quality or method.
+    const bytesOf = (row: Record<string, unknown>): string => sha((buildPictures(rootOf(row)) as Built).files.get('clear.webp')!);
+    const asked = sha(encodeWebpAlpha(clear(), QUALITY, METHOD) as Buffer);
+    const quality = sha(encodeWebpAlpha(clear(), OTHER_QUALITY, METHOD) as Buffer);
+    const method = sha(encodeWebpAlpha(clear(), QUALITY, OTHER_METHOD) as Buffer);
+    // the red control: on the test's picture each of the two words, and the writer chosen, tells in the bytes
+    expect(new Set([asked, quality, method, sha(encodeWebp(clear()) as Buffer), sha(encodeWebpLossy(clear(), QUALITY) as Buffer)]).size).toBe(5);
+    expect(bytesOf(ROW)).toBe(asked);
+    expect(bytesOf({ ...ROW, quality: OTHER_QUALITY })).toBe(quality);
+    expect(bytesOf({ ...ROW, method: OTHER_METHOD })).toBe(method);
+  }, SLOW_MS);
+
+  it('an opaque picture asked lossy with no method is written as before, and its row carries no method', () => {
+    const opaque = clear();
+    for (let i = 0; i < W * H; i++) opaque.data[i * 4 + 3] = 255;
+    const png = encodePng(opaque) as Buffer;
+    const { method: _left, ...row } = ROW;
+    const built = buildPictures(rootOf({ ...row, sha256: sha(png) }, png)) as Built;
+    expect(built.faults).toEqual([]);
+    expect(sha(built.files.get('clear.webp')!)).toBe(sha(encodeWebpLossy(opaque, QUALITY) as Buffer));
+    expect(built.json!.sheets[0]).toMatchObject({ file: 'clear.webp', lossy: QUALITY });
+    expect(Object.hasOwn(built.json!.sheets[0], 'method')).toBe(false);
   }, SLOW_MS);
 
   it('the same row without the method keeps its old answer: a lossy file is for an opaque picture alone', () => {

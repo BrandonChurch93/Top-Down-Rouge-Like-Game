@@ -16,8 +16,10 @@
 //
 // WHAT IS READ, and nothing of it is typed here: the list (assets-src/pictures/tiles.json) names the screen's
 // folder of composed files, the packs whose bodies are cut, the sets a standing body is looked for in, and the
-// picks of a frame where a body has none of those sets. A composed file names a body's picture as the planning
-// cached it, `art/cache/<id>.webp`, or a larger cut of it, `<id>_<n>.webp`; the app asks both by one row,
+// picks of a frame where a body has none of those sets, or is painted in layers (a part that carries a
+// `layers.json`: a key of its standing sets may be one layer alone, so it MUST be picked).
+// A composed file names a body's picture as the planning cached it, `art/cache/<id>.webp`, or a larger cut of
+// it, `<id>_<n>.webp`; the app asks both by one row,
 // `picture.<id>` (src/ui/menu-pictures.ts l.38 to l.46), so one picture serves both. The id is the `look` of a
 // part's manifest (assets-src/<part>/part.json, `looks[]`, kind `enemy`); of the parts that carry it the first
 // by its folder's name is the body as it first stands (the same body's tougher and elite parts follow it by
@@ -172,6 +174,9 @@ export function buildTiles(root = ROOT) {
     if (!m) { faults.push(`${TILES.list}: the pick of ${id} names ${part}, which is no part of the packs ${list.packs.join(', ')}`); continue; }
     let frameName = pick ? pick.frame : undefined;
     if (!pick) {
+      // a part painted in layers: a key of its standing sets may be one layer alone (the mount with no rider, the
+      // body with no arms), so the rule of the sets is not trusted for it and the list names a whole key
+      if (existsSync(join(root, TILES.parts, part, TILES.layers))) { faults.push(`${id}: ${part} is painted in layers (${TILES.parts}/${part}/${TILES.layers}), so no key of its sets is surely the whole body; name a whole key in \`picks\` of ${TILES.list}`); continue; }
       const sets = byLook.get(id).look.sets ?? {};
       const set = list.sets.find((s) => Array.isArray(sets[s]) && sets[s].length > 0);
       if (set === undefined) { faults.push(`${id}: ${part} has none of the sets ${list.sets.join(', ')}; name its frame in \`picks\` of ${TILES.list}`); continue; }
