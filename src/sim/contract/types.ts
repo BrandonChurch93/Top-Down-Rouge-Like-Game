@@ -861,6 +861,15 @@ export interface Enemy {
   /** E5 (ENEMIES-behaviours.md l.417): the War Banner's rally stands on this body until this tick, for the scene's pennant. The rule itself stays in the enemies' own bag. Absent = none. */
   rallyUntil?: Tick;
   /**
+   * O3597, R142 (ENEMIES-bosses.md l.502, the Warlord's Roar: "Every guard it passes takes a pale gold rim glow
+   * (an on-body buff cue, to be drawn; never the danger colour) and moves one speed step faster", "It does not
+   * stack"; kit/REQUESTS.md R142; the lead's pr289 (2) of Dec 13, 2026): a boss's haste stands
+   * on this body until this tick, for the pale gold rim of the body's picture. Absent = none. Written by the
+   * boss that hastes its helpers, on each of them; started again, the one tick is written anew. Read by the
+   * pictures alone: the rule itself (the speed step, E7 (a) below) stays with its boss.
+   */
+  hasteUntil?: Tick;
+  /**
    * R130 (ENEMIES-behaviours.md l.428, the elite War Banner's Marching Rally: "At 1.50 s after release, one
    * harmless bone pulse restores the next-Graze boost on each live link that has used it; any unused boost
    * remains one"; the lead's order of Dec 4, 2026, 9:58 PM MT): the tick on which a rally's refresh last
@@ -885,7 +894,7 @@ export interface Enemy {
    * helper paces while its boss tells, a lord lets one helper strike at a time); absent = no hold. Written
    * by the boss or the lord, read by the body's owner where a body may start a tell.
    * E7 (a), words: a boss's speed step on its helpers for a time goes by the rally's link, speed only, with
-   * no stack; it has no field here.
+   * no stack; the rule has no field here (its picture's word: hasteUntil, above).
    */
   holdAttackUntil?: Tick;
   /**

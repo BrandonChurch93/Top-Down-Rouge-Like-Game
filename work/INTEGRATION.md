@@ -3635,3 +3635,12 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - GREEN, MEASURED 6:07 AM MT on the merged tree: `tsc` 0; `node tools/skips.mjs --check` PASS, 168 rows; `tests/sim/contract` whole with `tests/world/marks/paint-cut.test.ts`: 132 files, 1,063 of 1,063 (`world-line-walls` 8 of 8; `revision1.test.ts` green on this head).
 - NOT RUN: the whole test list; the build; the scenes' own set.
 - BESIDE IT, my fault and no red of main: lot 6 of the landing builder's whole list on main (439 files) rode first on my second tree, whose cut left out `bots/`, `public/` and `assets-src`: 32 files failed for want of those paths (5:28 to 5:57 AM MT). On the widened cut the 32 pass. The whole lot rides once more from 6:08 AM MT, so that no pass is hollow.
+
+### The tick until which a boss's haste stands on a body: `Enemy.hasteUntil` (`agent/contract-o3597-haste`; Dec 13, 2026, 6:49 AM MT; `kit/REQUESTS.md` R142; the keeper's row O3597; the lead's pr289 (2) of 4:59 AM MT)
+- THE WORD: `hasteUntil?: Tick` on `Enemy` (`src/sim/contract/types.ts`, beside `rallyUntil`); the sentence of E7 (a) in the same file turned in place to name it. The section in `src/sim/contract/README.md`, at its end.
+- THE ORDER AFTER IT (pr289 (2), pr291 (3)): the boss builder writes it in `src/sim/boss/warlord.ts` (its bag `hasted` holds the guards and the ticks), red first; then the world item and the scene carry it; then the bodies' builder draws the rim. None of the three is in this head.
+- WHAT MOVES: no state by this head (nobody writes the word). It is a part of the state from the rev that fills it. The head is a MOVER by what lies under it (over 4d9badb3, the line of the cure of pb129).
+- RED FIRST, MEASURED on the test alone over 4d9badb3 (`232d1e75`): `tsc` WHOLE 9 errors, each TS2339, each in `tests/sim/contract/haste-until.test.ts`.
+- GREEN, MEASURED with the door laid, 6:49 AM MT: that file alone 4 of 4; `tsc` WHOLE 0; `node tools/skips.mjs --check` PASS, 181 rows.
+- NOT RUN: any other test file; the contract folder whole; the whole list; the build. NOT COUNTED BY A RIDE: the places that name a line of `types.ts` beyond l.862, each now 9 lines further down.
+- UNDO: the nine lines out of `types.ts`, the sentence of E7 (a) back, the README's section, this section and the test file out.

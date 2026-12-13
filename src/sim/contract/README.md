@@ -1647,3 +1647,15 @@ The rule: `kit/addenda/014-the-hierarchs-standard.md`, rule 1: "A fight of the H
 - A lord's frame is not owed the key: no reader clears in a lord's warning (`enemyId` is not -1 there).
 - HELD by `tests/sim/contract/cleared-before.test.ts` (7 tests): the reader, the guard, the hash, the sentence with the plan's line, and that the bed asks the guard.
 - NOT HELD here, each its owner's, over this door: that the boss writes the key at a take-up after the clearing (the boss builder's red on the real loop and his line in layWarning); that the enemies' fieldClears reads it (the enemies' builder's line).
+
+### The tick until which a boss's haste stands on a body: `Enemy.hasteUntil` (Dec 13, 2026; `kit/REQUESTS.md` R142; the keeper's row O3597; the lead's ruling pr289 (2) of 4:59 AM MT, "YES, name and kind stand")
+
+The plan: `ENEMIES-bosses.md` l.502 (the Warlord's Rallying Roar: "Every guard it passes takes a pale gold rim glow (an on-body buff cue, to be drawn; never the danger colour) and moves one speed step faster", "It does not stack", "Other buffs (the banner's glow) are separate and both apply"). The haste stood in the Warlord's bag alone (`hasted` of `src/sim/boss/warlord.ts`), which no painter reads: the rim could not be drawn (R142).
+
+- THE WORD (`types.ts`, `Enemy`, beside `rallyUntil`): `hasteUntil?: Tick`, the tick until which a boss's haste stands on this body. Optional; absent = none. One word, no type more, no event, no call.
+- WHO WRITES: the boss that hastes its helpers (the boss builder, `src/sim/boss/warlord.ts`), on each guard the gust passes; a haste started again writes the one tick anew; taken off where the bag forgets the haste. Not filled in this cut.
+- WHO READS: the pictures alone (the world item and the scene carry it; the bodies' builder draws the rim). The rule (the speed step; `types.ts`, E7 (a)) stays with its boss and no reader reads it from this word.
+- IT IS A PART OF THE STATE: the hash moves with it. This cut moves no state (nobody writes the word yet); the rev that FILLS it moves the state of a fight where a Roar's gust passes a guard, and the stored rides that hold one are made anew with that rev.
+- UNDO: the nine lines of the word out of `types.ts`, the one sentence of E7 (a) back to "it has no field here", this section and the test file out.
+
+How it is held: `tests/sim/contract/haste-until.test.ts` (4 tests; red first by tsc with no such word): absent on a spawned body and read guarded; written, the hash moves with it and with its tick and comes back when it is taken off; beside `rallyUntil`, each moves the hash alone, and both go through a save whole; a tick and nothing else (tsc).
