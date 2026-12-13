@@ -4,7 +4,7 @@
 // lists' fixture where the road hands none. See src/ui/bind.ts for a binder's shape.
 import { levels } from '../../data/index';
 import { NO_VALUE, clockText, count, each, kids, named, setPips, setText, setVars } from '../bind';
-import type { Binder } from '../bind';
+import type { BindContext, Binder } from '../bind';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { layOwnPointedRules } from '../own-rules';
 import { wordWidth } from '../own-words';
@@ -49,8 +49,8 @@ export function resumeMoment(view: ResumeView, discarding = false, moments: read
 /**
  * The moment with a tile's name plate. Given the moments the family holds a layout of (the road's
  * `where.moments`), `resumeMoment` names it for a view with a tile named: the sideways phone alone holds it
- * (the other shapes write the names under the tiles, game-plan/SCREENS-menus.md l.545). STATED: the lists
- * composed no plate over the restart note (`boss_note`); a tile named there shows no name.
+ * (the other shapes write the names under the tiles, game-plan/SCREENS-menus.md l.545). The lists composed no
+ * plate over the restart note (`boss_note`): a tile named there takes the plate of this moment (`lendTip`).
  */
 export const TILE_NAME = 'tile_name';
 
@@ -347,10 +347,29 @@ function nameTile(elements: LayoutElement[], named: string | undefined, room: Ro
 }
 
 /**
- * Lay a view over a copy of a file of the panel. With the file's `room` the name plate of a tile (the sideways
- * phone's `tile_name`) takes the width of the name it shows.
+ * THE PLATE OF A TILE NAMED WHERE THE FILE HOLDS NONE (the rest of row O471 of the keeper's list). The plan
+ * asks the name of a tile tapped or in focus on the sideways phone and names no moment it is left out of
+ * (game-plan/SCREENS-menus.md l.545, LR500); the lists composed the plate in `tile_name` alone, so at a run
+ * saved inside a boss fight (`boss_note`) a tile named showed nothing on the one shape that writes no name
+ * under a tile.
+ * PICK J102 (SCREENS-menus.md l.545; no line of the plan says where the plate stands over the restart note):
+ * the plate is the family's own, a copy of the one its moment `tile_name` holds at the same Text size
+ * (BindContext.sibling), laid last, over all, and placed by the lists' own rule as there (`nameTile`). Where
+ * no such moment is to hand (a family that writes its names under its tiles, a file bound by hand, the page
+ * before the file has come) nothing is laid. To undo it: `show` called without `sibling`.
  */
-export function show(elements: LayoutElement[], view: ResumeView, room?: Room): void {
+function lendTip(elements: LayoutElement[], named: string | undefined, sibling: BindContext['sibling']): void {
+  if (named === undefined || sibling === undefined || tipOf(elements) !== null) return;
+  const lent = tipOf(sibling(TILE_NAME)?.elements ?? []);
+  if (lent !== null) elements.push(structuredClone(lent.tip));
+}
+
+/**
+ * Lay a view over a copy of a file of the panel. With the file's `room` the name plate of a tile (the sideways
+ * phone's `tile_name`) takes the width of the name it shows. With the family's other moments to hand
+ * (`sibling`) a tile named on a file that holds no plate takes the family's (`lendTip`).
+ */
+export function show(elements: LayoutElement[], view: ResumeView, room?: Room, sibling?: BindContext['sibling']): void {
   setText(named(elements, 'wallet'), count(view.wallet));
   setVars(elements, 'menu.main.land_line', { land: landOf(view.open.land), level: view.open.level });
   const run = view.run;
@@ -360,6 +379,7 @@ export function show(elements: LayoutElement[], view: ResumeView, room?: Room): 
   setVars(elements, 'menu.resume.level', { level: run.level });
   setVars(elements, 'menu.resume.clock', { clock: clockText(run.clock) });
   showLand(elements, run.land);
+  lendTip(elements, view.named, sibling);
   const pad = tipPad(elements, room);
   showCells(elements, run);
   nameTile(elements, view.named, room, pad);
@@ -373,7 +393,7 @@ export function show(elements: LayoutElement[], view: ResumeView, room?: Room): 
  * run's values leaves those values as the file holds them.
  */
 export const bind: Binder = walleted((elements, ctx) => {
-  show(elements, viewIn<ResumeView>(ctx) ?? shownView(), ctx.file);
+  show(elements, viewIn<ResumeView>(ctx) ?? shownView(), ctx.file, ctx.sibling);
   // Every stand-in of the pointed rule that is this screen's own is laid from the kit (src/ui/pointed-rule.ts:
   // arm, star, arm mirrored in the rule's own box), after the view; a rule of the screen copied behind it stays
   // as that screen's own binder leaves it (src/ui/own-rules.ts).
