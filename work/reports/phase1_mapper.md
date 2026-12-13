@@ -1,5 +1,69 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 12, 10:02 PM MT: picks 1689 to 1719, rows O3494 to O3499 set aside, O3493 withdrawn, the lead's sa142, scene228, wsb226, KEEPER 316f
+
+Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; no file of the game was touched. The list stands at rev 315 (c6dc048fec08035b155872c0c6b71f6552a8c034 on agent/phase2-map); rev 316 waits the landing (kp87). MEASURED by me in this stretch: free disk 11,513 MB at 10:01 PM; in my store (no blobs, under the flag) the subject of commit d3de8f3e6d74855c9671ee9b407abeed20dcb12c ("The working sheet of the mount band with the line of the stage, ways E and F: hand-set, nothing built"); the counts of my store of rev 315 named below.
+
+### Sent to the lead
+
+- KEEPER 316f, 9:50 PM, HIGH (FOR-LEAD-316f.txt, md5 221dcdd28e0397f04e6dcfea301d21a7): the ONE list of kp110 (2) (floor reader 4's LOT APV); cm252 (2) done; the correction to cm251 (2); O2152's count by names (1,249 pictures, 1,216 named, 33 with no row, by floor reader 1 on 02dfdff035c829feb1a1b9021385ca3a125d15e6); O3487 after the answers; four questions with my picks.
+- ANSWERED: question 1 by the lead's sa142 (9:57 PM): he differs from my pick. A thumb anchored before the hand opened and still down when live play starts keeps its anchor and steers from the first live step; a finger that came down inside the hand holds no anchor (his picks of Dec 6 stand for this case alone); as built at 985e4fac it is a fault of the kind of O3400, the apps builder's, marked. O3400's test says both cases, a clause each; O1874 and O1929 stay closed with the note that they hold for the second case alone.
+- NOT ANSWERED YET: question 2 (O1835 whose row; my pick the marks painter's), question 3 (kp94 (2) reaches 2a946e5b; my pick yes), question 4 (kp94 (1): no tie for O2048).
+
+### Rows set aside for rev 316 (reserved316.txt in my scratch; none is in a rev yet)
+
+- O3494 (contract builder): the sentence at BossFight.clearAt.
+- O3493: WITHDRAWN before it was laid (the sound owner's correction of 9:46 PM); the number is free.
+- O3495 (enemies builder; the boss builder's red first, the contract builder's word): the enemies' fieldClears runs a second time through a warning laid anew at a take-up of a built boss's fight, against H4. READ by the boss builder, NOT MEASURED. PICK 1699: no mark (a take-up lies behind the door of a kept ride). Ledger read first: no earlier line holds it.
+- O3496 (data builder): one entryKey a cue against a key for each body's sound (B429, B447). PICK 1700.
+- O3497 (ONE row of four owners, by the lead's scene228 (1)): the eleven calls that tell the scene a row is lowered and say no word of sunk. PICK 1709: laid under the first named, the roles builder; no mark until the list is read.
+- O3498 (scene builder with the marks painter, by the lead's rf122 (3) as the rider and field builder gives it): G2's last clause held in the state and in the picture by no test. PICK 1714: no mark (Land 3).
+- O3499 (the bodies' painters, named when it opens; waits on the look sample alone; the lead's wsb226 (6)): the Bestiary pictures of Land 1 and the reader's four findings. PICK 1717: no mark (behind a door).
+- O3489 TURNED: by the sound owner's PICK E8 (9:57 PM; ridden by him, not yet a commit) a pair at the first key whose cue holds its body's spawn line is held. The row holds EIGHT (B047, B057, B020, B108, B226, B373, B363, B447); eight struck (B449, B234, B238, B450 twice, B595, B331, B415: on a ride for B449 and B415 alone, by the boss builder's scratch test, STATED until a test holds it). His list: 17 pairs, 8 / 4 / 2 / 3. O3488's red: 065e6bc19f5a3550c030e687d03bd8f03971a324; O3477's one test: 347d5e0629d1c75b6947c4aae6d4c426c7e4417b.
+
+### Picks 1689 to 1719, each with its reason (plan line or lead's word in brackets)
+
+- 1689 riders builder: O2416's Land 5; why LA3.10 and LA4.10 clear 8 of 8, under O1888; O3037 [kp80].
+- 1690 sample mapper: LOT E1 (the members under a shared entry sound), LOT AQA (O3492's three), LOT AQB (a lord's one-time grants) [cm252 (2); pr231].
+- 1691 O2916: no new row for the knight who steers; the row does not close whole [the prober's line of 9:45 PM].
+- 1692 O3493 withdrawn; LOT E1's rows go into the sound owner's test as NOT READ [his correction].
+- 1693 floor reader 1: the rows that rest on the hand's stills, and files for O3236, O2573, O440 [kp108; kp110].
+- 1694 scene builder: O3323, O2482, O3283 with O3289 [kp80].
+- 1695 to 1697 floor readers 5, 6, 8: LOTS AQC to AQK [kp80].
+- 1698 the six iPad files of the two pick steps (O3449's part not cured): lent to G3 on the apps builder's yes, which came with one bound: the six are carried files, no line typed by hand [pm288; pm184].
+- 1699, 1700, 1709, 1714, 1717: the rows above.
+- 1701 O3489: yes to the boss builder's held test on the real loop; no second line typed for a pair at key 1 with a spawn line (it would sound twice); B447's key to the lead with my pick that the plan's key 2 stands [game-plan/SOUND.md l.150 as the sample mapper quotes it; cm252].
+- 1702 floor reader 2: LOT AQL (rides alone on 02dfdff0 for O2740, O3313), AQM (the expected fails of O2564, O1471, O2594), AQN (O1744's one count) [pm273: a close that rests on a line NOT RUN stays open].
+- 1703 floor reader 3: LOT AQO (O2964, a hastened ride: a SEEN serves, a NOT SEEN says nothing) [pm314], AQP (O2086's ride), AQQ (one measure of a named window inside a 1280 x 720 browser window) [kp108; kp110].
+- 1704 floor reader 4: LOT AQR (rows on heads not under main) [pm197; pr230 (3)], AQS (the run line of each close of rev 316) [kp71], AQT (O1802's doubt).
+- 1705 floor reader 7: LOT AQU (the new rows against kp103 and kp106), AQV (pm309's six), AQW (the 34 of kind (b) in one line) [kp84 (2)].
+- 1706 sound owner: O3334, O3301, O3149 [kp80].
+- 1707 O2152: one line asked of the giants painter, the floors builder, the knight painter. ANSWERED by two: the giants painter's 21 are his (8 kept, a row each in ASSETS.md; 13 not kept, moved); the knight painter's 4 of the Fox are not kept. 1716: the mount band's sheet asked of the apps builder. 1719: the giants painter's one head for both heaps after O3442 stands.
+- 1708 THE MARK: O2909 bears it at rev 316 [the lead's kp73 (13), kp78 (3), kp103: the Pause is inside]; my store let it fall at rev 311 (MEASURED in the store's words); O2086's mark lifted by the lead's fr4t8; O2491's line is pm311; O1576 closes on the prober's compare of 9:32:45 PM.
+- 1710 O2482 closes at rev 316 on tests/scenes/level/thawed.test.ts 6 of 6 alone on 02dfdff0 (the scene builder's ride, 9:53:05 PM) [pm184].
+- 1711 O367's built half has its two rides on 02dfdff0 (floor reader 2: fall-eased 9 of 9, death-moment 6 of 6).
+- 1712 floor reader 8's LOT AQJ: the owed lines of other seats; sent anew where not given (see NOT DONE).
+- 1713 one read for O3226 (the count of layout files that hold run.card.help_ on 02dfdff0): to floor reader 2.
+- 1715 rider and field builder: O3224, O3265, the lot O3205 with O3206 and O3215 [kp80].
+- 1718 floor reader 9: LOT AQX (the 25 rows said under 02dfdff0: the test and its ride for each), AQY (tests/sound/owed.test.ts), AQZ (three rows a .fails line names) [pm184; kp71].
+
+### Heads named to me in this stretch (each STATED by its owner; none compared by me)
+
+- scene builder: O3163 agent/scene-lowered-is-spent 62ec54b5545dd7fe496aac09a6510fb302ffcee2 (taken by the lead as a mover); O3323 2d3a1267cd84fb9c369dcfff55a018d02911e0ca (local, PASSED awaited); O3480 stays open until the lead's (2)(ii) is in; O2146 until he has seen the pair of stills.
+- boss builder: ONE head agent/boss_builder-o3030-one 37234c9ce5bf46f33d1585a69ccd89e3ea8b7433 (tests/sound/owed.test.ts 132 of 133 there, six lines of Land 7 red).
+- rider and field builder: O3361's first half agent/rider-rise-pool b87540f592308caf0d7a564c2271c2e959fda929.
+- knight painter: agent/knight-storm-layers 2a4494bb0748b0fd429f937b497b1d7efd31e98b, over c2070ff0, NOT over 02dfdff0: closes no row.
+- floors builder: O1735's twelfth sheet 08e46ae5895984e950389a9fa53ed14e4f99f093.
+- kit builder: KIT 187 agent/world-kit-forge 49c4f6f84bd4b1d005d6b4334967c5515b019b3d.
+- G3: O3449 cured in part on local 58f117f24e9d4bbca19a986c4c22ced05411006e.
+
+### NOT DONE
+
+- Rev 316: not built (no rev before the landing).
+- The five lines of floor reader 8's LOT AQJ still to send anew (G2 idle5, the kit builder kt107 (c), the capture builder cap97 (3), the prober bb112 (1), the effects painter idle1): next.
+- B447's key and the open questions 2 to 4: with my next mail to the lead.
+- UNKNOWN: whether a named window drawn inside a 1280 x 720 browser window lays its own family (floor reader 4's addendum; the measure is LOT AQQ); who cures the six of Land 7 in tests/sound/owed.test.ts.
+
 ## Dec 12, 9:41 PM MT: picks 1671 to 1688, rows O3487 to O3493 set aside, the lead's kp108 to kp111, cm250 to cm252, pb115, fb95, pr231, idle7, idle8
 
 Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; no file of the game was touched. The list stands at rev 315 (c6dc048fec08035b155872c0c6b71f6552a8c034 on agent/phase2-map, MEASURED earlier); rev 316 waits for the landing by the lead's kp87.
