@@ -17,10 +17,13 @@
 import './fit/limit-files';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
 import { compose } from '../../src/ui/compose';
 import ink from '../../src/ui/face-ink.json';
+import { COMMITTED, frameIn } from '../../src/ui/kit-register';
+import { widths } from '../../src/ui/own-words';
+import { capsOf } from '../../src/ui/strip-words';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { pinnedRect } from '../../src/ui/window-rule';
 import type { Pin } from '../../src/ui/window-rule';
@@ -36,22 +39,26 @@ const CARRIED = `src/ui/layouts/${SCREEN}`;
 const HUD = 'src/ui/layouts/hud/hud_wave';
 const MAKE = `make them: node ${SCRIPT}`;
 
-interface Family { window_pt: number[]; card_pt: number[]; tool_pt: number }
+interface Family { window_pt: number[]; card_pt: number[]; tool_pt: number; icon_pt: number }
 interface Inputs {
   floors: { finger_pt: number; text_pt: number };
   rule: { within_pt: number; rows_clear_pt: number };
   families: Record<string, Family>;
   tools: { order: string[]; count_pt: number };
   heading: { plate_max_pt: number; clear_pt: number };
+  well: { min_pt: number };
+  foot?: { clear_pt: number };
 }
-const inputs = (existsSync(INPUTS_FILE) ? JSON.parse(readFileSync(INPUTS_FILE, 'utf8')) : { floors: {}, rule: {}, families: {}, tools: { order: [] }, heading: {} }) as Inputs;
+const inputs = (existsSync(INPUTS_FILE) ? JSON.parse(readFileSync(INPUTS_FILE, 'utf8')) : { floors: {}, rule: {}, families: {}, tools: { order: [] }, heading: {}, well: {} }) as Inputs;
 const SCALES = rules.text_scales;
 /** A file's ending names its Text size in parts of a hundred (`_t125`), as the carried files are named. */
 const PER_CENT = 100;
 /** The middle of a length is its half. */
 const HALVES = 2;
 const ending = (scale: number) => (scale === SCALES[0] ? '' : `_t${Math.round(scale * PER_CENT)}`);
-const CAPS = (ink.weights as Record<string, { caps: number }>)['700']!.caps;
+/** The weight the hand's letters are measured at (src/ui/lay-hand.mjs `WEIGHT`). */
+const WEIGHT = '700';
+const CAPS = (ink.weights as Record<string, { caps: number }>)[WEIGHT]!.caps;
 /** The windows the lead's order names, in its order; the first alone is laid today (sa145 (4)). */
 const FAMILIES = ['sideways_phone'];
 const moments = (family: string) => readdirSync(CARRIED).filter((name) => name.endsWith(`_${family}.json`)).map((name) => name.slice(0, -`_${family}.json`.length)).sort();
@@ -95,6 +102,16 @@ const one = (h: Hand, name: string): Box => {
 const cardsOf = (h: Hand) => h.file.elements.filter((el) => el.name.startsWith('card ')).map((el) => one(h, el.name));
 const toolsOf = (h: Hand) => inputs.tools.order.map((id) => `tool ${id}`).filter((name) => h.carried.elements.some((el) => el.name === name)).map((name) => one(h, name));
 const inkTop = (b: Box, scale: number) => b.y + b.h / 2 - (CAPS * b.el.size! * (b.el.scales === false ? 1 : scale)) / 2;
+
+/** The painter, for its own sums of a word's place; asked for once a page's `navigator` stands, which its drawing library reads as it loads. */
+type Paint = typeof import('../../src/ui/paint');
+let paint: Paint;
+beforeAll(async () => {
+  if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
+  paint = await import('../../src/ui/paint');
+  // The widths' table, so that the composer tells a word its lines as the page does (src/ui/line-break.ts `linesTold`).
+  await widths();
+});
 
 describe('the Level up hand is laid by its script, by the boxes of the plan (addenda 037 rule 8 and 038)', () => {
   it('every moment of the hand stands laid for the three Text sizes, and each file is what the script lays', () => {
@@ -249,6 +266,130 @@ describe('the Level up hand is laid by its script, by the boxes of the plan (add
         }
       }
     }
+  });
+
+  // FOUND ON THE FIRST STILL (Dec 13, 2026, 1:09 AM MT; the lead's sa149 holds it): a statement of two lines (the
+  // Whetstone's) ran under the foot of the card's frame at all three Text sizes, its second line cut half through
+  // at Text 100. The clause before this one asks the boxes inside the card's box; the frame's own band lies
+  // inside that box, and the script kept only its step there.
+  it('what a card says stays inside the band of its frame: no letter of its last line under the frame\'s foot', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    const face = ink as unknown as { rise: number; fall: number; weights: Record<string, { tails: Record<string, number> }> };
+    // The deepest tail of the face under its baseline, in em (face-ink.json `tails`: g, j, p, q, y).
+    const tail = Math.max(...Object.values(face.weights[WEIGHT]!.tails));
+    for (const h of hands) {
+      for (const card of cardsOf(h)) {
+        const frame = frameIn(COMMITTED, card.el.part!, card.el.slice_pt);
+        expect(frame, `${h.name}: ${card.name} is a frame of the kit with a band`).not.toBeNull();
+        const band = frame!.band;
+        const says = flat(card.el.children!, card.x, card.y).filter((piece) => !piece.name.startsWith('badge ') && piece.el.style !== undefined);
+        expect(says.length, `${h.name}: ${card.name} says something`).toBeGreaterThan(0);
+        for (const b of says) {
+          expect(b.x >= card.x + band && right(b) <= right(card) - band && b.y >= card.y + band, `${h.name}: ${b.name} inside the band of ${card.name} at its sides and head`).toBe(true);
+          // The foot by the INK: the browser lays a line of the face by its own rise and fall in the middle of
+          // the line's height, so the baseline of the last line and the deepest tail under it are told.
+          const size = b.el.size! * (b.el.scales === false ? 1 : h.scale);
+          const high = b.el.line_height ?? 1;
+          const lines = b.el.lines ?? 1;
+          const block = lines * high * size;
+          const under = b.y + b.h / HALVES + block / HALVES - high * size + ((high - face.rise - face.fall) / HALVES + face.rise + tail) * size;
+          expect(under, `${h.name}: the ink of ${b.name} ends ${(under - (foot(card) - band)).toFixed(1)} pt under the frame's band (${band.toFixed(1)} pt) of ${card.name}`).toBeLessThanOrEqual(foot(card) - band);
+        }
+      }
+    }
+  });
+
+  // FOUND ON THE STILLS AFTER THE FIRST CURE (the lead's sa151 (3) of Dec 13, 2026, 1:32 AM MT, by his eye and a
+  // count of pixel rows: "at Text 100 the tails of the lower line reach the inner dark line of the rim, no clear
+  // row between"; "my wish is that no tail touches that line at any Text size (one clear point, or what your rule
+  // gives)"). The clause above reckons the ink as a browser lays a line, the face in the middle of its height.
+  // THE PAGE SETS A BLOCK OF LINES ANOTHER WAY (src/ui/strip-words.ts `capsOnPlates`, the lead's ruling (A) of
+  // Dec 7, 2026: "a block of lines by the top of its first capitals and its last baseline"; a word of one line
+  // by its capitals; src/ui/paint.ts `wordPlace`: the first baseline on a whole point): MEASURED on the stills,
+  // the last baseline of the Whetstone's two lines stood 2 pt lower than that clause reckons at Text 100 and 125.
+  // So this clause asks the page itself: the composer's own items in every window of the family, each baseline
+  // by the painter's own sums, the deepest tail of the face under it.
+  it('as the page sets it, no tail of what a card says touches the band of its frame, and a clear the inputs name stands between (sa151 (3))', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    const face = ink as unknown as { rise: number; fall: number; weights: Record<string, { tails: Record<string, number>; hangs: Record<string, number> }> };
+    const clear = inputs.foot?.clear_pt;
+    const said = (text: string) => text.replace(/\s+/g, ' ').trim();
+    const touching: string[] = [];
+    let asked = 0;
+    for (const window of WINDOWS) {
+      const core = makeCore(window);
+      const lay = core.layout();
+      const unit = core.window().deviceScale;
+      for (const h of hands.filter((hand) => hand.family === lay.family)) {
+        const { items, controls } = compose(h.file, lay, { overScene: true, words, nameOf, deviceScale: unit });
+        for (const card of cardsOf(h)) {
+          const drawn = controls.find((c) => c.name === card.name)!.drawn;
+          const band = frameIn(COMMITTED, card.el.part!, card.el.slice_pt)!.band * lay.pxPerUnit;
+          for (const el of card.el.children!.filter((child) => child.text_key !== undefined && !child.name.startsWith('badge '))) {
+            const text = said(words(el.text_key!, el.vars as Record<string, string | number> | undefined));
+            const item = items.find((it) => it.kind === 'text' && said(it.told?.join(' ') ?? it.text) === text && it.rect.x >= drawn.x && it.rect.x + it.rect.width <= drawn.x + drawn.width && it.rect.y >= drawn.y);
+            expect(item, `${window}, ${h.name}: the composer lays "${text}" of ${card.name}`).toBeDefined();
+            if (item === undefined || item.kind !== 'text') continue;
+            asked += 1;
+            const lines = item.told?.length ?? 1;
+            const line = item.sizePx * Math.max(item.lineHeight, 1);
+            const weights = face.weights[String(item.weight)]!;
+            // The deepest ink under the baseline of the last line: the tails and the hanging marks of its own letters.
+            const last = item.told?.[lines - 1] ?? item.text;
+            const deep = Math.max(0, ...[...last].map((letter) => weights.tails[letter] ?? weights.hangs[letter] ?? 0)) * item.sizePx;
+            // A word of one line set by its capitals: their middle at the middle of its box (`inkRow`), less its lift.
+            const caps = item.caps === true && lines === 1 ? capsOf(item.sizePx, item.weight) : null;
+            // Else the painter's own place: the lines' block in the box, the first baseline on a whole point. A canvas
+            // whose own baseline is told as nothing over its top gives the baseline itself (`lineBox`, `wordPlace`).
+            const base = caps !== null
+              ? item.rect.y + item.rect.height / HALVES + caps / HALVES - (item.lift ?? 0)
+              : paint.wordPlace(item.rect, 'left', item.valign, 0, paint.lineBox(line, lines, { ascent: 0, content: line }, { rise: Math.round((face.rise * item.sizePx) / unit), fall: Math.round((face.fall * item.sizePx) / unit), unit }), 1).y;
+            const under = base + (lines - 1) * line + deep;
+            // The clear whole: the half point a baseline may be moved to stand on a whole point is the layer's to keep.
+            const most = drawn.y + drawn.height - band - (clear ?? 0) * lay.pxPerUnit;
+            if (under > most) touching.push(`${window}, ${h.name}: "${text}" of ${card.name} ends ${((under - most) / lay.pxPerUnit).toFixed(2)} pt too low`);
+          }
+        }
+      }
+    }
+    expect(asked, 'the sayings asked').toBeGreaterThan(0);
+    expect(touching).toEqual([]);
+    expect(clear ?? 0, `${INPUTS_FILE} names the clear between a card's last ink and its frame's band (foot.clear_pt)`).toBeGreaterThan(0);
+  });
+
+  // THE LEAD'S RULING sa150 (2) to (4) of Dec 13, 2026, 1:16 AM MT: "THE CARD GETS SHORTER BY ITS PICTURE WELL
+  // ALONE ... The letters keep their Text size, no floor is touched, the icon is drawn to the well, the partner
+  // icons keep their size"; "NOT FITTING is said only where the well would have to go under 56 pt".
+  it('where the frame\'s band eats the gaps the picture well gives and nothing else: a square well between its least and the plan\'s side, the art in it, the partners beside it at one size', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    const partners = new Set<number>();
+    for (const h of hands) {
+      const sides = new Set<number>();
+      for (const card of cardsOf(h)) {
+        const own = card.name.slice('card '.length);
+        const well = one(h, `${own} well`);
+        const art = one(h, `${own} art`);
+        expect(well.w, `${h.name}: ${well.name} is square`).toBe(well.h);
+        expect(well.w, `${h.name}: ${well.name} no smaller than its least`).toBeGreaterThanOrEqual(inputs.well.min_pt);
+        expect(well.w, `${h.name}: ${well.name} no larger than the plan's side`).toBeLessThanOrEqual(h.f.icon_pt);
+        expect(Math.abs(well.x + well.w / HALVES - (card.x + card.w / HALVES)), `${h.name}: ${well.name} in the middle of ${card.name}`).toBeLessThanOrEqual(inputs.rule.within_pt);
+        expect(art.x > well.x && right(art) < right(well) && art.y > well.y && foot(art) < foot(well), `${h.name}: ${art.name} inside ${well.name}`).toBe(true);
+        sides.add(well.w);
+        for (const partner of h.all.filter((b) => b.name.startsWith(`${own} evo `))) {
+          expect(partner.x, `${h.name}: ${partner.name} beside ${well.name}`).toBeGreaterThanOrEqual(right(well));
+          expect(partner.y >= well.y && foot(partner) <= foot(well), `${h.name}: ${partner.name} no higher and no lower than ${well.name}`).toBe(true);
+          partners.add(partner.w).add(partner.h);
+        }
+      }
+      expect([...sides], `${h.name}: one side for every well of the hand`).toHaveLength(1);
+      // The well stands smaller only where the hand is tight: there the gaps are the least the guard leaves.
+      if ([...sides][0]! < h.f.icon_pt) {
+        const tags = h.hand.filter((b) => b.name.startsWith('badge '));
+        const rows = h.all.filter((b) => isRow(b.name));
+        expect(Math.min(...tags.map((b) => b.y)) - Math.max(...rows.map(foot)), `${h.name}: a smaller well only where the tags stand at the rows' guard`).toBeLessThanOrEqual(inputs.rule.rows_clear_pt + inputs.rule.within_pt);
+      }
+    }
+    expect([...partners], 'the partners\' icons keep one size at every Text size').toHaveLength(1);
   });
 
   it('four tools at their true boxes, no caption on one (037 rule 5), a count plate on the rim of each that holds charges and Skip\'s plate on their line', () => {
