@@ -109,8 +109,8 @@ const BENT: Place[] = [{ x: 0.2, y: -1.4 }, { x: 0.3, y: -0.8 }, { x: 0.8, y: -0
 /** A second root: from the first's last place back over the seam, across the first at (-0.4, -0.45). */
 const SECOND: Place[] = [{ x: -0.4, y: 0.6 }, { x: 0.1, y: 0.9 }, { x: 0.3, y: 0.3 }, { x: -0.1, y: -0.3 }, { x: -0.7, y: -0.6 }];
 const P: Place = { x: 0.5, y: 0.5 };
-/** What is no root: no list of lists, no list, too few places, places that are none, one place over and over. */
-const NONE: unknown[] = [[], [[]], [[P]], [[P, P, P]], 'ab', 7, null, {}, [null, 3, 'ab', {}], [[{ x: NaN, y: 0 }, { x: 1, y: Infinity }]], [[{ x: 1 }, null, 'a', 4, P]]];
+/** What is no root: no list of lists, no list, too few places, places that are none, one place over and over, a line too long to measure. */
+const NONE: unknown[] = [[], [[]], [[P]], [[P, P, P]], 'ab', 7, null, {}, [null, 3, 'ab', {}], [[{ x: NaN, y: 0 }, { x: 1, y: Infinity }]], [[{ x: 1 }, null, 'a', 4, P]], [[{ x: -1e308, y: 0 }, { x: 1e308, y: 0 }]]];
 
 describe('the roots under the horse at the seam, the lists handed', () => {
   it('the test\'s own lists: every step as long as STEP at the least, the cue\'s line under half of it', () => {
@@ -130,7 +130,7 @@ describe('the roots under the horse at the seam, the lists handed', () => {
   });
 
   it('a place that is no place, or that lies on the one kept before it, is left out: the root of the places left', () => {
-    const junk: unknown[] = [BENT[0], BENT[0], null, { x: 'a', y: 1 }, BENT[1], { x: NaN, y: 2 }, BENT[1], BENT[2], 5, { y: 3 }, ...BENT.slice(3), BENT[7], BENT[7]];
+    const junk: unknown[] = [BENT[0], BENT[0], null, { x: 'a', y: 1 }, BENT[1], { x: NaN, y: 2 }, BENT[1], BENT[2], 5, { y: 3 }, { x: 0, y: NaN }, { x: 0, y: 'b' }, { x: 0 }, ...BENT.slice(3), BENT[7], BENT[7]];
     for (const pointL of POINTS) {
       const clean = parted([BENT], { pointL });
       expect(clean.roots.length).toBeGreaterThan(0);
@@ -188,6 +188,42 @@ describe('the roots under the horse at the seam, the lists handed', () => {
         expect(on(e)).toBe(NEUTRAL.outer);
         expect(on(dark - e)).toBe(NEUTRAL.outer);
         expect(on(dark + e)).toBe(NEUTRAL.inner);
+      }
+    }
+  });
+
+  it('the off-white ends a dark edge short of each tip ALONG THE LINE: a last step as short as the rider\'s last move, straight on or bent, and the same at the first tip', () => {
+    /** The place so far along a list from its first place. */
+    const along = (list: readonly Place[], far: number): Place => {
+      let left = far;
+      for (let i = 1; i < list.length; i++) {
+        const a = list[i - 1]!;
+        const b = list[i]!;
+        const long = Math.hypot(b.x - a.x, b.y - a.y);
+        if (left <= long || i === list.length - 1) return { x: a.x + ((b.x - a.x) / long) * left, y: a.y + ((b.y - a.y) / long) * left };
+        left -= long;
+      }
+      throw new Error('a list of one place');
+    };
+    const end = STRAIGHT[STRAIGHT.length - 1]!;
+    for (const pointL of POINTS) {
+      const dark = darkOf(pointL);
+      const e = dark / 20;
+      // STRAIGHT runs up the world; the short step turns off its way by so much (under a quarter turn: a tip
+      // that folds back lies in the line's own body, where no reading along the line holds).
+      for (const short of [dark / 3, dark - e, dark + e, dark * 2.5]) for (const turn of [0, 1, -1]) {
+        const grown: Place[] = [...STRAIGHT, { x: end.x + Math.cos(Math.PI / 2 + turn) * short, y: end.y + Math.sin(Math.PI / 2 + turn) * short }];
+        for (const list of [grown, [...grown].reverse()]) {
+          const parts = parted([list], { pointL }).roots;
+          for (const walk of [list, [...list].reverse()]) {
+            const seen = (far: number): number | null => { const p = along(walk, far); return top(parts, p.x, p.y); };
+            const word = `short ${short / dark} dark, turn ${turn}`;
+            expect(seen(e), word).toBe(NEUTRAL.outer);
+            expect(seen(dark - e), word).toBe(NEUTRAL.outer);
+            expect(seen(dark + e), word).toBe(NEUTRAL.inner);
+            expect(seen(dark * 4), word).toBe(NEUTRAL.inner);
+          }
+        }
       }
     }
   });

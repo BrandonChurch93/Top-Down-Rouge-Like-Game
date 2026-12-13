@@ -21,9 +21,20 @@
 //   - RETURNED: the arrows are answered: ticks stand on both sides again, all lit (PICK 206).
 // IT READS NO CLOCK (LEAD-RULINGS.md LR161: "Neutral effects have no countdown to damage"): the same parts
 // at every tick, so Reduce Motion changes nothing of it. It reads no chance and keeps no memory.
-// NOT DONE HERE: the roots (l.32 "the shoots are drawn as roots"; l.33 "thin pale roots follow under the
-// horse", "the second root ... loops across the first", "the two tips meet end to end"): the item says no
-// place of the horse and no shoot; asked of the scene's builder. No cut at a wall: the scene says none on a
+// THE ROOTS (l.33 "thin pale roots follow under the horse", "the second root follows the new hoofbeats and
+// loops across the first"; the keeper's row O3450): the item's `roots`, one list of places or two, the oldest
+// place first, the last place of the growing list the rider's (src/contracts/world.ts at agent/contract-
+// seam-roots dc6f864b; the scene lists them in agent/scene-seam-roots 7ed74ace). THE WORD IS READ AHEAD OF A
+// MAIN, through the one cast tests/world/marks/own-words.test.ts names. Each list is ONE LINE through its
+// places (PICK: as broad as the cue's line, the seam's own dashes; no number of its own): a box from place
+// to place and a disc on every place between, so that no bend leaves a notch; the off-white a dark edge
+// within, and a dark edge short of each tip ALONG THE LINE (the last step of a growing root is as short as
+// the rider's last move). The tips lie on the first and the last place: the root ends under the horse.
+// The roots read the lists alone: no state, no side. What is no list lays nothing; a place that is no place,
+// or that lies on the one kept before it, is left out; fewer than two places left lay nothing.
+// NOT DONE HERE: the shoots of the root hands (l.32 "the shoots are drawn as roots"), and the settling of
+// the tips (l.33 "the two tips meet end to end and settle flat"): the item says neither. NOT SEEN: the look
+// of the roots in a picture (the law: tests/world/marks/graft-roots.test.ts). No cut at a wall: the scene says none on a
 // ground (model.ts, fightGrounds, NOT DONE), and the seam is locked "on clear floor" (l.32).
 // It never throws: an item with no two ends or of no length lays nothing; a word of state it does not know
 // is painted as the first state; a side that is none told lights both sides and lays no arrow.
@@ -35,6 +46,23 @@ import { widths } from './paint';
 const HAIR = 1e-9;
 
 const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+
+interface Place { readonly x: number; readonly y: number }
+
+/** The places of a root that are places (two finite lengths each), each off the one kept before it; what is no list holds none. */
+function placesOf(list: unknown): Place[] {
+  const out: Place[] = [];
+  if (!Array.isArray(list)) return out;
+  for (const p of list as unknown[]) {
+    if (p === null || typeof p !== 'object') continue;
+    const { x, y } = p as { x?: unknown; y?: unknown };
+    if (!finite(x) || !finite(y)) continue;
+    const before = out[out.length - 1];
+    if (before !== undefined && before.x === x && before.y === y) continue;
+    out.push({ x, y });
+  }
+  return out;
+}
 
 /** The row `warning`, the look `seam`. */
 export function graftSeam(it: WorldItem, sink: WorldSink): void {
@@ -68,6 +96,39 @@ export function graftSeam(it: WorldItem, sink: WorldSink): void {
     graphite.push(() => sink.add('box', cx, cy, long, broad, rot, NEUTRAL.outer, 1));
     if (long - dark * 2 > 0 && broad - dark * 2 > 0) pale.push(() => sink.add('box', cx, cy, long - dark * 2, broad - dark * 2, rot, NEUTRAL.inner, 1));
   };
+  // The roots. The word is read ahead of a main: ONE cast, this line (own-words.test.ts, AHEAD).
+  const roots: unknown = (it as { roots?: unknown }).roots;
+  for (const list of Array.isArray(roots) ? (roots as unknown[]) : []) {
+    const at = placesOf(list);
+    const longs: number[] = [];
+    for (let i = 1; i < at.length; i++) longs.push(Math.hypot(at[i]!.x - at[i - 1]!.x, at[i]!.y - at[i - 1]!.y));
+    const whole = longs.reduce((sum, l) => sum + l, 0);
+    // A root too long to measure is no root (no number that is none is laid).
+    if (!Number.isFinite(whole)) continue;
+    // How far along the line a step begins, from the first tip.
+    let from = 0;
+    for (let i = 1; i < at.length; i++) {
+      const a = at[i - 1]!;
+      const b = at[i]!;
+      const long = longs[i - 1]!;
+      const rx = (b.x - a.x) / long;
+      const ry = (b.y - a.y) / long;
+      const rot = Math.atan2(ry, rx);
+      graphite.push(() => sink.add('box', (a.x + b.x) / 2, (a.y + b.y) / 2, long, wide, rot, NEUTRAL.outer, 1));
+      // The off-white of the step: what of it lies a dark edge and more from both tips, along the line.
+      const p0 = Math.max(from, dark) - from;
+      const p1 = Math.min(from + long, whole - dark) - from;
+      if (p1 - p0 > 0) pale.push(() => sink.add('box', a.x + (rx * (p0 + p1)) / 2, a.y + (ry * (p0 + p1)) / 2, p1 - p0, wide - dark * 2, rot, NEUTRAL.inner, 1));
+      // The joint on the step's first place, where it is no tip: its off-white as broad as the line's, and
+      // no nearer to a tip along the line than a dark edge (it grows as the tip leaves it: nothing leaps).
+      if (i > 1) {
+        graphite.push(() => sink.add('disc', a.x, a.y, wide / 2, wide / 2, 0, NEUTRAL.outer, 1));
+        const heart = Math.min(wide / 2 - dark, from - dark, whole - dark - from);
+        if (heart > 0) pale.push(() => sink.add('disc', a.x, a.y, heart, heart, 0, NEUTRAL.inner, 1));
+      }
+      from += long;
+    }
+  }
   for (let i = 0; i < n; i++) {
     const m = first + i * step;
     const mx = x + ux * m;
