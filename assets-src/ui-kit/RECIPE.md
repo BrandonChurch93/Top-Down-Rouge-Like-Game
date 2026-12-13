@@ -2,6 +2,18 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 204, THE TEST OF THE ROWS KEPT BY CODE HOLDS THE KEPT WORD ITSELF; NO CODE, NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (the keeper's row O3777, a find of my sweep of the teeth by the lead's pr289 (4)(ii) and kt124 (4); written Dec 13, 2026, MT)
+
+WHY. A row the lead keeps by code says so in the register by its `status` (`KEPT_BY_CODE.status`, `pipeline/art/ui_kit.mjs` l.1453; "THE FORM", l.1440). `tests/world/kit/ui_kit.kept_by_code.test.ts` said it held "the kept status" and asked only that the row's word be ANY of `FINAL_STATUSES` of `pipeline/parts.mjs` l.412, which are two: `passed` and `kept by the lead`. A kept row that said `passed`, the word of a row a reader judged, left the file green (MEASURED by a control, the report's entry). No code was wrong; a tooth lacked.
+
+WHAT IS HELD NOW: for each of the five (`KEPT_BY_CODE.names`) the row's `status` IS `KEPT_BY_CODE.status` (l.71); for each of the two glyphs (`KEPT_GLYPHS.names`) it IS `KEPT_GLYPHS.status` (l.117). The clause that the word is one of the keeper's final words stays (l.68, l.114): were his list to lose the word, this file is still the one that turns red.
+
+WHO NEEDS IT (the lead's pr249 (5)): NO CALLER IN CODE that I find on my tree; the parts tool's tests ask membership of `FINAL_STATUSES` alone (`tests/tools/parts-rule.test.ts` l.179, `tests/tools/parts-screens.test.ts` l.80). WRITTEN LINES need it: the lead's kt5 (the five "are KEPT BY CODE ... Write it in the kits register in your form"), the form at l.1440, the lead's kt29 for the two. Floor reader 2's read: a written line needs it.
+
+A NEW RULING BY WHICH THE LEAD KEEPS ROWS BY CODE takes its own constant in `KEPT_RULINGS` and, in this test, a loop of its own names with the same clause: the row's `status` is that ruling's `status`.
+
+SEEN RED by one control, at the first name of each loop (`bar.fill.red`, `icon.arrow`); the other four names of the five and `icon.plus` ride the same clause and were NOT SEEN RED by name. The red: `assets-src/ui-kit/red/KIT 204 a kept row that says passed is red at the two new clauses of the kept word, 2 failed of 7 on f6f70b10 with the maker turned by a control.txt`.
+
 ## KIT 203, THE SQUARE TICK BADGE IS A ROW LAID BY CODE ON TWO SCREENS OF A RIDE: HELD FOR A RUN, SHIPPED AS THE PNG THE KIT CUTS; NO PIXEL MOVES (the apps builder's fault of Dec 13, 2026, 9:08 AM MT; the lead's kt122 and kt124; written Dec 13, 2026, MT)
 
 WHY. `badge.iron` (KIT 36, the square tick badge, a working picture, not approved) is named by the carried layouts of the menus alone (`badge` in its state `iron`), so the kit's own reckoning (`holdsOf` in `pipeline/art/ui_kit.mjs`) held its picture with the menus and it was let go at a land's load. The apps builder's hand of the sideways phone lays the part by its code on `level_up` and `banish_confirm`, as the plate under the count of a tool, a stand-in until `badge.count` is laid there (`src/ui/lay-hand.mjs` l.332 and l.337; his test `tests/ui/paint-hold-ride.test.ts`, at his head `255fb52589bf9b039b7151f19abbccca26ce4f74` on origin `agent/screens-hand-laid`, STATED by him, not under this tree). A ride that has let the picture go would show the plate of a missing piece there. The hold `menus` was the kit's reckoning, no ruling of the lead.

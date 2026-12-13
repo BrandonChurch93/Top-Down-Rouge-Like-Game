@@ -1,0 +1,54 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.kept_by_code.test.ts (7 tests | 2 failed) 15ms
+   ❯ the five rows the lead keeps by code say so in the register, in the word the keeper's parts tool reads (KIT 120b) (4)
+     ✓ the kit names the five and the ruling, and its word is one of the parts tool's final words 4ms
+     × builds with no fault, and each of the five rows says the kept status, the ruling and the record's word before it 6ms
+     ✓ nothing else of a kept row moves: key for key the record's row, its account of the colours with it 1ms
+     ✓ no row by code is called kept but by a ruling that names it 0ms
+   ❯ the two glyphs the lead keeps by code say so in the register under their own ruling (KIT 131) (3)
+     ✓ the kit names the two and their ruling with its hour and its guard, in the same kept word 1ms
+     × each of the two rows says the kept status, its own ruling and the record's word before it 1ms
+     ✓ nothing else of the two rows moves: key for key the record's row 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.kept_by_code.test.ts > the five rows the lead keeps by code say so in the register, in the word the keeper's parts tool reads (KIT 120b) > builds with no fault, and each of the five rows says the kept status, the ruling and the record's word before it
+AssertionError: bar.fill.red: the kept word: expected 'passed' to be 'kept by the lead' // Object.is equality
+
+Expected: "kept by the lead"
+Received: "passed"
+
+ ❯ tests/world/kit/ui_kit.kept_by_code.test.ts:71:52
+     69|       // THE KEPT WORD ITSELF (KIT 204): the clause above is green for…
+     70|       // `passed` would say another word than the ruling's (pipeline/a…
+     71|       expect(row.status, `${name}: the kept word`).toBe(KEPT_BY_CODE?.…
+       |                                                    ^
+     72|       expect(row.ruled, name).toBe(KEPT_BY_CODE?.ruled);
+     73|       expect(row.record_status, name).toBe(taken[name].status);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/world/kit/ui_kit.kept_by_code.test.ts > the two glyphs the lead keeps by code say so in the register under their own ruling (KIT 131) > each of the two rows says the kept status, its own ruling and the record's word before it
+AssertionError: icon.arrow: the kept word: expected 'passed' to be 'kept by the lead' // Object.is equality
+
+Expected: "kept by the lead"
+Received: "passed"
+
+ ❯ tests/world/kit/ui_kit.kept_by_code.test.ts:117:52
+    115|       // THE KEPT WORD ITSELF (KIT 204), as for the five: the lead's k…
+    116|       // finished before the look sample is approved"; `passed` is ano…
+    117|       expect(row.status, `${name}: the kept word`).toBe(KEPT_GLYPHS?.s…
+       |                                                    ^
+    118|       expect(row.ruled, name).toBe(KEPT_GLYPHS?.ruled);
+    119|       expect(typeof taken[name].status, `${name}: the record's word`).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  20:06:29
+   Duration  3.04s (import 92%, transform 5%, setup 2%, tests 1%)
+
