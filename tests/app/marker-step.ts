@@ -43,6 +43,9 @@ const halfOf = (bars: readonly OwnBar[]): 'foot' | 'top' | 'both' => {
   return feet === bars.length ? 'foot' : feet === 0 ? 'top' : 'both';
 };
 
+/** Over bars of the lower half the marker goes up; under bars of the upper half, down (of both halves neither is asked): 1 where the cleared marker did not. */
+const againstOf = (half: 'foot' | 'top' | 'both', was: Rect, now: Rect): number => ((half === 'foot' && !(now.y < was.y)) || (half === 'top' && !(now.y > was.y)) ? 1 : 0);
+
 /** One marker-step judged: `first` where the mark first lay, `was` where the bare marker ends, `now` where the cleared one ends, `own` the bars of the bodies whose arrow is laid. */
 export function judgeStep<B extends OwnBar>(first: Rect, was: Rect, now: Rect, own: readonly B[]): Judged<B> {
   const px = Math.abs(was.y - now.y);
@@ -53,10 +56,10 @@ export function judgeStep<B extends OwnBar>(first: Rect, was: Rect, now: Rect, o
     const way = wayOf(first, was);
     const onWay = own.filter((b) => meets(way, b.rect));
     if (onWay.length === 0) return { met: 'none', over: [], half: null, wrongWay: 0, movedForNothing: true, px: 0 };
-    return { met: 'way', over: onWay, half: halfOf(onWay), wrongWay: across, movedForNothing: false, px };
+    // THE SAME QUESTION AS AT THE END (the lead's pr238 (b)): by the half of the bars met on the path.
+    const half = halfOf(onWay);
+    return { met: 'way', over: onWay, half, wrongWay: againstOf(half, was, now) + across, movedForNothing: false, px };
   }
-  // Over a bar of the lower half the marker goes up; under a bar of the upper half, down; never sideways.
   const half = halfOf(over);
-  const against = (half === 'foot' && !(now.y < was.y)) || (half === 'top' && !(now.y > was.y)) ? 1 : 0;
-  return { met: 'end', over, half, wrongWay: against + across, movedForNothing: false, px };
+  return { met: 'end', over, half, wrongWay: againstOf(half, was, now) + across, movedForNothing: false, px };
 }

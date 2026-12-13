@@ -38,8 +38,11 @@
 //     inset; cleared of both in the one pass (src/ui/edge-marker.ts `clearOfHud`: "each pass goes under every
 //     part the box lies over") it ended at the bar's foot plus the inset, 4 to 12 px lower, never sideways.
 //     The page did what its rule says; the clause, which asked the bare arrow's END place alone, called that
-//     moved for nothing. It asks the way now. A marker that met a bar on its way alone still goes no way but
-//     up or down.
+//     moved for nothing. It asks the way now. A marker that met a bar on its way alone is asked what one that
+//     met it at its end is asked (the lead's pr238 (b) of Dec 12, 2026, 10:46 PM MT): up over a bar of the
+//     lower half, down under one of the upper half, never sideways. THE JUDGING of one marker-step is
+//     tests/app/marker-step.ts `judgeStep`, asked with made boxes in tests/app/marker-step.test.ts: no stored
+//     ride on the app builder's head takes the way alone (0 marker-steps in five rides).
 // AND THE PAGE'S OWN SOURCE (as tests/app/stilled-view.test.ts reads it): src/app/game.ts hands clearOfHud the
 // parts of smallBarParts. The page runs in a browser alone; what a test of Node holds of it is its lines, read.
 // SAID AND NOT HELD (a measure for the hand-in): the steps on which an arrow lies over the bar of ANOTHER elite
