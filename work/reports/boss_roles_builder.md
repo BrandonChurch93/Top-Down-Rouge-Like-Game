@@ -101,6 +101,119 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3497, MOVER BY KIND: A FALLEN BLOCK A SWOOP'S LANE ENDS AT IS TOLD MOVED, NOT LOWERED: NOTHING ENDED. A FAILING TEST FIRST. AND THE PROBE OF O3453'S SIX CHECKS (br222). (10:44 PM MT, Dec 12, 2026)
+
+THE ORDER: the keeper's row O3497 (his mail of Dec 12, 2026, 9:59 PM MT: "THE ELEVEN CALLS that tell the
+scene a row is lowered and say no word ... does each call of yours end a ROW, and does the plan say it
+sinks; where yes you say sunk, a failing test first; where the plan is silent, flat stands"), on the scene
+builder's word, passed on by the bosses' builder at 9:51 PM MT: `src/sim/boss/skylord.ts`, holdBlock, lowers a
+held block's solid with no word and raises it again in the same step, so the field tells lowered and the
+scene lists a gone item under a block that stands. Named to the lead as the row begun at 10:16 PM MT.
+
+THE HEADS, on agent/boss-2-rows over 8bc29520c360ba938dee713cba1641a068a74ed1:
+- 3421f79fd83c4f5333e7468a581c49037fce89f9, THE RED, its own commit: `tests/sim/boss/skylord-block-what.test.ts`
+  (mine), clause 3 turned (11 in, 4 out): the taking off of the first barrier of a block laid again to a
+  dive's end is told once, with the word block, as moved; the block lies on in the bag and the bag names
+  none gone. The clause held lowered, the word of before R181; no check is taken away. MEASURED, the file
+  alone, 10:17:11 to 10:17:18 PM MT: 1 failed (how lowered, moved looked for), 6 passed, 7 skipped of 14.
+- 8c6e1627e00569dd0e80037fa4bc545e0d68ffa3, THE CURE: `src/sim/boss/skylord.ts` (5 in, 1 out): the one
+  word 'moved' at the call of field.lower in holdBlock, and its comment. No other line of src.
+- this record.
+
+THE WORD IS THE CONTRACT'S OWN, NO PICK: R181 (`src/sim/contract/types.ts`, BARRIER_ENDS; the lead's ruling
+ct84 of Dec 10, 2026, 9:41 PM MT): "'moved': where NOTHING ENDED: the owner takes the solid off because the
+thing goes on, raised again by its owner in that tick to stand longer or in another place (a block a lane
+ends at; a lying drum pushed, that rolls on). No ending is shown; the event is sent once all the same, since
+the id left the list, and the barrier raised in its place has a new id and is told by no event." and "Which
+word a call says is its owner's, on its own line, a failing test first." The field takes the word already
+(`src/sim/field/index.ts`, lower) and the scene reads it already (`src/scenes/level/gone-barriers.ts`: told
+moved, no gone item): READ, neither file touched.
+
+MY SIX OF THE ELEVEN CALLS (said to the keeper at 10:16 PM MT; the other five are the Breakers', the
+bosses' builder's). The plan's eight boss cards and ENEMIES-bosses.md were searched on the tree of 8bc29520
+for sink, sinks, sank, sunk, sinking: 36 lines, each a pose, a death or a painter's measure, none of a
+barrier of these six.
+- `skylord.ts`, holdBlock: ENDS NO ROW: moved (this head).
+- `skylord.ts`, keepBlocks (a block whose time is over, or one its signature took): ends a row; the plan
+  names no sinking (ENEMIES-bosses.md l.444 "for 6.0 s"): flat stands; a break says shattered already.
+- `runner.ts`, lowerWall: ends a row; no sinking: flat stands.
+- `bombardier-la5.ts`, `ended` (the clusters): ends a row; l.161 "cleared at once": flat stands.
+- `marksman-la2.ts`, `ended` (the stakes): ends a row; l.161: flat stands.
+- `marksman-la4.ts`, `ended` (the mirrors, at his death): ends a row; l.161: flat stands.
+OWED, small: the head comment of my `tests/sim/boss/barrier-id-real-field.test.ts` says "the stakes sink"
+and "the mirrors sink": the test's word, not the plan's; turned when that file is next touched.
+
+WHAT A PLAYER SEES (one sheet): in a Skylord's fight a fallen block that a Swoop's lane ends at showed the
+block's ending picture at the lane's lock though the block lay on. Now it shows none there: the block lies
+as it lay until the dive ends against it (it shatters) or its time is over. Nothing else of the fight
+changes: where the block lies, how long, what it stops and what is hit are as before.
+
+A MOVER BY KIND: the word of a sent event (barrierEnded.how) turns from lowered to moved wherever a lane
+locks through a block whose barrier would end before the dive. No state of the sim changes by it (the
+barrier's id, shape and tick are as before). Which stored rides move is UNKNOWN: none was played against
+its record; the seven stored rides that start at LA1.5 (replays/la1-5-all-seed-0 and six of judged/la1-5)
+are of another data set on this tree and are skipped by the tests' own skipIf. No file of src/data,
+replays/ or judged/ is changed; the MANIFEST is not touched.
+
+A LOOK IS OWED (ld3o: the piece changes what is seen) and NOT MADE: the scene's own tests of the gone list
+were ridden and are green, no still was drawn. My pick: with the look sample of the round it lands in.
+
+MEASURED on the tree of 8c6e1627, Dec 12, 2026:
+- each file alone, 10:18 to 10:20 PM MT: `tests/sim/boss/skylord-block-what.test.ts` 7 passed, 7 skipped
+  of 14; `skylord-block-ends.test.ts` 10 of 10; `skylord-la1.test.ts` 15 of 15; of the scene's, read and
+  not changed: `tests/scenes/level/skylord-blocks.test.ts` 1 of 1 and
+  `tests/scenes/level/barrier-end-word.test.ts` 7 of 7. tsc --noEmit 0 (10:20:23 to 10:20:50 PM MT).
+- THE WHOLE of tests/sim/boss, alone on my seat, on the deputy's line (floor reader 9,
+  10:22:29 PM MT), ONE try, by the copy with the limit, 10:22:37 to 10:43:44 PM MT, 1,267 s: exit 0, stopped
+  0; Test Files 486 passed, 5 skipped, 0 failed of 491; Tests 8,265 passed, 12 expected fail, 157 skipped,
+  7 todo of 8,441. Lowest free 2,460 MiB, 2,524 MiB after (df -BM); /dev/shm empty before and after.
+- node tools/skips.mjs --check, alone, 10:43:55 to 10:44:04 PM MT: exit 0, PASS, 184 rows.
+A SLIP OF MINE: the red's three lines of the test were turned by a script typed in the command line at
+10:16 PM MT and not by the editor; said to the deputy then, and in the close of this head.
+NOT RUN: npm test, the build, the page check, the stills, the stored rides' replay, the sound's tests.
+
+### THE PROBE OF O3453'S SIX CHECKS NOT SEEN RED (the lead's br222 (3), 10:12 PM MT)
+
+On the tree of 8bc29520, four turns of `src/sim/boss/warlord.ts` by the editor, nothing committed;
+`tests/sim/boss/warlord-way-out-march.test.ts` ridden alone after each (10:13:24 to 10:14:44 PM MT, each
+5 failed, 1 passed of 6), the file restored to HEAD after each (md5 f3165924f01518de65724c1e17dba60a at
+the end, status 0 lines). MEASURED; the figures are the fixture's first, then the four rides (seed
+20261202 riding, still; seed 20261203 riding, still).
+- P1, the keep's place asked at twice the keep: A PLACE OFF THE KEEP, its expect failed in all five
+  (3,703; 1,926, 1,215, 1,636, 938). SEEN RED.
+- P2, the harmless tick written half a tick off: THE STRAYS, its expect failed in all five (4,026; 1,334,
+  1,224, 1,362, 862). SEEN RED.
+- P3, the march's hold line taken out, the keep left: 0 cards begun there and 0 hits by them in all four
+  rides (a guard on its way to the keep begins none). It brought "a next step free" to its own expect,
+  failed in all five (691; 289, 405, 276, 402), which the red had shown by its count alone.
+- P4, rowAhead true to the march's end: STILL SENT OR HARMLESS BEHIND THE ROW, its expect failed in all
+  five (3,620; 2,034, 616, 2,260, 540); THE TURN, 652 ticks awry in the fixture by its count, its expect
+  not reached (the one before it failed); THE FIXTURE'S SECOND CLAUSE WHOLE: failed. SEEN RED.
+- NEVER SEEN RED, not struck: HIS HITS BY A CARD BEGUN THERE. 0 under P3; and with the cure whole off (the
+  red commit 5336592e) 2, 4, 1 and 3 cards were begun there and none hit him. No piece of the cure taken
+  off makes it red on the bed's two seeds.
+- Seen by its count alone, its expect never reached: A TOUCH THAT HURTS (3,992 in the red's fixture).
+
+### SET RIGHT (floor reader 9's remark of 10:09:49 PM MT on the close of 8bc29520)
+
+The cure's message of 5bc856a0 and the O3453 entry below say of `warlord-way-out-march.test.ts`: "Mended in
+it: the turn is asked in the fixture alone". The sentence names the wrong commit: the red commit 5336592e
+already rides the rides with the turn not asked (its `read(..., false)`); the cure's commit changed no
+such line. The commit stands as it is (no amend); this line is the record's.
+
+### A LEAVE GIVEN (the bosses' builder's O3479, en108; his head 5b4974f5834b7c1cb06c04d949d6d7cc02f49247)
+
+My YES of 10:09 PM MT to his lines in `src/sim/boss/warlord-la2.ts` (read whole, md5 of the diff
+8eee33c11e110531fdb7940408fda779; READ against warlord.ts and beat.ts, not ridden by me): the signature
+stands a guard still at its entry by writing the Warlord's bag, `paused`, from its seams `tick`, `called`
+and `beat`. It is THE FIRST signature that writes a role's bag, and `beat.ts` says of `tick` "The
+signature writes its own key only". The leave is given by name: the bag's `paused`, by warlord-la2.ts, for
+O3479. OWED by me, in my next head that touches them: the leave written at `paused` in `warlord.ts` and at
+the seam in `beat.ts`; AHEAD exported from `warlord.ts` (it is named in two files now). NOT HELD by a test,
+his to say: the Freeze and the Rise again; after a Rise again's emptying of `paused` the guard walks one
+step with the told facing.
+
+
 ## J2: O3453, MOVER BY KIND: THE WARLORD'S GUARDS KEEP OFF THE KNIGHT UNTIL THE MUSTER LINE'S ROW HAS PASSED HIM. A FAILING TEST FIRST. NO LINE OF THE DATA, NO LINE OF THE CONTRACT. (10:03 PM MT, Dec 12, 2026)
 
 THE ORDER: the keeper's row O3453, named by the prober's line of 8:19:13 PM MT ("then the record there and
