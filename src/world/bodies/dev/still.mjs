@@ -220,8 +220,9 @@ try {
         walk: [...steps(b.clips.move, 'walk'), b.clips.move].map((t) => ({ walk: t })),
         // a body that bursts (the Camp Looter's Sprint): its walk's keys at the burst gait's rate, one turn and its first key again
         ...(b.clips.burst > 0 ? { burst: [...steps(b.clips.burst, 'burst'), b.clips.burst].map((t) => ({ burst: t })) } : {}),
-        // --tell: the card's stills stop at the release (a body whose part holds no key of the strike: the Siege
-        // Sapper, whose body is gone at the blast; tests/world/bodies/keys.test.ts, BLAST_OWED)
+        // --tell: the card's stills stop at the release (a body whose part holds no key of the strike, or whose
+        // body the rules take off at the blast: the Siege Sapper, whose six keys of the blast stand since row O1607
+        // for the scene's item of the blast to lay; tests/world/bodies/keys.test.ts, BLAST_OWED, is empty)
         card: [...new Set(a.tell === true ? [...steps(b.hook.tell), b.hook.tell - 2, b.hook.tell - 1] : [...steps(card), ...snap])].sort((x, y) => x - y).map((t) => ({ hook: t })),
         death: [...steps(b.clips.death), b.clips.death - 1].map((t) => ({ death: t })),
         hit: steps(b.clips.hit).map((t) => ({ hit: t })),
