@@ -1,5 +1,1200 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 13, 2026, 12:35 PM MT. Row O3676, files 37 to 59; lines owed; slips; rows O3763 and O3765 taken
+
+Labels: MEASURED (run or read on this seat, as said), STATED (taken from a mail or from my own notes), UNKNOWN.
+Every time is Mountain Time by `TZ=America/Boise date`. This entry is a record: ONE path, this file. No file of
+src/ and no test file is changed by it; `tsc`, the whole list and the build were NOT RUN for it (nothing they
+read moves). Every ride named here is ONE test file alone, niced, with the flag against the module cache, ended
+at 900 seconds, on the tree of f0fbd0b9d0d9435c52fed27901bd4c66cf402011; every control is a turn made for one
+ride and taken back after it (the tree AS BEFORE, read by the script after each ride). Nothing here is a cure.
+
+### (1) Lines owed from the entry below (floor reader 9, 10:52:38 AM MT; K1, 10:48:03 AM MT)
+
+- THE WHOLE SUMS of the five logs the entry below names by eight letters (md5, MEASURED when they were made,
+  STATED here from my notes of them): ride3.log bdf8d5eadb55c170c8d1cf8e224ef36f; ride6.log
+  2a33bc720839fdfa9defd7c0a99fa9f8; the director's folder print (dir.print) 25e17f8ceb8cb35e350eb1f364075a0f;
+  plan.log e6c39afc1c3d1b040b690d53b96cdbb5; en.sh 2faec45b6032381fa20ffb2cb48e6377.
+- THE RIGHT COUNT of the seven prints of files 37 to 42 (burrower-on-knight, horde-block-ride,
+  ring-wall-pursuers, flank-joint, flanker-round-knight and its second list, pack-reach), MEASURED again over the
+  prints themselves at 12:12 PM MT: 7 base rides and 41 control rides, 48 RIDES (I had said 49: a slip of my
+  count); of the 41 controls 40 RED AT THEIR AIM and 1 NOT (FR4); controls of the code 12 of the 40 (13 of the
+  41 with FR4).
+- FR4, READ WRONG BY ME, both lines: its aim was l.123 of tests/sim/enemies/flanker-round-knight.test.ts and its
+  red came at l.122. My looked-for said l.123. With its goal on the wrong half the body passes no half gate and
+  begins no card, so l.122 falls before l.123 is reached. l.123 was shown after by a control of its own, FR4b
+  (the sheet of file 41 below).
+- THE RECORD BELOW WAS PUSHED: 24e5b2fc9bebf97da3c9647d00a9488e7c836561 to my own name agent/enemies-tenth,
+  forward only from f0fbd0b9d0d9435c52fed27901bd4c66cf402011, after floor reader 9's PASSED of 10:54:35 AM MT;
+  push exit 0 at 10:54:59 AM MT, read back at the source by the exact name (MEASURED); the trailer check
+  48c727d8190b75617725200e34f229c76987478a..24e5b2fc9bebf97da3c9647d00a9488e7c836561: 257 lines, 0 with an
+  empty middle field (MEASURED).
+
+### (2) Row O3676, the sweep goes on: files 37 to 59
+
+The way is that of the entries below (one list a file, the base first, each control alone, sweep.py
+22fe931aac0dc9b85290e5b441a0b8de; every list read by floor reader 9 BEFORE it rode and its print after; one line
+to K1 after each list). The kind of a control is said BY ITS PATH: CODE (a line of src/), THE TEST'S GROUND, THE
+TEST'S OWN COUNT; a control of the second or third kind is no teeth against a line of src and the sheets say so.
+
+MEASURED over the 26 prints named in the sheets (counted by a script over the prints themselves at 12:34 PM MT,
+each print's sum equal to the one its sheet names): 26 lists, 26 base rides, each green; 178 control rides; 204
+RIDES; the tree AS BEFORE after each of the 204; no ride ended by its limit. Of the 178 controls 174 RED AT
+THEIR AIM and 4 NOT:
+- FR4 (file 41, above): red at l.122 where l.123 was aimed; l.123 shown after by FR4b.
+- MN5 (file 50): a THROW while the tests are made, no AssertionError; K1's word of 11:58:05 AM MT: it "stays NOT
+  SHOWN and is not ridden again"; its expect, l.197, was shown by a NEW control MN5b on a list of its own.
+- BC10 (file 52): GREEN, said before the ride as possible. l.97 of burrower-crowd is NOT SHOWN, and more: the
+  expect does not hold what its words say (below).
+- CT8 (file 57): GREEN, NOT said before the ride: a control aimed wrong by me, a STOP said by floor reader 9 and
+  told to K1; l.117 was shown by a NEW control CT8b on a list of its own, ridden once on K1's GO of 12:23:48 PM MT.
+Controls of the code among the 174 at their aim: 65 (12 of the first seven prints, 15 of the ten after, 38 of
+the last nine).
+
+WHAT A READER SHOULD NOT TAKE FROM THE COUNT: 174 controls at their aim is not 174 lines of src held. In files 47
+(flanker-weight) and 49 (events-under-size-count) NO expect is shown against the code: every control there is a
+turn of the test's own text. The sheets name, file by file, the expects with teeth against src, the expects
+shown by the test's text alone, and the expects NOT SHOWABLE on this tree with the reason.
+
+- FILE 46, flanker-ring-wall: the list was TEN rides of EIGHT controls of their own: WL7 has the same old and new
+  words as WL3, and WL8 as WL4 (a slip of mine in the making, found by floor reader 9 at 11:14:44 AM MT); the
+  eight show all nine expects. Teeth against src in that file: l.121 and l.140 alone.
+- FILE 47, flanker-weight: l.138 NOT SHOWABLE within the bound (STATED before the ride, my reading; no ride tried
+  it); the beside of l.160 with FW5 is counted neither as named before nor as not named (floor reader 9,
+  11:57:07 AM MT: "nothing rests on it"); l.160 itself is shown by a control of its own (FW7).
+- FILE 49, events-under-size-count: l.161, l.165, l.166, l.173 and l.174 NOT SHOWABLE on this tree (the sheet).
+- FILE 50, m9: all 9 expects seen red over the two lists; l.197, l.198 and l.199 by the test's own text alone.
+- FILE 51, control-grid: teeth against src by ONE control (CG5, the stun's stand-still of
+  src/sim/enemies/index.ts: 80 of 1211 tests fell); the other four are the test's own text.
+- FILE 52, burrower-crowd: 9 of 10 expects seen red; teeth against src for l.37, l.39, l.66 and l.85. A FIND, NO
+  FAULT OF THE CODE: l.97 ("above ground it is a body of the crowd as before: two circles into each other are
+  parted") still passes with the WHOLE separation of bodies taken out of src/sim/enemies/index.ts (MEASURED, BC10
+  green, 3 of 3); my reading of why, STATED: the two part by their own walk. Told to the keeper at 12:21:37 PM MT;
+  he made it ROW O3763, mine, tests alone (12:24 PM MT): the third test made to hold the separation. NOT BUILT.
+- FILE 53, pack-reads: 10 of 10 expects by 9 controls; teeth against src (pack.ts, burrower.ts, index.ts) for
+  every expect but l.93.
+- FILE 54, wave-land: 11 of 11 expects by 9 controls; teeth against src for l.34, l.61, l.69, l.72 and l.73. WV2
+  and WV9 turn THE EXPECT'S OWN LINE: they show the line is reached and no more (floor reader 9's words, 12:13:03
+  PM MT).
+- FILE 55, veteran-word: 11 of 11 expects; teeth against my src/sim/director/index.ts for l.42, l.44, l.70 and
+  l.76; the hand's word veteranAt is the elites' builder's, not mine to turn: teeth against it NOT SHOWN (l.72,
+  l.77).
+- FILE 56, flanker-sides: 10 of 10 expects by 7 controls; teeth against src for l.77, l.78, l.89, l.90, l.101,
+  l.103 and l.106.
+- FILE 57, chase-touch: 10 of 10 expects over the two lists; teeth against src for l.90, l.93, l.98, l.105 and
+  l.117.
+- FILE 58, strike-planted: 11 of 11 expects by 9 controls; teeth against src for l.60, l.62, l.72 and l.109.
+- FILE 59, brood-second-cue: 11 of 11 expects; teeth against my src/sim/enemies/splitter.ts for every expect but
+  l.87 and l.99. The two greens said beforehand as possible (BS3, BS6) did not come.
+- BESIDES (a red in ANOTHER test of the file while the aim fell at its own line): floor reader 9's ruling of
+  11:01:05 AM MT makes each a line of the print and the sheet, named before the ride or NOT NAMED BEFORE, and no
+  stop. Not named before by me: shove-ride l.119 (with SR1 and SR2); elite-same-cap l.77 and l.103 (with ES1)
+  and l.115 (with ES8); flanker-weight l.150 and l.160 (with FW4). Named before as to the tests and NOT as to
+  kind and line: veteran-word l.70 with VW3 (I had named throws; AssertionErrors came; floor reader 9, 12:19:34
+  PM MT: no stop, written as it fell).
+- NO FAULT OF THE CODE was shown by a control left live in files 37 to 59.
+
+### The sheets, a file a sheet, a line an expect
+
+#### FILE 37: tests/sim/enemies/burrower-on-knight.test.ts (155 lines, md5 7d09e165a323b7bf7eccab5ea036dadb,
+6 expects). BASE: exit 0, 10:36:04 AM MT to 10:36:09 AM MT; Tests  17 passed (17).
+Print burrower-on-knight.print acc5dc68a652cde2bdd9cb2b7a4298ca;
+list burrower-on-knight.json cec3d774dd70b9f1f87891b7144bdf5d.
+- l.127: BK1, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.127 of the copy); "expected 0 to be
+  greater than 0"
+  was: const ROLE = 'Burrower';
+  now: const ROLE = 'Burrower ';
+- l.128: BK2, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.128 of the copy); "expected 1 to be +0
+  // Object.is equality"
+  was: return out;
+  now: return out.slice(1);
+- l.133: BK3, CODE, src/sim/enemies/burrower.ts: RED AT ITS AIM (red at l.133); "expected { under: false, began:
+  false, …(1) } to deeply equal { Object (under, began, ...)". alone
+  was: return d >= num(headingOf(e), 'digFrom_L') && d <= num(headingOf(e), 'digTo_L');
+  now: return d >= num(headingOf(e), 'digFrom_L') && d < num(headingOf(e), 'digFrom_L');
+- l.138: BK4, CODE, src/sim/enemies/burrower.ts: RED AT ITS AIM (red at l.133, 138); "expected { under: true, began:
+  true, …(1) } to deeply equal { Object (under, began, ...) }". with l.133 beside, as said before the ride
+  was: play.ph = UP;
+  now: play.ph = UNDER;
+- l.152: BK5, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.152 of the copy); "expected 0 to be
+  greater than 0". against a line of the code this expect is NOT SHOWN
+  was: if (walking(e) && !safe(bed)) {
+  now: if (walking(e) && safe(bed)) {
+- l.153: BK6, CODE, src/sim/enemies/burrower.ts: RED AT ITS AIM (red at l.153); "its centre was inside his body
+  circle (0.36 L) on 258 ticks of 258 of its walk above groun"
+  was: offKnight(state, ctx, e, host, { x: 0 - k.fx, y: 0 - k.fy });
+  now: void offKnight;
+
+#### FILE 38: tests/sim/enemies/horde-block-ride.test.ts (158 lines, md5 b748f88e64644ad001688732d1230b05,
+6 expects). BASE: exit 0, 10:37:01 AM MT to 10:37:52 AM MT; Tests  24 passed (24).
+Print horde-block-ride.print ae5857d06dea1dab02f13a6d2e32799d;
+list horde-block-ride.json 64a71b0ee4dd66fe75606fb378a365bf.
+- l.147: HB1, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.147 of the copy); "no end of the
+  run inside the window: expected 3600 to be null // Object.is equality". against a line of the code this expect is
+  NOT SHOWN
+  was: found.end = state.run.end;
+  now: found.end = state.clock.tick;
+- l.148: HB2, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.148 of the copy); "the ride came to
+  the window's end: expected 3599 to be 3600 // Object.is equality". against a line of the code this expect is NOT
+  SHOWN
+  was: while (state.run.end === null && state.clock.tick < TO && calls < most) {
+  now: while (state.run.end === null && state.clock.tick < TO - 1 && calls < most) {
+- l.149: HB3, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.149 of the copy); "every step of
+  the window was read: expected 1200 to be 1201 // Object.is equality". against a line of the code this expect is
+  NOT SHOWN
+  was: if (tick === before || tick < FROM) continue;
+  now: if (tick === before || tick <= FROM) continue;
+- l.150: HB4, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.150 of the copy); "steps of the
+  window with no body on the field: expected 1201 to be +0 // Object.is equalit". against a line of the code this
+  expect is NOT SHOWN
+  was: if (alive.length === 0) found.empty += 1;
+  now: if (alive.length !== 0) found.empty += 1;
+- l.151: HB5, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.151 of the copy); "pairs of walking
+  bodies were met: expected 0 to be greater than 0". against a line of the code this expect is NOT SHOWN
+  was: found.pairs += 1;
+  now: found.pairs += 0;
+- l.153: HB6, CODE, src/sim/enemies/pack.ts: RED AT ITS AIM (red at l.153); "expected [ …(296) ] to deeply equal
+  []". alone, l.151 green: 12 failed of 24
+  was: if (stride === 0) return to;
+  now: if (stride >= 0) return to;
+
+#### FILE 39: tests/sim/enemies/ring-wall-pursuers.test.ts (184 lines, md5 aecb3c940e8614ee964610232c74850c,
+6 expects). BASE: exit 0, 10:43:10 AM MT to 10:43:17 AM MT; Tests  17 passed (17).
+Print ring-wall-pursuers.print c0a19777fc4262b180a4e25887bea0b9;
+list ring-wall-pursuers.json 7344416bd070237729c70cd993f2bc32.
+- l.164: RW1, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.164 of the copy); "expected 7 to be 8
+  // Object.is equality"
+  was: for (const roster of probe.data.tables.rosters) {
+  now: for (const roster of probe.data.tables.rosters.slice(1)) {
+- l.165: RW2, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.165, 174 of the copy); "LA1 holds a
+  Pack Flanker: expected false to be true // Object.is equality". with l.174 beside, as said before the ride
+  was: if (b.fields['Stats']?.classes?.['health']?.class === 'Elite') continue;
+  now: if (b.fields['Stats']?.classes?.['health']?.class === 'Elite' || bodyDef(probe.data, bodyId(probe.data,
+    roster.code, b.name), HELPER).role === FLANKER) continue;
+- l.174: RW3, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.174 of the copy); "the Pack Flanker
+  walked: expected false to be true // Object.is equality". against a line of the code this expect is NOT SHOWN; one
+  turned line (l.137) with RW4, counted at this aim alone
+  was: if (from(was, s.e.pos) > 0) got.walked += 1;
+  now: if (from(was, s.e.pos) > 0) got.walked += 0;
+- l.175: RW4, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.175 of the copy); "the kinds that
+  walked on neither half: expected [ 'LA1 Boar Raider (Swarmer)', …(8) ] to d". against a line of the code this
+  expect is NOT SHOWN; one turned line (l.137) with RW3, counted at this aim alone
+  was: if (from(was, s.e.pos) > 0) got.walked += 1;
+  now: if (from(was, s.e.pos) > 0 && k.role === FLANKER) got.walked += 1;
+- l.180: RW5, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.175, 180 of the copy); "the kinds that
+  walked on neither half: expected [ Array(1) ] to deeply equal []". with l.175 beside, as said before the ride
+  was: const HALF = 1 / 2;
+  now: const HALF = 2;
+- l.182: RW6, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.182); "expected [ Array(1) ] to deeply equal
+  []"
+  was: if (!(out > most)) return to;
+  now: if (!(out > most + ring.r)) return to;
+
+#### FILE 40: tests/sim/enemies/flank-joint.test.ts (165 lines, md5 7bcbebba47610dd46f408c884d58c590,
+7 expects). BASE: exit 0, 10:44:13 AM MT to 10:44:18 AM MT; Tests  3 passed (3).
+Print flank-joint.print 6b965a891956a4a611c4b8892e0b86e5;
+list flank-joint.json b0a7755dcc0de5810503cb92e94efb34.
+- l.135: FJ1, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.135 of the copy); "expected [] to
+  deeply equal [ 'gate' ]"
+  was: const goal = { x: knight.x, y: knight.y - inward * proseNumber('flanker_side_offset_L') };
+  now: const goal = { x: knight.x, y: knight.y + inward * proseNumber('flanker_side_offset_L') };
+- l.138: FJ2, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.138 of the copy); "expected false
+  to be true // Object.is equality". the expect's OWN line turned: the line is reached and no more; against a line
+  of the code this expect is NOT SHOWN
+  was: expect(near.every((s) => s.class === 'wall' || s.class === 'gate')).toBe(true);
+  now: expect(near.every((s) => s.class === 'gate')).toBe(true);
+- l.139: FJ3, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.139 of the copy); "expected false
+  to be true // Object.is equality". against a line of the code this expect is NOT SHOWN
+  was: solidGap(s.shape, c.hound.pos.x, c.hound.pos.y, c.hound.radius) < AHEAD);
+  now: solidGap(s.shape, c.hound.pos.x, c.hound.pos.y, c.hound.radius) < -AHEAD);
+- l.147: FJ4, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.147 of the copy); "expected 0 to be
+  greater than 1"
+  was: y: gate.y + inward * probe.radius * 2 };
+  now: y: gate.y + inward * probe.radius };
+- l.148: FJ5, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.148, 163); "expected Infinity to be less than
+  0.000001". with l.163 beside, as said before the ride
+  was: if (!ofBoundary(met)) return false;
+  now: if (ofBoundary(met)) return false;
+- l.158: FJ6, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.99, 154, 158 of the copy); "expected
+  true to be false // Object.is equality". l.99 and l.154 are frames of the one error: the expect at l.158 stands in
+  a callback called at l.99 from l.154
+  was: .filter((s) => s.class === 'wall')
+  now: .filter((s) => s.class === 'gate')
+- l.163: FJ7, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.163); "expected Infinity to be less than
+  0.000001". alone
+  was: const shut = kept !== undefined && !goalIn(solids, kept, to, e.radius) && firstHit(
+  now: const shut = kept !== undefined && firstHit(
+
+#### FILE 41: tests/sim/enemies/flanker-round-knight.test.ts (166 lines, md5 540685d8e9a4cedcbebdf3a0e6bfcc8d,
+7 expects). BASE: exit 0, 10:45:15 AM MT to 10:45:20 AM MT; Tests  33 passed (33).
+Print flanker-round-knight.print e021da1d42ca3c072de274f5421d6d08;
+list flanker-round-knight.json 343d9861b5b394b2effc60163997e6fd.
+- l.111: FR1, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.111 of the copy); "expected 14 to
+  be 16 // Object.is equality". against a line of the code this expect is NOT SHOWN
+  was: for (const roster of probe.data.tables.rosters) {
+  now: for (const roster of probe.data.tables.rosters.slice(1)) {
+- l.116: FR2, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.116 of the copy); "expected -1 to be 1
+  // Object.is equality"
+  was: const at = besideLine(bed.state, -side, proseNumber('flank_near_L') + proseNumber('flank_near_L'));
+  now: const at = besideLine(bed.state, side, proseNumber('flank_near_L') + proseNumber('flank_near_L'));
+- l.122: FR3, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.122 of the copy); "a card begins in
+  the watch: expected false to be true // Object.is equality". against a line of the code this expect is NOT SHOWN
+  was: began = !inPursuit(e);
+  now: began = !inPursuit(e) && inPursuit(e);
+- l.123: FR4, CODE, src/sim/enemies/index.ts: RED, NOT AT ITS AIM (red at l.122); "a card begins in the watch:
+  expected false to be true // Object.is equality". READ WRONG by the enemies builder: the aim was l.123, the red
+  came at l.122 (with its goal on the wrong half the body passes no half gate and begins no card, so l.122 falls
+  before l.123 is reached); l.123 is NOT SHOWN by this control
+  was: const off = planNumber('flanker_side_offset_L') * aiOf(e).side;
+  now: const off = planNumber('flanker_side_offset_L') * (0 - aiOf(e).side);
+- l.161: FR5, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.161 of the copy); "expected 0 to be
+  greater than 0". against a line of the code this expect is NOT SHOWN
+  was: pursued += 1;
+  now: pursued += 0;
+- l.162: FR6, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.162); "its centre was inside his body circle
+  (0.36 L) on 26 ticks of 177 in pursuit, nearest 0.00". 16 failed of 33
+  was: if (!(keep > 0) || along <= 0 || along >= d || aside >= keep || aside <= 0 - keep) return straight;
+  now: if (keep > 0 || along <= 0 || along >= d || aside >= keep || aside <= 0 - keep) return straight;
+- l.163: FR7, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.163 of the copy); "on 6 of the 6
+  ticks of its walk out it came no farther from his centre than the tick befor". against a line of the code this
+  expect is NOT SHOWN; 1 failed of 33
+  was: if (!(gap(bed, e) > before)) notOut.push(bed.state.clock.tick);
+  now: if (gap(bed, e) > before) notOut.push(bed.state.clock.tick);
+Print flanker-round-knight-2.print 5fdc220291ff9a3f6eeb897064068661;
+list flanker-round-knight-2.json dec02b3b36bd86c2312652d20482c6fd.
+- l.123: FR4b, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.123); "it begins on its assigned half:
+  expected 1 to be -1 // Object.is equality". the new list for this one aim, on floor reader 9's GO of 10:48:05 AM:
+  l.123 alone, l.122 green
+  was: if (!(across * ai.side > 0)) return null;
+  now: if (across * ai.side > 0) return null;
+
+#### FILE 42: tests/sim/enemies/pack-reach.test.ts (117 lines, md5 122201a962fd95cd8464432f2168b3a4,
+8 expects). BASE: exit 0, 10:48:54 AM MT to 10:48:58 AM MT; Tests  2 passed (2).
+Print pack-reach.print f7f23862a4738dbd2d7d5ba08437051e;
+list pack-reach.json 6f8d254d3dec0bba8a4352c7d5711c69.
+- l.48: PR1, CODE, src/sim/enemies/pack.ts: RED AT ITS AIM (red at l.48, 75, 104); "expected 0.387 to be 0.774 //
+  Object.is equality". l.75 and l.104 are frames: the expect at l.48 stands in the test's helper stride(), called at
+  l.75 in one test and at l.104 in the other; 2 failed of 2
+  was: cell = Math.max(cell, e.radius * 2 * factor);
+  now: cell = Math.max(cell, e.radius * factor);
+- l.66: PR2, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.66 of the copy); "expected 0.43 to be
+  less than 0.43"
+  was: const NARROW = BODIES.filter((b) => b.swarmer).reduce((a, b) => (b.radius < a.radius ? b : a));
+  now: const NARROW = BODIES.filter((b) => b.swarmer || !b.swarmer).reduce((a, b) => (b.radius > a.radius ? b : a));
+- l.67: PR3, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.67 of the copy); "expected 0.854 to be
+  less than 0.774"
+  was: const REACH = (NARROW.radius + WIDE.radius) * FACTOR + FAR;
+  now: const REACH = (WIDE.radius + WIDE.radius) * FACTOR + FAR;
+- l.76: PR4, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.76 of the copy); "expected { x: 0.04,
+  y: +0 } to be { x: +0, y: +0 } // Object.is equality"
+  was: const wide = bed.put(WIDE.id, 'regular', { x: CELL * CELL + CELL, y: CELL * CELL + CELL });
+  now: const wide = bed.put(WIDE.id, 'regular', { x: 0, y: 0 });
+- l.77: PR5, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.77 of the copy); "expected 16 to be
+  less than 16". the expect's OWN line turned: the line is reached and no more; against a line of the code this
+  expect is NOT SHOWN
+  was: expect(cellsOf(to, REACH)).toBeLessThan(cellsOf(to, CELL + FAR));
+  now: expect(cellsOf(to, CELL + FAR)).toBeLessThan(cellsOf(to, CELL + FAR));
+- l.78: PR6, CODE, src/sim/enemies/pack.ts: RED AT ITS AIM (red at l.78); "expected 16 to be 4 // Object.is
+  equality"
+  was: const most = (e.radius + pack.widest) * pack.factor + far;
+  now: const most = (pack.widest + pack.widest) * pack.factor + far;
+- l.114: PR7, CODE, src/sim/enemies/pack.ts: RED AT ITS AIM (red at l.114); "expected [ …(2808) ] to deeply equal
+  []"
+  was: const x1 = cellOf(pack, to.x + reach);
+  now: const x1 = cellOf(pack, to.x);
+- l.115: PR8, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.115 of the copy); "expected 0 to be
+  greater than 362". against a line of the code this expect is NOT SHOWN
+  was: read += 1;
+  now: read += 0;
+
+#### FILE 43: tests/sim/enemies/shove-ride.test.ts (121 lines, md5 d1893d58855dbbcfe012909f6b0977c0,
+8 expects). BASE: exit 0, 10:57:23 AM MT to 10:57:38 AM MT; Tests  3 passed (3).
+Print shove-ride.print 3d12fd1e288ace646527d66883ecdc22;
+list shove-ride.json 6a504ff127a8b40340559c044a3df7ad.
+- l.106: SR1, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.106, 119 of the copy); "expected null
+  not to be null". with l.119 beside in the two seed tests, a beside NOT NAMED BEFORE the ride (the sentence not
+  read, the cap falls to nothing and the count of l.119 is held against it); floor reader 9's word of 11:01:05 AM:
+  it counts at its aim; 3 failed of 3; against a line of the code this expect is NOT SHOWN
+  was: const SENTENCE = /(\w+) active, with a (\w+) allowed from LA(\d+) onward only on a different rider approach
+    angle/.exec(CARD.fields['When']!.raw);
+  now: const SENTENCE = /(\w+) actives, with a (\w+) allowed from LA(\d+) onward only on a different rider approach
+    angle/.exec(CARD.fields['When']!.raw);
+- l.107: SR2, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.107, 119 of the copy); "expected 0 to
+  be greater than 0". with l.119 beside in the two seed tests, a beside NOT NAMED BEFORE the ride (the cap turned
+  one lower, the count of l.119 held against it); floor reader 9 had named it as one that might come green: it came
+  red; 3 failed of 3; against a line of the code this expect is NOT SHOWN
+  was: const CAP = COUNTS.indexOf(SENTENCE?.[1] ?? '');
+  now: const CAP = COUNTS.indexOf(SENTENCE?.[1] ?? '') - 1;
+- l.108: SR3, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.108 of the copy); "expected 3 to be 2
+  // Object.is equality". 1 failed of 3; against a line of the code this expect is NOT SHOWN
+  was: const CAP_LATER = ORDERS.indexOf(SENTENCE?.[2] ?? '');
+  now: const CAP_LATER = ORDERS.indexOf(SENTENCE?.[2] ?? '') + 1;
+- l.109: SR4, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.68, 109, 114 of the copy); "expected
+  undefined to be defined". with l.68 and l.114, the TypeError named before the ride (the role of no body); 3 failed
+  of 3; against a line of the code this expect is NOT SHOWN
+  was: const ROLE = 'Heavy Shieldbearer';
+  now: const ROLE = 'Heavy Shieldbearer ';
+- l.110: SR5, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.110 of the copy); "expected 1 to be
+  less than 0". 1 failed of 3; against a line of the code this expect is NOT SHOWN
+  was: const FROM_LAND = Number(SENTENCE?.[3]);
+  now: const FROM_LAND = Number(SENTENCE?.[3]) - Number(SENTENCE?.[3]);
+- l.117: SR6, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.117 of the copy); "LA1.2 seed
+  20261202, 6000 ticks: the most regular Shieldbearers at once: expected 0 to be ". 2 failed of 3; against a line of
+  the code this expect is NOT SHOWN
+  was: seen.bearers = Math.max(seen.bearers, bearers);
+  now: seen.bearers = Math.min(seen.bearers, bearers);
+- l.118: SR7, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.118 of the copy); "LA1.2 seed
+  20261202, 6000 ticks: the Shield Shoves begun: expected 0 to be greater than 1". 2 failed of 3; against a line of
+  the code this expect is NOT SHOWN
+  was: if (!telling.has(e.id)) seen.begun += 1;
+  now: if (!telling.has(e.id)) seen.begun += 0;
+- l.119: SR8, CODE, src/sim/enemies/plan.ts: RED AT ITS AIM (red at l.119); "LA1.2 seed 20261202, 6000 ticks: the
+  most in a Shield Shove at once (first tick over the c". alone; 2 failed of 3
+  was: export const SHOVE_CARD = 'Shield Shove, Heavy Shieldbearer';
+  now: export const SHOVE_CARD = 'Shield Shove, Heavy Shieldbearer ';
+
+#### FILE 44: tests/sim/enemies/elite-boar-la1.test.ts (145 lines, md5 a422eaa336f0e657f4f79d7c7cdefc11,
+8 expects). BASE: exit 0, 11:01:14 AM MT to 11:01:58 AM MT; Tests  3 passed (3).
+Print elite-boar-la1.print 5da2017428a0fd45319e71bd94ffd892;
+list elite-boar-la1.json d0fc797136389df98a4a284937ac5d8d.
+- l.126: EB1, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.126 of the copy); "an elite of the
+  name came: expected 0 to be greater than 0". 3 failed of 3; the ride took 189 s (the name of no body: the three
+  seeds play out whole); against a line of the code this expect is NOT SHOWN
+  was: const NAME = 'Boar Raider';
+  now: const NAME = 'Boar Raider ';
+- l.131: EB2, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.131); "the tell of tick 10861: no farther
+  than the card's range: expected 11.163438138256748 to b". alone in all three tests; the besides named before the
+  ride (l.133 or l.134) did NOT come; 3 failed of 3
+  was: if (d > card.rangeL || d < card.minL) return null;
+  now: if (d < card.minL) return null;
+- l.132: EB3, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.132 of the copy); "the tell of tick
+  11075: no nearer than the card's least: expected -0.8763718230779359 to b". 2 failed of 3; against a line of the
+  code this expect is NOT SHOWN
+  was: const d = Math.min(t.before, t.after);
+  now: const d = Math.min(t.before, t.after) - row.range - row.range;
+- l.133: EB4, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.133); "the tell of tick 11075: a hazard of
+  his own in its tell: expected 0 to be greater than 0". alone; 2 failed of 3
+  was: if (card.mark) strikeHazard(state, ctx, e, card, 'tell');
+  now: if (card.mark && !card.mark) strikeHazard(state, ctx, e, card, 'tell');
+- l.134: EB5, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.134 of the copy); "the tell of tick
+  11075: hazards that say no mark: expected 1 to be +0 // Object.is equalit". 2 failed of 3; against a line of the
+  code this expect is NOT SHOWN
+  was: row.tells.push({ tick: state.clock.tick, before: row.dWas, after: d, marks: own.length, none: own.filter((h)
+    => h.mark?.kind === 'none').length });
+  now: row.tells.push({ tick: state.clock.tick, before: row.dWas, after: d, marks: own.length, none: own.filter((h)
+    => h.mark?.kind !== 'none').length });
+- l.136: EB6, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.136 of the copy); "never within the
+  range: no tell: expected 6 to be +0 // Object.is equality". 2 failed of 3; against a line of the code this expect
+  is NOT SHOWN
+  was: if (d <= row.range && d >= row.least) { row.inRange += 1; if (row.firstIn < 0) row.firstIn =
+    state.clock.tick; }
+  now: if (d <= row.range && d >= row.least) { row.inRange += 0; if (row.firstIn < 0) row.firstIn =
+    state.clock.tick; }
+- l.140: EB7, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.140 of the copy); "the knight
+  stands: the first tick within the card's range: expected 0 to be greater than o". 2 failed of 3; against a line of
+  the code this expect is NOT SHOWN
+  was: if (d <= row.range && d >= row.least) { row.inRange += 1; if (row.firstIn < 0) row.firstIn =
+    state.clock.tick; }
+  now: if (d <= row.range && d >= row.least) { row.inRange += 1; if (row.firstIn < 0) row.firstIn = state.clock.tick
+    - state.clock.tick; }
+- l.141: EB8, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.141); "the knight stands: tells begun where
+  the card says he must: expected 0 to be greater than ". alone; the beside named before the ride (l.136) did NOT
+  come; 2 failed of 3
+  was: if (grace && onScreen(state, e) && !underHud(state, e.pos, e.radius) && !heldBack(state, e)) {
+  now: if (grace && !grace && onScreen(state, e) && !underHud(state, e.pos, e.radius) && !heldBack(state, e)) {
+
+#### FILE 45: tests/sim/enemies/elite-same-cap.test.ts (118 lines, md5 cd97253ddfbe0b0550d844e101e2c92f,
+9 expects). BASE: exit 0, 11:10:36 AM MT to 11:10:40 AM MT; Tests  25 passed (25).
+Print elite-same-cap.print 2faaf77476bf3cb133e23181e9f20d5b;
+list elite-same-cap.json 9b87b84aaa6001507bd14d82c167b449.
+- l.61: ES1, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.61, 77, 103 of the copy); "a bearing
+  for each body: expected 11 to be less than or equal to 8". with l.77 and l.103 beside, NOT NAMED BEFORE the ride
+  (more bodies set than bearings: the later expects of the same counts fall with it, STATED); 24 failed of 25;
+  against a line of the code this expect is NOT SHOWN
+  was: const n = warningBudget(bed.state.meta.level.land) + 1;
+  now: const n = warningBudget(bed.state.meta.level.land) + 1 + WAYS.length;
+- l.97: ES2, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.97, 112 of the copy); "expected 0 to be
+  greater than 0". with l.112 beside, as named before the ride; 4 failed of 25; against a line of the code this
+  expect is NOT SHOWN
+  was: return land >= fromLand! ? count! : proseNumber('swarmer_hooks_in_progress_max');
+  now: return land >= fromLand! ? count! + WAYS.length : proseNumber('swarmer_hooks_in_progress_max') + WAYS.length;
+- l.98: ES3, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.98, 112 of the copy); "expected 0 to be
+  greater than 0". with l.112 beside, as named before the ride; 6 failed of 25; against a line of the code this
+  expect is NOT SHOWN
+  was: const cutInCapOf = (): number => proseNumbers('cut_ins_active_max')[0]!;
+  now: const cutInCapOf = (): number => proseNumbers('cut_ins_active_max')[0]! + WAYS.length;
+- l.106: ES4, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.106 of the copy); "regulars that
+  began: expected 3 to be 4 // Object.is equality". 24 failed of 25; against a line of the code this expect is NOT
+  SHOWN
+  was: return { most, began: bodies.filter((e) => e.ai['began'] !== undefined).length, bodies: bodies.length };
+  now: return { most, began: bodies.filter((e) => e.ai['began'] !== undefined).length, bodies: bodies.length + (form
+    === 'regular' ? 1 : 0) };
+- l.107: ES5, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.107 of the copy); "elites that
+  began: expected 3 to be 4 // Object.is equality". 24 failed of 25; against a line of the code this expect is NOT
+  SHOWN
+  was: return { most, began: bodies.filter((e) => e.ai['began'] !== undefined).length, bodies: bodies.length };
+  now: return { most, began: bodies.filter((e) => e.ai['began'] !== undefined).length, bodies: bodies.length + (form
+    === 'elite' ? 1 : 0) };
+- l.108: ES6, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.108 of the copy); "elites under way
+  at once: expected 0 to be greater than 0". 24 failed of 25; against a line of the code this expect is NOT SHOWN
+  was: most = Math.max(most, way);
+  now: most = Math.max(most, way - way);
+- l.112: ES7, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.112); "Hooks under way at once on land 4:
+  expected 3 to be 2 // Object.is equality". alone; the beside named before the ride (l.113) did NOT come; 3 failed
+  of 25
+  was: return hookCap(state.meta.level.land);
+  now: return hookCap(state.meta.level.land) + 1;
+- l.113: ES8, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.113, 115); "Raking Pairs under way at once on
+  land 4, the regular's cap 2: expected 3 to be less than ". with l.115 beside, NOT NAMED BEFORE the ride (the elite
+  let one over the regular's cap: the shove count of l.115 rises with it, STATED); the beside named before (l.112)
+  did NOT come; 16 failed of 25
+  was: if ((active.get(under.name) ?? 0) >= capOf(state, under)) continue;
+  now: if ((active.get(under.name) ?? 0) >= capOf(state, under) + (e.form === 'elite' ? 1 : 0)) continue;
+- l.115: ES9, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.115); "Braced Shoves under way at once on
+  land 1, Shield Shoves 1: expected 2 to be less than or ". alone; 8 failed of 25
+  was: return e.form === 'elite' ? bodyDef(ctx.data, e.body, 'regular').cards[at] ?? own : own;
+  now: return own;
+
+#### FILE 46: tests/sim/enemies/flanker-ring-wall.test.ts (142 lines, md5 01d704e0589e8f38c41b981847c6fab1,
+9 expects). BASE: exit 0, 11:11:34 AM MT to 11:11:40 AM MT; Tests  17 passed (17).
+Print flanker-ring-wall.print 074d1b588a17783b87dcb7467af0d4c2;
+list flanker-ring-wall.json f20cc9631a57dae6da5a5240f05d1d35.
+- l.108: WL1, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.108 of the copy); "expected 7 to be 8
+  // Object.is equality". the ride made 15 tests, not 17: the turn cuts the list the tests are made from; 1 failed,
+  14 passed; against a line of the code this expect is NOT SHOWN
+  was: for (const roster of probe.data.tables.rosters) {
+  now: for (const roster of probe.data.tables.rosters.slice(1)) {
+- l.113: WL2, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.113 of the copy); "expected { fight:
+  +0, last: false, …(8) } to be null". 8 failed of 17; against a line of the code this expect is NOT SHOWN
+  was: const s = scene(f, false);
+  now: const s = scene(f, true);
+- l.114, 126: WL3, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.114, 126 of the copy); "he is set
+  whole inside: expected 6.24 to be less than 0". ONE TURN SHOWS TWO EXPECTS, each red at its own line in ANOTHER
+  test: l.114 stands in the 8 tests 'the bed asks something' (l.111 to l.122) and l.126 in the 8 tests 'with the
+  ring locked' (l.124 to l.141); 16 failed of 17, red at l.114 and l.126 and at no other line, and a test ends at
+  its first red, so 8 fell at each; l.126 named before the ride; against a line of the code this expect is NOT SHOWN
+  was: const HALF = 1 / 2;
+  now: const HALF = 2;
+- l.115, 127: WL4, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.115, 127 of the copy); "the side
+  point lies beyond his wall line: expected -0.9699999999999998 to be greater than ". ONE TURN SHOWS TWO EXPECTS,
+  each red at its own line in ANOTHER test: l.115 in the 8 tests 'the bed asks something', l.127 in the 8 tests
+  'with the ring locked'; 16 failed of 17, red at l.115 and l.127 and at no other line; l.127 named before the ride;
+  against a line of the code this expect is NOT SHOWN
+  was: return { bed, e, ring, sidePoint: besideLine(bed.state, side, proseNumber('flanker_side_offset_L')) };
+  now: return { bed, e, ring, sidePoint: besideLine(bed.state, -side, proseNumber('flanker_side_offset_L')) };
+- l.121: WL5, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.121); "with no wall he comes beyond where its
+  line would be: expected -0.9699999999999998 to be g". alone; said before the ride as one that might come green: it
+  came RED; 8 failed of 17
+  was: const off = planNumber('flanker_side_offset_L') * aiOf(e).side;
+  now: const off = planNumber('flanker_side_offset_L') * (0 - aiOf(e).side);
+- l.121: WL6, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.121 of the copy); "with no wall he
+  comes beyond where its line would be: expected -2.9907006656161528 to be g". the same aim as WL5; 8 failed of 17;
+  against a line of the code this expect is NOT SHOWN
+  was: most = Math.max(most, beyond(s, s.e.pos));
+  now: most = Math.min(most, beyond(s, s.e.pos));
+- l.126: WL7, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.114, 126 of the copy); "he is set
+  whole inside: expected 6.24 to be less than 0". NO CONTROL OF ITS OWN: the same old and new words as WL3, ridden
+  twice (floor reader 9's line of 11:14:44 AM; his GO and my list both missed it); the ride shows again what WL3
+  showed, red at l.114 and l.126; 16 failed of 17
+  was: const HALF = 1 / 2;
+  now: const HALF = 2;
+- l.127: WL8, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.115, 127 of the copy); "the side point
+  lies beyond his wall line: expected -0.9699999999999998 to be greater than ". NO CONTROL OF ITS OWN: the same old
+  and new words as WL4, ridden twice; the ride shows again what WL4 showed, red at l.115 and l.127; 16 failed of 17
+  was: return { bed, e, ring, sidePoint: besideLine(bed.state, side, proseNumber('flanker_side_offset_L')) };
+  now: return { bed, e, ring, sidePoint: besideLine(bed.state, -side, proseNumber('flanker_side_offset_L')) };
+- l.139: WL9, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.139 of the copy); "expected 0 to be
+  greater than 0". 8 failed of 17; against a line of the code this expect is NOT SHOWN
+  was: if (from(was, s.e.pos) > 0) moved += 1;
+  now: if (from(was, s.e.pos) > 0) moved += 0;
+- l.140: WL10, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.140); "his circle lay beyond the wall on 1
+  ticks, at most 0.00003062848245427574 L beyond it: exp". alone; 8 failed of 17
+  was: if (!(out > most)) return to;
+  now: if (!(out > most) || out > most) return to;
+The list of file 46 is EIGHT controls in ten rides (WL7 is WL3 and WL8 is WL4, each ridden twice) and they show all NINE expects; teeth against src in this file: l.121 (WL5) and l.140 (WL10) alone.
+
+#### FILE 47: tests/sim/enemies/flanker-weight.test.ts (173 lines, md5 b1b9b7599f1528b8504962cff28b8409,
+8 expects). BASE: exit 0, 11:12:51 AM MT to 11:15:31 AM MT; Tests  18 passed (18).
+Print flanker-weight.print 5e55c3194d586f5cf2dc548b7f7fdc06;
+list flanker-weight.json ff97ad274625bc59bb46707963617473.
+- l.143: FW2, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.143 of the copy); "expected 0 to be
+  greater than 0". 8 failed of 18; against a line of the code this expect is NOT SHOWN
+  was: w.tick = state.clock.tick;
+  now: w.tick = state.clock.tick - state.clock.tick;
+- l.145: FW3, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.145 of the copy); "expected 7 to be
+  less than or equal to -9". alone; the beside named before the ride (l.155) did NOT come; 8 failed of 18; against a
+  line of the code this expect is NOT SHOWN
+  was: w.hits++;
+  now: w.hits--;
+- l.146: FW4, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.146, 150, 160 of the copy);
+  "expected 0 to be less than or equal to -7". with l.150 and l.160 beside, NOT NAMED BEFORE the ride; the beside
+  named before (l.155) did NOT come; 12 failed of 18; against a line of the code this expect is NOT SHOWN
+  was: w.flank++;
+  now: w.flank--;
+- l.150: FW5, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.150, 160 of the copy); "expected 0 to
+  be greater than 0". with l.160 beside: written by the enemies builder as named before the ride (his note of the GO
+  of 10:57:04 AM), held by floor reader 9 (11:47:08 AM) as NOT named before: the two reads do not agree, it is
+  counted neither way; 4 failed of 18; against a line of the code this expect is NOT SHOWN
+  was: const ROLE = 'Pack Flanker';
+  now: const ROLE = 'Pack Flanker ';
+- l.155: FW6, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.155 of the copy); "expected 0 to be
+  greater than 4". 2 failed of 18; against a line of the code this expect is NOT SHOWN
+  was: const came = sum(level, (w) => (w.came ? 1 : 0));
+  now: const came = sum(level, (w) => (w.came ? 0 : 1));
+- l.160: FW7, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.160 of the copy); "expected 39 to
+  be less than 0". 2 failed of 18; against a line of the code this expect is NOT SHOWN
+  was: if (stands) w.flankStood++;
+  now: if (!stands) w.flankStood++;
+- l.171: FW8, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.171 of the copy); "expected
+  'FLANKERS WEIGHED 4 seeds from 0: came…' to contain 'LA7.7'". 2 failed of 18; against a line of the code this
+  expect is NOT SHOWN
+  was: const line = `FLANKERS WEIGHED ${level}, ${SEEDS.length} seeds from ${SEEDS[0]}: came to the first fight
+    ${sum(level, (w) => (w.came ? 1 : 0))}; hits
+  now: const line = `FLANKERS WEIGHED ${SEEDS.length} seeds from ${SEEDS[0]}: came to the first fight ${sum(level,
+    (w) => (w.came ? 1 : 0))}; hits ${sum(level, (w) => w.hits)}, taken ${round(sum(level, (w) =
+- l.138: NOT AIMED: NOT SHOWABLE within the bound (STATED before the ride, not ridden).
+The list of file 47 carries NO control of the code: all seven turn the test's own text. Teeth against src are NOT SHOWN for any of the 8 expects of this file.
+
+#### FILE 48: tests/sim/director/no-event-over-boss-death.test.ts (129 lines, md5 4b8e82ea40f3c8f9aa782b980a9be853,
+9 expects). BASE: exit 0, 11:34:44 AM MT to 11:39:36 AM MT; Tests  5 passed (5).
+Print no-event-over-boss-death.print 23f30e8848900138596da394f2b83863;
+list no-event-over-boss-death.json 09f096468221b1b08586d4bb5f964e14.
+- l.107, 114, 124: NB1, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.107, 114, 124 of the
+  copy); "the tick of the death: expected -1 to be greater than 0". ONE TURN, THREE AIMS, each in another test,
+  every one an AssertionError at its own line (the new form, floor reader 9's term of 11:05:05 AM); 5 failed of 5;
+  against a line of the code this expect is NOT SHOWN
+  was: const wait = FIGHTS * bed.sim.ctx.ticks(settingNumber('ev_min_gap_s'));
+  now: const wait = 0 * FIGHTS * bed.sim.ctx.ticks(settingNumber('ev_min_gap_s'));
+- l.108, 115, 125: NB2, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.108, 115, 125 of the
+  copy); "the kinds due at the death: expected 0 to be greater than 0". one turn, three aims, each in another test,
+  every one red at its own line; 5 failed of 5; against a line of the code this expect is NOT SHOWN
+  was: seen.due = EVENT_KINDS.filter((k) => now >= ownOf(state).next[k]!);
+  now: seen.due = EVENT_KINDS.filter((k) => now >= ownOf(state).next[k]! && now < ownOf(state).next[k]!);
+- l.109, 116, 126: NB3, CODE, src/sim/director/index.ts: RED AT ITS AIM (red at l.109, 116, 126); "expected [
+  Array(1) ] to deeply equal []". one turn of the code, three aims, each in another test, every one red at its own
+  line; l.116, said before the ride as one that might hold, came RED; 5 failed of 5
+  was: const barred = bossNear || overDeath;
+  now: const barred = bossNear;
+
+#### FILE 49: tests/sim/director/events-under-size-count.test.ts (176 lines, md5 3fd2e76ebe56f70187c5eaf06ac3c013,
+9 expects). BASE: exit 0, 11:54:30 AM MT to 11:54:35 AM MT; Tests  3 passed (3).
+Print events-under-size-count.print 6f90d76872868424e27ac619cc131409;
+list events-under-size-count.json e9993418cf028b2ab0cac60f2d2b65ec.
+- l.142: EU1, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.142 of the copy); "expected 0 to be
+  greater than 0". alone; 1 failed of 3; against a line of the code this expect is NOT SHOWN
+  was: const FOLDERS = ['replays', 'judged'];
+  now: const FOLDERS = ['replays-none', 'judged-none'];
+- l.144: EU2, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.144 of the copy); "expected [
+  'replays/none.json' ] to deeply equal []". alone; it plays no ride: the name asked is of no ride of this tree; 1
+  failed of 3; against a line of the code this expect is NOT SHOWN
+  was: const asked = (process.env[WORD] ?? '').split(',').map((s) => s.trim()).filter((s) => s !== '');
+  now: const asked = (process.env[WORD] ?? 'replays/none.json').split(',').map((s) => s.trim()).filter((s) => s !==
+    '');
+- l.150: EU3, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.150 of the copy); "stampede:
+  expected 0 to be greater than 0". alone; 1 failed of 3; against a line of the code this expect is NOT SHOWN
+  was: return data.tables.settings[`ev_${kind}_size`]!.value as { from: number; to: number };
+  now: return { from: 0 * kind.length, to: kind.length };
+- l.151: EU4, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.151 of the copy); "stampede:
+  expected 8 to be greater than or equal to 9". alone; 1 failed of 3; against a line of the code this expect is NOT
+  SHOWN
+  was: return data.tables.settings[`ev_${kind}_size`]!.value as { from: number; to: number };
+  now: return { from: kind.length + 1, to: kind.length };
+- l.161, l.165, l.166, l.173, l.174: NOT AIMED: NOT SHOWABLE on this tree (STATED: the tree holds no stored ride of the data set these expects ask; the stored rides are K1's class and nothing more is ridden for them).
+Of the 9 expects of file 49, 4 are seen red and 5 are not showable here; the list carries NO control of the code: teeth against src are NOT SHOWN for any expect of this file.
+
+#### FILE 50: tests/sim/enemies/m9.test.ts (220 lines, md5 cc52660bc1aaadf656d6ebaa8c082c6f,
+9 expects). BASE: exit 0, 11:55:41 AM MT to 11:55:47 AM MT; Tests  38 passed (38).
+Print m9.print 4dcb1819ba1fe637defd70835b79b157;
+list m9.json 78f85f4ab8032c792876812ca68dc65b.
+- l.186, 218: MN1, CODE, src/sim/enemies/sapper.ts: RED AT ITS AIM (red at l.186, 218); "expected false to be true
+  // Object.is equality". one turn of the code, two aims, each in another test, both red at their own lines; 3
+  failed of 38
+  was: const shared = { ownerId: e.id, owner: 'enemies' as const, attack, phase: 'tell' as const, liveAt: k.until,
+    endAt: end, once: true, clip: 'walls' as c
+  now: const shared = { ownerId: e.id, owner: 'enemies' as const, attack, phase: 'tell' as const, liveAt:
+    state.clock.tick, endAt: end, once: true, clip: 'walls' as const };
+- l.185, 204: MN2, CODE, src/sim/enemies/sapper.ts: RED AT ITS AIM (red at l.185, 204); "expected 0 to be greater
+  than 0". one turn of the code, two aims, each in another test, both red at their own lines; 3 failed of 38
+  was: const shared = { ownerId: e.id, owner: 'enemies' as const, attack, phase: 'tell' as const, liveAt: k.until,
+    endAt: end, once: true, clip: 'walls' as c
+  now: const shared = { ownerId: e.id, owner: 'enemies' as const, attack, phase: 'live' as const, liveAt: k.until,
+    endAt: end, once: true, clip: 'walls' as const };
+- l.190, 204: MN3, CODE, src/sim/enemies/skirmisher.ts: RED AT ITS AIM (red at l.190, 204); "expected 5 to be +0 //
+  Object.is equality". one turn of the code, two aims, each in another test, both red at their own lines (l.204 is
+  aimed by MN2 too; once is enough for the count); 2 failed of 38
+  was: if (!marked(heading, tierOf(e) === 'regular', 'Bolt line')) return;
+  now: if (!marked(heading, false, 'Bolt line')) return;
+- l.189: MN4, CODE, src/sim/enemies/skirmisher.ts: RED AT ITS AIM (red at l.189); "expected 0 to be greater than 0".
+  alone; the beside floor reader 9 named as one that might come (l.185) did NOT come; 1 failed of 38
+  was: const attack = (toad ? ACID : heading).split(',')[0]!.trim();
+  now: const attack = (toad ? ACID : heading).split(',')[0]!.trim() + '!';
+- l.198: MN6, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.198 of the copy); "A card no plan
+  names: expected false to be true // Object.is equality". 1 failed of 38; against a line of the code this expect is
+  NOT SHOWN
+  was: const NOT_BUILT: readonly string[] = [];
+  now: const NOT_BUILT: readonly string[] = ['A card no plan names'];
+- l.199: MN7, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.199 of the copy); "expected 37 to be
+  38 // Object.is equality". the ride made 39 tests, not 38 (the turn lays one play twice); 1 failed, 38 passed;
+  against a line of the code this expect is NOT SHOWN
+  was: ...RIDGES, ...SHARDS, ...GLAMOUR, ...FORMATION,
+  now: ...RIDGES, ...RIDGES, ...SHARDS, ...GLAMOUR, ...FORMATION,
+- l.197: MN5, THE TEST'S GROUND, a copy of the test: RED, NOT AT ITS AIM (red at l.114, 181 of the copy); "Error:
+  the attack cards of behaviours hold no card Back Kick, Plunderer no plan names". NOT SHOWN: 'Tests no tests', exit
+  1 and NO AssertionError: the name no plan holds is read at l.181 while the tests are MADE, planHasMark (l.114)
+  threw 'the attack cards of behaviours hold no card Back Kick, Plunderer no plan names', the file made no test and
+  l.197 was not reached. Named before the ride by floor reader 9 (11:05:05 AM) as a stop if it came; it came; a STOP
+  told to him and to K1 HIGH at 11:57 AM; K1 (11:58:05 AM): it stays NOT SHOWN and is not ridden again; a new turn
+  for l.197 is a new control
+  was: { heading: 'Back Kick, Plunderer', form: 'regular', lay: looter('regular') },
+  now: { heading: 'Back Kick, Plunderer no plan names', form: 'regular', lay: looter('regular') },
+Print m9-2.print dd624c59fd8a529edae8afae77762489;
+list m9-2.json 4ab22c98b88ef3471dfa01a57b6faf5f.
+- l.197: MN5b, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.197 of the copy); "Single Bolt,
+  Skirmisher: expected false to be true // Object.is equality". the new list for this one aim, on floor reader 9's
+  GO of 12:03:41 PM (K1's yes of 11:58:05 AM): the set of the plan's headings left empty inside the test of the
+  count, no name of PLAYS touched; l.197 alone, 1 failed of 38; against a line of the code this expect is NOT SHOWN
+  was: const headings = new Set(enemyCards.map((c) => c.heading));
+  now: const headings = new Set(enemyCards.slice(0, 0).map((c) => c.heading));
+All 9 expects of file 50 are seen red; teeth against src by MN1 to MN4 (l.185, l.186, l.189, l.190, l.204, l.218); l.197, l.198, l.199 by turns of the test's own text alone.
+
+#### FILE 51: tests/sim/enemies/control-grid.test.ts (454 lines, md5 c479ea99eea6341dd16d6e2616b18e38,
+5 expects). BASE: exit 0, 11:58:33 AM MT to 11:59:03 AM MT; Tests  1211 passed (1211).
+Print control-grid.print a4087efbc13950ed81ddadf0ddf2300d;
+list control-grid.json 2d284b630123fd078ef7e4c6cdc877b7.
+- l.441: CG1, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.441 of the copy); "expected [ …(80)
+  ] to deeply equal []". 1 failed of 1211; against a line of the code this expect is NOT SHOWN
+  was: const twin = ride(n, b.body, null);
+  now: const twin = { ...ride(n, b.body, null), threw: 'a made throw' };
+- l.442: CG2, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.442 of the copy); "expected 1209 to
+  be 1210 // Object.is equality". the ride made 1210 tests, not 1211 (the turn cuts one cell of the grid); it cannot
+  fail by the code: the line reached and no more; against a line of the code this expect is NOT SHOWN
+  was: const GRID = CELLS.flatMap((cell) => CONTROLS.map((control) => ({ cell, control })));
+  now: const GRID = CELLS.flatMap((cell) => CONTROLS.map((control) => ({ cell, control }))).slice(1);
+- l.445: CG3, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.445 of the copy); "expected false to
+  be true // Object.is equality". the ride made 6 tests (the turn keeps one cell); 1 failed of 6; against a line of
+  the code this expect is NOT SHOWN
+  was: CELLS.push({ land, n, ...b, state, at: Math.floor((first + last) / 2) });
+  now: if (CELLS.length < 1) CELLS.push({ land, n, ...b, state, at: Math.floor((first + last) / 2) });
+- l.446: CG4, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.446 of the copy); "a state no ride
+  shows: expected false to be true // Object.is equality". 1 failed of 1211; against a line of the code this expect
+  is NOT SHOWN
+  was: const STATES = ['walking', 'tell', 'travelling strike', 'recovery', 'under ground', 'in the air',
+    'untargetable'] as const;
+  now: const STATES = ['walking', 'tell', 'travelling strike', 'recovery', 'under ground', 'in the air',
+    'untargetable', 'a state no ride shows'] as const;
+- l.452: CG5, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.452); "expected [ …(2) ] to deeply equal []".
+  alone, in many tests: 80 failed of 1211
+  was: if (tick < e.stunUntil) {
+  now: if (tick < e.stunUntil && tick > e.stunUntil) {
+
+#### FILE 52: tests/sim/enemies/burrower-crowd.test.ts (99 lines, md5 f2e9ae994f466e711fb1e03debfb7b8e,
+10 expects). BASE: exit 0, 12:13:40 PM MT to 12:13:44 PM MT; Tests  3 passed (3).
+Print burrower-crowd.print 17df692ff74ef6b46a98365b3e4a495d;
+list burrower-crowd.json 3eaf06284357ff51cd06e95970a2ca71.
+- l.66, 85: BC1, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.66, 85); "tick 0 under the soil: expected
+  [ true, …(1) ] to deeply equal [ true, …(1) ]". src/sim/enemies/index.ts, the filter of separate: both aims, each
+  in ANOTHER test; 2 failed of 3
+  was: if (handOf(e) !== burrower || !underground(e)) return true;
+  now: if (handOf(e) !== burrower || underground(e) || !underground(e)) return true;
+- l.85: BC2, CODE, src/sim/enemies/pack.ts: RED AT ITS AIM (red at l.85); "tick 0 under the soil: expected { x:
+  1.847760179515621, …(1) } to deeply equal { x: 1.8473". src/sim/enemies/pack.ts, outOfCrowd: l.85 alone, l.66
+  held; 1 failed of 3
+  was: return e.gone || (burrower.plays(e) && handOf(e) === burrower && underground(e));
+  now: return e.gone;
+- l.37: BC3, CODE, src/sim/enemies/burrower.ts: RED AT ITS AIM (red at l.37, 55, 74); "expected false to be true //
+  Object.is equality". src/sim/enemies/burrower.ts, the dig never begun; 2 failed of 3; the print's l.55 and l.74
+  are the calls of toUnder in the same trace, no expect
+  was: play.ph = DIG;
+  now: play.ph = play.ph;
+- l.39: BC4, CODE, src/sim/enemies/burrower.ts: RED AT ITS AIM (red at l.39, 55, 74); "expected false to be true //
+  Object.is equality". src/sim/enemies/burrower.ts, never under the soil; 2 failed of 3; l.55 and l.74 as with BC3
+  was: play.ph = UNDER;
+  now: play.ph = DIG;
+- l.57: BC5, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.57 of the copy); "expected { x:
+  1.8866666666666658, y: +0 } to deeply equal { x: 1.8333333333333326, y: +0 }". against a line of the code this
+  expect is NOT SHOWN
+  was: toUnder(twin.bed, twin.e);
+  now: toUnder(twin.bed, twin.e); twin.bed.step();
+- l.69: BC6, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.69 of the copy); "expected 1 to be
+  greater than 1". against a line of the code this expect is NOT SHOWN
+  was: while (underground(twin.e)) {
+  now: while (underground(twin.e) && under < 1) {
+- l.80: BC7, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.80 of the copy); "expected { x:
+  1.8866666666666658, y: +0 } to deeply equal { x: 1.8866666666666658, …(1) }". against a line of the code this
+  expect is NOT SHOWN
+  was: const b = twin.put(a.body, 'regular', at(a));
+  now: const b = twin.put(a.body, 'regular', at(over.e));
+- l.88: BC8, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.88 of the copy); "expected 1 to be
+  greater than 1". against a line of the code this expect is NOT SHOWN
+  was: while (underground(over.e) && keysOf(b).st === 'move') {
+  now: while (underground(over.e) && keysOf(b).st === 'move' && under < 1) {
+- l.96: BC9, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.96 of the copy); "expected true to be
+  false // Object.is equality". against a line of the code this expect is NOT SHOWN
+  was: bed.step();
+  now: toUnder(bed, e);
+- l.97: BC10, CODE, src/sim/enemies/index.ts: GREEN, NOT SHOWN. GREEN, 3 of 3, said before the ride that it might
+  be. WHAT IT SAYS: with the whole separation switched off (separate returns before it parts) the test 'above ground
+  it is a body of the crowd as before: two circles into each other are parted' still passes (MEASURED); my reading
+  of why, STATED: the two part by their own walk. TEETH NOT SHOWN for l.97: the expect does not hold the separation.
+  No fault of the code; told to the keeper as one line (a test that does not hold what its title says)
+  was: if (cell <= 0) return;
+  now: if (cell <= 0 || cell > 0) return;
+
+#### FILE 53: tests/sim/enemies/pack-reads.test.ts (127 lines, md5 b5d1404ac53ed89c87ab720126ded6bf,
+10 expects). BASE: exit 0, 12:14:55 PM MT to 12:14:59 PM MT; Tests  2 passed (2).
+Print pack-reads.print e7f61be5f07209521ae75fff74738cb9;
+list pack-reads.json b75e99e9fe3b531ca55c83fc3c0ea51e.
+- l.99, 120: PR1, CODE, src/sim/enemies/pack.ts: RED AT ITS AIM (red at l.99, 120); "expected 44752 to be +0 //
+  Object.is equality". src/sim/enemies/pack.ts, outOfCrowd asks the hands of every body (the old fault): both aims,
+  each in ANOTHER test; 2 failed of 2
+  was: return e.gone || (burrower.plays(e) && handOf(e) === burrower && underground(e));
+  now: return e.gone || (handOf(e) === burrower && underground(e));
+- l.118: PR2, CODE, src/sim/enemies/pack.ts: RED AT ITS AIM (red at l.118); "expected { x: 2.282666666666682, y: +0
+  } to be { x: 2.084666666666666, y: +0 } // Object.i". pack.ts, the gone alone
+  was: return e.gone || (burrower.plays(e) && handOf(e) === burrower && underground(e));
+  now: return e.gone;
+- l.119: PR3, CODE, src/sim/enemies/pack.ts: RED AT ITS AIM (red at l.119); "expected 0 to be greater than 0".
+  pack.ts, the hands not asked
+  was: return e.gone || (burrower.plays(e) && handOf(e) === burrower && underground(e));
+  now: return e.gone || (burrower.plays(e) && underground(e));
+- l.124: PR4, CODE, src/sim/enemies/pack.ts: RED AT ITS AIM (red at l.124); "expected { x: 2.084666666666666, y: +0
+  } not to be { x: 2.084666666666666, y: +0 } // Obje". pack.ts, a body of one weight turns no stride
+  was: if (outOfCrowd(o) || weightOf(pack.light, o.radius) < mine) continue;
+  now: if (outOfCrowd(o) || weightOf(pack.light, o.radius) <= mine) continue;
+- l.125: PR5, CODE, src/sim/enemies/pack.ts: RED AT ITS AIM (red at l.99, 125); "expected 40475 to be +0 //
+  Object.is equality". pack.ts, the hands asked of each body met; with l.99 beside in the other test, NAMED BEFORE
+  the ride; 2 failed of 2
+  was: if (outOfCrowd(o) || weightOf(pack.light, o.radius) < mine) continue;
+  now: if ((handOf(o) === burrower && outOfCrowd(o)) || weightOf(pack.light, o.radius) < mine) continue;
+- l.83: PR6, CODE, src/sim/enemies/burrower.ts: RED AT ITS AIM (red at l.83, 104); "expected false to be true //
+  Object.is equality". src/sim/enemies/burrower.ts; the print's l.104 is the call of under(bed) in the same trace,
+  no expect
+  was: play.ph = DIG;
+  now: play.ph = play.ph;
+- l.85: PR7, CODE, src/sim/enemies/burrower.ts: RED AT ITS AIM (red at l.85, 104); "expected false to be true //
+  Object.is equality". burrower.ts; l.104 as with PR6
+  was: play.ph = UNDER;
+  now: play.ph = DIG;
+- l.93: PR8, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.93 of the copy); "expected true to be
+  false // Object.is equality". against a line of the code this expect is NOT SHOWN
+  was: const crowd = places(bed.state.rider.pos).map((pos) => bed.put(SWARMER, 'regular', pos));
+  now: const crowd = places(bed.state.rider.pos).map((pos) => bed.put(BURROWER, 'regular', pos));
+- l.98: PR9, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.98); "expected 0 to be greater than or equal
+  to 140". src/sim/enemies/index.ts, pursue lays the stride past the pack
+  was: const roomed = pack ? packStep(pack, was, laid, solids, ux === straight.x && uy === straight.y ? to : null,
+    way) : laid;
+  now: const roomed = laid;
+
+#### FILE 54: tests/sim/enemies/wave-land.test.ts (83 lines, md5 8cd6e0c89fe421dcd30e261c5619fb72,
+11 expects). BASE: exit 0, 12:16:02 PM MT to 12:16:06 PM MT; Tests  3 passed (3).
+Print wave-land.print ebe3f0948aec403acc221fa95e896d16;
+list wave-land.json 194b7a13622728584c43836de1e4f8e8.
+- l.34, 61, 69: WV1, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.34, 61, 69); "LA4.1 Graze: expected
+  6.05 to be close to 6.9575, received difference is 0.907499999999999". src/sim/enemies/index.ts l.1010, rawOf
+  without the land's factor: the three aims, each in ANOTHER test; 3 failed of 3
+  was: return ctx.data.number(CLASS_SETTING[cls]) * (1 + ctx.data.number('level_dmg_step') * (level - 1)) * (1 +
+    ctx.data.number('land_dmg_step') * (land - 1
+  now: return ctx.data.number(CLASS_SETTING[cls]) * (1 + ctx.data.number('level_dmg_step') * (level - 1)) * (1 +
+    ctx.data.number('land_dmg_step') * (land - 1));
+- l.35: WV2, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.35 of the copy); "LA1.1 Graze:
+  expected 0.5 to be close to 1, received difference is 0.5, but expected 0.005". the expect's own line turned: the
+  line is reached and no more; against a line of the code this expect is NOT SHOWN (a turn of the code falls at l.34
+  first: STATED)
+  was: expect(host.raw(cls) / plain, `${level.id} ${cls}`).toBeCloseTo(factor);
+  now: expect(host.raw(cls) / (plain + plain), `${level.id} ${cls}`).toBeCloseTo(factor);
+- l.41: WV3, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.41 of the copy); "expected 72 to be 8
+  // Object.is equality". against a line of the code this expect is NOT SHOWN
+  was: if (lord) lords += 1;
+  now: if (!lord) lords += 1;
+- l.42: WV4, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.42 of the copy); "expected 0 to be
+  greater than 0". against a line of the code this expect is NOT SHOWN
+  was: if (factor !== 1) moved.push(`${level.id} x${factor}`);
+  now: if (factor !== factor) moved.push(`${level.id} x${factor}`);
+- l.43: WV5, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.43 of the copy); "expected true to be
+  false // Object.is equality". against a line of the code this expect is NOT SHOWN
+  was: if (factor !== 1) moved.push(`${level.id} x${factor}`);
+  now: if (factor === 1) moved.push(`${level.id} x${factor}`);
+- l.59: WV6, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.59 of the copy); "expected 0 to be
+  greater than 0". against a line of the code this expect is NOT SHOWN
+  was: for (const h of hazardsOf(bed, e)) raws.set(h.id, { cls: h.class, raw: h.raw });
+  now: for (const h of hazardsOf(bed, e).slice(0, 0)) raws.set(h.id, { cls: h.class, raw: h.raw });
+- l.72: WV7, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.72); "index.ts: expected true to be false //
+  Object.is equality". a comment of index.ts names the row
+  was: return ctx.data.number(CLASS_SETTING[cls]) * (1 + ctx.data.number('level_dmg_step') * (level - 1)) * (1 +
+    ctx.data.number('land_dmg_step') * (land - 1
+  now: return ctx.data.number(CLASS_SETTING[cls]) * (1 + ctx.data.number('level_dmg_step') * (level - 1)) * (1 +
+    ctx.data.number('land_dmg_step') * (land - 1)) * waveDamageMult(state, ctx); // wave_dmg_land_
+- l.73: WV8, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.73); "index.ts: expected true to be false //
+  Object.is equality". a comment of index.ts names a factor of its own
+  was: return ctx.data.number(CLASS_SETTING[cls]) * (1 + ctx.data.number('level_dmg_step') * (level - 1)) * (1 +
+    ctx.data.number('land_dmg_step') * (land - 1
+  now: return ctx.data.number(CLASS_SETTING[cls]) * (1 + ctx.data.number('level_dmg_step') * (level - 1)) * (1 +
+    ctx.data.number('land_dmg_step') * (land - 1)) * waveDamageMult(state, ctx); // waveLandFactor
+- l.80: WV9, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.80 of the copy); "LA4.1: expected 1.15
+  to be 1.05 // Object.is equality". the expect's own line turned (the two rows swapped): the line is reached and no
+  more; against a line of the code this expect is NOT SHOWN; the function asked there is the contract's, not this
+  builder's to turn
+  was: expect(waveDamageMult(bed.state, bed.ctx), level.id).toBe(landMult(lord ? 'lord_wave_dmg_land_mult' :
+    'wave_dmg_land_mult', level.land));
+  now: expect(waveDamageMult(bed.state, bed.ctx), level.id).toBe(landMult(lord ? 'wave_dmg_land_mult' :
+    'lord_wave_dmg_land_mult', level.land));
+
+#### FILE 55: tests/sim/director/veteran-word.test.ts (84 lines, md5 b58b9b98829e5342f71de32f1b90bfd3,
+11 expects). BASE: exit 0, 12:17:08 PM MT to 12:17:12 PM MT; Tests  9 passed (9).
+Print veteran-word.print e64f000fc0992471c39f74e83fe2e84e;
+list veteran-word.json d236ce479c58618c0ff45e727f46d70e.
+- l.42: VW1, CODE, src/sim/director/index.ts: RED AT ITS AIM (red at l.42, 66); "expected 1 to be +0 // Object.is
+  equality". src/sim/director/index.ts l.1024; 8 failed of 9; the print's l.66 is the call of arrival in the same
+  trace, no expect
+  was: ctx.emit({ type: 'eliteArrived', id: e.id, body: e.body, slot, ...(veteran ? { veteran } : {}) });
+  now: ctx.emit({ type: 'eliteArrived', id: e.id, body: e.body, slot: slot + 1, ...(veteran ? { veteran } : {}) });
+- l.44: VW2, CODE, src/sim/director/index.ts: RED AT ITS AIM (red at l.44, 66); "expected
+  'enemy_la1_ironclad_captain!' to be 'enemy_la1_ironclad_captain' // Object.is equ". director index.ts l.1024; 8
+  failed of 9; l.66 as with VW1
+  was: ctx.emit({ type: 'eliteArrived', id: e.id, body: e.body, slot, ...(veteran ? { veteran } : {}) });
+  now: ctx.emit({ type: 'eliteArrived', id: e.id, body: `${e.body}!`, slot, ...(veteran ? { veteran } : {}) });
+- l.50: VW3, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.50, 70 of the copy); "expected 1 to be
+  greater than 1". 9 failed of 9: the aim in its own test, and BESIDE it the eight tests of the lands at l.70 by an
+  AssertionError. Named before as to the tests, NOT NAMED BEFORE as to kind and line: this builder had named THROWS
+  there (a level 0 asked); with the level made 1 the test looks for a veteran on level 1 and falls at l.70 before
+  level 0 is asked. No stop (floor reader 9, 12:19:34 PM MT). against a line of the code this expect is NOT SHOWN
+  was: const FROM = data.number('elite_veteran_from_level');
+  now: const FROM = 1;
+- l.52: VW4, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.52 of the copy); "expected [ 1, 2, 3,
+  4, 5, 7, 8, 9, 10 ] to include 6". against a line of the code this expect is NOT SHOWN
+  was: const LANDS = data.tables.levels.map((land) => ({ number: land.number, levels: land.levels.map((l) =>
+    l.level) }));
+  now: const LANDS = data.tables.levels.map((land) => ({ number: land.number, levels: land.levels.map((l) =>
+    l.level).filter((n) => n !== FROM) }));
+- l.53: VW5, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.53 of the copy); "expected [ 1, 2, 3,
+  4, 6, 7, 8, 9, 10 ] to include 5". against a line of the code this expect is NOT SHOWN
+  was: const LANDS = data.tables.levels.map((land) => ({ number: land.number, levels: land.levels.map((l) =>
+    l.level) }));
+  now: const LANDS = data.tables.levels.map((land) => ({ number: land.number, levels: land.levels.map((l) =>
+    l.level).filter((n) => n !== FROM - 1) }));
+- l.70: VW6, CODE, src/sim/director/index.ts: RED AT ITS AIM (red at l.70); "LA1.6 slot 1: expected undefined to be
+  true // Object.is equality". director index.ts l.1023, the veteran one level late; 8 failed of 9
+  was: const veteran = def.form === 'namedElite' && level.level >= ctx.data.number('elite_veteran_from_level');
+  now: const veteran = def.form === 'namedElite' && level.level > ctx.data.number('elite_veteran_from_level');
+- l.72: VW7, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.72 of the copy); "LA1.6 slot 1:
+  expected false to be true // Object.is equality". the hand's word made false in the test; veteranAt is the elites'
+  builder's, not this builder's to turn: teeth against it NOT SHOWN
+  was: return { event, named: def.form === 'namedElite', byHand: veteranAt(bed.state, ctx) };
+  now: return { event, named: def.form === 'namedElite', byHand: false };
+- l.76: VW8, CODE, src/sim/director/index.ts: RED AT ITS AIM (red at l.76); "LA1.1 slot 0: expected true to be false
+  // Object.is equality". director index.ts l.1024, the key written always; 8 failed of 9
+  was: ctx.emit({ type: 'eliteArrived', id: e.id, body: e.body, slot, ...(veteran ? { veteran } : {}) });
+  now: ctx.emit({ type: 'eliteArrived', id: e.id, body: e.body, slot, veteran });
+- l.77: VW9, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.77 of the copy); "LA1.1 slot 0:
+  expected true to be false // Object.is equality". the hand's word made true in the test; said before the ride that
+  it might stay green, it came RED: a named elite stands on level 1 of each land; teeth against the elites'
+  veteranAt NOT SHOWN
+  was: return { event, named: def.form === 'namedElite', byHand: veteranAt(bed.state, ctx) };
+  now: return { event, named: def.form === 'namedElite', byHand: true };
+- l.81: VW10, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.81 of the copy); "expected 0 to be
+  greater than 0". against a line of the code this expect is NOT SHOWN
+  was: veterans += 1;
+  now: veterans += 0;
+- l.82: VW11, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.82 of the copy); "expected 0 to be
+  greater than 0". against a line of the code this expect is NOT SHOWN
+  was: plain += 1;
+  now: plain += 0;
+
+#### FILE 56: tests/sim/enemies/flanker-sides.test.ts (108 lines, md5 4bbe25d02ccf80949379de6cc9a54212,
+10 expects). BASE: exit 0, 12:18:34 PM MT to 12:18:38 PM MT; Tests  5 passed (5).
+Print flanker-sides.print 4531c1f53a4e09c19ae44083b9a3e3ec;
+list flanker-sides.json 5c970cb22c2418e5bd10fe489aae80ed.
+- l.45: FS1, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.45, 52, 76, 96 of the copy); "a regular
+  of the level that is no Flanker: expected undefined to be defined". 4 failed of 5; the print's l.52, l.76 and l.96
+  are calls in the same trace, no expect; against a line of the code this expect is NOT SHOWN
+  was: const other = bodiesOf(bed).find((b) => b.form === 'regular' && b.body !== bodyId(bed.data, LAND, HOUND));
+  now: const other = bodiesOf(bed).find((b) => b.form === 'regular' && b.body !== b.body);
+- l.59: FS2, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.59, 76, 96 of the copy); "expected
+  'Pack Flanker' not to be 'Pack Flanker' // Object.is equality". 3 failed of 5; l.76 and l.96 calls in the trace;
+  against a line of the code this expect is NOT SHOWN
+  was: const o = bed.put(other.body, other.form, placeOf(bed, n, 1));
+  now: const o = bed.put(hound, other.form, placeOf(bed, n, 1));
+- l.63: FS3, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.63, 76, 96 of the copy); "expected
+  'Swarmer' to be 'Pack Flanker' // Object.is equality". 4 failed of 5; l.76 and l.96 calls in the trace; against a
+  line of the code this expect is NOT SHOWN
+  was: const e = bed.put(hound, form, placeOf(bed, n, 1));
+  now: const e = bed.put(other.body, form, placeOf(bed, n, 1));
+- l.77, 90, 106: FS4, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.77, 90, 106); "the sides in arrival
+  order: expected [ 1, 1, 1, 1, 1, 1 ] to deeply equal [ 1, -1, 1, -1, ". src/sim/enemies/index.ts, packSide answers
+  the id's parity for every body: the three aims, each in ANOTHER test; 3 failed of 5; l.77 came in the test of ONE
+  body between alone (those of none and of two stay green, as said before the ride)
+  was: if (role !== 'Pack Flanker') return own;
+  now: if (role !== 'Pack Flanker' || role === 'Pack Flanker') return own;
+- l.78, 89: FS5, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.78, 89); "expected false to be true //
+  Object.is equality". index.ts, the id's side made 2 and -2: both aims, each in ANOTHER test; 4 failed of 5 (l.78
+  in the three tests of the bodies between, l.89 in the elite's)
+  was: const own = id % 2 === 0 ? 1 : -1;
+  now: const own = id % 2 === 0 ? 2 : -2;
+- l.101: FS6, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.101); "expected [ { …(24) }, { …(24) }, …(4)
+  ] to have a length of 5 but got 6". index.ts, remove returns for a living body
+  was: if (!e || e.gone) return;
+  now: if (!e || !e.gone) return;
+- l.103: FS7, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.103); "expected 1 to be -1 // Object.is
+  equality". index.ts, packSide reads the gone too
+  was: if (o.gone || o.owner !== 'enemies' || o.body !== request.body || o.form !== request.form) continue;
+  now: if (o.owner !== 'enemies' || o.body !== request.body || o.form !== request.form) continue;
+
+#### FILE 57: tests/sim/enemies/chase-touch.test.ts (119 lines, md5 911f4034c96b659d6c0940c4a68ae581,
+10 expects). BASE: exit 0, 12:19:32 PM MT to 12:19:36 PM MT; Tests  10 passed (10).
+Print chase-touch.print 9d200cb72f11643d3f66fcb61b3991f6;
+list chase-touch.json 6cee1251ecedbfe788ad7c46848520f7.
+- l.77: CT1, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.77 of the copy); "expected false to be
+  true // Object.is equality". the ride made 7 tests, not 10 (the turn cuts the list of bodies; named before);
+  against a line of the code this expect is NOT SHOWN
+  was: return bodiesOf(bed).filter((b) => bodyDef(bed.data, b.body, b.form).role !== FLANKER).map((b) => ({ name:
+    b.name, body: b.body, form: b.form }));
+  now: return bodiesOf(bed).filter((b) => b.form !== 'regular' && bodyDef(bed.data, b.body, b.form).role !==
+    FLANKER).map((b) => ({ name: b.name, body: b.body, form: b.form }));
+- l.78: CT2, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.78 of the copy); "expected false to be
+  true // Object.is equality". the ride made 4 tests, not 10 (named before); against a line of the code this expect
+  is NOT SHOWN
+  was: return bodiesOf(bed).filter((b) => bodyDef(bed.data, b.body, b.form).role !== FLANKER).map((b) => ({ name:
+    b.name, body: b.body, form: b.form }));
+  now: return bodiesOf(bed).filter((b) => b.form === 'regular' && bodyDef(bed.data, b.body, b.form).role !==
+    FLANKER).map((b) => ({ name: b.name, body: b.body, form: b.form }));
+- l.90: CT3, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.90); "tick 113: the body in touch walked
+  nearer, from 0.4899999999999985: expected 0.44999999999". src/sim/enemies/index.ts, the clause of the touch out of
+  pursue; 3 failed of 10
+  was: if (d > 0 && !(!sent && to === state.rider.pos && touching(state, ctx, e))) {
+  now: if (d > 0) {
+- l.93, 98, 105: CT4, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.93, 98, 105); "expected 0 to be
+  greater than 0". index.ts, touching answers yes always: the three aims, each in ANOTHER test; 9 failed of 10
+  was: return dx * dx + dy * dy <= reach * reach;
+  now: return dx * dx + dy * dy <= reach * reach || true;
+- l.99: CT5, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.99 of the copy); "expected
+  1.2499999999999991 to be less than or equal to 0.52". against a line of the code this expect is NOT SHOWN
+  was: if (inPursuit(e) && e.contact && touches(bed, e)) return true;
+  now: if (inPursuit(e) && e.contact) return true;
+- l.100: CT6, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.100 of the copy); "expected false
+  to be true // Object.is equality". the test itself writes contact off: the line is reached and no more; against a
+  line of the code this expect is NOT SHOWN (against the code l.100 is held by toTouch's own gate: STATED)
+  was: if (inPursuit(e) && e.contact && touches(bed, e)) return true;
+  now: if (inPursuit(e) && e.contact && touches(bed, e)) { e.contact = false; return true; }
+- l.111: CT7, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.111 of the copy); "expected true to be
+  false // Object.is equality". against a line of the code this expect is NOT SHOWN
+  was: rider.pos = { x: rider.pos.x - bed.state.view.w / 4, y: rider.pos.y };
+  now: rider.pos = { x: rider.pos.x, y: rider.pos.y };
+- l.117: CT8, CODE, src/sim/enemies/index.ts: GREEN, NOT SHOWN. GREEN, 10 of 10, NOT said before the ride: A CONTROL
+  AIMED WRONG by this builder. The turn made a body stand once the code's own touching had answered yes; the test
+  moves the knight away in the very step in which its own touches first says yes, and the code asks touching only at
+  the next step's stride: the mark was never set (STATED, a reading; no ride made for it). l.117 NOT SHOWN by this
+  control; it says nothing against the test or the code
+  was: return dx * dx + dy * dy <= reach * reach;
+  now: if (dx * dx + dy * dy <= reach * reach) e.ai['made'] = 1; / return e.ai['made'] === 1;
+Print chase-touch-2.print 420ed26120aa4c8225f7a76bc532b611;
+list chase-touch-2.json f41176b246c1be1c022403d7d5bc8042.
+- l.117: CT8b, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.117); "expected false to be true //
+  Object.is equality". the gate of the stride in pursue (index.ts l.1769) turned so that a body strides only while
+  the knight is nearer than a sixth of the view's width; the three tests of the following fall at l.117
+  was: if (d > 0 && !(!sent && to === state.rider.pos && touching(state, ctx, e))) {
+  now: if (d > 0 && d < state.view.w / 6 && !(!sent && to === state.rider.pos && touching(state, ctx, e))) {
+
+#### FILE 58: tests/sim/enemies/strike-planted.test.ts (111 lines, md5 125ddc66be410208122b643a54b194d2,
+11 expects). BASE: exit 0, 12:30:15 PM MT to 12:30:19 PM MT; Tests  2 passed (2).
+Print strike-planted.print 044fdff495ebf3af3613e4d5e60eccbf;
+list strike-planted.json 49171ed7fb4844a184cc5bd539beffc9.
+- l.72, 109: SP1, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.72, 109); "the bodies a push moves in the
+  strike of a move l.36 names (43 of the roster's, cards aske". src/sim/enemies/index.ts, the stage line of planted:
+  the strike no longer plants. TWO AIMS, each in another test; 2 failed of 2 (43 bodies of the rosters named at
+  l.72)
+  was: if (ai.st !== 'tell' && ai.st !== 'strike') return false;
+  now: if (ai.st !== 'tell') return false;
+- l.62: SP2, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.62); "LA1 Boar Raider: in its tell: expected 1
+  to be +0 // Object.is equality". the same line: the tell no longer plants; 1 failed of 2
+  was: if (ai.st !== 'tell' && ai.st !== 'strike') return false;
+  now: if (ai.st !== 'strike') return false;
+- l.60: SP3, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.60); "LA1 Boar Raider: before its tell:
+  expected +0 to be 1 // Object.is equality". the same line: a body at no stage is planted; 1 failed of 2
+  was: if (ai.st !== 'tell' && ai.st !== 'strike') return false;
+  now: if (ai.st !== 'tell' && ai.st !== 'strike') return true;
+- l.51, 79: SP4, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.51, 79 of the copy); "expected 0 to
+  be greater than 0". the test's set word names no set of the data: TWO AIMS, each in another test; against a line
+  of the code these expects are NOT SHOWN
+  was: const SET = 'behaviours';
+  now: const SET = 'no set of the data';
+- l.71: SP5, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.71 of the copy); "expected 1 to be
+  greater than 1". the test adds one word for every card; against a line of the code this expect is NOT SHOWN
+  was: asked.add(card);
+  now: asked.add(TELL);
+- l.86: SP6, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.86 of the copy); "expected undefined to
+  be defined". the search asks another word; against a line of the code this expect is NOT SHOWN
+  was: return card === BOLT;
+  now: return card === TELL;
+- l.93: SP7, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.93 of the copy); "LA1 Brigand
+  Crossbowman: its tell: expected undefined to be 'tell' // Object.is equality". the wait for the tell runs no step;
+  against a line of the code this expect is NOT SHOWN
+  was: for (let i = bed.ctx.ticks(bed.data.number('arrival_grace_s')) +
+    bed.ctx.ticks(bed.data.number('despawn_far_delay_s')); i > 0 && e.act?.state !== TELL
+  now: for (let i = bed.ctx.ticks(bed.data.number('arrival_grace_s')) +
+    bed.ctx.ticks(bed.data.number('despawn_far_delay_s')); i > 0 && e.act?.state === TELL; i--) bed.step();
+- l.95: SP8, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.95 of the copy); "LA1 Brigand
+  Crossbowman: its strike: expected 'tell' to be 'strike' // Object.is equality". the wait for the strike runs no
+  step; against a line of the code this expect is NOT SHOWN
+  was: for (let i = bed.ctx.ticks(num(card, 'tell_s')); i >= 0 && e.act?.state === TELL; i--) bed.step();
+  now: for (let i = bed.ctx.ticks(num(card, 'tell_s')); i >= 0 && e.act?.state !== TELL; i--) bed.step();
+- l.108: SP9, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.108 of the copy); "expected 0 to be
+  greater than 0". the test's own count of the strike's ticks adds nothing: the line is reached and no more; against
+  a line of the code this expect is NOT SHOWN
+  was: struck += 1;
+  now: struck += 0;
+
+#### FILE 59: tests/sim/enemies/brood-second-cue.test.ts (119 lines, md5 ec8c79b069f73b851d3b3516d6e0955d,
+11 expects). BASE: exit 0, 12:31:23 PM MT to 12:31:28 PM MT; Tests  4 passed (4).
+Print brood-second-cue.print b56a324d6df07b0e9c5677da6f9e067a;
+list brood-second-cue.json 14f44d944f5c32ca97b959a4bdc3a43f.
+- l.71: BS1, CODE, src/sim/enemies/splitter.ts: RED AT ITS AIM (red at l.71); "expected [ [ …(2) ] ] to deeply equal
+  [ [ 'Backlog Brood', …(1) ] ]". src/sim/enemies/splitter.ts: the wait is laid under the whole heading; 1 failed of
+  4
+  was: ownerId: e.id, owner: 'enemies', attack: BROOD.split(',')[0]!.trim(), class: classOf(SNAP), phase: 'tell',
+  now: ownerId: e.id, owner: 'enemies', attack: BROOD, class: classOf(SNAP), phase: 'tell',
+- l.73: BS2, CODE, src/sim/enemies/splitter.ts: RED AT ITS AIM (red at l.73, 100); "before the cue: expected [ {
+  tick: 80, beat: { …(10) } } ] to deeply equal []". the wait ends a tick sooner; BESIDE, NAMED BEFORE: l.100 in the
+  second test (the circles are laid before the test's disk); 2 failed of 4
+  was: const end = state.clock.tick + ctx.ticks(num(SPLIT, 'tell_s')) + ctx.ticks(num(SPLIT, 'rise_s')) +
+    ctx.ticks(num(BROOD, 'secondGap_s'));
+  now: const end = state.clock.tick + ctx.ticks(num(SPLIT, 'tell_s')) + ctx.ticks(num(SPLIT, 'rise_s')) +
+    ctx.ticks(num(BROOD, 'secondGap_s')) - 1;
+- l.76: BS3, CODE, src/sim/enemies/splitter.ts: RED AT ITS AIM (red at l.76); "expected 2 to be 1 // Object.is
+  equality". the second group not cut to the data's count; a green said beforehand as possible did not come
+  was: const places = broodPlaces(state, ctx, { x: h.shape.x, y: h.shape.y }, first, count, r).slice(0, num(BROOD,
+    'secondChildren'));
+  now: const places = broodPlaces(state, ctx, { x: h.shape.x, y: h.shape.y }, first, count, r);
+- l.77: BS4, CODE, src/sim/enemies/splitter.ts: RED AT ITS AIM (red at l.77); "expected [ { tick: 81, beat: { …(10)
+  } } ] to deeply equal [ { tick: 81, beat: { …(10) } }". the beat's liveAt a tick late
+  was: ctx.emit({ type: 'attackBeat', id: brood, hazard: h.id, body, attack: h.attack, class: 'none', beat: 'tell',
+    pos: { x: h.shape.x, y: h.shape.y }, live
+  now: ctx.emit({ type: 'attackBeat', id: brood, hazard: h.id, body, attack: h.attack, class: 'none', beat: 'tell',
+    pos: { x: h.shape.x, y: h.shape.y }, liveAt: laid[0]!.liveAt + 1 });
+- l.87: BS5, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.87 of the copy); "expected 82 to be
+  greater than 126". the test rides one tick where it rode through the rise; against a line of the code this expect
+  is NOT SHOWN
+  was: run(bed.ctx.ticks(num(BROOD, 'secondTell_s')) + cueAfter(bed));
+  now: run(1);
+- l.88: BS6, CODE, src/sim/enemies/splitter.ts: RED AT ITS AIM (red at l.88); "expected 64 to be 1 // Object.is
+  equality". the wait is not spent and comes again every two ticks (64 beats); a green said beforehand as possible
+  did not come
+  was: h.own['born'] = true; / h.phase = 'spent';
+  now: h.phase = 'tell'; / h.endAt = tick + 2;
+- l.99: BS7, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.99 of the copy); "expected 82 to be
+  81 // Object.is equality". the test rides two ticks where one: the line is reached and no more; against a line of
+  the code this expect is NOT SHOWN
+  was: run(1);
+  now: run(2);
+- l.100: BS8, CODE, src/sim/enemies/splitter.ts: RED AT ITS AIM (red at l.100); "expected [ { ownerId: 1, …(12) } ]
+  to deeply equal []". the second group laid at the corpse itself, asked of no clear place
+  was: const places = broodPlaces(state, ctx, { x: h.shape.x, y: h.shape.y }, first, count, r).slice(0, num(BROOD,
+    'secondChildren'));
+  now: const places = [{ x: h.shape.x, y: h.shape.y }].slice(0, num(BROOD, 'secondChildren'));
+- l.101: BS9, CODE, src/sim/enemies/splitter.ts: RED AT ITS AIM (red at l.101); "expected [ { tick: 81, beat: {
+  …(10) } } ] to deeply equal []". the beat said also where no circle is laid
+  was: if (laid.length > 0) { / ctx.emit({ type: 'attackBeat', id: brood, hazard: h.id, body, attack: h.attack,
+    class: 'none', beat: 'tell', pos: { x: h.shap
+  now: if (laid.length >= 0) { / ctx.emit({ type: 'attackBeat', id: brood, hazard: h.id, body, attack: h.attack,
+    class: 'none', beat: 'tell', pos: { x: h.shape.x, y: h.shape.y }, liveAt: laid[0]?.liveAt });
+- l.108: BS10, CODE, src/sim/enemies/splitter.ts: RED AT ITS AIM (red at l.108); "expected [ { tick: 81, beat: {
+  …(10) } } ] to deeply equal []". a regular lays the wait too
+  was: if (tierOf(e) !== 'elite') return;
+  now: if (tierOf(e) === null) return;
+- l.117: BS11, CODE, src/sim/enemies/splitter.ts: RED AT ITS AIM (red at l.117); "expected [ { tick: 81, beat: {
+  …(10) } } ] to deeply equal []". the clearing spends the circles and not the wait
+  was: if (h.own['hand'] === BIRTH || h.own['hand'] === SEED) h.phase = 'spent';
+  now: if (h.own['hand'] === BIRTH) h.phase = 'spent';
+
+### (3) Slips of mine in this stretch
+
+- THE COUNT of the seven prints said as 49 rides; it is 48 (above).
+- BESIDES NOT NAMED before their rides (the list above).
+- ONE TURN RIDDEN TWICE in file 46 (WL7 is WL3, WL8 is WL4).
+- MY SCRATCH OVER ITS BOUND once more: 5,463,107 B for some 20 seconds at about 11:00 AM MT (a copy of this
+  report, 1,146,970 B, laid into the scratch to cut lines from it); taken away by its whole path under my own
+  leave at 11:01:00 AM MT and told to K1. This file is not copied into the scratch again.
+- A MAIL CALL of mine addressed to no seat that exists: it delivered nothing and was sent again rightly.
+- EIGHT LISTS MADE TWICE, 11:44 to 11:59 AM MT, for files ALREADY SWEPT this morning (elite-one-count, crowd-ends,
+  director-words-asked, promise, land-shared-source, carry-words, clip-touch, summoner-count). WHY: my list of
+  done files holds whole paths in its first 36 lines and bare names after, and I matched bare names alone, so
+  those eight read as open. WHAT IT DID: NOTHING OF THEM RODE (MEASURED: the riding script refused the first,
+  "RIDDEN ONCE ALREADY: elite-one-count", and I stopped at 12:02:18 PM MT and withdrew all eight; no tree was
+  touched), but the making script wrote each new list OVER THIS MORNING'S LIST of the same name. THE EIGHT OLD
+  LISTS, by the sums the sheets of the entries below name: elite-one-count.json
+  56dc68f7cc676342247236151e8ec50f; crowd-ends.json 0cec55f7a3cb6c8fc943b62b256c2a16; director-words-asked.json
+  78586fcf952f71bcb0c69062f3423477; promise.json 7c507815f4353dd02c50410ed463f87c; land-shared-source.json
+  9776447e839c96243b7325f6776494fe; carry-words.json 547b39aaf1fa89b834b0f48fe09a84b8; clip-touch.json
+  c57bf4bc53dcf2f848cfc406634ef490; summoner-count.json 464935964201863873f3fa75598b3cf8. After the slip none of
+  the eight lay on my seat by its sum (MEASURED). THE PRINTS OF THIS MORNING'S RIDES OF THOSE EIGHT FILES STAND
+  untouched, and so do their sheets in the entries below. Floor reader 9 held SEVEN of the eight old lists and
+  sent them back (12:03:41 PM MT); each sum was read before it was laid and after, 7 of 7 equal (MEASURED), into
+  a folder of their own, over nothing. THE EIGHTH, carry-words.json 547b39aaf1fa89b834b0f48fe09a84b8, IS LOST: he
+  does not hold it and I do not; its print and its sheet stand for it. Floor reader 9 took his share of it (a
+  second GO given without the names laid beside his own text) and looks for a name in his text before a GO now.
+  THE MEND on my side: the making script refuses a name that has a list, a cut or a print, and a test my list of
+  done files holds BY PATH OR BY BARE NAME (tried three times, refused three times, MEASURED); a new list is made
+  only for a file open by both forms, and the count of open files goes beside every new list.
+- A CONTROL AIMED WRONG (CT8, file 57): I looked for red at l.117 of chase-touch and did not say it might pass;
+  it came GREEN, 10 of 10. WHY, my reading, STATED, no ride made for it: the turn made a body stand once the
+  code's own touching had answered yes; the test moves the knight away in the very step its own touches first
+  says yes, and the code asks touching only at the next step's stride, so the mark was never set. A stop, told
+  to floor reader 9 and K1; one new control on K1's GO. THE MEND on my side: a control whose turn hangs on which
+  of two checks comes first is reasoned tick by tick before it is listed, and every green that may come is said
+  beforehand (K1, 12:24:16 PM MT: "a green not said beforehand is again a stop").
+- A BESIDE NAMED BY THE WRONG KIND (VW3, file 55): throws named, AssertionErrors at l.70 came.
+- A LIST MADE WRONG AND MADE AGAIN BEFORE IT WAS SENT: brood-second-cue.json 6767395ad606488c6b82aa9afdf3645b
+  (its BS6 would have been spent by the test bed's own step: seen in the reading, before any ride); taken away by
+  its whole path with its cut under my own leave for scratch and told to K1 at 12:27:25 PM MT; the list that
+  rode is 14f44d944f5c32ca97b959a4bdc3a43f.
+- A COUNT TOLD WRONG TO THE LEAD ("49 done, 219 open") and set right in D en144 (12:24:47 PM MT).
+- THE 24 FILES of the eight withdrawn lists (a list, a cut and a spec each) were set aside, nothing removed. K1
+  (12:03:06 and 12:08:48 PM MT) lets them go by their whole paths once floor reader 9 needs none (his word of
+  12:08:24 PM MT: "I NEED NONE") and once their paths, sizes and sums stand in this record. They are, MEASURED
+  at 12:03 PM MT, 25,719 B together:
+
+      /tmp/zk2/m9/t2/dup/carry-words.cut.txt 1938 B 5bcb2fd1b72e4ca0438a116e59132265
+      /tmp/zk2/m9/t2/dup/carry-words.json 1512 B d3c45010027434f57f10b45b0d5e5bbb
+      /tmp/zk2/m9/t2/dup/ce.in 452 B e91f04a11a036486ef83c8e2634d0891
+      /tmp/zk2/m9/t2/dup/clip-touch.cut.txt 1650 B e75a6f83d26e8553e88014f8faf9fdef
+      /tmp/zk2/m9/t2/dup/clip-touch.json 2625 B df050aad9936b5d1ba70de242da4e97d
+      /tmp/zk2/m9/t2/dup/crowd-ends.cut.txt 567 B a7558df014079e4f77ad3a0432897fdb
+      /tmp/zk2/m9/t2/dup/crowd-ends.json 1007 B b79e233e4d56daac94612c6d16d79f60
+      /tmp/zk2/m9/t2/dup/ct.in 1936 B 4d21d5f78dceaccc13055ab52d546c1e
+      /tmp/zk2/m9/t2/dup/cw.in 919 B e4daf6410d390c785fcac3a41a847ea9
+      /tmp/zk2/m9/t2/dup/director-words-asked.cut.txt 660 B 8fdd8eb7a04a52f6025220b20960977b
+      /tmp/zk2/m9/t2/dup/director-words-asked.json 1147 B dc28baa4a286eb8da3b2f79c5b766f42
+      /tmp/zk2/m9/t2/dup/dw.in 552 B bba1844d1af914391c3abb7e81fc096a
+      /tmp/zk2/m9/t2/dup/elite-one-count.cut.txt 369 B 9f01e1982ddf22f28f41cde81f72c17c
+      /tmp/zk2/m9/t2/dup/elite-one-count.json 653 B ca15a37300664a5c9f2ae926fba4201d
+      /tmp/zk2/m9/t2/dup/land-shared-source.cut.txt 879 B f304daadbb276c6f939baebff343243c
+      /tmp/zk2/m9/t2/dup/land-shared-source.json 1597 B bffc2df1a678e6b6091644c4184de8fa
+      /tmp/zk2/m9/t2/dup/ls.in 943 B 3f82af4191484bb8694207732e19e82a
+      /tmp/zk2/m9/t2/dup/oc.in 292 B 8e46a33af98aaf0e7911bb9c6e64af60
+      /tmp/zk2/m9/t2/dup/pm.in 863 B b30c3229e77956e1f31d58b1cf2f9348
+      /tmp/zk2/m9/t2/dup/promise.cut.txt 1599 B f107abbe4890ed18f72f9b50b7dc7ab3
+      /tmp/zk2/m9/t2/dup/promise.json 1342 B a5dd3648284f3c99440069b87674419d
+      /tmp/zk2/m9/t2/dup/sc.in 585 B dfd7499d691e11270ddf1650cf6cb5ee
+      /tmp/zk2/m9/t2/dup/summoner-count.cut.txt 472 B c2628b63747290e0d6c6ed212e14573c
+      /tmp/zk2/m9/t2/dup/summoner-count.json 1160 B 2b651c0dd97dca0a6e680b070829b7f7
+
+### (4) What stands open
+
+- ROW O3676: 268 test files in my two folders (MEASURED by both forms of the name): 59 swept, 26 left out by the
+  row (own-death-by-data, ridges-bed, site-box, site-solid, rally-under-strip-count with its known red at l.187,
+  the glamour, formation and ruleland files, elite-boar-reach), 183 OPEN. No list is with floor reader 9 now.
+- ROW O3763 (the keeper, 12:24 PM MT): tests/sim/enemies/burrower-crowd.test.ts, its third test made to hold the
+  separation; one head, tests alone. NOT BUILT.
+- ROW O3765 (asked of the keeper at 12:32:50 PM MT, rowed by him at 12:34 PM MT): one optional word `walk` on the
+  Host (src/sim/enemies/frame.ts and index.ts), a stride by the pursuit's own way round a solid, for the elites
+  builder's cure of row O3136 (the lead's lb252 (2)(b)). He asked to write it in my two files (12:28:19 PM MT); my
+  answer by path: no, I lay it myself and he calls it; he took it. A failing test of mine first; the round after
+  the tenth; before his head. NOT BEGUN.
+- NOT mine to begin before a word: the join of main's tip into floor reader 5's line on my seat (K1's word
+  first); the reader of the guard's haste (row O113, a round after the tenth, a failing test first); siteFree
+  and the boss mark; the helper Splitter's Small Child's form; O2333's cure; O925's rest.
+- The head of row O3697 (3dc42b0987c870f3bd0e3e98d765ee626897dee3 on agent/enemies-o3697) is handed in and
+  waits for the lead's word.
+
 ## Dec 13, 2026, 10:32 AM MT. Row O3697 handed in (the gold runner kept); row O3676, files 32 to 36
 
 Labels: MEASURED (run or read on this seat, as said), STATED (taken from a mail or from my own notes), UNKNOWN.
