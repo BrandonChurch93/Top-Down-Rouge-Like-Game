@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { at, config, readJson } from './lib.mjs';
-import { assertConfig, requireApproved, validateConfig } from '../src/core/config.mjs';
+import { approvedNotChecked, assertConfig, requireApproved, validateConfig } from '../src/core/config.mjs';
 import { levelsOfData } from './lib/gate2.mjs';
 
 function git(...a) {
@@ -106,11 +106,51 @@ export function makeEnv(cfg = config()) {
   };
 }
 
-/** Loads and validates. Throws loudly on a fault. Returns the config, the result and the env. */
-export function loadConfig() {
+/**
+ * The word of the environment that the ride of a cut sets (row O3516, the lead's kp116 (3) (a)): under it a
+ * clone that could not check the approved pictures against their manifest does not load the config at all, so
+ * that the page config (vite.config.ts, which loads it at every start of Vite: the build, the page and the
+ * tests alike) ends other than 0, and no cut passes that check by not seeing it. Without the word nothing is
+ * changed: a narrowed clone says NOT CHECKED and works on, and its run is no measure of that check.
+ * PICK (the row names no word; kit/08-BUILD-ORDER.md, Phase 0, step 12 names the check and no word for it):
+ * the name of the flag that asks the same of npm run check-config, --require-approved. To undo: this word,
+ * the two functions under it and the two lines of loadConfig that read them.
+ */
+export const REQUIRE_APPROVED = 'REQUIRE_APPROVED';
+
+/** Is the word set: by anything but no word, the empty word and 0. @param {Record<string, string | undefined>} [environment] */
+export function approvedRequired(environment = process.env) {
+  const word = environment[REQUIRE_APPROVED];
+  return word !== undefined && word.trim() !== '' && word.trim() !== '0';
+}
+
+/**
+ * What the word asks of a result: null where it is not set or the hash check ran whole, else the words of the fault.
+ * @param {{ notChecked: string[] }} result @param {Record<string, string | undefined>} [environment]
+ */
+export function requiredFault(result, environment = process.env) {
+  if (!approvedRequired(environment)) return null;
+  const line = approvedNotChecked(result);
+  return line ? `config: FAIL. ${REQUIRE_APPROVED} is set, as the ride of a cut sets it, and the approved pictures were not checked: no run passes that check by not seeing it. ${line}` : null;
+}
+
+/**
+ * Loads and validates. Throws loudly on a fault, and under REQUIRE_APPROVED on approved pictures that were
+ * not checked. Returns the config, the result and the env.
+ * What a caller hands are fields of ONE object, so that a word of another row stands beside them and none is
+ * read as another (row O3300's `memory`, on its own head, is a field of the same object).
+ * @param {{ environment?: Record<string, string | undefined>, envOf?: (cfg: any) => any }} [opts]
+ *   `environment` where the word is read (process.env); `envOf` what is known of the disk and of git
+ *   (makeEnv): a test hands its own
+ */
+export function loadConfig(opts = {}) {
+  const environment = opts.environment ?? process.env;
+  const envOf = opts.envOf ?? makeEnv;
   const cfg = config();
-  const env = makeEnv(cfg);
+  const env = envOf(cfg);
   const result = assertConfig(cfg, env);
+  const fault = requiredFault(result, environment);
+  if (fault) throw new Error(fault);
   return { cfg, env, result };
 }
 
