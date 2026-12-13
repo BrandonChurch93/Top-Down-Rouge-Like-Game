@@ -2175,23 +2175,13 @@ export function createCore(options: CoreOptions): Core {
   /** The Settings' view: every value the store holds, what the device asks of motion, and the save's trouble as it stands now (the Save status row says it; O2771). */
   const settingsView = (): SettingsView & SaveScopeView => ({ ...settingsViewOf(store.settings(), { values: {}, calm: deviceCalm }), save: troubleNow(), scope: scopeNow() });
   /**
-   * Reduce Motion, while active, "defaults `flashing` to `reduced` (if player had `on`; keeps `off` if player chose
-   * `off`)" (game-plan/GAME-PLAN-settings.md l.94).
-   * PICK (the same line; it does not say what Flashing is when Reduce Motion ends, nor whether the player may
-   * set it on again meanwhile): the value itself is set once, when Reduce Motion becomes active, and is the
-   * player's to change after; it is not set back when Reduce Motion ends.
-   */
-  let calmWas = false;
-  function calmFlashing(): void {
-    const calm = optionsNow().reduceMotion, row = settingRow(FLASHING);
-    if (calm && !calmWas && row !== null && row.kind === 'choice' && choiceAt(row, store.setting(FLASHING)) === 0) store.setSetting(FLASHING, row.choices[1]!);
-    calmWas = calm;
-  }
-  calmFlashing();
-  /**
    * The word of `flashing` for the scene (the lead's order of Dec 3, 2026, 12:10 PM MT; game-plan/GAME-PLAN-settings.md
    * l.36, l.96; agreed with the scene agent, 12:14 PM MT: "the player's own of on/reduced/off, but reduced while
    * Reduce Motion is active and the player's is not off"). The words are the row's own choices, in the plan's order.
+   * RULED (the lead's fr7q of Dec 10, 2026, 8:51 PM MT, row O2936: "the saved choice returns when Reduce Motion
+   * ends"): the store keeps the player's own choice throughout and nothing is written to it when Reduce Motion
+   * begins or ends; the scene is told the reduced word here meanwhile, and the row shows it
+   * (src/ui/binders/settings.ts, `FLASH`).
    */
   function flashingWord(): string {
     const own = String(store.setting(FLASHING)), row = settingRow(FLASHING);
@@ -2201,7 +2191,6 @@ export function createCore(options: CoreOptions): Core {
   /** One value of the Settings set: the Text size by its own road (a run that stands is told), the others in the store. */
   function setSetting(name: string, value: string | number): void {
     if (name === TEXT_SIZE) core.setTextSize(Number(value)); else store.setSetting(name, value);
-    calmFlashing();
   }
 
   /** The moments of the Settings this window's family has a layout of. */
@@ -3675,9 +3664,9 @@ export function createCore(options: CoreOptions): Core {
       if (sim !== null && sim.state.run.end === null && !halted) held.push(viewInput());
     },
     options: () => optionsNow(),
-    setReduceMotion(word) { store.setReduceMotionWord(word); calmFlashing(); },
+    setReduceMotion(word) { store.setReduceMotionWord(word); },
     setQuickChests(on) { store.setQuickChests(on); },
-    setDeviceReduceMotion(on) { deviceCalm = on; calmFlashing(); },
+    setDeviceReduceMotion(on) { deviceCalm = on; },
     flashing: () => flashingWord(),
     startRun(start, seed, capRow, buildCommit) { begin(start, seed, capRow, buildCommit); },
     rideAt(level, keptAlive = false) { ride(false, { type: DEED.ride, level, ...firstRideStart(data).loadout }, keptAlive); },
