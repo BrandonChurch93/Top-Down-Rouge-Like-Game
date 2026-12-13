@@ -1,5 +1,106 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 12, 2026, 11:28 PM MT. The keeper's PICK 1901: the 26 rows of my column, row by row; O2916's rest built and handed (D en115); D en113 and D en114 on row O3529
+
+Labels: MEASURED is a ride or a read of this seat named with its tree; STATED is a read or a word of another
+seat; UNKNOWN is said so. Every time is Mountain Time by `TZ=America/Boise date`, read in a step of its own.
+
+### Since the entry below
+
+- MEASURED (ls-remote read back after the push, 11:01 PM): `agent/enemies-o559-reserve` =
+  2c87f49b64f34982b4ac9d430553a4f88184e1ff, the record below, PASSED by floor reader 9 at 11:01:10 PM (STATED).
+- A SLIP, told to K1 at 11:24 PM: at 11:19 PM I ran `git ls-remote origin 'refs/heads/agent/enemies-tier*'`
+  outside a push (a read at GitHub that S6 does not cover), exit 0, nothing written. What it read:
+  `agent/enemies-tier` = 66091cc99ed6b8a9101964b7afd03fce2ad4e968 IS at origin. The entries below that call
+  the tier LOCAL are wrong in that word.
+
+### The 26 rows (the keeper's ROWS-ENEMIES-own.txt of rev 315, md5 9e083bbf89521207cb3ad3a18c45a548)
+
+Ancestry MEASURED by `git merge-base --is-ancestor` against H = c056a012ad9b01d590acbd21a6ecde7e8be85088 (my
+line with the movers) and main 02dfdff035c829feb1a1b9021385ca3a125d15e6, 11:06 PM to 11:19 PM. None below is
+under main unless said. Tests are under tests/sim/enemies unless said.
+
+| Row | Standing | Commits | Test | Under H |
+| --- | --- | --- | --- | --- |
+| O35 | BUILT; the lead's kp118 (8) says the plan's line is built unless Brandon says no | b742e97e over floor reader 5's 9fa3179e; record 66091cc9 (`agent/enemies-tier`, four commits over the main of T65 567ee9a4) | tier-health, tier-born, tier-two-numbers, director/tier-clock | no |
+| O559 | BUILT; waits the lead's word | red 9a830538, cure 8ac89227 (`agent/enemies-o559-reserve`); 185ddb8f; 3e8108ab (under main) | glamour-step-reserve; land-calls | 185ddb8f yes; 8ac89227 no |
+| O575 | closed by the lead's kp118 (4) (STATED by the keeper, 11:18 PM) | | | |
+| O708 | BUILT | red c10110e7, cure 43165bc0 | strike-planted | yes |
+| O748 | closed by the lead's kp118 (5) (STATED by the keeper, 11:18 PM) | | | |
+| O778 | BUILT | a96eb53a, 8967056a, cure efffb715, e0665e4c | lane-boxes | yes |
+| O780 | BUILT | 28f3b4ba, 5ca02eab | box-readers-held | yes |
+| O827 | the lead's; not mine to build | | | |
+| O969 | BUILT | red 7a08a3b0, cure 8d451c07 | chase-touch | yes |
+| O1041 | the lead's; the counter's cure stands built | e66bedf3 (`agent/enemies-event-size`) | | no |
+| O1957 | BUILT | 542e2abd | summoner-strip | yes |
+| O2004 | with O35 | b742e97e | as O35 | no |
+| O2014 | BUILT; the rest on the lead's word | dc3dc89e (under main); 20142d99, d2616cfb | gold-last-step; gold-two-owed | yes |
+| O2253 | BUILT | 7f986ea2 | flanker-sides | yes |
+| O2670 | BUILT with O778; waits the lead's word | efffb715 | lane-boxes | yes |
+| O2704 | BUILT | 8551dbbb; c0a04694 (on a9e12269) | rule-carriers-lessons; rule-carriers-seven | 8551dbbb yes; c0a04694 no |
+| O2706 | BUILT | red b9523522, cure 1bdf3402 | director/no-event-over-boss-death | yes |
+| O2718 | BUILT | 3ea5b738, df65d0b9, ba1e0c3d | shove-ride | yes |
+| O2724 | BUILT | 6d0ca94d, a80e5d77 | elite-same-cap | yes |
+| O2802 | BUILT | 84216865, ff91ea32, ade2325d | flanker-round-knight | yes |
+| O2807 | BUILT | 84216865, 9b595cec | burrower-on-knight | yes |
+| O2916 | the strike BUILT; the rest BUILT in this entry | f4ef3761, a9e12269; becc74b0 | elite-boar-strike-la1; elite-boar-first-tell-la1 | a9e12269 no; becc74b0 is over H |
+| O2991, O2992 | BUILT | 39cd84e6, da1edde5 | the Sapper's four files | yes |
+| O3046, O3047 | BUILT | b8134773 | crow-act-until | yes |
+
+Row O2778 (the cards builder's; the keeper's question of 11:10 PM): MEASURED, `agent/enemies-freezegap`
+e3cc99c2 is under none of a9e12269, e66bedf3, c0532831, c056a012 (it is a record commit); its parent, the cure
+4dd79fda, is under c0532831 and c056a012 and not under a9e12269 nor e66bedf3. The ONE head will hold the cure.
+
+### O2916, the rest: becc74b05a1da98ab2d8ecb6f34fcff34ba01069 (one commit over c056a012)
+
+One new file, tests/sim/enemies/elite-boar-first-tell-la1.test.ts, 201 lines. A HOLDING file: the rides find no
+fault, nothing of src/ is touched, no clause was seen red on the game.
+
+- Held: (1) the first elite Boar Raider comes on the tick of one of the level's elite times; (2) he came, then
+  stood in his card's range, then told; (3) every tick before his first tell at whose two ends he stood in
+  range and began nothing has a hold of the plan read by name (place, way, screen, cap, gap, held); (4) the
+  bed's fighter, who steers and is caught, is told within the card's range with its mark laid; (5) a new
+  save's knight who stands: the ride ends by a named end or meets the elite.
+- MEASURED alone on /tmp/wtmain (30 sparse lines), the file's text of md5 15492624509721e58fc153e15b46a3c7:
+  view 0.75 exit 0, 6 passed of 6 (11:20:19 to 11:21:10 PM); view 1.00 exit 0, 6 passed of 6 (11:21:10 to
+  11:22:00 PM). tsc NARROW: 174 lines, md5 f1c9092f37958e49375cc3057f87fd05, as the head under it.
+- MEASURED, printed by the file and held by no clause: the elite came on tick 10800 on the four rides with the
+  switch; the knight who stands was told on tick 11075 (in range from 11074) on seed 20261202 and on tick
+  11105 (in range from 11102) on seed 20261203, where he waited the ticks 11103 and 11104 for a place of the
+  land; the fighter was told on ticks 10984 and 11110. Without the switch the knight who stands fell on tick
+  4842 (seed 20261202) and on tick 1999 (seed 20261203) and the elite never came: a new save's knight who
+  never rides does not live to meet him (kit/addenda/042, the lead's ruling: he "is meant to fall").
+- THE WITNESS that clause 3 bites (scratch, laid back): with the cause `place` taken out of the test, 1 failed
+  | 5 passed at 0.75, the stander of seed 20261203 on the ticks 11103 and 11104.
+- STATED, my probe alone, held by no test: on those two ticks both places of the land (budget 2) were held by
+  Pack Flankers; the fighter without the switch fell on ticks 2770 and 1906.
+- PICKS: the bed's fighter as "a knight who steers and is caught"; the time of the first tell held by its
+  causes and by no count of ticks; the fall of the new save's knight printed and not held.
+- NOT DONE: the strike's clauses on the fighter (elite-boar-strike-la1.test.ts is of a9e12269, not of this
+  tree). NOT RUN: the whole list, the build, stored-rides.test.ts.
+
+### Row O3529 (the lead's fx168 (4)): D en113, 11:19:38 PM, and D en114, 11:23:21 PM
+
+The plan: ENEMIES-behaviours.md l.26 (crowd), l.27 (touch), BALANCE-feel.md l.248 (the push apart is foe to
+foe alone). By the painter's facts (STATED, 11:23 PM) the hound's middle stood 0.644 L from the knight's ground
+point; rider_body_radius_L 0.36 + 0.24 = 0.60 L and rider_hurt_radius_L 0.32 + 0.24 = 0.56 L (MEASURED, read
+of src/data/settings.json on c056a012): past both, so no overlap and no touch, and not row O2802. en113's
+point 5 (that a walk would be O2802) was written before those facts and does not apply to that still. Pounce
+or walk at that step: UNKNOWN, not ridden by me. What is left is the drawing order, the bodies builder's.
+CLOSED by the lead's fx169, 11:25 PM (STATED): no fault of the rules of contact, as built stands, nothing is built.
+
+### What waits, and on whom
+
+- becc74b0 waits on nothing of mine: PASSED by floor reader 9 at 11:26:11 PM (STATED; his remarks: clauses 1,
+  2, 4 and 5 are seen red by no ride; the fall of the new save's knight is to be said in my own line, and is,
+  in D en115); the new name by K1's YES of 11:26:56 PM (STATED); MEASURED: pushed, exit 0, one try, and
+  `agent/enemies-o2916-rest` read back becc74b05a1da98ab2d8ecb6f34fcff34ba01069 at 11:27 PM. Handed to the
+  lead as D en115 at 11:27:15 PM. K1: it stays out of every round until the stored rides are made anew; its
+  whole type check is NOT RUN FOR THE TREE and is owed at its round.
+- THE ONE HEAD (pr230): a9e12269, e66bedf3, c0532831, c056a012, becc74b0 and the tier 66091cc9 by merges over
+  the main of the ninth when the lead names it. NOT MADE.
+- Floor reader 9's remark on clearing-not-twice.test.ts (the 2 and the 4 unnamed): at its next change.
+
 ## Dec 12, 2026, 10:58 PM MT. D en111 and D en112: the facing head and the record at origin, O3495 built and handed
 
 Labels: MEASURED is a ride or a read of this seat named with its tree; STATED is a read or a word of another
