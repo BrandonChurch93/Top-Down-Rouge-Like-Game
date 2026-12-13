@@ -83,6 +83,10 @@ describe('the ice coming and a death in it, tick by tick on a stored ride (O1216
       expect(s.tick, w).toBeGreaterThan(c.touch.tick);
       expect(s.tick).toBeLessThan(c.touch.until);
       expect(s.intoTheHold).toBe(s.tick - c.touch.tick);
+      // the tick before the death and the death's own tick are in the strip: the walk below asks nothing of a
+      // strip that has neither.
+      expect(s.ticks.some((t) => t.k === -1), w).toBe(true);
+      expect(s.ticks.some((t) => t.k === 0), w).toBe(true);
       for (const t of s.ticks) {
         expect(t.tick).toBe(s.tick + t.k);
         if (t.k < 0) expect(t.rules, `${w}, tick ${t.k}`).toBe('held, living');
