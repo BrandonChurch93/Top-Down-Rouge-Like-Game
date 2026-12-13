@@ -155,10 +155,15 @@ const HEIGHT = 3;
 const TITLE = 'run.card.title';
 /** PICK W4: the pin of a piece of the top strip's centre (src/ui/window-rule.ts `PINS`). */
 const CENTRE_PIN = 'top';
+/** How the hand's files name a piece of the hand's own head (`head plate`, `head word`, `head pill`): a laid hand pins it as the strip's centre is pinned, and it is no piece of the strip. */
+const HEAD_NAME = 'head ';
 /** The names the hand's files give the build's strip, its rule and its slots (src/ui/binders/level_up.ts `bindBuildStrip`). */
 const STRIP = 'build strip';
 const STRIP_RULE = 'build strip rule';
 const STRIP_SLOT = /^build strip slot \d+/;
+/** The HUD's own slots, as a laid hand holds them where it lays no strip (src/ui/bind.ts `weaponSlot`; src/ui/hud-top.ts `HUD_OVER_PARTS`). */
+const WEAPON_SLOT = /^weapon slot \d+$/;
+const RELIC_SLOT = /^relic slot \d+$/;
 /** A card's own picture is named so in every file of the hand. */
 const ART = ' art';
 /** PICK F1: where a fallback card's picture lands: the health bar's track and the gold figure. */
@@ -379,7 +384,20 @@ function wayOf(elements: readonly LayoutElement[], shares: HandShares, frame: Ha
     return { picture, from, to: [about[X]! + about[WIDTH]! / HALVES - side / HALVES, about[Y]!, side, side], about };
   }
   const strip = laid.find((el) => el.name === STRIP);
-  if (strip === undefined) return null;
+  if (strip === undefined) {
+    // A LAID hand lays no strip: the landing is the HUD's own slot. The thing's own by its picture; else the
+    // first empty one of its kind, where empty is no kid that holds a picture. A laid hand is told by its head,
+    // pinned as the strip's centre is (`HEAD_NAME`); a carried hand whose words grew lays no strip either and
+    // holds the HUD's slots (the computer and the iPad at the larger Text sizes): there nothing flies, as before.
+    if (!elements.some((el) => el.pin === CENTRE_PIN && el.name.startsWith(HEAD_NAME))) return null;
+    const held = (el: LayoutElement): LayoutElement | undefined => kidsOf(el).find((kid) => kid.picture !== undefined);
+    const kind = weapons[id] !== undefined ? WEAPON_SLOT : RELIC_SLOT;
+    const own = elements.filter((el) => shown(el) && el.box !== undefined && (WEAPON_SLOT.test(el.name) || RELIC_SLOT.test(el.name)));
+    const slot = own.find((el) => STEM.exec(held(el)?.picture ?? '')?.[NONE] === id) ?? own.find((el) => kind.test(el.name) && held(el) === undefined);
+    const about = slot === undefined ? null : placeOf(elements, slot);
+    if (slot === undefined || about === null) return null;
+    return { picture, from, to: placeOf(elements, held(slot) ?? slot) ?? about, about };
+  }
   const slots = kidsOf(strip).filter((el) => STRIP_SLOT.test(el.name) && el.box !== undefined);
   const rule = kidsOf(strip).find((el) => el.name === STRIP_RULE)?.box?.[X];
   const left = weapons[id] !== undefined;
@@ -460,7 +478,16 @@ export function handParts(elements: LayoutElement[], shares: HandShares | null |
     // PICK W3: the words alone drop. No words: they are not there.
     for (const word of handHeading(elements)) made.set(word, words === null ? lit(word, NONE) : dropped(word, words, roomOver(elements, word)));
     // PICK W4: the strip's centre, by its light.
-    for (const el of elements) if (el.pin === CENTRE_PIN && shown(el)) made.set(el, lit(el, stage.centre));
+    for (const el of elements) {
+      if (el.pin !== CENTRE_PIN || !shown(el)) continue;
+      if (!el.name.startsWith(HEAD_NAME)) { made.set(el, lit(el, stage.centre)); continue; }
+      // PICK W5 (the apps builder's, in this file by the second screens helper's yes of Dec 13, 2026, 6:29 AM MT):
+      // kit/addenda/037-level-up-is-a-moment.md l.60 and l.61 are silent on when the plate behind LEVEL UP and
+      // the pill under it come. A piece of the hand's head is no piece of the strip's centre: the title's word
+      // keeps PICK W3 above, and the head's other pieces take the words' light with no drop, none where the
+      // frame says no words. To undo: take `HEAD_NAME` and these lines out; the loop is PICK W4 again.
+      if (!made.has(el)) made.set(el, lit(el, words === null ? NONE : words.light));
+    }
   }
   const hand = remade(elements, made);
   // The flight and the lit slot: one element more over the hand, found on the hand as laid.
