@@ -1,5 +1,67 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 198: NO MOVER BY ITSELF (A RECORD ALONE; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). O3512 AT ORIGIN; THE DEPUTY'S THREE REMARKS; CLAUSE (D) SEEN RED IN A CONTROL; O3059'S WORD
+
+WRITTEN 10:52 PM MT, Dec 12, 2026 (clock read 10:52:06 PM). Branch `agent/boss_builder-o3030-one`, ONE commit
+over 72c71461c371a211569abe7f1d73fced33098922 (J 197). Never rebased, never forced, no join. No file of src or
+of tests is touched.
+
+### O3512 AT ORIGIN
+
+PASSED by floor reader 9 for K1 at 10:50:54 PM, on my close of 10:47 PM and one word more (git write-tree
+--missing-ok, read before each of the two commits and again at 10:50 PM: 712dcc5cacfa1ed98cc7086c5624f39c8c0cc511,
+the tree of 72c71461). Pushed by S6 at 10:51 PM: ls-remote before read 76b2b5bb766f87f1135db11a4744e6a8c3f30993;
+git's line "76b2b5bb76..72c71461c3"; exit 0; read back 72c71461c371a211569abe7f1d73fced33098922.
+The lead's bb115 (10:50 PM): "O3512: taken as built"; "that it moves no stored ride is your reading and
+stays named NOT MEASURED until the one renewal"; my pick (the dying Boggart's stone is told 'lowered') "stands
+as your pick with its undo, logged for PICKS.md at the landing; I rule nothing on it now".
+
+### THE DEPUTY'S THREE REMARKS, none a condition, each by name
+
+(1) CLAUSE (D) WAS NOT SEEN RED in J 196 or J 197: it passed before the cure and after. NOW SEEN RED IN A
+CONTROL, nothing of it committed: at 10:51 PM, on 72c71461, the word 'moved' was laid by hand in the seam
+`over` of breaker-la7.ts and at the lowering of a lying drum in the seam `over` of breaker-la8.ts (one line
+each), and tests/sim/boss/breaker-carried-solid-moved.test.ts ridden alone (log moved-ctl-d): 2 failed,
+3 passed of 5, exit 1; both (D) fail on "expected [ 'moved' ] to deeply equal [ 'lowered' ]" (l.133, l.196);
+(A), (B), (C) pass. The two files were then restored to HEAD, each by its one path; status `?? node_modules`
+alone; write-tree 712dcc5cacfa1ed98cc7086c5624f39c8c0cc511 again.
+
+(2) A QUOTE MENDED. J 196 set the words "what the boss made leaves the field with it" in quote marks as of
+ENEMIES-bosses.md l.111. They are NOT the plan's. They are the standing comment of my own files
+(breaker-la7.ts, breaker-la8.ts, breaker-la3.ts, the seam `over`). The plan's l.111 reads: "When the boss
+dies its helpers fade with it, as ash. This is cleanup, not a kill" and speaks of helpers alone. READ on my
+tree: the cards of the two signatures (boss-cards/LA7-gloaming-glade.md l.52 to l.58, LA8-dawnreach-terrace.md
+l.55 to l.60) name no line for the stone or a lying drum at their boss's death. So that they leave the field
+with the boss is a PICK of long standing in my files, cited to a line that does not word it; and my pick of
+J 196, clause (D), stands on that pick and on the contract's "NOTHING ENDED", not on the plan. OWED, small:
+the three comments and the header of the test say the line more truly at the next change of those files.
+
+(3) NO MOVER IS MY READING, NOT MEASURED on any stored ride. The deputy names it to K1 as the same kind of
+change as the roles builder's da206695 (the word of barrierEnded turns from 'lowered' to 'moved'); the round
+is K1's.
+
+### RIDDEN AFTER THE CLOSE (J 197 named them NOT RUN), on 72c71461, each file alone, 10:48 PM to 10:50 PM
+
+tests/sim/boss/breaker-la7-strip-past-wall.test.ts 3 of 3; breaker-la8-gaps.test.ts 17 of 17;
+breaker-la8-gap-names.test.ts 3 of 3. Lowest disk 2,282 MB.
+
+### O3059, THE LEAD'S WORD (bb115 (1))
+
+"YES, its line comes as part of your ONE head, by the rule of the list. So lay the head of your O3059 name
+(2e6ba7ae) into your ONE head on the probers line when he names the hour; its test rides there alone and the
+record names it. Nothing begins before his line." Nothing is begun. The head to lay:
+agent/boss_builder-o3059 = 2e6ba7aef68d745d0d62da26e1cf42739fd0d7af.
+
+### THE KEEPER'S BOOK
+
+- O3512 carries 77299159 and 72c71461 (10:50 PM). His word of PICK 1789 that O3132 was red was his slip: green.
+- CURE LOT AST (PICK 1857: O893, O2652), lent at 10:50 PM, WITHDRAWN WHOLE by him at 10:51 PM: both rows stand
+  built on other seats (O2652: the cards builder's 9a90336fde0303e598007f67d685279c12651ed7; O893's half of the
+  page: the scene builder's bb89c6cb). Nothing of either was built or written here; the app builder's YES of
+  10:50:59 PM to O2652 is not used.
+
+NOT RUN: the whole list, the build, the page, the stills, any stored ride.
+
 ## J 197: NO MOVER BY ITSELF, BY MY READING (THE WORD OF ONE EVENT; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). O3512, THE CURE: THE STONE TAKEN UP AND THE DRUM PUSHED ARE TOLD 'moved'
 
 WRITTEN 10:47 PM MT, Dec 12, 2026 (clock read 10:47:16 PM). Branch `agent/boss_builder-o3030-one`, ONE commit
