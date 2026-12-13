@@ -911,6 +911,58 @@ function rideToHeldHit(seconds: number, part: string, form: 'regular' | 'elite',
   return last === null ? null : { ...last, tried: said.length, said };
 }
 /**
+ * ROW O1007 (work/OWED.md l.2964: "No still of a body inside a ring's zoom: none of the bodies' rides catches one").
+ * Ride on, a tick at a time, until A PAINTED REGULAR BODY STANDS WELL INSIDE THE VIEW WHILE THE RULES' ZOOM
+ * STANDS STILL (State.view.zoom, the same for `steady` ticks), clear of the knight and of the fight's own body
+ * by rideToFrozen's measure (CLEAR), and its item is handed to its painter at the picture of that tick:
+ *  - 'field': no fight stands (State.boss is null): the field's own zoom (src/sim/rider/field-zoom.ts);
+ *  - 'ring': a fight is in its stage 'fight' and its ring is locked: the body is not the fight's own and its
+ *    circle of the rules lies whole on the ring's floor (a helper the fight called).
+ * `part`: only a body of this part (the field's still asks the part the ring's still found, like for like).
+ * At most `seconds` more of the rules' clock. What was found: the body's place in L and in px of the window,
+ * the px a L drawn, the window's px a L with no zoom and the zoom (zoomOf), how long the zoom has stood, the
+ * key its painter laid, the fight's card, its place in the level's list, its body, its ring in px and in L,
+ * the window's sides in L at no zoom with the HUD's strip (State.view.base: what the rules' fit of a ring
+ * reads), and how many painted regulars lie in the view; or null. The page looks: the rules are not touched, and a picture is
+ * drawn only at a tick on which a body passes all of this (ring-zoom-still.mjs).
+ */
+function rideToZoomBody(seconds: number, place: 'field' | 'ring', steady: number, part?: string): { tick: number; clockS: number; id: number; look: string; form: string; part: string; x: number; y: number; px: number; py: number; radiusPx: number; pxPerL: number; basePxPerL: number; zoom: number; stood: number; key: string; card: string; fight: number; lord: number; ring: { px: number; py: number; rPx: number; r: number } | null; base: { w: number; h: number; hudTop: number }; paintedInView: number } | null {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  const until = sim.state.clock.tick + seconds * hz;
+  let zoomWas = sim.state.view.zoom, stood = 0;
+  while (sim.state.clock.tick < until && sim.state.run.end === null) {
+    const report = sim.step(inputs(sim.state, hz));
+    scene.tick(sim.state, report.events);
+    follow(sim.state);
+    const st = sim.state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h), f = st.boss;
+    stood = v.zoom === zoomWas ? stood + 1 : 0;
+    zoomWas = v.zoom;
+    if (stood < steady) continue;
+    const ring = f !== null && f.stage === 'fight' && f.ring !== null && f.ring.locked ? f.ring : null;
+    if (place === 'field' ? f !== null : ring === null) continue;
+    const lord = f === null ? undefined : st.enemies.find((e) => e.id === f.enemyId);
+    const inside = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < (INSIDE * width) / k / 2 && Math.abs(e.pos.y - v.y) < (INSIDE * height) / k / 2;
+    const clear = (e: { pos: { x: number; y: number } }, of: { pos: { x: number; y: number } }): boolean => Math.hypot(e.pos.x - of.pos.x, e.pos.y - of.pos.y) >= Math.min(v.w, v.h) * CLEAR;
+    const regulars = st.enemies.filter((e) => !e.gone && e.hp > 0 && !LORDS.includes(e.form) && e.id !== f?.enemyId && BODIES.some((b) => !b.elite && b.id === e.body && b.forms.includes(e.form)));
+    for (const e of regulars) {
+      const b = BODIES.find((x) => !x.elite && x.id === e.body && x.forms.includes(e.form))!;
+      if (part !== undefined && b.part !== part) continue;
+      if (!inside(e) || !clear(e, st.rider) || (lord !== undefined && !clear(e, lord))) continue;
+      if (ring !== null && Math.hypot(e.pos.x - ring.x, e.pos.y - ring.y) > ring.r - e.radius) continue;
+      show(0);
+      const h = handed.find((it) => it.id === e.id);
+      if (!h) continue;
+      const px = (x: number, y: number): { px: number; py: number } => ({ px: width / 2 + (x - v.x) * k, py: height / 2 + (y - v.y) * k });
+      return {
+        tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, x: e.pos.x, y: e.pos.y, ...px(e.pos.x, e.pos.y), radiusPx: e.radius * k, pxPerL: k, ...zoomOf(v), stood, key: h.key,
+        card: f?.card ?? '', fight: f?.fight ?? -1, lord: f?.enemyId ?? -1, ring: ring === null ? null : { ...px(ring.x, ring.y), rPx: ring.r * k, r: ring.r }, base: { w: v.base.w, h: v.base.h, hudTop: v.base.hudTop }, paintedInView: regulars.filter(inside).length,
+      };
+    }
+  }
+  return null;
+}
+/**
  * Ride on, a tick at a time, until a painted body stands well inside the view and clear of the knight
  * (rideToFrozen's framing) as the proof asks: `elite`, an elite (who wears a health mark); `danger`, a body
  * whose place lies in a mark of danger on the ground that still warns (a hazard of the rules in its tell,
@@ -2721,7 +2773,7 @@ const HEAD_LAYER = /^[^/]+\/head-/;
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, hasteGlow, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, standInSeen, standInHalf, packNow, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow, statesOf, statesSaid, rideThroughStates, stateNow, reduceMotionIs, pxOf, groundOf, thawSeen, standInsLeft, glint, glintSeen,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, hasteGlow, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, standInSeen, standInHalf, packNow, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToZoomBody, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow, statesOf, statesSaid, rideThroughStates, stateNow, reduceMotionIs, pxOf, groundOf, thawSeen, standInsLeft, glint, glintSeen,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
