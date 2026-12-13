@@ -5,6 +5,32 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O2866: A SPENT RUNE STONE IS LISTED ON FOR THE TIME OF ITS OWN CUE (the effects' painter's ask of Dec 12, 6:17 PM MT; the keeper's LOT AIV; written Saturday Dec 12, 2026, 6:59 PM MT)
+
+Over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b), straight, no join.
+RED 2d34191a04658cda146d1079b58d2712960f91c4; TEST 6cda7756d7c0078dd8f980c29edbe500737d47fa (two lines of the red taken out); CURE f7a912fc9e67413143df3e5fc3e1daab152c4b6e.
+
+- THE CURE, two paths of the scene: src/scenes/level/kinds.ts l.1540 to l.1565 (RUNE_STONES_END, STONE_SPENT_CUE, stoneSpentTicks, isSpentStone) and src/scenes/level/model.ts l.65, l.668 to l.669, l.768 to l.769 (keptAfter). A circle of the look `rune_stones` that the rules list no more is kept the ticks of the cue the data lays on the weapon's beat `end`, in place of the scene's short time. `endAt` and `keptUntil` are written as before; no new word on the item.
+- MEASURED the red, tests/scenes/level/stone-spent-kept.test.ts alone, niced: at 2d34191a (172 lines) exit 1, 5 failed of 5; at 6cda7756 (170 lines) exit 1, 5 failed of 5 (l.117, l.132, l.159: the stone is listed 6 ticks, 18 asked; 18 listings, 54 asked).
+- MEASURED over the cure (6:52 PM to 6:57 PM MT, each file alone, once): that file exit 0, 5 passed of 5; kept-until.test.ts 1 of 1; weapon-shapes.test.ts 7 of 7; lance-lane-kept.test.ts 3 of 3; volley-burst-kept.test.ts 3 of 3; rune-stones.test.ts 6 of 6; under-knight-shapes.test.ts 3 of 3.
+- MEASURED the types, NARROW (the row's test and what it reaches, not the project): exit 0, 0 errors, 1318 files read, 398 of the tree, 2 of tests, at the red, at the test and over the cure.
+- A FAULT OF MINE, set right before the cure: the red at 2d34191a asked of the kept stone the way and the length of its last step (its l.167, l.168). The first ride over the cure failed there (2 failed of 5: `size2` read 0). The scene says a step on a circle in flight alone (model.ts l.5706 to l.5713 at 02dfdff0) and a kept shape copies what was last listed (l.5752); the painter asked a time, no step. I stood still, said it to the prober, and took the two lines out in a commit of their own (6cda7756), no amend.
+- NOT RUN: npx tsc --noEmit of the whole project; npm run build; the page; the pipeline, the packer, paint; every other test file.
+- NOT RUN FOR THE TREE on this seat: tests/world/effects/stones.test.ts (begun once alone: exit 1, no test loaded; its l.10 imports assets-src/fx-stone/pieces/index-above.json, which this seat does not lay) and tests/world/effects/stone-reads.test.ts (not begun; it reads assets-src at its l.175). The prober places the two on a seat that holds fx-stone; by his word the head stands on no list before they read 0.
+- NOT SEEN: no still, no page, no built game.
+- MANIFEST not moved; no stored ride moved, none stored; no picture.
+
+PICKS (each with its undo):
+1. The time is the length of the cue of the weapon's beat `end` in the data, named by its id as SHUFFLE_STEP_CUE is: the plan names no other time for a stone's end, and its sound and its picture end together. Undo: model.ts l.769.
+2. The circle of the look `rune_stones` alone: the ask names that look alone. The data lays the same cue on the evolved stones' end; those stay at the short time. Undo: isSpentStone.
+3. No new word on the item: `endAt` and `keptUntil` say it (src/contracts/world.ts l.602 to l.605). The sentence at l.543 to l.545 of that file names the short time and one other sort; a second sort now stands beside it. Said to the lead; the contract is not mine and no line of it is moved.
+4. The test reads the four new names by name (its ROW), so its types read at the red tree too. Undo: import them plainly.
+
+FOUND BESIDE IT, read and not run:
+- O2370 (work/OWED.md l.2231 at 02dfdff0), which I had drafted anew today over 02dfdff0: both its ids stand already on agent/scene-one-head d29394d443ecb71b136ebf915e3dcd2ccf958cd2: `level.shot` and `level.enemy.health` in FALLBACKS (src/scenes/level/standins.ts l.88 and l.95 there), NOT_YET_SAID empty (tests/scenes/level/fallbacks.test.ts l.90 there), parts/PARTS.json moved in that head. Nothing more is built for it; my drafts of today are dropped. Said to the keeper.
+
+WHAT A PLAYER SEES (STATED from the test, a working look, not judged, no still): a Rune Stone that is spent stays listed where it last lay for as long as its crumbling sound runs (18 ticks against 6 on the test's bed), so its painter has the time to fade it and lay its grit. Whether more is seen than before rests on the effects' painter's paint. Every other weapon's shape ends as before.
+
 ## MAIN e6621f0f (THE SEVENTH) JOINED INTO O2577'S LINE (the lead's sc82; written Friday Dec 11, 2026, 10:30 PM MT)
 
 - WHAT: one merge of main e6621f0fdf6f2c4562263d43346b18fddb1ead77 into a new line cut at c5348b6107f1ae5b7fe68f8f41a4af14585486ef (agent/scene-clock-box, which stays as named). No rebase, no force. By the prober's road: main by its full sha, then the 289 lacking ids of my 122 lines by one fetch; a watcher beside each.
