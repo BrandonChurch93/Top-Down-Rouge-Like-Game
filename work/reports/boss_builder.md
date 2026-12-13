@@ -1,5 +1,90 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 205: A RED WITHOUT ITS CURE (IT RIDES IN NO ROUND BY ITSELF; THE HEAD IS A MOVER BY O2979, J 188 AND J 194 UNDER IT). ROW O3344: THE FAILING TEST OF THE GIANT GARGOYLE HOUND'S CHAIN AT ITS ENTRY KEY IS LAID; THE KEEPER'S SIX ROWS ANSWERED AS BUILT
+
+WRITTEN 12:24 AM MT, Dec 13, 2026 (clock read 12:24:04 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
+82e048b5721a29841304800223eee09c15d7311d (J 204, PASSED by floor reader 9 at 12:14:35 AM, at origin, read back
+12:14:52 AM by `git ls-remote`). The tree it is laid on is that head's, NOT the tree
+02dfdff035c829feb1a1b9021385ca3a125d15e6 (not in my store). ONE NEW FILE, a test in my own folder; no code turned.
+
+### What was asked
+
+The keeper, 12:16 AM (PICKS 2121, 2149): "the Hound's chain_clatter at entry key 2: yes, its failing test is yours
+to lay, under row O3344"; and for the six rows of ROWS-BOSS-4.txt (md5 1c55293264d22eb6b0122daaf3862c49) "One line a
+row: the full sha on your ONE head that holds it, or NOT BUILT; the first not built is your next".
+
+### The six rows (answered to the keeper 12:19 AM): all BUILT under 82e048b5721a29841304800223eee09c15d7311d
+
+READ by `git log --grep` on that head (S1); the rides MEASURED on its tree, each alone:
+
+- O3030: a7b42134388d54b33fbf26abdbfc43569dee9c06 (the screen's half 8c674cccdb2f12a8c5fc8333064bf0709df0deeb, the
+  join d0a8695505e50f04bc4fd7ed1a954ce571e4077f). tests/sim/boss/warning-gate.test.ts 3 of 3.
+- O3143: b9c557db2c5457ec0b56cbf82556784733f450e7. tests/sim/boss/helpers-inside.test.ts 3 of 3.
+- O3219: 9076a2449d54377cb56765e58c54f7a5cbcb5e8d (the last of three). tests/sim/boss/giant-lane-front.test.ts 25 of 25.
+- O3293: d180f96d84937a080d793a753d88d79f1e6ccb78. tests/data/sound-triggers.test.ts 41 of 41.
+- O3298: 9b492a15e72babbe6b051523a25108e92bea7931. Same ride as O3293.
+- O3351: 8fea775a084a9eb1977bd2b772a0645b0bfa2f21 (the last), its record 400f863ab3aed117cf75c41d94d0c02c2bf8d9f5.
+  tests/sim/boss/frame-entry-key-sounds-every-land.test.ts 21 of 21.
+
+NOT ON MY HEAD, said to the keeper: the finder's own tests of O3293 and O3298 are on no commit of it.
+
+### The red: tests/sim/boss/gargoyle-hound-chain-at-entry-key.test.ts (new, 245 lines, md5 a1eba82d546a18348f6f875bcbdc5443)
+
+THE PLAN'S LINES, read first (kp123 (1)): the plan ASKS the sound.
+
+- game-plan/boss-cards/LA1-borderland-keep.md l.202: "Entry: 1, it leaps the stakes; 2, lands low, chain clattering;
+  3, it snarls with its wings up"; l.209 names `chain_clatter` among the sounds needed.
+- game-plan/sound/coverage.tsv l.1683: "Giant Gargoyle Hound (LA1) [its own] with chain_clatter at entry key 2
+  (line 202) and hound_land at entry key 2 (line 202)"; l.2242 "chain_clatter (Giant Gargoyle Hound, LA1)", cue B429.
+- game-plan/SOUND.md l.150 and l.1947 (the family chain_body); game-plan/ENEMIES-bosses.md l.227.
+
+WHAT IT HOLDS, on the real loop (the Hound's fight LA1.2, the bed's two seeds):
+
+- (A) the plan's words stand; the key and the cue are read from the map's lines, typed nowhere in the file.
+- (B) not idle: the ring locks, the Hound stands, the entry is ridden through; and the landing the map writes beside
+  the chain on the same key is asked once, on the first tick of that key. The red is so for the chain alone.
+- (C) the chain is asked once in the entry, on the first tick of the key the map writes.
+
+MEASURED on 82e048b5721a29841304800223eee09c15d7311d's tree with the file laid, alone, niced, --fsModuleCache=false:
+
+- the file: exit 1, 2 of 3 green, (A) and (B) green, (C) RED in both rides: "asked on [] of the entry, for [15]".
+  Ridden twice (before and after one word of a type was set right): the same reading. Low disk 2,270 and 2,273 MB.
+- the type check alone: 0 (the first reading was 1, one line of this file alone, set right before the commit).
+- `node tools/skips.mjs --check` alone: PASS, 171 rows.
+
+### Why no cure rides with it
+
+READ, not run against a change:
+
+- src/data/sound-triggers.json pairs B429 with a moment of each of four bodies (the Siege-Breaker Ogre, the Giant
+  Gargoyle Hound, the Ember Wyrm, the Giant Iron Juggernaut). The frame says the Hound's where the body runs in a
+  strike (`sayChain`, src/sim/boss/beats.ts), never at entry.
+- src/data/views.json names no number under B429: no entry key. The map sets the Ember Wyrm's chains on entry key 1
+  (coverage.tsv l.1697) and the Hound's on key 2, so ONE number under the family's cue cannot name both.
+- So the key by its body is the data builder's line first; a line of `sayEntryKeys` (src/sim/boss/index.ts) is mine
+  after it. Not asked of him by me: K1's order of 9:45 PM (O3477) holds, nothing of it begins before the ninth is main.
+
+### PICKS of the file, each with its undo (rule 24)
+
+- PICK 1: a key's tick is its first, counted from the tick the ring locks (as `entryKeyBegins` reads). Undo: `want`.
+- PICK 2: once in the entry, as the map names it once on the line. Undo: the comparison of (C).
+- PICK 3: the entry's ticks are the kit's seconds of a giant's entry. Undo: `ENTRY`.
+- The family's cue is found by the member's own line of the map (its field `cue_ids`). Undo: `CHAIN_CUES`.
+
+### NOT SHOWN RED, NOT HELD, NOT RUN
+
+- NOT HELD by this file: the Ogre's and the Juggernaut's chain, the Ember Wyrm's chains at its key 1; the Colossus's
+  stone wade (O3379) and the Giant Frost Draugr's snow crunch (O3469) at key 1, both by the spawn line, held by no
+  test of mine.
+- NOT RUN: the whole list; any other file; the browser; the stills.
+- Files of another hand touched: NONE. tests/tools/skips.list.ts is not touched.
+
+### Still owed, none mine to begin
+
+K1's line and hour for the join with the main of the ninth (knots foreseen: row O1137, tests/tools/skips.list.ts,
+MUSTER_SEEDS_ON); the stills of O3030; cm251's three senders; O3190, O1829; the pair's ride with the enemies' head.
+
+
 ## J 204: NO MOVER BY ITSELF (A RECORD ALONE; THE HEAD IS A MOVER BY O2979, J 188 AND J 194 UNDER IT). THE KEEPER'S PICK 2086: THE FOUR CALLS OF O3497 AND O3512 ANSWERED AS BUILT; NO PAIR OF O3489 OR O3490 STANDS IN MY FILES
 
 WRITTEN 12:09 AM MT, Dec 13, 2026 (clock read 12:08:44 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
