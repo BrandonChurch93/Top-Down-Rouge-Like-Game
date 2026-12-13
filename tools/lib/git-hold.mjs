@@ -293,6 +293,26 @@ export function pathsNamedIn(text) {
   return [...out];
 }
 
+/**
+ * The files a text names by a path of the repo inside a template (row O3510: `${ROOT}research/round7/compose/
+ * screens/land_view.py`, by which tests/ui/binders/land_view-panel.test.ts asks whether the planning's composer
+ * is written out, and leaves a test out where it is not: pathsNamedIn reads quoted words alone and saw none of
+ * it). A template is read where it stands on one line and is a path whole, or one name in `${}` and then a
+ * path whole: the name stands for the root, as the code writes it. A template with a second `${}` names no one
+ * file and is not read. What it gives is what a text names: whether the commit holds such a file is asked of
+ * the commit.
+ * @param {string} text @returns {string[]}
+ */
+export function pathsInTemplates(text) {
+  const out = new Set();
+  for (const m of String(text ?? '').matchAll(/`([^`\n\\]*)`/g)) {
+    const path = m[1].replace(/^\$\{[A-Za-z_$][\w$.]*\}\/?/, '');
+    if (!path.includes('/') || /^[./]/.test(path) || path.includes('://') || /[${}]/.test(path) || !ENDING.test(path)) continue;
+    out.add(path);
+  }
+  return [...out];
+}
+
 /** The calls of git, other than show and cat-file, that can read a blob the clone lacks: counted by name. */
 const CAN_READ_A_BLOB = ['diff', 'grep', 'archive', 'blame', 'checkout', 'restore', 'merge', 'cherry-pick', 'stash', 'apply', 'format-patch', 'difftool'];
 /** The options of git itself that take their value as the next word. */
@@ -587,7 +607,8 @@ export function readersFaults(found, register, keys) {
 // The other kind (Dec 5, 2026, the lead's mail of 3:07 PM MT: tests/world/kit/ui_kit.portraits.test.ts, red
 // in three builders' clones by ENOENT references/approved/MANIFEST.sha256): a test reads a file from the
 // working tree, by no call of git, and the clone did not write the file out. The walk of calls cannot see
-// it. Where the code names the file by its whole path in a quoted word, this can: every such path that the
+// it. Where the code names the file by its whole path in a quoted word, or in a template behind the one name
+// that stands for the root (row O3510), this can: every such path that the
 // commit holds is listed, and a clone is asked which of them it has not written out. It is a note and a
 // naming (the lead's yes of 3:38 PM MT: "no FAIL of its own"): nothing is fetched and nothing is written,
 // for a gate may not write a tracked file into its launcher's tree. The clone is judged by no list of
@@ -608,12 +629,40 @@ export function namedNotWritten({ root, rev = 'HEAD', files }) {
   for (const file of files ?? codeOf(root)) {
     let text;
     try { text = readFileSync(join(root, file), 'utf8'); } catch { continue; }
-    for (const p of pathsNamedIn(text)) if (inCommit.has(p)) by.set(p, [...(by.get(p) ?? []), file]);
+    for (const p of new Set([...pathsNamedIn(text), ...pathsInTemplates(text)])) if (inCommit.has(p)) by.set(p, [...(by.get(p) ?? []), file]);
   }
   const absent = [...by.keys()].filter((p) => !existsSync(join(root, p))).sort().map((path) => ({ path, by: by.get(path) ?? [] }));
   return { named: by.size, absent, fault: null };
 }
 
+/** The words of vitest's report for a test that ran, and for one that is no test yet: every other did not run. */
+const RAN = ['passed', 'failed', 'todo'];
+
+/**
+ * The tests of a run that did not run, in a file that names a file the commit holds and this clone has not
+ * written out (row O3510: a test that asks whether the file is there and leaves itself out where it is not is
+ * no red and was said nowhere). A test that failed or passed ran; a test marked todo is no test yet. What is
+ * given is what the code says: the file asks for the path, the path is not written out, the test did not run.
+ * @param {{ report: any, root: string, absent: { path: string, by: string[] }[] | null | undefined }} m
+ *   report: vitest's JSON report; root: the folder the run was made in; absent: as namedNotWritten gives it
+ * @returns {{ file: string, tests: string[], paths: string[] }[]} a line a file of tests, by its name
+ */
+export function notRunForTheTree({ report, root, absent }) {
+  const cut = root.endsWith('/') ? root : `${root}/`;
+  /** @type {Map<string, string[]>} */
+  const asks = new Map();
+  for (const a of Array.isArray(absent) ? absent : []) for (const file of a.by) asks.set(file, [...(asks.get(file) ?? []), a.path]);
+  const out = [];
+  for (const f of Array.isArray(report?.testResults) ? report.testResults : []) {
+    const file = String(f.name).startsWith(cut) ? String(f.name).slice(cut.length) : String(f.name);
+    const paths = asks.get(file);
+    if (!paths) continue;
+    const tests = (Array.isArray(f.assertionResults) ? f.assertionResults : []).filter((t) => !RAN.includes(t.status))
+      .map((t) => [...(t.ancestorTitles ?? []), t.title].map(String).join(' > '));
+    if (tests.length) out.push({ file, tests, paths });
+  }
+  return out.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
+}
 /**
  * The reds of a run of tests that are of the clone and not of the game: a failed test, or a file that could
  * not be loaded, whose words say a file could not be opened (ENOENT) which the commit holds and the clone
