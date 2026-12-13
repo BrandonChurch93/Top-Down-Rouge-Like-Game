@@ -57,6 +57,11 @@ const TOUCH = WINDOWS.filter((name) => openedAs(name).context.hasTouch === true)
 const BASE = 'http://127.0.0.1:1/';
 /** The test's own patience for a page that never answers: no number of the game. */
 const SHORT_MS = 200;
+/** What a page lays that lays the window's own: the family and the scale of the data's own word (openedAs); none is typed here. */
+const ownLay = (name: string): Laid => {
+  const tests = openedAs(name) as { family: string; context: Context };
+  return { family: tests.family, scale: tests.context.deviceScaleFactor };
+};
 
 /** A browser of words. `lays`: what the page's layout answers; `ready`: the page's promise. It keeps what was asked of it. */
 function browserOfWords(lays: Laid | null, ready: Promise<void> = Promise.resolve()) {
@@ -199,13 +204,14 @@ describe('a live ride of a touch window is opened as its device opens it (row O3
     const openLivePage = door('openLivePage');
     const name = TOUCH[0]!;
     for (const address of [`?mode=capture&window=${name}&scene=game`, `?window=${name}`, '?save=page&mode=autopilot']) {
-      const words = browserOfWords({ family: openedAs(name).family, scale: 1 });
+      const words = browserOfWords(ownLay(name));
       words.stand(name);
       await expect(openLivePage(words.browser, BASE, name, { address, say: () => undefined }), address).rejects.toThrow(/live/);
       expect(words.asked.contexts.length, address).toBe(0);
       expect(words.asked.gone, address).toEqual([]);
     }
-    const words = browserOfWords({ family: 'computer', scale: 1 });
+    // The page of a window's own lay: the window of no name is refused before any page is read.
+    const words = browserOfWords(ownLay(name));
     await expect(openLivePage(words.browser, BASE, 'no such window', { say: () => undefined })).rejects.toThrow(/no such window/);
     expect(words.asked.contexts.length).toBe(0);
   });
@@ -213,7 +219,7 @@ describe('a live ride of a touch window is opened as its device opens it (row O3
   it('a page that never says ready is given up after the caller\'s patience, and closed', async () => {
     const openLivePage = door('openLivePage');
     const name = TOUCH[0]!;
-    const words = browserOfWords({ family: openedAs(name).family, scale: 1 }, new Promise<void>(() => undefined));
+    const words = browserOfWords(ownLay(name), new Promise<void>(() => undefined));
     words.stand(name);
     const said: string[] = [];
     await expect(openLivePage(words.browser, BASE, name, { say: (line) => said.push(line), patienceMs: SHORT_MS })).rejects.toThrow(/ready/);
