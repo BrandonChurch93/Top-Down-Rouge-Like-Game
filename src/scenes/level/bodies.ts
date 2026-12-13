@@ -793,6 +793,15 @@ export class BodyMoments {
         m.turnedAt = now - this.hold;
         continue;
       }
+      // HELD BY A FREEZE (the keeper's row O3323; the lead's ruling under LR80: "it keeps its side until
+      // the thaw"): while the rules show it frozen (Enemy.shown, `frozen` above) no rule of the turn runs
+      // for it: not its aim, not the way it is told or thrown, not the rider's side. From the first tick
+      // the ice is gone the rules below run as for every body.
+      // PICKS (the ruling names the Freeze alone): (1) a plain stun is left as it was, it turns by the
+      // rule below; to undo: `|| m.heldSince !== undefined` here. (2) A wind-up whose first step falls
+      // inside the ice has its first step, the aim's, on the first tick after it; to undo: write
+      // `windSince` before this line.
+      if (m.frozen) continue;
       // The side is locked through a wind-up and its strike (TURN_LOCKED_STATES). On the wind-up's first
       // step the side is the aim's where the aim leans past the dead share, the hold not waited for
       // (aimSide); where it leans to no side that step is the last the rule below runs.
