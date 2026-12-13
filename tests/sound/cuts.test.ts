@@ -179,6 +179,10 @@ describe('what cuts a cue played once', () => {
     sound.uncover();
     sound.hear({ end: [], fire: [other] });
     expect(sources.length).toBe(6);
+    // THE INSTRUMENT'S OWN CHECK (the lead's ruling cm265 (e) of Dec 13, 2026, 2:34 PM MT; the map's row O3807):
+    // browserFits is the test's own const: the next line asks only that it is a function; what it is for is held by
+    // tsc alone, as the comment over the const says. No line of src is read by it. Kept; counted apart from the teeth
+    // against src.
     expect(browserFits).toBeTypeOf('function');
   });
 

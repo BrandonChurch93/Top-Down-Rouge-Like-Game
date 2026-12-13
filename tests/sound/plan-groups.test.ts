@@ -91,6 +91,10 @@ function titles(): Record<string, string> {
 describe('the plan\'s groups of priority', () => {
   it('the seven of the code are the plan\'s line, name for name, in the plan\'s order, highest first', () => {
     const { count, groups } = planned();
+    // HOLDS THE PLAN (the lead's ruling cm265 (f) of Dec 13, 2026, 2:34 PM MT; the map's row O3805): the next two
+    // lines hold ONE line of the plan (game-plan/SOUND.md, read by planned) to itself: the count it says against the
+    // groups it lists, and the numbers it writes before them against their places. Its subject is the plan itself,
+    // not src and not a helper. Kept; counted apart, a class of its own.
     expect(groups.length).toBe(count);
     expect(groups.map((group) => group.no)).toEqual(groups.map((_, place) => place + FIRST_NO));
     expect([...PRIORITY_GROUPS]).toEqual(groups.map((group) => group.name));
@@ -107,12 +111,18 @@ describe('the plan\'s groups of priority', () => {
 
 describe('the groups of the list under the seven', () => {
   it('the sections of the plan\'s list are these twelve, title for title, and every cue is a row of one', () => {
+    // HOLDS THE PLAN (the lead's ruling cm265 (f) of Dec 13, 2026, 2:34 PM MT; the map's row O3805): the next line
+    // holds the titles of the plan's list against the test's own table SECTIONS. Its subject is the plan itself, not
+    // src and not a helper. Kept; counted apart, a class of its own.
     expect(titles()).toEqual(Object.fromEntries(Object.entries(SECTIONS).map(([letter, of]) => [letter, of.title])));
     expect([...new Set(CUE_IDS.map(letterOf))].sort()).toEqual(Object.keys(SECTIONS).sort());
   });
 
   it('every cue that is no hurt sound stands in the group its section is read as', () => {
     const names = planned().groups.map((group) => group.name);
+    // HOLDS THE PLAN (the lead's ruling cm265 (f) of Dec 13, 2026, 2:34 PM MT; the map's row O3805): the next line
+    // holds the plan's names of the groups against the groups the test's own table SECTIONS names. Its subject is the
+    // plan itself, not src and not a helper. Kept; counted apart, a class of its own.
     for (const of of Object.values(SECTIONS)) expect(names, of.title).toContain(of.group);
     for (const cue of CUE_IDS) if (!isHurt(cue)) expect(factsOf(cue).group, cue).toBe(SECTIONS[letterOf(cue)]!.group);
   });

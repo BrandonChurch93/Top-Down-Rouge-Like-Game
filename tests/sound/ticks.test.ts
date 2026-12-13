@@ -104,6 +104,10 @@ describe('no sound for a tick of damage (game-plan/SOUND.md l.166)', () => {
 
 // ---------------------------------------------------------------------------------------------------------
 // The judge of the rides, on made counts: the test's own, no number of the game.
+// THE INSTRUMENT'S OWN CHECK (the lead's ruling cm265 (e) of Dec 13, 2026, 2:34 PM MT; the map's row O3806): every
+// expect of the describe below is a control of the judge (tests/sound/ticks.ts, tickFaults) on rides the test itself
+// made from the helper's two lists and its own counts. No line of src is read by them. Kept; counted apart from the
+// teeth against src.
 
 const FEW = 3;
 const made = (sender: Sender, status: Dot, more: Partial<TickRide> = {}): TickRide => ({ sender, status, laid: ONE, heardLaid: ONE, told: FEW, marked: 0, loud: 0, mute: 0, ...more });
@@ -156,6 +160,10 @@ describe('the ticks of a Bleed and of a Burn on the real loop, through each send
     for (const r of rides) {
       console.log(`SOUND ticks, ${r.sender}, ${r.status}: took hold ${r.laid} times (${r.heardLaid} heard); ${r.told} ticks told as enemyHit, ${r.marked} say they are ticks, ${r.told - r.marked} do not and are heard as blows`);
     }
+    // THE INSTRUMENT'S OWN CHECK (the lead's ruling cm265 (e) of Dec 13, 2026, 2:34 PM MT; the map's row O3806): both
+    // sides of the next line are the helper's own names (tests/sound/ticks.ts): the senders the ride functions hand
+    // on, by DOTS, against SENDERS by DOTS. No line of src is read by it. Kept; counted apart from the teeth against
+    // src.
     expect(rides.map((r) => `${r.sender}, ${r.status}`)).toEqual(SENDERS.flatMap((sender) => DOTS.map((status) => `${sender}, ${status}`)));
     expect(tickFaults(rides)).toEqual([]);
   });

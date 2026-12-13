@@ -125,11 +125,17 @@ describe('the arms, each ridden by a test of its own (the map\'s row O1556)', ()
     it(`rides ${arm.word}`, () => {
       const one = rideArm(arm);
       riddenSoFar.push(one);
+      // THE INSTRUMENT'S OWN CHECK (the lead's ruling cm265 (e) of Dec 13, 2026, 2:34 PM MT; the map's row O3778):
+      // the next line holds the test's own loop: rideArm pushes a ride in the first round of the test's own RIDES
+      // before it can break. No line of src is read by it. Kept; counted apart from the teeth against src.
       expect(one.rides.length, arm.word).toBeGreaterThan(0);
     });
   }
 
   it('every arm of the data was ridden by its own test, in the data\'s order', () => {
+    // THE INSTRUMENT'S OWN CHECK (the lead's ruling cm265 (e) of Dec 13, 2026, 2:34 PM MT; the map's row O3778): the
+    // next line holds the test's own loop: the list it reads was filled by the loop over ARMS above, the same list in
+    // the same order. No line of src is read by it. Kept; counted apart from the teeth against src.
     expect(ridden().map((one) => one.arm.word)).toEqual(ARMS.map((arm) => arm.word));
   });
 });
@@ -210,6 +216,9 @@ describe('the lines of the weapons that nothing asks for, as an owed list that o
         expect(added, `the owed list may only fall; these lines are silent and were not listed (a sender was dropped, or the plan has a new row):\n${added.join('\n')}\n`).toEqual([]);
       }
       writeFileSync(OWED_FILE, `${JSON.stringify({ note: NOTE, arms: out }, null, 2)}\n`);
+      // THE INSTRUMENT'S OWN CHECK (the lead's ruling cm265 (e) of Dec 13, 2026, 2:34 PM MT; the map's row O3778):
+      // the next line holds the write itself: the file stands right after it is written, or the write threw. No line
+      // of src is read by it. Kept; counted apart from the teeth against src.
       expect(existsSync(OWED_FILE)).toBe(true);
     });
     return;
@@ -237,6 +246,12 @@ describe('the lines of the weapons that nothing asks for, as an owed list that o
         faults.push(one.lines.includes(line) ? `${word}: ${line} is asked for now. Remove it from tests/sound/owed-arms.json.` : `${word}: ${line} is no line of the pairing now. Remove it from tests/sound/owed-arms.json.`);
       }
     }
+    // THE INSTRUMENT'S OWN CHECK (the lead's ruling cm265 (e) of Dec 13, 2026, 2:34 PM MT; the map's row O3778): the
+    // next line holds the owed list, the test's own file (tests/sound/owed-arms.json): where it owes no line, the
+    // loop over it walks nothing whatever src does. As the list stands at this mark it owes no line, and so no line
+    // of src is read by the clause; the day it owes one, the loop reads the silent lines of the rides and the lines
+    // of the pairing, which come from src, and this mark is to be read again. Kept; counted apart from the teeth
+    // against src.
     expect(faults, `the owed list is behind (SOUND_ARMS_WRITE=1 npx vitest run tests/sound/arms.test.ts lowers it):\n${faults.join('\n')}\n`).toEqual([]);
   });
 
@@ -247,6 +262,10 @@ describe('the lines of the weapons that nothing asks for, as an owed list that o
     const again = ridden().filter((one) => one.rides.length > [one].length);
     console.log(`sound owed, the weapons: ${lines.length} lines in ${new Set(lines.map(cueOf)).size} cues of ${Object.keys(owed).length} of ${ridden().length} arms are asked for by nothing on the rides of this test (tests/sound/owed-arms.json), of ${all.length} lines; ${again.length} arms were ridden again at the bodies, ${ridden().filter((one) => one.rides.length === RIDES.length).length} of them for the level's length too; ${ridden().flatMap((one) => one.rides).filter((ride) => ride.end !== null).length} rides ended before their time`);
     for (const [word, list] of Object.entries(owed)) console.log(`  ${word}: ${list.join('; ')}`);
+    // THE INSTRUMENT'S OWN CHECK (the lead's ruling cm265 (e) of Dec 13, 2026, 2:34 PM MT; the map's row O3778): the
+    // next line holds the owed list, the test's own file (tests/sound/owed-arms.json): where it owes no line, the
+    // loop over it walks nothing whatever src does. No line of src is read by it. Kept; counted apart from the teeth
+    // against src.
     for (const [word, list] of Object.entries(owed)) expect(new Set(list).size, word).toBe(list.length);
   });
 });

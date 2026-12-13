@@ -265,6 +265,11 @@ describe('the snap of a link, heard as E087', () => {
     const out = witch(true);
     tell(WITCH, `linked at tick ${out.linkedAt} until ${out.until}, felled at ${out.fellAt}`, out.heard);
     expect(out.linkedAt, 'the walker is linked').toBeGreaterThan(0);
+    // THE INSTRUMENT'S OWN CHECK (the lead's rulings cm265 (e) and cm266 (1) of Dec 13, 2026, 2:34 and 2:41 PM MT;
+    // the map's row O3784): the next line holds the test's own loop (l.144 to l.158 of this file): she is felled on
+    // the tick the loop first found the link live, with no step between, and the link is live only while its end is
+    // ahead of the tick. It holds the test's scene (felled while the link is live). No line of src is read by it.
+    // Kept; counted apart from the teeth against src.
     expect(out.fellAt).toBeLessThan(out.until);
     expect(out.walkerLives).toBe(true);
     expect(out.heard.said).toEqual([out.fellAt]);
@@ -274,6 +279,9 @@ describe('the snap of a link, heard as E087', () => {
   });
   it(`${WITCH}, red control: felled with no body linked, no snap is said; her fall alone asks for the cue`, () => {
     const out = witch(false);
+    // THE INSTRUMENT'S OWN CHECK (the lead's ruling cm265 (e) of Dec 13, 2026, 2:34 PM MT; the map's row O3784): the
+    // next line holds the test's own loop: with no walker the test's own live() says no, so linkedAt is never set. No
+    // line of src is read by it. Kept; counted apart from the teeth against src.
     expect(out.linkedAt).toBe(-1);
     expect(out.heard.said).toEqual([]);
     expect(out.heard.asked).toEqual([{ tick: out.fellAt, by: fallKey(out.heard.body) }]);
@@ -284,6 +292,10 @@ describe('the snap of a link, heard as E087', () => {
     const out = captainFelledLater();
     tell(CAPTAIN, `in the real module, the link cut at tick ${out.cutAt} (until ${out.until}), felled at ${out.fellAt}`, out.heard);
     expect(out.cutAt).toBeLessThan(out.until);
+    // THE INSTRUMENT'S OWN CHECK (the lead's ruling cm265 (e) of Dec 13, 2026, 2:34 PM MT; the map's row O3784): the
+    // next line holds the test's own loop and the driver's step (tests/sim/enemies/driver.ts, a helper): fellAt is
+    // read one step of the driver after cutAt. No line of src is read by it. Kept; counted apart from the teeth
+    // against src.
     expect(out.fellAt).toBeGreaterThan(out.cutAt);
     expect(out.heard.said).toEqual([out.cutAt]);
     expect(out.heard.asked).toEqual([{ tick: out.cutAt, by: snapKey(out.heard.body) }, { tick: out.fellAt, by: fallKey(out.heard.body) }]);

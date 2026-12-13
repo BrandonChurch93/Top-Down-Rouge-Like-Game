@@ -35,14 +35,25 @@ const theFights = once(() => middleBosses().map((row) => {
 describe('the acted rides of the middle bosses', () => {
   it('names each act by a cue once, and rides each in every form its boss is fought in', () => {
     const fights = theFights();
+    // THE INSTRUMENT'S OWN CHECK (the lead's ruling cm265 (e) of Dec 13, 2026, 2:34 PM MT; the map's row O3791): the
+    // next line reads ACTS alone, the helper's own table (tests/sound/acts.ts). No line of src is read by it. Kept;
+    // counted apart from the teeth against src.
     expect(new Set(ACTS.map((act) => act.cue)).size).toBe(ACTS.length);
     const cues = ACTS.flatMap((act) => [act.cue, ...(act.also ?? [])]);
+    // THE INSTRUMENT'S OWN CHECK (the lead's ruling cm265 (e) of Dec 13, 2026, 2:34 PM MT; the map's row O3791): the
+    // next line reads the cue and the also of ACTS alone, the same table of the helper. No line of src is read by it.
+    // Kept; counted apart from the teeth against src.
     expect(new Set(cues).size, 'a cue is the cue of one act, or one of its others').toBe(cues.length);
     const forms = (cue: string) => fights.filter((fight) => fight.acted.some((ride) => ride.act === cue)).map((fight) => fight.row.strong).sort();
     for (const act of ACTS) {
       const bodies = new Set(fights.filter((fight) => fight.acted.some((ride) => ride.act === act.cue)).map((fight) => fight.body));
       expect(bodies.size, `${act.cue}: the bodies it is ridden for`).toBe([act.cue].length);
       const body = [...bodies][0]!;
+      // THE INSTRUMENT'S OWN CHECK (the lead's rulings cm265 (e) and cm266 (1) of Dec 13, 2026, 2:34 and 2:41 PM MT;
+      // the map's row O3791): both sides of the next line come from the one list the helper builds
+      // (tests/sound/acts.ts l.795, l.796, actedRides: an act is ridden in every fight whose body is the body the
+      // pairing keys its cue to), once the body has been held to be one. No line of src is read by it. Kept; counted
+      // apart from the teeth against src.
       expect(forms(act.cue), `${act.cue}: the forms of ${body} it is ridden in`).toEqual(fights.filter((fight) => fight.body === body).map((fight) => fight.row.strong).sort());
     }
   });
@@ -72,6 +83,9 @@ describe('the acted rides of the middle bosses', () => {
     const fights = theFights();
     const faults: string[] = [];
     for (const fight of fights) {
+      // THE INSTRUMENT'S OWN CHECK (the lead's ruling cm265 (e) of Dec 13, 2026, 2:34 PM MT; the map's row O3791):
+      // both lists of the next line are made by the helper's one loop over ACTS (tests/sound/acts.ts, actedRides) for
+      // the same row and body. No line of src is read by it. Kept; counted apart from the teeth against src.
       expect(fight.idle.map((ride) => ride.act)).toEqual(fight.acted.map((ride) => ride.act));
       for (const ride of fight.idle) {
         for (const cue of [ride.act!, ...(ride.also ?? [])]) {
