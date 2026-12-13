@@ -839,7 +839,9 @@ export type CueNumberCue =
   | "B345"
   | "B346"
   | "B403"
+  | "B429"
   | "B430"
+  | "B447"
   | "B612"
   | "B696";
 /** The keys of the cues' numbers: lastSeconds a count of seconds, entryKey and lostInTheDustKey the place of a key pose from one. */
@@ -847,7 +849,8 @@ export type CueNumberName =
   | "entryKey"
   | "lastSeconds"
   | "lostInTheDustKey";
-export interface CueNumbers { cue: CueNumberCue; file: string; name: string; numbers: Partial<Record<CueNumberName, number>> }
+/** A cue's numbers: one a key in numbers; byBody, by a body's id, where the plan's map gives the cue a number for each body and so no one number under that key (row O3496). */
+export interface CueNumbers { cue: CueNumberCue; file: string; name: string; numbers: Partial<Record<CueNumberName, number>>; byBody?: Record<string, Partial<Record<CueNumberName, number>>> }
 /** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
 /** A named elite whose body's numbers the view holds, by the name in the heading of its section. */
 export type EliteBodyName =
@@ -1571,6 +1574,8 @@ export function cueNumber(cue: CueNumberCue, name: CueNumberName): number {
   if (v === undefined) throw new Error('the cue ' + cue + ' names no ' + name);
   return v;
 }
+/** The number a cue holds for one body under a key, where the plan's map gives the cue a number for each body (cues[cue].byBody, by the body's id); undefined where it holds none for that body. */
+export function cueNumberOfBody(cue: CueNumberCue, name: CueNumberName, body: string): number | undefined { return views.cueNumbers.cues[cue]?.byBody?.[body]?.[name]; }
 /** A giant's inherited move: its numbers by key and the damage class of its strike (null: no direct damage). */
 export function inheritedAttack(card: InheritedAttackCard): InheritedAttack { return views.inheritedAttacks.cards[card]; }
 /** One number of a giant's inherited move by its key. Throws when the card holds none. */
