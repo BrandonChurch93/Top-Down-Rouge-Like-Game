@@ -12,6 +12,8 @@
 // No number of the game is typed: the show's length is the app's schedule's, the counts of places the data's,
 // the level the data's first, the seed and the windows config/showcase.json's. The double's guard is a number
 // of the double's own. Nothing here reads the view or the field's zoom: a chest's show counts steps alone.
+// One ride more is named by its level and its seed (FIRST_CHEST_RIDES, a PICK there): a ride whose first chest
+// holds a choice; the config names no ride as such.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -435,8 +437,32 @@ describe('what the recorder hands the riders', () => {
   });
 });
 
-describe('a ride of the first level that waits, through the real rules to the end of its first chest, and the app\'s own play of it', () => {
+/**
+ * The rides of the case below: a ride by its level, its rider and its seed, and what the case holds of its first chest.
+ * THE FIRST is the ride the case always rode: the data's first level, the riders' first rider, the config's seed;
+ * nothing is held of whether its first chest holds a choice (on a new save it holds none today).
+ * THE SECOND feeds the arms of a first chest that holds a choice, which the first ride leaves shut (the keeper's
+ * row O3722 of Dec 13, 2026; B2 of the sheet of row O3690). It is a ride the riders builder named (his mail of
+ * Dec 13, 2026, 10:52 AM MT: in his rides of the levels every chest of it held a choice), by the rider his test
+ * rider starts and thinks as (bots/levels-ride.ts, TEST_RIDER_AS), not kept alive.
+ * PICK (the level and the seed are typed: the rides the config's views name, by a level and a seed, are of the
+ * first land alone, none is named by whether its first chest holds a choice, and they were not ridden for it.
+ * They are that ride's name, as a stored ride's file holds them, and no number of the game's rules): they
+ * stand here, and the case holds that the chest IS ready, so a tree on which it is not says so in words and
+ * another ride is named. To undo: take the second row out. MEASURED on f955f44f by a probe of his six rides
+ * made as recordRide makes them (Dec 13, 2026, 11:14:59 to 11:16:41 AM MT): all six open a first chest that
+ * holds a choice; this is the one whose chest opens first.
+ */
+const READY_RIDE: { level: typeof level; seed: number } = { level: 'LA4.2', seed: 3 };
+type FirstChestRide = { level: typeof level; rider: bots.RiderName; seed: number; ready: true | null };
+const FIRST_CHEST_RIDES: [string, FirstChestRide][] = [
+  ['a ride of the first level that waits, through the real rules to the end of its first chest, and the app\'s own play of it', { level, rider: bots.RIDER_NAMES[0]!, seed: cfg.seed, ready: null }],
+  ['a ride whose first chest holds a choice, the same way: through the real rules to the end of that chest, and the app\'s own play of it', { ...READY_RIDE, rider: bots.TEST_RIDER_AS, ready: true }],
+];
+
+describe.each(FIRST_CHEST_RIDES)('%s', (_named, ride) => {
   it('the rider sends nothing from the opening to the step the app\'s show ends, the tape holds one skip there and his Collect at the rules\' guard; the app, playing the tape without the skip, sends it itself at the same tick', async () => {
+    const { level, rider, seed } = ride;
     const name = bots.WINDOW_NAME;
     const start = await windowStart(rules, cfg, name);
     const hz = data.stepHz;
@@ -470,7 +496,7 @@ describe('a ride of the first level that waits, through the real rules to the en
     };
     const stopping = { sim, data, load: async (file: string) => (file === 'bots/index.ts' ? double : modules[file]!) };
     // The same ride as the rider rides it today, to the same stop: what the check says of a ride that does not wait.
-    const today = (await recordRide(stopping, io, { level, rider: bots.RIDER_NAMES[0]!, seed: cfg.seed, start })) as ReplayFile;
+    const today = (await recordRide(stopping, io, { level, rider, seed, start })) as ReplayFile;
     const show = await chestShowOf(rules);
     const unwaited = traceOf(rules, today, { chestShow: show }).firstChest;
     expect(unwaited!.step).toBe(seen.opened + 1);
@@ -482,7 +508,7 @@ describe('a ride of the first level that waits, through the real rules to the en
     expect(stillToday.words).toContain("the middle of the first chest's reveal");
     expect(stillToday.words).toContain('its show reaches no peak in this ride');
     Object.assign(seen, { opened: -1, places: 0, ready: false, left: -1, summaryFrom: -1, gone: -1, calls: 0 });
-    const replay = (await recordRide(stopping, io, { level, rider: bots.RIDER_NAMES[0]!, seed: cfg.seed, start, waitsFirstChest: true })) as ReplayFile;
+    const replay = (await recordRide(stopping, io, { level, rider, seed, start, waitsFirstChest: true })) as ReplayFile;
     // The ride that waits, played again from its tape: the check finds its first chest and nothing lacking.
     const again = traceOf(rules, replay, { chestShow: show });
     const waited = again.firstChest;
@@ -495,7 +521,10 @@ describe('a ride of the first level that waits, through the real rules to the en
     expect(raisesOf(rules, replay).firstChest).toBeNull();
     expect(seen.opened, 'the ride opens no chest before its end').toBeGreaterThanOrEqual(0);
     expect(seen.gone, 'the first chest of the ride is never collected').toBeGreaterThan(seen.opened);
-    // The chest is a plain one on a new save, so the show is the whole one and the summary follows it.
+    // The ride named for a first chest that holds a choice: it holds one, or the arms below it are not ridden.
+    if (ride.ready) expect(seen.ready, `the first chest of the ride of ${level} by the rider ${rider} on seed ${seed} holds no choice on this tree: name another ride in FIRST_CHEST_RIDES`).toBe(true);
+    // A plain chest (the first on a new save): the show is the whole one and the summary follows it. One that
+    // holds a choice: the schedule's shorter show, and the choice follows it.
     const steps = showSteps(seen.places, seen.ready);
     expect(seen.left - seen.opened).toBe(steps);
     // What the tape holds from the opening on, the views apart: one skip on the step the show ends, and the
@@ -509,8 +538,8 @@ describe('a ride of the first level that waits, through the real rules to the en
     }
     expect(replay.inputs.filter((i) => i.type === 'skip').length).toBe(1);
     // The app's own core, live, in the same window: handed the tape without its views and without the skip.
-    const core = createCore({ window: windowRule.referenceWindow(name, windows[name]!), seed: cfg.seed });
-    core.startRun(structuredClone(replay.start), cfg.seed, start.capRow as Parameters<typeof core.startRun>[2], '');
+    const core = createCore({ window: windowRule.referenceWindow(name, windows[name]!), seed });
+    core.startRun(structuredClone(replay.start), seed, start.capRow as Parameters<typeof core.startRun>[2], '');
     core.queueInputs(replay.inputs.filter((i) => i.type !== 'view' && i.type !== 'skip'));
     // The app's own word of the show's part, step by step: the first step it says the peak, and how many places stand locked there.
     const said = { step: -1, locked: -1 };
