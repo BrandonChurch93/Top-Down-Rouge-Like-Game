@@ -27,6 +27,7 @@ import { compose } from '../../src/ui/compose';
 import type { Composed, Item } from '../../src/ui/compose';
 import { HAND_STANDARD } from '../../src/ui/flow';
 import type { LayoutFile } from '../../src/ui/layouts';
+import { widths } from '../../src/ui/own-words';
 import { textScales } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { composed, layoutFile, makeCore, servedLaid, stepTo, toHand, WINDOW_NAMES } from './helpers';
@@ -37,6 +38,8 @@ beforeAll(async () => {
   // PixiJS reads the browser's name when it is loaded; the test runs in node, which has none (as tests/ui/hand-pictures-played.test.ts).
   if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
   paint = await import('../../src/ui/paint');
+  // The table of widths has come, as on a page that has stood a breath: a lesson in the hint's place is measured by it.
+  await widths();
 });
 
 /** The judged windows (the config's list holds a note beside them). */
@@ -91,13 +94,11 @@ describe('the lessons of the first hand are laid ahead', () => {
     const core = makeCore(window);
     toHand(core);
     const lessons = handWords(core, LESSON_WORDS);
-    // A new account's first hand lays the first card's lesson in every window whose hand is a carried file.
-    // A NAMED GAP, the keeper's row O3640 (the lead's sa153 (5) of Dec 13, 2026, 6:26 AM MT): on a hand a script
-    // has laid (served by the page's door on the phone held on its side) no lesson is laid yet
-    // (src/ui/binders/first-hand-lesson.ts `planOn`, the gap's line); it stands in the hint's place by the next
-    // head (sa153 (1) to (4)). Asked as it stands, so the head that lays it turns this line with its cure.
-    // To undo: `true` for every window again.
-    expect(lessons.some((item) => item.text === words(FIRST_CARD)), servedLaid(core) ? 'a laid hand: the named gap O3640' : 'a carried hand').toBe(!servedLaid(core));
+    // A new account's first hand lays the first card's lesson in every window: on its plate where the hand is a
+    // carried file, in the hint's place where a script has laid the hand (the lead's sa153 (1) to (4) of Dec 13,
+    // 2026, 6:26 AM MT; the keeper's row O3640, whose named gap stood here until the head that lays it:
+    // src/ui/binders/first-hand-lesson.ts `layLessonInHint`).
+    expect(lessons.some((item) => item.text === words(FIRST_CARD)), servedLaid(core) ? 'a laid hand: in the hint\'s place' : 'a carried hand').toBe(true);
     const ahead = new Set(labels(wordsOf(laid)));
     expect(labels(lessons).filter((label) => !ahead.has(label))).toEqual([]);
   });
