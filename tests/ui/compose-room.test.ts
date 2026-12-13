@@ -2,11 +2,20 @@
 // Dec 3, 2026, 9:05 AM MT, from the Bestiary's stills). A word that names no place stands in its room's middle
 // (research/round7/compose/SCHEMA.md l.132, "defaults: center"; LR472 (1)); a word a pane cuts is kept by any
 // part of it in sight, with that part as its `clip` (LR363: "whole rows and one cut row").
+// A CLAUSE TURNED BY ITS OWNER (G3, Dec 13, 2026): the place a word is asked at is the place THE COMPOSER IS TOLD
+// AFTER ITS FIRST PASS (src/ui/name-middle.ts `namesOnMiddle`, the kit's row (n); the lead's word of Dec 6, 2026,
+// 3:23 AM MT: "ROW 44: yes, the one-line name on the box's middle"; his order of Dec 9, 2026, 11:14 AM MT: "fixed
+// and by the road alike"). The carried files of the Armoury lay the entry's name at the foot of its box and the
+// composer takes it off the foot on every file since 5c358109c; this clause still asked it at the foot and stood
+// red from that commit on (found by the whole run on 2aae7919, not by me before it). Held now beside the old
+// clause: the carry and the told differ on the screens that pass names and on no other, on one word at least; a
+// composer that stops calling the pass leaves the clause red on those words.
 import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import { NAME_SCREENS, namesOnMiddle } from '../../src/ui/name-middle';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
@@ -23,20 +32,29 @@ const wordOf = (el: LayoutElement): string | null => (el.text !== undefined ? el
 type Text = Extract<Item, { kind: 'text' }>;
 
 describe('a word in its room', () => {
-  it('in every carried file: a word that names top or bottom stands there, and every other word in the middle of its room', () => {
+  it('in every carried file: a word that names top or bottom stands there, and every other word in the middle of its room; the name of an entry the composer takes off the foot stands in the middle', () => {
     const PLACES = ['top', 'bottom'];
-    let named = 0, unnamed = 0, many = 0;
+    const placeOf = (el: LayoutElement): string => (el.valign !== undefined && PLACES.includes(el.valign) ? el.valign : 'middle');
+    let named = 0, unnamed = 0, many = 0, lifted = 0;
+    const liftedOn = new Set<string>();
     for (const screen of screenFolders()) for (const { file, name } of layoutsOf(screen)) {
-      // The words of the file by their text: one place where every element of that text asks the same.
+      // The words of the file by their text: one place where every element of that text asks the same. The place
+      // is the one the composer is told after its first pass: the same elements in the same order, the name of
+      // an entry off the foot of its box where the pass takes it off.
       const asked = new Map<string, Set<string>>();
-      for (const { el, outer } of everyElement(file)) {
-        if (el.hidden === true || outer.some((o) => o.hidden === true) || el.size === undefined) continue;
+      const told = everyElement(namesOnMiddle(file));
+      const carried = everyElement(file);
+      expect(told.length, `${screen}/${name}`).toBe(carried.length);
+      carried.forEach(({ el, outer }, at) => {
+        if (el.hidden === true || outer.some((o) => o.hidden === true) || el.size === undefined) return;
         const word = wordOf(el);
-        if (word === null) continue;
+        if (word === null) return;
+        const place = placeOf(told[at]!.el);
+        if (place !== placeOf(el)) { lifted += 1; liftedOn.add(screen); }
         if (!asked.has(word)) asked.set(word, new Set());
-        asked.get(word)!.add(el.valign !== undefined && PLACES.includes(el.valign) ? el.valign : 'middle');
+        asked.get(word)!.add(place);
         if (el.valign === undefined && (el.lines ?? 1) > 1) many += 1;
-      }
+      });
       for (const item of composed(file)) {
         if (item.kind !== 'text') continue;
         const places = asked.get(item.text);
@@ -50,7 +68,10 @@ describe('a word in its room', () => {
     expect(unnamed).toBeGreaterThan(0);
     // The words the change is about: of more than one line, naming no place.
     expect(many).toBeGreaterThan(0);
-    console.log(`compose-room: ${named} words stand where they name (top, bottom), ${unnamed} in the middle of their room; ${many} elements of more than one line name no place`);
+    // The first pass moves a word on the screens it names and on no other, and on one at least.
+    expect(lifted).toBeGreaterThan(0);
+    expect([...liftedOn].sort()).toEqual([...NAME_SCREENS].sort());
+    console.log(`compose-room: ${named} words stand where they name (top, bottom), ${unnamed} in the middle of their room; ${many} elements of more than one line name no place; ${lifted} words the composer's first pass takes off the foot, on ${[...liftedOn].sort().join(', ')}`);
   }, patience('roomPlace'));
 
   it('in every carried file: a word a pane cuts carries the part of it in sight, inside its own box; some are kept whose middle is out of sight', () => {
