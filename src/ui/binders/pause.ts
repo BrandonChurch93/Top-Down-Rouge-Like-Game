@@ -15,6 +15,7 @@ import { nameOf, words } from '../words';
 import { layClear } from './g2/prompt-clear';
 import { layPromptLines } from './g2/prompt-lines';
 import { layCells, layLines, topIn } from './g2/row-lines';
+import { toldRoom } from './g2/told-room';
 import { STAT_PLATE } from '../strip-words';
 
 export const screens = ['pause', 'leave_prompt', 'end_run_confirm', 'restart_confirm'] as const;
@@ -172,6 +173,10 @@ function bindBuildList(elements: LayoutElement[], state: State, file: LayoutFile
   list.children = [...kids(list).filter((r) => !r.name.startsWith('row ')), ...made];
   for (const k of gone) { composed.delete(k); closeRoom(elements, k); }
   growOwnWords(elements, file, (el) => composed.has(el), composed);
+  // A BOX OF OWN WORDS IS AS HIGH AS THE LINES THE PAGE DRAWS (row O3253; ./g2/told-room.ts, with its PICK; tests/ui/
+  // binders/pause-name-told.test.ts): `growOwnWords` counts the lines a browser makes of the words, the page draws
+  // the breaker's; where the two stand apart (the evolved censer's name on the computer) the row stood a line too high.
+  for (const row of made) for (const k of kids(row)) if (composed.has(k)) toldRoom(row, k, file);
   // The rows one under the other again by their own heights: none lower than its picture between the row's pads.
   top = first.box[ROW_TOP]!;
   for (const row of made) {

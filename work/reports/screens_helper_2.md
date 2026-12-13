@@ -4,6 +4,215 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3466: the Store and the Upgrades under the save's banner, where a panel stands beside the list (written 2:11:09 AM Dec 13, 2026, a clock read)
+
+Row O3466 is mine by the keeper's order of 1:17 AM Dec 13 (kp80), the lead's sb94 (5)(b). Two commits over
+9e3a579740eeed76232768b2e0bebf267b88e732: RED 9a434883d3bdaeb5e536903cc645254b6b6caa67 (one new test file),
+CURE 003de15123a7d57d889c5475a5e8c8df8d0a1a4a (tree dda5afaca337660111349a547215717fe0141cab). Both read by floor
+reader 5 (his line of 2:03:48 AM names 003de151 over its failing test), pushed by S6 at 2:09 AM on his GO and
+K1's word: origin holds 003de15123a7d57d889c5475a5e8c8df8d0a1a4a on agent/screens-2-o3360-pill-line (read back).
+The forms are NOT APPROVED by anyone: a builder's forms from the library's own banner.
+
+### The fault (MEASURED by tests/ui/binders/column-banner.test.ts on the RED tree: 6 failed, 4 passed, exit 1)
+
+- On the computer, the iPad and the sideways phone the Store and the Upgrades hold a panel beside their list, as
+  high as the list. The banner's law (src/ui/save-banner.ts, the scaffold builder's) moves down what begins under
+  the header and lets the list give the room; the panel gives none, so the law left every such file as it was.
+  The banner was laid on 0 of them: a player whose storage refuses, or whose profile another page took, read
+  nothing of it in the shop and at the forge and had neither Retry save nor Export code there.
+
+### The cure (the row's own words: the panel does not move; the banner over the column of the list alone)
+
+- `src/ui/binders/g2/column-banner.ts`: `columnForm`, `underColumnBanner`, `columnBannered`. Where a piece stands
+  beside the list, the banner takes the top of the list's own window, as wide as it; the list begins the banner's
+  height and the shape's space lower and is shorter by as much. Nothing else of the view moves. The law finds the
+  banner laid and leaves the file (its way OWN), still turning it to its changed state.
+- `src/ui/binders/g2/column-banners.json`: 38 forms, MADE, not typed, by `pipeline/compose/column_banner.py`
+  (the library's own banner composed at every width a list of the two screens has in a carried file; `--check`
+  says whether the file is what the maker gives: exit 0, "38 form(s): ... is what is laid", lint PASS of 38).
+  The test holds the table only as to FIT (a list's width with no form is a fault of the walk); that the file IS
+  what the maker gives is STATED by `--check`, held by no test.
+- `src/ui/binders/store.ts` (+6 -2: `STOCK`, the bind wrapped), `src/ui/binders/upgrades.ts` (+5 -1: `LIST`, the
+  bind wrapped), `pipeline/compose/README.md` (+4). No layout file, no carry file, no word, no number of the game.
+- src/data/MANIFEST.json NOT moved. No carry moved, no stored ride moved. No skipIf. Nothing of work/PICKS.md.
+
+### PICKS (4, each marked at its line in src/ui/binders/g2/column-banner.ts; floor reader 5 read the close)
+
+- PICK O3466-1: the banner as wide as a list is the library's own banner composed at that width, not the page's
+  made narrower (l.511 is silent on a banner narrower than the page). STATED by a probe of the stretch before
+  (not held by a test): the page's banner narrowed holds its sentence on 180 of 540 of the Store's files and
+  banners; the library's own at that width is laid on 494. Undo: take `columnBannered` out of the two binders.
+- PICK O3466-2: the column is the list's own window; the frame around it is not moved. Undo: as above.
+- PICK O3466-3: where the list would be left lower than its tallest row the banner is NOT LAID and the view is as
+  with no trouble (the law's own bound). This one goes to the lead by name as NOT DONE (floor reader 5, 1:53 AM).
+- PICK O3466-4: where no piece stands beside the list (the upright phone) this hand lays nothing; the law lays
+  the banner under the header as before.
+
+### Measures (MEASURED, each file alone by vitest with --fsModuleCache=false, lacking ids 0 before each; tree 003de151)
+
+- column-banner 10 passed; store 17; upgrades 15; wallet-room 4 passed and 1 expected fail; wallet-own-line 3;
+  g2-banner-room 15; buy_confirm 15; data-tables 9 (all tests/ui/binders); tests/ui/turned-pieces 53;
+  tests/app: no-dead-control 6, list-boxes 5, road-walk 16, banner-door 48, unread-save-other-tab 11,
+  mount-road-read-only 2. 15 files, 229 passed, 0 failed, 1 expected fail, every exit 0. tsc --noEmit exit 0.
+- NOT RUN: the whole npm test, the build, the page check, the kit's tests (K1's to give).
+- THE TEST'S PRINTED COUNT (its ride of 1:39 AM; printed, not asserted): 732 of a file with a piece beside its
+  list and a trouble; laid on 686 (Store: computer 180, iPad 180, sideways phone 134; Upgrades: computer 48,
+  iPad 72, sideways phone 72); not laid on 46; 280 of a file with no piece beside a list left to the law; 0
+  faults. ASSERTED: no fault, and the 46 by name exactly (a file more or one less is told).
+
+### NOT DONE (by name)
+
+- THE STORE OF THE SIDEWAYS PHONE, 46 of file and trouble where BN asks a banner and none is laid: every moment
+  at the first Text size under the storage's banner (30); under the other tab's at the first size 5; at the third
+  size under the storage's 2 and under the other tab's 9. Cause at the first size: the stock is a grid of cards;
+  the list's window is 221 high, its tallest row 149, and the storage's banner at that width (84) with the space
+  (8) leaves 129. A cure would be a composed form of that window (way 1), not a binder's.
+- THE COMPUTER'S UPGRADES AT THE FIRST TEXT SIZE: no list stands (row O3467, next on my order).
+- THE UPRIGHT PHONE is left to the law with its own refusals (not counted again here).
+- A PROMPT OVER THE STORE OR THE UPGRADES (the buy's question): STATED by my read of the stretch before, held by
+  no test and not cured: the view under the prompt is bound calm while the banner stands at the top of the page.
+
+### What a player sees: the stills (K1's GO of 1:56 AM, run ONCE, alone, 2:03 to 2:07 AM, tree 003de151)
+
+- /tmp/g2r/o3466/stills.sh: exit 0; 24 pictures, 4 windows by 6 shots; 20 under a banner, 17 with the offers in
+  the facts, 0 calm with offers, 0 page faults; lowest free 3,454 MB; 201 seconds.
+- BESIDE THEM, K1's two sentences: the approved pictures are NOT CHECKED on a narrowed tree (172 of 172 files of
+  references/approved not checked out); TWO SWAPS STOOD IN MEMORY for the run (src/app/game.ts troubled,
+  src/app/core.ts openLive, each found at its one place); no file of the clone was turned.
+- The 3 of 20 under a banner with no offers are the three named above (computer Upgrades Text 100; Store
+  sideways phone Text 100 under the storage's; Upgrades upright phone Text 150, the law's refusal).
+- THE SHEET for Brandon's eye: /tmp/g2s/sheet-o3466-cure-2642129B.png (2128 x 1282, 12 of the 24, md5
+  62b876a1fd1b28a322cd52dcde2fc6b8), not committed. Seen on it and not of this row: the iPad's Upgrades shows the
+  plate "ART OWED: forge art" in its panel.
+
+### A stop of my own (named to K1 at 2:02:09 AM; "no harm is done", K1 2:03:23 AM)
+
+- A scratch probe for row O3467 staged the composer over the Store as well as the Upgrades and cached 72 of the
+  Store's pictures: /tmp/g2r stood at 6,889,612 B, over the 5,000,000 B of leave S2. Killed by one TERM (its
+  output lost), named at once. On K1's YES the 72 files went, each by its whole path. Since then by his rule: a
+  read that makes a cache names where the cache goes and how big before it runs. The stills' own cache
+  /tmp/g2r-vite (6,055,938 B) went by its one whole path after its size was said.
+
+## O3253: a row of the Pause's build stood a line too high (written 1:13:30 AM Dec 13, 2026, a clock read)
+
+Row O3253 is mine by the keeper's word of 10:59 PM Dec 12 and bears the first-ten-minutes mark. Three commits over
+49683ce7a8e61d1488caf7be22532194816e8094, local, not at origin when this is written:
+RED aece6de0816cdde084b24a5acb82ed2a2280d9c3 (one new test), CURE c4599180604e212851ede6ff369cadc27454e1b3 (one
+new file of src/ui/binders/g2 and five lines of src/ui/binders/pause.ts), and this record. The chain is NOT over
+48c727d8: it rides as it stands (K1, 12:38 AM).
+
+### The fault and its cause (MEASURED by the test and its probe, 1:04 AM)
+
+- 12 files of the Pause's build, 504 looks (each weapon at its rank cap with its relic, each evolved form, each
+  fusion), 936 rows, 1,584 shown lines of own words (a name, a partner's line). The page's breaker tells the lines
+  of all 1,584. The browser's count (src/ui/own-words.ts `needOf`) and the page's stand apart on ONE:
+  `pause_build_computer.json`, the evolved censer's name `Thurible of Judgement`: the browser 2 lines, the page 1.
+  Its box stood 101 high where one line needs 50.5: the row a line too high.
+- THE CAUSE: the breaker pairs the last two words with a no-break space before it breaks (src/ui/line-break.ts
+  `glue`) and hands the page the line with a plain space again (`plain`). By the faces' table at the name's size the
+  name is 450.67 wide with the plain space and 447.34 paired; its box is 448. `needOf` reads the plain words: two
+  lines. The breaker reads the pair: one. By probes of the stretch before (taken out of the test before its
+  commit and not ridden again): the same name told at box widths 448 and 449 is one line, at 446 and under two
+  (`Thurible` / `of Judgement`); `linesFallen` at 448 gives `Thurible of` / `Judgement`.
+- THE PAGE draws that one line with the plain space, 2.67 wider than its box; the painter makes a line smaller
+  until its room holds it (src/ui/paint.ts l.2989, read): by my sum 448 of 450.67, under one part in a hundred.
+  That is so before and after this cure. NOT cured here and not mine: see "named to others".
+
+### The cure
+
+- `src/ui/binders/g2/told-room.ts` `toldRoom(row, line, file)`: where a shown line's box stands at the browser's
+  count and the breaker tells another count, the box takes the height of the lines the page draws; what begins at
+  its foot or under it in the row moves by the difference; the row's box closes or opens by as much. Nothing moves
+  where the counts are one, where the breaker tells nothing, or where the box does not stand at the browser's count.
+- `src/ui/binders/pause.ts` `bindBuildList`: calls it for every line of own words of every row right after
+  `growOwnWords`, before the rows are laid one under the other and before `rowLines`. `bindPrompt` not touched.
+- No word, no size, no file of a layout, no line of the breaker or of own-words.ts is touched.
+
+### PICK O3253-1 (a working pick, pr247; its mark stands in the head of told-room.ts)
+
+THE BOX FOLLOWS THE LINES THE PAGE DRAWS. The plan names the lines of a row of the build (game-plan/SCREENS-run.md
+l.764) and the glue (game-plan/rulings/LR512.md (6)) and is silent on which count a row's box follows where the
+browser's count and the breaker's stand apart. Reason: a row is as high as its own words, and its words are the
+lines a player sees. It holds whichever way the breaker's owner rules the pair: if the breaker told two lines,
+`toldRoom` moves nothing. TO UNDO: take the call of `toldRoom` out of `bindBuildList`.
+
+### The test, tests/ui/binders/pause-name-told.test.ts (new, mine)
+
+- The bed: every file read, lines read of a look ready, evolved and fused, some told by the breaker.
+- 1. the box of every line is as high as the lines the page draws. RED at aece6de0 by this alone (1 of 1,584).
+- 2. no line the page draws is wider than its box AS THE BREAKER MEASURED IT (the last line by the lesser of its
+  plain and its paired measure, every other line by its plain one). Green at the red and at the cure: a guard.
+- SAID PLAINLY: my first draft of clause 2, never committed, asked the plain measure and was red on the same line
+  by 2.67. I shaped it to the breaker's measure BEFORE the red's commit, because that 2.67 is not cured by a
+  binder and the painter holds the line in its room. The plain figure is not dropped: the bed logs every line whose
+  plain measure passes its box (1 of 1,584, this one, by 2.67).
+
+### MEASURED (each file alone, --fsModuleCache=false, niced; lacking ids 0 read before the red's ride and before the first two of the cure's; nothing beside a ride)
+
+| tree | file | result |
+|---|---|---|
+| aece6de0 (red) | tests/ui/binders/pause-name-told.test.ts | exit 1: 1 failed (clause 1), 2 passed |
+| aece6de0 (red) | tsc --noEmit, alone | exit 0, 0 lines |
+| c4599180 (cure) | tests/ui/binders/pause-name-told.test.ts | 3 passed of 3; the name's box 50.5 high |
+| c4599180 | tests/ui/binders/pause.test.ts | 5 of 5 |
+| c4599180 | tests/ui/binders/pause-row-lines.test.ts | 4 of 4 |
+| c4599180 | tests/ui/binders/pause-final-form-rows.test.ts (E's, read only) | 5 of 5; its log: 0 of 288 rows NOT JUDGED |
+| c4599180 | tests/ui/binders/pause-fused-row.test.ts | 5 of 5 |
+| c4599180 | tests/ui/binders/pause-lines-beds.test.ts | 4 of 4 |
+| c4599180 | tests/ui/binders/row-lines-one-line.test.ts | 1 of 1 |
+| c4599180 | tests/ui/binders/pause-stalled.test.ts | 3 of 3 |
+| c4599180 | tests/ui/binders/pause-stat-lines.test.ts | 3 of 3 |
+| c4599180 | tests/ui/binders/pause-chest-luck-row.test.ts | 4 of 4 |
+| c4599180 | tests/app/pause-final-form-name.test.ts | 17 of 17 |
+| c4599180 | tsc --noEmit, alone | exit 0, 0 lines |
+
+On the cure: 11 files, 54 passed, 0 failed, 0 skipped. What E's test logged of NOT JUDGED rows before the cure was
+not ridden on this chain: NOT RUN.
+
+### NOT RUN, NOT DONE
+
+- The whole `npm test`, the build, the page check, the six gates, the kit's tests: NOT RUN (no carry and no
+  layout moved; MANIFEST not moved; whether a stored ride moves is K1's to measure on the cut).
+- The other files of tests/ that name the Pause's binder or its build and were not ridden on the cure: tests/app/core, flow, inputs, kept-prompt,
+  legend-pair-shut, phone-back-word, sound-signals, turn-keeps-hand-focus; tests/ui/binders/g2-banner-room,
+  g2-legend-under-prompt, g2-pointed-rule, g2-prompt-lines, gold-words-bound, prompt-and-head-in-box,
+  prompt-over-head; tests/ui/save-banner; tests/doorways/picture-memory; tests/packs/wired-door;
+  tests/tools/gate2. tests/ui/ride-list.test.ts and words-made.test.ts: NOT RUN (K1's rule).
+- NO SHEET: a stills run needs a new line of K1 and none was asked for one row of one file. WHAT A PLAYER SEES, in
+  words: on the computer at the first Text size, with the Censer evolved, the build's row `Thurible of Judgement`
+  was a line (50.5 units) taller than a row whose name takes one line, its words in the middle of that height; it
+  is now as high as its words. The name stands on one line, as before.
+
+### Named to others
+
+- TO G3 (line-break.ts is his): the pair changes the count of lines here (two by the plain words, one paired),
+  where LR512 (6) says of the glue "the word before comes down with it, and the line count never changes"; and the
+  page draws the paired line with a plain space, 2.67 over its room. His to judge; no file of his touched.
+- TO THE LEAD, his question of g2s196 (3) (the iPad at Text 150, the fourth column of lands cut and a bar under):
+  IT IS THE FILE'S, NOT THE BANNER'S. MEASURED by reading: all six `*_ipad_t150.json` of src/ui/layouts/world_map
+  say the lands' window is 976 wide and travels sideways over 1,078 (`content_w`; the painted map 1,126 in 1,024);
+  the six at Text 125 and the six at Text 100 name no `content_w`. My head moves no file of that folder since
+  02dfdff035c829feb1a1b9021385ca3a125d15e6 (diff by name: 0 paths), and map-banner.ts writes `content_h` alone,
+  never `content_w`. Whether 48c727d8 holds the same files is UNKNOWN (not in my store). No still shows it without
+  a banner: my calm stills are at Text 100 only. And by the weakness said under the stills below, panels 10 and 11
+  stand where the shot before left the list, not at rest.
+
+### The scratch, by K1's line of 12:57:17 AM (S10)
+
+Removed, each by its whole path: the three listings, the dev server's cache folder, the id lists and their
+answers, the twin of the sheet. /tmp/o3331: 224,588,733 B before, 173,315,494 B after; free 3,404 MB before, 3,453
+MB after. The two older folders, read: `/tmp/o3331/try` holds 480 files of victory layouts, 15,624,311 B, written
+7:19 to 7:22 AM Dec 12 (422 the same as my tree's, 58 other, none absent from it); `/tmp/o3331/probe` holds 84
+files `victory_first_clear_won_<n>_...`, 2,846,240 B, written 5:20 to 5:21 AM Dec 12, none of them in my tree.
+Both are makes of a probe of an older row, no record of a ride or a still. They stay until K1's line.
+
+### One thing of the machine, said at once
+
+After the call that made the cure's commit the harness wrote that it "stopped background processes this command
+left running". Read right after: no git, node or vitest process alive, no lock in .git, no hook, status 0 lines,
+`git write-tree` = `HEAD^{tree}` (108fc114570e59d01d9b86a8364feb5a338144a3), `git fsck --connectivity-only HEAD`
+exit 0 (dangling objects only: 116 blobs, 19 commits, 130 trees). What the process was is UNKNOWN.
+
 ## O3465, AFTER THE DEPUTY'S READ: the third turned place turned back, three controls, the stills (written 12:46:59 AM Dec 13, 2026, a clock read)
 
 Floor reader 5 read the close of the three commits below at 12:32:56 AM and did not pass it on two things: the cure
