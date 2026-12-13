@@ -5,6 +5,7 @@
 // word that shares its plate with a picture stands in the middle of the room the picture leaves"). The page's own check
 // is the command tests/ui/words-middle-page-check.mjs; its table of looks is held here to the carried layouts.
 // Every number below is the test's own (a made look's boxes and rows), none of the game's; the words are no words of the game.
+import './fit/limit-files';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CUT_SAID, MET, MET_SAID, OFF, judge, metWhere, pickBetween, sharedWords, toldFace } from './words-middle.mjs';

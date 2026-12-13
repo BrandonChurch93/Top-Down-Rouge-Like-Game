@@ -2,6 +2,38 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 13, 2026, 6:19 AM MT (clock read): THE SWEEP OF THE TEETH, THIRD PIECE: THE GUARD OF MY TESTS' TIME LIMITS READ 99 OF MY 111 TEST FILES; IT READS ALL 111 NOW AND ONE FILE TOOK THE LEAST BY NO IMPORT. BEFORE IT, THE TWO PICK MARKS AT THEIR LINES. TESTS ALONE.
+
+WHAT STOOD: 8a5e4080c10285d91895423cc4d0849094094eac (the entry below), PASSED by floor reader 5 at 6:12:28 AM, pushed forward onto `agent/screens-3-over-main9-keep` on K1's yes (9e54037a -> 8a5e4080, 6:12:55 to 6:12:58 AM, exit 0; K1's own read back at 6:14:40 AM). Floor reader 5's word of 6:11:41 AM: the PICK marks of J106 and J107 are owed AT THE LINES they govern (the lead's pr250), comments alone; until then they are no working picks.
+
+THREE COMMITS over 8a5e4080, tests alone, files of mine alone:
+- 0cce2e4f5132f146cf5e624ca6809649857a0d70, THE TWO MARKS, comments alone: `tests/ui/binders/codex_armoury.test.ts` (4 lines in, 0 out; PICK J106 over the lines that hold every file judged) and `tests/ui/seat-moments.test.ts` (4 lines in, 0 out; PICK J107 in clause (iii) over the call of `layingOf`). Each mark opens with the word PICK, names the silent line or the ruling, and says how to undo it. MEASURED on its tree, each alone, niced, --fsModuleCache=false: codex_armoury with the word that fails a test without an assertion, 6:13:23 to 6:13:38 AM, exit 0, 38 passed (38); seat-moments with the word, 6:13:42 to 6:15:06 AM, exit 0, 10 passed (10); `tsc --noEmit` 6:15:13 to 6:15:28 AM, exit 0; `tests/ui/limits3.test.ts` 6:15:32 to 6:15:34 AM, exit 0, 12 passed (12); `tests/ui/limits.test.ts` (the apps builder's) 6:15:38 to 6:15:39 AM, exit 0, 5 passed (5).
+- d56a48154bbb79792e8bd2018e0e672b01bb68c2, RED FIRST, red by intent in its subject: `tests/ui/limits3.test.ts` alone (36 lines in, 4 out).
+- THIS COMMIT, the cure: `tests/ui/words-middle.test.ts` (1 line in, 0 out) and this entry.
+
+WHAT THE SWEEP FOUND (named as a note in the entry of 5:23 AM below, cured here): my guard of the lead's rule (1) made its list of my test files from two kinds, the files that stand on my helpers and a few by name. READ by a script: it held 99 of my 111. NOT HELD: `tests/ui/seat.test.ts`, `seat-grown-plate`, `seat-moments`, `seat-scrolled`, `seated-caps`, `words-middle`, `words-middle-others-ink`, `words-middle-spill`, and the four test files of `tests/ui/kit-register`. Eleven of the twelve took the least by their first import all the same; the guard did not hold them to it. ONE DID NOT: `tests/ui/words-middle.test.ts` names a limit behind each of its 143 tests (READ: 143 closings carry the name) and took the least by no import, so a test added to it without the name would have stood on vitest's own.
+
+WHAT THE THREE HOLD:
+- The guard's list by name takes the seat's tests and the tests of a word's middle; every test file of the folder `tests/ui/kit-register` is on it (`src/ui/kit-register.ts` is mine by the lead's ruling).
+- TWO NEW TESTS in the guard, each with its tooth: (a) the list holds files of each kind, every test file of the kit register's folder and the guard itself, and prints its count: "limits3: the guard reads 111 test files of G3: binders 42, kit-register 4, paint 43, seat 5, words-middle 3"; (b) made names through the same reader: a test file of the seat, of the seated capitals, of a word's middle and of the painter is mine; a file that is no test, or another's by its name, is not.
+- `tests/ui/words-middle.test.ts` takes `./fit/limit-files` as its first import (the apps builder's module; no line of it moves).
+
+RED FIRST, MEASURED on the tree of d56a4815, alone, 6:16:30 to 6:16:32 AM: exit 1, 1 failed | 13 passed (14); the red: "is taken by the first import of every test file of G3": expected [ 'words-middle.test.ts' ] to deeply equal [].
+
+MEASURED ON THE TREE OF THIS COMMIT bar this record, each its own call, alone, niced, --fsModuleCache=false, nothing beside it, free 3,775 MB:
+- `tests/ui/limits3.test.ts` with the word, 6:17:49 to 6:17:51 AM: exit 0, 14 passed (14).
+- `tests/ui/words-middle.test.ts` with the word, 6:17:55 to 6:17:57 AM: exit 0, 143 passed (143).
+- `tests/ui/limits.test.ts` (the apps builder's), 6:18:02 to 6:18:04 AM: exit 0, 5 passed (5); its own line moves by the one file: "by import: 274 read files, 429 ride the loop; with no import: 189" (on 8a5e4080's files with the marks: 273, 429, 190), 892 test files both times.
+- `tsc --noEmit`, 6:18:11 to 6:18:27 AM: exit 0.
+- `node tools/skips.mjs --check`, 6:19:11 AM: PASS.
+- A READ, no ride: the guard's own two patterns, taken from its text by a script of mine, over the folders give 111 files, and they are file for file the 111 the second piece rode (none in one list alone).
+WHAT THE RIDES PROVE: every one of the 111 test files of mine takes a limit of the lead's rule (1) by its first import, and the guard holds them to it. WHAT THEY DO NOT: the list by name is a pattern; a new test file of mine under a name the pattern does not know, in `tests/ui` itself and standing on none of my helpers, would not be on it. The first new test holds the kinds that are there today, not a kind to come.
+
+NO PICK in these three beyond the two marks (J106, J107, laid in the entry below; marked at their lines now). The next free number is J108.
+NOT RUN: tests/ui and tests/app whole, the build, the page check (a kept head; tests alone; K1's line needed for each). NOT MOVED: MANIFEST.json, the stored rides, src/ui/layouts, any file of the game, any file of another owner. The known reds of this head are those of the join under it, unchanged (57: the stored kind 19, the caps 38), and the page's FAILs as before; this head rides in no round and no join by itself (the lead's lb240n).
+
+ROWS: none of the keeper's list moves; the sweep is no row (the lead's idle55). OPEN OF MINE as in the entry below.
+
 ## Dec 13, 2026, 6:06 AM MT (clock read): THE SWEEP OF THE TEETH, SECOND PIECE: EVERY TEST OF MY 111 TEST FILES RIDDEN WITH THE WORD THAT FAILS A TEST WITHOUT AN ASSERTION; ONE FOUND AND SET, ONE FOUND BY READING AND SET. TESTS ALONE.
 
 WHAT STOOD: 9e54037affd6080ab3655a7222ecaa756e1521c9 (the entry below), PASSED by floor reader 5 at 5:28:54 AM, pushed forward onto `agent/screens-3-over-main9-keep` on K1's yes (11cb9a74 -> 9e54037a, 5:29:04 to 5:29:07 AM, exit 0, no force), read back; main 48c727d8190b75617725200e34f229c76987478a and `agent/screens-3-over-main9` c1ff7840 unmoved.
