@@ -2264,8 +2264,14 @@ export class SceneModel {
         seen.dx = it.x - px;
         seen.dy = it.y - py;
       } else if (!again) {
-        seen.dx = 0;
-        seen.dy = 0;
+        // A NEWBORN STONE COMES FROM THE KNIGHT'S PLACE (row O2876; the effects' painter's ask of Dec 13, 2026,
+        // 4:45 AM MT; the weapons' builder's word of 4:42 AM MT: on the tick the wind-up ends the stone is made
+        // at the knight's place and flies its first step in that same tick): its move since the tick before is
+        // its way from the knight's place, so its pictures of that tick run from him to it (newbornFromKnight).
+        // Every other shape seen for the first time stands, as before.
+        const born = newbornFromKnight(sh, it, state.rider.pos, now);
+        seen.dx = born ? it.x - state.rider.pos.x : 0;
+        seen.dy = born ? it.y - state.rider.pos.y : 0;
       }
       seen.tick = now;
     }
@@ -5909,7 +5915,8 @@ export class SceneModel {
         // A CIRCLE IN FLIGHT SAYS ITS LAST STEP (the effects' painter's ask of Dec 6, 2026, 2:47 AM MT, (B):
         // "`angle` = atan2(dy, dx) and `size2` = the step's length in L (0 = not told)"): the move the scene
         // saw from the tick before to this one, whole, the same at every picture between the two ticks. Not
-        // told (0 and 0) on its first tick, where it stood, and on a circle the rules give no `flight`.
+        // told (0 and 0) on the first tick the scene sees it, where it stood (a newborn stone's first step is
+        // told: newbornFromKnight, O2876), and on a circle the rules give no `flight`.
         if (sh.flight === true && it.shape === 'circle' && (seen.dx !== 0 || seen.dy !== 0)) {
           it.angle = Math.atan2(seen.dy, seen.dx);
           it.size2 = Math.hypot(seen.dx, seen.dy);
@@ -7274,6 +7281,30 @@ function winds(e: Enemy, now: number): number {
  * what it is. To undo: another value below 0 here; tests/scenes/level/rune-stones.test.ts asks for below 0 alone.
  */
 const ARC_NOT_TOLD = -1;
+
+/**
+ * How far a newborn stone's `sinceTurn` may lie from its way from the knight's place and still be read as
+ * that way, in L (newbornFromKnight). No number of the game: the slack of two sums of the machine.
+ * PICK (no line of the plan names it): a millionth of L, far under a pixel at any view. To undo: this number.
+ */
+const NEWBORN_WAY_SLACK_L = 1e-6;
+/**
+ * Whether a shape the scene sees for the first time is a Rune Stone BORN ON THIS TICK ONE STEP FROM THE
+ * KNIGHT: it flies, its `from` is this tick, and the rules' own word of how far it has flown (`sinceTurn`) is
+ * its way from the knight's place (src/sim/contract/types.ts, WeaponShape.from and sinceTurn; the stone is
+ * made so, src/sim/weapons/rune_stones.ts). `it` is the shape's item as shapeInto laid it.
+ * PICK (no line of the plan says where a newborn shape was the tick before; the contract's `sinceTurn` on the
+ * tick of the release is the first step, measured from the place it was released): the scene reads the place
+ * of the release as the knight's place for the Rune Stones alone, the one weapon whose builder has said so,
+ * and ONLY where that word and the way from him agree, so it makes up no move the rules do not say; a stone
+ * that says no `sinceTurn`, one seen later than its `from`, one made elsewhere and every other weapon's shape
+ * stand as before. To undo: return false here.
+ */
+function newbornFromKnight(sh: WeaponShape, it: DrawItem, knight: { x: number; y: number }, now: number): boolean {
+  if (sh.weapon !== RUNE_STONES_LOOK || sh.flight !== true || sh.from !== now) return false;
+  if (sh.sinceTurn === undefined) return false;
+  return Math.abs(Math.hypot(it.x - knight.x, it.y - knight.y) - sh.sinceTurn) <= NEWBORN_WAY_SLACK_L;
+}
 
 /**
  * A weapon's shape of the rules laid into an item, as the rules hold it at their tick (src/contracts/world.ts,
