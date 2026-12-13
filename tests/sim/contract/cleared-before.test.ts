@@ -75,7 +75,8 @@ describe('BossFight.clearedBefore: the field of the fight was cleared before thi
     const yes = 'yes';
     for (const said of [false, null, undefined, yes, ONE, {}]) {
       const fight = fightOf(f);
-      fight.clearedBefore = said;
+      // Written past the key's type: what the guard is for.
+      (fight as { clearedBefore?: unknown }).clearedBefore = said;
       const faults = clearedBeforeStrays(fight);
       expect([String(said), faults.length]).toEqual([String(said), ONE]);
       expect(faults[0]).toContain('clearedBefore');
