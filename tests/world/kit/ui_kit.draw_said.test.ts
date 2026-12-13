@@ -45,7 +45,6 @@ const OWN_SPAWN = ['spawn(process.execPath,', '[TOOL'].join(' ');
 const WAITING = [
   'ui_kit.lot_O1615.test.ts',
   'ui_kit.lot_O1794.test.ts',
-  'ui_kit.lot_O1921.test.ts',
   'ui_kit.page_strips.test.ts',
   'ui_kit.stills_alone.test.ts',
 ];
@@ -56,6 +55,7 @@ const WAITING = [
  */
 const TURNED: { file: string; opens: string; waits: number }[] = [
   { file: 'ui_kit.lot_O1922.test.ts', opens: 'describe(\'row O1922:', waits: 0 }, // KIT 197
+  { file: 'ui_kit.lot_O1921.test.ts', opens: 'describe(\'row O1921:', waits: 1 }, // KIT 198: the row that holds the rule waits where OPEN is true
 ];
 
 type Row = { status: string; title: string; failureMessages: string[] };
