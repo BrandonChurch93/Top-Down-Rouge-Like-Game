@@ -1,5 +1,48 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 12, 9:41 PM MT: picks 1671 to 1688, rows O3487 to O3493 set aside, the lead's kp108 to kp111, cm250 to cm252, pb115, fb95, pr231, idle7, idle8
+
+Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; no file of the game was touched. The list stands at rev 315 (c6dc048fec08035b155872c0c6b71f6552a8c034 on agent/phase2-map, MEASURED earlier); rev 316 waits for the landing by the lead's kp87.
+
+MEASURED by me in this stretch:
+- Under the flag in dk-map, `git ls-tree 02dfdff035c829feb1a1b9021385ca3a125d15e6 kit/addenda/` exit 0: addendum 053 is blob c8539a920bc76bd1d510af34cafa04a9ce281ff8 and addendum 037 is blob 59417093582e255ad145eead36b1aa2fa0804ff6. My own copy of 037 reckons to that same blob id by script. The blob of 053 is not in my store (cat-file exit 128, a failed check); nothing was fetched. The sample mapper sent the file to floor reader 7, who reckoned the same id on its bytes (his measure).
+- Free disk 11,516 MB at 9:33 PM (df -m).
+
+PICKS, each with its reason and its line of the rules:
+- PICK 1671 (kp80), floor reader 4: LOT APJ (the probe's draft v4), APK (the four rows the lead left me to place), APL (where a mail says a window was laid as a computer). All three came in.
+- PICK 1672 (kp80), floor reader 7: APM, APN, APO. PICK 1673, floor reader 8: APP, APQ, APR (APP and APQ in). PICK 1677, the sample mapper: APS, APT, APU (APS in).
+- PICK 1674 and 1679 (kp80, pm288), the boss builder: his own rows, all built under one head 6464c0deb72665817e3a2b6443a4ad3652241942; then O3190, O1829, O2911 lent as cure lots, on the apps builder's yes of 9:30 PM.
+- PICK 1675 (kt110 (4)), the scaffold builder: O3483, the finer hold. PICK 1676 (kp108 (5)), the capture builder: O3484, the tools' fault. PICK 1678, the knight's painter: the clause for O369 and his lines on O1723 and O1653 (4).
+- PICK 1680 (kp103 with kp106's clause): the four placed on floor reader 4's LOT APK. O1786 keeps the mark (the Level up hand). O1788 loses it (menus and the Codex behind doors). O2491 keeps it (a tag of a Level up card; whether a first ride meets one is UNKNOWN, and a mark is not lifted on an UNKNOWN). O1401 keeps it for the four icons of the Pause alone.
+- PICK 1681 (pm268 (1)(a), kp71): O2942 closes at rev 316 on floor reader 1's run line of 8:08:23 PM on 02dfdff0 (tests/app/unscathed-block.test.ts, 2 passed); the third ride the scaffold builder asked is not owed.
+- PICK 1682 (read the ledger of the round first): the three things beside of the lead's cm250 get no new row. The Hound's chain_clatter is O3344; the Fox's two entry sounds are a named part of O3332; the Courtier's wilt is B294 of O3318.
+- PICK 1683 (kp103): O3480 takes no mark, written BY THE DATA, NOT RIDDEN: by the sample mapper's LOT APS no foe of Level 1 of Land 1 holds a card of a shot's form; a shot first meets a weapon's over shape on Level 2.
+- PICK 1684 (pr231 (1)): row O3487 set aside, the lords builder's, no mark.
+- PICK 1685 (kp80, kp110 (2)), floor reader 4: LOT APV (the one list of rows and findings resting on today's rides of the probe under an iPad's or a phone's name), APW (the openers against the open rows), APX (the 19 rows of floor reader 8's APP part 4).
+- PICK 1686 (kp80), the giants painter: O3442, O3327, O2607.
+- PICK 1687 (cm252 (2)): rows O3488 to O3493 set aside and dealt: numbers and lines to the data builder; senders to the boss builder (the Eye-Wheel's B415 and the three of cm251) and the roles builder (the rest), each to correct my placing by whose file holds the body.
+- PICK 1688: on floor reader 1's stop before the count of O2152 (his tree lacks 427 files the tool reads): the count by names alone now, said as by names; the tool's own line on a seat K1 names. A fetch is K1's alone.
+
+ROWS SET ASIDE (in /tmp/o/reserved316.txt, for rev 316):
+- O3487: a lord's fight taken up from a save; the bosses' door not called, the Runner's budget, an escaping Runner and a Revive decision carried by nothing a player sees. The lords builder's, on abb4b42e1480b0146ee961e9d5254fc7b32a719e, a head that is not main. He answers: no lord's fight can hold a Runner; the Revive decision is carried by the loop by his reading, and no test of his asks it.
+- O3488: the five ringLocked lines of B436 (the entry family of Land 4) are keyed by the members' whole words, so five bodies of Land 4 reach no entry line, on main too (the sound owner's read by script). The sound owner's failing test first, the data builder's cure.
+- O3489 (twelve sounds on an entry key with no number, line or sender), O3490 (four with a number alone), O3491 (two without a sender), O3492 (two without a number, a ride first), O3493 (five names with no row in cues.tsv; a reader reads the plan).
+
+THE LEAD'S RULINGS OF THE STRETCH:
+- kp108: the driven address laid each window's own family at scale 1; the live rides of hand3 laid ipad at 2, upright_phone at 2 and the sideways phone as ipad at 1.535, with touch. kp104 stands for the N rides; none is struck or closed on them. O3448 stays no fault with a new cause line.
+- kp109: O3228 closes at rev 316 on tests/app/hand-chain-counter.test.ts as floor reader 9 states it. O1842 a look row. O3097: nothing built until O3481's measure. O3226 reworded on one condition.
+- kp110: floor reader 1 MEASURED that the probe's own context lays the computer in all four windows. Every figure of the probe's rides of today under an iPad's or a phone's name is the computer's lay; the iPad and phone halves resting on them are NOT MEASURED. The cure is the probe half of O3484.
+- kp111: O3226 as reworded (on demand, the rules' word, never the helper line; a finger at rest on a dim tool gets the tooltip part). The let-go line of Hold stands at rest in the tooltip part, the one exception, named in O3276. O3464: the rest's clink a moment of its own; no number for softer now; the row stays open on Brandon's one list.
+- cm250 withdrawn by cm251: by game-plan/SOUND.md l.150 the Quarrelmaster, the Reliquary Hart and the Arbiter of Rays play no shared entry sound; each plays its prop's sound at its entry key. The boss builder's, a failing test first.
+- pb115: the data builder's caps head 013697aa455e111152233a156f4ebbe456ba0eaa holds tests/ui/turned-pieces.test.ts red by 204 at its own head (COUNTED by him, NOT RIDDEN). Tonight the cure lies in the join of the rehearsal; at the true renewal one commit over the caps head.
+- fb95: the floors builder's lord ring head 02c94140128d3b833343a898306a2a6e3e0490e5 taken as a finished piece for the round after the ninth; O1735 and O1736 working looks, the right side anew first.
+
+CLOSES LAID FOR REV 316 in this stretch: O1576 (the prober's compare of 9:32:45 PM: eed5ce5f1be28f8ac094d4b3d5bef9279bf0ab7d, 611be8924230e085d768015ad5a2e9523d804ccd, 8bf8363cd92d8cf3b37c2a15b0665262de52cfb6 each under 02dfdff0, MEASURED by him), O2942, O3228.
+
+HANDED IN by other seats, as they state it: the apps builder's O3186 cure 985e4fac92dcd0580781850f50bb53d4c4e51255; the scene builder's O3480 252b519148dc7b574277434c875989c0b88ab63f; the giants painter's O3439 4a22c54c3ab30a95f85021ca6de67e0bb28d97e2; the sheets builder's 24 Bestiary pictures a78f74618e50bb14af720d76baf60f0694b59cff. Floor reader 1's rides on 02dfdff0: O3006 6 passed, O3148 28 passed, O3163 2 and 5 passed, O3078's sound-door 15 passed (his measures; O3078 stays open by the lead's ruling).
+
+NOT DONE: rev 316 itself; the one list of kp110 (2) (with floor reader 4); the reading of the five names of O3493; the apps builder's unsettled point on the Floating stick (rows O1874, O1929 against kp105 (2)), not yet put to the lead.
+
 ## Dec 12, 9:23 PM MT: picks 1669 and 1670, rows O3479 to O3486 set aside, the lead's kp103 to kp107, sm101, sm102, scene227, cap99, pr230, kt110, the room round
 
 Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; no file of the game was touched. The list stands at rev 315 (c6dc048fec08035b155872c0c6b71f6552a8c034 on agent/phase2-map, MEASURED earlier); rev 316 waits for the landing by the lead's kp87.
