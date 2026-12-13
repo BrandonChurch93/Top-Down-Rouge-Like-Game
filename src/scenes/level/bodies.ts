@@ -319,6 +319,10 @@ interface Memo {
   thawY: number;
   /** The first tick of the hold that stands (the rules' Enemy.stunUntil past the tick: a stun, a Freeze), as the scene saw it; undefined while nothing holds it. */
   heldSince: number | undefined;
+  /** The ticks it has stood held since it came on screen (Enemy.onScreenTick, kept in `heldFrom`), as the scene saw them (row O3617; pr293). */
+  heldTicks: number;
+  /** The Enemy.onScreenTick that count is of; -1 before the first. */
+  heldFrom: number;
   /** Whether its owner said it aloft (Enemy.pose, 'air') at the tick it was last seen alive. */
   air: boolean;
   /** Whether it stood open at the tick it was last seen alive: its fight open on it (State.boss: `open`, and the fight's own body, `enemyId`) and its living item's word of state the opening's (STATE_OPENING). Kept for its death alone. */
@@ -626,7 +630,7 @@ export class BodyMoments {
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, didIn: undefined, didSince: undefined, didUntil: undefined, didCard: undefined, pose: undefined, poseSince: tick, card: '', aim: 0, went: undefined, stand: undefined, holder: undefined };
+      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, heldTicks: 0, heldFrom: -1, air: false, open: false, didIn: undefined, didSince: undefined, didUntil: undefined, didCard: undefined, pose: undefined, poseSince: tick, card: '', aim: 0, went: undefined, stand: undefined, holder: undefined };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
@@ -732,7 +736,7 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, didIn: undefined, didSince: undefined, didUntil: undefined, didCard: undefined, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, went: undefined, stand: undefined, holder: undefined };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, heldTicks: 0, heldFrom: -1, air: false, open: false, didIn: undefined, didSince: undefined, didUntil: undefined, didCard: undefined, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, went: undefined, stand: undefined, holder: undefined };
         this.memo.set(e.id, m);
       }
       m.seen = now;
@@ -801,6 +805,18 @@ export class BodyMoments {
       // The same of every hold of the rules, a stun's as a Freeze's (the health mark's eased lift, model.ts).
       if (e.stunUntil <= now) m.heldSince = undefined;
       else if (m.heldSince === undefined) m.heldSince = now;
+      // A HELD TICK COUNTED (row O3617; the lead's ruling pr293 of Dec 13, 2026, 5:23 AM MT, (2): "a count of
+      // the ticks the body has stood held since its since ... raised by the scene for each held tick"): held
+      // as the line above reads it.
+      // PICK (pr293 (2) reads "never lowered while the body lives" and leaves the form to the giants' painter
+      // and the scene builder to settle otherwise; the rules give a living body a new `since`: an elite
+      // brought back, src/sim/enemies/index.ts, a burrower come up, src/sim/enemies/burrower.ts): the count
+      // is of the `since` that stands and begins anew at 0 with a new one. To undo: the line of `heldFrom`.
+      if (m.heldFrom !== e.onScreenTick) { m.heldFrom = e.onScreenTick; m.heldTicks = 0; }
+      // PICK (pr293 (2) is silent on a body held before it has a `since`, and on the tick of `since` itself):
+      // only a tick after the tick of `since` is counted, so that a reader's now less `since` less the
+      // count never falls under 0. To undo: the two tests of onScreenTick out of the line below.
+      if (e.stunUntil > now && e.onScreenTick >= 0 && now > e.onScreenTick) m.heldTicks += 1;
       if (m.facing === 0) {
         m.facing = facingAtFirst(e, rider.x);
         // The first look is no turn: the body may turn on its next tick.
@@ -906,6 +922,11 @@ export class BodyMoments {
    */
   heldSinceOf(id: number): number | undefined {
     return this.memo.get(id)?.heldSince;
+  }
+
+  /** The ticks a living body has stood held since it came on screen, as the scene saw them; 0 where it saw none (row O3617). */
+  heldTicksOf(id: number): number {
+    return this.memo.get(id)?.heldTicks ?? 0;
   }
 
   /**

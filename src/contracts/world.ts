@@ -1157,6 +1157,26 @@ export interface WorldItem {
   readonly heldSince?: number | undefined;
   readonly heldUntil?: number | undefined;
   /**
+   * kind enemy, a living body: the ticks it has stood held since its `since` (row O3617 of work/OWED.md; the
+   * giants' painter's ask; the lead's ruling pr293 of Dec 13, 2026, 5:23 AM MT, the file lent by name for
+   * this one word). A held tick is a tick the scene was ticked with, after the tick of `since`, on which the
+   * rules hold the body (Enemy.stunUntil past the tick, as `heldSince` reads it). Raised by one on each such
+   * tick; `since` itself never moves for a hold. On the item listed for a held tick the count already holds
+   * that tick, and it is the same number in every picture of that tick (the giants' painter's word of Dec
+   * 13, 2026, 6:10 AM MT). Absent is 0. A reader of an arrival takes it off `sink.now`
+   * less `since`: the arrival stands still through a hold and goes on after it, and what is left is never
+   * under 0. Written by the scene from what the rules show; no rule reads it.
+   * SETTLED OTHERWISE than pr293 (2) reads it ("never lowered while the body lives"), as that ruling leaves
+   * to the giants' painter and the scene builder: the count is of THIS `since`. Where the rules give a
+   * living body a new one (an elite brought back, src/sim/enemies/index.ts; a burrower come up,
+   * src/sim/enemies/burrower.ts) the count begins anew at 0, else the new arrival would be read late.
+   * While the same `since` stands it is never lowered.
+   * Absent also: a body with no `since`, a dead body, an item of a scene that was not ticked with the
+   * state, and every other item.
+   * To undo: this word, its carry in src/scenes/level/kinds.ts and model.ts, and the count in bodies.ts.
+   */
+  readonly heldTicks?: number | undefined;
+  /**
    * The fox's dust trail (the lead's row of Dec 6, 2026, 1:14 PM MT, the file lent by name for this
    * second word; the marks painter's sentence and his yes on the shape, 1:19 PM MT). On an item of the
    * row `warning` with the look `trail` alone: the places the Runner will stand on, in L of the world,
