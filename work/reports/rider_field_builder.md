@@ -1,3 +1,41 @@
+## Dec 12, 2026, 10:01 PM MT: ROW O3361, FIRST HALF, PUSHED AND HANDED IN (rf127); A STAGE TEST OF THE SAME LINE, TESTS ALONE (MY PICK BY RULE 24 (6)); THE KEEPER'S NEXT THREE (HIS LOT 1715); MANIFEST NOT MOVED
+
+THE PUSH: agent/rider-rise-pool = b87540f592308caf0d7a564c2271c2e959fda929 at origin, a new name, on floor
+reader 9's PASSED and GO of 9:57:41 PM: ls-remote before 0 lines, push exit 0, read back equal, 9:58:21 PM,
+10,416 MB free. Handed to the lead as rf127 and to the keeper at 9:59 PM.
+
+THE STAGE TEST, d00212feda5a18f8cea704a9b60ef3705583ca0c: tests/sim/rider/rise-pool-stage.test.ts alone, a new
+file (149 lines), no code. MY PICK, with its reason: the ride of the row holds the cure for the Lingering Bile
+alone, on 40 long rides; the cure's line reads a WORD of a mark, and a word a later round lays (a pointed word
+of 'patch', or a new family) would be met by no ride. The stage test asks every word of the contract's list,
+in two seconds. To undo: take the file out; nothing reads it.
+Five clauses, one a test, each for each source of a rise: (1) a live hazard that lands once, under every word
+of HAZARD_MARK_KINDS, lies on exactly where the word is lingering ground ('patch', 'patch.cross' by name) and
+is cleared under every other; (2) one with no mark, a shot in flight, is cleared; (3) one in its tell is
+cleared, a pool that lands once and one that stays; (4) a pool that stays lies on as before; (5) the kept pool
+lands nothing on any tick of the safety and is not spent by it, lands its one hit on the first tick past it
+and hurts no more.
+MEASURED, each alone, nothing beside it, the flag set, --fsModuleCache=false:
+- the file: 9:58:59 to 9:59:03 PM, 9:59:39 to 9:59:41 PM, and as committed 10:01:01 to 10:01:03 PM: exit 0, 10
+  passed each time.
+- CONTROL A (the rise's line as before the cure, working tree alone), 9:59:14 to 9:59:17 PM: exit 1, 4 failed
+  6 passed: clauses (1) and (5), both sources.
+- CONTROL B (a rise that spares a tell and a shot without a mark and spends a staying pool), 9:59:23 to
+  9:59:26 PM: exit 1, 6 failed 4 passed: clauses (2), (3), (4), both sources. Each clause seen red once.
+  src/sim/rider/index.ts laid back from HEAD, hash-object 811cf5e994a77f5b613f01e56f3132f369721be4 equal.
+- tests/tools/import-rings.test.ts 16 passed; tests/tools/picks-unnamed.test.ts 24 passed;
+  tests/sim/rider/rise.test.ts 7 passed (10:00:17 to 10:00:30 PM, one after the other). tsc whole, 9:59:49 to
+  10:00:06 PM, exit 0, and on the committed tree 10:01:43 to 10:02:05 PM, exit 0.
+NOT RUN: every other file, the whole npm test, the build, picks --check, skips --check. PICKS: none in the
+file. MOVER: no, a test alone.
+
+THE KEEPER, 9:59 PM: O3361 stays open for the shot and the chest (d43375ee, not main); ROW O3498 laid for G2's
+last clause in the picture (the scene builder with the marks painter). HIS LOT 1715, MINE, in this order:
+O3224 (the minus zero in state.rider.vel); O3265 (a steer held through a lord's death moves the knight,
+against ENEMIES-lords.md l.847; a failing test first); then one lot of O3205, O3206 and O3215 (tests of the
+camera made to hold at every legal row of the view, or their line said to be a law of the stored row). One
+head; three more asked at the third.
+
 ## Dec 12, 2026, 9:55 PM MT: ROW O3361, FIRST HALF, AFTER FLOOR READER 9'S ASK: CLAUSE (7) HAD NO WITNESS AND IS MENDED (ITS CONTROL RED); THE ONE STORED RIDE OF replays/ WITH A RISE DOES NOT MOVE (A PROBE); MANIFEST NOT MOVED
 
 THE HEAD: agent/rider-rise-pool, one commit more over the entry below:
