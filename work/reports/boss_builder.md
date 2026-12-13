@@ -1,5 +1,85 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 194: A MOVER (LAND 2'S WARLORD: HER GUARDS NEITHER WALK NOR BEGIN AN ATTACK THROUGH THEIR ENTRY, SO EVERY FIGHT OF HERS AND EVERY RIDE THROUGH ONE MOVES; AND THE HEAD BY J 188 UNDER IT). NOT FINISHED ALONE: IT LANDS IN ONE ROUND WITH THE ENEMIES' BUILDER'S fc518cf8 OR NOT AT ALL. O3479: THE WOLFMOTHER'S GUARDS STAND AT THEIR MARK FOR THE LENGTH OF THEIR ENTRY
+
+WRITTEN 10:12 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one`, ONE commit over
+5f373094dd58b5cd166850ca13032912df8d82c4 (J 193, the red, local). Never rebased, never forced, no join.
+
+### WHY
+
+The lead's en108 (9:38 PM), O3479, road B: "the told facing holds for the entry, the guard stands at its mark
+for the length of its entry, then turns and comes. Nobody walks backward and the rider has his beat to hit
+them as they enter. ... BOSS BUILDER: the pause for the length of the entry, by the tool the boss has
+(pausedUntil in writeGuards), failing test first ... the two land in the same round or not at all". His bb113
+(10:08 PM), (2): "The cure of en108 in the roles builders file by his yes ...: as you lay it"; (7): the
+enemies' builder's pick that the pause ends one step later than the step the beat takes the facing away:
+"YES as a working pick".
+
+### A FILE OF ANOTHER HAND
+
+`src/sim/boss/warlord-la2.ts` is the roles' builder's. HIS YES, quoted: 9:55 PM "YES to the road: you lay it
+in src/sim/boss/warlord-la2.ts, `called`, alone, no line in warlord.ts, on your red"; 10:01 PM, with a road of
+his own, the seam `tick`: "yours to take now or leave, my yes covers it in the same file"; 10:09:42 PM, on the
+lines as laid: "YES to the lines AS LAID in src/sim/boss/warlord-la2.ts (en108-laid.diff READ WHOLE, 99 lines,
+md5 8eee33c11e110531fdb7940408fda779 as you named). Commit them." My deputy's line for the edit: floor reader 9,
+10:02:21 PM. The file stays the roles' builder's to mend after. No line in warlord.ts.
+
+### WHAT THE CURE IS (45 lines in, 1 out; the file 194 lines to 238, md5 41548484e38da08fe01413963ce447b2)
+
+- `AHEAD = 1`, the order of a step and no number of the game, with the words of warlord.ts l.119: in a tick
+  the enemies move before the boss; a word written on a guard in the boss's move is read by the guard's walk
+  on the tick after.
+- `standing(paused, id, until)`: lays or raises one guard's pause in the role's bag; lowers none.
+- `called`: each guard told a facing is stood still to tick + AHEAD + AHEAD, its next step.
+- a seam `tick` (beat.ts, `pre`: first on every tick she is moved, a held one too): each living guard whose
+  told facing still stands is stood still at its next step. So the pause follows the facing tick for tick.
+- `beat`, where the facing is taken away: the guard's pause is set to tick + AHEAD. It took this tick's step
+  already, standing, with the facing told; it walks at its next, with none.
+- The tool is the role's own: warlord.ts, writeGuards writes Enemy.pausedUntil from the bag's `paused` and
+  holds the guard's attack to the same tick. So through its entry a guard neither walks nor begins an attack.
+
+THE NUMBERS TYPED: none of the game. AHEAD's ground is the loop's order (STATED by the enemies' builder at
+9:52 PM, READ by me in warlord.ts l.119 to l.125). WHAT HOLDS THEM: clause (C) holds AHEAD twice in `called`
+and `tick` (a pause that names one tick less lets the guard walk at its next step); clause (E) holds the
+joint's step (a pause that ends a tick sooner lets it walk against the facing there); clause (F) holds AHEAD
+once in `beat` (a pause left longer holds the step after). (F) NOT SEEN RED.
+Of (C) and (E) only the tree with no pause at all was seen red; that each catches a pause one tick short is
+READ from the test's lines, not ridden.
+
+### MEASURED on 5f373094 with the cure laid, each file alone, niced, --fsModuleCache=false
+
+- `stand-green-2`, tests/sim/boss/warlord-la2-guards-stand-at-entry.test.ts: 6 passed (6), exit 0, low 2,287 MB.
+  4 fights, 8 rides, 60 guards entered (51 before the cure: the fights go another way, a mover), 2100 steps of
+  an entry after its first: 0 with a move, 0 not paused; 2160 steps taken with a facing told: 0 against it;
+  0 of 60 held after their entry; the longest entry 36 steps.
+- Ridden before the two clauses were added, the cure's lines the same bytes (md5 41548484...), each exit 0:
+  `face-1` warlord-la2-guards-face.test.ts 2 of 2; `warlord-1` warlord.test.ts 40 passed, 1 todo;
+  `la2-1` warlord-la2.test.ts 30 of 30; `lanebox-1` warlord-la2-lane-box.test.ts 3 of 3;
+  `helpers-1` helpers-lands-ride.test.ts 13 of 13; `wired-1` roles-wired.test.ts 42 of 42.
+- tsc: 0 lines, exit 0 (`tsc-5`). skips: PASS, 169 rows (`skips-4`, before the two clauses; no skip is added).
+
+### NOT RUN
+
+- tests/lands/la2/level-6-kiter.test.ts and every stored ride through a fight of Land 2's Warlord: the lead's
+  en108 (4), the riders' builder rides Land 2's Warlord fights anew when both halves stand in one build.
+- The whole list, the build, the replays, the browser.
+- THE TEST ON THE TWO JOINED (bb113 (7)): clause (E) is that test; it is ridden on the join when the prober
+  makes it. On my tree it reads the facing from the signature's bag, so it does not lean on the enemies' half.
+
+### NOT HELD, EACH A PICK NAMED TO THE KEEPER
+
+- A FREEZE on her in the recovery of the call (role.ts, `held`): READ, the seam `tick` is asked on a held
+  tick too, so the pause follows. No test rides a Freeze there.
+- A RISE AGAIN in the recovery of the call (warlord.ts, `rest` empties the bag's `paused`): READ, the guard
+  walks ONE step with the facing told, then the seam lays the pause anew. The roles' builder's pick (10:09 PM):
+  "it stands named, no cure now". No test rides it.
+- `beat` lowers whatever pause the guard holds: true while nothing else lays a pause on Land 2's guards (no
+  Stagger.hold there, READ by both of us). The roles' builder's word (2): if another hand ever lays one, lower
+  my own alone.
+- The roles' builder's word (1): this is the first signature that writes the role's bag, against beat.ts's
+  "writes its own key only"; his leave is given by name and he writes it at `paused` and at the seam in his
+  next head. His word (3): he exports AHEAD from warlord.ts there; the import is taken when it suits.
+
 ## J 193: A MOVER (THE HEAD, BY J 188 UNDER IT; THIS COMMIT IS THE RED OF O3479 GROWN BY TWO CLAUSES AND A RECORD ALONE, A RED WITHOUT ITS CURE: IT RIDES IN NO ROUND BY ITSELF; ITS CURE IS J 194 ON TOP). O3479: HER GUARDS NEVER STEP BACKWARD, THE JOINT'S STEP TOO
 
 WRITTEN 10:11 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one`, ONE commit over
