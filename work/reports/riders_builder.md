@@ -3,6 +3,72 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CJ, Dec 12, 2026: O3021, THE SECOND MEASURE OF O2980 (WHAT A FIRST DEFEAT PAYS), LA1.1 on 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa (data bfd6a73f), ridden 9:21:20 to 9:33:38 PM MT. A MEASURE, NO CURE
+
+The keeper's PICK 1622 (2) of 7:41 PM MT: "say what stands of it and what it waits on, then make it if nothing holds it". Nothing held it but a line for the ride; it is made. No number is turned, no mark is added, no row is closed by me, no lever is pulled or proposed. RIDES_WITH is empty; no stored ride, no table of bots/out/ and no MANIFEST moved; nothing of the ride is in the tree. The harm these rows count is that of a test rider who is blind to a wind-up with no mark.
+
+### 1. What was ridden (MEASURED unless marked)
+
+- The tree: 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa in /tmp/t85/cut (`git rev-parse HEAD` before and after), data set bfd6a73f2a82a5a624b765465db4d13acfcf172e4d946427bf8ec866d407f4d6 (the table's own head). The same twelve starts as RIDERS-BU: LA1.1, a fresh save, no upgrades, rider `none`, seeds 0 to 11, started as bots/ starts a ride (`runCommand` of bots/command.ts).
+- `nice node /tmp/t95/ride.mjs bots second 12 none`, alone, on floor reader 9's GO of 9:20:59 PM (my deputy by the lead's pr228), by /tmp/t93/make.sh with the watcher /tmp/t93/watch.sh beside it: BEGAN 9:21:20 PM, END 9:33:38 PM, 738 s (I had said about 7 minutes), exit 0, "second: 12 rides, 0 failures". Free disk 2,067 MB at the start, 2,064 MB the lowest of 13 reads; the watcher killed nothing. `git status --porcelain` of the cut equal before and after by cmp.
+- The driver /tmp/t95/ride.mjs (md5 f5165870030b4a0c8b275a3264c379f2) is the driver of RIDERS-BU (/tmp/t76/ride.mjs) with three lines turned, each its own path (`diff`: l.3, l.13, l.291: /tmp/t76 to /tmp/t95). With these words no probe steers: the mind of bots/policy.ts steers every step and the driver only watches each sim's `step`. It is not in the tree.
+- What it wrote: /tmp/t95/second (3,411,561 B; rows.json md5 86d8401610d20048476775054d6ede0e, rides.json 78f9de82a14714177025981b66048ddd, table.md c16125254d2735d52cf7d65c9b4e220c) and the logs /tmp/t93/p8.*. Scratch alone.
+- "A death at the first boss's warning banks" is the driver's own reckoning at the step the first boss's warning comes (wave clock 300 s in each of the ten rides alive there): the kept share of what was gathered, the bonus of the quarters passed and the floor, by the three settings the rules read (src/sim/field/index.ts l.758 to l.767 on this tree). CHECKED against the rules on this tree: the two rides that really died bank 63 and 18 by the rules (`end.banked`) and 63 (28 + 25 + 10) and 18 (8 + 0 + 10) by the driver's reckoning at that step.
+- The first measure beside it is read again from its own rows (/tmp/t76/base/rows.json: main caf5e0f39584da7758476ae93e2bed3e05424660, data 5193a76820d3), by one reader over both (/tmp/t95/an.py, the analyser of RIDERS-BU with its path turned; a per-seed reader inline, its output /tmp/t95/cmp.txt). Its figures here equal RIDERS-BU's tables.
+
+### 2. The two measures side by side (MEASURED; least / median / most)
+
+| Measure | First measure, Dec 11 (caf5e0f3, data 5193a768) | Second measure, Dec 12 (53f5d2b5, data bfd6a73f) |
+|---|---|---|
+| Rides that clear; rides dead before 5:00 | 10 of 12; 2 of 12 | 10 of 12; 2 of 12 |
+| The two deaths: clock, banked by the rules | seed 1 at 3:43.0, 63; seed 3 at 2:27.5, 18 | seed 1 at 3:43.0, 63; seed 3 at 2:27.5, 18 |
+| A clear banks | 700 / 1,103.5 / 1,512 | 686 / 1,128.5 / 1,519 |
+| By 5:00, gathered in all (10 rides) | 13 / 23 / 201 | 10 / 36.5 / 201 |
+| The kept part of it at a death then | 9 / 17 / 150 | 7 / 27 / 150 |
+| A death at the first boss's warning banks (10 rides) | 69 / 77 / 210 | 67 / 87 / 210 |
+| That bank under 160; under 280 | 9 of 10; 10 of 10 | 9 of 10; 10 of 10 |
+| First elite (arrives 1:30.0) dies, s (rides in which it died) | 218.0 / 365.3 / 541.3 (10) | 218.0 / 364.6 / 444.8 (10) |
+| First elite dead before 5:00 | 1 of 12 | 1 of 12 |
+| Second elite (arrives 3:00.0) dead before 5:00 | 3 of 12 | 4 of 12 |
+| First chest opened, s | 209.9 / 300.5 / 316.9 (10) | 209.9 / 301.1 / 302.4 (10) |
+| First chest opened before 5:00 | 2 of 12 | 2 of 12 |
+
+160 is the price of the cheapest rank 1 (Pickup range, game-plan/BALANCE.md l.108); 280 is the plan's own sentence, l.113: "a defeat on land 1 level 1 at 5:00 pays at least 280 in the model, enough for rank 1 of any one kind if the player spends the whole wallet".
+
+### 3. Each ride of the second measure (MEASURED), with the first measure's bank beside it
+
+| Seed | End (clock, banked) | First elite dies | Second elite dies | First chest opened (from) | By 5:00: coins / breakables / pouches / purses / elite chests = gathered | A death at 5:00 banks (kept + quarters + floor) | The first measure: the same | The first measure: end |
+|---|---|---|---|---|---|---|---|---|
+| 0 | clear 10:00.0, 1144 | 7:24.8 | 5:49.8 | 5:02.0 (boss) | 11 / 23 / 0 / 0 / 0 = 34 | 85 (25 + 50 + 10) | 71 (11 + 50 + 10) | clear 10:00.0, 1105 |
+| 1 | death 3:43.0, 63 | 3:38.0 | 3:41.8 | none | died before | died before | died before | death 3:43.0, 63 |
+| 2 | clear 10:00.0, 1113 | 6:11.1 | 5:31.1 | 5:01.1 (boss) | 11 / 38 / 0 / 0 / 0 = 49 | 96 (36 + 50 + 10) | 76 (16 + 50 + 10) | clear 10:00.0, 1102 |
+| 3 | death 2:27.5, 18 | never | not come | none | died before | died before | died before | death 2:27.5, 18 |
+| 4 | clear 10:00.0, 1519 | 5:04.1 | 3:20.0 | 3:29.9 (elite) | 28 / 13 / 10 / 0 / 150 = 201 | 210 (150 + 50 + 10) | 210 (150 + 50 + 10) | clear 10:00.0, 1512 |
+| 5 | clear 10:00.0, 1244 | 6:08.0 | 3:35.0 | 4:16.4 (elite) | 15 / 24 / 10 / 0 / 60 = 109 | 141 (81 + 50 + 10) | 141 (81 + 50 + 10) | clear 10:00.0, 1227 |
+| 6 | clear 10:00.0, 1172 | 5:34.8 | 4:52.9 | 5:00.0 (elite) | 15 / 24 / 0 / 0 / 0 = 39 | 89 (29 + 50 + 10) | 89 (29 + 50 + 10) | clear 10:00.0, 1175 |
+| 7 | clear 10:00.0, 1022 | 6:21.1 | 5:20.5 | 5:01.8 (boss) | 14 / 17 / 0 / 0 / 0 = 31 | 83 (23 + 50 + 10) | 83 (23 + 50 + 10) | clear 10:00.0, 1024 |
+| 8 | clear 10:00.0, 1226 | 5:19.5 | 5:08.3 | 5:01.9 (boss) | 14 / 4 / 0 / 0 / 0 = 18 | 73 (13 + 50 + 10) | 75 (15 + 50 + 10) | clear 10:00.0, 1255 |
+| 9 | clear 10:00.0, 686 | never | never | 5:01.1 (boss) | 12 / 3 / 0 / 0 / 0 = 15 | 71 (11 + 50 + 10) | 69 (9 + 50 + 10) | clear 10:00.0, 700 |
+| 10 | clear 10:00.0, 1104 | 6:01.1 | 5:41.1 | 5:01.1 (boss) | 10 / 35 / 0 / 0 / 0 = 45 | 93 (33 + 50 + 10) | 78 (18 + 50 + 10) | clear 10:00.0, 1100 |
+| 11 | clear 10:00.0, 1070 | 6:52.4 | 6:02.4 | 5:02.4 (boss) | 3 / 7 / 0 / 0 / 0 = 10 | 67 (7 + 50 + 10) | 73 (13 + 50 + 10) | clear 10:00.0, 1061 |
+
+### 4. What it says
+
+- THE FIRST MEASURE STANDS ON TODAY'S TREE. A death at the first boss's warning banks 67 / 87 / 210 where it banked 69 / 77 / 210; under 160 in 9 of 10 and under 280 in 10 of 10, as before. Six of the twelve rides bank the same to the coin (seeds 1, 3, 4, 5, 6, 7); six moved, by -6 to +20 (seeds 0, 2, 8, 9, 10, 11). The median rose by 10.
+- WHAT A FIRST DEFEAT PAYS THIS RIDER (MEASURED): the two rides that die in their first run die before 5:00 and bank 63 and 18: neither buys anything (the cheapest rank is 160, l.108). Of the ten that live to 5:00, a death there would buy nothing in 9; in one (seed 4, 210) it buys rank 1 of one of the four kinds priced 160, 180, 180 and 200 (l.107 to l.110) and of none of the six priced 220 to 280 (l.101 to l.106). The plan's "at least 280" (l.113) is met by none of the ten: the most is 210, the median 87.
+- WHERE THE GAP LIES (MEASURED, with one RECKONED line): at 5:00 every one of the ten had passed two quarters, so 60 of each bank (50 + 10) is not gathered at all; the rest is the kept part of what was gathered, 7 / 27 / 150. RECKONED from those two: 160 asks a kept part of 100 (one ride of ten has it) and 280 a kept part of 220 (the most is 150). The eight rides with no elite chest by 5:00 gathered 10 to 49; the two with one gathered 109 and 201, and 60 and 150 of that is the chest's. Both chests are the SECOND elite's (dead at 3:20.0 and 3:35.0); the first elite is dead before 5:00 in 1 of 12, and that in the ride that dies five seconds after (seed 1).
+- THE MODEL BESIDE IT (STATED, from the table the command wrote, its model columns): the corrected copy banks 590 on a defeat of LA1.1 (the plan's file 591) and 1,166 on a clear; its first chest of the first run opens at 126 s. The riders: 40.5 on a defeat (the two real ones), 1,128.5 on a clear (96.8% of the model's), the first chest at 301.1 s (median of the ten rides with one). So the riders agree with the model on a clear and are far under it on a defeat and on the first chest.
+- WHOSE THE LATENESS IS: not measured again. The probes of RIDERS-BU sections 4 and 5 (HUNT, CHARGE, WEAVE) were NOT ridden on this tree; that record's reading is of its own tree.
+- A FAULT A PLAYER WOULD MEET IN THE FIRST TEN MINUTES, if a player gathers as this rider does: a first defeat on LA1.1 that buys nothing. It is the row O2980 / O3021 already; this is its second measure and it reads as the first. Whether a player gathers as he does is not measured: he is a test rider, blind to a wind-up with no mark, whose mean distance from the first elite by 5:00 is 4.1 to 7.0 L over these twelve rides (MEASURED, the driver's rows).
+
+### 5. What was not run, and the picks of this record
+
+NOT RUN: the whole npm test; any test file (no code moved); tsc; tools/skips.mjs --check; tools/picks.mjs; any browser or stills run; rider `all`; any level but LA1.1; the probes of RIDERS-BU on this tree; the O3381 rides.
+
+PICKS OF THIS RECORD: (a) "a first defeat" is measured as RIDERS-BU measured it, at the first boss's warning, since l.113 names 5:00; the two real deaths are named apart (easiest to undo: a column); (b) the same twelve starts and the one rider kind that plays as a new player might, as RIDERS-BU section 1 reasons; (c) no lever named and no number proposed: the row is the keeper's and the lead's.
+
+SINCE RIDERS-CI (MEASURED): the record of land 4 that RIDERS-CI names as untracked is committed, by the lead's YES of pr231 (2), 9:35 PM MT, and the prober's line of 9:36:28 PM MT: 94079a64fceda9c7b2c8eb54a83a65d3ca8cea56 over 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa on the local riders-haunch (the record, 227,326 B, md5 c1892d76c8e8005dceb937a62259ffd4, and its one row of bots/README.md; the index's tree 6da6792b6392949c2ba2d5078312c9ca9e39b7ad equal to the commit's). At this writing its close is with floor reader 2 and it is NOT pushed. A SLIP of mine in my mail to the lead of 9:34:17 PM, set right by mail at 9:35 PM: I wrote that the band of l.48 does not say whether it counts a Revive; it does ("with the Revive owned from land 4"), as RIDERS-CI's own table says. RIDERS-CI's text is right and unchanged.
+
 ## RIDERS-CI, Dec 12, 2026: THE RIDERS' OWN CAMPAIGN OF LAND 4 (the lead's rb48 (3), 7:25 PM MT), ridden on 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa (data bfd6a73f, 8 rides an attempt), 7:44:32 to 9:13:26 PM MT. A REPORT ALONE
 
 No number is turned, no mark is added, no row is closed by me, no lever is pulled or proposed. RIDES_WITH is empty; no stored ride, no table of bots/out/ and no MANIFEST moved. The harm these rows count is that of a test rider who is blind to a wind-up with no mark (the lead's ruling of Dec 6, 2026, 3:56 PM MT); the table says so in its head. The new record of the ride lies UNTRACKED in /tmp/t85/cut and is not in this commit: the prober's p7 holds it until his line and the lead's word.
