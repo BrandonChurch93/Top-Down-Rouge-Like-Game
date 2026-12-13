@@ -1508,6 +1508,12 @@ describe('cards.legalRanks and cards.grant: the stub beside the real cards', () 
 });
 
 /**
+ * `resumed` (src/sim/contract/modules.ts, Resumable; the row O158): the door of a take-up from the store.
+ * The loop's `resumeRide` reads it guarded and passes over a module without it: the stub lays nothing anew.
+ */
+const NOT_TAKEN_UP = 'the loop\'s resumeRide reads it guarded: the stub lays nothing anew at a take-up, every word stands as saved (src/sim/contract/modules.ts, Resumable.resumed; the row O158)';
+
+/**
  * The doors a real module holds and the stub does not, each with what its caller sees on the stub. A door
  * read guarded (`modules.x.door?.(...)`) is silent where it is absent: the caller rides its "none" side
  * alone, and a fault on the other side is green on the stub.
@@ -1520,6 +1526,7 @@ const ABSENT: Readonly<Record<keyof Modules, Readonly<Record<string, string>>>> 
     tellWayOut: 'no count of the ways out is kept',
     carryFree: 'the asker takes every place as free (THE READ, R1)',
     carry: 'no carry is made: a test of a carry lays the real rider (THE READ, R1)',
+    resumed: NOT_TAKEN_UP,
   },
   field: {
     solidsWindow: 'the loop calls it for the view: the stub lays no solid',
@@ -1530,11 +1537,13 @@ const ABSENT: Readonly<Record<keyof Modules, Readonly<Record<string, string>>>> 
     walls: 'the field\'s own, no door of the contract: its tests read it',
     bounds: 'the field\'s own, no door of the contract: its tests read it',
     gates: 'the field\'s own, no door of the contract: its tests read it',
+    resumed: NOT_TAKEN_UP,
   },
   weapons: {
     endDots: 'the lords\' gate ends no Bleed and no Burn on the stub (THE READ, W1)',
     rot: 'the field asks it for the Powder Keg\'s hit alone: on the stub the asker rides its own stand-in, no Rot on any body (src/sim/contract/modules.ts, WeaponsModule.rot; the row O2883)',
     shapeHits: 'a reader of a weapon\'s shape takes its own reading of which shape is a box',
+    resumed: NOT_TAKEN_UP,
   },
   enemies: {
     promisedBirths: 'the director counts no promised birth',
@@ -1545,10 +1554,14 @@ const ABSENT: Readonly<Record<keyof Modules, Readonly<Record<string, string>>>> 
     landRuleEnded: 'no land rule has a say (THE READ, E4)',
     landRuleCalled: 'no land rule has a say (THE READ, E4): the boss tells it of a giant\'s helpers where the door is there, and tells no one where it is not (src/sim/contract/modules.ts, EnemiesModule.landRuleCalled; the row O2391)',
     toldBlows: 'no body of the stub tells a blow: absent is an empty list (src/sim/contract/modules.ts, EnemiesModule.toldBlows; tests/sim/contract/enemies-told-blows.test.ts holds it)',
+    resumed: NOT_TAKEN_UP,
   },
-  director: {},
+  director: {
+    resumed: NOT_TAKEN_UP,
+  },
   boss: {
     committed: 'the fight says nothing on the stub: `committedNow` of state.ts reads the hazards alone (src/sim/contract/modules.ts, BossModule.committed; the lead\'s rulings ct77 and ct81)',
+    resumed: NOT_TAKEN_UP,
   },
   cards: {},
   chests: {},
