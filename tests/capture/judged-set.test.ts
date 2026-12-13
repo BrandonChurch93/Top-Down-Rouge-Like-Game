@@ -444,6 +444,33 @@ describe('a view of a screen set again', () => {
   });
 });
 
+/** A unit of this test alone: no unit of the plan, of the config or of the game. */
+const A_UNIT = 'a_unit_of_this_test';
+
+describe('a unit whose plan gives no clip', () => {
+  // The keeper's row O3737 of Dec 13, 2026 (the sheet of row O3690, A4): every unit of the plan gives a clip's
+  // length today, so the arm "with none where the plan gives no clip" of the case below is ridden by no unit.
+  // Fed here in the test alone: the plan's first unit as it stands, laid into the plan under a name of this test
+  // for the span of the case and taken out after it, once with its clip's length and once without.
+  const [first] = Object.keys(plan) as [string];
+  const { clipSeconds: length, ...noClip } = plan[first]!;
+  const asked = (p: (typeof plan)[string]): Record<string, unknown> => {
+    expect(Object.hasOwn(plan, A_UNIT)).toBe(false);
+    plan[A_UNIT] = p;
+    try { return askOf(A_UNIT, data.stepHz) as Record<string, unknown>; } finally { delete plan[A_UNIT]; }
+  };
+
+  it('is asked with no clip\'s length, and the same unit with its length is asked with it', () => {
+    expect(length).toBeGreaterThan(0);
+    expect(Object.hasOwn(noClip, 'clipSeconds')).toBe(false);
+    // The unit laid is the unit asked: with its length it is asked as the plan's first unit is.
+    expect(asked({ ...noClip, clipSeconds: length! })).toEqual(askOf(first, data.stepHz));
+    expect(Object.keys(askOf(first, data.stepHz) as Record<string, unknown>).length).toBeGreaterThan(0);
+    expect(asked(noClip)).toEqual({});
+    expect(Object.hasOwn(plan, A_UNIT)).toBe(false);
+  });
+});
+
 describe.each(SET_UNITS)('a unit\'s views once set: %s', (unit) => {
   const cfg = real();
   const [aWindow, otherWindow] = windowNames as [string, string];
