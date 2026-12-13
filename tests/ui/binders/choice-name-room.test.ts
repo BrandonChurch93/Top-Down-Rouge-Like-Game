@@ -260,6 +260,9 @@ describe('O2912: the name of a card of a change takes the lines its own words te
         let tight = true;
         // A hair line the card shows between two of its words is a thing over the word under it (the files of the
         // run that scrolls lay one under the name): it is asked as the words are, by its middle.
+        // PICK J36 (the clause's rule names words and pictures; the files lay a hair line too, and the binder lays
+        // the kit's rule in its place, src/ui/plain-rule.ts): the push is asked of every thing the card shows under
+        // its name, a hair line by the middle of its paint. To undo: walk the words and the pictures alone.
         for (const { now, old } of standUnder(c)) {
           const moved = placeOf(now) - placeOf(old);
           const beside = old.box![Y]! < over.old - HAIR;

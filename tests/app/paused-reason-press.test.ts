@@ -96,6 +96,10 @@ describe('a press on a dead row of the paused Save group shows its reason where 
       const paused = core.screen().moment!;
       const held = layoutMoments(core.layout().family);
       // The forms composed of the paused group beyond itself: those of a press on a dead row (the sideways phone's).
+      // PICK J59 (LR508 l.23 (h) names the forms and not how a test tells one): a form of a press is named by
+      // the app's own table of endings (`REASON_FORM`), not by the start of a name, since a moment of a device
+      // bears its moment's name at its start; tests/app/dead-press.test.ts reads the same table. To undo:
+      // every held form whose name begins with the paused moment's.
       const carried = Object.values(REASON_FORM).map((end) => `${SETTINGS}/${paused}${end}`).filter((form) => held.includes(form));
       expect(dim(core)).toEqual([...NOT_IN_RUN].sort());
       const exportStood = composed(core).controls.filter((c) => c.id === EXPORT).map((c) => c.enabled);

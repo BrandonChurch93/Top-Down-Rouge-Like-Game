@@ -561,6 +561,10 @@ export const atRest = (view: ArmouryView): ArmouryView => (view.section === unde
 /**
  * The road's view laid over a file: `show` with the first section lit where no chip was pressed (`atRest`), and
  * on each section's chip what a press of it brings (`bringSections`: the list jumps).
+ * PICK J2 (RULES.md of codex_armoury l.22, "The chips jump the list", says nothing of a file laid with no
+ * road): what a press brings is laid here alone and not by `show`, which lays a file as its account, element
+ * for element (tests/ui/binders/codex_armoury.test.ts), so a file opened from outside stands as written.
+ * To undo: call `bringSections` at the end of `show`.
  */
 export function onRoad(elements: LayoutElement[], view: ArmouryView, room?: Room): void {
   show(elements, atRest(view), room);
@@ -664,6 +668,9 @@ export function linkOf(control: string): string | null {
  * data's and do not change while the page stands; a press is asked for every control of a composing where
  * the page has no save (src/app/core.ts `shut`), and going through every name each time was a fault
  * (tests/ui/binders/codex_armoury-press-once.test.ts).
+ * PICK J39 (RULES.md of codex_armoury l.22 and its rules 25 and 26 name what a press does and not when its
+ * tables are made): made once, being read from src/data and the carried files alone. To undo: go through
+ * `pairs` at each asking.
  */
 function once(pairs: () => Iterable<readonly [string, string]>): () => ReadonlyMap<string, string> {
   let made: Map<string, string> | null = null;

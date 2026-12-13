@@ -139,6 +139,12 @@ export interface Kit {
    * of another window or another land; an asking in the menus or before any telling; an asking while a telling
    * is being carried out (the screen of the time before is drawn again without its rows then: "a part asked
    * meanwhile is" its stand-in, `hold`). A kit that loads nothing of its own counts none.
+   * PICKS J41 to J44 (the lead's order above names "one count more beside late" and nothing of its shape):
+   *  J41. The name `unheld`.
+   *  J42. Counted under the word of a ride AND of the time over one, both being a ride's holdings that let
+   *       rows go. To undo: the ride's word alone.
+   *  J43. Not counted while a telling is being carried out (`hold`'s own word of the stand-in).
+   *  J44. Each address once a telling, as `late`.
    */
   unheld?(): readonly string[];
   /**
@@ -147,6 +153,10 @@ export interface Kit {
    * saw). A painter that lays a screen no picture shows says so here, `true` before it and `false` after:
    * what is asked of the kit meanwhile is not counted. Layings aside may lie in each other; the kit counts
    * again when the last has ended. Nothing else of the kit hears it: what `texture` gives is the same.
+   * PICK J45 (`ScreenPainter.ahead`'s own word, "The kit hears nothing of the screen laid ahead"; the order of
+   * `unheld` names no way): the painter TELLS the kit of a laying that is not shown; the kit does not guess it
+   * from the calls it hears. To undo: take this call and its callers' lines out; `unheld` then counts
+   * what a laying not shown asks.
    */
   aside?(on: boolean): void;
   /**
@@ -237,6 +247,8 @@ export interface Kit {
    * WHAT IS NOT CLOSED, since it IS read again: a picture the kit does not hold on the card. The library frees
    * such a picture from the card after a minute undrawn and lays it again from its bitmap in the frame that
    * next draws it: every picture of the menus, the rows of over, a picture asked late in a ride.
+   * PICK J23 (the ruling of the sheets above; row O1871 names no drive): the driven drive closes nothing, so no
+   * stored ride and no judged look moves. To undo: the page gives `closes` on the driven drive too.
    */
   card?(send: (picture: Texture) => void, closes?: boolean): void;
   /**
@@ -246,6 +258,11 @@ export interface Kit {
    * to the card through the page's call and closed anew. Answers when every such picture has been tried: one
    * whose file did not come stays as it was (empty on the new card) and stops no other; asked again, it is tried
    * again. On a kit that closed nothing it answers at once. The page waits for it before it lets the game go on.
+   * PICK J24 (STORES.md l.174 names no case of a file that does not come): the answer does not wait for such a
+   * picture, a game held for good being worse than a plate not drawn; the files come from the browser's own
+   * store in the common case. NOT PROVED on a page with the net cut. To undo: answer when every file has come.
+   * PICK J25 (the same line): every return makes every closed picture anew, with no memory of which came at
+   * the return before, a return being a new card. To undo: keep which came and make the others alone.
    */
   again?(): Promise<void>;
   /**
@@ -1055,6 +1072,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
    * in that drawing too (a screen of the ride laid after the telling, in the page's same turn, that lacks a
    * picture: counted and served) and at every drawing after it (the Pause, a Level up, the Treasure show).
    * A ride LEFT is `leaving`, as it was.
+   * PICK J32 (the lead's g3p32 (2), "The cure over it, yours to choose", names no word turned from): a turn to
+   * a ride from ANY word (a menu, a ride that is over) is such a turn (`begun`); a ride left is not. To undo:
+   * `begun` from the menus' word alone.
    * PICK (the order names what must hold and leaves the cure to this file's owner): the pictures go where they
    * went, before the ride's own are waited for, so no picture of a menu is held beside a ride's any longer than
    * before (the lead's order of Dec 6, 2026, 5:32 AM MT: "no frame holds both"); the screen under the telling
@@ -2216,6 +2236,13 @@ export class ScreenPainter {
    * stands between, and so does an item that carries a `clip`, alone in its holder (`Cut`), and one that carries
    * a `turn`, alone in its (`turned`; K2 of O1280). The items that follow
    * one another with one window's `fade` are laid so in that window's holder (`Faded`), under its one mask.
+   * PICK of row O915 (the lead's ruling of 11:59 PM MT in the third screens' helper's record of Dec 4, 2026,
+   * 12:00 AM MT: not built now, "built then if a critic's comparison or a page check of the gate fails by a
+   * line's drift"): A CANVAS A LINE IS NOT BUILT. A word of many lines is made by this painter as one canvas
+   * (`layingOf`), so its later lines stand 1 to 3 px under the record's
+   * rows on a phone; the page's check of the words reads the painted pixels, the drift in them, and holds
+   * every judged word within its bound at Text 100 in the four windows, so the term is not met. To build it:
+   * each line of such a word a canvas of its own at its own row of the layout.
    */
   private lay(items: readonly Item[], depths: readonly Depth[] = []): void {
     // The guests this screen names a depth for, in the order of their places (`Depth.at`).
@@ -2828,12 +2855,16 @@ export class ScreenPainter {
     });
     // THE LINES A LIST'S WINDOW LEAVES WHOLLY OUT OF SIGHT ARE THE PLATE'S LINES STILL (src/ui/compose.ts `hid`; row O3220): they end the room and lead as they do in
     // sight, so the word does not leap as the window crosses the line under it. They are measured and never drawn.
+    // PICK J83 (row O2901's rule, a word stands a pixel higher for each pixel its list has moved, names no word out of sight): read here and in `seatUnder`, as
+    // src/ui/compose.ts `hid` carries them. To undo: read the lines in sight alone at both places.
     const hid = on.plate.kind === 'rect' ? (on.plate.hid ?? []).filter((one): one is Item & { kind: 'text' } => one.kind === 'text' && one.icon === undefined) : [];
     for (const one of hid) take(one);
     this.wordRoom(on, stack, lines);
     // A LINE THE PLATE'S ROOM DOES NOT HOLD LEADS NO OTHER (row O3220): where the room ends before the face's end (a rivet, the word's own rows), the lines it holds are
     // set in its middle and go together; one it does not hold fills its own room (a line made smaller by it) and would push them to the room's end. Where it holds none
     // that the rule pushes, every line may lead, as before.
+    // PICKS J80, J81 (row O3220 names the fault and no rule of which line leads): a line the plate's room does not hold leads no other; a line with a word laid by
+    // letters goes by letters, as the word (`stack.letters`). To undo: `leads(false)` alone.
     const leads = (heldOnly: boolean): void => {
       for (const one of lines) {
         const text = stack.texts.get(one)!;
@@ -2866,6 +2897,9 @@ export class ScreenPainter {
    * ink lies on a rivet: the gold plate, 602.6 px to the rivet for the same word.
    * Only the seated word is read: no line under a word of main's is moved by this. A word neither holds is laid
    * as before (`roomAfter`).
+   * PICK J79 (row O3220 names the fault; UI5-1's RESUME paints one line under a word and no word in a corner's
+   * rows): (a) above, the seated word's own rows end the room of its plate's lines; (b) is J78, at
+   * src/ui/seat.ts `GAP_YIELDS`. To undo: leave this function at its first line.
    */
   private wordRoom(on: SeatUnder, stack: Stack, lines: readonly (Item & { kind: 'text' })[]): void {
     const word = lines.find((one) => one.icon !== undefined);

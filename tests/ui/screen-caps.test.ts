@@ -42,7 +42,13 @@ const bindScreenCaps = caps.bindScreenCaps;
 const bound = boundOf.bound as unknown as (screen: string, file: LayoutFile, state: null, ui: RunUi, live: boolean, sibling: (moment: string) => LayoutFile | null, view: undefined, flashing: undefined, moment: string) => LayoutFile;
 
 const MAP = 'world_map';
-/** The moments of the carried World map: as it opens, and under a controller's focus. */
+/**
+ * The moments of the carried World map: as it opens, and under a controller's focus.
+ * PICK J54 (game-plan/GAME-PLAN-settings.md l.254, l.260 and LR402 name the caps and no moment to read them
+ * from): until a moment of each device is carried for the World map, the touch shape's focus moment stands in
+ * for the controller's on both shapes; on the computer the clauses hold what is taken, not where it stands.
+ * To undo: ask `deviceMoment` of the open map, the day its files are carried.
+ */
 const OPEN = 'fully_open', FOCUS = 'focus_land';
 /** The family of the window with no touch, a family with touch, and the Text size as laid. */
 const COMPUTER = 'computer', TOUCH = 'ipad', AS_LAID = '';

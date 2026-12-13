@@ -1,6 +1,9 @@
 // THE HEIGHT A SEAT IS RECKONED FROM, READ FROM A COMPOSING'S ITEMS (the keeper's row O3220): the tests' own
 // reading of src/ui/seat.ts `seatTall`, by the seat's own rule of a word's plate (the last thing drawn before
 // the word that holds its middle). One reader for every test that makes the seat's sum on a carried plate.
+// PICK J82 (row O3220; src/ui/seat.ts `seatTall`, pick J77): the checks of the seat's moments read a grown
+// plate's height here and not the plate's own; no tolerance of a clause is widened by it. To undo: the
+// plate's own height in each caller.
 import type { Item } from '../../src/ui/compose';
 import { seatTall, type SeatOf } from '../../src/ui/seat';
 import type { Rect } from '../../src/ui/window-rule';

@@ -52,6 +52,10 @@ export const fileOf = (screen: string, moment: string, family?: string, size = '
  * src/ui/device-caps.ts `deviceMoment`, bound whole by `screenElements` where the app said that device). Such
  * a moment is no road of its own: it shows what its moment shows, with the device's caps. Given the moments of
  * a folder, the moment each stands for: itself where it is no device's.
+ * PICK J72 (game-plan/GAME-PLAN-settings.md l.254 and LR402 name the caps a device shows and no road of a
+ * device): my tests hold a moment of a device to what its moment shows; the count of every family and Text
+ * size is held of a screen's own moments alone, and how many families a moment of a device is laid for is
+ * the data's builder's to hold (tests/ui/door-twins-carried.test.ts). To undo: hand each moment as itself.
  */
 export function ownMomentOf(screen: string): (moment: string) => string {
   const all = momentsOf(screen);

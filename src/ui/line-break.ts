@@ -640,6 +640,9 @@ export function linesTold(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 't
  * and the painter, which fits a line wider than its room by drawing it smaller, drew a name under its size that
  * the record draws whole. Every other line is `linesTold`'s own, letter for letter, and the lines' count and
  * words never differ: a binder that counts or measures by `linesTold` is not moved.
+ * PICK J94 (the record's own way is the reason, compose.py handing a browser the glued words; no line of the
+ * plan names the space a told line carries): a line is told as the record hands it only where the plain line
+ * does not hold its room, and to the painter alone; `linesTold` stays as it was.
  * To undo: let the composer ask `linesTold` again (src/ui/compose.ts, the painter's `told`).
  */
 export function linesDrawn(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string, taken?: number): string[] | null {
@@ -649,6 +652,10 @@ export function linesDrawn(el: LayoutElement, file: Pick<LayoutFile, 'shape' | '
 }
 
 // The grower of a row counts these lines (src/ui/own-words.ts `needOf`; the keeper's row O3253).
+// PICK J87 (O3253 names the fault and no way): the teller names itself there as this module loads, since this
+// module reads own-words and its constants as it loads and own-words cannot read it back. A test that loads
+// own-words and never this module counts by the breaker, as before the cure. To undo: take `teller` out of
+// `needOf`.
 linesBy(linesTold);
 
 /** The breaker alone, with none of the record's rules on top (dk/measure.py `wrap`): what a browser makes of the words in the same room. For a proof's control. */

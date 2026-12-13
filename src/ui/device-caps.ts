@@ -64,6 +64,9 @@ const BUILT = '_not_approved';
  * The name of the moment the data's builder lays for a device beside a moment: the moment's own name, the
  * device, the build's ending. A moment the build composed itself bears that ending already and keeps it once,
  * after the device (`save_no_run_cannot_save_not_approved` has `save_no_run_cannot_save_keys_not_approved`).
+ * PICK J56 (pipeline/compose/README.md names the ending of a moment the build composed and not its place
+ * beside a device's name): once and last, as the data's builder names his files. To undo: the moment's
+ * whole name, then the device, then the ending.
  */
 export const deviceMoment = (moment: string, by: DeviceCaps['by']): string => `${moment.endsWith(BUILT) ? moment.slice(0, moment.length - BUILT.length) : moment}_${by}${BUILT}`;
 

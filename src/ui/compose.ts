@@ -47,6 +47,10 @@ export type { Piece } from './kit-register';
  * leapt as the window crossed a line. A word is a part's own where the part is the last thing drawn before it
  * that holds its middle, as the seat reads a word's plate. A part whole in sight, and one whose words are all
  * in sight, has none.
+ * PICK J83 (row O2901's rule, a word stands a pixel higher for each pixel its list has moved, names no word
+ * out of sight): a part cut by a list's window carries those words, never drawn, and the seat and the block
+ * of two words read them, so nothing leaps as the list moves. To undo: leave `hid` unset where the window's
+ * words are cut.
  */
 /**
  * An icon that stands beside words (research/round7/compose/SCHEMA.md l.122 to l.124, l.136; compose.py l.1373 to

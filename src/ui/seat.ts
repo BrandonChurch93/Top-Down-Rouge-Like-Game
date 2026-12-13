@@ -17,6 +17,9 @@ export const HAIR_PX = 1;
  * word at its size, the word starts that much nearer the rule, before any ink lies on the rivet and before
  * anything is made smaller. A share of the painter's, as `HAIR_PX` is a length of its own: the kit's row tells
  * the gap, not what it may give. Half: the word stays nearer the gap's far end than the rule.
+ * PICK J78 (row O3220; UI5-1's RESUME paints no rivet in a word's own rows and names no share): the gap
+ * yields before any word is set smaller, and no ink lies on a rivet. To undo: nought here (the room then
+ * begins after the whole gap).
  */
 export const GAP_YIELDS = 1 / 2;
 
@@ -51,6 +54,10 @@ export function growOf(seat: SeatWord, plate: Rect): number {
  * place and the room after the rule are those of the same plate without that line. `lines`: the words of the
  * plate that carry no icon; one counts as under the word where its middle lies at or under the word's foot.
  * A plate with fewer than two such lines is its own height.
+ * PICK J77 (game-plan/LEAD-RULINGS.md, the window rule LR515; UI5-1's RESUME, which paints the seat on a plate
+ * of a word and one line and on none taller): a line beyond the first is more plate, not a larger button, so
+ * every button of a column keeps one socket; socket and rule stand on the grown plate's middle. To undo:
+ * give the plate's own height.
  */
 export function seatTall(plate: Rect, word: Rect, lines: readonly Rect[]): number {
   const feet = lines.filter((line) => line.y + line.height / 2 >= word.y + word.height).map((line) => line.y + line.height).sort((a, b) => a - b);

@@ -47,6 +47,12 @@
    * painter's `fit`), and set in its room by its `valign` (`wordPlace`). The letters of a line stand inside its em (the middle of the line's height, as
    * high as the word's size), so the first line's over-reach begins at its em's top and the last line's ends at its em's foot. NOT KNOWN, and left as it
    * was: a word the page breaks itself (no `told`), and a word past its room ACROSS (the painter draws none: it shrinks a word to its room's width).
+   * PICKS J26, J27, J29 (row O2967 names the fault, a neighbour's ink read as a word's own, and no measure of a reach):
+   *  J26. The reach is known of TOLD lines only: how many lines the canvas made of a word the page breaks itself the items do not say, and a reach made
+   *       up from `lines` would take ink of a neighbour that stands where no line of it is. To undo: no way without the canvas's own count.
+   *  J27. Each line's letters stand in its em, not in its whole line box: the air of a line box holds no ink of that word, and a neighbour's own ink
+   *       may stand in it. To undo: begin at the first line's box top and end at the last line's box foot.
+   *  J29. Across is not built: the painter shrinks a word to its room's width, so no word stands past its room across.
    */
   const spillOf = (it) => {
     const r = it.rect, lines = it.told?.length ?? 0;
@@ -145,6 +151,8 @@
         px += 1; if (x < ix0) ix0 = x; if (x > ix1) ix1 = x; if (y < iy0) iy0 = y; if (y > iy1) iy1 = y;
         // THIS WORD'S INK MEETS INK LEFT TO ANOTHER WORD'S LINES (a pixel of the one beside a pixel of the other, corners counted): the two are not told
         // apart there, and the word is said `touched` (the judge sets it aside and says nothing of it, tests/ui/words-middle.mjs).
+        // PICK J28 (row O2967; the judge says nothing false): touching ink is set aside, not guessed. A guess by colour fails where two words wear one
+        // colour, a guess by joined ink where shadows join. To undo: leave `touched` unsaid, and the word is read with the ink left to it.
         if (spilt !== null && !touched) for (let j = -1; j <= 1 && !touched; j += 1) for (let i = -1; i <= 1 && !touched; i += 1) {
           const sx = x + i, sy = y + j;
           if (sx >= x0 && sx < x1 && sy >= y0 && sy < y1 && spilt[(sy - y0) * (x1 - x0) + (sx - x0)] === 1) touched = true;

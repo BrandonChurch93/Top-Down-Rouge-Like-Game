@@ -900,6 +900,9 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room,
       // A body not met stays a silhouette under its padlock (the loop above) and wears the well of the chosen as
       // any tile does: its rim says which body the page beside shows (rulings/LR487.md point 30 read with LR514's
       // note; the Armoury's twin is row O3267). A layout's `effect` alone is painted by no code.
+      // PICK J93 (game-plan/GAME-PLAN-text.md l.607, the lock's line of the Bestiary, names no look of a locked
+      // tile that is the one chosen): what marks a tile is drawn on a locked tile as on any. The lock's detail
+      // is the build's own layout and NOT APPROVED. To undo: leave a tile of a body not met out of this block.
       to.part = look.part;
       if (look.effect !== undefined) to['effect'] = look.effect; else delete to['effect'];
       const name = nameIn(to);
@@ -1023,6 +1026,9 @@ export function closed(view: BestiaryView): BestiaryView {
  * (the lands and their names are the data's and do not change while the page stands). A press is asked for
  * every control of a composing where the page has no save (src/app/core.ts `shut`), and going through every
  * name each time was a fault (tests/ui/binders/codex_bestiary-press-once.test.ts).
+ * PICK J39 (the Bestiary's rules name what a press does and not when its tables are made): made once, as
+ * the Armoury's (src/ui/binders/codex_armoury.ts `once`), being read from src/data and the carried files
+ * alone. To undo: make the table at each asking.
  */
 let chips: Map<string, (typeof rosters)[number]> | null = null;
 function chipLands(): ReadonlyMap<string, (typeof rosters)[number]> {

@@ -56,6 +56,7 @@ export const SHAKE = {
  * After the screen's own pairs, the pair of each for each device: a screen bound on the moment the data's builder
  * laid for a device (src/ui/device-caps.ts `screenElements`) takes its forced list from that device's moment of
  * the forced list (`deviceMoment` names both; a pair whose files are not carried is asked for and not found).
+ * PICK J57 (game-plan/GAME-PLAN-settings.md l.254 and LR402 name the caps of a device and no pair of its moments): the devices' pairs stand after the screen's own. To undo: `own` alone.
  */
 export const shakePairs = (): (readonly [string, string])[] => {
   const own: (readonly [string, string])[] = [[SHAKE.plain, SHAKE.forced], ...SHAKE.under.map((m) => [m, `${m}${SHAKE.built}`] as const)];

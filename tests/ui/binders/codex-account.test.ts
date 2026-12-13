@@ -81,7 +81,12 @@ describe('the Bestiary reads the account (O2687)', () => {
 describe('the Achievements read the account (O2687)', () => {
   const [one, two] = achievements.achievementIds() as [string, string];
   const account = (done: Record<string, number>): Kept => ({ ...poor(), records: { ...poor().records, achievements: done } });
-  /** Every task of the catalogue at the count of a thing that has not happened (O3257: an account's missing record reads so). */
+  /**
+   * Every task of the catalogue at the count of a thing that has not happened (O3257: an account's missing record reads so).
+   * PICK J75 (O3257's reading of the plan: a task with no record stands at nought): the two clauses below that
+   * held the view's `done` equal to the bare record, and empty for an account with none, ask the record over
+   * a nought for every task. To undo: the bare record, and an empty one.
+   */
   const NOUGHTS: Record<string, number> = Object.fromEntries(achievements.achievementIds().map((id) => [id, 0]));
   it('its purse is the account\'s gold', () => {
     expect(achievements.viewOf(poor()).wallet).toBe(GOLD);

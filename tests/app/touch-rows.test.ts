@@ -97,6 +97,8 @@ describe('touch_stick_size (GAME-PLAN-settings.md l.46; BALANCE-feel.md l.271): 
       expect(stick.steer()).toEqual({ x: STEER_GRID, y: 0 });
       // By the one rule of a stick's tilt (the lead's ruling of Dec 11, 2026, 11:57 AM MT, row O3153): the full tilt
       // at `steer_full_tilt` of the radius, the sensitivity at its start; not half the tilt at half the radius.
+      // PICK J49 (the same ruling names its two lines and not this third): the full tilt is asked at
+      // `steer_full_tilt` of the radius over the sensitivity, not at the radius. To undo: ask it at `reach`.
       stick.move(LAND.x + reach * FULL_TILT, LAND.y);
       expect(stick.steer()).toEqual({ x: up(FULL_TILT), y: 0 });
     });
