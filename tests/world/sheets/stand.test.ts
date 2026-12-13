@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { FrameStand } from '../../../src/contracts/world';
 import { drop, frameInfo, hold, type FrameInfo, type PackJson } from '../../../src/world/sheets/pack';
 import { ROOT } from '../../../pipeline/art/pack.mjs';
+import packs from '../../../src/world/sheets/packs.json';
 
 /**
  * The time limit of every test of this file, a named number of its own (the lead's rule of
@@ -54,9 +55,13 @@ describe('what stands and what lies flat', () => {
   it('is carried untouched into the pack\'s frame record, and no other frame of the pack says it', () => {
     const byPack = new Map<string, Said[]>();
     for (const r of rows) byPack.set(r.pack, [...(byPack.get(r.pack) ?? []), r]);
+    let read = 0;
     for (const [name, list] of byPack) {
       const json = packOf(name);
-      if (json === null) continue; // a pack passed by whole (pipeline/art/held.json): nothing of it lies in public/assets/
+      // a pack passed by whole (pipeline/art/held.json): nothing of it lies in public/assets/, and the list of
+      // the packs (src/world/sheets/packs.json) does not name it; a pack the list names and the folder lacks is a fault
+      if (json === null) { expect(packs.packs, name).not.toContain(name); continue; }
+      read += 1;
       const keys = new Set(list.map((r) => r.key));
       for (const r of list) {
         const f = json.frames[r.key] as (FrameInfo & { lies?: unknown; top?: unknown }) | undefined;
@@ -69,11 +74,14 @@ describe('what stands and what lies flat', () => {
         expect((f as { top?: unknown }).top, key).toBeUndefined();
       }
     }
+    // the clause asks something: with every pack passed by it would hold nothing
+    expect(read).toBeGreaterThan(0);
   });
 
   it('is given on by frameInfo, in the contract\'s own words', () => {
     const json = packOf('la1');
-    if (json === null) return;
+    // the land not packed: nothing to ask, and then the list of the packs does not name it
+    if (json === null) { expect(packs.packs).not.toContain('la1'); return; }
     hold(json); held.push(json);
     const mine = rows.filter((r) => r.pack === 'la1');
     expect(mine.length).toBeGreaterThan(0);

@@ -282,6 +282,13 @@ describe('the game\'s own pack of land 1', () => {
   const file = join(ROOT, 'public/assets/la1/pack.json');
   const json = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as PackJson) : null;
 
+  // The three clauses below ask nothing where the land's pack is not on disk (a land passed by whole). That is so
+  // only while the list of the packs does not name the land: a land the list names and the folder lacks is a fault.
+  it('lies on disk where the list of the packs names the land, and only there', () => {
+    const list = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
+    expect(json !== null).toBe(list.includes('la1'));
+  });
+
   it('holds every part of bodies as a group, and the floor, the walls and the props in its base', () => {
     if (json === null) return;
     expect(Object.keys(json.groups ?? {}).length).toBeGreaterThan(0);
@@ -306,15 +313,20 @@ describe('the game\'s own pack of land 1', () => {
 
   it('finds the group of every line the bodies\' folders name for it: the part its row says', () => {
     if (json === null) return;
+    let rows = 0;
     for (const row of PAINTED.filter((p) => p.pack === 'la1' && json.parts[p.part] !== undefined)) {
-      for (const form of row.forms) expect(groupOfLine(json, 'enemy', row.id, form), `${row.id} ${form}`).toBe(groupOfPart(json, row.part));
+      for (const form of row.forms) { rows += 1; expect(groupOfLine(json, 'enemy', row.id, form), `${row.id} ${form}`).toBe(groupOfPart(json, row.part)); }
     }
     // a big body's line names no part: its look's own row gives the group, and the group holds that look
+    let lines = 0;
     for (const line of bodyLines().filter((l) => l.pack === 'la1' && json.looks.some((k) => k.look === l.look))) {
+      lines += 1;
       const group = groupOfLine(json, 'enemy', line.look, line.form);
       expect(group, `${line.look} ${line.form}`).not.toBeNull();
       expect(json.looks.some((k) => k.look === line.look && groupOfPart(json, k.part) === group), line.look).toBe(true);
     }
+    // each half asks something: a pack that held no part the rows name, or no look the lines name, would ask nothing
+    expect([rows > 0, lines > 0]).toEqual([true, true]);
   });
 });
 

@@ -63,10 +63,14 @@ describe('the set a frame is laid with', () => {
 
   it('a frame that is in the pack under a layer\'s name of another key is not taken for it: the word must begin the name', () => {
     // `${KEY}` does not begin with a layer's word, though a frame of the pack ends as it does past a layer's length
+    let asked = 0;
     for (const layer of layers) {
       const tail = KEY.slice(layer.length);
       if (!tail) continue;
+      asked += 1;
       expect(set(`${PART}/${KEY}`, [`${PART}/${KEY}`, `${PART}/${tail}`])).toBe(`${PART}/${KEY}`);
     }
+    // the clause asks something: were every layer's word as long as the key, it would ask nothing
+    expect(asked).toBeGreaterThan(0);
   });
 });
