@@ -2312,7 +2312,11 @@ export class SceneModel {
         seen.until = sh.until;
       }
       seen.left = -1;
-      seen.sense = sweepSense(sh, aimAngle(state));
+      // THE SENSE IS SAID ONCE, ON THE FIRST TICK THE SCENE SEES THE SHAPE, AND KEPT (row O3669; the effects'
+      // painter's find of Dec 13, 2026, 7:45:58 AM MT): the rules keep a side cut's facing from its wind-up
+      // (src/sim/weapons/greatsword.ts, `faced`), so its middle stands while his aim turns; read anew on each
+      // tick the sense turned to its mirror inside the cut. To undo: say it on every tick, as before.
+      if (first) seen.sense = senseFirstSeen(sh, this.shapesSeen, now, aimAngle(state));
       if (follows) {
         seen.dx = it.x - px;
         seen.dy = it.y - py;
@@ -7478,6 +7482,30 @@ function sweepSense(sh: WeaponShape, face: number): 1 | -1 {
   if (side < -SIDE_EPS) return CLOCKWISE === 1 ? -1 : 1;
   return 1;
 }
+
+/**
+ * The sense a shape says for its life, found on the first tick the scene sees it (row O3669): that of the
+ * aim of that tick (sweepSense), but for a cut that follows its tell.
+ * PICK (game-plan/BALANCE-weapons.md l.124 names the sense of each cut and is silent on the tick it is read
+ * on; the rules give a shape no kept aim, kit/REQUESTS.md R24): a sector first seen says the sense kept by
+ * another sector of the same slot with the same middle and half angle that the scene saw on this
+ * tick or the tick before, where there is one: the rules lay a cut's tell and the cut itself as two shapes
+ * on one arc (src/sim/weapons/greatsword.ts), the cut beginning the tick after its tell ends, and he may
+ * turn inside the wind-up. Of several, the one the scene saw first. To undo: the loop (every sector first
+ * seen then says the sense by the aim of its own first tick).
+ */
+function senseFirstSeen(sh: WeaponShape, seenAll: ReadonlyMap<number, SeenShape>, now: number, face: number): 1 | -1 {
+  const s = sh.shape;
+  if (s.kind === 'sector') {
+    for (const [id, was] of seenAll) {
+      const it = was.item;
+      if (id === sh.id || was.tick < now - 1 || it.shape !== 'sector') continue;
+      if (it.value === sh.slot && it.angle === s.dir && it.arc === s.halfAngle) return was.sense;
+    }
+  }
+  return sweepSense(sh, face);
+}
+
 /** Under this sine a sector's middle is on the facing or straight behind it: a rounding of an angle, not a side. */
 const SIDE_EPS = 1e-9;
 

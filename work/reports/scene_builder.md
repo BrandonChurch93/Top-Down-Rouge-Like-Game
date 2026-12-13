@@ -5,6 +5,34 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O3669: THE SENSE OF A SECTOR'S SWEEP IS SAID ONCE FOR THE CUT'S LIFE (the keeper's row O3669; the effects painter's find of Dec 13, 2026, 7:45:58 AM MT; the lead's scene245 (5) of 7:47 AM MT and scene248 of 7:56 AM MT; over 8f2f55f39e2f63423a2686f8557620da35a836c6)
+
+- WHAT STOOD: the scene said the sense of a sector's sweep (the item's `facing`) anew from the knight's aim of each tick (model.ts l.2315). The rules keep a side cut's facing from the first step of its wind-up (src/sim/weapons/greatsword.ts, `faced`), so the cut's middle stands while his aim turns: once he had turned past it, the sense was its mirror inside the cut.
+- THE CURE, two files (33 lines in, 1 out):
+  - src/scenes/level/model.ts (29 in, 1 out; d7d9d71350e6ea5e9112020499334d88b13df19c to 38a9b01b2d9926d4b2677c664be43ce48a52b708): the sense is said on the first tick the scene sees the shape and kept (l.2315 to l.2319; `first` is set at l.2289, true where the scene holds no entry of the shape's id yet); the new function senseFirstSeen after sweepSense (l.7485 to l.7507). A scene never ticked with the state says the sense by his aim as it stands, as before (l.5987).
+  - src/contracts/world.ts (4 in, 0 out; 751dd084871886ca952aea358e54b29fa1d933f9 to 80d3a4858959ebd7703a0a94c147d0ef42aca540): ONE sentence more at `facing` (l.545 to l.548), the lead's yes by path of scene248; the old words stay; no field, no type.
+- PICK 1, marked at senseFirstSeen with its undo (pr247, pr250): a sector first seen says the kept sense of another sector of the same slot, middle and half angle that the scene saw on this tick or the tick before: a cut on the arc of its tell says its tell's (the rules lay tell and cut as two shapes on one arc, and he may turn inside the wind-up). game-plan/BALANCE-weapons.md l.124 names the sense of each cut and is silent on the tick it is read on. To undo: the loop.
+- NOT HELD BY A TEST: the sentence in world.ts; the clause of l.7502 that the other shape be a sector. OWED BY OTHERS: a kept aim on the shape from the rules (kit/REQUESTS.md R24) would be the lasting word. The whole round's start (firstAngle) is row O3674, not in this head.
+- THE NEW TEST tests/scenes/level/sweep-sense-kept.test.ts (158 l, five tests, 12 lines with an expect; 19b79bc4a459d9d65325306bccf973633c677364): T1 a cut keeps the sense of its first tick on every tick and picture while he turns about; T2 kept by the shape, not one for all; T3 a cut says its tell's, another slot, middle or half angle its own; T4 two ticks after the tell left it says its own; T5 a scene never ticked says the sense as he stands. The test says his way as 0 or pi by his facing on level ground (l.31), where weapon-shapes.test.ts takes facingAngle(state): named by floor reader 2, it stands.
+- THE RIDES, 15, named to floor reader 2 before the first (his GO with K1's yes 8:19:20 AM MT), each once, alone, niced, all as looked for (ride, end, seconds, exit and low MB, what it said):
+  - 1 RED; 8:20:04 AM; 10 s; exit 1 low 1999; T1 l.91, T2 l.105, T3 l.127, T4 green, T5 green
+  - 2 GREEN; 8:20:29 AM; 8 s; exit 0 low 1996; T1 green, T2 green, T3 green, T4 green, T5 green
+  - 3 TYPES; ended 8:20:42 AM df 2011; exit 1 seconds 2 faults 1: in the control 1, elsewhere 0
+  - 4 CONTROL A; 8:21:02 AM; 8 s; exit 1 low 1996; T1 l.86, T2 l.104, T3 l.116, T4 l.145, T5 l.153 | AS LOOKED FOR
+  - 5 CONTROL B; 8:21:15 AM; 8 s; exit 1 low 1996; T1 green, T2 green, T3 l.128, T4 green, T5 green | AS LOOKED FOR
+  - 6 CONTROL C; 8:21:29 AM; 8 s; exit 1 low 1996; T1 green, T2 l.104, T3 l.129, T4 green, T5 green | AS LOOKED FOR
+  - 7 CONTROL D; 8:21:43 AM; 9 s; exit 1 low 1996; T1 green, T2 green, T3 l.130, T4 green, T5 green | AS LOOKED FOR
+  - 8 CONTROL E; 8:21:57 AM; 8 s; exit 1 low 1996; T1 green, T2 green, T3 green, T4 l.145, T5 green | AS LOOKED FOR
+  - 9 CONTROL F; 8:22:10 AM; 8 s; exit 1 low 1995; T1 green, T2 green, T3 green, T4 green, T5 l.155 | AS LOOKED FOR
+  - 10 NEIGHBOUR weapon-shapes; 8:22:35 AM; 9 s; exit 0 low 1995; Tests  7 passed (7)
+  - 11 NEIGHBOUR under-knight-shapes; 8:22:49 AM; 9 s; exit 0 low 1995; Tests  3 passed (3)
+  - 12 NEIGHBOUR light-layers; 8:23:03 AM; 9 s; exit 0 low 1994; Tests  10 passed (10)
+  - 13 NEIGHBOUR wing-sweep; 8:23:17 AM; 9 s; exit 0 low 1994; Tests  10 passed (10)
+  - 14 NEIGHBOUR wing-sweep-laid; 8:23:31 AM; 8 s; exit 0 low 1994; Tests  7 passed (7)
+  - 15 NEIGHBOUR world-sweep-at; 8:23:41 AM; 4 s; exit 0 low 2009; Tests  4 passed (4)
+- NOT RUN: the whole test list, the pipeline, the type check of the project, any still, sweep-under, tests/world, tests/ui. MANIFEST and the stored rides: NOT MOVED, STATED. Pictures: UNKNOWN whether a stored picture moves (no stills on this seat).
+- WHAT A PLAYER SEES: a side cut of the Greatsword sweeps the one way from its tell to its end, however he turns under it.
+
 ## O2121: THE LIGHT OF THE WING SWEEP LIES WHERE THE RULES LAID IT, AND ITS BOXES SAY HIS FACING AND HIS WAY (the keeper's row O2121; the lead's fx174 (1) of Dec 13, 2026, 6:16 AM MT and his scene242 of 6:45 AM MT; over 968b72d2901e6f1f7dd953847a72e11712ad1bf8)
 
 - WHAT STOOD: with Flashing on the two boxes of the look mutation_holy were listed anew on every picture, from the knight's shown place across his way of that step: the light rode and turned with him. A painter of the sweep could not tell where it was struck nor which way he faced and rode then.
@@ -11008,3 +11036,31 @@ The shake slider's setter; a word for "this hazard is a warning"; the ring's gap
 entry marks; a weapon's swing; the tick a tell starts; an enemy's facing; the sizes of ground things; `pos`
 on eliteWithdrawn; the ring's would-be spot through the warning (J, same field, coming).
 - Dec 13, 5:42 AM MT, scene241: the step at the fall of my turn of 5:40 AM was row O2797, the scratch folder /tmp/o2797 (cure.py, cure.diff, the test text, check), the act WRITING: the texts for floor reader 2 before anything is laid. Nothing laid in the tree, nothing ridden, nothing mailed. Which line I was writing I cannot read back.
+- Dec 13, 7:44 AM MT, scene244: the step at the fall of my turn of 7:41 AM was the keeper's next guard, the test tests/scenes/level/barrier-gives-way.test.ts, the scratch file /tmp/guard2/turn.py (the script of its controls), the act WRITING. Not row O2797 of 5:36 and 5:40 AM, and not row O2121, which stood committed at 8f2f55f39e2f63423a2686f8557620da35a836c6 and read by floor reader 2. The file was not written; nothing of that guard is laid, ridden or mailed.
+- Dec 13, 7:48 AM MT, scene245: the last act read before the fall of my turn of 7:45 AM was again the keeper's next guard, the test tests/scenes/level/barrier-gives-way.test.ts, the scratch file /tmp/guard2/turn.py (written 7:45:24 AM, 884 B), the act WRITING; the falling step itself is not read. The guard has felled the turn twice (7:41, 7:45 AM): by scene245 (3) it is LAID DOWN as it stands, nothing of it ridden, nothing of it in the tree; its scratch stays in /tmp/guard2 (the test's copy, PLAN-draft.tsv of 29 controls not sent to anyone, turn.py begun). Floor reader 2 names the seat that takes that one row; every other row stays mine.
+- Dec 13, 7:49 AM MT: floor reader 2 (7:49:03 AM) names THE MARKS PAINTER for the guard tests/scenes/level/barrier-gives-way.test.ts. /tmp/guard2 is left as it lies, its files and md5: barrier-gives-way.test.ts 41a1f210fe12e90e2fc9b8874be4d6b1; PLAN-draft.tsv bea0e8c570146549fb9eb7576796b1e2; turn.py 44cca6f1174ae29db2e8757df5b00bdf; show.err d41d8cd98f00b204e9800998ecf8427e; 
+- Dec 13, 7:54 AM MT, scene247: the last act read before the fall of my turn of 7:53 AM was row O3669 (the Greatsword's sense), the scratch files /tmp/gsense/t4.part and /tmp/gsense/sweep-sense-kept.test.ts (both written 7:53:29 AM), the act WRITING the new test in parts; the falling step itself is not read. The first fall at this row. Nothing of the row is in the tree, nothing ridden.
+- Dec 13, 7:56 AM MT, O3669: next act: WRITING /tmp/gsense/cure.py, part 1 (the line of the kept sense in src/scenes/level/model.ts).
+- Dec 13, 7:57 AM MT, O3669: next act: WRITING /tmp/gsense/cure-b.txt (the function senseFirstSeen with PICK 1, for src/scenes/level/model.ts after sweepSense).
+- Dec 13, 7:58 AM MT, O3669: next acts: one clause more in /tmp/gsense/cure-b.txt (a tick ahead of now), then WRITING /tmp/gsense/cure-c.txt (the one sentence for src/contracts/world.ts at facing, the lead's yes by path of scene248).
+- Dec 13, 7:58 AM MT, O3669: next act: WRITING /tmp/gsense/cure.py (lays cure-a, cure-b into src/scenes/level/model.ts and cure-c into src/contracts/world.ts; nothing ridden yet).
+- Dec 13, 7:59 AM MT, O3669: next act: REWRITING the body of the function in /tmp/gsense/cure-b.txt (fewer clauses: the slot alone, no word of the weapon, no word of the round or of a tick ahead), by short commands.
+- Dec 13, 8:00 AM MT, O3669: next act: ADDING to /tmp/gsense/sweep-sense-kept.test.ts one helper (a sector of half the half angle) and in T3 one shape and one expect line (another half angle says his way's own).
+- Dec 13, 8:00 AM MT, O3669: next act: WRITING /tmp/gsense/lines172.txt and /tmp/gsense/tree2-more20.sh (the sparse step for the new test's path; a NEW text beside tree2-more19.sh, for K1 to read; not ridden).
+- Dec 13, 8:03 AM MT, O3669: the sparse step done (K1's yes, 172 lines). next act: WRITING /tmp/gsense/turn.py, part 1 (head and the texts to take), the controls of the new test.
+- Dec 13, 8:03 AM MT, O3669: next act: WRITING /tmp/gsense/turn.py, part 2 (the six controls A to F and what is looked for), then its foot taken from /tmp/o2121/turn.py by a command.
+- Dec 13, 8:04 AM MT, O3669: next act: WRITING /tmp/gsense/got.py by a command over /tmp/o2121/got.py (the test's name, five tests in place of seven).
+- Dec 13, 8:05 AM MT, O3669: next act: WRITING /tmp/gsense/tsconfig16.json (tsconfig15.json and ONE file more, the new test) and /tmp/gsense/types16.sh part 1 (the narrow read of the types; a NEW text, the deputy's to read).
+- Dec 13, 8:06 AM MT, O3669: next act: WRITING /tmp/gsense/ctl.sh by a command over /tmp/o2121/ctl.sh (its folder, its four files, its ids, its sums turned); not ridden.
+- Dec 13, 8:06 AM MT, O3669: next act: WRITING /tmp/gsense/ORDER.md part 1 (the texts and the pick), for floor reader 2 BEFORE anything is laid.
+- Dec 13, 8:06 AM MT, O3669: next act: WRITING /tmp/gsense/ORDER.md part 2 (the 15 rides, what is looked for, the risks).
+- Dec 13, 8:07 AM MT, O3669: the texts are with floor reader 2 (8:07 AM), nothing laid. next act: WRITING /tmp/gsense/msg-red.txt (the RED commit's message), after a read of /tmp/o2121c/msg-red.txt.
+- Dec 13, 8:07 AM MT, O3669: next act: WRITING /tmp/gsense/msg-cure.head and msg-cure.foot (the CURE commit's message but its measures), after a read of /tmp/o2121c/msg-cure.txt.
+- Dec 13, 8:08 AM MT, O3669: next act: WRITING /tmp/gsense/entry.head (the record's entry for O3669 but its rides), in one short piece.
+- Dec 13, 8:18 AM MT, O3669: floor reader 2's read of 8:17:32 AM: no line against; the rides wait on K1's word through him. next act: two clauses more in /tmp/gsense/entry.head (where first is set; the test's own word of his way).
+- Dec 13, 8:19 AM MT, O3669: GO of floor reader 2 with K1's yes (8:19:20 AM) for the 15 rides. next act: LAYING tests/scenes/level/sweep-sense-kept.test.ts into the second tree by cp (the test alone), then ride 1, RED.
+- Dec 13, 8:20 AM MT, O3669: ride 1 RED as looked for (3 failed, 2 passed; T1 l.91, T2 l.105, T3 l.127). next act: LAYING the cure by cp of /tmp/gsense/keep/model.cured.ts and keep/world.cured.ts over src/scenes/level/model.ts and src/contracts/world.ts, then ride 2, GREEN.
+- Dec 13, 8:23 AM MT, O3669: the 15 rides are done, all as looked for (ends 8:20:04 to 8:23:41 AM). next act: WRITING /tmp/gsense/RIDES.txt by a command over the kept outputs (one row a ride).
+- Dec 13, 8:23 AM MT, O3669: next act: WRITING /tmp/gsense/msg-red.mid and msg-cure.mid (the measures, from RIDES.txt), then the two messages put together by cat.
+- Dec 13, 8:24 AM MT, O3669: next act: WRITING /tmp/gsense/entry.md (entry.head, the 15 rows from RIDES.txt, what a player sees) by a command; then LAYING it into work/reports/scene_builder.md before the head of O2121.
+- Dec 13, 8:24 AM MT, O3669: the entry is laid above (l.8). next acts: /tmp/gsense/STAGED.txt in scratch, the texts to floor reader 2, then the two commits by /tmp/o2146/commit.sh and the CLOSE; no line more is laid in this record before the CURE commit (the foot lines after it ride with the next head).

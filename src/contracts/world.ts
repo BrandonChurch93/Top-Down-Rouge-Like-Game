@@ -542,6 +542,10 @@ export interface WorldItem {
    * (game-plan/BALANCE-weapons.md l.124: a cut on the knight's left sweeps from his left to his right, the
    * cut on his right mirrors it, a whole round turns clockwise), told by the sector's middle beside the
    * knight's facing of the same tick; 1 on every other shape.
+   * The sense is said once: it is that of the first tick the scene listed the shape, the same on every tick
+   * and every picture of its life and of the steps it is listed on after it left the rules' list, however
+   * the knight turns under it (row O3669; a cut laid on the arc of its tell says its tell's: model.ts,
+   * senseFirstSeen).
    * A shape that follows the knight lies between two ticks as he does. A shape gone from the rules' list
    * is listed on, where it last was, for a short time of the scene's (kinds.ts, SHAPE_KEPT_S; but two sorts
    * have a time of their own. One (kit/REQUESTS.md R91): a mutation line's circle whose first tick is its
