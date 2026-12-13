@@ -5,6 +5,7 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { inflateSync } from 'node:zlib';
 import { at, readJson } from '../lib.mjs';
 import { pngBytes } from '../browser.mjs';
 import { SEAM, windowSpecs } from '../playproof.mjs';
@@ -119,6 +120,64 @@ export function pngSize(bytes) {
 }
 
 export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
+/** What a PNG's first chunk says after its size: bits a sample, the kind of colour, and whether its rows are woven. */
+const PNG_BITS_AT = 24;
+const PNG_COLOUR_AT = 25;
+const PNG_WOVEN_AT = 28;
+/** The kinds of colour read here, by the bytes a pixel: red, green, blue; and those with how far it is see-through. */
+const PNG_BYTES_A_PIXEL = { 2: 3, 6: 4 };
+const PNG_BITS = 8;
+const OPAQUE = 255;
+
+/**
+ * The pixels of a PNG, four bytes each (red, green, blue, how far see-through), row by row from the top:
+ * { width, height, data }. Read with node's own inflate and the five filters of a PNG's rows, so that the walk
+ * can look at the very bytes of a still it kept (tools/lib/walk-list.mjs, ringSides) with no browser and no
+ * package. It reads what the page's canvas writes: eight bits a sample, colour with or without the fourth
+ * byte, rows not woven; anything else is refused by name.
+ * @param {Buffer} bytes a PNG
+ */
+export function pngPixels(bytes) {
+  const { width, height } = pngSize(bytes);
+  const [bits, colour, woven] = [bytes[PNG_BITS_AT], bytes[PNG_COLOUR_AT], bytes[PNG_WOVEN_AT]];
+  const per = PNG_BYTES_A_PIXEL[colour];
+  if (bits !== PNG_BITS || per === undefined || woven !== 0) throw new Error(`This PNG is not read here: ${bits} bits a sample, colour kind ${colour}${woven ? ', woven rows' : ''}.`);
+  const parts = [];
+  for (let at = PNG_HEAD.length; at + 8 <= bytes.length;) {
+    const length = bytes.readUInt32BE(at);
+    if (bytes.toString('latin1', at + 4, at + 8) === 'IDAT') parts.push(bytes.subarray(at + 8, at + 8 + length));
+    at += length + 12;
+  }
+  const raw = inflateSync(Buffer.concat(parts));
+  const row = width * per;
+  if (raw.length !== (row + 1) * height) throw new Error(`This PNG holds ${raw.length} bytes of rows, not the ${(row + 1) * height} of ${width} x ${height}.`);
+  const data = new Uint8Array(width * height * 4);
+  let before = new Uint8Array(row);
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (row + 1)];
+    const line = raw.subarray(y * (row + 1) + 1, (y + 1) * (row + 1));
+    const now = new Uint8Array(row);
+    for (let i = 0; i < row; i++) {
+      const left = i >= per ? now[i - per] : 0;
+      const up = before[i];
+      const corner = i >= per ? before[i - per] : 0;
+      let add = 0;
+      if (filter === 1) add = left;
+      else if (filter === 2) add = up;
+      else if (filter === 3) add = (left + up) >> 1;
+      else if (filter === 4) { const p = left + up - corner; const [a, b, c] = [Math.abs(p - left), Math.abs(p - up), Math.abs(p - corner)]; add = a <= b && a <= c ? left : b <= c ? up : corner; }
+      else if (filter !== 0) throw new Error(`This PNG's row ${y} has the filter ${filter}, which no PNG has.`);
+      now[i] = (line[i] + add) & OPAQUE;
+    }
+    for (let x = 0; x < width; x++) {
+      const [from, to] = [x * per, (y * width + x) * 4];
+      data[to] = now[from]; data[to + 1] = now[from + 1]; data[to + 2] = now[from + 2]; data[to + 3] = per === 4 ? now[from + 3] : OPAQUE;
+    }
+    before = now;
+  }
+  return { width, height, data };
+}
 
 /**
  * One picture of the game as it stands, written as a PNG. Gives { file, bytes, sha256, width, height }.
@@ -281,6 +340,71 @@ export async function turnBack(hand, turned) {
   for (let k = 0; k < turned.turns; k++) await hand.turn(-1);
   const now = await hand.picture();
   if (now !== turned.first) throw new Error(`the list did not come back to where it stood: after ${turned.turns} turns up the picture is ${now.slice(0, 12)}, and it was ${turned.first.slice(0, 12)} before the list was turned`);
+}
+
+/**
+ * The door by which the walk's hand reaches the lists of a real page (tools/lib/walk-list.mjs, bringLists and
+ * putBack): `lists()` is the page's own word of its lists (window.game.lists(), src/app/list-boxes.ts: each by
+ * its name, its box in the canvas's pixels, how far it can move and has), `turn(list, by)` one turn of the wheel
+ * over the list's middle by so many of the list's own pixels, heard by the page as a player's wheel is (src/app/
+ * game.ts, onWheel: the list under the pointer), and two pictures of the page's clock awaited after it.
+ * THE WHEEL IS SENT WITH NO MOVE OF THE POINTER (the browser's own door, Input.dispatchMouseEvent of a
+ * mouseWheel at the place): a pointer laid over a list could light a control under it, in this still and in
+ * the ones after it. The place is the list's middle brought from the canvas's pixels to the page's by the
+ * canvas's own box (as tools/playproof.mjs `pagePoint` does); the turn is the list's pixels over the window's
+ * device scale, since the page takes a turn in the page's pixels and lays it by that scale. `pxPerUnit()` is the
+ * canvas's pixels a unit of the layout, by which the hand lays a file's place: the layout's scale by the
+ * window's device scale, the page's own rule (src/ui/window-rule.ts, place: pxPerUnit = scale * d). No number
+ * of the game is typed here. Gives null where the page has no such word of its lists: the hand then does nothing.
+ * @param {{ evaluate(f: unknown, given?: unknown): Promise<unknown> }} page
+ * @param {{ send(method: string, params: object): Promise<unknown> }} session the page's session (context.newCDPSession(page))
+ */
+export async function wheelDoor(page, session) {
+  const has = await page.evaluate(() => typeof window.game?.lists === 'function' && typeof window.game?.core?.window === 'function');
+  if (has !== true) return null;
+  return {
+    lists: () => page.evaluate(() => window.game.lists()),
+    pxPerUnit: () => page.evaluate(() => window.showcase.layout().scale * window.game.core.window().deviceScale),
+    turn: async (list, by) => {
+      const on = await page.evaluate(() => {
+        const box = document.querySelector('canvas').getBoundingClientRect();
+        const layout = window.showcase.layout();
+        return { left: box.left, top: box.top, perX: box.width / layout.widthPx, perY: box.height / layout.heightPx, deviceScale: window.game.core.window().deviceScale };
+      });
+      const sideways = list.axis === 'x';
+      await session.send('Input.dispatchMouseEvent', {
+        type: 'mouseWheel', pointerType: 'mouse',
+        x: on.left + (list.x + list.width / 2) * on.perX, y: on.top + (list.y + list.height / 2) * on.perY,
+        deltaX: sideways ? by / on.deviceScale : 0, deltaY: sideways ? 0 : by / on.deviceScale,
+      });
+      await page.evaluate(() => new Promise((drawn) => requestAnimationFrame(() => requestAnimationFrame(drawn))));
+    },
+  };
+}
+
+/**
+ * The door of a real page's focus, for the walk's hand on it (tools/lib/walk-list.mjs, bringFocus and
+ * focusBack): `focus()` the id the page's focus stands on, by the page's own word (window.game.focus(): none
+ * while no key was the last device); `press(key)` one key pressed and let go as a player's hand does, and two
+ * of the page's frames after it; `controls()` the page's controls and `placed(id)` what it says of one's
+ * place (its drawn box in the picture's pixels, `unseen` where a list hides it); `pxPerUnit()` the picture's
+ * pixels a unit of the layout (the page's scale by the window's device scale: the ring's lines are laid by
+ * it). No pointer is moved or pressed. Gives null where the page has no such word of its focus.
+ * @param {{ evaluate(f: unknown, given?: unknown): Promise<unknown>, keyboard: { press(key: string): Promise<unknown> } }} page
+ */
+export async function keysDoor(page) {
+  const has = await page.evaluate(() => typeof window.game?.focus === 'function' && typeof window.game?.controls === 'function' && typeof window.game?.placed === 'function' && typeof window.game?.core?.window === 'function');
+  if (has !== true) return null;
+  return {
+    focus: () => page.evaluate(() => window.game.focus()),
+    press: async (key) => {
+      await page.keyboard.press(key);
+      await page.evaluate(() => new Promise((drawn) => requestAnimationFrame(() => requestAnimationFrame(drawn))));
+    },
+    controls: () => page.evaluate(() => window.game.controls().map((c) => ({ id: c.id, enabled: c.enabled }))),
+    placed: (id) => page.evaluate((asked) => window.game.placed(asked), id),
+    pxPerUnit: () => page.evaluate(() => window.showcase.layout().scale * window.game.core.window().deviceScale),
+  };
 }
 
 /** A still's record in words, where its list was turned: how far, in how many turns, and the picture it was before. */
