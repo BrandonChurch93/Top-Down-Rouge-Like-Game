@@ -23,6 +23,8 @@ const LIMIT_LINE = /^LIMIT = ([\d_]+)\b/m.exec(readFileSync(resolve('assets-src/
 const LIMIT = LIMIT_LINE === null ? NaN : Number(LIMIT_LINE[1]!.split('_').join(''));
 /** The two windows the order names. */
 const WINDOWS = ['wide', 'phoneUpright'] as const;
+/** The house's own windows and seed, by their names (config/showcase.json, as hold-end.test.ts reads its windows): no size and no seed is typed here. */
+const SHOW = JSON.parse(readFileSync(resolve('config/showcase.json'), 'utf8')) as { seed: number; windows: Record<string, { width: number; height: number }> };
 
 describe('a pack of the level half frozen, beside the same pack free (O1216, BUILD-53 6 (d), BUILD-56 2)', () => {
   it('the record is of a tree with no uncommitted file, and nothing it stands on has changed since', () => {
@@ -54,6 +56,9 @@ describe('a pack of the level half frozen, beside the same pack free (O1216, BUI
     expect(Object.keys(m.windows).sort()).toEqual([...WINDOWS].sort());
     for (const w of WINDOWS) {
       const win = m.windows[w]!;
+      // the record is of the house's own two windows and of its seed: their names alone hold neither
+      expect([win.width, win.height], w).toEqual([SHOW.windows[w]!.width, SHOW.windows[w]!.height]);
+      expect(win.seed, w).toBe(SHOW.seed);
       expect(Object.keys(win.cases).sort()).toEqual(['full', 'mark']);
       for (const c of Object.values(win.cases)) {
         expect(Math.abs(2 * c.heldInView - c.inView), `${w}, step ${c.step}`).toBeLessThanOrEqual(1);
