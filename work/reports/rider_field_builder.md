@@ -1,3 +1,120 @@
+## Dec 13, 2026, 12:00 AM MT: ROW O3164, RED THEN CURE: THE REVIVE PROMPT'S GUARD IS THE GREATER OF THE DATA'S NUMBER AND THE PLAYER'S ROW; 9e401b3d PASSED AND PUSHED; THE KEEPER'S LOT 2054 READ; MANIFEST NOT MOVED; NO STORED RIDE MOVES (STATED)
+
+9e401b3d5061c007f76dff31b17906d5462831ae (the entry below, over the four marks of
+15a9cb03ddbabce0e999be413af4bd08f5bb5962): PASSED by floor reader 9 at 11:50:45 PM, Dec 12, pushed at 11:50:57 PM
+by S6, one try, exit 0, read back by ls-remote alone.
+
+THE HEAD NOW: agent/rider-rise-pool, two commits over 9e401b3d:
+- dde7b531d42ecd339dd3ac9d46c63fcc1f01f135 (tree fe766127e63049e0bca984df053e2394545d5d40), RED: the failing
+  test alone, tests/sim/rider/revive-guard-player.test.ts, 161 lines, new;
+- 54238c774f039a2dc71b77add490a1af2423c3e9 (tree ddbc1edba9e0d0c2b8a6e6cbbfd2636b0cb93633), CURE:
+  src/sim/rider/index.ts alone, 17 lines in, 6 out.
+A FAULT OF THE CURE'S MESSAGE, SAID HERE: it says "17 lines in, 5 out". The count by git (diff --numstat, read
+before the commit and not carried into the message) is 17 in, 6 out. No amend is made; this line is the right
+count.
+
+WHY THIS NAME AND NOT A NEW ONE (my pick by rule 24 (1)): the keeper asks ONE head for the row; a new name at
+origin needs K1's line and a laying of a tree, and this tree is the one I hold laid. The row's two commits are
+the last two of this name, the red first, so the row is read by those two ids alone. To undo: none needed; the
+ONE head over main takes the commits by their ids whatever the name.
+
+THE ROW. O3164 of the keeper's list: the Revive prompt's guard. The rider's promptGuard read the data's
+card_input_delay_s alone, whatever the player chose in the Settings' row "Card input delay"
+(GAME-PLAN-settings.md l.58: 0.00, 0.20, 0.35, 0.50; l.18: a setting takes effect at once). The plan: STORES.md
+l.637, of the prompt, "the input guard of the card hands applies, so a press meant for the fight starts
+nothing"; exact-rules l.123 (H3) has "with fresh input guard" and no length. No line says what the prompt's
+guard is where the player set the hand's under the data's number, or to nothing.
+THE RULING BUILT: the greater of the two, the lead's working pick (his rf72 of Dec 11, later than his ct102
+"the row speaks of a hand and a card"), by the keeper's row and floor reader 7's yes of 11:49 PM, Dec 12 ("the
+red is yours in tests/sim/rider on the real loop, then the one-line cure").
+
+THE TWO MARKS in src/sim/rider/index.ts, promptGuard:
+- l.1981, the older mark, kept: the guard of a hand is used (exact-rules l.123). It gains STORES.md l.637,
+  which says so in the plan's own words; the mark stays, for l.637 stands in a row of the Store's ad and H3
+  names no length.
+- l.1985, new: the greater of the data's number and the player's (settings l.58, l.18). To undo: the ticks of
+  the player's number alone (the row rules), or of the data's alone (the row is the hand's).
+Picks in my files: one more than at 9e401b3d.
+
+THE TEST, tests/sim/rider/revive-guard-player.test.ts, on the real loop (the registry's own modules), the
+first level, the bed's two seeds, each clause at the data's own start of the view and at a view of 1 BY NAME
+(ZOOM_NONE); the fall is by the test's hand (./death-moment.test.ts has the same). 53 tests:
+(1) the modules are the real ones; the plan's row holds a value over the data's number and one under it;
+(2) at each value of the row, the prompt of a fall opens its guard by the greater of the two;
+(3) at each value, RISE AGAIN is refused on every step inside that guard and taken on the first step past it;
+(4) a run that gave no value rides on the data's number;
+(5) a value changed inside a run (the input `options`) holds at the next prompt that opens.
+No number of the game is typed: the row's values are read from the carried table (tests/sim/cards/player-delay,
+the cards and chests builder's helper, read and not touched), the rest are settings and `ticksOf`.
+NOT A TWIN: tests/app/revive-guard-look.test.ts and tests/ui/binders/revive-guard-look.test.ts hold the LOOK
+of the two buttons inside the guard and read its length from the state; ./life.test.ts holds the data's
+number on a fixture for a run that gave none. None names the length where the player chose one.
+NOT HELD: a value changed while a prompt stands (the guard is laid when the prompt opens; no line says a
+standing one is laid anew, and none is); the hand's and the chest's guards (their owners').
+
+MEASURED, Dec 12, 2026, MT, each alone, nothing beside it, on the tree named; sums read before the first
+reading and after the last, equal:
+- on the tree of dde7b531 (the test's md5 0b75225d9447f129ad74b9fd018088d8; src/sim/rider/index.ts
+  98d2216d8f2604d3f6ac590b9fb3d863): the whole type check, node_modules/.bin/tsc --noEmit, exit 0 (11:53:05 to
+  11:53:21 PM); the file alone exit 1, 12 failed, 41 passed, 0 skipped of 53 (11:53:21 PM). RED AS LOOKED FOR:
+  the twelve are clauses (2), (3) and (5) at 0.5 s, the row's one value over the data's number, on both seeds
+  at both views, and no other; "expected 21 to be 30" at (2) and (5), "expected true to be false" at (3), a
+  rise inside the guard. (A first form of the file, md5 800af628..., was ridden once at 11:52:38 PM: exit 1, the
+  same twelve; clause (3) was then turned to name the rise before the world tick and to count its steps
+  plainly. Both readings are of an uncommitted file but the second, which is the commit's.)
+- on the tree of 54238c77 (src/sim/rider/index.ts c7b685a0be9b5ca2a977acdac44b81ad; the test as above): the
+  whole type check exit 0 (11:54:44 to 11:55:00 PM); then, each exit 0, no failed, no skipped (11:55 to
+  11:59 PM): tests/sim/rider/revive-guard-player 53 of 53, life 12 of 12, rise 7 of 7, start-safe 33 of 33,
+  death-moment 5 of 5, rest-clauses 8 of 8; tests/engine-math 15 of 15; and of other owners, read alone and
+  not touched: tests/app/card-input-delay-row-sets-the-guard 13 of 13, card-input-delay-kept-and-changed 20
+  of 20, card-input-delay-app-counts 6 of 6, revive-guard-look 4 of 4,
+  decision-after-a-turn-has-a-fresh-guard 12 of 12, death-moment 6 of 6; tests/ui/binders/revive-guard-look
+  5 of 5; tests/sim/loop/guard-anew 15 of 15; tests/sim/integration/pause-ends 9 of 9.
+No narrow type check was made. Disk 10,415 MB free at 12:00 AM.
+
+NOT RUN: npm test whole, the build, skips --check, picks --check, the stored rides, the play proof, any
+picture; tests/sim/rider/rise-pool-ride.test.ts and camera-tray-windows.test.ts (whole levels; the cure
+reaches them only where a player's number is given, and they give none: STATED).
+src/data/MANIFEST.json is not moved.
+THE STORED RIDES, STATED, not replayed: none moves. MEASURED as far as read: a search of replays/, judged/ and
+bots/ of my sparse lines for the key `cardInputDelayS` names no file; with no number given the reader returns
+the data's, and the greater of the data's and the data's is the data's. UNKNOWN: a stored ride outside my
+sparse lines.
+
+WHAT A PLAYER SEES. With the Settings' row "Card input delay" at 0.50 s, the two buttons of the FALLEN prompt
+take no press for half a second from his fall, where they took one after 0.35 s before (the buttons' guarded
+look holds as long, STATED: src/ui/binders/revive_prompt.ts reads the same word of the state, overlay.inputFrom). At 0.35, 0.20 and 0.00, and with the row
+never set, nothing moves: 0.35 s as before. The numbers are the plan's row (settings l.58), named here and
+typed in no code and no test.
+
+SEEN AND NOT MINE, named to the lead in the hand-in:
+- src/sim/contract/state.ts, guardAnew (row O3188): a Resume over an open prompt, and a ride taken up at one,
+  lay the DATA's number anew. A player at 0.50 s has the shorter guard there, against the ruling built here.
+  My pick: the same greater-of-two for the prompt in guardAnew; the contract builder's file.
+- src/sim/contract/state.ts, the comment at optionNumber ("NOT EVERY READER ... the Revive prompt's guard
+  keeps card_input_delay_s of the data", ct102), and the same sentence in the NOT HELD lists of
+  tests/sim/contract/option-number.test.ts l.13 and tests/app/card-input-delay-kept-and-changed.test.ts l.56:
+  comments that say the earlier pick. No test holds it (each of those files green on the cure, or not reached
+  by it). Their owners'.
+
+THE KEEPER'S LOT 2054 (11:53 PM, Dec 12), read:
+(1) O3164: this entry.
+(2) E10, yes by rule 24 (6): a holding test in my own folder for BALANCE-build.md l.132; no row unless it
+    shows a fault. NOT BEGUN; next.
+(3) O190: kit/addenda/007-a-ring-and-the-solids.md rule 8 (l.29) rules the boss's and the giant's rings, leaves
+    the Runner's gates and a lord's ring unruled, and asks: "When one is built, measure its locks as here and
+    mail the manager the reading in one line." "As here" is the measure of l.11, "the bed's test found the outer
+    ring cut by 1.004 L for 295 ticks at one lock": the count of ticks the ring is cut by the view. The file that
+    holds that count today is tests/sim/integration/ring-shown.test.ts (the integration bed's folder, not mine;
+    its owner by name UNKNOWN to me); the boss's locks are measured in tests/sim/boss/ring-locks-rides.test.ts.
+    So what O190 still asks is a lord's (and the Runner's) locks measured so and mailed to the lead: the
+    measurer of a lord's ring is the builder of the lords, not this seat.
+(4) 61a7a8d4f76caa93da2c3b90c1c1410bdb867c5c: no row of mine. It is tests alone, two files of tests/sim/field
+    (ledger-ride.test.ts, food-held-ride.test.ts), made on the cut of the eighth where both were red by the
+    boss's rows O2979 and O3029 (a middle boss's payment lies on the ground; an opportunity skipped by
+    breakables never seen): the two clauses were laid to the new rules. It stands under those two rows of the
+    boss, and UNDER main by this record's entry below (l.381 before this entry).
+
 ## Dec 12, 2026, 11:47 PM MT: FOUR MORE MARKS, COMMENTS ALONE (15a9cb03): THE REST OF THE SWEEP'S SURVIVORS READ TO THE END; d9e0985f PASSED AND PUSHED; THE KEEPER'S LOT 2037 READ; MANIFEST NOT MOVED; NO STORED RIDE MOVES
 
 d9e0985f011c7dcd6c68b134a9b1eb62c66a4a70 (the entry below): PASSED by floor reader 9 at 11:42:03 PM, pushed at
