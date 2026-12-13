@@ -46,9 +46,16 @@ const WAITING = [
   'ui_kit.lot_O1615.test.ts',
   'ui_kit.lot_O1794.test.ts',
   'ui_kit.lot_O1921.test.ts',
-  'ui_kit.lot_O1922.test.ts',
   'ui_kit.page_strips.test.ts',
   'ui_kit.stills_alone.test.ts',
+];
+/**
+ * THE FILES TURNED SINCE KIT 190, each gone off the list above with a ride of its own: the file, how the describe
+ * that draws opens in it, and how many of its rows may wait their cure as an expected fail (such a row returns at
+ * once where the draw fell; every other row throws the kept fault first).
+ */
+const TURNED: { file: string; opens: string; waits: number }[] = [
+  { file: 'ui_kit.lot_O1922.test.ts', opens: 'describe(\'row O1922:', waits: 0 }, // KIT 197
 ];
 
 type Row = { status: string; title: string; failureMessages: string[] };
@@ -137,5 +144,32 @@ describe('a draw that ends at once says why in the json reporter (KIT 190)', { t
   it('the files of the kit that still start the tool by their own hand are the named ones, and no other', () => {
     const own = readdirSync(join(ROOT, KIT)).filter((n) => n.endsWith('.test.ts') && readFileSync(join(ROOT, KIT, n), 'utf8').includes(OWN_SPAWN)).sort();
     expect(own).toEqual(WAITING);
+  });
+
+  it('each file turned since draws by the helper and keeps the fault, as the lay test does: it is off the waiting list, starts no run of the tool by its own hand, its beforeAll is the keeper\'s, and every row of the describe that draws asks the keeper first', () => {
+    expect(TURNED.length).toBeGreaterThan(0);
+    for (const { file, opens, waits: mayWait } of TURNED) {
+      const path = `${KIT}/${file}`;
+      expect(WAITING.includes(file), `${file} is turned and still on the waiting list`).toBe(false);
+      expect(existsSync(join(ROOT, path)), path).toBe(true);
+      const text = readFileSync(join(ROOT, path), 'utf8');
+      expect(text.includes(OWN_SPAWN), `${path} starts the tool by its own hand`).toBe(false);
+      expect(/import \{ drawBy, kept \} from '\.\/drawn\.mjs';/.test(text), `${path} imports the helper`).toBe(true);
+      expect(text.includes('= drawBy(TOOL, ROOT)'), `${path} draws by the helper's one run`).toBe(true);
+      expect(text.includes('beforeAll(drawn.before, DRAWS_MS);'), `${path} gives beforeAll the keeper's own`).toBe(true);
+      expect((text.match(/\bbeforeAll\(/g) ?? []).length, `${path}: one beforeAll, the keeper's`).toBe(1);
+      // The describe that draws: from its opening to the next describe of the file.
+      const from = text.indexOf(opens);
+      expect(from, `${path}: ${opens}`).toBeGreaterThan(-1);
+      const to = text.indexOf('\ndescribe(', from + 1);
+      const body = text.slice(from, to === -1 ? undefined : to);
+      // A row opens by the runner's word, plain or chosen, and its title: a quote or a template right after the bracket.
+      const rows = body.match(/\bit(?:\.[a-z]+)?\)?\(['`]/g) ?? [];
+      const plain = body.match(/^\s+drawn\.said\(\);$/gm) ?? [];
+      const waits = body.match(/^\s+if \(drawn\.fell\(\)\) return;$/gm) ?? [];
+      expect(rows.length, path).toBeGreaterThan(0);
+      expect(waits.length, `${path}: the rows that may wait as an expected fail`).toBe(mayWait);
+      expect(plain.length + waits.length, `${path}: ${rows.length} rows open in the describe that draws`).toBe(rows.length);
+    }
   });
 });
