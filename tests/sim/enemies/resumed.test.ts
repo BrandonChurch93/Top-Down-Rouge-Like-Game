@@ -191,7 +191,9 @@ describe('O158, the enemies\' clause: a ride taken up from the store finds its b
     bed.step(bed.ctx.ticks(num(SPLIT, 'tell_s')) + bed.ctx.ticks(num(SPLIT, 'rise_s')) + grace(bed));
     expect(bed.calls.drops.length).toBe(drops);
     expect(bed.state.hazards.filter((h) => typeof h.own['hand'] === 'string' && h.own['hand'].startsWith('splitter.'))).toEqual([]);
-    expect(mine(bed).length).toBe(count - [brood[0]].length);
+    // One body the fewer, the child killed above: counted off the list of the killed.
+    const killed = [brood[0]];
+    expect(mine(bed).length).toBe(count - killed.length);
   });
 
   it('6. a summon is a summon after the door', { timeout: LIMIT_MS }, () => {
@@ -252,7 +254,9 @@ describe('O158, the enemies\' clause: a ride taken up from the store finds its b
     const rest = bed.ctx.ticks(num(SWEEP, 'recovery_s'));
     bed.step(rest - 1, () => expect(band()).toEqual([]));
     expect(flock.map((o) => o.gone), 'through its recovery').toEqual([false, false]);
-    bed.step([rest, rest].length, () => expect(band()).toEqual([]));
+    // Two steps more: the last tick of the recovery, and the tick after it on which the body leaves.
+    const leaving = ['the last tick of the recovery', 'the tick it leaves on'];
+    bed.step(leaving.length, () => expect(band()).toEqual([]));
     expect(flock.map((o) => o.gone)).toEqual([true, true]);
     expect(state.stats.kills).toBe(kills);
     expect(of(bed.events, 'enemyKilled')).toEqual([]);

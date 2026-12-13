@@ -1184,6 +1184,11 @@ function runnerFirst(state: State, ctx: Ctx, level: LevelData): boolean {
  * size, its body, its place, its bearing, the view of its first warning): nothing is drawn again, so the
  * streams of the events stand where the save left them, and the room it was told with stays promised.
  * To undo: draw a new Pending here as runEvents does.
+ * PICK (BALANCE.md l.330, "No two events within 20 s of each other (`ev_min_gap_s`)", says no tick the gap
+ * counts from when one event is told twice): the gap still counts from the FIRST telling (`lastEvent` is not
+ * moved here), so after a take-up the next event may be told sooner after the second telling than the gap,
+ * by a warning of this kind at the most, and the two land that much nearer each other. To undo: set
+ * `lastEvent` to the wave's clock in the loop below.
  */
 function warnAgain(state: State, ctx: Ctx): void {
   for (const p of ownOf(state).pending) {
