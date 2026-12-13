@@ -230,11 +230,20 @@ function rideOf(land: number, ask: Ask = {}): Seen[] {
   return r;
 }
 
-/** All the game's painter lays of an item, its wash too. */
-function laid(it: WorldItem): Part[] {
+/**
+ * All the game's painter lays of an item, its wash too. `bare`: the sink answers the painter's three askings
+ * of a box (the knight's, the maker's, a body's) with none, as a picture with no body in it does: the listing
+ * with `edges` lays nothing where the sink cannot be asked (src/world/marks/paint.ts, edgesOf).
+ */
+function laid(it: WorldItem, bare = false): Part[] {
   const rec = recorder(POINT_L, 0);
   const sink = rec.sink as { -readonly [K in keyof WorldSink]: WorldSink[K] };
   sink.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => { rec.parts.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); };
+  if (bare) {
+    sink.riderBox = () => null;
+    sink.laidBox = () => null;
+    sink.coverBox = () => null;
+  }
   hazard(it, sink);
   return rec.parts;
 }
@@ -711,6 +720,39 @@ describe.each(HOLE_RIDES)('MARKS 210: the strip behind the Boggart\'s stone, the
       expect(beyond, 'places of a side beyond the wall\'s face').toBeGreaterThan(0);
       expect(banded, 'of them, places the band lies over').toBeGreaterThan(0);
     }
+  });
+
+  it('the mark\'s other listing, its edges, lays the ivory line where the ground\'s listing lays it and none beyond the wall\'s face', () => {
+    let lined = 0;
+    let beyond = 0;
+    for (const s of sheltered()) {
+      const at = `${s.step} ${s.k}`;
+      const h = holeOf(s);
+      const ground = reader(laid(s.items[0]![0]!).filter((p) => p.colour === STRIP.line));
+      // A boss's mark is listed once more as its edges alone, never as its pale line (kinds.ts, isLined).
+      const others = s.every.filter((it) => it.line === true || it.edges === true);
+      expect(others.map((it) => (it.edges === true ? 'edges' : 'line')).sort(), `${at}: the other listings`).toEqual(['edges']);
+      for (const other of others) {
+        const what = 'edges';
+        const ivory = reader(laid(other, true).filter((p) => p.colour === STRIP.line));
+        for (const side of [-1, 1]) {
+          for (let i = 0; i <= ALONG * 4; i++) {
+            const u = (h.size2 - HAIR) * ((2 * i) / (ALONG * 4) - 1);
+            // Half a hair inside the side, where the laws above read the line.
+            const p = inHole(h, u, side * (h.size - HAIR / 2));
+            if (ground(p.x, p.y) > 0) {
+              lined++;
+              expect(ivory(p.x, p.y), `${at}: the listing of the ${what} lays no ivory line where the ground's lays one, ${u.toFixed(3)} L along`).toBeGreaterThan(0);
+            }
+            if (Math.hypot(p.x - s.ring.x, p.y - s.ring.y) < s.ring.r + HAIR) continue;
+            beyond++;
+            expect(ivory(p.x, p.y), `${at}: the listing of the ${what} lays an ivory line beyond the wall's face, ${u.toFixed(3)} L along`).toBe(0);
+          }
+        }
+      }
+    }
+    expect(lined, 'places where the ground\'s listing lays the line').toBeGreaterThan(0);
+    if (ask.wall === true) expect(beyond, 'places of a side beyond the wall\'s face, on the edges').toBeGreaterThan(0);
   });
 });
 
