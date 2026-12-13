@@ -16,6 +16,8 @@ import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
 import { groundUnderFrame } from './g2/ground-under-frame';
+import { wholeUnderTag } from './g2/stable-seen';
+import type { Scrolled } from './g2/stable-seen';
 import { layNewTags } from './g2/stable-tag';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { headed } from './g2/row-ink';
@@ -60,6 +62,13 @@ export const EQUIP = `${KEY}equip`;
 /** The control of a mount's tile, of a mutation line's row, and of the horse cloth's stepper. */
 export const mountControl = (id: string): string => `${KEY}mount.${id}`;
 export const lineControl = (line: string): string => `${KEY}line.${line}`;
+/**
+ * The control of a mount SEEN (the map's row O3735): no element wears it; the page presses it for a new mount
+ * that `stoodWhole` names, and for one its focus stands on (game-plan/rulings/LR511.md l.174, (17)(ae): "until
+ * it has stood whole in view once in its own place ...; a focus or a tap on it counts as that"). A deed comes to
+ * the save only as the step of a press (src/ui/road.ts), so the seeing is a press of its own.
+ */
+export const seenControl = (id: string): string => `${KEY}seen.${id}`;
 export const CLOTH = `${KEY}cloth`;
 
 /**
@@ -276,6 +285,17 @@ export function show(elements: LayoutElement[], view: StableView, sibling: (mome
 }
 
 /**
+ * THE MOUNTS THAT STAND WHOLE IN VIEW WITH THEIR TAGS, by id, of the Stable's elements as bound (the map's row
+ * O3735; ./g2/stable-seen): what the page asks after it has drawn the Stable, with its lists as they stand
+ * scrolled (in the layout's units; none given: at rest) and the file's shape. For each id the page presses
+ * `seenControl`; `press` answers a mount that is new and no other. A new mount whose row got no room wears no
+ * tag in that view and is not named: it STAYS NEW (the lead's g2s235a (3)).
+ */
+export function stoodWhole(elements: LayoutElement[], shape: string, scrolled?: Scrolled): string[] {
+  return wholeUnderTag(elements, tilesOf(elements), shape, scrolled).map((tile) => idOn(tile)).filter((id): id is string => id !== undefined);
+}
+
+/**
  * The view of a new save. PICK (game-plan/GAME-PLAN-exact-rules.md l.119, H1: a new profile; no save is on
  * hand until T21): no land cleared, so the mount owned from the start ridden and in the stall and every other
  * under its lord; the horse cloth owned from the start; no line previewed; no wallet kept (the mark of no
@@ -353,6 +373,15 @@ export function press(view: StableView, control: string): Step<StableView> | nul
     // No cloth that way (one cloth alone, or the stepper at its end): the cloth worn stays.
     if (kind === undefined || look === undefined) return { kind: 'stay', view };
     return { kind: 'deed', view, deed: { type: DEED.equipLook, kind, look }, then: 'stay' };
+  }
+  const seen = MOUNTS.find((m) => seenControl(m.id) === control);
+  if (seen !== undefined) {
+    // A NEW MOUNT SEEN, as the page tells it (row O3735; `seenControl`): the deed of its seeing, the Store's own,
+    // and the mount kept marked until the Stable is closed, as at a tap; the pick is not moved, for a seeing is
+    // no pick. A mount that is not new asks nothing.
+    if (!(view.fresh ?? []).includes(seen.id)) return null;
+    const tagged = [...new Set([...(view.tagged ?? []), seen.id])];
+    return { kind: 'deed', view: { ...view, tagged }, deed: { type: SEEN_NEW, thing: seen.id }, then: 'stay' };
   }
   const mount = MOUNTS.find((m) => mountControl(m.id) === control);
   if (mount !== undefined) {

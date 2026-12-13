@@ -191,7 +191,18 @@ export function layNewTags(elements: LayoutElement[], isNew: (tile: LayoutElemen
   // UNDO: with the composer's, there: `under` the whole gap and the room one gap higher.
   const room = high + gap, under = Math.floor(gap) / 2;
   const scrolls = holder.clip === 'y';
-  const tops = [...new Set(marked.map((t) => at(t, Y)))].sort((a, b) => a - b);
+  // PICK O3735-1 (the map's row O3735, the guard of the first tile; silent: game-plan/rulings/LR511.md l.174,
+  // (17)(ae), which lays the tag at its tile's upper right corner and does not foresee a tag wider than its tile
+  // at the page's rim; the lead's g2s231a (6) keeps the first tag the least gap from the rim only where the
+  // layout gives): a tag that would begin nearer the page's left rim than the least gap, or off the page, is NOT
+  // LAID. Its tile wears no tag in this view and is told with the tiles that got no room (`unroomed`: it stays
+  // new, as by PICK O2722-7), and no room is made for it. No file the game shows meets it today and no save holds
+  // the first mount new: tests/ui/binders/stable-tag-rim.test.ts holds it on a made file. The composer stops
+  // there in its own words (pipeline/compose/moments/stable.py: "nearer than the least gap"), so no moment of it
+  // is composed. UNDO: drop `offRim` here and at the tags below; the made file's clause of that test falls with it.
+  const least = shape?.gap_min ?? 0;
+  const offRim = marked.filter((t) => at(holder, X) + at(t, X) + at(t, W) - wide < least - HAIR);
+  const tops = [...new Set(marked.filter((t) => !offRim.includes(t)).map((t) => at(t, Y)))].sort((a, b) => a - b);
   if (!scrolls) {
     // The stall gives: only while its lower parts stay clear of its upper ones; rows are served from the top.
     const frame = elements.find((e): e is Boxed => e.name === STALL && e.box !== undefined);
@@ -240,7 +251,7 @@ export function layNewTags(elements: LayoutElement[], isNew: (tile: LayoutElemen
     // view. It stays new (the lead's g2s235a (3); built with the row of g2s206 (5), not here). The composer stops
     // there, so no moment of it is composed. UNDO: lay its tag as the others' here and drop `unroomed`; the test
     // "two files of twelve" of tests/ui/binders/stable-tag.test.ts falls with it.
-    if (!served.some((s) => Math.abs(y - s) < HAIR)) { laid.unroomed.push(t.name); continue; }
+    if (offRim.includes(t) || !served.some((s) => Math.abs(y - s) < HAIR)) { laid.unroomed.push(t.name); continue; }
     const { note: _note, ...plain } = structuredClone(model) as Boxed & { note?: string };
     tags.push({ ...plain, name: `${TAG}${t.name}`, box: [x + tw - wide, y - under - high, wide, high] });
     laid.tagged.push(t.name);

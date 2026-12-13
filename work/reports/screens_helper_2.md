@@ -4,6 +4,62 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## ROW O3735: WHAT ENDS A MOUNT'S NEW, AND THE GUARD OF THE FIRST TILE'S RIM (3:13:45 PM Dec 13, 2026 MT, clock read)
+
+Over head 91b09db8411f74072fb8995a143db52b61f6ad5e. The stamp is the clock at the entry's start. The lead's
+g2s243a: "GO ON as you say: the record entry, then row O3735."
+
+- THE ASK (g2s235a (3), STATED by the mail): a mount that wore no tag "STAYS NEW ... its NEW ends when its tile
+  has stood whole in view once WITH its tag, or by a focus or a tap on it"; a second test; a failing test
+  first. With it the guard of the first tile's rim (Q1 of g2s240, taken by g2s241a).
+- THE PLAN (STATED, game-plan/rulings/LR511.md l.174, (17)(ae)): a thing is new "until it has stood whole in
+  view once in its own place (a tile in its tab, a row in its list); a focus or a tap on it counts as that."
+- HALF 1, WHAT ENDS NEW (mine: the Stable's seam). A deed reaches the save only as the step of a press
+  (src/ui/road.ts), and a binder is not told what is scrolled, so the seeing is made a press of its own:
+  - NEW src/ui/binders/g2/stable-seen.ts: `wholeUnderTag(elements, tiles, shape, scrolled)`: the tiles whose
+    box AND whose NEW tag stand whole in the page and in every list over them (a list that clips up and down is
+    asked up and down alone); the page's size by the shape's name from the rules, none typed.
+  - src/ui/binders/stable.ts: `stoodWhole(elements, shape, scrolled?)` gives the mounts' ids;
+    `seenControl(id)` is the control the page presses; `press` answers it BEFORE a tile's: a new mount gives
+    the deed of its seeing, is kept marked, the pick unmoved; a mount that is not new gives nothing.
+  - NEW tests/ui/binders/stable-new-seen.test.ts, 5 clauses; its fourth is the second test asked: a new mount
+    whose row got no room wears no tag, is not named, so it stays new.
+- HALF 2, THE GUARD (PICK O3735-1, at its line in src/ui/binders/g2/stable-tag.ts `layNewTags`): a tag that
+  would begin nearer the page's left rim than the least gap, or off the page, is NOT LAID: its tile is told in
+  `unroomed` (it stays new, as by PICK O2722-7) and no room is made for it. Silent plan line: LR511.md l.174.
+  UNDO: drop `offRim`. NEW tests/ui/binders/stable-tag-rim.test.ts, 4 clauses.
+- MEASURED (each one test file alone by vitest, tsc alone before each; no whole npm test and no build: K1's):
+  - stable-new-seen: ride 1: 1 passed, 4 failed; ride 2: 1 passed, 4 failed, each in the seam's own words (the
+    failing test first); after the cure: 5 passed.
+  - stable-tag-rim: ride p1 (3 clauses): 3 passed, NOT as looked for; ride p2 (4 clauses): 3 passed, 1 failed as
+    looked for (the made file, the tag laid); after the cure, ride p3: 4 passed.
+  - after both cures, each alone, 1 file passed: stable-tag 13, stable 29, stable-new-seen 5,
+    stable-new-account 7, main-new-over-stable 4, g2-road 5, g2-turn 8, g2-view 10 passed; none failed.
+  - tsc --noEmit: exit 0 after the last edit.
+- A MADE CASE: MEASURED by clauses 2 and 3 of the rim test, no file the game shows lays a tag nearer the rim
+  than the least gap today; STATED by src/app/settle.ts l.93, a mount is written new only when it is won, and
+  the first tile is the mount owned from the start. So half 2 guards a case made by the test, which moves the
+  tiles' holder toward the rim. The composer already stops there in its own words
+  (pipeline/compose/moments/stable.py, "nearer than the least gap"): nothing of pipeline/compose is turned.
+- MY SLIPS: (1) ride 1 of stable-new-seen had one clause red by the TEST's fault (a scrolled list matched by
+  identity across a copy); cured by name before ride 2. (2) I wrote the LOOKED FOR of ride p1 from an old note,
+  not from the code as it stands: it came green, and the test was turned to a made file. (3) I wrote a print
+  of 4 lines as 5 in a line of mine. (4) My first commit text laid the tests and their cures in ONE commit;
+  floor reader 5 refused it (3:18:10 PM): there the red stands in no tree, only in my word.
+- TWO COMMITS therefore: first the two tests alone over 91b09db8411f74072fb8995a143db52b61f6ad5e, RED BY INTENT;
+  over it the cures and this entry. What was MEASURED of the red: stable-new-seen (1 passed, 4 failed, at its
+  l.38 and l.43) over src as 91b09db8 holds it; stable-tag-rim (3 passed, 1 failed, at its l.136) over
+  stable-tag.ts as 91b09db8 holds it, but WITH the first cure (stable.ts, stable-seen.ts) already in the tree:
+  the rim test over the first commit's own tree is NOT RIDDEN (it imports nothing the first cure adds: STATED).
+- A WORD OF FLOOR READER 5 ON THE ENTRY BELOW (O3786): where it says "the thirteen scaled down" of asks whose
+  share is over one, the KIND of the ask in the list is meant, not a count of forms measured by me.
+- NOT DONE, AND WHOSE: the page's half. The page (src/app, not mine) must ask `stoodWhole` after it has drawn
+  the Stable, with its lists' scroll turned from px to the layout's units, press `seenControl` for each id, and
+  press it for the mount its focus stands on. Until then a mount's NEW ends by a tap alone, as before. The
+  Store's like half stands NOT DONE too (src/ui/binders/store.ts, "what stands in view is the page's to tell").
+- SCRATCH: /tmp/g2au and /tmp/g2av came out by whole path under S10 (K1 told 2:55:58 PM); /tmp/g2aw (the sheet
+  of O3786) stays until K1 says.
+
 ## O3786, THE SHEET OF THE FOUND WEAPONS, AND THE LEAD'S g2s243a (2:49:34 PM Dec 13, 2026 MT, clock read)
 
 Over head fe69d1ffdf272221cae940ebabae9187222cfa33. Nothing of the game is turned by this entry: this file
