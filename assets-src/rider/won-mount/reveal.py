@@ -242,11 +242,12 @@ def main():
     folder = os.path.join(HERE, '..', 'proof')
     name = f'Dusk Knight - {words["file"]} - {sheet.width}x{sheet.height}.jpg'
     out = os.path.join(folder, name)
-    # the sheet this script wrote before, by the one whole name its own record holds, goes when the new one has another name
+    # THE SCRIPT REMOVES NO FILE (the prober's word of Dec 12, 2026, 9:46 PM MT): where the sheet it wrote before, by the one
+    # whole name its own record holds, has another name than the new one and still lies there, it stops and writes nothing
     if os.path.exists(os.path.join(HERE, RECORD)):
         was = os.path.normpath(os.path.join(HERE, json.load(open(os.path.join(HERE, RECORD)))['sheet']['file']))
-        if was != os.path.normpath(out) and os.path.dirname(was) == os.path.normpath(folder) and os.path.exists(was):
-            os.remove(was)
+        if was != os.path.normpath(out) and os.path.exists(was):
+            stop(f'a sheet of another name lies there ({os.path.basename(was)}): this script removes nothing')
     for q in QUALITIES:
         sheet.save(out, quality=q)
         if os.path.getsize(out) < MAKE.MOST:
