@@ -47,6 +47,7 @@
     "picks": "node tools/picks.mjs",
     "skips": "node tools/skips.mjs",
     "skipped": "node tools/skipped.mjs",
+    "app-checks": "node tools/app-checks.mjs",
     "parts": "node pipeline/parts.mjs",
     "walk": "node tools/walk.mjs",
     "page-opens": "node tools/page-opens.mjs",

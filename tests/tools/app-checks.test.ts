@@ -9,7 +9,8 @@
 // starter's own end (0 only where every check passed); NOT RUN with its reason where no build stands, where the
 // build asked for fails, where no browser is found for a check that names the browsers' tool, and where a check
 // was not asked for; the build made once, before the first check, only where asked; a check stopped at the
-// limit asked for, and the next one started; a starter stopped from outside leaving no check alive; a word it
+// limit asked for, with what it started of its own, and the next one started; a starter stopped from outside
+// leaving neither the check nor what the check started alive; a word it
 // does not know starting nothing; and that one script of package.json starts it.
 // WHAT IT DOES NOT HOLD: any check of tests/app itself, the built page, a browser (the starter's first ride on
 // the page is the prober's to place, kp139 (3)); that the tree's own checks are all listed
@@ -40,6 +41,9 @@ const BEAT_MS = 150;
 const NEVER_MS = 600_000;
 const LIMIT_S = 1;
 const LOOK_MS = 25;
+/** How long a ride of the starter may stand before this file ends it, in milliseconds: a starter that never
+ *  ends is a red at a clause (its end is none), not a ride that stands until the made check gives up. */
+const STARTER_LIMIT_MS = 20_000;
 /** The ends the made checks take: one that fails, and the build's that fails. */
 const FAILS_WITH = 3;
 const BUILD_FAILS_WITH = 4;
@@ -49,7 +53,8 @@ const BROWSER_WORD = 'SHOWCASE_BROWSER';
 const made: string[] = [];
 afterAll(() => { for (const dir of made) rmSync(dir, { recursive: true, force: true }); });
 
-type Check = { path: string; ends?: number; says?: string; standsMs?: number; browser?: boolean };
+/** A made check. `starts`: it starts a process of its own that never ends (as a check starts a browser), and says its id. */
+type Check = { path: string; ends?: number; says?: string; standsMs?: number; browser?: boolean; starts?: boolean };
 
 /** A tree made here: its checks, other files of the folder that are no checks, a build or none, and a build
  *  tool that makes one (or fails). Every made script writes its words to the one file `said`. */
@@ -61,8 +66,10 @@ function tree(checks: Check[], { built = true, buildEnds = 0 }: { built?: boolea
   for (const c of checks) {
     put(c.path, [
       c.browser === true ? "// It would load '../../tools/browser.mjs' (named, not loaded: the made tree holds no such tool)." : '// A made check.',
+      "import { spawn } from 'node:child_process';",
       "import { appendFileSync } from 'node:fs';",
       `appendFileSync(${JSON.stringify(said)}, 'start ${c.path} ' + process.pid + '\\n');`,
+      c.starts === true ? `appendFileSync(${JSON.stringify(said)}, 'own ${c.path} ' + spawn(process.execPath, ['-e', 'setTimeout(() => {}, ${NEVER_MS})'], { stdio: 'ignore' }).pid + '\\n');` : '',
       `await new Promise((done) => setTimeout(done, ${c.standsMs ?? BEAT_MS}));`,
       "console.log('a line before the last');",
       `console.log(${JSON.stringify(c.says ?? 'ok')});`,
@@ -87,15 +94,18 @@ function tree(checks: Check[], { built = true, buildEnds = 0 }: { built?: boolea
 const wordsSaid = (said: string): string[] => (existsSync(said) ? readFileSync(said, 'utf8').split('\n').filter((line) => line.length > 0) : []);
 /** The words without the process ids the checks add to their start. */
 const plain = (said: string): string[] => wordsSaid(said).map((line) => line.split(' ').slice(0, 2).join(' '));
-const pidOf = (said: string, path: string): number => Number(wordsSaid(said).find((line) => line.startsWith(`start ${path} `))!.split(' ')[2]);
+const pidOf = (said: string, path: string, word = 'start'): number => Number(wordsSaid(said).find((line) => line.startsWith(`${word} ${path} `))?.split(' ')[2]);
+/** The process a made check started of its own; and the end of whatever a red test left alive. */
+const ownOf = (said: string, path: string): number => pidOf(said, path, 'own');
+const endAll = (pids: number[]): void => { for (const pid of pids) { try { if (Number.isInteger(pid)) process.kill(pid, 'SIGKILL'); } catch { /* gone */ } } };
 const alive = (pid: number): boolean => { try { process.kill(pid, 0); return true; } catch { return false; } };
 
 /** The environment of a ride: a browser that is found (any file that is there), or one that is not. */
 const env = (browser: boolean): NodeJS.ProcessEnv => ({ ...process.env, [BROWSER_WORD]: browser ? process.execPath : join(tmpdir(), 'dk-app-checks-no-such-browser') });
 
-/** The starter ridden to its end on a made tree. */
+/** The starter ridden to its end on a made tree (`status` null: it did not end in the time, and was ended). */
 function ride(root: string, words: string[] = [], { browser = true }: { browser?: boolean } = {}): { status: number | null; lines: string[]; errors: string } {
-  const r = spawnSync(process.execPath, [at(STARTER), `--root=${root}`, ...words], { cwd: at('.'), encoding: 'utf8', env: env(browser) });
+  const r = spawnSync(process.execPath, [at(STARTER), `--root=${root}`, ...words], { cwd: at('.'), encoding: 'utf8', env: env(browser), timeout: STARTER_LIMIT_MS, killSignal: 'SIGKILL' });
   return { status: r.status, lines: r.stdout.split('\n').filter((line) => line.length > 0), errors: r.stderr };
 }
 
@@ -212,41 +222,52 @@ describe('the starter of the page checks of tests/app', () => {
     expect(r.status).toBe(1);
   });
 
-  it('a check that stands past the limit asked for is stopped and FAILS, nothing of it is left alive, and the next is started', () => {
-    const { root, said } = tree([{ path: A, standsMs: NEVER_MS }, { path: B }]);
+  it('a check that stands past the limit asked for is stopped and FAILS, nothing of it or of what it started is left alive, and the next is started', () => {
+    const { root, said } = tree([{ path: A, standsMs: NEVER_MS, starts: true }, { path: B }]);
     const r = ride(root, [`--limit-s=${LIMIT_S}`]);
-    expect(plain(said)).toEqual([`start ${A}`, `start ${B}`, `end ${B}`]);
-    const lines = ofChecks(r.lines);
-    expect(lines.length).toBe(2);
-    expect(lines[0]!.startsWith('FAIL '), lines[0]).toBe(true);
-    expect(lines[0], lines[0]).toContain('limit');
-    expect(lines[1]!.startsWith('PASS '), lines[1]).toBe(true);
-    expect(alive(pidOf(said, A))).toBe(false);
-    expect(last(r.lines)).toContain('PASS 1, FAIL 1, NOT RUN 0 of 2');
-    expect(r.status).toBe(1);
+    try {
+      expect(plain(said)).toEqual([`start ${A}`, `own ${A}`, `start ${B}`, `end ${B}`]);
+      const lines = ofChecks(r.lines);
+      expect(lines.length).toBe(2);
+      expect(lines[0]!.startsWith('FAIL '), lines[0]).toBe(true);
+      expect(lines[0], lines[0]).toContain('limit');
+      expect(lines[1]!.startsWith('PASS '), lines[1]).toBe(true);
+      expect(alive(pidOf(said, A)), 'the check is alive').toBe(false);
+      expect(alive(ownOf(said, A)), 'what the check started is alive').toBe(false);
+      expect(last(r.lines)).toContain('PASS 1, FAIL 1, NOT RUN 0 of 2');
+      expect(r.status).toBe(1);
+    } finally { endAll([pidOf(said, A), ownOf(said, A)]); }
   });
 
   it('stopped from outside, it stops the check that runs, says the rest NOT RUN, and leaves nothing alive', async () => {
-    const { root, said } = tree([{ path: A, standsMs: NEVER_MS }, { path: B }]);
+    const { root, said } = tree([{ path: A, standsMs: NEVER_MS, starts: true }, { path: B }]);
     const child = spawn(process.execPath, [at(STARTER), `--root=${root}`], { cwd: at('.'), env: env(true), stdio: ['ignore', 'pipe', 'pipe'] });
     let out = '';
     child.stdout.on('data', (chunk: Buffer) => { out += chunk.toString(); });
     const ended = new Promise<number | null>((done) => { child.on('close', (code) => done(code)); });
+    const tooLong = setTimeout(() => child.kill('SIGKILL'), STARTER_LIMIT_MS);
     // Until the first check says its start (or the starter is gone before one did).
-    while (plain(said).length === 0 && child.exitCode === null) await new Promise((done) => setTimeout(done, LOOK_MS));
-    expect(plain(said), 'the starter ended before a check was started').toEqual([`start ${A}`]);
-    const pid = pidOf(said, A);
-    expect(alive(pid)).toBe(true);
-    child.kill('SIGTERM');
-    const status = await ended;
-    const lines = out.split('\n').filter((line) => line.length > 0);
-    expect(plain(said)).toEqual([`start ${A}`]);
-    expect(alive(pid)).toBe(false);
-    expect(ofChecks(lines)[0]!.startsWith('FAIL '), ofChecks(lines)[0]).toBe(true);
-    expect(ofChecks(lines)[0], ofChecks(lines)[0]).toContain('SIGTERM');
-    expect(ofChecks(lines)[1]!.startsWith('NOT RUN '), ofChecks(lines)[1]).toBe(true);
-    expect(last(lines)).toContain('PASS 0, FAIL 1, NOT RUN 1 of 2');
-    expect(status).toBe(1);
+    // Until the first check has said its start and what it started (or the starter is gone before one did).
+    const begun = [`start ${A}`, `own ${A}`];
+    while (plain(said).length < begun.length && child.exitCode === null) await new Promise((done) => setTimeout(done, LOOK_MS));
+    try {
+      expect(plain(said), 'the starter ended before a check was started').toEqual(begun);
+      const pid = pidOf(said, A);
+      expect(alive(pid)).toBe(true);
+      expect(alive(ownOf(said, A))).toBe(true);
+      child.kill('SIGTERM');
+      const status = await ended;
+      const lines = out.split('\n').filter((line) => line.length > 0);
+      expect(plain(said)).toEqual(begun);
+      expect(alive(pid), 'the check is alive').toBe(false);
+      expect(alive(ownOf(said, A)), 'what the check started is alive').toBe(false);
+      expect(ofChecks(lines).length).toBe(2);
+      expect(ofChecks(lines)[0]!.startsWith('FAIL '), ofChecks(lines)[0]).toBe(true);
+      expect(ofChecks(lines)[0], ofChecks(lines)[0]).toContain('SIGTERM');
+      expect(ofChecks(lines)[1]!.startsWith('NOT RUN '), ofChecks(lines)[1]).toBe(true);
+      expect(last(lines)).toContain('PASS 0, FAIL 1, NOT RUN 1 of 2');
+      expect(status).toBe(1);
+    } finally { clearTimeout(tooLong); child.kill('SIGKILL'); endAll([pidOf(said, A), ownOf(said, A)]); }
   });
 
   it('a word it does not know starts nothing and ends otherwise than a run does', () => {
