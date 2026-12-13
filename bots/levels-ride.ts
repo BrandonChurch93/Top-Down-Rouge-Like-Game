@@ -13,6 +13,7 @@
 // thrown at, the level's line reads `not built`, and the next ride is played. No clock of the machine is read
 // here; the command (bots/levels.mjs) reads the wall time outside. The name `probe` is not this file's: it is
 // the measurement page's (kit/05 l.136).
+import { hypot } from '../src/core/math';
 import { views } from '../src/data/index';
 import { CAP_ROW_NAMES, levelId, parseLevelId } from '../src/sim/contract/index';
 import type { CapRowName, DataId, EndRoute, LevelFight, LevelId, RunStart, SimData, SimEvent, State, ViewSize } from '../src/sim/contract/index';
@@ -400,6 +401,65 @@ export interface LevelRide {
   eliteSlots: number[];
   /** Only on a ride whose rider holds a weapon (LevelsSetup.holds, the second table, bots/held.ts): what he held and what it laid. */
   held?: HeldFacts;
+  /** His stays at one place inside a locked ring (`standSeen`, row O1042). Absent on a ride written before this count. */
+  stand?: Stand;
+}
+
+/**
+ * The locked ring's stand count (row O1042 of work/OWED.md): how long the rider stays at one place while a
+ * ring is locked. A stay is a run of world ticks, a ring locked at the end of each, in which he keeps within
+ * STAND_WITHIN_L of the place the run began at; a tick with no ring locked ends it, and a step out of that
+ * reach begins a new stay at the new place.
+ * PICK (the plan names no such count: game-plan/ENEMIES-bosses.md l.78 gives the ring its wall and no word of a
+ * rider who stands; the measure is the riders' own since Dec 4, 2026, work/reports/riders_builder.md, "the
+ * longest he stayed within 0.5 L of one place while a ring was locked", with the rides that hold "a stay of
+ * 600 ticks or more"): the half length and the ten seconds below are that measure's two numbers, no numbers
+ * of the game, and "one place" is read as the place the stay began at. It counts how the TEST rider rides and
+ * judges nothing. To undo: drop `Stand`, `standSeen`, the two calls in `levelRide` and the section in
+ * `printLevels`; no ride, end or other count moves by it.
+ */
+export const STAND_WITHIN_L = 0.5;
+/** The seconds of a long stay: the record's "600 ticks", said in seconds of the rules' clock (data.stepHz turns it to ticks). */
+export const STAND_LONG_S = 10;
+
+export interface Stand {
+  /** The longest stay, in world ticks. */
+  longest: number;
+  /** The stays of STAND_LONG_S or more. */
+  long: number;
+  /** The world ticks that ended with a ring locked. */
+  locked: number;
+}
+
+/** The stay that runs: the place it began at, null with no ring locked, and its ticks so far. */
+export interface StandWatch {
+  at: { x: number; y: number } | null;
+  run: number;
+}
+
+export const standWatch = (): StandWatch => ({ at: null, run: 0 });
+
+/** The head of the stand count's section in the levels' table. */
+export const STAND_HEAD = '## The longest stay at one place inside a locked ring (row O1042)';
+
+/** One world tick's end: the stay goes on, begins anew or ends. `longTicks` is STAND_LONG_S in ticks of the data's clock. */
+export function standSeen(stand: Stand, watch: StandWatch, state: Pick<State, 'boss' | 'rider'>, longTicks: number): void {
+  const ring = state.boss?.ring;
+  if (!ring || !ring.locked) {
+    watch.at = null;
+    watch.run = 0;
+    return;
+  }
+  stand.locked++;
+  const p = state.rider.pos;
+  if (watch.at !== null && hypot(p.x - watch.at.x, p.y - watch.at.y) <= STAND_WITHIN_L) watch.run++;
+  else {
+    watch.at = { x: p.x, y: p.y };
+    watch.run = 1;
+  }
+  if (watch.run > stand.longest) stand.longest = watch.run;
+  // A stay is counted once, at the tick it becomes long.
+  if (watch.run === longTicks) stand.long++;
 }
 
 /** What a ride of a rider who holds a weapon tells of it (bots/held.ts prints it). Plain data. */
@@ -635,6 +695,11 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
       const row = (bag[status] ??= {});
       row[cell] = (row[cell] ?? 0) + 1;
     };
+    // The locked ring's stand count (row O1042): the ride holds it from here on, so a ride that throws keeps it to its throw.
+    const stood: Stand = { longest: 0, long: 0, locked: 0 };
+    ride.stand = stood;
+    const standing = standWatch();
+    const longTicks = STAND_LONG_S * data.stepHz;
     // The ride's own counts are taken as the events pass, so that a ride that throws keeps what it had.
     const counted: SimLike = {
       get state() {
@@ -693,6 +758,8 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
           ride.beside[kind] = beside;
         }
         if (now.director > (ride.mostDirector[kind] ?? -1)) ride.mostDirector[kind] = now.director;
+        // His stays inside a locked ring, by the ticks of the world alone: a step under a pause moves no stay.
+        if (out.worldTick) standSeen(stood, standing, state, longTicks);
         return out;
       },
       replay: () => made.replay(),
@@ -1157,6 +1224,28 @@ export function printLevels(input: LevelsTableInput): string {
   for (const r of rides) for (const name of Object.keys(r.events)) if (!names.includes(name)) names.push(name);
   out.push(bar(['Event', 'Fired, all rides', 'Rides it fired in']), bar(['---', '---', '---']));
   for (const name of names) out.push(bar([name, rides.reduce((a, r) => a + (r.events[name] ?? 0), 0), rides.filter((r) => (r.events[name] ?? 0) > 0).length]));
+
+  // Row O1042: the stays at one place inside a locked ring (the PICK at `Stand`).
+  out.push('', STAND_HEAD, '');
+  out.push(
+    `A stay is a run of ticks of the world, a ring locked, in which the rider keeps within ${show(STAND_WITHIN_L)} L of the place the run began at; a long stay is one of ${show(STAND_LONG_S)} s (${show(STAND_LONG_S * data.stepHz)} ticks) or more. ` +
+    'It is a count of how this rider rides and judges no level: a rider who stands inside a ring is a fault of the rider (bots/policy.ts), which tests/bots/round.test.ts holds against. A ride that throws counts to its throw; a ride written before this count is not counted.',
+    '',
+  );
+  const standHeads = ['Window', 'Rides', 'Rides counted', 'Rides with a long stay', 'Long stays', 'The longest stay, ticks', 'On level, seed', 'Ticks in a locked ring'];
+  out.push(bar(standHeads), bar(standHeads.map(() => '---')));
+  for (const w of windows) {
+    const mine = rides.filter((r) => r.window === w.name);
+    const counted = mine.filter((r) => r.stand !== undefined);
+    const top = counted.reduce<LevelRide | null>((a, r) => (a === null || r.stand!.longest > a.stand!.longest ? r : a), null);
+    if (top === null) out.push(bar([w.name, mine.length, 0, '-', '-', '-', '-', '-']));
+    else {
+      out.push(bar([
+        w.name, mine.length, counted.length, counted.filter((r) => r.stand!.long > 0).length, counted.reduce((n, r) => n + r.stand!.long, 0),
+        top.stand!.longest, `${top.level}, seed ${top.seed}`, counted.reduce((n, r) => n + r.stand!.locked, 0),
+      ]));
+    }
+  }
   return `${out.join('\n')}\n`;
 }
 
