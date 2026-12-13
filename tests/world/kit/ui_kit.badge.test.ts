@@ -5,16 +5,24 @@
 // layouts lay that state in a square box under `icon.tick` and nowhere else. This file holds that reason, the
 // record's row and file kept untouched, the plate's shape and the run a square box leaves it. Every number here
 // is read on the pictures, on the layouts or on the kit's own files; none is a number of the game.
+//
+// KIT 203 (the apps builder's fault of Dec 13, 2026, 9:08 AM MT, his test tests/ui/paint-hold-ride.test.ts): his hand of the
+// sideways phone lays the part on two screens of a ride by its code (src/ui/lay-hand.mjs l.332 and l.337, the count
+// of a tool on this plate, a stand-in until `badge.count` is laid; his head 255fb52589bf9b039b7151f19abbccca26ce4f74
+// on origin agent/screens-hand-laid, STATED by him, not under this tree), and the kit let the picture go at a land's
+// load: its hold was `menus`, the kit's own reckoning of KIT 36, while screens of the menus alone drew it. So the row
+// stands in `LAID_BY_CODE` for those two screens, is held for a run as they hold it, and a picture of a run ships as
+// the PNG the kit cuts, not as its lossless WebP.
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { HOLDS, IN_PLACE, LAYOUTS, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
+import { HOLDS, IN_PLACE, LAID_BY_CODE, LAYOUTS, LOSSLESS, OUT, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
 import { KNOWN } from '../../../pipeline/art/ui_kit.no_run.mjs';
 import { ASKED, BESIDE_THE_BASE } from '../../../pipeline/art/ui_kit.trim.mjs';
 
-type Row = { file: string; size: [number, number]; kind: string; caps?: [number, number]; from: string; status?: string; take?: string; hold?: string; bound?: string; states?: Record<string, string>; default_state?: string; trimmed?: unknown; record_row?: { kind: string; status: string; caps: [number, number]; size: [number, number]; source: string; original: string; sha256: string } };
+type Row = { file: string; size: [number, number]; kind: string; caps?: [number, number]; from: string; status?: string; take?: string; hold?: string; awaited_by?: string[]; bound?: string; states?: Record<string, string>; default_state?: string; trimmed?: unknown; record_row?: { kind: string; status: string; caps: [number, number]; size: [number, number]; source: string; original: string; sha256: string } };
 type Element = { name?: string; part?: string; state?: string; icon?: string; box?: number[]; children?: Element[] };
 type Picture = { width: number; height: number; data: Uint8Array };
 
@@ -28,6 +36,12 @@ const LONG = 'gold';
 const ROW = 'badge.iron';
 const LONG_ROW = 'badge.gold';
 const TICK = 'icon.tick';
+/** KIT 203. The word of a picture a ride holds from its first step (the first of HOLDS). */
+const RUN = 'run';
+/** KIT 203. The two screens of a ride on which the hand of the sideways phone lays the part by its code (src/ui/lay-hand.mjs; the apps builder's word of Dec 13, 2026, 9:12 AM MT: "the whole list"). */
+const HAND_SCREENS = ['banish_confirm', 'level_up'];
+/** The kit's register as it is shipped, under OUT. */
+const REGISTER = 'kit/register.json';
 /** The word every working picture is registered by. */
 const STATUS = 'not approved';
 /** A box is square where its sides lie no farther apart than this, in units of the layout. */
@@ -107,7 +121,8 @@ describe('the square tick badge, in the place of the record\'s long iron badge',
       expect(row.status, name).toBe(STATUS);
       expect(row.take, name).toBe(b.take);
       expect(row.from, name).toBe(`${SRC}/${b.take as string}`);
-      expect(row.hold, name).toBe(HOLDS[2]);
+      // KIT 203: held for a run. (Before: `toBe(HOLDS[2])`, `menus`: screens of the menus alone drew it.)
+      expect(row.hold, name).toBe(RUN);
       expect(typeof row.bound, name).toBe('string');
       // What the record's row held: its file lies where it lay, byte for byte.
       const was = row.record_row!;
@@ -127,6 +142,26 @@ describe('the square tick badge, in the place of the record\'s long iron badge',
     expect(parts[LONG_ROW]!.take).toBeUndefined();
     expect(parts[LONG_ROW]!.record_row).toBeUndefined();
     expect(parts[LONG_ROW]!.file).not.toBe(parts[ROW]!.file);
+  });
+
+  it('is laid by code on the two screens of the hand, awaited by them and so held for a run, and ships as its PNG: in no row of the lossless index, and so in the register as shipped (KIT 203)', () => {
+    // PICK (the kit builder's, a WORKING pick, KIT 203; no line of the plan, of an addendum or of a ruling says how a
+    // test of several faults reports them): each clause is an `expect.soft`, so one ride shows every one of them.
+    // UNDO: write `expect` for each `expect.soft` of this test; nothing else of it moves.
+    const laid = (LAID_BY_CODE as Record<string, { screens: string[]; what?: string }>)[ROW];
+    expect.soft([...(laid?.screens ?? [])].sort(), `LAID_BY_CODE: ${ROW}, its screens`).toEqual(HAND_SCREENS);
+    expect.soft(laid?.what, `LAID_BY_CODE: ${ROW}, what it is`).toBe('part');
+    expect.soft([...(parts[ROW]!.awaited_by ?? [])].sort(), `${ROW}: awaited_by`).toEqual(HAND_SCREENS);
+    // A picture of a run stays the PNG the kit cuts (pipeline/art/ui_kit.mjs LOSSLESS): the index of the lossless files holds no row of it,
+    const png = parts[ROW]!.file;
+    const index = JSON.parse(readFileSync(join(ROOT, SRC, LOSSLESS), 'utf8')) as { files: Record<string, unknown> };
+    expect.soft(Object.keys(index.files), `${SRC}/${LOSSLESS}`).not.toContain(png);
+    // PICK (the kit builder's, a WORKING pick, KIT 203; as tests/world/kit/ui_kit.bestlord.test.ts l.39 reads it): the
+    // last clause reads the register AS SHIPPED, on disk, so it is red from the cure's commit until the pack's own
+    // commit (kt121: the pack in a commit of its own): it names that PNG for the row and for the part, each held for
+    // a run. UNDO: take the two lines below out; the clauses above hold the register as made, not as shipped.
+    const shipped = (JSON.parse(readFileSync(join(ROOT, OUT, REGISTER), 'utf8')) as { parts: Record<string, Row> }).parts;
+    expect.soft([ROW, PART].map((name) => [shipped[name]?.file, shipped[name]?.hold]), `${OUT}/${REGISTER}`).toEqual([[png, RUN], [png, RUN]]);
   });
 
   it('as cut is the piece byte for byte: a cornered plate with nothing on its face, its corners whole in its caps, the right cap the left one mirrored', () => {
