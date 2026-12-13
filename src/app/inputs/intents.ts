@@ -21,7 +21,7 @@ import { CANCEL as DISCARD_CANCEL, RESUME, screens as RESUME_SCREENS } from '../
 import type { ResumeView } from '../../ui/binders/resume_panel';
 import { settingControl } from '../../ui/binders/settings';
 import { screens as STABLE_SCREENS } from '../../ui/binders/stable';
-import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
+import { ITEMS as STORE_ITEMS, screens as STORE_SCREENS, tabControl, tileControl } from '../../ui/binders/store';
 import type { StoreView } from '../../ui/binders/store';
 import { BUY as FORGE_BUY, REFUND as FORGE_REFUND, SINGLES as FORGE_SINGLES, newSaveView as newForge, screens as UPGRADES_SCREENS } from '../../ui/binders/upgrades';
 import { ENTER as MAP_ENTER, LANDS, landControl, screens as MAP_SCREENS } from '../../ui/binders/world_map';
@@ -42,8 +42,10 @@ type Said =
    * `across`: the press was Left or Right (a slider in focus takes it, game-plan/GAME-PLAN-settings.md l.297).
    * `stops`: the press was a key of a Move row (./keyboard), which moves the stops of the World Map and of the
    * view of a land and nothing else (l.292, "Arrows/`WASD` move stops"; `takeIntent`).
+   * `tab`: the key was Tab (./keyboard): it keeps the list's order where an arrow steps by the rows of a grid
+   * (`takeIntent`, the Store's grid, the row O3024).
    */
-  | { kind: 'focus'; step: 1 | -1; across?: boolean; stops?: true }
+  | { kind: 'focus'; step: 1 | -1; across?: boolean; stops?: true; tab?: true }
   | { kind: 'quick'; position: number }
   | { kind: 'reroll' | 'banish' | 'hold' | 'skip' }
   | { kind: 'tab'; step: 1 | -1 }
@@ -84,8 +86,9 @@ export type Intent = Said & { confirms?: true; moves?: { step: 1 | -1; across?: 
 /**
  * `role`: the role its element has in the file laid (src/ui/compose.ts, `Control.role`): a tab is told by it.
  * `picked`: the control is drawn as the one picked of its kind (src/ui/compose.ts, `Control.picked`): the tab that is open.
+ * `drawn`: where the control is drawn (src/ui/compose.ts, `Control.drawn`): a grid's rows and columns are told by it.
  */
-export interface ControlLike { id: string; enabled: boolean; aside?: boolean; role?: string; picked?: boolean }
+export interface ControlLike { id: string; enabled: boolean; aside?: boolean; role?: string; picked?: boolean; drawn?: { x: number; y: number } }
 
 /**
  * The lists' places once the list of the control in focus has been moved to show it whole (a control's `list`
@@ -486,6 +489,16 @@ export class Focus {
     this.tabTo = null;
   }
   /**
+   * The focus walked to a thing of the grid it stands in, by where the things are drawn and not by the list's
+   * order (`takeIntent`, the Store's grid, the row O3024): a step as `move` makes one, so what `move` forgets is
+   * forgotten here too.
+   */
+  walk(controls: readonly ControlLike[], id: string): void {
+    this.stand(id);
+    const left = this.left;
+    if (left !== null && controls.some((c) => c.enabled && c.id === left.id)) this.left = null;
+  }
+  /**
    * A key or a button that opens a screen and is a press on no control (Open Settings, game-plan/
    * GAME-PLAN-settings.md l.291; `takeIntent`, "the focus stays where it is"): the control the focus stands on
    * is kept as a press is, so that `leaves` has the focus back on it when the screen it opened closes. Told
@@ -786,6 +799,31 @@ function mapStep(controls: readonly ControlLike[], on: string | null, step: 1 | 
   return now < 0 ? undefined : stops[now + step];
 }
 
+/**
+ * A step of the focus from a thing of the Store's grid, by where the things are drawn (the row O3024): the
+ * thing the step comes to (`to`), or null at an outer edge of a row, where Left and Right stop; `leaves`: the
+ * step is Up on the top row or Down on the bottom row, and goes on by the list's order from the first or the
+ * last thing of the grid (`to`). Undefined where the focus is on no thing of the grid. The rows are the things
+ * drawn at one height, the columns read from left to right; the things that wait under the list's window are
+ * drawn at their places down the list (src/ui/compose.ts, `Control.unseen`) and are stops as the others are.
+ */
+function gridStep(controls: readonly ControlLike[], on: string | null, step: 1 | -1, across: boolean): { to: string | null; leaves: boolean } | undefined {
+  const things = new Set(STORE_ITEMS.map((item) => tileControl(item.id)));
+  const grid = oneEach(controls.filter((c) => c.enabled && things.has(c.id))).flatMap((c) => (c.drawn === undefined ? [] : [{ id: c.id, x: c.drawn.x, y: c.drawn.y }]));
+  const now = grid.find((c) => c.id === on);
+  if (now === undefined) return undefined;
+  const row = (y: number) => grid.filter((c) => c.y === y).sort((a, b) => a.x - b.x);
+  if (across) {
+    const line = row(now.y);
+    return { to: line[line.indexOf(now) + step]?.id ?? null, leaves: false };
+  }
+  const heights = [...new Set(grid.map((c) => c.y))].sort((a, b) => a - b);
+  const y = heights[heights.indexOf(now.y) + step];
+  if (y === undefined) return { to: grid[step > 0 ? grid.length - 1 : 0]!.id, leaves: true };
+  // The thing straight over or under; under a row with fewer things, the thing of it drawn nearest.
+  return { to: row(y).reduce((best, c) => (Math.abs(c.x - now.x) < Math.abs(best.x - now.x) ? c : best)).id, leaves: false };
+}
+
 /** Take an intent on the screen showing. Returns what it became. */
 export function takeIntent(core: Core, focus: Focus, controls: readonly ControlLike[], intent: Intent): Taken {
   const screen = core.screen();
@@ -889,7 +927,30 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
           return 'screen';
         }
       }
-      return focus.move(screen, controls, intent.step) ? 'screen' : 'none';
+      // ON THE STORE'S GRID UP AND DOWN STEP BY ROWS, AND LEFT AND RIGHT STOP AT THE GRID'S OUTER EDGES (the
+      // keeper's row O3024; the lead's ruling fr7u of Dec 11, 2026, 12:06 AM MT, on game-plan/
+      // GAME-PLAN-settings.md l.315: "2D grids (Store items, Bestiary portraits, World Map stops) clamp at
+      // outer edges or step to the adjacent action column", and l.314: "Focus order: top-to-bottom,
+      // left-to-right matching visual layout"; floor reader 7's tests/app/store-grid-steps-by-rows.test.ts).
+      // Every arrow stepped one place on in the list: Down came to the thing beside, and Right on the right
+      // column came to the left column of the row below.
+      // With the focus on a thing of the grid: Left and Right (`across`) come to the thing drawn beside it in
+      // its row, and at the row's end are nothing; Up and Down come to the thing drawn over or under it.
+      // PICK (l.315 says "or step to the adjacent action column" and the ruling names one test on one grid):
+      // Up on the top row and Down on the bottom row go on by the list's order, from the first and from the
+      // last thing of the grid: to the control before the grid and to the one after it, as before this
+      // rule. To undo: `leaves` read as a stop.
+      // TAB KEEPS THE LIST'S ORDER (the app builder's ruling of Dec 12, 2026, 6:53 PM MT: "a player who tabs
+      // must come to every thing of the Store, and by rows he would never stand on the right column";
+      // src/app/inputs/keyboard.ts says the key by `tab`; tests/app/store-grid-tab-keeps-the-list.test.ts).
+      // The Bestiary's portraits (l.315) are not turned here: the ruling names the Store. To undo: `way` undefined.
+      const way = intent.tab !== true && STORE_SCREENS.some((s) => s === screen.id) ? gridStep(controls, focus.on(screen, controls), intent.step, intent.across === true) : undefined;
+      if (way !== undefined) {
+        if (way.to === null) return 'none';
+        focus.walk(controls, way.to);
+      }
+      const walked = way !== undefined && !way.leaves;
+      return walked || focus.move(screen, controls, intent.step) ? 'screen' : 'none';
     }
     case 'quick': return HAND.includes(screen.id) ? core.act(`card:${intent.position}`) : 'none';
     case 'reroll':

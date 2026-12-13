@@ -83,9 +83,18 @@ export function forgePage(window: string, device: Device, at: string, more: Part
   const step = (way: Way): void => (device === KEYBOARD ? key(WAYS[way].code) : button(placeOf('focus', WAYS[way].step, WAYS[way].across)));
   /** One press of Tab, or of Tab with Shift held: the keyboard's own step along the list (tests/app/store-grid-tab-keeps-the-list.test.ts). */
   const tab = (shift = false): void => { picture(); take([keyIntent(TAB, listens(core) ? 'listen' : 'page', shift, core.bindings())]); };
-  /** The focus brought to a control by steps, as many at most as the screen has controls. */
+  /**
+   * The focus brought to a control by steps, as many at most as the screen has controls. ON A GRID a walk
+   * down goes by rows and passes the things beside its own column (the Store's, the keeper's row O3024,
+   * tests/app/store-grid-steps-by-rows.test.ts): where the walk down has not come to the control, a second
+   * walk steps to the right from each stop of it, as far as Right moves the focus.
+   */
   const to = (id: string): void => {
     for (let i = 0; i < controls().length && picture() !== id; i += 1) next();
+    for (let i = 0; i < controls().length && picture() !== id; i += 1) {
+      next();
+      for (let j = 0, was: string | null = null; j < controls().length && picture() !== id && picture() !== was; j += 1) { was = picture(); step('right'); }
+    }
     expect(picture(), `${at}: the focus comes to ${id} by steps`).toBe(id);
   };
   const screen = (): string => core.screen().id;
