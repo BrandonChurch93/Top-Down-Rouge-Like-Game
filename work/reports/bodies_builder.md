@@ -8,6 +8,46 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 9:07 AM MT, ROW O3687: THE O1914 CASE COUNTS EVERY FLASH PICTURE OF A HELD BODY (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: c961439cc67aba9a8c5c8d327b8afd7f07dcbc58 (row O3686, the entry below) was
+pushed on K1's YES of 8:57:32 AM MT at 8:57:40 to 8:57:42 AM to agent/world-bodies-o1607 (c37ac980 to c961439c,
+MEASURED by ls-remote before at 8:57:35 and after at 8:57:47) and handed to the lead as bod251. The keeper (9:00
+AM): O3686 handed in, not landed; the five more files that type the limit are row O3691, mine, after this row
+(NAMED to floor reader 2 at 9:05 AM, NOT BEGUN, nothing of it laid); the giants painter's file is O3692, his.
+
+THE COMMIT: 51dbeac23c6543456171ac049ec83afc42bf0cb3 over c961439c, ONE path, 18 lines in and none out:
+tests/world/bodies/frozen.test.ts, the O1914 case. THE THIN TOOTH (the elites builder's find, 8:23:04 AM): its
+`hitsOf` sees only the '/flash-' pictures of the pulse's colour, so a flash of another colour laid on a held body
+would pass it unseen. ADDED: `flashesOf` (l.511), every flash picture of a regular whatever its colour, with four
+expects (l.517 none on the held body not hit; l.522 the one of the hit under on; l.529 the same under reduced;
+l.552 none under off); for the held elite, who wears flash pictures of its own, their count not hit (l.573, more
+than none l.574) and then one more under on (l.575), one more under reduced (l.576), no more under off (l.577).
+
+MEASURED, Dec 13, 2026, MT, the one file alone each, ONE call, niced, --fsModuleCache=false, node 0 before:
+- GREEN: Test Files 1 passed (1), Tests 26 passed (26), 8:59:20 to 8:59:25 AM.
+- FIVE CONTROLS, ONE line of a copy of src/world/bodies/regular.ts turned in each (a second flash picture of
+  another colour laid on a held body that is hit), laid over by cp and back by its sum after each; each red in
+  the O1914 clause at the line written before the first ride: n1 (l.402, off) l.552; n2 (l.406, reduced) l.529;
+  n3 (l.402, off, the elite alone) l.577; n4 (l.402, on) l.522; n5 (l.406, reduced, the elite alone) l.576; 8:59:29
+  to 9:02:47 AM; 1 failed and 25 passed each but n4.
+- A STOP TOLD at n4 (9:00:10 AM, to floor reader 2 and K1), named beforehand as possible: 2 failed, 24 passed; a
+  SECOND RED CLAUSE, the HOLD 2 case at l.478, which takes the held elite's last picture for the hit and asks the
+  pulse's colour of it; the bent line's picture comes last. Their word: n4 stands as red at its line with the
+  second clause, not ridden again, no narrower n4; n5 rode as written.
+- The type check once, alone, after the last turn: exit 0, 0 lines (9:04:10 to 9:04:24 AM).
+NOT HELD BY A CONTROL (my read of regular.ts, STATED): l.517 and l.574 (the bodies carry no flash flag, and every
+bend lies inside the hit's block under that flag, l.400); l.575 (n4, the one control under on, is red at l.522
+before it and the case ends there; no control under on for the elite alone).
+NOT RUN: the whole npm test, the build, every other test file.
+
+FLOOR READER 2'S READS: (1) NO line against that stood: he looked for n1 and n3 at l.517 and l.575 and WITHDREW
+it on my read of l.400; (2) ONE LINE AGAINST, and right: the first message gave ONE reason for l.517 and l.575,
+true of l.517 alone: written anew (m14.r2), each line its own reason, before the commit.
+
+MY SLIP: the type check's script (/tmp/w/o1007/tsc.sh) rode at 8:47:45 AM without its sum written by me. Said
+before the next ride; floor reader 2 read it whole (10 l, 508805815e57ece8c1491ca3c5c14be2) and it rode on that sum.
+
 ## Dec 13, 2026, 8:52 AM MT, ROW O3686: FIVE TESTS OF THE BODIES READ THE PROOF SHEET'S LIMIT BY ITS NAME (TESTS ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: c37ac980f335ec27030b0399631b2139aaf3907f (row O1007, the entry below) was
