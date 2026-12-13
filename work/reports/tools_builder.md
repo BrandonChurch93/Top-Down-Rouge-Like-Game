@@ -1,5 +1,44 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE THIRTEENTH, agent/tools-thirteenth-bin 574dedf37dc3e5d98d281d9dbaf7af6cb35c026e: THE GUARD'S CASES ARE STARTED BY THE RUNNER'S BIN BY ITS PATH, A FAILING TEST FIRST; THE NINETEENTH RECORD PUSHED
+
+Every hour read by `TZ=America/Boise date`, all of Dec 13. Every ride alone, niced, `--fsModuleCache=false`, nothing beside it on the seat, on my list of 26 lines (md5 f4229a06). NOTHING IS CALLED GREEN BEYOND THE FILES NAMED: the folder tests/tools, `npm test` as one run and `npm run build` are NOT RUN on this head.
+
+### 1. THE HEAD
+- Tree b3eae07549c8f936f1687264b940b8a2537a4684. TWO commits over the twelfth f5fad1cc1e2be18f7f0d084c981e49b991ca338c, no join, never a rebase, no amend. The new local name on the prober's YES of 8:44:30 AM (before: f5fad1cc on agent/tools-twelfth-watch, status 0 lines; `git switch -c agent/tools-thirteenth-bin` exit 0; after, 8:44:45 AM: the same sha, 0 lines, no file moved).
+- WHY: the prober, 2:39:08 AM, on floor reader 5's read of the twelfth: "no npx for a ride, the bin by its path ... for every seat and so for a test that starts a tool; turn it in your next head, a failing made case first if its teeth change".
+- THE HEAD WAITS AS THE TWELFTH DOES: not for main before the three mends of other seats (enemies 637c51a8, the bosses', lords 0cfc9a6b).
+
+### 2. THE FAILING TEST FIRST: 0b06f16ec540e21e8177b98757cad3b61a15c4d5 (8:52:08 AM)
+- A tests/tools/starts-by-bin.test.ts alone, 71 lines in, none out. It reads every code file under tests/ line by line and refuses the word npx handed as the program to a start of node:child_process (execFile, execFileSync, spawn, spawnSync, exec, execSync; each of three quotes). Its made cases build the word from parts, so it does not find itself: one that finds and three that do not for each start and each quote.
+- WHAT IT DOES NOT SEE, said in its head lines: a program's name built at run time or handed through a variable; a start whose program stands on the line after the open bracket (floor reader 5's word of 8:41:00 AM; MEASURED by a read by hand, 0 such lines under tests/ today, held by no test); a start made by a tool under tools/.
+- MEASURED RED, alone on f5fad1cc with the file laid, 8:45:13 to 8:45:17 AM: exit 1, 1 of 2 failed: "started through npx; start node_modules/.bin/<name> by its path instead: tests/tools/modules-watch.test.ts:186" and no other line.
+
+### 3. THE CURE: 574dedf37dc3e5d98d281d9dbaf7af6cb35c026e (8:53:01 AM)
+- M tests/tools/modules-watch.test.ts alone, 5 lines in, 3 out: RUNNER_BIN = 'node_modules/.bin/vitest' (a path of the repo, no number of the game), the cases' run started by `execFile(at(RUNNER_BIN), ...)`, the runner's word out of CASES_COMMAND. No tooth of the guard turned.
+
+### 4. MEASURED, each alone
+- On 574dedf3: tests/tools/starts-by-bin.test.ts exit 0, 2 of 2 passed, 3 s (8:53:06 to 8:53:09 AM); tests/tools/modules-watch.test.ts exit 0, 29 of 29 passed, 7 s (8:53:10 to 8:53:17 AM; 29 of 29 on the twelfth too).
+- The type check: exit 0, 0 lines, on 0b06f16e with the cure laid, the very tree of 574dedf3 (8:52:35 to 8:52:52 AM); and exit 0 on f5fad1cc with the test laid (8:45:24 to 8:45:44 AM).
+- tests/ui/patience.test.ts (my guard of the tests' time limits) with the new file laid: exit 0, 5 of 5, 362 s (8:45:52 to 8:51:53 AM).
+- Both commits: the staged list the one path each, both idents Brandon Church by git var, the trailer once and last.
+
+### 5. STATED, NOT TURNED: MY TOOLS START THEIR RUNS THROUGH npx TOO
+- tools/pre-push.mjs l.151 (and its words l.152), tools/lib/quarters.mjs l.110, tools/gate.mjs l.132 to 133, tools/packs.mjs l.82: each as the lead's orders word it, each pinned by a test (tests/tools/pre-push.test.ts l.72 and l.281, pre-push-guards.test.ts l.102, quarters.test.ts l.66, gate-record.test.ts l.276 to 277). Named in the close for the lead's ruling; the new test reads tests/ alone.
+- Text alone, no start: tests/tools/parts-screens.test.ts l.142 and l.193 hold "npx vitest run"; l.142 is printed into parts/SCREENS.md (the keeper's folder). tests/world/floors/dev/ring-gate.ts l.148 and wall-reach.ts l.68 hold it as the word of how a file was made (the floors' painter's). src/world/sheets/dev/bytes.mjs l.12 starts `npx --yes esbuild` (the sheets').
+
+### 6. THE NINETEENTH RECORD COMMIT
+- 2ea50f627d2ab192dc7dede0b9aeef3136ab6a54 over 92a25ac108213742536179867e8022b86881c51e: made 8:41:13 to 8:41:16 AM on the prober's YES TO MAKE of 8:41:03 AM (blob 96f673b3dbc4fd0fbb64e7d9cc27f975674ca4dd, 7,099 lines; one path, 230 lines in, none out; the scratch index, 11,036,319 B, out by its one whole path at once, df 6,799 then 6,810 MB). PASSED by floor reader 2 at 8:42:45 AM. PUSHED on the prober's GO of 8:44:30 AM: ls-remote before 8:44:34 AM the parent, push 8:44:38 AM exit 0, ls-remote after 8:44:38 AM the sha; read back by floor reader 1 at 8:45:28 AM.
+
+### 7. THE CLOSE, THE PASS, THE PUSH
+- THE CLOSE to floor reader 5 and the prober, 8:53:33 AM, every text attached whole: the test (71 lines, md5 32c9d4c51a9a1e853d91b32cd599bb46), the turned file (368 lines, md5 6cf66a2ebf138846b33ef9000240fc85) and its diff (22 lines, md5 af48b223e78a4d541cbd475a601dbc01), the two messages, the two prints.
+- PASSED 574dedf37dc3e5d98d281d9dbaf7af6cb35c026e by floor reader 5 at 8:54:59 AM, no condition ("A PASSED is a reading of a close and no leave to land"); STATED by his line and not read by him: the tree's sha, the rides, the type check.
+- THE PUSH on the prober's line of 8:54:20 AM (the new name given; "ONCE ... as soon as floor reader 5s line PASSED with the full sha"), by /tmp/g/close13/push13.sh (md5 c07995c996e56a6d521d4fe817fea897), one try: ls-remote before, 8:55:04 AM, 0 lines of the name; push 8:55:08 AM, exit 0, a new branch, no force; ls-remote after, 8:55:08 AM: 574dedf37dc3e5d98d281d9dbaf7af6cb35c026e refs/heads/agent/tools-thirteenth-bin.
+- THE HAND-IN to the lead by the full sha, 8:55:20 AM, with the ruling asked of section 5: until his word the tools' own starts stand.
+- RULE 7 IS NOT MET BY ME ON THIS HEAD: `npm test` as one run and `npm run build` are the prober's to give and were NOT RUN.
+
+PICKS: none new.
+
 ## ROW O3282 ANSWERED ON THE TWELFTH f5fad1cc1e2be18f7f0d084c981e49b991ca338c: THE WHOLE TEST LIST IN PARTS, THE GUARD ON: SIX FILES IN sim AND NO SEVENTH, 50 FILES OF tests/world/kit UNKNOWN; THE EIGHTEENTH RECORD PUSHED; KNOTS UNTIED AND YES BY PATH FOR OTHER SEATS; MY SLIPS
 
 Every hour read by `TZ=America/Boise date`, all of Dec 13. Every ride alone, niced, the flag in its shell, `--fsModuleCache=false`, nothing beside it on the seat, on my list of 26 lines (md5 f4229a06), each on the prober's line. No commit of a head in this entry: the twelfth stands at origin as pushed, NOT FOR MAIN before the three mends. NOTHING IS CALLED GREEN HERE: `npm test` as one run and `npm run build` are NOT RUN; nothing was cured on the seat.
