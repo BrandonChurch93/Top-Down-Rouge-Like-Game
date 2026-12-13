@@ -9,7 +9,7 @@
 //                                            is whole and was made from the sources as they are now
 //   node pipeline/art/ui_kit.mjs --list      the parts, the parts made by code and the parts the kit lacks
 //   node pipeline/art/ui_kit.mjs --take      renews assets-src/ui-kit/ (kit.json, original/) from the planning
-//        [--rev origin/main]                 record: the slicing record and the kit's own files, read from git
+//        [--rev <commit>]                    record: the slicing record and the kit's own files, read from git
 //                                            one file at a time (references/ and research/ are never checked out)
 //
 // WHAT IT TAKES. The names: every `part` (with its `state`) and every `icon` of the layouts of the kit's
@@ -1759,8 +1759,16 @@ function recordFile(root, rev, path) {
  * --take: renew assets-src/ui-kit/ from the planning record. For every name the screens ask, the record's
  * row, the rows it leans on (the states of a row of states, the piece a tinted copy is made of, the floor of
  * a hollow frame) and the kit's file of each, byte for byte, under original/ by its own name.
+ *
+ * PICK (KIT 195, the keeper's line under row O2899; no line of the plan or of an addendum says which commit a tool
+ * of the kit reads): WHERE NO COMMIT IS NAMED, THE RECORD IS READ FROM HEAD, the commit the seat stands on. Before,
+ * it was the remote's name for main, which a seat that fetches main by its full sha never moves: such a take read an
+ * OLD main and said nothing. `--rev` still names another commit. The same pick stands in bands/make.py,
+ * wells/make.py, proof_defeat_art.py, title/standin.py, proof_title.py and proof_pause.py of assets-src/ui-kit/, and
+ * tests/world/kit/ui_kit.rev.test.ts holds the seven to it. TO UNDO: the one word in each of the seven and in that
+ * test's `STANDS`.
  */
-export function take(root = ROOT, rev = 'origin/main') {
+export function take(root = ROOT, rev = 'HEAD') {
   const recordBytes = recordFile(root, rev, RECORD);
   const record = JSON.parse(recordBytes.toString('utf8'));
   const want = new Set();
@@ -2915,7 +2923,7 @@ function main(argv) {
   const has = (flag) => argv.includes(flag);
   const value = (flag) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : undefined);
   if (has('--take')) {
-    const t = take(ROOT, value('--rev') ?? 'origin/main');
+    const t = take(ROOT, value('--rev') ?? 'HEAD');
     console.log(`ui kit: took ${t.rows} rows (${t.rows - t.bound - t.glyphs} of ${RECORD}, ${t.bound} bound by ${BINDS}, ${t.glyphs} glyphs by code of ${GLYPHS}) and ${t.files} files into ${SRC}/`);
   }
   const made = has('--check') ? check(ROOT) : has('--list') ? build(ROOT) : write(ROOT); // the list alone writes nothing and asks nothing of the folder
