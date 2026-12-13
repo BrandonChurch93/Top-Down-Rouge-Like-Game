@@ -44,7 +44,7 @@
 // No number of the game is typed: the windows are the config's, the shapes the data's.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import './not-judged.setup';
 import { openedAs } from '../doorways/window-opened.mjs';
 import { NOT_OWN_FAMILY } from '../../tools/lib/game-page.mjs';
@@ -76,6 +76,14 @@ const ownLay = (name: string): Laid => ({ family: own(name).family, scale: own(n
 const otherFamily = (name: string): string => SPECS.map((w) => own(w.name).family).find((f) => f !== own(name).family)!;
 const FINGER = 'touch';
 const SOURCE = readFileSync(join(import.meta.dirname, '..', '..', 'tools', 'playproof.mjs'), 'utf8');
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on the runner's own limit, and at least 60,000
+ * for a test that reads a carried file; tests/capture/time-limits.test.ts): the file loads the tool and reads its text.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
 describe('the finger of a leg\'s window', () => {
   it('is the device\'s own, and the input\'s where the input is the finger', () => {

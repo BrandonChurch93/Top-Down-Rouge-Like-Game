@@ -29,10 +29,18 @@
 // THE PAGE OF THIS TEST is a page of words: its `evaluate` calls the function it is given with a `window` that
 // answers as window.showcase does, so the opener's own lines are ridden and no browser is opened.
 // No number of the game is typed: every size is the config's or the data's; the patience is the test's own.
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { openedAs } from '../doorways/window-opened.mjs';
 import * as gamePage from '../../tools/lib/game-page.mjs';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on the runner's own limit, and at least 60,000
+ * for a test that reads a carried file; tests/capture/time-limits.test.ts): each case loads the opener's file and the config.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
 type Laid = { family: string | null; scale: number | null };
 type Context = { viewport: { width: number; height: number }; deviceScaleFactor: number; hasTouch: boolean };
