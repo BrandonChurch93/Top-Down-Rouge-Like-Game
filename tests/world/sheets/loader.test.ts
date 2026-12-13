@@ -18,6 +18,20 @@ import { ROOT, buildAll } from '../../../pipeline/art/pack.mjs';
 const FILE_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
+/**
+ * PixiJS, stood in for in this file alone: the stand-in holds no drawing code and tells the first time
+ * the module is asked for, in whatever form the import is written (on one line or on many, with no name
+ * at all, as a re-export, or as an `import()` that waits for no call). vitest makes a stand-in once a
+ * file and keeps it (STATED, read in vitest 5.1.2), so the telling is of the whole file up to the ask.
+ * Under Node v20 the true module fails as it loads (`navigator` is not there, MEASURED Dec 13): that was
+ * the machine's hold and no clause's, and under a Node that has a `navigator` it is gone without a red.
+ * The telling is a plain word and no `vi.fn()`: vitest clears the calls of every mock before each test
+ * (its own default, STATED, read in vitest 5.1.2), and the asking falls at the file's load, before the
+ * first test (MEASURED Dec 13: told by a `vi.fn()`, the control of this clause read green).
+ */
+const pixi = vi.hoisted(() => ({ asked: false }));
+vi.mock('pixi.js', () => { pixi.asked = true; return {}; });
+
 
 const json = buildAll({ src: join(ROOT, 'pipeline/art/test-part'), format: 'png' }).packs.get('test')!.json as PackJson;
 const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'enemy', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: 'regular', t: 0, value: 1, flags: 0, ...over });
@@ -42,12 +56,17 @@ describe('the sheets under Node (tests and bots)', () => {
     leave('la1');
   });
 
-  it('imports no PixiJS code with the register', () => {
+  it('imports no PixiJS code with the register', async () => {
     for (const file of ['src/world/index.ts', 'src/world/sheets/pack.ts', 'src/world/sheets/load.ts']) {
       const text = readFileSync(join(ROOT, file), 'utf8');
       const imports = [...text.matchAll(/^import\s+(type\s+)?.*from 'pixi\.js';$/gm)];
       for (const m of imports) expect(m[1], `${file}: ${m[0]}`).toBe('type ');
     }
+    // Every other form (the lead's word of Dec 13, 10:07 AM MT): the imports at this file's head have
+    // loaded the three files with all they import, and the module was asked for by none of them, nor by
+    // a test before this one. The wait gives an `import()` that stands outside every function its turn.
+    await new Promise((turn) => { setTimeout(turn); });
+    expect(pixi.asked, 'pixi.js was asked for as the register loaded').toBe(false);
   });
 
   it('keeps a painter of a pack out of the register until the pack stands', () => {
