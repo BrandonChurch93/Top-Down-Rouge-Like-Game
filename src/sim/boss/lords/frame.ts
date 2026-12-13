@@ -1707,6 +1707,16 @@ function lock(c: CardCtx, weapon: DataId | null): void {
   own.until = tick + ctx.ticks(kit.deathS);
   own.killer = weapon;
   state.stats.bossKillTicks.push(tick);
+  // Row O3526 (the lead's ct141 of Dec 12, 2026, 11:38 PM MT: "The lords frame may call the cards atClear in
+  // lock, on the tick a lords victory locks, as a second caller beside beginClear"; l.43: "On final victory,
+  // cancel any offered hand"; game-plan/GAME-PLAN-exact-rules.md F4: "discard any pending entitlements"): the
+  // hands owed are dropped here, inside the killing hit, by the cards' own word (the contract's
+  // CardsModule.atClear: "The cards empty xp.handQueue in it and do nothing else"; absent = nothing is
+  // dropped), and no level earned is taken back. The field's beginClear calls the same word at Clear, the tick
+  // his death ends, and finds the queue as this call left it. No other caller is opened by that word (its
+  // term 5): not a gate, not a middle boss's kill. To undo: take the one line out; the hands owed then wait
+  // through his death behind row O3515's door and are dropped at Clear.
+  ctx.modules.cards.atClear?.(state, ctx);
   owe(state, ctx, own, { type: 'lordKilled', tick, fight: c.fight.fight, card: c.fight.card, land: own.land, mount: c.lord.section.mount, opensLand: c.lord.section.opensLand });
   moment(ctx, body, 'victoryLocked');
 }
