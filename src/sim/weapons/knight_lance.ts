@@ -63,6 +63,17 @@ function tick(f: Fire): void {
     f.own['couched'] = couched;
     f.own['hitIds'] = [];
     f.own['burst'] = false;
+    // THE WAY OF THE THRUST, TAKEN ONCE (kit/addenda/051-at-a-let-go-his-picture-goes-back-whole-and-a-tell-is-
+    // the-firing.md l.29, rule 5: "a weapon fires on the tick its tell is born. What that firing brings, the cut and
+    // every shape of it, falls where the tell lay and goes the way he had on the tell's tick"; l.31, rule 7: "nothing
+    // is turned after its firing"; the lead's order of Dec 12, 2026, 12:41 PM MT, his row O1940, the keeper's
+    // row O3378: "the lance takes the way once on the first tick of the tell and keeps it for the tell, the
+    // lane and the burst, as the greatsword does; its place still follows the knight"). The attack starts on
+    // this tick and its tell stands from this tick (below, `from: startAt`), so this is the tell's tick: the
+    // way he has now is kept in the slot for the whole thrust. To undo: these two lines and the read of `way`
+    // below.
+    const kept = wayForward(f.state);
+    f.own['way'] = { x: kept.x, y: kept.y };
     // When a couched thrust fires, the couch clock starts again.
     if (couched) {
       f.own['couchFrom'] = f.now;
@@ -78,8 +89,13 @@ function tick(f: Fire): void {
   const live = inWindow(f, startAt, times.from * scale, times.to * scale);
   if (!live && f.now >= hitFrom) return;
 
-  // The facing (frame.ts, wayForward): the lane lies on the direction last ridden, not on one of two sides.
-  const way = wayForward(f.state);
+  // The facing (frame.ts, wayForward): the lane lies on the direction last ridden, not on one of two sides:
+  // the one kept at this thrust's start (above), on every tick of its tell, its lane and its burst. The
+  // lane's place is the knight's on every tick (game-plan/BALANCE-weapons.md l.125).
+  // PICK (the addendum 051 named above, l.29 and l.31, says nothing of a thrust that began before the way was
+  // kept: a state made before this key): such a thrust takes the way of the tick, as it did. To undo: the
+  // `??` and what follows it.
+  const way = (f.own['way'] as { x: number; y: number } | undefined) ?? wayForward(f.state);
   const sunder = couched && rowHas(f, 'burst_share');
   const half = sized(f, num('w_lance_lane_width_L')) / 2;
   let length = sized(f, row(f, couched ? 'couch_length_L' : 'jab_length_L'));

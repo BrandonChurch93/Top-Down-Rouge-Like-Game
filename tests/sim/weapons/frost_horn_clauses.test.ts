@@ -14,10 +14,15 @@
 //   game-plan/SOUND.md l.293 (W019), l.294 (W020).
 //
 // AS BUILT, held as built and named where it is held (each a reading or a PICK of frost_horn.ts, none of them
-// the plan's own words): the tell (frost_horn.ts l.30 to l.38); the cone lies on the knight's place and facing
-// of each tick (frost_horn.ts l.24, l.25); the first attack starts on the first tick (frame.ts, cycle); the
-// facts of contract 2 on a hit; a body's own size (frame.ts, inSector); a prop in the cone is given to the
-// field on every tick of the hit span (frost_horn.ts l.44).
+// the plan's own words): the tell (frost_horn.ts, the one `show` of the phase tell); the first attack starts on
+// the first tick (frame.ts, cycle); the facts of contract 2 on a hit; a body's own size (frame.ts, inSector); a
+// prop in the cone is given to the field on every tick of the hit span (frost_horn.ts, strikeProps).
+//
+// RULED, and no longer as built: the cone lies on the knight's place of each tick and on the way he had on the
+// first tick of the attack's tell (kit/addenda/051-at-a-let-go-his-picture-goes-back-whole-and-a-tell-is-the-
+// firing.md l.29, rule 5, and l.31, rule 7; the lead's el69 of Dec 12, 2026, 11:05 PM MT, (2), the keeper's row
+// O3387). Before el69 the one clause of the last column of l.131 held the cone on his facing of each tick, by
+// the lead's ruling of Dec 7 that el69 (3) withdraws for this weapon; it is turned here with the cure.
 //
 // The hard bodies of l.483 (LR67) and the time after a thaw are held by tests/sim/weapons/frost_horn.test.ts
 // and are not said again here.
@@ -303,7 +308,7 @@ for (const r of rows) {
         }
       });
 
-      it(`the tell (as built: frost_horn.ts l.30 to l.38), ${build.name}: on every tick of the wind-up one cone of the phase tell is shown, of the length, the angle, the place and the facing of the cone to come, from the attack's start to the tick before the hit span; 0 on every other tick; its id is not the live cone's`, () => {
+      it(`the tell (as built: frost_horn.ts l.47 to l.56), ${build.name}: on every tick of the wind-up one cone of the phase tell is shown, of the length, the angle, the place and the facing of the cone to come, from the attack's start to the tick before the hit span; 0 on every other tick; its id is not the live cone's`, () => {
         const b = bed(r, build);
         const log = ride(b, WATCH * b.gap);
         const starts = Array.from({ length: WATCH }, (_, attack) => clockOf(b, attack));
@@ -463,7 +468,7 @@ for (const r of rows) {
       });
     }
 
-    it('l.131, the last column (as built: frost_horn.ts l.24, l.25): the knight rides on through the wind-up and the hit span and turns once in each: on every tick the cone shown starts at his place of that tick and lies along his way forward of that tick; a body ahead of his first way alone takes 0 hits; one ahead of his second way from his place of the first live tick is hit on that tick; one ahead of his third way from his place of the tick he turns in the hit span is hit on that tick', () => {
+    it('l.131, the last column, and addendum 051 rules 5 and 7 (el69, row O3387): the knight rides on through the wind-up and the hit span and turns once in each: on every tick the cone shown starts at his place of that tick and lies along the way he had on the first tick of the tell; a body ahead of that first way from his place of the first live tick is hit on that tick; one ahead of his second way from that place and one ahead of his third way from his place of the tick he turns in the hit span take 0 hits', () => {
       const fx = built(r, NONE);
       ridden(fx, WAYS[0]!.x, WAYS[0]!.y);
       const b = laid(fx, r);
@@ -499,13 +504,16 @@ for (const r of rows) {
         for (const s of [...t.cones, ...t.tells]) {
           seen++;
           expect(apart(s, t.at), `tick ${t.n}`).toBeCloseTo(0, DIGITS);
-          along(s, wayAt(t.n), `tick ${t.n}`);
+          along(s, WAYS[0]!, `tick ${t.n}`);
         }
       }
       expect(seen).toBe(ticks);
-      expect(ticksOn(b, first)).toEqual([]);
-      expect(ticksOn(b, second)).toEqual([liveOf(b, 0)]);
-      expect(ticksOn(b, third)).toEqual([turnB]);
+      // The turns are made: the way he is told differs from the kept one on a tick of the tell and on a live tick.
+      expect(wayAt(turnA)).not.toEqual(WAYS[0]!);
+      expect(wayAt(turnB)).not.toEqual(wayAt(turnA));
+      expect(ticksOn(b, first)).toEqual([liveOf(b, 0)]);
+      expect(ticksOn(b, second)).toEqual([]);
+      expect(ticksOn(b, third)).toEqual([]);
     });
   });
 
@@ -687,7 +695,7 @@ for (const r of rows) {
     }
   });
 
-  describe(`frost_horn.ts, ${r.label}: props (as built: frost_horn.ts l.44; frame.ts, strikeProps)`, () => {
+  describe(`frost_horn.ts, ${r.label}: props (as built: frost_horn.ts l.61; frame.ts, strikeProps)`, () => {
     it('a breakable prop on the way forward and one at half the half angle on each side are each given to the field on every tick of the hit span and on no other; a prop a hair past the length, one a hair outside each side\'s edge and one behind the knight 0 times', () => {
       const given: { id: number; tick: number }[] = [];
       const field: FieldModule = {

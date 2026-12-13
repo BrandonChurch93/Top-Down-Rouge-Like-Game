@@ -74,6 +74,10 @@ const DROPPED = [
   'arrows', 'hatchets', 'glaives', 'stones', 'blasts', 'bolts', 'snares', 'pools', 'rings', 'sweeps',
   'threads', 'marks', 'gust', 'side', 'circle', 'faced', 'waves', 'waved', 'waveAt', 'waveIds', 'dives',
   'gate',
+  // The way an attack took on the first tick of its tell (kit/addenda/051, rules 5 and 7): knight_lance.ts and
+  // unbroken_charge.ts `way` (the lead's wb101), frost_horn.ts `facing` (the lead's el69, row O3387). A flag of
+  // an attack: it goes with the attack's `startAt`.
+  'way', 'facing',
 ];
 /** The keys of the weapons' bag that is no slot's (state.build.own; frame.ts, writeShapes). */
 const BAG = ['shapeIds', 'shapeNext'];

@@ -29,6 +29,7 @@ function rideClock(f: Fire, couchFrom: number): number {
 function tick(f: Fire): void {
   const r = f.state.rider;
   // The facing (frame.ts, wayForward): the lanes lie on the direction last ridden, not on one of two sides.
+  // `way` is the way of this tick: the couched lane that waits (`couched@`, below) lies on it.
   const way = wayForward(f.state);
   const couch = couchClock(f);
   rideClock(f, couch.from);
@@ -44,6 +45,14 @@ function tick(f: Fire): void {
     f.own['couched'] = couched;
     f.own['hitIds'] = [];
     f.own['waved'] = false;
+    // THE WAY OF THE THRUST, TAKEN ONCE, as the Lance takes it (knight_lance.ts; kit/addenda/051-at-a-let-go-
+    // his-picture-goes-back-whole-and-a-tell-is-the-firing.md l.29, rule 5: "a weapon fires on the tick its
+    // tell is born. What that firing brings, the cut and every shape of it, falls where the tell lay and goes
+    // the way he had on the tell's tick"; l.31, rule 7: "nothing is turned after its firing"; the contract
+    // builder's finding of Dec 12, 2026, 1:03 PM MT, tests/sim/integration/charge-roll-ride.test.ts). The
+    // attack starts on this tick and its tell stands from this tick (below, `from: startAt`): the way he has
+    // now is kept in the slot for the thrust's tell and its lane. To undo: this line and the read of `kept`.
+    f.own['way'] = { x: way.x, y: way.y };
     if (couched) {
       f.own['couchFrom'] = f.now;
       f.own['couchHeading'] = couch.heading;
@@ -74,11 +83,17 @@ function tick(f: Fire): void {
   // PICK (WPN l.1099, "keeps from the Lance"): what the fusion's row does not set is the Lance's: its three
   // timing settings, its lane width, its jab pierce, and the last rank's jab length and couched reach.
   const couched = f.own['couched'] === true;
+  // The thrust's way: the one kept at its start (above), on every tick of its tell and its lane; the lane's
+  // place is the knight's on every tick (game-plan/BALANCE-weapons.md l.125).
+  // PICK (the addendum 051 named above, l.29 and l.31, says nothing of a thrust that began before the way was
+  // kept: a state made before this key): such a thrust takes the way of the tick, as it did. To undo: the
+  // `??` and what follows it.
+  const kept = (f.own['way'] as { x: number; y: number } | undefined) ?? way;
   const times = lanceTimes(couched);
   const scale = animScale(periodS(f, cooldown), times.end);
   const half = sized(f, num('w_lance_lane_width_L')) / 2;
   const length = sized(f, couched ? row(f, 'couch_length_L') : nums('w_lance_jab_length_L').at(-1)!);
-  const lane: AnyShape = { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: r.pos.x + way.x * length, y1: r.pos.y + way.y * length, r: half };
+  const lane: AnyShape = { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: r.pos.x + kept.x * length, y1: r.pos.y + kept.y * length, r: half };
   const hitFrom = startAt + f.ctx.ticks(times.from * scale);
   if (f.now < hitFrom) {
     // The manager's BUILD-37, 9 (a), of Dec 3, 2026: "the fusion shows its wind-up as its parents do"
@@ -96,8 +111,8 @@ function tick(f: Fire): void {
     const taken = ownList<number>(f.own, 'hitIds');
     // For the scene (contract 3, W1): the lane while the thrust hits, from the knight to its end, as the Lance's.
     show(f, `lane@${startAt}`, lane, { from: hitFrom, until: startAt + f.ctx.ticks(times.to * scale) - 1 });
-    const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, r.pos.x + way.x * length, r.pos.y + way.y * length, half)).sort(byNearThenOld(r.pos));
-    strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, r.pos.x + way.x * length, r.pos.y + way.y * length, half));
+    const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, r.pos.x + kept.x * length, r.pos.y + kept.y * length, half)).sort(byNearThenOld(r.pos));
+    strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, r.pos.x + kept.x * length, r.pos.y + kept.y * length, half));
     const most = couched ? Infinity : 1 + num('w_lance_jab_pierce');
     for (const e of inLane) {
       if (taken.length >= most) break;
