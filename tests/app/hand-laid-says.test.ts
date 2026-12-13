@@ -50,6 +50,12 @@ const LINE = / line$/;
 const EVO = / evo \d+$/;
 const RANK = / rank$/;
 const TAG = /^badge /;
+/** The parts of a card's face over its line, in the order the script stacks them. */
+const PARTS = [/ kind word$/, / well$/, / art$/, / name$/];
+/** The script's file of a hand of fallbacks alone. */
+const FALLBACKS = 'hand_fallback_only';
+/** The grain the script lays a box to: a tenth of a point (src/ui/lay-hand.mjs `r1`). */
+const GRAIN = 1 / 10;
 
 const tailOf = (scale: number): string => (scale === textScales()[0] ? '' : `_t${pctOf(scale)}`);
 const laidPath = (moment: string, family: string, scale: number): string => `${LAID}/${moment}_${family}${tailOf(scale)}.json`;
@@ -168,6 +174,29 @@ describe('a laid file of the Level up hand says the hand the rules hold', () => 
       expect(named(file, 'tool skip xp').vars, `${at}: what Skip gives`).toEqual({ xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
       // Each card of the hand is pressed by its place.
       overlay.cards.forEach((_, i) => { expect(screen.controls.some((c) => c.id === `card:${i}`), `${at}: card ${i + FIRST} is a control`).toBe(true); });
+    }, RIDES_REAL_LOOP_MS);
+
+    it(`${at}: Skip's pill is shown, and a fallback on a card the file lays for an item stands as the script lays a fallback`, () => {
+      const first = handOn(window, scale);
+      const hand = [{ ...overlayOf(first.state).cards[0]!, held: false }, structuredClone(fallbackCard('heal')), structuredClone(fallbackCard('gold'))];
+      const { state, family, file } = handOn(window, scale, (s) => { overlayOf(s).cards = hand; });
+      expect(shown(named(file, 'tool skip xp')), `${at}: what Skip gives is shown`).toBe(true);
+      // The script's own fallback, of its file of fallbacks alone at this Text size: where its kind word, its well, its picture and its name stand.
+      const sample = (JSON.parse(readFileSync(laidPath(FALLBACKS, family, scale), 'utf8')) as LayoutFile).elements.find((el) => el.role === 'row' && el.name.startsWith('card '));
+      expect(sample, 'the control: the script has laid a hand of fallbacks').toBeDefined();
+      const places = (card: LayoutElement): (number[] | undefined)[] => PARTS.map((part) => kids(card).find((k) => part.test(k.name) && shown(k))?.box);
+      const cards = cardsOf(file);
+      expect(cards.length).toBe(hand.length);
+      expect(overlayOf(state).cards.filter((c) => c.kind === 'heal' || c.kind === 'gold').length, 'the control: the hand holds fallbacks').toBeGreaterThan(NONE);
+      cards.forEach((el, i) => {
+        if (hand[i]!.kind !== 'heal' && hand[i]!.kind !== 'gold') return;
+        places(el).forEach((box, n) => {
+          const laid = places(sample!)[n];
+          expect(box, `${at}, card ${i + FIRST}: part ${n + FIRST} of a fallback is laid`).toBeDefined();
+          expect(laid, 'the control: the script lays that part').toBeDefined();
+          box!.forEach((v, k) => { if (k !== X) expect(Math.abs(v - laid![k]!), `${at}, card ${i + FIRST}: part ${n + FIRST}, figure ${k + FIRST} of its box`).toBeLessThanOrEqual(GRAIN + HAIR); });
+        });
+      });
     }, RIDES_REAL_LOOP_MS);
 
     it(`${at}: the pill says the level, and the counter only where more hands wait`, () => {
