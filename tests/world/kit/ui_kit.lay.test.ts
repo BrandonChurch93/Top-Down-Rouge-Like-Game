@@ -241,7 +241,7 @@ const TODAY: Record<string, string> = {
 // (lay_measure.mjs, `byMiddle`). None of its four words hangs a tail, and by that reading every cell holds on the
 // pill as it ships (short since KIT 167, the page's lay unmoved). The plain test of (x) below names the day a word
 // with a tail stands on the pill. The red that said so: assets-src/ui-kit/red/, KIT 168 (1 failed of 48).
-const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'n', 'r', 'v', 'x', 'y'];
+const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'n', 'p', 'r', 'v', 'x', 'y'];
 /** THE ROWS MEASURED WHERE THE COMPOSER LAYS THE WORD (the third screens' helper, by the kit builder's lend of Dec 12,
  * 2026, 8:09:22 PM MT: "rows (p) and (q) ALONE are measured through the pass (titleOnMiddle); every other row reads
  * the carried file as today"). The game lays the Level up title across at its composer and the file stays the
