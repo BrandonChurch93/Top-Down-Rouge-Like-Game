@@ -62,7 +62,7 @@
 //       lands once, and its hit is met and turned away;
 //   (6) "before it can harm again" (G2); "Graze once" (ENEMIES-behaviours.md l.553): on one ride at least a
 //       pool of his fall that outlives the safety with him in it lands its one hit after the safety, and is
-//       off the field by that hit;
+//       lies no more from that hit (live and not seen to its end: `lies`);
 //   (7) G2, "Clear ... all active tells or marks": nothing that stood in its tell at his fall stands after
 //       the call of his answer, a pool that can hurt among it; on one ride at least something stood in its
 //       tell at his fall. (The witness is any hazard in its tell: on these rides no POOL that can hurt
@@ -81,7 +81,7 @@
 //  (10) on no world tick inside the safety does a hit land or his health fall, and on one ride at least he
 //       stands there in such a pool and a hit of a mark is met and turned away;
 //  (11) no such pool lands its hit before the safety's end; one he stands in, live, on the first world
-//       tick at or past that end lands its one hit on that tick and is off the field by it; every pool of
+//       tick at or past that end lands its one hit on that tick and lies no more from it; every pool of
 //       a fall is read as one that did so or one that ended sooner or that he had left;
 //  (12) the witness of (11), of the two views TOGETHER: at one of them at least a pool lands that hit. It
 //       is no clause of the view and is not asked at each: such a pool lives about as long as the safety
@@ -302,7 +302,8 @@ function ride(view: Partial<RunStart>, seed: number, id: LevelId, wanted: Wanted
 
 /**
  * The world tick on which a pool that lands once landed its hit: a hit of its attack is told and lands, he
- * stood in it on the tick before, and it lies no more. Undefined where it never did.
+ * stood in it on the tick before, and it lies no more (`lies`: live and not seen to its end; the word is of
+ * the state's own marks, and no clause asks that it is gone from state.hazards). Undefined where it never did.
  */
 function hitOf(r: PoolRide, pool: PoolSeen): After | undefined {
   return r.after.find((t, i) => {
@@ -408,7 +409,7 @@ describe.each(VIEWS)('O3361: a pool that can hurt at a knight\'s fall and inside
     expect(stood.length, 'no knight stood in a live pool of his fall that lands once inside the safety: nothing is shown to be turned away').toBeGreaterThan(NONE);
   });
 
-  it('(6) G2, "before it can harm again"; "Graze once": on one ride at least a pool of his fall that lands once and outlives the safety with him in it lands its hit on a world tick at or after the safety\'s end, and is off the field by that hit', () => {
+  it('(6) G2, "before it can harm again"; "Graze once": on one ride at least a pool of his fall that lands once and outlives the safety with him in it lands its hit on a world tick at or after the safety\'s end, and lies no more from that hit', () => {
     const grazed: string[] = [];
     for (const { name, r, fall, rise } of met()) {
       for (const pool of fall.live) {
@@ -479,7 +480,10 @@ function harmOf(at: string, view: Partial<RunStart>): { faults: string[]; grazed
         ended.push(`${name}: ${pool.id}`);
         continue;
       }
-      if (hit === undefined || hit.tick !== first.tick) faults.push(`${name}: he stood in the pool ${pool.id} at ${before.tick}, the safety ends at ${rise.until}, its end is ${pool.endAt}, and ${hit === undefined ? 'it never landed' : `it landed at ${hit.tick}`}`);
+      // A hit of its attack that lands on that tick while the pool lies on is a fault with words of its own.
+      const liesOn = first.landed > NONE && first.hits.includes(pool.attack) && first.live.includes(pool.id);
+      if (liesOn) faults.push(`${name}: the pool ${pool.id} landed a hit at ${first.tick} and lies on after it: a pool that lands once lands once`);
+      else if (hit === undefined || hit.tick !== first.tick) faults.push(`${name}: he stood in the pool ${pool.id} at ${before.tick}, the safety ends at ${rise.until}, its end is ${pool.endAt}, and ${hit === undefined ? 'it never landed' : `it landed at ${hit.tick}`}`);
       else grazed.push(`${name}: ${pool.id} at ${hit.tick}`);
     }
   }
@@ -532,7 +536,7 @@ describe.each(VIEWS)('O3361: the pool a body leaves, none of the land\'s rule, a
     expect(stood.length, 'no knight stood in a live pool of a body inside the safety: nothing is shown to be turned away').toBeGreaterThan(NONE);
   });
 
-  it('(11) G2, "before it can harm again"; "Graze once to the first eligible rider overlap" (ENEMIES-behaviours.md l.268): no such pool lands a hit before the safety\'s end; one that he stands in on the first world tick at or past it, live, lands its one hit on that tick and is off the field by it', () => {
+  it('(11) G2, "before it can harm again"; "Graze once to the first eligible rider overlap" (ENEMIES-behaviours.md l.268): no such pool lands a hit before the safety\'s end; one that he stands in on the first world tick at or past it, live, lands its one hit on that tick and lies no more from it', () => {
     const { faults, grazed, ended } = harmOf(at, view);
     expect(faults, shown(faults)).toEqual([]);
     // Every pool of a fall is one or the other; which of them a view meets is clause (12)'s.
