@@ -183,6 +183,8 @@ export interface Mind {
   ridesAlong: boolean;
   /** Whether he comes to the stand beside an elite as to a thing he takes (MindOptions.takesStand); false: a stand nearer than half a look ahead holds him where he is, the rider of every stored ride. */
   takesStand: boolean;
+  /** Whether he rides at a boss that can leave before every other goal (MindOptions.chases); false: his goals are as they were, the rider of every stored ride. */
+  chases: boolean;
   /** The When he keeps on this step in the fight that stands (whenKept, by the data he was made with, where keepsNow says so); null where the fight has none and through a move of the giant. Asked only while keepsWhen is on. */
   whenOf: (state: State) => KeptWhen | null;
 }
@@ -333,6 +335,20 @@ export interface MindOptions {
    * is his mind's alone: nothing of the rules moves. No command of bots/ turns it on.
    */
   takesStand?: boolean;
+  /**
+   * A named switch, off when absent (row O2179 of work/OWED.md; the lead's kp146 of Dec 13, 2026, 3:29 PM MT:
+   * "a NAMED SWITCH of the riders mind, OFF in every ride a file of bots/ makes ... on only by my GO"; his
+   * first order of Dec 4, 2026, 9:30 PM MT: "the rider who chases, for the evolved Snares on the levels not
+   * ridden (row O1060)"). Off, in a fight whose boss can leave his goals are what they are everywhere: a chest
+   * or a thing lying that he can come to comes before the boss, and while it lies he holds it (the weapons'
+   * helper's measure of seven fights of a Runner, work/reports/weapons_helper.md, O1048: "the KNIGHT DID NOT
+   * CHASE: for the whole fight the rider's mind (bots/policy.ts) held one goal, a chest it never opened (5
+   * fights) or a pickup it never took (2)"). On, in a locked ring whose fight holds an escape clock
+   * (BossState.escapeLeft: the Runner, game-plan/ENEMIES-bosses.md l.540 to l.543) the boss's body is his
+   * first goal (goalOf, the PICK there). It is his mind's alone: nothing of the rules moves. No command of
+   * bots/ turns it on.
+   */
+  chases?: boolean;
 }
 
 /**
@@ -377,6 +393,7 @@ export function makeMind(options: MindOptions): Mind {
     breaksAway: options.breaksAway ?? false,
     ridesAlong: options.ridesAlong ?? false,
     takesStand: options.takesStand ?? false,
+    chases: options.chases ?? false,
     whenOf: (state) => (keepsNow(state) ? whenKept(state, options.data) : null),
   };
 }
@@ -836,6 +853,30 @@ export function goalOf(state: State, mind: Mind, strike = 0, told?: { stand: boo
   };
   const ring = state.boss?.ring;
   const reachable = (v: Vec) => !ring || !ring.locked || dist(v.x, v.y, ring.x, ring.y) < ring.r - mind.senses.bodyR;
+  // THE RIDER WHO CHASES (the switch Mind.chases, off in every stored, judged and table ride; row O2179 of
+  // work/OWED.md): in a locked ring whose fight holds an escape clock the boss's body is his first goal.
+  // PICK (the plan gives the test rider no order of goals; game-plan/ENEMIES-bosses.md l.541, the Runner
+  // "runs at Run, always away from the rider ... The knight at full speed is faster than its Run, so a
+  // straight chase gains on it", and l.542, `runner.escape_s`): he rides at a boss that can
+  // leave before every other goal, a chest and what lies loose among them: for the point on his own side of
+  // its body that his weapon's reach covers by the share he stands off an elite at (OWN.eliteStand), or a
+  // body of his own off its body's edge where he holds no reach. A point past the locked ring's wall is taken
+  // on the body's side toward the ring's middle, as the way round a boss is below. It is no stand told to
+  // steerOf (the switch Mind.takesStand does not judge it) and the When kept (Mind.keepsWhen) is not asked:
+  // a boss that leaves is no giant. To undo: the switch off, or this block out; `chases` is then a word with
+  // no effect.
+  if (mind.chases && state.boss && state.boss.escapeLeft !== undefined && ring && ring.locked) {
+    const body = fightBody(state);
+    if (body) {
+      const stand = body.radius + (strike > 0 ? strike * OWN.eliteStand : mind.senses.bodyR);
+      const d = dist(p.x, p.y, body.pos.x, body.pos.y);
+      const to = d > 0 ? { x: body.pos.x + ((p.x - body.pos.x) / d) * stand, y: body.pos.y + ((p.y - body.pos.y) / d) * stand } : { x: body.pos.x, y: body.pos.y };
+      if (reachable(to)) return to;
+      const m = dist(body.pos.x, body.pos.y, ring.x, ring.y);
+      const inside = m > 0 ? { x: body.pos.x + ((ring.x - body.pos.x) / m) * stand, y: body.pos.y + ((ring.y - body.pos.y) / m) * stand } : to;
+      return reachable(inside) ? inside : to;
+    }
+  }
   // THE WHEN KEPT (the switch Mind.keepsWhen, off in every stored, judged and table ride; row O2553 of
   // work/OWED.md): in the fight of a giant whose added attack's When has a near end (whenKept) a thing is his
   // goal only where a place inside that When takes it, and he rounds the giant at a distance inside the When
