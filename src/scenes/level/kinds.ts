@@ -197,6 +197,19 @@ export interface DrawItem {
    * by. Undefined before the first sweep and on every other kind. Told under every word of Flashing.
    */
   sweepAt: number | undefined;
+  /**
+   * kind shape, a box of a wing sweep (WING_LOOK, WING_SHAPE; row O2121 of work/OWED.md; the lead's fx174
+   * (1)(b) of Dec 13, 2026, 6:16 AM MT and his scene242 of 6:45 AM MT, which names the two words): HIS
+   * FACING AS DRAWN, 1 or -1 as the rider's item's `facing` says it, and HIS WAY ON THE GROUND, in radians
+   * as the block item of the Charge says its `angle` (aim.ts, aimAngle), both OF THE SWEEP'S TICK and the
+   * same on every picture the box is listed in: lit under Flashing on, and on its tick and while kept under
+   * Reduced and Off. Undefined on every other look and every other kind; a way straight to the right is
+   * told as 0, so a painter asks whether the word is there, never whether it is nought. `facing` and
+   * `angle` of the box stay what they were (the sense of a sweep; the way of its long side).
+   * To undo: the two words, their lines in model.ts (wingSwept, shapes) and their sentences in the contract.
+   */
+  sweepFacing: 1 | -1 | undefined;
+  sweepAngle: number | undefined;
   deadAt: number | undefined;
   /**
    * A solid prop a lord's ring cleared (kit/addenda/009-a-lords-ring.md): the tick it was cleared. With it
@@ -757,7 +770,7 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, moveAngle: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined, thinIn: undefined,
+    speed: undefined, moveAngle: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, sweepFacing: undefined, sweepAngle: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined, thinIn: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, diedIn: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined, joined: undefined, nth: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, by: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, entryForm: undefined, strikeBeat: undefined, heldSince: undefined, heldUntil: undefined, heldTicks: undefined, path: undefined, roots: undefined,
@@ -2247,6 +2260,12 @@ export function traceLooks(): string[] {
  *      gone; in the layer under the marks, outside the cap."
  *  (2) "the riders item says the tick of the last weaponFired of mutation_holy" (DrawItem.sweepAt).
  *  "Under Reduced and Off nothing of this is listed (the paint whole, no light laid: his words)."
+ * TURNED IN ONE THING (row O2121; the lead's fx174 (1) of Dec 13, 2026, 6:16 AM MT): the boxes no longer
+ * ride and turn with the knight. (a) "with Flashing on the two boxes of the look mutation_holy are listed
+ * through their life WHERE THE RULES LAID THEM ON THE SWEEPS TICK, from the knights place and way of that
+ * tick, the same on every picture of that life, and no longer anew from his shown place across his way of
+ * each step". (b) Each box says his facing and his way of the sweep's tick besides, in both listings
+ * (DrawItem.sweepFacing, sweepAngle; his scene242 of 6:45 AM MT). All else of (1) and (2) stands.
  * The look is the Holy line's id as the rules name its shapes (src/sim/weapons/frame.ts, mutationId), made
  * of the word the rider's rig knows the line by; the shape is the kind of the wings' geometry
  * (src/sim/weapons/mutation.ts, holy: `shapeBox`, a box a side for one tick).

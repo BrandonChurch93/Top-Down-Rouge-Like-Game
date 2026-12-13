@@ -289,6 +289,8 @@ export interface WorldItem {
   readonly sinceBefore?: number | undefined;
   readonly hitAt?: number | undefined;
   readonly sweepAt?: number | undefined;
+  readonly sweepFacing?: 1 | -1 | undefined;
+  readonly sweepAngle?: number | undefined;
   readonly flinchAt?: number | undefined;
   readonly deadAt?: number | undefined;
   /**
@@ -573,14 +575,25 @@ export interface WorldItem {
    * of the look `mutation_holy` are not kept as every shape of one tick is: from the sweep's tick (the
    * rider's `sweepAt`) they are listed on every step before the knight's wing begins to close (the steps of
    * the rider's cue of the wing less its closing share, read from the rider's rig: kinds.ts, wingOpenSteps),
-   * each listed anew on each picture as the rules would lay it there: from the knight's shown place out
-   * across his way of that step, as long and as wide as the rules laid it; the rules' `id`, `form` and
+   * each listed where the rules laid it on the sweep's tick, from the knight's place and way of that tick,
+   * the same on every picture of that life, as long and as wide as the rules laid it (the lead's fx174 (1)
+   * of Dec 13, 2026, 6:16 AM MT, row O2121 of work/OWED.md: no longer anew from his shown place across his
+   * way of each step); the rules' `id`, `form` and
    * `value`; `state` live; `stateSince` the sweep's tick, `until` the step the wing begins to close, on which
    * it is listed no more, `t` the share of that life gone (0 on the sweep's tick, under 1 on its last
    * picture); `endAt` and `keptUntil` absent. It lies on the ground under the danger marks and is not of the
    * ground looks' capped layer. It runs out on the gate's ticks where the world stands: `stateSince` and
    * `until` are then earlier by the gate's ticks the world has stood since the sweep, as `sweepAt` is. Under
    * Flashing reduced and off nothing of this is listed: the boxes are given as every shape of one tick.
+   * THE TWO WORDS OF A SWEEP'S BOX (fx174 (1)(b); the lead's scene242 of Dec 13, 2026, 6:45 AM MT):
+   * `sweepFacing`, his facing as drawn, 1 or -1 as the rider's item's `facing` is, and `sweepAngle`, his way
+   * on the ground, in radians as `angle` is and as the block item of `unbroken_charge` says its `angle`;
+   * both of the sweep's tick and the same on every picture the box is listed in, under every word of
+   * Flashing: on the lit boxes, and on the one-tick box of reduced and off on its tick and while it is kept.
+   * A box of the look that is of no sweep says neither. Absent on every other look and every other kind; a
+   * way straight to the right is told as 0, so a reader asks whether the word is there, never whether it
+   * is nought. The box's `facing` and `angle` stay what they are on every box. To undo: the two field lines
+   * and these sentences.
    * WHILE THE WORLD STANDS (a hand, a pause, a chest: the gate's tick goes on, the world's does not, and
    * `sink.now` stands with the world; T51, the lead's ruling of Dec 6, 2026, 2:10 AM MT, turned by his
    * order of Dec 7, 2026, 2:23 AM MT: "a look of a shape stands by the WORLD's ticks while the world

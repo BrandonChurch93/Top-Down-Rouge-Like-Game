@@ -9,6 +9,9 @@
 //      gone; in the layer under the marks, outside the cap."
 //  (2) "the riders item says the tick of the last weaponFired of mutation_holy."
 //  "Under Reduced and Off nothing of this is listed (the paint whole, no light laid: his words)."
+// TURNED by the lead's fx174 (1)(a) of Dec 13, 2026, 6:16 AM MT (row O2121): the boxes are no longer listed
+// anew at his shown place across his way of each step; they lie where the rules laid them on the sweep's
+// tick. That is held by tests/scenes/level/wing-sweep-laid.test.ts; the test of the old form is cut here.
 // No number of the game is typed: the boxes are laid by the line's own row of the data and the knight's
 // radius, the life is read from the rider's rig by name, the short kept time from the scene's own name.
 // The rule reads no view: the bed is laid at no view BY NAME (ZOOM_NONE).
@@ -112,8 +115,15 @@ function bySide(state: State, list: DrawItem[]): [DrawItem, DrawItem] {
   const [a, b] = got as [DrawItem, DrawItem];
   return out(a) > 0 ? [a, b] : [b, a];
 }
+/** The two boxes of a picture, in the order of their ids. */
+function byId(list: DrawItem[]): [DrawItem, DrawItem] {
+  const got = boxes(list);
+  expect(got.length).toBe(SIDES.length);
+  const [a, b] = got as [DrawItem, DrawItem];
+  return a.id < b.id ? [a, b] : [b, a];
+}
 
-describe('the wing sweep: the two boxes of the Wings of Light ride and turn with the knight while his wing is open', () => {
+describe('the wing sweep: the two boxes of the Wings of Light are listed while his wing is open', () => {
   it('the names: the look and the shape are the rules\' own, the life is the rig\'s (the cue less its closing share), longer than the scene\'s short kept time', () => {
     expect(WING_LOOK.endsWith(rig.wing.word)).toBe(true);
     expect(WING_SHAPE).toBe(boxOf(begin().state, 1).kind);
@@ -211,34 +221,13 @@ describe('the wing sweep: the two boxes of the Wings of Light ride and turn with
     for (const it0 of boxes(listOf(c, 0.5))) expect(it0.t).toBeCloseTo(1.5 / LIFE, 12);
   }, TEST_MS);
 
-  it('on each step each box is listed anew at the knight\'s shown place, across his way of that step', () => {
-    const b = begin();
-    ride(b.state, 0, 0, { x: 1, y: 0 });
-    step(b, 'sweep');
-    const ways = [{ x: 0, y: -1 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 1, y: 0 }];
-    for (let i = 0; i < Math.min(LIFE - 1, ways.length); i++) {
-      ride(b.state, LONG, -LONG / 2, ways[i]!);
-      step(b);
-      for (const a of [0, 0.5]) {
-        const list = listOf(b, a);
-        const k = knight(list);
-        const got = bySide(b.state, list);
-        SIDES.forEach((side, n) => near(got[n]!, wanted(b.state, { x: k.x, y: k.y }, side), `step ${i} share ${a} side ${side}`));
-      }
-    }
-    // Half way between two ticks he is shown between his two places, and so are they.
-    const half = knight(listOf(b, 0.5));
-    const whole = knight(listOf(b, 1));
-    expect(Math.hypot(half.x - whole.x, half.y - whole.y)).toBeGreaterThan(0);
-  }, TEST_MS);
-
-  it('each box keeps the id the rules gave it, the slot and the form, and its side of his way', () => {
+  it('each box keeps the id the rules gave it, the slot and the form', () => {
     const b = begin();
     step(b, 'sweep');
-    const first = bySide(b.state, listOf(b));
+    const first = byId(listOf(b));
     ride(b.state, LONG, 0, { x: 0, y: -1 });
     step(b);
-    const next = bySide(b.state, listOf(b));
+    const next = byId(listOf(b));
     SIDES.forEach((_, i) => {
       expect(next[i]!.id).toBe(first[i]!.id);
       expect(next[i]!.value).toBe(first[i]!.value);

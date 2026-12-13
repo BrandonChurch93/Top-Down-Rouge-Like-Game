@@ -74,7 +74,7 @@ describe('WorldItem.sweepAt: the tick of the knight\'s last wing sweep, and the 
       'THE LIGHT OF THE WING SWEEP (the lead\'s row of Dec 7, 2026, 5:29 AM MT): with Flashing on, the two boxes of the look mutation_holy are not kept as every shape of one tick is',
       'from the sweep\'s tick (the rider\'s sweepAt) they are listed on every step before the knight\'s wing begins to close',
       '(the steps of the rider\'s cue of the wing less its closing share, read from the rider\'s rig: kinds.ts, wingOpenSteps)',
-      'each listed anew on each picture as the rules would lay it there: from the knight\'s shown place out across his way of that step, as long and as wide as the rules laid it',
+      'each listed where the rules laid it on the sweep\'s tick, from the knight\'s place and way of that tick, the same on every picture of that life, as long and as wide as the rules laid it',
       'the rules\' id, form and value; state live; stateSince the sweep\'s tick, until the step the wing begins to close, on which it is listed no more, t the share of that life gone (0 on the sweep\'s tick, under 1 on its last picture); endAt and keptUntil absent',
       'It lies on the ground under the danger marks and is not of the ground looks\' capped layer',
       'It runs out on the gate\'s ticks where the world stands: stateSince and until are then earlier by the gate\'s ticks the world has stood since the sweep, as sweepAt is',

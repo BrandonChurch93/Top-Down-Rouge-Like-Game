@@ -735,16 +735,20 @@ export class SceneModel {
     const wing = this.wing;
     if (wing.fired !== now || wing.tick === now) return;
     let n = 0;
-    const way = wayForward(state);
+    // His facing as drawn (the rider's item's `facing`) and his way on the ground (aim.ts, aimAngle, as the
+    // Charge's block says it), of this tick: the two words of the sweep's boxes (row O2121; fx174 (1)(b)).
+    const facing = state.rider.facing;
+    const angle = aimAngle(state);
     for (const sh of state.shapes ?? NO_SHAPES) {
       const s = sh.shape;
       if (sh.weapon !== WING_LOOK || s.kind !== WING_SHAPE || sh.from !== now) continue;
       if (n === 0) wing.boxes.length = 0;
       n++;
-      // Out to which side of his way it lies: across is a quarter turn from the way forward (mutation.ts, holy).
-      const out = s.hx * -way.y + s.hy * way.x;
-      wing.boxes.push({ id: sh.id, slot: sh.slot, form: sh.form, half: Math.hypot(s.hx, s.hy), wide: s.w, side: out < 0 ? -1 : 1 });
-      wing.swept.add(sh.id);
+      // The box whole, where the rules laid it on this tick (mutation.ts, holy: from the knight out, across
+      // his way): the light is listed there through its life (row O2121; fx174 (1)(a)).
+      const box: WingBox = { id: sh.id, slot: sh.slot, form: sh.form, x: s.x, y: s.y, hx: s.hx, hy: s.hy, wide: s.w, facing, angle };
+      wing.boxes.push(box);
+      wing.swept.set(sh.id, box);
     }
     if (n === 0) return;
     wing.tick = now;
@@ -845,7 +849,7 @@ export class SceneModel {
    * boxes of every sweep the scene still keeps as seen (shapesSeen), the last one's and an earlier one's a
    * second sweep overtook: none of them is listed as the rules laid it while the row lists the light.
    */
-  private readonly wing = { fired: -1, born: -1, tick: -1, boxes: [] as WingBox[], swept: new Set<number>() };
+  private readonly wing = { fired: -1, born: -1, tick: -1, boxes: [] as WingBox[], swept: new Map<number, WingBox>() };
   /** How many steps the wing's light is listed: the steps the knight's wing is open (kinds.ts, wingOpenSteps). */
   private readonly wingLife = wingOpenSteps();
   /** How many ticks a puff of the shuffle dust is listed (kinds.ts, shuffleDustTicks). */
@@ -3987,7 +3991,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.moveAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
+    it.speed = undefined; it.moveAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.heldTicks = undefined; it.path = undefined; it.roots = undefined; it.by = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined; it.joined = undefined; it.nth = undefined;
@@ -5978,6 +5982,13 @@ export class SceneModel {
       } else {
         it.facing = sweepSense(sh, aimAngle(state));
       }
+      // A box of a wing sweep says his facing and his way of the sweep's tick (row O2121; fx174 (1)(b),
+      // scene242), under every word of Flashing; no other shape says them.
+      // PICK 1 (O2121): fx174 (1)(b) and scene242 are silent on a box of the look that the rules list with
+      // no sweep (no event of the line on its tick: wingSwept); it says neither word, for there is no sweep's
+      // tick to say them of. To undo: lay the two words in wingSwept for every box of the look begun on a tick.
+      const swept = this.wing.swept.get(sh.id);
+      if (swept !== undefined) { it.sweepFacing = swept.facing; it.sweepAngle = swept.angle; }
       // A circle's second place is the knight's shown place in this picture (kit/REQUESTS.md R48): the far
       // end of a ball's chain, the start of a fall from him. A circle has no second place of its own.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
@@ -6022,6 +6033,13 @@ export class SceneModel {
       it.stateSince = from.stateSince === undefined ? undefined : from.stateSince - off;
       it.until = from.until === undefined ? undefined : from.until - off;
       it.facing = seen.sense;
+      // A box of a wing sweep says his facing and his way of the sweep's tick (row O2121; fx174 (1)(b),
+      // scene242), under every word of Flashing; no other shape says them.
+      // PICK 2 (O2121): fx174 (1)(b) names "the one-tick box of reduced and off" and is silent on the short
+      // time it is kept after its tick; the kept box says the two words still, so a reader finds them on
+      // every picture the box is in. To undo: the two lines under this mark.
+      const sweptKept = this.wing.swept.get(id);
+      if (sweptKept !== undefined) { it.sweepFacing = sweptKept.facing; it.sweepAngle = sweptKept.angle; }
       it.t = 1;
       it.endAt = endAt;
       // The last tick it is listed (kit/REQUESTS.md R94): the tick tick() forgets it after (keptAfter), or
@@ -6068,22 +6086,24 @@ export class SceneModel {
     }
     // THE LIGHT OF THE WING SWEEP (kinds.ts, WING_LOOK; the lead's rows of Dec 7, 2026, 5:29 AM MT): the two
     // boxes of the last sweep, from its tick to the last step before the knight's wing begins to close, each
-    // listed anew on every picture as the rules would lay it there: from the knight's shown place out across
-    // his way of this step, as long and as wide as the rules laid it on the sweep's tick. On the ground
-    // under the marks, after the Pyre Nova's ring, and outside the ground looks' cap (`noCap`).
+    // listed WHERE THE RULES LAID IT ON THE SWEEP'S TICK, from the knight's place and way of that tick, the
+    // same on every picture of that life (row O2121; the lead's fx174 (1)(a) of Dec 13, 2026, 6:16 AM MT,
+    // which turns "listed anew on every picture ... from the knight's shown place"), with his facing and his
+    // way of that tick (`sweepFacing`, `sweepAngle`; fx174 (1)(b), scene242). On the ground under the marks,
+    // after the Pyre Nova's ring, and outside the ground looks' cap (`noCap`).
     const wing = this.wing;
     if (!reach && layer === SHAPE_LAYER.underMarks && wing.tick >= 0 && this.wingLit()) {
       const off = this.wingOff(stood);
       const age = now - wing.tick + off;
       if (age >= 0 && age < this.wingLife) {
-        const way = wayForward(state);
         for (const b of wing.boxes) {
-          // Half its length out across his way: its middle from him, and its far short side from its middle.
-          const hx = -way.y * b.side * b.half;
-          const hy = way.x * b.side * b.half;
-          const it = this.item('shape', b.id, rx + hx, ry + hy, b.wide);
-          it.x2 = it.x + hx; it.y2 = it.y + hy;
-          it.angle = Math.atan2(hy, hx);
+          // The rules' own box of the sweep's tick, as every box is said (shapeInto): its middle, the middle
+          // of its far short side, its half width, the way of its long side.
+          const it = this.item('shape', b.id, b.x, b.y, b.wide);
+          it.x2 = b.x + b.hx; it.y2 = b.y + b.hy;
+          it.angle = Math.atan2(b.hy, b.hx);
+          it.sweepFacing = b.facing;
+          it.sweepAngle = b.angle;
           it.look = WING_LOOK;
           it.form = b.form;
           it.value = b.slot;
@@ -7288,7 +7308,7 @@ function showRunsOut(spent: boolean, ended: boolean): boolean {
 }
 
 /** A box of the last wing sweep as the rules laid it on the sweep's tick (model.ts, wing; kinds.ts, WING_LOOK). */
-interface WingBox { id: number; slot: number; form: string; half: number; wide: number; side: 1 | -1 }
+interface WingBox { id: number; slot: number; form: string; x: number; y: number; hx: number; hy: number; wide: number; facing: 1 | -1; angle: number }
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
