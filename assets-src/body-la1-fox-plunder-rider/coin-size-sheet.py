@@ -24,6 +24,16 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 REL = os.path.relpath(HERE, ROOT)
@@ -264,7 +274,7 @@ def main():
     name = f'{WHAT} - {sheet.width}x{sheet.height}.jpg'
     os.makedirs(os.path.join(HERE, 'proof'), exist_ok=True)
     for old in glob.glob(os.path.join(HERE, 'proof', glob.escape(WHAT) + ' - *.jpg')):
-        os.remove(old)
+        _removes_nothing(old)
     open(os.path.join(HERE, 'proof', name), 'wb').write(raw)
     record = {
         'before': pick['before'], 'pack': pick['pack'], 'packPxPerL': pack['pxPerL'], 'packPxACanvasPx': round(f, 6),
