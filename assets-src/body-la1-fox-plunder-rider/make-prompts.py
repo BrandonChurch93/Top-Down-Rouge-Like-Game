@@ -10,6 +10,8 @@ one clip a sheet, at most five figures, wide gaps, a transparent ground; image 1
 scale figure and no key; no ground thing in a key; the size of a thing against the body said in words. The poses
 are the card's words (game-plan/boss-cards/LA1-borderland-keep.md l.156 to l.183).
 A prompt already in prompts.json is NOT written again: a made take keeps the words that made it.
+A take is named here by its file's name alone. The four that were thrown away (t1_move.png, t2_move.png, t3_move.png,
+t2_boar.png) lie under original/not-kept/ (the keeper's row O2152); the kept ones under original/.
 """
 import json, os
 

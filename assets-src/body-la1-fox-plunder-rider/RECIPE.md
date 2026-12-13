@@ -8,7 +8,7 @@ STATE (Dec 5, 2026, 7:39 AM MT): THE WHOLE PART STANDS (FOX 7): 24 takes made (2
 
 ## What is here
 
-- `passed-in/EN5-3-fox-plunder-rider-cut.png` (508x521, RGBA): the Fox cut off the approved sheet `references/approved/Dusk Knight - Approved - EN5 - Borderland Keep bosses B - 1672x941.png` (git blob 7bac9d2f6652796691093d3d663d726818642a08) by the sheet's own alpha, its third figure. `passed-in/EN5-3-fox-plunder-rider-crop.png` (556x569): the same on white with a margin of 24 px, the first picture passed in. Both are crops of an approved picture, not made ones. `passed-in/t1-move-stretched-crop.png`: the fourth figure of `original/t1_move.png` on white, passed in third to the two thrown-away gallops t2 and t3 and to nothing kept.
+- `passed-in/EN5-3-fox-plunder-rider-cut.png` (508x521, RGBA): the Fox cut off the approved sheet `references/approved/Dusk Knight - Approved - EN5 - Borderland Keep bosses B - 1672x941.png` (git blob 7bac9d2f6652796691093d3d663d726818642a08) by the sheet's own alpha, its third figure. `passed-in/EN5-3-fox-plunder-rider-crop.png` (556x569): the same on white with a margin of 24 px, the first picture passed in. Both are crops of an approved picture, not made ones. `passed-in/t1-move-stretched-crop.png`: the fourth figure of `original/not-kept/t1_move.png` on white, passed in third to the two thrown-away gallops t2 and t3 and to nothing kept.
 - `make-prompts.py`: writes each sheet's prompt into `original/prompts.json` under the file its take is asked as, BEFORE the take; a prompt once written is never written again.
 - `original/`: the tool's files, bytes untouched, the thrown-away ones too (the table of takes), and `prompts.json`.
 - `first-sheet.py`, `look.json`: the first sheet. The floor and the knight are the game's own page (`npm run view` on step 59 of my rides of LA1.4, seed 0, the wide window and the upright phone; the ride files and their facts under `out/work/bodies-q4/banner/`, made by `assets-src/body-la1-brigand-crossbowman/beside-ride.mjs`, each ride made twice and found equal). The Fox's figures are LAID BY THE SCRIPT at the Boss's size; they are in no pack and cast no shadow. It proves before it writes (each take's count of figures; no two figures equal pixel for pixel; every laid figure read back from the drawn patch at the height its factor says and where it was laid, within 1.5 px; the ride equal on a second ride) and stops with `NOT PROVEN` otherwise. It types no number of the game.
@@ -30,22 +30,24 @@ STATE (Dec 5, 2026, 7:39 AM MT): THE WHOLE PART STANDS (FOX 7): 24 takes made (2
 
 - Tool: `generate_image` of the workspace, `model: "gpt_image_2_6_flare"` named in every call, `background: "transparent"`, `aspect_ratio: "16:9"` asked. MEASURED on each file's own PNG chunk `caBX`: `gpt-image-2.6-flare`. Not the tool's default choice, not `seedream_5`.
 - Passed in, in this order: (1) `passed-in/EN5-3-fox-plunder-rider-crop.png`; (2) the approved sheet `references/approved/Dusk Knight - Approved - EN5 - Borderland Keep bosses B - 1672x941.png`; for t2 and t3 alone (3) `passed-in/t1-move-stretched-crop.png`.
-- For the two layers: `t1_boar.png` was passed `original/t4_move.png` alone; `t1_rider.png` the crop, the approved sheet and `original/t1_rest.png`; `t2_boar.png` was passed `passed-in/t1-boar-ground-line.png` alone; `t1_between.png` was passed `passed-in/t1-boar-four.png` alone (the kept `t1_boar.png` with its fifth figure blanked).
+- For the two layers: `t1_boar.png` was passed `original/t4_move.png` alone; `t1_rider.png` the crop, the approved sheet and `original/t1_rest.png`; `not-kept/t2_boar.png` was passed `passed-in/t1-boar-ground-line.png` alone; `t1_between.png` was passed `passed-in/t1-boar-four.png` alone (the kept `t1_boar.png` with its fifth figure blanked).
 - For the rider's tells and the riding clip: `t1_caltrop.png`, `t1_knife.png`, `t1_recover.png` and `t1_ride.png` were each passed `original/t1_rider.png` alone; `t1_oneknife.png` was passed `original/t1_knife.png` alone.
 - Date: Dec 5, 2026, 4:01 AM to 5:35 AM MT.
 
 ## The takes
 
+THE FOUR THROWN AWAY LIE UNDER `original/not-kept/` (the keeper's row O2152, Dec 12, 2026: a take that is not kept has no row of ASSETS.md and lies there): `t1_move.png`, `t2_move.png`, `t3_move.png`, `t2_boar.png`. Moved by `git mv`, their bytes untouched: the sha256 of each is the one of its line below. `original/prompts.json` holds every take by its file's name alone, these four too.
+
 | File (`original/`) | sha256 | Size | Made (MT) | Passed in | What became of it |
 |---|---|---|---|---|---|
-| `t1_move.png` | `8be8592da8ca85b03ab8662b69bfc1e0cf47ad0a0016ae868ec28886426553d5` | 2172x724 | Dec 5, 2026, 4:01 AM | crop, EN5 | THROWN AWAY: the boar's build changed from key to key (short and deep in two, long in one) |
+| `not-kept/t1_move.png` | `8be8592da8ca85b03ab8662b69bfc1e0cf47ad0a0016ae868ec28886426553d5` | 2172x724 | Dec 5, 2026, 4:01 AM | crop, EN5 | THROWN AWAY: the boar's build changed from key to key (short and deep in two, long in one) |
 | `t1_rest.png` | `32c75d4e196e1aeb2d15f47cae0cadd04276da66366e9fe8985dc9b63f1a3ecd` | 1991x790 | Dec 5, 2026, 4:01 AM | crop, EN5 | KEPT for the first sheet: the reference pose, glancing back, adjusting the chest, the opening pose (halted) |
-| `t2_move.png` | `7de0a634e760e221ae0d95acfb7824e08097d5ad8ba94abf98afd762a7bed296` | 2172x724 | Dec 5, 2026, 4:06 AM | crop, EN5, `passed-in/t1-move-stretched-crop.png` | THROWN AWAY: the hind push reared and hid the boar's head behind its forelegs; figure 1 copied image 3, not image 1 |
-| `t3_move.png` | `28c7924769ffcecce5a0a41b0b8ee6749239fcfe43d75aa02d85cda0be9edb51` | 2172x724 | Dec 5, 2026, 4:07 AM | crop, EN5, `passed-in/t1-move-stretched-crop.png` | THROWN AWAY: the four leg phases read, but the fox, the cloak and the chest came smaller against the boar than in the approved body (the passed-in third picture carried that drift) |
+| `not-kept/t2_move.png` | `7de0a634e760e221ae0d95acfb7824e08097d5ad8ba94abf98afd762a7bed296` | 2172x724 | Dec 5, 2026, 4:06 AM | crop, EN5, `passed-in/t1-move-stretched-crop.png` | THROWN AWAY: the hind push reared and hid the boar's head behind its forelegs; figure 1 copied image 3, not image 1 |
+| `not-kept/t3_move.png` | `28c7924769ffcecce5a0a41b0b8ee6749239fcfe43d75aa02d85cda0be9edb51` | 2172x724 | Dec 5, 2026, 4:07 AM | crop, EN5, `passed-in/t1-move-stretched-crop.png` | THROWN AWAY: the four leg phases read, but the fox, the cloak and the chest came smaller against the boar than in the approved body (the passed-in third picture carried that drift) |
 | `t4_move.png` | `911a4be7aea4d7a0c9fdcbc1c5dc597f0d4304b295186a495c9e628d0bb40213` | 2172x724 | Dec 5, 2026, 4:10 AM | crop, EN5 | KEPT for the first sheet: gathered, hind push, stretched flight, fore landing, a second fore landing (spare). The upper half asked unchanged from image 1 |
 | `t1_boar.png` | `a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84` | 2172x724 | Dec 5, 2026, 4:31 AM | `original/t4_move.png` alone | KEPT, THE BOAR'S LAYER: the five boars of t4 redrawn where they stood, the fox and the load gone, a low empty saddle on the back. Figures 1 to 4 are `move-1` to `move-4`; figure 5 (the spare landing) is not used |
 | `t1_rider.png` | `6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d` | 2172x724 | Dec 5, 2026, 4:31 AM | crop, EN5, `original/t1_rest.png` | KEPT, THE RIDER'S LAYER: the fox with the chest and no boar, five figures: riding (`rider-rest-1`), riding with the hem lifted (not used yet), the glance back (`rider-rest-2`), the hand on the chest (`rider-rest-3`), the arm cocked with three knives (`rider-knife-tell-3`). Two coins a figure |
-| `t2_boar.png` | `e507302fa36c60b9f51adafa197378a440207924c069e70958edc4076a0e42b4` | 2172x724 | Dec 5, 2026, 4:34 AM | `passed-in/t1-boar-ground-line.png` (t1_boar with a red ground line drawn under it) | THROWN AWAY: asked to lengthen the hind push's hind legs down to the line; the hooves still hung 38 px of the take over it and the whole sheet moved up 10 px |
+| `not-kept/t2_boar.png` | `e507302fa36c60b9f51adafa197378a440207924c069e70958edc4076a0e42b4` | 2172x724 | Dec 5, 2026, 4:34 AM | `passed-in/t1-boar-ground-line.png` (t1_boar with a red ground line drawn under it) | THROWN AWAY: asked to lengthen the hind push's hind legs down to the line; the hooves still hung 38 px of the take over it and the whole sheet moved up 10 px |
 | `t1_between.png` | `427c2378b3b29acbb2cdb7e1bef29ad5c031b6fb9591053807d8a99fad7e91f4` | 2172x724 | Dec 5, 2026, 4:54 AM | `passed-in/t1-boar-four.png` (t1_boar, its fifth figure blanked) | KEPT, THE BOAR'S FOUR IN-BETWEEN KEYS: hind reach, hind leaving, fore touch, fore leaving; the body, the saddle and the size held (the four came about a tenth larger and spread anew over the sheet; the cut's fit takes that up). |
 | `t1_caltrop.png` | `c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472` | 2172x724 | Dec 5, 2026, 5:12 AM | `original/t1_rider.png` alone | KEPT, CALTROP SPILL: reaching back to the sack, drawing the hooked knife, the knife at the sack (held), the slit with the caltrops falling, sheathing: `rider-caltrop-tell-1` to `-3`, `rider-caltrop-strike-1`, `rider-caltrop-recovery-1`. FAULT named on its sheet: the sack hangs from the chest and comes in front of the knee, the spill falls over the boar's shoulder. |
 | `t1_knife.png` | `f2072622155fe37ffaffe5509766ba66c9e6be1af08f77ac28276a3f55a1d017` | 2172x724 | Dec 5, 2026, 5:12 AM | `original/t1_rider.png` alone | KEPT: twisting round (`rider-knife-tell-1`), the throw with the hand empty (`rider-knife-strike-1`), turning forward (`rider-knife-recovery-1`). Its figures 2 and 3, the card's three knives fanned and the arm cocked with three, are cut to `beside/` and are no keys: at 100 percent of the wide window each blade is one pixel of steel between two dark edges. |
@@ -143,7 +145,7 @@ STATED by him, not measured here: none of those sheets nor that sha was opened b
 
 ## The prompts, whole
 
-### `original/t1_move.png`
+### `original/not-kept/t1_move.png`
 
 ```
 Image 1 is the character to draw, the Fox Plunder-Rider: a red fox with a white muzzle and pointed ears, in a teal hooded cloak flecked with small gold marks, the hood up over its head, gold-trimmed armour with a golden shoulder plate, brown leather gloves and boots, riding astride a big tusked brown wild boar. The boar has shaggy dark brown bristles, two large pale tusks, a pink snout, small amber eyes and a studded brown leather harness with reins that the fox holds in its forward hand. Strapped on the boar's back behind the fox is one iron-bound wooden treasure chest, its lid open, heaped with gold coins, two jewelled gold crowns, one gold goblet and coloured gems. The fox's bushy orange tail with a white tip streams out behind, under the chest. Image 2 is the approved style sheet it comes from (it is the right-hand figure of the three): match its hand-painted medieval fantasy game-sprite style exactly, the same dark outline, the same chunky painterly brush texture, the same colours and the same soft top-left light.
@@ -178,7 +180,7 @@ The coins: in every figure exactly two or three small gold coins tumble in the a
 COLOUR RULE: no magenta, pink, rose or crimson anywhere on the figure but the boar's own snout; warm glows are amber, orange or gold.
 ```
 
-### `original/t2_move.png`
+### `original/not-kept/t2_move.png`
 
 ```
 Image 1 is the character to draw, the Fox Plunder-Rider: a red fox with a white muzzle and pointed ears, in a teal hooded cloak flecked with small gold marks, the hood up over its head, gold-trimmed armour with a golden shoulder plate, brown leather gloves and boots, riding astride a big tusked brown wild boar. The boar has shaggy dark brown bristles, two large pale tusks, a pink snout, small amber eyes and a studded brown leather harness with reins that the fox holds in its forward hand. Strapped on the boar's back behind the fox is one iron-bound wooden treasure chest, its lid open, heaped with gold coins, two jewelled gold crowns, one gold goblet and coloured gems. The fox's bushy orange tail with a white tip streams out behind, under the chest. Image 2 is the approved style sheet it comes from (it is the right-hand figure of the three): match its hand-painted medieval fantasy game-sprite style exactly, the same dark outline, the same chunky painterly brush texture, the same colours and the same soft top-left light. Image 3 is the same fox-on-boar once more, already redrawn for its gallop sheet in the stretched flight: match image 3's exact painting of the boar, the fox, the cloak, the chest and its heap, its size of each against the other, its outline and its colours.
@@ -196,7 +198,7 @@ The coins: in every figure exactly two or three small gold coins tumble in the a
 COLOUR RULE: no magenta, pink, rose or crimson anywhere on the figure but the boar's own snout; warm glows are amber, orange or gold.
 ```
 
-### `original/t3_move.png`
+### `original/not-kept/t3_move.png`
 
 ```
 Image 1 is the character to draw, the Fox Plunder-Rider: a red fox with a white muzzle and pointed ears, in a teal hooded cloak flecked with small gold marks, the hood up over its head, gold-trimmed armour with a golden shoulder plate, brown leather gloves and boots, riding astride a big tusked brown wild boar. The boar has shaggy dark brown bristles, two large pale tusks, a pink snout, small amber eyes and a studded brown leather harness with reins that the fox holds in its forward hand. Strapped on the boar's back behind the fox is one iron-bound wooden treasure chest, its lid open, heaped with gold coins, two jewelled gold crowns, one gold goblet and coloured gems. The fox's bushy orange tail with a white tip streams out behind, under the chest. Image 2 is the approved style sheet it comes from (it is the right-hand figure of the three): match its hand-painted medieval fantasy game-sprite style exactly, the same dark outline, the same chunky painterly brush texture, the same colours and the same soft top-left light. Image 3 is the same fox-on-boar once more, already redrawn for its gallop sheet in the stretched flight: match image 3's exact painting of the boar, the fox, the cloak, the chest and its heap, its size of each against the other, its outline and its colours.
@@ -274,7 +276,7 @@ Fully transparent background. No ground, no floor, no cast shadow, no dust, no d
 COLOUR RULE: no magenta, pink, rose or crimson anywhere on the figure but the boar's own snout; warm glows are amber, orange or gold.
 ```
 
-### `original/t2_boar.png`
+### `original/not-kept/t2_boar.png`
 
 ```
 Image 1 is a sprite sheet of five figures in one row: one same tusked brown wild boar with a low empty saddle, in five keys of its gallop. The thin RED horizontal line across the whole picture is a guide: it marks the ground. The fore hooves of figure 4 and of figure 5 stand on it.
