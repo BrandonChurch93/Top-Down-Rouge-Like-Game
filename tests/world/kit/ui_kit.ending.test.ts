@@ -11,7 +11,7 @@
 //     (pipeline/art/ui_kit.trim.mjs `OWED_LARGER_AT`) in every judged window;
 //   - EACH IS BOUND AS A ROW OF ITS WINDOW'S FAMILY, `art.ending.<family>`, carrying the word `window`, so that a
 //     window fetches and decodes ONE Ending painting;
-//   - the carried layouts of the Ending hold the painting as ONE placeholder of one name in all four families
+//   - the carried layouts of the Ending (and the Credits' moments that stand on it) hold the painting as ONE placeholder of one name in all four families
 //     ("PLACEHOLDER backdrop owed: the Ending painting"); it stands for the row of its file's own family (`stoodFor`),
 //     in a list of the Ending's own: neither the Defeat's list, the Title's nor the ground's moves;
 //   - THE HOLD IS `over`, NOT `menus`: the Ending stands over the ended run (src/app/core.ts, `ending`: "it stands over
@@ -155,16 +155,20 @@ describe('the Ending\'s painting, working pictures, each a row of its window\'s 
   it('the placeholder of the Ending\'s carried layouts stands for the row of its file\'s own family, in a list of the Ending\'s own', () => {
     expect(script.ENDING_AT).toBe(PAINTING_AT);
     const found = standing();
-    // the Ending's files alone hold it, and every family has it
-    expect([...new Set(found.map((g) => g.screen))]).toEqual([SCREEN]);
-    expect([...new Set(found.map((g) => g.shape))].sort()).toEqual([...FAMILIES].sort());
-    expect(found.length).toBe(readdirSync(join(ROOT, LAYOUTS, SCREEN)).filter((n) => n.endsWith('.json')).length);
+    // every file of the Ending holds it, in every family; and the Credits hold it too, in the moments that stand on it
+    // (src/ui/binders/credits.ts `creditsMoment`, LR455: the campaign's finale, and a later viewing "once the ending was
+    // seen"): the screens are read here, none typed but the Ending's own
+    const screens = [...new Set(found.map((g) => g.screen))].sort();
+    expect(screens).toContain(SCREEN);
+    expect([...new Set(found.filter((g) => g.screen === SCREEN).map((g) => g.shape))].sort()).toEqual([...FAMILIES].sort());
+    expect(found.filter((g) => g.screen === SCREEN).length).toBe(readdirSync(join(ROOT, LAYOUTS, SCREEN)).filter((n) => n.endsWith('.json')).length);
     const stoodFor = script.stoodFor!;
     for (const family of FAMILIES) {
       expect(stoodFor({ name: PAINTING_AT }, family), family).toBe(rowName(family));
       // an element that names a part stands for nothing, and a file of no family has no painting
       expect(stoodFor({ name: PAINTING_AT, part: 'floor.iron' }, family), family).toBeUndefined();
-      expect(parts[rowName(family)]!.asked_by, family).toEqual([SCREEN]);
+      // asked by the screens whose files of this family hold it, and by no other
+      expect(parts[rowName(family)]!.asked_by, family).toEqual([...new Set(found.filter((g) => g.shape === family).map((g) => g.screen))].sort());
     }
     expect(stoodFor({ name: PAINTING_AT }, undefined)).toBeUndefined();
     expect(stoodFor({ name: PAINTING_AT }, 'no_such_family')).toBeUndefined();
@@ -177,7 +181,8 @@ describe('the Ending\'s painting, working pictures, each a row of its window\'s 
     expect(rows.length).toBe(1);
     // by the app's road, whole (every moment), and not of a ride that goes or stands still
     expect(rows[0]!.app).toBeTypeOf('string');
-    expect(readFileSync(join(ROOT, rows[0]!.app!), 'utf8')).toContain('it stands over the ended run');
+    // the road itself, not a comment of it: the app's `ending` takes the word `over` (src/app/core.ts)
+    expect(readFileSync(join(ROOT, rows[0]!.app!), 'utf8')).toMatch(/function ending\(runId: string, over: boolean\)/);
     expect(rows[0]!.moments).toBeUndefined();
     expect(rows[0]!.in_a_ride).toBeUndefined();
     expect(asksOver(SCREEN)).toBe(true);

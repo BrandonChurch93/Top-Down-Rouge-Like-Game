@@ -237,9 +237,23 @@ export function isLandscape(e) {
   return e.part === undefined && typeof e.name === 'string' && (e.name === LANDSCAPE_AT || Object.hasOwn(LANDSCAPE_STOOD_FOR, e.name));
 }
 /**
+ * KIT 186, THE ENDING'S PAINTING (the keeper's rows O1727 and O1744; the lead's kt100 (1) and kt102 of Dec 12,
+ * 2026: "Rows art.ending by family, as art.title stands"). WORKING PICTURES, NOT APPROVED, bound in binds.json,
+ * one a family, each carrying the word of its window (`WINDOW_KEY`). The carried layouts of the Ending
+ * (src/ui/layouts/campaign_ending/, every file of the four families) hold the painting as ONE placeholder of
+ * one name with no size, `ENDING_AT`; it stands for the painting of its file's OWN family (`layout.shape`), and
+ * for nothing in a file of no family. A LIST OF ITS OWN, as the ground's is: the app holds its lists equal to
+ * `STOOD_FOR` and `TITLE_STOOD_FOR`, so the name is in neither, nor in `EVERY_STOOD_FOR`; the kit reads it by
+ * `stoodFor`. The binder that lays the row where the placeholder stands is the screens' (kit/REQUESTS.md).
+ * ITS HOLD is worked out, not typed: the Ending is a row of OVER_A_RUN (see there), so the painting is `over`.
+ */
+export const ENDING_AT = 'PLACEHOLDER backdrop owed: the Ending painting';
+export const ENDING_ROW = (family) => `art.ending.${family}`;
+/**
  * The row a placeholder stands for: an element that names no part and whose name is of the Defeat's list, the
- * Title's or the ground's (KIT 120). `shape` is its file's own (`layout.shape`): the ground with no size stands
- * for the painting of that family, and for nothing in a file of no family.
+ * Title's, the ground's (KIT 120) or the Ending's (KIT 186). `shape` is its file's own (`layout.shape`): the
+ * ground with no size and the Ending's painting stand for the painting of that family, and for nothing in a
+ * file of no family.
  * @returns {string | undefined}
  */
 export function stoodFor(e, shape) {
@@ -247,6 +261,7 @@ export function stoodFor(e, shape) {
   if (Object.hasOwn(EVERY_STOOD_FOR, e.name)) return EVERY_STOOD_FOR[e.name];
   if (Object.hasOwn(LANDSCAPE_STOOD_FOR, e.name)) return LANDSCAPE_STOOD_FOR[e.name];
   if (e.name === LANDSCAPE_AT && FAMILIES_OF_THE_RULE.has(shape)) return TITLE_ROW(shape);
+  if (e.name === ENDING_AT && FAMILIES_OF_THE_RULE.has(shape)) return ENDING_ROW(shape);
   return undefined;
 }
 /**
@@ -784,6 +799,13 @@ export const OVER_A_RUN = [
   { screen: 'upgrades', app: APP_ROAD },
   { screen: 'refund_confirm', app: APP_ROAD },
   { screen: 'buy_confirm', moments: ['upgrade_rank', 'single_purchase', 'focus_trap'], app: APP_ROAD },
+  // KIT 186, PICK (src/app/core.ts, `ending`: "`over`: it stands over the ended run, whose Victory is its way
+  // back"; game-plan/SCREENS-menus.md l.40: "After Gryphon reveal and before credits. Back returns to Victory;
+  // the ending stays pending and the grant is kept"): the Ending of a Victory that owes it stands with the land
+  // loaded under it, whole (no moment named). So what it names is let go at no time it can show: its painting
+  // is `over`, awaited beside the land before its first frame. THE SAFE SIDE as above: `menus` would be a
+  // painting released under a screen that stands.
+  { screen: 'campaign_ending', app: APP_ROAD },
 ];
 /**
  * THE SCREENS THAT ASK THE STATE `over` (KIT 26; the packs' builder's line to the four owners, Dec 4, 2026,
