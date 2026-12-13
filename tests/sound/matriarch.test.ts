@@ -104,9 +104,15 @@ describe('the Crag Wyvern Matriarch: her breath told and her Call, as the plan k
         const call = h.asked[CALL]!;
         const breathStruck = saidAt(h, BREATH, STRIKE);
         expect(inhale.length, `${what}: the inhale is asked for`).toBeGreaterThan(0);
-        expect(shriek, `${what}: the shriek on the inhale's ticks`).toEqual(inhale);
+        // THE ORDER OF THE NEXT THREE (the map's row O3804; the lead's order cm262 (3): a find is "cured as a test alone
+        // that makes the clause bite"). PICK C1, mine: each of the three is turned red at its own line by one line of src
+        // with the ones before it green: the inhale asked for off the breath's tells; then the shriek off the Call's
+        // tells; then, both held, the Call told on another tick than the breath. With the shriek against the inhale
+        // FIRST, as the three stood, the shriek against the Call's tells could not be turned alone: it said once more
+        // what the two over it had said. To undo: the last of the three moved back over the other two.
         expect(inhale, `${what}: the inhale at the breath's tells`).toEqual(saidAt(h, BREATH, TELL));
         expect(shriek, `${what}: the shriek at the Call's tells`).toEqual(saidAt(h, CALL_NAME, TELL));
+        expect(shriek, `${what}: the shriek on the inhale's ticks`).toEqual(inhale);
         expect(call, `${what}: her call at the Call's strikes`).toEqual(saidAt(h, CALL_NAME, STRIKE));
         // Each call belongs to one breath: the last told before it, which struck before the call or on its tick.
         const owners = call.map((t) => inhale.filter((told) => told <= t).length);
