@@ -5,6 +5,32 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O2161: A HOLDING TEST: NOTHING IS DRAWN AT THE KNIGHT IN A STARTER'S WIND-UP (the keeper's offer of Dec 12, 4:33 PM MT, my pick by RULE 24; written Saturday Dec 12, 2026, 4:47 PM MT)
+
+Over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b), straight, no join.
+TEST dabcdd5eebeb665a364343c8effb4648ae4de82b. No red and no cure: the row is ruled no fault (the lead, Dec 8, 2026, 10:23 PM MT); no line of src moved.
+
+- STATED, what was read: every weapon sends the beat `fire` at an attack's start (src/sim/weapons/frame.ts l.167, cycle); each of the six lays its first shape when its wind-up ends (longbow.ts l.63, l.100; cinder_hatchets.ts l.94, l.128; rime_glaive.ts l.81, l.184; thunder_bell.ts l.93, l.105; rune_stones.ts l.362, l.376; blight_curse.ts l.189, l.56); the scene reads a weapon's beat for three named pairs alone (src/scenes/level/model.ts l.2513, l.2524, l.2532), none of them `fire`.
+- MEASURED, tests/scenes/level/starter-wind-up.test.ts (new, 116 lines, 6 tests), alone, niced, once on 02dfdff0 (4:41 PM MT): exit 0, 6 passed of 6. One test a starter, by its real rules on the weapons' bed (tests/sim/weapons/helper.ts): from the beat to the first shape the scene lists what it listed before the beat (kind, id, look, in order) and no shape; the first shape is listed on its tick.
+- MEASURED the types, NARROW (the new test and what it reaches, not the project): exit 0, 0 errors, 1348 files read, 428 of the tree, 3 of tests.
+- NOT RUN: npx tsc --noEmit of the whole project; every other test file; npm run build; the page; the pipeline, the packer, paint.
+- NOT SHOWN: that the test goes red where a picture is laid in a wind-up; none was built to try it. Not seen on a page or in a built game.
+- MANIFEST not moved; no stored ride moved, none stored; no picture.
+
+PICKS (each with its undo):
+1. A holding test for a row ruled not owed: the clause stood on my reading alone since Dec 8, and a test costs no line of src. Undo: remove the file.
+2. What is held is the scene's list (kind, id, look, order), not a thing's state or place: the row asks whether a thing is drawn; a body's pose is its painter's. Undo: as 1.
+3. The lone foe four of the knight's radius ahead: a length of the bed inside the reach of each of the six (each sent its beat). Undo: the const AHEAD.
+4. No new test for O2342: its first finding is held since the effects painter's sweep of Dec 10 by tests/scenes/level/sweep-under.test.ts (l.68, l.44, l.115 to l.118); its second finding is the painted mark of a slowed body (src/world/effects/status.ts l.61, l.129), no fault. Undo: none, nothing built.
+5. LOT AGX (the keeper's pick 1491): no head for the twelve rows that wait on nothing; none leaves a thing to build. Undo: none.
+
+SET RIGHT HERE, words of mine in other entries and mails:
+- The entry of O2865 (on agent/scene-stone-under-knight dc274ad2b56e76899f1896fcc973d81a86505c46) says "350 test files of that tree are not in this seat's store". MEASURED Dec 12, between 4:27 and 4:29 PM MT: 350 FILES under tests/, 301 of them *.test.ts, 49 other; none in tests/scenes.
+- My answer to the keeper of Dec 12, 4:05 PM MT on O2342's second finding (the stand-in of a weapon's trace) was wrong and was taken back at 4:25 PM MT; my LOT AGX sheet's line that no test holds its first finding was wrong and was set right at 4:34 PM MT.
+- MEASURED for row O2716, Dec 12, 4:23 to 4:24 PM MT, on bb89c6cbd60d2d2f89034946b2fbc42d260e7e47: tests/scenes/level/warm-stencil.test.ts 4 passed of 4; tests/scenes/level/turn-keeps-face.test.ts 1 passed of 1; each alone.
+
+WHAT A PLAYER SEES (STATED from the test, no still made, no page): nothing new. Between a starter's attack beginning and its arrow, hatchet, glaive, bolt, stone or thread, nothing is drawn at the knight, as before.
+
 ## O893, THE PAGE'S HALF: THE PAGE HANDS THE SCENE THE BOX OF THE BOSS WARNING'S BANNER (the app builder's lend of Dec 12, 2:34 PM MT; written Saturday Dec 12, 2026, 3:57 PM MT)
 
 Over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b), straight, no join.
