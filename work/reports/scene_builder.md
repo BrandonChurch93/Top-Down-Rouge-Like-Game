@@ -5,6 +5,21 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O3714: tests/scenes/level/whole-over-foes.test.ts l.80 and l.81 asked ONE number twice; now one expect with the lesser of two bounds (a test alone)
+
+- WHAT IT IS: the tools builder's find at O3694 (the keeper's row O3714, mine by the file). WIDE is 6 (l.26) and HIGH - 2 is 6 (l.27), so l.80 and l.81 held one bound and l.81 could never be the first red but by a turn of the test's own bed. Now ONE expect at l.80 asks the lesser of the solid's width and of its height over the body's feet; l.81 is a comment. The file: b07fdf28da2ed5dc6a4715439271a7745ef77a55 -> a465019d984d5a77be25f7be40b3c3da9a54a134, 113 l kept, 2 lines in, 2 out; no line number moves. No line of src turns.
+- PICK (mine, inside my piece; marked at l.81, a WORKING PICK by floor reader 2's read of 10:16:07 AM MT): one bound for the two ways, since the scene takes a body's picture as wide as it is high (model.ts, bodyBox). To undo: the two expects of the text b07fdf28, or revert the head.
+- MEASURED (Dec 13, steps named before the first; K1's yes 10:13:30 AM MT, floor reader 2's read of the sixteen texts 10:16:07 AM MT; each once, alone, niced; bodies.ts and the test proven back at their ids after each control):
+  - GREEN; 10:17:12 AM; 10 s; exit 0 low 1980; T1 green, T2 green | AS LOOKED FOR
+  - CONTROL A; 10:17:28 AM; 8 s; exit 1 low 1985; T1 l.80, T2 green | AS LOOKED FOR
+  - CONTROL H; 10:17:44 AM; 8 s; exit 1 low 1985; T1 l.80, T2 green | AS LOOKED FOR
+- THE TURNS (the texts in /tmp/gfoes/turn.py, md5 015523c1…; read by floor reader 2): A src/scenes/level/bodies.ts l.45, a body drawn a thousand times as high (the arm of the width); H the test's own l.27, HIGH 2, no room left over the body's feet (the arm of the height). ON THE OLD TEXT, by the tools builder's word of 10:08:30 AM MT (his seat, O3694, not measured by me): A red at l.80, H red at l.81.
+- THE SPARSE STEP (L3; /tmp/gfoes/tree2-more22.sh, md5 61a11b78…): 10:16:31 to 10:16:40 AM MT, the second tree's lines 173 -> 174, laid 7353 -> 7354, the one path more this test; write-tree as asked (abc0230a…).
+- THE NARROW READ OF THE TYPES (/tmp/gfoes/types19.sh, md5 fc7b8469…): begun 10:17:57 AM MT, 2 s, free 2000 MB before and after: 1 fault, in the red control (/tmp/o2121/control.ts), none elsewhere; 1319 files read, 398 of the tree outside node_modules, 2 under tests/. The whole project check stays OWED on a whole tree (K1's).
+- NOT RUN: the whole test list, the pipeline, the type check of the project, any still. MANIFEST and the stored rides: NOT MOVED, STATED (a test alone turns; no stored ride or picture reads it).
+- WHAT A PLAYER SEES: nothing.
+- KEPT: /tmp/gfoes (PLAN.md, ORDER.md, test.diff, turn.py, ctl.sh, got.py, sums.txt, RIDES.txt, the verdicts, sparse.out, t19.out); logs /tmp/o2146/o3714-green.log, o3714-ctl-A.log, o3714-ctl-H.log.
+
 ## O3713: THE COUNT HEAD of tests/scenes/level/barrier-words.test.ts (five loops that asked none now count their rows; a test alone)
 
 - WHAT IT IS: the clause floor reader 2 named at O3695 (9:28:21 AM MT): five loops over the rows of the barrier asked nothing of an empty list. Each now counts its rows first (new l.92, l.123, l.150, l.160, l.167). The file: e27dc8c37f148cc2b82ad3204c26470c10035748 -> f3e12d60a46bbc892c5687926fad2eb4318c95ae, 230 l -> 240 l, 15 lines in, 5 out. No line of src turns.
@@ -11237,3 +11252,19 @@ on eliteWithdrawn; the ring's would-be spot through the warning (J, same field, 
 - Dec 13, 9:57 AM MT, O3713: type read done 9:57:17 AM as looked for; /tmp/gcount/entry.md, last piece
 - Dec 13, 9:57 AM MT, O3713: work/reports/scene_builder.md, the entry of O3713 laid at l.8
 - Dec 13, 9:57 AM MT, O3713: /tmp/gcount/msg.txt, the message in two pieces (the first written a step before this line)
+- Dec 13, 10:06 AM MT, O3714: taken up by my own pick after O3713 (the keeper's row, lead's idle116): tests/scenes/level/whole-over-foes.test.ts l.80 and l.81, a read first
+- Dec 13, 10:07 AM MT, O3714: read: WIDE 6 and HIGH - 2 are one number (l.26, l.27), so l.81 can never be the first red; model.ts l.354 takes a body's picture as wide as high. MY PICK for the form: ONE expect at l.80 with the lesser of the two bounds, l.81 a comment naming both, so no line number of the file moves (the tools builder's controls of O3694 keep their lines). To undo: revert the head. Next: /tmp/gfoes/mk.py
+- Dec 13, 10:08 AM MT, O3714: /tmp/gfoes/lines174.txt and tree2-more22.sh (the sparse step of one path more, the test of this row), from /tmp/fangle by sed; not ridden
+- Dec 13, 10:09 AM MT, O3714: the tools builder's answer 10:08:30 AM: no head of O3694, his A01 (bodies.ts l.45) reds l.80, his A02 (the test l.27) reddened l.81; /tmp/gfoes/got.py from /tmp/gbar/got.py
+- Dec 13, 10:09 AM MT, O3714: the tools builder's A02: T1 l.81, T2 green (his ride 9:30:47 AM); /tmp/gfoes/turn.py from /tmp/gcount/turn.py, two controls
+- Dec 13, 10:10 AM MT, O3714: /tmp/gfoes/ctl.sh written (from /tmp/gcount/ctl.sh by sed); next sums.txt, PLAN.md, ORDER.md
+- Dec 13, 10:10 AM MT, O3714: /tmp/gfoes/mk.py: the comment of l.81 opens with PICK and says the undo (pr247); the test made anew, its id read after
+- Dec 13, 10:10 AM MT, O3714: /tmp/gfoes/ORDER.md
+- Dec 13, 10:10 AM MT, O3714: /tmp/gfoes/tsconfig19.json and types19.sh from /tmp/gcount by sed
+- Dec 13, 10:11 AM MT, O3714: /tmp/gfoes/lstree.txt and /tmp/gfoes/tree.txt removed by whole path (the folder stood over its 5,000,000 B)
+- Dec 13, 10:12 AM MT, O3714: texts re-read after the ended turn (sums all OK), sent to floor reader 2 (two mails) and K1 at 10:12 AM; wait: his read, K1's yes
+- Dec 13, 10:16 AM MT, O3714: floor reader 2's read 10:16:07 AM no line against (the PICK a working pick), K1's yes 10:13:30 AM for the five steps; step 0 the sparse step next
+- Dec 13, 10:16 AM MT, O3714: sparse step done 10:16:40 AM (174 lines, 7354 laid); tests/scenes/level/whole-over-foes.test.ts, the new text laid by cp
+- Dec 13, 10:18 AM MT, O3714: 3 rides 10:17:12-10:17:44 AM and the type read 10:17:59 AM done, all as looked for; /tmp/gfoes/entry.md, first piece
+- Dec 13, 10:18 AM MT, O3714: /tmp/gfoes/entry.md, last piece
+- Dec 13, 10:18 AM MT, O3714: work/reports/scene_builder.md, the entry of O3714 laid at l.8; then /tmp/gfoes/msg.txt in two pieces
