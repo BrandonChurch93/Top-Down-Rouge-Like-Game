@@ -1,6 +1,6 @@
 // What the tests of the app share: a core at a reference window, the way to a hand, and the controls of
 // the screen showing, composed from its carried layout as the page composes them.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
@@ -37,7 +37,11 @@ export const quietField = (): Modules => ({ ...buildModules(), enemies: stubEnem
 /** A carried layout, at the first Text size unless one is named (1.25, 1.5: as the file's own `text_scale`). */
 export function layoutFile(id: string, moment: string, family: string, textScale: number = textScales()[0]!): LayoutFile {
   const tail = textScale === textScales()[0] ? '' : `_t${pctOf(textScale)}`;
-  return JSON.parse(readFileSync(new URL(`../../src/ui/layouts/${id}/${moment}_${family}${tail}.json`, import.meta.url), 'utf8')) as LayoutFile;
+  // As the page's door gives it (src/ui/layouts.ts `fileOf`): the file a script has laid for that name where one
+  // is laid (src/ui/laid/), the carried file otherwise. tests/app/hand-laid-door.test.ts holds the two together.
+  const name = `${id}/${moment}_${family}${tail}.json`;
+  const laid = new URL(`../../src/ui/laid/${name}`, import.meta.url);
+  return JSON.parse(readFileSync(existsSync(laid) ? laid : new URL(`../../src/ui/layouts/${name}`, import.meta.url), 'utf8')) as LayoutFile;
 }
 
 /** The screen showing, composed as the page composes it. */

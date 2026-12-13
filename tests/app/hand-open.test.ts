@@ -26,8 +26,16 @@ import '../ui/fit/limit-loop';
 // tests/app/helpers.ts composes it): the row that wears the pane's rim; and on every form the app's own word
 // of it (`RunFacts.handOpen`, read by a cast, so this file is read before the fact is there), which is all
 // that says it on the upright phone on this head.
-// WHICH FORM A SHAPE AT A TEXT SIZE IS is read off the carried file of the hand on the screen, never typed:
-// one open where it lays a choice closed (a row of a card with no stat line and no description).
+// WHICH FORM A SHAPE AT A TEXT SIZE IS is read off the file of the hand on the screen, never typed: the laid
+// file where the shape's hand is laid (src/ui/laid/; tests/app/helpers.ts `layoutFile` reads it first), else
+// the carried one. One open where it lays a choice closed: a row of a card with no stat line and no
+// description that is no laid face either.
+//
+// A LAID HAND IS WHOLE AT EVERY TEXT SIZE (kit/addenda/037-level-up-is-a-moment.md l.62: "Three cards in a row
+// below", under "COMPOSITION, THE SAME ON EVERY SHAPE"; the lead's cm260 of Dec 13, 2026, 5:58 AM MT: "on a
+// shape whose hand is laid no choice is closed at any Text size and a tap takes at once"; "Rulings 10 and 11
+// are NOT struck"; "for a laid shape the laid file is the count"; "The app keeps ONE answer for a shape at a
+// Text size"). So a laid shape is among the whole ones in every test below, at the first Text size and past it.
 //
 // A CLOSED CHOICE IS OPENED BY A FINGER'S TAP ALONE (the scaffold builder's yes of Dec 10, 2026, 9:08 PM MT, to
 // the one line of `handLift`, with its bounds, held in the last block below): the lift of a tap on a card marks
@@ -148,8 +156,17 @@ function handOf(core: Core): readonly unknown[] {
 const paneControl = (core: Core): Control | undefined => cardControls(core)[handOf(core).length];
 /** A line of a choice's body, by the composing's own names (`<name> stat <n>`, `<name> description`). */
 const BODY = / (stat \d+|description)$/;
-/** A file is one open where it lays a choice closed: a row of a card with no line of its body. */
-const laysClosed = (elements: readonly LayoutElement[]): boolean => rowsOf(elements).some((row) => !kids(row).some((kid) => BODY.test(kid.name)));
+/**
+ * The two parts of a laid card's face, by the laying's own names (src/ui/hand-face.ts `isFace`: one kid named
+ * `<own> line` and one `<own> kind word`, where `<own>` is the row's name less its first word, `card `, as
+ * every kid of a card is named). A laid face is a whole card, its one line on it and the rest on demand, so it
+ * is no closed choice though it holds no line of a body.
+ */
+const FACE = [' line', ' kind word'];
+/** True where a row of a card is laid whole: it holds a line of its body, or it is a laid face. */
+const wholeRow = (row: LayoutElement): boolean => kids(row).some((kid) => BODY.test(kid.name)) || FACE.every((part) => kids(row).some((kid) => kid.name === row.name.slice(CARD.length) + part));
+/** A file is one open where it lays a choice closed: a row of a card that is not laid whole. */
+const laysClosed = (elements: readonly LayoutElement[]): boolean => rowsOf(elements).some((row) => !wholeRow(row));
 interface Shape { window: string; scale: number }
 /**
  * The shapes by the form of the file of their first hand. `beside`: one open, the open choice beside a list (a
@@ -178,7 +195,7 @@ const hasPane = (core: Core, scale: number): boolean => besideOf(carriedOf(core,
 const said = (shape: Shape): string => `${shape.window} at Text ${pctOf(shape.scale)}`;
 
 describe('one choice of a hand is open: a tap on a closed choice opens it, a tap on the open one or on the pane takes it', () => {
-  it('the showcase holds the three forms that are one open (a pane beside a list, two halves, a stack with no pane) and forms that lay every card whole, at the first Text size and past it; the first hand has a closed choice to open', () => {
+  it('the showcase holds the two forms that are one open (two halves, a stack with no pane) and forms that lay every card whole, at the first Text size and past it; a shape whose hand is laid lays every card whole at every Text size; the first hand has a closed choice to open', () => {
     const { beside, stack, open: one, whole } = forms();
     const kinds = new Set<string>();
     for (const shape of one) {
@@ -186,7 +203,14 @@ describe('one choice of a hand is open: a tap on a closed choice opens it, a tap
       kinds.add(stack.includes(shape) ? 'a stack' : carriedOf(core, shape.scale).elements.some((el) => el.name === PANE) ? 'a pane' : 'two halves');
       expect(handOf(core).length, said(shape)).toBeGreaterThan([core].length);
     }
-    expect([...kinds].sort()).toEqual(['a pane', 'a stack', 'two halves']);
+    expect([...kinds].sort()).toEqual(['a stack', 'two halves']);
+    // The laid hands, by their folder: every file of them lays its cards whole, and no shape of theirs is one open at any Text size.
+    const laidHands = Object.values(import.meta.glob<LayoutFile>('../../src/ui/laid/level_up/*.json', { import: 'default', eager: true }));
+    expect(laidHands.flatMap((file) => rowsOf(file.elements)).length).toBeGreaterThan(0);
+    expect(laidHands.filter((file) => laysClosed(file.elements)).map((file) => `${file.screen} ${file.shape} at ${pctOf(file.text_scale)}`)).toEqual([]);
+    const laidShapes = new Set<string>(laidHands.map((file) => file.shape));
+    expect(laidShapes.size).toBeGreaterThan(0);
+    expect(one.filter((shape) => laidShapes.has(makeCore(shape.window).layout().family)).map(said)).toEqual([]);
     expect(one.length).toBe(beside.length + stack.length);
     // No shape is one open at the first Text size (RULES.md l.88, "never at 100% on any shape"), and one is whole past it.
     const [first] = textScales();
@@ -194,7 +218,7 @@ describe('one choice of a hand is open: a tap on a closed choice opens it, a tap
     expect(whole.some((shape) => shape.scale !== first)).toBe(true);
   });
 
-  it('the app says of a shape at a Text size what every carried file of its hand and of its Banish prompt says: one open where they lay a choice closed, and each file of a shape at a size says the same', () => {
+  it('the app says of a shape at a Text size what every file of its hand and of its Banish prompt says: one open where they lay a choice closed, and each file of a shape at a size says the same', () => {
     // The door by a glob, so this file is read before the module is there.
     const doors = Object.values(import.meta.glob<{ oneOpenAt?(family: Family, textPct: number): boolean }>('../../src/app/hand-open.ts', { eager: true }));
     const oneOpenAt = doors[0]?.oneOpenAt;

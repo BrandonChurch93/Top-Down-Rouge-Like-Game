@@ -24,7 +24,8 @@
 import { oneOpen } from '../ui/binders/hand-detail';
 import { pctOf } from '../ui/chest-extras';
 import { HAND_STANDARD } from '../ui/flow';
-import { loadedLayout } from '../ui/layouts';
+import { isFace } from '../ui/hand-face';
+import { laidLayout, layoutPath, loadedLayout } from '../ui/layouts';
 import type { LayoutFile } from '../ui/layouts';
 import type { Family } from '../ui/window-rule';
 
@@ -39,9 +40,19 @@ export function oneOpenAt(family: Family, textPct: number): boolean {
   const key = `${family}/${textPct}`;
   const known = read.get(key);
   if (known !== undefined) return known;
-  const file = files.find((f) => f.screen_id === HAND_STANDARD.id && f.shape === family && pctOf(f.text_scale) === textPct) ?? loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, textPct);
+  // THE FILE A SCRIPT HAS LAID FOR THE SHAPE AT THE SIZE STANDS BEFORE THE CARRIED ONE (src/ui/layouts.ts `laidLayout`,
+  // found by the door's own lookup; in the built page `loadedLayout` holds it under the carried file's path), and
+  // A HAND OF LAID CARDS IS NOT ONE OPEN. Written by the screens app builder on the sound's builder's yes by path
+  // (Dec 13, 2026, 5:49 AM MT). THE RULING (the lead's cm260 of Dec 13, 2026, 5:58 AM MT, on RULES.md l.88, ruling
+  // 11, "one open on both phones at 125% and 150%", which the head of this file quotes): "on a shape whose hand is
+  // laid no choice is closed at any Text size and a tap takes at once. Rulings 10 and 11 are NOT struck: 037
+  // changes them for this screen ... on every shape whose hand is still carried they hold as they do ... for a
+  // laid shape the laid file is the count" (kit/addenda/037-level-up-is-a-moment.md l.62, "Three cards in a row
+  // below"). A laid card holds no stat line by the composing's names, which `oneOpen` alone would read as a choice
+  // laid closed. To undo: take `laidLayout(...) ??` and `!file.elements.some(isFace) &&` out of the two lines.
+  const file = laidLayout(layoutPath(HAND_STANDARD.id, HAND_STANDARD.moment, family, textPct)) ?? files.find((f) => f.screen_id === HAND_STANDARD.id && f.shape === family && pctOf(f.text_scale) === textPct) ?? loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, textPct);
   if (file === null) return false;
-  const says = oneOpen(file.elements);
+  const says = !file.elements.some(isFace) && oneOpen(file.elements);
   read.set(key, says);
   return says;
 }
