@@ -41,7 +41,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { kitCardNumber } from '../../data/index';
 import { firstHit, placeFree, solidCircle, solidGap, solidsOf, wholeOf } from '../contract/index';
-import type { BossFight, Ctx, Enemy, State, Vec } from '../contract/index';
+import type { BarrierLowerHow, BossFight, Ctx, Enemy, State, Vec } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
 import { laneOfMark } from './lane';
@@ -102,10 +102,16 @@ export function standingStone(): BreakerSignature {
     own.tantrum = false;
   };
 
-  /** The Boggart takes its stone up: off the field. */
-  const hauled = (state: State, ctx: Ctx, fight: BossFight): void => {
+  /**
+   * The Boggart takes its stone up: off the field.
+   * O3512 (the contract's R181, types.ts, BARRIER_ENDS; the contract builder's word of Dec 12, 2026, 10:38 PM
+   * MT: "a thing carried and raised later or not at all stands under the word"): `how` is the end's word.
+   * Where the stone GOES ON in the Boggart's hand (the opening over, a Rise again) the caller says 'moved',
+   * "NOTHING ENDED", and no ending is shown where it stood. Where the fight ends the caller says no word.
+   */
+  const hauled = (state: State, ctx: Ctx, fight: BossFight, how?: BarrierLowerHow): void => {
     const own = standingStoneOwn(fight);
-    if (own.solid !== undefined) ctx.modules.field.lower?.(state, ctx, own.solid);
+    if (own.solid !== undefined) ctx.modules.field.lower?.(state, ctx, own.solid, how);
     delete own.solid;
     own.armed = false;
     unsheltered(own);
@@ -342,15 +348,18 @@ export function standingStone(): BreakerSignature {
       },
       // The opening is over: the stone is hauled out, and the next loop begins with it in hand.
       looped(state, ctx, fight) {
-        hauled(state, ctx, fight);
+        hauled(state, ctx, fight, 'moved');
       },
       // PICK (LR34 "every tell and strike of its own is spent" names no planted stone): a Rise again begins
       // the loop anew with no opening before it, so the stone is taken up with it, as a loop begins with the
       // stone in the Boggart's hand. To undo: drop the seam, and the stone stands on to the next opening.
       rose(state, ctx, fight) {
-        hauled(state, ctx, fight);
+        hauled(state, ctx, fight, 'moved');
       },
       // What the boss made leaves the field with it (ENEMIES-bosses.md l.111): the stone too.
+      // PICK (O3512; the contract grounds 'moved' on "NOTHING ENDED"): here the stone ENDS with its boss, so
+      // no word is said and the end is told 'lowered', the stone's own ending picture. To undo: say 'moved'
+      // here too (tests/sim/boss/breaker-carried-solid-moved.test.ts, clause (D), turns).
       over(state, ctx, fight) {
         hauled(state, ctx, fight);
       },

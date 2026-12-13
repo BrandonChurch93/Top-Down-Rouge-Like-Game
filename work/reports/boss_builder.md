@@ -1,5 +1,42 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 197: NO MOVER BY ITSELF, BY MY READING (THE WORD OF ONE EVENT; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). O3512, THE CURE: THE STONE TAKEN UP AND THE DRUM PUSHED ARE TOLD 'moved'
+
+WRITTEN 10:47 PM MT, Dec 12, 2026 (clock read 10:47:16 PM). Branch `agent/boss_builder-o3030-one`, ONE commit
+over 772991597e76907fb4603cea4d8ab7721ff887d3 (J 196, the red). Never rebased, never forced, no join. Two
+files of my own folder, src/sim/boss/breaker-la7.ts and src/sim/boss/breaker-la8.ts, and this record.
+
+The contract builder's word (J 196): `ctx.modules.field.lower?.(state, ctx, id, 'moved')` at both calls.
+
+- src/sim/boss/breaker-la7.ts (+15, -6): `hauled` takes the end's word and hands it to field.lower. The seam
+  `looped` (the opening is over, the next loop begins with the stone in hand) and the seam `rose` (a Rise
+  again) say 'moved'. The seam `over` says none: the stone ends with its boss and is told 'lowered' (MY PICK
+  of J 196, written at the seam with its undo).
+- src/sim/boss/breaker-la8.ts (+3, -1): the push of a lying drum says 'moved'. The seam `over` (l.362 before)
+  is not touched.
+- Not touched: breaker-la3.ts l.221 (the disk leaves with its boss: an end).
+
+MEASURED on 772991597e76907fb4603cea4d8ab7721ff887d3 with the two files laid, each file alone, 10:43 PM to
+10:47 PM, lowest 2,278 MB:
+- tests/sim/boss/breaker-carried-solid-moved.test.ts 5 of 5 (red before: 3 failed, 2 passed);
+- tests/sim/boss/breaker-la7.test.ts 40 of 40; breaker-la7-askew-edges.test.ts 38 of 38;
+  standing-stone-can-do.test.ts 21 of 21;
+- tests/sim/boss/breaker-la8.test.ts 39 of 39; breaker-la8-places.test.ts 11 of 11;
+  breaker-la8-drum-edges.test.ts 18 of 18; loose-drum-can-do.test.ts 23 of 23;
+- tests/sim/integration/barrier-no-end.test.ts 15 of 15; tests/scenes/level/barrier-end-word.test.ts 7 of 7
+  (the scene's own, read alone, not touched);
+- tsc 0 lines (log tsc-moved-2).
+No test of another hand is touched; none turned.
+
+WHY NO MOVER, my reading, NOT MEASURED on a stored ride: the cure changes the `how` of one event and writes
+no state of the sim; src/sim/loop/replay.ts reads no event (READ); no file of src/sound reads barrierEnded
+(READ); the scene's gone-barriers.ts lists no gone item on 'moved' (READ, l.204 to l.206). What the page
+then draws at those two moments is the scene's to show by a still: NOT SEEN by me.
+
+OWED BY OTHERS: the contract builder's widening of the clause's words in types.ts (a thing raised later, or
+not at all), after the ninth. NOT RUN: the whole list, the build, the page, the stills, tests/sim/boss/
+breaker-la7-strip-past-wall.test.ts, breaker-la8-gaps.test.ts, breaker-la8-gap-names.test.ts.
+
 ## J 196: NO MOVER BY ITSELF (A FAILING TEST ALONE; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). O3512, THE RED: A SOLID TAKEN OFF THAT GOES ON IS TOLD 'lowered'
 
 WRITTEN 10:42 PM MT, Dec 12, 2026 (clock read 10:42:06 PM). Branch `agent/boss_builder-o3030-one`, ONE commit

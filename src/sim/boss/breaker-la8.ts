@@ -244,7 +244,9 @@ export function looseDrum(): BreakerSignature {
     // barrier off and the drum rolls in this signature's state. The knight, who rides faster than it rolls,
     // rides through a rolling drum, which neither stops nor hurts him and does not break on him. To undo:
     // keep the barrier and move it with the drum.
-    ctx.modules.field.lower?.(state, ctx, barrier.id);
+    // O3512 (the contract's R181, types.ts, BARRIER_ENDS: 'moved', "a lying drum pushed, that rolls on"):
+    // nothing ended, so the end's word is 'moved' and no ending is shown where the drum lay.
+    ctx.modules.field.lower?.(state, ctx, barrier.id, 'moved');
     delete drum.solid;
     drum.way = way;
     drum.shown = true;
