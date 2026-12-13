@@ -1,5 +1,65 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 13, 1:46 PM MT: rev 326 pushed and handed in (61e63189), with rows R244 and R245 of kit/REQUESTS.md; rows O3785 to O3790 set aside; pick 2711; lots BZY to CAD dealt
+
+Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by me; my picks below are picks of the list, each with its reason.
+
+### MEASURED by me in this stretch
+
+- The record before this one was pushed 1:28 PM MT, Dec 13: 7027eedac914a82cf5557d6af21d5e8549defcf5 on agent/parts, read back.
+- OWED rev 326 = 61e631895f0e071ac6dd7faffbc7b755f68761ce on agent/phase2-map, one commit over b951198321b23797513fe49852a23204e510c574, pushed 1:39 PM MT and read back by ls-remote; three paths (work/OWED.md, work/OWED-LEFT.md, kit/REQUESTS.md). By script: 3,769 rows, 1,622 open, 2,147 closed; 17 new rows (O3763 to O3779); one close (O1104); the cell written anew on 172 rows, 140 of them readers' proposed cells; 34 open rows under another column; the mark on 75 open rows. The page 25,413,254 B after the cut, the left file 40,410,967 B.
+- Main 48c727d8190b75617725200e34f229c76987478a by ls-remote at 1:39 PM MT; the trailer check of rev 326 from that full sha to HEAD: 35 commits, none without the trailer.
+- Rows R244 (row O1175) and R245 (row O2276) of kit/REQUESTS.md stand in that commit, each open, ordering nothing.
+- By script: every sheet a reader sent in this stretch stands on my seat under the sum his mail gives; every lot file I sent is named with its sum in the ledger line of its pick below.
+- Read before each new row was numbered (O3787 to O3790): the store, the ledger and the files of rows set aside, under the file's name and the find's words, by script.
+- The names of main's tree (ls-tree of 48c727d8, names alone, under the flag, exit 0) for the lots of pick 2711; against the stores of rev 325 and rev 326 as pushed: rev 326 turned row O463 from another owner to nothing.
+- Free disk 8108 MB at the writing of this record.
+
+### MY PICKS of this stretch that reach a row or the list (each with its reason)
+
+- Row O161: floor reader 1 can name no run of his of the script the lead's kp138 took as run; by the lead's CLOSED IF the row stays open and one line went to him with the hand-in. My pick: floor reader 1 makes the one run on main on K1's line at the lead's word.
+- Rows O79 and O724 (fit to close by floor reader 6, held in the row by an hour and no tag): an hour with the lead's words quoted serves for a tag (kp71); both close at rev 327 unless he says no. Asked in the hand-in.
+- The knight painter's six expects of tests/world/rider/hurt.test.ts that no control of his can turn red are a row of the scene builder's (O3789), whose seat rests: the lead's to turn. His file 22 (one expect not reached) is no row: laid on row O3677.
+- The kit builder's find (no test holds a row drawn by code to the record's numbers) is a row (O3787); the scaffold builder's F2 of step 5 is a row (O3788), his F1 none (one tooth told twice); the bodies builder's sixteenth and seventeenth finds a row each (O3785, O3790).
+- Pick 2711, six lots to floor reader 10: the rides of the test files that the file column of an open row names and that are paths of main, for rows that stand in none of his sheets of today. Reason: a close of kind (a) wants a test of main ridden. Rows O1041, O1056, O3350 and O827 left out by the lead's words on them.
+- The next ten oldest of kinds (c) to (f) went to the lead (O1457, O1568 with O1569, O1688, O1723, O1727 with O1744, O1743, O1772, O1888, O1895, O1903), each from the cell and the newest reader's line, no row read whole by me.
+
+### MY FAULTS of this stretch
+
+- Rev 326 turned row O463 to the column nothing on floor reader 4's LOT BYJ before the second reading was back; floor reader 8's second reading (1:42 PM) would not lay it. It goes back at rev 327; the page as pushed holds it wrong until then.
+- In my letter of 1:26 PM to the bodies builder I wrote that his form line was false by reading in thirteen entries: he wrote UNKNOWN (my ledger line has it right). Set right to him 1:44 PM; his reading since is laid at rev 327.
+- Rev 326 is late: frozen 1:08 PM, pushed 1:39 PM.
+- The cells of rows O1913 and O1956 since rev 323 are a proposal's wording (floor reader 7); my scan did not find them. NOT mended in rev 326.
+- The rows of LOTS BZG and BZH were not unread for a kind (floor reader 8).
+
+### NOT DONE
+
+- Rev 327, all come after the freeze of rev 326: the lead's kp141 and kp142 (closes O1165, O1256, O1326, O943; the mark of O3745; the cells of O1175, O1216, O1224, O1232, O1285, O1233, O1374, O1408, O2163; O2276 closes on R245), sh3bq (O794 closes, one line on O2009), sa160, lb257 to lb259, rb52 to rb54, cap109, gp249, cm264; rows O3780 to O3790; the heads handed in since (O3766, O3767, O3775, O3777, O3779, O3783, O3724, F1 of O3749); the readers' sheets since (the sample mapper, floor readers 3 to 8 and 10); the undo of O463; the cells floor reader 8 names in LOTS BZI and BZJ.
+- The closes that floor reader 6 (LOT BYG) and floor reader 10 (LOTS BZF, BZR to BZW) make fit to close are not made: each wants its second read against the row and the sample mapper's line.
+- Older, mine: five cells held (O244, O706, O1473, O1666, O1808); O1035's cell; O3012's answer on its row; O2662's look; the marks of O443, O2236 and O2337; the kinds (a) to (f) are marked on no row; the lines without a row under O582 are not numbered; owners for O592, O1223, O2113, O2995, O3024, O3083, O3211, O3212, O3234, O3253, O3596, O3656, O3657; O1407; O41, O336, O3693, O3697.
+- The kit builder's two rows under main with nothing left to build (O2862, O1982) have no ride on main: their test starts a child and is K1's by name (floor reader 10 names it NOT RUN again in LOT BZT).
+
+### My picks and what I sent, as the ledger holds them (each pick with its reason; the plan line where one stands)
+
+- KEEPER, Dec 13 (clock read 1:28 PM MT, Dec 13 in the call that wrote the letter, the sending in a later call): floor reader 4 told that LOTS BYK and BYL are held under their sums (low, m373). Counters: next pick 2711; next lot BZY; next free row O3787; next letter copy m374.
+
+- KEEPER, Dec 13 (clock read 1:31 PM MT, Dec 13 in the call that wrote the letters, the sending in a later call): floor reader 1 answered on row O161 (HIGH, m374: start nothing; THE FACT IS NOT AS THE LEAD TOOK IT, so by his own rule the row stays open and one line goes to him with the hand-in of rev 326, my pick: the run on main is floor reader 1's on K1's line, on the lead's word); LOTS BYQ (floor reader 7) and BWW (floor reader 3) and the knight painter's file 22 said held (low, m375, m376, m377). The data builder's measure on row O1408 ledgered: for rev 327. Counters: next pick 2711; next lot BZY; next free row O3787; next letter copy m378.
+
+- KEEPER, Dec 13 (clock read 1:31 PM MT, Dec 13 in the call that wrote the letters, the sending in a later call): floor reader 9 answered on the dry seats (HIGH, m378: my list holds no column for it; what my ledger's lines say, the rest UNKNOWN); LOTS BZG and BZH said held to floor reader 8 (low, m379). G2's yes on row O3735 ledgered (STATED from his note, the lead's to turn). Counters: next pick 2711; next lot BZY; next free row O3787; next letter copy m380.
+
+- KEEPER, Dec 13 (clock read 1:37 PM MT, Dec 13 in the call that wrote the letters, the sending in a later call): row O3787 set aside for the kit builder's find (HIGH, m380); LOTS BYG (floor reader 6), BZI (floor reader 8) and BYR (floor reader 7) said held (low, m381, m382, m383). kit/REQUESTS.md: rows R244 and R245 written into the working tree of the list at 1:36 PM MT, not yet committed; the page of rev 326 in the making. Counters: next pick 2711; next lot BZY; next free row O3788; next letter copy m384.
+
+- KEEPER, Dec 13 (clock read 1:38 PM MT, Dec 13 in the call that wrote the letter, the sending in a later call): row O3788 set aside for F2 of the scaffold builder's step 5 (low, m384); F1 no row. Counters: next pick 2711; next lot BZY; next free row O3789; next letter copy m385.
+
+- REV 326 PUSHED 1:39 PM MT, Dec 13 (clock read in the call of the push): OWED rev 326 = 61e631895f0e071ac6dd7faffbc7b755f68761ce on agent/phase2-map, one commit over b951198321b23797513fe49852a23204e510c574, three paths (work/OWED.md, work/OWED-LEFT.md, kit/REQUESTS.md with rows R244 and R245 by the lead's kp141 (3) and kp142 (12)), read back by ls-remote; main 48c727d8190b75617725200e34f229c76987478a by ls-remote at 1:28 PM and 1:39 PM MT; the trailer check from main's full sha to HEAD: no line without the trailer. The store froze 1:08 PM MT: 3,769 rows, 1,622 open, 2,147 closed; 17 new (O3763 to O3779); one close (O1104); 172 cells written anew, 140 of them readers' proposed cells; 34 open rows moved, 24 of them turns on floor reader 4's LOTS BYI and BYJ (my pick); the mark on 75 open rows. The page 25,413,254 B after the cut, the left file 40,410,967 B. No whole run (NOT RUN); free 8121 MB. NOT YET HANDED IN at this line.
+
+- KEEPER, Dec 13 (clock read 1:41 PM MT, Dec 13 in the call that wrote the letters, the sending in a later call): REV 326 HANDED IN to the lead HIGH (m386: the full sha 61e631895f0e071ac6dd7faffbc7b755f68761ce, the counts, rows R244 and R245, NOT DONE, the one line on row O161 by his CLOSED IF, two picks) and the next ten oldest of kinds (c) to (f) (m387: O1457, O1568 with O1569, O1688, O1723, O1727 with O1744, O1743, O1772, O1888, O1895, O1903). Row O3789 set aside for the six expects of tests/world/rider/hurt.test.ts that the knight painter could not see red (low, m385). Counters: next pick 2711; next lot BZY; next free row O3790; next letter copy m388.
+
+- KEEPER, Dec 13 (clock read 1:44 PM MT, Dec 13 in the call that wrote the letters, the sending in a later call): HELD by their sums and said so: the sample mapper's LOT-BZX-2.md (low, m388), floor reader 7's LOT BYS (low, m389), floor reader 4's LOT BYM (low, m390: BYL cut on his seat is right, I hold it), floor reader 10's six sheets (m391). PICK 2711 to floor reader 10 (HIGH, m391): pick 2710 whole; SIX LOTS on main 48c727d8, the rides of the test files that the file column of an open row names and that are paths of that tree by my own ls-tree (names alone), rows of the store of rev 326 as pushed (md5 77245b5a69db1516ef2b1805346079f0) that stand in none of his sheets of LOTS BZA to BZW, a file a lot, attached: LOT BZY (ROWS-BZY-rides-the-lead-1-326.txt, 23 rows, 24 files named on main, 1992 B, md5 e3cc55e7f8b42114653a718912f8deea): O778 to O2960 in the file; LOT BZZ (ROWS-BZZ-rides-the-lead-2-326.txt, 22 rows, 24 files named on main, 1925 B, md5 36d1a008110eea68473cf0fbd7690a16): O3035 to O3358 in the file; LOT CAA (ROWS-CAA-rides-the-lead-3-326.txt, 22 rows, 23 files named on main, 1901 B, md5 d835dd31e83a80d4929a7a2c79e4fc06): O3360 to O3708 in the file; LOT CAB (ROWS-CAB-rides-the-lead-4-326.txt, 22 rows, 22 files named on main, 1813 B, md5 302ae6e6f3247f857c5b9bd2a02c3539): O3709 to O3774 in the file; LOT CAC (ROWS-CAC-rides-other-columns-1-326.txt, 24 rows, 28 files named on main, 2176 B, md5 b2edd8236537a8cbb55a9d4faf0ed002): O113 to O3087 in the file; LOT CAD (ROWS-CAD-rides-other-columns-2-326.txt, 24 rows, 26 files named on main, 2267 B, md5 f86a1df6843d6efa45cd957fd5353d23): O3141 to O3694 in the file. MY PICK, reason: a close of kind (a) wants a test of main ridden, and these rows have had no ride of today named to me; the rows O1041, O1056, O3350 and O827 left out by the lead's words on them. Row O3790 set aside for the bodies builder's seventeenth find (low, m392), with my fault said: the words "false by reading" over thirteen entries in my letter m371 were not his; he wrote UNKNOWN. Counters: next pick 2712; next lot CAE; next free row O3791; next letter copy m393.
+
+- KEEPER, Dec 13 (clock read 1:46 PM MT, Dec 13 in the call that wrote the letters, the sending in a later call): HELD by its sum and said so: floor reader 8's LOT BZJ (low, m393), with my word that the turn of row O463 laid at rev 326 goes back at rev 327 (his UNKNOWN undoes it, by the undo of my own pick) and that O943 closes at rev 327 by the lead's kp142. No mail to floor reader 5 (row O3788 holds F2 since 1:38 PM, said to the scaffold builder), none to the giants painter, none to the tools builder: nothing asked. Counters: next pick 2712; next lot CAE; next free row O3791; next letter copy m394.
+
+
 ## Dec 13, 1:27 PM MT: the store of rev 326 made (frozen 1:08 PM), its page not yet; rows O3779 to O3786 set aside; picks 2708 to 2710; lots BZG to BZX dealt; the lead's kp141 and kp142 held
 
 Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by me; my picks below are picks of the list, each with its reason.
