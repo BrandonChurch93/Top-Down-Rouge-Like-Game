@@ -8,6 +8,148 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 8:24 AM MT, ROW O1007: A BODY INSIDE A RING'S ZOOM BESIDE THE SAME BODY IN THE FIELD (A WORKING PICTURE, SHOWN, NOT APPROVED; NOTHING OF THE BUILT GAME TURNED)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+BEFORE THIS ROW, owed to this file: fd380aa27cf7dd6400f10f479697a5cdf7c165d0 (R142 and O1914, the entry below) was
+pushed by K1's line at 6:28:45 to 6:28:48 AM MT to agent/world-bodies-o1607 (bb1a00cc to fd380aa2, MEASURED by
+ls-remote before and after) and handed to the lead as bod249. THE LEAD'S RULING bod249a (6:31 AM): the NARROW way
+stands as the working pick (the wide way out by game-plan/LEAD-RULINGS.md l.415 and ENEMIES-bosses.md l.502); the rim
+is built after the contract builder's `hasteUntil` (O3597) and carries four floors, a failing test first for each:
+(a) told from the plain guard at every step of the breath, at 100 percent, in the four windows, on the palest and the
+darkest floor of land 1; (b) told from an elite's gold rim and a veteran's pale ring, side by side; (c) a rim on the
+body, of no more reach than the narrow way, nothing of it light lying on the floor; (d) never the danger colour. A NEW
+LOOK, working until Brandon has seen it. NOT BUILT, WAITS on the contract builder.
+
+THE ROW (work/OWED.md l.2964): "No still of a body inside a ring's zoom: none of the bodies' rides catches one";
+UNKNOWN there: how a body reads inside a ring's zoom. Taken under the lead's idle25 and rule 24; read by floor reader 2.
+
+WHAT THE BRANCH HOLDS NEW over fd380aa2:
+1. 4703fb447fcb386202a485904a9f4125b170ccb6, RED BY INTENT: tests/world/bodies/ring-zoom.test.ts (148 l, 7 clauses).
+   MEASURED alone, 6:51:48 to 6:51:52 AM: exit 1, 7 failed of 7 (no record stood).
+2. 1a07b38b06a671ca2cb82cf4935e39629e5509da, the lever: src/world/bodies/dev/dev.ts (rideToZoomBody, a looker of the
+   dev page, no part of the built game), src/world/bodies/dev/ring-zoom-still.mjs, assets-src/body-common/ring-zoom-proof.py.
+   MEASURED: the type check once, alone, 6:55:08 to 6:55:23 AM: exit 0, no line.
+3. e2d5b4ea00aff759b3a3c61145d34e1db6ccbf87, RED BY INTENT: an eighth clause, THE SAME FRAME. MEASURED alone,
+   7:18:24 to 7:18:29 AM: exit 1, 8 failed of 8.
+4. 45503a9d9fd91ae0b36f80a8ca16e478929dc68e, the lever's first cure: the looker takes a body in its walk, the field's
+   still asks the ring's own key; the maker stops where the two keys differ. Type check 7:19:50 to 7:20:05 AM: exit 0.
+5. 9979e8cd61c89d3e2f638e7dec3341bf3b287be8, RED BY INTENT: a ninth clause, THE BODY STANDS CLEAR AND THE WORLD ABOUT IT
+   IS THE GAME'S OWN. MEASURED alone, 7:36:23 to 7:36:27 AM: exit 1, 9 failed of 9.
+6. 49f0f859f5bf154d1acd4ee1aaec3e92e71c4fac, the second cure: the looker passes over a body under a weapon's or a
+   hazard's shape, one hit in the ride, and, in a ring, every body while entry marks stand; the stills script names
+   gameOn. Type check: FIRST 7:39:08 to 7:39:21 AM EXIT 1, one line (dev.ts 963, `b.drawnL`: MY OWN TEXT, sent unheld
+   against its type; a stop to K1 and floor reader 2); cured in that line; SECOND 7:41:42 to 7:41:57 AM: exit 0.
+7. b88373e77ec61fee5eee1c9f492d4269c218aafd, RED BY INTENT: the ninth clause asks one word more, `lately`. MEASURED
+   alone, 7:53:52 to 7:53:56 AM: exit 1, 9 failed of 9.
+8. c1907a56dd0263715c0b8ad2afbd250615077dbd, the third cure: the looker remembers, for its steady time, the shapes
+   and the places of the hits and kills. Type check 7:54:55 to 7:55:09 AM: exit 0.
+9. 070967b0ee20b245effadc9eac3e91e81a73cb45: assets-src/body-common/ring-zoom-faults.txt (7 l), what a fresh eye
+   would fault, written after the look at run D's stills and proof run 1's sheets; the maker carries it into each sheet.
+10. THE PARENT OF THIS ENTRY'S OWN COMMIT: assets-src/body-common/proof/ring-zoom.json (412 l, the last without a line end; b4dbb4eb01f8c0fb8c2f646c4049c3a7)
+   and the four sheets beside it: part 1 of 4, wide, 1290x2954, 1,664,370 bytes; part 2, iPad, 1586x3351, 2,191,407;
+   part 3, upright phone, 1554x3303, 2,107,238; part 4, sideways phone, 1554x3197, 2,071,331. With it the test is GREEN.
+11. This entry, lines added only.
+NOTHING OF THE BUILT GAME IS TURNED: the lever is a looker of the dev page; no rule, no painter, no setting.
+
+THE STILLS RUNS AND MY THREE STOPS (each run once, alone, on K1's bound; no record made of A, B or C):
+A. 7:00:35 to 7:11:22 AM, the wide window with the packer, exit 0, 647 s, lowest free read 3,899 MB. STOP 1: both
+   bodies caught in their arrival, at two different keys. Cure: commits 3 and 4.
+B. 7:22:06 to 7:26:02 AM on 45503a9d, four windows, exit 0, 236 s, lowest 3,845 MB. STOP 2: the sideways phone's
+   field body under the knight's weapon; every ring's helper at its entry mark by the palisade; the knight, his
+   weapon and the spark the scene's stand-ins (gameOn not named). Cure: commits 5 and 6.
+C. 7:43:22 to 7:45:53 AM on 49f0f859, four windows, exit 0, 151 s, lowest 3,830 MB. Seven stills clean to my eye
+   (STATED); STOP 3: the sideways phone's field body under a neighbour's hit (burst, drops, the fading fan), its
+   `clear` at none: the painters outlast the state. Seen by floor reader 2. Cure: commits 7 and 8.
+D. 7:57:54 to 8:00:35 AM on c1907a56, four windows, exit 0, 161 s, lowest 3,804 MB, memory disk 0, browsers left 0.
+   Every `clear` at none, `lately` too. The part: body-la1-boar-raider. Keys: wide move-1, iPad move-3, upright phone
+   move-3, sideways phone move-1, the same both sides. Ring ticks 18597 (upright phone 18598); field ticks 95, 93, 110,
+   224. Eight stills clean to my eye and opened pair by pair by floor reader 2, nothing against (8:03:29 AM).
+THE STILLS ARE OF A TREE ON THE MAIN OF DEC 11, 2026, 8:43 PM MT, e6621f0fdf6f2c4562263d43346b18fddb1ead77 (the sheets'
+"main e6621f0f", the maker's own name: sheet.py l.94 to l.102), NOT ON THE NINTH MAIN
+48c727d8190b75617725200e34f229c76987478a, which is not in this store. HOW A BODY READS IN A RING ON THE NINTH MAIN:
+NOT SHOWN. The record's tree line names 070967b0…; the stills rode on c1907a56…, whose src/ is byte for byte the same.
+
+WORKING PICKS (mine, read by floor reader 2 at 6:47 and 6:50 AM; none in work/PICKS.md, the lead's pr250):
+(a) THE RIDE: LA1.1, seed 20261202, the page's slow round kept alive, the helper it calls is the body stilled
+    (ring-zoom-still.mjs l.29 to l.36; ENEMIES-bosses.md l.627).
+(b) A still is taken only once the rules' zoom has stood a second (ring-zoom-still.mjs l.39 to l.43).
+(c) LIKE FOR LIKE: the ring first, then the same ride anew for a body of the same part before any fight
+    (ring-zoom-still.mjs l.93 to l.96).
+(d) The test types no zoom: it asks the record's ring zoom of the rules' own ringFit (src/sim/rider/index.ts l.292,
+    read only) and the window's cap by its name (ring-zoom.test.ts l.9 to l.11).
+(e) The sheet's cuts, a window a file (ring-zoom-proof.py l.45 to l.47).
+
+(f) THE SAME FRAME: the body in its walk, the field's still at the ring's own key (ring-zoom-still.mjs l.93 to l.98).
+(g) THE BODY STANDS CLEAR, under the game's own painters; the looker remembers shapes, hits and kills for its steady
+    time (`lately`). THE LOOKER'S GATES ARE NOT HELD BY A TEST OF THEIR OWN: the test holds what the record says of them.
+(h) The sheets keep the maker's name of the main (above). ALL WORKING PICKS; none changes the application.
+
+WHAT THE RECORD SAYS, held by the green test (MEASURED by the maker, the test's l.115 to l.117 and l.161):
+- the rules' zoom in the ring: 1 in the wide window, the iPad and the upright phone; 1.099386 in the sideways phone;
+  the field's still at 0.75 in all four. NO WINDOW STANDS AT THE CAP: the row's "every zoom from 1.00 to 1.25" is NOT
+  SHOWN; each window shows the one zoom the rules fit to this ring.
+- the body's drawn length, field then ring, in px: wide 58.67, 44.0; iPad 72.26, 54.19; upright phone 70.72, 53.04;
+  sideways phone 70.72, 48.25. The ring's share of the field's: 0.75, 0.75, 0.75, 0.6822. IN A RING THE BODY IS DRAWN
+  SMALLER THAN IN THE FIELD BEFORE IT, by a quarter in three windows and near a third in the sideways phone.
+
+MEASURED RIDES (each the file alone by /tmp/w/o1995/rides.sh, niced, the flag kept, K1's bound):
+- the maker: run 1 8:04:00 to 8:04:03 AM, exit 0 (its sheets replaced); run 2 on 070967b0, 8:12:59 to 8:13:02 AM,
+  exit 0: the four of run 1 out, four in, no other path, no tracked file moved.
+- GREEN: tests/world/bodies/ring-zoom.test.ts (185 l, b3b3ab409efeb15c9b567ed4a68c3a45) on 070967b0 with the record
+  and the sheets in the tree: 8:13:08 to 8:13:13 AM, exit 0, Test Files 1 passed (1), Tests 9 passed (9).
+- THE TWELVE CONTROLS, 8:19:12 to 8:21:09 AM: one word of a copy of the record turned (the ninth: two), the copy laid
+  over by cp, one ride, the record laid back and proven by its sum (b4dbb4eb…) after each. EACH RED, exit 1, AT THE
+  LINE LOOKED FOR AND NO OTHER: C1 a source's sum l.79; C2 `stood` l.96; C3 `part` to the elite's l.109; C4 the
+  field's `card` l.146; C5 the ring's `zoom` l.161 with l.98 (2 failed, 7 passed; the eleven others 1 failed, 8
+  passed); C6 a line of notShown l.171; C7 a sheet's name l.180; C8 the field's `key` alone l.128; C9 both keys to
+  arrival-1 l.127; C10 the game's painter of the rider l.137; C11 the field's `lately` l.138; C12 the ring's
+  `weaponShapes` l.139. Of C3: l.125 and l.126 STOOD (the elite's part.json stands and names the key).
+  THE FIRST MAKING OF THE COPIES STOPPED (8:15:43 AM, exit 6, its own gate): awk wrote an end of line the record
+  lacks, in the copies of C5, C9 and C12. No control had ridden; told K1 and floor reader 2; cured in scratch (awk
+  finds the line, sed turns it; every control gated on its count of lines), read by floor reader 2, made once more.
+
+WHAT A FRESH EYE WOULD FAULT (the seven lines of assets-src/body-common/ring-zoom-faults.txt, on every sheet; STATED,
+the eye's; no look is called finished by them, the lead's b5):
+1. BLURRY WHERE IT SHOULD BE SHARP: in the ring the body is smaller and its face, blade and shield's rim run softer;
+   in the wide window the head reads as one dark shape and the tusks are not told.
+2. ONE THING READS AS ANOTHER: on the ring's brown earth the body's leather and boots sit close to the ground's brown.
+3. ONE THING READS AS ANOTHER: in the wide window and on both phones the two bodies face opposite ways.
+4. THE FIELD'S CUT IS NOT THE BODY ALONE: the knight's pale fan lies across its top in the wide window and the iPad; in
+   the wide window a second body is cut by the left edge.
+5. THE RING'S BODY NEVER STANDS AT THE RING'S MIDDLE: it walks a short way inside the palisade.
+6. NOT A BODY'S, IN THE THIRD ROW: blue stones in ranks at the ring's upper right, the dev page's slow round's.
+7. THE ENLARGED ROW IS THE SHEET'S OWN: the still made larger, smooth; the body is judged in the row at its own size.
+THE APPROVED PICTURES: NOT CHECKED, their count not read.
+
+NOT SHOWN (the record's own six lines): the zooms between 1.00 and the cap; a lord's wider ring; the field at 1.00
+after a ring (kit/addenda/033); any other body, the elites, the bodies of other lands; motion; the HUD.
+NOT MEASURED: whether the looker's steady time outlasts the longest spark a painter lays.
+
+SLIPS, MINE, told at their hour: `python3 -B -` with an empty stdin at about 6:35 AM (nothing ran; told K1 and floor
+reader 2); `node --check` of two scratch files without K1's name first (told K1); a names mail said "clock read 6:51 AM"
+with the clock unread (it stood at 6:50:43; told floor reader 2).
+More of this row: `python3 -B -` with an empty stdin a second time (7:13 AM; told K1 and floor reader 2, 7:15:41 AM);
+`bash -n` of a scratch script unnamed (told K1, 7:32 AM); `b.drawnL` (above, 6.); the faults text
+laid and staged before floor reader 2 had read it (owned 8:06 AM; his one line against its l.3, cured before commit
+9); my first look of part 3 was at a reduced size only (looked again at full size); the awk copies' end of line not
+foreseen (above). ROW O3618, 8:19 AM: I answered the keeper YES BY PATH and "not begun by me" for one case more in
+tests/world/bodies/frozen.test.ts WITHOUT READING MY OWN RECORD: the case is bd31714f (O1914, the entry below), built.
+The elites builder's read of main's 495 lines found it before a line was laid; corrected by me at 8:21:40 AM; the
+keeper holds the row BUILT, NOT LANDED.
+
+NOT RUN: the whole npm test; any test file but tests/world/bodies/ring-zoom.test.ts; tests/ui/carry.test.ts and
+tests/ui/carried-blanks.test.ts; the build; the type check after c1907a56 (no .ts turned since); a stills run on the
+ninth main; a ride at the cap.
+STILL OPEN, not mine to start: the renewal of the 23 stored rides (the lead's GO); the rim (O3597 first); clip.ts l.561
+(pr293, after the scene builder's word). A FIND FOR A ROW OF ITS OWN: tests/world/bodies/haste-glow.test.ts l.52 types
+3 * 1024 * 1024 for a proof sheet's bytes while assets-src/body-common/sheet.py l.124 holds 3,000,000: the test's tooth
+is looser than the maker's.
+A SECOND FIND, the elites builder's (8:23 AM), a row of mine: in the O1914 case of tests/world/bodies/frozen.test.ts
+`hitsOf` sees only the '/flash-' pictures of the pulse's colour; a flash of another colour under off, or beside the
+tint under reduced, would pass unseen. Cure, tests alone: hold the whole count of '/flash-' pictures there. NOT BUILT.
+
 ## Dec 13, 2026, 6:23 AM MT, R142: THE WORKING SHEET OF THE RALLYING ROAR'S HASTE ON A GUARD, A SOFT GLOW TWO WAYS (NOTHING BUILT; SHOWN, NOT APPROVED); ROW O1914: ONE CASE MORE IN frozen.test.ts (BORN GREEN, THREE CONTROLS); THE PUSH OF bb1a00cc (lines added only in this commit)
 
 WHAT THE BRANCH HOLDS NEW, seven commits over bb1a00cc67bff3d170a4f86eda3f8e93d5c423b1 (handed as bod248; pushed
