@@ -69,6 +69,7 @@ import type { WallSolid } from './wall-solids';
 import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, lordFiguresOf, rowFiguresOf } from './row-figures';
 import { OUTRIDER_KIND, OUTRIDER_RIBBON, OUTRIDER_SNAP, forkOf, snapShare } from './outrider';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
+import { SEAM_LOOK, SeamRoots } from './seam-roots';
 import type { CutPiece } from './wall-clip';
 import { statusRowLook, statusRowStacks } from './status-row';
 import { lookFor } from '../../world/index';
@@ -1168,6 +1169,8 @@ export class SceneModel {
   private numbers = damageNumbersWord();
   private readonly loose = pickupSize();
   private readonly riderR = riderRadius();
+  /** The knight's places at a fight's seam from tick to tick (seam-roots.ts; WorldItem.roots). */
+  private readonly seamRoots = new SeamRoots(this.riderR);
   /** The knight's place as this picture draws it (list): a raised barrier's item says his footprint by it (solidItem). */
   private readonly drawnRider = { x: 0, y: 0 };
 
@@ -1391,6 +1394,7 @@ export class SceneModel {
     this.letBarsGo();
     this.barsCamOn = false;
     this.roarGust.reset();
+    this.seamRoots.reset();
     this.worn.clear();
     this.numbersLetGo = 0;
     this.bornNumbers.length = 0;
@@ -1788,6 +1792,7 @@ export class SceneModel {
     // the scene's own (Effect) is born by the same count.
     const flashTick = now + this.stoodBefore;
     this.roarGust.tell(state.boss, now);
+    this.seamRoots.tell(state.boss, state.rider.pos.x, state.rider.pos.y, now);
     // The rules' view of this tick and of the one before: a picture between two ticks lies between the two.
     const v = state.view;
     const before = this.viewNow;
@@ -3903,7 +3908,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
-    it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.path = undefined; it.by = undefined;
+    it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.path = undefined; it.roots = undefined; it.by = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -4371,7 +4376,7 @@ export class SceneModel {
     // shown and is no hazard"): with the trail, the first things listed over the floor.
     // PICK (the contract and the card name no place among the floor's own things): where the Fox's dust
     // lies, under every danger mark, as ground of the floor itself. To undo: move this one line.
-    if (fight) this.fightGrounds(fight);
+    if (fight) this.fightGrounds(fight, a < 1, now);
     // The Outriders' pennants, their gold ribbons to the Khan's standard, and a ribbon's snap (outrider.ts;
     // the keeper's row O3222; card LA4 l.157, l.160: harmless).
     // PICK (the knight's painter's words: "over the ground, UNDER every danger mark and under the bodies"; no
@@ -6139,19 +6144,22 @@ export class SceneModel {
    * NOT DONE: no cut at a map's wall or at the ring's fence (WorldItem.paintCut) is said on it: the seam is
    * locked "on clear floor" by its card (l.32), and no ground that reaches a wall is written yet.
    */
-  private fightGrounds(fight: BossFight): void {
+  private fightGrounds(fight: BossFight, between: boolean, now: number): void {
     const said = groundsOf(fight);
     if (said.length === 0) return;
     const any = lookFor('warning', '', '');
     for (const g of said) {
       const painter = lookFor('warning', g.kind, '');
       if (painter === null || painter === any) continue;
-      this.fightGround(g);
+      this.fightGround(g, between, now);
     }
   }
 
-  /** One ground of a fight as its item (fightGrounds). */
-  private fightGround(g: FightGround): void {
+  /**
+   * One ground of a fight as its item (fightGrounds). The seam's carries the roots under the horse
+   * (seam-roots.ts): `between`, the picture lies before the tick `now`.
+   */
+  private fightGround(g: FightGround, between: boolean, now: number): void {
     const s = g.shape;
     let it: DrawItem;
     switch (s.kind) {
@@ -6183,6 +6191,7 @@ export class SceneModel {
     it.state = g.state;
     it.stateSince = g.stateSince;
     it.value = g.side ?? 0;
+    if (g.kind === SEAM_LOOK) it.roots = this.seamRoots.rootsOf(g, this.drawnRider.x, this.drawnRider.y, between, now);
     if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
   }
 
