@@ -20,6 +20,25 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 - PICK 3: with the sparks' switch on one of its two old words (kinds.ts, SPARKS_LIE; nothing of the game sets them) the sparks and the death bursts stay under the shots too; the new case rides all three words.
 - WHAT A PLAYER SEES: a foe's missile is drawn over the line of the knight's blow, over the burst of a death and over a stone's bounce ring; the gold cue of an elite and the damage numbers stay over the missile. Not seen by me: no still.
 
+## O3163: A BARRIER TOLD LOWERED IS READ AS SPENT, THE SWITCH ON (the keeper's row; written Saturday Dec 12, 2026, 9:45 PM MT)
+
+- WHY NOW: the lords' rows say 'sunk' themselves at every end (src/sim/boss/lords/frame.ts l.548, SOLID_PROP_END, said at l.596; that half, 8436c025508bf90361d30c1a08856e8e9cc5a9ff, is under 02dfdff035c829feb1a1b9021385ca3a125d15e6). The working switch of the lead's sc71 (gone-barriers.ts l.68, LOWERED_IS_SPENT) held their sinking while they were told 'lowered'; it has nothing left to hold. The contract: src/contracts/world.ts l.371, "told 'lowered' it says 'spent'".
+- THE RED FIRST, then the cure, straight over 02dfdff0: 609809f7d1e38dff806ac0379184314d6160bd57 (tests/scenes/level/barrier-end-word.test.ts, 15 in, 12 out: one new case, the switch is on; the case of the word lowered expects spent and a row that lies flat).
+- THE CURE: src/scenes/level/gone-barriers.ts, 14 in, 20 out: the switch true, one line; the comments about it turned.
+- MEASURED (this seat, each file alone, niced, the module cache off): red, barrier-end-word.test.ts exit 1, 2 failed 6 passed of 8 (9:40:16 PM). Cured over 609809f7: 8 of 8 (9:44:17 PM). With the same two texts over 02dfdff0 before the red was committed: barrier-end.test.ts 4 of 4, barrier.test.ts 6 of 6, shattered-row.test.ts 4 of 4, skylord-blocks.test.ts 1 of 1 (9:41:40 PM to 9:42:53 PM). Types NARROW (the one test file and what it reaches, gone-barriers.ts among 1318 files): 0 errors red and cured; red control 2 errors at l.196.
+- THE USERS, read: of tests/scenes and src/scenes at 02dfdff0 the name LOWERED_IS_SPENT or the file gone-barriers is held by 7 files; each of the 4 tests among them was ridden. tests/world: NOT READ (118 files my clone does not hold).
+- NOT RUN: every other test file; the stored rides and the stored pictures (not laid on my seat); the whole type check; npm run build; the page. No still.
+- A STORED RIDE does not move (drawing alone). A STORED PICTURE: UNKNOWN, not measured; it can move where an owner takes a ROW off before its time and says no word.
+- WHO SAYS NO WORD TODAY (STATED, field.lower called with no word at 02dfdff0, so the field tells 'lowered'): src/sim/boss/bombardier-la5.ts l.217, breaker-la3.ts l.221, breaker-la7.ts l.108, breaker-la8.ts l.247 and l.362, marksman-la2.ts l.273, marksman-la4.ts l.296, runner.ts l.204, skylord.ts l.330 (a block not shattered) and l.351 (a held block, raised again in the same step); src/sim/enemies/elites/play.ts l.1692, enemies/ridges.ts l.280. Which of these are rows: UNKNOWN, not read.
+- PICK: an owner that takes a row off and says no word has it lie flat from this cure on (told 'lowered' is spent), where it sank before; the owner whose row should sink says 'sunk', as the lords do. Named to the lead. Undo: false at l.62 of gone-barriers.ts, one line, and the two turned cases of the test.
+- LEFT, another owner's: skylord.ts l.351 lowers a held block and raises it again; R181's word 'moved' would fit it. A line to the boss builder, nothing built by me.
+- WHAT A PLAYER SEES: at the lords nothing new (their rows are told 'sunk' and sink). A row of another owner that goes before its time with no word fades flat as a spent barrier does, where it sank into the ground before. Not seen by me: no still.
+
+## O1282: THE COST OF THE LINE'S PARTS, MEASURED ON FLOOR READER 3'S SEAT (written Saturday Dec 12, 2026, 9:45 PM MT)
+
+- MEASURED by floor reader 3 on K1's GO (02dfdff035c829feb1a1b9021385ca3a125d15e6, exit 0, 9:22:23 PM to 9:32:38 PM, 615 s; wide 1920x1080, a software card; from tick 10040, 600 steps, 570 timed), without the line / with it: draw calls most 190 / 190; a picture's median 469.263 / 470.173 ms, 95th 535.753 / 531.168, worst 584.018 / 672.888; parts most 1755 / 1805; errors 0. COST-wide.json, 179,246 B, md5 95a3fab610bcd4a28f0a66c74d58469f.
+- UNKNOWN: a real card; the script built its own site on that seat.
+
 ## O3480: A SHOT THAT CAN HURT LIES OVER THE KNIGHT'S WEAPONS' SHAPES (the lead's scene227 (i); written Saturday Dec 12, 2026, 9:32 PM MT)
 
 - THE RULING (Dec 12, 2026, 9:12 PM MT), a fault of mine: "a shot that can hurt the knight is listed after every weapon shape and is drawn over them"; my old pick (the shapes "over the bodies, the knight and the shots") goes out. Plan: game-plan/BALANCE-feel.md l.205.
