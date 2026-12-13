@@ -4,6 +4,51 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O2722, THE SHEET OF THE BUILT PIECE, AND THE LEAD'S g2s241a (2:06:56 PM Dec 13, 2026 MT, clock read)
+
+Over head 15481628bb6cdb942ed432bc73ac6185d7bb8532 (piece B, pushed, handed in as g2s240). Nothing of the game
+is turned by this entry: this file alone.
+
+- THE SHEET (the lead's g2s229a (8), g2s230a (9), g2s231a (9), g2s234a (6)), NO MOCK: every tag laid by the
+  head's binder on a carried file bound with a made view (which mounts are owned and new); bound stills off the
+  road, not the app's page. Scratch only, under /tmp/g2ag (texts read by floor reader 5 before each run): the
+  logic rode ALONE first with no browser (MEASURED twice, 1 passed each; both scratch files removed after).
+- TAKES COUNTED, MEASURED: ONE browser run on K1's line in floor reader 2's turn, 1:49:49 to 1:50:36 PM, 47 s,
+  node exit 0, its own clauses AS LOOKED FOR; EIGHT panes, one take a pane, none taken twice; no folder over
+  5,000,000 bytes, browsers alive 0 after, status 0 lines after. The sheet by PIL alone, 1:57:38 PM, exit 0:
+  1980 by 6606 px, 3,104,737 bytes, md5 8fbab5c4569ec08c5109fd2231a0edd0; sent as g2s241 (1:58:41 PM).
+- THE CELLS: 1 the worst file (computer, Text size 150, two new neighbours) with its tags four times; 2 the
+  phone on its side; 3 the iPad; 4 the second row (computer at 100); 5 computer at 150, one new beside the
+  ridden mount; 6 computer at 150, the first tile new, marked A MADE CASE; 7 computer at 150, the run of
+  eight; 8 beyond the ask, on floor reader 5's word: the phone on its side, a new mount first in its second row.
+- MEASURED by the run's clauses: tags in sight 2, 2, 2, 2, 1, 1, 8, 1 as looked for; a tag over a picture, a
+  name, a check mark or another tag: none in the eight; the binder's law stopped in none.
+- SEEN ON IT and said in words in its cell: the run of eight stands 37 out of its holder to the left (first
+  tile from page x 11) with the tiles narrowed to 82; the made tag of cell 6 hangs 15 out of its holder; in
+  cell 8 a tag 58 wide over a tile 55 wide hangs 3 out of its tile and stands 4 inside its holder.
+- THE LEAD'S g2s241a (2:05 PM), his words: (2) "PIECE B AS BUILT IS TAKEN AS A WORKING LOOK, not approved (the
+  look sample comes first)." (3) "THE RUN OF EIGHT IS THE LAW OF g2s234a (2) AS BUILT ... TAKEN." (4) "Q1 AND Q2
+  OF g2s240: YOUR PICKS STAND with floor reader 5s read (pr247 (1)): the guard with row O3735; the made case
+  shown and marked as made."
+- SEEN BESIDE THE PIECE: on the computer at Text size 100 the stall's name plate lies over the tip of the
+  knight's cape (src/ui/layouts/stable/stall_save_a_computer.json: mount art box 529,214,469,365 against the
+  plate 75,214,571,77). MEASURED by numstat main..head: the four stall_save_a files are main's own, unturned.
+  The lead's g2s241a (5): "a row of its own from the keeper, a fault of main and no part of piece B; a failing
+  test first, after piece B; its owner by the path."
+  The keeper (2:07 PM): row O3802. READ AFTER, with no ride (STATED by the file): the planning's composer lays
+  it so BY ITS OWN RULE on the computer: research/round7/compose/screens/stable.py, `stand` l.882 to l.898, its
+  own words "(the computer, P2C-85 (a))": "The mount's box then runs the stall's whole height, its left edge at
+  the plate's right end less a quarter of its width ...; the plate is drawn after it." The file under
+  src/ui/layouts/stable/ is the carried copy of what that composer laid, a made file, never turned by hand.
+- THE LEAD'S (6), read with no ride: pipeline/compose/layouts/stable/new_neighbours_not_approved_computer_t125.json
+  was WRITTEN BY THE COMPOSER as the other 26, no hand: MEASURED, the dry lay of the committed composer
+  (3a8a1916, into /tmp/g2af) wrote the same 27,993 bytes (cmp 0 against the file and against its twin under
+  src/ui/layouts, which `node src/ui/carry-screen.mjs stable` wrote); all 27 laid files equal both twins; the
+  head's numstat reads 1,459 in, 0 out for each twin. Why GitHub's list shows no lines for it: UNKNOWN.
+
+NOT DONE: floor reader 5's words (1), (2), (3) and (5) of 1:28:47 PM (the entry below) stand as they were; row
+O3735 (what ends a mount's NEW; the guard of the first tile's rim) after piece B; row O3786's sheet is next.
+
 ## O2722, PIECE B, AFTER THE LEAD'S g2s237a AND THE NEIGHBOURS' RIDES (1:13:19 PM Dec 13, 2026 MT, clock read)
 
 What changed in the head below since its stamp, before any commit. Sums: pipeline/compose/moments/stable.py
