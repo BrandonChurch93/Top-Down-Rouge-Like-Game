@@ -45,6 +45,8 @@ import { warchiefBody } from '../../../../src/world/bodies/big/warchief';
 import { foxBody } from '../../../../src/world/bodies/big/fox';
 import { quarrelmasterBody } from '../../../../src/world/bodies/big/quarrelmaster';
 import { STANDARD_PART } from '../../../../src/world/bodies/big/standard';
+import { CAPTAIN_PART } from '../../../../src/world/bodies/big/captain';
+import { HOUNDMASTER_PART } from '../../../../src/world/bodies/big/houndmaster';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { FLAG } from '../../../../src/world/index';
 import { GLASS } from '../../../../src/world/bodies/ice';
@@ -91,8 +93,8 @@ const ASKED = BODIES.map(([part, clips]) => {
   return { name: `${keys.look} ${keys.form}`, look: keys.look, form: keys.form, clips, holds: holdsOf(clips), paint: line?.painter(book) };
 });
 type Asked = (typeof ASKED)[number];
-/** The parts of LINES not asked here, by look and form: the standard, and every line an elite's painter lays. */
-const STANDARD = [STANDARD_PART].map((p) => partKeys(p)).map((k) => `${k.look} ${k.form}`);
+/** The lines of LINES not asked here, by the look and form of their parts: the standard, and the lines an elite's painter lays (the head of this file, NOT IN IT). */
+const LEFT_OUT = [STANDARD_PART, CAPTAIN_PART, HOUNDMASTER_PART].map((p) => partKeys(p)).map((k) => `${k.look} ${k.form}`);
 
 /** The tick of the blow, far from 0, and the shares of a tick a picture may be drawn at. The test's own. */
 const DIED = 7000;
@@ -124,10 +126,8 @@ const told = (moved: readonly string[]): { n: number; first: readonly string[] }
 describe('a giant or a boss felled inside a Freeze, by the game\'s own painters', () => {
   it('asks every line of LINES that a big body\'s painter lays, each with a freeze at its death and a recovery to be felled in', () => {
     expect(ASKED.filter((b) => !b.paint).map((b) => b.name)).toEqual([]);
-    const others = LINES.map((l) => `${l.look} ${l.form}`).filter((n) => !ASKED.some((b) => b.name === n));
-    expect(others).toEqual(expect.arrayContaining(STANDARD));
-    // what is left beside the standard is the named elites', and no more than the two
-    expect(others.length - STANDARD.length).toBe(2);
+    // what is left of LINES is the lines named above, each by its part, and no line more (as ./freeze-still.test.ts asks it of its own)
+    expect(LINES.map((l) => `${l.look} ${l.form}`).filter((n) => !ASKED.some((b) => b.name === n)).sort()).toEqual([...LEFT_OUT].sort());
     for (const b of ASKED) {
       expect(b.clips.times.deathHitstop, b.name).toBeGreaterThan(1);
       expect(b.holds.filter((h) => h.state === 'recovery').length, b.name).toBeGreaterThan(0);
