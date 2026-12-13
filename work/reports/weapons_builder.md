@@ -1,3 +1,29 @@
+## ROW O3573, ONE COMMIT ON TOP: THE CONTROL OF CHANGE 158 (G11) DID NOT COUNT, AND IS CURED (floor reader 9's reading of 03:28:03)
+
+Written at 03:31:46 MT, Dec 13, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No stored ride moves (STATED: one line of a test). Free disk at the writing: 1962 MB. Every result below is MEASURED on my seat unless it is marked STATED or UNKNOWN.
+
+- WHAT WAS WRONG IN THE BLOCK BELOW: it says of change 158 "1 red of 96" and counts it among 24 that turn one test red. The test was red, but by a throw of the changed code (mutation.ts l.459 under the change) at the test's line that ran the watch, before any expect. By the lead's bb120 (3) a control counts only where it comes red at the expect aimed at: that one did not count. The other 23 came red at an expect of the guard's outcome, none at a premise: 17 at the guard's last expect, 1 at its one expect, 5 at an outcome expect that is not the last (39 at l.324, 49 at l.372, 87 at l.547, 129 at l.656, 142 at l.876, lines of the file at fa45fafe). Read from the logs, each by the line the log names.
+- THE COMMIT, over dbe4677cd9db339f6bb7fcd4cc808041effff060: b22f9e861b9a9b22b79b80df8c5dfcc69fe4ae5e (write-tree read before it 66962c920bf3426383a332d37ffb9d94f5aa372d, equal to its tree), one path: tests/sim/weapons/mutation_clauses.test.ts, 3 in, 1 out: the watch of the G11 guard rides inside an expect that it does not throw. Nothing weakened: every expect that stood stands.
+- FAILING FIRST BY THE CONTROL, again: change 158 laid, the file alone, niced, --fsModuleCache=false, laid back, cmp equal: 03:28:59 to 03:29:02, exit 1, 1 red of 103, an AssertionError at that expect (l.888). AS IT STANDS at 0.75: 03:28:56 to 03:28:59, exit 0, 103 of 103. The type check alone before the commit: exit 0 (ended 03:29:22, lowest free 1962 MB).
+- AT 1.00, by /tmp/reads/hr/g/view7.sh (md5 97958ceaacbf4f2619af3bbb7c5d72cf) on the data builder's YES BY PATH, his sixth (3:30:53 AM), and floor reader 9's GO (03:31:14 AM): 3:31:20 to 3:31:24, exit 0, 103 of 103; src/data/settings.json 991104364bf4b115748944837ef6e7de83fc4f0c before and after, status 0 lines.
+- WHICH EXPECT EACH CONTROL CAME RED AT ("then" the line the log names, of the file as it stood at that ride; "now" the same expect at fa45fafe; LAST = the guard's last expect, OUTCOME = an expect of the clause's outcome that is not the last):
+  - 28, 29, 30, 32, 33 (G1): then l.687, now l.769, LAST; the six premises before it held. 28 again at 03:18:18: the same expect.
+  - 39 (G2): l.324 then and now, OUTCOME (the line's ledger; the build's follows at l.325).
+  - 49 (G3): l.372 then and now, OUTCOME (the hits carry no smite; l.375 follows).
+  - 53, 54 (G4): then l.1114, now l.1258, LAST; the expect on P inside the loop (l.1249) held.
+  - 87 (G5): then l.532, now l.547, OUTCOME (l.548 follows).
+  - 106 (G6): l.442 then and now, LAST.
+  - 129 (G8): l.656 then and now, OUTCOME, inside the loop; the expect on P (l.653) held.
+  - 136 (G9): l.863 then and now, LAST.
+  - 142 (G10): l.876 then and now, OUTCOME (no spark sooner; the last, l.878, follows).
+  - 158 (G11): NOT AT AN EXPECT, then l.886, a throw: not counted; cured in b22f9e86; ridden again red at l.888, the new expect.
+  - 185 (G12): l.1089 then and now, LAST.
+  - 201, 202, 203 (G13): l.1379 then and now, LAST; the two premises and the expect on f held.
+  - 211 (G14): l.1178, LAST. 214 (G15): l.1190, LAST. 216 (G15, its second test): l.1197, its one expect.
+  - 234 (G16): l.1536, LAST. 245 (G17): l.1613, LAST, at the last stage.
+- THE COUNT NOW: 24 changes turn one test red at an expect aimed at; 28 control rides in all (158 twice, 28 twice, 88 and 186 green).
+- NOT RUN: npm test, npm run build, the stored rides, any other test file.
+
 ## ROW O3573 (the keeper's pick 2460): SIXTEEN GUARD ROWS OVER src/sim/weapons/mutation.ts, TESTS ALONE; THREE CHANGES OF MY SHEET CLASSED ANEW AS NO EFFECT
 
 Written at 03:25:25 MT, Dec 13, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No stored ride moves (STATED: tests alone; no line of src/ turned). Free disk at the writing: 1963 MB (the megabyte of 1,000,000 bytes). Every result below is MEASURED on my seat unless it is marked STATED or UNKNOWN.
