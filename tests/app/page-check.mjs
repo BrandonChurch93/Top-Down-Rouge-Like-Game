@@ -2215,6 +2215,7 @@ try {
         const faces = inputs.filter((i) => i.type === 'face');
         return {
           tick: s.clock.tick, told: s.rider.faceTold ?? null, faces: faces.length, last: faces.at(-1) ?? null, steers: inputs.filter((i) => i.type === 'steer').length, steer: { ...s.rider.steer },
+          lastSteer: inputs.filter((i) => i.type === 'steer').at(-1) ?? null, screen: g.screen(),
           at: { x: r.left + ((s.rider.pos.x + ahead - (s.view.x - s.view.w / 2)) / s.view.w) * r.width, y: r.top + ((s.rider.pos.y - (s.view.y - s.view.h / 2)) / s.view.h) * r.height },
           reach: g.core.data.number('mouse_steer_full_L'), dead: g.core.data.number('gamepad_deadzone'), wait: g.core.data.stepHz,
         };
@@ -2267,11 +2268,20 @@ try {
         // On its way back it crosses him from the left, where it was: more than one telling may be logged.
         say(back.told === 1 && back.last?.side === 1 && back.faces > gone.faces, `${tag}: the pointer back in the window tells again: ${JSON.stringify(back)}`);
         // The keys steer while the pointer aims (BALANCE-feel.md l.282): he is steered to the left, the told side stays the pointer's.
+        // WHAT THE LINE BELOW SAYS OF ITSELF (the lead's sa140 (2) of Dec 12, 2026: this line fell once in three whole
+        // runs with a steer of 0,0 and its log could not say whether the script lost the key or the game did): the
+        // keys the page itself heard go down (a listener of this check's own), the screen and the tick before the key
+        // and at the reading, whether the steps waited for were counted (a hand that opens stops the clock, and the
+        // wait then ends by its time, uncounted), the steer inputs the game logged and the last of them, and whether
+        // the page held the focus. No clause is added and none changed: the line passes and fails as before.
+        await run(() => { window.__keysDown = []; window.addEventListener('keydown', (e) => { window.__keysDown.push(e.code); }, true); });
+        const before = await ride();
         await page.keyboard.down('a');
-        await stepped(r.wait);
+        const counted = await stepped(r.wait);
         const keyed = await ride();
+        const heard = await run(() => ({ keys: window.__keysDown, focus: document.hasFocus() }));
         await page.keyboard.up('a');
-        say(keyed.steer.x < 0 && keyed.told === 1 && keyed.faces === back.faces, `${tag}: a key steers him left while the pointer, to his right, still tells 1: ${JSON.stringify({ steer: keyed.steer, told: keyed.told, faces: keyed.faces })}`);
+        say(keyed.steer.x < 0 && keyed.told === 1 && keyed.faces === back.faces, `${tag}: a key steers him left while the pointer, to his right, still tells 1: ${JSON.stringify({ steer: keyed.steer, told: keyed.told, faces: keyed.faces, before: { tick: before.tick, screen: before.screen, steers: before.steers }, at: { tick: keyed.tick, screen: keyed.screen, steers: keyed.steers, lastSteer: keyed.lastSteer }, counted, heard })}`);
       } else {
         const HALF = 2;
         const inside = await tell('the right stick inside the dead zone', () => aim(r.dead / HALF, 0));
