@@ -5592,6 +5592,30 @@ export class SceneModel {
     // over. To undo: move this one loop.
     for (const fx of this.effects) if (fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && !isDeadFuse(fx) && !isStrayCoin(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
 
+    // THE NUMBERS, over the scene's other marks and UNDER THE SHOTS (the lead's ruling of Dec 12, 2026,
+    // 10:37 PM MT, scene231: "the damage numbers are of the field and lie UNDER a foes missile, since a
+    // number over a shot hides a thing that can hurt; the gold cue of an elite stays over it"; the plan's
+    // line he reads it from: game-plan/BALANCE-feel.md l.205, "The missile, its lines and its tail are drawn
+    // above every body and every weapon effect, under the HUD only"). Until that ruling they were listed
+    // last, on top of all.
+    // None under a screen that halts the field (numbersCut), in a state the scene was not ticked with too.
+    // (A screen of the app's own needs no word here: its door drops the numbers at the call, setFieldHalted.)
+    // PICK (the ruling orders the numbers against a foe's missile and the gold cue alone): right before the
+    // shots' own comment and call, after the loop of the other marks. So they lie now UNDER the gold cues
+    // too (a shot lies under a gold cue), and under the keg in the air (a foe's missile itself), the leg of
+    // the Runner's knives and the Hart's arrow, which are listed after the shots. To undo: move this block
+    // back to right before `this.thinUnder(cam)`.
+    const cutNumbers = numbersCut(state);
+    for (const fx of this.effects) {
+      if (fx.kind !== 'number' || cutNumbers) continue;
+      const it = this.effect(fx, flashNow, a, rx, ry);
+      if (!it) continue;
+      // Where the stack laid it at its birth (stackNumbers), before the strip's push.
+      it.x += fx.ox;
+      it.y += fx.oy;
+      this.keepUnder(state, it, cam, fx);
+    }
+
     // THE SHOTS, over the rider, over every weapon's shape and over the marks' edges (the lead's ruling of
     // Dec 12, 2026, 9:12 PM MT, scene227 (i), a fault: "a shot that can hurt the knight is listed after every
     // weapon shape and is drawn over them"; game-plan/BALANCE-feel.md l.205: the missile is "drawn above every
@@ -5599,8 +5623,9 @@ export class SceneModel {
     // listed right after the bodies' striking parts, under the shapes.
     // PICK (the ruling names the shapes alone): after the edges too, which stay "right after the last
     // weapon's shape" (above; mark-edges.test.ts), so that a mark's two lines never cross a shot; under the
-    // gold cues and the numbers as before; over the traces, the sparks, the bursts and the rings that are no
-    // gold cue (the loop above). To undo: move this one call.
+    // gold cues as before; over the traces, the sparks, the bursts and the rings that are no gold cue (the
+    // loop above) and, by the ruling of 10:37 PM MT, over the numbers (the block above). To undo: move this
+    // one call.
     this.shots(state, now, a);
 
     // The gold cue of each elite going off that this picture shows (kit/REQUESTS.md R36): an item of its own
@@ -5784,20 +5809,7 @@ export class SceneModel {
       if (this.reduceMotion) it.flags = FLAG.reduceMotion;
     }
 
-    // The numbers last, on top of all (the scene's other marks are listed under the shots, above).
-    // None under a screen that halts the field (numbersCut), in a state the scene was not ticked with too.
-    // (A screen of the app's own needs no word here: its door drops the numbers at the call, setFieldHalted.)
-    const cutNumbers = numbersCut(state);
     this.thinUnder(cam);
-    for (const fx of this.effects) {
-      if (fx.kind !== 'number' || cutNumbers) continue;
-      const it = this.effect(fx, flashNow, a, rx, ry);
-      if (!it) continue;
-      // Where the stack laid it at its birth (stackNumbers), before the strip's push.
-      it.x += fx.ox;
-      it.y += fx.oy;
-      this.keepUnder(state, it, cam, fx);
-    }
 
     return this.out;
   }

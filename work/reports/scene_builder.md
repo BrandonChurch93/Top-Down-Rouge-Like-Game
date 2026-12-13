@@ -5,6 +5,19 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O3517: THE DAMAGE NUMBERS LIE UNDER A FOE'S MISSILE (the lead's scene231 and kp124; the keeper's row O3517; written Sunday Dec 13, 2026, 12:31 AM MT by the machine's clock)
+
+- THE RULING (the lead's scene231, Dec 12, 2026, 10:37 PM MT): "the damage numbers are of the field and lie UNDER a foes missile, since a number over a shot hides a thing that can hurt; the gold cue of an elite stays over it, as an edge marker of the HUD." The plan's line it is read from: game-plan/BALANCE-feel.md l.205. It turns half (i) of the ruling of 9:57 PM in the entry of O3480 (ii) below, where the numbers stayed over the shots.
+- THE FAULT, mine: the numbers were listed last, on top of all, so a number over a foe's shot hid a thing that can hurt.
+- THE RED FIRST: 4fefc0af1663526f1bc5afad1bb140fc0072a33f, five test files of tests/scenes/level turned, no line of the scene moved: shot-over-shapes (1 failed 2 passed), model (1 failed 20 passed), kegs-lob-set (1 failed 3 passed); coming (11 passed) and going (12 passed), where the turned line does not fire (no number is listed in those cases).
+- THE CURE: src/scenes/level/model.ts alone, 27 in 15 out: the numbers' block is moved from the end of the list to right before the shots' call. Nothing else of the list moves.
+- PICK (the ruling orders the numbers against a foe's missile and the gold cue alone): the numbers lie now under everything listed from the shots on: the shots, the two gold cues of an elite (going, coming), the keg in the air (a foe's missile itself), the leg of the Runner's knives and the Hart's arrow. Marked PICK in the code at the block. Undo: move the block back to right before `this.thinUnder(cam)`.
+- MEASURED on this seat, the cure laid over 5cc8a35694e91b36efd3e57cdbc33bc3a16be514 (the record alone over the RED), each file alone, niced, the first ended 12:20:57 AM, the last 12:29:05 AM, lowest free 1933 MB: the 19 test files of tests/scenes/level that name the numbers: 19 exit 0, 173 tests passed in all, 0 failed. Among them the five of the RED: shot-over-shapes 3, model 21, kegs-lob-set 4, coming 11, going 12.
+- TYPES NARROW (/tmp/o3517/ty/types6.sh, md5 0b2b73eab4ef5477dbdea65c071b8c1c, read by floor reader 2 before its ride; the 39 test files of the one head and of this row with the cure laid; 12:32:17 AM to 12:32:25 AM): faults 1, in the red control 1, elsewhere 0; files read 1670, of the tree 747, under tests/ 59. It is NARROW: no whole type check on this seat.
+- NOT RUN: every other test file; the whole type check; a build; the page; no still. tests/scenes/level/body-box.test.ts stays NOT RUN FOR THE TREE.
+- MANIFEST: not touched. public/assets, replays: 0 paths. A STORED RIDE does not move (drawing alone). A STORED PICTURE: UNKNOWN on this seat; a picture with a number over or near a foe's shot, a gold cue, a keg in the air, the Runner's knives or the Hart's arrow may move, and is measured where the picture tests ride.
+- WHAT A PLAYER SEES: a damage number no longer covers a foe's shot, bolt or keg in flight: where the two cross, the missile is drawn over the number. The gold cue of an elite at the screen's edge is drawn over a number too. Over bodies, marks and the knight's own weapons the numbers read as before.
+
 ## O665: THE THIRD STRIKE IS NAMED, the commit de838905 and its two lines (the lead's scene234 (1); written Sunday Dec 13, 2026, 12:19 AM MT by the machine's clock)
 
 - THE HOLD (the lead's scene234, Dec 12, 11:35 PM MT): the clause turned by 091dbf889eb9183779f0a41be1ae27427c3c6433 (tests/scenes/level/helper-tell-warned.test.ts l.169) is not called finished before the commit of main that took the third strike of an event's body is named with its line.
