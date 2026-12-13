@@ -284,8 +284,10 @@ const PAGE_NOT_LAID: readonly (readonly [string | undefined, string])[] = [[PHON
 /**
  * ON THE PAGE THE ROOM'S FORM STANDS, by window and screen (row O3467): the view under the trouble is another
  * form of the forge than the calm one (the single purchases stand in the list, so they come before Refund and
- * Buy among the controls), and its controls are asked to be those of the calm view each as live, in any order.
- * Everywhere else the order is asked too, as before.
+ * Buy among the controls; game-plan/GAME-PLAN-settings.md l.314: the list, then the action bar), and its controls
+ * are asked to be those of the calm view each as live, the rows of the list in the calm view's order among
+ * themselves and the controls outside it likewise. That the rows stand together before the bar is
+ * tests/ui/binders/upgrades-room.test.ts, clause 7. Everywhere else the one order is asked, as before.
  */
 const PAGE_ROOMED: readonly (readonly [string | undefined, string])[] = [[WIDE, OPENS.upgrades]];
 
@@ -327,8 +329,12 @@ describe('the Store and the Upgrades under the save\'s banner, on the page', () 
       expect(laid).toBe(stands ? 1 : 0);
       expect(offered.map((c) => c.id)).toEqual(stands ? [...offers] : []);
       const own = now.controls.filter((c) => !offers.includes(c.id));
-      const inOrder = (list: string[]): string[] => (PAGE_ROOMED.some(([w, id]) => w === window && id === screen.id) ? [...list].sort() : list);
-      expect(inOrder(own.map((c) => `${c.id} ${c.enabled}`))).toEqual(inOrder(was.controls.map((c) => `${c.id} ${c.enabled}`)));
+      const rowed = new Set(own.filter((c) => c.list !== undefined).map((c) => c.id));
+      const halves: (boolean | null)[] = PAGE_ROOMED.some(([w, id]) => w === window && id === screen.id) ? [true, false] : [null];
+      for (const inList of halves) {
+        const told = (list: typeof own): string[] => list.filter((c) => inList === null || rowed.has(c.id) === inList).map((c) => `${c.id} ${c.enabled}`);
+        expect(told(own)).toEqual(told(was.controls));
+      }
       expect(own.filter((c) => c.enabled && !c.unseen && offered.some((o) => o.hit.x < c.hit.x + c.hit.width && c.hit.x < o.hit.x + o.hit.width && o.hit.y < c.hit.y + c.hit.height && c.hit.y < o.hit.y + o.hit.height)).map((c) => c.id)).toEqual([]);
     }, RIDES_LOOP_MS);
   }

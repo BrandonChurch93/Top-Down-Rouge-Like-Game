@@ -20,7 +20,14 @@
 //      off the view, are those of the view with no trouble;
 //   5  THE CONTROLS: every control live with no trouble is live; the banner's offers are live; no offer lies on
 //      a control in sight;
-//   6  THE LAW AFTER IT leaves the view as it is and gives the storage's banner its changed state in it.
+//   6  THE LAW AFTER IT leaves the view as it is and gives the storage's banner its changed state in it;
+//   7  THE ORDER (game-plan/GAME-PLAN-settings.md l.314: "Focus order: top-to-bottom, left-to-right matching
+//      visual layout ... into the content list or grid, then into the primary action bar (Buy/Equip/Confirm)"):
+//      the rows of the list stand in the order they have with no trouble among themselves, and so do the
+//      controls outside it; a list stands; and no control but the header's own stands before a row of the list.
+//      The form holds in its list what the calm view of the first Text size holds under its panel (the single
+//      purchases), so the order of the whole is NOT the calm view's there: tests/app/banner-laid.test.ts asks
+//      the two orders apart for such a view and leaves this clause the rest.
 // ON THE PAGE, in every window: a profile whose storage refuses opens the Upgrades from Main: the banner stands
 // with its offers live, every control of the view is as with no trouble, and no offer lies on one in sight.
 // No word and no number of the game is typed here: the files' own names of their pieces and moments.
@@ -135,6 +142,19 @@ function judge(file: LayoutFile, trouble: Banner, form: LayoutFile, calm: Layout
   if (lawful === null || JSON.stringify(lawful.elements) !== JSON.stringify(now)) fault(6, 'the banner\'s law does not leave the view as it is');
   const changed = underSaveBanner({ ...file, elements: now }, trouble, () => form, true);
   if (trouble === STORAGE && (changed === null || !said(changed.elements).includes(CHANGED_SAYS))) fault(6, 'the storage\'s banner takes no changed state');
+
+  // 7  The order.
+  const own = pressedNow.filter((c) => !offers.includes(c.id));
+  const rowed = new Set(own.filter((c) => c.list !== undefined).map((c) => c.id));
+  const told = (list: readonly { id: string }[]): string => list.map((c) => c.id).join(' ');
+  for (const inList of [true, false]) {
+    const [stands, stood] = [own.filter((c) => rowed.has(c.id) === inList), pressedCalm.filter((c) => rowed.has(c.id) === inList)];
+    if (told(stands) !== told(stood)) fault(7, `${inList ? 'the rows of the list' : 'the controls outside the list'} stand "${told(stands)}", with no trouble "${told(stood)}"`);
+  }
+  if (rowed.size === 0) fault(7, 'no control of the view stands in a list');
+  const last = own.map((c) => rowed.has(c.id)).lastIndexOf(true);
+  const early = own.filter((c, at) => !rowed.has(c.id) && !c.aside && at < last);
+  if (early.length > 0) fault(7, `the control ${early[0]!.id} stands before a row of the list`);
   return out;
 }
 
@@ -275,6 +295,42 @@ describe('the Upgrades under the save\'s banner where no list stands (row O3467)
       for (const el of every(view)) if (el.name === first.name) el.hidden = true;
       expect(clauses(judge(file, STORAGE, form, calm, view))).toContain(5);
     }, G2_READS_FILES_MS);
+
+    /** The way down to the first piece that `is`: at each depth the pieces that stand together and which of them holds it. */
+    const wayTo = (els: LayoutElement[], is: (el: LayoutElement) => boolean): { among: LayoutElement[]; at: number }[] | null => {
+      for (const [at, el] of els.entries()) {
+        if (is(el)) return [{ among: els, at }];
+        const deeper = wayTo(el.children ?? [], is);
+        if (deeper !== null) return [{ among: els, at }, ...deeper];
+      }
+      return null;
+    };
+
+    it('7: the view with two rows of its list changed about', () => {
+      const { file, form, calm, now } = made();
+      const view = now();
+      const rows = new Set(composedOf(file, view).controls.filter((c) => c.list !== undefined).map((c) => c.name));
+      const list = every(view).find((el) => el.name === LIST)!;
+      const kids = list.children!;
+      const [one, two] = kids.flatMap((kid, at) => (every([kid]).some((el) => rows.has(el.name)) ? [at] : []));
+      [kids[one!], kids[two!]] = [kids[two!]!, kids[one!]!];
+      const found = judge(file, STORAGE, form, calm, view);
+      expect(found.filter((f) => f.clause === 7).length).toBeGreaterThan(0);
+    }, G2_READS_FILES_MS);
+
+    it('7: the view whose action bar is laid before its list', () => {
+      const { file, form, calm, now } = made();
+      const view = now();
+      const offers = OFFERS[STORAGE];
+      const bar = composedOf(file, view).controls.find((c) => c.list === undefined && !c.aside && !offers.includes(c.id))!;
+      const [toList, toBar] = [wayTo(view, (el) => el.name === LIST)!, wayTo(view, (el) => el.name === bar.name)!];
+      const depth = toList.findIndex((step, at) => step.at !== toBar[at]!.at);
+      const { among } = toList[depth]!;
+      const [branch] = among.splice(toBar[depth]!.at, [bar].length);
+      among.splice(toList[depth]!.at, 0, branch!);
+      const found = judge(file, STORAGE, form, calm, view);
+      expect(found.filter((f) => f.clause === 7 && f.what.includes(bar.id)).length).toBeGreaterThan(0);
+    }, G2_READS_FILES_MS);
   });
 });
 
@@ -323,7 +379,16 @@ describe('the Upgrades under the save\'s banner, on the page, in every window', 
       expect(banners.length).toBe([STORAGE].length);
       expect(offered.map((c) => c.id)).toEqual([...offers]);
       const own = now.controls.filter((c) => !offers.includes(c.id));
-      expect(own.map((c) => `${c.id} ${c.enabled}`).sort()).toEqual(was.controls.map((c) => `${c.id} ${c.enabled}`).sort());
+      // The order: the one order of the calm view, but where the view under the trouble holds in its list a control
+      // that stood in none (the room's form): there the rows of the list among themselves and the controls
+      // outside it among themselves (clause 7 asks of the form that the rows stand together before the bar).
+      const rowed = new Set(own.filter((c) => c.list !== undefined).map((c) => c.id));
+      const halves: (boolean | null)[] = was.controls.some((c) => (c.list !== undefined) !== rowed.has(c.id)) ? [true, false] : [null];
+      for (const inList of halves) {
+        const told = (list: typeof own): string[] => list.filter((c) => inList === null || rowed.has(c.id) === inList).map((c) => `${c.id} ${c.enabled}`);
+        expect(told(own)).toEqual(told(was.controls));
+      }
+      console.log(`the page, ${window}, the Upgrades: the order asked ${halves.length === [null].length ? 'whole' : 'of the list and of the rest apart'}`);
       expect(own.filter((c) => c.enabled && !c.unseen && offered.some((o) => laps(o.hit, c.hit))).map((c) => c.id)).toEqual([]);
     }, RIDES_LOOP_MS);
   }
