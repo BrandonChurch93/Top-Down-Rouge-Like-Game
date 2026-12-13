@@ -4,6 +4,45 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3735'S MADE CONTROL, AND FLOOR READER 5'S FOUR WORDS OF 1:28:47 PM AS GUARDS (3:38:45 PM Dec 13, 2026 MT, clock read)
+
+Over head 7385eaa6ec33d986c64a301b2964df6250dccaea. The stamp is the clock at the entry's start. One test file
+turned, tests/ui/binders/stable-tag.test.ts (+28 -1), and this file; nothing of src/.
+
+- THE LEAD'S g2s245a (3:26 PM, STATED by the mail): the head of row O3735 is taken for a round after the tenth;
+  PICK O3735-1 stands; the page's half is the apps builder's (the keeper's row O3820) and row O3735 stays open
+  on it; the Store's like half is row O3821, its binder's half mine, behind this entry.
+- THE MADE CONTROL OWED FOR THE RIM TEST (floor reader 5, 3:25:13 PM; K1's yes on the second text). My own
+  src/ui/binders/g2/stable-tag.ts turned in the tree alone so that every NEW tag is laid at the page's left rim
+  on the files as they are; never staged; laid back by its sum, git status 0 lines after. MEASURED, the rim test
+  once alone: 1 file failed; 3 failed, 1 passed: clause 1 green; clause 2 red at l.84 and clause 3 red at l.107,
+  both "expected 0 to be greater than or equal to 10.999999"; clause 4 red at l.131, "expected 11 to be less
+  than 0.000001" (not looked for either way, said beforehand). All at expects. So rim clauses 2 and 3 are SHOWN
+  TO BITE at their first expect. NOT SHOWN: their later expects, and the fixture clause.
+- MY SLIPS: (1) the control's FIRST text left two names of the turned line unread and the type check stopped it
+  (exit 1, TS6133): no ride, the file laid back, the stop told to floor reader 5 and the lead (g2s246); the
+  second text went by K1's yes. (2) I wrote the size of a scratch folder to K1 as "150 kB or so" unmeasured; it
+  measured 167,154 B.
+- THE FOUR WORDS (the entry of piece B below names them), each made a GUARD or a wider loop in the test; no
+  line of the binder or the composer is turned, for no file the game shows meets any of them:
+  - (1) binder and composer part in what the page's rim gives only where a row begins nearer the page's rim
+    than the least gap: a guard that no tile of a file the game shows begins nearer.
+  - (2) the binder reads the clearance from the composed file of two new neighbours of its window, the composer
+    the least where nothing is given: a guard that no composed file of two stands under that least, reckoned
+    in the test as the composer reckons it.
+  - (3) the floors' clause was silent where a file laid a tile under its floor: a guard that no file the game
+    shows lays one.
+  - (5) the clause "with the first tile new too" tried the runs from the first tile on: it now tries EVERY set
+    that holds the first tile.
+- MEASURED, the test file alone each time, tsc exit 0 before each: after (5): 13 passed; after (3): 13 passed;
+  after (1): 13 passed; after (2): 13 passed (the file as committed). No stop was added by (5): the one made
+  case past the law is still every tile new in one window.
+- A CONTROL OF (2), MEASURED: with its expect turned to an equality in the tree alone, 13 passed: the least
+  over the composed files of two IS the least where nothing is given, as the test reckons it; so a composed
+  file of two under it would be red. The file was laid back by its sum before the commit.
+- NOT SHOWN TO BITE: the guards of (1) and (3) and the wider loop of (5): no control was made for them.
+- NOT RUN: whole npm test, build, page check (K1's).
+
 ## ROW O3735: WHAT ENDS A MOUNT'S NEW, AND THE GUARD OF THE FIRST TILE'S RIM (3:13:45 PM Dec 13, 2026 MT, clock read)
 
 Over head 91b09db8411f74072fb8995a143db52b61f6ad5e. The stamp is the clock at the entry's start. The lead's

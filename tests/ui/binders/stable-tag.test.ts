@@ -221,6 +221,19 @@ describe('the NEW tag over a mount\'s tile (row O2722, piece B)', () => {
     // The least clearance, as the composed files of two new neighbours hold it (g2s234a (1): "the one the laid file gives").
     const least = Math.min(...ALL.filter((c) => c.moment === NEW_MOUNT.pair).flatMap((c) => clears(placed(c.file.elements))));
     expect(apart(least)).toBe(true);
+    // A guard (floor reader 5's word (2) of 1:28:47 PM): the binder reads the clearance from the composed file of two
+    // new neighbours of its own window, the composer the least among the files where every two neighbours' tags
+    // stand clear with nothing given. Were a composed file of two itself the short one, the binder would read the
+    // short clearance there and its `short` might say false. None is: no composed file of two stands under the
+    // least that the files hold with nothing given, reckoned here as the composer reckons it.
+    const ungiven = FRONT.flatMap((c) => {
+      const two = ALL.find((p) => p.moment === NEW_MOUNT.pair && windowOf(p) === windowOf(c))!;
+      const wide = tagsOn(placed(two.file.elements))[NONE]!.box[2]!;
+      const each = rowsOf(c.file.elements).flatMap((row) => row.slice(ONE).map((t, i) => t.box![0]! - row[i]!.box![0]! - wide));
+      return Math.min(...each) > HAIR ? each : [];
+    });
+    expect(ungiven.length).toBeGreaterThan(NONE);
+    expect(least, 'a composed file of two new neighbours is itself short').toBeGreaterThanOrEqual(Math.min(...ungiven) - HAIR);
     const gave = new Set<string>();
     for (const c of SHOWN) {
       for (const row of rowsOf(c.file.elements)) {
@@ -251,6 +264,17 @@ describe('the NEW tag over a mount\'s tile (row O2722, piece B)', () => {
     for (const c of SHOWN) {
       const tiles = tilesOf(c.file.elements), shape = shapeOf(c), base = placed(c.file.elements);
       const won = tiles.filter((t) => idOn(t) !== START.id).map((t) => t.name);
+      // A guard (floor reader 5's word (3) of 1:28:47 PM): below a tile is held to the lesser of its floor and the
+      // side its file lays, so where a file laid a tile under its floor this clause would be silent. No file the
+      // game shows lays one: were there one, it is a fault of the file and a row of the keeper's (g2s237a (4)).
+      for (const t of tiles) {
+        const was = base.find((x) => x.el.name === t.name)!;
+        for (const side of [was.box[2]!, was.box[3]!]) expect(side, `${c.name} ${t.name}: the file lays a tile under its floor`).toBeGreaterThanOrEqual(shape.touch_min[NONE]! - HAIR);
+        // A guard (his word (1)): the binder holds what the page's rim gives at nought whether or not the row's first
+        // tile is new, the composer where it is new alone; they part only where a row begins nearer the page's rim
+        // than the least gap. No file the game shows lays one.
+        expect(was.box[NONE]!, `${c.name} ${t.name}: the file lays a tile nearer the page's rim than the least gap`).toBeGreaterThanOrEqual(shape.gap_min - HAIR);
+      }
       for (const names of sets(won)) {
         const { all, laid } = lay(c, names);
         const where = `${c.name} ${names.length} new`;
@@ -332,7 +356,10 @@ describe('the NEW tag over a mount\'s tile (row O2722, piece B)', () => {
     const stops: string[] = [];
     for (const c of FRONT) {
       const names = tilesOf(c.file.elements).map((t) => t.name);
-      for (const set of names.map((_, i) => names.slice(NONE, i + ONE))) {
+      // EVERY set that holds the first tile (floor reader 5's word (5) of 1:28:47 PM: the runs from the first tile on
+      // were tried alone before): the first alone, and the first with every set of the others.
+      const first = names[NONE]!;
+      for (const set of [[first], ...[...sets(names.slice(ONE))].map((rest) => [first, ...rest])]) {
         const { all, laid } = lay(c, set);
         if (laid.stopped) { stops.push(`${windowOf(c)} ${set.length}/${names.length}`); continue; }
         for (const clear of clears(all)) expect(apart(clear), `${c.name} ${set.length}`).toBe(true);
