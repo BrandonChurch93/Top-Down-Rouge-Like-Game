@@ -5,6 +5,26 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O2865: A STONE OF THE RUNE STONES IS LISTED UNDER THE KNIGHT AND SO UNDER HIS BAR (the keeper's list, my own pick by rule 24 (6); written Saturday Dec 12, 2026, 3:25 PM MT)
+
+Over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b), straight, no join.
+RED d8ca32a0dc3fcf5c4561db40447393830c4a7150, CURE 939613f08449289bb8500db692b0b799330bfc9f.
+
+- STATED, the fault as read: the stone is one item with its trace painted inside it (src/world/effects/stones.ts); the scene listed it with the shapes over the knight, after his item and his bar, so the trace ran across the bar's tip.
+- MEASURED the red, tests/scenes/level/stone-under-knight.test.ts (new, 113 lines, 3 tests), twice on 02dfdff0: exit 1, 3 failed of 3 both times; the stone at place 101 of the list, the knight at 98.
+- THE CURE: src/scenes/level/kinds.ts l.2312, the row [RUNE_STONES_LOOK, 'circle'] in SHAPES_UNDER_THE_KNIGHT (l.2298), its note l.2289 to l.2294; tests/scenes/level/under-knight-shapes.test.ts l.32 (const STONES) and l.93, l.94. Numstat 7 0 and 4 2.
+- MEASURED with the cure, each alone, niced, once: stone-under-knight 3 of 3; under-knight-shapes 3 of 3; sweep-under 7 of 7; rune-stones 6 of 6; aim-way 15 of 15.
+- MEASURED the types, NARROW (the row's two test files and what they reach, not the project): 0 errors, 1316 files read, 396 of the tree; on the red and on the cure alike.
+- NOT RUN: npx tsc --noEmit of the whole project; every other test file; npm run build; the page; the pipeline, the packer, paint. tests/scenes/level/bar-over-knight.test.ts reads public/assets/common/pack.json, which this seat does not lay.
+- UNKNOWN: whether another test holds the row whole (350 test files of that tree are not in this seat's store). Not seen on a card or in a built game.
+- MANIFEST not moved; no stored ride moved (the rules are not touched); no picture.
+
+PICKS (each with its undo):
+1. The pair rune_stones with circle lies under the knight, as the Flail's and the Comet's balls lie: the trace cannot be ordered apart from the stone, and no plan line orders a stone among the layers. Undo: drop the row and the const STONES.
+2. The red holds the stone under the knight's own item, not the bar's place: the bar right after him is held by bar-over-knight.test.ts. Undo: remove stone-under-knight.test.ts.
+3. A const of its own in under-knight-shapes.test.ts, not a place in SWEEP: SWEEP is the effects' painter's sweep by his mails. Undo: as 1.
+
+WHAT A PLAYER SEES (STATED from the tests, no still made): a stone that flies across the knight, and its trace, is drawn under him and his health bar and no more across the bar's tip; where it is on him he hides it; over every enemy and its marks as before.
 
 ## MAIN e6621f0f (THE SEVENTH) JOINED INTO O1371'S PULSE LINE (the lead's sc82; written Friday Dec 11, 2026, 10:38 PM MT)
 
