@@ -1,0 +1,1259 @@
+{
+ "what": "The Outfitter's dyes, third piece: the armour dyes of approved Round pictures, each figure cut whole at its own pixels and laid in the two rooms of the Outfitter's dyes tab in the four windows.",
+ "row": "O1723",
+ "status": "WORKING CUTS ON A WORKING SHEET, NOT APPROVED AS LAID. The Round pictures are rows of the approved list; the cuts, their sizes in the rooms and the sheet are not.",
+ "takes": 0,
+ "bound": "nowhere: neither the kit's register nor the menus' pack names a cut; the layouts name `art/cache/<id>.webp` and the game draws a plain plate there",
+ "pack": "none: the script lays nothing in a pack and writes nothing under public/",
+ "rules": {
+  "whole": "src/ui/art-fill.ts wholeOf over src/ui/art-size.ts artSize",
+  "figure": "cut.py figures: a pixel is seen at an alpha of 8 or more of a byte; seen shapes nearer than 6 px are one; under 0.25 of the largest, none",
+  "seenSide": "the side of the square of a cut's seen pixels as drawn in a room: its scale there times the root of the pixels seen; the spread of a window is the largest side over the least, in the room over the plinth and on a tile"
+ },
+ "sources": [
+  {
+   "key": "CO3",
+   "tier": "set",
+   "what": "Six element armour dyes",
+   "planLine": 298,
+   "file": "references/drafts/round-3/clean/Rouge lite Game - Round 3 CO3 - Clean - 1672x941.png",
+   "blob": "ba56b42f49beb301aed49f04eda3f1c67a78d091",
+   "sha256": "8c58483d0ff6be42ef3328287b27c357d0686420532b8c276753e0b0de4afa29",
+   "bytes": 1865732,
+   "px": [
+    1672,
+    941
+   ],
+   "figures": 6,
+   "cut": 6,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 75874,
+   "pixelsSeen": 628446
+  },
+  {
+   "key": "CO4",
+   "tier": "set",
+   "what": "Four finish armour dyes",
+   "planLine": 298,
+   "file": "references/drafts/round-3/clean/Rouge lite Game - Round 3 CO4 - Clean - 1672x941.png",
+   "blob": "0730b47385a0a149ae123a74d8b9c883e1ea5040",
+   "sha256": "78b8118b46a8ae7da724016be82369083dff55ef842555a13d1b4136d3d50c20",
+   "bytes": 1586406,
+   "px": [
+    1672,
+    941
+   ],
+   "figures": 4,
+   "cut": 4,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 60178,
+   "pixelsSeen": 565585
+  }
+ ],
+ "order": [
+  "dye_steel",
+  "dye_fire",
+  "dye_frost",
+  "dye_storm",
+  "dye_holy",
+  "dye_blight",
+  "dye_tarnished",
+  "dye_gilded",
+  "dye_blackened",
+  "dye_pale_bone"
+ ],
+ "cuts": {
+  "dye_steel": {
+   "id": "dye_steel",
+   "name": "Steel dye",
+   "look": "Mirror silver plate and plain silver edging.",
+   "sheet": "CO3",
+   "figure": 1,
+   "boxPx": [
+    34,
+    18,
+    525,
+    426
+   ],
+   "px": [
+    525,
+    426
+   ],
+   "seenPx": 105304,
+   "layoutPicture": "art/cache/dye_steel.webp",
+   "file": "dyes/dye_steel.png",
+   "bytes": 300991,
+   "sha256": "f6732629f7967cdace3515d106ec6a43351a0a79c309066c414542d9decd3143"
+  },
+  "dye_fire": {
+   "id": "dye_fire",
+   "name": "Fire dye",
+   "look": "Burnt orange steel with gold-white edges.",
+   "sheet": "CO3",
+   "figure": 2,
+   "boxPx": [
+    581,
+    18,
+    522,
+    424
+   ],
+   "px": [
+    522,
+    424
+   ],
+   "seenPx": 103771,
+   "layoutPicture": "art/cache/dye_fire.webp",
+   "file": "dyes/dye_fire.png",
+   "bytes": 296462,
+   "sha256": "4e0bbc5d8cdcbb3b4873aecbbe5de237a1000f584880eb31c5c6fa1856099dfa"
+  },
+  "dye_frost": {
+   "id": "dye_frost",
+   "name": "Frost dye",
+   "look": "Ice-white plate shaded and edged in glacier cyan.",
+   "sheet": "CO3",
+   "figure": 3,
+   "boxPx": [
+    1136,
+    18,
+    521,
+    426
+   ],
+   "px": [
+    521,
+    426
+   ],
+   "seenPx": 104798,
+   "layoutPicture": "art/cache/dye_frost.webp",
+   "file": "dyes/dye_frost.png",
+   "bytes": 299298,
+   "sha256": "14e13118f39075e03096730000c8e356e5cf8ef9887255a39bbe660d5eedf427"
+  },
+  "dye_storm": {
+   "id": "dye_storm",
+   "name": "Storm dye",
+   "look": "Deep indigo-blue steel with white-blue forked edging.",
+   "sheet": "CO3",
+   "figure": 4,
+   "boxPx": [
+    34,
+    488,
+    525,
+    427
+   ],
+   "px": [
+    525,
+    427
+   ],
+   "seenPx": 105547,
+   "layoutPicture": "art/cache/dye_storm.webp",
+   "file": "dyes/dye_storm.png",
+   "bytes": 302516,
+   "sha256": "aebaebd6f4d01057f8e4f9a09b7d2e50ce4a716d2e229894ebd9a5afcba94f1b"
+  },
+  "dye_holy": {
+   "id": "dye_holy",
+   "name": "Holy dye",
+   "look": "Cream enamel with cream-gold rim and amber sunburst rivets.",
+   "sheet": "CO3",
+   "figure": 5,
+   "boxPx": [
+    582,
+    488,
+    521,
+    425
+   ],
+   "px": [
+    521,
+    425
+   ],
+   "seenPx": 103944,
+   "layoutPicture": "art/cache/dye_holy.webp",
+   "file": "dyes/dye_holy.png",
+   "bytes": 298003,
+   "sha256": "2e4f7fb33ec8b3b8c1eec10c432210a749050ea8c0abc49bf628cdf26760db1e"
+  },
+  "dye_blight": {
+   "id": "dye_blight",
+   "name": "Blight dye",
+   "look": "Chartreuse plate with bog-violet thorn trim.",
+   "sheet": "CO3",
+   "figure": 6,
+   "boxPx": [
+    1136,
+    488,
+    521,
+    427
+   ],
+   "px": [
+    521,
+    427
+   ],
+   "seenPx": 105082,
+   "layoutPicture": "art/cache/dye_blight.webp",
+   "file": "dyes/dye_blight.png",
+   "bytes": 297334,
+   "sha256": "dee5d5cd77f76e94e4cc60c2bcaaac911950b972d1971b990f23b7d713460e61"
+  },
+  "dye_tarnished": {
+   "id": "dye_tarnished",
+   "name": "Tarnished finish",
+   "look": "Pitted dark pewter, brown rust and green in old brass trim.",
+   "sheet": "CO4",
+   "figure": 1,
+   "boxPx": [
+    95,
+    0,
+    698,
+    469
+   ],
+   "px": [
+    698,
+    469
+   ],
+   "seenPx": 141555,
+   "layoutPicture": "art/cache/dye_tarnished.webp",
+   "file": "dyes/dye_tarnished.png",
+   "bytes": 381583,
+   "sha256": "cd797820e4b68f4af1fcafc9349693f1a811cc9ad358c547d1a3c61b7972a75c"
+  },
+  "dye_gilded": {
+   "id": "dye_gilded",
+   "name": "Gilded finish",
+   "look": "Deep yellow gold with engraved scrolls and bronze trim.",
+   "sheet": "CO4",
+   "figure": 2,
+   "boxPx": [
+    904,
+    0,
+    697,
+    467
+   ],
+   "px": [
+    697,
+    467
+   ],
+   "seenPx": 141123,
+   "layoutPicture": "art/cache/dye_gilded.webp",
+   "file": "dyes/dye_gilded.png",
+   "bytes": 381755,
+   "sha256": "1f9443215def04c79b0432484ad12ff038d08249d9ca2081e42c4b55dd1b2f49"
+  },
+  "dye_blackened": {
+   "id": "dye_blackened",
+   "name": "Blackened finish",
+   "look": "Satin blue-black steel with pale worn edges.",
+   "sheet": "CO4",
+   "figure": 3,
+   "boxPx": [
+    94,
+    473,
+    699,
+    466
+   ],
+   "px": [
+    699,
+    466
+   ],
+   "seenPx": 141763,
+   "layoutPicture": "art/cache/dye_blackened.webp",
+   "file": "dyes/dye_blackened.png",
+   "bytes": 381596,
+   "sha256": "95c844e60852551d717be85615e8e96175d34691e15773236d7a91015e89ff16"
+  },
+  "dye_pale_bone": {
+   "id": "dye_pale_bone",
+   "name": "Pale bone finish",
+   "look": "Yellowed ivory grain, fine cracks and dark horn trim.",
+   "sheet": "CO4",
+   "figure": 4,
+   "boxPx": [
+    904,
+    473,
+    698,
+    466
+   ],
+   "px": [
+    698,
+    466
+   ],
+   "seenPx": 141144,
+   "layoutPicture": "art/cache/dye_pale_bone.webp",
+   "file": "dyes/dye_pale_bone.png",
+   "bytes": 385016,
+   "sha256": "d3508e0e01f27ecdaf62cfa7c18de97ae8e644254aba09bf46952a6f0baa42b7"
+  }
+ },
+ "notCut": [
+  {
+   "id": "dye_default",
+   "name": "Original Colours",
+   "picture": "KN1-1 on base; selected armour otherwise",
+   "row": "KN1-1",
+   "why": "its picture is a row of the approved list and no Round picture of this piece",
+   "layoutPicture": "art/cache/knight.webp"
+  },
+  {
+   "id": "dye_azure_and_gold",
+   "name": "Azure and gold",
+   "picture": "CO11-1",
+   "row": null,
+   "why": "its Round picture has no row of the approved list",
+   "layoutPicture": "art/cache/dye_azure_and_gold.webp"
+  },
+  {
+   "id": "dye_forest_green_and_silver",
+   "name": "Forest green and silver",
+   "picture": "CO11-2",
+   "row": null,
+   "why": "its Round picture has no row of the approved list",
+   "layoutPicture": "art/cache/dye_forest_green_and_silver.webp"
+  },
+  {
+   "id": "dye_sand_and_turquoise",
+   "name": "Sand and turquoise",
+   "picture": "CO11-3",
+   "row": null,
+   "why": "its Round picture has no row of the approved list",
+   "layoutPicture": "art/cache/dye_sand_and_turquoise.webp"
+  },
+  {
+   "id": "dye_royal_purple_and_silver",
+   "name": "Royal purple and silver",
+   "picture": "CO11-4",
+   "row": null,
+   "why": "its Round picture has no row of the approved list",
+   "layoutPicture": "art/cache/dye_royal_purple_and_silver.webp"
+  },
+  {
+   "id": "dye_yellow_and_black",
+   "name": "Yellow and black",
+   "picture": "CO11-5",
+   "row": null,
+   "why": "its Round picture has no row of the approved list",
+   "layoutPicture": "art/cache/dye_yellow_and_black.webp"
+  },
+  {
+   "id": "dye_black_and_white",
+   "name": "Black and white dye, quartered",
+   "picture": "CO11-6",
+   "row": null,
+   "why": "its Round picture has no row of the approved list",
+   "layoutPicture": "art/cache/dye_black_and_white.webp"
+  },
+  {
+   "id": "dye_verdigris_copper",
+   "name": "Verdigris copper",
+   "picture": "CO12-1",
+   "row": null,
+   "why": "its Round picture has no row of the approved list",
+   "layoutPicture": "art/cache/dye_verdigris_copper.webp"
+  },
+  {
+   "id": "dye_damascus_steel",
+   "name": "Patterned Damascus steel",
+   "picture": "CO12-2",
+   "row": null,
+   "why": "its Round picture has no row of the approved list",
+   "layoutPicture": "art/cache/dye_damascus_steel.webp"
+  },
+  {
+   "id": "dye_hammered_bronze",
+   "name": "Hammered bronze",
+   "picture": "CO12-3",
+   "row": null,
+   "why": "its Round picture has no row of the approved list",
+   "layoutPicture": "art/cache/dye_hammered_bronze.webp"
+  },
+  {
+   "id": "dye_weathered_stone",
+   "name": "Weathered stone",
+   "picture": "CO12-4",
+   "row": null,
+   "why": "its Round picture has no row of the approved list",
+   "layoutPicture": "art/cache/dye_weathered_stone.webp"
+  },
+  {
+   "id": "dye_galaxy",
+   "name": "Galaxy dye",
+   "picture": "CO13-1 crimson cloak; CO13-2 matching cloak",
+   "row": null,
+   "why": "its Round picture has no row of the approved list",
+   "layoutPicture": "art/cache/dye_galaxy.webp"
+  },
+  {
+   "id": "dye_many_coloured",
+   "name": "Many-coloured dye",
+   "picture": "CO13-3 crimson cloak; CO13-4 matching cloak",
+   "row": null,
+   "why": "its Round picture has no row of the approved list",
+   "layoutPicture": "art/cache/dye_many_coloured.webp"
+  },
+  {
+   "id": "dye_obsidian_ember",
+   "name": "Obsidian Ember dye",
+   "picture": "CO13-5 crimson cloak; CO13-6 matching cloak",
+   "row": null,
+   "why": "its Round picture has no row of the approved list",
+   "layoutPicture": "art/cache/dye_obsidian_ember.webp"
+  }
+ ],
+ "windows": {
+  "computer": {
+   "layout": "src/ui/layouts/outfitter/tab_dyes_computer.json",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "pxPerPt": 1,
+   "previewRoomPx": [
+    152.5,
+    276.0,
+    570.0,
+    390.5
+   ],
+   "tileRoomPx": [
+    102.5,
+    102.5
+   ],
+   "seenSideSpread": 1.0372,
+   "tileSeenSideSpread": 1.156,
+   "laid": {
+    "dye_steel": {
+     "previewPx": [
+      196.875,
+      276.0,
+      481.25,
+      390.5
+     ],
+     "previewScale": 0.9167,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 297.4636,
+     "tilePx": [
+      0.0,
+      9.6643,
+      102.5,
+      83.1714
+     ],
+     "tileScale": 0.1952,
+     "tileSeenSidePx": 63.3559
+    },
+    "dye_fire": {
+     "previewPx": [
+      197.1215,
+      276.0,
+      480.7571,
+      390.5
+     ],
+     "previewScale": 0.921,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 296.6834,
+     "tilePx": [
+      0.0,
+      9.6216,
+      102.5,
+      83.2567
+     ],
+     "tileScale": 0.1964,
+     "tileSeenSidePx": 63.2545
+    },
+    "dye_frost": {
+     "previewPx": [
+      198.7083,
+      276.0,
+      477.5833,
+      390.5
+     ],
+     "previewScale": 0.9167,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 296.7481,
+     "tilePx": [
+      0.0,
+      9.345,
+      102.5,
+      83.81
+     ],
+     "tileScale": 0.1967,
+     "tileSeenSidePx": 63.6887
+    },
+    "dye_storm": {
+     "previewPx": [
+      197.4385,
+      276.0,
+      480.123,
+      390.5
+     ],
+     "previewScale": 0.9145,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 297.1092,
+     "tilePx": [
+      0.0,
+      9.5667,
+      102.5,
+      83.3667
+     ],
+     "tileScale": 0.1952,
+     "tileSeenSidePx": 63.4289
+    },
+    "dye_holy": {
+     "previewPx": [
+      198.1465,
+      276.0,
+      478.7071,
+      390.5
+     ],
+     "previewScale": 0.9188,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 296.2319,
+     "tilePx": [
+      0.0,
+      9.4434,
+      102.5,
+      83.6132
+     ],
+     "tileScale": 0.1967,
+     "tileSeenSidePx": 63.4287
+    },
+    "dye_blight": {
+     "previewPx": [
+      199.2676,
+      276.0,
+      476.4649,
+      390.5
+     ],
+     "previewScale": 0.9145,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 296.454,
+     "tilePx": [
+      0.0,
+      9.2466,
+      102.5,
+      84.0067
+     ],
+     "tileScale": 0.1967,
+     "tileSeenSidePx": 63.775
+    },
+    "dye_tarnished": {
+     "previewPx": [
+      152.5,
+      279.7529,
+      570.0,
+      382.9943
+     ],
+     "previewScale": 0.8166,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 307.243,
+     "tilePx": [
+      -0.0,
+      16.8141,
+      102.5,
+      68.8718
+     ],
+     "tileScale": 0.1468,
+     "tileSeenSidePx": 55.2498
+    },
+    "dye_gilded": {
+     "previewPx": [
+      152.5,
+      280.2959,
+      570.0,
+      381.9082
+     ],
+     "previewScale": 0.8178,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 307.214,
+     "tilePx": [
+      0.0,
+      16.9118,
+      102.5,
+      68.6765
+     ],
+     "tileScale": 0.1471,
+     "tileSeenSidePx": 55.2446
+    },
+    "dye_blackened": {
+     "previewPx": [
+      152.5,
+      281.25,
+      570.0,
+      380.0
+     ],
+     "previewScale": 0.8155,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 307.0288,
+     "tilePx": [
+      -0.0,
+      17.0833,
+      102.5,
+      68.3333
+     ],
+     "tileScale": 0.1466,
+     "tileSeenSidePx": 55.2113
+    },
+    "dye_pale_bone": {
+     "previewPx": [
+      152.5,
+      280.9778,
+      570.0,
+      380.5444
+     ],
+     "previewScale": 0.8166,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 306.7967,
+     "tilePx": [
+      -0.0,
+      17.0344,
+      102.5,
+      68.4312
+     ],
+     "tileScale": 0.1468,
+     "tileSeenSidePx": 55.1696
+    }
+   }
+  },
+  "ipad": {
+   "layout": "src/ui/layouts/outfitter/tab_dyes_ipad.json",
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "pxPerPt": 2,
+   "previewRoomPx": [
+    181.0,
+    444.0,
+    555.0,
+    380.0
+   ],
+   "tileRoomPx": [
+    132.0,
+    132.0
+   ],
+   "seenSideSpread": 1.0378,
+   "tileSeenSideSpread": 1.156,
+   "laid": {
+    "dye_steel": {
+     "previewPx": [
+      224.3451,
+      444.0,
+      468.3099,
+      380.0
+     ],
+     "previewScale": 0.892,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 289.4652,
+     "tilePx": [
+      0.0,
+      12.4457,
+      132.0,
+      107.1086
+     ],
+     "tileScale": 0.2514,
+     "tileSeenSidePx": 81.59
+    },
+    "dye_fire": {
+     "previewPx": [
+      224.5849,
+      444.0,
+      467.8302,
+      380.0
+     ],
+     "previewScale": 0.8962,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 288.706,
+     "tilePx": [
+      0.0,
+      12.3908,
+      132.0,
+      107.2184
+     ],
+     "tileScale": 0.2529,
+     "tileSeenSidePx": 81.4594
+    },
+    "dye_frost": {
+     "previewPx": [
+      226.1291,
+      444.0,
+      464.7418,
+      380.0
+     ],
+     "previewScale": 0.892,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 288.769,
+     "tilePx": [
+      0.0,
+      12.0345,
+      132.0,
+      107.9309
+     ],
+     "tileScale": 0.2534,
+     "tileSeenSidePx": 82.0187
+    },
+    "dye_storm": {
+     "previewPx": [
+      224.8934,
+      444.0,
+      467.2131,
+      380.0
+     ],
+     "previewScale": 0.8899,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 289.1204,
+     "tilePx": [
+      0.0,
+      12.32,
+      132.0,
+      107.36
+     ],
+     "tileScale": 0.2514,
+     "tileSeenSidePx": 81.6841
+    },
+    "dye_holy": {
+     "previewPx": [
+      225.5824,
+      444.0,
+      465.8353,
+      380.0
+     ],
+     "previewScale": 0.8941,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 288.2666,
+     "tilePx": [
+      0.0,
+      12.1612,
+      132.0,
+      107.6775
+     ],
+     "tileScale": 0.2534,
+     "tileSeenSidePx": 81.6838
+    },
+    "dye_blight": {
+     "previewPx": [
+      226.6733,
+      444.0,
+      463.6534,
+      380.0
+     ],
+     "previewScale": 0.8899,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 288.4828,
+     "tilePx": [
+      0.0,
+      11.9079,
+      132.0,
+      108.1843
+     ],
+     "tileScale": 0.2534,
+     "tileSeenSidePx": 82.1297
+    },
+    "dye_tarnished": {
+     "previewPx": [
+      181.0,
+      447.5423,
+      555.0,
+      372.9155
+     ],
+     "previewScale": 0.7951,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 299.1577,
+     "tilePx": [
+      0.0,
+      21.6533,
+      132.0,
+      88.6934
+     ],
+     "tileScale": 0.1891,
+     "tileSeenSidePx": 71.151
+    },
+    "dye_gilded": {
+     "previewPx": [
+      181.0,
+      448.071,
+      555.0,
+      371.858
+     ],
+     "previewScale": 0.7963,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 299.1294,
+     "tilePx": [
+      0.0,
+      21.7791,
+      132.0,
+      88.4419
+     ],
+     "tileScale": 0.1894,
+     "tileSeenSidePx": 71.1443
+    },
+    "dye_blackened": {
+     "previewPx": [
+      181.0,
+      449.0,
+      555.0,
+      370.0
+     ],
+     "previewScale": 0.794,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 298.9491,
+     "tilePx": [
+      0.0,
+      22.0,
+      132.0,
+      88.0
+     ],
+     "tileScale": 0.1888,
+     "tileSeenSidePx": 71.1014
+    },
+    "dye_pale_bone": {
+     "previewPx": [
+      181.0,
+      448.735,
+      555.0,
+      370.5301
+     ],
+     "previewScale": 0.7951,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 298.7231,
+     "tilePx": [
+      0.0,
+      21.937,
+      132.0,
+      88.1261
+     ],
+     "tileScale": 0.1891,
+     "tileSeenSidePx": 71.0477
+    }
+   }
+  },
+  "sideways_phone": {
+   "layout": "src/ui/layouts/outfitter/tab_dyes_sideways_phone.json",
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "pxPerPt": 3,
+   "previewRoomPx": [
+    385.5,
+    429.0,
+    613.5,
+    420.0
+   ],
+   "tileRoomPx": [
+    159.0,
+    151.5
+   ],
+   "seenSideSpread": 1.0379,
+   "tileSeenSideSpread": 1.156,
+   "laid": {
+    "dye_steel": {
+     "previewPx": [
+      433.4472,
+      429.0,
+      517.6056,
+      420.0
+     ],
+     "previewScale": 0.9859,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 319.9353,
+     "tilePx": [
+      0.0,
+      11.2414,
+      159.0,
+      129.0171
+     ],
+     "tileScale": 0.3029,
+     "tileSeenSidePx": 98.2789
+    },
+    "dye_fire": {
+     "previewPx": [
+      433.7123,
+      429.0,
+      517.0755,
+      420.0
+     ],
+     "previewScale": 0.9906,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 319.0961,
+     "tilePx": [
+      0.0,
+      11.1753,
+      159.0,
+      129.1494
+     ],
+     "tileScale": 0.3046,
+     "tileSeenSidePx": 98.1216
+    },
+    "dye_frost": {
+     "previewPx": [
+      435.419,
+      429.0,
+      513.662,
+      420.0
+     ],
+     "previewScale": 0.9859,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 319.1657,
+     "tilePx": [
+      0.0,
+      10.7462,
+      159.0,
+      130.0077
+     ],
+     "tileScale": 0.3052,
+     "tileSeenSidePx": 98.7952
+    },
+    "dye_storm": {
+     "previewPx": [
+      434.0533,
+      429.0,
+      516.3934,
+      420.0
+     ],
+     "previewScale": 0.9836,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 319.5541,
+     "tilePx": [
+      0.0,
+      11.09,
+      159.0,
+      129.32
+     ],
+     "tileScale": 0.3029,
+     "tileSeenSidePx": 98.3922
+    },
+    "dye_holy": {
+     "previewPx": [
+      434.8147,
+      429.0,
+      514.8706,
+      420.0
+     ],
+     "previewScale": 0.9882,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 318.6105,
+     "tilePx": [
+      0.0,
+      10.8988,
+      159.0,
+      129.7025
+     ],
+     "tileScale": 0.3052,
+     "tileSeenSidePx": 98.3918
+    },
+    "dye_blight": {
+     "previewPx": [
+      436.0205,
+      429.0,
+      512.459,
+      420.0
+     ],
+     "previewScale": 0.9836,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 318.8494,
+     "tilePx": [
+      0.0,
+      10.5936,
+      159.0,
+      130.3129
+     ],
+     "tileScale": 0.3052,
+     "tileSeenSidePx": 98.929
+    },
+    "dye_tarnished": {
+     "previewPx": [
+      385.5,
+      432.8886,
+      613.5,
+      412.2228
+     ],
+     "previewScale": 0.8789,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 330.6905,
+     "tilePx": [
+      0.0,
+      22.3324,
+      159.0,
+      106.8352
+     ],
+     "tileScale": 0.2278,
+     "tileSeenSidePx": 85.7046
+    },
+    "dye_gilded": {
+     "previewPx": [
+      385.5,
+      433.4731,
+      613.5,
+      411.0538
+     ],
+     "previewScale": 0.8802,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 330.6593,
+     "tilePx": [
+      0.0,
+      22.4839,
+      159.0,
+      106.5323
+     ],
+     "tileScale": 0.2281,
+     "tileSeenSidePx": 85.6965
+    },
+    "dye_blackened": {
+     "previewPx": [
+      385.5,
+      434.5,
+      613.5,
+      409.0
+     ],
+     "previewScale": 0.8777,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 330.46,
+     "tilePx": [
+      0.0,
+      22.75,
+      159.0,
+      106.0
+     ],
+     "tileScale": 0.2275,
+     "tileSeenSidePx": 85.6449
+    },
+    "dye_pale_bone": {
+     "previewPx": [
+      385.5,
+      434.207,
+      613.5,
+      409.586
+     ],
+     "previewScale": 0.8789,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 330.2101,
+     "tilePx": [
+      0.0,
+      22.6741,
+      159.0,
+      106.1519
+     ],
+     "tileScale": 0.2278,
+     "tileSeenSidePx": 85.5801
+    }
+   }
+  },
+  "upright_phone": {
+   "layout": "src/ui/layouts/outfitter/tab_dyes_upright_phone.json",
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "pxPerPt": 3,
+   "previewRoomPx": [
+    336.0,
+    420.0,
+    504.0,
+    345.0
+   ],
+   "tileRoomPx": [
+    156.0,
+    156.0
+   ],
+   "seenSideSpread": 1.038,
+   "tileSeenSideSpread": 1.156,
+   "laid": {
+    "dye_steel": {
+     "previewPx": [
+      375.412,
+      420.0,
+      425.1761,
+      345.0
+     ],
+     "previewScale": 0.8099,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 262.804,
+     "tilePx": [
+      0.0,
+      14.7086,
+      156.0,
+      126.5829
+     ],
+     "tileScale": 0.2971,
+     "tileSeenSidePx": 96.4246
+    },
+    "dye_fire": {
+     "previewPx": [
+      375.6297,
+      420.0,
+      424.7406,
+      345.0
+     ],
+     "previewScale": 0.8137,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 262.1146,
+     "tilePx": [
+      0.0,
+      14.6437,
+      156.0,
+      126.7126
+     ],
+     "tileScale": 0.2989,
+     "tileSeenSidePx": 96.2702
+    },
+    "dye_frost": {
+     "previewPx": [
+      377.0317,
+      420.0,
+      421.9366,
+      345.0
+     ],
+     "previewScale": 0.8099,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 262.1718,
+     "tilePx": [
+      0.0,
+      14.2226,
+      156.0,
+      127.5547
+     ],
+     "tileScale": 0.2994,
+     "tileSeenSidePx": 96.9312
+    },
+    "dye_storm": {
+     "previewPx": [
+      375.9098,
+      420.0,
+      424.1803,
+      345.0
+     ],
+     "previewScale": 0.808,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 262.4908,
+     "tilePx": [
+      0.0,
+      14.56,
+      156.0,
+      126.88
+     ],
+     "tileScale": 0.2971,
+     "tileSeenSidePx": 96.5358
+    },
+    "dye_holy": {
+     "previewPx": [
+      376.5353,
+      420.0,
+      422.9294,
+      345.0
+     ],
+     "previewScale": 0.8118,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 261.7158,
+     "tilePx": [
+      0.0,
+      14.3724,
+      156.0,
+      127.2553
+     ],
+     "tileScale": 0.2994,
+     "tileSeenSidePx": 96.5354
+    },
+    "dye_blight": {
+     "previewPx": [
+      377.5258,
+      420.0,
+      420.9485,
+      345.0
+     ],
+     "previewScale": 0.808,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 261.912,
+     "tilePx": [
+      0.0,
+      14.0729,
+      156.0,
+      127.8541
+     ],
+     "tileScale": 0.2994,
+     "tileSeenSidePx": 97.0624
+    },
+    "dye_tarnished": {
+     "previewPx": [
+      336.0,
+      423.1762,
+      504.0,
+      338.6476
+     ],
+     "previewScale": 0.7221,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 271.6675,
+     "tilePx": [
+      0.0,
+      25.5903,
+      156.0,
+      104.8195
+     ],
+     "tileScale": 0.2235,
+     "tileSeenSidePx": 84.0876
+    },
+    "dye_gilded": {
+     "previewPx": [
+      336.0,
+      423.6564,
+      504.0,
+      337.6872
+     ],
+     "previewScale": 0.7231,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 271.6418,
+     "tilePx": [
+      0.0,
+      25.7389,
+      156.0,
+      104.5222
+     ],
+     "tileScale": 0.2238,
+     "tileSeenSidePx": 84.0796
+    },
+    "dye_blackened": {
+     "previewPx": [
+      336.0,
+      424.5,
+      504.0,
+      336.0
+     ],
+     "previewScale": 0.721,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 271.4781,
+     "tilePx": [
+      0.0,
+      26.0,
+      156.0,
+      104.0
+     ],
+     "tileScale": 0.2232,
+     "tileSeenSidePx": 84.0289
+    },
+    "dye_pale_bone": {
+     "previewPx": [
+      336.0,
+      424.2593,
+      504.0,
+      336.4814
+     ],
+     "previewScale": 0.7221,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 271.2728,
+     "tilePx": [
+      0.0,
+      25.9255,
+      156.0,
+      104.149
+     ],
+     "tileScale": 0.2235,
+     "tileSeenSidePx": 83.9654
+    }
+   }
+  }
+ },
+ "sheet": {
+  "file": "../proof/Dusk Knight - The ten dyes of the approved Round pictures CO3 and CO4 cut by a script and laid in the two rooms of the Outfitter's dyes tab in the four windows, a working sheet not approved - 3214x5040.jpg",
+  "bytes": 2850921,
+  "sha256": "96fd8bacd31d87334d69f6d2010c5c6c6e01138c32ed6da9adfd2526e46b907e",
+  "quality": 84
+ }
+}

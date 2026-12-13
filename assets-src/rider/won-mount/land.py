@@ -57,7 +57,7 @@ STAGE, MAKE = REVEAL.STAGE, REVEAL.MAKE
 sha, flat, data = MAKE.sha, STAGE.flat, STAGE.data
 AT, UI = 'assets-src/rider/won-mount', 'public/assets/ui'
 RECORD, WORDS, SECOND = 'land.json', 'land-sheet.json', 'pieces.json'
-# PICKS of the painter's for THE SHADE, none a number of the game (the page that lays the mount will name its own):
+# PICK (a working pick of the painter's, read by floor reader 2 on Dec 13, 2026, 12:42 AM MT for this sheet's script alone): THE SHADE under the mount on the reveal's land, the five lines below. game-plan/BALANCE-feel.md l.216 (`Contact shadow`) gives the shade of the ridden mount IN THE FIELD: it is OF THE FIELD AND NOT OF THE REVEAL, and the plan is silent on a shade under the mount of the Mount won painting; the lead's pr249 (8) of Dec 13, 2026, 12:37 AM MT (the land stays, the approved mount is laid as he is) names none. None of the five is a number of the game: where a page under src/ lays a shade, its mark reads l.216 first. UNDO: turn the five to l.216's own colour, shape, strength and feather, or take the shade out, and run this script once more.
 FEET = 1 / 5              # the legs are the paint of this lowest share of the cut's height
 WIDER = 1 / 10            # the shade is this share of the legs' width wider at each end
 FLATNESS = 1 / 7          # the shade's height over its width

@@ -3,7 +3,8 @@
 // gone before the safety is; under a pack the next hit lands as the safety ends and he is white again every half
 // second"; the keeper's PICK 1586 of Dec 12, 2026, 6:41 PM MT: "the ride it owes, as a line another seat can run:
 // the file, alone"). The stills of that day held ONE hit and the half second after it. This file rides what they
-// did not: a row of hits, by the scene's own model and the rider's own painter, and one stored ride by the rules.
+// did not: a row of hits, by the scene's own model and the rider's own painter, and the stored rides of level 1 of
+// land 1 in the upright phone by the rules.
 // It reads no picture and no pack and opens no page: the tree alone.
 // WHAT IS HELD
 //   on a made state, a hit of the rules' own event on the tick every safety ends, as a pack gives them at the
@@ -16,14 +17,16 @@
 //       (kinds.ts, hitFlashMostPerS; game-plan/GAME-PLAN-settings.md l.353);
 //     - with Flashing reduced he carries the capped tint on those same ticks and never the flash; with Flashing off
 //       neither; the outline stands under both as under on.
-//   on the stored ride of the upright phone, the first ten minutes of it, by the rules:
-//     - he is hit (a guard against a green for nothing); no hit lands before the safety of the one before has
-//       ended; after every hit the flash lies on the flash's steps and no more, and the outline on every tick of
-//       that hit's safety.
+//   on every stored ride of level 1 of land 1 in the upright phone that the tree holds (none is named by hand: a
+//   ride named by hand stands only as long as the tree keeps it), the first ten minutes of each, by the rules:
+//     - no hit lands before the safety of the one before has ended; after every hit the flash lies on the flash's
+//       steps and no more, and the outline on every tick of that hit's safety;
+//     - he is hit in one of them at the least (a guard against a green for nothing).
 // WHAT IS NOT HELD: how a row of flashes reads to an eye (a picture's matter: a strip of the game's own stills); how
 // often his capped tint may begin in a second with Flashing reduced (the ruling of the bodies' flashes names "a
-// body"; whether it binds the knight is the lead's word, asked); any ride but the one named.
+// body"; whether it binds the knight is the lead's word, asked); any ride of another level or another window.
 // No number of the game is typed here.
+import { readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
@@ -39,7 +42,7 @@ import { PHASE_1_WINDOWS, aspectOf, copy, windowPx } from '../../scenes/level/ru
 import { storedRide } from '../../scenes/level/stored-ride';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own, and none stands on
-// vitest's. The last test plays ten minutes of a stored ride by the rules, with the scene's model on every step.
+// vitest's. A test of a stored ride plays ten minutes of it by the rules, with the scene's model on every step.
 const LIMIT_MS = 480_000;
 vi.setConfig({ testTimeout: LIMIT_MS });
 
@@ -48,8 +51,15 @@ const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
 const HITS = 5;
 /** The lead's rule of the list: a fault a player would meet in the first ten minutes outranks every other row. */
 const FIRST_TEN_S = 600;
-/** The stored ride of level 1 of land 1 in the upright phone (judged/README.md). */
-const RIDE = 'judged/la1-1-none-seed-20261202-phone-upright.json';
+/** The stored rides of level 1 of land 1 in the upright phone that the tree holds, by their names
+ * (judged/README.md: `<level>-<rider>-seed-<seed>-<window>.json`). A ride named by hand stands only as long as the
+ * tree keeps it: main's ninth took twelve stored rides out of judged/, among them the one this file named until
+ * Dec 13, 2026 (the sheets' builder's word of 1:26 AM MT that day, on his join). */
+const HELD = readdirSync('judged').filter((f) => /^la1-1-none-seed-\d+-phone-upright\.json$/.test(f)).sort().map((f) => `judged/${f}`);
+/** The rides this file rides: all of them. */
+const RIDES: string[] = HELD;
+/** The hits on him in the first ten minutes of each ride ridden, by the ride's name. */
+const hitsOf = new Map<string, number>();
 const WINDOW_OF: Record<string, string> = { computer: 'wide', ipad: 'ipad', phone: 'phoneUpright' };
 
 /** The rules' safety after a hit that is not the lord's, in ticks, as the rules count it. */
@@ -168,8 +178,12 @@ describe('the knight under a pack, a hit on the tick every safety ends: the scen
 });
 
 describe('the knight\'s hits in the first ten minutes of a stored ride of level 1 of land 1: the rules\' own ride', () => {
-  it('is hit; no hit lands before the safety of the one before has ended; after every hit the flash lies on the flash\'s steps and no more, and the outline on every tick of that hit\'s safety', () => {
-    const { file, sim, inputsAt } = storedRide(RIDE);
+  it('rides every stored ride of level 1 of land 1 in the upright phone that the tree holds, at least one, and names none by hand', () => {
+    expect(HELD.length, 'judged/ holds a stored ride of level 1 of land 1 in the upright phone').toBeGreaterThan(0);
+    expect(RIDES, 'the rides ridden against the rides judged/ holds').toEqual(HELD);
+  });
+  it.each(RIDES)('%s: no hit lands before the safety of the one before has ended; after every hit the flash lies on the flash\'s steps and no more, and the outline on every tick of that hit\'s safety', (ride) => {
+    const { file, sim, inputsAt } = storedRide(ride);
     const win = windowPx(WINDOW_OF[file.capRow]!);
     const model = new SceneModel();
     model.setScreen(win.width, win.height);
@@ -188,12 +202,18 @@ describe('the knight\'s hits in the first ten minutes of a stored ride of level 
       if ((item.flags & FLAG.flash) !== 0) last.flashSteps++;
       if (now < last.until) last.band.set(now, outline(item, now));
     }
-    expect(hits.length, `${RIDE} holds a hit on him in its first ten minutes`).toBeGreaterThan(0);
+    hitsOf.set(ride, hits.length);
     hits.forEach((h, k) => {
       expect(h.until, `hit ${k}: the rules began a safety`).toBeGreaterThan(h.tick);
       if (k > 0) expect(h.tick, `hit ${k} against the safety of the one before`).toBeGreaterThanOrEqual(hits[k - 1]!.until);
       expect(h.flashSteps, `hit ${k}: the steps he carries the flash`).toBe(flashTicks);
       for (let t = h.tick; t < h.until; t++) expect(h.band.get(t) ?? 0, `hit ${k}, tick ${t - h.tick} of its safety`).toBeGreaterThan(0);
     });
+  });
+
+  it('he is hit in the first ten minutes of one of those rides at the least: a guard against a green for nothing', () => {
+    expect([...hitsOf.keys()], 'every ride was ridden before this clause').toEqual(RIDES);
+    const most = Math.max(...hitsOf.values());
+    expect(most, `the hits on him by ride: ${[...hitsOf].map(([r, n]) => `${r} ${n}`).join(', ')}`).toBeGreaterThan(0);
   });
 });
