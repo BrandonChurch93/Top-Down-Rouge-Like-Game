@@ -7,6 +7,44 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 197, THE BOSS'S NAME TEST (O1922) DRAWS BY THE KIT'S HELPER AND KEEPS THE DRAW'S FAULT: THE FIRST OF THE SIX FILES KIT 190 LEFT; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (my own row, left NOT DONE by KIT 190; idle26; written Dec 13, 2026, 5:09:07 AM MT, clock read)
+
+ONE HEAD, local name `agent/world-kit-tenth`, over `0aee2a453f80aa35886c6d69d5e29734a187a855` (KIT 196, what the remote holds as `agent/world-kit-head-plate`, read back 4:34:19 AM MT; over main `48c727d8190b75617725200e34f229c76987478a`, read at KIT 193, not read again). Three commits:
+- `11bc55beaadb45ca326b84ef3105a09287027e9f`, THE FAILING TEST ALONE: `tests/world/kit/ui_kit.draw_said.test.ts`, 35 lines in and 1 out. RED ON ITS OWN TREE, 4:43:14 to 4:43:18 AM: exit 1, 2 failed | 3 passed (5): clause 4 at l.146 (six files found, five named) and the new clause 5 at l.156 ("starts the tool by its own hand").
+- `b7b11c533a8c197fd67e716a06649e0ced68e03d`, THE CURE: `tests/world/kit/ui_kit.lot_O1922.test.ts`, 18 lines in and 11 out.
+- this record with `assets-src/ui-kit/RECIPE.md` (KIT 197, 14 lines).
+
+WHAT IT IS: `assets-src/ui-kit/RECIPE.md`, KIT 197. In one line: the file's own `spawn` is out and the one run of `tests/world/kit/drawn.mjs` stands for it; the body of its `beforeAll` is the body of `kept(...)` word for word; each of its four rows asks the keeper first; so where its draw ends at once every row is red and says why in the json reporter too. No expect taken away or turned, no row's name moved.
+
+NO MOVER, BY ITS PATHS: two test files of `tests/world/kit` and the two records. No file under `src/`, `public/`, `pipeline/`, `references/`, `tests/**/__snapshots__` or `out/`; no picture; `kit.json`, `binds.json` and the register as they stood.
+
+MEASURED, Dec 13, 2026, on `11bc55be…` with the cure laid, before the cure's commit, each alone, niced, nothing beside it, chrome 0 before, `--fsModuleCache=false` for a test file, the bin by its path, each exit 0:
+- `tests/world/kit/ui_kit.draw_said.test.ts`, 4:49:36 AM, 5 passed (5); `node_modules/.bin/tsc --noEmit`, 4:49:45 to 4:50:05, 0 lines; `node tools/skips.mjs --check`, 4:50:09, PASS; `tests/world/kit/ui_kit.test.ts`, 4:50:18 to 4:50:49, 28 passed | 1 expected fail (29), lowest free 6,383 MB;
+- THE FILE ITSELF WITH THE BROWSER AND THE STILLS TOOL, ONE ride (the prober's YES of 4:41:55 AM, floor reader 2's GO of 4:53:19 AM): `tests/world/kit/ui_kit.lot_O1922.test.ts`, 4:55:07 to 4:59:10 AM, 4 passed (4), 241.25 s; free 6,416 MB before, lowest 6,306, 6,416 after; chrome 0 before and after; `/dev/shm` and `out/work/tests` empty after; the file's sum the same before and after; no tracked path moved. (Dec 12, on `3314279f…`, before the turn: 238 s, 4 passed.)
+- with the recipe's entry laid (the report not yet): `tests/world/kit/ui_kit.rev.test.ts`, 5:08:47 to 5:08:50 AM, 3 passed (3), exit 0, free 6,416 MB before and after.
+
+NINE CONTROLS, floor reader 2's GO of 4:46:19 AM, 4:50:56 to 4:52:02 AM, each its own call (`/tmp/k12/d197/ctl/run.sh`, md5 `9129199c4aba154ea8c745cf706eecd1`; the copies built by `build.py` as `0c62b2291024a94c6b19341f73447672`): ONE wrong line laid over one of the two files by cp, ONE test ridden alone, the file laid back by cp from scratch, md5 before and after equal each time, each exit 1:
+| control | file | the wrong line | the line of `ui_kit.draw_said.test.ts` red |
+|---|---|---|---|
+| c1 | `ui_kit.draw_said.test.ts` | the name back on `WAITING` | l.153, and l.146 of clause 4 (in the wrong copy they read l.154 and l.147) |
+| c2 | `ui_kit.lot_O1922.test.ts` | the words of a run by its own hand, in a comment | l.156, and l.146 |
+| c3 | the same | `beforeAll(drawn.before);` without its limit | l.159 |
+| c4 | the same | `drawn.said();` out of the first row | l.172 ("expected 3 to be 4") |
+| c5 | the same | `if (drawn.fell()) return;` laid in a row | l.171 ("expected 1 to be +0") |
+| c7 | the same | the helper imported by other words | l.157 |
+| c8 | the same | `drawBy(TOOL, ROOT )` | l.158 |
+| c9 | the same | a second `beforeAll` | l.160 ("expected 2 to be 1") |
+| c6 | the same, and IT is ridden | the fixture `tests/world/kit/fixtures/draw_said/ends_at_once.mjs` in the tool's place | its own four rows: exit 1, 4 failed (4); the json report: success false, each row "failed" with "ended with 3" and the fixture's own line |
+c6 started no browser and no stills tool; `out/work/tests/lot_O1922` gone after. The fault its rows carry is the wordless run's (the first of the two to fall).
+NOT SHOWN RED: the four guards of clause 5: l.150 (the table not empty), l.154 (the file stands), l.163 (the describe found), l.170 (rows over 0).
+
+STATED, NOT MEASURED: that before the turn this file's rows read as not run where its draw ended at once (KIT 190 read it on the runner; the file as it stood was not ridden with a draw that fell).
+
+FAULTS OF MINE, said: (1) `build.py` l.16 said "`old` stands once" where its assert asks one or more (floor reader 2's word, 4:46:19 AM); I turned that comment after the nine copies were built (now `d406d8edd5e0899abcbeb42b680a98da`), nothing built again; each wrong copy differs from the whole by ONE line (the diffs in `/tmp/k12/d197/ctl/list197.txt`). (2) Of floor reader 2's two words for the four single rides (600 s at 4:40:49, 120 s at 4:46:19) I took the shorter and said so. (3) My mail of 5:02:30 AM said 30 lines for `lay_rec197.py` and 15 for `msg_rec197.tpl`; `wc -l` reads 31 and 14 (floor reader 2's count, 5:04:37 AM); the sums I named were right.
+
+NOT DONE: the five files still on the list (`ui_kit.lot_O1615`, `lot_O1794`, `lot_O1921`, `page_strips`, `stills_alone` `.test.ts`), each a turn and a ride of its own (each takes one row of `TURNED`, no new clause); a `beforeAll` that runs into its time limit still says nothing in the json report (KIT 190).
+NOT RUN: every other test file; `npm test`; the build; every page check; `npm run marks` (VOID on a sparse tree); nothing rode on the record's commit itself but what is named above.
+
 ## KIT 196, THE SOFT DARK SHADE BEHIND THE HINT OF LEVEL UP: A SECOND CUT OF THE SAME MAKER, ONE WORKING PICTURE MADE BY CODE ALONE, NOT APPROVED, BOUND IN NO ROW AND CUT INTO NO PACK (the keeper's row O3589; the lead's pr279 (c) (2) and pr282; written Dec 13, 2026, 4:29 AM MT, clock read)
 
 ONE HEAD, local name `agent/world-kit-tenth`, over `b4a748cd341058afc25c121d70023a0066ae3560` (KIT 195, what origin holds of `agent/world-kit-head-plate`, read back 4:01:10 AM MT; over main `48c727d8190b75617725200e34f229c76987478a`):

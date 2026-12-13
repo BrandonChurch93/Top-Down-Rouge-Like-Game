@@ -2,6 +2,20 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 197, THE BOSS'S NAME TEST (O1922) DRAWS BY THE KIT'S HELPER AND KEEPS THE DRAW'S FAULT: THE FIRST OF THE SIX FILES KIT 190 LEFT; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (my own row, left NOT DONE by KIT 190; written Dec 13, 2026, MT)
+
+WHAT WAS LEFT. KIT 190 (below) made `tests/world/kit/drawn.mjs` and turned `tests/world/kit/ui_kit.lay.test.ts` to it; six files of `tests/world/kit` still started the stills tool by their own hand, held as a named list (`WAITING`) in `tests/world/kit/ui_kit.draw_said.test.ts`. Where the draw of such a file ends at once its fault stands on the describe: its rows read as not run and the runner's json report holds no word of why.
+
+THE TURN, the same for each file that goes off the list: its own `spawn` is out and `const draw = drawBy(TOOL, ROOT)` stands for it (the same words, moved to the helper by KIT 190); the body of its `beforeAll` is the body of `kept(...)`, word for word, and `beforeAll(drawn.before, DRAWS_MS);` is its one `beforeAll`; `drawn.said();` is the first line of each row (a row that waits its cure as an expected fail takes `if (drawn.fell()) return;` in its place: this file has none). No expect is taken away or turned and no row's name moves (`tests/tools/skips.list.ts` names rows of these files).
+
+THIS FILE: `tests/world/kit/ui_kit.lot_O1922.test.ts`, four rows. It is off `WAITING` (five names left: `ui_kit.lot_O1615`, `lot_O1794`, `lot_O1921`, `page_strips`, `stills_alone` `.test.ts`) and on the new table `TURNED` of the holding test (the file, how its drawing describe opens, how many rows may wait).
+
+THE TEST, `tests/world/kit/ui_kit.draw_said.test.ts`, a fifth clause: each file of `TURNED`, read as text as clause 2 reads the lay test, is off the waiting list, starts no run by its own hand, imports the helper, draws by its one run, gives `beforeAll` the keeper's own with the named limit, holds one `beforeAll`, and every row of the describe that draws asks the keeper first. The next file that goes off the list takes one row of `TURNED` and no new clause.
+
+MEASURED ON THE FILE ITSELF (a control, not kept in the tree): with the fixture `tests/world/kit/fixtures/draw_said/ends_at_once.mjs` in the tool's place, the file's four rows are red in the json report and each holds the tool's code and its own last line. KIT 190 could only state that of the lay test.
+
+NOT MOVED: the helper, the fixture, the stills tool, every picture, the pack, the register. The rides and the controls: the record of this rev in `work/reports/kit_builder.md`.
+
 ## KIT 196, THE SOFT DARK SHADE BEHIND THE HINT OF LEVEL UP: A SECOND CUT OF THE SAME MAKER, ONE WORKING PICTURE MADE BY CODE ALONE, NOT APPROVED, BOUND IN NO ROW AND CUT INTO NO PACK (the keeper's row O3589; the lead's pr279 (c) (2) of Dec 13, 2026, 3:39 AM MT; made Dec 13, 2026)
 
 THE ORDER. The plan, `kit/addenda/038-level-up-keeps-one-margin.md`, its point 5 (l.44): "The hint sits above the cards on every touch window, with a soft dark shade behind it (about 65 percent black, feathered), because a damage number in the dimmed field read as part of the line." The lead's pr279 (c) (2): "YES: the shade behind the hint as a second cut of the same maker. The plan holds it: kit/addenda/038 l.44 (about 65 percent black, feathered), read by me on main. KEEPER: ONE row for it where none stands, owner the kit builder; a working look too."
