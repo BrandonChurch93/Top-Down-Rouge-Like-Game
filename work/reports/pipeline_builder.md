@@ -2,6 +2,56 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## O3341 cured: the true peak read with its sign; the reader learns a written minus (Dec 12, 2026, 8:11 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3341-peak`, over 6c430d4d (the record of the ruling; the failing test 0e2770bb under it). By the lead's pb88, road (A).
+
+THE ONE FILE OF `pipeline/lib`: `pipeline/lib/views.mjs`, opened after the record stood at origin (pushed 7:52 AM MT on the prober's GO). Its path I had from `pipeline/README.md`; no other file of that folder was opened and the folder was not searched. 4 lines added, 1 taken: three lines of comment and one line of the reader. Its take-back: `git restore --source=HEAD --worktree -- pipeline/lib/views.mjs` on the commit before this one (blob 4f061415).
+
+WHAT THE READER LEARNED, AND NOTHING ELSE. Where a row of `pipeline/views.where.tsv` writes a minus before `<n>`, at the start of its words or after a space, the minus is the number's and the value is read with its sign. `<n>` alone takes none; a hyphen after a letter, a figure or another place is the plan's own word, as before. The sign known is the plain hyphen the plan writes.
+
+THE ROW: `sound_true_peak_max_dB`, `SOUND.md`, "with the true peak not above -<n> dB", at l.157 of the where file, beside the other row of the loudness. The value: -1, unit empty (held by the name's end, as the three other names of that unit), read from `game-plan/SOUND.md` l.176; `proseNumber('sound_true_peak_max_dB')`. No number is typed.
+
+WHY NOT THE WORDS ALONE (measured on the way): with the minus in the row's words and the reader as it stood, the build does not stop: it reads the figure WITHOUT its sign. That is the fault road (A) closes.
+
+THE CLAUSE "EVERY OTHER ROW STAYS THE SAME", measured. (1) `src/data/views.json` is the same as before but the one new name (215 names of the prose, 214 before; numstat 6 0). (2) `src/data/provenance/views.json`: numstat 9 3. The 3 taken are the records of `sound_music_drop_dB`, `sound_music_drop_recover_s` and `sound_music_pause_drop_dB`, each changed in one thing alone: the line of the where file its row stands at (157 to 158, 158 to 159, 159 to 160), because the new row stands above them. With the new name out and those three numbers put back, the file is the same as before (a script of mine, not kept). I had told the prober "0 taken" before the build; that was wrong and I said so with the reads. (3) No other row of the where file writes a minus before a place: held by the new test. (4) The reader without the peak's row gives the made data less that one name: held by the new test.
+
+TESTS. `pipeline/tests/views.test.mjs`: one new test ("a written minus"), red first with the reader as it stood (36 of 37, at l.874), then 37 of 37; it holds the peak's value against the plan's own line, that `<n>` alone finds a number below nought nowhere, that a hyphen between two figures is no minus, that a minus the plan does not write is not found, and (3) and (4) above. Two older tests of that file and one of `tests/data/views4.test.ts` read the figures of every value's words again by a pattern that knew no minus: each now counts a figure written below nought too (my files; said to the prober before `views4.test.ts` was turned). `tests/data/sound-true-peak.test.ts` (the red of 0e2770bb): 3 of 3, not turned.
+
+MEASURED, with all laid but this section: `--check` exit 0; node --test pipeline/tests/ 502 of 502, counted with my uncommitted `pipeline/tests/soundtriggers.test.mjs` in the worktree, which is in no commit; tsc --noEmit exit 0 (run again after the word in `views4.test.ts`); vitest tests/data and tests/sound whole (8:00 to 8:09 AM MT): 178 files, 1,398 tests, 2 failed in 2 files: `tests/data/views4.test.ts` l.171 (cured after it: that file and `sound-true-peak.test.ts` ridden alone, 35 of 35) and `tests/sound/plan-budget.test.ts` 1 of 7 at l.104. The whole list was NOT ridden again after the word in `views4.test.ts`.
+
+STILL RED ON THIS HEAD, NOT MINE TO TURN: `tests/sound/plan-budget.test.ts` l.104, on `sound_music_drop_dB`. It is the core math's builder's file. A RED THAT GROWS UNDER THE SAME LINE: by my reading of `src/sound/budget.ts` and the data (not ridden on the parent), 6 names of the sound are neither read by the budget nor named as waiting on 6c430d4d, 7 on this head (the new one is the peak); the expect stops at the first, the same name on both. His `agent/core_math_builder-q7-budget-day` (16018388) holds the mend and reads the peak by this name. This head rides in no round and no join by itself until his rows stand over it.
+
+MOVES `src/data/MANIFEST.json`. It stands beside `agent/pipeline_builder-sound-gate-fade` (18dc5821), both over 8ffe3f6b; whoever joins the two makes the MANIFEST and the records of the where file's lines anew by the build.
+
+NOT RUN: tests/lands, tests/sim, tests/app, tests/ui, tests/world, tests/scenes; the kit's checks.
+
+## O3341, the cure's road ruled; this record before the one file is opened (Dec 12, 2026, 7:49 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3341-peak`, over 0e2770bb (the failing test of O3341, the section below). This commit: this file alone.
+
+WHY THE CURE WAITED. At the red I did not know whether the reader of the plan's words takes a number written with a minus. Measured after it (4:20 AM MT, not committed): with a row for the peak in `pipeline/views.where.tsv` the build stops, the row's words "stand 0 times" in the plan; the reader takes no minus. I sent the lead two roads: (A) the reader learns a written minus, one file of `pipeline/lib`; (B) no file of `pipeline/lib`, the row reads the number without its sign under another name. My pick was (A).
+
+THE LEAD'S RULING (pb88, 7:38 AM MT): road (A). One file of `pipeline/lib`, by the road of his pb76 (3): the failing test first (0e2770bb, it stands), this record pushed before the file is opened; the reader learns a written minus and nothing else, with a clause that every other row stays the same; the name is `sound_true_peak_max_dB`.
+
+WHAT IS RED ON THIS LINE UNTIL THE CURE: `tests/data/sound-true-peak.test.ts`, 2 of 3, at l.47 and l.63 (measured at the red; not run again for this commit). It is pushed red, under its own name, so that the record stands at origin before the file is opened; it rides in no round and no join as it is.
+
+WHERE IT STANDS. 0e2770bb and `agent/pipeline_builder-sound-gate-fade` (18dc5821, O3354) both stand over 8ffe3f6b, side by side: neither holds the other. Both add rows to `pipeline/views.where.tsv` and move `src/data/MANIFEST.json` and this file; whoever joins the two makes the MANIFEST anew.
+
+A MEND: the header of the section below said 4:18 AM MT; the clock I read for it was 4:17:10 AM MT. It says 4:17 now.
+
+NOT RUN for this commit: anything. It turns no file that a check reads.
+
+## RED O3341: the true peak of the mix as a value of the prose (Dec 12, 2026, 4:17 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3341-peak`, over 8ffe3f6b (the tip of `agent/pipeline_builder-o3335-drum`; the keeper's row of 4:00 AM MT, behind O3335). This commit is the test only; the data is as on 8ffe3f6b.
+
+THE ASK. The core math's builder (3:56 AM MT) builds the limiter on the master and wants the peak it holds by name, no number typed in src. The plan writes it once, `game-plan/SOUND.md` l.176, a PROPOSAL line of the part on loudness: "with the true peak not above ... dB", a number written below nought. THE NAME: `sound_true_peak_max_dB`. I first gave him the end `_db` with a small b (3:58 AM MT): MY FAULT, corrected at 4:17 AM MT before any commit; the three names of that unit in the data end `_dB` as the plan writes it, and he reads the unit from the name's end. He builds on `_dB` (his word of 4:16 AM MT).
+
+RED, MEASURED (`tests/data/sound-true-peak.test.ts` alone, on this tree): 2 failed of 3, at l.47 (no row of `pipeline/views.where.tsv` names it) and l.63 (the prose holds no value of that name). The third (the plan writes the peak once, in a list line under the heading of the loudness, with a minus) is green. Nothing else was run for this commit.
+
+UNKNOWN at this commit: whether the reader of the plan's words takes a number written with a minus; no row of the where file reads one today. The test holds the value to the plan's number WITH its sign.
+
 ## O3354 BUILT: two times of the sound under what covers the whole screen, read from the plan's words (Dec 12, 2026, 6:35 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-sound-gate-fade`, over 8ffe3f6b (O3335): the RED b760fe1b, then this cure. NOT pushed at this writing: the reads go to the prober first. No file of `pipeline/lib` opened.
