@@ -32,7 +32,8 @@
 // window's ride is the ride a player in that window would get, not the computer's ride in another frame.
 // PICK (kit/addenda/030-the-chests-show.md l.45, rule 14, asks the show in the four windows and names no start a window's
 // ride is begun from): a window's ride takes the window's own view and cap row, not the stored ride's. To undo:
-// hand the stored start's view and cap row again (two words of the check).
+// hand the stored start's view and cap row again (two words of the check). Its code: the `view` and the `capRow`
+// read off the state `rideAt` made and handed to `startRun`, where a ride is begun.
 // MEASURED Dec 10, 2026: begun with the computer's view, a ride in the upright phone kept it only to the first
 // change of the boss's bar, where the page tells the rules its own window (the input `view`), and went another
 // way from there; a ride so begun is neither window's and proves less.
@@ -41,7 +42,8 @@
 // to, so no seed is sure of a state. The rides go by seeds in order from a first one, and what one ride did not
 // meet the next may: a state not met in SEEDS_TRIED rides of its level is a FAIL that says NOT MET, never a
 // quiet pass. PICK (kit/addenda/030-the-chests-show.md l.45, rule 14, names no ride that proves a chest's states; found by
-// riding, the check's own patience): the first seeds are the check's own (no number of the game), a pair for a window (a window with
+// riding, the check's own patience; its code is the one line of `FIRST_SEED`, and to undo it is to write other
+// seeds there): the first seeds are the check's own (no number of the game), a pair for a window (a window with
 // none takes the wide one's), each the first whose ride met its states: the boss ride's by riding seeds 1 to 4
 // of its level under Node on Dec 9, 2026 (the same seed held in all four windows on Dec 10); the war ride's by
 // this check's own rides on the page from seed 4 on Dec 10, 2026, as the rider rides now (the wide window and
@@ -69,7 +71,8 @@ const WINDOW = 'wide';
 /**
  * Where the check rides. PICK (kit/addenda/030-the-chests-show.md l.45, rule 14, names no ride that proves a chest's
  * states): the two levels are the check's own choice, the nearest that met the states, ridden by a kept-alive
- * knight with Redraw bought (each is held to the data below before a ride is begun). BOSS: a level of
+ * knight with Redraw bought (each is held to the data below before a ride is begun). To undo: the two names of
+ * `LEVELS` below, and `keptAlive` and `chestRedraw` in the start handed to `startRun`. BOSS: a level of
  * the first land whose first middle boss is no Runner and whose boss's chest takes boss_chest_odds_from_level5,
  * the greatest odds of a chest of five outside a war chest. WAR: the first level of the first land with a Runner.
  */
@@ -165,7 +168,7 @@ function doors() {
    * Where to ride to meet a boss that rides its ring round (a Runner): the first point the rider can be at as
    * soon as the boss, on a round inside the boss's own by twice its body (off its trail), by the boss's own
    * last step round the ring's middle and the rider's best step so far. PICK (kit/addenda/030-the-chests-show.md l.45, rule 14,
-   * asks the states and names no rider; the check's own craft, no number of the game): the rider meets a Runner
+   * names no ride that proves a chest's states and no rider; the check's own craft, no number of the game): the rider meets a Runner
    * inside its round by twice the Runner's body. To undo: the one line that calls `meet`.
    * MEASURED Dec 10, 2026, the iPad's window, LA1.3 seed 4, the Runner's health read every 120
    * ticks: a rider who rides at the Runner follows it round 6 to 9 L behind and harms it little (of 3,656,
