@@ -199,4 +199,42 @@ describe('the dev page and the stills tool: the words of --hits', () => {
     once(tool, 'wrapTurnsNothing: standIn ? null : files.plain.sha256 === files.whole.sha256');
     once(tool, 'backAsItWas: files.back.sha256 === files.whole.sha256');
   });
+
+  // A LOOK AT A STEP COSTS NO PICTURE. MEASURED Dec 13, 2026, 12:33:18 to 12:39:45 PM MT, tree 23b5678eb2772c1f24411a4346e6b77fa2fdfa30, the tool's first
+  // run: 1,471 looks of the wide window, a whole picture each, 387 s (about 0.26 s a look), so a ride looked at to its step 18000 would not end in the 900 s
+  // a run is given. The search reads the scene's list alone; a picture is drawn only where a cut is made (dev.ts, pngCut).
+  /** The tool's block of --hits: from its own `if` to the head of the block after it. */
+  const hitsBlock = (): string => {
+    const from = once(tool, "if (typeof a.hits === 'string') {");
+    return tool.slice(from, once(tool, "\n  // THE WILD HUNT'S MARK BY THE GAME'S OWN PAINTER, ITS FADE"));
+  };
+
+  it('the page lists a step by the scene\'s own draw of the state, and asks no picture of it', () => {
+    const says = once(page, '  listedNow(alpha: number): number {');
+    const text = page.slice(says, page.indexOf('\n  },', says));
+    expect(text, 'the scene\'s own draw, as show calls it').toContain('scene.draw(shownState(), alpha);');
+    expect(text, 'no picture asked').not.toContain('render');
+  });
+
+  it('the tool looks at a step by that word', () => {
+    expect(hitsBlock()).toContain('d.listedNow(0);');
+  });
+
+  it('the tool asks a whole picture at no look: a picture is drawn by a cut alone', () => {
+    expect(hitsBlock()).not.toContain('d.show(');
+  });
+
+  it('the tool writes down the size of every body it saw, by look and form (a stand-in of another ride reads its size there)', () => {
+    expect(hitsBlock()).toContain('sizesSeen: sizes');
+  });
+
+  it('the search ends at its last step, found or not, and the crowd\'s stretch is ridden after it', () => {
+    expect(hitsBlock()).toContain('const searching = (s) => s <= to && (wanted() || !stood);');
+    expect(hitsBlock()).toContain('if (!searching(s) && crowd !== null && s < crowd[0]) s = crowd[0];');
+  });
+
+  it('a stand-in is not laid where the ride brought that body alone to a hit, and its size may be that of such a body seen in the ride', () => {
+    expect(hitsBlock()).toContain('if (!stood && (taken[standAsked[2]] ?? []).includes(standAsked[1])) stood = true;');
+    expect(hitsBlock()).toContain("standAsked[3] === 'seen' ? sizes[`${standAsked[1]}|${standAsked[2]}`] ?? 0 : Number(standAsked[3])");
+  });
 });
