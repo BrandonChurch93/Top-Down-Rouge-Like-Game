@@ -17,11 +17,13 @@
 import './fit/limit-files';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
 import { compose } from '../../src/ui/compose';
 import ink from '../../src/ui/face-ink.json';
 import { COMMITTED, frameIn } from '../../src/ui/kit-register';
+import { widths } from '../../src/ui/own-words';
+import { capsOf } from '../../src/ui/strip-words';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { pinnedRect } from '../../src/ui/window-rule';
 import type { Pin } from '../../src/ui/window-rule';
@@ -45,6 +47,7 @@ interface Inputs {
   tools: { order: string[]; count_pt: number };
   heading: { plate_max_pt: number; clear_pt: number };
   well: { min_pt: number };
+  foot?: { clear_pt: number };
 }
 const inputs = (existsSync(INPUTS_FILE) ? JSON.parse(readFileSync(INPUTS_FILE, 'utf8')) : { floors: {}, rule: {}, families: {}, tools: { order: [] }, heading: {}, well: {} }) as Inputs;
 const SCALES = rules.text_scales;
@@ -99,6 +102,16 @@ const one = (h: Hand, name: string): Box => {
 const cardsOf = (h: Hand) => h.file.elements.filter((el) => el.name.startsWith('card ')).map((el) => one(h, el.name));
 const toolsOf = (h: Hand) => inputs.tools.order.map((id) => `tool ${id}`).filter((name) => h.carried.elements.some((el) => el.name === name)).map((name) => one(h, name));
 const inkTop = (b: Box, scale: number) => b.y + b.h / 2 - (CAPS * b.el.size! * (b.el.scales === false ? 1 : scale)) / 2;
+
+/** The painter, for its own sums of a word's place; asked for once a page's `navigator` stands, which its drawing library reads as it loads. */
+type Paint = typeof import('../../src/ui/paint');
+let paint: Paint;
+beforeAll(async () => {
+  if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
+  paint = await import('../../src/ui/paint');
+  // The widths' table, so that the composer tells a word its lines as the page does (src/ui/line-break.ts `linesTold`).
+  await widths();
+});
 
 describe('the Level up hand is laid by its script, by the boxes of the plan (addenda 037 rule 8 and 038)', () => {
   it('every moment of the hand stands laid for the three Text sizes, and each file is what the script lays', () => {
@@ -284,6 +297,64 @@ describe('the Level up hand is laid by its script, by the boxes of the plan (add
         }
       }
     }
+  });
+
+  // FOUND ON THE STILLS AFTER THE FIRST CURE (the lead's sa151 (3) of Dec 13, 2026, 1:32 AM MT, by his eye and a
+  // count of pixel rows: "at Text 100 the tails of the lower line reach the inner dark line of the rim, no clear
+  // row between"; "my wish is that no tail touches that line at any Text size (one clear point, or what your rule
+  // gives)"). The clause above reckons the ink as a browser lays a line, the face in the middle of its height.
+  // THE PAGE SETS A BLOCK OF LINES ANOTHER WAY (src/ui/strip-words.ts `capsOnPlates`, the lead's ruling (A) of
+  // Dec 7, 2026: "a block of lines by the top of its first capitals and its last baseline"; a word of one line
+  // by its capitals; src/ui/paint.ts `wordPlace`: the first baseline on a whole point): MEASURED on the stills,
+  // the last baseline of the Whetstone's two lines stood 2 pt lower than that clause reckons at Text 100 and 125.
+  // So this clause asks the page itself: the composer's own items in every window of the family, each baseline
+  // by the painter's own sums, the deepest tail of the face under it.
+  it('as the page sets it, no tail of what a card says touches the band of its frame, and a clear the inputs name stands between (sa151 (3))', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    const face = ink as unknown as { rise: number; fall: number; weights: Record<string, { tails: Record<string, number>; hangs: Record<string, number> }> };
+    const clear = inputs.foot?.clear_pt;
+    const said = (text: string) => text.replace(/\s+/g, ' ').trim();
+    const touching: string[] = [];
+    let asked = 0;
+    for (const window of WINDOWS) {
+      const core = makeCore(window);
+      const lay = core.layout();
+      const unit = core.window().deviceScale;
+      for (const h of hands.filter((hand) => hand.family === lay.family)) {
+        const { items, controls } = compose(h.file, lay, { overScene: true, words, nameOf, deviceScale: unit });
+        for (const card of cardsOf(h)) {
+          const drawn = controls.find((c) => c.name === card.name)!.drawn;
+          const band = frameIn(COMMITTED, card.el.part!, card.el.slice_pt)!.band * lay.pxPerUnit;
+          for (const el of card.el.children!.filter((child) => child.text_key !== undefined && !child.name.startsWith('badge '))) {
+            const text = said(words(el.text_key!, el.vars as Record<string, string | number> | undefined));
+            const item = items.find((it) => it.kind === 'text' && said(it.told?.join(' ') ?? it.text) === text && it.rect.x >= drawn.x && it.rect.x + it.rect.width <= drawn.x + drawn.width && it.rect.y >= drawn.y);
+            expect(item, `${window}, ${h.name}: the composer lays "${text}" of ${card.name}`).toBeDefined();
+            if (item === undefined || item.kind !== 'text') continue;
+            asked += 1;
+            const lines = item.told?.length ?? 1;
+            const line = item.sizePx * Math.max(item.lineHeight, 1);
+            const weights = face.weights[String(item.weight)]!;
+            // The deepest ink under the baseline of the last line: the tails and the hanging marks of its own letters.
+            const last = item.told?.[lines - 1] ?? item.text;
+            const deep = Math.max(0, ...[...last].map((letter) => weights.tails[letter] ?? weights.hangs[letter] ?? 0)) * item.sizePx;
+            // A word of one line set by its capitals: their middle at the middle of its box (`inkRow`), less its lift.
+            const caps = item.caps === true && lines === 1 ? capsOf(item.sizePx, item.weight) : null;
+            // Else the painter's own place: the lines' block in the box, the first baseline on a whole point. A canvas
+            // whose own baseline is told as nothing over its top gives the baseline itself (`lineBox`, `wordPlace`).
+            const base = caps !== null
+              ? item.rect.y + item.rect.height / HALVES + caps / HALVES - (item.lift ?? 0)
+              : paint.wordPlace(item.rect, 'left', item.valign, 0, paint.lineBox(line, lines, { ascent: 0, content: line }, { rise: Math.round((face.rise * item.sizePx) / unit), fall: Math.round((face.fall * item.sizePx) / unit), unit }), 1).y;
+            const under = base + (lines - 1) * line + deep;
+            // The clear whole: the half point a baseline may be moved to stand on a whole point is the layer's to keep.
+            const most = drawn.y + drawn.height - band - (clear ?? 0) * lay.pxPerUnit;
+            if (under > most) touching.push(`${window}, ${h.name}: "${text}" of ${card.name} ends ${((under - most) / lay.pxPerUnit).toFixed(2)} pt too low`);
+          }
+        }
+      }
+    }
+    expect(asked, 'the sayings asked').toBeGreaterThan(0);
+    expect(touching).toEqual([]);
+    expect(clear ?? 0, `${INPUTS_FILE} names the clear between a card's last ink and its frame's band (foot.clear_pt)`).toBeGreaterThan(0);
   });
 
   // THE LEAD'S RULING sa150 (2) to (4) of Dec 13, 2026, 1:16 AM MT: "THE CARD GETS SHORTER BY ITS PICTURE WELL
