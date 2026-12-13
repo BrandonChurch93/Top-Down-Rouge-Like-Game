@@ -86,10 +86,22 @@ const stillPath = (dir, kind, screen, moment, window, text) => join(dir, kind, s
 let TRIAL = null;
 export const tryLay = (map) => { TRIAL = map; };
 
+/** THE COMPOSER'S PASS OVER A CARRIED LAYOUT (the third screens' helper, by the kit builder's lend of Dec 12, 2026,
+ * 8:09:22 PM MT; rows (p) and (q)). Where the game lays a piece of a carried file anew at its composer (the file
+ * stays the carry's; src/ui/one-middle.ts moves the Level up title across), the box a word's ink is looked for in
+ * is the box the composer lays, not the file's: before, a piece moved across was looked for where it had stood.
+ * A pure function of the carried file, file in, file out, handed in by the test for the rows it names; null (as
+ * it stands unless a test sets it): the file is read byte for byte as carried. IT MOVES THE BOX THE SEARCH STARTS
+ * FROM AND NOTHING ELSE: the ink is found on the painted still or the cell throws (`read`, "no ink"), and a
+ * piece the game did not move is then read off its place, a fault. Never laid over a tool's trial. */
+let COMPOSED = null;
+export const layAsComposed = (pass) => { COMPOSED = pass; };
+
 /** Every element of a carried layout with its box in px of a still `width` px wide (a child's box is in its parent's). */
 export function elementsOf(screen, moment, window, text, width) {
   const tried = TRIAL?.[`${moment}_${FAMILY[window]}${text ? `_t${text}` : ''}`];
-  const lay = tried ? { elements: tried } : JSON.parse(readFileSync(layoutPath(screen, moment, window, text), 'utf8'));
+  const carried = tried ? { elements: tried } : JSON.parse(readFileSync(layoutPath(screen, moment, window, text), 'utf8'));
+  const lay = tried || COMPOSED === null ? carried : COMPOSED(carried);
   const k = width / lay.elements[0].box[2];
   const out = [];
   const walk = (list, ox, oy) => {
