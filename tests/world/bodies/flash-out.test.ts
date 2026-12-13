@@ -54,6 +54,36 @@ interface FlashFound { at: string; part: string; makeable: string[]; kept: strin
 const isFlash = (frame: string): boolean => frame.startsWith(FLASH.prefix);
 const dirs = (path: string): string[] => (existsSync(path) ? readdirSync(path, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort() : []);
 
+/**
+ * What a tree lays for the two walks below to look at: its packs and its parts, by name.
+ * ROW O3353 (the lead's pm308 (6) of Dec 12, 2026, 4:04 AM MT: "a test that finds nothing to look at says so and
+ * fails"; his bod215 of 6:11 AM MT): on a tree that lays no pack.json and no part.json both walks found 0 parts and
+ * their clauses passed.
+ */
+function toLookAt(root: string): { packs: string[]; parts: string[] } {
+  const laid = (path: string): string => {
+    if (!existsSync(path)) throw new Error(`NOT RUN FOR THE TREE: ${path} is not laid`);
+    return path;
+  };
+  // the packs of the game by the list the packer keeps (src/world/sheets/packs.json), each with its pack.json laid
+  const list = join(root, 'src/world/sheets/packs.json');
+  const packs = (JSON.parse(readFileSync(laid(list), 'utf8')) as { packs: string[] }).packs;
+  if (packs.length === 0) throw new Error(`NOT RUN FOR THE TREE: ${list} names no pack`);
+  // the parts the source lays, by the name each part.json says (or its folder's), as walkSource reads them
+  const source = new Set(dirs(join(root, 'assets-src')).filter((dir) => existsSync(join(root, 'assets-src', dir, 'part.json')))
+    .map((dir) => (JSON.parse(readFileSync(join(root, 'assets-src', dir, 'part.json'), 'utf8')) as { part?: string }).part ?? dir));
+  const parts: string[] = [];
+  for (const pack of packs) {
+    const said = JSON.parse(readFileSync(laid(join(root, 'public/assets', pack, 'pack.json')), 'utf8')) as { parts?: Record<string, unknown> };
+    for (const part of Object.keys(said.parts ?? {}).sort()) {
+      if (!source.has(part)) throw new Error(`NOT RUN FOR THE TREE: no part.json under ${join(root, 'assets-src')} is laid for the part ${part} of the pack ${pack}`);
+      parts.push(part);
+    }
+  }
+  if (parts.length === 0) throw new Error(`NOT RUN FOR THE TREE: the packs of ${list} name no part`);
+  return { packs, parts };
+}
+
 /** Every pack under `<root>/public/assets/` whose frames have a box, part by part. */
 function walkPacks(root: string): FlashFound[] {
   const found: FlashFound[] = [];
@@ -118,6 +148,7 @@ describe('the flash frames the draw can make, by discovery', () => {
   });
 
   it('no part.json under assets-src/ names for a pack a flash frame the draw can make, but for the parts not yet out', () => {
+    expect(toLookAt(TREE).parts.length).toBeGreaterThan(0);
     console.info(line('assets-src/', source));
     expect(faults(source)).toEqual([]);
   });
@@ -136,6 +167,7 @@ describe('the flash frames the draw can make, by discovery', () => {
   });
 
   it('no pack under public/assets/ names a flash frame the draw can make, but for the parts not yet out', () => {
+    expect(toLookAt(TREE).packs.length).toBeGreaterThan(0);
     const found = walkPacks(TREE);
     console.info(line('public/assets/', found));
     expect(faults(found)).toEqual([]);
@@ -144,6 +176,44 @@ describe('the flash frames the draw can make, by discovery', () => {
   it('the layers the draw cannot make (FLASH.stored) stay named for the pack by the parts that have them', () => {
     const layered = source.filter((f) => f.kept.some((n) => FLASH.stored.some((l) => n.startsWith(`${FLASH.prefix}${l}`))));
     expect(layered.length).toBeGreaterThan(0);
+  });
+});
+
+describe('what a tree lays for the walks to look at (row O3353)', () => {
+  /** A tree under the system's temp place, made and removed here: the files given, each with its words. */
+  const tree = (files: Readonly<Record<string, string>>, ask: (root: string) => void): void => {
+    const root = mkdtempSync(join(tmpdir(), 'dusk-flash-laid-'));
+    try {
+      for (const [path, words] of Object.entries(files)) {
+        mkdirSync(join(root, path, '..'), { recursive: true });
+        writeFileSync(join(root, path), words);
+      }
+      ask(root);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  };
+  const NAMED = 'src/world/sheets/packs.json';
+  const WHOLE = {
+    [NAMED]: JSON.stringify({ packs: ['p'] }),
+    'public/assets/p/pack.json': JSON.stringify({ parts: { a: {} } }),
+    'assets-src/a-dir/part.json': JSON.stringify({ part: 'a' }),
+  };
+  const without = (path: string): Record<string, string> => Object.fromEntries(Object.entries(WHOLE).filter(([p]) => p !== path));
+  it('a tree that lays its named pack and that pack\'s part gives both by name', () => {
+    tree(WHOLE, (root) => expect(toLookAt(root)).toEqual({ packs: ['p'], parts: ['a'] }));
+  });
+  it('a tree that lays nothing is NOT RUN FOR THE TREE', () => {
+    tree({}, (root) => expect(() => toLookAt(root)).toThrow(`NOT RUN FOR THE TREE: ${join(root, NAMED)} is not laid`));
+  });
+  it('a tree whose named pack is not laid is NOT RUN FOR THE TREE', () => {
+    tree(without('public/assets/p/pack.json'), (root) => expect(() => toLookAt(root)).toThrow(`NOT RUN FOR THE TREE: ${join(root, 'public/assets/p/pack.json')} is not laid`));
+  });
+  it('a tree that lays no part.json for a packed part is NOT RUN FOR THE TREE', () => {
+    tree(without('assets-src/a-dir/part.json'), (root) => expect(() => toLookAt(root)).toThrow(`NOT RUN FOR THE TREE: no part.json under ${join(root, 'assets-src')} is laid for the part a of the pack p`));
+  });
+  it('a tree whose list names no pack is NOT RUN FOR THE TREE', () => {
+    tree({ ...WHOLE, [NAMED]: JSON.stringify({ packs: [] }) }, (root) => expect(() => toLookAt(root)).toThrow(`NOT RUN FOR THE TREE: ${join(root, NAMED)} names no pack`));
   });
 });
 
