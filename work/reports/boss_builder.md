@@ -1,5 +1,45 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 183: NO MOVER. ROW O966, A HOLDING TEST: A HELPER'S CHILD STANDS IN A GIANT'S CAP OF HELPERS. AND ROW O1407'S ONE STALE COMMENT IN breaker.ts
+
+WRITTEN 6:56 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o966`, three commits over the head of
+J 182, d716fa5baa288a9ae347f7e250f345abbdf93955: the test b67b3c08381b3dc8b9357cf8972fdcf1f94c390c, the comment 3b3e3c3928031e336fca260964e6dc2ba85d84da, this record. Not
+joined with the eighth main 02dfdff035c829feb1a1b9021385ca3a125d15e6. The keeper's picks 1574 and 1582 of Dec 12.
+
+THE ROW O966 (kit/addenda/017-the-bodies-a-cap-counts.md, rule 3 and its UNKNOWN: "Whether a boss's count of
+its helpers sees a helper's child"). AS BUILT, read: the enemies' module bears a helper's child as a helper
+(src/sim/enemies/index.ts, childForm); a giant's call counts every living body of form 'helper'
+(src/sim/boss/index.ts, callHelpers). So the answer is YES. No test of mine held it. NO CODE CHANGES.
+
+THE TEST, new: tests/sim/boss/giant-helper-child.test.ts, 4 clauses on the boss's fixture. The cap is read by
+name off the plan (card G1); no number of the game is typed.
+1. The ground: a call on a clear field fills the cap.
+2. One child, then two, on the field before the cry: the cry brings out the room that is left; never more
+   helpers than the cap while the cry lasts.
+3. Two called helpers killed and two children in their places: the next cry calls none.
+4. A child that is gone leaves its place: the next cry fills it.
+SAID PLAINLY: as the data stands no kind a giant calls bears a child (a giant is the giant of a Swarmer, a
+Pack Flanker, a Charger or a Heavy). The child is put on the field by hand, as the enemies' module would
+bear it. The test holds the count for the day a kind that splits is called.
+
+MEASURED on d716fa5baa288a9ae347f7e250f345abbdf93955, each alone, niced, --fsModuleCache=false, Dec 12, 6:48 to 6:55 PM MT:
+- tsc --noEmit: exit 0, with the test laid; exit 0 again with the comment laid.
+- the test: exit 0, 4 passed of 4.
+- A KILL, to show the test bites: callHelpers' count turned to count none, for one ride: exit 1, 3 failed
+  and 1 passed of 4 (l.76, l.97, l.111). The line laid back, the file's md5 as before.
+- Lowest free disk 2,230 MB.
+NOT RIDDEN: the rest of tests/sim/boss; any real ride; the whole list. No stored ride can move: a test and a
+comment alone.
+
+THE ROW O1407 (role.ts's RoleName and the Breaker). Stale for my files: RoleName holds 'Breaker' today. One
+comment of mine still said "until RoleName holds 'Breaker' the word is typed here" (src/sim/boss/breaker.ts,
+over BreakerSignature). Turned to what stands: the type keeps a Breaker's signature to the one word. Three
+lines out, three in, a comment alone.
+
+A WORKING PICK (rule 24): this head stands OVER the head of J 182 and not beside it, so that the two records
+lie in one order in this file. UNDO: the two commits taken over c8c80272d7c123ca4dd2b37eeec5e1d40674dcf8 by a join, the
+record's place settled there.
+
 ## J 182: A MOVER BY THE RULE (NO STORED RIDE MEASURED). ROW O1137, THE BOSSES' HALF: THE BOGGART'S STRIP ENDS AT THE RING'S WALL, AND WHAT STANDS OUTSIDE THE RING DENIES NONE. ONE CLAUSE OF THE SCAFFOLD BUILDER'S TEST TURNED ON HIS YES. AND THE WORKING PICKS OF THIS EVENING, EACH WITH ITS UNDO
 
 WRITTEN 6:46 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o1137`, three commits over my ONE head
