@@ -1,0 +1,54 @@
+{
+ "what": "the two pictures passed in with the ward's take 1 (the look), in this order",
+ "row": "O1565, fault (10)",
+ "first": {
+  "file": "ward take 1 input the ward by script - 1400x1400.jpg",
+  "bytes": 1705838,
+  "sha256": "5a5c4cd576364288227f24e7f32bdb57490add6168ea6c2db2fae2de70681b3e",
+  "px": [
+   1400,
+   1400
+  ],
+  "jpeg_quality": 95,
+  "cut_of": "proof_ward.py's view (the ward by script on the committed still WITH the ring), built once in memory",
+  "box_of_the_view": [
+   324,
+   136,
+   1724,
+   1536
+  ],
+  "the_view_px": [
+   2048,
+   1536
+  ],
+  "the_rings_middle_px": [
+   1024.0,
+   1031.5
+  ],
+  "the_rings_radius_px": 630.6,
+  "px_a_L": 78.8275567533569
+ },
+ "second": {
+  "file": "ward take 1 input approved bridge and path - 836x470.png",
+  "bytes": 840713,
+  "sha256": "c9f4183c918b2dc960d56116b5d7e5f1a467398f6a4d5062ac91cc5daa296fc2",
+  "px": [
+   836,
+   470
+  ],
+  "cut_of": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+  "the_approved_pictures_sha256": "cf5179cb4859f71e782269ed8f6b6c1e0a7bbea61c0ea6743a26c254bc3f98a0",
+  "box": [
+   836,
+   0,
+   1672,
+   470
+  ],
+  "px_untouched": true
+ },
+ "picks": {
+  "1": "the square about the ring: the ring and 69 px at each side",
+  "2": "the approved cut: the bridge, its path and the meadow",
+  "3": "the first picture a JPEG of quality 95"
+ }
+}

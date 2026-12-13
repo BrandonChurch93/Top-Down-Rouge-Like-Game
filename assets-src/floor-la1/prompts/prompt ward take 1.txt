@@ -1,0 +1,19 @@
+Edit the first image. It is a screenshot of a top-down action game in a crisp hand-painted 16-bit game-art style, seen steeply from above: a sunlit meadow at the foot of a ruined border keep, and in it a round fighting ground shut in by a ring of sharpened wooden stakes with blue pennants. Inside the ring stand a lord in dark blue steel with a poleaxe and, below him to the left, a small knight in a red cloak on a brown horse with a lance. The ring is cut off by the picture's lower edge.
+
+Keep exactly as they are: the lord; the knight and his horse; the ring of stakes with its posts and pennants; and everything outside the ring: the grass, the earth, the plants, the loose groups of small slabs and all else. Their places, sizes and colours do not change. Same framing and same size as the first image.
+
+Change ONLY the ground inside the ring. Today it is a placeholder: a flat mat of small tan cobbles, all alike. Paint in its place THE LORD'S WARD: the old paved court inside the broken gate of a border keep, in sunlight.
+
+1. LARGE FLAGSTONES, FEW AND BROAD. Each flag is about as long as the knight's horse is long: several times the size of the placeholder's cobbles, so that only some ten to fourteen flags lie across the whole ward. They are unlike in length and width, roughly four-sided, cut by hand, and laid shut in loose courses that run in the SAME TWO SLANTING DIRECTIONS as the lines of the placeholder: keep that slant, it is the game's camera. No small cobbles, no setts, no bricks, no woven pattern.
+
+2. THE SEAMS ARE WHAT A RIDER STEERS BY. Narrow dark joints between the flags; the long seams run on clearly from one side of the ward to the other, so that straight lanes can be judged by them. Moss and short grass grow in the joints here and there, and a few joints are wider than the rest.
+
+3. WORN BY CENTURIES. Rounded corners, hairline cracks, a chipped edge here and there, one or two flags broken in two or sunk a little; paler, smoother paths where feet and hooves have gone; a little grit and a few dry leaves in the corners. No flag is exactly like another.
+
+4. SUNLIT. Warm low sun from the same side as in the second image. The flags are pale and warm, like the slabs of the stone bridge and of the path to it in the second image: lighter and less yellow than the placeholder. The edges of a flag that face the sun are a little lighter, the joints lie in shade. The lord and the horse throw a short soft shadow on the flags, away from the sun.
+
+5. THE EDGE. The paving runs up to the foot of the stakes all round. In a few places at the edge a flag is broken or missing and a little grass shows there. No grass anywhere else inside the ring.
+
+NOTHING ELSE inside the ring: no rubble, no crate, no spike, no puddle, no rug, no emblem, no circle or ring drawn on the floor, no glow.
+
+Style: match the second image, a part of the game's approved painting of this land: its bridge and paved path show how this painter lays slabs shut: broad, flat, pale and warm, with moss in the joints; its meadow shows the grass that stays outside the ring. Crisp fine strokes, thin dark outlines, muted warm colours. No text, no labels, no interface, no frame, no new characters.
