@@ -730,6 +730,57 @@ describe('the frost line\'s breath, from its keys', () => {
     }
     expect(faults).toEqual([]);
   });
+  it('ROW O1147, THE SECOND HEAD (the lead\'s fx196a (3), Dec 13, 2026, 4:39 PM MT: "a failing test first at a grown reach"): AT EVERY REACH OF THE RULES THE BREATH BEGINS AT THE RIDER\'S ROUND. The game\'s own painter of the look (mutationLines), on an item of the scene\'s kept time, at each stage, right and left, at the least reach the data allows, at the stage\'s own and at the greatest (mutation_reach_mult_bounds): the place of each cone key that stands on the rider\'s round at the key\'s own size (rider_body_radius_L from the cone\'s point) is laid ON the round; where the key\'s paint begins on the cone\'s middle (measure.py) is laid at or beyond the round and no farther past it than the bar; the key\'s place at the stage\'s length is laid at the rules\' reach; and the key is as broad as the reach makes the cone', () => {
+    // MEASURED on the drawn stills of the game's page (assets-src/fx-frost/RECIPE.md, the sheet of Dec 13, 2026, 4:20 PM MT): at a reach of
+    // 2 L where the key's own is 1.6 the paint began 0.46 L from the rules' point, the round being 0.36 L, for the painter sized the key
+    // from the cone's POINT by the reach; at a reach under the key's own the same law laid the paint INSIDE the round.
+    // PICK of the effects painter, the bar NEAR (the same tenth of an L past the round as the clause of the keys' own size above; no line
+    // of the plan names a bar for the breath's paint; a working look's, under the lead's fx20). To undo: the constant below.
+    const NEAR = 0.1;
+    const FROM = 300, UNTIL = 306;
+    const round = settingNumber('rider_body_radius_L');
+    const [lo, hi] = settingNumbers('mutation_reach_mult_bounds') as [number, number];
+    expect(lo < 1 && 1 < hi).toBe(true);
+    const rows = frostMeasured.rows as unknown as { deg: number; side: string; beginsOnTheMiddleL?: number }[];
+    const line = mutationLines(book).find((l) => l.look === MUTATION_FROST)!.painter;
+    // every bar is read at every stage, side and reach, and what fails is said together, so one run shows each bar's figure
+    const faults: string[] = [];
+    for (const s of stages) {
+      for (const side of ['right', 'left'] as const) {
+        const begins = rows.find((r) => r.deg === s.deg && r.side === side)!.beginsOnTheMiddleL!;
+        expect(begins).toBeGreaterThanOrEqual(round);
+        for (const k of [lo, 1, hi]) {
+          const reach = s.lengthL * k;
+          const kept = cone(s, 1, { size: reach, angle: side === 'right' ? 0 : Math.PI, stateSince: FROM, until: FROM, endAt: FROM, keptUntil: UNTIL });
+          let pictures = 0;
+          // the figure farthest from what is looked for, of all the pictures of the kept time
+          const worst = { round, near: Number.POSITIVE_INFINITY, far: Number.NEGATIVE_INFINITY, reach, broad: 0 };
+          for (let now = FROM; now <= UNTIL; now++) {
+            for (const p of ofCone(run(line, kept, now))) {
+              const f = book(p.frame)!;
+              // how far along the cone, from the rules' point, the picture as laid holds the place that is `x` L from the key's own anchor at its own size
+              const lands = (x: number): number => (f.ax + x / f.wL - p.ax) * Math.abs(p.sx);
+              pictures += 1;
+              if (Math.abs(lands(round) - round) > Math.abs(worst.round - round)) worst.round = lands(round);
+              worst.near = Math.min(worst.near, lands(begins));
+              worst.far = Math.max(worst.far, lands(begins));
+              if (Math.abs(lands(s.lengthL) - reach) > Math.abs(worst.reach - reach)) worst.reach = lands(s.lengthL);
+              worst.broad = Math.max(worst.broad, Math.abs(p.sy - f.hL * k));
+            }
+          }
+          const at = `stage ${s.deg} ${side}, the reach ${k} of the stage's own (${pictures} pictures)`;
+          if (pictures === 0) { faults.push(`${at}: nothing is laid`); continue; }
+          // PICK of the effects painter, THE LAW OF THE CURE: along the cone the keys are stretched FROM THE RIDER'S ROUND, so the key's place on the round stays on the round to the letter (no line of the plan says how the breath's paint follows a reach other than the stage's own; the lead's fx196a (3) asks a failing test at a grown reach and names no law; a working look's, under the lead's fx20).
+          // To undo: this bar out; then the bar of the paint's begin alone holds the round, which lets a law from the cone's point through at the grown reach (0.4558 L, inside NEAR).
+          if (!(Math.abs(worst.round - round) <= 1e-9)) faults.push(`${at}: the key's place on the rider's round is laid ${worst.round.toFixed(4)} L from the point, the round being ${round}`);
+          if (!(worst.near >= round - 1e-9 && worst.far <= round + NEAR)) faults.push(`${at}: the paint begins ${worst.near.toFixed(4)} L from the point on the cone's middle`);
+          if (!(Math.abs(worst.reach - reach) <= 1e-9)) faults.push(`${at}: the key's far place is laid ${worst.reach.toFixed(4)} L from the point, the reach being ${reach}`);
+          if (!(worst.broad <= 1e-9)) faults.push(`${at}: a key is not as broad as the reach makes the cone, by ${worst.broad.toFixed(4)} L`);
+        }
+      }
+    }
+    expect(faults).toEqual([]);
+  });
   it('obeys the slider, and never over the most', () => {
     const s = stages[0]!;
     for (const t of [0, 0.2, 0.45, 0.8]) {
