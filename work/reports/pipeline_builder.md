@@ -2,6 +2,41 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Row O3766, the watch of the food gives ground (the lead's pb147): the cure of tests/data/food-in-play.test.ts, tests alone; and what row O3464 still owed this record (Dec 13, 2026, 1:13 PM MT, clock read)
+
+THE HEAD: two commits on the one name agent/pipeline_builder-o3766-food-watch over da284e692bb9417bb869d52c10ad093db452d616 (the one parent of the boss builder's red 00054a7748f1888ffe1a226674a1125a5716b6d3 of row O3464; NOT under main 48c727d8190b75617725200e34f229c76987478a): first the one test file alone, then this section alone (the prober's reading of the lead's two lines, 1:12:56 PM). No file of src turns; no made file turns; src/data/MANIFEST.json does not move; NOT A MOVER. Reds this head carries without a cure: NONE.
+
+THE RED FIRST, MEASURED twice before the cure, the test as it stood (blob f274b8173eaf301a449a9c9c9f081e3add504d3e, 164 lines):
+- in the clone at 00054a7748f1888ffe1a226674a1125a5716b6d3 with my seven files of row O3464 turned, as file 55 of the list: 11:44:22 to 11:45:30 AM, exit 1, 1 failed and 2 passed of 3;
+- in the base tree /home/user/workspace/dusk-knight-o3464-base at 00054a7748f1888ffe1a226674a1125a5716b6d3 (5,692 paths laid, none of mine turned): 12:24:51 to 12:26:01 PM, exit 1, 1 failed and 2 passed of 3, at l.156: seed 3, the Roast Haunch of 600.0 s, 85.17333333332932 against 85.17166666666266, a difference of 0.0016666666666651508.
+- THE READING (a probe of my own, untracked, never staged, 12:33:07 to 12:34:18 PM in the base tree, 1 passed of 1): four meals on seed 3; at 560.2 s the build's regenPerS turns from 0 to 0.1; one step of the contract is 0.016666666666666666 s, so one step of that regeneration is 0.0016666666666666668; the meal of 600.0 s is the one meal taken after the turn, and its step sends no event for the share of time. STATED by the landing builder: on the tip of the cut the file read 3 of 3.
+
+THE RULING (pb147, 12:37 PM): the watch gives ground, the game stays; no src turns and no event is added. The plan's line: game-plan/BALANCE-build.md l.40.
+
+THE CURE, 20 lines in and 5 out of the one file (164 lines to 179), by the lead's four bounds:
+- (a) no meal is dropped and no place is loosened: the line that compares (now l.171) keeps its nine places;
+- (b) the sum it looks for is the health before, what the food gave, then the least of one step of the regeneration and what he still misses; nothing where the contract holds the regeneration (isRegenHeld of the step's state) and nothing at no health;
+- (c) that share is READ: regenPerS of the step's own state times stepSeconds() of the contract; no number of the game is typed;
+- (d) the line that says what a mixed meal is stands letter for letter: a regeneration does not make a meal mixed, it is counted.
+
+WHAT WAS RIDDEN, MEASURED, each ride alone, niced, by the bin, --fsModuleCache=false:
+- in the clone at 944b62132acbbaef29cafefd8047d85d637f9a0e, the cured file laid over the test and laid back by its sum after: tsc 1:00:21 to 1:00:48 PM, exit 0, 0 lines; the cured test 1:00:53 to 1:02:04 PM, 3 passed of 3; of the four meals of seed 3 the meal of 600.0 s alone bears a share of time (0.0017 as the test prints it).
+- THE ONE MADE CONTROL (pb147 (2)), in the clone, 1:02:20 to 1:03:32 PM: ONE line of src/sim/rider/index.ts (l.2638, a file that is not mine; the blob 0e78505d7522d95b12357038ab2b55744a3f667d, the same at 944b62132acbbaef29cafefd8047d85d637f9a0e and at da284e692bb9417bb869d52c10ad093db452d616) turned on disk so that the food gives 0.001 less than it says, never staged, laid back to d68b4c4f1d59aac63f3d9e4c643ed9d7: 1 failed and 2 passed, red at l.171 at the meal of 142.5 s, 74.999 against 75. WHAT IT SHOWS, in floor reader 5's reading, which I take: that meal bears no share of time, so the control shows that the nine places still bite under a sum smaller than one step of the regeneration (0.001 under 0.0016666666666666668), so the share cannot hide a wrong gift of that size; the new term itself is borne by the red before the cure and by the green at the meal of 600.0 s. It went under the lead's pb147 (2) and cm263 and was told after; the prober's rule from 1:08:26 PM: a made control on a file that is not mine goes to floor reader 5 as text first and rides on his GO.
+- in the base tree at da284e692bb9417bb869d52c10ad093db452d616, on the new local name, the cured test laid (md5 20c7780372fb432d79cdb1d1dfb192e1): 1:10:39 to 1:11:49 PM, exit 0, 1 file passed, 3 passed of 3; the same four meals, the same one share.
+
+WHAT WAS NOT RIDDEN, said plainly:
+- nothing on main and nothing on the tip of the cut; no list of tests and no other test file over this head; tsc was run in the clone at 944b62132acbbaef29cafefd8047d85d637f9a0e alone, NOT in the base tree at da284e692bb9417bb869d52c10ad093db452d616;
+- no seed but those the test rides itself; no meal on a step where the contract holds the regeneration, and none where the health still missing is less than a step's share: those two arms of the new sum are borne by no ride;
+- UNKNOWN: a meal on the very step where regenPerS turns. The test reads the rate from the state AFTER the step; whether the game mends by the rate before or after a hand is picked on that step I did not measure; on seed 3 no meal falls on such a step.
+
+MY SLIP on the way: the first text that laid the base tree on the new name (lay-ride-o3766.sh, b19a7dfb75ca4d4cf129970a9745ba0e) stopped at 1:07:33 PM, before the switch, nothing moved: its guard looked on disk for a path that is a shut line of that tree's index, and my mail had said one file leaves the tree, NOT MEASURED. The second form (73287626d58f72ff8ea7a7b45f73bfcc) ran once on the prober's YES by that sum, 1:10:35 to 1:11:49 PM. This record was a shut line there too and was opened by one line of that tree's own sparse list (151 lines to 152), 1:13:05 to 1:13:07 PM, on the prober's word, no fetch.
+
+OWED TO THIS RECORD FROM ROW O3464 (its head 944b62132acbbaef29cafefd8047d85d637f9a0e, PASSED 12:51:05 PM, pushed 12:53:58 to 12:54:06 PM to agent/pipeline_builder-o3464-clink-key; that head does not lie under this one):
+- THE ONE RIDE of the lead's pb143 (1): pipeline/tests/soundtriggers.test.mjs AS THAT HEAD HOLDS IT (blob ab0b75977cd12f9ec2a2b1e84426ca20924bab15, md5 265bb6568657efdcd95f087655cee55b), by node --test in a clean second tree at that head (/home/user/workspace/dusk-knight-o3464-clean, 10,613 paths laid), 12:49:14 to 12:49:19 PM, exit 0, 13 tests, 13 pass, 0 fail. THE KEPT TEXT OF THAT RIDE (the lead's sb118 (1) and sb119 (1)): /home/user/workspace/notes/o3464-clean-ride.txt, md5 7f46ed82fe09c8d4e175d1796be2f8b3, 27 lines, on this seat's disk and in no commit. The clean tree was taken out 12:58:46 to 12:58:49 PM on the lead's sb119 and the prober's line (free 3,182 MB before, 3,618 MB after).
+- The same path as it lies changed in my own tree (md5 46d35cc481ede670648b2379a0e95f6d, numstat 203 0) is in no commit, was ridden by nothing for that close, and is OWED TO THE SWEEP, which rests (pb143 (4)).
+- MY SLIP: the scratch folder /tmp/ku/r6/o3464 stood at 9,344,477 B, over its bound of 5,000,000 B, from 12:48:43 to 12:49:42 PM; two prints of my own were removed by whole path.
+- A FAULT of the texts for the clean tree that I had sent ahead at 11:45:45 AM: lines that shut a folder, put after the clone's 41 sparse lines, do not shut /assets-src/; found by reckoning before anything was laid, and the tree was laid from a list of 15 lines instead.
+
 ## O3351, the data's half AT ORIGIN: how this head rides (Dec 12, 2026, 7:22 AM MT, clock read)
 
 By the prober's word of 7:21 AM MT, in plain words. `agent/pipeline_builder-o3351-entry-keys` stands at origin as 2be0e080 (pushed 7:22 AM MT on his GO; twelve commits over 41f2e014).
