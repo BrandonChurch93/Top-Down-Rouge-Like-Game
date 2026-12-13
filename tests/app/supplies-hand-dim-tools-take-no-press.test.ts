@@ -1,27 +1,29 @@
-// OWED (floor reader 7's walks 274 to 276 of Dec 11, 2026, named to the keeper at 4:58 PM MT):
-// ON A HAND OF SUPPLIES ALONE THE TOOLS BANISH AND HOLD STAND DIM AND ARE TAKEN ALL THE SAME.
+// HELD (row O3225; found by floor reader 7's walks 274 to 276 of Dec 11, 2026, named to the keeper at 4:58 PM MT):
+// ON A HAND OF SUPPLIES ALONE THE TOOLS BANISH AND HOLD STAND DIM AND TAKE NO PRESS.
 //
 // THE PLAN. game-plan/GAME-PLAN-exact-rules.md l.33, C1: "On a fallback-only hand show all four dimmed, leave
 // counts unchanged, and require a fallback pick." game-plan/SCREENS-run.md l.1049, the fallback hand's
 // controls: "dimmed tools ignore input". C3 l.37 and C4 l.39: Hold and Banish target "one currently displayed
 // legal item, never a fallback".
 //
-// WHAT A PLAYER MEETS WHERE THIS FILE FAILS. Every item he may still be dealt is gone (banished, closed, at its
+// WHAT A PLAYER MET, AND MEETS AGAIN WHERE THIS FILE FAILS. Every item he may still be dealt is gone (banished, closed, at its
 // cap), so a hand comes with Heal and Gold alone; its four tools stand dim. He still holds a Banish, or a Hold.
 // He presses B (the hand's own shortcut of Banish), or the dim plate itself: the hand turns to the pick step
 // and says "Choose a card to banish." over two cards of which neither can be banished; a press on either does
 // nothing. The same for Hold: "Choose a card to hold.", and a press on a card puts the hand back. Nothing is
 // spent; but a dim control has taken his press and asked him for a choice that cannot be made.
 //
-// WHY, by reading. src/app/core.ts, the hand's tools (l.2530 to l.2537 at 02dfdff0; l.1844 to l.1851 at
-// 9fa3fcf9, where the walks were): Hold and Banish open
-// their pick step when a charge is left, and ask nothing else. The rules know better: src/sim/cards/told.ts
-// `toolTold` tells `noItem` for all four on such a hand, and the screen dims them by it. THE CURE IS NOT THIS
-// FILE'S AND NOT ITS WRITER'S.
+// WHY IT WAS SO, by reading. src/app/core.ts, the hand's tools (l.2530 to l.2537 at 02dfdff0; l.1844 to l.1851
+// at 9fa3fcf9, where the walks were): Hold and Banish opened their pick step when a charge was left, and asked
+// nothing else. The rules knew better: src/sim/cards/told.ts `toolTold` tells `noItem` for all four on such a
+// hand, and the screen dims them by it.
+// THE CURE (row O3225, by this file's writer on the loan of the file's owner, the screens and app builder):
+// src/app/core.ts opens the two pick steps where `toolTold` tells the tool `ready` and nowhere else, the word
+// the screen dims by. This file was red before it (12 of 16 on 9fa3fcf9) and is held by it.
 //
 // WHAT IS HELD, under Node, on each window of config/showcase.json:
 //   THE HAND OF SUPPLIES ALONE. Its four tools stand dim, each with its charge (the control, green today).
-//     1. OWED: Banish's plate pressed, Hold's plate pressed, and the key B ("Keyboard B is the dedicated
+//     1. Banish's plate pressed, Hold's plate pressed, and the key B ("Keyboard B is the dedicated
 //        Banish shortcut in the hand", C6 l.43) change nothing: the same screen and moment, the same charges.
 //     2. A card of supplies pressed is taken and the hand closes ("require a fallback pick"). Green today.
 //   THE CONTROL, green today and after: a hand that holds one item beside its supplies: Banish's plate opens
