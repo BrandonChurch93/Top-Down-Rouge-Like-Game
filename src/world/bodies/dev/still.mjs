@@ -26,6 +26,9 @@
 //   --join                 with --act: also the last tick of the strike and the first of the recovery (the join of two clips)
 //   --cuts 2               with --act: how many cuts the card must play (1 where none is given; a pair's is 2)
 //   --part, --within       with --act as with --death
+//   --game                 with --act: the game's own painted floor, marks and painters too (bodiesDev.floorOn, marksOn,
+//                          gameOn), named once before the ride: what they draw reads the state and changes nothing in
+//                          it; ACT.json says `game`
 //   --meet                 the page's rider rides towards an elite of a painted body once one lives, and stands still
 //                          while it attacks (else he rides his slow round, and no elite of LA1.1 catches him); the run is
 //                          then started with the contract's test switch keptAlive (RunStart, R11): he does not die
@@ -95,6 +98,8 @@ const MEET = a.meet !== undefined || CROSS;
 const RIDER = CROSS ? 'cross' : MEET ? 'meet' : 'round';
 /** --level LA1.2: another level than the first ride's (dev.ts, startRun: RunStart.level), where a body is first met later. */
 const LEVEL = typeof a.level === 'string' ? a.level : null;
+/** --game, with --act: the stills stand in the game's own floor, marks and painters (dev.ts: floorOn, marksOn, gameOn). */
+const GAME = a.game !== undefined;
 if (CROSS && typeof a.part !== 'string') throw new Error('--cross needs --part: the elite whose lane is crossed');
 const PAGE = '/src/world/bodies/dev/index.html';
 /** The ground of the strips: the page's own flat colour (proof.py takes it as the median of FX7-1's grass). */
@@ -389,6 +394,8 @@ try {
       const within = typeof a.within === 'string' ? Number(a.within) : 90;
       const only = typeof a.part === 'string' ? a.part : null;
       const cuts = typeof a.cuts === 'string' ? Number(a.cuts) : 1;
+      // --game: the game's own floor, marks and painters, once a page and before the ride (dev.ts: floorOn, marksOn, gameOn)
+      if (GAME) await page.evaluate(() => { window.bodiesDev.floorOn(); window.bodiesDev.marksOn(); window.bodiesDev.gameOn(); });
       const start = await page.evaluate(([sec]) => { const got = window.bodiesDev.rideTo(sec); window.bodiesDev.paint('on'); return got; }, [from]);
       const hz = Math.round(start.tick / start.clockS);
       const rode = await page.evaluate(([w, n, p]) => window.bodiesDev.rideToAct(w, n, p ?? undefined), [within, cuts, only]);
@@ -513,7 +520,7 @@ try {
   else if (typeof a.play === 'string') writeFileSync(at(`${OUT}/PLAY.json`), JSON.stringify({ browser: version, drawing, seed, part: a.part, every: typeof a.every === 'string' ? Number(a.every) : 3, floors: `${a.play}/floors.json`, packPxPerL: pack.pxPerL, stills: plays }, null, 2) + '\n');
   else if (typeof a.rim === 'string') writeFileSync(at(`${OUT}/RIM.json`), JSON.stringify({ browser: version, drawing, thin: String(a.thin), floors: `${a.rim}/floors.json`, packPxPerL: pack.pxPerL, stills: rims }, null, 2) + '\n');
   else if (typeof a.frozen === 'string') writeFileSync(at(`${OUT}/FROZEN.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.frozen), packPxPerL: pack.pxPerL, stills: frozen }, null, 2) + '\n');
-  else if (typeof a.act === 'string') writeFileSync(at(`${OUT}/ACT.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.act), rider: RIDER, keptAlive: MEET, packPxPerL: pack.pxPerL, stills: acts }, null, 2) + '\n');
+  else if (typeof a.act === 'string') writeFileSync(at(`${OUT}/ACT.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.act), rider: RIDER, keptAlive: MEET, game: GAME, packPxPerL: pack.pxPerL, stills: acts }, null, 2) + '\n');
   else if (typeof a.death === 'string') writeFileSync(at(`${OUT}/DEATH.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.death), packPxPerL: pack.pxPerL, stills: deaths }, null, 2) + '\n');
   else if (typeof a.probe !== 'string') writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ browser: version, drawing, seed, second, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
   console.log(`bodies still: ${version}, ${drawing}`);
