@@ -1,3 +1,218 @@
+## ROW O3675, FILES TWENTY-SEVEN TO THIRTY (NO FIND OF A FAULT). THE RECORD 4b4fd501 PUSHED. A RECORD ALONE.
+
+Written at 12:09:26 MT, Dec 13, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No stored ride moves. Free disk at the writing: 2746 MB (the megabyte of 1,000,000 bytes).
+
+- THE SWEEP SO FAR, thirty files: the twenty-six of the records below, and frostfire_maelstrom_sweep.test.ts 26 of 26, pyre_nova.test.ts 33 of 33, pyre_nova_anim_scale.test.ts 35 of 35, frostfire_maelstrom_anim_scale.test.ts 37 of 37 (MEASURED; the four sheets stand whole below). Of these 131 expects, 82 were seen red by a line of the code and 49 by the test's own line (teeth against src NOT SHOWN, each with its reason on its sheet). 121 controls, 121 rides, one a step; 4 base rides. Each ride stood alone under the prober's S3, with --fsModuleCache=false, and each turned file was laid back by its sum. No control was left live; no fault of the code was found. No test file changed: no head beyond this record.
+- THE NAMINGS AND THE TWO CLOCKS. Each of the four files was named to floor reader 3 before its first control rode, script and test attached. File twenty-seven: the naming went after the base ride (11:30:26 to 11:30:29) and before the first ride (11:30:44); I read no clock in that step, so BEFORE THE FIRST RODE is STATED for it. From file twenty-eight on, by floor reader 9's mail of 11:34:21, the naming bears its own clock read and the first control begins after the mail is sent (MEASURED, my clock reads and the raw lines): twenty-eight 11:39:36 and 11:39:53; twenty-nine 11:54:41 and 11:54:57; thirty 12:02:20 and 12:02:35. From file twenty-eight on the namings name the frames looked for by line (floor reader 9, 11:27:44).
+- OWED BY LINES ADDED (floor reader 9, 11:34:21), on files twenty-two to twenty-four of the record below: the sheet of file twenty-two says it was named to floor reader 9 at 10:57:08, before the first rode; the head of that record says UNKNOWN. The head is the true word. On floor reader 9's seat ctl22.py lay at 10:57:36, ctl23.py at 11:05:06, ctl24.py at 11:11:12 (STATED by him), each after the first ride by my sheets (10:57:27, 11:04:58, 11:11:02). BEFORE THE FIRST RODE is therefore STATED, not MEASURED, for all three.
+- READ BY FLOOR READER 3. File twenty-seven (his mail of 11:35:05): nothing not as looked for. File twenty-eight (his mail of 11:49:19): 30 rides, each once, every aim red at its own line, the four stops as I said them, the 33 rows of the sheet as the raw lines. File thirty (his mail of 12:09:03, come after this section was first written and set in before the commit): no figure not as the raw lines; 33 rides, AS WRITTEN 32, STOP 1; the five mended lines are as the test itself reads, measured by him on the test at my mail of 12:03:58, before any of the five results reached him; he rules nothing, and names one thing as floor reader 9's to weigh: l.199 is seen red by G199 alone, the STOP ride. File twenty-nine: sent to him at my clock read 11:59:56; his read is not in at this writing (UNKNOWN here).
+- THE STOPS OF FILE TWENTY-EIGHT, four, each named on its sheet: W81, X83, G127 fell at their aims with a red beside that I had not named; M131 fell at its aim with one line named beside that stayed green. Weighed by floor reader 9 (his mail of 11:50:33): all four count for their aims (for the first three he names K1's line of 11:02:48: STATED by him); nothing is counted from the reds not named; l.60 is not counted from M131. By his word one line was added to the sheet under M131 at 11:52:33 (the sheet below is the mended one, md5 62d18e047f1a798b8a5a7e5f1b5e78f1, 51 lines). 33 of 33 stands. He says the lead may rule otherwise on M131.
+- THE STOP OF FILE THIRTY, one, from a slip of mine (the slips, (4)): G199. Five controls not yet ridden bore the same slip in their lines looked for; the mended script went to floor reader 3 before any of them rode (clock read 12:03:58; the next ride began 12:04:15). The mended lines were named before those five rode but after I had seen G199's print: said on the sheet and to floor reader 3; floor reader 3's reading is above; whether l.199 counts from G199 is floor reader 9's to weigh, NOT WEIGHED at this writing.
+- THE PLATFORM ENDED MY TURN after the rides of file twenty-eight (the lead's idle132, 11:49 AM). What I hold of that stretch is what stands on disk: the raw lines, the logs and the sheet (written 11:46:35). The sheet's words on mails of that stretch (floor reader 9's of 11:42:07; a stop said at 11:44:29) are STATED by the sheet: I hold those mails no more. I sent the sheet again at my clock read 11:49:36; floor reader 3 had read it already (11:49:19).
+- LAID BY, read and not swept, with the reason (the lead's idle79 leaves these out): sunderlance_burst.test.ts (the evolved form of knight_lance.ts).
+- THE RECORD 4b4fd501c03fae539e177822b4561271d11ac4f4: PASSED by floor reader 9 at 11:34:21, no condition; K1's yes beforehand at 11:28:02; pushed once, 11:34:35 to 11:34:40, origin agent/weapons-o3162 from 677721e4 to 4b4fd501, read back the same sha (push12.out, 8 lines, md5 f99bc1541d88fe0da13d106705f9b3ce); K1's own read back at 11:35:13 (STATED by him). End lines to K1, floor reader 1 and the keeper; wb167 to the lead.
+- SLIPS OF MINE in this stretch: (1) wb167 bore the stamp 11:34:40, the end line of the push, not a clock read in its own step. (2) The naming of file twenty-seven bore no clock read (above). (3) File twenty-eight: four namings of the lines beside did not come true (above); each stopped the script and was said. (4) File thirty: in the naming I read four expects of the test's (6) two lines off (l.253 and l.254 crossed with l.257 and l.258); found at the first control that touched them, put right before the rest rode. (5) The line of the sheet of file twenty-two against the head of its record (above).
+- ROWS O3743 and O3748 (the keeper's, mine, tests alone, behind the sweep): not begun.
+- NOT RUN by me: npm test and npm run build (K1's line). This commit moves no code and no test, so no ride was owed for it.
+- WAITING, as before: O3562 part two and O3630 on the joins under my feet; O3631 a round after the tenth; the knot 52fbd611 a mover after the stored rides are made anew.
+
+# ROW O3675, THE TEETH OF tests/sim/weapons/frostfire_maelstrom_sweep.test.ts (md5 f4f67b00f566bc64c325b2a77d6f657a, 242 lines, 26 lines with an expect, 8 tests)
+Written at 11:34:12 MT, Dec 13, 2026. On my tree 4b4fd501c03fae539e177822b4561271d11ac4f4 (a record alone over 677721e4, local, not yet pushed; it moves no src and no test). src/sim/weapons/frostfire_maelstrom.ts md5 3a2a0490acaecde20d816d675453e46f, laid back by its sum after each ride. Against my base c981c69e neither file is moved by the tip or by the knot (by name: moved2.tip, n.knot).
+CALLERS' FRAMES in the raw lines: none looked for under a red at an expect (named so before the rides, with the lines that would show if a control threw in the weapon's step); none showed. Every kind is an AssertionError alone.
+
+| expect | red once, by | control (the line turned) | teeth against src |
+|---|---|---|---|
+| l.130 | T130: red at l.130 alone (1 of 8) | the test's own l.130, the bound turned about | NOT SHOWN |
+| l.131 | T131: red at l.131 alone (1 of 8) | the test's own l.131, the bound turned about | NOT SHOWN |
+| l.132 | T132: red at l.132 alone (1 of 8) | the test's own l.132, the bound turned about | NOT SHOWN |
+| l.136 | T136: red at l.136 alone (1 of 8) | the test's own l.136, the bound turned about | NOT SHOWN |
+| l.137 | T137: red at l.137 alone (1 of 8) | the test's own l.137, the bound turned about | NOT SHOWN |
+| l.148 | N148: red at l.148 alone (1 of 8) | frostfire_maelstrom.ts l.27 and l.86, two turns in one control: the rings are kept one level down in the slot's own (a MADE control) | SHOWN |
+| l.149 | I149: red at l.149, with l.237 beside (2 of 8) | frostfire_maelstrom.ts l.33: no fire ring is sent | SHOWN |
+| l.151 | K151: red at l.151 alone (1 of 8) | frostfire_maelstrom.ts l.86: no ring is dropped from the list | SHOWN |
+| l.161 | T161: red at l.161 alone (1 of 8) | the test's own l.161, the expect turned about | NOT SHOWN |
+| l.166 | H166: red at l.166, with l.187 and l.209 beside (3 of 8) | frostfire_maelstrom.ts l.37 and l.49, two turns in one control: the tell is listed on every tick (a MADE control) | SHOWN |
+| l.169 | F169: red at l.169 alone (1 of 8); D190 too | frostfire_maelstrom.ts l.48: the tell may stand from the tick the attack before began | SHOWN |
+| l.181 | T181: red at l.181 alone (1 of 8) | the test's own l.181, the expect turned about | NOT SHOWN |
+| l.182 | T182: red at l.182 alone (1 of 8) | the test's own l.182, the expect turned about | NOT SHOWN |
+| l.187 | W187: red at l.187 alone (1 of 8); H166 too | frostfire_maelstrom.ts l.48: the tell one tick short | SHOWN |
+| l.188 | T188: red at l.188 alone (1 of 8) | the test's own l.188, the expect turned about | NOT SHOWN |
+| l.190 | D190: red at l.190, with l.169 beside (2 of 8) | frostfire_maelstrom.ts l.49: two tells are listed where one stood (a MADE control) | SHOWN |
+| l.193 | Y193: red at l.193 alone (1 of 8) | frostfire_maelstrom.ts l.49: the tell's place across is laid for its place down | SHOWN |
+| l.209 | G209: red at l.209 alone (1 of 8); H166 too | frostfire_maelstrom.ts l.61: a ring's shape says it stands from a tick later | SHOWN |
+| l.210 | L210: red at l.210 alone (1 of 8) | frostfire_maelstrom.ts l.56: a ring past its growth is not passed by | SHOWN |
+| l.219 | T219: red at l.219 alone (1 of 8) | the test's own l.219, the expect turned about | NOT SHOWN |
+| l.227 | D227: red at l.227 alone (1 of 8) | frostfire_maelstrom.ts l.33: the fire ring starts with the ice ring | SHOWN |
+| l.228 | P228: red at l.228, with l.237 beside (2 of 8) | frostfire_maelstrom.ts l.68: the ice ring's hit rolls no crit | SHOWN |
+| l.229 | A229: red at l.229 alone (1 of 8) | frostfire_maelstrom.ts l.68: the ice ring's hit at half | SHOWN |
+| l.237 | Q237: red at l.237 alone (1 of 8); I149, P228 too | frostfire_maelstrom.ts l.79: the fire ring's hit rolls no crit | SHOWN |
+| l.239 | U239: red at l.239 alone (1 of 8) | frostfire_maelstrom.ts l.68: the ice ring leaves a Burn of its own, of twice its hit (a MADE control) | SHOWN |
+| l.240 | B240: red at l.240 alone (1 of 8) | frostfire_maelstrom.ts l.83: the Burn's basis is the hit with the shatter | SHOWN |
+
+SAID OF THE TEN WITH NO TEETH SHOWN (named so before the rides): each is a premise on the data or on the test's own hand (the count of ticks ridden, the place the test lays the knight at); no line of frostfire_maelstrom.ts is asked by it.
+SAID OF THE FOUR MADE CONTROLS (N148, H166, D190, U239; said so in the naming): none is a turn a slip would write; each is the smallest turn of the code found that falls at its expect. N148 and H166 are two turns in one control: the red shows that the expect can fail and names neither turn alone as the cause.
+SAID OF THE NOT SURE of the naming (the two beside of H166, U239, Y193): each fell as written.
+
+COUNT: 26 of 26 expects seen red once at the expect aimed at (bb120 (3)); 16 by a line of the code (16 controls in frostfire_maelstrom.ts), 10 by the test's own line (teeth against src NOT SHOWN). 26 controls, 26 rides, one a step (11:30:44 to 11:33:45, first start and last end of ctl27.out), one base ride (11:30:26 to 11:30:29, 8 of 8, its clocks in no raw line). All twenty-six, with the lines looked for of each and the frames, named to floor reader 3 before the first rode.
+Raw lines: ctl27.out 52 lines (two a control, the second AS WRITTEN twenty-six times) md5 0e3da9da7d4ae864c598e49ca1948392; script ctl27.py 66 lines md5 9fd913ce6598a91c5175277893b3dc8b; logs fs.<name>.log under /tmp/reads/hr/o3675/.
+
+# ROW O3675, THE TEETH OF tests/sim/weapons/pyre_nova.test.ts (md5 d67d999d37815daa8618142239a367f0, 175 lines, 33 lines with an expect, 40 tests)
+Written at 11:46:35 MT, Dec 13, 2026. On my tree 4b4fd501c03fae539e177822b4561271d11ac4f4 (a record alone, pushed; it moves no src and no test). src/sim/weapons/pyre_nova.ts md5 b33493d578264aaf57ff444a635533bf, laid back by its sum after each control, as the test was; `git status --porcelain` 0 lines after the last. Base ride 11:39:26 to 11:39:31, 40 of 40.
+THE TWO CLOCKS (floor reader 9, 11:34:21): the naming went to floor reader 3 with my clock read 11:39:36; it was delivered before the step of the first control began; that step read the clock at 11:39:53 at its head, and the first control's raw line starts at 11:39:53.
+CALLERS' FRAMES in the raw lines: none looked for under a red at an expect (named so before the rides, with the lines that would show if a control threw); none showed. Every kind is an AssertionError alone.
+
+| expect | red once, by | control (the line turned) | teeth against src |
+|---|---|---|---|
+| l.51 | T51: red at l.51 alone (1 of 40) | the test's own l.51, the expect turned about | NOT SHOWN |
+| l.52 | T52: red at l.52 alone (1 of 40) | the test's own l.52, the expect turned about | NOT SHOWN |
+| l.57 | D57: red at l.57, with l.60, l.84 in the same ride (18 of 40); X83, F128, M131 too | pyre_nova.ts l.44: the hit at half | SHOWN |
+| l.60 | D57: red at l.60, with l.57, l.84 in the same ride (18 of 40); X83, F128 too | pyre_nova.ts l.44: the hit at half | SHOWN |
+| l.74 | N74: red at l.74, with l.106 in the same ride (12 of 40) | pyre_nova.ts l.38: the wind-up one tick short | SHOWN |
+| l.79 | S79: red at l.79 alone (6 of 40); W80, L106 too | pyre_nova.ts l.25: the band's inner edge never under the start | SHOWN |
+| l.80 | W80: red at l.80, with l.79 in the same ride (6 of 40) | pyre_nova.ts l.38: the wind-up one tick long | SHOWN |
+| l.81 | W81: red at l.81, with l.99, l.120, l.127 in the same ride (14 of 40) | pyre_nova.ts l.64: the whole circle for the band (a MADE control) | SHOWN |
+| l.82 | O82: red at l.82 alone (6 of 40) | pyre_nova.ts l.24: the outer edge one step ahead | SHOWN |
+| l.83 | X83: red at l.83, with l.57, l.60, l.106, l.130 in the same ride (5 of 40); J132 too | pyre_nova.ts l.33: one ring on every row | SHOWN |
+| l.84 | E84: red at l.84 alone (6 of 40); D57 too | pyre_nova.ts l.72: the hit a hair over the row's (a MADE control) | SHOWN |
+| l.85 | A85: red at l.85 alone (6 of 40) | pyre_nova.ts l.72: the hit not told as an area hit | SHOWN |
+| l.86 | B86: red at l.86, with l.99, l.162 in the same ride (13 of 40) | pyre_nova.ts l.67: a line added after it, a second strike at the props on a ring's first tick (a MADE control) | SHOWN |
+| l.88 | K88: red at l.88 alone (6 of 40) | pyre_nova.ts l.79: no ring is dropped from the list | SHOWN |
+| l.96 | T96: red at l.96 alone (6 of 40) | the test's own l.96, the bound turned about | NOT SHOWN |
+| l.99 | I99: red at l.99 alone (6 of 40); W81, B86 too | pyre_nova.ts l.25: the inner edge at nothing | SHOWN |
+| l.106 | L106: red at l.106, with l.79 in the same ride (12 of 40); N74, G127, J132 too | pyre_nova.ts l.63: a ring ends one tick early | SHOWN |
+| l.116 | P116: red at l.116 alone (6 of 40) | pyre_nova.ts l.74: the push at half its reach | SHOWN |
+| l.117 | Y117: red at l.117 alone (6 of 40) | pyre_nova.ts l.74: the push's part down turned after it is laid (a MADE control) | SHOWN |
+| l.118 | V118: red at l.118 alone (6 of 40) | pyre_nova.ts l.74: the push from a point laid over the foe's line (a MADE control) | SHOWN |
+| l.119 | U119: red at l.119 alone (6 of 40) | pyre_nova.ts l.74: a push of nothing is laid where none was (a MADE control) | SHOWN |
+| l.120 | Z120: red at l.120 alone (6 of 40) | pyre_nova.ts l.74: a second hit where the push says no (a MADE control) | SHOWN |
+| l.127 | G127: red at l.127, with l.106, l.120 in the same ride (3 of 40) | pyre_nova.ts l.36: the second ring starts with the first | SHOWN |
+| l.128 | F128: red at l.128, with l.57, l.60 in the same ride (16 of 40) | pyre_nova.ts l.76: the first ring leaves a Burn too | SHOWN |
+| l.130 | X83: red at l.130, with l.57, l.60, l.83, l.106 in the same ride (5 of 40) | pyre_nova.ts l.33: one ring on every row | SHOWN |
+| l.131 | M131: red at l.131, with l.57 in the same ride (2 of 40) | pyre_nova.ts l.76: no ring leaves a Burn | SHOWN |
+| l.132 | J132: red at l.132, with l.83, l.106 in the same ride (3 of 40) | pyre_nova.ts l.36: the gap of the second ring twice as long | SHOWN |
+| l.144 | H144: red at l.144 alone (1 of 40) | pyre_nova.ts l.36 and l.46, two turns in one control: a ring keeps the place across it was sent from (a MADE control) | SHOWN |
+| l.157 | T157: red at l.157 alone (1 of 40) | the test's own l.157, the bound turned about | NOT SHOWN |
+| l.161 | C161: red at l.161 alone (1 of 40) | pyre_nova.ts l.43: the cap on the radius left out | SHOWN |
+| l.162 | B86: red at l.162, with l.86, l.99 in the same ride (13 of 40) | pyre_nova.ts l.67: a line added after it, a second strike at the props on a ring's first tick (a MADE control) | SHOWN |
+| l.171 | T171: red at l.171 alone (1 of 40) | the test's own l.171, the bound turned about | NOT SHOWN |
+| l.173 | R173: red at l.173 alone (1 of 40) | pyre_nova.ts l.29: the cooldown times the attack-rate word | SHOWN |
+
+RED BESIDE, NOT NAMED BEFORE THE RIDE (floor reader 9, 11:42:07; not counted from these rides): l.120 and l.127 under W81; l.106 under X83; l.120 under G127. Each of the three lines is counted by a control named for it beforehand (Z120, G127, L106). The script wrote STOP at each of the three; each was said to floor reader 3 before the next control rode (11:40:38, 11:41:14, 11:44:02); none was ridden again.
+NAMED BESIDE AND STAYED GREEN: l.60 under M131 (the script wrote STOP for the two lists not being equal; said at 11:44:29 before the next rode). M131 fell at its aim l.131 and at l.57.
+LINE ADDED at 11:52:33 MT (floor reader 9, 11:50:33): under M131, l.60 NAMED BESIDE, STAYED GREEN; nothing is counted for l.60 from M131; l.60 keeps the tooth of D57 (AS WRITTEN). The turn ridden was the turn named (pyre_nova.ts l.76, one line, as ctl28.py has it). My read of the cause, STATED from the test's l.46 to l.60, not measured: l.57 holds one target inside the row's unit and one Burn tick, l.60 holds the crowd inside the check's own tolerance; the two bounds are not one, and the Burn left out moved the row of two rings past the first and not past the second. By how much each stood from its bound under M131: UNKNOWN (no number was printed; no second ride).
+SAID OF THE FIVE WITH NO TEETH SHOWN (named so before the rides): each is a premise on the data (the count of rows, the form of the last row, a bound among the data's numbers); no line of pyre_nova.ts is asked by it.
+SAID OF THE EIGHT MADE CONTROLS (W81, E84, B86, Y117, V118, U119, Z120, H144; said so in the naming): none is a turn a slip would write; each is the smallest turn of the code found that falls at its expect. H144 is two turns in one control: the red shows that the expect can fall, not which of the two it guards.
+SAID OF THE NOT SURE of the naming: N74, W80, B86, F128, J132 fell as written with their lines beside; O82, V118, R173 fell at their aims alone; X83, G127 and M131 as said above.
+ONE STEP WITH NO PRINT: the step of B86 ended with no output on my side; the ride itself was whole (raw line 11:41:41 to 11:41:44, AS WRITTEN, its log of 11:41:44, both sums and the tree read right after: equal, 0 lines, nothing running). It was not ridden again.
+
+COUNT: 33 of 33 expects seen red once at the expect aimed at (bb120 (3)); 28 by a line of the code (25 controls in pyre_nova.ts), 5 by the test's own line (teeth against src NOT SHOWN). 30 controls, 30 rides, one a step (11:39:53 to 11:45:41, first start and last end of the raw lines); 26 AS WRITTEN, 4 with the script's STOP as said above. No fault of the code shown; no control left live; no test file changed, so no head.
+Raw lines: ctl28.out 60 lines (two a control) md5 ab0fef6b8faf407dbe49009b7ace8d43; script ctl28.py 73 lines md5 5b212d341bf0a15050f602678e086a9f; logs pv.<name>.log under /tmp/reads/hr/o3675/.
+
+# ROW O3675, THE TEETH OF tests/sim/weapons/pyre_nova_anim_scale.test.ts (md5 a5779360c27ddd1ef5ada90524966c41, 284 lines, 35 lines with an expect, 60 tests)
+Written at 11:59:49 MT, Dec 13, 2026. On my tree 4b4fd501c03fae539e177822b4561271d11ac4f4 (a record alone, pushed; it moves no src and no test). src/sim/weapons/pyre_nova.ts md5 b33493d578264aaf57ff444a635533bf, laid back by its sum after each control, as the test was; `git status --porcelain` 0 lines and nothing running, read after the last ride. Base ride alone 11:54:34 to 11:54:37, 60 of 60 (MEASURED). Neither file is moved by the tip or the knot (by name).
+THE TWO CLOCKS (floor reader 9, 11:34:21): the naming went to floor reader 3 with my clock read 11:54:41, script and test attached; it was delivered before the step of the first control began; the first control's raw line starts at 11:54:57 (MEASURED). The clock read at the head of that step, written to naming29.clock, is 11:54:57 too.
+CALLERS' FRAMES in the raw lines: named before the rides, by line: l.132 stands inside the test's own ride (l.119), and under S132 its calls at l.170, l.176, l.188, l.211, l.230, l.251, l.274 stand as callers' frames, no expect. They showed under S132 alone, those seven (MEASURED); l.197 did not show. Every kind is an AssertionError alone.
+
+| expect | red once, by | control (the line turned) | teeth against src |
+|---|---|---|---|
+| l.132 | S132: red at l.132 alone (54 of 60) | pyre_nova.ts l.66: the ring's end is said anew each tick | SHOWN |
+| l.159 | T159: red at l.159 alone (6 of 60) | the test's own l.159, the expect turned about | NOT SHOWN |
+| l.160 | T160: red at l.160 alone (6 of 60) | the test's own l.160, the expect turned about | NOT SHOWN |
+| l.161 | T161: red at l.161 alone (6 of 60) | the test's own l.161, the expect turned about | NOT SHOWN |
+| l.162 | T162: red at l.162 alone (6 of 60) | the test's own l.162, the expect turned about | NOT SHOWN |
+| l.163 | T163: red at l.163 alone (6 of 60) | the test's own l.163, the expect turned about | NOT SHOWN |
+| l.164 | T164: red at l.164 alone (6 of 60) | the test's own l.164, the expect turned about | NOT SHOWN |
+| l.165 | T165: red at l.165 alone (6 of 60) | the test's own l.165, the expect turned about | NOT SHOWN |
+| l.171 | F171: red at l.171 alone (6 of 60) | pyre_nova.ts after l.40, a line added: the beat `fire` said once more on the second tick (a MADE control) | SHOWN |
+| l.182 | U182: red at l.182 alone (6 of 60); V219, A264, B265 too | pyre_nova.ts l.60: the tell's end one tick late | SHOWN |
+| l.183 | T183: red at l.183 alone (6 of 60) | the test's own l.183, the expect turned about | NOT SHOWN |
+| l.194 | R194: red at l.194 alone (6 of 60); A264, B265 too | pyre_nova.ts l.66: the ring's end one tick late | SHOWN |
+| l.198 | K198: red at l.198, with l.276 in the same ride (18 of 60) | pyre_nova.ts l.66: the first tick of the growth is listed as no ring (a MADE control) | SHOWN |
+| l.201 | T201: red at l.201 alone (6 of 60) | the test's own l.201, the expect turned about | NOT SHOWN |
+| l.203 | K203: red at l.203 alone (6 of 60) | pyre_nova.ts l.66: the same, under the laid rate alone (a MADE control) | SHOWN |
+| l.204 | G204: red at l.204, with l.278 in the same ride (18 of 60) | pyre_nova.ts l.24: the outer edge on the last radius from the first tick | SHOWN |
+| l.205 | L280: red at l.205, with l.280 in the same ride (18 of 60) | pyre_nova.ts l.43: the last radius short at the row's own rate alone (a MADE control) | SHOWN |
+| l.213 | B213: red at l.213 alone (1 of 60) | pyre_nova.ts l.49: the beat `second` one tick late | SHOWN |
+| l.216 | T216: red at l.216 alone (1 of 60) | the test's own l.216, the expect turned about | NOT SHOWN |
+| l.217 | T217: red at l.217 alone (1 of 60) | the test's own l.217, the expect turned about | NOT SHOWN |
+| l.219 | V219: red at l.219, with l.182 in the same ride (2 of 60) | pyre_nova.ts l.60: the tell of a ring after the first starts late | SHOWN |
+| l.227 | T227: red at l.227 alone (6 of 60) | the test's own l.227, the expect turned about | NOT SHOWN |
+| l.234 | H234: red at l.234, with l.260 in the same ride (18 of 60); D261, A264, B265 too | pyre_nova.ts l.69: no hit on the first tick of the growth (a MADE control) | SHOWN |
+| l.235 | T235: red at l.235 alone (6 of 60) | the test's own l.235, the expect turned about | NOT SHOWN |
+| l.244 | T244: red at l.244 alone (12 of 60) | the test's own l.244, the expect turned about | NOT SHOWN |
+| l.245 | T245: red at l.245 alone (12 of 60) | the test's own l.245, the expect turned about | NOT SHOWN |
+| l.257 | T257: red at l.257 alone (12 of 60) | the test's own l.257, the expect turned about | NOT SHOWN |
+| l.260 | H234: red at l.260, with l.234 in the same ride (18 of 60) | pyre_nova.ts l.69: no hit on the first tick of the growth (a MADE control) | SHOWN |
+| l.261 | D261: red at l.261, with l.234 in the same ride (18 of 60) | pyre_nova.ts l.72: the hit laid twice (a MADE control) | SHOWN |
+| l.264 | A264: red at l.264, with l.182, l.194, l.234 in the same ride (30 of 60) | pyre_nova.ts l.50: the growth one tick early (a MADE control) | SHOWN |
+| l.265 | B265: red at l.265, with l.182, l.194, l.234, l.276 in the same ride (42 of 60) | pyre_nova.ts l.50 and l.79, two turns in one control: the growth one tick late and the ring kept a tick longer (a MADE control) | SHOWN |
+| l.276 | K198: red at l.276, with l.198 in the same ride (18 of 60); B265 too | pyre_nova.ts l.66: the first tick of the growth is listed as no ring (a MADE control) | SHOWN |
+| l.277 | T277: red at l.277 alone (12 of 60) | the test's own l.277, the expect turned about | NOT SHOWN |
+| l.278 | I278: red at l.278 alone (12 of 60); G204 too | pyre_nova.ts l.25: half the band's width | SHOWN |
+| l.280 | L280: red at l.280, with l.205 in the same ride (18 of 60) | pyre_nova.ts l.43: the last radius short at the row's own rate alone (a MADE control) | SHOWN |
+
+NO STOP: 32 of 32 controls fell at exactly the lines written for them before the rides (AS WRITTEN 32, STOP 0, MEASURED by count of the raw lines). No red beside that was not named; no line named beside that stayed green.
+SAID OF THE SEVENTEEN WITH NO TEETH SHOWN (named so before the rides): l.159 to l.165, l.183, l.201, l.216, l.217, l.235, l.244, l.245, l.257 are each reckoned by the test from the data's numbers, its own counts and its own bed, with no line of pyre_nova.ts between; l.227 asks the test's helper for a body of no size; l.277 asks a length the test fills itself in the same line as the one l.276 asks (l.134), so no turn of the code reaches l.277 past l.276: it cannot be shown red by the code, and is said so.
+SAID OF THE EIGHT MADE CONTROLS (F171, K198, K203, L280, H234, D261, A264, B265; said so in the naming): none is a turn a slip would write; each is the smallest turn of the code found that falls at its expect. B265 is two turns in one control. K198 and K203 list a shape of another kind on one tick; L280 and K203 turn on the scale of the laid rate.
+SAID OF THE NOT SURE of the naming: S132, K198, K203, D261 fell; G204, L280, V219, A264, B265 fell with exactly the lines named beside.
+
+COUNT: 35 of 35 expects seen red once at the expect aimed at (bb120 (3)); 18 by a line of the code (15 controls in pyre_nova.ts), 17 by the test's own line (teeth against src NOT SHOWN). 32 controls, 32 rides, one a step (11:54:57 to 11:58:45, first start and last end of the raw lines), each exit 1, each laid back with sums equal. No control left live; no fault of the code shown. No test file changed: no head.
+Raw lines: ctl29.out 64 lines (two a control) md5 865d4033120ccd3cf935e983b2833846; script ctl29.py 73 lines md5 867580473af69aed0eed55341075d25b; logs pa.<name>.log under /tmp/reads/hr/o3675/.
+
+# ROW O3675, THE TEETH OF tests/sim/weapons/frostfire_maelstrom_anim_scale.test.ts (md5 738a45e7186fa9bbb8d5652b5dc44bf8, 278 lines, 37 lines with an expect, 9 tests)
+Written at 12:07:51 MT, Dec 13, 2026. On my tree 4b4fd501c03fae539e177822b4561271d11ac4f4 (a record alone, pushed; it moves no src and no test). src/sim/weapons/frostfire_maelstrom.ts md5 3a2a0490acaecde20d816d675453e46f, laid back by its sum after each control, as the test was; `git status --porcelain` 0 lines and nothing running, read after the last ride. Base ride alone 12:02:13 to 12:02:16, 9 of 9 (MEASURED). Neither file is moved by the tip or the knot (by name).
+THE TWO CLOCKS (floor reader 9, 11:34:21): the naming went to floor reader 3 with my clock read 12:02:20, script and test attached; it was delivered before the step of the first control began; the first control's raw line starts at 12:02:35 (MEASURED). The mend of the naming (below) went with my clock read 12:03:58; the first control after it, L200, starts at 12:04:15 (MEASURED).
+CALLERS' FRAMES in the raw lines: named before the rides, by line: l.133 stands inside the test's own ride (l.120), and under S133 its calls at l.175, l.182, l.206, l.226, l.245, l.267 stand as callers' frames, no expect. They showed under S133 alone, those six (MEASURED); l.190 did not show. Every kind is an AssertionError alone.
+
+| expect | red once, by | control (the line turned) | teeth against src |
+|---|---|---|---|
+| l.133 | S133: red at l.133 alone (8 of 9) | frostfire_maelstrom.ts l.61: the ring's end is said anew each tick | SHOWN |
+| l.164 | T164: red at l.164 alone (1 of 9) | the test's own l.164, the expect turned about | NOT SHOWN |
+| l.165 | T165: red at l.165 alone (1 of 9) | the test's own l.165, the expect turned about | NOT SHOWN |
+| l.166 | T166: red at l.166 alone (1 of 9) | the test's own l.166, the expect turned about | NOT SHOWN |
+| l.167 | T167: red at l.167 alone (1 of 9) | the test's own l.167, the expect turned about | NOT SHOWN |
+| l.168 | T168: red at l.168 alone (1 of 9) | the test's own l.168, the expect turned about | NOT SHOWN |
+| l.169 | T169: red at l.169 alone (1 of 9) | the test's own l.169, the expect turned about | NOT SHOWN |
+| l.170 | T170: red at l.170 alone (1 of 9) | the test's own l.170, the expect turned about | NOT SHOWN |
+| l.176 | F176: red at l.176 alone (1 of 9) | frostfire_maelstrom.ts after l.35, a line added: the beat `fire` said once more on the second tick (a MADE control) | SHOWN |
+| l.177 | T177: red at l.177 alone (1 of 9) | the test's own l.177, the expect turned about | NOT SHOWN |
+| l.187 | R187: red at l.187 alone (1 of 9); A257, B258 too | frostfire_maelstrom.ts l.61: the ring's end one tick late | SHOWN |
+| l.191 | N191: red at l.191, with l.268 in the same ride (3 of 9) | frostfire_maelstrom.ts l.56: at the row's own rate the fire ring is passed by (a MADE control) | SHOWN |
+| l.192 | K192: red at l.192, with l.270 in the same ride (3 of 9) | frostfire_maelstrom.ts l.61: at the row's own rate the first tick of the growth is listed as no ring (a MADE control) | SHOWN |
+| l.194 | E194: red at l.194, with l.274 in the same ride (3 of 9) | frostfire_maelstrom.ts l.57: at the row's own rate the fire ring's last radius short (a MADE control) | SHOWN |
+| l.196 | T196: red at l.196 alone (1 of 9) | the test's own l.196, the expect turned about | NOT SHOWN |
+| l.198 | K198: red at l.198 alone (1 of 9) | frostfire_maelstrom.ts l.61: under the laid rate the first tick of the growth is listed as no ring (a MADE control) | SHOWN |
+| l.199 | G199: red at l.199, with l.228, l.253 in the same ride (4 of 9) | frostfire_maelstrom.ts l.57: the last band on every tick | SHOWN |
+| l.200 | L200: red at l.200, with l.253 in the same ride (3 of 9) | frostfire_maelstrom.ts l.57: under the laid rate the last radius short (a MADE control) | SHOWN |
+| l.212 | T212: red at l.212 alone (1 of 9) | the test's own l.212, the expect turned about | NOT SHOWN |
+| l.214 | U214: red at l.214 alone (1 of 9) | frostfire_maelstrom.ts l.49: the tell bears a ring's word | SHOWN |
+| l.215 | V215: red at l.215 alone (1 of 9) | frostfire_maelstrom.ts l.49: the tell's end one tick late | SHOWN |
+| l.216 | T216: red at l.216 alone (1 of 9) | the test's own l.216, the expect turned about | NOT SHOWN |
+| l.223 | T223: red at l.223 alone (1 of 9) | the test's own l.223, the expect turned about | NOT SHOWN |
+| l.228 | H228: red at l.228, with l.253 in the same ride (3 of 9); G199, A257, B258, D254 too | frostfire_maelstrom.ts l.64: no hit on the first tick of the growth (a MADE control) | SHOWN |
+| l.229 | T229: red at l.229 alone (1 of 9) | the test's own l.229, the expect turned about | NOT SHOWN |
+| l.238 | T238: red at l.238 alone (2 of 9) | the test's own l.238, the expect turned about | NOT SHOWN |
+| l.239 | T239: red at l.239 alone (2 of 9) | the test's own l.239, the expect turned about | NOT SHOWN |
+| l.250 | T250: red at l.250 alone (2 of 9) | the test's own l.250, the expect turned about | NOT SHOWN |
+| l.253 | H228: red at l.253, with l.228 in the same ride (3 of 9); L200 too | frostfire_maelstrom.ts l.64: no hit on the first tick of the growth (a MADE control) | SHOWN |
+| l.254 | D254: red at l.254, with l.228 in the same ride (3 of 9) | frostfire_maelstrom.ts l.68: the ice hit laid twice (a MADE control) | SHOWN |
+| l.257 | A257: red at l.257, with l.187, l.228 in the same ride (4 of 9) | frostfire_maelstrom.ts l.55: the fire ring's growth one tick early (a MADE control) | SHOWN |
+| l.258 | B258: red at l.258, with l.187, l.228, l.270 in the same ride (6 of 9) | frostfire_maelstrom.ts l.55 and l.86, two turns in one control: the fire ring's growth one tick late and the ring kept a tick longer (a MADE control) | SHOWN |
+| l.268 | N191: red at l.268, with l.191 in the same ride (3 of 9) | frostfire_maelstrom.ts l.56: at the row's own rate the fire ring is passed by (a MADE control) | SHOWN |
+| l.270 | K192: red at l.270, with l.192 in the same ride (3 of 9); B258 too | frostfire_maelstrom.ts l.61: at the row's own rate the first tick of the growth is listed as no ring (a MADE control) | SHOWN |
+| l.271 | T271: red at l.271 alone (2 of 9) | the test's own l.271, the expect turned about | NOT SHOWN |
+| l.272 | I272: red at l.272 alone (2 of 9) | frostfire_maelstrom.ts l.61: the listed inner edge at half (a MADE control) | SHOWN |
+| l.274 | E194: red at l.274, with l.194 in the same ride (3 of 9) | frostfire_maelstrom.ts l.57: at the row's own rate the fire ring's last radius short (a MADE control) | SHOWN |
+
+ONE STOP, AND A SLIP OF MY NAMING: G199 (12:03:22 to 12:03:25, 4 of 9) fell at its aim l.199 and at l.228 as named, and at l.253, NOT NAMED; l.257, NAMED BESIDE, STAYED GREEN. The cause is mine, MEASURED on the test: in the naming I read four expects of the test's (6) two lines off (the count of hits from below is l.253 and from above l.254; the tick from below is l.257 and from above l.258; I had written them crossed). G199 was not ridden again; it is counted for l.199 alone; l.253 is counted from H228, not from G199, and G199 is left out of the list of other controls in the row of l.253. Named to floor reader 3 at my clock read 12:03:58, before another control rode.
+THE MEND: five controls not yet ridden bore the same slip in their lines looked for. Before any of them rode, ctl30b.py went to floor reader 3 (md5 3eb6d4dd2150de5bf1a8126fd950fb85, 75 lines): the same 33 controls and the same turns as ctl30.py (the diff is the head comment and five lines); mended alone are the lines looked for of L200, H228, A257 (named A253 before), B258 (named B254 before), D254 (named D258 before). The eight controls up to G199 rode by ctl30.py, the twenty-five after it by ctl30b.py, all into ctl30.out. Each of the five then fell at exactly its mended lines. The naming of the mended lines came AFTER the ride of G199 had shown l.253: for those five the lines were named before their own rides, not before I had seen G199's print; this is said, not hidden.
+SAID OF THE SEVENTEEN WITH NO TEETH SHOWN (named so before the rides): l.164 to l.170, l.177, l.196, l.212, l.216, l.229, l.238, l.239, l.250 are each reckoned by the test from the data's numbers, its own counts and its own bed, with no line of frostfire_maelstrom.ts between; l.223 asks the test's helper for a body of no size; l.271 asks a length the test fills itself in the same line as the one l.270 asks (l.135), so no turn of the code reaches l.271 past l.270: it cannot be shown red by the code, and is said so.
+SAID OF THE ELEVEN MADE CONTROLS (F176, N191, K192, E194, K198, L200, H228, A257, B258, D254, I272; said so in the naming): none is a turn a slip would write; each is the smallest turn of the code found that falls at its expect. B258 is two turns in one control. N191, K192, E194, K198, L200 turn on the scale of the laid rate; K192 and K198 list a shape of another kind on one tick.
+SAID OF THE NOT SURE of the naming: N191, E194, D254 fell; L200, A257, B258 fell with exactly the lines named beside (as mended); G199 as said above.
+
+COUNT: 37 of 37 expects seen red once at the expect aimed at (bb120 (3)); 20 by a line of the code (16 controls in frostfire_maelstrom.ts), 17 by the test's own line (teeth against src NOT SHOWN). 33 controls, 33 rides, one a step (12:02:35 to 12:07:10, first start and last end of the raw lines), each exit 1, each laid back with sums equal; AS WRITTEN 32, STOP 1. No control left live; no fault of the code shown. No test file changed: no head.
+Raw lines: ctl30.out 66 lines (two a control) md5 f3d7b314e09bfde266b004e2e36eb36c; scripts ctl30.py 75 lines md5 eda7a04af7683561f1e6aebc151d4ff7 and ctl30b.py 75 lines md5 3eb6d4dd2150de5bf1a8126fd950fb85; logs fa.<name>.log under /tmp/reads/hr/o3675/.
+
 ## ROW O3675, FILES TWENTY-TWO TO TWENTY-SIX (NO FIND OF A FAULT). THE RECORD 677721e4 PUSHED. A RECORD ALONE.
 
 Written at 11:26:31 MT, Dec 13, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No stored ride moves. Free disk at the writing: 2751 MB (the megabyte of 1,000,000 bytes). This commit turns one path, this report, by lines added at its top. No file of src, no test.
