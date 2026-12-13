@@ -158,23 +158,29 @@ function onEdges(p: Picture): Sides {
   return out;
 }
 const corners = (p: Picture): number[] => [alpha(p, 0, 0), alpha(p, p.width - 1, 0), alpha(p, 0, p.height - 1), alpha(p, p.width - 1, p.height - 1)];
-/** A tool's circle in px of the largest window the game is shown or recorded in, and that window, by the plan's point 4. */
-function largest(): { px: number; window: string } {
+/** A tool's circle in px of each window the game is shown or recorded in, by the plan's point 4: each window by the sketch whose shape is nearest its own. */
+function circles(): Map<string, number> {
   const sketches: { w: number; h: number; tool: number }[] = [];
   for (const line of text(MARGIN).split('\n')) {
     const size = /^> - [^,:]+, (\d+) by (\d+):/.exec(line);
-    const tool = /\btools (\d+(?:\.\d+)?)\b/.exec(line);
+    // a tool's side stands before its top ("tools 48, top 336.7"); the margin "under the tools" on the same line is none
+    const tool = /\btools (\d+(?:\.\d+)?), top\b/.exec(line);
     if (size && tool) sketches.push({ w: Number(size[1]), h: Number(size[2]), tool: Number(tool[1]) });
   }
   if (sketches.length !== Object.keys(SKETCHED).length + Object.keys(SCALED).length) throw new Error(`${MARGIN}: a sketched window a judged one is looked for in its point 4, each with a tool's side, and ${sketches.length} stand`);
-  let best = { px: 0, window: '' };
+  const out = new Map<string, number>();
   for (const window of (JSON.parse(text(SHOWN)) as { windows: string[] }).windows) {
     const [across, down] = window.split(' x ').map(Number) as [number, number];
     const shape = (s: { w: number; h: number }) => Math.abs(Math.log(across / down / (s.w / s.h)));
     const nearest = sketches.reduce((a, b) => (shape(b) < shape(a) ? b : a));
-    const px = (nearest.tool * across) / nearest.w;
-    if (px > best.px) best = { px, window };
+    out.set(window, (nearest.tool * across) / nearest.w);
   }
+  return out;
+}
+/** The largest of them, and its window. */
+function largest(): { px: number; window: string } {
+  let best = { px: 0, window: '' };
+  for (const [window, px] of circles()) if (px > best.px) best = { px, window };
   return best;
 }
 /** Every piece of the sheet with what is drawn of it, by its name. */
@@ -322,7 +328,14 @@ describe('the round tools of Level up, the cuts: working pictures, not approved 
     expect(px).toBeGreaterThan(0);
     // the four judged windows are among those read
     const shown = (JSON.parse(text(SHOWN)) as { windows: string[] }).windows;
-    for (const w of Object.values((JSON.parse(text('config/showcase.json')) as { windows: Record<string, Window | string> }).windows)) if (typeof w !== 'string') expect(shown).toContain(`${w.width} x ${w.height}`);
+    const judged = (JSON.parse(text('config/showcase.json')) as { windows: Record<string, Window | string> }).windows;
+    for (const w of Object.values(judged)) if (typeof w !== 'string') expect(shown).toContain(`${w.width} x ${w.height}`);
+    // the reading of point 4 is held to another: in each window the plan sketched, the circle is the tool's box that point 6 of the addendum before it gives
+    const before = toolPx(), now = circles();
+    for (const key of Object.keys(SKETCHED)) {
+      const w = judged[key] as Window;
+      expect(now.get(`${w.width} x ${w.height}`), `${key}: a tool's side by ${MARGIN} and by ${PLAN}`).toBeCloseTo(before[key]!, 6);
+    }
     expect(cut.largest.window).toBe(window);
     expect(Math.abs(cut.largest.px - px)).toBeLessThan(0.001);
     expect(cut.largest.side).toBe(Math.ceil(px));
