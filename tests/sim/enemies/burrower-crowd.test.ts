@@ -5,6 +5,11 @@
 // BALANCE-feel.md l.248: the separation is of "enemy centres", by their body circles (ENEMIES-behaviours.md
 // l.26, "soft body circles around the feet"). The rule built: a body under the soil is out of the separation
 // both ways, neither pushed nor pushing.
+// THE THIRD TEST HOLDS THE SEPARATION (row O3763). A gap between the two that grows in a step is no sign of
+// it: the walk itself keeps the room (./pack.ts, "the walk brings such a pair no nearer than it stands"), so
+// the gap grows with the separation switched off as well. What the separation alone does is asked: it moves
+// the Burrower off the place its own walk brings it to, which its twin with no body beside it shows, and it
+// moves it away from the body that lies into its circle.
 // Every number is the data's by its name; the module is the real one (./driver.ts).
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
@@ -88,12 +93,16 @@ describe('a Burrower under the soil is out of the crowd\'s separation, both ways
     expect(under).toBeGreaterThan(1);
   }, RIDE_LIMIT_MS);
 
-  it('above ground it is a body of the crowd as before: two circles into each other are parted', () => {
+  it('above ground it is a body of the crowd as before: a body into its circle pushes it off the place its twin with no body beside it walks to, away from that body', () => {
     const { bed, e } = put();
+    const alone = put();
+    expect(at(alone.e)).toEqual(at(e));
     const o = above(bed, e, 0, 1);
-    const before = Math.hypot(e.pos.x - o.pos.x, e.pos.y - o.pos.y);
     bed.step();
+    alone.bed.step();
     expect(underground(e)).toBe(false);
-    expect(Math.hypot(e.pos.x - o.pos.x, e.pos.y - o.pos.y)).toBeGreaterThan(before);
+    // What the crowd did to it: the way from its twin's place to its own, laid on the line from the body above to it.
+    const off = { x: e.pos.x - alone.e.pos.x, y: e.pos.y - alone.e.pos.y };
+    expect(off.x * (e.pos.x - o.pos.x) + off.y * (e.pos.y - o.pos.y)).toBeGreaterThan(0);
   }, RIDE_LIMIT_MS);
 });
