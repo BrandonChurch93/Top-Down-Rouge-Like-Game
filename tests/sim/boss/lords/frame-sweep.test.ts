@@ -14,7 +14,7 @@ import { lordOf, lordOwn, lordSection, lordView } from '../../../../src/sim/boss
 import { blocks, callHelpers, endNeutral, followedBy, hasLord, heldMarks, helperBodies, hold, laid, lay, liveNeutral, lordRest, neutralMark, paceHelper, ridesOn, sinkProps, standProp, wayOut } from '../../../../src/sim/boss/lords/frame';
 import { hpGrowth } from '../../../../src/sim/director/plan-of-level';
 import type { CardCtx, LordCard } from '../../../../src/sim/boss/lords/frame';
-import { enter, events, hazards, kit, lordBody, lordFixture, regular, rideTo, tick, toGate, toPhase, until, untilStep, warn } from './helpers';
+import { enter, events, hazards, hit, kit, lordBody, lordFixture, regular, rideTo, tick, toGate, toPhase, until, untilStep, warn } from './helpers';
 import type { LordFixture } from './helpers';
 
 /**
@@ -2009,5 +2009,32 @@ describe('a Rise again inside his fight (frame.ts, restLord; ENEMIES-lords.md l.
     until(f, () => Math.abs(body.vel.x) > DUST && Math.abs(body.vel.y) > DUST, 'a tick that moved him on both axes');
     rise(f);
     expect([Math.abs(body.vel.x), Math.abs(body.vel.y)]).toEqual([0, 0]);
+  });
+});
+
+describe('a hit of nothing, and of less than nothing, on a lord in his fight (frame.ts, damageLord, the word `hit.amount <= 0` of its guard; ENEMIES-lords.md l.38, of his health between the gates: "No refill or bypass")', () => {
+  /** Amounts of the test's own, no numbers of the game: a hit of something, of nothing, and of less than nothing. */
+  const SOMETHING = 1;
+  const NOTHING = 0;
+  const UNDER_NOTHING = -1;
+
+  it.each([NOTHING, UNDER_NOTHING])('a hit of %d handed in at the module\'s door deals nothing: he is not killed, his health stands as it was, and no hit is said', (amount) => {
+    // Nothing of the state is set by hand: the fixture's lord, ridden to the lock of his ring, and the hits
+    // handed in at the door (helpers.ts, hit: boss.damage).
+    const f = lordFixture({ land: LAND });
+    const body = enter(f);
+    // The ground made: he can be hit on this tick, so the hit of something lands and is said, and his health
+    // stands under his whole health, where a hit of less than nothing would have room to raise it.
+    const before = events(f, 'enemyHit').length;
+    expect(hit(f, SOMETHING).dealt).toBeGreaterThan(0);
+    expect(events(f, 'enemyHit').length).toBe(before + 1);
+    const health = body.hp;
+    expect(health).toBeLessThan(body.maxHp);
+    expect(hit(f, amount)).toEqual({ dealt: 0, killed: false });
+    expect(body.hp).toBe(health);
+    // PICK (ENEMIES-lords.md l.38 is silent on a hit of nothing or of less; frame.ts, emitHit: "The event of a
+    // hit that lowered the lord's health"): a hit that deals him nothing says no hit, as built. To undo: this
+    // one line.
+    expect(events(f, 'enemyHit').length).toBe(before + 1);
   });
 });
