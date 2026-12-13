@@ -10,11 +10,14 @@
 // No word and no number of the game is typed here: the places are the files' own, the window is the family's
 // reference window (src/ui/window-rule.ts), the part of a piece is read off the file.
 import './fit/limit-files';
+import { readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { Item } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import { MIDDLE_SCREENS, titleOnMiddle } from '../../src/ui/one-middle';
 import { widths } from '../../src/ui/own-words';
-import { referenceSize } from '../../src/ui/window-rule';
+import { designBox, referenceSize } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
 import { everyFile, said } from './binders/screens3_helpers';
 import { composed, ready, right, WHOLE_PX, type Word } from './warning-walk';
@@ -25,6 +28,8 @@ await ready();
 /** The limit of each test here, its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT): every carried file of the screen is read and composed. */
 const TITLE_MS = 240_000;
 const SCREEN = 'level_up';
+/** The folder of the carried files, a folder a screen. */
+const LAYOUTS = fileURLToPath(new URL('../../src/ui/layouts/', import.meta.url));
 /** The title's plate, its word, the seal of its crest and the pill beside it, as the files name them. */
 const PLATE = 'title banner plate';
 const WORD = 'title banner word';
@@ -108,5 +113,93 @@ describe('the Level up hand: the title stands on the window\'s middle, with the 
     }
     expect(pills).toBeGreaterThan(0);
     expect(found(faults)).toEqual(NONE);
+  }, TITLE_MS);
+});
+
+/** The names of a tree's pieces, every list of it. */
+const namesIn = (list: LayoutElement[]): string[] => list.flatMap((el) => [el.name ?? '', ...namesIn(el.children ?? [])]);
+const X = 0;
+const rightOf = (box: number[]): number => box[0]! + box[2]!;
+const footOf = (box: number[]): number => box[1]! + box[3]!;
+const laps = (a: number[], b: number[]): boolean => a[0]! < rightOf(b) && b[0]! < rightOf(a) && a[1]! < footOf(b) && b[1]! < footOf(a);
+
+describe('the composer\'s pass of the title (src/ui/one-middle.ts): what it moves and what it leaves (the app builder\'s terms of Dec 12, 2026, 7:40 PM MT)', () => {
+  it('gives every file of another screen back as the same object, and every file of the hand that lays no plate with a pill', () => {
+    let others = 0;
+    const copied: string[] = [];
+    for (const screen of readdirSync(LAYOUTS, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()) {
+      for (const { moment, family, size, file } of everyFile(screen)) {
+        if (MIDDLE_SCREENS.has(screen) && top(file, PLATE) !== undefined && top(file, PILL) !== undefined) continue;
+        others += 1;
+        if (titleOnMiddle(file) !== file) copied.push(`${screen} ${moment} ${family}${size}`);
+      }
+    }
+    expect(others).toBeGreaterThan(0);
+    expect(found(copied)).toEqual(NONE);
+    expect([...MIDDLE_SCREENS]).toContain(SCREEN);
+  }, TITLE_MS);
+
+  it('no file of the hand holds the title\'s plate or its pill in an inner list: the pass reads the top list alone', () => {
+    const inner = everyFile(SCREEN).filter(({ file }) => file.elements.some((el) => namesIn(el.children ?? []).some((name) => name === PLATE || name === PILL)));
+    expect(found(inner.map(({ moment, family, size }) => `${moment} ${family}${size}`))).toEqual(NONE);
+  }, TITLE_MS);
+
+  it('changes no file given; told again, the plate, what lies on it and the pill differ by where they stand across alone, every other piece is the file\'s own, and a second pass gives the same object', () => {
+    let told = 0;
+    const faults: string[] = [];
+    for (const { at, file } of plated) {
+      if (top(file, PILL) === undefined) continue;
+      const before = structuredClone(file);
+      const now = titleOnMiddle(file);
+      expect(file, at).toEqual(before);
+      if (now === file) { faults.push(`${at}: not told again`); continue; }
+      told += 1;
+      if (titleOnMiddle(now) !== now) faults.push(`${at}: told twice, copied twice`);
+      if (now.elements.length !== file.elements.length) { faults.push(`${at}: a list of another length`); continue; }
+      const moves = new Set<number>();
+      file.elements.forEach((el, i) => {
+        const twin = now.elements[i]!;
+        if (twin === el) return;
+        const by = (twin.box as number[])[X]! - (el.box as number[])[X]!;
+        moves.add(by);
+        if (JSON.stringify({ ...twin, box: (twin.box as number[]).map((v, k) => (k === X ? v - by : v)) }) !== JSON.stringify(el)) faults.push(`${at}: "${el.name}" differs by more than its place across`);
+      });
+      if (moves.size !== 1) faults.push(`${at}: the pieces move by ${moves.size} lengths, not by one`);
+    }
+    expect(told).toBeGreaterThan(0);
+    expect(found(faults)).toEqual(NONE);
+  }, TITLE_MS);
+
+  it('after the move no moved piece laps a piece of the file it did not lap before, and each stands inside the design box', () => {
+    let moved = 0;
+    const faults: string[] = [];
+    for (const { at, file } of plated) {
+      const now = titleOnMiddle(file);
+      if (now === file) continue;
+      const design = designBox(file.shape as Family);
+      const stay = file.elements.filter((el, i) => now.elements[i] === el && el.box !== undefined);
+      file.elements.forEach((el, i) => {
+        const twin = now.elements[i]!;
+        if (twin === el) return;
+        moved += 1;
+        const box = twin.box as number[];
+        if (box[0]! < design.x || rightOf(box) > design.x + design.width || box[1]! < design.y || footOf(box) > design.y + design.height) faults.push(`${at}: "${el.name}" leaves the design box`);
+        for (const other of stay) if (laps(box, other.box as number[]) && !laps(el.box as number[], other.box as number[])) faults.push(`${at}: "${el.name}" now laps "${other.name}"`);
+      });
+    }
+    expect(moved).toBeGreaterThan(0);
+    expect(found(faults)).toEqual(NONE);
+  }, TITLE_MS);
+
+  it('leaves a file whose pill is hidden as it finds it: a hand alone is laid by its binder (src/ui/binders/level_up.ts)', () => {
+    let hidden = 0;
+    for (const { file } of plated) {
+      if (top(file, PILL) === undefined) continue;
+      const alone = structuredClone(file);
+      top(alone, PILL)!.hidden = true;
+      hidden += 1;
+      expect(titleOnMiddle(alone)).toBe(alone);
+    }
+    expect(hidden).toBeGreaterThan(0);
   }, TITLE_MS);
 });
