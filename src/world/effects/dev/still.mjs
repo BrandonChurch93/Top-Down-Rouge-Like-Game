@@ -618,6 +618,9 @@ try {
   }
   if (typeof a.floor === 'string') {
     const [from, to, step] = a.floor.split(',').map(Number);
+    // --crowd 3: each sample says too who stands about the knight within that many L of his middle, the view's zoom as the state holds it and
+    // the danger marks under him (dev.ts, crowdNow; ./crowd.ts; the knight painter's row kp131): the search for a still of him in a crowd
+    const crowdBy = typeof a.crowd === 'string' ? Number(a.crowd) : null;
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
@@ -626,7 +629,7 @@ try {
       for (let t = from; t <= to; t += step) {
         const got = await w.page.evaluate(([at]) => window.effectsDev.rideToTick(at), [t]);
         if (got.end !== 'reached') { ended = { tick: got.tick, end: got.end }; break; }
-        const seen = await w.page.evaluate(([half]) => {
+        const seen = await w.page.evaluate(([half, reach]) => {
           window.effectsDev.show(0);
           const c = document.querySelector('canvas');
           const pad = document.createElement('canvas');
@@ -645,14 +648,21 @@ try {
           for (let i = 0; i < d.length; i += 4) { hist[Math.round(0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2])]++; r += d[i]; gr += d[i + 1]; b += d[i + 2]; }
           let acc = 0, median = 0;
           for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc * 2 >= n) { median = v; break; } }
-          return { median, mean: [Math.round(r / n), Math.round(gr / n), Math.round(b / n)], knight: [Math.round(k.px), Math.round(k.py)], censerL: smoke.length ? smoke[0].sizeL : 0 };
-        }, [3 * got.pxPerL]);
+          return { median, mean: [Math.round(r / n), Math.round(gr / n), Math.round(b / n)], knight: [Math.round(k.px), Math.round(k.py)], censerL: smoke.length ? smoke[0].sizeL : 0, ...(reach ? { crowd: window.effectsDev.crowdNow(reach) } : {}) };
+        }, [3 * got.pxPerL, crowdBy]);
         if (seen) samples.push({ tick: got.tick, bodies: got.enemies, ...seen });
       }
       const withSmoke = samples.filter((x) => x.censerL > 0).sort((x, y) => x.median - y.median || x.tick - y.tick);
       writeFileSync(`${OUT}/floor-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, from, to, step, ended, sampled: samples.length, withCenser: withSmoke.length, samples }));
       const say = (x) => `tick ${x.tick} (median light ${x.median} of 255, mean colour ${x.mean.join(' ')}, Censer ${x.censerL} L, ${x.bodies} bodies)`;
       console.log(`effects still: ${name}: floor: ${samples.length} samples${ended ? `, the ride ended at tick ${ended.tick} (${ended.end})` : ''}, ${withSmoke.length} with a Censer's smoke listed${withSmoke.length ? `, the first at tick ${Math.min(...withSmoke.map((x) => x.tick))}; the darkest: ${withSmoke.slice(0, 6).map(say).join('; ')}; the palest: ${withSmoke.slice(-4).reverse().map(say).join('; ')}` : ''}`);
+      if (crowdBy) {
+        // the steps a still of the knight in a crowd may be taken on: a foe in every quarter within the reach and none over him; by the floor's light
+        const inCrowd = samples.filter((x) => x.crowd && x.crowd.everySide && x.crowd.over === 0).sort((x, y) => x.median - y.median || x.tick - y.tick);
+        const sayCrowd = (x) => `tick ${x.tick} (median light ${x.median}, view zoom ${x.crowd.viewZoom}, ${x.crowd.within} within ${crowdBy} L, quarters ${x.crowd.quarters.join(' ')}${x.crowd.inMark ? `, inMark yes, the marks whose shape holds his ground point: ${x.crowd.marksUnder.join(' ') || 'none'}` : ''})`;
+        const inMarks = inCrowd.filter((x) => x.crowd.inMark);
+        console.log(`effects still: ${name}: crowd: ${inCrowd.length} of ${samples.length} samples with a foe in every quarter within ${crowdBy} L and none over him; the darkest: ${inCrowd.slice(0, 6).map(sayCrowd).join('; ')}; the palest: ${inCrowd.slice(-6).reverse().map(sayCrowd).join('; ')}; of them inside a danger mark BY THE SCENE'S OWN inMark at his ground point (in-mark.ts: a mark's paint with its outset, a thinning warning, or near a missile) ${inMarks.length}: ${inMarks.slice(0, 8).map(sayCrowd).join('; ')}`);
+      }
       await w.context.close();
     }
   }

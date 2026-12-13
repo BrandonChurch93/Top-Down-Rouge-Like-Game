@@ -26,7 +26,7 @@ import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim
 import { createLevelScene } from '../../../scenes/level/index';
 import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, ITEM_KINDS, SHAPE_KEPT_S, deathBurstTicks, groundShownAt, isNeutralHazard, shapeCases } from '../../../scenes/level/kinds';
 import { isGround, isShot } from '../../../scenes/level/footprint';
-import { hazardsOf, inMark, markOver } from '../../../scenes/level/in-mark';
+import { hazardsOf, inHazardItem, inMark, markOver } from '../../../scenes/level/in-mark';
 import type { DrawItem } from '../../../scenes/level/kinds';
 import { LANDS } from '../../floors/index';
 import { GROUND_LAYER, setInMarkDim } from '../../../scenes/level/view';
@@ -54,6 +54,8 @@ import type { SparkFoe, SparkWords } from './sparks';
 import { WING_ROOTED as WING_ROOTED_FRAMES, wingOffer, wingRooted } from './wings';
 import { censerDrift as censerDriftPainter } from './drift';
 import { busiestOf } from './busiest';
+import { crowdAbout } from './crowd';
+import type { CrowdNow } from './crowd';
 import { toTheStep } from './steps';
 import type { StepEvents } from './busiest';
 import type { DriftCurl, DriftOffer } from './drift';
@@ -4522,6 +4524,20 @@ const effectsDev = {
       out.push({ id: e.id, body: String(e.body), form: e.form, px: Math.round(px), py: Math.round(py), rPx: Math.round(e.radius * k * 10) / 10, shown: [...(e.shown ?? [])], marks: [...(e.slowMult < 1 ? ['slowed'] : []), ...(e.stunUntil > st.clock.tick ? ['stunned'] : []), ...(e.carriesGold ? ['gold'] : [])] });
     }
     return out;
+  },
+  /**
+   * WHO STANDS ABOUT THE KNIGHT ON THIS STEP, for the search of a ride (the stills tool's `--crowd`; ./crowd.ts; the knight painter's row
+   * kp131, Dec 13, 2026): the foes whose middle lies within `reachL` of his, by quarter, and those whose round overlaps his, by the STATE's
+   * own places and radii (his round: `rider_body_radius_L`); the view's zoom as the state holds it; and the enemy danger marks of the
+   * picture LAST SHOWN (the scene's own list, as `inMarkMask` reads it) whose shape holds his ground point. Reads; changes nothing.
+   */
+  crowdNow(reachL: number): CrowdNow {
+    const st = need().state, at = st.rider.pos;
+    const list = (scene as unknown as { model: { out: DrawItem[] } }).model.out;
+    const marks = list.filter((it) => it.kind === 'hazard' && it.line !== true);
+    const crowd = crowdAbout({ x: at.x, y: at.y, r: settingNumber('rider_body_radius_L') }, st.enemies.map((e) => ({ x: e.pos.x, y: e.pos.y, r: e.radius })), reachL);
+    const marksUnder = marks.filter((it) => inHazardItem(it, at.x, at.y)).map((it) => it.look);
+    return { ...crowd, tick: st.clock.tick, viewZoom: st.view.zoom, marksListed: marks.length, marksUnder, inMark: inMark(list.filter((it) => it.kind === 'hazard' || it.kind === 'shot'), at.x, at.y) };
   },
   /**
    * Whether a stand-in of `flashHere` stands at this tick. A still of it is drawn at the END of its tick (the
