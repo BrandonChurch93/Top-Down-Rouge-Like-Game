@@ -3,6 +3,8 @@
 // A PICTURE BY (the keeper's row O3077, by the lead's pm253 (1), Dec 11, 2026, 4:22 AM MT: "whatever records a
 // ride through the tool's door must not open on the black pictures, and you say whether any film or still of
 // yours does"). In a real browser, on the built site, in the first window of the config or the one named.
+// The plain page is opened as its device opens it, by the one opener (row O3688; see plainPage); the driven
+// page by openGamePage, whose address names its window.
 //
 // The fact behind the row, the prober's, MEASURED by him Dec 11, 2026, 3:47 to 3:55 AM MT on main caf5e0f3, the
 // page by its plain address and its own frames: a ride begun by the tool's door `window.game.pressControl`
@@ -34,7 +36,7 @@
 import { readdirSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, readJson } from '../../tools/lib.mjs';
-import { call, loadRide, openGamePage, windowsAsked } from '../../tools/lib/game-page.mjs';
+import { call, loadRide, openGamePage, openLivePage, windowsAsked } from '../../tools/lib/game-page.mjs';
 import { SEAM } from '../../tools/playproof.mjs';
 
 let bad = 0;
@@ -94,21 +96,19 @@ const readerScript = (m) => `(() => {
   window.requestAnimationFrame = (callback) => real((t) => { callback(t); if (seen.armed) read(); });
 })();`;
 
-/** The plain page (no word of the capture in its address), come to the Title of a first launch with its Ride. */
+/**
+ * The plain page (no word of the capture in its address), come to the Title of a first launch with its Ride.
+ * OPENED AS ITS DEVICE OPENS IT, BY THE ONE OPENER (the keeper's row O3688, Dec 13, 2026): openLivePage of
+ * tools/lib/game-page.mjs, the window's size in points, the device's scale, touch. On the plain address the
+ * page lays a family by those alone; this check typed a context of its own before, the window's pixels at one
+ * px a point, in which every window is laid as the computer (the lead's kp110 of Dec 12, 2026). The opener
+ * says in one line what the page laid, stops on another family than the window's own, refuses every request
+ * that leaves this machine and counts it, and keeps what the page threw or said as an error. The reader is
+ * laid through it, before the page's own code runs.
+ */
 async function plainPage(browser, baseUrl, where, patienceMs, lookMs) {
-  const context = await browser.newContext({ viewport: { width: where.width, height: where.height }, deviceScaleFactor: 1, colorScheme: 'dark', reducedMotion: 'no-preference' });
-  const outside = [];
-  await context.route('**/*', (route) => {
-    const url = route.request().url();
-    if (url.startsWith(baseUrl) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
-    outside.push(url);
-    return route.abort();
-  });
-  await context.addInitScript(readerScript(LIGHT));
-  const page = await context.newPage();
-  const faults = [];
-  page.on('pageerror', (e) => faults.push(String(e.message ?? e)));
-  await page.goto(baseUrl, { waitUntil: 'load' });
+  const opened = await openLivePage(browser, baseUrl, where.name, { script: readerScript(LIGHT), patienceMs, say: (line) => console.log(`first-pictures page-check: ${line}`) });
+  const { page, outside, faults } = opened;
   const route = SEAM.routes.first;
   const id = SEAM.lead({ id: route.screen, moment: route.moment });
   const until = async (test, given) => {
@@ -119,11 +119,10 @@ async function plainPage(browser, baseUrl, where, patienceMs, lookMs) {
     return false;
   };
   if (!(await until(([screen, control]) => typeof window.showcase?.screen === 'function' && window.showcase.screen().id === screen && window.showcase.controls().some((c) => c.id === control && c.enabled), [route.screen, id]))) {
-    await context.close();
+    await opened.close();
     throw new Error(`the plain address did not come to the screen ${route.screen} with the control ${id}`);
   }
-  await page.evaluate(() => window.showcase.ready);
-  return { page, id, title: route.screen, outside, faults, until, close: () => context.close() };
+  return { page, id, title: route.screen, outside, faults, until, close: opened.close };
 }
 const shown = (light) => `${light.toFixed(1)} of ${LIGHT.of}`;
 
