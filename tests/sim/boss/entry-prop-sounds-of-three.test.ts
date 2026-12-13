@@ -24,6 +24,21 @@
 // data's builder's; the three are bodies of the roles (a Marksman, a Runner, a Marksman by the levels' rows),
 // so the line that says the moment on the key is the roles' builder's.
 //
+// MARKED (Dec 13, 2026; the lead's lb246 (3) of 9:39 AM MT, set right by his lb247 (2) and (3) of 9:44 AM MT):
+// clause (C) is PARTED BY CARD, its expects word for word as they stood, none weakened, none taken out. The
+// Quarrelmaster's and the Arbiter's cards stay PLAIN tests: their cure is built (the roles' builder's three
+// senders, row O3543, over the data's lines of the cues with their keys) and lands in the round of the tenth;
+// until it is laid they are red, and named so. THE HART'S CARD ALONE carries the mark `it.fails`, EXPECTED FAIL
+// O3477, with its row in tests/tools/skips.list.ts: by the lead's pick (lb247 (2)) the Hart's straps sound at
+// entry key 2 IN BOTH FORMS (game-plan/sound/coverage.tsv, the card's one Entry line; SOUND.md l.150), and the
+// sender of O3543 says them where the form is the stronger alone (his read of its patch, not this file's
+// owner's); two of the Hart's three levels are the plain form (READ in src/data/levels.json). So this card
+// stays red after the senders too, at its plain levels. TO LIFT: the sender says the straps in the plain form
+// too (a second head of the roles' builder, a failing test first, after the tenth: lb247 (6)); in that sha the
+// mark and the row go out, and (C) is one `it.each(CARDS)` again. The runner calls a marked test passed where
+// ANY expect of it fails: the two expects of (C) before its last (the card has rides; the card has one cue) are
+// each held by (A) and (B), which stay plain, so a fault there comes red there and is not hidden by the mark.
+//
 // WHAT IS HELD:
 //   (A) THE PLAN'S WORDS stand: the map marks each of the three `[its own]` and writes one sound at one
 //       entry key on its line; the sound list holds one row of the card's own name with that sound; the key
@@ -64,6 +79,8 @@ vi.setConfig({ testTimeout: LOOP_MS_OF_THE_TEST, hookTimeout: LOOP_MS_OF_THE_TES
 
 /** PICK 3: the three cards of the lead's cm251 (2), by the names the plan shows for them. */
 const THREE = ['Brigand Quarrelmaster', 'Reliquary Hart', 'Arbiter of Rays'] as const;
+/** MARKED (the lead's lb247 (3)): the one card of the three whose clause (C) is an expected fail, row O3477 for its plain form. */
+const MARKED: (typeof THREE)[number] = 'Reliquary Hart';
 
 const PLAN = join(__dirname, '..', '..', '..', 'game-plan');
 const BOSSES = readFileSync(join(PLAN, 'ENEMIES-bosses.md'), 'utf8');
@@ -234,12 +251,17 @@ describe('the entries of the three on the real loop', () => {
     }
   });
 
-  it.each(CARDS)('(C) $cue, $head: its entry prop is asked once in the entry, on the first tick of Entry key $key', (c) => {
+  /** Clause (C) of one card: its expects word for word as they stood; both forms of the clause below ride this one body. */
+  const entryPropAskedOnce = (c: Card): void => {
     const rides = RIDES.filter((r) => r.w.card === c.card);
     expect(rides.length).toBeGreaterThan(0);
     expect(c.cue, `${c.head}: the one cue of its entry prop`).not.toBe('');
     const want = [(c.key - 1) * KEY];
     const wrong = rides.filter((r) => inEntry(r, c.cue).join() !== want.join()).map((r) => `${nameOf(r)}: asked on [${inEntry(r, c.cue).join(', ')}] of the entry, for [${want.join()}]`);
     expect(wrong).toEqual([]);
-  });
+  };
+  // THE PARTING OF (C), see MARKED in this file's head: a card is in one of the two lists and in one alone,
+  // whatever MARKED names; a card that is not the marked one is a plain test.
+  it.each(CARDS.filter((c) => c.card !== MARKED))('(C) $cue, $head: its entry prop is asked once in the entry, on the first tick of Entry key $key', entryPropAskedOnce);
+  it.fails.each(CARDS.filter((c) => c.card === MARKED))('EXPECTED FAIL O3477, the plain form of the Reliquary Hart (lb247 (2) and (3) of the lead, Dec 13, 2026, 9:44 AM MT: the straps sound at entry key 2 in both forms; the sender of row O3543 says them for the stronger form alone, and the plain form waits for a second head of the roles builder after the tenth): (C) $cue, $head: its entry prop is asked once in the entry, on the first tick of Entry key $key', entryPropAskedOnce);
 });

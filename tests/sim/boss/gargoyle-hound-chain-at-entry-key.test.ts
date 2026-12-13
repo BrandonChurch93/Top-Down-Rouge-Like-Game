@@ -27,6 +27,16 @@
 // sayEntryKeys says it. THE CURE IS NOT THIS FILE'S: the data's line first (the key by its body, the data's
 // builder's), then a line of sayEntryKeys (the frame's, mine).
 //
+// MARKED (Dec 13, 2026; the lead's lb246 (3) of 9:39 AM MT and his lb247 (3) of 9:44 AM MT): clause (C)
+// carries the mark `it.fails`, EXPECTED FAIL O3344, with its row in tests/tools/skips.list.ts; its expects
+// stand word for word, none weakened, none taken out; (A) and (B) are untouched and stay plain. The cure is
+// owed and is begun in a round after the tenth (lb246 (6)): the data's line first (the key under the family's
+// cue by its body, the data's builder's), then one line of sayEntryKeys (the frame's, mine). TO LIFT: in the
+// sha of that line the mark and the row go out and (C) is a plain `it` again. The runner calls a marked test
+// passed where ANY expect of it fails: the two expects of (C) before its last (there are rides; the map
+// writes a key) are each held by (B) and (A), which stay plain, so a fault there comes red there and is not
+// hidden by the mark.
+//
 // WHAT IS HELD:
 //   (A) THE PLAN'S WORDS stand: the card's Entry line draws the chain; the map writes the sound at an entry
 //       key on the Hound's line; the member's line names one cue of the sound list; the key lies inside a
@@ -236,7 +246,7 @@ describe('the entries of the Giant Gargoyle Hound, on the real loop', () => {
     for (const key of keysOf(BESIDE)) expect(wrong(LANDS, key)).toEqual([]);
   });
 
-  it('(C) the chain: in every entry of the Hound the family\'s cue is asked once, on the first tick of the key the map writes, and on no other tick of the entry', () => {
+  it.fails('EXPECTED FAIL O3344 (lb246 (3) and lb247 (3) of the lead, Dec 13, 2026: the cure waits for the round after the tenth, the key under the cue by its body in the data first, then one line of sayEntryKeys): (C) the chain: in every entry of the Hound the family\'s cue is asked once, on the first tick of the key the map writes, and on no other tick of the entry', () => {
     expect(RIDES.length).toBeGreaterThan(0);
     const keys = keysOf(SOUND);
     expect(keys.length).toBeGreaterThan(0);
