@@ -7,6 +7,9 @@
 // that wear a tag (./stable-tag `TAG`) and stand, tile and tag both, whole in the page and whole in every
 // forebear that shows only what lies inside it, as the lists stand scrolled. What the page does with the names
 // is the page's (src/ui/binders/stable.ts `seenControl`).
+// THE STORE READS BY IT TOO (the map's row O3821; the lead's g2s245a (3): "(ae) holds for every thing"): its tag
+// is a child of its tile, so the one reading is `wholeWith`, which is told what a tile's tag is, and the
+// Stable's `wholeUnderTag` is that reading with the Stable's own tag (src/ui/binders/store.ts `stoodWhole`).
 import rules from '../../../data/ui/rules.json';
 import type { LayoutElement } from '../../layouts';
 import { TAG } from './stable-tag';
@@ -40,18 +43,22 @@ const clips = (el: LayoutElement): boolean => el.clip !== undefined && el.clip !
 const inView = (p: Placed, page: number[]): boolean => wholeIn(page, p.box, false) && p.up.every((f) => !clips(f.el) || wholeIn(f.box, p.box, f.el.clip === 'y'));
 
 /**
- * The tiles that stand whole in view WITH their tags: of `tiles`, each that wears a tag (an element named by the
- * tag's mark and the tile's name) where the tile and the tag both stand whole in view. `shape` is the file's
- * (its page is the data's, src/data/ui/rules.json `shapes`); a shape the data does not hold names nothing.
- * A tile that wears no tag is not named (the lead's g2s235a (3): it stays new).
+ * The tiles that stand whole in view WITH their tags: of `tiles`, each that wears a tag (the first placed
+ * element that `tagOf` owns for that tile) where the tile and the tag both stand whole in view. `shape` is the
+ * file's (its page is the data's, src/data/ui/rules.json `shapes`); a shape the data does not hold names
+ * nothing. A tile that wears no tag is not named (the lead's g2s235a (3): it stays new).
  */
-export function wholeUnderTag(elements: LayoutElement[], tiles: readonly LayoutElement[], shape: string, scrolled: Scrolled = AT_REST): LayoutElement[] {
+export function wholeWith(elements: LayoutElement[], tiles: readonly LayoutElement[], tagOf: (tile: LayoutElement, el: LayoutElement) => boolean, shape: string, scrolled: Scrolled = AT_REST): LayoutElement[] {
   const pt = SHAPES[shape]?.pt;
   if (pt === undefined) return [];
   const page = [0, 0, pt[X]!, pt[Y]!];
   const all = placed(elements, scrolled, 0, 0, [], []);
   return tiles.filter((tile) => {
-    const at = all.find((p) => p.el === tile), tag = all.find((p) => p.el.name === `${TAG}${tile.name}`);
+    const at = all.find((p) => p.el === tile), tag = all.find((p) => tagOf(tile, p.el));
     return at !== undefined && tag !== undefined && inView(at, page) && inView(tag, page);
   });
+}
+/** The Stable's: the tag is an element named by the tag's mark and the tile's name (./stable-tag). */
+export function wholeUnderTag(elements: LayoutElement[], tiles: readonly LayoutElement[], shape: string, scrolled: Scrolled = AT_REST): LayoutElement[] {
+  return wholeWith(elements, tiles, (tile, el) => el.name === `${TAG}${tile.name}`, shape, scrolled);
 }

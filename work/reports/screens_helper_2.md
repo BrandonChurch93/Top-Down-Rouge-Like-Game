@@ -4,6 +4,49 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## ROW O3821, THE STORE'S BINDER HALF: WHAT ENDS A THING'S NEW WHERE IT WAS NOT TAPPED (3:53:59 PM Dec 13, 2026 MT, clock read)
+
+Over head 3c3db5b9d98520339dad19e13f6e4d0c25e3cef6. The stamp is the clock at the entry's writing; the work
+before it ran from the lead's g2s245a (3) (3:26 PM) on. Three files and this one: tests/ui/binders/
+store-new-seen.test.ts (new, 190 lines, 5 clauses), src/ui/binders/store.ts (+32 -3), src/ui/binders/g2/
+stable-seen.ts (+13 -6). TWO commits: the test alone, red by intent; the cures and this entry over it.
+
+- THE ROW (STATED by the lead's g2s245a (3) and the keeper's line of 3:30 PM): "(ae) holds for every thing";
+  ROW O3821 is the Store's like half in two pieces, the binder's half mine first, the page's half the apps
+  builder's after. THE PLAN: game-plan/rulings/LR511.md l.174, (17)(ae).
+- THE FAULT (STATED by the code as the head holds it): the Store ended a thing's NEW on a tap of its tile
+  alone (`press`; its own NOT DONE at `SEEN_NEW`).
+- THE FAILING TEST FIRST, MEASURED over the head's tree with the test alone: 1 file failed; 4 failed, 1 passed.
+  Clause 1 (fixture) green; clause 2 red at l.35 ("the Store gives the page no control for a thing seen");
+  clauses 3, 4, 5 red at l.40 ("the Store does not tell the page which new things stand whole in view"). As I
+  said before the ride.
+- THE CURE. (1) src/ui/binders/g2/stable-seen.ts gains the exported `wholeWith`, the one reading of what
+  stands whole in view with its tag, told what a tile's tag is; the Stable's `wholeUnderTag` is that reading
+  with the Stable's tag by name (the first placed element of that name, as before). (2) src/ui/binders/store.ts
+  gains `seenControl` (no tile wears it), `stoodWhole` (a tile's tag is its own child) and a branch of
+  `press` before the tile's: a new thing of the standing stock seen asks the deed SEEN_NEW, keeps its tag
+  while the tab stands and moves no pick; a thing not new, or not of the standing stock, asks nothing. The NOT
+  DONE note at `SEEN_NEW` is turned: the binder's half is done; the page's call of the two is the app's.
+- MEASURED AFTER THE CURE, each file alone by vitest (niced, --fsModuleCache=false), type check exit 0 before
+  each stretch: store-new-seen 5 passed; store.test.ts 17; stable-new-seen 5; stable.test.ts 29; g2-road 5;
+  g2-turn 8; g2-view 10; main-new-badge 6; buy_confirm 15; none failed, none skipped.
+- A MADE CONTROL for clauses 3 and 4 (their red before the cure says only that the telling is missing), on
+  floor reader 5's GO of 3:52:40 PM, run once: the cured stable-seen.ts turned in the tree alone so that a list
+  of clip "y" cuts nothing; never staged; laid back by its sum, the status as before. MEASURED, the new test
+  once alone, type check 0: 2 failed, 3 passed: clause 3 red at l.148 (new_badge_ipad_t150.json: one thing more
+  named than stands whole), clause 4 red at l.172 (new_badge_computer.json: 'longbow' and one more named
+  beside the two that stand whole); clauses 1, 2, 5 green. Clause 4 as looked for; clause 3's side I had written UNKNOWN
+  beforehand. So the equalities of clauses 3 and 4 are SHOWN TO BITE. NOT SHOWN TO BITE: clause 5; in clause 2
+  the lines after its first; the counts at the feet of clauses 3 and 4.
+- NOT DONE, and whose: the page's call of `stoodWhole` and `seenControl` and a focus on a tile (the apps
+  builder's piece of row O3821); until it stands on main a thing's NEW in the Store ends by a tap alone.
+- NOT RUN: every other test file, the whole test run, the build, a page check, a sheet (K1's and THE TURN's).
+- FLOOR READER 5'S WORD (a) of 3:41:12 PM, kept for the next head of tests/ui/binders/stable-tag.test.ts:
+  guards (1) and (3) there find the tile by its NAME in all placed elements where the clause below finds by
+  key. And the lead's g2s247a (2): a control for each of guards (1), (3) and the wider loop of (5) comes with
+  that next head, on K1's line. Not in this head.
+- No PICK in this head. No number and no word of the game typed. MANIFEST not moved.
+
 ## O3735'S MADE CONTROL, AND FLOOR READER 5'S FOUR WORDS OF 1:28:47 PM AS GUARDS (3:38:45 PM Dec 13, 2026 MT, clock read)
 
 Over head 7385eaa6ec33d986c64a301b2964df6250dccaea. The stamp is the clock at the entry's start. One test file

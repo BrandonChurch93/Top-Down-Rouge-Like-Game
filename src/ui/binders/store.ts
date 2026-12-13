@@ -18,6 +18,8 @@ import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
 import { pointed } from './g2/pointed';
+import { wholeWith } from './g2/stable-seen';
+import type { Scrolled } from './g2/stable-seen';
 
 export const screens = ['store'] as const;
 
@@ -62,6 +64,13 @@ export const BUY = `${KEY}buy`;
 export const tabControl = (tab: string): string => `${KEY}tab_${tab}`;
 /** The control of a tile of the stock: the thing it shows. */
 export const tileControl = (id: string): string => `${KEY}item.${id}`;
+/**
+ * The control of a thing SEEN (the map's row O3821; the Stable's like is row O3735): what the page presses for
+ * a thing that `stoodWhole` names, and for one its focus stands on (game-plan/rulings/LR511.md l.174, (17)(ae):
+ * "until it has stood whole in view once in its own place (a tile in its tab, a row in its list); a focus or a
+ * tap on it counts as that."). No tile wears it: a tap is the tile's own control. `press` answers it.
+ */
+export const seenControl = (id: string): string => `${KEY}seen.${id}`;
 
 /** What keeps a thing from sale: nothing, its being owned from the start, a lord to beat, an achievement, a reveal in a level. */
 export type Lock =
@@ -143,8 +152,9 @@ export const holdsNew = (account: Pick<Kept, 'fresh' | 'revealed'>): boolean => 
  * that." The app takes the thing's id out of the account's list of the new (src/app/save/account.ts, `fresh`:
  * "who shows a thing takes its id out"; src/app/core.ts, `done`), so the tab's NEW and Main's entry clear
  * when nothing under them is new (LR430 (3)). The deed is `{ type: SEEN_NEW, thing }`.
- * NOT DONE: a thing that stood whole in view and was not tapped (what stands in view is the page's to tell),
- * and a controller's focus on a tile.
+ * A thing that stood whole in view and was not tapped, and a controller's focus on a tile: the binder's half is
+ * `stoodWhole` and `seenControl` (the map's row O3821). NOT DONE: the page's call of the two, which is the
+ * app's (the same row's second piece; what stands in view and where a focus stands are the page's to tell).
  */
 export const SEEN_NEW = 'seen_new';
 /**
@@ -226,6 +236,18 @@ const nameCell = (tile: LayoutElement): LayoutElement | undefined => kids(tile).
 /** The thing a tile shows: the id its name is read by. */
 export const idOn = (tile: LayoutElement): string | undefined => nameCell(tile)?.name_id;
 export const tilesOf = (elements: LayoutElement[]): LayoutElement[] => [...each(elements)].filter(isTile);
+/**
+ * THE NEW THINGS THAT STAND WHOLE IN VIEW WITH THEIR TAGS, by id, of the Store's elements as bound (the map's
+ * row O3821; ./g2/stable-seen): what the page asks after it has drawn the Store, with its lists as they stand
+ * scrolled (in the layout's units; none given: at rest) and the file's shape. A tile's tag is its own child
+ * (`show`). For each id the page presses `seenControl`; `press` answers a thing that is new and no other. A
+ * tile that wears no tag in that view is not named: its thing stays new (as a mount's in the Stable, by the
+ * lead's g2s235a (3) there).
+ */
+export function stoodWhole(elements: LayoutElement[], shape: string, scrolled?: Scrolled): string[] {
+  const tagOf = (tile: LayoutElement, el: LayoutElement): boolean => tail(el, TAG) && kids(tile).includes(el);
+  return wholeWith(elements, tilesOf(elements), tagOf, shape, scrolled).map((tile) => idOn(tile)).filter((id): id is string => id !== undefined);
+}
 /** The state a tile shows, as composed or as bound. */
 export function stateOn(tile: LayoutElement): TileState {
   const ks = kids(tile);
@@ -477,7 +499,8 @@ export function viewOf(account: Kept, was?: StoreView): StoreView {
 /**
  * A press. A tab opens its stock on its first thing, and the tags of the things seen on the tab left go with
  * it; a tile picks its thing, and the tile of a new thing asks the deed of its seeing beside (`SEEN_NEW`), its
- * tag kept while the tab stands; BUY opens the purchase prompt
+ * tag kept while the tab stands; a new thing of the standing stock SEEN, as the page tells it (`seenControl`),
+ * asks the same deed and keeps its tag as long, and the pick is not moved; BUY opens the purchase prompt
  * over the Store (`with` the prompt's view) and takes no press unless the thing picked is for sale and the
  * wallet pays it. An arrow turns the figure on the plinth; on the weapons' tab, where the medallion stands
  * and no arrow is composed, a turn takes no press (the planning's module lays the medallion for a weapon:
@@ -493,6 +516,12 @@ export function press(view: StoreView, control: string): Step<StoreView> | null 
     const { tagged: _left, ...rest } = view;
     void _left;
     return { kind: 'stay', view: { ...rest, tab, picked: null } };
+  }
+  const seen = stockOf(view).find((i) => seenControl(i.id) === control);
+  if (seen !== undefined) {
+    // A NEW THING SEEN (row O3821): its deed and its tag kept, nothing picked. A thing that is not new asks nothing.
+    if (!view.fresh.includes(seen.id)) return null;
+    return { kind: 'deed', view: { ...view, tagged: [...new Set([...(view.tagged ?? []), seen.id])] }, deed: { type: SEEN_NEW, thing: seen.id }, then: 'stay' };
   }
   const item = stockOf(view).find((i) => tileControl(i.id) === control);
   if (item === undefined) return null;
