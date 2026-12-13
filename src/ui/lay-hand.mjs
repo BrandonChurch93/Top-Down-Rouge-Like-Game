@@ -26,6 +26,8 @@ const read = (path) => JSON.parse(readFileSync(join(HERE, path), 'utf8'));
 export const INPUTS = read('lay-hand.inputs.json');
 const rules = read('../data/ui/rules.json');
 const ink = read('face-ink.json');
+/** Where each part's picture is painted, in its own pixels from each of its sides: [left, top, right, foot] (made by tests/ui/fit/part-edges.py). */
+const edges = read('part-edges.json');
 const faceWidths = read('face-widths.json');
 const strings = read('../data/text.json').strings;
 const styles = read('../data/ui/styles.json');
@@ -43,6 +45,11 @@ const r1 = (n) => Math.round(n * 10) / 10;
 /** The grain of a laid box: a tenth of a point (`r1`). A thing that must not cross a line keeps one grain of it clear. */
 const GRAIN = 1 / 10;
 const box = (x, y, w, h) => [r1(x), r1(y), r1(w), r1(h)];
+/** To the grain, never under and never over a length. */
+const up1 = (n) => (r1(n) < n ? r1(n) + GRAIN : r1(n));
+const down1 = (n) => (r1(n) > n ? r1(n) - GRAIN : r1(n));
+/** The pill under LEVEL UP, by its part. */
+const PILL = 'pill.dark';
 
 /** The moments of the hand: the carried files of the screen for the first window, at the first Text size. */
 export function moments(family = FAMILIES[0]) {
@@ -255,7 +262,7 @@ export function layHand(family, moment, scale) {
   const pillW = widths.reduce((a, b) => a + b, 0) + pad * (pillWords.length + 1);
   let x = pad;
   out.push({
-    name: 'head pill', box: box((W - pillW) / 2, pillTop, pillW, pillH), role: 'read', part: 'pill.dark', pin: 'top',
+    name: 'head pill', box: box((W - pillW) / 2, pillTop, pillW, pillH), role: 'read', part: PILL, pin: 'top',
     children: pillWords.map((el, i) => { const child = { ...el, box: box(x, 0, widths[i], pillH), style: 'number', size: p.pill_letters_pt, scales: true }; x += widths[i] + pad; return child; }),
   });
 
@@ -266,18 +273,52 @@ export function layHand(family, moment, scale) {
   const step = named(hand.elements, 'head word');
   const hint = step && step.text_key !== title.text_key ? copy(step, WORDS) : { text_key: 'run.card.hint_read_all' };
   const hintSize = (f.hint_pt[1] - f.hint_pt[0]);
-  const hintW = wide(said(hint), hintSize * scale);
-  const shade = [p.shade_pad_pt[0] * scale, p.shade_pad_pt[1] * scale];
-  // PICK (no line of 037 or 038 says where the hint goes when its line is wider than the room beside the build's
-  // rows; at Text 150 on the phone held on its side it is, by the figures of `fit` below): the line stands in the
-  // middle of the window, and where it would lie on a row it starts the rule's clear to the right of the rows
-  // instead. Nothing is set smaller. To undo: `hintX` is `mid` alone.
-  const mid = (W - hintW) / 2 - shade[0];
-  const beside = rows.filter((el) => el.box[1] < hintTop + hintH + shade[1] && hintTop - shade[1] < el.box[1] + el.box[3] && el.box[0] < W / 2);
-  const rowsRight = beside.length === 0 ? -Infinity : Math.max(...beside.map((el) => el.box[0] + el.box[2]));
-  const hintX = Math.max(mid, rowsRight + rule.rows_clear_pt);
-  out.push({ name: 'hint shade', box: box(hintX, hintTop - shade[1], hintW + 2 * shade[0], hintH + 2 * shade[1]), fill: p.shade_fill, radius: r1(hintH / 2 + shade[1]), pin: 'centre' });
-  out.push({ name: 'hint', box: box(hintX, hintTop, hintW + 2 * shade[0], hintH), style: 'small_bold', size: hintSize, scales: true, line_height: 1, ...hint, pin: 'centre' });
+  const hintLetters = hintSize * scale;
+  const hintW = wide(said(hint), hintLetters);
+  const plan = [p.shade_pad_pt[0] * scale, p.shade_pad_pt[1] * scale];
+  // THE GROUND STAYS CLEAR OF THE PILL'S RIM. PICK OF THE LEAD'S (sa157 of Dec 13, 2026, 11:27 AM MT, (3) (ii):
+  // "Between the drawn edge of the lesson's ground and the pill's rim a clear gap stays, no less than the 2 pt the
+  // same file asks between a tag and the build rows; where there is no room for it, the ground's own padding
+  // gives way first"; to undo by his one line: `shadeTop` is `hintTop - plan[1]`). The pill's rim is where its
+  // picture's paint ends, from its own foot (src/ui/part-edges.json `paint`), at the box the file lays it in.
+  const pillEdge = edges.parts[PILL];
+  const rim = r1(pillTop) + r1(pillH) * (1 - pillEdge.paint[3] / pillEdge.size[1]);
+  const shadeTop = Math.max(hintTop - plan[1], up1(rim + rule.rows_clear_pt));
+  // PICK (nothing asks the ground's foot to give, and no line says it follows its top): the foot stays where the
+  // plan's padding has it. To undo: `shadeFoot` is `hintTop + hintH + (hintTop - shadeTop)`; NOT SO AT TEXT 150
+  // (floor reader 8, Dec 13, 2026, 12:02 PM MT, RECKONED): on the resting hands that foot is 107.8 and the face's
+  // deepest tail ends at 109.5, a tail under the ground. The choice that stands there: the foot gives until
+  // under the tail stands what stands over the capitals (`inkOver`), 0.6 pt less than now.
+  const shadeFoot = hintTop + hintH + plan[1];
+  // ACROSS. PICK OF THE LEAD'S (sa157 (3) (i), amended by sa158 of 11:33 AM MT, (1), (2) and (4); it takes the
+  // place of the script's own pick, the whole padding kept and the hint 16.2 pt right of the middle at Text 150):
+  // the words stand on the page's middle wherever they fit there with the rows' clear; where they do not, "the
+  // ground keeps the 2 pt clear off the build rows; its side padding gives ground down to what its top padding is
+  // after my pick (ii), so the padding reads even all round; the words then stand right of the middle by what
+  // that forces and no more"; "No side padding of nought". Nothing is set smaller and the hint keeps one line
+  // (sa158 (3)). To undo by his one line: `hintPad` is `plan[0]` and `hintX` is `hintMiddle - hintPad`.
+  // PICK (mine; sa158 says "top padding" and no line says from where it is measured; from the hint's box it is
+  // less than nought at Text 150, where the pill's rim stands 1.8 pt over that box): THE PADDING IS WHAT THE EYE
+  // READS, from the ground's edge to the ink of the letters, as 038 l.63 measures the gap above the hint to the
+  // ink. To undo: `inkOver` is `hintTop - shadeTop`.
+  const inkOver = hintTop + inkUnder - shadeTop;
+  const beside = rows.filter((el) => el.box[1] < shadeFoot && shadeTop < el.box[1] + el.box[3] && el.box[0] < W / 2);
+  const rowsClear = beside.length === 0 ? -Infinity : Math.max(...beside.map((el) => el.box[0] + el.box[2])) + rule.rows_clear_pt;
+  const hintMiddle = (W - hintW) / 2;
+  const hintPad = Math.min(plan[0], Math.max(Math.min(plan[0], inkOver), hintMiddle - rowsClear));
+  const hintX = Math.max(hintMiddle - hintPad, rowsClear);
+  const hintGround = box(hintX, shadeTop, hintW + 2 * hintPad, shadeFoot - shadeTop);
+  // NO LETTER AT THE RIM (sa158 (4)). PICK (mine; the ground is a plain fill, a STAND-IN, its ends round by half
+  // its height, and no line says how round they stay beside a padding that has given): the ends are as round as
+  // they were wherever the ink of the first and the last letter, from the capitals' top to the deepest tail,
+  // stays inside them, and no rounder than holds it where the padding has given. To undo: `hintRound` is `half`.
+  const inkTop = r1(hintTop) + r1(hintH) / 2 - (CAPS * hintLetters) / 2;
+  const [inkBeside, inkAbove, inkBelow] = [(hintGround[2] - hintW) / 2, inkTop - hintGround[1], hintGround[1] + hintGround[3] - (inkTop + (CAPS + TAIL) * hintLetters)];
+  const holds = (a, b) => a + b + Math.sqrt(2 * a * b);
+  const half = r1((shadeFoot - shadeTop) / 2), roundest = Math.min(holds(inkBeside, inkAbove), holds(inkBeside, inkBelow));
+  const hintRound = roundest < hintGround[3] / 2 ? down1(roundest) : half;
+  out.push({ name: 'hint shade', box: hintGround, fill: p.shade_fill, radius: hintRound, pin: 'centre' });
+  out.push({ name: 'hint', box: box(hintX, hintTop, hintW + 2 * hintPad, hintH), style: 'small_bold', size: hintSize, scales: true, line_height: 1, ...hint, pin: 'centre' });
 
   // THE CARDS in one row, centred; two cards close the gap.
   const [cw] = f.card_pt;
@@ -346,7 +387,7 @@ export function layHand(family, moment, scale) {
     ],
     text_scale: scale, elements: out,
   };
-  return { file, fit: { family, moment, scale, M: r1(M), gap: r1(gap), tagTop: r1(tagTop), guard: r1(guard), cardH: r1(cardH), need: r1(need), fits, short: r1(short), foot: r1(foot), full: r1(full), well: r1(wellH), wellPlan: f.icon_pt } };
+  return { file, fit: { family, moment, scale, M: r1(M), gap: r1(gap), tagTop: r1(tagTop), guard: r1(guard), cardH: r1(cardH), need: r1(need), fits, short: r1(short), foot: r1(foot), full: r1(full), well: r1(wellH), wellPlan: f.icon_pt, hint: { off: r1(hintX + hintPad - hintMiddle), pad: r1(hintPad), over: r1(inkOver), above: r1(hintTop + inkUnder - pillFoot), clear: r1(shadeTop - rim), round: hintRound } } };
 }
 
 export const nameOfFile = (family, moment, scale) => `${moment}_${family}${ending(scale)}.json`;

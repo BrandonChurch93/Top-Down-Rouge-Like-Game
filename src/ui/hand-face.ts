@@ -11,6 +11,7 @@
 // Every length is the file's own box or a figure of the script's inputs (src/ui/lay-hand.inputs.json); no form
 // is drawn here that the script has not laid: a part the card lacks is a copy of the same part of another card
 // of the same file, and where the file holds none it is not laid.
+import ink from './face-ink.json';
 import inputs from './lay-hand.inputs.json';
 import type { HandCard } from '../sim/contract/index';
 import { kids, setPips } from './bind';
@@ -285,6 +286,25 @@ const HINT = 'hint';
 const HINT_SHADE = 'hint shade';
 const HINT_KEY = 'run.card.hint_read_all';
 
+/** The pieces laid after this one are lit: the build's rows and the hand (src/ui/lay-hand.mjs). */
+const DIM = 'dim layer';
+/** A capital's height in em at the weight the hand's letters are measured at (src/ui/lay-hand.mjs `WEIGHT`, `CAPS`). */
+const HINT_WEIGHT = '700';
+const CAPS = (ink.weights as Record<string, { caps: number }>)[HINT_WEIGHT]!.caps;
+/** The window a family's hand is laid in, by the script's inputs. */
+const windowOf = (shape: string): number | undefined => (inputs.families as Record<string, { window_pt: number[] }>)[shape]?.window_pt[X];
+
+type Box = readonly [number, number, number, number];
+/** Every piece of a list with its box in the window's units, a child's from its parent's corner. */
+function boxes(list: readonly LayoutElement[], dx = 0, dy = 0): { el: LayoutElement; box: Box }[] {
+  return list.flatMap((el) => {
+    if (el.box === undefined) return [];
+    const box: Box = [dx + el.box[X]!, dy + el.box[Y]!, el.box[WIDTH]!, el.box[HEIGHT]!];
+    return [{ el, box }, ...boxes(kids(el), box[X], box[Y])];
+  });
+}
+const touch = (a: Box, b: Box): boolean => a[X] < b[X] + b[WIDTH] && b[X] < a[X] + a[WIDTH] && a[Y] < b[Y] + b[HEIGHT] && b[Y] < a[Y] + a[HEIGHT];
+
 /** A lesson that stands in the hint's place of a laid hand: its words' key, the hint, where it begins and how wide it is with its shade. */
 export interface HintLesson { key: string; hint: LayoutElement; x: number; width: number }
 
@@ -293,24 +313,47 @@ export interface HintLesson { key: string; hint: LayoutElement; x: number; width
  * the keeper's row O3640; kit/addenda/037-level-up-is-a-moment.md l.141, rule 15: "The hint and the first hand's
  * teaching caption share one place and never stand together: the lesson, when one is due, stands there").
  * `key` is the ONE lesson due on the hand, `elements` the hand's list, `file` its family and Text size. The
- * answer: the lesson said by the hint itself, in the hint's style and size, about the hint's own middle. Null
- * where no lesson is due, where the list lays no hint that says the hint's own words (in a pick step the step's
- * words stand there, src/ui/lay-hand.mjs), where the widths are not on hand, or where the lesson does not fit.
- * IT FITS where its words on one line are no wider than the box the script laid for the hint: the place the
- * script made clear of everything else, which the lesson never leaves (sa153: "a lesson that does not fit there
- * is not laid").
+ * answer: the lesson said by the hint itself, in the hint's style and size, on the hint's one line. Null where no
+ * lesson is due, where the list lays no hint that says the hint's own words (in a pick step the step's words
+ * stand there, src/ui/lay-hand.mjs) or no shade under it, where the widths are not on hand, or where the lesson
+ * does not fit.
+ * ACROSS IT STANDS AS THE HINT STANDS (the lead's sa157 of Dec 13, 2026, 11:27 AM MT, (3) (i) to (iii), and
+ * sa158 of 11:33 AM MT, (1), (2) and (4); the script's own rule, src/ui/lay-hand.mjs): on the page's middle with
+ * the plan's padding where it fits there; where it does not, its ground begins no further left than the script's
+ * ground begins (where the script pressed the hint, that is the rows' clear off the build's rows), its padding beside gives down to
+ * what stands over the ink of the letters ("so the padding reads even all round"; "No side padding of nought"),
+ * and the words stand right of the middle "by what that forces and no more". Nothing is set smaller.
+ * IT FITS where that ground lies inside the window and on no lit piece but the hint and its shade (sa157 (3)
+ * (iii): "no card, tag, button, pill or lit build row is covered"; sa153: "a lesson that does not fit there is
+ * not laid").
  * PICK (the hint's look, sa153; no line of the plan says how wide the shade stands under other words than the
- * hint's): THE SHADE HUGS A SHORTER LESSON: as wide as the lesson's words and the padding the script gave the
- * hint's own words, never wider than the script's box. To undo: `width` is `hint.box[WIDTH]`.
+ * hint's): THE SHADE HUGS THE LESSON: as wide as the lesson's words and the padding of the rule above. To undo:
+ * `width` is `hint.box[WIDTH]` and `x` is `hint.box[X]`.
+ * PICK (the lead's sa157 and sa158 rule the place where the words do not fit centred; no line says where a
+ * lesson wider than the hint's own words may begin while the hint itself stands on the middle; found unmarked by
+ * floor reader 8, Dec 13, 2026, 12:02 PM MT): A LESSON'S GROUND BEGINS NO FURTHER LEFT THAN THE HINT'S, pressed
+ * or not (`left`). At Text 100 and 125, where the hint stands on the middle with its whole padding, the tools'
+ * lesson so keeps about half a point less than the plan's padding a side with room free at its left (RECKONED by
+ * him, not run). Nothing moves by it: so it stood before this rule ("never wider than the script's box"). To
+ * undo: `left` is the rows' clear read of the hand's own lit rows, as the script reads it, not the hint's box.
  * Nothing is changed here.
  */
 export function lessonInHint(key: string | undefined, elements: readonly LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>): HintLesson | null {
   const hint = elements.find((el) => el.name === HINT && el.text_key === HINT_KEY);
-  if (key === undefined || hint?.box === undefined) return null;
-  const [own, said] = [wordWidth(hint, file), wordWidth(hint, file, words(key))];
-  if (own === null || said === null || said > hint.box[WIDTH]!) return null;
-  const width = Math.min(hint.box[WIDTH]!, grain(said + hint.box[WIDTH]! - own));
-  return { key, hint, x: grain(hint.box[X]! + (hint.box[WIDTH]! - width) / HALVES), width };
+  const shade = elements.find((el) => el.name === HINT_SHADE);
+  const window = windowOf(file.shape);
+  if (key === undefined || hint?.box === undefined || hint.size === undefined || shade?.box === undefined || window === undefined) return null;
+  const said = wordWidth(hint, file, words(key));
+  if (said === null) return null;
+  const plan = picks.shade_pad_pt[X]! * file.text_scale;
+  const over = hint.box[Y]! + (hint.box[HEIGHT]! - CAPS * hint.size * file.text_scale) / HALVES - shade.box[Y]!;
+  const [left, middle] = [hint.box[X]!, (window - said) / HALVES];
+  const pad = Math.min(plan, Math.max(Math.min(plan, over), middle - left));
+  const [x, width] = [grain(Math.max(middle - pad, left)), grain(said + HALVES * pad)];
+  const ground: Box = [x, shade.box[Y]!, width, shade.box[HEIGHT]!];
+  const lit = boxes(elements.slice(elements.findIndex((el) => el.name === DIM) + 1));
+  if (x + width > window || lit.some(({ el, box }) => el !== hint && el !== shade && touch(box, ground))) return null;
+  return { key, hint, x, width };
 }
 
 /** Say a lesson in the hint's place of the list being bound (`lessonInHint` of that list): the hint says it, and the hint and its shade take its width. */
