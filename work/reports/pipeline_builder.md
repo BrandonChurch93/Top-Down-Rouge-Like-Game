@@ -2,6 +2,31 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Row O3767: B247 named by a test as the ONE line of a named body that goes by a key (the lead's pb136 (4)); a made control first (Dec 13, 2026, 1:26 PM MT, clock read)
+
+THE HEAD: one commit on agent/pipeline_builder-o3767-one-line-by-a-key over my head of row O3464, 944b62132acbbaef29cafefd8047d85d637f9a0e (at origin as agent/pipeline_builder-o3464-clink-key; NOT under main). Two paths: tests/data/one-line-by-a-key.test.ts, new, and this section. No file of src, no made file, no file of pipeline; src/data/MANIFEST.json does not move; NOT A MOVER.
+
+WHAT THE KIND IS, MEASURED on the made data of that head (src/data/sound-triggers.json, md5 ea33f6826ab6651411178a590307e495), counted by script:
+- 186 lines of the trigger bossBeat; 170 go by the id of their own cue, 16 by another word. Of the 16: five are told for ANY body (B007, B008, B430, B439, U004); ten are a lord's march or a lord's moment named by its owner (D009, D026, D043, D061, D078, D081, D090, D102, D122, D143), none of them a `hand` row; ONE is a `hand` row of a named body: B247, the second of its two lines.
+- So the kind the test holds is: of the cues that hold a `hand` row of pipeline/sound-triggers.where.tsv, the bossBeat lines of a NAMED body whose moment is not the id of the line's cue. It is one line, B247's.
+
+THE TEST, three clauses, no key typed (the cue is named by the ruling; the body is read from the cue's name and the catalogue, the lines from the made data, the rows from the where file by the lines the provenance names):
+- of the cues read by hand, the cues that hold a line by a key are B247 and no other, and other cues read by hand hold lines of a named body by the cue;
+- B247 holds two bossBeat lines for the body of its name: the line it had, by its own id, then the one by a key; the key is no cue's id; its two rows of the where file are `hand` rows and say the same two lines in that order;
+- two made controls inside the test, on a copy of the lines in memory: another cue's line turned to go by that word (two cues then hold a line by a key), and B247's line by a key turned to go by its cue (none then holds one); and that a line told for any body is not counted.
+
+WHAT WAS RIDDEN, MEASURED, in the clone at 944b62132acbbaef29cafefd8047d85d637f9a0e with the new file laid, each ride alone, niced, by the bin, --fsModuleCache=false:
+- the new test: 1:24:39 to 1:24:42 PM, exit 0, 3 passed of 3;
+- tsc --noEmit: 1:24:45 to 1:25:09 PM, exit 0, 0 lines;
+- THE MADE CONTROL ON DISK, 1:25:37 to 1:25:40 PM: ONE line of my own made file src/data/sound-triggers.json turned in scratch by a script (the one line of B019, the first other cue read by hand that a named body tells by the cue: its moment set to the word of B247's second line, read from the file, typed nowhere), never staged, the maker not run, MANIFEST.json and the where file not turned, laid back from a copy to ea33f6826ab6651411178a590307e495: exit 1, 2 failed and 1 passed of 3: the first clause red at l.95 (two cues, B019 and B247, where one is looked for) and the third at l.139; the second green.
+
+WHAT WAS NOT RIDDEN, said plainly:
+- no other test file and no list over this head; nothing on main or the cut;
+- REDS THIS HEAD CARRIES WITHOUT A CURE, the three of its parent, measured on the parent's tree by the list of row O3464 and NOT ridden again here: tests/sim/boss/giant-rest-clink-own-key.test.ts 2 of 4 (the boss builder's; his cure over that head is not begun, his word of 12:56:03 PM), tests/sound/owed.test.ts 1 of 133, tests/data/food-in-play.test.ts 1 of 3 (its cure stands in the head of row O3766, 45be5d5b95dc05661ef271689a6df1bc799b08d7, which does not lie under this one);
+- what the test does NOT hold: that the simulation says the key (the boss builder's test and his cure hold that); a lord's moment by a word, and a moment told for any body, are left aside by the kind and are held by other files.
+
+ROW O3766 AT ORIGIN, for this record's order: agent/pipeline_builder-o3766-food-watch at 45be5d5b95dc05661ef271689a6df1bc799b08d7, PASSED by floor reader 5 at 1:20:01 PM, pushed 1:20:38 to 1:20:46 PM on the prober's YES by sum; its own section stands in that head.
+
 ## Dec 13, 2026, 11:04 AM to 12:36 PM MT: row O3464, the data's part over the boss builder's red: B247's clink by a key of its own; what it leaves red, named
 
 - THE ROW (the lead's pb136 of 7:47 AM, part (2)): over the boss builder's red 00054a7748f1888ffe1a226674a1125a5716b6d3 (`tests/sim/boss/giant-rest-clink-own-key.test.ts`, 4 cases; ridden alone as it stood at 11:13:31 AM: 3 failed and 1 passed, the ground at l.149, the clink at l.156, the step in the rest at l.161) this ONE head: two `hand` rows of B247 in `pipeline/sound-triggers.where.tsv` (l.193 and l.194, after the rows of B246): `bossBeat` with the body and the cue's own id (the line the cue had) and `bossBeat` with the body and the clink's word. NO KEY WAS TYPED: a script (apply-o3464.py, md5 fba78a01f48d891cceb668ab4c7809a1) read the body and the join from the view's one line of the cue, the word from l.46 of the boss builder's test, the name from `game-plan/sound/cues.tsv` l.559. One sentence of `pipeline/README.md` (the end of the paragraph of l.489).
