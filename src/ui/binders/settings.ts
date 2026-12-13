@@ -9,6 +9,7 @@ import { strings } from '../../data/index';
 import { bindHud, each, kids } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import { STEPPER_ENDS } from '../compose';
+import { bindKeyCaps } from '../key-caps';
 import type { LayoutElement } from '../layouts';
 import type { Step } from '../road';
 import { atShare, choiceAt, choiceValue, flagWords, onStep, settingRow, settingRows, shareOf } from '../settings-rows';
@@ -222,6 +223,8 @@ const bindRows: Binder = (elements, ctx) => {
  */
 export const bind: Binder = (elements, ctx) => {
   bindRows(elements, ctx);
+  // The key caps of the rail read the keys the player set (row O3174; ../key-caps.ts): the tabs'.
+  bindKeyCaps(elements, ctx.ui, 'page');
   laySaveStatus(elements, viewIn<SettingsView>(ctx)?.save, ctx);
   layPointedRules(elements);
   layLinedWells(elements);

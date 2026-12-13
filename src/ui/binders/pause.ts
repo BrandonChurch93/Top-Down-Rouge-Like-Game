@@ -6,6 +6,7 @@ import { NO_VALUE, bindHud, byKey, clockText, count, each, find, healthVars, kid
 import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
 import { showItem, shownItem } from '../item-art';
+import { bindKeyCaps } from '../key-caps';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { closeRoom, growOwnWords, lineCount, needOf } from '../own-words';
 import type { Composed } from '../own-words';
@@ -314,6 +315,8 @@ const GOLD_WORDS: readonly string[] = ['run.pause.leave_end_desc', 'run.pause.re
  */
 export const bind: Binder = (elements, ctx) => {
   bindPaused(elements, ctx);
+  // The key caps of the Pause and of a prompt over it read the keys the player set (row O3174; ../key-caps.ts): the tabs'.
+  bindKeyCaps(elements, ctx.ui, 'page');
   // The words of a prompt that say the gold the ride keeps stand at their full size on the lines they need (./g2/prompt-lines.ts; row O2284).
   if (ctx.screen !== PAUSE) layPromptLines(elements, ctx.file, GOLD_WORDS);
   // A prompt over the Pause stands clear of the head of the Pause dimmed under it (./g2/prompt-clear.ts; row O1750 (a)).

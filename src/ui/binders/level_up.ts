@@ -13,6 +13,7 @@ import type { LayoutElement } from '../layouts';
 import { iconWidth } from '../beside';
 import { iconPart } from '../compose';
 import { COMMITTED, frameIn } from '../kit-register';
+import { bindKeyCaps } from '../key-caps';
 import type { RunUiFacts } from '../run-moments';
 import { needOf, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
@@ -1079,6 +1080,9 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // Exact-rules C5, LR234, as the cards module pays it: the hand's cost times skip_xp_share, rounded down, never under its floor.
   setVars(elements, 'run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
   bindBuildStrip(elements, state, sibling);
+  // The key caps of the hand read the keys the player set (row O3174; ../key-caps.ts): the quick picks' on the
+  // cards. Before the tools' own hand (row O3081), which lays its four caps again by the words of their buttons.
+  bindKeyCaps(elements, ui, 'hand');
   bindToolKeys(elements, (ui as RunUiFacts).toolKeys);
   // THE HAND OF THIS FRAME: the cards' rise, the tools' fade, the choice's pulse and fall, drawn by the second
   // screens helper's one function from the shares the app says (the lead's order of Dec 6, 2026, 10:15 AM MT:

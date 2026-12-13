@@ -64,6 +64,7 @@ import { BIND as BIND_KEY, BUILT, DEVICES as KEY_DEVICES, RESET as RESET_KEYS, h
 import type { Bindings, RemapView } from '../ui/binders/remap_keys';
 import { GAMEPAD_PROMPTS, boundButton, heldIn, promptsFamily } from './inputs/gamepad';
 import { bound, ownKeys } from './inputs/keyboard';
+import { capsNow } from './caps-now';
 import { turnedBy } from './inputs/plinth-turn';
 import type { Deed, Step } from '../ui/road';
 import { ENDING_SEEN, NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
@@ -3866,6 +3867,10 @@ export function createCore(options: CoreOptions): Core {
       // The keys a player set are said for the caps of the hand's tools (row O3081; `RunFacts.toolKeys`), as
       // the core holds them at the asking; no key where none was set.
       if (bindings.keyboard !== undefined) ui.toolKeys = bindings.keyboard; else delete ui.toolKeys;
+      // The same keys as the word each key cap of a screen's file bears now (row O3174; `RunFacts.keyCaps`,
+      // ./caps-now); no key where none was set.
+      const caps = capsNow(bindings.keyboard);
+      if (caps !== undefined) ui.keyCaps = caps; else delete ui.keyCaps;
       // Save and leave may be pressed (src/ui/binders/pause.ts lays the button live by it): told as the save
       // stands at the asking, and no key where it may not.
       const facts = ui as RunUiFacts & { leaveSaves?: boolean; firstBuy?: FirstBuy };

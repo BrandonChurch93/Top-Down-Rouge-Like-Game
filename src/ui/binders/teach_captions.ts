@@ -6,6 +6,7 @@
 import { bindHud, each, kids } from '../bind';
 import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
+import { bindKeyCaps } from '../key-caps';
 import type { LayoutElement } from '../layouts';
 import { settingNumber } from '../../data/index';
 import type { State } from '../../sim/contract/types';
@@ -204,6 +205,9 @@ export const bind: Binder = (elements, ctx) => {
   // run on hand wears it too.
   layPointedRules(elements);
   if (state === null) return;
+  // The key caps of the ride's caption read the keys the player set (row O3174; ../key-caps.ts): the Move rows'.
+  // Over a run this screen stands on the ride alone: a hand and a chest are the screens level_up and chest (below).
+  bindKeyCaps(elements, ctx.ui, 'ride');
   if (state.boss !== null && state.boss.stage === 'warning') bindWarning(elements, ctx);
   else { hudKeys(elements); bindHud(elements, state); }
   show(elements, lessonNow(state, factsOf(elements, ctx.ui)));

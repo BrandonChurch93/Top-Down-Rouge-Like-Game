@@ -4,6 +4,7 @@
 import type { SimEvent, State, Tick } from '../sim/contract/index';
 import type { LessonFacts, LessonNow } from './binders/teach_captions';
 import type { Keys } from './binders/remap_keys';
+import type { KeyCaps } from './key-caps';
 import type { HandMomentNow } from './hand-moment';
 import type { RunUi } from './flow';
 
@@ -145,6 +146,17 @@ export interface RunFacts {
    * `bindToolKeys` on the key caps of the hand's four tools.
    */
   toolKeys?: Keys;
+  /**
+   * THE WORD EACH KEY CAP OF A SCREEN'S FILE BEARS NOW (row O3174; game-plan/GAME-PLAN-settings.md l.308, as
+   * above): by the ground of the keys' readers (src/ui/key-caps.ts `CAP_GROUNDS`), the word of each key a row
+   * has with nothing set that plays there, beside the key that plays there now what that key played; null
+   * where no key the row holds plays it. The core says it with `toolKeys`, from the same keys
+   * (src/app/core.ts `ui`; src/app/caps-now.ts asks the keys' readers). The app's alone: no state of the
+   * rules, in no save of a ride. Absent: no key was set (or a state bound by hand), and every cap keeps the
+   * letter its file bears. Drawn by src/ui/key-caps.ts `bindKeyCaps` on the caps of the Settings, the Pause
+   * and its prompts, the first ride's caption and the hand.
+   */
+  keyCaps?: KeyCaps;
   /**
    * WHAT AN END OF THE RIDE BY THE PLAYER'S WORD WOULD BANK NOW (the lead's order of Dec 9, 2026, 12:53 AM MT,
    * row O2199: "the three say what the end will bank; the rate read from the data, no 0.75 written in the
