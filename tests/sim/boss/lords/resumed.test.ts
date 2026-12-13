@@ -13,9 +13,17 @@
 // THE MEASURE of "anew" is a fight of the same lord warned afresh with the knight on the same place: what the
 // taken-up fight reads is laid beside what the fresh one reads, and the two are ridden on side by side. No
 // number of the game is typed: a count of ticks or a place here is the test's own and is named so.
+//
+// O3487, THE REVIVE DECISION IN A LORD'S FIGHT TAKEN UP (the keeper's row of Dec 12, 2026, 9:38 PM MT; floor
+// reader 7's second reading, doubt 1 (b); the lead's kp112 (D): "the Revive decision in a lords fight taken
+// up is the lords builders"): the last block of this file. H4 (l.125): "Preserve depleted revive charges and
+// prevent any repeated phase from paying a one-time grant again. ... If the save is at a Revive decision,
+// present it first; Rise then sets safety as in G2 during the restarted fight." The lead's pick of D6 (kp112
+// (D) (3)): "AT A TAKE-UP the fight is made anew at full health and the opening phase, so a phase-entry card
+// ... plays once more in the fight made anew: his move, not a grant."
 import { describe, expect, it, vi } from 'vitest';
 import { boss } from '../../../../src/sim/boss/index';
-import { shapeBox } from '../../../../src/sim/contract/index';
+import { MODULE_NAMES, guardAnew, makeFixture, shapeBox } from '../../../../src/sim/contract/index';
 import { lordOf, lordOwn } from '../../../../src/sim/boss/lords/index';
 import { SOVEREIGN_LAND } from '../../../../src/sim/boss/lords/sovereign';
 import { callHelpers, holdMend, lay, neutralMark, standProp } from '../../../../src/sim/boss/lords/frame';
@@ -423,5 +431,191 @@ describe('O158, the lords: outside a lord\'s fight the door is the built bosses\
       if (was === undefined) delete boss.resumed;
       else boss.resumed = was;
     }
+  });
+});
+
+describe('O3487, the lords: a fight saved at the Revive prompt and taken up (H4: "If the save is at a Revive decision, present it first; Rise then sets safety as in G2 during the restarted fight"; "Preserve depleted revive charges")', () => {
+  /** The words of the contract these clauses read (types.ts, ReviveOverlay; inputs.ts, PromptAnswer; events.ts). */
+  const REVIVE = 'revive';
+  const LIVE = 'live';
+
+  /**
+   * The lords' fixture with the real knight, the run begun with the Revive bought: the same modules, the same
+   * level, and the purchase in the start, so that the rider's own beginning lays his charges
+   * (src/sim/rider/index.ts, init: `revive_charges`) and no test writes them.
+   */
+  function withRevive(land: number): LordFixture {
+    const base = lordFixture({ land, rider: true });
+    const start = base.state.meta.start;
+    const made = makeFixture({ modules: base.modules, start: { level: start.level, purchases: { ...start.purchases, revive: true } } });
+    return { ...made, calls: base.calls, xpNeed: base.xpNeed, land, realRider: true };
+  }
+
+  /**
+   * The knight felled where the fight stands: his health at nought by the test's hand (what fells him is not
+   * asked here, and nought is the rule's own word for a fall, G1), then the rider's own step 12 (`death`), as
+   * the loop calls it after the hits of a tick: with a charge left it opens the Revive prompt.
+   */
+  function fell(f: LordFixture): void {
+    f.state.rider.hp = 0;
+    f.modules.rider.death(f.state, f.ctx);
+    if (f.state.run.overlay?.kind !== REVIVE) throw new Error('the Revive prompt did not open');
+  }
+
+  /** His fight ridden past his first gate to the first tell of phase II, and the knight felled there. */
+  function fallen(): LordFixture {
+    const f = withRevive(landWithHelpers());
+    enter(f);
+    toGate(f);
+    until(f, () => lordOwn(f.state.boss!).step === TELL, 'the first tell of phase II');
+    fell(f);
+    return f;
+  }
+
+  /**
+   * The take-up as the loop's `resumeRide` lays it (src/sim/loop/sim.ts): the open decision guarded anew, then
+   * the door `resumed` of each module that has one, in the order of MODULE_NAMES. No tick is run.
+   */
+  function resumeAs(f: LordFixture): void {
+    guardAnew(f.state, f.data, f.state.run.gateTick - 1);
+    for (const name of MODULE_NAMES) f.modules[name].resumed?.(f.state, f.ctx);
+  }
+
+  /** The player's answer to the prompt, on the first tick the prompt takes one. */
+  function answer(f: LordFixture, rise: boolean): void {
+    const overlay = f.state.run.overlay;
+    if (overlay === null || overlay.kind !== REVIVE) throw new Error('no Revive prompt stands');
+    f.modules.rider.overlayInput(f.state, f.ctx, { type: 'prompt', prompt: REVIVE, rise, tick: overlay.inputFrom });
+  }
+
+  /** A fight of the same lord warned afresh in the same kind of fixture, the knight on the same place. */
+  function freshWith(f: LordFixture): LordFixture {
+    const g = withRevive(f.land);
+    g.state.rider.pos = { ...f.state.rider.pos };
+    g.state.rider.prev = { ...f.state.rider.pos };
+    warn(g);
+    return g;
+  }
+
+  it('the prompt stands first and nothing of the knight\'s is spent: after the take-up the Revive prompt is the open decision, his charges are as saved and he lies at nought, no rise is said; and the fight reads as the same lord warned afresh reads', () => {
+    const f = fallen();
+    const charges = f.state.rider.reviveLeft;
+    const rises = f.state.stats.rises;
+    // The ground made: a charge is left, and the prompt was said once.
+    expect(charges).toBeGreaterThan(0);
+    expect(events(f, 'revivePrompt')).toHaveLength(1);
+    resumeAs(f);
+    expect(f.state.run.overlay?.kind).toBe(REVIVE);
+    expect(f.state.rider.reviveLeft).toBe(charges);
+    expect(f.state.rider.hp).toBe(0);
+    expect(f.state.stats.rises).toBe(rises);
+    expect(events(f, 'revived')).toHaveLength(0);
+    expect(events(f, 'revivePrompt')).toHaveLength(1);
+    expect(reads(f)).toEqual(reads(freshWith(f)));
+  });
+
+  it('Rise again in the fight made anew spends one charge of those saved, sets the knight\'s safety (G2: `revive_safety_s`), pays nothing and poses no rest: his bag stands as before the answer (ENEMIES-lords.md l.43 rests a lord in his fight; he is in his warning), and the warning replayed runs whole: the ring locks as many ticks on as a fresh one\'s, and to his first tell the two read alike on every tick', () => {
+    const f = fallen();
+    const charges = f.state.rider.reviveLeft;
+    const paid = [f.calls.xp.length, f.calls.placed.length, f.calls.chestsDropped];
+    resumeAs(f);
+    const g = freshWith(f);
+    const bag = structuredClone(lordOwn(f.state.boss!));
+    answer(f, true);
+    expect(f.state.run.overlay).toBeNull();
+    expect(f.state.rider.reviveLeft).toBe(charges - 1);
+    expect(f.state.rider.hp).toBeGreaterThan(0);
+    expect(events(f, 'revived')).toHaveLength(1);
+    // "Rise then sets safety as in G2 during the restarted fight" (H4).
+    expect(f.state.rider.safetyUntil - f.state.clock.tick).toBeGreaterThanOrEqual(f.ctx.ticks(f.data.number('revive_safety_s')));
+    expect(lordOwn(f.state.boss!)).toEqual(bag);
+    expect(reads(f)).toEqual(reads(g));
+    const locks = (x: LordFixture): number => until(x, () => x.state.boss!.stage === FIGHT, 'the ring locks');
+    expect(locks(f)).toBe(locks(g));
+    let rode = 0;
+    for (;;) {
+      expect(reads(f)).toEqual(reads(g));
+      if (lordOwn(g.state.boss!).step === TELL) break;
+      tick(f);
+      tick(g);
+      rode += 1;
+      // A limit of the test's own: the first tell comes within the length of a warning after the lock.
+      expect(rode).toBeLessThan(f.ctx.ticks(kit(f).warningS));
+    }
+    expect(lordOwn(f.state.boss!).step).toBe(TELL);
+    // "prevent any repeated phase from paying a one-time grant again" (H4): from the save to his first tell
+    // the fight has paid no experience, laid nothing on the field and dropped no chest.
+    expect([f.calls.xp.length, f.calls.placed.length, f.calls.chestsDropped]).toEqual(paid);
+  });
+
+  it('from the answer he strikes nothing inside the rest a Rise owes the knight (floor reader 7\'s ask; `revive_boss_rest_s`): the warning replayed is no shorter than that rest, and through the rest\'s ticks he stays in his warning, no target, with no strike of his under way and no hazard of his alive', () => {
+    const f = fallen();
+    resumeAs(f);
+    answer(f, true);
+    const rest = f.ctx.ticks(f.data.number('revive_boss_rest_s'));
+    // The two lengths, read from the data: the head poses no rest of its own after a take-up, so the warning
+    // is what keeps him harmless for that long. A warning shorter than the rest is red here and goes to the lead.
+    expect(f.ctx.ticks(kit(f).warningS), 'the ticks of a lord\'s warning beside the ticks of the rest').toBeGreaterThanOrEqual(rest);
+    for (let i = 0; i < rest; i += 1) {
+      tick(f);
+      expect(f.state.boss!.stage).toBe(WARNING);
+      expect(lordOwn(f.state.boss!).step).toBe(WARNING);
+      expect(lordBody(f).targetable).toBe(false);
+      expect(f.state.hazards.filter((h) => h.owner === 'boss' && h.phase === LIVE)).toHaveLength(0);
+    }
+  });
+
+  it('Fall at the prompt taken up spends no charge and says no rise: the prompt closes and the fight made anew stands as it stood', () => {
+    const f = fallen();
+    const charges = f.state.rider.reviveLeft;
+    resumeAs(f);
+    const bag = structuredClone(lordOwn(f.state.boss!));
+    answer(f, false);
+    expect(f.state.run.overlay).toBeNull();
+    expect(f.state.rider.reviveLeft).toBe(charges);
+    expect(events(f, 'revived')).toHaveLength(0);
+    expect(lordOwn(f.state.boss!)).toEqual(bag);
+  });
+
+  it('his phase-entry card plays once more in the fight made anew, and once (the lead\'s pick of D6: "his move, not a grant"; ENEMIES-lords.md l.40: "used once"): saved after it was told in the old fight, taken up and risen, the first tell of that phase is the entry card again and the tell after it is not', () => {
+    // The first lord of the rosters with an entry card on a phase after the first, and that phase.
+    const probe = lordFixture();
+    let found: { land: number; phase: number; card: string } | null = null;
+    for (const land of probe.data.tables.rosters.map((l) => l.number)) {
+      const entry = lordOf(probe.ctx, land).section.entry;
+      const at = entry.findIndex((code, i) => i > 0 && code !== null);
+      if (at > 0) {
+        found = { land, phase: at + 1, card: entry[at]! };
+        break;
+      }
+    }
+    if (found === null) throw new Error('no lord has an entry card on a phase after the first');
+    const { land, phase, card } = found;
+    const f = withRevive(land);
+    const told = (): boolean => lordOwn(f.state.boss!).step === TELL;
+    /** The codes of the next tells of the fight, each read on the first tick of its tell. */
+    const nextTells = (count: number): string[] => {
+      const codes: string[] = [];
+      while (codes.length < count) {
+        until(f, () => !told(), 'the tell ends');
+        until(f, told, 'the next tell');
+        codes.push(lordOwn(f.state.boss!).card);
+      }
+      return codes;
+    };
+    enter(f);
+    toPhase(f, phase);
+    until(f, told, 'the first tell of the phase');
+    // The ground made: the old fight told its entry card.
+    expect(lordOwn(f.state.boss!).card).toBe(card);
+    fell(f);
+    resumeAs(f);
+    answer(f, true);
+    until(f, () => f.state.boss!.stage === FIGHT, 'the ring locks');
+    expect(lordOwn(f.state.boss!).phase).toBe(1);
+    toPhase(f, phase);
+    until(f, told, 'the first tell of the phase in the fight made anew');
+    expect(lordOwn(f.state.boss!).card).toBe(card);
+    expect(nextTells(1)).not.toContain(card);
   });
 });
