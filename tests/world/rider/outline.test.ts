@@ -51,6 +51,19 @@ function inkOf(rel: string): { inked: number; pale: number } {
   return { inked, pale };
 }
 
+// WHAT A BYTE'S ROUNDING CAN ADD (row O3711, the keeper, Dec 13, 2026, 9:34 AM MT: `a clause that rides whatever the data's word is`). The
+// script lays an inked pixel's colour as the dark edge's and the pale line's mixed by their shares, and its cover as the two shares
+// together, each rounded to a byte (assets-src/rider/build-rig.py l.205, l.206). So `inkOf` can read, for one inked pixel, at most
+// the pale band's own share and: half a byte of colour on the channel where the two colours lie nearest, half a byte of cover, and
+// the two together. The measure itself is written to three places (build-rig.py l.218): half of the last place is its own rounding.
+const BYTE = 255;
+const HALF = 1 / 2;
+const OF_COLOUR = HALF / Math.min(...[0, 1, 2].map((c) => Math.abs(PALE[c]! - DARK[c]!)));
+const OF_COVER = HALF / BYTE;
+const A_PIXEL = OF_COLOUR + OF_COVER + OF_COLOUR * OF_COVER;
+const PLACES = 3;
+const THE_MEASURE = HALF / 10 ** PLACES;
+
 const proof = JSON.parse(readFileSync(join(ROOT, 'assets-src/rider/proof/edge.json'), 'utf8')) as {
   strength: { name: string; value: number };
   frames: Record<string, { inkedPx: number; palePx: number; palePxAtOne: number; sha256: string; sha256AtOne: string }>;
@@ -81,6 +94,18 @@ describe('the standing pale line of the knight and the Destrier', () => {
       expect(m.palePx, f).toBeLessThanOrEqual(m.palePxAtOne * STRENGTH + 1e-6);
       if (STRENGTH === 0) expect(m.palePx, f).toBe(0);
       if (STRENGTH === 1) expect(m.sha256, f).toBe(m.sha256AtOne);
+    }
+  });
+
+  // The lines above that ask of a strength (`if (STRENGTH === 0)`, `else`; `if (STRENGTH === 1)`) ride only at that word of the data;
+  // this one rides at every word: at 0, at 1 and between (row O3711; the written line that needs it is the data agent's, in this file's
+  // head: `multiply the pale band's share of a pixel by it`, so a frame may carry that share and no more).
+  // The other side, no less, is not held to a byte: a pixel whose cover rounds to nothing leaves the picture and its share stays in the
+  // measure (build-rig.py l.207); above 0 the first test holds that some pale ink stands.
+  it('carries in the picture itself no more pale ink than the script\'s measure names, a byte\'s rounding allowed, whatever the strength', () => {
+    for (const f of FRAMES) {
+      const ink = inkOf(f);
+      expect(ink.pale, f).toBeLessThanOrEqual(proof.frames[f]!.palePx + THE_MEASURE + ink.inked * A_PIXEL);
     }
   });
 });
