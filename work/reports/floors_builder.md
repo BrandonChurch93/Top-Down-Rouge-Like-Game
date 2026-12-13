@@ -3,6 +3,26 @@
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
 
+## Dec 13, 2026, 1:03 AM MT: O1735, THE SEVENTEENTH WORKING SHEET: THE SQUAT SLABS' CURE, ONE NEW TAKE EACH: TAKE 13 (THE UPPER RUN WITH THE ONE GROUP OF STANDING STONES) AND TAKE 14 (THE LEFT SIDE WITH NO STONE), BOTH CUT IN SCRATCH ALONE. NO TAKE MADE. A WORKING LOOK ONLY
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE ORDER: the lead's fb96 (3) and (5) and fb97 (4): the squat slabs of the upper run (take 2) and of the left side (take 4) cured by one new take each; ONE GROUP of the approved picture's standing stones on one side or on the upper run, on a sheet beside the lower left of the approved picture with my own list of faults.
+- WHAT MOVED: new: `assets-src/walls-la2/proof_seventeenth.py`, `seventeenth-sheet-faults.txt`, four pages and `seventeenth-sheet.json` under `proof/`. `assets-src/walls-la2/RECIPE.md`: the SEVENTEENTH SHEET's section, lines added only. This report. No file of src, no test, no piece of make.py, no key, nothing in a pack; ASSETS.md does not move (the takes' rows stand since the sixteenth); src/data/MANIFEST.json does not move.
+- TAKE 13, THE UPPER RUN: one group of three tapered, mossed stones beside cut blocks, no other stone. Cut as the script cuts the upper run today (the run 120 px, 1.2178 L deep) its two tall stones are cut off level and go into the dark: of 8,984 px inside their outlines 2,870 are cut off and 6,114 lie in the dark (MEASURED by the script). Shown also KEPT WHOLE, a look alone: the take's own px inside two outlines read by eye, laid out of the dark. The tallest stone stands 1.6542 L past the line.
+- TAKE 14, THE LEFT SIDE: no stone; cut as takes 12 and 15 were, turned over for the cut and turned back; feet [35, 33] px (today's [38, 38]). SEEN: a wall of bark, stout, bowed and crossed trunks: the worse fault. Its wall of two pieces is 43.518 L; both level joins show.
+- SEEN BY ME, by eye: the stones about 1.9, 1.7 and 1.1 tall as wide: the third fails fb96 (3)'s "about twice".
+- MY PICKS (RECIPE.md, SEVENTEENTH SHEET): (1) the place: the upper run; (2) the group kept whole when the upper run is cut anew, by an outline held as a PICK in make.py, not before the lead's word; (3) ASKED: the third stone stays; (4) ASKED: take 14 is not the working left side, ONE take more of the left side with take 15's words; (5) the lap on the joins when cut anew; (6) next the lower run with the lower two corners.
+- THE LEAD'S fb99 (Dec 13, 2026, 12:55 AM MT) on the sixteenth sheet: his eye holds pick 6 and turns none of picks 1 to 5; he names three things for the look sample's list (take 12's piece apart from take 15's; flowers and ferns at near even steps; the foot one straight line) and asks one line on this sheet of what the data lets stand further out: it stands on page 3 and in RECIPE.md.
+- A LINE OWED TO FLOOR READER 2 stands in RECIPE.md: the assert in `lapped` (proof_sixteenth.py) cannot fail; "proved" there is by the making.
+- SEVEN whole runs of the sheet's script, each alone and niced (three stopped by the script's own asserts; RECIPE.md says each). Every page of an earlier run taken out by its whole path; the scratch folder taken out.
+- SINCE THE LAST BLOCK: the sixteenth (`61120387ef0a457a6afc454c2fb9712c83886117`) PASSED by floor reader 2 at 12:21 AM MT, pushed 12:22 AM MT and read back; mailed to the lead 12:39 AM MT. Read: the lead's lb239 (the ninth is main; nothing of the tenth cut or laid before his list), pr247 (a pick of a seat inside its piece stands as a working pick once its deputy has read it), pr250 (no seat writes work/PICKS.md). O1268 (shade over a mark at the upper wall, the sample mapper's sheet): nothing built.
+- THE SQUAT SLABS STAND, NOT CURED IN THE REPO: take 2's in the upper run, take 4's in the left wall.
+- COUNTED: this sheet none made; the rim 15 made, 15 kept as working; land 2 in all 26 made, 26 kept as working, 0 approved.
+- NOT RUN: tsc, the whole npm test, a build. No file of TypeScript moves.
+- NOT DONE: nothing is cut into a piece of the repo; the take of pick (4); the lower run and the lower two corners; the band of shade (NOT NOW).
+
+
 ## Dec 13, 2026, 12:15 AM MT: O1735, THE SIXTEENTH WORKING SHEET: TAKE 15 OF THE RIGHT SIDE IN TAKE 11'S PLACE; THE RIGHT WALL CUT FROM TAKES 12 AND 15 BY TURNS, THE STUMP'S STRIP LEFT OUT, ITS JOINS LAPPED BY SCRIPT. ONE TAKE FOR THE SHEET; TAKES 13 AND 14 LAID IN THE RECORD. A WORKING LOOK ONLY
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
