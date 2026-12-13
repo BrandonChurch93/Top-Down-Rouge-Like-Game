@@ -30,7 +30,9 @@ import * as level from '../../src/ui/binders/level_up';
 import { bound } from '../../src/ui/bound';
 import { iconPart } from '../../src/ui/compose';
 import type { RunUi } from '../../src/ui/flow';
+import { grain, isFace } from '../../src/ui/hand-face';
 import { COMMITTED, lay } from '../../src/ui/kit-register';
+import inputs from '../../src/ui/lay-hand.inputs.json';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { widths, wordWidth } from '../../src/ui/own-words';
 import { FAMILIES, textScales } from '../../src/ui/window-rule';
@@ -63,6 +65,23 @@ const share = (): number => (row!.face![LEFT]! + row!.face![RIGHT]! + ENDS * row
 const kidsOf = (el: LayoutElement): LayoutElement[] => el.children ?? [];
 const shown = (el: LayoutElement): boolean => el.hidden !== true && el.box !== undefined;
 const isTag = (el: LayoutElement): boolean => el.name.startsWith('badge ');
+/**
+ * A CLAUSE TURNED (the apps builder, Dec 13, 2026; the door of the laid hand). BEFORE: the kind of a card was
+ * counted only where it is a tag (a piece named `badge ...` that is no state's), and a shape with none was red.
+ * That asked of a face a script has laid what no rule says: kit/addenda/037-level-up-is-a-moment.md l.130,
+ * rule 4, gives the face "Its tags on the top edge, only those that matter: `Found`, `Evolve Ready`,
+ * `Mutation`, `Held`, `New`" and "Its kind in one word". NOW: the kind is counted where it stands, a tag or
+ * the face's one word (the piece ` kind word`, src/ui/hand-face.ts), and the word is asked all a kind's tag is
+ * asked: it is drawn as the file's own (here its style; a word has no plate) and is no state's.
+ * AND THE ROW OF A LAID FACE. BEFORE: every row stood on the middle of the file's own row of its place and
+ * its tags as far apart as the file's first two. That asked of a laid face what no rule says: the script's
+ * file lays ONE tag a card, so the file shows no gap (the clause read none, and asked the tags to touch),
+ * and its one tag's middle is its own to the grain. NOW, as the face is laid (src/ui/hand-face.ts `layTags`,
+ * "the row's middle on the card's, the inputs' gap between two"; rule 4 of 037, "Its tags on the top edge"):
+ * the row begins where the card's middle asks, to the grain a box is laid to, and two tags stand the gap of
+ * the script's inputs apart (src/ui/lay-hand.inputs.json, `tag_gap_pt`). A carried card is asked as before.
+ */
+const isKindWord = (el: LayoutElement): boolean => / kind word$/.test(el.name);
 const right = (el: LayoutElement): number => el.box![X]! + el.box![WIDTH]!;
 const tagsOf = (card: LayoutElement): LayoutElement[] => kidsOf(card).filter((k) => isTag(k) && shown(k)).sort((a, b) => a.box![X]! - b.box![X]!);
 function cardsOf(elements: LayoutElement[]): LayoutElement[] {
@@ -141,6 +160,8 @@ describe('the state tag of a Level Up card is the kit\'s ribbon on the iPad and 
         const standIn = new Set(own.map((k) => k.part));
         expect(standIn.size, `${moment}: the file draws its tags in one part`).toBe(1);
         const gold = new Set(own.filter((k) => STATES.includes(k.text_key ?? '')).map((k) => k.style));
+        // The file's own kind words (a laid face's; none in a carried file) and the style they are drawn in.
+        const ownWords = new Set(samples.flatMap(kidsOf).filter(isKindWord).map((k) => k.style));
         const middles = samples.map((card) => { const line = kidsOf(card).filter(isTag).sort((a, b) => a.box![X]! - b.box![X]!); return line.length === 0 ? undefined : (line[0]!.box![X]! + right(line[line.length - 1]!)) / 2; });
         const gaps = samples.map((card) => { const [a, b] = kidsOf(card).filter(isTag).sort((p, q) => p.box![X]! - q.box![X]!); return a === undefined || b === undefined ? 0 : b.box![X]! - right(a); });
         for (const scene of scenes) {
@@ -153,11 +174,26 @@ describe('the state tag of a Level Up card is the kit\'s ribbon on the iPad and 
             hand.forEach((card, place) => {
               const where = `${moment} place ${place + 1}, ${scene.what}, ${c.item ?? c.kind}${c.held ? ' held' : ''}`;
               const tags = tagsOf(card);
+              // A laid face says its kind in one word: counted here, the file's own, and no state's.
+              for (const word of kidsOf(card).filter((k) => isKindWord(k) && shown(k))) {
+                kinds += 1;
+                if (!ownWords.has(word.style)) found.push(`${where}: the kind word in ${word.style}, the file's ${[...ownWords].join()}`);
+                if (word.part !== undefined) found.push(`${where}: the kind word on ${word.part}, a word has no plate`);
+                if (STATES.includes(word.text_key ?? '')) found.push(`${where}: the kind word says ${word.text_key}, a state's`);
+              }
               if (tags.length === 0) return;
+              const face = isFace(card);
+              if (face) {
+                const wide = right(tags[tags.length - 1]!) - tags[0]!.box![X]!;
+                // To the grain, a half of it taken either way (the sum of the boxes is rounded: HAIR).
+                const asks = (card.box![WIDTH]! - wide) / ENDS;
+                const begins = [grain(asks - HAIR), grain(asks + HAIR)];
+                if (!begins.some((at) => Math.abs(tags[0]!.box![X]! - at) <= HAIR)) found.push(`${where}: the row begins ${tags[0]!.box![X]}, the card's middle asks ${[...new Set(begins)].join(' or ')}`);
+              }
               // The row stands about the middle the file gives the place's row, its tags as far apart as the file's.
               const middle = (tags[0]!.box![X]! + right(tags[tags.length - 1]!)) / 2;
-              if (middles[place] !== undefined && Math.abs(middle - middles[place]) > HAIR) found.push(`${where}: the row's middle ${middle}, the file's ${middles[place]}`);
-              tags.forEach((tag, i) => { const next = tags[i + 1]; if (next !== undefined && Math.abs(next.box![X]! - right(tag) - gaps[place]!) > HAIR) found.push(`${where}: ${next.box![X]! - right(tag)} between ${tag.text_key} and ${next.text_key}, the file's ${gaps[place]}`); });
+              if (!face && middles[place] !== undefined && Math.abs(middle - middles[place]) > HAIR) found.push(`${where}: the row's middle ${middle}, the file's ${middles[place]}`);
+              tags.forEach((tag, i) => { const next = tags[i + 1]; if (next !== undefined && Math.abs(next.box![X]! - right(tag) - (face ? inputs.picks.tag_gap_pt : gaps[place]!)) > HAIR) found.push(`${where}: ${next.box![X]! - right(tag)} between ${tag.text_key} and ${next.text_key}, the file's ${face ? inputs.picks.tag_gap_pt : gaps[place]}`); });
               for (const tag of tags) {
                 const key = tag.text_key ?? '';
                 const ofState = STATES.includes(key);

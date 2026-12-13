@@ -27,7 +27,7 @@ const HEIGHT = 3;
 const HALVES = 2;
 /** The grain the script lays a box to: a tenth of a point (src/ui/lay-hand.mjs `r1`). */
 const TENTHS = 10;
-const grain = (n: number): number => Math.round(n * TENTHS) / TENTHS;
+export const grain = (n: number): number => Math.round(n * TENTHS) / TENTHS;
 
 const KIND = / kind word$/;
 const WELL = / well$/;
