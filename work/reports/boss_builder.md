@@ -1,5 +1,79 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 191: A MOVER (THE HEAD, BY J 188 UNDER IT: EVERY FIGHT A BOSS'S WARNING COMES BEFORE; THIS COMMIT IS A FAILING TEST AND A RECORD ALONE, A RED WITHOUT ITS CURE: IT RIDES IN NO ROUND BY ITSELF). O3479: THE WOLFMOTHER'S GUARDS DO NOT STAND AT THEIR MARK FOR THEIR ENTRY
+
+WRITTEN 9:47 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one`, ONE commit over
+a67e03c941e084de732771386bc5e0d9669f28c1 (J 190, AT ORIGIN under that name since 9:46 PM on floor reader 9's
+PASSED of 9:46:17 PM: ls-remote before 6464c0deb72665817e3a2b6443a4ad3652241942, git's own line
+"   6464c0deb7..a67e03c941  a67e03c941e084de732771386bc5e0d9669f28c1 -> agent/boss_builder-o3030-one", read
+back by ls-remote). Never rebased, never forced, no join.
+
+ONE WORD OF J 190 SET RIGHT: it reads "WRITTEN 9:40 PM MT"; the clock read 9:39 PM at its commit. My slip.
+
+### WHY
+
+The lead's en108 (9:38 PM), O3479, road B: "the told facing holds for the entry, the guard stands at its mark
+for the length of its entry, then turns and comes. Nobody walks backward and the rider has his beat to hit
+them as they enter. ... BOSS BUILDER: the pause for the length of the entry, by the tool the boss has
+(pausedUntil in writeGuards), failing test first, in your file, for guards that are told a facing at entry.
+... say what yours hold. ... the two land in the same round or not at all". The plan: boss-cards
+LA2-blackwood-weald.md l.124 "Face each away from an occupied path at entry."; ENEMIES-bosses.md, W1: "hit the
+guards as they enter, before they reach him."
+
+### WHAT THIS COMMIT IS
+
+One new file of my own, `tests/sim/boss/warlord-la2-guards-stand-at-entry.test.ts` (191 lines, md5
+5dbe965684ae1e896048e494cca3dd5d), and this record. NO FILE OF src MOVES. It rides every fight of Land 2's
+Warlord on the real loop as the test of O3010 does (tests/sim/boss/warlord-la2-guards-face.test.ts), and reads
+a guard's entry from the signature's own bag (`huntOwn(fight).faced`). No number of the game is typed.
+
+### MEASURED on a67e03c9 with the file laid, the file alone, niced, --fsModuleCache=false
+
+- `stand-red-1`: 2 failed, 2 passed (4), exit 1, 11.14 s, low 2,289 MB. 4 fights, 8 rides, 51 guards entered,
+  51 named on the step of entry, 51 entries ended on a living guard, the longest entry 36 steps.
+  (A) GREEN, the weight. (B) GREEN, the entry ends and no guard is named again.
+  (C) RED, 51 of 51 guards: on 1785 of 1785 steps of an entry after its first the guard moves nearer the
+  rider (35 of 35 each). (D) RED, 51 of 51: on 1785 of 1785 the contract's word (`pausedAt`) says no pause.
+  The figures are the enemies' builder's own of 9:41 PM (51 guards, 36 ticks, 1785 of 1785), met by another
+  file on another tree.
+- tsc: 0 lines, exit 0.
+
+### WHOSE THE CURE IS, AND WHAT MINE HOLD
+
+- `writeGuards` lies in src/sim/boss/warlord.ts and the facing is told in src/sim/boss/warlord-la2.ts
+  (`called`, l.169 to l.178; `beat` takes it away, l.101 to l.107): BOTH ARE THE ROLES' BUILDER'S FILES.
+  Said to the lead at 9:44 PM; the roles' builder's YES asked at 9:44 PM (addendum 052), not yet in hand.
+- MY DRAFT, shown to him before it is laid: in `called` each guard faced is also put in the Warlord's bag
+  `paused` until the tick of the role's next joint (this tick and the ticks of the kit's Call to Arms
+  recovery, where `beat` takes the facing away); `writeGuards` then writes `pausedUntil` and holds its
+  attack as for a stagger's pause. No new seam, no line in warlord.ts.
+- WHAT MINE HOLD (MEASURED by read on a67e03c9): one line of the plan's boss cards tells helpers a facing at
+  entry, LA2 l.124. In src/sim/boss three lines write a facing: warlord-la2.ts l.174 (her guards),
+  warlord.ts l.1685 (the Warlord's own body in the raise) and l.1798 (the standard's part): the last two are
+  no helper's. No giant, Breaker or lord of my files tells a helper a facing.
+- It lands with the enemies' builder's e758eec1891c1a64eb1d4857f115f942df2ce444 (agent/enemies-facing, local
+  by his word of 9:41 PM) in the same round or not at all: named to the prober at 9:46 PM.
+
+### SAID SINCE J 190
+
+- 9:40 PM: O3477's cure named to the prober; his order of 9:45 PM: the data builder first (the keys and the
+  pairing), then the roles' builder (the three senders), nothing before the ninth is main; I write to neither
+  to begin.
+- 9:42 PM: the keeper's PICK 1687 corrected in one line: of his four, B415 eyewheel_roll (the Giant Brazen
+  Eye-Wheel, key 1) is my sender (index.ts, sayEntryKeys); B020, B108, B363 are bodies of the roles' files.
+  B415 waits for the data builder's key (entryKeyBegins stops aloud on a cue with none).
+- 9:42 PM: the contract builder's read, NOT called a fault by him: after a take-up of a built boss's fight
+  whose field was cleared before the save, the enemies' fieldClears counts back from the new warningUntil
+  and may clear again through the warning laid anew (H4, exact-rules l.125). NOT READ by me yet.
+- 9:46 PM: the scene builder's read of src/sim/boss/skylord.ts l.351 (holdBlock; R181's word 'moved'): the
+  file is the roles' builder's; passed on.
+- 9:46 PM: the sound owner: my find B436 is row O3488, his failing test, the data builder's cure; B429 (the
+  Hound's chain_clatter, entry key 2) holds a line and my sender and lacks the number alone.
+
+### UNDO
+
+`git revert` of this commit takes the file and this record out; nothing else moves.
+
 ## J 190: A MOVER (THE HEAD, BY J 188 UNDER IT: EVERY FIGHT A BOSS'S WARNING COMES BEFORE; THIS COMMIT IS A FAILING TEST AND A RECORD ALONE, A RED WITHOUT ITS CURE: IT RIDES IN NO ROUND BY ITSELF). O3477: THE ENTRY PROPS OF THREE BODIES ARE ASKED AT NO ENTRY KEY
 
 WRITTEN 9:40 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one` (local), ONE commit over
