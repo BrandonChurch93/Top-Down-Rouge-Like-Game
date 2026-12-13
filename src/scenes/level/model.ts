@@ -5446,6 +5446,19 @@ export class SceneModel {
     // this one line.
     for (const i of this.edged) this.lineOf(i, bounds !== undefined).edges = true;
 
+    // The scene's own marks, in the order they began (the traces, the bursts, the rings that are no gold
+    // cue; with SPARKS_LIE.onTop the sparks and the death bursts of the foes too, which else lie with their
+    // bodies: ofBody, above; sparksLie). UNDER THE SHOTS (the lead's ruling of Dec 12, 2026, 9:57 PM MT,
+    // scene228 (2)(ii), a fault: "The traces, the sparks, the bursts and every ring that is no gold cue ...
+    // are effects ... THE SHOTS GO OVER THEM"; game-plan/BALANCE-feel.md l.205 and l.206, "the player's own
+    // effects give way"). Until that ruling this loop stood after the Hart's arrow, right before the
+    // numbers, over the shots.
+    // PICK (the ruling orders them against the shots, the gold cues and the numbers alone): right before
+    // the shots' own comment and call, so they stay over the marks' edges as before and lie now UNDER the
+    // gold cues, the keg in the air, the leg of the Runner's knives and the Hart's arrow, which they lay
+    // over. To undo: move this one loop.
+    for (const fx of this.effects) if (fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && !isDeadFuse(fx) && !isStrayCoin(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
+
     // THE SHOTS, over the rider, over every weapon's shape and over the marks' edges (the lead's ruling of
     // Dec 12, 2026, 9:12 PM MT, scene227 (i), a fault: "a shot that can hurt the knight is listed after every
     // weapon shape and is drawn over them"; game-plan/BALANCE-feel.md l.205: the missile is "drawn above every
@@ -5453,7 +5466,8 @@ export class SceneModel {
     // listed right after the bodies' striking parts, under the shapes.
     // PICK (the ruling names the shapes alone): after the edges too, which stay "right after the last
     // weapon's shape" (above; mark-edges.test.ts), so that a mark's two lines never cross a shot; under the
-    // gold cues, the traces, the rings and the numbers as before. To undo: move this one call.
+    // gold cues and the numbers as before; over the traces, the sparks, the bursts and the rings that are no
+    // gold cue (the loop above). To undo: move this one call.
     this.shots(state, now, a);
 
     // The gold cue of each elite going off that this picture shows (kit/REQUESTS.md R36): an item of its own
@@ -5635,9 +5649,7 @@ export class SceneModel {
       if (this.reduceMotion) it.flags = FLAG.reduceMotion;
     }
 
-    // The scene's own marks, in the order they began; the numbers last, on top of all. But the sparks and
-    // the death bursts of the foes, which lie with their bodies (ofBody, above; sparksLie).
-    for (const fx of this.effects) if (fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && !isDeadFuse(fx) && !isStrayCoin(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
+    // The numbers last, on top of all (the scene's other marks are listed under the shots, above).
     // None under a screen that halts the field (numbersCut), in a state the scene was not ticked with too.
     // (A screen of the app's own needs no word here: its door drops the numbers at the call, setFieldHalted.)
     const cutNumbers = numbersCut(state);
