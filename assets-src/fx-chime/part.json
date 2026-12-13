@@ -1,0 +1,17 @@
+{
+  "part": "fx-chime",
+  "pack": "common",
+  "size": {
+    "px": 1886,
+    "setting": "shot_body_max_len_L"
+  },
+  "anchor": "centre",
+  "alpha": "clean",
+  "frames": [
+    {
+      "name": "chime",
+      "file": "pieces/chime.png",
+      "from": "original/t2_chime_beam.png"
+    }
+  ]
+}

@@ -243,6 +243,8 @@ describe('the first level of three fights comes to its end where the data says, 
     expect(tally.settled).toBeCloseTo(0, 6);
     // Every escape the ride told is asked: none fell past the end of the model's list of levels.
     expect(tally.escapes.length).toBe(of(events, 'bossEscaped').length);
+    // Every death of a boss that is not the level's last is asked its shower of gems (row O2979).
+    expect(tally.showers.length).toBe(of(events, 'bossKilled').filter((k) => !k.e.last).length);
     console.log(`three-fight level whole, seed ${SEED}: the gems: ${gemsTold(tally)}`);
   }, RUNS_THE_LOOP_MS);
 

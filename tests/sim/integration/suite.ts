@@ -5,6 +5,7 @@ import { buildModules, checkReplay, createSim, playReplay, ticksOf } from '../..
 import type { EndRoute, RunStart } from '../../../src/sim/index';
 import { CAP_STEPS, bedRun, factLines, inputsByTick, level, otherOrder, realModules, resumeFrom, start } from './bed';
 import type { BedRider, BedRun, BedSave } from './bed';
+import { heldFaults, heldLine } from './events-held';
 import { BED_MS } from './limits';
 
 /** The bed's tests have ten minutes each, not five seconds (limits.ts). */
@@ -35,6 +36,8 @@ export function bedSuite(suite: BedSuite): void {
     const lines = [`BED modules in: ${real.join(', ') || 'none (every module is a stub)'}`, ...factLines(run.name, real, run.facts)];
     lines.push(`  the end's hash: ${run.hash}; checkpoints ${run.file.checkpoints.length}, the last one's hash ${run.file.checkpoints.at(-1)?.hash ?? 'none'}`);
     lines.push(`  faults: ${run.faultCount}${run.minusZero === null ? '' : `; a minus zero stood at ${run.minusZero}`}`);
+    lines.push(`  field events, ${run.facts.walled ? 'a walled level' : 'an open level'}: ${heldLine(run.name, run.facts.held)}`);
+    lines.push(`  events enemyHit of a foe's hit on a foe (source 'enemy'; none of the weapons' and none of the landed hits): ${run.facts.enemies.foeHits}`);
     console.log(lines.join('\n'));
   }, LONG);
 
@@ -50,6 +53,10 @@ export function bedSuite(suite: BedSuite): void {
     it('holds at every tick: plain finite data, unique ids, health in its bounds, events of the contract, no body left too far out, the order of STEPS', () => {
       expect(run.faults, `${run.name}: ${run.faultCount} faults`).toEqual([]);
       expect(run.faultCount).toBe(0);
+    });
+
+    it("its field events are held as the level asks (events-held.ts): none is not held for the walls on an open level, and 'walled' is said of none", () => {
+      expect(heldFaults({ walled: run.facts.walled }, run.facts.held), heldLine(run.name, run.facts.held)).toEqual([]);
     });
 
     it('is equal on checkReplay at every checkpoint and at the end', () => {
@@ -128,6 +135,8 @@ export function bedSuite(suite: BedSuite): void {
       expect(run.facts.weapons.hits).toBeGreaterThan(0);
       expect(run.facts.enemies.kills).toBeGreaterThan(0);
       // One enemyHit for each landed hit (the lead's ruling: enemies.damage and boss.damage send it, the weapons never).
+      // A foe's hit on a foe (CONTRACT 3, H13: `source: 'enemy'`) is landed with no call of enemies.damage and
+      // is counted apart (Facts.enemies.foeHits): it is on neither side here.
       expect(run.facts.weapons.hits).toBe(run.facts.landed);
     });
     it.runIf(all('director', 'enemies', 'weapons', 'field', 'cards'))('the field gives what the dead leave, and the cards count it', () => {

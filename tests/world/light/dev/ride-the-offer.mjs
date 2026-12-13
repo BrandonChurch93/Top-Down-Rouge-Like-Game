@@ -29,6 +29,9 @@
 //                              or the ride was stored anew since: the stretch is asked of its owner anew). With
 //                              --write they BECOME the file's stretches, and the places named of the older ones go
 //        [--dry]               nothing is ridden, measured or written: the rides and the steps are read, and said
+//        [--stands]            a way whose run stands in the stretch's folder is not drawn anew: after a ride that
+//                              broke off between two ways (the tool writes over no run; the folder bears the
+//                              ride's blob, and that the tool and the lights' lines did not move since is yours to say)
 //        [--fallback]          THE PLAN'S NAMED FALLBACK AS THE LIGHT'S CODE LAYS IT (kit/03-METHOD.md l.154; the
 //                              film's way `fallback`: no light map, the land's grade and the coded shadows) in
 //                              the place of the lights: on each stretch of the file it is drawn beside the game
@@ -302,8 +305,20 @@ for (const s of stretches) {
     const ridden = lit.filter((l) => l.look != null && l.ridden !== false);
     const asOffer = (l) => ({ OFFER: l.look, WORD: l.word, ...(l.leadSteps === undefined ? {} : { LEAD: String(l.leadSteps) }) });
     const args = ['tests/world/light/dev/flash-guide.sh', s.window, s.ride, String(s.steps[0]), name];
-    run('sh', args, { GUIDE: TOOL, PAIRS: `today:${offer.without} ${AS_THE_LOOK_STANDS.way}:${AS_THE_LOOK_STANDS.word}`, ...(ridden.length ? asOffer(ridden[0]) : {}) });
-    for (const l of ridden.slice(1)) run('sh', args, { GUIDE: TOOL, THE_THREE: 'no', ...asOffer(l) });
+    // the two ways beside every light, named to the tool's script EACH time: its own three hold the light before
+    // rule 28, which is drawn here no more, and a light after the first went red for want of that run (Dec 11, 2026,
+    // 3:40 PM MT, level 1 on main c8fa7029: the fourth way reduced, then no record of it)
+    const PAIRS = `today:${offer.without} ${AS_THE_LOOK_STANDS.way}:${AS_THE_LOOK_STANDS.word}`;
+    // --stands: a way whose run stands in the folder is not drawn anew (the folder bears the ride's blob; that the
+    // tool and the lights' lines are the ones it was drawn with is the caller's word: the tool writes over no run)
+    const standsNow = (word) => a.stands === true && existsSync(join(folder, `guide-${word}-${s.window}.f32`));
+    const owedPairs = PAIRS.split(' ').filter((p) => !standsNow(p.split(':')[1]));
+    for (const p of PAIRS.split(' ')) if (standsNow(p.split(':')[1])) console.log(`   ${p.split(':')[1]}: its run stands in ${folder}: not drawn anew (--stands)`);
+    if (owedPairs.length) run('sh', args, { GUIDE: TOOL, PAIRS: owedPairs.join(' '), ...(owedPairs.length === 2 ? {} : { MEASURE: 'no' }) });
+    for (const l of ridden) {
+      if (standsNow(l.word)) { console.log(`   ${l.word}: its run stands in ${folder}: not drawn anew (--stands)`); continue; }
+      run('sh', args, { GUIDE: TOOL, THE_THREE: 'no', PAIRS, ...asOffer(l) });
+    }
   } else if (!existsSync(folder)) throw new Error(`ride the offer: ${folder}: no such folder of the tool's`);
   // the lights measured: those whose run stands in the folder (after a ride: the ones ridden; with --kept: every one found)
   const stands = (word) => existsSync(join(folder, `guide-${word}-${s.window}.f32`));

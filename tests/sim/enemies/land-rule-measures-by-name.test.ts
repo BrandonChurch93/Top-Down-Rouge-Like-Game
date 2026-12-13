@@ -23,10 +23,17 @@
 // src/sim/director/file.ts (tests/sim/director/reads-by-name.test.ts) and the fight's
 // src/sim/boss/bombardier-la8.ts (tests/sim/boss/bombardier-la8-file-names.test.ts), the same row O2597. It is
 // named here as held elsewhere, so that the last test below still counts every name.
+//
+// THE VIEW NAMES TWO MORE SINCE THE MAP'S ROW O3161 (the data hand's 8cab96917, "the Geometric Formation's two
+// sideways bounds named in the data"): `boltSide_L` and `ramSide_L`, which the card held as `within_L` twice
+// and `formationMeasures` read by their place among the lengths of the card's When, under a marked PICK that
+// named its own end ("To undo: the two places below, when the data names them"). The hand asks the two by
+// name since, and they are held below with the length at which a file lets go. That the data's two numbers
+// are the card's own words is held by the data's test (tests/data/seam-names.test.ts).
 import { describe, expect, it, vi } from 'vitest';
 import { landRuleAttack, landRuleAttackNumber, views } from '../../../src/data/index';
 import type { LandRuleAttackCard, LandRuleAttackMeasure } from '../../../src/data/index';
-import { FORMATION_RULE, fileMost, fileRelease, parallelLancers } from '../../../src/sim/enemies/formation';
+import { FORMATION_RULE, fileMost, fileRelease, formationMeasures, parallelLancers } from '../../../src/sim/enemies/formation';
 import { GLAMOUR_RULE, glamourMeasures, lessonCap } from '../../../src/sim/enemies/glamour';
 import { COUNT_WORDS } from '../../../src/sim/enemies/reads';
 
@@ -56,10 +63,10 @@ const keysOf = (card: LandRuleAttackCard): LandRuleAttackMeasure[] => views.land
 /** What stands in the data's place for the keys named, in the order named. */
 const standingOf = (card: LandRuleAttackCard, keys: readonly LandRuleAttackMeasure[]): Partial<Record<LandRuleAttackMeasure, number>> => Object.fromEntries(keys.map((k) => [k, landRuleAttackNumber(card, k)]));
 
-/** The measures a hand asks of the data by name (O1882), by rule: held by the two tests of the measures. */
+/** The measures a hand asks of the data by name (O1882; the Formation's two sideways bounds, O3161), by rule: held by the two tests of the measures. */
 const ASKED: Record<'glamour' | 'formation', readonly LandRuleAttackMeasure[]> = {
   glamour: ['appear_s', 'clearance_L', 'dissolve_s', 'offset_L', 'step_s'],
-  formation: ['release_L'],
+  formation: ['boltSide_L', 'ramSide_L', 'release_L'],
 };
 /** The counts a hand asks of the data by name (O2597), by rule: each held by its own test below. */
 const COUNTS: Record<'glamour' | 'formation', readonly LandRuleAttackMeasure[]> = {
@@ -87,9 +94,9 @@ describe('the land rules\' hands ask the data for their measures by name (the ma
     expect({ appear_s: m.appear, clearance_L: m.clearance, dissolve_s: m.dissolve, offset_L: m.offset, step_s: m.step }).toEqual(standingOf(card, ASKED.glamour));
   }, READS_MADE_DATA_MS);
 
-  it('the Geometric Formation: the length at which a file lets go is the one that stands in the data\'s place', () => {
-    const card = cardOfRule(FORMATION_RULE);
-    expect({ release_L: fileRelease() }).toEqual(standingOf(card, ASKED.formation));
+  it('the Geometric Formation: the length at which a file lets go and its two sideways bounds (O3161) are those that stand in the data\'s place', () => {
+    const card = cardOfRule(FORMATION_RULE), m = formationMeasures();
+    expect({ boltSide_L: m.boltSide, ramSide_L: m.ramSide, release_L: fileRelease() }).toEqual(standingOf(card, ASKED.formation));
   }, READS_MADE_DATA_MS);
 
   it('the Fae Glamour\'s cap in a lesson is the one that stands in the data\'s place (O2597)', () => {

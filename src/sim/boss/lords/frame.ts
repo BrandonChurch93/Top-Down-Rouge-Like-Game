@@ -11,7 +11,7 @@
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2, hypot } from '../../../core/math';
 import { HAZARD_SEENS, addEnemy, addHazard, enemyById, firstHit, hitKindTold, moveRound, noteDeparture, placeFree, solidCircle, solidsOf, seenSpent } from '../../contract/index';
-import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, PickupKind, Solid, SolidShape, State, Tick, ToldBlow, Vec } from '../../contract/index';
+import type { AnyShape, BarrierLowerHow, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, PickupKind, Solid, SolidShape, State, Tick, ToldBlow, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
 import type { StoodMark } from './beats';
@@ -530,9 +530,22 @@ export function spend(c: CardCtx, h: Hazard): void {
  * T49 (src/sim/contract/types.ts, BARRIER_WHATS: "'pikes', a lord's solid prop (ENEMIES-lords.md l.87)"; the
  * contract builder's words of Dec 5, 2026, 11:13 AM MT: "each maker its what"): the word a lord's solid prop
  * says of itself in the ask of its raise. The field copies it onto the barrier and tells it at the barrier's
- * end (the event barrierEnded: 'lowered' by sinkProps, which says no word of its own).
+ * end (the event barrierEnded: SOLID_PROP_END by sinkProps, below).
  */
 const SOLID_PROP: BarrierWhat = 'pikes';
+
+/**
+ * O3163 (R181, src/sim/contract/types.ts, BARRIER_ENDS: "'sunk': where the plan's word for that end is a
+ * sinking"; "Which word a call says is its owner's"): the word sinkProps says to the field as it takes a
+ * solid prop's barrier off. The plan's word for the end of the pike rows is a sinking (ENEMIES-lords.md l.89:
+ * "the pikes sink before the next tell"; l.90: "Paint a separate pike row rising, standing and sinking").
+ *
+ * PICK (ENEMIES-lords.md l.89, l.90; l.38, l.43): one word at every end the frame gives a row: the
+ * recovery's end (l.89), a gate (l.38) and the death (l.43). The plan gives the row three pictures and one
+ * of them an end, the sinking (l.90), and names no other end for it at a gate or at the death. To undo: say
+ * the word at the plain end alone, and none (the field's 'lowered') in cancel and at the death.
+ */
+const SOLID_PROP_END: BarrierLowerHow = 'sunk';
 
 /**
  * A card stands a thing in the ring for a while (V3's upright pikes). A solid one is laid with the field as a
@@ -580,7 +593,7 @@ export function sinkProps(c: CardCtx, goes: (prop: LordProp) => boolean): number
       continue;
     }
     sank += 1;
-    if (prop.barrier !== undefined) ctx.modules.field.lower?.(state, ctx, prop.barrier);
+    if (prop.barrier !== undefined) ctx.modules.field.lower?.(state, ctx, prop.barrier, SOLID_PROP_END);
     if (prop.sinks !== undefined && !said.includes(prop.sinks)) said.push(prop.sinks);
   }
   own.props = kept;
@@ -1488,7 +1501,7 @@ function frozen(c: CardCtx): boolean {
  * sink before the next tell", ENEMIES-lords.md l.89: they stand to the recovery's end; l.40: a Freeze "can
  * hold locomotion, rest or recovery"). So on every held tick the end of each such prop, and of its barrier
  * with the field, moves by the one tick his own clock moves (frozen, above), and the rows end as they end
- * unheld: taken off by him ('lowered', sinkProps) on the tick his recovery ends.
+ * unheld: taken off by him (SOLID_PROP_END, sinkProps) on the tick his recovery ends.
  *
  * PICK (ENEMIES-lords.md l.40, l.89; the contract's Barrier, types.ts: "`until`: the field takes it off in
  * step 15 of the first tick at or past this one", and the field has a door to raise and one to lower, none

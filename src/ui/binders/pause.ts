@@ -1,5 +1,6 @@
 // The binder of Pause (both tabs) and of its three prompts. See src/ui/bind.ts for a binder's shape.
 import { partnerLine } from '../card-lines';
+import { chestLuckShift } from '../../sim/chests/index';
 import type { Slot, State } from '../../sim/contract/index';
 import { NO_VALUE, bindHud, byKey, clockText, count, each, find, healthVars, kids, named, setPips, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
@@ -45,6 +46,8 @@ function statNumbers(state: State): Record<string, number> {
     'run.pause.stat_area': d.areaMult,
     'run.pause.stat_attack_rate': d.attackRateMult,
     'run.pause.stat_crit': d.critChancePct,
+    // Row O3227 (game-plan/SCREENS-run.md l.765, "Chest luck bonus (percentage-point shift from eligible one-item rolls ...)"): the points the build moves at a chest's drop, by the chests' own rule.
+    'run.pause.stat_chest_luck': chestLuckShift(state),
     'run.pause.stat_pickup': d.pickupRadius,
   };
 }
@@ -57,9 +60,14 @@ export function writtenLike(sample: unknown, value: number): string | null {
   return `${value.toFixed(decimals)}${m[3] ?? ''}`;
 }
 
-function bindStats(elements: LayoutElement[], state: State): void {
+/** The label of the chest luck's row: the one row of the stats whose figure grows by a digit and more with the build (see `bindStats`). */
+const KEY_LUCK = 'run.pause.stat_chest_luck';
+
+function bindStats(elements: LayoutElement[], state: State, file: LayoutFile): void {
   const values = statValues(state);
   const numbers = statNumbers(state);
+  /** The label and the value of the chest luck's row, as bound. */
+  const luck: LayoutElement[] = [];
   const walk = (list: LayoutElement[]): void => {
     list.forEach((el, i) => {
       if (el.text_key !== undefined && el.text_key.startsWith('run.pause.stat_') && el.text_key !== 'run.pause.stat_value' && / label$/.test(el.name)) {
@@ -67,14 +75,23 @@ function bindStats(elements: LayoutElement[], state: State): void {
         if (value !== undefined && value.name.replace(/ value$/, '') === el.name.replace(/ label$/, '')) {
           const n = numbers[el.text_key];
           const written = n === undefined ? null : writtenLike(value.vars?.['stat_value'] ?? value.text, n);
-          // A stat the state does not hold (chest luck) shows the dash.
+          // A stat the state does not hold shows the dash.
           setText(value, written ?? values[el.text_key] ?? NO_VALUE);
+          if (el.text_key === KEY_LUCK) luck.push(el, value);
         }
       }
       if (el.children) walk(el.children);
     });
   };
   walk(elements);
+  // THE CHEST LUCK'S ROW AS HIGH AS ITS OWN WORDS (row O3227): the files compose the row for a build that moves
+  // no point ("0 percentage points"); a build that moves ten points and more writes a figure of a digit more,
+  // which takes a line more in six of the twelve files (tests/ui/binders/pause-chest-luck-row.test.ts). The
+  // row then grows by that line, its label with its value, and the rows under it move down: the list scrolls
+  // (./../own-words.ts `growOwnWords`, as the rows of the Build grow). Before the table of widths has come the
+  // row stands as the file lays it; the app lays the screen again when it has. No other row of the stats is
+  // grown here: their figures are as long as the files' samples.
+  if (luck.length > 0) growOwnWords(elements, file, (el) => luck.includes(el));
 }
 
 /** The places of a box's top and height in its four lengths (src/ui/layouts/SCHEMA.md), and the two halves of a length. */
@@ -132,7 +149,11 @@ function bindBuildList(elements: LayoutElement[], state: State, file: LayoutFile
     for (const k of kids(row)) {
       // The pattern's room is taken as what its own words need: a room the file left over its sample's words closes too.
       if ((/ name$/.test(k.name) || / partner$/.test(k.name)) && k.box !== undefined && needOf(k, file) !== null) composed.set(k, { lines: k.lines ?? [k].length, height: k.box[ROW_TALL]! });
-      if (/ name$/.test(k.name)) setText(k, nameOf(slot.item));
+      // THE NAME IS THE SHOWN THING'S (row O3236; game-plan/LEAD-RULINGS.md LR498 (2): "A final form's row reads
+      // its name, then `Evolved` ... or `Fused`"): an evolved weapon keeps its base weapon's id in its slot and
+      // tells the form (src/sim/weapons/recipes.ts `makeRecipe`), so its name is asked of the same id as its
+      // picture above (`shownItem`: the final form's); a fusion's slot holds the fusion's own id.
+      if (/ name$/.test(k.name)) setText(k, nameOf(shownItem(slot)));
       else if (k.text_key === 'run.pause.item_rank') {
         if (slot.form === 'evolved') { k.text_key = 'run.pause.item_evolved'; delete k.vars; }
         else if (slot.form === 'fusion') { k.text_key = 'run.pause.item_fused'; delete k.vars; }
@@ -261,7 +282,7 @@ function statLines(elements: LayoutElement[], file: LayoutFile): void {
 }
 
 function bindPause(elements: LayoutElement[], state: State, file: LayoutFile): void {
-  bindStats(elements, state);
+  bindStats(elements, state, file);
   statLines(elements, file);
   bindBuildList(elements, state, file);
 }

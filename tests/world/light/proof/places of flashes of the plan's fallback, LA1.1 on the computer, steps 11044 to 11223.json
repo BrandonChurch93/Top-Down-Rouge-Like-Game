@@ -6,7 +6,7 @@
   "rev": "72872316a2fe81924b5ca302bde942a7a2281723",
   "sha256": "21ac29d4dc658febdd1ac8ab847731f1a999fbdd8da05c8f791927df5d797821"
  },
- "folder": "guide-offer-la1-1-wide-11044-6ae0d7ad",
+ "folder": "guide-offer-la1-1-wide-11044-d380f032",
  "window": "wide",
  "without": "nolight",
  "terms": {
@@ -43,34 +43,34 @@
   },
   "20 css px": {
    "without": {
-    "places": 133,
+    "places": 127,
     "withinOneField_px": 11440,
     "mostFlashes": 6
    },
    "with": {
     "fallback": {
-     "places": 129,
+     "places": 122,
      "new": 31,
-     "gone": 35,
+     "gone": 36,
      "mostNewInOneAndTheSameSecond": 15,
-     "withinOneField_px": 12720,
+     "withinOneField_px": 11040,
      "mostFlashes": 7
     }
    }
   },
   "10 css px": {
    "without": {
-    "places": 6647,
-    "withinOneField_px": 51650,
+    "places": 6634,
+    "withinOneField_px": 51750,
     "mostFlashes": 12
    },
    "with": {
     "fallback": {
-     "places": 6560,
-     "new": 208,
-     "gone": 295,
+     "places": 6550,
+     "new": 210,
+     "gone": 294,
      "mostNewInOneAndTheSameSecond": 190,
-     "withinOneField_px": 47530,
+     "withinOneField_px": 47830,
      "mostFlashes": 11
     }
    }

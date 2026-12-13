@@ -285,7 +285,7 @@ export function shelves(items, pad, max) {
   while (left.length) {
     let pick = null;
     for (let width = 64; width <= max; width *= 2) {
-      if (left[0].w + 2 * pad > width) continue;
+      if (Math.max(...left.map((it) => it.w)) + 2 * pad > width) continue;
       const r = tryWidth(left, width);
       pick = { width, ...r };
       if (!r.rest.length && r.height <= width) break;

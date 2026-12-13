@@ -47,6 +47,7 @@ import { EAGLE_BOLT_SETTING, FALCON_PART_SETTING, stormFalcon } from './falcons'
 import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
 import { HATCHET_PART_SETTING, cinderHatchet, hatchetBurst } from './hatchets';
 import { CHAIN_KIND, CHAIN_LOOK, haulChain } from './haulchain';
+import { OUTRIDER_KIND, RIBBON_LOOK, SNAP_LOOK, outriderRibbon, outriderSnap } from './outrider';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
 import { huntArrow, huntMark } from './hunt';
 import { iceRing, iceShatter } from './maelstrom';
@@ -57,7 +58,7 @@ import { COMET_AREA_CAP_SETTING, COMET_BLAST_SETTING, COMET_PART_SETTING, cometF
 import { MIRE_AREA_CAP_SETTING, MIRE_PART_SETTING, MIRE_SPREAD_SETTING, plagueMire } from './mire';
 import { MAW_PART_SETTING, SNARE_PART_SETTING, ironSnare } from './snares';
 import { STONE_BOUNCE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from './stones';
-import { unbrokenWave } from './unbroken';
+import { unbrokenBlock, unbrokenWave } from './unbroken';
 import { lightLeft, shapeLines } from './weapons';
 import type { ShapeFacts, ShapeLine } from './weapons';
 
@@ -133,8 +134,12 @@ export function hornPainter(book: FrameBook): WorldPainter {
 export function bulwarkPainter(book: FrameBook): WorldPainter {
   return bulwarkWave(book, effects, settingNumber(BULWARK_PART_SETTING));
 }
+/** The ticks of the rules a strike of the Thunder Bell is listed: the span its bolt can hit (game-plan/BALANCE-weapons.md l.1197, `w_bell_hit_s`), by name. The Stormward Snares' bolt has the same span (src/sim/weapons/stormward_snares.ts). */
+export function bellLifeTicks(): number {
+  return ticksOf(settingNumber('w_bell_hit_s'));
+}
 export function bellPainter(book: FrameBook): WorldPainter {
-  return bellBolt(book, effects, settingNumber(BELL_PART_SETTING));
+  return bellBolt(book, effects, settingNumber(BELL_PART_SETTING), bellLifeTicks());
 }
 /**
  * The most the Censer's smoke is laid at where no danger mark lies under it: its own setting, by name
@@ -351,10 +356,11 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     fireballFlight: (s) => fireballFlight(book, s, settingNumber(FIREBALL_PART_SETTING)),
     horn: (s) => hornGust(book, s, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING)),
     bulwark: (s) => bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING)),
-    bell: (s) => bellBolt(book, s, settingNumber(BELL_PART_SETTING)),
+    bell: (s) => bellBolt(book, s, settingNumber(BELL_PART_SETTING), bellLifeTicks()),
     censer: (s) => censerSmoke(book, s, settingNumber(CENSER_PART_SETTING), censerTurnTicks(), settingNumber(CENSER_MOST_SETTING)),
     curse: (s) => curseVine(book, s, settingNumber(CURSE_PART_SETTING)),
     unbrokenWave: (s) => unbrokenWave(book, s, settingNumber(BULWARK_PART_SETTING), proseNumber('w_bulwark_wave_from_L')),
+    unbrokenBlock: (s) => unbrokenBlock(book, s, settingNumber('rider_body_radius_L'), pulseRadiusL()),
     pyre: (s, twice) => pyreRing(book, s, trailBandL(), settingNumber(FIREBALL_PART_SETTING), twice === true),
     stone: () => runeStone(book, settingNumber(STONE_PART_SETTING), ticksOf(1), planShadow, (sink) => effects(sink).brightness),
     hatchet: () => cinderHatchet(book, settingNumber(HATCHET_PART_SETTING), ticksOf(1), settingNumber('w_hatchets_speed_L_s') / ticksOf(1)),
@@ -362,7 +368,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     glaive: () => rimeGlaive(book, settingNumber(GLAIVE_PART_SETTING), ticksOf(1), glaiveStepL()),
     falcon: (s) => stormFalcon(book, s, {
       partRadiusL: settingNumber(FALCON_PART_SETTING), hitTicks: ticksOf(settingNumber('w_falcons_hit_s')), bellRadiusL: settingNumber(BELL_PART_SETTING),
-      sky: bellBolt(book, s, settingNumber(BELL_PART_SETTING)), crown: stormSparks(book, s), boltRadiusL: settingNumber(EAGLE_BOLT_SETTING),
+      sky: bellBolt(book, s, settingNumber(BELL_PART_SETTING), bellLifeTicks()), crown: stormSparks(book, s), boltRadiusL: settingNumber(EAGLE_BOLT_SETTING),
     }),
     ray: (s) => saintsRay(s),
     snare: (s) => ironSnare(book, s, {
@@ -638,6 +644,9 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // its own beside the kegs', PROPOSED to the scene (asked of the scene builder Dec 10, 2026): on a tree before the scene lists it no item
   // carries the look and the line answers nothing. Paint by code: it needs no frame of any pack.
   paint(PACK, CHAIN_KIND, CHAIN_LOOK, any, haulChain() as WorldPainter);
+  // The Outrider's pennant and the gold ribbon to the standard, and its snap (outrider.ts; the keeper's row O3222, game-plan/boss-cards/LA4-scorched-wastes.md l.157, l.161): looks of the kind burst, by code, in every land.
+  paint(PACK, OUTRIDER_KIND, RIBBON_LOOK, any, outriderRibbon() as WorldPainter);
+  paint(PACK, OUTRIDER_KIND, SNAP_LOOK, any, outriderSnap() as WorldPainter);
   // The Badger's hoof-dust, the kick of one stride (hoof.ts; the lead's rulings of Dec 7, 2026, 10:43 and 11:53 AM MT: the kick H, built). The
   // ring's look is a word PROPOSED to the scene (kit/REQUESTS.md): on a tree before it no item carries the look and the line answers nothing.
   // Named for the pack every land shares, as the kegs' lines are and for the same reason, although the frames lie in land 1's
@@ -692,7 +701,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Storm Falcons' evolved form, the first such line the register is handed: until it left the list of looks
   // that wait, `lines.length` answered the same)
   const shapeLines = lines.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, 0);
-  return DEATH_AND_HIT_LINES + shapeLines + 1 + RING_LOOKS.length + 1 + 1 + KEG_LOOKS.length + 1 + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + 1 + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
+  return DEATH_AND_HIT_LINES + shapeLines + 1 + RING_LOOKS.length + 1 + 1 + KEG_LOOKS.length + 1 + 2 + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + 1 + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
 }
 
 export { PART };

@@ -1,5 +1,6 @@
 // The binder of the Level up hand and of its Banish prompt. See src/ui/bind.ts for a binder's shape.
 import { settingNumber } from '../../data/index';
+import rules from '../../data/ui/rules.json';
 import { views } from '../../data/views';
 import { SKIP_FLOOR_XP } from '../../sim/cards/index';
 import { cardTold, slotReady, toolTold } from '../../sim/cards/told';
@@ -11,7 +12,7 @@ import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { iconWidth } from '../beside';
 import { iconPart } from '../compose';
-import { COMMITTED } from '../kit-register';
+import { COMMITTED, frameIn } from '../kit-register';
 import type { RunUiFacts } from '../run-moments';
 import { needOf, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
@@ -21,7 +22,8 @@ import { bodyLines, partnerItems, partnerLine } from '../card-lines';
 import { showItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
-import { handDetail, handPane, handStrip } from './hand-detail';
+import { ITEMS, itemOf, kindOf } from './store';
+import { REASON, handDetail, handPane, handStrip } from './hand-detail';
 import { handNames } from './g2/hand-names';
 import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
@@ -96,9 +98,9 @@ export interface CardFit { card: string; share: number; /** `risen`: with the fo
  * foot picture to the next, and the width of a tag by its words.
  */
 /** The head of a card of the file as the file holds it: its name's box and how the name is set, its element's pill where it has one, its rank words' box. */
-interface HeadSample { name: Box; align: string | undefined; pill: LayoutElement | undefined; rankWords: Box | undefined }
+interface HeadSample { name: Box; align: string | undefined; pill: LayoutElement | undefined; rankWords: Box | undefined; /** The air the file leaves between the foot of the card's tags and its pill, where the card has both (`underTags`). */ air: number | undefined }
 
-interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; /** The room the file lays for the words of a rank's row beside its pips, by `rankRoomKey`, from any card of it. */ rankRooms: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The file's own tag of a word, from any card of it (the horseshoe of `Mutation` is its sample's). */ tags: Record<string, LayoutElement>; /** The file's own line of the mount's stage, from any card of it. */ mountFoot: LayoutElement | undefined; /** The room the file keeps between two feet of one card. */ footGap: number; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** How wide an element's own words are on one line at the file's Text size, by the faces' own widths (src/ui/own-words.ts `wordWidth`); null where they are not told. */ told(el: LayoutElement): number | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number; /** What the ribbon's two ends take of a state tag's box, as a share of its height (`ribbonEnds`), where this file's shape lays the kit's ribbon (`RIBBON_SHAPES`); null where the tags stay the file's own. */ ribbon: number | null; /** The rows of tags this laying has made, card by card, for the hand's own check of them (`settleTags`). */ rows: TagRow[] }
+interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; /** The room the file lays for the words of a rank's row beside its pips, by `rankRoomKey`, from any card of it. */ rankRooms: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; /** What the lowest words of a card keep over its foot by the rule: the band of its frame as drawn and a quarter of `S.pad_s` (`footRoom`). */ clear: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The file's own tag of a word, from any card of it (the horseshoe of `Mutation` is its sample's). */ tags: Record<string, LayoutElement>; /** The file's own line of the mount's stage, from any card of it. */ mountFoot: LayoutElement | undefined; /** The room the file keeps between two feet of one card. */ footGap: number; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** How wide an element's own words are on one line at the file's Text size, by the faces' own widths (src/ui/own-words.ts `wordWidth`); null where they are not told. */ told(el: LayoutElement): number | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number; /** What the ribbon's two ends take of a state tag's box, as a share of its height (`ribbonEnds`), where this file's shape lays the kit's ribbon (`RIBBON_SHAPES`); null where the tags stay the file's own. */ ribbon: number | null; /** The rows of tags this laying has made, card by card, for the hand's own check of them (`settleTags`). */ rows: TagRow[] }
 
 /**
  * THE RANK'S ROW OF A CARD WHERE ITS PIPS STAND BESIDE ITS WORDS (the iPad at Text 150, the phones at Text 125 and
@@ -122,6 +124,24 @@ function footsUnderBody(p: ReturnType<typeof cardParts>): boolean {
   return body !== undefined && rule !== undefined && rule[X] + rule[WIDTH] > body[X] && rule[X] <= body[X] + body[WIDTH];
 }
 
+/** LEAD-RULINGS.md l.640, LR481 (1): "the frame's band plus a quarter of `S.pad_s`" (src/ui/own-words.ts `reachHead`). */
+const QUARTER = 1 / 4;
+const SHAPES = rules as unknown as { label_inset_pt: number; shapes: Record<string, { scale: number } | undefined> };
+/**
+ * O571 (4), THE LOWEST WORDS OF A CARD AND THE BAND OF ITS FRAME (LEAD-RULINGS.md l.640, LR481 (1), LR487): what
+ * the lowest words of a card keep over the card's foot, in the file's units: the band of the card's frame as it
+ * is drawn (src/ui/kit-register.ts `frameIn`, at the card's own `slice_pt`) and a quarter of `S.pad_s` (the
+ * rules' `label_inset_pt` times the shape's `scale`). The carried files keep less (their own `pad`).
+ * PICK (the room is the composing's to give; until it does): `bindCard` brings a card's feet up to it by the
+ * rise of the foot rule alone, into room the body leaves empty. No line is set smaller for it, no head is moved
+ * and no file is changed; a card whose body leaves no room, or whose lowest words are its head's, stays as its
+ * file lays it. TO UNDO: return 0 here.
+ */
+function footRoom(card: LayoutElement, file: BindContext['file']): number {
+  const frame = card.part === undefined ? null : frameIn(COMMITTED, card.part, card.slice_pt);
+  return frame === null ? 0 : frame.band + SHAPES.label_inset_pt * (SHAPES.shapes[file.shape]?.scale ?? 1) * QUARTER;
+}
+
 function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutElement[] = cards): CardForm {
   // The heads and the pills' widths, from every card of the file (`all`), copied before a card is bound.
   const heads: HeadSample[] = [];
@@ -134,7 +154,9 @@ function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutEl
     const p = cardParts(card);
     const name = boxOf(p['name']);
     const pill = p['kind'];
-    if (name !== undefined) heads.push({ name: [...name], align: p['name']!.align, pill: pill === undefined ? undefined : structuredClone(pill), rankWords: p['rankWords']?.box === undefined ? undefined : [...p['rankWords'].box] as Box });
+    const worn = p.badges.filter((tag) => tag.box !== undefined).map(endOf);
+    const air = pill?.box === undefined || worn.length === 0 ? undefined : pill.box[Y]! - Math.max(...worn);
+    if (name !== undefined) heads.push({ name: [...name], align: p['name']!.align, pill: pill === undefined ? undefined : structuredClone(pill), rankWords: p['rankWords']?.box === undefined ? undefined : [...p['rankWords'].box] as Box, air });
     if (pill?.text_key !== undefined && pill.box !== undefined) pillWidths[pill.text_key] ??= pill.box[WIDTH]!;
     const row = rankRow(p);
     if (row !== null && row.words.text_key !== undefined) rankRooms[rankRoomKey(row.words)] ??= row.words.box![WIDTH]!;
@@ -167,7 +189,7 @@ function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutEl
   return {
     heads, pillWidths, rankRooms,
     statHeight: parts.find((k) => / stat \d+$/.test(k.name))?.box?.[HEIGHT], descLines: parts.find((k) => / description$/.test(k.name))?.lines, footLine,
-    pad: Number.isFinite(pad) ? Math.max(0, pad) : 0, ruleGap: Number.isFinite(ruleGap) ? Math.max(0, ruleGap) : 0, picStep, tagWidths, tags, mountFoot, footGap: Number.isFinite(footGap) ? Math.max(0, footGap) : 0,
+    pad: Number.isFinite(pad) ? Math.max(0, pad) : 0, clear: Math.max(0, ...cards.map((card) => footRoom(card, file))), ruleGap: Number.isFinite(ruleGap) ? Math.max(0, ruleGap) : 0, picStep, tagWidths, tags, mountFoot, footGap: Number.isFinite(footGap) ? Math.max(0, footGap) : 0,
     drawn: (el, size) => sizeAt(el, file, size),
     need: (el) => needOf(el, file),
     told: (el) => wordWidth(el, file),
@@ -207,7 +229,12 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
       const copy = structuredClone(pattern);
       const size = (copy.size ?? 0) * share;
       const may = isDesc ? form.descLines ?? copy.lines ?? 1 : copy.lines ?? 1;
-      const takes = linesIn(wide(line, form.drawn(copy, size)), width, may);
+      // THE LINES A LINE'S WORDS TAKE (row O3316): as the face's own widths break them in the line's width
+      // (src/ui/own-words.ts `needOf`, the breaking the fit's judge uses), wherever the table of widths has come:
+      // a line is as high as the lines its words take, and the sample's count of lines is no cap on them (a
+      // line laid with fewer was a word over its own box). Until the table has come, the stand-in as before.
+      const told = form.need({ ...copy, box: [x, y, width, lineH], lines: may, size, text: undefined, text_key: line.key, vars: line.vars })?.lines;
+      const takes = told ?? linesIn(wide(line, form.drawn(copy, size)), width, may);
       // A description that stands alone has the whole room of the sample's lines, and every line it may take.
       const alone = isDesc && lines.length === 1;
       // Risen, it gives up the room of the sample's lines its own words do not fill (as the face measures them
@@ -216,7 +243,7 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
       const own = !alone || rise <= 0 || !footsUnderBody(p) ? 0 : Math.max(lineH * takes, form.need({ ...copy, box: [x, y, width, lineH * takes], lines: may, size, text: undefined, text_key: line.key, vars: line.vars })?.height ?? 0);
       const h = alone ? Math.max(lineH * takes, sampleEnd - top - (footsUnderBody(p) ? rise : 0), own) : lineH * takes;
       copy.box = [x, y, width, h];
-      copy.lines = alone ? may : takes;
+      copy.lines = alone ? Math.max(may, takes) : takes;
       if (copy.size !== undefined) copy.size = size;
       copy.name = `${card.name} line ${i + 1}`;
       copy.text_key = line.key;
@@ -320,6 +347,36 @@ function ribbonEnds(): number | null {
   if (row === undefined || left === undefined || right === undefined || air === undefined || !(row.size[HIGH] > 0)) return null;
   return (left + right + air + air) / row.size[HIGH];
 }
+/**
+ * A FILE'S OWN STATE TAGS DRESSED AS A HAND LAYS THEM (row O2086, the hand's first picture): on a shape of the
+ * ribbon every tag of a state the file draws (its stand-in: the dark pill, the word in gold) is given the
+ * ribbon's part and ink in a copy, as `bindTags` gives them to the tags of a hand; the file given is not touched.
+ * For what is laid AHEAD of a hand (src/app/hand-ahead-dress.ts): a word is taken as made by its letters, size,
+ * weight and ink (src/ui/paint.ts `wordLabel`), and a state tag made ahead in gold was made anew in the ribbon's
+ * ink in the picture the hand opened in (MEASURED Dec 11, 2026, the built page, the wide window: `New` and
+ * `Mutation`, 2 textures of the 24 against the line of 20).
+ * Each is made wider by what the ribbon's two ends take of its height (`ribbonEnds`), so its word keeps the size
+ * the pill gave it room for; where it then stands in its row is not set right: what is laid ahead is never shown.
+ * On the two phones, and where the register holds no ribbon, the file is given back as it is.
+ */
+export function ribbonTags<F extends { shape: string; elements: LayoutElement[] }>(file: F): F {
+  const ribbon = RIBBON_SHAPES.includes(file.shape) ? ribbonEnds() : null;
+  if (ribbon === null) return file;
+  const copy = structuredClone(file);
+  const walk = (list: LayoutElement[]): void => {
+    for (const el of list) {
+      if (el.text_key !== undefined && STATE_TAGS.includes(el.text_key) && el.box !== undefined) {
+        el.part = RIBBON_PART;
+        el.style = RIBBON_INK;
+        delete (el as { note?: string }).note;
+        el.box[WIDTH] = Math.ceil(el.box[WIDTH]! + ribbon * el.box[HEIGHT]!);
+      }
+      if (el.children !== undefined) walk(el.children);
+    }
+  };
+  walk(copy.elements);
+  return copy;
+}
 /** What stands beside a tag's word, in the layout's units: its picture as wide as the register shapes it at the tag's `icon_h`, and the gap (the composer lays the two and the word as one group: src/ui/beside.ts). */
 const besideWord = (tag: LayoutElement): number => (tag.icon === undefined || tag.icon_h === undefined ? 0 : iconWidth(COMMITTED, { part: iconPart(tag.icon), pt: 1 }, tag.icon_h) + (tag.gap ?? 0));
 
@@ -418,11 +475,19 @@ function settleTags(form: CardForm): void {
 
 /**
  * How wide a tag is: as the cards of this hand's file draw that tag; else as any card of the file draws it; else
- * as wide as the place's own tag (the tag of a word the file draws nowhere: `Found`, and `Mutation` or `Evolve
- * Ready` on a short hand's file, which composes neither).
+ * the tag of a word the file draws nowhere (`Found`, and `Mutation`, `Evolve Ready` or `Supplies` on a hand's
+ * file that composes none), which is as wide as the place's own tag until the faces' widths have come.
  */
 function tagWidth(key: string, place: LayoutElement, form: CardForm): number {
-  return form.tagWidths[key] ?? form.tags[key]?.box?.[WIDTH] ?? place.box![WIDTH]!;
+  const drawn = form.tagWidths[key] ?? form.tags[key]?.box?.[WIDTH];
+  if (drawn !== undefined) return drawn;
+  // A WORD THE FILE DRAWS NOWHERE IS NOT LAID OVER ITS OWN BOX (row O3316: `Supplies` on a hand of the standard
+  // file, which composes no fallback card): where the faces' widths have come the tag keeps the room the
+  // place's own tag leaves beside its own word, and is never narrower than the place's. PICK (no line names a
+  // rounding): up to the next whole unit, as a ribbon's width is. To undo: answer `own`.
+  const own = place.box![WIDTH]!;
+  const [was, now] = [form.told(place), form.told({ ...place, text_key: key, text: undefined, vars: undefined })];
+  return was === null || now === null ? own : Math.max(own, Math.ceil(own - was + now - HAIR));
 }
 
 /** The key of the mount's line (game-plan/GAME-PLAN-text.md l.151, "Your mount gains {stage}."). */
@@ -462,18 +527,35 @@ export function tagsOf(kind: string, fresh: string | null, told: CardTold, held:
 const ELEMENT_KEY = 'card.element.';
 
 /**
- * How wide the pill of an element's word is: as the file draws that word where a card of it does; else as the
- * file's pill of the word nearest in length, a letter's share wider or narrower by each letter of difference
- * (the stand-in face's share, as the foot's words are told; not a value of the game).
- * PICK (research/round7/compose/look/level_up/RULES.md l.107, "the element (`Steel`, `Holy`) on `pill.pale`":
- * the composed files draw two of the six words, and no file of the plan tells the pill's width of the other
- * four): the width by the letters, as above, until the composer's own widths of the six words stand in the files.
+ * How wide the pill of an element's word is: as the file draws that word where a card of it does. The composed
+ * files draw two of the six words (research/round7/compose/look/level_up/RULES.md l.107, "the element (`Steel`,
+ * `Holy`) on `pill.pale`"), and no file of the plan tells the pill's width of the other four.
+ * PICK (the app's builder's, Dec 10, 2026, 3:07 PM MT, on the keeper's row O2831: `Storm` at 39 px was 120.4 px
+ * wide on a plate of 118 px on the computer at Text 150, and the painter drew it smaller): such a word is
+ * measured by the faces' own widths (`form.told`, src/ui/own-words.ts `wordWidth`) and its pill is that width
+ * and the room the file keeps beside its own drawn words, measured the same way in that file; of the file's
+ * own rooms the least, since that one the file surely keeps. No number is typed.
+ * PICK (the plan names no rounding): up to the next whole unit, as the files' own pills are whole.
+ * A pill is never narrower than the narrowest of the file's own.
+ * Where the faces' widths have not come yet (`form.told` null) the width is told by the letters, as it was: the
+ * file's pill of the word nearest in length, a letter's share wider or narrower by each letter of difference;
+ * the page lays again when the widths come (src/ui/own-words.ts `widthsOwed`).
+ * To undo: give back the width by the letters alone (the lines under "By the letters").
  */
 function pillWidth(key: string, pattern: LayoutElement, form: CardForm): number {
   const known = form.pillWidths[key];
   if (known !== undefined) return known;
+  const own = Object.entries(form.pillWidths);
+  // By the faces' widths: the word, and the room the file keeps beside each word it draws itself.
+  const told = (word: string): number | null => form.told({ ...pattern, text: undefined, text_key: word });
+  const asked = told(key);
+  const rooms = own.map(([word, width]) => { const takes = told(word); return takes === null ? null : width - takes; });
+  if (asked !== null && rooms.length > 0 && rooms.every((room): room is number => room !== null)) {
+    return Math.max(Math.min(...own.map(([, width]) => width)), Math.ceil(asked + Math.min(...rooms)));
+  }
+  // By the letters.
   const letters = words(key).length;
-  const [near] = Object.entries(form.pillWidths).sort((a, b) => Math.abs(words(a[0]).length - letters) - Math.abs(words(b[0]).length - letters) || a[0].localeCompare(b[0]));
+  const [near] = [...own].sort((a, b) => Math.abs(words(a[0]).length - letters) - Math.abs(words(b[0]).length - letters) || a[0].localeCompare(b[0]));
   if (near === undefined) return pattern.box?.[WIDTH] ?? 0;
   return near[1] + (letters - words(near[0]).length) * form.drawn(pattern, pattern.size ?? 0) * GLYPH_SHARE;
 }
@@ -512,6 +594,25 @@ function layElement(card: LayoutElement, p: ReturnType<typeof cardParts>, key: s
   name.box = [box[X], box[Y] - more / 2, box[WIDTH], need.height];
   name.lines = Math.max(name.lines ?? 1, need.lines);
   for (const line of [laid.pill, p['rankWords'], p['rank']]) if (line?.box !== undefined) line.box = line.box.map((v, i) => (i === Y ? v + more / 2 : v));
+}
+
+/**
+ * A PILL LAID BESIDE THE NAME STANDS UNDER THE CARD'S TAGS (the keeper's row O2853; RULES.md of level_up l.110,
+ * "the words of two things crossing is a MISS"; l.60, "the tags of a card stand in one row on its rim"; l.70,
+ * "Sideways phone: the air between badge and name to 2 pt"). The pill is laid from the name of its own card as the
+ * file's card with a pill lays it from its name; in a place whose sample wears no pill the file's name may stand
+ * nearer the tags than a pill can (the sideways phone at the largest Text size: the name begins where the tags
+ * end, and the pill began over that line, under the `Mutation` tag).
+ * PICK (the plan tells the air under the tags for a name, not for a pill laid in a place that had none): the pill
+ * begins no nearer the foot of its card's tags than the nearest pill of the file stands to the tags of its own
+ * card (`HeadSample.air`); it goes down by the difference and nothing else of the card moves. No number is typed.
+ * TO UNDO: return `y` here.
+ */
+function underTags(y: number, badges: LayoutElement[], form: CardForm): number {
+  const worn = badges.filter((tag) => tag.box !== undefined).map(endOf);
+  const airs = form.heads.map((h) => h.air).filter((air): air is number => air !== undefined);
+  if (worn.length === 0 || airs.length === 0) return y;
+  return Math.max(y, Math.max(...worn) + Math.min(...airs));
 }
 
 /** The pill of `layElement`, laid or taken off: the pill that shows (if one does), and whether the head's lines stand one under the other. */
@@ -581,7 +682,7 @@ function layPill(card: LayoutElement, p: ReturnType<typeof cardParts>, key: stri
   if (!under) {
     const gap = sample[X] - (from.name[X] + from.name[WIDTH]);
     const x = nameBox[X] + nameBox[WIDTH] - width;
-    pill.box = [x, nameBox[Y] + sample[Y] - from.name[Y], width, sample[HEIGHT]];
+    pill.box = [x, underTags(nameBox[Y] + sample[Y] - from.name[Y], p.badges, form), width, sample[HEIGHT]];
     name.box = [nameBox[X], nameBox[Y], x - gap - nameBox[X], nameBox[HEIGHT]];
   } else {
     const over = sample[Y] - (from.name[Y] + from.name[HEIGHT]);
@@ -630,6 +731,13 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
     rise = lower.end - room;
     lower = layLower(card, p, lines, partner, mount, form, share, rise);
     if (over(lower)) { rise = Infinity; lower = layLower(card, p, lines, partner, mount, form, share, rise); }
+  }
+  // O571 (4), `footRoom`: where the card holds as laid and its lowest line still ends inside the rule's room,
+  // the foot rule rises by what is short; kept only where the card still holds and its end did come up.
+  const short = lower.end - ((card.box?.[HEIGHT] ?? Infinity) - form.clear);
+  if (rise === 0 && short > HAIR) {
+    const risen = layLower(card, p, lines, partner, mount, form, share, short);
+    if (!over(risen) && risen.end < lower.end - HAIR) [rise, lower] = [short, risen];
   }
   // The largest share that holds (the lead's order of Dec 5, 2026, 6:56 PM MT). The lines take fewer lines as
   // they are set smaller, and a picture, a rule and a word's least height are not set smaller with them: so the
@@ -841,6 +949,21 @@ function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContex
 
 /** The word the rules' door tells of a tool that takes its press (src/sim/cards/told.ts `ToolWord`). */
 const TOOL_READY: ToolWord = 'ready';
+/**
+ * THE LINE BESIDE A TOOL (row O3226): what lies in the tool's own list and is named by its name, as
+ * ./hand-parts.ts `handTools` reads it ("whatever lies beside a tool and is named by its name (its helper
+ * line)"), where it says words. Each with its tool. A file that lays no such line gives none (the two phones,
+ * and the larger Text sizes that draw no caption: game-plan/LEAD-RULINGS.md LR493).
+ */
+function toolLines(list: readonly LayoutElement[], found: { tool: LayoutElement; line: LayoutElement }[] = []): { tool: LayoutElement; line: LayoutElement }[] {
+  const tools = list.filter((el) => el.kind === 'tool');
+  for (const el of list) {
+    const tool = tools.find((t) => t !== el && el.name.startsWith(`${t.name} `));
+    if (tool !== undefined && el.text_key !== undefined) found.push({ tool, line: el });
+    toolLines(kids(el), found);
+  }
+  return found;
+}
 
 /** The counter of the hands still owed and the words of the hand, by their keys (game-plan/GAME-PLAN-text.md). */
 const QUEUE_KEY = 'run.card.queue';
@@ -887,7 +1010,48 @@ function bannerToMiddle(elements: LayoutElement[]): void {
   const by = (Math.min(base[X]!, counter[X]!) + Math.max(rightOf(base), rightOf(counter))) / HALVES - (base[X]! + base[WIDTH]! / HALVES);
   for (const el of boxed.filter((it) => it === words || (plate !== undefined && lapsBox(it.box!, base)))) el.box = el.box!.map((v, i) => (i === X ? v + by : v));
 }
-function bindHand(elements: LayoutElement[], { state, file, ui, flashing, sibling }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
+/**
+ * ONE OPEN, THE CHOICE THE APP TELLS OPEN (row O2925; research/round7/compose/look/level_up/RULES.md l.87,
+ * ruling 10: "Every choice stays on the screen with its picture, name, kind pill, rank words, pips and badges;
+ * the choice in focus also shows its stat lines and foot lines"; l.88, ruling 11: "A choice that opens covers
+ * the place where its closed form stood"; the lead's ld8ak (2) of Dec 10, 2026, 8:04 PM MT: "the hand laid
+ * with the choice that was opened open and the others closed"). `open` is the app's fact (the core math
+ * builder's `handOpen`: the place, among the cards laid, of the open choice; null or absent: as the file lays
+ * it, the first).
+ * A FILE IS ONE OPEN BY ITS OWN COUNT: its first card holds lines under its head (stat lines, a description,
+ * foot lines) and no later card holds one (the upright phone at the two larger Text sizes). On such a file,
+ * told a place past the first, the file's open form is laid in that place and its closed forms in the other
+ * places in the file's order, stacked from the first row's top with the file's own gaps: the hand is as high
+ * as the file lays it, the open choice ends on the foot where its closed form ended, and nothing else of the
+ * file moves. The cards change places in the list they lie in and in `cards` too, so the card of a place is
+ * the row of that place in both (the composing numbers the rows' presses by the list's order, src/ui/compose.ts
+ * `card:N`; the binder binds the card of a place to `cards` of that place).
+ * On any other file, told the first place, nothing, or a place the file has no row for: nothing is changed.
+ * PICK (research/round7/compose/look/level_up/RULES.md l.85, ruling 8 (b), "the cards hug their words"; l.88
+ * tells where the open form stands, not how high a closed one is in a place the file laid open): a closed
+ * choice is as high as the file's closed form it is laid in, the file's closed forms taken in their order; none
+ * is hugged anew to the card's own words. TO UNDO: the call line in `bindHand`.
+ */
+function layOneOpen(elements: LayoutElement[], cards: LayoutElement[], open: number | null | undefined): void {
+  const holdsLines = (card: LayoutElement): boolean => { const p = cardParts(card); return p.body.length + p.feet.length > 0; };
+  const [first, ...closed] = cards;
+  const list = first === undefined ? null : listOf(elements, first);
+  if (first === undefined || list === null || open === null || open === undefined || !Number.isInteger(open) || open <= 0 || open >= cards.length) return;
+  if (!holdsLines(first) || closed.some(holdsLines) || cards.some((card) => card.box === undefined || !list.includes(card))) return;
+  const tops = cards.map((card) => card.box![Y]!);
+  const gaps = tops.map((top, i) => (i === 0 ? 0 : top - endOf(cards[i - 1]!)));
+  const places = cards.map((card) => list.indexOf(card));
+  const rows = [...closed.slice(0, open), first, ...closed.slice(open)];
+  let y = tops[0]!;
+  rows.forEach((row, i) => {
+    y += gaps[i]!;
+    row.box = row.box!.map((v, at) => (at === Y ? y : v));
+    y += row.box[HEIGHT]!;
+    list[places[i]!] = row;
+  });
+  cards.splice(0, cards.length, ...rows);
+}
+function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashing, sibling }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
   bindHud(elements, state);
   const overlay = state.run.overlay;
   if (overlay === null || overlay.kind !== 'hand') return;
@@ -902,6 +1066,7 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // one is bound, on every frame of a hand whose lesson is due; the plate neither moves nor shrinks.
   lowerHandForLesson(elements, file, state, ui);
   const cards = [...each(elements)].filter(isCard);
+  layOneOpen(elements, cards, (ui as RunUiFacts).handOpen);
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
   cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen); });
@@ -909,14 +1074,29 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // the second screens helper's src/ui/binders/hand-detail.ts `handPane`, built by the sound's builder on his
   // lend): the pane is bound as a card of the row that wears the pane's own state, with the pane's own air.
   // PICK (the sound builder's P2): the pad is the pane's, not the sample's of `formOf`. To undo: `pad` out.
-  handPane(elements, laid, (pane, c, pad) => bindCard(pane, c, state.meta.level.land, { ...formOf([pane], file, []), pad }, isLoan(state, c), tell(state, c)));
+  // A PRESS ON THE WHOLE CHOICE TAKES IT (row O2804; research/round7/compose/look/level_up/RULES.md l.87, "a tap
+  // on the open one takes it"): where the file lays the whole choice as a card is laid (the role of the hand's
+  // cards: the iPad at the largest Text), it is pressed by the id of the row it says again, so the app takes
+  // the press as that row's. A pane of another role (the phones') takes no press and is given no id.
+  handPane(elements, laid, (pane, c, pad) => {
+    bindCard(pane, c, state.meta.level.land, { ...formOf([pane], file, []), pad }, isLoan(state, c), tell(state, c));
+    if (pane.role !== undefined && pane.role === cards[0]?.role) pane.control = `card:${laid.indexOf(c)}`;
+  }, (ui as RunUiFacts).handOpen);
   // THE NAMES OF THE HAND STEP DOWN ONE LIST OF SIZES TOGETHER where one is told on more lines than its room
   // holds (row O2754 (d); the second screens helper's src/ui/binders/g2/hand-names.ts; the call lent by the app's builder).
   handNames(elements, file);
   settleTags(form);
-  // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
-  setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
-  if (state.xp.handQueue.length === 0) { for (const el of byKey(elements, QUEUE_KEY)) el.hidden = true; bannerToMiddle(elements); }
+  // THE HAND'S COUNTER, "{from} of {to}" (row O3228; the lead's ruling sa107 of Dec 11, 2026; game-plan/
+  // GAME-PLAN-text.md l.138, "Hand number in a chain and chain length."): the hand's number in its chain and
+  // the chain's length, the app's fact (`RunFacts.handChain`): 1 of 3, 2 of 3, 3 of 3. The pick that stood here
+  // (the hand on show is the first of those still owed) is undone; it is kept only where no chain is told (a
+  // bind with no app behind it). A hand alone shows no counter, as built.
+  // The length is never told shorter than the hand's number and the hands the rules still owe after it.
+  const inChain = (ui as RunUiFacts).handChain ?? null;
+  const from = inChain?.from ?? 1;
+  const chain = { from, to: Math.max(inChain?.to ?? 0, from + state.xp.handQueue.length) };
+  setVars(elements, QUEUE_KEY, chain);
+  if (chain.to === 1) { for (const el of byKey(elements, QUEUE_KEY)) el.hidden = true; bannerToMiddle(elements); }
   const c = state.charges;
   // A TOOL IS OFF WHERE THE RULES' DOOR TELLS ANY WORD BUT READY (the lead's yes of Dec 6, 2026, 6:38 PM MT;
   // src/sim/cards/told.ts `toolTold`: used, noItem, fixed, held): no charge is asked here and no rule worked
@@ -925,9 +1105,23 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   for (const [tool, left] of [['reroll', c.reroll], ['hold', c.hold], ['banish', c.banish]] as const) {
     for (const el of byKey(elements, `run.card.tool_${tool}`)) { el.vars = { charges: left }; if (tools[tool] !== TOOL_READY) el.off = true; }
   }
+  // A DIM TOOL SAYS WHY IN ITS HELPER'S PLACE (row O3226, floor reader 7's find; game-plan/LEAD-RULINGS.md
+  // LR350: "A dimmed tool shows its reason in the helper's place"; game-plan/SCREENS-run.md l.1049; exact-rules
+  // C1: "Show a reason when a tool has a charge but no target or alternative"): where the file lays a line
+  // beside a tool, the line of a tool the rules tell any word but ready is its reason, by the lead's mapping
+  // of Dec 6, 2026 (./hand-detail.ts `REASON`, the caption on demand's own); a ready tool keeps the line the
+  // file lays. Skip too: it is never dimmed here, and the rules tell it all the same (noItem on a hand of
+  // supplies alone). The reasons some files type under a tool were composed for one hand each; here the
+  // rules' word is asked on every hand.
+  for (const { tool, line } of toolLines(elements)) {
+    const word = (Object.keys(tools) as (keyof typeof tools)[]).find((name) => tool.name.endsWith(` ${name}`));
+    const reason = word === undefined ? null : REASON[tools[word]](word);
+    if (reason !== null) line.text_key = reason;
+  }
   // Exact-rules C5, LR234, as the cards module pays it: the hand's cost times skip_xp_share, rounded down, never under its floor.
   setVars(elements, 'run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
   bindBuildStrip(elements, state, sibling);
+  bindToolKeys(elements, (ui as RunUiFacts).toolKeys);
   // THE HAND OF THIS FRAME: the cards' rise, the tools' fade, the choice's pulse and fall, drawn by the second
   // screens helper's one function from the shares the app says (the lead's order of Dec 6, 2026, 10:15 AM MT:
   // "you call it in ONE line of level_up.ts when the wiring gives ui.handMoment"). Steady where Flashing is
@@ -943,7 +1137,13 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // the lessons' own element at its file's own place, laid where it meets no card and no button of this file
   // as carried and nowhere else (PICK H1); under the detail, which is laid last. Only on a frame that lays
   // the open hand's own cards: through a choice the hand BEFORE it is drawn, and its lesson went with it.
-  const plates = laid === overlay.cards ? layFirstHandLesson(elements, file, state, ui) : [];
+  // THE PLATES ARE THE CARRIED FILE'S ANSWER, THE SAME ON EVERY STEP OF A HAND (rows O2673 and O2747; l.907: a
+  // lesson stays "until that first hand ... closes", and a hand that does not hold a plate "is drawn without
+  // it"): `file` here is the copy being bound, whose list by now holds the frame's parts (a card the entrance
+  // has not lit takes no press, a card that rises stands elsewhere), so asked of it a plate came for a part of
+  // an entrance on a hand that does not hold it at rest and that the app, which asks the carried file
+  // (`handLessonLaid`), never marks. To undo: `file` in the place of `carried ?? file`.
+  const plates = laid === overlay.cards ? layFirstHandLesson(elements, carried ?? file, state, ui) : [];
   // THE BUILD STRIP UNDER A LESSON'S PLATE IS NOT DRAWN (row O2750; PICK H10 of first-hand-lesson.ts, the screens
   // and app builder's of Dec 10, 2026, 12:00 PM MT: "THE PLATE DOES NOT MOVE ...; on a hand where a lesson's
   // plate is laid and would meet the build strip, THE STRIP IS NOT DRAWN on that hand, as the lessons' own files
@@ -1054,6 +1254,39 @@ function bindCaps(panel: LayoutElement[], caps: RunUiFacts['promptCaps']): void 
   }
 }
 
+/** The beginning of the key of words of a tool's button on the hand; what follows it is the tool's row in the keyboard's list (src/app/inputs/keyboard.ts `ROW`). */
+const TOOL_KEY = 'run.card.tool_';
+/**
+ * THE KEY CAP OF A TOOL OF THE HAND READS THE KEY SET FOR ITS ROW (row O3081, floor reader 5's find, floor
+ * reader 3's test tests/app/hand-cap-bound-key.test.ts; game-plan/GAME-PLAN-settings.md l.303, the actions of
+ * the keyboard that can be set anew, Reroll, Banish, Hold and Skip among them; l.308: "Every on-screen prompt,
+ * tooltip and teaching caption updates immediately to show the bound key."). The hand's file of the computer
+ * bears on each tool's button a cap named `<button> cap <letter>`, the letter the row's own key; the files of
+ * the other shapes bear none and are left as they are. By the fact the app says (`RunFacts.toolKeys`), the
+ * cap's word is the key of the row its button plays. Where the fact is absent, or names no such row, the
+ * file's letter stands: a bind with no app behind it is as it was.
+ * PICK (a) (the plan gives a row two slots and the file gives a button one cap): the cap reads the first slot
+ * that holds a key. UNDO: take another of `slots` for `shown`.
+ * PICK (b) (a row neither of whose slots holds a key): the cap is hidden and the button gives up the room
+ * its file kept for it (`pad`), as `bindCaps` does for a button on which no cap stands. UNDO: drop the
+ * `else` and the file's letter stands again.
+ * OWED, decided nowhere: whether the word of a key of more marks than one (Esc, Enter) fits the square cap;
+ * measured by tests/app/hand-cap-key-roads.test.ts.
+ */
+function bindToolKeys(elements: LayoutElement[], keys: RunUiFacts['toolKeys']): void {
+  if (keys === undefined) return;
+  for (const button of each(elements)) {
+    // The row: the tail of the key of words the button bears, itself or on a piece of its own (Skip's word).
+    const row = [button, ...(button.children ?? [])].map((el) => (el.text_key?.startsWith(TOOL_KEY) === true ? el.text_key.slice(TOOL_KEY.length) : null)).find((tail) => tail !== null && keys[tail] !== undefined);
+    const slots = row === undefined || row === null ? undefined : keys[row];
+    if (slots === undefined) continue;
+    const shown = slots.find((key) => key !== null) ?? null;
+    for (const cap of (button.children ?? []).filter((kid) => kid.name.startsWith(`${button.name} cap `))) {
+      if (shown !== null) cap.text = shown; else { cap.hidden = true; delete button.pad; }
+    }
+  }
+}
+
 /** The layer a file of the Banish prompt lays between its hand and its panel, by its word in a layout file (src/data/ui/styles.json `dim_layer_panel`). */
 const PANEL_DIM = 'panel';
 /**
@@ -1120,9 +1353,30 @@ function dimHand(elements: LayoutElement[], ui: BindContext['ui']): void {
  * of the Banish prompt it is that rule of the hand under the prompt, and the prompt's own rules under `BANISH?`
  * with it (the list's line banish_confirm 78), by the same call.
  */
+/**
+ * THE CARD FRAME THE SAVE WEARS, NAMED ON THE HAND'S CARDS (row O3262; game-plan/GAME-PLAN-exact-rules.md l.29,
+ * B5: "Use the equipped cosmetic Card Frame even in a mixed hand"; game-plan/SCREENS-run.md l.81: "the card
+ * border is the player's equipped Card Frame cosmetic and never carries gameplay meaning (`LR8`). All cards
+ * wear the same frame style"). THE NAME AND NO PICTURE (the keeper's lot of Dec 12, 2026, 6:07 AM MT: "build
+ * ONLY the carry of the equipped frame's name to the hand's cards, no picture"): every element of the hand
+ * that is drawn by the part its cards are drawn by is told the frame's data id (`LayoutElement.wears`), and
+ * the part, its state and its picture stay as they were. The frame every save owns from its start names
+ * nothing: its cards are the file's own. No look told (a test's core without a save, a still's page): nothing.
+ * PICK: the Card Frames' tab is found by its things' ids, as the Stable finds the cloths' (./stable `CLOTH_TAB`).
+ * To undo: the call in `bind`.
+ */
+const FRAME_TAB = ITEMS.find((i) => i.id.startsWith('card_frame'))?.tab;
+function wearFrame(elements: LayoutElement[], look: RunUiFacts['look']): void {
+  const worn = itemOf(look?.[kindOf(FRAME_TAB ?? '') ?? ''] ?? '');
+  const part = [...each(elements)].find(isCard)?.part;
+  if (worn === undefined || worn.tab !== FRAME_TAB || worn.lock.kind === 'start' || part === undefined) return;
+  for (const el of each(elements)) if (el.part === part) el.wears = worn.id;
+}
+
 export const bind: Binder = (elements, ctx) => {
   const { state } = ctx;
   dimHand(elements, ctx.ui);
   if (state !== null) { if (ctx.screen === 'banish_confirm') bindBanish(elements, { ...ctx, state }); else bindHand(elements, { ...ctx, state }); }
   layPointedRules(elements);
+  wearFrame(elements, (ctx.ui as RunUiFacts).look);
 };

@@ -1,5 +1,1092 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 164: ROW O3059, A SHOWER IN THE AIR AT AN END THAT IS NO CLEAR IS NOT CREDITED: A TEST; AND A RED OF THE JOIN CURED
+
+WRITTEN 10:02 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3059, this report's
+commit, over the join 9a948800 of de838905 (rows O2979 and O3029, J 138) with the seventh main e6621f0f. Never
+rebased, never forced. A MOVER, by rows O2979 and O3029 alone (J 138): nothing of this record moves a ride.
+
+THE JOIN (9a948800, pushed 9:34 PM on the prober's go, by his road): two clashes. `tests/tools/skips.list.ts`:
+both sides whole, by the tools builder's yes of 9:32 PM; the skips check PASS, 172 rows.
+`work/reports/boss_builder.md`: both sides whole. tsc after the join: 0 lines.
+
+THE ROW: I named it NOT HELD in J 138. The lead ruled NO GAP (exact-rules l.79 F1, l.85 F4, l.101 G5). What was
+owed is a test that holds the rule. No line of src is changed.
+
+THE TEST: `tests/sim/boss/middle-boss-shower-run-end.test.ts`, 6 of 6, on the real loop with every real module.
+A middle boss is killed in his ring by one blow on the first tick of his fight. Then:
+- left to fly, every share lands and the cards are paid the whole worth as gems (the control);
+- the knight dies on the tick after the kill: the run ends by death, no share is credited, then or after;
+- End the run and Restart from Pause, each asked and confirmed: the same;
+- Save and leave is no end (exact-rules l.103): the shower hangs under Pause and lands whole after.
+IT BITES: with a stand-in in the field's `endRun` that credits the gems at the end, 3 of 6 red (the death and
+the two prompts). The stand-in was put back; src diff 0.
+
+A RED OF THE JOIN, AND MY MISS: before the push of 9a948800 I ran tsc and the skips check, not the head's own
+tests. `tests/sim/boss/middle-boss-fall-no-hand.test.ts` was 19 of 20 on it. The red was my own control at
+l.188, that the ride replays/la1-5-all-seed-0.json has a chest touched in a middle boss's fall. Main recorded
+that ride anew (blob 08108d2c before, 48c7d920 now) and it no longer has one. MEASURED on this head: of the 23
+stored rides of replays/ and judged/, 17 kill a middle boss and none has a chest touched in the fall. Named to
+the lead at 9:44 PM.
+THE CURE, tests alone:
+- a new file of mine, `tests/sim/boss/middle-boss-fall-chest-ride.test.ts`, 3 of 3, on the real loop: the
+  boss's chest is dropped under the knight's feet, so it is touched in the fall. It waits on 14 ticks of the
+  fall, opens on no tick of it, and opens on the tick the fall ends, ahead of the hand. THE RED CONTROL: with
+  the word `falling` turned to false, the same chest and a hand open inside the fall.
+- in floor reader 8's file, by his YES of 9:54 PM MT on four conditions, all kept: line 188 and the const
+  CHEST_RIDE are out; my header lines now say the chest's clause is held OF NOTHING on the four stored rides
+  and name the new file; l.189 and the console.info stay. The new file's commit (7685c1d7) stands before the
+  taking out.
+- his condition (4): clause 2 now prints for replays/la1-5-all-seed-0.json "1 kills of a middle boss, 1
+  judged, 0 left to the chest's clause". The old word that THE HAND BEHIND THE CHEST IS NOT HELD on that ride
+  is gone with the old ride; the new file holds it.
+CLAUSES 1 AND 2 STILL HOLD OF SOMETHING on the four rides (MEASURED by a probe, moved out after): on each a
+level is earned inside the fall (15 to 30 ticks after the kill) and its hand opens on the tick the fall ends.
+
+A FAULT OF MY OWN TEST, FOUND AND CURED BEFORE THE COMMIT: `buildModules()` gives the same module objects to
+every sim, so a watch laid over a module by one ride stayed for the next. Both new files now take their
+watches off when a test is over.
+
+COUNTS (run alone, niced, one at a time): the seven files middle-boss-fall-no-hand, -fall-chest-ride,
+-shower-run-end, -fall, -shower, -payment-flies and tests/tools/skips.test.ts: 7 files, 60 of 60. tsc 0 lines.
+Skips check PASS. The whole list was NOT run. Lowest free disk 2,398 MB.
+
+FILES OF OTHER HANDS: `tests/tools/skips.list.ts` (the tools builder's yes, in the join);
+`tests/sim/boss/middle-boss-fall-no-hand.test.ts` (floor reader 8's yes).
+
+MY PICKS (rule 24), each with its undo:
+- the shower's test rides the first level's first middle boss alone, on one seed. To undo: the consts FIGHT and
+  SEED of the file.
+- the chest is put in the fall by asking the real chests for it at the knight's place. To undo: the watch on
+  `chests.drop` in the new file.
+
+## J 138: ROWS O2979 AND O3029: A MIDDLE BOSS'S PAYMENT FLIES AS A SHOWER, AND HIS FALL IS SEEN WHOLE
+
+WRITTEN 2:40 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o2979, this
+report's commit, over main caf5e0f3 with five heads joined, in four merges: floor reader 8's red 5a10abc4
+(O2979), the contract's `flies` 457e72c5, the field's reading of it 20a96e3e, the contract's `falling` with the
+loop's line 4f5f7e2a, floor reader 8's red bb606d69 (O3029). Never rebased, never forced. A MOVER.
+
+WHAT IS BUILT (src/sim/boss/index.ts):
+- O2979 (the lead's bb62): on the tick a middle boss is killed nothing of the payment is credited. Its worth,
+  fixed on that tick, is laid as gems with the contract's word `flies`; the field credits each on arrival.
+- O3029 (the lead's bb64, bb66): `falling(state, ctx)`, true from the kill's tick for the ticks of
+  boss_death_hitstop_s and boss_death_fall_s together (68 today), false on the tick the fall ends. The loop
+  asks it ahead of a chest and of a hand. It reads and writes nothing. Not for the last boss, a lord, a
+  Runner that got away.
+- One line of the lords' builder, with his yes of 2:07 AM: src/sim/boss/lords/index.ts hands `falling` on.
+
+MY PICKS (rule 24), each with its undo:
+1. The shower lies as a Runner's ring gems do: `runner.escape_gem_count` gems on the circle of the fight's
+   ring wall, evenly spaced, each the same share. Undo: one gem of the whole worth at the body's place.
+2. The last boss is credited at once, as before (the level clears on that tick; exact-rules F4). Undo:
+   `fight.last` out of the test in `die`.
+Switches: SHOWER_FLIES (false: credited at once on the kill's tick), FALL_HOLDS_HANDS (false: `falling`
+never holds).
+
+MEASURED, each of the 23 stored rides played anew (a probe, moved out to /tmp/q18 after its run):
+- 15 move, 8 do not (no middle boss killed). With O3030's hash (a7b42134, its own head) 20 of 23 move.
+- The hand opens on the step kill + 68 in 14 of the 15: replays la1-1-all-seed-0 19566, la1-1-none-seed-0
+  21626, la7-5-all-seed-0 17174; judged la1-1-none 20261202 ipad 26737, phone-sideways 26711, phone-upright
+  26424, wide 26438; 20261203 phone-upright 19396, wide 20018; la1-10-all 20261203 ipad 19976; la1-5-none
+  20261202 phone-upright 17448, wide 17018; 20261203 ipad 15038; 20261206 phone-upright 16785.
+- The Powder-Badger of replays/la1-5-all-seed-0 (kill on step 15428, tick 15088): the chest touched in the
+  fall opens on step 15496 (kill + 68, tick 15156). The file's prompts no longer fit it, so the ride stands
+  under the chest to its end. With the prompts given late (21 steps after each ask, as the file's bot): the
+  chest closes on step 15559 and the first hand opens on that step, the second on 15580, both on tick 15156;
+  play goes on at step 15601.
+- After the first moved checkpoint a stored ride's inputs fit the play no longer: the rides are to be
+  recorded anew in the mover's round.
+
+NOT KNOWN / NOT HELD: at an end that is no Clear a shower still in the air is not credited (the field's
+word, R235). A share laid when the ground is at gem_merge_over joins the nearest large gem, which then flies
+with all it held (the same). The notes of rides under tests/lands/*/rides were written before the rows.
+
+FILES OF OTHER HANDS CHANGED, each with its owner's yes: tests/data/gems-asked.ts, one expect each in
+tests/data/first-level-end-in-play.test.ts and three-fight-level-in-play.test.ts, and l.332 on of the first
+(the pipeline's); tests/sim/weapons/unseen_ticks.test.ts l.294 and `paid` (the weapons'); tests/sim/boss/
+middle-boss-payment-flies.test.ts and middle-boss-fall-no-hand.test.ts with three rows out of
+tests/tools/skips.list.ts (floor reader 8's); src/sim/boss/lords/index.ts, one line (the lords').
+
+RUN, niced, one at a time: tests/sim/boss whole, 349 files passed, 5 skipped, 6076 tests passed, 131
+skipped, 9 todo; tests/sim/boss/lords with tests/engine-math.test.ts and tests/no-clock.test.ts, 104 files
+passed, 1 skipped, 1597 tests passed, 19 skipped (the lords' rule); tests/data's two files (18 and 10),
+unseen_ticks (6), tests/sim/loop, tests/sim/contract, tests/tools, stub-beside-real, the field's gem-flies:
+187 files, 2006 passed, 1 skipped; tsc 0; the skips check passes. NOT RUN: the whole test list.
+
+## J 160: A MOVER BY THE RULE, NO STORED RIDE MOVED BY IT. ROW O3200: A RISE AGAIN IN THE LOOP OF A SHATTER ENDS ITS CALM (LAND 6, CRACKED STEP PLATES)
+
+WRITTEN 5:29 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3200: this record's
+commit (the cure) over e65ca699f71e55d4f729ef30c560f0ffd5ce0311 (the failing test, alone) over
+03c17d88af54e21e779f8bac6ba41261ab6cbcc7 (J 159, my one head, main c8fa7029 under it). Never rebased, never
+forced. A head of its own, as the lead's bb83 orders.
+
+### THE FAULT (the cards and chests builder's reading of cd99542b, 4:31 PM; the keeper's row O3200)
+
+A shatter sets `calm` in src/sim/boss/breaker-la6.ts; `looped`, called at the loop's opening alone, ends
+it; `rose` left it. So after a shatter in a loop that a Rise again cut short, the Charge of the loop begun
+anew laid its crack cold: no burning, no mark, no hiss. It was so before O3173 too.
+
+### THE PLAN'S LINES
+
+LA6-ashen-citadel.md l.29: "while cooling any active floor cracks for the rest of that loop".
+ENEMIES-bosses.md l.196: the boss "starts its loop again from the first attack". The loop begun at the rise
+is a new loop: the calm ends with the loop the rise cut short. MY READING, decided by me as bb83 gives it.
+
+### WHAT A PLAYER SEES
+
+The knight baits the column onto a cooled plate, the armour breaks, and he dies in that stagger and rises.
+Before: the Behemoth's next Magma Rush left a grey, cold lane, a free plate with no hot time to wait out.
+Now: that Rush leaves a striped burning crack for its whole hot time, as every first Rush of a loop does.
+
+### THE CURE
+
+One line: `rose` sets `calm` false. Nothing else of the signature moves.
+
+### MEASURED
+
+- RED first (e65ca699): tests/sim/boss/breaker-la6.test.ts, the new test, 1 failed of 23 (expected true to
+  be false). With that one line of the test taken out, still red: the new crack has no mark (expected
+  undefined to be 'live'). So the cold crack is measured, not read alone. The test was laid back after.
+- GREEN: breaker-la6 23 passed; with breaker-la6-seam-edges and cracked-step-plates-can-do, 3 files, 55.
+- tests/sim/boss whole and tests/sound, 448 files: 443 passed, 5 skipped, none failed; 7,642 tests passed,
+  131 skipped, 7 todo.
+- tsc --noEmit: ended 0, no line. skips: PASS.
+- Main's 23 stored rides: 20 equal, 3 differ, the same three as on the head under it (J 157: the judged
+  rides of level 8 of Land 1, by J 134). This change moves none.
+
+### A MOVER BY THE RULE
+
+A ride of Land 6 in which the knight rises again after a shatter and before that loop's opening plays
+otherwise. None of the 23 stored rides is such a ride (Lands 1 and 7).
+
+### PICKS OF MY OWN (rule 24)
+
+- The test plays the shatter on the real loop, then calls the boss's rest as the Rise again (the frame's
+  own door, as the other tests of the file do), not the real rider's death. To undo: none needed.
+
+### FILES OF ANOTHER HAND
+
+None changed.
+
+## J 162: ROW O3177: THE RIDE OF EVERY NPM TEST IN tests/sim/boss/six-rides.test.ts SEEKS ITS SEED; IT WAS RED WHERE THE VIEW ROW IS TURNED, ON A TREE WITH NO FAULT. A TEST AND A RECORD ALONE
+
+WRITTEN 6:43 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3177: this record's
+commit over 03c17d88af54e21e779f8bac6ba41261ab6cbcc7 (J 159, my one head, the sixth main c8fa7029 under it).
+Never rebased, never forced. The head is A MOVER by its ancestry (J 134, the three judged rides of level 8
+of Land 1); this commit moves nothing. J 160 (O3200) and J 161 (the pose words) are on heads of their own
+and not under this one: the report knots there at a join, both sides kept.
+
+### THE FAULT (the keeper's row O3177; floor reader 5's find D; the enemies' builder's measure)
+
+The test of every npm test rode ONE seed, the scout's first pick (so many on from the bed's first), and
+held that rule 2 would have slid that ring. Which seed's lock rule 2 slides turns with the view the field
+starts at (`field_zoom_start`), so on a tree where that row is turned the pinned seed locks where rule 2
+would lock it too, and the test is red with no fault in the game. The test was mine and its pin was wrong.
+
+### MEASURED BEFORE THE CURE (the row turned in the working tree, laid back, cmp 0; nothing committed)
+
+On this head, the old test, with the scout (SIX_RIDES_SCOUT) over ten seeds from the bed's first:
+- the row at the last of `field_zoom_start_choices`: the pinned seed: rule 2's spot 0.00 L off him: RED
+  (1 failed). Four of the ten slide; the pinned one is none of them.
+- the row at the third of the choices: the pinned seed slides (1.29 L): green on my head. Floor reader 5's
+  red there was over another head (f6d80445): the seeds turn with the head too.
+- the stored row: the pinned seed slides (0.37 L): green.
+
+### THE CURE (the test alone)
+
+The ride tries seeds from the scout's pick on, SEEK at most (a size of the test), until one whose lock
+rule 2 slides. On EVERY seed tried it holds what it held before: one ring locked, the level's first fight,
+the ring round the knight, the seam answered. It fails if none of the seeds tried slides, and prints the
+seeds tried. Its limit is its own: a real ride's limit for each seed it may try (SEEK_MS). On the stored
+row it rides one seed, the same ride as before, in the same time.
+
+### MEASURED AFTER (each run alone, niced)
+
+- the stored row: 1 seed tried; 9 passed, 26 skipped.
+- the row at the last of the choices: 3 seeds tried, the third slides (1.01 L); 9 passed. Was red.
+- the row at the third of the choices: 1 seed tried; 9 passed.
+- THAT IT BITES: the row at the last of the choices with the size made two: RED, "rule 2 would have slid
+  the ring of none of the 2 seeds tried". Laid back.
+- tsc --noEmit: exit 0, 0 lines. tools/skips.mjs --check: PASS.
+- No src file moves: no stored ride is read anew for this commit.
+
+### FILES OF ANOTHER HAND
+
+None.
+
+### MY PICKS (rule 24), EACH WITH ITS UNDO
+
+- SEEK is 8. On the three rows measured the most tried was 3. Undo: the one number.
+- The search starts at the scout's pick, not at the bed's first, so the stored row costs one ride. Undo:
+  start at the bed's first.
+- PARTING_ON, the two seeds of the measure asked by SIX_RIDES, stays as the scout found it on the stored
+  row: that measure is no test of every npm test, and its head says the scout names them anew.
+
+### NOT DONE
+
+Not ridden at the first of the choices, and not on the enemies' builder's head (the tougher tier).
+
+## J 159: A MOVER (THE HEAD, AS J 158; THIS COMMIT IS A TEST AND A RECORD ALONE). ONE TEST OF MAIN THAT HELD THE RULE BEFORE O3173 TURNED, ON ITS OWNER'S YES; AND A SLIP OF MINE: J 158's HEAD WAS NAMED BEFORE ITS RIDE
+
+WRITTEN 4:23 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: this record's commit, over
+9bece328430af4d38693dbf29ee3dcf41654e62c (J 158) on agent/boss_builder-seventh. Never rebased, never forced.
+
+### THE FAULT
+
+MEASURED on 9bece328 (448 files of tests/sim/boss and tests/sound): 442 passed, 1 failed, 5 skipped; 7,640
+tests passed, 1 failed. The red: tests/sim/boss/breaker-la6-seam-edges.test.ts l.213, "a Rise again leaves
+no lane ...; a crack that burned is spent and cools from that tick": expected 'live' to be 'spent'.
+The file is the scaffold builder's (main's 69e42daa, the lead's sb33). It held the rule the lead turned at
+2:14 PM (row O3173): the burning cracks STAY. It came in with main, so the ride of cd99542b (over dc332f41,
+before main) never met it. The game is right; the test was wrong.
+
+### MY SLIP
+
+I named 9bece328 to the lead, the landing builder and the floors builder at 3:56 PM with the type check and
+49 files measured, the whole ride still running. The ride then showed the red. Named to the lead and the
+landing builder at 4:20 PM, the minute it showed: 9bece328 is not to be taken. A head is named after its
+ride from now on.
+
+### THE CURE
+
+That ONE test turned, nothing else of the file. Its owner's yes: the scaffold builder, 4:21 PM, with his
+form, followed: the name says the new rule and row O3173; lane null, broke false, both flashes false stay;
+the mark is asked 'live'; crack.hazard, hotUntil and cooledAt are read before the Rise and asked equal after
+it; the cooling is asked to stand one cooling time after the hot time's end; the last line stays.
+
+### MEASURED
+
+- The red first: the test as main has it, red on 9bece328 (above).
+- Turned: breaker-la6-seam-edges 11 passed; with breaker-la6 and cracked-step-plates-can-do: 3 files, 54
+  tests passed.
+- A check of the test: with a spend of the hot cracks put back in `rose`, the turned test fails (expected
+  'spent' to be 'live'); the game's file laid back after.
+- tsc --noEmit: ended 0, no line. skips: PASS.
+- NOT MEASURED when this record was written: the 23 stored rides and the 448 files on this very commit.
+  The other 447 files are measured on 9bece328, whose src is this commit's own. Counts in my mail.
+
+### FILES OF ANOTHER HAND
+
+tests/sim/boss/breaker-la6-seam-edges.test.ts (the scaffold builder's): one test turned, on his yes.
+
+## J 158: A MOVER (THE 3 RIDES OF J 157, BY J 134 ALONE; AND BY THE RULE, J 156). ROW O3173's HEAD LAID INTO THE JOIN WITH MAIN BY ONE MERGE: ONE HEAD OF MINE GOES, IN THE LOT AFTER THE SEVENTH
+
+WRITTEN 3:53 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: this record's commit, a merge on my seat
+of cd99542b6bff3f6fea3bb6649084c8e69ef8e64f (J 156, row O3173) into
+0b05b60e7b94e0d1b0d679208bd3a0b9e4bc9603 (J 157, main c8fa7029 under dc332f41). Never rebased, never forced.
+
+### THE ASK
+
+The lead's bb82 (3:50 PM): "MY ANSWER IS (a), AND NOT FOR THE SEVENTH: dc332f41 is a mover by your word (3
+judged rides of level 8 of Land 1) and goes with the other movers in the lot after the seventh ... Push
+0b05b60e ... then lay cd99542b in by a merge (never rebase), run tsc once before the push, so ONE head of
+yours goes." The prober's go for both steps: 3:51 PM.
+
+### WHAT WAS DONE
+
+- 0b05b60e pushed to agent/boss_builder-seventh 3:52 PM, a fast forward of dc332f41, read back by ls-remote.
+  No second fetch: main's tip lay in the store by the fetch of 2:40 PM and main had not moved.
+- The merge: one base (dc332f41, by `git merge-base --all`), no fetch, renames off. Their side brings four
+  files: src/sim/boss/index.ts, src/sim/boss/breaker-la6.ts, tests/sim/boss/breaker-la6.test.ts and this
+  report. The join's side had changed none of the first three since the base, so git took them whole.
+- ONE KNOT, in this report alone: J 157 and J 156 both written under the head line. Both kept, J 157 over
+  J 156, no word of either changed.
+
+### WHAT IS MEASURED AND WHAT IS NOT
+
+- MEASURED on the two sides before the merge: J 157 (the join: tsc ended 0; 448 files of tests/sim/boss and
+  tests/sound, 443 passed and 5 skipped; 20 of 23 stored rides equal, 3 differ) and J 156 (O3173 over
+  dc332f41: 359 files green; breaker-la6.test.ts 22 passed).
+- NOT MEASURED when this record was written: the type check and the rides of THIS head. The type check runs
+  once, alone, after this commit and before the push; its exit is in my mail to the lead, not here.
+
+### THE MOVER
+
+The 3 judged rides of level 8 of Land 1 named in J 157 (ipad 20261203, wide 20261204, phone-sideways
+20261205), by J 134 (O2935, warlord.ts) alone. O3173 (J 156) moves none of the 23: they are rides of Lands 1
+and 7 and the change is in the rest of a Land 6 fight; it is A MOVER BY THE RULE for a ride of Land 6 that
+rises over a burning crack. The 3 rides are made anew by their owner where this head lands.
+
+### WHERE O3090 GOES
+
+042c292b (J 142, the way-out check, A MOVER) is NOT under this head. It stands on its own head
+agent/boss_builder-o3090 d4a157e2 (over the fifth main 567ee9a4, with J 144's ride of the real loop), and
+goes by that head when the lead names its round. One scene near the ring's wall is still owed on it.
+
+### PICKS OF MY OWN (rule 24)
+
+- The local branch agent/boss_builder-seventh was brought to 0b05b60e by a local fast forward, and the
+  merge made on it, so the one head keeps the name the lead and the landing builder hold. To undo: none
+  needed; the line at origin only went forward.
+
+### FILES OF ANOTHER HAND
+
+None changed.
+
+## J 157: A MOVER (3 OF THE 23 STORED RIDES, BY J 134 ALONE). MAIN c8fa7029 MERGED UNDER THE HEAD FOR THE SEVENTH; THE KNOT OF breaker-la7.test.ts CURED; AND J 155 SET RIGHT: THAT HEAD WAS NEVER "NO MOVER"
+
+WRITTEN 3:18 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: this record's commit, a merge on my seat
+of main c8fa7029d88c70e47457b27133c6221084672c38 (the sixth, landed 2:31 PM) under
+dc332f41251def639b3d0237be43b758f4b44c1c (J 155). Never rebased, never forced.
+
+### THE ASK
+
+The lead's bb80 (1) and bb81 (2:36 PM): "ONE scratch join on your seat, not pushed, of that head with main,
+on which the files of the ring of both owners are ridden; the counts mailed." The landing builder, 2:51 PM:
+"lay main c8fa7029 under your head, cure the four places, and name me and the lead the ONE new sha."
+
+### J 155 SET RIGHT (a fault of my own word)
+
+J 155 and the first line of afb69421 call the head "NO MOVER by the measures of its two sides". WRONG. The
+side of agent/boss_builder-sweep2 holds J 134 (O2935, the Warlord's entry marks), named A MOVER in its own
+record, and I left it out of the list I cited. The head for the seventh is A MOVER and was one before the
+join. Named to the lead 3:17 PM, the minute the measure below showed it.
+
+### THE MOVER, MEASURED
+
+- `node tools/replay.mjs replays/*.json judged/*.json` on this join (main's data set, so the rides play):
+  20 of 23 equal at every checkpoint and at the end; 3 DIFFER:
+  judged/la1-8-none-seed-20261203-ipad.json (first at checkpoint 38 of 45),
+  judged/la1-8-none-seed-20261204-wide.json (the end: recorded at step 16948, played none),
+  judged/la1-8-none-seed-20261205-phone-sideways.json (first at checkpoint 34 of 37).
+- The only files of src my side changes over main: src/sim/boss/index.ts, runner.ts, warlord.ts.
+- With main's three laid back in the working tree: the 3 rides PASS. With main's warlord.ts alone laid back
+  (my index.ts and runner.ts kept): the 3 PASS. So the move is J 134's alone; form B of O2683 (J 127, J 136)
+  and the stun's marks (J 146, J 149) move none of the 23. The files were laid back from the index after.
+- NOT MEASURED: what in the three rides differs to the eye; the fourth ride of LA1.8 (phone-upright) passes.
+
+### THE KNOTS
+
+- tests/sim/boss/breaker-la7.test.ts, 5 places, 9 lines: main's 69e42daa (the sweep of the lead's sb33) and
+  my 6057130d (J 147) cured the same fault, a length handed to toBeCloseTo as a count of digits, each its
+  own way. Main's lines are taken in all 5 places; my helper `near` of that file, idle after it, is out.
+- tests/tools/skips.list.ts, 3 places: both sides kept (the notes of both; main's three rows of
+  locked-seal-focus and my row of muster-line-chevron). 171 rows; skips PASS.
+
+### THE COUNTS, on the join
+
+- tsc ENDED 0; skips PASS.
+- Mine, tests/sim/boss whole and the 17 of tests/sound, 448 files: 443 passed, 5 skipped; 7,639 tests passed,
+  131 skipped, 7 todo; no red. tests/sim/boss/field-option.test.ts is green there at main's view of 0.67.
+- The floors' ring files, 7: gate-way, ipad-lord-ring-plan, ring-blind-gates, ring-gate and
+  runner-gate-under-bar passed (17 tests). ring-wall: 18 of 20 red; ring-wall-side-gates: 4 of 5 red. All
+  22 are the clone's: 21 fail to open assets-src/walls-la1/run_top_0.png and 1 finds no ring_stake_0.png
+  (the pictures of assets-src are not laid on this seat). Their owner rides them on his.
+
+### THE DISK (told to the prober 3:09 PM)
+
+The fetch of main without blobs: 2,882 to 2,881 MB. The 817 blobs the merge lays, fetched by id: 2,865 to
+2,723 MB. The merge: 2,723 to 2,587 MB. After the rides: 2,526 MB.
+
+### PICKS (rule 24)
+
+- Main's lines stand in breaker-la7.test.ts, not mine. UNDO: my nine lines and `near`, main's CLOSE out.
+- The push is held for the lead's word on the mover.
+
+### FILES OF ANOTHER HAND
+
+None changed by me. Read and ridden: the floors' seven files above.
+
+## J 156: A MOVER BY THE RULE, NO STORED RIDE MOVED. ROW O3173 (THE LEAD'S bb80 (3)): AT A RISE AGAIN THE BURNING CRACK OF THE BREAKER OF LAND 6 STAYS; THE FRAME'S REST LEAVES LINGERING GROUND LYING
+
+WRITTEN 2:38 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3173: this record's
+commit (GREEN) over 7760f7148ce79c825e47d87b375dec3984ee8026 (RED, tests alone) over dc332f41 (J 155, the
+head for the seventh). Never rebased, never forced.
+
+### THE ASK (the lead's bb80 (3), 2:14 PM)
+
+"RULED: (a) YES: the burning cracks of the Breaker of Land 6 STAY at a Rise again. A floor that burns on the
+clock of lingering ground is lingering ground; the plan keeps it and takes only its hurt, for the safety
+window; attacks in flight and marks alone are cleared. The PICK turns. (b) The roles are the boss roles
+builders to cure. YOURS: a failing test first, then the one change in your rest and the Land 6 piece, your
+own test of l.415 turned with it, on ONE head of its own; with it, whether any stored ride moves."
+
+### THE RED FIRST (7760f714, tests alone)
+
+tests/sim/boss/breaker-la6.test.ts: 3 failed, 19 passed, each of the 3 at the crack's mark found spent:
+1. (my test of l.415, turned) a Rise again leaves the burning crack lying: its mark is live, its hot time and
+   its cooling are the ones it had, and it burns to that end and cools as a crack no rise met.
+2. A mark in its tell, an attack in flight (lands once) and a strike that stays without the clock of
+   lingering ground are spent all the same; the crack alone stays. The three marks are the test's own.
+3. With the real rider: he is felled by the test's hand, rises by rider.rise (which calls the boss's rest),
+   and each Graze of the crack handed to rider.hurt until its hot time ends is turned away; his health does
+   not move.
+
+### THE CHANGE (this commit)
+
+- src/sim/boss/index.ts, the frame's `rest`: it spends every hazard of the boss but lingering ground. New
+  helper `lingers`: a mark that is live, stays (`once` false) and lands again by a clock of its own
+  (Hazard.again `{ every }`, the contract's H3).
+- src/sim/boss/breaker-la6.ts, `rose`: the PICK is out. A hot crack is no longer spent and no longer cools
+  from the rise; the told Smash's lane, the shatter's word and the flashes are cleared as before.
+- Its hurt in the window is the rider's to turn away (rider.hurt, the safety windows): nothing new there.
+
+### THE MEASURES
+
+- breaker-la6.test.ts: 22 passed. tsc ENDED 0; skips PASS.
+- 359 files (my wider list and every runner file): 358 passed, 1 skipped; 6,205 tests passed, 31 skipped,
+  6 todo; no red (J 155's count and these two tests more).
+- Ridden beside, files of other hands, none changed: tests/sim/rider/rise.test.ts and seen-spent.test.ts,
+  the three of tests/lands/la6, tests/sim/integration/stub-beside-real, run-clear and stored-rides: 8 files
+  passed; 187 tests passed, 5 skipped.
+- THE STORED RIDES: none moves. The 23 of replays/ and judged/ are of Lands 1 and 7 alone (read by name, on
+  this tree and on main 567ee9a4); the one maker of such a floor in the frame is Land 6. Not played: the
+  tool refuses all 23 on this base (another data set), as at J 155.
+- WHAT MOVES: a ride of Land 6 in which the knight rises while a crack of the Behemoth burns. No such ride
+  is stored. NOT MEASURED: the land's judged rides and the bots' rides of Land 6 (not mine; not ridden).
+
+### PICKS (rule 24)
+
+- "The clock of lingering ground" is read off the mark: `again` with an `every`. In the frame a mark that
+  is live and stays without it is an attack in flight (a Charge's run lane), so "live and stays" alone would
+  keep those. The roles' builder keeps "live and `once` false" in his roles (his line of 2:28 PM); told to
+  him 2:29 PM. UNDO: a word of the signature's own that names its floor, asked by the frame.
+- The head stands over the head for the seventh (dc332f41), not over my sweeps 3 to 6. UNDO: the two
+  commits touch three files and can be laid over another head.
+- The crack's hot time and the safety window are the same length in the data, so a crack that lay at the
+  rise is out before the window is. A Graze after the window from a crack laid before it is therefore not
+  reachable and not held.
+
+### FILES OF ANOTHER HAND
+
+None changed. Read: src/sim/rider/index.ts (the rise).
+
+## J 155: NO MOVER BY THE MEASURES OF ITS TWO SIDES. THE ONE HEAD FOR THE SEVENTH (THE LEAD'S bb80 (1)): FORM B OF O2683 JOINED OVER SWEEP2; AND MY RED OF field-option.test.ts CURED, TESTS ALONE (bb80 (4))
+
+WRITTEN 2:25 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-seventh: this record's
+commit over afb69421a5471af36123489924c07b01220da6c9 (the join) over 4955573a (agent/boss_builder-sweep2,
+J 145 to J 149) and e34ef0fd (form B of O2683 and the 17 Bridge places, J 127 and J 136). No main under it.
+Never rebased, never forced.
+
+### THE ASK (the lead's bb80, 2:14 PM)
+
+(1) "ONE head for the seventh: e34ef0fd laid over the head of agent/boss_builder-sweep2, no main under it,
+pushed and read back, named to me with your counts." (4) "tests/sim/boss/field-option.test.ts l.217 is red
+at the view of 0.67 on mains src ... whether the test or the game is wrong there; if the test, turn it on
+your one head."
+
+### THE JOIN (afb69421)
+
+- The two sides part at the roles' builder's c0dbd217: form B is 9 commits over it. A merge on my seat.
+- Git joined src/sim/boss/index.ts and tests/tools/skips.list.ts by itself. One clash, this report: both
+  sides added records at the same place; both are kept whole, sweep2's on top, J 136 and J 127 under them.
+- MEASURED on the join: tsc ENDED 0; skips PASS; 359 files (the 352 of my wider list that stand here and
+  every runner file of tests/sim/boss, 31 of them): 358 passed, 1 skipped; 6,203 tests passed, 31 skipped,
+  6 todo; no red.
+- THE STORED RIDES: `node tools/replay.mjs replays/*.json judged/*.json` refuses all 23 on this base (made
+  on another data set), so the join itself is not played against them here. Each side was named NO MOVER by
+  its own measure (J 127, J 136, J 146, J 149). NOT DONE: no play of the join over a main; that is the scratch
+  join the lead asks once the sixth is main.
+
+### THE RED OF field-option.test.ts (the file is mine: J 98, row O2097)
+
+- THE TEST WAS WRONG, the game is right. It read "the window holds its walls" at the fixture's making. The
+  window is the solids near the view (solidsWindow), so that held only by the size of the view.
+- MEASURED on the first walled level of the data (LA1.3; the walls 18 L from the middle, where the knight and
+  the view start): at the rows of field_zoom_start_choices 0.75, 0.83 and 1 the window holds 8 walls; at 0.67
+  it holds none. This base's field_zoom_start is 0.75 (green here); main's is 0.67 (red there).
+- THE RED SHOWN: a probe holding the old claim at every row fails at 0.67 (not kept; /tmp/q18).
+- THE CURE, tests alone: the test lays the view's edge on a wall of the bounds, as wide as each row of the
+  choices makes it, and the fixture's field step writes the window there; a wall is in it at every row. The
+  rows are read by name (fieldZoomChoices). The file: 21 passed, as before. tsc ENDED 0; skips PASS.
+
+### PICKS (rule 24)
+
+- The view is widened in the test by the row over the view's own zoom (w, h and zoom together), the
+  fixture having no door for a start row. UNDO: give bossFixture a start row and make one fixture a row.
+- The cure is on this head, the one for the seventh, as the lead's words "your one head" are read by me.
+  UNDO: the one commit is tests/sim/boss/field-option.test.ts alone and can be laid on another head.
+
+### FILES OF ANOTHER HAND
+
+None. (tests/tools/skips.list.ts is joined by git from my own two sides.)
+
+## J 149: NO MOVER BY THE MEASURE. ROW O3140'S SECOND DOOR: A STUN THAT WAITED OUT THE FIRST RUN OF A TWIN CHARGE CLEARS THE MARKS NOT YET LIVE TOO
+
+WRITTEN 9:03 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep2, two commits over
+83069954 (J 148): the failing test (2b71e75b), then the cure with this record. Never rebased, never forced.
+
+### THE FIND, MINE, ON READING nextPhase FOR THE NEXT LOT
+
+A stun has TWO doors in src/sim/boss/index.ts. `stuns` is one (J 146). The other is in nextPhase, 'strike':
+a stun that waited out the first run of a Twin Charge begins on the tick after that run's last, and the
+second run is not told. That door asked the signature itself (`stunOf`, which answers once) and opened the
+Breaker with no clearing of marks. J 146 cured the first door alone. The lead's ruling of 7:54 AM (the plan's
+l.161 names no tell; the plan stands) holds for the stun, not for a door, so the second is cured the same way.
+
+### THE FAILING TEST FIRST
+
+tests/sim/boss/signs-lot5.test.ts, one test more in the block of O3140, on the file's double: the stronger
+Breaker's Twin Charge, its first run stopping short of the wall (the scene of charge-short-lane.test.ts); a
+stun armed in the run waits; on the tick after the run's last the Breaker stands open, the second run is not
+told, a told mark of its own is spent, a mark already striking finishes, a mark of another owner stands.
+MEASURED before the cure: 1 red ("the told mark of its own: expected 'tell' to be 'spent'"), 15 green. After: 16.
+
+### THE CURE
+
+The one clearing loop is now a function, `clearTold(state, boss)`, called at both doors. No other line.
+
+### THE MEASURE: NOTHING OF TODAY MOVES
+
+- A count line at the second door, taken out after (the source proved the same as the cure by `cmp`). Ridden
+  with it: the 106 files of tests/sim/boss that name Land 8, the Titan, a stronger form, a Breaker's fights or
+  the double: 105 passed, 1 skipped; 2,488 tests passed, 35 skipped, 2 todo; 517 s.
+- The door was taken TWICE: once by the new test (a told mark stood, by the test's hand) and once by Land 8's
+  own test of it (tests/sim/boss/breaker-la8.test.ts, "in the first run of a Twin Charge"): no told mark stood.
+- Why: at that tick the run's own lane is spent on the lines above and the kit lays no other mark of the
+  Breaker's; the second lane is not told.
+- The stored rides: Lands 1 and 7 alone, as in J 146; `stunned` is Land 8's alone.
+- tsc clean; `node tools/skips.mjs --check` PASS.
+- NOT RIDDEN: the whole `npm test`; the rest of tests/sim/boss (ridden whole for J 146, before this change).
+
+### PICK (rule 24) AND UNDO
+
+The second door clears as the first does, the Breaker's own marks alone. UNDO: take the one call of
+`clearTold` out of nextPhase; the new test goes red.
+
+### FILES OF ANOTHER HAND
+
+None changed.
+
+## J 148: NO MOVER, A COMMENT ALONE. THE HEAD OF breaker-la8-gaps.test.ts SAYS HOW THE WIDTH IS READ TODAY (ROW O2480)
+
+WRITTEN 8:48 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep2, one commit over
+6057130d (J 147). Five comment lines of one test file of mine, and this record. No line that runs is changed.
+
+The file's head said the signature reads the width off the card's cell "Overrides" and that the data holds
+the width in no view. That was true until row O2480: since 35ef224d (in main 567ee9a4, read by
+`git merge-base --is-ancestor`) the signature asks the data by its two names. The head now says so. The test
+itself still reads the width off the cell "Mark": two cells of the plan that say one number, read apart.
+MEASURED: the file run after the change, the same count green as before (17).
+UNDO: revert this commit.
+
+## J 147: NO MOVER, TESTS ALONE. NINE LINES OF breaker-la7.test.ts HELD A LENGTH TO HALF A LENGTH UNIT; NOW TO `NEAR` (THE KEEPER'S ROW O2712)
+
+WRITTEN 8:47 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep2, one commit over
+1b8605f7 (J 146, agent/boss_builder-stun-marks, itself over sweep1 024731e7). One test file of mine and this
+record; no source line. Never rebased, never forced. By the lead's bb57 (the next open row of my own).
+
+THE FAULT (the Land 8 builder's find, Dec 10): nine lines of tests/sim/boss/breaker-la7.test.ts said
+`toBeCloseTo(want, NEAR)`. The second word of `toBeCloseTo` is a count of digits; NEAR is a length. Read as a
+count it let two lengths about half an L apart pass.
+
+THE MEND: a helper `near(got, want)` in the file, the same as in tests/sim/boss/breaker-la8.test.ts: the two
+are no farther apart than NEAR. The nine lines call it. No other line is changed.
+
+MEASURED, each of the nine lines alone, its length put a quarter of an L off:
+- the old line: the file passes, 40 of 40, nine times of nine. The fault is shown.
+- the mended line: 1 red of 40, nine times of nine.
+- the mended file as it is: 40 passed. tsc clean; `node tools/skips.mjs --check` PASS.
+The test file was put back after the measure and proved the same by `cmp`.
+
+READ, no fault: no other file under tests/sim/boss hands a length to `toBeCloseTo` (the other second words
+are counts of digits by their names and values).
+
+### THE OTHER FOUR NOT HELD OF LOT 5 (J 143; the lead's bb73: mine by rule 24)
+
+MY PICK: they stand as they are, not held and not changed. Each is a line that nothing reads today: what
+`stuns` gives back; the lee after a stun in a tell; `recovers` asked with no attack (a guard); `from` in a
+signature's beat. A test of one would hold a value no rule and no reader uses. UNDO: none is needed; if a
+reader of one comes, its test comes with it.
+
+### THE UNDO
+
+Revert this commit: the nine lines are loose again.
+
+### FILES OF ANOTHER HAND
+
+None changed.
+
+## J 146: NO MOVER BY THE MEASURE. A STUN CLEARS THE BREAKER'S MARKS NOT YET LIVE IN ANY PLACE OF ITS LOOP (THE KEEPER'S ROW O3140, THE LEAD'S bb73 (3))
+
+WRITTEN 8:39 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-stun-marks, two commits
+over 024731e7 (agent/boss_builder-sweep1, J 145): the failing test (032ba8fc), then the cure with this record.
+Never rebased, never forced.
+
+### THE RULING
+
+The lead, bb73, 7:54 AM: game-plan/ENEMIES-bosses.md l.161 says that if the boss is stunned its marks not yet
+live are cleared and marks already striking finish. It names no tell. The code cleared them in a tell alone,
+narrower than the plan, and the plan stands.
+
+### THE FAILING TEST FIRST
+
+tests/sim/boss/signs-lot5.test.ts, a last describe block, on the file's double of the roles: a told mark of the
+Breaker's own is laid outside a tell and the Breaker is stunned. Three places: in a rest, in a recovery that
+is not open, in an opening the rider earned. In each: the told mark is spent, a mark already striking
+finishes, a mark of another owner stands; and with no stun the told mark stands (a control for each place).
+MEASURED before the cure: 3 red ("expected 'tell' to be 'spent'"), 12 green. After: 15 green.
+
+### THE CURE
+
+src/sim/boss/index.ts, `stuns`: the loop that spends the Breaker's own marks in phase 'tell' is moved out of
+the tell's branch to the place right after the stun is known. It now runs in every place where a stun is
+taken (a tell, a rest, a recovery, any opening). Nothing else is changed: `own.hazard` and `own.lee` are still
+cleared in a tell alone; a stun is still not taken in an entry, a strike or a signature. The doc comment says so.
+
+### THE MEASURE: NOTHING OF TODAY MOVES
+
+- A count line was put in `stuns` for the measure and taken out after (the source was proved the same as the
+  cure by `cmp`). The whole of tests/sim/boss rode with it: 385 files passed, 5 skipped (the `.measure` files);
+  6,757 tests passed, 139 skipped, 7 todo; 1,040 s.
+- 188 stuns were taken in that ride. 135 in a tell (marks spent, as before). 53 outside a tell: in 50 no told
+  mark of the boss stood; the 3 with one are the three scenes of the new test on the double. Of the 179 stuns
+  of Land 8 (levels 3, 6, 8, 9, 10) NOT ONE met a told mark outside a tell.
+- Why: `stunned` is given by one signature alone, Land 8's (src/sim/boss/breaker-la8.ts), and the Breaker's
+  kit lays no told mark outside its tell.
+- tests/lands/la8 (11 files): no stun taken at all; 120 passed, 2 red. THE 2 ARE NOT THIS CURE'S: the two
+  EXPECTED FAIL D8 rows of tests/lands/la8/called-marks-ride.test.ts say "Expect test to fail", and say the
+  same with the cure taken out (measured). They are the known ones (J 122 cured D8; the rows are the Land 8
+  builder's to turn, row O2695).
+- THE STORED RIDES: replays/ and judged/ hold rides of Lands 1 and 7 alone; no ride of Land 8 is stored, so
+  none can meet a stun. tests/sim/integration/stored-rides.test.ts: 1 passed, 1 skipped, as before.
+- tsc clean; `node tools/skips.mjs --check` PASS (171 rows).
+- NOT RIDDEN: the whole `npm test` (the rule); the folders of other hands beyond tests/lands/la8.
+
+So it is NO MOVER today. It WOULD move a ride the day a card gives a Land 8 Breaker a mark told outside a
+tell, and that is the ruling's purpose.
+
+### PICKS (rule 24, mine; each with its undo)
+
+1. The Breaker's OWN marks alone are spent (owner 'boss', its own id), as the tell's branch did. A helper's
+   mark or another boss's stands. Undo: drop the owner test in the one loop.
+2. Under an opening the told mark is spent too (the plan names no place). The opening itself ends as before.
+   Undo: move the loop under `if (!fight.open)`.
+3. No stun is taken in an entry, a strike or a signature (unchanged); so no mark is cleared there. Not asked.
+
+### THE UNDO
+
+Revert this commit: the loop returns to the tell's branch and the three scenes of the test go red.
+
+### FILES OF ANOTHER HAND
+
+None changed.
+
+## J 145: NO MOVER, TESTS ALONE. THE CURE OF MY OWN RED: wayout-real-reader.test.ts (THE LEAD'S bb72 AND bb73)
+
+WRITTEN 8:11 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep1, this commit over
+c3f0077f (J 143). One test file changed, one stored bed added, this record; no source line. Never rebased,
+never forced. (J 144 is on agent/boss_builder-o3090, not here.)
+
+### THE FAULT, MINE
+
+tests/sim/boss/wayout-real-reader.test.ts stood red, both clauses, on every head of mine since the mover of
+row O2935 (85222ae1: the four entry marks of a Call to Arms are turned together clear of the Warlord and his
+standard's foot). Green at a672ab73d7. The file was on no list I ran with that mover. Named to the lead 7:02 AM.
+THE CAUSE: O2935 moved where a Warlord's guards enter; both clauses were rides that had met a lock by the
+seed, and the rides moved. It changed no rule of the reader or of the Reave.
+
+### THE CURE
+
+- THE MUSTER CLAUSE stays a ride (bb73 c). Its seed is a new one, 18 on from the bed's first, taken because
+  a scan shows it turns (of 30 seeds, the stronger Warlord's lock turns at 4, 18 and 23 on, a Muster Line
+  each); a comment in the file says so. The step is found by the test; no clause is moved.
+- THE REAVE CLAUSE is moved to A BED THAT SETS THE STATE UP, and its name says so (the lead's ruling bb73,
+  7:54 AM). MEASURED before the ruling: the Reave's turn was met in 1 ride of 75 before O2935 (the seed 20
+  on, tick 3,168) and in none of 75 after; a line in the file says so (bb73 d).
+  THE BED: tests/sim/boss/wayout-real-reader.reave-bed.json, written by a probe at a672ab73d7: the WHOLE
+  state of that old ride's real fight after 3,167 steps, one step before its lock, and the inputs its rider
+  gave on that step (18,000 characters; 7 bodies, no mark). No value is typed by hand.
+  THE TEST lays that one state on the real fight and on its twin and sets nothing else. Then ONE step of the
+  real loop by each. It holds: the bed's fight is the first plain Warlord of the data; as laid the two are
+  the same, the Warlord in no tell and no mark of his on the field; after the step the twin tells the Reave
+  with a way found, the real fight finds no way and tells its plain attack, and a living guard stands in the
+  warning of a blow the reader alone says. No outcome is set by hand.
+  MY PICK IN IT (rule 24), to undo: the bed lays the whole state, not places alone ("who stands where, what
+  is told"): a state set by parts would be mine to get right by hand, and the whole is the real fight's own.
+  THE COST, said plainly: a later change of the state's shape may leave this stored state behind; the test
+  then goes red at the lay or the step, and the bed is taken anew or the clause goes back to a ride.
+
+### MEASURED
+
+- The file: 2 passed (5 s). tsc 0. The skips list PASS.
+- The old state laid on today's code and stepped once: the real fight 'call' in its tell, no way; the twin
+  'reave' in its tell, a way found. The same as the old ride gave on tick 3,168.
+- TWO CHANGES laid in the source, one at a time, put back after each: the boss reads no blow to come (both
+  clauses red); the Reave is told whatever the check answers (the bed's clause red, the Muster's green).
+
+### NOT RUN
+
+The whole list. The stored rides.
+
+### TO UNDO
+
+Take c3f0077f's file again and remove the bed's file: both clauses are then red as they were.
+
+## J 143: NO MOVER, TESTS ALONE. A SWEEP OF MY OWN RULES, LOT 5: WHAT THE FRAME DOES WITH A SIGNATURE'S ANSWERS
+
+WRITTEN 7:45 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep1, one commit
+over J 141's 20a88b57 (the new test file and this record). Never rebased, never forced. By the lead's bb57.
+(J 142 is the record of O3090, on its own head agent/boss_builder-o3090; it is not in this line.)
+
+THE LOT: src/sim/boss/index.ts: signOf, earns, owes, stunOf, stuns, openBy, nowOf, recovers, signBeat. 66
+changes laid, one rule line at a time in the working copy, the file put back after each. No source line is
+changed in this head.
+
+MEASURED: 51 of 66 were red under 17 files of these rules (the Breaker's and its signatures' fixture tests,
+open-ids, open-stretch, rest: 325 passed on the clean tree). 15 stood green there.
+
+TEN OF THE 15 are each MEASURED RED under the new file tests/sim/boss/signs-lot5.test.ts (9 tests, green on
+the clean tree):
+
+- earns: it does not turn to the rider; it turns its back. "Always facing him", a rest and a shut recovery.
+- earns: it opens and says it did not. The Breaker walked on the tick it opened.
+- stuns: an entry is stunned. The entry is not asked; the stun that waited is taken as the entry ends.
+- stuns: a second stun ends at its own end. "The later of the two ends; the times are not added."
+- stuns: the live marks are spent too. "Marks already striking finish."
+- stuns: marks of any owner are spent. The Breaker's own alone.
+- nowOf: the longer tell is told after it rose. Plain tells after a Rise again, in the same loop.
+- recovers: a shorter recovery is taken. "An answer no longer than the recovery already is changes nothing."
+- recovers: the open end moves though shut. The contract: "the tick the opening ends".
+
+SAID PLAINLY: the file plays a DOUBLE. The first signature of the Breaker's list has its seams taken out and
+three of the test's own put in (`earned`, `stunned`, `recovering`), each answering when a test arms it. The
+frame and the kit are the real ones; that land's signature is not played, so the file holds no rule of a
+land's card. Every scene is laid by the test's hand on the boss's fixture; the two marks of the stun's test
+are copies the test makes. The tests hold the frame's readings, not a ride.
+
+FIVE STAND GREEN STILL, NOT HELD by a test, named as no fault today:
+
+- stuns, laid over an opening, says it was not stunned: no caller reads what `stuns` gives.
+- stuns, the lee is kept after a stun in a tell: the frame's lee is read on the line after it is written
+  anew and nowhere else.
+- stuns, marks are spent out of a tell too: no land both stuns its Breaker and lays a mark of its own
+  outside a tell (land 8 alone stuns; its drums are solids). SAID TO THE LEAD: the ruling's words are "it
+  clears the marks not yet live on that tick"; the code clears them in a tell alone. No scene of the game
+  parts the two today; a land that stuns and lays told marks of its own would.
+- recovers, asked with no attack: a recovery always has an attack; the line is a guard.
+- signBeat, the `from` is not set: no line reads `from` in a signature's beat.
+
+A FAULT FOUND ON THE WAY, MINE, NOT CURED IN THIS HEAD: tests/sim/boss/wayout-real-reader.test.ts is RED on
+this line, 2 failed of 2, since my own mover 85222ae1 (O2935, cure 1; J 134). MEASURED, the file run alone:
+green at a672ab73 (the commit under O2935's first), red at 85222ae1, a70dcbfa, 31c421ea and 20a88b57. The
+file rides the real loop on one seed a clause; O2935 moved where a Warlord's guards enter and both rides
+moved. The reader is not out: of 30 seeds on 20a88b57 the stronger Warlord's lock is turned at 3 (a Muster
+Line each); the plain Warlord's at 0 of 75, and at 1 of 75 at a672ab73 (the old test's own seed), so the
+Reave's case was as rare before. J 134's list of 36 files did not hold this file: my fault. The cure is the
+next commit of this line; the Reave clause waits on the lead's word (bb72), and no clause is dropped.
+
+ALSO RUN, green: the 17 files with the new file and freeze (19 files, 342 passed); tsc clean; the skips list
+checks. NOT RUN: the whole list; the real-loop files of the Breaker's signatures. No file of another hand is
+touched.
+
+## J 141: NO MOVER, TESTS ALONE. A SWEEP OF MY OWN RULES, LOT 4: THE FREEZE, THE WALK, THE WAY ROUND A SOLID
+
+WRITTEN 4:41 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep1, one commit
+over J 140's 2836df0b (the tests and this record). Never rebased, never forced. By the lead's bb57 and bb69.
+
+THE LOT: src/sim/boss/index.ts: frozen, holdClocks, paceOf, walk, wayRound, holdInRing. 51 changes laid, one
+rule line at a time in the working copy, the file put back after each. No source line is changed in this head.
+(My mail of 4:18 AM said 43 laid: a miscount of mine; 51 is the count of the sweep's own list.)
+
+MEASURED: 35 of 51 were red under 18 files of these rules. The 16 that stood green there stood green under
+a wider list too (41 files: 745 passed, 62 skipped, 2 todo, each of the 16).
+
+SEVEN OF THE 16 are each MEASURED RED under the new file tests/sim/boss/walk-lot4.test.ts (12 tests, green
+on the clean tree; each change turns 2 of the 12 red, the giant's and the Breaker's):
+
+- frozen: the entry is held by a Freeze. The PICK of frozen: the entry keeps its time.
+- holdClocks: an opening's end moves though the boss is shut. The contract: "the tick the opening ends".
+- wayRound: the feelers are not cut to the walk left. A solid behind the knight turned the boss aside.
+- wayRound: the farthest hit is taken. "The solid felt first."
+- wayRound: with the solid's middle on the way, the other side. "The side the boss entered by."
+- walk: it turns at the wall again and again. "Once for that solid": 12 turns for 1.
+- walk: it is not put back out of a solid. Its body lay 0.045 L inside the solid in the corner.
+
+SAID PLAINLY: every scene is laid by the test's hand on the boss's fixture, in a rest the test holds open so
+the walk alone is seen. The corner's solid is the test's own, longer than the ring is wide; the lock leaves
+none such across a ring in play. The tests hold the readings, not a ride.
+
+NINE STAND GREEN STILL, NOT HELD by a test, named as no fault today:
+
+- holdClocks, `from` not moved: no line reads `from` in a held phase, and every strike writes it anew.
+- paceOf, a giant of no name: kindOf names a fight a giant only where its name is built, so none is.
+- wayRound, a stop in the solid counted open: the sweep that follows meets the same solid, but for a shell
+  of the arithmetic's own width.
+- wayRound, three resets of the turned mark (the turn dropped; nothing felt; a new solid): each is covered
+  by the other two. Any one may go; not all three.
+- wayRound, no feeler rays, and the rays leaving the middle: the body's own sweep (the PICK) feels all a ray
+  of the rim feels, but for the same shell. The two rays of BALANCE-feel.md l.331 are built and add nothing.
+- wayRound, the tie where the solid's edge is square to the way: a tie of exact numbers; no scene of mine
+  lands on it.
+
+SEEN ON THE WAY, no fault in play: with a made solid from wall to wall and the boss on the open side, the
+kept turn is dropped where the wall pulls the body beyond the feelers' length, and the boss walks from wall
+to wall for as long as the rest is held (13 turns in the test's time). No solid of a locked ring lies so.
+
+THE ROW O3090 (the keeper's number, 4:31 AM MT; the lead's ruling bb69): the way-out check tries straight
+rides alone; a gap, owner me, A MOVER, after this lot, a failing test first on the roles' builder's scenes.
+
+ALSO RUN, green: steer, kept-turn, freeze, solids, engine-math, no-clock with the new file (7 files, 65
+passed); tsc clean; the skips list checks. NOT RUN: the whole list. No file of another hand is touched.
+
+## J 140: NO MOVER, TESTS ALONE. A SWEEP OF MY OWN RULES, LOT 3: THE CLEARING, THE ENTRY, THE FIGHT'S FIRST TICK
+
+WRITTEN 3:46 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep1, one commit
+over J 139's 373b9c1b (the tests and this record). Never rebased, never forced. By the lead's bb57.
+
+THE LOT: src/sim/boss/index.ts: onScreen, clearField, entryPlace, glideRing, toward, startFight, setOpen,
+shuts, shutSaid. 55 changes laid, one rule line at a time in the working copy, the file put back after each.
+No source line is changed in this head.
+
+MEASURED: 39 of 55 were red under 22 files of these rules. Of the 16 that stood green there, 2 were red
+under a wider list (the body facing out of the ring: tests/sim/boss/giant-flanker.test.ts; a close that
+waited not taken back: breaker-la5 and breaker-la8). 14 stood green under both.
+
+TEN OF THE 14 are each MEASURED RED under the new file tests/sim/boss/fight-start-lot3.test.ts (7 tests,
+green on the clean tree):
+
+- clearField: a body whose owner is the boss is cleared; a mark whose owner is the boss is spent (2 changes,
+  1 test). SAID PLAINLY: no body or mark of a boss stands at a clearing today; the test lays one by hand. It
+  holds the reading, not a ride.
+- onScreen: up and down, the body's radius not counted (1 change, 1 test). The file of the warning held it
+  across alone.
+- entryPlace, the walk round the wall: the other way first; two bodies of wall at a step; a quarter turn
+  alone; with none free, where the field sent it (4 changes, 3 tests). The PICK of entryPlace, as written.
+- startFight: the body carries a coin; its birth tick nothing; its on-screen tick nothing (3 changes, 1 test).
+
+The seventh test holds the body facing into the ring through its whole entry, in its own words (the plan
+names no facing at the entry: the build's own, held as it stands).
+
+FOUR STAND GREEN STILL, NOT HELD by a test, named as no fault today:
+
+- startFight: the role's `entry` of the first tick not asked. One role has an `entry` (the Skylord), and no
+  moment of its lies on the first entry key. It wakes the day one does. The roles' builder's ground.
+- setOpen: a close keeps the `until` handed in. Every close of this file hands in the tick.
+- shuts: a close waits though the fight was shut. Every caller that does not ask first ends a phase that
+  stands open.
+- shuts: `openUntil` left as it was. Every phase that shuts ends on its own `until`, which is `openUntil`.
+
+ALSO RUN, green: warning, clear-marks, solids, engine-math, no-clock with the new file (6 files, 58 passed);
+tsc clean; the skips list checks. NOT RUN: the whole list. No file of another hand is touched.
+
+## J 139: NO MOVER, TESTS ALONE. A SWEEP OF MY OWN RULES, LOT 2: WHERE A RING LOCKS
+
+WRITTEN 3:03 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep1, one commit
+of tests over 7e284089 and this record. Never rebased, never forced. J 138 lies on agent/boss_builder-o2979,
+not on this head. By the lead's bb57 (Dec 10, 10:08 PM MT) and bb67 (Dec 11, 2:53 AM MT).
+
+THE LOT: src/sim/boss/index.ts, the lock of a ring (pocketProps, ringSpot, shutGates, wallRoom, lockSpot,
+ringGates). One rule line changed at a time in the working copy, the file put back after each. No source
+line is changed in this head.
+
+FOUR CHANGES STOOD GREEN under the files of the lock. Each is MEASURED RED under the new file
+tests/sim/boss/ringspot-lot2.test.ts (8 tests, green on the clean tree):
+
+- wallRoom, `if (lo <= hi)` made always true: 4 of 8 red (the two made maps narrower than a ring with its
+  band, across and up, for the standard ring and the Runner's).
+- wallRoom, the middle `(least + most) / 2` made `least`: 4 of 8 red (the same four).
+- shutGates, the open road keeps the map's walls (`bounds: null` taken out): 1 of 8 red.
+- lockSpot, the props asked as far as the keep-inside alone (`min(keep, bodyR)` made `keep`): 2 of 8 red
+  (the Walled Courtyard and the Bridge of the data).
+
+SAID PLAINLY: the shutGates test holds the reading, not a ride. The lock hands the same walls to the ring's
+ground and to the gates' footing, and the ground keeps a ring its band inside every wall, so on the plan's
+two walled maps no gate of a locked ring lies beyond a wall. The test hands the wall to the footing alone.
+The two wallRoom tests stand on maps of the test's own: the plan has no map narrower than a ring.
+
+TWO MORE CHANGES STAND GREEN STILL, and I name them as no fault today, NOT HELD by a test:
+
+- ringSpot, of two spots equal in gates shut and in distance the later wins (`d >= nearest` made
+  `d > nearest`): a tie of equals; no test tells the two apart.
+- ringSpot, the slack edges left out: ringGates picks a slack of nothing today, so the line adds no edge.
+  It wakes the day the pick changes.
+
+ALSO RUN, green: tests/sim/boss/ringspot.test.ts, ringspot-walls.test.ts, tests/engine-math.test.ts,
+tests/no-clock.test.ts (5 files, 49 passed, 1 skipped that was there before); tsc clean; the skips list checks.
+NOT RUN: the whole list. No file of another hand is touched.
+
+## J 135: O2935'S CHILD: THE WARLORD'S OWN MARKS WHERE NO CALL HAS LAID THEM. NO MOVER OVER J 134 (THE HEAD STAYS A MOVER BY J 134)
+
+WRITTEN 10:22 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sixth, three
+commits over J 134's eb66d850 (the red of tests alone, the cure, this record). Never rebased, never forced. By
+the boss roles' builder's word of 10:09 PM on J 134's 85222ae1 (YES; he laid its diff over his aacaf236 and
+rode 46 files, 788 passed, STATED by him), with three things of his file left to me under the same lending.
+
+- (1) THE SEAM `helpers` of src/sim/boss/warlord.ts (A FILE OF ANOTHER HAND, lent). Where a beat of a land's
+  signature calls helpers at the role's own marks and no Call to Arms has laid them, the marks were laid
+  with no place to keep clear of. RED FIRST: clause 4 of tests/sim/boss/call-marks-clear.test.ts, a
+  signature of the test's own, both forms, to both sides: 4 failed of 4 over eb66d850, a helper asked for
+  0.77 L from his feet. THE CURE: the seam names his feet, and his standard's foot where it stands planted.
+  MY PICK inside his word ("the same two kept places"): a standard not planted yet is not named, since it
+  stands nowhere; before the first call the bag's `banner` is his own place anyway. To undo: name both.
+  NO MOVER: no land's signature of today calls helpers at the role's own marks (every `helpers` of
+  warlord-la1.ts to warlord-la8.ts is null, READ), so no ride reaches the line.
+- (2) HIS QUESTION: can the least turn bring a mark within the card's length of the rider, a call of three,
+  where another turn would keep four? NO, AND NOTHING IS BUILT FOR IT. The old laying sets the two nearest
+  marks half a share from the rider's bearing, the farthest they can stand. A turn of any size, to either
+  side, brings the nearest mark that much of a bearing nearer him, and how far a point of the wall is from
+  him grows with its bearing off his. So of all turns that clear the kept places the least leaves the
+  marks farthest from the rider: where it leaves one too near, every other does. Reasoned, not ridden; my
+  test rides no standard planted apart from his feet. It stands in the comment of `entryMarks`.
+- (3) THE COMMENT of `startCall` names O2935 in one clause.
+
+RUNS (niced, one at a time): tests/sim/boss/call-marks-clear.test.ts 14 of 14. Every warlord*, roles-* and
+beat* file of tests/sim/boss with it, 10:13 to 10:22 PM, 525 s: 56 files, 1034 passed, 8 skipped, 1 todo,
+0 failed. tsc --noEmit: 0.
+
+FILES OF ANOTHER HAND IN THIS HEAD: src/sim/boss/warlord.ts (the boss roles' builder's; the seam `helpers`
+and two comments, by his word of 10:09 PM). No test of another hand is changed.
+
+A SMALL THING SET RIGHT: J 134 says the roles builder's list held `roles-ring-elsewhere` and that it is no
+file of this head. He rode it on his own head; it is still no file of this one.
+
+## J 134: A MOVER. O2935: NO ENTRY MARK OF THE CALL TO ARMS UNDER THE WARLORD OR HIS STANDARD'S FOOT, AND NO GUARD BORN INSIDE HIM
+
+WRITTEN 9:55 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sixth, five commits
+over J 133's a672ab73 (red fca45a1f, cure 85222ae1, red af15a8b9, cure a70dcbfa, this record). For the SIXTH
+round. Never rebased, never forced. By the lead's bb52, bb53 (8:58 PM: "a fault, not the card. YES to your
+pick as a working pick with its undo") and bb55 (9:21 PM). The row: O2935 (the keeper).
+
+THE FAULT, MEASURED BEFORE THE CURE (the first plain Warchief, LA1.6 fight 2, and the first stronger, LA1.9
+fight 2; 8 starting numbers each, 72 calls): the role laid its four marks evenly round the wall from the
+rider's bearing alone. In 13 calls a mark lay nearer the Warchief's feet than the card's 2 L, under him and
+his planted standard, and in 5 of the 16 rides a guard was born inside his body (6 guards).
+
+TWO CAUSES, TWO CURES.
+- CURE 1, in src/sim/boss/warlord.ts, A FILE OF ANOTHER HAND, lent by the boss roles builder (8:59 PM:
+  `entryMarks` "and its one call in startCall, nothing else of the file"). `entryMarks` takes the places to
+  keep clear (`keep`, his feet and the standard's foot, passed by `startCall`); the four marks stay even
+  and are turned together round the wall by the least turn that clears each kept place by `kit.call.clearL`;
+  of two turns as small, the side the bearing grows to; a mark nearer the rider than that length is left out
+  as before. With no turn that clears, no turn is made and the mark is left out. HIS TERMS HELD: every mark
+  at least `clearL` from the rider; a mark off a place a guard can stand is left out; the land's own marks
+  (seams.marksOf) are not turned; the PICK line with l.490 stands in the comment. THE UNDO: `keep` is not
+  passed (its default is none) and the old laying stands.
+  NOT TOUCHED, his to say: the second caller of `entryMarks` in the seam `helpers` (it lays the marks where
+  no call has laid them yet, with no kept place: the old laying); the doc comment of `startCall`.
+- CURE 2, in my own src/sim/boss/index.ts, found by the measure of cure 1 (named to the lead 9:28 PM): where
+  the knight is within the helpers' clearance of a mark when the tell ends, `entryOf` moves that guard to a
+  point of the wall at the clearance from him, and of the two such points it took the nearer to the mark
+  though it lay in the Warchief. A WORKING PICK OF MINE (Rule 24; l.108 names no rule for a point the boss
+  stands on): a point at which the helper's body would overlap the boss's is not taken; the other is; with
+  neither free the helper is not called. A helper that stays on its mark is not asked. THE UNDO: `off` of
+  `entryOf` is not read (the comment says so). It holds for every boss whose helpers the frame places
+  (`helperOn`: the roles' `frame.helper` and the giants' call).
+
+THE LEAD'S QUESTION (bb53: "whether the turn also ends the guard born inside his body in all 16 rides"): THE
+TURN ALONE DID NOT. After cure 1: no mark near him in any call, no call short of four marks, and 2 guards
+born inside him in 2 of the 16 rides (LA1.6 fight 2 at 20261205; LA1.9 fight 2 at 20261204). After both
+cures, MEASURED 9:43 to 9:46 PM on the same 16 rides: 93 calls, 0 with a mark nearer him or the foot than
+the length, 0 with fewer than four marks, 183 guards born, 0 inside his body.
+
+THE TEST, mine, new: tests/sim/boss/call-marks-clear.test.ts, 10 clauses. Red first twice: 6 of 8 red over
+a672ab73 (fca45a1f); then, the ride's clause widened to two starting numbers of each form, 2 of 10 red over
+cure 1 (af15a8b9). 10 of 10 over this head. No number of the game is typed in it.
+
+RUNS ON THIS HEAD (niced, one at a time).
+- 36 files, 9:44 to 9:53 PM, 537 s: the roles builder's 16 (warlord-entry-marks, -marks-free, -marks-where,
+  -muster-figures, -guard-at, -place, warlord.test.ts, -la2 to -la7, -la2-lane-box, -la4-marks-free,
+  -la7-ride), my own of the helpers' entry (giant-call-seam, giant-marks-free, giant.test.ts,
+  bombardier-calls, holed-helpers, beat-helpers-marks, entry-call, warlord-guards-keep, -turns, -way-out,
+  warlord-muster-mark, -muster-row, warlord-stored-rides, land-rule-stored) this record's own test, and five of other hands that
+  read the entry (tests/lands/la8/helper-files-ride, tests/lands/la8/called-marks-ride,
+  tests/lands/la7/giant-rings, tests/sim/enemies/formation.giant-call, tests/sim/enemies/told-blows):
+  651 passed, 3 skipped, 1 todo, 2 FAILED. THE 2 ARE NOT THIS CURE'S: the two EXPECTED FAIL D8 rows of
+  tests/lands/la8/called-marks-ride.test.ts say "Expect test to fail", and say the same with the two cures
+  taken out (measured 9:54 PM). D8 was cured by J 122; the rows are the Land 8 builder's to turn.
+- `tests/sim/boss/roles-ring-elsewhere` of the roles builder's list is not a file of this head: not run.
+- tsc --noEmit: 0.
+
+THE STORED RIDES: NOT MADE ANEW BY MY HAND, AND NONE COULD BE PLAYED. `node tools/replay.mjs` on this head,
+9:54 PM: all 23 of replays/ and judged/ are REFUSED by name before a step is played, for the data set (made
+on 5193a76820d3; this head and its base hold d04f2961e7e4). So no ride can be shown equal or moved by this
+cure here, and all 23 are owed anew on the round's join whatever this head does. MY PICK, with its undo: I
+record none on this head (a ride made here is made again on the join, and two heads that each record the
+same files do not merge); say so and I record them here.
+- MAY MOVE by cure 1 (a Warlord's fight stands in the level, read from the data): the four judged rides of
+  LA1.8 (fight 0, the plain form) and judged/la1-10-all-seed-20261203-ipad.json (fight 0, the stronger).
+- MAY MOVE by cure 2 alone (a boss whose helpers the frame places, no Warlord): the rides of LA1.1, LA1.5
+  and LA7.5, only where a helper moved off its mark would have been born in the boss. NOT MEASURED.
+
+FILES OF ANOTHER HAND IN THIS HEAD: src/sim/boss/warlord.ts (the boss roles builder's; `entryMarks` and its
+one call in `startCall`, by his yes of 8:59 PM). No test of another hand is changed.
+
+## J 133: TESTS ALONE, NO MOVER. THE FAILING TEST OF O2941: THE MUSTER LINE SHOWS NO ENTRY CHEVRON WHERE ITS MARK BEGINS OFF THE SCREEN
+
+WRITTEN 9:20 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sixth, this commit
+over J 132's e68ac602 (one child of the fifth round's join's child aab567c1). For the SIXTH round. Never
+rebased, never forced. By the lead's bb54 (9:05 PM): "the failing test of it as tests alone with its row from
+the keeper (an expected failure with the row named ...), over your head for the sixth; the cure is the app
+builders". The row: O2941 (the keeper, 9:06 PM). This record stands over J 130 on this head: J 131 lies on
+agent/boss_builder-wayout-seeds (392f0ad1).
+
+THE FAULT (found 9:03 PM while reading the second red of J 132, named to the lead 9:04 PM). The stronger
+Warlord's Muster Line lays each of its two sides with a mark under 'stampede', a box: the side's rectangle
+from the start wall to the far wall (src/sim/boss/warlord.ts). The side is TOLD by another shape (`sidesOf`:
+a capsule wide enough to reach the wall from any aisle; at LA3.8 radius 10.6 L, lying 8.9 L beside the
+mark). src/ui/lane-entry.ts (`cardBox`) takes a mark's box only where it holds the told shape's two ends, so
+it reads the capsule, whose line never comes into the screen: no chevron, against
+game-plan/BALANCE-feel.md l.105. `sidesOf` is the same on main; lane-entry.ts is new with the app's 85c3b0ec.
+
+THE LEAD'S RULING (bb54, a working ruling until the two owners speak): a fault a player would meet, in a
+piece new with the fifth, so it does not hold the fifth: a row for the sixth. Whose: THE READER'S. "The mark
+is what a player sees, so where a line that hurts carries a mark the chevron is read off the mark; the told
+form stays as wide as its rule needs and the roles file does not move."
+
+THE TEST: tests/app/muster-line-chevron.test.ts, new, mine (in the app's folder beside the ride it was found
+in; it uses tests/app/helpers as that ride does; told to the app's builder with the sha). It rides the fights
+of the stronger Warlord in the data's order in the narrowest window to the first in which a boss's lane told
+by another shape than its card's rectangle has that rectangle begun off the screen on a tick of its tell.
+- Clause 1, green: THE CASE STANDS (such a fight is found, a chevron is owed on some tick).
+- Clause 2, `it.fails`, EXPECTED FAIL O2941: on every owed tick the reader gives the chevron's place as the
+  mark's rectangle gives it, and the chevron is laid.
+No number of the game is typed; three limits of the test (the loop's 240,000 ms, 12,000 steps a fight, a
+hair of 1e-9 L).
+
+MEASURED (log /tmp/q18/o2941-red.log): phoneUpright, LA3.8 fight 0, the fifth fight of the stronger Warlord
+in the data's order (4 ridden before it show no such tick), 12,000 ticks of it: the Muster Line alone; a
+chevron owed on 660 ticks of a tell (a lane each), the rectangle begun 0.216 to 0.669 L off the screen;
+read by the reader on 0, laid on 0. The first: tick 1007, hazard 3, the reader gives null, the rectangle
+gives the right side at (5.613, -0.781). The file: 1 passed, 1 expected fail, 17 s. tsc --noEmit 0.
+`node tools/skips.mjs --check` PASS with the new row (171 rows).
+
+ANOTHER HAND'S FILE TOUCHED: tests/tools/skips.list.ts, one row and its ADDED note, by that file's own rule
+(TO ADD A SKIP: add its row in the same hand-in). Owner of the row: boss_builder; lifts: O2941.
+
+TO LIFT: when the app's builder's cure stands, clause 2 fails to fail; turn `it.fails` to `it` and take the
+row out of tests/tools/skips.list.ts in that hand-in.
+
+## J 132: NO MOVER, TESTS ALONE. THE CHEVRON CLAUSES OF A BOSS'S LANE ARE PINNED TO THE BOX (THE REDS OF THE FIFTH ROUND'S JOIN)
+
+WRITTEN 9:14 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-chevron-pin,
+e68ac60283ad1e5f9879abbca97ff2f9ca339154, ONE commit, ONE child of
+aab567c12d10895effef722df300c27f1e3c8214, pushed and read back. It holds two test files and nothing else;
+this record is written here, on the next head, so that commit could be the two files alone.
+
+THE ASK (the landing builder, 8:57 PM): on the join afdbda1a tests/ui/boss-lane-chevron.test.ts was 8 red
+of 16 and tests/app/lane-chevron-ride.test.ts 2 red of 2; "is the chevron a player sees still right for a
+box (then a pin ...)?" THE ANSWER: yes, a pin. TWO FILES OF ANOTHER HAND, the app's builder's: his yes 9:01
+PM ("no clause dropped and no count lowered"); the lords' builder's 9:00 PM (he writes none); the lead's
+bb54 (A).
+
+THE CAUSE. The stand-in capsule of a boss's lane is ended; the lane is told by its card's rectangle, the
+contract's box. The first file lays lanes by src/sim/boss/lane.ts, laneTold: my J 121, ba0d2ca0 (O779,
+O842). The ride finds the Bombardier's Fuse Roll and the Skylord's Swoop, lanes of the roles
+(src/sim/boss/role.ts, laneTold): the roles' builder's 9e1e3621 (O783). A CORRECTION OF MY FIRST LINE to
+the landing builder (8:59 PM, "ba0d2ca0 is the cause"): MEASURED, with ba0d2ca0 alone put back the ride
+stays red; with both put back it is 2 of 2. The clauses asked the told shape for a capsule and read its
+first end.
+
+THE PIN. Every clause on a chevron stands word for word. What asked a capsule asks the box, equal to the
+mark's own rectangle; the place the stand-in's capsule began at is reckoned from the card's lane (half the
+lane's width in from the rectangle's first end; `drawnIn` in the ride), so each clause measures against the
+same place as before. One clause added in the ride (`held`): what tells the lane is its card's rectangle on
+every tick of its tell. No number of the game typed; one limit of the test (1e-9 L). The widths are read
+from the mark: Fuse Roll 1.0 L (game-plan/ENEMIES-bosses.md l.386), Swoop 1.8 L (l.432); the chevron's rule
+is game-plan/BALANCE-feel.md l.105.
+
+NO COUNT LOWERED, MEASURED. The ride as it was, over the join with both stand-ins put back (a probe by
+`git apply` of the two reversed diffs, taken out again by `git apply -R`; logs /tmp/q18/chev-orig.log,
+chev-green2.log), and the new ride on the join print the same two lines, number for number: phoneUpright
+LA1.7 fight 2 after 19 fights, 8 lanes of Fuse Roll, 60 of 60 ticks of each tell with a chevron and with
+the drawn-in place on the screen, the strike 0.004 to 0.929 along the line, set out 0.027 against 0.473 L;
+LA2.4 fight 1 after 37 fights, 11 lanes of Swoop, 792 ticks with a chevron, 1 lane dividing the readings on
+72 (a reading of the shape lays 720), set out 0.083 against 0.817 L.
+
+RIDDEN on e68ac602: the two files 18 of 18; tsc --noEmit 0. The whole test list is not run.
+
 ## J 130: A FILE OF LAND 8 IS READ BY ITS FILE IN THE GIANTS' MARKS TEST (THE LANDING BUILDER'S lb-98)
 
 WRITTEN 6:29 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-la4-marks, this
@@ -1183,6 +2270,144 @@ the knight counts himself stopped).
   J 105 and J 107.
 - The roles' doubles (the Bombardier, one of the Runner): their owner's, as at J 108.
 - `quakeGaps` to the names of b40708ff (O2480): waits on a main, as before.
+
+## J 136: O2683, THE 17 BRIDGE PLACES: WHERE THE LOCK HAS NO TOP AND NO BOTTOM GATE TO LEAVE BY, A RUNNER'S GATES LIE LEFT AND RIGHT. NO MOVER OVER f9e5be82. NOT TO BE LISTED ALONE
+
+WRITTEN 10:59 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-form-b, this
+record's commit over 43916fad046483b621af1c8e319e5868a1af9ef5 (GREEN) over
+dc0305f412b953a322019f671811e62e70e124cb (RED, tests alone) over f9e5be82 (J 127's line, over the roles'
+builder's c0dbd217). Never rebased, never forced. My listed head agent/boss_builder-sixth 31c421ea is not in
+this line; the two meet in my one merge of main (the lead's bb59 (2)).
+
+HELD OFF THE LIST (the lead's bb60, 10:57 PM MT, my pick (1) of 10:47 PM): this head and the floors' builder's
+side opening land together or not at all. "No rule lands whose picture lies."
+
+THE RULING (the lead's bb59, 10:39 PM MT, a working pick of his, ONLY THERE): "where no spot the lock may take
+has a top or a bottom gate to leave by without a pocket more for the knight, the two gates lie left and
+right. Everywhere else LR277 stands to the letter, and the order of bb46 stands."
+
+THE CURE.
+- src/sim/boss/index.ts (mine). `ringSides(solids, spot, r, gates)` asks the lock's own spot whether its top
+  gate and its bottom gate are each shut or blind (`noGateAt`); `lockOf` hands the spot and that word; on the
+  lock's tick `play` writes `ring.gates = runnerGates(null, true)` before the fight starts. The lock's spot is
+  what it was, bit for bit: no ring moves by this cure. ONE LINE TO UNDO: `GATES_TURN_WHERE_NONE = false`.
+- src/sim/boss/runner.ts (the roles' builder's; LENT by name at 10:43 PM MT, three places and no more:
+  `runnerGatePoints`, `sayGates` with `runnerGates`, the head comment). `runnerGates(open, sides)` lays
+  `[{ dir: half a turn }, { dir: 0 }]`, the left first; `runnerGatesTurned`; `runnerGatePoints` reads the
+  ring's own list and where the gates are turned the key `top` holds the LEFT point and `bottom` the RIGHT
+  (said in its comment, his ask 1); `sayGates` keeps turned gates and names the open one by its side. Top and
+  bottom are bit for bit where the gates are not turned.
+
+MY TWO PICKS (rule 24; each stands until the lead says otherwise).
+1. A gate that is SHUT (the wall of the world across it) counts with a blind one: a spot whose top is shut
+   and whose bottom is blind turns too. UNDO: in `noGateAt` ask `gateBlind` alone.
+2. The gates turn where the ruling says whether or not a side gate is free. MEASURED: at all 17 places both
+   side gates are free, so this pick changes no place of today's 24 levels. UNDO: `ringSides` asks
+   `gateFree` of either side before it says yes.
+
+FILES OF OTHER HANDS, each with its owner's word first.
+- src/sim/boss/runner.ts: the roles' builder, lent 10:43 PM MT (above). His asks 2 and 3: the ONE commit that
+  holds it is 43916fad; tests/sim/boss/runner*.test.ts ridden (26 files: 25 green, 1 skipped whole,
+  runner-chase.measure.test.ts, a measure that runs by its own word alone).
+- tests/sim/boss/runner-both-gates-blind.test.ts: floor reader 3, "YES, change ... the file is yours from
+  here", 10:44 PM MT. The two `it.fails` are plain tests; the one thing held is kept word for word.
+- tests/tools/skips.list.ts: the O2683 row is out with the cure (`node tools/skips.mjs --check` PASS, 146
+  rows). The list is settled once, in my one merge of main.
+
+THE TESTS (failing first: dc0305f4, 6 red and 24 green of the three files on clean src; 30 of 30 on 43916fad).
+- tests/sim/boss/runner-side-gates.test.ts (new, the real loop, every number read by name): LA2.5 and LA3.5
+  from the knight's places of floor reader 3, and twins on the Bridge's middle line; the gate that unbars is
+  a side gate, the Runner leaves by it, the knight has the other side gate to follow by.
+- tests/sim/boss/runner-lock-blind.test.ts (mine): a long prop behind each gate turns the gates; five places
+  ELSEWHERE keep top and bottom.
+- 48 files near the lock: 46 passed, 1 skipped, 1 failed = tests/world/floors/ring-wall.test.ts, 17 red, the
+  thin clone's (the prober's ruling), as on the head before. 986 tests passed, 57 skipped, 2 todo. tsc 0.
+
+THE LEAD'S THREE THINGS (bb59), as they stand at this record.
+(a) NO as it stands. READ by the scene builder on his f8e839cb (not run, not read by me): the scene and the
+    marks' painter read `dir` alone. The floors' ring wall does not: src/world/floors/ring-wall.ts l.176 and
+    l.177 take the gate whose sine is under 0 for the top and the other for the bottom, so two side gates
+    both read as the bottom and none is drawn at the sides. The floors' builder cures it in his piece (his
+    10:50 PM: a failing test first, his coded flat gate `ringGate` as a working stand-in; a side-on picture
+    is a new take and goes to the lead on a sheet). He rides his wall on this head once it is named.
+(b) STILLS: NOT MADE at this record. THE MEASURE is REASONED from the plan, not read from a still
+    (game-plan/BALANCE-feel.md l.59, l.137, l.147, l.176): the upright phone sees 12.23 L across and 22.26 L
+    clear of the HUD at 1.00x and never zooms out; a Runner's ring is 9 L, its band 0.4 L. With the knight at
+    the ring's middle the half width is 6.115 L, so the middle of a side gate lies about 2.89 L OUTSIDE the
+    side edge (the band's outer edge about 3.29 L). The knight rides about 2.9 L to that side to bring it to
+    the edge; the plan gives HUD-safe edge markers for a Runner's gates. A top or a bottom gate (9 L) lies
+    inside the 22.26 L. On the computer (30.00 by 14.85 clear at the 1.25x cap) the side gates are in view
+    and a top or a bottom gate is not always.
+(c) THE COUNT, MEASURED on the floors' builder's sweep (seed 20261202, a grid of 1 L, the 24 levels with a
+    Runner, `BLIND_GATES=all`; the probe is not in the tree): the Bridges 14,612 locks over 7 levels, 17
+    turned (LA2.5 1, LA3.5 7, LA4.5 4, LA6.5 1, LA7.5 4; LA5.5 and LA8.5 none), both side gates free at all
+    17, 0 OF 14,612 BLIND AFTER, turned exactly where dead before (0 mismatches). The Open Fields 88,711: 0
+    turned, 0 blind. The Walled Courtyards 9,544: 0 turned, 0 blind.
+
+NO MOVER OVER f9e5be82, MEASURED on one ride: replays/la7-5-all-seed-0.json, the one stored level with a
+Runner (LA1.1, LA1.5, LA1.8 and LA1.10 hold none), plays to the same hashes on 43916fad as on f9e5be82
+(checkpoint 94 of 129 played 2cb499b6e46f784d at step 32080, end hash 0f0a39308d364d99). That ride differs
+from its record on both, by the roles' builder's c0dbd217 under this line. The other 22 were NOT played anew
+on this head.
+
+## J 127: FORM B OF O2683: THE LOCK OF A RUNNER'S RING KEEPS IT A GATE TO LEAVE BY. NO MOVER OVER THE ROLES' BUILDER'S c0dbd217
+
+WRITTEN 4:06 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-form-b, a line of
+its own (the lead's bb45, 3:28 PM): this record's commit over 096385da2 (GREEN) over 211bf1c1d (RED, my law
+test) over c5b033870 (floor reader 3's red 23445e92 merged) over the roles' builder's c0dbd217, with his yes
+of 3:29 PM. IT STANDS OVER HIS: c0dbd217 is a mover of its own (9 of 23 stored rides differ from main on it,
+by his count) and this head lands with or after it. My listed head agent/boss_builder-la4-marks f0b76724
+(J 126) is NOT in this line and carries nothing of it: this file's top here is J 108's, and J 126 and J 127
+meet at the join (both stay, J 127 over J 126). Never rebased, never forced.
+
+- THE ROW: the keeper's O2683, "where both gates of a Runner's ring are blind by a solid, nothing is built".
+  The fault a player meets is O2653's: the gate that unbars opens onto a prop or the wall.
+- THE FAILING TESTS FIRST. (1) Floor reader 3's tests/sim/boss/runner-both-gates-blind.test.ts (23445e92,
+  lent by name by him and by the roles' builder), merged: RED 3 of 3 on c5b033870. (2) My own law test,
+  tests/sim/boss/runner-lock-blind.test.ts, a new file: RED 211bf1c1d, 6 failed and 10 passed of 16 (tsc is
+  red on that one commit: the file names `RingGates.bandL`, which the cure adds).
+- THE CURE, src/sim/boss/index.ts alone. `ringSpot` runs its search as it was. Where the spot it finds has a
+  gate that is neither shut nor blind (the roles' own `runnerGateBlind`, asked, not copied), that spot
+  stands, bit for bit. Where it has none, the list of spots grows by the edges of the ground a gate is blind
+  on, and the ring slides the shortest way to a spot that has a free gate. `lockSpot` hands the solids that
+  can stand behind a gate (`RingGates.behind`); `ringGates` hands the band (`bandL`).
+- THE ORDER, RULED (the lead's bb46, 3:38 PM: "the order of addendum 007 stands (its rule 4: the fewest
+  pockets first, a confirmed pick): a gate to leave by is not bought with a pocket more for the knight"):
+  fewest pockets, then fewest shut gates, then a gate to leave by, then the nearest.
+  MY PICK inside it, a working pick: a shut gate more is not taken for it either (the ruling names the
+  pocket alone). To undo the whole of form B: hand no `bandL` in `ringGates`, one line.
+- GREEN 096385da2: my law test 16 of 16. Floor reader 3's file: LA1.7 green; the two Bridge places (LA2.5 the
+  knight at (-47, 10), LA3.5 at (36, 10)) are held as `it.fails`, EXPECTED FAIL O2683, with their row in
+  tests/tools/skips.list.ts, as bb46 orders. His file is changed in three places and no more: the two marked
+  places, the solids behind a gate handed to the lock as `lockSpot` hands them, and a note of the turn.
+- WHY THE BRIDGE STAYS (MEASURED, a lattice of a tenth of an L over every spot the lock may take at the two
+  places): the knight stands 1 L from the bottom wall, so the bottom gate is blind at every spot in reach;
+  the top gate is free only at spots where two props make a pocket, and the lock's spot has one.
+- THE COUNT (MEASURED with the floors' builder's own sweep, his 9810a824 test copied as a probe and not
+  committed; seed 20261202, a grid of 1 L, every level that holds a Runner; a lock is counted where neither
+  gate is free, the old law beside form B at the same places):
+  Open Field, 9 levels, 88,711 locks: 335 before, 0 after; all 335 slide, the farthest 6.11 L.
+  Bridge, 7 levels, 14,612 locks: 17 before, 17 after (LA2.5 1, LA3.5 7, LA4.5 4, LA6.5 1, LA7.5 4).
+  Walled Courtyard, 8 levels, 9,544 locks: 0 and 0.
+  No lock that had a free gate moves, on any level.
+- THE CARD AND THE OTHER CURE (asked by bb46). ENEMIES-bosses.md l.540 and LR277 put the Runner's two gates
+  at the top and the bottom of its ring, so a gate along the deck is a change of LR277: the lead's or
+  Brandon's. MEASURED: at all 17 Bridge places a gate at the ring's left is free and one at its right is
+  free. Nothing of that is built.
+- THE STORED RIDES: NO MOVER OVER c0dbd217. All 23 records equal the roles' builder's own record, rode by
+  him on ea3ee94d (STATED by him: c0dbd217 differs from it by his report alone): 23 of 23 equal, 14 pass
+  and 9 differ from the stored hashes in both, the same 9. Mine rode 3:47 to 4:06 PM alone. The GREEN
+  commit's first line calls it a mover "until the stored rides say otherwise": they say otherwise.
+- RUN BESIDE IT, one run, niced: 46 files near the lock (the runner, ring, ringspot, field, way-out and
+  six-rides files of tests/sim/boss, the camera's warning aim, the scene's ring reach, the floors' ring
+  gate, the skips test, engine-math): 45 files pass, 1,015 tests pass, 2 expected fail (the two above).
+  The one red file, tests/world/floors/ring-wall.test.ts (17), is the thin clone's: it asks for
+  `ring_stake_0.png` on the disk, and this clone holds no picture; it reads nothing of the lock.
+  tsc 0. plan-values PASS. skips PASS (147 places, 147 rows). The whole `npm test` is not run.
+- FILES OF OTHER HANDS: tests/sim/boss/runner-both-gates-blind.test.ts (floor reader 3's, lent by name).
+  None of the roles' builder's files is written.
+- NOT DONE: no ride of the real loop through a lock that slides by form B (the fixture's fight holds it, two
+  cases); the scene's drawn ring at such a lock is not looked at.
 
 ## J 108: ONE STRETCH OF OPEN HELD ON EVERY TICK OF THE BOSS'S FIXTURE (THE REST OF en20 / O2473): A GUARD IN `tick`, TWO MORE DOUBLES OF MINE FOUND AND CURED AT THE SOURCE (THE ETTIN'S QUARREL, THE TITAN'S DRUM), THE ROLES' (THE BOMBARDIER, ONE OF THE RUNNER) NAMED TO THEIR OWNER
 

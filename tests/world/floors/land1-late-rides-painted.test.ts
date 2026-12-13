@@ -28,9 +28,12 @@ import { BARRIER, MAP_GATE, MAP_WALL } from '../../../src/scenes/level/kinds';
 import { LONG_RIDE_MS, RIDE_MS } from './limits';
 import { dropFloors, holdFloors, rowsOf, sweep } from './ride-sweep';
 import type { Row, Swept } from './ride-sweep';
+import { rideOfView } from './showcase-ride';
 
 const EIGHTH = 'judged/la1-8-none-seed-20261204-wide.json';
-const TENTH = 'judged/la1-10-all-seed-20261203-ipad.json';
+/** The tenth level, every pick: read by the view of the showcase that names it (config/showcase.json: the land's
+ *  lord on the iPad) and by no name of a file (tests/world/floors/showcase-ride.ts). */
+const TENTH = rideOfView('land-1', 'still3');
 /** The form of a ring's wall after its fight (src/world/floors/ring-wall.ts). */
 const RING_DEAD = 'dead';
 

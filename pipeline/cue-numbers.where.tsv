@@ -14,3 +14,9 @@ B340	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
 B403	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
 B612	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
 B696	entryKey	plays_when/[Ee]ntry \w+ (\d+)/
+B292	entryKey	entry_map/\bvine_arch_grow at entry key (\d+)/
+B293	entryKey	entry_map/\bvine_arch_step at entry key (\d+)/
+B322	entryKey	entry_map/\bherald_stilt_step at entry key (\d+)/
+B345	entryKey	entry_map/\bgloamhound_bound at entry key (\d+)/
+B346	entryKey	entry_map/\bgloamhound_land at entry key (\d+)/
+B430	entryKey	entry_map/\bcoin_spill at entry key (\d+)/

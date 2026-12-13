@@ -70,6 +70,8 @@ function engineWith(...cues: string[]) {
 
 const AT = { x: 0, y: 0 };
 const TICK = 0;
+/** One take: a row that has no other. A count, not a number of the game. */
+const ONE_TAKE = 1;
 const BODY_NO = 1;
 const comes = (body: string, form: EnemyForm): SimEvent => ({ type: 'enemySpawned', id: BODY_NO, body, form, pos: AT, tick: TICK }) as SimEvent;
 const falls = (body: string, form: EnemyForm): SimEvent => ({ type: 'enemyKilled', id: BODY_NO, body, form, weapon: null, credit: true, pos: AT, tick: TICK }) as SimEvent;
@@ -281,8 +283,11 @@ describe('the elite form of a regular\'s move: the regular\'s sound at the plan\
   });
 
   it('the engine starts a low cue\'s voice at the rate and every other voice at its own', () => {
-    const { cue } = LINES[0]!;
-    const other = CUE_IDS.find((id) => id !== cue && !isLoop(id) && !(id in view.cues))!;
+    // Two rows of one take, which the plan leaves as they are (game-plan/SOUND.md l.137): a row of more takes is
+    // started at a rate of its own draw (l.136; tests/sound/vary.test.ts, where a low voice of such a row is held).
+    const oneTake = (id: string): boolean => soundCues[id as keyof typeof soundCues]['takes'] === ONE_TAKE;
+    const { cue } = LINES.find((line) => oneTake(line.cue))!;
+    const other = CUE_IDS.find((id) => id !== cue && !isLoop(id) && !(id in view.cues) && oneTake(id))!;
     const { sound, context } = engineWith(cue, other);
     sound.hear({ end: [], cut: [], fire: [cue, other], low: [cue] });
     expect(context.sources.map((source) => source.started)).toEqual([1, 1]);

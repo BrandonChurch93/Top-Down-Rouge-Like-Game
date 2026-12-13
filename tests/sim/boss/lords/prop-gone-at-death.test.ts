@@ -123,13 +123,13 @@ function deathsUnderProps(land: number): Met[] {
         for (const b of barriers) expect(b.until, `${where}: the barrier was not yet due`).toBeGreaterThan(tick);
       }
       // What the death said comes with the next tick's events, stamped with the tick of the hit: each barrier's
-      // end told once, lowered, with its word; each moment a prop names for its end said once.
+      // end told once, sunk (O3163; ENEMIES-lords.md l.89, l.90), with its word; each moment a prop names for its end said once.
       r.step();
       const said = r.events.slice(before);
       const ended = said.filter((e): e is Ended => e.type === 'barrierEnded');
       expect(ended.map((e) => e.id).sort(), `${where}: the barriers told ended`).toEqual(barriers.map((b) => b.id).sort());
       for (const e of ended) {
-        expect(e, where).toMatchObject({ how: 'lowered', tick });
+        expect(e, where).toMatchObject({ how: 'sunk', tick });
         if (prop.solid) expect(e.what, where).toBe(PIKES);
       }
       const beats = said.filter((e): e is Beat => e.type === 'bossBeat').map((e) => e.moment);
@@ -166,7 +166,7 @@ const of = (land: number): Met[] => {
 };
 
 describe('what a lord made goes with him at his death itself (O2082)', () => {
-  it('1. Vane\'s upright pikes, a solid prop, barriers of the field: gone from the field and from the fight in the hit that locks victory, told lowered once, none again to the death\'s end', () => {
+  it('1. Vane\'s upright pikes, a solid prop, barriers of the field: gone from the field and from the fight in the hit that locks victory, told sunk once, none again to the death\'s end', () => {
     const pikes = of(VANE_LAND).filter((m) => m.solid);
     expect(pikes.length).toBeGreaterThan(0);
     for (const m of pikes) {

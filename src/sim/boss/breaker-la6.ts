@@ -198,21 +198,19 @@ export function crackedStepPlates(): BreakerSignature {
       looped(_state, _ctx, fight) {
         platesOwn(fight).calm = false;
       },
-      // PICK (LR34 "every tell and strike of its own is spent" names no floor that is left behind): at a Rise
-      // again the frame spends the burning cracks with every mark of the boss; each cools from that tick for
-      // `behemoth.plate_cool_s`, and the cooled plates stay.
-      rose(state, ctx, fight) {
+      // RULED (the lead, Dec 11, 2026, 2:14 PM MT; the keeper's row O3173; ENEMIES-bosses.md l.196, LR34): the
+      // burning cracks STAY at a Rise again, each with the hot time and the cooling it had: "A floor that burns
+      // on the clock of lingering ground is lingering ground; the plan keeps it and takes only its hurt, for
+      // the safety window". The frame's rest leaves their marks live (index.ts, `lingers`); the rider turns
+      // their Grazes away in the window. The Smash that was told is spent, so no plate is marked by it.
+      // The calm of a shatter ends too (the keeper's row O3200): it holds "for the rest of that loop" (l.29),
+      // and the boss "starts its loop again from the first attack" (ENEMIES-bosses.md l.196), a new loop.
+      rose(_state, _ctx, fight) {
         const own = platesOwn(fight);
-        const tick = state.clock.tick;
         own.lane = null;
         own.broke = false;
-        for (const c of own.cracks) {
-          c.flash = false;
-          if (tick >= c.hotUntil) continue;
-          spend(state, c);
-          c.hotUntil = tick;
-          c.cooledAt = tick + ctx.ticks(ctx.data.number('behemoth.plate_cool_s'));
-        }
+        own.calm = false;
+        for (const c of own.cracks) c.flash = false;
       },
       // What the boss made leaves the field with it (ENEMIES-bosses.md l.111): the frame spends every mark;
       // the plates go with them.

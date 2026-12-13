@@ -8,13 +8,20 @@
 //      no jump, no step skipped, and the order's limit of a step holds through it;
 //  (c) "At its end it is the told foot to the bit and the keys of the ease are gone": the camera's part is
 //      then the one of a run begun under the new view.
+//  (d) the hold is a limit (BALANCE-feel.md l.175) on a camera that rests on him (l.172): where his rest
+//      place keeps the wall nearer than the hold under a foot of the change (./camera-hold-bed; rows O3205
+//      and O3215 of the keeper's list), the window shown is on every step the lower of the two, the hold's
+//      under the eased foot and his rest place's, and the order's limit of a step holds there too.
+// Every clause is ridden at every row of the data's list field_zoom_start_choices, the ride giving the row:
+// (a) and (b) read the foot back from the window shown, which is the hold's only where the hold bites under
+// both feet of the change.
 // The windows, the views and the changes are those of ./camera-foot-ease.test.ts (config/showcase.json, the
 // app's own views under every kind of bar, told as an input `view` tells them). No number is typed: every
 // foot is the layout's, every length a setting's, the curve the bed's (./field-zoom-bed, smooth).
 import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { planTable, settingNumber } from '../../../src/data/index';
-import { STEER_GRID, VIEW_UNITS_PER_L, levelId, makeFixture, setViewBase, ticksOf } from '../../../src/sim/contract/index';
+import { STEER_GRID, VIEW_UNITS_PER_L, fieldZoomChoices, hudFoot, levelId, makeFixture, setViewBase, ticksOf } from '../../../src/sim/contract/index';
 import type { Fixture, LevelId, ViewSize } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
 import { WALLED_COURTYARD } from '../../../src/sim/field/maps';
@@ -23,6 +30,7 @@ import { BAR_KINDS, viewInputOf, windowView } from '../../../src/ui/hud-top';
 import type { BarKind } from '../../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { BED_SEEDS } from '../integration/bed';
+import { holdBites, restTop } from './camera-hold-bed';
 import { smooth } from './field-zoom-bed';
 import { MADE } from './knight-room';
 import { TEST_LIMIT_MS } from './ride-limit';
@@ -80,14 +88,16 @@ const footOf = (view: ViewSize): number => view.hudTray ?? view.hudTop!;
 const GRID = 1 / VIEW_UNITS_PER_L;
 /** Every window and every pair of kinds whose feet differ in it by more than the input's own grid. */
 const PAIRS = WINDOWS.flatMap((w) => BAR_KINDS.flatMap((from) => BAR_KINDS.filter((to) => Math.abs(footOf(w.told[to]) - footOf(w.views[from])) > GRID).map((to) => ({ w, from, to }))));
+/** The rows of the data's list of start values of the field's view (kit/addenda/032). */
+const ROWS: readonly number[] = fieldZoomChoices(MADE);
 
 function tick(f: Fixture): void {
   f.state.clock.tick += 1;
   rider.move(f.state, f.ctx);
 }
 /** He is put two bodies off the top wall and ridden up into it, and held there steering on. */
-function held(view: ViewSize): Fixture {
-  const f = makeFixture({ seed: BED_SEEDS[0], start: { level: LEVEL, view: { ...view } }, modules: { rider, field } });
+function held(view: ViewSize, row: number): Fixture {
+  const f = makeFixture({ seed: BED_SEEDS[0], start: { level: LEVEL, view: { ...view }, fieldZoomStart: row }, modules: { rider, field } });
   const at = { x: 0, y: -(HALF - BODY - BODY) };
   f.state.rider.pos = { ...at };
   f.state.rider.prev = { ...at };
@@ -109,32 +119,55 @@ const fastest = (f: Fixture): number => f.state.build.derived.mountSpeed / ticks
 const footHeld = (f: Fixture): number => (-HALF - OVER - (f.state.view.y - f.state.view.h / TWO)) / f.state.view.zoom;
 /** The camera's own part of the state. */
 const camOf = (f: Fixture): Record<string, unknown> => (f.state.rider.own as { cam: Record<string, unknown> }).cam;
+/** The top of the window shown, on the ground. */
+const topOf = (f: Fixture): number => f.state.view.y - f.state.view.h / TWO;
+/** The top of the window the hold alone would show under a foot (in L at 1.00x): the wall's inner face the overscan under it. */
+const holdTop = (f: Fixture, foot: number): number => -HALF - OVER - foot * f.state.view.zoom;
+
+/**
+ * Every such pair at every row of the list; `bites`: the hold at the top wall bites under both feet of the
+ * change at that row (./camera-hold-bed), and so under every foot between them, the rest's share being
+ * straight in the foot.
+ */
+const CASES = ROWS.flatMap((row) => PAIRS.map((p) => ({ ...p, row, bites: holdBites(held(p.w.views[p.from], row)) && holdBites(held(p.w.told[p.to], row)) })));
+/** The changes whose foot the window shown reads back, and those where his rest place keeps the wall nearer under a foot. */
+const HELD = CASES.filter((p) => p.bites);
+const LOOSE = CASES.filter((p) => !p.bites);
 
 describe('the ease of the held edge: the clauses of its record that no test held', () => {
   it('the bed: some window has a pair of kinds whose feet differ, the ease has a third of its time to be cut in, and the hold is read back to the bit before a change', () => {
     expect(PAIRS.length).toBeGreaterThan(0);
     expect(INTO).toBeGreaterThan(0);
     expect(INTO + INTO).toBeLessThan(EASE);
-    for (const p of PAIRS) expect(Math.abs(footHeld(held(p.w.views[p.from])) - footOf(p.w.views[p.from])), `${p.w.name} ${p.from}`).toBeLessThanOrEqual(SMALL);
+    for (const p of HELD) expect(Math.abs(footHeld(held(p.w.views[p.from], p.row)) - footOf(p.w.views[p.from])), `${p.w.name} ${p.from}, a start of ${p.row}`).toBeLessThanOrEqual(SMALL);
+    // Every row of the list has changes the hold bites under; some row has one where it does not, and there
+    // the wall stands nearer a foot of the change than the overscan, at rest on him.
+    for (const row of ROWS) expect(HELD.some((p) => p.row === row), `a start of ${row}`).toBe(true);
+    expect(LOOSE.length).toBeGreaterThan(0);
+    for (const p of LOOSE) {
+      const nearer = [held(p.w.views[p.from], p.row), held(p.w.told[p.to], p.row)].filter((f) => !holdBites(f));
+      expect(nearer.length, `${p.w.name} ${p.from} to ${p.to}, a start of ${p.row}`).toBeGreaterThan(0);
+      for (const f of nearer) expect(topOf(f) - holdTop(f, hudFoot(f.state)), `${p.w.name} ${p.from} to ${p.to}, a start of ${p.row}`).toBeGreaterThan(SMALL);
+    }
   });
 
   it('(a) "by the same curve the zoom goes by": on every step of the ease the foot held is the smooth step\'s share of the way, counted from the tick before the step that sees the change', () => {
-    for (const p of PAIRS) {
-      const f = held(p.w.views[p.from]);
+    for (const p of HELD) {
+      const f = held(p.w.views[p.from], p.row);
       const from = footOf(p.w.views[p.from]);
       const to = footOf(p.w.told[p.to]);
       tell(f, p.w.told[p.to]);
       for (let i = 1; i <= EASE; i++) {
         tick(f);
-        expect(Math.abs(footHeld(f) - (from + (to - from) * smooth(i / EASE))), `${p.w.name} ${p.from} to ${p.to}, step ${i}`).toBeLessThanOrEqual(SMALL);
+        expect(Math.abs(footHeld(f) - (from + (to - from) * smooth(i / EASE))), `${p.w.name} ${p.from} to ${p.to}, a start of ${p.row}, step ${i}`).toBeLessThanOrEqual(SMALL);
       }
     }
   });
 
   it('(b) a change in an ease starts where the hold stood at the step before: its own step is the smooth step\'s first share of the new way, and no step of it moves the held camera more than his fastest step', () => {
-    for (const p of PAIRS) {
-      const at = `${p.w.name} ${p.from} to ${p.to} and back`;
-      const f = held(p.w.views[p.from]);
+    for (const p of HELD) {
+      const at = `${p.w.name} ${p.from} to ${p.to} and back, a start of ${p.row}`;
+      const f = held(p.w.views[p.from], p.row);
       tell(f, p.w.told[p.to]);
       for (let i = 0; i < INTO; i++) tick(f);
       const stood = footHeld(f);
@@ -150,15 +183,15 @@ describe('the ease of the held edge: the clauses of its record that no test held
         expect(Math.abs(f.state.view.y - y), `${at}, step ${i}: the camera's step`).toBeLessThanOrEqual(fastest(f));
         y = f.state.view.y;
       }
-      expect(footHeld(f), `${at}: the end`).toBe(footHeld(held(p.w.told[p.from])));
+      expect(footHeld(f), `${at}: the end`).toBe(footHeld(held(p.w.told[p.from], p.row)));
     }
   });
 
   it('(c) "the keys of the ease are gone": at the ease\'s end the camera\'s part is, key for key, the one of a run begun under the new view; while it runs it holds more', () => {
-    for (const p of PAIRS) {
-      const at = `${p.w.name} ${p.from} to ${p.to}`;
-      const fresh = held(p.w.told[p.to]);
-      const f = held(p.w.views[p.from]);
+    for (const p of CASES) {
+      const at = `${p.w.name} ${p.from} to ${p.to}, a start of ${p.row}`;
+      const fresh = held(p.w.told[p.to], p.row);
+      const f = held(p.w.views[p.from], p.row);
       tell(f, p.w.told[p.to]);
       tick(f);
       expect(Object.keys(camOf(f).foot as object).length, `${at}: in the ease`).toBeGreaterThan(Object.keys(camOf(fresh).foot as object).length);
@@ -167,6 +200,28 @@ describe('the ease of the held edge: the clauses of its record that no test held
       for (let i = 0; i < EASE; i++) tick(fresh);
       expect(camOf(f).foot, `${at}: at the end`).toStrictEqual(camOf(fresh).foot);
       expect(Object.keys(camOf(f)).sort(), `${at}: the camera's keys`).toEqual(Object.keys(camOf(fresh)).sort());
+    }
+  });
+
+  it('(d) where his rest place keeps the wall nearer than the hold under a foot of the change: on every step the window shown is the lower of the hold\'s under the eased foot and his rest place\'s, and no step moves it more than his fastest step', () => {
+    for (const p of LOOSE) {
+      const at = `${p.w.name} ${p.from} to ${p.to}, a start of ${p.row}`;
+      const f = held(p.w.views[p.from], p.row);
+      const from = footOf(p.w.views[p.from]);
+      const to = footOf(p.w.told[p.to]);
+      // Before the change: the same law, under the foot the run began under.
+      expect(Math.abs(topOf(f) - Math.max(holdTop(f, from), restTop(f))), `${at}: before`).toBeLessThanOrEqual(GRID);
+      tell(f, p.w.told[p.to]);
+      let y = f.state.view.y;
+      for (let i = 1; i <= EASE + EASE; i++) {
+        tick(f);
+        // The ease's time over, the foot is the told one.
+        const foot = i < EASE ? from + (to - from) * smooth(i / EASE) : to;
+        // Within the grid of an input `view`: the view told lies that near the one the run began under, and his rest place with it.
+        expect(Math.abs(topOf(f) - Math.max(holdTop(f, foot), restTop(f))), `${at}, step ${i}`).toBeLessThanOrEqual(GRID);
+        expect(Math.abs(f.state.view.y - y), `${at}, step ${i}: the camera's step`).toBeLessThanOrEqual(fastest(f));
+        y = f.state.view.y;
+      }
     }
   });
 });

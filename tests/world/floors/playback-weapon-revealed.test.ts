@@ -13,6 +13,9 @@
 // THE DEATH: as tests/app/helpers `toDefeat` lays it (the rider's health and charges set to nothing, by hand),
 // laid alike on the live ride and on the ride played back, each at the same step of the rules with the same
 // hash; no input stands after it, so the file played back holds all the live ride was given.
+// THE MARK IS LIFTED (Dec 12, 2026, 12:32 AM MT, the screens' app builder, on agent/screens-join-8 over 8fcf9460): the
+// cure is c9024708 (src/app/core.ts); with it the clause of the plan holds, and the expected fail was red on
+// the head that holds both. The clause now stands as a plain test; its row is out of tests/tools/skips.list.ts.
 // No number of the game and no name of a thing is typed: the schedule, the ids and the levels are the data's.
 import '../../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -116,7 +119,7 @@ describe('O2690: the results of the first revealing run, played back from the ri
     if (process.env['PLAYBACK_REVEAL'] === 'all') console.log(`O2690: level ${String(LENT.level)}; live ${JSON.stringify(r.live.screen)}, says the weapon: ${r.live.says}; played back ${JSON.stringify(r.played.screen)}, says the weapon: ${r.played.says}; hash equal: ${r.hashes.played === r.hashes.live}; inputs of the file: ${r.inputs}`);
   });
 
-  it.fails('O2690, the plan (GAME-PLAN-exact-rules.md l.71, E3: "The first revealing run\'s results list `Weapon revealed: {weapon}`"): the first revealing run played back from its own file ends on the results the live ride ended on, and they say the weapon revealed', async () => {
+  it('O2690, the plan (GAME-PLAN-exact-rules.md l.71, E3: "The first revealing run\'s results list `Weapon revealed: {weapon}`"): the first revealing run played back from its own file ends on the results the live ride ended on, and they say the weapon revealed', async () => {
     const r = await rides();
     expect(r.played.screen).toEqual(r.live.screen);
     expect(r.played.says, REVEALED_LINE).toBe(true);

@@ -6,8 +6,8 @@ import { dataTable, dataTableIds, fusions, relics, weapons } from '../data/index
 import type { HandCard } from '../sim/contract/index';
 import type { LayoutElement } from './layouts';
 import { COMMITTED } from './kit-register';
-import { FIT_WHOLE, MENU_SHEETS, fitOf, menuFilling, menuPicture } from './menu-pictures';
-import type { PictureFit } from './menu-pictures';
+import { FIT_WHOLE, MENU_SHEETS, fitOf, menuFilling, menuPicture, spotOf } from './menu-pictures';
+import type { PictureFit, PictureSpot } from './menu-pictures';
 
 /** The folder a layout names an item's picture in (research/round7/compose/SCHEMA.md l.227: "give them as `picture`"). */
 const COMPOSED_AT = 'art/cache/';
@@ -117,8 +117,13 @@ export function artAddress(el: { name?: string; picture?: string; crop?: unknown
   return menuPicture(el, COMMITTED, MENU_SHEETS, screen)?.address ?? null;
 }
 
-/** A single picture as the composer tells it the painter: its file's address and the fit it is laid by. */
-export interface ArtLaid { address: string; fit: PictureFit }
+/**
+ * A single picture as the composer tells it the painter: its file's address and the fit it is laid by; and,
+ * where the picture fills its box and its element names one, the spot of it that stays in view (`anchor`,
+ * research/round7/compose/SCHEMA.md l.96; row O2806). No `anchor` is told where the element names none: the
+ * painter's default is the middle.
+ */
+export interface ArtLaid { address: string; fit: PictureFit; anchor?: PictureSpot }
 
 /**
  * The single picture an element shows, with the fit its layout asks, or null where it shows none: whole in its
@@ -127,12 +132,16 @@ export interface ArtLaid { address: string; fit: PictureFit }
  * `menuFilling`: the Land view's ground, the saved run's land, the Loadout's cut tiles, and the ground of Mount
  * won, its land's picture, O2591). An item's picture that
  * fills its box is told none, as before: NOT BUILT. `screen` is the `screen_id` of the element's file.
+ * A picture that fills its box is told with the spot its element names (`anchor`, row O2806); one laid whole
+ * has no spot (SCHEMA.md l.96: "for `cover`"), and a word that is no spot of the schema is not handed on.
  */
-export function artLaid(el: { name?: string; picture?: string; crop?: unknown; fit?: string }, screen?: string): ArtLaid | null {
+export function artLaid(el: { name?: string; picture?: string; crop?: unknown; fit?: string; anchor?: unknown }, screen?: string): ArtLaid | null {
   const fit = fitOf(el);
   if (fit === null) return null;
   const address = fit === FIT_WHOLE ? artAddress(el, screen) : menuFilling(el, screen);
-  return address === null ? null : { address, fit };
+  if (address === null) return null;
+  const anchor = fit === FIT_WHOLE ? null : spotOf(el.anchor);
+  return anchor === null ? { address, fit } : { address, fit, anchor };
 }
 
 /** The picture a layout names for an item. */

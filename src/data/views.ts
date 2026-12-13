@@ -37,6 +37,8 @@ export type ProseValueName =
   | "boss_arena_warning_band_strength_share"
   | "boss_entry_keys"
   | "boss_entry_s"
+  | "boss_warning_drum_first_at_s"
+  | "boss_warning_drum_second_at_s"
   | "boss_warning_field_clears_at_s"
   | "breaker.quake.gap_turn_step_deg"
   | "camera_ring_centre_weight"
@@ -137,17 +139,27 @@ export type ProseValueName =
   | "reduce_motion_screen_shake_pct"
   | "rune_stone_jump_gap_s"
   | "skip_credit_least_xp"
+  | "sound_ad_rise_gate_wait_max_s"
   | "sound_attack_once_window_s"
   | "sound_cleared_fade_ms"
   | "sound_effect_voices_max"
   | "sound_gem_ticks_per_s_max"
   | "sound_hit_row_voices_max"
   | "sound_mount_effects_max"
+  | "sound_music_drop_dB"
+  | "sound_music_drop_recover_s"
+  | "sound_music_pause_drop_dB"
+  | "sound_purchase_sheet_fade_s"
   | "sound_same_enemy_family_voices_max"
   | "sound_same_interface_voices_max"
   | "sound_same_weapon_voices_max"
   | "sound_skipped_fade_ms"
+  | "sound_true_peak_max_dB"
+  | "sound_varied_loudness_dB"
+  | "sound_varied_rate_max"
+  | "sound_varied_rate_min"
   | "stampede_lane_wide_L"
+  | "starter_weapon_rank"
   | "status_icon_L"
   | "sunarcher_mirror_offset_L_at_the_entry"
   | "sunarcher_mirror_offset_at_the_prop_footprints"
@@ -184,9 +196,12 @@ export type ProseValueName =
   | "touch_stick_chase_beyond_radii"
   | "travelling_band_thick_L"
   | "w_bell_chain_jump_later_s"
+  | "w_bulwark_bleed_stacks_per_hit_evolved"
   | "w_bulwark_wave_from_L"
   | "w_bulwark_wave_grows_from_s"
   | "w_bulwark_wave_grows_to_s"
+  | "w_glaive_chill_from_rank"
+  | "w_glaive_chill_stacks"
   | "w_greatsword_cut1_arc_minus_deg"
   | "w_greatsword_cut1_hit_from_s"
   | "w_greatsword_cut1_hit_to_s"
@@ -598,6 +613,7 @@ export type LandRuleAttackCard =
 /** The keys of the land rules' numbers: _L in L, _s in seconds; a key without a unit is a count. */
 export type LandRuleAttackMeasure =
   | "appear_s"
+  | "boltSide_L"
   | "clearance_L"
   | "diameter_L"
   | "dissolve_s"
@@ -607,6 +623,7 @@ export type LandRuleAttackMeasure =
   | "live_s"
   | "offset_L"
   | "parallelLancers"
+  | "ramSide_L"
   | "recovery_s"
   | "release_L"
   | "step_s"
@@ -810,13 +827,19 @@ export type CueNumberCue =
   | "B179"
   | "B219"
   | "B262"
+  | "B292"
+  | "B293"
   | "B294"
   | "B315"
   | "B317"
   | "B319"
+  | "B322"
   | "B323"
   | "B340"
+  | "B345"
+  | "B346"
   | "B403"
+  | "B430"
   | "B612"
   | "B696";
 /** The keys of the cues' numbers: lastSeconds a count of seconds, entryKey and lostInTheDustKey the place of a key pose from one. */
@@ -1106,6 +1129,8 @@ export interface HandNameSizes { rungs: number[]; floor: number; ladder: number[
 export interface RelicCardLines { desc: TextKey; lines: TextKey[] }
 /** What a summoning card of an elite raises, by its Strike line: the caster and the child (bodies of the rosters of one land, by the land's code), the two counts of the batch, the child's health class and gait as the line's own words (null where the line names none) and the words of the brackets. */
 export interface EliteSummon { caster: string; land: string; child: string; batchFrom: number; batchTo: number; childClass: string | null; childGait: string | null; words: string }
+/** The two health classes of a tougher tier, as the card's Changes says them: the plain body's and the tougher one's, each a word the settings hold a health for (hp_<word>); the same word twice where the card says the tier stays. */
+export interface TougherTierClasses { from: string; to: string }
 /** What a stat tag of a relic's card is filled with, by the cell Fills of its row: the setting, how it is read (the step from the rank before, the change new / old - 1 in whole hundredths, or named alone for a tag with no blank), the blank, the part of the setting the tag takes (found by the cell's own figure) and the figure of every rank (0 where the tag is left off). */
 export interface RelicTagFill { relic: RelicId; setting: SettingName; how: 'step' | 'change' | 'named'; blank: string | null; part: number | null; steps: number[] | null; raw: string }
 export interface Views {
@@ -1164,6 +1189,8 @@ export interface Views {
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   /** What each summoning card of an elite raises (game-plan/ENEMIES-elites.md, the Strike line that says the clamped batch), by the card's heading. */
   eliteSummons: { order: string[]; cards: Record<string, EliteSummon> };
+  /** The two health classes of a tougher tier (game-plan/ENEMIES-behaviours.md, each card whose Changes opens "Tougher tier"), by the card's heading. */
+  tougherTiers: { order: string[]; cards: Record<string, TougherTierClasses> };
   /** What each tag line of a relic's card is filled with (game-plan/GAME-PLAN-text.md, the column Fills of the relic cards). */
   relicTagFills: { textFile: string; order: RelicId[]; ranks: number; tags: Record<string, RelicTagFill> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
@@ -1575,6 +1602,10 @@ export function kitNumber(code: string, field: string, name: string): number {
 /** What a summoning card of an elite raises, by the card's heading; null for a card that raises none. */
 export function eliteSummon(heading: string): EliteSummon | null {
   return (views.eliteSummons.cards as Record<string, EliteSummon | undefined>)[heading] ?? null;
+}
+/** The two health classes of a card's tougher tier, by the card's heading: the plain body's and the tougher one's; null for a card that names no tougher tier. */
+export function tougherTierClasses(card: string): TougherTierClasses | null {
+  return (views.tougherTiers.cards as Record<string, TougherTierClasses | undefined>)[card] ?? null;
 }
 /** The figure a tag line of a relic's card shows at a rank, by the plan's own cell Fills: 0 where the tag is left off that card, null for a tag with no blank (it shows as it is). It stops for a key that is no tag of a relic and for a rank the relics do not hold. */
 export function relicTagStep(key: string, rank: number): number | null {
