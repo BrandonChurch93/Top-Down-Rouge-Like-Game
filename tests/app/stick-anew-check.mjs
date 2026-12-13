@@ -60,10 +60,12 @@
 // A Pause the page lays on itself for a stalled picture (software drawing) is resumed and counted; each pointer
 // is sent only while the ride goes or the hand stands free of one, and the stick is read in the task that sent it.
 // Last line: `stick-anew: PASS` or `stick-anew: FAIL`; exit code 0 only on PASS.
-import { mkdirSync, writeFileSync } from 'node:fs';
+// `--as-built`: dist/ is ridden as it lies and never built here (a ride before a cure, on the build without it);
+// with no dist/ the check ends 1.
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
-import { config } from '../../tools/lib.mjs';
+import { at, config } from '../../tools/lib.mjs';
 import { trueWindow } from './true-window.mjs';
 
 // The check's own patience, in ms (no number of the game): each wait's far limit, and the rest between two askings.
@@ -124,7 +126,8 @@ if (typeof config().windows[name] !== 'object') throw new Error(`No window named
 const opened = trueWindow(name);
 if (opened.context.hasTouch !== true) throw new Error(`--window=${name}: a window of no touch has no stick.`);
 
-ensureBuilt();
+if (!process.argv.includes('--as-built')) ensureBuilt();
+else if (!existsSync(at('dist', 'index.html'))) { console.log('stick-anew: FAIL  --as-built: no built site lies'); process.exit(1); }
 const site = await serveDist();
 const { browser, drawing } = await launch({});
 let bad = 0;
