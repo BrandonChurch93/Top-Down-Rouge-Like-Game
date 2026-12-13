@@ -237,7 +237,7 @@ const isBadge = (el: LayoutElement): boolean => el.text_key === NEW;
  * PICK (rule 24; no file of the Resume card or of VIEW VICTORY is composed without the badge): the room the file
  * keeps over the doors' row stays, so nothing else of the page moves when the badge clears.
  */
-function clearBadge(list: LayoutElement[]): boolean {
+export function clearBadge(list: LayoutElement[]): boolean {
   for (let at = 0; at < list.length; at += 1) {
     const el = list[at]!, kids = el.children ?? [];
     const door = kids.find(isStore);

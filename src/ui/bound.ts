@@ -26,6 +26,6 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
   const binder = screen === KEPT_SCREEN && state !== null && keptMoment(state, ui) !== null ? bindKept : BINDERS[screen];
   if (!live || binder === undefined) return file;
   const copy: LayoutFile = { ...file, elements: structuredClone(file.elements) };
-  binder(copy.elements, { screen, state, ui, file: copy, sibling, ...(view === undefined ? {} : { view }), ...(flashing === undefined ? {} : { flashing }) });
+  binder(copy.elements, { screen, state, ui, file: copy, carried: file, sibling, ...(view === undefined ? {} : { view }), ...(flashing === undefined ? {} : { flashing }) });
   return copy;
 }
