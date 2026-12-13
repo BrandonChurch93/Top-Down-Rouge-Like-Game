@@ -114,6 +114,18 @@ export interface DecalKind {
    */
   readonly offLots?: boolean;
   /**
+   * True: none of this kind is drawn with its box reaching inside a lord's locked ring (layout.ts, lay: the ring the
+   * ground's item carries, src/contracts/world.ts, `lordRing`). kit/addenda/009-a-lords-ring.md l.22 (rule 5): "a decal
+   * that the card's own Arena line puts outside its rim ... is not drawn inside the locked ring"; Land 1's lord's card,
+   * game-plan/ENEMIES-lords.md l.53: "grass and whole pieces of rubble stay beyond the rim". THE LEAD'S RULING (fb78,
+   * Dec 12, 2026, 4:18 PM MT, row O244), a WORKING PICK that is his: "inside a lords locked ring the small stones and
+   * the flowers are not drawn; the paving and the wear stay; the bed stays as it is"; its undo is the narrower reading,
+   * the small stones alone. It only takes such a tuft away, as `offFeet` and `offLots` do: nothing moves and nothing is
+   * brought, and with no ring locked nothing changes. tests/world/floors/lord-ring-tufts.test.ts holds it. A WORKING
+   * LOOK, not a finished one.
+   */
+  readonly offRing?: boolean;
+  /**
    * The kind lies as LOTS of its groups' pieces (the lead's ruling of Dec 6, 2026, 10:18 AM MT, on the sheet of two
    * ways to break the paving groups' repeat: "WAY B ...: the pieces in place of the groups (about 0 MB), a few more
    * lots so the slabs cover today's share of the window, the worn earth cut to the pieces"). Each group is cut by
@@ -208,8 +220,8 @@ const TUFT = { sizes: [0.8, 1], lean: 0.2 } as const;
 export const DECALS: readonly DecalKind[] = [
   { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4, share: 0.9, turns: 'any', alpha: WEAR_ALPHA, roam: true },
   PAVING,
-  { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'stones_e'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1, offLots: true, ...TUFT },
-  { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow', 'flowers_violet_b'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1, offLots: true, ...TUFT },
+  { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'stones_e'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1, offLots: true, offRing: true, ...TUFT },
+  { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow', 'flowers_violet_b'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1, offLots: true, offRing: true, ...TUFT },
 ];
 
 /**

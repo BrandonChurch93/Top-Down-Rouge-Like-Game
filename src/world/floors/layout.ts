@@ -111,6 +111,9 @@ export interface Deck { readonly y0: number; readonly y1: number }
  */
 export interface Foot { readonly x: number; readonly y: number; readonly r: number }
 
+/** A lord's locked ring as the ground's item carries it (src/contracts/world.ts, `lordRing`): its middle and its radius, in L. */
+export interface Ring { readonly x: number; readonly y: number; readonly r: number }
+
 /** The kinds as they lie on a deck (look.ts, DECK): the deck's own row where one is named, else the field's own (the same object). */
 const ON_DECK: readonly DecalKind[] = DECALS.map((kind) => DECK[kind.name] ?? kind);
 
@@ -187,19 +190,21 @@ function spotOf(kind: DecalKind, k: number, ix: number, iy: number, s: Spot): vo
  * A kind marked `offLots` (the small stones, the flowers): one whose box lies over a piece of a lot of paving is
  * not laid (onLot), nor, by a Bridge, one whose box does not keep off the deck's band (lay): that too only takes
  * decals away.
+ * `ring` (a lord's locked ring): a decal of a kind marked `offRing` (look.ts: the small stones, the flowers) whose box
+ * reaches inside it is not laid (inRing). That too only takes decals away, and with no ring nothing changes.
  */
-export function decals(cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[] = [], deck?: Deck, feet?: readonly Foot[], seen?: LaidLot[]): FloorPart[] {
+export function decals(cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[] = [], deck?: Deck, feet?: readonly Foot[], seen?: LaidLot[], ring?: Ring): FloorPart[] {
   // By a Bridge the field's lots keep off the deck and half a cell of the deck's own row past it (below): what a kind marked `offLots` is held against.
   const off = offOf(DECALS, deck);
   for (let k = 0; k < DECALS.length; k++) {
     const field = DECALS[k]!;
     const split = deck !== undefined && ON_DECK[k] !== field;
-    if (deck === undefined) { lay(field, k, cx, cy, w, h, keep, out, undefined, false, feet, seen, off); continue; }
-    if (!split) { lay(field, k, cx, cy, w, h, keep, out, undefined, false, feet, seen, off); continue; }
-    lay(ON_DECK[k]!, k, cx, cy, w, h, keep, out, deck, true, feet, seen);
+    if (deck === undefined) { lay(field, k, cx, cy, w, h, keep, out, undefined, false, feet, seen, off, ring); continue; }
+    if (!split) { lay(field, k, cx, cy, w, h, keep, out, undefined, false, feet, seen, off, ring); continue; }
+    lay(ON_DECK[k]!, k, cx, cy, w, h, keep, out, deck, true, feet, seen, undefined, ring);
     // The deck's outermost rows of cells reach half a cell past its walls (under the wall's picture): the field's row keeps off them too.
     const past = cellH(ON_DECK[k]!) / 2;
-    lay(field, k, cx, cy, w, h, keep, out, { y0: deck.y0 - past, y1: deck.y1 + past }, false, feet, seen);
+    lay(field, k, cx, cy, w, h, keep, out, { y0: deck.y0 - past, y1: deck.y1 + past }, false, feet, seen, undefined, ring);
   }
   return out;
 }
@@ -226,6 +231,13 @@ function byFoot(feet: readonly Foot[], x: number, y: number, wide: number, high:
     if (Math.hypot(dx, dy) < f.r) return true;
   }
   return false;
+}
+
+/** True where a box (its middle and its two sides, in L) reaches inside a ring: nearer its middle, box to point, than its `r`. */
+function inRing(ring: Ring, x: number, y: number, wide: number, high: number): boolean {
+  const dx = Math.max(Math.abs(ring.x - x) - wide / 2, 0);
+  const dy = Math.max(Math.abs(ring.y - y) - high / 2, 0);
+  return Math.hypot(dx, dy) < ring.r;
 }
 
 /**
@@ -312,8 +324,8 @@ export function lotsIn(cx: number, cy: number, w: number, h: number, quality: st
   return seen;
 }
 
-/** One kind's decals that touch the box. With `deck`: `on` true, the cells whose middle lies on the deck alone; false, the decals whose box keeps off it. `seen`: where a kind of lots writes down each lot it lays. */
-function lay(kind: DecalKind, k: number, cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[], deck: Deck | undefined, on: boolean, feet?: readonly Foot[], seen?: LaidLot[], off?: Off): void {
+/** One kind's decals that touch the box. With `deck`: `on` true, the cells whose middle lies on the deck alone; false, the decals whose box keeps off it. `seen`: where a kind of lots writes down each lot it lays. `ring`: a lord's locked ring, which a kind marked `offRing` keeps out of. */
+function lay(kind: DecalKind, k: number, cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[], deck: Deck | undefined, on: boolean, feet?: readonly Foot[], seen?: LaidLot[], off?: Off, ring?: Ring): void {
   const c = kind.cellL;
   const ch = cellH(kind);
   let reach = 0;
@@ -337,6 +349,7 @@ function lay(kind: DecalKind, k: number, cx: number, cy: number, w: number, h: n
       if (x + reach < cx - w / 2 || x - reach > cx + w / 2 || y + reach < cy - h / 2 || y - reach > cy + h / 2) continue;
       if (deck !== undefined && !on && y + MINE.high / 2 > deck.y0 && y - MINE.high / 2 < deck.y1) continue;
       if (feet !== undefined && kind.offFeet && byFoot(feet, x, y, MINE.wide, MINE.high)) continue;
+      if (ring !== undefined && kind.offRing && inRing(ring, x, y, MINE.wide, MINE.high)) continue;
       if (kind.offLots && off !== undefined) {
         // By a Bridge it keeps off the deck's band as the field's lots do: the deck is paved in courses (look.ts, DECK), so it holds none.
         if (off.band !== undefined && y + MINE.high / 2 > off.band.y0 && y - MINE.high / 2 < off.band.y1) continue;
@@ -364,9 +377,9 @@ function lay(kind: DecalKind, k: number, cx: number, cy: number, w: number, h: n
   }
 }
 
-/** All of the floor for a box: the base tiles, then the decals a word of `graphics_quality` keeps (on a Bridge's `deck`, as its deck holds them; about a Courtyard's `feet`, as they let them lie). */
-export function floor(cx: number, cy: number, w: number, h: number, quality: string, deck?: Deck, feet?: readonly Foot[]): FloorPart[] {
-  return decals(cx, cy, w, h, keepShare(quality), tiles(cx, cy, w, h), deck, feet);
+/** All of the floor for a box: the base tiles, then the decals a word of `graphics_quality` keeps (on a Bridge's `deck`, as its deck holds them; about a Courtyard's `feet`, as they let them lie; with a lord's locked `ring`, as it keeps them out). */
+export function floor(cx: number, cy: number, w: number, h: number, quality: string, deck?: Deck, feet?: readonly Foot[], ring?: Ring): FloorPart[] {
+  return decals(cx, cy, w, h, keepShare(quality), tiles(cx, cy, w, h), deck, feet, undefined, ring);
 }
 
 /**
