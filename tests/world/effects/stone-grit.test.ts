@@ -64,8 +64,10 @@ const R = settingNumber(STONE_PART_SETTING);
 /** The height the stone is drawn above its ground point (stones.ts: the shot's height of the data by the painter's share). */
 const HIGH = settingNumber('shot_flight_height_L') * STONES.low;
 const AT = { x: 5, y: 6 };
+/** This file's own tick a stone is thrown on: no figure of the game. */
 const BORN = 400;
-const END = BORN + 179;
+/** The last tick of the stone's life, by name from the data (the plan's time a stone lives, in the rules' ticks, less one): the tick the rules let it go on here. No clause rests on it; the painter reads the end from the item. */
+const END = BORN + Math.round(settingNumber('w_runestones_life_s') * settingNumber('sim_step_hz')) - 1;
 const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'shape', id: 2, x: AT.x, y: AT.y, x2: 1, y2: 1, size: R, size2: 0, angle: 0, arc: 0, facing: 1, look: STONE_LOOK, form: 'base', t: 0.1, value: 0, shape: 'circle', stateSince: BORN, until: END, ...over } as WorldItem);
 const painter = (() => {
   const l = weaponLines(book).find((x) => x.look === STONE_LOOK);
