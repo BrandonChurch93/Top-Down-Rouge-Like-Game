@@ -116,3 +116,66 @@ test('cue numbers: a cue the list does not hold, a column the list has not, word
     fails({ cues: other }, /hold no number: "some"/);
   }
 });
+
+// ROW O3496 (the lead's word of Dec 12, 2026, pb117 (2)): a family's sound the plan's map gives one entry key on one
+// body's line and another on another body's. What the plan says is read here from the map alone, by no pattern of
+// the where file: a cue's member lines ("<sound> (<body>, LA<n>)") name its bodies and each body's own sound, and
+// the body's own entry line ("<body> (LA<n>) ... with <sound> at entry key <k>") gives that sound its key. No value
+// of the game is typed here.
+const plainWords = (t) => t.toLowerCase().replace(/[^a-z0-9]/g, '');
+const mapHeader = mapLines[0].split('\t'), mapRows = mapLines.map((l, i) => ({ line: i + 1, cells: l.split('\t') }));
+const bodyIdOf = (shown, land) => {
+  const ids = [];
+  for (const [name, g] of Object.entries(loadData('catalogue.json').groups)) {
+    const m = /^Bestiary \/ LA(\d+):/.exec(name);
+    if (!m || Number(m[1]) !== land) continue;
+    for (const id of g.order) if (plainWords(g.items[id]['Shown name'].raw) === plainWords(shown)) ids.push(id);
+  }
+  assert.equal(ids.length, 1, `${shown} (LA${land}) is ${ids.length} bodies of the Bestiary`);
+  return ids[0];
+};
+/** By cue, by body id: the entry key the map gives the cue's sound on that body's own line; only the cues of a family's member lines. */
+const entryKeysByBody = () => {
+  const entries = [];
+  for (const r of mapRows) {
+    if (!/ at entry key /.test(r.cells[0])) continue;
+    const m = /^(.+?) \(LA(\d+)\)(.*)$/.exec(r.cells[0]);
+    assert.ok(m, `${mapFile} line ${r.line} opens with no body and land`);
+    for (const part of m[3].split(/ and | with /)) {
+      const k = /^(?:\[its own\] )?(.+?) at entry key (\d+)/.exec(part.trim());
+      if (k) entries.push({ line: r.line, shown: m[1], land: Number(m[2]), sound: k[1], key: Number(k[2]) });
+    }
+  }
+  const byCue = {};
+  for (const r of mapRows) {
+    if (r.cells[mapHeader.indexOf('kind')] !== 'member') continue;
+    const m = /^(.+) \(([^(),]+), LA(\d+)\)$/.exec(r.cells[0]);
+    if (!m) continue;
+    for (const e of entries) {
+      if (plainWords(e.sound) !== plainWords(m[1]) || plainWords(e.shown) !== plainWords(m[2]) || e.land !== Number(m[3])) continue;
+      for (const cue of r.cells[mapHeader.indexOf('cue_ids')].split(/[^A-Za-z0-9]+/).filter(Boolean)) (byCue[cue] ??= {})[bodyIdOf(e.shown, e.land)] = e.key;
+    }
+  }
+  return { entries, byCue };
+};
+
+test('cue numbers, row O3496: a cue whose bodies the map sets on more than one entry key holds a number BY BODY ID and no one number; every body is one the pairing pairs with the cue', () => {
+  const { entries, byCue } = entryKeysByBody();
+  assert.ok(entries.length > 0, `${mapFile} gives no sound an entry key`);
+  const apart = Object.fromEntries(Object.entries(byCue).filter(([, bodies]) => new Set(Object.values(bodies)).size > 1));
+  assert.ok(Object.keys(apart).length > 0, 'the map sets no cue on two keys by body: the row is void');
+  const triggers = loadData('sound-triggers.json');
+  for (const [cue, bodies] of Object.entries(apart)) {
+    const row = rows.find((r) => r[0] === cue);
+    assert.ok(row, `${wherePath} holds no row for ${cue}, a cue the map sets on the keys ${JSON.stringify(bodies)} by body`);
+    const key = row[1], held = view.cues[cue];
+    assert.ok(held, `the view holds no cue ${cue}`);
+    assert.deepEqual(held.byBody, Object.fromEntries(Object.entries(bodies).map(([body, n]) => [body, { [key]: n }])), `${cue}: by body`);
+    assert.ok(!Object.hasOwn(held.numbers, key), `${cue} holds one ${key} beside the keys by body: a reader by the cue alone would be told another body's`);
+    const paired = (triggers.cues[cue] ?? []).map((p) => p.key.split(triggers.join)[0]);
+    for (const body of Object.keys(bodies)) assert.ok(paired.includes(body), `${cue}: the pairing pairs no ${body} with it`);
+  }
+  // and no cue holds a number by body that the map does not set apart
+  assert.deepEqual(view.order.filter((cue) => view.cues[cue].byBody !== undefined).sort(), Object.keys(apart).sort());
+  console.log(`cue numbers by body: ${Object.keys(apart).length} cues (${Object.keys(apart).sort().join(', ')}), ${Object.values(apart).reduce((n, b) => n + Object.keys(b).length, 0)} bodies, of ${entries.length} sounds the map gives an entry key`);
+});
