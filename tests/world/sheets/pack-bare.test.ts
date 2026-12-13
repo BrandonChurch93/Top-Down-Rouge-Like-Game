@@ -216,4 +216,56 @@ describe('the bare command in a root of the test\'s own', () => {
       expect(JSON.stringify([standing(OUT), standing(dirname(LIST as string))]), recipe).toBe(before);
     }
   });
+
+  // PICK: this clause holds the two reading commands to what pipeline/art/PACK.md l.20 and l.22 say of them (its table of
+  // commands) and to no word more; no script and no test starts either command. To undo: take this clause out.
+  it('the two scripts typed alone there (`--report`): a line a single picture with its size, its bytes and what the rule cleared in its box; a line a menus\' picture with its name, its size, its bytes in the file and once loaded; and nothing is written', () => {
+    // NOT ASKED here, for no caller and no written line needs them: the exit, what goes to stderr, the line of sums
+    // and every other word of a line. A line is parted at its tabs and held to what its fact gives.
+    type ItemFact = { id: string; width: number; height: number; bytes: number; cleared: number };
+    type PictureFact = { name: string; width: number; height: number; bytes: number };
+    const alone = (script: string): string[][] => {
+      const ran = spawnSync(process.execPath, [join(root, script), '--report'], { cwd: root, encoding: 'utf8', timeout: TYPED_LIMIT_MS, maxBuffer: 16_000_000 });
+      return ran.stdout.split('\n').map((line) => line.split('\t'));
+    };
+    // for the clause's time one picture of the test's own, wider than high (a width typed for a height shows), with
+    // two painted blocks apart: as a single picture a box holds the first whole and its edge cuts the second, which
+    // the rule clears; as a menus' picture it is written whole, the recipe's one row (so it is all the memory). The blocks' places and colour here, and the buffer's 16_000_000 above, are this file's own figures and none of the game's.
+    const [WIDE, BOX_WIDE] = [SIDE * 2, SIDE + 4];
+    const two = blank(WIDE, SIDE) as Picture;
+    for (const [from, to] of [[2, 8], [SIDE, SIDE + 8]] as [number, number][]) for (let y = 3; y < SIDE - 3; y++) for (let x = from; x < to; x++) two.data.set([40, 200, 40, FULL], (y * WIDE + x) * 4);
+    const TWO_PNG = encodePng(two) as Uint8Array;
+    const [BOXED_AT, WIDE_AT] = [`${ITEMS.part}/original/boxed.png`, `${PICTURES.part}/made/wide.png`];
+    const more = JSON.parse(itemsRecipe()) as { items: unknown[] };
+    more.items.push({ id: 'boxed', original: 'original/boxed.png', from: 'made by this test', sha256: sha(TWO_PNG), box: [0, 0, BOX_WIDE, SIDE], join: 1, status: 'made by a test' });
+    const before = JSON.stringify([standing(OUT), standing(dirname(LIST as string))]);
+    lay(BOXED_AT, TWO_PNG);
+    lay(WIDE_AT, TWO_PNG);
+    lay(ITEMS.recipe, JSON.stringify(more));
+    lay(PICTURES.recipe, picturesRecipe([{ id: 'wide', name: 'picture.wide', picture: WIDE_AT, sha256: sha(TWO_PNG), from: [MENU_FROM], lossless: true, status: 'made by a test' }]));
+    const items = buildItems(root) as unknown as { faults: string[]; facts: ItemFact[] };
+    const pictures = buildPictures(root) as unknown as { faults: string[]; facts: PictureFact[]; json: PackJson };
+    expect([items.faults, pictures.faults]).toEqual([[], []]);
+    const at = items.facts.findIndex((f) => f.id === 'boxed');
+    const boxed = items.facts[at]!;
+    expect(boxed.cleared).toBeGreaterThan(0);
+    expect(boxed.width).not.toBe(boxed.height);
+    expect(pictures.facts.length).toBe(1);
+    const wide = pictures.facts[0]!;
+    expect(wide.width).not.toBe(wide.height);
+    // a line a single picture: its id, its size, its bytes; and, of the one with a box, what the rule cleared in it
+    const itemLines = alone('pipeline/art/items.mjs');
+    expect(itemLines.slice(0, items.facts.length).map((fields) => fields.slice(0, 3))).toEqual(items.facts.map((f) => [`items: ${f.id}`, `${f.width}x${f.height}`, `${f.bytes} bytes`]));
+    expect(itemLines[at]![itemLines[at]!.length - 1]).toMatch(new RegExp(`(^|\\D)${boxed.cleared} px in the box cleared$`));
+    // a line a menus' picture: its name, its size, its bytes in the file and once loaded
+    const pictureLine = alone('pipeline/art/pictures.mjs')[0]!;
+    expect(pictureLine[0]).toBe(`pictures: ${wide.name}`);
+    expect(pictureLine).toEqual(expect.arrayContaining([`${wide.width}x${wide.height}`, `${wide.bytes} bytes`, `${pictures.json.memoryBytes} bytes once loaded`]));
+    // the recipes and the folders as they were, and nothing written by either command
+    lay(ITEMS.recipe, itemsRecipe());
+    lay(PICTURES.recipe, picturesRecipe());
+    rmSync(join(root, BOXED_AT));
+    rmSync(join(root, WIDE_AT));
+    expect(JSON.stringify([standing(OUT), standing(dirname(LIST as string))])).toBe(before);
+  });
 });
