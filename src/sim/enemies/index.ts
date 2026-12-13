@@ -1186,7 +1186,27 @@ function goal(state: State, e: Enemy, def: BodyDef): Vec {
   // inside flank_near_L the body heads for its side of the rider himself; outside it, for its side of the
   // lead point, to cut the riding line off.
   const to = dist(e.pos, rider.pos) <= planNumber('flank_near_L') ? rider.pos : leadPoint(state, e);
-  return { x: to.x - hy * off, y: to.y + hx * off };
+  const at = { x: to.x - hy * off, y: to.y + hx * off };
+  // RULED (the lead's pb129, Dec 13, 2026, 4:42 AM MT, on ENEMIES-bosses.md l.84, "Ours is a solid wall ...
+  // The boss cannot leave the ring either", l.85 and l.108, helpers enter through the wall, and
+  // ENEMIES-behaviours.md l.125): "A helper who stands beyond the wall of a locked ring is a foe the knight
+  // cannot come to"; the walk round the knight (wh21) stops no flanker short of his side point: the WALL does.
+  // PICK (a working pick of the lead's, pb129 (2), in the form of the pick at the birth of a child, below):
+  // "where the side point of l.125 lies beyond the wall of a locked ring, the flanker seeks it no further
+  // out than his own circle may stand inside the wall (the point brought straight toward the rings middle
+  // until his circle touches the wall from inside)". The wall is ringWall's (./hand.ts, as insideRing and
+  // ./clip.ts read it); none standing, nothing moves. A helper not yet inside comes in through the wall as
+  // built: the point he seeks lies inside it. MEASURED before the cure (tests/sim/enemies/
+  // flanker-ring-wall.test.ts; tests/sim/weapons/steel_pulse_loop.test.ts, the wall's own bed): with the
+  // knight pressed on the wall helper Pack Flankers stood beyond it. The stride's own hold: wallHeld, in
+  // pursue. To undo: return `at` here.
+  const ring = ringWall(state);
+  if (ring === null) return at;
+  const out = hypot(at.x - ring.x, at.y - ring.y);
+  const most = ring.r - e.radius;
+  if (!(out > most)) return at;
+  const share = most > 0 ? most / out : 0;
+  return { x: ring.x + (at.x - ring.x) * share, y: ring.y + (at.y - ring.y) * share };
 }
 
 function startTell(state: State, ctx: Ctx, e: Enemy, def: BodyDef, at: number, dx: number, dy: number): void {
@@ -1566,6 +1586,35 @@ function roundKnight(state: State, ctx: Ctx, e: Enemy, ai: Ai, to: Vec, straight
   return { x: lx * c - ly * s * turn, y: ly * c + lx * s * turn };
 }
 
+/** What the rounding may leave of a body's circle beyond a wall's line, in L: a bound of the arithmetic (as ./clip.ts has it), no number of the game. */
+const ROUNDING = 1e-9;
+
+/**
+ * Where a stride of a Pack Flanker's chase ends: as it was laid, or at the wall of a locked ring.
+ * RULED (the lead's pb131, Dec 13, 2026, 5:04 AM MT, his pb129 (2) carried to the stride): "the wall holds
+ * him from the first step on which he stands whole inside. In pursue, the stride of a Pack Flankers chase
+ * ends no further out than his circle may stand inside the wall, where he stood whole inside before it; the
+ * entry through the wall stays as built." MEASURED before it (tests/sim/enemies/flanker-ring-wall.test.ts,
+ * the clip of the goal alone laid): one stride of the walk round a knight pressed on the wall (roundKnight)
+ * ended beyond the wall.
+ * PICK (the ruling names no way of the hold): the stride's end is brought straight toward the ring's middle
+ * until his circle touches the wall from inside, as the goal is. To undo: the call in pursue.
+ * PICK (pb131 (2), "the hold stands him inside by the very measure your test reads"): he stood whole inside
+ * where his circle lay no more than the rounding beyond the wall's line; touching is inside (./hand.ts,
+ * insideRing). The bring may leave him a rounding beyond the line: he is held so on the next stride too.
+ * To undo: drop `+ ROUNDING`.
+ */
+function wallHeld(state: State, e: Enemy, was: Vec, to: Vec): Vec {
+  const ring = ringWall(state);
+  if (ring === null) return to;
+  const most = ring.r - e.radius;
+  if (hypot(was.x - ring.x, was.y - ring.y) > most + ROUNDING) return to;
+  const out = hypot(to.x - ring.x, to.y - ring.y);
+  if (!(out > most)) return to;
+  const share = most > 0 ? most / out : 0;
+  return { x: ring.x + (to.x - ring.x) * share, y: ring.y + (to.y - ring.y) * share };
+}
+
 /**
  * Pursuit at the body's gait: the motion of a body between its attacks.
  * A helper its boss stands still (O297; `Enemy.pausedUntil`, read through the contract's `pausedAt`;
@@ -1622,7 +1671,10 @@ function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
     const laid = moveRound(solids, was.x, was.y, e.radius, ux * stepLen, uy * stepLen);
     // The room of the crowd (./pack.ts): the stride as it was laid where it comes under no body's distance,
     // else turned along the body ahead, or not taken where the turn has no room.
-    const held = pack ? packStep(pack, was, laid, solids, ux === straight.x && uy === straight.y ? to : null, way) : laid;
+    const roomed = pack ? packStep(pack, was, laid, solids, ux === straight.x && uy === straight.y ? to : null, way) : laid;
+    // The wall of a locked ring holds the stride of a chase that heads past the knight (wallHeld, the
+    // lead's pb131). To undo: `roomed` for the call.
+    const held = !sent && to !== state.rider.pos ? wallHeld(state, e, was, roomed) : roomed;
     e.pos = held;
     e.vel = held === laid ? { x: ux * stepLen / dt, y: uy * stepLen / dt } : { x: (held.x - was.x) / dt, y: (held.y - was.y) / dt };
     if (sent && (e.pos.x !== sent.x || e.pos.y !== sent.y)) {
