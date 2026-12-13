@@ -92,10 +92,10 @@ describe('the list of the painted ring of the Fox Plunder-Rider\'s death', () =>
     expect(() => read(P, naming(twice), setsOf(twice), perPx, all)).toThrow(/names the key .* twice/);
     // a key the part holds no frame of, and a key the part holds no edge of
     for (const lacking of edges(RING)) expect(() => read(P, naming(RING), sets, perPx, all.filter((f) => f !== lacking)), lacking).toThrow(`holds no frame ${lacking} `);
-    // the set the index names: none at all, a set the part does not hold, other keys, the same keys in another order
-    expect(() => read(P, naming(RING, undefined), sets, perPx, all)).toThrow(/is not its set/);
+    // the set the index names: none at all, a set the part does not hold, fewer keys, more keys, the same keys in another order
+    expect(() => read(P, { ...NONE, coins: { ...NONE.coins, ring: RING } }, sets, perPx, all)).toThrow(/is not its set/);
     expect(() => read(P, naming(RING), SETS, perPx, all)).toThrow(/is not its set/);
-    expect(() => read(P, naming(RING), setsOf(RING.slice(1)), perPx, all)).toThrow(/is not its set/);
+    expect(() => read(P, naming(RING), setsOf(RING.slice(0, -1)), perPx, all)).toThrow(/is not its set/);
     expect(() => read(P, naming(RING), setsOf([...RING, 'another']), perPx, [...all, ...edges(['another'])])).toThrow(/is not its set/);
     expect(() => read(P, naming(RING), setsOf([...RING].reverse()), perPx, all)).toThrow(/is not its set/);
   });
