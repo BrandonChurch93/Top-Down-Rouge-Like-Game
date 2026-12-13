@@ -8,6 +8,89 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 4:25 AM MT, ROW O1995, THE REST: A TOUGHER BODY IN THE REAL LEVEL ON A CLEAR GROUND, THE STILL CHOSEN BY HAND (by script, no take; five commits over 44fcd752e9979850caeddb1ea28030aa2c3466d1, local and not pushed when this was written)
+
+THE FIVE, in order: 07149533 (the Hound's recipe line and the entry below), cc0f3711 (the test, RED BY INTENT), 651a9159 (the lever), d70d53d7 (the maker), and the commit that holds this entry (the record, the two sheets, this report).
+
+WORKING PICTURE, NOT APPROVED. A still by script is a proof of what the game draws: it judges no look and calls none finished (b5: the look sample is Brandon's first).
+
+WHAT IT HOLDS, a line a thing:
+- `src/world/bodies/dev/tougher-level.mjs`: the lever `--clear <seconds>` (commit 651a9159). From the tick the ride met a body well inside the view the same ride goes on for at most that long of the rules' clock and cuts him again each time he stands clearer of the other living bodies in the view, by a step named in the file. It rides by the rules alone in the bodies' page; no stored ride is played.
+- `tests/world/bodies/tougher-clear.test.ts` (commit cc0f3711, RED BY INTENT until the record): holds `assets-src/body-common/proof/tougher-clear.json`.
+- `assets-src/body-common/tougher-clear-proof.py` (commit d70d53d7): the maker (three ways: `--look`, `--draft --choose`, `--choose` with the fault lines). IT REMOVES NOTHING.
+- `assets-src/body-common/proof/tougher-clear.json` (911 lines, 27,158 B) and two sheets beside it, each named `Dusk Knight - A tougher body in the real level on a clear ground beside the tick the ride met it at, the still chosen by hand, WORKING PICTURE NOT APPROVED, at 100 percent and enlarged, <which>, seed 20261202 - <W>x<H>.jpg`: `the computer and the upright phone`, 2311x3417, 2,341,155 B; `the iPad and the sideways phone`, 2352x3596, 2,544,267 B (JPEG of quality 92).
+
+PICK (marked at the lever's l.67 with its UNDO; the mapper's row O1995, `work/OWED.md` l.2988; my record of Dec 8, 2026, "PICK 4, NOT DONE: no still is chosen by hand for a clear ground"; read as a working pick by floor reader 2 at 2:42 AM MT): the still for a clear ground is made now and does not wait on the look sample.
+
+WHAT "CLEAR" MEASURES AND WHAT IT DOES NOT: the gap from the body's rim to the rim of the nearest other living body whose ground point lies in the view, in thousandths of the body's radius. NOT MEASURED: the knight, the effects, the floor's props; of those my eye alone spoke when it chose. "MET AT" is the tick the ride met him: his first of the level for the first body a level's ride met; a body met after another was followed is met where the ride seeks again.
+
+MEASURED (each alone, niced, on the head named):
+- tsc `--noEmit -p .` on 651a9159: exit 0, 2:58:32 to 2:58:51 AM.
+- On 651a9159, 3:14:46 to 3:15:08 AM: `tests/world/bodies/tougher-clear.test.ts` exit 1, 6 failed of 6 (RED BY INTENT, the record not there); `tougher-level.test.ts` 8 passed; `tougher-more.test.ts` 7 passed; `page-rows.test.ts` 4 passed; `page-rows-all-tools.test.ts` 6 passed; `tests/data/assets-rows.test.ts` 3 passed.
+- THE FOUR STILLS RUNS, each one window a start on K1's line, a narrowed (sparse) tree (approved pictures NOT CHECKED, 172 of 172 not laid), HEAD 651a9159, seed 20261202, `--within 700 --clear 10`:
+  - wide: exit 0, 782 s (3:00:15 to 3:13:17 AM), 55 files, 17,786,945 B; the packer's highest memory UNKNOWN (one reading, 1,649 MB).
+  - iPad: exit 0, 838 s (3:16:29 to 3:30:27 AM), 149 files, 71,673,961 B; the packer's highest reading 1,556 MB of 20.
+  - upright phone: exit 0, 752 s (3:31:56 to 3:44:28 AM), 25 files, 11,052,882 B; the packer's highest reading 1,914 MB of 21.
+  - sideways phone: exit 0, 807 s (3:45:19 to 3:58:46 AM), 59 files, 26,959,317 B; the packer's highest reading 1,985 MB of 21.
+  - together 288 files, 127,473,105 B under the ignored `out/work/bodies/tougher-clear/`; they stay lying (their removal is by its own word); disk 4,237 MB before the first, 4,115 MB after the fourth; no browser left after any, /dev/shm 0.
+- THE MAKER, `python3 -B`, alone, niced, its bytes md5 dffde6501c3e74811b0a51c28a7fb783 (340 lines):
+  - run one (`--look`, without -B): exit 0, 8 s (4:01:07 to 4:01:15 AM); four LOOK sheets in the tree's scratch (2596x2898, 1820x1978, 3156x8908, 3092x1976). It left two python cache files under the ignored `assets-src/body-common/__pycache__/` (`sheet.cpython-314.pyc` 19,900 B, `differ.cpython-314.pyc` 4,803 B); they stay lying on floor reader 2's and K1's word; WHETHER THE TWO LAY THERE BEFORE: UNKNOWN.
+  - run two (`--draft`, 16 choices): exit 0, 2 s (4:11:54 to 4:11:56 AM), disk 4,037 to 4,032 MB; two draft sheets in the tree's scratch (2311x3277, 2,140,631 B; 2352x3400, 2,355,471 B); no new cache file. Both seen whole at about 0.45 and every picture cell and both legends at 100 percent. The look turned three whys (ticks unturned), the legend's "of 1 cuts", and the order: the maker is committed before the record is made, because the sheet's last line reads the tree when the sheet is laid.
+  - the maker turned by 8 lines after the draft (md5 1866b8ea32115a8cf30cf276fb41b6d4, 343 lines) and was committed alone (d70d53d7), so that the sheets are laid on a tree without an uncommitted file.
+  - run three (16 choices, the two fault lines; the runner set GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0): exit 0, 2 s (4:21:04 to 4:21:06 AM), disk 3,998 to 3,993 MB; the record and the two sheets, nothing else new, no new cache file. Both sheets seen whole (at 0.44 and 0.42) and both legends whole at 100 percent; each last line names d70d53d7 with no uncommitted file, and each says the stills were cut on 651a9159. The 24 picture cells were seen at 100 percent on the draft (same ticks), on the final in the whole view only.
+- AFTER THE RECORD, on d70d53d7 with the record and the two sheets lying uncommitted, 4:24:27 to 4:24:45 AM, each file alone in its own call: `tests/world/bodies/tougher-clear.test.ts` exit 0, 6 passed of 6 (the red turned green by the record); `tougher-level.test.ts` 8 passed; `tougher-more.test.ts` 7 passed; `page-rows.test.ts` 4 passed; `page-rows-all-tools.test.ts` 6 passed; `tests/data/assets-rows.test.ts` 3 passed. The status was the same three lines after each. tsc NOT run again: no .ts turned since 651a9159.
+
+WHAT THE RUNS MET (MEASURED by the lever, its logs):
+(T the body with the word, P without; the id of the body, the tick it was met at, its cuts, the gap of the first and of the last cut in radii)
+- wide: Crossbowman T, LA1.6, id 377, 10965, 1 cut, 24.08. Herald T, LA1.6, id 1535, 36586, 4 cuts, 9.40 to 13.25. Crossbowman P, LA1.6, id 1637, 38184, 15 cuts, 2.42 to 7.09. Herald P, LA1.5, id 1452, 35514, 1 cut, 18.79.
+- iPad: Crossbowman T, id 378, 10853, 2 cuts, 2.13 to 2.43. Herald T, id 1574, 36889, 29 cuts, 0.21 to 12.80. Crossbowman P, LA1.6, id 1595, 37309, 18 cuts, -0.18 to 5.92. Herald P, LA1.5, id 1478, 35590, 19 cuts, 7.28 to 12.47.
+- upright phone: Crossbowman T, id 385, 10860, 1 cut, 26.89. Herald T, id 1548, 36716, 2 cuts, 2.50 to 8.31. Crossbowman P, LA1.6, id 1589, 38336, 2 cuts. Herald P, LA1.5, id 1491, 35649, 1 cut, 19.37.
+- sideways phone: Crossbowman T, id 365, 10986, 1 cut, 21.39. Herald T, id 1484, 36023, 4 cuts, -0.06 to 2.95. Crossbowman P, LA1.6, id 1550, 37797, 1 cut, 25.91. Herald P, LA1.5, id 1382, 34987, 1 cut.
+- In no window was a plain Herald met in LA1.6 (the maker takes LA1.5's); no tougher body is in LA1.5.
+
+WHAT I SAW OF THE LOOK SHEETS: wide, upright phone and sideways phone whole at a reduced scale (about 0.39, 0.57, 0.43); the iPad's in six named pieces, all six, at about 0.49; then the finalists in 12 strips at 100 percent, each whole (24 field cuts). The cuts dropped at the reduced look were not seen at 100 percent.
+
+THE CHOICES, BY HAND, each with its why (window, body, word, tick, why; as the record holds them):
+- wide crossbowman tougher 10965 the only cut; he stands alone on open grass, nothing of the fight near him
+- wide herald tougher 36616 the last and clearest of four; alone on grass, one gem above him, the knight low in the field
+- wide crossbowman plain 38721 open grass round him, gems lying near; the horde stays in the field's upper corner and a tougher Herald at its lower edge
+- wide herald plain 35514 the only cut; on paving, with gems lying against him
+- ipad crossbowman tougher 10862 the clearer of two; another of his kind and three brutes stand close round him in the field
+- ipad herald tougher 37015 the last and clearest of his cuts; alone on grass beside a stone pillar
+- ipad crossbowman plain 37484 the last and clearest of his cuts; open ground round him, the horde at the field's right edge, gems below
+- ipad herald plain 35621 alone on paving, before his own horn ring opens round him
+- phoneUpright crossbowman tougher 10860 the only cut; he stands against a crate of the floor, so his ground is not clear
+- phoneUpright herald tougher 36716 the first of two; on paving with a brute near him; the other cut lies under the knight's strike
+- phoneUpright crossbowman plain 38366 the clearer of two; alone on bare ground
+- phoneUpright herald plain 35649 the only cut; alone on paving
+- phoneSideways crossbowman tougher 10986 the only cut; alone on grass
+- phoneSideways herald tougher 36043 no cut of four is clear; here his whole body shows, with blood, sparks and the knight's ice beside him
+- phoneSideways crossbowman plain 37797 the only cut; alone on grass
+- phoneSideways herald plain 34987 the only cut; alone on paving
+
+SEEN AGAIN on the final sheet at 100 percent (the iPad's tougher Crossbowman, tick 10862): besides the one of his kind at his right and the three brutes, a further crossbowman is cut by the field's left edge; the why on the sheet does not name him.
+
+A SECOND PICK, read by floor reader 2 at 4:09:37 AM as a working pick (pr247 (1)): THE LEVER MEASURES CLEAR AGAINST BODIES ALONE, so three of the eight tougher stills do not stand on a clear ground (the upright phone's Crossbowman at a crate; the sideways phone's Herald in blood, sparks and ice; the iPad's Crossbowman among his kind). I went on with these 16 and said each fault on the sheet. UNDO: a turn of the lever (a red test first) that weighs the floor's props, the gems and the knight's effects, and four new runs of about 13 minutes each.
+
+WHAT A FRESH EYE WOULD FAULT (by the kinds of kit/FAULTS.md), as the two sheets say it:
+- The computer and the upright phone: Three of the eight tougher stills of the two sheets do not stand on a clear ground (the upright phone's Crossbowman at a crate; the sideways phone's Herald in blood, sparks and ice; the iPad's Crossbowman among his kind), because clear is measured against bodies alone. ON THIS SHEET: the upright phone's tougher Crossbowman stands against a crate and his dark bow lies over its dark side, so at the game's size the bow is lost in the crate (one thing reads as another). The computer's plain Herald has gems lying against him, one over his banner's edge (parts pass through each other). The upright phone's tougher Herald has a brute at the upper edge of his box. The tougher Crossbowman is the darkest shape on the field and little of his inner drawing is left at the game's size (flat material), where the plain one keeps hood, leather and bow apart. In both kinds the Crossbowman's bolt carries a bright red and pink tip: a fresh eye would ask whether that is the danger colour on a weapon. The look itself is not judged here: it waits on Brandon's look sample.
+- The iPad and the sideways phone: Three of the eight tougher stills of the two sheets do not stand on a clear ground (the upright phone's Crossbowman at a crate; the sideways phone's Herald in blood, sparks and ice; the iPad's Crossbowman among his kind), because clear is measured against bodies alone. ON THIS SHEET: the sideways phone's tougher Herald has no clear cut of his four; in the chosen one blood drops lie over him and his banner, a struck brute flashes white at his feet and the knight's ice fills the field's corner (parts pass through each other; one thing reads as another: the white flash hides which body was struck). The iPad's tougher Crossbowman stands with another of his kind and three brutes close by, and the two dark Crossbowmen read as one group. The iPad's tougher Herald has a stone pillar at the edge of his box. At three times the tougher Herald shows a small red glint under his helm: a fresh eye would ask whether that is the danger colour on a body. The look itself is not judged here: it waits on Brandon's look sample.
+
+NOT RUN: the whole npm test; every test file but the six named; the build; tests/ui/carry.test.ts and tests/ui/carried-blanks.test.ts. NOT DONE: no still of a tougher body on a ground clear of props, gems and effects in three of eight (above); no plain Herald of LA1.6 (none met in any window); the look is not judged (b5); the baked record over Q1's pack and the two makers of boss-flash wait on the renewal of the stored rides (pr271 (3)); RED UNTIL THE PACK stands (bod235).
+
+
+MY SLIPS OF THIS STRETCH, named:
+- Commit (a) 07149533 was made before floor reader 2's CLEARED (the order); he read it after and passed it.
+- I wrote "269" for a draft of 313 lines.
+- `node --check` was run and told after, not named first.
+- The runner's execute bit was not tried: the first wide start did not begin ("Permission denied"); started by `bash` on K1's yes.
+- I named K1 "the server and the browser" as the run's heavy thing and NOT the packer the lever starts first (its l.87, about ten minutes of each run); told him at 3:07 AM while it ran, untouched.
+- The iPad's start line was typed with the runner's print turned into one more scratch file, which the line K1 read did not hold.
+- Long prints of tools (one `ls` of a whole folder at 3:07 AM); python in scratch for the keeper's answer (named in the entry below).
+- Floor reader 2 got my first mail of the choices without the files it named (no attachment); sent after.
+- Run two's helper `sheet.py` asked git for the tree's name and state without K1's two words (no lazy fetch, no optional locks); told K1 after; the next runner sets both.
+- I wrote into three whys what the cut did not show (a strike's marked ground; two of his kind and one brute for one and three; the horde's corner); the draft showed it and the three were turned before the record.
+
 ## Dec 13, 2026, 2:46 AM MT, AFTER THE HAND-IN OF ROW O443: FLOOR READER 2'S FOUR LINES SET RIGHT, THE PUSH, BOSS-FLASH AS RULED, THE KEEPER'S 50 CELLS (one commit over 44fcd752e9979850caeddb1ea28030aa2c3466d1: one line of the Hound's RECIPE.md and this entry). Takes none.
 
 - PASSED AND PUSHED: floor reader 2 PASSED 44fcd752 at 2:33:03 AM. Pushed forward once at 2:34:26 AM on K1's line to agent/world-bodies-o1607 (it read 11ca9aef before and 44fcd752 after, read back). Mailed to the lead as bod243 at 2:35 AM with the sheet as a file (2355x3148). RED UNTIL THE PACK (the lead's bod235).

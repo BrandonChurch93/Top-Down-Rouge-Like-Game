@@ -1,0 +1,911 @@
+{
+ "row": "O1995",
+ "tree": "651a915977a7e7da8a3854489f8f2e8d58a6a849, no uncommitted file of src/ or assets-src/",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "page": "Vite's dev server, not the built site",
+ "sources": {
+  "src/world/bodies/index.ts": "d9997e1f450d062bbe17d20905da89f73ff82343415a63356df67ee9fbe0482f"
+ },
+ "seed": 20261202,
+ "stepHz": 60,
+ "tier2FromLevel": 6,
+ "word": "Enemy.tougher",
+ "ride": "meet",
+ "within": 700,
+ "clearS": 10,
+ "stepMilliRadii": 250,
+ "measuredAgainst": "the other living bodies whose ground point lies in the view",
+ "notMeasured": [
+  "the knight",
+  "the effects",
+  "the floor's props"
+ ],
+ "metAtIs": "the tick the ride met him well inside the view: his first of the level for the first body a level's ride met; for a body met after another was followed, his first after the ride sought him again (while one is followed no other is watched)",
+ "windows": {
+  "wide": {
+   "width": 1920,
+   "height": 1080,
+   "looks": {
+    "enemy_la1_brigand_crossbowman": {
+     "tougher": {
+      "level": "LA1.6",
+      "id": 377,
+      "metAt": 10965,
+      "cuts": [
+       {
+        "tick": 10965,
+        "gapMilliRadii": 24080,
+        "others": 91,
+        "sha256": "cb200aad6c703b827a11f13bc39f3587e2a337621a186f3f9388f13e5136c37f"
+       }
+      ],
+      "ended": "he no longer lived or his ground point left the view",
+      "chosen": {
+       "tick": 10965,
+       "sha256": "cb200aad6c703b827a11f13bc39f3587e2a337621a186f3f9388f13e5136c37f",
+       "by": "hand",
+       "why": "the only cut; he stands alone on open grass, nothing of the fight near him"
+      }
+     },
+     "plain": {
+      "level": "LA1.6",
+      "id": 1637,
+      "metAt": 38184,
+      "cuts": [
+       {
+        "tick": 38184,
+        "gapMilliRadii": 2423,
+        "others": 145,
+        "sha256": "370b79d558381cb6010d69ba832b715e981f3875421a4fadc92fea0c8c51c927"
+       },
+       {
+        "tick": 38212,
+        "gapMilliRadii": 2740,
+        "others": 146,
+        "sha256": "d60899da25eca93177bffa10f9bf03876dc1b49acd01219c6650cf9725e397df"
+       },
+       {
+        "tick": 38222,
+        "gapMilliRadii": 3004,
+        "others": 147,
+        "sha256": "589c4d9b4a14b38639993a1457e6100cfc7e2472ad2d4bf95afde634614774d9"
+       },
+       {
+        "tick": 38225,
+        "gapMilliRadii": 3346,
+        "others": 147,
+        "sha256": "9001b18e7ee8ae1bd3a0d84194d45db5b5a7b8967edccc5abd121a569a012f81"
+       },
+       {
+        "tick": 38228,
+        "gapMilliRadii": 3701,
+        "others": 147,
+        "sha256": "b421752369badf9645e05adcca9da1c9a01f7bad4df802a526089d42b278ccb5"
+       },
+       {
+        "tick": 38231,
+        "gapMilliRadii": 4068,
+        "others": 147,
+        "sha256": "83f7112c0dd0bece15b0d268432e3cfdfc86e208b71e8d1b265ac705a25a7ab7"
+       },
+       {
+        "tick": 38702,
+        "gapMilliRadii": 4462,
+        "others": 124,
+        "sha256": "ccc429165a0e42ab73d1f39df071ca945a8598330c28ed1de735376a99bee9bc"
+       },
+       {
+        "tick": 38705,
+        "gapMilliRadii": 4784,
+        "others": 123,
+        "sha256": "06424de52f42e416596ad4ff34bf6f5652742696bbc47948a38e93c807bb81b6"
+       },
+       {
+        "tick": 38708,
+        "gapMilliRadii": 5182,
+        "others": 123,
+        "sha256": "4f2ea216173ce76d98fe453e2329fa5d2f02cb77d09d7b5b46eea03114e2087a"
+       },
+       {
+        "tick": 38710,
+        "gapMilliRadii": 5449,
+        "others": 123,
+        "sha256": "52e28cadb0f222d09571e80ce84b639d5befd3d1122c5b1c58957aa63a95eeda"
+       },
+       {
+        "tick": 38713,
+        "gapMilliRadii": 5753,
+        "others": 123,
+        "sha256": "de0faaf41e3ff922a023d5f05e2833de3d64b1d4e01b781a3a96eb82be56c1b6"
+       },
+       {
+        "tick": 38716,
+        "gapMilliRadii": 6140,
+        "others": 122,
+        "sha256": "841340f7cbd2d35c8e676b52e78a65f9e5a3c0f9273d85daa65d1644cbdf4a58"
+       },
+       {
+        "tick": 38718,
+        "gapMilliRadii": 6395,
+        "others": 122,
+        "sha256": "d89d10413dcd8b860b6134e1e23ea71adbd46af83b037b286151df24a2906f6b"
+       },
+       {
+        "tick": 38721,
+        "gapMilliRadii": 6715,
+        "others": 122,
+        "sha256": "fdae262d796970d6a79592524483510bf65c2463edea0721cb6d237a2d850b0c"
+       },
+       {
+        "tick": 38724,
+        "gapMilliRadii": 7091,
+        "others": 122,
+        "sha256": "4137e062ba063b95e949aae858f31169c6a6198cae099050a6b35ceeab3bc341"
+       }
+      ],
+      "ended": "the seconds ran out",
+      "chosen": {
+       "tick": 38721,
+       "sha256": "fdae262d796970d6a79592524483510bf65c2463edea0721cb6d237a2d850b0c",
+       "by": "hand",
+       "why": "open grass round him, gems lying near; the horde stays in the field's upper corner and a tougher Herald at its lower edge"
+      }
+     }
+    },
+    "enemy_la1_warhorn_herald": {
+     "tougher": {
+      "level": "LA1.6",
+      "id": 1535,
+      "metAt": 36586,
+      "cuts": [
+       {
+        "tick": 36586,
+        "gapMilliRadii": 9397,
+        "others": 124,
+        "sha256": "6863956c6ccaa8e4d3ea4b9cb7ab34342dfcd5a2b024c1058aa1c9e27383d1cd"
+       },
+       {
+        "tick": 36612,
+        "gapMilliRadii": 12554,
+        "others": 119,
+        "sha256": "cc7508025b21a911621ad2bf8c58edc0f0b44928639d941368a9d6933996c607"
+       },
+       {
+        "tick": 36614,
+        "gapMilliRadii": 12897,
+        "others": 119,
+        "sha256": "fcfca968868e2a6f2fdeabb437f1a9fd95eb8fdf8263f84ae6e2eb55ef4bece0"
+       },
+       {
+        "tick": 36616,
+        "gapMilliRadii": 13254,
+        "others": 120,
+        "sha256": "dcf7b29e53f27b20cce1ad561f3f49244adda8972d8cc680c6467ff5b81343d7"
+       }
+      ],
+      "ended": "the seconds ran out",
+      "chosen": {
+       "tick": 36616,
+       "sha256": "dcf7b29e53f27b20cce1ad561f3f49244adda8972d8cc680c6467ff5b81343d7",
+       "by": "hand",
+       "why": "the last and clearest of four; alone on grass, one gem above him, the knight low in the field"
+      }
+     },
+     "plain": {
+      "level": "LA1.5",
+      "id": 1452,
+      "metAt": 35514,
+      "cuts": [
+       {
+        "tick": 35514,
+        "gapMilliRadii": 18793,
+        "others": 133,
+        "sha256": "98d6a3e85c2fc34fda2ad0be4e75c81c36a3d4bfcc18443ec6a22d47dfca1242"
+       }
+      ],
+      "ended": "he no longer lived or his ground point left the view",
+      "chosen": {
+       "tick": 35514,
+       "sha256": "98d6a3e85c2fc34fda2ad0be4e75c81c36a3d4bfcc18443ec6a22d47dfca1242",
+       "by": "hand",
+       "why": "the only cut; on paving, with gems lying against him"
+      }
+     }
+    }
+   },
+   "notMet": {}
+  },
+  "phoneUpright": {
+   "width": 1179,
+   "height": 2556,
+   "looks": {
+    "enemy_la1_brigand_crossbowman": {
+     "tougher": {
+      "level": "LA1.6",
+      "id": 385,
+      "metAt": 10860,
+      "cuts": [
+       {
+        "tick": 10860,
+        "gapMilliRadii": 26886,
+        "others": 65,
+        "sha256": "57ac7bba6aed27382eb7450544ea78e31f0e18017fdc1025c5b75f3067331b59"
+       }
+      ],
+      "ended": "he no longer lived or his ground point left the view",
+      "chosen": {
+       "tick": 10860,
+       "sha256": "57ac7bba6aed27382eb7450544ea78e31f0e18017fdc1025c5b75f3067331b59",
+       "by": "hand",
+       "why": "the only cut; he stands against a crate of the floor, so his ground is not clear"
+      }
+     },
+     "plain": {
+      "level": "LA1.6",
+      "id": 1589,
+      "metAt": 38336,
+      "cuts": [
+       {
+        "tick": 38336,
+        "gapMilliRadii": 27820,
+        "others": 149,
+        "sha256": "5fd83cc4a677bfb9fbe9cb761b46d74b87d4cb4f8aa7f04931de24ddb282f67a"
+       },
+       {
+        "tick": 38366,
+        "gapMilliRadii": 28125,
+        "others": 148,
+        "sha256": "dcd1c6708200f8b40bdd8c292ec280d00d3da7c1c5f2fb12e98314209ff81e5f"
+       }
+      ],
+      "ended": "the seconds ran out",
+      "chosen": {
+       "tick": 38366,
+       "sha256": "dcd1c6708200f8b40bdd8c292ec280d00d3da7c1c5f2fb12e98314209ff81e5f",
+       "by": "hand",
+       "why": "the clearer of two; alone on bare ground"
+      }
+     }
+    },
+    "enemy_la1_warhorn_herald": {
+     "tougher": {
+      "level": "LA1.6",
+      "id": 1548,
+      "metAt": 36716,
+      "cuts": [
+       {
+        "tick": 36716,
+        "gapMilliRadii": 2497,
+        "others": 148,
+        "sha256": "a27c52cc53a5c2ab5c025b764926c7025d4e4f6f3f0135ea86d4bcc0545288a3"
+       },
+       {
+        "tick": 36762,
+        "gapMilliRadii": 8307,
+        "others": 145,
+        "sha256": "e377f793358e74addf21296a92d5830bb59c5e0bb0a98957bc4ccc1e87785cbb"
+       }
+      ],
+      "ended": "the seconds ran out",
+      "chosen": {
+       "tick": 36716,
+       "sha256": "a27c52cc53a5c2ab5c025b764926c7025d4e4f6f3f0135ea86d4bcc0545288a3",
+       "by": "hand",
+       "why": "the first of two; on paving with a brute near him; the other cut lies under the knight's strike"
+      }
+     },
+     "plain": {
+      "level": "LA1.5",
+      "id": 1491,
+      "metAt": 35649,
+      "cuts": [
+       {
+        "tick": 35649,
+        "gapMilliRadii": 19369,
+        "others": 130,
+        "sha256": "265952fbcbd96dde8c9025619536f3b9cb931f98917681edfb5178aa73c48112"
+       }
+      ],
+      "ended": "he no longer lived or his ground point left the view",
+      "chosen": {
+       "tick": 35649,
+       "sha256": "265952fbcbd96dde8c9025619536f3b9cb931f98917681edfb5178aa73c48112",
+       "by": "hand",
+       "why": "the only cut; alone on paving"
+      }
+     }
+    }
+   },
+   "notMet": {}
+  },
+  "ipad": {
+   "width": 2048,
+   "height": 1536,
+   "looks": {
+    "enemy_la1_brigand_crossbowman": {
+     "tougher": {
+      "level": "LA1.6",
+      "id": 378,
+      "metAt": 10853,
+      "cuts": [
+       {
+        "tick": 10853,
+        "gapMilliRadii": 2130,
+        "others": 26,
+        "sha256": "d2860ece1f88a7027fa1c9c6be98490e4ae2bbbab65b7c057e2785ad5b2cc535"
+       },
+       {
+        "tick": 10862,
+        "gapMilliRadii": 2431,
+        "others": 26,
+        "sha256": "60f6c3a2be4951e45249b6dc6261dfdfb13a724014e941d22f753156acedd18b"
+       }
+      ],
+      "ended": "the seconds ran out",
+      "chosen": {
+       "tick": 10862,
+       "sha256": "60f6c3a2be4951e45249b6dc6261dfdfb13a724014e941d22f753156acedd18b",
+       "by": "hand",
+       "why": "the clearer of two; another of his kind and three brutes stand close round him in the field"
+      }
+     },
+     "plain": {
+      "level": "LA1.6",
+      "id": 1595,
+      "metAt": 37309,
+      "cuts": [
+       {
+        "tick": 37309,
+        "gapMilliRadii": -183,
+        "others": 128,
+        "sha256": "4d8a1d70090c24a359ee437a2fbb70976f15407d59f49e006730ab386ffcd9cf"
+       },
+       {
+        "tick": 37447,
+        "gapMilliRadii": 143,
+        "others": 128,
+        "sha256": "a9e88bb9f1c09329607ccbc248ded8481fdccce57303310b470ae57abae66846"
+       },
+       {
+        "tick": 37450,
+        "gapMilliRadii": 503,
+        "others": 128,
+        "sha256": "1104c4ec822c5bba46ff997d5f1e5ec67d9c39a6680064f05c30d9f1cdf7cfdd"
+       },
+       {
+        "tick": 37458,
+        "gapMilliRadii": 772,
+        "others": 128,
+        "sha256": "04f020f93f39b1d019d762ec67b5071f9fbf70b4466d929ccd08d051254ee5a7"
+       },
+       {
+        "tick": 37460,
+        "gapMilliRadii": 1079,
+        "others": 128,
+        "sha256": "dcca610f8129a2d0efdc1de0b85dadf08d4cfca606e1ce9a40d33d71cd6ee40e"
+       },
+       {
+        "tick": 37462,
+        "gapMilliRadii": 1462,
+        "others": 128,
+        "sha256": "3d3c6fe8e27c0b18f897c3366e8886444e0953035e83a3697e1658be2560a4f9"
+       },
+       {
+        "tick": 37464,
+        "gapMilliRadii": 1896,
+        "others": 128,
+        "sha256": "c22e10c49214663cb6b5fc9c3dbb624f3a9d0424925898f4d784017b09df233a"
+       },
+       {
+        "tick": 37466,
+        "gapMilliRadii": 2362,
+        "others": 128,
+        "sha256": "bd793bcd915e3869b6f1a7eae34064c5b832cb2dce855834741d62230de14d1a"
+       },
+       {
+        "tick": 37468,
+        "gapMilliRadii": 2847,
+        "others": 128,
+        "sha256": "3ec2d2505fa687ecf1b1f53484aa6b57c136af0248fb9286e70cd936575e9dd0"
+       },
+       {
+        "tick": 37470,
+        "gapMilliRadii": 3343,
+        "others": 126,
+        "sha256": "ffbb84440025a9c2f9ca8769133c0ffe1055686debf9e4619d791cab802ce118"
+       },
+       {
+        "tick": 37471,
+        "gapMilliRadii": 3593,
+        "others": 125,
+        "sha256": "5c0cd4780d505d19f1f39a2f6d61f42b96025730da89b4e1a025fb97ce797930"
+       },
+       {
+        "tick": 37472,
+        "gapMilliRadii": 3844,
+        "others": 125,
+        "sha256": "b39f295fbe30df23e64e667037e3cbcc16f8930696f6294501ef58274d55b87c"
+       },
+       {
+        "tick": 37474,
+        "gapMilliRadii": 4264,
+        "others": 125,
+        "sha256": "dfff9824bed768fa3b7897aa6b0e6447f298f749e5710d9b9a93c90b84af55c5"
+       },
+       {
+        "tick": 37476,
+        "gapMilliRadii": 4615,
+        "others": 125,
+        "sha256": "3ba291ff803463bc7b8ce578baae26ac0e4573ec65c2675eef1aac1e0857c3e6"
+       },
+       {
+        "tick": 37478,
+        "gapMilliRadii": 4960,
+        "others": 124,
+        "sha256": "6652d35a06c95dd2613363db96c4063b2ce20a14c52ca636bcff3c4f8dfdbfe0"
+       },
+       {
+        "tick": 37480,
+        "gapMilliRadii": 5300,
+        "others": 124,
+        "sha256": "dc2e1aa8e70dbbde278c8bea2da89bd3edcf10c58a4ca2d210e2e23fd6dec9de"
+       },
+       {
+        "tick": 37482,
+        "gapMilliRadii": 5633,
+        "others": 124,
+        "sha256": "67ea972f3f9fd8972c6aff6cbc2a1843886b2613f55d7031f2aef006799da54e"
+       },
+       {
+        "tick": 37484,
+        "gapMilliRadii": 5916,
+        "others": 124,
+        "sha256": "b099e751c19ecdf408539e62faac32cf32a9e363d1a68cbdf68f5f615667fbf5"
+       }
+      ],
+      "ended": "the seconds ran out",
+      "chosen": {
+       "tick": 37484,
+       "sha256": "b099e751c19ecdf408539e62faac32cf32a9e363d1a68cbdf68f5f615667fbf5",
+       "by": "hand",
+       "why": "the last and clearest of his cuts; open ground round him, the horde at the field's right edge, gems below"
+      }
+     }
+    },
+    "enemy_la1_warhorn_herald": {
+     "tougher": {
+      "level": "LA1.6",
+      "id": 1574,
+      "metAt": 36889,
+      "cuts": [
+       {
+        "tick": 36889,
+        "gapMilliRadii": 205,
+        "others": 143,
+        "sha256": "a2aa2799985d7df46f4b20baf3295275ac24b10b56c773da8068ac921260a8af"
+       },
+       {
+        "tick": 36895,
+        "gapMilliRadii": 881,
+        "others": 142,
+        "sha256": "6b1cebeb71c2fbeb3f3f5a8141f7456e5d6eb37fc6993e9d1a48cc5178f68b37"
+       },
+       {
+        "tick": 36896,
+        "gapMilliRadii": 1356,
+        "others": 142,
+        "sha256": "705b15bcb10f9b7faa33e3e03ede7e30111eb926fc08077099ed5d809a024d43"
+       },
+       {
+        "tick": 36897,
+        "gapMilliRadii": 1858,
+        "others": 142,
+        "sha256": "4755d5b6f4b699bf47ed8270ac7fecce88e8dfce4d5c32ed66d9d6284f11a0a5"
+       },
+       {
+        "tick": 36898,
+        "gapMilliRadii": 2378,
+        "others": 142,
+        "sha256": "4cabf0dd2884b0e64d120d2816bb1c69c01ec1cb290954cbc9b332c9be49189a"
+       },
+       {
+        "tick": 36899,
+        "gapMilliRadii": 2910,
+        "others": 142,
+        "sha256": "17bb15757e89b59fb5c09604f92ecb56d8dd5ece2657fd7e8ad4cc4e15cd88dd"
+       },
+       {
+        "tick": 36900,
+        "gapMilliRadii": 3450,
+        "others": 142,
+        "sha256": "56ed346ab843179c7e1a18f214f833fc7edc529d11b5b7b2fb44cd9a3938065e"
+       },
+       {
+        "tick": 36901,
+        "gapMilliRadii": 3994,
+        "others": 142,
+        "sha256": "10204b8dbbba2022c74c58f79a22f98a1097175cef3ff17b2f58b1997e41f44c"
+       },
+       {
+        "tick": 36902,
+        "gapMilliRadii": 4543,
+        "others": 142,
+        "sha256": "55df335b89b3be3b6d083abbafb1dedad9bb4da593e4fcd459845371f21d8105"
+       },
+       {
+        "tick": 36903,
+        "gapMilliRadii": 5093,
+        "others": 142,
+        "sha256": "1b148a60964ff26f3f9ecc1a5f7c452374af1c54890c7e166e8af700e7404e94"
+       },
+       {
+        "tick": 36979,
+        "gapMilliRadii": 5346,
+        "others": 127,
+        "sha256": "1ef082c58c95a6d69863a34fde12824e4f366b5addbb134abc44c724c5449b8c"
+       },
+       {
+        "tick": 36981,
+        "gapMilliRadii": 5758,
+        "others": 128,
+        "sha256": "fbc533902ea0e8ac3198eacd16bf1ac367c79a22e0824743c120f53da2195482"
+       },
+       {
+        "tick": 36983,
+        "gapMilliRadii": 6168,
+        "others": 128,
+        "sha256": "f945175a553661bee0ad2dc603ff9cbed30dff79e671705e384a9023796b4fd6"
+       },
+       {
+        "tick": 36985,
+        "gapMilliRadii": 6578,
+        "others": 128,
+        "sha256": "a8999c2543cc8fced296d61170dd93230a2d6cd391f5e9651233d2b247fdae4e"
+       },
+       {
+        "tick": 36987,
+        "gapMilliRadii": 6987,
+        "others": 128,
+        "sha256": "6fcfae2b2e469663a31f2dd46ca381441e861036fd76694ffbdc9ae2e599b2af"
+       },
+       {
+        "tick": 36989,
+        "gapMilliRadii": 7396,
+        "others": 128,
+        "sha256": "c8cb89601a800b0834462620ded9bcb440ef96f6b153145eb085a831efc1b292"
+       },
+       {
+        "tick": 36991,
+        "gapMilliRadii": 7805,
+        "others": 128,
+        "sha256": "f2e5818d876243cef002e17d02150c2d9e8915a4a3b82ee6505071192c0951ca"
+       },
+       {
+        "tick": 36993,
+        "gapMilliRadii": 8215,
+        "others": 128,
+        "sha256": "ab651acde277404950af3890d202315e919ce8eee518a58d7d0320d940464362"
+       },
+       {
+        "tick": 36995,
+        "gapMilliRadii": 8625,
+        "others": 128,
+        "sha256": "33999cda1ccb21574e909372a361dfbf735242138eba010227c677c6a13817ec"
+       },
+       {
+        "tick": 36997,
+        "gapMilliRadii": 9036,
+        "others": 126,
+        "sha256": "630eb221b27d67e03b563060774379d01c8edb2badadaa766998f0002818b4f0"
+       },
+       {
+        "tick": 36999,
+        "gapMilliRadii": 9448,
+        "others": 127,
+        "sha256": "5a944bb8881510cba7bfcd39e3b983d90df3c6f4705a59771558c9ccf7d34f64"
+       },
+       {
+        "tick": 37001,
+        "gapMilliRadii": 9862,
+        "others": 128,
+        "sha256": "4b1c8d6ba806a876ba64f85e9b3b2c8b588525d976ca9bb20565545e505a2554"
+       },
+       {
+        "tick": 37003,
+        "gapMilliRadii": 10276,
+        "others": 127,
+        "sha256": "d2c707b37c9a5e53004aab3c565446534522863cb8bbf751c09c5e5981b65480"
+       },
+       {
+        "tick": 37005,
+        "gapMilliRadii": 10692,
+        "others": 127,
+        "sha256": "5e78deb6ae3b1a316741d3f6b4c63d2309a5c39f742086e9505b00c8f5ee0467"
+       },
+       {
+        "tick": 37007,
+        "gapMilliRadii": 11110,
+        "others": 128,
+        "sha256": "7952247d2ba7f50ca15786b836868f9410a4039bb0f2ea37f5d2bcb237d7defc"
+       },
+       {
+        "tick": 37009,
+        "gapMilliRadii": 11529,
+        "others": 128,
+        "sha256": "0ed163383070835da02dd957b8dbb711100b0bea1ba7ee1f141c599cc53dcb12"
+       },
+       {
+        "tick": 37011,
+        "gapMilliRadii": 11950,
+        "others": 128,
+        "sha256": "2aacd08cebb33d7e09d82a74374edb5e9c4d41ff9efa7af816f312ff1913cce9"
+       },
+       {
+        "tick": 37013,
+        "gapMilliRadii": 12372,
+        "others": 128,
+        "sha256": "d8f184a9f5351d4e698f8c0e4aca2b6af64e3d3218cbefd4d5e2b455e7b34ee2"
+       },
+       {
+        "tick": 37015,
+        "gapMilliRadii": 12796,
+        "others": 128,
+        "sha256": "ef0a75179d2f0d753f2a0fc4e114e60ef35dcca95c3ad8d9ac1e82f86cecee21"
+       }
+      ],
+      "ended": "he no longer lived or his ground point left the view",
+      "chosen": {
+       "tick": 37015,
+       "sha256": "ef0a75179d2f0d753f2a0fc4e114e60ef35dcca95c3ad8d9ac1e82f86cecee21",
+       "by": "hand",
+       "why": "the last and clearest of his cuts; alone on grass beside a stone pillar"
+      }
+     },
+     "plain": {
+      "level": "LA1.5",
+      "id": 1478,
+      "metAt": 35590,
+      "cuts": [
+       {
+        "tick": 35590,
+        "gapMilliRadii": 7279,
+        "others": 121,
+        "sha256": "bd618c3fa4ed2b075fe7c79fc0af7870e78ccd398eef9a8e438294944ef4c09f"
+       },
+       {
+        "tick": 35606,
+        "gapMilliRadii": 7535,
+        "others": 120,
+        "sha256": "5866378ebc15d030fbfb5fb0ab4096244735f60b757a557fd96b79a05d78cb94"
+       },
+       {
+        "tick": 35621,
+        "gapMilliRadii": 7786,
+        "others": 118,
+        "sha256": "5333075e94316dd0becc28b8532f1a1be59de65d09c45df9bda068c21dc18e00"
+       },
+       {
+        "tick": 35623,
+        "gapMilliRadii": 8072,
+        "others": 118,
+        "sha256": "dad2b6cf0157eddfb4c0b8c9eb43ffbbb158efa417bce559239992a95b94b505"
+       },
+       {
+        "tick": 35625,
+        "gapMilliRadii": 8359,
+        "others": 118,
+        "sha256": "2840c376dc2650573287c904cd8a640ccaf251f313669753f911eb93fee69d78"
+       },
+       {
+        "tick": 35627,
+        "gapMilliRadii": 8647,
+        "others": 118,
+        "sha256": "f43f5637748cffe49e549abd4da794e3e057af910d03ddd2f4fca7d4c06146e4"
+       },
+       {
+        "tick": 35629,
+        "gapMilliRadii": 8936,
+        "others": 118,
+        "sha256": "592851e80364eecf355ca4ba27fa532c481fa30741fc58f6bbaa33b324ca8763"
+       },
+       {
+        "tick": 35631,
+        "gapMilliRadii": 9225,
+        "others": 118,
+        "sha256": "0c173edf20bac418ffcbb67cd49397c7781f443489ad16b854308ec5f9a51949"
+       },
+       {
+        "tick": 35633,
+        "gapMilliRadii": 9515,
+        "others": 119,
+        "sha256": "e1c6c539a3ccb25738cda7e31876143acf7e87d55d468b41fc14bc02186c69bb"
+       },
+       {
+        "tick": 35635,
+        "gapMilliRadii": 9806,
+        "others": 120,
+        "sha256": "b386ce1e3d1a003f7450feea915340f4b6a4e7106f1e4a367f6494abebc8ba72"
+       },
+       {
+        "tick": 35637,
+        "gapMilliRadii": 10098,
+        "others": 121,
+        "sha256": "25c648ed2c6a8685b32f441bbdbc06cc22ace3620e460872add228e4321b8656"
+       },
+       {
+        "tick": 35639,
+        "gapMilliRadii": 10391,
+        "others": 121,
+        "sha256": "82599583c6ddec923df22c001e5724cb207f294dfb267014c7757505c68095f9"
+       },
+       {
+        "tick": 35641,
+        "gapMilliRadii": 10685,
+        "others": 121,
+        "sha256": "92116e2e72846eabbdf848099c86f64654c0d5e9c2541703f67f91f6cd0c841e"
+       },
+       {
+        "tick": 35643,
+        "gapMilliRadii": 10980,
+        "others": 121,
+        "sha256": "b1ede66b17255a165f2898203fe46ded4905cdbdfdb5ef054dbf40fc8d72abe3"
+       },
+       {
+        "tick": 35645,
+        "gapMilliRadii": 11275,
+        "others": 121,
+        "sha256": "7c78ddfe918c8885b1f7a3aa972c84624ebeb967f3cdfeb8eb2cce0c015d230b"
+       },
+       {
+        "tick": 35647,
+        "gapMilliRadii": 11572,
+        "others": 121,
+        "sha256": "031806405533a5cd1240e6887a418df23db4341eba950e27a75838e9750a7eb3"
+       },
+       {
+        "tick": 35649,
+        "gapMilliRadii": 11870,
+        "others": 121,
+        "sha256": "2b13e6f7d22e38bf2d5ef5f20c18298ecaf9d6855c86eed561372bf20afbc768"
+       },
+       {
+        "tick": 35651,
+        "gapMilliRadii": 12168,
+        "others": 120,
+        "sha256": "93ba26ae08a2f45a4059a351d4328970868f00a51a5b971e721a1c2f53f05cff"
+       },
+       {
+        "tick": 35653,
+        "gapMilliRadii": 12468,
+        "others": 119,
+        "sha256": "3e72f488ce99d7a8b5000314ccdb8b6c2ef46769c22ab5757d257bfa559d2cee"
+       }
+      ],
+      "ended": "he no longer lived or his ground point left the view",
+      "chosen": {
+       "tick": 35621,
+       "sha256": "5333075e94316dd0becc28b8532f1a1be59de65d09c45df9bda068c21dc18e00",
+       "by": "hand",
+       "why": "alone on paving, before his own horn ring opens round him"
+      }
+     }
+    }
+   },
+   "notMet": {}
+  },
+  "phoneSideways": {
+   "width": 2556,
+   "height": 1179,
+   "looks": {
+    "enemy_la1_brigand_crossbowman": {
+     "tougher": {
+      "level": "LA1.6",
+      "id": 365,
+      "metAt": 10986,
+      "cuts": [
+       {
+        "tick": 10986,
+        "gapMilliRadii": 21393,
+        "others": 86,
+        "sha256": "9f102ae061b230f008d1badb672b8dfda0d3fb1005f46b807ef14a8b0b5c60e8"
+       }
+      ],
+      "ended": "he no longer lived or his ground point left the view",
+      "chosen": {
+       "tick": 10986,
+       "sha256": "9f102ae061b230f008d1badb672b8dfda0d3fb1005f46b807ef14a8b0b5c60e8",
+       "by": "hand",
+       "why": "the only cut; alone on grass"
+      }
+     },
+     "plain": {
+      "level": "LA1.6",
+      "id": 1550,
+      "metAt": 37797,
+      "cuts": [
+       {
+        "tick": 37797,
+        "gapMilliRadii": 25905,
+        "others": 132,
+        "sha256": "9744e824a0cfcb9b07b0ae851dc809eb0447b75c93f7e0ed4b670477a689a833"
+       }
+      ],
+      "ended": "the seconds ran out",
+      "chosen": {
+       "tick": 37797,
+       "sha256": "9744e824a0cfcb9b07b0ae851dc809eb0447b75c93f7e0ed4b670477a689a833",
+       "by": "hand",
+       "why": "the only cut; alone on grass"
+      }
+     }
+    },
+    "enemy_la1_warhorn_herald": {
+     "tougher": {
+      "level": "LA1.6",
+      "id": 1484,
+      "metAt": 36023,
+      "cuts": [
+       {
+        "tick": 36023,
+        "gapMilliRadii": -58,
+        "others": 139,
+        "sha256": "713c83b85e5747bc13e7cf655e8ed8667faf213348127b963b766c1cab88176d"
+       },
+       {
+        "tick": 36039,
+        "gapMilliRadii": 262,
+        "others": 137,
+        "sha256": "ec66c8978b0bd56d4eea8539d821fc2c22d6b0880c7893f5d58ef30144d701a2"
+       },
+       {
+        "tick": 36041,
+        "gapMilliRadii": 601,
+        "others": 137,
+        "sha256": "7a89484189d138f3ae2aa03fe40aa6daaaf2e008431d2033712fc521b2b7fad0"
+       },
+       {
+        "tick": 36043,
+        "gapMilliRadii": 2946,
+        "others": 135,
+        "sha256": "e2999855094ff6d7106c631b77006219452cb2af448fcd950c9df7cbeb1b682c"
+       }
+      ],
+      "ended": "the seconds ran out",
+      "chosen": {
+       "tick": 36043,
+       "sha256": "e2999855094ff6d7106c631b77006219452cb2af448fcd950c9df7cbeb1b682c",
+       "by": "hand",
+       "why": "no cut of four is clear; here his whole body shows, with blood, sparks and the knight's ice beside him"
+      }
+     },
+     "plain": {
+      "level": "LA1.5",
+      "id": 1382,
+      "metAt": 34987,
+      "cuts": [
+       {
+        "tick": 34987,
+        "gapMilliRadii": 23117,
+        "others": 133,
+        "sha256": "869d6710bf2f88bd2716174661156cc5bcdc082a343cc30b212c618f8d488c46"
+       }
+      ],
+      "ended": "he no longer lived or his ground point left the view",
+      "chosen": {
+       "tick": 34987,
+       "sha256": "869d6710bf2f88bd2716174661156cc5bcdc082a343cc30b212c618f8d488c46",
+       "by": "hand",
+       "why": "the only cut; alone on paving"
+      }
+     }
+    }
+   },
+   "notMet": {}
+  }
+ },
+ "sheets": [
+  "Dusk Knight - A tougher body in the real level on a clear ground beside the tick the ride met it at, the still chosen by hand, WORKING PICTURE NOT APPROVED, at 100 percent and enlarged, the computer and the upright phone, seed 20261202 - 2311x3417.jpg",
+  "Dusk Knight - A tougher body in the real level on a clear ground beside the tick the ride met it at, the still chosen by hand, WORKING PICTURE NOT APPROVED, at 100 percent and enlarged, the iPad and the sideways phone, seed 20261202 - 2352x3596.jpg"
+ ]
+}
