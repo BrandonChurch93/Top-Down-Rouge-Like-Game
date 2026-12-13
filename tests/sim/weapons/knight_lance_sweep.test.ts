@@ -15,6 +15,11 @@
 //   (2) THE BEAT `couched` IS SAID AT THE KNIGHT'S PLACE OF THE TICK IT IS SAID ON (knight_lance.ts l.56).
 //   (3) THE BEAT OF AN ATTACK'S START, `fire` OR `couchedThrust`, IS SAID AT THE KNIGHT'S PLACE OF THAT TICK
 //       (knight_lance.ts l.62). The tests that read a beat's place read it of a knight who stands.
+//   (4) A TURN OF THE LIMIT ITSELF, TO THE LAST BIT, KEEPS THE COUCH; THE LEAST TURN PAST IT BREAKS IT
+//       (knight_lance.ts l.28). The plan's word, game-plan/BALANCE-weapons.md l.193, "inside 25 deg", does not
+//       say which side the limit itself falls on. ROW O3456, THE LEAD'S PICK (kp105 (1), Dec 12, 2026,
+//       9:12 PM MT, the keeper's pick taken): "as built: a turn of exactly the limit keeps the couch, it
+//       breaks past the limit only". One test, added after the sweep's own head.
 //
 // AND THE PREMISES, said from the data, by which a change of l.79 and one of l.140 move no outcome:
 //   (a) at the shortest period a build may have (`cooldown_min_s`) the hit span of the jab and of the couched
@@ -23,9 +28,10 @@
 //   (b) the jab's pierce (`w_lance_jab_pierce`) is above nought, so the word a guard reads at l.140 is true.
 //
 // The beds stand on the view of 1 BY NAME (helper.ts, weaponFixture: BED_VIEW); no test of this file reads
-// the view. Every loop is a count of ticks. No number of the game is typed: every time, share and limit is
-// read from the data or from the build the game made.
+// the view. Every loop is a count of ticks, of a list or of the search's nudges. No number of the game is
+// typed: every time, share and limit is read from the data or from the build the game made.
 import { describe, expect, it, vi } from 'vitest';
+import { atan2 } from '../../../src/core/math';
 import { settingNumber } from '../../../src/data/index';
 import { stepSeconds } from '../../../src/sim/contract/index';
 import type { Vec } from '../../../src/sim/contract/index';
@@ -51,6 +57,10 @@ const NO_TURN = 0;
 const ASKEW = 1 / 4;
 /** No count: the word for nothing. No number of the game. */
 const NOUGHT = 0;
+/** The nudges tried each side of a reckoned length in the search for a step on the limit. The test's own count. */
+const SEARCH = 64;
+/** The least share by which one number of the machine is told from the next. No number of the game. */
+const BIT = Number.EPSILON;
 
 const ID = 'knight_lance';
 const rows = checkRows(ID);
@@ -92,6 +102,44 @@ function watch(fx: WeaponFixture, ticks: number, each: (i: number) => number): T
 
 const of = (told: Told[], ...beats: string[]): Told[] => told.filter((b) => beats.includes(b.beat));
 
+/**
+ * One tick of a knight whose step of that tick is laid by the test's hand to the bit: from the field's nought to
+ * `step`, the view moved as he is. The weapon reads his step as the difference of the two places, and a
+ * difference from nought is the place itself.
+ */
+function stepped(fx: WeaponFixture, step: Vec): void {
+  const r = fx.state.rider;
+  const far = Math.hypot(step.x, step.y);
+  fx.state.view.x += step.x - r.pos.x;
+  fx.state.view.y += step.y - r.pos.y;
+  r.prev = { x: NOUGHT, y: NOUGHT };
+  r.pos = { x: step.x, y: step.y };
+  ridden(fx, step.x / far, step.y / far);
+}
+
+/**
+ * Two steps of the length `far` about the turn limit, as the weapon reckons a heading (core/math, atan2): `on`,
+ * whose heading is the limit TO THE LAST BIT, and `past`, whose heading is the least the search finds above
+ * the limit. The reckoned step, its two parts nudged a bit at a time. The search has a bound and throws where
+ * it finds either of them not.
+ */
+function aboutTheLimit(far: number): { on: Vec; past: Vec } {
+  const x = far * Math.cos(limit);
+  const y = far * Math.sin(limit);
+  let on: Vec | null = null;
+  let past: Vec | null = null;
+  for (let i = -SEARCH; i <= SEARCH; i++) {
+    for (let j = -SEARCH; j <= SEARCH; j++) {
+      const at = { x: x * (1 + i * BIT), y: y * (1 + j * BIT) };
+      const heading = atan2(at.y, at.x);
+      if (heading === limit) on ??= at;
+      if (heading > limit && (past === null || heading < atan2(past.y, past.x))) past = at;
+    }
+  }
+  if (on === null || past === null) throw new Error('the search found no step on the turn limit to the last bit, or none past it');
+  return { on, past };
+}
+
 describe('knight_lance.ts, the sweep: the premises, from the data', () => {
   it.each([{ name: 'the jab', couched: false }, { name: 'the couched thrust', couched: true }])('l.79: at the shortest period a build may have the hit span of $name is a tick long or more', ({ couched }) => {
     const times = lanceTimes(couched);
@@ -120,6 +168,39 @@ describe('knight_lance.ts, the sweep: a couch begun on the slot\'s first tick (k
     expect(couch).toBeGreaterThan(LEG);
     const told = watch(fx, LEG + couch + SPARE, (i) => NO_TURN + (i < LEG ? SWING : 2 * SWING) * limit);
     expect(of(told, 'couched').map((b) => b.at)[0]).toBe(couch);
+  });
+});
+
+describe('knight_lance.ts, row O3456: a turn of the limit itself (knight_lance.ts l.28; the lead\'s kp105 (1): as built stands)', () => {
+  /** A couch begun on the heading nought, then every step on `turned`: the tick from the ride's start at which `couched` is first said. */
+  const couchedAt = (r: CheckRow, turned: Vec): number | undefined => {
+    const fx = weaponFixture(ID, r.rank, r.form);
+    const far = Math.hypot(turned.x, turned.y);
+    const straight = { x: far, y: NOUGHT };
+    // The premise: the first leg is on no turn at all.
+    expect(atan2(straight.y, straight.x)).toBe(NO_TURN);
+    const told: number[] = [];
+    fx.ctx.takeEvents();
+    for (let i = 0; i < LEG + fx.ctx.ticks(couchOf(r)) + SPARE; i++) {
+      run(fx, 1, () => stepped(fx, i < LEG ? straight : turned));
+      for (const e of fx.ctx.takeEvents()) if (e.type === 'weaponFired' && e.beat === 'couched') told.push(i);
+    }
+    return told[0];
+  };
+
+  it('on every row: a turn of the limit itself, to the last bit, keeps the couch, and `couched` comes the couch time after the ride began; the least turn past it breaks the couch, and `couched` comes the couch time after the turn', () => {
+    for (const r of rows) {
+      const fx = weaponFixture(ID, r.rank, r.form);
+      const couch = fx.ctx.ticks(couchOf(r));
+      // The premise: the couch is longer than the first leg, so the turn comes inside it.
+      expect(couch, r.label).toBeGreaterThan(LEG);
+      const { on, past } = aboutTheLimit(fx.state.build.derived.mountSpeed * stepSeconds());
+      // The premises: the one step is on the limit to the last bit, the other past it.
+      expect(atan2(on.y, on.x), r.label).toBe(limit);
+      expect(atan2(past.y, past.x), r.label).toBeGreaterThan(limit);
+      expect(couchedAt(r, on), r.label).toBe(couch);
+      expect(couchedAt(r, past), r.label).toBe(LEG + couch);
+    }
   });
 });
 
