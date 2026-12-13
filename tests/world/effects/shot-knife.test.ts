@@ -84,7 +84,7 @@ function farFrom(p: Part, x: number, y: number): number {
   let inside = true, least = Number.POSITIVE_INFINITY;
   for (let i = 0; i < pts.length; i++) {
     const [ax, ay] = pts[i]!, [bx, by] = pts[(i + 1) % pts.length]!;
-    if ((bx - ax) * (v - ay) - (by - ay) * (u - ax) < 0) inside = false;
+    if ((bx - ax) * (v - ay) - (by - ay) * (u - ax) > 0) inside = false;
     const t = Math.max(0, Math.min(1, ((u - ax) * (bx - ax) + (v - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)));
     least = Math.min(least, Math.hypot(u - ax - t * (bx - ax), v - ay - t * (by - ay)));
   }
@@ -92,9 +92,9 @@ function farFrom(p: Part, x: number, y: number): number {
 }
 
 describe('whose missile a shot is, by the scene\'s word `by` (src/contracts/world.ts, WorldItem.by)', () => {
-  it('names the knife for the body that throws knives, a body of the data, and for no other', () => {
+  it('names the knife for the body that throws knives, a body of the data, and for no other (the three bodies of fx141 name pieces of their own: tests/world/effects/shot-thrown.test.ts)', () => {
     const ids = JSON.stringify(catalogue);
-    expect(Object.keys(THROWN)).toEqual([FOX]);
+    expect(Object.keys(THROWN).filter((id) => THROWN[id] === LEG_KNIFE)).toEqual([FOX]);
     expect(THROWN[FOX]).toBe(LEG_KNIFE);
     for (const id of Object.keys(THROWN)) expect(ids).toContain(`"${id}"`);
   });

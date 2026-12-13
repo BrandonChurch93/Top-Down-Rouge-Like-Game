@@ -20,6 +20,9 @@ import { mutationLines, weaponLines } from '../../../src/world/effects/index';
 import { SPARKS } from '../../../src/world/effects/mutations';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { FLARE, flareShare, paintUnder } from '../../../src/world/effects/flare';
+import { settingNumber } from '../../../src/data/index';
+import { ticksOf } from '../../../src/sim/contract/ticks';
+import { BELL_PART, bellStands } from '../../../src/world/effects/open';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
@@ -68,6 +71,13 @@ const LAYS_LIGHT = [
 ] as const;
 /** The line whose paint is laid stronger where it stands alone, by the share of its two named strengths (flare-flashing.test.ts, PAINT_STRONGER_ALONE). */
 const aloneOver = (look: string): number => (look === 'mutation_storm' ? SPARKS.bodyAlone / SPARKS.body : 1);
+/**
+ * How much of a piece that LEAVES by a count of its own still stands (open.ts, `twice`, the word `stands`): the Thunder
+ * Bell's bolt alone (bellStands; tests/world/effects/bell-reads.test.ts holds its even steps), 1 for every other picture.
+ * Such a piece is weighed AFTER its paint was raised and held at 1: the clause below holds of what it lays whole, and the
+ * picture is that, weighed. Where nothing is held at 1 the two are one number.
+ */
+const standsOf = (look: string, frame: string, item: WorldItem): number => (look === 'thunder_bell' && frame === `${BELL_PART}/bolt` ? bellStands(item.t, ticksOf(settingNumber('w_bell_hit_s'))) : 1);
 /**
  * The lines whose every paint under a light is HELD AT 1 for the items of this file, so that no free raise shows in it: the Rune Stones' trace
  * (its nearest length is whole paint already, tests/world/effects/stone-reads.test.ts, O2742) and the Storm Falcons' strike and crackle (their
@@ -124,10 +134,12 @@ describe('the added light of a knight\'s blow with Flashing on: at a share of it
         const light = c.rest[ALPHA_AT] as number, was = (alone[nth]!.rest[ALPHA_AT] as number) / aloneOver(l.look);
         const want = was + (raise * (1 - share) * light) / share;
         expect(light, where).toBeGreaterThan(0);
-        expect(p!.rest[ALPHA_AT] as number, `${where}: the paint under a light`).toBeCloseTo(Math.min(1, want), CLOSE);
+        const left = standsOf(l.look, c.frame, item);
+        expect(left, `${where}: a light is laid of a piece that stands`).toBeGreaterThan(0);
+        expect(p!.rest[ALPHA_AT] as number, `${where}: the paint under a light`).toBeCloseTo(left * Math.min(1, want / left), CLOSE);
         const s = seen.get(l.look) ?? { pairs: 0, free: 0 };
         s.pairs++;
-        if (want < 1) s.free++;
+        if (want / left < 1) s.free++;
         seen.set(l.look, s);
       });
     }

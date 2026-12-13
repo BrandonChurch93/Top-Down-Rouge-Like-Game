@@ -1,0 +1,175 @@
+{
+ "window": "wide",
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "before": {
+  "commit": "bdbb661cebc419111f3a1d8a3185acb221e8c0e8",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 12, 2026, 12:54 AM MT",
+  "window": "wide",
+  "starter": "thunder_bell"
+ },
+ "after": {
+  "commit": "e1d80490931923daa6e02ff20614672aa28769f3",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 12, 2026, 1:10 AM MT",
+  "window": "wide",
+  "starter": "thunder_bell"
+ },
+ "filesOfSrcThatDiffer": [
+  "src/world/effects/index.ts",
+  "src/world/effects/open.ts"
+ ],
+ "starter": "thunder_bell",
+ "pealFromTick": 327,
+ "equalBeforeThePealAtTick": 326,
+ "equalAfterItAtTick": 333,
+ "cut": [
+  1035,
+  74,
+  1375,
+  491
+ ],
+ "boltBoxAsLaidPx": {
+  "toEachSide": 46.67,
+  "up": 217.26,
+  "down": 0.0,
+  "room": 3
+ },
+ "cells": [
+  {
+   "tick": 327,
+   "tickOfThePeal": 1,
+   "shareTheSceneSays": 0.0,
+   "pxThatDiffer": 0,
+   "strikesPx": [
+    [
+     1198.79,
+     323.56
+    ],
+    [
+     1211.99,
+     380.57
+    ]
+   ],
+   "pxPerL": 106.66666666666667
+  },
+  {
+   "tick": 328,
+   "tickOfThePeal": 2,
+   "shareTheSceneSays": 0.2,
+   "pxThatDiffer": 0,
+   "strikesPx": [
+    [
+     1204.41,
+     327.93
+    ],
+    [
+     1217.61,
+     384.94
+    ]
+   ],
+   "pxPerL": 106.66666666666667
+  },
+  {
+   "tick": 329,
+   "tickOfThePeal": 3,
+   "shareTheSceneSays": 0.4,
+   "pxThatDiffer": 0,
+   "strikesPx": [
+    [
+     1209.97,
+     332.37
+    ],
+    [
+     1223.18,
+     389.38
+    ]
+   ],
+   "pxPerL": 106.66666666666667
+  },
+  {
+   "tick": 330,
+   "tickOfThePeal": 4,
+   "shareTheSceneSays": 0.6,
+   "pxThatDiffer": 16291,
+   "strikesPx": [
+    [
+     1215.49,
+     336.87
+    ],
+    [
+     1228.7,
+     393.88
+    ]
+   ],
+   "pxPerL": 106.66666666666667,
+   "boxOfWhatDiffers": [
+    1169,
+    120,
+    1274,
+    394
+   ],
+   "lightOfThePxThatDiffer": {
+    "corePx": 1634,
+    "coreBeforeOf255": 246.89,
+    "coreAfterOf255": 239.93,
+    "lostOf255APx": 6.96,
+    "apartOf255APx": 24.5,
+    "apartMostOf255": 82
+   }
+  },
+  {
+   "tick": 331,
+   "tickOfThePeal": 5,
+   "shareTheSceneSays": 0.8,
+   "pxThatDiffer": 16771,
+   "strikesPx": [
+    [
+     1220.95,
+     341.44
+    ],
+    [
+     1234.16,
+     398.45
+    ]
+   ],
+   "pxPerL": 106.66666666666667,
+   "boxOfWhatDiffers": [
+    1174,
+    124,
+    1279,
+    398
+   ],
+   "lightOfThePxThatDiffer": {
+    "corePx": 1691,
+    "coreBeforeOf255": 236.27,
+    "coreAfterOf255": 225.88,
+    "lostOf255APx": 10.39,
+    "apartOf255APx": 14.65,
+    "apartMostOf255": 45
+   }
+  },
+  {
+   "tick": 332,
+   "tickOfThePeal": 6,
+   "shareTheSceneSays": 1.0,
+   "pxThatDiffer": 0,
+   "strikesPx": [
+    [
+     1226.36,
+     346.07
+    ],
+    [
+     1239.57,
+     403.08
+    ]
+   ],
+   "pxPerL": 106.66666666666667
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The Thunder Bell bolt as it leaves, in the game, before and after, one peal tick by tick, level 1 from tick 327, the computer, bdbb661c and e1d80490 - main c8fa7029 - 4152x2037.jpg",
+  "bytes": 1992140
+ },
+ "faults": "flicker or pop, LESSENED AND NOT GONE: by the painter's weights the bolt now leaves in even thirds, but AS DRAWN its white core is still 226 of 255 on its last tick (236 before the cure) and nothing on the next: the bolt is laid as paint and as light over it, and a third of both is still a bright bolt. To the eye the two rows are near alike. In play the whole leaving is two ticks, a thirtieth of a second; whether an eye meets it at speed is UNKNOWN (no film is made on this seat). A fall of the LIGHT in even steps would mean taking the bolt's light off before its paint: a change of the look, left for after the look sample. Does not match the approved picture (FX5-1: a trunk of light with a ground ring; this is a thin forked bolt): a new take, on a line to the lead first. The hit sparks and the number over the foe are the game's, not the Bell's."
+}
