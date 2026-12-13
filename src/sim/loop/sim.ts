@@ -307,6 +307,12 @@ class Loop implements Sim {
     const { state, ctx, modules } = this;
     while (state.run.phase === 'live' && overlayOf(state) === null) {
       const chest = state.field.touchedChests[0];
+      const queued = state.xp.handQueue.length;
+      if (chest === undefined && queued === 0) return;
+      // The fall of a middle boss is seen whole (BossModule.falling; the lead's bb64 and bb66 of Dec 11,
+      // 2026): while it plays no chest and no hand opens. A touched chest waits on field.touchedChests and
+      // an earned hand on xp.handQueue for the first step it is over; then the chest first, as ever.
+      if (modules.boss.falling?.(state, ctx) === true) return;
       if (chest !== undefined) {
         modules.chests.open(state, ctx, chest);
         const opened = overlayOf(state);
@@ -317,8 +323,6 @@ class Loop implements Sim {
         if (opened !== null && opened.kind === 'chest') ctx.checkpoint('beforeChest');
         continue;
       }
-      const queued = state.xp.handQueue.length;
-      if (queued === 0) return;
       modules.cards.openHand(state, ctx);
       const opened = overlayOf(state);
       if (opened === null && state.xp.handQueue.length >= queued) {

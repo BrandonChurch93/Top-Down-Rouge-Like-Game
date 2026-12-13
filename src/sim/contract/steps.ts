@@ -28,7 +28,7 @@ export const STEPS = [
   { n: 10, name: 'enemyDamage', calls: ['rider.takeHits'], skippedAfterClear: true },
   { n: 11, name: 'healing', calls: ['rider.regen'], skippedAfterClear: true },
   { n: 12, name: 'death', calls: ['rider.death'], skippedAfterClear: true },
-  { n: 13, name: 'rewards', calls: ['loop.openRewards', 'chests.open', 'cards.openHand'], skippedAfterClear: true },
+  { n: 13, name: 'rewards', calls: ['loop.openRewards', 'boss.falling', 'chests.open', 'cards.openHand'], skippedAfterClear: true },
   { n: 14, name: 'bossWarning', calls: ['boss.warning'], skippedAfterClear: true },
   { n: 15, name: 'cleanUp', calls: ['enemies.cleanUp', 'field.cleanUp', 'loop.checkpoint'], skippedAfterClear: false },
 ] as const satisfies readonly StepRow[];
