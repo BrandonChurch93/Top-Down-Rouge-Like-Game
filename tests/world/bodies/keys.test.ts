@@ -19,8 +19,10 @@ vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
  * on the strike's first tick, so no item stands to draw them on. The lead's word of Dec 5, 2026, 8:24 AM MT: his,
  * in his part, 3 and 3, `Not painted before the item exists`. A part named here holds NO strike and NO recovery;
  * the day they are painted the name comes off and the plan's count holds it as every other body.
+ * ROW O1607 of work/OWED.md: the scene's item of the blast stands (src/scenes/level/bodies.ts, BlastBody), so the
+ * Sapper's name is off the list and the plan's count holds his strike and his recovery, 3 and 3. The list is empty.
  */
-const BLAST_OWED: readonly string[] = ['body-la1-siege-sapper'];
+const BLAST_OWED: readonly string[] = [];
 
 /** Moments looked at in one tick of the rules: a count of this test's looking, not a number of the game. */
 const STEPS = 4;
@@ -32,7 +34,7 @@ const BODIES = [
   // a Size: 1.4x regular: the Heavy row of the size table (BALANCE-feel.md l.244), the Heavy column of the clip table
   { name: 'Ogre-Knight', part: 'body-la1-ogre-knight', look: 'enemy_la1_ogre_knight', className: 'Heavy', side: 'heightPx', form: 'regular', of: '', own: [], heavy: true },
   // the Siege Sapper: a Size: 1x regular of Light health (the row Light, BALANCE-feel.md l.236, l.244), upright.
-  // His strike and recovery are the Lit Fuse's blast (BLAST_OWED, below).
+  // His strike and recovery are the Lit Fuse's blast, held by the plan's count as every other body's (row O1607).
   { name: 'Siege Sapper', part: 'body-la1-siege-sapper', look: 'enemy_la1_siege_sapper', className: 'Light', side: 'heightPx', form: 'regular', of: '', own: [], heavy: false },
   // the elite of each: the regular's keys at the Elite's length and the elite's own keys (assets-src/<part>/make.py,
   // own.json). `own`: the clips the elite's own sheets hold. An elite's keys are its own in every clip but the
