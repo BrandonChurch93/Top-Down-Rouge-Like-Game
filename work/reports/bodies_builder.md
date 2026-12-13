@@ -8,6 +8,71 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 1:18 PM MT, ROW O3779, A CORRECTION: A LINE OF ITS COMMIT AND OF ITS ENTRY WAS FALSE; THE TRUE CONTROL MEASURED (A TEXT ALONE)
+
+NOTHING OF ROW O3779 WAS PUSHED BEFORE THIS ENTRY. The two commits below it stand as they were made (no
+amend): 2e52963c1e7d6a58164f6b461073dc9e55334aee (the test) and 2248e9bd0c6e68edb67f4e6f6c9031e89d146320 (its
+entry, the next below). This entry lies on top and says what in them is false.
+
+THE FALSE LINE, MINE, by its words. The message of 2e52963c says under NOT RUN: "the control on the OLD text
+(that the old text passes it is STATED by reading, not ridden)". The entry below says under NOT RUN: "the
+control on the OLD text (that the old text passes it is STATED by reading)". BOTH ARE FALSE BY READING. The
+control cA turned the k of the touch's tick from 0 to 7 in a copy of the record and left that tick's number
+(35259, the touch's own). The old text's walk asked of every tick its number against the touch's and its k
+(old l.68): on that copy the OLD text would have been red too. I did not read the old text against the
+control before I wrote the line; I carried it as a line of the form.
+WHAT cA SHOWED: the new line (l.68) is red on a strip that has no tick k 0. WHAT IT DID NOT SHOW: that the old
+text let such a record through. The words of both texts "a record whose strip had no tick of the touch was
+green" were true only of a strip with the tick's OBJECT out, and were then STATED by reading, not measured.
+EVERY MEASURED LINE of the commit and of the entry below stands as written (old 5 of 5, new 5 of 5, cA red at
+l.68 and at no other, the type check exit 0).
+
+HOW IT WAS FOUND: by my own read at 1:14 PM MT (my clock), while I built the controls of the next row and saw
+that a turned k makes the old walk red. Floor reader 2 had given his PASSED of both commits and his GO for the
+push (1:13:46 by his clock); I HELD THE PUSH and told him and K1 before anything was typed (1:14:13 PM, my
+clock). Floor reader 2 (1:15:11 by his clock): the hold stands, his GO of the push taken back until the
+correction lies on top; he names the fault his too (he had written at 1:06:18 that the walk's line would be
+red under cA were the new line not first, and cleared the message at 1:10:32). K1 (1:15:25 by his clock): the
+hold is right, no amend, the correcting entry on top as a new commit.
+
+THE TRUE CONTROL, cT, MEASURED, Dec 13, 2026, MT (my clock): A COPY OF A RECORD AND NO CODE OF THE GAME. The
+record is the made file assets-src/body-ice/proof/come-measures.json (a maker's, come-proof.py). cT is a copy
+of it with the OBJECT of the touch's tick out of the wide window's coming strip (l.54 to l.61, 8 lines out,
+none in; 595 l, 80a7696b…; a whole JSON by reading, the ticks left k -2, -1, 1, 2, 3, 4, 5, 6, 8, 12, each
+with its own number). Laid over the record by cp for one ride and the record laid back by its sum (6091a1c8…)
+in the same step by a runner; never staged; the maker not run. The runner, the diff and the looked-for were
+read whole by floor reader 2 before the rides, NO LINE AGAINST, his GO (1:16:45 by his clock). K1's yes for
+the two calls (1:15:25 by his clock) and for the old text's lay in the second (1:17:21 by his clock).
+Each ONE call alone, niced, --fsModuleCache=false, node 0 before, free room 3,707 MB, once, as written before:
+- T1, THE NEW TEXT (981c1ee4…) under cT: RED at l.68 and at no other (1:17:12 to 1:17:14 PM): ONE
+  AssertionError (wide: expected false to be true) and no other kind of error, 1 failed and 4 passed.
+- T2, THE OLD TEXT (4eb0fcd2…, laid over the test by cp for this one ride, the new text laid back by its sum
+  in the same step, never staged) under cT: 5 of 5 (1:17:26 to 1:17:27 PM).
+  After each: the record 6091a1c8…, the test 981c1ee4…; the status after T2 clean, as before T1.
+So it is now MEASURED: the old text was green on a record whose coming strip has no tick of the touch, and
+the new text is red on it at the new line alone.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and
+held.test.ts (bod235); the type check (no .ts turned since the last, 1:09:05 to 1:09:19 PM); the phone's
+strip with its tick's object out (the same line, the walk's second turn; STATED by reading).
+
+THE SAME WORDS IN THE ENTRIES BELOW, UNKNOWN: "the control(s) on the OLD text (that the old text passes ...
+is STATED by reading)" stand in thirteen earlier entries of this sweep: rows O3774, O3770, O3762, O3758,
+O3756, O3753, O3747, O3738, O3731, O3725, O3709, O3708, O3706 with O3707. I have NOT read them anew for this
+entry. Whether each is true is UNKNOWN until each row's old text is read against its control, or ridden
+under it. That reading is a piece of its own; it goes to floor reader 2 by its count before it is begun, and
+what it finds is said row by row in this file. No row of them is called false here, and none is called true.
+WHAT I DO NOW: that line is written only after the old text is read against the control, the line that
+would be red named; and a control is built so that the old text is green on it (a thing taken OUT or put IN
+that no old line asks), and where the row's leave allows the old text is ridden under it.
+
+SLIPS, mine, since the entry below: this one; and my mail of the hold and the looked-for of cT named the old
+walk's line l.67 where it is l.68 (l.67 asks the rules by the k, which cA leaves green). No other known.
+STILL HELD: the second thing of tests/world/bodies/ice-come.test.ts (its controls built anew as objects
+taken out, for the reason above); one thing weighed in tests/world/bodies/ice-offers.test.ts.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry.
+
 ## Dec 13, 2026, 1:11 PM MT, ROW O3779: THE ICE'S COMING MEASURED: THE TOUCH'S OWN TICK IS ASKED IN THE STRIP (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: 0719ae11aead4c8dd8f0e73c8da6e2eb6cecde9e (row O3774 and its entry, below) was
