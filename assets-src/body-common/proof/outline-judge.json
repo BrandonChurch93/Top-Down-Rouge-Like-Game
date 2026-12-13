@@ -1,5 +1,5 @@
 {
- "tree": "TREE: 60bf1d02c2711e531e8f20950c575a6e87ddef6d, no uncommitted file of src/ or assets-src/",
+ "tree": "TREE: 4080f5179b0a753041822aefcb4503780a880b1d, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "seed": 20261202,
@@ -1786,7 +1786,7 @@
     "pxPerL": 98.534446,
     "baked": true
    },
-   "edges": "f2138236b7070a558c4cfb6dbb525164671c6d5c6dfe0762fd105c8e4f4e27b8",
+   "edges": "73a73f918c59d7f061155488ba20ff2d21c82c74a3f375aa920089e236e0c729",
    "frames": [
     "body-la1-boar-raider-elite/move-1"
    ],
@@ -2358,7 +2358,7 @@
     "pxPerL": 98.534446,
     "baked": true
    },
-   "edges": "49dc38a42cd3609ebc86a665fc6442a8ee9cfe5eeed0e3aec0037963efa7f119",
+   "edges": "70498ced3adc28548ee317f5c8c0838b9203f4e34c48253a90a3c95911858993",
    "frames": [
     "body-la1-gargoyle-hound-elite/move-1"
    ],
@@ -2726,15 +2726,15 @@
       },
       "byClass": {
        "long": {
-        "worst": 2.452452969851945,
+        "worst": 2.4567630780969054,
         "atPx": [
-         477,
-         1327
+         605,
+         1263
         ],
         "solid": {
          "id": 3,
          "class": "long",
-         "gapL": 0.1358030024032749,
+         "gapL": 0.16264544508090567,
          "still": "over-long"
         },
         "places": 33,
@@ -2930,7 +2930,7 @@
     "pxPerL": 98.534446,
     "baked": true
    },
-   "edges": "86290ba7835f66febcae243102579e7f9f5b3a34594c8d61b1756f6cb7d11e96",
+   "edges": "05572fbbf2cc5c5246324055877259b4409e8438b4d0682b8ccd17ec1cccb087",
    "frames": [
     "body-la1-ogre-knight-elite/move-1"
    ],
@@ -3084,7 +3084,7 @@
       "best": 2.587408317069859,
       "patches": [
        2.453294369375135,
-       2.4655612525625124,
+       2.465209679639942,
        2.47171959735618,
        2.587408317069859,
        2.566987813187933,
@@ -4074,7 +4074,7 @@
     "pxPerL": 98.534446,
     "baked": true
    },
-   "edges": "33a095f837b5fd8a9b4f0270a022d00e5ce180f4b122213f48813391c1ccb0eb",
+   "edges": "6ce03aa7aada90c5bb9c3066125a5e2530d91474ae7e2796dc3b5a4d728277b8",
    "frames": [
     "body-la1-brigand-crossbowman-elite/move-1"
    ],

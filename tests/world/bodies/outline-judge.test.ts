@@ -186,7 +186,12 @@ const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid:
   // Land 1 over the giants painter's tip b4dfd631 and the bodies' O3336; the judge's run of 7:31 to 8:02 AM MT on
   // 60bf1d02, one commit of the judge's page over it) the judge names it on both phones again, to the digit and the
   // pixel as it stood from Dec 6 to Dec 10; in the computer's window and the iPad's its walk stays over the gate (2.14,
-  // 2.13). OPEN: THE CAUSE IS UNKNOWN. MEASURED: its contour on the phones is 1,212 px where the record of 16dba55d held
+  // 2.13). The judge's one run on the sheets builder's packed head 4080f517 (Dec 12, 2026, 5:00 to 5:30 PM MT) names it
+  // the same, to the digit and the pixel. OPEN: THE CAUSE IS READ, NOT MEASURED (the keeper's row O3363; the lead's
+  // bod221 (3) of 11:38 AM MT keeps the two rows open for the look sample). READ by the giants painter on his tree
+  // (9:01 AM MT) and by this painter on 4080f517: a big body that says no way and no speed walks at its whole lean
+  // (src/world/bodies/big/big.ts l.550, way.ts l.60 to 62: the lead's gp176), and the judge's item says neither.
+  // MEASURED: its contour on the phones is 1,212 px where the record of 16dba55d held
   // 1,161 (computer 965 to 1,003, iPad 1,185 to 1,235; the nine other bodies of the big page moved by 24 px at most, the
   // 18 others by none); the four frames the judge draws it of (move-1, bow-1 and the edge frame of each) have the same
   // place, size and anchor in the packs of both trees, and the record's hash of its edge frames is the same. NOT
