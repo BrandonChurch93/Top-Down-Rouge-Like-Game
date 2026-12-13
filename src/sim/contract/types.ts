@@ -535,7 +535,7 @@ export interface Build {
 /**
  * Contract 3 (W1; BALANCE-weapons.md l.83 to l.86, l.122 to l.141; work/SAMPLE-MAP.md l.183, R3): one shape of
  * a weapon as it stands on this tick, for the scene: a swing, a field on the ground, a shot in flight. The
- * weapons write state.shapes whole at the end of step 7, in slot order; a shape gone from the list is ended.
+ * weapons write state.shapes whole at the end of step 7, in slot order; a shape gone from the list is ended. At a take-up from the store their door `resumed` lays it empty (row O158).
  * No rule reads the list but one (O580; the lead's yes of Dec 5, 2026, 3:19 AM MT): Fae Glamour's pop,
  * `weaponTouched` of src/sim/enemies/glamour.ts (game-plan/ENEMIES-behaviours.md l.597, "a swept rider
  * weapon hitbox touching that circle ... pops it immediately, even if the hit would not damage the real

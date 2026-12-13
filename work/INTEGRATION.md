@@ -1132,7 +1132,7 @@ Two words of the lead's BUILD-57 (the letter is not on the head yet: STATED from
 | Row | The word | Where | Who writes, who reads | Held by |
 |---|---|---|---|---|
 | R110 | `state.boss.regenHeld?: true`, `isRegenHeld(state)` | `types.ts` (BossFight), `state.ts` | the lords write it in the Winter Sovereign's F3 wait; the rider reads it in `rider.regen` | `tests/sim/contract/boss-regen-held.test.ts` (3) |
-| R111 | `WeaponsModule.endDots?(state, ctx, enemyId)` | `modules.ts` | the weapons fill it; the lords' frame calls it in its gate | `tests/sim/contract/weapons-end-dots.test.ts` (3) |
+| R111 | `WeaponsModule.endDots?(state, ctx, enemyId)` | `modules.ts` | the weapons fill it; the lords' frame calls it in its gate and at the take-up of a lord's fight (row O3587) | `tests/sim/contract/weapons-end-dots.test.ts` (4) |
 
 MEASURED on `20c8e6c2` (the code of this hand-in):
 - `npx tsc --noEmit -p .` exit 0; `tests/sim/contract`, `tests/sim/loop`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`: 47 files, 441 passed, 0 failed.

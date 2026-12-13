@@ -21,6 +21,10 @@
 //   there still when the fight begins again (the control: at a first warning such a body is cleared);
 // - played on: the same boss stands in its ring with a new body at full health, in its entry, the loop at
 //   its start; the stats hold one begun tick for the fight, as before the take-up;
+// - NO STATUS OF THE OLD FIGHT COMES BACK (the lead's ld219 of Dec 12, 2026, 11:25 PM MT, for a lord, and
+//   his bb117 (5)(b) for a giant and a boss of a level: "a boss started anew carries none"): the old body
+//   slowed, stunned, its bag filled and every status shown at the take-up; the body that enters again holds
+//   what a body of the fight holds as its fight first begins, and no more;
 // - the same save taken up twice gives the same state;
 // - a take-up inside the warning, before its clearing: the warning is whole again and the clearing, still
 //   owed, runs once; after its clearing: whole again and no second clearing;
@@ -32,6 +36,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
+import { SHOWN_STATUSES } from '../../../src/sim/contract/index';
 import type { Enemy, LevelId } from '../../../src/sim/contract/index';
 import { body as put, bossBody, bossFixture, enter, events, hit, own, tick, until, warn } from './helpers';
 import type { BossFixture } from './helpers';
@@ -43,6 +48,15 @@ vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 /** The share of its health the test takes off the body before the take-up, and how far from the rider a body of the test's is put, in ring radii: the test's own. */
 const HURT = 1 / 2;
 const ASIDE = 1 / 2;
+/** The share the test's hand leaves of the old body's speed, a tick no ride of this file reaches, and the test's own word in the bag. */
+const SLOWED = 1 / 2;
+const NEVER = Number.MAX_SAFE_INTEGER;
+const LAID = 'laidByTheTest';
+
+/** What a status leaves on a body, as the contract names it (types.ts, Enemy: slowMult, stunUntil, status, shown). */
+function statusOf(f: BossFixture, body: Enemy): { slowMult: number; held: boolean; bag: string; shown: string[] } {
+  return { slowMult: body.slowMult, held: body.stunUntil > f.state.clock.tick, bag: JSON.stringify(body.status), shown: [...(body.shown ?? [])] };
+}
 
 type Row = { id: LevelId; fight: number; what: string };
 
@@ -185,6 +199,31 @@ describe('O158, exact-rules l.125, H4: the boss makes its fight anew for a ride 
         expect(f.state.stats.bossStartTicks.length).toBe(begun);
         expect(f.calls.removed.some((r) => r.id === stray.id), 'the body that stood at the take-up is not cleared').toBe(false);
         expect(f.calls.withdrawals).toBe(withdrawals);
+      });
+
+      it('a fight under way, its body slowed, stunned, its bag filled, every status shown: the body that enters again holds none of it', () => {
+        // The control: what a body of this fight holds as its fight first begins, on a fixture of its own.
+        const g = bossFixture({ level: row.id });
+        const clean = statusOf(g, enter(g, row.fight));
+
+        // The test's own hand lays what the weapons lay; each word then differs from the clean body's.
+        const { f, old } = underWay(row);
+        old.slowMult = old.slowMult * SLOWED;
+        old.stunUntil = NEVER;
+        old.status = { ...old.status, [LAID]: true };
+        old.shown = [...SHOWN_STATUSES];
+        const laid = statusOf(f, old);
+        expect(laid.slowMult).not.toBe(clean.slowMult);
+        expect(laid.held).toBe(true);
+        expect(clean.held).toBe(false);
+        expect(laid.bag).not.toBe(clean.bag);
+        expect(laid.shown).not.toEqual(clean.shown);
+
+        takeUp(f);
+        until(f, () => f.state.boss!.stage === 'fight', 'the fight starts again');
+        const body = bossBody(f);
+        expect(body.id).not.toBe(old.id);
+        expect(statusOf(f, body), 'the body that enters again').toEqual(clean);
       });
 
       it('the same save taken up twice gives the same state', () => {

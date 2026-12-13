@@ -393,7 +393,7 @@ Tests: `tests/sim/contract/contract3.test.ts`. The ids are the asks' own.
 | R4, R5, G3 | `stats.rises`, `rider.reviveSafetyUntil`, `stats.firstSteerTick` (`NO_TICK` until it happens) | `types.ts`, `state.ts` |
 | R11 | `RunStart.keptAlive?`: a test's switch, beside `modelWay` | `types.ts` |
 | R12 | `RiderModule.shoveWay?(state, ctx, body, from?): ShoveWay \| null` | `modules.ts` |
-| W1 | `state.shapes: WeaponShape[]`, written whole by the weapons at the end of step 7; one rule reads it, Fae Glamour's pop (`weaponTouched` of src/sim/enemies/glamour.ts, O580), in step 6 and so the list of the tick before | `types.ts` |
+| W1 | `state.shapes: WeaponShape[]`, written whole by the weapons at the end of step 7, and laid empty by the weapons' door `resumed` at a take-up from the store (row O158, clause 6); one rule reads it, Fae Glamour's pop (`weaponTouched` of src/sim/enemies/glamour.ts, O580), in step 6 and so the list of the tick before | `types.ts` |
 | W2, W5 | `build.own: JsonObject`; `rider.rearHoof?: Vec` | `types.ts` |
 | H1 | `BoxShape { kind: 'box', x, y, hx, hy, w }`, `AnyShape`, `shapeBox(x0, y0, x1, y1, halfWidth)`. `Hazard.shape` takes the box since CONTRACT 3B (pick 7, closed) | `types.ts`, `state.ts` |
 | H2 to H10 | On a hazard, all optional: `group`, `groupUntil`, `again`, `effect`, `share`, `tellAt`, `mark` (`HazardMark`), `card`, `prev`, `gapDir`, `gapL` | `types.ts` |
@@ -411,7 +411,7 @@ Tests: `tests/sim/contract/contract3.test.ts`. The ids are the asks' own.
 | S1 | `Barrier` (a `Solid` of class `barrier`), `state.field.barriers?`, `FieldModule.raise?(state, ctx, ask: BarrierAsk): number`, `lower?(state, ctx, id): boolean`; `solidsOf(state)` gives the solids and then the barriers; `RIDER_PASSING` | `types.ts`, `modules.ts`, `state.ts` |
 | S2, S3 | `SolidClass` gains `wall`, `pillar`, `gate`, `barrier`; `Solid.passableBy?`; `state.field.bounds?` (`Bounds`) | `types.ts` |
 | S4 | `PICKUP_KINDS`, `PickupKind`. `Pickup.kind` is the type since CONTRACT 3B (pick 8, closed) | `types.ts` |
-| C1 | `CardsModule.atClear?(state, ctx)`; the stub field's `beginClear` calls it | `modules.ts`, `stubs.ts` |
+| C1 | `CardsModule.atClear?(state, ctx)`; the stub field's `beginClear` calls it; a second caller, the lords' frame when a lord's victory locks, phase `live` (O3526) | `modules.ts`, `stubs.ts` |
 | P1, P2 | `Game.setDiagnostic?(name)`; `Game.startRun(start, seed, capRow, buildCommit?)` | `src/contracts/game.ts` |
 
 ### A prop a lord's ring cleared (addendum 009; the asks' S5, rev 21)
@@ -971,9 +971,9 @@ One paragraph of the doc over `WorldItem.state` in `src/contracts/world.ts`; no 
 `game-plan/ENEMIES-lords.md` l.38: "Stop damage at the gate and discard excess; cancel every tell, strike, pool, helper and old-phase damage over time on the lord."
 
 - `endDots?(state: State, ctx: Ctx, enemyId: number): void` (`modules.ts`, beside `freeze?`): every Bleed and every Burn on the body ends now; no tick of them is paid after the call; `burning` goes with the Burn; nothing else ends; no event; safe from inside `boss.damage` while the weapons' tick loop runs; a body gone or unknown is passed by.
-- Who fills it: the weapons. Who calls it: the lords' frame in its gate alone, today; a second caller is a new row.
+- Who fills it: the weapons. Who calls it: the lords' frame, twice: in its gate (`gate()`), and at the take-up of a lord's fight (`lordResumed()`, row O158; the lead's pr279 of Dec 13, 2026, 3:39 AM MT), where a lord started anew carries no status of the old fight. A second call changes nothing the first left. No other caller is opened: a third is a new row.
 - Optional: no stub, no state field, no hashed key; absent = nothing ends, as before.
-- Held by `tests/sim/contract/weapons-end-dots.test.ts` (3 tests; red first by tsc: 17 lines for the two words together).
+- Held by `tests/sim/contract/weapons-end-dots.test.ts` (4 tests; the first 3 red first by tsc: 17 lines for the two words together; the fourth, row O3587, holds the second call with the real weapons).
 
 ### The place a foe's blow came from: `enemyHit.from` (Dec 4, 2026, 1:23 PM MT; R113, the lead's order of 1:09 PM MT; the scene's line of 1:09 PM MT)
 

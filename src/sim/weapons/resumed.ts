@@ -81,6 +81,12 @@ function layAnew(own: JsonObject, anewFrom: number | undefined): void {
 export function resumeWeapons(state: State): void {
   const now = state.clock.tick;
   const under = new Set(state.shapes.map((s) => s.slot));
+  // PICK (the lead's, row O158: his record, the block of Dec 7, 2026, 3:24 AM MT; his pr246 of Dec 13, 2026,
+  // 12:30 AM MT): a pool lying on the ground is a shape under way of its weapon; it goes at a take-up with
+  // the shots in flight, and its weapon's cooldown begins anew. The plan names the shots
+  // (game-plan/GAME-PLAN-exact-rules.md l.225, J19: "no old projectile") and names no pool. To undo: keep a
+  // pool's shapes in the list here and its key `pools` in RESUME_KEPT, and turn
+  // tests/sim/contract/shapes-one-reader.test.ts and tests/sim/weapons/resumed.test.ts with it.
   state.shapes = [];
   delete state.build.own['shapeIds'];
   state.build.weapons.forEach((slot, at) => layAnew(slot.own, under.has(at) ? now : undefined));

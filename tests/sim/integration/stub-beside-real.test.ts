@@ -85,6 +85,7 @@
 //
 // CARDS (THE READ, C1; the real ones: src/sim/cards/index.ts).
 //  - THE SAME: atClear leaves no hand owed; openHand takes the oldest hand owed off the queue.
+//  - THE SAME: atClear called a second time, in the phase live, changes nothing the first left (row O3526, the lords' frame as a second caller).
 //  - NAMED: the stub says a need of nought for the next level and gains nothing; the real one says the plan's
 //    need, and experience of that much raises the level, queues a hand and tells `xpGained` and `levelEarned`.
 //    The stub's openHand deals no hand and opens no overlay. A boss's death that pays a level is asked on the
@@ -928,6 +929,23 @@ describe('cards: the stub beside the real cards', () => {
     expect(stub!).toEqual(real!);
   });
 
+  it('atClear called a second time changes nothing the first left, in the phase live, on both (row O3526; the lead\'s ct141 of Dec 12, 2026)', () => {
+    for (const b of BEDS) {
+      const f = bed(b.modules());
+      f.state.xp.handQueue.push({ level: ONE, cost: ONE }, { level: ONE + ONE, cost: ONE });
+      expect(f.state.run.phase, b.name).toBe('live');
+      const before = JSON.stringify(f.state);
+      f.modules.cards.atClear!(f.state, f.ctx);
+      const first = JSON.stringify(f.state);
+      const told = f.ctx.events.length;
+      // The control: the first call did leave something.
+      expect(first, b.name).not.toBe(before);
+      f.modules.cards.atClear!(f.state, f.ctx);
+      expect(JSON.stringify(f.state), b.name).toBe(first);
+      expect(f.ctx.events.length, b.name).toBe(told);
+    }
+  });
+
   it('openHand takes the oldest hand owed off the queue, on both; named: the real cards deal it and open the overlay, the stub deals none', () => {
     const [stub, real] = BEDS.map((b) => hands(b.modules(), 'openHand'));
     expect(real!).toEqual({ owed: ONE, overlay: 'hand', told: ONE });
@@ -1508,6 +1526,12 @@ describe('cards.legalRanks and cards.grant: the stub beside the real cards', () 
 });
 
 /**
+ * `resumed` (src/sim/contract/modules.ts, Resumable; the row O158): the door of a take-up from the store.
+ * The loop's `resumeRide` reads it guarded and passes over a module without it: the stub lays nothing anew.
+ */
+const NOT_TAKEN_UP = 'the loop\'s resumeRide reads it guarded: the stub lays nothing anew at a take-up, every word stands as saved (src/sim/contract/modules.ts, Resumable.resumed; the row O158)';
+
+/**
  * The doors a real module holds and the stub does not, each with what its caller sees on the stub. A door
  * read guarded (`modules.x.door?.(...)`) is silent where it is absent: the caller rides its "none" side
  * alone, and a fault on the other side is green on the stub.
@@ -1520,6 +1544,7 @@ const ABSENT: Readonly<Record<keyof Modules, Readonly<Record<string, string>>>> 
     tellWayOut: 'no count of the ways out is kept',
     carryFree: 'the asker takes every place as free (THE READ, R1)',
     carry: 'no carry is made: a test of a carry lays the real rider (THE READ, R1)',
+    resumed: NOT_TAKEN_UP,
   },
   field: {
     solidsWindow: 'the loop calls it for the view: the stub lays no solid',
@@ -1530,11 +1555,13 @@ const ABSENT: Readonly<Record<keyof Modules, Readonly<Record<string, string>>>> 
     walls: 'the field\'s own, no door of the contract: its tests read it',
     bounds: 'the field\'s own, no door of the contract: its tests read it',
     gates: 'the field\'s own, no door of the contract: its tests read it',
+    resumed: NOT_TAKEN_UP,
   },
   weapons: {
     endDots: 'the lords\' gate ends no Bleed and no Burn on the stub (THE READ, W1)',
     rot: 'the field asks it for the Powder Keg\'s hit alone: on the stub the asker rides its own stand-in, no Rot on any body (src/sim/contract/modules.ts, WeaponsModule.rot; the row O2883)',
     shapeHits: 'a reader of a weapon\'s shape takes its own reading of which shape is a box',
+    resumed: NOT_TAKEN_UP,
   },
   enemies: {
     promisedBirths: 'the director counts no promised birth',
@@ -1545,10 +1572,14 @@ const ABSENT: Readonly<Record<keyof Modules, Readonly<Record<string, string>>>> 
     landRuleEnded: 'no land rule has a say (THE READ, E4)',
     landRuleCalled: 'no land rule has a say (THE READ, E4): the boss tells it of a giant\'s helpers where the door is there, and tells no one where it is not (src/sim/contract/modules.ts, EnemiesModule.landRuleCalled; the row O2391)',
     toldBlows: 'no body of the stub tells a blow: absent is an empty list (src/sim/contract/modules.ts, EnemiesModule.toldBlows; tests/sim/contract/enemies-told-blows.test.ts holds it)',
+    resumed: NOT_TAKEN_UP,
   },
-  director: {},
+  director: {
+    resumed: NOT_TAKEN_UP,
+  },
   boss: {
     committed: 'the fight says nothing on the stub: `committedNow` of state.ts reads the hazards alone (src/sim/contract/modules.ts, BossModule.committed; the lead\'s rulings ct77 and ct81)',
+    resumed: NOT_TAKEN_UP,
   },
   cards: {},
   chests: {},

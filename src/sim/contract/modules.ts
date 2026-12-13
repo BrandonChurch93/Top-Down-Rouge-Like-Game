@@ -629,9 +629,9 @@ export interface WeaponsModule extends Resumable {
    * pays no tick. It may be called from inside enemies.damage or boss.damage, so from inside the weapons'
    * own step while their tick loop runs; a body that is gone or unknown is passed by. It is the weapons'
    * because the Bleed and the Burn stand in their status bag, which no other module reads (as `freeze`).
-   * WHO CALLS IT: the lords' frame in its gate alone, today (src/sim/boss/lords/frame.ts, gate()), as
-   * `ctx.modules.weapons.endDots?.(state, ctx, body.id)`; a second caller is a new row. No state field, no
-   * event, no hashed key. Absent = nothing ends, as before.
+   * WHO CALLS IT: the lords' frame, twice (src/sim/boss/lords/frame.ts), as `ctx.modules.weapons.endDots?.(state, ctx, body.id)`: in its gate (gate()), and
+   * at the take-up of a lord's fight (lordResumed(); row O158; the lead's pr279 of Dec 13, 2026, 3:39 AM MT), where a lord started anew carries no status of the
+   * old fight. A second call changes nothing the first left. No other caller is opened by that word: a third is a new row. No state field, no event, no hashed key. Absent = nothing ends, as before.
    */
   endDots?(state: State, ctx: Ctx, enemyId: number): void;
   /**
@@ -991,8 +991,12 @@ export interface CardsModule extends Resumable {
   /**
    * Contract 3 (C1; exact-rules F4), for the field: called once in beginClear, right after it sets
    * run.phase 'settling' and before it settles a gem. The cards empty xp.handQueue in it and do nothing
-   * else. It stands in place of the chests' call cards.gainXp(state, ctx, 0, 'clear'). Optional until the
-   * cards fill it.
+   * else, so a second call changes nothing the first left. It stands in place of the chests' call
+   * cards.gainXp(state, ctx, 0, 'clear'). Optional until the cards fill it.
+   * A SECOND CALLER (row O3526; the lead's ct141 of Dec 12, 2026, 11:38 PM MT): the lords' frame, on the
+   * tick a lord's victory locks, the phase still 'live', so that no hand waits through a lord's death.
+   * What is earned between that tick and the clear queues again and falls at beginClear as before. No
+   * other caller is opened by that word.
    */
   atClear?(state: State, ctx: Ctx): void;
 }
