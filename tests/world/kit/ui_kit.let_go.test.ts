@@ -80,8 +80,10 @@ const THE_PLAIN = 'divider.plain';
 /** KIT 192: the round tools of Level up, the cuts of the two sheets (assets-src/ui-kit/tool_round/cut.json), working pictures no code
  * lays yet (the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): "after the red test you cut the pieces into the kit as WORKING pictures";
  * his precedent of Dec 9, 2026, 4:26 PM MT, for the hands: "each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap
- * on a screen is the screens helpers rev"). Level up opens in a ride, so each is of the menus until the rev that lays it and no ride's
- * peak moves by a picture no ride draws. tests/world/kit/ui_kit.tool_round.test.ts holds the cuts themselves. */
+ * on a screen is the screens helpers rev"). Level up opens in a ride, so each is of the menus until the rev that lays it: no ride holds
+ * its px; the kept bytes of its file stand in the ledger's peak, as those of every picture of the menus do (MEASURED Dec 13, 2026, by
+ * the ledger's own measure(): 291,137,679 B before the nine, 291,403,981 B with them; these lines said before that no ride's peak moves
+ * by a picture no ride draws, which that reading shows false). tests/world/kit/ui_kit.tool_round.test.ts holds the cuts themselves. */
 const THE_TOOLS = ['button.round.gold', 'button.round.iron', 'button.round.lit', 'badge.count', 'badge.count.wide', 'icon.tool.reroll', 'icon.tool.hold', 'icon.tool.banish', 'icon.tool.skip'];
 const NOT_DRAWN = [...THE_FOUR, ...THE_HANDS, ...THE_TOOLS].sort();
 const RULED_AT = (name: string): string => (THE_TOOLS.includes(name) ? '11:25 PM MT' : THE_HANDS.includes(name) ? '4:26 PM MT' : '1:33 PM MT');

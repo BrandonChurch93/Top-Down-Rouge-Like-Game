@@ -19,7 +19,12 @@ WHAT IS MADE
   button.round.lit                       the button of a tool whose card is being picked. THE TAKE'S FAULT (b) (the lead's
                                          kt116 (3): "the ring of light inside the rim where it was asked around it:
                                          yours to cure inside the piece, by code over the cut or by one more take").
-                                         PICK: BY CODE OVER THE CUT. The same square cut, laid on a canvas larger on every
+                                         PICK, on the lead's kt116 (3), which leaves the way to this seat ("your pick,
+                                         said beside the head"): BY CODE OVER THE CUT. TO UNDO: one more take of the lit
+                                         button with its light painted around the rim, the other way kt116 (3) names; it
+                                         is cut as the gold one is, `lit` and its four numbers below go out of this
+                                         script, and the row's bleed is then measured off that take's own drawn box.
+                                         AS BUILT: the same square cut, laid on a canvas larger on every
                                          side by BLEED, and round it a light that is whole at the rim and falls to nothing
                                          before the canvas ends: the circle's own shape made soft, in the take's own
                                          lightest colour, laid UNDER the cut so that none of it lies on the button. The
@@ -29,8 +34,12 @@ WHAT IS MADE
   badge.count                            the round count plate, at the sheet's own scale beside the button.
   badge.count.wide                       the plate of what Skip gives, a plate with two round ends, as high as the round
                                          count plate so that the two stand on one line at one sharpness.
-  icon.tool.reroll, .hold, .banish, .skip   the four icons. PICK (taken by the lead, kt116 (6)): ONE FLAT INK AN ICON,
-                                         TINTED BY THE PAGE. Each is the take's own shape (its alpha) in the one dark ink of
+  icon.tool.reroll, .hold, .banish, .skip   the four icons. PICK, on the lead's kt116 (6) ("One flat ink an icon, tinted
+                                         by the page: your pick, taken, marked by the word PICK in the code"): ONE FLAT INK
+                                         AN ICON, TINTED BY THE PAGE. TO UNDO: `inked` goes out of `make` and each icon is
+                                         cut in the take's own px (`on_square(small, side)` alone), `ink` off its row of
+                                         cut.json; the page then tints none of the four and `ink_of` binds no light copy.
+                                         AS BUILT: each is the take's own shape (its alpha) in the one dark ink of
                                          the kit's icons (src/data/ui/styles.json, `icon_colors`, `dark`); the light one is
                                          the same file inked by the page (binds.json, `copy_of`, `ink_of`), and is bound in
                                          the rev that takes the icons off NOT_DRAWN_YET of pipeline/art/ui_kit.mjs: a row let
@@ -43,9 +52,15 @@ HOW LARGE (no size is typed). The side of a tool's circle in px of the LARGEST w
 the circle's side in pt of each sketched window as kit/addenda/038-level-up-keeps-one-margin.md gives it in its point 4
 ("tools 48, top 336.7", and the sketch's own "852 by 393"), times the px of each window of assets-src/ui-kit/trim/asked.json
 (`windows`: the four judged, the stores' two more, the film's) over the width of the sketch whose shape is nearest that
-window's (PICK of this script, for the window rule is the game's own and is read by no script of the pictures). The
-circle is cut at that side, rounded up; the other pieces of its take by the same scale. An icon stands inside its circle,
-so the icons' canvas is that side too and an icon is never drawn larger than it is cut.
+window's. The circle is cut at that side, rounded up; the other pieces of its take by the same scale. An icon stands
+inside its circle, so the icons' canvas is that side too and an icon is never drawn larger than it is cut.
+
+PICK, where the plan is silent: THE SKETCH WHOSE SHAPE IS NEAREST. Point 4 of 038 (l.34 to l.37 of that file) gives a
+tool's side for four sketched windows, and no line of 038 or of kit/addenda/037-level-up-is-a-moment.md says which of the
+four a window of another size is laid by (the stores' two and the film's in asked.json); the window rule is the game's
+own and is read by no script of the pictures. TO UNDO: in `largest`, take for each window the sketch the game's own
+window rule names in the place of the nearest shape; the side moves only where the two part, and cut.json says under
+`largest` the window and the sketch it was read by.
 """
 import hashlib
 import io
@@ -70,9 +85,14 @@ RECORD = 'cut.json'
 DRAWN = 8
 # A px at least this whole is of the painted face (pieces/make.py `WHOLE`).
 WHOLE = 250
-# PICK of the picture: how far the light of the lit button reaches past the rim, as a share of the circle's side.
+# PICK, on the lead's kt116 (3) (fault (b): "yours to cure inside the piece, by code over the cut"; no line of addendum
+# 037 or of 038 gives a measure of that light): how far the light of the lit button reaches past the rim, as a share
+# of the circle's side. A look, a working pick until the look sample of its round stands. TO UNDO: another share here and
+# this script run anew, then the lossless files and the pack; the row's bleed follows by cut.json and no box moves.
 BLEED_SHARE = 1 / 8
-# PICK of the picture: the light's strength at the rim, of 1.
+# PICK, on the lead's kt116 (3) as the line above (no line of addendum 037 or of 038 gives it): the light's strength
+# at the rim, of 1. A look, a working pick until the look sample of its round stands. TO UNDO: another strength here and
+# this script run anew, then the lossless files and the pack; the canvas, the bleed and every box stay.
 LIGHT_AT_RIM = 0.85
 # The light is the circle's shape made soft: it has fallen to nothing three of its own widths out, where the canvas ends.
 SOFT_WIDTHS = 3
