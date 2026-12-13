@@ -27,7 +27,7 @@ const read = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../.
  * THE HOLY LINE'S OWN PICTURES ON HIS MOUNT (row O3712, the keeper, Dec 13, 2026, 9:43 AM MT: `a moment at a holy stage`): from `wing.fromStage`
  * on the painter lays the wing at the shoulder (`wing-...-horse-<key>`, a key's own by its name), and from `wing.raised.fromStage` on the raised
  * wing, the far wing and the rayed ring (src/world/rider/index.ts l.1224, l.1299, l.1307, l.1308), no key of keys/index.json. PICK (the painter's,
- * l.26 to l.36; the lead's ruling above names no wing and no ring): laid among his mount's layers, not on the ground about him, they are HIS here.
+ * l.26 to l.36; the lead's ruling above names no wing and no rayed ring; the ring it names is the one on the ground): laid among his mount's layers, not on the ground, they are HIS here.
  */
 const WINGS = (read('src/world/rider/rig.json') as { wing: { fromStage: number; raised: { fromStage: number; near: string; far: string; ring: string } } }).wing;
 const RAISED = [WINGS.raised.near, WINGS.raised.far, WINGS.raised.ring];
