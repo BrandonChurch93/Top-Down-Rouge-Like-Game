@@ -856,6 +856,7 @@ export type SettingName =
   | "runner.spill_every_share"
   | "runner.trail_gold_cap"
   | "runner_chest_min"
+  | "runner_ring_gate_width_L"
   | "safety_after_hit_s"
   | "sandkhan.fork_clear_L"
   | "sandkhan.fork_open_s"

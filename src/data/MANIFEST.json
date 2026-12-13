@@ -20,7 +20,8 @@
       "kit/addenda/045-the-chests-show-on-a-darker-ground.md",
       "kit/addenda/047-a-hits-pulse-is-warm-white.md",
       "kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md",
-      "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md"
+      "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md",
+      "kit/addenda/058-the-gate-of-a-runners-ring-has-a-width-under-one-name.md"
     ],
     "addendaSetAnew": [
       {
@@ -156,7 +157,7 @@
       "textKeys": 79
     },
     "placeholders": 58,
-    "planFilesRead": 85,
+    "planFilesRead": 86,
     "planSettingsBeforeOverrides": 1114,
     "planTableRows": 4690,
     "planTables": 370,
@@ -165,7 +166,7 @@
       "relics": 12
     },
     "settingRowsWithNoSetting": 13,
-    "settings": 1371,
+    "settings": 1372,
     "settingsByFile": {
       "game-plan/BALANCE-build.md": 90,
       "game-plan/BALANCE-feel.md": 129,
@@ -209,14 +210,15 @@
       "kit/addenda/045-the-chests-show-on-a-darker-ground.md": 1,
       "kit/addenda/047-a-hits-pulse-is-warm-white.md": 1,
       "kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md": 1,
-      "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md": 1
+      "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md": 1,
+      "kit/addenda/058-the-gate-of-a-runners-ring-has-a-width-under-one-name.md": 1
     },
-    "settingsFromAddenda": 78,
+    "settingsFromAddenda": 79,
     "settingsFromProse": 179,
     "settingsFromSentences": 349,
     "settingsFromTables": 765,
     "settingsNotParsed": 24,
-    "settingsParsed": 1347,
+    "settingsParsed": 1348,
     "soundCues": 1356,
     "soundEnds": {
       "byHand": 16,
@@ -371,7 +373,7 @@
     },
     "wordOverrideRows": 1
   },
-  "dataSetHash": "958be68b3148cca0f8adee59f4add7ee6c704eb67f3593cd28599da5e1565b50",
+  "dataSetHash": "1b45c4033dc3e0adf90dab6dc965e688b20e0ee3b1cbdd6fb6e28cca7bd876f6",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -424,7 +426,7 @@
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
-    "provenance/settings.json": "cdba62ffcbe25aa8b91128294747bab1b49d61e2be6888caae75d442cccf2054",
+    "provenance/settings.json": "a4835407eba335b45286e66d486cc7e8b4144e3cba2b6b285a443cbf3c19b1c0",
     "provenance/sound-ends.json": "e8ec1b5fc2f241f8b1c2702076a909e956958af9a77f9ab537c61d613e325678",
     "provenance/sound-triggers.json": "6d97dc809a667e33b54a37de18e86464935bed9733772747bc4b259b43522d90",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
@@ -435,7 +437,7 @@
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
-    "settings.json": "1134775880f5aa39efb0ad917737cc735acdc668bf647ab2391598313ef6630d",
+    "settings.json": "11b2ba30900f6df2636f10d5930d04ec3e949412f6a607116ae9a05f12150dc9",
     "sound-ends.json": "71b5231d8eb8f072aa588d91ba0c225660b657ea523acda42e8d5d522cc50fa7",
     "sound-triggers.json": "469099e2669c9aa5d3b8558006acf903d2398a6ede576ef8c99f6c533c185318",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
@@ -465,7 +467,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "ddc31d59229149922788ac9e3cb8c86a2d0affec2f381c06936ded6188e158c0",
+  "provenanceHash": "c56766e8f243ada63aa49640f4ed5dba3c85c03bc3ed247e1c3b8a0280fc1704",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -832,6 +834,11 @@
       "bytes": 5639,
       "sha256": "51b4b8b47064783cb42f1568bb04512a231d535c1d074ff646508596d4e82cd0"
     },
+    "kit/addenda/058-the-gate-of-a-runners-ring-has-a-width-under-one-name.md": {
+      "atPlanCommit": false,
+      "bytes": 3837,
+      "sha256": "ef37ca1a1241d5065418fdbeacc41dfb80373114149d4e48f036a2ad72a53849"
+    },
     "references/kit/kit_parts.json": {
       "atPlanCommit": true,
       "bytes": 144020,
@@ -907,7 +914,7 @@
     "plan-tables.ts": "1fc029e56a0367a7386cf09037c680cd6f39039ceaba93d091d1dd4fa2967833",
     "relics.ts": "721b63bead03def01dc26844cf0156018ce50199a1886ab5fbdc2596310c0973",
     "rosters.ts": "c1832ee7b490792e2fc9bb1ad3b18bf3f086da1099cad4f9c70330d6078d59d1",
-    "settings.ts": "9b633531eb4d387c6f3f2c9453609727419492026c9b44c513f16ad7da245be8",
+    "settings.ts": "f9bdc5baf3b51f0d70d57321b0dbd811993b6275322b46366d3b1cfaef3be45a",
     "sound-ends.ts": "b6e092484ef7a6b7133e82e436b78fcf4040d308663b997e91360e174f439ae3",
     "sound-triggers.ts": "0a4f6fbb51e56b81c66034db9bff8035bfea42d78568054e718733276ee40516",
     "sound.ts": "910f790f17177abde85e4c68667b78fc4f6bacde4b1a55c04c1f40000cda610b",
