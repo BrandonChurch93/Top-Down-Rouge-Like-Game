@@ -3,17 +3,25 @@
 // It reads a ride step by step, from the state after each step and the events of that step, and counts the
 // events of the director's three kinds (EVENT_KINDS) as they are told and as they land. It moves nothing.
 //
+// A BIRTH IS READ FROM THE STEP'S OWN WORD: the events `enemySpawned` of the form `event` that the step sent.
+// The list of bodies after the step does not show every birth: a body felled in the step of its birth is
+// gone from the list before the step ends (the enemies' step takes a body that is gone out of the list at
+// its end, src/sim/enemies/index.ts), and a counter that read the list called its landing cut (MEASURED Dec
+// 12, 2026 on main 02dfdff0 by the floor's first reader: four landings of an ambush on two stored rides, each
+// with its whole size said born and the bodies lacking said killed in that same step by a weapon). The
+// failing test: tests/sim/director/event-size-counter.test.ts, clause 6.
+//
 // WHAT IS COUNTED, kind by kind, on every step of a ride:
 //   told       the events of the kind that were told (`eventStarted` of the kind);
 //   toldUnder  of them, told with a size under the low end (`ev_<kind>_size`, "from"). For an event that waits
 //              for its landing the size is its entry's in the director's own list (Pending.size); for a flock
 //              that forms at once (a stampede on a level that has met the flock) it is the bodies of the form
-//              `event` born on that step;
+//              `event` said born on that step;
 //   landed     the events of the kind that landed (an entry gone from the list on or after its tick, Pending.at);
-//   bornUnder  of them, landed with fewer bodies of the form `event` born on that step than the low end;
+//   bornUnder  of them, landed with fewer bodies of the form `event` said born on that step than the low end;
 //   bornNone   of `bornUnder`, with none;
-//   cut        of `landed`, with fewer bodies born on that step than the size told. The counter reads that
-//              they were fewer and not why;
+//   cut        of `landed`, with fewer bodies said born on that step than the size told. The counter reads
+//              that they were fewer and not why;
 //   dropped    the events of the kind whose entry left the list before its tick (the director's dropPending: a
 //              warning taken back, no body born); an entry dropped on the very tick it would land reads as
 //              landed with none born, which the state cannot tell apart;
@@ -59,27 +67,22 @@ export interface Counter {
 
 /**
  * A counter for one ride, begun on the state the ride stands in: an entry that waits there already is not
- * counted told, a body of an event that stands there already is not counted born. `low` is the low end of a
- * kind's size, read from the data by the caller.
+ * counted told; a body that stands there already was born on no step the counter is given, and is counted
+ * born on none. `low` is the low end of a kind's size, read from the data by the caller.
  */
 export function makeCounter(state: State, low: (kind: Kind) => number): Counter {
   const tally = blank();
   const sizes = Object.fromEntries(EVENT_KINDS.map((k) => [k, [] as number[]])) as Record<Kind, number[]>;
-  const seen = new Set<number>();
-  for (const e of state.enemies) if (e.form === 'event') seen.add(e.id);
   let before = entries(state);
   return {
     tally,
     sizes,
     step(now: State, events: readonly SimEvent[]): void {
       const after = entries(now);
-      // The bodies of the form `event` that this step brought.
+      // The bodies of the form `event` that this step brought, by the step's own word of each birth: one
+      // felled in the same step is born all the same, and stands in no list after it.
       let born = 0;
-      for (const e of now.enemies) {
-        if (e.form !== 'event' || seen.has(e.id)) continue;
-        seen.add(e.id);
-        born += 1;
-      }
+      for (const ev of events) if (ev.type === 'enemySpawned' && ev.form === 'event') born += 1;
       // The entries this step added (told, waiting for their landing) and the ones it took away: landed where
       // their tick has come (the loop moves the clock before the modules step, src/sim/loop/sim.ts, so the tick
       // read here is the one the director read), dropped where it has not.
