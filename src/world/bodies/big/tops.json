@@ -169,7 +169,7 @@
     "death-3": [[0.924064, 0.624465]],
     "death-4": [[0.462032, 0.826604]]
    },
-   "framesSha256": "163b5897a59a6ecb7d04701b21c6279d93dd73fcacfc16c3c0032758a0bf7f97"
+   "framesSha256": "88eae4d93d9debee2e9b682bc420531df2f8fc60f4690f54af59888955734f38"
   },
   "body-la1-giant-gargoyle-hound": {
    "look": "enemy_la1_giant_gargoyle_hound",
@@ -483,7 +483,7 @@
     "death-3": [[0.911335, 0.799118]],
     "death-4": [[0.618892, 1.111965]]
    },
-   "framesSha256": "72c218b0e855147e66cf1ddcb5dd833e8646c7d6a7d6ec5ca34529f7dee156d8"
+   "framesSha256": "51f05de041fe6a6bcd55a515a670438fb69c9b4c09994b9954e39c8d6405ee26"
   },
   "body-la3-giant-bog-drowned": {
    "look": "enemy_la3_giant_bog_drowned",

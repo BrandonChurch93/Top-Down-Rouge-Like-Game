@@ -1,21 +1,23 @@
-// NO KEY HOLDS GOLD OF THE RIM IN A HOLE NARROWER THAN THE RIM'S TWO SIDES. Row O3374 (Dec 12, 2026), THE COUNT
-// ALONE: this file is RED BY INTENT and cures nothing.
+// NO KEY HOLDS GOLD OF THE RIM IN A HOLE NARROWER THAN THE RIM'S TWO SIDES. Row O3374 (Dec 12, 2026). This file
+// came first, RED BY INTENT, as the count alone (two parts, 48 keys, 201 such holes on the pictures as they
+// stood); the cure came in the commit after it, and the file stays as the guard.
 //
 // An elite's rim reads, from the body out: gold, then its dark line (game-plan/LEAD-RULINGS.md, LR70 and LR175;
 // the two colours and the two widths are lines of src/world/bodies/plan-lines.json). A part of this unit that
 // wears a made rim holds it as pictures (assets-src/<part>/rim/<key>.png, made by the part's derive.py, which
 // lays the gold and then the dark by their distance from the key's shape). Where a key's shape encloses a hole
 // (between an arm and the body, in a chain's link, under a strap), the rim is laid from the hole's every side.
-// In a hole narrower than the rim's two sides the gold of one side meets the gold of the other: the hole stands
+// In a hole narrower than the rim's two sides the gold of one side meets the gold of the other: the hole stood
 // as a gold fleck inside the body, with no clear place past the dark line and, in the narrowest, no dark line at
 // all. The same is read by the bodies' builder of the rim by code (src/world/bodies/regular.ts, RIM_STEPS: the
 // body's own shape laid round it, UNDER the body); his shared script is the cure of his parts, and it is not in
 // this tree (assets-src/body-common/rim-gaps.py, read on Dec 12, 2026 from his own file: the body's dark edge
 // closes such a hole in edge/<key>.png; the key and the rim are not touched).
-// READ FOR THE CURE OF THESE PARTS: here the rim is laid OVER the key and its outline pair
-// (src/world/bodies/big/elite.ts, elitePainter: the key, then `edge-`, then `rim-`), so an edge that closes a
-// hole hides no gold of a made rim. The cure has a second half on these parts: the rim's maker lays no rim in
-// a hole the edge has closed. This file reads the rim's own pictures, so it turns green by that and by nothing less.
+// THE CURE OF THESE PARTS IS ANOTHER, and a working pick until the lead and Brandon have seen it: here the rim
+// is laid OVER the key and its outline pair (src/world/bodies/big/elite.ts, elitePainter: the key, then `edge-`,
+// then `rim-`), so an edge that closes a hole would hide no gold of a made rim, and a made rim can do what a rim
+// by code cannot: the part's derive.py lays NO RIM in such a hole and the hole stays open (the floor shows in a
+// collar's ring). The edge/ and the key are not touched. This file reads the rim's own pictures.
 //
 // WHAT IS COUNTED HERE, on the committed pictures alone, with no distance worked out. Paint counts from the
 // plan's contour share of a solid pixel, for the key and for the rim alike.
@@ -135,7 +137,7 @@ function flecksOf(key: Picture, rim: Picture): Fleck[] {
   return flecks;
 }
 
-describe('the made rim of the unit\'s elites, and a hole narrower than the rim\'s two sides (O3374, the count alone)', () => {
+describe('the made rim of the unit\'s elites, and a hole narrower than the rim\'s two sides (O3374)', () => {
   it('reads the unit\'s list: some part wears a made rim, not every part, and each rimmed part holds a rim picture for every key, name for name', () => {
     expect(RIMMED.length).toBeGreaterThan(0);
     expect(RIMMED.length).toBeLessThan(PARTS.length);
