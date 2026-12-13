@@ -415,8 +415,14 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
       if (hit === 'white') shape(pulse, alpha);
       else if (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks)) shape(tint.rgb, alpha * tint.alpha);
     }
-    // A stunned elite tells the box of the key he stands in (src/world/bodies/ice.ts, noteBody), so that the
-    // scene's `frozen` item right after him finds the body it is of. Held, he has laid the ice's half under him
+    // He tells the box of the key he stands in, free or held (src/world/bodies/ice.ts, noteBody), as the bodies'
+    // painter tells every body's. `held` under the stunned bit: the scene's `frozen` item right after him finds
+    // the body it is of (a body told free is to that item as one no painter told of). `within`, since he stands
+    // IN his ice: the scene's `thawed` item (ice.ts, thawMarkOf) lays the thaw round this box and, under Reduce
+    // Motion, fades the half that stood over him alone (ice.ts, THAW.fadeFrom: the half that stood behind him
+    // would step before him, "a pop, where a plain fade is asked"). Until Dec 13, 2026 a free elite told nothing
+    // and the thaw fell whole round the disc of the item (tests/world/bodies/big/thaw-elite.test.ts).
+    // Held, he has laid the ice's half under him
     // above and lays the rest here, so that item lays nothing more: the veil over his own shape (a key with its
     // edge in it wears the ice's colour in the veil's place and, over a danger mark alone, is laid once more
     // there, added: regular.ts, THE FIFTH WAY), then the ice's half over him.
@@ -424,7 +430,7 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
     // regular's rim lies under its body, his is painted and lies over his key): the veil is laid after his rim
     // as after a regular's; it is his key's shape, and his rim stands from the dark edge's outer side outward
     // (assets-src/body-la1-ironclad-captain/derive.py), outside that shape. To undo: the veil before the rim.
-    if ((item.flags & FLAG.stunned) !== 0) noteBody(sink, item.id, cx, cy, w, h, alpha);
+    noteBody(sink, item.id, cx, cy, w, h, alpha, (item.flags & FLAG.stunned) !== 0, true);
     if (iced) {
       const overMark = glassStands(frames) && iceOverMark(sink, frames, cx, cy, w, h, item.id);
       const veil = iceVeil(frames, overMark);
