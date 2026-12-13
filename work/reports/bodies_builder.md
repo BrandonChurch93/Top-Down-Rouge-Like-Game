@@ -8,6 +8,69 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 11:02 AM MT, ROW O3738: A DYING ELITE'S RIM AND A HIT ELITE'S SHAPES ARE COUNTED (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED); A STOP OF MINE ON THE WAY
+
+BEFORE THIS ROW, owed to this file: 0e28433e07239efe7bc8fd6c2c244f9d99b6150f (row O3731, the entry below) was
+pushed at 10:41:24 to 10:41:26 AM MT to agent/world-bodies-o1607 (53b5a1ee to 0e28433e, MEASURED by ls-remote
+before and after in the script's print) on K1's YES of 10:41:14 with floor reader 2's own line on the script in
+hand first (10:40:17), and handed to the lead as bod261. The lead's answer to it is not in hand.
+
+SLIPS, mine, four, nothing undone; each told as said:
+- A STOP: the first text of this row turned the return of the case's own helper `at` (l.183) and NOT the type
+  that helper states for it (l.176). The rides do no type check and rode as looked for; the type check, last,
+  ended exit 1 with three lines (TS2353 at l.183, TS2339 at l.191 and l.192; 10:57:15 to 10:57:29 AM). Told to
+  K1 first and to floor reader 2 with the print, nothing cured before their word; floor reader 2's word: he
+  read l.176 with the turned l.183 under it and did not see it either. Cured on their line: l.176 alone turned
+  in scratch, the bytes named anew, five calls ridden anew (below).
+- The time "10:57:29" in my two mails of that stop was the type check's own end from its line; the clock was not
+  read anew for the mails. Told to floor reader 2 at 10:58:47 AM.
+- A figure of my second looked-for note (12 lines in, where the diff shows 13) was set right before it was sent;
+  no ride lay between. Told to floor reader 2 in the same mail.
+- In row O3731 I wrote to floor reader 2 that its commit message had 25 lines; it has 24 (wc). A figure written
+  without a count; no byte behind it. Told to him at 10:37 AM on his question.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (ii)), the keeper's row
+O3738: tests/world/bodies/painter.test.ts. (a) The case of the elite's own death read the rim as the tints of
+the SECOND half of its shapes alone: the dark line's colour and the count of the rim's shapes while it dies were
+asked by no clause. (b) The case of the head's layer asked of a hit elite the LAST TWO pictures alone: a hit laid
+twice was seen by no clause, and no other test I read counts the shapes of a hit elite that is not held
+(tests/world/bodies/hit-colour.test.ts asks the colour and that there is one; frozen.test.ts counts a held one).
+
+THE COMMIT: 2bab5ab502b5d032fe25502d6322d06cd9c5a38e over 0e28433e, one path, 13 lines in and 2 out, no expect
+out. THREE new expects: l.191, at the start of every key of the death the dark line is the plan's dark; l.192,
+there the rim's shapes are as many as the living elite's; l.397, a hit elite lays its rim's shapes and the hit's
+two, one a layer, and not one more. The two lines out are the helper's return and its stated type. No source of
+the game is turned.
+
+MEASURED, Dec 13, 2026, MT, the file ONE call alone each time, niced, --fsModuleCache=false, node 0 before; the
+sums of the three scripts read before each row (row.sh 15151d24…, rides.sh aafcc822…, tsc.sh 50880581…):
+- OLD, the text as it lay: 15 of 15 (10:56:07 to 10:56:11 AM).
+- GREEN, the new text: 15 of 15 (10:59:34 to 10:59:38 AM).
+- THREE CONTROLS, each ONE line added to a copy of src/world/bodies/regular.ts, laid over by cp and back by its
+  sum after the ride; each RED in one clause, ONE AssertionError, 1 failed and 14 passed, at the line written
+  before the first ride and at no other: cA (a dying body's dark line one bit off its colour) at l.191 (10:59:44
+  to 10:59:49 AM); cB (a dying body lays one shape more with each line of its rim) at l.192, 24 asked and 26 got
+  at each key (10:59:55 to 10:59:59 AM); cC (a body with lines by code lays its hit twice) at l.397, a length of
+  50 asked and 52 got (11:00:04 to 11:00:09 AM).
+- The type check once, alone, after the last turn: exit 0, 0 lines (11:00:14 to 11:00:28 AM).
+- THE FIRST TEXT, before the stop, the same calls: green 15 of 15 (10:56:28 to 10:56:33 AM); cA, cB and cC red
+  at the same three lines (10:56:39 to 10:57:04 AM); the type check exit 1, 3 lines (10:57:15 to 10:57:29 AM).
+- The lowest free disk 3,725 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the controls on the OLD text (that the old text passes them is STATED by reading).
+NOT HELD BY A CONTROL: nothing of the three new expects; each is one clause and has its own control.
+NOT ASKED BY THIS ROW, said so that it is not read into it: the shapes of a hit elite at a moment WITHOUT a
+layer of its head are counted by no expect of their own; the painter lays both hits by the same line, and a
+second expect under the same control would have been a second red clause.
+READ OF THE FILES in the sweep: painter.test.ts l.1 to l.417 whole; hit-colour.test.ts l.1 to l.128 whole (no
+find of its own: its subject is the colour); thaw.test.ts l.323 to l.361 (no find there), the rest by its titles
+alone, NOT READ WHOLE.
+
+BESIDE, for knowledge, NO STEP OF MINE: the effects painter's fx186 to the lead (10:56:42 AM, sent to me low) on
+the white of a hit foe under Flashing on (row O2983 (b)); his pick would have me lay a strength under whole in
+plan.ts by a failing measure of my own, IF the lead rules so. Nothing of it is begun; the lead's word is not in
+hand. The new expect at l.397 counts the hit's shapes and asks nothing of their strength.
+
 ## Dec 13, 2026, 10:37 AM MT, ROW O3731: A HELD BODY'S SHAPES IN THE PAINTED ICE ARE COUNTED, THE REGULAR'S WASH AND THE ELITE'S RIM (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: 53b5a1ee7abaa6562e1c7db6c9e91eaa65e52d22 (row O3725, the entry below) was
