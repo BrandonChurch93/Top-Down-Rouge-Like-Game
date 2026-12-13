@@ -1,0 +1,43 @@
+{
+ "take": 3,
+ "what_this_is": "the record of the ward's take 3 (a look), written by me after the call; read by assets-src/floor-la1/proof_ward_take.py",
+ "row": "O1565, fault (10)",
+ "file": "original/ward_look_t3.png",
+ "bytes": 3499425,
+ "sha256": "fff2009776aa96cf45b77d708a16c3570c70b5752db6226d659ceba9f139c7a3",
+ "the_files_own_stamp": "Dec 13, 2026, 8:27:00 AM MT (by stat, read at 8:27:11 AM MT)",
+ "made": "Dec 13, 2026, 8:26 AM MT, by the workspace's picture tool, generate_image, model gpt_image_2_6_sunburst named in the call, 1:1 and an opaque ground asked, ONE call, ONE try, inside the lead's grant of 12 takes (fb105 (3): \"A take inside its twelve is your own pick with your deputys read (pr247) and needs no word of mine.\"), on K1's bound of 8:24:30 AM MT passed on by floor reader 2 at 8:24:38 AM MT; the prompt read whole by floor reader 2 (8:23:05 and 8:26:17 AM MT); the sheet of take 2 had gone to the lead at 8:24 AM MT.",
+ "prompt": "prompts/prompt ward take 3.txt",
+ "the_prompts_sha256": "8912ada18370ce55056edff078a2c1f608ea9b3dd422f5547106198fb6d0b535",
+ "turned": "TURNED against take 2's prompt on take 2's faults (1) and (3) and, by floor reader 2's read, on the leaves of fault (5): flags of a human size but NO TWO ALIKE (beside one long flag two short ones, some nearly square, a few twice as long as the lord is tall, here and there one broad flag spanning two courses), courses some broad, some narrow, NO REGULAR BOND, no brickwork; at five or six places a flag cracked through, a corner lost, or sunk a little; the stone PALER, GREYER and less orange, the cream-grey of the approved bridge's slabs; \"a few dry leaves\" struck and \"no fallen leaves\" added; take 2 passed in as the third picture in take 1's place, named there as right in its size, its two directions and its crisp paint.",
+ "passed_in": [
+  {
+   "file": "prompts/ward take 1 input the ward by script - 1400x1400.jpg",
+   "sha256": "5a5c4cd576364288227f24e7f32bdb57490add6168ea6c2db2fae2de70681b3e",
+   "what": "a square of the first sheet's view, the ward by script, written by ward_take1_input.py; as with takes 1 and 2"
+  },
+  {
+   "file": "prompts/ward take 1 input approved bridge and path - 836x470.png",
+   "sha256": "c9f4183c918b2dc960d56116b5d7e5f1a467398f6a4d5062ac91cc5daa296fc2",
+   "what": "a cut of the approved picture, key LA1, its px untouched; as with takes 1 and 2"
+  },
+  {
+   "file": "original/ward_look_t2.png",
+   "sha256": "dd7f4d9363fdf75a62bcd41ad8368415251ee5f2ea7fbf945f3133cb9d8f29b4",
+   "what": "the ward's take 2 itself, bytes untouched: shown as the size and the lines that are right and the bond and the colour that are not"
+  }
+ ],
+ "the_take_before": {
+  "file": "original/ward_look_t2.png",
+  "sha256": "dd7f4d9363fdf75a62bcd41ad8368415251ee5f2ea7fbf945f3133cb9d8f29b4",
+  "label": "The ward's take 2 (the third sheet's). NOT APPROVED."
+ },
+ "sheet": "fourth sheet",
+ "name": "the ward's take 3, a look, beside the pictures it was made from, take 2 and the approved picture",
+ "title": "THE WARD'S TAKE 3, A LOOK, beside the pictures it was made from, take 2 and the approved picture",
+ "what": "The picture tool was handed the first sheet's view (the kept paving laid shut by script, which read as setts, not flagstones), a cut of the approved picture and the ward's take 2, and asked to change ONLY the ground inside the ring into worn, sunlit flags of a human size, no two alike and in no bond, on the game's two lines. Judged by me; floor reader 2 opened the take whole too, and the one fault he adds is on the list as (7).",
+ "takes": "The ward: 3 made (take 1 on the second sheet, take 2 on the third, this one), 3 kept as working looks, 0 approved (tripwire 12 a piece).",
+ "the_ward_takes_made": 3,
+ "faults": "ward-take3-sheet-faults.txt",
+ "sheets_record": "ward-take3-sheet.json"
+}
