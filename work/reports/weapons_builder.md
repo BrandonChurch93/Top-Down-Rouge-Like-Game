@@ -1,3 +1,212 @@
+## ROW O3675, FILES THIRTY-ONE TO THIRTY-FOUR (NO FIND OF A FAULT). THE RECORD a3ae0766 PUSHED. G199 WEIGHED. A RECORD ALONE.
+
+Written at 12:53:20 MT, Dec 13, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No stored ride moves. Free disk at the writing: 2731 MB (the megabyte of 1,000,000 bytes).
+
+- THE SWEEP SO FAR, thirty-four files: the thirty of the records below, and frostfire_maelstrom_clauses.test.ts 34 of 34, stats_sweep.test.ts 26 of 26, recipes.test.ts 29 of 29, recipes_pure.test.ts 34 of 34 (MEASURED; the four sheets stand whole below). Of these 123 expects, 89 were seen red by a line of the code and 34 by the test's own line (teeth against src NOT SHOWN, each with its reason on its sheet). 114 controls, 114 rides, one a step; 4 base rides. Each ride stood alone under the prober's S3, with --fsModuleCache=false, and each turned file was laid back by its sum. 114 AS WRITTEN, 0 STOP. No control was left live; no fault of the code was found. No test file changed: no head beyond this record is owed for the four.
+- THE NAMINGS AND THE TWO CLOCKS (floor reader 9, 11:34:21). Each of the four files was named to floor reader 3 before its first control rode, script and test attached, the frames looked for named by line; the naming's own clock read and the start of the first control, MEASURED (my clock reads and the raw lines): thirty-one 12:13:07 and 12:13:24; thirty-two 12:31:20 and 12:31:37; thirty-three 12:39:20 and 12:39:33; thirty-four 12:48:03 and 12:48:19. From file thirty-one on the lines of the aims were read off the test by script before the naming (the slip of file thirty).
+- READ BY FLOOR READER 3, each with no figure off (STATED by him): thirty-one at 12:23:52 (the result reached him twice, 12:18 and 12:21, the same sums in both); thirty-two at 12:35:43; thirty-three at 12:43:46. On thirty-two he asked whether the sheet says which lines more than one control saw: it does, by the word "too" in five rows (my answer of 12:36:03; the sheet was not changed); from thirty-three on the sheet says it in a line of its own. NOT IN at this writing: his read of file thirty-four (sent 12:52:22), and his read of file twenty-nine (sent 11:59:56).
+- G199 OF FILE THIRTY, WEIGHED (owed by lines added; the record below says NOT WEIGHED, true at its writing). Floor reader 9, his mail of 12:30:22 (STATED by him): the aim l.199 fell at its own line, so by K1's word of 11:02:48 the red at l.253 that was not named is a line in the print and no stop of the count; G199 COUNTS FOR l.199 ALONE; nothing is counted from G199 for l.228, l.253 or l.257 (l.257, named beside, stayed green). 37 of 37 stands for file thirty.
+- THE RECORD a3ae07662fa2a57cb4afcc01528d16669427fe0d: PASSED by floor reader 9 at 12:30:22, no condition. K1 at 12:45:45 (STATED by him): S6 covers the push after the PASSED, no second word of his is needed. Pushed once, alone, 12:46:13 to 12:46:18, origin agent/weapons-o3162 from 4b4fd501 to a3ae0766, forward only, read back the same sha (MEASURED: push13.out, 8 lines, md5 f0cfa4701500c10cd6b5a5b8f9844ba3). K1's own read back at 12:47:52 (STATED by him). End lines to K1, floor reader 1 and the keeper at my clock read 12:46:23; wb168 to the lead at 12:46:48.
+- THE PLATFORM ENDED MY TURN twice more in this stretch (the lead's idle137 and idle138, 12:27 PM: STATED by the lead; no fault of mine by his word). What I hold of file thirty-one is what stands on disk: the raw lines, the logs, the sheet and my notes. By my notes the sheet, the raw lines and the script went to floor reader 3 at my clock read 12:21:24, first or again UNKNOWN to me; he had both copies (above). Which step was open when the turn ended the third time is UNKNOWN to me: my notes end at that sending. By idle138 I read my notes first and took the next file, stats_sweep.test.ts.
+- LAID BY, read and not swept, with the reason (the lead's idle79 leaves these out): part_aim.test.ts (its first clauses are held by storm_falcons.ts, a file my waiting rows move); no_tell_firing.test.ts (it reads every weapon's file, and its controls would turn files of the waiting rows).
+- SLIPS OF MINE in this stretch: (1) I asked K1 a yes for the push of a3ae0766 at 12:10 and again at 12:43:41, where S6 needed none once the PASSED stood (his word of 12:45:45); the push waited 16 minutes on a word not owed. (2) File thirty-one's result reached floor reader 3 twice (above).
+- ROWS O3743 and O3748 (the keeper's, mine, tests alone, behind the sweep): not begun.
+- NOT RUN by me: npm test and npm run build (K1's line). This commit moves no code and no test, so no ride was owed for it.
+- WAITING, as before: O3562 part two and O3630 on the joins under my feet; O3631 a round after the tenth; the knot 52fbd611 a mover after the stored rides are made anew.
+
+# ROW O3675, THE TEETH OF tests/sim/weapons/frostfire_maelstrom_clauses.test.ts (md5 d4ffea2f2d7a995b405fba667a2ece52, 237 lines, 34 lines with an expect, 5 tests)
+Written at 12:17:48 MT, Dec 13, 2026. On my tree a3ae07662fa2a57cb4afcc01528d16669427fe0d (a record alone over 4b4fd501c03fae539e177822b4561271d11ac4f4, local, not pushed when the rides ran; it moves no src and no test). src/sim/weapons/frostfire_maelstrom.ts md5 3a2a0490acaecde20d816d675453e46f. Every label MEASURED unless said.
+THE TWO CLOCKS (floor reader 9, 11:34:21): the naming went to floor reader 3 with my clock read 12:13:07, script and test attached; it was delivered before the step of the first control began; the first control began 12:13:24. Base ride 12:12:59 to 12:13:01, 5 of 5.
+THE RIDES: 31 controls, one a step, each the one file alone with --fsModuleCache=false, niced, nothing beside it; first start 12:13:24, last end 12:17:05 (from the raw lines). 31 AS WRITTEN, 0 STOP. After every ride the turned file was laid back from its base copy and the sums were equal; at the end git status 0 lines, both sums as at the start.
+THE LINES OF THE AIMS were read off the test by script before the naming (the slip of file thirty was a line read two off).
+CALLERS' FRAMES: named before the rides as none; none showed (every red line in the raw lines is a line with an expect). Every kind is an AssertionError alone; no TypeError stood at l.186, l.207, l.208 or l.230.
+
+| expect | red once, by | control (the line turned) | teeth against src |
+|---|---|---|---|
+| l.147 | T147: red at l.147 alone (1 of 5) | the test's own l.147, the expect turned about | NOT SHOWN |
+| l.148 | T148: red at l.148 alone (1 of 5) | the test's own l.148, the expect turned about | NOT SHOWN |
+| l.149 | T149: red at l.149 alone (1 of 5) | the test's own l.149, the expect turned about | NOT SHOWN |
+| l.150 | T150: red at l.150 alone (1 of 5) | the test's own l.150, the expect turned about | NOT SHOWN |
+| l.151 | T151: red at l.151 alone (1 of 5) | the test's own l.151, the expect turned about | NOT SHOWN |
+| l.152 | T152: red at l.152 alone (1 of 5) | the test's own l.152, the expect turned about | NOT SHOWN |
+| l.153 | T153: red at l.153 alone (1 of 5) | the test's own l.153, the expect turned about | NOT SHOWN |
+| l.164 | T164: red at l.164 alone (1 of 5) | the test's own l.164, the expect turned about | NOT SHOWN |
+| l.165 | T165: red at l.165 alone (1 of 5) | the test's own l.165, the expect turned about | NOT SHOWN |
+| l.166 | T166: red at l.166 alone (1 of 5) | the test's own l.166, the expect turned about | NOT SHOWN |
+| l.169 | X169: red at l.169 alone (1 of 5) | frostfire_maelstrom.ts l.61: the ring shown one unit aside on x | SHOWN |
+| l.170 | Y170: red at l.170 alone (1 of 5) | frostfire_maelstrom.ts l.61: the ring shown one unit aside on y | SHOWN |
+| l.173 | I173: red at l.173, with l.201, l.229 in the same ride (3 of 5) | frostfire_maelstrom.ts l.56: the ice ring skips its last tick | SHOWN |
+| l.174 | F174: red at l.174, with l.201, l.229 in the same ride (3 of 5) | frostfire_maelstrom.ts l.56: the fire ring skips its last tick | SHOWN |
+| l.175 | N175: red at l.175, with l.186 in the same ride (2 of 5) | frostfire_maelstrom.ts l.33: the fire ring begins on the tick of the ice ring, the delay dropped | SHOWN |
+| l.182 | T182: red at l.182 alone (1 of 5) | the test's own l.182, the expect turned about | NOT SHOWN |
+| l.185 | A185: red at l.185 alone (1 of 5) | frostfire_maelstrom.ts l.79: the fire hit loses the area word | SHOWN |
+| l.186 | N175: red at l.186, with l.175 in the same ride (2 of 5) | frostfire_maelstrom.ts l.33: the fire ring begins on the tick of the ice ring, the delay dropped | SHOWN |
+| l.187 | E187: red at l.187 alone (1 of 5) | frostfire_maelstrom.ts l.68: the ice hit said from one unit aside of the knight | SHOWN |
+| l.188 | D188: red at l.188 alone (1 of 5) | frostfire_maelstrom.ts l.79: a second hit laid beside the fire hit, without the area word | SHOWN |
+| l.201 | I173: red at l.201, with l.173, l.229 in the same ride (3 of 5); F174 too | frostfire_maelstrom.ts l.56: the ice ring skips its last tick | SHOWN |
+| l.205 | O205: red at l.205 alone (1 of 5); U231 too | frostfire_maelstrom.ts l.61: the outer edge shown is the last radius on every tick | SHOWN |
+| l.206 | W206: red at l.206 alone (1 of 5) | frostfire_maelstrom.ts l.61: the inner edge shown is 0 on every tick | SHOWN |
+| l.207 | V207: red at l.207, with l.230 in the same ride (2 of 5) | frostfire_maelstrom.ts l.57: the band runs backwards in time | SHOWN |
+| l.208 | Z208: red at l.208, with l.230 in the same ride (2 of 5) | frostfire_maelstrom.ts l.57: the last tick shows the band of the first | SHOWN |
+| l.213 | P213: red at l.213 alone (1 of 5) | frostfire_maelstrom.ts l.62: the line that strikes the props taken out | SHOWN |
+| l.216 | T216: red at l.216 alone (1 of 5) | the test's own l.216, the expect turned about | NOT SHOWN |
+| l.217 | T217: red at l.217 alone (1 of 5) | the test's own l.217, the expect turned about | NOT SHOWN |
+| l.225 | T225: red at l.225 alone (1 of 5) | the test's own l.225, the expect turned about | NOT SHOWN |
+| l.229 | I173: red at l.229, with l.173, l.201 in the same ride (3 of 5); F174 too | frostfire_maelstrom.ts l.56: the ice ring skips its last tick | SHOWN |
+| l.230 | C230: red at l.230 alone (1 of 5); V207, Z208 too | frostfire_maelstrom.ts l.36: the cap of the radius dropped | SHOWN |
+| l.231 | U231: red at l.231, with l.205 in the same ride (2 of 5) | frostfire_maelstrom.ts l.61: on the first tick the outer edge shown is past the last radius | SHOWN |
+| l.234 | M234: red at l.234 alone (1 of 5) | frostfire_maelstrom.ts l.49: the tell is never shown | SHOWN |
+| l.235 | R235: red at l.235 alone (1 of 5) | frostfire_maelstrom.ts l.49: the tell's circle at half the radius | SHOWN |
+
+SAID OF THE TWELVE MADE CONTROLS (X169, Y170, I173, F174, E187, D188, O205, W206, V207, Z208, U231, M234; said so in the naming): none is a turn a slip would write; each is the smallest turn of the code found that falls at its expect.
+SAID OF THE NOT SURE of the naming: A185, D188, E187 fell, each at its aim alone; I173, F174, N175, V207, Z208, U231 fell with exactly the lines named beside.
+SAID OF THE FOURTEEN WITH NO TEETH SHOWN (named so before the rides): l.147 to l.153 and l.225 are premises on the data's numbers and the bed; l.164, l.165, l.166, l.182 are the test's own laying of the knight and the body; l.216 and l.217 are counts the test sums itself, and once l.205 to l.213 hold no turn of the code I found reaches them. Each was seen red by its own line turned about; that shows the line is live, not that the code is held by it.
+
+COUNT: 34 of 34 expects seen red once at the expect aimed at (bb120 (3)); 20 by a line of the code (17 controls in frostfire_maelstrom.ts), 14 by the test's own line (teeth against src NOT SHOWN). No control left live shows a fault of the code. No test file changed: no head owed for this file.
+Raw lines: ctl31.out 62 lines (two a control) md5 57ef07a8843e26aa479a8ec44da2005c; script ctl31.py 73 lines md5 8970b8657c570992c8db0330711b98bf; this sheet by mk31.py from the raw lines.
+
+# ROW O3675, THE TEETH OF tests/sim/weapons/stats_sweep.test.ts (md5 72ce85eeb13a84dc21e655d7640b0e99, 212 lines, 26 lines with an expect, 38 tests)
+Written at 12:35:01 MT, Dec 13, 2026. On my tree a3ae07662fa2a57cb4afcc01528d16669427fe0d (a record alone over 4b4fd501c03fae539e177822b4561271d11ac4f4, local, not pushed when the rides ran; it moves no src and no test). src/sim/weapons/stats.ts md5 d75d0c5cca49514c4ecbf46d2a82e0c7. Every label MEASURED unless said.
+THE TWO CLOCKS (floor reader 9, 11:34:21): the naming went to floor reader 3 with my clock read 12:31:20, script and test attached; it was delivered before the step of the first control began; the first control began 12:31:37. Base ride 12:31:12 to 12:31:15, 38 of 38.
+THE RIDES: 26 controls, one a step, each the one file alone with --fsModuleCache=false, niced, nothing beside it; first start 12:31:37, last end 12:34:26 (from the raw lines). 26 AS WRITTEN, 0 STOP. After every ride the turned file was laid back from its base copy and the sums were equal; at the end git status 0 lines, both sums as at the start.
+THE LINES OF THE AIMS were read off the test by script before the naming.
+CALLERS' FRAMES AND KINDS: named before the rides: C108 as a thrown Error with frames at l.57 and l.108; it came so (kind Error alone, l.57 the one red line of all rides that holds no expect). Every other kind is an AssertionError alone. The frame at l.198 named as possible did not show.
+
+| expect | red once, by | control (the line turned) | teeth against src |
+|---|---|---|---|
+| l.93 | T93: red at l.93 alone (1 of 38) | the test's own l.93, the expect turned about | NOT SHOWN |
+| l.97 | A97: red at l.97 alone (1 of 38) | stats.ts l.21: the pattern of a rank's column name loses both its ends | SHOWN |
+| l.98 | B98: red at l.98, with l.159 in the same ride (2 of 38) | stats.ts l.36: held only ABOVE the first rank of the row | SHOWN |
+| l.108 | C108: red at l.108 alone (12 of 38); E131 too | stats.ts l.42: the ask whether the relic is held taken out | SHOWN |
+| l.114 | T114: red at l.114 alone (1 of 38) | the test's own l.114, the expect turned about | NOT SHOWN |
+| l.117 | T117: red at l.117 alone (1 of 38) | the test's own l.117, the expect turned about | NOT SHOWN |
+| l.120 | D120: red at l.120 alone (1 of 38) | stats.ts l.45: the ask whether every thing of the list is a number taken out | SHOWN |
+| l.124 | T124: red at l.124 alone (1 of 38) | the test's own l.124, the expect turned about | NOT SHOWN |
+| l.131 | E131: red at l.131, with l.108, l.136 in the same ride (3 of 38) | stats.ts l.55: a relic not carried has rank 1 | SHOWN |
+| l.133 | F133: red at l.133, with l.138 in the same ride (2 of 38) | stats.ts l.55: the rank of every relic times 0 | SHOWN |
+| l.136 | G136: red at l.136 alone (1 of 38); E131 too | stats.ts l.75: with no Quiver the share is 1 | SHOWN |
+| l.138 | H138: red at l.138 alone (1 of 38); F133 too | stats.ts l.75: the share of a carried Quiver times 0 | SHOWN |
+| l.150 | T150: red at l.150 alone (1 of 38) | the test's own l.150, the expect turned about | NOT SHOWN |
+| l.151 | T151: red at l.151 alone (1 of 38) | the test's own l.151, the expect turned about | NOT SHOWN |
+| l.152 | T152: red at l.152 alone (1 of 38) | the test's own l.152, the expect turned about | NOT SHOWN |
+| l.157 | T157: red at l.157 alone (5 of 38) | the test's own l.157, the expect turned about | NOT SHOWN |
+| l.159 | I159: red at l.159 alone (5 of 38); B98, K164 too | stats.ts l.77: chestShift3Pct reads the place of chestShift5Pct | SHOWN |
+| l.160 | J160: red at l.160 alone (5 of 38); L165 too | stats.ts l.78: chestShift5Pct reads the place of chestShift3Pct | SHOWN |
+| l.164 | K164: red at l.164, with l.159 in the same ride (6 of 38) | stats.ts l.77: chestShift3Pct plus 1 | SHOWN |
+| l.165 | L165: red at l.165, with l.160 in the same ride (6 of 38) | stats.ts l.78: chestShift5Pct plus 1 | SHOWN |
+| l.197 | S197: red at l.197 alone (1 of 38) | stats.ts l.94: goldMult is the lesser of its cap and 0 | SHOWN |
+| l.199 | M199: red at l.199 alone (1 of 38) | stats.ts l.94: goldMult without its cap | SHOWN |
+| l.200 | N200: red at l.200 alone (1 of 38) | stats.ts l.82: attackRateMult with armour_cap added | SHOWN |
+| l.208 | T208: red at l.208 alone (1 of 38) | the test's own l.208, the expect turned about | NOT SHOWN |
+| l.209 | P209: red at l.209 alone (1 of 38) | stats.ts l.90: knight_regen_per_s taken twice | SHOWN |
+| l.210 | Q210: red at l.210 alone (1 of 38) | stats.ts l.90: regen_cap_per_s stands in where knight_regen_per_s is 0 | SHOWN |
+
+SAID OF THE TEN MADE CONTROLS (E131, F133, G136, H138, K164, L165, S197, N200, P209, Q210; said so in the naming): none is a turn a slip would write; each is the smallest turn of the code found that falls at its expect. S197 shows l.197, a premise of the test, red by the code: the premise has teeth against src.
+SAID OF THE NOT SURE of the naming: A97 fell at its aim alone; B98, E131, F133, K164, L165 fell with exactly the lines named beside.
+SAID OF THE NINE WITH NO TEETH SHOWN (named so before the rides): l.93, l.114, l.117, l.157, l.208 are premises on the data's rows and numbers; l.150, l.151, l.152 read the data's own word of the row's places; l.124 asks that the whole list throws nothing after it is put back: a turn of the code that throws on a whole list fells the body of the describe at l.192 before any test, so no turn of the code I found reaches l.124 alone. Each was seen red by its own line turned about; that shows the line is read, not that src is held by it.
+
+COUNT: 26 of 26 expects seen red once at the expect aimed at (bb120 (3)); 17 by a line of the code (17 controls in stats.ts), 9 by the test's own line (teeth against src NOT SHOWN). No control left live shows a fault of the code. No test file changed: no head owed for this file.
+Raw lines: ctl32.out 52 lines (two a control) md5 e56424adbf2829beca934ef897a26c88; script ctl32.py 66 lines md5 f2fe9ec73bb7c1bf0ef51acb37ac6dcf; this sheet by mk32.py from the raw lines.
+
+# ROW O3675, THE TEETH OF tests/sim/weapons/recipes.test.ts (md5 52d8861dbd8ee6b8687c8a1e90903e01, 142 lines, 29 lines with an expect, 33 tests)
+Written at 12:43:20 MT, Dec 13, 2026. On my tree a3ae07662fa2a57cb4afcc01528d16669427fe0d (a record alone over 4b4fd501c03fae539e177822b4561271d11ac4f4, local, not pushed when the rides ran; it moves no src and no test). src/sim/weapons/recipes.ts md5 46bb5462ca39cbe94af6b1ecbf512da3. Every label MEASURED unless said.
+THE TWO CLOCKS (floor reader 9, 11:34:21): the naming went to floor reader 3 with my clock read 12:39:20, script and test attached; it was delivered before the step of the first control began; the first control began 12:39:33. Base ride 12:39:11 to 12:39:13, 33 of 33.
+THE RIDES: 29 controls, one a step, each the one file alone with --fsModuleCache=false, niced, nothing beside it; first start 12:39:33, last end 12:42:47 (from the raw lines). 29 AS WRITTEN, 0 STOP. After every ride the turned file was laid back from its base copy and the sums were equal; at the end git status 0 lines, both sums as at the start.
+THE LINES OF THE AIMS were read off the test by script before the naming.
+CALLERS' FRAMES AND KINDS: named before the rides: T30, whose expect stands in a helper, with callers at l.58 and l.126; it came so (the two red lines of all rides that hold no expect, in T30 alone). Every kind is an AssertionError alone.
+SEEN BY MORE THAN ONE CONTROL: l.84 (J84, B61), l.128 (X128, E69), l.139 (Z139, B61); each of the other 26 lines by one.
+
+| expect | red once, by | control (the line turned) | teeth against src |
+|---|---|---|---|
+| l.30 | T30: red at l.30 alone (19 of 33) | the test's own l.30, the expect turned about | NOT SHOWN |
+| l.47 | T47: red at l.47 alone (1 of 33) | the test's own l.47, the expect turned about | NOT SHOWN |
+| l.48 | T48: red at l.48 alone (1 of 33) | the test's own l.48, the expect turned about | NOT SHOWN |
+| l.51 | T51: red at l.51 alone (1 of 33) | the test's own l.51, the expect turned about | NOT SHOWN |
+| l.59 | A59: red at l.59 alone (18 of 33) | recipes.ts l.59: ready from one rank under the cap | SHOWN |
+| l.61 | B61: red at l.61, with l.84, l.139 in the same ride (29 of 33) | recipes.ts l.61: the ask for the relic taken out | SHOWN |
+| l.66 | D66: red at l.66 alone (18 of 33) | recipes.ts l.62: the recipe names the weapon's own id as what it turns into | SHOWN |
+| l.69 | E69: red at l.69, with l.128 in the same ride (19 of 33) | recipes.ts l.126: the line that makes the slot evolved taken out | SHOWN |
+| l.70 | F70: red at l.70 alone (18 of 33) | recipes.ts l.127: the relics emptied when a weapon evolves | SHOWN |
+| l.71 | G71: red at l.71 alone (18 of 33) | recipes.ts l.153: the first evolution's tick kept only at a fusion | SHOWN |
+| l.72 | H72: red at l.72 alone (18 of 33) | recipes.ts l.127: the evolved event names the weapon's own id as what it turned into | SHOWN |
+| l.73 | I73: red at l.73 alone (18 of 33) | recipes.ts l.59: a slot that is no base form is ready too | SHOWN |
+| l.84 | J84: red at l.84 alone (6 of 33); B61 too | recipes.ts l.67: a parent one rank under the cap counts | SHOWN |
+| l.89 | K89: red at l.89 alone (6 of 33) | recipes.ts l.68: the fusion's parents named in the other order | SHOWN |
+| l.91 | L91: red at l.91 alone (6 of 33) | recipes.ts l.130: the later parent slot is kept, the earlier emptied | SHOWN |
+| l.92 | M92: red at l.92 alone (6 of 33) | recipes.ts l.136: the line that closes both parents taken out | SHOWN |
+| l.93 | N93: red at l.93 alone (6 of 33) | recipes.ts l.153: the first evolution's tick kept only at an evolution | SHOWN |
+| l.94 | P94: red at l.94 alone (6 of 33) | recipes.ts l.137: the fused event names a parent as what was made | SHOWN |
+| l.95 | Q95: red at l.95 alone (6 of 33) | recipes.ts l.67: a closed parent counts as carried at the cap | SHOWN |
+| l.102 | T102: red at l.102 alone (1 of 33) | the test's own l.102, the expect turned about | NOT SHOWN |
+| l.105 | S105: red at l.105 alone (1 of 33) | recipes.ts l.122: a recipe not ready is passed by in silence | SHOWN |
+| l.117 | T117: red at l.117 alone (1 of 33) | the test's own l.117, the expect turned about | NOT SHOWN |
+| l.118 | U118: red at l.118 alone (1 of 33) | recipes.ts l.102: a carried weapon under the second stage's rank is at the ranked stage | SHOWN |
+| l.120 | T120: red at l.120 alone (1 of 33) | the test's own l.120, the expect turned about | NOT SHOWN |
+| l.123 | V123: red at l.123 alone (1 of 33) | recipes.ts l.102: the ranked stage only ABOVE its rank | SHOWN |
+| l.124 | W124: red at l.124 alone (1 of 33) | recipes.ts l.95: the line that tells the stage taken out | SHOWN |
+| l.128 | X128: red at l.128 alone (1 of 33); E69 too | recipes.ts l.102: the last stage for a fusion alone | SHOWN |
+| l.131 | Y131: red at l.131 alone (1 of 33) | recipes.ts l.91: with no weapon carried the stages are emptied | SHOWN |
+| l.139 | Z139: red at l.139 alone (6 of 33); B61 too | recipes.ts l.102: the last stage for an evolved form alone | SHOWN |
+
+SAID OF THE SIX MADE CONTROLS (F70, G71, N93, Q95, S105, Y131; said so in the naming): none is a turn a slip would write; each is the smallest turn of the code found that falls at its expect.
+SAID OF THE NOT SURE of the naming: Q95 and Y131 fell, each at its aim alone; B61 and E69 fell with exactly the lines named beside.
+SAID OF THE SEVEN WITH NO TEETH SHOWN (named so before the rides): l.30, l.47, l.48, l.102, l.117 are premises on the data and the registry; l.51: a weapon of the pool with no facts fells the titles at l.55 and l.56 before any test, so no turn of the code I found reaches l.51; l.120 is the same asking as the first of l.118, so a turn of the code falls at l.118 first in the same test. Each was seen red by its own line turned about; that shows the line is read, not that src is held by it.
+
+COUNT: 29 of 29 expects seen red once at the expect aimed at (bb120 (3)); 22 by a line of the code (22 controls in recipes.ts), 7 by the test's own line (teeth against src NOT SHOWN). No control left live shows a fault of the code. No test file changed: no head owed for this file.
+Raw lines: ctl33.out 58 lines (two a control) md5 47d0cd7c43e8a0d0da8792576bdaaca4; script ctl33.py 68 lines md5 ba56fde515b6db72c3154004ac35dedd; this sheet by mk33.py from the raw lines.
+
+# ROW O3675, THE TEETH OF tests/sim/weapons/recipes_pure.test.ts (md5 d5cadd94dfdbad27ea16a4658349a95e, 194 lines, 34 lines with an expect, 110 tests)
+Written at 12:52:16 MT, Dec 13, 2026. On my tree a3ae07662fa2a57cb4afcc01528d16669427fe0d (a record alone over 4b4fd501c03fae539e177822b4561271d11ac4f4; at origin since 12:46:18; it moves no src and no test). src/sim/weapons/recipes.ts md5 46bb5462ca39cbe94af6b1ecbf512da3. Every label MEASURED unless said.
+THE TWO CLOCKS (floor reader 9, 11:34:21): the naming went to floor reader 3 with my clock read 12:48:03, script and test attached; it was delivered before the step of the first control began; the first control began 12:48:19. Base ride 12:47:55 to 12:47:58, 110 of 110.
+THE RIDES: 28 controls, one a step, each the one file alone with --fsModuleCache=false, niced, nothing beside it; first start 12:48:19, last end 12:51:40 (from the raw lines). 28 AS WRITTEN, 0 STOP. After every ride the turned file was laid back from its base copy and the sums were equal; at the end git status 0 lines, both sums as at the start.
+THE LINES OF THE AIMS were read off the test by script before the naming.
+CALLERS' FRAMES AND KINDS: named before the rides: the callers at l.129 and l.140 under a red of the helper's expects (H111, I112, J117, K118, L119, M121, T120), and a TypeError at l.164 beside the AssertionError of H111; they came so, in those seven and in H111 alone; no other red line of all rides holds no expect. Every other kind is an AssertionError alone.
+SEEN BY MORE THAN ONE CONTROL: l.186 by five (A74, B75, J117, K118, L119), l.76 and l.99 by two each (C76, X188); each of the other 31 lines by one.
+
+| expect | red once, by | control (the line turned) | teeth against src |
+|---|---|---|---|
+| l.74 | A74: red at l.74, with l.97, l.186 in the same ride (84 of 110) | recipes.ts l.116: the emitting form of the stages tells nothing | SHOWN |
+| l.75 | B75: red at l.75, with l.98, l.186 in the same ride (84 of 110) | recipes.ts l.111: the pure form of the stages gives no events | SHOWN |
+| l.76 | C76: red at l.76, with l.99, l.191 in the same ride (84 of 110); X188 too | recipes.ts l.111: the pure form of the stages gives back a copy with no stage raised | SHOWN |
+| l.77 | T77: red at l.77 alone (54 of 110) | the test's own l.77, the expect turned about | NOT SHOWN |
+| l.78 | D78: red at l.78 alone (18 of 110) | recipes.ts l.102: a carried weapon under the second stage's rank is at the ranked stage | SHOWN |
+| l.82 | E82: red at l.82 alone (54 of 110) | recipes.ts l.111: the pure form tells a stray stage when none rose | SHOWN |
+| l.83 | F83: red at l.83 alone (54 of 110) | recipes.ts l.116: the emitting form tells a stray stage when none rose | SHOWN |
+| l.84 | G84: red at l.84 alone (54 of 110) | recipes.ts l.111: the pure form writes its copy's closed list when no stage rose | SHOWN |
+| l.97 | A74: red at l.97, with l.74, l.186 in the same ride (84 of 110) | recipes.ts l.116: the emitting form of the stages tells nothing | SHOWN |
+| l.98 | B75: red at l.98, with l.75, l.186 in the same ride (84 of 110) | recipes.ts l.111: the pure form of the stages gives no events | SHOWN |
+| l.99 | C76: red at l.99, with l.76, l.191 in the same ride (84 of 110); X188 too | recipes.ts l.111: the pure form of the stages gives back a copy with no stage raised | SHOWN |
+| l.111 | H111: red at l.111 alone (25 of 110) | recipes.ts l.76: the emitting form of the ready recipes gives none | SHOWN |
+| l.112 | I112: red at l.112 alone (24 of 110) | recipes.ts l.76: the emitting form names each recipe's parts in the other order | SHOWN |
+| l.117 | J117: red at l.117, with l.186 in the same ride (48 of 110) | recipes.ts l.152: the emitting form of a recipe tells nothing | SHOWN |
+| l.118 | K118: red at l.118, with l.186 in the same ride (48 of 110) | recipes.ts l.147: the pure form of a recipe drops its first event | SHOWN |
+| l.119 | L119: red at l.119, with l.186 in the same ride (48 of 110) | recipes.ts l.147: the pure form of a recipe gives back a copy with nothing made | SHOWN |
+| l.120 | T120: red at l.120 alone (24 of 110) | the test's own l.120, the expect turned about | NOT SHOWN |
+| l.121 | M121: red at l.121 alone (24 of 110) | recipes.ts l.76: the emitting form gives a stray recipe when none is ready | SHOWN |
+| l.130 | N130: red at l.130 alone (18 of 110) | recipes.ts l.62 and l.123: the evolution's kind under another word, in both places | SHOWN |
+| l.131 | P131: red at l.131, with l.187 in the same ride (36 of 110) | recipes.ts l.126: the line that makes the slot evolved taken out | SHOWN |
+| l.141 | Q141: red at l.141 alone (6 of 110) | recipes.ts l.68: the fusion's kind under another word | SHOWN |
+| l.142 | R142: red at l.142 alone (6 of 110) | recipes.ts l.130: the later parent slot is kept, the earlier emptied | SHOWN |
+| l.144 | S144: red at l.144 alone (6 of 110) | recipes.ts l.132: the fusion's slot keeps the parent slot's tick | SHOWN |
+| l.153 | U153: red at l.153 alone (1 of 110) | recipes.ts l.122: a recipe not ready is passed by in silence | SHOWN |
+| l.154 | V154: red at l.154 alone (1 of 110) | recipes.ts l.147: the pure form swallows the refusal | SHOWN |
+| l.155 | T155: red at l.155 alone (1 of 110) | the test's own l.155, the expect turned about | NOT SHOWN |
+| l.165 | T165: red at l.165 alone (1 of 110) | the test's own l.165, the expect turned about | NOT SHOWN |
+| l.167 | W167: red at l.167 alone (1 of 110) | recipes.ts l.153: the first evolution's tick kept only at a fusion | SHOWN |
+| l.186 | A74: red at l.186, with l.74, l.97 in the same ride (84 of 110); B75, J117, K118, L119 too | recipes.ts l.116: the emitting form of the stages tells nothing | SHOWN |
+| l.187 | P131: red at l.187, with l.131 in the same ride (36 of 110) | recipes.ts l.126: the line that makes the slot evolved taken out | SHOWN |
+| l.188 | X188: red at l.188, with l.76, l.99 in the same ride (84 of 110) | recipes.ts l.111: the pure form of the stages empties its copy's weapons | SHOWN |
+| l.189 | Y189: red at l.189 alone (18 of 110) | recipes.ts l.111: the pure form of the stages empties its copy's relics | SHOWN |
+| l.190 | Z190: red at l.190 alone (6 of 110) | recipes.ts l.111: the pure form of the stages empties its copy's closed list | SHOWN |
+| l.191 | C76: red at l.191, with l.76, l.99 in the same ride (84 of 110) | recipes.ts l.111: the pure form of the stages gives back a copy with no stage raised | SHOWN |
+
+SAID OF THE NINE MADE CONTROLS (E82, F83, G84, M121, N130, V154, X188, Y189, Z190; said so in the naming): none is a turn a slip would write; each is the smallest turn of the code found that parts the pure form from the emitting form at its expect, or, for N130, that moves both alike.
+SAID OF THE NOT SURE of the naming: F83 stayed at l.83 alone; J117, K118, L119 and X188 fell with exactly the lines named beside.
+SAID OF THE FOUR WITH NO TEETH SHOWN (named so before the rides): l.77 and l.120: the build given is frozen through, so a form that writes it throws at l.71 or l.114 before the expect is read; l.165: the pure form is handed no state, so it has nothing of the stats to write; l.155 is reached only after both forms refused at l.153 and l.154 by the same asking. Each was seen red by its own line turned about; that shows the line is read, not that src is held by it.
+
+COUNT: 34 of 34 expects seen red once at the expect aimed at (bb120 (3)); 30 by a line of the code (24 controls in recipes.ts), 4 by the test's own line (teeth against src NOT SHOWN). No control left live shows a fault of the code. No test file changed: no head owed for this file.
+Raw lines: ctl34.out 56 lines (two a control) md5 85479f7c262d1d1e85a002150bb1147f; script ctl34.py 70 lines md5 fdfc3821722c1e1516bb50732ef0a7f1; this sheet by mk34.py from the raw lines.
+
 ## ROW O3675, FILES TWENTY-SEVEN TO THIRTY (NO FIND OF A FAULT). THE RECORD 4b4fd501 PUSHED. A RECORD ALONE.
 
 Written at 12:09:26 MT, Dec 13, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No stored ride moves. Free disk at the writing: 2746 MB (the megabyte of 1,000,000 bytes).
