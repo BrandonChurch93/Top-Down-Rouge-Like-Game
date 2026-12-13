@@ -87,13 +87,34 @@
 //       is no clause of the view and is not asked at each: such a pool lives about as long as the safety
 //       (its live window of l.268 beside revive_safety_s), so few outlive it with him in them and a view may meet none.
 //
+// THE THIRD MAKING, A POOL THAT STAYS AND LANDS AGAIN (clauses (13) to (17); taken by this builder as the
+// next open clause of the row, Dec 13, 2026). game-plan/ENEMIES-elites.md l.177, the pools a named elite leaves in
+// its wake: "Graze once per rider overlap". src/sim/contract/types.ts, H3: such a pool lands once an overlap
+// and is "armed again when the rider has left it". The third knight (`STAYS`) goes on kiting beside every
+// pool that lands once and falls beside one that stays. After his rise he rides into it, as the others do.
+//  (13) THE MEETING: on one ride at least a pool that stays lies live at his fall with life left past the
+//       call of his answer; none of them is of the land's rule;
+//  (14) each such pool lies after that call as it lay, and on every world tick after it before its end, a
+//       hit of its own landed or not (a pool that stays is not spent by its hit); on none past its end;
+//  (15) on no world tick inside the safety does a hit land or his health fall, on any ride of this knight;
+//  (16) a pool that stays, which he was CLEAR of after his rise (`clearOf`) and stands in, live, on the world
+//       tick before the first at or past the safety's end, lands a hit on that first tick and lies on: a
+//       touch the safety turned away is no overlap spent ("before it can harm again"). Every pool of a fall
+//       is read as one of five (`staysHarm`): one that did so; one that ended sooner or that he had left; one
+//       he was never clear of since his rise, whose overlap may be the one of before his fall and its one
+//       Graze spent; one under another attack's hit on that tick; or a fault;
+//  (17) the witnesses of (15) and (16), of the two views TOGETHER: he stands inside the safety in such a pool
+//       and a hit of a mark is met and turned away; and one such pool lands that hit after the safety. No
+//       clause of the view, for the reason of (12): a ride meets few of them.
+// THE CONTROLS of (14), (15) and (16), each ridden once at the data's own start with one line of
+// src/sim/rider/index.ts turned on disk and turned back (MEASURED Dec 13, 2026; the record has the lines):
+// the rise spending every live hazard: (14) red alone; the safety turning away a body's touch alone: (15)
+// red alone; a turned touch of a pool that stays read as its landed hit: (16) red alone.
+// NOT ASKED of a pool that stays: that it lands a SECOND hit after he has left it and come back. Its attack
+// carries its maker's card's name, which that maker's other hits carry too, so a second hit of that name is
+// not shown to be the pool's by the events alone. ./rise.test.ts and ./life.test.ts hold that on their stage.
+//
 // NOT HELD HERE, and said so that no clause is read for more than it holds:
-//  - that a pool that STAYS and lands again (the pools of a named elite, `again: 'overlap'`) is MET at a
-//    fall. Where a ride meets one, clauses (3) to (5) ask of it what they ask of the others, for the rule
-//    names no making of a pool; but no clause is red when none is met. This row's probe of Dec 12, 2026
-//    met one on one ride of these, at the view of 1 alone (STATED in work/reports/rider_field_builder.md),
-//    and it lay through his rise before this row's cure: the rise never spent a pool that is not `once`.
-//    ./rise.test.ts and ./life.test.ts hold that kind on their stage;
 //  - "Reinstate a surviving pool's edge marker": the picture is not the rider's. Clause (3) holds that the
 //    rise moves nothing of the pool's mark in the state, so the state has nothing to reinstate;
 //  - a boss's own lying ground at a rise (rows O3173 and O3182 of the keeper's list).
@@ -150,6 +171,16 @@ const ANY: Wanted = () => true;
  * what it is not, so that no name of a card is typed here; clause (8) prints the names it met.
  */
 const BODYS: Wanted = (p) => p.once && p.attack !== RULE;
+/**
+ * A pool that STAYS and lands again (src/sim/contract/types.ts, at 'patch': "one that stays and lands again
+ * (Hazard.again)"): the knight of clauses (13) to (17). On these levels it is the pool a named elite leaves in
+ * its wake (game-plan/ENEMIES-elites.md l.177, "Graze once per rider overlap"). Told by the contract's word
+ * `once` alone, so that no name of a card is typed here; clause (13) prints the names it met.
+ */
+const STAYS: Wanted = (p) => !p.once;
+
+/** The radius of his body that a hit is read at (GAME-PLAN-settings.md, `rider_hurt_radius_L`). */
+const HURT = settingNumber('rider_hurt_radius_L');
 
 /** How far his centre is from the middle of a round pool; null for a shape that is no circle. */
 function farOf(state: State, h: Hazard): number | null {
@@ -161,6 +192,19 @@ function farOf(state: State, h: Hazard): number | null {
 function standsIn(state: State, h: Hazard): boolean {
   const far = farOf(state, h);
   return far !== null && h.shape.kind === 'circle' && far <= h.shape.r;
+}
+
+/**
+ * True where he is CLEAR of a round pool: his centre farther from its rim than the pool with his body is
+ * wide, so no step of his on that tick reaches it and the overlap he had with it, if any, is over (types.ts,
+ * H3: "armed again when the rider has left it"). A reckoning of the test's that errs to the far side: a
+ * knight nearer than that is said to be neither in it nor clear of it.
+ */
+function clearOf(state: State, h: Hazard): boolean {
+  const far = farOf(state, h);
+  if (far === null || h.shape.kind !== 'circle') return false;
+  const reach = h.shape.r + HURT;
+  return far - reach > reach;
 }
 
 /** A pool as the watch writes it: everything of it the rise might move. */
@@ -184,6 +228,8 @@ interface After {
   live: number[];
   /** Of those, the ones his centre lies in. */
   inside: number[];
+  /** Of those, the ones he is clear of (clearOf). */
+  clear: number[];
   hp0: number;
   hp1: number;
   /** The hits that landed in it, by the count of the run. */
@@ -287,6 +333,7 @@ function ride(view: Partial<RunStart>, seed: number, id: LevelId, wanted: Wanted
       const live = state.hazards.filter(lies);
       out.after.push({
         tick: state.clock.tick, live: live.map((h) => h.id), inside: live.filter((h) => standsIn(state, h)).map((h) => h.id),
+        clear: live.filter((h) => clearOf(state, h)).map((h) => h.id),
         hp0, hp1: state.rider.hp, landed: state.stats.hitsTaken - hits0, met: met1.met - met0.met, turned: met1.turned - met0.turned,
         hits: report.events.filter((e): e is Extract<SimEvent, { type: 'riderHit' }> => e.type === 'riderHit').map((e) => e.attack),
       });
@@ -551,5 +598,133 @@ describe('O3361: the pool a body leaves harms again; the two views together', ()
     const grazed = VIEWS.flatMap(([at, view]) => harmOf(at, view).grazed.map((g) => `${at}: ${g}`));
     const ended = VIEWS.flatMap(([at, view]) => harmOf(at, view).ended.map((g) => `${at}: ${g}`));
     expect(grazed.length, `no pool of a body landed its hit after the safety at either view; ended inside it or left: ${ended.join('; ')}`).toBeGreaterThan(NONE);
+  });
+});
+
+/** The rides of the knight of clauses (13) to (17): each is ridden once a view, by the first clause that asks for it. */
+const STAYS_RIDDEN = new Map<string, PoolRide>();
+function staysRides(at: string, view: Partial<RunStart>): { name: string; r: PoolRide }[] {
+  return levelsOf().flatMap((id) => BED_SEEDS.map((seed) => {
+    const name = `${id}, seed ${seed}`;
+    const key = `${at}: ${name}`;
+    let r = STAYS_RIDDEN.get(key);
+    if (r === undefined) {
+      r = ride(view, seed, id, STAYS);
+      STAYS_RIDDEN.set(key, r);
+    }
+    return { name, r };
+  }));
+}
+/** Of those, the rides on which he fell beside a pool that stays, with life left, and rose; with those pools. */
+function staysMet(at: string, view: Partial<RunStart>): { name: string; r: PoolRide; fall: NonNullable<PoolRide['fall']>; rise: NonNullable<PoolRide['rise']>; pools: PoolSeen[] }[] {
+  return staysRides(at, view).flatMap(({ name, r }) => {
+    if (r.fall === null || r.rise === null) return [];
+    const { fall, rise } = r;
+    const pools = fall.live.filter((p) => STAYS(p) && p.endAt > rise.tick);
+    return pools.length > NONE ? [{ name, r, fall, rise, pools }] : [];
+  });
+}
+/**
+ * Clauses (16) and (17), read of one view. Of each pool of a fall that stays:
+ *  - `ended`: its life ended before the first world tick at or past the safety's end, or his centre was not
+ *    in it on the world tick before that one;
+ *  - `grazed`: he stood in it there and a hit of its attack landed on that first tick, the pool lying on;
+ *  - `held`: he stood in it there, nothing landed on that tick, and he was never CLEAR of it since his rise:
+ *    the overlap may be the one of before his fall, whose one Graze may be spent ("once per rider overlap");
+ *  - `other`: he stood in it there and another attack's hit landed on that tick (his timers are that hit's);
+ *  - `faults`: he was clear of it after his rise, came into it, stood in it there, and nothing landed on that
+ *    tick; or the pool is off the field on the tick its hit landed.
+ */
+function staysHarm(at: string, view: Partial<RunStart>): { faults: string[]; grazed: string[]; ended: string[]; held: string[]; other: string[] } {
+  const faults: string[] = [];
+  const grazed: string[] = [];
+  const ended: string[] = [];
+  const held: string[] = [];
+  const other: string[] = [];
+  for (const { name, r, rise, pools } of staysMet(at, view)) {
+    for (const pool of pools) {
+      const last = r.after.findIndex((t) => t.tick >= rise.until) - ONCE;
+      const before = r.after[last];
+      const first = r.after[last + ONCE];
+      if (before === undefined || first === undefined || !before.inside.includes(pool.id) || first.tick > pool.endAt) {
+        ended.push(`${name}: ${pool.id}`);
+        continue;
+      }
+      const cleared = r.after.some((t) => t.tick < before.tick && t.clear.includes(pool.id));
+      if (first.landed > NONE && first.hits.includes(pool.attack)) {
+        if (first.tick < pool.endAt && !first.live.includes(pool.id)) faults.push(`${name}: the pool ${pool.id} landed a hit at ${first.tick} and is off the field, ${pool.endAt - first.tick} before its end: a pool that stays stays`);
+        else grazed.push(`${name}: ${pool.id} (${pool.attack}) at ${first.tick}`);
+      } else if (first.landed > NONE) other.push(`${name}: ${pool.id}, a hit of ${first.hits.join(', ')}`);
+      else if (cleared) faults.push(`${name}: he was clear of the pool ${pool.id} after his rise, stood in it at ${before.tick}, the safety ends at ${rise.until}, its end is ${pool.endAt}, and nothing landed at ${first.tick}`);
+      else held.push(`${name}: ${pool.id}`);
+    }
+  }
+  return { faults, grazed, ended, held, other };
+}
+
+describe.each(VIEWS)('O3361: a pool that stays and lands again, at a knight\'s fall and inside his safety, on the real loop (GAME-PLAN-exact-rules.md l.95, G2); %s', (at, view) => {
+  const met = (): ReturnType<typeof staysMet> => staysMet(at, view);
+
+  it('(13) THE MEETING: on one ride at least a pool that stays and lands again lies live at his fall with life left past the call of his answer', () => {
+    const names = [...new Set(met().flatMap(({ pools }) => pools.map((p) => p.attack)))];
+    expect(met().length, 'no knight fell beside a live pool that stays: the clauses after this one hold nothing').toBeGreaterThan(NONE);
+    expect(names, `the pools met: ${names.join(', ')}`).not.toContain(RULE);
+  });
+
+  it('(14) G2, "existing pools keep their remaining lives": each such pool lies after the call of his answer as it lay, and on every world tick after it before its end, a hit of its own landed or not; on none past its end', () => {
+    const faults: string[] = [];
+    for (const { name, r, fall, rise, pools } of met()) {
+      for (const pool of pools) {
+        const now = rise.live.find((p) => p.id === pool.id);
+        if (now === undefined) faults.push(`${name}: the pool ${pool.id} (${pool.attack}), ${pool.endAt - fall.tick} ticks from its end at his fall, is off the field after his rise`);
+        else if (now.whole !== pool.whole) faults.push(`${name}: the pool ${pool.id} was ${pool.whole} and is ${now.whole}`);
+        const gone = r.after.find((t) => t.tick < pool.endAt && !t.live.includes(pool.id));
+        const late = r.after.find((t) => t.tick > pool.endAt && t.live.includes(pool.id));
+        if (gone !== undefined) faults.push(`${name}: the pool ${pool.id} is off the field at world tick ${gone.tick}, ${pool.endAt - gone.tick} before its end`);
+        if (late !== undefined) faults.push(`${name}: the pool ${pool.id} lies yet at world tick ${late.tick}, past its end ${pool.endAt}`);
+      }
+    }
+    expect(met().length).toBeGreaterThan(NONE);
+    expect(faults, shown(faults)).toEqual([]);
+  });
+
+  it('(15) G2, "harmless to the rider during revive_safety_s": on no world tick before the safety\'s end does a hit land or his health fall, on any ride of this knight', () => {
+    const faults: string[] = [];
+    let rose = NONE;
+    for (const { name, r } of staysRides(at, view)) {
+      if (r.rise === null || r.fall === null) continue;
+      rose += ONCE;
+      const { until } = r.rise;
+      if (until < r.fall.tick + SAFE) faults.push(`${name}: the safety ends at ${until}, sooner than revive_safety_s after his fall at ${r.fall.tick}`);
+      for (const t of r.after) {
+        if (t.tick >= until) continue;
+        if (t.landed > NONE || t.hp1 < t.hp0) faults.push(`${name}: world tick ${t.tick}, ${until - t.tick} before the safety's end: ${t.landed} hit(s) landed, ${t.hp0} to ${t.hp1}`);
+      }
+    }
+    expect(faults, shown(faults)).toEqual([]);
+    expect(rose, 'no knight of these rides fell and rose').toBeGreaterThan(NONE);
+  });
+
+  it('(16) G2, "before it can harm again"; "Graze once per rider overlap" (ENEMIES-elites.md l.177): a pool that stays, which he was clear of after his rise and stands in, live, on the world tick before the first at or past the safety\'s end, lands a hit on that first tick and lies on; every pool of a fall is read as one of five', () => {
+    const { faults, grazed, ended, held, other } = staysHarm(at, view);
+    expect(faults, shown(faults)).toEqual([]);
+    expect(grazed.length + ended.length + held.length + other.length).toBe(met().reduce((sum, { pools }) => sum + pools.length, NONE));
+  });
+});
+
+describe('O3361: a pool that stays, inside the safety and after it; the two views together', () => {
+  it('(17) the witnesses of (15) and (16), of the two views TOGETHER: on one ride at least he stands inside the safety in a live pool of his fall that stays and a hit of a mark is met and turned away; on one ride at least such a pool lands a hit on the first world tick at or past the safety\'s end', () => {
+    const stood: string[] = [];
+    for (const [at, view] of VIEWS) {
+      for (const { name, r, rise, pools } of staysMet(at, view)) {
+        const of = pools.map((p) => p.id);
+        for (const t of r.after) if (t.tick < rise.until && t.inside.some((id) => of.includes(id)) && t.met > NONE && t.turned === t.met) stood.push(`${at}: ${name}: tick ${t.tick}`);
+      }
+    }
+    const read = VIEWS.map(([at, view]) => ({ at, ...staysHarm(at, view) }));
+    const grazed = read.flatMap((v) => v.grazed.map((g) => `${v.at}: ${g}`));
+    const rest = read.map((v) => `${v.at}: ${v.ended.length} ended or left, ${v.held.length} never clear of, ${v.other.length} under another's hit`);
+    expect(stood.length, 'no knight stood inside the safety in a live pool of his fall that stays: nothing is shown to be turned away').toBeGreaterThan(NONE);
+    expect(grazed.length, `no pool that stays landed a hit after the safety at either view; ${rest.join('; ')}`).toBeGreaterThan(NONE);
   });
 });
