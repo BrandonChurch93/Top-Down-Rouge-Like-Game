@@ -1032,6 +1032,8 @@ export class SceneModel {
   private readonly stoodNumbers: StoodNumber[] = [];
   /** The numbers a newborn met on its way up (stackNumbers: "that stack"). */
   private readonly metNumbers: StoodNumber[] = [];
+  /** The group a number born would step beside (stackNumbers): those it met, and those that stand by the same bodies. */
+  private readonly groupNumbers: StoodNumber[] = [];
   /** The item a number is measured with by the stack: never listed. */
   private readonly numberProbe: DrawItem = blankItem();
   /** The box of a number about its own place as it is laid, measured by the stack. */
@@ -2825,6 +2827,14 @@ export class SceneModel {
    *      the oldest PLAIN one; the new one itself where it is the only plain one (it is never listed).
    *  (e) Where a step up would bring its top over the strip's edge at any moment of its rise, it is laid
    *      beside instead: at the height it has, its box the ruling's pixels from the outermost box it met.
+   *  THE ROW BESIDE FOLLOWS THE RULE OF THE STACK (the lead's ruling of Dec 12, 2026, 8:04 PM MT, on the
+   *  keeper's row O2146, the sideways phone, whose middle has no room under the strip for a stack's steps:
+   *  "at most NUMBER_STEPS_MOST steps ..., and the oldest is let go when one more is born, as in the other
+   *  three windows. If steps up and steps beside can mix in one group, the count is of the group"): where
+   *  the next step would be a step beside and the group it would join is already a whole stack (more than
+   *  NUMBER_STEPS_MOST), the cap of (b) falls at once, with (d): the oldest of the group lets go and the
+   *  new one begins again at its own place. MEASURED before this line stood: a fourth number stood beside
+   *  three, since the steps of its own walk alone were counted.
    * PICKS (the ruling names none of these; each is the reading easiest to undo):
    *  - "half faded" is read from what is laid: the strongest part of the number at this tick is laid at
    *    NUMBER_HALF_FADED of the strongest at its birth, or under. To undo: the line of `strength`.
@@ -2843,6 +2853,12 @@ export class SceneModel {
    *    from what is laid at the birth and at the last tick of its life, and carried to the life's end in
    *    proportion); a step beside counts as a step; to the right, to the left where the right would leave
    *    the view. To undo: `side`.
+   *  - the group that is counted is the numbers the new one MET on its way and every number that stands by
+   *    a body one of those stands by (Effect.anchor: "a stack moves as one"), so a number beside a stack of
+   *    three it met two of is the fourth of that group. Counted where it would step beside, in every window
+   *    (the row is one thing; the ruling's own words name the sideways phone, where it showed). A walk of
+   *    steps up alone is counted by its steps as before, so no stack of the three windows of Phase 1 moves.
+   *    To undo: the lines of `of` in stackNumbers.
    *  - the room is kept in L as it was at the birth: a zoom that moves within a number's life moves the room
    *    with it. To undo: keep ox, oy in points and turn them to L at each picture.
    *  - the step beside its own body's health mark (keepUnder, O1633) is judged at each picture and is not
@@ -2928,12 +2944,28 @@ export class SceneModel {
           any = true;
         }
         if (!any) break;
-        if (steps >= NUMBER_STEPS_MOST) {
+        const up = top - clear - y1;
+        const climbs = y0 + up - rises >= edge;
+        // The cap of the steps (b). And the cap of the group, where the next step is a step beside (the
+        // row): the numbers it met on its way and every number that stands by a body one of them stands by.
+        let of = met;
+        if (steps < NUMBER_STEPS_MOST && !climbs) {
+          const group = this.groupNumbers;
+          group.length = 0;
+          for (const s of met) group.push(s);
+          for (let i = 0; i < count; i++) {
+            const s = stood[i]!;
+            if (s.gone || s.fx.anchor < 0 || met.includes(s)) continue;
+            for (const m of met) if (m.fx.anchor === s.fx.anchor) { group.push(s); break; }
+          }
+          if (group.length > NUMBER_STEPS_MOST) of = group;
+        }
+        if (steps >= NUMBER_STEPS_MOST || of !== met) {
           // The cap: one of that stack lets go at once. The oldest; a plain one where big and plain contest.
           let mixed = false;
-          for (const s of met) if (((s.fx.flags & FLAG.big) !== 0) !== big) mixed = true;
+          for (const s of of) if (((s.fx.flags & FLAG.big) !== 0) !== big) mixed = true;
           let out: StoodNumber | null = null;
-          for (const s of met) {
+          for (const s of of) {
             if (mixed && (s.fx.flags & FLAG.big) !== 0) continue;
             if (!out || s.fx.born < out.fx.born || (s.fx.born === out.fx.born && s.fx.id < out.fx.id)) out = s;
           }
@@ -2958,8 +2990,7 @@ export class SceneModel {
           met.length = 0;
           continue;
         }
-        const up = top - clear - y1;
-        if (y0 + up - rises >= edge) {
+        if (climbs) {
           fx.oy = y + up - fx.y;
         } else {
           // The side is taken once for a number: a second step beside goes on the same way, never back.
