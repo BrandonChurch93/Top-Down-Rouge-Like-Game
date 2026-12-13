@@ -6,16 +6,17 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import './not-judged.setup';
-import { FIRST_SCREEN, FOLDER, LAST_RECORDED, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, WARLORD_OF_LAND, THROWN_TRIES, TRIES, WARLORD_ROLE, apartLackWords, carriedViews, apartLine, apartOf, apartTriesOf, apartWords, askOf, firstBossRowOf, isRouteRule, isScreenRule, landOf, lastRecordedOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit, viewsOfLine } from '../../tools/judged.mjs';
+import { FIRST_SCREEN, FOLDER, LAST_RECORDED, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, WARLORD_OF_LAND, THROWN_TRIES, TRIES, WARLORD_ROLE, apartLackWords, carriedViews, apartLine, apartOf, apartTriesOf, apartWords, askOf, firstBossRowOf, isRouteRule, isScreenRule, landOf, lastRecordedOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, roadLostWords, roadMovedWords, roadRidesSet, followRoads, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit, viewsOfLine } from '../../tools/judged.mjs';
 import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
 import { CHEST_DROPPED, DEATH_MOMENT, ENEMY_HIT, ENEMY_KILLED, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, dyingOf, endScreen, dropMeasures, factsOf, fallMeasures, fightStruck, fileWord, flashMeasures, firstMomentOf, momentsOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
-import { CLIP, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
+import { CLIP, ROAD_LEFT, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
 import * as sim from '../../src/sim/index';
 import * as windowRule from '../../src/ui/window-rule';
 import * as hudTop from '../../src/ui/hud-top';
 import * as dataIndex from '../../src/data/index';
 import * as flow from '../../src/ui/flow';
+import * as mainMenu from '../../src/ui/binders/main_menu';
 import { CAP_ROW, WINDOW_NAME, levelFactsOf } from '../../bots/command';
 import { RIDER_NAMES } from '../../bots/plan';
 import { everyLevel } from '../../bots/levels-ride';
@@ -496,6 +497,112 @@ describe('a unit\'s views once set', () => {
     next.units[unit]!.views = set;
     expect(replaysNamed(next, FOLDER)).toEqual([ride.name]);
     expect(replaysNamed(next, 'another-folder')).toEqual([]);
+  });
+
+  describe('the ride of a road\'s save when the folder is set again', () => {
+    // A view the config holds by a road is kept as it stands by the set (viewsSet), and its road may name the
+    // ride its save is made by (`road.ridden`). The eighth round's set passed the config's seed over in every
+    // window: the ride four roads named was named by no view's `replay` any longer, was taken out of the folder,
+    // and the set said PASS over a config whose roads named no file. The seeds below are the config's own and
+    // the ones counted on from it: no number of the game.
+    const rider = plan[unit]!.rider;
+    const after = cfg.seed + 1;
+    const later = after + 1;
+    const [ENDS_SO, ENDS_OTHERWISE] = ['clear', 'death'];
+    const rode = (seed: number, window: string, route = ENDS_SO, ofLevel = level, by = rider) => ({ name: replayName(ofLevel, by, seed, window), seed, replay: { end: { route } } });
+    const was = rode(cfg.seed, aWindow);
+    const held = Object.values(real().units).flatMap((u) => Object.values(u.views)).find((v) => v !== null && typeof (v.road as { ridden?: unknown } | undefined)?.ridden === 'string');
+    /** The config with no view set but one of `unit`: a view of the real config that a road holds, its road riding `path`. */
+    const withRoad = (path: string, more: Record<string, View> = {}): Config => {
+      const next: Config = structuredClone(cfg);
+      for (const u of Object.values(next.units)) u.views = Object.fromEntries(Object.keys(u.views).map((name) => [name, null]));
+      next.units[unit]!.views = { aRoad: { ...held!, road: { ...(held!.road as object), ridden: path } }, ...more };
+      return next;
+    };
+    const fileOf = (r: { replay: object }) => (): object => r.replay;
+
+    it('reads a view of the real config that a road holds on a ridden save', () => {
+      expect(held).toBeTruthy();
+      expect(after).not.toBe(cfg.seed);
+      expect(ENDS_SO).not.toBe(ENDS_OTHERWISE);
+    });
+
+    it('names the ride of a road\'s save among the replays the config\'s views name', () => {
+      const next = withRoad(`${FOLDER}/${was.name}`);
+      expect(replaysNamed(next, FOLDER)).toEqual([was.name]);
+      expect(replaysNamed(next, 'another-folder')).toEqual([]);
+    });
+
+    it('leaves a road whose ride was ridden again under its name, and one whose ride a view still names', () => {
+      const next = withRoad(`${FOLDER}/${was.name}`);
+      expect(roadRidesSet(next, FOLDER, [was, rode(after, aWindow)], fileOf(was))).toEqual({ moved: [], lost: [] });
+      const named = withRoad(`${FOLDER}/${was.name}`, { aStill: { window: aWindow, replay: `${FOLDER}/${was.name}` } });
+      expect(roadRidesSet(named, FOLDER, [rode(after, aWindow)], fileOf(was))).toEqual({ moved: [], lost: [] });
+    });
+
+    it('leaves a road whose ride lies in another folder', () => {
+      const next = withRoad(`another-folder/${was.name}`);
+      expect(roadRidesSet(next, FOLDER, [rode(after, aWindow)], fileOf(was))).toEqual({ moved: [], lost: [] });
+    });
+
+    it('moves a road whose ride left to the ride of the set of the same level, rider and window: the lowest seed, however the rides are given', () => {
+      const next = withRoad(`${FOLDER}/${was.name}`);
+      const want = { moved: [{ unit, view: 'aRoad', from: `${FOLDER}/${was.name}`, to: `${FOLDER}/${rode(after, aWindow).name}`, ended: ENDS_SO }], lost: [] };
+      expect(roadRidesSet(next, FOLDER, [rode(after, aWindow), rode(later, aWindow)], fileOf(was))).toEqual(want);
+      expect(roadRidesSet(next, FOLDER, [rode(later, aWindow), rode(after, aWindow)], fileOf(was))).toEqual(want);
+    });
+
+    it('takes no ride of another window, of another rider or of another level', () => {
+      const next = withRoad(`${FOLDER}/${was.name}`);
+      const otherRider = RIDER_NAMES.find((n: string) => n !== rider)!;
+      const otherLevel = everyLevel(data).find((l: string) => l !== level)!;
+      expect(otherRider).toBeTruthy();
+      expect(otherLevel).toBeTruthy();
+      const others = [rode(after, otherWindow), rode(after, aWindow, ENDS_SO, level, otherRider), rode(after, aWindow, ENDS_SO, otherLevel)];
+      const got = roadRidesSet(next, FOLDER, others, fileOf(was));
+      expect(got.moved).toEqual([]);
+      expect(got.lost).toEqual([{ unit, view: 'aRoad', from: `${FOLDER}/${was.name}`, ended: ENDS_SO, passed: [] }]);
+    });
+
+    it('passes a ride that ends another way than the road\'s ride did: its save is another save', () => {
+      const next = withRoad(`${FOLDER}/${was.name}`);
+      const got = roadRidesSet(next, FOLDER, [rode(after, aWindow, ENDS_OTHERWISE), rode(later, aWindow)], fileOf(was));
+      expect(got).toEqual({ moved: [{ unit, view: 'aRoad', from: `${FOLDER}/${was.name}`, to: `${FOLDER}/${rode(later, aWindow).name}`, ended: ENDS_SO }], lost: [] });
+      const none = roadRidesSet(next, FOLDER, [rode(after, aWindow, ENDS_OTHERWISE)], fileOf(was));
+      expect(none).toEqual({ moved: [], lost: [{ unit, view: 'aRoad', from: `${FOLDER}/${was.name}`, ended: ENDS_SO, passed: [`${FOLDER}/${rode(after, aWindow).name}`] }] });
+    });
+
+    it('takes the lowest seed where the road\'s ride is no file any longer, and says its end is not known', () => {
+      const next = withRoad(`${FOLDER}/${was.name}`);
+      const got = roadRidesSet(next, FOLDER, [rode(later, aWindow), rode(after, aWindow, ENDS_OTHERWISE)], () => null);
+      expect(got).toEqual({ moved: [{ unit, view: 'aRoad', from: `${FOLDER}/${was.name}`, to: `${FOLDER}/${rode(after, aWindow).name}`, ended: null }], lost: [] });
+    });
+
+    it('follows the moves in the config: the road rides the new file, and nothing else of the view moves', () => {
+      const next = withRoad(`${FOLDER}/${was.name}`);
+      const before = structuredClone(next);
+      const { moved } = roadRidesSet(next, FOLDER, [rode(after, aWindow)], fileOf(was));
+      expect(next).toEqual(before);
+      followRoads(next, moved);
+      const view = next.units[unit]!.views.aRoad as { road: Record<string, unknown> };
+      expect(view.road.ridden).toBe(`${FOLDER}/${rode(after, aWindow).name}`);
+      const { ridden: _now, ...restNow } = view.road;
+      const { ridden: _then, ...restThen } = (before.units[unit]!.views.aRoad as { road: Record<string, unknown> }).road;
+      expect(restNow).toEqual(restThen);
+      expect({ ...view, road: null }).toEqual({ ...before.units[unit]!.views.aRoad, road: null });
+      expect(replaysNamed(next, FOLDER)).toEqual([rode(after, aWindow).name]);
+      expect(next.units[unit]!.viewsNote).toContain(roadMovedWords(moved[0]));
+    });
+
+    it('says a move and a loss in plain sentences that name the view, the ride that left and the ride that stands in its place', () => {
+      const from = `${FOLDER}/${was.name}`;
+      const to = `${FOLDER}/${rode(after, aWindow).name}`;
+      const moveSaid = roadMovedWords({ unit, view: 'aRoad', from, to, ended: ENDS_SO });
+      for (const word of ['aRoad', from, to, ENDS_SO]) expect(moveSaid).toContain(word);
+      expect(roadMovedWords({ unit, view: 'aRoad', from, to, ended: null })).toContain('not known');
+      const lostSaid = roadLostWords({ unit, view: 'aRoad', from, ended: ENDS_SO, passed: [to] });
+      for (const word of [unit, 'aRoad', from, to, ENDS_SO, 'NOT HELD']) expect(lostSaid).toContain(word);
+    });
   });
 
   describe('what moved when a unit is set again', () => {
@@ -1254,6 +1361,18 @@ describe('the views of a screen that the check opens on the built page', () => {
   type ScreenView = { unit: string; view: string; rule: string; window: string | null; screen: string | null; moment: string | null; open: { id: string; moment: string } | null; fault: string | null; road?: { route: string; presses: string[]; ridden?: string }; held?: object };
   const cfg = real();
   const list = screenViews(cfg, io) as ScreenView[];
+  // A VIEW OPENED FROM OUTSIDE at its screen's first moment. The real config holds none since the Stable's still
+  // is met by a road (the keeper's row O2408): the sample is the first view the config holds by a road, its road
+  // taken off and its moment the list's first, in a copy of the config. The command still opens such a view so
+  // (a screen no save of a ride shows may be kept at its composed look again, in words: `composed`).
+  const outside = ((): { cfg: Config; list: ScreenView[] } => {
+    const copy = structuredClone(cfg);
+    const held = list.find((v) => v.road !== undefined)!;
+    const view = copy.units[held.unit]!.views[held.view] as Record<string, unknown>;
+    delete view.road;
+    view.moment = firstMomentOf(io, screenOfRule(held.rule) as string);
+    return { cfg: copy, list: screenViews(copy, io) as ScreenView[] };
+  })();
 
   it('are every planned view of a screen, in the plan\'s order, each with the window, the screen and the moment the config holds', () => {
     const planned = Object.entries(plan).flatMap(([unit, p]) => Object.entries(p.views).filter(([, rule]) => isScreenRule(rule)).map(([view, rule]) => ({ unit, view, rule })));
@@ -1268,26 +1387,29 @@ describe('the views of a screen that the check opens on the built page', () => {
   });
 
   it('are opened by the screen\'s id at the first moment the plan\'s lists give it, the first screen as the page opens with nothing asked, and a view held by a road by nothing from outside', () => {
-    for (const v of list) {
+    for (const v of [...list, ...outside.list]) {
       const id = screenOfRule(v.rule) as string | null;
       if (id === null || v.road !== undefined) expect(v.open, `${v.unit}.${v.view}`).toBeNull();
       else expect(v.open).toEqual({ id, moment: firstMomentOf(io, id) });
     }
     expect(list.some((v) => v.open === null)).toBe(true);
-    expect(list.some((v) => v.open !== null)).toBe(true);
+    // The one view of the copy whose road was taken off, and no other: it is opened from outside, with no fault.
+    const opened = outside.list.filter((v) => v.open !== null);
+    expect(opened.length).toBe(list.filter((v) => v.open !== null).length + 1);
+    for (const v of opened) expect(v.fault, `${v.unit}.${v.view}`).toBeNull();
   });
 
   // The mapper's row O2324; the lead's word of Dec 9, 2026, 1:51 PM MT: "The five stills are of a save that has
   // ridden, made by riding on the page itself". A view the config holds by a road is the screen as a player
   // meets it: it stands on the moment its road reaches, which need not be the list's first.
   it('take a view held by a road as the config holds it: the plan\'s screen, a moment of the plan\'s lists, a whole road, a ride that is a file', () => {
-    const [named] = list.filter((v) => v.open !== null) as [ScreenView];
+    const [named] = outside.list.filter((v) => v.open !== null) as [ScreenView];
     const id = named.open!.id;
     const moments = momentsOf(io, id) as string[];
     expect(moments[0]).toBe(firstMomentOf(io, id));
     const later = moments.at(-1)!;
     const withRoad = (road: unknown, more: Record<string, unknown> = {}, has: (file: string) => boolean = () => true): ScreenView => {
-      const changed = structuredClone(cfg);
+      const changed = structuredClone(outside.cfg);
       Object.assign(changed.units[named.unit]!.views[named.view] as Record<string, unknown>, { road, ...more });
       return (screenViews(changed, { ...io, has }) as ScreenView[]).find((v) => v.unit === named.unit && v.view === named.view)!;
     };
@@ -1313,10 +1435,52 @@ describe('the views of a screen that the check opens on the built page', () => {
     }
   });
 
+  // THE SCREENS BEHIND MAIN'S EARNED DOORS (the keeper's row O2408: "your still of the Stable with a mount shown,
+  // on a ridden save"). While nothing wrote a door the Stable's still was kept at its composed look (`composed`).
+  // The app writes a door at the step that earns it now (src/app/earned-doors.ts; src/app/core.ts, earnDoors),
+  // so a save that has ridden a stored ride shows the door open, and the still is the screen as a player meets
+  // it: by a road on a ridden save, whose last press is the door's own control on Main. The check walks it.
+  it('hold every screen behind an earned door of Main by a road on a ridden save, its last press the door\'s own; and keep no view of the config at a composed look', () => {
+    const behind = list.filter((v) => (mainMenu.EARNED as readonly string[]).includes(v.screen ?? ''));
+    expect(behind.length).toBeGreaterThan(0);
+    for (const v of behind) {
+      const door = mainMenu.EARNED.find((d) => d === v.screen)!;
+      expect(v.road, `${v.unit}.${v.view}`).toBeDefined();
+      expect(typeof v.road!.ridden, `${v.unit}.${v.view}`).toBe('string');
+      expect(v.road!.presses.at(-1), `${v.unit}.${v.view}`).toBe(mainMenu.doorKey(door));
+      expect(v.fault, `${v.unit}.${v.view}`).toBeNull();
+    }
+    for (const [unit, u] of Object.entries(cfg.units)) {
+      for (const [name, view] of Object.entries(u.views)) expect(view !== null && Object.hasOwn(view, 'composed'), `${unit}.${name}`).toBe(false);
+    }
+  });
+
+  // MAIN'S RESUME CARD (the keeper's row O2409: "MAIN'S RESUME CARD IS SHOWN BY NO RIDDEN SAVE: IT NEEDS A RIDE
+  // LEFT MIDWAY BY SAVE AND LEAVE"). A save that has ridden a ride to its end keeps no ride, and its Main shows
+  // no card; the plan's still of Main is the Main a player meets after Save and leave: by a road whose ride is
+  // left before its end (tools/lib/views-read.mjs, ROAD_LEFT), on the moment the binder gives a Main that keeps
+  // a ride and nothing beside, which is the first moment the plan's lists give Main. The check walks it.
+  it('hold Main where a ride is kept, the first moment of the plan\'s list, by a road on a ridden save whose ride is left before its end', () => {
+    const [main] = mainMenu.screens;
+    const ofMain = list.filter((v) => v.screen === main);
+    expect(ofMain.length).toBeGreaterThan(0);
+    // A Main that keeps a ride: the three other fields are read by no moment, and hold nothing of the game.
+    const keeps: mainMenu.MainView = { gold: 0, open: { land: '', level: 0 }, run: true, doors: [], tip: null };
+    const kept = mainMenu.momentOf(keeps);
+    expect(kept).toBe(firstMomentOf(io, main));
+    expect(mainMenu.momentOf({ ...keeps, run: false })).not.toBe(kept);
+    for (const v of ofMain) {
+      expect(v.moment, `${v.unit}.${v.view}`).toBe(kept);
+      expect(typeof v.road?.ridden, `${v.unit}.${v.view}`).toBe('string');
+      expect(ROAD_LEFT as string[], `${v.unit}.${v.view}`).toContain((v.road as { left?: string }).left);
+      expect(v.fault, `${v.unit}.${v.view}`).toBeNull();
+    }
+  });
+
   it('say so of a planned view the config holds no screen, no moment or no window of the config for, and of a moment that is not the list\'s first', () => {
-    const [named] = list.filter((v) => v.open !== null) as [ScreenView];
+    const [named] = outside.list.filter((v) => v.open !== null) as [ScreenView];
     const without = (field: string, value?: unknown): ScreenView => {
-      const changed = structuredClone(cfg);
+      const changed = structuredClone(outside.cfg);
       const view = changed.units[named.unit]!.views[named.view] as Record<string, unknown>;
       if (value === undefined) delete view[field];
       else view[field] = value;
