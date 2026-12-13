@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
+import { bossCards } from '../../../../src/data';
 import { bombardierKit } from '../../../../src/sim/boss/bombardier';
 import { buildData } from '../../../../src/sim/contract/data';
 import { ticksOf } from '../../../../src/sim/contract/ticks';
@@ -41,6 +42,17 @@ function shown(m: BigMoment, from: number, to: number): BigPose[] {
   return out;
 }
 const named = (clip: string) => Array.from({ length: keys[clip]! }, (_, k) => `${clip}-${k + 1}`);
+/**
+ * The count a cell of his card's table begins with (game-plan/boss-cards/LA1-borderland-keep.md, the table under
+ * his heading: a count, then a colon), read from the data made from the plan (src/data/boss-cards.json) by the
+ * kit card's code and the column's name, and typed nowhere (the lead's gp247 (1)). Not a number where the card
+ * holds no such row, no such column or no count at the cell's head.
+ */
+function cardCount(code: string, column: string): number {
+  const card = (bossCards[`LA${landOf(body.id)}`] ?? []).find((c) => c.role === 'Bombardier');
+  const row = card?.tables.flatMap((t) => t.rows).find((r) => r['Kit card']?.raw === code);
+  return Number(/^\d+/.exec(row?.[column]?.raw ?? '')?.[0]);
+}
 const barrel = attackOf(clips, 'barrel')!;
 const windup = ticksOf(kit.barrel.windupS);
 /** The time one key of his run stands: the run's four at the gait Run (./plan.ts, bossRunPoseRate). */
@@ -56,11 +68,17 @@ describe('the stronger Powder-Badger\'s keys', () => {
       expect(keys[further], further).toBeGreaterThan(0);
       expect(keys[plain], plain).toBeGreaterThan(0);
     }
-    // the card's table, Bo4, "7": four keys with the barrel, the turn, the run's cycle of four as his walk's, the look back
-    expect(keys['barrel-tell']).toBe(4);
-    expect(keys['barrel-turn']).toBe(1);
+    // the card's table, Bo4: its cell of the tell numbers the poses of the whole wind-up and lists them in a row: those
+    // with the barrel, the turn, the running ("walk cycle at Run": ONE pose of the card, painted as a cycle, his walk's),
+    // the look back. The keys of the three clips that are no cycle and one pose for each cycle are as many as the cell
+    // says, read from the data.
+    // PICK (the giants painter's, RULE 24; the lead's gp247 (1)): the sum is asked against the card; how the part splits
+    // it among the tell, the turn and the look is the part's own (each is asked over 0 above), since the card numbers
+    // the sum alone.
+    // To undo: ask each of the three against a count of its own once the data carries one.
+    const cycles = ['barrel-run'];
+    expect(keys['barrel-tell']! + keys['barrel-turn']! + keys['barrel-look']! + cycles.length).toBe(cardCount('Bo4', 'Tell poses'));
     expect(keys['barrel-run']).toBe(keys.move);
-    expect(keys['barrel-look']).toBe(1);
     const all = Object.keys(partReach(P).keys);
     expect(all.filter(strongerBadgerKey).sort()).toEqual([...named('dreadentry'), ...named('barrel-tell'), ...named('barrel-turn'), ...named('barrel-run'), ...named('barrel-look')].sort());
     // red control: no key of the plain form is one

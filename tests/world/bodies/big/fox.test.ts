@@ -364,8 +364,10 @@ describe('the Fox Plunder-Rider\'s painter', () => {
     for (const name of beside) expect(name.startsWith(`${SPRAY_PART}/`), name).toBe(true);
     const painted = part.frames.map((f) => f.name).filter((n) => !n.startsWith('edge-'));
     expect(painted.filter((k) => !asked.has(`${P}/${k}`))).toEqual(NOT_LAID);
+    // the list is not empty (so the loop over it, and the one of the next clause, ask a thing); how many it holds is the
+    // part's own sum of four clips and is typed nowhere (the lead's gp247 (1))
+    expect(WAIT.length).toBeGreaterThan(0);
     for (const k of WAIT) expect(waiting.has(k), k).toBe(true);
-    expect(WAIT).toHaveLength(11);
   }, FILE_MS);
 
   it('shows none of the waiting keys while the rules say only the words they say today', () => {

@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
+import { bossCards } from '../../../../src/data';
 import { warlordKit } from '../../../../src/sim/boss/warlord';
 import { buildData } from '../../../../src/sim/contract/data';
 import { ticksOf } from '../../../../src/sim/contract/ticks';
@@ -43,6 +44,17 @@ function shown(m: BigMoment, from: number, to: number): BigPose[] {
   return out;
 }
 const named = (clip: string) => Array.from({ length: keys[clip]! }, (_, k) => `${clip}-${k + 1}`);
+/**
+ * The count a cell of his card's table begins with (game-plan/boss-cards/LA1-borderland-keep.md, the table under
+ * his heading: a count, then a colon), read from the data made from the plan (src/data/boss-cards.json) by the
+ * kit card's code and the column's name, and typed nowhere (the lead's gp247 (1)). Not a number where the card
+ * holds no such row, no such column or no count at the cell's head.
+ */
+function cardCount(code: string, column: string): number {
+  const card = (bossCards[`LA${landOf(body.id)}`] ?? []).find((c) => c.role === 'Warlord');
+  const row = card?.tables.flatMap((t) => t.rows).find((r) => r['Kit card']?.raw === code);
+  return Number(/^\d+/.exec(row?.[column]?.raw ?? '')?.[0]);
+}
 const muster = attackOf(clips, 'muster')!;
 
 interface Frame { name: string; file: string; anchor?: [number, number]; canvas?: string }
@@ -62,9 +74,9 @@ describe('the stronger Warchief\'s keys', () => {
       expect(keys[further], further).toBeGreaterThan(0);
       expect(keys[plain], plain).toBeGreaterThan(0);
     }
-    // the card's table, W4: four keys of the tell, one of the strike
-    expect(keys['muster-tell']).toBe(4);
-    expect(keys['muster-strike']).toBe(1);
+    // the card's table, W4: as many keys of the tell and of the strike as its cells give poses, read from the data
+    expect(keys['muster-tell']).toBe(cardCount('W4', 'Tell poses'));
+    expect(keys['muster-strike']).toBe(cardCount('W4', 'Strike poses'));
     const all = Object.keys(partReach(P).keys);
     expect(all.filter(strongerKey).sort()).toEqual([...named('dreadentry'), ...named('muster-strike'), ...named('muster-tell')].sort());
     // red control: no key of the plain form is one
