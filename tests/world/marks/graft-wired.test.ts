@@ -18,7 +18,11 @@
 //     for each dash on the far side and no tick there; none on the near side;
 //   - RETURNED: no arrow; ticks on both sides, the off-white in every one;
 //   - the three states are all ridden, in that order.
-// NOT ASKED: the look (a still of the game's page is owed: no look is called finished); the roots.
+//   - THE ROOTS (the keeper's row O3450, the same card's l.33) are no sign of the seam: an item that bears
+//     the word `roots` is laid whole and laid less the word; the whole lay holds every part of the bare one
+//     (a root takes none of the seam's), and the signs above are counted on the bare lay.
+// NOT ASKED: the look (a still of the game's page is owed: no look is called finished); the roots' own
+// shape (graft-roots.test.ts, with lists laid by hand).
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { levels } from '../../../src/data/index';
@@ -100,13 +104,20 @@ describe('the two words of the seam', () => {
 });
 
 describe('wired: the seam the Hollow Sentinel\'s own Crossed Graft locks, ridden out through it and back (the boss\'s fixture, the rules\' own hand)', () => {
-  it('on every tick of the fill the scene lists the one seam as the rules say it and the register\'s painter lays its state: the nearer ticks lit, then return arrows on the far side, then ticks all lit; none after the fill; none where the marks are not named', () => {
+  /**
+   * The ride. `rooted`: the crossed seam's item bears a root, from the seam's middle to the rider (MADE here:
+   * this tree's scene hands none; the cut of the tenth hands the word `roots` on the seam's item, the
+   * prober's read of Dec 13, 2026, 3:30 AM MT on 099925c5: the contract's l.1193, the scene's model l.6206).
+   */
+  const wired = (rooted: boolean): void => {
     const f = sentinel();
     const n = f.data.number;
     const model = new SceneModel();
     const { rider, mid } = offered(f);
     const seen: string[] = [];
     let pictures = 0;
+    /** The parts the made root added, over the crossed ticks. */
+    let rootParts = 0;
     /** One tick's picture, held to the rules' ground of the same tick. */
     const look = (): void => {
       model.tick(f.state, []);
@@ -121,7 +132,10 @@ describe('wired: the seam the Hollow Sentinel\'s own Crossed Graft locks, ridden
       if (said.length === 0) return;
       expect(said, what).toHaveLength(1);
       const g = said[0]!;
-      const it0 = got[0]!;
+      const whole = rooted && g.state === CROSSED ? ({ ...got[0]!, roots: [[{ x: mid.x, y: mid.y }, { x: f.state.rider.pos.x, y: f.state.rider.pos.y }]] } as WorldItem) : got[0]!;
+      // The item less its roots: the seam's signs are counted on it (the roots are no sign of the seam).
+      const { roots: _roots, ...bare } = whole as WorldItem & { roots?: unknown };
+      const it0: WorldItem = bare;
       if (g.shape.kind !== 'capsule') throw new Error('the seam is no line');
       expect(it0.shape, what).toBe('capsule');
       expect([it0.x, it0.y, it0.x2, it0.y2, it0.size], what).toEqual([g.shape.x0, g.shape.y0, g.shape.x1, g.shape.y1, 0]);
@@ -129,6 +143,15 @@ describe('wired: the seam the Hollow Sentinel\'s own Crossed Graft locks, ridden
       expect(Math.abs(g.side!), what).toBe(1);
       const rec = recorder(1 / 32, f.state.clock.tick);
       lookFor('warning', GRAFT_SEAM.look, '')!(it0, rec.sink);
+      const all = recorder(1 / 32, f.state.clock.tick);
+      lookFor('warning', GRAFT_SEAM.look, '')!(whole, all.sink);
+      const left = all.parts.map((p) => JSON.stringify(p));
+      for (const p of rec.parts) {
+        const i = left.indexOf(JSON.stringify(p));
+        expect(i, `${what}: a root takes no part of the seam's`).toBeGreaterThanOrEqual(0);
+        left.splice(i, 1);
+      }
+      if (rooted && g.state === CROSSED) rootParts += left.length;
       const r = read(g, rec.parts);
       pictures += 1;
       const state = g.state ?? '';
@@ -176,6 +199,11 @@ describe('wired: the seam the Hollow Sentinel\'s own Crossed Graft locks, ridden
     // The return was ridden before the fill's end: the returned seam stood for ticks of its own.
     expect(seam.until, 'the fill\'s end after the return').toBeGreaterThan(back);
     expect(seen).toEqual(['', CROSSED, RETURNED]);
+    if (rooted) expect(rootParts, 'the made root is laid: the clause rides a root').toBeGreaterThan(0);
     console.log(`graft-wired: ${pictures} pictures of the Sentinel's own seam, states [${seen.map((s) => s || 'none').join(', ')}]`);
-  });
+  };
+
+  it('on every tick of the fill the scene lists the one seam as the rules say it and the register\'s painter lays its state: the nearer ticks lit, then return arrows on the far side, then ticks all lit; none after the fill; none where the marks are not named', () => wired(false));
+
+  it('the same ride with a root on the crossed seam\'s item, as the cut of the tenth hands one: the seam\'s signs are read the same, the root is no tick', () => wired(true));
 });
