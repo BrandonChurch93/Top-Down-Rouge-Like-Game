@@ -270,6 +270,16 @@ export async function twoScreens(page, say, spans = SPANS) {
 }
 
 /**
+ * THIS CHECK'S OWN RIDE ON A PAGE HANDED TO IT, for the proof of row O3077 (tests/capture/ride-land.test.ts: a
+ * check that begins a ride by the tool's door and keeps a picture is ridden on a page of words whose land
+ * enters first, and must shoot no picture of the ride before the ride's first step). It is `twoScreens`
+ * itself, the one place this check presses RIDE and shoots: no browser is opened and nothing is written.
+ * @param {Parameters<typeof twoScreens>[0]} page
+ * @param {{ say: (line: string) => void }} with_
+ */
+export const shootsOn = (page, { say }) => twoScreens(page, say);
+
+/**
  * The measure of every window asked. `open(way, window)`: an opened page of that window by 'points' or by
  * 'pixels' (`{ page, laid, faults, outside, close }`); it throws where the window is not to be measured.
  * @param {{ windows: { name: string }[], open: (way: string, window: object) => Promise<any>, say: (line: string) => void, out?: string | null, spans?: typeof SPANS }} asked

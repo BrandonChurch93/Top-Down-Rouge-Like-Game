@@ -10,14 +10,17 @@
 // when it is told to (src/app/game.ts, advance), so the wait is the capture's to keep.
 // The parts with no browser in them: on the fake Game of ./fake/game.ts with a door to a world made up for
 // the test. The pictures themselves are drawn in the machine's Chromium (node tools/views.mjs <unit>).
-import { readdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { pathToFileURL } from 'node:url';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import './not-judged.setup';
 import { gameCalls } from '../../src/capture/game-interface';
 import type { Game } from '../../src/contracts/game';
 import { buildData, createSim, firstRideStart } from '../../src/sim/index';
 import type { ReplayFile } from '../../src/sim/index';
+import { screens as HAND_SCREENS } from '../../src/ui/binders/level_up';
+import { RIDE, screens as TITLE_SCREENS } from '../../src/ui/binders/title';
 import { createFakeGame } from './fake/game';
 import type { FakeWindow } from './fake/game';
 import { buildModules } from './fake/modules';
@@ -144,6 +147,23 @@ describe('a ride loaded by the capture\'s door', () => {
 // (src/app/game.ts: `entered` among `pending`, awaited by `draw`). So the capture's door is given no second
 // wait of its own here; that the first picture by each of these doors is of the land and not black is a real
 // browser's to show: `node tests/capture/first-pictures-page-check.mjs`.
+// SINCE THEN (read Dec 13, 2026, 7:08 AM MT on e6bc7456): two checks of the unit DO begin a ride by the tool's
+// door and keep pictures of the page's own, on the live address, where no capture's door stands:
+// tests/capture/live-ride-hands.mjs (row O3484) and tests/capture/live-pairs.mjs (row O3482). The case that
+// named "the two known" callers and held that neither kept a picture stood red on both heads and was not
+// ridden on them (the fault of the capture's builder, said to the lead Dec 13, 7:09 AM MT; the lead's cap104
+// of 7:11 AM MT: "NO CHECK IS DROPPED ... The new case finds those checks by pattern and not by a list of
+// names, so a check that comes in later is held to it without a word taught").
+// WHAT THE OLD CASE GUARDED, AND WHERE IT IS HELD NOW:
+//   1. WHICH CHECKS PRESS THE TOOL'S DOOR: by the same pattern, on every file of tests/capture, and no name.
+//   2. NONE OF THEM KEEPS A PICTURE OR WRITES A FILE: held as it was for every check that keeps none. A check
+//      that does keep one is held to the row's own line, "whatever records a ride through the tool's door
+//      must not open on the black pictures": it gives its own ride (`shootsOn`), is ridden here on a page of
+//      words WHOSE LAND ENTERS FIRST, and must shoot no picture of the ride before the ride's first step. The
+//      app's loop takes no step while the land comes in (src/app/game.ts, the loop's own condition), and the
+//      black pictures are the page's own frames of that time (tests/capture/first-pictures-page-check.mjs,
+//      THE SIGHT: each of them `entering`); so a still shot after the tick has left its start is of the land.
+//      A check that presses the door and keeps a picture and gives no such ride is red.
 describe('the recorders of this unit', () => {
   const text = (path: string): string => readFileSync(join(ROOT, path), 'utf8');
   /** A call of the tool's door in a file's code: the name with an opening bracket after it. */
@@ -153,7 +173,7 @@ describe('the recorders of this unit', () => {
   const callers = (paths: readonly string[]): string[] => paths.filter((path) => TOOLS_DOOR.test(text(path)));
 
   it('begin no ride by the tool\'s door: not one of the unit\'s tools nor the capture\'s own code calls pressControl', () => {
-    const lent = ['replay', 'determinism', 'playproof', 'walk', 'views', 'view', 'rates', 'judged'].map((name) => `tools/${name}.mjs`);
+    const lent = ['replay', 'determinism', 'playproof', 'walk', 'views', 'view', 'rates', 'judged', 'live-ride'].map((name) => `tools/${name}.mjs`);
     const libs = readdirSync(join(ROOT, 'tools', 'lib')).filter((name) => /^(replay-run|walk-list|game-page|views-read|judged-.+)\.mjs$/.test(name)).map((name) => `tools/lib/${name}`);
     const own = readdirSync(join(ROOT, 'src', 'capture')).filter((name) => name.endsWith('.ts')).map((name) => `src/capture/${name}`);
     expect(libs.length).toBeGreaterThan(0);
@@ -161,10 +181,107 @@ describe('the recorders of this unit', () => {
     expect(callers([...lent, ...libs, ...own])).toEqual([]);
   });
 
-  it('are read by a pattern that finds a call where one stands: the unit\'s checks that press the tool\'s door are the two known, and neither keeps a picture or writes a file', () => {
-    const checks = readdirSync(join(ROOT, 'tests', 'capture')).filter((name) => /\.(mjs|ts)$/.test(name)).map((name) => `tests/capture/${name}`);
+  /** The made page's own counts, no number of the game: the moments its land takes to come in after RIDE, the tick at which its first hand stands, and how often a wait looks again before it says the thing did not come. */
+  const ENTERS_AFTER = 3;
+  const HAND_AT = 4;
+  const LOOKS = 64;
+  /** The page's own names, read from the screens' binders and not typed: the Title, its RIDE, the first hand's screen; and the made page's word for a ride that stands under no screen of those. */
+  const TITLE = TITLE_SCREENS[0];
+  const HAND = HAND_SCREENS[0];
+  const RUN = 'a ride of words';
+  /** The name of the tool's door, so that this file's own text holds no call of it. */
+  const DOOR = 'pressControl';
+  /** What a shot of the made page was taken at: whether RIDE was pressed, whether the land was still coming in, the ride's tick. */
+  type Shot = { pressed: boolean; entering: boolean; tick: number };
+  /** The shots of a ride before its first step: after RIDE, the land coming in or the tick not past its start. */
+  const early = (shots: readonly Shot[]): Shot[] => shots.filter((shot) => shot.pressed && (shot.entering || !(shot.tick > 0)));
+  /** The bytes the made page gives for a still: the same each time, so a screen of it is at rest at once. */
+  const STILL = Buffer.from('a still of the page of words');
+
+  /**
+   * A page of words that answers as the game's page does (`window.game`: screen, controls, the tool's door,
+   * state) AND WHOSE LAND ENTERS FIRST: after RIDE it takes ENTERS_AFTER moments before its ride takes a step,
+   * as the app's loop does. A moment passes at every wait of the page. It keeps what each shot was taken at.
+   */
+  function pageOfALand() {
+    const ride = { at: TITLE as string, pressed: false, moments: 0, tick: 0 };
+    const shots: Shot[] = [];
+    const entering = (): boolean => ride.pressed && ride.moments < ENTERS_AFTER;
+    const pass = (): void => {
+      if (!ride.pressed) return;
+      ride.moments += 1;
+      if (entering()) return;
+      ride.tick += 1;
+      if (ride.tick >= HAND_AT) ride.at = HAND;
+    };
+    const press = (id: string): boolean => {
+      if (id === RIDE && ride.at === TITLE) { ride.at = RUN; ride.pressed = true; }
+      return true;
+    };
+    const game = {
+      screen: () => ({ id: ride.at }),
+      controls: () => (ride.at === TITLE ? [{ id: RIDE, enabled: true }] : []),
+      [DOOR]: press,
+      state: () => (ride.at === TITLE ? null : { clock: { tick: ride.tick }, rider: { pos: { x: 0, y: 0 } }, run: { overlay: null } }),
+    };
+    const shoot = async (): Promise<Buffer> => {
+      shots.push({ pressed: ride.pressed, entering: entering(), tick: ride.tick });
+      return STILL;
+    };
+    const page = {
+      evaluate: async (fn: (given: unknown) => unknown, given?: unknown) => fn(given),
+      waitForFunction: async (fn: (given: unknown) => unknown, given?: unknown) => {
+        for (let look = 0; look < LOOKS; look++) { if (fn(given)) return; pass(); }
+        throw new Error('the page of words: not so');
+      },
+      waitForTimeout: async () => { pass(); },
+      keyboard: { down: async () => undefined, up: async () => undefined },
+      screenshot: shoot,
+    };
+    (globalThis as { window?: unknown }).window = { game };
+    return { page, shots, ride, press: () => press(RIDE), shoot };
+  }
+  /** The test's own folder under the ignored out/work/, for the still a check keeps; taken out when the file ends. */
+  mkdirSync(join(ROOT, 'out', 'work'), { recursive: true });
+  const SCRATCH = mkdtempSync(join(ROOT, 'out', 'work', 'ride-land-test-'));
+  afterAll(() => { rmSync(SCRATCH, { recursive: true, force: true }); });
+  afterEach(() => { delete (globalThis as { window?: unknown }).window; });
+
+  /**
+   * PICK (the lead's cap104 (2), a working pick under his pr247; row O3077 names no form for it): a check that
+   * presses the tool's door and keeps a picture or a file gives its own ride as the export `shootsOn(page,
+   * { say, out })`, the very function that presses and shoots, with no browser opened; it is found by the two
+   * patterns and by no name. To undo: take the two exports out of the two checks and hold the old clause again
+   * (no caller keeps a picture), which those two checks then fail.
+   */
+  const SHOOTS_ON = 'shootsOn';
+
+  it('keep no picture of a ride before its first step: the pattern finds the calls that stand; a check that presses the tool\'s door and keeps a picture or a file gives its own ride, is ridden on a page whose land enters first, and shoots none before the first step', async () => {
+    const checks = readdirSync(join(ROOT, 'tests', 'capture')).filter((name) => /\.(mjs|ts)$/.test(name)).map((name) => `tests/capture/${name}`).sort();
     const found = callers(checks);
-    expect(found).toEqual(['tests/capture/first-pictures-page-check.mjs', 'tests/capture/text-canvas-page-check.mjs']);
-    expect(found.filter((path) => KEEPS.test(text(path)))).toEqual([]);
+    expect(found.length).toBeGreaterThan(0);
+    // The two patterns find a call where one stands (the calls made of their parts, so that this file holds none).
+    const call = (name: string): string => `page.${name}({})`;
+    expect(TOOLS_DOOR.test(call(DOOR))).toBe(true);
+    expect(['screenshot', 'writeFile', 'writeFileSync'].filter((name) => !KEEPS.test(call(name)))).toEqual([]);
+    for (const path of found.filter((caller) => KEEPS.test(text(caller)))) {
+      const check = await import(pathToFileURL(join(ROOT, path)).href) as Record<string, unknown>;
+      const rides = check[SHOOTS_ON];
+      expect(typeof rides, `${path} presses the tool's door and keeps a picture or a file: it gives its own ride, ${SHOOTS_ON}`).toBe('function');
+      const made = pageOfALand();
+      await (rides as (page: unknown, with_: { say: (line: string) => void; out: string }) => Promise<unknown>)(made.page, { say: () => undefined, out: SCRATCH });
+      expect(early(made.shots), `${path}: stills of a ride before its first step`).toEqual([]);
+      expect(made.ride.pressed && made.ride.moments >= ENTERS_AFTER, `${path}: RIDE was pressed and the land came in`).toBe(true);
+      expect(made.shots.some((shot) => shot.pressed), `${path}: a still of the ride`).toBe(true);
+    }
+  });
+
+  it('the made page has a tooth: a shot right after the tool\'s door, the land still coming in, is read as a still before the ride\'s first step', async () => {
+    const made = pageOfALand();
+    made.press();
+    await made.shoot();
+    expect(made.shots.length).toBeGreaterThan(0);
+    expect(made.shots.every((shot) => shot.entering)).toBe(true);
+    expect(early(made.shots).length).toBe(made.shots.length);
   });
 });

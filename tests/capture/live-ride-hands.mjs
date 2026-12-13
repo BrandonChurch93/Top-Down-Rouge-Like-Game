@@ -70,3 +70,14 @@ export default async function hands({ page, window: own, laid, say, out }) {
     say(`a still of ${still.length} bytes: ${file}`);
   }
 }
+
+/**
+ * THIS CHECK'S OWN RIDE ON A PAGE HANDED TO IT, for the proof of row O3077 (tests/capture/ride-land.test.ts: a
+ * check that begins a ride by the tool's door and keeps a picture is ridden on a page of words whose land
+ * enters first, and must shoot no picture of the ride before the ride's first step). It is the hands
+ * themselves, the one place this check presses RIDE and shoots; the window's name and what the page laid are
+ * words of the proof's own, and its still goes where the proof says.
+ * @param {object} page
+ * @param {{ say: (line: string) => void, out: string | null }} with_
+ */
+export const shootsOn = (page, { say, out }) => hands({ page, window: { name: 'a page handed for the proof' }, laid: { family: null, scale: null }, say, out });
