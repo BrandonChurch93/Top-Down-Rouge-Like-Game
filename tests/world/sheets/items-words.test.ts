@@ -319,6 +319,9 @@ describe('the items cut: a word where an original or a box is not what the recip
     expect(json.originals).toEqual({ [REL]: sha(PNG) });
     expect(json.sheets.map((s) => s.file)).toEqual(['left.webp', 'right.webp', 'whole.webp']);
     expect(json.memoryBytes).toBe((16 * 16 + 15 * LONG + LONG * 8) * 4);
+    // what the pack's printed line reads (pipeline/art/pack.mjs): the recipe's long side, and of each fact the bytes of its file
+    expect(json.maxPx).toBe(LONG);
+    expect(built.facts.map((f) => f.bytes)).toEqual(built.facts.map((f) => built.files.get(f.file)!.length));
     for (const [i, s] of json.sheets.entries()) {
       const bytes = built.files.get(s.file)!;
       expect([s.bytes, s.sha256, s[HOLD_FIELD]]).toEqual([bytes.length, sha(bytes), ASKED]);
@@ -358,6 +361,9 @@ describe('the items cut: a word where an original or a box is not what the recip
     ['begins beside the picture', [60, 2, 4, 4]],
     ['is nothing wide', [2, 2, 0, 16]],
     ['is nothing high', [2, 2, 16, 0]],
+    // the edge itself: the same boxes as the clause below takes, one px longer
+    ['ends one px past the right side', [32, 1, 29, 29]],
+    ['ends one px under the foot', [32, 1, 28, 30]],
   ] as [string, number[]][])('says a box that %s, with the picture\'s size, and cuts the other items all the same', (_, box) => {
     const built = build(rootOf(recipeOf([item('left', box), WHOLE])));
     expect(built.faults).toEqual([`left: the box ${JSON.stringify(box)} lies outside ${REL} (60 by 30)`]);
@@ -392,6 +398,72 @@ describe('the items cut: a word where an original or a box is not what the recip
       `right: the rule keeps no paint in the box ${JSON.stringify(empty)} of ${REL} (its paint is joined to paint outside the box)`,
     ]);
     expect([...built.files.keys()]).toEqual(['whole.webp']);
+  }, SLOW_MS);
+
+  it('scales a cut that is one px over the long side, and rounds the shorter side to the nearer px, up as well as down', () => {
+    // 17 by 16 holds the square whole: one px over the long side, so scaled; 16 * 16 / 17 is 15.06
+    // 28 by 17 holds the square whole: 17 * 16 / 28 is 9.71, and the nearer px is the one above
+    const built = build(rootOf(recipeOf([item('left', [2, 2, LONG + 1, LONG]), item('right', [2, 2, 28, 17])])));
+    expect(built.faults).toEqual([]);
+    expect(built.facts.map((f) => [f.id, f.cut, f.scaled, f.width, f.height])).toEqual([
+      ['left', [LONG + 1, LONG], true, LONG, 15],
+      ['right', [28, 17], true, LONG, 10],
+    ]);
+  }, SLOW_MS);
+
+  it('grows the paint by the item\'s own join: a join that reaches the block ties the square to paint outside its box', () => {
+    // 20 clear px lie between the square (to x 14) and the block (from x 35): grown by 9 px each they stay 2 px apart,
+    // grown by 10 they meet by a side, and the piece they make has paint outside the box
+    const box = [2, 2, 16, 16];
+    const built = build(rootOf(recipeOf([item('left', box, { join: 9 }), item('right', box, { join: 10 })])));
+    expect(built.faults).toEqual([`right: the rule keeps no paint in the box ${JSON.stringify(box)} of ${REL} (its paint is joined to paint outside the box)`]);
+    expect([...built.files.keys()]).toEqual(['left.webp']);
+  }, SLOW_MS);
+
+  it('reads as paint only what is over the recipe\'s alpha: a faint line at that alpha ties nothing, and with one alpha less in the recipe it ties the icon to its neighbour', () => {
+    const over = GOOD.alpha_over as number;
+    // 40 by 12: an icon of 6 by 6 at (2, 3), a neighbour of 8 by 8 at (30, 2), and from the one to the other in
+    // the row 5 a line of the recipe's alpha
+    const img = blank(40, 12) as Picture;
+    const fill = (x0: number, y0: number, w: number, h: number, c: number[]): void => {
+      for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) img.data.set(c, (y * img.width + x) * 4);
+    };
+    fill(2, 3, 6, 6, [200, 40, 40, 255]);
+    fill(8, 5, 22, 1, [200, 40, 40, over]);
+    fill(30, 2, 8, 8, [40, 40, 200, 255]);
+    const png = encodePng(img) as Buffer;
+    const box = [0, 0, 12, 12];
+    const cutAt = (alpha_over: number): Built => build(rootOf(recipeOf([item('left', box, { sha256: sha(png) })], { alpha_over }), png));
+    const at = cutAt(over);
+    expect(at.faults).toEqual([]);
+    expect(at.facts.map((f) => [f.id, f.cut, f.scaled, f.pieces, f.cleared])).toEqual([['left', [12, 12], false, 1, 0]]);
+    expect(cutAt(over - 1).faults).toEqual([`left: the rule keeps no paint in the box ${JSON.stringify(box)} of ${REL} (its paint is joined to paint outside the box)`]);
+  }, SLOW_MS);
+
+  it('writes a file by the recipe\'s own quality and method: with another of either the bytes are others', () => {
+    // a picture of many colours, whole (no box), as long as a long side of this clause's own and so never scaled:
+    // its file is the writer's own of these very px, at the quality and the method the recipe names
+    // (assets-src/items/RECIPE.md l.25; the writer is pipeline/art/lib/webp.mjs l.93, `encodeWebpAlpha`).
+    // PICK: a picture of 24 by 16 px under a long side of 24, this clause's own and no figure of the game.
+    // MEASURED Dec 13, 2026, 7:48 AM MT, by the pack's own writer on these very px: at 24 by 16 the file one
+    // quality under the test's is another file; at 16 by 16 (the test's long side), at 32 by 32 and at 48 by 48 it
+    // is the SAME file, and a script that wrote one quality under would pass unseen. Undo: the test's long side
+    // again, and the quality asked far under or not at all.
+    const [wide, high] = [24, 16];
+    const img = blank(wide, high) as Picture;
+    for (let y = 0; y < high; y++) for (let x = 0; x < wide; x++) img.data.set([(x * 53 + y * 17) % 256, (x * 11 + y * 71) % 256, (x * y * 7) % 256, 255 - ((x * y) % 100)], (y * wide + x) * 4);
+    const png = encodePng(img) as Buffer;
+    const { webp, method } = GOOD.quality as { webp: number; method: number };
+    const sums = ([[webp, method], [webp - 1, method], [webp, 0]] as [number, number][]).map(([q, m]) => {
+      const built = build(rootOf(recipeOf([item('whole', null, { sha256: sha(png) })], { max: { px: wide }, quality: { webp: q, method: m } }), png));
+      expect(built.faults).toEqual([]);
+      const made = sha(built.files.get('whole.webp')!);
+      expect(made, `quality ${q}, method ${m}`).toBe(sha(encodeWebpAlpha(img, q, m) as Buffer));
+      return made;
+    });
+    // the three are three: a file written at another quality, or by another method, is another file. Should the
+    // writer one day not tell them apart on this picture, this line says so and the clause is never blind
+    expect(new Set(sums).size).toBe(sums.length);
   }, SLOW_MS);
 });
 
