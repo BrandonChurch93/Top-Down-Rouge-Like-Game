@@ -45,6 +45,9 @@ No colour is changed and nothing is painted in. No number of the game is typed h
 length read from the plan's table, the edge's widths and colours from src/world/bodies/plan-lines.json.
 The pale line is laid at the data's strength (src/data/settings.json, edge_ivory_strength, 0 to 1): its share of a
 pixel is multiplied by it and the dark edge does not move.
+THE NARROW GAPS STAY OPEN (row O3439, Dec 12, 2026; game-plan/BALANCE-feel.md l.214): no dark edge is laid in ground
+bracketed by paint within the clearance (`edge_dark_L` at the part's pixels a L), by row, by column and by both
+diagonals: ./gaps.py, the bodies' builder's own measure.
 Nothing reads a clock and nothing is random: run twice, the files are the same bytes."""
 import hashlib, json, os, re, sys
 
@@ -53,6 +56,8 @@ from PIL import Image
 from scipy import ndimage
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', '..'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gaps import narrow_gaps                                         # the one measure of a narrow gap (row O3439)
 ALPHA_MIN = 24      # a column or a row "holds paint" above this alpha
 SOLID = 128         # paint as solid as not (the anchor `boots`: a soft smear under a blade's point is no boot)
 BOOT_ROWS = (0.035, 0.07)   # the anchor `boots` reads the rows this far above the lowest paint, in the reference pose's heights
@@ -328,6 +333,7 @@ def derive(folder, part, names, index):
     if outside > value('edge_dark_outside_max_L') * px_per_l + 1e-9:
         raise SystemExit('the dark edge would stand further outside than the plan allows')
     ivory = value('edge_ivory_L') * px_per_l
+    clearance = value('edge_dark_L') * px_per_l                         # the plan's clearance of a narrow gap (gaps.py)
     pale_share = strength()
     level = value('edge_contour_alpha_pct') / 100 * 255
     clears = pack_clears()
@@ -344,6 +350,7 @@ def derive(folder, part, names, index):
         m = im[..., 3].astype(float) >= level
         s = np.where(m, ndimage.distance_transform_edt(m) - 0.5, -(ndimage.distance_transform_edt(~m) - 0.5))
         cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory) * pale_share
+        cd = np.where(narrow_gaps(m, clearance), 0, cd)                 # a narrow gap stays open: no dark edge in it
         out = np.zeros_like(im)
         w = np.maximum(cd + ci, 1e-9)[..., None]
         out[..., :3] = np.round((dark * cd[..., None] + pale * ci[..., None]) / w).astype(np.uint8)
