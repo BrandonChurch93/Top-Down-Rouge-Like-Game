@@ -32,6 +32,10 @@ const WORDS: readonly (readonly [string, NeutralMarkKind])[] = [
 ];
 const eliteOf = (heading: string): string => heading.slice(heading.indexOf(',') + 1).trim();
 const isAura = (h: Hazard): boolean => h.mark !== undefined && markFamilyOf(h.mark.kind) === AURA;
+/** The two forms of an elite: plain and veteran. */
+const FORMS: readonly boolean[] = [false, true];
+/** What the reading says of a roster too short to hold the words. */
+const SHORT = 'the roster is too short to hold the words';
 
 describe('ROW O1738: each aura says which it is, by the contract\'s word for its card (ENEMIES-elites.md l.43, l.120, l.207, l.273, l.552)', () => {
   it('the five words are the contract\'s, each of the aura\'s family, and no two cards share one', () => {
@@ -96,12 +100,16 @@ describe('ROW O1738: each aura says which it is, by the contract\'s word for its
     expect(auras()).toEqual([]);
   }, LIMIT_MS);
 
-  it('on that card alone: of every card of the sixteen elites, plain and veteran, the five alone hold a mark with a word of the family, each its own', () => {
-    const elites = [...new Set(PLAYS.map((p) => eliteOf(p.heading)))];
+  /**
+   * The reading of a roster of cards: of every card of every elite it names, plain and veteran, those of WORDS
+   * alone hold a mark with a word of the family, each its own; and the roster is long enough to hold them.
+   */
+  const read = (headings: readonly string[]): void => {
+    const elites = [...new Set(headings.map(eliteOf))];
     const want = new Map(WORDS);
     let seen = 0;
     for (const elite of elites) {
-      for (const veteran of [false, true]) {
+      for (const veteran of FORMS) {
         for (const card of makeEliteBed(elite, false, veteran).cards) {
           const words = card.acts.flatMap((a) => a.marks).map((m) => m.neutral).filter((k): k is NeutralMarkKind => k !== undefined && markFamilyOf(k) === AURA);
           expect(words, `${card.heading}${veteran ? ', veteran' : ''}`).toEqual(want.has(card.heading) ? [want.get(card.heading)] : []);
@@ -109,7 +117,25 @@ describe('ROW O1738: each aura says which it is, by the contract\'s word for its
         }
       }
     }
-    expect(elites.length * 2).toBeGreaterThan(WORDS.length);
-    expect(seen).toBe(WORDS.length * 2);
+    expect(elites.length * FORMS.length, SHORT).toBeGreaterThan(WORDS.length);
+    expect(seen).toBe(WORDS.length * FORMS.length);
+  };
+
+  it('on that card alone: of every card of the sixteen elites, plain and veteran, the five alone hold a mark with a word of the family, each its own', () => {
+    read(PLAYS.map((p) => p.heading));
+  }, LIMIT_MS);
+
+  // THE CONTROL OF THE ROSTER'S LENGTH (the lead's el68 of Dec 12, 2026, 10:44 PM MT: "If a made roster of two
+  // shows it in a few lines of test alone, add that control"). No turn of the cure reaches that line: it fails
+  // on a short roster alone. Made here: the first elites of WORDS, as many as cannot hold the words in their
+  // two forms, every card of theirs right; then one elite more, who can.
+  it('THE CONTROL: a made roster too short to hold the words is refused for its length, each card of it being right; one elite longer is not refused for that', () => {
+    const few = Math.floor(WORDS.length / FORMS.length);
+    const short = WORDS.slice(0, few).map(([heading]) => heading);
+    expect(new Set(short.map(eliteOf)).size).toBe(few);
+    expect(() => read(short)).toThrow(SHORT);
+    const longer = WORDS.slice(0, few + 1).map(([heading]) => heading);
+    expect(new Set(longer.map(eliteOf)).size).toBe(few + 1);
+    expect(() => read(longer)).not.toThrow(SHORT);
   }, LIMIT_MS);
 });
