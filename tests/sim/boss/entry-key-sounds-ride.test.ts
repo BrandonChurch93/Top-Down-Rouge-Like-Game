@@ -80,9 +80,9 @@ const ONE = 1;
  * OUT OF IT since the head of the row O3532 (Dec 13, 2026; the data's lines of the cues with their keys, then
  * the roles' senders): the Warchief's stamp, the Fox's coins and hoof skid, the Mortarman's thump, the
  * Marshal's shaft slam and the Bearer's censer swing; they are plain tests of (B). The Chariot's rail clank
- * STAYS: its sender asks it on the first tick of its key from that head on, and the sound's own road still
- * asks it at the lock beside (MEASURED on that head: "asked on [0 by ringLocked, 45 by bossBeat]"), which is
- * the sound's to take away.
+ * LEFT with the row O3582 (Dec 13, 2026): its sender asks it on the first tick of its key from that head on,
+ * and the sound's own road asked it at the lock beside (MEASURED on that head: "asked on [0 by ringLocked,
+ * 45 by bossBeat]") until the sound took that line away; it is a plain test of (B).
  */
 const OWED: readonly string[] = [
   'Brigand Quarrelmaster: quarrel_click',
@@ -91,7 +91,6 @@ const OWED: readonly string[] = [
   'Drowned Bell-Captain: boot suction',
   'Ember Wyrm: clinking collar chains',
   'Hollow Herald: herald_stilt_step',
-  'Treasury Chariot: rail_clank',
   'Arbiter of Rays: arbiter_halo_click',
   'Seraph of the Long Watch: seraph_wingbeat_turn',
 ];

@@ -388,7 +388,12 @@ const BY_HAND: Record<string, Pair[]> = {
   B226: [pair('attackBeat', key('enemy_la5_icebound_mortarman', 'Keg Lob', 'strike')), pair('bossBeat', key('enemy_la5_icebound_mortarman', 'B226'))],
   B262: [pair('attackBeat', key('enemy_la6_marshal_of_ruin', 'Call to Arms', 'strike')), pair('bossBeat', key('enemy_la6_marshal_of_ruin', 'B262'))],
   B373: [pair('attackBeat', key('enemy_la8_smoke_chain_bearer', 'Keg Lob', 'tell')), pair('bossBeat', key('enemy_la8_smoke_chain_bearer', 'B373'))],
-  B403: [pair('ringLocked', 'Treasury Chariot'), pair('bossBeat', key('enemy_la8_treasury_chariot', 'B403'))],
+  // B403 is the one of them whose line was at the lock of its ring: that line is gone and the key's line stands alone, since the
+  // lock and the key are two ticks of one entry and the cue was asked at both (row O3582, the lead's mail lb240o (7), Dec 13,
+  // 2026; game-plan/sound/cues.tsv l.715: "Entry key 4, and each time it rolls back onto a rail after Leap the Rail"). Held by
+  // tests/sound/lock-and-key.test.ts. Until the data's view drops its own line at the lock (`pipeline/sound-triggers.where.tsv`,
+  // the hand row of B403 at ringLocked), this row is ahead of the view and stands in `src/sound/pairing-ahead.json`.
+  B403: [pair('bossBeat', key('enemy_la8_treasury_chariot', 'B403'))],
   // Interface (6.9)
   // PICK (game-plan/SOUND.md, U004: "When the 30 s clock runs out and the Runner turns for the far gate"; B439: "the escape
   // bar fills and the gate opens"): one moment, the Runner's `gate`. The Runner's leaving is `bossEscaped` (rev 18, B5).
