@@ -196,6 +196,8 @@ describe('the pictures written: a word where a picture or an original is not wha
       ['clear', 'picture.clear', 'clear.webp', 9, 7, true],
       ['opaque', 'picture.opaque', 'opaque.webp', 20, 12, false],
     ]);
+    // each fact's bytes are its file's: the pack's own line of the menus' pictures adds them up (pipeline/art/pack.mjs)
+    expect(built.facts.map((f) => f.bytes)).toEqual(built.facts.map((f) => built.files.get(f.file)!.length));
     const json = built.json!;
     expect(json.packer).toBe(PICTURES.packer);
     expect(json.pictures).toEqual({ [CLEAR_AT]: sha(CLEAR_PNG), [OPAQUE_AT]: sha(OPAQUE_PNG) });
