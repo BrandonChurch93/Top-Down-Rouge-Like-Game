@@ -1,5 +1,136 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 228: NO MOVER. ROW O3705 (ONE CLAUSE OF tests/sim/boss/phases-lot6.test.ts ANSWERS BY ITS EXPECT, TESTS ALONE); THE HEAD OF TESTS ALONE OF lb246 AND lb247 (TWO MARKS, TWO ROWS, OVER THE CUT'S TIP, ON A NAME OF ITS OWN); WHAT FLOOR READER 3 NAMED ON J 227. AND THE SLIPS
+
+WRITTEN 10:12 AM MT, Dec 13, 2026 (clock read 10:12:02 AM). Branch `agent/boss_builder-teeth-1`, over
+503029580014fc205e5b288029270c89efc138b9 (J 227). Never rebased, never forced, no amend. NO MOVER: no line of
+src, no stored ride, MANIFEST not touched; ONE test file turned (20 lines in, 2 out) and this record. LOCAL: out
+only after floor reader 9's PASSED of the full sha AND a line of K1's.
+
+### THE SLIPS, MINE
+
+1. TWO REDS OF MY OWN HEAD WERE HANDED IN WITHOUT A NAME. da284e692bb9417bb869d52c10ad093db452d616 carries
+   tests/sim/boss/entry-prop-sounds-of-three.test.ts (J 190, row O3477) and
+   tests/sim/boss/gargoyle-hound-chain-at-entry-key.test.ts (J 205, row O3344), both written red on purpose
+   with no cure in the head. My list of the head's tests for the joins (146 names) carried them at l.13 and
+   l.16 with no mark. The roles' builder and the landing builder found the four red cases in the cut at 9:36 AM
+   (the landing builder's measure on the tip b4e866c4: 3 failed of 5 and 1 failed of 3, each at l.243). The
+   lead's rule since (lb246 (8)): a head named for a round says every red it carries without a cure, by file
+   and count, or NONE.
+2. A CLOCK TYPED, NOT READ, twice: "Clock READ 9:38 AM" in my mail to the lead and the landing builder (read
+   after: 9:38:50 AM); "the close went at 9:56" in a line to K1 (read before 9:55:52, after 9:56:55 AM).
+3. A COUNT TYPED, NOT COUNTED: "the 5 lines" of clause (C) in my close of b232b997; they are six (old l.238 to
+   l.243 = new l.256 to l.261, measured by diff after). Set right to floor reader 9 at 9:56:55 AM.
+4. THE FIRST AIM OF ROW O3705 WAS WRONG, found by reading before any ride: I drafted the clause in
+   tests/sim/boss/open-stretch.test.ts, which does not walk the first arm of `setOpen` (where the loop's
+   opening follows, `shuts` is not called). The draft was dropped; nothing of it is in a tree.
+5. IN J 227: l.5 to l.6 say "floor reader 9's PASSED"; the PASSED of 50302958 was FLOOR READER 3's (9:32:21
+   AM), to whom floor reader 9 handed the close. And J 227 l.99 to l.101 give line numbers on 02dfdff0 as
+   "(his read ...)": they are to be taken as STATED by me. Floor reader 3 measured on 02dfdff0 (9:35:03 AM):
+   index.ts l.2037 the head of giveGround, l.2048 `const pace`, l.2058 `const whole`; types.ts l.1030; which
+   fourth line of index.ts was meant is UNKNOWN.
+
+### ROW O3705: THE FIRST ARM OF setOpen, HELD BY AN EXPECT IN ONE WALK
+
+THE ROW (the keeper, 9:24 AM): "the first arm of setOpen held by no expect of tests/sim/boss; yours; tests
+alone, no mover; the cure one clause, red first, in a later head of yours on K1's rides, read by floor reader
+9". The arm (src/sim/boss/index.ts, `setOpen`): a boss shut and opened again on the same tick is ONE stretch
+of open, and neither the false nor the true is sent. The core maths builder's measure os4 (both sent in that
+arm) came red in five walks, each by the THROW of the fixture's guard (tests/sim/boss/helpers.ts,
+`oneBossOpenATick`, called inside `tick`) and by no expect: phases-lot6.test.ts l.177 (as it then stood),
+breaker-la8.test.ts l.787, breaker-la5.test.ts l.359, l.405, l.467 (the line numbers of breaker-la5 are floor
+reader 9's; his count of the tick: 613 three times, 443 twice from l.359 and l.467, 953 once from l.405).
+
+THE CURE, ONE CLAUSE: tests/sim/boss/phases-lot6.test.ts, 203 lines (185 before). The expect that asks the
+rule stood there already, `expect(events(f, 'bossOpen').length).toBe(said)`, and was never reached under the
+turn: the guard threw first. ONE tick of that test is now made by a step of the file's own without the guard
+(`tickNoGuard`, l.165 to l.169, used at l.194: the clock, `boss.move`, `fieldStep`), and the expect after it
+(l.201) answers. No expect weakened; ./helpers is not touched.
+
+MEASURED (9:38:55 to 9:39:32 AM, on the tree of 50302958, this branch's head: the tree's own log has the
+commit of J 227 at 9:25:58 AM and its next step at 9:42:01 AM; each call alone, niced, on K1's yes of 9:31:19
+and 9:38:32 AM; floor reader 9 held no line against the turn and the script):
+- the file with the cure: 2 passed of 2, exit 0;
+- THE CONTROL (the turn of os4 at index.ts l.971 in the working copy; the turn read made, 231 bytes of diff):
+  1 failed, 1 passed of 2; ONE AssertionError, "expected 5 to be 3", at phases-lot6.test.ts:201; 0 throws of
+  the guard. The file laid back by its sum 749f35761bfb55bbb2b4bd24cd445465 in the same call; in no commit;
+- the type check alone: exit 0.
+The ride script reads the free room of /, the one disk of the trees and the scratch.
+
+WHAT THE ROW STILL OWES, SAID TO THE KEEPER: the cure answers ONE of the five walks. In breaker-la8 l.787 and
+breaker-la5 l.359, l.405, l.467 the arm stays held by the guard's throw alone: a turn there is RED, but by a
+throw of the fixture and not by an expect. THE KEEPER'S PICK (10:03 AM): the other four walks owe NO expect of
+their own; the row's word was that NO expect held the arm, one holds it now, shown red by one made control
+and by no throw; a guard that throws on the same turn in four other walks is a guard at its work. The row
+closes when this head lies under main and the file is run there. If the lead holds otherwise the row says so.
+
+### THE HEAD OF TESTS ALONE OF lb246 AND lb247 (NOT ON THIS BRANCH)
+
+THE RULINGS: the lead's lb246 (3) of 9:39 AM MT (way (b): ONE forward head of tests alone, clause (C) of each
+of the two red files marked `it.fails`, each with its row; no expect weakened; no line of src; the cures stay
+owed) set right by his lb247 (2), (3) of 9:44 AM MT on the roles' builder's fact of 9:41:38 (the cure of the
+Quarrelmaster's and the Arbiter's cards is built, the three senders of row O3543, and is listed for this
+round): TWO marks, not four: the Hound's case (O3344) and THE HART'S CARD ALONE (O3477, its plain form: by the
+lead's pick the straps sound at entry key 2 in both forms). K1's line: the base is the tip of the cut (the
+landing builder measured the cut's kept list another than da284e69's), the name given beforehand.
+
+THE ROAD on K1's line, each script read whole by him first: 9:45:07 AM one fetch of the tip by its full sha
+(5,980 paths differ, 5,692 inside the sparse set, 2,929 bodies lacking); 9:51:13 AM the lot of those bodies in
+two parts under his watcher, lacking 0, and tree4 forward-only to the tip on the local name (free 3,289 to
+3,137 MB).
+
+agent/boss_builder-o3477-o3344-kept = b232b997e72f635cbd26185575af940b43e693ca, ONE commit of tests alone
+over b4e866c476309051b3153abb34650a000b1e4943, tree 965d714dadd5ad6b5d98ea8330ad93816664e1c9, three paths, 48
+lines in and 3 out: the Hound's (C) by `it.fails`; in the file of the three the six lines of (C) in one
+function, `it.each` over the cards not marked and `it.fails.each` over the one marked; two rows in
+tests/tools/skips.list.ts (owner boss_builder) and its paragraph ADDED.
+MEASURED over the tip (9:53:40 to 9:54:55 AM, each call alone): the tip's own check before, clean: PASS, 179
+places, 179 rows; the Hound's file exit 0, 2 passed, 1 expected fail (3); the file of the three exit 1, 2
+failed, 2 passed, 1 expected fail (5), the two reds (C) of the Brigand Quarrelmaster and of the Arbiter of
+Rays, each an AssertionError at l.261; tests/tools/skips.test.ts 17 of 17; the check after: PASS, 181 places,
+181 rows; tsc exit 0.
+ITS REDS WITHOUT A CURE: those two cards, no other in its three paths; the other files of the tip were not
+ridden on my seat. NOT SHOWN: where each expected fail fails (the runner does not print it; unmarked, the
+landing builder measured them at l.243: STATED by him).
+PASSED by floor reader 9 at 9:59:15 AM with no condition; pushed ONCE on K1's line, 9:59:19 to 9:59:22 AM,
+ENDED 0, read back at the source; read and measured there by the lead at 9:59:59 AM (bb125). LAID IN THE CUT
+by the landing builder on K1's line (STATED by him, 10:05:35 AM): trial/t70 at the source = b232b997, one
+forward step over b4e866c4, no merge commit; his rides over it as mine (the Hound's file exit 0; the file of
+the three exit 1, the two named reds at l.261; skips.test.ts 17 of 17; the check PASS, 181 places, 181 rows).
+The keeper laid the sha on rows O3477 and O3344 at rev 323; both stay open.
+NAMED by floor reader 9 and taken by the lead (bb125): once the senders are
+laid the Hart's stronger form is held by no plain test until the roles' builder's second head, a gap of one
+round. TO LIFT the Hart's mark and row: that second head (lb247 (6)), by path on my yes. TO LIFT the Hound's:
+my cure of O3344 after the tenth.
+THE WAY BACK: on K1's word that the tree was free (10:06:35 AM) and his yes to the script read whole, ONE
+switch of the tree from that name to this branch at 50302958, 10:09:02 to 10:09:04 AM: 0 bodies lacking,
+5,694 paths, free 3,080 to 3,197 MB, nothing removed. That name stands, local and at the source, unmoved.
+
+### THE REDS THIS HEAD CARRIES WITHOUT A CURE (lb246 (8))
+
+WHAT IT BRINGS over 50302958: NONE (one test file, 2 passed of 2; this record).
+WHAT ITS TREE HOLDS FROM BEFORE, said so that no seat that rides this branch alone is caught: this branch
+stands on the old line of da284e69, not on the cut. On it tests/sim/boss/entry-prop-sounds-of-three.test.ts
+and tests/sim/boss/gargoyle-hound-chain-at-entry-key.test.ts lie as J 190 and J 205 wrote them, red on purpose
+and WITHOUT a mark: 3 failed of 5 and 1 failed of 3 (the landing builder's measure of the same two bodies on
+the cut's old tip b4e866c4, STATED by him; not ridden on this head by me). Their marks and rows stand in the
+cut at b232b997. This head turns neither path, so a join over the cut keeps the cut's marked bodies. No other
+red is known to me on this head; the whole of tests/sim/boss was not ridden on it.
+
+### WHAT FLOOR READER 3 NAMED ON J 227 (his PASSED of 50302958, 9:32:21 AM, nothing held)
+
+(a) and (b): slip 5 above.
+(c) ROW O3603, THE RIDES OF tests/sim/boss/warlord-haste-until.test.ts NOT TOLD IN J 227. Read now from the
+    ride files: red1 and red2: 6 failed, 1 passed of 7; green1 (the first cure): 1 failed, 6 passed; green2:
+    7 of 7. SEVEN CONTROLS (7:39:43 to 7:40:15 AM), each red at the expect aimed at by an AssertionError, the
+    file laid back by its sum after each: k1 aimed l.88: 4 failed (l.88, l.122, l.169, l.177); k2 l.92: 3
+    failed (l.92, l.122, l.177); k3 l.122: 1; k4 l.144: 2 (l.108, l.144); k5 l.149: 1; k6 l.169: 1; k7 l.177:
+    1. Eight lines of the test shown red in all. Floor reader 9's count of the clauses shown and of the bed
+    not shown is his; not counted again by me.
+(d) ROW O3464: in its one control l.161 stayed red as before the turn, other than floor reader 9 looked for
+    (J 227 says "l.149, l.156, l.161 red as before"; the reader's thing is taken as he wrote it).
+(e) The line numbers of breaker-la5 in J 227 are floor reader 9's, set right by him at 9:24:12 AM as above.
+
 ## J 227: NO MOVER, A RECORD ALONE. THE SWEEP OF THE TEETH, LOTS 6 TO 9 (EVERY EXPECT AIMED AT RED, NO FIND); THE LENT SWEEP OF TWELVE FILES; THE MEASURE OF os4 (A FIND, ROW O3705); ROWS O3603 AND O3464 (THE RED) AT ORIGIN; THE FINAL FILE FOR THE JOINS. AND THE SLIPS
 
 WRITTEN 9:25 AM MT, Dec 13, 2026 (clock read 9:25:24 AM). Branch `agent/boss_builder-teeth-1`, this record alone
