@@ -3282,7 +3282,11 @@ export function createCore(options: CoreOptions): Core {
     const laid = moment !== null && moment.before !== null && !laysNew(moment.parts) ? moment.before : overlay !== null && overlay.kind === 'hand' ? overlay.cards : null;
     // Counted for the cards and for the form they are laid in: a Text size or a window changed under a hand lays it anew.
     const now = laid === null || !oneOpenAt(lay.family, store.textSizePct()) ? null : `${lay.family}/${store.textSizePct()}/${JSON.stringify(laid)}`;
-    if (now === openFor) return;
+    // THE SAME HAND ON FRESH FACTS (the keeper's row O2924): `openFor` outlives the ride's facts. After Pause, Leave,
+    // Save and leave under a hand and RESUME on the page that left, the facts are made fresh and the hand taken up
+    // is the hand counted, so the fresh fact stayed unset: no choice was open and a tap on a closed row took it at
+    // once. A hand that is one open and whose facts name no open choice is counted anew.
+    if (now === openFor && (now === null || (ui.handOpen ?? null) !== null)) return;
     openFor = now;
     ui.handOpen = now === null ? null : 0;
   }
