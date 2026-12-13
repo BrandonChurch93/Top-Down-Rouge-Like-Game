@@ -1,3 +1,71 @@
+## Dec 13, 2026, 12:24 AM MT. ROW O3507: no caption under a tool of the Level up hand at rest; A CLAUSE TURNED (pr238)
+
+Branch agent/screens-small-bars, over ce418e25faa76b970645332a09554d3af3f35018. src/data/MANIFEST.json and the
+stored rides: NOT MOVED. Four commits: the row's red test (4e02cd02ce94a86871ac162ca69fe443cf9d1f58), the
+clause turned (dd5569cd5081748b488abc76ce982e207cc268f9), the cure (ecd2796ef57aebb8a2fa1aa0fbcd722a3ce0d587),
+this record.
+NOT RUN on this head: the quick list, the whole test, the build, the hostcheck, any page check, any still.
+
+### WHAT A PLAYER SEES
+
+On the computer and the iPad the four tools of the hand (Reroll, Hold, Banish, Skip) stand with no line of
+words under them. With the focus of a mouse, keys or a controller on a tool, or a finger resting on it, what
+the tool does opens, and beside it the reason where the tool is dim; the focus gone or the finger lifted, the
+words go. On the phones the same words now open on the focus too. Rule: kit/addenda/037-level-up-is-a-moment.md
+l.128 (rule 2 (e)), l.130 (rule 4), l.131 (rule 5).
+
+### A CLAUSE TURNED: tests/app/dim-tool-says-why-in-helpers-place.test.ts (row O3226's test: floor reader 7 wrote it,
+V1 brought it byte for byte in b996d8a735817c8fd6b83b3f01710d4e0bf590d5; turned by me on floor reader 7's YES by path of 12:16:10 AM for md5
+c8c27853b71997cc6f5dea9c347b6b22)
+
+- (a) BEFORE it asked: on the computer and the iPad a ready tool shows its helper line under it at rest and a
+  dim tool its reason there at rest (game-plan/LEAD-RULINGS.md l.473, LR350; game-plan/SCREENS-run.md l.1049).
+  A line at rest is what 037 rule 2 (e) takes away; a dim tool's reason is "on demand" by rule 5.
+- (b) NOW it asks, on every window of config/showcase.json, of a ready tool and a dim tool alike: at rest no
+  line of a tool's caption; with the focus on a tool what it does once, its reason once beside it where the
+  rules tell it dim, no line of another tool; the focus gone, nothing. By a finger at rest on a tool the
+  same words, by its lift nothing.
+- (c) ITS TEETH, by made cases (three made hands on four windows; no stored ride holds a caption line),
+  MEASURED alone: without the cure exit 1, 12 failed of 12 (the computer and the iPad at rest, the two phones
+  at the focus on Reroll); with the cure exit 0, 12 passed of 12. A CONTROL (a scratch copy that owes the
+  help line alone, over the cure; taken out after): exit 1, 12 failed of 12, every red at a dim Reroll (no
+  item, fixed, used) with its reason among what was received, none at a ready tool. A SECOND CONTROL (the finger's rest owes
+  the help line alone): exit 1, 12 failed of 12, every red at a finger at rest on a dim Reroll, none at the
+  focus.
+- (d) The row's own test tests/app/no-tool-caption-at-rest.test.ts: red 12 of 12 at 4e02cd02, exit 0 and 12
+  passed of 12 with the cure. Type check exit 0, 0 lines.
+- Read by floor reader 5 before the rides (his GO of 12:19:05 AM) and before the commits (his line of 12:22:49 AM);
+  the prober's line of 12:17:36 AM.
+
+THE NEIGHBOURS, MEASURED with the cure on the tree and before the turn (135 files of tests/app and tests/ui
+that name the hand, each alone, 11:21 PM to 12:06 AM): 134 exit 0, 2,272 tests passed, no time limit met; the
+one exit 1 was the file turned above (6 of 6, looked for).
+TWO SLIPS, mine: (1) three rides went by one small script without a line (12:08 AM); the prober ruled them
+measures of that one text and of nothing after, and each was ridden anew, singly, on the text that stands.
+(2) I laid a turned text on floor reader 7's file on my tree and rode it before asking his YES. Both said to
+floor reader 5 and the prober at 12:09 and 12:13 AM; nothing was committed before the yes, the line and the
+read.
+
+NOT IN THE PIECE: the round form of the tools, their count badges, the key caps by the last input, the let-go
+line of addendum 053.
+NOT RIDDEN: tests/ui/caps-on-plates.test.ts, tests/ui/binders/g2-hand-names-made.test.ts.
+PICKS, both marked in the turned test's head with their undo (floor reader 7's read; named to the lead by
+him and by floor reader 5):
+- PICK (i): with the focus on a dim tool what it does AND its reason stand, two lines, as built; LR350 said
+  the reason in the helper's place, instead of it. To undo: a dim tool owes its reason alone.
+- PICK (ii): a finger at rest on a tool opens the same words. 037 rule 4 by its letter gives the finger's
+  rest to a card; SCREENS-run.md l.1049 says "in a tooltip on a tap or on focus (LR493)". The lead's to rule.
+NOT HELD by the turned test: that keys, a controller or a pointer bring the focus (told by core.handFocus).
+
+### TWO MENDS OF THE ENTRY BELOW (11:05 PM, Dec 12)
+
+- Its line "metFoot 172, 351, 49, 1129" names four figures for five rides: the third ride met no bar
+  (metFoot 0), by my notes of that measure.
+- pr238 (d) of the small bar ride is now MEASURED GREEN by the capture builder (his mail of 11:55 PM: exit 0,
+  7 of 7, 547 s, on ce418e25). STATED by him: the three-step ride is seed 20261202; the comment at l.35 of
+  tests/app/small-bar-ride.test.ts names 20261203. OWED by me: that comment mended on a later head, with the
+  file ridden.
+
 ## Dec 12, 2026, 11:05 PM MT. TWO RECORDS OF CLAUSES TURNED (the lead's pr238 and sa144): the small bar ride; the sticks
 
 Branch agent/screens-page-join, over e44ce63b15a6833f84b8647220431065fa8ee114. src/data/MANIFEST.json and the
