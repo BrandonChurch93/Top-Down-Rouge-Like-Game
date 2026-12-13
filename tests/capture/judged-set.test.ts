@@ -385,8 +385,33 @@ describe('the level a planned view rides', () => {
   });
 });
 
-describe('a unit\'s views once set', () => {
-  const [unit] = Object.keys(plan) as [string];
+/**
+ * The screen and the moment a found view of the first screen carries below: made words, no screen and no moment
+ * of the game and not what the config holds for such a view, so a case reads what viewsSet WRITES. (With the
+ * config's own words a viewsSet that wrote neither would pass: the config's view is kept under what is found.)
+ */
+const A_SCREEN = 'a_screen_of_this_test';
+const A_MOMENT = 'a_moment_of_this_test';
+/**
+ * The units whose views are set below: the plan's first, and the first whose plan holds a view of the first
+ * screen, found by the rule and by no name (the keeper's row O3721 of Dec 13, 2026, a find of the sweep of row
+ * O3690: the plan's first unit holds no such view, so what viewsSet writes for one was held by no ride of this
+ * file).
+ */
+const holdsFirstScreen = (unit: string): boolean => Object.values(plan[unit]!.views).includes(FIRST_SCREEN);
+const SET_UNITS = [...new Set([...Object.keys(plan).slice(0, 1), ...Object.keys(plan).filter(holdsFirstScreen).slice(0, 1)])];
+
+describe('the units whose views are set below', () => {
+  it('hold a view of the first screen and views of a ride, and no view of another kind, so both arms of the cases below are ridden', () => {
+    const rules = SET_UNITS.flatMap((unit) => Object.values(plan[unit]!.views));
+    expect(rules.filter((rule) => rule === FIRST_SCREEN).length).toBeGreaterThan(0);
+    expect(rules.filter((rule) => rule !== FIRST_SCREEN).length).toBeGreaterThan(0);
+    // The cases below feed every other rule the values of a ride: a screen by its id or a route is neither.
+    expect(rules.filter((rule) => rule !== FIRST_SCREEN && (isScreenRule(rule) || isRouteRule(rule)))).toEqual([]);
+  });
+});
+
+describe.each(SET_UNITS)('a unit\'s views once set: %s', (unit) => {
   const cfg = real();
   const [aWindow, otherWindow] = windowNames as [string, string];
   const ride = { name: replayName(level, plan[unit]!.rider, cfg.seed, aWindow) };
@@ -394,7 +419,7 @@ describe('a unit\'s views once set', () => {
   let step = 0;
   for (const [name, rule] of Object.entries(plan[unit]!.views)) {
     step += 1;
-    found[name] = rule === FIRST_SCREEN ? { window: otherWindow, rule, screen: 'title', moment: 'first_ride' } : { window: aWindow, seed: cfg.seed, level, step, second: step / data.stepHz, words: 'x', rule, ride };
+    found[name] = rule === FIRST_SCREEN ? { window: otherWindow, rule, screen: A_SCREEN, moment: A_MOMENT } : { window: aWindow, seed: cfg.seed, level, step, second: step / data.stepHz, words: 'x', rule, ride };
   }
   const set = viewsSet(unit, cfg, found, FOLDER) as Record<string, Record<string, unknown>>;
 
@@ -405,7 +430,10 @@ describe('a unit\'s views once set', () => {
       expect(Object.hasOwn(view, 'waitsOn'), name).toBe(false);
       expect(view.window, name).toBe(found[name]!.window);
       if (found[name]!.rule === FIRST_SCREEN) {
-        expect([view.screen, view.moment], name).toEqual(['title', 'first_ride']);
+        // The made words are not the config's own, so what is read here is what viewsSet wrote and not what the config held.
+        expect(before.screen, name).not.toBe(A_SCREEN);
+        expect(before.moment, name).not.toBe(A_MOMENT);
+        expect([view.screen, view.moment], name).toEqual([A_SCREEN, A_MOMENT]);
         continue;
       }
       expect([view.seed, view.level, view.second, view.replay], name).toEqual([cfg.seed, level, found[name]!.second, `${FOLDER}/${ride.name}`]);
