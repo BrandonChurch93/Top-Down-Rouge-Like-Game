@@ -1,3 +1,43 @@
+## Dec 13, 2026, 1:30 AM MT. THE STILLS OF THE CURED HAND; THE TWO MARKS OF MY PICKS; THE STILL TOOL COMMITTED
+
+Branch agent/screens-small-bars, over fe508f465adfdf308a0e2083baac1732ac14b5c6 (pushed to origin
+agent/screens-page-join at 1:25 AM MT on floor reader 5's PASSED of 1:24:58 AM; handed in to the lead 1:28:20 AM).
+src/data/MANIFEST.json and the stored rides: NOT MOVED. Two commits and this record.
+NOT RUN on this head: the quick list, the whole test, the build, the hostcheck, any page check.
+
+### THE STILLS AFTER THE CURE (K1's run 3 through floor reader 5, once, on fe508f46; in no commit)
+
+MEASURED: exit 0; three stills of the standard hand on the phone held on its side, 2556 x 1179 each, Text 100,
+125 and 150; page faults 0, pictures not loaded 0; begun 1:25:44, ended 1:27:23 AM MT; browsers 0 and runners 0
+after; free disk 4,153 MB. The tree is narrowed: approved pictures NOT CHECKED. The still with the middle marked
+was not made anew (the one in the folder is run 2's, from before the cure).
+SEEN by me: the Whetstone's two lines stand over the frame's foot band at Text 100 and at Text 150. At Text 100
+the tail of the y stands a hair over the frame's inner line: tight, and Brandon's to judge. Sent to the lead as
+working pictures with their stand-ins named (the four tools the small button with its count badge; the plate
+behind LEVEL UP and the shade behind the hint plain fills; the word EVO).
+NOT DONE of sa150 (7): one still a window. Only the phone on its side is laid by the script.
+
+### THE TWO MARKS (pr250; floor reader 5's (i) of 1:24:58 AM)
+
+Comment lines alone in src/ui/lay-hand.mjs, each opening with the word PICK, each with its undo:
+1. The foot is measured to the INK of the last line (sa150 (1) is silent on where the saying ends; 038 l.63
+   measures the upper gap to the ink). Undo: take `- air` out of `footOf` and lay anew.
+2. One grain (0.1 pt) more than the band. Undo: take `+ GRAIN` out of `footOf` and lay anew.
+MEASURED after the marks: `node src/ui/lay-hand.mjs --check` 24 files, 0 not as laid; tests/ui/lay-hand.test.ts
+alone exit 0, 13 of 13; tsc 0.
+
+### THE STILL TOOL
+
+tests/ui/laid-hand-still.mjs and tests/ui/laid-hand-still.entry.ts, as they made runs 1 to 3 (md5
+0ee867304aa6d573cf53ef43c29f5087 and f5cdb259ebbfe0ae2fbc66e40e8d04f0). Not a test, not a part of the site; it
+writes to out/work/ alone and no still is committed. A run of it is a browser run: K1's line each time.
+
+### OWED NEXT
+
+The join of the laid files into the page (a failing test first; the inset a device reports, the hint only where
+a finger was last, the kit builder's round tools of f06a53be by name, a page check tapping a dim tool, the stale
+todo of tests/app/hand-moment/stage.test.ts, row O3549); then the computer and the upright phone; then O3473.
+
 ## Dec 13, 2026, 1:21 AM MT. THE LAID CARD KEEPS WHAT IT SAYS OVER ITS FRAME'S FOOT BAND; THE WELL GIVES (the first still's fault; the lead's sa150)
 
 Branch agent/screens-small-bars, over 04196715907f04a7c73f473097f1b714123a9f26. src/data/MANIFEST.json and the
