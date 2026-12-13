@@ -4,9 +4,10 @@
 // lays the track and shows the fill only inside it. The laying is held on a made register; the committed
 // register's shapes are read as they stand. The made-up sizes and boxes of this file are no number of the game.
 import './fit/limit-files';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Item } from '../../src/ui/compose';
+import { pictureSize } from '../../src/app/doorways/picture-memory.mjs';
 import { addressOf, addressesOf, COMMITTED, lay, readRegister, wellShape, type KitRegister, type Piece } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
 import type { Rect } from '../../src/ui/window-rule';
@@ -16,10 +17,32 @@ const TRACK = 'made.track';
 const BARE = 'made.bare';
 const TURNED = 'made.turned';
 const TURNED_SHAPE_FILE = 'kit/made.turned.well.png';
-/** Where a PNG's header holds its width and its height (four bytes each, the big end first). */
+/** Where a PNG's header holds its width and its height (four bytes each, the big end first), and what stands before them: the made PNG of this file is written so. */
 const PNG_WIDTH_AT = 16;
 const PNG_HEIGHT_AT = 20;
-const PNG_NAME = /\.png$/;
+const PNG_HEAD = '\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR';
+/** A WebP with no loss: what stands before its size, where the size begins, how long the made header is, and how many bits tell the width less one (the height less one follows them). */
+const WEBP_HEAD = 'RIFF\x00\x00\x00\x00WEBPVP8L\x00\x00\x00\x00\x2f';
+const WEBP_SIZE_AT = 21;
+const WEBP_HEADER_BYTES = 30;
+const WEBP_WIDTH_BITS = 14;
+type Size = readonly [number, number];
+const headOf = (head: string, bytes: number): Buffer => { const made = Buffer.alloc(bytes); made.write(head, 'latin1'); return made; };
+/** The header of a made PNG of a size: as much of the file as tells it. */
+const madePng = ([width, height]: Size): Uint8Array => { const made = headOf(PNG_HEAD, PNG_HEIGHT_AT + Uint32Array.BYTES_PER_ELEMENT); made.writeUInt32BE(width, PNG_WIDTH_AT); made.writeUInt32BE(height, PNG_HEIGHT_AT); return made; };
+/** The header of a made WebP with no loss of a size (the kind the kit's own shapes are packed as). */
+const madeWebp = ([width, height]: Size): Uint8Array => { const made = headOf(WEBP_HEAD, WEBP_HEADER_BYTES); made.writeUInt32LE(((width - 1) | ((height - 1) << WEBP_WIDTH_BITS)) >>> 0, WEBP_SIZE_AT); return made; };
+/**
+ * What is wrong with a shape's picture beside its track's size: nothing (null), a file the reader tells no size
+ * of, or another size. The reader is the house's own (`pictureSize` of src/app/doorways/picture-memory.mjs), which
+ * tells a PNG's and a WebP's alike: read by the PNG's header alone, a shape packed as a WebP was passed by and
+ * never measured (the third screens helper's sweep of Dec 13, 2026: 2 of the 4 shapes of the kit).
+ */
+const shapeFault = (bytes: Uint8Array, size: Size): string | null => {
+  const read = pictureSize(bytes);
+  if (read === null) return 'is no picture the reader tells the size of';
+  return read.width === size[0] && read.height === size[1] ? null : `is ${read.width} by ${read.height}, its track ${size[0]} by ${size[1]}`;
+};
 const FILL = 'made.fill';
 const SHAPE_FILE = 'kit/made.track.well.webp';
 const read = readRegister({
@@ -85,16 +108,27 @@ describe('the shape of a track\'s well in the register', () => {
 
   it('the committed register: a shape\'s picture is as wide and as high as its track\'s picture as the file stands, so one laying fits both, turned or not', () => {
     const shaped = Object.entries(COMMITTED.parts).filter(([, row]) => row.well_mask !== undefined);
-    let sized = 0;
-    for (const [name, row] of shaped) {
-      const file = `public/${addressOf(row.well_mask!)}`;
-      if (!existsSync(file) || !PNG_NAME.test(file)) continue;
-      const bytes = readFileSync(file);
-      expect([bytes.readUInt32BE(PNG_WIDTH_AT), bytes.readUInt32BE(PNG_HEIGHT_AT)], name).toEqual(row.size);
-      sized += 1;
-    }
-    console.log(`well shape: ${sized} of ${shaped.length} shapes' pictures read, each the size of its track's picture (turned: ${shaped.filter(([, row]) => row.turned === true).map(([name]) => name).join(', ') || 'none'})`);
+    // EVERY shape is read, whatever its file is packed as, and none is passed by: a shape whose file is not there stops the test by the file's name.
+    const faults = shaped.map(([name, row]) => [name, shapeFault(readFileSync(`public/${addressOf(row.well_mask!)}`), row.size)] as const).filter(([, fault]) => fault !== null).map(([name, fault]) => `${name} ${fault}`);
+    expect(faults).toEqual([]);
+    console.log(`well shape: ${shaped.length - faults.length} of ${shaped.length} shapes' pictures read, each the size of its track's picture (turned: ${shaped.filter(([, row]) => row.turned === true).map(([name]) => name).join(', ') || 'none'})`);
   }, PICTURES_LIMIT_MS);
+
+  it('a shape\'s picture of another size than its track\'s, and a file the reader tells no size of, are each named: a made PNG and a made WebP, by the reader the committed shapes are read by', () => {
+    const size: Size = MADE.parts[TRACK]!.size;
+    const [wide, high] = size;
+    for (const made of [madePng, madeWebp]) {
+      expect(shapeFault(made(size), size)).toBeNull();
+      const wider = shapeFault(made([wide + 1, high]), size);
+      const higher = shapeFault(made([wide, high + 1]), size);
+      expect(wider).not.toBeNull();
+      expect(higher).not.toBeNull();
+      expect(wider).not.toBe(higher);
+    }
+    const none = shapeFault(new Uint8Array(WEBP_HEADER_BYTES), size);
+    expect(none).not.toBeNull();
+    expect(none).not.toBe(shapeFault(madePng([wide + 1, high]), size));
+  });
 });
 
 describe('the painter shows a fill only inside its track\'s well', () => {

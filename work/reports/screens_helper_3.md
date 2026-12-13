@@ -2,6 +2,35 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 13, 2026, 7:01 AM MT (clock read): THE SWEEP OF THE TEETH, FOURTH PIECE: THE WALKS OF MY 111 TEST FILES THAT NEVER RUN OR PASS EVERY ITEM BY, COUNTED AS RIDDEN; ONE CURE: THE WELL'S SHAPES PACKED AS WebP WERE NEVER MEASURED, 2 OF THE KIT'S 4. TESTS ALONE.
+
+WHAT STOOD: 12335b7f04780444f3f2e0754c735618db100cbf (the entry below), PASSED by floor reader 5 at 6:23:20 AM, pushed forward onto `agent/screens-3-over-main9-keep` on K1's yes (8a5e4080 -> 12335b7f, 6:24:04 to 6:24:07 AM, exit 0; K1's own read back at 6:24:33 AM).
+
+THE COUNT, MEASURED (a probe of mine in scratch, no file of the clone turned: a plug-in that counts, in memory, each walk of a test file as it is ridden: how often its body ran and how often it left by `continue`; ridden under a config of mine that loads the clone's own and adds the plug-in, on K1's line of 6:31:04 AM through floor reader 5): 111 rides in four calls, 6:31:44 to 6:50:38 AM, each file alone, 111 exit 0, no red; 1,465 walks; NEVER RUN 21; EVERY ITEM PASSED BY 3. Free 3,774 to 3,773 MB, status 0 lines after.
+
+MY READING OF THE 24 (STATED, by reading each in its code; no ride shows it): none is a clause that holds nothing.
+- 2 never run that fill a list of faults (`tests/ui/binders/g3-pointed-rules.test.ts` l.112, l.129): they walk the faults found, and none is found; what was read is counted and held above nought beside them.
+- 3 pass every item by (`tests/ui/binders/choice-line-room.test.ts` l.118, 25,956 of 25,956; `tests/ui/chips-rest-word.test.ts` l.117, 138 of 138; `tests/ui/chips-rest.test.ts` l.190, 54,898 of 54,898): the pass-by is the good case, the walk's body names a fault, and the count read is held outside it.
+- 19 hold no expect and fill no list: prints of lists of faults that are empty (`codex_bestiary_page_foot` l.163, l.184; `seat-moments` l.543 to l.556 and l.611; `seat-scrolled` l.298), loops that write only where a word of the shell asks it (`codex_bestiary_lands` l.331, `codex_bestiary_pairs` l.180), second searches of helpers (`kit_lacking` l.203 to l.205, `seat-grown-plate` l.86, `paint-ride-begun` l.53), and `tests/ui/paint-hold-ride.test.ts` l.110, a loop that steps a ride to its end and finds it ended already (its own condition is the hold).
+
+WHAT THE PROBE DOES NOT SHOW: a walk that passes SOME items by is not named by it. One such I found by reading, and cured here:
+- THE CURE, `tests/ui/paint-well.test.ts` (46 lines in, 12 out): the clause "the committed register: a shape's picture is as wide and as high as its track's picture as the file stands" read a PNG's header alone and passed by every other file. MEASURED before, 6:53:56 to 6:53:59 AM, 10 passed: "well shape: 2 of 4 shapes' pictures read"; the two passed by are `kit/well.art.chosen.well.webp` and `kit/well.art.locked.well.webp`. NOW every shape is read by the house's own reader of a picture's header (`pictureSize` of `src/app/doorways/picture-memory.mjs`, read and not turned; `tests/ui/paint-hold.test.ts` reads that file already), none is passed by, and a file that is not there stops the test by its name. The clause's title is not turned. ONE NEW CLAUSE is its tooth, by made pictures through the same reader: a made PNG and a made WebP of the track's size give no fault, one px wider and one px higher give each its own fault, and bytes that are no picture give a third. No size of the kit was wrong: the two WebP shapes are 564 by 540 as their rows say.
+
+TWO NOTES, NOT CURED HERE (my pick below): `tests/ui/binders/codex_bestiary_pairs.test.ts` l.183 and `tests/ui/binders/codex_bestiary_lands.test.ts` l.334 end with a print and a `return` where the lent folder `pipeline/compose/layouts/codex_bestiary` is not laid; on such a seat they pass with nothing compared (the first then holds nothing at all). On this seat the folder is laid (32 files) and both compare. MY PICK: the house's form, a skip where the folder is not laid, with its two rows in `tests/tools/skips.list.ts`; that file is the tools builder's, so it waits on his YES BY PATH and is no part of this commit.
+
+MEASURED ON THE TREE OF THIS COMMIT bar this record, each alone, niced, --fsModuleCache=false, nothing beside it, free 3,773 MB:
+- `tests/ui/paint-well.test.ts` with the word, 7:00:12 to 7:00:15 AM: exit 0, 11 passed (11); "well shape: 4 of 4 shapes' pictures read, each the size of its track's picture".
+- `tsc --noEmit`, 7:00:22 to 7:00:36 AM: exit 0.
+- `tests/ui/limits3.test.ts`, 7:00:41 to 7:00:42 AM: exit 0, 14 passed (14); 111 files as before.
+- `tests/ui/limits.test.ts` (the apps builder's), 7:00:47 to 7:00:49 AM: exit 0, 5 passed (5); "by import: 274 read files, 429 ride the loop; with no import: 189", as before.
+- `node tools/skips.mjs --check`, after it in the same call: PASS, exit 0.
+WHAT THE RIDES PROVE: the four shapes of the kit as it stands are each the size of their track's picture, and the reader names a shape of another size in either kind of file. WHAT THEY DO NOT: that no other walk of mine passes some items by without a ground; that needs each pass-by read (184 lines with the word `continue` in 50 of the 111 files on this tree, by rg's count), which is the next piece.
+
+NO PICK in this commit. The next free number is J108.
+NOT RUN: tests/ui and tests/app whole, the build, the page check (a kept head; tests alone; K1's line needed for each). NOT MOVED: MANIFEST.json, the stored rides, src/ui/layouts, any file of the game, any file of another owner. The known reds of this head are those of the join under it, unchanged (57: the stored kind 19, the caps 38); this head rides in no round and no join by itself; by the lead's lb240n it waits with the caps head.
+
+ROWS: none of the keeper's list moves; the sweep is no row (the lead's idle55). LENT SINCE THE ENTRY BELOW: row O3445, `src/ui/binders/campaign_ending.ts` alone, to the capture builder (my YES BY PATH of 6:51:25 AM to the keeper). NAMED TO ME: the cards builder's head 800de67b373e9111cc201a8b304a8adf6feb1733 for the join in `src/ui/paint.ts` (the lead's pr300); the join is not in this commit.
+
 ## Dec 13, 2026, 6:19 AM MT (clock read): THE SWEEP OF THE TEETH, THIRD PIECE: THE GUARD OF MY TESTS' TIME LIMITS READ 99 OF MY 111 TEST FILES; IT READS ALL 111 NOW AND ONE FILE TOOK THE LEAST BY NO IMPORT. BEFORE IT, THE TWO PICK MARKS AT THEIR LINES. TESTS ALONE.
 
 WHAT STOOD: 8a5e4080c10285d91895423cc4d0849094094eac (the entry below), PASSED by floor reader 5 at 6:12:28 AM, pushed forward onto `agent/screens-3-over-main9-keep` on K1's yes (9e54037a -> 8a5e4080, 6:12:55 to 6:12:58 AM, exit 0; K1's own read back at 6:14:40 AM). Floor reader 5's word of 6:11:41 AM: the PICK marks of J106 and J107 are owed AT THE LINES they govern (the lead's pr250), comments alone; until then they are no working picks.
