@@ -52,7 +52,7 @@ NOT_SHOWN = [
     "the zooms between: each window shows the one zoom the rules fit to this ring (src/sim/rider/index.ts, ringFit), not every zoom from 1.00 to the cap",
     "a lord's ring, which is wider (lord_arena_radius_L)",
     "the field at 1.00 after a ring (kit/addenda/033-a-ring-ends-the-close-view.md): the field's still is of the ride before its first fight",
-    "any other body in a ring: the still is of the first helper the fight called that stood clear; the elites and the bodies of other lands are not in this ride",
+    "any other body in a ring: the still is of the first helper the fight called that stood clear in its walk; the elites and the bodies of other lands are not in this ride",
     "motion: two ticks of one ride",
     "the HUD: the dev page draws the world alone",
 ]
@@ -99,6 +99,8 @@ def main():
         words = {'field': S.scale([f]), 'ring': S.scale([r])}   # stops where a still's px a L times its zoom is not the window's
         if f['part'] != r['part']:
             sys.exit(f"STOPPED, no sheet written: {name}: the field's body is of {f['part']}, the ring's of {r['part']}")
+        if f['key'] != r['key']:
+            sys.exit(f"STOPPED, no sheet written: {name}: the field's body shows the key {f['key']}, the ring's {r['key']}: not the same frame")
         if r['ring'] is None or f['ring'] is not None:
             sys.exit(f"STOPPED, no sheet written: {name}: the ring's still names no ring, or the field's names one")
         drawn = {k: w['drawnL'] * s['pxPerL'] for k, s in (('field', f), ('ring', r))}
@@ -119,7 +121,7 @@ def main():
         at = (round(r['px']) - around[0], round(r['py']) - around[1])
         rows = [
             P.label(f"{S.WINDOWS.get(name, name).upper()} {w['width']}x{w['height']}. THE SAME BODY ({r['part']}) AS THE GAME DRAWS IT, LEFT IN THE FIELD ({words['field']}; tick {f['tick']}, before any fight), "
-                    f"RIGHT INSIDE THE RING ({words['ring']}; tick {r['tick']}, the fight of {r['card']}, its ring locked, the zoom still for {r['stood']} ticks). MEASURED: the body's drawn length "
+                    f"RIGHT INSIDE THE RING ({words['ring']}; tick {r['tick']}, the fight of {r['card']}, its ring locked, the zoom still for {r['stood']} ticks). BOTH AT THE KEY {r['key']} OF ITS WALK, the same frame. MEASURED: the body's drawn length "
                     f"{w['drawnL']:g} L is {drawn['field']:.1f} px in the field and {drawn['ring']:.1f} px in the ring, {share:.2f} of the field's. Each square is {side} px of the window, the body about its middle.", width=wide_px),
             P.beside([P.under([P.label(f'{k}, 100 percent', size=P.SMALL - 2), crops[k]], gap=4) for k in ('field', 'ring')]),
             P.beside([P.under([P.label(f'{k}, {ZOOM}00 percent', size=P.SMALL - 2), P.big(crops[k], ZOOM)], gap=4) for k in ('field', 'ring')]),
@@ -133,7 +135,9 @@ def main():
     faults = [l.strip() for l in open(faults_file, encoding='utf-8').read().splitlines() if l.strip()] if os.path.exists(faults_file) else []
     main_of = S.main_of()
     said = [f"MEASURED, {S.WINDOWS.get(n, n)}: field {w['field']['pxPerL']:.2f} px a L at zoom {S.number(w['field']['zoom'])}, ring {w['ring']['pxPerL']:.2f} px a L at zoom {S.number(w['ring']['zoom'])}; "
-            f"the body {w['drawnPx']['field']:.1f} px and {w['drawnPx']['ring']:.1f} px ({w['ringShareOfField']:.2f})." for n, w in windows.items()]
+            f"the body {w['drawnPx']['field']:.1f} px and {w['drawnPx']['ring']:.1f} px ({w['ringShareOfField']:.2f})."
+            + (" THIS WINDOW'S RING STANDS AT NO ZOOM: the rules fit it at the window's own px a L, so no wider view of a ring is shown in this window." if w['ring']['pxPerL'] == w['ring']['basePxPerL'] else "")
+            for n, w in windows.items()]
     lines = [
         "THE GAME'S OWN STILLS, NOTHING LAID BY THE PAGE (work/OWED.md l.2964, row O1007: \"No still of a body inside a ring's zoom\"; the lead's rule of Dec 4, 2026, 1:48 AM MT: "
         "\"a body's picture is asked at every zoom from 1.00 to 1.25 in a ring; the sheets name the zoom beside the window\").",

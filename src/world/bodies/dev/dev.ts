@@ -52,7 +52,7 @@ import { bodyDef } from '../../../sim/enemies/bodies';
 import { PICKUP } from '../../../sim/field/index';
 import { shapeTouches } from '../../../sim/enemies/hand';
 import { attackAt, poseAt } from '../clip';
-import type { Moment } from '../clip';
+import type { ClipName, Moment } from '../clip';
 import { PAINTED, bodyLines, furtherPictures, installBodies, plainLines } from '../index';
 import type { BodyLine } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
@@ -919,6 +919,9 @@ function rideToHeldHit(seconds: number, part: string, form: 'regular' | 'elite',
  *  - 'ring': a fight is in its stage 'fight' and its ring is locked: the body is not the fight's own and its
  *    circle of the rules lies whole on the ring's floor (a helper the fight called).
  * `part`: only a body of this part (the field's still asks the part the ring's still found, like for like).
+ * `key`: only a body whose painter laid this key at that tick (the field's still asks the ring's own key: the same
+ * frame both sides). With no `key`: only a body in its walk (a key of the clip WALKING), never one in its arrival,
+ * which a helper is at the tick the fight calls it, on its arrival's mark at the ring's edge.
  * At most `seconds` more of the rules' clock. What was found: the body's place in L and in px of the window,
  * the px a L drawn, the window's px a L with no zoom and the zoom (zoomOf), how long the zoom has stood, the
  * key its painter laid, the fight's card, its place in the level's list, its body, its ring in px and in L,
@@ -926,7 +929,7 @@ function rideToHeldHit(seconds: number, part: string, form: 'regular' | 'elite',
  * reads), and how many painted regulars lie in the view; or null. The page looks: the rules are not touched, and a picture is
  * drawn only at a tick on which a body passes all of this (ring-zoom-still.mjs).
  */
-function rideToZoomBody(seconds: number, place: 'field' | 'ring', steady: number, part?: string): { tick: number; clockS: number; id: number; look: string; form: string; part: string; x: number; y: number; px: number; py: number; radiusPx: number; pxPerL: number; basePxPerL: number; zoom: number; stood: number; key: string; card: string; fight: number; lord: number; ring: { px: number; py: number; rPx: number; r: number } | null; base: { w: number; h: number; hudTop: number }; paintedInView: number } | null {
+function rideToZoomBody(seconds: number, place: 'field' | 'ring', steady: number, part?: string, key?: string): { tick: number; clockS: number; id: number; look: string; form: string; part: string; x: number; y: number; px: number; py: number; radiusPx: number; pxPerL: number; basePxPerL: number; zoom: number; stood: number; key: string; card: string; fight: number; lord: number; ring: { px: number; py: number; rPx: number; r: number } | null; base: { w: number; h: number; hudTop: number }; paintedInView: number } | null {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
   const until = sim.state.clock.tick + seconds * hz;
@@ -953,6 +956,7 @@ function rideToZoomBody(seconds: number, place: 'field' | 'ring', steady: number
       show(0);
       const h = handed.find((it) => it.id === e.id);
       if (!h) continue;
+      if (key !== undefined ? h.key !== key : h.key.split(KEY_JOIN)[0] !== WALKING) continue;
       const px = (x: number, y: number): { px: number; py: number } => ({ px: width / 2 + (x - v.x) * k, py: height / 2 + (y - v.y) * k });
       return {
         tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, x: e.pos.x, y: e.pos.y, ...px(e.pos.x, e.pos.y), radiusPx: e.radius * k, pxPerL: k, ...zoomOf(v), stood, key: h.key,
@@ -1302,6 +1306,9 @@ function pictured(): State {
 const INSIDE = 0.7;
 /** The page's framing: the least way from the view's middle, as a share of its shorter side. No number of the game. */
 const CLEAR = 1 / 8;
+/** The clip of a body in its walk, and the sign between a key's clip and its count in a part's frame names (part.json: `move-1`). */
+const WALKING: ClipName = 'move';
+const KEY_JOIN = '-';
 
 /**
  * The camera as the rules hold it at this tick (State.view): the pixels a L of the window with no zoom (the view's

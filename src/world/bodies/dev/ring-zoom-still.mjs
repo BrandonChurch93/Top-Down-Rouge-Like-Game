@@ -81,8 +81,8 @@ try {
     steadyTicks = STEADY_S * hz;
     const start = () => page.evaluate(([s, r, l, rider]) => { window.bodiesDev.ride(rider); window.bodiesDev.startRun(r, s, true, null, l); window.bodiesDev.paint('on'); }, [seed, row, level, RIDER]);
     // one still: the ride goes on to the first tick that holds what is asked, and the window is drawn at that tick
-    const still = async (place, part) => {
-      const found = await page.evaluate(([w, p, s, of]) => window.bodiesDev.rideToZoomBody(w, p, s, of ?? undefined), [within, place, steadyTicks, part]);
+    const still = async (place, part, key) => {
+      const found = await page.evaluate(([w, p, s, of, k]) => window.bodiesDev.rideToZoomBody(w, p, s, of ?? undefined, k ?? undefined), [within, place, steadyTicks, part, key]);
       if (!found) return null;
       const shot = await page.evaluate((id) => { const url = window.bodiesDev.png(0); return { url, at: window.bodiesDev.where(id) }; }, found.id);
       const file = `${OUT}/${place}-${name}.png`;
@@ -92,17 +92,19 @@ try {
     };
     // PICK (work/OWED.md l.2964 asks a body inside a ring's zoom and names nothing to set it beside): LIKE FOR LIKE, THE RING FIRST: the
     // body the fight calls is not known before the ride; then the same ride anew for a body of the same part before any fight: the
-    // first that stands so (which tick and which zoom, the record says). Undo: the field's still alone
+    // first that stands so AT THE RING'S OWN KEY, the same frame both sides (which tick and which zoom, the record says). The ring's
+    // body is one in its walk, never in its arrival (the page's looker, dev.ts rideToZoomBody: a helper is in its arrival, on its
+    // mark at the ring's edge, at the tick the fight calls it). Undo: the field's still alone
     // of any part (no `part` handed to the page).
     await start();
-    const ring = await still('ring', null);
+    const ring = await still('ring', null, null);
     let field = null;
     if (ring) {
       await start();
-      field = await still('field', ring.part);
+      field = await still('field', ring.part, ring.key);
     }
-    if (!ring) { failed = true; console.error(`bodies ring zoom: ${name}: no painted regular stood on a locked ring's floor, well inside the view, within ${within} s`); }
-    else if (!field) { failed = true; console.error(`bodies ring zoom: ${name}: no body of ${ring.part} stood well inside the view before a fight within ${within} s`); }
+    if (!ring) { failed = true; console.error(`bodies ring zoom: ${name}: no painted regular in its walk stood on a locked ring's floor, well inside the view, within ${within} s`); }
+    else if (!field) { failed = true; console.error(`bodies ring zoom: ${name}: no body of ${ring.part} at the key ${ring.key} stood well inside the view before a fight within ${within} s`); }
     else {
       // the body's drawn length in L, as its painter holds it (dev.ts, bodies)
       const drawnL = await page.evaluate((p) => window.bodiesDev.bodies.find((b) => b.part === p).drawnL, ring.part);
