@@ -3,6 +3,49 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CH, Dec 12, 2026: ROW O3362, THE SEVEN LEVELS WHOSE FIGHTS WON TURNED, RIDDEN BY THE RIDER AS IT STOOD BEFORE THE MEND (the keeper's order of 7:15 PM MT). A REPORT ONLY. Ridden on 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa with bots/policy.ts of the cut 13e37adf6c3c4b579e45169c0d83296da99a8092 laid for the ride and laid back after (7:26:01 to 7:37:42 PM MT)
+
+No number is turned, no row is closed by me, no lever is pulled. RIDES_WITH is empty. No table of bots/out/, no record of bots/records/, no stored ride and no MANIFEST moved; nothing of the ride is committed but these lines. The test rider of this table, `kept-alive`, is no rider of the plan (bots/levels-ride.ts l.53 to l.66): a hit lands on him and he is kept from dying. The test rider is blind to a wind-up with no mark.
+
+### 1. The question, and my pick (kp84 (2): a pick inside my piece)
+
+RIDERS-CD (2): the table of the levels made with the mend of row O3326 reads 66 runners got away where the old table read 51, and fights won fell in six levels and rose in one. Which of the two did it, the mend or the 1,112 commits of rules and data under it, was UNKNOWN: no table of the cut without the mend existed. PICK: not the whole table (2 h 35 min) but the seven levels that turned (LA1.7, LA2.7, LA3.3, LA4.2, LA5.5, LA6.3, LA8.3), all four windows, 28 rides. To undo: ride the other 73.
+
+### 2. What was run (MEASURED)
+
+- The mend turned ONE file a ride loads: `git diff-tree -r --no-renames --name-status 13e37adf6c3c4b579e45169c0d83296da99a8092 5403845b10b1a04e760aa3bb43589e58f073572e` reads M bots/policy.ts and three files of tests/bots. The cut's blob of it, febc809a8e081ca42adcba814c35fd6097faa45a (82,376 B), was laid over bots/policy.ts in /tmp/t85/cut (hash-object read febc809a before and after the ride); `node_modules/.bin/tsc --noEmit`, alone, 7:25:20 to 7:25:50 PM, exit 0.
+- `nice node bots/levels.mjs --levels LA1.7,LA2.7,LA3.3,LA4.2,LA5.5,LA6.3,LA8.3 --out out/work/bots/o3362-levels-7.md`, on the prober's YES of 7:25:14 PM, alone, a watcher on the disk: BEGAN 7:26:01 PM free 1,839 MB, exit 0, 697.9 s, END 7:37:42 PM free 1,839 MB at every one of 12 minute reads. 28 of 28 rides reach the level's own end, 0 throw; the record names data bfd6a73f.
+- After: `git restore bots/policy.ts`, hash-object ee86bba9d58a887cebe741eb69003dec9410cff7 (the head's), status the same by cmp as before (`?? node_modules` alone).
+- Against it: the mended rider's record of the whole table, out/work/bots/levels.json (md5 2dfa9a1f323f2f3aaea9e7a2d0423486; made 4:43:56 to 7:18:23 AM MT on 5403845b10b1a04e760aa3bb43589e58f073572e, data bfd6a73f, the table committed in 35c1fbed03aa02d103a072154c17961d0c152420). STATED, not ridden anew: the rules and data of 53f5d2b5 are those of 5403845b (RIDERS-CD (0): the join brought 100 paths, none under bots/, src/sim/ or src/data/; the windows of config/showcase.json equal).
+- Copies in scratch: /tmp/t93/o3362/levels-7-cut-rider.md (md5 a9feb893730738292e91e095cbcb397e), levels-part-cut-rider.json (82636365c42746f5fda7c77e791eb68c), the reader cmp.mjs (c1ea17eb53a692c717ba62c40fa7a607).
+
+### 3. Fights won, by level and window (MEASURED): the rider of the cut, then the mended rider; a fight not won is a runner that got away
+
+| Level | wide (the table's line) | iPad | upright phone | sideways phone |
+|---|---|---|---|---|
+| LA1.7 | 2 of 3, 2 of 3 | 2 of 3, 3 of 3 | 2 of 3, 2 of 3 | 2 of 3, 2 of 3 |
+| LA2.7 | 2 of 3, 2 of 3 | 2 of 3, 3 of 3 | 3 of 3, 2 of 3 | 3 of 3, 2 of 3 |
+| LA3.3 | 2 of 3, 2 of 3 | 3 of 3, 3 of 3 | 2 of 3, 2 of 3 | 3 of 3, 2 of 3 |
+| LA4.2 | 2 of 2, 1 of 2 | 1 of 2, 2 of 2 | 1 of 2, 2 of 2 | 1 of 2, 2 of 2 |
+| LA5.5 | 3 of 3, 2 of 3 | 2 of 3, 3 of 3 | 2 of 3, 3 of 3 | 3 of 3, 2 of 3 |
+| LA6.3 | 2 of 3, 2 of 3 | 2 of 3, 2 of 3 | 2 of 3, 3 of 3 | 2 of 3, 2 of 3 |
+| LA8.3 | 3 of 3, 3 of 3 | 2 of 3, 2 of 3 | 2 of 3, 3 of 3 | 2 of 3, 3 of 3 |
+
+- Sum of the 28 rides: the rider of the cut won 60 of 80 fights (20 runners got away; the made table's own count: bossKilled 60, bossEscaped 20); the mended rider 64 of 80 (16 got away). The fights are equal in 12 of the 28 rides and differ in 16.
+- The fight not won is the same one in every ride that loses one: the second fight of the level (the first in LA4.2).
+- In the table's own line (the wide window): five of the seven levels read with the rider of the cut what they read with the mend (LA1.7, LA2.7, LA3.3, LA6.3 at 2 of 3; LA8.3 at 3 of 3). Two read otherwise, LA4.2 (2 of 2 against 1 of 2) and LA5.5 (3 of 3 against 2 of 3), and they do not hold across the windows: in LA4.2 the other three windows turn the other way (1 of 2 against 2 of 2); in LA5.5 two windows turn the other way and one the same way.
+
+### 4. What it says
+
+- THE MEND IS NOT WHAT LETS MORE RUNNERS AWAY in these seven levels: with the mend taken out the same rules lose 20 fights of 80 where the mended rider loses 16. Five of the seven turns of the table's line stand without the mend, so they are the turn of the cut's rules and data against the old table (data facc23d8, Dec 8).
+- The other two (LA4.2, LA5.5) turn with the rider in the wide window and turn the other way in three and in two of the other windows. With one seed a window, a runner caught or not flips with any move of the rider's hand: 16 of 28 rides differ in a fight between the two riders and the sum moves by 4 of 80. I do not read either rider as the better catcher from this.
+- What it does not say: nothing of the other 73 levels (the whole count, 51 to 66, is parted here only for the seven that turned); nothing of a rider of the plan, for `kept-alive` cannot die.
+- UNKNOWN: which commit of the cut's rules or data made a runner harder to catch (the second fight of a level), and whether that is meant. The fall of itemDropped (5,723 to 5,145, RIDERS-CD (2)) is not parted here: the made table of a part holds its count for 28 rides (448) but the mended record holds no count of it by ride.
+
+### 5. NOT RUN
+
+The whole table without the mend (73 levels); the mended rider anew on 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa for these 28 (its record of 5403845b is read instead, the rules stated equal); more than seed 0; the whole npm test; tools/skips.mjs --check; tools/picks.mjs; any test file (no test moved); any browser or stills run.
+
 ## RIDERS-CG, Dec 12, 2026: THE THREE UNKNOWNS OF RIDERS-CF SECTION 7 (the lead's rb47, 6:53 PM MT). A REPORT ONLY. Read on 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa: the first attempts of LA3.8 and LA3.9 ridden again with a second reader (7:02:12 to 7:05:59 PM MT), and LA3.8 a third time with a reader of the runs in which he does not steer (7:14:52 to 7:16:50 PM MT)
 
 No number of the game is turned, no mark is added, no row is closed, no lever is pulled or proposed. RIDES_WITH is empty; no stored ride, no record, no table of bots/out/ and no MANIFEST moved. The harm these tables count is that of a test rider who is blind to a wind-up with no mark (the lead's ruling of Dec 6, 2026, 3:56 PM MT); part 2 below is about that very blindness, and what it finds is about the picture a player sees, not about the rider.
