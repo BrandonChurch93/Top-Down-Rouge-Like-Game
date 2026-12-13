@@ -18,6 +18,9 @@
 // lies in the take; THE FIGURE'S BOX OF THE SECOND TAKE LIES WHOLE INSIDE THE ROOM IN ALL FOUR WINDOWS, no window
 // drawing its piece up more than the Title's own painting is drawn up; the sheet is the file the record names, under
 // the proofs' most bytes; the script removes no file and names no model.
+// SINCE THE THIRD TAKE (the lead's knp11 (3)): the clause of the figure whole in the room is a plain test and reads
+// land.json, the record of the land alone with the mount the game lays; tests/world/rider/won-mount-land.test.ts holds
+// the rest of that record.
 // WHAT IS NOT HELD: that the figure's box is the figure's (it is a pick read by eye on the take, drawn on the sheet
 // for an eye to check); how either take reads, and that the second is the mount he has just ridden (an eye's, on the
 // sheet); that the game lays a painting (it lays none); that the first take fits (the record says where it does not).
@@ -87,6 +90,8 @@ interface Record_ {
 interface Words { title: string; file: string; says: string; faults: string; figureBoxPx: Box }
 interface PlateRecord { plate: { file: string; sha256: string }; windows: Record<string, { mostDrawnUp: number; placePx: Box; roomPx: Box }> }
 interface FirstRecord { take: { file: string; sha256: string } }
+/** The third take's record (land.json, by land.py): the land alone, the mount the game lays in each window's room. */
+interface Land { fitsAllFour: boolean; windows: Record<string, { roomPx: Box; mountPx: Box; mostDrawnUp: number; coverScale: number; fits: boolean; piece: { scale: number } | null }> }
 
 const flat = (els: El[]): El[] => els.flatMap((el) => [el, ...flat(el.children ?? [])]);
 const record = (): Record_ => json<Record_>(`${AT}/pieces.json`);
@@ -262,23 +267,30 @@ describe('the two reveal takes of Mount won, land 1, and the piece of the painti
     }
   });
 
-  // WANTED, NOT SO TODAY (row O1727; the lead's Q2 of knp10: "one test holds that the figures box lies whole inside the
-  // room in all four windows"). The second take's figure came near twice as wide as its plate asked, and by the rule of
-  // plate.py no window has a piece that holds it whole in the mount's room; the record says so window by window
-  // (`fits` false) and the sheet shows by how much. No third take is made before Brandon or the lead has spoken, so the
-  // clause stands marked to fail until then. A row of tests/tools/skips.list.ts names this place.
-  it.fails('WANTED, NOT SO TODAY (O1727; waits on Brandon\'s or the lead\'s word, no third take before it): the figure\'s box of the second take lies whole inside the room in all four windows, no piece drawn up more than the Title\'s painting', () => {
-    const r = record();
-    const second = r.takes.second;
-    expect(Object.keys(second.windows)).toHaveLength(Object.keys(shapes()).length);
-    for (const [fam, w] of Object.entries(second.windows)) {
+  // WAS WANTED AND NOT SO (row O1727; the lead's Q2 of knp10: "one test holds that the figures box lies whole inside the
+  // room in all four windows"): the second take's figure came near twice as wide as its plate asked and no window had a
+  // piece that held it whole. TURNED TO A PLAIN TEST on the lead's knp11 (3) of Dec 12, 2026, 11:41 PM MT: "The clause
+  // ... is turned from it.fails to a plain test in the head that lays the piece, and its row of the skips list goes out
+  // there." The third take is THE LAND ALONE and the figure is the mount the game lays, the kit's cut of the approved
+  // picture: "its box lies whole in the room by the record and not by the paint". The record is land.json, by land.py;
+  // the two painted takes' record above stays as it was written and says of each window where its figure did not fit.
+  it('the figure\'s box lies whole inside the room in all four windows over the third take, the land alone: the mount the game lays, no piece of the painting drawn up more than the Title\'s painting (O1727; the lead\'s knp11 (3))', () => {
+    expect(has(`${AT}/land.json`), 'the third take\'s record stands').toBe(true);
+    const land = json<Land>(`${AT}/land.json`);
+    const families = Object.keys(shapes()).sort();
+    expect(Object.keys(land.windows).sort()).toEqual(families);
+    for (const [fam, w] of Object.entries(land.windows)) {
+      // the room is the layout's own, as the painted takes' record names it for this window
+      expect(w.roomPx, fam).toEqual(record().takes.second.windows[fam].roomPx);
       expect(w.fits, fam).toBe(true);
-      expect(within(w.shown.figurePx, w.roomPx, NEAR_PX), fam).toBe(true);
-      expect(w.shown.scale, fam).toBeLessThanOrEqual(w.mostDrawnUp + NEAR_PX);
-      expect(w.shown.scale, fam).toBeGreaterThanOrEqual(w.coverScale - NEAR_PX);
-      expect(w.shown.timesTheRoomsFit, fam).toBeLessThanOrEqual(1 + NEAR_PX);
+      expect(w.mountPx[2], fam).toBeGreaterThan(0);
+      expect(w.mountPx[3], fam).toBeGreaterThan(0);
+      expect(within(w.mountPx, w.roomPx, NEAR_PX), fam).toBe(true);
+      expect(w.piece, fam).not.toBeNull();
+      expect(w.piece!.scale, fam).toBeLessThanOrEqual(w.mostDrawnUp + NEAR_PX);
+      expect(w.piece!.scale, fam).toBeGreaterThanOrEqual(w.coverScale - NEAR_PX);
     }
-    expect(second.fitsAllFour).toBe(true);
+    expect(land.fitsAllFour).toBe(true);
   });
 
   it('the sheet is the file the record names, under the proofs\' most bytes, and its words say it is not approved and what a fresh eye would fault', () => {
