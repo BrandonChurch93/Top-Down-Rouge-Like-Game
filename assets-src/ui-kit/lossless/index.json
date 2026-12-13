@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 13902848,
-  "bytes": 10007560,
+  "from_bytes": 13991339,
+  "bytes": 10060570,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -182,13 +182,13 @@
     "kit/button.seat.png": {
       "ships": "kit/button.seat.webp",
       "file": "lossless/kit/button.seat.webp",
-      "from_sha256": "5c94d3e4fa06e9afa8177aeeca5f0e39ad5a1e7a37baa08c9f61cdfb69f17dc3",
-      "from_bytes": 94999,
-      "sha256": "54b7740b3fbd7c293068584c53d51d756841a41964db4eae570d2a1ffa3de2b6",
-      "bytes": 57122,
+      "from_sha256": "5c88b728c9a8f0a8774d8effa62db23ec9afb650862222ef6d906c40505c22c0",
+      "from_bytes": 183490,
+      "sha256": "f07576c3d8a0dfd712c0678cbd5722b3724da2562fc6e4b803b919cea6936953",
+      "bytes": 110132,
       "size": [
-        241,
-        236
+        337,
+        330
       ]
     },
     "kit/button.second2.png": {
