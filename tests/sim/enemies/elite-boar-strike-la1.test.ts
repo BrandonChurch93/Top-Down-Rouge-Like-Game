@@ -27,6 +27,14 @@
  *
  * WHAT IS HELD, each ride:
  * 1. an elite of the name came, by the level's own slot;
+ * 8. THE KNIGHT WHO STANDS MEETS A CUT: on each of his rides the level's first elite of the name lays at least
+ *    one cut. Without it clauses 2 to 7, which run over the cuts found, would hold nothing of an elite who laid
+ *    no cut or whose hazard carried another attack's name (the floor's ninth reader, Dec 12, 2026). It is asked
+ *    before them, so that a ride with none reads as that. NOT ASKED OF THE KNIGHT WHO STEERS: his ride stays as
+ *    it is. The pair begins only with the knight in the Hook's range before the elite (l.92, "Hook's
+ *    front-facing range at most 0.85 L"), and a knight who steers need not be met there: his count of cuts is
+ *    printed, whatever it is, and with none his ride holds clause 1 and, by clause 5, that no hit of the card's
+ *    name fell on him. Why his ride on the bed's first seed meets none is not read here;
  * 2. EVERY CUT IS THE CARD'S CONE: a sector from a point with no inner edge, of the card's reach and of half
  *    the card's angle, laid no farther from his centre than his own radius;
  * 3. EVERY CUT IS STATIONARY: its shape on every tick it stands is the shape it was laid with;
@@ -202,6 +210,8 @@ describe(`O2916: the elite ${NAME}'s strike on the first Ride's level, the real 
       expect(came, 'an elite of the name came').toBeGreaterThan(0);
       expect(card, 'his card').not.toBeNull();
       const c = card!;
+      // 8. the knight who stands meets a cut (asked before the clauses that run over the cuts).
+      if (who === 'stands') expect(cuts.length, 'the cuts the level\'s first elite of the name laid on a knight who stands').toBeGreaterThan(0);
       const tell = Math.round(c.tellS * data.stepHz);
       const strike = Math.round(c.strikeS * data.stepHz);
       const whole = cuts.filter((x) => x.stood === x.endAt - x.liveAt);
