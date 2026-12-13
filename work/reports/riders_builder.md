@@ -3,6 +3,115 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CE, Dec 12, 2026: the riders' own campaign of lands 2 and 3, ridden on 35c1fbed03aa02d103a072154c17961d0c152420 (data bfd6a73f, the mend of row O3326; 8 rides an attempt), IN agent/riders-haunch = 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa (5:48 PM MT)
+
+The lead's rb41 (2:23 PM: "Your campaign of land 2 stands") and rb42 (4:09 PM: "land 3 rides and pauses at a jobs end if the landing builder asks"). No code moved for it: the two records and their two rows of bots/README.md are all that sha adds over 35c1fbed03aa02d103a072154c17961d0c152420. The landing builder did not ask for a pause.
+
+### 1. What was ridden, and on what (MEASURED unless marked)
+
+- The tree: 35c1fbed03aa02d103a072154c17961d0c152420 in /tmp/t85/cut (the one commit of RIDERS-CD over the join 47e0590e; it holds main 02dfdff035c829feb1a1b9021385ca3a125d15e6, the eighth, read 10:08 AM MT), data set bfd6a73f2a82a5a624b765465db4d13acfcf172e4d946427bf8ec866d407f4d6. Land 1 of the same chain was ridden on 5403845b10b1a04e760aa3bb43589e58f073572e with the clause of RIDER_NOTE uncommitted beside it (RIDERS-CD (5)). `git diff-tree -r --no-renames --name-status 5403845b 35c1fbed -- bots src/sim src/data` (5:25 PM) names six paths, all under bots/ and none under src/sim/ or src/data/: bots/README.md, the three tables of bots/out/, the record of land 1, and bots/policy.ts (the clause, no code); that no other path a ride loads differs is STATED from RIDERS-CD (0), not measured here.
+- Land 2: `nice node bots/campaign.mjs --land 2 --seeds 8 --jobs 4 --keep 2026-12-12 --after bots/records/campaign-la1-bfd6a73f-2026-12-12.json --out out/work/bots/campaign/own-la2.md`, alone, 1:35:27 to 3:33:51 PM MT, exit 0, 7,092.6 s, 36 attempts; free disk 1,846 MB before, 1,845 lowest and after. Record bots/records/campaign-la2-bfd6a73f-2026-12-12.json (316,135 B, md5 53ae7037fc03fd3e33d47a287752ce94); table md5 f37a962b83cac83d8124a97ce9211a26.
+- Land 3: the same command with `--land 3 --after bots/records/campaign-la2-bfd6a73f-2026-12-12.json --out out/work/bots/campaign/own-la3.md`, alone, 3:37:35 to 5:21:10 PM MT, exit 0, 6,210.9 s, 33 attempts; free disk 1,845 MB at each of 104 minute reads. Record bots/records/campaign-la3-bfd6a73f-2026-12-12.json (288,592 B, md5 76792835e7a5e59d167a87dfec92e528); table md5 8a58f761ecbaf28a6879494ece3e8978.
+- Each was named to the prober before it began, niced, with a watcher on the disk beside it (a kill under 1,700 MB; none came), a line to him each half hour, and every shell that began a ride set GIT_NO_LAZY_FETCH=1 (pr179: `grep -n -e "-u GIT_NO_LAZY_FETCH"` over my 76 ride scripts finds no line; /tmp/t90/make.sh l.4 sets the flag; both live processes of land 3 carried it in /proc/PID/environ, read at 4:34 PM).
+- 8 rides an attempt (the PICK of RIDERS-BO): an interval of 8 rides is wide, and every share below stands with its 95% interval.
+- The harm these rows count is that of a test rider who is blind to a wind-up with no mark (the lead's ruling of Dec 6, 2026, 3:56 PM MT); each table says so in its head. No lever is pulled or proposed here. RIDES_WITH is empty; no stored ride, no table of bots/out/ and no MANIFEST moved.
+
+ONE THING SET RIGHT: RIDERS-CD (5) below and my mails of today say land 3 was "never yet ridden to its end". That is true only of the data sets d04f2961 and bfd6a73f. Land 3 was ridden to its end on Dec 10 on data 13368c2d (commit a986615222edcf8fcfb56b3456fa4199605fcbef, main 57b00891; bots/records/campaign-la3-13368c2d-2026-12-10.json; RIDERS-BT). It is the older ride the tables below are read against.
+
+### 2. The three lands of the chain (the bands are game-plan/BALANCE.md l.45 to l.48; the model is research/round8/model/balance_model_corrected_output.txt l.11 to l.13)
+
+| Land | Tree | Began | Ended | Exit | Wall time, s | Ranks on arrival (the model) | Levels 5 to 9, first attempts together | Word | Gold banked after level 10 | The model, corrected copy | Riders against the model | Attempts |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 5403845b | 8:36:15 AM | 10:27:28 AM | 0 | 6,670.5 | 0 (0) | 67.5% (27 of 40 rides, 95% 52.0 to 79.9) | met | 13,882.1 | 15,584 | 89.1% | 31 |
+| 2 | 35c1fbed | 1:35:27 PM | 3:33:51 PM | 0 | 7,092.6 | 13 (14) | 50% (20 of 40 rides, 95% 35.2 to 64.8) | at the edge | 31,908.2 | 34,412 | 92.7% | 36 |
+| 3 | 35c1fbed | 3:37:35 PM | 5:21:10 PM | 0 | 6,210.9 | 19 (20) | 40% (16 of 40 rides, 95% 26.3 to 55.4) | at the edge | 54,832.2 | 59,155 | 92.7% | 33 |
+
+Land 2 (the table's head: build 35c1fbed0, "The tree holds main 02dfdff035c829feb1a1b9021385ca3a125d15e6", data bfd6a73f):
+
+| Level | Gold banked on arrival | Ranks on arrival | Revive | First attempt: clears | The model's first attempt, corrected copy | The plan's line, expected rider | Word | Attempts ridden | Share still stuck |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA2.1 | 13882.1 | 13 | no | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 100% | 90% or more (l.45) | at the edge | 2 | 0% |
+| LA2.2 | 15388.7 | 14 | no | 100% (8 of 8 rides, 95% 67.6 to 100) | 100% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA2.3 | 16897.9 | 14 | no | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 98% | 80 to 100% (l.46) | at the edge | 4 | 0.9% |
+| LA2.4 | 18474.6 | 14 | no | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 98%; the plan's file: 100% | 80 to 100% (l.46) | met | 2 | 0% |
+| LA2.5 | 20180.7 | 15 | no | 50% (4 of 8 rides, 95% 21.5 to 78.5) | 98% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 3 | 1.6% |
+| LA2.6 | 21924.2 | 16 | no | 37.5% (3 of 8 rides, 95% 13.7 to 69.4) | 88% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 5 | 1.1% |
+| LA2.7 | 23938.0 | 16 | no | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 95% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 2 | 0% |
+| LA2.8 | 25493.6 | 17 | no | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 82% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 6 | 1.9% |
+| LA2.9 | 27320.7 | 17 | no | 25% (2 of 8 rides, 95% 7.1 to 59.1) | 78% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 6 | 1.6% |
+| LA2.10 | 29342.9 | 18 | no | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 48% | 25 to 50%, with the Revive owned from land 4 (LR47); lands 4 to 8 are tuned for its owner (LR87) (l.48) | at the edge | 5 | 0.9% |
+
+Gold banked after LA2.10: 31908.2.
+
+Clear rate, levels 5 to 9 (game-plan/BALANCE.md l.47), the levels ridden of them (LA2.5, LA2.6, LA2.7, LA2.8, LA2.9), first attempts together: 50% (20 of 40 rides, 95% 35.2 to 64.8); the plan: 55 to 85% for the land mean of levels 5 to 9 (LR88); single levels are reported beside it, and level 9 of lands 6 to 8 is a play-test item: at the edge.
+
+These rows count harm of the rider's own steering in the fight of a Marksman: LA2.1 at 10:00 (Briar Huntmistress), LA2.4 at 10:00 (Briar Huntmistress), LA2.6 at 10:00 (Briar Huntmistress), LA2.8 at 3:30 (Briar Huntmistress).
+
+Land 3 (the table's head: build 35c1fbed0, "The tree holds main 02dfdff035c829feb1a1b9021385ca3a125d15e6", data bfd6a73f):
+
+| Level | Gold banked on arrival | Ranks on arrival | Revive | First attempt: clears | The model's first attempt, corrected copy | The plan's line, expected rider | Word | Attempts ridden | Share still stuck |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA3.1 | 31908.2 | 19 | no | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 98%; the plan's file: 100% | 90% or more (l.45) | at the edge | 2 | 0% |
+| LA3.2 | 33878.8 | 20 | no | 100% (8 of 8 rides, 95% 67.6 to 100) | 98% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA3.3 | 35812.8 | 20 | no | 50% (4 of 8 rides, 95% 21.5 to 78.5) | 100% | 80 to 100% (l.46) | not met | 5 | 1.0% |
+| LA3.4 | 37961.8 | 20 | no | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 98%; the plan's file: 95% | 80 to 100% (l.46) | met | 2 | 0% |
+| LA3.5 | 40103.5 | 21 | no | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 90% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 2 | 0% |
+| LA3.6 | 42413.9 | 21 | no | 37.5% (3 of 8 rides, 95% 13.7 to 69.4) | 92% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 4 | 2.0% |
+| LA3.7 | 44864.2 | 22 | no | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 90% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 3 | 0% |
+| LA3.8 | 46814.0 | 23 | no | 12.5% (1 of 8 rides, 95% 2.2 to 47.1) | 68% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 6 | 1.5% |
+| LA3.9 | 49253.7 | 23 | no | 12.5% (1 of 8 rides, 95% 2.2 to 47.1) | 72% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 7 | 1.4% |
+| LA3.10 | 51841.4 | 24 | no | 100% (8 of 8 rides, 95% 67.6 to 100) | 32% | 25 to 50%, with the Revive owned from land 4 (LR47); lands 4 to 8 are tuned for its owner (LR87) (l.48) | not met | 1 | 0% |
+
+Gold banked after LA3.10: 54832.2.
+
+Clear rate, levels 5 to 9 (game-plan/BALANCE.md l.47), the levels ridden of them (LA3.5, LA3.6, LA3.7, LA3.8, LA3.9), first attempts together: 40% (16 of 40 rides, 95% 26.3 to 55.4); the plan: 55 to 85% for the land mean of levels 5 to 9 (LR88); single levels are reported beside it, and level 9 of lands 6 to 8 is a play-test item: at the edge.
+
+These rows count harm of the rider's own steering in the fight of a Marksman: LA3.3 at 3:30 (Fen Hydra-Spawn), LA3.6 at 3:30 (Fen Hydra-Spawn), LA3.8 at 7:00 (Fen Hydra-Spawn), LA3.9 at 10:00 (Fen Hydra-Spawn).
+
+### 3. What turned, read against the two older rides (MEASURED from the records and tables; the cause of every turn is UNKNOWN)
+
+The older rides: (a) Dec 10, data 13368c2d, commit a9866152, main 57b00891 (RIDERS-BT; the tracked records of lands 1 to 3); (b) Dec 11, data d04f2961, build 57ac3ff09, main 567ee9a4 (RIDERS-BZ; working tables of lands 1 and 2 at /tmp/t83, land 3 killed there). Between each of them and today the data, the rules and the rider all moved, so no turn below is the mend's by this measure.
+
+| | Dec 10 (a) | Dec 11 (b) | Today |
+| --- | --- | --- | --- |
+| Land 1, levels 5 to 9, first attempts | 18 of 40 (45%) | 22 of 40 (55.0%) | 27 of 40 (67.5%) |
+| Land 2, levels 5 to 9, first attempts | 23 of 40 (57.5%) | 24 of 40 (60%) | 20 of 40 (50%) |
+| Land 3, levels 5 to 9, first attempts | 22 of 40 (55.0%) | not ridden to its end | 16 of 40 (40%) |
+| Lands 1 to 3, levels 5 to 9 together | 63 of 120 | | 63 of 120 |
+| Lands 1 to 3, all ten levels, first attempts together | 159 of 240 | | 161 of 240 |
+| Gold banked after LA1.10 (the model 15,584) | 14,858.3 (95.3%) | 14,327.3 | 13,882.1 (89.1%) |
+| Gold banked after LA2.10 (the model 34,412) | 33,130.9 (96.3%) | 32,234.0 | 31,908.2 (92.7%) |
+| Gold banked after LA3.10 (the model 59,155) | 56,610.7 (95.7%) | | 54,832.2 (92.7%) |
+| Gold a land adds: land 1, 2, 3 | 14,858.3; 18,272.6; 23,479.8 | | 13,882.1; 18,026.1; 22,924.0 |
+| Attempts ridden: land 1, 2, 3 | 38; 41; 41 | 32; 33; | 31; 36; 33 |
+
+In one line: over the three lands the first attempts of levels 5 to 9 clear exactly as often as on Dec 10 (63 of 120 both times), but the clears have moved from the later lands to the first (land 1 up 9, land 2 down 3, land 3 down 6), and the riders bank less gold by the end of every land (89 to 93% of the model's corrected row where they banked 95 to 96%).
+
+The turns that surprise me, said and not smoothed:
+
+- LA3.10 is cleared by 8 of 8 on the first attempt (95% 67.6 to 100) where the plan's line is 25 to 50% and the model's 32%: "not met", on the side of too easy. It was 7 of 8 on Dec 10, so this is no turn; it is the lords' level of land 3 being cleared too often for the second time on another data set (RIDERS-BX read one such ride step by step). The lower end of today's interval is over the top of the plan's band.
+- LA3.8 and LA3.9 are each cleared by 1 of 8 on the first attempt (95% 2.2 to 47.1), where the model has 68% and 72%; on Dec 10 they were 3 of 8 and 2 of 8. The top of each interval is under the model's rate. Yet LA3.9 took 7 attempts where it took 12 (the cap) on Dec 10, and the land took 33 attempts where it took 41: the first attempts are worse and the later ones better. I did not expect both at once and I have no measure that says why.
+- LA3.3 reads "not met" (4 of 8 against 80 to 100%; 5 of 8, "at the edge", on Dec 10): it is one of the four levels of the land where the table counts harm of the rider's own steering in a Marksman's fight (LA3.3, LA3.6, LA3.8, LA3.9, each the Fen Hydra-Spawn). Those four are also the four lowest first attempts of the land (4, 3, 1 and 1 of 8). In land 2 it is not so: its four such levels (LA2.1, LA2.4, LA2.6, LA2.8, the Briar Huntmistress) clear 6, 7, 3 and 5 of 8, and LA2.9 (2 of 8) and LA2.5 (4 of 8) are lower than three of them. That the steering is the cause is NOT measured; the finding RIDERS-AT and the lead's ruling of Dec 6, 5:29 PM stand as they were.
+- Land 2 against (b): LA2.1 6 of 8 where it was 8 of 8 (the word turns from "met" to "at the edge" of 90% or more; it was 6 of 8 on Dec 10 too); levels 5 to 9 fall from "met" (24 of 40) to "at the edge" (20 of 40), the intervals overlapping (35.2 to 64.8 against 44.6 to 73.7). By level, (b) to today: LA2.1 8 to 6; LA2.2 7 to 8; LA2.3 5 to 5; LA2.4 8 to 7; LA2.5 6 to 4; LA2.6 5 to 3; LA2.7 6 to 6; LA2.8 3 to 5; LA2.9 4 to 2; LA2.10 5 to 5 of 8.
+- He comes to LA2.1 with 13 ranks and to LA3.1 with 19 where the model comes with 14 and 20: one rank behind at each land's door, as on Dec 10 for land 3 (19) and one worse for land 2 (14 then).
+- The gold: fewer attempts are ridden in every land (31, 36, 33 against 38, 41, 41), and an attempt adds its share times the mean gold its rides banked, so fewer attempts is less gold; whether that is all of the gap is not measured.
+
+What 8 rides can show: the land means of levels 5 to 9 overlap between Dec 10 and today in all three lands (land 1: 30.7 to 60.2 against 52.0 to 79.9; land 2: 42.2 to 71.5 against 35.2 to 64.8; land 3: 39.8 to 69.3 against 26.3 to 55.4), so no land's turn is shown by these rides. What stands clear of its interval is named above: LA3.10 against the plan's band, LA3.8 and LA3.9 against the model's rate. No row here is a fault a player would meet in the first ten minutes.
+
+### 4. The rides before the hand-in, and what was not run
+
+| What | When (MT) | Result |
+| --- | --- | --- |
+| `nice node_modules/.bin/vitest run --fsModuleCache=false tests/bots` in /tmp/t85/cut on 35c1fbed with the two rows of bots/README.md laid and the two records beside it, alone, named to the prober first | 5:27:23 to 5:32:35 PM | exit 1: 43 files passed, 1 failed (44); 500 tests passed, 1 failed (501); 307.75 s; free disk 1,845 MB before and after, 1,811 lowest |
+
+RED ON THE HEAD, the one, named in the hand-in: tests/bots/courtier-ride.test.ts l.139 ("is the ride this tree's rider rides: his inputs to the end of her fight are the file's": expected [ ...(2104) ] to deeply equal [ ...(2104) ], the diff opening at input no. 3,484), the stored kind, as on 35c1fbed at 1:01 PM (RIDERS-CD (0)). By the lead's rb38 (1) and rb42 the stored ride is made anew at the landing by its maker; nothing is mended here.
+
+A FAULT OF MY HAND: at 5:33 PM I read the log of that ride whole into my own window (it holds the red's diff, 328,744 B); nothing was written or removed by it; said to the prober in the end line.
+
+NOT RUN: the whole npm test; tsc (no .ts moved); the gate's check of the tables; tools/picks.mjs; any folder not named above; lands 4 to 8 of the chain (not ordered).
+
+PICKS OF THIS RECORD: (a) the two records get a row each in the files' table of bots/README.md, as the records of Dec 10 have, and not a line in "The tables of Dec 12, 2026" (they were made on the tree they are committed over; easiest to undo: two lines); (b) the older ride read against is named with its data and commit in every line, since no older ride is of this data set.
+
 ## RIDERS-CD, Dec 12, 2026: the makes for the ninth (lead rb35 (3), rb38, rb39, rb40), IN agent/riders-haunch = 35c1fbed03aa02d103a072154c17961d0c152420 (1:24 PM MT)
 
 ### (0) What became of the makes: the join, the control, the one commit (all MEASURED unless marked)
