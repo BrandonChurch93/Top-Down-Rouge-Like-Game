@@ -1,0 +1,603 @@
+{
+ "sheet": "Dusk Knight - Working - Land 2 Blackwood Weald, the rim of trees and roots, twenty-second sheet",
+ "row": "O1735",
+ "tree": "c40387a5992b32df0f84dab082819241cf06de07",
+ "model": "gpt_image_2_6_sunburst",
+ "takes_made_for_this_sheet": 0,
+ "take_16": {
+  "file": "assets-src/walls-la2/original/rim_run_low_t1.png",
+  "px": [
+   2172,
+   724
+  ],
+  "bytes": 2592146,
+  "sha256": "36bbe41e5d8794d4a41f1353565245080524e6d3457301c9bc3ca2a12c9dc1f1",
+  "cut_into_the_repo": false,
+  "cut_in_scratch": true,
+  "pieces_laid": [
+   "a",
+   "b"
+  ]
+ },
+ "the_approved_pictures_cut": {
+  "file": "assets-src/walls-la2/prompts/take16_input_approved_lower_right.png",
+  "box": [
+   1040,
+   560,
+   1672,
+   941
+  ],
+  "of": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+  "sha256_of_the_approved_picture": "a84c83508470f3e9d6775f62667960441ad0a83cafc66b066eb0fd4737dc3950"
+ },
+ "the_view": {
+  "field_zoom_start": 0.75,
+  "camera_wall_overscan_L": 1.5,
+  "shape": "Walled Courtyard",
+  "at": "the lower left corner",
+  "window": [
+   "wide",
+   "Computer 16:9"
+  ],
+  "from": "tests/world/floors/rim-shown.test.ts"
+ },
+ "made": {
+  "the_run_as_cut": {
+   "depth_px": 65,
+   "depth_L": 0.6597,
+   "into_the_dark_over_this_share_of_its_depth": 0.4
+  },
+  "the_camera_shows_past_the_line_L": 1.5,
+  "the_camera_shows_past_the_line_px_of_the_take": 147.8,
+  "the_band_of_flat_dark_today_px_of_the_take": 82.8,
+  "the_band_of_flat_dark_today_L": 0.8403,
+  "the_deep_run": {
+   "depth_px": 152,
+   "depth_L": 1.5426,
+   "pieces": [
+    "a",
+    "b"
+   ],
+   "their_common_length_px": 4336,
+   "their_common_length_L": 44.005
+  },
+  "the_feet_depth_px": 89,
+  "the_foxglove_clumps": {
+   "found_columns_of_the_two_pieces": [
+    [
+     152,
+     245
+    ],
+    [
+     1129,
+     1184
+    ],
+    [
+     1862,
+     1955
+    ],
+    [
+     2926,
+     3057
+    ],
+    [
+     4053,
+     4125
+    ]
+   ],
+   "least_px_along_the_wall_between_one_of_the_runs_and_one_of_a_row_behind": [
+    67
+   ],
+   "found_columns_in_the_band_alone": [
+    [
+     1862,
+     1949
+    ],
+    [
+     2946,
+     2974
+    ],
+    [
+     4054,
+     4125
+    ]
+   ],
+   "least_px_along_the_wall_between_one_of_a_band_laid_under_and_one": [
+    {
+     "from_the_runs_own": 143,
+     "from_a_row_behind": 110,
+     "from_another_band_laid_under": null
+    }
+   ],
+   "asserted_at_least": 50,
+   "the_measure": [
+    15,
+    22,
+    6,
+    40,
+    15,
+    50
+   ]
+  },
+  "the_rows_laid_behind": [
+   {
+    "the_top_of_its_foot_lies_behind_the_line_px": 3,
+    "its_line_lies_behind_the_runs_px": 92,
+    "L": 0.9337,
+    "moved_along_the_wall_px": 1995,
+    "L_along": 20.242,
+    "rows_of_its_foot_cut_at_the_line": 0
+   }
+  ],
+  "the_band_alone_laid_under": [
+   {
+    "its_line_lies_behind_the_runs_px": 58,
+    "L": 0.5886,
+    "moved_along_the_wall_px": 2862,
+    "L_along": 29.043
+   }
+  ],
+  "share_of_the_deep_runs_px_that_are_a_solid_px_of_the_takes": 0.99995,
+  "the_knee": {
+   "the_lightest_channel_of_this_share_of_100_of_the_runs_solid_px": 75,
+   "is": 72.0,
+   "kept_of_what_is_over": 0.3,
+   "share_of_the_runs_solid_px_taken_down": 0.247
+  },
+  "the_darkening": {
+   "most": 0.78,
+   "begins_behind_the_line_px": 34,
+   "nearer_or_further_by_px": 22,
+   "rows_nearest_the_line_with_none_at_any_column": 20,
+   "at_the_windows_foot_least_median_most": [
+    0.726,
+    0.777,
+    0.78
+   ]
+  },
+  "the_lesser_cure": {
+   "the_edge_moves_by_px": 14,
+   "the_run_is_no_deeper": true
+  },
+  "into_the_rims_one_dark": [
+   12,
+   19,
+   26
+  ],
+  "no_px_before_the_line_is_touched": true,
+  "a_plant_and_its_like_along_the_wall": {
+   "the_stills_window_is_wide_L": 18.0,
+   "a_row_behind_from_the_runs_own_L": [
+    20.242
+   ],
+   "asserted_for_a_row_behind": "further apart than the window is wide",
+   "a_band_laid_under_from_the_runs_own_L": [
+    14.962
+   ],
+   "a_band_laid_under_from_a_row_behind_L": [
+    [
+     8.801
+    ]
+   ],
+   "for_a_band_laid_under": "written, not held"
+  },
+  "the_lower_run_on_the_stills": {
+   "pieces": [
+    "take 16 a",
+    "take 16 b"
+   ],
+   "in_this_order_again_and_again": [
+    0,
+    1
+   ],
+   "take_16_the_run": {
+    "depth_px": 65,
+    "depth_L": 0.6597,
+    "length_px": 2168,
+    "length_L": 22.0025
+   },
+   "the_feet_depth_px": {
+    "a": 73,
+    "b": 89
+   },
+   "a_join_lies_inside_the_knight_L": 4.0
+  },
+  "the_left_wall": {
+   "take_17_lapped": {
+    "file": "assets-src/walls-la2/original/rim_side_upright_t3.png",
+    "px": [
+     724,
+     2172
+    ],
+    "bytes": 2652413,
+    "sha256": "8388b83008e84dcbd9a897a9f0e5481b75c4f6f453f2fa02da6a10dcdcf63c78",
+    "the_run": {
+     "depth_px": 184,
+     "depth_L": 1.8674,
+     "length_px": 2120,
+     "length_L": 21.5153
+    },
+    "pieces": [
+     "17a",
+     "17b"
+    ],
+    "the_lightness": {
+     "the_left_sides_runs_as_cut": 34.25,
+     "take_11s_runs_as_cut": 34.24,
+     "one_figure_on_every_px": 0.9738,
+     "figures_tried_and_the_lightness_each_gave": [
+      [
+       1.0,
+       35.01
+      ],
+      [
+       0.9783,
+       34.38
+      ],
+      [
+       0.9738,
+       34.24
+      ]
+     ]
+    },
+    "cut_in_scratch": true,
+    "cut_into_the_repo": false
+   }
+  },
+  "the_flat_dark_READ_ON_THE_STILLS": {
+   "today": {
+    "rows_behind_the_lower_line": 160,
+    "columns_read": 1760,
+    "share_of_px_that_are_flat_dark": 0.606,
+    "rows_that_are_flat_dark_from_end_to_end": 92,
+    "flat_dark_px_standing_at_the_windows_foot_5_50_95_of_100_columns": [
+     93,
+     95,
+     99
+    ],
+    "longest_stretch_over_which_that_edge_is_straight_px": 1756
+   },
+   "edge": {
+    "rows_behind_the_lower_line": 160,
+    "columns_read": 1760,
+    "share_of_px_that_are_flat_dark": 0.6002,
+    "rows_that_are_flat_dark_from_end_to_end": 89,
+    "flat_dark_px_standing_at_the_windows_foot_5_50_95_of_100_columns": [
+     89,
+     94,
+     104
+    ],
+    "longest_stretch_over_which_that_edge_is_straight_px": 298
+   },
+   "rows": {
+    "rows_behind_the_lower_line": 160,
+    "columns_read": 1760,
+    "share_of_px_that_are_flat_dark": 0.0342,
+    "rows_that_are_flat_dark_from_end_to_end": 0,
+    "flat_dark_px_standing_at_the_windows_foot_5_50_95_of_100_columns": [
+     0,
+     0,
+     3
+    ],
+    "longest_stretch_over_which_that_edge_is_straight_px": null
+   }
+  },
+  "a_px_is_flat_dark_within_this_of_the_rims_one_dark_a_channel": 1,
+  "the_lower_line_is_true_row": 920,
+  "the_left_line_is_column": 160
+ },
+ "read": {
+  "today": {
+   "window": [
+    1920,
+    1080
+   ],
+   "at": "the lower left corner",
+   "px_to_one_L": 106.667,
+   "the_tests_row": {
+    "shape": "Walled Courtyard",
+    "window": "Computer 16:9",
+    "start": 0.75,
+    "at": "the lower left corner",
+    "ground": 0.7809,
+    "clear": 0.7623,
+    "strip": 1.215,
+    "w": 18,
+    "h": 10.125,
+    "up": 0,
+    "down": 1.5,
+    "left": 1.5,
+    "right": 0
+   },
+   "read_on_the_still_turned_over": "top for bottom",
+   "the_sides_line_column_asked": 160,
+   "the_sides_line_column_read": 160,
+   "the_first_column_that_shows_ground_with_the_runs_laid": 165,
+   "the_lower_lines_row_asked": 160,
+   "the_lower_lines_row_read": 160,
+   "the_first_row_that_shows_ground_with_the_runs_laid": 160,
+   "the_lower_line_is_true_row": 920,
+   "the_sides_line_is_true_column": 160,
+   "the_side_runs_outer_column_asked": -39,
+   "the_first_column_that_differs_from_the_dark_alone": 0,
+   "the_side_foots_reach_read_L": 0.356,
+   "the_side_foot_is_shut_this_far_inside_its_line_L": 0.047,
+   "the_lower_foots_reach_read_L": 0.872,
+   "the_lower_foot_is_shut_this_far_inside_the_lower_line_L": 0.0,
+   "held_to_SHUT_L": false,
+   "the_grounds_share_of_the_window_read_on_the_still": 0.7809,
+   "the_grounds_share_by_the_test": 0.7809,
+   "share_of_px_that_differ_from_the_still_without_the_rim": 0.271,
+   "the_knight_at_true_px": [
+    198.4,
+    881.6
+   ],
+   "the_lower_run_lies": [
+    "seam",
+    4.0
+   ],
+   "a_join_of_the_side_lies_past_the_knight_L": 7.0
+  },
+  "edge": {
+   "window": [
+    1920,
+    1080
+   ],
+   "at": "the lower left corner",
+   "px_to_one_L": 106.667,
+   "the_tests_row": {
+    "shape": "Walled Courtyard",
+    "window": "Computer 16:9",
+    "start": 0.75,
+    "at": "the lower left corner",
+    "ground": 0.7809,
+    "clear": 0.7623,
+    "strip": 1.215,
+    "w": 18,
+    "h": 10.125,
+    "up": 0,
+    "down": 1.5,
+    "left": 1.5,
+    "right": 0
+   },
+   "read_on_the_still_turned_over": "top for bottom",
+   "the_sides_line_column_asked": 160,
+   "the_sides_line_column_read": 160,
+   "the_first_column_that_shows_ground_with_the_runs_laid": 165,
+   "the_lower_lines_row_asked": 160,
+   "the_lower_lines_row_read": 160,
+   "the_first_row_that_shows_ground_with_the_runs_laid": 160,
+   "the_lower_line_is_true_row": 920,
+   "the_sides_line_is_true_column": 160,
+   "the_side_runs_outer_column_asked": -39,
+   "the_first_column_that_differs_from_the_dark_alone": 0,
+   "the_side_foots_reach_read_L": 0.356,
+   "the_side_foot_is_shut_this_far_inside_its_line_L": 0.047,
+   "the_lower_foots_reach_read_L": 0.872,
+   "the_lower_foot_is_shut_this_far_inside_the_lower_line_L": 0.0,
+   "held_to_SHUT_L": false,
+   "the_grounds_share_of_the_window_read_on_the_still": 0.7809,
+   "the_grounds_share_by_the_test": 0.7809,
+   "share_of_px_that_differ_from_the_still_without_the_rim": 0.271,
+   "the_knight_at_true_px": [
+    198.4,
+    881.6
+   ],
+   "the_lower_run_lies": [
+    "seam",
+    4.0
+   ],
+   "a_join_of_the_side_lies_past_the_knight_L": 7.0
+  },
+  "rows": {
+   "window": [
+    1920,
+    1080
+   ],
+   "at": "the lower left corner",
+   "px_to_one_L": 106.667,
+   "the_tests_row": {
+    "shape": "Walled Courtyard",
+    "window": "Computer 16:9",
+    "start": 0.75,
+    "at": "the lower left corner",
+    "ground": 0.7809,
+    "clear": 0.7623,
+    "strip": 1.215,
+    "w": 18,
+    "h": 10.125,
+    "up": 0,
+    "down": 1.5,
+    "left": 1.5,
+    "right": 0
+   },
+   "read_on_the_still_turned_over": "top for bottom",
+   "the_sides_line_column_asked": 160,
+   "the_sides_line_column_read": 160,
+   "the_first_column_that_shows_ground_with_the_runs_laid": 165,
+   "the_lower_lines_row_asked": 160,
+   "the_lower_lines_row_read": 160,
+   "the_first_row_that_shows_ground_with_the_runs_laid": 160,
+   "the_lower_line_is_true_row": 920,
+   "the_sides_line_is_true_column": 160,
+   "the_side_runs_outer_column_asked": -39,
+   "the_first_column_that_differs_from_the_dark_alone": 0,
+   "the_side_foots_reach_read_L": 0.356,
+   "the_side_foot_is_shut_this_far_inside_its_line_L": 0.047,
+   "the_lower_foots_reach_read_L": 0.872,
+   "the_lower_foot_is_shut_this_far_inside_the_lower_line_L": 0.0,
+   "held_to_SHUT_L": false,
+   "the_grounds_share_of_the_window_read_on_the_still": 0.7809,
+   "the_grounds_share_by_the_test": 0.7809,
+   "share_of_px_that_differ_from_the_still_without_the_rim": 0.271,
+   "the_knight_at_true_px": [
+    198.4,
+    881.6
+   ],
+   "the_lower_run_lies": [
+    "seam",
+    4.0
+   ],
+   "a_join_of_the_side_lies_past_the_knight_L": 7.0
+  }
+ },
+ "the_whole_length": {
+  "read": [
+   {
+    "the_runs_length_begins_at_L": 0.0,
+    "the_lower_foots_reach_read_L": 0.806,
+    "the_lower_foot_is_shut_this_far_inside_the_lower_line_L": 0.0,
+    "the_flat_dark": {
+     "rows_behind_the_lower_line": 160,
+     "columns_read": 1760,
+     "share_of_px_that_are_flat_dark": 0.0343,
+     "rows_that_are_flat_dark_from_end_to_end": 0,
+     "flat_dark_px_standing_at_the_windows_foot_5_50_95_of_100_columns": [
+      0,
+      0,
+      3
+     ],
+     "longest_stretch_over_which_that_edge_is_straight_px": null
+    }
+   },
+   {
+    "the_runs_length_begins_at_L": 12.188,
+    "the_lower_foots_reach_read_L": 0.9,
+    "the_lower_foot_is_shut_this_far_inside_the_lower_line_L": 0.0,
+    "the_flat_dark": {
+     "rows_behind_the_lower_line": 160,
+     "columns_read": 1760,
+     "share_of_px_that_are_flat_dark": 0.0331,
+     "rows_that_are_flat_dark_from_end_to_end": 0,
+     "flat_dark_px_standing_at_the_windows_foot_5_50_95_of_100_columns": [
+      0,
+      0,
+      2
+     ],
+     "longest_stretch_over_which_that_edge_is_straight_px": null
+    }
+   },
+   {
+    "the_runs_length_begins_at_L": 24.375,
+    "the_lower_foots_reach_read_L": 0.9,
+    "the_lower_foot_is_shut_this_far_inside_the_lower_line_L": 0.0,
+    "the_flat_dark": {
+     "rows_behind_the_lower_line": 160,
+     "columns_read": 1760,
+     "share_of_px_that_are_flat_dark": 0.0286,
+     "rows_that_are_flat_dark_from_end_to_end": 0,
+     "flat_dark_px_standing_at_the_windows_foot_5_50_95_of_100_columns": [
+      0,
+      0,
+      2
+     ],
+     "longest_stretch_over_which_that_edge_is_straight_px": null
+    }
+   },
+   {
+    "the_runs_length_begins_at_L": 36.562,
+    "the_lower_foots_reach_read_L": 0.9,
+    "the_lower_foot_is_shut_this_far_inside_the_lower_line_L": 0.0,
+    "the_flat_dark": {
+     "rows_behind_the_lower_line": 160,
+     "columns_read": 1760,
+     "share_of_px_that_are_flat_dark": 0.0329,
+     "rows_that_are_flat_dark_from_end_to_end": 0,
+     "flat_dark_px_standing_at_the_windows_foot_5_50_95_of_100_columns": [
+      0,
+      0,
+      3
+     ],
+     "longest_stretch_over_which_that_edge_is_straight_px": null
+    }
+   }
+  ],
+  "way": "rows",
+  "a_still_shows_L": 12.188,
+  "the_runs_pieces_once_each_L": 44.005,
+  "pieces_in_order": [
+   "16a",
+   "16b"
+  ]
+ },
+ "picks": {
+  "DEEP_ROOM": 4,
+  "ROWS": [
+   [
+    3,
+    0.46
+   ]
+  ],
+  "UNDER": [
+   [
+    58,
+    0.66
+   ]
+  ],
+  "FOXGLOVE": [
+   15,
+   22,
+   6,
+   40,
+   15,
+   50
+  ],
+  "KNEE": [
+   75,
+   0.3
+  ],
+  "DARKEN": [
+   0.78,
+   34,
+   22
+  ],
+  "LAID": [
+   "a",
+   "b"
+  ],
+  "RUN_ORDER": [
+   0,
+   1
+  ],
+  "LEFT_WALL": 17,
+  "EDGE_WAVE": 14,
+  "LENGTH_WAY": "rows",
+  "WAVE_CYCLES": [
+   3,
+   7,
+   13,
+   23
+  ],
+  "FLAT_NEAR": 1,
+  "VIEW_UP_L": 2.0,
+  "CLOSE_UP_L": 0.9,
+  "CLOSE_FROM_L": 4.0,
+  "CLOSE_L": 2.9,
+  "LOW_BOX": [
+   1040,
+   560,
+   1672,
+   941
+  ]
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - Land 2 Blackwood Weald, the rim of trees and roots, twenty-second sheet, the lower run's level dark band and its cure by script, beside the approved picture's lower edge - 1374x5341.jpg",
+   "bytes": 2575817,
+   "quality": 92,
+   "size": [
+    1374,
+    5341
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - Land 2 Blackwood Weald, the rim of trees and roots, twenty-second sheet, second page, the lower run laid behind itself down its whole length, stills 1 to 4 - 1374x4160.jpg",
+   "bytes": 2099483,
+   "quality": 92,
+   "size": [
+    1374,
+    4160
+   ]
+  }
+ ]
+}
