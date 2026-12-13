@@ -40,6 +40,25 @@
 // whose picture is a row of the approved list and whose tile asks a picture of its own says it is cut by its row in
 // another piece, and a record of this folder holds it; and of the script: it stops on a picture of one look that
 // does not hold one figure, and it lays the Round pictures whole on the sheet a row of `aRow` at most.
+// THE THIRD LOT (added red first, Dec 13, 2026): THE DYES OF ROUND 4, sixteen Round pictures of one figure each for
+// thirteen looks, cut in THREE PARTS of the one tab, a words file and a sheet a part: `dyes-colours-sheet.json`
+// (CO11-1 to CO11-6), `dyes-finishes-sheet.json` (CO12-1 to CO12-4) and `dyes-prize-sheet.json` (CO13-1 to CO13-6).
+// A look of one part is named by the other two as not cut since its Round picture is none of their words, and the
+// clause of the second lot now reads the group whole: no look is left uncut by EVERY words file of its group.
+// THE PRIZE DYES name TWO Round pictures each (`CO13-1 crimson cloak; CO13-2 matching cloak`). The lead's kp130 (2)
+// of Dec 13, 2026, 5:51 AM MT, on game-plan/GAME-PLAN-catalogue.md l.58 ("The three prize dyes each have two
+// reference tiles, not two items. Show both in preview; wear the crimson-cloak look by default."): "the crimson
+// cloak is the looks picture in the tile and the room, and the matching cloak is cut beside it under its own name
+// and bound nowhere", and on the sheet they stand "as three pairs, crimson beside matching, in the room at true
+// size". HELD BESIDE THE ABOVE: a Round picture of such a look is named once by the catalogue and its file names its
+// own figure; the look is cut from its first picture; each other picture is cut beside it, named by the look and by
+// what the catalogue says it shows, says of itself that it holds no row and is a working look, is the file the
+// record names byte for byte, is asked by no room of any window and named by no register nor pack, and is laid in
+// the room over the plinth as the game lays a picture whole; the sheet's words name the pairs, the word they are cut
+// by and whose the choice is; and of the script: it stops on such a look when one of its pictures is no key of the
+// words, and it lays each cut beside its look in the room right after that look.
+// NOT HELD of the pairs: that the sheet shows them side by side (the script's letters are held, no pixel of the
+// sheet is read), and which cloak is which in a file (the catalogue's words are taken as they stand).
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -57,8 +76,16 @@ const APPROVED = 'references/approved/APPROVED.tsv';
 const CATALOGUE = 'src/data/catalogue.json';
 const KIT = 'public/assets/ui/kit';
 const PACK = 'public/assets/pictures';
-/** The words files of this piece, one a tab: each a plain name of the script's folder. */
-const TABS = ['banners-sheet.json', 'horse-cloth-sheet.json', 'armours-sheet.json'];
+/** The words files of this piece, one a tab or one a part of a tab (the dyes of Round 4 are three parts): each a plain
+ * name of the script's folder.
+ * PICK (the painter's, rule 24; no number of the game): the thirteen dyes of Round 4 are THREE words files and so three
+ * sheets (CO11, CO12, CO13), not one. It rests on kit/PROGRESS.md l.1168 (233 (a): no new proof over 3 MB); the lead's
+ * kp130 (2) of Dec 13, 2026, 5:51 AM MT says "the sheet of the third lot" and is silent on how many. One sheet of the
+ * thirteen was reckoned over that weight from the sheet of the nine armours (2,921,309 B at its least quality but one),
+ * NOT MEASURED. The undo: one words file of the sixteen keys and one name for the three in this list. */
+const TABS = ['banners-sheet.json', 'horse-cloth-sheet.json', 'armours-sheet.json', 'dyes-colours-sheet.json', 'dyes-finishes-sheet.json', 'dyes-prize-sheet.json'];
+/** The words file whose looks name several Round pictures each: the prize dyes. */
+const PRIZE = 'dyes-prize-sheet.json';
 const has = (rel: string): boolean => existsSync(join(ROOT, rel));
 const read = (rel: string): Buffer => readFileSync(join(ROOT, rel));
 const json = <T>(rel: string): T => JSON.parse(read(rel).toString('utf8')) as T;
@@ -114,6 +141,15 @@ const NO_ROW = 'no row of the approved list';
 const WORKING = 'WORKING look';
 /** The lead's word the cuts stand by. */
 const RULING = 'kp128 (1)';
+/** The lead's word for a look that names several Round pictures: worn in its first, the others cut beside it. */
+const PAIRS_RULING = 'kp130 (2)';
+/** What parts the catalogue's `Picture` of such a look, and a part: its picture and number whole, a blank, what it shows. */
+const PARTS = '; ';
+const PART = /^([A-Z]+\d+-\d+) (.+)$/;
+/** How many pictures of such a look are worn: its first. */
+const WORN = 1;
+/** What stands between the words of a file's name. */
+const HYPHEN = '-';
 /** What stands before the first mark of a split: one piece. */
 const FIRST_PIECE = 1;
 /** How many lines of the approved list are its head. */
@@ -142,11 +178,17 @@ interface Source { key: string; approvedRow: string | null; standing: string; fi
 interface Cut { id: string; name: string; sheet: string; figure: number; approvedRow: string | null; standing: string; boxPx: Box; px: Pair; seenPx: number; layoutPicture: string | null; file: string; bytes: number; sha256: string }
 interface NotCut { id: string; name: string; picture: string; row: string | null; why: string; layoutPicture: string | null }
 interface Laid { previewPx: Box; previewScale: number; previewShareOfRoom: number; seenSidePx: number; tilePx: Box; tileScale: number; tileSeenSidePx: number }
-interface Window { layout: string; windowPx: Pair; pxPerPt: number; previewRoomPx: Box; tileRoomPx: Pair; seenSideSpread: number; tileSeenSideSpread: number; laid: Record<string, Laid> }
+/** A cut beside its look: another Round picture of that look, of no tile. */
+interface Beside { id: string; of: string; shows: string; sheet: string; figure: number; approvedRow: string | null; standing: string; boxPx: Box; px: Pair; seenPx: number; layoutPicture: string | null; file: string; bytes: number; sha256: string }
+interface Window {
+  layout: string; windowPx: Pair; pxPerPt: number; previewRoomPx: Box; tileRoomPx: Pair; seenSideSpread: number; tileSeenSideSpread: number; laid: Record<string, Laid>;
+  besideLaid?: Record<string, { previewPx: Box; previewScale: number }>;
+}
 interface Record_ {
   row: string; status: string; takes: number; bound: string; pack: string; words: string; group: string;
   sources: Source[]; order: string[]; cuts: Record<string, Cut>; notCut: NotCut[]; windows: Record<string, Window>;
   sheet: { file: string; bytes: number; sha256: string } | null;
+  beside?: Record<string, Beside>;
 }
 interface Words {
   record: string; cuts: string; group: string; layout: string; kind: string; what: string; standing: string;
@@ -183,6 +225,35 @@ const wanted = (tab: string): { id: string; sheet: string; figure: number }[] =>
     return sheets.includes(m[1] as string) ? [{ id, sheet: m[1] as string, figure: Number(m[2]) }] : [];
   });
 };
+/** The looks of a tab's group whose `Picture` names several Round pictures, a part each (`<picture>-<n> <what it
+ * shows>`), where a part is a key of the tab's words: the look is worn in its first, each other is cut beside it. */
+const several = (tab: string): { id: string; parts: { key: string; shows: string }[] }[] => {
+  const group = groupOf(tab);
+  const sheets = keys(tab);
+  return group.order.flatMap((id) => {
+    const parts = (group.items[id]?.Picture?.raw ?? '').split(PARTS).map((p) => PART.exec(p));
+    if (parts.length <= WORN || parts.includes(null)) return [];
+    const list = parts.map((p) => ({ key: p?.[1] as string, shows: p?.[2] as string }));
+    return list.some((p) => sheets.includes(p.key)) ? [{ id, parts: list }] : [];
+  });
+};
+/** Every Round picture the looks of a tab's group name, by its picture and number whole, and what its file's name
+ * holds: the `Picture` whole where the look names one picture, the picture's own figure where it names several. */
+const named = (tab: string): { key: string; inFile: string }[] => {
+  const group = groupOf(tab);
+  const pairs = several(tab);
+  return group.order.flatMap((id) => {
+    const pair = pairs.find((p) => p.id === id);
+    if (pair !== undefined) return pair.parts.map((p) => ({ key: p.key, inFile: p.key }));
+    const raw = group.items[id]?.Picture?.raw ?? '';
+    const m = FIGURE.exec(raw);
+    return m === null ? [] : [{ key: m[0] as string, inFile: raw }];
+  });
+};
+/** The cuts a tab's record must hold beside its looks: each picture after the first of a look of several, named by
+ * the look's id and what the catalogue says it shows. */
+const besides = (tab: string): { id: string; of: string; sheet: string; shows: string }[] =>
+  several(tab).flatMap((p) => p.parts.slice(WORN).map((part) => ({ id: `${p.id}${HYPHEN}${part.shows.split(' ').join(HYPHEN)}`, of: p.id, sheet: part.key, shows: part.shows })));
 /** The two rooms of a look's picture in a window's layout, in the window's pixels. */
 const rooms = (w: Window): { preview: Box; tile: Pair } => {
   const els = flat(json<Layout>(w.layout).elements);
@@ -264,15 +335,15 @@ describe.each(TABS)('the Outfitter\'s looks of Round pictures with no row of the
     expect(new Set(r.sources.map((s) => s.key)).size).toBe(r.sources.length);
   });
 
-  it('a Round picture whose key names a picture and its number whole is one look: it holds one figure, is the picture of one row of the catalogue, and its file names that row\'s Picture whole', () => {
+  it('a Round picture whose key names a picture and its number whole is one look, or one picture of a look that names several: it holds one figure, the catalogue names it once, and its file names that row\'s Picture whole or, of a look of several, its own figure', () => {
     const r = record(tab);
-    const group = groupOf(tab);
+    const pictures = named(tab);
     expect(r.sources.length).toBeGreaterThan(0);
     for (const s of r.sources.filter((x) => ONE_LOOK.test(x.key))) {
       expect(s.figures, s.key).toBe(ONLY);
-      const raws = group.order.map((id) => group.items[id]?.Picture?.raw ?? '').filter((raw) => FIGURE.exec(raw)?.[0] === s.key);
-      expect(raws.length, s.key).toBe(ONLY);
-      expect(s.file, s.key).toContain(` ${raws[0]} - `);
+      const mine = pictures.filter((p) => p.key === s.key);
+      expect(mine.length, s.key).toBe(ONLY);
+      expect(s.file, s.key).toContain(` ${mine[0]?.inFile} - `);
     }
   });
 
@@ -374,10 +445,13 @@ describe.each(TABS)('the Outfitter\'s looks of Round pictures with no row of the
 
   // THE SECOND LOT WHOLE (the nine armours of Round 4): a tab is not done while a look of its group waits on a Round
   // picture its words do not hold. Red on the tree that cut three of the nine; green when the words hold all nine.
-  it('no look of the tab is left not cut because its Round picture is none of the words\': every Round picture the catalogue names for the tab is cut here or by its row of the approved list', () => {
+  // THE THIRD LOT (the dyes of Round 4, three words files of one group): the clause reads the group whole. A look this
+  // words file leaves since its Round picture is none of its own must be a cut of another words file of the group.
+  it('no look of the group is left not cut because its Round picture is none of the words\': every Round picture the catalogue names for the group is cut by this words file, by another of its group, or by its row of the approved list', () => {
     const r = record(tab);
     expect(r.order.length).toBeGreaterThan(0);
-    expect(r.notCut.filter((n) => n.why === NOT_OF).map((n) => n.id)).toEqual([]);
+    const others = TABS.filter((t) => t !== tab && words(t).group === words(tab).group).flatMap((t) => record(t).order);
+    expect(r.notCut.filter((n) => n.why === NOT_OF && !others.includes(n.id)).map((n) => n.id)).toEqual([]);
   });
 
   it('a cut names the picture its tile asks of the layout in every window: the name a binder would lay it under', () => {
@@ -517,6 +591,104 @@ describe.each(TABS)('the Outfitter\'s looks of Round pictures with no row of the
   });
 });
 
+describe(`the looks that name several Round pictures, worn in the first, each other cut beside it (the prize dyes, ${PAIRS_RULING}): ${PRIZE}`, () => {
+  it('each such look names keys of the words alone and is cut from its first picture', () => {
+    const r = record(PRIZE);
+    const pairs = several(PRIZE);
+    expect(pairs.length).toBeGreaterThan(0);
+    for (const p of pairs) {
+      expect(p.parts.filter((part) => !keys(PRIZE).includes(part.key)), p.id).toEqual([]);
+      expect([r.cuts[p.id]?.sheet, r.cuts[p.id]?.figure], p.id).toEqual([p.parts[0]?.key, ONLY]);
+    }
+  });
+
+  it('each other picture of such a look is cut beside it, named by the look and by what the catalogue says it shows', () => {
+    const r = record(PRIZE);
+    const want = besides(PRIZE);
+    expect(want.length).toBeGreaterThan(0);
+    expect(Object.keys(r.beside ?? {}).sort()).toEqual(want.map((w) => w.id).sort());
+    for (const w of want) {
+      const b = r.beside?.[w.id];
+      expect([b?.id, b?.of, b?.sheet, b?.figure, b?.shows], w.id).toEqual([w.id, w.of, w.sheet, ONLY, w.shows]);
+    }
+  });
+
+  it('a cut beside its look says of itself that it holds no row of the approved list and is a working look', () => {
+    const beside = Object.values(record(PRIZE).beside ?? {});
+    expect(beside.length).toBeGreaterThan(0);
+    for (const b of beside) {
+      expect(b.approvedRow, b.id).toBeNull();
+      expect(b.standing, b.id).toContain(NO_ROW);
+      expect(b.standing, b.id).toContain(WORKING);
+    }
+  });
+
+  it('a cut beside its look is the file the record names, byte for byte, a PNG of the size of its box, in the folder of the cuts', () => {
+    const beside = Object.values(record(PRIZE).beside ?? {});
+    const folder = words(PRIZE).cuts;
+    expect(beside.length).toBeGreaterThan(0);
+    for (const b of beside) {
+      const rel = `${AT}/${b.file}`;
+      expect(has(rel), rel).toBe(true);
+      expect(b.file).toBe(`${folder}/${b.id}.png`);
+      expect([statSync(join(ROOT, rel)).size, sha(rel)]).toEqual([b.bytes, b.sha256]);
+      const png = read(rel);
+      expect([png.readUInt32BE(PNG_WIDTH_AT), png.readUInt32BE(PNG_HEIGHT_AT)]).toEqual(b.px);
+      expect(b.px).toEqual([b.boxPx[2], b.boxPx[3]]);
+    }
+  });
+
+  it('a cut beside its look holds seen pixels, and no more than its box holds', () => {
+    const beside = Object.values(record(PRIZE).beside ?? {});
+    expect(beside.length).toBeGreaterThan(0);
+    for (const b of beside) {
+      expect(b.seenPx).toBeGreaterThan(0);
+      expect(b.seenPx).toBeLessThanOrEqual(b.px[0] * b.px[1]);
+    }
+  });
+
+  it('a cut beside its look is asked by no room of any window, and neither the kit\'s register nor the menus\' pack names it: it is bound nowhere', () => {
+    const r = record(PRIZE);
+    const beside = Object.values(r.beside ?? {});
+    const parts = Object.keys(json<{ parts: Record<string, unknown> }>(`${KIT}/register.json`).parts);
+    const sheets = json<{ sheets: { name: string; file: string }[] }>(`${PACK}/pack.json`).sheets;
+    expect(beside.length).toBeGreaterThan(0);
+    expect(Object.keys(r.windows).length).toBeGreaterThan(0);
+    for (const b of beside) {
+      expect(b.layoutPicture, b.id).toBeNull();
+      for (const w of Object.values(r.windows)) {
+        expect(flat(json<Layout>(w.layout).elements).filter((el) => (el.picture ?? '').includes(b.id)), b.id).toEqual([]);
+      }
+      expect(parts.filter((p) => p.endsWith(`.${b.id}`))).toEqual([]);
+      expect(sheets.filter((s) => s.name.endsWith(`.${b.id}`) || s.file.includes(b.id))).toEqual([]);
+    }
+  });
+
+  it('in each window a cut beside its look is laid in the room over the plinth as the game lays a picture whole', () => {
+    const r = record(PRIZE);
+    const beside = Object.values(r.beside ?? {});
+    expect(beside.length).toBeGreaterThan(0);
+    expect(Object.keys(r.windows).length).toBeGreaterThan(0);
+    for (const w of Object.values(r.windows)) {
+      expect(Object.keys(w.besideLaid ?? {}).sort()).toEqual(beside.map((b) => b.id).sort());
+      for (const b of beside) {
+        const l = w.besideLaid?.[b.id] as { previewPx: Box; previewScale: number };
+        near(l.previewPx, box(rule.wholeOf(rect(w.previewRoomPx), { width: b.px[0], height: b.px[1] }).drawn));
+        expect(l.previewScale).toBeCloseTo(l.previewPx[2] / b.px[0], DIGITS);
+      }
+    }
+  });
+
+  it('the sheet\'s words name the pairs: by whose word they are cut, what each picture of a pair shows, and that the choice is Brandon\'s', () => {
+    const w = words(PRIZE);
+    const shown = [...new Set(several(PRIZE).flatMap((p) => p.parts.map((part) => part.shows)))];
+    expect(shown.length).toBeGreaterThan(WORN);
+    expect(w.says).toContain(PAIRS_RULING);
+    expect(w.says).toContain('Brandon');
+    for (const s of shown) expect(w.says).toContain(s);
+  });
+});
+
 describe('the script of the looks with no row of the approved list (O1723)', () => {
   it('the script carries its two picks, each with the plan\'s silence and its undo', () => {
     const script = read(SCRIPT).toString('utf8');
@@ -546,6 +718,17 @@ describe('the script of the looks with no row of the approved list (O1723)', () 
     const script = read(SCRIPT).toString('utf8');
     expect(script).toMatch(/for k in range\(0, len\(whole\), per\)/);
     expect(script).not.toMatch(/for im in whole:\n/);
+  });
+
+  it('the script stops on a look of several Round pictures when one of them is no key of the words, and says by whose word it cuts the others beside the look', () => {
+    const script = read(SCRIPT).toString('utf8');
+    expect(script).toMatch(/if h\[1\] not in keys:\n\s+stop\(/);
+    expect(script.split('\n').join(' ')).toContain(PAIRS_RULING);
+  });
+
+  it('the script lays each cut beside its look in the room right after that look, so a row of the sheet shows them side by side', () => {
+    const script = read(SCRIPT).toString('utf8');
+    expect(script).toMatch(/for i in items for j in \[i\] \+ \[b for b in beside if beside\[b\]\['of'\] == i\]/);
   });
 
   it('the script calls no remover, and no write line of it holds the letters of the tree\'s root, of public nor of src/ (their letters are held, not where they write)', () => {
