@@ -73,18 +73,24 @@ export interface EliteMoment {
    * or attack"; src/sim/enemies/index.ts, `standStill`): he stands as a regular does (`alive`, below). Absent: free.
    */
   readonly held?: boolean | undefined;
+  /**
+   * The tick the hold ends, where he is held (the item's `heldUntil`: src/contracts/world.ts, "the tick the hold
+   * ends", said with `heldSince` by every item of a held body). His rim reads it (`elitePoseAt`). Absent: no end said.
+   */
+  readonly heldUntil?: number | undefined;
 }
 
 export function eliteMomentOf(item: WorldItem): EliteMoment {
   const more = item as WorldItem & { state?: unknown; until?: unknown; card?: unknown };
+  // as a regular's (src/world/bodies/regular.ts, frozenOf): the bit of a stun, and never of a dead body
+  const held = item.deadAt === undefined && (item.flags & FLAG.stunned) !== 0;
   return {
     id: item.id,
     state: typeof more.state === 'string' ? more.state : undefined,
     until: typeof more.until === 'number' ? more.until : undefined,
     card: typeof more.card === 'string' || typeof more.card === 'number' ? more.card : undefined,
     since: item.since, hitAt: item.hitAt, speed: item.speed, way: wayOf(item), deadAt: item.deadAt,
-    // as a regular's (src/world/bodies/regular.ts, frozenOf): the bit of a stun, and never of a dead body
-    held: item.deadAt === undefined && (item.flags & FLAG.stunned) !== 0,
+    held, heldUntil: held ? item.heldUntil : undefined,
   };
 }
 
@@ -239,8 +245,18 @@ export function eliteDeathFadeFrom(clips: Pick<EliteClips, 'death'>): number {
 
 /** The pose of an elite at the moment `now` (ticks of the rules, with the share between two ticks). */
 export function elitePoseAt(clips: EliteClips, at: EliteMoment, now: number): ElitePose {
-  // (a held elite's rim is whole: he stands ready in his idle's key, whatever of his arrival was left)
-  if (at.deadAt === undefined) return { ...alive(clips, at, now), rim: at.held === true ? 1 : rimIn(clips, at, now), rimDark: 0 };
+  // A HELD ELITE'S RIM. PICK (LR80, game-plan/BALANCE-build.md l.94: "its body and all its clocks stop ... At the
+  // thaw the body, clocks and marks resume from the same point"; the plan names no rim of a held body): held, his
+  // rim stands as it will be at the thaw (`heldUntil`, the item's own word of the hold's end), so through the hold
+  // it is one thing and at the thaw it neither falls nor jumps. Until Dec 13, 2026 it was whole whatever of his
+  // arrival was left, and a hold that ended inside the arrival showed it whole, then gone, then rising (MEASURED,
+  // tests/world/bodies/big/arrival-held-scene.test.ts). So l.94 is met under the hold and at the thaw and NOT on
+  // the hold's first tick: there the rim steps from what it was to what it is at the thaw, because the item's
+  // `since` stands through a hold and the arrival's clock runs on under it (the scene's and the contract's, not
+  // this painter's). Where no end of the hold is said (a word laid by hand) the rim is whole, as before. To undo:
+  // `1` where he is held. Once the item's `since` stands the clock in a hold: `rimIn` at the whole tick in its place.
+  const rim = at.held !== true ? rimIn(clips, at, now) : at.heldUntil !== undefined ? rimIn(clips, at, at.heldUntil) : 1;
+  if (at.deadAt === undefined) return { ...alive(clips, at, now), rim, rimDark: 0 };
   const c = clips.death, t = clamp(now - at.deadAt, 0, c.ticks), key = keyAt(c, t), last = c.starts[c.starts.length - 1]!;
   // PICK (the column Elite, Death: "impact, crest/shape breaks stance, weight goes down, slow rim goes dark"):
   // through the last key the rim goes dark, and the body lies and goes with it, as a regular's last key does

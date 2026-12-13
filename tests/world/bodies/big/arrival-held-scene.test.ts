@@ -6,7 +6,7 @@
 // plays his arrival (game-plan/ENEMIES-elites.md l.18), so a weapon can freeze him there. MEASURED on a probe of
 // Dec 13, 2026 (the Ironclad Captain and a veteran Houndmaster on this loop): a hold shorter than what is left
 // of the arrival, laid on its first tick, showed him with his rim WHOLE while held (src/world/bodies/big/elite.ts,
-// elitePoseAt: "a held elite's rim is whole"), then, thawed inside the arrival, with NO rim, then with the rim
+// elitePoseAt, until this row's cure: "a held elite's rim is whole"), then, thawed, with NO rim, then with the rim
 // rising again: whole, gone, rising. The weapons' whole Freeze did not show it (thawed he is in the arrival's
 // last key or walks); a mutation's Freeze is that length times the mutation's own share
 // (src/sim/weapons/mutation.ts, controlOf), so a weapon can lay the short one.

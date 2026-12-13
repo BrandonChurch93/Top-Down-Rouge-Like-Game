@@ -49,7 +49,7 @@
 //      state of the act his card adds too, and (1) to (5) are held of that ride.
 // WHAT IT DOES NOT HOLD: the Freeze's length (the weapons': it is read from the body); a Freeze laid by a
 // weapon's own hit, its Chill before it, its immunity after it and the events told of it; a Freeze in his
-// arrival; the thaw's item and its look; the ice's look, its size on a pack's frames and the telling of a
+// arrival (./arrival-held-scene.test.ts); the thaw's item and its look; the ice's look, its size on a pack's frames and the telling of a
 // long hold's end (the bodies' painter's); how wide and how high his box is against his key's frame (the box
 // is read from the ride and held to be one, his and on his feet; with no box told the ice lies round his
 // place and not on his feet: a control of this test); his bar and his marks; the ride after the frozen

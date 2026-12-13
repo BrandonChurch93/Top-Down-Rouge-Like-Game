@@ -38,8 +38,8 @@
 //      state of the act his card adds too, and (1) to (5) are held of that ride.
 // With (5), what ./held-loop.test.ts holds of the hand-laid word (the pose stands through the hold; thawed he
 // goes on from where he stood) is held of the scene's own item.
-// WHAT IT DOES NOT HOLD: a hold laid in his arrival (the item's `since` stands while he is held: elite.ts, "he
-// stands ready in his idle's key, whatever of his arrival was left"); the ice of a Freeze (the scene lists it
+// WHAT IT DOES NOT HOLD: a hold laid in his arrival (./arrival-held-scene.test.ts: the item's `since` stands
+// while he is held, and his rim stands as it is at the thaw); the ice of a Freeze (the scene lists it
 // by the rules' word Enemy.shown, which the weapons write; the hold here is written on `stunUntil` alone) and
 // the weapons' own laying of a Freeze; his bar, his marks and his place in the list; a size or a colour of
 // what the line lays (the book is one box); the sheets' pack; a look on a built page.
