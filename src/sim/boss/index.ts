@@ -2678,6 +2678,13 @@ function carried(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean
 }
 
 /**
+ * The Giant Gloam Hound's first key of the step to its copy's place (LA7, B611: game-plan/sound/cues.tsv,
+ * "land rule Fae Glamour: the first key of the 0.22 s step to the copy's place"; ENEMIES-behaviours.md l.596,
+ * P1). Said in `stepBegan`.
+ */
+const STEP_KEY = 'B611';
+
+/**
  * The tick a rule began a step ('step', LAND_RULE_STARTS: "the boss does nothing more with the body on this
  * tick"): the body stands (its speed is read at the tick's end from the way it went, which is none), its
  * clocks stand, and it is turned to the copy (ENEMIES-behaviours.md l.596,
@@ -2686,10 +2693,15 @@ function carried(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean
  * PICK (the 'step' answer names no place to turn to): the copy is the mark the enemies laid for this body,
  * a hazard of owner 'enemies' whose ownerId is the body's and that is not spent; the first of them in the
  * list, and no turn where there is none. To undo: drop the turn; the body turns with its first stride.
+ * THE STEP'S FIRST KEY IS SAID HERE (`STEP_KEY`; l.596, P1, the key of this tick): once a step, for the
+ * body the data pairs the cue with and for no other (beats.ts, sayMoment). The enemies say the copy's step
+ * for their own cue on the same tick (`enemyBeat` 'copyStep', src/sim/enemies/glamour.ts); this is the
+ * giant's own row beside it. To undo: the name and its line.
  */
-function stepBegan(state: State, fight: BossFight, boss: Enemy): void {
+function stepBegan(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const own = bossOwn(fight);
   holdClocks(fight);
+  sayMoment(ctx, boss, STEP_KEY);
   const copy = state.hazards.find((h) => h.owner === 'enemies' && h.ownerId === boss.id && h.phase !== 'spent' && h.shape.kind === 'circle');
   if (copy === undefined || copy.shape.kind !== 'circle') return;
   const dx = copy.shape.x - boss.pos.x;
@@ -4346,7 +4358,7 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
       // the giant walks on as ever.
       const word = ruleStart(state, ctx, fight, boss, move);
       if (word === 'step') {
-        stepBegan(state, fight, boss);
+        stepBegan(state, ctx, fight, boss);
         break;
       }
       if (word === 'wait' || !tries(state, ctx, fight, boss, move)) {

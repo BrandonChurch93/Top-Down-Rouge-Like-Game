@@ -138,7 +138,8 @@ describe(`the cue ${CUE}: the first key of the step a land's rule begins for a g
     expect(d.steps).toEqual([f.state.clock.tick]);
     expect(own(f).phase).toBe('approach');
     const b = bossBody(f);
-    expect(said(f)).toEqual([{ type: 'bossBeat', id: b.id, body: BODY, moment: MOMENT }]);
+    // The fixture's events carry the tick they were sent on (helpers.ts).
+    expect(said(f)).toEqual([{ type: 'bossBeat', id: b.id, body: BODY, moment: MOMENT, tick: f.state.clock.tick }]);
     // The carry: the body is the rule's; the key was said at its first tick and at no other.
     d.start = 'none';
     d.carry = CARRIED;
@@ -165,7 +166,7 @@ describe(`the cue ${CUE}: the first key of the step a land's rule begins for a g
     expect(said(f)).toHaveLength(1);
     tick(f);
     expect(d.steps).toEqual([first, f.state.clock.tick]);
-    expect(said(f)).toHaveLength(d.steps.length);
+    expect(said(f).map((e) => e.tick)).toEqual(d.steps);
     expect(f.ctx.events.filter((e) => e.type === 'bossBeat' && e.moment === MOMENT && e.id === bossBody(f).id)).toHaveLength(d.steps.length);
   });
 
