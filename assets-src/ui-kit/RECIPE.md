@@ -2,6 +2,22 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 195, A TOOL OF THE KIT READS HEAD WHERE NO COMMIT IS NAMED; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (the keeper's line under row O2899 of work/OWED.md, for the kit's folders; written Dec 13, 2026, MT)
+
+THE FAULT. The kit's tools typed the remote's name for main as the commit they read: `--take` of `pipeline/art/ui_kit.mjs` where no `--rev` was given, `bands/make.py`, `wells/make.py` and `proof_defeat_art.py` by the same default, `title/standin.py`, `proof_title.py` and `proof_pause.py` by a typed commit, the trailer line of `join/JOIN.md`, and a note each in `pieces/seat_measure.py` and `proof_looks.py`. A seat that fetches main by its full sha (the disk order) never moves that name: such a tool read an OLD main and said nothing. The lead ruled the trailer line so on Dec 10, 2026 (his tb194 (4), as `tools/lib/trailers.mjs` l.1 to l.3 quotes it).
+
+THE CURE. Where no commit is named, each of the seven reads `HEAD`, the commit the seat stands on; `--rev <commit>` still names another where the tool takes the word. `join/JOIN.md` names the tools' builder's word, `node tools/pre-push.mjs --trailers`, in the place of the log typed by hand (it asks main of the remote by its one ref: a call a seat names first where its rules say so). The two notes name the command with `HEAD`.
+
+PICK (pr247 (1), pr250), marked PICK at `take` of `pipeline/art/ui_kit.mjs` with its undo: no line of the plan or of an addendum says which commit a tool of the kit reads. HEAD, because a take on a seat's own tree was typed `--take --rev HEAD` already (the lines of this recipe that hold that command), because a join by `join/JOIN.md` wants the tree it stands on, and because nothing then reads a name the seat does not move. Not picked: no default at all (every line of `join/JOIN.md` and of this recipe that types `--take` alone would stop). TO UNDO: the one word in each of the seven and in `STANDS` of `tests/world/kit/ui_kit.rev.test.ts`.
+
+THE LINES OF THIS RECIPE BELOW THAT TYPE THE OLD NAME STAY AS THEY WERE TYPED: they say what was read then. The test leaves this file out by name, and holds it to hold such a line (so the leaving out is taken off when none is left).
+
+THE TEST, `tests/world/kit/ui_kit.rev.test.ts`, three clauses: no text file of `pipeline/art/ui_kit.*`, `assets-src/ui-kit/` and `tests/world/kit/` types the name (this file left out); each of the seven names HEAD at every place its text names the commit read; `join/JOIN.md` names the step before a push with the word `tools/pre-push.mjs` gives it, and no log of the trailers typed by hand.
+
+NOT MOVED: `kit.json`, `original/`, every picture, the pack, the register. MEASURED: `node pipeline/art/ui_kit.mjs --take --check` with no `--rev` left the tree as it stood (the record of this rev in `work/reports/kit_builder.md`).
+
+NOT THE KIT'S AND NOT TURNED: `src/packs/carry.mjs` l.8 and l.24 hold the same default.
+
 ## KIT 194, THE SOFT DARK PLATE OF THE HEADING OF LEVEL UP: ONE WORKING PICTURE MADE BY CODE ALONE, NOT APPROVED, BOUND IN NO ROW AND CUT INTO NO PACK (the keeper's row O3522; the lead's kt114, kt115 and sm108 F4 (c) of Dec 12, 2026; made Dec 13, 2026)
 
 THE ORDER. The plan, `kit/addenda/037-level-up-is-a-moment.md` l.60: "LEVEL UP in gold, centred at the top, over a soft dark plate, with slow rays and sparks behind it." The lead's sm108, F4 (c): "THE PLATE: inside the room, and where it falls to nothing at least 2 pt clear of the health bar and of the gold plate; centred on the letters that is at most 276 wide (arithmetic on the boxes of the mapper, not measured by me). It is of the kit builder. THE RAYS AND SPARKS are light and no plate". His kt115: "the headings soft dark plate of sm108 F4 (c) ... on the keepers row O3522". His kp120 (2): "nothing is cut into a pack before my word on the sheets". His sa145 (3): a piece is "drawn to the boxes the layout names and swapped in by name, moving no box".

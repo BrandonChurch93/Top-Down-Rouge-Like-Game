@@ -7,6 +7,46 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 195, A TOOL OF THE KIT READS HEAD WHERE NO COMMIT IS NAMED; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (the keeper's line under row O2899 of work/OWED.md, for the kit's folders; written Dec 13, 2026, 3:55 AM MT, clock read)
+
+ONE HEAD, local name `agent/world-kit-tenth`, over `eedc9daaa10696adc54c689f94dd711d231cc708` (KIT 194, what origin holds as `agent/world-kit-head-plate`, read back 3:35:49 AM MT; over main `48c727d8190b75617725200e34f229c76987478a`):
+- `92581fb979f5640a70247f4a3aca81c3596dcb7c`, THE FAILING TEST ALONE: `tests/world/kit/ui_kit.rev.test.ts`, 111 lines new. RED ON ITS OWN TREE, 3:43:06 to 3:43:09 AM: 3 failed of 3, exit 1: l.84 (18 lines of 10 files type the name), l.97 (`take` of `pipeline/art/ui_kit.mjs`), l.108 (the line of the step is not in `join/JOIN.md`).
+- `e6a9515f4a1f45a8c5092fcda3c75f4856ae53df`, THE CURE: ten files, 37 lines in and 19 out, the test not turned.
+- this record with `assets-src/ui-kit/RECIPE.md` (KIT 195, 16 lines).
+
+THE FAULT AND THE CURE: `assets-src/ui-kit/RECIPE.md`, KIT 195. In one line: where no commit is named, `--take` of `pipeline/art/ui_kit.mjs`, `bands/make.py`, `wells/make.py`, `proof_defeat_art.py`, `title/standin.py`, `proof_title.py` and `proof_pause.py` read HEAD and no longer the remote's name for main; `join/JOIN.md` l.51 names `node tools/pre-push.mjs --trailers` (the lead's tb194 (4), `tools/lib/trailers.mjs` l.1 to l.3) in the place of the log typed by hand; a note each in `pieces/seat_measure.py` and `proof_looks.py`.
+
+PICK (pr247 (1), pr250; floor reader 2 found no written line against it, 3:42:11 AM): WHERE NO COMMIT IS NAMED A TOOL OF THE KIT READS HEAD. Marked PICK at `take` of `pipeline/art/ui_kit.mjs` with its undo (the one word in each of the seven and in `STANDS` of the test). Not picked: no default at all. It touches no file of another seat.
+
+A FAULT OF MINE, said: the message of the red commit `92581fb9…` says "18 lines in 9 files type the name". MEASURED on the red's output (`/tmp/k12/red_rev.out`, the list under l.84): 18 lines in TEN files, the ten the cure turns. The message stands as committed (no amend); this line is its mend.
+
+MEASURED, Dec 13, 2026, on `92581fb9…` with the ten laid, before the cure's commit, each alone, niced, nothing beside it, chrome 0 before, `--fsModuleCache=false` for a test file, the bin by its path, each exit 0:
+- `tests/world/kit/ui_kit.rev.test.ts`, 3:45:29 AM, 3 passed (3); `ui_kit.bands.test.ts`, 3:45:36, 9 passed (9); `ui_kit.wells.test.ts`, 3:45:51, 15 passed (15); `ui_kit.test.ts`, 3:46:08 to 3:46:39, 28 passed | 1 expected fail (29), lowest free 6,388 MB;
+- `node_modules/.bin/tsc --noEmit`, 3:46:45 to 3:47:04, 0 lines; `node tools/skips.mjs --check`, 3:47:08, PASS;
+- `python3 -B assets-src/ui-kit/bands/make.py --check`, 3:47:16, "whole"; `python3 -B assets-src/ui-kit/wells/make.py --check`, 3:47:21, "whole"; neither wrote a file (status the same ten lines after);
+- `node pipeline/art/ui_kit.mjs --take --check` with NO `--rev`, 3:47:34 to 3:47:44: "took 290 rows ... and 202 files", "282 parts on 285 pictures, 7 by code, 0 lacking, 290 files, 31755116 bytes, whole"; status the same ten lines after as before, so `assets-src/ui-kit/kit.json` and every file of `original/` as committed: the take from HEAD gives the kit that stands.
+
+TEN CONTROLS on the cure's files, floor reader 2's GO of 3:50:56 AM, 3:51:22 to 3:52:14 AM, each its own command (`/tmp/k12/ctl/run.sh`, md5 `734bb307ae6c2fe0cea136cc10fcf843`): ONE wrong line laid over ONE of the ten by `cp`, `tests/world/kit/ui_kit.rev.test.ts` ridden alone, the cure's copy laid back by `cp`; md5 before = after each time, status ten lines after each, each exit 1 with 1 failed | 2 passed:
+| control | file | the wrong line | the test's line |
+|---|---|---|---|
+| c1 | `pieces/seat_measure.py` | its note as it stood, typing the name | l.84, naming that file l.5 and no other |
+| c2 | `pipeline/art/ui_kit.mjs` | the word `--take` reads `main` where no `--rev` is given (the second place) | l.97 |
+| c3 | `bands/make.py` | the default `main` | l.97 |
+| c4 | `wells/make.py` | the default `main` | l.97 |
+| c5 | `proof_defeat_art.py` | the default `main` | l.97 |
+| c6 | `title/standin.py` | `REV = 'main'` | l.97 |
+| c7 | `proof_title.py` | `main:` typed in its `show` | l.97 |
+| c8 | `proof_pause.py` | `main:` typed in its `show` | l.97 |
+| c9 | `join/JOIN.md` | the line of the step taken out | l.108 |
+| c10 | `join/JOIN.md` | a log of the trailers typed by hand laid in | l.109 |
+NOT SHOWN RED: four expects of the test that guard its own reading: l.78 (the walk holds the files it must), l.86 (the record left out does hold the name), l.96 (a pattern finds a place), l.106 (the step names a word).
+
+NOT RUN: every other test file; `npm test`; the build; every page check; `npm run marks` (VOID on a sparse tree); `node tools/pre-push.mjs --trailers` itself (it asks GitHub: the prober's to give); every other make; `proof_defeat_art.py`, `proof_title.py`, `proof_pause.py`, `title/standin.py`, `proof_looks.py` and `pieces/seat_measure.py` themselves (their one word or note is held by the test, not by a run).
+
+MOVES NO STORED RIDE AND NO PICTURE: no file under `public/`, `references/`, `tests/**/__snapshots__` or `out/`; `kit.json`, `original/` and the register as they stood.
+
+SEEN, NOT MINE, NOT TURNED: `src/packs/carry.mjs` l.8 and l.24 hold the same default (the remote's name for main where no `--rev` is given).
+
 ## KIT 194, THE SOFT DARK PLATE OF THE HEADING OF LEVEL UP: ONE WORKING PICTURE MADE BY CODE ALONE, NOT APPROVED, BOUND IN NO ROW AND CUT INTO NO PACK (the keeper's row O3522; the lead's kt114, kt115, sm108 F4 (c), kp120 (2); written Dec 13, 2026, 3:31 AM MT, clock read)
 
 ONE HEAD, local name `agent/world-kit-tenth`, over `4b91a57bcc73fe900ca59843d5427df4b70bd91f` (what origin holds of that name, read back 3:04:09 AM MT; over main `48c727d8190b75617725200e34f229c76987478a`):
