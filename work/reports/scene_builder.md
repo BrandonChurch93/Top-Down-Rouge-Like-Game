@@ -5,6 +5,42 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O3695: THE CONTROLS OF tests/scenes/level/barrier-words.test.ts (the lead's idle101 and idle104 of Dec 13; no line of the source turns)
+
+- WHAT IT IS: the guard of a test that named no red and no control. The file stands at head a4aef1cffee743cb0333c75e246e0d351ddcc791 (230 l, six tests, 34 lines with an expect, id e27dc8c3…). Each control lays ONE turn of the source in the second tree, rides the file alone, and lays the five files back at their ids. Nothing of the game turns; a player sees nothing.
+- MEASURED (Dec 13, 26 rides named before the first to floor reader 2 and K1; K1's yes 9:22:52 AM MT, floor reader 2's read of the texts 9:28:21 AM MT; each once, alone, niced, the free disk read before each): ALL 26 AS LOOKED FOR. Ride 0, the file as it stands: 6 of 6 green, ended 9:29:21 AM MT. 25 controls, each red at the line looked for and nowhere before it, the last ended 9:35:33 AM MT. Lows 1984 to 1990 MB. After each the five files were proven back at their ids (26 of 26).
+- 33 OF THE 34 LINES WITH AN EXPECT are the first red of at least one control: l.91 A; l.100 K; l.102 B; l.103 C; l.104 D; l.113 E; l.121 F; l.122 G; l.123 H; l.140 K; l.141 A; l.145 J; l.154 B; l.155 D; l.158 A, J; l.167 K, L; l.169 M; l.186 N; l.187 K; l.190 O; l.193 AA; l.194 P; l.196 Q; l.199 R; l.201 B; l.202 S; l.204 U; l.205 V; l.209 W; l.217 N; l.220 X; l.224 Y; l.228 Z.
+- NOT HELD, said plainly: l.200 (the foot's form) has NO control: it restates the filter of l.183 (isBarrierFoot asks the same form), so by a read no ONE turn of the source makes it the first red; STATED, not ridden. T3 (l.148) asks no count of its rows: under control K (no standing barrier listed) T3 is GREEN with nothing asked, MEASURED. A count in T3 is a clause for a later head, a failing test first (floor reader 2, 9:28:21 AM MT).
+- THE TURNS (the texts in /tmp/gbar/turn.py, md5 55272c0f…; read by floor reader 2): A, E, J src/scenes/level/gone-barriers.ts l.111; B, C, D model.ts l.3752 and l.3753; F, G, H model.ts l.3757 and l.3758; K model.ts l.4336; L, M, N model.ts l.4214; O, P, Q, R, S model.ts l.4218; W model.ts l.4211; AA model.ts l.5489; U, V src/scenes/level/stood-cut.ts l.67 and l.70; X, Y, Z src/scenes/level/table.ts l.1759.
+- NO PICK. NOT RUN: the whole test list, the pipeline, the type check of the project, any still. MANIFEST and the stored rides: NOT MOVED, STATED (no file of the game or of a test turns in this head).
+- THE RIDES (name; ended; seconds; exit and low MB; the first red of each test | verdict):
+  - RIDE 0 green; 9:29:21 AM; 10 s; exit 0 low 1984; T1 green, T2 green, T3 green, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - CONTROL A; 9:29:47 AM; 9 s; exit 1 low 1989; T1 l.91, T2 l.141, T3 l.158, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - CONTROL B; 9:30:01 AM; 8 s; exit 1 low 1989; T1 l.102, T2 green, T3 l.154, T4 green, T5 l.201, T6 green | AS LOOKED FOR
+  - CONTROL C; 9:30:15 AM; 8 s; exit 1 low 1990; T1 l.103, T2 green, T3 green, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - CONTROL D; 9:30:30 AM; 8 s; exit 1 low 1990; T1 l.104, T2 green, T3 l.155, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - CONTROL E; 9:30:45 AM; 8 s; exit 1 low 1990; T1 l.113, T2 green, T3 green, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - CONTROL F; 9:30:59 AM; 8 s; exit 1 low 1988; T1 l.121, T2 green, T3 green, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - CONTROL G; 9:31:13 AM; 8 s; exit 1 low 1989; T1 l.122, T2 green, T3 green, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - CONTROL H; 9:31:28 AM; 8 s; exit 1 low 1987; T1 l.123, T2 green, T3 green, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - CONTROL J; 9:31:42 AM; 8 s; exit 1 low 1988; T1 green, T2 l.145, T3 l.158, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - CONTROL K; 9:31:57 AM; 8 s; exit 1 low 1987; T1 l.100, T2 l.140, T3 green, T4 l.167, T5 l.187, T6 green | AS LOOKED FOR
+  - CONTROL L; 9:32:12 AM; 8 s; exit 1 low 1989; T1 green, T2 green, T3 green, T4 l.167, T5 green, T6 green | AS LOOKED FOR
+  - CONTROL M; 9:32:27 AM; 8 s; exit 1 low 1988; T1 green, T2 green, T3 green, T4 l.169, T5 green, T6 green | AS LOOKED FOR
+  - CONTROL N; 9:32:42 AM; 9 s; exit 1 low 1990; T1 green, T2 green, T3 green, T4 green, T5 l.186, T6 l.217 | AS LOOKED FOR
+  - CONTROL O; 9:32:56 AM; 8 s; exit 1 low 1990; T1 green, T2 green, T3 green, T4 green, T5 l.190, T6 green | AS LOOKED FOR
+  - CONTROL P; 9:33:10 AM; 8 s; exit 1 low 1990; T1 green, T2 green, T3 green, T4 green, T5 l.194, T6 green | AS LOOKED FOR
+  - CONTROL Q; 9:33:25 AM; 9 s; exit 1 low 1988; T1 green, T2 green, T3 green, T4 green, T5 l.196, T6 green | AS LOOKED FOR
+  - CONTROL R; 9:33:39 AM; 8 s; exit 1 low 1987; T1 green, T2 green, T3 green, T4 green, T5 l.199, T6 green | AS LOOKED FOR
+  - CONTROL S; 9:33:53 AM; 8 s; exit 1 low 1986; T1 green, T2 green, T3 green, T4 green, T5 l.202, T6 green | AS LOOKED FOR
+  - CONTROL U; 9:34:07 AM; 8 s; exit 1 low 1990; T1 green, T2 green, T3 green, T4 green, T5 l.204, T6 green | AS LOOKED FOR
+  - CONTROL V; 9:34:22 AM; 9 s; exit 1 low 1989; T1 green, T2 green, T3 green, T4 green, T5 l.205, T6 green | AS LOOKED FOR
+  - CONTROL W; 9:34:36 AM; 8 s; exit 1 low 1989; T1 green, T2 green, T3 green, T4 green, T5 l.209, T6 green | AS LOOKED FOR
+  - CONTROL X; 9:34:50 AM; 8 s; exit 1 low 1988; T1 green, T2 green, T3 green, T4 green, T5 green, T6 l.220 | AS LOOKED FOR
+  - CONTROL Y; 9:35:04 AM; 8 s; exit 1 low 1987; T1 green, T2 green, T3 green, T4 green, T5 green, T6 l.224 | AS LOOKED FOR
+  - CONTROL Z; 9:35:19 AM; 8 s; exit 1 low 1988; T1 green, T2 green, T3 green, T4 green, T5 green, T6 l.228 | AS LOOKED FOR
+  - CONTROL AA; 9:35:33 AM; 8 s; exit 1 low 1988; T1 green, T2 green, T3 green, T4 green, T5 l.193, T6 green | AS LOOKED FOR
+
 ## O3674: A WHOLE ROUND SAYS THE ANGLE OF ITS FIRST TICK, `firstAngle` (the keeper's row O3674 of 7:59 AM MT; the effects painter's ask of Dec 13, 2026, 7:54:10 AM MT; the lead's scene248 of 7:56 AM MT, YES as a working pick, his YES BY PATH for src/contracts/world.ts)
 
 - WHAT STOOD: the rules turn a whole round with the knight's facing on every step (src/sim/weapons/greatsword.ts l.79: the circle reads the facing anew), so the item's `angle` turns under a painter that sweeps once round from it. No word told where the round began.
@@ -11134,3 +11170,44 @@ on eliteWithdrawn; the ring's would-be spot through the warning (J, same field, 
 - Dec 13, 8:58 AM MT, O3674: act: scratch msg-red.txt (the RED commit's message).
 - Dec 13, 8:59 AM MT, O3674: act: scratch msg-cure.txt (the CURE commit's message).
 - Dec 13, 8:59 AM MT, O3674: act: the two commits by /tmp/o2146/commit.sh on floor reader 2's CLEARED (RED: the test alone; CURE: world.ts, kinds.ts, model.ts and this record as it lies at this line). No foot line more before the CURE commit is made.
+- Dec 13, 9:02 AM MT, O3674: COMMITTED on floor reader 2's CLEARED of 9:00:23 AM: RED 207f1ea1865717f5685e4e6f28f49f1b60373cc3, CURE a4aef1cffee743cb0333c75e246e0d351ddcc791; PASSED by him 9:02:00 AM. Said plainly on his word: the RED's tree a5a527be83c15fa145bd782e5232b023cbc5f58b is the commit's own, NOT MEASURED against write-tree (the CURE was made straight after it); the CURE's tree equals write-tree 7bfb376a192e6b56641b03c96586d3b5bd326bba. Push asked of K1 9:02 AM.
+- Dec 13, 9:08 AM MT, O3695: the keeper's row of 9:07 AM, the guard of tests/scenes/level/barrier-words.test.ts (230 l, six tests, 34 expect lines), tests alone as the guard of arena-wall went; scratch /tmp/gbar; act: the plan of the controls written, nothing ridden.
+- Dec 13, 9:14 AM MT, O3695: /tmp/gbar/PLAN.md, the plan of the controls of tests/scenes/level/barrier-words.test.ts, written in pieces.
+- Dec 13, 9:16 AM MT, O3695: /tmp/gbar/PLAN.md written, 25 controls planned and ride 0, nothing ridden.
+- Dec 13, 9:17 AM MT, O3695: /tmp/gbar/turn.py, written in pieces (the 25 turns).
+- Dec 13, 9:18 AM MT, O3695: /tmp/gbar/turn.py, controls A to J.
+- Dec 13, 9:18 AM MT, O3695: /tmp/gbar/turn.py, controls K to S.
+- Dec 13, 9:19 AM MT, O3695: /tmp/gbar/turn.py, controls U to AA and the foot of the script.
+- Dec 13, 9:19 AM MT, O3695: /tmp/gbar/got.py, written (the first red line of each of the six tests by the test's name).
+- Dec 13, 9:20 AM MT, O3695: /tmp/gbar/keep/, five kept copies by cp, and ids.txt.
+- Dec 13, 9:20 AM MT, O3695: /tmp/gbar/ctl.sh, written from /tmp/fangle/ctl.sh by one command (folder, files, ids, sums and log name turned).
+- Dec 13, 9:20 AM MT, O3695: /tmp/gbar/PLAN.md, the four reads appended; LIST.txt, check.txt, ORDER.md written.
+- Dec 13, 9:29 AM MT, O3695: ride 0 (the file as it stands), on K1's yes of 9:22:52 AM and floor reader 2's read of 9:28:21 AM.
+- Dec 13, 9:29 AM MT, O3695: control A ridden (free 2005 MB before).
+- Dec 13, 9:29 AM MT, O3695: control B ridden (free 2005 MB before).
+- Dec 13, 9:30 AM MT, O3695: control C ridden (free 2005 MB before).
+- Dec 13, 9:30 AM MT, O3695: control D ridden (free 2005 MB before).
+- Dec 13, 9:30 AM MT, O3695: control E ridden (free 2004 MB before).
+- Dec 13, 9:30 AM MT, O3695: control F ridden (free 2004 MB before).
+- Dec 13, 9:31 AM MT, O3695: control G ridden (free 2004 MB before).
+- Dec 13, 9:31 AM MT, O3695: control H ridden (free 2004 MB before).
+- Dec 13, 9:31 AM MT, O3695: control J ridden (free 2003 MB before).
+- Dec 13, 9:31 AM MT, O3695: control K ridden (free 2003 MB before).
+- Dec 13, 9:32 AM MT, O3695: control L ridden (free 2005 MB before).
+- Dec 13, 9:32 AM MT, O3695: control M ridden (free 2005 MB before).
+- Dec 13, 9:32 AM MT, O3695: control N ridden (free 2004 MB before).
+- Dec 13, 9:32 AM MT, O3695: control O ridden (free 2004 MB before).
+- Dec 13, 9:33 AM MT, O3695: control P ridden (free 2004 MB before).
+- Dec 13, 9:33 AM MT, O3695: control Q ridden (free 2003 MB before).
+- Dec 13, 9:33 AM MT, O3695: control R ridden (free 2003 MB before).
+- Dec 13, 9:33 AM MT, O3695: control S ridden (free 2003 MB before).
+- Dec 13, 9:33 AM MT, O3695: control U ridden (free 2003 MB before).
+- Dec 13, 9:34 AM MT, O3695: control V ridden (free 2005 MB before).
+- Dec 13, 9:34 AM MT, O3695: control W ridden (free 2005 MB before).
+- Dec 13, 9:34 AM MT, O3695: control X ridden (free 2004 MB before).
+- Dec 13, 9:34 AM MT, O3695: control Y ridden (free 2004 MB before).
+- Dec 13, 9:35 AM MT, O3695: control Z ridden (free 2004 MB before).
+- Dec 13, 9:35 AM MT, O3695: control AA ridden (free 2003 MB before).
+- Dec 13, 9:35 AM MT, O3695: /tmp/gbar/entry.md written in pieces (the entry of the record), not yet laid.
+- Dec 13, 9:36 AM MT, O3695: the entry laid into the record at l.8 by one command (35 lines and one blank), from /tmp/gbar/entry.md.
+- Dec 13, 9:36 AM MT, O3695: /tmp/gbar/msg-report.txt written; the record is staged for the REPORT commit as it stands after this line (no foot line more before the commit).
