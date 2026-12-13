@@ -36,6 +36,7 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS });
 const POINT_L = 1 / 96;
 const AT = { x: 2.3, y: -1.1 } as const;
 const R = 6;
+/** The contract's bit of a locked arena ring (src/contracts/world.ts, WorldFlags, `set`: 128; paint.ts, FLAG_SET). */
 const SET = 128;
 const WAYS = 97;
 const TURN = Math.PI * 2;
