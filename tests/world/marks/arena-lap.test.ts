@@ -12,9 +12,11 @@
 // probe, taken out again): where the band's paint ends at a jamb moves with a pixel by 0.47 to 6.41 laps
 // against no pixel, and by 0.49 to 23.83 laps of the difference between two pixels; the cut's pieces are not
 // the same pieces in the two (113 against 102 parts; 111 against 105), and the round cut's hair is some ten
-// laps broad. No bound on the picture tells four laps from a quarter of one. So THE LAW ASKED is of the
-// numbers handed, read where they are handed: the test stands in the place of hole.ts's cutSink (the real
-// one, called through: nothing of the picture is changed) and reads what the band asks of it.
+// laps broad. No bound on the picture tells four laps from a quarter of one.
+// PICK, the law asked is of the numbers handed and of no picture (numbers.ts l.346, PICK 28: "no line of the
+// plan"; `lapMost`, "half a device pixel"): the test stands in the place of hole.ts's cutSink (the real one,
+// called through: nothing of the picture is changed) and reads what the band asks of it. To undo: take the
+// vi.mock out and read the band's paint at a jamb, once a measure of it tells one lap from another.
 //   - with an unbarred gate, on a sink that names a pixel: ONE cut is asked, of the band's own sink, with the
 //     hair `pale * STRIP.rimOff`, the lap `pixelL * STRIP.lap` and the most lap `lap * STRIP.lapMost`, and no
 //     bar;
@@ -41,7 +43,7 @@ vi.mock('../../../src/world/marks/hole', async (original) => {
 const asked = vi.mocked(cutSink);
 beforeEach(() => { asked.mockClear(); });
 
-/** The test's own, no number of the game: a ring, the bit of a locked ring, the lengths of a point and of a pixel in L. */
+/** The test's own: a ring, the lengths of a point and of a pixel in L. LOCKED alone is the game's: the bit `set` of src/contracts/world.ts (128, "an arena ring that is locked"). */
 const RING = { x: 0.7, y: -0.4, r: 6 };
 const LOCKED = 128;
 const POINTS = [0, 1 / 80];

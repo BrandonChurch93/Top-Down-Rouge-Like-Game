@@ -26,12 +26,20 @@
 // place first, the last place of the growing list the rider's (src/contracts/world.ts at agent/contract-
 // seam-roots dc6f864b; the scene lists them in agent/scene-seam-roots 7ed74ace). THE WORD IS READ AHEAD OF A
 // MAIN, through the one cast tests/world/marks/own-words.test.ts names. Each list is ONE LINE through its
-// places (PICK: as broad as the cue's line, the seam's own dashes; no number of its own): a box from place
-// to place and a disc on every place between, so that no bend leaves a notch; the off-white a dark edge
-// within, and a dark edge short of each tip ALONG THE LINE (the last step of a growing root is as short as
-// the rider's last move). The tips lie on the first and the last place: the root ends under the horse.
-// The roots read the lists alone: no state, no side. What is no list lays nothing; a place that is no place,
-// or that lies on the one kept before it, is left out; fewer than two places left lay nothing.
+// places: a box from place to place and a disc on every place between, so that no bend leaves a notch; the
+// off-white a dark edge within. The tips lie on the first and the last place: the root ends under the horse.
+// The roots read the lists alone: no state, no side. Three readings of mine, where l.33 says "thin pale
+// roots" and no more (the lead's yes of Dec 12, 2026, 10:53 PM MT):
+// PICK, the breadth (l.33, "thin pale roots"): a root is as broad as the cue's line, the seam's own dashes
+// (`wide` below, CUE.widthInDarks dark edges; no number of its own). To undo: give the roots a breadth of
+// their own in numbers.ts, GRAFT_SEAM, and lay the roots' boxes and discs by it.
+// PICK, the tips (l.33, "follow under the horse"): the off-white ends a dark edge short of each tip ALONG
+// THE LINE (the last step of a growing root is as short as the rider's last move, so the pale grows as the
+// tip leaves it and nothing leaps). To undo: lay the off-white of each step whole, from place to place.
+// PICK, what is no root (the contract names the lists and no such case): what is no list lays nothing; a
+// place that is no place, or that lies on the one kept before it, is left out; fewer than two places left
+// lay nothing; a root too long to measure is none. To undo: `placesOf` below and the guard of the length.
+//
 // NOT DONE HERE: the shoots of the root hands (l.32 "the shoots are drawn as roots"), and the settling of
 // the tips (l.33 "the two tips meet end to end and settle flat"): the item says neither. NOT SEEN: the look
 // of the roots in a picture (the law: tests/world/marks/graft-roots.test.ts). No cut at a wall: the scene says none on a
