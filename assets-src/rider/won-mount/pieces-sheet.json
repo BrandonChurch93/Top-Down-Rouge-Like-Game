@@ -1,0 +1,25 @@
+{
+ "title": "Dusk Knight: THE REVEAL PAINTING OF MOUNT WON, LAND 1, THE SECOND AND LAST WORKING TAKE, made over a plate, laid by a script in the four windows beside the first, A WORKING SHEET, NOT APPROVED (the lead's knp10 (1) and Q2; the mapper's row O1727)",
+ "file": "The reveal painting of Mount won for land 1, the second working take made over a plate beside the first in the four windows, a working sheet not approved",
+ "says": "WHAT IT IS: the two working takes of the painting the layouts of Mount won say is owed, the knight on the Giant Boar standing before the ruins of the Borderland Keep. The second is made by the same model on the first's words, with a PLATE made by a script passed in last, which marks where and how large the figure stands, and with what words can carry of the likeness: the scarlet, the gold and the chestnut coat of the approved picture, the storybook build of the boar, and no glow of a sun. TWO TAKES AND NO THIRD before Brandon or the lead has spoken. Both are bound nowhere and cut into no pack; nothing of the game is changed. HOW TO READ IT: one row a window, the first take on the left and the second on the right, each laid in the painting's place by its window's PIECE: the figure as large as the mount's room holds, the painting never drawn up more than the Title's own painting is in that family, the figure's box whole in the room. Where a take has no such piece the label says so and it is laid with the figure's middle on the room's middle, so that an eye sees by how much it misses. Under the windows: the mount's room at 100 percent of the window's pixels, both takes, in the computer's window and in the tallest; then both takes whole with the figure's box drawn on them, and the plate.",
+ "faults": "does not match the approved picture (THE GRAVEST, of the second take as of the first: THE FIGURE IS TOO LARGE FOR ITS ROOM IN EVERY WINDOW. The plate and the words asked it at a little under three tenths of the picture's width; it came at about half, near twice the plate's figure, standing higher and further left. So no window has a piece that holds the figure whole in the mount's room: read the labels of the rows, it is drawn about one and a half times what the room holds on the computer and the sideways phone, about one and a third on the iPad, near twice on the upright phone, and the plume, the cape's tip, the lance's tip or the hooves lie outside the yellow edge under the page's plates and buttons. It is nearer than the first take, which stood at about twice and more, and it is not enough: the test's clause that the figure's box lies whole in the room in all four windows does NOT hold.) WHAT THE SECOND TAKE CURED, for the eye that compares: the likeness. The cape, the plume and the saddle cloth are the approved picture's bright scarlet, the trim and the sunbursts its bright gold, the boar its warm chestnut storybook boar with the approved head, bridle and tusks; there is no sun and no glow of one, the light is even and the figure is no dark shape against the sky. one thing reads as another (the knight's upper half is the approved picture's charge, kept: the cape flies out behind him and the lance is levelled, while the boar under him stands still; the words asked the cape hanging. The boar stands on long straight legs, longer than the approved boar's, and reads a little as a boar's body on a horse's stance). visible seam or edge (the figure keeps a heavy dark outline and the crisp small marks of the approved picture, the land round it is painted soft: it reads as a cut-out laid on a painting, not as painted in it; the words asked thin painted edges alone). does not match, of the land (the wall with two arches is seen from the side, the round tower base, the paving and the low blocks in the front as if from above: two ways of seeing in one picture; the lowest quarter was asked open meadow and holds the tower base at the lower left and blocks in both lower corners; the wall is cut by the left edge). empty or unfinished area (in the windows where the piece is cut close, most of the land the painting holds is cut away and what stays behind the plates is sky and grass). blurry where it should be sharp (on the sideways phone and the upright phone the take is drawn up over its file's size, more than the Title's own painting is, and softens). NOT JUDGED HERE: how it stands under the page's own plates, words and buttons in the game, which this sheet draws as outlines alone.",
+ "take": {
+  "file": "assets-src/rider/original/t17_won_mount_reveal.png",
+  "model": "nano_banana_pro",
+  "aspect": "4:3",
+  "made": "Dec 12, 2026, between 11:07:32 PM and 11:08:05 PM MT (the clock read before the call and after the file was laid)",
+  "words": "assets-src/rider/prompts/t17_won_mount_reveal.txt",
+  "passedIn": [
+   "public/assets/ui/kit/picture.mount_giant_boar.webp",
+   "assets-src/ui-kit/title/art.title.wide.webp",
+   "public/assets/pictures/land1.webp",
+   "assets-src/rider/won-mount/plate.png"
+  ]
+ },
+ "figureBoxPx": [
+  574,
+  450,
+  1216,
+  1012
+ ]
+}
