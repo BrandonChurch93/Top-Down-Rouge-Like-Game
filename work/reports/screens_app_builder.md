@@ -1,3 +1,78 @@
+## Dec 13, 2026, 4:17 AM MT. ROW O3473: NO CLIFF AT THE STALL LENGTH OVER A HAND, A CHEST'S SHOW, A REVEAL AND THE DEATH MOMENT; AND THE QUICK LIST ON dac23683
+
+Branch agent/screens-small-bars, over dac23683439792655fdcdffcd6e3089116d30374 (at origin agent/screens-page-join).
+src/data/MANIFEST.json and the stored rides: NOT MOVED. Two commits and this record:
+a36e1b6aa283ae592ef8791be5b900d6e4c000b1 (the failing test and the turned clause, alone),
+a0631f84bde269176b8c76a66bfafb35c06e6f50 (the cure, src/app/core.ts alone, 19 lines in, 2 out).
+NOT RUN on this head: the quick list, the whole test, the build, the hostcheck, any page check, any still,
+the stored rides (tests/ui/ride-list.test.ts).
+
+### THE QUICK LIST ON dac23683 (the lead's sa151 (5), sa152 (2); K1's GO of 2:02:39 AM)
+
+MEASURED, detached, alone on the seat: EXIT 0 after 7,602 s (2:02:45 AM to 4:09:28 AM MT; the limit 10,800 s).
+Test Files 1,349 passed, 2 skipped, 0 failed (1,351); Tests 16,036 passed, 67 expected fail, 129 skipped,
+1 todo, 0 failed (16,233). Skipped whole: tests/sim/integration/bed-every-level.test.ts (80),
+tests/ui/boxed-plates.test.ts (3). The lowest free disk 4,042 MB; /dev/shm 0 MB; the skips line PASS (exit 0).
+Told to the lead, K1 and the landing builder at 4:09:38 AM.
+
+### THE ROW (the lead's sp3, sp4; pr273 for the fifth moment)
+
+sp3: "while a hand, a chest's show or a prompt stands over the ride, a picture over the stall length runs the
+cap of steps ... NOTHING ELSE MOVES"; ONE RULE in ONE place; the test failing first. pr273: the fifth moment,
+the rest after a window change, "goes OUT of the row and stays wholly as built on main: a picture over the
+stall length in that rest runs one step and is told as a stall, the Pause by the players switch"; "a FIFTH
+clause pins the rest as it is built today ... unless a test on main pins it already"; "O3473 closes on the four".
+
+### WHAT A PLAYER SEES
+
+On a seat that draws a picture slower than the stall length, the cards of a Level up hand rise, a chest
+plays its show, a reveal passes and the knight lies before Defeat at the pace they have on every other seat:
+each picture runs the loop's cap of steps (MEASURED: 6) where it ran one. No painted look moves; no still.
+A running field still pauses on a stall; a Pause that stands, the lost controller's prompt, the page out of
+sight and the rest after a window change are as they were.
+
+### THE CURE, ONE PLACE
+
+src/app/core.ts, the page's `frame` (l.3936): `moment` is true where no Pause and no lost controller's prompt
+stands and `run.overlay` is not null (a hand; a chest with its reveal, src/sim/contract/types.ts l.306 to
+l.308, `ChestOverlay`; a prompt) or the death moment counts (`ui.deathMomentLeft`, set at l.3091 by the
+rules' `death_moment`, counted down at l.2979). There a picture the loop calls a stall is read anew by
+`steady` (l.706: the same rules, `pauseOnStall` off). What stands under a stall for the sparing of the Pause
+is still `standsUnder` (l.3555: `run.overlay`, a Pause, the phases after the ride), by the loop's own word of
+the picture (`asRuled.stalled`). The rules' own step (`Core.step`) does not pass `frame`: the stored rides
+are played by `core.step()` (tests/ui/ride-list.test.ts l.156), so none is played otherwise (READ, not ridden).
+
+### THE TESTS
+
+- tests/app/no-cliff-at-the-stall-length.test.ts, new, 5 clauses. Before the cure, alone: 4 failed, each
+  "expected 1 to be 6"; clause 5 green. After: 5 of 5.
+- Clause 5 is a PIN, no ask of the row (pr273, way (c)): in the rest after a window change (`state.run.frozen`
+  asked, with a control that is not frozen) a picture over the stall length runs ONE step by a count, is told
+  once, and raises the Pause with the player's switch on and none with it off. No test of main pinned it:
+  tests/app/deaf-moment-core.test.ts alone names a window change with a stall, and asks the Pause.
+- ONE CLAUSE TURNED (pr238; floor reader 5's GO of 2:44 AM): tests/app/stall-under-hand.test.ts, "raises no
+  Pause: the hand stands as it stood and takes the loop's capped steps". BEFORE: it asked the gate's count one
+  on (the one step of the build). NOW: it asks the steps a picture just under the stall length takes, measured
+  on a twin page. Alone before the cure: 1 failed at l.62 ("expected 492 to be 497"); after: 4 of 4.
+- The 18 neighbours, each alone, one by one by hand, all green after the cure: away 7, context-lost 6,
+  controller-lost-freeze 7, deaf-moment-core 7, deaf-moment-timed 4, fault-resume-road 4, frame-cap 6,
+  frame-clock 8, hand-rest-clock 5, hidden-ten-seconds-switch-off 2, land-gate 33, level-up-show 13,
+  pause-unasked-deaf 3, plinth-turn 31, ride-fault 22, self-pause 8, stall-after-screen 8, stall-under-pause 4
+  (tests/app, .test.ts). The type check: exit 0, before the failing commit and after the cure.
+
+### PICKS
+
+None in this head: the pick of the fifth moment went to the lead and was ruled (pr273, way (c)).
+
+### GIVEN BY MAIL THIS NIGHT, NOT IN THIS HEAD
+
+- Row O3571 (an ended record that cannot be shown): my NO by path for src/app/core.ts, the core half is mine,
+  ONE head with the scaffold builder's test and saves text (the lead's sb103, sb104). Not built.
+- Row O3134, the marks: laid by me by the scaffold builder's script in a commit of their own on that head;
+  the block held twice in `offered` (core.ts l.1979 and l.1988) loses its second copy there.
+- The knot of list one (8) (O3024 against O3264): my yes by path on the scaffold builder's two untied files
+  (intents.ts md5 090c24655ba660d991912d4e62628d87; forge-page.ts md5 9a1c7cf90503b5b90ce8d786fd801894).
+
 ## Dec 13, 2026, 1:50 AM MT. NO TAIL TOUCHES THE BAND: THE FOOT LAID BY THE INK AS THE PAGE SETS IT (the lead's sa151 (3))
 
 Branch agent/screens-small-bars, over 3c2d5afd1c124c3ae16e40140bd5cb3add9584b8 (at origin agent/screens-page-join).
