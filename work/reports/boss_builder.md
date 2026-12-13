@@ -1,5 +1,81 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 190: A MOVER (THE HEAD, BY J 188 UNDER IT: EVERY FIGHT A BOSS'S WARNING COMES BEFORE; THIS COMMIT IS A FAILING TEST AND A RECORD ALONE, A RED WITHOUT ITS CURE: IT RIDES IN NO ROUND BY ITSELF). O3477: THE ENTRY PROPS OF THREE BODIES ARE ASKED AT NO ENTRY KEY
+
+WRITTEN 9:40 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one` (local), ONE commit over
+43deb358eea5ec15923724545b6da27668db9749 (J 189, local: its close lies with floor reader 9 since 9:31 PM, no
+PASSED yet, so it is not at origin; origin holds 6464c0deb72665817e3a2b6443a4ad3652241942 under the name).
+Never rebased, never forced, no join.
+
+### WHY
+
+The lead's cm250 (9:31 PM) asked a failing test and the three back into the shared entry sound. His cm251
+(9:34 PM) withdrew it: "MY PICK OF cm250 IS WITHDRAWN: THE PLAN SETTLES IT AND SAYS OTHERWISE ... Brigand
+Quarrelmaster (B020), Reliquary Hart (B108) and Arbiter of Rays (B363) play no shared entry sound; each
+plays at entry, at its key pose, the sound of the prop its Entry line draws: quarrel_click at entry key 4;
+the shrine straps at entry key 2; arbiter_halo_click at entry key 2. No new cue, nothing generated, the
+budget stays 0. A failing test first: at the entry key of each of the three the cue named is asked once.
+Owner: the boss builder, on his one head; where a file that is not his must move (a data line, a sender),
+he names it to the prober". When cm251 came neither stood: no test of cm250 was written and nothing was
+laid back (said to the lead at 9:35 PM).
+
+### WHAT THIS COMMIT IS
+
+One new file of my own folder, `tests/sim/boss/entry-prop-sounds-of-three.test.ts` (245 lines, md5
+e78be2e73386751c5202e86ebf80351e), and this record. NO FILE OF src MOVES. The file rides every fight of the
+three cards in the levels on the real loop, as `tests/sim/boss/frame-entry-key-sounds-every-land.test.ts`
+rides the frame's bodies (Land 7's hand of a ride, the sound's own counter of what each event asks). The
+three names are typed (the ruling names them); land, fights, sound, key and cue are read from the levels,
+the map (game-plan/sound/coverage.tsv) and the sound list. No number of the game is typed.
+
+### MEASURED on this tree (43deb358 with the file laid), the file alone, niced, --fsModuleCache=false
+
+- `three-red-1`: 3 failed, 2 passed (5), exit 1, 7.93 s, low 2,285 MB.
+  (A) GREEN: the map marks each `[its own]` with one sound at one entry key; one row of the sound list holds
+  it: B020 `quarrel_click` key 4, B108 `shrine straps` key 2, B363 `arbiter_halo_click` key 2; 11 fights
+  (Quarrelmaster LA1.2, LA1.4, LA1.6, LA1.8; Hart LA2.3, LA2.5, LA2.7; Arbiter LA8.2, LA8.5, LA8.6, LA8.8),
+  none a giant's, a Breaker's or a lord's.
+  (B) GREEN: 22 rides (11 fights, the bed's two seeds): the ring locks, the body stands in the fight from that
+  tick, the entry is ridden through, no beat of an attack of its own before the entry is over.
+  (C) RED, three of three: in every one of the 22 rides the cue is asked on NO tick of the entry (8 rides of
+  B020, 6 of B108, 8 of B363: "asked on [] of the entry").
+- tsc: 0 lines, exit 0. `node tools/skips.mjs --check`: PASS, 169 rows, exit 0.
+
+### WHOSE THE CURE IS (STATED by read, no ride)
+
+- The pairing of a cue with a moment and the key under the cue's id are the data's builder's
+  (pipeline/sound-triggers.where.tsv, views.json cueNumbers `entryKey`, made by `node pipeline/data.mjs`).
+  The sound owner's word of 9:36 PM: on this line views.json holds no entryKey for B020, B108, B363, no
+  bossBeat line, and no file of src/sim/boss names them.
+- The three are bodies of the roles (Marksman, Runner, Marksman by the levels' rows): the line that says the
+  moment on the key (`entryKeyBegins`, src/sim/boss/role.ts) is asked by the roles' builder's files.
+- Both are named to the prober, who names the seat and the order (cm251 (2)).
+
+### A FIND BESIDE, the sound owner's now
+
+B436 (family entry_LA4) keys its five ringLocked lines by the member's whole words
+("la4_scorpion_entry_rumble (Giant Dune Scorpion, LA4)"), where src/sound/signals.ts l.322 sends the card's
+name: Giant Dune Scorpion, Jackal Sun-Archer, Cinder Dung-Roller, Giant Sand Skitterer and Giant Sandstone
+Golem reach no entry line. STATED by my read at 9:35 PM; HELD by the sound owner at 9:36 PM on 921b0e42 and
+on 02dfdff035c829feb1a1b9021385ca3a125d15e6 (his read). His figure, STATED by him: of 41 pairs of body and
+sound at an entry key in the map's row of B001, 16 hold on my line and 25 do not (1 and 40 at 02dfdff0).
+Not held by this file.
+
+### SAID SINCE J 189
+
+- 9:27 PM: YES to the roles' builder's loan of `MUSTER_SEEDS_ON` in tests/sim/boss/wayout-real-reader.test.ts
+  for his cure of O3453 (my line reads 5 there; his tree 4; the line knots at the join, the scan anew).
+- 9:28 PM: the keeper's PICK 1679, three rows LENT (O3190, O1829, O2911, the app's builder's YES in hand):
+  NOT BEGUN, behind cm251 and en108; the reds of O3190 and O2911 lie on heads my store lacks.
+- 9:30 PM: the contract builder's draft of O476's word (BossFight.drums) answered: id and since right.
+- 9:38 PM: the lead's en108 (O3479, the guards' facing): mine is the pause for the length of the entry
+  (pausedUntil in writeGuards), failing test first, for guards told a facing at entry; it lands in the same
+  round as the enemies' builder's head or not at all. NOT BEGUN.
+
+### UNDO
+
+`git revert` of this commit takes the file and this record out; nothing else moves.
+
 ## J 189: A MOVER (THE HEAD, BY J 188 UNDER IT: EVERY FIGHT A BOSS'S WARNING COMES BEFORE; THIS COMMIT IS A TEST AND A RECORD ALONE). O3177's TEST LAID INTO MY ONE LINE; AND TWO WORDS OF J 188 SET RIGHT
 
 WRITTEN 9:31 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one` (local), ONE commit over
