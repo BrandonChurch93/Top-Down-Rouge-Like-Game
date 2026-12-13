@@ -9,7 +9,7 @@ import type { BossModule } from '../../contract/index';
 import { boss } from '../index';
 import { ARCHON_LAND, archon } from './archon';
 import { BARON_LAND, baron } from './baron';
-import { isLordFight, lordCommitted, lordDamage, lordMove, lordResumed, lordRest, lordWarning, registerLord } from './frame';
+import { isLordFight, lordCommitted, lordDamage, lordMove, lordOwn, lordResumed, lordRest, lordWarning, registerLord } from './frame';
 import { MONARCH_LAND, monarch } from './monarch';
 import { PHARAOH_LAND, pharaoh } from './pharaoh';
 import { QUEEN_LAND, queen } from './queen';
@@ -31,6 +31,9 @@ export type { Lord, LordCard, LordOwn, LordStep } from './frame';
 export { lordProps, lordView, owedSince } from './seam';
 export type { LordMark, LordOwed, LordProp, LordView } from './seam';
 export { gateHealth, lordHealth, lordKit, lordSection } from './numbers';
+
+/** The switch of row O3515 (see the door `falling` below): a lord's death holds hands and chests back. */
+export const LORD_DEATH_HOLDS_REWARDS: boolean = true;
 
 export const lords: BossModule = {
   init(state, ctx) {
@@ -72,8 +75,26 @@ export const lords: BossModule = {
   },
 
   // Row O3029 (the lead's bb64 and bb66 of Dec 11, 2026): the loop asks whether a middle boss's death plays.
-  // The word is the boss module's own; a lord is not touched by it (his kill clears the level, and it says false).
+  // The word is the boss module's own.
+  // Row O3515 (the lead's ld218 of Dec 12, 2026, 10:42 PM MT, RULED (b): "from the lock of his victory on, no
+  // hand and no chest opens: not in his death and not after it"; "THE DOORS WORD: it says ONE thing through all
+  // 180 ticks"; game-plan/ENEMIES-lords.md l.43: "On final victory, cancel any offered hand ... No chest";
+  // GAME-PLAN-exact-rules.md F4: "Do not queue or open any hand here"): through a lord's death, from the blow
+  // that locks his victory to the tick his ring breaks, the door says TRUE on every tick.
+  // PICK (the lords' builder's, with the contract's builder; the ruling names the two words and leaves the
+  // pick): TRUE, because the door's one reader is the loop's openRewards (src/sim/loop/sim.ts), the one place a
+  // hand or a chest opens, and a true there is what holds both back; with false nothing of the lords could.
+  // BEFORE THE ROW the built bosses' word answered here: a lord's lock writes its tick where a middle boss's
+  // kill does and Clear is marked only at his death's end, so the door said true for a middle boss's fall
+  // time and false on every tick of his death after it, and a hand and a chest opened there (MEASURED Dec 12,
+  // 2026, tests/sim/boss/lords/death-no-reward.test.ts red in every land).
+  // What is held back waits on xp.handQueue and field.touchedChests. His death's end clears the level; from
+  // Clear on the cards drop the hands owed and the chests pay an unopened chest's base gold, by their own
+  // words (exact-rules F4, D9), untouched here.
+  // To undo: LORD_DEATH_HOLDS_REWARDS false, and the built bosses' word answers for a lord again.
   falling(state, ctx) {
+    const fight = state.boss;
+    if (LORD_DEATH_HOLDS_REWARDS && isLordFight(fight) && fight.stage !== 'dead' && lordOwn(fight).step === 'dying') return true;
     return boss.falling?.(state, ctx) === true;
   },
 
