@@ -102,7 +102,10 @@
 // The lists are made with
 //   SOUND_DEAF_WRITE=1 npx vitest run tests/sound/deaf.test.ts
 // which only lowers them: a line that would be added is told and nothing is written. (A new word or card that
-// is rightly without a sound is added by removing the file and writing it anew: the diff shows it.)
+// is rightly without a sound is added by removing the file and writing it anew: the diff shows it.) It rides
+// every switch of this file, the away rider's kept rides on the other seeds among them: what that costs it is
+// said where that switch is read (KEPT_AWAY_SEED_SWITCH below). It is run only on a seat K1 names (the lead's
+// cm258 of Dec 13, 2026, 1:38 AM MT).
 //
 // A RUN'S OWN FIND IS ADDED with
 //   SOUND_DEAF_ADD=1 <the run's switches> npx vitest run tests/sound/deaf.test.ts
@@ -402,6 +405,11 @@ const KEPT_AWAY_RIDDEN: LevelId[] = [...(KEPT_AWAY ? KEPT_AWAY_LEVELS : []), ...
 //  - set with no switch of his kept rides beside it, it has nothing to ride and a test says so;
 //  - the tool that makes the lists rides them, as it rides every other switch of this file: a word a run adds
 //    under this switch is not dropped at the tool's next making. To undo: the words after || in its line.
+//    THE COST IS THE TOOL'S (the lead's cm258 of Dec 13, 2026, 1:38 AM MT, by which this stands as a working
+//    pick): SOUND_DEAF_WRITE=1 rides, at each making of the lists, one ride more for each kept ride of his on
+//    the first seed and each other seed of the bed, every level of the data: by the lists' lengths on that day
+//    80 rides more, each about two minutes of one core (STATED from the kept rides, not measured), so about 160
+//    minutes more. `npm test` and the gate do not set it. The tool is run only on a seat K1 names (cm258).
 const KEPT_AWAY_SEED_SWITCH = 'SOUND_KEPT_AWAY_SEED';
 const KEPT_AWAY_SEED: boolean = process.env[KEPT_AWAY_SEED_SWITCH] !== undefined || process.env.SOUND_DEAF_WRITE !== undefined;
 /** The seeds the away rider kept alive rides in this run, by the switches. */
