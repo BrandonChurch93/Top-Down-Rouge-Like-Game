@@ -37,7 +37,7 @@ import { faultView } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT, noRideView } from './fault-no-ride';
 import { PLATE_FORM, plateView } from '../ui/land-refused';
 import { layoutWindow } from '../ui/window-rule';
-import { ringAt } from './focus-ring';
+import { ringOn } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
 import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import type { Handed } from '../ui/paint';
@@ -75,11 +75,11 @@ import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { asksAtLift, boxPressed, pasteHeard, pasteKeys } from './code-hand';
-import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
+import { Focus, listens, oneEach, pageList, pageStep, pagedTo, shownFirst, stickStep, tabbed, takeIntent } from './inputs/intents';
 import { WHEEL_REST_S, alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, pagedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheelReader, wheeled } from './inputs/lists';
 import { reasonPress, tipOverPage } from './paused-reason';
 import type { Intent } from './inputs/intents';
-import { placesAs } from './places-under';
+import { placesAs, pressedPlaces } from './places-under';
 import type { PlacesUnder } from './places-under';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
@@ -90,7 +90,7 @@ import { RUMBLE_SETTING, rumbler } from './inputs/rumble';
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
 import { playerStick, STICK_MODE, stickZoneTop } from './inputs/touch';
-import { SteerRest } from './steer-rest';
+import { HeldKeys, SteerRest } from './steer-rest';
 import { stickDrawn, stickRest } from './stick-look';
 import { handShowFrame } from './hand-show';
 import { levelUpShow, levelUpShown } from './level-up-show';
@@ -182,6 +182,12 @@ export interface AppGame extends Game {
    * a chip pressed stands whole in sight after): it reads what is laid and changes nothing.
    */
   placed(id: string): { x: number; y: number; width: number; height: number; list: string | null; reach: number | null; cut: boolean; unseen: boolean; picked: boolean } | null;
+  /**
+   * The ring of the focus as the page gave it to the painter at its last picture, in the canvas's pixels, or
+   * null where it gave none (src/app/focus-ring.ts `ringOn`). A door for the checks (tests/app/
+   * ring-unseen-page-check.mjs): it reads what was drawn and changes nothing.
+   */
+  ring(): { x: number; y: number; width: number; height: number } | null;
   /**
    * Every making of the hand's painting ahead since the page began (src/app/hand-ahead.ts), for a check of the
    * built page: the rules' step it fell at, whether the ride's clock ran in its picture, whether the hand stood.
@@ -502,6 +508,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let scrollAt: Record<string, number> = {};
   /** The control the lists were last moved for (screen, moment, id): the focus is followed once as it comes to a control. */
   let followed: string | null = null;
+  /** The ring given to the painter at the last picture (the door `ring`). */
+  let ringShown: Rect | null = null;
   /**
    * The control a press acted on and the screen it stood on, until the screen composed after the press has been
    * asked for its place, once (rows O65 and O2663; src/app/inputs/lists.ts `pressedAt`): a press that opens
@@ -600,10 +608,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const mouse: { at: { x: number; y: number } | null; held: boolean; out: boolean } = { at: null, held: false, out: false };
   /** The controller's right stick after its dead zone at the last read (null: no controller), and the facing side told last (R101). */
   let padAim: { x: number; y: number } | null = null;
+  /** The right stick was out of its rest at the read before: it steps no list until it has been at rest (src/app/inputs/intents.ts, `stickStep`). */
+  let aimLeaned = true;
+  /** The screen whose list a page stood (`pageBy`), until the next arrow or confirm has been answered (./inputs/intents, `shownFirst`). */
+  let paged: string | null = null;
   /** The lean of the controller's stick or D-pad as last read; null: no controller is there (src/app/steer-rest.ts `Held.lean`). */
   let padLean: { x: number; y: number } | null = null;
   /** The steer the page's devices told last, and the rest owed for it (src/app/steer-rest.ts). */
   const steerRest = new SteerRest();
+  const heldKeys = new HeldKeys();
   /** A device of the page tells the core its steer: every telling of the page goes by here, so the rest owed is known. */
   function steerTo(x: number, y: number): void {
     steerRest.told(x, y);
@@ -1281,8 +1294,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // land into view" (src/ui/layouts/world_map/realm_save_a_upright_phone.json, `proposals`).
       const sameScreen = scrollOf.slice(0, scrollOf.indexOf('/')) === screen.id;
       const places = sameScreen && composed !== null ? composed.scrolls.filter((sc) => sc.place === true && sc.lead === undefined && scrollAt[sc.name] !== undefined).map((sc) => [sc.name, scrollAt[sc.name]!] as const) : [];
+      // A PRESS THAT MAKES THE MOMENT: the list the pressed control stood in begins where it stood, so that the
+      // asking after a press (`pressedAt`, below) takes the shortest move from there and none where the control
+      // stands whole (game-plan/rulings/LR511.md l.173, (ad); src/app/places-under.ts `pressedPlaces`; row O3186:
+      // the Bestiary's grid jumped under the pointer as a tile was pressed). A moment of the same screen alone.
+      const held = sameScreen && composed !== null && pressed !== null && pressed.on === screen.id ? pressedPlaces(composed.controls.find((c) => c.id === pressed!.id), scrollAt) : {};
       // The Buy prompt's CANCEL, or its BUY, back to the moment it was opened over: the lists where they stood (src/app/places-under.ts; row O3038).
-      const kept = placesAs(stands, scrollOf, scrollAt, Object.fromEntries(places), placesUnder, (id) => (BUY_SCREENS as readonly string[]).includes(id));
+      const kept = placesAs(stands, scrollOf, scrollAt, { ...held, ...Object.fromEntries(places) }, placesUnder, (id) => (BUY_SCREENS as readonly string[]).includes(id));
       scrollOf = stands;
       scrollAt = kept.at;
       placesUnder = kept.under;
@@ -1583,7 +1601,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
     }
     // The ring stands the style's offset off the control's edge, in the window's units (src/app/focus-ring.ts).
-    const ring = on === undefined ? null : ringAt(on.drawn, core.layout().pxPerUnit);
+    const ring = ringOn(on, core.layout().pxPerUnit);
+    ringShown = ring?.rect ?? null;
     // The chest's show of this picture (src/app/chest-show-paint.ts): the look's lights and coins into the three
     // guests, and its moves to the painter before the screen is shown; none off the chest: the three stand empty.
     // The calm frame's fade: the frame and the decision composed after it, as one picture; the frame's own
@@ -1644,13 +1663,43 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   function intent(i: Intent): void {
     refresh();
+    // AFTER A PAGE, THE FOCUS OUT OF SIGHT (the lead's term on O3110): an arrow or confirm first turns the list to
+    // the focus and changes nothing by that press (./inputs/intents, `shownFirst`).
+    const shown = shownFirst(i, paged === core.screen().id, focusPlaces());
+    if (shown !== null) { paged = null; scrollAt = shown; refresh(); return; }
     if (i.kind === 'confirm') pressedOn(focus.peek(core.screen(), controlsNow()));
+    // A PAGE OF THE LIST (the keeper's row O3110, floor reader 7's fault 40; GAME-PLAN-settings.md l.296: on the
+    // Codex's three "Arrows/`PageUp`/`PageDown` scroll" and "D-pad/Right Stick/`LT`/`RT` scroll"): Page Up, Page
+    // Down and, where no plinth stands, the row "Turn plinth left / Page up" and its fellow (l.264, l.265). Which
+    // screen, which list and how far are src/app/inputs/intents.ts's (`pageStep`, `pageList`, `pagedTo`); the
+    // list is stood here as the wheel stands it. The focus stays where it was: the next arrow or confirm turns the list to it and does no more (`shownFirst`).
+    const page = pageStep(core.screen().id, controlsNow(), i);
+    if (page !== 0) { pageBy(page); return; }
+    paged = null;
     const taken = takeIntent(core, focus, controlsNow(), i);
     // THE PAGE (row O3238; ./inputs/lists.ts `pagedAt`): the plan's Page up and Page down, where the screen that
     // stands took the press as no turn of a plinth, move its list a page. Not asked while the screen waits or
     // fades: what is composed then takes no press (`controlsNow`).
-    const paged = stale || composed === null || core.fading() !== null ? null : pagedAt(i, taken, composed.scrolls, composed.items, scrollAt);
-    if (paged !== null) { scrollAt = paged; refresh(); }
+    // THE TWO ROADS IN THIS ORDER (the lead's sa130 (2), the least join): the Codex's three are paged above and
+    // never come here; every other screen with no plinth is paged here.
+    const places = stale || composed === null || core.fading() !== null ? null : pagedAt(i, taken, composed.scrolls, composed.items, scrollAt);
+    // THE READER'S MARK CARRIED TO THIS ROAD (the lead's sa130 (2), sa132 (3): "a press that follows a page first
+    // turns the list to the focus and changes nothing by that press"): the screen is marked as paged here as
+    // `pageBy` marks it, so the next arrow or confirm is asked of `shownFirst` above. To undo: the mark out.
+    if (places !== null) { scrollAt = places; refresh(); paged = core.screen().id; }
+  }
+  /** Stand the list of the screen a page on (`intent`, above); nothing where no list is longer than its box. */
+  function pageBy(step: 1 | -1): void {
+    if (composed === null || stale) return;
+    const id = focus.peek(core.screen(), controlsNow());
+    const list = pageList(composed.scrolls, composed.controls.find((c) => c.id === id)?.list);
+    if (list !== null) { standAt(list.name, pagedTo(list, scrollAt[list.name] ?? 0, step)); paged = core.screen().id; }
+  }
+  /** The places that show the control in focus whole, or null where it stands whole or no screen is composed (src/app/inputs/lists.ts, `placesFor`). */
+  function focusPlaces(): Record<string, number> | null {
+    if (composed === null || stale) return null;
+    const id = focus.peek(core.screen(), controlsNow());
+    return placesFor(composed.controls.find((c) => c.id === id && c.enabled), scrollAt);
   }
   /** The hand that stands, as one word: a key lifted under another hand, or under none, chooses nothing. */
   function handKey(): string {
@@ -1706,6 +1755,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!found) {
       padAim = null;
       padLean = null;
+      aimLeaned = true;
       // The controller went: no button of it lifts any more, so no press of it waits (row O2642; `PAD_SOURCES`).
       for (const source of PAD_SOURCES) lifts.drop(source);
       if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') steerTo(0, 0); }
@@ -1716,6 +1766,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const read = pad.read(found, riding, tabbed(core.screen().id), core.bindings(), ground() === 'listen');
     padAim = read.aim;
     padLean = read.steer;
+    // THE RIGHT STICK ON A SCREEN THAT PAGES (O3110; l.296, l.318): one lean up or down after a rest is one step
+    // of the focus, as the D-pad's (src/app/inputs/intents.ts, `stickStep`: the pick and its plan lines).
+    const lean = stickStep(read.aim, aimLeaned);
+    aimLeaned = read.aim.x !== 0 || read.aim.y !== 0;
+    if (lean !== 0 && core.pressed() && pageStep(core.screen().id, controlsNow(), { kind: 'scroll', step: lean }) !== 0) { lastDevice = 'pad'; intent({ kind: 'focus', step: lean }); }
     if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); steerTo(s.x, s.y); }
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
@@ -1791,16 +1846,23 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /** The devices' steering of one step, in one order for both drives. */
   function steerAll(): void {
+    const waited = core.steerWaits();
     pollPad();
     steerFromKeys();
     steerFromTouch();
     const mouseLeads = steerFromMouse();
+    const held = { keys: keys.steer(), thumb: stick.pointer !== null, lean: padLean, mouse: mouseLeads };
+    // THE KEYS THAT ARE DOWN STEER, WHATEVER DEVICE WAS USED LAST (the lead's kp105 (2), row O3400; src/app/
+    // steer-rest.ts `HeldKeys`): a Move key held through a hand whose card a click, a tap or a controller's
+    // button took steers from the first live step. Asked at every picture, so that keys held through the
+    // putting away of Controller lost are known (I5: at rest once, then anew).
+    if (heldKeys.steer(held, waited || core.steerWaits()) && lastDevice !== 'keys') { const s = steerOn(ground(), keys.steer()); steerTo(s.x, s.y); }
     // NO STEER STANDS THAT NO DEVICE HOLDS (exact-rules l.195, I6: "always clear stale input"; src/app/
     // steer-rest.ts): each device above tells its steer only while it is the one used last, so a Move key lifted
     // after a mouse's press was told to no one and the knight rode on. Where every device is at rest and a
     // steer of the page still stands, or the core waits for a rest after Controller lost (row O3221), the rest
     // is told here.
-    if (steerRest.owed({ keys: keys.steer(), thumb: stick.pointer !== null, lean: padLean, mouse: mouseLeads }, core.steerWaits())) steerTo(0, 0);
+    if (steerRest.owed(held, core.steerWaits())) steerTo(0, 0);
     tellFace();
   }
 
@@ -2503,7 +2565,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     async draw(drawOptions = {}) {
       await ready;
       // A layout asked for is waited for, so the picture drawn is the screen that stands.
-      for (let i = 0; i <= pending.size + 1; i++) { refresh(); if (pending.size === 0) break; await Promise.all([...pending]); }
+      // EVERY WAIT IS FOLLOWED BY A LAYING (row O2984; tests/app/draw-stands-check.mjs): the loop here before
+      // counted its turns against `pending.size + 1`, read anew when the wait had just emptied `pending`, so after
+      // two waits in a row (a peak of the chest opened first) it left without laying the screen, and the picture
+      // drawn was the screen shown before. Now the screen is laid, and laid again after each wait, until a laying
+      // asks for nothing more: the form of the driven page's `ready`, above.
+      // PICK (no count of turns is typed, as none is there): to undo, the line as it stood.
+      refresh();
+      while (pending.size > 0) { await Promise.all([...pending]); refresh(); }
       painter.root.visible = drawOptions.interface !== false;
       paint(drawOptions.alpha ?? 0);
       // A picture the screen asked the kit for as it was drawn (an item's own file, src/ui/item-art.ts) is waited
@@ -2618,6 +2687,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       try { return core.act(id) !== 'none'; } finally { core.onLandAsk = ask; }
     },
     focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },
+    ring: () => (ringShown === null ? null : { ...ringShown }),
     wayBack: () => ({ held: fieldStill !== null, ...stills, bytes: fieldStill === null ? 0 : fieldStill.texture.source.pixelWidth * fieldStill.texture.source.pixelHeight * BYTES_A_DOT }),
     handShow() {
       const shown = levelUpShown(handPaint);

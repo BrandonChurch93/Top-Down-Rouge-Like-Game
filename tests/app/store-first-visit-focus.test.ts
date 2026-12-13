@@ -32,6 +32,13 @@
 //
 // ASKED GREEN OVER floor reader 7's head ff644a972d6ffee2861c946604ccc64ed511ef2a (the app builder's line of
 // 4:22 AM MT: it "keeps the focus on the tab"; which commit cures it UNKNOWN).
+//
+// TURNED Dec 12, 2026 by the screens app builder, with the cure of the keeper's row O3268 (the lead's ruling
+// fr7r7 of Dec 11, 2026, 7:44 PM MT: "with keys or a controller the thing in focus IS the selected thing";
+// src/app/inputs/intents.ts `pickInFocus`): a tile is picked by the step of the focus that comes to it, and a
+// Confirm on the tile of the thing picked is the press on BUY. So for a TILE the press measured here is that
+// step: the moment it lays, the one picture while its file is on its way, and the focus after. What is held
+// is what was held: the focus stays on the tile. The tabs are as they were: opened by Confirm.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
@@ -82,21 +89,42 @@ function openTab(core: Core, focus: Focus, tab: string, window: string): string 
   return String(core.screen().moment);
 }
 
-/** The first tile of the open tab whose press lays another moment of the Store, by a trial on a core of its own; null where none does. */
-function tileThatTurns(window: string, tab: string): string | null {
-  const tiles = (() => { const core = store(window); openTab(core, new Focus(), tab, window); return composed(core).controls.filter((c) => c.enabled && c.id.startsWith(TILE)).map((c) => c.id); })();
-  for (const id of [...new Set(tiles)]) {
-    const core = store(window);
-    openTab(core, new Focus(), tab, window);
-    const before = core.screen().moment;
-    core.act(id);
-    if (core.screen().id === 'store' && core.screen().moment !== before && composed(core).controls.some((c) => c.id === id && c.enabled)) return id;
+/**
+ * The focus stepped on until it stands on the control. The moment that stood before the step that came to it;
+ * null where the focus stood on it with no step, or a whole round does not come to it.
+ */
+function comeTo(core: Core, focus: Focus, id: string): string | null {
+  const round = composed(core).controls.length + 1;
+  let before: string | null = null;
+  for (let n = 0; n <= round; n += 1) {
+    if (focus.peek(core.screen(), composed(core).controls) === id) return before;
+    before = String(core.screen().moment);
+    takeIntent(core, focus, composed(core).controls, { kind: 'focus', step: 1 });
   }
   return null;
 }
 
-describe.each(WINDOWS)('O3079, %s: the Store, the keys\' focus after Confirm', (window) => {
-  it('HOLDS ON MAIN: the new moment laid at once (its file held): the focus stays on each tab pressed, and on a tile pressed', () => {
+/**
+ * The first tile of the open tab that lays another moment of the Store as the focus comes to it by steps (the
+ * thing in focus is the thing picked: src/app/inputs/intents.ts `pickInFocus`), by a trial on a core of its
+ * own; null where none does.
+ */
+function tileThatTurns(window: string, tab: string): string | null {
+  const tiles = (() => { const core = store(window); openTab(core, new Focus(), tab, window); return composed(core).controls.filter((c) => c.enabled && c.id.startsWith(TILE)).map((c) => c.id); })();
+  for (const id of [...new Set(tiles)]) {
+    const core = store(window);
+    const focus = new Focus();
+    picture(core, focus);
+    openTab(core, focus, tab, window);
+    picture(core, focus);
+    const before = comeTo(core, focus, id);
+    if (before !== null && core.screen().id === 'store' && core.screen().moment !== before && composed(core).controls.some((c) => c.id === id && c.enabled)) return id;
+  }
+  return null;
+}
+
+describe.each(WINDOWS)('O3079, %s: the Store, the keys\' focus after Confirm on a tab and after a tile is picked', (window) => {
+  it('HOLDS ON MAIN: the new moment laid at once (its file held): the focus stays on each tab pressed, and on a tile picked', () => {
     for (const tab of OTHERS) {
       const core = store(window);
       const focus = new Focus();
@@ -105,7 +133,7 @@ describe.each(WINDOWS)('O3079, %s: the Store, the keys\' focus after Confirm', (
       expect(picture(core, focus), `${tab}: the focus after Confirm`).toBe(tabControl(tab));
     }
     const tab = OTHERS.find((t) => tileThatTurns(window, t) !== null);
-    expect(tab, 'a tab with a tile whose press lays another moment').toBeDefined();
+    expect(tab, 'a tab with a tile whose pick lays another moment').toBeDefined();
     const tile = tileThatTurns(window, tab!)!;
     const core = store(window);
     const focus = new Focus();
@@ -113,8 +141,7 @@ describe.each(WINDOWS)('O3079, %s: the Store, the keys\' focus after Confirm', (
     openTab(core, focus, tab!, window);
     picture(core, focus);
     expect(walkTo(core, focus, tile), `the focus comes to ${tile}`).toBe(true);
-    takeIntent(core, focus, composed(core).controls, { kind: 'confirm' });
-    expect(picture(core, focus), `${tile}: the focus after Confirm`).toBe(tile);
+    expect(picture(core, focus), `${tile}: the focus after the tile is picked`).toBe(tile);
   });
 
   it('a tab that is not the first, at its first visit (one picture while its file is on its way): the focus is on the tab opened, not on the first tab', () => {
@@ -132,9 +159,9 @@ describe.each(WINDOWS)('O3079, %s: the Store, the keys\' focus after Confirm', (
     expect(thrown, 'GAME-PLAN-settings.md l.314: "focus starts on the active tab"').toEqual([]);
   });
 
-  it('a tile whose press lays a moment at its first visit (one picture while its file is on its way): the focus stays on the tile', () => {
+  it('a tile whose pick lays a moment at its first visit (one picture while its file is on its way): the focus stays on the tile', () => {
     const tab = OTHERS.find((t) => tileThatTurns(window, t) !== null);
-    expect(tab, 'a tab with a tile whose press lays another moment').toBeDefined();
+    expect(tab, 'a tab with a tile whose pick lays another moment').toBeDefined();
     const tile = tileThatTurns(window, tab!)!;
     const core = store(window);
     const focus = new Focus();
@@ -142,13 +169,14 @@ describe.each(WINDOWS)('O3079, %s: the Store, the keys\' focus after Confirm', (
     openTab(core, focus, tab!, window);
     // The tab's own moment has come before the tile is walked to: the tile's press alone is measured.
     picture(core, focus);
-    expect(walkTo(core, focus, tile), `the focus comes to ${tile}`).toBe(true);
-    const before = core.screen().moment;
-    expect(takeIntent(core, focus, composed(core).controls, { kind: 'confirm' }), `Confirm on ${tile}`).toBe('screen');
-    expect(core.screen().moment, 'the press laid another moment').not.toBe(before);
+    const before = comeTo(core, focus, tile);
+    expect(focus.peek(core.screen(), composed(core).controls), `the focus comes to ${tile}`).toBe(tile);
+    expect(before, 'a step brought the focus to the tile').not.toBeNull();
+    expect((core.view() as StoreView).picked, 'the tile the focus came to is the thing picked').toBe(tile.slice(TILE.length));
+    expect(core.screen().moment, 'the pick laid another moment').not.toBe(before);
     picture(core, focus, true);
     const after = picture(core, focus);
-    console.log(`O3079 ${window}: Confirm on ${tile} (tab ${tab}; store/${before} -> store/${core.screen().moment}): the focus on ${after}`);
+    console.log(`O3079 ${window}: the focus come to ${tile} (tab ${tab}; store/${before} -> store/${core.screen().moment}): the focus on ${after}`);
     expect(after, 'the lead\'s YES of Dec 3, 2026, 4:12 PM MT: "a new moment of the same screen keeps the control if it still takes a press"').toBe(tile);
   });
 });

@@ -1,3 +1,734 @@
+## Dec 13, 2026, 1:03 AM MT. A TAP ON A DIMMED TOOL OPENS ITS REASON (the lead's pr248 (3))
+
+Branch agent/screens-small-bars, over 4466751c8e8e23fce7af328dd320376cebc5fbf5. src/data/MANIFEST.json and the
+stored rides: NOT MOVED. Three commits: the failing test (a1f7c734737f462150d17fd2a21b348aee05675f), the cure
+in src/app/core.ts alone (41a7a2f7d47b2326be997f778c3544a3ba902355), this record.
+NOT RUN on this head: the quick list, the whole test, the build, the hostcheck, any page check, any still. No
+browser has shown it: MEASURED through the doors the page uses for a finger (Core.handRest, Core.handLift).
+
+### WHAT A PLAYER SEES
+
+On the Level up hand with a finger: a tap on a round tool that is dimmed (used, none held, nothing to act on)
+now opens the tool's words, what it does and why it is dim, in the place where a finger at rest opens them.
+Nothing of the hand changes by it. The words go when the finger lands on the hand again (a second tap on the
+same tool closes them), when a focus comes to a control of the hand, and with the hand. A tap on a tool that
+can act still acts and opens no words. A finger at rest still reads and never acts (pr248 (3) (ii)).
+Keys and controller: on focus, as before (not touched).
+
+### THE RULING AND THE PICK
+
+The lead's pr248 (3) of Dec 13, 12:37 AM MT: "a tap on a DIMMED tool opens its reason too, since a dimmed tool
+takes no other input (SCREENS-run.md l.1049, LR493: on a tap or on focus). Keys and controller: on focus."
+kit/addenda/037 rule 5: "their reason on demand".
+PICK (one), marked at `tipped` in src/app/core.ts and in the head of the test, each with its undo: the ruling
+names no END of the reason. It stands until a finger lands on the hand again, a second tap on the same tool,
+a focus come to a control of the hand, or the end of its hand. To undo an end: its one line at handRest,
+handLift, handFocus or restStep.
+
+### MEASURED, each file alone (vitest, --fsModuleCache=false, niced, nothing beside)
+
+- tests/app/tap-on-a-dim-tool-opens-its-reason.test.ts: before the cure exit 1, 4 failed of 4, each at the
+  dim tool's tap (expected [] to equal the two lines; the clauses of the ready tools before it pass); after
+  the cure exit 0, 4 of 4. One clause a window.
+- The neighbours that go through the same doors, each exit 0: hand-rest 9 of 9; hand-focus 5 of 5;
+  hand-rest-clock 5 of 5; no-tool-caption-at-rest 12 of 12; dim-tool-says-why-in-helpers-place 12 of 12;
+  hand-sheet-every-window 12 of 12; hand-one-open-ipad 9 of 9; hand-open 13 of 13.
+- The type check: exit 0, before the red commit and after the cure.
+
+### OWED WITH IT
+
+The page's own part is READ, not measured: src/app/game.ts tells the landing on a dim tool to the core
+(controlAt with the dim ones) and acts at a lift only on a control that can act. A page check that taps a
+dim tool in a browser is owed with the join of the laid files.
+
+## Dec 13, 2026, 12:47 AM MT. THE LAYOUT OF RULE 8: the Level up hand laid by a script, the phone held on its side first (sa145, sm108)
+
+Branch agent/screens-small-bars, over 4bd8e213c772022065b4145f8cd9b4208fde177c. src/data/MANIFEST.json and the
+stored rides: NOT MOVED. Three commits: the failing test by boxes with the plan's figures (e5257d4ac2763d73702933f51402726b46de14dc), the script
+and the 24 files it lays (241f1588f723a41c9ef3730598ae6cde23608036), this record.
+NOT RUN on this head: the quick list, the whole test, the build, the hostcheck, any page check, any still.
+
+### WHAT A PLAYER SEES
+
+NOTHING NEW YET ON THE PAGE. This head holds the script, the 24 files it lays for the phone held on its side
+(8 moments of the hand, each at Text 100, 125 and 150) and the test that asks them by boxes. The page still
+draws the carried files of src/ui/layouts/level_up/. The join of the laid files into the page is the next
+piece, after the first still has been read by the lead.
+
+What a laid file holds, top to bottom: LEVEL UP in letters of 44 pt on a soft dark plate, the small pill with
+the level and the count of level ups left, the hint on its shade, three cards in a row in the middle of the
+window, four tools at the bottom with no line of words under them. Gold, kills and Pause stand where the HUD
+has them, dimmed, touched by no piece of the hand; the XP bar at its place; the build's rows lit over the dim.
+
+### THE FIGURES (MEASURED by `node src/ui/lay-hand.mjs --fit`, window 852 by 393 pt)
+
+- One margin: 24 pt (the bottom inset 20 of rules.json plus 4, by 038 l.42; the plan's own case names an inset
+  of 21 and a margin of 25). The ink of LEVEL UP 24 under the top, the tools' rim 24 over the bottom.
+- Text 100: cards 196 by 169.4 (the plan's 171 made shorter by the guard of 038 l.43), the tags' top 121.0
+  against the guard 121.0, both gaps 18.6.
+- Text 125: cards 196 by 171, the tags' top 122.8, both gaps 13.3.
+- Text 150: cards 196 by 179.6 where a card needs it (a hand with shorter words: 171), the tags' top 121.1,
+  both gaps 4.5 (8.8). All 24 files fit in height; the cards keep their width of 196 at every Text size.
+- Tools 48 by 48, 16 apart; a count plate 20 across on the rim, up and to the right; Skip's plate on their line.
+
+### WHAT DOES NOT FIT AS THE PLAN DRAWS IT (figures for the lead)
+
+THE HINT AT TEXT 150. Its letters are 376.4 pt wide (by src/ui/face-widths.json; the same figure as the
+measure of 038 l.56), with its shade 406.4. In the middle of the window the shade would begin at x 222.8 and
+the letters at x 237.8; the build's rows end at x 237 and stand from y 55 to y 119; the shade stands from
+y 87.1 to y 112.6. In the middle the shade would lie 14.2 pt on the rows and the letters 1.2 pt nearer than
+the 2 pt of clear. The widest shade that stands in the middle and clears the rows by 2 pt is 374 pt. Two
+lines do not fit in height (the cards need 179.6 and the gaps are 4.5). At Text 100 (270.9 wide) and Text 125
+(338.7 wide) the line stands in the middle and clears.
+PICK taken (marked in the script and in the test, with its undo): at Text 150 the hint starts 2 pt to the
+right of the rows (x 239) and is 16.2 pt off the middle. Nothing is set smaller.
+
+THIS PICK IS WITH THE LEAD (pr247 (2) (c)): floor reader 5 passed picks 2 to 5 below and did not pass this one
+alone, for three lines stand near it: 038 l.21 ("a second line is allowed at 150%", written of the word on a
+card), 038 rule 3 (c) ("never moved off centre to make room", written of the height) and 037 rule 8 ("What
+does not fit comes to the lead as figures"). It stands in the head as a working pick meanwhile.
+
+### NOT HELD BY THE TEST (both the app's builder's, owed with the join into the page)
+
+- Rule 3 (a) of 038 is held at the reference inset of rules.json alone. The home bar's case of 038 l.42 and
+  rule 11 (the inset a device reports: 21 giving 25 and 25) is not held here.
+- The hint is laid in every moment, whatever the last input was (037 rule 15: on a hand where a finger was
+  the last input; rule 8: the detail strip in its place with keys or a controller).
+
+### THE MEASURE OF FIT OF DEC 5 STANDS (MEASURED 12:16 AM)
+
+src/data/catalogue.json, relics.json and weapons.json are byte for byte what they were on Dec 5; the words
+under card.* and run.card.* went from 190 keys to 192, none changed; the ranked cards are the same 72. No
+name, tag or line of today is longer than that measure knew.
+
+### STAND-INS, said in every file under `proposals`
+
+- The four tools are the kit's small button at 48 by 48 pt with its count badge, not the round tool of row
+  O3525 (SHEET-TOOLS.md).
+- The plate behind LEVEL UP and the shade behind the hint are plain fills, not painted.
+- A partner's small icon carries no mark EVO: the game has no such word (said to the keeper).
+- The field under the hand is the stand-in of the carried file; the HUD's clock stands in the file as the HUD
+  has it.
+
+### PICKS (each marked at its line with its undo; read by floor reader 5 against 037 and 038)
+
+1. The hint at Text 150 starts 2 pt right of the build's rows where its line in the middle would lie on a row
+   (038 l.43 "never covered"; l.29 is silent on its place across). Undo: `hintX` is `mid` alone.
+2. The margin is never less than the window's own bottom margin of rules.json. Undo: drop that term.
+3. In a pick step of Hold or Banish the step's own words stand in the hint's place; the heading stays
+   LEVEL UP. Undo: the hint's key in every moment.
+4. The small measures under `picks` of src/ui/lay-hand.inputs.json (pads, pips, a partner's icon, the leading
+   of a card's line, the two plain fills). Undo: the figure there, and the script lays every file anew.
+5. The tag's rise of 7.5 pt of the computer (038 l.35) is taken for every window. Undo: its figure.
+
+### THE TEST AND ITS TEETH (MEASURED, each ride alone)
+
+tests/ui/lay-hand.test.ts, 11 clauses: the files are what the script lays; F1; the rows lit over the dim; the
+guard of the tags; 038 rule 3 (a); rule 3 (b) and (c) with the order top to bottom and the hint's place; the
+plate behind LEVEL UP (sm108 F4 (c): at most 276 wide, 2 pt clear of the health bar and the gold plate); the
+floors of LR125 (48 by 48 pt, 11 pt); the cards' width, row and words; the tools with no caption and their
+count plates; the page's composer lays every card and tool as a control at its box.
+- RED: the test and the figures alone, without the script and its files: exit 1, 11 failed of 11, by its own expects.
+- GREEN: exit 0, 11 of 11. The type check: exit 0.
+- Control 1 (ten laid files spoiled, one for a clause): exit 1, 11 failed of 11, each by its own spoil.
+- Control 2 (the hint of Text 150 put back in the middle): exit 1, 3 failed, 8 passed: the hint's clause and
+  the rows' clause among them. After each control the script laid the files anew, md5 as before.
+
+### NAMED FOR ANOTHER ROW'S OWNER (nothing of it in this head)
+
+At G3's join over the ninth's main, src/app/game.ts: the world's card is told `!driven || dev.cardTold === true`
+(row O3102), the kit's card `!driven` alone (row O1871). Whether a driven page that names `dev.cardTold` lets
+the kit close its bitmaps too is open: no test of either row asks it. For O3102's owner to say.
+
+### OWED NEXT
+
+The first still of the phone held on its side (tests/ui/laid-hand-still.mjs, written, not run: a still run is
+K1's line); the fit of three groups of the plate on demand at Text 150; the computer and the upright phone;
+the iPad as the computer scaled; the join into the page; then O3473.
+
+## Dec 13, 2026, 12:24 AM MT. ROW O3507: no caption under a tool of the Level up hand at rest; A CLAUSE TURNED (pr238)
+
+Branch agent/screens-small-bars, over ce418e25faa76b970645332a09554d3af3f35018. src/data/MANIFEST.json and the
+stored rides: NOT MOVED. Four commits: the row's red test (4e02cd02ce94a86871ac162ca69fe443cf9d1f58), the
+clause turned (dd5569cd5081748b488abc76ce982e207cc268f9), the cure (ecd2796ef57aebb8a2fa1aa0fbcd722a3ce0d587),
+this record.
+NOT RUN on this head: the quick list, the whole test, the build, the hostcheck, any page check, any still.
+
+### WHAT A PLAYER SEES
+
+On the computer and the iPad the four tools of the hand (Reroll, Hold, Banish, Skip) stand with no line of
+words under them. With the focus of a mouse, keys or a controller on a tool, or a finger resting on it, what
+the tool does opens, and beside it the reason where the tool is dim; the focus gone or the finger lifted, the
+words go. On the phones the same words now open on the focus too. Rule: kit/addenda/037-level-up-is-a-moment.md
+l.128 (rule 2 (e)), l.130 (rule 4), l.131 (rule 5).
+
+### A CLAUSE TURNED: tests/app/dim-tool-says-why-in-helpers-place.test.ts (row O3226's test: floor reader 7 wrote it,
+V1 brought it byte for byte in b996d8a735817c8fd6b83b3f01710d4e0bf590d5; turned by me on floor reader 7's YES by path of 12:16:10 AM for md5
+c8c27853b71997cc6f5dea9c347b6b22)
+
+- (a) BEFORE it asked: on the computer and the iPad a ready tool shows its helper line under it at rest and a
+  dim tool its reason there at rest (game-plan/LEAD-RULINGS.md l.473, LR350; game-plan/SCREENS-run.md l.1049).
+  A line at rest is what 037 rule 2 (e) takes away; a dim tool's reason is "on demand" by rule 5.
+- (b) NOW it asks, on every window of config/showcase.json, of a ready tool and a dim tool alike: at rest no
+  line of a tool's caption; with the focus on a tool what it does once, its reason once beside it where the
+  rules tell it dim, no line of another tool; the focus gone, nothing. By a finger at rest on a tool the
+  same words, by its lift nothing.
+- (c) ITS TEETH, by made cases (three made hands on four windows; no stored ride holds a caption line),
+  MEASURED alone: without the cure exit 1, 12 failed of 12 (the computer and the iPad at rest, the two phones
+  at the focus on Reroll); with the cure exit 0, 12 passed of 12. A CONTROL (a scratch copy that owes the
+  help line alone, over the cure; taken out after): exit 1, 12 failed of 12, every red at a dim Reroll (no
+  item, fixed, used) with its reason among what was received, none at a ready tool. A SECOND CONTROL (the finger's rest owes
+  the help line alone): exit 1, 12 failed of 12, every red at a finger at rest on a dim Reroll, none at the
+  focus.
+- (d) The row's own test tests/app/no-tool-caption-at-rest.test.ts: red 12 of 12 at 4e02cd02, exit 0 and 12
+  passed of 12 with the cure. Type check exit 0, 0 lines.
+- Read by floor reader 5 before the rides (his GO of 12:19:05 AM) and before the commits (his line of 12:22:49 AM);
+  the prober's line of 12:17:36 AM.
+
+THE NEIGHBOURS, MEASURED with the cure on the tree and before the turn (135 files of tests/app and tests/ui
+that name the hand, each alone, 11:21 PM to 12:06 AM): 134 exit 0, 2,272 tests passed, no time limit met; the
+one exit 1 was the file turned above (6 of 6, looked for).
+TWO SLIPS, mine: (1) three rides went by one small script without a line (12:08 AM); the prober ruled them
+measures of that one text and of nothing after, and each was ridden anew, singly, on the text that stands.
+(2) I laid a turned text on floor reader 7's file on my tree and rode it before asking his YES. Both said to
+floor reader 5 and the prober at 12:09 and 12:13 AM; nothing was committed before the yes, the line and the
+read.
+
+NOT IN THE PIECE: the round form of the tools, their count badges, the key caps by the last input, the let-go
+line of addendum 053.
+NOT RIDDEN: tests/ui/caps-on-plates.test.ts, tests/ui/binders/g2-hand-names-made.test.ts.
+PICKS, both marked in the turned test's head with their undo (floor reader 7's read; named to the lead by
+him and by floor reader 5):
+- PICK (i): with the focus on a dim tool what it does AND its reason stand, two lines, as built; LR350 said
+  the reason in the helper's place, instead of it. To undo: a dim tool owes its reason alone.
+- PICK (ii): a finger at rest on a tool opens the same words. 037 rule 4 by its letter gives the finger's
+  rest to a card; SCREENS-run.md l.1049 says "in a tooltip on a tap or on focus (LR493)". The lead's to rule.
+NOT HELD by the turned test: that keys, a controller or a pointer bring the focus (told by core.handFocus).
+
+### TWO MENDS OF THE ENTRY BELOW (11:05 PM, Dec 12)
+
+- Its line "metFoot 172, 351, 49, 1129" names four figures for five rides: the third ride met no bar
+  (metFoot 0), by my notes of that measure.
+- pr238 (d) of the small bar ride is now MEASURED GREEN by the capture builder (his mail of 11:55 PM: exit 0,
+  7 of 7, 547 s, on ce418e25). STATED by him: the three-step ride is seed 20261202; the comment at l.35 of
+  tests/app/small-bar-ride.test.ts names 20261203. OWED by me: that comment mended on a later head, with the
+  file ridden.
+
+## Dec 12, 2026, 11:05 PM MT. TWO RECORDS OF CLAUSES TURNED (the lead's pr238 and sa144): the small bar ride; the sticks
+
+Branch agent/screens-page-join, over e44ce63b15a6833f84b8647220431065fa8ee114. src/data/MANIFEST.json and the
+stored rides: NOT MOVED (three files under tests/app and this report; no line of src).
+NOT RUN on this head: the quick list, the whole test, the build, any page check.
+
+### A. THE SMALL BAR RIDE, pr238 (b) and (c): clause 2 of tests/app/small-bar-ride.test.ts, "moved for nothing"
+
+WHAT IT ASKED AND ASKS:
+- before e44ce63b: where the BARE marker's END meets no bar of a body whose arrow is laid, the cleared marker
+  is where the bare one is.
+- at e44ce63b: the same wherever the marker met no such bar ON ITS WAY (from where it first lay to where the
+  bare one ends); of a step that met a bar on its way alone: not across, nothing more.
+- now: of such a step all that is asked of a step whose bare marker ends on the bar: up over bars of the
+  window's lower half, down under bars of its upper half (of both halves, neither), never across; and, as of
+  every marker-step, the cleared marker over no such bar, in the window, on no new part of the HUD's top.
+
+THE COMMITS:
+- dac9dba574d36972ef8b1bf878a43135e501f06e: RED. The judging of one marker-step drawn out as
+  tests/app/marker-step.ts `judgeStep` (as e44ce63b held it inline), the ride calls it, and eleven cases of
+  made boxes in tests/app/marker-step.test.ts. MEASURED alone: the cases 3 FAILED of 11 ("up where the bar met
+  on the path is of the upper half: wrong"; "down where the bar met on the path is of the lower half: wrong";
+  "THE SAME QUESTION, AT THE END AND ON THE WAY"); the ride 7 of 7 (384 s); type check 0 lines.
+- cc4647e740034241aed40c3df006db26949d9ede: THE CURE. One question, `againstOf`, put to a bar met at the end
+  and to a bar met on the way. MEASURED alone: the cases 11 of 11; the ride 7 of 7 (386 s; in its five rides
+  wrongWay 0, movedForNothing 0, metOnWay 0); type check 0 lines.
+
+THE LEAD'S FOUR CASES, each by its name in the file: "moved with no bar on the path: moved for nothing" (green
+on both commits); "straight down under an upper bar met on the path: let through, and said met on its way"
+(green on both); "across, a bar met on the path: wrong" (green on both); "up where the bar met on the path is of
+the upper half: wrong" (RED on dac9dba5, green on cc4647e7).
+
+NOT SHOWN ON A RIDE HERE: no stored ride of the showcase on this head takes the way alone (metOnWay 0 in five
+rides; every bar met is of the lower half: metFoot 172, 351, 49, 1129, metTop 0). pr238 (d), the three steps of
+the ninth round's cut (33869, 33906, 33907 of the upright phone's ride), is the capture builder's measure.
+THE BOXES OF THE CASES ARE MADE: whole counts of a made unit, lengths of no window and no file of the game.
+
+### B. THE STICKS, sa144: the two turned clauses of tests/app/stick-anew.test.ts, and the fixed stick
+
+AS BUILT is src/app/inputs/touch.ts as 889fef6cf7aadf3c052ad603946f54e2e6516072 holds it (blob 273e39ce03767048e7e6bce570f6b762ea4418fe):
+that commit is the parent of 585bc6090d2b0d55e6d3886867cad51265cfd72d, the commit that changed touch.ts (to
+blob c43228dca5afb8f85fb1bbd2b9860db41078822c, which this head holds). The test file is this head's
+(blob 5abe16efba895e39878020d1eb6106b24c91dc50), unchanged since 585bc609. No file was changed for this record:
+the as built touch.ts was written into the tree, the one file ridden alone, and the path restored (status 0
+after, the blob read back).
+
+(1) THE TWO CLAUSES AS TURNED, AGAINST touch.ts AS BUILT. MEASURED: 2 FAILED, 14 passed of 16.
+- "A (O1874, narrowed by sa142 (a)) > floating: it keeps its anchor: the middle stays where the thumb landed,
+  the thumb leans from it as it rests, and back on its landing it leans nothing": fails at
+  tests/app/stick-anew.test.ts l.175.
+- "B (O1929) > with the stick held no finger waits: the thumb keeps the stick, and the other is no stick when
+  the thumb lifts": fails at tests/app/stick-anew.test.ts l.276.
+  Each: "expected { pointer: 1, middle: ... } to deeply equal ...": as built the middle is anew where the thumb
+  rests; the clause asks the middle where the thumb landed.
+AGAINST THE CURE (this head): 16 of 16.
+What each asked before 585bc609 (the pick of Dec 6): a held thumb has the Floating stick's middle anew where it
+rests and leans nothing until it moves. What each asks now (sa142 (a)): it keeps its anchor and leans from it.
+
+(2) THE FIXED STICK NEVER HAD THE FAULT. Its case stands in the same file: "A > fixed: the middle is the place
+the page hands as the ride goes on, as `begin` has it" (a thumb down before the screen, slid while it stood,
+still down as the ride goes on, the stick set to fixed). MEASURED: GREEN against touch.ts as built and GREEN
+against the cure. WHY, by the lines of touch.ts as built (889fef6c): l.153, `anew` calls
+`this.begin(this.pointer, this.at.x, this.at.y, restAt)` for a thumb held through the screen; l.80, `begin`:
+`this.origin = this.floating ? { x, y } : { ...restAt }`; l.81 keeps the thumb's place. So with the fixed stick
+the middle is the stick's place and the thumb leans from it at once: its offset steers from the first live
+step, as built. The cure (this head, l.165 and l.166) sets the same middle, `{ ...restAt }`, and leaves the
+thumb's place. The fault was the Floating stick's alone (l.80, `{ x, y }`: the middle anew under the thumb,
+so no lean). THE CLAUSE STAYS AS A GUARD.
+NOT MEASURED: the fixed stick against touch.ts as built through the core (clause (a) of
+tests/app/held-key-steers-after-a-hand.test.ts takes Floating first and stops there as built); the fixed stick
+on the built page; a real finger.
+ONE THING NO CLAUSE ASKS, said: a thumb held through a screen while the mode is turned from fixed to Floating.
+As built the middle came anew under the thumb; on the cure it stays the fixed stick's place. The clause "the
+mode is the one that stands as the ride goes on" turns Floating to fixed alone.
+
+## Dec 12, 2026, 10:31 PM MT. O3400 CURED: what is held down steers from the first step after a hand
+
+Branch agent/screens-page-join, over 985e4facd (the section below). ONE head: ec44822e67a01e9b6fa4d8ba08f69be748aebf78.
+src/data/MANIFEST.json and the stored rides: NOT MOVED by these commits (READ: a stored ride goes by the core's
+door; the cure lies in the app's reading of what is down, not in the rules).
+
+WHAT A PLAYER MET: he holds a Move key, a stick of the controller or a thumb on the touch stick, a Level up hand
+opens, he takes a card, and the knight stands still until he lets go and presses again.
+
+THE RULINGS: kp105 (2) (row O3400, the first ten minutes); the lead's sa142 of 9:57 PM MT for the touch stick:
+(a) a thumb anchored before the hand and still down keeps its anchor and steers from the first live step,
+Floating and fixed; (b) a finger that came down inside the hand holds no anchor: in the lower 40 percent it
+becomes the stick's thumb at that step (Floating: no direction until it moves; fixed: its offset at once),
+above it it steers nothing.
+
+THE COMMITS, in their order:
+- 8dc6db5e: RED, tests/app/held-key-steers-after-a-hand.test.ts (keys, click, tap, pad).
+- 30e148a4: THE CURE for keys and the controller: src/app/steer-rest.ts `HeldKeys`, src/app/game.ts `steerAll`.
+- 081df455c57a04c8d1ecb119e52048e84499ae28: tests/app/held-key-page-check.mjs, the built page's hold.
+- 889fef6cf7aadf3c052ad603946f54e2e6516072: RED for sa142: two clauses more of the same test file, (a) and (b).
+  MEASURED alone: 1 failed, 7 passed of 8. (a) Floating red; (b) green as built, by intent. (a) FIXED IS NOT
+  SHOWN RED: UNKNOWN whether it was red as built (floor reader 5's read: likely green; it stands on its control).
+- 585bc6090d2b0d55e6d3886867cad51265cfd72d: THE CURE for the thumb: src/app/inputs/touch.ts `anew` (19 in, 5 out).
+  Two clauses of tests/app/stick-anew.test.ts TURNED by the ruling (they held the pick of Dec 6 for a held
+  thumb; MEASURED 2 failed of 16 as they stood); a comment of
+  tests/app/controller-lost-held-key-thumb-click-moves-nothing.test.ts mended, no expect.
+- 34e83be724869f6eddf00e9da517d03c175b2070: tests/app/stick-anew-check.mjs, ride A turned to sa142 (a).
+- ec44822e67a01e9b6fa4d8ba08f69be748aebf78: the same check takes `--as-built` (dist ridden as it lies).
+
+PICKS, each to undo by one line:
+1. The thumb keeps its anchor after EVERY screen that stood over the ride (a chest, a Pause), not the hand
+   alone: the stick has one telling of a ride that goes on. To undo: the page tells which screen stood.
+2. The stick's mode is read anew as the ride goes on, for a held thumb too.
+3. After Controller lost the core's wait for a steer at rest (I5) holds the knight, for both modes.
+NOT TURNED, named: a thumb held through a hand that a KEY or a controller's button takes is told to the core by
+no one until it moves or a touch lands (the page tells the stick only while the pointer is the last device).
+O3221: its cause is NOT the same. It is the opposite rule (I5: after Controller lost is cleared a held thing
+steers only after it has been at rest), held by the core's wait; this cure leaves it as it stood.
+
+MEASURED on my seat, each file alone, niced:
+- held-key-steers-after-a-hand 8 of 8; stick-anew 16 of 16; controller-lost-held-key-thumb-click-moves-nothing
+  12 of 12; the type check 0 lines. Before the last edit of comments, also green alone: touch-chase 15, tap 6,
+  inputs 16, stick-look 19, touch-rows 10, steer-rest 6, store-seams 30.
+- THE BUILT PAGE, keys and the controller (d.sh, 9:54:55 to 10:00:58 PM MT): held-key-page-check before the
+  cure exit 1, "3 FAILED" (click, tap, pad); after, ALL PASS; old-steer-page-check 0; hostcheck --no-build 0.
+- THE BUILT PAGE, the thumb (e.sh, 10:18:12 to 10:30:12 PM MT), one try, all seven as looked for:
+  stick-anew-check on the build of 081df455: exit 1, three lines FAIL, A1, A2 and A3 of ride A and no other
+  ("the stick's middle is still where the thumb first landed, (589.5, 2504.9): it is (785.0, 2504.9)"; "the
+  lean is {"x":0,"y":0}"; "he went (0.00, 0.00) over 8 steps"); the build 0; the same check on the cured
+  build, the upright phone: PASS (the lean {"x":900,"y":0}; he went (0.53, 0.00) over 8 steps);
+  held-key-page-check ALL PASS; old-steer 0; hostcheck 0; the stick's check in the iPad's window (opened as
+  tests/app/true-window.mjs opens it): PASS, the page paused itself and was resumed 9 times in ride A and A1
+  to A3 held; its ride C NOT MEASURED there by its own note (the lowest card lies above the zone).
+  Lowest free 4,178 MB; no browser alive after.
+
+NOT MEASURED: the fixed stick on the built page (the page rides the stick as it comes, Floating; Node holds
+both); the phone held sideways; a real finger on a real phone. NOT RUN: the quick list, the whole page check,
+the whole npm test.
+
+## Dec 12, 2026, 9:36 PM MT. O3186 CURED: a press that changes the moment leaves its list where it stood
+
+Branch agent/screens-page-join, over 88e5989efa354876dc42ea6b2f4dba58926f41f3 (the section below).
+src/data/MANIFEST.json and the stored rides: NOT MOVED by these commits.
+
+WHAT A PLAYER MET (floor reader 7's finds): on a computer or an iPad the Bestiary's grid, scrolled far down,
+jumped under the pointer as a tile was pressed and its page opened beside the grid.
+
+THE COMMITS, in their order:
+- 4946a6a6a1bd971f16feda70a2c94bacba3a1f0a: tests/app/list-jumps-page-check.mjs alone (317 in), floor reader 7's
+  check of the built page, RED at 88e5989e.
+- ccd8052e842097152361d8ed4e093f4f0ba1944e: tests/app/pressed-keeps-its-list-place.test.ts alone (134 in), the
+  same fault under Node, RED: 3 failed of 6.
+- 7aac66c36e627269e0c9fedb06bb95f815366748: THE CURE. src/app/places-under.ts (28 in): `pressedPlaces`, pure, the
+  places of the list or lists the pressed control stood in. src/app/game.ts (7 in, 2 out), `refresh`: where a
+  moment of the SAME screen comes after a press, those places are given to `placesAs`. One more use of
+  `placesAs`, no second keeper (the lead's sa136). The plan: game-plan/rulings/LR511.md l.173, (ad).
+- 518a016ffa27969e3257a09f127b375ebb7fa730: the Node test mended (8 in, 3 out): every window is walked and none
+  passes with nothing asked (floor reader 5's remark at his read).
+
+PICK: the place is kept by the list's NAME; a list of the same name that no longer holds the control is not
+spoken of by the plan. To undo: the page gives `placesAs` no place of a press.
+
+MEASURED on my seat, each alone, niced:
+- The Node test: 3 failed of 6 on ccd8052e; 6 of 6 on the cure and on the mend.
+- Neighbours on the cure: tests/app/buy-cancel-keeps-list-place.test.ts 10 of 10; pressed-brought 8 of 8;
+  pressed-brings 10 of 10; export-notice-list-moved 13 of 13; tests/ui/patience.test.ts 5 of 5 (350 s; a first
+  ride ended at my own limit of 250 s, exit 124, and judged nothing); the type check 0.
+- THE BUILT PAGE, BEFORE (88e5989e's build, 9:03:57 to 9:04:32 PM MT), the check's own line, word for word:
+  "list-jumps: FAIL  wide, codex_bestiary: THE LIST JUMPS under a press that changes the moment: 3 of 6"
+  ("bodies" at its end, 19758 of 19758; after the press the list stands at 19411; 347 dots apart). The check
+  says 3 of 6; my commit message of ccd8052e says three of the Node test's six clauses: two counts of two things.
+- THE BUILT PAGE, AFTER (one script on floor reader 5's line under the prober's terms, 9:33:11 to 9:34:41 PM MT,
+  HEAD 518a016f, one try): the build exit 0 (20 s, 1 MB); the check wide exit 0 and ipad exit 0, each
+  "THE LIST STANDS BY THE SHORTEST MOVE under a press that changes the moment: 0 of 6", last line
+  "list-jumps: PASS"; hostcheck --no-build PASS. Free disk 4,179 MB at its lowest; no browser left alive.
+- A SCRATCH WALK under Node, in no commit: the six screens of the row in the four windows, each moving list at
+  its end, its first and last whole control pressed. 358 presses changed the moment: at 296 the list stood; at
+  30 it moved by the shortest move (the control's place in the list was another); at 32 the control stood in
+  that list no more, and at none of those did a list of that name move (the pick's case: 0).
+
+NOT MEASURED, said plainly:
+- The built page was ridden NARROWED (Bestiary, the grid, a list at its end, 3 presses a moment, wide and ipad).
+  The check says itself: a PASS of this ride is no green of the row. The other five screens and the two phones
+  stand on the Node walk alone.
+- A press by the keys or by a controller on the built page.
+- The quick list and the whole npm test: NOT RUN. The whole page check: NOT RUN on this head.
+
+SLIPS OF MINE, in the record:
+- The message of 518a016f says "6 in 3 out"; the commit is 8 in, 3 out. It also names a time I had not read.
+- The tree was not read by write-tree before the first two commits of this piece (the prober's ruling took it).
+
+## Dec 12, 2026, 8:34 PM MT. OVER THE JOINED HEAD: one draw() lays the screen that stands (O2984), and the cause of the `face` line that fell (the lead's sa137, sa140 (2))
+
+Branch agent/screens-page-join, over afc1d3fce4987191999601f5ed7109f6930aaff8 (the section below).
+src/data/MANIFEST.json and the stored rides: NOT MOVED by these commits.
+
+THE COMMITS:
+- 3155eb49c3f3606c95c2328d2ed09cae9e3ea2f8: THE CURE OF O2984, src/app/game.ts alone (8 in, 1 out). `draw`
+  lays the screen, and after every wait it asked for lays it again, while a wait is asked. PICK: the loop types
+  no count of turns (to undo: the line as it stood, which counted them by the waits of the first laying).
+  Its failing test stood in the tree already: tests/app/draw-stands-check.mjs.
+- 70c577521c9f1f4bd7ad8e15e9285a68d18e9eda: tests/app/page-check.mjs alone (12 in, 2 out): the key line of the
+  part `face` prints what it stood on. No clause changed. AT ORIGIN (pushed 8:32 PM MT on floor reader 2's
+  PASSED for the prober, read back).
+- The commit this section rides in: the same line reads the steer when it stands and ends its wait where a
+  hand opens (PICK, below); the keydown listener of the check is laid once on a page.
+
+MEASURED on my seat (logs in scratch /tmp/t60/tips/o2984/ and /tmp/t60/tips/face/):
+- O2984 RED before the cure, on the built page of afc1d3fc: draw-stands on the chest exit 1; 10 of 13 looks hold
+  in each of the four windows (chest_peak_five, chest_peak_one, chest_peak_three do not).
+- O2984 GREEN on a build of 3155eb49's bytes: draw-stands on the chest at Text 100, 125 and 150, each exit 0,
+  13 of 13 looks in each of the four windows; hostcheck PASS; tests/app/press-after-page-page-check.mjs
+  58 PASS, 0 FAIL; type check 0.
+- The part `face` alone on that build with 70c57752's line: 102 PASS, 0 FAIL.
+- The part `face` alone on that build with this commit's line (8:39 to 8:41 PM MT): 102 PASS, 0 FAIL; the key
+  went down at tick 296, the steer read left at 302, the wait was counted at 362.
+
+THE CAUSE OF THE `face` LINE THAT FELL (the whole page check on 9a06aaf3, 921 PASS, 1 FAIL: "wide: face by the
+mouse: a key steers him left while the pointer, to his right, still tells 1", steer 0,0):
+- READ, the failing run's output: the line printed the steer, the told side and the count of tellings, and no
+  more: not the screen, not the tick, not whether the steps waited for were counted. Its stall table: the page
+  of that ride drew 169 pictures of a ride; the like page drew 63 in the green whole run before it and 68 and
+  65 in the two rides of the part alone. One wait of 20 s ran its time out: the clock stood.
+  (A FIGURE SET RIGHT: my mail of 8:30 PM MT gave "63, 56 and 59"; 56 and 59 are the right stick's page, not
+  the mouse's. The like page's counts are 63, 68 and 65.)
+- MEASURED under Node (scratch tests, ridden alone, not committed; the wide window, the showcase's seed, the
+  sides told at the ticks the fallen ride logged, a key steering full left from tick T):
+  T 288 to 296: the first Level up hand opens at tick 425; T 297 to 299: at 405; T 300 to 302: at 425;
+  T 303 to 307: at 346 to 348, that is 41 to 44 steps after the key; T 308 to 317: at 493.
+  With no key at all it opens at tick 475 (471 with no side told either).
+  The steer stands at full left at the hand's opening. Under the hand the page tells the rest (a ground that
+  is no ride steers nothing: src/app/game.ts `steerFromKeys`), and the state reads 0,0 from the 28th page step
+  after the opening; 2 steer inputs are logged.
+- The line waits the steps of one second (the data's step rate) after the key. The fallen ride told its last
+  side at tick 230; the green rides at 217, 222 and 223. In the green ride of 8:27 PM MT the key went down 72
+  steps after that telling (tick 295; read at 355; counted). 230 and 72 make 302: at the edge of the window in
+  which the hand opens inside the wait.
+- MY READING: neither the script nor the game lost the key. The game took it and steered left; the first hand
+  opened inside the line's wait; the wait ran out uncounted and the line read under the hand, where a held key
+  steers nothing by rule. NOT PROVEN on the page: the fallen log cannot say it; the line now prints the facts
+  that would. NOT MEASURED: that a key still held steers again once the hand is answered.
+- PICK of the check (no line of the plan speaks of a check's wait): the line reads the steer as soon as the
+  state says left, and its wait ends at the steps counted or where a hand stands; the told side and the count
+  of tellings are read after the wait, as before. To undo: the steer read after the wait.
+
+NOT RUN: the whole npm test; a whole page check over this head; controller paging on my road.
+
+## Dec 12, 2026, 7:51 PM MT. THE JOINED HEAD: both page roads in one tree, and a press after a page first turns the list to the focus on every screen (the lead's sa130 (2), sa131, sa132, sa133)
+
+Branch agent/screens-page-join. It is the join of my ring head 25a5abc89652966a21ff371eba5499ca6a8a4528
+(agent/screens-ring-unseen) with the tools seat's b724df602be718b5e97f243365234f0b5ee3a336
+(agent/reader-o3110-codex-page-keys), then two commits of mine. It takes the place of 3252a41c, 25a5abc8 and
+b724df60 in the round after the ninth. Whether b724df60 stands over 02dfdff035c829feb1a1b9021385ca3a125d15e6 is
+UNKNOWN to me: that commit is not in my store.
+src/data/MANIFEST.json and the stored rides: NOT MOVED by my commits and NOT MOVED against b724df60 (READ: the
+diff of b724df60 to this head names 62 paths, none under src/data, replays or judged). Against my own 25a5abc8
+the merge brings the other side's 612 paths, src/data/MANIFEST.json and 7 paths of replays among them: they are
+that side's, as it holds them.
+
+WHAT A PLAYER SEES. In the Settings, with the keyboard, the player stands on a row far down a group (Show mount
+health bar, say) and pages the list back with the page key until that row is out of sight. Before, the next
+press acted on the row he could not see: an arrow moved the focus on from it, and Confirm changed its value
+unseen (Show mount health bar went from on to off; on the phones Touch stick mode from floating to fixed). Now
+the first arrow or Confirm after a page only turns the list back so the row in focus is in sight, and changes
+nothing; the press after that acts as always. On the Codex this was so already (the reader's road); now it is
+so on every screen a key pages.
+
+THE COMMITS:
+- de5a1db3: THE JOIN (two parents, 25a5abc8 and b724df60). One knot, src/app/game.ts, untied by me: the imports
+  a union; inside `intent` the reader's `shownFirst` block, `pressedOn`, his `pageStep` and `pageBy`, then
+  `takeIntent`, then my `pagedAt`. Both roads kept in that order; every test of both heads as written.
+- ef838dbb: THE RED ON THE BUILT PAGE, alone: tests/app/press-after-page-page-check.mjs (new, 179 lines).
+- 9a06aaf3: THE CURE, one line of src/app/game.ts: where my road pages a list the screen is marked as paged, as
+  `pageBy` marks it; the next arrow or Confirm is then asked of `shownFirst`.
+
+MEASURED on my seat (logs in scratch /tmp/t60/tips/join/ and /tmp/t60/tips/wp8/):
+- The join de5a1db3: type check 0; 22 files of both heads in one call, 272 passed of 272.
+- THE RED, on the page built from de5a1db3 (6:16 to 6:20 PM): the new check 13 FAIL, 45 PASS, exit 1: an arrow
+  after the page moves the focus to another row (7); Confirm after the page changes a value unseen (6).
+- THE CURE 9a06aaf3 (6:21 to 6:33 PM): type check 0; build 0; the new check 58 PASS, 0 FAIL; the ring out of
+  sight 29 PASS; the Pause by keys 28 PASS; the 22 files again, 272 passed of 272.
+- THE WHOLE PAGE CHECK on the page built from the bytes of 9a06aaf3 (6:36 to 7:45 PM): hostcheck PASS; the hand's three checks PASS (14, 12 and 24 lines); the page check 921 PASS, 1 FAIL, 43 stalls said. THE ONE
+  FAIL is a line of its part `face`, a live ride by the clock (wide: with Mouse control on Face a held key
+  steered him nowhere, steer read 0,0). That part ridden again alone on the same page (7:48 to 7:50 PM, on the
+  prober's line): 102 PASS, 0 FAIL, that line among them (steer -1000); it passed too in my whole run on
+  7c4fdcd5 (4:44 to 5:50 PM). READ: no line of this head turns the keys' steer on a ride. Held as a ride of the
+  clock that fell badly; its cause is UNKNOWN and it is 1 red of 3 rides of that line today;
+  then turn-focus 120 PASS, main-lock-tip-hover 5, plinth-turn 112, wheel-rest 5, pause-keys 28, ring-unseen 29,
+  press-after-page 58: 0 FAIL in each.
+
+PICKS:
+- The mark is set after a page alone. After a wheel or a finger that leaves the focus out of sight the next
+  press is NOT held by it: the reader's pick on his road (LR363), kept the same on mine. To undo the cure: the
+  mark out of the one line.
+- In the knot my const is named `places` (the reader's block holds the older name).
+
+NOT HELD, NOT RUN, said plainly:
+- The whole npm test: NOT RUN (the lead's rule for every owner).
+- No test under Node holds the wiring of the one line; the page check holds it.
+- The check rides the Settings by the keyboard. A controller's page (LT, RT, the right stick) on my road and
+  the other screens my road pages are NOT ridden by it; the line is one for all of them.
+- ONE ROAD FOR BOTH (one page length, the list that holds the focus) is a piece after the round, not here.
+- The first slip of this piece, for the record: the red commit and the cure's script were begun on a plan I had
+  named to the prober and not on his line. The lead ruled the measures stand after the prober's reading (pr195).
+
+
+## Dec 12, 2026, 5:52 PM MT. No ring of the focus round a control its list hides (the capture builder's finding of 4:25 PM)
+
+Branch agent/screens-ring-unseen, over 3252a41cd0873faaab163b1afc648bf2cf72f72e (agent/screens-strip), which is over
+e6621f0fdf6f2c4562263d43346b18fddb1ead77 and NOT over 02dfdff035c829feb1a1b9021385ca3a125d15e6.
+src/data/MANIFEST.json and the stored rides: NOT MOVED.
+
+WHAT A PLAYER SEES. With a keyboard or a controller the ring of the focus stands on a row of a list (the Settings'
+Display rows, say). The player then moves the list without moving the focus: by the page key (`]`, "Turn plinth right /
+Page down") or by the mouse's wheel. Before, the gold ring stayed drawn where the row had gone, outside the list's
+window, over whatever lay beside or under the list (the capture builder saw it over the panel beside the World Map).
+Now no ring is drawn while the row in focus is out of sight; the focus is not moved, and the next arrow shows the ring
+again round a control in sight. A row cut by less than half keeps its ring round the part in sight, as before.
+
+THE COMMITS:
+- f7efe835: the ring is asked by one word, src/app/focus-ring.ts `ringOn`; src/app/game.ts asks it. Nothing drawn changes.
+- 6635ed45: THE RED, the test alone: tests/app/ring-not-on-unseen.test.ts (new, 5 clauses).
+- 74fc47bb: THE RED ON THE BUILT PAGE: the door `ring()` of src/app/game.ts (the ring given to the painter at the last
+  picture; nothing drawn changes) and tests/app/ring-unseen-page-check.mjs (new).
+- 7c4fdcd5: THE CURE, a commit of its own: src/app/focus-ring.ts alone (`ringOn` gives no ring for a control unseen).
+
+MEASURED (logs in scratch /tmp/t60/tips/ring/ and /tmp/t60/tips/wp7/):
+- The red at 6635ed45: 4 failed of 5 (controls out of sight, each with a ring). At 7c4fdcd5: that file with
+  tests/app/focus-ring.test.ts and tests/ui/paint-ring.test.ts, three files, 41 passed of 41. Type check 0.
+- The page check on the page built from 74fc47bb: 5 FAIL (OUT OF SIGHT by the page key in the four windows and by the
+  wheel in the wide one), 24 PASS. On the page built from 7c4fdcd5: 29 PASS, 0 FAIL, exit 0.
+- On the page built from 7c4fdcd5 (4:44 to 5:50 PM): build 0; hostcheck PASS; THE WHOLE PAGE CHECK 922 PASS, 0 FAIL,
+  exit 0 (43 STALLS said); hand-show 14 PASS, hand-page 12, hand-finger 24, the focus after a turn 120 cells, the lock
+  tip's hover 5, the plinth's turn 112, the wheel's rest 5, the Pause by keys 28, the ring out of sight 29, each
+  exit 0 at its first ride.
+
+THE PICK (one): no ring is drawn while the control in focus is out of sight, and the focus stays where it is. The other
+readings (the list turned back to the focus at once; the focus moved to a row in sight) change what a press does and
+are the lead's term on O3110 at the join. To undo: `ringOn` asks `on === undefined` alone.
+
+NOT HELD, said plainly:
+- THE WORLD MAP OF THE FINDING ITSELF. The page check rides the Settings' rows, the one list a key pages. The World
+  Map's lands are held by the Node test's word alone (a control unseen has no ring, whatever the screen); no page
+  check stands the focus on a land outside the map's window.
+- A wheel turned by a hand: the check gives the page wheel events.
+- THAT THE FOCUS STANDS OUT OF SIGHT AT ALL is not cured here. MEASURED on the page built from 7c4fdcd5 (the wide
+  window, the Settings' Display rows, 5:52 PM): after the page key put the row "Show mount health bar" out of sight,
+  ONE Confirm turned the list back to the row AND changed its value (on to off) by that same press. That is the fault
+  the lead's term on O3110 names (sa128 (3): "an arrow or a press of confirm first turns the list to the focus and
+  changes nothing by that press"); by his sa130 (2) it is cured on this road at the join with floor reader 4's head
+  b724df602be718b5e97f243365234f0b5ee3a336, red first.
+
+ONE SHEET OF WHAT A PLAYER SEES (scratch, in no commit): /tmp/t60/tips/ring/sheet/sheet.png, the wide window, the page
+built from 74fc47bb over the page built from 7c4fdcd5, the same road. Before: the gold ring and the row's value ("On")
+drawn over the plate's head, above the list's window. After: neither.
+
+NOT RUN: the quick list; the whole npm test; tests/capture; the near list of tests/app and tests/ui beyond the three
+files named.
+
+## Dec 12, 2026, 4:31 PM MT. The fact of the focus stands inside the hand's guard: the pick that took the strip away is undone (the lead's sa123 (3))
+
+Branch agent/screens-strip, over 9ddf45c609acf1092a9c8b29cf7eed5693171343 (agent/screens-focus-picks), which is over
+e6621f0fdf6f2c4562263d43346b18fddb1ead77 and NOT over 02dfdff035c829feb1a1b9021385ca3a125d15e6.
+src/data/MANIFEST.json and the stored rides: NOT MOVED.
+
+WHAT A PLAYER SEES. On the hand of a level up or of a chest, with a keyboard or a controller: the strip of the thing
+in focus (the card's or the tool's own words under the hand) stands as soon as the ring stands on a card, also in the
+short guard in which the hand takes no press yet. Before, the ring stood on a card through the guard and the strip
+came only once the guard was over. The rule: game-plan/GAME-PLAN-settings.md l.58, "Focus still moves during the
+guard". A finger's rest on a card still waits for the guard, as before.
+
+THE COMMITS:
+- b7b4e02f: the merge of 8fb0c77ced6074a057d0d71da3ed24eb9e1a29d7 (agent/screens-turn-focus: O2949, floor reader 4's
+  page check of the focus after a turn, laid as tests/app/turn-focus-page-check.mjs). The record's knot kept both.
+- 2440d348: THE RED, the test alone: tests/app/focus-fact-inside-guard.test.ts (new, 8 clauses: as the hand opens and
+  after a Reroll, in the four judged windows, on a driven page).
+- 284366e2: THE CURE, a commit of its own: src/app/core.ts alone of src/ (`focusable`, which is `restable` without its
+  last clause, in `handFocus` and in the focus's line of `restStep`). The wait for the guard after Resume is out of
+  tests/app/turn-keeps-hand-focus.test.ts and of tests/app/turn-focus-page-check.mjs: both read three pictures again.
+
+MEASURED (logs in scratch /tmp/t60/tips/strip/ and /tmp/t60/tips/wp6/):
+- The red at 2440d348: 8 failed of 8 (3:05 PM). At 284366e2: the new file and turn-keeps-hand-focus, two files,
+  61 passed of 61; the 172 near test files of tests/app and tests/ui in one list: 172 passed, 3330 tests passed,
+  6 expected fail, 0 failed. Type check 0.
+- On the page built from 284366e2 (3:20 to 4:30 PM): build 0; hostcheck PASS; THE WHOLE PAGE CHECK 922 PASS, 0 FAIL,
+  exit 0 (43 STALLS said); hand-show 14 PASS, hand-page 12, hand-finger 24, the lock tip's hover 5, the plinth's turn
+  112, the wheel's rest 5, the Pause by keys 28, each exit 0 at its first ride.
+- The laid check of the focus after a turn (tests/app/turn-focus-page-check.mjs, with no wait for the guard): 120
+  cells PASS, 0 FAIL, exit 0.
+- FLOOR READER 4'S CHECK AS HE WROTE IT (the bytes of his mail, laid beside as a scratch file, ridden and removed, in
+  no commit): 100 cells PASS, 20 cells CURED (his 20 marked EXPECTED FAIL under row O2949 now hold), 0 cells FAIL.
+  Its last line is FAIL and its exit 1 BY ITS OWN FORM: it asks its 20 marked cells to fail, and they pass.
+
+A FINDING, said plainly. The planned red (the wait for the guard taken out of `resume()` of turn-keeps-hand-focus) was
+GREEN on this line before any cure (53 of 53): the contract builder's cure of O3188 (a fresh guard at Resume, f507d2e0)
+is not under this line, so nothing writes a guard over a hand at rest here. The red is therefore a new file on a driven
+page. NOT MEASURED on this tree: the pictures after Resume inside a fresh guard; they can be measured only on a tree
+that holds O3188 and this head together. On the page that counts the moment the entrance and the swap of a Reroll
+outlast the guard on this tree, so a player meets the difference there only where O3188 writes the guard anew.
+
+PICKS: none new; one pick of mine UNDONE (the strip away inside the guard). To undo the undoing: `focusable` back to
+`restable` in the two places.
+NOT RUN: the quick list, npm test, tests/capture.
+
+SAID FOR OTHERS SINCE THE BLOCK BELOW (each READ, none ridden by me, unless said):
+- E, O65 with O470: the cure and its test read by md5, YES at 3:08 PM; 83dc6c90567ca67441a3446b726eb4b466b54ce4 read at
+  its sha by one compare, equal to what I read.
+- E, O2652: (a) YES as a working pick with three bounds (the row not closed; the old it.fails word for word with a new
+  clause beside it; the test file is the floors' builder's). 9a90336fde0303e598007f67d685279c12651ed7: his hud-top.ts
+  holds by hash against the diff I read (MEASURED on my seat: my base blob with his diff hashes to his blob 3ba2be03).
+- G2: the whole of tests/app/restart-uses-account.test.ts, YES at 3:13 PM. l.103 of tests/app/leave-banner.test.ts
+  LENT at 3:43 PM (it holds each control's id and `enabled` alone; the place is held by his g2-banner-room clause 7;
+  NOT HELD: a banner that comes over a prompt already open calm). His da9f5cd5 is local, not read at a sha yet.
+- V1, O2941: the turns of tests/app/muster-line-chevron.test.ts LENT (the final file md5 0cb00861); no commit yet.
+- The tools builder: the one import line of tests/app/tap.test.ts in 9ea5f331, YES (read from his mail).
+- Floor reader 4, O3110: his diffs YES at 3:19 PM; 4550d46ca2794c0bb32285dba3eae62884a7ae8c read at its sha, equal.
+  THE LEAD'S TERM (sa128 (3)): his second head's three files read at 4:16 PM; ONE HOLE named by me (a key that a row
+  of Remap keys holds comes with the row's kind and a mark, and went by his `shownFirst`); closed by him at 4:16 PM
+  and YES at 4:17 PM. NOT HELD by any test: that the built page takes the places and passes the press by.
+  AT THE JOIN, mine: this line holds O3238 (the map's Turn action pages a list on every screen with no plinth); the
+  two knot in `intent()` of src/app/game.ts, and the term must hold for that page as well.
+- The scene builder, O893: bb89c6cbd60d2d2f89034946b2fbc42d260e7e47 read at its sha, YES at 4:12 PM; his picks stand.
+- G3, O3322: 30794c0e9c4594aca742bbfc042cf51e77331b74 read at its sha, YES at 4:25 PM (the judge takes the fewer lines
+  of the words as given and the words glued; it only lets more through). Its third clause was never seen red.
+- The lead's sa128, answered at 4:12 PM: O2936, the spent arrow is no dead press; (10a) the purse of 1,997 is the
+  carried file's sample on a screen opened FIXED by the page's door, never on a player's road; (10b) the check, not
+  the page, by reading (one measure ordered by the lead of floor reader 9); (13) O3386, the forms that hold the row
+  are the packs' (src/packs/layouts/settings), the carried forms without it are mine, made by their tool.
+- The capture builder's finding of 4:25 PM (the ring drawn round a land the map's window hides, sideways phone, after
+  a wheel): a row asked of the keeper; mine to cure; NOT BEGUN.
+
+## Dec 12, 2026, 2:59 PM MT. The thing in focus is the thing picked: the build, the hostcheck and the whole page check at 26d4ad19
+
+MEASURED on the page built from 26d4ad19561ae177f33479b38f62db0bf045d08b (c2f61a0e's tree and the record over it; 1:57 to
+2:59 PM MT; logs in scratch /tmp/t60/tips/wp5/): build 0; hostcheck PASS; THE WHOLE PAGE CHECK 922 PASS, 0 FAIL, exit 0
+(43 STALLS said); hand-show 14 PASS, hand-page 12, hand-finger 24, the lock tip's hover 5, the plinth's turn 112, the
+wheel's rest 5, the Pause by keys 28, each exit 0 at its first ride.
+NOT MEASURED: the four screens' detail under the focus ON THE BUILT PAGE by a check of its own (the tests ride the
+page's own reader of the keys and of the controller under Node; no page check walks the Store or the Upgrades by keys
+that I know of). NOT RUN: the quick list, npm test, tests/capture.
+
+SAID FOR OTHERS SINCE THE BLOCK BELOW:
+- O2936, the prober's ask of 2:23 PM: a clause of my tests/app/settings-rows.test.ts (l.158 to l.179) held my old pick
+  (the reduced Flashing written into the store once) and turns red under floor reader 4's cure. TURNED by me as a diff
+  against blob 12928265 (md5 7b4ec0af2771c11ba09c25c3937504ac), made outside my tree, given to the prober at 2:27 PM;
+  floor reader 4 read it at 2:29 PM as holding, line by line. NOT RIDDEN by me. E lays it with the cure.
+- E, O65 with O470 (2): 87e9b6ad0d747d00ea74ea1ab5ec5e13994834ff READ whole; right by read but ONE FAULT READ, not
+  measured: between the row's own states the row leaves the picture (and a focus on it would be thrown). E measures it
+  and cures it over 87e9b6ad. THE LOT IS NOT WHOLE until then.
+- G2, his join of 02dfdff0: one line of `underBanner` (src/app/leave-banner.ts) lent at 1:53 PM; one line each of
+  tests/app/dead-press.test.ts, paused-reason-press.test.ts and restart-uses-account.test.ts lent at 2:47 PM.
+- G3, O3322: the cure of `judge` in tests/ui/fit/measure.ts lent at 2:28 PM (the last two words glued as the record glues).
+- the scene builder, O893: the one call of src/app/world.ts lent at 2:34 PM.
+- the keeper's LOT AFF, 2:55 PM: O3110, O3189, O3225, O3198, O3185, O2936, O3174, O2258 each said LENT.
+- the capture builder's red of 2:12 PM (a Settings moment with no row in the names file) is of ceb5ff6b's tree alone:
+  02dfdff0 holds the row and the file (two reads of the API, 2:13 PM), my line holds neither.
+
+## Dec 12, 2026, 1:57 PM MT. O3264, O3268, O3271, O3272, O3237: the thing in focus is the thing picked, on four screens of the menus
+
+Branch agent/screens-focus-picks, over 08c45b19 (agent/screens-o3226), which is over e6621f0fdf6f2c4562263d43346b18fddb1ead77
+and NOT over 02dfdff035c829feb1a1b9021385ca3a125d15e6. src/data/MANIFEST.json and the stored rides: NOT MOVED.
+
+WHAT A PLAYER SEES. With a keyboard or a controller, in the Store, on the Upgrades, in the Outfitter and in the
+Armoury, the detail area (the price and the words, the row's now and next, the knight on the plinth and the word
+of how a look is had, the entry) shows the thing the focus stands on, as the focus moves. Before, it showed the
+thing last confirmed, so the ring stood on one thing and the detail told another. Enter (or the controller's
+confirm) on the thing in focus then buys it or wears it: the Buy prompt opens for that thing, EQUIP puts it on.
+
+THE COMMITS:
+- 645c5163, 24ee4995, 0a59d560, 64488667, f6a5d964: floor reader 7's five reds merged (tests/app/upgrades-detail-,
+  store-detail-, outfitter-preview-, armoury-detail-follows-the-focus.test.ts; outfitter-word-follows-the-focus.test.ts).
+- 4ff6e62a: my red, tests/app/confirm-on-tile-does-the-deed.test.ts (new).
+- c2f61a0e: the cure, src/app/inputs/intents.ts alone of src/ (`pickInFocus`, `tileIn`, and the Confirm block), with
+  three test files of mine TURNED: tests/app/forge-page.ts (the shared rig), upgrades-pick-keeps-focus.test.ts,
+  store-first-visit-focus.test.ts.
+
+MEASURED (logs in scratch /tmp/t60/tips/focus/):
+- BEFORE any cure: floor reader 7's first four files 64 failed, 19 passed of 83 (1:05 PM); his O3237 file 24 failed,
+  4 passed of 28; my red 28 failed, 7 passed of 35 (1:54 PM).
+- With the pick alone and no Confirm deed (1:22 PM): of the 170 near files, 5 failed, 60 tests: the focus on its way
+  to BUY picked each tile it passed, so the rigs bought the wrong thing or none. That is why the Confirm deed is in
+  the cure; with the pick in and the Confirm deed out my red is 21 failed, 14 passed of 35.
+- AFTER, at c2f61a0e's tree (1:40 to 1:50 PM): the 171 test files of tests/app and tests/ui that name the intents,
+  the four binders or the rig, one list: 171 passed; 3322 tests passed, 6 expected fail, 0 failed. Type check 0.
+- NOT RUN: the quick list, npm test, tests/capture. The build, the hostcheck and the whole page check: in the block
+  above this one once ridden.
+
+WHY CONFIRM ON THE TILE DOES THE DEED. The focus steps through ONE list (the arrows are one step on or back). From a
+tile to BUY or EQUIP it passes every tile between, and by the ruling each is picked as it is passed: with the ruling
+built and nothing more, only the last thing of a list could be bought or worn by the keys alone. Grounds: the
+ruling fr7za (a) for the Land view, "Confirm on the thing in focus does its deed ...; on a locked thing it opens
+nothing"; GAME-PLAN-settings.md l.293, l.314, l.316.
+
+PICKS (each marked PICK with its undo in src/app/inputs/intents.ts):
+1. A pick by the focus sounds as a tap's press does, beside the sound of the focus's move (as the Land view's seal
+   has since O3261).
+2. Confirm on the tile of the thing picked is the press on BUY (Store, Upgrades) or EQUIP (Outfitter) where that
+   button takes a press; where it takes none (owned, worn, locked, past the wallet) it is the tile's own press as
+   before, which opens nothing and changes nothing. The Armoury's entries have no deed.
+3. After the Buy prompt closes the focus stands on BUY, as after a press on BUY today. l.316 also names "the grid
+   tile that opened it": NOT built, an open offer.
+4. A tile in focus that is not the thing picked (the first landing; a thing tapped while the focus stood elsewhere)
+   is picked by Confirm, as before.
+5. REFUND on the Upgrades is one step back from BUY (MEASURED, the order of the controls in wide, ipad and
+   phoneUpright; the sideways phone not read), so it is reached from BUY without a row being passed.
+
+NOT IN THIS PIECE: where the focus first lands as these screens open, and the Stable (O3239); the Loadout's line
+(O3235); a pointer's hover; the 2D step of l.315 (the focus is one list, as built).
+
+LENT CURES READ BY ME, NOT RIDDEN BY ME, since the last block (each named by its owner to the keeper):
+- E, O3201: e0435f13622639b97fc95e56da42e1c42ade86e9 (src/ui/bind.ts `coins`); 0 knots with my line by merge-tree.
+- floor reader 7, O3225 (src/app/core.ts: Hold and Banish open their step where `toolTold` says ready) and O3328
+  (src/ui/carry-screen.mjs, `--fetch` left out; new tests/ui/carry-asks-no-remote.test.ts): as FILES, right by read.
+- floor reader 4, O2936 (the Flashing row under Reduce Motion: settings.ts and core.ts): as FILES, right by read;
+  whether the marked words fit is UNKNOWN. K1 asked at 1:55 PM where it is laid: not on my seat (it holds no 02dfdff0).
+- the data's builder, O3081: 781c8bbd5a822def791c15b8aa107fa82b5f6282 (over 02dfdff0): three src hunks right by read.
+- G2, 1:53 PM: the two banners over the Leave prompt on his join of 02dfdff0 (O2619 against O3033): my word, ONE
+  banner, the roomed file's; one line of `underBanner` in src/app/leave-banner.ts LENT to him. Not built yet.
+- E, O65 with O470: my yes to his bounds at 1:24 and 1:34 PM; his red 18888c0ec95e89f6db37ff3257d34df6becbb405, cure not handed.
+
 ## Dec 12, 2026, 1:04 PM MT. O3226's join on the built page: the whole page check at 9c700d50
 
 MEASURED on the page built from 9c700d50 (72f47541 and the record over it; 12:04 to 1:04 PM MT; logs in scratch
@@ -266,6 +997,41 @@ lines lent to the contract builder, c0627707 READ in its bytes; O1789 81a0b32b Y
 ON THE OFFER by the lead's sa123 (7); floor reader 7's file is held and not laid; its form at landing reads
 tests/world/light/the-offer.json. The strip in the guard: I undo my pick (the lead's leaning, sa123 (3)), failing
 test first, on the first head of mine that holds the guard.
+## Dec 12, 2026, 5:59 AM MT. O2949: FLOOR READER 4'S PAGE CHECK OF THE FOCUS AFTER A TURN, LAID AND RIDDEN, on agent/screens-turn-focus over d01fd2ed
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ is touched: tests/app/turn-focus-page-check.mjs alone
+(floor reader 4's file of 46818c20, laid by the lead's sa122, turned in the two things floor reader 7 read).
+
+THE WHOLE PAGE CHECK ON d01fd2ed (the head under this one), alone, on its own build, 4:34 to 5:26 AM MT: 922 PASS,
+0 FAIL, exit 0. A CORRECTION to the block below: the STALLS lines are 43 in each whole run, not two (one a page by
+the clock; 38 of them name one to three first pictures of a ride over the stall line on this seat; one page paused
+itself once). They are said lines, no FAIL, and stood before the turn.
+
+MEASURED, `node tests/app/turn-focus-page-check.mjs`, four turns (upright to sideways phone and back, wide to iPad
+and back) by six moments of the open hand, each run alone:
+- on the built page of d01fd2ed (the cure 46b9fc19 in it, the contract's fresh guard NOT in it):
+  the file as floor reader 4 wrote it: 100 PASS, 20 CURED, 0 EXPECTED FAIL, exit 1 by design (the marked cells hold);
+  the file as laid here (the twenty cells out of EXPECTED, the wait): 144 PASS, 0 FAIL, exit 0; the wait 0 pictures.
+- on the built page of the eighth's cut 13e37adf (the cure and the fresh guard both in it):
+  the file as floor reader 4 wrote it: 24 FAIL (20 at clause 3 and 4 at clause 4, all "the fact null" three pictures
+  after Resume), 16 EXPECTED FAIL, 4 CURED, exit 1;
+  the file as laid here: 144 PASS, 0 FAIL, exit 0; the wait 18 pictures in each of the 24 cells.
+- WHAT STANDS INSIDE THE FRESH GUARD on the cut (said by the line of the wait, no clause of its own): the RING stands
+  on the same control in all 24 cells and the controls stand as before the turn; the FACT of the focus (the detail
+  strip's, `ui.handFocus`) is null in all 20 cells that have one. So the ring is not away in the guard; the strip is.
+
+THE TURN OF THE FILE: (1) after Escape and its three pictures it steps until the hand takes a press again, asks that
+it does (a new line of clause 3 in each cell), and one picture more; (2) the twenty cells are out of EXPECTED, each
+held as clause 4 is, under its own number (5, 6); the list and its road stay for a cell marked again.
+
+PICK, kept and named again (not judged by me): the detail strip of the focused card is away for the guard's time
+after Resume and comes back with the gate (src/app/core.ts `handFocus`, on kit/addenda/037 l.130 rule 4, which
+names no part of the moment). I hold no line of the plan for it. Read against it: game-plan/GAME-PLAN-settings.md
+l.58 "Focus still moves during the guard", LR359 "opens with the first card in focus, as the hand does"; both
+speak of the focus, which the ring keeps. Easiest to undo: one line of `handFocus`; then the file's wait is 0.
+
+NOT RUN: the whole page check on this head (one new check file beside it; not a part of page-check.mjs); the whole
+npm test; the quick list.
 
 ## Dec 12, 2026, 4:34 AM MT. THE WHOLE PAGE CHECK ON d5d3993d: 4 FAIL, THE REVIEW DOOR'S WALK OF THE MAP; TURNED HERE, on agent/screens-map-check over d5d3993d
 
