@@ -1,5 +1,36 @@
 # effects_painter: report (newest on top)
 
+## Dec 12, 2026, 10:56 PM MT: ROW O3506 PROVEN ON DRAWN STILLS: WITH --hiderider THE FIRST STILL OF A JOB IS WITHOUT THE KNIGHT (two jobs, one sheet made by a script that stops unless the stills prove it). The head for the hand-in. NO TAKE.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE TREE: my line over b2e88f39859398d8a0eae86d765e51edad2bf60a, over the store's main c8fa7029d88c70e47457b27133c6221084672c38 (NOT origin's main 02dfdff035c829feb1a1b9021385ca3a125d15e6, which no seat holds laid). The row's red 582433c014d08f24d4c1ebb5a8c95a9b0bdd88da and its cure 2ab083d691339fa6bf5020af346a9823df3798ec lie under it. No file of src/ and no test file moves in this commit.
+
+THE TWO JOBS (S9, each alone, as the command itself, node 0 and chrome 0 before and after, a watcher of the free disk beside; told to K1 after each): `timeout 900 nice node src/world/effects/dev/still.mjs --tick 4760 --windows wide --mute heal --packed public/assets --out out/work/hide-o3506-a` (10:46 PM MT, exit 0, 20 s, begun at 2,508 MB, lowest 2,403) and the same with `--hiderider` and `--out out/work/hide-o3506-b` (10:47 PM MT, exit 0, 20 s, begun at 2,496 MB, lowest 2,391). Borderland Keep level 1, the computer 1920x1080, seed 20261202, tick 4760, 65 bodies in both. The tool's own print: pictures laid 400 in A's first still and 389 in B's (the pictures of the pack); 393 and 382 (the stand-ins). After each job its own `assets` and `.vite` went by whole path, named to K1 first (his words of 10:47:36 PM MT); the stills and the records stay (11 MB a job).
+
+MEASURED ON THE DRAWN STILLS AND THEIR OWN RECORDS, twice: by /tmp/gs/st/hide_read.py (K1's YES of 10:44:58 PM MT; it prints and writes nothing; exit 0, "RESULT: as wanted") and by the sheet's script before it wrote the leaf:
+- A's first stills do not say `riderHidden`; B's say it (true), in both hands.
+- the pictures of the pack: 10,500 px differ between A and B, all 10,500 within 1.5 L (134 px) of his place by B's own facts (953, 606 px); their box x 872..1038, y 479..610; outside it the two stills are equal pixel for pixel.
+- the stand-ins: 10,472 px differ, all within the same reach, the same box.
+- BY MY EYE on both stills whole and on the cuts: left the knight, right none.
+SO: the claim of the cure's comment in still.mjs (the first still of a job is without him, in both hands) HOLDS on a ride. Before the cure the first still was drawn with him (the red's two failing clauses read that in the tool's text; no ride of the old tool was made for this row).
+
+THE SHEET (made by assets-src/fx-rings/hiderider_first_sheet.py, 112 lines, md5 ee51265e8cd086cbc52ae825430b4749, read whole by K1 before it ran, his YES of 10:56:06 PM MT; first with --look, then the leaf): assets-src/fx-rings/proof/Dusk Knight - Working - The stills tool hides the rider from the first still of a job, with him and without, a dev tools proof, b2e88f39 - main c8fa7029 - 1144x1298.png (676,016 B, md5 3a1e1463465a9e2b4b89218ded40c433), its record proof/hiderider-first-b2e88f39-main-c8fa7029.measures.json (md5 568441b5b32eed3c419dbd6ed0f5a6d3). Two cuts a hand at 100 percent about his place, side by side; the standing line whole on it. It wrote those two files and no other (the folder's list before and after, by diff).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, no number; assets-src/fx-rings/hiderider_first_faults.txt, on the leaf): no look of the game is offered. In the right-hand cuts, were they a picture of the game: one thing reads as another (his weapon's grey point and its pale streak alone in the air read as a missile; his red bar under no one). So the word hides the knight's body alone: his weapon's paint, his bar and what stands under him stay.
+
+SEEN BESIDE IT, NOT MINE, NOT MEASURED: at tick 4760 (the 80th second of level 1) a grey beast stands on the knight's very place and is WHOLLY covered by him; it shows only in the still where he is hidden. Whether a foe may stand under him unseen is the rules' and the bodies' question; said to the lead in the hand-in with my pick (ask the bodies' owner; nothing built by me).
+
+THREE THINGS NAMED BY FLOOR READER 2 ON HIS READ OF THE TEXTS AND THE LEAF (his mail of 11:04:23 PM MT), a line each, added before the commit:
+- (1) his words: "a small pale drop stands over the beast in both right-hand cuts and in neither left; neither text names it: say what it is, or UNKNOWN." WHAT IT IS: UNKNOWN by any measure of mine. BY MY EYE: a small pale drop with a grey foot over the beast's head, as a mark of a state on a body would stand (the kind `status`); it lies inside the box of the px that differ and is covered by the knight in the left cuts. Not read from the state, not named in the stills' facts.
+- (2) his words: "l.94 of the script TYPES the level, the window 1920x1080 and the seed 20261202 onto the sheet; the script reads none of the three from FACTS: STATED on the sheet, not measured by the script". SO IT IS: those three words on the leaf are STATED by the script's text, as the two jobs were called (above); the script holds neither to the stills' facts. The leaf is not made again for it.
+- (3) his words: "the right third of the sheet is empty ground (cuts 774 px of 1,144): a working proof, no cure asked." SO IT IS: empty or unfinished area, of the sheet itself; left.
+
+MY PICKS (rule 24 (1)), each with its reason: (1) the proof sheet lies under assets-src/fx-rings/ (the tool has no part folder of its own; the heal's sheets are the word's first users); (2) 1.5 L as "about his place" is this script's own word, no number of the game (his picture with lance and cloak reaches 81 px left and 127 px up of his ground point here); (3) the five scripts that use the word are not ridden again: each holds its stills to the facts by name and none read a first still as hidden (READ, entry of 10:36 PM MT).
+
+NOT DONE: the other three windows; a job with --more ridden beside (the stills after the first were without him before the cure and the one call now stands before the loop: READ); the five users ridden; `--hide` from the first still (a named limit, not moved); the whole npm test; the build.
+src/data/MANIFEST.json does not move. No stored ride moves; none is stored by me. Takes: none new; 49 made and kept.
+
 ## Dec 12, 2026, 10:42 PM MT: THE STAGE OF A CLAUSE OF MINE READ BY NAME IN PLACE OF A TYPED FIGURE (tests/world/effects/stones.test.ts, 179), TWO CONTROLS OF THAT CLAUSE, AND A PLACE OF A TEST SAID TO BE THE TEST'S OWN; two rows of my own list that need no look sample (the lead's idle11 of 10:13 PM). NOTHING OF src/ MOVES.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
