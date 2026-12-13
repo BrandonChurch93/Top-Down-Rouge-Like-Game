@@ -1,5 +1,104 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 204: NO MOVER BY ITSELF (A RECORD ALONE; THE HEAD IS A MOVER BY O2979, J 188 AND J 194 UNDER IT). THE KEEPER'S PICK 2086: THE FOUR CALLS OF O3497 AND O3512 ANSWERED AS BUILT; NO PAIR OF O3489 OR O3490 STANDS IN MY FILES
+
+WRITTEN 12:09 AM MT, Dec 13, 2026 (clock read 12:08:44 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
+6e4c7b915ef71f717d42617dcde4933f1be5a463 (J 203, PASSED by floor reader 9 at 11:56:49 PM, Dec 12, at origin, read
+back 11:57:08 PM). Never rebased, never forced, no join, nothing fetched. Not over main
+02dfdff035c829feb1a1b9021385ca3a125d15e6. No file of src or of tests is touched: this record alone.
+
+The keeper's PICK 2086 (11:59 PM, Dec 12): "your next three, of your own files, each read first", "One sheet
+when the three are done". The rows' words came from him at 12:04 AM (ROWS-BOSS-3.txt, md5
+d0789126894a67e93339bcfea572d8fc, STATED by him: O3489, O3490, O3497, O3512 and the lead's kp123 (1): "the
+owner reads the plan line first: where the plan asks the sound, the sender is built, a failing test first;
+where the plan does not ask it, he says so by the line and the row closes"). The sheet went to him at
+12:08 AM (sheet-2086.md, md5 275cbdeaa1e16ce797daf190e296408d); what follows is that sheet. Everything below
+is read and ridden on 6e4c7b91's tree. kit/addenda first: no addendum names field.lower, a sinking, or an
+entry key's sender (READ at J 195; not read anew).
+
+### (1) O3512 WITH O3497: THE FOUR CALLS
+
+WHOSE breaker-la8.ts IS: MINE. I made it (fcf2b4e18a, Dec 3, "J LA8: Loose Drum") and nine of the ten commits
+under it on this head are mine; the roles builder turned it once, in his cure of five signatures (276ed3db33,
+Dec 7, the sign of a barrier's id). READ by `git log -- <path>` on 6e4c7b91. What O3287 says I do not hold.
+
+The scene builder's lines are of 62ec54b5; the lines below are of 6e4c7b91. A ROW is "a barrier with a
+spine" (src/contracts/world.ts, R181). The disk and the stone are laid round (solidCircle): no row. The
+drum is laid a capsule (solidCapsule): a spine by the contract's words; how the scene lists it NOT READ.
+
+- breaker-la3.ts l.223 (was l.221), seam `over`: the disk ends with its Colossus. No row. The plan: THAT it
+  leaves, ENEMIES-bosses.md l.161 "When a boss dies, everything it made is cleared at once"; its end is named
+  nowhere else (LA3 card l.33 its life, l.22 the death: no word of the disk). The plan is silent on a
+  sinking: no word said, flat stands. NOTHING BUILT.
+- breaker-la7.ts l.115 (was l.108), `hauled`, from three seams:
+  l.352 `looped` and l.358 `rose`: the stone is taken up and goes on in the Boggart's hand (LA7 card l.41,
+  "hauling the stone"; l.54 "it goes to haul out the stone"). Nothing ended: 'moved'. BUILT (J 196 red,
+  J 197 cure), by the contract builder's YES of Dec 12, 10:38:50 PM. `rose` is a marked PICK (LR34).
+  l.372 `over`: the stone ends with its Boggart (l.161). No row. The card words the end, LA7 l.43 "leaving
+  the stone club to sink into the moss and vanish": 'sunk'. BUILT, a failing test first (J 199 red, J 200
+  cure). The WORD is MY PICK, marked at the seam with its undo (l.43 is worded of the stone in its hand).
+- breaker-la8.ts l.249 (was l.247), the push: the drum rolls on (LA8 card l.57 "the knight riding into the
+  drum's side pushes it. It rolls along its compass axis"). Nothing ended: 'moved'. BUILT (J 196, J 197).
+- breaker-la8.ts l.369 (was l.362), seam `over`: each drum still lying ends with its Titan (l.161). A spine.
+  The plan is silent on a sinking (LA8 l.46 names the column's drums, "the column drops and its drums roll
+  apart", and no end of a drum that lies): no word said, flat stands. NOTHING BUILT; no pick.
+
+MEASURED on 6e4c7b91's tree, the file alone: tests/sim/boss/breaker-carried-solid-moved.test.ts 5 of 5
+(12:06 AM, log moved-on-6e4c-1, low 2,284 MB): (A), (B), (C) 'moved'; (D) the stone 'sunk', the drum
+'lowered'. Every clause was seen red before (J 196, J 198, J 199).
+OWED BY OTHERS: the contract builder's widening of the words of 'moved' in types.ts (his, after the ninth).
+NOT SEEN by me: any picture; a still is the scene builder's.
+
+### (2) O3489, AS TURNED 9:59 PM (THE ROW HOLDS EIGHT)
+
+BY WHOSE FILE HOLDS THE BODY, NONE OF THE EIGHT STANDS IN MY FILES. Each is a body of one of the five roles
+(READ, src/data/boss-cards.json): B047 Warchief (Warlord), B057 Fox (Runner), B020 Quarrelmaster (Marksman),
+B108 Hart (Runner), B226 Mortarman (Bombardier), B373 Smoke-Chain Bearer (Bombardier), B363 Arbiter
+(Marksman), B447 Bell-Captain (Warlord). A role says its own entry sound in its `entry` (src/sim/boss/role.ts
+l.83); the files of the roles are the roles builder's. READ on 6e4c7b91: no file of src/sim/boss names one of
+the eight cues, and the data holds no bossBeat line for one (seven hold an attackBeat line alone; B447 the
+spawn line).
+MY PART FOR THEM IS BUILT AND HELD: the frame calls a role's `entry` on every tick of the entry
+(src/sim/boss/index.ts l.844, l.4330). MEASURED on 6e4c7b91, the file alone: tests/sim/boss/entry-call.test.ts
+1 of 1 (12:05 AM, log entry-call-1, low 2,274 MB).
+THE THREE OF cm251 (B020 key 4, B108 key 2, B363 key 2): the failing test is mine and stands on this head
+(tests/sim/boss/entry-prop-sounds-of-three.test.ts, J 190, a red without its cure); the plan's lines READ
+there (the map, game-plan/sound/coverage.tsv l.1682, l.1685, l.1691; the lead's cm251). The senders are the
+roles builder's by the prober's order of Dec 12, 9:45 PM (the data builder first, nothing before the ninth is
+main). NOT BEGUN by me, as ordered.
+THE EIGHT STRUCK: two are bodies of my files, B449 (Avalanche Ettin, key 1) and B415 (Giant Brazen Eye-Wheel,
+key 1): the plan asks each on key 1 (coverage.tsv l.1659, l.1680) and each is asked by its spawn line on the
+lock's tick. MEASURED on 6e4c7b91, the file alone: tests/sim/boss/entry-first-key-holds-the-spawn-line.test.ts
+10 of 10 (12:07 AM, log eight-on-6e4c-1, low 2,269 MB). NOT SHOWN RED in it: (B), and the second half of (C)
+(J 195).
+
+### (3) O3490 (FOUR)
+
+NONE OF THE FOUR STANDS IN MY FILES: the Fox's coin_spill key 1 (family B430; Runner), B262 Marshal of Ruin
+key 2 (Warlord), B403 Treasury Chariot key 4 (Runner), B322 Hollow Herald key 2 (Warlord; the data builder's
+O3345). The plan asks each (the map, coverage.tsv l.1647, l.1667, l.1678, l.1688): theirs to read and build.
+READ on 6e4c7b91, the data: B262 an attackBeat line alone; B403 a ringLocked line alone (asked at the lock,
+key 1, where the map says key 4); B322 a spawn line (the lock's tick, where the map says key 2: MEASURED in
+scratch Dec 12, 10:14 PM, asked on [0] alone, J 195); B430 a bossBeat line for the Hob Horse-Thief and none
+for the Fox.
+
+WHAT STANDS IN MY FILES OF THE SAME KIND, NAMED BY NEITHER ROW (READ on 6e4c7b91; each has a row of its own
+by what I hold, J 188: O3344, O3379, O3469):
+- the Giant Gargoyle Hound's chain_clatter at entry key 2 (LA1 card l.202 "2, lands low, chain clattering";
+  coverage.tsv l.1683): THE PLAN ASKS IT AND NO LINE OF sayEntryKeys SAYS IT. The cue is the family's B429
+  (four bodies; the map sets the Ember Wyrm's on key 1), so one number under the cue cannot name both keys:
+  the data builder's line first. NOT BUILT; no test of mine holds it red by name. Asked of the keeper
+  whether he wants its failing test now: one file of my folder.
+- the Drowned Colossus's stone wade, key 1 (B447) and the Giant Frost Draugr's heavy snow crunch, key 1
+  (B449): each holds a spawn line of its own body; that it is asked on the lock's tick is READ, held by no
+  test of mine.
+Every other entry sound among the 67 lines of the map that name an entry key, on a giant's or a Breaker's
+line, has its line in sayEntryKeys (18 lines; tests/sim/boss/frame-entry-key-sounds-every-land.test.ts and giant-entry-key-sounds-first-land.
+test.ts, NOT RIDDEN on this head).
+
+NOT RUN: the whole list, the build, the page, the stills, any stored ride. No file of src or tests is
+touched. Free 2,289 MB, nothing alive.
+
 ## J 203: A MOVER (THE FALL OF A MIDDLE BOSS, BY ROW O2979 UNDER IT; EVERY FIGHT A BOSS'S WARNING COMES BEFORE, BY J 188; LAND 2'S WARLORD, BY J 194). MY O3059 LINE JOINED INTO MY ONE HEAD, FOUR KNOTS UNTIED BY THEIR OWNERS' WORDS; THE COMMENT OVER `falling` SET RIGHT; EIGHT READINGS OF THIS RECORD MARKED PICK IN THE CODE
 
 WRITTEN 11:54 PM MT, Dec 12, 2026 (clock read 11:54 PM). Branch `agent/boss_builder-o3030-one`. Three commits over
