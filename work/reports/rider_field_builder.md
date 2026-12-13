@@ -1,3 +1,122 @@
+## Dec 13, 2026, 4:52 AM MT: ROW O3574 (a), (b): WHERE A BREAKABLE IS LAID AGAINST HIS RIDE: THE MEASURE, THREE OFFERS
+
+The lead's rf126 (2) to (4) of 2:58 AM, the keeper's row O3574 (rev 317): "(a) MEASURE FIRST, no cure ... (b) then
+his offers in words, at most three, each with what it moves ... each offer is a MOVER and none is built before my
+word; (c) then the failing test first." This entry is (a) and (b). No file of src and no test moves by it.
+
+1. HOW IT WAS MEASURED. A probe of mine, /tmp/o-box/o3574/probe.test.ts (md5 7f3b5ba10634f2f1e53900c3be61b23c,
+   131 lines; attached to the hand-in mail; NOT in the tree): the food's watch (tests/sim/field/food-watch.ts,
+   foodRide) under a rider who rides as the bed's rider does and notes, tick by tick, each breakable that stands
+   and the first tick its circle reaches the view (tests/sim/field/food-seeker.ts, `seen`: BALANCE-feel.md
+   l.404). Ridden in the place of a tracked file of mine and that file laid back after (md5 read, status clean).
+   - THE LEVELS: the first level of the first land of each map shape: LA1.1 (Open Field), LA1.3 (Walled
+     Courtyard), LA1.5 (Bridge). THE RIDERS: the bed's stander; the bed's kiter (EveryTickRider); the kiter
+     who turns to a food he SEES (as a player who reads the screen); the one who KNOWS every food (as no player
+     can). THE VIEWS: the data's own start and ZOOM_NONE. THE SEEDS: the bed's two. Each ride kept alive, to
+     the tick after the level's last food opportunity (8 of them), or to the cap of twice the level's length.
+   - 48 rides asked, 47 made. ONE THREW: the Bridge, the data's view, the kiter, the second seed: "The watch
+     does not read the draws of tick 31428: 1 draws, 0 standard and 0 food breakables laid, one that waits".
+     That is the WATCH's own bound said aloud (a breakable that waits for a legal place on a walled map; the
+     watch was written for the Open Field), no fault of the game seen. Six Bridge rides of the two seekers and
+     the kiter stopped at the cap with the wave clock at tick 25200 to 30897; the last food opportunity
+     falls due at tick 33600 (a boss's ring holds the wave clock: exact-rules F2).
+   - Commands, each alone, niced, under the flag, --fsModuleCache=false: node_modules/.bin/vitest run
+     --fsModuleCache=false tests/sim/field/food-barrel-far.test.ts -t "Open Field" (exit 0, 16 passed, 3:38:15
+     to 3:56:37 AM); -t "Walled Courtyard" (exit 0, 16 passed, 3:56:56 to 4:17:18 AM); -t "Bridge" (exit 1, 15
+     passed, 1 failed as said, 4:17:26 to 4:37:33 AM).
+   BY THE LEAD'S RULE a figure of a builder's own probe is STATED until a test holds it: every figure below is
+   MEASURED by that probe on those commands and HELD BY NO TEST.
+
+2. THE TABLE (both seeds summed). FOOD and STD: breakables laid; of them seen (reached the view while they
+   stood); broken. lostU: food breakables that left the field far behind, or stood at the ride's end, NEVER
+   SEEN. lostS: left far behind after they had been seen. skipped: food opportunities skipped with the limit
+   full, of those that fell due. eaten: foods he took. full: rides that ended with the limit full.
+   form        view        rider | FOOD laid seen broken lostU lostS | STD laid seen broken | skipped | eaten | full
+   Open Field  the data's  stand |         4    3      0     1     0 |       44   13      3 | 10 of 16 |     0 | 2 of 2
+   Open Field  the data's  kiter |         7    3      1     4     2 |       44   27      4 |  2 of 16 |     0 | 1 of 2
+   Open Field  the data's  sees  |         8    4      4     4     0 |       44   27      4 |  0 of 16 |     5 | 0 of 2
+   Open Field  the data's  knows |         8    8      8     0     0 |       44   27      7 |  0 of 16 |    10 | 0 of 2
+   Open Field  ZOOM_NONE   stand |         4    0      0     4     0 |       44    0      0 | 10 of 16 |     0 | 2 of 2
+   Open Field  ZOOM_NONE   kiter |         8    6      1     2     5 |       44   26      4 |  0 of 16 |     0 | 1 of 2
+   Open Field  ZOOM_NONE   sees  |         8    4      4     4     0 |       44   28      4 |  0 of 16 |     6 | 0 of 2
+   Open Field  ZOOM_NONE   knows |         8    8      8     0     0 |       44   29      3 |  0 of 16 |    10 | 0 of 2
+   Courtyard   the data's  stand |         4    2      2     2     0 |       44   18     11 |  9 of 16 |     1 | 2 of 2
+   Courtyard   the data's  kiter |         6    4      1     2     3 |       44   41     29 |  4 of 16 |     1 | 2 of 2
+   Courtyard   the data's  sees  |         8    4      4     4     0 |       44   42     35 |  0 of 16 |    10 | 0 of 2
+   Courtyard   the data's  knows |         8    8      8     0     0 |       44   39     31 |  0 of 16 |    14 | 0 of 2
+   Courtyard   ZOOM_NONE   stand |         4    1      0     3     0 |       44    7      0 |  9 of 16 |     1 | 2 of 2
+   Courtyard   ZOOM_NONE   kiter |         7    3      1     4     2 |       44   39     30 |  2 of 16 |     2 | 2 of 2
+   Courtyard   ZOOM_NONE   sees  |         8    3      3     5     0 |       44   42     30 |  0 of 16 |     9 | 0 of 2
+   Courtyard   ZOOM_NONE   knows |         8    8      8     0     0 |       44   39     30 |  0 of 16 |    14 | 0 of 2
+   Bridge      the data's  stand |         4    2      0     2     0 |       44   16      8 | 10 of 16 |     0 | 2 of 2
+   Bridge      the data's  kiter |         4    2      1     2     1 |       22   14      7 |  0 of  8 |     1 | 1 of 1
+   Bridge      the data's  sees  |         7    3      3     4     0 |       40   28     12 |  0 of 14 |     8 | 0 of 2
+   Bridge      the data's  knows |         7    7      7     0     0 |       36   22     12 |  0 of 12 |    11 | 0 of 2
+   Bridge      ZOOM_NONE   stand |         4    1      0     3     0 |       44   10      0 |  9 of 16 |     1 | 2 of 2
+   Bridge      ZOOM_NONE   kiter |         7    5      1     2     4 |       38   18     11 |  0 of 13 |     2 | 1 of 2
+   Bridge      ZOOM_NONE   sees  |         7    5      5     2     0 |       38   21     10 |  0 of 13 |     8 | 0 of 2
+   Bridge      ZOOM_NONE   knows |         7    7      7     0     0 |       38   21     14 |  0 of 13 |    10 | 0 of 2
+
+3. WHAT IT SAYS.
+   - THE FOOD. A knight who rides and reads the screen (sees) has HALF his food barrels never come into the
+     window: 8 of 16 seen on the Open Field, 7 of 16 in the Courtyard, 8 of 14 on the Bridge; what he sees he
+     breaks. The kiter sees 9 of 15, 7 of 13, 7 of 11. The one who knows every food breaks all of them: so
+     they are reachable; they are not SHOWN. The walls do not help: the Courtyard loses as many as the field.
+   - WHAT HE EATS: the one who sees eats 5 and 6 a pair of rides on the Open Field where the one who knows
+     eats 10 and 10; 10 and 9 against 14 and 14 in the Courtyard; 8 and 8 against 11 and 10 on the Bridge.
+   - THE STANDARD BREAKABLES are never taken off, so they wait for him: on the Open Field and the Bridge about
+     six in ten come into the window (53 to 64 of 100); in the Courtyard nine in ten (89 to 95), for he comes
+     back over the same ground. Broken: few on the Open Field (these riders do not turn to them: 8 to 10 of
+     88), most of those seen in the Courtyard (59 to 65 of 88).
+   - rf126 (3), THE LIMIT: the rider who reads the screen ended NO ride with the limit full (0 of 12) and had
+     NO opportunity skipped (0 of 91). The kiter, who never turns to a food, ended 8 of 11 rides with it full
+     and had 8 of 85 skipped; the stander every ride (12 of 12) and 57 of 96. So the limit bites a knight who
+     leaves food LYING (my rf125 (6)(b) of the entry of 2:51 AM), not one who takes what he sees.
+   - rf126 (4), my rf125 (6)(a), BORN BEYOND THE FAR MARGIN: none, food or standard, on any of the 47 rides.
+     The farthest box edge at birth lay 3.70 L past the view (a standard one) and 3.34 L (a food one), both
+     under the stander on the Open Field at the data's view: under `despawn_far_margin_L` (BALANCE-feel.md
+     l.400). A solid in the place drawn carries a breakable on along its bearing (placeProp), and that is
+     how far it carried one here. Other lands' solids: UNKNOWN.
+   - NOT MEASURED: his heading at the step of laying against the bearing drawn (how many are laid behind
+     him); any land but the first; a level after the fifth; a rider who fights (the bed's FightRider); a
+     real player.
+
+4. THE OFFERS, in words; NONE IS BUILT. Each is a MOVER.
+   OFFER 1 (the lead's first to weigh), LAID AHEAD OF HIS RIDE. Today the bearing of a new breakable from the
+   middle of the view is a draw of the stream prop.drop (placeProp; the manager's ruling of Dec 2, 2026, 8:44
+   PM MT: off screen, past the edge by the spawn band's rule). Offered: while he rides, the bearing is HIS
+   HEADING at the step of laying (the way his body moved over that step); where he stands still, the draw as
+   today. All else as today: past the edge by the margin and its radius, the walls' rule, a solid's rule, the
+   wait. The draw is still taken each time, so the stream's count does not move. One rule for food and
+   standard alike (my pick; food alone is one comparison less).
+     WHAT A PLAYER SEES: a barrel rides into the window ahead of him within a second or two of its laying,
+     where he was going anyway; one who turns in that second loses it as today (the far rule of O3546 stays).
+     WHAT IT MOVES: src/sim/field/index.ts, placeProp alone; no setting; every ride in which a breakable is
+     laid while he moves, so every stored ride and every figure of the bots (more standard breakables met:
+     more gold and more tactical items than today's rides give); those clauses of mine in tests/sim/field/
+     food-held-ride.test.ts and food-barrel-far.test.ts that hold what the kiter loses (named at (c)).
+     WHAT IT DOES NOT CURE: a knight who kites in circles has no steady heading; a barrel laid ahead of a
+     turn is behind him the next second.
+   OFFER 2, A FOOD BARREL NEVER SEEN IS LAID AGAIN, NOT LOST. The laying stays as today. When the far rule
+   takes off a FOOD breakable that never reached the window, its opportunity is not spent: it is owed and laid
+   again by the same rule on the next tick with a legal place (as a breakable that waits is today), its place
+   of the limit kept, until it has been seen once or the level ends. One seen and then left is lost as today.
+     WHAT A PLAYER SEES: each odd opportunity's barrel keeps coming until it has once been on his screen.
+     WHAT IT MOVES: src/sim/field/index.ts, farBarrels and the schedule; no setting; every ride in which a
+     food barrel leaves unseen (the draws of prop.drop after it move); standard breakables not at all.
+     IT TURNS A WRITTEN LINE: the lead's rf125 ("nothing is laid in its stead"), by Brandon's yes of 12:09
+     AM: so it is the lead's to rule, not mine to pick.
+   OFFER 3, A SIGN AT THE SCREEN'S EDGE. No rule of laying moves. A small mark at the edge of the screen
+   points to a food breakable that stands off screen inside the far margin, as the plan has optional edge
+   arrows "for dropped chests and off-screen Elites only" (BALANCE-feel.md l.125 to l.128; `offscreen_arrows`).
+     WHAT A PLAYER SEES: where his food is, the moment it is laid; whether he turns for it is his choice.
+     WHAT IT MOVES: no ride of the rules and no stored ride; pictures (the scene and the HUD seats' paths, the
+     stills, the play proof), one painted mark under the look guard, and a line of the plan or an addendum,
+     for the plan's word is "only" and names no such mark. Not mine to build beyond what the state already says.
+   MY PICK, if one is asked: OFFER 1, for both kinds; it is one function, no setting and no new picture, and
+   it answers the measure where it bites (the barrel is not SHOWN). OFFER 2 beside it would catch the turn
+   Offer 1 does not cure. I build none before the lead's word; then (c), the failing test first.
+
 ## Dec 13, 2026, 4:52 AM MT: ROWS O2980, O3021: A SAVE'S FIRST DEFEAT AT OR AFTER THE FIRST BOSS BANKS THE LEAST GOLD: MOVER
 
 THE NAME: agent/rider-field-o2980-first-defeat, over 9515303ce5862a55cca8eb2aba885a5ce6ff5f99 (my barrel head, at
