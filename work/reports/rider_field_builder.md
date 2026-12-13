@@ -1,3 +1,55 @@
+## Dec 12, 2026, 9:55 PM MT: ROW O3361, FIRST HALF, AFTER FLOOR READER 9'S ASK: CLAUSE (7) HAD NO WITNESS AND IS MENDED (ITS CONTROL RED); THE ONE STORED RIDE OF replays/ WITH A RISE DOES NOT MOVE (A PROBE); MANIFEST NOT MOVED
+
+THE HEAD: agent/rider-rise-pool, one commit more over the entry below:
+- 7221424d6ab62857218c0ba51df0dcff7f10b2a1: tests/sim/rider/rise-pool-ride.test.ts alone (+14 −6), no code.
+- this entry, its own commit.
+
+THE ASK (floor reader 9, 9:45 PM, on the close of 59baf293e52e61607d62f31b76a9b4d688127d95): (a) the trees and
+the staged lists of the three commits; (b) whether a stored ride of replays/ reaches a rise with a live once
+pool; (c) whether clauses (1), (2) and (7), green before and after the cure, were ever seen red.
+
+(c) CLAUSE (7) HELD NOTHING, MY FAULT, FOUND BY HIS ASK. It read only pools that can hurt and stood in their
+tell at his fall. On the 40 rides there was none (STATED by the row's probe p4: `warned` empty on every ride),
+so its loop ran over nothing and its green said nothing. The entry below called it green without that word.
+MENDED, not weakened: the ride keeps every hazard that stood in its tell at his fall (`fall.tells`); the
+clause asks that none of them stands after the call of his answer, that every pool that can hurt in its tell
+is one of them, and that on one ride at least something stood in its tell (so it cannot go empty again).
+- THE CONTROL, MEASURED, alone, 9:49:58 to 9:52:06 PM: the rise's line `if (h.phase === 'tell') h.phase =
+  'spent'` taken out of src/sim/rider/index.ts in the working tree alone: exit 1, 14 tests, 2 failed, 12
+  passed; red is clause (7) at both views (11 hazards at the data's own start, 13 at ZOOM_NONE, each a
+  Lingering Bile in its tell at his fall that stands after his rise). The file laid back by git restore from
+  HEAD; hash-object 811cf5e994a77f5b613f01e56f3132f369721be4 equal to HEAD's blob; status 1 line (the test).
+- THE MENDED FILE on the cure's tree, MEASURED, alone: 9:47:41 to 9:49:49 PM exit 0, 14 passed; again after a
+  comment's word was turned (MEASURED to STATED for the probe's figure), 9:52:20 to 9:54:29 PM, exit 0, 14
+  passed. tsc whole, 9:54:35 to 9:54:52 PM, exit 0.
+- CLAUSES (1) AND (2): NOT SEEN RED by a control. (1) was red once before the first commit by its own wrong
+  expectation (`toEqual([])` where the list of the modules was meant), mended before 495369ac; that is no
+  control of the game. (2) (a knight fell beside a live once pool on one ride at least) is the witness count
+  the other clauses stand on; no tree was built in which it is red.
+
+(b) THE STORED RIDES OF replays/. READ: 6 rides (la1-1-all-seed-0, la1-1-death-revive, la1-1-death,
+la1-1-none-seed-0, la1-5-all-seed-0, la7-5-all-seed-0); only la1-1-death-revive holds an input of the
+Revive (`"prompt":"revive","rise":true`), the five others none (rg counts); the 17 of judged/ none. The two
+makers of a once pool are of Land 3 (src/sim/enemies/lands/la3.ts, and the glob's pool of
+src/sim/enemies/skirmisher.ts for the land's Venom Toad, STATED by reading), and the one ride with a rise is
+of LA1.1. A PROBE OF MY OWN (a test file laid in tests/sim/rider/, ridden alone on the cured tree, 9:46:45
+to 9:47:05 PM, exit 0, then taken out; not committed): replays/la1-1-death-revive.json played anew by
+playReplay: 49 of 49 checkpoints equal, the end equal, 1 rise. So: IT DOES NOT MOVE. By the lead's rule of
+Dec 5 a probe's figure is STATED until a test holds it: tests/sim/integration/stored-rides.test.ts and
+`node tools/replay.mjs` were NOT RUN on this head (the first plays the shortest ride alone).
+
+(a) THE THREE COMMITS, read from the store: 495369ac tree be56ad60a77c5274f1f6262bcd68b39b4730693f (A
+tests/sim/rider/rise-pool-ride.test.ts); 6a254129 tree 6dab3078d5f912c851e401f0aeea126bbeef57fe (M
+src/sim/rider/index.ts); 59baf293 tree 217f81802bc7231d34f38af124e7f52b0fdee8ca (M
+work/reports/rider_field_builder.md). The staged list was read before each (one path each). `git write-tree
+--missing-ok` was NOT read before those three; it was read after (217f8180..., equal to 59baf293's tree).
+For 7221424d it was read: 217f8180... before the add, 01378b96b4abf5e6f30dc58b08379b0e43c305c5 staged, equal
+to the commit's tree. No amend: the reflog of the name holds the making from 02dfdff0 and one line a commit.
+
+PICKS: none added (1 in the test's head, as below). MOVER: NO, as below, now with the probe of replays/.
+NOT RUN: the whole npm test, the build, tools/picks.mjs --check, the play proof, the stored rides whole, any
+picture. UNKNOWN: as below.
+
 ## Dec 12, 2026, 9:41 PM MT: ROW O3361, FIRST HALF: A POOL THAT GRAZES ONCE LIES THROUGH A RISE (A FAULT FOUND, RED FIRST, CURED); NO STORED RIDE OF judged/ MOVES (STATED); MANIFEST NOT MOVED
 
 THE HEAD: agent/rider-rise-pool (a local name until its close is passed), over main
