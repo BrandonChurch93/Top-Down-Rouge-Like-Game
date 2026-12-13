@@ -47,6 +47,33 @@ export type Steer = (state: State) => Vec | null;
 /** The steer's word for standing still. */
 export const STAND: Vec = { x: 0, y: 0 };
 
+/** A body a steer closes on: its place and its radius, in L (an Enemy is one). */
+export interface Quarry { pos: Vec; radius: number }
+
+/**
+ * A STEER THAT CLOSES ON A BODY (the lead's lb253 (3) and (6), Dec 13, 2026, 12:27 PM MT: what a body does
+ * with the rider near it is brought about "by its own steer and not by where a prop happens to lie", written
+ * "against her retreat, not against a place"). Asked before every step whom to close on: where `who` names a
+ * body he rides straight at it until the two middles stand nearer than `inner` of that body, stands until
+ * they are `outer` apart again, and rides at it anew; where `who` names none the reins are the test rider's.
+ * It reads where the body stands on the step and no place of the floor, so it holds wherever the body walks.
+ */
+export function closeOn(who: (state: State) => Quarry | null, inner: (body: Quarry) => number, outer: number): Steer {
+  let standing = false;
+  return (state) => {
+    const body = who(state);
+    if (body === null) {
+      standing = false;
+      return null;
+    }
+    const way = { x: body.pos.x - state.rider.pos.x, y: body.pos.y - state.rider.pos.y };
+    const apart = Math.hypot(way.x, way.y);
+    if (apart < inner(body)) standing = true;
+    else if (apart >= outer) standing = false;
+    return standing ? STAND : way;
+  };
+}
+
 /** A way as a `steer` input on the grid of the contract, at full tilt; no minus zero goes into an input. */
 function steerOf(way: Vec): InputBody {
   const long = Math.hypot(way.x, way.y);
