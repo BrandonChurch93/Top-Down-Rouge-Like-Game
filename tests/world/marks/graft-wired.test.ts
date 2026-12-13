@@ -100,7 +100,12 @@ describe('the two words of the seam', () => {
 });
 
 describe('wired: the seam the Hollow Sentinel\'s own Crossed Graft locks, ridden out through it and back (the boss\'s fixture, the rules\' own hand)', () => {
-  it('on every tick of the fill the scene lists the one seam as the rules say it and the register\'s painter lays its state: the nearer ticks lit, then return arrows on the far side, then ticks all lit; none after the fill; none where the marks are not named', () => {
+  /**
+   * The ride. `rooted`: the crossed seam's item bears a root, from the seam's middle to the rider (MADE here:
+   * this tree's scene hands none; the cut of the tenth hands the word `roots` on the seam's item, the
+   * prober's read of Dec 13, 2026, 3:30 AM MT on 099925c5: the contract's l.1193, the scene's model l.6206).
+   */
+  const wired = (rooted: boolean): void => {
     const f = sentinel();
     const n = f.data.number;
     const model = new SceneModel();
@@ -121,7 +126,7 @@ describe('wired: the seam the Hollow Sentinel\'s own Crossed Graft locks, ridden
       if (said.length === 0) return;
       expect(said, what).toHaveLength(1);
       const g = said[0]!;
-      const it0 = got[0]!;
+      const it0 = rooted && g.state === CROSSED ? ({ ...got[0]!, roots: [[{ x: mid.x, y: mid.y }, { x: f.state.rider.pos.x, y: f.state.rider.pos.y }]] } as WorldItem) : got[0]!;
       if (g.shape.kind !== 'capsule') throw new Error('the seam is no line');
       expect(it0.shape, what).toBe('capsule');
       expect([it0.x, it0.y, it0.x2, it0.y2, it0.size], what).toEqual([g.shape.x0, g.shape.y0, g.shape.x1, g.shape.y1, 0]);
@@ -177,5 +182,9 @@ describe('wired: the seam the Hollow Sentinel\'s own Crossed Graft locks, ridden
     expect(seam.until, 'the fill\'s end after the return').toBeGreaterThan(back);
     expect(seen).toEqual(['', CROSSED, RETURNED]);
     console.log(`graft-wired: ${pictures} pictures of the Sentinel's own seam, states [${seen.map((s) => s || 'none').join(', ')}]`);
-  });
+  };
+
+  it('on every tick of the fill the scene lists the one seam as the rules say it and the register\'s painter lays its state: the nearer ticks lit, then return arrows on the far side, then ticks all lit; none after the fill; none where the marks are not named', () => wired(false));
+
+  it('the same ride with a root on the crossed seam\'s item, as the cut of the tenth hands one: the seam\'s signs are read the same, the root is no tick', () => wired(true));
 });
