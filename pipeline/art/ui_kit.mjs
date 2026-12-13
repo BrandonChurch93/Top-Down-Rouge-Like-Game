@@ -638,6 +638,18 @@ export const LAID_BY_CODE = {
   // NOT_DRAWN_YET below, of the menus until then. tests/world/kit/ui_kit.tool_round.test.ts.
   ...Object.fromEntries(['button.round.gold', 'button.round.iron', 'button.round.lit', 'badge.count', 'badge.count.wide'].map((name) => [name, { screens: ['level_up'], what: 'part', by: TOOLS_LAID }])),
   ...Object.fromEntries(['icon.tool.reroll', 'icon.tool.hold', 'icon.tool.banish', 'icon.tool.skip'].map((name) => [name, { screens: ['level_up'], by: TOOLS_LAID }])),
+  // KIT 203: the square tick badge on two screens of a ride. The hand of the sideways phone lays it by its code as the plate under the
+  // count of a tool, a stand-in until `badge.count` is laid there (src/ui/lay-hand.mjs l.332 and l.337; the apps builder's fault of
+  // Dec 13, 2026, 9:08 AM MT, his test tests/ui/paint-hold-ride.test.ts, at his head 255fb52589bf9b039b7151f19abbccca26ce4f74 on
+  // origin agent/screens-hand-laid, STATED by him, not under this tree). The carried layouts of the menus alone name it (`badge` in
+  // its state `iron`), so the kit's own reckoning held its picture with the menus and it was let go at a land's load. As a row laid
+  // by code it is awaited by the two screens and held as they hold it, for a run; a picture of a run ships as the PNG the kit cuts
+  // (LOSSLESS below), not as its lossless WebP. tests/world/kit/ui_kit.badge.test.ts holds the row, the hold and the file.
+  // PICK (the kit builder's, a WORKING pick, KIT 203; floor reader 2's read of Dec 13, 2026, 09:45:19 AM MT; no line of the plan, of an
+  // addendum or of a ruling names the row): ONE row, for `badge.iron`, the row whose picture his hand draws; the part `badge` shows the
+  // same file and so takes the same hold, with no row of its own here. UNDO: take this row out and make the lossless files, the pack
+  // and the base table anew by their makers: the hold goes back to `menus` and the file to its WebP; the test's KIT 203 clauses go red.
+  'badge.iron': { screens: ['level_up', 'banish_confirm'], what: 'part', by: 'src/ui/lay-hand.mjs l.332 and l.337, the hand of the sideways phone: the plate under the count of a tool, a stand-in until badge.count is laid there; the apps builder\'s fault of Dec 13, 2026, 9:08 AM MT (STATED by him at his head 255fb52589bf9b039b7151f19abbccca26ce4f74)' },
 };
 /**
  * THE ROOMS OF THE WORDS LAID ON A PLATE (KIT 47; the lead's order of Dec 5, 2026, 7:55 PM MT: "its record names

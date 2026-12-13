@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 14298166,
-  "bytes": 10274918,
+  "from_bytes": 14291918,
+  "bytes": 10270882,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -117,18 +117,6 @@
       "size": [
         399,
         153
-      ]
-    },
-    "kit/badge.iron.png": {
-      "ships": "kit/badge.iron.webp",
-      "file": "lossless/kit/badge.iron.webp",
-      "from_sha256": "7d208433265bc00f0cbac9e0a4a02520db87d2e594ef89420ea13ea6feaa3344",
-      "from_bytes": 6248,
-      "sha256": "9364c925510bf1b995e8e018208fd9bb4a6cad5f75942685c956ee40d64b9d1b",
-      "bytes": 4036,
-      "size": [
-        79,
-        72
       ]
     },
     "kit/bar.bestlord.track.png": {
