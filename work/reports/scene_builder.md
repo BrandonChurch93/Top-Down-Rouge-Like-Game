@@ -64,6 +64,19 @@ TEST 3ed8b38dba3fc863af34c9f8bac980ee59858e43 (95 16 tests/scenes/level/number-s
 - PICKS, each with its undo: (1) the two measures pin what stands and say "no ruling" in their names; undo: drop the two cases. (2) The three cases that need a whole stack ride the sideways phone three quarters down its view (LOW); undo: `roomy` gives FAR. (3) No cure before the lead's word: the row beside is a rule of the game. (4) The head stands beside O1730's and O3266's over the one head: this record's l.8 knots with their entries at a join, all kept.
 - WHAT A PLAYER SEES: nothing. A test alone.
 
+## O3266: A FIGHT'S BODY KEEPS ITS SIDE THROUGH THE WIND-UP ITS POSE SAYS (the keeper's row; the boss builder's ask of Dec 12, 6:24 PM MT; written Saturday Dec 12, 2026, 7:48 PM MT)
+
+Over the scene's one head 032148002257816769903381893bafbf9a62c8a4 (over main 02dfdff035c829feb1a1b9021385ca3a125d15e6), straight, no join.
+RED 000cd3c37e33457fe84712277d265ef5272941d3 (127 0 tests/scenes/level/windup-pose-lock.test.ts); CURE 98ad7925b437e0e2c5f5fedcddad52bf0b8769e9 (21 4 src/scenes/level/bodies.ts).
+
+- THE FAULT (read, then measured): the scene locked a body's side by its act's state alone (TURN_LOCKED_STATES). The Bombardier's Wind-up before its first throw is a phase of its own rules (src/sim/boss/bombardier.ts, BombardierPhase) that the fight shows as its pose beside an act saying `move` (src/sim/boss/index.ts, actState), so the body turned in its Wind-up; the plan forbids it (game-plan/ENEMIES-behaviours.md l.618).
+- THE CURE: bodies.ts, TURN_LOCKED_POSES (one name) and in BodyMoments the fight's own body in such a pose is held as a wind-up is; the first step of its act is the last the ordinary rule runs; the act's aim is not read on that step.
+- MEASURED (this seat, each file alone, the module cache off, niced): windup-pose-lock.test.ts 3 failed and 3 passed of 6 at the red; 6 passed of 6 over the cure. Neighbours over the cure, exit 0 each: enemy-mirror 12 of 12, enemy-aim 4 of 4, aim-way 15 of 15, lance-lane-kept 3 of 3. The types NARROW (a scratch tsconfig over the test and what it reads: 1316 files, 396 of the tree, 2 of tests): 0 errors at the red and over the cure.
+- NOT RUN: the type check of the whole project; tests/lands/la7/windup-lock.test.ts (the core math builder's, the real loop); every other test file; npm run build; the page. NOT SEEN: no still and no ride of the Spore Duchess on a page.
+- MANIFEST, stored rides, pictures: none moved by me. Whether a stored ride's list moves is UNKNOWN (a Bombardier thrown across its own middle in its Wind-up would show one side where it showed two).
+- PICKS, each with its undo: (1) the lock is read from the fight's pose by a list of names, not from a new state of the act (the contract stays as it is); undo: the list emptied. (2) It holds for the fight's own body alone, while it carries an act; undo: the two conditions of `posed`. (3) The first step stays the ordinary rule's and the aim is not read on it, so the throw's aim is taken on the tell's first step as before; undo: `posed ? 0 :` taken out. (4) One pose alone, 'windup'; another card's Wind-up is a name more. (5) The head stands over the scene's one head, beside O1730's (agent/scene-snag-over-maker), not over it: this record's l.8 knots with that entry at a join, both entries kept.
+- WHAT A PLAYER SEES: the Spore Duchess no longer flips left and right while she winds up her first Cap Lob; she keeps the side she had, then faces her throw as before. The same for any boss of the Bombardier's rules.
+
 ## THE ONE HEAD: d29394d4, O2878's holding test and O2866's cure, by two joins (the lead's scene222 (3) of 7:08 PM; the keeper's order of 6:48 PM; written Saturday Dec 12, 2026, 7:15 PM MT)
 
 Over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b; the merge-base read to be it). No rebase, no force.
