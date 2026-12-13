@@ -236,10 +236,26 @@ export function venomSpray(): BreakerSignature {
         }
         return null;
       },
-      // The frame spends every tell and strike of the boss at a rise again (LR34) and as the boss dies
-      // (ENEMIES-bosses.md l.161, "When a boss dies, everything it made is cleared at once"): the lines go
-      // with them.
-      rose: (_state, _ctx, fight) => clear(fight),
+      // The frame spends every tell and strike of the boss as the boss dies (ENEMIES-bosses.md l.161, "When a
+      // boss dies, everything it made is cleared at once"): the lines go with them.
+      // At a rise again (LR34; ENEMIES-bosses.md l.196, "every enemy attack in flight (bolts, kegs, dives,
+      // charges, travelling bands) is removed, and every mark is cleared") the frame's rest keeps a mark that
+      // lands again by a clock, as lingering ground does (index.ts, `lingers`; the keeper's row O3173), and
+      // the lines carry such a clock for their shared hit (l.42). Left to the frame the lines in their fire
+      // stayed live, and nothing ended them: this list is emptied here and the tick ends only its lines
+      // (MEASURED, tests/sim/boss/rise-again-every-frame-body.test.ts, the keeper's row O3182). So the
+      // Scorpion spends its own lines here, in their fill or in their fire.
+      // PICK (l.196 keeps "Lingering pools, clouds and caltrop patches" and names bolts among the attacks in
+      // flight; the card's l.42 gives the lines a time of fire, "fire together for 0.25 s", and no patch that
+      // lies): the lines are no lingering ground. To undo: the loop of this `rose`, and the lines in their
+      // fire stay at a rise as the frame keeps them.
+      rose: (state, _ctx, fight) => {
+        for (const id of sprayOwn(fight).lines) {
+          const h = state.hazards.find((x) => x.id === id);
+          if (h) h.phase = 'spent';
+        }
+        clear(fight);
+      },
       over: (_state, _ctx, fight) => clear(fight),
     },
   };

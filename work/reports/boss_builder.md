@@ -1,5 +1,54 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 208: NO MOVER BY ITSELF, BY A READ (NO STORED RIDE WALKS LAND 4; THE HEAD IS A MOVER BY O2979, J 188 AND J 194 UNDER IT, AND HOLDS J 205'S RED). ROW O3182, THE CURE OF J 207's RED: AT A RISE AGAIN THE SCORPION SPENDS THE LINES OF ITS VENOM SPRAY, IN THEIR FILL OR IN THEIR FIRE
+
+WRITTEN 12:44 AM MT, Dec 13, 2026 (clock read 12:43:48 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
+bda658d22edad3340ad21214c0aaabf5e736ece4 (J 207, the red, local, not at origin), which lies over
+5e90c11924b64a57aaa214db73bde37b8693e602 (at origin). NOT over 48c727d8190b75617725200e34f229c76987478a.
+
+### The change: src/sim/boss/breaker-la4.ts alone (mine; +20 -4, thirteen of the twenty a comment)
+
+The Scorpion's `rose` (what the frame's rest calls for the land's Breaker at a Rise again) spends each line of its
+own list before it empties the list. Before, it emptied the list alone and left the lines to the frame; since row
+O3173 the frame keeps a mark that lands again by a clock, so the lines in their fire stayed live and, the list
+being empty, nothing ended them (J 207, MEASURED). The frame's `lingers` is NOT turned: the crack of Land 6 and
+the roles' ground read as before.
+
+MY PICK (pr247 (1), inside my piece; for floor reader 9 to read against the plan), marked in the code by the word
+PICK beside the lines it rests on: the lines of the Venom Spray are no lingering ground. It rests on
+game-plan/ENEMIES-bosses.md l.196 (bolts are named among the attacks in flight; what stays is "Lingering pools,
+clouds and caltrop patches") and game-plan/boss-cards/LA4-scorched-wastes.md l.42 ("fire together for 0.25 s").
+TO UNDO: the loop of that `rose`; the lines in their fire then stay at a rise as the frame keeps them.
+
+### MEASURED on bda658d22edad3340ad21214c0aaabf5e736ece4's tree with the change laid, each alone, niced, --fsModuleCache=false
+
+- tests/sim/boss/rise-again-every-frame-body.test.ts: exit 0, 45 of 45 (43 of 45 before the change: the two
+  clauses (B) were the red). Low 2,286 MB.
+- tests/sim/boss/breaker-la4.test.ts (the module's own): exit 0, 14 of 14. Low 2,279 MB.
+- the type check alone: 0. `node tools/skips.mjs --check` alone: PASS.
+
+### MOVER OR NOT
+
+READ on my tree, by the names of replays/ and judged/ (23 files): the stored rides are of Lands 1 and 7 alone. The
+change is in Land 4's Breaker and only at a Rise again. So by itself it moves no stored ride. NOT READ: the
+stored rides of 48c727d8190b75617725200e34f229c76987478a (not in my store). The head is a MOVER all the same, by
+the rows under it.
+
+WHAT MOVES IN PLAY: a ride of Land 4 in which the knight rises while the Venom Spray fills or fires. In its fill
+nothing moves (the frame spent the lines already). In its fire the eight lines now end at the rise.
+
+### NOT SHOWN RED, NOT RUN, NOT HELD
+
+- NOT SHOWN RED: nothing of this commit; its two clauses were red in J 207.
+- NOT RUN: any other file; the whole list; the real loop; the bots; the browser; the stills. So NOT MEASURED: any
+  test of another hand that rides Land 4 through a Rise again.
+- A NEW PICK MARK stands in src: work/PICKS.md is not written by me (the lead's pr250); a check of that file
+  against the marks will read one more until the landing writes it anew.
+- Files of another hand touched: NONE.
+
+### The keeper's other two (12:31 AM), not begun: O2594, O3177.
+
+
 ## J 207: A RED WITHOUT ITS CURE IN THIS COMMIT (THE CURE IS THE NEXT, J 208; THE HEAD IS A MOVER BY O2979, J 188 AND J 194 UNDER IT, AND HOLDS J 205'S RED). ROW O3182: A RISE AGAIN FOR EVERY BREAKER AND GIANT; THE VENOM SPRAY'S LINES IN THEIR FIRE ARE NOT SPENT
 
 WRITTEN 12:41 AM MT, Dec 13, 2026 (clock read 12:41:24 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
