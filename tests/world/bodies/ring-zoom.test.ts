@@ -23,11 +23,12 @@ import { ZOOM_NONE } from '../../../src/sim/contract/state';
 import { ringFit } from '../../../src/sim/rider/index';
 import { PAINTED } from '../../../src/world/bodies/index';
 import { regularBody } from '../../../src/world/bodies/regular';
+import type { ClipName } from '../../../src/world/bodies/clip';
 
 /** The window's sides in L at no zoom with the HUD's strip, as the rules hold them (State.view.base). */
 type Base = { w: number; h: number; hudTop: number };
 /** One still: its sum, its tick, the body and its place in px of the window, the px a L drawn, the window's own px a L, the rules' zoom and how many ticks it has stood, the fight. */
-type Still = { sha256: string; tick: number; id: number; look: string; form: string; px: number; py: number; radiusPx: number; pxPerL: number; basePxPerL: number; zoom: number; stood: number; card: string; fight: number; lord: number; base: Base; paintedInView: number };
+type Still = { sha256: string; tick: number; id: number; look: string; form: string; px: number; py: number; radiusPx: number; pxPerL: number; basePxPerL: number; zoom: number; stood: number; key: string; card: string; fight: number; lord: number; base: Base; paintedInView: number };
 type Window = { width: number; height: number; part: string; drawnL: number; field: Still & { ring: null }; ring: Still & { ring: { px: number; py: number; rPx: number; r: number } }; drawnPx: { field: number; ring: number }; ringShareOfField: number };
 const RECORD = 'assets-src/body-common/proof/ring-zoom.json';
 const M = (existsSync(resolve(RECORD)) ? JSON.parse(readFileSync(resolve(RECORD), 'utf8')) : null) as null | {
@@ -40,6 +41,13 @@ const LIMIT_LINE = /^LIMIT = ([\d_]+)\b/m.exec(readFileSync(resolve('assets-src/
 const PROOF_SHEET_BYTES = LIMIT_LINE === null ? NaN : Number(LIMIT_LINE[1]!.split('_').join(''));
 /** How near two reckonings of one length in px must lie: the record rounds a length to hundredths. Not a number of the game. */
 const NEAR_PX = 0.01;
+/**
+ * PICK (work/OWED.md l.2964 asks a body inside a ring's zoom and names no moment of it): THE BODY IS SHOWN IN ITS WALK, the clip a
+ * player meets most, and the field's still shows the ring's own key: the same frame both sides. Never in its arrival, which a
+ * helper is at the tick its fight calls it, on its arrival's mark at the ring's edge (stills run A of Dec 13, 2026, 7:00 AM MT
+ * caught both so). The clip's name is the painters' own (src/world/bodies/clip.ts, ClipName). Undo: any key the part names.
+ */
+const WALKING: ClipName = 'move';
 const SUM = /^[0-9a-f]{64}$/;
 const sumOf = (path: string): string => createHash('sha256').update(readFileSync(resolve(path))).digest('hex');
 /** A JPEG's own width and height as `<W>x<H>`, read from its frame header (the bytes are the file format's). `null`: no such segment. */
@@ -100,6 +108,16 @@ describe('A BODY INSIDE A RING\'S ZOOM BESIDE THE SAME BODY IN THE FIELD, THE GA
       expect(Math.abs(w.drawnPx.field - w.drawnL * w.field.pxPerL), name).toBeLessThan(NEAR_PX);
       expect(Math.abs(w.drawnPx.ring - w.drawnL * w.ring.pxPerL), name).toBeLessThan(NEAR_PX);
       expect(w.ringShareOfField, name).toBeCloseTo(w.ring.pxPerL / w.field.pxPerL, 3);
+    }
+  });
+
+  it('THE SAME FRAME: in each window the two bodies show one key, a frame the part\'s own part.json names, and it is of the walk: neither body is caught in its arrival', () => {
+    for (const name of WINDOWS) {
+      const w = M!.windows[name]!;
+      const frames = (JSON.parse(readFileSync(resolve('assets-src', w.part, 'part.json'), 'utf8')) as { frames: { name: string }[] }).frames.map((f) => f.name);
+      expect(frames, `${name}: ${w.ring.key} is a frame of ${w.part}`).toContain(w.ring.key);
+      expect(w.ring.key.startsWith(`${WALKING}-`), `${name}: the ring's body is in its walk (${w.ring.key})`).toBe(true);
+      expect(w.field.key, `${name}: the field's still shows the ring's own key`).toBe(w.ring.key);
     }
   });
 
