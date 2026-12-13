@@ -21,6 +21,7 @@
 // (ZOOM_NONE): none is a clause of the view.
 //   (1) the setting is whole gold and more than a Defeat with nothing collected pays today; the level has a
 //       first boss time inside its length;
+//       its control (row O3610): with the setting lowered for the ride to that sum, a first defeat adds nothing;
 //   (2) a first defeat on the tick of the first boss time banks the setting: the bank, the end of the run, the
 //       word `runEnded` and the receipt's whole say it, and nothing else of the receipt moves;
 //   (3) the lines of the Defeat still add up to the whole: the death share, the quarters and the floor's line,
@@ -32,6 +33,7 @@
 //   (6) "a saves first defeat": a save that was defeated before banks today's sum; a start that does not say
 //       banks today's sum;
 //   (7) "defeat": End the run, Restart and Leave of the same ride at the same tick bank the death share alone;
+//       its control (row O3610): the same ride at the same tick ended by a death banks the setting;
 //   (8) the setting is read where it is spent: with the data's number changed for the ride, the bank is the
 //       changed number.
 // NOT HELD HERE: the real loop (floor reader 1's tests/bots/first-defeat-pays.test.ts rides it); a land whose
@@ -113,6 +115,18 @@ describe.each(VIEWS)('O2980: a save\'s first defeat at or after the first boss b
     expect(LEAST).toBeGreaterThan(today(f).sum);
     expect(times(f).boss).toBeGreaterThan(NONE);
     expect(times(f).boss).toBeLessThan(times(f).end);
+  });
+
+  it('(1) the control (row O3610): with the setting lowered for the ride to what a Defeat with nothing collected pays today, a first defeat adds nothing: the bank is today\'s sum', () => {
+    const f = stage({ ...view, ...FIRST });
+    const was = today(f);
+    // The fixture's data is its own (makeFixture builds it anew): no other test reads this change.
+    const number = f.data.number;
+    f.data.number = (name) => (name === 'first_defeat_least_gold' ? was.sum : number(name));
+    lethal(f);
+    expect(f.state.gold.banked).toBe(was.sum);
+    expect(receiptOf(f.state)).toMatchObject({ route: 'death', total: was.sum, defeatFloor: was.floor });
+    expect(receiptOf(f.state)).not.toHaveProperty(ADDED);
   });
 
   it('(2) a first defeat on the tick of the first boss time banks the setting: the bank, the end of the run, the word runEnded and the receipt\'s whole say it', () => {
@@ -198,6 +212,19 @@ describe.each(VIEWS)('O2980: a save\'s first defeat at or after the first boss b
       expect(receiptOf(f.state)).not.toHaveProperty(ADDED);
     });
   }
+
+  it('(7) the control (row O3610): the same ride at the same tick ended by a death banks the setting, and the receipt names what was added', () => {
+    // The three ends of (7) differ from this ride by their route alone.
+    const probe = stage({ ...view, ...FIRST });
+    const f = stage({ ...view, ...FIRST }, collectedFor(probe, today(probe).floor + ONE));
+    const was = today(f);
+    expect(was.kept).toBeGreaterThan(NONE);
+    expect(was.sum).toBeLessThan(LEAST);
+    lethal(f);
+    expect(f.state.gold.banked).toBe(LEAST);
+    expect(receiptOf(f.state)).toMatchObject({ route: 'death', total: LEAST, kept: was.kept });
+    expect(receiptOf(f.state)).toHaveProperty(ADDED, LEAST - was.sum);
+  });
 
   it('(8) the setting is read where it is spent: with the data\'s number raised by one for the ride, the bank is the raised number', () => {
     const f = stage({ ...view, ...FIRST });
