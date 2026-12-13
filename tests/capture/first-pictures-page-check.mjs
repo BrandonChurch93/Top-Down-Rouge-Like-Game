@@ -27,10 +27,13 @@
 //   - the same on the driven page (the capture's address), by the capture's door and by the Game's own draw.
 //   - the views', the judged set's and `npm run view`'s door (loadRide of tools/lib/game-page.mjs, which is
 //     window.showcase.loadReplay of a stored ride; then gamePng): not black at the ride's start.
-//   - the play proof's and the road's door (the mouse's own press on the control, then pictures until the ride
-//     stands): the first picture of the ride is not black.
-//   - the door of the clip of a route (a finger's own tap, in the first window of the config that takes one):
-//     the same.
+//   - the device's own press on the control, then pictures until the ride stands: the first picture of the
+//     ride is not black. By the mouse, as the road's check presses where a window takes no finger
+//     (tests/capture/road-page-check.mjs), and by a finger's own tap, as the clip of a route is pressed
+//     (tools/views.mjs) and the road's check presses where a window takes one. EACH PRESS RIDES IN A WINDOW
+//     THAT HAS ITS DEVICE, THE NAMED ONE FIRST (pressesOf of tests/capture/first-pictures-presses.mjs, held by
+//     tests/capture/first-pictures-presses.test.ts; the keeper's row O3696 of Dec 13, 2026). The play proof
+//     presses by the keys, a finger or a controller (tools/playproof.mjs, INPUTS) and by no mouse.
 // Last line: `first-pictures page-check: ALL PASS` or `first-pictures page-check: FAIL`; exit code 0 only on
 // ALL PASS.
 import { readdirSync } from 'node:fs';
@@ -244,7 +247,7 @@ try {
     } finally { await opened.close(); }
   }
 
-  // The device's own press: the mouse, and a finger where a window takes one.
+  // The device's own press: the mouse and a finger, each in a window that has it (pressesOf).
   for (const { device, window: where } of presses) {
     const opened = await openGamePage(launched.browser, site.url, where, { needs: NEEDS });
     try {
