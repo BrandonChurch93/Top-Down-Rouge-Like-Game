@@ -235,7 +235,7 @@ export function layHand(family, moment, scale) {
   const short = Math.max(0, need - cardH, -gap);
   const fits = short === 0;
   if (cardH < need) cardH = need;
-  const hintTop = tagTop - over - hintH, cardsTop = tagTop + rise;
+  const hintAsked = tagTop - over - hintH, cardsTop = tagTop + rise;
 
   const out = [];
   const field = hand.elements.find((el) => el.name.startsWith('the field'));
@@ -276,20 +276,38 @@ export function layHand(family, moment, scale) {
   const hintLetters = hintSize * scale;
   const hintW = wide(said(hint), hintLetters);
   const plan = [p.shade_pad_pt[0] * scale, p.shade_pad_pt[1] * scale];
-  // THE GROUND STAYS CLEAR OF THE PILL'S RIM. PICK OF THE LEAD'S (sa157 of Dec 13, 2026, 11:27 AM MT, (3) (ii):
-  // "Between the drawn edge of the lesson's ground and the pill's rim a clear gap stays, no less than the 2 pt the
-  // same file asks between a tag and the build rows; where there is no room for it, the ground's own padding
-  // gives way first"; to undo by his one line: `shadeTop` is `hintTop - plan[1]`). The pill's rim is where its
-  // picture's paint ends, from its own foot (src/ui/part-edges.json `paint`), at the box the file lays it in.
+  // THE GROUND, THE PILL'S RIM AND THE TAILS. PICK OF THE LEAD'S, a working pick (sa157 of Dec 13, 2026, 11:27 AM
+  // MT, (3) (ii), set right by his sa159 of 12:38 PM MT, (1)): "the padding of the ground gives first, but only
+  // down to the depth of the deepest tail; from there the clear gap between the drawn edge of the ground and the
+  // rim of the pill gives. It is 2 pt wherever (b), (c) and (d) leave it; where they do not, it is what they
+  // leave ..., never under 1 pt." His four: (a) the clear, the 2 pt the file asks between a tag and the build
+  // rows; (b) rule 3 (b) of 038, the hint's ink as far under the pill as the count plates under the cards,
+  // within 1 pt; (c) the word on the middle of its ground; (d) every tail inside the ground.
+  //  (c) THE GROUND IS EVEN OVER AND UNDER THE HINT'S BOX: the composer sets a word that is alone on its ground
+  //      with its capitals on the ground's middle (src/ui/strip-words.ts `capsOnPlates`, its last pass: "A WORD
+  //      ALONE ON A THING, OVER THE MIDDLE OF ITS FACE, STANDS ON THAT MIDDLE where its box does not"), so on a
+  //      ground that is not even the page carries the hint off the place this script reckons. MEASURED on the
+  //      stills of Dec 13, 2026, 11:58 AM MT, the phone held on its side at Text 150, the ground's top given
+  //      and its foot not: the capitals 6.8 pt under the pill, 4.4 pt between the cards and the count plates.
+  //  (d) so the ground over the capitals is never less than the face's deepest tail (`tailDeep`);
+  //  (b) and where the 2 pt and that tail have no room over the hint as rule 3 (b) sets it, the hint stands
+  //      lower by what is short, no further than rule 3 (b) lets it (`drop`), and
+  //  (a) the clear is what is left (`fit.hint.clear`). Under `hint.rim_clear_least_pt` the script lays the file
+  //      all the same and tests/ui/lay-hand.test.ts says it: his word is "STOP and ONE line to me".
+  // PICK (mine, in his): the hint goes down by rule 3 (b)'s `within_pt` LESS THE FILE'S GRAIN, so that the
+  // rounding of a box to that grain cannot carry the gaps past the rule. To undo: `drop` without `- GRAIN`.
+  // TO UNDO HIS PICK by his one line (back to sa157 (3) (ii): the clear whole, the padding given to the end, a
+  // tail under the ground): `drop` is 0 and `shadeTop` is `Math.max(hintTop - plan[1], least)`; the clauses of
+  // the tails and of the windows under the whole clear in tests/ui/lay-hand.test.ts turn with it.
+  // The pill's rim is where its picture's paint ends, from its own foot (src/ui/part-edges.json `paint`), at the
+  // box the file lays it in.
   const pillEdge = edges.parts[PILL];
   const rim = r1(pillTop) + r1(pillH) * (1 - pillEdge.paint[3] / pillEdge.size[1]);
-  const shadeTop = Math.max(hintTop - plan[1], up1(rim + rule.rows_clear_pt));
-  // PICK (nothing asks the ground's foot to give, and no line says it follows its top): the foot stays where the
-  // plan's padding has it. To undo: `shadeFoot` is `hintTop + hintH + (hintTop - shadeTop)`; NOT SO AT TEXT 150
-  // (floor reader 8, Dec 13, 2026, 12:02 PM MT, RECKONED): on the resting hands that foot is 107.8 and the face's
-  // deepest tail ends at 109.5, a tail under the ground. The choice that stands there: the foot gives until
-  // under the tail stands what stands over the capitals (`inkOver`), 0.6 pt less than now.
-  const shadeFoot = hintTop + hintH + plan[1];
+  const least = up1(rim + rule.rows_clear_pt), tailDeep = TAIL * hintLetters;
+  const drop = Math.max(0, Math.min(least + tailDeep - (hintAsked + inkUnder), rule.within_pt - GRAIN));
+  const hintTop = hintAsked + drop;
+  const shadeTop = Math.min(Math.max(hintTop - plan[1], least), down1(hintTop + inkUnder - tailDeep));
+  const shadeFoot = hintTop + hintH + (hintTop - shadeTop);
   // ACROSS. PICK OF THE LEAD'S (sa157 (3) (i), amended by sa158 of 11:33 AM MT, (1), (2) and (4); it takes the
   // place of the script's own pick, the whole padding kept and the hint 16.2 pt right of the middle at Text 150):
   // the words stand on the page's middle wherever they fit there with the rows' clear; where they do not, "the
@@ -313,7 +331,8 @@ export function layHand(family, moment, scale) {
   // they were wherever the ink of the first and the last letter, from the capitals' top to the deepest tail,
   // stays inside them, and no rounder than holds it where the padding has given. To undo: `hintRound` is `half`.
   const inkTop = r1(hintTop) + r1(hintH) / 2 - (CAPS * hintLetters) / 2;
-  const [inkBeside, inkAbove, inkBelow] = [(hintGround[2] - hintW) / 2, inkTop - hintGround[1], hintGround[1] + hintGround[3] - (inkTop + (CAPS + TAIL) * hintLetters)];
+  const tailUnder = hintGround[1] + hintGround[3] - (inkTop + (CAPS + TAIL) * hintLetters);
+  const [inkBeside, inkAbove, inkBelow] = [(hintGround[2] - hintW) / 2, inkTop - hintGround[1], Math.max(0, tailUnder)];
   const holds = (a, b) => a + b + Math.sqrt(2 * a * b);
   const half = r1((shadeFoot - shadeTop) / 2), roundest = Math.min(holds(inkBeside, inkAbove), holds(inkBeside, inkBelow));
   const hintRound = roundest < hintGround[3] / 2 ? down1(roundest) : half;
@@ -387,7 +406,7 @@ export function layHand(family, moment, scale) {
     ],
     text_scale: scale, elements: out,
   };
-  return { file, fit: { family, moment, scale, M: r1(M), gap: r1(gap), tagTop: r1(tagTop), guard: r1(guard), cardH: r1(cardH), need: r1(need), fits, short: r1(short), foot: r1(foot), full: r1(full), well: r1(wellH), wellPlan: f.icon_pt, hint: { off: r1(hintX + hintPad - hintMiddle), pad: r1(hintPad), over: r1(inkOver), above: r1(hintTop + inkUnder - pillFoot), clear: r1(shadeTop - rim), round: hintRound } } };
+  return { file, fit: { family, moment, scale, M: r1(M), gap: r1(gap), tagTop: r1(tagTop), guard: r1(guard), cardH: r1(cardH), need: r1(need), fits, short: r1(short), foot: r1(foot), full: r1(full), well: r1(wellH), wellPlan: f.icon_pt, hint: { off: r1(hintX + hintPad - hintMiddle), pad: r1(hintPad), over: r1(inkOver), above: r1(hintTop + inkUnder - pillFoot), clear: r1(shadeTop - rim), drop: r1(drop), below: r1(tailUnder), round: hintRound } } };
 }
 
 export const nameOfFile = (family, moment, scale) => `${moment}_${family}${ending(scale)}.json`;
