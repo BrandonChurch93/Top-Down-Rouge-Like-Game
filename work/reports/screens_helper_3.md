@@ -2,6 +2,17 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 13, 2026, 2:25 PM MT (clock read): THE KNIGHT UNDER THE ROW AT TEXT 125 AND 150 IS THE SAME AS AT TEXT 100 (MEASURED), HELD BY A FOURTH CLAUSE; THE FIND IS THE KEEPER'S ROW O3808
+
+HEAD before this: d95e738023191dac12e31eb3be25650c986de5f2 (at origin as agent/screens-3-join-o2902 since 2:18:15 PM MT). Three paths: `tests/ui/status-row-over-knight.test.ts` (14 lines in, 3 out), `tests/tools/skips.list.ts` (2 in, 1 out: my own row and my own comment block; the tools' builder's second YES BY PATH, 2:24:15 PM MT), this entry.
+
+- TEXT 125 AND 150, no longer UNKNOWN. MEASURED once on a working copy that is not committed (the same file with the whole measure at all three Text sizes, md5 458d623c8e4d41d8719e3d180bfcce2f; a ride alone, 2:19:19 to 2:20:35 PM MT, 2 passed, 1 expected fail, 74 s): 20 lines of the table for each size, and the 20 of Text 125 and of Text 150 are those of Text 100 but for the label of the size in each line. Why, by read: the bar's box and the strip's foot of a kind's file do not move with the Text size; the words grow inside them.
+- WHAT IS COMMITTED instead of three measures: a fourth clause, "the strip's foot and the row's room of five are the same at every Text size, in every window and kind". The measure stays at the first Text size (31 s, not 74 s). Where a later layout moves the strip with the Text, that clause goes red and says to measure the sizes apart.
+- THE CONTROL OF THE FOURTH CLAUSE (floor reader 5's word of 2:28:02 PM MT; looked for said beforehand in a file written at 2:28 PM MT): a made fault in `src/ui/layouts/boss_bar/bar_dread_computer_t125.json`, the x of the box of the boss's health bar 647.5 made 657.5, no other byte, never staged. The file alone, 2:28:30 to 2:29:02 PM MT: 1 failed, 2 passed, 1 expected fail; the fourth clause red at its l.207 with the label "wide dread 1.25", the three others as before. The layout was laid back at 2:29:12 PM MT, its md5 b987fd878d2b43a0dfea16911ad63bf7 as before.
+- THE KEEPER'S ROW: the find of the entry below is row O3808, beside O2148 (his mail of 2:20 PM MT). The `it.fails` is now named EXPECTED FAIL O3808 and O2148, and its row of the skips list names both.
+- MEASURED alone on this tree: the test 3 passed, 1 expected fail (2:24:55 to 2:25:29 PM MT); tests/tools/skips.test.ts 17 passed (2:24:51 to 2:24:55 PM MT); `node tools/skips.mjs --check` exit 0; tsc exit 0 (2:24:46 PM MT). NOT RUN: the whole list, the build, the page check, any stills.
+- CORRECTION to the entry below: its line "UNKNOWN still: Text 125 and 150" is answered here. Still UNKNOWN: the true painted breadth of his picture; a real device.
+
 ## Dec 13, 2026, 2:11 PM MT (clock read): THE REST OF ROW O2136, BY READS AND SINGLE TESTS (the lead's sh3br of 1:51 PM MT): THE KNIGHT'S PICTURE UNDER THE ROW OF STATUS MARKS IS MEASURED WITH THE REAL CAMERA IN ALL FOUR WINDOWS; A FIND WIDER THAN ROW O2148
 
 HEAD before this: a19ae232df50d5ca528f7f2ab56d3d6733ec91fc. Three paths: a new test of mine, `tests/ui/status-row-over-knight.test.ts`; seven lines added to `tests/tools/skips.list.ts` (the tools' builder's YES BY PATH of 2:08:17 PM MT, lines added only); this entry. No file of src, no layout, no stored ride, no MANIFEST.json moved.

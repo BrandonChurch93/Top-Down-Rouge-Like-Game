@@ -13,11 +13,13 @@
 // Then the place of his picture's top in the window (the plan's setting rider_picture_reach_up_L above his place,
 // his body's breadth across: the least his picture is) against the room of five of the row as
 // src/ui/status-row.ts lays it under the bar of the kind's file. No number of the game is typed: every one is
-// read by its name.
+// read by its name. It is measured at the first Text size; the last clause holds that the strip's foot and the
+// row's room are the same at every Text size, so that measure is every size's.
 // WHAT IT FOUND (Dec 13, 2026, MEASURED by this file): where the ring locks near the map's LEFT wall the camera
 // holds at that wall, the ring stands left of the window's middle, and at the top of its floor the knight's head
 // stands under the row. The row of work/OWED.md that waits on the lead's ruling for the upright phone is O2148;
-// this file's EXPECTED FAIL is that fault in all four windows. Its cure's owner is the ruling's to say.
+// the keeper's row of this file's find in the other three windows is O3808 (his word of 2:20 PM MT). This file's
+// EXPECTED FAIL is that fault in all four windows. Its cure's owner is the ruling's to say.
 import './fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { planTable, proseNumber, settingNumber } from '../../src/data/index';
@@ -197,7 +199,16 @@ describe('the knight\'s picture and the row of status marks under a boss\'s bar,
     expect(far.filter((s) => s.under > 0)).toEqual([]);
   }, RIDES_MS);
 
-  it.fails('EXPECTED FAIL O2148 (the ruling of the lead is owed, and it says who owns the cure): SCREENS-run.md l.993, of the bar of a boss, "Never covers the knight": at no place of the floor of a ring does his picture stand under the row', () => {
+  it('the strip\'s foot and the row\'s room of five are the same at every Text size, in every window and kind: the measure of the first is that of all', () => {
+    const [first, ...others] = textScales();
+    expect(others.length).toBeGreaterThan(0);
+    for (const name of WINDOWS) for (const kind of BAR_KINDS) {
+      const lay = layoutWindow(windowOf(name));
+      for (const scale of others) expect(roomOf(lay, scale * PCT, kind), `${name} ${kind} ${scale}`).toEqual(roomOf(lay, first! * PCT, kind));
+    }
+  }, RIDES_MS);
+
+  it.fails('EXPECTED FAIL O3808 and O2148 (the ruling of the lead is owed, and it says who owns the cure): SCREENS-run.md l.993, of the bar of a boss, "Never covers the knight": at no place of the floor of a ring does his picture stand under the row', () => {
     expect(measured().filter((s) => s.under > 0)).toEqual([]);
   }, RIDES_MS);
 });
