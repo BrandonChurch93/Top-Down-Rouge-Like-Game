@@ -1,4 +1,4 @@
-// The minute's shares on a tick (game-plan/ENEMIES-behaviours.md l.645 to l.648, l.658, l.661, l.666, l.668;
+// The minute's shares on a tick (game-plan/ENEMIES-behaviours.md l.645 to l.648, l.657, l.661, l.666, l.667;
 // game-plan/BALANCE.md l.328): a slot at nought while a lesson's beat runs, while an event takes it, in the
 // row's last quiet seconds; the gold runner's event and its event-only lesson. Every number is read from the
 // data or from the plan of the minute; none is typed.
@@ -39,7 +39,7 @@ describe('the shares of a tick (l.647)', () => {
     for (const m of minutes) expect(liveShares(m.plan, LIVE_NONE)).toEqual(m.plan.slots.map((s) => s.share));
   });
 
-  it('l.658: a slot written "after the lesson beat" sends nothing while a lesson\'s beat runs, and the others keep their own weights', () => {
+  it('l.657: a slot written "after the lesson beat" sends nothing while a lesson\'s beat runs, and the others keep their own weights', () => {
     const held = minutes.filter((m) => m.plan.slots.some((s) => m.row.slots[s.nth - 1]!.afterLessonBeat));
     expect(held.length).toBeGreaterThan(0);
     for (const m of held) {
@@ -145,7 +145,7 @@ describe('the shares of a tick (l.647)', () => {
     expect(liveShares(lesson.plan, live({ lessonBeat: true }))).toEqual(lesson.plan.slots.map((s) => s.share));
   });
 
-  it('l.668: in the row\'s quiet seconds every share is nought', () => {
+  it('l.667: in the row\'s quiet seconds every share is nought', () => {
     for (const m of minutes) expect(liveShares(m.plan, live({ quiet: true }))).toEqual(m.plan.slots.map(() => 0));
   });
 
@@ -157,7 +157,7 @@ describe('the shares of a tick (l.647)', () => {
   });
 });
 
-describe('the row\'s last quiet seconds (l.668)', () => {
+describe('the row\'s last quiet seconds (l.667)', () => {
   const quiet = [...minuteRows('run'), ...minuteRows('lord')].filter((r) => r.quietLastS !== null);
 
   it('the plan writes them on a row', () => {
@@ -235,7 +235,7 @@ describe('what the director reads of the field for the shares (liveNow)', () => 
     expect(liveNow(bed.state, bed.sim.ctx, lord)).toEqual({ ...LIVE_NONE, scripted: true });
   });
 
-  it('the quiet seconds are the wave clock\'s (l.668)', () => {
+  it('the quiet seconds are the wave clock\'s (l.667)', () => {
     const bed = bedOf(lord);
     const rows = rowsOfLevel(lord);
     const at = rows.findIndex((r) => r.quietLastS !== null);
@@ -246,7 +246,7 @@ describe('what the director reads of the field for the shares (liveNow)', () => 
     expect(liveNow(bed.state, bed.sim.ctx, lord)).toEqual(LIVE_NONE);
   });
 
-  it('l.668, BALANCE.md l.330: the quiet seconds end on a fight\'s second and lie inside the seconds before a fight in which no event starts', () => {
+  it('l.667, BALANCE.md l.330: the quiet seconds end on a fight\'s second and lie inside the seconds before a fight in which no event starts', () => {
     for (const level of all) {
       const rows = rowsOfLevel(level);
       rows.forEach((row, i) => {
