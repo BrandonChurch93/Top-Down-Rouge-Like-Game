@@ -3,6 +3,18 @@
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
 
+## Dec 12, 2026, 10:22 PM MT: O1735, A CORRECTION OF MY OWN WORD: THE APPROVED PICTURE OF LAND 2 HOLDS UPRIGHT STONES. THE HEAD e60f89e9 STANDS AT ORIGIN
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE HEAD: floor reader 2 passed e60f89e9690a0e5c8c052aa7fdc55ee6c1c87a75 at 10:19 PM MT (the thirteenth sheet 5d073602 and O2152's two rows); pushed forward over 08e46ae5 at 10:21 PM MT, one try, read back. His eye on the page and on take 11 at its own px: no stone in take 11; the rest as I named it.
+- WHAT HE NAMED, AND I THEN SAW: the approved picture of land 2 holds upright stones: four at its lower left, tall, pointed, blotched with lichen, moss on their tops, beside a low ruined wall; and blocks, steps and an arch at its upper right. I looked at the picture whole and at its lower left at its own px (10:21 PM MT).
+- MY WRONG WORD: the eleventh sheet's faults text says the rim's stones "read as gravestones, which the approved picture of land 2 does not hold". As a word about stones that is wrong. The lead's fb95 (d) names the stones "a named fault against the approved picture of land 2, which by your own sheet holds none": it rests on my word. THE LESSON: I wrote of the approved picture from memory of its field and did not look at its edges before I wrote; a word about an approved picture is written with the picture open.
+- WHAT I SEE, not measured: the approved picture's stones are tall and pointed and stand as one group by a ruin; the rim's are squat slabs with round tops that stand singly along the wall.
+- WHAT MOVED: `assets-src/walls-la2/RECIPE.md`, the THIRTEENTH SHEET: the ruling's words quoted as he wrote them and one line of correction. The eleventh sheet's text and page stay as they were pushed (the correction names them). No picture, no script, no file of src, no test.
+- ASKED OF THE LEAD in the sheet's mail: whether (d) stands. MY PICK: it stands on his own eye (he saw gravestones), the cure after (a) is kept as he ruled; the approved picture's own stones (tall, pointed, a group by a ruin) are a prop's matter for the look sample, not the wall strips'.
+- O3504 (the keeper's number, 10:20 PM MT; PICK 1753 YES): the twelve rows of mine with four cells of eight, filled in place from the recipes, a piece of its own behind fb95.
+
 ## Dec 12, 2026, 10:14 PM MT: O2152, THE TWO ROWS OWED FOR MY TWO PICTURES UNDER references/working (THE KEEPER'S PICK 1707). NO TAKE, NOTHING DRAWN
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
