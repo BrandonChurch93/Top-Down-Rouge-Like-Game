@@ -5,6 +5,21 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O3713: THE COUNT HEAD of tests/scenes/level/barrier-words.test.ts (five loops that asked none now count their rows; a test alone)
+
+- WHAT IT IS: the clause floor reader 2 named at O3695 (9:28:21 AM MT): five loops over the rows of the barrier asked nothing of an empty list. Each now counts its rows first (new l.92, l.123, l.150, l.160, l.167). The file: e27dc8c37f148cc2b82ad3204c26470c10035748 -> f3e12d60a46bbc892c5687926fad2eb4318c95ae, 230 l -> 240 l, 15 lines in, 5 out. No line of src turns.
+- THE FAILING FIRST: control K (model.ts l.4336, no standing barrier listed) left T3 GREEN on the old text (MEASURED in O3695, ended 9:31:57 AM MT); on the new text T3 is red at l.160 (MEASURED below).
+- MEASURED (Dec 13, 4 rides named before the first; floor reader 2's read of the texts 9:51:59 AM MT, K1's yes 9:50:52 AM MT; each once, alone, niced; the two files proven back at their ids after each control):
+  - GREEN; 9:52:59 AM; 10 s; exit 0 low 1981; T1 green, T2 green, T3 green, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - CONTROL K; 9:53:19 AM; 8 s; exit 1 low 1987; T1 l.92, T2 l.144, T3 l.160, T4 l.177, T5 l.197, T6 green | AS LOOKED FOR
+  - CONTROL K2; 9:53:35 AM; 8 s; exit 1 low 1985; T1 l.123, T2 green, T3 green, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - CONTROL K3; 9:53:51 AM; 8 s; exit 1 low 1985; T1 green, T2 l.150, T3 l.167, T4 green, T5 green, T6 green | AS LOOKED FOR
+- THE TURNS (the texts in /tmp/gcount/turn.py, md5 ff4ef384…; read by floor reader 2), all ONE line of src/scenes/level/model.ts, l.4336: K no standing barrier is listed; K2 a barrier the knight has left is listed no more; K3 a barrier whose list of passers is empty is not listed. Each new count is the first red of a control: l.92 and l.160 K, l.123 K2, l.150 and l.167 K3.
+- THE NARROW READ OF THE TYPES (placed by K1 9:53:30 AM MT, his yes 9:57:04 AM MT; /tmp/gcount/types18.sh, md5 8a4f20e8…, read by floor reader 2 and K1): begun 9:57:15 AM MT, 2 s, low not read, free 2003 MB before and 2002 MB after: 1 fault, in the red control (/tmp/o2121/control.ts), none elsewhere; 1320 files read, 399 of the tree outside node_modules, 2 under tests/. The whole project check stays OWED on a whole tree (K1's).
+- NO PICK. NOT RUN: the whole test list, the pipeline, the type check of the project, any still. MANIFEST and the stored rides: NOT MOVED, STATED (a test alone turns; no stored ride or picture reads it).
+- WHAT A PLAYER SEES: nothing.
+- KEPT: /tmp/gcount (PLAN.md, ORDER.md, test.diff, turn.py, ctl.sh, got.py, sums.txt, RIDES.txt, the verdicts, t18.out); logs /tmp/o2146/count-green.log and /tmp/o2146/count-ctl-K.log, -K2.log, -K3.log.
+
 ## O3695: THE CONTROLS OF tests/scenes/level/barrier-words.test.ts (the lead's idle101 and idle104 of Dec 13; no line of the source turns)
 
 - WHAT IT IS: the guard of a test that named no red and no control. The file stands at head a4aef1cffee743cb0333c75e246e0d351ddcc791 (230 l, six tests, 34 lines with an expect, id e27dc8c3…). Each control lays ONE turn of the source in the second tree, rides the file alone, and lays the five files back at their ids. Nothing of the game turns; a player sees nothing.
@@ -11211,3 +11226,14 @@ on eliteWithdrawn; the ring's would-be spot through the warning (J, same field, 
 - Dec 13, 9:35 AM MT, O3695: /tmp/gbar/entry.md written in pieces (the entry of the record), not yet laid.
 - Dec 13, 9:36 AM MT, O3695: the entry laid into the record at l.8 by one command (35 lines and one blank), from /tmp/gbar/entry.md.
 - Dec 13, 9:36 AM MT, O3695: /tmp/gbar/msg-report.txt written; the record is staged for the REPORT commit as it stands after this line (no foot line more before the commit).
+- Dec 13, 9:47 AM MT, count head (row asked of the keeper): /tmp/gcount/ctl.sh, to be written from /tmp/gbar/ctl.sh
+- Dec 13, 9:48 AM MT, count head (row asked of the keeper): /tmp/gcount/ctl.sh written (two files kept, three controls), got.py copied by its sum; next PLAN.md
+- Dec 13, 9:49 AM MT, count head (row asked of the keeper): tests/scenes/level/barrier-words.test.ts, the new text laid by cp (id read after)
+- Dec 13, 9:52 AM MT, count head (row asked of the keeper): deputy's read 9:51:59 AM no line against, K1's yes 9:50:52 AM for 4 rides; /tmp/gcount/row.sh from /tmp/gbar/row.sh by sed
+- Dec 13, 9:54 AM MT, count head (row asked of the keeper): 4 rides done 9:52:59-9:53:51 AM, all as looked for; K1 placed a type read 9:53:30 AM; /tmp/gcount/tsconfig18.json written
+- Dec 13, 9:55 AM MT, O3713: the keeper's number in hand (the count head is O3713; O3714 after it: whole-over-foes.test.ts l.81); entry.md next
+- Dec 13, 9:56 AM MT, O3713: /tmp/gcount/entry.md, first piece (what it is, measured)
+- Dec 13, 9:56 AM MT, O3713: /tmp/gcount/entry.md, second piece (the rides, the turns)
+- Dec 13, 9:57 AM MT, O3713: type read done 9:57:17 AM as looked for; /tmp/gcount/entry.md, last piece
+- Dec 13, 9:57 AM MT, O3713: work/reports/scene_builder.md, the entry of O3713 laid at l.8
+- Dec 13, 9:57 AM MT, O3713: /tmp/gcount/msg.txt, the message in two pieces (the first written a step before this line)
