@@ -2174,14 +2174,14 @@ export interface BossFight {
    */
   grounds?: FightGround[];
   /**
-   * The tick the field clears in the fight's warning (the lead's order of Dec 4, 2026, 1:41 AM MT, on the
-   * enemies' ask; game-plan/ENEMIES-bosses.md l.67, "At 1.0 s into the warning every ordinary enemy on the
-   * screen dies at once (lead ruling LR33)", the setting-like row `boss_warning_field_clears_at_s`;
-   * ENEMIES-lords.md l.26, a lord's, "At 1.0 s into the warning, apply the shared field clearing"). Written
-   * by the boss module where the fight is made, beside `warningUntil`, and never moved after: the clearing
-   * is done on the first tick the clock stands on it or past it (the event fieldCleared says it was). A
-   * reader that must be ready by the clearing reads this tick and counts nothing back from `warningUntil`.
-   * Absent = not told: the reader counts back as before.
+   * The tick the field clears in the fight's warning (the lead's order of Dec 4, 2026, 1:41 AM MT, on the enemies' ask; game-plan/ENEMIES-bosses.md l.67,
+   * "At 1.0 s into the warning every ordinary enemy on the screen dies at once (lead ruling LR33)", the setting-like row `boss_warning_field_clears_at_s`;
+   * ENEMIES-lords.md l.26, a lord's, "At 1.0 s into the warning, apply the shared field clearing"). Written by the boss module where the fight is made,
+   * beside `warningUntil`, and never moved after: the clearing is done on the first tick the clock stands on it or past it (the event fieldCleared says it
+   * was). A reader that must be ready by the clearing reads this tick and counts nothing back from `warningUntil`. Absent = not told: the reader counts
+   * back as before. O158 (row O3494): a take-up from the store makes the fight anew (`Resumable.resumed` of modules.ts), and a writer that tells this tick
+   * (a lord's frame) writes it again at that making, once: as saved, behind the world's tick, where the field was cleared before the save (H4: no second
+   * clearing); else the clearing's tick of the warning replayed. A fight that tells none says a clearing behind it by `clearedBefore`, below.
    */
   clearAt?: Tick;
   /**
