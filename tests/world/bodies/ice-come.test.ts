@@ -17,8 +17,9 @@ type Strip = { id: number; part: string; form: string; fit: number; ticks: Tick[
 type Case = { ride: string; seed: number; touch: { step: number; tick: number; until: number }; coming: Strip & { heldNeighbours: number }; dying: Strip & { tick: number; intoTheHold: number; livingNeighbours: number } };
 const FILE = 'assets-src/body-ice/proof/come-measures.json';
 const read = (): { tree: string; sources: Record<string, string>; notHad: Record<string, string>; cases: Record<string, Case>; sheets: Record<string, string> } => JSON.parse(readFileSync(resolve(FILE), 'utf8'));
-/** The sheets' limit (the lead's rule of Dec 3, 8:41 PM MT: at most 3 MB a file). */
-const LIMIT = 3_000_000;
+/** The proof sheets' limit in bytes, read by its name out of the sheets' own script (assets-src/body-common/sheet.py, LIMIT: "no proof over 3 MB", the lead's rule), as ring-zoom.test.ts reads it. A number of the kit, not of the game. */
+const LIMIT_LINE = /^LIMIT = ([\d_]+)\b/m.exec(readFileSync(resolve('assets-src/body-common/sheet.py'), 'utf8'));
+const LIMIT = LIMIT_LINE === null ? NaN : Number(LIMIT_LINE[1]!.split('_').join(''));
 /** The two windows of the sheet of the pack half frozen, which the same point of the order names. */
 const WINDOWS = ['wide', 'phoneUpright'] as const;
 

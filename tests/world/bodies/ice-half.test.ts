@@ -18,8 +18,9 @@ type Case = { step: number; tick: number; inView: number; heldInView: number; he
 type Window = { width: number; height: number; ride: string; seed: number; cases: Record<'full' | 'mark', Case>; places: Record<'palest' | 'darkest' | 'mark', Place> };
 const FILE = 'assets-src/body-ice/proof/half-measures.json';
 const read = (): { tree: string; freeze: string; nearL: number; sources: Record<string, string>; windows: Record<string, Window>; sheet: string } => JSON.parse(readFileSync(resolve(FILE), 'utf8'));
-/** The sheets' limit (the lead's rule of Dec 3, 8:41 PM MT: at most 3 MB a file). */
-const LIMIT = 3_000_000;
+/** The proof sheets' limit in bytes, read by its name out of the sheets' own script (assets-src/body-common/sheet.py, LIMIT: "no proof over 3 MB", the lead's rule), as ring-zoom.test.ts reads it. A number of the kit, not of the game. */
+const LIMIT_LINE = /^LIMIT = ([\d_]+)\b/m.exec(readFileSync(resolve('assets-src/body-common/sheet.py'), 'utf8'));
+const LIMIT = LIMIT_LINE === null ? NaN : Number(LIMIT_LINE[1]!.split('_').join(''));
 /** The two windows the order names. */
 const WINDOWS = ['wide', 'phoneUpright'] as const;
 

@@ -26,8 +26,9 @@ const M = JSON.parse(readFileSync(resolve(PROOF, 'warm-hit.json'), 'utf8')) as {
   windows: Record<string, Record<string, { look: string; form: string; bodyPx: number; floors: Record<string, Floor> }>>;
   sheets: { window: string; word: string; floor: string; file: string; bytes: number }[];
 };
-/** The lead's rule of Dec 3, 2026, 1:03 AM MT for a proof sheet: at most 3 MB a file. A number of the kit, not of the game. */
-const SHEET_LIMIT = 3_000_000;
+/** The proof sheets' limit in bytes, read by its name out of the sheets' own script (assets-src/body-common/sheet.py, LIMIT: "no proof over 3 MB", the lead's rule), as ring-zoom.test.ts reads it. A number of the kit, not of the game. */
+const LIMIT_LINE = /^LIMIT = ([\d_]+)\b/m.exec(readFileSync(resolve('assets-src/body-common/sheet.py'), 'utf8'));
+const SHEET_LIMIT = LIMIT_LINE === null ? NaN : Number(LIMIT_LINE[1]!.split('_').join(''));
 const WARM = ['pulse', 'ringLight', 'edgeIvory'];
 /** No tint (the contract's `picture`: 0xffffff for none): the white the painters laid before addendum 047. Not a number of the game. */
 const NO_TINT = 0xffffff;
