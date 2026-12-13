@@ -4,6 +4,84 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3561: the sideways phone's Store under the storage's notice, composed in the room under the banner (written 7:21:36 AM Dec 13, 2026, a clock read)
+
+TWO COMMITS, LOCAL when this was written (no push before floor reader 5's PASSED and GO), on top of
+a5112acefe1ac0190abd6d057e8799db2944668d; no amend:
+- RED 2dfa767f9a2e3416bf9048401de696b0563a869d (tree b6bdc7c242ca9c8c0b8661d93127a434ed00864c): the new
+  tests/ui/binders/store-column.test.ts and two clauses turned in tests/ui/binders/column-banner.test.ts.
+  MEASURED on it, each alone: tsc 0; store-column 2 failed, 10 passed (12), 28 faults of 84 files, all of
+  clause 1 at the first Text size; column-banner 2 failed, 8 passed (10).
+- CURE 531b1d90ee89df7f62ec1f23aa0f6c9e2fd0afce (tree 11638dda96972ba2b03162030f2b9785082132c1): 174 paths,
+  201,007 lines in, 7 out: pipeline/compose/moments/store.py, src/ui/binders/g2/banner-room.ts, 84 new files
+  in pipeline/compose/layouts/store and their 84 copies in src/ui/layouts/store (each pair one blob id),
+  src/ui/carry/store.json, src/ui/layout-names.json, store-column.test.ts, store.test.ts.
+
+### PICK O3561-1 (a WORKING PICK, a builder's form, NOT APPROVED)
+
+- The plan is silent: rule BN (game-plan/SCREENS-menus.md l.511) says what is under the banner moves down and
+  a scrolling frame gives the room; it does not say what a list does whose one row is taller than what the
+  banner leaves (cards 149 high in a window of 221, a banner of 84 and a gap of 8).
+- The way: each carried moment of the Store on the sideways phone is composed once more under the storage's
+  banner by the planning's own module, the stock's window handed lower; the module's own rule (P2C-70 (b), one
+  row whole) picks the step, which gives rows in place of cards at the first Text size.
+- The mark and its undo lie in pipeline/compose/moments/store.py (its head) and src/ui/binders/g2/banner-room.ts
+  (ROOMED_WHERE_BARE). To undo: take 'store' out of that list and the 84 + 84 files out by the makers.
+- The lead's g2s199: no hold, a working pick once floor reader 5 has read it. Floor reader 5, 6:41:52 AM MT:
+  "I FIND NO LINE OF THE PLAN, AN ADDENDUM OR A RULING AGAINST IT". His first named thing, said here in one
+  line: LR506 (3) names cards 188.5 by 149 for the sideways phone; that is read as the calm arrangement, and
+  (1) of the same ruling puts the arrangement with the module, whose own rule picks the step under the notice.
+  His second: the blank square and the empty plinth of the pictures are the keeper's row O1723, not this row.
+
+### Named gaps (not laid, each told by a test)
+
+- Under the other tab's notice no form is composed: the Store there is as it was (column-banner.test.ts,
+  NOT_LAID, the lists under OTHER_TAB).
+- Under the storage's notice the moments focus_tab_stock_buy and preview_turned are bound from their calm file
+  at every Text size (store-column.test.ts l.249; column-banner.test.ts NOT_LAID).
+
+### Clauses turned (the lead's pr238 (e))
+
+- column-banner.test.ts, NOT_LAID under the storage's trouble at the first Text size: BEFORE it named every
+  moment of the sideways phone's Store as left with no banner; NOW it names the two above. Asks more.
+- column-banner.test.ts, PAGE_NOT_LAID: BEFORE it named the sideways phone's Store as a page with no banner;
+  NOW it names none. Asks more.
+- column-banner.test.ts l.166 steps past a file bound from a room's form (as it did for the forge's); those 84
+  files are asked the nine clauses of store-column.test.ts, bound as the page binds them.
+- store.test.ts l.182-249 and l.401: BEFORE they asked every laid file of the build's own to be a moment of
+  its own, laid in every window and at every Text size; NOW they ask it of the files that are no room under a
+  notice (a room is laid for the sideways phone alone and is its calm moment's other room). WHY: with the 84
+  rooms laid it rode 2 failed, 15 passed (MEASURED). The medallion's walk (l.49) still asks the rooms. An ask
+  is ADDED (l.402-407): a room holds no preview only where its calm file holds none. NOT SHOWN by a made case.
+- Made cases in store-column.test.ts hold the teeth of its clauses 0 to 9 (l.270-403); those floor reader 5
+  named as not shown (clause 0; 2 with no thing in sight; 3 four ways; 7 an offer on a control) were added.
+
+### MEASURED (each file alone, --fsModuleCache=false, lacking ids 0 before each; on the cure's files)
+
+- The makers (K1's line of 6:52:27 AM MT), script exit 0: lay.py store 264 layout files (180 before), lint
+  PASS; carry-screen.mjs store 60 moments, 446 layouts, 13,371,275 bytes; layout-names.mjs "1 written, 0 taken
+  away, 47 as they stood"; column_banner.py --check 0; carry --check 0; the composer's cache 368 files,
+  42,178,042 B, one sum before and after. The 84 new carried files: 2,219,149 B.
+- tsc --noEmit 0. store-column 16 passed (16): 84 files, 0 faults, 2 moments bound from calm. column-banner 10
+  passed (10): 600 asked, laid on 582, not laid on 18, 468 left to a room's form. store 17 passed (17).
+  tests/ui/layout-names 10 passed (10). Alone and exit 0 as well: upgrades-room 15, g2-banner-room 15,
+  wallet-room 4 passed 1 expected fail, tests/app/banner-laid 17, carried-blanks 7, turned-pieces 53,
+  turned-groups 53, g2-turn 9, g2-view 10, buy_confirm 15, main-new-badge 6, wallet-own-line 3,
+  g2-legend-under-prompt 3, sideways-lists 4, window-rule 21, world-map-banner 6, found_banner 6.
+- NOT RUN by me: the whole npm test, the build, the page check, the kit's makers and checks.
+
+### STATED, not held by a test (page facts of my stills run 2, /tmp/g2u, for the head's note)
+
+- One row under the notice on the 2556 by 1179 window: 161 px high at Text 100, 315 px at Text 150.
+- The 84 files are fetched with the Store alone (READ: src/app/map_store.ts, src/ui/layouts.ts l.190-213);
+  their names ride in src/ui/layout-names.json (28 lines more) with the page's first load.
+
+### Faults of mine in this piece
+
+- A turn of mine was ended by the platform at about 7:14 AM MT (the lead's g2s201); the rides of that turn
+  are told above from their logs in /tmp/g2r (each with its exit line), and tsc was run anew after it.
+- Two stills runs of this row were stopped; their lines stand in my mails to K1 and are not read anew here.
+
 ## O3467, the turned clause narrowed: tests/app/banner-laid.test.ts (written 4:55:07 AM Dec 13, 2026, a clock read)
 
 A CLAUSE TURNED, and turned anew (the lead's pr238 (e)). The commit: a0e7452f1d587aab6ea45fc7240f58213a011b27
