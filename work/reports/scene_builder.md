@@ -5,6 +5,47 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## MAIN e6621f0f (THE SEVENTH) JOINED INTO O2577'S LINE (the lead's sc82; written Friday Dec 11, 2026, 10:30 PM MT)
+
+- WHAT: one merge of main e6621f0fdf6f2c4562263d43346b18fddb1ead77 into a new line cut at c5348b6107f1ae5b7fe68f8f41a4af14585486ef (agent/scene-clock-box, which stays as named). No rebase, no force. By the prober's road: main by its full sha, then the 289 lacking ids of my 122 lines by one fetch; a watcher beside each.
+- MEASURED before the merge: one base, c8fa7029d88c70e47457b27133c6221084672c38; 3 commits on mine not on main, 282 on main not on mine; merge-tree named ONE clash, this file.
+- THE CLASH, settled by my hand: both sides' entries kept, newest on top (O2577 of 9:25 PM over main's entries of 1:26 PM and before). MEASURED: 0 lines of my side and 0 lines of main's side absent from the settled file (each side's file read line by line against it).
+- src/app/game.ts and src/app/world.ts: main did not move them since the base; no clash here. Whether they clash with the app's joined head is the prober's one merge-tree, the app's builder's word settling a hunk.
+- MEASURED on the joined tree, each alone, niced: tests/app/clock-box-handed.test.ts 14 of 14; tests/app/clock-box-told-to-scene.test.ts 3 of 3; npx tsc --noEmit exit 0, 0 lines.
+- NOT RUN on the joined tree: every other test file; npm run build; the page; the pipeline, the packer, paint.
+- MANIFEST and the stored rides: not touched by this join's own hand; what main moved of them is main's.
+- PICK: this entry laid in the merge itself, so the record of the join rides with it. Undo: revert the merge.
+
+## O2577: THE PAGE TELLS THE SCENE THE BOX OF THE RUN'S CLOCK; LOT LN (the keeper, 8:38 PM; written Friday Dec 11, 2026, 9:25 PM MT)
+
+Branch clock-box over main c8fa7029 (main at origin moved to e6621f0f at about 8:43 PM by the prober's word: not fetched, not laid).
+RED d3e8290055bb6a3f8278c821703872604ae4fb6f, CURE 566d92b650078410724917093797e27a1dfbc4ae.
+Lent by the app's builder (8:40 PM, 8:48 PM): tellCovered in src/app/world.ts, the one call in src/app/game.ts, the test in tests/app.
+
+- MEASURED src/app/world.ts: CoveredBox l.207, TakesCovered l.209, RUN_CLOCK l.211, tellCovered l.234.
+- MEASURED src/app/game.ts: the import l.101 gains tellCovered; the call l.1275.
+- MEASURED tests/app/clock-box-handed.test.ts (mine): RED 10 failed, 4 passed; CURE 14 of 14.
+- MEASURED tests/app/clock-box-told-to-scene.test.ts (floor reader 8's blob efe3dd55, unchanged): RED 2 failed, 1 passed; CURE 3 of 3.
+- MEASURED 45 files that name src/app/world, src/app/game.ts or setCovered, each alone, on my list of 122 lines: 45 exit 0, 386 passed, 0 failed (/tmp/lot2/o2577-res.tsv). tsc exit 0, 0 lines.
+- NOT RUN: the whole list, the page check on this head, a still. MANIFEST not moved; stored rides not moved (tests/ui/ride-list.test.ts 30 of 30).
+
+PICKS (marked PICK in src/app/world.ts, each with its undo):
+1. The clock's own box alone, not its two flourishes: the row is of the numerals on the spikes. Undo: hand the flourishes' boxes with it.
+2. The first list is handed null, as it stood: no file of the page tells the figures' boxes (O893 (iii), not this row). Undo: hand the banner's boxes when that row is built.
+3. Told at every picture, as tellFieldHalted is. Undo: tell at a change of the screen alone.
+
+WHAT A PLAYER SEES (STATED from the tests, no still made): on the sideways phone the upper gate's spikes are drawn thin under the run's clock. A working look, not approved (Partners guard).
+
+O1266, MEASURED 8:46 to 8:49 PM on plain c8fa7029, on my list: npm run build exit 0, 45 s, dist 158 MB; node tests/app/page-check.mjs only=abandon_confirm exit 0, 193 s, 88 PASS, 0 FAIL; the Title loads 334, 334, 330, 331 files at wide, ipad, phoneUpright, phoneSideways, none refused.
+
+LOT LN, the six:
+- O2577: this head; the scene's half lies on main (tests/scenes/level/standing-under-clock.test.ts 4 of 4).
+- O2716: built, 21d6ade7 lies under c8fa7029 (warm-stencil 4 of 4, turn-keeps-face 1 of 1). Left: the time on a real card; no test of a ms (my pick).
+- O3080: built, f05e24fcf1818d6b5914e54abbea4f809760e0ee on agent/scene-first-boxes, not under c8fa7029; waits on the landing.
+- O2482: tests on main (thawed 6 of 6, tests/world/bodies/thaw.test.ts 15 of 15). Left: the look, waits on the look sample.
+- O2257: built, agent/scene-words 37f693f7 (RED 1bd394f2, CURE 948d873b), not under c8fa7029; waits on the landing.
+- O1266: measured, above. Nothing closed by me.
+
 ## R181'S CURE, THREE WORKING PICTURES, TWO ROWS TO CLOSE (the lead's sc70, sc71, sc72; rule 24; written Friday Dec 11, 1:26 PM, 2026 MT)
 
 Main 567ee9a4. This head brings the record alone, over b3c4ac56.

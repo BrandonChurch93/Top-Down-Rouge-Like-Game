@@ -127,7 +127,7 @@ export const CUT_TO = {
 export const KEPT_UNDRAWN = { 'kit/section.strip.iron.webp': 'tall/ribbon.json' };
 /**
  * The pictures painted again larger, each with its kept take (the tool's file, untouched, under original/takes/;
- * the words of each call, the model and the measures of each take: assets-src/ui-kit/RECIPE.md, KIT 34).
+ * the words of each call, the model and the measures of each take: assets-src/ui-kit/RECIPE.md, KIT 34 and KIT 163).
  */
 export const REDRAW = {
   'bar.escape.track': 'original/takes/bar_escape_track_t1.png',
@@ -135,6 +135,57 @@ export const REDRAW = {
   'icon.castle': 'original/takes/icon_castle_t2.png',
   'icon.coin': 'original/takes/icon_coin_t2.png',
   'icon.crossed_swords': 'original/takes/icon_crossed_swords_t2.png',
+  // KIT 163 (the keeper's row O1401; RECIPE.md, KIT 163): two of the eight a judged window draws at one and a half
+  // times their cut or more at a larger Text size, painted again the same way.
+  'icon.hits_taken': 'original/takes/icon_hits_taken_t1.png',
+  'icon.warning': 'original/takes/icon_warning_t1.png',
+  // KIT 165 (O1401 again; RECIPE.md, KIT 165): two long plates of the six KIT 163 left, each with a short run
+  // (`REDRAW_SHORT`, below).
+  'pill.dark.plain.h160': 'original/takes/pill_dark_plain_h160_t2.png',
+  // KIT 166 (O1401; RECIPE.md, KIT 166): the third long plate. KIT 165 tried four takes of it on a clear ground and
+  // none could be laid; this take stands on a flat ground and is cut free of it by code (`REDRAW_HOW`, below).
+  'plate.note': 'original/takes/plate_note_t5.png',
+  'strip.parchment': 'original/takes/strip_parchment_t1.png',
+};
+/**
+ * THE PLATES PAINTED AGAIN LARGER WITH A SHORT RUN (KIT 165; the keeper's row O1401; the lead's mail kt77 of Dec 11,
+ * 2026, 12:37 PM MT: "go on with your list"; named to him in one line at 12:43 PM MT before the work).
+ * A long plate painted again at one scale, its run with its caps, costs megabytes of the base for px no drawing
+ * shows: a plate is two caps and a run, and the painter stretches the run along every box it lays (src/ui/paint.ts,
+ * a nine-slice; `SHORT`, below, says the same of the card frames). So a plate named here is planned as every picture
+ * painted again is (its caps and its height at its widest judged draw and no wider), BUT ITS RUN IS `run` PX OF THE
+ * MADE FILE and no more. `take_run`: the px of the record's run that the picture passed in to the tool held between
+ * the record's two caps (the take is of that picture's proportions: assets-src/ui-kit/redrawn/make.py holds its
+ * `stretch` to it).
+ * THE BOUND the lead set on a short cut (Dec 6, 2026, 5:18 AM MT: "a short cut rides only where the pixels that
+ * differ are 0, or I have looked and said yes") stands here too: these are working pictures, NOT APPROVED, and the
+ * sheet is his to look at.
+ * PICK (mine, rule 24, said with the rev): 64 px of the made file, the figure of the card frames' short run (`SHORT`,
+ * below: "64 px of a card's frame"); 24 px of the record's run passed in, which is 64 px at the two's draws (2.70
+ * and 2.81 times their cut), so a take is reduced by one factor each way and its run is not drawn out. Figures of
+ * the pipeline, in px of a file: no size of the game. Easy to undo: an empty table and the two rows of REDRAW out.
+ */
+export const REDRAW_SHORT = {
+  'pill.dark.plain.h160': { run: 64, take_run: 24 },
+  'plate.note': { run: 64, take_run: 24 },
+  'strip.parchment': { run: 64, take_run: 24 },
+};
+/**
+ * A TAKE THAT STANDS ON A FLAT GROUND OF ONE COLOUR, CUT FREE BY CODE, AND ITS COLOURS SET BY A RULE OF ONE LINE A
+ * CHANNEL (KIT 166; the keeper's row O1401; named to the lead in one line at 2:29 PM MT, Dec 11, 2026, before the work).
+ * WHY A GROUND: the picture tool, asked for a clear ground, tears holes into a flat dark face (KIT 165: four of six
+ * takes of a dark face; RECIPE.md). A take named here is asked WHOLE, on a ground of the colour `ground` (red,
+ * green, blue of 255), and assets-src/ui-kit/redrawn/make.py makes its alpha of that colour by code: no net, and
+ * no alpha of a tool's lies in the tree. The colour is one no px of the record's plate comes near (MEASURED on the
+ * note's plate: in every whole px blue stands under the greater of red and green by 7 of 255 or more).
+ * WHY ANOTHER RULE OF COLOUR (`tone`: 'channel'): the one rule of twelve numbers that sets a plate's colours to the
+ * record's is ill-conditioned on a plate that is nearly one colour (MEASURED in KIT 165 on the note: its weights
+ * reached 6.63 and drew the face's grain out four times). 'channel': each channel of the record a straight line of
+ * the same channel of the made picture and of nothing else, fitted twice (make.py, its head, (9)).
+ * Figures of the pipeline: no size and no colour of the game. Easy to undo: an empty table and the row of REDRAW out.
+ */
+export const REDRAW_HOW = {
+  'plate.note': { ground: [0, 0, 255], tone: 'channel' },
 };
 /**
  * THE PICTURES MADE AGAIN LARGER BY CODE (KIT 136; O1401; the lead's mail kt44 of Dec 10, 2026, 11:09 AM MT):
@@ -182,7 +233,38 @@ export const HELD_OVER = ['kit/cap.trigger.wide.png', 'kit/pips.square.empty.web
  * and laid many times smaller than it is cut; it is reduced once, by the plan of a plate (its height a whole px,
  * each cap and its run made by itself), to its widest draw of every window.
  */
-export const BESIDE_THE_BASE = ['kit/badge.iron.png', ...HELD_OVER];
+/**
+ * THE PICTURES HELD FOR THE MENUS THAT ARE TRIMMED BY THE SAME PLAN (KIT 159; the keeper's rows O1954 and O3095: room
+ * under the line of the pictures' memory; named to the lead before it was begun, Dec 11, 2026, 5:30 AM MT). With
+ * the pictures held over a ride cut down (HELD_OVER), the ledger's peak is the menus' side (MEASURED Dec 11, 2026,
+ * on bb6e0308 by `node src/app/doorways/picture-memory.mjs`: 297.8 of 300 megabytes), and a picture held `menus`
+ * counts whole in it. These two are cut far larger than any window draws them (MEASURED the same day by this
+ * script's `--where`: the Loadout's plinth at most at 0.604 of its cut, in the film's window; the wide red button
+ * of the last step of deleting a save at most at 0.609, on the stores' iPad) and are reduced once to their widest
+ * draw of every window, by the plan of their kind: a whole picture, a plate. Named by the file the plan reads.
+ * NOT NAMED, MY PICK (what was not proposed stays not built): the other pictures of the menus the measure finds
+ * drawn under their cut (panel.gold, the two nodes, field.text, button.dock, button.danger, the achievements'
+ * icons); and scroll.track, a track with a well's mask, which the plan leaves as it leaves every such track.
+ */
+export const HELD_FOR_MENUS = ['kit/plinth.webp', 'kit/button.danger.c.t1.webp'];
+/**
+ * THREE MORE HELD OVER A RIDE, TRIMMED BY THE SAME PLAN (KIT 160; the keeper's row O3095, laid on the kit's builder
+ * Dec 11, 2026, 5:33 AM MT: a named owner keeps room under the line of the pictures' memory; named to the lead
+ * before it was begun, the same day, 7:07 AM MT). After KIT 159 the ledger's peak is Land 1's side again (MEASURED
+ * Dec 11, 2026, on 265245a0 by `node src/app/doorways/picture-memory.mjs --check`: 296.0 of 300 megabytes), and a
+ * picture held `over` counts whole in it. These three no window draws as large as they are cut (MEASURED the same
+ * day by this script's `--where`: the parchment panel's frame at most at 0.763 of its cut and its corner ornament
+ * at 0.501, both on the stores' upright phone; the tooltip's plate at 0.656, there too). The two frames are laid
+ * by the pt of their rows' `slice_pt` and the window's px a pt, whatever box a screen or a binder gives them, so
+ * their widest draw is the same on a page no carried layout holds (src/ui/binders/hand-detail.ts lays `tooltip`).
+ * NOT NAMED, MY PICK, each with its reason (what was not proposed stays not built): the six element marks (drawn
+ * at most at 0.629 on the Stable; Victory and Defeat wait for them, at a size no carried layout says);
+ * kit/tooltip.pointer.webp (its widest draw is not settled: HELD_OVER above); the boss's track and the health
+ * track (`MASKED`); kit/plate.boss_name.png, trimmed on Dec 5 and drawn smaller since (the rows of the kit's lay
+ * test that wait on a rule of the composer stand on it: the keeper's row O3097).
+ */
+export const HELD_OVER_MORE = ['kit/panel.parchment.frame.webp', 'kit/panel.parchment.ornament.png', 'kit/tooltip.webp'];
+export const BESIDE_THE_BASE = ['kit/badge.iron.png', ...HELD_OVER, ...HELD_FOR_MENUS, ...HELD_OVER_MORE];
 /**
  * THE PICTURES SHIPPED WITH A SHORT RUN (the megabytes of the base; the lead's ruling of Dec 6, 2026, 5:18 AM MT:
  * "yours by way (a), one picture a commit, red first, each after ONE sheet with the short cut beside the whole in
@@ -204,7 +286,18 @@ export const BESIDE_THE_BASE = ['kit/badge.iron.png', ...HELD_OVER];
 // KIT 121 (the lead's ruling R56 of Dec 9, 2026, 4:53 PM MT, the swap): `kit/panel.frame.webp`, the record's picture shipped with a
 // middle of 512 px, ships no more. The picture drawn anew in its place (kit/panel.frame.png, the tools builder's) is MADE at the size
 // that one shipped at, its middle those same 512 px each way, and is no trim of anything: so it has no row here, and none in the plan.
-export const SHORT = { 'kit/card.frame.default.png': 64, 'kit/card.frame.gold.png': 64, 'kit/card.frame.evolved.webp': 64, 'kit/card.frame.dark.png': 64 };
+// KIT 167 (the keeper's row O3095, the room under the line of the pictures' memory; named to the lead Dec 11, 2026, 3:29 PM MT,
+// before it was begun): THE PLATES WITH A PLAIN RUN, one picture a commit, red first, each after one sheet, by the bound of the
+// ruling above as it stands. A plate rides here only where its run is plain by measure on the whole picture
+// (tests/world/kit/ui_kit.short.test.ts, `PLAIN_DEV`). The run's px are the record's own, cut by code: no take, nothing generated.
+// PICK (mine): the 64 px of a card's frame, a figure of the pipeline in px of a file and no size of the game.
+// NOT AMONG THEM, tried and taken out again the same hour (Dec 11, 2026): kit/plate.boss_name.png. Its row of the plan stands at
+// 0.5597 of the record (147 px high), planned at the draw of an earlier day; `--only` planned it anew with its short run at the draw of
+// this day (0.4061: 106 px high, its caps cut anew), and the page moved. Held at its 147 px with its run short it moved still: the
+// shade of its left end reaches into its run, so tests/ui/fit/part-edges.py read its lit face 2 px further in on the short file
+// (`flat_ends` [37, 37] became [39, 37]) and the composer drew its box a px wider in 180 of its 231 places, the name on it a px off.
+// A SHORT RUN TAKES PX OF A PLATE'S LENGTH ALONE AND MOVES NO BOX: tests/world/kit/ui_kit.short.test.ts holds the height.
+export const SHORT = { 'kit/card.frame.default.png': 64, 'kit/card.frame.gold.png': 64, 'kit/card.frame.evolved.webp': 64, 'kit/card.frame.dark.png': 64, 'kit/header.plate.png': 64, 'kit/banner.save.png': 64, 'kit/button.small.iron.png': 64, 'kit/button.gold.png': 64, 'kit/button.small.gold.png': 64, 'kit/section.pill.png': 64 };
 const NOTE = 'Written by `node pipeline/art/ui_kit.trim.mjs`; never by hand. The plan of the trim: every picture of the base that no window draws as large as it is cut, and the pictures outside the base that BESIDE_THE_BASE names (`rows`, by the file it ships as), with the file it is made of (`of`), its size (`from`), the largest scale it is drawn at and where (`scale`, `widest`), its cut lines and where each comes to lie (`x`, `y`: px of the file, px of the made file), the made size, and the numbers of each row that draws it in the made file\'s px. `recut`: the pieces made again from their takes, each with the height of its widest draw. `redrawn`: the pictures painted again larger, by the file each ships as: the kept take it is made of (`take`), the record\'s picture it stands for (`of`, `from`), the largest scale a judged window draws that picture at and where (`scale`, `widest`), the record\'s cut lines and where each comes to lie, the made size, and the numbers of each row in the made file\'s px. Read by assets-src/ui-kit/trim/make.py, assets-src/ui-kit/pieces/make.py and assets-src/ui-kit/redrawn/make.py.';
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -236,9 +329,11 @@ export function planOf(W, H, rows, scale, { larger = false, short } = {}) {
   const whole1 = frames.length === 0 && plates.length === 0;
   // (A picture with a short run is planned where no window draws its ends smaller too: its ends then stay as cut.)
   const k1 = larger && whole1 ? whole(H * scale) / H : whole(of * scale) / of;
-  const k = short !== undefined ? Math.min(k1, 1) : k1;
-  if (short === undefined && (larger ? !(k > 1) : !(k < 1))) return null;
-  if (short !== undefined && (larger || !Number.isInteger(short) || short < 1 || xs.size !== 4 || (frames.length > 0 && ys.size !== 4))) throw new Error('a picture with a short run is a frame or a plate with two ends and one run between them, made no larger, its run a whole px');
+  // (KIT 165: a PLATE painted again larger with a short run, `REDRAW_SHORT`, is planned at its draw, as every picture
+  // painted again: its caps and its height larger, its run the few px named.)
+  const k = short !== undefined && !larger ? Math.min(k1, 1) : k1;
+  if ((short === undefined || larger) && (larger ? !(k > 1) : !(k < 1))) return null;
+  if (short !== undefined && ((larger && (frames.length > 0 || plates.length === 0)) || !Number.isInteger(short) || short < 1 || xs.size !== 4 || (frames.length > 0 && ys.size !== 4))) throw new Error('a picture with a short run is a frame or a plate with two ends and one run between them, its run a whole px; made larger, a plate alone');
   // A whole picture painted again larger: its width is the whole px nearest the record's proportions, and never
   // under its widest draw. A line of words lays an icon by its width to its height, so the word beside it stays
   // where it stood (MEASURED on the stills of KIT 34: the coin made a px wider than its proportions moved the
@@ -319,6 +414,8 @@ export async function planOfKit(root = ROOT) {
   // The pictures painted again larger: the plan of each, against the record's cut, in the judged windows.
   const redrawn = {};
   for (const name of ENLARGE) if (Object.hasOwn(REDRAW, name)) throw new Error(`${name}: painted again from a take and made again by code, one of the two`);
+  for (const [name, s] of Object.entries(REDRAW_SHORT)) if (!Object.hasOwn(REDRAW, name) || parts[name]?.kind !== 'plate' || ![s.run, s.take_run].every((v) => Number.isInteger(v) && v >= 1)) throw new Error(`${name}: painted again with a short run (REDRAW_SHORT): a plate of REDRAW, its run and its take's run whole px`);
+  for (const [name, h] of Object.entries(REDRAW_HOW)) if (!Object.hasOwn(REDRAW, name) || parts[name]?.kind !== 'plate' || h.ground?.length !== 3 || !h.ground.every((v) => Number.isInteger(v) && v >= 0 && v <= 255) || h.tone !== 'channel') throw new Error(`${name}: a take on a flat ground (REDRAW_HOW): a plate of REDRAW, its ground three whole numbers of 255, its rule of colour 'channel'`);
   for (const [name, take] of [...Object.entries(REDRAW), ...ENLARGE.map((n) => [n, null])]) {
     const row = parts[name];
     const d = row ? draws.get(row.file) : undefined;
@@ -329,10 +426,12 @@ export async function planOfKit(root = ROOT) {
     const bytes = made.files.get(row.file);
     const [W, H] = sizeOf(bytes, row.file);
     const scale = d.judged.scale;
-    const plan = planOf(W, H, f.rows, scale, { larger: true });
+    const short = Object.hasOwn(REDRAW_SHORT, name) ? REDRAW_SHORT[name] : undefined;
+    const how = Object.hasOwn(REDRAW_HOW, name) ? REDRAW_HOW[name] : undefined;
+    const plan = planOf(W, H, f.rows, scale, { larger: true, short: short?.run });
     if (plan === null) throw new Error(`${name}: a picture painted again larger, and no judged window draws it larger than it is cut (${scale})`);
     if (take === null && (plan.x.length !== 2 || plan.y.length !== 2)) throw new Error(`${name}: made again larger by code, and the plan cuts it: a whole flat picture is made so`);
-    redrawn[row.file] = { ...(take === null ? { by_code: BY_CODE } : { take, take_sha256: sha256(readFileSync(join(root, SRC, take))) }), of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.judged.window, layout: d.judged.layout, how: d.judged.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, rows: plan.rows };
+    redrawn[row.file] = { ...(take === null ? { by_code: BY_CODE } : { take, take_sha256: sha256(readFileSync(join(root, SRC, take))) }), of: from, of_sha256: sha256(bytes), from: [W, H], scale, widest: { window: d.judged.window, layout: d.judged.layout, how: d.judged.how }, by: plan.by, x: plan.x, y: plan.y, size: plan.size, ...(short !== undefined ? { short: short.run, take_run: short.take_run } : {}), ...(how !== undefined ? { ground: how.ground, tone_by: how.tone } : {}), rows: plan.rows };
   }
   for (const file of Object.keys(SHORT)) if (!of.has(file) || !draws.get(file)) throw new Error(`${file}: named with a short run (SHORT), and the kit ships no picture of that name that the page draws`);
   const rows = {};
@@ -452,7 +551,7 @@ async function main(argv) {
   if (bare(asked.rows) !== bare(index.rows)) faults.push(`${SRC}/${TRIM} is not made of ${SRC}/${ASKED} as it stands (run ${SRC}/trim/make.py)`);
   // (A redrawn row of the index holds, past the plan, its file, its mask and what was done to the take: the plan's own keys are held.)
   const plain = (rows, keys) => JSON.stringify(Object.fromEntries(Object.entries(rows ?? {}).map(([f, r]) => [f, Object.fromEntries(keys.map((k) => [k, k === 'rows' ? Object.fromEntries(Object.entries(r.rows ?? {}).map(([n, v]) => { const { well: _well, ...numbers } = v; return [n, numbers]; })) : r[k]]))])));
-  const PLAN = ['take', 'take_sha256', 'by_code', 'of', 'of_sha256', 'from', 'scale', 'widest', 'by', 'x', 'y', 'size', 'rows'];
+  const PLAN = ['take', 'take_sha256', 'by_code', 'of', 'of_sha256', 'from', 'scale', 'widest', 'by', 'x', 'y', 'size', 'short', 'take_run', 'ground', 'tone_by', 'rows'];
   if (plain(asked.redrawn, PLAN) !== plain(again.rows, PLAN)) faults.push(`${SRC}/${REDRAWN} is not made of ${SRC}/${ASKED} as it stands (run ${SRC}/redrawn/make.py)`);
   const made = build(ROOT, { lossless: false });
   for (const f of made.faults) faults.push(f);

@@ -643,11 +643,21 @@ function clearBand(state: State, ctx: Ctx): void {
 // ---------------------------------------------------------------------------------------------------
 // The pickups' effects
 
-function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at: Vec): void {
+/**
+ * A pickup in his touch does its work. True where it is taken; false where it is left lying, which is the
+ * Roast Haunch of a knight who misses no health and nothing else.
+ */
+function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at: Vec): boolean {
   if (kind === PICKUP.food) {
     // food_heal of missing health, not a share (BALANCE-build.md l.122).
-    ctx.modules.rider.heal(state, ctx, amount, PICKUP.food);
-  } else if (kind === PICKUP.horn) {
+    // A KNIGHT WHO MISSES NOTHING LEAVES IT LYING (row O1949; the lead's ruling of Dec 11, 2026, 8:00 AM MT, his
+    // and no pick: "RULED YES on the plans own line", GAME-PLAN-systems.md l.132, "Pickups stay on the ground
+    // until taken; they never time out, so a heal can be saved for later (D12)"). The rider's heal says what
+    // it gave back (src/sim/contract/modules.ts, `heal`: "gives what was healed"): where that is nothing the
+    // haunch is not taken, not told, and lies as it lay, one of food_field_cap still.
+    return ctx.modules.rider.heal(state, ctx, amount, PICKUP.food) > 0;
+  }
+  if (kind === PICKUP.horn) {
     // Every visible floor XP gem, merged ones too, is pulled to the rider and picked up as ordinary XP on
     // arrival. No gold, chest, food or gem outside the screen (BALANCE-build.md l.123).
     const own = ownOf(state);
@@ -711,7 +721,7 @@ function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at:
     // time. To undo: a list of ticks in place of the one.
     ownOf(state).thawAt = state.clock.tick + ctx.ticks(freezeS);
     const freeze = ctx.modules.weapons.freeze;
-    if (freeze === undefined) return;
+    if (freeze === undefined) return true;
     const hardSlow = ctx.data.number('phial_hard_body_slow');
     const hardSlowS = ctx.data.number('phial_hard_body_slow_s');
     for (const e of [...state.enemies]) {
@@ -719,6 +729,7 @@ function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at:
       freeze(state, ctx, e.id, freezeS, hardSlow, hardSlowS, PICKUP.phial);
     }
   }
+  return true;
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -1034,11 +1045,17 @@ export const field: BuiltField = {
 
     const touchSq = touch * touch;
     if (f.pickups.length > 0) {
-      const taken = f.pickups.filter((p) => distSq(p.pos, at) <= touchSq);
-      if (taken.length > 0) {
-        f.pickups = f.pickups.filter((p) => distSq(p.pos, at) > touchSq);
-        for (const p of taken) {
-          usePickup(state, ctx, pickupKind(p.kind), p.amount, p.pos);
+      const near = f.pickups.filter((p) => distSq(p.pos, at) <= touchSq);
+      if (near.length > 0) {
+        // All in his touch but the Roast Haunch leave the list before any does its work, as ever. A haunch
+        // leaves it at its own turn and only if it is taken (usePickup; row O1949): one left lying never left
+        // the list, so it keeps its place in it and its place under food_field_cap through the work of a Keg
+        // beside it (a carrier of food the Keg fells lays none where the limit is full).
+        const haunch = (p: { kind: string }): boolean => pickupKind(p.kind) === PICKUP.food;
+        f.pickups = f.pickups.filter((p) => haunch(p) || distSq(p.pos, at) > touchSq);
+        for (const p of near) {
+          if (!usePickup(state, ctx, pickupKind(p.kind), p.amount, p.pos)) continue;
+          if (haunch(p)) f.pickups = f.pickups.filter((x) => x.id !== p.id);
           ctx.emit({ type: 'pickupCollected', kind: p.kind, amount: p.amount, pos: { x: p.pos.x, y: p.pos.y } });
         }
       }

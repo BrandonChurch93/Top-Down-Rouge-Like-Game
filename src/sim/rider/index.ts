@@ -1728,6 +1728,22 @@ function remember(r: State['rider'], own: RiderOwn, steered: boolean, back: numb
   else delete own.rode;
 }
 
+/**
+ * No minus zero is left in the rider's velocity (row O3224 of the keeper's list; the bodies' plainZeros,
+ * src/sim/enemies/index.ts, says the same of a body). Step 5 makes one where a direction below zero meets a
+ * speed of nothing (every knight who rode left or up and stands), and where a body or a solid takes his whole
+ * step (a velocity below zero times a share of nothing). The state's hash reads a minus zero as zero
+ * (src/sim/contract/hash.ts, rule 4), but the text of a save holds it as a plain zero, and a reader that takes
+ * atan2 of his velocity reads the sign of a zero (src/core/math.ts): the state would not come back from that
+ * text as it went. Adding a zero makes a minus zero a plain one and leaves every other number as it is.
+ * It is laid once, where the velocity of the step is final; nothing of the step before it reads otherwise
+ * than it did. To undo: drop the call in step 5 and the `+ 0` of `steer`.
+ */
+function plainVel(r: State['rider']): void {
+  r.vel.x += 0;
+  r.vel.y += 0;
+}
+
 function carriedStep(state: State, ctx: Ctx): void {
   const r = state.rider;
   const carry = r.carry!;
@@ -2271,7 +2287,9 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
 
   /** Step 1: the steering of this tick, on the grid of STEER_GRID. */
   steer(state, _ctx, input) {
-    const clamp = (v: number) => Math.max(-STEER_GRID, Math.min(STEER_GRID, Math.round(v)));
+    // `+ 0` (row O3224): a tilt between a half below zero and zero rounds to a minus zero, and a stick told
+    // as one stays one; the stick is stored as a plain zero (plainVel says why none is kept).
+    const clamp = (v: number) => Math.max(-STEER_GRID, Math.min(STEER_GRID, Math.round(v))) + 0;
     state.rider.steer.x = clamp(input.x);
     state.rider.steer.y = clamp(input.y);
   },
@@ -2354,6 +2372,8 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       // What is solid to him holds him last, so no shove ends inside a solid or through the wall.
       holdBySolids(state, ctx);
     }
+    // His velocity of this step is final here: no minus zero is left in it (row O3224).
+    plainVel(r);
     // The picture flips left or right only when the sideways input passes facing_flip_deadzone; else he
     // keeps the last facing ridden, also standing still (FEEL l.263; SYS l.92).
     const flip = ctx.data.number('facing_flip_deadzone');

@@ -31,8 +31,11 @@ import { ROOT } from './lay_measure.mjs';
  * its files to this name (tests/world/kit/ui_kit.test.ts). */
 const READS_MS = 60_000;
 /** The drawing before the tests rides the page in a browser (the same rule: "at least 240,000 for a test that rides
- * the real loop"): two runs of the stills tool, one after the other. MEASURED Dec 10, 2026, alone: 33,083 ms. */
-const RIDES_MS = 240_000;
+ * the real loop"): two runs of the stills tool, one after the other. MEASURED Dec 10, 2026, alone: 33,083 ms.
+ * SINCE KIT 150 A RUN OF THE TOOL WAITS ITS TURN (stills_turn.mjs: two runs at one time on a seat), so this limit
+ * holds the wait behind the four other files of the folder that draw as well as the drawing: the five files' own
+ * drawing, one after another, is the most a file can wait. */
+const RIDES_MS = 2_400_000;
 const LAYOUTS = 'src/ui/layouts';
 const TOOL = join('tests', 'world', 'kit', 'stills.mjs');
 /** Where the stills are drawn: under out/work (git ignores it), a folder of this file's own, gone after. */

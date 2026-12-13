@@ -561,8 +561,21 @@ describe('the views that ride apart from the one seed', () => {
     }
   });
 
-  it('stand in the config on a seed after the config\'s, each in a replay of its own rider, and every other ride\'s view on the config\'s seed', () => {
+  // THE ONE SEED is the config's seed, or the first seed after the seeds the set PASSED OVER IN EVERY WINDOW AT
+  // ONCE (tools/judged.mjs, the set: "no seed is ridden on until a window clears"; a seed that lacks a view of
+  // the one seed in a window is passed over in every window, and the folder's README says so under each ride
+  // of the one seed). The eighth round's set (Dec 11, 2026, on the cut 13e37adf) passed the config's seed over:
+  // this test held the one seed to the config's and was red on that round's rides, which were as the tool made
+  // them. Now: every view not apart rides ONE seed, never one before the config's, and every seed from the
+  // config's up to it is named passed over under the README's line of each ride of the one seed; a view apart
+  // rides a seed after the one seed (the set: "the first seed after the one seed").
+  it('stand in the config on a seed after the one seed, each in a replay of its own rider; and every other ride\'s view on the one seed, the config\'s or the first after the seeds the README names passed over in every window at once', () => {
     const cfg = real();
+    const entries = readmeEntries(readFileSync(join(ROOT, README), 'utf8')) as Map<string, string[]>;
+    const PASSED = 'Seeds passed over, in every window at once:';
+    let one: number | null = null;
+    const ofOne = new Set<string>();
+    const apartSeeds: { at: string; seed: number }[] = [];
     for (const [unit, p] of Object.entries(plan)) {
       for (const [name, rule] of Object.entries(p.views)) {
         if (isScreenRule(rule) || isRouteRule(rule)) continue;
@@ -572,15 +585,29 @@ describe('the views that ride apart from the one seed', () => {
         const ridden = levelOfWord(p.level?.[name], level, landOf(data, everyLevel, level), (l: string) => levelFactsOf(l as Parameters<typeof levelFactsOf>[0], data).lord, firstBossRowOf(data)) as string;
         expect(view.level, `${unit}.${name}`).toBe(ridden);
         if (line === undefined) {
-          expect(view.seed, `${unit}.${name}`).toBe(cfg.seed);
-          expect(view.replay, `${unit}.${name}`).toBe(`${FOLDER}/${replayName(ridden, p.rider, cfg.seed, view.window)}`);
+          expect(Number.isInteger(view.seed), `${unit}.${name}`).toBe(true);
+          one ??= view.seed;
+          expect(view.seed, `${unit}.${name}`).toBe(one);
+          expect(view.replay, `${unit}.${name}`).toBe(`${FOLDER}/${replayName(ridden, p.rider, one, view.window)}`);
+          ofOne.add(view.replay.slice(FOLDER.length + 1));
         } else {
-          expect(view.seed, `${unit}.${name}`).toBeGreaterThan(cfg.seed);
+          apartSeeds.push({ at: `${unit}.${name}`, seed: view.seed });
           expect(view.replay, `${unit}.${name}`).toBe(`${FOLDER}/${replayName(ridden, line.rider, view.seed, view.window)}`);
           expect(cfg.units[unit]!.viewsNote, `${unit}.${name}`).toContain(`${name} (seed ${view.seed}, rider ${line.rider})`);
           expect(cfg.units[unit]!.viewsNote, `${unit}.${name}`).toContain(p.apartSaid!);
         }
       }
+    }
+    expect(one).not.toBeNull();
+    expect(one!).toBeGreaterThanOrEqual(cfg.seed);
+    expect(apartSeeds.length).toBeGreaterThan(0);
+    for (const a of apartSeeds) expect(a.seed, a.at).toBeGreaterThan(one!);
+    // Every seed before the one seed, from the config's on, is said passed over under each ride of the one seed.
+    expect(ofOne.size).toBeGreaterThan(0);
+    for (const file of ofOne) {
+      const said = (entries.get(file) ?? []).filter((l) => l.includes(PASSED));
+      for (let seed = cfg.seed; seed < one!; seed += 1) expect(said.some((l) => l.includes(`seed ${seed}:`)), `${file}: seed ${seed} is before the one seed ${one} and its line does not say it was passed over`).toBe(true);
+      if (one === cfg.seed) expect(said, `${file}: the one seed is the config's, and its line names a seed passed over`).toEqual([]);
     }
   });
 

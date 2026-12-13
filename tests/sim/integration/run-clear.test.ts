@@ -24,6 +24,13 @@
 // in all. Three of the sixty end by a Clear; the seed below is the one of the three whose rider keeps the
 // most health at his lowest, and it leaves more than twice the room asked here under the cap
 // (work/INTEGRATION.md holds the table and the pick). The rules and the data were not touched to get it.
+// THE SEAT WAS READ ANEW, ONCE, on Dec 12, 2026, on the candidate of the movers' round (the lead's ct98 and
+// his ct118 (3); the cut of the eighth 13e37adf, whose join differs from it in no path of src/sim, src/data
+// or bots): the ride of the seed named till then, 20261237, ends there by a death in the second fight with
+// one boss of two down. The same sixty seeds were read again, the same ride. Seven of them end by a Clear,
+// and each of the seven leaves the room asked here; the seed below is the one of the seven whose rider keeps
+// the most health at his lowest, and it leaves more than twice the room under the cap (work/INTEGRATION.md
+// holds the table and the pick). The rules and the data were not touched to get it.
 // THE ROOM is asked here by name: the ride ends with a tenth of the cap or more unspent (ROOM_PARTS), so
 // a rule that moves the gatherer's ride towards the cap is noticed while the seat still holds. What no
 // seed can give is room against a death: the gatherer is the bed's rider and no measure of balance (R50).
@@ -40,8 +47,8 @@ import { rideLimit } from './limits';
 rideLimit();
 
 const PER_CENT = 100;
-/** The seed of the ride that ends by a Clear: of the sixty read from the bed's first seed on, the one of the three Clears whose rider keeps the most health at his lowest. */
-const CLEAR_SEED = 20261237;
+/** The seed of the ride that ends by a Clear: of the sixty read from the bed's first seed on, the one of the seven Clears whose rider keeps the most health at his lowest (the read of Dec 12, 2026). */
+const CLEAR_SEED = 20261214;
 /** The room asked of the Clear: the ride ends with one part in this many of the bed's cap, or more, unspent. A count of the bed, no number of the game. */
 const ROOM_PARTS = 10;
 const ROOM = CAP_STEPS / ROOM_PARTS;

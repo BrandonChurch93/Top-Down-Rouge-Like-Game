@@ -1,0 +1,49 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+stdout | tests/ui/resume-card-land-bound.test.ts > the land's picture on the Resume card of Main, with a ride kept > the data names lands, the pack holds the picture of one at least, and Main lays the card in every family
+resume-card-land-bound: 36 files of main_menu lay the card, 31 with its picture (computer 9, ipad 6, sideways_phone 7, upright_phone 9); with none: cannot_save_saved_not_approved_ipad_t125.json, cannot_save_saved_not_approved_ipad_t150.json, cannot_save_saved_not_approved_sideways_phone_t150.json, second_tab_ipad_t150.json, second_tab_sideways_phone_t150.json; lands of the data 8; the pack holds LA1; it lacks LA2, LA3, LA4, LA5, LA6, LA7, LA8
+
+stdout | tests/ui/resume-card-land-bound.test.ts > the land's picture on the Resume card of Main, with a ride kept > a ride kept on a land whose picture the site holds: the painter is told that land's file, filling its box, on the plate that stood there (O2620, O1598)
+resume-card-land-bound: bound with a ride kept, the painter is told the land's picture in: LA1 31 files
+
+ ❯ tests/ui/resume-card-land-bound.test.ts (5 tests | 1 failed) 731ms
+   ❯ the land's picture on the Resume card of Main, with a ride kept (3)
+     ✓ the data names lands, the pack holds the picture of one at least, and Main lays the card in every family 121ms
+     ✓ a ride kept on a land whose picture the site holds: the painter is told that land's file, filling its box, on the plate that stood there (O2620, O1598) 100ms
+     × a ride kept on a land the pack holds no row of: the painter is told no picture there, never another land's, and the plate stands as it stood 9ms
+   ✓ the card's picture is fetched when the screen is drawn, and is not held through the ride (2)
+     ✓ before Main is drawn nothing asks for it; drawn, it is asked once; until it comes the kit gives none (the plate alone); come, the kit gives it and the screen is owed a second painting 75ms
+     ✓ the list the app tells a ride with names no file of the menus' pack; at that telling the kit lets the card's picture go, and back in the menus it is asked again 89ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/ui/resume-card-land-bound.test.ts > the land's picture on the Resume card of Main, with a ride kept > a ride kept on a land the pack holds no row of: the painter is told no picture there, never another land's, and the plate stands as it stood
+AssertionError: cannot_save_saved_not_approved_computer.json, a ride on LA2: expected { …(3) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "address": "assets/ui/kit/picture.land2.webp",
+  "darken": 0,
+  "fit": "cover",
+}
+
+ ❯ tests/ui/resume-card-land-bound.test.ts:146:57
+    144|           const now = shapes(here).filter((item) => JSON.stringify(ite…
+    145|           expect(now.length, `${who}: the plate is not where it stood`…
+    146|           for (const item of now) expect(item.art, who).toBeUndefined(…
+       |                                                         ^
+    147|         }
+    148|         counts[land.code!] = (counts[land.code!] ?? NONE) + was.length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  04:42:35
+   Duration  3.14s (transform 46%, import 29%, tests 24%)
+

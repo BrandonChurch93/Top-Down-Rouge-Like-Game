@@ -1,0 +1,42 @@
+npx vitest run tests/world/kit/ui_kit.short.test.ts, on c75f0812 with the red test laid over it, Dec 11, 2026, 5:31 PM MT by the clock after the run. 1 failed | 5 passed.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.short.test.ts (6 tests | 1 failed) 209ms
+   ❯ the pictures shipped with a short run (6)
+     × are the four card frames and the plates with a plain run, and no other; a plate named for its plain run is a PNG of one row or of rows with the same caps, and its run is plain by measure on the whole picture 10ms
+     ✓ are named, each a picture of the base with two ends and a run, its run a whole number of px; the two the ruling leaves whole are not among them 3ms
+     ✓ the plan and the index hold each with its ends as the trim lays them and the run between them at no more px than named, across and of a frame down 2ms
+     ✓ each ships at its two ends and its short run: the row gives that size and its cuts in the made file's px, says how many px its run holds, and its ends are the px they were where no window draws them smaller 190ms
+     ✓ a plate with a plain run is as high as the ledger of the pictures' memory holds it: a short run takes px of its length alone 1ms
+     ✓ each loads fewer bytes than it did whole, and the sum of what they give back is said 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.short.test.ts > the pictures shipped with a short run > are the four card frames and the plates with a plain run, and no other; a plate named for its plain run is a PNG of one row or of rows with the same caps, and its run is plain by measure on the whole picture
+AssertionError: expected [ 'kit/banner.save.png', …(8) ] to deeply equal [ 'kit/banner.save.png', …(9) ]
+
+- Expected
++ Received
+
+@@ -6,7 +6,6 @@
+    "kit/card.frame.dark.png",
+    "kit/card.frame.default.png",
+    "kit/card.frame.evolved.webp",
+    "kit/card.frame.gold.png",
+    "kit/header.plate.png",
+-   "kit/section.pill.png",
+  ]
+
+ ❯ tests/world/kit/ui_kit.short.test.ts:99:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  00:30:56
+   Duration  5.88s (import 95%, tests 4%, transform 1%)
+

@@ -1,0 +1,1359 @@
+{
+ "window": "wide",
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "pages": {
+  "before": {
+   "commit": "cf2fc7a2f17d9dd97f5425c03bf168776fa1f9a6",
+   "trackedOrNewFilesChanged": 0,
+   "made": "Dec 11, 2026, 5:32 PM MT"
+  },
+  "after": {
+   "commit": "3a73c2c762ded4ef6c2c16673ca440242a7be83c",
+   "trackedOrNewFilesChanged": 0,
+   "made": "Dec 11, 2026, 5:31 PM MT"
+  },
+  "none": {
+   "commit": "715efb8ebbc404ca522d68939856cb34f64221cf",
+   "trackedOrNewFilesChanged": 0,
+   "made": "Dec 11, 2026, 5:33 PM MT"
+  }
+ },
+ "made": "Dec 11, 2026, 5:29 PM MT",
+ "seed": 20261202,
+ "seenFrom": 9,
+ "darkUnder": 90,
+ "allowPx": 1.5,
+ "thePointMayStandShortPx": 2.5,
+ "theCard": {
+  "at": "src/data/attack-cards.json, card R2 of the kit, the Runner",
+  "name": "Knife Flick",
+  "strike_s": 0.25
+ },
+ "theKnifesRadiusL": 0.125,
+ "ticksOfTheStrike": 15,
+ "firstTickListed": 14527,
+ "lastTickListed": 14541,
+ "frame": {
+  "sheet": 0,
+  "x": 73,
+  "y": 1449,
+  "w": 49,
+  "h": 10,
+  "wL": 0.500266,
+  "hL": 0.097977,
+  "ax": 0.5,
+  "ay": 0.5,
+  "from": [
+   "assets-src/fx-knife/original/t1_knife_leaf.png"
+  ]
+ },
+ "knivesMeasured": 32,
+ "knivesNotMeasured": [
+  [
+   14527,
+   212,
+   "another knife's middle within a figure's length"
+  ],
+  [
+   14527,
+   213,
+   "another knife's middle within a figure's length"
+  ],
+  [
+   14527,
+   214,
+   "another knife's middle within a figure's length"
+  ],
+  [
+   14528,
+   212,
+   "another knife's middle within a figure's length"
+  ],
+  [
+   14528,
+   213,
+   "another knife's middle within a figure's length"
+  ],
+  [
+   14528,
+   214,
+   "another knife's middle within a figure's length"
+  ],
+  [
+   14529,
+   212,
+   "another knife's middle within a figure's length"
+  ],
+  [
+   14529,
+   213,
+   "another knife's middle within a figure's length"
+  ],
+  [
+   14529,
+   214,
+   "another knife's middle within a figure's length"
+  ],
+  [
+   14530,
+   213,
+   "something of the picture is drawn over it"
+  ],
+  [
+   14530,
+   214,
+   "something of the picture is drawn over it"
+  ],
+  [
+   14540,
+   214,
+   "not whole in the window"
+  ],
+  [
+   14541,
+   214,
+   "not whole in the window"
+  ]
+ ],
+ "worst": {
+  "middleOfTheBreadthOffThePlacePx": [
+   14539,
+   0.1
+  ],
+  "buttOffPx": [
+   14536,
+   -0.51
+  ],
+  "pointOffPx": [
+   14541,
+   -2.16
+  ],
+  "breadthPx": [
+   14538,
+   15.21,
+   14.27
+  ]
+ },
+ "ticks": [
+  {
+   "tick": 14525,
+   "knivesListed": 0,
+   "pxBeforeNotAfter": 0,
+   "pxAfterNotNone": 0,
+   "pxBeforeNotNone": 0,
+   "knives": [],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14526,
+   "knivesListed": 0,
+   "pxBeforeNotAfter": 0,
+   "pxAfterNotNone": 0,
+   "pxBeforeNotNone": 0,
+   "knives": [],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14527,
+   "knivesListed": 3,
+   "pxBeforeNotAfter": 328,
+   "pxAfterNotNone": 666,
+   "pxBeforeNotNone": 717,
+   "knives": [
+    {
+     "id": 212,
+     "wayRad": 0.0712,
+     "flownL": 0,
+     "groundPx": [
+      510.42,
+      572.64
+     ],
+     "placePx": [
+      510.42,
+      548.32
+     ],
+     "notMeasured": "another knife's middle within a figure's length"
+    },
+    {
+     "id": 213,
+     "wayRad": 0.333,
+     "flownL": 0,
+     "groundPx": [
+      510.0,
+      574.69
+     ],
+     "placePx": [
+      510.0,
+      550.37
+     ],
+     "notMeasured": "another knife's middle within a figure's length"
+    },
+    {
+     "id": 214,
+     "wayRad": 0.5948,
+     "flownL": 0,
+     "groundPx": [
+      509.07,
+      576.56
+     ],
+     "placePx": [
+      509.07,
+      552.24
+     ],
+     "notMeasured": "another knife's middle within a figure's length"
+    }
+   ],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14528,
+   "knivesListed": 3,
+   "pxBeforeNotAfter": 919,
+   "pxAfterNotNone": 1354,
+   "pxBeforeNotNone": 1604,
+   "knives": [
+    {
+     "id": 212,
+     "wayRad": 0.0712,
+     "flownL": 1.072,
+     "groundPx": [
+      570.85,
+      578.83
+     ],
+     "placePx": [
+      570.85,
+      554.51
+     ],
+     "notMeasured": "another knife's middle within a figure's length"
+    },
+    {
+     "id": 213,
+     "wayRad": 0.333,
+     "flownL": 1.107,
+     "groundPx": [
+      569.37,
+      597.1
+     ],
+     "placePx": [
+      569.37,
+      572.78
+     ],
+     "notMeasured": "another knife's middle within a figure's length"
+    },
+    {
+     "id": 214,
+     "wayRad": 0.5948,
+     "flownL": 1.078,
+     "groundPx": [
+      559.58,
+      612.61
+     ],
+     "placePx": [
+      559.58,
+      588.29
+     ],
+     "notMeasured": "another knife's middle within a figure's length"
+    }
+   ],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14529,
+   "knivesListed": 3,
+   "pxBeforeNotAfter": 1138,
+   "pxAfterNotNone": 1675,
+   "pxBeforeNotNone": 2017,
+   "knives": [
+    {
+     "id": 212,
+     "wayRad": 0.0712,
+     "flownL": 2.143,
+     "groundPx": [
+      639.27,
+      585.55
+     ],
+     "placePx": [
+      639.27,
+      561.23
+     ],
+     "notMeasured": "another knife's middle within a figure's length"
+    },
+    {
+     "id": 213,
+     "wayRad": 0.333,
+     "flownL": 2.213,
+     "groundPx": [
+      636.3,
+      622.09
+     ],
+     "placePx": [
+      636.3,
+      597.77
+     ],
+     "notMeasured": "another knife's middle within a figure's length"
+    },
+    {
+     "id": 214,
+     "wayRad": 0.5948,
+     "flownL": 2.156,
+     "groundPx": [
+      616.73,
+      653.11
+     ],
+     "placePx": [
+      616.73,
+      628.79
+     ],
+     "notMeasured": "another knife's middle within a figure's length"
+    }
+   ],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14530,
+   "knivesListed": 3,
+   "pxBeforeNotAfter": 999,
+   "pxAfterNotNone": 1752,
+   "pxBeforeNotNone": 2095,
+   "knives": [
+    {
+     "id": 212,
+     "wayRad": 0.0712,
+     "flownL": 3.215,
+     "groundPx": [
+      707.68,
+      592.26
+     ],
+     "placePx": [
+      707.68,
+      567.94
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.01,
+     "breadthPx": 15.11,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.44,
+     "pointOffPx": -1.68,
+     "lengthPx": 38.76,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 229,
+     "pxOfPaint": 479
+    },
+    {
+     "id": 213,
+     "wayRad": 0.333,
+     "flownL": 3.32,
+     "groundPx": [
+      703.24,
+      647.07
+     ],
+     "placePx": [
+      703.24,
+      622.75
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 34,
+     "notMeasured": "something of the picture is drawn over it"
+    },
+    {
+     "id": 214,
+     "wayRad": 0.5948,
+     "flownL": 3.234,
+     "groundPx": [
+      673.87,
+      693.59
+     ],
+     "placePx": [
+      673.87,
+      669.27
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 34,
+     "notMeasured": "something of the picture is drawn over it"
+    }
+   ],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14531,
+   "knivesListed": 3,
+   "pxBeforeNotAfter": 1166,
+   "pxAfterNotNone": 2038,
+   "pxBeforeNotNone": 2373,
+   "knives": [
+    {
+     "id": 212,
+     "wayRad": 0.0712,
+     "flownL": 4.287,
+     "groundPx": [
+      776.09,
+      598.93
+     ],
+     "placePx": [
+      776.09,
+      574.61
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": -0.0,
+     "breadthPx": 15.11,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.48,
+     "pointOffPx": -0.86,
+     "lengthPx": 39.61,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 226,
+     "pxOfPaint": 480
+    },
+    {
+     "id": 213,
+     "wayRad": 0.333,
+     "flownL": 4.426,
+     "groundPx": [
+      770.17,
+      672.02
+     ],
+     "placePx": [
+      770.17,
+      647.7
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.01,
+     "breadthPx": 15.06,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.46,
+     "pointOffPx": -0.57,
+     "lengthPx": 39.89,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 227,
+     "pxOfPaint": 482
+    },
+    {
+     "id": 214,
+     "wayRad": 0.5948,
+     "flownL": 4.312,
+     "groundPx": [
+      731.01,
+      734.05
+     ],
+     "placePx": [
+      731.01,
+      709.73
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": -0.01,
+     "breadthPx": 15.15,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.5,
+     "pointOffPx": -1.47,
+     "lengthPx": 39.03,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 219,
+     "pxOfPaint": 476
+    }
+   ],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14532,
+   "knivesListed": 3,
+   "pxBeforeNotAfter": 1203,
+   "pxAfterNotNone": 2064,
+   "pxBeforeNotNone": 2431,
+   "knives": [
+    {
+     "id": 212,
+     "wayRad": 0.0712,
+     "flownL": 5.358,
+     "groundPx": [
+      844.5,
+      605.59
+     ],
+     "placePx": [
+      844.5,
+      581.27
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.02,
+     "breadthPx": 15.11,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.44,
+     "pointOffPx": -0.46,
+     "lengthPx": 39.97,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 228,
+     "pxOfPaint": 483
+    },
+    {
+     "id": 213,
+     "wayRad": 0.333,
+     "flownL": 5.533,
+     "groundPx": [
+      837.1,
+      696.94
+     ],
+     "placePx": [
+      837.1,
+      672.62
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.06,
+     "breadthPx": 15.06,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.44,
+     "pointOffPx": -0.48,
+     "lengthPx": 39.96,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 228,
+     "pxOfPaint": 482
+    },
+    {
+     "id": 214,
+     "wayRad": 0.5948,
+     "flownL": 5.39,
+     "groundPx": [
+      788.16,
+      774.49
+     ],
+     "placePx": [
+      788.16,
+      750.17
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.08,
+     "breadthPx": 14.93,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.3,
+     "pointOffPx": -0.44,
+     "lengthPx": 39.86,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 230,
+     "pxOfPaint": 480
+    }
+   ],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14533,
+   "knivesListed": 3,
+   "pxBeforeNotAfter": 1223,
+   "pxAfterNotNone": 2046,
+   "pxBeforeNotNone": 2435,
+   "knives": [
+    {
+     "id": 212,
+     "wayRad": 0.0712,
+     "flownL": 6.43,
+     "groundPx": [
+      912.92,
+      612.22
+     ],
+     "placePx": [
+      912.92,
+      587.9
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.02,
+     "breadthPx": 15.18,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.39,
+     "pointOffPx": -1.71,
+     "lengthPx": 38.69,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 227,
+     "pxOfPaint": 476
+    },
+    {
+     "id": 213,
+     "wayRad": 0.333,
+     "flownL": 6.64,
+     "groundPx": [
+      904.03,
+      721.84
+     ],
+     "placePx": [
+      904.03,
+      697.52
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.0,
+     "breadthPx": 15.18,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.34,
+     "pointOffPx": -0.38,
+     "lengthPx": 39.96,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 224,
+     "pxOfPaint": 480
+    },
+    {
+     "id": 214,
+     "wayRad": 0.5948,
+     "flownL": 6.468,
+     "groundPx": [
+      845.3,
+      814.9
+     ],
+     "placePx": [
+      845.3,
+      790.58
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": -0.0,
+     "breadthPx": 15.18,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.38,
+     "pointOffPx": -0.25,
+     "lengthPx": 40.12,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 234,
+     "pxOfPaint": 487
+    }
+   ],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14534,
+   "knivesListed": 3,
+   "pxBeforeNotAfter": 1178,
+   "pxAfterNotNone": 2057,
+   "pxBeforeNotNone": 2421,
+   "knives": [
+    {
+     "id": 212,
+     "wayRad": 0.0712,
+     "flownL": 7.502,
+     "groundPx": [
+      981.33,
+      618.82
+     ],
+     "placePx": [
+      981.33,
+      594.5
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": -0.02,
+     "breadthPx": 15.11,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.49,
+     "pointOffPx": -0.31,
+     "lengthPx": 40.19,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 226,
+     "pxOfPaint": 483
+    },
+    {
+     "id": 213,
+     "wayRad": 0.333,
+     "flownL": 7.746,
+     "groundPx": [
+      970.96,
+      746.72
+     ],
+     "placePx": [
+      970.96,
+      722.4
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": -0.06,
+     "breadthPx": 15.06,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.49,
+     "pointOffPx": -0.31,
+     "lengthPx": 40.18,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 225,
+     "pxOfPaint": 478
+    },
+    {
+     "id": 214,
+     "wayRad": 0.5948,
+     "flownL": 7.546,
+     "groundPx": [
+      902.44,
+      855.28
+     ],
+     "placePx": [
+      902.44,
+      830.96
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.0,
+     "breadthPx": 15.18,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.42,
+     "pointOffPx": -1.42,
+     "lengthPx": 39.0,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 226,
+     "pxOfPaint": 483
+    }
+   ],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14535,
+   "knivesListed": 3,
+   "pxBeforeNotAfter": 1202,
+   "pxAfterNotNone": 2047,
+   "pxBeforeNotNone": 2431,
+   "knives": [
+    {
+     "id": 212,
+     "wayRad": 0.0712,
+     "flownL": 8.573,
+     "groundPx": [
+      1049.74,
+      625.41
+     ],
+     "placePx": [
+      1049.74,
+      601.09
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.0,
+     "breadthPx": 15.11,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.45,
+     "pointOffPx": -1.69,
+     "lengthPx": 38.76,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 230,
+     "pxOfPaint": 477
+    },
+    {
+     "id": 213,
+     "wayRad": 0.333,
+     "flownL": 8.853,
+     "groundPx": [
+      1037.89,
+      771.57
+     ],
+     "placePx": [
+      1037.89,
+      747.25
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.04,
+     "breadthPx": 15.03,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.45,
+     "pointOffPx": -1.44,
+     "lengthPx": 39.02,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 230,
+     "pxOfPaint": 480
+    },
+    {
+     "id": 214,
+     "wayRad": 0.5948,
+     "flownL": 8.624,
+     "groundPx": [
+      959.59,
+      895.64
+     ],
+     "placePx": [
+      959.59,
+      871.32
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.01,
+     "breadthPx": 15.15,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.47,
+     "pointOffPx": -0.88,
+     "lengthPx": 39.59,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 223,
+     "pxOfPaint": 478
+    }
+   ],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14536,
+   "knivesListed": 3,
+   "pxBeforeNotAfter": 1168,
+   "pxAfterNotNone": 2064,
+   "pxBeforeNotNone": 2421,
+   "knives": [
+    {
+     "id": 212,
+     "wayRad": 0.0712,
+     "flownL": 9.645,
+     "groundPx": [
+      1118.15,
+      631.96
+     ],
+     "placePx": [
+      1118.15,
+      607.64
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": -0.02,
+     "breadthPx": 15.11,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.47,
+     "pointOffPx": -0.93,
+     "lengthPx": 39.54,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 226,
+     "pxOfPaint": 481
+    },
+    {
+     "id": 213,
+     "wayRad": 0.333,
+     "flownL": 9.959,
+     "groundPx": [
+      1104.83,
+      796.4
+     ],
+     "placePx": [
+      1104.83,
+      772.08
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": -0.0,
+     "breadthPx": 15.18,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.33,
+     "pointOffPx": -1.32,
+     "lengthPx": 39.02,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 220,
+     "pxOfPaint": 481
+    },
+    {
+     "id": 214,
+     "wayRad": 0.5948,
+     "flownL": 9.702,
+     "groundPx": [
+      1016.73,
+      935.98
+     ],
+     "placePx": [
+      1016.73,
+      911.66
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": -0.0,
+     "breadthPx": 14.93,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.51,
+     "pointOffPx": -1.19,
+     "lengthPx": 39.32,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 227,
+     "pxOfPaint": 479
+    }
+   ],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14537,
+   "knivesListed": 3,
+   "pxBeforeNotAfter": 1191,
+   "pxAfterNotNone": 2059,
+   "pxBeforeNotNone": 2422,
+   "knives": [
+    {
+     "id": 212,
+     "wayRad": 0.0712,
+     "flownL": 10.717,
+     "groundPx": [
+      1186.57,
+      638.49
+     ],
+     "placePx": [
+      1186.57,
+      614.17
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.01,
+     "breadthPx": 15.18,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.42,
+     "pointOffPx": -1.52,
+     "lengthPx": 38.9,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 223,
+     "pxOfPaint": 479
+    },
+    {
+     "id": 213,
+     "wayRad": 0.333,
+     "flownL": 11.066,
+     "groundPx": [
+      1171.76,
+      821.2
+     ],
+     "placePx": [
+      1171.76,
+      796.88
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.03,
+     "breadthPx": 15.06,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.49,
+     "pointOffPx": -1.19,
+     "lengthPx": 39.31,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 236,
+     "pxOfPaint": 483
+    },
+    {
+     "id": 214,
+     "wayRad": 0.5948,
+     "flownL": 10.78,
+     "groundPx": [
+      1073.87,
+      976.29
+     ],
+     "placePx": [
+      1073.87,
+      951.97
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": -0.02,
+     "breadthPx": 15.15,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.46,
+     "pointOffPx": -0.09,
+     "lengthPx": 40.37,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 231,
+     "pxOfPaint": 482
+    }
+   ],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14538,
+   "knivesListed": 3,
+   "pxBeforeNotAfter": 1174,
+   "pxAfterNotNone": 2065,
+   "pxBeforeNotNone": 2427,
+   "knives": [
+    {
+     "id": 212,
+     "wayRad": 0.0712,
+     "flownL": 11.788,
+     "groundPx": [
+      1254.98,
+      644.99
+     ],
+     "placePx": [
+      1254.98,
+      620.67
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.0,
+     "breadthPx": 15.11,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.44,
+     "pointOffPx": -0.97,
+     "lengthPx": 39.47,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 226,
+     "pxOfPaint": 479
+    },
+    {
+     "id": 213,
+     "wayRad": 0.333,
+     "flownL": 12.172,
+     "groundPx": [
+      1238.69,
+      845.97
+     ],
+     "placePx": [
+      1238.69,
+      821.65
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.01,
+     "breadthPx": 15.21,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.39,
+     "pointOffPx": -1.05,
+     "lengthPx": 39.34,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 226,
+     "pxOfPaint": 483
+    },
+    {
+     "id": 214,
+     "wayRad": 0.5948,
+     "flownL": 11.858,
+     "groundPx": [
+      1131.02,
+      1016.57
+     ],
+     "placePx": [
+      1131.02,
+      992.25
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": -0.06,
+     "breadthPx": 14.93,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.5,
+     "pointOffPx": -0.37,
+     "lengthPx": 40.12,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 228,
+     "pxOfPaint": 484
+    }
+   ],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14539,
+   "knivesListed": 3,
+   "pxBeforeNotAfter": 1198,
+   "pxAfterNotNone": 2057,
+   "pxBeforeNotNone": 2427,
+   "knives": [
+    {
+     "id": 212,
+     "wayRad": 0.0712,
+     "flownL": 12.86,
+     "groundPx": [
+      1323.39,
+      651.47
+     ],
+     "placePx": [
+      1323.39,
+      627.15
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.02,
+     "breadthPx": 15.18,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.46,
+     "pointOffPx": -1.34,
+     "lengthPx": 39.12,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 226,
+     "pxOfPaint": 481
+    },
+    {
+     "id": 213,
+     "wayRad": 0.333,
+     "flownL": 13.279,
+     "groundPx": [
+      1305.62,
+      870.72
+     ],
+     "placePx": [
+      1305.62,
+      846.4
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.1,
+     "breadthPx": 14.96,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.46,
+     "pointOffPx": 0.01,
+     "lengthPx": 40.47,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 230,
+     "pxOfPaint": 482
+    },
+    {
+     "id": 214,
+     "wayRad": 0.5948,
+     "flownL": 12.936,
+     "groundPx": [
+      1188.16,
+      1056.83
+     ],
+     "placePx": [
+      1188.16,
+      1032.51
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.08,
+     "breadthPx": 14.96,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.49,
+     "pointOffPx": -0.63,
+     "lengthPx": 39.86,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 228,
+     "pxOfPaint": 482
+    }
+   ],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14540,
+   "knivesListed": 3,
+   "pxBeforeNotAfter": 1120,
+   "pxAfterNotNone": 1888,
+   "pxBeforeNotNone": 2225,
+   "knives": [
+    {
+     "id": 212,
+     "wayRad": 0.0712,
+     "flownL": 13.932,
+     "groundPx": [
+      1391.81,
+      657.92
+     ],
+     "placePx": [
+      1391.81,
+      633.6
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.02,
+     "breadthPx": 15.18,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.48,
+     "pointOffPx": -0.79,
+     "lengthPx": 39.69,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 225,
+     "pxOfPaint": 478
+    },
+    {
+     "id": 213,
+     "wayRad": 0.333,
+     "flownL": 14.386,
+     "groundPx": [
+      1372.55,
+      895.45
+     ],
+     "placePx": [
+      1372.55,
+      871.13
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": 0.04,
+     "breadthPx": 15.03,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.42,
+     "pointOffPx": -2.02,
+     "lengthPx": 38.4,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 224,
+     "pxOfPaint": 478
+    },
+    {
+     "id": 214,
+     "wayRad": 0.5948,
+     "flownL": 14.014,
+     "groundPx": [
+      1245.3,
+      1097.06
+     ],
+     "placePx": [
+      1245.3,
+      1072.74
+     ],
+     "notMeasured": "not whole in the window"
+    }
+   ],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14541,
+   "knivesListed": 3,
+   "pxBeforeNotAfter": 802,
+   "pxAfterNotNone": 1364,
+   "pxBeforeNotNone": 1611,
+   "knives": [
+    {
+     "id": 212,
+     "wayRad": 0.0712,
+     "flownL": 15.003,
+     "groundPx": [
+      1460.22,
+      664.35
+     ],
+     "placePx": [
+      1460.22,
+      640.03
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": -0.01,
+     "breadthPx": 15.18,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.49,
+     "pointOffPx": -2.16,
+     "lengthPx": 38.33,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 230,
+     "pxOfPaint": 478
+    },
+    {
+     "id": 213,
+     "wayRad": 0.333,
+     "flownL": 15.492,
+     "groundPx": [
+      1439.48,
+      920.14
+     ],
+     "placePx": [
+      1439.48,
+      895.82
+     ],
+     "pxOfTheMiddleLineEqualToTheTwin": 0,
+     "middleOfTheBreadthOffThePlacePx": -0.0,
+     "breadthPx": 15.06,
+     "breadthWantedPx": 14.27,
+     "buttOffPx": -0.47,
+     "pointOffPx": -0.91,
+     "lengthPx": 39.56,
+     "lengthWantedPx": 40.0,
+     "pxOfTheDarkLine": 229,
+     "pxOfPaint": 485
+    },
+    {
+     "id": 214,
+     "wayRad": 0.5948,
+     "flownL": 15.092,
+     "groundPx": [
+      1302.45,
+      1137.26
+     ],
+     "placePx": [
+      1302.45,
+      1112.94
+     ],
+     "notMeasured": "not whole in the window"
+    }
+   ],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14542,
+   "knivesListed": 0,
+   "pxBeforeNotAfter": 0,
+   "pxAfterNotNone": 0,
+   "pxBeforeNotNone": 0,
+   "knives": [],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14543,
+   "knivesListed": 0,
+   "pxBeforeNotAfter": 0,
+   "pxAfterNotNone": 0,
+   "pxBeforeNotNone": 0,
+   "knives": [],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  },
+  {
+   "tick": 14544,
+   "knivesListed": 0,
+   "pxBeforeNotAfter": 0,
+   "pxAfterNotNone": 0,
+   "pxBeforeNotNone": 0,
+   "knives": [],
+   "pxPerL": 64,
+   "linesPx": 4,
+   "laidPx": [
+    32.0,
+    6.27
+   ]
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The Runners knife in its lane, the Foxs own knife where the game drew an arrow, every tick of one flight, before and after, Borderland Keep level 6, the computer, the pages of cf2fc7a2 and 3a73c2c7 - main c8fa7029 - 2358x2907.png",
+  "bytes": 2450476
+ },
+ "faults": "flicker or pop: on the last tick of the tell the knife stands at the lanes' root along the way it came from the fingers, and on the release tick it lies along its lane: it turns in one tick, and three knives with their pale streak read there as one long pale thing that becomes three small knives. parts pass through each other: on the release tick the three knives and their lines lie over each other at one place; near the root, where the lanes cross, the edge lines of a neighbouring lane are drawn OVER a knife (tick 14530, two of the three; the order is the scene's); a knife flies over the gems on the ground and hides one for a tick. one thing reads as another: at the window's own size the knife is 32 px long and 6 broad: a pale dart; that it is a knife, with a teal grip and a brass guard, is read at 3 times its size and hardly at 1; the dark line's corners are stepped. does not match the approved picture: approved EN5-3 shows the Fox with no knife; the knife's shape is my take's. empty or unfinished area: the knives leave the lanes' locked root, well away from the Fox, who has ridden on through the tell (the rules', by the lead's pick of Dec 5, 2026; the look is open). NOT SEEN: at speed (no film); the other three windows; a pale floor; every other enemy's shot, which is still the Crossbowman's arrow. MY PICK: this stands as a working look; the turn at the root and the lane's edge over a knife go to Brandon's eye with the look sample."
+}

@@ -75,7 +75,7 @@ import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { asksAtLift, boxPressed, pasteHeard, pasteKeys } from './code-hand';
-import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
+import { Focus, listens, oneEach, pageList, pageStep, pagedTo, shownFirst, stickStep, tabbed, takeIntent } from './inputs/intents';
 import { WHEEL_REST_S, alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, pagedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheelReader, wheeled } from './inputs/lists';
 import { reasonPress, tipOverPage } from './paused-reason';
 import type { Intent } from './inputs/intents';
@@ -112,7 +112,7 @@ import { rideFetch } from './ride-fetch';
 import { ridePictures, startPictures } from './ride-list';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
 import type { PressTaken, Tally } from '../ui/press-taken';
-import { barsSeen, cuedOf, failedPacks, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
+import { barsSeen, cuedOf, failedPacks, tellCovered, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
 import { screenStandIns } from './screen-stand-ins';
 import type { ListsBars, NamesCued, TakesFieldHalted, TakesFlashing, TakesGuideArrows, TakesQuality, TakesSinceEnd, WorldReport } from './world';
 
@@ -607,6 +607,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const mouse: { at: { x: number; y: number } | null; held: boolean; out: boolean } = { at: null, held: false, out: false };
   /** The controller's right stick after its dead zone at the last read (null: no controller), and the facing side told last (R101). */
   let padAim: { x: number; y: number } | null = null;
+  /** The right stick was out of its rest at the read before: it steps no list until it has been at rest (src/app/inputs/intents.ts, `stickStep`). */
+  let aimLeaned = true;
+  /** The screen whose list a page stood (`pageBy`), until the next arrow or confirm has been answered (./inputs/intents, `shownFirst`). */
+  let paged: string | null = null;
   /** The lean of the controller's stick or D-pad as last read; null: no controller is there (src/app/steer-rest.ts `Held.lean`). */
   let padLean: { x: number; y: number } | null = null;
   /** The steer the page's devices told last, and the rest owed for it (src/app/steer-rest.ts). */
@@ -1430,6 +1434,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The lost-controller prompt over live play halts the field (O1734, the sixth screen; src/app/world.ts
     // `tellFieldHalted`): told before each drawing, so no run begun anew keeps a word of the last.
     tellFieldHalted(scene as TakesFieldHalted, core.state(), core.ui());
+    tellCovered(scene, laidNow, core.layout()); // O2577: the box of the run's clock, so that the scene draws what stands under it thin (src/app/world.ts `tellCovered`).
     // (After a lost card's return the world waits for the land's sheets to be loaded again: `world.returning`.)
     const shown = state !== null && !world.entering() && !world.returning();
     scene.root.visible = shown;
@@ -1640,13 +1645,40 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   function intent(i: Intent): void {
     refresh();
+    // AFTER A PAGE, THE FOCUS OUT OF SIGHT (the lead's term on O3110): an arrow or confirm first turns the list to
+    // the focus and changes nothing by that press (./inputs/intents, `shownFirst`).
+    const shown = shownFirst(i, paged === core.screen().id, focusPlaces());
+    if (shown !== null) { paged = null; scrollAt = shown; refresh(); return; }
     if (i.kind === 'confirm') pressedOn(focus.peek(core.screen(), controlsNow()));
+    // A PAGE OF THE LIST (the keeper's row O3110, floor reader 7's fault 40; GAME-PLAN-settings.md l.296: on the
+    // Codex's three "Arrows/`PageUp`/`PageDown` scroll" and "D-pad/Right Stick/`LT`/`RT` scroll"): Page Up, Page
+    // Down and, where no plinth stands, the row "Turn plinth left / Page up" and its fellow (l.264, l.265). Which
+    // screen, which list and how far are src/app/inputs/intents.ts's (`pageStep`, `pageList`, `pagedTo`); the
+    // list is stood here as the wheel stands it. The focus stays where it was: the next arrow or confirm turns the list to it and does no more (`shownFirst`).
+    const page = pageStep(core.screen().id, controlsNow(), i);
+    if (page !== 0) { pageBy(page); return; }
+    paged = null;
     const taken = takeIntent(core, focus, controlsNow(), i);
     // THE PAGE (row O3238; ./inputs/lists.ts `pagedAt`): the plan's Page up and Page down, where the screen that
     // stands took the press as no turn of a plinth, move its list a page. Not asked while the screen waits or
     // fades: what is composed then takes no press (`controlsNow`).
-    const paged = stale || composed === null || core.fading() !== null ? null : pagedAt(i, taken, composed.scrolls, composed.items, scrollAt);
-    if (paged !== null) { scrollAt = paged; refresh(); }
+    // THE TWO ROADS IN THIS ORDER (the lead's sa130 (2), the least join): the Codex's three are paged above and
+    // never come here; every other screen with no plinth is paged here.
+    const places = stale || composed === null || core.fading() !== null ? null : pagedAt(i, taken, composed.scrolls, composed.items, scrollAt);
+    if (places !== null) { scrollAt = places; refresh(); }
+  }
+  /** Stand the list of the screen a page on (`intent`, above); nothing where no list is longer than its box. */
+  function pageBy(step: 1 | -1): void {
+    if (composed === null || stale) return;
+    const id = focus.peek(core.screen(), controlsNow());
+    const list = pageList(composed.scrolls, composed.controls.find((c) => c.id === id)?.list);
+    if (list !== null) { standAt(list.name, pagedTo(list, scrollAt[list.name] ?? 0, step)); paged = core.screen().id; }
+  }
+  /** The places that show the control in focus whole, or null where it stands whole or no screen is composed (src/app/inputs/lists.ts, `placesFor`). */
+  function focusPlaces(): Record<string, number> | null {
+    if (composed === null || stale) return null;
+    const id = focus.peek(core.screen(), controlsNow());
+    return placesFor(composed.controls.find((c) => c.id === id && c.enabled), scrollAt);
   }
   /** The hand that stands, as one word: a key lifted under another hand, or under none, chooses nothing. */
   function handKey(): string {
@@ -1702,6 +1734,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!found) {
       padAim = null;
       padLean = null;
+      aimLeaned = true;
       // The controller went: no button of it lifts any more, so no press of it waits (row O2642; `PAD_SOURCES`).
       for (const source of PAD_SOURCES) lifts.drop(source);
       if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') steerTo(0, 0); }
@@ -1712,6 +1745,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const read = pad.read(found, riding, tabbed(core.screen().id), core.bindings(), ground() === 'listen');
     padAim = read.aim;
     padLean = read.steer;
+    // THE RIGHT STICK ON A SCREEN THAT PAGES (O3110; l.296, l.318): one lean up or down after a rest is one step
+    // of the focus, as the D-pad's (src/app/inputs/intents.ts, `stickStep`: the pick and its plan lines).
+    const lean = stickStep(read.aim, aimLeaned);
+    aimLeaned = read.aim.x !== 0 || read.aim.y !== 0;
+    if (lean !== 0 && core.pressed() && pageStep(core.screen().id, controlsNow(), { kind: 'scroll', step: lean }) !== 0) { lastDevice = 'pad'; intent({ kind: 'focus', step: lean }); }
     if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); steerTo(s.x, s.y); }
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
