@@ -27,6 +27,7 @@
 // which holds the opening's key (tests/world/bodies/big/death-in-opening.test.ts: a dead item says no state).
 // Every number is read by name from the body's clips; a tick typed here is a tick of the test's own asking.
 import { describe, expect, it } from 'vitest';
+import { planTable } from '../../../../src/data/plan-tables';
 import keysJson from '../../../../src/world/bodies/big/keys.json';
 import { bigPoseAt } from '../../../../src/world/bodies/big/big';
 import type { BigAttack, BigMoment } from '../../../../src/world/bodies/big/big';
@@ -87,12 +88,19 @@ const runs = (frames: readonly string[]): string[] => frames.filter((f, k) => k 
 /** The ticks the keys left out stand in the recovery as built. */
 const tailOf = (b: BigBody, kept: number): number => added(b).recovery.ticks - added(b).recovery.starts[kept]!;
 
+/** The attacks the plan gives a giant: the columns of its table of the giants beside the giant's name (game-plan/ENEMIES-bosses.md, "| Giant | Inherited move at giant size ... | Added attack |"), read and not typed. */
+// PICK (the giants painter's, RULE 24): the columns beside the giant's name in that table ARE a giant's attacks; the plan gives their count in no sentence of its own.
+// To undo: the digit typed by hand again (`.toBe(2)`) at the expect that reads ATTACKS_OF_A_GIANT, and these lines and the import of planTable out.
+const PLAN_GIANTS = planTable('ENEMIES-bosses').tables.find((t) => t.header[0] === 'Giant' && t.header.includes('Added attack'));
+if (!PLAN_GIANTS) throw new Error('the plan holds no table of the giants and their attacks');
+const ATTACKS_OF_A_GIANT = PLAN_GIANTS.header.filter((h) => h !== 'Giant');
+
 describe('the giants of two attacks', () => {
   it('are every giant of keys.json, each asked here once: named, looked at and not named, or on no sheet', () => {
     const parts = Object.entries(keysJson.parts).filter(([, p]) => p.look.includes('_giant_')).map(([name]) => name);
     expect(GIANTS.map((b) => b.part).sort()).toEqual([...parts].sort());
     expect([...NAMED.keys(), ...LOOKED_AT_AND_NOT_NAMED, ...ON_NO_SHEET].sort()).toEqual([...parts].sort());
-    for (const b of GIANTS) { expect(b.clips.attacks.length, b.part).toBe(2); expect(b.clips.times.opening, b.part).toBeGreaterThan(0); }
+    for (const b of GIANTS) { expect(b.clips.attacks.length, b.part).toBe(ATTACKS_OF_A_GIANT.length); expect(b.clips.times.opening, b.part).toBeGreaterThan(0); }
   });
 });
 

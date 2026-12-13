@@ -18,6 +18,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../../src/data';
+import { planTable } from '../../../../src/data/plan-tables';
 import { ticksOf } from '../../../../src/sim/contract/ticks';
 import { attackOf, bigPoseAt } from '../../../../src/world/bodies/big/big';
 import type { BigMoment } from '../../../../src/world/bodies/big/big';
@@ -74,6 +75,13 @@ const names = (body: BigBody, clip: string): string[] => Array.from({ length: cl
 /** The clip of the Wall Breaker's strike: its last key is the impact's (the card l.208). */
 const BREAK = 'breaker-strike';
 
+/** The attacks the plan gives a giant: the columns of its table of the giants beside the giant's name (game-plan/ENEMIES-bosses.md, "| Giant | Inherited move at giant size ... | Added attack |"), read and not typed. */
+// PICK (the giants painter's, RULE 24): the columns beside the giant's name in that table ARE a giant's attacks; the plan gives their count in no sentence of its own.
+// To undo: the digit typed by hand again (`.toBe(2)`) at the expect that reads ATTACKS_OF_A_GIANT, and these lines and the import of planTable out.
+const PLAN_GIANTS = planTable('ENEMIES-bosses').tables.find((t) => t.header[0] === 'Giant' && t.header.includes('Added attack'));
+if (!PLAN_GIANTS) throw new Error('the plan holds no table of the giants and their attacks');
+const ATTACKS_OF_A_GIANT = PLAN_GIANTS.header.filter((h) => h !== 'Giant');
+
 describe('land 6\'s three giants are the bodies of the data, on the rules\' kit of their own land', () => {
   it('reads the id, the land and the radius of the data, and the regular each grows from', () => {
     expect(thrall.id).toBe('enemy_la6_giant_ash_thrall');
@@ -111,9 +119,9 @@ describe('land 6\'s three giants are the bodies of the data, on the rules\' kit 
       expect(a.strike.ticks, name).toBe(Math.max(1, ticksOf(card.strikeS ?? 0)));
       expect(a.recovery.ticks, name).toBe(ticksOf(card.recoveryS));
     }
-    // the two attacks of a body are two: the added one is not drawn with the inherited one's keys
+    // a body's attacks are as many as the plan's table gives a giant, and the added one is not drawn with the inherited one's keys
     for (const body of [thrall, hellhound, juggernaut]) {
-      expect(body.clips.attacks.length, body.id).toBe(2);
+      expect(body.clips.attacks.length, body.id).toBe(ATTACKS_OF_A_GIANT.length);
       expect(attackOf(body.clips, body.clips.attacks[1]!.names[2]), body.id).not.toBe(body.clips.attacks[0]);
     }
     // red control: a name no card has is the first attack, so a wrong name would show the inherited keys
