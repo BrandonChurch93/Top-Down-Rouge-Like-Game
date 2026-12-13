@@ -20,6 +20,7 @@ import { STEPPER_ENDS } from '../../../src/ui/compose';
 import { kindOf } from '../../../src/ui/binders/store';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { DEED } from '../../../src/ui/binders/g2/deeds';
+import { NEW_MOUNT } from '../../../src/ui/binders/g2/stable-tag';
 import { STANDS, TURNED, turnStepDeg } from '../../../src/ui/binders/g2/turn';
 import { pressable, unanswered } from './g2-kit';
 
@@ -31,7 +32,13 @@ const ALL = carried('stable');
 /** The build's own moment of a turn (not approved) is no moment a view asks for: the binder lays its stand-in on the others. */
 const STOOD = ALL.filter((f) => f.moment === STAND.turned);
 /** The build's moments of the cloth's stepper (BUILT in the name, not approved) are read apart, from where they are laid. */
-const FILES = ALL.filter((f) => f.moment !== STAND.turned && !f.moment.endsWith(BUILT));
+/**
+ * The composer's sample of a run of new mounts (row O2722, piece B; not approved) is no moment a view asks for:
+ * the binder lays nothing from it (its name stands in src/ui/binders/g2/stable-tag.ts) and
+ * tests/ui/binders/stable-tag.test.ts reads it. It is a fixture of every mount owned and holds no padlock for a mount under its lord, which the walks
+ * of this file lay on every file they read; the two other samples of a new mount hold them and are walked here.
+ */
+const FILES = ALL.filter((f) => f.moment !== STAND.turned && !f.moment.endsWith(BUILT) && f.moment !== NEW_MOUNT.run);
 const LAID = laid('stable').filter((f) => f.moment.endsWith(BUILT));
 const LAID_MOMENTS = [...new Set(LAID.map((f) => f.moment))];
 /** The other moments of a file's own family and text size, as the app hands them to a binder. */

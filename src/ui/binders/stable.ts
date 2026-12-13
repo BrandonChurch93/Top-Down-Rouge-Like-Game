@@ -16,6 +16,7 @@ import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
 import { groundUnderFrame } from './g2/ground-under-frame';
+import { layNewTags } from './g2/stable-tag';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { headed } from './g2/row-ink';
 import { viewIn } from './g2/view';
@@ -264,6 +265,14 @@ export function show(elements: LayoutElement[], view: StableView, sibling: (mome
 
   // The stall's owed ground lies under the stall's frame, not over its corner plates (./g2/ground-under-frame; row O2495).
   groundUnderFrame(elements);
+
+  // The gold NEW over the tile of a mount that is new, in a room of its own (./g2/stable-tag; row O2722, piece B).
+  // A mount new to the account, and one seen while this Stable stands (`tagged`): game-plan/rulings/LR511.md
+  // l.174, (17)(ae), "The tag keeps its place until that tab is left or the screen is closed"; so the room and a
+  // grown gap keep their place as long (the lead's g2s206 (2), g2s231a (4)). Last of all, so that the check mark,
+  // the padlocks and the stall's picture move with what they lie on.
+  const news = new Set([...(view.fresh ?? []), ...(view.tagged ?? [])]);
+  if (news.size > 0) layNewTags(elements, (tile) => news.has(idOn(tile) ?? ''), sibling);
 }
 
 /**

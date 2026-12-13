@@ -4,6 +4,140 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O2722, PIECE B, AFTER THE LEAD'S g2s237a AND THE NEIGHBOURS' RIDES (1:13:19 PM Dec 13, 2026 MT, clock read)
+
+What changed in the head below since its stamp, before any commit. Sums: pipeline/compose/moments/stable.py
+3a8a1916d5bc8730f5afb0fdcb374057 (331 lines), src/ui/binders/g2/stable-tag.ts d6d570731bdddfda937d455d7d715623
+(250 lines), tests/ui/binders/stable-tag.test.ts 393 lines, 13 tests.
+
+- THE LAW OF g2s237a (3): "no picture under 48 pt, or under the size the composed rule lays in that window where
+  that is less already. Where the pictures stand under 48 by the plan, the tiles give NO width in that window."
+  In give() of both, composer and binder, the floor is now never over the tile as the file lays it (one `min`).
+  FOUND while reading it: before, with a picture under its floor the floor stood OVER the tile and the tiles
+  would have GROWN. No file of the game gets there (the sideways phone's holder has padding and give() is not
+  called on it; the three other families' pictures stand over their floor). A FAILING TEST FIRST, a made file:
+  MEASURED tag7, exit 1, 1 failed, 12 passed (the made case stopped); after the cure tag8, exit 0, 13 passed,
+  20.02 s. The floors' clause of the walk over every set reads by the new law too, and for every family.
+- THE LEAD'S (4), read from the 45 laid files of the Stable on the sideways phone (MEASURED by a read, STATED
+  until a test holds it): every tile 55 by 52.5 pt, every tile picture 44 by 41.5 pt, at the three Text sizes.
+- A NEIGHBOUR MOVED: tests/ui/binders/stable.test.ts, alone, MEASURED st1 exit 1, 2 failed, 27 passed: its two
+  walks over every carried file of the Stable laid a new save on the sample of the run of eight, a fixture of
+  nine mounts owned that holds no padlock. A CLAUSE NARROWED, named as one (pr238): the walks leave that one
+  sample out by its name (NEW_MOUNT.run); the two other samples stay walked. The rule: no view asks for it
+  (src/ui/binders/stable.ts `listed` l.128 to 135) and the binder lays nothing from it. MEASURED st2 exit 0, 29
+  passed, 10.69 s.
+- THE OTHER NEIGHBOURS, each alone, MEASURED: stable-new-account 7 passed; g2-turn 8 passed; tests/ui/carry
+  9 passed, 3 skipped; tests/ui/layout-names 10 passed. tsc alone exit 0 after every edit (b6 to b10).
+- DRY LAY SIX of 3a8a1916, behind floor reader 5's read (1:14:46 PM) and under K1's standing form: MEASURED
+  1:14:55 to 1:15:04 PM, exit 0, 27 files, lint PASS; AS LOOKED FOR its 27 byte-equal to the tree's 27 (cmp of
+  the sum lists; the list's sum 3065f168a5da1310bd1e4de8c85d2e3d).
+- FLOOR READER 5'S READ OF THE HEAD AS ONE (1:28:47 PM): no hold on the texts; FIVE WORDS of his, none a hold,
+  NOT DONE in this head and named in the hand-in: (1) the binder clamps what the page's rim gives at nought also
+  where the first tile is not new, the composer does not: they part only where a holder stands nearer the page's
+  rim than the least gap; no file today. (2) The binder reads the least clearance from the pair sample of the
+  same family and size, the composer from all files: where that pair file is itself the short one the boxes
+  still meet but `short` may say false. (3) The floors' clause holds a tile to the lesser of the floor and the
+  file's own side: where a file lays a tile under the floor the test is silent (g2s237a (4): a fault of main
+  and a row of the keeper's were there one; there is none on the sideways phone, 55 by 52.5 pt). (4) This line.
+  (5) The test of the made case "every tile new" tries the runs from the first tile on, not every set that
+  holds the first.
+
+## O2722, G2'S HALF, PIECE B OF THREE: THE TAG IN SIGHT OVER A MOUNT'S TILE (1:04:50 PM Dec 13, 2026 MT, clock read)
+
+One head over piece C's head c49521e43c8b421c93a5a299fc300a06e7e4aab3 on the same name agent/screens-2-o2722; its
+full sha is in the mail. src/data/MANIFEST.json NOT moved. MADE FILES MOVED: 27 composed layouts new in
+pipeline/compose/layouts/stable/, their 27 copies new in src/ui/layouts/stable/, src/ui/carry/stable.json and
+src/ui/layout-names.json made again (by src/ui/carry-screen.mjs and src/ui/layout-names.mjs, never by hand).
+No stored ride and no picture moved.
+
+### What it holds
+- `pipeline/compose/moments/stable.py`: three moments of the build's own, NOT APPROVED: `new_mount_not_approved`
+  (Save B's Giant Boar new, 12 files), `new_neighbours_not_approved` (a fixture of three owned, the Giant Boar and
+  the War Wolf new, 12 files), `new_run_not_approved` (a fixture of nine owned, the eight after the Destrier new,
+  the computer alone, 3 files). `tag_for`, `least`, `give`, `fresh` are the law.
+- `src/ui/binders/g2/stable-tag.ts` (new): the same law for any mounts that are new, `layNewTags`; the tag and the
+  least clearance are read from the composed moments of the same window (`sibling`), none typed.
+- `src/ui/binders/stable.ts`: one import, and the call at the END of `show()`: a mount in `fresh` or in `tagged`
+  wears the tag (LR511 (17)(ae) named at the line; no pick mark there, the lead's g2s206 (2)).
+- `tests/ui/binders/stable-tag.test.ts` (new): 12 tests. `pipeline/compose/README.md`: one row for the 27 files.
+
+### The law, as ruled (the lead, Dec 13: g2s229a, g2s230a, g2s231a, g2s232a, g2s234a, g2s235a)
+THE TAG as the library draws it, whole, at the largest of the three Text sizes at which it holds in its room,
+never under its 100% size; flush with its tile's right rim, running out over the left where it is wider than its
+tile. THE ROOM as high as the tag and the tiles' gap; in a list that scrolls the list grows; where the column
+does not scroll the stall above gives it (frame, ground and art window lose the height, the arrows rise, the name
+plate stays, the picture keeps its top and its middle and is drawn smaller from below). THE LAYOUT GIVES where the
+tags of two new neighbours would not stand clear: their gap grows to the least clearance of the files where they
+stand clear; the width comes from the row's tiles alike down to their floor (the family's touch size from
+src/data/ui/rules.json), then from the page's rim on the left down to the least gap; short with all at their
+floors the gaps of the run take alike what is left. NO ROOM: where the stall cannot give a row its room without
+an overlap, the rows are served from the top and a new mount of the row left wears no tag in that view.
+
+### PICKS, each marked at its line with its undo (the lines for work/PICKS.md are the lead's to write)
+- O2722-3, stable.py `fresh` and stable-tag.ts: under the tag half the tiles' gap (g2s229a (5): "The figure is your pick").
+- O2722-4, `give`: the holder has no padding, so the tiles give first (g2s232a, g2s234a (2)).
+- O2722-5, `give`: the tiles at their floor, the rest from the page's rim on the left (g2s234a (2)).
+- O2722-6, `give`: short with all at their floors, the run's gaps take alike what is left (g2s234a (3)).
+- O2722-7, `fresh` and stable-tag.ts: no room, no tag in that view (my g2s236, the lead's g2s235a (2), (4)).
+
+### MEASURED
+- Dry lays of the three moments, python alone, K1's form, each behind floor reader 5's read of the text's sum:
+  one 12:31:28 PM (71b6914e, 24 files), two 12:37:11 PM (f6bb908c, 24), three 12:45:33 PM (d3ca577d, 27), four
+  12:48:54 PM (c338a2fb, 27), five 1:03:31 PM (8686988c, 27): each exit 0, lint PASS, the picture cache
+  42,234,048 B before and after. Five's 27 files are byte for byte the tree's (md5 lists, cmp).
+- The real lay 12:53:23 to 12:53:40 PM exit 0, lint PASS, 48 to 75 files, 27 new and 0 modified; the carry exit 0,
+  156 to 183 files; the names exit 0 ("1 written, 0 taken away, 47 as they stood").
+- By the laid files: the least clearance is 5, in 11 of the 12 windows (the pair of the lesser gap on the computer
+  at 125%: 100.5 and 11.5 less 107). Two new neighbours, computer at 150%: tiles 90.875 for 92, the gap 21.125
+  for 11, tags clear 5. The run of eight, computer at 150%: tiles 82 (the picture 67, the floor), the row begins
+  37 left of its holder, at 11 from the page's rim; the seven gaps of the run 29.143; tags clear 4.143 (SHORT, in
+  the note of each pair). At 125% one row, nothing given, clear 5 and 5.5; at 100% two rows, each with its room.
+- tests/ui/binders/stable-tag.test.ts alone: five rides. 12:54:38 PM exit 1 (5 failed, 7 passed; binder and
+  composer equal on all 27 files from this first ride on); exit 1 (no test ran: I had declared a name twice in
+  the binder and rode with no tsc before it); exit 1 (3 failed, 9 passed); exit 0 (12 passed); exit 0 (12 passed,
+  20.66 s, the sets on all 96 files the game shows).
+- What the 12 tests hold, on the 96 files the game shows (8 moments in 12 windows) unless said: binder equal to
+  composer on the 27 composed files, every box of the same place and every tag whole; the tag never under its
+  100% size; one new mount, whichever tile: flush right, over nothing, no nearer the rim than the least gap;
+  clear of the check mark of the mount ridden to its left; over the tag at least twice what is under it; two new
+  neighbours, whichever pair: clear by no less than the least clearance, and THE LAYOUT GIVES IN ONE WINDOW;
+  every set of the eight mounts a lord holds: tags never touch nor lie over anything, the SHORT CASE IS ONE (all
+  eight, computer at 150%), NO SECOND ROOM IN TWO WINDOWS (iPad at 125% and 150%); the picture in the stall keeps
+  top and middle; a tile's picture is drawn whole (`fit: contain`); the Stable's binder lays the tag for `fresh`
+  and for `tagged`, and nothing with no sample at hand.
+
+### Found by the tests, with the lead in g2s237 (1:00:22 PM), each with my pick
+- (A) With the cloth's stepper in the stall (two cloths owned) the stall is 19 lower. On the iPad at 150% the
+  arrows stand 36 over the name plate's foot and the room asks 39: ONE new mount, in either row, gets no room in
+  those 4 files and wears no tag (bound to the cause, g2s235a (2)). A test counts it as one window, only where
+  the stepper stands.
+- (B) A made case no save holds: EVERY tile new, the first too, computer at 150%: with the first tag kept at the
+  least gap from the rim (g2s231a (6)) the tags would stand 1.25 over each other; the law stops and gives
+  nothing. STATED: the first mount is never won (src/app/settle.ts l.93 writes a lord's mount alone).
+- Floor reader 5's question (1:03:20 PM): where the first tile is new and nothing is given, no line of the binder
+  keeps its tag from the page's rim; the composer stops there; the tests hold it on every file the game shows.
+- Not of this row: the sideways phone's tile pictures stand 44 wide in the files as they are (under 48); the
+  floor is held only where the layout gives.
+- A pair that stands clear by more than nought and less than the least is left as it stands and its file is
+  among those read for the least (floor reader 5's (iii), 12:36:32 PM); today no file has one.
+
+### What I got wrong on the way
+- A squeezed plate with the word on its rivets (the first text; withdrawn by g2s230a).
+- g2s232 took the computer's unit for the pt (its scale is 1.4: 48 pt are 67 units, 8 pt are 11).
+- I wrote 5.5 for the least clearance; it is 5.
+- The tag's own note named its tile's width before the layout gave (92 for 82 and for 90.875); cured in the text.
+- My "looked for" of the names step named map_stable.ts as modified; it is a glob of the folder and does not move.
+- One ride of the test with no tsc before it (a name declared twice).
+- A clock stamp typed and not read (11:15:40 AM, an earlier mail). The figures of g2s222 (3) were of the 100% tag.
+  The first sheet's mock lifted the picture over the iPad's name plate; its first lay at quality 86 was
+  5,619,902 B. sheet2.sh l.40 and the touch window of run one were slips of mine.
+- Owed to floor reader 1's (1): the composer's `lock_tip_` begins at l.159 of pipeline/compose/moments/main_menu.py;
+  l.143 to l.149 are the pick's words.
+
+### NOT DONE
+The half of g2s235a (3) and what ends a mount's NEW by (17)(ae) (the row of g2s206 (5), after piece B, a failing
+test first). The sheet of the built piece. tests/app/page-check.mjs has no case of it (not mine to add).
+
 ## O2722, G2'S HALF, PIECE C OF THREE: THE GOLD NEW OVER MAIN'S STABLE; PIECE A'S HAND-IN; WHAT I GOT WRONG IN PIECE A'S ENTRY (11:03 AM Dec 13, 2026 MT, clock read)
 
 One head over piece A's head bbe7a3481f46e035d33a133cad01674038450445 (itself over main
