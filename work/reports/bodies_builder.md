@@ -8,6 +8,73 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 12:45 PM MT, ROW O3770: THE CLUSTER GIVES WAY FOR HELD BODIES ALONE: A DYING HELD BODY PUTS NO ASK TO THE MARKS (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 8baa7ae0b4bcf704ac29d5e86eb8177034509612 (row O3762 and its entry, below) was
+pushed at 12:28:19 to 12:28:21 PM MT (my clock) to agent/world-bodies-o1607 (f2038c7c to 8baa7ae0, MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha) behind floor
+reader 2's PASSED of the tip and his own line (12:27:26 by his clock) and K1's YES (12:28:09 by his clock);
+K1 read it back at 12:29:55 PM by his clock. The lead has it as bod269, the keeper by its full sha. K1 set
+right in the same word that the standing leave for a push stands as it was: behind the reader's PASSED of the
+tip with its full sha, told after.
+
+SLIPS, mine, since the entry below: ONE, caught before it left my seat. The first text of this row's commit
+message said of a dying body whose death is spent that dead-spent.test.ts holds it "by its name"; I had not
+read that file. The line was turned before the message went to floor reader 2: it now says which test holds
+that line was not read in this row. BESIDE, no slip of mine by the lead's word (idle140): my turn was ended
+twice between 12:29 and 12:32 PM; the lines of ice-mark.test.ts were read again from the file after it, by
+the notes, and nothing was laid or ridden across it.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+ROW O3770 (12:41 PM by his clock): tests/world/bodies/ice-mark.test.ts, read whole (l.1 to l.293, 12 cases by
+a search of the whole file). The case at l.194 says in its title: "a free body, a dying one and a body in the
+code ice ask nothing of the marks". Its lines laid a free body and a body in the code ice and NO dying one.
+STATED by reading: glass.test.ts l.258 holds that a dead held body lays no ice picture; frozen.test.ts l.419
+that frozenOf of a dead body is false, l.423 to l.426 that it lays no code ice. No line I read asked that a
+dying held body puts no ask to the marks: a painter that asked them for a body already dead was green.
+THE CURE, a test alone, in that same case, 4 lines after l.202 (2 of comment, 1 const, ONE expect, l.206 of
+the new text): a held body that died two ticks before the draw (38 of 40, the ticks of frozen.test.ts l.424,
+the test's own, no number of the game), the sink answering yes both ways; no box asked and no place asked.
+The case count stays 12; no expect out. No source of the game, no record and no file of another seat is turned.
+
+THE COMMIT: 8ac7cd4f045afe81c7438f7ca0d594105809c1a9 over 8baa7ae0, one path, 4 lines in and none out. The new
+text, the two diffs, the runner (made from the runner of row O3758 by sed, its names turned, under a new head
+of comments) and the looked-for were read whole by floor reader 2 before the rides (12:40:01 by his clock,
+NO LINE AGAINST; the count of four calls went to K1 through him); the message and the staged list CLEARED by
+him (12:43:48 by his clock); his PASSED of the commit, 12:44:45 by his clock.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before each, free room 3,713 then 3,712 MB; four calls, each once, each as written before it rode:
+- OLD, the text as it lay (13b9e940…): 12 of 12 (12:40:26 to 12:40:30 PM). Whether the file was green on this
+  tree was NOT KNOWN by reading and was said so in the looked-for; it is.
+- GREEN, the new text (f0eb8462…): 12 of 12 (12:40:44 to 12:40:48 PM).
+- ONE CONTROL, cA: a copy of the seat's own src/world/bodies/regular.ts with ONE line turned (l.191, frozenOf:
+  a dead body that bears the hold is then frozen), laid over by cp for the one ride and laid back by its sum
+  (30975d58…) in the same step, never staged. RED in one clause, ONE AssertionError and no other kind of
+  error (one box asked where none is looked for), 1 failed and 11 passed, at l.206, the line written before
+  its ride, and at no other (12:40:57 to 12:41:02 PM). The status after: the test file alone.
+  Said NOT KNOWN before it rode and now seen: nothing throws before the clause; the death is not spent at two
+  ticks (else the painter had returned before the ask and the control had been green).
+- The type check once, alone, after the last turn: exit 0, the compiler wrote no line (12:41:13 to 12:41:27 PM).
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and
+held.test.ts (bod235); the control on the OLD text (that the old text passes it is STATED by reading).
+NOT ASKED by the new lines, STATED by reading: a dying body whose death is spent (regular.ts l.283 lays nothing
+of it at all; which test holds that line was not read in this row); a dying body under a sink that has the
+word of places alone.
+READ WHOLE BESIDE, STATED by reading, nothing of them laid or ridden:
+- tests/world/bodies/keys.test.ts (l.1 to l.442): no find in a clause. Its list of bodies is 8 parts; whether
+  each other part of mine that holds keys is held by a file of its own is a question across files, open.
+- tests/world/bodies/ice-mark-proof.test.ts (l.1 to l.95, 5 cases): SEEN, NOT TAKEN YET: its (b) asks the
+  record's summed fields of a lay (hidden, holds, patches); no line asks that a lay's sums equal its cases'.
+- tests/world/bodies/ice-come.test.ts (l.1 to l.91, 5 cases): SEEN, NOT TAKEN YET: the title of its fourth case
+  says the first held picture is not the last free one and no line asks it (the record has the figure; the
+  file's header says no figure of the look is held as a pass: to floor reader 2 with that doubt); its fifth
+  case does not ask that a tick before the death is there.
+Each of the three is named to floor reader 2 and the keeper as a row of its own before anything is laid.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry.
+
 ## Dec 13, 2026, 12:25 PM MT, ROW O3762: THE FLASH FRAMES THE DRAW CAN MAKE: A FLASH WHOSE FILE THE READER DOES NOT READ IS COUNTED MAKEABLE (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: f2038c7c662522a5ce34e6617abcad541e0103f2 (row O3758 and its entry, below) was
