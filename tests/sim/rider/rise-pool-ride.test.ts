@@ -60,8 +60,11 @@
 //   (6) "before it can harm again" (G2); "Graze once" (ENEMIES-behaviours.md l.553): on one ride at least a
 //       pool of his fall that outlives the safety with him in it lands its one hit after the safety, and is
 //       off the field by that hit;
-//   (7) G2, "Clear ... all active tells or marks": no pool that stood in its tell at his fall stands after
-//       the call of his answer.
+//   (7) G2, "Clear ... all active tells or marks": nothing that stood in its tell at his fall stands after
+//       the call of his answer, a pool that can hurt among it; on one ride at least something stood in its
+//       tell at his fall. (The witness is any hazard in its tell: on these rides no POOL that can hurt
+//       stood in its tell at a fall, STATED by this row's probe of Dec 12, 2026, so a clause of such
+//       pools alone held nothing.)
 //
 // NOT HELD HERE, and said so that no clause is read for more than it holds:
 //  - that a pool that STAYS and lands again (the pools of a named elite, `again: 'overlap'`) is MET at a
@@ -161,7 +164,7 @@ interface After {
 
 interface PoolRide {
   /** Null where he never fell. */
-  fall: { tick: number; live: PoolSeen[]; warned: PoolSeen[] } | null;
+  fall: { tick: number; live: PoolSeen[]; warned: PoolSeen[]; tells: PoolSeen[] } | null;
   /** Null where he never rose. */
   rise: { tick: number; until: number; live: PoolSeen[]; all: number[] } | null;
   /** The world ticks after the call of his answer, that call's own among them. */
@@ -239,7 +242,7 @@ function ride(view: Partial<RunStart>, seed: number, id: LevelId): PoolRide {
     const report = sim.step(sent);
     const state = sim.state;
     if (out.fall === null && hp0 > NONE && state.rider.hp <= NONE) {
-      out.fall = { tick: state.clock.tick, live: state.hazards.filter(lies).map(seenOf), warned: state.hazards.filter(warned).map(seenOf) };
+      out.fall = { tick: state.clock.tick, live: state.hazards.filter(lies).map(seenOf), warned: state.hazards.filter(warned).map(seenOf), tells: state.hazards.filter((h) => h.phase === 'tell').map(seenOf) };
     }
     const rose = out.rise === null && state.stats.rises > NONE;
     if (rose) {
@@ -380,12 +383,17 @@ describe.each(VIEWS)('O3361: a pool that can hurt at a knight\'s fall and inside
     expect(grazed.length, 'no pool of a fall landed its hit after the safety: nothing is shown to harm again').toBeGreaterThan(NONE);
   });
 
-  it('(7) G2, "Clear ... all active tells or marks": no pool that stood in its tell at his fall stands after the call of his answer', () => {
+  it('(7) G2, "Clear ... all active tells or marks": nothing that stood in its tell at his fall stands after the call of his answer, a pool that can hurt among it; on one ride at least something stood in its tell at his fall', () => {
     const faults: string[] = [];
+    const told: string[] = [];
     for (const { name, r } of rides()) {
       if (r.rise === null || r.fall === null) continue;
-      for (const pool of r.fall.warned) if (r.rise.all.includes(pool.id)) faults.push(`${name}: the pool ${pool.id} (${pool.attack}), in its tell at his fall, stands after his rise`);
+      if (r.fall.tells.length > NONE) told.push(`${name}: ${r.fall.tells.length}`);
+      for (const h of r.fall.tells) if (r.rise.all.includes(h.id)) faults.push(`${name}: the hazard ${h.id} (${h.attack}), in its tell at his fall, stands after his rise`);
+      // Every pool that can hurt and stood in its tell is one of those: held by name, so that the clause says so.
+      for (const pool of r.fall.warned) if (!r.fall.tells.some((h) => h.id === pool.id)) faults.push(`${name}: the pool ${pool.id} (${pool.attack}) in its tell is none of the hazards in their tell`);
     }
     expect(faults, shown(faults)).toEqual([]);
+    expect(told.length, 'nothing stood in its tell at any fall: the clause holds nothing').toBeGreaterThan(NONE);
   });
 });
