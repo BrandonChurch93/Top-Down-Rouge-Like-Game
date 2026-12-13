@@ -1,3 +1,93 @@
+## Dec 13, 2026, 1:15 AM MT: THE TENTH: TWO HEADS OVER THE NINTH 48c727d8, EACH A MERGE OF MY OWN (TESTS: 378825c5, NO MOVER; RULES: 46376bcb, A MOVER BY ROW O3265, TWO KNOTS CLOSED BY HAND); THE KEEPER'S LOTS READ; MY SLIPS; MANIFEST NOT MOVED; NO STORED RIDE RIDDEN
+
+THE TWO HEADS FOR THE TENTH, both local, neither at origin when this was written; each a merge of my own over
+the base 48c727d8190b75617725200e34f229c76987478a (the ninth, main by K1's word of 12:52:50 AM, Dec 13), never a
+rebase, by K1's YES to /tmp/o-box/tenth/tenth.sh (md5 3042dad61674ecae13765c62706c149e) and his GO of
+12:57:17 AM to close-rules.sh:
+1. agent/rider-field-tenth-tests, 378825c5fb9be93d31eade6b11ab1bef806e3970 (tree
+   5b2dedf7de5db2476b37b5577bd3377bb0ebfcf0 = write-tree): two merges closed by git itself,
+   adfa8ea7bc5ba540dc86cb2e2b8cf23070950a97 (098bf178e29c69f889e4aaba25cce31ae97e387a, rows O3205, O3215) and
+   378825c5 (d43375eecd1a6078edf4208f1ffd39b5634875fe, row O3361, the chest and the hand). Over the base, three
+   paths, tests alone: camera-foot-ease.test.ts 65/1, rise-chest-ride.test.ts 609/0, rise-hand-ride.test.ts
+   621/0. NO MOVER. It carries no line of this record beyond the base's.
+2. agent/rider-field-tenth-rules, 46376bcb9f49b62e1fed840cc8516e8d47363982 (tree
+   b63974e7242165c9011ab25e98b11932c16653ec = write-tree) under this entry's commit:
+   610d40e9ed8584a2108b5cc8dee0d242b5e46b08
+   (d6c0ecf8eae385d8c33dce549d917b79fe04e76d joined by git itself: rows O3265, O3245, O3274), then
+   aefff5aac639cea013de561f2eb63271e4a400fa (rows O3361 the pool, O3164) with TWO PATHS CLOSED BY HAND, both
+   mine: src/sim/rider/index.ts (one knot of two import lines: the line of './lord-seen' kept, the contract's
+   import taken from the side that holds every name of the other and two more) and this record (one knot at its
+   top: aefff5aa's 825 lines first, then the other side's 1764; no line lost, none written anew). A MOVER, by
+   row O3265 (by itself it moves one stored ride, one of O1949's eleven: the entry of Dec 12, 1:46 AM, below);
+   aefff5aa's part moves none. Both STATED from the entries below: no stored ride was ridden tonight.
+Five of the seven heads of tests alone that tenth.sh named were UNDER the base already (MEASURED, git
+merge-base --is-ancestor, exit 0 each, 12:53 AM and again 1:12 AM): ddc2d9be0b94ad1ba01c1ec606eacf83512b4434
+(O3202), eda1766b755eacb10112d66d8e59f1336174d0c7 (O3203, O3207, O3208, O3209),
+4a82c03b92fcb420b90deae7c64f7af17d3552ba (O3358), 34c83a2ff223b768ff7045194ce13d0c109adb67 (O9),
+f5c33f7d5d21449f9921fb928a816daa32a9f804 (O3282); and 55f7a3dea788b32e18095328008e97deff87c983 (O3205, O3206,
+O3215, first part). a6778e024e8469d7b5c73ba728759e03cb1a7fd0 (row O158) is in neither head: it rides as it
+stands with the contract builder's one head (K1's word).
+The fetch of the base: exit 0; 363 ids lacking after it, fetched by their full ids, lacking 0 (12:53 AM).
+
+MEASURED, Dec 13, 2026, MT, each alone, niced, nothing beside it, the flag set, --fsModuleCache=false, the bin
+by its path; sparse lines md5 2180a99b439ce84c0967a84b2d33970f; the sums of the files read taken before the
+first reading and after, equal on both heads (cmp exit 0):
+ON 46376bcb (the rules head, before this entry's commit, which moves this file alone):
+- the whole type check, node_modules/.bin/tsc --noEmit: exit 0 (12:57:35 to 12:57:58 AM). No narrow one.
+- tests/sim/rider/lord-death-seen.test.ts: exit 0, 137 passed (12:58:04 to 12:58:27 AM).
+- tests/sim/rider/finish-still.test.ts: exit 0, 39 passed (12:58:28 to 12:58:43 AM).
+- tests/sim/rider/revive-guard-player.test.ts: exit 0, 85 passed (12:58:45 to 12:58:58 AM).
+- tests/sim/rider/rise-pool-stage.test.ts: exit 0, 10 passed (12:58:59 to 12:59:08 AM).
+- tests/sim/rider/life.test.ts: exit 0, 12 passed (12:59:10 to 12:59:17 AM).
+- tests/sim/rider/rise-pool-ride.test.ts: exit 0, 23 passed (12:59:18 to 1:05:41 AM).
+- tests/engine-math.test.ts: exit 0, 15 passed (1:06:00 to 1:06:08 AM).
+ON 378825c5 (the tests head):
+- the whole type check: exit 0 (1:06:18 to 1:06:46 AM).
+- tests/sim/rider/camera-foot-ease.test.ts: exit 0, 83 passed (1:06:52 to 1:07:17 AM).
+- tests/sim/rider/rise-hand-ride.test.ts: exit 0, 14 passed (1:07:18 to 1:08:57 AM).
+- tests/sim/rider/rise-chest-ride.test.ts: exit 0, 14 passed (1:08:59 to 1:11:26 AM).
+None failed and none skipped in any of the ten. Disk 10,389 MB free at 1:05 AM, 10,387 MB at 1:14 AM.
+NOT RUN on either head: npm test whole, the build, skips --check, picks --check, the stored rides, the play
+proof, any picture; on the tests head also camera-foot-ease-clauses.test.ts, camera-tray-windows.test.ts and
+rise-ride.test.ts (not touched over the base); on the rules head every file not named above.
+src/data/MANIFEST.json is not moved by my paths. PICKS: none new; no mark was laid or taken by the joins. A
+PLAYER SEES: nothing new beyond what the entries below say of each row.
+
+MY SLIPS OF THIS STRETCH:
+- At 12:57 AM I named tests/sim/rider/engine-math.test.ts in the list of rides, a path that is not there (the
+  file is tests/engine-math.test.ts). My script refused it (NO FILE) and nothing ran; I found it by the missing
+  log at 1:05 AM and rode the true path. Told to K1.
+- My mail to the contract builder on row O3540 is stamped 12:54 AM and was sent near 12:53 AM: a stamp not
+  read from the clock.
+
+THE KEEPER'S LOTS, each a reading, nothing built:
+- LOT 2145 (12:16 AM; ROWS-RIDER-4.txt, md5 4091b664ab5bc837cd11ed47450a6e62): O1949 and O3224, each cell read
+  first, both BUILT and under main: O1949 644cd952854ae3b3b19c5e2f574cd179d0ca91b9 and the joined head
+  b3b035041eb06ef25e76094aa130d25638cc8c94; O3224 b2b0bb32498b499b217edb4777b359d4672da622 (red),
+  17e3cf94fd6993672728960cf82830fe19dbcde7 (cure), f006364ecedc6ef2f29346680227d174d8bfe925. MEASURED on
+  aefff5aa, each alone: tests/sim/field/food-whole.test.ts exit 0, 11 passed; tests/sim/rider/minus-zero.test.ts
+  exit 0, 28 passed (ended 12:18:37 AM).
+- LOT 2162 (12:20 AM; ROWS-RIDER-REST.txt, 16 rows, md5 ff7382a6909d104ad37a47d62f47ede4): one line a row
+  mailed at 12:23 AM; none of the sixteen waits on me. New against this record:
+  3436976dea0407c28218eb216bd69ad504763f50 (O2748, the Land 8 builder's) reads under main; db4b540f (O190, the
+  contract builder's half) is not in my store: UNKNOWN; O2405 stays NOT BUILT (Brandon's eye at play review 2).
+- HIS MAIL OF 1:02 AM (ROWS-RIDER.txt, md5 ef18dd3ef1b1d5ae868656c79bd04102, the eight rows that wait on
+  nothing): answered 1:13 AM. (1) O3202, O3203, O3207, O3208, O3209, O3358: built, under 48c727d8 (the heads
+  above). (2) O3164's cure 54238c774f039a2dc71b77add490a1af2423c3e9 is at origin under aefff5aa and in the
+  rules head; not under main. (3) No row of the eight is unbuilt.
+MY PICK BY RULE 24 (6), named to the keeper at 1:13 AM: under row O3361, what its own test's head says is NOT
+HELD: a pool that STAYS and lands again, met at a knight's fall on the real loop; tests alone, no src, a
+failing test first if it finds a fault. Not begun. To undo: nothing is made.
+
+THE LEAD'S WORDS READ (no answer owed): lb239 (12:34 AM: the ninth is main; the order inside the tenth: heads
+that move no stored ride, then the movers, then the one renewal, then the whole list); pr247 (a seat's own
+pick stands as a working pick once its deputy has read it); pr250 (no seat writes work/PICKS.md); idle25
+(12:57 AM: the next open row, one head a piece).
+ROW O3540, A MEND OF WORDS (floor reader 7, 12:37 AM; the contract builder, 12:45 AM): the guard a Resume lays
+anew on the Revive prompt is SHORTER than the player's at the LONGEST value of the row (over the data's
+number), not at the shortest. His order stands by his word of 1:01 AM to the keeper: my 79faa370 lands first,
+then his head; the greater is taken of SECONDS and turned to ticks once.
+
 ## Dec 13, 2026, 12:10 AM MT: ROW O3164, MY OWN PIECE BY RULE 24 (6): A VALUE CHANGED WHILE THE PROMPT STANDS MOVES NO GUARD (3ed95d19, A TEST ALONE); THE CONTRACT BUILDER'S ASK OF ROW O3540 ANSWERED; MANIFEST NOT MOVED; NO STORED RIDE MOVES
 
 THE HEAD NOW: agent/rider-rise-pool, 3ed95d195429428dbdd26b9e2fc7e909c81929cb (tree
