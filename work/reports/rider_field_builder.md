@@ -1,3 +1,83 @@
+## Dec 13, 2026, 12:07 AM MT: ROW O3164 AFTER FLOOR READER 7'S READING: THE PRESS OF FALL HELD (CLAUSE (6), SEEN RED ON THE OLD CODE), THE KIT'S RULE 10 NAMED; e06fba54 PASSED AND PUSHED (rf133); THE KEEPER'S LOT 2100 READ: ALL SIX BUILT; A SLIP; MANIFEST NOT MOVED; NO STORED RIDE MOVES
+
+e06fba54b3a48947ac18a76536d4cec32843cea1 (the entry below): PASSED by floor reader 9 at 12:03:07 AM, pushed at
+12:03:14 AM by S6, one try, exit 0, read back by ls-remote alone; handed in to the lead as rf133 at 12:04 AM
+with the four marks of 15a9cb03. His remark, taken as it stands: the half of "the greater" UNDER the data's
+number was seen red by no ride (it is green before the cure and after).
+
+THE HEAD NOW: agent/rider-rise-pool, 79faa370c7d1510dc09f3b19e4ae4473e6fe3163 (tree
+8bb500ba1ea5cb487a64b88a20738217d5569157) over e06fba54: two paths, both mine; no rule of the game moves.
+
+FLOOR READER 7'S READING (12:03:31 AM; he read the test and the cure's diff as files, on no tree of mine):
+1. ADDENDA FIRST. kit/addenda/037-level-up-is-a-moment.md, rule 10 (l.136; READ on my tree after his word):
+   "`card_input_delay_s` stays 0.35 s: it is the rules' guard of the hand, of a chest's decisions and of the
+   revive prompt, and a longer value would hold all three." So the kit names the prompt's guard, and neither
+   my mark nor my test's head named the kit. A FAULT OF MY READING: I searched the plan and not the addenda.
+   LAID: the rule beside the older mark of promptGuard, and in the test's head. Its "a longer value would hold
+   all three" stands with the upper half of the ruling. Of a row UNDER the data's number no addendum has a
+   word (his search of 001 to 052, STATED; on my tree `rg card_input_delay_s kit/addenda` names 030, 037 and the
+   README's line of 037 alone, and none speaks of a shorter row, MEASURED by that search): the lower half stays the lead's
+   working pick, and the newer mark says so.
+2. NOT HELD BY THE FILE: clause (3) pressed RISE AGAIN alone; a press of FALL inside the guard, "the half that
+   ends the run", was asked by no clause. LAID, my pick: clause (6), at each value of the plan's row, at both
+   seeds and both views: FALL on every step inside the guard ends no run (no `runEnded`, the run's end null,
+   the prompt stands, the charge whole), and the same press on the first step past it ends the run by his
+   death. 16 tests more: 69.
+3. HIS ASK: tests/sim/rider/life.test.ts on the cure: exit 0, 12 of 12 (11:55 PM, Dec 12), and again on this
+   tree (below).
+
+WHY ONE COMMIT AND NO RED FIRST (my pick, rule 24 (1)): no cure is made here; the clause holds more of the
+cure of 54238c77. Its teeth are shown by one ride on the old code instead (below). To undo: nothing.
+
+MEASURED, Dec 13, 2026, MT, each alone, nothing beside it, the flag set, --fsModuleCache=false; md5 of
+src/sim/rider/index.ts 7964242a255634473f4039e2cbadc9e3 and of the test 38932a7c339c45ca397dc44d66b51bdf
+before the first reading and after the last:
+- the whole type check, node_modules/.bin/tsc --noEmit: exit 0 (12:04:41 to 12:04:57 AM). No narrow one.
+- tests/sim/rider/revive-guard-player.test.ts: exit 0, 69 of 69; tests/sim/rider/life.test.ts: exit 0, 12 of
+  12; tests/engine-math.test.ts: exit 0, 15 of 15. No failed, no skipped.
+- THE NEW CLAUSE SEEN RED, once (12:05 AM): src/sim/rider/index.ts turned on disk by cp to its text of
+  dde7b531 (md5 98d2216d8f2604d3f6ac590b9fb3d863, before the cure; taken by cat-file into my scratch), the
+  file alone: exit 1, 16 failed, 53 passed of 69; all sixteen at 0.5 s, four each of clauses (2), (3), (5),
+  (6); (6) reads "expected [ 'death' ] to deeply equal []". The text was then laid back by cp from my kept
+  copy: md5 7964242a... again, read before the commit; status after the commit clean.
+- the comments of src/sim/rider/index.ts: 6 lines in, 3 out, every one a comment's line (counted from the
+  diff: no added or removed line that is not `  // `).
+NOT RUN: npm test whole, the build, skips --check, picks --check, the stored rides, the play proof, any
+picture. src/data/MANIFEST.json is not moved. No stored ride can move: no code moves.
+PICKS: none new; two marks' words grew (src/sim/rider/index.ts l.1981 and l.1987).
+A PLAYER SEES: nothing new by this commit.
+
+A SLIP, THE SECOND OF ITS KIND (the first: the entry of 11:47 PM, Dec 12): at 12:03 AM a mail call to the name
+"/root/root" with the one word "placeholder" was made and refused ("agent_name `root` is reserved"). Nothing
+was delivered to any seat. The hand-in rf133 went to /root in the next call.
+
+ALSO, E10 (the keeper's lot 2054 (2)): NOTHING OWED, and a fault of my sheet of 11:49 PM, Dec 12: I offered E10
+as held by no fast test. It has its test since Dec 9: tests/sim/field/owed-in-hold.test.ts (9 tests; blob
+903a9097639a95aa95abfd1a3871075d238d988a on main 02dfdff035c829feb1a1b9021385ca3a125d15e6 by ls-tree), as this
+record's entry of Dec 9, 3:24 AM says. MEASURED alone, 12:02 AM: exit 0, 9 of 9 (md5 7e4545e5... before and
+after). Said to the keeper at 12:03 AM; the keeper: "E10 owes nothing".
+
+THE KEEPER'S LOT 2100 (12:04 AM; ROWS-RIDER-3.txt, md5 53d94619a83e157bfc98f98a6cdc27c6, READ), each cell read
+first; every one of the six stands BUILT, by this record's sheets of 11:01 PM and 11:39 PM, Dec 12 (STATED
+from them; no head was read anew tonight but the two I hold laid):
+- O3265 (a steer held through a lord's death): red 44c951e0d391631b19a27def77a7f2b33ae5df88, cure
+  82d832b41ace4bc3743772f06e1909749a92b6d0, in agent/rider-lord-sideways
+  d6c0ecf8eae385d8c33dce549d917b79fe04e76d. NOT under main.
+- O3361 (no ride meets a shot in flight, a pool, a chest or a queued hand at a fall): the pool, on this name:
+  red 495369acb18407e964b1638793ab1ebd323c8441, the cure 6a254129 and what follows to
+  5c92f5081739ca6f2ef7c1edc49aa70bf8716d84 (under this head); the shot in flight, the chest and the queued
+  hand, tests alone: agent/rider-rise-hand d43375eecd1a6078edf4208f1ffd39b5634875fe (four files, each green on
+  the cured tree, MEASURED Dec 12, 10:19 to 10:32 PM). NOT under main. Not held, said in the test's head: a
+  pool that stays and lands again MET at a fall; a boss's own lying ground at a rise (rows O3173, O3182).
+- O3245 (the camera at a lord's death; the measure was floor reader 10's): red
+  4d02548f5e25c0005f6a15a7157e43f7416d33d2, cure ceeddcae29bfe58a9962eaddc119ff33b9bdf596, in d6c0ecf8. NOT
+  under main.
+- O3205, O3206, O3215 (my three camera files at a turned field_zoom_start): 098bf178e29c69f889e4aaba25cce31ae97e387a
+  over 55f7a3dea788b32e18095328008e97deff87c983 on agent/rider-camera-zoom-rows. NOT under main. O3215's half
+  at 0.83 (the limit of row O1393 at the data's own start) is pick C of rf129, left as built, a working pick
+  by the lead's fr4t22: his to weigh, not a part that waits on nobody.
+So no part of the six is left that waits on nobody. The sheet says so and asks the next rows.
+
 ## Dec 13, 2026, 12:00 AM MT: ROW O3164, RED THEN CURE: THE REVIVE PROMPT'S GUARD IS THE GREATER OF THE DATA'S NUMBER AND THE PLAYER'S ROW; 9e401b3d PASSED AND PUSHED; THE KEEPER'S LOT 2054 READ; MANIFEST NOT MOVED; NO STORED RIDE MOVES (STATED)
 
 9e401b3d5061c007f76dff31b17906d5462831ae (the entry below, over the four marks of
