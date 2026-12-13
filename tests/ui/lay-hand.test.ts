@@ -22,7 +22,7 @@ import rules from '../../src/data/ui/rules.json';
 import { compose } from '../../src/ui/compose';
 import ink from '../../src/ui/face-ink.json';
 import { grain } from '../../src/ui/hand-face';
-import { COMMITTED, frameIn } from '../../src/ui/kit-register';
+import { COMMITTED, addressOf, frameIn } from '../../src/ui/kit-register';
 import { widths, wordWidth } from '../../src/ui/own-words';
 import partEdges from '../../src/ui/part-edges.json';
 import { capsOf, inkRow } from '../../src/ui/strip-words';
@@ -32,6 +32,7 @@ import type { Pin } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { WINDOWS } from '../app/hand-head';
 import { makeCore } from '../app/helpers';
+import { decodePng } from '../../tools/lib/png.mjs';
 
 const SCRIPT = 'src/ui/lay-hand.mjs';
 const INPUTS_FILE = 'src/ui/lay-hand.inputs.json';
@@ -122,6 +123,50 @@ const inkTop = (b: Box, scale: number) => b.y + b.h / 2 - (CAPS * b.el.size! * (
 const rimOf = (h: Hand): number => {
   const pill = one(h, 'head pill'), edge = EDGES[pill.el.part!]!;
   return foot(pill) - (edge.paint[FOOT]! / edge.size[TALL]!) * pill.h;
+};
+/** Where the kit's pictures lie, from this file. */
+const SITE = '../../public/';
+/**
+ * How far over its box's foot a frame's own paint ends, in the file's points (the lead's ruling sa160 (4) of Dec 13,
+ * 2026, row O3640: "the lower gap is reckoned as the page paints it, from the foot of the frames own paint and not
+ * from its box, that foot taken from the picture"). Read from the frame's picture (the kit's file, a PNG, by
+ * tools/lib/png.mjs), down its middle column, over the rows of its foot slice (the register's `slice.bottom`). A
+ * row of the picture is as high on the page as the frame's corners are drawn (src/ui/kit-register.ts `lay`: the
+ * corner in points over the top slice), unrounded: no row of the page is reckoned here.
+ * PICK (sa160 (4): "Where the paint ends (the gold or the dark edge) is your pick with floor reader 8s read; the rule
+ * holds by either"): THE DARK EDGE, PAINT TO PAINT, THE EDGE IN. The frame's paint ends with its dark edge, the
+ * darkest row under the gold of its foot slice; a row under that one is not counted. The light of a pixel is its
+ * brightest colour times its alpha. MEASURED Dec 13, 2026 on kit/card.frame.default.png, its middle column: gold on
+ * rows 114 to 123 (row 123 is (255,222,64)), then row 124 (90,71,23), the edge, row 125 (0,0,0), and one row,
+ * 126 (3,3,1), under it, each of them opaque; on the still of the phone on its side at Text 150 the edge is row
+ * 934 and row 935 is the field's (4,3,1) (floor reader 8's read).
+ * WHAT THE GREEN STANDS ON (floor reader 8's word, 1:48 PM MT): row 126 is painted, in the field's own colour, and
+ * the black edge is itself four of 255 from the field; an eye tells neither from the field, and the last row an
+ * eye tells is 124. The clause is green because the black edge is counted as the frame's paint. BY THE LAST ROW
+ * SEEN (two rows, 0.85 pt) it is red at Text 125 (11.33 over 12.36), and BY THE GOLD (three rows, 1.28 pt) at Text
+ * 100 and 125 (18.80 over 19.88, 11.33 over 12.78): of the lead's two, the rule holds by the dark edge alone.
+ * NOT RECKONED: a card lower than its two corners, which `lay` draws at a smaller scale (not sought through every window).
+ * Undo: `under` is nought (the lower gap is the boxes' own again), or `gold` (the gold).
+ */
+const footOf = new Map<string, number>();
+const paintFoot = (el: LayoutElement): number => {
+  const part = el.part!, row = COMMITTED.parts[part]!, corner = frameIn(COMMITTED, part, el.slice_pt)!.corner;
+  if (!footOf.has(part)) {
+    const picture = decodePng(readFileSync(new URL(SITE + addressOf(row.file), import.meta.url))) as { width: number; height: number; data: Uint8Array };
+    const channels = picture.data.length / (picture.width * picture.height);
+    const light = (y: number): number => {
+      const [r, g, b, a] = picture.data.subarray((y * picture.width + Math.floor(picture.width / HALVES)) * channels);
+      return Math.max(r!, g!, b!) * a!;
+    };
+    // From the foot up: the rows of the foot slice, the first of them that is gold (half the slice's brightest light), and
+    // the darkest row under the gold, the edge. `under`: how many rows lie under the edge.
+    const rows = Array.from({ length: row.slice!.bottom }, (_, n) => light(picture.height - 1 - n));
+    const gold = rows.findIndex((l) => l >= Math.max(...rows) / HALVES);
+    const under = rows.indexOf(Math.min(...rows.slice(0, gold)));
+    expect(under >= 0 && under < gold, `${part}: a dark edge stands under the gold of its foot slice (${under} under ${gold})`).toBe(true);
+    footOf.set(part, under - (row.bleed?.bottom ?? 0));
+  }
+  return (footOf.get(part)! * corner) / row.slice!.top;
 };
 /** The two gaps of 038 rule 3 (b) as a file lays them: from the pill to the ink of the hint, from the cards to the count plates. */
 const gapsOf = (h: Hand): [number, number] => {
@@ -545,7 +590,8 @@ describe('the Level up hand is laid by its script, by the boxes of the plan (add
         // The capitals' first WHOLE row of ink: the page paints on whole rows, and a row their top only enters is not theirs.
         const top = shade.y + (Math.ceil(base - high) - ground.rect.y) / lay.pxPerUnit;
         const upper = top - foot(pill);
-        const lower = Math.min(...counts.map((b) => b.y)) - Math.max(...cards.map(foot));
+        // The lower gap as the page paints it: from the foot of the cards' own paint, not from their boxes (sa160 (4); `paintFoot`).
+        const lower = Math.min(...counts.map((b) => b.y)) - Math.max(...cards.map((card) => foot(card) - paintFoot(card.el)));
         if (Math.abs(upper - lower) > inputs.rule.within_pt) off.push(`${window}, ${h.name}: ${upper.toFixed(2)} pt above, ${lower.toFixed(2)} pt below`);
       }
     }
