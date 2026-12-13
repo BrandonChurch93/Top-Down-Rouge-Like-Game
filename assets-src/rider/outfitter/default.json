@@ -1,0 +1,491 @@
+{
+ "what": "The Outfitter, sixth piece: the default, the galloping figure of the approved KN1-1 cut whole and laid on the one canvas of the fifth piece, its horse at the size and the place of the first armour's",
+ "row": "O1723",
+ "status": "A WORKING CUT ON A WORKING SHEET, NOT APPROVED AS LAID. The sheet it is cut from is a row of the approved list; the cut, its scale, its place and the sheet are not. Which figure is cut and how it is laid are the painter's pick",
+ "takes": 0,
+ "bound": "nowhere: neither the kit's register nor the menus' pack nor a layout names the cut; no canvas picture and no head picture is written",
+ "pack": "none: the script lays nothing in a pack and writes nothing under public/",
+ "of": {
+  "key": "KN1-1",
+  "what": "Knight on the horse, game view, left figure of three on sheet KN1",
+  "planLine": "282",
+  "sheet": "Rouge lite Game - Round 3 KN1 - Clean - 1672x941.png",
+  "sha256": "9799eff584000e587fc8eba8e3ea0305ed82b750c59b2fe2b574df1187328e38",
+  "md5": "c08907353c996031a98be599a903e08b",
+  "bytes": 1202725,
+  "px": [
+   1672,
+   941
+  ],
+  "figures": 4,
+  "shapesThatAreNone": 1,
+  "figureBoxPx": [
+   38,
+   238,
+   792,
+   543
+  ]
+ },
+ "looks": {
+  "armours": {
+   "id": "armour_default",
+   "name": "Knight's Plate",
+   "picture": "KN1-1",
+   "openedBy": "Owned from start"
+  },
+  "dyes": {
+   "id": "dye_default",
+   "name": "Original Colours",
+   "picture": "KN1-1 on base; selected armour otherwise",
+   "openedBy": "Owned from start"
+  }
+ },
+ "layouts": {
+  "picture": "art/cache/knight.webp",
+  "file": "public/assets/pictures/knight.webp",
+  "px": [
+   710,
+   501
+  ],
+  "what": "the knight at the halt: the one picture the layouts lay on the default's tile in both tabs, as read at this run; no layout lays the default in a room. The file is the sheets' builder's and the layouts are the screens' app builder's: read, not touched"
+ },
+ "cut": {
+  "file": "default/armour_default.png",
+  "px": [
+   792,
+   543
+  ],
+  "bytes": 479144,
+  "sha256": "54d8fb8b0f60f0b0e199ef4330401c83411bf0a056707dd6dd0990b6ca1aae1d"
+ },
+ "oneCanvas": {
+  "file": "one-canvas.json",
+  "sha256": "cd19de11cc34a0dc725de23e9daf5ad17d1c66eaf6b3878a318fbecb418226e1",
+  "first": "armour_borderland_keep",
+  "canvasPx": [
+   630,
+   469
+  ]
+ },
+ "rules": {
+  "whole": "src/ui/art-fill.ts wholeOf over src/ui/art-size.ts artSize",
+  "figure": "cut.py figures and cut_of: the figure of the sheet whose box begins furthest left, cut whole at its own pixels",
+  "sought": "dyes-canvas.py seek against the first armour of one-canvas.json: the one scale and the one move at which the default's horse lies nearest over the first armour's; coarsely at the scales of this script, then finely by the fourth piece's steps, none over the file's size",
+  "canvas": "the least box that holds the fifth piece's canvas and the default; no cut of the nineteen is moved on its own canvas",
+  "heads": "each tab's head box of one-canvas.json, moved with the fifth piece's canvas and not set anew for the default",
+  "tile": "the head box laid whole in the tile's room of the tab's piece, as the game lays a picture whole",
+  "farPx": 160,
+  "finePx": 8
+ },
+ "found": {
+  "scale": 0.785,
+  "shiftPx": [
+   50,
+   4
+  ],
+  "difference": 12.2524,
+  "differenceUnmoved": 32.7165,
+  "soughtFrom": 0.5,
+  "soughtTo": 1.0,
+  "coarse": 0.78
+ },
+ "leastScaleOfTheNineteen": 0.9,
+ "canvasPx": [
+  631,
+  469
+ ],
+ "oneCanvasAtPx": [
+  0,
+  0
+ ],
+ "atPx": [
+  9,
+  34
+ ],
+ "sizePx": [
+  622,
+  426
+ ],
+ "headsPx": {
+  "armours": [
+   220,
+   0,
+   215,
+   214
+  ],
+  "dyes": [
+   265,
+   79,
+   189,
+   191
+  ]
+ },
+ "windows": {
+  "computer": {
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "armours": {
+    "previewRoomPx": [
+     149.0,
+     289.5,
+     577.5,
+     395.5
+    ],
+    "canvasPx": [
+     171.694,
+     289.5,
+     532.1119,
+     395.5
+    ],
+    "canvasScale": 0.8433,
+    "oneCanvasScale": 0.8433,
+    "defaultPx": [
+     179.2836,
+     318.1716,
+     524.5224,
+     359.2388
+    ],
+    "defaultScale": 0.662,
+    "tileRoomPx": [
+     71.0,
+     71.0
+    ],
+    "tileHeadPx": [
+     0.0,
+     0.1651,
+     71.0,
+     70.6698
+    ],
+    "tileHeadScale": 0.3302,
+    "tileDefaultScale": 0.2592,
+    "tileHaltPx": [
+     0.0,
+     10.45,
+     71.0,
+     50.1
+    ],
+    "tileHaltScale": 0.1
+   },
+   "dyes": {
+    "previewRoomPx": [
+     152.5,
+     276.0,
+     570.0,
+     390.5
+    ],
+    "canvasPx": [
+     174.8076,
+     276.0,
+     525.3849,
+     390.5
+    ],
+    "canvasScale": 0.8326,
+    "oneCanvasScale": 0.8326,
+    "defaultPx": [
+     182.3012,
+     304.3092,
+     517.8913,
+     354.6972
+    ],
+    "defaultScale": 0.6536,
+    "tileRoomPx": [
+     102.5,
+     102.5
+    ],
+    "tileHeadPx": [
+     0.5366,
+     0.0,
+     101.4267,
+     102.5
+    ],
+    "tileHeadScale": 0.5366,
+    "tileDefaultScale": 0.4213,
+    "tileHaltPx": [
+     0.0,
+     15.0863,
+     102.5,
+     72.3275
+    ],
+    "tileHaltScale": 0.1444
+   }
+  },
+  "ipad": {
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "armours": {
+    "previewRoomPx": [
+     178.0,
+     457.0,
+     562.0,
+     385.0
+    ],
+    "canvasPx": [
+     200.0075,
+     457.0,
+     517.9851,
+     385.0
+    ],
+    "canvasScale": 0.8209,
+    "oneCanvasScale": 0.8209,
+    "defaultPx": [
+     207.3955,
+     484.9104,
+     510.597,
+     349.7015
+    ],
+    "defaultScale": 0.6444,
+    "tileRoomPx": [
+     132.0,
+     132.0
+    ],
+    "tileHeadPx": [
+     0.0,
+     0.307,
+     132.0,
+     131.386
+    ],
+    "tileHeadScale": 0.614,
+    "tileDefaultScale": 0.482,
+    "tileHaltPx": [
+     0.0,
+     19.4282,
+     132.0,
+     93.1437
+    ],
+    "tileHaltScale": 0.1859
+   },
+   "dyes": {
+    "previewRoomPx": [
+     181.0,
+     444.0,
+     555.0,
+     380.0
+    ],
+    "canvasPx": [
+     202.871,
+     444.0,
+     511.258,
+     380.0
+    ],
+    "canvasScale": 0.8102,
+    "oneCanvasScale": 0.8102,
+    "defaultPx": [
+     210.1631,
+     471.548,
+     503.9659,
+     345.1599
+    ],
+    "defaultScale": 0.636,
+    "tileRoomPx": [
+     132.0,
+     132.0
+    ],
+    "tileHeadPx": [
+     0.6911,
+     0.0,
+     130.6178,
+     132.0
+    ],
+    "tileHeadScale": 0.6911,
+    "tileDefaultScale": 0.5425,
+    "tileHaltPx": [
+     0.0,
+     19.4282,
+     132.0,
+     93.1437
+    ],
+    "tileHaltScale": 0.1859
+   }
+  },
+  "sideways_phone": {
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "armours": {
+    "previewRoomPx": [
+     381.0,
+     444.0,
+     621.0,
+     426.0
+    ],
+    "canvasPx": [
+     404.9264,
+     444.0,
+     573.1471,
+     426.0
+    ],
+    "canvasScale": 0.9083,
+    "oneCanvasScale": 0.9083,
+    "defaultPx": [
+     413.1013,
+     474.8827,
+     564.9723,
+     386.9424
+    ],
+    "defaultScale": 0.713,
+    "tileRoomPx": [
+     159.0,
+     151.5
+    ],
+    "tileHeadPx": [
+     3.396,
+     0.0,
+     152.2079,
+     151.5
+    ],
+    "tileHeadScale": 0.7079,
+    "tileDefaultScale": 0.5557,
+    "tileHaltPx": [
+     0.0,
+     19.6521,
+     159.0,
+     112.1958
+    ],
+    "tileHaltScale": 0.2239
+   },
+   "dyes": {
+    "previewRoomPx": [
+     385.5,
+     429.0,
+     613.5,
+     420.0
+    ],
+    "canvasPx": [
+     409.7127,
+     429.0,
+     565.0746,
+     420.0
+    ],
+    "canvasScale": 0.8955,
+    "oneCanvasScale": 0.8955,
+    "defaultPx": [
+     417.7724,
+     459.4478,
+     557.0149,
+     381.4925
+    ],
+    "defaultScale": 0.703,
+    "tileRoomPx": [
+     159.0,
+     151.5
+    ],
+    "tileHeadPx": [
+     4.5432,
+     0.0,
+     149.9136,
+     151.5
+    ],
+    "tileHeadScale": 0.7932,
+    "tileDefaultScale": 0.6227,
+    "tileHaltPx": [
+     0.0,
+     19.6521,
+     159.0,
+     112.1958
+    ],
+    "tileHaltScale": 0.2239
+   }
+  },
+  "upright_phone": {
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "armours": {
+    "previewRoomPx": [
+     333.0,
+     432.0,
+     511.5,
+     351.0
+    ],
+    "canvasPx": [
+     352.6295,
+     432.0,
+     472.2409,
+     351.0
+    ],
+    "canvasScale": 0.7484,
+    "oneCanvasScale": 0.7484,
+    "defaultPx": [
+     359.3651,
+     457.4456,
+     465.5053,
+     318.8188
+    ],
+    "defaultScale": 0.5875,
+    "tileRoomPx": [
+     156.0,
+     156.0
+    ],
+    "tileHeadPx": [
+     0.0,
+     0.3628,
+     156.0,
+     155.2744
+    ],
+    "tileHeadScale": 0.7256,
+    "tileDefaultScale": 0.5696,
+    "tileHaltPx": [
+     0.0,
+     22.9606,
+     156.0,
+     110.0789
+    ],
+    "tileHaltScale": 0.2197
+   },
+   "dyes": {
+    "previewRoomPx": [
+     336.0,
+     420.0,
+     504.0,
+     345.0
+    ],
+    "canvasPx": [
+     355.9158,
+     420.0,
+     464.1684,
+     345.0
+    ],
+    "canvasScale": 0.7356,
+    "oneCanvasScale": 0.7356,
+    "defaultPx": [
+     362.5362,
+     445.0107,
+     457.548,
+     313.3689
+    ],
+    "defaultScale": 0.5775,
+    "tileRoomPx": [
+     156.0,
+     156.0
+    ],
+    "tileHeadPx": [
+     0.8168,
+     0.0,
+     154.3665,
+     156.0
+    ],
+    "tileHeadScale": 0.8168,
+    "tileDefaultScale": 0.6412,
+    "tileHaltPx": [
+     0.0,
+     22.9606,
+     156.0,
+     110.0789
+    ],
+    "tileHaltScale": 0.2197
+   }
+  }
+ },
+ "sheet": {
+  "file": "../proof/Dusk Knight - The default of KN1-1 cut whole and laid on the one canvas beside the first armour and the first dye in the room over the plinth and on the tile, the four windows, a working sheet not approved - 3802x2930.jpg",
+  "bytes": 2085966,
+  "sha256": "d067125fa2322260bcf6325220a8ecf121ec8758bdbdd56ea189716e9bf8c844",
+  "quality": 92
+ }
+}

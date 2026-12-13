@@ -4,8 +4,11 @@
 // needs no take; the painter's pick, read by floor reader 2 as a working pick). A script cuts the galloping figure of
 // the approved sheet whole and lays it on the one canvas of the fifth piece, its horse at the size and the place of
 // the first armour's. A WORKING CUT ON A WORKING SHEET, NOT APPROVED AS LAID (the mapper's row O1723).
-// WRITTEN RED FIRST: on the tree before the record every clause fails, since neither the record nor the cut nor the
-// sheet nor the words stand. The script is `assets-src/rider/outfitter/default.py`; its record `default.json`; its
+// WRITTEN RED FIRST, and MEASURED red alone (the commit 59ac70af1920e4b2866ba044cc2c4378e4313d23 of Dec 13, 2026):
+// on the tree before the record every clause fails, nineteen by the record not being there and two by the sheet's
+// words not being there. The last four clauses (the words' two, the script's two) read texts that stand before the
+// record does; once those texts lie in the tree they are red before the record ONLY by their own line
+// `expect(record().row.length)…`, and no other line of theirs was seen red there. The script is `assets-src/rider/outfitter/default.py`; its record `default.json`; its
 // words `default-sheet.json`; its cut in `default/`; the sheet in `assets-src/rider/proof/`.
 // WHAT IS HELD: the record says what it is (no take, a working cut not approved as laid, bound nowhere, in no pack);
 // the sheet it is cut from is the row of the approved list, by that list's sha256, bytes and size; the catalogue
@@ -21,14 +24,16 @@
 // windows the rooms are the fifth piece's, the canvas is laid in each as the game lays a picture whole, the default
 // is drawn where the canvas puts it and never larger than its file; on the tile the head's box is laid whole in the
 // tile's room of the tab's piece, and the default is not drawn larger than its file there; the sheet is the file
-// the record names, under the proofs' most bytes; its words say it is not approved, what a fresh eye would fault,
+// the record names, under the proofs' most bytes, the size in its name the JPEG's own; its words say it is not approved, what a fresh eye would fault,
 // and the plan's line that every cut does not match; the script carries its pick with its undo and the catalogue's
-// two lines, and removes no file and writes nothing of the game.
+// two lines, calls no remover, and no write line of it holds the letters of the tree's root, of public nor of src/.
 // WHAT IS NOT HELD: that the box is the knight at the gallop and that the scale and the place found are where an
 // eye would set the horse (the sheet's matter: the default and each tab's first look are drawn over one another on
 // it); which picture the layouts lay on the default's tile (the record says what the script read at its run; the
 // layouts are the screens' app builder's and the file the sheets' builder's); that the game draws a canvas (it draws
-// none). No number of the game is typed here.
+// none); WHERE the script writes (the last clause holds the LETTERS of its write lines, that none names the tree's
+// root, `public` nor `src/`: it does not follow a path to the disk; what the one run wrote is the status read before
+// and after it, in the painter's report). No number of the game is typed here.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
@@ -61,6 +66,17 @@ const CATALOGUE = 'src/data/catalogue.json';
 /** Where a PNG's own header says its width and its height (the PNG format: the first chunk's first two fields). */
 const PNG_WIDTH_AT = 16;
 const PNG_HEIGHT_AT = 20;
+/** The JPEG format, to read a sheet's own size: a segment opens with this byte and its marker; the two bytes after say
+ * its length; a frame's head (a marker from the first of them to the last, but for the three that are tables) says the
+ * height and then the width after its length and one byte of depth. */
+const JPEG_OPENS = 0xff;
+const JPEG_FRAME_FIRST = 0xc0;
+const JPEG_FRAME_LAST = 0xcf;
+const JPEG_TABLES = [0xc4, 0xc8, 0xcc];
+const JPEG_FIRST_SEGMENT_AT = 2;
+const JPEG_MARKER_BYTES = 2;
+const JPEG_HEIGHT_AFTER = 5;
+const JPEG_WIDTH_AFTER = 7;
 
 type Box = [number, number, number, number];
 type Pair = [number, number];
@@ -114,6 +130,18 @@ const box = (r: Rect): Box => [r.x, r.y, r.width, r.height];
 const near = (got: number[], want: number[]): void => {
   expect(got.length).toBe(want.length);
   got.forEach((v, i) => expect(v).toBeCloseTo(want[i] as number, DIGITS));
+};
+/** A JPEG's own width and height, by the head of its first frame; none when no frame's head is found. */
+const jpegPx = (bytes: Buffer): Pair | undefined => {
+  let at = JPEG_FIRST_SEGMENT_AT;
+  while (at + JPEG_WIDTH_AFTER + JPEG_MARKER_BYTES <= bytes.length && bytes[at] === JPEG_OPENS) {
+    const marker = bytes[at + 1] as number;
+    if (marker >= JPEG_FRAME_FIRST && marker <= JPEG_FRAME_LAST && !JPEG_TABLES.includes(marker)) {
+      return [bytes.readUInt16BE(at + JPEG_WIDTH_AFTER), bytes.readUInt16BE(at + JPEG_HEIGHT_AFTER)];
+    }
+    at += JPEG_MARKER_BYTES + bytes.readUInt16BE(at + JPEG_MARKER_BYTES);
+  }
+  return undefined;
 };
 const whole = (room: Box, px: Pair): Box => box(rule.wholeOf(rect(room), { width: px[0], height: px[1] }).drawn);
 /** The row of the approved list with a key, by the list's own heads. */
@@ -285,7 +313,7 @@ describe('the Outfitter\'s default on the one canvas: a working cut on a working
     }
   });
 
-  it('the sheet is the file the record names, under the proofs\' most bytes', () => {
+  it('the sheet is the file the record names, under the proofs\' most bytes, and the size in its name is the JPEG\'s own', () => {
     const r = record();
     const rel = join(AT, r.sheet.file).split('\\').join('/');
     expect(rel).toMatch(/^assets-src\/rider\/proof\/Dusk Knight - .+ - \d+x\d+\.jpg$/);
@@ -293,6 +321,8 @@ describe('the Outfitter\'s default on the one canvas: a working cut on a working
     expect(has(rel), rel).toBe(true);
     expect([statSync(join(ROOT, rel)).size, sha(rel)]).toEqual([r.sheet.bytes, r.sheet.sha256]);
     expect(r.sheet.bytes).toBeLessThan(MOST_BYTES);
+    const named = /- (\d+)x(\d+)\.jpg$/.exec(rel);
+    expect(jpegPx(read(rel))).toEqual([Number(named?.[1]), Number(named?.[2])]);
   });
 
   it('the sheet\'s words say it is not approved and what a fresh eye would fault', () => {
@@ -316,13 +346,14 @@ describe('the Outfitter\'s default on the one canvas: a working cut on a working
   it('the script carries its pick with its undo and the catalogue\'s two lines', () => {
     expect(record().row.length).toBeGreaterThan(0);
     const script = read(`${AT}/default.py`).toString('utf8');
-    const pick = script.split('\n# PICK (')[1]?.split('\nKEY = ')[0] ?? '';
+    // The comment is read as running words: a line's end and the mark of the next comment line stand for one blank.
+    const pick = (script.split('\n# PICK (')[1]?.split('\nKEY = ')[0] ?? '').split('\n# ').join(' ');
     expect(pick).toContain('game-plan/GAME-PLAN-catalogue.md l.36 and l.62');
     expect(pick).toContain('the plan is silent');
     expect(pick).toContain('UNDO:');
   });
 
-  it('the script removes no file and writes nothing of the game', () => {
+  it('the script calls no remover, and no write line of it holds the letters of the tree\'s root, of public nor of src/ (their letters are held, not where they write)', () => {
     expect(record().row.length).toBeGreaterThan(0);
     const script = read(`${AT}/default.py`).toString('utf8');
     expect(script).not.toMatch(/os\.remove|os\.unlink|rmtree|os\.rmdir/);
