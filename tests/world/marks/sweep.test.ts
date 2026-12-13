@@ -672,6 +672,33 @@ describe("a swept cone's edge: the fill behind it (cure a)", () => {
         }
       });
 
+      // THE FILL DOES NOT RUN AHEAD OF THE EDGE BESIDE THE ENTERING SIDE (numbers.ts, SWEEP: the painted fan is
+      // filled "wherever the edge has crossed it"; `hideOf`: a side's strip is laid whole only "once the edge is
+      // that near the card's side", and the number is "Under 1", so only under the edge itself). The shares
+      // above stand at a slide's start, middle and end alone. Here the edge's middle line stands more than half
+      // its own breadth with the surround outside the side: between the side and the edge's near rim no core.
+      // Written Dec 13, 2026 (the sweep of sweep.ts, group 6: the copy n 479, sweepFront's `band` reckoned with
+      // twice the pale line's breadth in the place of its half, laid the strip whole there and no test saw it).
+      it(`${name}, "${word}": while the edge stands outside the entering side, no core lies between the side and the edge's near rim`, () => {
+        const from = c.dir - turn * c.half;
+        const at = frame(c, from, from - turn * (Math.PI / 2));
+        let asked = 0;
+        // The test's own: how many of its half breadths the edge's middle line stands outside the side.
+        for (const k of [1.1, 1.25, 1.5, 2]) {
+          const lam = k * bandHalf;
+          if (!(lam < under)) continue;
+          const t = slideOf(c) * (1 - lam / under);
+          const core = filled(c, t, word).filter(isCore);
+          // Midway between the side and the edge's near rim, at three places along the side.
+          const off = (lam - bandHalf) / 2;
+          for (const s of [0.1, 0.5, 0.9]) {
+            asked += 1;
+            expect(on(core, ...at(c.hole + s * (c.r - c.hole), off)), `the edge ${k} half breadths outside the side, at ${s} of the side`).toBe(0);
+          }
+        }
+        expect(asked).toBeGreaterThan(0);
+      });
+
       it(`${name}, "${word}": at the tell's end the whole painted fan is filled: both grown sides, both round corners, the round apex or the two corners on the hole`, () => {
         const core = filled(c, 1, word).filter(isCore);
         for (const side of [-1, 1] as const) {
