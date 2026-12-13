@@ -74,7 +74,7 @@ import type { SaveStands } from '../ui/binders/g2/save-forms';
 import type { RoadScreen, Where } from './roads';
 import type { ReviewDoor } from './review-door';
 import { momentData, partsData, restData, stageData } from './hand-moment/data';
-import { asked as handAsked, shown as handShownOf, start as handStart } from './hand-moment/index';
+import { asked as handAsked, atRest as handAtRest, shown as handShownOf, start as handStart } from './hand-moment/index';
 import type { Player as HandPlayer } from './hand-moment/index';
 import { partsOf } from './hand-moment/parts';
 import { oneOpenAt } from './hand-open';
@@ -164,7 +164,18 @@ export interface CoreOptions {
    * PICK (rule 9: "In capture mode a still is taken at a moment's end, so no stored still depends on a time";
    * no line says which makers of a core count it): the page that runs by its own loop gives the word
    * (src/app/game.ts); absent, none is counted: a hand stands at rest and a call of `step` is a step of the
-   * rules, as before the moment (a still's page, a tool, a test that counts the rules' steps).
+   * rules, as before the moment (a tool, a test that counts the rules' steps).
+   * THE THREE WORDS (row O3401; the lead's kp97 (1) of Dec 12, 2026, 7:48 PM MT: "a driven hand shows the top
+   * strip as a live hand at rest does"):
+   *  - `true`: the moment is counted and `RunFacts.handMoment` says its frame (the page that runs by its loop);
+   *  - `false`: none is counted, a call of `step` is a step of the rules and the app's gate is never shut, AND
+   *    the open hand is SAID AT REST: `RunFacts.handMoment` is the frame of the hand's rest while a hand is
+   *    open and null while none is (the driven page: a still's, a film's, the page a tool walks), so that the
+   *    hand's binder lays it as the live page's hand at rest (rule 7: no centre of the top strip);
+   *  - absent: none is counted and nothing is said (`RunFacts.handMoment` absent), as before the row.
+   * PICK (the ruling names the driven hand and no other maker of a core): `false` alone says the rest, since
+   * it is the word the driven page gives today; a core made without the word is left as it was. To undo:
+   * `rests` below, and its one use in `handShows`.
    */
   handMoment?: boolean;
   /**
@@ -758,6 +769,9 @@ export function createCore(options: CoreOptions): Core {
   // THE LEVEL UP MOMENT (kit/addenda/037, rule 9; src/app/hand-moment): what the app holds through a hand, where
   // this core counts the moment. A card is the rules' own, kept by reference and never read by the player.
   const moments = options.handMoment === true;
+  // THE DRIVEN PAGE'S HAND (row O3401; `CoreOptions.handMoment`, the word `false`): no moment is counted, and the
+  // open hand is said at its rest.
+  const rests = options.handMoment === false;
   let handPlayer: HandPlayer<HandCard> = handStart();
   // A RESULTS SCREEN RISES (kit/addenda/043; `CoreOptions.resultsRise`): the page steps since the first on which
   // Defeat or Victory stood; null while none stands or this core counts none.
@@ -3276,14 +3290,16 @@ export function createCore(options: CoreOptions): Core {
    * The frame of the moment after a page step (`RunFacts.handMoment`, src/ui/hand-moment.ts): the part that
    * stands, and every part's share by the one schedule (src/app/hand-moment/parts.ts, stage.ts). The app reads
    * no setting of the moment here and works out no share. Null where no hand is open; untouched (absent) on a
-   * core that counts no moment.
+   * core that counts no moment and was told nothing. On the core told `false` (the driven page's, row O3401)
+   * it is the frame of the open hand AT REST, made anew at each call from the hand that stands (the player of
+   * a ride restored into a hand, rule 9: src/app/hand-moment/index.ts `atRest`); nothing is counted or kept.
    */
   function handShows(state: State): void {
-    if (!moments) return;
+    if (!moments && !rests) return;
     const calm = optionsNow().reduceMotion;
     const lengths = handData(state);
     const seen = seenOf(state, sameCard, ui.controllerLost);
-    const moment = handShownOf(handPlayer, seen, calm, lengths.moment);
+    const moment = handShownOf(rests ? handAtRest(seen) : handPlayer, seen, calm, lengths.moment);
     if (moment === null) { ui.handMoment = null; delete ui.handLessonBefore; return; }
     const moved = moment.name === 'swap' || moment.name === 'choice' ? moment : null;
     // THE LESSON OF THE HAND THE CARDS BEFORE COME FROM (RunFacts.handLessonBefore; row O2751): through a choice
