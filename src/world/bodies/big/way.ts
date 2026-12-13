@@ -34,6 +34,16 @@ export function wayOf(item: WorldItem): number | undefined {
 }
 
 /**
+ * The aim of the item's act, in radians as its way is (the item's `angle`, src/contracts/world.ts: "the aim of
+ * the body's act ... not mirrored by `facing`. It stands in every state of an act"; "0 where the body has no act
+ * or its way has no length": an aim straight to the right and no aim read the same, and both keep a strike's
+ * share whole, `strikeShareOf`). Undefined where the item says no number.
+ */
+export function aimOf(item: WorldItem): number | undefined {
+  return typeof item.angle === 'number' && Number.isFinite(item.angle) ? item.angle : undefined;
+}
+
+/**
  * The share of its walk's lean a body shows going the way `way`: the share of the way that goes down the
  * screen (the sine: 1 straight down, 0 level, -1 straight up); 0 where it goes no way. A pose's tilt above 0
  * turns the head of the picture down the screen on either side (the painters lay `tilt * facing`).

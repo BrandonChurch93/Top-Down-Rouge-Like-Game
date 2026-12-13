@@ -7,7 +7,7 @@ import { ticksOf } from '../../../sim/contract/ticks';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
 import type { BigAttack, BigClips } from './big';
-import { even } from './big';
+import { even, travelling } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
@@ -88,7 +88,8 @@ export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
     deathKeys: n('death'),
     openFall: OPEN_FALL.get(part),
     openInto: INTO_OPENING.get(part),
-    attacks: [cardAttack(RAM, 'ram', g.ram, n, times), breaker],
+    // the Ram moves the body along its aim: its recovery begins where the strike ended (BigAttack.travels)
+    attacks: [travelling(cardAttack(RAM, 'ram', g.ram, n, times)), breaker],
     own: {
       [SLAM]: { prefix: 'breaker-strike', clip: held(ticksOf(g.wallbreaker.ringS)), keys: [n('breaker-strike') - 1] },
     },

@@ -16,7 +16,7 @@ import type { Clip } from '../clip';
 import { easeInOut, easeOut, keyAt, tellLoad } from '../clip';
 import type { CodeMotion } from '../plan';
 import type { BigTimes } from './plan';
-import { leanAt, strikeShareOf, wayOf } from './way';
+import { aimOf, leanAt, strikeShareOf, wayOf } from './way';
 
 /** The three clips of one attack of a fight, with its times in ticks as the rules count them. */
 export interface BigAttack {
@@ -39,6 +39,19 @@ export interface BigAttack {
    */
   readonly strikeFrames?: readonly (readonly string[])[] | undefined;
   readonly recovery: Clip;
+  /**
+   * The strike MOVES the body along its aim (a lunge of a Pounce Chain, a Cut-in, a Ram): the body's own word
+   * (`travelling`, below). The recovery of such an attack begins from the tilt its strike ended with: the share
+   * of its aim that does not go up the screen (./way.ts, strikeShareOf, of `BigMoment.aim`), so that after a
+   * leap up the screen the head is not thrown down it as the body lands (row O3442). Absent: the strike stands,
+   * and its recovery begins from the whole limit, as every recovery did.
+   */
+  readonly travels?: boolean | undefined;
+}
+
+/** The attack `a`, said to travel (BigAttack.travels). */
+export function travelling(a: BigAttack): BigAttack {
+  return { ...a, travels: true };
 }
 
 /**
@@ -225,6 +238,13 @@ export interface BigMoment {
    * that does not go up (./way.ts, strikeShareOf); nothing else reads it.
    */
   readonly way?: number | undefined;
+  /**
+   * The aim of the body's act (the item's `angle`: ./way.ts, aimOf), in radians as `way` is. It stands where
+   * the body stands too: in a recovery, where the item says no way, it is the aim the strike went by
+   * (src/contracts/world.ts, `angle`). Read in the recovery of an attack that travels and nowhere else
+   * (BigAttack.travels). Absent: the caller says none.
+   */
+  readonly aim?: number | undefined;
   readonly deadAt?: number | undefined;
   /** The body is open (the scene's flag `open`). */
   readonly open: boolean;
@@ -271,7 +291,7 @@ export function bigMomentOf(item: WorldItem, openFlag: number, heldFlag = 0): Bi
     first: more.first === true,
     stateSince: typeof more.stateSince === 'number' ? more.stateSince : undefined,
     run: typeof more.run === 'number' ? more.run : undefined,
-    since: item.since, hitAt: item.hitAt, speed: item.speed, way: wayOf(item), deadAt: item.deadAt,
+    since: item.since, hitAt: item.hitAt, speed: item.speed, way: wayOf(item), aim: aimOf(item), deadAt: item.deadAt,
     open: (item.flags & openFlag) !== 0,
     picture: item.picture,
     // a caller that names no bit of a hold asks none (the Captain of ../battlement.ts): its body plays as before
@@ -383,9 +403,10 @@ function intoOpening(clips: BigClips): { readonly a: BigAttack; readonly kept: n
 
 /**
  * `way`, in a strike alone: the way the body goes (BigMoment.way). `kept`, in a recovery alone: the first keys of
- * it that show, spread evenly over its ticks (BigClips.openInto).
+ * it that show, spread evenly over its ticks (BigClips.openInto). `aim`, in a recovery alone: the aim of the act
+ * (BigMoment.aim), read where the attack travels (BigAttack.travels).
  */
-function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'recovery', left: number, extra: number, run: number | undefined, way: number | undefined, kept?: number): BigPose {
+function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'recovery', left: number, extra: number, run: number | undefined, way: number | undefined, kept?: number, aim?: number): BigPose {
   const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad, hold = clips.times.hold;
   if (state === 'tell') {
     // the first loop's extra tell is spent in the last key: the keys run on the card's own tell (LR79)
@@ -413,8 +434,11 @@ function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'r
   }
   const c = a.recovery, t = clamp(c.ticks - left, 0, c.ticks), share = t / c.ticks;
   const key = kept === undefined ? keyAt(c, t) : Math.min(Math.floor(share * kept), kept - 1);
-  // forward and down, easing to upright: never back past upright, never toward the tell (ENEMIES-animation.md l.64)
-  return { frame: `${a.prefix}-recovery-${key + 1}`, clip: `${a.prefix}-recovery`, key, t, squash: -sq * HUNCH_SHARE * Math.sin(Math.PI * share), tilt: tilt * (1 - easeInOut(share)), alpha: 1 };
+  // forward and down, easing to upright: never back past upright, never toward the tell (ENEMIES-animation.md l.64).
+  // Where the strike travelled it begins from the tilt that strike ended with (BigAttack.travels, row O3442): a
+  // working pick until measured at play. To undo: `from` is 1.
+  const from = a.travels === true ? strikeShareOf(aim) : 1;
+  return { frame: `${a.prefix}-recovery-${key + 1}`, clip: `${a.prefix}-recovery`, key, t, squash: -sq * HUNCH_SHARE * Math.sin(Math.PI * share), tilt: tilt * from * (1 - easeInOut(share)), alpha: 1 };
 }
 
 /** How far back a hit still throws the body at `now`: 1 on the hit's tick, 0 from the flinch's end. */
@@ -496,7 +520,7 @@ function posed(clips: BigClips, at: BigMoment, now: number, still: boolean): Big
   const clock = (ticks: number): number => (still ? 0 : phased(now, at.id, ticks));
   if ((state === 'tell' || state === 'strike' || state === 'recovery') && left !== undefined) {
     const a = attackOf(clips, at.card), into = state === 'recovery' ? intoOpening(clips) : undefined;
-    if (a) return recoiled(clips, attackPose(clips, a, state, left, state === 'tell' ? extraTellOf(clips, a, at) : 0, at.run, at.way, into && into.a === a ? into.kept : undefined), at, now);
+    if (a) return recoiled(clips, attackPose(clips, a, state, left, state === 'tell' ? extraTellOf(clips, a, at) : 0, at.run, at.way, into && into.a === a ? into.kept : undefined, at.aim), at, now);
   }
   const own = at.state !== undefined ? clips.own?.[at.state] : undefined;
   if (own && left !== undefined) {

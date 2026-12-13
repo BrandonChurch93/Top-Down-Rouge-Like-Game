@@ -11,7 +11,7 @@ import { ticksOf } from '../../../sim/contract/ticks';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
 import type { BigAttack, BigClips, BigOwnClip, BigPace } from './big';
-import { even } from './big';
+import { even, travelling } from './big';
 import type { CardTimes } from './cards';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
@@ -175,10 +175,11 @@ export function flankerGiantBody(part: PartName = GIANT_HOUND_PART): BigBody {
     openInto: INTO_OPENING.get(part),
     openEase: OPEN_EASE.has(part) ? true : undefined,
     attacks: [
-      cardAttack(CUT_IN, 'cutin', g.cutin, n, times),
-      keys.clips[`${POUNCE}-strike`] === undefined
+      // both strikes move the body along its aim: their recoveries begin where the strike ended (BigAttack.travels)
+      travelling(cardAttack(CUT_IN, 'cutin', g.cutin, n, times)),
+      travelling(keys.clips[`${POUNCE}-strike`] === undefined
         ? lentPounce(g.pounce, n, times)
-        : pounceOf(cardAttack(POUNCE, 'pounce', g.pounce, n, times), n('pounce-strike'), keys.clips[POUNCE_TRAVEL] ?? 0, Math.max(1, ticksOf(g.pounce.strikeS ?? 0))),
+        : pounceOf(cardAttack(POUNCE, 'pounce', g.pounce, n, times), n('pounce-strike'), keys.clips[POUNCE_TRAVEL] ?? 0, Math.max(1, ticksOf(g.pounce.strikeS ?? 0)))),
     ],
     own: { [CROUCH]: crouchOf(keys.clips, n('cutin-strike'), ticksOf(g.pounce.crouchS)) },
     times,
