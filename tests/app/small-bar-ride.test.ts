@@ -72,6 +72,7 @@ import { drop, hold } from '../../src/world/sheets/pack';
 import type { PackJson } from '../../src/world/sheets/pack';
 import { READS_FILES_MS, ridePatience } from '../ui/fit/patience';
 import { layoutFile, windowOf } from './helpers';
+import { judgeStep, meets } from './marker-step';
 
 const PER_CENT = 100;
 /** The screen of the boss's bar, by the page's own word (src/app/game.ts, `barShown`; src/ui/hud-top.ts). */
@@ -100,7 +101,6 @@ const rectOf = (el: LayoutElement, lay: WindowLayout): Rect => {
   const [x, y, width, height] = el.box as [number, number, number, number];
   return pinnedRect(lay, { x, y, width, height }, el.pin as Pin);
 };
-const meets = (a: Rect, b: Rect): boolean => Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x) > 0 && Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y) > 0;
 const inWindow = (r: Rect, lay: WindowLayout): boolean => r.x >= 0 && r.y >= 0 && r.x + r.width <= lay.widthPx && r.y + r.height <= lay.heightPx;
 /** The scene's doors, where the model has them (read through a cast: this test stands on a head before the doors and on one after). */
 type Doors = { listedBars?(): readonly ListedBar[]; pictureCamera?(): Shown | null };
@@ -187,35 +187,27 @@ function played(window: string, ride: Stored): Told {
       const now = rectOf(cleared[i]!, lay);
       const kind = marker.name.slice(0, marker.name.lastIndexOf(','));
       told.laidByKind[kind] = (told.laidByKind[kind] ?? 0) + 1;
-      const over = own.filter((b) => meets(was, b.rect));
       if (others.some((b) => meets(was, b))) told.overOther++;
       if (others.some((b) => meets(now, b))) told.overOtherCleared++;
       if (own.some((b) => meets(now, b.rect))) told.stillMet++;
       if (!inWindow(now, lay)) { if (inWindow(was, lay)) told.out++; else told.outBefore++; }
       if (tops.some((t) => meets(now, t)) && !tops.some((t) => meets(was, t))) told.onTop++;
-      if (over.length === 0) {
-        if (now.x === was.x && now.y === was.y) return;
-        // The marker's way: from where it first lay to where the bare one ends (it goes up and down alone).
-        const first = rectOf(more[i]!, lay);
-        const way: Rect = { x: Math.min(first.x, was.x), y: Math.min(first.y, was.y), width: Math.max(first.x + first.width, was.x + was.width) - Math.min(first.x, was.x), height: Math.max(first.y + first.height, was.y + was.height) - Math.min(first.y, was.y) };
-        if (!own.some((b) => meets(way, b.rect))) { told.movedForNothing++; return; }
-        told.metOnWay++;
-        if (now.x !== was.x) told.wrongWay++;
-        told.mostPx = Math.max(told.mostPx, Math.abs(was.y - now.y));
-        return;
-      }
+      // THE STEP JUDGED (tests/app/marker-step.ts, asked with made boxes in tests/app/marker-step.test.ts): from
+      // where the mark first lay, where the bare marker ends and where the cleared one ends.
+      const judged = judgeStep(rectOf(more[i]!, lay), was, now, own);
+      told.wrongWay += judged.wrongWay;
+      told.mostPx = Math.max(told.mostPx, judged.px);
+      if (judged.movedForNothing) told.movedForNothing++;
+      if (judged.met === 'way') told.metOnWay++;
+      if (judged.met !== 'end') return;
       told.met++;
       told.metByKind[kind] = (told.metByKind[kind] ?? 0) + 1;
       const side = marker.name.slice(marker.name.lastIndexOf(' ') + 1);
       told.metBySide[side] = (told.metBySide[side] ?? 0) + 1;
-      for (const b of over) { const body = state.enemies.find((e) => e.id === b.id)?.body ?? 'no body'; told.metByBody[body] = (told.metByBody[body] ?? 0) + 1; }
-      // Over a bar of the lower half the marker goes up; under a bar of the upper half, down; never sideways.
-      const feet = over.filter((b) => b.foot).length;
-      if (feet === over.length) { told.metFoot++; if (!(now.y < was.y)) told.wrongWay++; }
-      else if (feet === 0) { told.metTop++; if (!(now.y > was.y)) told.wrongWay++; }
+      for (const b of judged.over) { const body = state.enemies.find((e) => e.id === b.id)?.body ?? 'no body'; told.metByBody[body] = (told.metByBody[body] ?? 0) + 1; }
+      if (judged.half === 'foot') told.metFoot++;
+      else if (judged.half === 'top') told.metTop++;
       else told.metBoth++;
-      if (now.x !== was.x) told.wrongWay++;
-      told.mostPx = Math.max(told.mostPx, Math.abs(was.y - now.y));
     });
   }
   told.ended = core.screen().id;
