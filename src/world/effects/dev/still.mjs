@@ -2354,8 +2354,8 @@ try {
       const shakeSaid = shakePct !== null ? await w.page.evaluate(([p]) => window.effectsDev.sceneShake(p), [shakePct]) : null;
       const unlit = typeof a.unlit === 'string' ? a.unlit.split(',').filter(Boolean) : [];
       const unlitLooks = unlit.length ? await w.page.evaluate(([l]) => window.effectsDev.unlightShapes(l), [unlit]) : [];
-      // --calm spark:reduced,spark:off,number:mute,enemy:noflash: every thing of those KINDS painted by its own painter handed the word `reduced` or `off`, by nothing, or (a
-      // body) as if not just hit (dev.ts, calmKinds), all else as it is: the run beside the run without tells whose paint a count was, another owner's too.
+      // --calm spark:reduced,spark:off,number:mute,enemy:noflash,enemy:white@<share>: every thing of those KINDS painted by its own painter handed the word `reduced` or `off`, by nothing, or (a
+      // body) as if not just hit, or (a body) with the white of its hit at a share of itself (dev.ts, calmKinds; dev/white.ts), all else as it is: the run beside the run without tells whose paint a count was, another owner's too.
       const calm = typeof a.calm === 'string' ? a.calm.split(',').filter(Boolean) : [];
       const calmed = calm.length ? await w.page.evaluate(([l]) => window.effectsDev.calmKinds(l), [calm]) : [];
       // --guidemute censer,greatsword: the weapons' shapes of those looks painted by nothing, paint and light (dev.ts, muteShapes): what a look carries of a count

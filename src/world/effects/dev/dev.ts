@@ -57,6 +57,7 @@ import { busiestOf } from './busiest';
 import { crowdAbout } from './crowd';
 import type { CrowdNow } from './crowd';
 import { toTheStep } from './steps';
+import { whiteAt, whiteShareOf } from './white';
 import type { StepEvents } from './busiest';
 import type { DriftCurl, DriftOffer } from './drift';
 import riderRigOfWing from '../../rider/rig.json';
@@ -1410,7 +1411,10 @@ function dimmedNew(sink: WorldSink): { sink: WorldSink; flush: () => void } {
  * `reduced` (how `reduced`: what that painter itself does with the word, all else at the player's own), or `off` (how `off`: the same of that word; the
  * search between reduced and off, the lead's (4) of Dec 11, 2026, 1:12 PM MT), or by nothing (how `mute`), or, a body, as if no
  * hit had just landed on it (how `noflash`: the bits FLAG.flash and FLAG.hitTint taken off a copy of its item). The run with a kind calmed set beside the run
- * without tells whose paint a count was. The state, the scene's list and the player's setting are not touched; no painter's file is.
+ * without tells whose paint a count was.
+ * A body may also be painted with the white of its hit at a share of itself (how `white@<share>`, ./white.ts: the search of the lead's fx187 of Dec 13,
+ * 2026; a body of a capped form, and every body under reduced and off, as it is).
+ * The state, the scene's list and the player's setting are not touched; no painter's file is.
  */
 const kindsCalm = new Map<string, string>();
 const CALM_HOWS: readonly string[] = ['reduced', 'off', 'mute', 'noflash'];
@@ -1425,7 +1429,9 @@ function calmListed(): number {
     if (!how) continue;
     const game = lookFor(it.kind, it.look, it.form);
     if (!game || calmPainters.has(game)) continue;
+    const white = whiteShareOf(how);
     const calm: WorldPainter = how === 'mute' ? () => undefined
+      : white !== null ? sayingAs(game, whiteAt(game, white))
       : how === 'noflash' ? sayingAs(game, (item, sink) => game({ ...item, flags: item.flags & ~(FLAG.flash | FLAG.hitTint) }, sink))
         : how === 'off' ? sayingAs(game, (item, sink) => game(item, saidOff(sink)))
           : sayingAs(game, (item, sink) => game(item, unlit(sink)));
@@ -3657,11 +3663,11 @@ const effectsDev = {
     dimWay.share = share; dimWay.raise = raise;
     installEffects(); reRing(); return { looks: [...shapesDim], share, raise };
   },
-  /** The kinds to calm and how, as `kind:how` (calmListed above; how: reduced, off, mute, noflash). Said once, before the stretch is drawn: a run is of one saying. */
+  /** The kinds to calm and how, as `kind:how` (calmListed above; how: reduced, off, mute, noflash, white@<share>). Said once, before the stretch is drawn: a run is of one saying. */
   calmKinds(list: string[]): string[] {
     for (const word of list) {
       const [kind, how] = word.split(':');
-      if (!kind || !how || !CALM_HOWS.includes(how)) throw new Error(`effects dev: calmKinds wants kind:how, how one of ${CALM_HOWS.join(', ')}; got ${word}`);
+      if (!kind || !how || (!CALM_HOWS.includes(how) && whiteShareOf(how) === null)) throw new Error(`effects dev: calmKinds wants kind:how, how one of ${CALM_HOWS.join(', ')} or white@<share>; got ${word}`);
       kindsCalm.set(kind, how);
     }
     return [...kindsCalm].map(([k, h]) => `${k}:${h}`);
