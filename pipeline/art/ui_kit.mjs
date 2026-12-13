@@ -3,6 +3,8 @@
 //
 //   node pipeline/art/ui_kit.mjs             the parts the kit's screens name, out of assets-src/ui-kit/
 //                                            into public/assets/ui/ with one index, kit/register.json
+//                                            (only the files that differ are written and only the files no
+//                                            longer made are removed: KIT 191, `write`)
 //   node pipeline/art/ui_kit.mjs --check     writes nothing; exit 0 only when what lies in public/assets/ui/
 //                                            is whole and was made from the sources as they are now
 //   node pipeline/art/ui_kit.mjs --list      the parts, the parts made by code and the parts the kit lacks
@@ -43,7 +45,7 @@
 // It reads no clock and no random number: the same sources give the same bytes.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -2806,12 +2808,41 @@ export function check(root = ROOT, out = join(root, OUT), made = build(root)) {
   return { ...made, faults };
 }
 
-/** Write public/assets/ui/ whole: what was there and is no longer made goes. */
+/**
+ * Write public/assets/ui/: ONLY THE FILES THAT DIFFER, and what is no longer made goes (KIT 191, the keeper's row
+ * O3514; the lead's kt114 of Dec 12, 2026: "The make writes only the files that differ and removes only the files
+ * it no longer makes"). Before KIT 191 the folder was removed whole and every file written anew, 281 files for a
+ * change of two: a removal nobody asked for on a seat whose tree leaves pictures out, and every file's time moved
+ * though its bytes did not.
+ *
+ * THE RULE: a file under `out` that this build does not make is removed, and with it each folder that removal
+ * left empty (never `out` itself; an empty folder nobody made is not the make's and stays); then a file is
+ * written only where none lies or its bytes are other than the build's. A file left alone keeps its bytes, its
+ * time and its place on the disk; a second make right after the first writes nothing. What was done is said:
+ * `wrote` and `removed`, the paths from `out`, each sorted. A build at fault writes nothing and removes nothing,
+ * as before. Held by tests/world/kit/ui_kit.make_differs.test.ts.
+ */
 export function write(root = ROOT, out = join(root, OUT), made = build(root)) {
-  if (made.faults.length) return made;
-  rmSync(out, { recursive: true, force: true });
-  for (const [path, bytes] of made.files) { mkdirSync(dirname(join(out, path)), { recursive: true }); writeFileSync(join(out, path), bytes); }
-  return made;
+  if (made.faults.length) return { ...made, wrote: [], removed: [] };
+  const removed = walk(out).filter((path) => !made.files.has(path)).sort();
+  for (const path of removed) {
+    rmSync(join(out, path));
+    const under = path.split('/');
+    for (let n = under.length - 1; n > 0; n--) {
+      const dir = join(out, ...under.slice(0, n));
+      if (readdirSync(dir).length) break;
+      rmdirSync(dir);
+    }
+  }
+  const wrote = [];
+  for (const [path, bytes] of made.files) {
+    const at = join(out, path);
+    if (existsSync(at) && statSync(at).isFile() && Buffer.from(bytes).equals(readFileSync(at))) continue;
+    mkdirSync(dirname(at), { recursive: true });
+    writeFileSync(at, bytes);
+    wrote.push(path);
+  }
+  return { ...made, wrote: wrote.sort(), removed };
 }
 
 /** The list a reader wants: what is laid, what is by code, what the kit lacks. */
