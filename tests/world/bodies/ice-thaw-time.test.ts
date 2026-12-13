@@ -63,6 +63,8 @@ describe('the frame\'s time on the tick of the thaw, a whole pack at each window
       expect(s.free!.heldInView, w).toBeLessThan(s.held!.heldInView);
       expect(s.thawFirst!.tick, w).toBe(s.held!.tick + 1);
       expect(s.thawFirstReduced!.tick, w).toBe(s.held!.tick + 1);
+      // Nothing is still held on the thaw's own tick, with Flashing on and reduced alike.
+      for (const name of ['thawFirst', 'thawFirstReduced'] as const) expect(s[name]!.heldInView, w + ', ' + name).toBe(0);
       expect(s.thawMiddle!.tick - s.thawFirst!.tick, w).toBe(Math.floor(m.cases[w]!.thawTicks / 2));
       expect(s.thawAfter!.tick - s.thawFirst!.tick, w).toBe(m.cases[w]!.thawTicks);
     }
@@ -77,10 +79,14 @@ describe('the frame\'s time on the tick of the thaw, a whole pack at each window
         const s = c.states[name]!;
         expect(s.thawedItems, `${w}, ${name}`).toBeGreaterThan(0);
         expect(s.thawedItems!).toBeLessThanOrEqual(c.states.held!.heldAll!);
+        // "of each of them" (the head): no fewer thaws are handed than bodies were held in view.
+        expect(s.thawedItems!, w + ', ' + name).toBeGreaterThanOrEqual(c.states.held!.heldInView);
         expect(s.thawPictures!, `${w}, ${name}`).toBeGreaterThan(0);
         expect(s.thawShapes, `${w}, ${name}`).toBe(0);
       }
       expect(c.states.thawFirst!.thawPictures!, w).toBeLessThanOrEqual(c.states.thawFirst!.thawedItems! * THAW.pictures);
+      // The same cap of pictures a body under reduced Flashing.
+      expect(c.states.thawFirstReduced!.thawPictures!, w).toBeLessThanOrEqual(c.states.thawFirstReduced!.thawedItems! * THAW.pictures);
     }
   });
 
@@ -98,6 +104,9 @@ describe('the frame\'s time on the tick of the thaw, a whole pack at each window
       expect(c.thawOverHeld.median, w).toBe(round(s.thawFirst!.median / s.held!.median));
       expect(c.thawOverHeld.ninetyFifth).toBe(round(s.thawFirst!.ninetyFifth / s.held!.ninetyFifth));
       expect(c.thawOverFree.median).toBe(round(s.thawFirst!.median / s.free!.median));
+      // The two 95th quotients the record holds beside them.
+      expect(c.thawOverSameTick.ninetyFifth, w).toBe(round(s.thawFirst!.ninetyFifth / s.freeFirst!.ninetyFifth));
+      expect(c.thawOverFree.ninetyFifth, w).toBe(round(s.thawFirst!.ninetyFifth / s.free!.ninetyFifth));
     }
   });
 });
