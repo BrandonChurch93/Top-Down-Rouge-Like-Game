@@ -25,10 +25,20 @@ const GUARD = 'tests/tools/modules-watch.setup.ts';
  */
 const CASE_LIMIT_MS = 60_000;
 
+/**
+ * The cases' run keeps NO module cache on disk. The runner's own default is to write every module it has turned
+ * into node_modules/.vitest-cache; tests/tools/modules-watch.test.ts starts this run without the words of the
+ * run it stands in, so `--fsModuleCache=false` on that one's command never reached it, and a ride that was asked
+ * to leave the seat's cache alone wrote it all the same (FOUND Dec 12, 2026, 2:26 PM MT, by floor reader 10:
+ * 287 files, 15,816,938 bytes, on a seat where the cache was otherwise still). Said here, in the settings, and
+ * not on the command, so that the type of the settings holds the word.
+ */
+const CASES_KEEP_A_MODULE_CACHE = false;
+
 export default {
   root: ROOT,
   // The cases load nothing of the page's carried files: the runner does not list that folder for them.
   publicDir: false,
   resolve: { preserveSymlinks: true },
-  test: { include: ['tests/tools/modules-watch/*.case.ts'], environment: 'node', setupFiles: [NOT_JUDGED_SETUP_FILE, GUARD], testTimeout: CASE_LIMIT_MS, hookTimeout: CASE_LIMIT_MS },
+  test: { include: ['tests/tools/modules-watch/*.case.ts'], environment: 'node', setupFiles: [NOT_JUDGED_SETUP_FILE, GUARD], testTimeout: CASE_LIMIT_MS, hookTimeout: CASE_LIMIT_MS, fsModuleCache: CASES_KEEP_A_MODULE_CACHE },
 } satisfies UserConfig & { test?: InlineConfig };
