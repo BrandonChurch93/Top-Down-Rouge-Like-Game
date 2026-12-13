@@ -15,6 +15,12 @@
 //   number  the data gives that row the entry key the map names (PICK E3);
 //   line    the pairing has, under that row, a line fired by a beat of that body (PICK E4);
 //   sender  the rules name that row's id (PICK E5).
+// A pair at the FIRST key holds another way too (PICK E8): its row has a line fired by the birth of that
+// body. THE BOSS BUILDER'S MEASURE (his mail of Dec 12, 2026, 9:54 PM MT, on the real loop, the sound's own
+// counter): the Avalanche Ettin's sound at key 1 is asked "at tick 0 from the ring's lock in 10 of 10 rides
+// (5 fights x 2 seeds) and on no other tick of the entry", the Giant Brazen Eye-Wheel's "at tick 0 in 2 of
+// 2"; "a fight's body is born on the tick the ring locks = the first tick of entry key 1". Such a pair is
+// asked no number, no line of a beat and no sender: a sender would ask the sound twice on one tick.
 // tests/sound/entry-keys.json names every pair that does not hold, with the reads it lacks. Each pair is a
 // test of its own: what it lacks is what the list says of it, and a pair the list does not name lacks
 // nothing. So a cure strikes its read, or the whole name, in the rev that brings it; a pair that stops
@@ -38,6 +44,9 @@
 //       proof.
 //   PICK E6 (the list): the name of a pair is "<card> (<land>): <sound> at entry key <n>", the map's words.
 //   PICK E7: a marked body the map gives "an entry row of its own" and no key is no pair.
+//   PICK E8 (the birth): the first key is the least key the row's pairs name; a pair at it holds when its
+//       row has a line of the trigger of a body's birth keyed by the body's id. Measured by the boss builder
+//       for two bodies, read here for the others; a pair at a later key is not helped by such a line.
 //
 // No number of the game is typed here: each is asked of the data or the map by its name.
 import { readFileSync, readdirSync } from 'node:fs';
@@ -62,6 +71,8 @@ const MARK = '[its own]';
 const MEMBER = 'member';
 /** The trigger of a boss's beat (src/sound/triggers.ts), and the data's name of a cue's entry key. */
 const BEAT: TriggerName = 'bossBeat';
+/** The trigger of a body's birth (src/sound/triggers.ts). */
+const BORN: TriggerName = 'enemySpawned.body';
 const ENTRY_KEY = 'entryKey';
 /** The four reads, in the order they are made. */
 const READS = ['row', 'number', 'line', 'sender'] as const;
@@ -107,6 +118,9 @@ const PAIRS: Pair[] = (() => {
   });
 })();
 
+/** The first key: the least the row's pairs name (PICK E8). */
+const FIRST_KEY: number = Math.min(...PAIRS.map((p) => p.key));
+
 /** The pairs the list names as not holding, each with the reads it lacks (PICK E6). */
 const LIST = JSON.parse(readFileSync(LIST_FILE, 'utf8')) as Record<string, Read[]>;
 
@@ -140,24 +154,30 @@ function landOf(code: string): number {
   return land.number;
 }
 
-/** The reads a pair lacks, in the order of the reads; a pair with no row can be asked nothing more. */
+/**
+ * The reads a pair lacks, in the order of the reads; a pair with no row can be asked nothing more, and a pair
+ * at the first key whose row is fired by the body's birth lacks nothing (PICK E8).
+ */
 function lacks(p: Pair): Read[] {
   const [cue, ...more] = rowsOf(p);
   if (cue === undefined || more.length > 0) return ['row'];
   const numbers = (views.cueNumbers.cues as Record<string, { numbers: Record<string, number | undefined> } | undefined>)[cue]?.numbers;
   const body = bodyIdOf(data, landOf(p.land), p.card);
+  const lines = pairing[cue] ?? [];
+  if (p.key === FIRST_KEY && lines.some((line) => line.trigger === BORN && line.key === body)) return [];
   const holds: Record<Read, boolean> = {
     row: true,
     number: numbers?.[ENTRY_KEY] === p.key,
-    line: (pairing[cue] ?? []).some((line) => line.trigger === BEAT && line.key === `${body}${KEY_JOIN}${cue}`),
+    line: lines.some((line) => line.trigger === BEAT && line.key === `${body}${KEY_JOIN}${cue}`),
     sender: new RegExp(`\\b${cue}\\b`).test(RULES),
   };
   return READS.filter((read) => !holds[read]);
 }
 
 describe('the map\'s row of the shared entry sound: a body that names a sound at an entry key', () => {
-  it('not idle: the row names pairs, each once; some hold all four reads; the rules were read', () => {
+  it('not idle: the row names pairs, each once; some hold all four reads; some are at a later key than the first; the rules were read', () => {
     expect(PAIRS.length).toBeGreaterThan(0);
+    expect(PAIRS.filter((p) => p.key > FIRST_KEY).length).toBeGreaterThan(0);
     expect(new Set(PAIRS.map((p) => p.name)).size).toBe(PAIRS.length);
     expect(PAIRS.filter((p) => lacks(p).length === 0).length).toBeGreaterThan(0);
     expect(RULES.length).toBeGreaterThan(0);
