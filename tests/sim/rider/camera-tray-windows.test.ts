@@ -10,7 +10,10 @@
 //  (3) the window stands higher than the same window with no tray by the tray's hang, and no other way;
 //  (4) the manager's count (BUILD-53 point 3): on no tick of a ride at a top wall is any part of the painted
 //      knight above the tray's foot, the foot being the window's own by its layout (as in (6));
-//  (5) a window that says no tray holds at the strip's foot as before;
+//  (5) a window that says no tray holds at the strip's foot as before, at every row of the data's list
+//      field_zoom_start_choices, the ride giving the row (rows O3205 and O3206 of the keeper's list): the
+//      hold is a limit, so at rest the wall's inner face stands the overscan under the strip's foot where the
+//      hold bites, and nearer where his rest place keeps it nearer (./camera-hold-bed);
 //  (6) the guard of the corner (the lead's order of Dec 5, 2026, 1:15 AM MT, R135's reading; his "clause 5", the
 //      fifth of the knight's own: "in both upper corners of a walled map no part of the painted knight is
 //      above the tray's foot on any tick, fallen under the prompt and risen", every showcase window): clause
@@ -21,7 +24,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { planTable, settingNumber } from '../../../src/data/index';
-import { STEER_GRID, hudFoot, levelId, makeFixture, ticksOf } from '../../../src/sim/contract/index';
+import { STEER_GRID, fieldZoomChoices, hudFoot, levelId, makeFixture, ticksOf } from '../../../src/sim/contract/index';
 import type { Fixture, RunStart, ViewSize } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
 import { BRIDGE, WALLED_COURTYARD } from '../../../src/sim/field/maps';
@@ -30,6 +33,7 @@ import { BAR_KINDS, windowView } from '../../../src/ui/hud-top';
 import type { BarKind } from '../../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { BED_SEEDS } from '../integration/bed';
+import { holdBites, restUnder } from './camera-hold-bed';
 import { knightReach } from './knight-reach';
 import { MADE } from './knight-room';
 import { TEST_LIMIT_MS } from './ride-limit';
@@ -82,9 +86,12 @@ const levelOf = (shape: string): number => {
 };
 const MAPS: readonly (readonly [string, number])[] = [[WALLED_COURTYARD, COURT_HALF], [BRIDGE, BRIDGE_HALF]];
 
-/** The real rider on the real field, on a level of a shape, in a view. */
-function on(shape: string, view: ViewSize): Fixture {
-  return makeFixture({ seed: BED_SEEDS[0], start: { level: levelId({ land: 1, level: levelOf(shape) }), view: { ...view } }, modules: { rider, field } });
+/** The rows of the data's list of start values of the field's view (kit/addenda/032). */
+const ROWS: readonly number[] = fieldZoomChoices(MADE);
+
+/** The real rider on the real field, on a level of a shape, in a view; `row`: the row of the list the ride gives (RunStart.fieldZoomStart), else the data's own. */
+function on(shape: string, view: ViewSize, row?: number): Fixture {
+  return makeFixture({ seed: BED_SEEDS[0], start: { level: levelId({ land: 1, level: levelOf(shape) }), view: { ...view }, ...(row === undefined ? {} : { fieldZoomStart: row }) }, modules: { rider, field } });
 }
 function steer(f: Fixture, x: number, y: number): void {
   rider.steer(f.state, f.ctx, { type: 'steer', x: x * STEER_GRID, y: y * STEER_GRID, tick: f.state.run.gateTick });
@@ -183,15 +190,28 @@ describe('R96 in the showcase\'s windows: at a top wall the hold is measured fro
   }
 });
 
-describe('R96 in the showcase\'s windows: a window that says no tray holds at the strip\'s foot', () => {
-  for (const [shape, half] of MAPS) {
-    for (const w of PLAIN) {
-      it(`${shape}, ${w.name}, ${w.kind}: the wall's inner face never stands farther under the strip's foot than the hold allows`, () => {
-        const f = on(shape, w.view);
-        expect(hudFoot(f.state)).toBe(f.state.view.base.hudTop);
-        intoTopWall(f, half, () => expect(-half - footTop(f)).toBeLessThanOrEqual(mostUnder(f, half) + SMALL));
-        expect(-half - footTop(f)).toBeCloseTo(mostUnder(f, half), 9);
-      });
+describe('R96 in the showcase\'s windows: a window that says no tray holds at the strip\'s foot, at every start of the field\'s view', () => {
+  it('the bed: at every start of the list the hold bites in some such window, and at some start his rest place keeps the wall nearer than the hold in some', () => {
+    const bites = (row: number, shape: string, w: Window): boolean => holdBites(on(shape, w.view, row));
+    for (const row of ROWS) expect(MAPS.some(([shape]) => PLAIN.some((w) => bites(row, shape, w))), `a start of ${row}`).toBe(true);
+    expect(ROWS.some((row) => MAPS.some(([shape]) => PLAIN.some((w) => !bites(row, shape, w))))).toBe(true);
+  });
+
+  for (const row of ROWS) {
+    for (const [shape, half] of MAPS) {
+      for (const w of PLAIN) {
+        it(`${shape}, ${w.name}, ${w.kind}, a start of ${row}: the wall's inner face never stands farther under the strip's foot than the hold allows; at rest it stands there, or nearer where his rest place keeps it nearer`, () => {
+          const f = on(shape, w.view, row);
+          expect(hudFoot(f.state)).toBe(f.state.view.base.hudTop);
+          intoTopWall(f, half, () => expect(-half - footTop(f)).toBeLessThanOrEqual(mostUnder(f, half) + SMALL));
+          const most = mostUnder(f, half);
+          // A rectangle taller than the map stands on the map's middle line wherever he is. Else the hold is a
+          // limit (BALANCE-feel.md l.175) on a camera that rests on him (l.172): the nearer of the two.
+          expect(-half - footTop(f)).toBeCloseTo(most > OVER ? most : Math.min(most, restUnder(f)), 9);
+          // Against the wall he stands, so the sum above is of the place he is at.
+          expect(f.state.rider.pos.y).toBeCloseTo(-half + BODY, 9);
+        });
+      }
     }
   }
 });
