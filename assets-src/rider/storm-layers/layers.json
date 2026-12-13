@@ -1,0 +1,556 @@
+{
+ "what": "The storm layers of a mutation's second stage, mane and tail: two layers on a clear ground, cut from the approved Round picture of the moment and laid over the picture the Stable's layouts name for it, on one sheet in the four windows.",
+ "row": "O1744",
+ "status": "WORKING LAYERS ON A WORKING SHEET, NOT APPROVED. Cut and laid by a script; nothing is painted anew.",
+ "takes": 0,
+ "bound": "nowhere: both layouts of the Stable's mutation preview hold a purple stand-in for each layer, and the Stable's binder lays none",
+ "pack": "none: the script lays nothing in a pack and writes nothing under public/",
+ "rule": "src/ui/art-fill.ts wholeOf (src/ui/art-size.ts artSize)",
+ "leastCover": 0.9,
+ "from": {
+  "key": "MU8-1",
+  "what": "Stacked mutations, Fire 2 with Storm 2",
+  "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU8-1 - Clean - 1450x1085.png",
+  "sha256": "1ceb02b19bf4d60b7626741ef0b3d76d5b8ddedafb608172f14b0783af0eab36",
+  "bytes": 1411102,
+  "px": [
+   1450,
+   1085
+  ]
+ },
+ "under": {
+  "id": "mutation_fire_blazing_hooves",
+  "file": "public/assets/mutations/mutation_fire_blazing_hooves.webp",
+  "sha256": "0e0dc6204b4993d3c7a4bf33defdc515538755dae48d6b52a436c72322a58b46",
+  "px": [
+   822,
+   617
+  ]
+ },
+ "layers": {
+  "mane": {
+   "file": "storm-2-mane.png",
+   "sha256": "e463bb78fd1644c887ea80ec2fb0c38cb7219d2d1f9056ec4ef170db33275c41",
+   "px": [
+    136,
+    70
+   ],
+   "atPx": [
+    461,
+    231
+   ],
+   "shareOfTheArt": [
+    0.5608,
+    0.3744,
+    0.1655,
+    0.1135
+   ],
+   "fit": {
+    "scale": 0.4,
+    "cornerAtPx": [
+     147,
+     105
+    ]
+   },
+   "paintPx": 4144,
+   "furUnderPx": 3476,
+   "furLeftBarePx": 318,
+   "coveredShare": 0.9085
+  },
+  "tail": {
+   "file": "storm-2-tail.png",
+   "sha256": "538de7779f71f80dd219e9ec1004d6d233d8321506855c505babb077d052055a",
+   "px": [
+    141,
+    109
+   ],
+   "atPx": [
+    167,
+    284
+   ],
+   "shareOfTheArt": [
+    0.2032,
+    0.4603,
+    0.1715,
+    0.1767
+   ],
+   "fit": {
+    "scale": 0.4,
+    "cornerAtPx": [
+     124,
+     117
+    ]
+   },
+   "paintPx": 7976,
+   "furUnderPx": 5439,
+   "furLeftBarePx": 237,
+   "coveredShare": 0.9564
+  }
+ },
+ "layouts": {
+  "mutation_preview/computer": {
+   "layout": "src/ui/layouts/stable/mutation_preview_computer.json",
+   "artPt": [
+    371.0,
+    103.0,
+    748.0,
+    561.5
+   ],
+   "ownedPt": {
+    "mane": [
+     773.0,
+     294.5,
+     131.5,
+     80.5
+    ],
+    "tail": [
+     510.0,
+     360.0,
+     131.5,
+     95.0
+    ]
+   },
+   "ownedShareOfTheArt": {
+    "mane": [
+     0.5374,
+     0.3411,
+     0.1758,
+     0.1434
+    ],
+    "tail": [
+     0.1858,
+     0.4577,
+     0.1758,
+     0.1692
+    ]
+   }
+  },
+  "mutation_preview_stepper_not_approved/computer": {
+   "layout": "src/ui/layouts/stable/mutation_preview_stepper_not_approved_computer.json",
+   "artPt": [
+    382.0,
+    107.5,
+    717.0,
+    538.5
+   ],
+   "ownedPt": {
+    "mane": [
+     767.0,
+     291.0,
+     126.0,
+     77.0
+    ],
+    "tail": [
+     515.5,
+     354.0,
+     126.0,
+     91.0
+    ]
+   },
+   "ownedShareOfTheArt": {
+    "mane": [
+     0.537,
+     0.3408,
+     0.1757,
+     0.143
+    ],
+    "tail": [
+     0.1862,
+     0.4578,
+     0.1757,
+     0.169
+    ]
+   }
+  },
+  "mutation_preview/ipad": {
+   "layout": "src/ui/layouts/stable/mutation_preview_ipad.json",
+   "artPt": [
+    61.0,
+    177.5,
+    375.0,
+    281.5
+   ],
+   "ownedPt": {
+    "mane": [
+     262.0,
+     273.5,
+     66.0,
+     40.5
+    ],
+    "tail": [
+     130.5,
+     306.0,
+     66.0,
+     47.5
+    ]
+   },
+   "ownedShareOfTheArt": {
+    "mane": [
+     0.536,
+     0.341,
+     0.176,
+     0.1439
+    ],
+    "tail": [
+     0.1853,
+     0.4565,
+     0.176,
+     0.1687
+    ]
+   }
+  },
+  "mutation_preview_stepper_not_approved/ipad": {
+   "layout": "src/ui/layouts/stable/mutation_preview_stepper_not_approved_ipad.json",
+   "artPt": [
+    99.5,
+    188.0,
+    301.5,
+    226.0
+   ],
+   "ownedPt": {
+    "mane": [
+     261.5,
+     265.5,
+     53.0,
+     32.5
+    ],
+    "tail": [
+     155.5,
+     292.0,
+     53.0,
+     38.0
+    ]
+   },
+   "ownedShareOfTheArt": {
+    "mane": [
+     0.5373,
+     0.3429,
+     0.1758,
+     0.1438
+    ],
+    "tail": [
+     0.1857,
+     0.4602,
+     0.1758,
+     0.1681
+    ]
+   }
+  },
+  "mutation_preview/sideways_phone": {
+   "layout": "src/ui/layouts/stable/mutation_preview_sideways_phone.json",
+   "artPt": [
+    114.0,
+    128.0,
+    273.5,
+    205.5
+   ],
+   "ownedPt": {
+    "mane": [
+     260.5,
+     198.0,
+     48.0,
+     29.5
+    ],
+    "tail": [
+     164.5,
+     222.0,
+     48.0,
+     34.5
+    ]
+   },
+   "ownedShareOfTheArt": {
+    "mane": [
+     0.5356,
+     0.3406,
+     0.1755,
+     0.1436
+    ],
+    "tail": [
+     0.1846,
+     0.4574,
+     0.1755,
+     0.1679
+    ]
+   }
+  },
+  "mutation_preview_stepper_not_approved/sideways_phone": {
+   "layout": "src/ui/layouts/stable/mutation_preview_stepper_not_approved_sideways_phone.json",
+   "artPt": [
+    114.0,
+    100.0,
+    273.5,
+    205.5
+   ],
+   "ownedPt": {
+    "mane": [
+     260.5,
+     170.0,
+     48.0,
+     29.5
+    ],
+    "tail": [
+     164.5,
+     194.0,
+     48.0,
+     34.5
+    ]
+   },
+   "ownedShareOfTheArt": {
+    "mane": [
+     0.5356,
+     0.3406,
+     0.1755,
+     0.1436
+    ],
+    "tail": [
+     0.1846,
+     0.4574,
+     0.1755,
+     0.1679
+    ]
+   }
+  },
+  "mutation_preview_stepper_not_approved/upright_phone": {
+   "layout": "src/ui/layouts/stable/mutation_preview_stepper_not_approved_upright_phone.json",
+   "artPt": [
+    53.0,
+    179.0,
+    273.5,
+    205.5
+   ],
+   "ownedPt": {
+    "mane": [
+     199.5,
+     249.0,
+     48.0,
+     29.5
+    ],
+    "tail": [
+     103.5,
+     273.0,
+     48.0,
+     34.5
+    ]
+   },
+   "ownedShareOfTheArt": {
+    "mane": [
+     0.5356,
+     0.3406,
+     0.1755,
+     0.1436
+    ],
+    "tail": [
+     0.1846,
+     0.4574,
+     0.1755,
+     0.1679
+    ]
+   }
+  },
+  "mutation_preview/upright_phone": {
+   "layout": "src/ui/layouts/stable/mutation_preview_upright_phone.json",
+   "artPt": [
+    53.0,
+    179.0,
+    273.5,
+    205.5
+   ],
+   "ownedPt": {
+    "mane": [
+     199.5,
+     249.0,
+     48.0,
+     29.5
+    ],
+    "tail": [
+     103.5,
+     273.0,
+     48.0,
+     34.5
+    ]
+   },
+   "ownedShareOfTheArt": {
+    "mane": [
+     0.5356,
+     0.3406,
+     0.1755,
+     0.1436
+    ],
+    "tail": [
+     0.1846,
+     0.4574,
+     0.1755,
+     0.1679
+    ]
+   }
+  }
+ },
+ "windows": {
+  "computer": {
+   "layout": "src/ui/layouts/stable/mutation_preview_computer.json",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "pxPerPt": 1,
+   "artRoomPx": [
+    371.0,
+    103.0,
+    748.0,
+    561.5
+   ],
+   "artDrawnPx": [
+    371.0,
+    103.0225,
+    748.0,
+    561.455
+   ],
+   "clipPx": [
+    64.0,
+    203.0,
+    1080.0,
+    387.0
+   ],
+   "layersDrawnPx": {
+    "mane": [
+     790.4784,
+     313.2313,
+     123.794,
+     63.7251
+    ],
+    "tail": [
+     522.9936,
+     361.4602,
+     128.282,
+     99.2091
+    ]
+   }
+  },
+  "ipad": {
+   "layout": "src/ui/layouts/stable/mutation_preview_ipad.json",
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "pxPerPt": 2,
+   "artRoomPx": [
+    122.0,
+    355.0,
+    750.0,
+    563.0
+   ],
+   "artDrawnPx": [
+    122.0,
+    355.0219,
+    750.0,
+    562.9562
+   ],
+   "clipPx": [
+    78.0,
+    330.0,
+    874.0,
+    518.0
+   ],
+   "layersDrawnPx": {
+    "mane": [
+     542.6,
+     565.7927,
+     124.125,
+     63.8955
+    ],
+    "tail": [
+     274.4,
+     614.1506,
+     128.625,
+     99.4744
+    ]
+   }
+  },
+  "sideways_phone": {
+   "layout": "src/ui/layouts/stable/mutation_preview_sideways_phone.json",
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "pxPerPt": 3,
+   "artRoomPx": [
+    342.0,
+    384.0,
+    820.5,
+    616.5
+   ],
+   "artDrawnPx": [
+    342.0,
+    384.313,
+    820.5,
+    615.8741
+   ],
+   "clipPx": [
+    222.0,
+    261.0,
+    1101.0,
+    669.0
+   ],
+   "layersDrawnPx": {
+    "mane": [
+     802.1364,
+     614.8962,
+     135.7928,
+     69.9017
+    ],
+    "tail": [
+     508.7256,
+     667.7998,
+     140.7158,
+     108.825
+    ]
+   }
+  },
+  "upright_phone": {
+   "layout": "src/ui/layouts/stable/mutation_preview_upright_phone.json",
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "pxPerPt": 3,
+   "artRoomPx": [
+    159.0,
+    537.0,
+    820.5,
+    616.5
+   ],
+   "artDrawnPx": [
+    159.0,
+    537.313,
+    820.5,
+    615.8741
+   ],
+   "clipPx": [
+    93.0,
+    501.0,
+    993.0,
+    582.0
+   ],
+   "layersDrawnPx": {
+    "mane": [
+     619.1364,
+     767.8962,
+     135.7928,
+     69.9017
+    ],
+    "tail": [
+     325.7256,
+     820.7998,
+     140.7158,
+     108.825
+    ]
+   }
+  }
+ },
+ "sheet": {
+  "file": "../proof/Dusk Knight - The storm layers of the second stage, mane and tail, cut from the approved picture and laid by a script in the four windows, a working sheet not approved - 2550x3865.jpg",
+  "bytes": 1784173,
+  "sha256": "e68298946aa04452296482be185234f9dbf7af1a16fd2c7324252bf54f0c431a",
+  "quality": 92
+ }
+}
