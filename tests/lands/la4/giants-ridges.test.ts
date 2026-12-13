@@ -25,6 +25,8 @@
 // builder: RIDGE_GIANTS, carriesRidges; the rule's own clauses of a giant stand in
 // tests/sim/enemies/giants.ridges.test.ts). It was carried as EXPECTED FAIL D3 by the lead's rule R47 of 3:41 PM
 // MT; mark and row are out in the sha of the cure, and no expect of this file moved.
+// MENDED (Dec 11, 2026, row O3282, the tools' builder by the keeper's lot OY): the wrap of the door is taken off
+// at the ride's end; no expect, no clause and no step of the ride moved.
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { RIDGE, RIDGE_RULE } from '../../../src/sim/enemies/ridges';
@@ -79,31 +81,37 @@ function ride(card: string): Seen {
     if (b.id === giant) out.ends += 1;
     door.call(modules.enemies, s, c, b, end);
   };
-  const sim = createSim({ ...firstRideStart(data), level: level.id, firstRun: false }, SEED, 'computer', modules);
-  const { state, ctx } = sim;
-  state.build.weapons = [];
-  modules.weapons.rebuild(state, ctx);
-  state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < level.fight);
-  state.clock.wave = ctx.ticks(row.fights[level.fight]!.atS) - 1;
-  const span = ctx.ticks(SPAN_S);
-  const cap = WARNINGS * ctx.ticks(data.number('boss_warning_s')) + span;
-  const seen = new Set<number>();
-  let fought = NONE;
-  for (let i = NONE; i < cap && fought < span; i++) {
-    state.rider.hp = state.rider.maxHp;
-    const fight = state.boss;
-    const body = fight !== null && fight.stage === 'fight' ? state.enemies.find((e) => e.id === fight.enemyId && !e.gone) : undefined;
-    if (out.reached && body === undefined) break;
-    if (body !== undefined) giant = body.id;
-    sim.step([]);
-    if (fight === null || body === undefined) continue;
-    out.reached = true;
-    fought += 1;
-    for (const h of state.hazards) {
-      if (seen.has(h.id) || h.ownerId !== body.id || h.attack !== RIDGE_RULE || h.own['hand'] !== RIDGE) continue;
-      seen.add(h.id);
-      out.ridges += 1;
+  // The wrap comes off with the ride, whatever its end (row O3282): buildModules() hands the rules' own module
+  // objects, the same to every file of a worker, so a wrap left on would be heard by the next ride.
+  try {
+    const sim = createSim({ ...firstRideStart(data), level: level.id, firstRun: false }, SEED, 'computer', modules);
+    const { state, ctx } = sim;
+    state.build.weapons = [];
+    modules.weapons.rebuild(state, ctx);
+    state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < level.fight);
+    state.clock.wave = ctx.ticks(row.fights[level.fight]!.atS) - 1;
+    const span = ctx.ticks(SPAN_S);
+    const cap = WARNINGS * ctx.ticks(data.number('boss_warning_s')) + span;
+    const seen = new Set<number>();
+    let fought = NONE;
+    for (let i = NONE; i < cap && fought < span; i++) {
+      state.rider.hp = state.rider.maxHp;
+      const fight = state.boss;
+      const body = fight !== null && fight.stage === 'fight' ? state.enemies.find((e) => e.id === fight.enemyId && !e.gone) : undefined;
+      if (out.reached && body === undefined) break;
+      if (body !== undefined) giant = body.id;
+      sim.step([]);
+      if (fight === null || body === undefined) continue;
+      out.reached = true;
+      fought += 1;
+      for (const h of state.hazards) {
+        if (seen.has(h.id) || h.ownerId !== body.id || h.attack !== RIDGE_RULE || h.own['hand'] !== RIDGE) continue;
+        seen.add(h.id);
+        out.ridges += 1;
+      }
     }
+  } finally {
+    modules.enemies.landRuleEnded = door;
   }
   return out;
 }
