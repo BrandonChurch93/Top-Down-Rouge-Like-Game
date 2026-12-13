@@ -85,6 +85,8 @@ import { CRANK_WIND_KEY, crankSpins, crankWindOwn } from '../../../../sim/boss/m
 import { crankWindTicks } from '../../../effects/crank';
 import { STRONGER_PICTURE } from '../big';
 import { drawnSide } from '../painter';
+import { momentFromRules } from './rules-word';
+import type { FightSaid } from './rules-word';
 import type { BigClips } from '../big';
 import type { PartName } from '../plan';
 
@@ -195,7 +197,7 @@ async function load(base: string, more: readonly string[] = [], standing?: reado
 /** The frame's phase while a role fights (the probe of Dec 5, 2026 on LA1.4: `fight role` from the entry's end on). */
 const ROLE_PHASE = 'role';
 /** The fight's own state of the rules, as plain data. */
-function own(): { enemyId: number; stage: string; phase: string; until: number; attack: string; loop: number; step: number; rose: boolean } | null {
+function own(): FightSaid | null {
   const fight = calls.gameState()?.boss ?? null;
   if (fight === null) return null;
   const o = fight.own as { phase?: string; until?: number; attack?: string; loop?: number; step?: number; rose?: boolean };
@@ -233,20 +235,14 @@ function hold(on: boolean): boolean {
 }
 
 /**
- * The moment of the fight's body as the rules say it. The scene's item carries its state, the tick it ends, its
- * card and the tick it began: where the item says a word, that word is handed on as the game's own painter reads
- * it; the fight's own bag says a word only where the item says none. MEASURED before this (Dec 6, 2026, the
- * Ogre's keys record against dev/flinch-count.mjs): the page handed the bag's `earned` where the scene's item
- * says `wrongFoot`, and 108 steps of that state showed another key on the page than in the game. `first` (the
- * first loop's longer tell) is said only where the item says no first tick of its state: the scene says none,
- * "the painter's to reckon" (src/contracts/world.ts).
+ * The moment of the fight's body as the rules say it: the scene's item, the fight's own bag and whether the body
+ * stands in layers, handed to ./rules-word.ts (momentFromRules), which reckons what the painter is handed and
+ * says why (the item's word stands; the bag's only where the item says none). Held by
+ * tests/world/bodies/big/rules-word.test.ts, which reads this function's own lines too.
  */
 function fromRules(item: WorldItem): BigMoment {
-  const said = wayFromRules(bigMomentOf(item, FLAG.open, FLAG.stunned), item), at = HOLD ? said : { ...said, held: false }, f = own();
-  // a layered body reads the scene's own item (state, since, until, card): the page adds the aim alone (aimFromRules)
-  if (layered(GIANT)) return at;
-  if (f === null || f.stage !== 'fight' || f.enemyId !== item.id || item.deadAt !== undefined) return at;
-  return { ...at, state: at.state ?? f.phase, until: at.until ?? f.until, card: at.card ?? (f.attack === '' ? undefined : f.attack), first: at.stateSince === undefined && f.loop === 0 && !f.rose };
+  const said = wayFromRules(bigMomentOf(item, FLAG.open, FLAG.stunned), item), at = HOLD ? said : { ...said, held: false };
+  return momentFromRules(at, own(), layered(GIANT));
 }
 
 /**
