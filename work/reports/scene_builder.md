@@ -5,6 +5,17 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## THE ONE HEAD: MY THIRTEEN WAITING HEADS JOINED BY TRUE MERGES OVER 02dfdff0 (the lead's scene217; written Saturday Dec 12, 2026, 5:32 PM MT)
+
+- WHAT: 13 merges, two parents each, over 02dfdff035c829feb1a1b9021385ca3a125d15e6, in my landing order: c7b3c82d, 48f74176, 2f21bc11, dbc5e3d2, 16972708, 6f41b694, 8b6a9614, 2838e904, cf64f281, 04502db3, dc274ad2, bb89c6cb, ef0df1ca (each head's full sha stands in its merge's message). The last merge 7f4cd9b87740236c2c2015678e00cad046641da3, tree cd160f227586b341d23900e08cd0ac4154f6fa20; the twelfth a54adb1adbac137493f4d8d64c3330fcca3591ad, tree c246c091ad6d10b122a76e991812ce69e72705de. This entry rides on top of the last merge in a commit of its own.
+- MEASURED (/tmp/lot2/true-join.sh, md5 c8ddd3a3c9afd2232f51ea21a8490c2b, once, on the prober's GO, 5:31:40 to 5:32:05 PM; its lines /tmp/lot2/true-join.out, 20 lines, md5 42d7625b42662b320b0279408b497e1f): at each of the 13 steps ONE base and ONE knotted file, this record; healed with 0 lines of ours and 0 of theirs missing at each (diff -d). The twelfth's tree differs from the dry join's tree a7b7a185dc20f7b9f7b0b09e9af5947ab1ab3a45 in 1 path, this record; so did each step before it from its dry step. The thirteenth's tree differs from the twelfth's in 2 paths: this record and tests/scenes/level/starter-wind-up.test.ts. 67 commits over 02dfdff0, 13 of them on the first-parent line; 02dfdff0 and 13 of my 13 heads lie under it. 37 paths moved against 02dfdff0. 138 objects are new to it, 0 of them lacking in the store.
+- NOT RUN on the joined tree: the whole type check, every test, the build, the page. The prober places the whole type check and the eight files of scene217. STATED (the tools builder, 5:16 PM): on bb89c6cb alone the whole type check exit 0 and 8 files, 58 tests passed.
+- MANIFEST, STORED RIDES, PICTURES: of the 37 paths 0 lie under public/assets, 0 under replays/, 0 bear MANIFEST in their name. No picture is made or judged here.
+- PICKS: (1) ef0df1ca (O2161's holding test) is the last step of the ONE head, by the lead's leave, so one whole type check serves; undo: the twelfth merge a54adb1a is the twelve alone. (2) In this record each joined head's entry is laid above the ones there: the order of the join, not of the clock; every entry bears its own stamp and no line of an entry is changed; a blank line is laid back where the join left a heading glued to the line above; undo: move the blocks. (3) -X no-renames, as the dry join the lead read; no hand in any path but this record. (4) The merges were made as objects alone (merge-tree, commit-tree): no tree was switched for them.
+- STILL OWED ON THESE HEADS, not moved by the join: one still of a rune stone under the knight and his bar (O2865, scene215); the two stale words (src/scenes/level/lord-props.ts l.16, tests/scenes/level/helper-ride.test.ts l.3).
+- WHAT A PLAYER SEES: what the thirteen entries beneath say, each for its own head; the join adds nothing of its own.
+- Free at the writing: 2050 MB.
+
 ## O2161: A HOLDING TEST: NOTHING IS DRAWN AT THE KNIGHT IN A STARTER'S WIND-UP (the keeper's offer of Dec 12, 4:33 PM MT, my pick by RULE 24; written Saturday Dec 12, 2026, 4:47 PM MT)
 
 Over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b), straight, no join.
