@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 616,
       "auraEnded": 1,
-      "bossBeat": 142,
+      "bossBeat": 148,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2187,
+    "lines": 2194,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -1087,6 +1087,10 @@
       {
         "key": "enemy_la1_skull_banner_warchief|Call to Arms|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_skull_banner_warchief|B047",
+        "trigger": "bossBeat"
       }
     ],
     "B048": [
@@ -1147,6 +1151,10 @@
       {
         "key": "enemy_la1_fox_plunder_rider|Wheel and Gore|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_fox_plunder_rider|B057",
+        "trigger": "bossBeat"
       }
     ],
     "B058": [
@@ -2209,6 +2217,10 @@
       {
         "key": "enemy_la5_icebound_mortarman|Keg Lob|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la5_icebound_mortarman|B226",
+        "trigger": "bossBeat"
       }
     ],
     "B227": [
@@ -2437,6 +2449,10 @@
       {
         "key": "enemy_la6_marshal_of_ruin|Call to Arms|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la6_marshal_of_ruin|B262",
+        "trigger": "bossBeat"
       }
     ],
     "B263": [
@@ -3143,6 +3159,10 @@
       {
         "key": "enemy_la8_smoke_chain_bearer|Keg Lob|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_smoke_chain_bearer|B373",
+        "trigger": "bossBeat"
       }
     ],
     "B374": [
@@ -3323,6 +3343,10 @@
       {
         "key": "Treasury Chariot",
         "trigger": "ringLocked"
+      },
+      {
+        "key": "enemy_la8_treasury_chariot|B403",
+        "trigger": "bossBeat"
       }
     ],
     "B404": [
@@ -3552,6 +3576,10 @@
       },
       {
         "key": "enemy_la7_hob_horse_thief|B430",
+        "trigger": "bossBeat"
+      },
+      {
+        "key": "enemy_la1_fox_plunder_rider|B430",
         "trigger": "bossBeat"
       }
     ],

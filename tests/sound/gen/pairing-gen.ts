@@ -377,9 +377,18 @@ const BY_HAND: Record<string, Pair[]> = {
   // Five cues of the boss roles heard also at a key of the body's own entry: the line each had stays (O3318; the data's hand rows).
   B292: [pair('attackBeat', key('enemy_la7_lantern_courtier', 'Follow Her Through', 'tell')), pair('bossBeat', key('enemy_la7_lantern_courtier', 'B292'))],
   B293: [pair('attackBeat', key('enemy_la7_lantern_courtier', 'Fall Back', 'strike')), pair('bossBeat', key('enemy_la7_lantern_courtier', 'B293'))],
-  B430: [pair('bossBeat', key(ANY, 'coins')), pair('bossBeat', key('enemy_la7_hob_horse_thief', 'B430'))],
+  B430: [pair('bossBeat', key(ANY, 'coins')), pair('bossBeat', key('enemy_la7_hob_horse_thief', 'B430')), pair('bossBeat', key('enemy_la1_fox_plunder_rider', 'B430'))],
   B315: [pair('attackBeat', key('enemy_la7_deaths_head_moth', 'Rookery Call', 'strike')), pair('bossBeat', key('enemy_la7_deaths_head_moth', 'B315'))],
   B323: [pair('attackBeat', key('enemy_la7_hollow_herald', 'Call to Arms', 'tell')), pair('bossBeat', key('enemy_la7_hollow_herald', 'B323'))],
+  // Seven entry sounds of a boss card, heard also at a key of the body's own entry, in the form of the five above: the line
+  // each had stays (O3532; the data's hand rows of `pipeline/sound-triggers.where.tsv`). The seventh is B430's third pair above,
+  // the Fox Plunder-Rider's.
+  B047: [pair('attackBeat', key('enemy_la1_skull_banner_warchief', 'Call to Arms', 'tell')), pair('bossBeat', key('enemy_la1_skull_banner_warchief', 'B047'))],
+  B057: [pair('attackBeat', key('enemy_la1_fox_plunder_rider', 'Wheel and Gore', 'tell')), pair('bossBeat', key('enemy_la1_fox_plunder_rider', 'B057'))],
+  B226: [pair('attackBeat', key('enemy_la5_icebound_mortarman', 'Keg Lob', 'strike')), pair('bossBeat', key('enemy_la5_icebound_mortarman', 'B226'))],
+  B262: [pair('attackBeat', key('enemy_la6_marshal_of_ruin', 'Call to Arms', 'strike')), pair('bossBeat', key('enemy_la6_marshal_of_ruin', 'B262'))],
+  B373: [pair('attackBeat', key('enemy_la8_smoke_chain_bearer', 'Keg Lob', 'tell')), pair('bossBeat', key('enemy_la8_smoke_chain_bearer', 'B373'))],
+  B403: [pair('ringLocked', 'Treasury Chariot'), pair('bossBeat', key('enemy_la8_treasury_chariot', 'B403'))],
   // Interface (6.9)
   // PICK (game-plan/SOUND.md, U004: "When the 30 s clock runs out and the Runner turns for the far gate"; B439: "the escape
   // bar fills and the gate opens"): one moment, the Runner's `gate`. The Runner's leaving is `bossEscaped` (rev 18, B5).
