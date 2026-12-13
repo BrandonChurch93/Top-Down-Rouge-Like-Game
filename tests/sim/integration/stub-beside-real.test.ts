@@ -85,6 +85,7 @@
 //
 // CARDS (THE READ, C1; the real ones: src/sim/cards/index.ts).
 //  - THE SAME: atClear leaves no hand owed; openHand takes the oldest hand owed off the queue.
+//  - THE SAME: atClear called a second time, in the phase live, changes nothing the first left (row O3526, the lords' frame as a second caller).
 //  - NAMED: the stub says a need of nought for the next level and gains nothing; the real one says the plan's
 //    need, and experience of that much raises the level, queues a hand and tells `xpGained` and `levelEarned`.
 //    The stub's openHand deals no hand and opens no overlay. A boss's death that pays a level is asked on the
@@ -926,6 +927,23 @@ describe('cards: the stub beside the real cards', () => {
     const [stub, real] = BEDS.map((b) => hands(b.modules(), 'atClear'));
     expect(real!).toEqual({ owed: NONE, overlay: null, told: NONE });
     expect(stub!).toEqual(real!);
+  });
+
+  it('atClear called a second time changes nothing the first left, in the phase live, on both (row O3526; the lead\'s ct141 of Dec 12, 2026)', () => {
+    for (const b of BEDS) {
+      const f = bed(b.modules());
+      f.state.xp.handQueue.push({ level: ONE, cost: ONE }, { level: ONE + ONE, cost: ONE });
+      expect(f.state.run.phase, b.name).toBe('live');
+      const before = JSON.stringify(f.state);
+      f.modules.cards.atClear!(f.state, f.ctx);
+      const first = JSON.stringify(f.state);
+      const told = f.ctx.events.length;
+      // The control: the first call did leave something.
+      expect(first, b.name).not.toBe(before);
+      f.modules.cards.atClear!(f.state, f.ctx);
+      expect(JSON.stringify(f.state), b.name).toBe(first);
+      expect(f.ctx.events.length, b.name).toBe(told);
+    }
   });
 
   it('openHand takes the oldest hand owed off the queue, on both; named: the real cards deal it and open the overlay, the stub deals none', () => {
