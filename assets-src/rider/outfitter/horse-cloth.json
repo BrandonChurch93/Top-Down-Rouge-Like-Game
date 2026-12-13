@@ -1,0 +1,744 @@
+{
+ "what": "The Outfitter, seventh piece, its first lot: the horse cloths of a Round picture that holds no row of the approved list, each figure cut whole at its own pixels and laid in the two rooms of the Outfitter's horse cloth tab in the four windows.",
+ "row": "O1723",
+ "status": "WORKING CUTS ON A WORKING SHEET, NOT APPROVED AS LAID. The Round pictures hold NO ROW of the approved list: references/approved/APPROVED.tsv holds no row for this Round picture, and PLAN.md l.351 names the horse cloth colours (CO8) among what Brandon's message did not speak of. They are cut as WORKING looks by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, each shown as not approved, and are named to Brandon in a status.",
+ "takes": 0,
+ "bound": "nowhere: neither the kit's register nor the menus' pack names a cut; the layouts name `art/cache/<id>.webp` and the game draws a plain plate there",
+ "pack": "none: the script lays nothing in a pack and writes nothing under public/",
+ "words": "horse-cloth-sheet.json",
+ "group": "Store and Outfitter / Horse Cloth",
+ "rules": {
+  "whole": "src/ui/art-fill.ts wholeOf over src/ui/art-size.ts artSize",
+  "figure": "cut.py figures: a pixel is seen at an alpha of 8 or more of a byte; seen shapes nearer than 6 px are one; under 0.25 of the largest, none",
+  "source": "a Round picture is taken by its blob's id, the git id of its bytes, as the words file names it: it is no row of the approved list",
+  "seenSide": "the side of the square of a cut's seen pixels as drawn in a room: its scale there times the root of the pixels seen; the spread of a window is the largest side over the least, in the room over the plinth and on a tile"
+ },
+ "sources": [
+  {
+   "key": "CO8",
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "file": "references/drafts/round-3/clean/Rouge lite Game - Round 3 CO8 - Clean - 1672x941.png",
+   "blob": "c12d3eba433abf93d17e494e2f31d6ab86e3b6f1",
+   "sha256": "d0a0b74afbffb5fb344e92b9beaf6e1d7642a3ded709eef8477db47ee2020e58",
+   "bytes": 1796230,
+   "px": [
+    1672,
+    941
+   ],
+   "figures": 6,
+   "cut": 6,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 92979,
+   "pixelsSeen": 594317
+  }
+ ],
+ "order": [
+  "horse_cloth_crimson_sunbursts",
+  "horse_cloth_midnight_chevrons",
+  "horse_cloth_pine_leaves",
+  "horse_cloth_amber_steps",
+  "horse_cloth_ivory_loops",
+  "horse_cloth_copper_lozenges"
+ ],
+ "cuts": {
+  "horse_cloth_crimson_sunbursts": {
+   "id": "horse_cloth_crimson_sunbursts",
+   "name": "Crimson Sunbursts",
+   "look": "Warm crimson with gold sunbursts and a braided scalloped hem.",
+   "sheet": "CO8",
+   "figure": 1,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    26,
+    20,
+    526,
+    406
+   ],
+   "px": [
+    526,
+    406
+   ],
+   "seenPx": 98059,
+   "layoutPicture": "art/cache/horse_cloth_crimson_sunbursts.webp",
+   "file": "horse-cloth/horse_cloth_crimson_sunbursts.png",
+   "bytes": 283050,
+   "sha256": "4641a406faf187c8d6139dedf1e644d4a681928319d46fa7ecfaaee9d56ba935"
+  },
+  "horse_cloth_midnight_chevrons": {
+   "id": "horse_cloth_midnight_chevrons",
+   "name": "Midnight Chevrons",
+   "look": "Midnight blue with a silver band and low silver chevrons.",
+   "sheet": "CO8",
+   "figure": 2,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    574,
+    20,
+    531,
+    406
+   ],
+   "px": [
+    531,
+    406
+   ],
+   "seenPx": 99317,
+   "layoutPicture": "art/cache/horse_cloth_midnight_chevrons.webp",
+   "file": "horse-cloth/horse_cloth_midnight_chevrons.png",
+   "bytes": 287994,
+   "sha256": "5e9e54db38af1fcd0154ae8ea85dd976883174dc9e108dfcec022ae448d764d0"
+  },
+  "horse_cloth_pine_leaves": {
+   "id": "horse_cloth_pine_leaves",
+   "name": "Pine Leaves",
+   "look": "Pine green with a paired-leaf gold stem at the hem.",
+   "sheet": "CO8",
+   "figure": 3,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    1124,
+    20,
+    530,
+    406
+   ],
+   "px": [
+    530,
+    406
+   ],
+   "seenPx": 99484,
+   "layoutPicture": "art/cache/horse_cloth_pine_leaves.webp",
+   "file": "horse-cloth/horse_cloth_pine_leaves.png",
+   "bytes": 285267,
+   "sha256": "fb157d1b85f2996e1d8a42137c047b099b27e6b7ca966e190bf85cf7decac398"
+  },
+  "horse_cloth_amber_steps": {
+   "id": "horse_cloth_amber_steps",
+   "name": "Amber Steps",
+   "look": "Amber ochre with a charcoal stepped border.",
+   "sheet": "CO8",
+   "figure": 4,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    26,
+    492,
+    525,
+    405
+   ],
+   "px": [
+    525,
+    405
+   ],
+   "seenPx": 98296,
+   "layoutPicture": "art/cache/horse_cloth_amber_steps.webp",
+   "file": "horse-cloth/horse_cloth_amber_steps.png",
+   "bytes": 279537,
+   "sha256": "59306a7f7b791a5931b4a5514dc8480f2f5ad26074dcf51f075a05b24cb8d2d6"
+  },
+  "horse_cloth_ivory_loops": {
+   "id": "horse_cloth_ivory_loops",
+   "name": "Ivory Loops",
+   "look": "Warm ivory and looped deep-teal stitching.",
+   "sheet": "CO8",
+   "figure": 5,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    574,
+    491,
+    531,
+    406
+   ],
+   "px": [
+    531,
+    406
+   ],
+   "seenPx": 99638,
+   "layoutPicture": "art/cache/horse_cloth_ivory_loops.webp",
+   "file": "horse-cloth/horse_cloth_ivory_loops.png",
+   "bytes": 292654,
+   "sha256": "229c7e355b8dbfdfb3425335e49155f57b5b6b0af110575ccf29ae72957b9810"
+  },
+  "horse_cloth_copper_lozenges": {
+   "id": "horse_cloth_copper_lozenges",
+   "name": "Copper Lozenges",
+   "look": "Slate-violet folds over a matte copper diamond hem.",
+   "sheet": "CO8",
+   "figure": 6,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    1124,
+    492,
+    530,
+    405
+   ],
+   "px": [
+    530,
+    405
+   ],
+   "seenPx": 99523,
+   "layoutPicture": "art/cache/horse_cloth_copper_lozenges.webp",
+   "file": "horse-cloth/horse_cloth_copper_lozenges.png",
+   "bytes": 283360,
+   "sha256": "b335f97f0fd3c866965e936d6a53c4c5f095cdba4c673e366ddb58d5ae69152c"
+  }
+ },
+ "notCut": [],
+ "windows": {
+  "computer": {
+   "layout": "src/ui/layouts/outfitter/tab_horse_cloth_computer.json",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "pxPerPt": 1,
+   "previewRoomPx": [
+    188.5,
+    276.0,
+    499.0,
+    385.0
+   ],
+   "tileRoomPx": [
+    94.0,
+    94.0
+   ],
+   "seenSideSpread": 1.0062,
+   "tileSeenSideSpread": 1.0062,
+   "laid": {
+    "horse_cloth_crimson_sunbursts": {
+     "previewPx": [
+      188.6034,
+      276.0,
+      498.7931,
+      385.0
+     ],
+     "previewScale": 0.9483,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 296.9466,
+     "tilePx": [
+      0.0,
+      10.7224,
+      94.0,
+      72.5551
+     ],
+     "tileScale": 0.1787,
+     "tileSeenSidePx": 55.961
+    },
+    "horse_cloth_midnight_chevrons": {
+     "previewPx": [
+      188.5,
+      277.7335,
+      499.0,
+      381.533
+     ],
+     "previewScale": 0.9397,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 296.1541,
+     "tilePx": [
+      0.0,
+      11.064,
+      94.0,
+      71.8719
+     ],
+     "tileScale": 0.177,
+     "tileSeenSidePx": 55.7886
+    },
+    "horse_cloth_pine_leaves": {
+     "previewPx": [
+      188.5,
+      277.3736,
+      499.0,
+      382.2528
+     ],
+     "previewScale": 0.9415,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 296.9623,
+     "tilePx": [
+      0.0,
+      10.9962,
+      94.0,
+      72.0075
+     ],
+     "tileScale": 0.1774,
+     "tileSeenSidePx": 55.9408
+    },
+    "horse_cloth_amber_steps": {
+     "previewPx": [
+      188.5,
+      276.0286,
+      499.0,
+      384.9429
+     ],
+     "previewScale": 0.9505,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 297.9951,
+     "tilePx": [
+      0.0,
+      10.7429,
+      94.0,
+      72.5143
+     ],
+     "tileScale": 0.179,
+     "tileSeenSidePx": 56.1354
+    },
+    "horse_cloth_ivory_loops": {
+     "previewPx": [
+      188.5,
+      277.7335,
+      499.0,
+      381.533
+     ],
+     "previewScale": 0.9397,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 296.6324,
+     "tilePx": [
+      0.0,
+      11.064,
+      94.0,
+      71.8719
+     ],
+     "tileScale": 0.177,
+     "tileSeenSidePx": 55.8786
+    },
+    "horse_cloth_copper_lozenges": {
+     "previewPx": [
+      188.5,
+      277.8443,
+      499.0,
+      381.3113
+     ],
+     "previewScale": 0.9415,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 297.0205,
+     "tilePx": [
+      0.0,
+      11.0849,
+      94.0,
+      71.8302
+     ],
+     "tileScale": 0.1774,
+     "tileSeenSidePx": 55.9518
+    }
+   }
+  },
+  "ipad": {
+   "layout": "src/ui/layouts/outfitter/tab_horse_cloth_ipad.json",
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "pxPerPt": 2,
+   "previewRoomPx": [
+    216.0,
+    444.0,
+    486.0,
+    375.0
+   ],
+   "tileRoomPx": [
+    132.0,
+    132.0
+   ],
+   "seenSideSpread": 1.0062,
+   "tileSeenSideSpread": 1.0062,
+   "laid": {
+    "horse_cloth_crimson_sunbursts": {
+     "previewPx": [
+      216.0813,
+      444.0,
+      485.8374,
+      375.0
+     ],
+     "previewScale": 0.9236,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 289.2337,
+     "tilePx": [
+      0.0,
+      15.057,
+      132.0,
+      101.8859
+     ],
+     "tileScale": 0.251,
+     "tileSeenSidePx": 78.5836
+    },
+    "horse_cloth_midnight_chevrons": {
+     "previewPx": [
+      216.0,
+      445.7034,
+      486.0,
+      371.5932
+     ],
+     "previewScale": 0.9153,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 288.4387,
+     "tilePx": [
+      0.0,
+      15.5367,
+      132.0,
+      100.9266
+     ],
+     "tileScale": 0.2486,
+     "tileSeenSidePx": 78.3414
+    },
+    "horse_cloth_pine_leaves": {
+     "previewPx": [
+      216.0,
+      445.3528,
+      486.0,
+      372.2943
+     ],
+     "previewScale": 0.917,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 289.2258,
+     "tilePx": [
+      0.0,
+      15.4415,
+      132.0,
+      101.117
+     ],
+     "tileScale": 0.2491,
+     "tileSeenSidePx": 78.5552
+    },
+    "horse_cloth_amber_steps": {
+     "previewPx": [
+      216.0,
+      444.0429,
+      486.0,
+      374.9143
+     ],
+     "previewScale": 0.9257,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 290.2317,
+     "tilePx": [
+      0.0,
+      15.0857,
+      132.0,
+      101.8286
+     ],
+     "tileScale": 0.2514,
+     "tileSeenSidePx": 78.8284
+    },
+    "horse_cloth_ivory_loops": {
+     "previewPx": [
+      216.0,
+      445.7034,
+      486.0,
+      371.5932
+     ],
+     "previewScale": 0.9153,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 288.9045,
+     "tilePx": [
+      0.0,
+      15.5367,
+      132.0,
+      100.9266
+     ],
+     "tileScale": 0.2486,
+     "tileSeenSidePx": 78.4679
+    },
+    "horse_cloth_copper_lozenges": {
+     "previewPx": [
+      216.0,
+      445.8113,
+      486.0,
+      371.3774
+     ],
+     "previewScale": 0.917,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 289.2825,
+     "tilePx": [
+      0.0,
+      15.566,
+      132.0,
+      100.8679
+     ],
+     "tileScale": 0.2491,
+     "tileSeenSidePx": 78.5705
+    }
+   }
+  },
+  "sideways_phone": {
+   "layout": "src/ui/layouts/outfitter/tab_horse_cloth_sideways_phone.json",
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "pxPerPt": 3,
+   "previewRoomPx": [
+    429.0,
+    436.5,
+    526.5,
+    406.5
+   ],
+   "tileRoomPx": [
+    159.0,
+    151.5
+   ],
+   "seenSideSpread": 1.0033,
+   "tileSeenSideSpread": 1.0062,
+   "laid": {
+    "horse_cloth_crimson_sunbursts": {
+     "previewPx": [
+      429.25,
+      436.75,
+      526,
+      406
+     ],
+     "previewScale": 1.0,
+     "previewShareOfRoom": 0.9991,
+     "seenSidePx": 313.1437,
+     "tilePx": [
+      0.0,
+      14.3869,
+      159.0,
+      122.7262
+     ],
+     "tileScale": 0.3023,
+     "tileSeenSidePx": 94.6575
+    },
+    "horse_cloth_midnight_chevrons": {
+     "previewPx": [
+      429.0,
+      438.4703,
+      526.5,
+      402.5593
+     ],
+     "previewScale": 0.9915,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 312.4753,
+     "tilePx": [
+      0.0,
+      14.9647,
+      159.0,
+      121.5706
+     ],
+     "tileScale": 0.2994,
+     "tileSeenSidePx": 94.3658
+    },
+    "horse_cloth_pine_leaves": {
+     "previewPx": [
+      429.0,
+      438.0906,
+      526.5,
+      403.3189
+     ],
+     "previewScale": 0.9934,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 313.3279,
+     "tilePx": [
+      0.0,
+      14.85,
+      159.0,
+      121.8
+     ],
+     "tileScale": 0.3,
+     "tileSeenSidePx": 94.6233
+    },
+    "horse_cloth_amber_steps": {
+     "previewPx": [
+      429.75,
+      437.25,
+      525,
+      405
+     ],
+     "previewScale": 1.0,
+     "previewShareOfRoom": 0.9972,
+     "seenSidePx": 313.5219,
+     "tilePx": [
+      0.0,
+      14.4214,
+      159.0,
+      122.6571
+     ],
+     "tileScale": 0.3029,
+     "tileSeenSidePx": 94.9524
+    },
+    "horse_cloth_ivory_loops": {
+     "previewPx": [
+      429.0,
+      438.4703,
+      526.5,
+      402.5593
+     ],
+     "previewScale": 0.9915,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 312.9798,
+     "tilePx": [
+      0.0,
+      14.9647,
+      159.0,
+      121.5706
+     ],
+     "tileScale": 0.2994,
+     "tileSeenSidePx": 94.5181
+    },
+    "horse_cloth_copper_lozenges": {
+     "previewPx": [
+      429.0,
+      438.5873,
+      526.5,
+      402.3255
+     ],
+     "previewScale": 0.9934,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 313.3894,
+     "tilePx": [
+      0.0,
+      15.0,
+      159.0,
+      121.5
+     ],
+     "tileScale": 0.3,
+     "tileSeenSidePx": 94.6418
+    }
+   }
+  },
+  "upright_phone": {
+   "layout": "src/ui/layouts/outfitter/tab_horse_cloth_upright_phone.json",
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "pxPerPt": 3,
+   "previewRoomPx": [
+    367.5,
+    420.0,
+    441.0,
+    340.5
+   ],
+   "tileRoomPx": [
+    150.0,
+    150.0
+   ],
+   "seenSideSpread": 1.0062,
+   "tileSeenSideSpread": 1.0062,
+   "laid": {
+    "horse_cloth_crimson_sunbursts": {
+     "previewPx": [
+      367.5,
+      420.0542,
+      441.0,
+      340.3916
+     ],
+     "previewScale": 0.8384,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 262.5407,
+     "tilePx": [
+      0.0,
+      17.1103,
+      150.0,
+      115.7795
+     ],
+     "tileScale": 0.2852,
+     "tileSeenSidePx": 89.2995
+    },
+    "horse_cloth_midnight_chevrons": {
+     "previewPx": [
+      367.5,
+      421.6568,
+      441.0,
+      337.1864
+     ],
+     "previewScale": 0.8305,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 261.7314,
+     "tilePx": [
+      0.0,
+      17.6554,
+      150.0,
+      114.6893
+     ],
+     "tileScale": 0.2825,
+     "tileSeenSidePx": 89.0243
+    },
+    "horse_cloth_pine_leaves": {
+     "previewPx": [
+      367.5,
+      421.3387,
+      441.0,
+      337.8226
+     ],
+     "previewScale": 0.8321,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 262.4456,
+     "tilePx": [
+      0.0,
+      17.5472,
+      150.0,
+      114.9057
+     ],
+     "tileScale": 0.283,
+     "tileSeenSidePx": 89.2672
+    },
+    "horse_cloth_amber_steps": {
+     "previewPx": [
+      367.5,
+      420.15,
+      441.0,
+      340.2
+     ],
+     "previewScale": 0.84,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 263.3584,
+     "tilePx": [
+      0.0,
+      17.1429,
+      150.0,
+      115.7143
+     ],
+     "tileScale": 0.2857,
+     "tileSeenSidePx": 89.5777
+    },
+    "horse_cloth_ivory_loops": {
+     "previewPx": [
+      367.5,
+      421.6568,
+      441.0,
+      337.1864
+     ],
+     "previewScale": 0.8305,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 262.154,
+     "tilePx": [
+      0.0,
+      17.6554,
+      150.0,
+      114.6893
+     ],
+     "tileScale": 0.2825,
+     "tileSeenSidePx": 89.168
+    },
+    "horse_cloth_copper_lozenges": {
+     "previewPx": [
+      367.5,
+      421.7547,
+      441.0,
+      336.9906
+     ],
+     "previewScale": 0.8321,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 262.4971,
+     "tilePx": [
+      0.0,
+      17.6887,
+      150.0,
+      114.6226
+     ],
+     "tileScale": 0.283,
+     "tileSeenSidePx": 89.2847
+    }
+   }
+  }
+ },
+ "sheet": {
+  "file": "../proof/Dusk Knight - The six horse cloths of CO8, a Round picture with no row of the approved list, cut by a script and laid in the Outfitter's two rooms in the four windows, a working sheet not approved - 3324x3397.jpg",
+  "bytes": 2504590,
+  "sha256": "8e53d4eb6df499eba4a1034d00eeef0096c842c6dcaea9fc9abcb7a4a65370b2",
+  "quality": 92
+ }
+}
