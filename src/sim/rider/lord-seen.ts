@@ -1,4 +1,5 @@
-// THE LORD'S DEATH IS SEEN ON THE UPRIGHT PHONE (row O3245 of the keeper's list; the lead's ruling of Dec 11,
+// THE LORD'S DEATH IS SEEN, IN EVERY WINDOW (rows O3245 and O3274 of the keeper's list).
+// O3245, the upright phone (the lead's ruling of Dec 11,
 // 2026, 8:02 PM MT, on game-plan/ENEMIES-lords.md l.847, "Hold through the visible six-pose death and ring
 // release (`lord_death_s`, 3.0 s)", and game-plan/BALANCE-feel.md l.176, which keeps the camera on the knight
 // on the upright phone): "(a) UPRIGHT PHONE: A FAULT. ... a death outside the window is not visible;
@@ -6,12 +7,16 @@
 // death. THE CURE I SET, a working pick, logged: on the upright phone, from the final hit the camera eases to
 // the lord so that his picture stands whole inside the HUD-clear rectangle from his second key (0.50 s; the
 // keys stand at 0.00 to 2.50 s by l.43) to his last, and goes back to the knight for the settle; where he
-// stands whole in it already nothing moves." The wide windows stay as built (the keeper's word of the same
-// ruling, 8:21 PM MT).
+// stands whole in it already nothing moves."
+// O3274, the sideways windows (the lead's word of Dec 12, 2026, 4:09 PM MT, as the keeper gave it at 4:33 PM
+// MT): "O3274: YES, one rule ... O3245: under Reduce Motion the plain step": the upright phone's rule holds on
+// the three sideways windows too, the same cure. So the cure reads no shape of a window: it reads the window
+// of the tick, whatever it is. (Till that word the wide windows stayed as built, and this step asked a window
+// taller than wide.)
 //
 // HOW IT IS BUILT. The camera's step (index.ts, camera) makes the rectangle of the tick as before, the hold at
 // a map's wall included, and hands its middle here last. In a lord's death (the fight's stage 'dying', a stage
-// a lord alone has) in a window taller than wide, the middle is moved toward the NEAREST middle that holds his
+// a lord alone has), in a window of any shape, the middle is moved toward the NEAREST middle that holds his
 // picture box whole inside the HUD-clear rectangle (the window of this tick under its top strip: the view's
 // own sides and strip, read anew on every tick, nothing of a window kept), by the camera's own smooth step
 // t x t x (3 - 2t) of the way, t running from the tick of the final hit to the first tick of his second key
@@ -19,8 +24,8 @@
 // camera under it does. Where the rectangle of the tick holds him whole already the way is nothing: the
 // middle is the camera's own to the bit and no key is written, so no state of such a death moves. What the
 // middle was moved by is kept (`gaze`), and from the first tick that is no tick of his death (the ring broken,
-// the settle; a window turned on its side) it is let go by the same curve over the same time, back to the
-// camera's own middle, the knight's.
+// the settle) it is let go by the same curve over the same time, back to the camera's own middle, the
+// knight's.
 // The tick of the final hit is the contract's record of it (state.stats.bossKillTicks, src/sim/contract/
 // types.ts: the lord's lock writes it on the tick of the hit), so the way ends on his second key's own first
 // tick whichever step of the tick the hit fell in; this step 5 first sees the stage on the tick after.
@@ -32,9 +37,10 @@
 // PICK (the ruling: "goes back to the knight for the settle"; it names no time): the way back takes the time
 // of the way there (lord_death_key_every_s), so that the settle's pickup cue (victory_settle_s, the gems to
 // the rider) has him in the picture for the most of it. To undo: another setting's name in the way back.
-// PICK (the ruling does not name Reduce motion; BALANCE-feel.md l.178, "replaces zoom swoops with a gentle
-// opacity cross-fade or step cut"; ENEMIES-lords.md l.848, "No pulse, shake or zoom"): under Reduce motion
-// both ways are a cut, on the first tick of each. To undo: `still` taken out of the two shares.
+// PICK (the lead's word of Dec 12, 4:09 PM MT: "under Reduce Motion the plain step"; BALANCE-feel.md l.178,
+// "replaces zoom swoops with a gentle opacity cross-fade or step cut"; ENEMIES-lords.md l.848, "No pulse,
+// shake or zoom"): I read "the plain step" as the step cut, no ease: under Reduce motion both ways are a cut,
+// on the first tick of each, as built for O3245. To undo: `still` taken out of the two shares.
 // PICK (the plan's rows give a body a drawn length and no width, BALANCE-feel.md l.233; the scene's box,
 // src/ui/edge-marker.ts pictureBox by src/scenes/level/bodies.ts drawnHeightL, is its builder's marked pick
 // and the rules may not read a scene): the box is said again here, the same sum, and a test holds the two
@@ -117,15 +123,14 @@ function holding(at: number, lo: number, hi: number, before: number, after: numb
 /**
  * The rectangle's middle of this tick with the lord's death in it: `x`, `y` are the middle the camera made
  * (the hold at a map's wall included), `w` and `h` the rectangle's sides and `strip` the top strip's depth, all
- * in L at this tick's zoom. Null where the middle stands: no death in an upright window and nothing kept.
+ * in L at this tick's zoom. Null where the middle stands: no lord's death and nothing kept, or he whole in it.
  */
 export function lordSeenStep(state: State, ctx: Ctx, kept: LordSeenKept, x: number, y: number, w: number, h: number, strip: number): Vec | null {
   const fight = state.boss;
-  const base = state.view.base;
   const tick = state.clock.tick;
   const ticks = ctx.ticks(ctx.data.number('lord_death_key_every_s'));
   const still = optionOn(state, ctx.data, 'reduceMotion');
-  const lord = fight !== null && fight.stage === 'dying' && base.h > base.w ? enemyById(state, fight.enemyId) : undefined;
+  const lord = fight !== null && fight.stage === 'dying' ? enemyById(state, fight.enemyId) : undefined;
   if (lord !== undefined) {
     const box = pictureBoxOf(lord);
     const kills = state.stats.bossKillTicks;

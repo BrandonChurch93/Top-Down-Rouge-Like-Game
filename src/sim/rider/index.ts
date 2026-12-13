@@ -746,12 +746,13 @@ function camera(state: State, ctx: Ctx, rides = true): void {
     x = heldAtEdge(ctx, x, w, ground.x0, ground.x1);
     y = heldAtEdge(ctx, y, h, ground.y0, ground.y1, heldFoot(state, cam, easeTicks, still) * zoom);
   }
-  // A LORD'S DEATH IS SEEN ON THE UPRIGHT PHONE (lord-seen.ts; row O3245, the lead's ruling of Dec 11, 2026,
-  // 8:02 PM MT): in his death, in a window taller than wide, the rectangle made above goes to the nearest
-  // place that holds his picture whole under the top strip, and back after it. The last word on the middle,
-  // after the hold at a map's wall: he stands inside the walls, his picture no farther past a wall's face than
-  // the overscan the hold leaves, so the two are never at odds where a map has walls. Nothing where no lord
-  // dies, in a window not upright, or where he stands whole in it already: the middle is the one of above.
+  // A LORD'S DEATH IS SEEN, IN EVERY WINDOW (lord-seen.ts; row O3245, the lead's ruling of Dec 11, 2026,
+  // 8:02 PM MT, for the upright phone; row O3274, his word of Dec 12, 4:09 PM MT, one rule for the sideways
+  // windows too): in his death the rectangle made above goes to the nearest place that holds his picture
+  // whole under the top strip, and back after it. The last word on the middle, after the hold at a map's
+  // wall: he stands inside the walls, his picture no farther past a wall's face than the overscan the hold
+  // leaves, so the two are never at odds where a map has walls. Nothing where no lord dies or where he
+  // stands whole in it already: the middle is the one of above.
   const seen = lordSeenStep(state, ctx, cam, x, y, w, h, strip);
   if (seen !== null) {
     x = seen.x;
