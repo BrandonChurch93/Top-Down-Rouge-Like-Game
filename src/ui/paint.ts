@@ -1819,6 +1819,13 @@ export class ScreenPainter {
     if (fresh) spillOthers(IDLE_WORDS_BYTES);
   }
 
+  /** A word made and not drawn goes back to lie idle under its label: the next asked for like it is that one, and none is left behind. */
+  private rest(text: Text): void {
+    const list = this.pool.get(text.label) ?? [];
+    list.push(text);
+    this.pool.set(text.label, list);
+  }
+
   /** A word that lies idle under a label, taken out of where it lay: one of the screen before, else one made ahead; none where none lies. */
   protected idle(label: string): Text | undefined {
     return this.pool.get(label)?.pop() ?? this.aheadIdle.get(label)?.pop();
@@ -2548,6 +2555,9 @@ export class ScreenPainter {
   /** The lines of each seated plate of the drawing being laid, by the plate: each made once, how far they are moved together, and the lean of the line that is pushed that far. */
   private readonly stacks = new Map<Item, Stack>();
 
+  /** Where the room of a line ends that stands at its size in the room of its word, past its own box (`stackOn`, row O2902): by the line, told anew each time its plate's lines are made. */
+  private readonly pastOwn = new WeakMap<Item, number>();
+
   /**
    * The lines of a seated plate (the word the painter seats and the words with no icon on the same plate), each
    * fitted in the room after the rule, and their `lead`: the most any of them is pushed by the rule. They are
@@ -2570,6 +2580,38 @@ export class ScreenPainter {
       const rows = this.rowsAfter(one, text);
       stack.clear = Math.min(stack.clear, on.clearTo?.(rows.top, rows.foot) ?? Number.POSITIVE_INFINITY);
     });
+    // THE LINE UNDER A SEATED WORD STANDS UNDER IT, AT ITS SIZE (row O2902: on the sideways phone at Text 150 the
+    // line of the land under LEVEL SELECT stood up to 8 px left of its word). A line with no picture, one line set
+    // in the middle, that the layout lays on the middle of its seated word, and that its OWN room after the rule
+    // made smaller, filled that room: its middle was its own room's, and its word stands in the middle of the room
+    // of the order (`roomAfter`). Where the room of the order holds such a line at its size it is drawn at its size
+    // in that room (`pastOwn`: `roomAfter` reads its end there), and so goes with its word by its ink (`after`);
+    // where it does not, it is laid as before.
+    // PICK (the lead's ruling pr296 of Dec 13, 2026, 5:44 AM MT, on his order of Dec 8, 2026, 12:16 AM MT, which
+    // says where the line's ink stands and not whether the line may leave its own box to stand so; no line of the
+    // plan says it): "a line under its word MAY END PAST ITS OWN BOX, on these bounds: (1) never past the room of
+    // the order: the inner rim of the plate's face, or where the face is clear of what is painted in the rows of
+    // the lines ..., the lesser of the two; no ink on a rivet, a stud or another piece of the button; (2) nothing
+    // drawn smaller than today, and the line never larger than the size its layout names for it at that Text size
+    // ...; (3) a line that does not fit that room at its size stays where it is today ...: no cure by size".
+    // TO UNDO: take this loop out (`pastOwn` then holds nothing, and `roomAfter` reads every line's own box's end);
+    // every line is fitted in its own room as before, and tests/ui/land-line-under-word.test.ts names the lines
+    // that stand off again.
+    // The rows of the line as it stands at its size are asked too (it is taller there than it was): where a thing
+    // is painted on the face in them before that room's end, the line is laid as before.
+    const to = on.to === null ? null : Math.min(on.to, stack.clear);
+    const seatedMiddles = lines.filter((one) => one.icon !== undefined).map((one) => one.rect.x + one.rect.width / 2);
+    for (const one of lines) {
+      this.pastOwn.delete(one);
+      const own = one.rect.x + one.rect.width;
+      if (to === null || one.icon !== undefined || one.align !== 'center' || one.lines !== 1 || stack.texts.get(one)!.scale.x >= 1 || to <= own) continue;
+      if (!seatedMiddles.some((middle) => Math.abs(one.rect.x + one.rect.width / 2 - middle) <= HAIR_PX)) continue;
+      const laidIn = (width: number): Text => { this.rest(stack.texts.get(one)!); const made = this.word({ ...one, rect: { ...one.rect, x: from, width } }, true); stack.texts.set(one, made); return made; };
+      const made = laidIn(to - from);
+      const rows = this.rowsAfter(one, made);
+      if (made.scale.x < 1 || (on.clearTo?.(rows.top, rows.foot) ?? Number.POSITIVE_INFINITY) < to) laidIn(Math.max(0, own - from));
+      else this.pastOwn.set(one, to);
+    }
     for (const one of lines) {
       const text = stack.texts.get(one)!;
       const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
@@ -2594,7 +2636,8 @@ export class ScreenPainter {
    * ("where a word would not fit that room at its size: ... make nothing smaller").
    */
   private roomAfter(item: Item & { kind: 'text' }, on: SeatUnder, width: number, clear: number, text: Text): { to: number; end: number; lean: number } {
-    const own = item.rect.x + item.rect.width;
+    // Its own room's end; of a line under its word that stands at its size in the room of the order, that room's (`stackOn`, `pastOwn`: the lead's ruling pr296 of Dec 13, 2026, 5:44 AM MT).
+    const own = this.pastOwn.get(item) ?? item.rect.x + item.rect.width;
     const from = on.laid.from;
     if (on.to === null || width > Math.min(own, on.to) - from) return { to: own, end: own, lean: 0 };
     const size = item.sizePx * text.scale.y;
