@@ -24,7 +24,7 @@ import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterBand } from
 import { greatswordReach, lanceBand } from './reach';
 import { guardSpark, hitSpark, PART, steelDeath } from './steel';
 import { PER_CENT, STONE, effects, packedUpToL, paintedForL } from './said';
-import { WINGS, frostBreath, mutationShapeLines, pushStreak, rotBurst, sporePuff, steelPulse, stormSparks, trailFire } from './mutations';
+import { WINGS, frostBreath, mutationShapeLines, pushStreak, rotBurst, sporePuff, steelPulse, stormSparks, trailFire, wingLight } from './mutations';
 import type { BodyBox, BodyBoxOf, FrostStage } from './mutations';
 import { RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS, rallyPennant, statusMark } from './status';
 import type { PennantFacts } from './status';
@@ -450,6 +450,7 @@ export function mutationLines(book: FrameBook): ShapeLine[] {
     wing: (s) => greatswordCut(book, s, [wingArcDeg()], swingPaintedForL(), WINGS.tint, WINGS),
     puff: (s) => sporePuff(book, s, settingNumber(CENSER_PART_SETTING), settingNumber('weapon_ground_alpha_max')),
     streak: (s) => pushStreak(book, s, pulsePushL()),
+    wingLight: (s) => wingLight(book, s, { flashLifeTicks: sunderLifeTicks(), wingArcDeg: wingArcDeg() }),
   }, effects, { flashLifeTicks: sunderLifeTicks(), wingArcDeg: wingArcDeg(), riderBodyL: settingNumber(RINGS_PART_SETTING) });
 }
 

@@ -45,7 +45,7 @@ import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLi
 import { guardSpark, hitSpark, steelDeath, BIG, BIG_FORMS } from '../steel';
 import type { BigWords } from '../steel';
 import { bigDeathSprayWith } from '../index';
-import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, WINGS, flashOf, rotBurst, trailFire, wingsOf } from '../mutations';
+import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, WINGS, WING_LIGHT, flashOf, rotBurst, trailFire, wingsOf } from '../mutations';
 import { SWING, greatswordCut, lightAt } from '../greatsword';
 import { FLARE_DROPPED, flareLaid } from '../flare';
 import { installRider } from '../../rider/index';
@@ -906,6 +906,12 @@ let wingWay: { paint: number; light: number; shape: 'game' | 'offer'; paintAlone
 const wingOfferPainter = wingOffer(frameInfo, effects, settingNumber('rider_body_radius_L'));
 /** What the sheet's offer of the light begun at the wing last laid (dev/wings.ts, wingRooted; `wingsRooted` below): its root on the ground in L and its longest feather. */
 let wingRootedSaid: { x: number; y: number; reach: number } | null = null;
+/**
+ * THE STAND-IN FOR THE SCENE'S WORDS OF THE WING SWEEP (`wingsTold` below): what the page read on the first picture a sweep's box was drawn in, by the
+ * box's id and the sweep's tick: the box as the scene listed it there, his facing as drawn and his way on the ground of that picture, and that picture's tick.
+ */
+const wingToldAt = new Map<string, { x: number; y: number; x2: number; y2: number; facing: 1 | -1; angle: number; tick: number; since: number }>();
+let wingToldGame: WorldPainter | null | undefined;
 /** A sink that lays the paint and the added light each at a share of what its painter lays. */
 function wingSink(sink: WorldSink, paint: number, light: number): WorldSink {
   if (paint === 1 && light === 1) return sink;
@@ -4177,6 +4183,39 @@ const effectsDev = {
       if (said) wingRootedSaid = { x: said.rootX, y: said.rootY, reach: said.reach };
     });
     return { openShare, wingFrame: WING_ROOTED_FRAMES.wingFrame, horseFrame: WING_ROOTED_FRAMES.horseFrame, root: null, reachL: null, facing: need().state.rider.facing, atReach };
+  },
+  /**
+   * THE GAME'S OWN PAINTER OF THE WING SWEEP'S LIGHT ON THE WORDS THE SCENE IS TO TELL, A STAND-IN OF THE PAGE ALONE (row O2121; the lead's fx174 of Dec 13,
+   * 2026, 6:16 AM MT, (1): "(a) with Flashing on the two boxes of the look mutation_holy are listed through their life WHERE THE RULES LAID THEM ON THE SWEEPS
+   * TICK, from the knights place and way of that tick, the same on every picture of that life"; "(b) TWO WORDS MORE on the sweeps boxes in both listings ...:
+   * his facing as drawn and his way on the ground, both of the sweeps tick"; "THE WORDS ARE THE SCENE BUILDERS TO TURN"). Until his head stands the scene lists
+   * a box anew at the knight's place on every step and tells neither word, and the game's painter lays the look as it was built. From here on the page hands the
+   * game's painter each box of the look WITH the two words (`sweepFacing`, `sweepAngle`: the lead's scene242 of 6:45 AM MT) and AT the place of the first picture it was drawn in: read from the state on that picture (his
+   * `facing`; his way forward, frame.ts `wayForward`) and from the item the scene listed there. Nothing of the state or of the scene is touched; nothing of it
+   * is in the game. A STAND-IN: what it shows is read back from the drawn stills by the sheet's script, never from here. Answers what it holds.
+   */
+  wingsTold(): { by: string; wingFrame: string; painter: boolean } {
+    if (wingToldGame === undefined) wingToldGame = lookFor('shape', MUTATION_HOLY, '');
+    const game = wingToldGame;
+    wingToldAt.clear();
+    register('shape', MUTATION_HOLY, ANY, (item, sink) => {
+      if (!game) return;
+      const since = item.stateSince ?? item.endAt;
+      if (item.shape !== 'box' || since === undefined) { game(item, sink); return; }
+      const key = `${item.id}:${since}`;
+      let at = wingToldAt.get(key);
+      if (!at) {
+        const st = need().state, f = wayForward(st);
+        at = { x: item.x, y: item.y, x2: item.x2, y2: item.y2, facing: st.rider.facing < 0 ? -1 : 1, angle: Math.atan2(f.y, f.x), tick: st.clock.tick, since };
+        wingToldAt.set(key, at);
+      }
+      game({ ...item, x: at.x, y: at.y, x2: at.x2, y2: at.y2, sweepFacing: at.facing, sweepAngle: at.angle } as WorldItem, sink);
+    });
+    return { by: 'the dev page: the game\'s own painter of the look on the scene\'s item, with the two words and the place of the first picture the box was drawn in', wingFrame: WING_LIGHT.wingFrame, painter: game !== null };
+  },
+  /** What the stand-in of `wingsTold` holds: each box it has handed on, with the tick of the picture it was first drawn in and the sweep's tick the item names (the two are equal where the place is the sweep's own). */
+  wingsToldSeen(): { key: string; tick: number; since: number; facing: number; angle: number; x: number; y: number; x2: number; y2: number }[] {
+    return [...wingToldAt.entries()].map(([key, at]) => ({ key, ...at }));
   },
   /** What the offer of `wingsRooted` last laid: its root in px of the drawn window and in L from his place, and the longest feather in L and px; or null. */
   wingsRootedSeen(): { px: number; py: number; dxL: number; dyL: number; reachL: number; reachPx: number; facing: number } | null {

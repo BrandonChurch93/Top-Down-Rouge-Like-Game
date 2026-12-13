@@ -26,6 +26,7 @@
 // it joins, and the fire runs on round a turn with neither a doubled band nor bare ground (`bandOf`).
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { flareShare, paintUnder } from './flare';
+import { PART as GREATSWORD_PART, SWING } from './greatsword';
 import { BELL_PART, CENSER, CENSER_PART } from './open';
 import { clipShareOf, shareOf } from './steel';
 import { listed } from './weapons';
@@ -895,6 +896,179 @@ function sweepListed(item: WorldItem, facts: MutationFacts): { t: number; left: 
   return left > 0 ? { t: 1, left } : { t: -1, left: 0 };
 }
 
+// THE LIGHT OF THE WING SWEEP AS A SPREAD WING AT THE BLOW'S REACH, IN THE GAME: A WORKING LOOK (row O2121; the lead's fx171 of Dec 13, 2026,
+// 4:30 AM MT: "THE THIRD PANE, the offer at the blows reach in the form of a spread wing, is THE WORKING LOOK"; "(a) it is built only after
+// its feathers have an edge; a feathers own piece or the sharper streak is your pick inside your piece. (b) ... the light LIES ON THE HITS
+// GROUND and does not travel with the horse after the step the hit falls ...; keep the lights life after the hit short enough that its root
+// does not read as torn from the wing at the gallop, the count of steps your pick."; "the root is read from the knight painters wing picture
+// by its name and his picture is not moved"; "nothing of it is called finished before the look sample"). The geometry is the dev page's third
+// pane (dev/wings.ts, wingRooted with `atReach`, WING_AT_REACH), with three things changed, each a PICK below: the feather's piece, his rear,
+// and the life.
+// PICK (the lead's fx171 (a), "your pick inside your piece"; the plan names no piece for a feather; undo: lay `PULSE_PART/streak` for the
+// feather again, as dev/wings.ts does): A FEATHER IS THE GREATSWORD'S WHOLE CUT, the last key of the arc the wings are laid from
+// (`fx-greatsword/cut-<wingArcDeg>-<SWING.keys>`): a crescent with a rim, a hollow and two points, where the streak is a bundle of soft
+// strokes. No new piece and no take. It is laid along its own long line (`featherFrom` to `featherTo`, shares of its frame), its one point
+// on the arm, its rim turned to the wing's tip so that its points trail to the root, as a pinion's.
+// PICK (the lead's fx174 of 6:16 AM MT, (1)(b): "his facing as drawn and his way on the ground, both of the sweeps tick"; the names by his
+// scene242 of 6:45 AM MT: "sweepFacing (1 or -1, his facing as drawn) and sweepAngle (his way on the ground, in radians as angle is) ...
+// a reader asks whether the word is there, never whether it is nought"; "you read these two names on the boxes, no others"; undo:
+// `wingWords` answers null and the look is laid as built): HIS REAR IS READ FROM THE BOX: `sweepAngle` his way on the ground on the sweep's
+// tick, and the feathers hang toward the way he came from; `sweepFacing` the way he is drawn to face, which says on which side of his
+// place his wing's picture lies (the root). The box's own `angle` and `facing` are not read for it. A box that lacks either word (as the
+// scene lists it today) is laid as the look was built: the two crescents of `wingsOf`.
+// PICK (the lead's fx171 (b), "the count of steps your pick"; undo: `lightT`): THE LIGHT'S LIFE IS THE LIFE THE DATA NAMES FOR A FLASH OF ONE
+// TICK (`flashLifeTicks`: index.ts, sunderLifeTicks), counted from the sweep's tick by the item's own `t`; it is whole on the hit's step,
+// opens to its whole length by `openBy` of that life, and thins evenly to nothing from `fadeFrom` of it: the root is whole while his wing
+// is still by it and the light is nearly out when he has ridden on.
+export const WING_LIGHT = {
+  /** The knight painter's picture the root is read from, by name: the middle of his spread wing as it is drawn about his place. His picture is not moved. */
+  wingFrame: 'mount-destrier/wing-spread-horse-gallop-1',
+  /** Each feather, from the tip inward: where on the arm it hangs (a share of the reach), its turn from the arm toward his rear in degrees, its length (a share of the reach). As WING_AT_REACH. */
+  hang: [0.6, 0.58, 0.53, 0.46, 0.37, 0.27, 0.17, 0.08],
+  turn: [0, 11, 24, 39, 54, 67, 77, 84],
+  long: [0.4, 0.42, 0.43, 0.44, 0.44, 0.42, 0.38, 0.32],
+  /**
+   * A feather's strength: whole at the root, this share of it where the outermost hangs. PICK (the lead's fx171: "Show it on the palest paving";
+   * the plan names no strength for it; undo: 0.28 here, as WING_AT_REACH has it, and body 0.45, glow 0.5 below, as this light was first laid): set on the game's own stills
+   * of the palest paving (level 1.5), where at the pane's strengths the outer feathers were lost to a glance and the wing did not say its reach.
+   */
+  tipShare: 0.5,
+  /** The feather's piece: its end on the arm and its point, as shares of its frame (set on the pack's own picture of the cut: the middles of its paint's lowest and topmost rows; the sheet's script measures them anew). */
+  featherFrom: [0.334, 0.95], featherTo: [0.34, 0.029],
+  /** A feather's paint under its light, its added light, and its paint where the light is not laid (reduced, off). */
+  feather: { body: 0.62, glow: 0.7, alone: 0.8 },
+  /** Under each feather one soft streak of the vane's height (`vane` of the reach, by `softWide`), at this share of the feather's strength: neighbours run into one vane, the edges stay the cut's. */
+  vane: 0.24, softWide: 1.9, featherSoft: 0.1,
+  /** The arm, the wing's leading edge: the steel line's streak from the root to the reach, laid twice (soft and core), at these shares of a feather's height and strength. */
+  armHigh: 0.7, armShare: 0.8, softShare: 0.2, coreShare: 0.45,
+  streak: { body: 0.34, glow: 0.5, alone: 0.7 },
+  /** The plumes, the soft body of the light at the root: the cut's middle key laid as one picture from the root (as WING_ROOTED's and WING_AT_REACH's). */
+  plumeFrom: [0.378, 0.083], plumeTo: [0.785, 0.961],
+  plumeTurn: [20, 48, 74], plumeLong: [0.36, 0.3, 0.24],
+  plume: { body: 0.3, glow: 0.42, alone: 0.5 },
+  /** On the hit's step the wing is this share of its length and its fan this share of its spread. */
+  foldLong: 0.42, foldTurn: 0.5,
+  /** The shares of the light's life by which it is open to its whole length, and from which it thins evenly to nothing. */
+  openBy: 0.3, fadeFrom: 0.4,
+} as const;
+
+/** The two words of the sweep's tick on a box of the sweep (src/contracts/world.ts, THE LIGHT OF THE WING SWEEP), read here by their names: the scene's builder lays them. */
+type SweepWords = { readonly sweepFacing?: number | undefined; readonly sweepAngle?: number | undefined };
+
+/**
+ * His facing as drawn and his way on the ground on the sweep's tick, as a box of the sweep tells them (`sweepFacing`, `sweepAngle`), or null
+ * where either word is not there or the box has no length. Asked whether the word is there, never whether it is nought; no other word of
+ * the item is read for his way or his facing.
+ */
+export function wingWords(item: WorldItem): { facing: 1 | -1; wayX: number; wayY: number } | null {
+  const told: WorldItem & SweepWords = item;
+  if (item.shape !== 'box' || told.sweepFacing === undefined || told.sweepAngle === undefined) return null;
+  if (!(Math.hypot(item.x2 - item.x, item.y2 - item.y) > 0)) return null;
+  return { facing: told.sweepFacing < 0 ? -1 : 1, wayX: Math.cos(told.sweepAngle), wayY: Math.sin(told.sweepAngle) };
+}
+
+/**
+ * The share of the light's life gone at this picture, or -1 where it is over. A box listed through a life of its own (`stateSince`, `until`,
+ * no end named: the listing with Flashing on) is read by its `t`, the light's life being the first `flashLifeTicks` of that life and no more
+ * than the whole of it; every other box as `flashT` says (the one-tick box the scene keeps under reduced and off: over its kept time).
+ */
+function lightT(item: WorldItem, sink: Pick<WorldSink, 'now'>, facts: MutationFacts): number {
+  if (item.endAt === undefined && item.keptUntil === undefined && item.stateSince !== undefined && item.until !== undefined) {
+    const life = item.until - item.stateSince;
+    const own = Math.min(facts.flashLifeTicks, life);
+    if (!(own > 0)) return -1;
+    const age = clamp01(item.t) * life;
+    return age < own ? age / own : -1;
+  }
+  return flashT(item, sink, facts);
+}
+
+/**
+ * The wing sweep's light as a spread wing (WING_LIGHT, above) on a box of the sweep that tells his way; nothing on any other item, and nothing
+ * where the pack holds no picture of his wing, no streak or no cut of the wings' arc. Reads the item and the book; changes nothing.
+ */
+export function wingLight(book: FrameBook, settings: SettingsOf, facts: MutationFacts): WorldPainter {
+  const L = WING_LIGHT;
+  const featherName = facts.wingArcDeg === undefined ? null : `${GREATSWORD_PART}/cut-${facts.wingArcDeg}-${SWING.keys}`;
+  const plumeName = facts.wingArcDeg === undefined ? null : `${GREATSWORD_PART}/cut-${facts.wingArcDeg}-${SWING.keys - 1}`;
+  return (item, sink): void => {
+    const said = wingWords(item);
+    if (!said || !featherName) return;
+    const f = book(`${PULSE_PART}/streak`), wing = book(L.wingFrame), feather = book(featherName);
+    if (!f || !(f.wL > 0) || !wing || !feather || !(feather.wL > 0) || !(feather.hL > 0)) return;
+    const t = lightT(item, sink, facts);
+    if (!(t >= 0) || t >= 1) return;
+    const hx = item.x2 - item.x, hy = item.y2 - item.y;
+    // his place on the sweep's tick: the box's near end. The root: the middle of his spread wing as its frame is drawn about his place the way he faces
+    const px = item.x - hx, py = item.y - hy;
+    const rootX = px + said.facing * (0.5 - wing.ax) * wing.wL, rootY = py + (0.5 - wing.ay) * wing.hL;
+    // the arm: from the root to the middle of the box's far short side, where the rules' hit ends
+    const tipX = item.x2 - rootX, tipY = item.y2 - rootY;
+    const reach = Math.hypot(tipX, tipY);
+    if (!(reach > 0)) return;
+    const wx = tipX / reach, wy = tipY / reach;
+    const open = L.openBy > 0 ? clamp01(t / L.openBy) : 1;
+    const ease = 1 - (1 - open) * (1 - open);
+    const left = t <= L.fadeFrom ? 1 : clamp01(1 - (t - L.fadeFrom) / (1 - L.fadeFrom));
+    const alpha = left * Math.min(1, settings(sink).brightness);
+    if (alpha <= 0) return;
+    // the added light: not laid under `flashing` reduced or off; with `on` at the game's share, the paint raised under it (flare.ts)
+    const share = flareShare(sink);
+    const both = (frame: string, x: number, y: number, w: number, h: number, rot: number, a: number, of: { body: number; glow: number; alone: number }, ax: number, ay: number): void => {
+      sink.picture(frame, x, y, w, h, rot, WINGS.tint, share > 0 ? paintUnder(a * of.body, a * of.glow, share) : a * of.alone, ax, ay, false);
+      if (share > 0) sink.picture(frame, x, y, w, h, rot, WINGS.tint, a * of.glow * share, ax, ay, true);
+    };
+    // the streak comes to its point at its left end and is laid by its right end: the broad end on the root or on the arm, the point outward
+    const streak = (len: number, high: number, way: number, part: number, atX: number, atY: number): void => both(`${PULSE_PART}/streak`, atX, atY, len, high, way + Math.PI, alpha * part, L.streak, 1, f.ay);
+    // toward his rear on the ground: against his way, whatever way he is drawn to face
+    const rearX = -said.wayX, rearY = -said.wayY;
+    // the arm's way turned toward his rear by `turn`, as a unit
+    const wayOf = (turn: number): { x: number; y: number } => {
+      const x = wx * Math.cos(turn) + rearX * Math.sin(turn), y = wy * Math.cos(turn) + rearY * Math.sin(turn);
+      const long = Math.hypot(x, y);
+      return long > 0 ? { x: x / long, y: y / long } : { x: wx, y: wy };
+    };
+    const unfold = L.foldLong + (1 - L.foldLong) * ease, spread = L.foldTurn + (1 - L.foldTurn) * ease;
+    const plume = plumeName ? book(plumeName) : null;
+    if (plumeName && plume && plume.wL > 0 && plume.hL > 0) {
+      // the piece's own long line, from its broad end to its point, in the frame's own L
+      const vx = (L.plumeTo[0] - L.plumeFrom[0]) * plume.wL, vy = (L.plumeTo[1] - L.plumeFrom[1]) * plume.hL;
+      const nat = Math.hypot(vx, vy), own = Math.atan2(vy, vx);
+      for (let i = 0; i < L.plumeTurn.length; i++) {
+        const d = wayOf((L.plumeTurn[i] ?? 0) * spread * DEG);
+        const k = (reach * (L.plumeLong[i] ?? 0) * unfold) / nat;
+        both(plumeName, rootX, rootY, plume.wL * k, plume.hL * k, Math.atan2(d.y, d.x) - own, alpha, L.plume, L.plumeFrom[0], L.plumeFrom[1]);
+      }
+    }
+    const arm = reach * unfold, high = reach * L.vane * unfold, outer = L.hang[0] ?? 1;
+    const armWay = Math.atan2(wy, wx);
+    streak(arm, high * L.armHigh * L.softWide, armWay, L.softShare * L.armShare, rootX, rootY);
+    streak(arm, high * L.armHigh, armWay, L.coreShare * L.armShare, rootX, rootY);
+    // the feather's rim is turned to the wing's tip: the piece is mirrored by the side of the arm his rear lies to
+    const m = wx * rearY - wy * rearX >= 0 ? -1 : 1;
+    const vx = m * (L.featherTo[0] - L.featherFrom[0]) * feather.wL, vy = (L.featherTo[1] - L.featherFrom[1]) * feather.hL;
+    const nat = Math.hypot(vx, vy), own = Math.atan2(vy, vx);
+    for (let i = 0; i < L.hang.length; i++) {
+      const at = (L.hang[i] ?? 0) * arm, d = wayOf((L.turn[i] ?? 0) * spread * DEG);
+      // no more than the hit: a feather goes no further to his rear than the box's half width (the item's own `size`)
+      const back = d.x * rearX + d.y * rearY;
+      const len = Math.min(reach * (L.long[i] ?? 0), back > 1e-6 && item.size > 0 ? item.size / back : Infinity) * unfold;
+      const part = 1 - (1 - L.tipShare) * (outer > 0 ? (L.hang[i] ?? 0) / outer : 0);
+      const atX = rootX + wx * at, atY = rootY + wy * at, way = Math.atan2(d.y, d.x), k = len / nat;
+      streak(len, high * L.softWide, way, L.featherSoft * part, atX, atY);
+      both(featherName, atX, atY, m * feather.wL * k, feather.hL * k, way - own, alpha * part, L.feather, L.featherFrom[0], L.featherFrom[1]);
+    }
+  };
+}
+
+/** The Holy line's shape: the spread wing (`light`) on a box that tells his way, and the look as it was built (`built`: the two crescents) on every other. */
+export function wingsAs(light: WorldPainter | null, built: WorldPainter): WorldPainter {
+  return (item, sink): void => {
+    if (light && wingWords(item)) light(item, sink);
+    else built(item, sink);
+  };
+}
+
 /** A sink that lays every picture at `share` of its strength, paint and light alike, and is the sink itself in every other word. */
 function thinned(sink: WorldSink, share: number): WorldSink {
   return new Proxy(sink, {
@@ -1384,6 +1558,8 @@ export interface MutationPainters {
   puff(settings: SettingsOf): WorldPainter;
   /** The streaks by a body the steel line's pulse pushed (pushStreak), on the look's capsule; a fit without it lays nothing there. */
   streak?(settings: SettingsOf): WorldPainter;
+  /** The wing sweep's light as a spread wing (wingLight), on a box that tells his way; a fit without it lays the look as built on every box. */
+  wingLight?(settings: SettingsOf): WorldPainter;
 }
 
 /** A capsule of ONE tick under a painter that reads its two ends, its size and `t`: its `t` counted as `flashT` says. */
@@ -1415,7 +1591,7 @@ export function mutationShapeLines(of: MutationPainters, settings: SettingsOf, f
     { look: MUTATION_FROST, painter: breathOf(of.gust(settings), facts) },
     { look: MUTATION_STEEL, painter: streak ? (item, sink): void => { if (item.shape === 'capsule') streak(item, sink); else pulse(item, sink); } : pulse },
     { look: MUTATION_STORM, painter: flashOf(of.sparks(settings), facts) },
-    { look: MUTATION_HOLY, painter: wingsOf(of.wing(settings), facts) },
+    { look: MUTATION_HOLY, painter: wingsAs(of.wingLight ? of.wingLight(settings) : null, wingsOf(of.wing(settings), facts)) },
     { look: MUTATION_BLIGHT, painter: flashOf(of.puff(settings), facts) },
   ];
   return lines.map((l) => ({ look: l.look, painter: listed(l.painter) }));
