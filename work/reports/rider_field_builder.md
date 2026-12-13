@@ -1,3 +1,131 @@
+## Dec 13, 2026, 2:51 AM MT: ROW O3546, THE BARREL LEFT FAR BEHIND (92fa3e53 red, ef54ea18 the cure): A MOVER
+
+A NEW NAME, agent/rider-field-o3546-barrel, over e5bfadded79b7ad0c778441e1738f801045bd6d0 (my head
+agent/rider-rise-pool-stays, at origin since 2:02:05 AM after floor reader 9's PASSED of 1:58:45 AM). The second
+of the chain of three. Three commits and this record:
+- 92fa3e5358624e3274c751fb9a289b000f94ab5c, the RED test alone: tests/sim/field/food-barrel-far.test.ts (387/0);
+- ef54ea185656839388fd6d0a6b346ada394085dd, the cure: src/sim/field/index.ts (64/0), tests/sim/field/food-watch.ts
+  (18/4), tests/sim/field/food-held-ride.test.ts (98/17);
+- ec15664ab72ad6dde6ac770fbb481746e2941ab4, comments alone: tests/sim/rider/rise-pool-ride.test.ts (10/1), the marks
+  floor reader 9 named as owed at his PASSED of e5bfadde.
+
+1. THE RULE (the lead's rf124 (1) of 1:27 AM and his ruling rf125 of 1:38 AM, by Brandon's yes of 12:09 AM; his
+   and no pick of mine): a food breakable that lies more than `despawn_far_margin_L` beyond the visible screen
+   edge, unbroken, continuously for `despawn_far_delay_s`, is taken off the field with no event and no reward;
+   its place of `food_field_cap` is free from that step; nothing is laid in its stead, the next food opportunity
+   lays by the plan's schedule. No new setting. A standard breakable, a loose food, a carrier and a mark that
+   waits are not read by it. In the code: `farBarrels` (src/sim/field/index.ts), called in the field's clean-up
+   before `schedule`; `FieldOwn.propFar` keeps, by the prop's id, the world tick each far food breakable was
+   first found far, and is absent while none is.
+
+2. MY PICKS, each inside my piece, each with its PICK mark and its undo in the code:
+   P1 (src/sim/field/index.ts, at farBarrels). The ruling and BALANCE-feel.md l.400 say "more than the margin"
+      and "continuously for" the delay and not on which tick the count is full. Read as the enemies' far removal
+      reads the same pair (src/sim/enemies/index.ts, cleanUp): the box (centre and radius) lies MORE than the
+      margin past the view's edge; the first tick it is found so is kept; it is off on the first tick found so
+      that is the delay or more past that one; a tick that finds it nearer drops the count. REASON: one far
+      pair, one way of counting it. UNDO: the two comparisons.
+   P2 (the same place). "Its place is released at that step" names no order within the step: it runs BEFORE the
+      schedule of the same step, so an opportunity that falls due on the tick a breakable leaves finds the
+      place free (the schedule's own placing, none "in its stead"); and it runs with the wave clock held too,
+      as the enemies' does. REASON: "released at that step" is true for every reader of the step, the schedule
+      first of them. UNDO: call it after `schedule`.
+   P3 and P4 (tests/sim/rider/rise-pool-ride.test.ts, at STAYS and at clearOf; floor reader 9's (d)): the two
+      readings of that test that were picks without a mark. A pool that stays is told by the contract's `once`
+      alone; clause (16) asks its hit only of a pool he was clear of after his rise. Each bounds what the test
+      asks and moves no rule; the undo is written at each. His (e) is done too: the comment at HURT names
+      game-plan/BALANCE-feel.md l.188.
+   NO MARK, and said so to floor reader 9: the red test's reading of "how far and how long" is P1 itself, held
+   by the test and marked where it is made, in the code.
+
+3. THE CLAUSES OF MY OWN THAT TURNED WITH THE RULE (tests/sim/field/food-held-ride.test.ts; with the cure and
+   before the rewrite: exit 1, 6 failed, 35 passed, 2:10:18 to 2:19:19 AM). Each held that a breakable a knight
+   rode away from stands to the level's end, which the ruling ends. None is another owner's test.
+   - (3): never more than the limit, of the stander and of the kiter on both seeds; that the ride comes to the
+     limit, of the stander, and of the kiter on a seed of the bed (it was: of both on the first seed).
+   - (9), the kiter's two seeds: each breakable he did not break stands where it was laid or LEFT from there,
+     the delay full; one left on each seed; an opportunity is skipped only with the limit full. The stander's
+     (9) stands as it was, with "none left" added.
+   - (34), NEW: what is left of the finding where the seeds show it: the limit full of LOOSE food alone, no
+     breakable in it, and every opportunity from then to the level's last skipped.
+   - (35), NEW: the seeds hold a ride of the kiter to the level's last opportunity with none skipped.
+   - (28), (32): a breakable the one who sees never saw stands at the level's end OR left the field.
+   - (29): what stood when an opportunity fell due is counted less what had left by then; "standing to the
+     ride's end" is asked no more. (No opportunity of his is skipped on either seed now, so this part of (29)
+     asks of nothing on today's rides; (33) holds that such a ride is there.)
+   THE WATCH (tests/sim/field/food-watch.ts): `FoodRide.left`, each food breakable that stood before a clean-up
+   and not after it (the clean-up breaks nothing); `Due.before` is what lay before the call less what left in
+   it; "laid" is read by a new id, since a call can now take one off and lay one.
+
+4. MEASURED, Dec 13, 2026, MT, each alone, niced, the flag set, --fsModuleCache=false, nothing beside it:
+   - food-barrel-far.test.ts on the red tree: exit 1, 20 failed, 4 passed (1:56:45 to 2:01:46 AM); green as it
+     stood: (1) and (12) at each view. With the cure: exit 0, 24 passed (2:03:07 to 2:08:08 AM).
+   - food-held-ride.test.ts as committed: exit 0, 43 passed, none failed, none skipped (2:31:32 to 2:40:21 AM).
+   - with the cure and the watch (2:09:42 to 2:22:40 AM, each exit 0, none failed, none skipped), of
+     tests/sim/field: ground 36, rest-clauses 1, schedule-held 11, first-ten 23, contract3 15, food-whole 11,
+     carrier-natural 7, ring-band 36, owed-in-hold 9, tactical 13; tests/engine-math 15; others', read and not
+     touched: tests/sim/integration/food-ride.test.ts 35, tests/data/food-in-play.test.ts 3.
+   - tests/sim/rider/rise-pool-ride.test.ts with its marks, whole, no -t: exit 0, 32 passed, none failed, none
+     skipped (2:40:29 to 2:50:41 AM).
+   - the whole type check (node_modules/.bin/tsc --noEmit): exit 0 on the red tree (2:02:10 to 2:02:37 AM); exit
+     0 with every file of the three commits on disk (2:30:55 to 2:31:26 AM). No narrow type check was made.
+   NOT RUN: npm test whole, npm run build, skips --check, picks --check, the stored rides, npm run bots, the
+   play proof, any picture; the rest of tests/sim/field and every other folder. src/data/MANIFEST.json is not
+   moved. A MOVER: a ride on which a food breakable is left far behind carries another state from that tick on;
+   the stored rides are not renewed here (the lead's one renewal). One that names food:
+   tests/sim/boss/wayout-real-reader.reave-bed.json.
+
+5. THE TWO LINES OF rf125 (6):
+   (a) Can the plan's placing set a food breakable beyond the margin at its birth? STATED, by reading placeProp
+       and src/sim/field/solids.ts (freePlaceAlong): on open ground it is born `spawn_ring_margin_L` and its
+       radius past the edge, far inside the margin; where a solid lies there it is carried on along its
+       bearing, and no line bounds that against the far margin, so in principle YES. MEASURED: clause (12) of
+       the new test, on the bed's kiter's rides of level 1 (both seeds, both views): none is born beyond it.
+       Any other ride: UNKNOWN.
+   (b) Does the same fault stand for loose food on the ground? YES, MEASURED and held by clause (34): on the
+       bed's second seed the kiter leaves three foods lying (two of carriers he killed, one of a breakable he
+       broke), they fill the limit, and the level's last two opportunities are skipped. No line takes a loose
+       food off (l.118, "Drops stay until taken"); clause (8) of the new test holds that this row does not
+       touch it. A row of its own.
+
+6. ONE SHEET OF WHAT A PLAYER SEES (the rides of food-held-ride.test.ts, level 1 of land 1, the data's own
+   start of the view; the figures are of one probe of mine at 2:23 to 2:28 AM, removed after, STATED where no
+   clause is named):
+   - A food barrel is laid a little past the edge of the screen, with nothing on the screen to say where. A
+     knight who rides on is more than the margin away within a second or two, and the barrel is off the field
+     the delay after: on these rides between about five and twelve seconds after it was laid.
+   - It no longer costs him a place of the three for good. The kiter's first seed, which before this row had
+     its last opportunities skipped, now has none skipped and every odd one lays its barrel (35).
+   - But the food of a barrel he rode away from he never has. The kiter: four laid, four left, none broken
+     (first seed); three laid, two left, one broken (second). The one who reads the screen: four laid, one seen
+     and broken, three left unseen (first seed); four laid, three broken, one left unseen (second). (9) and
+     (28) hold the shape of this, not the counts.
+   - What still starves a knight who does not turn back: food he leaves LYING (5 (b)).
+   Whether a barrel laid out of sight behind a moving knight is the food the plan means him to have is not
+   this row's and not mine to rule: one line of it goes to the lead with the hand-in.
+
+7. WHAT ELSE STOOD IN THIS HOUR:
+   - Floor reader 9's PASSED of e5bfadde named, with no bar: (a) the three controls of e02415ca did not ride
+     the committed text by a sum taken before them (the md5 is taken before every ride since); (b) the controls
+     rode at the data's start alone; (c) no teeth shown for (13), (17) and parts of (14) to (16); (d) and (e),
+     cured by ec15664a; (f) a base blob his seat did not hold. (a) to (c) stand as he named them: NOT DONE.
+   - Asks answered by reading, nothing built: the scene builder (2:08 AM: where a pool's mark lies, Hazard.mark;
+     nothing of the state is to be reinstated at a rise); the boss builder (2:17 AM: a barrier leaves at its
+     `until` for every maker, tests/sim/field/barriers.test.ts; his own disk on the real loop is no test of
+     mine); the keeper (2:37 AM: row O3498's rest, a Venom Toad's own pool at a fall and a rise, is mine, a test
+     alone beside rise-pool-ride.test.ts, third in my order after O3546 and O2980; not begun).
+   - ROW O2980 with O3021 (the gold of a first defeat): NOT BEGUN in the tree. It waits on the data builder's
+     head (the setting `first_defeat_least_gold`, addendum 060; no name at origin told to me yet). Held ready
+     in scratch, NOT RUN: a test of eight clauses and the cure. The contract builder's head cb27ab96 is fetched
+     (K1's GO, 1:51 and 1:53 AM) and not joined: the join is asked of K1 with its trial first.
+   MY SLIPS:
+   - S2's bound of 5,000,000 B a scratch folder: the log of the red ride, /tmp/o-box/o3546/red1.log, was
+     41,614,665 B (the diffs of twenty red clauses) from 2:01 to 2:32 AM. Found by a du at 2:32 AM; its titles
+     and counts kept (red1.small.txt, 50 lines), the file removed by its whole path under S10: free 10,327 MB
+     before, 10,366 MB after. A red ride's log is read for size at its end from now on.
+   - The 30-minute push: my last push was 2:02:05 AM. Nothing of this head could be pushed before its PASSED
+     (S6), so the rule lay unmet from 2:32 AM until the push of this head.
+
 ## Dec 13, 2026, 1:54 AM MT: ROW O3361, A POOL THAT STAYS, RIDDEN AT A RISE (e02415ca, A TEST ALONE); rf124, rf125 TAKEN
 
 A NEW NAME, agent/rider-rise-pool-stays, over 97ab83ff47760ec248020be606384959c6af329c (my rules head of the
