@@ -101,6 +101,97 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: OWED SMALL THINGS IN ONE HEAD: THE LEAVE AT `paused` WRITTEN DOWN, `AHEAD` TOLD OUT, THE STALE WORD "SINK" TURNED, A STALE COUNT OUT OF MY SKIPS ROW. NO RULE OF THE GAME CHANGES. AND: CLAUSE 3'S TWO LINES SEEN RED; THE KEEPER'S PICK 1755 READ. (11:18 PM MT, Dec 12, 2026)
+
+THE ORDER: the lead's br221 (my own open rows first; where none can be built before the ninth lands, the
+keeper's) and rule 24. The keeper's PICK 1755 (10:17 PM MT) named three rows of my field; all three stand
+built (below). His lot ASU (O760, the scene builder's) was lent at 10:50 PM MT and withdrawn by him at
+10:51 PM MT; nothing of it was built. Named to the lead as the row begun between 10:51 and 10:53 PM MT
+(no clock read at the send): the things my
+records named OWED "in my next head that touches them".
+
+THE HEAD, on agent/boss-2-rows over da206695cabbf16c8a424c1ed0b0a98b4f68a48a:
+- 08d72fee5b3a9798d248d9b020a3167310b70f94 (four paths; no cure, so no red first):
+  - `src/sim/boss/warlord.ts` (8 in, 2 out): at the bag's key `paused` the leave given by name to
+    `warlord-la2.ts` (the bosses' builder's O3479; my YES of 10:09 PM MT) is written down; `AHEAD` is
+    exported, so that a signature that writes a word a tick ahead names this one and types none of its own.
+  - `src/sim/boss/beat.ts` (5 in, 1 out): `BeatSeams.tick` said "The signature writes its own key only"; it
+    says now that a key of the role's bag is written only where the role's file gives leave by name.
+  - `tests/sim/boss/barrier-id-real-field.test.ts` (9 in, 9 out): "sink" was the test's word and not the
+    plan's (ENEMIES-bosses.md l.161 "cleared at once"; the keeper's row O3497, where the plan's word
+    decides sunk or flat): nine places say cleared, five of them titles, four comments. No check changes.
+  - `tests/tools/skips.list.ts` (1 in, 1 out), my own row of `entry-key-sounds-ride.test.ts`: its words
+    named "the 15 sounds" owed, a count gone stale with each sender; it names the file's list.
+- this record.
+
+WHAT A PLAYER SEES: nothing. No line that is run changes but the word `export`.
+NOT A MOVER: no state, no event and no number changes. No file of src/data, replays/ or judged/; the
+MANIFEST is not touched.
+NOT IN THIS TREE: the signature's lines that use the leave stand in the bosses' builder's head
+5b4974f5834b7c1cb06c04d949d6d7cc02f49247 (origin agent/boss_builder-o3030-one), not under this head. On
+this tree no signature writes `paused`; the comment tells the leave, which stands whether his head has
+landed or not. His to do when he joins: import `AHEAD` in the place of a constant of his own.
+
+MEASURED on the tree of 08d72fee, Dec 12, 2026, each alone:
+- tsc --noEmit 0 (10:53:00 to 10:53:25 PM MT); `tests/sim/boss/barrier-id-real-field.test.ts` 13 of 13
+  (10:53:31 to 10:53:42); node tools/skips.mjs --check exit 0, PASS (10:53:47 to 10:53:56);
+  `tests/tools/skips.test.ts` 16 of 16 (10:54:05 to 10:54:24).
+- THE WHOLE of tests/sim/boss (my own rule: a head that changes a role's src), alone on my seat, on the
+  deputy's line (floor reader 9, 10:56:57 PM MT), ONE try, by the copy with the limit, 10:56:59 to 11:18:04 PM MT,
+  1,265 s: exit 0, stopped 0; Test Files 486 passed, 5 skipped, 0 failed of 491; Tests 8,265 passed, 12
+  expected fail, 157 skipped, 7 todo of 8,441. Lowest free 2,456 MiB, 2,519 MiB after (df -BM); /dev/shm
+  empty before and after. SAID AS IT WAS: the deputy withdrew his line at 10:57:14 PM MT, the prober having
+  kept the folder's whole for himself; the ride was begun by then; the prober read the script and let it
+  ride on (his word of 10:57:56 PM MT).
+NOT RUN: npm test, the build, the page check, the stills, the stored rides' replay, the sound's tests.
+A SLIP OF MINE: the nine turns of the test file were made by the editor, called nine times from one
+orchestrating cell and not one by one; said to the deputy in the ask for the whole.
+
+### CLAUSE 3'S TWO LINES ARE SEEN RED (floor reader 9's remark (2) on the close of da206695)
+
+The record of O3497 below and my mail to the lead of 10:48 PM MT name the two lines added to clause 3 of
+`tests/sim/boss/skylord-block-what.test.ts` (the bag's blocks, the bag's gone) NOT SEEN RED: the red stopped
+one line before them. PROBED on the tree of da206695, two turns of `src/sim/boss/skylord.ts`, holdBlock, by
+the editor, nothing committed, the file ridden alone after each, `skylord.ts` restored to HEAD after each
+(md5 91f6b955ba8963bedb1cdf8f6f9a119e, status 0 lines). MEASURED:
+- Pa, the held block taken out of the bag after it is raised again (10:49:38 to 10:49:45 PM MT): 1 failed,
+  6 passed, 7 skipped of 14; red at l.167, the bag's blocks.
+- Pb, a gone row written for it (10:49:59 to 10:50:06 PM MT): 1 failed, 6 passed, 7 skipped of 14; red at
+  l.168, the bag's gone.
+BOTH SEEN RED. Named to the deputy before and after, and to the lead in the line of the row begun.
+
+### THE KEEPER'S PICK 1755, READ: ALL THREE STAND BUILT (said to him between 10:48 and 10:49 PM MT)
+
+- O3286 (the test owed: a scene with the ring off both axes): e4d6df85c4bb756ee9e75ad8e4031dea19343fe2,
+  `tests/sim/boss/giant-sweep-wall-hold.test.ts`, 16 tests. Under this head; NOT under main
+  02dfdff035c829feb1a1b9021385ca3a125d15e6 (MEASURED by ancestry at 10:47 PM MT). The scene is one of the
+  way-out check, none of the lee: my pick of Dec 12, 12:24 AM MT, in the record of that head below. The
+  elites' builder asked (his mail stamped 10:55 PM MT) to build it on the lead's loan; told NO, it stands
+  built.
+- O2045 (the Muster line's row, the strip cut by the round wall): 822b148ccb05fa9719c82900acb66ff2dd38ef49,
+  `warlord.ts`, rowOf, the contract's box from the aisle's edge to the wall. Under main 02dfdff0, MEASURED.
+- O783 (the box readers): 07d9eae94804c841743afead1320eae2368f815a (ownShape hands a box on; Frame.wayOut
+  and BeatMark.shape are AnyShape) and b67c5f04b7a8df1c6271f7502f3c191918eb4a3c (a lane is the box). Both
+  under main 02dfdff0, MEASURED; held by `tests/sim/boss/roles.test.ts` and `box-marks.test.ts`.
+- O3263: nothing built; the knight's painter has named no picture (the lead's br211).
+THE KEEPER'S QUESTION OF 10:31 PM MT (pb117 (2)): no key of B447 or B429 is typed by my hand. READ: the
+boot suction's sender (`warlord.ts`, the seam `entry`) asks `entryKeyBegins` of `role.ts`, which reads the
+key from the data by name; the figure stands in `src/data/views.json` alone, a file not mine, come by the
+join of the data builder's head. B429 is said by `beats.ts` with no key. If the data's line of B447 is
+withdrawn, the sender stops aloud (entryKeyBegins throws on a cue whose row names no key): then the
+sender's line goes out in the head of that join, a failing test first.
+
+STILL OWED BY ME, waiting on others: the senders of PICK 1687 (Land 1 first) after the data builder's
+number and line; O3388, B020, B108, B363 after the ninth is main; the reader by body beside entryKeyOf
+(O3496) over the data builder's door, which stands at origin since 10:56 PM MT as
+e35d3c439d953f3b37bcb0bb4213ff36455d549d over the third cut (his mail, STATED; not held by my tree, no
+fetch made); the five "sender" words struck in tests/sound/entry-keys.json in my
+first head that holds both lines; the scan for the constant of the wayout file on the joined tree, at the
+prober's hour; the test of the pose words after fe68830f is in main; O3263. Waiting on nobody, not in this
+head: B403's second moment; the Ogre's set not swept by seed 19; the 46 files outside the sweep's lists
+not run under a change.
+
+
 ## J2: O3497, MOVER BY KIND: A FALLEN BLOCK A SWOOP'S LANE ENDS AT IS TOLD MOVED, NOT LOWERED: NOTHING ENDED. A FAILING TEST FIRST. AND THE PROBE OF O3453'S SIX CHECKS (br222). (10:44 PM MT, Dec 12, 2026)
 
 THE ORDER: the keeper's row O3497 (his mail of Dec 12, 2026, 9:59 PM MT: "THE ELEVEN CALLS that tell the
