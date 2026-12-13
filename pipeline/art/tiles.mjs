@@ -41,7 +41,7 @@ import { alphaBox, clearHidden, crop, resize } from './lib/image.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 /** Where the list lies, where the pictures are written, and the menus' recipe their rows stand in. */
-export const TILES = { list: 'assets-src/pictures/tiles.json', out: 'assets-src/pictures/tiles', recipe: 'assets-src/pictures/recipe.json', parts: 'assets-src', manifest: 'part.json', rules: 'src/data/ui/rules.json', passed: 'pipeline/art/held.json', row: 'picture.', kind: 'enemy' };
+export const TILES = { list: 'assets-src/pictures/tiles.json', out: 'assets-src/pictures/tiles', recipe: 'assets-src/pictures/recipe.json', parts: 'assets-src', manifest: 'part.json', layers: 'layers.json', rules: 'src/data/ui/rules.json', passed: 'pipeline/art/held.json', row: 'picture.', kind: 'enemy' };
 /** How a composed file names a picture, and the tail of a larger cut of it (src/ui/menu-pictures.ts l.38 to l.42). */
 const COMPOSED_AT = 'art/cache/';
 const KIND = '.webp';

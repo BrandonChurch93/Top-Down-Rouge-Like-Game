@@ -70,6 +70,7 @@ const rootOf = (change: Change = {}): string => {
     [TILES.recipe]: `${JSON.stringify({ part: 'pictures', pictures: [OTHER] }, null, 1)}\n`,
     'assets-src/body-made-ram/part.json': JSON.stringify(part('body-made-ram', 'made', 'enemy_made_ram', { move: ['move-1'], idle: ['idle-1', 'idle-2'] }, ['idle-1', 'idle-2', 'move-1'])),
     'assets-src/body-made-ram/baked/idle-1.png': frameOf(40, 20),
+    'assets-src/body-made-ram/baked/idle-2.png': frameOf(6, 4),
     'assets-src/body-made-ram/original/key.png': 'the ram\'s original',
     'assets-src/body-made-ram-elite/part.json': JSON.stringify(part('body-made-ram-elite', 'made', 'enemy_made_ram', { idle: ['idle-1'] }, ['idle-1'])),
     'assets-src/body-made-ram-elite/baked/idle-1.png': frameOf(30, 30),
@@ -281,6 +282,16 @@ describe('the screen, a part and a frame that are not what the script needs', ()
       expect(readFileSync(join(root, TILES.recipe), 'utf8')).toBe(text);
       expect((checkTiles(root) as { faults: string[] }).faults.some((f) => f.startsWith(`${TILES.recipe}: `)), text).toBe(true);
     }
+  });
+
+  it('a body painted in layers has no standing key that is surely whole: without a pick it is named, with one it is cut', () => {
+    const layered = { [`assets-src/body-made-ram/${TILES.layers}`]: '{}' };
+    expect(faultsOf({ lay: layered })).toEqual([`enemy_made_ram: body-made-ram is painted in layers (assets-src/body-made-ram/${TILES.layers}), so no key of its sets is surely the whole body; name a whole key in \`picks\` of ${TILES.list}`]);
+    const built = build({ lay: layered, list: { ...LIST, picks: { ...LIST.picks, enemy_made_ram: { part: 'body-made-ram', frame: 'idle-2', why: 'the test\'s whole key' } } } });
+    expect(built.faults).toEqual([]);
+    expect(built.facts.find((f) => f.id === 'enemy_made_ram')).toMatchObject({ part: 'body-made-ram', frame: 'idle-2', body: [6, 4] });
+    // the elite part of the same look carries no layers' book: with the plain part passed by, it needs no pick
+    expect(build({ lay: layered, held: { passed: [{ part: 'body-made-ram', why: 'the test\'s' }] } }).faults).toEqual([]);
   });
 
   it('two ids that would be written to one file\'s name: the second is named and has no picture', () => {

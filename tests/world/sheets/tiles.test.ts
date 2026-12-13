@@ -113,6 +113,30 @@ describe('the Bestiary\'s pictures of the bodies: made by the script, of the tre
       expect(row, f.id).toMatchObject({ file: `${f.file}.webp`, width: f.width, height: f.height, [HOLD_FIELD]: MENUS, lossy: quality.webp, method: quality.method });
     }
   });
+
+  it('a body the game lays of layers is shown by a whole key: the list picks it, and the pick is no key a layer is laid over or under', () => {
+    // FOUND Dec 12, 2026, 8:38 PM MT on the proof sheet of the 24 files: the Fox Plunder-Rider's first key of the
+    // walk is the boar alone, no fox on it (src/world/bodies/big/fox.ts: "the boar's eight keys of the gallop under,
+    // a rider key over them"), and the Quarrelmaster's is the body with "no bow and no arms"
+    // (assets-src/body-la1-brigand-quarrelmaster/layers.json, `why`).
+    // The game's own books of the layered bodies: the keys a layer is laid over, the mount's keys and the rider's.
+    const layers = json<{ parts: Record<string, { keys: Record<string, unknown> }> }>('src/world/bodies/big/layers.json').parts;
+    const saddles = json<{ parts: Record<string, { ride: string[]; down: Record<string, unknown> }> }>('src/world/bodies/big/saddles.json').parts;
+    const bare = new Map<string, Set<string>>();
+    for (const [part, book] of Object.entries(layers)) bare.set(part, new Set(Object.keys(book.keys)));
+    for (const [part, book] of Object.entries(saddles)) bare.set(part, new Set([...(bare.get(part) ?? []), ...book.ride, ...Object.keys(book.down)]));
+    const layered = checked.built.facts.filter((f) => bare.has(f.part));
+    // the red control: the books name bodies of this list, and keys of theirs
+    expect(layered.length).toBeGreaterThan(0);
+    for (const keys of bare.values()) expect(keys.size).toBeGreaterThan(0);
+    for (const f of layered) {
+      expect(Object.hasOwn(list.picks, f.id), `${f.id} of ${f.part}, painted in layers, is picked by the list`).toBe(true);
+      expect(bare.get(f.part)!.has(f.frame), `${f.id}: ${f.frame} is a key the game lays a layer over or under`).toBe(false);
+    }
+    // and a part that carries a layers' book of its own is in the game's books: the script's rule reads that file
+    const { byLook } = partsOf(ROOT, list.packs) as { byLook: Map<string, { part: string }> };
+    for (const { part } of byLook.values()) expect(bare.has(part), part).toBe(readdirSync(join(ROOT, TILES.parts, part)).includes(TILES.layers));
+  });
 });
 
 describe('the rules of a picture\'s size and of its file\'s name, on the test\'s own numbers', () => {
