@@ -1,5 +1,109 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 224: NO MOVER, TESTS ALONE. THE SWEEP OF THE TEETH OF MY OWN TEST FILES, LOT 1: SIX FILES, 27 CONTROLS; ONE CLAUSE HAD NO TOOTH FOR ITS NAME, CURED BY ONE EXPECT
+
+WRITTEN 5:17 AM MT, Dec 13, 2026 (clock read 5:17:13). Branch `agent/boss_builder-teeth-1`, A NEW HEAD, two
+commits over ef4fd605ee1964738c91b64423c067909a455400 (J 223, passed 4:11:02 AM), which it does not move:
+482301721c85db3c9591d68865e1ef493c563e26 (the test) and this record's. Never rebased, never forced, no amend.
+NO MOVER: one expect in one test of mine and this record; no line of src, no stored ride, MANIFEST not touched.
+By the keeper's pick 2569 (1) of 5:03 AM (the lead's pr289 (4)(ii)): "the sweep of the teeth of your own test
+files, tests alone, one control a clause, rides on K1's line, each find a row of mine by one line".
+
+### THE LINE THE RIDES STOOD ON (K1, 5:06:17 AM)
+
+One test file alone by `node_modules/.bin/vitest run --fsModuleCache=false`, niced, nothing beside it (alive 0
+read before each), under `timeout -s TERM -k 10 120`, one try a control, the turned file laid back and its sum
+read back after each, every git under the flag. The floor for one test file alone is 1,900 MB by K1's word; my
+ride script's two figures were turned from 2200 to 1900 and nothing else (rideb.sh, sum 92c15dba, said to K1
+and floor reader 9 at 5:10:27 AM before the first ride). Free disk: 2,193 MB before, lowest read 2,179 MB,
+2,187 MB after. No ride was ended by its bound. Seven clean rides: one a file, and one more after the
+cure. The controls are in NO commit.
+
+### WHAT A CLAUSE IS HERE, AND FLOOR READER 9'S BOUND (5:12:31 AM)
+
+A clause is one `it`. One turned line may be read for two clauses only where they are two tests, each red at
+an expect of its own in the one ride; inside one test the first expect that fails hides the rest. So each line
+below gives the expect that CAME RED, READ from the ride's own file, not from the plan of the control.
+
+### THE FIND (the keeper's row, sent 5:16:26 AM)
+
+`tests/sim/boss/giant-death-door.test.ts`, clause 2, "the data holds giants that end their level, and a reader
+of this file sees which". Its one expect held only that not every giant is a last boss. Control d5 (the test's
+l.84, no giant counted a last boss): GREEN, 26 of 26, the print reading "0 the last of its level". Were the
+data to lose its one such fight (LA4.2 fight 1, READ from the clean ride), the last boss's half of clause 3
+would be played by no giant and the file would stay green. No fault of the game.
+THE CURE, 48230172: one expect more, the count of last giants above nothing. MEASURED: the clean file 26 of 26;
+control d6 (the same turned line) RED at l.89, the new expect, "expected 0 to be greater than 0".
+
+### THE CONTROLS, FILE BY FILE (each on ef4fd605 but d6; the clean ride of each file green first)
+
+breaker-stronger-cards.test.ts (clean 16 of 16). The message of 7e2840891d names four changes red under it
+and no expect for any, so all four clauses were ridden anew:
+- q1, the test's l.68 (the words of the card's line misspelt): clause 1 RED at l.173.
+- q2, index.ts l.3424 (the Quake told in the added attack's place): clause 2 RED at l.188, seven lands. Clause 3
+  came red there at l.205, the bound of its wait: NO PASS for clause 3.
+- q3, index.ts l.4178 (no Wall Stun for a run of the Twin Charge): clause 3 RED at l.225, seven lands.
+- q4, breaker-la8.ts l.57 (the drum hung on the Quake): clause 4 RED at l.253.
+giant-death-door.test.ts (clean 26 of 26):
+- d1, the test's l.75 (every land counted a land of Cinder Fall): clause 1 RED at l.79.
+- d2, the test's l.84 (every giant counted a last boss): clause 2 RED at l.86.
+- d3, index.ts l.4900 (no kill asked of the enemies): clause 3 RED at l.108, the 23 giants that end no level.
+- d4, index.ts l.4866 (the last boss handed to the enemies as a middle boss): clause 3 RED at l.108, LA4.2.
+- d5, d6: THE FIND, above.
+middle-boss-shower.test.ts (clean 6 of 6):
+- r1, index.ts l.4840 (every boss paid at once): clause 1 RED at l.55; clause 2, both forms, RED at l.55.
+  Clause 4 came red there at l.104, not the expect aimed at for it.
+- r2, index.ts l.4860 (the gems on a circle of the Runner's setting): clause 1 RED at l.65.
+- r3, index.ts l.5327 (every ring of the Runner's size): clause 3 RED at l.93.
+- r4, index.ts l.5431 (a dead body takes a blow): clause 4 RED at l.102.
+- r5, index.ts l.4840 (the last boss paid as a shower): clause 5 RED at l.117.
+freeze.test.ts (clean 8 of 8):
+- z1, index.ts l.3781 (no tick is held): clause 1 RED at l.71, clause 2 at l.87, clause 3 at l.98, clause 4 at
+  l.108, clause 5 at l.124, clause 8 at l.168.
+- z2, index.ts l.3790 (the place's clock not held): clause 1 RED at l.75, clause 2 at l.87, clause 3 at l.98,
+  clause 4 at l.111, clause 8 at l.168.
+- z3, index.ts l.3794 (an opening's end not moved): clause 4 RED at l.108. CLAUSE 3 STAYED GREEN under it: an
+  open recovery closes by the place's own clock, and clause 3 reads the tick it closed, not `openUntil`. The
+  line is held by clause 4; said, not a find.
+- z4, index.ts l.3777 (a tell and a strike held as a rest): clause 7 RED at l.155. Clause 6 came red at the
+  bound of its wait (helpers.ts l.321): NO PASS for clause 6.
+- z5, index.ts l.3778 (a freeze that fell in a tell not written off): clause 6 RED at l.142. Aimed at clause 8's
+  l.164, WHICH STAYED GREEN: the freeze of clause 8 ends inside its tell, so l.164 is reached the same with the
+  line or without it. Clause 8's teeth are l.168 (z1, z2).
+health.test.ts (clean 5 of 5):
+- y1, kit.ts l.467 (no giant's share): clause 1 RED at l.35; clause 2 at l.59.
+- y2, index.ts l.805 (the body's class misnamed): clause 2 RED at l.56.
+- y3, kit.ts l.465 (no last boss's multiple): clause 3 RED at l.70, clause 4 at l.83; clause 2 at l.62.
+- y4, index.ts l.796 (the health grown by the clock): clause 5 RED at l.91.
+kit-from-plan.test.ts (clean 3 of 3):
+- v1, plan-kit.ts l.58 (a value's file misnamed): clause 1 RED at l.25.
+- v2, plan-kit.ts l.55 (every value read one too high): clause 2 RED at l.32; clause 3 at l.39.
+- v3, kit.ts l.435 (the skid read from the tell's setting): clause 3 RED at l.39.
+The turned lines, word for word: /tmp/q18/lot18/ksweep/lot1.tsv; the ride files: /tmp/q18/lot18/kgate/control-*.
+
+### NOT SHOWN RED BY THIS LOT (said so it is not read as held)
+
+- Every expect that came red in no control of this lot, by the lines of ef4fd605 (counted by a list of the
+  lines that hold `expect(`, less the lines read red in the ride files; 90 of 124):
+  breaker-stronger-cards (22 of 27): l.89, l.90, l.115, l.120, l.142, l.172, l.174, l.186, l.187, l.192, l.193,
+  l.196, l.197, l.216 to l.219, l.228 to l.230, l.251, l.254.
+  giant-death-door (13 of 16): l.76, l.78, l.94, l.99 to l.101, l.106, l.107, l.109, l.110, l.112, l.115, l.116.
+  middle-boss-shower (17 of 23): l.44 to l.46, l.56, l.58, l.59, l.61, l.67, l.68, l.74, l.83, l.85, l.99, l.101,
+  l.103, l.113, l.118.
+  freeze (19 of 29): l.60, l.72, l.73, l.76 to l.78, l.83, l.92, l.94, l.99, l.101, l.113, l.114, l.126, l.143,
+  l.144, l.146, l.156, l.164.
+  health (14 of 21): l.36 to l.39, l.50 to l.52, l.54, l.55, l.61, l.71, l.72, l.79, l.82.
+  kit-from-plan (5 of 8): l.22, l.26, l.27, l.33, l.35.
+  Many of them are the scene's own checks before the clause's claim; which are which is NOT SORTED here.
+- The two controls of kit-from-plan's first two clauses turn the tests' own reader (plan-kit.ts), not the
+  data's views: those are the data builder's files and no control of mine turns them.
+
+### NOT RIDDEN
+
+tsc; any other test file; the whole list; any stored ride. tests/sim/boss/giant-death-land-rule-la6-la8.test.ts
+is NOT in this sweep: it is the elites builder's file (MY SLIP of 5:04:58 AM, read from the commits' author
+name, which is one name for every seat; set right to floor reader 9 at 5:07:38 AM).
+
 ## J 223: NO MOVER (THIS RECORD ALONE; NO LINE OF THE RULES, NO TEST CHANGED). ELEVEN MORE CONTROLS ON loop.test.ts, ALL ELEVEN RED AT THE EXPECT AIMED AT; ONE EXPECT NOT RIDDEN, WITH THE REASON READ (l.79); AND ONE SENTENCE OF J 222 SET RIGHT (B1)
 
 WRITTEN 4:08 AM MT, Dec 13, 2026 (clock read 4:08:59). Branch `agent/boss_builder-o3030-one`, one commit over
