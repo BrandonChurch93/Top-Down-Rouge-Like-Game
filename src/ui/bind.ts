@@ -35,9 +35,53 @@ export interface BindContext {
    * none: `file` is then read as the carried one.
    */
   carried?: LayoutFile;
+  /**
+   * WHERE EACH LIST'S WINDOW BEGINS (row O2835; the screens app builder's word of Dec 13, 2026, 6:50 AM MT: "the
+   * lists' places, by the list's name the id of the control whose section the list's window begins in ... Not in
+   * `view`: the view is what the player chose, this is what the page worked out"): as `beginsOf` works it out
+   * from the controls last composed and where the lists stand. Absent where none is given (a test that binds a
+   * file by hand; the page at a moment's first laying, before its controls are composed): a binder then shows
+   * what it shows without it.
+   */
+  begins?: Readonly<Record<string, string>>;
 }
 /** A binder changes the elements it is given (a copy of the file's) in place and returns nothing. */
 export type Binder = (elements: LayoutElement[], ctx: BindContext) => void;
+/** A list at its rest, where no place of it is given (as src/ui/compose.ts reads it): a place, not a number of the game. */
+const LIST_REST = 0;
+/**
+ * THE SECTION EACH LIST'S WINDOW BEGINS IN (`BindContext.begins`; row O2835; research/round7/compose/look/
+ * codex_armoury/RULES.md l.22: "the lit chip follows the section in view"; the lead's word on the row: "the lit
+ * chip names the section at the top of the lists window"): by the list's name, the id of the control, of those
+ * whose place the composer worked out for what they bring (src/ui/compose.ts `Control.bringsTo`), with the
+ * greatest place the list has reached. `at` is where the lists stand (a list not named stands at its rest). A
+ * list that stands before every such place is not named, and no list is that no control brings.
+ * tests/ui/armoury-lit-chip-at-list-top.test.ts holds it.
+ * WHICH CONTROLS CARRY SUCH A PLACE TODAY (READ Dec 13, 2026): the Armoury's section chips alone. The composer
+ * gives `bringsTo` only to a control whose element holds `LayoutElement.brings` (src/ui/compose.ts, the one line
+ * of its `controls` that writes the field); one line of src writes `brings` (src/ui/binders/codex_armoury.ts
+ * `bringSections`, on the chips of `SECTION_CHIPS`) and no carried file of src/ui/layouts holds the key. A
+ * control of another kind that came to bring the same list would be named here like any other: the Armoury's
+ * binder, finding no section for its id, then lights as it does without the field ((D) of that test holds it).
+ * PICK (a) (RULES.md l.22 names no line of the window): "the top of the list's window" is the place a press of
+ * the control brings, the composer's own (`bringsTo`: the section's head where the list's first row stands at
+ * rest, its first row whole). To undo: another place per control here.
+ * PICK (b) (the same line; game-plan/LEAD-RULINGS.md l.666, LR507 (3)): of two controls with one place (two
+ * sections whose place is the list's end) the LATER is named: at the list's end the last section's chip is lit.
+ * So where two chips carry one place, a press of the EARLIER lights the LATER. It governs no carried file today
+ * (MEASURED Dec 13, 2026, by (A) of that test: 0 files in which two chips carry one place). To undo: `>` for
+ * `>=` below names the earlier.
+ */
+export function beginsOf(controls: readonly { id: string; bringsTo?: { list: string; reach: number } }[], at: Readonly<Record<string, number>>): Record<string, string> {
+  const best: Record<string, { id: string; reach: number }> = {};
+  for (const control of controls) {
+    const to = control.bringsTo;
+    if (to === undefined || to.reach > (at[to.list] ?? LIST_REST)) continue;
+    const was = best[to.list];
+    if (was === undefined || to.reach >= was.reach) best[to.list] = { id: control.id, reach: to.reach };
+  }
+  return Object.fromEntries(Object.entries(best).map(([list, b]) => [list, b.id]));
+}
 /** What a file of src/ui/binders/ exports: the screen ids it binds, and the binder. */
 export interface BinderModule { screens: readonly string[]; bind: Binder }
 

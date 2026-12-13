@@ -510,10 +510,29 @@ const bindView: Binder = (elements, ctx) => {
   // PICK (RULES.md l.22, "the lit chip follows the section in view"; where a list stands is the page's and
   // no binder is told it, src/ui/bind.ts `BindContext`; the page stands a list of rows at its top as a screen
   // opens, and the files of a fusion's detail were composed with the list far down under another chip): the
-  // chip lit is the section last gone to by a chip, the first where none was. A list moved by the wheel, a
-  // drag or the keys moves no chip until the list's place is handed to the binder. To undo: `given` as it is.
+  // chip lit is the section last gone to by a chip, the first where none was. To undo: `given` as it is.
+  //
+  // WHERE THE PAGE SAYS IN WHICH SECTION THE LIST'S WINDOW BEGINS, THAT SECTION'S CHIP IS LIT (row O2835;
+  // RULES.md l.22; the lead's word on the row: "the lit chip names the section at the top of the lists window";
+  // src/ui/bind.ts `BindContext.begins`, `beginsOf`, the two picks marked there): a list moved by the wheel, a drag, the
+  // keys or its bar moves the chip with it, whatever chip was pressed last. Where the page says none (a moment's
+  // first laying, a file bound by hand, a list that does not move) the lines above stand. The field is read by
+  // the name of the tiles' own list (its children are the tiles and the sections' heads between them) and no other.
+  // tests/ui/armoury-lit-chip-at-list-top.test.ts and tests/ui/armoury-lit-chip-follows-list-moved.test.ts hold
+  // it. To undo: `given` for `led` below.
+  // NOT CURED (the lead's pr304 of Dec 13, 2026, 7:06 AM MT: NAME, NOT CURE): a chip lit so is pressed by no one,
+  // and the page brings whole into its row only a chip PRESSED (src/app/inputs/lists.ts `pressedAt`); on the two
+  // phones at Text 125 and 150, where the chips are one row that pans, the chip newly lit can stand cut or out of
+  // the row's sight (game-plan/LEAD-RULINGS.md l.334, LR247 (19): "the chosen chip is brought into view"; LR489
+  // (107) (b): "The lit chip is brought whole into view and clear of the fade"; l.666, LR507 (3)). The bringing is
+  // the page's (src/app/game.ts `showScreen`): the screens app builder's row over this head.
   if (given !== undefined && (chosen === null || (isMet(given, chosen) && sample !== null && armouryMoment(chosen) === armouryMoment(sample)))) {
-    onRoad(elements, given, ctx.file);
+    const tiles = ctx.begins === undefined ? [] : tilesOf(elements);
+    const list = tiles.length === 0 ? undefined : [...each(elements)].find((el) => (el.children ?? []).includes(tiles[0]!.tile))?.name;
+    const named = list === undefined ? undefined : ctx.begins?.[list];
+    const begun = named === undefined ? undefined : SECTION_CHIPS[named];
+    const led: ArmouryView = begun === undefined ? given : { ...given, section: begun };
+    onRoad(elements, led, ctx.file);
     return;
   }
   const view = shownView();

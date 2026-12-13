@@ -12,6 +12,7 @@ import type { WayBackDeed } from './way-back';
 import { noInsets } from '../core/window';
 import { firstRideStart, levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
+import { beginsOf } from '../ui/bind';
 import { bound } from '../ui/bound';
 import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, compose, onBar } from '../ui/compose';
 import { KEY_CAPS } from '../ui/cap-lines';
@@ -1171,7 +1172,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // frame fades into is laid from the facts the core gives for it (`fades`).
     const told = fades ? fade.ui : core.ui();
     const facts = state !== null && state === wholeFor ? atRest(told) : told;
-    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, facts, !core.fixed(), sibling, core.view(), core.flashing());
+    // WHERE EACH LIST'S WINDOW BEGINS (row O2835; src/ui/bind.ts `beginsOf`): from the controls last composed, where
+    // they are of this very screen and moment, and where its lists stand; at a moment's first laying none is said
+    // (that one refresh, and the bringing of a chip so lit whole into its row, are NOT CURED here: pr304).
+    const begins = composed !== null && laidAs === `${screen.id}/${moment}` ? beginsOf(composed.controls, scrollAt) : undefined;
+    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, facts, !core.fixed(), sibling, core.view(), core.flashing(), begins);
     // UNDER THE FALLEN PROMPT THE CLEAR PATCH STANDS ON THE RIDER (row O1381; src/ui/revive-patch.ts, floor reader
     // 7's; SCREENS-run.md l.1129): the carried ground's clear patch is written with its middle on the rider's ground
     // pivot as the view shows it, after the binder's work. The ride stands still under the prompt, so the place
@@ -1300,7 +1305,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!plated && !core.fixed() && state !== null && ((facts as RunUiFacts).resultsRise ?? null) !== null) {
       const [resting, view, flashing, review, over] = [atRest(facts), core.view(), core.flashing(), core.review, core.state() !== null];
       risen = () => {
-        let rest = bound(screen.id, whole, state, resting, true, sibling, view, flashing);
+        let rest = bound(screen.id, whole, state, resting, true, sibling, view, flashing, begins);
         if (review !== null) rest = review.lay(rest, screen, sibling);
         // The save's banner stands on the results at rest as on their rise (above).
         rest = underSaveBanner(rest, troubled, bannerForm, changedState) ?? rest;

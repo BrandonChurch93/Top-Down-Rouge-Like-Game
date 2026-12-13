@@ -40,7 +40,7 @@
 // THE ORACLE is this test's own and reads no line of the cure: of the chips whose place the list has reached
 // (place of the chip <= place of the list) the one of the greatest place; of equal places the later in the row.
 //
-// PICKS (rule 5; each is marked at the line it governs in the cure):
+// The two readings of rule 5, each marked at the line it governs in the cure, are:
 //   (a) "the top of the list's window" is read as the composer reads it for a jump (`Control.bringsTo`): the
 //       section begins the sight at the place a press of its chip brings, where its head stands where the list's
 //       first row stands at rest, its first row whole. To undo: another place per chip in `beginsOf`.

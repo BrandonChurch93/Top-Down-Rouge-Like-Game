@@ -9,6 +9,7 @@ import { buildModules, stepHz, stubBoss, stubDirector, stubEnemies } from '../..
 import type { Modules, State } from '../../src/sim/index';
 import type { Kept } from '../../src/ui/binders/g2/account';
 import { screens as REVIVE_SCREENS } from '../../src/ui/binders/revive_prompt';
+import { beginsOf } from '../../src/ui/bind';
 import { bound } from '../../src/ui/bound';
 import { chestFile, pctOf } from '../../src/ui/chest-extras';
 import { CHEST_SHOW_DEPTHS } from '../../src/ui/chest-show-look';
@@ -62,7 +63,18 @@ function composedAs(core: Core, screen: ScreenNow, state: State | null, ui: RunU
   // The chest's summary takes Redraw and the overflow's note from other composed files, as the page does (src/app/game.ts).
   const file = screen.id === 'chest' ? chestFile(own, state, (moment, scale) => layoutFile(screen.id, moment, lay.family, scale))! : own;
   const sibling = (moment: string): LayoutFile | null => { try { return layoutFile(screen.id, moment, lay.family, scale); } catch { return null; } };
-  const bare = bound(screen.id, file, state, ui, !core.fixed(), sibling, core.view());
+  const first = bound(screen.id, file, state, ui, !core.fixed(), sibling, core.view());
+  // WHERE EACH LIST'S WINDOW BEGINS, as the page hands it to the binder (src/app/game.ts; src/ui/bind.ts `beginsOf`;
+  // row O2835): from the controls of the screen composed without it and the places the `scroll` given carries.
+  // WHERE THE HELPER IS NOT AS THE PAGE: with no `scroll` given it hands NO field and the chip of the view
+  // stands (the chip pressed, the first where none was), where the page from a moment's second laying hands one
+  // (at rest, the first section's). Why: `composed(core)` with no place is how the tests before this row read a
+  // screen, by the binder's own lighting ((0) of tests/ui/armoury-lit-chip-follows-list-moved.test.ts holds that
+  // it stays so); a test that wants the page's lighting gives the places. Also the first composing here is of
+  // the binding before the review door, the patch and the banners, where the page reads its last composing,
+  // which holds them. The two lines of src/app/game.ts that hand the field stand under no test until a page check.
+  const begins = scroll === undefined ? {} : beginsOf(compose(first, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut, scroll }).controls, scroll);
+  const bare = Object.keys(begins).length === 0 ? first : bound(screen.id, file, state, ui, !core.fixed(), sibling, core.view(), undefined, begins);
   // The review door of the play copy lays over the binder's work, as the page does (src/app/game.ts).
   // The clear patch under the fallen prompt stands on the rider, as the page lays it (src/app/game.ts; O1381).
   const patched = (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null ? { ...bare, elements: revivePatch(bare.elements, state.rider.pos, state.view, lay) } : bare;
