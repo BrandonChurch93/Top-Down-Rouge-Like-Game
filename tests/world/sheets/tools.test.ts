@@ -100,6 +100,19 @@ describe('the dev tools of the sheets', () => {
     expect(tells).toContain("'--out'");
   }, FILE_LIMIT_MS);
 
+  // The lead's wsb212 (Dec 12, 2026, 5:21 PM MT): "the same cure for the eight other tools of src/world/sheets/dev
+  // (axis, border, mip, painted, side, still, strip, view-door) ..., the test widened to every tool of the folder".
+  // The list is not typed here: every tool of the folder that holds a folder of its own for an untyped `--out` is read.
+  it('write no committed proof where no folder is typed, any tool of the folder', () => {
+    const tools = readdirSync(DEV).filter((n) => n.endsWith('.mjs')).sort();
+    const held = tools.map((tool) => ({ tool, out: untypedOut(codeOf(readFileSync(join(DEV, tool), 'utf8'))) })).filter((t) => t.out !== null);
+    // the check bites: more tools than the tell's hold such a folder
+    expect(held.length).toBeGreaterThan(1);
+    expect(held.filter((t) => !/^out\/work\/sheets\//.test(t.out ?? '')).map((t) => `${t.tool}: ${t.out}`)).toEqual([]);
+    // and no tool's code names the committed folder: it comes typed or not at all
+    expect(tools.filter((tool) => codeOf(readFileSync(join(DEV, tool), 'utf8')).includes('pipeline/art/proof'))).toEqual([]);
+  }, FILE_LIMIT_MS);
+
   // The fault of Dec 12, 2026 (11:32 AM MT): acts.mjs played all 23 rides and fell at its last line, ENOENT,
   // because the folder of its `--out` did not stand; the table was read from the run's own lines.
   it('make the folder of a record before the rides are played', () => {
