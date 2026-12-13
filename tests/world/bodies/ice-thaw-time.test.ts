@@ -1,7 +1,12 @@
-// THE FRAME'S TIME ON THE TICK OF THE THAW, A WHOLE PACK AT EACH WINDOW'S CAP (the keeper's row O1216;
+// THE FRAME'S TIME ON THE TICK OF THE THAW, THE FULLEST PACK OF EACH WINDOW'S JUDGED RIDE, ITS CAP BESIDE (the keeper's row O1216;
 // work/manager/BUILD-56.md l.12, point 1 (e): "THE FRAME'S TIME HOLDS WHERE EVERY HELD BODY ON SCREEN THAWS ON ONE
 // TICK."; "The measure BUILD-53 6 (d) owes, the frame's time with a whole pack frozen at each window's cap, takes the
 // tick of the thaw with it."; "the breaking is to cost it no picture a body: the pieces are shared by every body").
+// OWED, NOT MET (the lead's bod280a (v), Dec 13, 2026): the pack of this record is the fullest view of each window's
+// judged ride, every living body shown frozen, and it stands UNDER its window's cap wherever the ride does (read
+// heldAll beside cap in the record). So the plan's measure "with a whole pack frozen at each window's cap" is NOT
+// this record and STAYS OWED: a ride at the cap is a stored ride made anew and waits the lead's GO. No line here
+// holds a figure of it.
 // The measure is a browser's (src/world/bodies/dev/ice-thaw-time.mjs --record), its record
 // assets-src/body-ice/proof/thaw-time-measures.json. THE FREEZE IS A STAND-IN OF THE PAGE (no stored ride holds a
 // window's cap frozen); the thaw is dated by the scene itself. Held here: the record is whole and of a tree with no
@@ -15,6 +20,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { THAW } from '../../../src/world/bodies/ice';
+import { settingNumber } from '../../../src/data/index';
 
 type State = { tick: number; inView: number; heldInView: number; heldAll?: number; drawCalls: number; pictures: number; median: number; ninetyFifth: number; worst: number; thawedItems?: number; thawPictures?: number; thawShapes?: number };
 type Case = { window: string; ride: string; seed: number; capRow: string; cap: number; step: number; thawTicks: number; mostPicturesABody: number; states: Record<string, State>; thawOverSameTick: { median: number; ninetyFifth: number }; thawOverHeld: { median: number; ninetyFifth: number }; thawOverFree: { median: number; ninetyFifth: number } };
@@ -25,8 +31,10 @@ const WINDOWS = ['wide', 'ipad', 'phoneUpright', 'phoneSideways'] as const;
 /** The states timed of each window, in the order they are timed. */
 const STATES = ['free', 'held', 'thawFirst', 'thawMiddle', 'thawAfter', 'freeFirst', 'thawFirstReduced'] as const;
 const round = (n: number): number => Math.round(n * 1000) / 1000;
+/** The plan's ordinary cap of each cap row, by its name in the settings. */
+const CAP_OF = { phone: 'cap_phone', ipad: 'cap_ipad', computer: 'cap_computer' } as const;
 
-describe('the frame\'s time on the tick of the thaw, a whole pack at each window\'s cap (O1216, BUILD-56 1 (e))', () => {
+describe('the frame\'s time on the tick of the thaw, the fullest pack of each window\'s judged ride, its cap beside (O1216; the measure at the cap, BUILD-56 1 (e), stays owed)', () => {
   it('the record is of a tree with no uncommitted file, and nothing it stands on has changed since', () => {
     const m = read();
     expect(m.tree).toMatch(/^[0-9a-f]{40}, no uncommitted file of src\/ or assets-src\/$/);
@@ -42,6 +50,11 @@ describe('the frame\'s time on the tick of the thaw, a whole pack at each window
       const c = m.cases[w]!;
       expect(c.window).toBe(w);
       expect(c.ride, w).toMatch(/^judged\/.+\.json$/);
+      // The case is of its judged ride: the ride's own seed and cap row, and its cap is the plan's ordinary one of that row by its name.
+      const ride = JSON.parse(readFileSync(resolve(c.ride), 'utf8')) as { seed: number; capRow: keyof typeof CAP_OF };
+      expect(c.seed, w).toBe(ride.seed);
+      expect(c.capRow, w).toBe(ride.capRow);
+      expect(c.cap, w).toBe(settingNumber(CAP_OF[ride.capRow]));
       expect(Object.keys(c.states).sort(), w).toEqual([...STATES].sort());
       for (const s of STATES) {
         const t = c.states[s]!;
