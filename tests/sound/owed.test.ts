@@ -12,6 +12,10 @@
 // HIS RULING, the lead's mail of Dec 3, 2026, 6:27 PM MT), added to its boss's rides here. So a listed line is
 // one no ride asked for: its sender is not there yet, or no ride reaches its act yet.
 //
+// A moment that the land's own rule brings for its giant (the enemies' module, a stub in those rides) is reached
+// by none of them either: each giant is ridden also on the real loop, with every real module, by a rider who
+// stands and by one who keeps away (tests/sound/loop.ts), and those rides are added to its rides here.
+//
 // tests/sound/owed.json lists the silent lines, by boss. A line outside the list that is silent fails: a sender
 // was dropped. A listed line that sounds fails too: the list is lowered in the rev that brings the sender,
 // so the count can not rise again unseen. The list is made with
@@ -45,6 +49,7 @@ import { actedRides } from './acts';
 import { bossRide, middleBosses } from './bosses';
 import type { BossRide, BossRow } from './bosses';
 import { SOUND_TEST_LIMIT_MS } from './limits';
+import { loopRides } from './loop';
 import { nothingRiddenAtTheRead, once } from './read';
 import { undoneLine, undoneOf } from './undone';
 
@@ -103,10 +108,14 @@ const ROWS: readonly BossRow[] = middleBosses();
 const fightOf = (row: BossRow): string => `${nameOf(row)}, ${row.level}${row.strong ? ', the stronger form' : ''}`;
 /** The rides of each fight ridden so far: put here by the fight's own test. */
 const riddenRows = new Map<BossRow, BossRide[]>();
-/** The rides of one fight: the four riders', and the acted rides of its body (tests/sound/acts.ts). */
+/**
+ * The rides of one fight: the four riders', the acted rides of its body (tests/sound/acts.ts), and for a giant
+ * its rides on the real loop, where the land's own rule runs beside the fight (tests/sound/loop.ts).
+ */
 function rideFight(row: BossRow): BossRide[] {
   const rides = [bossRide(row, 'standing', 'long'), bossRide(row, 'chasing', 'long'), bossRide(row, 'sweeping', 'long'), bossRide(row, 'chasing', 'kill')];
   rides.push(...actedRides(row, rides[0]!.body));
+  rides.push(...loopRides(row));
   return rides;
 }
 /** The bosses, each with the rides of its fights and its lines: asked for by a test that stands after the fights' own. */
