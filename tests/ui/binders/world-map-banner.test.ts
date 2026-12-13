@@ -210,7 +210,7 @@ function walk(): Walked {
           const cut = kids.filter((kid) => kid[H]! > el.box![H]! + NEAR && kid[H]! <= was.box![H]! + NEAR);
           if (cut.length > 0) fault(`${cut.length} pieces of the window "${was.name}" are taller than it`);
         } else {
-          const cut = kids.filter((kid) => foot(kid) > el.box![H]! + NEAR && foot(kid) <= was.box![H]! + NEAR);
+          const cut = kids.filter((kid) => foot(kid) > el.box![H]! + NEAR);
           if (cut.length > 0) fault(`${cut.length} pieces of the window "${was.name}", which does not travel down, end under its foot`);
         }
         return;
