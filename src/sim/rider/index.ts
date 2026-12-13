@@ -5,7 +5,7 @@
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
 import { fieldZoomStep } from './field-zoom';
-import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, fieldZoomStart, harmlessAt, hitPlace, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
+import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, fieldZoomStart, harmlessAt, hitPlace, hudFoot, isRegenHeld, markFamilyOf, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
 import { hurts, isSpent, mayLand, ofSpentGroup, overlapClock, slowShare, spend, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
@@ -1009,6 +1009,18 @@ function heldStrike(state: State, h: Hazard, now: number): boolean {
   if (h.owner !== 'enemies' || !h.once || h.prev !== undefined || h.mark?.kind === 'boltLine' || h.ownerId < 0) return false;
   const maker = enemyById(state, h.ownerId);
   return maker !== undefined && !maker.gone && now < maker.stunUntil && maker.act?.state === 'strike';
+}
+
+/** The family of a mark that is lingering ground (the contract's types.ts, DANGER_MARK_KINDS, 'patch'). */
+const GROUND_FAMILY = 'patch';
+
+/**
+ * True for a hazard its maker marked as lingering ground: a pool, a bile, a snag, a crack (row O3361; the
+ * contract's markFamilyOf: "A reader that asks whether a mark is of a family (a patch, a sweep) asks this
+ * and compares no pointed word by name"). The rise keeps such a thing where it would clear a shot.
+ */
+function isLingeringGround(h: Hazard): boolean {
+  return h.mark !== undefined && markFamilyOf(h.mark.kind) === GROUND_FAMILY;
 }
 
 function kindOf(state: State, contact: boolean, from: number, owner: 'enemies' | 'boss' | null): HitKind {
@@ -2610,7 +2622,21 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     // Dec 6, 2026, 4:06 PM MT names the hit alone): a `once` hazard its maker laid to be seen to its end is
     // cleared with the others, by its phase, hurting or spent by the word: a rise is no hit of it. To undo:
     // `&& h.seen === undefined` on the live ones here, and the rider's safety covers what stays.
-    for (const h of state.hazards) if (h.phase === 'tell' || (h.phase === 'live' && h.once)) h.phase = 'spent';
+    // ROW O3361 (the keeper's list; the lead's word rf122 of Dec 12, 2026, 9:09 PM MT: "A live pool that
+    // grazes once and is taken off the field at a rise is A FAULT ... a live thing whose mark is lingering
+    // ground is kept; one still in its tell is cleared as now"): G2's "existing pools keep their remaining
+    // lives and are harmless to the rider during `revive_safety_s`" and game-plan/ENEMIES-bosses.md l.196,
+    // "Lingering pools, clouds and caltrop patches stay but cannot hurt during the safety window", name no
+    // making of a pool. A pool that lands once (the contract's types.ts at 'patch': "a patch that lands
+    // once (`once` true: a pool, a bile)") is `once` as a shot in flight is, and went with the shots. It is
+    // told from a shot by its maker's own word of its footprint, the mark of the family of lingering ground
+    // (markFamilyOf, 'patch'), and it lies on to its own end. Its one hit is the rider's to turn away while
+    // the safety stands (land(), below): a hit turned away spends no hazard, so the pool can graze him once
+    // after it, as G2's "before it can harm again" says. Held by tests/sim/rider/rise-pool-ride.test.ts.
+    for (const h of state.hazards) {
+      if (h.phase === 'tell') h.phase = 'spent';
+      else if (h.phase === 'live' && h.once && !isLingeringGround(h)) h.phase = 'spent';
+    }
     // Near enemies are pushed back (exact-rules G2, "reduced by the push rules in BALANCE-build.md ...
     // limited to legal space"). Revision 1 of the contract: the push is the enemies module's, which reduces
     // it by the rules of each body's class and pose and leaves it for the body's owner to apply.
