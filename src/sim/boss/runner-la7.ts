@@ -37,7 +37,7 @@
 // - "its hounds' copies cannot be pinned" (l.196): a copy has no shadow here; only this body's is read.
 import type { BossFight, Ctx, Enemy, Json, State, Tick, Vec } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
-import { dist, laySignOwn, namedOrNull, signOwn, unitOf } from './role';
+import { dist, entryKeyBegins, laySignOwn, namedOrNull, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 import { orderOf, runnerOwn } from './runner';
 import type { RunnerSeams } from './runner';
@@ -90,6 +90,9 @@ function marked(state: State, body: Enemy): boolean {
   return state.hazards.some((h) => h.owner === 'boss' && h.ownerId === body.id && h.phase !== 'spent');
 }
 
+/** The family's spilled coins (game-plan/sound/cues.tsv, coin_spill), as the Horse-Thief's entry says them: the cue's id, no measure. */
+const ENTRY_COINS = 'B430';
+
 /** Pin the Shadow, for the Runner's role: `runner(frame, [pinTheShadow()])`. */
 export function pinTheShadow(): Signature<RunnerSeams> {
   return {
@@ -101,6 +104,16 @@ export function pinTheShadow(): Signature<RunnerSeams> {
       begin(_state, _ctx, fight) {
         const own: ShadowOwn & Record<string, Json> = { owed: null, stretch: null, pinned: false };
         laySignOwn(fight, PIN_THE_SHADOW_KEY, own);
+      },
+
+      /**
+       * The coins of its entry (the map of the shared entry sound, game-plan/sound/coverage.tsv: "Hob
+       * Horse-Thief (LA7) with coin_spill at entry key 1 (line 179)"): the family's cue, said once under
+       * the cue's own id for this body, on the first tick of its key, which is the tick the ring locks;
+       * both forms'. No coin is spilled by it: the coins of a fifth of its health are the role's, as before.
+       */
+      entry(state, ctx, fight, body) {
+        if (entryKeyBegins(ctx, ENTRY_COINS, state.clock.tick, runnerOwn(fight).from)) sayMoment(ctx, body, ENTRY_COINS);
       },
 
       /**

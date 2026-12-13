@@ -132,7 +132,7 @@ export const ROADS: Readonly<Record<string, RoadScreen>> = {
   resume_panel: {
     view: (account, was): resume.ResumeView | null => {
       const run = rideOf(account) ?? ((was as Partial<resume.ResumeView> | null | undefined)?.run === resume.UNREADABLE ? resume.UNREADABLE : null);
-      return run === null ? null : { wallet: account.gold, open: openLevel(account), run };
+      return run === null ? null : { wallet: account.gold, open: openLevel(account), run, fresh: store.holdsNew(account) };
     },
     press: (view, control) => (view === null ? null : resume.press(view as resume.ResumeView, control)),
     moment: (view, where) => (view === null ? null : resume.resumeMoment(view as resume.ResumeView, false, where.moments)),
@@ -143,7 +143,7 @@ export const ROADS: Readonly<Record<string, RoadScreen>> = {
     view: (account, was): AbandonAsked | null => {
       const run = rideOf(account), given = was as Partial<AbandonAsked> | null | undefined;
       if (run === undefined || given === null || given === undefined || (given.road !== 'resume' && given.road !== 'ride')) return null;
-      return { road: given.road, wallet: account.gold, open: openLevel(account), run, ...(given.ride === undefined ? {} : { ride: given.ride }) };
+      return { road: given.road, wallet: account.gold, open: openLevel(account), run, fresh: store.holdsNew(account), ...(given.ride === undefined ? {} : { ride: given.ride }) };
     },
     press: (view, control) => (view === null ? null : abandon.press(view as AbandonAsked, control)),
     moment: (view) => (view === null ? null : abandon.abandonMoment((view as AbandonAsked).road)),

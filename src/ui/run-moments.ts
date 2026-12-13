@@ -3,6 +3,7 @@
 // the app must keep. Pure: no page, no clock of the machine.
 import type { SimEvent, State, Tick } from '../sim/contract/index';
 import type { LessonFacts, LessonNow } from './binders/teach_captions';
+import type { Keys } from './binders/remap_keys';
 import type { HandMomentNow } from './hand-moment';
 import type { RunUi } from './flow';
 
@@ -135,6 +136,16 @@ export interface RunFacts {
    */
   promptCaps?: { by: 'keys' | 'pad'; on: string | null } | null;
   /**
+   * THE KEYS OF THE KEYBOARD AS THE PLAYER SET THEM (row O3081; game-plan/GAME-PLAN-settings.md l.308: "Every
+   * on-screen prompt, tooltip and teaching caption updates immediately to show the bound key."): the slots of
+   * each row by the row's name, a slot that holds no key null (src/ui/binders/remap_keys.ts `Keys`). The core
+   * says it from what it holds for the readers of the keys (src/app/core.ts `ui`, `Core.bindings`). The app's
+   * alone: no state of the rules, in no save of a ride. Absent: no key was set (or a state bound by hand), and
+   * a cap keeps the letter its file bears, the row's own key. Drawn by src/ui/binders/level_up.ts
+   * `bindToolKeys` on the key caps of the hand's four tools.
+   */
+  toolKeys?: Keys;
+  /**
    * WHAT AN END OF THE RIDE BY THE PLAYER'S WORD WOULD BANK NOW (the lead's order of Dec 9, 2026, 12:53 AM MT,
    * row O2199: "the three say what the end will bank; the rate read from the data, no 0.75 written in the
    * binder"): the whole gold End the run or a Restart keeps of what the ride has collected (game-plan/
@@ -162,6 +173,14 @@ export interface RunFacts {
    * third screens helper's YES of Dec 9, 2026, 3:47 AM MT).
    */
   foundFrom?: number;
+  /**
+   * THE LOOKS THE SAVE WEARS AS THE RIDE BEGINS (row O3262; game-plan/GAME-PLAN-exact-rules.md l.29, B5: "Use
+   * the equipped cosmetic Card Frame even in a mixed hand"): the save's own record of them, a kind to the data
+   * id worn (src/app/save/account.ts `Account.look`), as the app holds it on the ride's first step. Absent: the
+   * app holds no save (a test's core, a still's page), and nothing is worn. Read by the hand's binder for the
+   * name of the Card Frame on its cards (src/ui/binders/level_up.ts `wearFrame`); by nothing else.
+   */
+  look?: Readonly<Record<string, string>>;
 }
 export type RunUiFacts = RunUi & RunFacts;
 

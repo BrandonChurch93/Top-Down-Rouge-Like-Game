@@ -21,7 +21,9 @@
 // The trail alone also reads what it has laid before IN THE SAME PICTURE (`passOf`), and nothing older: the
 // plan caps what the ground may carry at every place (game-plan/BALANCE-weapons.md l.1211: ground effects
 // "never draw above this opacity anywhere, so a ground danger mark under them reads"), and two stamps that
-// lie on each other must hold that cap together, as one.
+// lie on each other must hold that cap together, as one. The scene's one layer of the ground looks holds it
+// (kit/REQUESTS.md R70); the trail reads what it has laid so that a stamp gives way to the band of the stamps
+// it joins, and the fire runs on round a turn with neither a doubled band nor bare ground (`bandOf`).
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { flareShare, paintUnder } from './flare';
 import { BELL_PART, CENSER, CENSER_PART } from './open';
@@ -87,25 +89,86 @@ export const TRAIL_ENDS = {
    * as frames; an angle no frame says.
    */
   thinBy: 4,
+  /**
+   * A stamp that joins another at a turn sharper than this many degrees is laid WHOLE over it, with the outer
+   * wedge alone (`laidWhole`). A PICK, an angle of the picture (no line of the plan names one): three eighths of
+   * a whole turn. The joints an eight-way steer draws are MEASURED on the game's own page at 48.7, 94.9 and 138.3
+   * degrees, and the about turn: the first two are laid of the pieces of a turn, the last two whole. WHY HERE: the
+   * wedges that fill a turn over a right angle lean, and the far point of a leaning wedge is thin; the bare run at
+   * it grows with the angle (MEASURED on runs of four stamps, 0.3 to 2.86 of the band long: 0.03 of the band at
+   * 130 degrees, 0.07 at 135, 0.09 at 138.3, 0.11 at 140, 0.14 at 142.5; laid whole: none), and a run over a
+   * tenth of the band is held a break (tests/world/effects/trail-ends.test.ts).
+   */
+  wholeOverDeg: 135,
+  /**
+   * A triangle's fire begins this many px of the picture INSIDE its own long side (TRI_ZERO of cut_ends.py;
+   * pieces/ends.json says it as `triZeroPx`), where the band is `bandPx` px of that picture wide (the part's
+   * size, part.json `size.px`; pieces/index.json says it as `bandPx`). The painter lays a triangle larger by as
+   * much about its right angle (`triGrow`), so that its fire begins ON the line it is laid to.
+   */
+  triZeroPx: 2.5,
+  bandPx: 170,
+  /**
+   * A wedge is cut bare at its point, where it is under this many px of the picture wide, and whole at twice that
+   * (FAN_TIP of cut_ends.py l.56; pieces/ends.json says it as `fanTipPx`): the packer's scaling would spread a
+   * thinner point over the stamps beside it. Every wedge of a joint is laid with its point ON the joint, so the
+   * bare points met there as a hole of bare ground on the outer side of the turn (MEASURED on Dec 12, 2026 by
+   * tests/world/effects/trail-ends.test.ts: a run of 0.009 to 0.0785 of the band on circles close about every
+   * joint from 5 degrees to the about turn). THE CURE (`wedgeAt`): in the point of each wedge a COPY of that
+   * wedge is laid, small both ways alike about the point, and a copy in the copy's point, until what is left
+   * bare is under half a px of the picture.
+   */
+  fanTipPx: 2,
+  /**
+   * How far a copy reaches from the point, in lengths of what the wedge it lies in leaves bare (a PICK, a share
+   * of the picture, no length of the game): as far as where that wedge is whole, which is at 2 (its rise begins
+   * at 1). A copy's far end is the picture's thin flames, so its fire ends short of its reach, inside the rise
+   * of the wedge it lies in. MEASURED on Dec 12, 2026 (tests/world/effects/trail-ends.test.ts) and left: at 1.5 a
+   * ring of bare ground stays about a joint of narrow wedges, from 1.36 to 1.5 of the bare, a run of 0.009 to
+   * 0.025 of the band at 10, 20 and 110 degrees.
+   */
+  tipCopyReach: 2,
 } as const;
 
 /** The arithmetic's own slack, in L and in opacity: no length of the game. A shared edge is not a shared place. */
 const SLACK = 1e-9;
 
 /**
- * One length of trail laid in a picture, as the rectangle its picture fills (the pack trims a frame to its
- * paint, so outside it nothing is painted): its middle, the way it runs, its half length, its half height,
- * and the opacity laid in it (paint and light together).
+ * WHAT A LENGTH GIVES WAY TO: THE OTHER'S BAND, NOT ITS WHOLE PICTURE (the keeper's row O2740; the lead's word
+ * of Dec 12, 2026, 6:20 AM MT: "the cure ... with the cap left to the scene's layer"). The picture of a stamp
+ * is wider than its band of fire: outside the band, the rules' own capsule, it holds thin flames and embers
+ * with bare ground between them. Until this cut a length gave way to the other's whole picture, so where a
+ * stamp came out from under those thin flames the ground showed between them: MEASURED, a run of 0.14 to 0.38
+ * of the band's width bare at every joint of 55 degrees and over (tests/world/effects/trail-ends.test.ts).
+ * Now a length is counted as its band alone, and a stamp gives way to the stamps it JOINS alone: at a joint
+ * laid of the pieces of a turn no band lies on a band. Where a length lies on the thin flames of another, on
+ * a length it does not join (a trail that crosses itself or runs back beside itself) or is laid whole over
+ * the stamp it joins (`laidWhole`), the two are held to the cap by the scene's one layer of the ground looks,
+ * which shows every ground look once at the plan's most (kit/REQUESTS.md R70; src/scenes/level/view.ts,
+ * GROUND_LAYER), as it holds the smoke, the pools and the snares. NOT HELD BY THIS PAINTER, said as it is: read
+ * with no layer over it, what the trail lays passes the cap at such places (MEASURED within a band of a joint:
+ * at 3 places in a hundred at the most where it is laid of the pieces of a turn, at 19 to 25 where it is laid
+ * whole; tests/world/effects/trail-ends.test.ts).
+ * Half the band: half the rules' capsule, and never more than the picture holds to either side of its seam.
  */
-export interface LaidLength { cx: number; cy: number; dx: number; dy: number; halfLong: number; halfHigh: number; alpha: number }
+function bandOf(size: number, lo: number, hi: number): number {
+  return Math.max(0, Math.min(size, -lo, hi));
+}
+
+/**
+ * One length of trail laid in a picture, as the rectangle another length gives way to: of a stamp and of the
+ * free half of a turn its band (`bandOf`), of a triangle and a wedge of a turn the piece itself. Its middle,
+ * the way it runs, its half length, its half height, and the opacity laid in it (paint and light together).
+ */
+export interface LaidLength { cx: number; cy: number; dx: number; dy: number; halfLong: number; halfHigh: number; alpha: number; /** The stamp that laid it (its key of the picture). */ of?: string; /** A triangle or a wedge of a turn: read by a turn beside it, and no stamp gives way to it. */ piece?: boolean }
 /** A picture laid again later, as it was laid: a soft end's mend (its frame, where, how large, how turned, its anchor, the opacity of its stamp). */
 interface MendOf { frame: string; x: number; y: number; sx: number; sy: number; rot: number; ax: number; ay: number; alpha: number }
 /**
  * One end of a stamp laid in this picture: its place, the unit way from it INTO the stamp (`ox`, `oy`), the
- * stamp's own way (`dx`, `dy`) and its picture across (`lo`, `hi`), the stamp's opacity, whether a stamp has
+ * stamp's own way (`dx`, `dy`), its picture across (`lo`, `hi`), half its band (`bandOf`) and its key, the stamp's opacity, whether a stamp has
  * joined it, and the mend of its soft end while none has.
  */
-interface EndOf { x: number; y: number; ox: number; oy: number; dx: number; dy: number; lo: number; hi: number; alpha: number; joined: boolean; mend: MendOf | null }
+interface EndOf { x: number; y: number; ox: number; oy: number; dx: number; dy: number; lo: number; hi: number; band: number; of: string; alpha: number; joined: boolean; mend: MendOf | null }
 /** What the trail has laid in the picture being made. */
 interface Pass { now: number; seen: Set<string>; laid: LaidLength[]; ends: EndOf[] }
 
@@ -177,6 +240,8 @@ export interface TrailStretch { from: number; to: number; alpha: number }
  * (nothing where they are as strong as it), so that at every place the trail's lengths together are never
  * more than the strongest of them alone, and that one is never over the cap. Stretches of the same opacity
  * that touch are one; a stretch that may lay nothing is left out.
+ * The trail hands it the BANDS of the stamps this one joins and nothing else of the picture (`trailFire`): the
+ * cap over every other length is the scene's layer's to hold (`bandOf`).
  */
 export function trailStretches(before: readonly LaidLength[], stamp: StampLine, own: number): TrailStretch[] {
   const under: TrailStretch[] = [];
@@ -234,12 +299,16 @@ interface EndFrames { softA: FrameFacts; softB: FrameFacts; softAB: FrameFacts; 
  * its own shape. A pack that holds a part of the narrow set lays the whole pieces alone, as before it.
  */
 interface Piece { name: string; f: FrameFacts }
-/** `longL`: the length of the strip a triangle is cut of (the square, or the thin strip), which the packer's trim of the triangle does not say. */
-interface TriPiece extends Piece { longL: number }
-/** `tan`: the tangent of the angle a wedge is cut to. */
-interface FanPiece extends Piece { tan: number }
+/**
+ * `longL`: the length of the strip a triangle is cut of (the square, or the thin strip), which the packer's trim of the triangle does not say.
+ * `grow`: by how much it is laid larger about its right angle (`triGrow`).
+ */
+interface TriPiece extends Piece { longL: number; grow: number }
+/** `tan`: the tangent of the angle a wedge is cut to. `point`: the share of its length, from its point, that is cut bare (`TRAIL_ENDS.fanTipPx`). */
+interface FanPiece extends Piece { tan: number; point: number }
 interface HalfFrames { square: number; sides: Piece[]; tris: TriPiece[]; fans: FanPiece[] }
-interface TurnFrames { a: HalfFrames; b: HalfFrames }
+/** `pxL`: one px of the pack's picture, in L. */
+interface TurnFrames { a: HalfFrames; b: HalfFrames; pxL: number }
 /** Of a piece and its narrow fellows, the one drawn nearest its own shape (`drawn`: what it would be drawn at, of its own length); the wider at a tie. */
 function nearest<T>(of: readonly T[], drawn: (p: T) => number): T {
   let best = of[0]!, least = Math.abs(Math.log(drawn(best)));
@@ -254,13 +323,30 @@ function endFrames(book: FrameBook): EndFrames | null {
   const softA = book(frameOf('soft-a')), softB = book(frameOf('soft-b')), softAB = book(frameOf('soft-ab')), mendA = book(frameOf('mend-a')), mendB = book(frameOf('mend-b'));
   return softA && softB && softAB && mendA && mendB ? { softA, softB, softAB, mendA, mendB } : null;
 }
-function turnFrames(book: FrameBook): TurnFrames | null {
-  const tan = Math.tan(TRAIL_ENDS.fanDeg * DEG);
+/**
+ * BY HOW MUCH A TRIANGLE IS LAID LARGER ABOUT ITS RIGHT ANGLE. Its fire begins `TRAIL_ENDS.triZeroPx` px of the
+ * picture inside its long side (set on Dec 10, 2026 to hold the cap by the painter alone), and its long side is
+ * laid on the hard edge of the piece beside it: laid at its own size a line of bare ground ran through the trail
+ * along that side (MEASURED on the drawn stills of the game at joints of 48.7 and 94.9 degrees, 1 px wide; tests/
+ * world/effects/trail-ends.test.ts, "round a joint"). Grown by this about its right angle its two short sides stay
+ * on their lines and its fire begins ON the line of its long side; nothing of it is drawn past that line. The cap
+ * is the scene's layer's (`bandOf`). A PICK: the rise begins on the line (begun half way up on it the two pieces
+ * are drawn over the bound the test holds with no layer, MEASURED 0.622 of an opacity where 0.608 is the bound).
+ * `longL`, `square`: the triangle's two short sides as the pack holds them; `bandL`: the band in the pack.
+ */
+function triGrow(longL: number, square: number, bandL: number): number {
+  const inside = TRAIL_ENDS.triZeroPx * (bandL / TRAIL_ENDS.bandPx) * Math.hypot(1 / longL, 1 / square);
+  return inside > 0 && inside < 1 ? 1 / (1 - inside) : 1;
+}
+function turnFrames(book: FrameBook, bandL: number): TurnFrames | null {
+  const tan = Math.tan(TRAIL_ENDS.fanDeg * DEG), pxL = bandL / TRAIL_ENDS.bandPx;
+  // a wedge cut to the tangent `t` of a square `square` high is bare from its point until it is `fanTipPx` wide
+  const pointOf = (t: number, square: number): number => (TRAIL_ENDS.fanTipPx * pxL) / t / square;
   const halves: HalfFrames[] = [];
   for (const h of ['a', 'b']) {
     const side = book(frameOf(`side-${h}`)), tri = book(frameOf(`tri-${h}`)), fan = book(frameOf(`fan-${h}`));
     if (!side || !tri || !fan) return null;
-    halves.push({ square: side.wL, sides: [{ name: frameOf(`side-${h}`), f: side }], tris: [{ name: frameOf(`tri-${h}`), f: tri, longL: side.wL }], fans: [{ name: frameOf(`fan-${h}`), f: fan, tan }] });
+    halves.push({ square: side.wL, sides: [{ name: frameOf(`side-${h}`), f: side }], tris: [{ name: frameOf(`tri-${h}`), f: tri, longL: side.wL, grow: triGrow(side.wL, side.wL, bandL) }], fans: [{ name: frameOf(`fan-${h}`), f: fan, tan, point: pointOf(tan, side.wL) }] });
   }
   // the narrow set: all eight or none
   const narrow: [FrameFacts, FrameFacts, FrameFacts, FrameFacts][] = [];
@@ -272,11 +358,11 @@ function turnFrames(book: FrameBook): TurnFrames | null {
     ['a', 'b'].forEach((h, i) => {
       const [thin, slim, tri, fan] = narrow[i]!, half = halves[i]!;
       half.sides.push({ name: frameOf(`side-${h}-thin`), f: thin }, { name: frameOf(`side-${h}-slim`), f: slim });
-      half.tris.push({ name: frameOf(`tri-${h}-thin`), f: tri, longL: thin.wL });
-      half.fans.push({ name: frameOf(`fan-${h}-thin`), f: fan, tan: tan / TRAIL_ENDS.thinBy });
+      half.tris.push({ name: frameOf(`tri-${h}-thin`), f: tri, longL: thin.wL, grow: triGrow(thin.wL, half.square, bandL) });
+      half.fans.push({ name: frameOf(`fan-${h}-thin`), f: fan, tan: tan / TRAIL_ENDS.thinBy, point: pointOf(tan / TRAIL_ENDS.thinBy, half.square) });
     });
   }
-  return { a: halves[0]!, b: halves[1]! };
+  return { a: halves[0]!, b: halves[1]!, pxL };
 }
 
 /** One picture of the trail: the paint, and the light added where the player's `flashing` lays it (flare.ts; game-plan/GAME-PLAN-settings.md l.36). */
@@ -293,12 +379,32 @@ function endAt(ends: readonly EndOf[], x: number, y: number): EndOf | null {
   return null;
 }
 
+/**
+ * WHETHER A STAMP IS LAID WHOLE OVER THE STAMP IT JOINS. Over a right angle a stamp doubles back under the other
+ * and gives way to it until the other's inner edge has crossed its seam (`kAt` of the turn). Where that crossing
+ * lies past the stamp's own end, or the turn is sharper than `TRAIL_ENDS.wholeOverDeg`, the stamp would be left
+ * half bare beside the other for most of its length (MEASURED: a run of 0.28 of the band bare at 160 degrees,
+ * and of more than the band on the stamp after it): there it gives way to nothing and is laid whole over the
+ * other, the outer wedge of the turn alone laid with it; the scene's layer holds the two to the cap (`bandOf`).
+ * `dx`, `dy`, `way`: the stamp's unit way and its length; `end`: +1 at its start, -1 at its end; `other`: the end it joins.
+ */
+function laidWhole(dx: number, dy: number, end: 1 | -1, way: number, other: EndOf): boolean {
+  const cos = -(dx * end * other.ox + dy * end * other.oy);
+  if (!(cos < -SLACK)) return false;
+  const sin = Math.sqrt(Math.max(0, 1 - cos * cos));
+  return cos < Math.cos(TRAIL_ENDS.wholeOverDeg * DEG) || !(other.band < sin * way);
+}
+
 /** A stamp at one of its ends, as the turn's pieces read it. */
 interface Mine {
   /** The stamp's own start, its unit way and its length. */
   x: number; y: number; dx: number; dy: number; way: number;
   /** Its picture across, from `lo` (negative, the frame's upper half `a`) to `hi` (the lower half `b`). */
   lo: number; hi: number;
+  /** Half its BAND, the rules' own capsule: what another length gives way to (`bandOf`). */
+  band: number;
+  /** Its key of the picture: what it lays is marked with it. */
+  key: string;
   rot: number; alpha: number;
   /** What a length of the picture's own px is drawn at: the stamp's height by the frame's. */
   scale: number;
@@ -306,7 +412,7 @@ interface Mine {
 
 /**
  * THE TURN. Where a stamp joins another at an angle the two rectangles leave three bare pieces, and the stamp
- * laid second gives way across its whole width where the two share a place (`trailStretches`): MEASURED on
+ * laid second gives way across its whole width where the two BANDS share a place (`trailStretches`): MEASURED on
  * the leaves of assets-src/fx-arsenal/proof, a notch a fresh eye sees at once. Laid here, each only where no
  * length lies already and each at what the cap leaves it there:
  *   the free half: the half of this stamp on the turn's OUTER side is free where its inner half is not; it
@@ -320,11 +426,39 @@ interface Mine {
  * THE SHALLOW TURN: its three pieces are slivers, and a whole square, triangle or wedge drawn as short as a
  * sliver shows the fire's cracks as fine hatching (seen on the game's own page at a turn of 14 degrees). So
  * each piece is laid of the frame, whole or narrow, that is nearest its own shape there (`nearest`).
+ * THE TURN OVER A RIGHT ANGLE (the keeper's row O2740; MEASURED on the game's own page, where a steer of 90
+ * degrees draws a joint of 94.9, the trail being laid behind the rider's middle: the trail was broken there).
+ * This stamp doubles back under the other: its seam lies inside the other's band until the band's inner
+ * edge crosses it (`kAt` along its way), so the free half above finds its outer half free from there alone.
+ * Its outer half, from the joint to that crossing, is bare of the other but for the right triangle joint,
+ * the other's inner end corner, crossing. What is left is laid of three pieces more, each cut to the other's
+ * lines so that none shares a place with it, and no slant of a wedge against anything but its mirrored self
+ * (a wedge's slant falls to nothing to either side of its line, cut_ends.py: against another piece it would
+ * lie over it):
+ *   the head: from this stamp's end line on, wedges of the `fan` frame in pairs as the outer wedge is laid,
+ *     as far round as the line from the joint to where the other's inner edge leaves this stamp's outer edge;
+ *   the corner: between that line and the other's end line, a right triangle of the `tri` frame, its seam on
+ *     the other's end line from the joint to the other's inner end corner, its long side on that line;
+ *   the wedge where it comes out: round the crossing, from this stamp's own line across it back to the
+ *     other's inner edge, wedges in pairs again;
+ *   and the inner triangle is laid from the crossing in place of from the joint, to where the stamp is whole.
+ * A wedge fades from its point outward and a stamp from its seam outward: so a pair of the head or of the
+ * wedge where it comes out is drawn larger by as much as its middle leans from the line across the stamp,
+ * and its fire fades along its edges where the stamp's own would.
+ * LAID WHOLE in place of all this (`laidWhole`): a stamp too short to cross the other's inner edge within its
+ * own length (a slow rider's short stamps) and a turn sharper than `TRAIL_ENDS.wholeOverDeg` (a hairpin, the
+ * about turn): the outer wedge alone is laid with it.
+ * NOT CLAIMED: the far corners of the head and of the wedge where it comes out, on this stamp's outer edge
+ * where its fire is faint, are left bare (a pair is a kite, not the triangle it lies in; MEASURED, a run of
+ * 0.07 of the band at a turn of 135 degrees); the point of the inner triangle is thin (0.09 of the band at
+ * 125 degrees, stamps as long as the picture); the corner's triangle is whole along the other's end line,
+ * where the stamp's own fire has begun to fade for a turn over about 130 degrees; a pair drawn larger is
+ * drawn over its own px, by two fifths more at a turn of 135 degrees.
  * `end`: +1 at this stamp's start, -1 at its end. `other`: the end it joins. Returns the lengths the triangle
  * and the wedges fill, for the picture's own count: they are added to it when the turn is done, so that no
  * piece of this turn takes a neighbour of the same turn for a length under it.
  */
-function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mine, end: 1 | -1, other: EndOf): LaidLength[] {
+function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mine, end: 1 | -1, other: EndOf, whole: boolean): LaidLength[] {
   const jx = end > 0 ? me.x : me.x + me.dx * me.way, jy = end > 0 ? me.y : me.y + me.dy * me.way;
   const ox = me.dx * end, oy = me.dy * end;
   const cos = -(ox * other.ox + oy * other.oy);
@@ -340,10 +474,10 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
   const out: LaidLength[] = [];
 
   // the free half
-  const half: StampLine = { x: me.x, y: me.y, dx: me.dx, dy: me.dy, way: me.way, lo: innerB ? me.lo : 0, hi: innerB ? 0 : me.hi };
+  const half: StampLine = { x: me.x, y: me.y, dx: me.dx, dy: me.dy, way: me.way, lo: innerB ? -me.band : 0, hi: innerB ? 0 : me.band };
   // the pieces of the free half and of the wedge are of this stamp's OUTER half, the triangle's of its inner
   const outer = innerB ? frames.a : frames.b, inner = innerB ? frames.b : frames.a;
-  for (const st of trailStretches(laid, half, me.alpha)) {
+  for (const st of whole ? [] : trailStretches(laid, half, me.alpha)) {
     const len = st.to - st.from;
     const tile = nearest(outer.sides, (p) => len / (p.f.wL * me.scale)), side = tile.f;
     const n = Math.max(1, Math.round(len / (side.wL * me.scale)));
@@ -352,24 +486,51 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
       const at = from + (over ? 1 - side.ax : side.ax) * long;
       layTrail(sink, tile.name, me.x + me.dx * at, me.y + me.dy * at, over ? -long : long, side.hL * me.scale, me.rot, st.alpha, side.ax, side.ay);
     }
-    const along = (st.from + st.to) / 2, across = (half.lo + half.hi) / 2;
-    laid.push({ cx: me.x + me.dx * along - me.dy * across, cy: me.y + me.dy * along + me.dx * across, dx: me.dx, dy: me.dy, halfLong: len / 2, halfHigh: (half.hi - half.lo) / 2, alpha: st.alpha });
+    // counted as its band alone, as the stamp is (`bandOf`): the half of the band on this side of the seam
+    const along = (st.from + st.to) / 2, across = (innerB ? -me.band : me.band) / 2;
+    laid.push({ cx: me.x + me.dx * along - me.dy * across, cy: me.y + me.dy * along + me.dx * across, dx: me.dx, dy: me.dy, halfLong: len / 2, halfHigh: me.band / 2, alpha: st.alpha, of: me.key });
   }
 
   // the inner triangle: the other stamp's inner end corner lies `u` along this stamp's way and `v` across it
   const otherEnd = other.ox * other.dx + other.oy * other.dy > 0 ? 1 : -1;
-  const hOther = s * otherEnd > 0 ? other.hi : -other.lo;
-  if (cos > SLACK && sin > SLACK && hIn > SLACK) {
-    let v = Math.min(hOther * cos, hIn), u = (v * sin) / cos;
+  // the other stamp on the turn's inner side: its picture's edge (`hPic`), and its band's (`hOther`: what this stamp gives way to)
+  const hPic = s * otherEnd > 0 ? other.hi : -other.lo;
+  const hOther = other.band;
+  // over a right angle (`back`): the other stamp's inner edge crosses this stamp's seam so far from the joint
+  const back = cos < -SLACK && sin > SLACK;
+  const kAt = back ? hOther / sin : 0;
+  // the triangle: from `at` along this stamp's way, `u` long and `v` high at its far end
+  let inside: { at: number; u: number; v: number } | null = null;
+  if (whole) {
+    // laid whole over the other (`laidWhole`): the outer wedge alone
+  } else if (cos > SLACK && sin > SLACK && hIn > SLACK) {
+    // to the other's PICTURE's end corner: the triangle lies beside the other's end line, on no place of its picture,
+    // and it is the picture's own slant cut there, as wide as the other's is where the two meet
+    let v = Math.min(hPic * cos, hIn), u = (v * sin) / cos;
     if (u > me.way) { v *= me.way / u; u = me.way; }
-    const poly: [number, number][] = [[jx, jy], [jx + ox * u, jy + oy * u], [jx + ox * u + inX * v, jy + oy * u + inY * v]];
-    const alpha = Math.max(0, me.alpha - underOf(laid, poly));
+    inside = { at: 0, u, v };
+  } else if (back && hIn > SLACK && kAt < me.way) {
+    // from the crossing to where the stamp is clear of the other across its whole inner half: the other's inner edge is its long side
+    // as high as this stamp's band: where the other's inner edge has crossed it the stamp is laid whole again
+    let v = Math.min(hIn, me.band), u = (v * -cos) / sin;
+    if (kAt + u > me.way) { v *= (me.way - kAt) / u; u = me.way - kAt; }
+    inside = { at: kAt, u, v };
+  }
+  if (inside) {
+    const { u, v } = inside, tx = jx + ox * inside.at, ty = jy + oy * inside.at;
+    const poly: [number, number][] = [[tx, ty], [tx + ox * u, ty + oy * u], [tx + ox * u + inX * v, ty + oy * u + inY * v]];
+    // under a right angle the stamp is laid whole again from where its band is clear of the other's band, before the
+    // triangle ends: the triangle lies on the stamp's own start there and is not lowered for it (the scene's layer
+    // holds the two to the cap, `bandOf`)
+    const alpha = Math.max(0, me.alpha - underOf(back ? laid : laid.filter((e) => e.of !== me.key), poly));
     if (alpha > SLACK && u > SLACK && v > SLACK) {
       // the triangle is half of the strip it is cut of (the square its `side` frame is, or the thin strip): as long
       // as that strip is and as high as the square, it is drawn `u` long and `v` high
-      const piece = nearest(inner.tris, (p) => u / (p.longL * me.scale)), tri = piece.f;
-      layTrail(sink, piece.name, jx, jy, end * u * (tri.wL / piece.longL), v * (tri.hL / inner.square), me.rot, alpha, tri.ax, tri.ay);
-      out.push({ cx: jx + (ox * u + inX * v) / 2, cy: jy + (oy * u + inY * v) / 2, dx: ox, dy: oy, halfLong: u / 2, halfHigh: v / 2, alpha });
+      // and larger by `grow` about its right angle, at the far end of `u`: its point lies as much behind `tx, ty`
+      // (the one nearest its own shape AS IT IS DRAWN, the growth counted)
+      const piece = nearest(inner.tris, (p) => (u * p.grow) / (p.longL * me.scale)), tri = piece.f, g = piece.grow;
+      layTrail(sink, piece.name, tx - ox * (g - 1) * u, ty - oy * (g - 1) * u, end * u * g * (tri.wL / piece.longL), v * g * (tri.hL / inner.square), me.rot, alpha, tri.ax, tri.ay);
+      out.push({ cx: tx + (ox * u + inX * v) / 2, cy: ty + (oy * u + inY * v) / 2, dx: ox, dy: oy, halfLong: u / 2, halfHigh: v / 2, alpha, of: me.key });
     }
   }
 
@@ -380,25 +541,87 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
   const reach = outer.square * me.scale;
   if (reach > SLACK && hOut > SLACK) {
     const cut = TRAIL_ENDS.fanDeg * DEG;
-    const n = 2 * Math.max(1, Math.ceil(theta / (2 * cut) - SLACK));
-    const each = theta / n;
-    const wedge = nearest(outer.fans, (p) => Math.tan(each) / p.tan), fan = wedge.f, wide = Math.tan(each) / wedge.tan;
+    /**
+     * One right triangle of the `fan` frame: its point at (ax, ay), its edge from there `far` long the way `edge`
+     * (an angle), then `across` a quarter turn from the edge the way it `opens` (-s: the way the wedge is swept;
+     * s: against it). Laid at what the lengths under it leave of `own`. `tip`: a copy is laid in its bare point.
+     */
+    const wedgeAt = (ax: number, ay: number, edge: number, opens: number, far: number, across: number, own: number, tip: boolean): void => {
+      if (!(far > SLACK && across > SLACK)) return;
+      const tan = across / far;
+      const wedge = nearest(outer.fans, (p) => tan / p.tan), fan = wedge.f, wide = tan / wedge.tan;
+      const ex = Math.cos(edge), ey = Math.sin(edge);
+      const px = -ey * opens, py = ex * opens;
+      const poly: [number, number][] = [[ax, ay], [ax + ex * far, ay + ey * far], [ax + ex * far + px * across, ay + ey * far + py * across]];
+      const alpha = Math.max(0, own - underOf(laid, poly));
+      if (!(alpha > SLACK)) return;
+      // the frame's point is on its foot (`a`, the upper half: its edge runs up the frame) or on its head (`b`: down)
+      const sx = (innerB ? opens : -opens) * fan.wL * me.scale * wide * (far / reach), sy = fan.hL * me.scale * (far / reach), turned = edge + (innerB ? Math.PI / 2 : -Math.PI / 2);
+      layTrail(sink, wedge.name, ax, ay, sx, sy, turned, alpha, fan.ax, fan.ay);
+      // THE POINT (`TRAIL_ENDS.fanTipPx`): the wedge is cut bare for `point` of its length from (ax, ay). A copy of
+      // it, small both ways alike about that point, reaches `tipCopyReach` times as far as the bare; the copy's own
+      // point is bare in its turn, so a copy is laid in it, until under half a px of the picture is left. Same
+      // frame, turn, mirror and alpha: a copy lies in its wedge's own shape, and adds no length to the count.
+      // NOT round the crossing of a turn over a right angle (`tip`): the points of those wedges lie on this stamp's
+      // own band, which fills them; a copy there lay three deep (MEASURED on Dec 12, 2026, a ride of 115 degrees
+      // and 125 back: 0.690 at a place 5 px of the picture from the crossing, where two stamps on each other lay 0.613).
+      const by = TRAIL_ENDS.tipCopyReach * wedge.point, halfPx = (frames.pxL * me.scale) / 2;
+      if (tip && by > SLACK && by <= 1 / 2) for (let small = by, bare = wedge.point * far; bare > halfPx; small *= by, bare *= by) layTrail(sink, wedge.name, ax, ay, sx * small, sy * small, turned, alpha, fan.ax, fan.ay);
+      out.push({ cx: ax + (ex * far + px * across) / 2, cy: ay + (ey * far + py * across) / 2, dx: ex, dy: ey, halfLong: far / 2, halfHigh: across / 2, alpha, of: me.key });
+    };
+    /**
+     * Wedges in pairs round a point, from the angle `from` on for `turn`, the way `dir`: each second one mirrored,
+     * a slant on its mirrored self, an edge on a stamp's line or on the next pair's edge.
+     * `lean`: the sweep starts on the line across this stamp, and each pair is drawn larger by as much as its
+     * middle leans from that line (1 / cos), so that it fades as the stamp does; without it every wedge reaches
+     * as far as the outer half's square is high. `tip`: its wedges take a copy in their point (`wedgeAt`).
+     */
+    const sweep = (ax: number, ay: number, from: number, turn: number, dir: number, own: number, lean: boolean, tip: boolean): void => {
+      if (!(turn > SLACK)) return;
+      // as many pairs as keep every wedge no wider than it is cut; of a leaning sweep the nearest count of pairs, a wedge
+      // then up to a half wider than it is cut: fewer points, and a wedge's point is left bare (cut_ends.py, FAN_TIP)
+      const n = 2 * Math.max(1, lean ? Math.round(turn / (2 * cut)) : Math.ceil(turn / (2 * cut) - SLACK));
+      const each = turn / n;
+      for (let i = 0; i < n; i++) {
+        // its edge is its first side (an even one) or its last, and it opens from its edge the way the wedge is swept or against it
+        const even = i % 2 === 0;
+        const far = lean ? reach / Math.cos((even ? i + 1 : i) * each) : reach;
+        wedgeAt(ax, ay, from + dir * (even ? i : i + 1) * each, even ? dir : -dir, far, far * Math.tan(each), own, tip);
+      }
+    };
     const first = Math.atan2(-s * other.ox, s * other.oy);
     // never brighter than either of the two stamps it lies between (a PICK: the weaker of the two)
     const own = Math.min(me.alpha, other.alpha);
-    for (let i = 0; i < n; i++) {
-      // its edge is its first side (an even one) or its last, and it opens from its edge the way the wedge is swept (-s) or against it
-      const even = i % 2 === 0;
-      const edge = first - s * (even ? i : i + 1) * each, opens = even ? -s : s;
-      const ex = Math.cos(edge), ey = Math.sin(edge);
-      // across, at the edge's far end: a quarter turn from the edge the way it opens
-      const px = -ey * opens, py = ex * opens, across = reach * Math.tan(each);
-      const poly: [number, number][] = [[jx, jy], [jx + ex * reach, jy + ey * reach], [jx + ex * reach + px * across, jy + ey * reach + py * across]];
-      const alpha = Math.max(0, own - underOf(laid, poly));
-      if (!(alpha > SLACK)) continue;
-      // the frame's point is on its foot (`a`, the upper half: its edge runs up the frame) or on its head (`b`: down)
-      layTrail(sink, wedge.name, jx, jy, (innerB ? opens : -opens) * fan.wL * me.scale * wide, fan.hL * me.scale, edge + (innerB ? Math.PI / 2 : -Math.PI / 2), alpha, fan.ax, fan.ay);
-      out.push({ cx: jx + (ex * reach + px * across) / 2, cy: jy + (ey * reach + py * across) / 2, dx: ex, dy: ey, halfLong: reach / 2, halfHigh: across / 2, alpha });
+    sweep(jx, jy, first, theta, -s, own, false, true);
+    if (back && !whole) {
+      // where the other's inner edge leaves this stamp's outer edge, along this stamp's way from the joint (behind the
+      // joint: it does not)
+      const leaves = (hOther + reach * cos) / sin;
+      // from the other's inner end corner its inner edge, drawn on past its end, reaches this stamp's outer edge after
+      // `cornerTo` (not at all: the corner lies outside this stamp's outer half)
+      const cornerTo = (reach + hOther * cos) / sin, cornerIn = cornerTo > SLACK;
+      // the corner's triangle: its seam the other's end line, joint to corner; its far side on the other's inner edge
+      // drawn on, as far as this stamp's outer edge, or as far as this stamp's end line where that comes first
+      const triHigh = !cornerIn ? 0 : leaves > SLACK ? cornerTo : (hOther * sin) / -cos;
+      if (triHigh > SLACK && hOther * sin <= me.way) {
+        const lineAt = first - s * Math.PI, ex = Math.cos(lineAt), ey = Math.sin(lineAt);
+        const poly: [number, number][] = [[jx, jy], [jx + ex * hOther, jy + ey * hOther], [jx + ex * hOther - ey * s * triHigh, jy + ey * hOther + ex * s * triHigh]];
+        const alpha = Math.max(0, own - underOf(laid, poly));
+        if (alpha > SLACK) {
+          // the whole triangle of this stamp's outer half; its far side lies to the left of its seam or to the right: mirrored or not
+          // larger by `grow` about its right angle, the other's inner end corner: its point lies as much behind the joint
+          const piece = outer.tris[0]!, tri = piece.f, mirrored = (innerB ? -s : s) < 0, g = piece.grow, behind = (g - 1) * hOther;
+          layTrail(sink, piece.name, jx - ex * behind, jy - ey * behind, (mirrored ? -hOther : hOther) * g * (tri.wL / piece.longL), triHigh * g * (tri.hL / outer.square), lineAt + (mirrored ? Math.PI : 0), alpha, tri.ax, tri.ay);
+          out.push({ cx: jx + (ex * hOther - ey * s * triHigh) / 2, cy: jy + (ey * hOther + ex * s * triHigh) / 2, dx: ex, dy: ey, halfLong: hOther / 2, halfHigh: triHigh / 2, alpha, of: me.key });
+        }
+      }
+      // the head: from this stamp's end line round to the triangle's long side; with no triangle (the corner outside)
+      // round to the other's end line itself
+      const head = !(leaves > SLACK) ? 0 : cornerIn ? leaves : (reach * sin) / -cos;
+      if (head > SLACK && head <= me.way) sweep(jx, jy, first - s * theta, Math.atan2(head, reach), -s, own, true, true);
+      // where it comes out: round the crossing, from this stamp's own line across it back to the other's inner edge (to
+      // this stamp's end line where the other's inner edge leaves it behind the joint)
+      if (kAt <= me.way) sweep(jx + ox * kAt, jy + oy * kAt, first - s * theta, Math.atan2(leaves > SLACK ? kAt - leaves : kAt, reach), s, me.alpha, true, false);
     }
   }
   return out;
@@ -415,11 +638,13 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
  * Every other stamp is laid end for end (`stampTicks`: the ticks between two stamps, by which the stamps are
  * told apart), so that where two meet the same end of the picture meets itself and the fire runs on. A
  * stamp of no length (the first of a run) lays nothing.
- * `mostAlpha`: `weapon_ground_alpha_max`; paint and light together never pass it, at any brightness, at any
- * place: the stamps of one picture are capped as one (`trailStretches`). A stamp that shares a place with
- * what was laid before it is laid in stretches, each the whole length of the picture drawn as short as the
- * stretch is, end for end again so that the fire runs on, and each at the opacity left to it there.
- * `asOne`: false lays every stamp whole, as if alone (the test's control; the game never asks it).
+ * `mostAlpha`: `weapon_ground_alpha_max`; paint and light of ONE stamp together never pass it, at any
+ * brightness. Where stamps lie on each other the scene's one layer of the ground looks holds them to it
+ * (`bandOf`), and the stamps of one picture are joined as one: a stamp whose band shares a place with the band
+ * of a stamp it JOINS is laid in stretches (`trailStretches`), each the whole length of the picture drawn as
+ * short as the stretch is, end for end again so that the fire runs on, and the bare pieces of the joint are
+ * filled (`layTurn`); over every other stamp it is laid whole.
+ * `asOne`: false lays every stamp whole, as if alone, no joint read (the test's control; the game never asks it).
  * It is drawn only while the rules list it: fire that hurts no more is not shown.
  */
 export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: number, stampTicks: number, bandL: number, asOne = true): WorldPainter {
@@ -438,11 +663,22 @@ export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: numb
     const turned = stampTicks > 0 && Math.floor((item.until ?? 0) / stampTicks) % 2 !== 0;
     const high = f.hL * ((2 * item.size) / bandL), rot = Math.atan2(dy, dx);
     const line: StampLine = { x: item.x, y: item.y, dx: dx / way, dy: dy / way, way, lo: -f.ay * high, hi: (1 - f.ay) * high };
+    const band = bandOf(item.size, line.lo, line.hi);
     let stretches: TrailStretch[] = [{ from: 0, to: way, alpha }];
     let pass: Pass | null = null;
-    if (asOne) {
-      pass = passOf(sink, `${item.id}:${item.x}:${item.y}:${item.x2}:${item.y2}:${item.until ?? ''}`);
-      stretches = trailStretches(pass.laid, line, alpha);
+    const key = `${item.id}:${item.x}:${item.y}:${item.x2}:${item.y2}:${item.until ?? ''}`;
+    if (asOne) pass = passOf(sink, key);
+    // the ends of other stamps this one joins, and whether it is laid whole over each (`laidWhole`)
+    const atStart = pass ? endAt(pass.ends, item.x, item.y) : null, atEnd = pass ? endAt(pass.ends, item.x2, item.y2) : null;
+    const wholeStart = atStart !== null && laidWhole(line.dx, line.dy, 1, way, atStart), wholeEnd = atEnd !== null && laidWhole(line.dx, line.dy, -1, way, atEnd);
+    if (pass) {
+      // A STAMP GIVES WAY TO THE STAMPS IT JOINS AND TO NO OTHER, band to band (`bandOf`): it is cut where its own band
+      // shares a place with the band a stamp it joins has laid. Over every other length of the picture it is laid whole.
+      // NOT to the triangles and wedges of that stamp's turn: on a short stamp they reach past its far end, and the
+      // stamp that follows was cut short by them (MEASURED: a stripe of bare ground 0.21 of the band wide across the
+      // start of the stamp after a turn of 135 degrees, on stamps three quarters of the band long).
+      const joins = pass.laid.filter((e) => e.piece !== true && ((atStart !== null && !wholeStart && e.of === atStart.of) || (atEnd !== null && !wholeEnd && e.of === atEnd.of)));
+      stretches = trailStretches(joins, { ...line, lo: -band, hi: band }, alpha);
     }
     // THE ENDS (asOne alone: a stamp laid as if alone knows no neighbour). An end no stamp laid before in this
     // picture joins is laid SOFT, of the frame whose alpha falls to nothing toward that end of the picture; a
@@ -450,8 +686,7 @@ export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: numb
     // assets-src/fx-trail/RECIPE.md, the third cut). So a run is
     // whole at its joints and soft at its two ends, whichever way about the scene lists it, and a stop, which
     // breaks the run (src/sim/weapons/mutation.ts, "a stop breaks the join"), leaves two soft ends.
-    const soft = pass ? endFrames(book) : null, turns = pass ? turnFrames(book) : null;
-    const atStart = pass ? endAt(pass.ends, item.x, item.y) : null, atEnd = pass ? endAt(pass.ends, item.x2, item.y2) : null;
+    const soft = pass ? endFrames(book) : null, turns = pass ? turnFrames(book, bandL) : null;
     for (const other of [atStart, atEnd]) {
       if (!other) continue;
       other.joined = true;
@@ -489,21 +724,28 @@ export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: numb
         if (softEnd) mendEnd = mendOf(over);
       }
       if (pass) {
-        const along = (st.from + st.to) / 2, across = (line.lo + line.hi) / 2;
-        pass.laid.push({ cx: item.x + line.dx * along - line.dy * across, cy: item.y + line.dy * along + line.dx * across, dx: line.dx, dy: line.dy, halfLong: len / 2, halfHigh: high / 2, alpha: st.alpha });
+        // counted as its band alone (`bandOf`): the band lies about the seam, the anchor's own line
+        const along = (st.from + st.to) / 2;
+        pass.laid.push({ cx: item.x + line.dx * along, cy: item.y + line.dy * along, dx: line.dx, dy: line.dy, halfLong: len / 2, halfHigh: band, alpha: st.alpha, of: key });
       }
     }
     if (!pass) return;
     if (turns) {
-      const me: Mine = { x: item.x, y: item.y, dx: line.dx, dy: line.dy, way, lo: line.lo, hi: line.hi, rot, alpha, scale: high / f.hL };
+      const me: Mine = { x: item.x, y: item.y, dx: line.dx, dy: line.dy, way, lo: line.lo, hi: line.hi, band, key, rot, alpha, scale: high / f.hL };
       const filled: LaidLength[] = [];
-      if (atStart) filled.push(...layTurn(sink, pass.laid, turns, me, 1, atStart));
-      if (atEnd) filled.push(...layTurn(sink, pass.laid, turns, me, -1, atEnd));
-      pass.laid.push(...filled);
+      for (const [end, other, whole] of [[1, atStart, wholeStart], [-1, atEnd, wholeEnd]] as const) {
+        if (!other) continue;
+        // a turn reads what this stamp and the stamp it joins there have laid, and nothing else of the picture
+        const beside = pass.laid.filter((e) => e.of === key || e.of === other.of), had = beside.length;
+        filled.push(...layTurn(sink, beside, turns, me, end, other, whole));
+        // the free half is counted at once, the triangle and the wedges when both turns are done
+        pass.laid.push(...beside.slice(had));
+      }
+      for (const e of filled) pass.laid.push({ ...e, piece: true });
     }
     pass.ends.push(
-      { x: item.x, y: item.y, ox: line.dx, oy: line.dy, dx: line.dx, dy: line.dy, lo: line.lo, hi: line.hi, alpha, joined: atStart !== null, mend: mendStart },
-      { x: item.x2, y: item.y2, ox: -line.dx, oy: -line.dy, dx: line.dx, dy: line.dy, lo: line.lo, hi: line.hi, alpha, joined: atEnd !== null, mend: mendEnd },
+      { x: item.x, y: item.y, ox: line.dx, oy: line.dy, dx: line.dx, dy: line.dy, lo: line.lo, hi: line.hi, band, of: key, alpha, joined: atStart !== null, mend: mendStart },
+      { x: item.x2, y: item.y2, ox: -line.dx, oy: -line.dy, dx: line.dx, dy: line.dy, lo: line.lo, hi: line.hi, band, of: key, alpha, joined: atEnd !== null, mend: mendEnd },
     );
   };
 }

@@ -81,3 +81,20 @@ PICKS of the sheet, each with its reason:
 
 NOT SHOWN on the leaves: the bolt on the very tick it is born (a still cannot stand before the end of a tick); the strike at 0.8 of the life; the iPad and the sideways phone; the look in motion.
 
+## The bolt in motion, Dec 11, 2026, 8:21 PM MT: every tick of one snap, two leaves (row O2557, e-snare-bolt of the look sample's list)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+What it is: `bolt_strip.py`, a reader of the game's own stills. Nothing of the game moves; no take.
+
+How to make it again (one job at a time; read the free disk first):
+1. The ride (not stored): `node assets-src/fx-falcon/falcon_ride.mjs --weapon stormward_snares --name stormward --level LA1.5 --window <wide|phoneUpright> --kept --dangers --until 14000 --out out/work/cap/rides` (seed 20261202).
+2. The pick: `python3 assets-src/fx-snare/bolt_strip.py pick out/work/cap/rides/stormward-la1-5-<window>-seed-20261202-none-kept-until-14000.scan.json --out out/work/snarebolt/<window>/moments.json`.
+3. The stills, on a clean tree, with the look and without: the dev page's `still.mjs --replay <the ride> --windows <window> --tick <first> --more <the others> --packed public/assets --out out/work/snarebolt/<window>/with`, and the same with `--muteshapes stormward_snares` into `without`.
+4. The leaf: `python3 assets-src/fx-snare/bolt_strip.py sheet --dir snarebolt/<window> --main <main's sha> --faults "<what a fresh eye would fault>"` (`--look` first for a trial that writes beside the stills). It dies if a still is not drawn at the start of its tick or if a tick the rules list does not differ from its twin in the cut; it counts the least number of pixels by which two cuts with the look differ and says it on the leaf.
+
+PICKS of the script (its own lines): BEFORE 1 (l.65), AFTER 3 (l.66), CUT 100, 250, 50 (l.67), ROOM 3 (l.69), WHITE 215 (l.70), GROW 2 (l.71), LEAST 0.25 (l.72). ZONE, SEEN, EDGE, RIDER, NEAR, PICTURE are `assets-src/fx-hunt/cap_states.py`'s (l.71 to l.83). The bolt's box is the pack's own frame `fx-bell/bolt` and `assets-src/fx-bell/part.json`; `boltUntil`, `boltGone`, `flip` are read from `src/world/effects/open.ts` by name. No number of the game is typed.
+
+A still of the page is drawn at the start of its tick (the share 0): the script takes every place through the view of the step before. The measures and the faults: `work/reports/effects_painter.md`, the entry of this time.

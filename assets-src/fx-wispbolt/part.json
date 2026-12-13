@@ -1,0 +1,17 @@
+{
+  "part": "fx-wispbolt",
+  "pack": "common",
+  "size": {
+    "px": 1723,
+    "setting": "shot_body_max_len_L"
+  },
+  "anchor": "centre",
+  "alpha": "clean",
+  "frames": [
+    {
+      "name": "wispbolt",
+      "file": "pieces/wispbolt.png",
+      "from": "original/t1_wispbolt_flame.png"
+    }
+  ]
+}

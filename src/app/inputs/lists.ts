@@ -6,6 +6,8 @@ import { ACROSS, ROUND_KNOB, SLIDER_TRACK, barDrag, barOf, barTo } from '../../u
 import type { Item, Scroll } from '../../ui/compose';
 import type { Rect } from '../../ui/window-rule';
 import { listsFor } from './intents';
+import type { Intent } from './intents';
+import type { Taken } from '../core';
 
 /** One window moved: the Scroll and how many of its own pixels, positive down the list or along the row. */
 export interface Moved { list: Scroll; by: number }
@@ -182,6 +184,55 @@ export function openedAt(
     places = placesFor(control, places ?? at) ?? places;
   }
   return places;
+}
+
+/**
+ * WHERE THE LISTS STAND AFTER A PAGE (row O3238 of work/OWED.md; floor reader 3's finding, tests/app/
+ * pause-build-rows-by-keys.test.ts: on the Pause, by the keys alone or by a controller alone, the rows of the
+ * Build under the first view were never seen, for no row of that list is a control and the focus, the one
+ * thing of the keys that moved a list, never stood in it). game-plan/GAME-PLAN-settings.md l.272: "Every
+ * screen ... is operable by touch alone, keyboard alone, mouse alone ... or controller alone".
+ * THE KEYS ARE THE PLAN'S OWN: its map gives the keys and the controller one action of two names, "Turn plinth
+ * left / Page up" and "Turn plinth right / Page down" (l.264, l.265: `[` and `]`, `LT` and `RT`; the player's
+ * own keys where Remap keys set them, ./keyboard `keyTurn`, ./gamepad). The intent of that action is `turn`;
+ * where the screen that stands took it as no turn of a plinth (./intents `takeIntent`: no arrow of the turn
+ * stands, the answer is `none`), it is the page: the places once the list has gone one page that way, or null
+ * where nothing moves (another intent, an intent that was taken, no list that scrolls up and down, or the list
+ * at its end that way).
+ * PICK (l.288, the Pause's row, names "Arrows/`Tab` navigate" and no key for its lists; l.296 names
+ * "`PageUp`/`PageDown`" and "`LT`/`RT` scroll" on the Codex alone; the map's rows name the action for every
+ * screen): the map's action pages the list of every screen that shows no plinth. Which key it is stays the
+ * lead's to rule. To undo: answer null here.
+ * PICK (no line of the plan says which list where a screen holds more than one): down, the first list in the
+ * file's order that is not at its end; up, the last that is not at its top. A window that is a place (a map:
+ * `Scroll.place`) and a row that goes sideways are no list of rows: the focus brings those (`placesFor`).
+ * PICK (no line of the plan says how long a page is; game-plan/LEAD-RULINGS.md l.486, LR363: "whole rows and
+ * one cut row"): a page ends on what the window cuts. Down, the highest thing the window's foot cuts comes to
+ * the window's top; up, the lowest thing its top cuts comes to its foot; so what stood cut before the page
+ * stands whole after it. Where the window cuts nothing that way, the page is the window's own height. A thing
+ * as tall as the window or taller is no row and is not asked. No number is typed.
+ */
+export function pagedAt(
+  intent: Intent,
+  taken: Taken,
+  scrolls: readonly Scroll[],
+  items: readonly Item[],
+  at: Readonly<Record<string, number>>,
+): Record<string, number> | null {
+  if (intent.kind !== 'turn' || taken !== 'none') return null;
+  const down = intent.step > 0;
+  const lists = scrolls.filter((sc) => sc.axis !== 'x' && sc.place !== true && sc.lead === undefined && sc.over > 0);
+  const list = (down ? lists : [...lists].reverse()).find((sc) => (down ? sc.at < sc.over : sc.at > 0));
+  if (list === undefined) return null;
+  const top = list.rect.y, foot = top + list.rect.height;
+  // The things of the list that its window cuts (src/ui/compose.ts `Item.clip`), each less tall than the window.
+  const cut = items.filter((item) => item.clip !== undefined && item.rect.height < list.rect.height && item.rect.x < list.rect.x + list.rect.width && item.rect.x + item.rect.width > list.rect.x);
+  const end = (item: Item): number => item.rect.y + item.rect.height;
+  const tops = cut.filter((item) => item.rect.y > top && item.rect.y < foot && end(item) > foot).map((item) => item.rect.y - top);
+  const feet = cut.filter((item) => item.rect.y < top && end(item) > top && end(item) < foot).map((item) => end(item) - foot);
+  const by = down ? (tops.length > 0 ? Math.min(...tops) : list.rect.height) : (feet.length > 0 ? Math.max(...feet) : -list.rect.height);
+  const to = Math.min(list.over, Math.max(0, list.at + by));
+  return to === list.at ? null : { ...at, [list.name]: to };
 }
 
 /**

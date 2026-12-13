@@ -152,7 +152,19 @@ describe('the numbers the code read off the plan\'s raw words have a name in the
       // the read names a column of the list, and the row's line holds that column's words
       const column = at.names[key]!.field;
       expect(read.startsWith(`${column}/`), what).toBe(true);
-      expect(plan[at.line - 1]!.includes(String(row![column])), what).toBe(true);
+      if (column in row!) {
+        expect(at.names[key]!.file, what).toBe(CUES_FILE);
+        expect(plan[at.line - 1]!.includes(String(row![column])), what).toBe(true);
+      } else {
+        // or no column of the list: the lines of the map of the sounds that give a sound its entry key (row
+        // O3296). The number's record says the map's file and every line its pattern finds; each gives the number.
+        const from = at.names[key]! as unknown as { file: string; line: number; lines: number[] };
+        expect(from.file, what).not.toBe(CUES_FILE);
+        const map = linesOf(from.file), pattern = new RegExp(read.slice(read.indexOf('/') + 1, -1));
+        expect(from.lines.length, what).toBeGreaterThan(0);
+        expect(from.lines[0], what).toBe(from.line);
+        for (const l of from.lines) expect(Number(pattern.exec(map[l - 1]!.split('\t')[0]!)?.[1]), `${what}: ${from.file} l.${l}`).toBe(n);
+      }
     }
     for (const c of OF_THE_CUES) {
       const what = `${c.cue}, ${c.key}`;

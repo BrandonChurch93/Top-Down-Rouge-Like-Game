@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 616,
       "auraEnded": 1,
-      "bossBeat": 138,
+      "bossBeat": 142,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2192,
+    "lines": 2187,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -658,46 +658,6 @@
       },
       {
         "key": "Giant Dawn Lancer",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Brigand Quarrelmaster",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Giant Gargoyle Hound",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Hollow Sentinel",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Reliquary Hart",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Giant Snow Stalker",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Lantern Courtier",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Hollow Herald",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Giant Redcap Cutthroat",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Giant Gloam Hound",
-        "trigger": "ringLocked"
-      },
-      {
-        "key": "Arbiter of Rays",
         "trigger": "ringLocked"
       }
     ],
@@ -2677,12 +2637,20 @@
       {
         "key": "enemy_la7_lantern_courtier|Follow Her Through|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_lantern_courtier|B292",
+        "trigger": "bossBeat"
       }
     ],
     "B293": [
       {
         "key": "enemy_la7_lantern_courtier|Fall Back|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_lantern_courtier|B293",
+        "trigger": "bossBeat"
       }
     ],
     "B294": [
@@ -2819,6 +2787,10 @@
       {
         "key": "enemy_la7_deaths_head_moth|Rookery Call|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_deaths_head_moth|B315",
+        "trigger": "bossBeat"
       }
     ],
     "B316": [
@@ -2867,6 +2839,10 @@
       {
         "key": "enemy_la7_hollow_herald|Call to Arms|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_hollow_herald|B323",
+        "trigger": "bossBeat"
       }
     ],
     "B324": [
@@ -3572,6 +3548,10 @@
     "B430": [
       {
         "key": "*|coins",
+        "trigger": "bossBeat"
+      },
+      {
+        "key": "enemy_la7_hob_horse_thief|B430",
         "trigger": "bossBeat"
       }
     ],

@@ -410,7 +410,7 @@ export function lowerHandForLesson(elements: LayoutElement[], file: LayoutFile, 
 /**
  * Lay the plates of the lesson due on the hand as it is bound: each a copy of the lessons' own element, at its
  * own place, after everything the list holds, with the words of the lessons due and no other (`show`). Called
- * by the hand's binder: `file` is the hand's file as carried (the binder's own, `BindContext.file`), and the
+ * by the hand's binder: `file` is the hand's file AS CARRIED (`BindContext.carried`, not the copy being bound), and the
  * lessons' file is the one of its family and Text size. Returns the plates laid, those of `handLessonPlan`:
  * none on a file of another screen (PICK H3: the Banish prompt's), where no lesson is due, where the lessons'
  * file is not on hand or where a plate would meet a card, its tags or a button of the hand as the plan moves

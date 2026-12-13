@@ -44,7 +44,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { runnerKit, runnerOwn } from '../../../src/sim/boss/runner';
 import { STEER_GRID, ticksOf } from '../../../src/sim/contract/index';
-import type { InputBody, LevelId, State, Vec } from '../../../src/sim/contract/index';
+import type { InputBody, LevelId, Modules, State, Vec } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { AwayRider, BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
 import type { BedRider } from '../integration/bed';
@@ -148,10 +148,24 @@ function ride(where: Where, seed: number, way: Way): Seen {
   return got;
 }
 
+/**
+ * One ride, with the field's `place` set back when it is over. buildModules hands every sim the SAME module
+ * objects (src/sim/index.ts), so a tap laid over `place` and left there would stand under the next ride's tap
+ * (the boss builder's line of Dec 11, 2026, 10:13 PM MT; the keeper's row O3282): each ride takes its own tap off.
+ */
 function rideOnce(where: Where, seed: number, way: Way): Seen {
+  const modules = buildModules();
+  const place = modules.field.place;
+  try {
+    return rideTapped(where, seed, way, modules);
+  } finally {
+    modules.field.place = place;
+  }
+}
+
+function rideTapped(where: Where, seed: number, way: Way, modules: Modules): Seen {
   const tag = `${where.level} fight ${where.fight}, seed ${seed}, ${way}`;
   const row = data.level(where.level);
-  const modules = buildModules();
   // THE TAP on the real field's `place`: every call goes through untouched. What is laid on a step is
   // written down with the worth of a level-up as it stood when the first thing of the step was laid.
   let laid: { kind: string; worth: number }[] = [];
