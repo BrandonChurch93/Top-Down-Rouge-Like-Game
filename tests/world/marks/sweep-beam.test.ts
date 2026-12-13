@@ -54,6 +54,7 @@
 // breadth as the card says them, l.387 and l.389) and reach no picture of the game.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { TAU, atan2 } from '../../../src/core/math';
 import { REDUCE_MOTION_BIT, SWEEP, chevronStep, paintNumbers } from '../../../src/world/marks/numbers';
 import { hazard, widths } from '../../../src/world/marks/paint';
 import { count, item, recorder, type Part } from './raster';
@@ -327,6 +328,28 @@ describe("a swept cone's beam: its strike (only the beam hurts)", () => {
       });
     }
   }
+  // Rows O2686, O2699 (the sweep of sweep.ts, the beam's six: the copies n 839 to 846 of l.485 stood): the
+  // beam's middle line is read round the circle. A CALLER: the scene hands the live line as the atan2 of the
+  // capsule's two ends (src/scenes/level/model.ts, frontPart), a number from -PI to PI, while the fan's own
+  // angle is its maker's sum (src/sim/boss/lords/sovereign.ts, borealSweep: the locked aim and half of what
+  // the two sides differ), so a fan that faces the half turn has ticks whose line stands a whole turn off
+  // its angle. A WRITTEN LINE: "the angles read round the circle" (src/sim/contract/marks.ts, pastSide);
+  // the turns of -2 and 2 stand by that line alone, no caller hands them.
+  it('a strike whose middle line is handed whole turns round from the fan is laid as the same strike', () => {
+    const west: Beam = { ...BEAMS['f1']!, dir: Math.PI - 0.3 };
+    for (const [word, turn] of WAYS) {
+      const live = (line: number): string[] => laid(row(west, 1, word, { form: 'live', part: { wide: west.wide, angle: line } })).map(key);
+      for (const s of [1, 0.75, 0.5, 0.25, 0]) {
+        const line = lineAt(west, turn, s);
+        // As the scene hands it: the way from the fan's point to the line's far end.
+        const scene = atan2(Math.sin(line) * west.reach, Math.cos(line) * west.reach);
+        const same = live(line);
+        for (const [how, handed] of [['as the scene hands it', scene], ['-2 turns', line - 2 * TAU], ['-1 turn', line - TAU], ['1 turn', line + TAU], ['2 turns', line + 2 * TAU]] as const) {
+          expect(live(handed), `"${word}", share ${s}, ${how}`).toEqual(same);
+        }
+      }
+    }
+  });
 });
 
 describe("a swept cone's beam: Reduce Motion, and what is no such cone", () => {
