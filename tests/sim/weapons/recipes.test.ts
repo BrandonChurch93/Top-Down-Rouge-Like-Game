@@ -98,7 +98,9 @@ describe('the pool and its recipes', () => {
   }
 
   it('a recipe that is not ready is refused, at every rank under the cap', () => {
-    for (const rank of ranksUnder(cap)) {
+    const under = ranksUnder(cap);
+    expect(under.length).toBeGreaterThan(0);
+    for (const rank of under) {
       const fx = carrying([pool[0]!], rank);
       expect(() => weapons.applyRecipe(fx.state, fx.ctx, { into: factsOf(pool[0]!)!.evolvedId, kind: 'evolve', from: [pool[0]!] })).toThrow();
     }
