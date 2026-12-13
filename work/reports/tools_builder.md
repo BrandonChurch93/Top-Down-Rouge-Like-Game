@@ -1,5 +1,125 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## ROW O3694 (LENT BY THE KEEPER): THE TEETH OF FOUR OF THE SCENE BUILDER'S TEST FILES, 72 OF 72 AIMS RED AT THEIR AIM; ROW O3710 AND THE FOURTEENTH, agent/tools-fourteenth-items 6615ca411039dd91e9628880831193763074b843 (CLOSED, NOT PUSHED); THE TWENTIETH RECORD PUSHED; THE LEAD'S RULINGS tb224 AND tb225
+
+Every hour read by `TZ=America/Boise date`, all of Dec 13. Every ride alone, niced, `--fsModuleCache=false`, nothing beside it on the seat, on my list of 26 lines (md5 f4229a06), on the tree 574dedf37dc3e5d98d281d9dbaf7af6cb35c026e. A turned file stood in the laid tree for its one ride alone, laid back and proven by its sum in the same call, never staged, never committed.
+
+### 1. THE RULINGS
+- THE LEAD tb224: the four starts of my tools through npx (tools/pre-push.mjs l.151, tools/lib/quarters.mjs l.110, tools/gate.mjs l.132 to 133, tools/packs.mjs l.82) "THEY STAND, no fourteenth head for them now". THE DOOR: one measured fault named by the prober at one of the four makes the fourteenth a YES without a further word (a failing test first; the program and its args turned to the bin by its path; the words a record prints kept letter for letter).
+- THE LEAD tb225, 9:01 AM (HIGH): the seat is dry, so (i) a row lent from the longest queues by the keeper, the owner's yes by path, a failing test first, the owner or his deputy reads, ONE head for a round after the tenth; (ii) failing that within the half hour, a sweep of the teeth of my own test files under tests/tools. Two waits stand beside it: the landing builder's next marked file of tests/tools/skips.list.ts, and the turning of my dated note when the lords' join lands.
+- The landing builder's join 2 wove tests/tools/skips.list.ts with no knot (STATED by his line: 1,053 lines).
+
+### 2. THE TWENTIETH RECORD COMMIT
+- 31b4971d6fabf5d78264a174dd28afab00b1d452: made 8:57:36 to 8:57:38 AM, PASSED by floor reader 2 at 8:58:46 AM, pushed 8:59:16 AM to refs/heads/agent/tools-record.
+
+### 3. THE ROW AND ITS LEAVES
+- 9:02:04 AM: the keeper and the two owners asked. The apps builder's yes by path, 9:02:55 AM (rows O512 / O3476, one new test file under tests/app/): the keeper named neither to me, 9:08 AM (both lent to the sheets builder). The scene builder's yes by path, 9:03 AM: tests/scenes/level/whole-over-foes.test.ts, warning-seen.test.ts, wall-foot.test.ts, tell-listed-once.test.ts, "those four test files alone; no open head of mine turns them"; NOT mine: src/scenes/level/model.ts, kinds.ts, src/contracts/world.ts (turned in scratch only). His YES of 9:18 AM for src/scenes/level/table.ts, wall-foot.ts and bodies.ts, "each for its one ride, laid back by its sum in the same call, never staged, never committed".
+- THE KEEPER, 9:05 AM (HIGH): "ONE ROW LENT, O3694 ... Tests alone: for each expect one made control that turns it red once ... your ONE head for a round after the tenth; rides on K1's line; a find is a row of mine."
+- THE PROBER, 9:08:49 AM (HIGH): the turned file may stand in the laid tree for its one ride; before the first ride the list read whole by floor reader 2 and the script by floor reader 5; then the rides one at a time, each not under 1,900 MB, 600 seconds, one try, the status 0 lines after each.
+- THE GREEN BASELINES, each alone on 574dedf3: whole-over-foes exit 0, 2 of 2 (9:07:12 to 9:07:18 AM); tell-listed-once exit 0, 3 of 3 (9:07:29 to 9:07:35 AM); wall-foot exit 0, 7 of 7 (9:08:05 to 9:08:10 AM); warning-seen exit 0, 1 passed and 2 skipped (9:13:27 to 9:13:33 AM).
+- THE TEXTS: ride.sh (61 lines, md5 49101cb49022b4447fba2dd7357f42ee) and turn.py (75 lines, md5 69b2325f70e92f6333862b2befbfd6f4), read whole by floor reader 5, 9:19:27 AM, "NO LINE AGAINST"; the list rev 2 (LIST.md 418 lines, md5 2fa2e52052cd67531b3bae041bcb27af; turns.py 173 lines, md5 812795f159de0469ac6bf85be8ec66a3): 65 turns, 2 held back, 72 of the 74 expect lines aimed at; the two not aimed at are l.305 and l.350 of warning-seen.test.ts, under it.runIf(SAY), NOT RIDDEN. One turn mended by my own second read before any ride: C193 (SOLID_CLASSES holds no wall).
+- The list rev 3 (LIST.md 418 lines, md5 cd5bf825fdcb77aa7635a34802fa4771; turns.py 173 lines, md5 14dc2aa05506433f182c331bae9b32f8): four WHY lines set right on floor reader 2's word of 9:29:20 AM (C90: the throw is at l.153, not l.158; B11, B16, C181: which of the like lines the script takes); every field of every turn but WHY equal, by script. The difference of turns.py (16 lines, md5 494f4ef1082ceaa6952aece4040032d2) read whole by the prober, 9:32:54 AM.
+- THE READS: floor reader 2, 9:29:20 AM, the list rev 2 read whole for him by floor reader 6 on 02dfdff035c829feb1a1b9021385ca3a125d15e6: "NO LINE AGAINST; no turn aims wrong". The prober's YES, 9:21:41 AM: "the 65 turns, each call by your hand, one at a time, nothing beside it". B11 was ridden at 9:31:41 AM, before the prober's line of 9:32:12 AM (B11, B16, C90, C181 to wait for a read of the new sum) reached me: said to him at once; his word, 9:32:54 AM: "the ride of B11 stands".
+
+### 4. THE RIDES OF O3694, MEASURED, 9:30:37 TO 9:40:22 AM
+- 63 turns ridden of 63 (the two held back, D299b and D301b, not needed and not ridden), each a call by hand, one at a time, one try. AIMS RED AT THEIR AIM: 72 of 72 (whole-over-foes 10, tell-listed-once 11, wall-foot 43, warning-seen 8); thrown at the aim 0; green or missed 0; no result 0.
+- Every ride exit 1, the longest 8 s, 339 s in all. After each: the turned file laid back to its sum before, the status 0 lines (63 of 63 by the prints). At the end: status 0 lines, HEAD 574dedf3. Nothing staged, nothing committed. LOWEST FREE 6,805 MB.
+- ALSO RED beside the aim in 8 rides, each with its aim hit: B11 l.93 (forecast); C80 l.187; C82 l.108 twice, l.142, l.182; C83 l.100 twice, l.142, l.187; C90 a throw at l.55, the helper called from l.153 (forecast); C205, C206, C207 l.106 twice each (not forecast in the list).
+- NOT RIDDEN: tests/scenes/level/warning-seen.test.ts l.305 and l.350, under it.runIf(SAY). The keeper, 9:43 AM: the row O3694 stays open for them.
+- NO CLAUSE OF THE 72 CANNOT FAIL: no failing test, no cure, no head of mine turns the four files. ONE THING STATED, now the keeper's row O3714 (the scene builder's): whole-over-foes.test.ts l.81 holds the same bound as l.80 as the bed's constants stand (WIDE = 6, HIGH - 2 = 6); it went red only by a turn of the bed's own HIGH (A02).
+- The end line to the prober and the result to the scene builder, floor reader 2 and the keeper: 9:40:52 AM.
+
+THE TABLE (cls S: a turn of the source; cls B: a turn of the test's own bed):
+
+| test file | expect line | turn | cls | read | the ride |
+|---|---|---|---|---|---|
+| whole-over-foes.test.ts | 80 | A01 | S | RED AT ITS AIM | exit 1, 5 s, 9:30:37 AM-9:30:42 AM |
+| whole-over-foes.test.ts | 81 | A02 | B | RED AT ITS AIM | exit 1, 5 s, 9:30:47 AM-9:30:52 AM |
+| whole-over-foes.test.ts | 84 | A03 | S | RED AT ITS AIM | exit 1, 6 s, 9:30:52 AM-9:30:58 AM |
+| whole-over-foes.test.ts | 85 | A04 | S | RED AT ITS AIM | exit 1, 6 s, 9:31:04 AM-9:31:10 AM |
+| whole-over-foes.test.ts | 86 | A05 | S | RED AT ITS AIM | exit 1, 5 s, 9:31:10 AM-9:31:15 AM |
+| whole-over-foes.test.ts | 88 | A06 | S | RED AT ITS AIM | exit 1, 5 s, 9:31:21 AM-9:31:26 AM |
+| whole-over-foes.test.ts | 101 | A03 | S | RED AT ITS AIM | exit 1, 6 s, 9:30:52 AM-9:30:58 AM |
+| whole-over-foes.test.ts | 102 | A05 | S | RED AT ITS AIM | exit 1, 5 s, 9:31:10 AM-9:31:15 AM |
+| whole-over-foes.test.ts | 109 | A09 | S | RED AT ITS AIM | exit 1, 5 s, 9:31:27 AM-9:31:32 AM |
+| whole-over-foes.test.ts | 110 | A10 | S | RED AT ITS AIM | exit 1, 5 s, 9:31:32 AM-9:31:37 AM |
+| tell-listed-once.test.ts | 79 | B11 | S | RED AT ITS AIM | exit 1, 6 s, 9:31:41 AM-9:31:47 AM; also red l.93 |
+| tell-listed-once.test.ts | 80 | B12 | S | RED AT ITS AIM | exit 1, 5 s, 9:31:51 AM-9:31:56 AM |
+| tell-listed-once.test.ts | 89 | B13 | S | RED AT ITS AIM | exit 1, 5 s, 9:31:57 AM-9:32:02 AM |
+| tell-listed-once.test.ts | 93 | B14 | S | RED AT ITS AIM | exit 1, 5 s, 9:32:07 AM-9:32:12 AM |
+| tell-listed-once.test.ts | 95 | B15 | S | RED AT ITS AIM | exit 1, 6 s, 9:32:12 AM-9:32:18 AM |
+| tell-listed-once.test.ts | 98 | B16 | S | RED AT ITS AIM | exit 1, 5 s, 9:33:00 AM-9:33:05 AM |
+| tell-listed-once.test.ts | 100 | B17 | S | RED AT ITS AIM | exit 1, 5 s, 9:32:34 AM-9:32:39 AM |
+| tell-listed-once.test.ts | 117 | B14 | S | RED AT ITS AIM | exit 1, 5 s, 9:32:07 AM-9:32:12 AM |
+| tell-listed-once.test.ts | 119 | B19 | S | RED AT ITS AIM | exit 1, 5 s, 9:32:43 AM-9:32:48 AM |
+| tell-listed-once.test.ts | 120 | B20 | S | RED AT ITS AIM | exit 1, 5 s, 9:32:52 AM-9:32:57 AM |
+| tell-listed-once.test.ts | 122 | B11 | S | RED AT ITS AIM | exit 1, 6 s, 9:31:41 AM-9:31:47 AM; also red l.93 |
+| wall-foot.test.ts | 80 | C80 | S | RED AT ITS AIM | exit 1, 5 s, 9:33:09 AM-9:33:14 AM; also red l.187 |
+| wall-foot.test.ts | 82 | C82 | S | RED AT ITS AIM | exit 1, 5 s, 9:33:18 AM-9:33:23 AM; also red l.108, l.108, l.142, l.182 |
+| wall-foot.test.ts | 83 | C83 | S | RED AT ITS AIM | exit 1, 6 s, 9:33:26 AM-9:33:32 AM; also red l.100, l.100, l.142, l.187 |
+| wall-foot.test.ts | 84 | C84 | S | RED AT ITS AIM | exit 1, 5 s, 9:33:35 AM-9:33:40 AM |
+| wall-foot.test.ts | 85 | C85 | S | RED AT ITS AIM | exit 1, 5 s, 9:33:44 AM-9:33:49 AM |
+| wall-foot.test.ts | 90 | C90 | B | RED AT ITS AIM | exit 1, 5 s, 9:33:52 AM-9:33:57 AM; also red l.55 |
+| wall-foot.test.ts | 100 | C100 | S | RED AT ITS AIM | exit 1, 5 s, 9:34:01 AM-9:34:06 AM |
+| wall-foot.test.ts | 102 | C102 | S | RED AT ITS AIM | exit 1, 5 s, 9:34:10 AM-9:34:15 AM |
+| wall-foot.test.ts | 105 | C105 | S | RED AT ITS AIM | exit 1, 5 s, 9:34:30 AM-9:34:35 AM |
+| wall-foot.test.ts | 106 | C106 | S | RED AT ITS AIM | exit 1, 5 s, 9:34:39 AM-9:34:44 AM |
+| wall-foot.test.ts | 107 | C107 | S | RED AT ITS AIM | exit 1, 6 s, 9:34:47 AM-9:34:53 AM |
+| wall-foot.test.ts | 108 | C108 | S | RED AT ITS AIM | exit 1, 5 s, 9:35:08 AM-9:35:13 AM |
+| wall-foot.test.ts | 114 | C114 | S | RED AT ITS AIM | exit 1, 5 s, 9:35:17 AM-9:35:22 AM |
+| wall-foot.test.ts | 115 | C115 | S | RED AT ITS AIM | exit 1, 5 s, 9:35:26 AM-9:35:31 AM |
+| wall-foot.test.ts | 116 | C116 | S | RED AT ITS AIM | exit 1, 6 s, 9:35:34 AM-9:35:40 AM |
+| wall-foot.test.ts | 118 | C118 | S | RED AT ITS AIM | exit 1, 5 s, 9:35:43 AM-9:35:48 AM |
+| wall-foot.test.ts | 119 | C119 | S | RED AT ITS AIM | exit 1, 5 s, 9:35:52 AM-9:35:57 AM |
+| wall-foot.test.ts | 121 | C121 | S | RED AT ITS AIM | exit 1, 6 s, 9:36:00 AM-9:36:06 AM |
+| wall-foot.test.ts | 122 | C122 | S | RED AT ITS AIM | exit 1, 5 s, 9:36:09 AM-9:36:14 AM |
+| wall-foot.test.ts | 124 | C124 | S | RED AT ITS AIM | exit 1, 5 s, 9:36:18 AM-9:36:23 AM |
+| wall-foot.test.ts | 125 | C125 | S | RED AT ITS AIM | exit 1, 5 s, 9:36:26 AM-9:36:31 AM |
+| wall-foot.test.ts | 141 | C124 | S | RED AT ITS AIM | exit 1, 5 s, 9:36:18 AM-9:36:23 AM |
+| wall-foot.test.ts | 142 | C142 | S | RED AT ITS AIM | exit 1, 5 s, 9:36:35 AM-9:36:40 AM |
+| wall-foot.test.ts | 148 | C148 | S | RED AT ITS AIM | exit 1, 5 s, 9:36:44 AM-9:36:49 AM |
+| wall-foot.test.ts | 159 | C102 | S | RED AT ITS AIM | exit 1, 5 s, 9:34:10 AM-9:34:15 AM |
+| wall-foot.test.ts | 161 | C161 | B | RED AT ITS AIM | exit 1, 6 s, 9:36:53 AM-9:36:59 AM |
+| wall-foot.test.ts | 164 | C164 | S | RED AT ITS AIM | exit 1, 5 s, 9:37:02 AM-9:37:07 AM |
+| wall-foot.test.ts | 165 | C165 | S | RED AT ITS AIM | exit 1, 5 s, 9:37:11 AM-9:37:16 AM |
+| wall-foot.test.ts | 170 | C170 | S | RED AT ITS AIM | exit 1, 6 s, 9:37:20 AM-9:37:26 AM |
+| wall-foot.test.ts | 177 | C177 | S | RED AT ITS AIM | exit 1, 5 s, 9:37:29 AM-9:37:34 AM |
+| wall-foot.test.ts | 178 | C178 | S | RED AT ITS AIM | exit 1, 8 s, 9:37:38 AM-9:37:46 AM |
+| wall-foot.test.ts | 180 | C180 | S | RED AT ITS AIM | exit 1, 7 s, 9:37:49 AM-9:37:56 AM |
+| wall-foot.test.ts | 181 | C181 | S | RED AT ITS AIM | exit 1, 5 s, 9:38:00 AM-9:38:05 AM |
+| wall-foot.test.ts | 182 | C108 | S | RED AT ITS AIM | exit 1, 5 s, 9:35:08 AM-9:35:13 AM |
+| wall-foot.test.ts | 187 | C187 | S | RED AT ITS AIM | exit 1, 5 s, 9:38:09 AM-9:38:14 AM |
+| wall-foot.test.ts | 188 | C188 | S | RED AT ITS AIM | exit 1, 6 s, 9:38:17 AM-9:38:23 AM |
+| wall-foot.test.ts | 189 | C107 | S | RED AT ITS AIM | exit 1, 6 s, 9:34:47 AM-9:34:53 AM |
+| wall-foot.test.ts | 193 | C193 | S | RED AT ITS AIM | exit 1, 8 s, 9:38:26 AM-9:38:34 AM |
+| wall-foot.test.ts | 194 | C194 | S | RED AT ITS AIM | exit 1, 5 s, 9:38:38 AM-9:38:43 AM |
+| wall-foot.test.ts | 203 | C102 | S | RED AT ITS AIM | exit 1, 5 s, 9:34:10 AM-9:34:15 AM |
+| wall-foot.test.ts | 205 | C205 | S | RED AT ITS AIM | exit 1, 6 s, 9:38:46 AM-9:38:52 AM; also red l.106, l.106 |
+| wall-foot.test.ts | 206 | C206 | S | RED AT ITS AIM | exit 1, 6 s, 9:38:56 AM-9:39:02 AM; also red l.106, l.106 |
+| wall-foot.test.ts | 207 | C207 | S | RED AT ITS AIM | exit 1, 5 s, 9:39:05 AM-9:39:10 AM; also red l.106, l.106 |
+| warning-seen.test.ts | 288 | D288 | B | RED AT ITS AIM | exit 1, 5 s, 9:39:15 AM-9:39:20 AM |
+| warning-seen.test.ts | 290 | D290 | B | RED AT ITS AIM | exit 1, 5 s, 9:39:23 AM-9:39:28 AM |
+| warning-seen.test.ts | 292 | D292 | B | RED AT ITS AIM | exit 1, 6 s, 9:39:31 AM-9:39:37 AM |
+| warning-seen.test.ts | 293 | D293 | B | RED AT ITS AIM | exit 1, 5 s, 9:39:41 AM-9:39:46 AM |
+| warning-seen.test.ts | 294 | D294 | B | RED AT ITS AIM | exit 1, 5 s, 9:39:50 AM-9:39:55 AM |
+| warning-seen.test.ts | 298 | D298 | B | RED AT ITS AIM | exit 1, 5 s, 9:39:59 AM-9:40:04 AM |
+| warning-seen.test.ts | 299 | D299 | B | RED AT ITS AIM | exit 1, 6 s, 9:40:07 AM-9:40:13 AM |
+| warning-seen.test.ts | 301 | D301 | B | RED AT ITS AIM | exit 1, 6 s, 9:40:16 AM-9:40:22 AM |
+
+Counted by script from the prints: rides 63; aims: red at its aim 72, thrown at the aim 0, missed 0, not ridden 0; rides with STOP in their print 0.
+
+### 5. ROW O3710 (THE KEEPER'S, 9:34 AM) AND THE FOURTEENTH HEAD
+- THE ROW: tools/gate.mjs l.90 names pipeline/art/items.mjs as a file whose text it reads; whether any command of the gate's lists starts that script (its main) was unknown to the sheets builder.
+- THE READ, MEASURED by rg over the tree (hidden files too, without .md and work/): 16 lines name items.mjs and none starts it: the gate l.90 (PHASE2.reads.items, taken by testReadsOf alone, l.544 and l.550: the text read, a pattern, no command); the sheets' tests' imports; one copy (tests/world/sheets/pack-sums.test.ts l.207); the packer's and the pictures' imports; comments and notes. package.json: `art` starts pipeline/art/pack.mjs, `kit` starts ui_kit.mjs. The main is started nowhere but by hand.
+- THE HEAD: 6615ca411039dd91e9628880831193763074b843 over the thirteenth 574dedf37dc3e5d98d281d9dbaf7af6cb35c026e, ONE commit (9:50:46 AM), tree a0975169d78c56a3800369b463aa4fadc0ade88c, A tests/tools/items-main.test.ts alone (112 lines, md5 9213b1d86e4bdb46b7ef85d3b6f3462c): only a new test file, so no failing test first. The new local name agent/tools-fourteenth-items by step L1 of the prober's standing yes (switch exit 0, free 6,806 MB before and after), told after.
+- WHAT IT HOLDS: no script of package.json names the file; no line of code of the walked folders starts it (after the word node, on a line with a start of node:child_process, or with the running node's own path); the gate names it once and reads it in one place. Made cases are the controls of the reading. WHAT IT DOES NOT SEE, said in its head lines: a start whose words stand on another line than the file's name; a path built at run time; a file the clone has not written out; a line of a comment.
+- MEASURED, each alone: the file exit 0, 4 of 4, on 6615ca41 (9:50:54 to 9:50:58 AM; and on 574dedf3 with the file laid, 9:44:03 to 9:44:06 AM); the type check exit 0, 0 lines (9:44:11 to 9:44:30 AM, the very tree); tests/ui/patience.test.ts exit 0, 5 of 5, 348 s (9:44:37 to 9:50:25 AM).
+- THE CLOSE to floor reader 2 and the prober, 9:51:09 AM, every text attached whole. NOT PUSHED at the making of this entry: it waits on floor reader 2's PASSED and the prober's GO.
+- FLOOR READER 2, 9:53:15 AM: "NOT YET PASSED, two things owed, no line against the text": the close as a print of reads (sent), and controls for l.101, l.105, l.109 and l.110, which no made case holds. MY PICK: the controls, 9 turns of my own two files (tools/gate.mjs, tools/lib/git-hold.mjs), one a ride, listed and waiting on the prober's line at the making of this entry. NOT HELD BY A CONTROL: l.83 and l.86 (the real package.json is not my file to turn; the made scripts of l.84 hold the reader).
+- NOT RUN on this head: the folder tests/tools, `npm test` as one run, `npm run build`, `node tools/skips.mjs --check`.
+
+PICKS: none new.
+
 ## THE THIRTEENTH, agent/tools-thirteenth-bin 574dedf37dc3e5d98d281d9dbaf7af6cb35c026e: THE GUARD'S CASES ARE STARTED BY THE RUNNER'S BIN BY ITS PATH, A FAILING TEST FIRST; THE NINETEENTH RECORD PUSHED
 
 Every hour read by `TZ=America/Boise date`, all of Dec 13. Every ride alone, niced, `--fsModuleCache=false`, nothing beside it on the seat, on my list of 26 lines (md5 f4229a06). NOTHING IS CALLED GREEN BEYOND THE FILES NAMED: the folder tests/tools, `npm test` as one run and `npm run build` are NOT RUN on this head.
