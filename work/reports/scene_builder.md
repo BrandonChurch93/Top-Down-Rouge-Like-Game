@@ -5,6 +5,56 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## THE GUARD arena-wall.test.ts SHOWN ABLE TO FAIL, thirty-five controls, and the PICK form of pr250 at two lines (the keeper's NEXT THREE of Dec 13, 2:42 AM MT, the first; written Sunday Dec 13, 4:49 AM MT)
+
+- THE ROW: the keeper's word of 2:42 AM MT: my next guard, a test alone on my head. tests/scenes/level/arena-wall.test.ts (187 lines, three tests, expects on 39 lines; file id 0183ce2a7b880ddd155a6cd7c0de97bafefad2fa) stood with NO RED OR CONTROL NAMED in my record (my sort of the tests with none, 73 files). THE TEST IS NOT CHANGED by this head; no file of src is changed by it.
+- T1, T2, T3 below are its three tests in the file's order (l.55, l.76, l.140).
+- GREEN FIRST, MEASURED, the file alone, niced: 4:14:08 to 4:14:48 AM MT, 40 s, 3 of 3, low 1911 MB.
+- ITS TEETH, thirty-five controls, each alone, ONE turn each (O and T: two turns of the one file), the turned file laid back by its id after each, the four files proven at their ids before and after each. The count was named to floor reader 2 before the first rode (4:22 AM MT); his GO 4:25:48 AM MT. Each line: the time it ended, its seconds, the lowest free MB, then the first red line of each test, which is what was looked for in the plan written before the rides (MEASURED Dec 13; 35 of 35 as looked for, each ride exit 1, no second try of any name):
+  - A (model.ts: the dead ring's wall is not listed): 4:26:54 AM, 17 s, low 2017: T1 green, T2 l.126, T3 l.183 (a TypeError).
+  - B (model.ts: the locked ring's wall is not listed): 4:27:13 AM, 12 s, low 2018: T1 l.69, T2 l.102, T3 l.152 (a TypeError).
+  - C (model.ts: the wall is listed in the warning too): 4:27:31 AM, 12 s, low 2017: T1 green, T2 l.92, T3 l.160.
+  - D (model.ts: the ring says the bit `set` in the warning too): 4:27:49 AM, 12 s, low 2014: T1 green, T2 l.91, T3 green.
+  - E (model.ts: a locked ring is not listed at all): 4:28:07 AM, 12 s, low 2013: T1 l.69, T2 l.101, T3 l.151 (a TypeError).
+  - F (model.ts: the ring says an empty list of gates where the state holds none): 4:28:28 AM, 13 s, low 2015: T1 green, T2 green, T3 l.151.
+  - G (kinds.ts: the kind stands after `warning` in the list of kinds): 4:28:45 AM, 12 s, low 2014: T1 l.58, T2 green, T3 green.
+  - H (table.ts: the wall has the warning's case too): 4:29:02 AM, 12 s, low 2014: T1 l.62, T2 green, T3 green.
+  - I (table.ts: the ring has no case of the warning): 4:29:18 AM, 10 s, low 2022: T1 l.63, T2 green, T3 green.
+  - J (table.ts: the wall's row lays a shape): 4:29:36 AM, 12 s, low 2013: T1 l.72, T2 green, T3 green.
+  - K (table.ts: the wall's row lays a picture): 4:29:52 AM, 10 s, low 2022: T1 l.73, T2 green, T3 green.
+  - L (the test: A TURN OF THE TEST: the kind's name asked for is another): 4:30:07 AM, 10 s, low 2020: T1 l.57, T2 l.102, T3 l.152 (a TypeError).
+  - M (model.ts: the wall is listed twice): 4:30:23 AM, 11 s, low 2021: T1 l.45, T2 l.45, T3 l.45.
+  - N (model.ts: the ring is listed twice): 4:30:38 AM, 10 s, low 2023: T1 l.44, T2 l.44, T3 l.44.
+  - O (model.ts: a bare wall is listed before the ring): 4:30:54 AM, 10 s, low 2022: T1 green, T2 l.103, T3 l.167.
+  - P (model.ts: the wall does not carry the ring's t): 4:31:12 AM, 13 s, low 2022: T1 green, T2 l.50, T3 green.
+  - Q (model.ts: the wall says a list of its own for the gates): 4:31:30 AM, 13 s, low 2014: T1 green, T2 l.51, T3 l.152.
+  - R (model.ts: a locked ring says the form `warning`): 4:31:48 AM, 12 s, low 2013: T1 green, T2 l.105, T3 green.
+  - S (model.ts: a locked ring does not say the bit `set`): 4:32:04 AM, 10 s, low 2021: T1 green, T2 l.106, T3 green.
+  - T (model.ts: the wall is listed after every body): 4:32:22 AM, 12 s, low 2012: T1 green, T2 l.108, T3 green.
+  - U (model.ts: the wall stands in the stage `fight` alone, not through a break or a dying): 4:32:38 AM, 11 s, low 2022: T1 green, T2 l.115, T3 green.
+  - V (model.ts: the dead ring's t is one tick on at the death): 4:32:56 AM, 13 s, low 2014: T1 green, T2 l.125, T3 green.
+  - W (model.ts: the dead ring's wall is listed at the tick of the death alone): 4:33:13 AM, 12 s, low 2014: T1 green, T2 l.131, T3 green.
+  - X (model.ts: the dead ring is kept twice the band's fade): 4:33:31 AM, 12 s, low 2013: T1 green, T2 l.136, T3 green.
+  - Y (model.ts: a wall is listed where there is no fight and no ring): 4:33:48 AM, 10 s, low 2020: T1 green, T2 l.137, T3 green.
+  - Z (the test: A TURN OF THE TEST: the wall's rise read as no time): 4:34:06 AM, 13 s, low 2013: T1 green, T2 l.82, T3 green.
+  - AA (the test: A TURN OF THE TEST: the band's fade read as no time): 4:34:23 AM, 11 s, low 2020: T1 green, T2 l.83, T3 green.
+  - AB (model.ts: the ring says its gates while locked alone): 4:34:40 AM, 12 s, low 2014: T1 green, T2 green, T3 l.159.
+  - AC (model.ts: the ring says its gates in the warning alone): 4:34:56 AM, 11 s, low 2022: T1 green, T2 green, T3 l.166.
+  - AD (model.ts: a locked ring says its first gate barred always): 4:35:11 AM, 10 s, low 2021: T1 green, T2 green, T3 l.173.
+  - AE (model.ts: the wall says its first gate barred always): 4:35:27 AM, 10 s, low 2020: T1 green, T2 green, T3 l.174.
+  - AF (model.ts: the dead ring says the form `fight`): 4:35:44 AM, 11 s, low 2021: T1 green, T2 l.125, T3 l.181.
+  - AG (model.ts: the scene keeps the rules' own array of the gates, no copy): 4:36:00 AM, 10 s, low 2020: T1 green, T2 green, T3 l.182.
+  - AH (model.ts: the dead ring's wall says no gates): 4:36:18 AM, 13 s, low 2012: T1 green, T2 green, T3 l.183.
+  - AI (model.ts: the knight's item says gates): 4:36:36 AM, 13 s, low 2015: T1 green, T2 green, T3 l.185.
+- WHAT THE 35 SHOW: every one of the 39 lines with an expect is the first red of at least one control (floor reader 2's count on the plan, MEASURED by him; the plan /tmp/guard1/PLAN-controls.tsv, md5 f72d99ff3a15440717d6c964962aed09). 32 turns are of the source (model.ts 27, table.ts 4, kinds.ts 1), 3 are turns of the test itself (L, Z, AA), said as such: Z and AA show that the two times the test reads are read as times. No turned file was committed.
+- SLIPS, (1) and (2) told to floor reader 2 at 4:38 AM MT, (3) to K1 at 4:48 AM MT and to floor reader 2 with this head: (1) the verdict lines of the 35 went to my screen and into no file; the list of the row was made after it from the 35 logs by the same two helpers. (2) I did not read the md5 of the control script in a step of my own before each ride; read after the row, unchanged. (3) 4:47 AM MT: a git grep on this head named tests and tools beside src, met blobs my store does not hold (refused, nothing fetched) and was ended by pid at 4:47:34 AM; nothing changed.
+- THE PICK FORM OF pr250, owed since floor reader 2's PASSED of 4:07:06 AM MT: tests/lands/look/foes-shots-over-the-weapons-shapes.test.ts l.15 to l.18 and l.20, comments alone, the count of lines kept (214): each sentence now opens with the word PICK, names what it rests on and how to undo it. MEASURED after the mend, the file alone, niced: 11 of 11, 345 s, ended 4:45:36 AM MT, low 2010 MB.
+- PICKS: none new. The two whose form is mended, the sample mapper's in that test, taken as mine with the file: (1) l.15: a shot that can hurt him is every item of the kind `shot` in the scene's list; it rests on the lead's scene227 (i) as the file quotes it, which names no kind of that list. To undo: another kind read at l.136. (2) l.20: THE RIDES; no line of the plan names a ride for a row of the list. To undo: other rides in RIDES.
+- NOT READ: kit/addenda/054 is not in this head (it is on main); its rule 22 is cited as the test's l.6 quotes it.
+- MANIFEST and the stored rides: NOT MOVED, STATED by the staged list (a test's comments and this record alone; no file of src, of replays or of the data).
+- NOT RUN: the whole test list, the pipeline, the type check of the project, any still (none of them is my seat's).
+- WHAT A PLAYER SEES: nothing new. The guard holds what is built: the wall of a boss's ring is listed after the ring and before every body while the ring is locked and while the dead fight's band fades, never in the warning; the ring and its wall say the gates as the rules hold them.
+
 ## O3480: A FOE'S SHOT OVER HIS WEAPONS' SHAPES ON THE REAL LOOP, a guard of rule 22 and eleven controls (the keeper's row O3480 and his yes of Dec 13, 2:42 AM MT; the sample mapper's draft; written Sunday Dec 13, 2026, 4:01 AM MT by the machine's clock)
 
 - THE ROW: kit/addenda/054-what-is-drawn-under-the-knight-and-what-over-him.md, rule 22. Both halves stand built under this head (252b519148dc7b574277434c875989c0b88ab63f, 8ffddee189d68a0299aa703e792059fac91eb8f0; cures fba54a5d7847f9300474667dcfba8febbf44949b, 67f190fde446e990f691524fa31dca6548116b21). Nothing of src is touched here.
