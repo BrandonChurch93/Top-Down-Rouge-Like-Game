@@ -40,7 +40,7 @@
 // game is typed here.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { kitCardNumber } from '../../data/index';
-import { firstHit, placeFree, solidCircle, solidsOf, wholeOf } from '../contract/index';
+import { firstHit, placeFree, solidCircle, solidGap, solidsOf, wholeOf } from '../contract/index';
 import type { BossFight, Ctx, Enemy, State, Vec } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
@@ -242,7 +242,11 @@ export function standingStone(): BreakerSignature {
         // wide as the strip is swept along its middle line from the stone's far side to the ring's wall, and no solid but the stone
         // may stand in its way. Its round end reaches half the strip's width back beside the stone, so a
         // prop there denies a strip the bar alone would leave. To undo: a bar's own test in its place.
-        const others = solidsOf(state).filter((x) => !(x.class === 'barrier' && x.id === own.solid));
+        // The strip ends at the ring's wall (l.53, "clear to the ring wall"), and the sweep's round end reaches
+        // half the strip's width past it, further than the band outside a ring (`boss_arena_band_L`): a solid
+        // that stands whole outside the ring, a wall of the map or a prop beyond the ring's wall, is not in the
+        // strip's way and is not swept (the keeper's row O1137; tests/sim/boss/breaker-la7-strip-past-wall.test.ts).
+        const others = solidsOf(state).filter((x) => !(x.class === 'barrier' && x.id === own.solid) && solidGap(x.shape, ring.x, ring.y, ring.r) < 0);
         if (firstHit(others, boss.pos.x + ux * fromL, boss.pos.y + uy * fromL, boss.pos.x + ux * toL, boss.pos.y + uy * toL, halfL) !== null) return null;
         // "and the knight can reach it by a clear path in the tell less 0.3 s" (l.53).
         // PICK (LA7-gloaming-glade.md l.53 names no place of the strip he is to reach): the place of its
