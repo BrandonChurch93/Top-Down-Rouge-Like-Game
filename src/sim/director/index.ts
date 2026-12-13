@@ -999,7 +999,7 @@ function request(state: State, ctx: Ctx, body: DataId, form: EnemyForm, pos: Vec
  * ROW O3697 (the keeper's, Dec 13, 2026, 9:10 AM MT): the gold runner on the field is no ordinary body here.
  * He is asked for with the form 'regular' (sendGold, below) and is the newest such body, off screen, on the
  * steps after he comes, so this room took him first: he left in silence, neither killed nor escaped
- * (ENEMIES-behaviours.md l.488, "Do not escape before that clock expires"; BALANCE.md l.328, his purse "if
+ * (ENEMIES-behaviours.md l.488, "Do not escape before that clock expires"; BALANCE.md l.197, his purse "if
  * killed", "nothing if it escapes": he leaves the field by those two ways and no third).
  * PICK (BALANCE.md l.297 to l.301 name the caps and say nothing of who leaves for a scripted body): the room
  * is made of the newest ordinary body that is not the runner; where the runner is the only one, nobody

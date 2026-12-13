@@ -4,9 +4,9 @@
 // cap with a runner on it ...)". Found by two controls of the sweep of row O3676 on ./gold-two-owed-hold.test.ts
 // (GH3 and GH3b, work/reports/enemies_builder.md, the entry of Dec 13, 2026, 9:13 AM MT).
 //
-// THE PLAN: game-plan/ENEMIES-behaviours.md l.488 (the Plunderer: "Start `gold_runner_escape_s` on first
-// visible entry. Do not escape before that clock expires"); game-plan/BALANCE.md l.328 (the gold runner: his
-// gem and his purse "if killed", "nothing if it escapes"). A runner leaves the field killed or escaped, and by
+// THE PLAN: game-plan/ENEMIES-behaviours.md l.488 (the Plunderer: "Start `gold_runner_escape_s` from `BALANCE.md`
+// on first visible entry. Do not escape before that clock expires."); game-plan/BALANCE.md l.197 (the Plunderer:
+// his gem and his purse "if killed", "nothing if it escapes"). A runner leaves the field killed or escaped, and by
 // no third way. THE CODE: src/sim/director/index.ts, `makeRoom` ("the newest ordinary body off screen leaves
 // in silence"), called by `arriveElite` before an elite is born.
 //
@@ -87,7 +87,7 @@ function ride(): Ride {
   return { there, came, elitesBefore, elitesAfter: elitesOf(bed.state).length, full, stays: mine(bed.state).some((e) => e.id === runner) };
 }
 
-describe('O3697: making room for an elite sends no gold runner out (ENEMIES-behaviours.md l.488; BALANCE.md l.328)', () => {
+describe('O3697: making room for an elite sends no gold runner out (ENEMIES-behaviours.md l.488; BALANCE.md l.197)', () => {
   const out = ride();
 
   it('the laying bites: the field stands at its cap, the runner came at his time, and the elite of the slot arrived', { timeout: RIDE_LIMIT_MS }, () => {
